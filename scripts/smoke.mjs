@@ -2,7 +2,7 @@
 // deixa o robô jogar (?bot=1) e confere: sem erro de console, fase "fim", quadro não vazio.
 //   node scripts/smoke.mjs            só verifica (A1, A2, B1 no desktop; B1 no celular)
 //   node scripts/smoke.mjs --video    grava videos/desktop.webm e videos/celular.webm
-//   node scripts/smoke.mjs --url https://rpg.mnrs.com.br/   roda contra o site publicado
+//   node scripts/smoke.mjs --url https://jogo.mnrs.com.br/   roda contra o site publicado
 import { createServer } from 'node:http'
 import { createReadStream, existsSync, mkdirSync, renameSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'

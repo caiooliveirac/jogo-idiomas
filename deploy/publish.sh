@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publica o commit atual da origin/main em rpg.mnrs.com.br (magalu).
+# Publica o commit atual da origin/main em jogo.mnrs.com.br (magalu).
 # Builda num clone limpo (nada de arquivo local não commitado vai para o ar),
 # envia o dist/ com o SHA em /healthz e ativa com deploy/activate.sh no servidor.
 set -euo pipefail
@@ -17,6 +17,6 @@ git -C "$TMP/src" checkout -q "$SHA"
 printf '%s' "$SHA" > "$TMP/src/dist/healthz"
 COPYFILE_DISABLE=1 tar --no-xattrs -czf "$TMP/site.tgz" -C "$TMP/src/dist" .
 
-scp -q "$TMP/site.tgz" magalu:/var/www/rpg/releases/incoming.tgz
-scp -q deploy/activate.sh deploy/rollback.sh magalu:/var/www/rpg/
-ssh magalu "bash /var/www/rpg/activate.sh $SHA"
+scp -q "$TMP/site.tgz" magalu:/var/www/jogo/releases/incoming.tgz
+scp -q deploy/activate.sh deploy/rollback.sh magalu:/var/www/jogo/
+ssh magalu "bash /var/www/jogo/activate.sh $SHA"

@@ -10,7 +10,7 @@
 
 set -euo pipefail
 
-ROOT=/var/www/rpg
+ROOT=/var/www/jogo
 KEEP=5
 SHA="${1:?uso: activate.sh <sha>}"
 RELEASE="$ROOT/releases/$SHA"
@@ -37,7 +37,7 @@ ln -sfn "$RELEASE" "$ROOT/current.tmp"
 mv -T "$ROOT/current.tmp" "$ROOT/current"
 log "current → $SHA"
 
-served="$(curl -sk --max-time 5 --resolve rpg.mnrs.com.br:443:127.0.0.1 https://rpg.mnrs.com.br/healthz || true)"
+served="$(curl -sk --max-time 5 --resolve jogo.mnrs.com.br:443:127.0.0.1 https://jogo.mnrs.com.br/healthz || true)"
 if [ "$served" != "$SHA" ]; then
   log "ERRO: nginx serviu '$served' em vez do SHA novo"
   if [ -n "$PREVIOUS" ]; then
