@@ -344,8 +344,9 @@ export function lexToVocab(lex: Lex, lang: string, lexiconWords: Word[] = [], no
   const normLang = lang.trim().toLowerCase()
   for (const [term, log] of Object.entries(lex)) {
     if (!log || typeof log !== 'object') continue
+    // Lex guarda itens, não frases. Não funde termo antigo desconhecido só
+    // porque contém o radical de outro (ex.: Bootshaus não é Boot).
     const w = lexiconWords.find(x => normalizeTerm(x.de, normLang) === normalizeTerm(term, normLang))
-      ?? lexiconWords.find(x => new RegExp(x.re, 'i').test(term))
     const key = vocabKey(normLang, w?.de ?? term)
     const heard = Number(log.heard) || 0
     const understood = Number(log.understood) || 0

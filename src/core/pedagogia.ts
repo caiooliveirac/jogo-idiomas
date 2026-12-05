@@ -643,6 +643,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
       assistedLookups?: number; retrievals?: number; exposures?: number;
     }>> } | undefined
     if (old?.byLang) {
+      const explicitSaves = new Map<string, boolean>()
       for (const [lang, bag] of Object.entries(old.byLang)) for (const e of Object.values(bag ?? {})) {
         if (!e || typeof e.term !== 'string') continue
         const entry = Object.values(lexToVocab({
@@ -651,12 +652,16 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
         if (!entry) continue
         const key = entry.key
         const legacy = vocab.entries[key]
-        entry.saved = Boolean(e.saved || legacy?.saved)
+        if (typeof e.saved === 'boolean') explicitSaves.set(key, e.saved || (explicitSaves.get(key) ?? false))
+        entry.saved = explicitSaves.get(key) ?? legacy?.saved ?? false
         entry.pt = e.pt || entry.pt
         entry.reconhecimentos = Math.max(0, Number(e.assistedLookups) || 0)
         entry.encontros.push({ t: e.savedAt ?? opts.now ?? 0, contexto: `${e.context ?? ''}${e.contextPt ? ' · ' + e.contextPt : ''} (registro t2: ${Number(e.exposures) || 0} exposições)`, fonte: 'migracao' })
         // Mantém atividade histórica, jamais transforma "retrievals" da ponte em proficiência.
         vocab = mergeVocab(vocab, { v: vocab.v, entries: { [key]: entry } })
+        // Um item explicitamente não salvo na UI t2 não vira salvo só porque
+        // também existia nos contadores automáticos do Lex.
+        vocab.entries[key].saved = explicitSaves.get(key) ?? vocab.entries[key].saved
       }
     } else if (obj.vocab) vocab = mergeVocab(vocab, normalizeVocabStore(obj.vocab))
     const profile = normalizeProfiles(obj.profile)

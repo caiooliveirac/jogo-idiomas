@@ -143,3 +143,12 @@ it('migra a ponte intermediária de UI sem transformar cliques antigos em demons
   expect(mem.vocab.entries['de:boot'].encontros.some(x => x.contexto.includes('Mein Boot!'))).toBe(true)
   expect(loadSavedMemory(serializeSavedMemory(mem))).toEqual(mem)
 })
+
+it('migração da UI intermediária mantém encontros não salvos fora da fila', () => {
+  const mem = loadSavedMemory(JSON.stringify({
+    lex: { 'das Boot': { heard: 8, understood: 4, said: 2, last: 5 } },
+    vocab: { v: 1, byLang: { de: { boot: { term: 'das Boot', pt: 'o barco', saved: false, exposures: 14 } } } },
+  }), 1000)
+  expect(mem.vocab.entries['de:boot']).toMatchObject({ heard: 8, said: 2, saved: false })
+  expect(savedWords(mem.vocab, 'de')).toEqual([])
+})

@@ -208,3 +208,12 @@ it('referências de clipes reproduzíveis têm arquivo real; a busca não escolh
   expect(lookup(freiburg, 'Brezel', { level: 'B1', manifestIds }).audio?.clipId).toBe('hug-zjgggl')
   expect(lookup(freiburg, 'Boot', { manifestIds }).audio).toBeNull()
 })
+
+it('migração não confunde termo legado desconhecido com uma substring do catálogo', () => {
+  const store = lexToVocab({
+    'das Boot': { heard: 2, understood: 1, said: 0, last: 3 },
+    'das Bootshaus': { heard: 7, understood: 3, said: 1, last: 9 },
+  }, 'de', freiburg.lexicon, 1000)
+  expect(Object.keys(store.entries)).toEqual(['de:boot', 'de:bootshaus'])
+  expect(store.entries['de:bootshaus']).toMatchObject({ termo: 'das Bootshaus', heard: 7, pt: '' })
+})
