@@ -5,7 +5,7 @@ description: Provar que o jogo funciona sem abrir navegador nem tirar screenshot
 # Verificar (sem screenshot)
 
 ```bash
-npm run check     # tsc estrito + vitest: robô joga a aventura em A1/A2/B1 e em vários caminhos
+npm run check     # tsc estrito + vitest (robô joga A1/A2/B1 e vários caminhos) + peso do contexto
 npm run build
 npm run smoke     # Chromium headless, desktop A1/A2/B1 + celular B1, robô até o fim
 ```

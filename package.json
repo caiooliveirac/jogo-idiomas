@@ -7,9 +7,10 @@
     "build": "vite build",
     "test": "vitest run",
     "typecheck": "tsc -p .",
-    "check": "tsc -p . && vitest run",
+    "check": "tsc -p . && vitest run && node scripts/peso.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "video": "node scripts/smoke.mjs --video"
+    "video": "node scripts/smoke.mjs --video",
+    "peso": "node scripts/peso.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
