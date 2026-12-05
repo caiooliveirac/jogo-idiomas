@@ -61,3 +61,17 @@ Permitir escolher missões por interesse narrativo ou por habilidade linguístic
 ```markdown
 - Núcleo pedagógico, contrato de desafios e vocabulário único → `specs/pedagogia.md` · `docs/pedagogia.md`
 ```
+
+---
+
+## 5. Handoff da revisão t4
+
+Copiar para `~/Idiomas/Idiomas/handoffs/2026-12-05-N-revisao-pedagogia.md` (N = ordem local da sessão; vault inacessível aqui).
+
+```markdown
+- Estado: núcleo pedagógico integrado, revisão t4 concluída.
+- Mudou: fonte única no core, ajuda só exposição, barco textual e produção livre validada; save v2 conserva legado.
+- Verificado: check 104/104, build e smoke 5/5 verdes; logs em docs/evidencias/issue-10/.
+- Próximo: testar preview no celular e aprovar rigor/rótulos antes do PR final; sem publicação.
+- Pendências: P-26/P-27/P-28, áudio do barco, auditoria do legado e sincronização deste patch.
+```

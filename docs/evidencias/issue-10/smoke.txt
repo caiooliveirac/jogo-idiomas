@@ -1,0 +1,11 @@
+$ npm run smoke
+
+> smoke
+> node scripts/smoke.mjs
+
+ok   desktop-A1 104s fase=fim flags=falou_lena,ajudando,pego,devolvido,amiga_nova,lenda,item:Brezel,padaria,reencontro,rennen_aberto,venceu quadros=263 cores=29 vocab=1
+ok   desktop-A2 90s fase=fim flags=falou_lena,ajudando,pego,devolvido,amiga_nova,lenda,item:Brezel,tuete:ja,padaria,reencontro,rennen_aberto,venceu quadros=230 cores=32
+ok   desktop-B1 124s fase=fim flags=falou_lena,ajudando,pego,devolvido,amiga_nova,lenda,item:Laugenstange,tuete:ja,padaria,reencontro,rennen_aberto,venceu quadros=321 cores=32 vocab=1
+ok   celular-B1 141s fase=fim flags=falou_lena,ajudando,pego,devolvido,amiga_nova,lenda,item:Laugenstange,tuete:ja,padaria,reencontro,rennen_aberto,venceu quadros=321 cores=26 vocab=1
+ok   strasbourg-A2 17s fase=fim flags=roux quadros=48 cores=28
+exit=0
