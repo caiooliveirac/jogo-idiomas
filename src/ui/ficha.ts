@@ -1,13 +1,62 @@
-// Ficha do personagem e avisos de RPG (XP, nível, item…). Só lê o herói; trocar profissão chama o núcleo.
+// Ficha do personagem e perfil por idioma (issue #3).
+// Mantém RPG (nível, XP, atributos do personagem, profissão, skills, inventário) separado do
+// perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
 import type { Game } from '../core/game.ts'
 import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext } from '../core/rpg.ts'
+import {
+  LANG_SKILLS,
+  SKILL_LABEL,
+  cityChallenges,
+  createProfileStore,
+  createVocabStore,
+  dueReviews,
+  ensureLangProfile,
+  highlightedChallengeIds,
+  langDisplayName,
+  langProfileHeading,
+  priorities,
+  savedWords,
+  togglePriority,
+  type PriorityKind,
+  type ProfileStore,
+  type VocabStore,
+} from './pedagogia-bridge.ts'
+import { esc } from './vocab.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
-const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 const STAT_PT: Record<string, string> = { escuta: 'Escuta', fala: 'Fala', leitura: 'Leitura', cultura: 'Cultura', folego: 'Fôlego' }
+const PRIO_KIND_PT: Record<PriorityKind, string> = {
+  fraqueza: 'Fraqueza',
+  revisao: 'Revisão pendente',
+  interesse: 'Interesse',
+}
 
-export function renderSheet(g: Game, onChange: () => void) {
-  const h = g.state.hero, cat = g.rpg
+export interface SheetPedagogyState {
+  profile: ProfileStore
+  vocab: VocabStore
+  now?: number
+}
+
+/**
+ * Função pura: devolve o HTML da ficha (testável sem navegador).
+ * Inclui perfil por idioma da cidade, lista "Priorizar" e atributos RPG rotulados como personagem.
+ */
+export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
+  const h = g.state.hero
+  const cat = g.rpg
+  const profile = ped?.profile ?? createProfileStore()
+  const vocab = ped?.vocab ?? createVocabStore()
+  const now = ped?.now ?? Date.now()
+  const lang = g.city.lang
+  const lp = ensureLangProfile(profile, lang)
+  const challenges = cityChallenges(g.city.id)
+  const prioItems = priorities(profile, vocab, lang, challenges, now)
+  const highlighted = highlightedChallengeIds(prioItems)
+  const saved = savedWords(vocab, lang)
+  const due = dueReviews(vocab, lang, now)
+  const heading = langProfileHeading(lang)
+  const langName = langDisplayName(lang)
+
   const name = (id: string) => cat.items.find(i => i.id === id)
   const items = Object.entries(h.items).filter(([, n]) => n > 0).map(([id, n]) => `<li>${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small>${n > 1 ? ` ×${n}` : ''}</li>`).join('') || '<li>—</li>'
   const coll = h.collection.map(id => `<li>✦ ${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small></li>`).join('') || '<li>—</li>'
@@ -16,25 +65,95 @@ export function renderSheet(g: Game, onChange: () => void) {
     const lv = statLevel(h.stats[s]), next = 8 * lv * lv, prev = 8 * (lv - 1) * (lv - 1)
     return `<li><b>${STAT_PT[s]}</b> ${lv}<i style="--p:${Math.round((h.stats[s] - prev) / (next - prev) * 100)}%"></i></li>`
   }).join('')
-  const jobs = cat.jobs.map(j => `<button class="job${h.job === j.id ? ' on' : ''}" data-j="${j.id}">${esc(j.pt)}<small>nv. ${jobLevel(h.jobs[j.id] ?? 0)}</small></button>`).join('')
+  const jobs = cat.jobs.map(j => `<button type="button" class="job alvo-toque${h.job === j.id ? ' on' : ''}" data-j="${esc(j.id)}">${esc(j.pt)}<small>nv. ${jobLevel(h.jobs[j.id] ?? 0)}</small></button>`).join('')
   const skills = cat.skills.map(s => `<li class="${h.skills.includes(s.id) ? 'tem' : ''}">${h.skills.includes(s.id) ? '✓' : '🔒'} ${esc(s.pt)} <small>${esc(cat.jobs.find(j => j.id === s.job)?.pt ?? '')} nv. ${s.level}</small></li>`).join('')
-  const el = $('#ficha')
-  el.innerHTML = `<div class="card">
-    <button class="fechar" aria-label="fechar">✕</button>
-    <h2>Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
+
+  const maxExp = Math.max(4, ...LANG_SKILLS.map(sk => lp.skills[sk].exposicao))
+  const langRows = LANG_SKILLS.map(sk => {
+    const m = lp.skills[sk]
+    const expPct = Math.min(100, Math.round((m.exposicao / maxExp) * 100))
+    const demPct = Math.min(100, Math.round((m.demonstrado / maxExp) * 100))
+    return `<li data-skill="${sk}">
+      <div class="idioma-skill-topo">
+        <b>${esc(SKILL_LABEL[sk])}</b>
+        <span class="idioma-contagem"><strong>${m.demonstrado}</strong> demonstrado × <strong>${m.exposicao}</strong> exposição</span>
+      </div>
+      <div class="idioma-barra" aria-hidden="true">
+        <span class="exp" style="width:${expPct}%"></span>
+        <span class="dem" style="width:${demPct}%"></span>
+      </div>
+    </li>`
+  }).join('')
+
+  const prioHtml = prioItems.map(item => {
+    const matchNames = item.matchingChallengeIds
+      .map(id => challenges.find(c => c.id === id)?.title)
+      .filter((t): t is string => Boolean(t))
+    return `<button type="button" class="prio-btn alvo-toque${item.active ? ' on' : ''}" data-prio="${esc(item.id)}" aria-pressed="${item.active}" aria-label="${esc(`Priorizar: ${item.label}`)}">
+      <span class="prio-tag ${item.kind}">${esc(PRIO_KIND_PT[item.kind])}</span>
+      <strong>${esc(item.label)}</strong>
+      <small>${esc(item.reason)}${matchNames.length ? ` · Destaca: ${esc(matchNames.join(', '))}` : ''}</small>
+    </button>`
+  }).join('')
+
+  const questChips = challenges.map(c => {
+    const isHi = highlighted.has(c.id)
+    return `<button type="button" class="ficha-missao alvo-toque${isHi ? ' destaque' : ''}" data-open-mission="${esc(c.id)}" aria-label="${esc(`Abrir previsão de ${c.title}`)}">${isHi ? '★ ' : ''}${esc(c.title)}</button>`
+  }).join('')
+
+  return `<div class="card">
+    <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
+    <h2>Personagem · Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
     <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
-    <h3>Atributos <small>crescem com o uso do idioma</small></h3><ul class="stats">${stats}</ul>
-    <h3>Profissão</h3><div class="jobs">${jobs}</div>
-    <h3>Skills</h3><ul class="skills">${skills}</ul>
+
+    <section class="idioma-perfil" aria-label="${esc(heading)}">
+      <h3>${esc(heading)} <small>demonstrado sem ajuda × exposição · separado do XP</small></h3>
+      <ul class="idioma-skills">${langRows}</ul>
+      <p class="hint">Vocabulário salvo em ${esc(langName)}: <b>${saved.length}</b> · revisões pendentes: <b>${due.length}</b>.</p>
+    </section>
+
+    <section class="priorizar" aria-label="Priorizar">
+      <h3>Priorizar <small>destaca missões ou desafios sem trancar nenhum</small></h3>
+      <div class="prio-lista">${prioHtml}</div>
+      ${challenges.length ? `<div class="ficha-missoes" aria-label="Missões desta cidade">${questChips}</div>` : ''}
+    </section>
+
+    <h3>Atributos do personagem <small>progressão de RPG — não mede CEFR</small></h3>
+    <ul class="stats">${stats}</ul>
+    <h3>Profissão do personagem</h3><div class="jobs">${jobs}</div>
+    <h3>Skills do personagem</h3><ul class="skills">${skills}</ul>
     <div class="cols"><div><h3>Inventário</h3><ul>${items}</ul></div><div><h3>Coleção</h3><ul>${coll}</ul></div><div><h3>Amizades</h3><ul>${friends}</ul></div></div>
   </div>`
+}
+
+export function renderSheet(
+  g: Game,
+  onChange: () => void,
+  ped?: SheetPedagogyState,
+  onOpenChallenge?: (challengeId: string) => void,
+) {
+  const el = $('#ficha')
+  el.innerHTML = renderSheetHtml(g, ped)
   el.hidden = false
   el.querySelector<HTMLButtonElement>('.fechar')!.onclick = () => { el.hidden = true }
   el.querySelectorAll<HTMLButtonElement>('.job').forEach(b => b.onclick = () => {
-    for (const e of setJob(h, b.dataset.j!, cat)) g.state.events.push({ ...e, t: g.state.t })
+    for (const e of setJob(g.state.hero, b.dataset.j!, g.rpg)) g.state.events.push({ ...e, t: g.state.t })
     onChange()
-    renderSheet(g, onChange)
+    renderSheet(g, onChange, ped, onOpenChallenge)
   })
+  if (ped) {
+    el.querySelectorAll<HTMLButtonElement>('.prio-btn').forEach(b => b.onclick = () => {
+      togglePriority(ped.profile, b.dataset.prio!)
+      onChange()
+      renderSheet(g, onChange, ped, onOpenChallenge)
+    })
+  }
+  if (onOpenChallenge) {
+    el.querySelectorAll<HTMLButtonElement>('[data-open-mission]').forEach(b => b.onclick = () => {
+      el.hidden = true
+      onOpenChallenge(b.dataset.openMission!)
+    })
+  }
 }
 
 let seen = 0
