@@ -4,7 +4,7 @@
 //   node scripts/smoke.mjs --video    grava videos/desktop.webm e videos/celular.webm
 //   node scripts/smoke.mjs --url https://idiomas.mnrs.com.br/jogo/   roda contra o site publicado
 import { createServer } from 'node:http'
-import { createReadStream, existsSync, mkdirSync, renameSync, statSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readdirSync, renameSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
@@ -42,7 +42,33 @@ const runs = video
      { name: 'celular-B1', level: 'B1', mobile: true, checkVocab: true, ctx: { ...devices['iPhone 13'] } },
      { name: 'strasbourg-A2', level: 'A2', city: 'strasbourg', ctx: { viewport: { width: 1280, height: 720 } } }]
 
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
+function resolveExecutable() {
+  try {
+    const def = chromium.executablePath()
+    if (def && existsSync(def)) return undefined
+  } catch { /* tenta fallback no PLAYWRIGHT_BROWSERS_PATH */ }
+  const dir = process.env.PLAYWRIGHT_BROWSERS_PATH
+  if (!dir || !existsSync(dir)) return undefined
+  const entries = readdirSync(dir).sort().reverse()
+  for (const name of entries) {
+    if (name.startsWith('chromium_headless_shell-')) {
+      for (const sub of ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell']) {
+        const p = join(dir, name, sub)
+        if (existsSync(p)) return p
+      }
+    }
+    if (name.startsWith('chromium-')) {
+      for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
+        const p = join(dir, name, sub)
+        if (existsSync(p)) return p
+      }
+    }
+  }
+  return undefined
+}
+
+const executablePath = resolveExecutable()
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), args: ['--autoplay-policy=no-user-gesture-required'] })
 let failed = 0
 for (const r of runs) {
   const dir = join(root, 'videos')

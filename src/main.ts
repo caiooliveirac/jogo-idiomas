@@ -287,31 +287,39 @@ som.onclick = () => { setMuted(!muted); som.textContent = muted ? '🔇' : '🔊
 let last = performance.now()
 let lastEv = 0
 function frame(now: number) {
-  const dt = Math.min(0.05, (now - last) / 1000)
+  const frameDt = Math.min(0.25, Math.max(0, (now - last) / 1000))
   last = now
   const g = ref.current
   if (g) {
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
-    // câmera ao nordeste: "cima" na tela = sudoeste do mundo
-    if (dx || dz) nudge(g, { x: -dx + dz, z: -dx - dz }, dt)
-    if (bot && !vocabCtrl.isOpen()) {
-      // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
-      if (g.state.phase === 'dialogo') {
-        dialogSince += dt
-        if (dialogSince > 2.5 && !isSpeaking()) { botTick(g); dialogSince = 0 }
-      } else { dialogSince = 0; botTick(g) }
+    // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
+    let rem = frameDt
+    while (rem > 0) {
+      const dt = Math.min(0.05, rem)
+      rem -= dt
+      const prevPhase = g.state.phase
+      // câmera ao nordeste: "cima" na tela = sudoeste do mundo
+      if (dx || dz) nudge(g, { x: -dx + dz, z: -dx - dz }, dt)
+      if (bot && !vocabCtrl.isOpen()) {
+        // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
+        if (g.state.phase === 'dialogo') {
+          dialogSince += dt
+          if (dialogSince > 2.5 && !isSpeaking()) { botTick(g); dialogSince = 0 }
+        } else { dialogSince = 0; botTick(g) }
+      }
+      step(g, dt)
+      if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
-    step(g, dt)
     document.body.dataset.fase = g.state.phase
-    view.draw(g, dt)
+    view.draw(g, Math.min(0.05, frameDt))
     hud.update(g, view)
     stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() })
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
     if (nEv !== lastEv) { lastEv = nEv; saveHero(g) }
-  } else view.draw(idle, dt)
+  } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++
   requestAnimationFrame(frame)
 }
