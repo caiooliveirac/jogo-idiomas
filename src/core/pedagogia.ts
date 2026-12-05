@@ -32,8 +32,8 @@ export const MODALIDADES: Modalidade[] = [
   'escrita-curta',
 ]
 
-export type Assist = 'nenhuma' | 'glosa' | 'repetir' | 'devagar' | 'seta' | 'escolha-guiada'
-export const ASSISTS: Assist[] = ['nenhuma', 'glosa', 'repetir', 'devagar', 'seta', 'escolha-guiada']
+export type Assist = 'nenhuma' | 'glosa' | 'repetir' | 'devagar' | 'seta' | 'escolha-guiada' | 'painel'
+export const ASSISTS: Assist[] = ['nenhuma', 'glosa', 'repetir', 'devagar', 'seta', 'escolha-guiada', 'painel']
 
 export interface ChallengeLevelSpec {
   /** Apoio oferecido neste nível (ex.: seta, glosa, opções). */
@@ -138,6 +138,8 @@ export interface Evidence {
   t: number
   modalidade?: Modalidade
   producaoPropria?: boolean
+  /** Descrição factual para o cartão; não é usada para pontuar. */
+  detalhe?: string
   /** Marca eventos de mera conclusão narrativa sem evidência observável. */
   apenasConclusao?: boolean
 }
@@ -156,7 +158,7 @@ export interface EvidenceScore {
   exposicao: number
   /** Classificação pedagógica da evidência. */
   nivel: EvidenceTier
-  /** Fator multiplicativo das assistências usadas (0..1). */
+  /** 1 sem assistência, 0 com assistência (não é crédito de proficiência). */
   fatorAssistencia: number
   /** Assistências efetivas (sem 'nenhuma' e sem duplicatas). */
   assistsUsadas: Assist[]
@@ -231,14 +233,6 @@ export interface MigrateOptions {
   defaultLang?: string
   lexicon?: Word[]
   now?: number
-}
-
-const ASSIST_FACTOR: Record<Exclude<Assist, 'nenhuma'>, number> = {
-  repetir: 0.8,
-  devagar: 0.65,
-  'escolha-guiada': 0.5,
-  seta: 0.3,
-  glosa: 0.25,
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100
@@ -333,8 +327,7 @@ export function forecast(quest: QuestDef, level: Level): QuestForecast {
  * - Conclusão sem evidência (`apenasConclusao`): 0 demonstrado, 0 exposição.
  * - Tentativa incorreta (`!ok`): 0 demonstrado, 0.3 exposição (contato com feedback).
  * - Recuperação genuína sem assistência na 1ª tentativa: crédito pleno (1.0 demonstrado).
- * - Assistências reduzem o crédito multiplicativamente; reconhecimento assistido sobe exposição
- *   mas não sobe o perfil demonstrado igual à recuperação genuína.
+ * - Ajuda ou nova tentativa conta só como exposição, nunca como demonstração autônoma.
  */
 export function scoreEvidence(ev: Evidence): EvidenceScore {
   const assistsUsadas = [...new Set(ev.assists.filter((a): a is Exclude<Assist, 'nenhuma'> => a !== 'nenhuma'))]
@@ -346,24 +339,15 @@ export function scoreEvidence(ev: Evidence): EvidenceScore {
     return { demonstrado: 0, exposicao: 0.3, nivel: 'exposicao', fatorAssistencia: 0, assistsUsadas }
   }
 
-  let fatorAssistencia = 1
-  for (const a of assistsUsadas) {
-    fatorAssistencia *= ASSIST_FACTOR[a] ?? 0.5
+  const assistido = assistsUsadas.length > 0 || ev.producaoPropria === false
+  const pleno = !assistido && ev.firstTry
+  return {
+    demonstrado: pleno ? 1 : 0,
+    exposicao: 1,
+    nivel: pleno ? 'recuperacao-plena' : assistido ? 'reconhecimento-assistido' : 'exposicao',
+    fatorAssistencia: assistido ? 0 : 1,
+    assistsUsadas,
   }
-  fatorAssistencia = round2(fatorAssistencia)
-
-  const fatorTentativa = ev.firstTry ? 1 : 0.6
-  const demonstrado = round2(fatorTentativa * fatorAssistencia)
-  const exposicao = 1
-
-  let nivel: EvidenceTier
-  if (assistsUsadas.length === 0) {
-    nivel = ev.firstTry ? 'recuperacao-plena' : 'recuperacao-parcial'
-  } else {
-    nivel = 'reconhecimento-assistido'
-  }
-
-  return { demonstrado, exposicao, nivel, fatorAssistencia, assistsUsadas }
 }
 
 export function emptyLangProfile(): LangProfile {
@@ -499,7 +483,7 @@ export function pedagogicalReward(evidences: Evidence[], lang?: string): Pedagog
   } else if (recuperacoesPlenas > 0) {
     resumo = `${recuperacoesPlenas} recuperação(ões) sem assistência registrada(s) em ${totalEvidencias} evidência(s).`
   } else if (reconhecimentosAssistidos > 0) {
-    resumo = `${reconhecimentosAssistidos} reconhecimento(s) assistido(s): boa exposição; tente sem ajuda para crédito pleno.`
+    resumo = `${reconhecimentosAssistidos} reconhecimento(s) assistido(s): boa exposição; tente sem ajuda para demonstrar.`
   } else {
     resumo = `${totalEvidencias} evidência(s) de exposição registrada(s).`
   }

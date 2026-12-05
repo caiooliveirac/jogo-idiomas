@@ -83,36 +83,16 @@ describe('evidência, assistência e separação do XP RPG', () => {
     ...over,
   })
 
-  it('assistência reduz estritamente o crédito; reconhecimento assistido conta como exposição e não sobe igual', () => {
-    const pleno = scoreEvidence(baseEv({ assists: ['nenhuma'] }))
-    const repetir = scoreEvidence(baseEv({ assists: ['repetir'] }))
-    const devagar = scoreEvidence(baseEv({ assists: ['devagar'] }))
-    const guiada = scoreEvidence(baseEv({ assists: ['escolha-guiada'] }))
-    const seta = scoreEvidence(baseEv({ assists: ['seta'] }))
-    const glosa = scoreEvidence(baseEv({ assists: ['glosa'] }))
-    const glosaGuiada = scoreEvidence(baseEv({ assists: ['glosa', 'escolha-guiada'] }))
-    const segundaTentativa = scoreEvidence(baseEv({ firstTry: false, assists: ['nenhuma'] }))
-
-    expect(pleno.nivel).toBe('recuperacao-plena')
-    expect(pleno.demonstrado).toBe(1)
-    expect(repetir.demonstrado).toBeLessThan(pleno.demonstrado)
-    expect(devagar.demonstrado).toBeLessThan(repetir.demonstrado)
-    expect(guiada.demonstrado).toBeLessThan(devagar.demonstrado)
-    expect(seta.demonstrado).toBeLessThan(guiada.demonstrado)
-    expect(glosa.demonstrado).toBeLessThan(seta.demonstrado)
-    expect(glosaGuiada.demonstrado).toBeLessThan(glosa.demonstrado)
-    expect(segundaTentativa.demonstrado).toBeLessThan(pleno.demonstrado)
-
-    // Reconhecimento assistido conta como exposição (= 1) mas não dá crédito pleno
-    expect(glosaGuiada.nivel).toBe('reconhecimento-assistido')
-    expect(glosaGuiada.exposicao).toBe(1)
-    expect(glosaGuiada.demonstrado).toBeLessThan(0.2)
-
-    // Perfil sobe muito mais com recuperação genuína do que com reconhecimento assistido
-    const pPleno = applyEvidence(emptyLangProfile(), baseEv({ assists: ['nenhuma'] }))
-    const pAssist = applyEvidence(emptyLangProfile(), baseEv({ assists: ['glosa', 'escolha-guiada'] }))
-    expect(pPleno.fala.demonstrado).toBeGreaterThan(pAssist.fala.demonstrado * 5)
-    expect(pAssist.fala.exposicao).toBe(1)
+  it('toda ajuda, escolha guiada, cópia e nova tentativa contam só como exposição', () => {
+    expect(scoreEvidence(baseEv()).demonstrado).toBe(1)
+    for (const assist of ASSISTS.filter(a => a !== 'nenhuma')) {
+      const ev = baseEv({ assists: [assist] })
+      expect(scoreEvidence(ev)).toMatchObject({ demonstrado: 0, exposicao: 1, nivel: 'reconhecimento-assistido' })
+      expect(applyEvidence(emptyLangProfile(), ev).fala.demonstrado).toBe(0)
+      expect(pedagogicalReward([ev]).demonstradoPorSkill).toEqual({})
+    }
+    expect(scoreEvidence(baseEv({ firstTry: false })).demonstrado).toBe(0)
+    expect(scoreEvidence(baseEv({ producaoPropria: false })).demonstrado).toBe(0)
   })
 
   it('conclusão sem evidência não sobe o perfil e recompensa pedagógica fica zerada', () => {
