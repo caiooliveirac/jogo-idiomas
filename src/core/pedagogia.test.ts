@@ -308,7 +308,7 @@ describe('persistência versionada (saveV / migrate) e isolamento por idioma', (
     expect(migratedFull.lenaAmiga).toBe(true)
     expect(migratedFull.vocab.entries['de:tüte'].pt).toBe('o saquinho')
     expect(migratedFull.vocab.entries['de:tüte'].intervaloDias).toBe(0)
-    expect(migratedFull.vocab.entries['de:boot'].intervaloDias).toBe(2)
+    expect(migratedFull.vocab.entries['de:boot'].intervaloDias).toBe(0)
     expect(toReview(migratedFull.vocab, 5, 1000)).toContain('die Tüte')
     expect(toReview(migratedFull.lex, 5, 1000)).toContain('die Tüte')
     // XP/stats do save antigo NÃO viram proficiência demonstrada!

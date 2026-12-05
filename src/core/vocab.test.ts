@@ -6,7 +6,7 @@ import { freiburg } from '../content/freiburg.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import {
   DAY_MS, emptyVocabStore, lexToVocab, lookup, mergeVocab,
-  normalizeTerm, review, saveWord, vocabKey, vocabToLex, dueWords,
+  normalizeTerm, normalizeVocabStore, review, saveWord, vocabKey, vocabToLex, dueWords,
 } from './vocab.ts'
 import { mergeLex, noteChoice, noteHeard, noteSaid, toReview, type Lex } from './lexicon.ts'
 
@@ -152,4 +152,38 @@ describe('integração unificada com lexicon.ts (sem SRS paralelo)', () => {
     const mergedStore = mergeVocab(store, store2)
     expect(Object.keys(mergedStore.entries)).toEqual(expect.arrayContaining(['de:tüte', 'de:brezel']))
   })
+})
+
+it('normaliza Unicode, caixa, artigo e código de idioma sem perder acentos', () => {
+  expect(vocabKey(' DE ', '  DIE Tu\u0308te ')).toBe('de:tüte')
+  expect(vocabKey('fr', ' L’ ALLEMAND ')).toBe('fr:allemand')
+  expect(vocabKey('de', 'Tute')).not.toBe(vocabKey('de', 'Tüte'))
+})
+
+it('encontros não salvam automaticamente e consulta não muda vencimento', () => {
+  const store = emptyVocabStore()
+  saveWord(store, { lang: 'de', termo: 'Boot', contexto: 'grito', fonte: 'dialogo', now: 1, saved: false })
+  expect(dueWords(store, { now: 10 })).toHaveLength(0)
+  const e = saveWord(store, { lang: 'de', termo: 'das Boot', contexto: 'quest', fonte: 'quest', now: 10 })
+  expect(dueWords(store, { now: 10 })).toEqual([e])
+  review(store, e.key, 'recuperou', { now: 20 })
+  const due = e.due
+  saveWord(store, { lang: 'de', termo: 'BOOT', contexto: 'painel', fonte: 'quest', now: 30, saved: false })
+  review(store, e.key, 'reconheceu-assistido', { now: 30 })
+  expect(e.due).toBe(due)
+})
+
+it('migração preserva contagem de escolhas antigas sem inventar recuperação', () => {
+  const e = lexToVocab({ 'das Boot': { heard: 4, understood: 3, said: 9, last: 70 } }, 'de', freiburg.lexicon, 1000).entries['de:boot']
+  expect(e).toMatchObject({ heard: 4, understood: 3, said: 9, recuperacoes: 0, intervaloDias: 0, due: 1000 })
+})
+
+it('normalização de save com aliases conserva os dois históricos', () => {
+  const store = emptyVocabStore()
+  const e = saveWord(store, { lang: 'de', termo: 'das Boot', contexto: 'fala', fonte: 'dialogo', now: 1 })
+  const alias = { ...e, termo: ' BOOT ', heard: 2, encontros: [{ t: 2, contexto: 'quest', fonte: 'quest' as const }] }
+  const clean = normalizeVocabStore({ v: 1, entries: { a: e, b: alias } })
+  expect(Object.keys(clean.entries)).toEqual(['de:boot'])
+  expect(clean.entries['de:boot'].heard).toBe(3)
+  expect(clean.entries['de:boot'].encontros).toHaveLength(2)
 })
