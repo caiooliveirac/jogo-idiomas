@@ -111,12 +111,12 @@ const round2 = (n: number) => Math.round(n * 100) / 100
 
 /** Limpa espaços e pontuação nas bordas sem perder o artigo. */
 export function cleanTerm(termo: string): string {
-  return termo.normalize('NFC').replace(/’/g, "'").trim().replace(EDGE_PUNCT, '').replace(/\s+/g, ' ').trim()
+  return termo.normalize('NFC').trim().replace(EDGE_PUNCT, '').replace(/\s+/g, ' ').trim()
 }
 
 /** Normaliza caixa, artigo inicial e espaços para deduplicação consistente por idioma. */
 export function normalizeTerm(termo: string, lang?: string): string {
-  const cleaned = cleanTerm(termo).toLowerCase()
+  const cleaned = cleanTerm(termo).toLowerCase().replace(/’/g, "'")
   if (!cleaned) return ''
   const rx = lang ? (ARTICLES[lang.trim().toLowerCase()] ?? ALL_ARTICLES) : ALL_ARTICLES
   const stripped = cleaned.replace(rx, '').trim()
@@ -124,7 +124,7 @@ export function normalizeTerm(termo: string, lang?: string): string {
 }
 
 export function hasLeadingArticle(termo: string, lang?: string): boolean {
-  const cleaned = cleanTerm(termo).toLowerCase()
+  const cleaned = cleanTerm(termo).toLowerCase().replace(/’/g, "'")
   const rx = lang ? (ARTICLES[lang.trim().toLowerCase()] ?? ALL_ARTICLES) : ALL_ARTICLES
   return rx.test(cleaned) && cleaned.replace(rx, '').trim().length > 0
 }
@@ -361,8 +361,10 @@ export function lexToVocab(lex: Lex, lang: string, lexiconWords: Word[] = [], no
 
     const existing = store.entries[key]
     if (existing) {
-      if (!hasLeadingArticle(existing.termo, normLang) && hasLeadingArticle(term, normLang)) existing.termo = cleanTerm(term)
+      if (w) existing.termo = w.de
+      else if (!hasLeadingArticle(existing.termo, normLang) && hasLeadingArticle(term, normLang)) existing.termo = cleanTerm(term)
       if (!existing.pt && w?.pt) existing.pt = w.pt
+      existing.saved ||= log.saved !== false
       existing.heard += heard
       existing.understood += understood
       existing.said += said
@@ -380,7 +382,7 @@ export function lexToVocab(lex: Lex, lang: string, lexiconWords: Word[] = [], no
       termo: w?.de ?? (cleanTerm(term) || term),
       pt: w?.pt ?? '',
       encontros: [{ t: last || now, contexto: `Save anterior (lex): ${term}`, fonte: 'migracao' }],
-      saved: true,
+      saved: log.saved !== false,
       heard,
       understood,
       said,
@@ -410,6 +412,7 @@ export function vocabToLex(store: VocabStore, lang?: string): Lex {
       prev.last = Math.max(prev.last, e.ultimo)
       prev.interval = Math.max(prev.interval ?? 0, e.intervaloDias)
       prev.due = Math.min(prev.due ?? e.due, e.due)
+      prev.saved ||= e.saved
     } else {
       out[e.termo] = {
         heard: e.heard,
@@ -418,6 +421,7 @@ export function vocabToLex(store: VocabStore, lang?: string): Lex {
         last: e.ultimo,
         interval: e.intervaloDias,
         due: e.due,
+        saved: e.saved,
       }
     }
   }

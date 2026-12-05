@@ -6,7 +6,7 @@ import { normalizeHero, type Hero } from './rpg.ts'
 import type { Lex } from './lexicon.ts'
 import {
   cloneVocabStore, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
-  normalizeVocabStore, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
+  normalizeVocabStore, normalizeTerm, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
 } from './vocab.ts'
 
 export const CHALLENGE_SCHEMA = 1 as const
@@ -20,6 +20,7 @@ export type Modalidade =
   | 'escolha-dialogo'
   | 'cloze'
   | 'escuta-identificar'
+  | 'leitura-identificar'
   | 'leitura-placa'
   | 'fala-livre'
   | 'escrita-curta'
@@ -27,6 +28,7 @@ export const MODALIDADES: Modalidade[] = [
   'escolha-dialogo',
   'cloze',
   'escuta-identificar',
+  'leitura-identificar',
   'leitura-placa',
   'fala-livre',
   'escrita-curta',
@@ -54,6 +56,8 @@ export interface ChallengeContext {
   evento?: string
   /** Resumo narrativo curto para exibição antes/depois. */
   cena?: string
+  npc?: string
+  fimFlags?: string[]
 }
 
 export interface ChallengeEvidenceSpec {
@@ -80,6 +84,8 @@ export interface ChallengeDef {
   assistPermitida: Assist[]
   /** Termos-chave esperados neste desafio (formas canônicas do lexicon). */
   vocabAlvo?: string[]
+  oportunidades?: Partial<Record<Skill, number>>
+  interesse?: { id: string; titulo: string; detalhe: string }
 }
 
 export interface QuestDef {
@@ -148,7 +154,6 @@ export type EvidenceTier =
   | 'sem-evidencia'
   | 'exposicao'
   | 'reconhecimento-assistido'
-  | 'recuperacao-parcial'
   | 'recuperacao-plena'
 
 export interface EvidenceScore {
@@ -232,6 +237,8 @@ export interface SaveInput {
 export interface MigrateOptions {
   defaultLang?: string
   lexicon?: Word[]
+  /** Lex legado era global; repartir entradas reconhecíveis sem usar a cidade do herói. */
+  legacyLexicons?: Record<string, Word[]>
   now?: number
 }
 
@@ -275,7 +282,8 @@ export function forecast(quest: QuestDef, level: Level): QuestForecast {
   }
   for (const s of SKILLS) {
     const declared = quest.oportunidades[s]
-    if (typeof declared === 'number' && declared > 0) porSkill[s] = declared
+    if (typeof declared === 'number' && declared >= 0) porSkill[s] = declared
+    else porSkill[s] = quest.desafios.reduce((sum, d) => sum + (d.oportunidades?.[s] ?? 0), 0)
   }
   const bySkillChallenges: Record<Skill, string[]> = {
     leitura: [], escuta: [], fala: [], escrita: [], gramatica: [], vocabulario: [],
@@ -339,7 +347,9 @@ export function scoreEvidence(ev: Evidence): EvidenceScore {
     return { demonstrado: 0, exposicao: 0.3, nivel: 'exposicao', fatorAssistencia: 0, assistsUsadas }
   }
 
-  const assistido = assistsUsadas.length > 0 || ev.producaoPropria === false
+  const assistido = assistsUsadas.length > 0 || ev.producaoPropria === false ||
+    ev.modalidade === 'escolha-dialogo' ||
+    ((ev.modalidade === 'fala-livre' || ev.modalidade === 'escrita-curta') && ev.producaoPropria !== true)
   const pleno = !assistido && ev.firstTry
   return {
     demonstrado: pleno ? 1 : 0,
@@ -560,7 +570,7 @@ export function rankQuests(quests: QuestDef[], prio: Priorities, level: Level): 
 
 /** Serializa estado versionado (perfil, vocab e metadados) para string JSON sem depender de localStorage. */
 export function saveV(input: SaveInput): string {
-  const vocab = input.vocab ? normalizeVocabStore(input.vocab) : emptyVocabStore()
+  const vocab = input.vocab ? normalizeVocabStore(input.vocab) : lexToVocab(input.lex ?? {}, 'de')
   const profile = normalizeProfiles(input.profile)
   const lex = input.lex ? { ...input.lex } : vocabToLex(vocab)
   const payload: SavedState = {
@@ -612,12 +622,58 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     : []
 
   if (version < SAVE_VERSION) {
-    // Migração do formato legado `{ visitas, lenaAmiga, lex, hero }` (v1 sem campo `v`).
-    const fromLex = lexToVocab(rawLex, defaultLang, opts.lexicon, opts.now ?? 0)
-    const vocab = obj.vocab ? mergeVocab(fromLex, normalizeVocabStore(obj.vocab)) : fromLex
+    // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos
+    // permanecem no idioma de origem (de por padrão), sem descartar contadores.
+    const lexicons = opts.legacyLexicons ?? { [defaultLang]: opts.lexicon ?? [] }
+    const byLang: Record<string, Lex> = {}
+    for (const [term, log] of Object.entries(rawLex)) {
+      const hits = Object.entries(lexicons).filter(([lang, words]) =>
+        words.some(w => normalizeTerm(w.de, lang) === normalizeTerm(term, lang)))
+      const lang = hits.length === 1 ? hits[0][0] : defaultLang
+      ;(byLang[lang] ??= {})[term] = log
+    }
+    let vocab = emptyVocabStore()
+    for (const [lang, lex] of Object.entries(byLang)) {
+      vocab = mergeVocab(vocab, lexToVocab(lex, lang, lexicons[lang], opts.now ?? 0))
+    }
+    // A UI intermediária da integração (t2, não publicada) usou byLang. Preserva
+    // palavras salvas/consultas, mas sua seleção assistida não prova recuperação.
+    const old = obj.vocab as { byLang?: Record<string, Record<string, {
+      term: string; pt: string; context?: string; contextPt?: string; saved?: boolean; savedAt?: number;
+      assistedLookups?: number; retrievals?: number; exposures?: number;
+    }>> } | undefined
+    if (old?.byLang) {
+      for (const [lang, bag] of Object.entries(old.byLang)) for (const e of Object.values(bag ?? {})) {
+        if (!e || typeof e.term !== 'string') continue
+        const entry = Object.values(lexToVocab({
+          [e.term]: { heard: 0, understood: 0, said: Number(e.retrievals) || 0, last: e.savedAt ?? opts.now ?? 0 },
+        }, lang, lexicons[lang], opts.now ?? 0).entries)[0]
+        if (!entry) continue
+        const key = entry.key
+        const legacy = vocab.entries[key]
+        entry.saved = Boolean(e.saved || legacy?.saved)
+        entry.pt = e.pt || entry.pt
+        entry.reconhecimentos = Math.max(0, Number(e.assistedLookups) || 0)
+        entry.encontros.push({ t: e.savedAt ?? opts.now ?? 0, contexto: `${e.context ?? ''}${e.contextPt ? ' · ' + e.contextPt : ''} (registro t2: ${Number(e.exposures) || 0} exposições)`, fonte: 'migracao' })
+        // Mantém atividade histórica, jamais transforma "retrievals" da ponte em proficiência.
+        vocab = mergeVocab(vocab, { v: vocab.v, entries: { [key]: entry } })
+      }
+    } else if (obj.vocab) vocab = mergeVocab(vocab, normalizeVocabStore(obj.vocab))
     const profile = normalizeProfiles(obj.profile)
-    const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab, defaultLang)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses }
+    const oldPed = obj.pedagogia as { byLang?: Record<string, { skills?: unknown }>; activePriorities?: unknown[] } | undefined
+    if (oldPed?.byLang && !obj.profile) {
+      for (const [lang, p] of Object.entries(oldPed.byLang)) {
+        const lp = normalizeLangProfile(p?.skills)
+        for (const sk of SKILLS) {
+          lp[sk].exposicao = Math.max(lp[sk].exposicao, lp[sk].demonstrado)
+          lp[sk].demonstrado = 0
+        }
+        profile[lang.trim().toLowerCase()] = lp
+      }
+    }
+    const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
+    const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active])] }
   }
 
   const vocab = obj.vocab

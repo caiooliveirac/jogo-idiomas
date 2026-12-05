@@ -187,3 +187,24 @@ it('normalização de save com aliases conserva os dois históricos', () => {
   expect(clean.entries['de:boot'].heard).toBe(3)
   expect(clean.entries['de:boot'].encontros).toHaveLength(2)
 })
+
+it('a projeção Lex não oferece termo não salvo nem exclui palavra vencida só por cliques anteriores', () => {
+  const store = emptyVocabStore()
+  saveWord(store, { lang: 'de', termo: 'die Tüte', contexto: 'fala', fonte: 'dialogo', saved: false, now: 1000 })
+  const boot = saveWord(store, { lang: 'de', termo: 'das Boot', contexto: 'quest', fonte: 'quest', now: 1000 })
+  boot.said = 8 // uso guiado no histórico, não recuperação
+  expect(toReview(store, 10, 2000)).toEqual(['das Boot'])
+  expect(toReview(vocabToLex(store), 10, 2000)).toEqual(['das Boot'])
+})
+
+it('referências de clipes reproduzíveis têm arquivo real; a busca não escolhe áudio ausente', () => {
+  const root = join(process.cwd(), 'public/voz')
+  const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')) as {
+    clips: Array<{ id: string; file: string; bytes?: number; sha256?: string }>
+  }
+  const ready = manifest.clips.filter(c => (c.bytes ?? 0) > 0 && c.sha256)
+  for (const c of ready) expect(readFileSync(join(root, c.file)).length).toBe(c.bytes)
+  const manifestIds = new Set(ready.map(c => c.id))
+  expect(lookup(freiburg, 'Brezel', { level: 'B1', manifestIds }).audio?.clipId).toBe('hug-zjgggl')
+  expect(lookup(freiburg, 'Boot', { manifestIds }).audio).toBeNull()
+})

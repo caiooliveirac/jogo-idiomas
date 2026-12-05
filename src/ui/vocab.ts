@@ -1,13 +1,8 @@
 // Vocabulário tocável (issue #3): transforma palavras/expressões do lexicon em botões acessíveis
 // e exibe painel com significado, contexto, áudio (só quando há mp3) e salvamento sem duplicatas.
 import type { LevelTuning, Line, Word } from '../core/types.ts'
-import {
-  recordLookup,
-  saveWord,
-  type ProfileStore,
-  type VocabEntry,
-  type VocabStore,
-} from './pedagogia-bridge.ts'
+import type { VocabEntry, VocabSource } from '../core/vocab.ts'
+
 
 export function esc(s: string): string {
   return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
@@ -113,6 +108,7 @@ export interface VocabPanelView {
   gloss: LevelTuning['gloss']
   translationRevealed: boolean
   hasAudio: boolean
+  audioContext?: string
   saved: boolean
   duplicateNotice: boolean
   assistedLookups: number
@@ -165,6 +161,7 @@ export function renderVocabPanel(v: VocabPanelView): string {
       <button type="button" class="vocab-fechar alvo-toque" data-vocab-action="close" aria-label="Fechar painel de vocabulário">✕</button>
     </div>
     ${v.gloss === 'ajuda' && !showPt ? `<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>${ptBlock}` : `${ptBlock}<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>`}
+    ${v.hasAudio && v.audioContext && v.audioContext !== v.context ? `<p class="hint">Áudio de outra fala: <span lang="${esc(v.lang)}">${esc(v.audioContext)}</span></p>` : ''}
     ${showCtxPt && v.contextPt ? `<p class="vocab-contexto-pt">${esc(v.contextPt)}</p>` : ''}
     <div class="vocab-acoes">
       ${audioBtn}
@@ -183,6 +180,10 @@ export interface OpenVocabRequest {
   contextPt?: string
   line?: Line
   hasAudio: boolean
+  fonte: VocabSource
+  challengeId?: string
+  /** Resumo de missão já concluída não contamina o próximo desafio. */
+  retrospectivo?: boolean
 }
 
 export interface VocabController {
@@ -193,22 +194,25 @@ export interface VocabController {
 
 export interface VocabControllerDeps {
   container: HTMLElement
-  store: VocabStore
-  profile: ProfileStore
   onPlayAudio(line: Line): void
-  onRevealTranslation?(word: Word): void
-  onSave?(word: Word, res: { added: boolean; duplicate: boolean; entry: VocabEntry }): void
-  onLookup?(word: Word, entry: VocabEntry): void
+  onRevealTranslation?(req: OpenVocabRequest): void
+  onSave(req: OpenVocabRequest): { entry: VocabEntry; duplicate: boolean }
+  onLookup(req: OpenVocabRequest): VocabEntry
 }
 
 /** Controlador DOM do painel de vocabulário, reaproveitado por falas, missões e resumos. */
 export function createVocabController(deps: VocabControllerDeps): VocabController {
   let active: (OpenVocabRequest & { translationRevealed: boolean; duplicateNotice: boolean; entry: VocabEntry }) | null = null
 
+  let previousFocus: HTMLElement | null = null
   function paint() {
+    const action = (document.activeElement as HTMLElement | null)?.dataset.vocabAction
     if (!active) {
       deps.container.hidden = true
       deps.container.innerHTML = ''
+      const target = previousFocus
+      previousFocus = null
+      if (target?.isConnected) requestAnimationFrame(() => target.focus())
       return
     }
     const view: VocabPanelView = {
@@ -220,13 +224,17 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
       gloss: active.gloss,
       translationRevealed: active.translationRevealed,
       hasAudio: active.hasAudio && Boolean(active.line),
+      audioContext: active.line?.de,
       saved: active.entry.saved,
       duplicateNotice: active.duplicateNotice,
-      assistedLookups: active.entry.assistedLookups,
-      retrievals: active.entry.retrievals,
+      assistedLookups: active.entry.reconhecimentos,
+      retrievals: active.entry.recuperacoes,
     }
     deps.container.innerHTML = renderVocabPanel(view)
     deps.container.hidden = false
+    const focus = deps.container.querySelector<HTMLElement>(`[data-vocab-action="${action ?? 'close'}"]`)
+      ?? deps.container.querySelector<HTMLElement>('[data-vocab-action="close"]')
+    focus?.focus()
 
     deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="close"]')?.addEventListener('click', () => close())
     deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="audio"]')?.addEventListener('click', () => {
@@ -235,36 +243,27 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
     deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="reveal"]')?.addEventListener('click', () => {
       if (!active || active.translationRevealed) return
       active.translationRevealed = true
-      deps.onRevealTranslation?.(active.word)
+      deps.onRevealTranslation?.(active)
       paint()
     })
     deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="save"]')?.addEventListener('click', () => {
       if (!active) return
-      const res = saveWord(deps.store, active.lang, active.word, {
-        context: active.context,
-        contextPt: active.contextPt,
-        speaker: active.line?.who,
-      })
+      const res = deps.onSave(active)
       active.entry = res.entry
       active.duplicateNotice = res.duplicate
-      deps.onSave?.(active.word, res)
       paint()
     })
   }
 
   function open(req: OpenVocabRequest) {
-    const entry = recordLookup(deps.store, req.lang, req.word, {
-      context: req.context,
-      contextPt: req.contextPt,
-      speaker: req.line?.who,
-    }, deps.profile)
+    if (!active) previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const entry = deps.onLookup(req)
     active = {
       ...req,
       translationRevealed: req.gloss !== 'ajuda',
       duplicateNotice: false,
       entry,
     }
-    deps.onLookup?.(req.word, entry)
     paint()
   }
 

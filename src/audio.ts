@@ -16,11 +16,13 @@ export async function loadVoices() {
     if (!r.ok) throw new Error(String(r.status))
     const m = await r.json() as { clips: { id: string; bytes?: number; sha256?: string }[] }
     // Só considera disponíveis os clipes que já têm mp3 gerado (bytes/sha256 no manifesto).
-    known = new Set(m.clips.filter(c => (c.bytes ?? 0) > 0 || Boolean(c.sha256)).map(c => c.id))
+    known = new Set(m.clips.filter(c => (c.bytes ?? 0) > 0 && Boolean(c.sha256)).map(c => c.id))
   } catch { known = new Set() }
 }
 
 /** Confere se a fala tem áudio pré-gravado disponível no manifesto. */
+export const availableVoiceIds = (): ReadonlySet<string> => known ?? new Set()
+
 export function hasAudio(line: Pick<Line, 'who' | 'de'>): boolean {
   return Boolean(known?.has(clipId(line)))
 }

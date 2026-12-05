@@ -5,29 +5,29 @@ import {
   LANG_SKILLS,
   SKILL_SHORT,
   computePedagogicalReward,
+  evidenceGroups,
+  challengeForecast,
   isChallengeDone,
   langDisplayName,
-  type AssistKind,
+
   type ChallengeDef,
   type ChoiceReason,
   type LangSkill,
   type QuestEvidence,
 } from './pedagogia-bridge.ts'
+import type { Assist } from '../core/pedagogia.ts'
 import { esc, renderVocabText } from './vocab.ts'
 
-const ASSIST_LABEL: Record<AssistKind, string> = {
-  glosa: 'tradução aberta',
-  lento: 'áudio mais devagar',
-  repetir: 'pedido de repetição',
-  painel: 'consulta no painel',
-  erro: 'tentativa extra',
+const ASSIST_LABEL: Record<Assist, string> = {
+  nenhuma: '', glosa: 'tradução aberta', devagar: 'áudio mais devagar', repetir: 'pedido de repetição',
+  painel: 'consulta no painel', seta: 'seta', 'escolha-guiada': 'escolha guiada',
 }
 
 /** Formata a previsão em bolinhas fáceis de ler em uma olhada (ex.: "Escuta ●●○ · Leitura ●○○"). */
-export function formatForecastDots(forecast: Partial<Record<LangSkill, 1 | 2 | 3>>): { text: string; aria: string } {
+export function formatForecastDots(forecast: Partial<Record<LangSkill, number>>): { text: string; aria: string } {
   const entries = LANG_SKILLS
     .filter(sk => (forecast[sk] ?? 0) > 0)
-    .map(sk => [sk, forecast[sk]!] as const)
+    .map(sk => [sk, Math.min(3, forecast[sk]!)] as const)
     .sort((a, b) => b[1] - a[1])
 
   const text = entries
@@ -58,11 +58,16 @@ export interface ForecastCardOpts {
  */
 export function renderForecastCard(opts: ForecastCardOpts): string {
   const { challenge, level, lexicon, reason, highlighted, priorityLabels = [], allChallenges = [], doneFlags = [] } = opts
-  const dots = formatForecastDots(challenge.forecast)
+  const fc = challengeForecast(challenge, level)
+  const dots = formatForecastDots(fc.porSkill)
+  const modalityLabel = challenge.modalidade === 'leitura-identificar' ? 'Leitura + ação'
+    : challenge.modalidade === 'fala-livre' ? 'Produção livre (texto / voz)' : 'Diálogo guiado'
+  const done = isChallengeDone(challenge, doneFlags)
+  const corridaAguardando = challenge.id === 'corrida-baechle' && !doneFlags.includes('reencontro')
   const langName = langDisplayName(challenge.lang)
 
-  const narrativeHtml = renderVocabText(challenge.narrative, lexicon, {
-    context: challenge.narrative,
+  const narrativeHtml = renderVocabText((challenge.contexto.cena ?? ''), lexicon, {
+    context: (challenge.contexto.cena ?? ''),
     source: `missao:${challenge.id}`,
   })
 
@@ -70,7 +75,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
     ? `<div class="missao-lista" role="tablist" aria-label="Missões disponíveis nesta cidade">${allChallenges.map(c => {
       const done = isChallengeDone(c, doneFlags)
       const active = c.id === challenge.id
-      return `<button type="button" class="missao-tab alvo-toque${active ? ' on' : ''}${done ? ' feita' : ''}" data-missao-action="select" data-challenge="${esc(c.id)}" aria-pressed="${active}">${done ? '✓ ' : ''}${esc(c.title)}</button>`
+      return `<button type="button" class="missao-tab alvo-toque${active ? ' on' : ''}${done ? ' feita' : ''}" data-missao-action="select" data-challenge="${esc(c.id)}" aria-pressed="${active}">${done ? '✓ ' : ''}${esc(c.titulo)}</button>`
     }).join('')}</div>`
     : ''
 
@@ -78,28 +83,30 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
     ? `<p class="missao-destaque">★ Combina com sua prioridade${priorityLabels.length ? `: ${esc(priorityLabels.join(', '))}` : ''}</p>`
     : ''
 
-  return `<div class="card missao-card" role="dialog" aria-modal="false" aria-label="${esc(`Previsão da missão: ${challenge.title}`)}">
+  return `<div class="card missao-card" role="dialog" aria-modal="false" aria-label="${esc(`Previsão da missão: ${challenge.titulo}`)}">
     <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar cartão da missão">✕</button>
-    <p class="missao-kicker">Antes da missão · ${esc(challenge.modalityLabel)}</p>
+    <p class="missao-kicker">Antes da missão · ${esc(modalityLabel)}</p>
     ${switcher}
     ${highlightHtml}
-    <h2>${esc(challenge.title)}</h2>
+    <h2>${esc(challenge.titulo)}</h2>
     <p class="missao-previsao" aria-label="${esc(dots.aria)}"><strong>Oportunidades:</strong> ${esc(dots.text)}</p>
     <p class="missao-texto">${narrativeHtml}</p>
-    <p class="missao-mecanismo"><small>${esc(challenge.mechanism)} ${esc(challenge.levelNote[level])}</small></p>
+    <p class="missao-mecanismo"><small>${esc(challenge.mecanismo)} ${esc(challenge.porNivel[level].suporte + " " + challenge.porNivel[level].complexidade)}</small></p>
     <div class="missao-motivos" role="group" aria-label="Motivo de escolha da missão">
       <button type="button" class="motivo-btn alvo-toque${reason === 'interesse' ? ' on' : ''}" data-missao-action="reason" data-reason="interesse" aria-pressed="${reason === 'interesse'}">
         <b>Escolher por interesse</b>
-        <small>${esc(challenge.interestDetail)}</small>
+        <small>${esc(challenge.interesse?.detalhe ?? '')}</small>
       </button>
       <button type="button" class="motivo-btn alvo-toque${reason === 'habilidade' ? ' on' : ''}" data-missao-action="reason" data-reason="habilidade" aria-pressed="${reason === 'habilidade'}">
         <b>Fortalecer habilidade</b>
-        <small>${esc(challenge.skillDetail)}</small>
+        <small>${esc(fc.principais.map(s => SKILL_SHORT[s]).join(", "))}</small>
       </button>
     </div>
     <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
     <div class="missao-acoes">
-      <button type="button" class="missao-ir alvo-toque" data-missao-action="start" data-challenge="${esc(challenge.id)}">Ir para esta missão</button>
+      ${done ? '<p class="hint">Missão concluída nesta visita. Uma nova visita permite jogar novamente.</p>' : corridaAguardando
+        ? '<p class="hint">A corrida acontece no reencontro, depois do barco e da padaria. Passeie para longe da fonte e volte quando a Lena chamar.</p>'
+        : `<button type="button" class="missao-ir alvo-toque" data-missao-action="start" data-challenge="${esc(challenge.id)}">Ir para esta missão</button>`}
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
     </div>
     <p class="hint">Todas as missões continuam abertas — nenhuma aventura fica trancada pelo nível.</p>
@@ -122,18 +129,19 @@ export interface EvidenceCardOpts {
 export function renderEvidenceCard(opts: EvidenceCardOpts): string {
   const { challenge, evidence, lexicon, nextChallenge, standalone = true } = opts
   const reward = computePedagogicalReward(evidence)
+  const { unassisted, assisted } = evidenceGroups(evidence)
   const langName = langDisplayName(evidence.lang)
 
-  const unassistedRows = evidence.unassisted.length
-    ? evidence.unassisted.map(item => `<li><span class="ev-tag ok">${esc(SKILL_SHORT[item.skill])}</span> ${renderVocabText(item.detail, lexicon, { context: item.detail, source: `evidencia:${challenge.id}` })}</li>`).join('')
+  const unassistedRows = unassisted.length
+    ? unassisted.map(item => `<li><span class="ev-tag ok">${esc(SKILL_SHORT[item.skill])}</span> ${renderVocabText(item.detalhe ?? "", lexicon, { context: item.detalhe ?? "", source: `evidencia:${challenge.id}` })}</li>`).join('')
     : '<li class="ev-vazio">Nenhuma evidência sem ajuda registrada ainda (usou apoio ou não houve turno autônomo).</li>'
 
-  const assistedRows = evidence.assisted.length
-    ? evidence.assisted.map(item => `<li><span class="ev-tag ajuda">${esc(SKILL_SHORT[item.skill])}</span> ${renderVocabText(item.detail, lexicon, { context: item.detail, source: `evidencia:${challenge.id}` })}${item.assistKind ? ` <small>(${esc(ASSIST_LABEL[item.assistKind])})</small>` : ''}</li>`).join('')
-    : '<li class="ev-vazio">Nenhum apoio usado neste desafio.</li>'
+  const assistedRows = assisted.length
+    ? assisted.map(item => `<li><span class="ev-tag ajuda">${esc(SKILL_SHORT[item.skill])}</span> ${renderVocabText(item.detalhe ?? "", lexicon, { context: item.detalhe ?? "", source: `evidencia:${challenge.id}` })}${` <small>(${esc([...item.assists.map(a => ASSIST_LABEL[a]).filter(Boolean), ...(!item.firstTry ? ['tentativa extra'] : []), ...(!item.ok ? ['resposta incorreta'] : [])].join(', ') || 'exposição')})</small>`}</li>`).join('')
+    : '<li class="ev-vazio">Nenhuma resposta com apoio ou tentativa extra registrada.</li>'
 
   const savedRows = evidence.savedWords.length
-    ? evidence.savedWords.map(w => `<li><b>${esc(w.term)}</b> <small>${esc(w.pt)}</small></li>`).join('')
+    ? evidence.savedWords.map(w => `<li><b>${renderVocabText(w.term, lexicon, { source: `evidencia:${challenge.id}` })}</b></li>`).join('')
     : '<li class="ev-vazio">Nenhuma palavra salva neste desafio. Toque em qualquer palavra das falas para salvar.</li>'
 
   const reasonTxt = evidence.reason === 'habilidade'
@@ -142,15 +150,15 @@ export function renderEvidenceCard(opts: EvidenceCardOpts): string {
 
   const footer = standalone
     ? `<div class="missao-acoes">
-        ${nextChallenge ? `<button type="button" class="missao-ir alvo-toque" data-missao-action="preview" data-challenge="${esc(nextChallenge.id)}">Ver previsão: ${esc(nextChallenge.title)}</button>` : ''}
+        ${nextChallenge ? `<button type="button" class="missao-ir alvo-toque" data-missao-action="preview" data-challenge="${esc(nextChallenge.id)}">Ver previsão: ${esc(nextChallenge.titulo)}</button>` : ''}
         <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Continuar na praça</button>
       </div>`
     : ''
 
-  return `<div class="${standalone ? 'card ' : ''}evidencia-card"${standalone ? ` role="dialog" aria-modal="false" aria-label="${esc(`Resumo de evidências: ${challenge.title}`)}"` : ''}>
+  return `<div class="${standalone ? 'card ' : ''}evidencia-card"${standalone ? ` role="dialog" aria-modal="false" aria-label="${esc(`Resumo de evidências: ${challenge.titulo}`)}"` : ''}>
     ${standalone ? '<button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar resumo de evidências">✕</button>' : ''}
     <p class="missao-kicker">Evidências do desafio · ${esc(reasonTxt)}</p>
-    <h2>${esc(challenge.title)}</h2>
+    <h2>${esc(challenge.titulo)}</h2>
     <div class="ev-recompensa">
       <strong>${esc(reward.headline)}</strong>
       <p>${esc(reward.detail)}</p>
@@ -158,11 +166,11 @@ export function renderEvidenceCard(opts: EvidenceCardOpts): string {
     <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> o XP ganho sobe seu nível de RPG; o resumo abaixo mede o que foi observado no seu ${esc(langName)}.</p>
     <div class="ev-blocos">
       <section aria-label="Demonstrado sem ajuda">
-        <h3>Demonstrado sem ajuda <small>(${evidence.unassisted.length})</small></h3>
+        <h3>Demonstrado sem ajuda <small>(${unassisted.length})</small></h3>
         <ul class="ev-lista">${unassistedRows}</ul>
       </section>
       <section aria-label="Com ajuda">
-        <h3>Com ajuda <small>(${evidence.assisted.length} · conta como exposição)</small></h3>
+        <h3>Com ajuda ou tentativa extra <small>(${assisted.length} · conta como exposição)</small></h3>
         <ul class="ev-lista">${assistedRows}</ul>
       </section>
       <section aria-label="Palavras salvas">
@@ -179,9 +187,10 @@ export function renderSessionEvidenceSummary(
   evidences: readonly QuestEvidence[],
   lang: string,
   allSaved: readonly { term: string; pt: string }[],
+  lexicon: readonly Word[] = [],
 ): string {
-  const unassisted = evidences.flatMap(e => e.unassisted)
-  const assisted = evidences.flatMap(e => e.assisted)
+  const unassisted = evidences.filter(e => e.lang === lang).flatMap(e => evidenceGroups(e).unassisted)
+  const assisted = evidences.filter(e => e.lang === lang).flatMap(e => evidenceGroups(e).assisted)
   const langName = langDisplayName(lang)
   const skills = [...new Set(unassisted.map(x => SKILL_SHORT[x.skill]))]
 
@@ -192,6 +201,6 @@ export function renderSessionEvidenceSummary(
       <b>${assisted.length}</b> com ajuda (exposição) ·
       <b>${allSaved.length}</b> palavra(s) salva(s) para revisão.
     </p>
-    ${allSaved.length ? `<p class="hint">Salvas para revisão: ${allSaved.slice(0, 6).map(w => `<b>${esc(w.term)}</b>`).join(', ')}${allSaved.length > 6 ? '…' : ''}.</p>` : ''}
+    ${allSaved.length ? `<p class="hint">Salvas para revisão: ${allSaved.slice(0, 6).map(w => `<b>${renderVocabText(w.term, lexicon, { source: 'evidencia' })}</b>`).join(', ')}${allSaved.length > 6 ? '…' : ''}.</p>` : ''}
   </section>`
 }

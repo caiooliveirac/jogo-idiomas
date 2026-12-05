@@ -19,8 +19,8 @@ import {
 import { DAY_MS, emptyVocabStore, review, saveWord } from './vocab.ts'
 import { toReview, type Lex } from './lexicon.ts'
 import { applyReward, gainStat, gainXp, newHero } from './rpg.ts'
-import { askHelp, choose, grab, newGame, sayFree, step, useGloss, visibleChoices } from './game.ts'
-import { runBot } from './bot.ts'
+import { consultWord, saveWordInGame, askHelp, choose, grab, newGame, sayFree, step, useGloss, visibleChoices } from './game.ts'
+import { botTick, runBot } from './bot.ts'
 
 describe('contrato de desafio e cobertura das modalidades', () => {
   it('cada desafio tem versão, modalidade, skill, evidência, assistência e porNivel A1/A2/B1 válidos', () => {
@@ -167,7 +167,7 @@ describe('evidência, assistência e separação do XP RPG', () => {
     gLivre.state.player = { ...freiburgMapa.anchors.hug }
     step(gLivre, 0.1)
     expect(gLivre.state.node).toBe('hug_oi')
-    const matched = sayFree(gLivre, 'Eine Brezel, bitte')
+    const matched = sayFree(gLivre, 'Ich möchte eine Brezel.', 'fala')
     expect(matched?.ok).toBe(true)
     const evLivre = gLivre.state.evidence[0]
     expect(evLivre.challengeId).toBe(DESAFIO_PADARIA.id)
@@ -190,19 +190,19 @@ describe('evidência, assistência e separação do XP RPG', () => {
     const real = g.state.boats.find(b => !b.decoy)!
     g.state.player = { ...real.pos }
     expect(grab(g)).toBe(true)
-    const evBarco = g.state.evidence.find(e => e.challengeId === DESAFIO_BARCO.id && e.ok)!
+    const evBarco = g.state.evidence.find(e => e.challengeId === DESAFIO_BARCO.id && e.ok && e.modalidade === DESAFIO_BARCO.modalidade)!
     expect(evBarco.assists).toEqual(expect.arrayContaining(['devagar', 'glosa']))
     expect(scoreEvidence(evBarco).demonstrado).toBeLessThan(0.5)
   })
 
-  it('errar barco-isca ou braço do Bächle reduz o crédito de escuta na evidência final', () => {
+  it('errar barco-isca ou braço do Bächle impede demonstração da pista escrita', () => {
     const limpo = runBot(newGame(freiburg, freiburgMapa, 'B1', {}, rpg), step)
     const comErroBarco = runBot(newGame(freiburg, freiburgMapa, 'B1', {}, rpg), step, { erros: 1 })
     const comBracoErrado = runBot(newGame(freiburg, freiburgMapa, 'B1', {}, rpg), step, { bracoErrado: true })
 
-    expect(limpo.profile.de.escuta.demonstrado).toBe(1)
-    expect(comErroBarco.profile.de.escuta.demonstrado).toBeLessThan(limpo.profile.de.escuta.demonstrado)
-    expect(comBracoErrado.profile.de.escuta.demonstrado).toBeLessThan(limpo.profile.de.escuta.demonstrado)
+    expect(limpo.profile.de.leitura.demonstrado).toBe(1)
+    expect(comErroBarco.profile.de.leitura.demonstrado).toBeLessThan(limpo.profile.de.leitura.demonstrado)
+    expect(comBracoErrado.profile.de.leitura.demonstrado).toBeLessThan(limpo.profile.de.leitura.demonstrado)
     expect(comBracoErrado.evidence.some(e => e.challengeId === DESAFIO_BARCO.id && !e.ok)).toBe(true)
   })
 })
@@ -240,7 +240,7 @@ describe('previsão, prioridades e ausência de bloqueio por CEFR', () => {
 
     const prio = priorities(p, store, ['Padaria', 'cidade', 'padaria'], { lang: 'de', now: t0 + 1000 })
     // leitura teve exposição mas demonstrado = 0 -> vem primeiro nas fraquezas!
-    expect(prio.fraquezas[0].skill).toBe('leitura')
+    expect(prio.fraquezas[0].skill).toBe('fala')
     expect(prio.fraquezas[0].demonstrado).toBe(0)
     expect(prio.fraquezas[0].exposicao).toBeGreaterThan(0)
     // escuta e vocabulario têm demonstrado = 1 -> ficam no fim das fraquezas
@@ -339,74 +339,43 @@ describe('persistência versionada (saveV / migrate) e isolamento por idioma', (
 
 describe('percurso completo nos três níveis', () => {
   it('percurso: dois desafios, previsão antes, evidência depois, vocabulário salvo', () => {
-    const resultados: Record<Level, {
-      barcoDemonstrado: number
-      padariaDemonstrado: number
-      padariaLivreDemonstrado: number
-    }> = {
-      A1: { barcoDemonstrado: 0, padariaDemonstrado: 0, padariaLivreDemonstrado: 0 },
-      A2: { barcoDemonstrado: 0, padariaDemonstrado: 0, padariaLivreDemonstrado: 0 },
-      B1: { barcoDemonstrado: 0, padariaDemonstrado: 0, padariaLivreDemonstrado: 0 },
-    }
-
     for (const level of LEVELS) {
-      // 1. Previsão antes de começar
       const prev = forecast(QUEST_FREIBURG, level)
       expect(prev.bloqueada).toBe(false)
-      expect(prev.desafios).toHaveLength(2)
       expect(new Set(prev.desafios.map(d => d.modalidade)).size).toBe(2)
-      expect(prev.porSkill.escuta).toBeGreaterThan(0)
-      expect(prev.porSkill.fala).toBeGreaterThan(0)
 
-      // 2. Percurso padrão do bot até o fim
       const g = newGame(freiburg, freiburgMapa, level, { now: 1_000_000 }, rpg)
-      const s = runBot(g, step)
-      expect(s.phase).toBe('fim')
-
-      // 3. Evidência depois nos dois desafios
-      const evBarco = s.evidence.filter(e => e.challengeId === DESAFIO_BARCO.id && e.ok)
-      const evPadaria = s.evidence.filter(e => e.challengeId === DESAFIO_PADARIA.id && e.ok)
-      expect(evBarco.length).toBeGreaterThanOrEqual(1)
-      expect(evPadaria.length).toBeGreaterThanOrEqual(1)
-
-      const rew = pedagogicalReward(s.evidence, 'de')
-      expect(rew.rpgXp).toBe(0)
-      expect(rew.totalEvidencias).toBeGreaterThanOrEqual(2)
-      expect(rew.exposicaoPorSkill.escuta).toBeGreaterThan(0)
-      expect(rew.exposicaoPorSkill.fala).toBeGreaterThan(0)
-      expect(s.profile.de.escuta.exposicao).toBeGreaterThan(0)
-      expect(s.profile.de.fala.exposicao).toBeGreaterThan(0)
-
-      // 4. Vocabulário salvo em ambos os desafios (barco + padaria) com áudio referenciado
-      const entries = Object.values(s.vocab.entries)
-      const vocabBarco = entries.filter(e =>
-        e.encontros.some(enc => enc.fonte === 'desafio' && /lena_oi|grito|barco_pego/.test(enc.contexto)),
-      )
-      const vocabPadaria = entries.filter(e =>
-        e.encontros.some(enc => enc.fonte === 'desafio' && /hug_oi|hug_tuete/.test(enc.contexto)),
-      )
-      expect(vocabBarco.length).toBeGreaterThanOrEqual(1)
-      expect(vocabPadaria.length).toBeGreaterThanOrEqual(1)
-      expect(vocabBarco.some(e => e.key === 'de:boot' && Boolean(e.audio?.clipId))).toBe(true)
-      expect(vocabPadaria.some(e => Boolean(e.audio?.clipId))).toBe(true)
-
-      // 5. Percurso com produção própria (textoLivre) gera crédito maior na padaria
-      const sLivre = runBot(newGame(freiburg, freiburgMapa, level, { now: 2_000_000 }, rpg), step, { textoLivre: true })
-      expect(sLivre.phase).toBe('fim')
-
-      resultados[level] = {
-        barcoDemonstrado: s.profile.de.escuta.demonstrado,
-        padariaDemonstrado: s.profile.de.fala.demonstrado,
-        padariaLivreDemonstrado: sLivre.profile.de.fala.demonstrado,
+      let barcoSalvo = false, padariaSalva = false
+      while (g.state.phase !== 'fim' && g.state.t < 600) {
+        if (g.state.node === 'lena_oi' && !barcoSalvo) {
+          consultWord(g, 'Boot', 'desafio', 'lena_oi')
+          saveWordInGame(g, 'das Boot', 'desafio', 'lena_oi')
+          barcoSalvo = true
+        }
+        if (g.state.node === 'hug_oi' && !padariaSalva) {
+          consultWord(g, 'Brezel', 'desafio', 'hug_oi')
+          saveWordInGame(g, 'die Brezel', 'desafio', 'hug_oi')
+          padariaSalva = true
+        }
+        botTick(g)
+        step(g, 1 / 30)
       }
-      expect(resultados[level].padariaLivreDemonstrado).toBeGreaterThan(resultados[level].padariaDemonstrado)
+      const s = g.state
+      expect(s.phase).toBe('fim')
+      for (const ch of DESAFIOS_FREIBURG) {
+        const ev = s.evidence.filter(e => e.challengeId === ch.id)
+        expect(ev.some(e => e.ok)).toBe(true)
+        const rew = pedagogicalReward(ev, 'de')
+        expect(rew.rpgXp).toBe(0)
+        expect(rew.demonstradoPorSkill).toEqual({})
+        expect(rew.totalEvidencias).toBeGreaterThan(0)
+        expect(s.savedByChallenge[ch.id]).toHaveLength(1)
+      }
+      expect(Object.values(s.vocab.entries).filter(e => e.saved).map(e => e.key).sort()).toEqual(['de:boot', 'de:brezel'])
+      expect(s.profile.de.escuta.demonstrado).toBe(0)
+      expect(s.profile.de.fala.demonstrado).toBe(0)
+      expect(s.profile.de.vocabulario.demonstrado).toBe(0)
     }
-
-    // A1 (com seta + glosa) dá menos crédito demonstrado no barco do que A2/B1 (sem seta nem glosa)
-    expect(resultados.A1.barcoDemonstrado).toBeLessThan(resultados.A2.barcoDemonstrado)
-    expect(resultados.A1.barcoDemonstrado).toBeLessThan(resultados.B1.barcoDemonstrado)
-    expect(resultados.B1.barcoDemonstrado).toBe(1)
-    expect(resultados.B1.padariaLivreDemonstrado).toBeGreaterThanOrEqual(1)
   })
 })
 
@@ -423,4 +392,150 @@ describe('pureza de src/core/', () => {
       expect(code, `${f} não deve acessar DOM/localStorage/fetch`).not.toMatch(/\b(document|window|localStorage|sessionStorage|HTMLAudioElement|fetch)\b/)
     }
   })
+})
+
+describe('regressões adversariais da integração t4', () => {
+  function bakery(level: Level = 'B1') {
+    const g = newGame(freiburg, freiburgMapa, level, { now: 1000 }, rpg)
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    expect(g.state.node).toBe('hug_oi')
+    return g
+  }
+
+  it('nem modalidade de escolha sem tag de ajuda nem fala sem produção própria pontuam', () => {
+    const base: Evidence = { challengeId: 'x', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: [], t: 1 }
+    for (const modalidade of ['escolha-dialogo', 'fala-livre', 'escrita-curta'] as const) {
+      expect(scoreEvidence({ ...base, modalidade }).demonstrado).toBe(0)
+    }
+  })
+
+  it('cópia das opções e texto aceito apenas por aproximação não validam escrita nem recuperação', () => {
+    for (const text of ['Dann nehme ich eine Laugenstange.', 'nehme Laugenstange xyz']) {
+      const g = bakery()
+      expect(sayFree(g, text)?.ok).toBe(true)
+      const ev = g.state.evidence.find(e => e.challengeId === DESAFIO_PADARIA.id)!
+      expect(ev.assists).toContain('escolha-guiada')
+      expect(scoreEvidence(ev).demonstrado).toBe(0)
+      expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+      expect(g.state.vocab.entries['de:laugenstange'].recuperacoes).toBe(0)
+      expect(g.state.vocab.entries['de:laugenstange'].intervaloDias).toBe(0)
+    }
+  })
+
+  it('tentativa livre não reconhecida entra na contagem e não permite crédito na correção', () => {
+    const g = bakery()
+    expect(sayFree(g, 'xyz')).toBeNull()
+    expect(g.state.nodeMistakes).toBe(1)
+    expect(sayFree(g, 'Ich möchte eine Laugenstange.')?.ok).toBe(true)
+    const ev = g.state.evidence.at(-1)!
+    expect(ev.firstTry).toBe(false)
+    expect(scoreEvidence(ev).demonstrado).toBe(0)
+    expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+  })
+
+  it('produção validada distingue teclado e reconhecimento de voz, sem inferir gramática', () => {
+    for (const input of ['escrita', 'fala'] as const) {
+      const g = bakery()
+      expect(sayFree(g, 'Ich hätte gern eine Laugenstange.', input)?.ok).toBe(true)
+      expect(g.state.profile.de[input].demonstrado).toBe(1)
+      expect(g.state.profile.de[input === 'fala' ? 'escrita' : 'fala'].demonstrado).toBe(0)
+      expect(g.state.profile.de.gramatica.demonstrado).toBe(0)
+      // Palavra ainda visível na opção não é recuperação ativa.
+      expect(g.state.vocab.entries['de:laugenstange'].recuperacoes).toBe(0)
+    }
+  })
+
+  it('só termo recuperado em resposta validada, fora das pistas, avança a fila única', () => {
+    const g = bakery('A2')
+    const entry = saveWordInGame(g, 'danke', 'desafio')
+    expect(entry.intervaloDias).toBe(0)
+    expect(sayFree(g, 'Danke, ich hätte gern eine Brezel.')?.ok).toBe(true)
+    expect(g.state.profile.de.escrita.demonstrado).toBe(1)
+    expect(g.state.profile.de.vocabulario.demonstrado).toBe(1)
+    expect(entry.recuperacoes).toBe(1)
+    expect(entry.intervaloDias).toBe(1)
+    expect(entry.due).toBe(1100 + DAY_MS)
+    expect(g.state.vocab.entries['de:brezel'].recuperacoes).toBe(0)
+  })
+
+  it('glosa A2, repetir, devagar e painel B1 impedem crédito e avanço de intervalo em texto livre', () => {
+    const aids = [
+      { level: 'A2' as const, do: (g: ReturnType<typeof bakery>) => useGloss(g), tag: 'glosa' },
+      { level: 'A2' as const, do: (g: ReturnType<typeof bakery>) => askHelp(g, 'repeat'), tag: 'repetir' },
+      { level: 'A2' as const, do: (g: ReturnType<typeof bakery>) => askHelp(g, 'slow'), tag: 'devagar' },
+      { level: 'B1' as const, do: (g: ReturnType<typeof bakery>) => consultWord(g, 'Laugenstange', 'desafio', 'oferta'), tag: 'painel' },
+      { level: 'A1' as const, do: () => {}, tag: 'glosa' },
+    ]
+    for (const aid of aids) {
+      const g = bakery(aid.level)
+      aid.do(g)
+      const text = aid.level === 'B1' ? 'Ich möchte eine Laugenstange.' : 'Ich möchte eine Brezel.'
+      expect(sayFree(g, text)?.ok).toBe(true)
+      expect(g.state.evidence.at(-1)!.assists).toContain(aid.tag)
+      expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+      expect(Object.values(g.state.vocab.entries).every(e => e.recuperacoes === 0 && e.intervaloDias === 0)).toBe(true)
+    }
+  })
+
+  it('painel da previsão antes do nó e consulta durante a perseguição marcam o desafio certo', () => {
+    const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 })
+    consultWord(g, 'Boot', 'quest', 'previsão', DESAFIO_BARCO.id)
+    g.state.player = { ...g.state.lena }
+    step(g, 0.1)
+    choose(g, visibleChoices(g).find(c => c.effect === 'ajudar')!)
+    expect(g.state.node).toBeNull()
+    consultWord(g, 'links', 'desafio', 'balão')
+    useGloss(g)
+    g.state.player = { ...g.state.boats.find(b => !b.decoy)!.pos }
+    expect(grab(g)).toBe(true)
+    const ev = g.state.evidence.at(-1)!
+    expect(ev.modalidade).toBe(DESAFIO_BARCO.modalidade)
+    expect(ev.assists).toEqual(expect.arrayContaining(['painel', 'glosa']))
+    expect(scoreEvidence(ev).demonstrado).toBe(0)
+  })
+
+  it('resgatar sem pista ou com seta não demonstra escuta nem leitura autônoma', () => {
+    for (const level of ['A1', 'B1'] as const) {
+      const g = newGame(freiburg, freiburgMapa, level)
+      g.state.player = { x: g.state.lena.x + 8, z: g.state.lena.z }
+      step(g, 0.1)
+      expect(g.state.node).toBeNull()
+      g.state.player = { ...g.state.boats.find(b => !b.decoy)!.pos }
+      expect(grab(g)).toBe(true)
+      const ev = g.state.evidence.at(-1)!
+      expect(scoreEvidence(ev).demonstrado).toBe(0)
+      if (level === 'A1') expect(ev.assists).toContain('seta')
+      else expect(ev.apenasConclusao).toBe(true)
+      expect(g.state.profile.de.escuta.demonstrado).toBe(0)
+      expect(g.state.profile.de.leitura.demonstrado).toBe(0)
+    }
+  })
+})
+
+it('conteúdo permanece dados e catálogo de cada cidade aponta para seus nós reais nos três níveis', () => {
+  for (const city of [freiburg, strasbourg]) {
+    for (const ch of city.challenges ?? []) {
+      expect(validateChallenge(ch).ok).toBe(true)
+      expect(ch.lang).toBe(city.lang)
+      expect(city.npcs.some(n => n.id === ch.contexto.npc) || (city.lostItem && ch.contexto.npc === 'lena')).toBe(true)
+      for (const level of LEVELS) for (const id of [ch.contexto.no, ...(ch.contexto.nos ?? [])]) {
+        expect(city.dialog[level][id], id).toBeDefined()
+      }
+    }
+  }
+  for (const file of readdirSync(join(process.cwd(), 'src/content')).filter(x => x.endsWith('.ts'))) {
+    const src = readFileSync(join(process.cwd(), 'src/content', file), 'utf8')
+    for (const line of src.split('\n').filter(l => l.startsWith('import') && l.includes('../core/'))) {
+      expect(line, file).toMatch(/^import (?:type |\{ CHALLENGE_SCHEMA, type )/)
+    }
+    expect(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '')).not.toMatch(/\b(document|window|localStorage|fetch)\b/)
+  }
+})
+
+it('spec versionada no patch do vault cita testes existentes', () => {
+  const patch = readFileSync(join(process.cwd(), 'docs/vault-patch.md'), 'utf8')
+  const refs = [...patch.matchAll(/`(\w+\.test\.ts) › ([^`]+?)`/g)].filter(m => !m[2].includes('nome'))
+  expect(refs.length).toBeGreaterThan(2)
+  for (const [, file, name] of refs) expect(readFileSync(join(process.cwd(), 'src/core', file), 'utf8')).toContain(name)
 })

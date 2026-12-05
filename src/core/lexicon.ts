@@ -12,6 +12,8 @@ export interface WordLog {
   due?: number
   /** Intervalo atual em dias (0 = ainda não recuperado; avança só em uso próprio). */
   interval?: number
+  /** Presente na projeção do vocabulário canônico. */
+  saved?: boolean
 }
 export type Lex = Record<string, WordLog>
 
@@ -54,6 +56,7 @@ export function toReview(lex: Lex | VocabStore, n = 5, now = Date.now()): string
   }
   return Object.entries(lex)
     .filter(([, v]) => {
+      if (v.saved !== undefined) return v.saved && (v.due ?? 0) <= now
       if (v.due !== undefined && v.due > now) return false
       if (v.due !== undefined && v.interval !== undefined && v.interval > 0 && v.due <= now) return true
       return v.said < 2 && (v.heard > 0 || v.understood > 0)
