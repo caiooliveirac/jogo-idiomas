@@ -1,5 +1,5 @@
 ---
-name: vozes
+name: jogo-vozes
 description: Gerar as vozes pré-gravadas (ElevenLabs) de uma cena, uma vez só, com custo concentrado. Use quando o texto de uma cena estiver aprovado.
 ---
 # Vozes (T-07)

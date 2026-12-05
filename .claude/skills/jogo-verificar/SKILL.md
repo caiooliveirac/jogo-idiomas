@@ -1,5 +1,5 @@
 ---
-name: verificar
+name: jogo-verificar
 description: Provar que o jogo funciona sem abrir navegador nem tirar screenshot. Use depois de qualquer mudança de código ou conteúdo, antes de dizer que terminou.
 ---
 # Verificar (sem screenshot)
