@@ -45,7 +45,7 @@ let failed = 0
 for (const r of runs) {
   const dir = join(root, 'videos')
   if (video) mkdirSync(dir, { recursive: true })
-  const ctx = await browser.newContext({ ...r.ctx, ...(video ? { recordVideo: { dir, size: r.ctx.viewport ?? { width: 390, height: 664 } } } : {}) })
+  const ctx = await browser.newContext({ ...r.ctx, ...(video ? { recordVideo: { dir, size: r.ctx.viewport ? { width: 960, height: 540 } : { width: 390, height: 664 } } } : {}) })
   const page = await ctx.newPage()
   const errors = []
   page.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errors.push(m.text()) })
