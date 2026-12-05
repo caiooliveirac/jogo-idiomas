@@ -1,4 +1,5 @@
 // Tipos do núcleo (T-03): nada aqui conhece DOM, three.js ou áudio.
+import type { Reward } from './rpg.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
@@ -23,6 +24,12 @@ export interface Choice {
   effect?: Effect
   set?: string[]
   if?: string
+  /** Recompensa ao escolher (XP, dinheiro, item, coleção, amizade, XP de profissão). */
+  reward?: Reward
+  /** Custo em centavos (pago ao escolher). */
+  cost?: number
+  /** Só aparece para quem tem a skill; sem ela, aparece trancada. */
+  skill?: string
 }
 
 export interface DialogNode { lines: Line[]; choices: Choice[] }
@@ -66,4 +73,8 @@ export interface CityContent {
   lexicon: Word[]
   /** Frases de apoio que o jogador pode dizer a qualquer momento no diálogo. */
   helpers: { repeat: string; slow: string }
+  /** Preço por item na padaria/loja, por nível, em centavos; o item vem da flag `item:X`. */
+  shop?: Record<Level, Record<string, number>>
+  /** Recompensas de eventos do mundo (não de escolhas). */
+  eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
 }

@@ -1,0 +1,129 @@
+// Núcleo RPG reaproveitável (sem DOM): herói, nível, atributos que crescem com o uso do idioma,
+// dinheiro, inventário, coleções, amizades, profissões (jobs) e skills. Vale para todas as cidades.
+
+export type StatId = 'escuta' | 'fala' | 'leitura' | 'cultura' | 'folego'
+export const STATS: StatId[] = ['escuta', 'fala', 'leitura', 'cultura', 'folego']
+
+export interface SkillDef { id: string; job: string; level: number; name: string; pt: string }
+export interface JobDef { id: string; name: string; pt: string }
+export interface ItemDef { id: string; name: string; pt: string; kind: 'comida' | 'lembranca' | 'ferramenta' | 'bilhete' }
+
+export interface RpgCatalog { jobs: JobDef[]; skills: SkillDef[]; items: ItemDef[] }
+
+export interface Hero {
+  level: number
+  xp: number
+  /** Dinheiro em centavos. */
+  money: number
+  /** XP por atributo; o nível do atributo sai de statLevel(). */
+  stats: Record<StatId, number>
+  job: string
+  jobs: Record<string, number>
+  skills: string[]
+  items: Record<string, number>
+  collection: string[]
+  friends: Record<string, number>
+  city: string
+}
+
+export interface Reward {
+  xp?: number
+  money?: number
+  item?: string
+  collect?: string
+  jobXp?: number
+  friend?: string
+  stat?: Partial<Record<StatId, number>>
+}
+
+export interface RpgEvent { kind: 'xp' | 'level' | 'item' | 'collect' | 'money' | 'skill' | 'job' | 'friend' | 'stat'; text: string }
+
+export function newHero(city = 'freiburg'): Hero {
+  return {
+    level: 1, xp: 0, money: 1000,
+    stats: { escuta: 0, fala: 0, leitura: 0, cultura: 0, folego: 0 },
+    job: 'viajante', jobs: { viajante: 0 }, skills: [], items: {}, collection: [], friends: {}, city,
+  }
+}
+
+/** Proposta de curva (P-20): 60 XP para o nível 2, crescendo ~1,5×. */
+export const xpToNext = (level: number) => Math.round(60 * level ** 1.5)
+export const statLevel = (xp: number) => Math.floor(Math.sqrt(xp / 8)) + 1
+export const jobLevel = (xp: number) => Math.floor(Math.sqrt(xp / 15)) + 1
+
+/** Garante campos novos em heróis salvos por versões antigas. */
+export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): Hero {
+  const base = newHero(city)
+  if (!h) return base
+  return { ...base, ...h, stats: { ...base.stats, ...h.stats }, jobs: { ...base.jobs, ...h.jobs }, items: { ...h.items }, friends: { ...h.friends }, skills: [...(h.skills ?? [])], collection: [...(h.collection ?? [])] }
+}
+
+export function gainXp(h: Hero, n: number): RpgEvent[] {
+  const ev: RpgEvent[] = []
+  if (n <= 0) return ev
+  h.xp += n
+  ev.push({ kind: 'xp', text: `+${n} XP` })
+  while (h.xp >= xpToNext(h.level)) {
+    h.xp -= xpToNext(h.level)
+    h.level++
+    ev.push({ kind: 'level', text: `Nível ${h.level}!` })
+  }
+  return ev
+}
+
+export function gainStat(h: Hero, stat: StatId, n: number): RpgEvent[] {
+  const before = statLevel(h.stats[stat])
+  h.stats[stat] += n
+  const after = statLevel(h.stats[stat])
+  return after > before ? [{ kind: 'stat', text: `${stat[0].toUpperCase()}${stat.slice(1)} ${after}` }] : []
+}
+
+/** XP da profissão atual; destrava as skills do job ao atingir o nível. */
+export function gainJobXp(h: Hero, n: number, cat: RpgCatalog, job = h.job): RpgEvent[] {
+  const ev: RpgEvent[] = []
+  const before = jobLevel(h.jobs[job] ?? 0)
+  h.jobs[job] = (h.jobs[job] ?? 0) + n
+  const after = jobLevel(h.jobs[job])
+  const jobName = cat.jobs.find(j => j.id === job)?.pt ?? job
+  if (after > before) ev.push({ kind: 'job', text: `${jobName} nível ${after}` })
+  ev.push(...unlockSkills(h, cat))
+  return ev
+}
+
+export function unlockSkills(h: Hero, cat: RpgCatalog): RpgEvent[] {
+  const ev: RpgEvent[] = []
+  for (const s of cat.skills) {
+    if (h.skills.includes(s.id)) continue
+    if (jobLevel(h.jobs[s.job] ?? 0) >= s.level && (h.jobs[s.job] !== undefined)) {
+      h.skills.push(s.id)
+      ev.push({ kind: 'skill', text: `Nova skill: ${s.pt}` })
+    }
+  }
+  return ev
+}
+
+export function setJob(h: Hero, job: string, cat: RpgCatalog): RpgEvent[] {
+  if (!cat.jobs.some(j => j.id === job) || h.job === job) return []
+  h.job = job
+  h.jobs[job] ??= 0
+  return [{ kind: 'job', text: `Profissão: ${cat.jobs.find(j => j.id === job)!.pt}` }, ...unlockSkills(h, cat)]
+}
+
+export function canPay(h: Hero, cents: number) { return h.money >= cents }
+
+export function addItem(h: Hero, id: string, n = 1) { h.items[id] = (h.items[id] ?? 0) + n }
+
+export function applyReward(h: Hero, r: Reward, cat: RpgCatalog): RpgEvent[] {
+  const ev: RpgEvent[] = []
+  const name = (id: string) => cat.items.find(i => i.id === id)?.name ?? id
+  if (r.money) { h.money += r.money; ev.push({ kind: 'money', text: `${r.money > 0 ? '+' : '−'}${fmtMoney(Math.abs(r.money))}` }) }
+  if (r.item) { addItem(h, r.item); ev.push({ kind: 'item', text: `Inventário: ${name(r.item)}` }) }
+  if (r.collect && !h.collection.includes(r.collect)) { h.collection.push(r.collect); ev.push({ kind: 'collect', text: `Coleção: ${name(r.collect)}` }) }
+  if (r.friend) { h.friends[r.friend] = (h.friends[r.friend] ?? 0) + 1; ev.push({ kind: 'friend', text: `Amizade: ${r.friend} ♥${h.friends[r.friend]}` }) }
+  for (const [k, v] of Object.entries(r.stat ?? {})) ev.push(...gainStat(h, k as StatId, v!))
+  if (r.jobXp) ev.push(...gainJobXp(h, r.jobXp, cat))
+  if (r.xp) ev.push(...gainXp(h, r.xp))
+  return ev
+}
+
+export const fmtMoney = (c: number) => `${Math.floor(c / 100)},${String(c % 100).padStart(2, '0')} €`

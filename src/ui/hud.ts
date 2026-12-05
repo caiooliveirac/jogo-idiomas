@@ -1,6 +1,6 @@
 // Interface HTML por cima do canvas (T-03). Português na UI, alemão no conteúdo.
 import type { Game } from '../core/game.ts'
-import { askHelp, catchable, choose, grab, hint, sayFree, useGloss, visibleChoices } from '../core/game.ts'
+import { askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { toReview, type Lex } from '../core/lexicon.ts'
@@ -52,11 +52,15 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
     const cs = visibleChoices(g)
     const choices = cs.map((c, i) => `<button class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
+    const locked = lockedChoices(g).map(c => {
+      const sk = g.rpg.skills.find(k => k.id === c.skill)
+      return `<button class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
+    }).join('')
     const box = $('#dialogo')
     box.innerHTML = `<div class="falas">${lines}</div>
       <div class="apoio"><button data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
       ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
-      <div class="escolhas">${choices}</div>
+      <div class="escolhas">${choices}${locked}</div>
       <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="de"><button type="button" class="mic" title="falar">🎤</button><button>➤</button></form>`
     box.querySelectorAll<HTMLButtonElement>('.glosa').forEach(b => b.onclick = () => {
       b.hidden = true

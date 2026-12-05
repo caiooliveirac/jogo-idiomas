@@ -15,6 +15,7 @@
   #topo { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
   #nivel { background: var(--acento); color: #fff; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
   #objetivo { background: rgba(251,245,234,.92); border: 1px solid var(--borda); padding: 6px 11px; border-radius: 10px; flex: 1; max-width: 460px; }
+  #fichaBtn { pointer-events: auto; background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 4px 10px; font-weight: 700; }
   #som { pointer-events: auto; background: rgba(251,245,234,.92); border: 1px solid var(--borda); border-radius: 10px; padding: 4px 9px; }
   #rotulos { position: fixed; inset: 0; pointer-events: none; }
   .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
@@ -60,12 +61,29 @@
   .levels button:hover { border-color: var(--acento); }
   .card ul { margin: 0; padding-left: 18px; } .palavras { columns: 2; }
   #denovo { margin-top: 14px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; }
+  #avisos { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 70px); right: 12px; display: grid; gap: 6px; justify-items: end; pointer-events: none; z-index: 5; }
+  .aviso { background: rgba(43,36,32,.88); color: #fff; padding: 6px 11px; border-radius: 10px; font-size: 14px; animation: sobe .3s ease-out; }
+  .aviso.level, .aviso.skill { background: var(--acento); font-weight: 700; font-size: 16px; }
+  .aviso.collect, .aviso.friend { background: #3f6f9a; }
+  @keyframes sobe { from { transform: translateY(8px); opacity: 0 } }
+  .escolha.trancada { opacity: .55; cursor: not-allowed; background: #f3ece0; }
+  #ficha .card { position: relative; max-height: 90vh; overflow: auto; }
+  #ficha .fechar { position: absolute; right: 10px; top: 10px; background: none; border: none; font-size: 18px; }
+  #ficha h2 small, #ficha h3 small { font-weight: 400; color: #7a6a5a; font-size: 13px; }
+  .xp { height: 8px; background: #eadfcb; border-radius: 4px; overflow: hidden; } .xp i { display: block; height: 100%; background: var(--acento); }
+  .stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+  .stats i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #3f9a4a var(--p), #eadfcb var(--p)); margin-top: 3px; }
+  .jobs { display: flex; gap: 6px; flex-wrap: wrap; } .job { background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 6px 10px; } .job small { display: block; color: #7a6a5a; font-size: 11px; } .job.on { border-color: var(--acento); }
+  .skills { list-style: none; padding: 0; font-size: 14px; } .skills li { color: #9a8a7a; } .skills li.tem { color: var(--tinta); } .skills small { color: #9a8a7a; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .cols small { color: #8a7a6a; }
 </style>
 </head>
 <body>
 <canvas id="cena"></canvas>
 <div id="rotulos"></div>
-<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="som" aria-label="som">🔊</button></div>
+<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="fichaBtn" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" aria-label="som">🔊</button></div>
+<div id="avisos"></div>
+<div id="ficha" class="tela" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>
 <div id="balao" hidden></div>
 <div id="dialogo" hidden></div>

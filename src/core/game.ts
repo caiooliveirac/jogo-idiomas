@@ -3,6 +3,7 @@
 import type { Choice, CityContent, DialogNode, Level, Line, Vec } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
+import { applyReward, gainStat, gainXp, normalizeHero, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
 export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
@@ -44,16 +45,21 @@ export interface State {
   lex: Lex
   /** O que o nível mudou nesta partida, para o resumo. */
   log: string[]
+  hero: Hero
+  /** Avisos de RPG (XP, nível, item…) para a UI mostrar. */
+  events: (RpgEvent & { t: number })[]
 }
 
-export interface Game { city: CityContent; map: MapData; state: State; path: Vec[]; racePath: Vec[] }
+export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
 
-export interface Memory { lenaAmiga?: boolean }
+export interface Memory { lenaAmiga?: boolean; hero?: Hero }
 
-export function newGame(city: CityContent, map: MapData, level: Level, memory: Memory = {}): Game {
+const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
+
+export function newGame(city: CityContent, map: MapData, level: Level, memory: Memory = {}, rpg: RpgCatalog = EMPTY_RPG): Game {
   const start = { x: map.anchors.lena.x, z: map.water[0].z }
   return {
-    city, map,
+    city, map, rpg,
     path: [start, ...map.water.slice(1), ...map.branchOk.slice(1)],
     racePath: [{ x: map.anchors.lena.x + 4, z: map.water[0].z }, ...map.water.slice(1)],
     state: {
@@ -62,7 +68,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       boat: 'antes', node: null, shown: [], usedInfo: [], nodeMistakes: 0,
       boats: [], carrying: false, race: null, flags: memory.lenaAmiga ? ['amiga'] : [], closedNear: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
-      lex: {}, log: [],
+      lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
     },
   }
 }
@@ -71,6 +77,9 @@ export const has = (s: State, f?: string) => !f || (f.startsWith('!') ? !s.flags
 const flag = (s: State, f: string) => { if (!s.flags.includes(f)) s.flags.push(f) }
 const tune = (g: Game) => g.city.tuning[g.state.level]
 const logOnce = (s: State, msg: string) => { if (!s.log.includes(msg)) s.log.push(msg) }
+const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.push({ ...e, t: g.state.t }) }
+export function award(g: Game, r?: Reward) { if (r) push(g, applyReward(g.state.hero, r, g.rpg)) }
+const stat = (g: Game, id: StatId, n: number) => push(g, gainStat(g.state.hero, id, n))
 
 export function currentNode(g: Game): DialogNode | null {
   const s = g.state
@@ -80,12 +89,20 @@ export function currentNode(g: Game): DialogNode | null {
 export function visibleChoices(g: Game): Choice[] {
   const n = currentNode(g)
   if (!n) return []
-  return n.choices.filter(c => has(g.state, c.if) && !(c.info && g.state.usedInfo.includes(c.de)))
+  return n.choices.filter(c => has(g.state, c.if) && !(c.info && g.state.usedInfo.includes(c.de)) && (!c.skill || g.state.hero.skills.includes(c.skill)))
+}
+
+/** Escolhas que existem mas pedem uma skill que o herói ainda não tem (a UI mostra trancadas). */
+export function lockedChoices(g: Game): Choice[] {
+  const n = currentNode(g)
+  if (!n) return []
+  return n.choices.filter(c => c.skill && has(g.state, c.if) && !g.state.hero.skills.includes(c.skill))
 }
 
 function show(g: Game, lines: Line[]) {
   g.state.shown = lines
   noteHeard(g.state.lex, g.city.lexicon, lines, g.state.t)
+  if (lines.length) stat(g, 'escuta', 1)
 }
 
 function openNode(g: Game, id: string, prefix: Line[] = []) {
@@ -118,6 +135,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string) {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
   noteSaid(s.lex, g.city.lexicon, ownWords ?? choice.de, s.t)
+  stat(g, 'fala', ownWords ? 3 : 1)
   for (const f of choice.set ?? []) flag(s, f)
   if (!choice.ok) {
     s.stats.mistakes++
@@ -125,7 +143,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string) {
     show(g, [...(choice.reply ?? [])])
     return
   }
+  if (choice.cost) award(g, { money: -choice.cost })
+  award(g, choice.reward)
   if (choice.info) {
+    stat(g, 'cultura', 1)
     s.stats.info++
     s.usedInfo.push(choice.de)
     show(g, [...(choice.reply ?? [])])
@@ -133,7 +154,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string) {
     if (s.level === 'A1') logOnce(s, `Esclareceu com uma frase curta: "${choice.de}"`)
     return
   }
-  if (s.nodeMistakes === 0) noteChoice(s.lex, g.city.lexicon, s.shown, s.t)
+  if (s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
   if (choice.set?.includes('item:Nusszopf')) logOnce(s, 'Entendeu que a Brezel tinha acabado e pediu algo doce: levou Nusszopf.')
   if (choice.set?.includes('item:Laugenstange')) logOnce(s, 'Entendeu que a Brezel tinha acabado e levou Laugenstange.')
   if (choice.next) return openNode(g, choice.next, choice.reply ?? [])
@@ -146,11 +167,22 @@ export function choose(g: Game, choice: Choice, ownWords?: string) {
     case 'ajudar': flag(s, 'ajudando'); break
     case 'ignorar': flag(s, 'ignorou'); logOnce(s, 'Escolheu seguir o passeio em vez de ajudar a Lena.'); break
     case 'devolvido':
+      award(g, { xp: 40, friend: 'Lena' })
       s.boat = 'devolvido'
       flag(s, 'devolvido')
       flag(s, 'amiga_nova')
       break
-    case 'padaria': flag(s, 'padaria'); break
+    case 'padaria': {
+      flag(s, 'padaria')
+      const item = s.flags.find(f => f.startsWith('item:'))?.slice(5)
+      if (item) {
+        const price = g.city.shop?.[s.level]?.[item] ?? 0
+        if (price && !s.flags.includes('devolvido')) award(g, { money: -price })
+        award(g, { item: item.toLowerCase(), jobXp: 5 })
+      }
+      if (s.flags.includes('tuete:ja')) award(g, { item: 'tuete' })
+      break
+    }
     case 'regata': startRace(g); break
     case 'fim': s.phase = 'fim'; break
   }
@@ -263,6 +295,8 @@ export function grab(g: Game) {
     return false
   }
   flag(s, b.moving ? 'pego' : 'preso')
+  stat(g, 'folego', 3)
+  award(g, g.city.eventRewards?.barco_pego)
   s.stats.raceTime = s.t
   s.boats = s.boats.filter(x => !x.decoy && x !== b)
   s.carrying = true
@@ -312,6 +346,7 @@ export function step(g: Game, dt: number) {
       [m.water, m.branchOk, m.branchWrong].some(p => distToPath(s.player, p) < 0.45)) {
     flag(s, 'lenda')
     bark(g, 'lenda', s.player, 6)
+    award(g, g.city.eventRewards?.lenda)
   }
 
   if (s.phase === 'explorar') exploreStep(g, dt)
@@ -381,7 +416,10 @@ function raceStep(g: Game, dt: number) {
   s.lena = moveToward(g.map, s.lena, { x: r.hers.pos.x, z: r.hers.pos.z - 1.2 }, 5 * dt)
   const L = pathLength(g.racePath)
   if (r.mine.s >= L || r.hers.s >= L) {
-    flag(s, r.mine.s >= L && r.hers.s < L ? 'venceu' : 'perdeu')
+    const won = r.mine.s >= L && r.hers.s < L
+    flag(s, won ? 'venceu' : 'perdeu')
+    stat(g, 'folego', 3)
+    award(g, g.city.eventRewards?.[won ? 'regata_venceu' : 'regata_perdeu'])
     s.stats.raceTime = s.t - r.start
     s.boats = []
     s.race = null

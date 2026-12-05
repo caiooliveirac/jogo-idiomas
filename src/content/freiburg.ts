@@ -25,6 +25,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Hallo, Lena!', pt: 'Oi, Lena!', ok: true, effect: 'devolvido' },
+      { de: 'Wer? Jonas?', pt: 'Quem? O Jonas?', ok: true, info: true, skill: 'versoes', set: ['pista:jonas'], reward: { jobXp: 10 }, reply: [{ who: 'lena', de: 'Ja! Jonas! … Oder der Wind?', pt: 'Sim! O Jonas! … Ou o vento?' }] },
       { de: 'Wer bist du?', pt: 'Quem é você?', ok: true, info: true, reply: [{ who: 'lena', de: 'Lena! Oma hat die Bäckerei. Da!', pt: 'Lena! A vovó tem a padaria. Ali!' }] },
     ],
   },
@@ -35,6 +36,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Ja, bitte!', pt: 'Sim, por favor!', ok: true, next: 'hug_tuete', set: ['item:Brezel'] },
+      { de: 'Was ist da drin?', pt: 'O que tem dentro?', ok: true, info: true, skill: 'ingredientes', reward: { jobXp: 10 }, reply: [{ who: 'hug', de: 'Mehl, Wasser, Salz!', pt: 'Farinha, água, sal!' }] },
       { de: 'Ein Boot, bitte.', pt: 'Um barco, por favor.', ok: false, reply: [{ who: 'hug', de: 'Ein Boot? Haha, nein! Hier gibt es Brot.', pt: 'Um barco? Haha, não! Aqui tem pão.' }] },
     ],
   },
@@ -47,6 +49,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Hier, ein Euro.', pt: 'Aqui, um euro.', ok: true, effect: 'padaria', if: '!devolvido' },
+      { de: 'Billiger, bitte?', pt: 'Mais barato, por favor?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 10, jobXp: 10 }, reply: [{ who: 'hug', de: 'Haha! Okay, neunzig Cent.', pt: 'Haha! Tá, noventa centavos.' }] },
       { de: 'Hier, zehn Euro.', pt: 'Aqui, dez euros.', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Zehn? Nein! Ein Euro!', pt: 'Dez? Não! Um euro!' }] },
       { de: 'Danke schön!', pt: 'Muito obrigado!', ok: true, effect: 'padaria', if: 'devolvido' },
     ],
@@ -93,6 +96,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Freut mich, Lena! Ich bin neu in Freiburg.', pt: 'Prazer, Lena! Sou novo em Freiburg.', ok: true, effect: 'devolvido' },
+      { de: 'Wie ist das passiert?', pt: 'Como isso aconteceu?', ok: true, info: true, skill: 'versoes', set: ['pista:jonas'], reward: { jobXp: 10 }, reply: [{ who: 'lena', de: 'Jonas hat geschubst! Oder … vielleicht war es der Wind.', pt: 'O Jonas empurrou! Ou… talvez tenha sido o vento.' }] },
       { de: 'Ich habe Hunger.', pt: 'Estou com fome.', ok: true, info: true, reply: [{ who: 'lena', de: 'Haha! Meine Oma hat eine Bäckerei, gleich da drüben!', pt: 'Haha! Minha avó tem uma padaria, logo ali!' }] },
     ],
   },
@@ -103,6 +107,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Eine Brezel, bitte.', pt: 'Um pretzel, por favor.', ok: true, next: 'hug_tuete', set: ['item:Brezel'] },
+      { de: 'Was ist in der Brezel drin?', pt: 'O que vai no pretzel?', ok: true, info: true, skill: 'ingredientes', reward: { jobXp: 10 }, reply: [{ who: 'hug', de: 'Mehl, Wasser, Salz und Lauge. Darum ist sie so braun.', pt: 'Farinha, água, sal e soda. Por isso fica tão marrom.' }] },
       { de: 'Wo ist der Bahnhof?', pt: 'Onde fica a estação?', ok: false, reply: [{ who: 'hug', de: 'Der Bahnhof ist geradeaus. Aber hier ist eine Bäckerei! Was möchten Sie?', pt: 'A estação é em frente. Mas aqui é uma padaria! O que o senhor quer?' }] },
     ],
   },
@@ -116,6 +121,7 @@ const A2: Dialog = {
     choices: [
       { de: 'Ja, gern. Danke!', pt: 'Sim, por favor. Obrigado!', ok: true, effect: 'padaria', set: ['tuete:ja'] },
       { de: 'Nein danke, ich esse sie gleich.', pt: 'Não, obrigado, vou comer já.', ok: true, effect: 'padaria' },
+      { de: 'Geht es ein bisschen billiger?', pt: 'Dá para fazer um pouco mais barato?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 20, jobXp: 10 }, reply: [{ who: 'hug', de: 'Na gut, für Sie einen Euro.', pt: 'Tá bom, para o senhor um euro.' }] },
       { de: 'Zwölf Euro?', pt: 'Doze euros?', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Nein, nein: ein Euro zwanzig. Eins, zwei, null.', pt: 'Não, não: um euro e vinte. Um, dois, zero.' }] },
     ],
   },
@@ -165,6 +171,7 @@ const B1: Dialog = {
       { who: 'lena', de: 'Ich bin Lena. Bist du neu hier?', pt: 'Eu sou a Lena. Você é novo aqui?' },
     ],
     choices: [
+      { de: 'Wie ist es eigentlich losgekommen?', pt: 'E como ele se soltou, afinal?', ok: true, info: true, skill: 'versoes', set: ['pista:jonas'], reward: { jobXp: 10 }, reply: [{ who: 'lena', de: 'Jonas hat es geschubst! … Na ja, vielleicht war es auch nur der Wind.', pt: 'O Jonas empurrou! … Bom, talvez tenha sido só o vento.' }] },
       { de: 'Was macht dein Opa genau?', pt: 'O que seu avô faz exatamente?', ok: true, info: true, reply: [{ who: 'lena', de: 'Er baut Möbel, Spielzeug, einfach alles aus Holz. Frag ihn mal!', pt: 'Ele faz móveis, brinquedos, tudo de madeira. Pergunta pra ele!' }] },
       { de: 'Ja, ich bin gerade angekommen und schaue mir die Stadt an.', pt: 'Sim, acabei de chegar e estou conhecendo a cidade.', ok: true, effect: 'devolvido' },
     ],
@@ -176,6 +183,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Dann nehme ich eine Laugenstange.', pt: 'Então vou levar uma Laugenstange.', ok: true, next: 'hug_tuete', set: ['item:Laugenstange'] },
+      { de: 'Was ist eigentlich im Nusszopf drin?', pt: 'O que vai no Nusszopf, afinal?', ok: true, info: true, skill: 'ingredientes', reward: { jobXp: 10 }, reply: [{ who: 'hug', de: 'Hefeteig, gemahlene Haselnüsse, ein bisschen Zimt und oben Zuckerguss.', pt: 'Massa de fermento, avelã moída, um pouco de canela e glacê por cima.' }] },
       { de: 'Eine Brezel, bitte.', pt: 'Um pretzel, por favor.', ok: false, reply: [{ who: 'hug', de: 'Wie gesagt, die Brezeln sind heute schon weg. Eine Laugenstange ist fast dasselbe!', pt: 'Como eu disse, os pretzels já acabaram hoje. Uma Laugenstange é quase a mesma coisa!' }] },
       { de: 'Haben Sie auch etwas Süßes?', pt: 'A senhora tem algo doce?', ok: true, next: 'hug_tuete', set: ['item:Nusszopf'], reply: [{ who: 'hug', de: 'Ein Stück Nusszopf vielleicht? Der ist von heute früh.', pt: 'Um pedaço de Nusszopf, talvez? É de hoje cedo.' }] },
     ],
@@ -192,6 +200,7 @@ const B1: Dialog = {
       { de: 'Was kostet die Tüte?', pt: 'Quanto custa o saquinho?', ok: true, info: true, reply: [{ who: 'hug', de: 'Die Papiertüte ist umsonst. Nur für Plastik nehme ich zehn Cent.', pt: 'O saquinho de papel é de graça. Só o de plástico custa dez centavos.' }] },
       { de: 'Eine Tüte wäre nett, danke.', pt: 'Um saquinho seria ótimo, obrigado.', ok: true, effect: 'padaria', set: ['tuete:ja'] },
       { de: 'Nein danke, ich habe einen Beutel dabei.', pt: 'Não, obrigado, trouxe uma sacola.', ok: true, effect: 'padaria' },
+      { de: 'Ist da noch ein kleiner Rabatt drin?', pt: 'Ainda cabe um descontinho?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 10, jobXp: 10 }, reply: [{ who: 'hug', de: 'Weil Sie so freundlich fragen: zehn Cent weniger.', pt: 'Como o senhor pediu com educação: dez centavos a menos.' }] },
       { de: 'Ich nehme lieber eine Brezel.', pt: 'Prefiro um pretzel.', ok: false, reply: [{ who: 'hug', de: 'Die sind doch aus! Also: Tüte oder Beutel?', pt: 'Mas eles acabaram! Então: saquinho ou sacola?' }] },
     ],
   },
@@ -286,4 +295,11 @@ export const freiburg: CityContent = {
     { de: 'langsamer', pt: 'mais devagar', re: 'langsamer' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
+  shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
+  eventRewards: {
+    lenda: { collect: 'lenda-baechle', xp: 5 },
+    barco_pego: { xp: 15 },
+    regata_venceu: { xp: 30, item: 'schiffle', friend: 'Lena' },
+    regata_perdeu: { xp: 20, item: 'schiffle', friend: 'Lena' },
+  },
 }
