@@ -1,8 +1,8 @@
-// Smoke headless da build (T-04). Serve dist/ na raiz, abre em desktop e celular,
+// Smoke headless da build (T-04). Serve dist/ em /jogo/, abre em desktop e celular,
 // deixa o robô jogar (?bot=1) e confere: sem erro de console, fase "fim", quadro não vazio.
 //   node scripts/smoke.mjs            só verifica (A1, A2, B1 no desktop; B1 no celular)
 //   node scripts/smoke.mjs --video    grava videos/desktop.webm e videos/celular.webm
-//   node scripts/smoke.mjs --url https://jogo.mnrs.com.br/   roda contra o site publicado
+//   node scripts/smoke.mjs --url https://idiomas.mnrs.com.br/jogo/   roda contra o site publicado
 import { createServer } from 'node:http'
 import { createReadStream, existsSync, mkdirSync, renameSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
@@ -21,7 +21,8 @@ if (!remote) {
   if (!existsSync(join(dist, 'index.html'))) { console.error('sem build: rode npm run build'); process.exit(1) }
   server = createServer((req, res) => {
     const url = new URL(req.url, 'http://x')
-    let rel = normalize(decodeURIComponent(url.pathname.slice(1)) || 'index.html')
+    if (!url.pathname.startsWith('/jogo/')) { res.writeHead(404); return res.end() }
+    let rel = normalize(decodeURIComponent(url.pathname.slice('/jogo/'.length)) || 'index.html')
     if (rel.startsWith('..')) { res.writeHead(400); return res.end() }
     const file = join(dist, rel)
     if (!existsSync(file) || statSync(file).isDirectory()) { res.writeHead(404); return res.end() }
@@ -29,7 +30,7 @@ if (!remote) {
     createReadStream(file).pipe(res)
   }).listen(0, '127.0.0.1')
   await new Promise(r => server.once('listening', r))
-  base = `http://127.0.0.1:${server.address().port}/`
+  base = `http://127.0.0.1:${server.address().port}/jogo/`
 }
 
 const runs = video

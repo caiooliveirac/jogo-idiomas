@@ -37,7 +37,7 @@ ln -sfn "$RELEASE" "$ROOT/current.tmp"
 mv -T "$ROOT/current.tmp" "$ROOT/current"
 log "current → $SHA"
 
-served="$(curl -sk --max-time 5 --resolve jogo.mnrs.com.br:443:127.0.0.1 https://jogo.mnrs.com.br/healthz || true)"
+served="$(curl -sk --max-time 5 --resolve idiomas.mnrs.com.br:443:127.0.0.1 https://idiomas.mnrs.com.br/jogo/healthz || true)"
 if [ "$served" != "$SHA" ]; then
   log "ERRO: nginx serviu '$served' em vez do SHA novo"
   if [ -n "$PREVIOUS" ]; then

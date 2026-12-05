@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publica o commit atual da origin/main em jogo.mnrs.com.br (magalu).
+# Publica o commit atual da origin/main em idiomas.mnrs.com.br/jogo/ (magalu).
 # Builda num clone limpo (nada de arquivo local não commitado vai para o ar),
 # envia o dist/ com o SHA em /healthz e ativa com deploy/activate.sh no servidor.
 set -euo pipefail
