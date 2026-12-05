@@ -15,12 +15,14 @@
   #topo { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
   #nivel { background: var(--acento); color: #fff; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
   #objetivo { background: rgba(251,245,234,.92); border: 1px solid var(--borda); padding: 6px 11px; border-radius: 10px; flex: 1; max-width: 460px; }
-  #fichaBtn { pointer-events: auto; background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 4px 10px; font-weight: 700; }
-  #som { pointer-events: auto; background: rgba(251,245,234,.92); border: 1px solid var(--borda); border-radius: 10px; padding: 4px 9px; }
+  #fichaBtn, #missaoBtn { pointer-events: auto; background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+  #missaoBtn { background: var(--acento); }
+  #som { pointer-events: auto; background: rgba(251,245,234,.92); border: 1px solid var(--borda); border-radius: 10px; padding: 6px 10px; }
   #rotulos { position: fixed; inset: 0; pointer-events: none; }
   .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
   .rotulo.npc { background: rgba(251,245,234,.95); color: var(--tinta); border: 1px solid var(--borda); font-weight: 600; }
   #balao { position: fixed; left: 0; top: 0; max-width: 260px; background: #fff; border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 11px; pointer-events: none; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  #balao .vocab-alvo { pointer-events: auto; }
   #balao small, .fala .pt, .escolha small { display: block; color: #7a6a5a; font-size: 13px; }
   #dialogo { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); width: min(640px, calc(100% - 20px)); max-height: 62vh; overflow: auto; background: var(--papel); border: 2px solid var(--borda); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 30px rgba(60,40,20,.25); }
   .fala { margin-bottom: 8px; }
@@ -82,15 +84,98 @@
   #estacao { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(420px, calc(100% - 150px)); background: var(--papel); border: 2px solid var(--borda); border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(60,40,20,.25); }
   #estacao small { color: #7a6a5a; } .destinos { display: grid; gap: 6px; margin-top: 6px; } .destinos button { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 10px; } .destinos small { display: block; } .viagem { font-size: 18px; text-align: center; margin: 8px 0; } .erro { color: var(--acento); margin: 6px 0 0; }
   #denovo.sec { background: #fff; color: var(--tinta); border: 2px solid var(--borda); }
+
+  /* Vocabulário tocável, painel, missão e perfil por idioma (issue #3) */
+  .vocab-alvo { display: inline-flex; align-items: center; justify-content: center; background: rgba(184,67,47,.1); border: 0; border-bottom: 2px dotted var(--acento); border-radius: 6px; padding: 2px 5px; margin: 1px; font: inherit; color: inherit; line-height: 1.25; vertical-align: baseline; }
+  .vocab-alvo:hover, .vocab-alvo:focus-visible { background: rgba(184,67,47,.22); outline: 2px solid var(--acento); outline-offset: 1px; }
+  #vocab-painel { position: fixed; left: 50%; transform: translateX(-50%); top: max(56px, calc(env(safe-area-inset-top) + 48px)); width: min(460px, calc(100% - 20px)); max-height: 55vh; overflow: auto; z-index: 25; }
+  .vocab-card { background: var(--papel); border: 2px solid var(--acento); border-radius: 16px; padding: 14px 16px; box-shadow: 0 12px 36px rgba(43,36,32,.32); }
+  .vocab-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .vocab-termo { font-size: 20px; color: var(--acento); }
+  .vocab-fechar { background: none; border: 1px solid var(--borda); border-radius: 10px; min-width: 44px; min-height: 44px; font-size: 18px; }
+  .vocab-pt { margin: 6px 0 4px; font-size: 16px; font-weight: 700; }
+  .vocab-contexto { margin: 6px 0 2px; padding: 8px 10px; background: #fff; border: 1px solid var(--borda); border-radius: 10px; font-size: 15px; }
+  .vocab-contexto-pt { margin: 2px 0 6px; font-size: 13px; color: #7a6a5a; }
+  .vocab-assist-hint { margin: 0 0 4px; font-size: 12px; color: #8a5a00; }
+  .vocab-b1-gate { margin: 8px 0; }
+  .vocab-revelar { width: 100%; min-height: 44px; background: #fff; border: 2px dashed var(--acento); border-radius: 10px; padding: 8px 12px; font-weight: 600; color: var(--acento); }
+  .vocab-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .vocab-acoes button { flex: 1; min-width: 120px; min-height: 44px; border-radius: 10px; padding: 8px 12px; font-weight: 700; border: 2px solid var(--borda); background: #fff; }
+  .vocab-salvar { background: var(--acento) !important; color: #fff; border-color: var(--acento) !important; }
+  .vocab-salvar.salvo { background: #3f7d49 !important; border-color: #3f7d49 !important; color: #fff; }
+  .vocab-status { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #2f6b39; }
+  .vocab-status.duplicado { color: #8a5a00; }
+  .vocab-nota { margin: 8px 0 0; font-size: 12px; color: #7a6a5a; }
+
+  #missao { z-index: 15; }
+  #missao .card { position: relative; max-height: 90vh; overflow: auto; }
+  #missao .fechar { position: absolute; right: 10px; top: 10px; background: none; border: none; min-width: 44px; min-height: 44px; font-size: 18px; }
+  .missao-kicker { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #7a6a5a; }
+  .missao-lista { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .missao-tab { background: #fff; border: 2px solid var(--borda); border-radius: 20px; padding: 6px 12px; font-size: 13px; min-height: 44px; }
+  .missao-tab.on { border-color: var(--acento); background: #fff7f4; font-weight: 700; }
+  .missao-tab.feita { color: #2f6b39; }
+  .missao-destaque { margin: 4px 0 8px; padding: 6px 10px; border-radius: 10px; background: #fff3d1; border: 1px solid #d9b04c; font-size: 13px; font-weight: 700; color: #6e4f00; }
+  .missao-previsao { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--borda); font-size: 15px; }
+  .missao-texto { margin: 8px 0; line-height: 1.5; }
+  .missao-mecanismo { margin: 4px 0 10px; color: #6a5a4a; }
+  .missao-motivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 10px 0; }
+  .motivo-btn { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 10px 12px; min-height: 44px; }
+  .motivo-btn.on { border-color: var(--acento); background: #fff7f4; }
+  .motivo-btn b { display: block; margin-bottom: 2px; }
+  .motivo-btn small { display: block; color: #6a5a4a; font-size: 12px; }
+  .missao-separacao { margin: 10px 0; padding: 8px 10px; border-radius: 10px; background: #f2e8d4; font-size: 13px; color: #544537; }
+  .missao-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .missao-ir { background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; min-height: 44px; font-weight: 700; }
+  .missao-sec { background: #fff; color: var(--tinta); border: 2px solid var(--borda); border-radius: 10px; padding: 10px 14px; min-height: 44px; font-weight: 600; }
+
+  .ev-recompensa { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #eef6ee; border: 1px solid #9bc5a0; }
+  .ev-recompensa p { margin: 4px 0 0; font-size: 13px; }
+  .ev-blocos { display: grid; gap: 8px; margin-top: 8px; }
+  .ev-lista { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 5px; font-size: 14px; }
+  .ev-vazio { color: #7a6a5a; font-size: 13px; }
+  .ev-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 8px; margin-right: 4px; }
+  .ev-tag.ok { background: #dff2e1; color: #245c2d; }
+  .ev-tag.ajuda { background: #fae8c8; color: #7c5100; }
+  .ev-sessao { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: #f7efe0; border: 1px solid var(--borda); }
+  .ev-resumo-linha { margin: 4px 0; font-size: 14px; }
+
+  .idioma-perfil, .priorizar { margin: 12px 0; padding: 12px; border-radius: 14px; background: #fff; border: 1px solid var(--borda); }
+  .idioma-perfil h3, .priorizar h3 { margin-top: 0; }
+  .idioma-skills { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 8px; }
+  .idioma-skill-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .idioma-contagem { font-size: 13px; color: #6a5a4a; }
+  .idioma-barra { position: relative; height: 7px; border-radius: 4px; background: #f0e6d4; overflow: hidden; margin-top: 4px; }
+  .idioma-barra .exp { position: absolute; left: 0; top: 0; bottom: 0; background: #dec79e; }
+  .idioma-barra .dem { position: absolute; left: 0; top: 0; bottom: 0; background: #3f9a4a; }
+  .prio-lista { display: grid; gap: 7px; margin-top: 6px; }
+  .prio-btn { text-align: left; background: #fbf7ef; border: 2px solid var(--borda); border-radius: 12px; padding: 8px 11px; min-height: 44px; display: grid; gap: 2px; }
+  .prio-btn.on { border-color: var(--acento); background: #fff5f1; }
+  .prio-btn small { color: #6a5a4a; font-size: 12px; }
+  .prio-tag { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 8px; }
+  .prio-tag.fraqueza { background: #fbe1db; color: #8c2a1b; }
+  .prio-tag.revisao { background: #fdf0cc; color: #7a5400; }
+  .prio-tag.interesse { background: #ddebf8; color: #1f4f7a; }
+  .ficha-missoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ficha-missao { background: #fff; border: 2px solid var(--borda); border-radius: 20px; padding: 6px 12px; min-height: 44px; font-size: 13px; }
+  .ficha-missao.destaque { border-color: #c8961e; background: #fff8de; font-weight: 700; }
+
+  @media (max-width: 768px), (pointer: coarse) {
+    .alvo-toque { min-height: 44px; min-width: 44px; }
+    .vocab-alvo.alvo-toque { padding: 8px 10px; margin: 2px 3px; border-radius: 10px; }
+    .glosa { min-height: 44px; padding: 8px 6px; }
+  }
 </style>
 </head>
 <body>
 <canvas id="cena"></canvas>
 <div id="rotulos"></div>
-<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="fichaBtn" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" aria-label="som">🔊</button></div>
+<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="missaoBtn" class="alvo-toque" hidden aria-label="previsão das missões">Missões</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
 <div id="avisos"></div>
 <canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
 <div id="ficha" class="tela" hidden></div>
+<div id="missao" class="tela" hidden></div>
+<div id="vocab-painel" hidden></div>
 <div id="estacao" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>
 <div id="balao" hidden></div>

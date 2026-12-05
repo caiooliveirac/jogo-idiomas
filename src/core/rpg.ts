@@ -1,5 +1,7 @@
-// Núcleo RPG reaproveitável (sem DOM): herói, nível, atributos que crescem com o uso do idioma,
+// Núcleo RPG reaproveitável (sem DOM): herói, nível, atributos de jogo,
 // dinheiro, inventário, coleções, amizades, profissões (jobs) e skills. Vale para todas as cidades.
+// Atenção: nível/XP/stats aqui são progressão de RPG e NÃO proficiência linguística demonstrada
+// (a proficiência por idioma vive em pedagogia.ts e sobe apenas com evidência observável).
 
 export type StatId = 'escuta' | 'fala' | 'leitura' | 'cultura' | 'folego'
 export const STATS: StatId[] = ['escuta', 'fala', 'leitura', 'cultura', 'folego']

@@ -1,0 +1,149 @@
+// Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
+// A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
+import { world } from '../content/world.ts'
+import type { Game } from '../core/game.ts'
+import { migrate, saveV, type SavedState, forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
+  type ChallengeDef, type Evidence, type Skill } from '../core/pedagogia.ts'
+import type { Level } from '../core/types.ts'
+import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
+
+export type { ChallengeDef } from '../core/pedagogia.ts'
+export type LangSkill = Skill
+export const LANG_SKILLS = SKILLS
+export const SKILL_SHORT: Record<Skill, string> = {
+  leitura: 'Leitura', escuta: 'Escuta', fala: 'Fala', escrita: 'Escrita', gramatica: 'Gramática', vocabulario: 'Vocabulário',
+}
+export const SKILL_LABEL = { ...SKILL_SHORT, vocabulario: 'Recuperação de vocabulário' }
+export type ChoiceReason = 'interesse' | 'habilidade'
+
+export function langDisplayName(lang: string) {
+  return ({ de: 'alemão', fr: 'francês', en: 'inglês', es: 'espanhol' } as Record<string, string>)[lang] ?? lang
+}
+export const langProfileHeading = (lang: string) => `Seu ${langDisplayName(lang)}`
+
+export function cityChallenges(cityId: string): ChallengeDef[] {
+  return world.cities[cityId]?.content.challenges ?? []
+}
+export function challengeById(id: string) {
+  return Object.values(world.cities).flatMap(c => c.content.challenges ?? []).find(c => c.id === id)
+}
+export function isChallengeDone(ch: ChallengeDef, flags: readonly string[]) {
+  return ch.contexto.fimFlags?.some(f => flags.includes(f)) ?? false
+}
+export const nextPendingChallenge = (cityId: string, flags: readonly string[]) =>
+  cityChallenges(cityId).find(c => !isChallengeDone(c, flags))
+
+export function challengeForecast(ch: ChallengeDef, level: Level) {
+  return forecast({
+    id: ch.contexto.quest, v: ch.v, city: '', lang: ch.lang, titulo: ch.titulo,
+    resumo: ch.contexto.cena ?? '', interesses: ch.interesse ? [ch.interesse.id] : [],
+    desafios: [ch], oportunidades: ch.oportunidades ?? {}, bloqueadaPorNivel: false,
+  }, level)
+}
+
+export function savedWords(store: VocabStore, lang: string) {
+  return Object.values(store.entries).filter(e => e.lang === lang && e.saved)
+}
+export const dueReviews = (store: VocabStore, lang: string, now = Date.now()) => dueWords(store, { lang, now })
+
+export interface QuestEvidence {
+  challengeId: string
+  lang: string
+  reason: ChoiceReason
+  evidences: Evidence[]
+  savedWords: { term: string; pt: string }[]
+}
+
+export function questEvidence(g: Game, ch: ChallengeDef, reason: ChoiceReason = 'interesse'): QuestEvidence {
+  return {
+    challengeId: ch.id, lang: ch.lang, reason,
+    evidences: g.state.evidence.filter(e => e.challengeId === ch.id && e.lang === ch.lang),
+    savedWords: (g.state.savedByChallenge[ch.id] ?? []).flatMap(k => {
+      const e = g.state.vocab.entries[k]
+      return e?.saved ? [{ term: e.termo, pt: e.pt }] : []
+    }),
+  }
+}
+
+export function evidenceGroups(ev: QuestEvidence) {
+  const unassisted = ev.evidences.filter(e => scoreEvidence(e).demonstrado > 0)
+  const assisted = ev.evidences.filter(e => {
+    const score = scoreEvidence(e)
+    return score.demonstrado === 0 && score.exposicao > 0
+  })
+  return { unassisted, assisted }
+}
+
+export function computePedagogicalReward(ev: QuestEvidence) {
+  const reward = pedagogicalReward(ev.evidences, ev.lang)
+  const { unassisted, assisted } = evidenceGroups(ev)
+  const lang = langDisplayName(ev.lang)
+  return {
+    headline: unassisted.length ? `Evidência autônoma em ${lang}`
+      : assisted.length ? `Prática guiada em ${lang} (só exposição)` : 'Sem evidência observável',
+    detail: reward.resumo,
+    autonomousCount: unassisted.length,
+    assistedCount: assisted.length,
+  }
+}
+
+export type PriorityKind = 'fraqueza' | 'revisao' | 'interesse'
+export interface PriorityItem {
+  id: string
+  kind: PriorityKind
+  label: string
+  reason: string
+  matchingChallengeIds: string[]
+  active: boolean
+}
+
+export function togglePriority(active: string[], id: string) {
+  const i = active.indexOf(id)
+  if (i >= 0) active.splice(i, 1)
+  else active.push(id)
+}
+
+/** Só transforma as prioridades do núcleo em chips; nenhum filtro bloqueia quests. */
+export function priorities(g: Game, active: string[], now = Date.now()): PriorityItem[] {
+  const { lang } = g.city
+  const chs = g.city.challenges ?? []
+  const forecasts = chs.map(c => ({ c, fc: challengeForecast(c, g.state.level) }))
+  const matching = (skill: Skill) => forecasts.filter(({ fc }) => fc.porSkill[skill] > 0).map(({ c }) => c.id)
+  const prio = corePriorities(getLangProfile(g.state.profile, lang), g.state.vocab, active, { lang, now })
+  const relevantWeaknesses = prio.fraquezas.filter(f => matching(f.skill).length > 0)
+  const items: Omit<PriorityItem, 'active'>[] = relevantWeaknesses.filter((f, i) => i < 2 || active.includes(`fraqueza:${lang}:${f.skill}`))
+    .map(f => ({ id: `fraqueza:${lang}:${f.skill}`, kind: 'fraqueza', label: `Fortalecer ${SKILL_SHORT[f.skill]}`,
+      reason: f.motivo, matchingChallengeIds: matching(f.skill) }))
+  if (prio.revisoes.length) items.push({
+    id: `revisao:${lang}`, kind: 'revisao', label: `Revisar vocabulário (${prio.revisoes.length} pendente${prio.revisoes.length === 1 ? '' : 's'})`,
+    reason: `Na fila: ${prio.revisoes.slice(0, 3).map(e => e.termo).join(', ')}`,
+    matchingChallengeIds: chs.filter(c => c.vocabAlvo?.some(t => prio.revisoes.some(e => e.key === vocabKey(lang, t)))).map(c => c.id),
+  })
+  for (const c of chs) if (c.interesse) items.push({
+    id: c.interesse.id, kind: 'interesse', label: c.interesse.titulo, reason: c.interesse.detalhe, matchingChallengeIds: [c.id],
+  })
+  return items.map(i => ({ ...i, active: active.includes(i.id) }))
+}
+export function suggestedReason(items: readonly PriorityItem[], challengeId: string): ChoiceReason {
+  return items.some(i => i.active && i.kind !== 'interesse' && i.matchingChallengeIds.includes(challengeId)) ? 'habilidade' : 'interesse'
+}
+export function highlightedChallengeIds(items: readonly PriorityItem[]) {
+  return new Set(items.filter(i => i.active).flatMap(i => i.matchingChallengeIds))
+}
+
+// Mesmo caminho de migração/serialização usado em main, testável sem localStorage.
+
+export function loadSavedMemory(raw: string | null, now = Date.now()): SavedState {
+  const legacyLexicons = Object.fromEntries(Object.values(world.cities).map(c => [c.content.lang, c.content.lexicon]))
+  return migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+}
+
+export function captureMemory(mem: SavedState, g: Game, end = false) {
+  mem.hero = g.state.hero
+  mem.profile = g.state.profile
+  mem.vocab = g.state.vocab
+  mem.lex = vocabToLex(mem.vocab)
+  mem.lenaAmiga ||= g.state.flags.includes('devolvido')
+  if (end) mem.visitas++
+}
+export const serializeSavedMemory = (mem: SavedState) => saveV(mem)

@@ -1,5 +1,6 @@
 // Tipos do núcleo (T-03): nada aqui conhece DOM, three.js ou áudio.
 import type { Reward } from './rpg.ts'
+import type { ChallengeDef } from './pedagogia.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
@@ -8,7 +9,7 @@ export interface Vec { x: number; z: number }
 export type Speaker = 'hug' | 'lena' | 'passant' | 'kind' | 'roux' | 'agent'
 
 /** Uma fala. `if` mostra só com a flag; `if: '!x'` só sem ela. */
-export interface Line { who: Speaker; de: string; pt: string; if?: string }
+export interface Line { who: Speaker; de: string; pt: string; if?: string; pista?: boolean }
 
 export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
 
@@ -17,6 +18,8 @@ export interface Choice {
   pt: string
   /** true = resposta que faz sentido. false = o NPC reformula (reply) e as escolhas ficam. */
   ok: boolean
+  /** Variantes autorais não exibidas, validadas para produção própria; o fuzzy match é só jogabilidade. */
+  producoes?: string[]
   /** Pergunta por curiosidade: responde e some da lista, sem contar erro. */
   info?: boolean
   reply?: Line[]
@@ -90,4 +93,6 @@ export interface CityContent {
   shop?: Record<Level, Record<string, number>>
   /** Recompensas de eventos do mundo (não de escolhas). */
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
+  /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
+  challenges?: ChallengeDef[]
 }

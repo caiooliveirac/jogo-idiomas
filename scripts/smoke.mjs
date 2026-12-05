@@ -4,7 +4,7 @@
 //   node scripts/smoke.mjs --video    grava videos/desktop.webm e videos/celular.webm
 //   node scripts/smoke.mjs --url https://idiomas.mnrs.com.br/jogo/   roda contra o site publicado
 import { createServer } from 'node:http'
-import { createReadStream, existsSync, mkdirSync, renameSync, statSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readdirSync, renameSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
@@ -35,14 +35,40 @@ if (!remote) {
 
 const runs = video
   ? [{ name: 'desktop', level: 'B1', ctx: { viewport: { width: 1280, height: 720 } } },
-     { name: 'celular', level: 'A2', ctx: { ...devices['iPhone 13'] } }]
-  : [{ name: 'desktop-A1', level: 'A1', ctx: { viewport: { width: 1280, height: 720 } } },
+     { name: 'celular', level: 'A2', mobile: true, ctx: { ...devices['iPhone 13'] } }]
+  : [{ name: 'desktop-A1', level: 'A1', checkVocab: true, ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'desktop-A2', level: 'A2', ctx: { viewport: { width: 1280, height: 720 } } },
-     { name: 'desktop-B1', level: 'B1', ctx: { viewport: { width: 1280, height: 720 } } },
-     { name: 'celular-B1', level: 'B1', ctx: { ...devices['iPhone 13'] } },
+     { name: 'desktop-B1', level: 'B1', checkVocab: true, ctx: { viewport: { width: 1280, height: 720 } } },
+     { name: 'celular-B1', level: 'B1', mobile: true, checkVocab: true, ctx: { ...devices['iPhone 13'] } },
      { name: 'strasbourg-A2', level: 'A2', city: 'strasbourg', ctx: { viewport: { width: 1280, height: 720 } } }]
 
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
+function resolveExecutable() {
+  try {
+    const def = chromium.executablePath()
+    if (def && existsSync(def)) return undefined
+  } catch { /* tenta fallback no PLAYWRIGHT_BROWSERS_PATH */ }
+  const dir = process.env.PLAYWRIGHT_BROWSERS_PATH
+  if (!dir || !existsSync(dir)) return undefined
+  const entries = readdirSync(dir).sort().reverse()
+  for (const name of entries) {
+    if (name.startsWith('chromium_headless_shell-')) {
+      for (const sub of ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell']) {
+        const p = join(dir, name, sub)
+        if (existsSync(p)) return p
+      }
+    }
+    if (name.startsWith('chromium-')) {
+      for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
+        const p = join(dir, name, sub)
+        if (existsSync(p)) return p
+      }
+    }
+  }
+  return undefined
+}
+
+const executablePath = resolveExecutable()
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), args: ['--autoplay-policy=no-user-gesture-required'] })
 let failed = 0
 for (const r of runs) {
   const dir = join(root, 'videos')
@@ -52,8 +78,54 @@ for (const r of runs) {
   const errors = []
   page.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errors.push(m.text()) })
   page.on('pageerror', e => errors.push(String(e)))
+  page.on('response', r => { if (r.status() >= 400 && r.url().includes('/voz/')) errors.push(`áudio/manifesto HTTP ${r.status()} ${r.url()}`) })
   const t0 = Date.now()
   await page.goto(`${base}?nivel=${r.level}&bot=1${r.city ? `&cidade=${r.city}` : ''}`)
+  let vocabOk = !r.checkVocab
+  if (r.checkVocab) {
+    try {
+      const target = page.locator('#dialogo:not([hidden]) .vocab-alvo').first()
+      await target.waitFor({ state: 'visible', timeout: 60_000 })
+      if (r.mobile) {
+        const box = await target.boundingBox()
+        if (!box || box.width < 44 || box.height < 44) errors.push(`alvo tocável menor que 44px no celular (${box?.width?.toFixed(1)}x${box?.height?.toFixed(1)})`)
+      }
+      await target.click()
+      const panel = page.locator('#vocab-painel:not([hidden])')
+      await panel.waitFor({ state: 'visible', timeout: 10_000 })
+      const lookup = await page.evaluate(() => {
+        const s = window.__fb.game().state
+        return { panel: Object.values(s.challengeAssists).some(a => a.includes('painel')),
+          profile: s.profile.de.vocabulario, sameStore: window.__fb.vocab() === s.vocab }
+      })
+      if (!lookup.panel || !lookup.sameStore || lookup.profile.demonstrado !== 0 || lookup.profile.exposicao < 1) {
+        errors.push('consulta do painel não usou evidência assistida do núcleo')
+      }
+      if (r.level === 'B1') {
+        const reveal = panel.locator('[data-vocab-action="reveal"]')
+        if (await reveal.count() !== 1) errors.push('B1 deveria exigir toque extra para ver tradução no painel')
+        else {
+          await reveal.click()
+          if (!await page.evaluate(() => Object.values(window.__fb.game().state.challengeAssists).some(a => a.includes('glosa')))) errors.push('revelar glosa no painel B1 não marcou assistência')
+        }
+      }
+      if (await panel.locator('.vocab-pt').count() !== 1) errors.push('tradução ausente no painel de vocabulário')
+      const saveBtn = panel.locator('[data-vocab-action="save"]')
+      await saveBtn.click()
+      const count1 = await page.evaluate(() => Object.values(window.__fb.vocab().entries).filter(e => e.lang === 'de' && e.saved).length)
+      await saveBtn.click()
+      const count2 = await page.evaluate(() => Object.values(window.__fb.vocab().entries).filter(e => e.lang === 'de' && e.saved).length)
+      const statusTxt = await panel.locator('.vocab-status').textContent()
+      if (count1 < 1) errors.push('salvar palavra não gravou no vocab store')
+      if (count2 !== count1) errors.push(`duplicou palavra ao salvar duas vezes (${count1} -> ${count2})`)
+      if (!statusTxt?.includes('Já está na sua lista')) errors.push(`aviso de duplicata ausente: ${statusTxt}`)
+      await panel.locator('[data-vocab-action="close"]').click()
+      await panel.waitFor({ state: 'hidden', timeout: 5_000 })
+      vocabOk = true
+    } catch (e) {
+      errors.push(`falha no fluxo de vocabulário: ${String(e)}`)
+    }
+  }
   try {
     await page.waitForFunction(() => window.__fb?.game()?.state.phase === 'fim', null, { timeout: 240_000, polling: 500 })
   } catch { errors.push('não chegou ao fim em 240 s') }
@@ -68,13 +140,19 @@ for (const r of runs) {
       gl.readPixels(Math.floor(gl.drawingBufferWidth * i / 16), Math.floor(gl.drawingBufferHeight * j / 16), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px)
       colors.add(`${px[0] >> 4},${px[1] >> 4},${px[2] >> 4}`)
     }
-    return { phase: s?.phase, flags: s?.flags, mistakes: s?.stats.mistakes, frames: window.__fb.frames, colors: colors.size, end: !document.querySelector('#fim').hidden }
+    const lang = window.__fb.game()?.city.lang ?? 'de'
+    const savedVocab = Object.values(window.__fb.vocab().entries).filter(e => e.lang === lang && e.saved).length
+    const prof = window.__fb.profile()[lang]
+    return { savedInBot: localStorage.getItem('freiburg-memoria-v1') !== null, guidedCredit: (prof?.fala.demonstrado ?? 0) + (prof?.escrita.demonstrado ?? 0) + (prof?.vocabulario.demonstrado ?? 0) + (prof?.gramatica.demonstrado ?? 0), phase: s?.phase, flags: s?.flags, mistakes: s?.stats.mistakes, frames: window.__fb.frames, colors: colors.size, end: !document.querySelector('#fim').hidden, savedVocab }
   })
   if (info.colors < 6) errors.push('quadro parece vazio')
+  if (info.savedInBot) errors.push('bot alterou o save real')
+  if (info.guidedCredit) errors.push('robô de escolhas guiadas recebeu crédito autônomo de produção/gramática/vocabulário')
   if (!info.end) errors.push('resumo final não apareceu')
+  if (r.checkVocab && !vocabOk) errors.push('fluxo de vocabulário não completou')
   const ok = errors.length === 0
   if (!ok) failed++
-  console.log(`${ok ? 'ok  ' : 'FALHA'} ${r.name} ${((Date.now() - t0) / 1000).toFixed(0)}s fase=${info.phase} flags=${info.flags?.join(',')} quadros=${info.frames} cores=${info.colors}`)
+  console.log(`${ok ? 'ok  ' : 'FALHA'} ${r.name} ${((Date.now() - t0) / 1000).toFixed(0)}s fase=${info.phase} flags=${info.flags?.join(',')} quadros=${info.frames} cores=${info.colors}${r.checkVocab ? ` vocab=${info.savedVocab}` : ''}`)
   for (const e of errors) console.log('   ', e.slice(0, 300))
   const v = page.video()
   await ctx.close()

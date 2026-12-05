@@ -4,6 +4,7 @@ RPG single-player de exploração e aprendizado de idiomas. Primeira cidade: Fre
 
 - **Jogar:** https://idiomas.mnrs.com.br/jogo/ (celular e desktop)
 - **Wiki/decisões:** vault Obsidian `~/Idiomas/Idiomas` (no Mac do Caio) — `00 Decisões travadas`, `01 Pendentes do Caio`, `handoffs/`.
+- **Pedagogia:** [`docs/pedagogia.md`](docs/pedagogia.md) — constituição pedagógica, contrato de desafios, vocabulário único e inventário.
 
 ```bash
 npm install

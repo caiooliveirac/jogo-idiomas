@@ -1,51 +1,219 @@
-// Entrada da página: liga núcleo, render, interface e áudio.
+// Entrada da página: liga núcleo, render, interface, pedagogia e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
 import { world } from './content/world.ts'
 import { stationPanel } from './ui/trem.ts'
-import { newGame, nudge, setTarget, step, grab, type Game } from './core/game.ts'
+import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, step, grab, type Game } from './core/game.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { createView } from './render/scene.ts'
 import { createHud, startScreen } from './ui/hud.ts'
-import { mergeLex, type Lex } from './core/lexicon.ts'
+import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
+import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
-import { normalizeHero, type Hero } from './core/rpg.ts'
+import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
-import { isSpeaking, loadVoices, setMuted, muted } from './audio.ts'
+import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
+import {
+  captureMemory, challengeById, cityChallenges, highlightedChallengeIds, loadSavedMemory, nextPendingChallenge,
+  priorities, questEvidence, serializeSavedMemory, suggestedReason, type ChoiceReason,
+} from './ui/pedagogia-bridge.ts'
+import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
+import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
 
 const params = new URLSearchParams(location.search)
 const bot = params.get('bot') === '1'
 const canvas = document.querySelector('#cena') as HTMLCanvasElement
 const ref: { current: Game | null } = { current: null }
 const KEY = 'freiburg-memoria-v1'
-interface Saved { visitas: number; lenaAmiga: boolean; lex: Lex; hero?: Hero }
-const saved: Saved = (() => { try { return { visitas: 0, lenaAmiga: false, lex: {}, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { return { visitas: 0, lenaAmiga: false, lex: {} } } })()
-const saveHero = (g: Game) => { if (bot) return; saved.hero = g.state.hero; localStorage.setItem(KEY, JSON.stringify(saved)) }
-const persist = (g: Game) => {
-  const next: Saved = { visitas: saved.visitas + 1, lenaAmiga: saved.lenaAmiga || g.state.flags.includes('devolvido'), lex: mergeLex(saved.lex, g.state.lex), hero: g.state.hero }
-  if (!bot) localStorage.setItem(KEY, JSON.stringify(next))
-  return next.lex
+
+const saved = loadSavedMemory(localStorage.getItem(KEY))
+
+const saveState = (g?: Game | null) => {
+  if (bot) return
+  if (g) captureMemory(saved, g)
+  localStorage.setItem(KEY, serializeSavedMemory(saved))
 }
-const cityId = (() => { const q = params.get('cidade'); if (q && world.cities[q]) return q; const c = saved.hero?.city; return !bot && c && world.cities[c] ? c : 'freiburg' })()
+let finished = false
+const saveHero = (g: Game) => saveState(g)
+const persist = (g: Game) => {
+  if (!bot && !finished) {
+    captureMemory(saved, g, true)
+    finished = true
+  }
+  saveState(g)
+  return vocabToLex(g.state.vocab, g.city.lang)
+}
+
+const cityId = (() => {
+  const q = params.get('cidade')
+  if (q && world.cities[q]) return q
+  const c = saved.hero?.city
+  return !bot && c && world.cities[c] ? c : 'freiburg'
+})()
 const { content: city, map: cityMap } = world.cities[cityId]
+
 const view = createView(canvas, cityMap, city)
 const idle = newGame(city, cityMap, 'A1')
-const hud = createHud(ref, persist)
-const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => ref.current)
+
+const choiceReasons = new Map<string, ChoiceReason>()
+
+const vocabCtrl = createVocabController({
+  container: document.querySelector('#vocab-painel') as HTMLElement,
+  onPlayAudio: line => { playLine(line) },
+  onRevealTranslation: req => {
+    const g = ref.current!
+    useGloss(g, req.challengeId, !req.retrospectivo)
+    saveState(g)
+  },
+  onLookup: req => {
+    const g = ref.current!
+    const e = consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo)
+    saveState(g)
+    return e
+  },
+  onSave: req => {
+    const g = ref.current!
+    const duplicate = Boolean(g.state.vocab.entries[vocabKey(req.lang, req.word.de)]?.saved)
+    const entry = saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId)
+    saveState(g)
+    return { entry, duplicate }
+  },
+})
+
+function openVocab(req: OpenVocabRequest) {
+  const g = ref.current
+  if (!g) return
+  // Se a fala atual não foi gravada, procura somente entre clipes reais existentes.
+  const audio = req.line && hasAudio(req.line) ? req.line
+    : lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line
+  vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)) })
+}
+
+function wireVocabTargetsIn(container: HTMLElement, g: Game, challengeId: string, retrospectivo = false) {
+  const gloss = g.city.tuning[g.state.level].gloss
+  container.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => {
+    b.onclick = () => {
+      const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+      if (!word) return
+      openVocab({ word, lang: g.city.lang, gloss, context: b.dataset.ctx || b.textContent || word.de,
+        contextPt: b.dataset.ctxPt, hasAudio: false, fonte: retrospectivo ? 'desafio' : 'quest', challengeId, retrospectivo })
+    }
+  })
+}
+
+function showForecast(challengeId?: string) {
+  const g = ref.current
+  if (!g) return
+  const all = cityChallenges(g.city.id)
+  if (!all.length) return
+  const ch = (challengeId ? all.find(c => c.id === challengeId) : undefined)
+    ?? nextPendingChallenge(g.city.id, g.state.flags)
+    ?? all[0]
+  const prioItems = priorities(g, saved.interesses)
+  const hiIds = highlightedChallengeIds(prioItems)
+  const priorityLabels = prioItems.filter(p => p.active && p.matchingChallengeIds.includes(ch.id)).map(p => p.label)
+  const reason = choiceReasons.get(ch.id) ?? suggestedReason(prioItems, ch.id)
+
+  const el = document.querySelector('#missao') as HTMLElement
+  el.innerHTML = renderForecastCard({
+    challenge: ch,
+    level: g.state.level,
+    lexicon: g.city.lexicon,
+    reason,
+    highlighted: hiIds.has(ch.id),
+    priorityLabels,
+    allChallenges: all,
+    doneFlags: g.state.flags,
+  })
+  el.hidden = false
+
+  wireVocabTargetsIn(el, g, ch.id)
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="select"]').forEach(b => b.onclick = () => showForecast(b.dataset.challenge))
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="reason"]').forEach(b => b.onclick = () => {
+    const nextReason = (b.dataset.reason as ChoiceReason) || 'interesse'
+    choiceReasons.set(ch.id, nextReason)
+    showForecast(ch.id)
+  })
+  el.querySelector<HTMLButtonElement>('[data-missao-action="start"]')?.addEventListener('click', () => {
+    choiceReasons.set(ch.id, reason)
+    el.hidden = true
+    if (g.state.phase === 'explorar') setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+  })
+}
+
+function showEvidence(challengeId: string) {
+  const g = ref.current
+  if (!g) return
+  const ch = challengeById(challengeId)
+  if (!ch || ch.lang !== g.city.lang || !cityChallenges(g.city.id).includes(ch)) return
+  const ev = questEvidence(g, ch, choiceReasons.get(ch.id))
+  const next = nextPendingChallenge(g.city.id, g.state.flags)
+
+  const el = document.querySelector('#missao') as HTMLElement
+  el.innerHTML = renderEvidenceCard({
+    challenge: ch,
+    evidence: ev,
+    lexicon: g.city.lexicon,
+    nextChallenge: next && next.id !== ch.id ? next : undefined,
+    standalone: true,
+  })
+  el.hidden = false
+
+  wireVocabTargetsIn(el, g, ch.id, true)
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
+  el.querySelector<HTMLButtonElement>('[data-missao-action="preview"]')?.addEventListener('click', b => {
+    const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge
+    showForecast(cid)
+  })
+}
+
+const hud = createHud(ref, persist, {
+  choiceReasons,
+  bot,
+  isBlocked: () => overlayOpen(),
+  onPersist: () => saveState(ref.current),
+  onOpenVocab: openVocab,
+  onShowEvidence: cid => showEvidence(cid),
+})
+
+const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => overlayOpen() ? null : ref.current)
 const keys = new Set<string>()
+const overlayOpen = () => vocabCtrl.isOpen() || ['#missao', '#ficha', '#fim'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+addEventListener('pagehide', () => saveState(ref.current))
 let dialogSince = 0
 
-declare global { interface Window { __fb: { game: () => Game | null; frames: number } } }
-window.__fb = { game: () => ref.current, frames: 0 }
+declare global {
+  interface Window {
+    __fb: {
+      game: () => Game | null
+      frames: number
+      vocab: () => VocabStore
+      profile: () => ProfileByLang
+      showForecast: (challengeId?: string) => void
+      showEvidence: (challengeId: string) => void
+    }
+  }
+}
+window.__fb = {
+  game: () => ref.current,
+  frames: 0,
+  vocab: () => ref.current?.state.vocab ?? saved.vocab,
+  profile: () => ref.current?.state.profile ?? saved.profile,
+  showForecast,
+  showEvidence,
+}
 
 function start(level: Level) {
   const hero = bot ? undefined : normalizeHero(saved.hero)
   if (hero) hero.city = cityId
-  ref.current = newGame(city, cityMap, level, { lenaAmiga: !bot && saved.lenaAmiga, hero }, rpg)
+  ref.current = newGame(city, cityMap, level, { lenaAmiga: !bot && saved.lenaAmiga, hero, profile: bot ? undefined : saved.profile, vocab: bot ? undefined : saved.vocab, now: Date.now() }, rpg)
   document.body.dataset.nivel = level
   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
+  ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
   document.body.dataset.fase = 'explorar'
+  if (!bot) showForecast()
 }
 
 void loadVoices()
@@ -55,48 +223,76 @@ else startScreen(start, saved.visitas, saved.lenaAmiga)
 
 canvas.addEventListener('pointerdown', e => {
   const g = ref.current
-  if (!g) return
+  if (!g || overlayOpen()) return
   const p = view.pick(e.clientX, e.clientY)
   if (p) setTarget(g, p)
 })
 addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    vocabCtrl.close()
+    ;(document.querySelector('#missao') as HTMLElement).hidden = true
+    ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+    keys.clear()
+    return
+  }
+  if (overlayOpen() || (e.target instanceof HTMLElement && e.target.closest('input, textarea, button, [contenteditable]'))) return
   keys.add(e.key.toLowerCase())
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) grab(ref.current)
 })
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
 addEventListener('resize', () => view.resize())
-;(document.querySelector('#fichaBtn') as HTMLButtonElement).onclick = () => { if (ref.current) renderSheet(ref.current, () => saveHero(ref.current!)) }
+
+;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
+;(document.querySelector('#fichaBtn') as HTMLButtonElement).onclick = () => {
+  if (ref.current) {
+    renderSheet(
+      ref.current,
+      () => saveHero(ref.current!),
+      { activePriorities: saved.interesses },
+      cid => showForecast(cid),
+    )
+  }
+}
 const som = document.querySelector('#som') as HTMLButtonElement
 som.onclick = () => { setMuted(!muted); som.textContent = muted ? '🔇' : '🔊' }
 
 let last = performance.now()
 let lastEv = 0
+let lastMemoryRevision = -1
 function frame(now: number) {
-  const dt = Math.min(0.05, (now - last) / 1000)
+  const frameDt = Math.min(0.25, Math.max(0, (now - last) / 1000))
   last = now
   const g = ref.current
   if (g) {
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
-    // câmera ao nordeste: "cima" na tela = sudoeste do mundo
-    if (dx || dz) nudge(g, { x: -dx + dz, z: -dx - dz }, dt)
-    if (bot) {
-      // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
-      if (g.state.phase === 'dialogo') {
-        dialogSince += dt
-        if (dialogSince > 2.5 && !isSpeaking()) { botTick(g); dialogSince = 0 }
-      } else { dialogSince = 0; botTick(g) }
+    // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
+    let rem = overlayOpen() ? 0 : frameDt
+    while (rem > 0) {
+      const dt = Math.min(0.05, rem)
+      rem -= dt
+      const prevPhase = g.state.phase
+      // câmera ao nordeste: "cima" na tela = sudoeste do mundo
+      if (dx || dz) nudge(g, { x: -dx + dz, z: -dx - dz }, dt)
+      if (bot && !vocabCtrl.isOpen()) {
+        // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
+        if (g.state.phase === 'dialogo') {
+          dialogSince += dt
+          if (dialogSince > 2.5 && !isSpeaking()) { botTick(g); dialogSince = 0 }
+        } else { dialogSince = 0; botTick(g) }
+      }
+      step(g, dt)
+      if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
-    step(g, dt)
     document.body.dataset.fase = g.state.phase
-    view.draw(g, dt)
+    view.draw(g, Math.min(0.05, frameDt))
     hud.update(g, view)
     stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() })
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
-    if (nEv !== lastEv) { lastEv = nEv; saveHero(g) }
-  } else view.draw(idle, dt)
+    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+  } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++
   requestAnimationFrame(frame)
 }

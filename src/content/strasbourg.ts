@@ -1,12 +1,13 @@
 // Esboço da 2ª cidade (prova de reaproveitamento): mesma engine, outro idioma, outro mapa.
 // Conteúdo provisório (P-25): uma conversa curta na banca da Madame Roux.
 import type { CityContent, Dialog } from '../core/types.ts'
+import { DESAFIO_ROUX } from './desafios.ts'
 
 const A1: Dialog = {
   roux_oi: {
     lines: [{ who: 'roux', de: 'Bonjour ! Un croissant ?', pt: 'Bom dia! Um croissant?' }],
     choices: [
-      { de: 'Oui, s’il vous plaît !', pt: 'Sim, por favor!', ok: true, next: 'roux_pago' },
+      { de: 'Oui, s’il vous plaît !', pt: 'Sim, por favor!', ok: true, producoes: ['Je voudrais un croissant.'], next: 'roux_pago' },
       { de: 'Ein Brezel?', pt: 'Um pretzel?', ok: false, reply: [{ who: 'roux', de: 'Ah, l’allemand ! Ici, on parle français. Un croissant ?', pt: 'Ah, alemão! Aqui se fala francês. Um croissant?' }] },
     ],
   },
@@ -19,7 +20,7 @@ const A2: Dialog = {
   roux_oi: {
     lines: [{ who: 'roux', de: 'Bonjour ! Vous désirez ?', pt: 'Bom dia! O que deseja?' }],
     choices: [
-      { de: 'Un croissant, s’il vous plaît.', pt: 'Um croissant, por favor.', ok: true, next: 'roux_pago' },
+      { de: 'Un croissant, s’il vous plaît.', pt: 'Um croissant, por favor.', ok: true, producoes: ['Je voudrais un croissant.'], next: 'roux_pago' },
       { de: 'Où est la gare ?', pt: 'Onde fica a estação?', ok: false, reply: [{ who: 'roux', de: 'La gare ? Derrière vous ! Mais ici, c’est une boulangerie.', pt: 'A estação? Atrás do senhor! Mas aqui é uma padaria.' }] },
     ],
   },
@@ -32,7 +33,7 @@ const B1: Dialog = {
   roux_oi: {
     lines: [{ who: 'roux', de: 'Bonjour ! Les croissants sortent du four, mais il ne reste plus de pains au chocolat.', pt: 'Bom dia! Os croissants estão saindo do forno, mas não sobrou pain au chocolat.' }],
     choices: [
-      { de: 'Alors je prends un croissant.', pt: 'Então levo um croissant.', ok: true, next: 'roux_pago' },
+      { de: 'Alors je prends un croissant.', pt: 'Então levo um croissant.', ok: true, producoes: ['Je voudrais un croissant.'], next: 'roux_pago' },
       { de: 'Un pain au chocolat, s’il vous plaît.', pt: 'Um pain au chocolat, por favor.', ok: false, reply: [{ who: 'roux', de: 'Je viens de vous dire qu’il n’y en a plus !', pt: 'Acabei de dizer que não tem mais!' }] },
     ],
   },
@@ -48,6 +49,7 @@ export const strasbourg: CityContent = {
   id: 'strasbourg',
   name: 'Strasbourg · Place de la Cathédrale',
   lang: 'fr',
+  challenges: [DESAFIO_ROUX],
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral.',
   npcs: [{ id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true }],
   speakers: { roux: 'Madame Roux' },

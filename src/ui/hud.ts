@@ -1,12 +1,16 @@
-// Interface HTML por cima do canvas (T-03). Português na UI, alemão no conteúdo.
+// Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
-import { askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
+import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
-import { toReview, type Lex } from '../core/lexicon.ts'
+import { type Lex } from '../core/lexicon.ts'
 import { pathLength } from '../core/map.ts'
-import { speak } from '../audio.ts'
+import { hasAudio, speak } from '../audio.ts'
 import type { View } from '../render/scene.ts'
+import { cityChallenges, isChallengeDone, questEvidence, savedWords, type ChoiceReason } from './pedagogia-bridge.ts'
+import { dueWords } from '../core/vocab.ts'
+import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
+import { renderSessionEvidenceSummary } from './missao.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 
@@ -15,8 +19,6 @@ const LEVEL_HINT: Record<Level, string> = {
   A2: 'Tradução só ao tocar. Reconheça as coisas pela descrição.',
   B1: 'Sem seta e sem tradução fácil: o que dizem fora da tela guia você.',
 }
-
-function esc(s: string) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!)) }
 
 export function startScreen(onStart: (l: Level) => void, visits: number, friend: boolean) {
   const el = $('#inicio')
@@ -29,64 +31,143 @@ export function startScreen(onStart: (l: Level) => void, visits: number, friend:
   el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => b.onclick = () => { el.hidden = true; onStart(b.dataset.l as Level) })
 }
 
+/**
+ * Função pura: devolve o HTML do diálogo com palavras/expressões do lexicon tocáveis
+ * e respeito à regra de `gloss` (A1/A2/B1). Testável sem navegador.
+ */
+export function renderDialogHtml(g: Game): string {
+  const s = g.state
+  const gloss = g.city.tuning[s.level].gloss
+  const names = g.city.speakers
+  const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}">
+      <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}">${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
+      ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button type="button" class="glosa" data-i="${i}" aria-label="${esc(`Ver tradução da fala ${i + 1}`)}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
+    </div>`).join('')
+  const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
+  const cs = visibleChoices(g)
+  const choices = cs.map((c, i) => `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
+  const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'i').test(c.de)))
+  const choiceVocab = wordsInChoices.length ? `<p class="choice-vocab"><small>Palavras das respostas:</small> ${wordsInChoices.map(w =>
+    renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'i').test(c.de))?.de })).join(' ')}</p>` : ''
+  const locked = lockedChoices(g).map(c => {
+    const sk = g.rpg.skills.find(k => k.id === c.skill)
+    return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
+  }).join('')
+  return `<div class="falas">${lines}</div>
+    <div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
+    ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
+    <div class="escolhas">${choices}${locked}</div>
+    ${choiceVocab}
+    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
+}
+
+export interface HudPedagogyHooks {
+  choiceReasons: Map<string, ChoiceReason>
+  bot: boolean
+  isBlocked(): boolean
+  onPersist(): void
+  onOpenVocab(req: OpenVocabRequest): void
+  onShowEvidence(challengeId: string): void
+}
+
 export interface Hud { update(g: Game, view: View): void }
 
 type SR = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; start(): void }
 
-export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex): Hud {
+export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex, ped?: HudPedagogyHooks): Hud {
   let lastShown: Line[] | null = null
   let lastPhase = ''
   let bubbleKey = ''
+  const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
 
-  $('#acao').onclick = () => { if (ref.current) grab(ref.current) }
+  $('#acao').onclick = () => { if (ref.current && !ped?.isBlocked()) grab(ref.current) }
 
   function renderDialog(g: Game) {
     const s = g.state
     const gloss = g.city.tuning[s.level].gloss
-    const names = g.city.speakers
-    const lines = s.shown.map((l, i) => `<div class="fala ${l.who}">
-        <b>${esc(names[l.who] ?? l.who)}</b><span class="de">${esc(l.de)}</span>
-        ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button class="glosa" data-i="${i}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
-      </div>`).join('')
-    const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
     const cs = visibleChoices(g)
-    const choices = cs.map((c, i) => `<button class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
-    const locked = lockedChoices(g).map(c => {
-      const sk = g.rpg.skills.find(k => k.id === c.skill)
-      return `<button class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
-    }).join('')
     const box = $('#dialogo')
-    box.innerHTML = `<div class="falas">${lines}</div>
-      <div class="apoio"><button data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
-      ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
-      <div class="escolhas">${choices}${locked}</div>
-      <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="de"><button type="button" class="mic" title="falar">🎤</button><button>➤</button></form>`
+    box.innerHTML = renderDialogHtml(g)
+    const turn = s.shown
+    const currentTurn = () => !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
+
+    box.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
+      if (!ped || !currentTurn()) return
+      const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+      const line = s.shown[Number(b.dataset.line)]
+      if (!word) return
+      ped.onOpenVocab({
+        word,
+        lang: g.city.lang,
+        gloss,
+        context: line?.de ?? b.dataset.ctx ?? word.de,
+        contextPt: line?.pt,
+        line,
+        hasAudio: Boolean(line && hasAudio(line)),
+        fonte: activeChallenge(g) ? 'desafio' : 'dialogo',
+        challengeId: activeChallenge(g)?.id,
+      })
+    })
+
     box.querySelectorAll<HTMLButtonElement>('.glosa').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
       b.hidden = true
       ;(b.nextElementSibling as HTMLElement).hidden = false
-      if (gloss === 'ajuda') useGloss(g)
+      useGloss(g)
     })
-    box.querySelectorAll<HTMLButtonElement>('.escolha').forEach(b => b.onclick = () => choose(g, cs[Number(b.dataset.c)]))
+
+    box.querySelectorAll<HTMLButtonElement>('.escolha[data-c]').forEach(b => b.onclick = () => {
+      const choice = cs[Number(b.dataset.c)]
+      if (!choice || !currentTurn()) return
+      choose(g, choice)
+    })
+
     box.querySelectorAll<HTMLButtonElement>('[data-h]').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
       const kind = b.dataset.h as 'repeat' | 'slow'
       askHelp(g, kind)
       speak(s.shown, kind === 'slow' ? 0.72 : 1)
       if (kind === 'slow') box.querySelectorAll<HTMLElement>('.fala .pt').forEach(p => { if (s.level === 'A1' || s.level === 'A2') p.hidden = false })
     })
+
     const form = box.querySelector('form')!
     const input = form.querySelector('input')!
-    form.onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (t) sayFree(g, t); input.value = '' }
+    form.onsubmit = e => {
+      e.preventDefault()
+      if (!currentTurn()) return
+      const t = input.value.trim()
+      if (t) {
+        sayFree(g, t, 'escrita')
+      }
+      input.value = ''
+    }
     const Rec = (window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR }).SpeechRecognition
       ?? (window as unknown as { webkitSpeechRecognition?: new () => SR }).webkitSpeechRecognition
     const mic = form.querySelector<HTMLButtonElement>('.mic')!
     if (!Rec) mic.hidden = true
     else mic.onclick = () => {
-      const r = new Rec(); r.lang = 'de-DE'; r.interimResults = false
+      if (!currentTurn()) return
+      const r = new Rec(); r.lang = g.city.lang === 'fr' ? 'fr-FR' : 'de-DE'; r.interimResults = false
       mic.classList.add('on')
-      r.onresult = e => { const t = e.results[0][0].transcript; input.value = t; sayFree(g, t) }
+      r.onresult = e => {
+        if (!currentTurn()) return
+        const t = e.results[0][0].transcript
+        input.value = t
+        sayFree(g, t, 'fala')
+      }
       r.onend = () => mic.classList.remove('on')
       r.start()
+    }
+  }
+
+  function syncWorldEvidences(g: Game) {
+    if (!ped) return
+    for (const ch of cityChallenges(g.city.id)) {
+      if (seenChallenges.has(ch.id) || !isChallengeDone(ch, g.state.flags)) continue
+      seenChallenges.add(ch.id)
+      ped.onPersist()
+      if (!ped.bot && g.state.phase !== 'fim' && ch.contexto.evento) ped.onShowEvidence(ch.id)
     }
   }
 
@@ -95,12 +176,21 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const item = s.flags.find(f => f.startsWith('item:'))?.slice(5)
     const rows = g.city.lexicon.filter(w => lex[w.de]).map(w => {
       const v = lex[w.de], now = s.lex[w.de]
-      return `<tr><td><b>${esc(w.de)}</b> <small>${esc(w.pt)}</small></td><td>${v.heard}${now?.heard ? ` <i>+${now.heard}</i>` : ''}</td><td>${v.understood}${now?.understood ? ` <i>+${now.understood}</i>` : ''}</td><td>${v.said}${now?.said ? ` <i>+${now.said}</i>` : ''}</td></tr>`
+      return `<tr><td><b>${renderVocabText(w.de, [w], { source: 'evidencia' })}</b> <small>${esc(w.pt)}</small></td><td>${v.heard}${now?.heard ? ` <i>+${now.heard}</i>` : ''}</td><td>${v.understood}${now?.understood ? ` <i>+${now.understood}</i>` : ''}</td><td>${v.said}${now?.said ? ` <i>+${now.said}</i>` : ''}</td></tr>`
     }).join('')
-    const review = toReview(lex, 4)
+    const review = dueWords(s.vocab, { lang: g.city.lang, limit: 4 }).map(e => e.termo)
     const changed = s.log.length ? s.log.map(l => `<li>${esc(l)}</li>`).join('') : '<li>—</li>'
+    const sessionEvHtml = ped
+      ? renderSessionEvidenceSummary(
+        cityChallenges(g.city.id).map(ch => questEvidence(g, ch, ped.choiceReasons.get(ch.id))),
+        g.city.lang,
+        savedWords(s.vocab, g.city.lang).map(w => ({ term: w.termo, pt: w.pt })),
+        g.city.lexicon,
+      )
+      : ''
+
     $('#fim').innerHTML = `<div class="card">
-      <h2>Até amanhã, Freiburg · ${s.level}</h2>
+      <h2>Até amanhã, ${esc(g.city.name.split('·')[0].trim())} · ${s.level}</h2>
       <ul class="res">
         ${g.city.lostItem ? '' : '<!--'}<li>Lena: <b>${s.flags.includes('devolvido') ? (s.flags.includes('pego') ? 'barquinho salvo antes da grade' : 'barquinho resgatado da grade') : 'não ajudou'}</b>${s.flags.includes('devolvido') ? ' · agora ela lembra de você' : ''}</li>${g.city.lostItem ? '' : '-->'}
         ${s.race === null && (s.flags.includes('venceu') || s.flags.includes('perdeu')) ? `<li>Corrida de barquinhos: <b>${s.flags.includes('venceu') ? 'você ganhou' : 'a Lena ganhou'}</b></li>` : ''}
@@ -108,12 +198,19 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         ${item ? `<li>Padaria da Frau Hug: <b>${esc(item)}</b>${s.flags.includes('tuete:ja') ? ' numa Tüte' : ''}</li>` : ''}
         <li>Respostas que não faziam sentido: <b>${s.stats.mistakes}</b> · perguntas por curiosidade: <b>${s.stats.info}</b> · frases livres: <b>${s.stats.freeText}</b></li>
       </ul>
-      <h3>O que o seu alemão mudou</h3><ul>${changed}</ul>
+      ${sessionEvHtml}
+      <h3>O que o seu ${g.city.lang === 'fr' ? 'francês' : 'alemão'} mudou</h3><ul>${changed}</ul>
       <h3>Palavras (total · <i>+hoje</i>)</h3>
-      <table class="lex"><tr><th></th><th>ouviu</th><th>entendeu</th><th>disse</th></tr>${rows}</table>
-      ${review.length ? `<p class="hint">Na próxima cena você vai precisar <b>dizer</b>: ${review.map(esc).join(', ')}. Ex.: pedir uma Tüte na feira de amanhã.</p>` : ''}
+      <table class="lex"><tr><th></th><th>falas exibidas</th><th>reconhecimento</th><th>respostas usadas</th></tr>${rows}</table>
+      ${review.length ? `<p class="hint">Na próxima cena você vai precisar <b>dizer</b>: ${review.map(esc).join(', ')}.</p>` : ''}
       <button id="seguir">Continuar passeando</button> <button id="denovo" class="sec">Jogar de novo</button>
     </div>`
+    const end = $('#fim')
+    end.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
+      const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+      if (word) ped?.onOpenVocab({ word, lang: g.city.lang, gloss: g.city.tuning[s.level].gloss,
+        context: b.dataset.ctx ?? word.de, hasAudio: false, fonte: 'desafio', retrospectivo: true })
+    })
     $('#fim').hidden = false
     $('#denovo').onclick = () => location.reload()
     $('#seguir').onclick = () => { $('#fim').hidden = true; g.state.phase = 'explorar' }
@@ -125,7 +222,10 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       $('#nivel').textContent = s.level
       $('#objetivo').textContent = hint(g)
 
+      syncWorldEvidences(g)
+
       const box = $('#dialogo')
+      box.inert = Boolean(ped?.isBlocked())
       if (s.phase === 'dialogo') {
         if (s.shown !== lastShown) { lastShown = s.shown; renderDialog(g); speak(s.shown) }
         box.hidden = false
@@ -157,8 +257,14 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (key !== bubbleKey) {
           bubbleKey = key
           const gloss = g.city.tuning[s.level].gloss
-          bub.innerHTML = `<b>${esc(g.city.speakers[s.bubble.line.who] ?? s.bubble.line.who)}</b> ${esc(s.bubble.line.de)}${gloss === 'sempre' ? `<small>${esc(s.bubble.line.pt)}</small>` : ''}`
-          speak([s.bubble.line])
+          bub.innerHTML = `<b>${esc(g.city.speakers[s.bubble.line.who] ?? s.bubble.line.who)}</b> ${renderVocabText(s.bubble.line.de, g.city.lexicon, { source: 'dialogo' })}${gloss === 'sempre' ? `<small>${esc(s.bubble.line.pt)}</small>` : ''}`
+          const line = s.bubble.line
+          bub.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
+            const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+            if (word && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
+              line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id })
+          })
+          speak([line])
         }
         bub.hidden = false
       } else { bub.hidden = true; bubbleKey = '' }

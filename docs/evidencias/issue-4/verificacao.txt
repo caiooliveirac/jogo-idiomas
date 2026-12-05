@@ -1,0 +1,98 @@
+=== Verificação Issue #4 (t3 — pesquisa pedagógica) ===
+2026-12-05T19:18:29-03:00
+
+--- 1. Tamanhos em bytes vs orçamento ---
+  508 CLAUDE.md
+ 1015 README.md
+ 2397 .claude/skills/jogo-cena/SKILL.md
+  778 .claude/skills/jogo-publicar/SKILL.md
+ 1904 .claude/skills/jogo-sessao/SKILL.md
+ 1028 .claude/skills/jogo-verificar/SKILL.md
+ 1105 .claude/skills/jogo-vozes/SKILL.md
+ 4077 docs/pedagogia.md
+ 4171 docs/vault-patch.md
+15559 docs/missoes/issue-1/t3.md
+32542 total
+bloco specs/pedagogia.md (em docs/vault-patch.md): 1562 B (limite peso.mjs: 1638 B) -> OK
+docs/pedagogia.md: 4077 B (alvo <= 4096 B) -> OK
+
+--- 2. Inventário public/voz/ ---
+{
+  "model": "eleven_v4",
+  "lang": "de",
+  "voices": [
+    "hug",
+    "lena",
+    "passant",
+    "kind"
+  ],
+  "totalClips": 105,
+  "mp3Present": [
+    "hug-zjgggl.mp3"
+  ],
+  "missingClips": 104,
+  "totalChars": 4356,
+  "existingChars": 37,
+  "missingChars": 4319,
+  "byVoice": {
+    "lena": 69,
+    "hug": 27,
+    "passant": 9
+  },
+  "byLevel": {
+    "A1": 34,
+    "A2": 33,
+    "B1": 38
+  }
+}
+
+--- 3. Busca repo antigo idiomas e vault ---
+ls ~/Idiomas/Idiomas: ls: cannot access '/home/agente/Idiomas/Idiomas': No such file or directory
+ls ~/idiomas ~/Projetos/idiomas: ls: cannot access '/home/agente/idiomas': No such file or directory
+ls: cannot access '/home/agente/Projetos/idiomas': No such file or directory
+find / -maxdepth 4 -type d -iname *idiomas*: 0 encontrados
+
+--- 4. Verificação src/ intocado ---
+git diff --stat src/: 0 linhas
+git status --short src/: 0 linhas
+
+--- 5. npm run check && npm run build ---
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/game.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 427[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m35 passed[39m[22m[90m (35)[39m
+[2m   Start at [22m 19:18:31
+[2m   Duration [22m 1.11s[2m (tests 81%, import 11%, transform 4%, worker 3%)[22m
+
+[2m    Isolate [22m [33m3 workers spawned[39m[2m · ~147ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~294ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.1 KB ≈ 908 tokens
+
+> build
+> vite build
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  8.63 kB │ gzip:   2.76 kB
+dist/assets/index-YJk4yfJb.js  646.07 kB │ gzip: 171.17 kB
+
+[32m✓ built in 305ms[39m
