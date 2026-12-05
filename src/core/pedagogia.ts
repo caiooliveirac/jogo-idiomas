@@ -1,0 +1,646 @@
+// Núcleo pedagógico (sem DOM, three.js ou áudio). Constituição e decisões: docs/pedagogia.md.
+// Duas progressões separadas: XP/nível do Hero (RPG) continua em rpg.ts;
+// proficiência demonstrada por idioma vive aqui e só sobe com evidência observável.
+import { LEVELS, type Level, type Word } from './types.ts'
+import { normalizeHero, type Hero } from './rpg.ts'
+import type { Lex } from './lexicon.ts'
+import {
+  cloneVocabStore, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
+  normalizeVocabStore, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
+} from './vocab.ts'
+
+export const CHALLENGE_SCHEMA = 1 as const
+export const SAVE_VERSION = 2 as const
+
+/** Habilidades linguísticas acompanhadas no perfil por idioma (`vocabulario` = recuperação ativa). */
+export type Skill = 'leitura' | 'escuta' | 'fala' | 'escrita' | 'gramatica' | 'vocabulario'
+export const SKILLS: Skill[] = ['leitura', 'escuta', 'fala', 'escrita', 'gramatica', 'vocabulario']
+
+export type Modalidade =
+  | 'escolha-dialogo'
+  | 'cloze'
+  | 'escuta-identificar'
+  | 'leitura-placa'
+  | 'fala-livre'
+  | 'escrita-curta'
+export const MODALIDADES: Modalidade[] = [
+  'escolha-dialogo',
+  'cloze',
+  'escuta-identificar',
+  'leitura-placa',
+  'fala-livre',
+  'escrita-curta',
+]
+
+export type Assist = 'nenhuma' | 'glosa' | 'repetir' | 'devagar' | 'seta' | 'escolha-guiada'
+export const ASSISTS: Assist[] = ['nenhuma', 'glosa', 'repetir', 'devagar', 'seta', 'escolha-guiada']
+
+export interface ChallengeLevelSpec {
+  /** Apoio oferecido neste nível (ex.: seta, glosa, opções). */
+  suporte: string
+  /** O que o jogador precisa compreender ou produzir neste nível. */
+  complexidade: string
+  /** Assistências presentes por padrão na configuração do nível. */
+  assistPadrao?: Assist[]
+}
+
+export interface ChallengeContext {
+  quest: string
+  /** Nó principal de diálogo/cena onde o desafio se ancora. */
+  no: string
+  /** Nós adicionais que compõem o mesmo desafio (ex.: continuidade de pedido). */
+  nos?: string[]
+  /** Evento do mundo que conclui o desafio (ex.: 'barco_pego', 'padaria'). */
+  evento?: string
+  /** Resumo narrativo curto para exibição antes/depois. */
+  cena?: string
+}
+
+export interface ChallengeEvidenceSpec {
+  /** O que conta como demonstração observável da habilidade. */
+  demonstrado: string
+  /** O que conta apenas como exposição/reconhecimento assistido. */
+  exposicao?: string
+  /** Se verdadeiro, produção própria sem escolha guiada é o padrão de crédito pleno. */
+  exigeProducao?: boolean
+}
+
+export interface ChallengeDef {
+  id: string
+  v: number
+  lang: string
+  titulo: string
+  modalidade: Modalidade
+  skill: Skill
+  skillsSecundarias?: Skill[]
+  mecanismo: string
+  contexto: ChallengeContext
+  porNivel: Record<Level, ChallengeLevelSpec>
+  evidencia: ChallengeEvidenceSpec
+  assistPermitida: Assist[]
+  /** Termos-chave esperados neste desafio (formas canônicas do lexicon). */
+  vocabAlvo?: string[]
+}
+
+export interface QuestDef {
+  id: string
+  v: number
+  city: string
+  lang: string
+  titulo: string
+  resumo: string
+  interesses: string[]
+  desafios: ChallengeDef[]
+  /** Previsão declarada de oportunidades de aprendizagem por habilidade. */
+  oportunidades: Partial<Record<Skill, number>>
+  /** Apenas informativo: nunca bloqueia a entrada na aventura. */
+  nivelSugerido?: Level
+  bloqueadaPorNivel: false
+}
+
+export interface SkillOpportunity {
+  skill: Skill
+  oportunidades: number
+  proporcao: number
+  desafios: string[]
+}
+
+export interface QuestForecast {
+  questId: string
+  titulo: string
+  lang: string
+  level: Level
+  totalOportunidades: number
+  porSkill: Record<Skill, number>
+  distribuicao: SkillOpportunity[]
+  principais: Skill[]
+  interesses: string[]
+  desafios: Array<{
+    id: string
+    titulo: string
+    modalidade: Modalidade
+    skill: Skill
+    suporte: string
+    complexidade: string
+    assistPermitida: Assist[]
+  }>
+  /** Invariante pedagógico: nenhuma aventura fica bloqueada por nível CEFR. */
+  bloqueada: false
+}
+
+export interface Evidence {
+  challengeId: string
+  lang: string
+  skill: Skill
+  ok: boolean
+  firstTry: boolean
+  assists: Assist[]
+  t: number
+  modalidade?: Modalidade
+  producaoPropria?: boolean
+  /** Marca eventos de mera conclusão narrativa sem evidência observável. */
+  apenasConclusao?: boolean
+}
+
+export type EvidenceTier =
+  | 'sem-evidencia'
+  | 'exposicao'
+  | 'reconhecimento-assistido'
+  | 'recuperacao-parcial'
+  | 'recuperacao-plena'
+
+export interface EvidenceScore {
+  /** Ganho em proficiência demonstrada (0..1). */
+  demonstrado: number
+  /** Ganho em exposição/contato com o idioma (0..1). */
+  exposicao: number
+  /** Classificação pedagógica da evidência. */
+  nivel: EvidenceTier
+  /** Fator multiplicativo das assistências usadas (0..1). */
+  fatorAssistencia: number
+  /** Assistências efetivas (sem 'nenhuma' e sem duplicatas). */
+  assistsUsadas: Assist[]
+}
+
+export interface SkillProgress {
+  demonstrado: number
+  exposicao: number
+  ultimo: number
+}
+
+export type LangProfile = Record<Skill, SkillProgress>
+export type ProfileByLang = Record<string, LangProfile>
+
+export interface PedagogicalReward {
+  lang: string
+  demonstradoPorSkill: Partial<Record<Skill, number>>
+  exposicaoPorSkill: Partial<Record<Skill, number>>
+  totalEvidencias: number
+  recuperacoesPlenas: number
+  reconhecimentosAssistidos: number
+  resumo: string
+  /** Recompensa pedagógica nunca concede XP de RPG (progressões separadas). */
+  rpgXp: 0
+}
+
+export interface SkillWeakness {
+  skill: Skill
+  demonstrado: number
+  exposicao: number
+  ultimo: number
+  motivo: string
+}
+
+export interface Priorities {
+  fraquezas: SkillWeakness[]
+  interesses: string[]
+  revisoes: VocabEntry[]
+}
+
+export interface QuestRecommendation {
+  quest: QuestDef
+  forecast: QuestForecast
+  scoreInteresse: number
+  scoreFraqueza: number
+  motivos: string[]
+  bloqueada: false
+}
+
+export interface SavedState {
+  v: typeof SAVE_VERSION
+  visitas: number
+  lenaAmiga: boolean
+  lex: Lex
+  hero?: Hero
+  profile: ProfileByLang
+  vocab: VocabStore
+  interesses: string[]
+}
+
+export interface SaveInput {
+  visitas?: number
+  lenaAmiga?: boolean
+  lex?: Lex
+  hero?: Hero
+  profile?: ProfileByLang
+  vocab?: VocabStore
+  interesses?: string[]
+}
+
+export interface MigrateOptions {
+  defaultLang?: string
+  lexicon?: Word[]
+  now?: number
+}
+
+const ASSIST_FACTOR: Record<Exclude<Assist, 'nenhuma'>, number> = {
+  repetir: 0.8,
+  devagar: 0.65,
+  'escolha-guiada': 0.5,
+  seta: 0.3,
+  glosa: 0.25,
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100
+
+/** Valida se uma definição de desafio respeita o contrato versionado (`CHALLENGE_SCHEMA`). */
+export function validateChallenge(def: ChallengeDef): { ok: boolean; erros: string[] } {
+  const erros: string[] = []
+  if (def.v !== CHALLENGE_SCHEMA) erros.push(`versão inválida: ${def.v} (esperado ${CHALLENGE_SCHEMA})`)
+  if (!def.id?.trim()) erros.push('id ausente')
+  if (!def.lang?.trim()) erros.push('lang ausente')
+  if (!def.titulo?.trim()) erros.push('titulo ausente')
+  if (!MODALIDADES.includes(def.modalidade)) erros.push(`modalidade inválida: ${String(def.modalidade)}`)
+  if (!SKILLS.includes(def.skill)) erros.push(`skill inválida: ${String(def.skill)}`)
+  if (!def.mecanismo?.trim()) erros.push('mecanismo ausente')
+  if (!def.contexto?.quest?.trim() || !def.contexto?.no?.trim()) erros.push('contexto incompleto (quest/no)')
+  if (!def.evidencia?.demonstrado?.trim()) erros.push('evidencia.demonstrado ausente')
+  if (!Array.isArray(def.assistPermitida) || def.assistPermitida.length === 0) {
+    erros.push('assistPermitida vazia')
+  } else if (def.assistPermitida.some(a => !ASSISTS.includes(a))) {
+    erros.push('assistPermitida contém valor inválido')
+  }
+  for (const level of LEVELS) {
+    const spec = def.porNivel?.[level]
+    if (!spec || !spec.suporte?.trim() || !spec.complexidade?.trim()) {
+      erros.push(`porNivel.${level} incompleto`)
+    }
+  }
+  return { ok: erros.length === 0, erros }
+}
+
+/** Nunca bloqueia uma aventura por nível CEFR nem por perfil. */
+export function canPlayQuest(_quest: QuestDef, _profile?: LangProfile | ProfileByLang, _level?: Level): { allowed: true } {
+  return { allowed: true }
+}
+
+/** Calcula a previsão de oportunidades por habilidade antes de começar a quest. */
+export function forecast(quest: QuestDef, level: Level): QuestForecast {
+  const porSkill: Record<Skill, number> = {
+    leitura: 0, escuta: 0, fala: 0, escrita: 0, gramatica: 0, vocabulario: 0,
+  }
+  for (const s of SKILLS) {
+    const declared = quest.oportunidades[s]
+    if (typeof declared === 'number' && declared > 0) porSkill[s] = declared
+  }
+  const bySkillChallenges: Record<Skill, string[]> = {
+    leitura: [], escuta: [], fala: [], escrita: [], gramatica: [], vocabulario: [],
+  }
+  for (const d of quest.desafios) {
+    bySkillChallenges[d.skill].push(d.id)
+    if (porSkill[d.skill] === 0) porSkill[d.skill] = 1
+    for (const sec of d.skillsSecundarias ?? []) {
+      if (!bySkillChallenges[sec].includes(d.id)) bySkillChallenges[sec].push(d.id)
+    }
+  }
+  const totalOportunidades = SKILLS.reduce((sum, s) => sum + porSkill[s], 0)
+  const distribuicao: SkillOpportunity[] = SKILLS
+    .map(skill => ({
+      skill,
+      oportunidades: porSkill[skill],
+      proporcao: totalOportunidades > 0 ? round2(porSkill[skill] / totalOportunidades) : 0,
+      desafios: bySkillChallenges[skill],
+    }))
+    .sort((a, b) => b.oportunidades - a.oportunidades || SKILLS.indexOf(a.skill) - SKILLS.indexOf(b.skill))
+
+  const principais = distribuicao.filter(x => x.oportunidades > 0).map(x => x.skill)
+
+  return {
+    questId: quest.id,
+    titulo: quest.titulo,
+    lang: quest.lang,
+    level,
+    totalOportunidades,
+    porSkill,
+    distribuicao,
+    principais,
+    interesses: [...quest.interesses],
+    desafios: quest.desafios.map(d => ({
+      id: d.id,
+      titulo: d.titulo,
+      modalidade: d.modalidade,
+      skill: d.skill,
+      suporte: d.porNivel[level].suporte,
+      complexidade: d.porNivel[level].complexidade,
+      assistPermitida: [...d.assistPermitida],
+    })),
+    bloqueada: false,
+  }
+}
+
+/**
+ * Pontua uma evidência observável:
+ * - Conclusão sem evidência (`apenasConclusao`): 0 demonstrado, 0 exposição.
+ * - Tentativa incorreta (`!ok`): 0 demonstrado, 0.3 exposição (contato com feedback).
+ * - Recuperação genuína sem assistência na 1ª tentativa: crédito pleno (1.0 demonstrado).
+ * - Assistências reduzem o crédito multiplicativamente; reconhecimento assistido sobe exposição
+ *   mas não sobe o perfil demonstrado igual à recuperação genuína.
+ */
+export function scoreEvidence(ev: Evidence): EvidenceScore {
+  const assistsUsadas = [...new Set(ev.assists.filter((a): a is Exclude<Assist, 'nenhuma'> => a !== 'nenhuma'))]
+
+  if (ev.apenasConclusao) {
+    return { demonstrado: 0, exposicao: 0, nivel: 'sem-evidencia', fatorAssistencia: 0, assistsUsadas }
+  }
+  if (!ev.ok) {
+    return { demonstrado: 0, exposicao: 0.3, nivel: 'exposicao', fatorAssistencia: 0, assistsUsadas }
+  }
+
+  let fatorAssistencia = 1
+  for (const a of assistsUsadas) {
+    fatorAssistencia *= ASSIST_FACTOR[a] ?? 0.5
+  }
+  fatorAssistencia = round2(fatorAssistencia)
+
+  const fatorTentativa = ev.firstTry ? 1 : 0.6
+  const demonstrado = round2(fatorTentativa * fatorAssistencia)
+  const exposicao = 1
+
+  let nivel: EvidenceTier
+  if (assistsUsadas.length === 0) {
+    nivel = ev.firstTry ? 'recuperacao-plena' : 'recuperacao-parcial'
+  } else {
+    nivel = 'reconhecimento-assistido'
+  }
+
+  return { demonstrado, exposicao, nivel, fatorAssistencia, assistsUsadas }
+}
+
+export function emptyLangProfile(): LangProfile {
+  return {
+    leitura: { demonstrado: 0, exposicao: 0, ultimo: 0 },
+    escuta: { demonstrado: 0, exposicao: 0, ultimo: 0 },
+    fala: { demonstrado: 0, exposicao: 0, ultimo: 0 },
+    escrita: { demonstrado: 0, exposicao: 0, ultimo: 0 },
+    gramatica: { demonstrado: 0, exposicao: 0, ultimo: 0 },
+    vocabulario: { demonstrado: 0, exposicao: 0, ultimo: 0 },
+  }
+}
+
+export function normalizeLangProfile(raw: unknown): LangProfile {
+  const base = emptyLangProfile()
+  if (!raw || typeof raw !== 'object') return base
+  const obj = raw as Partial<Record<Skill, Partial<SkillProgress>>>
+  for (const s of SKILLS) {
+    const p = obj[s]
+    if (!p || typeof p !== 'object') continue
+    base[s] = {
+      demonstrado: Math.max(0, round2(Number(p.demonstrado) || 0)),
+      exposicao: Math.max(0, round2(Number(p.exposicao) || 0)),
+      ultimo: Math.max(0, Number(p.ultimo) || 0),
+    }
+  }
+  return base
+}
+
+export function normalizeProfiles(raw: unknown): ProfileByLang {
+  const out: ProfileByLang = {}
+  if (!raw || typeof raw !== 'object') return out
+  for (const [lang, prof] of Object.entries(raw as Record<string, unknown>)) {
+    const normLang = lang.trim().toLowerCase()
+    if (!normLang) continue
+    out[normLang] = normalizeLangProfile(prof)
+  }
+  return out
+}
+
+export function getLangProfile(profiles: ProfileByLang, lang: string): LangProfile {
+  const normLang = lang.trim().toLowerCase()
+  return profiles[normLang] ? normalizeLangProfile(profiles[normLang]) : emptyLangProfile()
+}
+
+/** Aplica uma evidência ao perfil de um idioma (função pura). */
+export function applyEvidence(profile: LangProfile, ev: Evidence): LangProfile {
+  const score = scoreEvidence(ev)
+  const next = normalizeLangProfile(profile)
+  if (score.nivel === 'sem-evidencia') return next
+  const cur = next[ev.skill]
+  next[ev.skill] = {
+    demonstrado: round2(cur.demonstrado + score.demonstrado),
+    exposicao: round2(cur.exposicao + score.exposicao),
+    ultimo: Math.max(cur.ultimo, ev.t),
+  }
+  return next
+}
+
+/** Aplica uma evidência no mapa de perfis por idioma, isolando cada língua. */
+export function applyEvidenceByLang(profiles: ProfileByLang, ev: Evidence): ProfileByLang {
+  const lang = ev.lang.trim().toLowerCase()
+  const out = normalizeProfiles(profiles)
+  out[lang] = applyEvidence(out[lang] ?? emptyLangProfile(), ev)
+  return out
+}
+
+/** Converte um resultado de revisão de vocabulário em `Evidence` para a skill `'vocabulario'`. */
+export function vocabReviewEvidence(entry: Pick<VocabEntry, 'key' | 'lang'>, outcome: ReviewOutcome, t: number): Evidence {
+  if (outcome === 'recuperou') {
+    return {
+      challengeId: `vocab:${entry.key}`,
+      lang: entry.lang,
+      skill: 'vocabulario',
+      ok: true,
+      firstTry: true,
+      assists: ['nenhuma'],
+      t,
+      producaoPropria: true,
+    }
+  }
+  if (outcome === 'reconheceu-assistido') {
+    return {
+      challengeId: `vocab:${entry.key}`,
+      lang: entry.lang,
+      skill: 'vocabulario',
+      ok: true,
+      firstTry: true,
+      assists: ['glosa'],
+      t,
+      producaoPropria: false,
+    }
+  }
+  return {
+    challengeId: `vocab:${entry.key}`,
+    lang: entry.lang,
+    skill: 'vocabulario',
+    ok: false,
+    firstTry: false,
+    assists: ['nenhuma'],
+    t,
+  }
+}
+
+/** Calcula a recompensa pedagógica pós-execução exclusivamente a partir das evidências reais. */
+export function pedagogicalReward(evidences: Evidence[], lang?: string): PedagogicalReward {
+  const normLang = lang?.trim().toLowerCase()
+  const list = normLang ? evidences.filter(e => e.lang.trim().toLowerCase() === normLang) : evidences
+  const demonstradoPorSkill: Partial<Record<Skill, number>> = {}
+  const exposicaoPorSkill: Partial<Record<Skill, number>> = {}
+  let totalEvidencias = 0
+  let recuperacoesPlenas = 0
+  let reconhecimentosAssistidos = 0
+
+  for (const ev of list) {
+    const sc = scoreEvidence(ev)
+    if (sc.nivel === 'sem-evidencia') continue
+    totalEvidencias++
+    if (sc.nivel === 'recuperacao-plena') recuperacoesPlenas++
+    if (sc.nivel === 'reconhecimento-assistido') reconhecimentosAssistidos++
+    if (sc.demonstrado > 0) {
+      demonstradoPorSkill[ev.skill] = round2((demonstradoPorSkill[ev.skill] ?? 0) + sc.demonstrado)
+    }
+    if (sc.exposicao > 0) {
+      exposicaoPorSkill[ev.skill] = round2((exposicaoPorSkill[ev.skill] ?? 0) + sc.exposicao)
+    }
+  }
+
+  const resolvedLang = normLang ?? list[0]?.lang ?? ''
+  let resumo: string
+  if (totalEvidencias === 0) {
+    resumo = 'Nenhuma evidência observável registrada ainda.'
+  } else if (recuperacoesPlenas > 0) {
+    resumo = `${recuperacoesPlenas} recuperação(ões) sem assistência registrada(s) em ${totalEvidencias} evidência(s).`
+  } else if (reconhecimentosAssistidos > 0) {
+    resumo = `${reconhecimentosAssistidos} reconhecimento(s) assistido(s): boa exposição; tente sem ajuda para crédito pleno.`
+  } else {
+    resumo = `${totalEvidencias} evidência(s) de exposição registrada(s).`
+  }
+
+  return {
+    lang: resolvedLang,
+    demonstradoPorSkill,
+    exposicaoPorSkill,
+    totalEvidencias,
+    recuperacoesPlenas,
+    reconhecimentosAssistidos,
+    resumo,
+    rpgXp: 0,
+  }
+}
+
+/**
+ * Calcula prioridades pedagógicas para orientar a escolha de aventuras:
+ * - fraquezas: habilidades com menor proficiência demonstrada (priorizando onde há exposição sem demonstração),
+ * - interesses: temas escolhidos pelo jogador,
+ * - revisoes: palavras vencidas (`due <= now`) para recuperação ativa.
+ */
+export function priorities(
+  profile: LangProfile,
+  vocab: VocabStore,
+  interesses: string[] = [],
+  opts: { lang?: string; now?: number; reviewLimit?: number } = {},
+): Priorities {
+  const norm = normalizeLangProfile(profile)
+  const fraquezas: SkillWeakness[] = SKILLS
+    .map(skill => {
+      const p = norm[skill]
+      let motivo: string
+      if (p.demonstrado === 0 && p.exposicao === 0) motivo = 'Ainda não praticada'
+      else if (p.demonstrado === 0 && p.exposicao > 0) motivo = 'Só exposição assistida; falta demonstração própria'
+      else if (p.exposicao > p.demonstrado * 2) motivo = 'Muita exposição assistida em relação ao demonstrado'
+      else motivo = 'Menor proficiência demonstrada no perfil'
+      return { skill, demonstrado: p.demonstrado, exposicao: p.exposicao, ultimo: p.ultimo, motivo }
+    })
+    .sort((a, b) => {
+      if (a.demonstrado !== b.demonstrado) return a.demonstrado - b.demonstrado
+      // Empate em demonstrado: quem já teve exposição sem demonstrar vem antes; depois quem tem mais tempo parado.
+      if (b.exposicao !== a.exposicao) return b.exposicao - a.exposicao
+      if (a.ultimo !== b.ultimo) return a.ultimo - b.ultimo
+      return SKILLS.indexOf(a.skill) - SKILLS.indexOf(b.skill)
+    })
+
+  const interessesNorm = [...new Set(interesses.map(i => i.trim().toLowerCase()).filter(Boolean))]
+  const revisoes = dueWords(vocab, { lang: opts.lang, now: opts.now, limit: opts.reviewLimit })
+
+  return { fraquezas, interesses: interessesNorm, revisoes }
+}
+
+/** Ordena quests por aderência a interesses e/ou fraquezas, sem nunca bloquear nenhuma quest. */
+export function rankQuests(quests: QuestDef[], prio: Priorities, level: Level): QuestRecommendation[] {
+  const topWeak = new Set(prio.fraquezas.slice(0, 3).map(f => f.skill))
+  const interestSet = new Set(prio.interesses)
+
+  return quests
+    .map(quest => {
+      const fc = forecast(quest, level)
+      const matchedInterests = quest.interesses.filter(i => interestSet.has(i.trim().toLowerCase()))
+      const matchedWeak = fc.principais.filter(s => topWeak.has(s))
+      const scoreInteresse = matchedInterests.length
+      const scoreFraqueza = matchedWeak.reduce((sum, s) => sum + fc.porSkill[s], 0)
+      const motivos: string[] = []
+      if (matchedInterests.length) motivos.push(`Interesse: ${matchedInterests.join(', ')}`)
+      if (matchedWeak.length) motivos.push(`Fortalece: ${matchedWeak.join(', ')}`)
+      if (!motivos.length) motivos.push('Aventura livre para explorar')
+      return { quest, forecast: fc, scoreInteresse, scoreFraqueza, motivos, bloqueada: false as const }
+    })
+    .sort((a, b) => (b.scoreInteresse + b.scoreFraqueza) - (a.scoreInteresse + a.scoreFraqueza))
+}
+
+/** Serializa estado versionado (perfil, vocab e metadados) para string JSON sem depender de localStorage. */
+export function saveV(input: SaveInput): string {
+  const vocab = input.vocab ? normalizeVocabStore(input.vocab) : emptyVocabStore()
+  const profile = normalizeProfiles(input.profile)
+  const lex = input.lex ? { ...input.lex } : vocabToLex(vocab)
+  const payload: SavedState = {
+    v: SAVE_VERSION,
+    visitas: Math.max(0, Math.floor(Number(input.visitas) || 0)),
+    lenaAmiga: Boolean(input.lenaAmiga),
+    lex,
+    ...(input.hero ? { hero: normalizeHero(input.hero, input.hero.city) } : {}),
+    profile,
+    vocab,
+    interesses: [...new Set((input.interesses ?? []).map(i => i.trim().toLowerCase()).filter(Boolean))],
+  }
+  return JSON.stringify(payload)
+}
+
+/**
+ * Desserializa e migra saves de qualquer versão (inclusive save legado `{ lex }` / `v1` sem campo `v`)
+ * para `SavedState` (`v = SAVE_VERSION`), sem tocar em `localStorage`.
+ * Regra invariável: XP e stats do `Hero` nunca são convertidos em proficiência demonstrada.
+ */
+export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
+  const defaultLang = (opts.defaultLang ?? 'de').trim().toLowerCase()
+  const empty: SavedState = {
+    v: SAVE_VERSION,
+    visitas: 0,
+    lenaAmiga: false,
+    lex: {},
+    profile: {},
+    vocab: emptyVocabStore(),
+    interesses: [],
+  }
+
+  let parsed: unknown = raw
+  if (typeof raw === 'string') {
+    if (!raw.trim()) return empty
+    try { parsed = JSON.parse(raw) } catch { return empty }
+  }
+  if (!parsed || typeof parsed !== 'object') return empty
+
+  const obj = parsed as Record<string, unknown>
+  const version = typeof obj.v === 'number' ? obj.v : 1
+  const visitas = Math.max(0, Math.floor(Number(obj.visitas) || 0))
+  const lenaAmiga = Boolean(obj.lenaAmiga)
+  const rawHero = obj.hero && typeof obj.hero === 'object' ? obj.hero as Partial<Hero> : undefined
+  const hero = rawHero ? normalizeHero(rawHero, rawHero.city ?? 'freiburg') : undefined
+  const rawLex = obj.lex && typeof obj.lex === 'object' ? obj.lex as Lex : {}
+  const interesses = Array.isArray(obj.interesses)
+    ? [...new Set(obj.interesses.filter((x): x is string => typeof x === 'string').map(x => x.trim().toLowerCase()).filter(Boolean))]
+    : []
+
+  if (version < SAVE_VERSION) {
+    // Migração do formato legado `{ visitas, lenaAmiga, lex, hero }` (v1 sem campo `v`).
+    const fromLex = lexToVocab(rawLex, defaultLang, opts.lexicon, opts.now ?? 0)
+    const vocab = obj.vocab ? mergeVocab(fromLex, normalizeVocabStore(obj.vocab)) : fromLex
+    const profile = normalizeProfiles(obj.profile)
+    const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab, defaultLang)
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses }
+  }
+
+  const vocab = obj.vocab
+    ? cloneVocabStore(normalizeVocabStore(obj.vocab))
+    : lexToVocab(rawLex, defaultLang, opts.lexicon, opts.now ?? 0)
+  const profile = normalizeProfiles(obj.profile)
+  const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab, defaultLang)
+
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses }
+}

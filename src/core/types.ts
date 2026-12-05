@@ -1,5 +1,6 @@
 // Tipos do núcleo (T-03): nada aqui conhece DOM, three.js ou áudio.
 import type { Reward } from './rpg.ts'
+import type { ChallengeDef } from './pedagogia.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
@@ -90,4 +91,6 @@ export interface CityContent {
   shop?: Record<Level, Record<string, number>>
   /** Recompensas de eventos do mundo (não de escolhas). */
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
+  /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
+  challenges?: ChallengeDef[]
 }
