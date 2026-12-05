@@ -1,9 +1,18 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
-import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec } from './types.ts'
+import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, gainStat, gainXp, normalizeHero, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
+import { clipId } from './clip.ts'
+import {
+  cloneVocabStore, emptyVocabStore, lexToVocab, lookup, normalizeVocabStore,
+  review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
+} from './vocab.ts'
+import {
+  applyEvidenceByLang, emptyLangProfile, normalizeProfiles,
+  type Assist, type ChallengeDef, type Evidence, type ProfileByLang,
+} from './pedagogia.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
 export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
@@ -52,16 +61,48 @@ export interface State {
   hero: Hero
   /** Avisos de RPG (XP, nível, item…) para a UI mostrar. */
   events: (RpgEvent & { t: number })[]
+  /** Evidências pedagógicas observáveis registradas nesta partida. */
+  evidence: Evidence[]
+  /** Proficiência demonstrada por idioma (separada do XP RPG). */
+  profile: ProfileByLang
+  /** Serviço universal de vocabulário por idioma (unificado com Lex). */
+  vocab: VocabStore
+  /** Assistências usadas no nó de diálogo atual. */
+  nodeAssists: Assist[]
+  /** Assistências acumuladas por desafio ativo (ex.: ajuda em lena_oi carregada até pegar o barco). */
+  challengeAssists: Record<string, Assist[]>
+  /** Relógio base (ms) para timestamps determinísticos de evidência e vocabulário. */
+  clockBase: number
 }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
 
-export interface Memory { lenaAmiga?: boolean; hero?: Hero }
+export interface Memory {
+  lenaAmiga?: boolean
+  hero?: Hero
+  /** Perfil pedagógico por idioma salvo entre sessões. */
+  profile?: ProfileByLang
+  /** Vocabulário unificado salvo entre sessões. */
+  vocab?: VocabStore
+  /** Save legado de Lex (migrado para vocab quando vocab não for passado). */
+  lex?: Lex
+  /** Timestamp base em ms para determinismo em testes. */
+  now?: number
+}
 
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
 
 export function newGame(city: CityContent, map: MapData, level: Level, memory: Memory = {}, rpg: RpgCatalog = EMPTY_RPG): Game {
   const start = { x: map.anchors.lena.x, z: map.water[0].z }
+  const clockBase = memory.now ?? 0
+  const profile = normalizeProfiles(memory.profile)
+  const lang = city.lang.trim().toLowerCase()
+  profile[lang] ??= emptyLangProfile()
+  const vocab = memory.vocab
+    ? cloneVocabStore(normalizeVocabStore(memory.vocab))
+    : memory.lex
+      ? lexToVocab(memory.lex, lang, city.lexicon, clockBase)
+      : emptyVocabStore()
   return {
     city, map, rpg,
     path: [start, ...map.water.slice(1), ...map.branchOk.slice(1)],
@@ -73,6 +114,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       boats: [], carrying: false, race: null, flags: memory.lenaAmiga ? ['amiga'] : [], closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
+      evidence: [], profile, vocab, nodeAssists: [], challengeAssists: {}, clockBase,
     },
   }
 }
@@ -84,6 +126,80 @@ const logOnce = (s: State, msg: string) => { if (!s.log.includes(msg)) s.log.pus
 const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.push({ ...e, t: g.state.t }) }
 export function award(g: Game, r?: Reward) { if (r) push(g, applyReward(g.state.hero, r, g.rpg)) }
 const stat = (g: Game, id: StatId, n: number) => push(g, gainStat(g.state.hero, id, n))
+const clock = (s: State) => s.clockBase + Math.round(s.t * 1000)
+
+const wordRxCache = new Map<string, RegExp>()
+const wordRe = (w: Word) => { let r = wordRxCache.get(w.re); if (!r) { r = new RegExp(w.re, 'i'); wordRxCache.set(w.re, r) } return r }
+
+function addAssist(list: Assist[], a: Assist) {
+  if (!list.includes(a)) list.push(a)
+}
+
+function challengeForNode(g: Game, nodeId: string | null): ChallengeDef | undefined {
+  if (!nodeId || !g.city.challenges?.length) return undefined
+  return g.city.challenges.find(c => c.contexto.no === nodeId || c.contexto.nos?.includes(nodeId))
+}
+
+function challengeForEvent(g: Game, event: string): ChallengeDef | undefined {
+  return g.city.challenges?.find(c => c.contexto.evento === event)
+}
+
+function recordEvidence(g: Game, ev: Evidence) {
+  g.state.evidence.push(ev)
+  g.state.profile = applyEvidenceByLang(g.state.profile, ev)
+}
+
+function recordWordsFromLines(g: Game, lines: Line[], fonte: VocabSource, scene: string) {
+  const s = g.state
+  const now = clock(s)
+  for (const w of g.city.lexicon) {
+    const line = lines.find(l => wordRe(w).test(l.de))
+    if (!line) continue
+    const id = clipId(line)
+    const audio: VocabAudioRef = { clipId: id, file: `${id}.mp3`, line, scene }
+    saveWord(s.vocab, { lang: g.city.lang, termo: w.de, pt: w.pt, contexto: `${scene}: ${line.de}`, fonte, audio, now })
+  }
+}
+
+function recordWordsFromText(
+  g: Game,
+  text: string,
+  outcome: 'reconheceu-assistido' | 'recuperou',
+  fonte: VocabSource,
+  scene: string,
+) {
+  const s = g.state
+  const now = clock(s)
+  for (const w of g.city.lexicon) {
+    if (!wordRe(w).test(text)) continue
+    const info = lookup(g.city, w.de, { level: s.level })
+    saveWord(s.vocab, {
+      lang: g.city.lang,
+      termo: w.de,
+      pt: w.pt,
+      contexto: `${scene}: ${text}`,
+      fonte,
+      audio: info.audio,
+      now,
+    })
+    review(s.vocab, w.de, outcome, { lang: g.city.lang, now })
+  }
+}
+
+/** Salva manualmente uma palavra/expressão tocada na UI no vocabulário unificado da sessão. */
+export function saveWordInGame(g: Game, termo: string, fonte: VocabSource = 'dialogo', contexto?: string) {
+  const s = g.state
+  const info = lookup(g.city, termo, { level: s.level })
+  return saveWord(s.vocab, {
+    lang: g.city.lang,
+    termo: info.termo || termo,
+    pt: info.pt ?? '',
+    contexto: contexto ?? info.contexto ?? `${s.level} ${s.node ?? s.phase}`,
+    fonte,
+    audio: info.audio,
+    now: clock(s),
+  })
+}
 
 /** Onde está um morador agora (Lena anda; os outros ficam na âncora). */
 export function npcPos(g: Game, id: string): Vec {
@@ -112,6 +228,8 @@ export function lockedChoices(g: Game): Choice[] {
 function show(g: Game, lines: Line[]) {
   g.state.shown = lines
   noteHeard(g.state.lex, g.city.lexicon, lines, g.state.t)
+  const ch = challengeForNode(g, g.state.node)
+  recordWordsFromLines(g, lines, ch ? 'desafio' : 'dialogo', `${g.state.level} ${g.state.node ?? 'dialogo'}`)
   if (lines.length) stat(g, 'escuta', 1)
 }
 
@@ -124,6 +242,12 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.node = id
   s.usedInfo = []
   s.nodeMistakes = 0
+  s.nodeAssists = []
+  if (tune(g).gloss === 'sempre') {
+    addAssist(s.nodeAssists, 'glosa')
+    const ch = challengeForNode(g, id)
+    if (ch) addAssist(s.challengeAssists[ch.id] ??= [], 'glosa')
+  }
   s.target = null
   show(g, [...prefix, ...node.lines.filter(l => has(s, l.if))])
 }
@@ -133,12 +257,15 @@ function bark(g: Game, key: BarkKey, at: Vec, seconds = 5) {
   if (!line) return
   g.state.bubble = { line, until: g.state.t + seconds, at: { ...at } }
   noteHeard(g.state.lex, g.city.lexicon, [line], g.state.t)
+  const boatBark = key === 'grito' || key === 'barco_errado' || key === 'barco_preso' || key === 'braco_errado'
+  recordWordsFromLines(g, [line], boatBark ? 'desafio' : 'dialogo', `${g.state.level} ${key}`)
 }
 
 function closeDialog(g: Game, near: string) {
   const s = g.state
   s.node = null
   s.shown = []
+  s.nodeAssists = []
   s.phase = 'explorar'
   s.closedNear = near
 }
@@ -146,12 +273,33 @@ function closeDialog(g: Game, near: string) {
 export function choose(g: Game, choice: Choice, ownWords?: string) {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
+  const nodeId = s.node
+  const ch = challengeForNode(g, nodeId)
+  const assists: Assist[] = [...s.nodeAssists]
+  if (tune(g).gloss === 'sempre') addAssist(assists, 'glosa')
+  if (s.nodeMistakes >= 2 && tune(g).gloss !== 'sempre') addAssist(assists, 'glosa')
+  if (!ownWords) addAssist(assists, 'escolha-guiada')
+  const finalAssists: Assist[] = assists.length ? assists : ['nenhuma']
+
   noteSaid(s.lex, g.city.lexicon, ownWords ?? choice.de, s.t)
   stat(g, 'fala', ownWords ? 3 : 1)
   for (const f of choice.set ?? []) flag(s, f)
   if (!choice.ok) {
     s.stats.mistakes++
     s.nodeMistakes++
+    if (ch) {
+      recordEvidence(g, {
+        challengeId: ch.id,
+        lang: g.city.lang,
+        skill: ch.skill,
+        ok: false,
+        firstTry: s.nodeMistakes === 1,
+        assists: finalAssists,
+        t: clock(s),
+        modalidade: ch.contexto.evento === 'barco_pego' ? ch.modalidade : (ownWords ? 'fala-livre' : 'escolha-dialogo'),
+        producaoPropria: Boolean(ownWords),
+      })
+    }
     show(g, [...(choice.reply ?? [])])
     return
   }
@@ -161,10 +309,40 @@ export function choose(g: Game, choice: Choice, ownWords?: string) {
     stat(g, 'cultura', 1)
     s.stats.info++
     s.usedInfo.push(choice.de)
+    recordWordsFromText(
+      g,
+      ownWords ?? choice.de,
+      ownWords && !assists.includes('glosa') ? 'recuperou' : 'reconheceu-assistido',
+      ch ? 'desafio' : 'dialogo',
+      `${s.level} ${nodeId ?? 'dialogo'}`,
+    )
     show(g, [...(choice.reply ?? [])])
     if (s.level === 'B1') logOnce(s, `Perguntou por curiosidade: "${choice.de}"`)
     if (s.level === 'A1') logOnce(s, `Esclareceu com uma frase curta: "${choice.de}"`)
     return
+  }
+  const nonEvidenceExit = choice.effect === 'ignorar' || choice.effect === 'fechar' || Boolean(choice.set?.includes('rennen:nein'))
+  if (!nonEvidenceExit) {
+    recordWordsFromText(
+      g,
+      ownWords ?? choice.de,
+      ownWords && !assists.includes('glosa') ? 'recuperou' : 'reconheceu-assistido',
+      ch ? 'desafio' : 'dialogo',
+      `${s.level} ${nodeId ?? 'dialogo'}`,
+    )
+    if (ch && ch.contexto.evento !== 'barco_pego') {
+      recordEvidence(g, {
+        challengeId: ch.id,
+        lang: g.city.lang,
+        skill: ch.skill,
+        ok: true,
+        firstTry: s.nodeMistakes === 0,
+        assists: finalAssists,
+        t: clock(s),
+        modalidade: ownWords ? 'fala-livre' : 'escolha-dialogo',
+        producaoPropria: Boolean(ownWords),
+      })
+    }
   }
   if (s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
   if (choice.set?.includes('item:Nusszopf')) logOnce(s, 'Entendeu que a Brezel tinha acabado e pediu algo doce: levou Nusszopf.')
@@ -211,6 +389,22 @@ export function sayFree(g: Game, text: string): Choice | null {
   const best = matchChoice(text, visibleChoices(g))
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
+    const ch = challengeForNode(g, s.node)
+    if (ch && ch.contexto.evento !== 'barco_pego') {
+      const assists: Assist[] = [...s.nodeAssists]
+      if (tune(g).gloss === 'sempre') addAssist(assists, 'glosa')
+      recordEvidence(g, {
+        challengeId: ch.id,
+        lang: g.city.lang,
+        skill: ch.skill,
+        ok: false,
+        firstTry: s.nodeMistakes === 0,
+        assists: assists.length ? assists : ['nenhuma'],
+        t: clock(s),
+        modalidade: 'fala-livre',
+        producaoPropria: true,
+      })
+    }
     show(g, [g.city.barks[s.level].wie_bitte])
     return null
   }
@@ -241,6 +435,10 @@ export function matchChoice(text: string, choices: Choice[]): Choice | null {
 export function askHelp(g: Game, kind: 'repeat' | 'slow') {
   const s = g.state
   s.stats.helpers++
+  const assist: Assist = kind === 'repeat' ? 'repetir' : 'devagar'
+  addAssist(s.nodeAssists, assist)
+  const ch = challengeForNode(g, s.node)
+  if (ch) addAssist(s.challengeAssists[ch.id] ??= [], assist)
   noteSaid(s.lex, g.city.lexicon, g.city.helpers[kind], s.t)
   noteHeard(s.lex, g.city.lexicon, s.shown, s.t)
   logOnce(s, kind === 'slow' ? 'Pediu para falarem mais devagar.' : 'Pediu para repetirem.')
@@ -301,17 +499,49 @@ export function grab(g: Game) {
     s.race.mine.moving = true
     return true
   }
+  const ch = challengeForEvent(g, 'barco_pego')
+  const boatAssists: Assist[] = ch ? [...(s.challengeAssists[ch.id] ?? [])] : []
+  if (tune(g).marker) addAssist(boatAssists, 'seta')
+  if (tune(g).gloss === 'sempre') addAssist(boatAssists, 'glosa')
+  const finalBoatAssists: Assist[] = boatAssists.length ? boatAssists : ['nenhuma']
   if (b.decoy) {
     b.checked = true
     s.stats.mistakes++
     s.stats.wrongBoat++
     bark(g, 'barco_errado', s.lena, 6)
+    if (ch) {
+      recordEvidence(g, {
+        challengeId: ch.id,
+        lang: g.city.lang,
+        skill: ch.skill,
+        ok: false,
+        firstTry: false,
+        assists: finalBoatAssists,
+        t: clock(s),
+        modalidade: ch.modalidade,
+      })
+    }
     logOnce(s, 'Pegou o barco errado; a reação da Lena ajudou a entender qual era.')
     return false
   }
   flag(s, b.moving ? 'pego' : 'preso')
   stat(g, 'folego', 3)
   award(g, g.city.eventRewards?.barco_pego)
+  if (ch) {
+    const firstTry = s.stats.wrongBoat === 0 && !s.stats.wrongBranch
+    recordEvidence(g, {
+      challengeId: ch.id,
+      lang: g.city.lang,
+      skill: ch.skill,
+      ok: true,
+      firstTry,
+      assists: finalBoatAssists,
+      t: clock(s),
+      modalidade: ch.modalidade,
+    })
+    delete s.challengeAssists[ch.id]
+    saveWordInGame(g, 'das Boot', 'desafio', `${s.level} barco_pego: Resgate do barquinho no Bächle`)
+  }
   s.stats.raceTime = s.t
   s.boats = s.boats.filter(x => !x.decoy && x !== b)
   s.carrying = true
@@ -333,7 +563,12 @@ export function nudge(g: Game, dir: Vec, dt: number) {
   s.player = moveToward(g.map, s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, PLAYER_SPEED * dt)
 }
 
-export function useGloss(g: Game) { g.state.stats.glossUsed++ }
+export function useGloss(g: Game) {
+  g.state.stats.glossUsed++
+  addAssist(g.state.nodeAssists, 'glosa')
+  const ch = challengeForNode(g, g.state.node)
+  if (ch) addAssist(g.state.challengeAssists[ch.id] ??= [], 'glosa')
+}
 
 function stepBoat(path: Vec[], b: Boat, ds: number) {
   const L = pathLength(path)
@@ -402,6 +637,22 @@ function lostItemStep(g: Game, dt: number): boolean {
       s.stats.wrongBranch = true
       s.stats.mistakes++
       bark(g, 'braco_errado', s.player, 7)
+      const ch = challengeForEvent(g, 'barco_pego')
+      if (ch) {
+        const assists: Assist[] = [...(s.challengeAssists[ch.id] ?? [])]
+        if (tune(g).marker) addAssist(assists, 'seta')
+        if (tune(g).gloss === 'sempre') addAssist(assists, 'glosa')
+        recordEvidence(g, {
+          challengeId: ch.id,
+          lang: g.city.lang,
+          skill: ch.skill,
+          ok: false,
+          firstTry: false,
+          assists: assists.length ? assists : ['nenhuma'],
+          t: clock(s),
+          modalidade: ch.modalidade,
+        })
+      }
     }
     const talkable = !s.flags.includes('ajudando') || s.flags.includes('ignorou')
     if (near(s.lena) && s.closedNear !== 'lena' && talkable && !s.flags.includes('falou_lena')) { flag(s, 'falou_lena'); openNode(g, 'lena_oi', [], 'lena'); return true }

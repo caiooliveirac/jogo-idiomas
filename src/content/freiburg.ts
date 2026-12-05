@@ -2,6 +2,7 @@
 // Mesmos nós nos três níveis; o que muda é o que o jogador precisa entender para agir (T-09).
 // Ao mudar uma fala, rode `node scripts/vozes.mjs` para atualizar o manifesto de áudio.
 import type { Barks, CityContent, Dialog } from '../core/types.ts'
+import { DESAFIOS_FREIBURG } from './desafios.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -301,6 +302,11 @@ export const freiburg: CityContent = {
     { de: 'der Markt', pt: 'a feira', re: 'Markt' },
     { de: 'noch einmal', pt: 'mais uma vez', re: 'noch einmal' },
     { de: 'langsamer', pt: 'mais devagar', re: 'langsamer' },
+    { de: 'das Segel', pt: 'a vela', re: 'Segel' },
+    { de: 'die Laugenstange', pt: 'o pãozinho de soda (comprido)', re: 'Laugenstangen?' },
+    { de: 'der Nusszopf', pt: 'a trança doce de nozes', re: 'Nusszopf' },
+    { de: 'der Beutel', pt: 'a sacola', re: 'Beutel' },
+    { de: 'die Bäckerei', pt: 'a padaria', re: 'Bäckerei' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
   shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
@@ -310,4 +316,5 @@ export const freiburg: CityContent = {
     regata_venceu: { xp: 30, item: 'schiffle', friend: 'Lena' },
     regata_perdeu: { xp: 20, item: 'schiffle', friend: 'Lena' },
   },
+  challenges: DESAFIOS_FREIBURG,
 }
