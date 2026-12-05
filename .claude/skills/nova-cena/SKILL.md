@@ -6,7 +6,7 @@ description: Criar uma cena ou cidade nova reaproveitando o motor (controles, di
 
 O motor não muda; a cidade é dado. Arquivos de referência: `src/content/freiburg.ts` (falas) e `src/content/freiburg-mapa.ts` (mapa).
 
-1. **Vault primeiro:** `conteudo/<cidade>/<lugar>.md` com lugares, moradores (endereço, rotina, jeito de falar) e o que o idioma destrava em A1/A2/B1. Decisões sentidas → `01 Pendentes do Caio.md`.
+1. **Spec primeiro:** `specs/<cena>.md` pelo `specs/_modelo.md` (objetivo, entradas, regras por nível, saídas, aceite com nome de teste) + linha no roteador `Início.md`; lugares e moradores em `conteudo/<cidade>/`. Decisões sentidas → `01 Pendentes do Caio.md`.
 2. **Mapa greybox** `src/content/<cidade>-mapa.ts`: caixas (prédios com `name` para placa/realce), adereços, o caminho da "coisa que foge" (`water`, `branchOk`, `branchWrong`), âncoras (`start`, NPCs, iscas, obstáculos).
 3. **Falas** `src/content/<cidade>.ts`: mesmos nós nos três níveis; cada nó com pelo menos uma escolha `ok` sem `info`; `info` para curiosidade; `ok:false` com `reply` que reformula mais simples; `if`/`!flag` para memória. Preencher `barks`, `tuning`, `lexicon`, `helpers` no idioma da cidade.
 4. **Moradores** em `npcs` (posição, nó inicial, flag `done`, cor, `work` para quem trabalha andando). O motor abre a conversa por proximidade, sem código novo. Encontro do tipo barquinho: `lostItem: true` + caminho e âncoras no mapa.
