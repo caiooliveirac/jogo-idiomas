@@ -6,7 +6,7 @@ description: Abrir e fechar uma sessão de trabalho no jogo de idiomas. Use no i
 
 **Abrir (antes de tocar em código):**
 1. Ler só três notas do vault `~/Idiomas/Idiomas`: `00-decisoes.md`, `01-pendentes.md` e o handoff mais recente (`ls ~/Idiomas/Idiomas/handoffs | grep -v _modelo | sort | tail -1`).
-2. Achar a linha da tarefa no roteador `inicio.md` e abrir **só** a spec e a nota de `codigo/` dela. Sem spec: criar pelo `specs/_modelo.md` antes de codar. A spec é o contrato: regras e critérios de aceite; não inventar regra fora dela (dúvida de design → `01-pendentes.md`).
+2. Achar a linha da tarefa no roteador `inicio.md` e abrir **só** a spec e a nota de `codigo/` dela. Sem spec: criar pelo `specs/_modelo.md` antes de codar. Se a tarefa tocar desafio, quest ou vocabulário, abrir `docs/pedagogia.md` (contrato único). A spec e `docs/pedagogia.md` são o contrato; não inventar regra fora deles (dúvida de design → `01-pendentes.md`). Memória de agentes **não** é fonte de verdade.
 3. Devolver o plano em 3–5 linhas antes de codar, citando os critérios de aceite que vai provar.
 
 **Regras durante:** uma tarefa por sessão; decisão que o jogador sente (ritmo, personagem, recompensa, voz, dificuldade) não se trava — vira linha em `01-pendentes.md` com a proposta usada no jogo.
