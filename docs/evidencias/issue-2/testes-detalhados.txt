@@ -1,0 +1,73 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA1: ajuda, devolve, padaria, reencontro e corrida até o fim[32m 28[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA1: errar fala e pegar barco errado não trava[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA1: ignorar a Lena e voltar depois[32m 20[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA1: padaria antes da Lena[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA1: responder com as próprias palavras[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA2: ajuda, devolve, padaria, reencontro e corrida até o fim[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA2: errar fala e pegar barco errado não trava[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA2: ignorar a Lena e voltar depois[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA2: padaria antes da Lena[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mA2: responder com as próprias palavras[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mB1: ajuda, devolve, padaria, reencontro e corrida até o fim[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mB1: errar fala e pegar barco errado não trava[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mB1: ignorar a Lena e voltar depois[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mB1: padaria antes da Lena[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mB1: responder com as próprias palavras[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mB1: seguir o braço errado custa o barco limpo, mas a aventura termina[32m 16[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22ma Lena lembra de quem a ajudou (memória entre sessões)[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mB1: pedir algo doce muda o que se compra[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mtexto livre: casa com a opção certa ou pede para repetir[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22maventura do barquinho[2m > [22mregistra separado o que ouviu, entendeu e disse[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22mconteúdo e mapa[2m > [22mcada nível tem os mesmos nós; todo next existe; toda cena tem saída[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts[2m > [22mconteúdo e mapa[2m > [22mpontos-chave caminháveis e Bächle longo o bastante[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mcontrato de desafio e cobertura das modalidades[2m > [22mcada desafio tem versão, modalidade, skill, evidência, assistência e porNivel A1/A2/B1 válidos[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mcontrato de desafio e cobertura das modalidades[2m > [22mos dois desafios do MVP têm modalidades diferentes[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mcontrato de desafio e cobertura das modalidades[2m > [22mvalidateChallenge rejeita contrato inválido ou sem porNivel completo[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mevidência, assistência e separação do XP RPG[2m > [22massistência reduz estritamente o crédito; reconhecimento assistido conta como exposição e não sobe igual[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mevidência, assistência e separação do XP RPG[2m > [22mconclusão sem evidência não sobe o perfil e recompensa pedagógica fica zerada[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mevidência, assistência e separação do XP RPG[2m > [22mignorar a Lena no jogo não gera evidência positiva nem sobe o perfil[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mevidência, assistência e separação do XP RPG[2m > [22mXP e stats do RPG nunca alteram o perfil linguístico demonstrado[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mevidência, assistência e separação do XP RPG[2m > [22mganchos em game.ts registram assistências de useGloss, askHelp, choose e sayFree[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mevidência, assistência e separação do XP RPG[2m > [22maskHelp e useGloss em lena_oi propagam assistência para a evidência ao pegar o barco[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mevidência, assistência e separação do XP RPG[2m > [22merrar barco-isca ou braço do Bächle reduz o crédito de escuta na evidência final[32m 34[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mprevisão, prioridades e ausência de bloqueio por CEFR[2m > [22mnenhuma aventura fica bloqueada por nível CEFR (inclusive perfil zerado em B1)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mprevisão, prioridades e ausência de bloqueio por CEFR[2m > [22mpriorities devolve fraquezas, interesses e revisões pendentes ordenadas[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mpersistência versionada (saveV / migrate) e isolamento por idioma[2m > [22msaveV e migrate fazem round-trip completo de perfil multi-idioma e vocab sem localStorage[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mpersistência versionada (saveV / migrate) e isolamento por idioma[2m > [22mmigra save antigo `{lex}` (v1 sem campo v) para vocab mantendo toReview e sem converter XP em perfil[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mpersistência versionada (saveV / migrate) e isolamento por idioma[2m > [22mnewGame carrega profile e vocab salvos via Memory e mantém idiomas isolados entre Freiburg e Strasbourg[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mpercurso completo nos três níveis[2m > [22mpercurso: dois desafios, previsão antes, evidência depois, vocabulário salvo[32m 24[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts[2m > [22mpureza de src/core/[2m > [22mnenhum módulo de produção em src/core/ importa DOM, three.js, áudio ou rede[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts[2m > [22mherói[2m > [22msobe de nível e guarda o resto do XP[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts[2m > [22mherói[2m > [22mescolher profissão destrava a skill de nível 1; XP de profissão destrava a de nível 2[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts[2m > [22mherói[2m > [22mrecompensa dá dinheiro, item, coleção e amizade[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts[2m > [22mherói[2m > [22mherói salvo por versão antiga ganha campos novos[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts[2m > [22mRPG dentro da aventura[2m > [22ma aventura em A2 dá XP, paga a Brezel, guarda o Schiffle e a amizade da Lena[32m 28[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts[2m > [22mRPG dentro da aventura[2m > [22mpechinchar só aparece para quem é mercador; para os outros fica trancado[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts[2m > [22mmundo e trem[2m > [22mFreiburg tem trem para Strasbourg e vice-versa[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts[2m > [22mmundo e trem[2m > [22mviajar paga o bilhete e muda a cidade do herói; sem dinheiro, não viaja[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts[2m > [22mmundo e trem[2m > [22msem dinheiro suficiente, o trem recusa e diz quanto falta[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts[2m > [22mmundo e trem[2m > [22mA1: Strasbourg (esboço) roda na mesma engine com o mesmo herói[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts[2m > [22mmundo e trem[2m > [22mA2: Strasbourg (esboço) roda na mesma engine com o mesmo herói[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts[2m > [22mmundo e trem[2m > [22mB1: Strasbourg (esboço) roda na mesma engine com o mesmo herói[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts[2m > [22mmundo e trem[2m > [22mtoda cidade tem estação no mapa e moradores com nós existentes[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts[2m > [22mvocabulário universal: deduplicação e histórico[2m > [22mdeduplica caixa, artigo e espaços mantendo histórico de encontros por idioma[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts[2m > [22mvocabulário universal: deduplicação e histórico[2m > [22mpreserva trema/acentos distintos na chave para não colidir palavras diferentes em alemão[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts[2m > [22magendamento espaçado: só recuperação genuína avança o intervalo[2m > [22mreconheceu-assistido não avança intervalo nem due; recuperou avança; errou reseta[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts[2m > [22mlookup com significado no lexicon e áudio existente no manifesto[2m > [22mencontra significado e clipe de áudio já presente em public/voz/manifest.json[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts[2m > [22mlookup com significado no lexicon e áudio existente no manifesto[2m > [22mfunciona em outra cidade (Strasbourg em francês) e respeita manifestIds[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts[2m > [22mintegração unificada com lexicon.ts (sem SRS paralelo)[2m > [22mnoteHeard/noteChoice/noteSaid, mergeLex, lexToVocab, vocabToLex e toReview permanecem coerentes[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m58 passed[39m[22m[90m (58)[39m
+[2m   Start at [22m 19:24:30
+[2m   Duration [22m 1.20s[2m (tests 71%, import 20%, transform 5%, worker 4%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~111ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~443ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
