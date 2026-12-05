@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import type { Game } from '../core/game.ts'
 import { boatVisible, objectivePos } from '../core/game.ts'
 import type { Box, MapData } from '../core/map.ts'
-import type { Vec } from '../core/types.ts'
+import type { CityContent, Vec } from '../core/types.ts'
 
 // Câmera do lado norte: as fachadas do lado sul (padaria, Kaufhaus) ficam de frente.
 const ISO = new THREE.Vector3(1, 1.15, -1).normalize()
@@ -139,7 +139,7 @@ function waterStrip(pts: Vec[], tex: THREE.Texture, scene: THREE.Scene) {
   return mats
 }
 
-export function createView(canvas: HTMLCanvasElement, map: MapData): View {
+export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityContent): View {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
@@ -257,24 +257,42 @@ export function createView(canvas: HTMLCanvasElement, map: MapData): View {
     }
   }
 
+  for (const st of map.stations ?? []) {
+    const booth = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.4, 1.6), new THREE.MeshStandardMaterial({ color: '#2f5d8a' }))
+    booth.position.set(st.at.x - 1.2, 1.2, st.at.z); booth.castShadow = true; scene.add(booth)
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.2, 2.2), new THREE.MeshStandardMaterial({ color: '#f2f2f2' }))
+    roof.position.set(st.at.x - 1.2, 2.5, st.at.z); scene.add(roof)
+    const sign = textSign(st.label, 2.6, 0.5, '#ffffff', '#2f5d8a'); sign.position.set(st.at.x - 1.2, 2.9, st.at.z); sign.rotation.y = Math.PI * 0.75; scene.add(sign)
+  }
+
   const wtex = waterTexture()
   const waterMats = [...waterStrip(map.water, wtex, scene), ...waterStrip(map.branchOk, wtex, scene), ...waterStrip(map.branchWrong, wtex, scene)]
 
   const player = person('#3d6fb0'); scene.add(player)
-  const hug = person('#7a4e7e', 1, '#ffffff'); hug.rotation.y = Math.PI; scene.add(hug)
-  const hugBread = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: '#b5702f' }))
-  hugBread.scale.set(1.6, 0.8, 1); hugBread.position.set(0.3, 1.05, 0.35); hug.add(hugBread)
-  const jonas = person('#4a7fd0', 0.62); jonas.position.set(9, 0, 9.4); scene.add(jonas)
-  const clumpMat = new THREE.MeshStandardMaterial({ color: '#7b8f3a', flatShading: true })
-  for (const c of map.anchors.clumps) {
-    const x = map.anchors.lena.x + 4 - c
-    for (let i = 0; i < 4; i++) {
-      const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), clumpMat)
-      leaf.position.set(x + (i - 1.5) * 0.18, 0.08, map.water[0].z + ((i % 2) - 0.5) * 0.25); scene.add(leaf)
+  // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
+  const npcs = city.npcs.map(n => {
+    const p = person(n.color, n.scale ?? 1, n.apron)
+    p.position.set(n.at.x, 0, n.at.z)
+    p.rotation.y = Math.PI
+    let bread: THREE.Mesh | null = null
+    if (n.work) {
+      bread = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: '#b5702f' }))
+      bread.scale.set(1.6, 0.8, 1); bread.position.set(0.3, 1.05, 0.35); p.add(bread)
+    }
+    scene.add(p)
+    return { def: n, mesh: p, bread }
+  })
+  if (city.lostItem) {
+    const clumpMat = new THREE.MeshStandardMaterial({ color: '#7b8f3a', flatShading: true })
+    for (const c of map.anchors.clumps) {
+      const x = map.anchors.lena.x + 4 - c
+      for (let i = 0; i < 4; i++) {
+        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), clumpMat)
+        leaf.position.set(x + (i - 1.5) * 0.18, 0.08, map.water[0].z + ((i % 2) - 0.5) * 0.25); scene.add(leaf)
+      }
     }
   }
-  const lena = person('#f2c14e', 0.68); scene.add(lena)
-  const passant = person('#5a7a5a'); passant.position.set(-27, 0, 9); scene.add(passant)
+  const lena = person('#f2c14e', 0.68); lena.visible = !!city.lostItem; scene.add(lena)
 
   const boats = new Map<number, THREE.Group>()
   const boatLook = [['#ffffff', '#c8372d'], ['#ffffff', '#3a6fc0'], ['#ffffff', '#e0b030'], ['#ffffff', '#3f9a4a'], ['#ffffff', '#c8372d']]
@@ -342,10 +360,14 @@ export function createView(canvas: HTMLCanvasElement, map: MapData): View {
       }
       lena.position.y = lm.lengthSq() > 1e-6 ? Math.abs(Math.sin(s.t * 14)) * 0.1 : (fleeing ? Math.abs(Math.sin(s.t * 7)) * 0.12 : 0)
       // Frau Hug continua arrumando os pães, inclusive durante a conversa
-      const work = s.phase === 'dialogo' && s.node?.startsWith('hug') ? Math.sin(s.t * 0.9) * 0.6 : Math.sin(s.hugWork * 0.8) * 1.8
-      hug.position.set(map.anchors.hug.x + work, 0, map.anchors.hug.z + 1.1)
-      hug.getObjectByName('arm')!.rotation.x = -0.9 + Math.sin(s.t * 3) * 0.4
-      hugBread.visible = Math.cos(s.hugWork * 0.8) > 0
+      for (const n of npcs) {
+        if (!n.def.work) continue
+        const talking = s.phase === 'dialogo' && s.talking === n.def.id
+        const work = talking ? Math.sin(s.t * 0.9) * 0.6 : Math.sin(s.hugWork * 0.8) * 1.8
+        n.mesh.position.set(n.def.at.x + work, 0, n.def.at.z)
+        n.mesh.getObjectByName('arm')!.rotation.x = -0.9 + Math.sin(s.t * 3) * 0.4
+        if (n.bread) n.bread.visible = Math.cos(s.hugWork * 0.8) > 0
+      }
       // carregando o barco
       carried.visible = s.carrying
       if (s.carrying) carried.position.set(s.player.x + 0.3, 1.1 + player.position.y, s.player.z + 0.2)
@@ -370,7 +392,7 @@ export function createView(canvas: HTMLCanvasElement, map: MapData): View {
       if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
       // prédios entre a câmera e o jogador (ou quem fala) ficam translúcidos
       const focus = [new THREE.Vector3(s.player.x, 1, s.player.z), new THREE.Vector3(s.lena.x, 0.8, s.lena.z)]
-      if (s.node?.startsWith('hug') || dist2(s.player, map.anchors.hug) < 100) focus.push(new THREE.Vector3(map.anchors.hug.x, 1, map.anchors.hug.z + 1.1))
+      for (const n of city.npcs) if (n.node && (s.talking === n.id || dist2(s.player, n.at) < 100)) focus.push(new THREE.Vector3(n.at.x, 1, n.at.z))
       const hit = new Set<THREE.Object3D>()
       for (const f of focus) {
         ray.set(f.clone().addScaledVector(ISO, CAM_DIST), ISO.clone().negate())

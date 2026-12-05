@@ -5,12 +5,12 @@ export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
 export interface Vec { x: number; z: number }
 
-export type Speaker = 'hug' | 'lena' | 'passant' | 'kind'
+export type Speaker = 'hug' | 'lena' | 'passant' | 'kind' | 'roux' | 'agent'
 
 /** Uma fala. `if` mostra só com a flag; `if: '!x'` só sem ela. */
 export interface Line { who: Speaker; de: string; pt: string; if?: string }
 
-export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim'
+export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
 
 export interface Choice {
   de: string
@@ -35,17 +35,23 @@ export interface Choice {
 export interface DialogNode { lines: Line[]; choices: Choice[] }
 export type Dialog = Record<string, DialogNode>
 
-/** Falas soltas (balões) disparadas por eventos do mundo. */
-export interface Barks {
-  grito: Line
-  lenda: Line
-  braco_errado: Line
-  barco_errado: Line
-  barco_preso: Line
-  voltou: Line
-  reencontro: Line
-  folhas: Line
-  wie_bitte: Line
+/** Falas soltas (balões) disparadas por eventos do mundo. Só `wie_bitte` é obrigatória. */
+export type BarkKey = 'grito' | 'lenda' | 'braco_errado' | 'barco_errado' | 'barco_preso' | 'voltou' | 'reencontro' | 'folhas' | 'wie_bitte'
+export type Barks = Partial<Record<BarkKey, Line>> & { wie_bitte: Line }
+
+/** Morador genérico: chegar perto abre `node` (se houver). `done` = flag que encerra a conversa. */
+export interface NpcDef {
+  id: string
+  who: Speaker
+  at: Vec
+  node?: string
+  done?: string
+  if?: string
+  color: string
+  apron?: string
+  scale?: number
+  /** Anda de um lado para o outro trabalhando (ex.: arrumando pães). */
+  work?: boolean
 }
 
 export interface LevelTuning {
@@ -65,7 +71,14 @@ export interface Word { de: string; pt: string; re: string }
 export interface CityContent {
   id: string
   name: string
-  speakers: Record<Speaker, string>
+  /** Idioma da cidade (código ISO). */
+  lang: string
+  speakers: Partial<Record<Speaker, string>>
+  npcs: NpcDef[]
+  /** Liga o encontro "perder algo → devolver → reencontrar" do barquinho (Freiburg). */
+  lostItem?: boolean
+  /** Dica em português quando não há objetivo do encontro. */
+  intro: string
   dialog: Record<Level, Dialog>
   barks: Record<Level, Barks>
   tuning: Record<Level, LevelTuning>

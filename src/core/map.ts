@@ -16,6 +16,8 @@ export interface MapData {
   branchWrong: Vec[]
   anchors: { start: Vec; hug: Vec; lena: Vec; lenaWait: Vec; decoys: number[]; clumps: number[] }
   labels: { text: string; at: Vec }[]
+  /** Estações de trem: chegar perto abre o painel de viagem. */
+  stations?: { id: string; at: Vec; label: string }[]
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)

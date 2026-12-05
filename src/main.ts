@@ -1,7 +1,7 @@
 // Entrada da página: liga núcleo, render, interface e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
-import { freiburg } from './content/freiburg.ts'
-import { freiburgMapa } from './content/freiburg-mapa.ts'
+import { world } from './content/world.ts'
+import { stationPanel } from './ui/trem.ts'
 import { newGame, nudge, setTarget, step, grab, type Game } from './core/game.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
@@ -11,12 +11,12 @@ import { mergeLex, type Lex } from './core/lexicon.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero, type Hero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
+import { createMinimap } from './ui/minimapa.ts'
 import { isSpeaking, loadVoices, setMuted, muted } from './audio.ts'
 
 const params = new URLSearchParams(location.search)
 const bot = params.get('bot') === '1'
 const canvas = document.querySelector('#cena') as HTMLCanvasElement
-const view = createView(canvas, freiburgMapa)
 const ref: { current: Game | null } = { current: null }
 const KEY = 'freiburg-memoria-v1'
 interface Saved { visitas: number; lenaAmiga: boolean; lex: Lex; hero?: Hero }
@@ -27,16 +27,23 @@ const persist = (g: Game) => {
   if (!bot) localStorage.setItem(KEY, JSON.stringify(next))
   return next.lex
 }
+const cityId = (() => { const q = params.get('cidade'); if (q && world.cities[q]) return q; const c = saved.hero?.city; return !bot && c && world.cities[c] ? c : 'freiburg' })()
+const { content: city, map: cityMap } = world.cities[cityId]
+const view = createView(canvas, cityMap, city)
+const idle = newGame(city, cityMap, 'A1')
 const hud = createHud(ref, persist)
+const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => ref.current)
 const keys = new Set<string>()
 let dialogSince = 0
-const idle = newGame(freiburg, freiburgMapa, 'A1')
 
 declare global { interface Window { __fb: { game: () => Game | null; frames: number } } }
 window.__fb = { game: () => ref.current, frames: 0 }
 
 function start(level: Level) {
-  ref.current = newGame(freiburg, freiburgMapa, level, { lenaAmiga: !bot && saved.lenaAmiga, hero: bot ? undefined : normalizeHero(saved.hero) }, rpg)
+  const hero = bot ? undefined : normalizeHero(saved.hero)
+  if (hero) hero.city = cityId
+  ref.current = newGame(city, cityMap, level, { lenaAmiga: !bot && saved.lenaAmiga, hero }, rpg)
+  document.body.dataset.nivel = level
   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
   document.body.dataset.fase = 'explorar'
 }
@@ -84,8 +91,10 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, dt)
     hud.update(g, view)
+    stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() })
     const nEv = g.state.events.length
     toasts(g)
+    if (window.__fb.frames % 3 === 0) minimap(g)
     if (nEv !== lastEv) { lastEv = nEv; saveHero(g) }
   } else view.draw(idle, dt)
   window.__fb.frames++

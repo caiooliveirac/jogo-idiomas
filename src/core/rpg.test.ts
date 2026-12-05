@@ -28,7 +28,7 @@ describe('herói', () => {
   it('recompensa dá dinheiro, item, coleção e amizade', () => {
     const h = newHero()
     applyReward(h, { money: -120, item: 'brezel', collect: 'lenda-baechle', friend: 'Lena' }, rpg)
-    expect(h.money).toBe(880)
+    expect(h.money).toBe(3000 - 120)
     expect(h.items.brezel).toBe(1)
     expect(h.collection).toEqual(['lenda-baechle'])
     expect(h.friends.Lena).toBe(1)
@@ -48,7 +48,7 @@ describe('RPG dentro da aventura', () => {
     const s = runBot(g, step, { padariaPrimeiro: true })
     expect(s.phase).toBe('fim')
     expect(s.hero.level).toBeGreaterThanOrEqual(2)
-    expect(s.hero.money).toBe(1000 - 120)
+    expect(s.hero.money).toBe(3000 - 120)
     expect(s.hero.items.brezel).toBe(1)
     expect(s.hero.items.schiffle).toBe(1)
     expect(s.hero.collection).toContain('lenda-baechle')

@@ -1,0 +1,30 @@
+// Greybox da praça da catedral de Strasbourg (esboço). Mesma linguagem visual de Freiburg.
+import type { MapData } from '../core/map.ts'
+
+const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
+
+export const strasbourgMapa: MapData = {
+  bounds: { minX: -30, maxX: 30, minZ: -24, maxZ: 24 },
+  ground: '#cbbfa6',
+  boxes: [
+    { x: 0, z: -8, w: 24, d: 12, h: 15, color: ROSA, roof: '#5b4a46', name: 'Cathédrale', kind: 'muenster' },
+    { x: -14, z: -8, w: 6, d: 6, h: 26, color: ROSA, roof: ROSA, kind: 'muenster' },
+    { x: -14, z: 16, w: 12, d: 6, h: 10, color: ENXAIMEL, roof: TELHA, name: 'Maison Kammerzell', kind: 'casa' },
+    { x: 4, z: 16, w: 12, d: 6, h: 8, color: '#e6c79a', roof: TELHA, name: 'Boulangerie Roux', kind: 'casa' },
+    { x: 20, z: 16, w: 10, d: 6, h: 8, color: '#d9a89a', roof: TELHA, kind: 'casa' },
+    { x: 24, z: -6, w: 6, d: 14, h: 8, color: ENXAIMEL, roof: TELHA, kind: 'casa' },
+    { x: -26, z: -6, w: 6, d: 14, h: 8, color: '#b9c6a8', roof: TELHA, kind: 'casa' },
+  ],
+  props: [{ x: 14, z: 4, kind: 'arvore', r: 0.8 }, { x: -20, z: 6, kind: 'arvore', r: 0.8 }],
+  water: [{ x: 29, z: 21 }, { x: -29, z: 21 }],
+  branchOk: [],
+  branchWrong: [],
+  anchors: { start: { x: -24, z: 8 }, hug: { x: 6, z: 9.6 }, lena: { x: 0, z: 0 }, lenaWait: { x: 0, z: 0 }, decoys: [], clumps: [] },
+  labels: [
+    { text: 'Cathédrale', at: { x: 0, z: -8 } },
+    { text: 'Maison Kammerzell', at: { x: -14, z: 13.5 } },
+    { text: 'Boulangerie Roux', at: { x: 4, z: 13.5 } },
+    { text: '~ l’Ill ~', at: { x: 10, z: 22.5 } },
+  ],
+  stations: [{ id: 'strasbourg', at: { x: -27, z: 10 }, label: 'Gare' }],
+}

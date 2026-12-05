@@ -39,7 +39,8 @@ const runs = video
   : [{ name: 'desktop-A1', level: 'A1', ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'desktop-A2', level: 'A2', ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'desktop-B1', level: 'B1', ctx: { viewport: { width: 1280, height: 720 } } },
-     { name: 'celular-B1', level: 'B1', ctx: { ...devices['iPhone 13'] } }]
+     { name: 'celular-B1', level: 'B1', ctx: { ...devices['iPhone 13'] } },
+     { name: 'strasbourg-A2', level: 'A2', city: 'strasbourg', ctx: { viewport: { width: 1280, height: 720 } } }]
 
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
 let failed = 0
@@ -52,7 +53,7 @@ for (const r of runs) {
   page.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errors.push(m.text()) })
   page.on('pageerror', e => errors.push(String(e)))
   const t0 = Date.now()
-  await page.goto(`${base}?nivel=${r.level}&bot=1`)
+  await page.goto(`${base}?nivel=${r.level}&bot=1${r.city ? `&cidade=${r.city}` : ''}`)
   try {
     await page.waitForFunction(() => window.__fb?.game()?.state.phase === 'fim', null, { timeout: 240_000, polling: 500 })
   } catch { errors.push('não chegou ao fim em 240 s') }

@@ -1,0 +1,60 @@
+// Minimapa reaproveitável: desenha qualquer MapData, girado igual à câmera (o que está em cima na tela
+// está em cima no minimapa). Tocar nele manda o herói andar até lá.
+import type { Game } from '../core/game.ts'
+import { objectivePos, setTarget } from '../core/game.ts'
+import type { Vec } from '../core/types.ts'
+
+const S = Math.SQRT1_2
+// eixos da tela no mundo (câmera ao nordeste): direita = (-1,-1), cima = (-1,+1)
+const toScreen = (p: Vec) => ({ x: (-p.x - p.z) * S, y: -(-p.x + p.z) * S })
+const toWorld = (x: number, y: number): Vec => ({ x: (-x + y) * S, z: (-x - y) * S })
+
+export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null) {
+  const ctx = canvas.getContext('2d')!
+  let scale = 1, cx = 0, cy = 0
+
+  canvas.addEventListener('pointerdown', e => {
+    const g = getGame()
+    if (!g) return
+    e.stopPropagation()
+    const r = canvas.getBoundingClientRect()
+    const x = (e.clientX - r.left) * (canvas.width / r.width), y = (e.clientY - r.top) * (canvas.height / r.height)
+    setTarget(g, toWorld((x - cx) / scale, (y - cy) / scale))
+  })
+
+  return function draw(g: Game) {
+    const { map: m, state: s } = g
+    const W = canvas.width, H = canvas.height
+    const b = m.bounds
+    const corners = [{ x: b.minX, z: b.minZ }, { x: b.maxX, z: b.minZ }, { x: b.minX, z: b.maxZ }, { x: b.maxX, z: b.maxZ }].map(toScreen)
+    const minX = Math.min(...corners.map(c => c.x)), maxX = Math.max(...corners.map(c => c.x))
+    const minY = Math.min(...corners.map(c => c.y)), maxY = Math.max(...corners.map(c => c.y))
+    scale = Math.min(W / (maxX - minX), H / (maxY - minY)) * 0.96
+    cx = W / 2 - (minX + maxX) / 2 * scale; cy = H / 2 - (minY + maxY) / 2 * scale
+    const P = (p: Vec) => { const q = toScreen(p); return [cx + q.x * scale, cy + q.y * scale] as const }
+
+    ctx.clearRect(0, 0, W, H)
+    ctx.fillStyle = m.ground
+    ctx.beginPath()
+    for (const [i, c] of [{ x: b.minX, z: b.minZ }, { x: b.maxX, z: b.minZ }, { x: b.maxX, z: b.maxZ }, { x: b.minX, z: b.maxZ }].entries()) { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) }
+    ctx.closePath(); ctx.fill()
+
+    for (const o of m.boxes) {
+      ctx.fillStyle = o.kind === 'barraca' ? 'rgba(0,0,0,.25)' : o.color
+      ctx.beginPath()
+      const pts = [{ x: o.x - o.w / 2, z: o.z - o.d / 2 }, { x: o.x + o.w / 2, z: o.z - o.d / 2 }, { x: o.x + o.w / 2, z: o.z + o.d / 2 }, { x: o.x - o.w / 2, z: o.z + o.d / 2 }]
+      pts.forEach((c, i) => { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) })
+      ctx.closePath(); ctx.fill()
+    }
+    ctx.strokeStyle = '#3f86b8'; ctx.lineWidth = 2
+    for (const path of [m.water, m.branchOk, m.branchWrong]) {
+      ctx.beginPath(); path.forEach((c, i) => { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) }); ctx.stroke()
+    }
+    const dot = (p: Vec, color: string, r = 3) => { const [x, y] = P(p); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill() }
+    if (s.hero.skills.includes('orientacao') || s.flags.includes('devolvido')) { dot({ x: m.anchors.hug.x, z: m.anchors.hug.z + 1 }, '#7a4e7e'); dot(s.lena, '#e0a020') }
+    for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }
+    const op = objectivePos(g)
+    if (op && g.city.tuning[s.level].marker) { const [x, y] = P(op); ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke() }
+    dot(s.player, '#ffffff', 4.5); dot(s.player, '#3d6fb0', 3.2)
+  }
+}

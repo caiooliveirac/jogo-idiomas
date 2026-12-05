@@ -46,7 +46,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const gloss = g.city.tuning[s.level].gloss
     const names = g.city.speakers
     const lines = s.shown.map((l, i) => `<div class="fala ${l.who}">
-        <b>${esc(names[l.who])}</b><span class="de">${esc(l.de)}</span>
+        <b>${esc(names[l.who] ?? l.who)}</b><span class="de">${esc(l.de)}</span>
         ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button class="glosa" data-i="${i}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
       </div>`).join('')
     const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
@@ -102,7 +102,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     $('#fim').innerHTML = `<div class="card">
       <h2>Até amanhã, Freiburg · ${s.level}</h2>
       <ul class="res">
-        <li>Lena: <b>${s.flags.includes('devolvido') ? (s.flags.includes('pego') ? 'barquinho salvo antes da grade' : 'barquinho resgatado da grade') : 'não ajudou'}</b>${s.flags.includes('devolvido') ? ' · agora ela lembra de você' : ''}</li>
+        ${g.city.lostItem ? '' : '<!--'}<li>Lena: <b>${s.flags.includes('devolvido') ? (s.flags.includes('pego') ? 'barquinho salvo antes da grade' : 'barquinho resgatado da grade') : 'não ajudou'}</b>${s.flags.includes('devolvido') ? ' · agora ela lembra de você' : ''}</li>${g.city.lostItem ? '' : '-->'}
         ${s.race === null && (s.flags.includes('venceu') || s.flags.includes('perdeu')) ? `<li>Corrida de barquinhos: <b>${s.flags.includes('venceu') ? 'você ganhou' : 'a Lena ganhou'}</b></li>` : ''}
         ${s.flags.includes('rennen:nein') ? '<li>Corrida de barquinhos: <b>fica para amanhã</b></li>' : ''}
         ${item ? `<li>Padaria da Frau Hug: <b>${esc(item)}</b>${s.flags.includes('tuete:ja') ? ' numa Tüte' : ''}</li>` : ''}
@@ -112,10 +112,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       <h3>Palavras (total · <i>+hoje</i>)</h3>
       <table class="lex"><tr><th></th><th>ouviu</th><th>entendeu</th><th>disse</th></tr>${rows}</table>
       ${review.length ? `<p class="hint">Na próxima cena você vai precisar <b>dizer</b>: ${review.map(esc).join(', ')}. Ex.: pedir uma Tüte na feira de amanhã.</p>` : ''}
-      <button id="denovo">Jogar de novo</button>
+      <button id="seguir">Continuar passeando</button> <button id="denovo" class="sec">Jogar de novo</button>
     </div>`
     $('#fim').hidden = false
     $('#denovo').onclick = () => location.reload()
+    $('#seguir').onclick = () => { $('#fim').hidden = true; g.state.phase = 'explorar' }
   }
 
   return {
@@ -156,7 +157,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (key !== bubbleKey) {
           bubbleKey = key
           const gloss = g.city.tuning[s.level].gloss
-          bub.innerHTML = `<b>${esc(g.city.speakers[s.bubble.line.who])}</b> ${esc(s.bubble.line.de)}${gloss === 'sempre' ? `<small>${esc(s.bubble.line.pt)}</small>` : ''}`
+          bub.innerHTML = `<b>${esc(g.city.speakers[s.bubble.line.who] ?? s.bubble.line.who)}</b> ${esc(s.bubble.line.de)}${gloss === 'sempre' ? `<small>${esc(s.bubble.line.pt)}</small>` : ''}`
           speak([s.bubble.line])
         }
         bub.hidden = false
@@ -164,9 +165,10 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
       const tags: [string, { x: number; z: number }, number][] = [
         ...g.map.labels.map(l => [l.text, l.at, 0.3] as [string, { x: number; z: number }, number]),
-        ['Frau Hug', { x: g.map.anchors.hug.x, z: g.map.anchors.hug.z + 1.1 }, 2.3],
-        [s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6],
+        ...g.city.npcs.filter(n => n.node).map(n => [g.city.speakers[n.who] ?? n.id, n.at, 2.3] as [string, { x: number; z: number }, number]),
+        ...(g.map.stations ?? []).map(st => [`🚉 ${st.label}`, st.at, 0.3] as [string, { x: number; z: number }, number]),
       ]
+      if (g.city.lostItem) tags.push([s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])
       for (const [text, at, y] of tags) {
         const key = text.startsWith('Lena') ? 'Lena' : text
         let el = labels.get(key)

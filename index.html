@@ -60,13 +60,14 @@
   .levels button b { font-size: 20px; color: var(--acento); min-width: 34px; }
   .levels button:hover { border-color: var(--acento); }
   .card ul { margin: 0; padding-left: 18px; } .palavras { columns: 2; }
-  #denovo { margin-top: 14px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; }
+  #seguir, #denovo { margin-top: 14px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; }
   #avisos { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 70px); right: 12px; display: grid; gap: 6px; justify-items: end; pointer-events: none; z-index: 5; }
   .aviso { background: rgba(43,36,32,.88); color: #fff; padding: 6px 11px; border-radius: 10px; font-size: 14px; animation: sobe .3s ease-out; }
   .aviso.level, .aviso.skill { background: var(--acento); font-weight: 700; font-size: 16px; }
   .aviso.collect, .aviso.friend { background: #3f6f9a; }
   @keyframes sobe { from { transform: translateY(8px); opacity: 0 } }
   .escolha.trancada { opacity: .55; cursor: not-allowed; background: #f3ece0; }
+  #ficha { z-index: 10; }
   #ficha .card { position: relative; max-height: 90vh; overflow: auto; }
   #ficha .fechar { position: absolute; right: 10px; top: 10px; background: none; border: none; font-size: 18px; }
   #ficha h2 small, #ficha h3 small { font-weight: 400; color: #7a6a5a; font-size: 13px; }
@@ -76,6 +77,11 @@
   .jobs { display: flex; gap: 6px; flex-wrap: wrap; } .job { background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 6px 10px; } .job small { display: block; color: #7a6a5a; font-size: 11px; } .job.on { border-color: var(--acento); }
   .skills { list-style: none; padding: 0; font-size: 14px; } .skills li { color: #9a8a7a; } .skills li.tem { color: var(--tinta); } .skills small { color: #9a8a7a; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .cols small { color: #8a7a6a; }
+  #minimapa { position: fixed; left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--papel); box-shadow: 0 3px 12px rgba(60,40,20,.3); background: #e8d9c0; touch-action: none; }
+  body[data-fase='dialogo'] #minimapa { display: none; }
+  #estacao { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(420px, calc(100% - 150px)); background: var(--papel); border: 2px solid var(--borda); border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(60,40,20,.25); }
+  #estacao small { color: #7a6a5a; } .destinos { display: grid; gap: 6px; margin-top: 6px; } .destinos button { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 10px; } .destinos small { display: block; } .viagem { font-size: 18px; text-align: center; margin: 8px 0; } .erro { color: var(--acento); margin: 6px 0 0; }
+  #denovo.sec { background: #fff; color: var(--tinta); border: 2px solid var(--borda); }
 </style>
 </head>
 <body>
@@ -83,7 +89,9 @@
 <div id="rotulos"></div>
 <div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="fichaBtn" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" aria-label="som">🔊</button></div>
 <div id="avisos"></div>
+<canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
 <div id="ficha" class="tela" hidden></div>
+<div id="estacao" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>
 <div id="balao" hidden></div>
 <div id="dialogo" hidden></div>

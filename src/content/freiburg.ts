@@ -233,6 +233,14 @@ const barks = (b: Barks) => b
 export const freiburg: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
+  lang: 'de',
+  lostItem: true,
+  intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
+  npcs: [
+    { id: 'hug', who: 'hug', at: { x: -4, z: 14.7 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true },
+    { id: 'jonas', who: 'kind', at: { x: 9, z: 9.4 }, color: '#4a7fd0', scale: 0.62 },
+    { id: 'passant', who: 'passant', at: { x: -27, z: 9 }, color: '#5a7a5a' },
+  ],
   speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas' },
   dialog: { A1, A2, B1 },
   barks: {

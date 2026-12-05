@@ -24,6 +24,7 @@ export const rpg: RpgCatalog = {
     { id: 'tuete', name: 'Papiertüte', pt: 'saquinho de papel', kind: 'ferramenta' },
     { id: 'schiffle', name: 'Opas Schiffle', pt: 'o barquinho do avô da Lena', kind: 'lembranca' },
     { id: 'lenda-baechle', name: 'Die Bächle-Legende', pt: 'a lenda do Bächle', kind: 'lembranca' },
+    { id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida' },
     { id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete' },
   ],
 }

@@ -68,4 +68,5 @@ export const freiburgMapa: MapData = {
     { text: '↓ Martinstor', at: { x: -11.5, z: 27 } },
     { text: '← Rathaus', at: { x: -30, z: 9 } },
   ],
+  stations: [{ id: 'freiburg', at: { x: -31.5, z: 5 }, label: 'Hauptbahnhof' }],
 }

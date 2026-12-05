@@ -40,7 +40,7 @@ export interface RpgEvent { kind: 'xp' | 'level' | 'item' | 'collect' | 'money' 
 
 export function newHero(city = 'freiburg'): Hero {
   return {
-    level: 1, xp: 0, money: 1000,
+    level: 1, xp: 0, money: 3000,
     stats: { escuta: 0, fala: 0, leitura: 0, cultura: 0, folego: 0 },
     job: 'viajante', jobs: { viajante: 0 }, skills: [], items: {}, collection: [], friends: {}, city,
   }

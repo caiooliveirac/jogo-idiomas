@@ -1,6 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
-import type { Choice, CityContent, DialogNode, Level, Line, Vec } from './types.ts'
+import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, gainStat, gainXp, normalizeHero, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
@@ -40,6 +40,10 @@ export interface State {
   flags: string[]
   /** Diálogo fechado perto deste NPC: não reabre até o jogador se afastar. */
   closedNear: string | null
+  /** Com quem é o diálogo aberto. */
+  talking: string | null
+  /** Estação em que o jogador está parado (abre o painel de viagem). */
+  atStation: string | null
   bubble: Bubble | null
   stats: Stats
   lex: Lex
@@ -66,7 +70,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       level, phase: 'explorar', t: 0,
       player: { ...map.anchors.start }, target: null, lena: { ...map.anchors.lena }, hugWork: 0,
       boat: 'antes', node: null, shown: [], usedInfo: [], nodeMistakes: 0,
-      boats: [], carrying: false, race: null, flags: memory.lenaAmiga ? ['amiga'] : [], closedNear: null, bubble: null,
+      boats: [], carrying: false, race: null, flags: memory.lenaAmiga ? ['amiga'] : [], closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
     },
@@ -80,6 +84,12 @@ const logOnce = (s: State, msg: string) => { if (!s.log.includes(msg)) s.log.pus
 const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.push({ ...e, t: g.state.t }) }
 export function award(g: Game, r?: Reward) { if (r) push(g, applyReward(g.state.hero, r, g.rpg)) }
 const stat = (g: Game, id: StatId, n: number) => push(g, gainStat(g.state.hero, id, n))
+
+/** Onde está um morador agora (Lena anda; os outros ficam na âncora). */
+export function npcPos(g: Game, id: string): Vec {
+  if (id === 'lena') return g.state.lena
+  return g.city.npcs.find(n => n.id === id)?.at ?? g.state.player
+}
 
 export function currentNode(g: Game): DialogNode | null {
   const s = g.state
@@ -105,8 +115,9 @@ function show(g: Game, lines: Line[]) {
   if (lines.length) stat(g, 'escuta', 1)
 }
 
-function openNode(g: Game, id: string, prefix: Line[] = []) {
+function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   const s = g.state
+  if (who) s.talking = who
   const node = g.city.dialog[s.level][id]
   if (!node) throw new Error(`nó ausente: ${s.level}/${id}`)
   s.phase = 'dialogo'
@@ -117,8 +128,9 @@ function openNode(g: Game, id: string, prefix: Line[] = []) {
   show(g, [...prefix, ...node.lines.filter(l => has(s, l.if))])
 }
 
-function bark(g: Game, key: keyof CityContent['barks']['A1'], at: Vec, seconds = 5) {
+function bark(g: Game, key: BarkKey, at: Vec, seconds = 5) {
   const line = g.city.barks[g.state.level][key]
+  if (!line) return
   g.state.bubble = { line, until: g.state.t + seconds, at: { ...at } }
   noteHeard(g.state.lex, g.city.lexicon, [line], g.state.t)
 }
@@ -158,10 +170,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string) {
   if (choice.set?.includes('item:Nusszopf')) logOnce(s, 'Entendeu que a Brezel tinha acabado e pediu algo doce: levou Nusszopf.')
   if (choice.set?.includes('item:Laugenstange')) logOnce(s, 'Entendeu que a Brezel tinha acabado e levou Laugenstange.')
   if (choice.next) return openNode(g, choice.next, choice.reply ?? [])
-  const near = s.node?.startsWith('hug') ? 'hug' : 'lena'
+  const near = s.talking ?? 'lena'
   closeDialog(g, near)
   if (choice.reply?.length) {
-    s.bubble = { line: choice.reply[0], until: s.t + 4, at: near === 'hug' ? g.map.anchors.hug : s.lena }
+    s.bubble = { line: choice.reply[0], until: s.t + 4, at: npcPos(g, near) }
   }
   switch (choice.effect) {
     case 'ajudar': flag(s, 'ajudando'); break
@@ -185,7 +197,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string) {
     }
     case 'regata': startRace(g); break
     case 'fim': s.phase = 'fim'; break
+    case 'fechar': break
   }
+  const npc = g.city.npcs.find(n => n.id === near)
+  if (npc?.done && choice.effect) flag(s, npc.done)
 }
 
 /** Resposta com as próprias palavras: casa com a escolha mais parecida (sem IA, custo zero). */
@@ -338,10 +353,7 @@ export function step(g: Game, dt: number) {
     s.player = moveToward(m, s.player, s.target, PLAYER_SPEED * dt)
     if (dist(s.player, s.target) < 0.15) s.target = null
   }
-  if (s.closedNear) {
-    const who = s.closedNear === 'hug' ? m.anchors.hug : s.lena
-    if (dist(s.player, who) > TALK_RADIUS + 1.5) s.closedNear = null
-  }
+  if (s.closedNear && dist(s.player, npcPos(g, s.closedNear)) > TALK_RADIUS + 1.5) s.closedNear = null
   if (!s.flags.includes('lenda') && s.phase === 'explorar' &&
       [m.water, m.branchOk, m.branchWrong].some(p => distToPath(s.player, p) < 0.45)) {
     flag(s, 'lenda')
@@ -355,6 +367,21 @@ export function step(g: Game, dt: number) {
 }
 
 function exploreStep(g: Game, dt: number) {
+  const s = g.state, m = g.map
+  const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
+  s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
+  if (g.city.lostItem && lostItemStep(g, dt)) return
+  // Moradores genéricos: chegar perto abre a conversa até a flag `done` existir.
+  for (const n of g.city.npcs) {
+    if (!n.node || (n.done && s.flags.includes(n.done)) || !has(s, n.if) || s.closedNear === n.id || !near(n.at)) continue
+    openNode(g, n.node, [], n.id)
+    return
+  }
+  if (g.city.lostItem) reunionStep(g, dt)
+}
+
+/** Encontro "perder algo → pedir ajuda → esclarecer → devolver" (barquinho de Freiburg). true = abriu diálogo. */
+function lostItemStep(g: Game, dt: number): boolean {
   const s = g.state, m = g.map, t = tune(g)
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
 
@@ -377,16 +404,20 @@ function exploreStep(g: Game, dt: number) {
       bark(g, 'braco_errado', s.player, 7)
     }
     const talkable = !s.flags.includes('ajudando') || s.flags.includes('ignorou')
-    if (near(s.lena) && s.closedNear !== 'lena' && talkable && !s.flags.includes('falou_lena')) { flag(s, 'falou_lena'); openNode(g, 'lena_oi'); return }
-    if (near(s.lena) && s.closedNear !== 'lena' && s.flags.includes('ignorou') && !s.flags.includes('reabriu')) { flag(s, 'reabriu'); openNode(g, 'lena_oi'); return }
+    if (near(s.lena) && s.closedNear !== 'lena' && talkable && !s.flags.includes('falou_lena')) { flag(s, 'falou_lena'); openNode(g, 'lena_oi', [], 'lena'); return true }
+    if (near(s.lena) && s.closedNear !== 'lena' && s.flags.includes('ignorou') && !s.flags.includes('reabriu')) { flag(s, 'reabriu'); openNode(g, 'lena_oi', [], 'lena'); return true }
   }
 
-  if (s.boat === 'pego' && s.carrying && near(s.lena)) { s.carrying = false; openNode(g, 'lena_volta'); return }
+  if (s.boat === 'pego' && s.carrying && near(s.lena)) { s.carrying = false; openNode(g, 'lena_volta', [], 'lena'); return true }
 
   // Depois de devolvido, Lena vai para a padaria da avó.
   if (s.boat === 'devolvido' && !s.flags.includes('reencontro')) s.lena = moveToward(m, s.lena, m.anchors.lenaWait, 3 * dt)
+  return false
+}
 
-  if (!s.flags.includes('padaria') && near(m.anchors.hug) && s.closedNear !== 'hug') { openNode(g, 'hug_oi'); return }
+function reunionStep(g: Game, dt: number) {
+  const s = g.state, m = g.map
+  const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
 
   // Reencontro: os dois feitos, e o jogador longe da Fischbrunnen → Lena volta lá com dois barcos.
   if (s.boat === 'devolvido' && s.flags.includes('padaria') && !s.flags.includes('reencontro') && dist(s.player, m.anchors.lena) > REUNION_AWAY) {
@@ -395,7 +426,7 @@ function exploreStep(g: Game, dt: number) {
   }
   if (s.flags.includes('reencontro')) {
     s.lena = moveToward(m, s.lena, m.anchors.lena, 3.2 * dt)
-    if (near(s.lena) && dist(s.lena, m.anchors.lena) < 1 && !s.flags.includes('rennen_aberto')) { flag(s, 'rennen_aberto'); openNode(g, 'lena_rennen') }
+    if (near(s.lena) && dist(s.lena, m.anchors.lena) < 1 && !s.flags.includes('rennen_aberto')) { flag(s, 'rennen_aberto'); openNode(g, 'lena_rennen', [], 'lena') }
   }
 }
 
@@ -423,6 +454,7 @@ function raceStep(g: Game, dt: number) {
     s.stats.raceTime = s.t - r.start
     s.boats = []
     s.race = null
+    s.talking = 'lena'
     openNode(g, 'lena_ende')
   }
 }
@@ -430,6 +462,7 @@ function raceStep(g: Game, dt: number) {
 /** Onde está o que importa agora (seta de A1, câmera do robô). */
 export function objectivePos(g: Game): Vec | null {
   const s = g.state, m = g.map
+  if (!g.city.lostItem) return g.city.npcs.find(n => n.node && !(n.done && s.flags.includes(n.done)))?.at ?? null
   if (s.phase === 'regata') return s.race?.stuck ? s.race.mine.pos : null
   if (s.boat === 'fugindo' && s.flags.includes('ajudando')) return s.boats.find(b => !b.decoy)?.pos ?? null
   if (s.boat === 'fugindo' || s.boat === 'pego' || s.boat === 'antes') return s.boat === 'antes' && s.flags.includes('padaria') ? null : s.lena
@@ -441,6 +474,8 @@ export function objectivePos(g: Game): Vec | null {
 /** Dica de objetivo em português (UI). */
 export function hint(g: Game): string {
   const s = g.state
+  if (s.atStation) return 'Estação de trem: escolha o destino'
+  if (!g.city.lostItem) return s.phase === 'fim' ? 'Fim por hoje' : g.city.intro
   if (s.phase === 'regata') return s.race?.stuck ? 'Seu barco (verde) prendeu nas folhas: corra e empurre!' : 'Corrida de barquinhos até o Kaufhaus!'
   if (s.phase === 'fim') return 'Fim da aventura de hoje'
   if (s.boat === 'antes') return s.flags.includes('padaria') ? 'Passeie pelo Bächle' : 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.'
