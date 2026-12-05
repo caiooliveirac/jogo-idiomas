@@ -22,6 +22,7 @@
   .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
   .rotulo.npc { background: rgba(251,245,234,.95); color: var(--tinta); border: 1px solid var(--borda); font-weight: 600; }
   #balao { position: fixed; left: 0; top: 0; max-width: 260px; background: #fff; border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 11px; pointer-events: none; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  #balao .vocab-alvo { pointer-events: auto; }
   #balao small, .fala .pt, .escolha small { display: block; color: #7a6a5a; font-size: 13px; }
   #dialogo { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); width: min(640px, calc(100% - 20px)); max-height: 62vh; overflow: auto; background: var(--papel); border: 2px solid var(--borda); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 30px rgba(60,40,20,.25); }
   .fala { margin-bottom: 8px; }

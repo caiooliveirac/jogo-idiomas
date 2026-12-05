@@ -9,7 +9,7 @@ export interface Vec { x: number; z: number }
 export type Speaker = 'hug' | 'lena' | 'passant' | 'kind' | 'roux' | 'agent'
 
 /** Uma fala. `if` mostra só com a flag; `if: '!x'` só sem ela. */
-export interface Line { who: Speaker; de: string; pt: string; if?: string }
+export interface Line { who: Speaker; de: string; pt: string; if?: string; pista?: boolean }
 
 export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
 
@@ -18,6 +18,8 @@ export interface Choice {
   pt: string
   /** true = resposta que faz sentido. false = o NPC reformula (reply) e as escolhas ficam. */
   ok: boolean
+  /** Variantes autorais não exibidas, validadas para produção própria; o fuzzy match é só jogabilidade. */
+  producoes?: string[]
   /** Pergunta por curiosidade: responde e some da lista, sem contar erro. */
   info?: boolean
   reply?: Line[]

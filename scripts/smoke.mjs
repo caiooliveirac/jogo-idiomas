@@ -78,6 +78,7 @@ for (const r of runs) {
   const errors = []
   page.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errors.push(m.text()) })
   page.on('pageerror', e => errors.push(String(e)))
+  page.on('response', r => { if (r.status() >= 400 && r.url().includes('/voz/')) errors.push(`áudio/manifesto HTTP ${r.status()} ${r.url()}`) })
   const t0 = Date.now()
   await page.goto(`${base}?nivel=${r.level}&bot=1${r.city ? `&cidade=${r.city}` : ''}`)
   let vocabOk = !r.checkVocab
@@ -92,17 +93,28 @@ for (const r of runs) {
       await target.click()
       const panel = page.locator('#vocab-painel:not([hidden])')
       await panel.waitFor({ state: 'visible', timeout: 10_000 })
+      const lookup = await page.evaluate(() => {
+        const s = window.__fb.game().state
+        return { panel: Object.values(s.challengeAssists).some(a => a.includes('painel')),
+          profile: s.profile.de.vocabulario, sameStore: window.__fb.vocab() === s.vocab }
+      })
+      if (!lookup.panel || !lookup.sameStore || lookup.profile.demonstrado !== 0 || lookup.profile.exposicao < 1) {
+        errors.push('consulta do painel não usou evidência assistida do núcleo')
+      }
       if (r.level === 'B1') {
         const reveal = panel.locator('[data-vocab-action="reveal"]')
         if (await reveal.count() !== 1) errors.push('B1 deveria exigir toque extra para ver tradução no painel')
-        else await reveal.click()
+        else {
+          await reveal.click()
+          if (!await page.evaluate(() => Object.values(window.__fb.game().state.challengeAssists).some(a => a.includes('glosa')))) errors.push('revelar glosa no painel B1 não marcou assistência')
+        }
       }
       if (await panel.locator('.vocab-pt').count() !== 1) errors.push('tradução ausente no painel de vocabulário')
       const saveBtn = panel.locator('[data-vocab-action="save"]')
       await saveBtn.click()
-      const count1 = await page.evaluate(() => Object.values(window.__fb.vocab().byLang.de ?? {}).filter(e => e.saved).length)
+      const count1 = await page.evaluate(() => Object.values(window.__fb.vocab().entries).filter(e => e.lang === 'de' && e.saved).length)
       await saveBtn.click()
-      const count2 = await page.evaluate(() => Object.values(window.__fb.vocab().byLang.de ?? {}).filter(e => e.saved).length)
+      const count2 = await page.evaluate(() => Object.values(window.__fb.vocab().entries).filter(e => e.lang === 'de' && e.saved).length)
       const statusTxt = await panel.locator('.vocab-status').textContent()
       if (count1 < 1) errors.push('salvar palavra não gravou no vocab store')
       if (count2 !== count1) errors.push(`duplicou palavra ao salvar duas vezes (${count1} -> ${count2})`)
@@ -129,10 +141,13 @@ for (const r of runs) {
       colors.add(`${px[0] >> 4},${px[1] >> 4},${px[2] >> 4}`)
     }
     const lang = window.__fb.game()?.city.lang ?? 'de'
-    const savedVocab = Object.values(window.__fb.vocab().byLang[lang] ?? {}).filter(e => e.saved).length
-    return { phase: s?.phase, flags: s?.flags, mistakes: s?.stats.mistakes, frames: window.__fb.frames, colors: colors.size, end: !document.querySelector('#fim').hidden, savedVocab }
+    const savedVocab = Object.values(window.__fb.vocab().entries).filter(e => e.lang === lang && e.saved).length
+    const prof = window.__fb.profile()[lang]
+    return { savedInBot: localStorage.getItem('freiburg-memoria-v1') !== null, guidedCredit: (prof?.fala.demonstrado ?? 0) + (prof?.escrita.demonstrado ?? 0) + (prof?.vocabulario.demonstrado ?? 0) + (prof?.gramatica.demonstrado ?? 0), phase: s?.phase, flags: s?.flags, mistakes: s?.stats.mistakes, frames: window.__fb.frames, colors: colors.size, end: !document.querySelector('#fim').hidden, savedVocab }
   })
   if (info.colors < 6) errors.push('quadro parece vazio')
+  if (info.savedInBot) errors.push('bot alterou o save real')
+  if (info.guidedCredit) errors.push('robô de escolhas guiadas recebeu crédito autônomo de produção/gramática/vocabulário')
   if (!info.end) errors.push('resumo final não apareceu')
   if (r.checkVocab && !vocabOk) errors.push('fluxo de vocabulário não completou')
   const ok = errors.length === 0

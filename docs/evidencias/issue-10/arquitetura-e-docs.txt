@@ -1,0 +1,54 @@
+$ python3 (verificação de caminhos versionados e limites)
+ok docs/pedagogia.md: 4088 B
+ok docs/vault-patch.md: 4058 B
+ok .claude/skills/jogo-cena/SKILL.md: 2420 B
+ok .claude/skills/jogo-publicar/SKILL.md: 778 B
+ok .claude/skills/jogo-verificar/SKILL.md: 1176 B
+ok .claude/skills/jogo-sessao/SKILL.md: 1904 B
+ok .claude/skills/jogo-vozes/SKILL.md: 1105 B
+spec do patch: 1556 B / 1638 B
+
+$ rg "applyEvidenceByLang\(|review\(s.vocab|recordEvidence\(" src --glob "!*.test.ts"
+src/core/game.ts:function recordEvidence(g: Game, ev: Evidence) {
+src/core/game.ts:  g.state.profile = applyEvidenceByLang(g.state.profile, ev)
+src/core/game.ts:      review(s.vocab, e.key, 'recuperou', { now })
+src/core/game.ts:      recordEvidence(g, {
+src/core/game.ts:      if (ok) review(s.vocab, e.key, 'reconheceu-assistido', { now })
+src/core/game.ts:  review(s.vocab, e.key, 'reconheceu-assistido', { now: clock(s) })
+src/core/game.ts:  recordEvidence(g, {
+src/core/game.ts:    recordEvidence(g, ev)
+src/core/game.ts:    recordEvidence(g, ev)
+src/core/game.ts:    recordEvidence(g, ev)
+src/core/game.ts:    recordEvidence(g, {
+src/core/game.ts:      recordEvidence(g, {
+src/core/game.ts:    recordEvidence(g, {
+src/core/game.ts:        recordEvidence(g, {
+src/core/pedagogia.ts:export function applyEvidenceByLang(profiles: ProfileByLang, ev: Evidence): ProfileByLang {
+
+$ git diff --check fbe6875..HEAD
+exit=0
+
+$ wc -c docs/pedagogia.md docs/vault-patch.md
+4088 docs/pedagogia.md
+4717 docs/vault-patch.md
+8805 total
+$ npm run peso
+
+> peso
+> node scripts/peso.mjs
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.1 KB ≈ 908 tokens
+$ npx vitest run src/core/pedagogia.test.ts -t "spec versionada"
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 26 skipped (27)
+   Start at  20:14:06
+   Duration  193ms (import 50%, transform 35%, worker 8%, tests 7%)
+
+$ git diff --check fbe6875

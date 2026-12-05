@@ -19,8 +19,8 @@
 *(Orçamento em `scripts/peso.mjs`: ≤ 3,0 KB. Decisões sentidas pelo jogador que ficaram como proposta na missão #1.)*
 
 ```markdown
-- **P-26 (Pedagogia — pesos de assistência):** proposta inicial separa recuperação genuína (1,0: sem tradução/ajuda na 1ª tentativa ou produção livre) de reconhecimento assistido (0,5: múltipla escolha com glosa/dica ou "mais devagar"; 0,25: tradução aberta/tentativa repetida). Aprovar ou ajustar os pesos.
-- **P-27 (Pedagogia — intervalos de revisão espaçada):** proposta inicial usa fila única por idioma em `src/core/vocab.ts` (intervalo progressivo / parâmetros FSRS padrão, teto sugerido de revisões por sessão). Confirmar curva de intervalos e teto diário (ou reaproveitar parâmetros do repo antigo `idiomas` após auditoria).
+- **P-26 (Pedagogia — evidência):** t4 aplica 1 demonstrado só na primeira tentativa autônoma validada; ajuda ou nova tentativa = só exposição. Barco usa pista escrita (sem mp3); texto digitado ≠ fala; cópia/fuzzy match não comprova produção. Validar o rigor das variantes e dos rótulos no preview.
+- **P-27 (Pedagogia — revisão espaçada):** fila única em `src/core/vocab.ts`, SM-2 reduzido (FSRS legado ainda inacessível); só recuperação real avança o intervalo. Confirmar curva e eventual teto diário após auditar legado.
 - **P-28 (Pedagogia — rótulos da ficha e previsão):** proposta separa visualmente "Personagem (RPG: nível, XP, profissão)" de "Idioma (<código>: escuta, leitura, fala, escrita, gramática, vocabulário)" e mostra chips de previsão antes da missão. Validar nomes, ordem e tom em português.
 ```
 
@@ -42,7 +42,7 @@ Permitir escolher missões por interesse narrativo ou por habilidade linguístic
 
 ## Regras
 1. Toda quest declara previsão de oportunidades antes de começar e exibe evidências reais ao terminar.
-2. Recompensa pedagógica depende de evidência observável; reconhecimento assistido e recuperação genuína têm pesos distintos (P-26).
+2. Recompensa pedagógica depende de evidência observável; ajuda, nova tentativa e conclusão não dão crédito demonstrado (P-26).
 3. A1/A2/B1 adaptam suporte e complexidade sem triplicar a cena e sem bloquear conteúdo por CEFR.
 4. Perfil linguístico por idioma (`escuta`, `leitura`, `fala`, `escrita`, `gramática`, `vocabulário`) é separado de nível/XP RPG (P-28).
 5. Proibido criar SRS paralelo divergente ou chamar API paga de áudio.
@@ -60,4 +60,18 @@ Permitir escolher missões por interesse narrativo ou por habilidade linguístic
 
 ```markdown
 - Núcleo pedagógico, contrato de desafios e vocabulário único → `specs/pedagogia.md` · `docs/pedagogia.md`
+```
+
+---
+
+## 5. Handoff da revisão t4
+
+Copiar para `~/Idiomas/Idiomas/handoffs/2026-12-05-N-revisao-pedagogia.md` (N = ordem local da sessão; vault inacessível aqui).
+
+```markdown
+- Estado: núcleo pedagógico integrado, revisão t4 concluída.
+- Mudou: fonte única no core, ajuda só exposição, barco textual e produção livre validada; save v2 conserva legado.
+- Verificado: check 104/104, build e smoke 5/5 verdes; logs em docs/evidencias/issue-10/.
+- Próximo: testar preview no celular e aprovar rigor/rótulos antes do PR final; sem publicação.
+- Pendências: P-26/P-27/P-28, áudio do barco, auditoria do legado e sincronização deste patch.
 ```

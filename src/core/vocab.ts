@@ -48,6 +48,8 @@ export interface VocabEntry {
   audio?: VocabAudioRef
   /** Histórico de encontros (diálogo, quest, desafio, migração). */
   encontros: VocabEncounter[]
+  /** Só palavras salvas entram na fila; encontros automáticos ficam no histórico. */
+  saved: boolean
   /** Contadores compatíveis com WordLog. */
   heard: number
   understood: number
@@ -76,6 +78,8 @@ export interface SaveWordInput {
   fonte: VocabSource
   audio?: VocabAudioRef | null
   now?: number
+  saved?: boolean
+  heard?: boolean
 }
 
 export interface LookupOptions {
@@ -107,21 +111,21 @@ const round2 = (n: number) => Math.round(n * 100) / 100
 
 /** Limpa espaços e pontuação nas bordas sem perder o artigo. */
 export function cleanTerm(termo: string): string {
-  return termo.trim().replace(EDGE_PUNCT, '').replace(/\s+/g, ' ').trim()
+  return termo.normalize('NFC').trim().replace(EDGE_PUNCT, '').replace(/\s+/g, ' ').trim()
 }
 
 /** Normaliza caixa, artigo inicial e espaços para deduplicação consistente por idioma. */
 export function normalizeTerm(termo: string, lang?: string): string {
-  const cleaned = cleanTerm(termo).toLowerCase()
+  const cleaned = cleanTerm(termo).toLowerCase().replace(/’/g, "'")
   if (!cleaned) return ''
-  const rx = lang ? (ARTICLES[lang.toLowerCase()] ?? ALL_ARTICLES) : ALL_ARTICLES
+  const rx = lang ? (ARTICLES[lang.trim().toLowerCase()] ?? ALL_ARTICLES) : ALL_ARTICLES
   const stripped = cleaned.replace(rx, '').trim()
   return stripped || cleaned
 }
 
 export function hasLeadingArticle(termo: string, lang?: string): boolean {
-  const cleaned = cleanTerm(termo).toLowerCase()
-  const rx = lang ? (ARTICLES[lang.toLowerCase()] ?? ALL_ARTICLES) : ALL_ARTICLES
+  const cleaned = cleanTerm(termo).toLowerCase().replace(/’/g, "'")
+  const rx = lang ? (ARTICLES[lang.trim().toLowerCase()] ?? ALL_ARTICLES) : ALL_ARTICLES
   return rx.test(cleaned) && cleaned.replace(rx, '').trim().length > 0
 }
 
@@ -166,7 +170,8 @@ export function saveWord(store: VocabStore, input: SaveWordInput): VocabEntry {
     if (!lastEnc || lastEnc.contexto !== input.contexto || lastEnc.fonte !== input.fonte || lastEnc.t !== now) {
       existing.encontros.push({ t: now, contexto: input.contexto, fonte: input.fonte })
     }
-    if (input.fonte === 'dialogo' || input.fonte === 'desafio') existing.heard++
+    if (input.saved !== false) existing.saved = true
+    if (input.heard ?? (input.fonte === 'dialogo' || input.fonte === 'desafio')) existing.heard++
     existing.ultimo = Math.max(existing.ultimo, now)
     return existing
   }
@@ -178,7 +183,8 @@ export function saveWord(store: VocabStore, input: SaveWordInput): VocabEntry {
     pt: input.pt ?? '',
     audio: input.audio ? { ...input.audio, line: { ...input.audio.line } } : undefined,
     encontros: [{ t: now, contexto: input.contexto, fonte: input.fonte }],
-    heard: input.fonte === 'dialogo' || input.fonte === 'desafio' ? 1 : 0,
+    saved: input.saved !== false,
+    heard: (input.heard ?? (input.fonte === 'dialogo' || input.fonte === 'desafio')) ? 1 : 0,
     understood: 0,
     said: 0,
     reconhecimentos: 0,
@@ -255,7 +261,7 @@ export function dueWords(
   const now = opts.now ?? Date.now()
   const lang = opts.lang?.trim().toLowerCase()
   const list = Object.values(store.entries)
-    .filter(e => (!lang || e.lang === lang) && e.due <= now)
+    .filter(e => (!lang || e.lang === lang) && e.saved && e.due <= now)
     .sort((a, b) => {
       if ((a.erros > 0) !== (b.erros > 0)) return a.erros > 0 ? -1 : 1
       if ((a.recuperacoes === 0) !== (b.recuperacoes === 0)) return a.recuperacoes === 0 ? -1 : 1
@@ -338,16 +344,17 @@ export function lexToVocab(lex: Lex, lang: string, lexiconWords: Word[] = [], no
   const normLang = lang.trim().toLowerCase()
   for (const [term, log] of Object.entries(lex)) {
     if (!log || typeof log !== 'object') continue
+    // Lex guarda itens, não frases. Não funde termo antigo desconhecido só
+    // porque contém o radical de outro (ex.: Bootshaus não é Boot).
     const w = lexiconWords.find(x => normalizeTerm(x.de, normLang) === normalizeTerm(term, normLang))
-      ?? lexiconWords.find(x => new RegExp(x.re, 'i').test(term))
-    const key = vocabKey(normLang, term)
+    const key = vocabKey(normLang, w?.de ?? term)
     const heard = Number(log.heard) || 0
     const understood = Number(log.understood) || 0
     const said = Number(log.said) || 0
     const last = Number(log.last) || 0
     const intervaloDias = log.interval !== undefined
       ? Math.max(0, Number(log.interval) || 0)
-      : (said > 0 ? Math.min(30, 2 ** (said - 1)) : 0)
+      : 0
     const baseTime = last > 1e9 ? last : now
     const due = log.due !== undefined
       ? Number(log.due) || 0
@@ -355,13 +362,15 @@ export function lexToVocab(lex: Lex, lang: string, lexiconWords: Word[] = [], no
 
     const existing = store.entries[key]
     if (existing) {
-      if (!hasLeadingArticle(existing.termo, normLang) && hasLeadingArticle(term, normLang)) existing.termo = cleanTerm(term)
+      if (w) existing.termo = w.de
+      else if (!hasLeadingArticle(existing.termo, normLang) && hasLeadingArticle(term, normLang)) existing.termo = cleanTerm(term)
       if (!existing.pt && w?.pt) existing.pt = w.pt
+      existing.saved ||= log.saved !== false
       existing.heard += heard
       existing.understood += understood
       existing.said += said
       existing.reconhecimentos += understood
-      existing.recuperacoes += said
+      existing.encontros.push({ t: last || now, contexto: `Save anterior (lex): ${term}`, fonte: 'migracao' })
       existing.intervaloDias = Math.max(existing.intervaloDias, intervaloDias)
       existing.due = Math.min(existing.due, due)
       existing.ultimo = Math.max(existing.ultimo, last)
@@ -371,14 +380,15 @@ export function lexToVocab(lex: Lex, lang: string, lexiconWords: Word[] = [], no
     store.entries[key] = {
       key,
       lang: normLang,
-      termo: cleanTerm(term) || term,
+      termo: w?.de ?? (cleanTerm(term) || term),
       pt: w?.pt ?? '',
-      encontros: [{ t: last || now, contexto: 'Save anterior (lex)', fonte: 'migracao' }],
+      encontros: [{ t: last || now, contexto: `Save anterior (lex): ${term}`, fonte: 'migracao' }],
+      saved: log.saved !== false,
       heard,
       understood,
       said,
       reconhecimentos: understood,
-      recuperacoes: said,
+      recuperacoes: 0,
       erros: 0,
       intervaloDias,
       ease: 2.0,
@@ -403,6 +413,7 @@ export function vocabToLex(store: VocabStore, lang?: string): Lex {
       prev.last = Math.max(prev.last, e.ultimo)
       prev.interval = Math.max(prev.interval ?? 0, e.intervaloDias)
       prev.due = Math.min(prev.due ?? e.due, e.due)
+      prev.saved ||= e.saved
     } else {
       out[e.termo] = {
         heard: e.heard,
@@ -411,6 +422,7 @@ export function vocabToLex(store: VocabStore, lang?: string): Lex {
         last: e.ultimo,
         interval: e.intervaloDias,
         due: e.due,
+        saved: e.saved,
       }
     }
   }
@@ -446,9 +458,10 @@ export function normalizeVocabStore(raw: unknown): VocabStore {
           scene: String(e.audio.scene ?? ''),
         }
       : undefined
-    store.entries[key] = {
+    const normalized: VocabEntry = {
       key,
       lang,
+      saved: e.saved !== false,
       termo: cleanTerm(e.termo) || e.termo,
       pt: typeof e.pt === 'string' ? e.pt : '',
       audio: audio && audio.clipId ? audio : undefined,
@@ -463,6 +476,15 @@ export function normalizeVocabStore(raw: unknown): VocabStore {
       ease: Math.min(2.5, Math.max(1.3, Number(e.ease) || 2.0)),
       due: Number(e.due) || 0,
       ultimo: Number(e.ultimo) || 0,
+    }
+    const prev = store.entries[key]
+    if (!prev) store.entries[key] = normalized
+    else {
+      const merged = mergeVocab({ v: VOCAB_SCHEMA, entries: { [key]: prev } }, { v: VOCAB_SCHEMA, entries: { [key]: normalized } }).entries[key]
+      for (const field of ['heard', 'understood', 'said', 'reconhecimentos', 'recuperacoes', 'erros'] as const) {
+        merged[field] = prev[field] + normalized[field]
+      }
+      store.entries[key] = merged
     }
   }
   return store
@@ -482,6 +504,7 @@ export function mergeVocab(base: VocabStore, add: VocabStore): VocabStore {
       continue
     }
     if (!hasLeadingArticle(b.termo, b.lang) && hasLeadingArticle(v.termo, v.lang)) b.termo = v.termo
+    b.saved ||= v.saved
     if (!b.pt && v.pt) b.pt = v.pt
     if (!b.audio && v.audio) b.audio = { ...v.audio, line: { ...v.audio.line } }
     for (const enc of v.encontros) {

@@ -1,26 +1,28 @@
 import { describe, expect, it } from 'vitest'
+import { newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord } from '../core/game.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { DESAFIO_BARCO, DESAFIO_PADARIA } from '../content/desafios.ts'
 import { freiburg } from '../content/freiburg.ts'
 import {
-  addQuestEvidence,
-  addQuestSavedWord,
+  challengeForecast,
+  questEvidence,
   challengeById,
   cityChallenges,
   computePedagogicalReward,
-  createQuestEvidence,
 } from './pedagogia-bridge.ts'
 import { formatForecastDots, renderEvidenceCard, renderForecastCard, renderSessionEvidenceSummary } from './missao.ts'
 
 describe('cartão de missão: previsão antes e evidência depois', () => {
   it('formata a previsão por habilidade em bolinhas legíveis em uma olhada', () => {
-    const barco = challengeById('barco-lena')!
-    const dots = formatForecastDots(barco.forecast)
-    expect(dots.text).toBe('Escuta ●●● · Fala ●●○ · Vocabulário ●●○ · Leitura ●○○')
-    expect(dots.aria).toContain('Escuta 3 de 3')
-    expect(dots.aria).toContain('Leitura 1 de 3')
+    const barco = DESAFIO_BARCO
+    const dots = formatForecastDots(challengeForecast(barco, 'A2').porSkill)
+    expect(dots.text).toBe('Leitura ●●● · Vocabulário ●●○')
+    expect(dots.aria).toContain('Leitura 3 de 3')
+    expect(dots.aria).toContain('Vocabulário 2 de 3')
   })
 
   it('renderiza o cartão de previsão antes do barco com motivo, palavras tocáveis e sem trancar missões', () => {
-    const barco = challengeById('barco-lena')!
+    const barco = DESAFIO_BARCO
     const html = renderForecastCard({
       challenge: barco,
       level: 'B1',
@@ -32,7 +34,7 @@ describe('cartão de missão: previsão antes e evidência depois', () => {
       doneFlags: [],
     })
     expect(html).toContain('O barquinho da Lena')
-    expect(html).toContain('Escuta ●●●')
+    expect(html).toContain('Leitura ●●●')
     expect(html).toContain('Escolher por interesse')
     expect(html).toContain('Fortalecer habilidade')
     expect(html).toContain('aria-pressed="true"')
@@ -45,12 +47,14 @@ describe('cartão de missão: previsão antes e evidência depois', () => {
   })
 
   it('renderiza o resumo de evidências separando sem ajuda, com ajuda, palavras salvas e XP do personagem', () => {
-    const padaria = challengeById('padaria-hug')!
-    const ev = createQuestEvidence(padaria.id, 'de', 'interesse')
-    addQuestEvidence(ev, { skill: 'leitura', detail: 'Entendeu que die Brezel acabou', assisted: false })
-    addQuestEvidence(ev, { skill: 'vocabulario', detail: 'Consultou die Tüte no painel', assisted: true, assistKind: 'painel' })
-    addQuestSavedWord(ev, { term: 'die Tüte', pt: 'o saquinho' })
-
+    const padaria = DESAFIO_PADARIA
+    const g = newGame(freiburg, freiburgMapa, 'B1')
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    sayFree(g, 'Ich möchte eine Laugenstange.')
+    consultWord(g, 'Tüte', 'desafio', 'die Tüte')
+    saveWordInGame(g, 'die Tüte')
+    const ev = questEvidence(g, padaria)
     const html = renderEvidenceCard({
       challenge: padaria,
       evidence: ev,
@@ -68,22 +72,42 @@ describe('cartão de missão: previsão antes e evidência depois', () => {
   })
 
   it('não converte conclusão só com ajuda em evidência autônoma na recompensa pedagógica', () => {
-    const ev = createQuestEvidence('padaria-hug', 'de', 'habilidade')
-    addQuestEvidence(ev, { skill: 'leitura', detail: 'Abriu tradução da fala', assisted: true, assistKind: 'glosa' })
-
+    const g = newGame(freiburg, freiburgMapa, 'B1')
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    choose(g, visibleChoices(g).find(c => c.ok && !c.info)!)
+    choose(g, visibleChoices(g).find(c => c.ok && !c.info)!)
+    const ev = questEvidence(g, DESAFIO_PADARIA, 'habilidade')
     const reward = computePedagogicalReward(ev)
     expect(reward.autonomousCount).toBe(0)
-    expect(reward.assistedCount).toBe(1)
+    expect(reward.assistedCount).toBe(2)
     expect(reward.headline).toContain('só exposição')
-    expect(reward.detail).toContain('não gera evidência autônoma')
+    expect(g.state.profile.de.leitura.demonstrado).toBe(0)
   })
 
   it('renderiza resumo consolidado da sessão escapando termos', () => {
-    const ev = createQuestEvidence('barco-lena', 'de')
-    addQuestEvidence(ev, { skill: 'escuta', detail: 'Pegou o barco', assisted: false })
+    const ev = questEvidence(newGame(freiburg, freiburgMapa, 'B1'), DESAFIO_BARCO)
     const html = renderSessionEvidenceSummary([ev], 'de', [{ term: '<b>das Boot</b>', pt: 'o barco' }])
     expect(html).toContain('Evidências no seu alemão')
     expect(html).toContain('&lt;b&gt;das Boot&lt;/b&gt;')
     expect(html).not.toContain('<b>das Boot</b>')
   })
+})
+
+it('flags de conclusão e XP isolados não geram recompensa nos cartões', () => {
+  const g = newGame(freiburg, freiburgMapa, 'B1')
+  g.state.flags.push('devolvido', 'padaria', 'item:Laugenstange', 'venceu')
+  g.state.hero.xp = 200
+  const ev = questEvidence(g, DESAFIO_PADARIA)
+  expect(computePedagogicalReward(ev)).toMatchObject({ autonomousCount: 0, assistedCount: 0 })
+  expect(renderEvidenceCard({ challenge: DESAFIO_PADARIA, evidence: ev, lexicon: freiburg.lexicon })).toContain('Sem evidência observável')
+})
+
+it('o cartão usa o mesmo contrato do núcleo e não promete iniciar corrida antes do reencontro', () => {
+  const corrida = challengeById('corrida-baechle')!
+  const html = renderForecastCard({ challenge: corrida, level: 'B1', lexicon: freiburg.lexicon, reason: 'interesse', highlighted: false })
+  expect(html).toContain('depois do barco e da padaria')
+  expect(html).not.toContain('data-missao-action="start"')
+  expect(renderForecastCard({ challenge: corrida, level: 'B1', lexicon: freiburg.lexicon, reason: 'interesse', highlighted: false, doneFlags: ['devolvido', 'padaria', 'reencontro'] })).toContain('data-missao-action="start"')
+  expect(cityChallenges('freiburg')).toBe(freiburg.challenges)
 })

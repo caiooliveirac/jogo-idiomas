@@ -1,7 +1,7 @@
 // Registro de aprendizado por palavra (ouvida / entendida / dita), evoluído para o motor unificado de vocabulário.
 // Persistido entre sessões; revisão espaçada usa `due` e `interval` (só a recuperação própria avança o intervalo).
 import type { Line, Word } from './types.ts'
-import type { VocabStore } from './vocab.ts'
+import { dueWords, type VocabStore } from './vocab.ts'
 
 export interface WordLog {
   heard: number
@@ -12,6 +12,8 @@ export interface WordLog {
   due?: number
   /** Intervalo atual em dias (0 = ainda não recuperado; avança só em uso próprio). */
   interval?: number
+  /** Presente na projeção do vocabulário canônico. */
+  saved?: boolean
 }
 export type Lex = Record<string, WordLog>
 
@@ -50,21 +52,11 @@ function isVocabStore(x: Lex | VocabStore): x is VocabStore {
 /** Palavras para trazer de volta numa cena nova: vencidas para revisão (`due <= now`) e ainda pouco recuperadas. */
 export function toReview(lex: Lex | VocabStore, n = 5, now = Date.now()): string[] {
   if (isVocabStore(lex)) {
-    return Object.values(lex.entries)
-      .filter(e => e.due <= now)
-      .sort((a, b) => {
-        const aGap = (a.understood + a.reconhecimentos) - a.recuperacoes
-        const bGap = (b.understood + b.reconhecimentos) - b.recuperacoes
-        if (a.recuperacoes === 0 !== (b.recuperacoes === 0)) return a.recuperacoes === 0 ? -1 : 1
-        if (bGap !== aGap) return bGap - aGap
-        if (a.due !== b.due) return a.due - b.due
-        return a.key.localeCompare(b.key)
-      })
-      .slice(0, n)
-      .map(e => e.termo)
+    return dueWords(lex, { now, limit: n }).map(e => e.termo)
   }
   return Object.entries(lex)
     .filter(([, v]) => {
+      if (v.saved !== undefined) return v.saved && (v.due ?? 0) <= now
       if (v.due !== undefined && v.due > now) return false
       if (v.due !== undefined && v.interval !== undefined && v.interval > 0 && v.due <= now) return true
       return v.said < 2 && (v.heard > 0 || v.understood > 0)

@@ -1,15 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { strasbourg } from '../content/strasbourg.ts'
-import {
-  createProfileStore,
-  createVocabStore,
-  ensureLangProfile,
-  recordLookup,
-  recordRetrieval,
-  saveWord,
-  savedWords,
-} from './pedagogia-bridge.ts'
+import { newGame, consultWord, saveWordInGame, step, sayFree } from '../core/game.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { savedWords } from './pedagogia-bridge.ts'
 import { renderVocabPanel, renderVocabText } from './vocab.ts'
 
 describe('vocabulário tocável (renderVocabText)', () => {
@@ -138,30 +132,24 @@ describe('painel de vocabulário (renderVocabPanel e serviço)', () => {
   })
 
   it('deduplica ao salvar duas vezes e mostra "Já está na sua lista"', () => {
-    const store = createVocabStore()
-    const word = { de: 'die Tüte', pt: 'o saquinho' }
-    const ctx = { context: 'Möchten Sie eine Tüte?' }
-
-    const first = saveWord(store, 'de', word, ctx, 1000)
-    expect(first.added).toBe(true)
-    expect(first.duplicate).toBe(false)
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: 1000 })
+    const store = g.state.vocab
+    const first = saveWordInGame(g, 'die Tüte', 'desafio', 'Möchten Sie eine Tüte?')
+    expect(first.saved).toBe(true)
     expect(savedWords(store, 'de')).toHaveLength(1)
-
-    const second = saveWord(store, 'de', { de: '  DIE TÜTE  ', pt: 'o saquinho' }, ctx, 2000)
-    expect(second.added).toBe(false)
-    expect(second.duplicate).toBe(true)
+    const second = saveWordInGame(g, '  TÜTE  ', 'desafio', 'Möchten Sie eine Tüte?')
+    expect(second).toBe(first)
     expect(savedWords(store, 'de')).toHaveLength(1)
-
     const html = renderVocabPanel({
-      term: second.entry.term,
-      pt: second.entry.pt,
-      context: second.entry.context,
+      term: second.termo,
+      pt: second.pt,
+      context: second.encontros.at(-1)!.contexto,
       lang: 'de',
       gloss: 'toque',
       translationRevealed: true,
       hasAudio: false,
-      saved: second.entry.saved,
-      duplicateNotice: second.duplicate,
+      saved: second.saved,
+      duplicateNotice: true,
       assistedLookups: 1,
       retrievals: 0,
     })
@@ -170,19 +158,20 @@ describe('painel de vocabulário (renderVocabPanel e serviço)', () => {
   })
 
   it('abrir o painel registra reconhecimento assistido, nunca recuperação genuína', () => {
-    const store = createVocabStore()
-    const profile = createProfileStore()
-    const word = { de: 'das Boot', pt: 'o barco' }
+    const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 })
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    const entry = consultWord(g, 'Laugenstange', 'desafio', 'Laugenstangen')
+    expect(entry.recuperacoes).toBe(0)
+    expect(entry.reconhecimentos).toBe(1)
+    expect(entry.saved).toBe(false)
+    expect(g.state.profile.de.vocabulario.demonstrado).toBe(0)
+    expect(g.state.profile.de.vocabulario.exposicao).toBe(1)
+    sayFree(g, 'Ich möchte eine Laugenstange.')
+    expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+    expect(entry.recuperacoes).toBe(0)
+    expect(entry.intervaloDias).toBe(0)
 
-    const entry = recordLookup(store, 'de', word, { context: 'Mein Boot!' }, profile)
-    expect(entry.assistedLookups).toBe(1)
-    expect(entry.retrievals).toBe(0)
-    expect(ensureLangProfile(profile, 'de').skills.vocabulario.demonstrado).toBe(0)
-    expect(ensureLangProfile(profile, 'de').skills.vocabulario.exposicao).toBe(1)
-
-    recordRetrieval(store, 'de', word, 5000, profile)
-    expect(entry.retrievals).toBe(1)
-    expect(ensureLangProfile(profile, 'de').skills.vocabulario.demonstrado).toBe(1)
   })
 
   it('escapa conteúdo malicioso dentro do painel e mantém aria-label + alvo-toque', () => {

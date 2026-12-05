@@ -4,14 +4,11 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { newGame } from '../core/game.ts'
+import { newGame, step, sayFree, consultWord, saveWordInGame } from '../core/game.ts'
 import {
   cityChallenges,
-  createProfileStore,
-  createVocabStore,
   priorities,
-  recordSkillEvidence,
-  saveWord,
+  suggestedReason,
   togglePriority,
 } from './pedagogia-bridge.ts'
 import { renderSheetHtml } from './ficha.ts'
@@ -19,14 +16,12 @@ import { renderSheetHtml } from './ficha.ts'
 describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
   it('mostra "Seu alemão" em Freiburg com todas as 6 habilidades (demonstrado × exposição) e atributos RPG de personagem', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', {}, rpg)
-    const profile = createProfileStore()
-    const vocab = createVocabStore()
-    recordSkillEvidence(profile, 'de', 'escuta', false)
-    recordSkillEvidence(profile, 'de', 'escuta', true)
-    recordSkillEvidence(profile, 'de', 'leitura', false)
-    saveWord(vocab, 'de', { de: 'die Tüte', pt: 'o saquinho' }, { context: 'Eine Tüte?' }, 1000)
-
-    const html = renderSheetHtml(g, { profile, vocab, now: 2000 })
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    sayFree(g, 'Ich möchte eine Brezel.', 'fala')
+    consultWord(g, 'Tüte', 'desafio', 'Eine Tüte?')
+    saveWordInGame(g, 'die Tüte')
+    const html = renderSheetHtml(g, { activePriorities: [], now: 2000 })
     expect(html).toContain('Seu alemão')
     expect(html).toContain('Leitura')
     expect(html).toContain('Escuta')
@@ -34,7 +29,7 @@ describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
     expect(html).toContain('Escrita')
     expect(html).toContain('Gramática')
     expect(html).toContain('Recuperação de vocabulário')
-    expect(html).toContain('<strong>1</strong> demonstrado × <strong>2</strong> exposição')
+    expect(html).toContain('<strong>1</strong> demonstrado × <strong>1</strong> exposição')
     expect(html).toContain('Atributos do personagem')
     expect(html).toContain('Personagem · Nível 1')
     expect(html).toContain('Priorizar')
@@ -44,7 +39,7 @@ describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
 
   it('mostra "Seu francês" em Strasbourg', () => {
     const g = newGame(strasbourg, strasbourgMapa, 'A1', {}, rpg)
-    const html = renderSheetHtml(g, { profile: createProfileStore(), vocab: createVocabStore(), now: 1000 })
+    const html = renderSheetHtml(g, { activePriorities: [], now: 1000 })
     expect(html).toContain('Seu francês')
     expect(html).not.toContain('Seu alemão')
     expect(html).toContain('Banca da Madame Roux')
@@ -52,13 +47,11 @@ describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
 
   it('priorizar destaca missões correspondentes sem trancar nenhuma', () => {
     const g = newGame(freiburg, freiburgMapa, 'A1', {}, rpg)
-    const profile = createProfileStore()
-    const vocab = createVocabStore()
-    const list = priorities(profile, vocab, 'de', cityChallenges('freiburg'), 1000)
+    const activePriorities: string[] = []
+    const list = priorities(g, activePriorities, 1000)
     const weakness = list.find(p => p.kind === 'fraqueza')!
-    togglePriority(profile, weakness.id)
-
-    const html = renderSheetHtml(g, { profile, vocab, now: 1000 })
+    togglePriority(activePriorities, weakness.id)
+    const html = renderSheetHtml(g, { activePriorities, now: 1000 })
     expect(html).toContain(`data-prio="${weakness.id}" aria-pressed="true"`)
     expect(html).toContain('ficha-missao alvo-toque destaque')
     // Nenhuma missão da cidade fica disabled/trancada.
@@ -74,4 +67,15 @@ describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
     expect(html).not.toContain('<script>bad</script>')
     expect(html).toContain('&lt;script&gt;bad&lt;/script&gt;')
   })
+})
+
+it('interesse não vira motivo de habilidade e uma revisão destaca desafios com o termo vencido', () => {
+  const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 })
+  saveWordInGame(g, 'die Tüte')
+  const items = priorities(g, ['interesse:gastronomia-local', 'revisao:de'], 2000)
+  const interest = items.find(p => p.id === 'interesse:gastronomia-local')!
+  const review = items.find(p => p.id === 'revisao:de')!
+  expect(review.matchingChallengeIds).toEqual(['freiburg-padaria-pedido'])
+  expect(suggestedReason([interest], 'freiburg-padaria-pedido')).toBe('interesse')
+  expect(suggestedReason([interest, review], 'freiburg-padaria-pedido')).toBe('habilidade')
 })

@@ -1,26 +1,14 @@
 // Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
-import { askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
-import type { Level, Line, Word } from '../core/types.ts'
+import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
+import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
-import { toReview, type Lex } from '../core/lexicon.ts'
+import { type Lex } from '../core/lexicon.ts'
 import { pathLength } from '../core/map.ts'
 import { hasAudio, speak } from '../audio.ts'
 import type { View } from '../render/scene.ts'
-import {
-  addQuestEvidence,
-  challengeForNode,
-  createQuestEvidence,
-  recordRetrieval,
-  recordSkillExposure,
-  savedWords,
-  type AssistKind,
-  type ChoiceReason,
-  type LangSkill,
-  type ProfileStore,
-  type QuestEvidence,
-  type VocabStore,
-} from './pedagogia-bridge.ts'
+import { cityChallenges, isChallengeDone, questEvidence, savedWords, type ChoiceReason } from './pedagogia-bridge.ts'
+import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
 
@@ -58,6 +46,9 @@ export function renderDialogHtml(g: Game): string {
   const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
   const cs = visibleChoices(g)
   const choices = cs.map((c, i) => `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
+  const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'i').test(c.de)))
+  const choiceVocab = wordsInChoices.length ? `<p class="choice-vocab"><small>Palavras das respostas:</small> ${wordsInChoices.map(w =>
+    renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'i').test(c.de))?.de })).join(' ')}</p>` : ''
   const locked = lockedChoices(g).map(c => {
     const sk = g.rpg.skills.find(k => k.id === c.skill)
     return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
@@ -66,116 +57,31 @@ export function renderDialogHtml(g: Game): string {
     <div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
     <div class="escolhas">${choices}${locked}</div>
+    ${choiceVocab}
     <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
 }
 
 export interface HudPedagogyHooks {
-  profile: ProfileStore
-  vocab: VocabStore
-  evidences: Map<string, QuestEvidence>
   choiceReasons: Map<string, ChoiceReason>
   bot: boolean
+  isBlocked(): boolean
   onPersist(): void
   onOpenVocab(req: OpenVocabRequest): void
   onShowEvidence(challengeId: string): void
 }
 
-export interface Hud {
-  update(g: Game, view: View): void
-  markTurnAssisted(g: Game, kind: AssistKind, detail: string, skill?: LangSkill): void
-}
+export interface Hud { update(g: Game, view: View): void }
 
 type SR = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; start(): void }
 
-function matchedWords(text: string, lexicon: readonly Word[]): Word[] {
-  const out: Word[] = []
-  for (const w of lexicon) {
-    try {
-      if (new RegExp(w.re, 'i').test(text)) out.push(w)
-    } catch { /* ignora regex malformada */ }
-  }
-  return out
-}
-
 export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex, ped?: HudPedagogyHooks): Hud {
   let lastShown: Line[] | null = null
-  let lastNode: string | null = null
   let lastPhase = ''
   let bubbleKey = ''
-  let turnAssisted: AssistKind | null = null
-  const seenFlags = new Set<string>()
+  const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
 
-  $('#acao').onclick = () => { if (ref.current) grab(ref.current) }
-
-  function ensureEvidence(g: Game, challengeId: string): QuestEvidence | null {
-    if (!ped) return null
-    let ev = ped.evidences.get(challengeId)
-    if (!ev) {
-      ev = createQuestEvidence(challengeId, g.city.lang, ped.choiceReasons.get(challengeId) ?? 'interesse')
-      ped.evidences.set(challengeId, ev)
-    }
-    return ev
-  }
-
-  function activeChallengeId(g: Game): string | null {
-    const ch = challengeForNode(g.city.id, g.state.node)
-    if (ch) return ch.id
-    if (g.city.id === 'freiburg') {
-      if (g.state.flags.includes('devolvido') && !g.state.flags.includes('padaria')) return 'padaria-hug'
-      return 'barco-lena'
-    }
-    return g.city.id === 'strasbourg' ? 'banca-roux' : null
-  }
-
-  function markTurnAssisted(g: Game, kind: AssistKind, detail: string, skill: LangSkill = 'leitura') {
-    turnAssisted = kind
-    if (!ped) return
-    const cid = activeChallengeId(g)
-    if (!cid) return
-    const ev = ensureEvidence(g, cid)
-    if (ev) addQuestEvidence(ev, { skill, detail, assisted: true, assistKind: kind }, ped.profile)
-    ped.onPersist()
-  }
-
-  function recordDialogueOutcome(g: Game, text: string, ok: boolean, isFree: boolean, isVoice = false) {
-    if (!ped) return
-    const cid = activeChallengeId(g)
-    if (!cid) return
-    const ev = ensureEvidence(g, cid)
-    if (!ev) return
-    const usedHelp = turnAssisted !== null || g.state.nodeMistakes > 0
-    if (!ok) {
-      turnAssisted = 'erro'
-      addQuestEvidence(ev, { skill: 'escuta', detail: `Resposta fora de contexto: "${text}"`, assisted: true, assistKind: 'erro' }, ped.profile)
-      ped.onPersist()
-      return
-    }
-    const skill: LangSkill = isFree
-      ? (isVoice ? 'fala' : 'escrita')
-      : cid === 'padaria-hug' ? 'leitura' : 'escuta'
-    addQuestEvidence(ev, {
-      skill,
-      detail: isFree
-        ? `Respondeu com as próprias palavras: "${text}"`
-        : usedHelp
-          ? `Respondeu com apoio: "${text}"`
-          : `Respondeu sem ajuda: "${text}"`,
-      assisted: usedHelp,
-      assistKind: usedHelp ? (turnAssisted ?? 'erro') : undefined,
-    }, ped.profile)
-
-    if (!usedHelp) {
-      // Uso próprio sem ajuda em palavras do lexicon conta como recuperação genuína.
-      for (const w of matchedWords(text, g.city.lexicon)) {
-        recordRetrieval(ped.vocab, g.city.lang, w, Date.now(), ped.profile)
-      }
-      if (cid === 'padaria-hug') {
-        addQuestEvidence(ev, { skill: 'gramatica', detail: `Estruturou pedido no balcão: "${text}"`, assisted: false }, ped.profile)
-      }
-    }
-    ped.onPersist()
-  }
+  $('#acao').onclick = () => { if (ref.current && !ped?.isBlocked()) grab(ref.current) }
 
   function renderDialog(g: Game) {
     const s = g.state
@@ -183,55 +89,56 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const cs = visibleChoices(g)
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g)
+    const turn = s.shown
+    const currentTurn = () => !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
 
     box.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
-      if (!ped) return
+      if (!ped || !currentTurn()) return
       const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
       const line = s.shown[Number(b.dataset.line)]
-      if (!word || !line) return
+      if (!word) return
       ped.onOpenVocab({
         word,
         lang: g.city.lang,
         gloss,
-        context: line.de,
-        contextPt: line.pt,
+        context: line?.de ?? b.dataset.ctx ?? word.de,
+        contextPt: line?.pt,
         line,
-        hasAudio: hasAudio(line),
+        hasAudio: Boolean(line && hasAudio(line)),
+        fonte: activeChallenge(g) ? 'desafio' : 'dialogo',
+        challengeId: activeChallenge(g)?.id,
       })
     })
 
     box.querySelectorAll<HTMLButtonElement>('.glosa').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
       b.hidden = true
       ;(b.nextElementSibling as HTMLElement).hidden = false
-      if (gloss === 'ajuda') useGloss(g)
-      markTurnAssisted(g, 'glosa', 'Abriu a tradução da fala', 'leitura')
+      useGloss(g)
     })
 
     box.querySelectorAll<HTMLButtonElement>('.escolha[data-c]').forEach(b => b.onclick = () => {
       const choice = cs[Number(b.dataset.c)]
-      if (!choice) return
-      const ok = choice.ok
-      recordDialogueOutcome(g, choice.de, ok, false)
+      if (!choice || !currentTurn()) return
       choose(g, choice)
     })
 
     box.querySelectorAll<HTMLButtonElement>('[data-h]').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
       const kind = b.dataset.h as 'repeat' | 'slow'
       askHelp(g, kind)
       speak(s.shown, kind === 'slow' ? 0.72 : 1)
       if (kind === 'slow') box.querySelectorAll<HTMLElement>('.fala .pt').forEach(p => { if (s.level === 'A1' || s.level === 'A2') p.hidden = false })
-      markTurnAssisted(g, kind === 'slow' ? 'lento' : 'repetir', kind === 'slow' ? 'Pediu para falarem mais devagar' : 'Pediu para repetirem', 'escuta')
     })
 
     const form = box.querySelector('form')!
     const input = form.querySelector('input')!
     form.onsubmit = e => {
       e.preventDefault()
+      if (!currentTurn()) return
       const t = input.value.trim()
       if (t) {
-        const res = sayFree(g, t)
-        if (res) recordDialogueOutcome(g, t, res.ok, true, false)
-        else if (ped) { recordSkillExposure(ped.profile, g.city.lang, 'escrita', 1); ped.onPersist() }
+        sayFree(g, t, 'escrita')
       }
       input.value = ''
     }
@@ -240,13 +147,14 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const mic = form.querySelector<HTMLButtonElement>('.mic')!
     if (!Rec) mic.hidden = true
     else mic.onclick = () => {
+      if (!currentTurn()) return
       const r = new Rec(); r.lang = g.city.lang === 'fr' ? 'fr-FR' : 'de-DE'; r.interimResults = false
       mic.classList.add('on')
       r.onresult = e => {
+        if (!currentTurn()) return
         const t = e.results[0][0].transcript
         input.value = t
-        const res = sayFree(g, t)
-        if (res) recordDialogueOutcome(g, t, res.ok, true, true)
+        sayFree(g, t, 'fala')
       }
       r.onend = () => mic.classList.remove('on')
       r.start()
@@ -255,66 +163,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
   function syncWorldEvidences(g: Game) {
     if (!ped) return
-    const s = g.state
-    for (const f of s.flags) {
-      if (seenFlags.has(f)) continue
-      seenFlags.add(f)
-
-      if (f === 'pego' && g.city.id === 'freiburg') {
-        const ev = ensureEvidence(g, 'barco-lena')
-        if (ev) {
-          const hadErr = s.stats.wrongBoat > 0 || s.stats.wrongBranch
-          addQuestEvidence(ev, {
-            skill: 'escuta',
-            detail: hadErr ? 'Pegou das Boot certo após correção de rota' : 'Identificou e pegou das Boot certo sem erro',
-            assisted: hadErr,
-            assistKind: hadErr ? 'erro' : undefined,
-          }, ped.profile)
-        }
-      }
-
-      if (f === 'preso' && g.city.id === 'freiburg') {
-        const ev = ensureEvidence(g, 'barco-lena')
-        if (ev) {
-          addQuestEvidence(ev, {
-            skill: 'escuta',
-            detail: 'Resgatou das Boot em das Gitter após desvio',
-            assisted: true,
-            assistKind: 'erro',
-          }, ped.profile)
-        }
-      }
-
-      if (f === 'devolvido' && g.city.id === 'freiburg') {
-        const ev = ensureEvidence(g, 'barco-lena')
-        if (ev) ev.completed = true
-        ped.onPersist()
-        if (!ped.bot) ped.onShowEvidence('barco-lena')
-      }
-
-      if (f === 'padaria' && g.city.id === 'freiburg') {
-        const ev = ensureEvidence(g, 'padaria-hug')
-        if (ev) {
-          ev.completed = true
-          if (s.flags.includes('item:Nusszopf') || s.flags.includes('item:Laugenstange')) {
-            addQuestEvidence(ev, { skill: 'leitura', detail: 'Entendeu que die Brezel acabou e ajustou o pedido', assisted: false }, ped.profile)
-          }
-        }
-        ped.onPersist()
-        if (!ped.bot) ped.onShowEvidence('padaria-hug')
-      }
-
-      if ((f === 'venceu' || f === 'perdeu' || f === 'rennen:nein') && g.city.id === 'freiburg') {
-        const ev = ensureEvidence(g, 'corrida-baechle')
-        if (ev) ev.completed = true
-        ped.onPersist()
-      }
-
-      if (f === 'roux' && g.city.id === 'strasbourg') {
-        const ev = ensureEvidence(g, 'banca-roux')
-        if (ev) ev.completed = true
-        ped.onPersist()
-      }
+    for (const ch of cityChallenges(g.city.id)) {
+      if (seenChallenges.has(ch.id) || !isChallengeDone(ch, g.state.flags)) continue
+      seenChallenges.add(ch.id)
+      ped.onPersist()
+      if (!ped.bot && g.state.phase !== 'fim' && ch.contexto.evento) ped.onShowEvidence(ch.id)
     }
   }
 
@@ -323,15 +176,16 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const item = s.flags.find(f => f.startsWith('item:'))?.slice(5)
     const rows = g.city.lexicon.filter(w => lex[w.de]).map(w => {
       const v = lex[w.de], now = s.lex[w.de]
-      return `<tr><td><b>${esc(w.de)}</b> <small>${esc(w.pt)}</small></td><td>${v.heard}${now?.heard ? ` <i>+${now.heard}</i>` : ''}</td><td>${v.understood}${now?.understood ? ` <i>+${now.understood}</i>` : ''}</td><td>${v.said}${now?.said ? ` <i>+${now.said}</i>` : ''}</td></tr>`
+      return `<tr><td><b>${renderVocabText(w.de, [w], { source: 'evidencia' })}</b> <small>${esc(w.pt)}</small></td><td>${v.heard}${now?.heard ? ` <i>+${now.heard}</i>` : ''}</td><td>${v.understood}${now?.understood ? ` <i>+${now.understood}</i>` : ''}</td><td>${v.said}${now?.said ? ` <i>+${now.said}</i>` : ''}</td></tr>`
     }).join('')
-    const review = toReview(lex, 4)
+    const review = dueWords(s.vocab, { lang: g.city.lang, limit: 4 }).map(e => e.termo)
     const changed = s.log.length ? s.log.map(l => `<li>${esc(l)}</li>`).join('') : '<li>—</li>'
     const sessionEvHtml = ped
       ? renderSessionEvidenceSummary(
-        [...ped.evidences.values()],
+        cityChallenges(g.city.id).map(ch => questEvidence(g, ch, ped.choiceReasons.get(ch.id))),
         g.city.lang,
-        savedWords(ped.vocab, g.city.lang).map(w => ({ term: w.term, pt: w.pt })),
+        savedWords(s.vocab, g.city.lang).map(w => ({ term: w.termo, pt: w.pt })),
+        g.city.lexicon,
       )
       : ''
 
@@ -347,17 +201,22 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       ${sessionEvHtml}
       <h3>O que o seu ${g.city.lang === 'fr' ? 'francês' : 'alemão'} mudou</h3><ul>${changed}</ul>
       <h3>Palavras (total · <i>+hoje</i>)</h3>
-      <table class="lex"><tr><th></th><th>ouviu</th><th>entendeu</th><th>disse</th></tr>${rows}</table>
-      ${review.length ? `<p class="hint">Na próxima cena você vai precisar <b>dizer</b>: ${review.map(esc).join(', ')}. Ex.: pedir uma Tüte na feira de amanhã.</p>` : ''}
+      <table class="lex"><tr><th></th><th>falas exibidas</th><th>reconhecimento</th><th>respostas usadas</th></tr>${rows}</table>
+      ${review.length ? `<p class="hint">Na próxima cena você vai precisar <b>dizer</b>: ${review.map(esc).join(', ')}.</p>` : ''}
       <button id="seguir">Continuar passeando</button> <button id="denovo" class="sec">Jogar de novo</button>
     </div>`
+    const end = $('#fim')
+    end.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
+      const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+      if (word) ped?.onOpenVocab({ word, lang: g.city.lang, gloss: g.city.tuning[s.level].gloss,
+        context: b.dataset.ctx ?? word.de, hasAudio: false, fonte: 'desafio', retrospectivo: true })
+    })
     $('#fim').hidden = false
     $('#denovo').onclick = () => location.reload()
     $('#seguir').onclick = () => { $('#fim').hidden = true; g.state.phase = 'explorar' }
   }
 
   return {
-    markTurnAssisted,
     update(g, view) {
       const s = g.state
       $('#nivel').textContent = s.level
@@ -366,20 +225,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       syncWorldEvidences(g)
 
       const box = $('#dialogo')
+      box.inert = Boolean(ped?.isBlocked())
       if (s.phase === 'dialogo') {
-        if (s.node !== lastNode) {
-          lastNode = s.node
-          turnAssisted = null
-          if (ped && s.node) {
-            recordSkillExposure(ped.profile, g.city.lang, 'escuta', 1)
-            recordSkillExposure(ped.profile, g.city.lang, 'leitura', 1)
-            const ch = challengeForNode(g.city.id, s.node)
-            if (ch) ensureEvidence(g, ch.id)
-          }
-        }
         if (s.shown !== lastShown) { lastShown = s.shown; renderDialog(g); speak(s.shown) }
         box.hidden = false
-      } else { box.hidden = true; lastShown = null; lastNode = null; turnAssisted = null }
+      } else { box.hidden = true; lastShown = null }
 
       const c = catchable(g)
       const btn = $('#acao')
@@ -407,8 +257,14 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (key !== bubbleKey) {
           bubbleKey = key
           const gloss = g.city.tuning[s.level].gloss
-          bub.innerHTML = `<b>${esc(g.city.speakers[s.bubble.line.who] ?? s.bubble.line.who)}</b> ${esc(s.bubble.line.de)}${gloss === 'sempre' ? `<small>${esc(s.bubble.line.pt)}</small>` : ''}`
-          speak([s.bubble.line])
+          bub.innerHTML = `<b>${esc(g.city.speakers[s.bubble.line.who] ?? s.bubble.line.who)}</b> ${renderVocabText(s.bubble.line.de, g.city.lexicon, { source: 'dialogo' })}${gloss === 'sempre' ? `<small>${esc(s.bubble.line.pt)}</small>` : ''}`
+          const line = s.bubble.line
+          bub.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
+            const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+            if (word && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
+              line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id })
+          })
+          speak([line])
         }
         bub.hidden = false
       } else { bub.hidden = true; bubbleKey = '' }
