@@ -1,0 +1,289 @@
+// Conteúdo da fatia vertical de Freiburg (T-06). Só dados: o motor não tem frase alemã.
+// Mesmos nós nos três níveis; o que muda é o que o jogador precisa entender para agir (T-09).
+// Ao mudar uma fala, rode `node scripts/vozes.mjs` para atualizar o manifesto de áudio.
+import type { Barks, CityContent, Dialog } from '../core/types.ts'
+
+const A1: Dialog = {
+  lena_oi: {
+    lines: [
+      { who: 'lena', de: 'Du schon wieder! Mein Boot ist weg!', pt: 'Você de novo! Meu barco sumiu!', if: 'amiga' },
+      { who: 'lena', de: 'Mein Boot! Mein Boot!', pt: 'Meu barco! Meu barco!', if: '!amiga' },
+      { who: 'lena', de: 'Da!', pt: 'Ali!' },
+    ],
+    choices: [
+      { de: 'Das rote?', pt: 'O vermelho?', ok: true, info: true, reply: [{ who: 'lena', de: 'Ja! Das rote! Da, im Wasser!', pt: 'Sim! O vermelho! Ali, na água!' }] },
+      { de: 'Ich hole es!', pt: 'Eu pego!', ok: true, effect: 'ajudar' },
+      { de: 'Brot?', pt: 'Pão?', ok: false, reply: [{ who: 'lena', de: 'Nein! Mein Boot! Da!', pt: 'Não! Meu barco! Ali!' }] },
+      { de: 'Tschüss!', pt: 'Tchau!', ok: true, effect: 'ignorar', reply: [{ who: 'lena', de: 'Oh … Tschüss.', pt: 'Ah… tchau.' }] },
+    ],
+  },
+  lena_volta: {
+    lines: [
+      { who: 'lena', de: 'Mein Boot! Danke!', pt: 'Meu barco! Obrigada!', if: 'pego' },
+      { who: 'lena', de: 'Mein Boot! Nass … aber danke!', pt: 'Meu barco! Molhado… mas obrigada!', if: 'preso' },
+      { who: 'lena', de: 'Ich bin Lena!', pt: 'Eu sou a Lena!' },
+    ],
+    choices: [
+      { de: 'Hallo, Lena!', pt: 'Oi, Lena!', ok: true, effect: 'devolvido' },
+      { de: 'Wer bist du?', pt: 'Quem é você?', ok: true, info: true, reply: [{ who: 'lena', de: 'Lena! Oma hat die Bäckerei. Da!', pt: 'Lena! A vovó tem a padaria. Ali!' }] },
+    ],
+  },
+  hug_oi: {
+    lines: [
+      { who: 'hug', de: 'Hallo! Du hast Lena geholfen! Danke!', pt: 'Olá! Você ajudou a Lena! Obrigada!', if: 'devolvido' },
+      { who: 'hug', de: 'Hallo! Ich bin Frau Hug. Eine Brezel?', pt: 'Olá! Eu sou a Frau Hug. Um pretzel?' },
+    ],
+    choices: [
+      { de: 'Ja, bitte!', pt: 'Sim, por favor!', ok: true, next: 'hug_tuete', set: ['item:Brezel'] },
+      { de: 'Ein Boot, bitte.', pt: 'Um barco, por favor.', ok: false, reply: [{ who: 'hug', de: 'Ein Boot? Haha, nein! Hier gibt es Brot.', pt: 'Um barco? Haha, não! Aqui tem pão.' }] },
+    ],
+  },
+  hug_tuete: {
+    lines: [
+      { who: 'hug', de: 'Für dich gratis!', pt: 'Para você, de graça!', if: 'devolvido' },
+      { who: 'hug', de: 'Ein Euro, bitte.', pt: 'Um euro, por favor.', if: '!devolvido' },
+      { who: 'hug', de: 'Hier, in der Tüte.', pt: 'Aqui, no saquinho.' },
+      { who: 'hug', de: 'Meine Enkelin Lena spielt am Bächle.', pt: 'Minha neta Lena brinca no Bächle.', if: '!devolvido' },
+    ],
+    choices: [
+      { de: 'Hier, ein Euro.', pt: 'Aqui, um euro.', ok: true, effect: 'padaria', if: '!devolvido' },
+      { de: 'Hier, zehn Euro.', pt: 'Aqui, dez euros.', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Zehn? Nein! Ein Euro!', pt: 'Dez? Não! Um euro!' }] },
+      { de: 'Danke schön!', pt: 'Muito obrigado!', ok: true, effect: 'padaria', if: 'devolvido' },
+    ],
+  },
+  lena_rennen: {
+    lines: [
+      { who: 'lena', de: 'Hallo! Du! Mein Freund vom Boot!', pt: 'Oi! Você! Meu amigo do barco!' },
+      { who: 'lena', de: 'Zwei Boote! Ein Rennen?', pt: 'Dois barcos! Uma corrida?' },
+    ],
+    choices: [
+      { de: 'Das grüne?', pt: 'O verde?', ok: true, info: true, reply: [{ who: 'lena', de: 'Ja! Das grüne ist für dich. Das rote ist meins.', pt: 'Sim! O verde é seu. O vermelho é meu.' }] },
+      { de: 'Ja! Los!', pt: 'Sim! Vamos!', ok: true, effect: 'regata' },
+      { de: 'Nein, danke.', pt: 'Não, obrigado.', ok: true, effect: 'fim', set: ['rennen:nein'], reply: [{ who: 'lena', de: 'Schade! Morgen?', pt: 'Que pena! Amanhã?' }] },
+    ],
+  },
+  lena_ende: {
+    lines: [
+      { who: 'lena', de: 'Du bist schnell! Super!', pt: 'Você é rápido! Demais!', if: 'venceu' },
+      { who: 'lena', de: 'Ich bin schneller! Haha!', pt: 'Eu sou mais rápida! Haha!', if: 'perdeu' },
+      { who: 'lena', de: 'Morgen wieder?', pt: 'Amanhã de novo?' },
+    ],
+    choices: [{ de: 'Ja! Bis morgen!', pt: 'Sim! Até amanhã!', ok: true, effect: 'fim' }],
+  },
+}
+
+const A2: Dialog = {
+  lena_oi: {
+    lines: [
+      { who: 'lena', de: 'Ach, du bist es! Mein Boot schwimmt schon wieder weg!', pt: 'Ah, é você! Meu barco está indo embora de novo!', if: 'amiga' },
+      { who: 'lena', de: 'Hilfe! Mein Boot schwimmt weg!', pt: 'Socorro! Meu barco está indo embora!', if: '!amiga' },
+    ],
+    choices: [
+      { de: 'Welches Boot? Das rote?', pt: 'Qual barco? O vermelho?', ok: true, info: true, reply: [{ who: 'lena', de: 'Ja, das rote mit dem weißen Segel!', pt: 'Sim, o vermelho com a vela branca!' }] },
+      { de: 'Keine Sorge, ich hole es!', pt: 'Não se preocupe, eu pego!', ok: true, effect: 'ajudar' },
+      { de: 'Schönes Wetter heute!', pt: 'Que tempo bonito hoje!', ok: false, reply: [{ who: 'lena', de: 'Was? Mein Boot! Es schwimmt weg!', pt: 'O quê? Meu barco! Está indo embora!' }] },
+      { de: 'Tut mir leid, ich habe keine Zeit.', pt: 'Desculpe, não tenho tempo.', ok: true, effect: 'ignorar', reply: [{ who: 'lena', de: 'Oh … okay.', pt: 'Ah… tá.' }] },
+    ],
+  },
+  lena_volta: {
+    lines: [
+      { who: 'lena', de: 'Du hast es gefunden! Danke!', pt: 'Você achou! Obrigada!', if: 'pego' },
+      { who: 'lena', de: 'Oh, es war am Gitter … aber es ist noch ganz. Danke!', pt: 'Ah, estava na grade… mas ainda está inteiro. Obrigada!', if: 'preso' },
+      { who: 'lena', de: 'Ich heiße Lena. Und du?', pt: 'Eu me chamo Lena. E você?' },
+    ],
+    choices: [
+      { de: 'Freut mich, Lena! Ich bin neu in Freiburg.', pt: 'Prazer, Lena! Sou novo em Freiburg.', ok: true, effect: 'devolvido' },
+      { de: 'Ich habe Hunger.', pt: 'Estou com fome.', ok: true, info: true, reply: [{ who: 'lena', de: 'Haha! Meine Oma hat eine Bäckerei, gleich da drüben!', pt: 'Haha! Minha avó tem uma padaria, logo ali!' }] },
+    ],
+  },
+  hug_oi: {
+    lines: [
+      { who: 'hug', de: 'Ach, Sie sind das! Lena hat mir alles erzählt.', pt: 'Ah, é o senhor! A Lena me contou tudo.', if: 'devolvido' },
+      { who: 'hug', de: 'Guten Morgen! Was darf’s sein?', pt: 'Bom dia! O que vai ser?' },
+    ],
+    choices: [
+      { de: 'Eine Brezel, bitte.', pt: 'Um pretzel, por favor.', ok: true, next: 'hug_tuete', set: ['item:Brezel'] },
+      { de: 'Wo ist der Bahnhof?', pt: 'Onde fica a estação?', ok: false, reply: [{ who: 'hug', de: 'Der Bahnhof ist geradeaus. Aber hier ist eine Bäckerei! Was möchten Sie?', pt: 'A estação é em frente. Mas aqui é uma padaria! O que o senhor quer?' }] },
+    ],
+  },
+  hug_tuete: {
+    lines: [
+      { who: 'hug', de: 'Die geht heute aufs Haus.', pt: 'Hoje é por conta da casa.', if: 'devolvido' },
+      { who: 'hug', de: 'Das macht einen Euro zwanzig.', pt: 'Dá um euro e vinte.', if: '!devolvido' },
+      { who: 'hug', de: 'Möchten Sie eine Tüte?', pt: 'O senhor quer um saquinho?' },
+      { who: 'hug', de: 'Ach, und meine Enkelin Lena spielt immer am Bächle, beim Fischbrunnen.', pt: 'Ah, e minha neta Lena sempre brinca no Bächle, perto da Fischbrunnen.', if: '!devolvido' },
+    ],
+    choices: [
+      { de: 'Ja, gern. Danke!', pt: 'Sim, por favor. Obrigado!', ok: true, effect: 'padaria', set: ['tuete:ja'] },
+      { de: 'Nein danke, ich esse sie gleich.', pt: 'Não, obrigado, vou comer já.', ok: true, effect: 'padaria' },
+      { de: 'Zwölf Euro?', pt: 'Doze euros?', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Nein, nein: ein Euro zwanzig. Eins, zwei, null.', pt: 'Não, não: um euro e vinte. Um, dois, zero.' }] },
+    ],
+  },
+  lena_rennen: {
+    lines: [
+      { who: 'lena', de: 'Da bist du ja wieder! Schau mal, ich habe zwei Boote.', pt: 'Aí está você de novo! Olha, eu tenho dois barcos.' },
+      { who: 'lena', de: 'Wollen wir ein Rennen machen? Bis zum Kaufhaus!', pt: 'Vamos apostar uma corrida? Até o Kaufhaus!' },
+    ],
+    choices: [
+      { de: 'Gern! Welches Boot ist meins?', pt: 'Claro! Qual barco é o meu?', ok: true, info: true, reply: [{ who: 'lena', de: 'Das grüne! Opa hat es gebaut.', pt: 'O verde! O vovô que fez.' }] },
+      { de: 'Ja, los geht’s!', pt: 'Sim, vamos lá!', ok: true, effect: 'regata' },
+      { de: 'Heute nicht, vielleicht morgen.', pt: 'Hoje não, talvez amanhã.', ok: true, effect: 'fim', set: ['rennen:nein'], reply: [{ who: 'lena', de: 'Okay! Dann morgen!', pt: 'Tá! Então amanhã!' }] },
+    ],
+  },
+  lena_ende: {
+    lines: [
+      { who: 'lena', de: 'Wow, du hast gewonnen! Morgen will ich Revanche!', pt: 'Uau, você ganhou! Amanhã eu quero revanche!', if: 'venceu' },
+      { who: 'lena', de: 'Gewonnen! Aber du warst knapp dran.', pt: 'Ganhei! Mas foi por pouco.', if: 'perdeu' },
+      { who: 'lena', de: 'Kommst du morgen wieder?', pt: 'Você volta amanhã?' },
+    ],
+    choices: [
+      { de: 'Klar, bis morgen, Lena!', pt: 'Claro, até amanhã, Lena!', ok: true, effect: 'fim' },
+      { de: 'Vielleicht, mal sehen.', pt: 'Talvez, vamos ver.', ok: true, effect: 'fim' },
+    ],
+  },
+}
+
+const B1: Dialog = {
+  lena_oi: {
+    lines: [
+      { who: 'lena', de: 'Du kommst wie gerufen! Mein Schiffle ist schon wieder abgehauen!', pt: 'Você chegou na hora certa! Meu Schiffle fugiu de novo!', if: 'amiga' },
+      { who: 'lena', de: 'Mein Schiffle ist weggeschwommen!', pt: 'Meu Schiffle foi embora boiando!', if: '!amiga' },
+      { who: 'lena', de: 'Es ist am Kaufhaus vorbei und dann links abgebogen, Richtung Martinstor.', pt: 'Passou pelo Kaufhaus e depois virou à esquerda, na direção do Martinstor.' },
+    ],
+    choices: [
+      { de: 'Wo bleibt es denn hängen?', pt: 'E onde ele fica preso?', ok: true, info: true, reply: [{ who: 'lena', de: 'Unten am Gitter vor dem Martinstor. Da bleibt alles hängen, und dann geht es kaputt!', pt: 'Lá embaixo, na grade antes do Martinstor. Tudo fica preso ali, e aí quebra!' }] },
+      { de: 'Wer hat es gebaut?', pt: 'Quem construiu?', ok: true, info: true, reply: [{ who: 'lena', de: 'Mein Opa. Er ist Schreiner, seine Werkstatt ist gleich hinter dem Münster.', pt: 'Meu avô. Ele é marceneiro, a oficina dele fica logo atrás do Münster.' }] },
+      { de: 'Bleib hier, ich laufe hinterher!', pt: 'Fique aqui, vou correr atrás!', ok: true, effect: 'ajudar' },
+      { de: 'Dann bau dir doch ein neues.', pt: 'Então construa um novo.', ok: false, reply: [{ who: 'lena', de: 'Nein! Das hat Opa gebaut! Bitte hilf mir!', pt: 'Não! Foi o vovô que construiu! Por favor, me ajude!' }] },
+      { de: 'Viel Glück, ich muss weiter.', pt: 'Boa sorte, preciso seguir.', ok: true, effect: 'ignorar', reply: [{ who: 'lena', de: 'Na toll …', pt: 'Que ótimo…' }] },
+    ],
+  },
+  lena_volta: {
+    lines: [
+      { who: 'lena', de: 'Du hast es erwischt, bevor es ans Gitter kam!', pt: 'Você pegou antes de chegar na grade!', if: 'pego' },
+      { who: 'lena', de: 'Es ist am Gitter hängen geblieben, das Segel ist eingerissen. Aber Opa kann das reparieren.', pt: 'Ficou preso na grade, a vela rasgou. Mas o vovô conserta.', if: 'preso' },
+      { who: 'lena', de: 'Ich bin Lena. Bist du neu hier?', pt: 'Eu sou a Lena. Você é novo aqui?' },
+    ],
+    choices: [
+      { de: 'Was macht dein Opa genau?', pt: 'O que seu avô faz exatamente?', ok: true, info: true, reply: [{ who: 'lena', de: 'Er baut Möbel, Spielzeug, einfach alles aus Holz. Frag ihn mal!', pt: 'Ele faz móveis, brinquedos, tudo de madeira. Pergunta pra ele!' }] },
+      { de: 'Ja, ich bin gerade angekommen und schaue mir die Stadt an.', pt: 'Sim, acabei de chegar e estou conhecendo a cidade.', ok: true, effect: 'devolvido' },
+    ],
+  },
+  hug_oi: {
+    lines: [
+      { who: 'hug', de: 'Ach, Sie sind der Held vom Bächle! Lena erzählt seit zehn Minuten von nichts anderem.', pt: 'Ah, o senhor é o herói do Bächle! A Lena não fala de outra coisa há dez minutos.', if: 'devolvido' },
+      { who: 'hug', de: 'Morgen! Die Brezeln sind leider schon aus, aber ich hätte noch Laugenstangen, ganz frisch aus dem Ofen.', pt: 'Bom dia! Os pretzels infelizmente acabaram, mas ainda tenho Laugenstangen, fresquinhas do forno.' },
+    ],
+    choices: [
+      { de: 'Dann nehme ich eine Laugenstange.', pt: 'Então vou levar uma Laugenstange.', ok: true, next: 'hug_tuete', set: ['item:Laugenstange'] },
+      { de: 'Eine Brezel, bitte.', pt: 'Um pretzel, por favor.', ok: false, reply: [{ who: 'hug', de: 'Wie gesagt, die Brezeln sind heute schon weg. Eine Laugenstange ist fast dasselbe!', pt: 'Como eu disse, os pretzels já acabaram hoje. Uma Laugenstange é quase a mesma coisa!' }] },
+      { de: 'Haben Sie auch etwas Süßes?', pt: 'A senhora tem algo doce?', ok: true, next: 'hug_tuete', set: ['item:Nusszopf'], reply: [{ who: 'hug', de: 'Ein Stück Nusszopf vielleicht? Der ist von heute früh.', pt: 'Um pedaço de Nusszopf, talvez? É de hoje cedo.' }] },
+    ],
+  },
+  hug_tuete: {
+    lines: [
+      { who: 'hug', de: 'Das geht heute aufs Haus, keine Widerrede.', pt: 'Hoje é por conta da casa, sem discussão.', if: 'devolvido' },
+      { who: 'hug', de: 'Eine Laugenstange, das macht einen Euro vierzig.', pt: 'Uma Laugenstange, dá um euro e quarenta.', if: 'item:Laugenstange' },
+      { who: 'hug', de: 'Ein Stück Nusszopf, das macht zwei Euro dreißig.', pt: 'Um pedaço de Nusszopf, dá dois euros e trinta.', if: 'item:Nusszopf' },
+      { who: 'hug', de: 'Brauchen Sie eine Tüte, oder haben Sie einen Beutel dabei?', pt: 'O senhor precisa de um saquinho ou trouxe uma sacola?' },
+      { who: 'hug', de: 'Und falls Sie meine Enkelin Lena sehen: Die spielt bestimmt wieder am Bächle.', pt: 'E se o senhor vir minha neta Lena: com certeza está brincando no Bächle de novo.', if: '!devolvido' },
+    ],
+    choices: [
+      { de: 'Was kostet die Tüte?', pt: 'Quanto custa o saquinho?', ok: true, info: true, reply: [{ who: 'hug', de: 'Die Papiertüte ist umsonst. Nur für Plastik nehme ich zehn Cent.', pt: 'O saquinho de papel é de graça. Só o de plástico custa dez centavos.' }] },
+      { de: 'Eine Tüte wäre nett, danke.', pt: 'Um saquinho seria ótimo, obrigado.', ok: true, effect: 'padaria', set: ['tuete:ja'] },
+      { de: 'Nein danke, ich habe einen Beutel dabei.', pt: 'Não, obrigado, trouxe uma sacola.', ok: true, effect: 'padaria' },
+      { de: 'Ich nehme lieber eine Brezel.', pt: 'Prefiro um pretzel.', ok: false, reply: [{ who: 'hug', de: 'Die sind doch aus! Also: Tüte oder Beutel?', pt: 'Mas eles acabaram! Então: saquinho ou sacola?' }] },
+    ],
+  },
+  lena_rennen: {
+    lines: [
+      { who: 'lena', de: 'Da bist du ja! Opa hat mir noch ein Schiffle gebaut, für dich.', pt: 'Aí está você! O vovô fez mais um Schiffle, pra você.' },
+      { who: 'lena', de: 'Wir machen ein Bächle-Rennen bis zum Kaufhaus. Aber Vorsicht: Bei den Blättern bleibt man gern hängen, dann musst du anschubsen!', pt: 'Vamos fazer uma corrida no Bächle até o Kaufhaus. Mas cuidado: nas folhas a gente costuma prender, aí você tem que dar um empurrão!' },
+    ],
+    choices: [
+      { de: 'Was passiert, wenn mein Boot hängen bleibt?', pt: 'O que acontece se meu barco prender?', ok: true, info: true, reply: [{ who: 'lena', de: 'Dann läufst du hin und gibst ihm einen Schubs. Aber nicht ins Bächle treten!', pt: 'Aí você corre até lá e dá um empurrão. Mas não pise no Bächle!' }] },
+      { de: 'Abgemacht! Ich lasse dich aber nicht gewinnen.', pt: 'Combinado! Mas não vou te deixar ganhar.', ok: true, effect: 'regata' },
+      { de: 'Ein andermal, ich bin heute müde.', pt: 'Outro dia, hoje estou cansado.', ok: true, effect: 'fim', set: ['rennen:nein'], reply: [{ who: 'lena', de: 'Schade. Aber morgen ist Markt, da bin ich auch hier!', pt: 'Que pena. Mas amanhã tem feira, e eu vou estar aqui!' }] },
+    ],
+  },
+  lena_ende: {
+    lines: [
+      { who: 'lena', de: 'Unglaublich, du hast mich geschlagen! Das erzähle ich Opa.', pt: 'Inacreditável, você me venceu! Vou contar pro vovô.', if: 'venceu' },
+      { who: 'lena', de: 'Gewonnen! Ich kenne eben jede Kurve im Bächle.', pt: 'Ganhei! Eu conheço cada curva do Bächle.', if: 'perdeu' },
+      { who: 'lena', de: 'Morgen ist Markt, da sind ganz viele Leute. Kommst du wieder?', pt: 'Amanhã tem feira, vai ter muita gente. Você volta?' },
+    ],
+    choices: [
+      { de: 'Auf jeden Fall, dann kaufe ich auf dem Markt ein.', pt: 'Com certeza, aí eu faço compras na feira.', ok: true, effect: 'fim' },
+      { de: 'Mal sehen, ich weiß es noch nicht.', pt: 'Vamos ver, ainda não sei.', ok: true, effect: 'fim' },
+    ],
+  },
+}
+
+const barks = (b: Barks) => b
+
+export const freiburg: CityContent = {
+  id: 'freiburg',
+  name: 'Freiburg · Münsterplatz',
+  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas' },
+  dialog: { A1, A2, B1 },
+  barks: {
+    A1: barks({
+      grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
+      lenda: { who: 'passant', de: 'Oh! Du stehst im Bächle! Jetzt heiratest du in Freiburg!', pt: 'Oh! Você pisou no Bächle! Agora você vai casar em Freiburg!' },
+      braco_errado: { who: 'passant', de: 'Das Boot? Nicht hier. Links!', pt: 'O barco? Não aqui. À esquerda!' },
+      barco_errado: { who: 'lena', de: 'Nein! Nicht das! Das rote!', pt: 'Não! Esse não! O vermelho!' },
+      barco_preso: { who: 'passant', de: 'Das Boot ist am Gitter!', pt: 'O barco está na grade!' },
+      voltou: { who: 'lena', de: 'Hallo! Du bist wieder da!', pt: 'Oi! Você voltou!' },
+      reencontro: { who: 'lena', de: 'Hallo! Hier! Komm!', pt: 'Oi! Aqui! Vem!' },
+      folhas: { who: 'lena', de: 'Dein Boot hängt! Schnell!', pt: 'Seu barco prendeu! Rápido!' },
+      wie_bitte: { who: 'lena', de: 'Wie bitte?', pt: 'Como?' },
+    }),
+    A2: barks({
+      grito: { who: 'lena', de: 'Mein Boot! Hilfe!', pt: 'Meu barco! Socorro!' },
+      lenda: { who: 'passant', de: 'Vorsicht! Wer ins Bächle tritt, heiratet jemanden aus Freiburg!', pt: 'Cuidado! Quem pisa no Bächle casa com alguém de Freiburg!' },
+      braco_errado: { who: 'passant', de: 'Ein rotes Boot? Das ist nach links geschwommen, nicht hierher.', pt: 'Um barco vermelho? Ele foi para a esquerda, não para cá.' },
+      barco_errado: { who: 'lena', de: 'Nein, das ist das Boot von Jonas! Meins ist rot.', pt: 'Não, esse é o barco do Jonas! O meu é vermelho.' },
+      barco_preso: { who: 'passant', de: 'Schau mal, da hängt ein Boot am Gitter!', pt: 'Olha, tem um barco preso na grade!' },
+      voltou: { who: 'lena', de: 'Hallo! Schön, dass du wieder da bist!', pt: 'Oi! Que bom que você voltou!' },
+      reencontro: { who: 'lena', de: 'He, hallo! Komm mal her!', pt: 'Ei, oi! Vem cá!' },
+      folhas: { who: 'lena', de: 'Dein Boot hängt in den Blättern!', pt: 'Seu barco prendeu nas folhas!' },
+      wie_bitte: { who: 'lena', de: 'Wie bitte? Das verstehe ich nicht.', pt: 'Como? Não entendi.' },
+    }),
+    B1: barks({
+      grito: { who: 'lena', de: 'Mein Schiffle! Halt!', pt: 'Meu Schiffle! Para!' },
+      lenda: { who: 'passant', de: 'Vorsicht! Wer ins Bächle tritt, heiratet eine Freiburgerin oder einen Freiburger!', pt: 'Cuidado! Quem pisa no Bächle casa com uma freiburguesa ou um freiburguês!' },
+      braco_errado: { who: 'passant', de: 'Suchst du ein rotes Schiffle? Das ist zum Martinstor geschwommen, in die andere Richtung!', pt: 'Procurando um Schiffle vermelho? Ele foi para o Martinstor, para o outro lado!' },
+      barco_errado: { who: 'lena', de: 'Nein, das gehört Jonas. Meins ist das rote mit dem weißen Segel.', pt: 'Não, esse é do Jonas. O meu é o vermelho com a vela branca.' },
+      barco_preso: { who: 'passant', de: 'Da unten am Gitter hängt ein Schiffle fest.', pt: 'Lá embaixo, na grade, tem um Schiffle preso.' },
+      voltou: { who: 'lena', de: 'Na, da bist du ja wieder! Ich hab schon auf dich gewartet.', pt: 'Olha você aí de novo! Eu estava te esperando.' },
+      reencontro: { who: 'lena', de: 'Hey, hier drüben! Ich hab eine Überraschung!', pt: 'Ei, aqui! Tenho uma surpresa!' },
+      folhas: { who: 'lena', de: 'Ha, dein Schiffle hängt fest!', pt: 'Ha, seu Schiffle prendeu!' },
+      wie_bitte: { who: 'lena', de: 'Wie meinst du das? Sag es noch mal anders.', pt: 'Como assim? Diz de outro jeito.' },
+    }),
+  },
+  // Proposta de ritmo, pendente do Caio (P-03). Jogador corre a 4,5 m/s.
+  tuning: {
+    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3.2, gloss: 'sempre' },
+    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
+    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2.0, gloss: 'ajuda' },
+  },
+  lexicon: [
+    { de: 'das Boot', pt: 'o barco', re: 'Boot|Schiffle' },
+    { de: 'rot', pt: 'vermelho', re: '\\brot(e|en|es)?\\b' },
+    { de: 'Hilfe', pt: 'socorro / ajuda', re: 'Hilfe|helfe|hilf' },
+    { de: 'die Brezel', pt: 'o pretzel', re: 'Brezel' },
+    { de: 'die Tüte', pt: 'o saquinho', re: 'Tüte' },
+    { de: 'danke', pt: 'obrigado', re: 'danke' },
+    { de: 'das Gitter', pt: 'a grade', re: 'Gitter' },
+    { de: 'links', pt: 'à esquerda', re: '\\blinks\\b' },
+    { de: 'bauen', pt: 'construir', re: 'gebaut|bauen|\\bbau\\b|baut' },
+    { de: 'das Rennen', pt: 'a corrida', re: 'Rennen' },
+    { de: 'gewinnen', pt: 'ganhar', re: 'gewonnen|gewinnen' },
+    { de: 'morgen', pt: 'amanhã', re: '\\b[Mm]orgen\\b(?!!)' },
+    { de: 'die Enkelin', pt: 'a neta', re: 'Enkelin' },
+    { de: 'der Markt', pt: 'a feira', re: 'Markt' },
+    { de: 'noch einmal', pt: 'mais uma vez', re: 'noch einmal' },
+    { de: 'langsamer', pt: 'mais devagar', re: 'langsamer' },
+  ],
+  helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
+}

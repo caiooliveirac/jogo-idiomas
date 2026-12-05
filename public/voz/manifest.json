@@ -1,0 +1,873 @@
+{
+  "v": 1,
+  "lang": "de",
+  "model": "eleven_v4",
+  "flow_id": "22mDiyMMi4E3MUnzCRh0",
+  "made": "2026-12-05",
+  "voices": {
+    "hug": {
+      "id": "2u6kiLUHZQyWv9FSjahn",
+      "name": "Bärbel, Seniorin mit warmer Stimme",
+      "role": "Frau Hug, padeira, ~60 anos"
+    },
+    "lena": {
+      "id": "N6qqKFFNwjlxdW6BXD71",
+      "name": "(biblioteca, jovem, personagem animado)",
+      "role": "Lena, ~7 anos"
+    },
+    "passant": {
+      "id": "Seca2SXp7hIZ3wdrjhWc",
+      "name": "Alexander Stein – Prime E-Learning Voice",
+      "role": "passante adulto"
+    },
+    "kind": {
+      "id": "jNcIGmn4T3ZFrZDsIroj",
+      "name": "(biblioteca, Alex Vox, jovem)",
+      "role": "menino"
+    }
+  },
+  "clips": [
+    {
+      "id": "lena-91b3z1",
+      "file": "lena-91b3z1.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_oi",
+      "de": "Du schon wieder! Mein Boot ist weg!",
+      "pt": "Você de novo! Meu barco sumiu!"
+    },
+    {
+      "id": "lena-oi0inf",
+      "file": "lena-oi0inf.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_oi",
+      "de": "Mein Boot! Mein Boot!",
+      "pt": "Meu barco! Meu barco!"
+    },
+    {
+      "id": "lena-mzqckx",
+      "file": "lena-mzqckx.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_oi",
+      "de": "Da!",
+      "pt": "Ali!"
+    },
+    {
+      "id": "lena-1cc567d",
+      "file": "lena-1cc567d.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_oi",
+      "de": "Ja! Das rote! Da, im Wasser!",
+      "pt": "Sim! O vermelho! Ali, na água!"
+    },
+    {
+      "id": "lena-1a12s9u",
+      "file": "lena-1a12s9u.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_oi",
+      "de": "Nein! Mein Boot! Da!",
+      "pt": "Não! Meu barco! Ali!"
+    },
+    {
+      "id": "lena-2xvzwi",
+      "file": "lena-2xvzwi.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_oi",
+      "de": "Oh … Tschüss.",
+      "pt": "Ah… tchau."
+    },
+    {
+      "id": "lena-vridur",
+      "file": "lena-vridur.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_volta",
+      "de": "Mein Boot! Danke!",
+      "pt": "Meu barco! Obrigada!"
+    },
+    {
+      "id": "lena-9zzky2",
+      "file": "lena-9zzky2.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_volta",
+      "de": "Mein Boot! Nass … aber danke!",
+      "pt": "Meu barco! Molhado… mas obrigada!"
+    },
+    {
+      "id": "lena-ogfr1j",
+      "file": "lena-ogfr1j.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_volta",
+      "de": "Ich bin Lena!",
+      "pt": "Eu sou a Lena!"
+    },
+    {
+      "id": "lena-vc187h",
+      "file": "lena-vc187h.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_volta",
+      "de": "Lena! Oma hat die Bäckerei. Da!",
+      "pt": "Lena! A vovó tem a padaria. Ali!"
+    },
+    {
+      "id": "hug-1347f6",
+      "file": "hug-1347f6.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_oi",
+      "de": "Hallo! Du hast Lena geholfen! Danke!",
+      "pt": "Olá! Você ajudou a Lena! Obrigada!"
+    },
+    {
+      "id": "hug-zjgggl",
+      "file": "hug-zjgggl.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_oi",
+      "de": "Hallo! Ich bin Frau Hug. Eine Brezel?",
+      "pt": "Olá! Eu sou a Frau Hug. Um pretzel?",
+      "bytes": 51034,
+      "sha256": "6597d7140aa7e324bed7c5c6574035bdc6b7f90b558ac9d0e2bd6cffc1124065"
+    },
+    {
+      "id": "hug-djgo00",
+      "file": "hug-djgo00.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_oi",
+      "de": "Ein Boot? Haha, nein! Hier gibt es Brot.",
+      "pt": "Um barco? Haha, não! Aqui tem pão."
+    },
+    {
+      "id": "hug-5u68yy",
+      "file": "hug-5u68yy.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_tuete",
+      "de": "Für dich gratis!",
+      "pt": "Para você, de graça!"
+    },
+    {
+      "id": "hug-1je6y9i",
+      "file": "hug-1je6y9i.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_tuete",
+      "de": "Ein Euro, bitte.",
+      "pt": "Um euro, por favor."
+    },
+    {
+      "id": "hug-a8frpu",
+      "file": "hug-a8frpu.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_tuete",
+      "de": "Hier, in der Tüte.",
+      "pt": "Aqui, no saquinho."
+    },
+    {
+      "id": "hug-1al0778",
+      "file": "hug-1al0778.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_tuete",
+      "de": "Meine Enkelin Lena spielt am Bächle.",
+      "pt": "Minha neta Lena brinca no Bächle."
+    },
+    {
+      "id": "hug-1uhgj7a",
+      "file": "hug-1uhgj7a.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_tuete",
+      "de": "Zehn? Nein! Ein Euro!",
+      "pt": "Dez? Não! Um euro!"
+    },
+    {
+      "id": "lena-1870mn2",
+      "file": "lena-1870mn2.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_rennen",
+      "de": "Hallo! Du! Mein Freund vom Boot!",
+      "pt": "Oi! Você! Meu amigo do barco!"
+    },
+    {
+      "id": "lena-1gm88kl",
+      "file": "lena-1gm88kl.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_rennen",
+      "de": "Zwei Boote! Ein Rennen?",
+      "pt": "Dois barcos! Uma corrida?"
+    },
+    {
+      "id": "lena-15v8ojj",
+      "file": "lena-15v8ojj.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_rennen",
+      "de": "Ja! Das grüne ist für dich. Das rote ist meins.",
+      "pt": "Sim! O verde é seu. O vermelho é meu."
+    },
+    {
+      "id": "lena-1s3o7mv",
+      "file": "lena-1s3o7mv.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_rennen",
+      "de": "Schade! Morgen?",
+      "pt": "Que pena! Amanhã?"
+    },
+    {
+      "id": "lena-x23mk",
+      "file": "lena-x23mk.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_ende",
+      "de": "Du bist schnell! Super!",
+      "pt": "Você é rápido! Demais!"
+    },
+    {
+      "id": "lena-1ukdsc6",
+      "file": "lena-1ukdsc6.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_ende",
+      "de": "Ich bin schneller! Haha!",
+      "pt": "Eu sou mais rápida! Haha!"
+    },
+    {
+      "id": "lena-8xwld6",
+      "file": "lena-8xwld6.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_ende",
+      "de": "Morgen wieder?",
+      "pt": "Amanhã de novo?"
+    },
+    {
+      "id": "lena-12q9bsr",
+      "file": "lena-12q9bsr.mp3",
+      "voice": "lena",
+      "scene": "A1 grito",
+      "de": "Mein Boot!",
+      "pt": "Meu barco!"
+    },
+    {
+      "id": "passant-ro3on9",
+      "file": "passant-ro3on9.mp3",
+      "voice": "passant",
+      "scene": "A1 lenda",
+      "de": "Oh! Du stehst im Bächle! Jetzt heiratest du in Freiburg!",
+      "pt": "Oh! Você pisou no Bächle! Agora você vai casar em Freiburg!"
+    },
+    {
+      "id": "passant-1es2jro",
+      "file": "passant-1es2jro.mp3",
+      "voice": "passant",
+      "scene": "A1 braco_errado",
+      "de": "Das Boot? Nicht hier. Links!",
+      "pt": "O barco? Não aqui. À esquerda!"
+    },
+    {
+      "id": "lena-o1c8fg",
+      "file": "lena-o1c8fg.mp3",
+      "voice": "lena",
+      "scene": "A1 barco_errado",
+      "de": "Nein! Nicht das! Das rote!",
+      "pt": "Não! Esse não! O vermelho!"
+    },
+    {
+      "id": "passant-csyjod",
+      "file": "passant-csyjod.mp3",
+      "voice": "passant",
+      "scene": "A1 barco_preso",
+      "de": "Das Boot ist am Gitter!",
+      "pt": "O barco está na grade!"
+    },
+    {
+      "id": "lena-mzrxez",
+      "file": "lena-mzrxez.mp3",
+      "voice": "lena",
+      "scene": "A1 voltou",
+      "de": "Hallo! Du bist wieder da!",
+      "pt": "Oi! Você voltou!"
+    },
+    {
+      "id": "lena-1jy1irq",
+      "file": "lena-1jy1irq.mp3",
+      "voice": "lena",
+      "scene": "A1 reencontro",
+      "de": "Hallo! Hier! Komm!",
+      "pt": "Oi! Aqui! Vem!"
+    },
+    {
+      "id": "lena-v9kjmh",
+      "file": "lena-v9kjmh.mp3",
+      "voice": "lena",
+      "scene": "A1 folhas",
+      "de": "Dein Boot hängt! Schnell!",
+      "pt": "Seu barco prendeu! Rápido!"
+    },
+    {
+      "id": "lena-1ch0jgp",
+      "file": "lena-1ch0jgp.mp3",
+      "voice": "lena",
+      "scene": "A1 wie_bitte",
+      "de": "Wie bitte?",
+      "pt": "Como?"
+    },
+    {
+      "id": "lena-5b5u6b",
+      "file": "lena-5b5u6b.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_oi",
+      "de": "Ach, du bist es! Mein Boot schwimmt schon wieder weg!",
+      "pt": "Ah, é você! Meu barco está indo embora de novo!"
+    },
+    {
+      "id": "lena-8epckp",
+      "file": "lena-8epckp.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_oi",
+      "de": "Hilfe! Mein Boot schwimmt weg!",
+      "pt": "Socorro! Meu barco está indo embora!"
+    },
+    {
+      "id": "lena-ix2noe",
+      "file": "lena-ix2noe.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_oi",
+      "de": "Ja, das rote mit dem weißen Segel!",
+      "pt": "Sim, o vermelho com a vela branca!"
+    },
+    {
+      "id": "lena-c9l4lx",
+      "file": "lena-c9l4lx.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_oi",
+      "de": "Was? Mein Boot! Es schwimmt weg!",
+      "pt": "O quê? Meu barco! Está indo embora!"
+    },
+    {
+      "id": "lena-1yguv1i",
+      "file": "lena-1yguv1i.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_oi",
+      "de": "Oh … okay.",
+      "pt": "Ah… tá."
+    },
+    {
+      "id": "lena-sozs4l",
+      "file": "lena-sozs4l.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_volta",
+      "de": "Du hast es gefunden! Danke!",
+      "pt": "Você achou! Obrigada!"
+    },
+    {
+      "id": "lena-19w23dr",
+      "file": "lena-19w23dr.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_volta",
+      "de": "Oh, es war am Gitter … aber es ist noch ganz. Danke!",
+      "pt": "Ah, estava na grade… mas ainda está inteiro. Obrigada!"
+    },
+    {
+      "id": "lena-14tmpic",
+      "file": "lena-14tmpic.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_volta",
+      "de": "Ich heiße Lena. Und du?",
+      "pt": "Eu me chamo Lena. E você?"
+    },
+    {
+      "id": "lena-8mg4j9",
+      "file": "lena-8mg4j9.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_volta",
+      "de": "Haha! Meine Oma hat eine Bäckerei, gleich da drüben!",
+      "pt": "Haha! Minha avó tem uma padaria, logo ali!"
+    },
+    {
+      "id": "hug-v1dg0",
+      "file": "hug-v1dg0.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_oi",
+      "de": "Ach, Sie sind das! Lena hat mir alles erzählt.",
+      "pt": "Ah, é o senhor! A Lena me contou tudo."
+    },
+    {
+      "id": "hug-rhacft",
+      "file": "hug-rhacft.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_oi",
+      "de": "Guten Morgen! Was darf’s sein?",
+      "pt": "Bom dia! O que vai ser?"
+    },
+    {
+      "id": "hug-e508iu",
+      "file": "hug-e508iu.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_oi",
+      "de": "Der Bahnhof ist geradeaus. Aber hier ist eine Bäckerei! Was möchten Sie?",
+      "pt": "A estação é em frente. Mas aqui é uma padaria! O que o senhor quer?"
+    },
+    {
+      "id": "hug-uvajac",
+      "file": "hug-uvajac.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_tuete",
+      "de": "Die geht heute aufs Haus.",
+      "pt": "Hoje é por conta da casa."
+    },
+    {
+      "id": "hug-nd9pwk",
+      "file": "hug-nd9pwk.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_tuete",
+      "de": "Das macht einen Euro zwanzig.",
+      "pt": "Dá um euro e vinte."
+    },
+    {
+      "id": "hug-1ocwjgm",
+      "file": "hug-1ocwjgm.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_tuete",
+      "de": "Möchten Sie eine Tüte?",
+      "pt": "O senhor quer um saquinho?"
+    },
+    {
+      "id": "hug-owljdf",
+      "file": "hug-owljdf.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_tuete",
+      "de": "Ach, und meine Enkelin Lena spielt immer am Bächle, beim Fischbrunnen.",
+      "pt": "Ah, e minha neta Lena sempre brinca no Bächle, perto da Fischbrunnen."
+    },
+    {
+      "id": "hug-mm9pqb",
+      "file": "hug-mm9pqb.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_tuete",
+      "de": "Nein, nein: ein Euro zwanzig. Eins, zwei, null.",
+      "pt": "Não, não: um euro e vinte. Um, dois, zero."
+    },
+    {
+      "id": "lena-mbjjwd",
+      "file": "lena-mbjjwd.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_rennen",
+      "de": "Da bist du ja wieder! Schau mal, ich habe zwei Boote.",
+      "pt": "Aí está você de novo! Olha, eu tenho dois barcos."
+    },
+    {
+      "id": "lena-1nhk4nm",
+      "file": "lena-1nhk4nm.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_rennen",
+      "de": "Wollen wir ein Rennen machen? Bis zum Kaufhaus!",
+      "pt": "Vamos apostar uma corrida? Até o Kaufhaus!"
+    },
+    {
+      "id": "lena-2h5esz",
+      "file": "lena-2h5esz.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_rennen",
+      "de": "Das grüne! Opa hat es gebaut.",
+      "pt": "O verde! O vovô que fez."
+    },
+    {
+      "id": "lena-shawwg",
+      "file": "lena-shawwg.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_rennen",
+      "de": "Okay! Dann morgen!",
+      "pt": "Tá! Então amanhã!"
+    },
+    {
+      "id": "lena-1w4h58e",
+      "file": "lena-1w4h58e.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_ende",
+      "de": "Wow, du hast gewonnen! Morgen will ich Revanche!",
+      "pt": "Uau, você ganhou! Amanhã eu quero revanche!"
+    },
+    {
+      "id": "lena-125u4cw",
+      "file": "lena-125u4cw.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_ende",
+      "de": "Gewonnen! Aber du warst knapp dran.",
+      "pt": "Ganhei! Mas foi por pouco."
+    },
+    {
+      "id": "lena-19ludkw",
+      "file": "lena-19ludkw.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_ende",
+      "de": "Kommst du morgen wieder?",
+      "pt": "Você volta amanhã?"
+    },
+    {
+      "id": "lena-pg5o5e",
+      "file": "lena-pg5o5e.mp3",
+      "voice": "lena",
+      "scene": "A2 grito",
+      "de": "Mein Boot! Hilfe!",
+      "pt": "Meu barco! Socorro!"
+    },
+    {
+      "id": "passant-ctknkb",
+      "file": "passant-ctknkb.mp3",
+      "voice": "passant",
+      "scene": "A2 lenda",
+      "de": "Vorsicht! Wer ins Bächle tritt, heiratet jemanden aus Freiburg!",
+      "pt": "Cuidado! Quem pisa no Bächle casa com alguém de Freiburg!"
+    },
+    {
+      "id": "passant-o4l554",
+      "file": "passant-o4l554.mp3",
+      "voice": "passant",
+      "scene": "A2 braco_errado",
+      "de": "Ein rotes Boot? Das ist nach links geschwommen, nicht hierher.",
+      "pt": "Um barco vermelho? Ele foi para a esquerda, não para cá."
+    },
+    {
+      "id": "lena-cri96t",
+      "file": "lena-cri96t.mp3",
+      "voice": "lena",
+      "scene": "A2 barco_errado",
+      "de": "Nein, das ist das Boot von Jonas! Meins ist rot.",
+      "pt": "Não, esse é o barco do Jonas! O meu é vermelho."
+    },
+    {
+      "id": "passant-1ifqt9d",
+      "file": "passant-1ifqt9d.mp3",
+      "voice": "passant",
+      "scene": "A2 barco_preso",
+      "de": "Schau mal, da hängt ein Boot am Gitter!",
+      "pt": "Olha, tem um barco preso na grade!"
+    },
+    {
+      "id": "lena-1rdcjes",
+      "file": "lena-1rdcjes.mp3",
+      "voice": "lena",
+      "scene": "A2 voltou",
+      "de": "Hallo! Schön, dass du wieder da bist!",
+      "pt": "Oi! Que bom que você voltou!"
+    },
+    {
+      "id": "lena-169tegt",
+      "file": "lena-169tegt.mp3",
+      "voice": "lena",
+      "scene": "A2 reencontro",
+      "de": "He, hallo! Komm mal her!",
+      "pt": "Ei, oi! Vem cá!"
+    },
+    {
+      "id": "lena-15gmlxy",
+      "file": "lena-15gmlxy.mp3",
+      "voice": "lena",
+      "scene": "A2 folhas",
+      "de": "Dein Boot hängt in den Blättern!",
+      "pt": "Seu barco prendeu nas folhas!"
+    },
+    {
+      "id": "lena-121vcyj",
+      "file": "lena-121vcyj.mp3",
+      "voice": "lena",
+      "scene": "A2 wie_bitte",
+      "de": "Wie bitte? Das verstehe ich nicht.",
+      "pt": "Como? Não entendi."
+    },
+    {
+      "id": "lena-138o5xs",
+      "file": "lena-138o5xs.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_oi",
+      "de": "Du kommst wie gerufen! Mein Schiffle ist schon wieder abgehauen!",
+      "pt": "Você chegou na hora certa! Meu Schiffle fugiu de novo!"
+    },
+    {
+      "id": "lena-s2m9br",
+      "file": "lena-s2m9br.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_oi",
+      "de": "Mein Schiffle ist weggeschwommen!",
+      "pt": "Meu Schiffle foi embora boiando!"
+    },
+    {
+      "id": "lena-1tqfqmo",
+      "file": "lena-1tqfqmo.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_oi",
+      "de": "Es ist am Kaufhaus vorbei und dann links abgebogen, Richtung Martinstor.",
+      "pt": "Passou pelo Kaufhaus e depois virou à esquerda, na direção do Martinstor."
+    },
+    {
+      "id": "lena-ljpsgu",
+      "file": "lena-ljpsgu.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_oi",
+      "de": "Unten am Gitter vor dem Martinstor. Da bleibt alles hängen, und dann geht es kaputt!",
+      "pt": "Lá embaixo, na grade antes do Martinstor. Tudo fica preso ali, e aí quebra!"
+    },
+    {
+      "id": "lena-p7qsfc",
+      "file": "lena-p7qsfc.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_oi",
+      "de": "Mein Opa. Er ist Schreiner, seine Werkstatt ist gleich hinter dem Münster.",
+      "pt": "Meu avô. Ele é marceneiro, a oficina dele fica logo atrás do Münster."
+    },
+    {
+      "id": "lena-16q95wu",
+      "file": "lena-16q95wu.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_oi",
+      "de": "Nein! Das hat Opa gebaut! Bitte hilf mir!",
+      "pt": "Não! Foi o vovô que construiu! Por favor, me ajude!"
+    },
+    {
+      "id": "lena-583vuj",
+      "file": "lena-583vuj.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_oi",
+      "de": "Na toll …",
+      "pt": "Que ótimo…"
+    },
+    {
+      "id": "lena-1o194lo",
+      "file": "lena-1o194lo.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_volta",
+      "de": "Du hast es erwischt, bevor es ans Gitter kam!",
+      "pt": "Você pegou antes de chegar na grade!"
+    },
+    {
+      "id": "lena-jivp6i",
+      "file": "lena-jivp6i.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_volta",
+      "de": "Es ist am Gitter hängen geblieben, das Segel ist eingerissen. Aber Opa kann das reparieren.",
+      "pt": "Ficou preso na grade, a vela rasgou. Mas o vovô conserta."
+    },
+    {
+      "id": "lena-1f93sfu",
+      "file": "lena-1f93sfu.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_volta",
+      "de": "Ich bin Lena. Bist du neu hier?",
+      "pt": "Eu sou a Lena. Você é novo aqui?"
+    },
+    {
+      "id": "lena-1dix97h",
+      "file": "lena-1dix97h.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_volta",
+      "de": "Er baut Möbel, Spielzeug, einfach alles aus Holz. Frag ihn mal!",
+      "pt": "Ele faz móveis, brinquedos, tudo de madeira. Pergunta pra ele!"
+    },
+    {
+      "id": "hug-1d9wlxc",
+      "file": "hug-1d9wlxc.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_oi",
+      "de": "Ach, Sie sind der Held vom Bächle! Lena erzählt seit zehn Minuten von nichts anderem.",
+      "pt": "Ah, o senhor é o herói do Bächle! A Lena não fala de outra coisa há dez minutos."
+    },
+    {
+      "id": "hug-108gti2",
+      "file": "hug-108gti2.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_oi",
+      "de": "Morgen! Die Brezeln sind leider schon aus, aber ich hätte noch Laugenstangen, ganz frisch aus dem Ofen.",
+      "pt": "Bom dia! Os pretzels infelizmente acabaram, mas ainda tenho Laugenstangen, fresquinhas do forno."
+    },
+    {
+      "id": "hug-1x584xz",
+      "file": "hug-1x584xz.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_oi",
+      "de": "Wie gesagt, die Brezeln sind heute schon weg. Eine Laugenstange ist fast dasselbe!",
+      "pt": "Como eu disse, os pretzels já acabaram hoje. Uma Laugenstange é quase a mesma coisa!"
+    },
+    {
+      "id": "hug-1bvwb35",
+      "file": "hug-1bvwb35.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_oi",
+      "de": "Ein Stück Nusszopf vielleicht? Der ist von heute früh.",
+      "pt": "Um pedaço de Nusszopf, talvez? É de hoje cedo."
+    },
+    {
+      "id": "hug-fvopvn",
+      "file": "hug-fvopvn.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Das geht heute aufs Haus, keine Widerrede.",
+      "pt": "Hoje é por conta da casa, sem discussão."
+    },
+    {
+      "id": "hug-8uh8cz",
+      "file": "hug-8uh8cz.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Eine Laugenstange, das macht einen Euro vierzig.",
+      "pt": "Uma Laugenstange, dá um euro e quarenta."
+    },
+    {
+      "id": "hug-4pzj2w",
+      "file": "hug-4pzj2w.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Ein Stück Nusszopf, das macht zwei Euro dreißig.",
+      "pt": "Um pedaço de Nusszopf, dá dois euros e trinta."
+    },
+    {
+      "id": "hug-rrl847",
+      "file": "hug-rrl847.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Brauchen Sie eine Tüte, oder haben Sie einen Beutel dabei?",
+      "pt": "O senhor precisa de um saquinho ou trouxe uma sacola?"
+    },
+    {
+      "id": "hug-14tj0c",
+      "file": "hug-14tj0c.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Und falls Sie meine Enkelin Lena sehen: Die spielt bestimmt wieder am Bächle.",
+      "pt": "E se o senhor vir minha neta Lena: com certeza está brincando no Bächle de novo."
+    },
+    {
+      "id": "hug-iaz2rr",
+      "file": "hug-iaz2rr.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Die Papiertüte ist umsonst. Nur für Plastik nehme ich zehn Cent.",
+      "pt": "O saquinho de papel é de graça. Só o de plástico custa dez centavos."
+    },
+    {
+      "id": "hug-zi3pg9",
+      "file": "hug-zi3pg9.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Die sind doch aus! Also: Tüte oder Beutel?",
+      "pt": "Mas eles acabaram! Então: saquinho ou sacola?"
+    },
+    {
+      "id": "lena-1n8z6qs",
+      "file": "lena-1n8z6qs.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_rennen",
+      "de": "Da bist du ja! Opa hat mir noch ein Schiffle gebaut, für dich.",
+      "pt": "Aí está você! O vovô fez mais um Schiffle, pra você."
+    },
+    {
+      "id": "lena-u2gdn9",
+      "file": "lena-u2gdn9.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_rennen",
+      "de": "Wir machen ein Bächle-Rennen bis zum Kaufhaus. Aber Vorsicht: Bei den Blättern bleibt man gern hängen, dann musst du anschubsen!",
+      "pt": "Vamos fazer uma corrida no Bächle até o Kaufhaus. Mas cuidado: nas folhas a gente costuma prender, aí você tem que dar um empurrão!"
+    },
+    {
+      "id": "lena-1at5btu",
+      "file": "lena-1at5btu.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_rennen",
+      "de": "Dann läufst du hin und gibst ihm einen Schubs. Aber nicht ins Bächle treten!",
+      "pt": "Aí você corre até lá e dá um empurrão. Mas não pise no Bächle!"
+    },
+    {
+      "id": "lena-1cpqe7c",
+      "file": "lena-1cpqe7c.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_rennen",
+      "de": "Schade. Aber morgen ist Markt, da bin ich auch hier!",
+      "pt": "Que pena. Mas amanhã tem feira, e eu vou estar aqui!"
+    },
+    {
+      "id": "lena-e6u2dr",
+      "file": "lena-e6u2dr.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_ende",
+      "de": "Unglaublich, du hast mich geschlagen! Das erzähle ich Opa.",
+      "pt": "Inacreditável, você me venceu! Vou contar pro vovô."
+    },
+    {
+      "id": "lena-hcw5sh",
+      "file": "lena-hcw5sh.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_ende",
+      "de": "Gewonnen! Ich kenne eben jede Kurve im Bächle.",
+      "pt": "Ganhei! Eu conheço cada curva do Bächle."
+    },
+    {
+      "id": "lena-nrkleo",
+      "file": "lena-nrkleo.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_ende",
+      "de": "Morgen ist Markt, da sind ganz viele Leute. Kommst du wieder?",
+      "pt": "Amanhã tem feira, vai ter muita gente. Você volta?"
+    },
+    {
+      "id": "lena-1ge8mf3",
+      "file": "lena-1ge8mf3.mp3",
+      "voice": "lena",
+      "scene": "B1 grito",
+      "de": "Mein Schiffle! Halt!",
+      "pt": "Meu Schiffle! Para!"
+    },
+    {
+      "id": "passant-15ew8yz",
+      "file": "passant-15ew8yz.mp3",
+      "voice": "passant",
+      "scene": "B1 lenda",
+      "de": "Vorsicht! Wer ins Bächle tritt, heiratet eine Freiburgerin oder einen Freiburger!",
+      "pt": "Cuidado! Quem pisa no Bächle casa com uma freiburguesa ou um freiburguês!"
+    },
+    {
+      "id": "passant-1y6aru3",
+      "file": "passant-1y6aru3.mp3",
+      "voice": "passant",
+      "scene": "B1 braco_errado",
+      "de": "Suchst du ein rotes Schiffle? Das ist zum Martinstor geschwommen, in die andere Richtung!",
+      "pt": "Procurando um Schiffle vermelho? Ele foi para o Martinstor, para o outro lado!"
+    },
+    {
+      "id": "lena-1tsa3zb",
+      "file": "lena-1tsa3zb.mp3",
+      "voice": "lena",
+      "scene": "B1 barco_errado",
+      "de": "Nein, das gehört Jonas. Meins ist das rote mit dem weißen Segel.",
+      "pt": "Não, esse é do Jonas. O meu é o vermelho com a vela branca."
+    },
+    {
+      "id": "passant-rpeeao",
+      "file": "passant-rpeeao.mp3",
+      "voice": "passant",
+      "scene": "B1 barco_preso",
+      "de": "Da unten am Gitter hängt ein Schiffle fest.",
+      "pt": "Lá embaixo, na grade, tem um Schiffle preso."
+    },
+    {
+      "id": "lena-9yuxmt",
+      "file": "lena-9yuxmt.mp3",
+      "voice": "lena",
+      "scene": "B1 voltou",
+      "de": "Na, da bist du ja wieder! Ich hab schon auf dich gewartet.",
+      "pt": "Olha você aí de novo! Eu estava te esperando."
+    },
+    {
+      "id": "lena-19zspfy",
+      "file": "lena-19zspfy.mp3",
+      "voice": "lena",
+      "scene": "B1 reencontro",
+      "de": "Hey, hier drüben! Ich hab eine Überraschung!",
+      "pt": "Ei, aqui! Tenho uma surpresa!"
+    },
+    {
+      "id": "lena-1dz8ukk",
+      "file": "lena-1dz8ukk.mp3",
+      "voice": "lena",
+      "scene": "B1 folhas",
+      "de": "Ha, dein Schiffle hängt fest!",
+      "pt": "Ha, seu Schiffle prendeu!"
+    },
+    {
+      "id": "lena-12ddepy",
+      "file": "lena-12ddepy.mp3",
+      "voice": "lena",
+      "scene": "B1 wie_bitte",
+      "de": "Wie meinst du das? Sag es noch mal anders.",
+      "pt": "Como assim? Diz de outro jeito."
+    }
+  ]
+}

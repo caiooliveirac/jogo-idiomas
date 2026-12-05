@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#e8d9c0">
+<title>Freiburg · Münsterplatz</title>
+<style>
+  :root { --tinta: #2b2420; --papel: #fbf5ea; --borda: #d8c6a8; --acento: #b8432f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e8d9c0; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); -webkit-tap-highlight-color: transparent; }
+  #cena { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  #topo { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+  #nivel { background: var(--acento); color: #fff; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
+  #objetivo { background: rgba(251,245,234,.92); border: 1px solid var(--borda); padding: 6px 11px; border-radius: 10px; flex: 1; max-width: 460px; }
+  #som { pointer-events: auto; background: rgba(251,245,234,.92); border: 1px solid var(--borda); border-radius: 10px; padding: 4px 9px; }
+  #rotulos { position: fixed; inset: 0; pointer-events: none; }
+  .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
+  .rotulo.npc { background: rgba(251,245,234,.95); color: var(--tinta); border: 1px solid var(--borda); font-weight: 600; }
+  #balao { position: fixed; left: 0; top: 0; max-width: 260px; background: #fff; border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 11px; pointer-events: none; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  #balao small, .fala .pt, .escolha small { display: block; color: #7a6a5a; font-size: 13px; }
+  #dialogo { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); width: min(640px, calc(100% - 20px)); max-height: 62vh; overflow: auto; background: var(--papel); border: 2px solid var(--borda); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 30px rgba(60,40,20,.25); }
+  .fala { margin-bottom: 8px; }
+  .fala b { color: var(--acento); margin-right: 6px; }
+  .fala.lena b { color: #b07d00; }
+  .fala.passant b, .fala.kind b { color: #4a6a4a; }
+  .de { font-size: 17px; }
+  .glosa { background: none; border: none; color: #8a7a6a; text-decoration: underline; font-size: 12px; padding: 0 0 0 4px; }
+  .ajuda { font-size: 13px; color: #8a5a00; margin: 4px 0; }
+  .escolhas { display: grid; gap: 7px; margin-top: 8px; }
+  .escolha { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 10px 12px; font-size: 16px; }
+  .escolha:hover { border-color: var(--acento); }
+  #repetir { position: fixed; right: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 4px); z-index: 2; background: none; border: none; font-size: 20px; }
+  #acao { position: fixed; right: 16px; bottom: max(24px, env(safe-area-inset-bottom)); background: var(--acento); color: #fff; border: none; border-radius: 30px; padding: 16px 22px; font-weight: 700; font-size: 17px; box-shadow: 0 5px 0 #7a2a1d; }
+  #corrida { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 44px); left: 10px; width: min(300px, 60%); height: 12px; border-radius: 6px; background: rgba(251,245,234,.92); border: 1px solid var(--borda); overflow: hidden; }
+  #corrida i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4f8fb0, #b8432f); }
+  #corrida { overflow: visible; }
+  #corrida b { position: absolute; top: -3px; width: 4px; height: 18px; background: #c8372d; border-radius: 2px; }
+  #corrida::after { content: attr(data-fim); position: absolute; right: -2px; top: 13px; font-size: 11px; }
+  .apoio { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 4px; }
+  .apoio button { background: #f1e6d2; border: 1px solid var(--borda); border-radius: 20px; padding: 4px 10px; font-size: 13px; }
+  .escolha.info { border-style: dashed; }
+  .livre { display: flex; gap: 6px; margin-top: 8px; }
+  .livre input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 2px solid var(--borda); border-radius: 10px; background: #fff; }
+  .livre button { background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 0 10px; }
+  .livre .mic.on { background: var(--acento); color: #fff; }
+  table.lex { border-collapse: collapse; width: 100%; font-size: 13px; }
+  table.lex td, table.lex th { padding: 3px 6px; border-bottom: 1px solid #eadfcb; text-align: center; }
+  table.lex td:first-child { text-align: left; } table.lex i { color: #3f9a4a; font-style: normal; }
+  .tela { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(232,217,192,.6); padding: 16px; overflow: auto; }
+  .card { background: var(--papel); border: 2px solid var(--borda); border-radius: 18px; padding: 20px; width: min(560px, 100%); box-shadow: 0 10px 40px rgba(60,40,20,.25); }
+  .card h1 { margin: 0 0 4px; font-size: 26px; } .card h1 span { color: #8a7a6a; font-weight: 400; }
+  .card h2 { margin: 0 0 10px; } .card h3 { margin: 14px 0 6px; font-size: 15px; }
+  .sub, .hint { color: #6a5a4a; } .hint { font-size: 13px; }
+  .levels { display: grid; gap: 8px; }
+  .levels button { display: flex; gap: 12px; align-items: center; text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 12px; }
+  .levels button b { font-size: 20px; color: var(--acento); min-width: 34px; }
+  .levels button:hover { border-color: var(--acento); }
+  .card ul { margin: 0; padding-left: 18px; } .palavras { columns: 2; }
+  #denovo { margin-top: 14px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; }
+</style>
+</head>
+<body>
+<canvas id="cena"></canvas>
+<div id="rotulos"></div>
+<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="som" aria-label="som">🔊</button></div>
+<div id="corrida" hidden><i></i><b hidden></b></div>
+<div id="balao" hidden></div>
+<div id="dialogo" hidden></div>
+<button id="acao" hidden>Pegar</button>
+<div id="inicio" class="tela"></div>
+<div id="fim" class="tela" hidden></div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

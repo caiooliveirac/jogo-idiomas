@@ -1,0 +1,70 @@
+// Robô que joga a aventura (T-04). Usado nos testes, no smoke headless e no vídeo (?bot=1).
+import { catchable, choose, grab, objectivePos, setTarget, visibleChoices, sayFree, type Game } from './game.ts'
+import { dist } from './map.ts'
+
+export interface BotOptions {
+  /** Escolhas erradas antes da certa em cada nó; com >0 também pega um barco errado. */
+  erros?: number
+  /** Faz as perguntas de curiosidade. */
+  perguntar?: boolean
+  /** Corre pelo braço errado do Bächle antes. */
+  bracoErrado?: boolean
+  /** Primeiro ignora a Lena, depois volta para ajudar. */
+  ignorar?: boolean
+  /** Vai à padaria antes de chegar perto da Lena. */
+  padariaPrimeiro?: boolean
+  /** Responde com texto livre em vez de tocar na opção. */
+  textoLivre?: boolean
+}
+
+export function botTick(g: Game, opt: BotOptions = {}) {
+  const s = g.state
+  if (s.phase === 'dialogo') {
+    const cs = visibleChoices(g)
+    const wrong = cs.find(c => !c.ok)
+    if (wrong && s.nodeMistakes < (opt.erros ?? 0)) return choose(g, wrong)
+    const info = cs.find(c => c.info)
+    if (info && opt.perguntar) return choose(g, info)
+    const ignore = cs.find(c => c.effect === 'ignorar')
+    if (ignore && opt.ignorar && !s.flags.includes('ignorou')) return choose(g, ignore)
+    const ok = cs.find(c => c.ok && !c.info && c.effect !== 'ignorar' && !c.set?.includes('rennen:nein'))
+    if (!ok) return
+    if (opt.textoLivre) { if (!sayFree(g, ok.de.replace(/[!?.,]/g, '').toLowerCase())) choose(g, ok); return }
+    return choose(g, ok)
+  }
+  if (s.phase === 'regata') {
+    const r = s.race!
+    if (catchable(g)) return void grab(g)
+    const aim = r.stuck ? r.mine.pos : { x: r.mine.pos.x - 1.5, z: r.mine.pos.z }
+    return setTarget(g, { x: aim.x, z: aim.z - 1.0 })
+  }
+  if (s.phase !== 'explorar') return
+
+  if (s.boat === 'fugindo' && (s.flags.includes('ajudando') || (s.flags.includes('ignorou') && s.flags.includes('reabriu')))) {
+    if (opt.ignorar && s.flags.includes('ignorou') && !s.flags.includes('reabriu')) return setTarget(g, s.lena)
+    if (opt.bracoErrado && !s.stats.wrongBranch && s.player.x > -26) return setTarget(g, { x: -28, z: 10.2 })
+    const real = s.boats.find(b => !b.decoy)
+    const decoy = (opt.erros ?? 0) > 0 ? s.boats.find(b => b.decoy && !b.checked) : undefined
+    const aim = decoy ?? real
+    if (!aim) return
+    if (catchable(g) === aim) return void grab(g)
+    return setTarget(g, { x: aim.pos.x + aim.dir.x * 1.2, z: aim.pos.z + aim.dir.z * 1.2 - (aim.dir.x ? 0.9 : 0) })
+  }
+  if (s.boat === 'fugindo' && s.flags.includes('ignorou')) {
+    // passeia um pouco antes de mudar de ideia
+    if (s.t < 25) return setTarget(g, { x: 6, z: -16 })
+    return setTarget(g, s.lena)
+  }
+  if (s.boat === 'antes' && opt.padariaPrimeiro && !s.flags.includes('padaria')) return setTarget(g, g.map.anchors.hug)
+  if (s.boat === 'devolvido' && s.flags.includes('padaria') && !s.flags.includes('reencontro')) return setTarget(g, g.map.anchors.start)
+  const p = objectivePos(g) ?? s.lena
+  if (!s.target || dist(s.target, p) > 0.5) setTarget(g, p)
+}
+
+export function runBot(g: Game, step: (g: Game, dt: number) => void, opt: BotOptions = {}, maxT = 600, dt = 1 / 30) {
+  while (g.state.phase !== 'fim' && g.state.t < maxT) {
+    botTick(g, opt)
+    step(g, dt)
+  }
+  return g.state
+}
