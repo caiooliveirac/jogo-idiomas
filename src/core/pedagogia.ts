@@ -914,9 +914,19 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
 
   const assists = cleanAssistList(o.assists)
   if (hintUsed && !assists.includes('seta')) assists.push('seta')
+  // Campos ausentes ou de tipo inesperado numa tentativa em andamento não
+  // constituem prova de que nunca houve ajuda/erro. Um reset limpo é o único
+  // estado "não iniciada" elegível a uma nova primeira tentativa.
+  const completeAttempt = validStage &&
+    typeof o.inspectedSource === 'boolean' &&
+    Array.isArray(o.inspectedTargets) && o.inspectedTargets.every(t => typeof t === 'string') &&
+    typeof o.hintUsed === 'boolean' &&
+    typeof o.wrongAttempts === 'number' && Number.isInteger(o.wrongAttempts) && o.wrongAttempts >= 0 &&
+    typeof o.writtenSeen === 'boolean' &&
+    Array.isArray(o.assists) && o.assists.every(a => ASSISTS.includes(a as Assist))
   if (
-    stage === 'fonte-aberta' &&
-    (!validStage || !Array.isArray(o.assists) || o.assists.some(a => !ASSISTS.includes(a as Assist)))
+    (stage === 'fonte-aberta' || stage === 'nao-iniciada') &&
+    (!completeAttempt || (stage === 'nao-iniciada' && (inspectedSource || Boolean(chosenTargetId))))
   ) {
     if (!assists.includes('escolha-guiada')) assists.push('escolha-guiada')
   }
@@ -925,7 +935,7 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
   let writtenSeen: boolean | undefined
   if (stage === 'nao-iniciada') {
     writtenSeen = false
-  } else if (hintUsed || o.writtenSeen === true) {
+  } else if (hasTextHelp || inspectedSource || inspectedTargets.length > 0 || o.writtenSeen === true) {
     writtenSeen = true
   } else if (o.writtenSeen === false) {
     writtenSeen = false
@@ -960,8 +970,8 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
     hintUsed,
     wrongAttempts,
     wrongArrivals,
-    firstTry: validStage && o.firstTry === true && wrongAttempts === 0,
-    resolvedFirstTry: validStage && resolved && o.resolvedFirstTry === true && wrongAttempts === 0,
+    firstTry: completeAttempt && o.firstTry === true && wrongAttempts === 0,
+    resolvedFirstTry: completeAttempt && resolved && o.resolvedFirstTry === true && wrongAttempts === 0,
     assists,
     ...(audioVerified ? { audioVerified } : {}),
     writtenSeen,

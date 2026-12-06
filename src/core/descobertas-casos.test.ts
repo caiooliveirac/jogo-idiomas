@@ -17,6 +17,7 @@ import {
   consultDiscoveryWord,
   discoveryEvidenceChallenge,
   discoveryLexiconForLang,
+  discoveryTargetPosition,
   inspectDiscoverySource,
   inspectDiscoveryTarget,
   openDiscovery,
@@ -161,14 +162,14 @@ describe('caminhabilidade real, distâncias seguras e rotas pedestres em Freibur
     }
 
     for (const target of klara.targets) {
-      expect(isBlocked(map, target.at), `${target.id} bloqueado`).toBe(false)
-      const fromSource = walkingRoute(map, klara.sourcePoint.at, target.at)
+      expect(isBlocked(map, discoveryTargetPosition(target, map)), `${target.id} bloqueado`).toBe(false)
+      const fromSource = walkingRoute(map, klara.sourcePoint.at, discoveryTargetPosition(target, map))
       expect(fromSource.length).toBeGreaterThan(0)
-      expect(dist(fromSource[fromSource.length - 1], target.at)).toBeLessThan(0.01)
+      expect(dist(fromSource[fromSource.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
 
-      const fromStart = walkingRoute(map, map.anchors.start, target.at)
+      const fromStart = walkingRoute(map, map.anchors.start, discoveryTargetPosition(target, map))
       expect(fromStart.length).toBeGreaterThan(0)
-      expect(dist(fromStart[fromStart.length - 1], target.at)).toBeLessThan(0.01)
+      expect(dist(fromStart[fromStart.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
     }
   })
 
@@ -192,17 +193,17 @@ describe('caminhabilidade real, distâncias seguras e rotas pedestres em Freibur
     expect(dist(quaiIll.at, estojo.at)).toBeGreaterThan(TALK_RADIUS + 1)
 
     for (const target of camille.targets) {
-      expect(isBlocked(map, target.at), `${target.id} bloqueado`).toBe(false)
+      expect(isBlocked(map, discoveryTargetPosition(target, map)), `${target.id} bloqueado`).toBe(false)
       for (const npc of content.npcs) {
-        expect(dist(target.at, npc.at)).toBeGreaterThan(TALK_RADIUS + 1)
+        expect(dist(discoveryTargetPosition(target, map), npc.at)).toBeGreaterThan(TALK_RADIUS + 1)
       }
-      const fromSource = walkingRoute(map, camille.sourcePoint.at, target.at)
+      const fromSource = walkingRoute(map, camille.sourcePoint.at, discoveryTargetPosition(target, map))
       expect(fromSource.length).toBeGreaterThan(0)
-      expect(dist(fromSource[fromSource.length - 1], target.at)).toBeLessThan(0.01)
+      expect(dist(fromSource[fromSource.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
 
-      const fromStart = walkingRoute(map, map.anchors.start, target.at)
+      const fromStart = walkingRoute(map, map.anchors.start, discoveryTargetPosition(target, map))
       expect(fromStart.length).toBeGreaterThan(0)
-      expect(dist(fromStart[fromStart.length - 1], target.at)).toBeLessThan(0.01)
+      expect(dist(fromStart[fromStart.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
     }
   })
 })
@@ -228,7 +229,7 @@ describe('fluxo completo A1/A2/B1, efeitos reais compatíveis com PR #46 e isola
           expect(pick.rewardGranted).toBe(true)
 
           const target = def.targets.find(t => t.id === variant.correctTargetId)!
-          g.state.player = { ...target.at }
+          g.state.player = discoveryTargetPosition(target, g.map)
           const arrival = confirmDiscoveryArrival(g, def)
           expect(arrival.ok).toBe(true)
           expect(arrival.stage).toBe('concluida')
@@ -387,6 +388,7 @@ describe('fluxo completo A1/A2/B1, efeitos reais compatíveis com PR #46 e isola
             for (const prod of variant.producoes[level]) {
               const gp = newGame(city.content, city.map, level, { now: 3000 }, rpg)
               openDiscovery(gp, def, { variantId: variant.id })
+              inspectDiscoverySource(gp, def)
               const res = submitDiscoveryProduction(gp, def, prod, input)
               expect(res.ok, `${def.id}/${variant.id}/${level}/${input}: "${prod}" falhou`).toBe(true)
               expect(res.rejectedAsCopy).toBe(false)

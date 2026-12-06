@@ -12,6 +12,7 @@ import {
   discoveryEvidenceChallenge,
   discoveryLexiconForLang,
   discoveryPointPosition,
+  discoveryTargetPosition,
   getActiveDiscoveryVariant,
   inspectDiscoverySource,
   inspectDiscoveryTarget,
@@ -41,7 +42,7 @@ import type { Evidence } from '../core/pedagogia.ts'
 import type { Level, LevelTuning, Word } from '../core/types.ts'
 import { renderEvidenceCard } from './missao.ts'
 import { langDisplayName } from './pedagogia-bridge.ts'
-import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
+import { esc, renderVocabText, type OpenVocabRequest, type VocabControllerDeps } from './vocab.ts'
 
 const SAFE_SVG_ATTR_SET = new Set<string>(ALLOWED_DISCOVERY_SVG_ATTRS)
 const SAFE_SVG_PATH_RE = /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s+-]+$/
@@ -539,7 +540,9 @@ export interface DiscoverySpeechRecognition {
   interimResults: boolean
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
   onend: (() => void) | null
+  onerror?: (() => void) | null
   start(): void
+  abort?(): void
 }
 
 type SpeechCtor = new () => DiscoverySpeechRecognition
@@ -581,6 +584,28 @@ export interface DiscoveryController {
   isOpen(): boolean
 }
 
+/** Mesmos callbacks do painel único usados por main e pelos testes sem navegador. */
+export function discoveryVocabCallbacks(
+  g: Game, discovery: DiscoveryDef, persist: () => void,
+): Pick<VocabControllerDeps, 'onLookup' | 'onSave' | 'onRevealTranslation'> {
+  return {
+    onLookup(req) {
+      const entry = consultDiscoveryWord(g, discovery, req.word, req.context, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
+      persist()
+      return entry
+    },
+    onSave(req) {
+      const result = saveDiscoveryWord(g, discovery, req.word, req.context)
+      persist()
+      return result
+    },
+    onRevealTranslation(req) {
+      if (!req.retrospectivo) revealDiscoveryGloss(g, discovery)
+      persist()
+    },
+  }
+}
+
 export function createDiscoveryController(deps: DiscoveryControllerDeps): DiscoveryController {
   let active: {
     discovery: DiscoveryDef
@@ -593,6 +618,18 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
     notice?: string
   } | null = null
   let listOpen = false
+  let recognition: DiscoverySpeechRecognition | null = null
+
+  function stopRecognition() {
+    const rec = recognition
+    recognition = null
+    if (!rec) return
+    rec.onend?.()
+    rec.onresult = null
+    rec.onend = null
+    rec.onerror = null
+    try { rec.abort?.() } catch { /* reconhecimento já encerrado */ }
+  }
 
   function audioCtx(): DiscoveryAudioContext {
     return {
@@ -608,6 +645,7 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
   }
 
   function close() {
+    stopRecognition()
     active = null
     listOpen = false
     deps.container.hidden = true
@@ -625,7 +663,7 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
         const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
         close()
         if (!pt) return
-        const pos = pt.target ? pt.target.at : discoveryPointPosition(pt.point, g.city, g.map)
+        const pos = pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map)
         deps.onWalkTo(pos)
       }
     })
@@ -635,7 +673,7 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
       b.onclick = () => {
         const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
         if (pt?.mode === 'arrival' && pt.target) {
-          if (dist(g.state.player, pt.target.at) <= TALK_RADIUS) openArrival(def, pt.target)
+          if (dist(g.state.player, discoveryTargetPosition(pt.target, g.map)) <= TALK_RADIUS) openArrival(def, pt.target)
           else openDiscovery(def, def.sourcePoint, 'discovered-wait-arrival')
         } else {
           openDiscovery(def, pt?.point, pt?.mode)
@@ -645,6 +683,7 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
   }
 
   function paintList() {
+    stopRecognition()
     deps.onOpen?.()
     const g = deps.getGame()
     if (!g) return close()
@@ -682,6 +721,7 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
   }
 
   function paintDiscovery() {
+    stopRecognition()
     const g = deps.getGame()
     if (!g || !active) return close()
     const { discovery, mode } = active
@@ -734,7 +774,7 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
         const dest = activeDiscoveryDestination(discovery, g.state.discoveries[discovery.id])
         close()
         if (!dest) return
-        if (dest.cityId === g.city.id) deps.onWalkTo(dest.target.at)
+        if (dest.cityId === g.city.id) deps.onWalkTo(discoveryTargetPosition(dest.target, g.map))
         else deps.onWalkToStation()
       }
     })
@@ -806,6 +846,7 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
           active.arrivalWrongFeedback = res.feedback
           active.notice = undefined
         } else if (res.tooFar) {
+          active.mode = 'discovered-wait-arrival'
           active.notice = 'Aproxime-se do marco na praça para confirmar a chegada.'
         }
         paintDiscovery()
@@ -816,21 +857,8 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
         if (!active) return
         resetDiscoveryForNextVariant(g, discovery)
         deps.onPersist()
-        active.revealedGloss.clear()
-        active.showHint = false
-        active.arrivalTarget = undefined
-        active.arrivalWrongFeedback = undefined
-        active.productionError = undefined
-        if (discovery.sourcePoint.cityId === g.city.id) {
-          openDiscoveryInGame(g, discovery)
-          deps.onPersist()
-          active.mode = 'source'
-          active.notice = 'Nova variante sorteada mantendo os destinos nas mesmas posições!'
-        } else {
-          active.mode = 'need-source'
-          active.notice = 'Nova variante pronta! Volte à fonte inicial para começar.'
-        }
-        paintDiscovery()
+        // Outra variante começa na fonte, não no marco que acabamos de visitar.
+        openDiscovery(discovery, discovery.sourcePoint)
       }
     })
 
@@ -851,28 +879,50 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
 
     deps.container.querySelectorAll<HTMLButtonElement>('[data-discovery-action="mic"]').forEach(mic => {
       mic.onclick = () => {
-        if (!active) return
-        const rec = deps.createSpeechRecognition ? deps.createSpeechRecognition() : defaultSpeechRecognitionFactory()
-        if (!rec) return
+        if (!active || recognition) return
+        const session = active
+        const variantId = g.state.discoveries[discovery.id]?.variantId
+        const level = g.state.level
+        const current = () => active === session && active.mode === 'source' && deps.getGame() === g &&
+          g.state.level === level && g.state.discoveries[discovery.id]?.variantId === variantId &&
+          g.state.discoveries[discovery.id]?.stage === 'fonte-aberta'
+        const failed = () => {
+          if (!current()) return
+          session.notice = 'Microfone indisponível. Tente novamente ou envie sua resposta escrita.'
+          paintDiscovery()
+        }
+        let rec: DiscoverySpeechRecognition | null
+        try {
+          rec = deps.createSpeechRecognition ? deps.createSpeechRecognition() : defaultSpeechRecognitionFactory()
+        } catch { failed(); return }
+        if (!rec) { failed(); return }
+        recognition = rec
         deps.onOpen?.()
         rec.lang = speechLangFor(discovery.lang)
         rec.interimResults = false
         mic.classList?.add('on')
         rec.onresult = e => {
+          if (recognition !== rec || !current()) return
           const transcript = e.results?.[0]?.[0]?.transcript ?? ''
           if (transcript.trim()) {
             deps.onOpen?.()
             handleProductionSubmit(g, discovery, transcript, 'fala')
           }
         }
-        rec.onend = () => { mic.classList?.remove('on') }
-        rec.start()
+        rec.onend = () => {
+          if (recognition === rec) recognition = null
+          mic.classList?.remove('on')
+        }
+        rec.onerror = () => { if (recognition === rec) failed() }
+        try { rec.start() } catch { failed() }
       }
     })
 
     // Palavras tocáveis integradas ao painel único de vocabulário (#vocab-painel)
     deps.container.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => {
       b.onclick = () => {
+        // Não aceitar resultado tardio de fala por cima do painel de ajuda.
+        stopRecognition()
         const lineHost = b.closest?.<HTMLElement>('[data-vocab-lang]')
         const lang = lineHost?.dataset.vocabLang || discovery.lang
         const lex = discoveryLexiconForLang(discovery, lang, g.city.lexicon, g.city.lang)
@@ -908,9 +958,9 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
     const prog = g.state.discoveries[discovery.id]
     const targetPoint = point ?? activeDiscoveryPointInCity(discovery, prog, g.city.id)?.point ?? discovery.sourcePoint
     const resolvedMode = forceMode ?? resolveDiscoveryViewMode(discovery, prog, targetPoint)
-    const mode: DiscoveryViewMode = resolvedMode === 'source' && discovery.sourcePoint.cityId !== g.city.id
-      ? 'need-source'
-      : resolvedMode
+    const nearSource = discovery.sourcePoint.cityId === g.city.id &&
+      dist(g.state.player, discoveryPointPosition(discovery.sourcePoint, g.city, g.map)) <= TALK_RADIUS
+    const mode: DiscoveryViewMode = resolvedMode === 'source' && !nearSource ? 'need-source' : resolvedMode
     let notice: string | undefined
 
     if (mode === 'source') {
@@ -924,6 +974,11 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
       : mode === 'arrival'
         ? activeDiscoveryDestination(discovery, g.state.discoveries[discovery.id])?.target
         : undefined
+
+    if (mode === 'arrival' && arrivalTarget) {
+      openArrival(discovery, arrivalTarget)
+      return
+    }
 
     active = {
       discovery,
@@ -959,6 +1014,12 @@ export function createDiscoveryController(deps: DiscoveryControllerDeps): Discov
         productionError: undefined,
       }
       paintDiscovery()
+      return
+    }
+
+    if (!discovery.targets.some(t => t.id === target.id) ||
+        targetCityIdOf(discovery, target) !== g.city.id || dist(g.state.player, discoveryTargetPosition(target, g.map)) > TALK_RADIUS) {
+      openDiscovery(discovery, discovery.sourcePoint, 'discovered-wait-arrival')
       return
     }
 

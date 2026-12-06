@@ -2,7 +2,7 @@
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { DISCOVERIES } from '../content/descobertas/index.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
-import { discoveryRewardFlags, restoreDiscoveries, type DiscoveryDef } from '../core/descobertas.ts'
+import { discoveryChallengeId, discoveryRewardFlags, restoreDiscoveries, type DiscoveryDef } from '../core/descobertas.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
@@ -278,17 +278,20 @@ export function resetCityVisit(
   const kept = [...new Set([
     ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:')) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
-    ...discoveryRewardFlags(discoveriesCatalog, next.discoveries, key),
+    ...discoveryRewardFlags(discoveriesCatalog, next.discoveries, key, previous?.flags),
   ])]
-  if (kept.length) {
-    const challengeId = 'strasbourg-theo-bis'
+  // O progresso das descobertas sobrevive à visita, logo suas evidências e
+  // referências ao vocabulário também devem sobreviver (inclusive fonte aberta).
+  const preservedChallenges = new Set(['strasbourg-theo-bis', ...discoveriesCatalog.map(discoveryChallengeId)])
+  if (kept.length || previous) {
     next.progresso[key] = sanitizeCityProgress({
       flags: kept,
-      evidence: (previous?.evidence ?? []).filter(e => e.challengeId === challengeId),
-      challengeAssists: { [challengeId]: previous?.challengeAssists?.[challengeId] ?? [] },
-      savedByChallenge: { [challengeId]: previous?.savedByChallenge[challengeId] ?? [] },
-      choiceReasons: { [challengeId]: previous?.choiceReasons[challengeId] },
+      evidence: (previous?.evidence ?? []).filter(e => preservedChallenges.has(e.challengeId)),
+      challengeAssists: Object.fromEntries(Object.entries(previous?.challengeAssists ?? {}).filter(([id]) => preservedChallenges.has(id))),
+      savedByChallenge: Object.fromEntries(Object.entries(previous?.savedByChallenge ?? {}).filter(([id]) => preservedChallenges.has(id))),
+      choiceReasons: Object.fromEntries(Object.entries(previous?.choiceReasons ?? {}).filter(([id]) => preservedChallenges.has(id))),
     })
+    if (!hasCityProgressData(next.progresso[key])) delete next.progresso[key]
   }
   else delete next.progresso[key]
   if (next.world) {

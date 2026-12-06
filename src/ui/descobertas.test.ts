@@ -684,6 +684,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onOpen: () => { audioStops++ },
     })
 
+    g.state.player = { ...fixtureDe.sourcePoint.at }
     ctrl.openDiscovery(fixtureDe)
     expect(ctrl.isOpen()).toBe(true)
     expect(audioStops).toBe(1)
@@ -716,6 +717,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
     expect(dist(g.state.player, fixtureDe.targets[0].at)).toBeLessThan(0.5)
 
     // Abre no marco errado -> erro recuperável sem concluir e botão para o destino certo
+    g.state.player = { ...fixtureDe.targets[1].at }
     ctrl.openArrival(fixtureDe, fixtureDe.targets[1])
     expect(g.state.discoveries[fixtureDe.id].stage).toBe('destino-descoberto')
     expect(g.state.discoveries[fixtureDe.id].wrongArrivals).toBe(1)
@@ -723,6 +725,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
     expect(panel.innerHTML).toContain('Ir até Steinbrunnen')
 
     // Abre no marco certo e confirma chegada -> conclui com evidências e botão Testar outra variante
+    g.state.player = { ...fixtureDe.targets[0].at }
     ctrl.openArrival(fixtureDe, fixtureDe.targets[0])
     expect(panel.innerHTML).toContain('data-discovery-action="confirm-arrival"')
     panel.click('confirm-arrival', { target: 'alvo-fonte' })
@@ -734,7 +737,10 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
     // Troca para a próxima variante mantendo posições fixas [0, 1, 2]
     panel.click('next-variant')
     expect(g.state.discoveries[fixtureDe.id].variantId).toBe('var-torre')
-    expect(g.state.discoveries[fixtureDe.id].stage).toBe('fonte-aberta')
+    expect(g.state.discoveries[fixtureDe.id].stage).toBe('nao-iniciada')
+    expect(panel.innerHTML).toContain('data-discovery-action="goto-source"')
+    g.state.player = { ...fixtureDe.sourcePoint.at }
+    ctrl.openDiscovery(fixtureDe)
     const positionsAfter = [...panel.innerHTML.matchAll(/data-target-pos="(\d+)" data-target-id="([^"]+)"/g)]
       .map(m => [m[1], m[2]])
     expect(positionsAfter).toEqual([
@@ -745,6 +751,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
     // Recompensas da 2ª variante não duplicam XP
     panel.click('inspect-source')
     panel.click('choose-target', { target: 'alvo-torre' })
+    g.state.player = { ...fixtureDe.targets[1].at }
     ctrl.openArrival(fixtureDe, fixtureDe.targets[1])
     panel.click('confirm-arrival', { target: 'alvo-torre' })
     expect(g.state.hero.xp).toBe(xpBeforeReplay)
@@ -766,6 +773,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onWalkToStation: () => {},
       onOpenVocab: () => {},
     })
+    gGloss.state.player = { ...fixtureDe.sourcePoint.at }
     cGloss.openDiscovery(fixtureDe)
     pGloss.click('inspect-source')
     pGloss.click('reveal-gloss')
@@ -787,6 +795,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onWalkToStation: () => {},
       onOpenVocab: () => {},
     })
+    gHint.state.player = { ...fixtureDe.sourcePoint.at }
     cHint.openDiscovery(fixtureDe)
     pHint.click('inspect-source')
     pHint.click('request-hint')
@@ -813,6 +822,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
         consultDiscoveryWord(gVocab, req.discovery!, req.word, req.context, false, Boolean(req.retrospectivo))
       },
     })
+    gVocab.state.player = { ...fixtureDe.sourcePoint.at }
     cVocab.openDiscovery(fixtureDe)
     pVocab.click('inspect-source')
     pVocab.clickVocab('die Granitstufen')
@@ -846,6 +856,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onWalkToStation: () => {},
       onOpenVocab: () => {},
     })
+    gWrite.state.player = { ...fixtureDe.sourcePoint.at }
     cWrite.openDiscovery(fixtureDe)
     pWrite.click('inspect-source')
     // Cópia literal da tela é rejeitada de forma recuperável
@@ -869,7 +880,9 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onWalkToStation: () => {},
       onOpenVocab: () => {},
     })
+    gWriteClean.state.player = { ...fixtureDe.sourcePoint.at }
     cWriteClean.openDiscovery(fixtureDe)
+    pWriteClean.click('inspect-source')
     pWriteClean.submitProduction('Die Chronik beschreibt den Brunnen am Ostbogen.')
     expect(gWriteClean.state.discoveries[fixtureDe.id].stage).toBe('destino-descoberto')
     expect(gWriteClean.state.discoveries[fixtureDe.id].resolvedMode).toBe('escrita')
@@ -906,8 +919,10 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onWalkToStation: () => {},
       onOpenVocab: () => {},
     })
+    gSpeak.state.player = { ...fixtureDe.sourcePoint.at }
     cSpeak.openDiscovery(fixtureDe)
     expect(pSpeak.innerHTML).toContain('data-discovery-action="mic"')
+    pSpeak.click('inspect-source')
     pSpeak.click('mic')
     expect(lastRec!.lang).toBe('de-DE')
     expect(gSpeak.state.discoveries[fixtureDe.id].stage).toBe('destino-descoberto')
@@ -932,6 +947,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onWalkToStation: () => {},
       onOpenVocab: () => {},
     })
+    gA1.state.player = { ...fixtureDe.sourcePoint.at }
     ctrl.openDiscovery(fixtureDe)
     expect(panel.innerHTML).toContain('<svg class="descoberta-svg"')
     ctrl.close()
@@ -955,6 +971,7 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
     openDiscovery(g, fixtureDe, { variantId: 'var-fonte' })
     inspectDiscoverySource(g, fixtureDe)
     submitDiscoveryChoice(g, fixtureDe, 'alvo-fonte')
+    g.state.player = { ...fixtureDe.targets[0].at }
     confirmDiscoveryArrival(g, fixtureDe, 'alvo-fonte')
     g.state.hero.money = 0
 
@@ -977,6 +994,7 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
     openDiscovery(g, fixtureDe, { variantId: 'var-fonte' })
     inspectDiscoverySource(g, fixtureDe)
     submitDiscoveryChoice(g, fixtureDe, 'alvo-fonte')
+    g.state.player = { ...fixtureDe.targets[0].at }
     confirmDiscoveryArrival(g, fixtureDe, 'alvo-fonte')
     captureMemory(mem, g)
 
