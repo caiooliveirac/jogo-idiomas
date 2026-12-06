@@ -14,3 +14,6 @@ A lista alemã grafa ß como ss (`heissen`, `gross`); a busca de posto aceita as
 Alemão: listas de palavras do Goethe-Institut (A1 cerca de 650 entradas, metade delas ativa; A2 cerca de 1300 unidades).
 Francês: Milton e Alexiou (2009), teste X-Lex sobre os 5000 lemas mais comuns (A1 1160, A2 1650, B1 2422).
 São medidas diferentes e nenhuma é meta do jogo nem certificado.
+
+`src/content/nivelamento.ts` (no pacote do jogo): 24 palavras por faixa de 1000 lemas (até 5000) e palavras inventadas,
+sorteadas uma vez dos mesmos pacotes e revisadas à mão. A tela do teste mostra o crédito do wordfreq (CC BY-SA 4.0).

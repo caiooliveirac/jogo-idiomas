@@ -18,6 +18,8 @@ import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedW
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
+import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento } from '../core/nivelamento.ts'
+import { NIVELAMENTO } from '../content/nivelamento.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 
@@ -86,8 +88,37 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     ${showContinue ? `<button type="button" class="inicio-continuar alvo-toque" data-start-action="continue" data-l="${continueLevel}">${esc(continueLabel)}</button>` : ''}
     <p class="sub">${levelPrompt}</p>
     <div class="levels">${LEVELS.map(l => `<button type="button" class="${opts.savedLevel === l ? 'on' : ''}" data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}${opts.savedLevel === l ? ' (nível salvo)' : ''}</small></button>`).join('')}</div>
+    ${NIVELAMENTO[opts.lang] ? `<button type="button" class="inicio-nivelar alvo-toque" data-start-action="nivelar">Não sei meu nível · teste rápido de palavras (2 min)</button>` : ''}
     ${opts.hasProgress ? `<button type="button" class="inicio-novavisita alvo-toque" data-start-action="new-visit" data-l="${continueLevel}">Nova visita (rejogar ${esc(mainTitle)} mantendo perfil e vocabulário)</button>` : ''}
     <p class="hint">Toque no chão para andar. Arraste para olhar ao redor. No teclado, ande com WASD ou as setas e use espaço para pegar ou empurrar.</p>
+  </div>`
+}
+
+/** Função pura: o teste de nivelamento (P-42). Cada palavra é um botão que liga e desliga. */
+export function renderNivelamentoHtml(itens: readonly ItemNivelamento[], marcadas: ReadonlySet<string>, lang: string): string {
+  const langName = langDisplayName(lang)
+  return `<div class="card nivelamento" role="dialog" aria-label="Teste rápido de palavras">
+    <h2>Que palavras de ${esc(langName)} você conhece?</h2>
+    <p class="sub">Toque nas que você sabe o que significam. Algumas foram inventadas: deixe essas de fora.</p>
+    <div class="niv-grade">${itens.map(i => `<button type="button" class="niv-palavra alvo-toque${marcadas.has(i.palavra) ? ' on' : ''}" data-niv="${esc(i.palavra)}" aria-pressed="${marcadas.has(i.palavra)}" lang="${esc(lang)}">${esc(i.palavra)}</button>`).join('')}</div>
+    <div class="niv-acoes">
+      <button type="button" class="inicio-continuar alvo-toque" data-niv-action="pronto">Pronto (${marcadas.size} marcada${marcadas.size === 1 ? '' : 's'})</button>
+      <button type="button" class="inicio-novavisita alvo-toque" data-niv-action="voltar">Voltar e escolher sozinho</button>
+    </div>
+    <p class="hint">Formato X-Lex (Meara e Milton). Frequência: wordfreq, CC BY-SA 4.0.</p>
+  </div>`
+}
+
+/** Função pura: o resultado, sempre como sugestão do jogo; o jogador ainda escolhe o nível. */
+export function renderResultadoNivelamentoHtml(r: ResultadoNivelamento, lang: string): string {
+  const langName = langDisplayName(lang)
+  return `<div class="card nivelamento" role="dialog" aria-label="Sugestão de nível">
+    <h2>Sugestão: começar em ${r.nivel}</h2>
+    <p>Estimativa do jogo: você reconhece cerca de <b>${r.estimativa.toLocaleString('pt-BR')}</b> das 5.000 palavras mais comuns do ${esc(langName)}.</p>
+    ${r.duvidoso ? `<p class="aviso-niv">Você marcou ${r.falsasMarcadas} palavras inventadas, então a estimativa vale pouco. Se quiser, refaça marcando só as que sabe o que significam.</p>` : ''}
+    <p class="sub">É uma estimativa do jogo, não um certificado. Dá para trocar de nível depois, sem perder nada.</p>
+    <div class="levels">${LEVELS.map(l => `<button type="button" class="${l === r.nivel ? 'on' : ''}" data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}${l === r.nivel ? ' (sugerido)' : ''}</small></button>`).join('')}</div>
+    <button type="button" class="inicio-novavisita alvo-toque" data-niv-action="refazer">Refazer o teste</button>
   </div>`
 }
 
@@ -95,9 +126,7 @@ export function startScreen(
   opts: StartScreenOpts & { onStart: (l: Level) => void; onNewVisit?: (l: Level) => void },
 ) {
   const el = $('#inicio')
-  el.innerHTML = renderStartScreenHtml(opts)
-  el.hidden = false
-  el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => {
+  const ligarNiveis = () => el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => {
     b.onclick = () => {
       const level = (b.dataset.l as Level) || opts.savedLevel || 'A1'
       el.hidden = true
@@ -105,6 +134,38 @@ export function startScreen(
       else opts.onStart(level)
     }
   })
+  const inicio = () => {
+    el.innerHTML = renderStartScreenHtml(opts)
+    ligarNiveis()
+    el.querySelector<HTMLButtonElement>('[data-start-action="nivelar"]')?.addEventListener('click', () => nivelar())
+  }
+  const nivelar = () => {
+    const banco = NIVELAMENTO[opts.lang]
+    if (!banco) return
+    const itens = montarTeste(banco, Date.now())
+    const marcadas = new Set<string>()
+    const pintar = () => {
+      el.innerHTML = renderNivelamentoHtml(itens, marcadas, opts.lang)
+      el.querySelectorAll<HTMLButtonElement>('[data-niv]').forEach(b => b.onclick = () => {
+        const w = b.dataset.niv!
+        if (marcadas.has(w)) marcadas.delete(w)
+        else marcadas.add(w)
+        b.classList.toggle('on', marcadas.has(w))
+        b.setAttribute('aria-pressed', String(marcadas.has(w)))
+        const pronto = el.querySelector<HTMLButtonElement>('[data-niv-action="pronto"]')
+        if (pronto) pronto.textContent = `Pronto (${marcadas.size} marcada${marcadas.size === 1 ? '' : 's'})`
+      })
+      el.querySelector<HTMLButtonElement>('[data-niv-action="voltar"]')!.onclick = inicio
+      el.querySelector<HTMLButtonElement>('[data-niv-action="pronto"]')!.onclick = () => {
+        el.innerHTML = renderResultadoNivelamentoHtml(pontuar(itens, marcadas, opts.lang), opts.lang)
+        ligarNiveis()
+        el.querySelector<HTMLButtonElement>('[data-niv-action="refazer"]')!.onclick = nivelar
+      }
+    }
+    pintar()
+  }
+  inicio()
+  el.hidden = false
 }
 
 /** Função pura: devolve desafios já concluídos na cidade (para pré-popular `seenChallenges` na restauração). */
