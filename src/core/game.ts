@@ -2,6 +2,7 @@
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { proximoObjetivo } from './caderno.ts'
+import { ELO_NOME, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados } from './elos.ts'
 import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
@@ -198,7 +199,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
 }
 
-const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f)))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f)))
 const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
@@ -446,6 +447,23 @@ function closeDialog(g: Game, near: string) {
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
+  const eloAntes = eloDe(pontosDemonstrados(s.profile, g.city.lang))
+  try { escolher(g, choice, ownWords, input) } finally { conferirElosEMedalhas(g, eloAntes) }
+}
+
+/** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */
+function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
+  const s = g.state
+  const eloAgora = eloDe(pontosDemonstrados(s.profile, g.city.lang))
+  if (eloAgora !== eloAntes) push(g, [{ kind: 'level', text: `Elo de ${g.city.lang === 'fr' ? 'francês' : g.city.lang === 'de' ? 'alemão' : g.city.lang}: ${ELO_NOME[eloAgora]}!` }])
+  for (const m of g.rpg.medalhas ?? []) {
+    const item = `medalha-${m.id}`
+    if (!s.hero.collection.includes(item) && has(s, m.quando)) award(g, { collect: item })
+  }
+}
+
+function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
+  const s = g.state
   s.memoryRevision++
   s.nodeText.push(...visibleChoices(g).map(c => c.de))
   const nodeId = s.node

@@ -1,3 +1,4 @@
+import type { Medalha } from './elos.ts'
 // Núcleo RPG reaproveitável (sem DOM): herói, nível, atributos de jogo,
 // dinheiro, inventário, coleções, amizades, profissões (jobs) e skills. Vale para todas as cidades.
 // Atenção: nível/XP/stats aqui são progressão de RPG e NÃO proficiência linguística demonstrada
@@ -17,7 +18,13 @@ export interface ItemProvenance {
   note?: string
 }
 
-export interface RpgCatalog { jobs: JobDef[]; skills: SkillDef[]; items: ItemDef[] }
+export interface RpgCatalog {
+  jobs: JobDef[]
+  skills: SkillDef[]
+  items: ItemDef[]
+  /** Medalhas de surpresa (vault specs/elos-e-conquistas.md): cada uma é um item `medalha-<id>` na coleção. */
+  medalhas?: Medalha[]
+}
 
 export interface Hero {
   level: number
