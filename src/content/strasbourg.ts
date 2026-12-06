@@ -1,7 +1,9 @@
 // Conteúdo da 2ª cidade (Strasbourg): mesma engine, idioma francês, mapa próprio.
 // Mantém apenas Madame Roux em `npcs` e usa o estojo de acordeão em `spots` para não duplicar Théo com o PR #46.
-import type { Choice, CityContent, Dialog, FlagCond, Line, MotifCue } from '../core/types.ts'
+import { HENRI } from './strasbourg-henri.ts'
+import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } from '../core/types.ts'
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
+import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -727,6 +729,12 @@ const B1: Dialog = {
   },
 }
 
+/** Junta a missão da dedicatória e os ecos do Théo (linhas a mais no estojo depois do bis). */
+const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...DEDICACE[n],
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n]] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -735,7 +743,22 @@ export const strasbourg: CityContent = {
   lang: 'fr',
   challenges: [DESAFIO_ROUX, DESAFIO_THEO_BIS],
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
-  npcs: [{ id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true }],
+  npcs: [{
+    id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true,
+    // A dedicatória do bis do Théo (strasbourg-dedicace.ts) passa na frente do croissant: comprar encerra o dia
+    // ("fim") e a visita nova só guarda as flags `theo:*` (resetCityVisit), por isso o fio usa `theo:roux:*`.
+    capitulos: [
+      { node: 'roux_dedicace', if: 'theo:dedicatoria:roux', done: 'theo:roux:recu', antes: true },
+      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:mot-lu'], done: 'theo:roux:apres', antes: true },
+      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:surprise-vue'], done: 'theo:roux:apres', antes: true },
+      { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
+      { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
+    ],
+  },
+  // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
+  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
+  { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
+  ],
   spots: [
     {
       id: 'estojo-ill',
@@ -745,6 +768,8 @@ export const strasbourg: CityContent = {
       speaker: 'theo',
       doneFlag: 'theo:bis-concluido',
       entries: [
+        { node: 'theo_mot', if: ['theo:roux:mot', '!theo:roux:mot-lu'] },
+        { node: 'theo_surprise', if: ['theo:roux:surprise', '!theo:roux:surprise-vue'] },
         { node: 'theo_pos_bis', if: 'theo:bis-concluido' },
         { node: 'theo_bis_retorno', if: ['theo:estilo-valsa', 'theo:ouviu'] },
         { node: 'theo_bis_retorno', if: ['theo:estilo-alegre', 'theo:ouviu'] },
@@ -754,8 +779,16 @@ export const strasbourg: CityContent = {
       ],
     },
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo' },
-  dialog: { A1, A2, B1 },
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris' },
+  memoria: ['henri:', 'joris:'],
+  fios: [
+    { id: 'lettre', titulo: 'A carta do Joris', abre: 'pista:strassburg', etapas: [
+      { feito: 'henri:lettre', objetivo: 'Entregue a carta ao Henri, o bouquiniste', onde: 'perto da estação, junto ao balcão das encomendas' },
+      { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
+      { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
+    ] },
+  ],
+  dialog: { A1: { ...comDedicatoria('A1', A1), ...HENRI.A1 }, A2: { ...comDedicatoria('A2', A2), ...HENRI.A2 }, B1: { ...comDedicatoria('B1', B1), ...HENRI.B1 } },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -766,6 +799,13 @@ export const strasbourg: CityContent = {
     { de: 'bonjour', pt: 'bom dia', re: 'bonjour' },
     { de: 'le croissant', pt: 'o croissant', re: 'croissant' },
     { de: 'merci', pt: 'obrigado', re: 'merci' },
+    { de: 'la lettre', pt: 'a carta', re: 'lettre' },
+    { de: 'le toit', pt: 'o telhado', re: '\\btoit\\b' },
+    { de: 'bienvenue', pt: 'bem-vindo', re: '[Bb]ienvenue' },
+    { de: 'le cahier', pt: 'o caderno', re: 'cahier' },
+    { de: 'la gravure', pt: 'a gravura', re: 'gravures?' },
+    { de: 'la cathédrale', pt: 'a catedral', re: 'cathédrale' },
+    { de: 'est-ce que', pt: '(marca de pergunta)', re: 'est-ce' },
     { de: 's’il vous plaît', pt: 'por favor', re: 's.il vous pla' },
     { de: 'la gare', pt: 'a estação', re: '\\bgare\\b' },
     { de: 'la valse', pt: 'a valsa', re: '\\bvalses?\\b' },
@@ -776,6 +816,15 @@ export const strasbourg: CityContent = {
     { de: 'la dédicace', pt: 'a dedicatória', re: '\\bdédicace\\b' },
     { de: 'calme', pt: 'calma / tranquilo', re: '\\bcalmes?\\b' },
     { de: 'joyeux', pt: 'alegre / animado', re: '\\bjoyeu(?:x|se|ses)\\b' },
+    { de: 'le mot', pt: 'o bilhete / o recado', re: '\\bmots?\\b' },
+    { de: 'la surprise', pt: 'a surpresa', re: '\\bsurprises?\\b' },
+    { de: 'le quai', pt: 'o cais', re: '\\bquai\\b' },
+    { de: 'la carte', pt: 'o cartão', re: '\\bcartes?\\b' },
+    { de: 'le voyageur', pt: 'o viajante', re: '\\bvoyageurs?\\b' },
+    { de: 'le tampon', pt: 'o carimbo', re: '\\btampon\\b' },
+    { de: 'la boulangerie', pt: 'a padaria', re: '\\bboulangerie\\b' },
+    { de: 'danser', pt: 'dançar', re: '\\bdans(?:er|é|ent|e)(?![a-zà-ÿ])' },
+    { de: 'le carnet', pt: 'o caderno (de viagem)', re: '\\bcarnet\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }

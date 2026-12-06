@@ -770,7 +770,8 @@ describe('escala, câmera interna, teto, colisões e orçamento enxuto (desktop 
 describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena', () => {
   it('extrai padaria-hug e antiquario-weber reais de freiburgMapa com portas, spawns, temas e rotina da Frau Hug sincronizados', async () => {
     const defs = extractMapInteriors(freiburgMapa)
-    expect(defs.map(d => d.id)).toEqual(['padaria-hug', 'antiquario-weber'])
+    expect(defs.map(d => d.id).slice(0, 2)).toEqual(['padaria-hug', 'antiquario-weber'])
+    expect(defs).toHaveLength(6)
 
     const [padariaDef, weberDef] = defs
 

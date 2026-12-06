@@ -109,7 +109,7 @@ describe('elenco: escala, passo e gestos', () => {
     for (const v of [0.8, 1.4]) await cobre('mia', ['saltitar'], v)
     for (const v of [1.9, 2.8]) await cobre('mia', ['correr'], v)
     // quem faz ronda pela cidade anda na velocidade da ronda sem patinar
-    for (const n of freiburg.npcs) if (n.ronda && n.id in elenco) for (const v of [0.6 * n.ronda.velocidade, n.ronda.velocidade, 1.4 * n.ronda.velocidade]) await cobre(n.id as keyof typeof elenco, ['andar', 'carregar'], v)
+    for (const n of freiburg.npcs) if (n.ronda && !n.bicicleta && n.id in elenco) for (const v of [0.6 * n.ronda.velocidade, n.ronda.velocidade, 1.4 * n.ronda.velocidade]) await cobre(n.id as keyof typeof elenco, ['andar', 'carregar'], v)
   }, 60_000)
 
   for (const id of ids) {

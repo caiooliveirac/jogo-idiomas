@@ -500,7 +500,243 @@ export const antiquarioWeberInterior: InteriorDef = {
   ],
 }
 
+// ── Interiores dos moradores do capítulo 2 e o quarto do herói (frente visual, 06/12) ──────────
+// Peças pintadas do Tripo em public/modelos/interior/ (`modelo`); o sólido de cada uma é colisão,
+// câmera e toque. O NPC interno usa o mesmo id do morador da rua: o motor abre o capítulo ativo aqui.
+
+const temaTaverna = {
+  wallColor: '#ead7b5', floorColor: '#7a5234', floorAccent: '#64412a', woodColor: '#5b3a22',
+  ceilingColor: '#dcc7a2', trimColor: '#41291a', floorStyle: 'madeira' as const,
+  ambientHex: '#ffd9a8', keyHex: '#ffe3bc', backdropHex: '#21160f', cameraDistance: 2.75, cameraDistancePortrait: 3.1,
+}
+
+export const weinstubeInterior: InteriorDef = {
+  id: 'weinstube-seidel',
+  cityId: 'freiburg',
+  name: 'Weinstube am Bächle',
+  subtitle: 'Badischer Wein · Stammtisch donnerstags',
+  width: 8.0,
+  depth: 7.0,
+  height: 3.2,
+  theme: temaTaverna,
+  portal: {
+    at: { x: -12.9, z: 37 }, facing: 'west', radius: 1.8,
+    returnAt: { x: -14.3, z: 37 }, returnHeading: -Math.PI / 2,
+    label: 'Entrar na Weinstube am Bächle', plaque: 'Weinstube am Bächle', mosaic: 'vinho',
+  },
+  exit: { at: { x: 0, z: -3.3 }, facing: 'north', radius: 1.35, spawnAt: { x: 0, z: -1.9 }, spawnHeading: 0, label: 'Sair para a Gasse' },
+  fixtures: [
+    { id: 'wein-balcao', label: 'Balcão de vinhos', kind: 'balcao', x: 2.4, z: 1.9, w: 3.2, d: 0.8, bottom: 0, top: escala.mobiliario.balcao, solid: true, modelo: 'interior/wein_balcao' },
+    { id: 'wein-estante', label: 'Estante de garrafas', kind: 'estante', x: -2.8, z: 3.2, w: 2.4, d: 0.6, bottom: 0, top: 2.2, solid: true, modelo: 'interior/wein_estante' },
+    { id: 'wein-kachelofen', label: 'Kachelofen', kind: 'decor', x: 3.35, z: -0.2, w: 1.3, d: 1.3, bottom: 0, top: 2.0, solid: true, modelo: 'interior/wein_kachelofen' },
+    { id: 'wein-mesa', label: 'Mesa com Flammkuchen', kind: 'mesa', x: -3.2, z: -2.7, w: 1.6, d: 1.6, bottom: 0, top: 0.8, solid: true, modelo: 'interior/wein_mesa' },
+    {
+      id: 'wein-stammtisch', label: 'Stammtisch', kind: 'mesa', x: -2.5, z: 0.6, w: 3.0, d: 1.7, bottom: 0, top: 0.8, solid: true,
+      modelo: 'interior/wein_stammtisch', interactAt: { x: -1.0, z: -0.75 }, interactRadius: 1.5,
+      interaction: {
+        kind: 'inspect', id: 'wein-stammtisch', actionLabel: 'Olhar o Stammtisch',
+        payload: {
+          title: 'Stammtisch', subtitle: 'A mesa dos de sempre',
+          textDe: 'Stammtisch — jeden Donnerstag ab sieben. Gäste sind willkommen, wenn sie Geschichten mitbringen.',
+          textPt: 'Mesa dos frequentadores — toda quinta a partir das sete. Visitantes são bem-vindos se trouxerem histórias.',
+          notePt: 'O ferro com a placa marca a mesa: ninguém senta nela sem ser convidado.',
+          vocab: [{ de: 'der Stammtisch', pt: 'a mesa dos frequentadores', re: 'Stammtisch?' }, { de: 'donnerstags', pt: 'às quintas', re: 'donnerstags?' }],
+        },
+      },
+    },
+    {
+      id: 'wein-lousa', label: 'Lousa do dia', kind: 'quadro', x: 3.6, z: -3.2, w: 0.8, d: 0.6, bottom: 0, top: 1.6, solid: true,
+      modelo: 'interior/wein_lousa', stock: 'nenhum', interactAt: { x: 2.6, z: -2.4 }, interactRadius: 1.4,
+      interaction: {
+        kind: 'inspect', id: 'wein-lousa', actionLabel: 'Ler a lousa',
+        payload: {
+          title: 'Heute bei uns', subtitle: 'Lousa da Weinstube',
+          textDe: 'Flammkuchen 9,50 € · Viertele Gutedel 4,20 € · Weinschorle 3,80 € · Apfelsaftschorle 2,90 €',
+          textPt: 'Flammkuchen 9,50 € · quarto de litro de Gutedel 4,20 € · vinho com água com gás 3,80 € · suco de maçã com água com gás 2,90 €',
+          notePt: 'Em Baden o vinho vem em "Viertele" (um quarto de litro). Há sempre opção sem álcool.',
+          vocab: [{ de: 'das Viertele', pt: 'um quarto de litro (Baden)', re: 'Viertele?' }, { de: 'die Schorle', pt: 'bebida misturada com água com gás', re: 'Schorle?' }],
+        },
+      },
+    },
+  ],
+  npcs: [
+    {
+      id: 'seidel', who: 'seidel', name: 'Martina Seidel', at: { x: 2.4, z: 2.85 }, facing: Math.PI, color: '#8a3a4a', modelo: 'seidel',
+      interactRadius: 2.6,
+      interaction: {
+        kind: 'dialog', node: 'seidel_oi', speakerId: 'seidel', actionLabel: 'Falar com Martina Seidel', doneFlag: 'seidel:c1',
+        fallbackInspect: {
+          title: 'Martina Seidel', subtitle: 'Atrás do balcão da Weinstube', speaker: 'Martina Seidel',
+          textDe: 'Setz dich, wo du magst — nur nicht an den Stammtisch, der gehört donnerstags den Alten!',
+          textPt: 'Senta onde quiser — só não no Stammtisch, que às quintas é dos veteranos!',
+        },
+      },
+    },
+  ],
+}
+
+export const werkstattSommerInterior: InteriorDef = {
+  id: 'werkstatt-sommer',
+  cityId: 'freiburg',
+  name: 'Uhrmacherwerkstatt Sommer',
+  subtitle: 'Uhren & Reparaturen · Konviktstraße',
+  width: 6.4,
+  depth: 5.6,
+  height: 3.0,
+  theme: { ...temaTaverna, wallColor: '#e9e0c9', floorColor: '#6e5038', ambientHex: '#fbe7c8', keyHex: '#fff1d6', cameraDistance: 2.55, cameraDistancePortrait: 2.9 },
+  portal: {
+    at: { x: 48.6, z: -11 }, facing: 'west', radius: 1.7,
+    returnAt: { x: 47.3, z: -11 }, returnHeading: -Math.PI / 2,
+    label: 'Entrar na oficina da Frau Sommer', plaque: 'Uhrmacherwerkstatt Sommer',
+  },
+  exit: { at: { x: 0, z: -2.6 }, facing: 'north', radius: 1.3, spawnAt: { x: 0, z: -1.4 }, spawnHeading: 0, label: 'Sair para a rua' },
+  fixtures: [
+    {
+      id: 'ofi-bancada', label: 'Bancada da relojoeira', kind: 'mesa', x: 0.8, z: 2.4, w: 2.0, d: 0.8, bottom: 0, top: 0.95, solid: true,
+      modelo: 'interior/ofi_bancada', interactAt: { x: 0.8, z: 1.3 }, interactRadius: 1.3,
+      interaction: {
+        kind: 'inspect', id: 'ofi-bancada', actionLabel: 'Olhar a bancada',
+        payload: {
+          title: 'Die Werkbank', subtitle: 'Lupa, pinças e um relógio de bolso aberto',
+          textDe: 'Erst messen, dann markieren. Hier hat schon Opa Vogt gearbeitet.',
+          textPt: 'Primeiro medir, depois marcar. Aqui já trabalhou o avô Vogt.',
+          notePt: 'Marcas antigas de formão na madeira: a bancada era de marceneiro antes de virar de relojoeira.',
+          vocab: [{ de: 'die Werkbank', pt: 'a bancada', re: 'Werkbank?' }, { de: 'messen', pt: 'medir', re: 'messen?' }],
+        },
+      },
+    },
+    {
+      id: 'ofi-cucos', label: 'Parede de cucos', kind: 'quadro', x: -2.2, z: 2.6, w: 2.0, d: 0.4, bottom: 0, top: 2.2, solid: true,
+      modelo: 'interior/ofi_cucos', stock: 'nenhum', interactAt: { x: -2.2, z: 1.6 }, interactRadius: 1.4,
+      interaction: {
+        kind: 'inspect', id: 'ofi-cucos', actionLabel: 'Ouvir os cucos',
+        payload: {
+          title: 'Kuckucksuhren', subtitle: 'Feitos na Floresta Negra',
+          textDe: 'Jede Uhr hier geht ein bisschen anders. Zur vollen Stunde ruft der ganze Raum.',
+          textPt: 'Cada relógio aqui anda um pouco diferente. Na hora cheia a sala inteira canta.',
+          vocab: [{ de: 'die Kuckucksuhr', pt: 'o relógio cuco', re: 'Kuckucksuhr?' }, { de: 'die volle Stunde', pt: 'a hora cheia', re: 'volle Stunde?' }],
+        },
+      },
+    },
+    { id: 'ofi-standuhr', label: 'Relógio de pêndulo em restauro', kind: 'decor', x: 2.875, z: 1.1, w: 0.65, d: 0.65, bottom: 0, top: 2.1, solid: true, modelo: 'interior/ofi_standuhr' },
+    { id: 'ofi-vitrine', label: 'Vitrine de relógios de bolso', kind: 'vitrine', x: -2.9, z: -0.2, w: 0.6, d: 1.6, bottom: 0, top: 1.2, solid: true, modelo: 'interior/ofi_vitrine' },
+    { id: 'ofi-balcao', label: 'Balcão com sineta', kind: 'balcao', x: 2.4, z: -0.9, w: 1.6, d: 0.7, bottom: 0, top: escala.mobiliario.balcao, solid: true, modelo: 'interior/ofi_balcao' },
+    {
+      id: 'ofi-minka', label: 'Minka, a gata', kind: 'decor', x: -2.9, z: -2.5, w: 0.6, d: 0.6, bottom: 0, top: 0.6, solid: true,
+      modelo: 'interior/ofi_minka', interactAt: { x: -2.0, z: -1.6 }, interactRadius: 1.1,
+      interaction: {
+        kind: 'inspect', id: 'ofi-minka', actionLabel: 'Fazer carinho na Minka',
+        payload: { title: 'Minka', subtitle: 'A gata da oficina', textDe: 'Minka schläft. Bitte nicht wecken!', textPt: 'A Minka está dormindo. Por favor, não acorde!', vocab: [{ de: 'schlafen', pt: 'dormir', re: 'schlafen?' }, { de: 'wecken', pt: 'acordar (alguém)', re: 'wecken?' }] },
+      },
+    },
+  ],
+  npcs: [
+    {
+      id: 'sommer', who: 'sommer', name: 'Frau Sommer', at: { x: 0.8, z: 1.45 }, facing: Math.PI, color: '#6a5a8a', modelo: 'sommer',
+      interactRadius: 2.4,
+      interaction: {
+        kind: 'dialog', node: 'sommer_oi', speakerId: 'sommer', actionLabel: 'Falar com Frau Sommer', doneFlag: 'sommer:c1',
+        fallbackInspect: { title: 'Frau Sommer', subtitle: 'Na bancada', speaker: 'Frau Sommer', textDe: 'Einen Moment, die Feder ist gleich drin.', textPt: 'Um momento, a mola já está quase no lugar.' },
+      },
+    },
+  ],
+}
+
+export const stadtarchivInterior: InteriorDef = {
+  id: 'stadtarchiv',
+  cityId: 'freiburg',
+  name: 'Stadtarchiv Freiburg',
+  subtitle: 'Urkunden, Karten & Chroniken',
+  width: 7.0,
+  depth: 6.0,
+  height: 3.4,
+  theme: { ...temaTaverna, wallColor: '#e6dfcf', floorColor: '#8a7a68', floorAccent: '#76685a', floorStyle: 'ladrilho' as const, ambientHex: '#f2ead8', keyHex: '#fff6e4', cameraDistance: 2.8, cameraDistancePortrait: 3.15 },
+  portal: {
+    at: { x: -39, z: -36.6 }, facing: 'south', radius: 1.8,
+    returnAt: { x: -39, z: -35.2 }, returnHeading: 0,
+    label: 'Entrar no Stadtarchiv', plaque: 'Stadtarchiv', mosaic: 'livro',
+  },
+  exit: { at: { x: 0, z: -2.8 }, facing: 'north', radius: 1.35, spawnAt: { x: 0, z: -1.5 }, spawnHeading: 0, label: 'Sair para a praça' },
+  fixtures: [
+    { id: 'arq-ausgabe', label: 'Balcão de atendimento', kind: 'balcao', x: 2.7, z: -2.65, w: 1.6, d: 0.7, bottom: 0, top: escala.mobiliario.balcao, solid: true, sign: 'Lesesaal' },
+    { id: 'arq-estante-oeste', label: 'Estante de pastas', kind: 'estante', x: -3.2, z: 1.1, w: 0.6, d: 3.8, bottom: 0, top: 2.4, solid: true, stock: 'livros' },
+    { id: 'arq-estante-leste', label: 'Estante de crônicas', kind: 'estante', x: 3.2, z: 1.1, w: 0.6, d: 3.8, bottom: 0, top: 2.4, solid: true, stock: 'livros' },
+    {
+      id: 'arq-mapa', label: 'Mapa antigo de Freiburg', kind: 'quadro', x: 0, z: 2.875, w: 2.4, d: 0.25, bottom: 0, top: 2.2, solid: true, stock: 'gravuras',
+      interactAt: { x: 0, z: 1.9 }, interactRadius: 1.4,
+      interaction: {
+        kind: 'inspect', id: 'arq-mapa', actionLabel: 'Olhar o mapa antigo',
+        payload: { title: 'Freiburg im Breisgau', subtitle: 'Planta antiga da cidade', textDe: 'Die Bächle waren schon auf den ältesten Plänen eingezeichnet.', textPt: 'Os Bächle já estavam desenhados nas plantas mais antigas.', vocab: [{ de: 'der Stadtplan', pt: 'a planta da cidade', re: 'Stadtplan?' }, { de: 'eingezeichnet', pt: 'desenhado (no mapa)', re: 'eingezeichnet?' }] },
+      },
+    },
+    {
+      id: 'arq-mesa', label: 'Mesa de leitura', kind: 'mesa', x: 0, z: 0.4, w: 2.2, d: 1.1, bottom: 0, top: 0.82, solid: true, stock: 'livros',
+      interactAt: { x: 0, z: -0.7 }, interactRadius: 1.3,
+      interaction: {
+        kind: 'inspect', id: 'arq-mesa', actionLabel: 'Ler a pasta aberta',
+        payload: { title: 'Brotmaße', subtitle: 'Pasta sobre as medidas de pão', textDe: 'Am Münster sind alte Maße in den Stein gehauen — so prüfte man, ob ein Brot groß genug war.', textPt: 'No Münster há medidas antigas talhadas na pedra — era assim que se conferia se um pão tinha o tamanho certo.', notePt: 'Elas ainda estão na parede da catedral, perto do portal principal.', vocab: [{ de: 'das Maß', pt: 'a medida', re: 'Maß?' }, { de: 'prüfen', pt: 'conferir', re: 'prüfen?' }] },
+      },
+    },
+  ],
+  npcs: [
+    {
+      id: 'lenz', who: 'lenz', name: 'Dr. Lenz', at: { x: 1.4, z: 1.5 }, facing: Math.PI, color: '#4a5a4a', modelo: 'lenz',
+      interactRadius: 2.4,
+      interaction: {
+        kind: 'dialog', node: 'lenz_oi', speakerId: 'lenz', actionLabel: 'Falar com Dr. Lenz', doneFlag: 'lenz:c1',
+        fallbackInspect: { title: 'Dr. Lenz', subtitle: 'Entre pastas e luvas brancas', speaker: 'Dr. Lenz', textDe: 'Quellen zuerst, Gerüchte später.', textPt: 'Fontes primeiro, boatos depois.' },
+      },
+    },
+  ],
+}
+
+export const quartoHeroiInterior: InteriorDef = {
+  id: 'quarto-heroi',
+  cityId: 'freiburg',
+  name: 'Pension Sonne · dein Zimmer',
+  subtitle: 'Wo deine Reise sichtbar wird',
+  width: 5.2,
+  depth: 4.8,
+  height: 2.8,
+  theme: { ...temaTaverna, wallColor: '#efe3cc', floorColor: '#8a6440', ambientHex: '#fde6c4', keyHex: '#fff0d6', cameraDistance: 2.35, cameraDistancePortrait: 2.7 },
+  portal: {
+    at: { x: 12, z: 23.1 }, facing: 'north', radius: 1.7,
+    returnAt: { x: 12, z: 21.7 }, returnHeading: Math.PI,
+    label: 'Subir para o seu quarto', plaque: 'Pension Sonne', mosaic: 'chave',
+  },
+  exit: { at: { x: 0, z: -2.2 }, facing: 'north', radius: 1.2, spawnAt: { x: 0, z: -1.1 }, spawnHeading: 0, label: 'Descer para a praça' },
+  fixtures: [
+    { id: 'quarto-cama', label: 'Cama', kind: 'decor', x: -1.95, z: 1.35, w: 1.3, d: 2.1, bottom: 0, top: 0.9, solid: true, modelo: 'interior/quarto_cama' },
+    {
+      id: 'quarto-mesa', label: 'Escrivaninha com o Wanderbuch', kind: 'mesa', x: 1.95, z: 2.05, w: 1.3, d: 0.7, bottom: 0, top: 0.8, solid: true,
+      modelo: 'interior/quarto_mesa', interactAt: { x: 1.8, z: 1.1 }, interactRadius: 1.2,
+      interaction: { kind: 'inspect', id: 'quarto-wanderbuch', actionLabel: 'Abrir o Wanderbuch', payload: { title: 'Wanderbuch', subtitle: 'Seu caderno de estrada', textPt: 'Cada carimbo é um mestre que confiou em você. As páginas vazias esperam as próximas cidades.', vocab: [{ de: 'das Wanderbuch', pt: 'o caderno de andança', re: 'Wanderbuch?' }, { de: 'der Stempel', pt: 'o carimbo', re: 'Stempel?' }] } },
+    },
+    {
+      id: 'quarto-elos', label: 'Prateleira dos elos', kind: 'quadro', x: 0.2, z: 2.25, w: 1.8, d: 0.3, bottom: 1.0, top: 1.5, solid: false,
+      modelo: 'interior/quarto_elos', stock: 'nenhum', interactAt: { x: 0.2, z: 1.3 }, interactRadius: 1.3,
+      interaction: { kind: 'inspect', id: 'quarto-elos', actionLabel: 'Ver os troféus dos elos', payload: { title: 'Elos', subtitle: 'Ferro → Desafiante', textPt: 'Ferro, bronze, prata, ouro, platina, diamante, mestre, grão-mestre, desafiante. Cada troféu acende quando a evidência do seu alemão chega lá — e nunca apaga.', notePt: 'Regra em specs/elos-e-conquistas: só evidência sobe, nada cai, nada tranca.' } },
+    },
+    {
+      id: 'quarto-medalhas', label: 'Vitrine de medalhas', kind: 'vitrine', x: 2.35, z: -0.2, w: 0.5, d: 1.3, bottom: 0, top: 1.4, solid: true,
+      modelo: 'interior/quarto_medalhas', interactAt: { x: 1.4, z: -0.2 }, interactRadius: 1.2,
+      interaction: { kind: 'inspect', id: 'quarto-medalhas', actionLabel: 'Ver as medalhas', payload: { title: 'Medalhas', subtitle: 'Conquistas da viagem', textPt: 'Aqui ficam as medalhas das coisas que você fez de verdade: a corrida de barquinhos, a primeira conversa sem tradução, a primeira compra pechinchada.' } },
+    },
+    {
+      id: 'quarto-mural', label: 'Mural de elogios', kind: 'quadro', x: -2.45, z: -0.5, w: 0.2, d: 1.4, bottom: 0.6, top: 1.9, solid: false,
+      modelo: 'interior/quarto_mural', stock: 'nenhum', interactAt: { x: -1.6, z: -0.5 }, interactRadius: 1.2,
+      interaction: { kind: 'inspect', id: 'quarto-mural', actionLabel: 'Ler os elogios', payload: { title: 'Elogios', subtitle: 'Bilhetes dos moradores', textPt: 'Cartões e bilhetes dos moradores que você ajudou. Cada um diz, no alemão deles, o que você fez.' } },
+    },
+    { id: 'quarto-mochila', label: 'Mochila e cajado', kind: 'decor', x: -2.2, z: -2.1, w: 0.8, d: 0.6, bottom: 0, top: 1.6, solid: true, modelo: 'interior/quarto_mochila' },
+  ],
+  npcs: [],
+}
+
 export const freiburgInteriors: InteriorDef[] = [
   padariaHugInterior,
   antiquarioWeberInterior,
+  weinstubeInterior,
+  werkstattSommerInterior,
+  stadtarchivInterior,
+  quartoHeroiInterior,
 ]

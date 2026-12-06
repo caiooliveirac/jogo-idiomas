@@ -1,6 +1,7 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
 import { RELOGIO_FLAGS } from './relogio.ts'
+import { revEscritas, revSemPalavra } from './rev.ts'
 import { clipId } from './clip.ts'
 import type { OrderDef } from './encomendas.ts'
 import { validateInteriorDef } from './interiores.ts'
@@ -275,6 +276,9 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
     for (const f of extraKnownFlags) produced.add(f)
   }
   for (const f of RELOGIO_FLAGS) produced.add(f)
+  // `rev:<palavra>` é ligada pelo motor quando a palavra do lexicon está para voltar; fora do lexicon continua órfã.
+  const orfas = new Set(revSemPalavra(city))
+  for (const f of revEscritas(city)) if (!orfas.has(f)) produced.add(f)
   if (map.water.length > 1) produced.add('lenda')
   if (city.lostItem) {
     for (const f of LOST_ITEM_ENGINE_FLAGS) produced.add(f)
@@ -821,10 +825,17 @@ export function validateWorldContent(
     }
   }
 
+  // Pistas (`pista:*`) viajam entre cidades com o herói (newGame as copia): valem como produzidas em todas.
+  const pistas = new Set<string>()
+  for (const [, entry] of cityEntries) for (const level of LEVELS) for (const node of Object.values(entry.content.dialog[level] ?? {})) {
+    for (const c of node.choices) for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
+  }
+  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas]
+
   let totalChallenges = 0
   for (const [cityId, entry] of cityEntries) {
     totalChallenges += entry.content.challenges?.length ?? 0
-    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, options.extraKnownFlags))
+    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, conhecidas))
     if (options.orders) {
       for (const interior of entry.map.interiors ?? []) {
         for (const target of [...interior.fixtures, ...interior.npcs]) {

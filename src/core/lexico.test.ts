@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
 import { duplicadas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, type Base, type Freq } from './lexico.ts'
 import type { CityContent, Dialog } from './types.ts'
+import { revSemPalavra } from './rev.ts'
 
 const freq: Freq = new Map([['das', 1], ['boot', 900], ['ist', 2], ['rot', 400], ['danke', 150], ['ja', 30], ['hier', 60], ['ich', 5], ['nehme', 300]])
 const vazio: Base = { antigos: {}, nomes: {}, excecoes: [] }
@@ -56,6 +57,7 @@ describe('régua de autoria', () => {
     expect(achados, 'rode `npm run lexico` para ver a regra e como resolver').toEqual([])
     for (const e of base.excecoes) expect(e.motivo.length, `exceção sem motivo: ${e.no}`).toBeGreaterThan(10)
     expect(cidades.flatMap(c => duplicadas(c).map(d => `${c.id}: ${d}`)), 'junte as entradas repetidas do lexicon numa só').toEqual([])
+    expect(cidades.flatMap(c => revSemPalavra(c).map(f => `${c.id}: ${f}`)), 'flag rev: precisa de uma palavra do lexicon').toEqual([])
   })
 })
 
@@ -67,7 +69,7 @@ describe('mapa de vocabulário', () => {
   it('conta encontros, vozes e dose por palavra-alvo e sabe se o jogador a diz', () => {
     const m = mapa(cidade(tres), 'A1', freq)
     expect(m.map(p => p.palavra)).toEqual(['der Zimt', 'das Boot'])
-    expect(m[1]).toMatchObject({ encontros: 4, vozes: 2, dita: true, pedida: true, dose: 'broto', posto: 900, cenas: ['a', 'b', 'c'] })
+    expect(m[1]).toMatchObject({ encontros: 4, vozes: 2, dita: true, pedida: true, volta: false, dose: 'broto', posto: 900, cenas: ['a', 'b', 'c'] })
     expect(m[0]).toMatchObject({ encontros: 1, dita: false, pedida: false, dose: 'semente', posto: undefined })
   })
   it('reconhece palavra parecida com o português sem confundir artigo com começo de palavra', () => {

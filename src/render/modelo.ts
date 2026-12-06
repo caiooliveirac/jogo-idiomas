@@ -153,6 +153,8 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     acoes.set(nomeClip, a)
     passos.delete(nomeClip)
   }
+  // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
+  const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
   acoes.get(cur)?.play()
   return {
@@ -176,11 +178,16 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     gesto(clipe, ritmo = 1) {
       const a = acoes.get(clipe)
       if (!a) return
-      a.timeScale = ritmo
+      // ritmo próprio de cada personagem nos gestos (andar fica no ritmo do passo, para o pé não patinar)
+      const anda = LOCOMOCAO.test(clipe)
+      a.timeScale = anda ? ritmo : ritmo * proprio
       if (cur === clipe) return
       const prev = acoes.get(cur)
-      a.reset().fadeIn(0.3).play()
-      prev?.fadeOut(0.3)
+      a.reset()
+      // parado em laço começa em ponto aleatório: dois personagens com o mesmo clipe não ficam em sincronia
+      if (!anda && a.loop === THREE.LoopRepeat) a.time = Math.random() * a.getClip().duration
+      a.fadeIn(transicao).play()
+      prev?.fadeOut(transicao)
       cur = clipe
     },
     update(dt) { mixer.update(dt) },

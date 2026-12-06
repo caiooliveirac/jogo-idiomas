@@ -13,7 +13,7 @@ Fonte: `caiooliveirac/idiomas@789aaaf` (05/12/2026). Tudo o que entra no jogo sa
 | `vocabulario/de`, `vocabulario/fr` | Pacote (frequência, lema, gênero, plural, IPA, CEFR, exemplos traduzidos) e léxico (sentidos com glosa PT). Os outros 23 idiomas ficam no repo antigo. |
 | `conteudo/` | Histórias `historia/1` (café, padaria, pão), revisão em enredo, 24 moradores com rotina e falas, cultura de Freiburg, regiões Freiburg e Saint-Claire, missões e pacotes RPG convertidos de TypeScript para JSON. |
 
-**Pendente (fora do git):** os personagens e objetos do Meshy (`tipo: modelo3d`, `situacao_copia: pendente`) estão só no servidor, em `magalu:/dados/world/hd/`. Os que o jogo novo já usa (frau_hug, baker_basket, hug_brezel) estão em `public/modelos/`.
+**Modelos do Meshy (pagos):** os 15 personagens e objetos riggados que ficavam só em `magalu:/dados/world/hd/` foram copiados em 06/12 para `modelos/meshy/` (sha256 no manifesto; originais intactos no servidor). Os que o jogo usa também estão em `public/modelos/` (mesmo conteúdo, o git guarda uma vez só).
 
 Manifesto: cada item tem `id`, `tipo`, `arquivo`, `idioma`, `texto` ou `descricao`, `origem` (fonte, licença, caminho antigo), `pago`, `bytes` e `sha256`.
 Esta pasta não é servida pelo site; o jogo copia para `public/` só o que usar.

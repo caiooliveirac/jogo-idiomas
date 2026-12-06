@@ -64,3 +64,28 @@ describe('multidão da cidade', () => {
     }
   })
 })
+
+import { reagir, type Heroi } from './multidao.ts'
+describe('figurantes reagem ao herói', () => {
+  const heroi = (p: Partial<Heroi>): Heroi => ({ pos: { x: 0, z: 0 }, bicicleta: false, v: 0, rumo: 0, campainhaEm: -99, ...p })
+  it('saem da frente da bicicleta (para o lado em que já estão) e não se mexem se ela vem devagar ou já passou', () => {
+    const r = reagir({ corpo: 'homem', pos: { x: 0.3, z: 3 }, ultimoAceno: -99 }, heroi({ bicicleta: true, v: 4 }), 10)
+    expect(r.desvio.x).toBeGreaterThan(0.3)
+    expect(r.olhar).toBe(true)
+    const outro = reagir({ corpo: 'homem', pos: { x: -0.3, z: 3 }, ultimoAceno: -99 }, heroi({ bicicleta: true, v: 4 }), 10)
+    expect(outro.desvio.x).toBeLessThan(-0.3)
+    expect(reagir({ corpo: 'homem', pos: { x: 0.3, z: 3 }, ultimoAceno: -99 }, heroi({ bicicleta: true, v: 0.5 }), 10).desvio).toEqual({ x: 0, z: 0 })
+    expect(reagir({ corpo: 'homem', pos: { x: 0.3, z: -3 }, ultimoAceno: -99 }, heroi({ bicicleta: true, v: 4 }), 10).desvio).toEqual({ x: 0, z: 0 })
+  })
+  it('campainha: quem está perto se vira e criança acena; longe ninguém liga', () => {
+    expect(reagir({ corpo: 'crianca', pos: { x: 5, z: 2 }, ultimoAceno: -99 }, heroi({ bicicleta: true, campainhaEm: 9 }), 10).gesto).toBe('acenar')
+    expect(reagir({ corpo: 'mulher', pos: { x: 5, z: 2 }, ultimoAceno: -99 }, heroi({ bicicleta: true, campainhaEm: 9 }), 10).olhar).toBe(true)
+    expect(reagir({ corpo: 'mulher', pos: { x: 20, z: 2 }, ultimoAceno: -99 }, heroi({ bicicleta: true, campainhaEm: 9 }), 10).olhar).toBe(false)
+  })
+  it('a pé, chegar perto faz olhar e acenar no máximo a cada 30 s', () => {
+    const a = reagir({ corpo: 'idoso', pos: { x: 1, z: 1 }, ultimoAceno: -99 }, heroi({}), 100)
+    expect(a.gesto).toBe('acenar'); expect(a.acenou).toBe(100)
+    expect(reagir({ corpo: 'idoso', pos: { x: 1, z: 1 }, ultimoAceno: 100 }, heroi({}), 110).gesto).toBeNull()
+    expect(reagir({ corpo: 'idoso', pos: { x: 1, z: 1 }, ultimoAceno: 100 }, heroi({}), 131).gesto).toBe('acenar')
+  })
+})

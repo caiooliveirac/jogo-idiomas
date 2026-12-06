@@ -2,6 +2,7 @@
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { proximoObjetivo } from './caderno.ts'
+import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
@@ -27,6 +28,9 @@ export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
 export const PLAYER_SPEED = escala.movimento.caminhada
 const RUN_SPEED = escala.movimento.corrida
 export const TALK_RADIUS = 2.6
+/** Falas soltas (`aoPassar`): raio em que se ouve e intervalo mínimo entre duas. */
+export const AMBIENT_RADIUS = 7
+export const AMBIENT_GAP = 35
 export const CATCH_RADIUS = 2.0
 const ESCAPE_RADIUS = 13
 const REUNION_AWAY = 14
@@ -100,6 +104,8 @@ export interface State {
   interiorHistory: InteriorHistory
   /** Diálogo fechado perto deste alvo interno: não reabre até o jogador se afastar. */
   interiorClosedNear: string | null
+  /** Palavras que voltam hoje na boca dos moradores (`rev:<palavra>`); sorteadas na 1ª conversa do dia, não vão ao save. */
+  rev?: { dia: string; flags: string[] }
 }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
@@ -192,7 +198,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
 }
 
-const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f)))
 const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
@@ -200,15 +206,24 @@ const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push
 /** Conversa que o morador tem agora: o 1º capítulo (`node`/`done`) e depois os `capitulos` cuja condição vale. */
 export function capituloAtual(s: State, n: NpcDef): { node: string; done?: string } | null {
   if (!has(s, n.if)) return null
+  const antes = n.capitulos?.find(c => c.antes && has(s, c.if) && !s.flags.includes(c.done))
+  if (antes) return antes
   if (n.node && !(n.done && s.flags.includes(n.done))) return { node: n.node, done: n.done }
   const hoje = diaDe(clock(s))
   for (const c of n.capitulos ?? []) {
     // Ritual diário espera o dia seguinte se hoje já houve outra conversa encerrada com o morador.
-    if (c.diario && s.flags.includes(`${n.id}:visto@${hoje}`)) continue
+    if ((c.diario || c.outroDia) && s.flags.includes(`${n.id}:visto@${hoje}`)) continue
     const done = c.diario ? `${c.done}@${hoje}` : c.done
     if (has(s, c.if) && !s.flags.includes(done)) return { node: c.node, done }
   }
   return null
+}
+/** Marca que hoje já houve conversa encerrada com o morador (guarda só o dia mais recente). */
+function marcarVisto(s: State, id: string) {
+  const chave = `${id}:visto@${diaDe(clock(s))}`
+  if (s.flags.includes(chave)) return
+  s.flags = s.flags.filter(f => !f.startsWith(`${id}:visto@`))
+  flag(s, chave)
 }
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
@@ -395,6 +410,9 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   }
   s.target = null
   s.route = []
+  // Fica igual o dia inteiro: a fala que traz a palavra e a resposta que a pede valem juntas.
+  const hoje = diaDe(clock(s))
+  if (s.rev?.dia !== hoje) s.rev = { dia: hoje, flags: sortearRev(s.vocab, g.city, clock(s)) }
   show(g, [...prefix, ...node.lines.filter(l => has(s, l.if))])
 }
 
@@ -536,11 +554,11 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   const npc = !s.interior || (morador && morador.node !== nodeId && capituloAtual(s, morador)?.node === nodeId) ? morador : undefined
   const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
-  if (cap && npc?.capitulos?.some(c => c.diario)) flag(s, `${npc.id}:visto@${diaDe(clock(s))}`)
+  if (cap && npc?.capitulos?.length) marcarVisto(s, npc.id)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
   if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
     flag(s, inpc.interaction.doneFlag)
-    if (morador?.capitulos?.some(c => c.diario)) flag(s, `${morador.id}:visto@${diaDe(clock(s))}`)
+    if (morador?.capitulos?.length) marcarVisto(s, morador.id)
   }
 }
 
@@ -808,10 +826,33 @@ export function step(g: Game, dt: number) {
   void t
 }
 
+// Estado só de sessão das falas soltas (não vai para o save): próxima hora liberada e quantas já tocaram.
+const ambient = new WeakMap<Game, { next: number; count: number }>()
+
+/** Ouve-se de passagem uma fala de `aoPassar` de quem está perto (sem abrir diálogo). true = falou. */
+export function ambientStep(g: Game): boolean {
+  const s = g.state
+  const lines = g.city.aoPassar
+  if (!lines?.length || s.bubble || s.phase !== 'explorar') return false
+  const a = ambient.get(g) ?? { next: 0, count: 0 }
+  ambient.set(g, a)
+  if (s.t < a.next) return false
+  const perto = lines.filter(l => has(s, l.if) && dist(s.player, npcPos(g, l.npc)) < AMBIENT_RADIUS && dist(s.player, npcPos(g, l.npc)) >= TALK_RADIUS)
+  if (!perto.length) return false
+  const line = perto[a.count % perto.length]
+  a.count++
+  a.next = s.t + AMBIENT_GAP
+  s.bubble = { line, until: s.t + 5, at: { ...npcPos(g, line.npc) } }
+  noteHeard(s.lex, g.city.lexicon, [line], s.t)
+  recordWordsFromLines(g, [line], 'dialogo', `aoPassar ${line.npc}`)
+  return true
+}
+
 function exploreStep(g: Game, dt: number) {
   const s = g.state, m = g.map
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
+  ambientStep(g)
   if (g.city.lostItem && lostItemStep(g, dt)) return
   // Moradores genéricos: chegar perto abre a conversa até a flag `done` existir.
   // Quem só passa a caminho de outro lugar não é parado: abre se o jogador parou ou vai até o morador.

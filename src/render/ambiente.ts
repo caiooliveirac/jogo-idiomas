@@ -9,6 +9,7 @@ import * as THREE from 'three'
 import { Sky } from 'three/examples/jsm/objects/Sky.js'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
+import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import { N8AOPass } from 'n8ao'
 
 const BASE = import.meta.env.BASE_URL + 'texturas/'
@@ -73,10 +74,17 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   if (celular) ao.configuration.halfRes = true
   composer.addPass(ao)
   composer.addPass(new OutputPass())
+  // O N8AO desenha a cena num alvo sem MSAA: sem isso as bordas serrilham (Caio, 06/12). SMAA (three, MIT)
+  // devolve a suavização; o composer já trabalha na resolução real (CSS × pixel ratio do aparelho).
+  composer.addPass(new SMAAPass())
 
   return {
     seguirSol,
-    resize(w: number, h: number) { composer.setSize(w, h); ao.setSize(w, h) },
+    // só o composer: ele repassa a cada passe o tamanho × pixel ratio. Chamar ao.setSize(w, h) aqui
+    // derrubava a oclusão e a imagem inteira para a resolução CSS (o borrão/serrilhado de 06/12).
+    resize(w: number, h: number) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h) },
+    /** Para a medição: tamanho real do alvo e passes em uso. */
+    info() { return { largura: composer.readBuffer.width, altura: composer.readBuffer.height, passes: composer.passes.map(p => p.constructor.name) } },
     // ?semao desliga a oclusão (aparelho fraco ou comparação)
     render() { if (semAO) renderer.render(scene, camera); else composer.render() },
   }

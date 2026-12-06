@@ -13,6 +13,9 @@ export type FlagCond = string | readonly string[]
 /** Uma fala. `if` mostra só com a(s) flag(s); `'!x'` só sem ela. */
 export interface Line { who: Speaker; de: string; pt: string; if?: FlagCond; pista?: boolean }
 
+/** Fala solta que o jogador ouve ao passar perto de `npc` (sem abrir diálogo). Ex.: áudio já pago do acervo. */
+export interface AmbientLine extends Line { npc: string }
+
 export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
 
 export interface Choice {
@@ -65,6 +68,10 @@ export interface Capitulo {
   done: string
   /** Ritual diário: volta a abrir a cada dia do aparelho (a flag gravada é `done@AAAA-MM-DD`). */
   diario?: boolean
+  /** Projeto de vários dias: só abre num dia em que ainda não houve conversa encerrada com este morador. */
+  outroDia?: boolean
+  /** Assunto que passa na frente da conversa de sempre (ex.: entregar a dedicatória antes do croissant). */
+  antes?: boolean
 }
 
 /** Etapa de um fio do enredo no caderno de viagem: termina quando a condição `feito` vale. */
@@ -100,6 +107,8 @@ export interface NpcDef {
   modelo?: string
   /** Passeia em laço por estes pontos, parando em cada um (ex.: o oficial em andança cruzando a praça). */
   ronda?: { pontos: Vec[]; velocidade: number; parada: number }
+  /** faz a ronda de bicicleta (desce e fica ao lado dela nas paradas) */
+  bicicleta?: boolean
 }
 
 export interface LevelTuning {
@@ -155,8 +164,12 @@ export interface CityContent {
   shop?: Record<Level, Record<string, number>>
   /** Recompensas de eventos do mundo (não de escolhas). */
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
+  /** Prefixos de flags que os moradores lembram entre visitas ("nova visita" só refaz o episódio, não apaga o enredo). */
+  memoria?: string[]
   /** Fios do enredo mostrados no caderno de viagem e na dica de objetivo. */
   fios?: Fio[]
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
   challenges?: ChallengeDef[]
+  /** Falas ouvidas ao passar perto de um morador, em rodízio, no máximo uma a cada AMBIENT_GAP s. */
+  aoPassar?: AmbientLine[]
 }

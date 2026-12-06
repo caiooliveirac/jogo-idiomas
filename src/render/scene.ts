@@ -15,6 +15,7 @@ import { animador, type Animar } from './animador.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { novaAcao, type EstadoAcao } from '../core/acao.ts'
 import { cenaMultidao } from './multidao.ts'
+import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
 import { multidaoFreiburg } from '../content/multidao-freiburg.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
@@ -59,7 +60,7 @@ export interface View {
   /** onde cada morador com fala está desenhado agora (para minimapa e HUD) */
   moradores(): { id: string; pos: Vec }[]
   /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
-  acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number } }
+  acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number }; campainhaEm: number }
 }
 
 function solidMesh(v: Solid, mat: THREE.Material) {
@@ -563,6 +564,8 @@ export function createView(
 
   // céu, sol e sombra macia que segue o jogador e oclusão de ambiente (ambiente.ts), só na rua
   const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera)
+  // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
+  ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
@@ -819,10 +822,10 @@ export function createView(
   let animarHeroi: Animar | null = null
   let estiloAtual = -1
   const mente = comportamento('heroi', elenco.heroi.perfil)
-  const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 } }
-  let bike: Bicicleta | null = null, pedalador: Ciclista | null = null
+  const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
+  let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
-  const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(scene, map, multidaoFreiburg) : null
+  const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(streetRoot, map, multidaoFreiburg) : null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
     avatar = a; scene.add(a.root)
@@ -835,7 +838,10 @@ export function createView(
     if (!n.ator || !n.animar || !n.mente || !estadoAtual) return
     const s = estadoAtual
     const talking = s.phase === 'dialogo' && s.talking === n.def.id
-    const r = n.def.ronda && !talking ? ronda(n.def.ronda, s.t + sementeDe(n.def.id) % 97) : null
+    // relógio da ronda = relógio do jogo menos o tempo conversando: ninguém salta de lugar ao fim da conversa
+    if (talking) n.pausado += dt
+    const r = n.def.ronda ? ronda(n.def.ronda, s.t - n.pausado + sementeDe(n.def.id) % 97) : null
+    if (r && talking) r.velocidade = 0
     const pos = r ? r.pos : n.def.at
     n.mesh.position.set(pos.x, 0, pos.z)
     const dist = Math.hypot(s.player.x - pos.x, s.player.z - pos.z)
@@ -843,9 +849,51 @@ export function createView(
     const andando = (r?.velocidade ?? 0) > 0.2
     if (andando) virar(n.mesh, Math.atan2(r!.dir.x, r!.dir.z), dt, 8)
     else if (d.olharJogador) virar(n.mesh, Math.atan2(s.player.x - pos.x, s.player.z - pos.z), dt, 4)
+    // de bicicleta (o entregador): pedala nos trechos, desce e deixa a bicicleta ao lado nas paradas
+    if (n.def.bicicleta) {
+      const a = n.ator
+      if (!n.bike) { n.bike = { b: bicicleta(medidas(a.root)), rider: ciclista(a.root), rodado: 0, rumo: 0, incl: 0 }; streetRoot.add(n.bike.b.grupo) }
+      const k = n.bike, pedalando = andando && !talking
+      const rumoAlvo = r ? Math.atan2(r.dir.x, r.dir.z) : k.rumo
+      let dr = Math.atan2(Math.sin(rumoAlvo - k.rumo), Math.cos(rumoAlvo - k.rumo))
+      const giro = Math.max(-2.5 * dt, Math.min(2.5 * dt, dr))
+      k.rumo += giro
+      const v = r?.velocidade ?? 0
+      k.incl += (Math.max(-0.4, Math.min(0.4, Math.atan((v * -giro / Math.max(dt, 1e-3)) / 9.81))) - k.incl) * Math.min(1, dt * 5)
+      k.rodado += v * dt
+      if (pedalando) {
+        k.b.estacionar(false)
+        k.b.grupo.position.set(pos.x, 0, pos.z); k.b.grupo.rotation.set(0, k.rumo, 0)
+        k.b.atualizar({ rodado: k.rodado, pedalando: 1, guidao: Math.max(-0.5, Math.min(0.5, dr)), inclinacao: k.incl })
+        n.animar('ocioso', 0); n.ator.update(dt)
+        a.root.position.set(pos.x, 0, pos.z); a.root.rotation.set(0, k.rumo, k.incl, 'YXZ')
+        k.b.grupo.updateMatrixWorld(true)
+        const L = (q: THREE.Vector3) => k.b.grupo.localToWorld(q.clone())
+        const [pE, pD] = k.b.pedais().map(L), [gE, gD] = k.b.punhos().map(L)
+        k.rider?.posar({ selim: L(k.b.selim()), pedais: [pE, pD], punhos: [gE, gD], frente: new THREE.Vector3(Math.sin(k.rumo), 0, Math.cos(k.rumo)) })
+        return
+      }
+      // parado: bicicleta no descanso ao lado dele
+      const lado = { x: Math.cos(k.rumo), z: -Math.sin(k.rumo) }
+      k.b.grupo.position.set(pos.x + lado.x * 0.9, 0, pos.z + lado.z * 0.9); k.b.grupo.rotation.set(0, k.rumo, 0)
+      k.b.atualizar({ rodado: k.rodado, pedalando: 0, guidao: 0.3, inclinacao: 0 }); k.b.estacionar(true)
+      a.root.rotation.set(0, n.mesh.rotation.y, 0)
+    }
     n.animar(d.gesto, r?.velocidade ?? 0)
     n.ator.update(dt)
+    // olha para o herói quando ele chega ou conversa; acena com a cabeça falando
+    viver(n, dt, talking || d.olharJogador ? cabecaHeroi() : null, talking)
   }
+  const vidas = new Map<object, Vivacidade | null>()
+  function viver(n: { ator: Ator | null; def: { id: string } }, dt: number, alvo: THREE.Vector3 | null, falando: boolean) {
+    if (!n.ator) return
+    if (!vidas.has(n.ator)) {
+      const papel = (elenco as Record<string, Papel>)[n.def.id]
+      vidas.set(n.ator, vivacidade(n.ator.root, jeitos[papel?.jeito ?? 'normal']))
+    }
+    vidas.get(n.ator)?.update(dt, alvo, falando)
+  }
+  const cabecaHeroi = () => new THREE.Vector3(player.position.x, escala.adulto.altura - 0.12, player.position.z)
   let estadoAtual: GameState | null = null
   const npcs = city.npcs.map(n => {
     const actor = person(n.color, n.scale ?? 1, n.apron)
@@ -859,8 +907,9 @@ export function createView(
     }
     streetRoot.add(p)
     const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
-    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null } =
-      { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null }
+    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null;
+      pausado: number; bike?: { b: Bicicleta; rider: Ciclista | null; rodado: number; rumo: number; incl: number } } =
+      { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null, pausado: 0 }
     if (n.modelo) {
       // Frau Hug pintada (Meshy) com a Brezel na mão direita; o boneco simples sai quando ela chega
       const mao = n.modelo === 'frau_hug' ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] } : undefined
@@ -994,12 +1043,21 @@ export function createView(
         const d = mente.decidir({ t: s.t, velocidade: v, conversando: s.phase === 'dialogo', distJogador: Infinity })
         // ação do jogador manda: pulo, rolagem, gesto; na bicicleta, a pose vem do IK sobre o parado
         let gesto: Gesto = d.gesto
-        if (riding) gesto = 'ocioso'
+        if (riding || (!entry && ac.sentado && ac.atual !== 'gesto')) gesto = 'ocioso'
         else if (!entry && ac.atual === 'pular') gesto = 'pular'
         else if (!entry && ac.atual === 'rolar') gesto = 'rolar'
         else if (!entry && ac.atual === 'gesto' && ac.gesto) gesto = ac.gesto as Gesto
         animarHeroi(gesto, v)
         avatar.update(dt)
+        // o herói olha para quem fala com ele ou para o morador mais perto (até 4 m)
+        if (!riding) {
+          let alvoH: THREE.Vector3 | null = null
+          const quem = s.phase === 'dialogo' ? npcs.find(n => n.def.id === s.talking) : npcs
+            .filter(n => n.ator && Math.hypot(n.mesh.position.x - s.player.x, n.mesh.position.z - s.player.z) < 4)
+            .sort((x, y) => Math.hypot(x.mesh.position.x - s.player.x, x.mesh.position.z - s.player.z) - Math.hypot(y.mesh.position.x - s.player.x, y.mesh.position.z - s.player.z))[0]
+          if (quem) alvoH = new THREE.Vector3(quem.mesh.position.x, 1.5, quem.mesh.position.z)
+          viver({ ator: avatar, def: { id: 'heroi' } }, dt, alvoH, s.phase === 'dialogo')
+        }
         if (!entry && !riding) avatar.root.position.y += acaoHeroi.quadro.altura * (avatar.tem(elenco.heroi.gestos.pular[0]) ? 0 : 1)
         // bicicleta: estacionada no descanso onde o herói desceu, ou embaixo dele pedalando (sempre sob streetRoot)
         if (!entry && (ac.bicicleta || ac.estacionada) && !bike) {
@@ -1045,8 +1103,22 @@ export function createView(
 
       const tune = g.city.tuning[s.level]
       for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
+      // sentado no banco: quadril no assento, pés no chão à frente, mãos nas coxas (IK, como na bicicleta)
+      if (avatar && !entry && acaoHeroi.estado.sentado) {
+        const st = acaoHeroi.estado.sentado
+        sentador ??= ciclista(avatar.root)
+        avatar.root.rotation.set(0, st.rumo, 0); player.rotation.y = st.rumo
+        const f = new THREE.Vector3(Math.sin(st.rumo), 0, Math.cos(st.rumo)), lado = new THREE.Vector3(f.z, 0, -f.x)
+        const base = new THREE.Vector3(st.pos.x, st.altura + 0.09, st.pos.z)
+        const pe = (k: number) => new THREE.Vector3(st.pes.x, 0.09, st.pes.z).addScaledVector(lado, k * 0.13)
+        const mao = (k: number) => base.clone().addScaledVector(f, 0.3).addScaledVector(lado, k * 0.15).setY(st.altura + 0.17)
+        sentador?.posar({ selim: base, pedais: [pe(1), pe(-1)], punhos: [mao(1), mao(-1)], frente: f })
+      }
       // ?multidao=0 desliga (medir FPS no celular com e sem)
-      if (multidaoCidade && !semMultidao) multidaoCidade.update(s.clockBase + s.t * 1000, s.t, dt, s.player)
+      if (multidaoCidade && !semMultidao) {
+        const ac = acaoHeroi.estado
+        multidaoCidade.update(s.clockBase + s.t * 1000, s.t, dt, { pos: s.player, bicicleta: ac.bicicleta, v: ac.pedal?.v ?? 0, rumo: ac.pedal?.rumo ?? 0, campainhaEm: acaoHeroi.campainhaEm })
+      }
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()
       lena.position.set(s.lena.x, 0, s.lena.z)
@@ -1077,6 +1149,7 @@ export function createView(
         else if (parada && distL < 4 && s.talking !== 'lena') lena.rotation.y = Math.atan2(s.player.x - s.lena.x, s.player.z - s.lena.z)
         animarLena(gesto, vl)
         lenaAtor.update(dt)
+        viver({ ator: lenaAtor, def: { id: 'lena' } }, dt, distL < 4 || s.talking === 'lena' ? cabecaHeroi() : null, s.talking === 'lena' && s.phase === 'dialogo')
       }
 
       // Frau Hug: para numa ponta do balcão, anda de frente até a outra, para de novo.
@@ -1101,6 +1174,7 @@ export function createView(
           if (!talking && !andando && d.gesto === 'acenar') virar(n.mesh, Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z), dt, 6)
           n.animar(d.gesto, w.velocidade)
           n.ator.update(dt)
+          viver(n, dt, talking || d.olharJogador ? cabecaHeroi() : null, talking)
         } else {
           n.stride(andando ? delta : 0, dt)
           n.mesh.getObjectByName('arm')!.rotation.x = -0.9 + Math.sin(s.t * 3) * 0.4
