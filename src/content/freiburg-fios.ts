@@ -5,6 +5,12 @@ import type { Fio } from '../core/types.ts'
 
 export const FIOS_FREIBURG: Fio[] = [
   {
+    id: 'prova-elo', titulo: 'Prova de elo', abre: 'elo:de:pronto',
+    etapas: [
+      { feito: '!elo:de:pronto', objetivo: 'Seu alemão subiu: responda à pergunta da Frau Hug (de dia)', onde: 'no balcão da padaria' },
+    ],
+  },
+  {
     id: 'quinta', titulo: 'Quinta à noite', abre: 'stammtisch:convite',
     etapas: [
       { feito: 'stammtisch:dabei', objetivo: 'Vá ao Stammtisch na Weinstube', onde: 'sul da praça, rumo ao Martinstor', quando: 'dia:qui' },

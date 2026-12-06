@@ -63,7 +63,7 @@ const A1: Dialog = {
           { who: 'seidel', de: 'Herr Vogt erzählt wieder von der Walz.', pt: 'O Herr Vogt está contando de novo da Walz.' },
         ] },
       { de: 'Einen Saft, bitte.', pt: 'Um suco, por favor.', ok: true, cost: 200, producoes: ['Ich hätte gern einen Saft.'], effect: 'fechar',
-        reply: [{ who: 'seidel', de: 'Zwei Euro. Bitte schön!', pt: 'Dois euros. Aqui está!' }] },
+        reply: [{ who: 'seidel', de: 'Zwei Euro. Prost!', pt: 'Dois euros. Aqui está!' }] },
     ],
   },
   joris_c2: {
@@ -187,7 +187,7 @@ const A2: Dialog = {
           { who: 'seidel', de: 'Herr Vogt erzählt gerade wieder von seiner Walz.', pt: 'O Herr Vogt está contando de novo da Walz dele.' },
         ] },
       { de: 'Ich hätte gern einen Saft.', pt: 'Eu queria um suco.', ok: true, cost: 200, producoes: ['Einen Saft, bitte.'], effect: 'fechar',
-        reply: [{ who: 'seidel', de: 'Gern. Zwei Euro, bitte. Bitte schön!', pt: 'Claro. Dois euros, por favor. Aqui está!' }] },
+        reply: [{ who: 'seidel', de: 'Gern. Zwei Euro, bitte. Prost!', pt: 'Claro. Dois euros, por favor. Aqui está!' }] },
     ],
   },
   joris_c2: {
@@ -310,7 +310,7 @@ const B1: Dialog = {
           { who: 'seidel', de: 'Herr Vogt erzählt gerade, wie er mit dem Opa von Herrn Meier auf der Walz war.', pt: 'O Herr Vogt está contando como fez a Walz com o avô do Herr Meier.' },
         ] },
       { de: 'Ich hätte gern einen Saft.', pt: 'Eu queria um suco.', ok: true, cost: 200, producoes: ['Einen Saft, bitte.'], effect: 'fechar',
-        reply: [{ who: 'seidel', de: 'Kommt sofort. Zwei Euro, bitte. Bitte schön!', pt: 'Já vem. Dois euros, por favor. Aqui está!' }] },
+        reply: [{ who: 'seidel', de: 'Kommt sofort. Zwei Euro, bitte. Prost!', pt: 'Já vem. Dois euros, por favor. Aqui está!' }] },
     ],
   },
   joris_c2: {

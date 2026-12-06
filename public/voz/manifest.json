@@ -731,11 +731,11 @@
       "pt": "O Herr Vogt está contando de novo da Walz."
     },
     {
-      "id": "seidel-1dw1408",
-      "file": "seidel-1dw1408.mp3",
+      "id": "seidel-1x7ppda",
+      "file": "seidel-1x7ppda.mp3",
       "voice": "seidel",
       "scene": "A1 seidel_oi",
-      "de": "Zwei Euro. Bitte schön!",
+      "de": "Zwei Euro. Prost!",
       "pt": "Dois euros. Aqui está!"
     },
     {
@@ -1755,12 +1755,52 @@
       "pt": "Era inverno, muito frio, e só tínhamos pão e queijo."
     },
     {
+      "id": "seidel-1sfqhbo",
+      "file": "seidel-1sfqhbo.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Ein Rätsel! Es hat Zähne.",
+      "pt": "Uma adivinha: tem muitos dentes, mas não morde. O que é?"
+    },
+    {
+      "id": "seidel-8kf1js",
+      "file": "seidel-8kf1js.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Aber es beißt nicht. Was ist das?",
+      "pt": "O que é?"
+    },
+    {
+      "id": "meier-ngm6v2",
+      "file": "meier-ngm6v2.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_qui",
+      "de": "Am Sonntag waren wir am Berg.",
+      "pt": "Domingo passado subimos o Schauinsland."
+    },
+    {
+      "id": "meier-bh9unr",
+      "file": "meier-bh9unr.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_qui",
+      "de": "Es hat geschneit!",
+      "pt": "Lá em cima nevou, e embaixo fazia sol!"
+    },
+    {
       "id": "seidel-1htxl7d",
       "file": "seidel-1htxl7d.mp3",
       "voice": "seidel",
       "scene": "A1 seidel_qui",
       "de": "Brot? Hier ist Stammtisch!",
       "pt": "Pão é com a Frau Hug. Hoje é Stammtisch!"
+    },
+    {
+      "id": "seidel-kw3i6d",
+      "file": "seidel-kw3i6d.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Nein! Ein Hund beißt!",
+      "pt": "Não, cachorro morde! Tente de novo."
     },
     {
       "id": "vogt-1rbnfxi",
@@ -1771,6 +1811,14 @@
       "pt": "Três meses. Depois a Walz continuou."
     },
     {
+      "id": "meier-h79kbi",
+      "file": "meier-h79kbi.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_qui",
+      "de": "Sehr hoch! Über tausend Meter.",
+      "pt": "Mais de mil metros. Sobe-se de trem (teleférico)."
+    },
+    {
       "id": "meier-jta51z",
       "file": "meier-jta51z.mp3",
       "voice": "meier",
@@ -1779,12 +1827,28 @@
       "pt": "Rá! No sábado a gente vê quem tem razão!"
     },
     {
-      "id": "vogt-19qqxt9",
-      "file": "vogt-19qqxt9.mp3",
+      "id": "vogt-8y8pcq",
+      "file": "vogt-8y8pcq.mp3",
       "voice": "vogt",
       "scene": "A1 seidel_qui",
-      "de": "Nächsten Donnerstag! Prost!",
-      "pt": "Na próxima quinta eu conto mais. Saúde!"
+      "de": "In vier Wochen! Prost!",
+      "pt": "O resto eu conto daqui a quatro semanas. Saúde!"
+    },
+    {
+      "id": "seidel-14db4sh",
+      "file": "seidel-14db4sh.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Richtig! Prost!",
+      "pt": "Certo, um pente! Herr Meier, viu só?"
+    },
+    {
+      "id": "seidel-15w3s9u",
+      "file": "seidel-15w3s9u.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Prost! Bis Donnerstag!",
+      "pt": "Saúde! Até a próxima quinta!"
     },
     {
       "id": "nico-6c5g1x",
@@ -1793,6 +1857,14 @@
       "scene": "A1 nico_dia",
       "de": "Hallo! Einen Kaffee?",
       "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-1lf2cuo",
+      "file": "nico-1lf2cuo.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Kalt! Am Berg hat es geschneit.",
+      "pt": "Que frio! Lá em cima no morro nevou."
     },
     {
       "id": "nico-hzvkfs",
@@ -2009,6 +2081,102 @@
       "scene": "A1 nico_c4",
       "de": "Der erste Kaffee ist für dich!",
       "pt": "Valeu! O primeiro café é seu!"
+    },
+    {
+      "id": "hug-bb0y51",
+      "file": "hug-bb0y51.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Ihr Deutsch ist besser. Eine Frage?",
+      "pt": "Seu alemão melhorou. Uma perguntinha?"
+    },
+    {
+      "id": "hug-uyouje",
+      "file": "hug-uyouje.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Was kostet eine Brezel?",
+      "pt": "Quanto custa um pretzel aqui?"
+    },
+    {
+      "id": "hug-s95wua",
+      "file": "hug-s95wua.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Wann ist der Stammtisch?",
+      "pt": "Quando é o Stammtisch na Weinstube?"
+    },
+    {
+      "id": "hug-140uodc",
+      "file": "hug-140uodc.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Wer hat meine alte Form gemacht?",
+      "pt": "Quem fez a minha forma antiga de pão?"
+    },
+    {
+      "id": "hug-z6t3gs",
+      "file": "hug-z6t3gs.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Was passiert im Bächle?",
+      "pt": "O que acontece quando se pisa no Bächle?"
+    },
+    {
+      "id": "hug-17e0tgz",
+      "file": "hug-17e0tgz.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein, weniger!",
+      "pt": "Não, menos! Olhe a placa."
+    },
+    {
+      "id": "hug-zyjskn",
+      "file": "hug-zyjskn.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein! Fragen Sie Herrn Meier.",
+      "pt": "Não. Pergunte ao Herr Meier."
+    },
+    {
+      "id": "hug-13fo3ed",
+      "file": "hug-13fo3ed.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein! Fragen Sie Dr. Lenz.",
+      "pt": "O Meier faz queijo! Pergunte ao Dr. Lenz."
+    },
+    {
+      "id": "hug-jq3c10",
+      "file": "hug-jq3c10.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein! Das ist eine alte Geschichte.",
+      "pt": "Não! É uma lenda bonita."
+    },
+    {
+      "id": "hug-1vzou0d",
+      "file": "hug-1vzou0d.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Richtig! Sehr gut!",
+      "pt": "Certo! Parabéns!"
+    },
+    {
+      "id": "hug-16q3ff9",
+      "file": "hug-16q3ff9.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Das ist ein neuer Stempel für Sie.",
+      "pt": "É um carimbo novo para você."
+    },
+    {
+      "id": "hug-zb4x9y",
+      "file": "hug-zb4x9y.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Kein Problem. Morgen wieder!",
+      "pt": "Sem problema. Amanhã de novo!"
     },
     {
       "id": "lena-12q9bsr",
@@ -2747,11 +2915,11 @@
       "pt": "O Herr Vogt está contando de novo da Walz dele."
     },
     {
-      "id": "seidel-jn17gs",
-      "file": "seidel-jn17gs.mp3",
+      "id": "seidel-qzot6y",
+      "file": "seidel-qzot6y.mp3",
       "voice": "seidel",
       "scene": "A2 seidel_oi",
-      "de": "Gern. Zwei Euro, bitte. Bitte schön!",
+      "de": "Gern. Zwei Euro, bitte. Prost!",
       "pt": "Claro. Dois euros, por favor. Aqui está!"
     },
     {
@@ -3603,12 +3771,52 @@
       "pt": "Era inverno, muito frio, e só tínhamos pão e queijo."
     },
     {
+      "id": "seidel-lj79cs",
+      "file": "seidel-lj79cs.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Heute ein Rätsel: Es hat viele Zähne, aber es beißt nicht.",
+      "pt": "Uma adivinha: tem muitos dentes, mas não morde. O que é?"
+    },
+    {
+      "id": "seidel-bqp9fx",
+      "file": "seidel-bqp9fx.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Was ist das?",
+      "pt": "O que é?"
+    },
+    {
+      "id": "meier-9nxlnr",
+      "file": "meier-9nxlnr.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_qui",
+      "de": "Am Sonntag waren wir auf dem Schauinsland.",
+      "pt": "Domingo passado subimos o Schauinsland."
+    },
+    {
+      "id": "meier-s432va",
+      "file": "meier-s432va.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_qui",
+      "de": "Oben hat es geschneit, unten war Sonne!",
+      "pt": "Lá em cima nevou, e embaixo fazia sol!"
+    },
+    {
       "id": "seidel-gmc1ip",
       "file": "seidel-gmc1ip.mp3",
       "voice": "seidel",
       "scene": "A2 seidel_qui",
       "de": "Brot hat Frau Hug. Hier ist Stammtisch!",
       "pt": "Pão é com a Frau Hug. Hoje é Stammtisch!"
+    },
+    {
+      "id": "seidel-skz2sq",
+      "file": "seidel-skz2sq.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Nein, ein Hund beißt doch! Noch einmal.",
+      "pt": "Não, cachorro morde! Tente de novo."
     },
     {
       "id": "vogt-1ymx2f7",
@@ -3619,6 +3827,14 @@
       "pt": "Três meses. Depois a Walz continuou."
     },
     {
+      "id": "meier-hyrhaa",
+      "file": "meier-hyrhaa.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_qui",
+      "de": "Über tausend Meter! Man fährt mit der Bahn hoch.",
+      "pt": "Mais de mil metros. Sobe-se de trem (teleférico)."
+    },
+    {
       "id": "meier-18rwvds",
       "file": "meier-18rwvds.mp3",
       "voice": "meier",
@@ -3627,12 +3843,28 @@
       "pt": "Rá! No sábado a gente vê quem tem razão!"
     },
     {
-      "id": "vogt-1ei8k58",
-      "file": "vogt-1ei8k58.mp3",
+      "id": "vogt-pk8cdd",
+      "file": "vogt-pk8cdd.mp3",
       "voice": "vogt",
       "scene": "A2 seidel_qui",
-      "de": "Nächsten Donnerstag erzähle ich mehr. Prost!",
-      "pt": "Na próxima quinta eu conto mais. Saúde!"
+      "de": "Das erzähle ich in vier Wochen. Prost!",
+      "pt": "O resto eu conto daqui a quatro semanas. Saúde!"
+    },
+    {
+      "id": "seidel-1foiww",
+      "file": "seidel-1foiww.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Richtig, ein Kamm! Herr Meier, hören Sie das?",
+      "pt": "Certo, um pente! Herr Meier, viu só?"
+    },
+    {
+      "id": "seidel-13yagrn",
+      "file": "seidel-13yagrn.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Prost! Bis nächsten Donnerstag!",
+      "pt": "Saúde! Até a próxima quinta!"
     },
     {
       "id": "nico-teahdp",
@@ -3641,6 +3873,14 @@
       "scene": "A2 nico_dia",
       "de": "Hallo! Einen Kaffee vom Fahrrad?",
       "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-6frhhp",
+      "file": "nico-6frhhp.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_dia",
+      "de": "Kalt heute! Oben am Berg hat es geschneit.",
+      "pt": "Que frio! Lá em cima no morro nevou."
     },
     {
       "id": "nico-11c7xwa",
@@ -3809,6 +4049,86 @@
       "scene": "A2 nico_c4",
       "de": "Danke! Der erste Kaffee ist für dich!",
       "pt": "Valeu! O primeiro café é seu!"
+    },
+    {
+      "id": "hug-1hnk4lk",
+      "file": "hug-1hnk4lk.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Ihr Deutsch ist besser geworden. Eine kleine Frage?",
+      "pt": "Seu alemão melhorou. Uma perguntinha?"
+    },
+    {
+      "id": "hug-q86kai",
+      "file": "hug-q86kai.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Was kostet eine Brezel bei mir?",
+      "pt": "Quanto custa um pretzel aqui?"
+    },
+    {
+      "id": "hug-g2ucfq",
+      "file": "hug-g2ucfq.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Wann ist der Stammtisch in der Weinstube?",
+      "pt": "Quando é o Stammtisch na Weinstube?"
+    },
+    {
+      "id": "hug-1al3q99",
+      "file": "hug-1al3q99.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Wer hat meine alte Form für Brot gemacht?",
+      "pt": "Quem fez a minha forma antiga de pão?"
+    },
+    {
+      "id": "hug-1e41zhj",
+      "file": "hug-1e41zhj.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Was passiert, wenn man ins Bächle tritt?",
+      "pt": "O que acontece quando se pisa no Bächle?"
+    },
+    {
+      "id": "hug-roqcy6",
+      "file": "hug-roqcy6.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Nein, weniger! Schauen Sie auf das Schild.",
+      "pt": "Não, menos! Olhe a placa."
+    },
+    {
+      "id": "hug-1acuv8b",
+      "file": "hug-1acuv8b.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Sonntag? Nein. Fragen Sie Herrn Meier.",
+      "pt": "Não. Pergunte ao Herr Meier."
+    },
+    {
+      "id": "hug-mxj7u0",
+      "file": "hug-mxj7u0.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Herr Meier macht Käse! Fragen Sie Dr. Lenz.",
+      "pt": "O Meier faz queijo! Pergunte ao Dr. Lenz."
+    },
+    {
+      "id": "hug-12crtqc",
+      "file": "hug-12crtqc.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Krank? Nein, es ist eine schöne Legende!",
+      "pt": "Não! É uma lenda bonita."
+    },
+    {
+      "id": "hug-zwp9i2",
+      "file": "hug-zwp9i2.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Richtig! Herzlichen Glückwunsch!",
+      "pt": "Certo! Parabéns!"
     },
     {
       "id": "lena-pg5o5e",
@@ -4555,11 +4875,11 @@
       "pt": "O Herr Vogt está contando como fez a Walz com o avô do Herr Meier."
     },
     {
-      "id": "seidel-1kpz80b",
-      "file": "seidel-1kpz80b.mp3",
+      "id": "seidel-5rxj45",
+      "file": "seidel-5rxj45.mp3",
       "voice": "seidel",
       "scene": "B1 seidel_oi",
-      "de": "Kommt sofort. Zwei Euro, bitte. Bitte schön!",
+      "de": "Kommt sofort. Zwei Euro, bitte. Prost!",
       "pt": "Já vem. Dois euros, por favor. Aqui está!"
     },
     {
@@ -5203,12 +5523,52 @@
       "pt": "Era inverno, muito frio, e só tínhamos pão e queijo."
     },
     {
+      "id": "seidel-kwsldi",
+      "file": "seidel-kwsldi.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Heute gibt es ein Rätsel: Es hat viele Zähne, aber es beißt nie. Was ist das?",
+      "pt": "Uma adivinha: tem muitos dentes, mas não morde. O que é?"
+    },
+    {
+      "id": "seidel-1ixo6qb",
+      "file": "seidel-1ixo6qb.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Herr Meier weiß es schon wieder nicht.",
+      "pt": "O que é?"
+    },
+    {
+      "id": "meier-zw87yj",
+      "file": "meier-zw87yj.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_qui",
+      "de": "Letzten Sonntag waren wir auf dem Schauinsland, über tausend Meter hoch.",
+      "pt": "Domingo passado subimos o Schauinsland."
+    },
+    {
+      "id": "meier-1qz1zes",
+      "file": "meier-1qz1zes.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_qui",
+      "de": "Oben hat es geschneit, und unten in Freiburg war Sonne. Typisch!",
+      "pt": "Lá em cima nevou, e embaixo fazia sol!"
+    },
+    {
       "id": "seidel-1r6bfl5",
       "file": "seidel-1r6bfl5.mp3",
       "voice": "seidel",
       "scene": "B1 seidel_qui",
       "de": "Brot gibt es bei Frau Hug. Heute Abend ist Stammtisch!",
       "pt": "Pão é com a Frau Hug. Hoje é Stammtisch!"
+    },
+    {
+      "id": "seidel-1g1l509",
+      "file": "seidel-1g1l509.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Nein, ein Hund beißt doch manchmal! Noch ein Versuch.",
+      "pt": "Não, cachorro morde! Tente de novo."
     },
     {
       "id": "vogt-730ewf",
@@ -5219,6 +5579,14 @@
       "pt": "Três meses. Depois a Walz continuou."
     },
     {
+      "id": "meier-bbdh89",
+      "file": "meier-bbdh89.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_qui",
+      "de": "Über tausend Meter. Hoch fährt man mit der Bahn.",
+      "pt": "Mais de mil metros. Sobe-se de trem (teleférico)."
+    },
+    {
       "id": "meier-kzbw4a",
       "file": "meier-kzbw4a.mp3",
       "voice": "meier",
@@ -5227,12 +5595,28 @@
       "pt": "Rá! No sábado a gente vê quem tem razão!"
     },
     {
-      "id": "vogt-13gm2ox",
-      "file": "vogt-13gm2ox.mp3",
+      "id": "vogt-18h2u1p",
+      "file": "vogt-18h2u1p.mp3",
       "voice": "vogt",
       "scene": "B1 seidel_qui",
-      "de": "Das erzähle ich nächsten Donnerstag. Jetzt erst mal: Prost!",
-      "pt": "Na próxima quinta eu conto mais. Saúde!"
+      "de": "Den Rest erzähle ich in vier Wochen. Jetzt erst mal: Prost!",
+      "pt": "O resto eu conto daqui a quatro semanas. Saúde!"
+    },
+    {
+      "id": "seidel-1wc6dhh",
+      "file": "seidel-1wc6dhh.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Richtig, ein Kamm! Herr Meier, sehen Sie: Unser Gast ist schneller als Sie!",
+      "pt": "Certo, um pente! Herr Meier, viu só?"
+    },
+    {
+      "id": "seidel-1own6o5",
+      "file": "seidel-1own6o5.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Prost! Und bis nächsten Donnerstag, gleiche Zeit!",
+      "pt": "Saúde! Até a próxima quinta!"
     },
     {
       "id": "nico-154da8p",
@@ -5241,6 +5625,14 @@
       "scene": "B1 nico_dia",
       "de": "Hallo! Einen frischen Kaffee vom Fahrrad?",
       "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-1c698aq",
+      "file": "nico-1c698aq.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_dia",
+      "de": "Kalt heute! Oben auf dem Schauinsland hat es geschneit, sagt Herr Meier.",
+      "pt": "Que frio! Lá em cima no morro nevou."
     },
     {
       "id": "nico-klbhu3",
@@ -5417,6 +5809,86 @@
       "scene": "B1 nico_c4",
       "de": "Danke! Der erste Kaffee ist natürlich für dich, ohne dich gäbe es das nicht!",
       "pt": "Valeu! O primeiro café é seu!"
+    },
+    {
+      "id": "hug-1u18ufw",
+      "file": "hug-1u18ufw.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Ihr Deutsch ist richtig besser geworden. Darf ich Ihnen eine kleine Frage stellen?",
+      "pt": "Seu alemão melhorou. Uma perguntinha?"
+    },
+    {
+      "id": "hug-phplj3",
+      "file": "hug-phplj3.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Sagen Sie mal: Was kostet bei mir eine Brezel?",
+      "pt": "Quanto custa um pretzel aqui?"
+    },
+    {
+      "id": "hug-1ketmx3",
+      "file": "hug-1ketmx3.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Wissen Sie, wann in der Weinstube Stammtisch ist?",
+      "pt": "Quando é o Stammtisch na Weinstube?"
+    },
+    {
+      "id": "hug-4ag0w5",
+      "file": "hug-4ag0w5.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Wer hat eigentlich meine alte Form für Brot gemacht?",
+      "pt": "Quem fez a minha forma antiga de pão?"
+    },
+    {
+      "id": "hug-1omybfw",
+      "file": "hug-1omybfw.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Und was passiert, wenn man ins Bächle tritt?",
+      "pt": "O que acontece quando se pisa no Bächle?"
+    },
+    {
+      "id": "hug-ru6mkv",
+      "file": "hug-ru6mkv.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Nein, so teuer bin ich nicht! Schauen Sie auf das Schild.",
+      "pt": "Não, menos! Olhe a placa."
+    },
+    {
+      "id": "hug-qvtzeg",
+      "file": "hug-qvtzeg.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Am Sonntag ist hier alles zu. Fragen Sie doch Herrn Meier.",
+      "pt": "Não. Pergunte ao Herr Meier."
+    },
+    {
+      "id": "hug-6w4v7v",
+      "file": "hug-6w4v7v.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Herr Meier macht Käse, keine Formen. Fragen Sie Dr. Lenz im Archiv.",
+      "pt": "O Meier faz queijo! Pergunte ao Dr. Lenz."
+    },
+    {
+      "id": "hug-17jxomg",
+      "file": "hug-17jxomg.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Krank? Aber nein, das ist eine schöne alte Legende!",
+      "pt": "Não! É uma lenda bonita."
+    },
+    {
+      "id": "hug-2mn9u8",
+      "file": "hug-2mn9u8.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Ganz richtig! Herzlichen Glückwunsch!",
+      "pt": "Certo! Parabéns!"
     },
     {
       "id": "lena-1ge8mf3",

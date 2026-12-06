@@ -2,7 +2,7 @@
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { proximoObjetivo } from './caderno.ts'
-import { ELO_NOME, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados } from './elos.ts'
+import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, provaPendente, trofeu } from './elos.ts'
 import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
@@ -454,8 +454,23 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
 /** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */
 function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
   const s = g.state
-  const eloAgora = eloDe(pontosDemonstrados(s.profile, g.city.lang))
-  if (eloAgora !== eloAntes) push(g, [{ kind: 'level', text: `Elo de ${g.city.lang === 'fr' ? 'francês' : g.city.lang === 'de' ? 'alemão' : g.city.lang}: ${ELO_NOME[eloAgora]}!` }])
+  const lang = g.city.lang
+  const idioma = lang === 'fr' ? 'francês' : lang === 'de' ? 'alemão' : lang
+  // Prova passou: confirma um tier por vez (troféu na coleção do herói).
+  if (s.flags.includes('elo:prova-ok')) {
+    s.flags = s.flags.filter(f => f !== 'elo:prova-ok')
+    const prox = provaPendente(s, lang)
+    if (prox) {
+      s.hero.collection.push(trofeu(lang, prox))
+      push(g, [{ kind: 'level', text: `Elo de ${idioma}: ${ELO_NOME[prox]}!` }])
+    }
+  }
+  // A evidência passou do confirmado: avisa onde está a prova (uma vez por tier alcançado).
+  const eloAgora = eloDe(pontosDemonstrados(s.profile, lang))
+  if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
+    const quem = g.city.provaElo
+    push(g, [{ kind: 'level', text: `Seu ${idioma} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])
+  }
   for (const m of g.rpg.medalhas ?? []) {
     const item = `medalha-${m.id}`
     if (!s.hero.collection.includes(item) && has(s, m.quando)) award(g, { collect: item })

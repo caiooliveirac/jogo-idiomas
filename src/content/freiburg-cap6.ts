@@ -1,5 +1,5 @@
 // Capítulo 6 do enredo de Freiburg (vault roteiro/enredo-freiburg.md): o que volta e o que se constrói.
-// - Stammtisch toda quinta à noite, com assunto que alterna pela semana (`semana:par` / `!semana:par`).
+// - Stammtisch toda quinta à noite, com quatro assuntos que giram pelas semanas (`semana:0..3`).
 // - Projeto de vários dias na oficina da Sommer: medir, serrar e pintar o seu próprio barco (um passo por dia).
 // - A bicicleta de café do Nico: a Sommer consertou a corrente, o Opa Vogt faz a caixa, e o Nico vira o café da manhã.
 // Só dados (T-06). Palavras que voltam (régua): messen, Holz, Werkstatt, Boot, Fahrrad, Kaffee, Milch, Donnerstag.
@@ -11,27 +11,44 @@ const kaffee = { city: 'freiburg', npc: 'Nico', story: 'O primeiro café da bici
 type N = Dialog[string]
 const porNivel = (nivel: Level, a1: string, a2: string, b1: string) => (nivel === 'A1' ? a1 : nivel === 'A2' ? a2 : b1)
 
-/** Stammtisch: uma quinta o futebol (aposta com números), na outra o Opa Vogt conta mais da Walz. */
+/** Stammtisch: quatro assuntos que giram pelas semanas (`semana:0..3`): futebol, a Walz do Opa Vogt,
+ *  a adivinha da Martina e o domingo no Schauinsland. "Prost!" sempre serve para sair. */
 const quinta = (n: Level): N => ({
   lines: [
     { who: 'seidel', de: porNivel(n, 'Donnerstag! Setzen Sie sich!', 'Es ist Donnerstag! Setzen Sie sich zu uns.', 'Es ist wieder Donnerstag! Setzen Sie sich, Ihr Platz ist frei.'), pt: 'É quinta! Sente-se com a gente.' },
-    { who: 'meier', if: 'semana:par', de: porNivel(n, 'Am Samstag spielt der SC Freiburg.', 'Am Samstag spielt der SC Freiburg. Ich sage: zwei zu eins!', 'Am Samstag spielt der SC Freiburg, und ich sage: zwei zu eins für uns!'), pt: 'No sábado o SC Freiburg joga. Eu digo: dois a um!' },
-    { who: 'seidel', if: 'semana:par', de: porNivel(n, 'Ich sage: eins zu eins. Und Sie?', 'Und ich sage: eins zu eins. Und Sie?', 'Und ich wette: eins zu eins. Was sagen Sie?'), pt: 'E eu digo: um a um. E você?' },
-    { who: 'vogt', if: '!semana:par', de: porNivel(n, 'Heute erzähle ich von Wien.', 'Heute erzähle ich, wie ich in Wien ein Dach gebaut habe.', 'Heute erzähle ich, wie ich auf der Walz in Wien ein Dach gebaut habe.'), pt: 'Hoje conto como construí um telhado em Viena, na Walz.' },
-    { who: 'vogt', if: ['!semana:par', 'rev:sägen'], de: porNivel(n, 'Ich habe jeden Tag Holz gesägt!', 'In Wien habe ich jeden Tag Holz gesägt.', 'In Wien habe ich jeden Tag Holz gesägt, von morgens bis abends.'), pt: 'Em Viena serrei madeira todo dia.' },
-    { who: 'vogt', if: '!semana:par', de: porNivel(n, 'Es war Winter. Sehr kalt!', 'Es war Winter und sehr kalt. Wir hatten nur Brot und Käse.', 'Es war Winter, sehr kalt, und wir hatten drei Wochen lang nur Brot und Käse.'), pt: 'Era inverno, muito frio, e só tínhamos pão e queijo.' },
+    // semana 0: futebol
+    { who: 'meier', if: 'semana:0', de: porNivel(n, 'Am Samstag spielt der SC Freiburg.', 'Am Samstag spielt der SC Freiburg. Ich sage: zwei zu eins!', 'Am Samstag spielt der SC Freiburg, und ich sage: zwei zu eins für uns!'), pt: 'No sábado o SC Freiburg joga. Eu digo: dois a um!' },
+    { who: 'seidel', if: 'semana:0', de: porNivel(n, 'Ich sage: eins zu eins. Und Sie?', 'Und ich sage: eins zu eins. Und Sie?', 'Und ich wette: eins zu eins. Was sagen Sie?'), pt: 'E eu digo: um a um. E você?' },
+    // semana 1: a Walz do Opa Vogt
+    { who: 'vogt', if: 'semana:1', de: porNivel(n, 'Heute erzähle ich von Wien.', 'Heute erzähle ich, wie ich in Wien ein Dach gebaut habe.', 'Heute erzähle ich, wie ich auf der Walz in Wien ein Dach gebaut habe.'), pt: 'Hoje conto como construí um telhado em Viena, na Walz.' },
+    { who: 'vogt', if: ['semana:1', 'rev:sägen'], de: porNivel(n, 'Ich habe jeden Tag Holz gesägt!', 'In Wien habe ich jeden Tag Holz gesägt.', 'In Wien habe ich jeden Tag Holz gesägt, von morgens bis abends.'), pt: 'Em Viena serrei madeira todo dia.' },
+    { who: 'vogt', if: 'semana:1', de: porNivel(n, 'Es war Winter. Sehr kalt!', 'Es war Winter und sehr kalt. Wir hatten nur Brot und Käse.', 'Es war Winter, sehr kalt, und wir hatten drei Wochen lang nur Brot und Käse.'), pt: 'Era inverno, muito frio, e só tínhamos pão e queijo.' },
+    // semana 2: a adivinha da Martina
+    { who: 'seidel', if: 'semana:2', de: porNivel(n, 'Ein Rätsel! Es hat Zähne.', 'Heute ein Rätsel: Es hat viele Zähne, aber es beißt nicht.', 'Heute gibt es ein Rätsel: Es hat viele Zähne, aber es beißt nie. Was ist das?'), pt: 'Uma adivinha: tem muitos dentes, mas não morde. O que é?' },
+    { who: 'seidel', if: 'semana:2', de: porNivel(n, 'Aber es beißt nicht. Was ist das?', 'Was ist das?', 'Herr Meier weiß es schon wieder nicht.'), pt: 'O que é?' },
+    // semana 3: o domingo no Schauinsland
+    { who: 'meier', if: 'semana:3', de: porNivel(n, 'Am Sonntag waren wir am Berg.', 'Am Sonntag waren wir auf dem Schauinsland.', 'Letzten Sonntag waren wir auf dem Schauinsland, über tausend Meter hoch.'), pt: 'Domingo passado subimos o Schauinsland.' },
+    { who: 'meier', if: 'semana:3', de: porNivel(n, 'Es hat geschneit!', 'Oben hat es geschneit, unten war Sonne!', 'Oben hat es geschneit, und unten in Freiburg war Sonne. Typisch!'), pt: 'Lá em cima nevou, e embaixo fazia sol!' },
   ],
   choices: [
     { de: porNivel(n, 'Ich möchte ein Brot.', 'Ich hätte gern ein Brot.', 'Könnte ich hier ein Brot bekommen?'), pt: 'Eu queria um pão.', ok: false,
       reply: [{ who: 'seidel', de: porNivel(n, 'Brot? Hier ist Stammtisch!', 'Brot hat Frau Hug. Hier ist Stammtisch!', 'Brot gibt es bei Frau Hug. Heute Abend ist Stammtisch!'), pt: 'Pão é com a Frau Hug. Hoje é Stammtisch!' }] },
-    { de: porNivel(n, 'Ich sage: zwei zu null!', 'Ich sage: zwei zu null für Freiburg!', 'Ich wette: zwei zu null für Freiburg!'), pt: 'Eu digo: dois a zero para o Freiburg!', if: 'semana:par', ok: true,
+    { de: porNivel(n, 'Ich sage: zwei zu null!', 'Ich sage: zwei zu null für Freiburg!', 'Ich wette: zwei zu null für Freiburg!'), pt: 'Eu digo: dois a zero para o Freiburg!', if: 'semana:0', ok: true,
       producoes: ['Zwei zu null!', 'Ich sage: eins zu null.', 'Drei zu eins!'], effect: 'fechar', reward: { friend: 'Herr Meier', xp: 10 },
       reply: [{ who: 'meier', de: porNivel(n, 'Ha! Wir sehen am Samstag!', 'Ha! Mal sehen, wer am Samstag recht hat!', 'Ha! Am Samstag sehen wir, wer recht hat. Wer verliert, zahlt die Runde!'), pt: 'Rá! No sábado a gente vê quem tem razão!' }] },
-    { de: porNivel(n, 'Wie lange waren Sie in Wien?', 'Wie lange waren Sie in Wien?', 'Wie lange sind Sie damals in Wien geblieben?'), pt: 'Quanto tempo o senhor ficou em Viena?', if: '!semana:par', ok: true, info: true,
+    { de: porNivel(n, 'Wie lange waren Sie in Wien?', 'Wie lange waren Sie in Wien?', 'Wie lange sind Sie damals in Wien geblieben?'), pt: 'Quanto tempo o senhor ficou em Viena?', if: 'semana:1', ok: true, info: true,
       reply: [{ who: 'vogt', de: porNivel(n, 'Drei Monate!', 'Drei Monate. Dann ging die Walz weiter.', 'Drei Monate. Dann ging die Walz weiter, nach Salzburg.'), pt: 'Três meses. Depois a Walz continuou.' }] },
-    { de: porNivel(n, 'Erzählen Sie weiter!', 'Bitte erzählen Sie weiter!', 'Bitte erzählen Sie weiter, das ist spannend!'), pt: 'Conte mais!', if: '!semana:par', ok: true,
+    { de: porNivel(n, 'Erzählen Sie weiter!', 'Bitte erzählen Sie weiter!', 'Bitte erzählen Sie weiter, das ist spannend!'), pt: 'Conte mais!', if: 'semana:1', ok: true,
       producoes: ['Und dann?', 'Was ist dann passiert?'], effect: 'fechar', reward: { friend: 'Herr Vogt', xp: 10 },
-      reply: [{ who: 'vogt', de: porNivel(n, 'Nächsten Donnerstag! Prost!', 'Nächsten Donnerstag erzähle ich mehr. Prost!', 'Das erzähle ich nächsten Donnerstag. Jetzt erst mal: Prost!'), pt: 'Na próxima quinta eu conto mais. Saúde!' }] },
+      reply: [{ who: 'vogt', de: porNivel(n, 'In vier Wochen! Prost!', 'Das erzähle ich in vier Wochen. Prost!', 'Den Rest erzähle ich in vier Wochen. Jetzt erst mal: Prost!'), pt: 'O resto eu conto daqui a quatro semanas. Saúde!' }] },
+    { de: porNivel(n, 'Ein Hund!', 'Ein Hund?', 'Vielleicht ein Hund?'), pt: 'Um cachorro!', if: 'semana:2', ok: false,
+      reply: [{ who: 'seidel', de: porNivel(n, 'Nein! Ein Hund beißt!', 'Nein, ein Hund beißt doch! Noch einmal.', 'Nein, ein Hund beißt doch manchmal! Noch ein Versuch.'), pt: 'Não, cachorro morde! Tente de novo.' }] },
+    { de: porNivel(n, 'Ein Kamm!', 'Ein Kamm!', 'Das ist ein Kamm!'), pt: 'Um pente!', if: 'semana:2', ok: true, producoes: ['Ein Kamm.', 'Der Kamm!'], effect: 'fechar', reward: { friend: 'Martina Seidel', xp: 10 },
+      reply: [{ who: 'seidel', de: porNivel(n, 'Richtig! Prost!', 'Richtig, ein Kamm! Herr Meier, hören Sie das?', 'Richtig, ein Kamm! Herr Meier, sehen Sie: Unser Gast ist schneller als Sie!'), pt: 'Certo, um pente! Herr Meier, viu só?' }] },
+    { de: porNivel(n, 'Ist der Berg hoch?', 'Wie hoch ist der Schauinsland?', 'Wie hoch ist der Schauinsland eigentlich?'), pt: 'Quão alto é o Schauinsland?', if: 'semana:3', ok: true, info: true,
+      reply: [{ who: 'meier', de: porNivel(n, 'Sehr hoch! Über tausend Meter.', 'Über tausend Meter! Man fährt mit der Bahn hoch.', 'Über tausend Meter. Hoch fährt man mit der Bahn.'), pt: 'Mais de mil metros. Sobe-se de trem (teleférico).' }] },
+    { de: 'Prost!', pt: 'Saúde!', ok: true, producoes: ['Prost, alle zusammen!', 'Zum Wohl!'], effect: 'fechar', reward: { xp: 5 },
+      reply: [{ who: 'seidel', de: porNivel(n, 'Prost! Bis Donnerstag!', 'Prost! Bis nächsten Donnerstag!', 'Prost! Und bis nächsten Donnerstag, gleiche Zeit!'), pt: 'Saúde! Até a próxima quinta!' }] },
   ],
 })
 
@@ -39,6 +56,7 @@ const quinta = (n: Level): N => ({
 const cafe = (n: Level): N => ({
   lines: [
     { who: 'nico', de: porNivel(n, 'Hallo! Einen Kaffee?', 'Hallo! Einen Kaffee vom Fahrrad?', 'Hallo! Einen frischen Kaffee vom Fahrrad?'), pt: 'Oi! Um café da bicicleta?' },
+    { who: 'nico', if: 'semana:3', de: porNivel(n, 'Kalt! Am Berg hat es geschneit.', 'Kalt heute! Oben am Berg hat es geschneit.', 'Kalt heute! Oben auf dem Schauinsland hat es geschneit, sagt Herr Meier.'), pt: 'Que frio! Lá em cima no morro nevou.' },
     { who: 'nico', if: 'elo:de:bronze', de: porNivel(n, 'Dein Deutsch ist super!', 'Dein Deutsch ist richtig gut geworden!', 'Wow, dein Deutsch ist richtig gut geworden, seit du hier bist!'), pt: 'Seu alemão ficou muito bom!' },
     { who: 'nico', de: porNivel(n, 'Mit Milch oder ohne?', 'Mit Milch oder ohne Milch?', 'Wie immer? Mit Milch oder lieber ohne?'), pt: 'Com leite ou sem?' },
   ],

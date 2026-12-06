@@ -832,7 +832,7 @@ export function validateWorldContent(
     for (const c of node.choices) for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
   }
   // Elos e medalhas (core/elos.ts) são flags virtuais: valem como conhecidas para o idioma de cada cidade.
-  const elos = cityEntries.flatMap(([, e]) => ELOS.map(t => `elo:${e.content.lang}:${t}`))
+  const elos = cityEntries.flatMap(([, e]) => [...ELOS, 'pronto'].map(t => `elo:${e.content.lang}:${t}`))
   const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
   const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas, ...elos, ...medalhas]
 

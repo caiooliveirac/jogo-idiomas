@@ -91,8 +91,8 @@ describe('capítulo 2 e relógio da cidade', () => {
 
   it('relógio: dia da semana, período e feira viram condições', async () => {
     const { relogio } = await import('./relogio.ts')
-    expect(relogio(quinta20h)).toEqual(['dia:qui', 'periodo:noite', 'semana:par'])
-    expect(relogio(segunda9h)).toEqual(['dia:seg', 'periodo:manha', 'feira', 'semana:par'])
+    expect(relogio(quinta20h)).toEqual(['dia:qui', 'periodo:noite', 'semana:par', 'semana:2'])
+    expect(relogio(segunda9h)).toEqual(['dia:seg', 'periodo:manha', 'feira', 'semana:par', 'semana:2'])
   })
 
   it('o morador volta a falar: Joris abre o capítulo 2 quando a Frau Sommer tem lugar', () => {
@@ -257,16 +257,20 @@ describe('capítulo 6: o que volta toda semana e o que se constrói em dias', ()
     expect(g.state.hero.items['mein-schiffle']).toBe(1)
   })
 
-  it('Stammtisch: toda quinta à noite, com assunto que alterna entre as semanas', () => {
+  it('Stammtisch: toda quinta à noite, com quatro assuntos que giram pelas semanas', () => {
     const q1 = newGame(freiburg, freiburgMapa, 'A2', { now: dia(10, 20) }, rpg) // semana 50 (par)
     q1.state.flags.push('seidel:c1', 'stammtisch:dabei')
     dentro(q1, 'weinstube-seidel', 'seidel')
     expect(q1.state.node).toBe('seidel_qui')
-    expect(falas(q1)).toContain('SC Freiburg')
+    expect(falas(q1)).toContain('Rätsel') // semana 50: 50 % 4 = 2, a adivinha
     const q2 = newGame(freiburg, freiburgMapa, 'A2', { now: dia(17, 20) }, rpg) // semana 51 (ímpar)
     q2.state.flags.push('seidel:c1', 'stammtisch:dabei')
     dentro(q2, 'weinstube-seidel', 'seidel')
-    expect(falas(q2)).toContain('Wien')
+    expect(falas(q2)).toContain('Schauinsland') // semana 51: 3, o domingo no morro
+    const q3 = newGame(freiburg, freiburgMapa, 'A2', { now: dia(24, 20) }, rpg) // semana 52: 0, futebol
+    q3.state.flags.push('seidel:c1', 'stammtisch:dabei')
+    dentro(q3, 'weinstube-seidel', 'seidel')
+    expect(falas(q3)).toContain('SC Freiburg')
     const sexta = newGame(freiburg, freiburgMapa, 'A2', { now: dia(11, 20) }, rpg)
     sexta.state.flags.push('seidel:c1', 'stammtisch:dabei')
     dentro(sexta, 'weinstube-seidel', 'seidel')

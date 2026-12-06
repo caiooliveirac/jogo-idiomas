@@ -3,7 +3,7 @@
 // perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
 import { has, type Game } from '../core/game.ts'
 import { lerCaderno, type FioVisto } from '../core/caderno.ts'
-import { ELO_NOME, eloDe, pontosDemonstrados, proximoElo } from '../core/elos.ts'
+import { ELO_NOME, eloConfirmado, pontosDemonstrados, provaPendente, proximoElo } from '../core/elos.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
 import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
 import {
@@ -55,7 +55,9 @@ export function renderCadernoHtml(g: Game): string {
   const prox = proximoElo(pontos)
   const idioma = g.city.lang === 'fr' ? 'francês' : g.city.lang === 'de' ? 'alemão' : g.city.lang
   const medalhas = (g.rpg.medalhas ?? []).filter(m => g.state.hero.collection.includes(`medalha-${m.id}`))
-  const elo = `<p class="caderno-elo"><b>Elo de ${esc(idioma)}: ${esc(ELO_NOME[eloDe(pontos)])}</b> <small>${pontos.toFixed(1).replace('.', ',')} de evidência sem ajuda${prox ? ` · ${esc(ELO_NOME[prox.elo])} em ${String(prox.faltam).replace('.', ',')}` : ''} · estimativa do jogo, não certificado; nunca cai</small></p>`
+  const pendente = provaPendente(g.state, g.city.lang)
+  const prova = pendente && g.city.provaElo ? ` · <b>prova para ${esc(ELO_NOME[pendente])}: ${esc(g.city.provaElo.npc)}, ${esc(g.city.provaElo.onde)}</b>` : ''
+  const elo = `<p class="caderno-elo"><b>Elo de ${esc(idioma)}: ${esc(ELO_NOME[eloConfirmado(g.state.hero.collection, g.city.lang)])}</b> <small>${pontos.toFixed(1).replace('.', ',')} de evidência sem ajuda${!pendente && prox ? ` · ${esc(ELO_NOME[prox.elo])} em ${String(prox.faltam).replace('.', ',')}` : ''}${prova} · estimativa do jogo, não certificado; nunca cai</small></p>`
     + (medalhas.length ? `<p class="caderno-medalhas">${medalhas.map(m => `<span title="${esc(m.pt)}">🏅 ${esc(m.nome)}</span>`).join(' ')}</p>` : '')
   if (!fios.length) return `<section class="caderno" aria-label="Caderno de viagem"><h3>Caderno de viagem</h3>${elo}</section>`
   const passo = (f: FioVisto) => {

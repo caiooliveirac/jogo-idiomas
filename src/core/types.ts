@@ -166,6 +166,8 @@ export interface CityContent {
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
   /** Prefixos de flags que os moradores lembram entre visitas ("nova visita" só refaz o episódio, não apaga o enredo). */
   memoria?: string[]
+  /** Quem confirma a subida de elo nesta cidade (a cena tem `set: ['elo:prova-ok']` na resposta certa). */
+  provaElo?: { npc: string; onde: string }
   /** Fios do enredo mostrados no caderno de viagem e na dica de objetivo. */
   fios?: Fio[]
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
