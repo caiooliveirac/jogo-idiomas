@@ -655,7 +655,11 @@ it('conteúdo permanece dados e catálogo de cada cidade aponta para seus nós r
     for (const ch of city.challenges ?? []) {
       expect(validateChallenge(ch).ok).toBe(true)
       expect(ch.lang).toBe(city.lang)
-      expect(city.npcs.some(n => n.id === ch.contexto.npc) || (city.lostItem && ch.contexto.npc === 'lena')).toBe(true)
+      expect(
+        city.npcs.some(n => n.id === ch.contexto.npc)
+        || Boolean(city.spots?.some(sp => sp.id === ch.contexto.npc))
+        || (city.lostItem && ch.contexto.npc === 'lena'),
+      ).toBe(true)
       for (const level of LEVELS) for (const id of [ch.contexto.no, ...(ch.contexto.nos ?? [])]) {
         expect(city.dialog[level][id], id).toBeDefined()
       }

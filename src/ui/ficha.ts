@@ -3,7 +3,7 @@
 // perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
 import type { Game } from '../core/game.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
-import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext } from '../core/rpg.ts'
+import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
 import {
   LANG_SKILLS,
   SKILL_LABEL,
@@ -32,6 +32,20 @@ export interface SheetPedagogyState {
   now?: number
 }
 
+function formatCityLabel(city: string): string {
+  const c = city.trim()
+  if (!c) return ''
+  return c[0].toUpperCase() + c.slice(1)
+}
+
+function renderItemProvenance(entries?: readonly ItemProvenance[]): string {
+  if (!entries?.length) return ''
+  return entries.map(p => {
+    const origin = [formatCityLabel(p.city), p.npc].filter(Boolean).join(' · ')
+    return `<span class="item-provenance"><b>${esc(p.story)}</b>${p.note ? ` — ${esc(p.note)}` : ''}${origin ? ` <small>(${esc(origin)})</small>` : ''}</span>`
+  }).join('')
+}
+
 /**
  * Função pura: devolve o HTML da ficha (testável sem navegador).
  * Inclui perfil por idioma da cidade, lista "Priorizar" e atributos RPG rotulados como personagem.
@@ -53,8 +67,8 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
   const langName = langDisplayName(lang)
 
   const name = (id: string) => cat.items.find(i => i.id === id)
-  const items = Object.entries(h.items).filter(([, n]) => n > 0).map(([id, n]) => `<li>${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small>${n > 1 ? ` ×${n}` : ''}</li>`).join('') || '<li>—</li>'
-  const coll = h.collection.map(id => `<li>✦ ${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small></li>`).join('') || '<li>—</li>'
+  const items = Object.entries(h.items).filter(([, n]) => n > 0).map(([id, n]) => `<li>${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small>${n > 1 ? ` ×${n}` : ''}${renderItemProvenance(h.itemProvenance?.[id])}</li>`).join('') || '<li>—</li>'
+  const coll = h.collection.map(id => `<li>✦ ${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small>${renderItemProvenance(h.itemProvenance?.[id])}</li>`).join('') || '<li>—</li>'
   const friends = Object.entries(h.friends).map(([n, v]) => `<li>${esc(n)} ${'♥'.repeat(Math.min(v, 5))}</li>`).join('') || '<li>—</li>'
   const stats = STATS.map(s => {
     const lv = statLevel(h.stats[s]), next = 8 * lv * lv, prev = 8 * (lv - 1) * (lv - 1)

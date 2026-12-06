@@ -1,7 +1,7 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { ORDERS } from '../content/encomendas/index.ts'
-import { restoreOrders } from '../core/encomendas.ts'
+import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
 import { destinations } from '../core/world.ts'
@@ -14,7 +14,7 @@ import {
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
-export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState } from '../core/pedagogia.ts'
+export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -237,6 +237,16 @@ export function captureMemory(
   })
   if (hasCityProgressData(clean)) mem.progresso[cityKey] = clean
   else delete mem.progresso[cityKey]
+  if (mem.world?.[cityKey] || clean.flags.some(f => f.startsWith('theo:'))) {
+    mem.world ??= {}
+    const previous = mem.world[cityKey]
+    mem.world[cityKey] = {
+      completedStorylets: [],
+      npcMemory: {},
+      ...previous,
+      flags: [...clean.flags],
+    }
+  }
   const orders = normalizeOrdersMap(g.state.orders)
   if (Object.keys(orders).length > 0) mem.orders = orders
   else delete mem.orders
@@ -244,11 +254,32 @@ export function captureMemory(
 
 /**
  * Função pura: inicia uma nova visita da cidade indicada limpando apenas o progresso daquela cidade,
- * mantendo herói, perfil por idioma, vocabulário/SRS, interesses, visitas, nível e amizade com a Lena.
+ * mantendo herói, perfil, vocabulário/SRS, interesses, diário, encomendas e memória do bis irrepetível.
  */
 export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const next = migrate(saveV(mem))
-  delete next.progresso[cityId.trim().toLowerCase()]
+  const key = cityId.trim().toLowerCase()
+  const previous = next.progresso[key]
+  const kept = [...new Set([
+    ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:')) ?? []),
+    ...orderRewardFlags(ORDERS, next.orders, key),
+  ])]
+  if (kept.length) {
+    const challengeId = 'strasbourg-theo-bis'
+    next.progresso[key] = sanitizeCityProgress({
+      flags: kept,
+      evidence: (previous?.evidence ?? []).filter(e => e.challengeId === challengeId),
+      challengeAssists: { [challengeId]: previous?.challengeAssists?.[challengeId] ?? [] },
+      savedByChallenge: { [challengeId]: previous?.savedByChallenge[challengeId] ?? [] },
+      choiceReasons: { [challengeId]: previous?.choiceReasons[challengeId] },
+    })
+  }
+  else delete next.progresso[key]
+  if (next.world) {
+    if (kept.length && next.world[key]) next.world[key].flags = kept
+    else delete next.world[key]
+    if (Object.keys(next.world).length === 0) delete next.world
+  }
   return next
 }
 

@@ -1,0 +1,225 @@
+// Modelos 3D pintados (Meshy, acervo do jogo antigo; procedência em public/modelos/CREDITOS.md).
+// Carregam depois da cena: até chegarem, fica o boneco simples; se falharem, ele continua.
+import * as THREE from 'three'
+import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
+import { retargetar } from './clipe.ts'
+
+const loader = new GLTFLoader()
+loader.setMeshoptDecoder(MeshoptDecoder)
+const cache = new Map<string, Promise<GLTF | null>>()
+
+export function carregar(nome: string): Promise<GLTF | null> {
+  const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
+  if (!cache.has(url)) cache.set(url, loader.loadAsync(url).catch(err => { console.warn('modelo', nome, err); return null }))
+  return cache.get(url)!
+}
+
+function prepara(o: THREE.Object3D) {
+  o.traverse(x => {
+    const m = x as THREE.Mesh
+    if (!m.isMesh) return
+    m.castShadow = true
+    m.frustumCulled = false
+    for (const mt of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) {
+      // textura pintada: nada de metal; anisotropia para o tecido não borrar em ângulo
+      if (mt.isMeshStandardMaterial) { mt.metalness = 0; if (mt.map) mt.map.anisotropy = 8 }
+    }
+  })
+}
+
+/** Objeto parado com o maior lado em `tamanho` metros, apoiado no chão (y = 0) e centrado em x/z. */
+export async function objeto(nome: string, tamanho: number): Promise<THREE.Group | null> {
+  const g = await carregar(nome)
+  if (!g) return null
+  const o = g.scene.clone(true)
+  prepara(o)
+  const box = new THREE.Box3().setFromObject(o)
+  const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3())
+  o.position.set(-c.x, -box.min.y, -c.z)
+  const wrap = new THREE.Group()
+  wrap.add(o)
+  wrap.scale.setScalar(tamanho / Math.max(size.x, size.y, size.z, 1e-6))
+  return wrap
+}
+
+/** Velocidade (m/s) em que o Walk/Run originais do Meshy assentam o pé, medida no modelo de 1,6–1,7 m. */
+export const ritmoNatural = { Walk: 1.3, Run: 3.0 }
+
+export interface Ator {
+  root: THREE.Group
+  /** Toca um clipe pelo nome (troca com transição curta); `ritmo` acelera ou freia. */
+  gesto(clipe: string, ritmo?: number): void
+  atual(): string
+  tem(clipe: string): boolean
+  clipes(): string[]
+  /** Velocidade (m/s) em que o pé de apoio não patina no clipe de locomoção, medida no próprio modelo. */
+  passo(clipe: string): number | undefined
+  update(dt: number): void
+}
+
+const LOCOMOCAO = /walk|run|skip|strut/i
+
+/**
+ * Velocidade do pé de apoio em relação ao quadril num clipe que anda sem sair do lugar:
+ * em cada quadro, o dedo mais baixo é o que está no chão; a velocidade dele para trás é a do corpo para a frente.
+ */
+export function medirPasso(o: THREE.Object3D, mixer: THREE.AnimationMixer, acao: THREE.AnimationAction): number | undefined {
+  const toes: THREE.Object3D[] = [], hips: THREE.Object3D[] = []
+  o.traverse(x => {
+    const n = x.name.replace(/^.*mixamorig:?/i, '').toLowerCase()
+    if ((x as THREE.Bone).isBone && (n === 'lefttoebase' || n === 'righttoebase')) toes.push(x)
+    if ((x as THREE.Bone).isBone && n === 'hips') hips.push(x)
+  })
+  if (toes.length < 2 || !hips.length) return undefined
+  const d = acao.getClip().duration, N = 60, dt = d / N
+  const pw = (x: THREE.Object3D) => x.getWorldPosition(new THREE.Vector3())
+  acao.reset().play()
+  const vs: number[] = []
+  let antes: { i: number; p: THREE.Vector3 } | null = null
+  for (let k = 0; k <= N; k++) {
+    mixer.setTime(k * dt); o.updateMatrixWorld(true)
+    const h = pw(hips[0]), ps = toes.map(pw)
+    const i = ps[0].y <= ps[1].y ? 0 : 1
+    const rel = ps[i].sub(h).setY(0)
+    if (antes && antes.i === i) vs.push(rel.distanceTo(antes.p) / dt)
+    antes = { i, p: rel }
+  }
+  acao.stop()
+  vs.sort((a, b) => a - b)
+  return vs.length ? vs[Math.floor(vs.length / 2)] : undefined
+}
+
+/**
+ * Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz.
+ * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
+ * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
+ */
+export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = []): Promise<Ator | null> {
+  const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
+  const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
+  if (!g) return null
+  const o = SkeletonUtils.clone(g.scene)
+  prepara(o)
+  o.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(o)
+  const root = new THREE.Group()
+  root.add(o)
+  o.scale.multiplyScalar(altura / (box.max.y - box.min.y || 1))
+  root.updateMatrixWorld(true)
+  o.position.y -= new THREE.Box3().setFromObject(o).min.y
+
+  if (mao) {
+    let bone: THREE.Bone | null = null
+    o.traverse(x => { if (!bone && (x as THREE.Bone).isBone && x.name.replace(/[:_]/g, '').toLowerCase().endsWith('righthand')) bone = x as THREE.Bone })
+    const item = await objeto(mao.nome, 1)
+    if (bone && item) {
+      const b = bone as THREE.Bone
+      const ws = b.getWorldScale(new THREE.Vector3()).x || 1
+      const holder = new THREE.Group()
+      // `objeto` sai com o maior lado em 1 m e a base na origem; centraliza na palma
+      item.position.y = -0.5 * mao.tamanho
+      item.scale.multiplyScalar(mao.tamanho)
+      holder.add(item)
+      holder.scale.setScalar(1 / ws)
+      holder.position.set(mao.offset[0] / ws, mao.offset[1] / ws, mao.offset[2] / ws)
+      b.add(holder)
+    }
+  }
+
+  // Todo clipe passa pela transferência (mesmo o do próprio modelo): alinha eixos e repouso
+  // entre esqueletos e assenta o pé no chão. Ver clipe.ts e a prova em scripts/postura.mjs.
+  const mixer = new THREE.AnimationMixer(o)
+  const acoes = new Map<string, THREE.AnimationAction>()
+  const passos = new Map<string, number | undefined>()
+  const origens: [THREE.AnimationClip[], THREE.Object3D][] = [[g.animations, SkeletonUtils.clone(g.scene)]]
+  for (const f of outras) if (f) origens.push([f.animations, f.scene])
+  for (const [clips, origem] of origens) for (const clip of clips) {
+    if (clip.duration < 0.05) continue
+    const nomeClip = clip.name.split('|').pop()!
+    const a = mixer.clipAction(retargetar(clip, origem, o))
+    if (nomeClip === 'Wave') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
+    acoes.get(nomeClip)?.stop()
+    acoes.set(nomeClip, a)
+    passos.delete(nomeClip)
+  }
+  let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
+  acoes.get(cur)?.play()
+  return {
+    root,
+    atual: () => cur,
+    tem: c => acoes.has(c),
+    clipes: () => [...acoes.keys()],
+    passo(c) {
+      if (!LOCOMOCAO.test(c) || !acoes.has(c)) return undefined
+      if (!passos.has(c)) {
+        // mede num clone para não interromper o que está tocando
+        const copia = SkeletonUtils.clone(o)
+        const m = new THREE.AnimationMixer(copia)
+        root.add(copia); root.updateMatrixWorld(true)
+        passos.set(c, medirPasso(copia, m, m.clipAction(acoes.get(c)!.getClip())))
+        root.remove(copia); m.uncacheRoot(copia)
+      }
+      return passos.get(c)
+    },
+    gesto(clipe, ritmo = 1) {
+      const a = acoes.get(clipe)
+      if (!a) return
+      a.timeScale = ritmo
+      if (cur === clipe) return
+      const prev = acoes.get(cur)
+      a.reset().fadeIn(0.3).play()
+      prev?.fadeOut(0.3)
+      cur = clipe
+    },
+    update(dt) { mixer.update(dt) },
+  }
+}
+
+/** Marco da cidade: gira (`giro`), escala por igual para caber na pegada w × d e assenta no chão, centrado em (x, z). */
+export async function marco(nome: string, x: number, z: number, w: number, d: number, giro = 0): Promise<THREE.Group | null> {
+  const g = await carregar(nome)
+  if (!g) return null
+  const o = g.scene.clone(true)
+  prepara(o)
+  o.rotation.y = giro
+  const wrap = new THREE.Group()
+  wrap.add(o)
+  wrap.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(wrap)
+  const size = box.getSize(new THREE.Vector3())
+  const k = Math.min(w / (size.x || 1), d / (size.z || 1))
+  wrap.scale.setScalar(k)
+  const c = box.getCenter(new THREE.Vector3())
+  o.position.set(-c.x, -box.min.y, -c.z)
+  wrap.position.set(x, 0, z)
+  return wrap
+}
+
+/** Casa do kit numa vaga do casario: gira para a frente, escala por igual para caber na vaga,
+ * alinha a fachada com a frente da caixa (para a fileira ficar reta) e espelha às vezes. */
+export async function casaNaVaga(v: { modelo: string; x: number; z: number; largura: number; profundidade: number; frente: '+x' | '-x' | '+z' | '-z'; espelho: boolean }, giro: number): Promise<THREE.Group | null> {
+  const g = await carregar(v.modelo)
+  if (!g) return null
+  const o = g.scene.clone(true)
+  prepara(o)
+  o.rotation.y = giro
+  const wrap = new THREE.Group()
+  wrap.add(o)
+  wrap.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(wrap)
+  const s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3())
+  const aoLongoX = v.frente === '+z' || v.frente === '-z'
+  const ao = aoLongoX ? s.x : s.z, fundo = aoLongoX ? s.z : s.x
+  const k = Math.min(v.largura / (ao || 1), v.profundidade / (fundo || 1))
+  o.position.set(-c.x, -box.min.y, -c.z)
+  const inner = new THREE.Group(); inner.add(o)
+  inner.scale.setScalar(k)
+  if (v.espelho) { if (aoLongoX) inner.scale.x *= -1; else inner.scale.z *= -1 }
+  const recuo = (v.profundidade - fundo * k) / 2
+  const sinal = v.frente[0] === '+' ? 1 : -1
+  const out = new THREE.Group(); out.add(inner)
+  out.position.set(v.x + (aoLongoX ? 0 : sinal * recuo), 0, v.z + (aoLongoX ? sinal * recuo : 0))
+  return out
+}

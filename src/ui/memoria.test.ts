@@ -7,7 +7,7 @@ import { newGame, step, choose, visibleChoices, useGloss, sayFree, saveWordInGam
 import { travel } from '../core/world.ts'
 import { review } from '../core/vocab.ts'
 import type { Level } from '../core/types.ts'
-import { captureMemory, loadSavedMemory, serializeSavedMemory, nextPendingChallenge, resetCityVisit, type SavedState, type ChoiceReason } from './pedagogia-bridge.ts'
+import { captureMemory, challengeById, isChallengeDone, loadSavedMemory, serializeSavedMemory, nextPendingChallenge, resetCityVisit, type SavedState, type ChoiceReason } from './pedagogia-bridge.ts'
 import { completedChallengeIds, newlyCompletedChallenges } from './hud.ts'
 import { memoryStorage } from './memoria.ts'
 import { isGameWorkerScope } from './cache.ts'
@@ -49,7 +49,8 @@ describe('auditoria issue 31', () => {
     expect(g.state.node).not.toBe('lena_oi')
     if ('croissant' in items) {
       const fr = open(mem, 'strasbourg')
-      expect(nextPendingChallenge(fr.city.id, fr.state.flags)).toBeUndefined()
+      expect(isChallengeDone(challengeById('banca-roux')!, fr.state.flags)).toBe(true)
+      expect(nextPendingChallenge(fr.city.id, fr.state.flags)?.id).toBe('strasbourg-theo-bis')
       expect(fr.state.evidence).toEqual([])
     }
   })
