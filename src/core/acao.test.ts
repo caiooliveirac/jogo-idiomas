@@ -25,15 +25,28 @@ describe('ações do herói', () => {
     const e = novaAcao()
     iniciarAcao(e, 'gesto', 0, 'dancar'); moveu(e); expect(e.atual).toBeNull()
     iniciarAcao(e, 'pular', 1); moveu(e); expect(e.atual).toBe('pular')
-    const b = novaAcao(); alternarBicicleta(b)
+    const b = novaAcao(); alternarBicicleta(b, { x: 0, z: 0 }, 0)
     for (const a of ['pular', 'rolar', 'gesto'] as const) expect(iniciarAcao(b, a, 5, 'acenar')).toBe(false)
+  })
+
+  it('bicicleta fica estacionada onde desceu; montar só perto dela; rápido demais não desce', () => {
+    const e = novaAcao()
+    expect(alternarBicicleta(e, { x: 0, z: 0 }, 1)).toBe('montou')
+    e.pedal!.v = 4
+    expect(alternarBicicleta(e, { x: 3, z: 0 }, 1)).toBe('rapido')
+    e.pedal!.v = 1; e.pedal!.rumo = 0.7
+    expect(alternarBicicleta(e, { x: 5, z: 2 }, 1)).toBe('desceu')
+    expect(e.estacionada).toEqual({ pos: { x: 5, z: 2 }, rumo: 0.7 })
+    expect(alternarBicicleta(e, { x: 20, z: 2 }, 0)).toBe('longe')
+    expect(alternarBicicleta(e, { x: 6, z: 2 }, 0)).toBe('montou')
+    expect(e.pedal!.rumo).toBe(0.7)
   })
 
   it('velocidade: bicicleta > correr > andar', () => {
     const e = novaAcao()
     expect(ritmoAcao(e)).toBe(1)
     e.correndo = true; expect(ritmoAcao(e)).toBe(acoes.correr)
-    alternarBicicleta(e); expect(ritmoAcao(e)).toBe(acoes.bicicleta)
+    alternarBicicleta(e, { x: 0, z: 0 }, 0); expect(ritmoAcao(e)).toBe(acoes.bicicleta)
     expect(e.correndo).toBe(false)
   })
 })
