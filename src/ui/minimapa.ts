@@ -9,6 +9,8 @@ export function createMinimap(
   getGame: () => Game | null,
   forward: () => Vec,
   orderPoints: readonly Vec[] = [],
+  discoveryPoints: readonly Vec[] = [],
+  getActiveDiscoveryTargets?: (g: Game) => readonly Vec[],
 ) {
   const ctx = canvas.getContext('2d')!
   let scale = 1, cx = 0, cy = 0
@@ -67,6 +69,30 @@ export function createMinimap(
       ctx.stroke()
     }
     for (const pt of orderPoints) dot(pt, '#5d478b', 3.4)
+    for (const pt of discoveryPoints) {
+      const [x, y] = P(pt)
+      ctx.fillStyle = '#1f7a6e'
+      ctx.strokeStyle = '#fff8e6'
+      ctx.lineWidth = 1.6
+      ctx.beginPath()
+      ctx.moveTo(x, y - 4.8)
+      ctx.lineTo(x + 4.8, y)
+      ctx.lineTo(x, y + 4.8)
+      ctx.lineTo(x - 4.8, y)
+      ctx.closePath()
+      ctx.fill()
+      ctx.stroke()
+    }
+    for (const pt of getActiveDiscoveryTargets?.(g) ?? []) {
+      const [x, y] = P(pt)
+      ctx.fillStyle = '#1f9d6c'
+      ctx.strokeStyle = '#ffd447'
+      ctx.lineWidth = 2.2
+      ctx.beginPath()
+      ctx.arc(x, y, 5.4, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+    }
     for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }
     const op = objectivePos(g)
     if (op && g.city.tuning[s.level].marker) { const [x, y] = P(op); ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke() }

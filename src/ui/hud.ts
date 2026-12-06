@@ -2,6 +2,15 @@
 import type { Game } from '../core/game.ts'
 import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
+import {
+  activeDiscoveryDestination,
+  discoveryPointPosition,
+  nearbyDiscoveryArrival,
+  nearbyDiscoveryPoint,
+  type DiscoveryDef,
+  type NearbyDiscoveryArrivalMatch,
+  type NearbyDiscoveryPointMatch,
+} from '../core/descobertas.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
@@ -238,6 +247,8 @@ export interface HudPedagogyHooks {
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
   onOpenOrder?: (match: NearbyOrderMatch) => void
+  discoveries?: readonly DiscoveryDef[]
+  onOpenDiscovery?: (match: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch) => void
 }
 
 export interface Hud {
@@ -264,11 +275,13 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   let activeNearbyOrder: NearbyOrderMatch | null = null
+  let activeNearbyDiscovery: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch | null = null
 
   $('#acao').onclick = () => {
     if (!ref.current || ped?.isBlocked()) return
     if (catchable(ref.current)) { grab(ref.current); return }
-    if (activeNearbyOrder && ped?.onOpenOrder) ped.onOpenOrder(activeNearbyOrder)
+    if (activeNearbyOrder && ped?.onOpenOrder) { ped.onOpenOrder(activeNearbyOrder); return }
+    if (activeNearbyDiscovery && ped?.onOpenDiscovery) ped.onOpenDiscovery(activeNearbyDiscovery)
   }
 
   function renderDialog(g: Game) {
@@ -479,11 +492,16 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const nearOrder = !c && s.phase === 'explorar' && ped?.orders?.length
         ? nearbyOrderPoint(g, ped.orders)
         : null
+      const nearDiscovery = !c && !nearOrder && s.phase === 'explorar' && ped?.discoveries?.length
+        ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
+        : null
       activeNearbyOrder = nearOrder
+      activeNearbyDiscovery = nearDiscovery
       const btn = $('#acao')
-      btn.hidden = !c && !nearOrder
+      btn.hidden = !c && !nearOrder && !nearDiscovery
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
       else if (nearOrder) btn.textContent = nearOrder.actionLabel
+      else if (nearDiscovery) btn.textContent = nearDiscovery.actionLabel
 
       const bar = $('#corrida')
       const real = s.phase === 'regata' ? s.race?.mine : s.boat === 'fugindo' && s.flags.includes('ajudando') ? s.boats.find(b => !b.decoy) : undefined
@@ -519,22 +537,57 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       } else { bub.hidden = true; bubbleKey = '' }
 
       const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-      const tags: [string, { x: number; z: number }, number][] = [
+      const discoveryTags: [string, { x: number; z: number }, number, string, string][] = []
+      for (const def of ped?.discoveries ?? []) {
+        if (def.sourcePoint.cityId === g.city.id) {
+          discoveryTags.push([
+            `🗺️ ${def.sourcePoint.label}`,
+            discoveryPointPosition(def.sourcePoint, g.city, g.map),
+            2.1,
+            `disc:src:${def.id}`,
+            'rotulo npc descoberta-ponto',
+          ])
+        }
+        const dest = activeDiscoveryDestination(def, s.discoveries[def.id])
+        if (dest && dest.cityId === g.city.id) {
+          discoveryTags.push([
+            `★ ${dest.target.title}`,
+            dest.target.at,
+            2.3,
+            `disc:dest:${def.id}`,
+            'rotulo npc descoberta-destino',
+          ])
+        }
+      }
+      const tags: [string, { x: number; z: number }, number, string?, string?][] = [
         ...g.map.labels.map(l => [l.text, l.at, 0.3] as [string, { x: number; z: number }, number]),
         ...g.city.npcs.filter(n => n.node).map(n => [g.city.speakers[n.who] ?? n.id, n.at, 2.3] as [string, { x: number; z: number }, number]),
         ...(g.city.spots ?? []).map(sp => [sp.label, sp.at, 1.6] as [string, { x: number; z: number }, number]),
         ...orderProps.map(p => [`📜 ${p.label}`, p.renderAt, 2.1] as [string, { x: number; z: number }, number]),
+        ...discoveryTags,
         ...(g.map.stations ?? []).map(st => [`🚉 ${st.label}`, st.at, 0.3] as [string, { x: number; z: number }, number]),
       ]
       if (g.city.lostItem) tags.push([s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])
-      for (const [text, at, y] of tags) {
-        const key = text.startsWith('Lena') ? 'Lena' : text
+      const activeKeys = new Set<string>()
+      for (const [text, at, y, explicitKey, explicitClass] of tags) {
+        const key = explicitKey ?? (text.startsWith('Lena') ? 'Lena' : text)
+        activeKeys.add(key)
         let el = labels.get(key)
-        if (!el) { el = document.createElement('div'); el.className = 'rotulo' + (y > 1 ? ' npc' : ''); $('#rotulos').appendChild(el); labels.set(key, el) }
+        if (!el) {
+          el = document.createElement('div')
+          el.className = explicitClass ?? ('rotulo' + (y > 1 ? ' npc' : ''))
+          $('#rotulos').appendChild(el)
+          labels.set(key, el)
+        } else if (explicitClass) {
+          el.className = explicitClass
+        }
         el.textContent = text
         const p = view.project(at, y)
         el.hidden = !p.visible
         el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`
+      }
+      for (const [key, el] of labels) {
+        if (!activeKeys.has(key)) el.hidden = true
       }
 
       if (s.phase === 'fim' && lastPhase !== 'fim') renderEnd(g, onEnd(g))
