@@ -3,7 +3,7 @@
 // perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
 import { has, type Game } from '../core/game.ts'
 import { lerCaderno, type FioVisto } from '../core/caderno.ts'
-import { ELO_NOME, eloConfirmado, pontosDemonstrados, provaPendente, proximoElo } from '../core/elos.ts'
+import { ELO_NOME, eloConfirmado, pontosDoElo, provaPendente, proximoElo } from '../core/elos.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
 import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
 import {
@@ -51,7 +51,7 @@ function renderItemProvenance(entries?: readonly ItemProvenance[]): string {
 /** Caderno de viagem: fios do enredo abertos (próximo passo), listas da praça e o que já foi fechado. */
 export function renderCadernoHtml(g: Game): string {
   const fios = g.city.fios ? lerCaderno(g.city.fios, c => has(g.state, c)) : []
-  const pontos = pontosDemonstrados(g.state.profile, g.city.lang)
+  const pontos = pontosDoElo(g.state, g.city.lang)
   const prox = proximoElo(pontos)
   const idioma = g.city.lang === 'fr' ? 'francês' : g.city.lang === 'de' ? 'alemão' : g.city.lang
   const medalhas = (g.rpg.medalhas ?? []).filter(m => g.state.hero.collection.includes(`medalha-${m.id}`))

@@ -4,12 +4,16 @@
 import type { Barks, CityContent, Dialog } from '../core/types.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import { MORADORES } from './freiburg-moradores.ts'
+import { KROKODIL } from './freiburg-krokodil.ts'
+import { FIOS_JONAS, MOSAIK, SPOTS_MOSAIK } from './freiburg-mosaik.ts'
 import { CAPITULO2 } from './freiburg-cap2.ts'
 import { CAPITULO3 } from './freiburg-cap3.ts'
 import { CAPITULO4 } from './freiburg-cap4.ts'
 import { CAPITULO6 } from './freiburg-cap6.ts'
 import { PROVA_HUG } from './provas-elo.ts'
 import { CAPITULO7 } from './freiburg-cap7.ts'
+import { CAPITULO8 } from './freiburg-cap8.ts'
+import { CAPITULO9 } from './freiburg-cap9.ts'
 import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 
@@ -249,20 +253,25 @@ export const freiburg: CityContent = {
   npcs: [
     { id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
       capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
-    { id: 'jonas', who: 'kind', at: { x: 13.5, z: 14.1 }, color: '#4a7fd0', scale: 0.62 },
-    { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
+    // Missão "Bitte nicht füttern!" (freiburg-krokodil.ts): o Jonas jura que há um crocodilo no canal; o turista pede o caminho.
+    { id: 'jonas', who: 'kind', at: { x: 27, z: 14 }, /* brinca junto ao Fischbrunnen, longe do Nico */ color: '#4a7fd0', scale: 0.62, node: 'jonas_kroko', done: 'kroko:c1',
+      capitulos: [{ node: 'jonas_kroko2', if: 'kroko:gesehen', done: 'kroko:c2' },
+        // freiburg-mosaik.ts: depois do crocodilo, "Ich sehe was" com os mosaicos do chão
+        { node: 'jonas_mosaik', if: 'kroko:c2', done: 'mosaik:c1' },
+        { node: 'jonas_mosaik2', if: ['mosaik:schluessel', 'mosaik:buch', 'mosaik:traube'], done: 'mosaik:c2' }] },
+    { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a', capitulos: [{ node: 'passant_kroko', if: 'kroko:gesehen', done: 'kroko:c3' }] },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
-    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }, { node: 'mia_apfel', if: ['tem:apfel', 'mia:c1'], done: 'mia:apfel-c', outroDia: true }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
-    { id: 'hoffmann', who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', capitulos: [{ node: 'hoffmann_c2', if: 'pao:gemessen', done: 'hoffmann:c2' }], at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
-    { id: 'yilmaz', who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', capitulos: [{ node: 'yilmaz_c2', if: 'pao:gemessen', done: 'yilmaz:c2' }], at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
-    { id: 'meier', who: 'meier', node: 'meier_oi', done: 'meier:c1', capitulos: [{ node: 'meier_c2', if: 'pao:gemessen', done: 'meier:c2' }], at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
+    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }, { node: 'mia_apfel', if: ['tem:apfel', 'mia:c1'], done: 'mia:apfel-c', outroDia: true }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia_diorama' },
+    { id: 'hoffmann', who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', capitulos: [{ node: 'hoffmann_c2', if: 'pao:gemessen', done: 'hoffmann:c2' }, { node: 'hoffmann_dia', if: ['hoffmann:c1', 'feira'], done: 'hoffmann:dia', diario: true }], at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
+    { id: 'yilmaz', who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', capitulos: [{ node: 'yilmaz_c2', if: 'pao:gemessen', done: 'yilmaz:c2' }, { node: 'yilmaz_dia', if: ['yilmaz:c1', 'feira'], done: 'yilmaz:dia', diario: true }], at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
+    { id: 'meier', who: 'meier', node: 'meier_oi', done: 'meier:c1', capitulos: [{ node: 'meier_c2', if: 'pao:gemessen', done: 'meier:c2' }, { node: 'meier_dia', if: ['meier:c1', 'feira'], done: 'meier:dia', diario: true }], at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
     { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }, { node: 'joris_c3', if: 'rennen:mia', done: 'joris:c3' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
     // Capítulo 2 (freiburg-cap2.ts): oficina atrás do Münster, medidas de pão no contraforte, Weinstube no Bächle.
-    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', capitulos: [{ node: 'sommer_c2', if: 'sommer:lektion', done: 'sommer:c2', outroDia: true }, { node: 'sommer_c3', if: 'boot:gemessen', done: 'sommer:c3', outroDia: true }, { node: 'sommer_c4', if: 'boot:gesaegt', done: 'sommer:c4', outroDia: true }, { node: 'sommer_kaffee', if: ['tem:kaffee', 'sommer:c2'], done: 'sommer:kaffee-c', outroDia: true }], at: { x: 46.8, z: -13.6 }, color: '#6a5a8a', modelo: 'sommer' },
-    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
-    { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', capitulos: [{ node: 'seidel_qui', if: ['stammtisch:dabei', 'dia:qui', 'periodo:noite'], done: 'seidel:qui', diario: true }], at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
+    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', capitulos: [{ node: 'sommer_c2', if: 'sommer:lektion', done: 'sommer:c2', outroDia: true }, { node: 'sommer_c3', if: 'boot:gemessen', done: 'sommer:c3', outroDia: true }, { node: 'sommer_c4', if: 'boot:gesaegt', done: 'sommer:c4', outroDia: true }, { node: 'sommer_kaffee', if: ['tem:kaffee', 'sommer:c2'], done: 'sommer:kaffee-c', outroDia: true }, { node: 'sommer_auftrag', if: ['sommer:lektion', 'periodo:tarde'], done: 'sommer:auftrag', diario: true }], at: { x: 46.8, z: -13.6 }, color: '#6a5a8a', modelo: 'sommer' },
+    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }, { node: 'lenz_sonntag', if: ['lenz:c1', 'dia:dom', '!periodo:noite'], done: 'lenz:domingo', diario: true }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
+    { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', capitulos: [{ node: 'seidel_qui', if: ['stammtisch:dabei', 'dia:qui', 'periodo:noite'], done: 'seidel:qui', diario: true }, { node: 'seidel_abend', if: ['seidel:c1', 'periodo:noite', '!dia:qui'], done: 'seidel:abend', diario: true }], at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
     // Capítulo 4 (freiburg-cap4.ts): Nico (entregas de bicicleta), Selin (turno diário no café), Ana (fim da temporada).
     { id: 'nico', who: 'nico', node: 'nico_oi', done: 'nico:c1', capitulos: [{ node: 'nico_c2', if: 'nico:weg', done: 'nico:c2' }, { node: 'nico_c3', if: 'nico:sommer', done: 'nico:c3', outroDia: true }, { node: 'nico_c4', if: 'vogt:kiste', done: 'nico:c4', outroDia: true }, { node: 'nico_dia', if: ['nico:kaffeerad', '!periodo:noite'], done: 'nico:dia', diario: true }], at: { x: 12, z: 13 }, color: '#2f7a5a', modelo: 'player_m',
       // entregador: roda a cidade de bicicleta e para em cada ponto (padaria, Bächle, Fischbrunnen, feira)
@@ -272,15 +281,18 @@ export const freiburg: CityContent = {
       // recém-chegada: anda devagar pela praça olhando o celular e os marcos
       ronda: { pontos: [{ x: -19, z: 14 }, { x: -8, z: 12 }, { x: 4, z: 8.5 }, { x: -4, z: 4 }, { x: -24, z: 9 }], velocidade: 1.2, parada: 7 } },
     // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
-    { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
+    { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }, { node: 'vogt_kaese', if: ['tem:bergkaese', 'vogt:c1'], done: 'vogt:kaese-c', outroDia: true }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
   ],
-  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
+  speakers: { schild: 'Schild', mosaik: 'Mosaik', hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
   provaElo: { npc: 'Frau Hug', onde: 'no balcão da padaria' },
-  fios: FIOS_FREIBURG,
+  fios: [...FIOS_FREIBURG, ...FIOS_JONAS],
   // O que os moradores lembram entre visitas: o enredo (capítulos, fios, carimbos e prêmios já dados) não volta a zero.
+  // A placa do canal (freiburg-krokodil.ts): só abre para quem apostou com o Jonas.
+  spots: [{ id: 'krokodil-schild', at: { x: -14.5, z: 62.25 }, label: 'Schild am Kanal', kind: 'placa', speaker: 'schild',
+    entries: [{ node: 'kroko_schild', if: ['kroko:wette', '!kroko:gesehen'] }] }, ...SPOTS_MOSAIK],
   memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
-    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:'],
-  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1 } },
+    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:', 'kroko:', 'mosaik:'],
+  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...KROKODIL.A2, ...MOSAIK.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...KROKODIL.B1, ...MOSAIK.B1 } },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
@@ -408,6 +420,12 @@ export const freiburg: CityContent = {
     { de: 'drüben', pt: 'ali do outro lado', re: 'drüben' },
     { de: 'geradeaus', pt: 'em frente', re: 'geradeaus' },
     { de: 'der Schreiner', pt: 'o marceneiro', re: 'Schreiner' },
+    { de: 'das Krokodil', pt: 'o crocodilo', re: 'Krokodil' },
+    { de: 'füttern', pt: 'alimentar (um bicho)', re: 'füttern' },
+    { de: 'das Schild', pt: 'a placa', re: '\\bSchild\\b' },
+    { de: 'der Stein', pt: 'a pedra', re: '\\bStein(?:e|en)?\\b' },
+    { de: 'der Schlüssel', pt: 'a chave', re: 'Schlüssel' },
+    { de: 'die Traube', pt: 'o cacho de uva', re: 'Traube' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
   shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },

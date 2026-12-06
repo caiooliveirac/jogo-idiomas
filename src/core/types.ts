@@ -56,6 +56,11 @@ export interface DialogNode {
   motifs?: MotifCue[]
   /** RPG só por recompensas explícitas; prática e curiosidade continuam gerando evidências reais. */
   rewardOnly?: boolean
+  /**
+   * Cena sem tradução à vista também no A1 (vale o regime do A2: tradução só ao tocar, e tocar conta como ajuda).
+   * É onde quem joga no A1 pode demonstrar sem ajuda e fazer o elo andar; o jogador entra nela por escolha.
+   */
+  semGlosa?: boolean
 }
 export type Dialog = Record<string, DialogNode>
 
@@ -136,7 +141,8 @@ export interface ExploreSpotDef {
   id: string
   at: Vec
   label: string
-  kind: 'estojo-acordeao'
+  /** `placa`: algo para ler no lugar (ex.: a placa do crocodilo); só o estojo tem objeto 3D próprio. */
+  kind: 'estojo-acordeao' | 'placa'
   speaker?: Speaker
   entries: ExploreSpotEntry[]
   doneFlag?: string

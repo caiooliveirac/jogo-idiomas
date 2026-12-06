@@ -4,10 +4,10 @@ import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
 import { ehContagem, flagDeContagem } from './contagem.ts'
-import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, provaPendente, trofeu } from './elos.ts'
+import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, pontosDoElo, provaPendente, somarAoElo, trofeu } from './elos.ts'
 import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
-import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
+import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word, LevelTuning } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, gainStat, gainXp, normalizeHero, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
@@ -238,6 +238,11 @@ function marcarVisto(s: State, id: string) {
 }
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
+/** Regime de tradução da conversa aberta: cena `semGlosa` esconde a tradução também no A1 (vale como A2). */
+export function glossAgora(g: Game): LevelTuning['gloss'] {
+  const base = tune(g).gloss
+  return base === 'sempre' && g.state.node && g.city.dialog[g.state.level]?.[g.state.node]?.semGlosa ? 'toque' : base
+}
 const logOnce = (s: State, msg: string) => { if (!s.log.includes(msg)) s.log.push(msg) }
 const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.push({ ...e, t: g.state.t }) }
 export function award(g: Game, r?: Reward) { if (r) { push(g, applyReward(g.state.hero, r, g.rpg)); g.state.memoryRevision++ } }
@@ -346,7 +351,7 @@ export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto
   })
   review(s.vocab, e.key, 'reconheceu-assistido', { now: clock(s) })
   const assists: Assist[] = ['painel']
-  if (tune(g).gloss !== 'ajuda') assists.push('glosa')
+  if (glossAgora(g) !== 'ajuda') assists.push('glosa')
   if (apoio) for (const a of assists) recordAssist(g, a, challengeId)
   recordEvidence(g, {
     challengeId: challengeId ?? `vocab:${e.key}`, lang: g.city.lang, skill: 'vocabulario',
@@ -418,7 +423,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.nodeText = []
   s.nodeMistakes = 0
   s.nodeAssists = []
-  if (tune(g).gloss === 'sempre') {
+  if (glossAgora(g) === 'sempre') {
     recordAssist(g, 'glosa')
   }
   s.target = null
@@ -459,8 +464,13 @@ function closeDialog(g: Game, near: string) {
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
-  const eloAntes = eloDe(pontosDemonstrados(s.profile, g.city.lang))
-  try { escolher(g, choice, ownWords, input) } finally { conferirElosEMedalhas(g, eloAntes) }
+  const eloAntes = eloDe(pontosDoElo(s, g.city.lang))
+  const perfilAntes = pontosDemonstrados(s.profile, g.city.lang)
+  const cena = s.node ?? '?'
+  try { escolher(g, choice, ownWords, input) } finally {
+    somarAoElo(s.hero, g.city.lang, cena, pontosDemonstrados(s.profile, g.city.lang) - perfilAntes, diaDe(clock(s)), perfilAntes)
+    conferirElosEMedalhas(g, eloAntes)
+  }
 }
 
 /** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */
@@ -478,7 +488,7 @@ function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
     }
   }
   // A evidência passou do confirmado: avisa onde está a prova (uma vez por tier alcançado).
-  const eloAgora = eloDe(pontosDemonstrados(s.profile, lang))
+  const eloAgora = eloDe(pontosDoElo(s, lang))
   if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
     const quem = g.city.provaElo
     push(g, [{ kind: 'level', text: `Seu ${idioma} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])
@@ -496,7 +506,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   const nodeId = s.node
   const ch = challengeForNode(g, nodeId)
   const assists: Assist[] = [...s.nodeAssists, ...(ch ? s.challengeAssists[ch.id] ?? [] : [])]
-  if (tune(g).gloss === 'sempre' || s.nodeMistakes >= 2) addAssist(assists, 'glosa')
+  if (glossAgora(g) === 'sempre' || s.nodeMistakes >= 2) addAssist(assists, 'glosa')
   // Fuzzy match mantém o jogo fluido, mas não prova produção. Só variantes autorais
   // não exibidas podem confirmar a habilidade; copiar uma opção é reconhecimento.
   const production = Boolean(ownWords && choice.producoes?.some(t => answerKey(t) === answerKey(ownWords)) &&
@@ -601,7 +611,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   }
   const morador = g.city.npcs.find(n => n.id === near)
   // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
-  const npc = !s.interior || (morador && morador.node !== nodeId && capituloAtual(s, morador)?.node === nodeId) ? morador : undefined
+  const npc = !s.interior || (morador && morador.node !== nodeId && mesmoCapitulo(g, capituloAtual(s, morador)?.node, nodeId)) ? morador : undefined
   const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
   if (cap && npc?.capitulos?.length) marcarVisto(s, npc.id)
@@ -610,6 +620,21 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     flag(s, inpc.interaction.doneFlag)
     if (morador?.capitulos?.length) marcarVisto(s, morador.id)
   }
+}
+
+/** O nó é o do capítulo ou um desdobramento dele por `next` (ex.: a cena sem tradução que o ritual oferece). */
+function mesmoCapitulo(g: Game, capNode: string | undefined, nodeId: string | null): boolean {
+  if (!capNode || !nodeId) return false
+  const dialogo = g.city.dialog[g.state.level]
+  const vistos = new Set<string>(), fila = [capNode]
+  while (fila.length) {
+    const id = fila.pop()!
+    if (id === nodeId) return true
+    if (vistos.has(id)) continue
+    vistos.add(id)
+    for (const ch of dialogo[id]?.choices ?? []) if (ch.next) fila.push(ch.next)
+  }
+  return false
 }
 
 /** Resposta com as próprias palavras: casa com a escolha mais parecida (sem IA, custo zero). */

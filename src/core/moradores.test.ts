@@ -168,6 +168,21 @@ describe('capítulo 3, caderno de viagem e ritual da manhã', () => {
     expect(falas(amanha)).toContain('Herr Meier hat einen neuen Käse')
   })
 
+  it('a cena sem tradução é parte do ritual: fechar por ela também encerra o balcão do dia', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: seg }, rpg)
+    g.state.flags.push('padaria')
+    noBalcao(g)
+    expect(g.state.node).toBe('hug_dia')
+    choose(g, visibleChoices(g).find(c => c.next === 'hug_ohne')!)
+    expect(g.state.node).toBe('hug_ohne')
+    choose(g, visibleChoices(g).find(c => c.de.startsWith('Ich weiß'))!)
+    for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
+    expect(g.state.flags).toContain('hug:stammkunde')
+    exitInterior(g)
+    noBalcao(g)
+    expect(g.state.node).toBeNull() // hoje já passou no balcão, pela cena sem ajuda
+  })
+
   it('a verdade sobre o barco chega à família da Lena antes do ritual', () => {
     const g = novo()
     g.state.flags.push('padaria', 'pista:schieber')
@@ -319,7 +334,7 @@ describe('capítulo 7: cartão de carimbos, boas-vindas e presente lembrado', ()
   })
 
   it('presente lembrado: a Mia disse que ama maçã; levar uma, outro dia, sai do inventário e ela lembra', () => {
-    const g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(8) }, rpg)
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(8, 15) }, rpg) // à tarde, sem feira (o pai não chama)
     g.state.flags.push('mia:c1', 'hoffmann:c1')
     chegar(g, 'mia')
     expect(g.state.node).toBeNull() // sem maçã, nada
@@ -327,5 +342,58 @@ describe('capítulo 7: cartão de carimbos, boas-vindas e presente lembrado', ()
     conversar(g, 'mia', de => de.startsWith('Ich habe einen Apfel'))
     expect(g.state.hero.items.apfel).toBe(0)
     expect(g.state.flags).toContain('mia:apfel')
+  })
+})
+
+describe('capítulo 8: a feira de cada dia', () => {
+  const quando = (d: number, h: number) => new Date(2026, 11, d, h, 0).getTime()
+
+  it('na terça de manhã a Yilmaz oferece pera; à tarde, sem feira, não há ritual', () => {
+    const terca = newGame(freiburg, freiburgMapa, 'A2', { now: quando(8, 9), relogio: quando(8, 9) }, rpg)
+    terca.state.flags.push('yilmaz:c1')
+    chegar(terca, 'yilmaz')
+    expect(terca.state.node).toBe('yilmaz_dia')
+    expect(visibleChoices(terca).map(c => c.de)).toContain('Ich nehme zwei Birnen.')
+    expect(visibleChoices(terca).map(c => c.de)).not.toContain('Ich nehme zwei Äpfel.')
+    const tarde = newGame(freiburg, freiburgMapa, 'A2', { now: quando(8, 16), relogio: quando(8, 16) }, rpg)
+    tarde.state.flags.push('yilmaz:c1')
+    chegar(tarde, 'yilmaz')
+    expect(tarde.state.node).toBeNull()
+  })
+
+  it('o Bergkäse do Meier vira o presente do Opa Vogt', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: quando(9, 9), relogio: quando(9, 9) }, rpg)
+    g.state.flags.push('meier:c1', 'segredo:vogt', 'vogt:c1')
+    conversar(g, 'meier', de => de.startsWith('Ein Stück Bergkäse'))
+    expect(g.state.hero.items.bergkaese).toBe(1)
+    const amanha = newGame(freiburg, freiburgMapa, 'A2', { now: quando(10, 9), relogio: quando(10, 9) }, rpg)
+    amanha.state.flags = [...g.state.flags]
+    amanha.state.hero = g.state.hero
+    conversar(amanha, 'vogt', de => de.startsWith('Ich habe Bergkäse'))
+    expect(amanha.state.flags).toContain('vogt:kaese')
+    expect(amanha.state.hero.items.bergkaese).toBe(0)
+  })
+})
+
+describe('capítulo 9: tarde, noite e domingo', () => {
+  const quando = (d: number, h: number) => new Date(2026, 11, d, h, 0).getTime()
+  it('à noite a Martina conta a novidade do dia; na quinta é Stammtisch; domingo o Lenz pergunta de 1120', () => {
+    const ter = newGame(freiburg, freiburgMapa, 'A2', { now: quando(8, 21), relogio: quando(8, 21) }, rpg)
+    ter.state.flags.push('seidel:c1')
+    dentro(ter, 'weinstube-seidel', 'seidel')
+    expect(ter.state.node).toBe('seidel_abend')
+    expect(falas(ter)).toContain('Nico hat heute viel Kaffee verkauft!')
+    const dom = newGame(freiburg, freiburgMapa, 'A2', { now: quando(13, 10), relogio: quando(13, 10) }, rpg)
+    dom.state.flags.push('lenz:c1')
+    conversarDentro(dom, 'stadtarchiv', 'lenz', de => de.startsWith('Seit 1120'))
+    expect(dom.state.flags).toContain('lenz:1120')
+  })
+
+  it('à tarde a Sommer paga um conserto: primeiro abrir, depois olhar', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: quando(9, 15), relogio: quando(9, 15) }, rpg)
+    g.state.flags.push('sommer:c1', 'sommer:lektion', 'sommer:c2', 'boot:gemessen', 'sommer:c3', 'boot:gesaegt', 'sommer:c4', 'boot:fertig')
+    const antes = g.state.hero.money
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Erst öffnen'))
+    expect(g.state.hero.money - antes).toBe(300)
   })
 })

@@ -116,6 +116,20 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    id: 'feira', titulo: 'A feira de cada dia', abre: 'yilmaz:c1',
+    etapas: [
+      { feito: 'feira:sempre-aberto', objetivo: 'Fruta do dia na Yilmaz, previsão do Meier, Brezel pequena do Hoffmann', onde: 'Münstermarkt, seg a sáb de manhã', quando: 'feira' },
+    ],
+  },
+  {
+    id: 'dia-e-noite', titulo: 'Tarde, noite e domingo', abre: 'sommer:c1', paralelo: true,
+    etapas: [
+      { feito: 'sommer:sempre-aberto', objetivo: 'À tarde: um conserto pago na oficina da Sommer (depois da primeira lição)', onde: 'oficina a leste do Münster', quando: 'periodo:tarde' },
+      { feito: 'seidel:sempre-aberto', objetivo: 'À noite: a Martina conta as novidades na Weinstube', onde: 'Weinstube am Bächle', quando: 'periodo:noite' },
+      { feito: 'lenz:sempre-aberto', objetivo: 'Domingo: o Dr. Lenz fala do Schlossberg no Stadtarchiv', onde: 'Stadtarchiv, norte', quando: 'dia:dom' },
+    ],
+  },
+  {
     id: 'carimbos', titulo: 'Carimbos do caderno', abre: 'wanderbuch', paralelo: true,
     etapas: [
       { feito: 'wanderbuch:ganho', objetivo: 'Joris, o carpinteiro em andança' },

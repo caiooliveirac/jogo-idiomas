@@ -68,6 +68,13 @@
   .inicio-continuar { width: 100%; margin: 6px 0 8px; background: var(--acento); color: #fff; border: none; border-radius: 12px; padding: 12px 16px; min-height: 44px; font-weight: 700; font-size: 16px; }
   .inicio-novavisita { width: 100%; margin-top: 10px; background: #fff; color: var(--tinta); border: 2px solid var(--borda); border-radius: 12px; padding: 10px 14px; min-height: 44px; font-weight: 600; font-size: 14px; }
   .inicio-novavisita:hover { border-color: var(--acento); }
+  .inicio-nivelar { width: 100%; margin-top: 10px; background: #fff7f4; color: var(--acento); border: 2px dashed var(--acento); border-radius: 12px; padding: 10px 14px; min-height: 44px; font-weight: 700; }
+  .nivelamento { max-height: 90vh; overflow: auto; }
+  .niv-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 12px 0; }
+  .niv-palavra { min-height: 44px; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 6px 8px; font-size: 15px; }
+  .niv-palavra.on { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 700; }
+  .niv-acoes { display: grid; gap: 4px; }
+  .aviso-niv { padding: 8px 10px; border-radius: 10px; background: #fff3d6; border: 1px solid #e0b450; font-size: 14px; }
   .card ul { margin: 0; padding-left: 18px; } .palavras { columns: 2; }
   #seguir, #denovo { margin-top: 14px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; }
   #avisos { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 70px); right: 12px; display: grid; gap: 6px; justify-items: end; pointer-events: none; z-index: 5; }
