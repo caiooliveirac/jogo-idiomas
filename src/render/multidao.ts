@@ -1,0 +1,185 @@
+// Multidão na cena: figurantes a pé (src/core/multidao.ts), ciclistas na volta da praça e pombos na fonte.
+// Leve para celular: modelos de 0,5–0,9 MB carregados depois da cena, clipes transferidos uma vez por
+// modelo, e só anima quem está perto do jogador; longe, some.
+import * as THREE from 'three'
+import { ator, type Ator } from './modelo.ts'
+import { animador, type Animar } from './animador.ts'
+import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
+import { multidao, ondeEsta, type ConteudoMultidao, type Figurante } from '../core/multidao.ts'
+import { novoPedal, passoPedal, rumoAte, type EstadoPedal } from '../core/pedal.ts'
+import { sementeDe, type Gesto } from '../core/comportamento.ts'
+import { corposFigurantes } from '../content/elenco.ts'
+import type { MapData } from '../core/map.ts'
+import type { Vec } from '../core/types.ts'
+
+/** Distâncias (m) do jogador: anima até `animar`, mostra até `mostrar`. */
+export const alcance = { animar: 38, mostrar: 60 }
+
+interface Vivo {
+  f: Figurante
+  ator: Ator | null
+  animar: Animar | null
+  bike?: { b: Bicicleta; rider: Ciclista | null; pedal: EstadoPedal; alvo: number; pos: Vec }
+}
+
+const tingir = (o: THREE.Object3D, matiz: number) => {
+  // roupa de outra cor sem modelo novo: puxa o tom do material para quente/frio e claro/escuro
+  const k = new THREE.Color().setHSL(matiz, 0.25, 0.5 + (matiz - 0.5) * 0.25)
+  o.traverse(x => {
+    const m = x as THREE.Mesh
+    if (!m.isMesh) return
+    const mats = (Array.isArray(m.material) ? m.material : [m.material]).map(mt => {
+      const c = (mt as THREE.MeshStandardMaterial).clone()
+      c.color.lerp(k, 0.35)
+      return c
+    })
+    m.material = Array.isArray(m.material) ? mats : mats[0]
+  })
+}
+
+export function cenaMultidao(scene: THREE.Scene, mapa: MapData, conteudo: ConteudoMultidao) {
+  let horaAtual = -1
+  let vivos: Vivo[] = []
+  const pombos = bandoDePombos(scene, conteudo.pontos.filter(p => p.serve.pombos).map(p => p.at))
+
+  async function montar(f: Figurante): Promise<Vivo> {
+    const corpo = corposFigurantes[f.corpo]
+    const modelo = corpo.modelos[Math.floor(f.matiz * 997) % corpo.modelos.length]
+    const so = [...new Set(Object.values(corpo.gestos).flat())] as string[]
+    const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so)
+    const v: Vivo = { f, ator: a, animar: null }
+    if (!a) return v
+    a.root.scale.setScalar(0.96 + f.matiz * 0.08)
+    tingir(a.root, f.matiz)
+    a.root.visible = false
+    scene.add(a.root)
+    v.animar = animador(a, corpo.gestos as unknown as Partial<Record<Gesto, string[]>>, sementeDe(f.id))
+    if (f.papel === 'ciclista') {
+      const b = bicicleta(medidas(a.root), { quadro: ['#7a2f2f', '#2f4a7a', '#c9a227', '#3a3a3a'][Math.floor(f.matiz * 4)], creme: '#efe2c4', pneu: '#2a2522', aco: '#b9b6ad', couro: '#6b4329', farol: '#f6e7a8' })
+      b.grupo.visible = false; scene.add(b.grupo)
+      const volta = conteudo.voltaCiclistas
+      const i0 = Math.floor(f.matiz * volta.length) % volta.length
+      v.bike = { b, rider: ciclista(a.root), pedal: { ...novoPedal(), v: f.velocidade * 0.8 }, alvo: (i0 + 1) % volta.length, pos: { ...volta[i0] } }
+      const p1 = volta[v.bike.alvo]
+      v.bike.pedal.rumo = Math.atan2(p1.x - volta[i0].x, p1.z - volta[i0].z)
+    }
+    return v
+  }
+
+  function trocarHora(ms: number) {
+    for (const v of vivos) { if (v.ator) scene.remove(v.ator.root); if (v.bike) scene.remove(v.bike.b.grupo) }
+    const fs = multidao(conteudo, mapa, ms)
+    vivos = fs.map(f => ({ f, ator: null, animar: null }))
+    // carrega um por vez para não travar o quadro
+    const folga = () => new Promise(ok => setTimeout(ok, 350))
+    void fs.reduce((p, f, i) => p.then(async () => {
+      await folga() // entre um e outro, o quadro respira (transferir clipes custa CPU no celular)
+      const v = await montar(f).catch(() => null)
+      if (v && vivos[i]?.f === f) vivos[i] = v
+    }), Promise.resolve())
+  }
+
+  return {
+    /** quantos estão animando agora (para medir o custo no celular) */
+    animados: 0,
+    update(ms: number, t: number, dt: number, jogador: Vec) {
+      const hora = Math.floor(ms / 3_600_000)
+      if (hora !== horaAtual) { horaAtual = hora; trocarHora(ms) }
+      let n = 0
+      for (const v of vivos) {
+        const a = v.ator
+        if (!a || !v.animar) continue
+        if (v.bike) {
+          const { b, pedal } = v.bike
+          const volta = conteudo.voltaCiclistas
+          const p = v.bike.pos, de = { x: p.x, z: p.z }
+          let c = rumoAte(pedal, de, volta[v.bike.alvo])
+          if (!c) { v.bike.alvo = (v.bike.alvo + 1) % volta.length; c = rumoAte(pedal, de, volta[v.bike.alvo]) }
+          // ciclista da cidade não para nos pontos da volta: pedala sempre
+          if (c) { c.frear = 0; c.acelerar = pedal.v < v.f.velocidade ? 1 : 0 }
+          passoPedal(pedal, c ?? { acelerar: 0, frear: 0, virar: 0 }, dt, (d, dir) => { p.x += dir.x * d; p.z += dir.z * d; return d })
+          const longe = Math.hypot(p.x - jogador.x, p.z - jogador.z)
+          const vis = longe < alcance.mostrar
+          a.root.visible = b.grupo.visible = vis
+          if (!vis) continue
+          b.grupo.position.set(p.x, 0, p.z); b.grupo.rotation.set(0, pedal.rumo, 0)
+          b.atualizar(pedal)
+          // a pose leva a raiz até o selim; a posição de verdade fica em `pos` (física)
+          a.root.position.set(p.x, 0, p.z)
+          a.root.rotation.set(0, pedal.rumo, pedal.inclinacao, 'YXZ')
+          if (longe < alcance.animar) {
+            n++
+            v.animar('ocioso', 0); a.update(dt)
+          }
+          b.grupo.updateMatrixWorld(true)
+          const L = (q: THREE.Vector3) => b.grupo.localToWorld(q.clone())
+          const [pE, pD] = b.pedais().map(L), [gE, gD] = b.punhos().map(L)
+          if (longe < alcance.animar) v.bike.rider?.posar({ selim: L(b.selim()), pedais: [pE, pD], punhos: [gE, gD], frente: new THREE.Vector3(Math.sin(pedal.rumo), 0, Math.cos(pedal.rumo)) })
+          continue
+        }
+        const e = ondeEsta(v.f, t)
+        const longe = Math.hypot(e.pos.x - jogador.x, e.pos.z - jogador.z)
+        a.root.visible = longe < alcance.mostrar
+        if (!a.root.visible) continue
+        a.root.position.set(e.pos.x, 0, e.pos.z)
+        if (e.v > 0) a.root.rotation.y = Math.atan2(e.dir.x, e.dir.z)
+        if (longe < alcance.animar) {
+          n++
+          v.animar(e.v > 0 ? 'andar' : (e.gesto ?? 'ocioso'), e.v)
+          a.update(dt)
+        }
+      }
+      this.animados = n
+      pombos.update(t, dt, jogador)
+    },
+  }
+}
+
+/** Pombos de Freiburg: bicam o chão perto da fonte, voam quando o jogador chega perto e voltam depois. */
+export function bandoDePombos(scene: THREE.Scene, ninhos: Vec[], porNinho = 6) {
+  const cinza = new THREE.MeshStandardMaterial({ color: '#8a8f99', roughness: 0.9 })
+  const pescoco = new THREE.MeshStandardMaterial({ color: '#5f7a72', roughness: 0.6, metalness: 0.2 })
+  const bico = new THREE.MeshStandardMaterial({ color: '#d9a45a' })
+  const corpo = new THREE.SphereGeometry(0.09, 8, 6), cabeca = new THREE.SphereGeometry(0.045, 8, 6), cauda = new THREE.ConeGeometry(0.05, 0.12, 5)
+  const asa = new THREE.BoxGeometry(0.16, 0.01, 0.08), ponta = new THREE.ConeGeometry(0.012, 0.03, 4)
+  const aves = ninhos.flatMap((n, i) => Array.from({ length: porNinho }, (_, j) => {
+    const g = new THREE.Group()
+    const c = new THREE.Mesh(corpo, cinza); c.scale.set(0.9, 0.8, 1.3); g.add(c)
+    const cab = new THREE.Group(); cab.position.set(0, 0.07, 0.1); g.add(cab)
+    cab.add(new THREE.Mesh(cabeca, pescoco))
+    const b = new THREE.Mesh(ponta, bico); b.rotation.x = Math.PI / 2; b.position.z = 0.05; cab.add(b)
+    const t = new THREE.Mesh(cauda, cinza); t.rotation.x = -Math.PI / 2 - 0.3; t.position.set(0, 0.01, -0.14); g.add(t)
+    const asas = [-1, 1].map(l => { const w = new THREE.Mesh(asa, cinza); w.position.set(l * 0.08, 0.03, 0); g.add(w); return w })
+    g.traverse(x => { if ((x as THREE.Mesh).isMesh) x.castShadow = true })
+    const semente = i * 31 + j * 7
+    const casa = { x: n.x + Math.cos(semente) * (0.6 + (j % 3) * 0.5), z: n.z + Math.sin(semente * 1.3) * (0.6 + (j % 2) * 0.6) }
+    g.position.set(casa.x, 0.08, casa.z)
+    scene.add(g)
+    return { g, cab, asas, casa, semente, voo: -1 }
+  }))
+  return {
+    update(t: number, dt: number, jogador: Vec) {
+      for (const a of aves) {
+        const d = Math.hypot(a.casa.x - jogador.x, a.casa.z - jogador.z)
+        if (a.voo < 0 && d < 2.8) a.voo = 0
+        if (a.voo >= 0) {
+          // voo: sobe e se afasta do jogador; volta depois de 9 s, se ele saiu de perto
+          a.voo += dt
+          const fora = { x: a.casa.x - jogador.x, z: a.casa.z - jogador.z }, L = Math.hypot(fora.x, fora.z) || 1
+          const k = Math.min(1, a.voo / 1.5)
+          a.g.position.set(a.casa.x + (fora.x / L) * 6 * k, 0.08 + Math.sin(Math.min(Math.PI, a.voo)) * 3 + (a.voo > 3 ? 4 : 0), a.casa.z + (fora.z / L) * 6 * k)
+          for (const [i, w] of a.asas.entries()) w.rotation.z = (i ? 1 : -1) * Math.sin(t * 28 + a.semente) * 0.9
+          a.g.visible = a.voo < 4
+          if (a.voo > 9 && d > 5) { a.voo = -1; a.g.visible = true; a.g.position.set(a.casa.x, 0.08, a.casa.z) }
+          continue
+        }
+        // no chão: anda um pouco e bica
+        const s = t * 0.7 + a.semente
+        a.g.position.set(a.casa.x + Math.sin(s) * 0.25, 0.08, a.casa.z + Math.cos(s * 0.8) * 0.25)
+        a.g.rotation.y = Math.atan2(Math.cos(s), -Math.sin(s * 0.8) * 0.8)
+        a.cab.rotation.x = Math.max(0, Math.sin(t * 6 + a.semente)) * 0.9
+        for (const [i, w] of a.asas.entries()) w.rotation.z = (i ? 1 : -1) * 0.05
+      }
+    },
+  }
+}

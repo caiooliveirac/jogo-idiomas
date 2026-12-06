@@ -1,0 +1,178 @@
+// Multidão da cidade: gente sem fala que dá vida às ruas (passantes, clientes da feira, crianças
+// brincando, quem dá milho aos pombos, ciclistas). Pura e determinística: a mesma hora do mesmo
+// dia dá as mesmas pessoas nos mesmos caminhos, e cada hora troca o elenco. Densidade segue o
+// relógio do aparelho (src/core/relogio.ts). Prova: src/core/multidao.test.ts.
+import { isBlocked, walkingRoute, type MapData } from './map.ts'
+import { sorteador, type Gesto } from './comportamento.ts'
+import { DIAS } from './relogio.ts'
+import type { Vec } from './types.ts'
+
+export type Corpo = 'homem' | 'mulher' | 'idoso' | 'crianca'
+export type Papel = 'passante' | 'cliente' | 'brincando' | 'pombos' | 'ciclista'
+
+export interface PontoCidade {
+  id: string
+  at: Vec
+  /** que papéis param aqui e com que gesto */
+  serve: Partial<Record<Papel, Gesto[]>>
+  /** só existe na feira (Münstermarkt, seg–sáb 7–14h) */
+  feira?: boolean
+}
+
+export interface ConteudoMultidao {
+  pontos: PontoCidade[]
+  /** volta fechada por onde passam os ciclistas (ruas largas) */
+  voltaCiclistas: Vec[]
+  /** pessoas a pé por hora do dia (0–23); a feira soma `extraFeira` */
+  porHora: number[]
+  extraFeira: number
+  /** fração do domingo (cidade mais vazia, sem feira) */
+  domingo: number
+  ciclistas: number
+  /** teto de figurantes animados de uma vez (celular) */
+  teto: number
+}
+
+export interface Parada { at: Vec; gesto: Gesto; dur: number }
+
+export interface Figurante {
+  id: string
+  corpo: Corpo
+  papel: Papel
+  /** variação de cor da roupa, 0–1 */
+  matiz: number
+  /** m/s andando */
+  velocidade: number
+  /** caminho em laço: trechos andando entre paradas */
+  trechos: { de: Vec; caminho: Vec[]; parada: Parada }[]
+  /** segundos que leva uma volta inteira */
+  ciclo: number
+}
+
+const PAPEIS_A_PE: { papel: Papel; peso: number; corpos: Corpo[] }[] = [
+  { papel: 'passante', peso: 5, corpos: ['homem', 'mulher', 'idoso', 'mulher', 'homem'] },
+  { papel: 'cliente', peso: 3, corpos: ['mulher', 'idoso', 'homem'] },
+  { papel: 'brincando', peso: 2, corpos: ['crianca'] },
+  { papel: 'pombos', peso: 1, corpos: ['idoso'] },
+]
+
+/** Hora e dia (0 = domingo) do instante, no fuso do aparelho. */
+export function quando(ms: number) {
+  const d = new Date(ms)
+  return { hora: d.getHours(), dia: d.getDay() }
+}
+
+export function ehFeira(ms: number) {
+  const { hora, dia } = quando(ms)
+  return dia !== 0 && hora >= 7 && hora < 14
+}
+
+/** Quantas pessoas a pé nesta hora (sem contar ciclistas), já com teto. */
+export function quantos(c: ConteudoMultidao, ms: number) {
+  const { hora, dia } = quando(ms)
+  let n = c.porHora[hora] ?? 0
+  if (ehFeira(ms)) n += c.extraFeira
+  if (dia === 0) n = Math.round(n * c.domingo)
+  return Math.min(c.teto, Math.max(0, n))
+}
+
+function caminhoLivre(m: MapData, de: Vec, cam: Vec[]) {
+  let a = de
+  for (const p of cam) {
+    const n = Math.max(1, Math.ceil(Math.hypot(p.x - a.x, p.z - a.z) / 0.25))
+    for (let i = 1; i <= n; i++) if (isBlocked(m, { x: a.x + (p.x - a.x) * i / n, z: a.z + (p.z - a.z) * i / n })) return false
+    a = p
+  }
+  return true
+}
+
+const comprimento = (de: Vec, cam: Vec[]) => {
+  let L = 0, a = de
+  for (const p of cam) { L += Math.hypot(p.x - a.x, p.z - a.z); a = p }
+  return L
+}
+
+/**
+ * Elenco da hora: quem está na rua, com caminho e paradas. Calcular uma vez por hora (as rotas usam
+ * o mesmo desvio de obstáculos do herói) e depois só ler `ondeEsta`.
+ */
+export function multidao(c: ConteudoMultidao, mapa: MapData, ms: number): Figurante[] {
+  const { hora, dia } = quando(ms)
+  const r = sorteador((dia * 24 + hora) * 7919 + 17)
+  const feira = ehFeira(ms)
+  const pontos = c.pontos.filter(p => feira || !p.feira)
+  const out: Figurante[] = []
+  const n = quantos(c, ms)
+  const total = PAPEIS_A_PE.reduce((s, x) => s + x.peso, 0)
+  for (let i = 0; i < n; i++) {
+    let x = r() * total
+    const tipo = PAPEIS_A_PE.find(t => (x -= t.peso) < 0) ?? PAPEIS_A_PE[0]
+    const servem = pontos.filter(p => p.serve[tipo.papel]?.length)
+    if (!servem.length) continue
+    const corpo = tipo.corpos[Math.floor(r() * tipo.corpos.length)]
+    // 2 a 4 paradas, sem repetir a mesma em seguida
+    const k = tipo.papel === 'brincando' || tipo.papel === 'pombos' ? 1 : 2 + Math.floor(r() * 3)
+    const escolhidos: PontoCidade[] = []
+    for (let j = 0; j < k; j++) {
+      const ops = servem.filter(p => p !== escolhidos.at(-1))
+      escolhidos.push(ops[Math.floor(r() * ops.length)] ?? servem[0])
+    }
+    // quem brinca ou dá milho aos pombos fica ali, mudando de lugar só um pouco
+    if (k === 1) escolhidos.push({ ...escolhidos[0], at: { x: escolhidos[0].at.x + (r() - 0.5) * 3, z: escolhidos[0].at.z + (r() - 0.5) * 3 } })
+    const desloca = (p: Vec) => {
+      // cada um para num ponto um pouco diferente (não todos no mesmo centímetro)
+      for (let t = 0; t < 6; t++) {
+        const q = { x: p.x + (r() - 0.5) * 2.2, z: p.z + (r() - 0.5) * 2.2 }
+        if (!isBlocked(mapa, q)) return q
+      }
+      return p
+    }
+    const alvos = escolhidos.map(p => ({ at: desloca(p.at), ponto: p }))
+    const vel = corpo === 'idoso' ? 0.9 + r() * 0.2 : corpo === 'crianca' ? 1.0 + r() * 0.3 : 1.15 + r() * 0.3
+    const trechos = alvos.map((a, j) => {
+      const de = alvos[(j + alvos.length - 1) % alvos.length].at
+      const caminho = walkingRoute(mapa, de, a.at)
+      const gestos = a.ponto.serve[tipo.papel]!
+      const gesto = gestos[Math.floor(r() * gestos.length)]
+      const dur = tipo.papel === 'brincando' || tipo.papel === 'pombos' ? 20 + r() * 25 : 4 + r() * 10
+      return { de, caminho, parada: { at: a.at, gesto, dur } }
+    })
+    // rota que o desvio não resolveu (atravessaria prédio ou água): essa pessoa não sai hoje
+    if (!trechos.every(t => caminhoLivre(mapa, t.de, t.caminho))) continue
+    const ciclo = trechos.reduce((s, t) => s + comprimento(t.de, t.caminho) / vel + t.parada.dur, 0)
+    out.push({ id: `f${dia}-${hora}-${i}`, corpo, papel: tipo.papel, matiz: r(), velocidade: vel, trechos, ciclo })
+  }
+  for (let i = 0; i < c.ciclistas && quantos(c, ms) > 2; i++) {
+    out.push({ id: `c${dia}-${hora}-${i}`, corpo: r() < 0.5 ? 'homem' : 'mulher', papel: 'ciclista', matiz: r(), velocidade: 3.6 + r() * 1.2,
+      trechos: [], ciclo: 0 })
+  }
+  return out
+}
+
+/** Onde o figurante a pé está no instante t (s), indo ou parado, e o gesto. Começa em fase própria. */
+export function ondeEsta(f: Figurante, t: number): { pos: Vec; dir: Vec; v: number; gesto: Gesto | null } {
+  if (!f.trechos.length || f.ciclo <= 0) return { pos: { x: 0, z: 0 }, dir: { x: 0, z: 1 }, v: 0, gesto: null }
+  let u = ((t + f.matiz * f.ciclo) % f.ciclo + f.ciclo) % f.ciclo
+  for (const tr of f.trechos) {
+    const L = comprimento(tr.de, tr.caminho), dur = L / f.velocidade
+    if (u < dur) {
+      let s = u * f.velocidade, a = tr.de
+      for (const p of tr.caminho) {
+        const l = Math.hypot(p.x - a.x, p.z - a.z)
+        if (s <= l) {
+          const k = l ? s / l : 0
+          return { pos: { x: a.x + (p.x - a.x) * k, z: a.z + (p.z - a.z) * k }, dir: { x: (p.x - a.x) / (l || 1), z: (p.z - a.z) / (l || 1) }, v: f.velocidade, gesto: null }
+        }
+        s -= l; a = p
+      }
+      return { pos: a, dir: { x: 0, z: 1 }, v: 0, gesto: null }
+    }
+    u -= dur
+    if (u < tr.parada.dur) return { pos: tr.parada.at, dir: { x: 0, z: 1 }, v: 0, gesto: tr.parada.gesto }
+    u -= tr.parada.dur
+  }
+  const ult = f.trechos.at(-1)!
+  return { pos: ult.parada.at, dir: { x: 0, z: 1 }, v: 0, gesto: ult.parada.gesto }
+}
+
+export const nomeDia = (ms: number) => DIAS[quando(ms).dia]
