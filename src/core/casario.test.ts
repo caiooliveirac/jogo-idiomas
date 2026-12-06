@@ -11,7 +11,7 @@ describe('casario', () => {
       const minhas = vagas.filter(v => v.box === b)
       expect(minhas.length).toBeGreaterThan(0)
       const total = minhas.reduce((s, v) => s + v.largura, 0)
-      const ao = frenteDa(b) === '+z' || frenteDa(b) === '-z' ? b.w : b.d
+      const f = b.frente ?? frenteDa(b), ao = f === '+z' || f === '-z' ? b.w : b.d
       expect(total).toBeCloseTo(ao, 6)
       for (let i = 1; i < minhas.length; i++) expect(minhas[i].modelo).not.toBe(minhas[i - 1].modelo)
     }
@@ -24,5 +24,18 @@ describe('casario', () => {
   })
   it('sem kit, nada muda', () => {
     expect(casario(freiburgMapa).length).toBe(freiburgMapa.kitCasas?.length ? casario(freiburgMapa).length : 0)
+  })
+})
+
+describe('Martinstor e Fischerau', () => {
+  it('dá para ir da Gasse até a Fischerau passando pelo arco do Martinstor', async () => {
+    const { walkingRoute, isBlocked } = await import('./map.ts')
+    const de = { x: -11.5, z: 20 }, para = { x: -11.5, z: 40 }
+    const rota = walkingRoute(freiburgMapa, de, para)
+    expect(rota.at(-1)).toEqual(para)
+    // o canal raso não é caminho e o arco é o único jeito de passar
+    expect(isBlocked(freiburgMapa, { x: -8, z: 39 })).toBe(true)
+    expect(isBlocked(freiburgMapa, { x: -13.3, z: 30.5 })).toBe(true)
+    expect(isBlocked(freiburgMapa, { x: -11.5, z: 30.5 })).toBe(false)
   })
 })
