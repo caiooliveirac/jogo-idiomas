@@ -116,6 +116,12 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    id: 'feira', titulo: 'A feira de cada dia', abre: 'yilmaz:c1',
+    etapas: [
+      { feito: 'feira:sempre-aberto', objetivo: 'Fruta do dia na Yilmaz, previsão do Meier, Brezel pequena do Hoffmann', onde: 'Münstermarkt, seg a sáb de manhã', quando: 'feira' },
+    ],
+  },
+  {
     id: 'carimbos', titulo: 'Carimbos do caderno', abre: 'wanderbuch', paralelo: true,
     etapas: [
       { feito: 'wanderbuch:ganho', objetivo: 'Joris, o carpinteiro em andança' },
