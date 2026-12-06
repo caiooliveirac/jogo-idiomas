@@ -10,6 +10,7 @@ export const atalhos: Atalho[] = [
   { tecla: 'R', acao: 'rolar', toque: '↻', quando: 'a pé' },
   ...gestosHeroi.map(g => ({ tecla: g.tecla, acao: g.rotulo.toLowerCase(), toque: '😊', quando: 'a pé' as const })),
   { tecla: 'T', acao: 'trocar o jeito de andar', toque: '😊', quando: 'a pé' },
+  { tecla: 'F', acao: 'sentar no banco (andar levanta)', toque: '🪑', quando: 'a pé' },
   { tecla: 'B', acao: 'montar, descer ou ir até a bicicleta', toque: '🚲' },
   { tecla: 'W / S', acao: 'pedalar / frear', toque: 'tocar no chão', quando: 'de bicicleta' },
   { tecla: 'A / D', acao: 'virar o guidão', quando: 'de bicicleta' },

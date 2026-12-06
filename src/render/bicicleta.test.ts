@@ -44,3 +44,28 @@ describe('bicicleta: pose de quem pedala', () => {
     }, 60_000)
   }
 })
+
+describe('sentado no banco (mesmo IK)', () => {
+  it('herói: quadril no assento, pés no chão à frente e joelho dobrado', async () => {
+    const m = await montar(elenco.heroi)
+    const mixer = new THREE.AnimationMixer(m.o)
+    mixer.clipAction(m.clipes.get(elenco.heroi.gestos.ocioso[0])).play(); mixer.setTime(0.5)
+    const rider = ciclista(m.root)!
+    const f = new THREE.Vector3(0, 0, 1), lado = new THREE.Vector3(1, 0, 0), altura = 0.46
+    const base = new THREE.Vector3(0, altura + 0.09, 0)
+    const pe = (k: number) => new THREE.Vector3(0, 0.09, 0.42).addScaledVector(lado, k * 0.13)
+    const mao = (k: number) => base.clone().addScaledVector(f, 0.3).addScaledVector(lado, k * 0.15).setY(altura + 0.17)
+    m.root.updateMatrixWorld(true)
+    rider.posar({ selim: base, pedais: [pe(1), pe(-1)], punhos: [mao(1), mao(-1)], frente: f })
+    m.root.updateMatrixWorld(true)
+    const ossos: Record<string, THREE.Object3D> = {}
+    m.root.traverse((x: THREE.Object3D) => { if ((x as THREE.Bone).isBone) ossos[nome(x.name)] ??= x })
+    const pw = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3())
+    expect(pw(ossos.leftfoot).distanceTo(pe(1))).toBeLessThan(0.04)
+    expect(pw(ossos.rightfoot).distanceTo(pe(-1))).toBeLessThan(0.04)
+    const quadril = pw(ossos.leftupleg).add(pw(ossos.rightupleg)).multiplyScalar(0.5)
+    expect(quadril.distanceTo(base)).toBeLessThan(0.01)
+    const joelho = pw(ossos.leftleg)
+    expect(joelho.z).toBeGreaterThan(quadril.z + 0.15) // coxa para a frente, não pendurada
+  }, 60_000)
+})
