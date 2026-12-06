@@ -1,6 +1,7 @@
 // Conteúdo da 2ª cidade (Strasbourg): mesma engine, idioma francês, mapa próprio.
 // Mantém apenas Madame Roux em `npcs` e usa o estojo de acordeão em `spots` para não duplicar Théo com o PR #46.
 import { HENRI } from './strasbourg-henri.ts'
+import { comOpcoesExtras, EXTRAS_STRASBOURG } from './opcoes-extras.ts'
 import { PROVA_HENRI } from './provas-elo.ts'
 import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } from '../core/types.ts'
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
@@ -794,7 +795,7 @@ export const strasbourg: CityContent = {
       { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
     ] },
   ],
-  dialog: { A1: { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, A2: { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, B1: { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 } },
+  dialog: { A1: comOpcoesExtras({ ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras({ ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras({ ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 }, 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
