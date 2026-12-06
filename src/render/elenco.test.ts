@@ -25,6 +25,14 @@ describe('elenco: escala, passo e gestos', () => {
     }
   }, 60_000)
 
+  it('a coluna inteira da Lena (Spine02 → Spine01 → Spine, nomes do Meshy web) recebe trilha em todo clipe', async () => {
+    const { clipes } = await m('lena')
+    for (const [nome, c] of clipes) {
+      const alvos = new Set(c.tracks.map((t: { name: string }) => t.name.split('.')[0]))
+      for (const osso of ['Spine02', 'Spine01', 'Spine', 'neck', 'Head']) expect(alvos.has(osso), `${nome} ${osso}`).toBe(true)
+    }
+  }, 60_000)
+
   it('altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles', async () => {
     const alt: Record<string, number> = {}
     for (const id of ids) {
@@ -34,9 +42,9 @@ describe('elenco: escala, passo e gestos', () => {
       expect(maior, id).toBeLessThanOrEqual(escala.porta.altura - 0.3)
       alt[id] = (menor + maior) / 2
     }
-    // Lena (7–8 anos) entre 70% e 78% do herói; Frau Hug entre 92% e 97%
-    expect(alt.lena / alt.heroi).toBeGreaterThanOrEqual(0.70)
-    expect(alt.lena / alt.heroi).toBeLessThanOrEqual(0.78)
+    // Lena adulta (~1,65 m, decisão do Caio) e Frau Hug entre 92% e 97% do herói
+    expect(alt.lena / alt.heroi).toBeGreaterThanOrEqual(0.92)
+    expect(alt.lena / alt.heroi).toBeLessThanOrEqual(0.97)
     expect(alt.hug / alt.heroi).toBeGreaterThanOrEqual(0.92)
     expect(alt.hug / alt.heroi).toBeLessThanOrEqual(0.97)
   }, 60_000)
@@ -50,8 +58,8 @@ describe('elenco: escala, passo e gestos', () => {
     await cobre('heroi', ['andar'], escala.movimento.caminhada)
     await cobre('heroi', ['correr'], escala.movimento.corrida)
     await cobre('hug', ['andar'], rotina.velocidade)
-    for (const v of [0.8, 1.4]) await cobre('lena', ['saltitar'], v)
-    for (const v of [1.9, 2.8]) await cobre('lena', ['correr'], v)
+    for (const v of [0.8, 1.4, 1.8]) await cobre('lena', ['saltitar'], v)
+    for (const v of [2.4, 2.8]) await cobre('lena', ['correr'], v)
   }, 60_000)
 
   for (const id of ids) {

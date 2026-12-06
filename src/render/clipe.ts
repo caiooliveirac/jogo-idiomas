@@ -37,6 +37,10 @@ export function retargetar(clip: THREE.AnimationClip, fonte: THREE.Object3D, alv
   const restaurar = () => { for (const [x, p, q, e] of salvo) { x.position.copy(p); x.quaternion.copy(q); x.scale.copy(e) } fonte.updateMatrixWorld(true); alvo.updateMatrixWorld(true) }
   fonte.updateMatrixWorld(true); alvo.updateMatrixWorld(true)
   const bf = ossos(fonte), ba = ossos(alvo)
+  // nome canônico de cada osso (a coluna é pela ordem, não pelo nome): use sempre este, nunca o nome cru
+  const canon = new Map<THREE.Object3D, string>()
+  for (const m of [bf, ba]) for (const [n, b] of m) canon.set(b, n)
+  const cn = (o: THREE.Object3D) => canon.get(o) ?? nomeOsso(o.name)
   const qw = (o: THREE.Object3D) => o.getWorldQuaternion(new THREE.Quaternion())
   const pw = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3())
   // giro do corpo inteiro: frente do alvo → frente da fonte
@@ -48,13 +52,13 @@ export function retargetar(clip: THREE.AnimationClip, fonte: THREE.Object3D, alv
   const filhoComum = (f: THREE.Bone, a: THREE.Bone): [THREE.Bone?, THREE.Bone?] => {
     const fs = f.children.filter(c => (c as THREE.Bone).isBone) as THREE.Bone[]
     const as = a.children.filter(c => (c as THREE.Bone).isBone) as THREE.Bone[]
-    const comuns = as.filter(c => fs.some(x => nomeOsso(x.name) === nomeOsso(c.name)))
+    const comuns = as.filter(c => fs.some(x => cn(x) === cn(c)))
     comuns.sort((x, y) => {
-      const px = prioridade.findIndex(p => nomeOsso(x.name).includes(p)), py = prioridade.findIndex(p => nomeOsso(y.name).includes(p))
+      const px = prioridade.findIndex(p => cn(x).includes(p)), py = prioridade.findIndex(p => cn(y).includes(p))
       return (px < 0 ? 99 : px) - (py < 0 ? 99 : py)
     })
     const ca = comuns[0]
-    return ca ? [fs.find(x => nomeOsso(x.name) === nomeOsso(ca.name)), ca] : [undefined, undefined]
+    return ca ? [fs.find(x => cn(x) === cn(ca)), ca] : [undefined, undefined]
   }
   const repF = new Map<string, THREE.Quaternion>(), repA = new Map<string, THREE.Quaternion>()
   for (const n of nomes) {
@@ -79,7 +83,7 @@ export function retargetar(clip: THREE.AnimationClip, fonte: THREE.Object3D, alv
   const mundo = new Map<string, THREE.Quaternion>()
   // ordem pai → filho
   const ordem: string[] = []
-  alvo.traverse(x => { const n = nomeOsso(x.name); if ((x as THREE.Bone).isBone && valores.has(n) && !ordem.includes(n)) ordem.push(n) })
+  alvo.traverse(x => { const n = cn(x); if ((x as THREE.Bone).isBone && valores.has(n) && ba.get(n) === x && !ordem.includes(n)) ordem.push(n) })
   for (const t of ts) {
     mixer.setTime(t); fonte.updateMatrixWorld(true)
     mundo.clear()
@@ -89,7 +93,7 @@ export function retargetar(clip: THREE.AnimationClip, fonte: THREE.Object3D, alv
       const w = delta.multiply(repA.get(n)!)
       mundo.set(n, w)
       const pai = a.parent!
-      const wp = (pai as THREE.Bone).isBone && mundo.has(nomeOsso(pai.name)) ? mundo.get(nomeOsso(pai.name))! : qw(pai)
+      const wp = (pai as THREE.Bone).isBone && mundo.has(cn(pai)) ? mundo.get(cn(pai))! : qw(pai)
       const local = wp.clone().invert().multiply(w)
       valores.get(n)!.push(local.x, local.y, local.z, local.w)
     }
