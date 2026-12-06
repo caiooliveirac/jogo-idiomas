@@ -355,6 +355,7 @@
               "theo:ouviu",
               "pista:freiburg-musica-alsacia"
             ],
+            "rewardOnce": "theo:estreia-recompensada",
             "reward": {
               "xp": 15,
               "friend": "Théo",
@@ -753,6 +754,7 @@
               "theo:ouviu",
               "pista:freiburg-musica-alsacia"
             ],
+            "rewardOnce": "theo:estreia-recompensada",
             "reward": {
               "xp": 15,
               "friend": "Théo",
@@ -1151,6 +1153,7 @@
               "theo:ouviu",
               "pista:freiburg-musica-alsacia"
             ],
+            "rewardOnce": "theo:estreia-recompensada",
             "reward": {
               "xp": 15,
               "friend": "Théo",

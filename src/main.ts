@@ -24,7 +24,8 @@ import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
-import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
+import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
+import './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
   highlightedChallengeIds, nextPendingChallenge, priorities, questEvidence, resetCityVisit,
@@ -210,6 +211,7 @@ const orderCtrl = createOrderController({
     if (g && st && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, st.at) }
   },
   onOpenVocab: openVocab,
+  onOpen: () => stopAudio(),
 })
 
 function overlayOpen() {
@@ -454,10 +456,7 @@ const minimap = createMinimap(
   currentOrderProps.map(p => p.renderAt),
 )
 const keys = new Set<string>()
-addEventListener('pagehide', () => saveState(ref.current))
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') saveState(ref.current)
-})
+bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
 
 declare global {
@@ -490,7 +489,9 @@ window.__fb = {
 }
 
 function startNewVisit(level: Level) {
+  stopAudio()
   if (!bot) {
+    saveState(ref.current)
     saved = resetCityVisit(saved, cityId)
     saved.level = level
     storage.save(saved)
@@ -593,6 +594,7 @@ addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     const wasOverlay = overlayOpen()
+    stopAudio()
     guideCtrl.close()
     vocabCtrl.close()
     orderCtrl.close()
@@ -644,7 +646,17 @@ addEventListener('resize', () => view.resize())
   }
 }
 const som = document.querySelector('#som') as HTMLButtonElement
-som.onclick = () => { setMuted(!muted); som.textContent = muted ? '🔇' : '🔊' }
+const syncMuteButton = () => {
+  som.textContent = muted ? '🔇' : '🔊'
+  som.setAttribute('aria-pressed', String(muted))
+  som.setAttribute('aria-label', muted ? 'Som desligado (modo mudo)' : 'Som ligado')
+  som.classList.toggle('mudo', muted)
+}
+syncMuteButton()
+som.onclick = () => {
+  setMuted(!muted)
+  syncMuteButton()
+}
 
 let last = performance.now()
 function frame(now: number) {
@@ -673,13 +685,7 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)
-    stationPanel(g, world, to => {
-      saveHero(g)
-      const u = new URL(location.href)
-      u.searchParams.set('cidade', to)
-      u.searchParams.set('nivel', g.state.level)
-      location.href = u.toString()
-    }, ORDERS, overlayOpen())
+    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen())
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)

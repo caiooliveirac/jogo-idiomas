@@ -4,7 +4,7 @@ import { clipId } from './clip.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
-import { LEVELS, type Choice, type CityContent,  type Level, type Line, type Vec } from './types.ts'
+import { LEVELS, type CityContent, type FlagCond, type Line, type Vec } from './types.ts'
 import { cityDensityMetrics, type CityDensityMetric, type WorldDef } from './world.ts'
 import { safeDialogNodes, validateStoryletWorld, worldProducedFlags } from './validar-storylets.ts'
 import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
@@ -98,6 +98,11 @@ function stripNot(flag: string): string {
   return flag.startsWith('!') ? flag.slice(1) : flag
 }
 
+function flagList(cond?: FlagCond): readonly string[] {
+  if (!cond) return []
+  return typeof cond === 'string' ? [cond] : cond
+}
+
 function insideAnyBox(map: MapData, p: Vec): boolean {
   const b = map.bounds
   if (p.x < b.minX || p.x > b.maxX || p.z < b.minZ || p.z > b.maxZ) return true
@@ -188,7 +193,9 @@ function validateChallengeAgainstCity(
   const uniqueNodeIds = [...new Set(nodeIds)]
 
   if (ch.contexto?.npc) {
-    const hasNpc = city.npcs.some(n => n.id === ch.contexto.npc) || Boolean(city.lostItem && ch.contexto.npc === 'lena')
+    const hasNpc = city.npcs.some(n => n.id === ch.contexto.npc)
+      || Boolean(city.spots?.some(sp => sp.id === ch.contexto.npc))
+      || Boolean(city.lostItem && ch.contexto.npc === 'lena')
     if (!hasNpc) {
       errors.push({
         scope,
@@ -349,6 +356,13 @@ function validateCity(
       errors.push({ scope, code: 'npc-unreachable', message: `NPC "${npc.id}" não possui ponto caminhável ao alcance de conversa` })
     }
   }
+  for (const spot of city.spots ?? []) {
+    if (insideAnyBox(map, spot.at)) {
+      errors.push({ scope, code: 'spot-inside-box', message: `Ponto "${spot.id}" está dentro de um prédio ou fora do mapa` })
+    } else if (!hasWalkableApproach(map, spot.at)) {
+      errors.push({ scope, code: 'spot-unreachable', message: `Ponto "${spot.id}" não possui ponto caminhável ao alcance de interação` })
+    }
+  }
 
   // Mesmos IDs de nós em A1/A2/B1
   const nodeSets = LEVELS.map(l => new Set(Object.keys(city.dialog[l] ?? {})))
@@ -367,7 +381,7 @@ function validateCity(
     }
   }
 
-  // NPCs apontam para nós existentes
+  // NPCs e pontos de exploração apontam para nós existentes
   for (const npc of city.npcs) {
     if (!npc.node) continue
     for (const level of LEVELS) {
@@ -377,6 +391,19 @@ function validateCity(
           code: 'npc-node-missing',
           message: `NPC "${npc.id}" aponta para nó inexistente "${npc.node}" em ${cityId}/${level}`,
         })
+      }
+    }
+  }
+  for (const spot of city.spots ?? []) {
+    for (const entry of spot.entries) {
+      for (const level of LEVELS) {
+        if (!city.dialog[level]?.[entry.node]) {
+          errors.push({
+            scope,
+            code: 'spot-node-missing',
+            message: `Ponto "${spot.id}" aponta para nó inexistente "${entry.node}" em ${cityId}/${level}`,
+          })
+        }
       }
     }
   }
@@ -398,11 +425,33 @@ function validateCity(
 
   // Flags produzidas na cidade
   for (const npc of city.npcs) {
-    if (npc.if && !producedFlags.has(stripNot(npc.if))) {
+    for (const rawFlag of flagList(npc.if)) {
+      if (!producedFlags.has(stripNot(rawFlag))) {
+        errors.push({
+          scope,
+          code: 'orphan-flag',
+          message: `NPC "${npc.id}" usa flag "${rawFlag}" sem produtor conhecido em ${cityId}`,
+        })
+      }
+    }
+  }
+  for (const spot of city.spots ?? []) {
+    for (const entry of spot.entries) {
+      for (const rawFlag of flagList(entry.if)) {
+        if (!producedFlags.has(stripNot(rawFlag))) {
+          errors.push({
+            scope,
+            code: 'orphan-flag',
+            message: `Ponto "${spot.id}" usa flag "${rawFlag}" sem produtor conhecido em ${cityId}`,
+          })
+        }
+      }
+    }
+    if (spot.doneFlag && !producedFlags.has(spot.doneFlag)) {
       errors.push({
         scope,
         code: 'orphan-flag',
-        message: `NPC "${npc.id}" usa flag "${npc.if}" sem produtor conhecido em ${cityId}`,
+        message: `Ponto "${spot.id}" usa doneFlag "${spot.doneFlag}" sem produtor conhecido em ${cityId}`,
       })
     }
   }
@@ -423,14 +472,27 @@ function validateCity(
         })
       }
 
-      // Flags em linhas
+      // Flags em linhas e motivos musicais
       for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
-        if (line.if && !producedFlags.has(stripNot(line.if))) {
-          errors.push({
-            scope: nScope,
-            code: 'orphan-flag',
-            message: `fala usa flag "${line.if}" sem produtor conhecido em ${cityId}`,
-          })
+        for (const rawFlag of flagList(line.if)) {
+          if (!producedFlags.has(stripNot(rawFlag))) {
+            errors.push({
+              scope: nScope,
+              code: 'orphan-flag',
+              message: `fala usa flag "${rawFlag}" sem produtor conhecido em ${cityId}`,
+            })
+          }
+        }
+      }
+      for (const motif of node.motifs ?? []) {
+        for (const rawFlag of flagList(motif.if)) {
+          if (!producedFlags.has(stripNot(rawFlag))) {
+            errors.push({
+              scope: nScope,
+              code: 'orphan-flag',
+              message: `motivo "${motif.id}" usa flag "${rawFlag}" sem produtor conhecido em ${cityId}`,
+            })
+          }
         }
       }
 
@@ -474,12 +536,14 @@ function validateCity(
             message: `escolha "${c.de}" recompensa coleção inexistente no RpgCatalog: "${c.reward.collect}"`,
           })
         }
-        if (c.if && !producedFlags.has(stripNot(c.if))) {
-          errors.push({
-            scope: nScope,
-            code: 'orphan-flag',
-            message: `escolha "${c.de}" usa flag "${c.if}" sem produtor conhecido em ${cityId}`,
-          })
+        for (const rawFlag of flagList(c.if)) {
+          if (!producedFlags.has(stripNot(rawFlag))) {
+            errors.push({
+              scope: nScope,
+              code: 'orphan-flag',
+              message: `escolha "${c.de}" usa flag "${rawFlag}" sem produtor conhecido em ${cityId}`,
+            })
+          }
         }
       }
     }

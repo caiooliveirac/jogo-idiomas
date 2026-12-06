@@ -4,8 +4,13 @@ import { buildingSolids, type Side, type Solid } from './entrada.ts'
 import { escala } from './escala.ts'
 import type { Vec } from './types.ts'
 
-export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' }
-export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco'; r?: number }
+/** Modelo pintado (public/modelos/<nome>.glb) que substitui o desenho simples; a colisão continua a da caixa.
+ * `giro` em radianos sobre y (0 = frente do modelo para +x, a convenção do Tripo, medida nos .glb); `area` ocupa outra pegada (ex.: o Münster inteiro). */
+export interface Marco { nome: string; giro?: number; area?: { x: number; z: number; w: number; d: number } }
+export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca'; modelo?: Marco; parteDe?: string
+  /** Casario: lado da fachada (senão, o voltado para o centro) e kit próprio (senão, o do mapa). */
+  frente?: '+x' | '-x' | '+z' | '-z'; kit?: string[] }
+export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco' | 'estojo'; r?: number; modelo?: Marco }
 
 export interface MapData {
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number }
@@ -22,6 +27,14 @@ export interface MapData {
   labels: { text: string; at: Vec }[]
   /** Estações de trem: chegar perto abre o painel de viagem. */
   stations?: { id: string; at: Vec; label: string }[]
+  /** Kit de casas pintadas (public/modelos/<nome>.glb) que enche as casas comuns, em fileira geminada. */
+  kitCasas?: string[]
+  /** Mosaicos de seixos do Reno na calçada diante das lojas (public/texturas/mosaico_<tipo>.jpg). */
+  mosaicos?: { at: Vec; tipo: string; lado?: number }[]
+  /** Canais rasos (Fischerau/Gerberau): retângulos de água com meio-fio baixo; não se anda dentro. */
+  canais?: { x: number; z: number; w: number; d: number }[]
+  /** Peças pintadas soltas (letreiros, ponte, crocodilo, bonde…): maior lado da pegada em `tamanho` m, `y` acima do chão. */
+  enfeites?: { nome: string; at: Vec; giro?: number; tamanho: number; y?: number }[]
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)

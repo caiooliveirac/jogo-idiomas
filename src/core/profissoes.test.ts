@@ -7,7 +7,7 @@ import { DESAFIOS_FREIBURG, DESAFIOS_FREIBURG_COMPLETO, QUESTS_FREIBURG } from '
 import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import freiburgMundo from '../content/data/freiburg-mundo.json' with { type: 'json' }
-import { LEVELS } from './types.ts'
+import { LEVELS, type FlagCond } from './types.ts'
 import { dist, isBlocked } from './map.ts'
 import { addItem, getItemProvenance, newHero, setJob } from './rpg.ts'
 import { canPlayQuest, emptyLangProfile, validateChallenge } from './pedagogia.ts'
@@ -251,9 +251,10 @@ describe('expansão de Freiburg em JSON (freiburg-mundo.json · regras 1, 2, 4 e
         expect(node.choices.some(c => c.ok && !c.info && !c.skill), `${level}/${nodeId}`).toBe(true)
         const lineKeys = node.lines.map(l => norm(l.de))
         const choiceKeys = node.choices.map(c => norm(c.de))
-        for (const l of node.lines) if (l.if) readFlags.add(l.if.replace(/^!/, ''))
+        const condFlags = (c?: FlagCond) => !c ? [] : typeof c === 'string' ? [c] : c
+        for (const l of node.lines) for (const f of condFlags(l.if)) readFlags.add(f.replace(/^!/, ''))
         for (const c of node.choices) {
-          if (c.if) readFlags.add(c.if.replace(/^!/, ''))
+          for (const f of condFlags(c.if)) readFlags.add(f.replace(/^!/, ''))
           if (!c.ok) expect(c.reply?.length ?? 0, `${level}/${nodeId}: ${c.de}`).toBeGreaterThan(0)
           for (const p of c.producoes ?? []) {
             const pk = norm(p)

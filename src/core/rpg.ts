@@ -50,7 +50,7 @@ export interface Reward {
   xp?: number
   money?: number
   item?: string
-  /** Procedência autobiográfica registrada quando `item` é entregue. */
+  /** Procedência autobiográfica registrada quando o item/lembrança é entregue. */
   provenance?: ItemProvenance
   collect?: string
   jobXp?: number
@@ -89,7 +89,7 @@ function sameProvenance(a: ItemProvenance, b: ItemProvenance): boolean {
 }
 
 function normalizeProvenanceMap(raw: unknown): Record<string, ItemProvenance[]> | undefined {
-  if (!raw || typeof raw !== 'object') return undefined
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
   const out: Record<string, ItemProvenance[]> = {}
   for (const [id, list] of Object.entries(raw as Record<string, unknown>)) {
     const key = id.trim()
@@ -115,7 +115,7 @@ const countMap = (raw: unknown): Record<string, number> =>
 /** Garante campos novos e descarta tipos inválidos de saves, preservando dados históricos válidos. */
 export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): Hero {
   const base = newHero(city)
-  if (!h || typeof h !== 'object') return base
+  if (!h || typeof h !== 'object' || Array.isArray(h)) return base
   const itemProvenance = normalizeProvenanceMap(h.itemProvenance)
   return {
     level: Math.max(1, finiteCount(h.level, 1)),
@@ -208,16 +208,18 @@ export function addItem(h: Hero, id: string, n = 1, provenance?: ItemProvenance)
 export function applyReward(h: Hero, r: Reward, cat: RpgCatalog, fallbackProvenance?: Partial<ItemProvenance>): RpgEvent[] {
   const ev: RpgEvent[] = []
   const name = (id: string) => cat.items.find(i => i.id === id)?.name ?? id
-  if (r.money) { h.money += r.money; ev.push({ kind: 'money', text: `${r.money > 0 ? '+' : '−'}${fmtMoney(Math.abs(r.money))}` }) }
-  if (r.item) {
-    const prov = r.provenance
+  const resolveProv = (): ItemProvenance | undefined =>
+    r.provenance
       ? { ...fallbackProvenance, ...r.provenance }
       : (fallbackProvenance?.city && fallbackProvenance?.story ? fallbackProvenance as ItemProvenance : undefined)
-    addItem(h, r.item, 1, prov)
+  if (r.money) { h.money += r.money; ev.push({ kind: 'money', text: `${r.money > 0 ? '+' : '−'}${fmtMoney(Math.abs(r.money))}` }) }
+  if (r.item) {
+    addItem(h, r.item, 1, resolveProv())
     ev.push({ kind: 'item', text: `Inventário: ${name(r.item)}` })
   }
   if (r.collect) {
-    if (r.provenance) recordItemProvenance(h, r.collect, r.provenance)
+    const prov = resolveProv()
+    if (prov) recordItemProvenance(h, r.collect, prov)
     if (!h.collection.includes(r.collect)) { h.collection.push(r.collect); ev.push({ kind: 'collect', text: `Coleção: ${name(r.collect)}` }) }
   }
   if (r.friend) { h.friends[r.friend] = (h.friends[r.friend] ?? 0) + 1; ev.push({ kind: 'friend', text: `Amizade: ${r.friend} ♥${h.friends[r.friend]}` }) }

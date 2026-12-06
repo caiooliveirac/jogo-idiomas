@@ -131,6 +131,70 @@ export const DESAFIO_CORRIDA: ChallengeDef = {
   interesse: { id: 'interesse:amizade-jogos', titulo: 'Brincadeiras e reencontro', detalhe: 'Aceitar o desafio amigável da Lena.' },
 }
 
+export const DESAFIO_ROUX: ChallengeDef = {
+  id: 'banca-roux', v: CHALLENGE_SCHEMA, lang: 'fr',
+  titulo: 'Banca da Madame Roux', modalidade: 'fala-livre', skill: 'fala',
+  skillsSecundarias: ['escrita', 'leitura', 'vocabulario'],
+  mecanismo: 'Cumprimentar, entender a oferta e fazer um pedido em francês.',
+  contexto: { quest: 'strasbourg-banca', no: 'roux_oi', nos: ['roux_pago'], npc: 'roux',
+    fimFlags: ['roux'], cena: 'Na praça da catedral, diga bonjour e peça le croissant com s’il vous plaît.' },
+  porNivel: {
+    A1: { suporte: 'Tradução visível.', complexidade: 'Saudação e pedido simples.' },
+    A2: { suporte: 'Tradução ao tocar.', complexidade: 'Pedido e pagamento.' },
+    B1: { suporte: 'Tradução sob pedido.', complexidade: 'Adaptar pedido ao estoque.' },
+  },
+  evidencia: { demonstrado: 'Produção própria validada, distinguindo voz de texto.', exposicao: 'Escolhas guiadas e respostas com ajuda.', exigeProducao: true },
+  assistPermitida: ['nenhuma', 'glosa', 'repetir', 'devagar', 'escolha-guiada', 'painel'],
+  oportunidades: { fala: 2, escrita: 2, leitura: 2, vocabulario: 2 },
+  vocabAlvo: ['bonjour', 'le croissant', 'merci', 's’il vous plaît'],
+  interesse: { id: 'interesse:viagem-frances', titulo: 'Viagem de trem e padaria francesa', detalhe: 'Estrear o francês na banca da Madame Roux.' },
+}
+
+export const DESAFIO_THEO_BIS: ChallengeDef = {
+  id: 'strasbourg-theo-bis',
+  v: CHALLENGE_SCHEMA,
+  lang: 'fr',
+  titulo: 'O bis à beira do Ill',
+  modalidade: 'fala-livre',
+  skill: 'fala',
+  skillsSecundarias: ['escrita', 'leitura', 'vocabulario'],
+  mecanismo: 'Escolher um estilo musical com Théo junto ao estojo de acordeão no Quai de l’Ill, voltar para o bis reagindo em francês à preferência lembrada (repetir ou surpreender) e dedicar a melodia. Os motivos instrumentais são experiência musical/cultural de jogo: escuta de francês só conta quando há fala francesa realmente ouvida e compreendida.',
+  contexto: {
+    quest: 'strasbourg-theo-bis',
+    no: 'theo_estreia',
+    nos: ['theo_estreia_som', 'theo_bis_retorno', 'theo_bis_tocar', 'theo_pos_bis'],
+    npc: 'estojo-ill',
+    fimFlags: ['theo:bis-concluido'],
+    cena: 'À beira do rio l’Ill, junto ao estojo de acordeão, escolha la valse ou une musique joyeuse, volte para o bis e ganhe la dédicace.',
+  },
+  porNivel: {
+    A1: {
+      suporte: 'Tradução sempre visível, prévias dos dois motivos musicais (com pista visual) e botões de repetir ou falar devagar.',
+      complexidade: 'Escolher entre valsa calma ou música alegre, reconhecer a lembrança de Théo na volta e dedicar o bis com frases curtas.',
+      assistPadrao: ['glosa', 'escolha-guiada'],
+    },
+    A2: {
+      suporte: 'Tradução disponível ao tocar, prévias dos dois motivos (com pista visual) e campo aberto para responder em francês.',
+      complexidade: 'Pedir o estilo preferido, decidir entre repetir ou surpreender na volta e escolher a dedicatória em francês.',
+      assistPadrao: [],
+    },
+    B1: {
+      suporte: 'Sem tradução fácil; prévias musicais com pista visual e campo aberto para fala ou escrita própria em francês.',
+      complexidade: 'Dialogar com nuances sobre o estilo musical, reagir à lembrança de Théo trocando ou mantendo o clima e formular a dedicatória completa.',
+      assistPadrao: [],
+    },
+  },
+  evidencia: {
+    demonstrado: 'Produção própria em francês validada por variantes autorais, sem copiar opções e sem ajuda na primeira tentativa (escrita no teclado ou fala no microfone). Os motivos instrumentais são experiência musical/cultural; escuta de francês só conta com fala francesa realmente ouvida e compreendida.',
+    exposicao: 'Escolhas guiadas, consultas de tradução ou reprodução/pista visual dos motivos instrumentais sem produção própria.',
+    exigeProducao: true,
+  },
+  assistPermitida: ['nenhuma', 'glosa', 'repetir', 'devagar', 'escolha-guiada', 'painel'],
+  oportunidades: { fala: 2, escrita: 2, leitura: 2, vocabulario: 2 },
+  vocabAlvo: ['la valse', 'l’accordéon', 'la musique', 'la rivière', 'le bis', 'la dédicace', 'calme', 'joyeux'],
+  interesse: { id: 'interesse:musica-ill', titulo: 'Música à beira do Ill', detalhe: 'Pedir uma melodia ao Théo, voltar para o bis e guardar sua dedicatória.' },
+}
+
 // Catálogo completo de desafios e opções simultâneas em Freiburg (regras 1 e 2: >= 7 opções sem história linear).
 // `DESAFIOS_FREIBURG` acima permanece intacto (2 desafios base do MVP) para total retrocompatibilidade.
 export const DESAFIOS_FREIBURG_JSON: ChallengeDef[] = [
@@ -160,4 +224,5 @@ export const QUESTS_FREIBURG: QuestDef[] = [
 export const QUESTS: QuestDef[] = [
   ...QUESTS_FREIBURG,
   ...(strasbourgPack.challenges as ChallengeDef[]).map(ch => questFor('strasbourg', ch)),
+  questFor('strasbourg', DESAFIO_THEO_BIS),
 ]

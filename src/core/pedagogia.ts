@@ -251,6 +251,8 @@ export interface CityProgress {
   challengeAssists?: Record<string, Assist[]>
 }
 
+export type SavedWorldCity = StoryletCityProgress
+
 export interface SavedState {
   v: typeof SAVE_VERSION
   visitas: number
@@ -885,7 +887,23 @@ function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, Ci
   return out
 }
 
-/** Serializa estado versionado (perfil, vocab, progresso das cidades e metadados) para string JSON sem depender de localStorage. */
+function syncWorldToProgress(
+  progresso: Record<string, CityProgress>,
+  world: Record<string, StoryletCityProgress>,
+) {
+  for (const [cityKey, wCity] of Object.entries(world)) {
+    const existing = progresso[cityKey] ?? emptyCityProgress()
+    const merged = sanitizeCityProgress({
+      ...existing,
+      flags: [...existing.flags, ...wCity.flags],
+      challengeAssists: Object.fromEntries([...new Set([
+        ...Object.keys(existing.challengeAssists ?? {}), ...Object.keys(wCity.challengeAssists ?? {}),
+      ])].map(id => [id, [...(existing.challengeAssists?.[id] ?? []), ...(wCity.challengeAssists?.[id] ?? [])]])),
+    })
+    if (hasCityProgressData(merged)) progresso[cityKey] = merged
+  }
+}
+
 /** Reconciliar antes de descartar flags transitórias: a conclusão pode estar
  * em um dos formatos e a dedicatória correspondente no outro. Não cria
  * evidência ou recompensa, só conserva memória narrativa já persistida. */
@@ -917,6 +935,7 @@ function reconcileTheoProgress(
   }
 }
 
+/** Serializa estado versionado (perfil, vocab, progresso das cidades e metadados) para string JSON sem depender de localStorage. */
 export function saveV(input: SaveInput): string {
   const vocab = input.vocab ? normalizeVocabStore(input.vocab) : lexToVocab(input.lex ?? {}, 'de')
   const profile = normalizeProfiles(input.profile)
@@ -983,12 +1002,13 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     : []
   const world = normalizeWorldProgress(obj.world)
   const diary = normalizeDiary(obj.diary)
-  const diaryField = diary.entries.length > 0 ? { diary } : {}
+  const diaryPart = diary.entries.length > 0 ? { diary } : {}
   const progresso = obj.progresso && typeof obj.progresso === 'object'
     ? normalizeProgressMap(obj.progresso)
     : version < 3
       ? inferLegacyProgress(lenaAmiga, hero)
       : {}
+  syncWorldToProgress(progresso, world)
   reconcileTheoProgress(progresso, world, obj.progresso, obj.world)
   const worldField = Object.keys(world).length > 0 ? { world } : {}
   const orders = normalizeOrdersMap(obj.orders)
@@ -1051,7 +1071,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...diaryField, ...ordersField }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...diaryPart, ...ordersField }
   }
 
   const vocab = obj.vocab
@@ -1060,5 +1080,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...diaryField, ...ordersField }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...diaryPart, ...ordersField }
 }

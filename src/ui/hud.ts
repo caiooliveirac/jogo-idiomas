@@ -2,7 +2,8 @@
 import type { Game } from '../core/game.ts'
 import {
   CANONICAL_KNOWLEDGE, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, grab, hint,
-  leaveConversation, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction, useGloss, visibleChoices,
+  leaveConversation, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
+  useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import type { Level, Line } from '../core/types.ts'
@@ -13,7 +14,8 @@ import { fmtMoney } from '../core/rpg.ts'
 import { effectiveChoiceCost, npcIsInteractive } from '../core/storylets.ts'
 import { availableProfessionActions, type ProfessionActionKind } from '../core/profissoes.ts'
 import { suggestedQuestions } from '../core/conhecimento.ts'
-import { hasAudio, speak } from '../audio.ts'
+import { hasAudio, muted as audioMuted, onAudioMute, speak, stop as stopAudio } from '../audio.ts'
+import { currentMotifState, getMotif, onMotifChange, playMotif, stopMotif, type MotifId, type MotifPlaybackState } from '../audio-motivos.ts'
 import type { View } from '../render/scene.ts'
 import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedWords, type ChallengeDef, type ChoiceReason } from './pedagogia-bridge.ts'
 import { dueWords } from '../core/vocab.ts'
@@ -128,17 +130,105 @@ export function newlyCompletedChallenges(cityId: string, flags: readonly string[
 
 function activeDialogNpcId(g: Game): string | null {
   const s = g.state
-  if (s.talking) return s.talking
+  if (s.talking) {
+    const spot = g.city.spots?.find(sp => sp.id === s.talking)
+    if (spot) return spot.speaker ?? null
+    return s.talking
+  }
   if (s.node?.startsWith('lena')) return 'lena'
   return null
 }
 
+function motifMeterLabel(meter: string): string {
+  if (meter === '3/4') return '3/4 suave'
+  if (meter === '2/4') return '2/4 animado'
+  return meter
+}
+
+function motifStatusMessage(ms: MotifPlaybackState, isMuted: boolean): string {
+  const active = ms.playing && ms.motifId ? getMotif(ms.motifId) : undefined
+  if (active) {
+    return `${active.titleFr} (${motifMeterLabel(active.meter)}) · Compasso ${ms.bar}/${active.bars} · Tempo ${ms.beat}${isMuted ? ' · Pista visual no mudo' : ' · Tocando'}`
+  }
+  return isMuted
+    ? 'Modo mudo: toque em um motivo para acompanhar o compasso e o contorno rítmico.'
+    : 'Toque em um motivo para ouvir o acordeão e acompanhar o compasso.'
+}
+
+function motifActionLabel(active: boolean, isMuted: boolean): string {
+  if (active) return isMuted ? '◎ Visualizando no mudo' : '♪ Tocando…'
+  return isMuted ? 'Visualizar no mudo' : '▶ Ouvir'
+}
+
+function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
+  const cues = visibleMotifs(g)
+  if (!cues.length) return ''
+  const resolved = cues
+    .map(cue => ({ cue, motif: getMotif(cue.id) }))
+    .filter((entry): entry is { cue: typeof cues[number]; motif: NonNullable<ReturnType<typeof getMotif>> } => Boolean(entry.motif))
+  if (!resolved.length) return ''
+
+  const isMuted = motifState.playing ? (motifState.muted || audioMuted) : audioMuted
+  const buttons = resolved.map(({ cue, motif }) => {
+    const label = cue.label?.trim() || motif.labelPt
+    const showSub = !label.includes(motif.titleFr)
+    const active = motifState.playing && motifState.motifId === motif.id
+    const meterText = motifMeterLabel(motif.meter)
+    return `<button type="button" class="motivo-btn alvo-toque${active ? ' tocando' : ''}" data-motif="${esc(motif.id)}" aria-pressed="${active}" aria-label="${esc(`${label} — ${motif.titleFr} (${meterText})`)}">
+      <span class="motivo-btn-topo">
+        <strong>${esc(label)}</strong>
+        <span class="motivo-compasso">${esc(meterText)}</span>
+      </span>
+      ${showSub ? `<small class="motivo-sub">${esc(motif.titleFr)}</small>` : ''}
+      <span class="motivo-acao">${esc(motifActionLabel(active, isMuted))}</span>
+    </button>`
+  }).join('')
+
+  const seenTracks = new Set<string>()
+  const tracks = resolved
+    .filter(({ motif }) => {
+      if (seenTracks.has(motif.id)) return false
+      seenTracks.add(motif.id)
+      return true
+    })
+    .map(({ motif }) => {
+      const trackActive = motifState.playing && motifState.motifId === motif.id
+      const meterText = motifMeterLabel(motif.meter)
+      const bars = motif.steps.map((st, idx) => {
+        const barActive = trackActive && motifState.stepIndex === idx
+        const barStart = idx === 0 || motif.steps[idx - 1].bar !== st.bar
+        const pct = Math.max(18, Math.min(100, Math.round(st.height * 100)))
+        return `<span class="motivo-barra${barActive ? ' ativa' : ''}${barStart ? ' compasso-inicio' : ''}" data-step="${idx}" data-bar="${st.bar}" data-beat="${st.beat}" style="--h:${pct}%" title="${esc(`Compasso ${st.bar}, tempo ${st.beat} (${st.symbol})`)}"><i aria-hidden="true"></i><small aria-hidden="true">${st.bar}.${st.beat}</small></span>`
+      }).join('')
+      return `<div class="motivo-pista${trackActive ? ' ativa' : ''}" data-motif-track="${esc(motif.id)}">
+        <div class="motivo-pista-topo">
+          <span class="motivo-pista-nome"><b>${esc(motif.labelPt)}</b> · <span class="motivo-pista-meter">${esc(meterText)}</span></span>
+          <small class="motivo-pista-desc">${esc(motif.moodPt)} · ${esc(motif.patternText)}</small>
+        </div>
+        <div class="motivo-barras" aria-label="${esc(`Contorno rítmico ${motif.labelPt} (${motif.meter}): ${motif.patternText}`)}">${bars}</div>
+      </div>`
+    })
+    .join('')
+
+  return `<section class="motivos" aria-label="Motivos musicais">
+    <div class="motivos-topo">
+      <span class="motivos-titulo">Motivos de acordeão</span>
+      <span class="motivo-modo">${isMuted ? '🔇 Modo mudo · pista visual ativa' : '🔊 Som ativo'}</span>
+    </div>
+    <div class="motivos-controles">${buttons}</div>
+    <div class="motivo-visual" role="status" aria-live="polite">
+      <p class="motivo-status">${esc(motifStatusMessage(motifState, isMuted))}</p>
+      ${tracks}
+    </div>
+  </section>`
+}
+
 /**
  * Função pura: devolve o HTML do diálogo com palavras/expressões do lexicon tocáveis,
- * respeito à regra de `gloss` (A1/A2/B1), ações reais de profissão (#4) e
- * seção retrátil "Perguntar fora de missão" (#7). Testável sem navegador.
+ * controles declarativos de motivos musicais (#53), respeito à regra de `gloss` (A1/A2/B1),
+ * ações reais de profissão (#4) e seção retrátil "Perguntar fora de missão" (#7). Testável sem navegador.
  */
-export function renderDialogHtml(g: Game): string {
+export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
   const gloss = g.city.tuning[s.level].gloss
   const names = g.city.speakers
@@ -148,6 +238,7 @@ export function renderDialogHtml(g: Game): string {
       <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}">${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
       ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button type="button" class="glosa" data-i="${i}" aria-label="${esc(`Ver tradução da fala ${i + 1}`)}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
     </div>`).join('')
+  const motifsHtml = renderMotifsHtml(g, motifState)
   const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
   const cs = visibleChoices(g)
   const choices = cs.map((c, i) => {
@@ -233,6 +324,7 @@ export function renderDialogHtml(g: Game): string {
   })()
 
   return `<div class="falas">${lines}</div>
+    ${motifsHtml}
     ${s.freeExplore ? '<button type="button" data-dialog-leave class="alvo-toque">Encerrar conversa</button>' : ''}
     ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
     ${s.node ? `<div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
@@ -270,8 +362,17 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   let lastPhase = ''
   let bubbleKey = ''
   let initializedChallenges = false
+  let unsubMotif: (() => void) | null = null
+  let unsubMute: (() => void) | null = null
   const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
+
+  function cleanupMotifUi() {
+    unsubMotif?.()
+    unsubMotif = null
+    unsubMute?.()
+    unsubMute = null
+  }
 
   let activeNearbyOrder: NearbyOrderMatch | null = null
 
@@ -282,17 +383,59 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   function renderDialog(g: Game) {
+    cleanupMotifUi()
     const s = g.state
     const gloss = g.city.tuning[s.level].gloss
     const cs = visibleChoices(g)
     const npcId = activeDialogNpcId(g)
     const box = $('#dialogo')
-    box.innerHTML = renderDialogHtml(g)
+    box.innerHTML = renderDialogHtml(g, currentMotifState())
     const turn = s.shown
-    const currentTurn = () => !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
-    box.querySelector<HTMLButtonElement>('[data-dialog-leave]')?.addEventListener('click', () => {
-      if (currentTurn()) leaveConversation(g)
+    const currentTurn = () => ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
+    box.querySelectorAll<HTMLButtonElement>('[data-dialog-leave]').forEach(b => b.onclick = () => {
+      if (currentTurn()) { stopAudio(); leaveConversation(g) }
     })
+
+    const motifButtons = box.querySelectorAll<HTMLButtonElement>('[data-motif]')
+    if (motifButtons.length > 0) {
+      const syncMotifUi = (ms: MotifPlaybackState) => {
+        if (ref.current !== g || s.shown !== turn || s.phase !== 'dialogo') {
+          cleanupMotifUi()
+          return
+        }
+        const isMuted = ms.playing ? (ms.muted || audioMuted) : audioMuted
+        const modeEl = box.querySelector<HTMLElement>('.motivo-modo')
+        if (modeEl) modeEl.textContent = isMuted ? '🔇 Modo mudo · pista visual ativa' : '🔊 Som ativo'
+        const statusEl = box.querySelector<HTMLElement>('.motivo-status')
+        if (statusEl) statusEl.textContent = motifStatusMessage(ms, isMuted)
+        motifButtons.forEach(btn => {
+          const active = ms.playing && ms.motifId === btn.dataset.motif
+          btn.classList.toggle('tocando', active)
+          btn.setAttribute('aria-pressed', String(active))
+          const actionEl = btn.querySelector<HTMLElement>('.motivo-acao')
+          if (actionEl) actionEl.textContent = motifActionLabel(active, isMuted)
+        })
+        box.querySelectorAll<HTMLElement>('[data-motif-track]').forEach(track => {
+          const trackId = track.dataset.motifTrack
+          const activeTrack = ms.playing && ms.motifId === trackId
+          track.classList.toggle('ativa', activeTrack)
+          track.querySelectorAll<HTMLElement>('.motivo-barra').forEach(bar => {
+            const idx = Number(bar.dataset.step)
+            bar.classList.toggle('ativa', activeTrack && idx === ms.stepIndex)
+          })
+        })
+      }
+      unsubMotif = onMotifChange(syncMotifUi)
+      unsubMute = onAudioMute(() => syncMotifUi(currentMotifState()))
+      motifButtons.forEach(btn => {
+        btn.onclick = () => {
+          if (!currentTurn()) return
+          const id = btn.dataset.motif as MotifId | undefined
+          if (!id || !getMotif(id)) return
+          playMotif(id)
+        }
+      })
+    }
 
     box.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
       if (!ped || !currentTurn()) return
@@ -322,6 +465,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     box.querySelectorAll<HTMLButtonElement>('.escolha[data-c]').forEach(b => b.onclick = () => {
       const choice = cs[Number(b.dataset.c)]
       if (!choice || !currentTurn()) return
+      stopAudio()
       choose(g, choice)
       if (s.purchaseError) renderDialog(g)
       ped?.onDiaryChanged?.()
@@ -382,6 +526,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const t = input.value.trim()
       if (!t) return
       input.value = ''
+      stopAudio()
       sayFree(g, t, 'escrita')
       if (s.purchaseError) renderDialog(g)
       ped?.onDiaryChanged?.()
@@ -393,20 +538,21 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     if (!SRClass) mic.hidden = true
     else mic.onclick = () => {
       if (!currentTurn()) return
+      stopAudio()
       const r = new SRClass()
       r.lang = g.city.lang === 'fr' ? 'fr-FR' : 'de-DE'
       r.interimResults = false
-      mic.classList.add('ouvindo')
+      mic.classList.add('on')
       r.onresult = ev => {
+        if (!currentTurn()) return
         const text = ev.results[0][0].transcript
         input.value = text
-        if (currentTurn()) {
-          sayFree(g, text, 'fala')
-          if (s.purchaseError) renderDialog(g)
-          ped?.onDiaryChanged?.()
-        }
+        stopAudio()
+        sayFree(g, text, 'fala')
+        if (s.purchaseError) renderDialog(g)
+        ped?.onDiaryChanged?.()
       }
-      r.onend = () => mic.classList.remove('ouvindo')
+      r.onend = () => mic.classList.remove('on')
       r.start()
     }
   }
@@ -485,9 +631,13 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const box = $('#dialogo')
       box.inert = Boolean(ped?.isBlocked())
       if (s.phase === 'dialogo') {
-        if (s.shown !== lastShown) { lastShown = s.shown; renderDialog(g); speak(s.shown) }
+        if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; renderDialog(g); if (!ped?.isBlocked()) speak(s.shown) }
         box.hidden = false
-      } else { box.hidden = true; lastShown = null }
+      } else {
+        if (lastShown !== null || unsubMotif || unsubMute) { stopAudio(); cleanupMotifUi() }
+        box.hidden = true
+        lastShown = null
+      }
 
       const c = catchable(g)
       const nearOrder = !c && s.phase === 'explorar' && ped?.orders?.length
@@ -527,7 +677,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
             if (word && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
               line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id })
           })
-          speak([line])
+          if (!ped?.isBlocked()) speak([line])
         }
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
@@ -541,6 +691,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           const text = aff > 0 ? `${baseName} ♥` : baseName
           return [`npc:${n.id}`, text, n.at, 2.3] as [string, string, { x: number; z: number }, number]
         }),
+        ...(g.city.spots ?? []).map(sp => [`spot:${sp.id}`, sp.label, sp.at, 1.6] as [string, string, { x: number; z: number }, number]),
         ...orderProps.map(p => [p.key, `📜 ${p.label}`, p.renderAt, 2.1] as [string, string, { x: number; z: number }, number]),
         ...(g.map.stations ?? []).map(st => [`st:${st.id}`, `🚉 ${st.label}`, st.at, 0.3] as [string, string, { x: number; z: number }, number]),
       ]

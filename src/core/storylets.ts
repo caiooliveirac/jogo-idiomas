@@ -1,6 +1,6 @@
 // Motor declarativo de situações/storylets e memória por NPC (100% puro: zero DOM/three/áudio/rede).
 // Conteúdo novo entra como pacote JSON mesclado em CityContent, sem `if` por personagem.
-import { LEVELS, type Choice, type CityContent, type Dialog, type Level, type LevelTuning, type NpcDef, type Word } from './types.ts'
+import { LEVELS, type Choice, type CityContent, type Dialog, type ExploreSpotDef, type FlagCond, type Level, type LevelTuning, type NpcDef, type Word } from './types.ts'
 import { applyReward, type Hero, type Reward, type RpgCatalog, type RpgEvent } from './rpg.ts'
 import { ASSISTS, type Assist, type ChallengeDef, type Skill } from './pedagogia.ts'
 
@@ -113,6 +113,7 @@ export interface StoryletPackJson {
   cityId?: string
   speakers?: Record<string, string>
   npcs?: NpcDef[]
+  spots?: ExploreSpotDef[]
   dialog?: Partial<Record<Level, Dialog>>
   lexicon?: Word[]
   challenges?: ChallengeDef[]
@@ -197,8 +198,11 @@ export function normalizeWorldProgress(raw: unknown): Record<string, CityProgres
   return out
 }
 
-export const hasFlag = (flags: readonly string[], expr?: string) =>
-  !expr || (expr.startsWith('!') ? !flags.includes(expr.slice(1)) : flags.includes(expr))
+const hasOneFlag = (flags: readonly string[], expr: string) =>
+  expr.startsWith('!') ? !flags.includes(expr.slice(1)) : flags.includes(expr)
+
+export const hasFlag = (flags: readonly string[], expr?: FlagCond) =>
+  !expr ? true : typeof expr === 'string' ? hasOneFlag(flags, expr) : expr.every(f => hasOneFlag(flags, f))
 
 function mergeById<T extends { id: string }>(base: readonly T[] | undefined, extra: readonly T[] | undefined): T[] {
   const out = [...(base ?? [])]
@@ -256,16 +260,21 @@ export function loadStoryletPack(baseCity: CityContent, pack: StoryletPackJson):
   const challenges = mergeById(baseCity.challenges, pack.challenges)
   const storylets = mergeById(baseCity.storylets, pack.storylets)
   const travelLeads = mergeById(baseCity.travelLeads, pack.travelLeads)
+  const spots = mergeById(baseCity.spots, pack.spots)
+
+  const clueNotes = baseCity.clueNotes || pack.clueNotes ? { ...baseCity.clueNotes, ...pack.clueNotes } : undefined
+  const clueAliases = baseCity.clueAliases || pack.clueAliases ? { ...baseCity.clueAliases, ...pack.clueAliases } : undefined
 
   return {
     ...baseCity,
     speakers: { ...baseCity.speakers, ...(pack.speakers ?? {}) },
     npcs: mergeNpcs(baseCity.npcs, pack.npcs),
+    ...(spots.length ? { spots } : {}),
     dialog,
     lexicon: mergeLexicon(baseCity.lexicon, pack.lexicon),
     challenges,
-    clueNotes: { ...baseCity.clueNotes, ...pack.clueNotes },
-    clueAliases: { ...baseCity.clueAliases, ...pack.clueAliases },
+    ...(clueNotes ? { clueNotes } : {}),
+    ...(clueAliases ? { clueAliases } : {}),
     ...(storylets.length ? { storylets } : {}),
     ...(travelLeads.length ? { travelLeads } : {}),
   }

@@ -1,0 +1,31 @@
+# Protocolo comum dos agentes (ChatGPT/Codex, Claude, Gemini, Grok, Mission)
+
+Vale para qualquer agente, de qualquer projeto ou thread, que mexa neste repositório. `CLAUDE.md`, `GEMINI.md` e `GROK.md` só apontam para cá.
+
+## 1. Fonte de verdade: o vault
+- O vault Obsidian é o repo privado [`caiooliveirac/jogo-idiomas-vault`](https://github.com/caiooliveirac/jogo-idiomas-vault) (branch `main`, o Mac sincroniza). Memória de chat ou de agente **não** é fonte de verdade.
+- Abrir: `inicio.md` (roteador) → só a spec da tarefa, `00-decisoes.md`, `01-pendentes.md` e o handoff mais recente. Leitura sem clonar:
+  `gh api -H 'Accept: application/vnd.github.raw+json' "repos/caiooliveirac/jogo-idiomas-vault/contents/<nota>?ref=main"`
+- Regras de produto: [`docs/constituicao.md`](docs/constituicao.md) e só o contrato pertinente. Arte e movimento: [`docs/oficina-visual.md`](docs/oficina-visual.md) e `specs/identidade-visual.md` no vault.
+
+## 2. Trabalhar sem atropelar os outros
+- Uma tarefa por branch: `<agente>/<tema>` (ex.: `codex/lena-meshy`, `claude/padaria`, `gemini/kornhaus`, `grok/...`). Missões do Mission usam `mission/<n>` e `agente/<n>-...`.
+- Não faça push em branch nem PR de outro agente. Precisa mudar algo de lá? Abra outro PR por cima da `main`.
+- Antes de começar, confira PRs abertos (`gh pr list`) e o último handoff para não refazer o que outro agente já fez.
+- Decisão que o jogador sente não trava a entrega: vira linha em `01-pendentes.md` no vault com a proposta usada.
+
+## 3. Entregar = produção (decisão do Caio, 06/12/2026)
+- Sem `sem-merge` e sem esperar aprovação: `npm run check` verde → merge na `main` (squash) → o magalu publica sozinho em até 2 min (`deploy/auto-publicar.sh`, timer `jogo-idiomas-deploy`). Commit que falha no check não sobe; a versão anterior continua no ar.
+- Conflito com a `main`: rebase do seu branch e check de novo. Nunca force push na `main`.
+- Conferir no ar: `curl -s https://idiomas.mnrs.com.br/jogo/healthz` deve devolver o SHA da `main`. Log do último build: `/var/www/jogo/.auto/ultimo.log` (magalu).
+- Prova visual antes do merge, quando ajudar: preview em `idiomas.mnrs.com.br/jogo-preview/<nome>/` (ver `deploy/nginx-preview.conf`). Agente não abre navegador para julgar arte; o que dá para medir vira teste (ex.: `scripts/postura.mjs`).
+
+## 4. Fechar a tarefa
+1. PR com: regra/contrato aplicado + evidência observável (comandos, testes, números) + o que só o Caio julga jogando.
+2. Handoff no vault: `handoffs/AAAA-MM-DD-<agente>-<tema>.md`, até 1 KB, cinco linhas (estado, o que mudou, verificado, próximo passo, pendências). Clone isolado, commit só desse arquivo, `git pull --rebase` e push na `main` do vault; confira o arquivo no GitHub. Atualize a linha "Último handoff" do `inicio.md` se a tarefa for de arte.
+3. Sem acesso de escrita ao vault: escreva o conteúdo do handoff no PR e diga qual acesso faltou.
+
+## 5. Limites que continuam
+- `src/core/` sem DOM · `src/render/` three.js · `src/ui/` HTML · `src/content/` só dados · zero API paga em runtime.
+- Asset novo: procedência e sha256 em `public/modelos/CREDITOS.md`. Gasto pago (Tripo, Meshy, ElevenLabs) só com conceito aprovado pelo Caio.
+- `docs/missoes/` e `docs/evidencias/` são histórico, não regra.

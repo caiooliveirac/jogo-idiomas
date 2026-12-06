@@ -416,6 +416,7 @@ export interface OrderControllerDeps {
   onWalkTo(point: { x: number; z: number }): void
   onWalkToStation(): void
   onOpenVocab(req: OpenVocabRequest & { orderStage?: 'clue' | 'counter'; order?: OrderDef }): void
+  onOpen?(): void
 }
 
 export interface OrderController {
@@ -452,6 +453,7 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
   }
 
   function paintList() {
+    deps.onOpen?.()
     const g = deps.getGame()
     if (!g) return close()
     listOpen = true
@@ -671,6 +673,7 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
   }
 
   function openOrder(order: OrderDef, point?: OrderPoint, forceMode?: OrderViewMode) {
+    deps.onOpen?.()
     const g = deps.getGame()
     if (!g) return
     listOpen = false

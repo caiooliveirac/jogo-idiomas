@@ -84,12 +84,19 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       for (const [key, note] of Object.entries(pack.clueNotes ?? {})) expect(city.clueNotes?.[key]).toEqual(note)
       for (const [key, aliases] of Object.entries(pack.clueAliases ?? {})) expect(city.clueAliases?.[key]).toEqual(aliases)
       for (const [key, name] of Object.entries(pack.speakers ?? {})) expect(city.speakers[key]).toBe(name)
-      // O pacote completo não pode perder campos modernos durante a conversão null → Infinity.
+      // O pacote completo não pode perder campos modernos durante a conversão null → Infinity (mesmo composto com pacotes extras como o bis de Théo).
       if (pack.tuning) {
-        const { v: _version, tuning, ...body } = pack
-        expect(city).toEqual({
-          ...body, tuning: Object.fromEntries(LEVELS.map(l => [l, { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
-        })
+        const {
+          v: _version, tuning, dialog: _d, npcs: _n, storylets: _s, challenges: _c,
+          travelLeads: _t, clueNotes: _cn, clueAliases: _ca, speakers: _sp, lexicon, ...rest
+        } = pack
+        expect(city.tuning, file).toEqual(
+          Object.fromEntries(LEVELS.map(l => [l, { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
+        )
+        for (const [key, value] of Object.entries(rest)) {
+          expect(city[key as keyof typeof city], `${file}.${key}`).toEqual(value)
+        }
+        for (const word of lexicon ?? []) expect(city.lexicon, `${file}:${word.de}`).toContainEqual(word)
       }
     }
     expect(knowledgeFiles).toBe(1)

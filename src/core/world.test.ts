@@ -72,7 +72,7 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
 
     // Mesmos IDs de nós em A1/A2/B1, saída livre sem skill e reply amigável em ok:false
     const a1Nodes = Object.keys(content.dialog.A1).sort()
-    expect(a1Nodes).toEqual(['camille_oi', 'camille_plano', 'camille_retorno', 'henri_livro', 'henri_oi', 'henri_retorno', 'roux_oi', 'roux_pago', 'roux_retorno', 'theo_bis', 'theo_oi', 'theo_retorno'])
+    expect(a1Nodes).toEqual(['camille_oi', 'camille_plano', 'camille_retorno', 'henri_livro', 'henri_oi', 'henri_retorno', 'roux_oi', 'roux_pago', 'roux_retorno', 'theo_bis', 'theo_bis_retorno', 'theo_bis_tocar', 'theo_estreia', 'theo_estreia_som', 'theo_oi', 'theo_pos_bis', 'theo_retorno'])
     for (const level of LEVELS) {
       expect(Object.keys(content.dialog[level]).sort()).toEqual(a1Nodes)
       for (const [nodeId, node] of Object.entries(content.dialog[level])) {
@@ -85,7 +85,7 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
 
     // Rótulos funcionais no mapa
     const labelTexts = map.labels.map(l => l.text)
-    for (const expected of ['Bouquiniste Henri', 'Boulangerie Roux', 'Maison Kammerzell', 'Cathédrale', 'Quai de l’Ill', 'Gare']) {
+    for (const expected of ['Bouquiniste Henri', 'Boulangerie Roux', 'Maison Kammerzell', 'Cathédrale', 'Quai de l’Ill · ~ l’Ill ~', 'Gare']) {
       expect(labelTexts).toContain(expected)
     }
 
@@ -283,7 +283,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
     expect(sx.npcsUteis).toBe(4)
     expect(sx.figurantes).toBe(0)
     expect(sx.locaisNomeados).toBe(6)
-    expect(sx.desafios).toBe(4)
+    expect(sx.desafios).toBe(5)
     expect(sx.opcoesSimultaneas).toBe(4)
     expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 4, min: 12, max: 16, status: 'abaixo', faltamParaMinimo: 8 })
     expect(sx.referenciaRegra9.figurantes).toMatchObject({ atual: 0, min: 2, max: 3, status: 'abaixo', faltamParaMinimo: 2 })

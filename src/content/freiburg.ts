@@ -242,8 +242,8 @@ const freiburgBase: CityContent = {
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
     {
-      id: 'hug', who: 'hug', at: { x: -4, z: 13.6 }, node: 'hug_oi', done: 'padaria',
-      color: '#7a4e7e', apron: '#ffffff', work: true,
+      id: 'hug', who: 'hug', at: { x: -4.6, z: 14.0 }, node: 'hug_oi', done: 'padaria',
+      color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug',
       role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
     },
     { id: 'passant', who: 'passant', at: { x: -27, z: 9 }, color: '#5a7a5a' },

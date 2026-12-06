@@ -1,6 +1,6 @@
 // Extensão do contrato #14 para as situações declarativas entregues na #21.
 // Pura: o teste/CLI fornece o mundo, o catálogo, a base de conhecimento e os nomes de MP3 reais.
-import { LEVELS, type Dialog, type Effect, type Level } from './types.ts'
+import { LEVELS, type Choice, type Dialog, type Effect, type FlagCond, type Level } from './types.ts'
 import { isBlocked } from './map.ts'
 import { clipId } from './clip.ts'
 import { validateChallenge, type QuestDef } from './pedagogia.ts'
@@ -19,7 +19,8 @@ const effectFlags: Record<Effect, string[]> = {
 const boatFlags = ['amiga', 'saudou', 'barco_iniciado', 'falou_lena', 'reabriu', 'pego', 'preso', 'resgate_recompensado', 'reencontro', 'rennen_aberto', 'venceu', 'perdeu', 'rennen:concluido']
 const positive = (f: string) => f.replace(/^!/, '')
 const clueFlag = (f: string) => f.startsWith('pista:') ? f : `pista:${f}`
-const possible = (known: Set<string>, f?: string) => !f || f.startsWith('!') || known.has(f)
+const flagList = (f?: FlagCond): readonly string[] => !f ? [] : typeof f === 'string' ? [f] : f
+const possible = (known: Set<string>, f?: FlagCond) => flagList(f).every(x => x.startsWith('!') || known.has(x))
 
 /** Ponto fixo por nível: produtores alcançáveis, incl. storylets, profissão, FAQ e pistas entre cidades. */
 export function worldProducedFlags(
@@ -63,12 +64,18 @@ export function worldProducedFlags(
           }
         } else if (npc.node && possible(known, npc.if)) entries.push({ node: npc.node, done: npc.done })
       }
+      for (const sp of content.spots ?? []) {
+        for (const e of sp.entries) {
+          if (possible(known, e.if)) entries.push({ node: e.node })
+        }
+      }
       if (content.lostItem) for (const node of ['lena_oi', 'lena_volta', 'lena_rennen', 'lena_ende']) entries.push({ node })
       for (const entry of entries) {
         const reachable = new Set([entry.node])
         for (const id of reachable) for (const c of content.dialog[level]?.[id]?.choices ?? []) {
           if (!possible(known, c.if)) continue
           add(c.set)
+          if (c.ok && c.reward && c.rewardOnce) add([c.rewardOnce])
           if (!c.ok) continue
           add(c.consequences?.setFlags)
           add(c.consequences?.clues?.map(clueFlag))
@@ -85,6 +92,36 @@ export function worldProducedFlags(
   return result
 }
 
+function hasReachableExit(choices: Choice[], safe: Set<string>): boolean {
+  const exits = choices.filter(c => c.ok && !c.info && !c.skill && (!c.next || safe.has(c.next)))
+  if (exits.length === 0) return false
+  const clauses = exits.map(c => flagList(c.if).map(f => ({ name: positive(f), neg: f.startsWith('!') })))
+  if (clauses.some(cl => cl.length === 0)) return true
+  const vars = [...new Set(clauses.flatMap(cl => cl.map(lit => lit.name)))]
+  if (vars.length <= 10) {
+    const total = 1 << vars.length
+    for (let mask = 0; mask < total; mask++) {
+      const covered = clauses.some(cl => cl.every(lit => {
+        const bit = Boolean(mask & (1 << vars.indexOf(lit.name)))
+        return lit.neg ? !bit : bit
+      }))
+      if (!covered) return false
+    }
+    return true
+  }
+  const pos = new Set<string>()
+  const neg = new Set<string>()
+  for (const cl of clauses) {
+    if (cl.length !== 1) continue
+    if (cl[0].neg) neg.add(cl[0].name)
+    else pos.add(cl[0].name)
+  }
+  for (const f of pos) {
+    if (neg.has(f)) return true
+  }
+  return false
+}
+
 /** Prova de saída conservadora de #14: sem skill, sem ciclo fechado, para qualquer polaridade de flag. */
 export function safeDialogNodes(dialog: Dialog): Set<string> {
   const safe = new Set<string>()
@@ -92,8 +129,7 @@ export function safeDialogNodes(dialog: Dialog): Set<string> {
   while (safe.size !== before) {
     before = safe.size
     for (const [id, node] of Object.entries(dialog)) {
-      const exits = node.choices.filter(c => c.ok && !c.info && !c.skill && (!c.next || safe.has(c.next)))
-      if (exits.some(c => !c.if) || exits.some(c => c.if && !c.if.startsWith('!') && exits.some(other => other.if === `!${c.if}`))) safe.add(id)
+      if (!safe.has(id) && hasReachableExit(node.choices, safe)) safe.add(id)
     }
   }
   return safe
@@ -103,14 +139,20 @@ const normalizedPlace = (s: string) => s.replace(/^[↓↑←→~\s]+|[↓↑←
 export function placeExists(world: WorldDef, cityId: string, place: string): boolean {
   const city = world.cities[cityId]
   if (!city) return false
-  const names = [...city.content.name.split('·'), ...city.map.labels.map(l => l.text),
+  const names = [...city.content.name.split('·'), ...city.map.labels.flatMap(l => [l.text, ...l.text.split('·')]),
     ...city.map.boxes.flatMap(b => b.name ? [b.name] : []), ...(city.map.stations ?? []).map(s => s.label)]
   return names.some(name => normalizedPlace(name) === normalizedPlace(place))
 }
 
 export function worldNpcExists(world: WorldDef, cityId: string, npc: string) {
   const city = world.cities[cityId]?.content
-  return Boolean(city && (city.npcs.some(n => n.id === npc) || (city.lostItem && npc === 'lena')))
+  return Boolean(
+    city && (
+      city.npcs.some(n => n.id === npc) ||
+      Boolean(city.spots?.some(sp => sp.id === npc)) ||
+      (city.lostItem && npc === 'lena')
+    ),
+  )
 }
 
 const answerKey = (s: string) => s.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
@@ -140,7 +182,18 @@ export function validateStoryletWorld(
   const reward = (r: Reward | undefined, scope: string) => {
     if (r?.item) check(items.has(r.item), scope, 'unknown-rpg-item', r.item)
     if (r?.collect) check(items.has(r.collect), scope, 'unknown-rpg-collect', r.collect)
-    if (r?.provenance) ref(r.provenance.city, r.provenance.npc, undefined, scope)
+    if (r?.provenance) {
+      ref(r.provenance.city, undefined, undefined, scope)
+      if (r.provenance.npc) {
+        const speakers = Object.values(world.cities[r.provenance.city]?.content.speakers ?? {})
+        check(
+          worldNpcExists(world, r.provenance.city, r.provenance.npc) || speakers.includes(r.provenance.npc),
+          scope,
+          'unknown-npc',
+          `${r.provenance.city}/${r.provenance.npc}`,
+        )
+      }
+    }
   }
 
   for (const [id, { content: c, map }] of Object.entries(world.cities)) {
@@ -190,12 +243,15 @@ export function validateStoryletWorld(
         check(safe.has(key), where, 'node-no-reachable-exit', 'nenhuma saída segura sem skill')
         for (const l of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
           check(c.speakers[l.who] && nonempty(l.de) && nonempty(l.pt), where, 'line-incomplete', l.who)
-          if (l.if) checkFlags([l.if], id, level, where)
+          if (l.if) checkFlags(flagList(l.if), id, level, where)
+        }
+        for (const m of node.motifs ?? []) {
+          if (m.if) checkFlags(flagList(m.if), id, level, where)
         }
         for (const ch of node.choices) {
           if (ch.next) check(d[ch.next], where, 'choice-next-missing', ch.next)
           if (!ch.ok) check(ch.reply?.length && ch.reply.every(l => nonempty(l.de) && nonempty(l.pt)), where, 'wrong-choice-no-reply', ch.de)
-          if (ch.if) checkFlags([ch.if], id, level, where)
+          if (ch.if) checkFlags(flagList(ch.if), id, level, where)
           if (ch.skill) check(skills.has(ch.skill), where, 'unknown-rpg-skill', ch.skill)
           if (ch.consequences?.npcId) ref(id, ch.consequences.npcId, undefined, where)
           const completed = ch.consequences?.completeStorylet
@@ -210,7 +266,14 @@ export function validateStoryletWorld(
       }
       for (const n of c.npcs) {
         if (n.node) check(d[n.node], scope, 'npc-node-missing', n.node)
-        checkFlags([n.if, n.done].filter((f): f is string => Boolean(f)), id, level, scope)
+        checkFlags([...flagList(n.if), ...(n.done ? [n.done] : [])], id, level, scope)
+      }
+      for (const sp of c.spots ?? []) {
+        for (const entry of sp.entries) {
+          check(d[entry.node], scope, 'spot-node-missing', entry.node)
+          checkFlags(flagList(entry.if), id, level, scope)
+        }
+        if (sp.doneFlag) checkFlags([sp.doneFlag], id, level, scope)
       }
       for (const st of stories) {
         for (const node of [st.entryNode, ...(st.nodes ?? [])]) check(d[node], scope, 'storylet-node-missing', node)
