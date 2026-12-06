@@ -20,11 +20,17 @@ export const elenco = {
   heroi: {
     modelo: 'heroi_ele',
     altura: escala.adulto.altura,
-    clipes: ['anim/heroi', 'anim/acoes'],
+    clipes: ['anim/heroi', 'anim/acoes', 'anim/homem', 'anim/variacoes'],
     gestos: {
-      ocioso: ['Idle_02', 'Idle_03'],
-      olhar: ['Long_Breathe_and_Look_Around'],
+      // parado: 9 jeitos em rodízio (os que ficam em pé e olham para a frente; Idle 5, 8, 10, 13 e 14
+      // e o antigo Idle_03 abrem as pernas ou baixam a cabeça e ficaram de fora: medida em elenco.test)
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7', 'Idle_11', 'Idle_4', 'Idle_9', 'Idle_6', 'Idle_12', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
       cocar: ['Confused_Scratch'],
+      telefone: ['Phone_Call_Gesture'],
+      beber: ['Stand_and_Drink'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      cansado: ['Catching_Breath'],
       // andar padrão: o jeito escolhido em `estilosAndar` (o 1º é o padrão); aqui fica a reserva
       andar: ['walking_2'],
       correr: ['Run_02'],
@@ -45,9 +51,12 @@ export const elenco = {
     perfil: {
       // parado muito tempo, o herói respira, olha em volta, coça a cabeça
       ocioso: [
-        { gesto: 'ocioso', dur: [5, 9], peso: 5 },
+        { gesto: 'ocioso', dur: [4, 8], peso: 6 },
         { gesto: 'olhar', dur: [4, 6], peso: 2 },
         { gesto: 'cocar', dur: [3, 4], peso: 1 },
+        { gesto: 'telefone', dur: [4, 6], peso: 1 },
+        { gesto: 'beber', dur: [3, 5], peso: 1 },
+        { gesto: 'cintura', dur: [3, 4], peso: 1 },
       ],
       conversa: ['ouvir', 'concordar', 'falar', 'ouvir', 'ombros'],
       cumprimento: ['acenar'],
@@ -62,7 +71,7 @@ export const elenco = {
     altura: 1.64,
     clipes: ['anim/hug'],
     gestos: {
-      ocioso: ['Idle', 'Idle_5'],
+      ocioso: ['Idle'],
       olhar: ['Long_Breathe_and_Look_Around'],
       cintura: ['Hand_on_Hip_Gesture'],
       andar: ['Walking_Woman', 'Walk'],
@@ -166,9 +175,9 @@ export const elenco = {
     // Jonas Hoffmann, pai da Mia (nome colide com o legado: ver roteiro).
     modelo: 'jonas_hoffmann',
     altura: 1.78,
-    clipes: ['anim/heroi', 'anim/homem'],
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
-      ocioso: ['Idle_02', 'Idle_03'],
+      ocioso: ['Idle_02', 'Idle_4', 'Idle_12'],
       olhar: ['Long_Breathe_and_Look_Around'],
       telefone: ['Phone_Call_Gesture'],
       cintura: ['Hand_on_Hip_Gesture'],
@@ -230,9 +239,9 @@ export const elenco = {
     // Herr Meier, queijos do Münstermarkt: tranquilo, irônico, leal.
     modelo: 'meier',
     altura: 1.76,
-    clipes: ['anim/heroi', 'anim/homem'],
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
-      ocioso: ['Idle_02', 'Idle_03'],
+      ocioso: ['Idle_6', 'Idle_9', 'Idle_15'],
       cintura: ['Hand_on_Hip_Gesture'],
       cobrar: ['Checkout_Gesture'],
       pegar: ['Collect_Object'],
@@ -264,9 +273,9 @@ export const elenco = {
     // Joris Beck, oficial em andança (espelho do herói): passa pela praça carregando a trouxa.
     modelo: 'joris',
     altura: 1.78,
-    clipes: ['anim/heroi', 'anim/homem'],
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
-      ocioso: ['Idle_02'],
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_11'],
       cansado: ['Catching_Breath'],
       sentarChao: ['Sit_Cross_Legged_on_Floor'],
       beber: ['Stand_and_Drink'],
@@ -399,7 +408,10 @@ export const elenco = {
 export const estilosAndar = [
   { nome: 'normal', clipe: 'walking_2', ritmo: 1 },
   { nome: 'tranquilo', clipe: 'Casual_Walk', ritmo: 0.62 },
+  { nome: 'confiante', clipe: 'Confident_Strut', ritmo: 0.85 },
   { nome: 'apressado', clipe: 'Quick_Walk', ritmo: 1.1 },
+  { nome: 'no celular', clipe: 'Walking_with_Phone', ritmo: 0.62 },
+  { nome: 'pensativo', clipe: 'Thoughtful_Walk', ritmo: 0.48 },
   { nome: 'orgulhoso', clipe: 'Proud_Strut', ritmo: 0.6 },
 ] as const
 
