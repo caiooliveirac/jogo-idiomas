@@ -17,6 +17,7 @@ const cidade = opt('cidade', 'freiburg')
 const who = opt('who', npc)
 const pre = opt('prefixo', slug.split('-')[0])
 const seco = args.includes('--seco')
+const flag = `${pre}:${slug}` // flag própria da missão: não colide com o `done` de quem já existe
 const CONST = slug.toUpperCase().replace(/-/g, '_')
 const no = `${npc}_${slug.replace(/-/g, '_')}`
 const conteudo = `src/content/${cidade}-${slug}.ts`
@@ -49,7 +50,7 @@ function cenas(n: Level): Dialog {
       },
       { // certa: grava a flag que alguém vai lembrar (npm run consequencias)
         de: por('${P}', '${P}', '${P}'), pt: '${P}', ok: true, producoes: ['${P}'],
-        set: ['${pre}:c1'], effect: 'fechar',
+        set: ['${flag}'], effect: 'fechar',
         reply: [diz('${who}', { A1: ['${P}', '${P}'], A2: ['${P}', '${P}'], B1: ['${P}', '${P}'] })],
       },
     ],
@@ -91,6 +92,7 @@ describe('missão ${slug}', () => {
 `
 
 let src = readFileSync(cidadeTs, 'utf8')
+if (src.includes(`'${flag}'`)) { console.error(`flag já usada em ${cidadeTs}: ${flag}; troque o slug ou --prefixo`); process.exit(1) }
 const antes = src
 const imports = [...src.matchAll(/^import .*$/gm)]
 const ultimo = imports[imports.length - 1]
@@ -102,7 +104,7 @@ for (const L of ['A1', 'A2', 'B1']) {
 }
 if (!src.includes(`'${pre}:'`)) src = src.replace(/(memoria:\s*\[)/, `$1'${pre}:', `)
 
-const npcLinha = `{ id: '${npc}', who: '${who}', at: { x: ${P}, z: ${P} }, node: '${no}', done: '${pre}:c1' }`
+const npcLinha = `{ id: '${npc}', who: '${who}', at: { x: ${P}, z: ${P} }, node: '${no}', done: '${flag}' }`
 if (seco) {
   console.log(`[seco] criaria ${conteudo} e ${teste}; ${cidadeTs} mudaria ${src.length - antes.length} caracteres`)
 } else {
@@ -115,7 +117,7 @@ console.log(`
 Falta (só o que pede julgamento):
 1. Spec no vault: specs/${slug}.md pelo _modelo.md (aceite = nomes dos testes em ${teste}).
 2. Morador: morador novo → em npcs de ${cidadeTs}:  ${npcLinha}
-   morador existente → em capitulos dele:  { node: '${no}', if: '<flag>', done: '${pre}:c1' }
+   morador existente → em capitulos dele:  { node: '${no}', if: '<flag>', done: '${flag}' }
    Se '${who}' for falante novo, some em speakers.
-3. Trocar cada ${P} pelas falas (skill jogo-aprender; palavras: npm run lexico -- --mapa) e alguém lembrar '${pre}:c1' (npm run consequencias).
+3. Trocar cada ${P} pelas falas (skill jogo-aprender; palavras: npm run lexico -- --mapa) e alguém lembrar '${flag}' (npm run consequencias).
 4. npm test -- ${slug} até verde, depois npm run check.`)
