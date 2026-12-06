@@ -18,6 +18,16 @@ import { streetCamera } from './camera.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
+import {
+  createInteriorManager,
+  defaultReturnHeading,
+  extractExitHeading,
+  extractInteriorSession,
+  extractMapInteriors,
+  type ActiveInterior,
+  type InteriorBuildOptions,
+  type InteriorDef,
+} from './interior.ts'
 
 /** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
 function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
@@ -93,9 +103,13 @@ function gableRoof(w: number, d: number, h: number, color: string) {
 }
 
 function textSign(text: string, w: number, h: number, bg: string, fg: string) {
+  if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
+    return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ color: bg, roughness: 0.8 }))
+  }
   const c = document.createElement('canvas')
   c.width = 512; c.height = Math.round(512 * h / w)
-  const x = c.getContext('2d')!
+  const x = c.getContext('2d')
+  if (!x) return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ color: bg, roughness: 0.8 }))
   x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height)
   x.fillStyle = fg; x.font = `bold ${Math.round(c.height * 0.55)}px Georgia, serif`
   x.textAlign = 'center'; x.textBaseline = 'middle'
@@ -199,7 +213,7 @@ export function accordionCase(x: number, z: number) {
   return g
 }
 
-function waterStrip(pts: Vec[], tex: THREE.Texture, scene: THREE.Scene) {
+function waterStrip(pts: Vec[], tex: THREE.Texture, parent: THREE.Object3D) {
   // Bächle como é em Freiburg: canaleta de ~50 cm rente à rua, entre lajes de arenito/granito
   // um pouco mais altas, leito de seixos escuro e lâmina d'água correndo logo abaixo da borda.
   const mats: THREE.MeshStandardMaterial[] = []
@@ -222,9 +236,233 @@ function waterStrip(pts: Vec[], tex: THREE.Texture, scene: THREE.Scene) {
       const borda = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.08, 0.32), laje)
       borda.position.set(0, 0.04, lado * (0.25 + 0.16)); borda.receiveShadow = true; g.add(borda)
     }
-    scene.add(g)
+    parent.add(g)
   }
   return mats
+}
+
+/**
+ * Marcador discreto na rua para cada entrada declarada em `map.interiors`:
+ * - em fachadas com vestíbulo transitável (ex.: Bäckerei Hug), adiciona brilho acolhedor na soleira;
+ * - em fachadas do casario pintado (ex.: Antiquariat Weber), adiciona tapete, brilho suave e placa
+ *   de madeira junto à porta sem esconder nem substituir as casas pintadas.
+ */
+export function interiorEntranceMarker(def: InteriorDef, map: MapData): THREE.Group | null {
+  const entrance = def.entrance
+  if (!entrance) return null
+  const g = new THREE.Group()
+  g.name = `entrance-marker:${def.id}`
+  const side = entrance.side ?? 'north'
+  const yaw = side === 'north' ? Math.PI : side === 'south' ? 0 : side === 'east' ? Math.PI / 2 : -Math.PI / 2
+  g.position.set(entrance.at.x, 0, entrance.at.z)
+  g.rotation.y = yaw
+
+  const hasVestibule = map.boxes.some(box => {
+    if (!box.entry) return false
+    if (entrance.buildingName && box.name === entrance.buildingName) return true
+    return Math.hypot(box.x - entrance.at.x, box.z - entrance.at.z) < Math.max(box.w, box.d) * 0.75
+  })
+
+  // Brilho acolhedor discreto no chão da soleira + tapete de entrada
+  const glow = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.18, 0.82),
+    new THREE.MeshBasicMaterial({ color: '#ffcf7d', transparent: true, opacity: hasVestibule ? 0.34 : 0.28, depthWrite: false }),
+  )
+  glow.name = 'entrance-glow'
+  glow.rotation.x = -Math.PI / 2
+  glow.position.set(0, 0.016, 0)
+  g.add(glow)
+
+  const mat = new THREE.Mesh(
+    new THREE.BoxGeometry(0.98, 0.018, 0.58),
+    new THREE.MeshStandardMaterial({ color: hasVestibule ? '#7c4c2f' : '#583d2b', roughness: 0.94 }),
+  )
+  mat.name = 'entrance-mat'
+  mat.position.set(0, 0.009, 0.02)
+  g.add(mat)
+
+  const lantern = new THREE.Mesh(
+    new THREE.SphereGeometry(0.085, 8, 6),
+    new THREE.MeshStandardMaterial({ color: '#fff3cf', emissive: '#ffbe63', emissiveIntensity: 0.95, roughness: 0.3 }),
+  )
+  lantern.name = 'entrance-lantern'
+  lantern.position.set(0, escala.porta.altura + 0.22, -0.15)
+  g.add(lantern)
+
+  if (!hasVestibule) {
+    // Placa discreta em madeira para entradas junto ao casario (não oculta as fachadas pintadas)
+    const wood = new THREE.MeshStandardMaterial({ color: '#4c3221', roughness: 0.85 })
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.38, 0.08), wood)
+    post.position.set(0.86, 1.19, -0.14)
+    g.add(post)
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.06, 0.06), wood)
+    arm.position.set(0.62, 2.26, -0.14)
+    g.add(arm)
+    const label = entrance.sign ?? entrance.label ?? def.name
+    const sign = textSign(label, 1.55, 0.36, '#3b2a1e', '#f5dca0')
+    sign.name = 'entrance-sign'
+    sign.position.set(0.16, 2.12, -0.12)
+    g.add(sign)
+    const signBack = sign.clone()
+    signBack.rotation.y = Math.PI
+    signBack.position.z = -0.145
+    g.add(signBack)
+  }
+
+  return g
+}
+
+export interface SpaceBridge {
+  interiors: ReturnType<typeof createInteriorManager>
+  active(): ActiveInterior | null
+  activeRig(): ReturnType<typeof streetCamera>
+  activeCamera(): THREE.PerspectiveCamera
+  sync(
+    state: unknown,
+    playerPos: Vec,
+    aspect: number,
+    player: THREE.Object3D,
+    avatarRoot?: THREE.Object3D | null,
+  ): { switched: boolean; entry: ActiveInterior | null }
+  pick(ndc: THREE.Vector2): Vec | null
+  resize(aspect: number): void
+  dispose(): void
+}
+
+/**
+ * Controlador de alternância isolada rua ↔ interior compartilhado entre `createView` e testes sem WebGL.
+ */
+export function createSpaceBridge(opts: {
+  scene: THREE.Scene
+  streetRoot: THREE.Group
+  streetRig: ReturnType<typeof streetCamera>
+  streetBg: THREE.Color
+  streetFog: THREE.Fog
+  streetBuildings: readonly THREE.Object3D[]
+  streetBounds: MapData['bounds']
+  interiorDefs: readonly InteriorDef[]
+  initialReturnHeading: number
+  deps?: InteriorBuildOptions
+}): SpaceBridge {
+  const { scene, streetRoot, streetRig, streetBg, streetFog, streetBuildings, streetBounds, interiorDefs } = opts
+  const interiors = createInteriorManager(scene, interiorDefs, opts.deps)
+  let currentInteriorId: string | null = null
+  let lastReturnHeading = opts.initialReturnHeading
+  const ray = new THREE.Raycaster()
+  const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
+  const groundHit = new THREE.Vector3()
+
+  const active = () => interiors.active()
+  const activeRig = () => active()?.rig ?? streetRig
+  const activeCamera = () => activeRig().camera
+
+  function sync(
+    state: unknown,
+    playerPos: Vec,
+    aspect: number,
+    player: THREE.Object3D,
+    avatarRoot?: THREE.Object3D | null,
+  ) {
+    const session = extractInteriorSession(state, interiorDefs)
+    const nextId = session?.id ?? null
+    if (nextId === currentInteriorId) return { switched: false, entry: active() }
+
+    if (nextId) {
+      const safeAspect = aspect > 0 ? aspect : streetRig.camera.aspect
+      const heading = session?.spawnHeading
+      const entry = interiors.activate(nextId, safeAspect, playerPos, heading)
+      if (!entry) return { switched: false, entry: active() }
+      currentInteriorId = nextId
+      lastReturnHeading = session?.returnHeading ?? defaultReturnHeading(entry.def)
+      streetRoot.visible = false
+      scene.background = new THREE.Color(entry.theme.background)
+      scene.fog = new THREE.Fog(entry.theme.fogColor, 14, 34)
+      const finalHeading = heading ?? entry.def.spawnHeading ?? Math.PI
+      player.position.set(playerPos.x, 0, playerPos.z)
+      player.rotation.y = finalHeading
+      player.visible = entry.rig.snap(playerPos, finalHeading)
+      if (avatarRoot) {
+        avatarRoot.position.copy(player.position)
+        avatarRoot.rotation.y = player.rotation.y
+        avatarRoot.visible = player.visible
+      }
+      return { switched: true, entry }
+    }
+
+    interiors.deactivate()
+    currentInteriorId = null
+    streetRoot.visible = true
+    scene.background = streetBg
+    scene.fog = streetFog
+    const exitHeading = extractExitHeading(state) ?? lastReturnHeading
+    player.position.set(playerPos.x, 0, playerPos.z)
+    player.rotation.y = exitHeading
+    player.visible = streetRig.snap(playerPos, exitHeading)
+    if (avatarRoot) {
+      avatarRoot.position.copy(player.position)
+      avatarRoot.rotation.y = player.rotation.y
+      avatarRoot.visible = player.visible
+    }
+    return { switched: true, entry: null }
+  }
+
+  function pick(ndc: THREE.Vector2): Vec | null {
+    const entry = active()
+    const cam = activeCamera()
+    const bounds = entry ? entry.room.bounds : streetBounds
+    const walls = entry ? entry.scene.pickWalls : streetBuildings
+    if (entry) entry.scene.root.updateMatrixWorld(true)
+    ray.setFromCamera(ndc, cam)
+    const hitGround = ray.ray.intersectPlane(plane, groundHit)
+    const wall = ray.intersectObjects(walls as THREE.Object3D[], false)[0]
+    if (wall && wall.face && (!hitGround || wall.distance < groundHit.distanceTo(ray.ray.origin))) {
+      // Transforma a normal da face para espaço de mundo (paredes/móveis girados).
+      const worldNormal = wall.face.normal.clone().transformDirection(wall.object.matrixWorld)
+      if (Math.abs(worldNormal.y) > 0.5) {
+        if (!entry) return null
+        return {
+          x: THREE.MathUtils.clamp(wall.point.x, bounds.minX + escala.adulto.raioColisao, bounds.maxX - escala.adulto.raioColisao),
+          z: THREE.MathUtils.clamp(wall.point.z, bounds.minZ + escala.adulto.raioColisao, bounds.maxZ - escala.adulto.raioColisao),
+        }
+      }
+      const wx = wall.point.x + worldNormal.x * 0.48
+      const wz = wall.point.z + worldNormal.z * 0.48
+      if (entry) {
+        return {
+          x: THREE.MathUtils.clamp(wx, bounds.minX + escala.adulto.raioColisao, bounds.maxX - escala.adulto.raioColisao),
+          z: THREE.MathUtils.clamp(wz, bounds.minZ + escala.adulto.raioColisao, bounds.maxZ - escala.adulto.raioColisao),
+        }
+      }
+      return { x: wx, z: wz }
+    }
+    if (!hitGround) return null
+    return {
+      x: THREE.MathUtils.clamp(groundHit.x, bounds.minX + escala.adulto.raioColisao, bounds.maxX - escala.adulto.raioColisao),
+      z: THREE.MathUtils.clamp(groundHit.z, bounds.minZ + escala.adulto.raioColisao, bounds.maxZ - escala.adulto.raioColisao),
+    }
+  }
+
+  function resize(aspect: number) {
+    if (!(aspect > 0)) return
+    streetRig.camera.aspect = aspect
+    streetRig.camera.updateProjectionMatrix()
+    const entry = active()
+    if (entry) {
+      entry.rig.camera.aspect = aspect
+      entry.rig.camera.updateProjectionMatrix()
+    }
+  }
+
+  return {
+    interiors,
+    active,
+    activeRig,
+    activeCamera,
+    sync,
+    pick,
+    resize,
+    dispose: () => interiors.dispose(),
+  }
 }
 
 function orderPropMesh(prop: OrderSceneProp) {
@@ -291,19 +529,26 @@ export function createView(
   renderer.toneMappingExposure = 1.05
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color('#b8d4dc')
-  scene.fog = new THREE.Fog('#cdd9d4', 70, 130)
+  const streetBg = new THREE.Color('#b8d4dc')
+  const streetFog = new THREE.Fog('#cdd9d4', 70, 130)
+  scene.background = streetBg
+  scene.fog = streetFog
   const rig = streetCamera(map)
-  const camera = rig.camera
 
-  scene.add(new THREE.HemisphereLight('#fff4e0', '#8a7560', 1.4))
+  // Tudo o que é exclusivo da praça vive em `streetRoot` para ocultar/reexibir em bloco sem tocar no herói.
+  const streetRoot = new THREE.Group()
+  streetRoot.name = 'street-root'
+  scene.add(streetRoot)
+
+  streetRoot.add(new THREE.HemisphereLight('#fff4e0', '#8a7560', 1.4))
   const sun = new THREE.DirectionalLight('#ffe2b8', 2.2)
   sun.position.set(-30, 50, 20)
   sun.castShadow = true
   sun.shadow.mapSize.set(2048, 2048)
   Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 140 })
   sun.shadow.bias = -0.0005
-  scene.add(sun)
+  streetRoot.add(sun)
+  streetRoot.add(sun.target)
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
@@ -313,7 +558,7 @@ export function createView(
   ground.rotation.x = -Math.PI / 2
   ground.position.set((b.minX + b.maxX) / 2, 0, (b.minZ + b.maxZ) / 2)
   ground.receiveShadow = true
-  scene.add(ground)
+  streetRoot.add(ground)
 
   if (map.street) {
     const street = map.street
@@ -321,7 +566,7 @@ export function createView(
     paving.rotation.x = -Math.PI / 2
     paving.position.set(street.x, 0.002, street.z)
     paving.receiveShadow = true
-    scene.add(paving)
+    streetRoot.add(paving)
   }
   const buildings: THREE.Mesh[] = []
   // grupos desenhados por prédio, para o modelo pintado esconder o desenho simples quando chegar
@@ -421,7 +666,7 @@ export function createView(
         }
       }
     }
-    scene.add(g)
+    streetRoot.add(g)
   }
   // Marcos pintados (Tripo): a caixa continua dando colisão e toque; só o desenho some
   for (const o of map.boxes) {
@@ -431,7 +676,7 @@ export function createView(
       if (!m) return
       const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
       for (const grupo of grupos) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
-      scene.add(m)
+      streetRoot.add(m)
     })
   }
 
@@ -443,19 +688,19 @@ export function createView(
     const lado = m.lado ?? 1.2
     const placa = new THREE.Mesh(new THREE.PlaneGeometry(lado, lado), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
     placa.rotation.x = -Math.PI / 2; placa.position.set(m.at.x, 0.012, m.at.z); placa.receiveShadow = true
-    scene.add(placa)
+    streetRoot.add(placa)
   }
 
   // Canais rasos (Fischerau): leito de seixos, lâmina d'água fina e meio-fio baixo de arenito
   for (const c of map.canais ?? []) {
     const leito = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#8a8470', roughness: 1 }))
-    leito.rotation.x = -Math.PI / 2; leito.position.set(c.x, 0.015, c.z); scene.add(leito)
+    leito.rotation.x = -Math.PI / 2; leito.position.set(c.x, 0.015, c.z); streetRoot.add(leito)
     for (let i = 0; i < 60; i++) {
       const seixo = new THREE.Mesh(new THREE.SphereGeometry(0.05 + (i % 3) * 0.02, 6, 4), new THREE.MeshStandardMaterial({ color: ['#a39e8c', '#7d786a', '#b8b1a0'][i % 3], roughness: 1 }))
-      seixo.scale.y = 0.4; seixo.position.set(c.x + (((i * 37) % 100) / 100 - 0.5) * c.w * 0.8, 0.03, c.z + (((i * 61) % 100) / 100 - 0.5) * c.d * 0.95); scene.add(seixo)
+      seixo.scale.y = 0.4; seixo.position.set(c.x + (((i * 37) % 100) / 100 - 0.5) * c.w * 0.8, 0.03, c.z + (((i * 61) % 100) / 100 - 0.5) * c.d * 0.95); streetRoot.add(seixo)
     }
     const agua = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#6fa8c0', transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1 }))
-    agua.rotation.x = -Math.PI / 2; agua.position.set(c.x, 0.12, c.z); scene.add(agua)
+    agua.rotation.x = -Math.PI / 2; agua.position.set(c.x, 0.12, c.z); streetRoot.add(agua)
     // Canal da Fischerau: muretas de arenito de ~45 cm, água rasa bem abaixo da borda e
     // gradil de ferro do lado da viela (do outro, as casas saem direto da água)
     const arenito = new THREE.MeshStandardMaterial({ color: '#b0563f', roughness: 0.95 })
@@ -463,21 +708,21 @@ export function createView(
     const longoZ = c.d >= c.w
     for (const lado of [-1, 1]) {
       const mureta = new THREE.Mesh(new THREE.BoxGeometry(longoZ ? 0.3 : c.w, 0.45, longoZ ? c.d : 0.3), arenito)
-      mureta.position.set(c.x + (longoZ ? lado * (c.w / 2 + 0.15) : 0), 0.225, c.z + (longoZ ? 0 : lado * (c.d / 2 + 0.15))); mureta.receiveShadow = mureta.castShadow = true; scene.add(mureta)
+      mureta.position.set(c.x + (longoZ ? lado * (c.w / 2 + 0.15) : 0), 0.225, c.z + (longoZ ? 0 : lado * (c.d / 2 + 0.15))); mureta.receiveShadow = mureta.castShadow = true; streetRoot.add(mureta)
     }
     const comp = longoZ ? c.d : c.w, n = Math.max(2, Math.round(comp / 1.2))
     const bx = longoZ ? c.x - c.w / 2 - 0.15 : c.x, bz = longoZ ? c.z : c.z - c.d / 2 - 0.15
     const corrimao = new THREE.Mesh(new THREE.BoxGeometry(longoZ ? 0.05 : comp, 0.05, longoZ ? comp : 0.05), ferro)
-    corrimao.position.set(bx, 1.05, bz); scene.add(corrimao)
+    corrimao.position.set(bx, 1.05, bz); streetRoot.add(corrimao)
     for (let i = 0; i <= n; i++) {
       const t = -comp / 2 + comp * i / n
       const poste = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.6, 0.04), ferro)
-      poste.position.set(bx + (longoZ ? 0 : t), 0.75, bz + (longoZ ? t : 0)); scene.add(poste)
+      poste.position.set(bx + (longoZ ? 0 : t), 0.75, bz + (longoZ ? t : 0)); streetRoot.add(poste)
     }
   }
   // Enfeites pintados (letreiros, ponte, crocodilo, bonde, cucos, gárgula)
   for (const e of map.enfeites ?? []) {
-    void marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro).then(m => { if (m) { m.position.y = e.y ?? 0; scene.add(m) } })
+    void marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro).then(m => { if (m) { m.position.y = e.y ?? 0; streetRoot.add(m) } })
   }
 
   // Casario do kit: a caixa simples só some quando TODAS as casas da fileira chegaram
@@ -487,60 +732,69 @@ export function createView(
     void Promise.all(vagas.map(v => casaNaVaga(v, giroPara(v.frente)))).then(casas => {
       if (casas.some(c => !c)) return
       desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
-      for (const c of casas) scene.add(c!)
+      for (const c of casas) streetRoot.add(c!)
     })
   }
 
   for (const p of map.props) {
     if (p.kind === 'arvore') {
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 2), new THREE.MeshStandardMaterial({ color: '#6b4a2f' }))
-      trunk.position.set(p.x, 1, p.z); trunk.castShadow = true; scene.add(trunk)
+      trunk.position.set(p.x, 1, p.z); trunk.castShadow = true; streetRoot.add(trunk)
       const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 1), new THREE.MeshStandardMaterial({ color: '#6f9a4e', flatShading: true }))
-      crown.position.set(p.x, 3.2, p.z); crown.castShadow = true; scene.add(crown)
+      crown.position.set(p.x, 3.2, p.z); crown.castShadow = true; streetRoot.add(crown)
     } else if (p.kind === 'fonte') {
       const basin = new THREE.Mesh(new THREE.CylinderGeometry(p.r ?? 1, (p.r ?? 1) + 0.1, 0.7, 8), new THREE.MeshStandardMaterial({ color: '#b9a98f', flatShading: true }))
-      basin.position.set(p.x, 0.35, p.z); basin.castShadow = true; scene.add(basin)
+      basin.position.set(p.x, 0.35, p.z); basin.castShadow = true; streetRoot.add(basin)
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 2.6, 8), new THREE.MeshStandardMaterial({ color: '#a89676' }))
-      col.position.set(p.x, 1.3, p.z); col.castShadow = true; scene.add(col)
+      col.position.set(p.x, 1.3, p.z); col.castShadow = true; streetRoot.add(col)
       if (p.modelo) {
         const r = (p.r ?? 1) + 0.6
-        void marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro).then(m => { if (m) { basin.visible = col.visible = false; scene.add(m) } })
+        void marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro).then(m => { if (m) { basin.visible = col.visible = false; streetRoot.add(m) } })
       }
     } else if (p.kind === 'banco') {
       const wood = new THREE.MeshStandardMaterial({ color: '#84603e' })
       const seat = solidMesh(benchSeat(p), wood)
-      scene.add(seat)
+      streetRoot.add(seat)
       for (const sign of [-1, 1]) {
         const leg = new THREE.Mesh(new THREE.BoxGeometry(0.10, escala.mobiliario.banco - 0.08, 0.36), wood)
-        leg.position.set(p.x + sign * 0.56, (escala.mobiliario.banco - 0.08) / 2, p.z); scene.add(leg)
+        leg.position.set(p.x + sign * 0.56, (escala.mobiliario.banco - 0.08) / 2, p.z); streetRoot.add(leg)
       }
     } else if (p.kind === 'grade') {
       const gr = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.8), new THREE.MeshStandardMaterial({ color: '#333333', metalness: 0.6 }))
-      gr.position.set(p.x, 0.08, p.z); scene.add(gr)
+      gr.position.set(p.x, 0.08, p.z); streetRoot.add(gr)
     }
   }
-  for (const p of accordionCasePositions(map, city)) scene.add(accordionCase(p.x, p.z))
+  for (const p of accordionCasePositions(map, city)) streetRoot.add(accordionCase(p.x, p.z))
 
   for (const st of map.stations ?? []) {
     const booth = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.4, 1.6), new THREE.MeshStandardMaterial({ color: '#2f5d8a' }))
-    booth.position.set(st.at.x - 1.2, 1.2, st.at.z); booth.castShadow = true; scene.add(booth)
+    booth.position.set(st.at.x - 1.2, 1.2, st.at.z); booth.castShadow = true; streetRoot.add(booth)
     const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.2, 2.2), new THREE.MeshStandardMaterial({ color: '#f2f2f2' }))
-    roof.position.set(st.at.x - 1.2, 2.5, st.at.z); scene.add(roof)
-    const sign = textSign(st.label, 2.6, 0.5, '#ffffff', '#2f5d8a'); sign.position.set(st.at.x - 1.2, 2.9, st.at.z); sign.rotation.y = Math.PI * 0.75; scene.add(sign)
+    roof.position.set(st.at.x - 1.2, 2.5, st.at.z); streetRoot.add(roof)
+    const sign = textSign(st.label, 2.6, 0.5, '#ffffff', '#2f5d8a'); sign.position.set(st.at.x - 1.2, 2.9, st.at.z); sign.rotation.y = Math.PI * 0.75; streetRoot.add(sign)
   }
 
   // Objetos consultáveis de encomendas gerados puramente a partir de dados.
   for (const prop of orderProps) {
-    scene.add(orderPropMesh(prop))
+    streetRoot.add(orderPropMesh(prop))
+  }
+
+  // Marcadores discretos de entrada na rua para os interiores do mapa (sem carregar o cômodo interno no boot).
+  const interiorDefs = extractMapInteriors(map)
+  for (const def of interiorDefs) {
+    const entranceObj = interiorEntranceMarker(def, map)
+    if (entranceObj) streetRoot.add(entranceObj)
   }
 
   const wtex = waterTexture()
-  const waterMats = [...waterStrip(map.water, wtex, scene), ...waterStrip(map.branchOk, wtex, scene), ...waterStrip(map.branchWrong, wtex, scene)]
+  const waterMats = [...waterStrip(map.water, wtex, streetRoot), ...waterStrip(map.branchOk, wtex, streetRoot), ...waterStrip(map.branchWrong, wtex, streetRoot)]
 
+  // Herói e anel de toque ficam direto na `scene`, compartilhados entre rua e interiores (zero recarregamento).
   const hero = person('#386d88')
   const player = hero.mesh
   player.position.set(map.anchors.start.x, 0, map.anchors.start.z)
-  player.rotation.y = Math.atan2(map.anchors.hug.x - player.position.x, map.anchors.hug.z - player.position.z)
+  const initialHeading = Math.atan2(map.anchors.hug.x - player.position.x, map.anchors.hug.z - player.position.z)
+  player.rotation.y = initialHeading
   scene.add(player)
   // Avatar do Caio (Tripo, esqueleto Mixamo) com os clipes da Frau Hug; o boneco segue por baixo
   // ditando posição, câmera e medidas, só fica invisível quando o modelo chega.
@@ -564,7 +818,7 @@ export function createView(
       bread = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: '#b5702f' }))
       bread.scale.set(1.6, 0.8, 1); bread.position.set(0.3, 1.05, 0.35); p.add(bread)
     }
-    scene.add(p)
+    streetRoot.add(p)
     const papel: Papel | undefined = Object.values(elenco).find(e => e.modelo === n.modelo)
     const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null } =
       { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null }
@@ -574,7 +828,7 @@ export function createView(
       void ator(n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? []).then(a => {
         if (!a) return
         a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
-        scene.remove(p); scene.add(a.root)
+        streetRoot.remove(p); streetRoot.add(a.root)
         entry.mesh = a.root; entry.ator = a
         if (papel) entry.animar = animador(a, papel.gestos, sementeDe(n.id))
       })
@@ -587,7 +841,7 @@ export function createView(
       const x = map.anchors.lena.x + 4 - c
       for (let i = 0; i < 4; i++) {
         const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), clumpMat)
-        leaf.position.set(x + (i - 1.5) * 0.18, 0.08, map.water[0].z + ((i % 2) - 0.5) * 0.25); scene.add(leaf)
+        leaf.position.set(x + (i - 1.5) * 0.18, 0.08, map.water[0].z + ((i % 2) - 0.5) * 0.25); streetRoot.add(leaf)
       }
     }
   }
@@ -595,7 +849,7 @@ export function createView(
   const lena = new THREE.Group()
   lena.add(child.mesh)
   lena.visible = !!city.lostItem
-  scene.add(lena)
+  streetRoot.add(lena)
   // Lena pintada (Meshy) com clipes de criança; o boneco simples fica até ela chegar
   let animarLena: Animar | null = null
   const menteLena = comportamento('lena', elenco.lena.perfil)
@@ -614,56 +868,64 @@ export function createView(
 
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.5, 24), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.8 }))
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; scene.add(ring)
-  const carried = boat('#ffffff', '#c8372d'); carried.visible = false; scene.add(carried)
+  const carried = boat('#ffffff', '#c8372d'); carried.visible = false; streetRoot.add(carried)
   const marker = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 4), new THREE.MeshBasicMaterial({ color: '#ffcc33' }))
-  marker.rotation.x = Math.PI; scene.add(marker)
+  marker.rotation.x = Math.PI; streetRoot.add(marker)
 
-  const ray = new THREE.Raycaster()
-  const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
-  const groundHit = new THREE.Vector3()
+  const bridge = createSpaceBridge({
+    scene,
+    streetRoot,
+    streetRig: rig,
+    streetBg,
+    streetFog,
+    streetBuildings: buildings,
+    streetBounds: b,
+    interiorDefs,
+    initialReturnHeading: initialHeading,
+  })
 
   const view: View = {
     renderer,
     referenceFrame() {
-      const foot = new THREE.Vector3(player.position.x, 0, player.position.z).project(camera)
-      const top = new THREE.Vector3(player.position.x, escala.adulto.altura, player.position.z).project(camera)
+      const cam = bridge.activeCamera()
+      const foot = new THREE.Vector3(player.position.x, 0, player.position.z).project(cam)
+      const top = new THREE.Vector3(player.position.x, escala.adulto.altura, player.position.z).project(cam)
       return { fraction: Math.abs(top.y - foot.y) / 2, visible: player.visible && Math.abs(foot.z) < 1 }
     },
-    orbit: rig.orbit,
-    movement: rig.movement,
+    orbit(dx, dy) {
+      bridge.activeRig().orbit(dx, dy)
+    },
+    movement(right, forward) {
+      return bridge.activeRig().movement(right, forward)
+    },
     resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight
       renderer.setSize(w, h, false)
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
+      bridge.resize(h > 0 ? w / h : 1)
     },
     pick(cx, cy) {
       const r = canvas.getBoundingClientRect()
       const ndc = new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1)
-      ray.setFromCamera(ndc, camera)
-      if (!ray.ray.intersectPlane(plane, groundHit)) return null
-      const wall = ray.intersectObjects(buildings, false)[0]
-      if (wall && wall.face && wall.distance < groundHit.distanceTo(ray.ray.origin)) {
-        // Tocar uma fachada leva até a calçada em frente a ela.
-        if (Math.abs(wall.face.normal.y) > 0.5) return null
-        return { x: wall.point.x + wall.face.normal.x * 0.48, z: wall.point.z + wall.face.normal.z * 0.48 }
-      }
-      return { x: THREE.MathUtils.clamp(groundHit.x, b.minX + escala.adulto.raioColisao, b.maxX - escala.adulto.raioColisao),
-        z: THREE.MathUtils.clamp(groundHit.z, b.minZ + escala.adulto.raioColisao, b.maxZ - escala.adulto.raioColisao) }
+      return bridge.pick(ndc)
     },
     project(p, y) {
-      const v = new THREE.Vector3(p.x, y, p.z).project(camera)
+      const cam = bridge.activeCamera()
+      const v = new THREE.Vector3(p.x, y, p.z).project(cam)
       return { x: (v.x + 1) / 2 * canvas.clientWidth, y: (1 - v.y) / 2 * canvas.clientHeight, visible: Math.abs(v.z) < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 }
     },
     draw(g, dt) {
       const s = g.state
-      const tune = g.city.tuning[s.level]
-      for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
-      // jogador
+      const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
+      const { switched, entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
+      const activeRig = bridge.activeRig()
+
+      // jogador (compartilhado entre rua e interior; evita salto de velocidade no quadro da troca)
       const antes = player.position.clone()
-      updatePlayer(hero, rig, s.player, !!s.target, dt)
+      if (!switched) {
+        updatePlayer(hero, activeRig, s.player, !!s.target, dt)
+      }
       if (avatar) {
-        const v = player.position.distanceTo(antes) / Math.max(dt, 1e-3)
+        const v = switched ? 0 : player.position.distanceTo(antes) / Math.max(dt, 1e-3)
         avatar.root.position.copy(player.position); avatar.root.rotation.y = player.rotation.y
         avatar.root.visible = player.visible
         // andar, correr e, parado, o motor varia o gesto (respira, olha, coça a cabeça; na conversa, ouve e responde)
@@ -671,6 +933,19 @@ export function createView(
         animarHeroi?.(d.gesto, v)
         avatar.update(dt)
       }
+
+      // marcador do alvo de toque (compartilhado)
+      ring.visible = !!s.target
+      if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
+
+      if (entry) {
+        entry.scene.update({ t: s.t, hugWork: s.hugWork, player: s.player, phase: s.phase, talking: s.talking }, dt)
+        renderer.render(scene, entry.rig.camera)
+        return
+      }
+
+      const tune = g.city.tuning[s.level]
+      for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()
       lena.position.set(s.lena.x, 0, s.lena.z)
@@ -693,13 +968,13 @@ export function createView(
         const vl = lm.length() / Math.max(dt, 1e-3)
         const parada = lm.lengthSq() < 1e-6
         const distL = Math.hypot(s.player.x - s.lena.x, s.player.z - s.lena.z)
-        let g: Gesto = menteLena.decidir({ t: s.t, velocidade: vl, conversando: s.talking === 'lena' && s.phase === 'dialogo', distJogador: distL }).gesto
+        let gesto: Gesto = menteLena.decidir({ t: s.t, velocidade: vl, conversando: s.talking === 'lena' && s.phase === 'dialogo', distJogador: distL }).gesto
         // momentos da história mandam no gesto: barco fugindo = pede socorro; reencontro = acena; fim da corrida = festa
-        if (fleeing && parada) g = 'socorro'
-        else if (s.flags.includes('reencontro') && s.phase === 'explorar' && parada) g = 'acenar'
-        else if (s.phase === 'fim' && parada) g = 'comemorar'
+        if (fleeing && parada) gesto = 'socorro'
+        else if (s.flags.includes('reencontro') && s.phase === 'explorar' && parada) gesto = 'acenar'
+        else if (s.phase === 'fim' && parada) gesto = 'comemorar'
         else if (parada && distL < 4 && s.talking !== 'lena') lena.rotation.y = Math.atan2(s.player.x - s.lena.x, s.player.z - s.lena.z)
-        animarLena(g, vl)
+        animarLena(gesto, vl)
         lenaAtor.update(dt)
       }
 
@@ -739,21 +1014,19 @@ export function createView(
       for (const bt of s.boats) {
         alive.add(bt.id)
         let m = boats.get(bt.id)
-        if (!m) { const [sail, hull] = boatLook[bt.id] ?? boatLook[2]; m = boat(sail, hull); scene.add(m); boats.set(bt.id, m) }
+        if (!m) { const [sail, hull] = boatLook[bt.id] ?? boatLook[2]; m = boat(sail, hull); streetRoot.add(m); boats.set(bt.id, m) }
         m.position.set(bt.pos.x, 0.02 + Math.sin(s.t * 4 + bt.id) * 0.02, bt.pos.z)
         m.rotation.y = -Math.atan2(bt.dir.z, bt.dir.x || 1e-6)
         m.visible = boatVisible(g, bt)
       }
-      for (const [id, m] of boats) if (!alive.has(id)) { scene.remove(m); boats.delete(id) }
-      // marcador do alvo de toque e seta do objetivo (A1)
-      ring.visible = !!s.target
-      if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
+      for (const [id, m] of boats) if (!alive.has(id)) { streetRoot.remove(m); boats.delete(id) }
+      // seta do objetivo (A1)
       const op = objectivePos(g)
       const onBoat = (s.boat === 'fugindo' && s.flags.includes('ajudando')) || s.phase === 'regata'
       const showMarker = !!op && (!onBoat || tune.marker) && s.phase !== 'dialogo' && s.phase !== 'fim'
       marker.visible = showMarker
       if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
-      renderer.render(scene, camera)
+      renderer.render(scene, rig.camera)
     },
   }
   view.resize()

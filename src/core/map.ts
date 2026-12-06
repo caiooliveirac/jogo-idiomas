@@ -2,6 +2,7 @@
 import { furnishings } from './ambiente.ts'
 import { buildingSolids, type Side, type Solid } from './entrada.ts'
 import { escala } from './escala.ts'
+import type { InteriorDef } from './interiores.ts'
 import type { Vec } from './types.ts'
 
 /** Modelo pintado (public/modelos/<nome>.glb) que substitui o desenho simples; a colisão continua a da caixa.
@@ -35,6 +36,10 @@ export interface MapData {
   canais?: { x: number; z: number; w: number; d: number }[]
   /** Peças pintadas soltas (letreiros, ponte, crocodilo, bonde…): maior lado da pegada em `tamanho` m, `y` acima do chão. */
   enfeites?: { nome: string; at: Vec; giro?: number; tamanho: number; y?: number }[]
+  /** Interiores acessíveis a partir deste mapa (espaço isolado da rua). */
+  interiors?: InteriorDef[]
+  /** Volumes sólidos extras para colisão pedestre (reaproveitados pelos interiores). */
+  extraSolids?: Solid[]
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
@@ -78,7 +83,8 @@ const walls = new WeakMap<MapData, Solid[]>()
 function walkBarriers(m: MapData) {
   let solids = walls.get(m)
   if (!solids) {
-    solids = [...m.boxes.flatMap(buildingSolids), ...furnishings(m)].filter(s => s.bottom < escala.adulto.altura && s.top > 0)
+    solids = [...m.boxes.flatMap(buildingSolids), ...furnishings(m), ...(m.extraSolids ?? [])]
+      .filter(s => s.bottom < escala.adulto.altura && s.top > 0)
     walls.set(m, solids)
   }
   return solids

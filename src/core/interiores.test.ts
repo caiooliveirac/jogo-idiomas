@@ -1,0 +1,549 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { ORDERS, orderById } from '../content/encomendas/index.ts'
+import { freiburg } from '../content/freiburg.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { antiquarioWeberInterior, freiburgInteriors, padariaHugInterior } from '../content/interiores.ts'
+import { rpg } from '../content/rpg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { world } from '../content/world.ts'
+import { QUESTS } from '../content/desafios.ts'
+import { casasComuns } from './casario.ts'
+import { nearbyOrderPoint } from './encomendas.ts'
+import { escala } from './escala.ts'
+import {
+  catchable, choose, hint, newGame, npcPos, nudge, objectivePos,
+  openDialogNode, setTarget, step, visibleChoices, walkTo,
+} from './game.ts'
+import {
+  MIN_INTERIOR_CORRIDOR,
+  activeInterior,
+  captureCityInteriors,
+  enterInterior,
+  executeInteriorAction,
+  exitApproachPoint,
+  exitInterior,
+  fixtureInspectKey,
+  interiorBounds,
+  interiorCameraSolids,
+  interiorMapData,
+  interiorNpcPosition,
+  interiorWalkSolids,
+  interiorWallSolids,
+  markFixtureInspected,
+  nearbyInteriorAction,
+  nearbyPortal,
+  normalizeInteriorsMap,
+  resolveInspectPayload,
+  restoreInteriorSession,
+  sanitizeCityInteriors,
+  validateInteriorDef,
+  type InteriorDef,
+  type InteriorHost,
+} from './interiores.ts'
+import { dist, isBlocked, walkingRoute } from './map.ts'
+import { migrate, SAVE_VERSION, saveV } from './pedagogia.ts'
+import { findPaidApiReferences, validateContentPurity, validateWorldContent } from './validar-conteudo.ts'
+
+describe('validação estrutural dos interiores de Freiburg', () => {
+  it('registra exatamente 2 interiores em Freiburg e 0 em Strasbourg, preservando o casario pintado', () => {
+    expect(freiburgMapa.interiors).toBe(freiburgInteriors)
+    expect(freiburgInteriors.map(i => i.id)).toEqual(['padaria-hug', 'antiquario-weber'])
+    expect(strasbourgMapa.interiors).toBeUndefined()
+
+    // Prédio leste { x: 35, z: -4 } permanece intacto no casario pintado e o portal encosta na sua fachada oeste (x = 32)
+    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 35 && b.z === -4)
+    expect(eastHouse).toBeDefined()
+    expect(antiquarioWeberInterior.portal.at.x).toBeCloseTo(eastHouse!.x - eastHouse!.w / 2 - 0.8, 2)
+
+    // Portal do Antiquariat Weber fica a > 2,6 m do ponto externo da encomenda weber-alsacia
+    const weberOrder = orderById('weber-alsacia')!
+    expect(dist(antiquarioWeberInterior.portal.at, weberOrder.cluePoint.at)).toBeGreaterThan(2.6)
+  })
+
+  it('aprova padaria-hug e antiquario-weber em escala, porta, balcão, corredores, spawn, retorno e alcançabilidade', () => {
+    for (const def of freiburgInteriors) {
+      const res = validateInteriorDef(def, freiburgMapa, freiburg)
+      expect(res.errors, def.id).toEqual([])
+      expect(res.ok, def.id).toBe(true)
+
+      // Portal e retorno caminháveis na rua
+      expect(isBlocked(freiburgMapa, def.portal.at), `${def.id} portal`).toBe(false)
+      expect(isBlocked(freiburgMapa, def.portal.returnAt), `${def.id} returnAt`).toBe(false)
+
+      // Spawn e aproximação da saída caminháveis e conectados no interior
+      const iMap = interiorMapData(def)
+      expect(isBlocked(iMap, def.exit.spawnAt), `${def.id} spawn`).toBe(false)
+      const approach = exitApproachPoint(def)
+      expect(isBlocked(iMap, approach), `${def.id} exit approach`).toBe(false)
+      const exitRoute = walkingRoute(iMap, def.exit.spawnAt, approach)
+      expect(exitRoute.length).toBeGreaterThan(0)
+      expect(dist(exitRoute[exitRoute.length - 1], approach)).toBeLessThanOrEqual(0.25)
+
+      // Balcões em escala.limites.balcaoM e teto sólido nos sólidos de parede/câmera (mas fora dos sólidos de caminhada)
+      const counters = def.fixtures.filter(f => f.kind === 'balcao')
+      expect(counters.length).toBeGreaterThanOrEqual(1)
+      for (const c of counters) {
+        expect(c.top).toBeGreaterThanOrEqual(escala.limites.balcaoM[0])
+        expect(c.top).toBeLessThanOrEqual(escala.limites.balcaoM[1])
+      }
+      const walls = interiorWallSolids(def)
+      expect(walls.some(s => s.bottom >= def.height)).toBe(true)
+      expect(interiorWalkSolids(def).some(s => s.bottom >= def.height)).toBe(false)
+      expect(interiorCameraSolids(def).length).toBeGreaterThan(interiorWalkSolids(def).length)
+
+      // Todas as fixtures interativas são alcançáveis via walkingRoute a partir de spawnAt
+      for (const f of def.fixtures.filter(x => x.interaction)) {
+        const target = f.interactAt ?? { x: f.x, z: f.z }
+        expect(isBlocked(iMap, target), `${def.id}/${f.id}`).toBe(false)
+        const route = walkingRoute(iMap, def.exit.spawnAt, target)
+        expect(route.length, `${def.id}/${f.id} route`).toBeGreaterThan(0)
+        expect(dist(route[route.length - 1], target), `${def.id}/${f.id} end`).toBeLessThanOrEqual(0.25)
+      }
+    }
+
+    // Padaria possui área livre de clientes ampla (>= 2,2 m de profundidade)
+    const bounds = interiorBounds(padariaHugInterior)
+    const counter = padariaHugInterior.fixtures.find(f => f.id === 'balcao-paes')!
+    const customerDepth = (counter.z - counter.d / 2) - bounds.minZ
+    expect(customerDepth).toBeGreaterThanOrEqual(2.2)
+
+    // validateWorldContent integra validateInteriorDef sem erros
+    const worldRes = validateWorldContent(world, QUESTS, rpg)
+    expect(worldRes.errors).toEqual([])
+    expect(worldRes.ok).toBe(true)
+  })
+
+  it('ciclo completo de trabalho da Frau Hug dentro da padaria nunca colide com móveis nem paredes', () => {
+    const hug = padariaHugInterior.npcs.find(n => n.id === 'hug')!
+    expect(hug.work).toBeDefined()
+    const iMap = interiorMapData(padariaHugInterior)
+    const places = new Set<string>()
+    let prev = interiorNpcPosition(hug, 0).pos
+
+    for (let t = 0; t <= 30; t += 0.05) {
+      const pose = interiorNpcPosition(hug, t)
+      expect(isBlocked(iMap, pose.pos), `t=${t.toFixed(2)}`).toBe(false)
+      if (t > 0) expect(dist(pose.pos, prev)).toBeLessThan(0.15)
+      if (pose.place) places.add(pose.place)
+      prev = pose.pos
+    }
+    expect(places.has('estante')).toBe(true)
+    expect(places.has('balcao')).toBe(true)
+  })
+
+  it('rejeita interior inválido (portal bloqueado, corredor estreito, balcão fora de escala, trabalho em colisão, fixture inalcançável)', () => {
+    const broken: InteriorDef = structuredClone(padariaHugInterior)
+    broken.portal.at = { x: 2, z: -8 } // dentro do Münster
+    broken.fixtures.find(f => f.id === 'balcao-paes')!.top = 1.45 // acima de balcaoM
+    // Fresta estreita (< MIN_INTERIOR_CORRIDOR) entre um obstáculo extra e a parede leste
+    broken.fixtures.push({
+      id: 'caixa-estreita',
+      label: 'Obstáculo estreito',
+      kind: 'decor',
+      x: broken.width / 2 - 0.4 - 0.3, // deixa fresta de 0.30 m com parede leste
+      z: -2.0,
+      w: 0.8,
+      d: 0.8,
+      bottom: 0,
+      top: 1.2,
+      solid: true,
+    })
+    // Barreira atravessando toda a largura isolando o forno (cujo interactAt continua livre) do spawnAt
+    broken.fixtures.push({
+      id: 'muro-teste',
+      label: 'Muro teste',
+      kind: 'decor',
+      x: 0,
+      z: 0.35,
+      w: broken.width,
+      d: 0.4,
+      bottom: 0,
+      top: 2.0,
+      solid: true,
+    })
+    // Move Frau Hug para encostar na parede sul durante o trabalho
+    broken.npcs[0].at = { x: 0, z: broken.depth / 2 - 0.2 }
+
+    const res = validateInteriorDef(broken, freiburgMapa, freiburg)
+    expect(res.ok).toBe(false)
+    const codes = res.errors.map(e => e.code)
+    expect(codes).toContain('portal-blocked')
+    expect(codes).toContain('counter-height')
+    expect(codes).toContain('narrow-corridor')
+    expect(codes).toContain('fixture-unreachable')
+    expect(codes.some(c => c === 'npc-blocked' || c === 'npc-work-collision')).toBe(true)
+    expect(MIN_INTERIOR_CORRIDOR).toBeCloseTo(escala.adulto.raioColisao * 2 + 0.12, 6)
+  })
+})
+
+describe('entrada, navegação interna, colisões, isolamento da rua e saída segura', () => {
+  it('detecta portais na rua, entra, colide com paredes/móveis e navega via walkTo/nudge', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+
+    // Na posição inicial não há portal por perto
+    expect(nearbyPortal(g)).toBeNull()
+
+    // No vestíbulo da Bäckerei Hug detecta o portal padaria-hug
+    g.state.player = { ...padariaHugInterior.portal.at }
+    const portal = nearbyPortal(g)
+    expect(portal?.interior.id).toBe('padaria-hug')
+    expect(portal?.label).toBe('Entrar na Bäckerei Hug')
+
+    // Entra na padaria
+    const revBefore = g.state.memoryRevision
+    const entered = enterInterior(g, 'padaria-hug')
+    expect(entered?.id).toBe('padaria-hug')
+    expect(activeInterior(g)?.id).toBe('padaria-hug')
+    expect(g.state.player).toEqual(padariaHugInterior.exit.spawnAt)
+    expect(g.state.interiorHistory.visited).toEqual(['padaria-hug'])
+    expect(g.state.memoryRevision).toBeGreaterThan(revBefore)
+    expect(nearbyPortal(g)).toBeNull()
+
+    // Colisão com a parede norte e com o vão da porta (não atravessa para fora do cômodo)
+    for (let i = 0; i < 60; i++) nudge(g, { x: 0, z: -1 }, 0.1)
+    expect(g.state.player.z).toBeGreaterThanOrEqual(-padariaHugInterior.depth / 2 + escala.adulto.raioColisao - 1e-4)
+
+    // Colisão com o balcão principal (não atravessa o balcão pelo meio)
+    g.state.player = { x: 0.2, z: -1.2 }
+    for (let i = 0; i < 60; i++) nudge(g, { x: 0, z: 1 }, 0.1)
+    const counter = padariaHugInterior.fixtures.find(f => f.id === 'balcao-paes')!
+    expect(g.state.player.z).toBeLessThanOrEqual(counter.z - counter.d / 2 - escala.adulto.raioColisao + 1e-4)
+
+    // walkTo contorna o balcão e alcança o forno no fundo leste
+    const forno = padariaHugInterior.fixtures.find(f => f.id === 'forno-padaria')!
+    walkTo(g, forno.interactAt!)
+    for (let i = 0; i < 200 && g.state.target; i++) step(g, 0.05)
+    expect(dist(g.state.player, forno.interactAt!)).toBeLessThan(0.25)
+
+    // npcPos devolve a posição interna da Frau Hug (e acompanha hugWork), não a da rua
+    const posA = npcPos(g, 'hug')
+    expect(Math.abs(posA.x)).toBeLessThan(padariaHugInterior.width / 2)
+    expect(Math.abs(posA.z)).toBeLessThan(padariaHugInterior.depth / 2)
+    for (let i = 0; i < 100; i++) step(g, 0.05)
+    const posB = npcPos(g, 'hug')
+    expect(dist(posA, posB)).toBeGreaterThan(0.1)
+  })
+
+  it('isola totalmente triggers da rua (Bächle, Lena, estação, NPCs da rua, nearbyOrderPoint e catchable)', () => {
+    // Mapa de teste com água, estação, NPC de rua e Lena propositalmente nas coordenadas locais (0, 0)
+    const hotMap = structuredClone(freiburgMapa)
+    hotMap.water = [{ x: -3, z: -1.6 }, { x: 3, z: -1.6 }]
+    hotMap.stations = [{ id: 'freiburg', at: { x: 0, z: -1.6 }, label: 'Estação teste' }]
+    const hotCity = structuredClone(freiburg)
+    hotCity.npcs[0].at = { x: 0, z: -1.6 }
+    hotMap.anchors.lena = { x: 0, z: -1.6 }
+
+    const g = newGame(hotCity, hotMap, 'A1', { now: 1000 }, rpg)
+    expect(enterInterior(g, 'padaria-hug')).not.toBeNull()
+
+    // Mesmo com barco fugindo colado às coordenadas locais, dentro do interior nada da rua dispara
+    g.state.boat = 'fugindo'
+    g.state.boats = [{ id: 0, s: 1, pos: { ...g.state.player }, dir: { x: 1, z: 0 }, moving: true, decoy: false, owner: 'lena' }]
+    const boatBefore = { ...g.state.boats[0].pos }
+    const lenaBefore = { ...g.state.lena }
+
+    for (let i = 0; i < 30; i++) step(g, 0.1)
+
+    expect(g.state.flags).not.toContain('lenda')
+    expect(g.state.atStation).toBeNull()
+    expect(g.state.phase).toBe('explorar')
+    expect(g.state.node).toBeNull()
+    expect(g.state.boats[0].pos).toEqual(boatBefore)
+    expect(g.state.lena).toEqual(lenaBefore)
+    expect(catchable(g)).toBeNull()
+    expect(nearbyOrderPoint(g, ORDERS)).toBeNull()
+
+    // objectivePos e hint permanecem no contexto interno (sem vazar coordenadas da rua)
+    const obj = objectivePos(g)
+    expect(obj).not.toBeNull()
+    expect(Math.abs(obj!.x)).toBeLessThanOrEqual(padariaHugInterior.width / 2)
+    expect(Math.abs(obj!.z)).toBeLessThanOrEqual(padariaHugInterior.depth / 2)
+    expect(hint(g)).toContain('Bäckerei Hug')
+  })
+
+  it('ao sair para a rua, retorna a returnAt seguro e marca closedNear para evitar diálogo acidental na saída', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+    enterInterior(g, 'padaria-hug')
+
+    const exited = exitInterior(g)
+    expect(exited?.id).toBe('padaria-hug')
+    expect(g.state.interior).toBeNull()
+    expect(g.state.player).toEqual(padariaHugInterior.portal.returnAt)
+    expect(g.state.closedNear).toBe('hug')
+
+    // Simular vários quadros logo após sair não dispara hug_oi automaticamente
+    for (let i = 0; i < 20; i++) step(g, 0.1)
+    expect(g.state.phase).toBe('explorar')
+    expect(g.state.node).toBeNull()
+
+    // Afastar-se da Frau Hug limpa closedNear normalmente
+    setTarget(g, { x: -4, z: 8 })
+    for (let i = 0; i < 120 && g.state.target; i++) step(g, 0.1)
+    expect(g.state.closedNear).toBeNull()
+
+    // Fallback seguro caso session.returnAt tenha sido corrompido para ponto bloqueado
+    enterInterior(g, 'antiquario-weber')
+    g.state.interior!.returnAt = { x: 2, z: -8 } // dentro do Münster
+    const exitedWeber = exitInterior(g)
+    expect(exitedWeber?.returnAt).toEqual(antiquarioWeberInterior.portal.returnAt)
+    expect(isBlocked(freiburgMapa, g.state.player)).toBe(false)
+  })
+})
+
+describe('persistência no save v3 e retrocompatibilidade v1/v2/v3', () => {
+  it('preserva SAVE_VERSION = 3, omite interiors quando vazio e mantém retrocompatibilidade v1/v2/v3', () => {
+    expect(SAVE_VERSION).toBe(3)
+
+    // v1 legado (só lex)
+    const fromV1 = migrate({ lex: { 'die Brezel': { heard: 1, understood: 0, said: 0, last: 1 } } })
+    expect(fromV1.v).toBe(3)
+    expect('interiors' in fromV1).toBe(false)
+
+    // v2 legado
+    const fromV2 = migrate({ v: 2, visitas: 2, lenaAmiga: true, lex: {}, profile: {}, interesses: [] })
+    expect(fromV2.v).toBe(3)
+    expect('interiors' in fromV2).toBe(false)
+
+    // v3 sem interiores
+    const rawEmpty = saveV({ visitas: 1, lenaAmiga: false })
+    const parsedEmpty = JSON.parse(rawEmpty) as Record<string, unknown>
+    expect('interiors' in parsedEmpty).toBe(false)
+    expect('interiors' in migrate(rawEmpty)).toBe(false)
+  })
+
+  it('salva e restaura sessão ativa dentro de um interior com posição, visited e inspected intactos', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: 1000 }, rpg)
+    enterInterior(g, 'antiquario-weber')
+    g.state.player = { x: -1.1, z: 1.5 }
+    expect(markFixtureInspected(g, 'antiquario-weber', 'vitrine-gravuras')).toBe(true)
+    expect(markFixtureInspected(g, 'antiquario-weber', 'vitrine-gravuras')).toBe(false) // idempotente
+
+    const captured = captureCityInteriors(g)!
+    expect(captured.active?.id).toBe('antiquario-weber')
+    expect(captured.visited).toEqual(['antiquario-weber'])
+    expect(captured.inspected).toEqual([fixtureInspectKey('antiquario-weber', 'vitrine-gravuras')])
+
+    // Não altera perfil pedagógico nem evidências
+    expect(g.state.evidence).toEqual([])
+    expect(g.state.profile.de.leitura.demonstrado).toBe(0)
+
+    const serialized = saveV({
+      visitas: 1,
+      level: g.state.level,
+      hero: g.state.hero,
+      profile: g.state.profile,
+      vocab: g.state.vocab,
+      interiors: { freiburg: captured },
+    })
+    const migrated = migrate(serialized)
+    expect(migrated.interiors?.freiburg).toEqual(captured)
+
+    // Restaura passando SavedCityInteriors direto
+    const gRestored = newGame(freiburg, freiburgMapa, 'A2', {
+      interiors: migrated.interiors?.freiburg,
+      now: 2000,
+    }, rpg)
+    expect(activeInterior(gRestored)?.id).toBe('antiquario-weber')
+    expect(gRestored.state.player).toEqual({ x: -1.1, z: 1.5 })
+    expect(gRestored.state.interior?.returnAt).toEqual(antiquarioWeberInterior.portal.returnAt)
+    expect(gRestored.state.interiorHistory.visited).toEqual(['antiquario-weber'])
+    expect(gRestored.state.interiorHistory.inspected).toEqual(['antiquario-weber:vitrine-gravuras'])
+
+    // Restaura espalhando o SavedState completo (`...migrated`)
+    const gSpread = newGame(freiburg, freiburgMapa, 'A2', { ...migrated, now: 3000 }, rpg)
+    expect(activeInterior(gSpread)?.id).toBe('antiquario-weber')
+    expect(gSpread.state.player).toEqual({ x: -1.1, z: 1.5 })
+  })
+
+  it('aplica fallbacks seguros se ID do interior não existe ou se posição/retorno salvos estiverem bloqueados', () => {
+    // 1. ID inexistente volta para a rua preservando visited e inspected
+    const missing = restoreInteriorSession(freiburgMapa, {
+      active: { id: 'loja-removida', player: { x: 0, z: 0 }, returnAt: { x: -4, z: 14.3 }, returnHeading: 0 },
+      visited: ['padaria-hug'],
+      inspected: ['padaria-hug:forno-padaria'],
+    })
+    expect(missing.interior).toBeNull()
+    expect(missing.player).toBeNull()
+    expect(missing.history).toEqual({ visited: ['padaria-hug'], inspected: ['padaria-hug:forno-padaria'] })
+
+    const gMissing = newGame(freiburg, freiburgMapa, 'A1', {
+      interiors: {
+        active: { id: 'loja-removida', player: { x: 0, z: 0 }, returnAt: { x: -4, z: 14.3 }, returnHeading: 0 },
+        visited: ['padaria-hug'],
+        inspected: ['padaria-hug:forno-padaria'],
+      },
+    }, rpg)
+    expect(gMissing.state.interior).toBeNull()
+    expect(gMissing.state.player).toEqual(freiburgMapa.anchors.start)
+    expect(gMissing.state.interiorHistory.visited).toEqual(['padaria-hug'])
+
+    // 2. Posição salva dentro de um sólido cai no spawnAt; returnAt bloqueado cai no portal.returnAt
+    const blocked = restoreInteriorSession(freiburgMapa, {
+      active: {
+        id: 'padaria-hug',
+        player: { x: 0.2, z: 0.35 }, // dentro do balcao-paes
+        returnAt: { x: 2, z: -8 }, // dentro do Münster
+        returnHeading: 1.23,
+      },
+      visited: [],
+      inspected: ['padaria-hug:quadro-dia'],
+    })
+    expect(blocked.interior?.id).toBe('padaria-hug')
+    expect(blocked.player).toEqual(padariaHugInterior.exit.spawnAt)
+    expect(blocked.interior?.returnAt).toEqual(padariaHugInterior.portal.returnAt)
+    expect(blocked.interior?.returnHeading).toBe(padariaHugInterior.portal.returnHeading)
+    expect(blocked.history.visited).toContain('padaria-hug')
+    expect(blocked.history.inspected).toEqual(['padaria-hug:quadro-dia'])
+
+    // 3. Sanitização tolerante a dados inválidos ou chaves de protótipo
+    const dirty = sanitizeCityInteriors({
+      active: { id: '__proto__', player: { x: NaN, z: 0 }, returnAt: { x: 0, z: 0 }, returnHeading: Infinity },
+      visited: ['padaria-hug', '', '__proto__', 'padaria-hug', 42],
+      inspected: ['padaria-hug:forno-padaria', null, 'constructor'],
+    })
+    expect(dirty.active).toBeUndefined()
+    expect(dirty.visited).toEqual(['padaria-hug'])
+    expect(dirty.inspected).toEqual(['padaria-hug:forno-padaria'])
+    expect(normalizeInteriorsMap({ __proto__: dirty, freiburg: { visited: [], inspected: [] } })).toEqual({})
+  })
+})
+
+describe('contrato de interação por interface e zero hardcoding no motor', () => {
+  it('prioriza saída junto à porta e despacha dialog (com fallback pós-doneFlag), order, inspect (com variants) e exit', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+    enterInterior(g, 'padaria-hug')
+
+    const calls: string[] = []
+    const inspectLog: Array<{ id: string; textPt: string; textDe?: string }> = []
+    const orderIds: string[] = []
+    const host: InteriorHost = {
+      openDialog: req => {
+        calls.push(`dialog:${req.node}:${req.speakerId}`)
+        openDialogNode(g, req.node, req.speakerId)
+      },
+      openOrder: req => {
+        calls.push(`order:${req.orderId}`)
+        orderIds.push(req.orderId)
+      },
+      openInspect: req => {
+        calls.push(`inspect:${req.id}`)
+        inspectLog.push({ id: req.id, textPt: req.payload.textPt, textDe: req.payload.textDe })
+      },
+      exit: () => {
+        calls.push('exit')
+        exitInterior(g)
+      },
+      onChanged: () => { calls.push('changed') },
+    }
+
+    // 1. Saída priorizada junto à porta
+    g.state.player = { x: 0, z: -2.6 }
+    const exitAction = nearbyInteriorAction(g)!
+    expect(exitAction.kind).toBe('exit')
+    expect(exitAction.label).toBe('Sair para a Münsterplatz')
+
+    // 2. Vitrine de encomendas -> order 'hug-padaria' via interface
+    const vitrine = padariaHugInterior.fixtures.find(f => f.id === 'vitrine-encomendas')!
+    g.state.player = { ...vitrine.interactAt! }
+    const orderAction = nearbyInteriorAction(g)!
+    expect(orderAction.kind).toBe('order')
+    expect(executeInteriorAction(g, orderAction, host)).toBe(true)
+    expect(orderIds).toEqual(['hug-padaria'])
+
+    // 3. Quadro do dia -> inspect com variação por flag (sem flags vs. padaria + devolvido)
+    const quadro = padariaHugInterior.fixtures.find(f => f.id === 'quadro-dia')!
+    g.state.player = { ...quadro.interactAt! }
+    const quadroAction = nearbyInteriorAction(g)!
+    expect(quadroAction.kind).toBe('inspect')
+    executeInteriorAction(g, quadroAction, host)
+    expect(inspectLog.at(-1)?.textDe).toContain('Brezel, Laugenstange und Nusszopf')
+    expect(g.state.interiorHistory.inspected).toContain('padaria-hug:quadro-dia')
+
+    // 4. Frau Hug antes de 'padaria' abre diálogo hug_oi e conclui a quest normalmente dentro da padaria
+    g.state.player = { x: 0.1, z: -0.45 }
+    const hugAction = nearbyInteriorAction(g)!
+    expect(hugAction.targetKind).toBe('npc')
+    expect(hugAction.kind).toBe('dialog')
+    executeInteriorAction(g, hugAction, host)
+    expect(g.state.phase).toBe('dialogo')
+    expect(g.state.node).toBe('hug_oi')
+    expect(g.state.talking).toBe('hug')
+
+    choose(g, visibleChoices(g).find(c => c.de.includes('Ja'))!)
+    expect(g.state.node).toBe('hug_tuete')
+    choose(g, visibleChoices(g).find(c => c.effect === 'padaria')!)
+    expect(g.state.phase).toBe('explorar')
+    expect(g.state.flags).toContain('padaria')
+    expect(g.state.hero.items.brezel).toBe(1)
+
+    // 5. Frau Hug depois de 'padaria' usa fallbackInspect (e reage a 'devolvido' sem duplicar recompensa)
+    g.state.flags.push('devolvido')
+    const brezelCount = g.state.hero.items.brezel
+    const hugAfter = nearbyInteriorAction(g)!
+    executeInteriorAction(g, hugAfter, host)
+    expect(g.state.phase).toBe('explorar')
+    expect(g.state.hero.items.brezel).toBe(brezelCount)
+    expect(inspectLog.at(-1)?.id).toBe('hug')
+    expect(inspectLog.at(-1)?.textDe).toContain('Lena')
+
+    // Quadro agora seleciona a variante ['padaria', 'devolvido']
+    const quadroResolved = resolveInspectPayload(
+      (quadro.interaction as Extract<typeof quadro.interaction, { kind: 'inspect' }>).payload,
+      g.state,
+    )
+    expect(quadroResolved.matchedVariant?.if).toEqual(['padaria', 'devolvido'])
+    expect(quadroResolved.textPt).toContain('Lena')
+
+    // 6. Sair pelo host
+    g.state.player = { x: 0, z: -2.6 }
+    executeInteriorAction(g, nearbyInteriorAction(g)!, host)
+    expect(g.state.interior).toBeNull()
+    expect(calls).toContain('exit')
+
+    // 7. Antiquariat Weber: order 'weber-alsacia' e variações narrativas (weber:feito / weber:entregue)
+    enterInterior(g, 'antiquario-weber')
+    const desk = antiquarioWeberInterior.fixtures.find(f => f.id === 'balcao-weber')!
+    g.state.player = { ...desk.interactAt! }
+    executeInteriorAction(g, nearbyInteriorAction(g)!, host)
+    expect(orderIds).toEqual(['hug-padaria', 'weber-alsacia'])
+
+    const livro = antiquarioWeberInterior.fixtures.find(f => f.id === 'livro-registros')!
+    const livroPayload = (livro.interaction as Extract<typeof livro.interaction, { kind: 'inspect' }>).payload
+    expect(resolveInspectPayload(livroPayload, { flags: [] }).textPt).toContain('Strasbourg')
+    expect(resolveInspectPayload(livroPayload, { flags: ['weber:feito'] }).textPt).toContain('Maison Kammerzell')
+    expect(resolveInspectPayload(livroPayload, { flags: ['weber:feito', 'weber:entregue'] }).textPt).toContain('ponte sobre o Reno')
+
+    const weberNpc = antiquarioWeberInterior.npcs.find(n => n.id === 'weber')!
+    g.state.player = { x: 0.3, z: -0.35 }
+    const weberAction = nearbyInteriorAction(g)!
+    expect(weberAction.targetKind).toBe('npc')
+    expect(weberAction.targetId).toBe(weberNpc.id)
+    executeInteriorAction(g, weberAction, host)
+    expect(inspectLog.at(-1)?.id).toBe('conversa-weber')
+  })
+
+  it('mantém pureza em src/content/interiores.ts e zero hardcoding de IDs concretos no motor', () => {
+    const contentSrc = readFileSync(join(process.cwd(), 'src/content/interiores.ts'), 'utf8')
+    expect(validateContentPurity('interiores.ts', contentSrc)).toEqual([])
+    expect(findPaidApiReferences(contentSrc)).toEqual([])
+
+    const coreSrc = readFileSync(join(process.cwd(), 'src/core/interiores.ts'), 'utf8')
+    expect(coreSrc).not.toMatch(/from\s+['"]three['"]|document\b|window\b|localStorage\b/)
+
+    const engineFiles = [
+      'src/core/interiores.ts',
+      'src/core/map.ts',
+      'src/core/game.ts',
+      'src/core/encomendas.ts',
+      'src/core/pedagogia.ts',
+      'src/core/validar-conteudo.ts',
+    ]
+    for (const rel of engineFiles) {
+      const src = readFileSync(join(process.cwd(), rel), 'utf8')
+      expect(src, rel).not.toMatch(/padaria-hug|antiquario-weber|weber-alsacia/)
+      if (rel !== 'src/core/game.ts') expect(src, rel).not.toContain('hug-padaria')
+    }
+  })
+})
