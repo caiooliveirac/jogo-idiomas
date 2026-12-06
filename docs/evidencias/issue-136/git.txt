@@ -1,0 +1,47 @@
+git fetch origin (segunda consulta, nenhuma atualização)
+f64b5150cedc4564155c4664994ddbbd827fd555
+4c434b4 1f988e1eaa55168b058a2563065832f9cdcf3632 f64b5150cedc4564155c4664994ddbbd827fd555 Integra main atual com ancestralidade real e preserva ações do herói
+merge-base exit=0
+Diff completo contra origin/main...HEAD:
+docs/evidencias/issue-107/check-build.txt
+docs/evidencias/issue-107/turista.txt
+docs/evidencias/issue-113/base-atual-check-build-turista.txt
+docs/evidencias/issue-113/check-build-turista.txt
+docs/evidencias/issue-113/escopo-e-base.txt
+docs/evidencias/issue-113/qa-ui-e-cli.txt
+docs/evidencias/issue-130/merge-main-check-build-turista.txt
+docs/evidencias/issue-136/convivencia.txt
+docs/evidencias/issue-136/handoff.md
+docs/evidencias/issue-95/check-build.txt
+docs/evidencias/issue-96/check-build.txt
+docs/vault-patch.md
+index.html
+scripts/turista.mjs
+scripts/validar-entrega.mjs
+src/content/descobertas/camille-orientacao-gare.json
+src/content/descobertas/index.ts
+src/content/descobertas/klara-mapa-kaufhaus.json
+src/content/rpg.ts
+src/core/descobertas-casos.test.ts
+src/core/descobertas-convivencia.test.ts
+src/core/descobertas.test.ts
+src/core/descobertas.ts
+src/core/game.ts
+src/core/map.ts
+src/core/pedagogia.ts
+src/core/validar-entrega.test.ts
+src/main.ts
+src/ui/descobertas-revisao.test.ts
+src/ui/descobertas.test.ts
+src/ui/descobertas.ts
+src/ui/hud.ts
+src/ui/minimapa.ts
+src/ui/missao.ts
+src/ui/pedagogia-bridge.ts
+src/ui/trem.ts
+Diff literal de áreas protegidas (esperado vazio):
+diff exit=0
+Pesos e linhas:
+  64 4050 docs/vault-patch.md
+   5  432 docs/evidencias/issue-136/handoff.md
+  69 4482 total
