@@ -10,6 +10,21 @@ let rate = 1
 let current: HTMLAudioElement | null = null
 export let muted = false
 
+type AudioMuteListener = (muted: boolean) => void
+type AudioStopListener = () => void
+const muteListeners = new Set<AudioMuteListener>()
+const stopListeners = new Set<AudioStopListener>()
+
+export function onAudioMute(listener: AudioMuteListener): () => void {
+  muteListeners.add(listener)
+  return () => { muteListeners.delete(listener) }
+}
+
+export function onAudioStop(listener: AudioStopListener): () => void {
+  stopListeners.add(listener)
+  return () => { stopListeners.delete(listener) }
+}
+
 export async function loadVoices() {
   try {
     const r = await fetch(BASE + 'manifest.json', { cache: 'no-cache' })
@@ -56,10 +71,19 @@ export function speak(lines: Line[], r = 1) {
   next()
 }
 
-export function stop() {
+export function stopVoice() {
   queue = []
   if (current) { current.onended = null; current.pause(); current = null }
 }
 
+export function stop() {
+  stopVoice()
+  for (const listener of stopListeners) listener()
+}
+
 export function isSpeaking() { return !!current || queue.length > 0 }
-export function setMuted(v: boolean) { muted = v; if (v) stop() }
+export function setMuted(v: boolean) {
+  muted = v
+  if (v) stopVoice()
+  for (const listener of muteListeners) listener(v)
+}
