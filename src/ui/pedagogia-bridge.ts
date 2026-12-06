@@ -1,5 +1,6 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
+import { agoraJogo } from '../core/tempo.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
@@ -252,6 +253,7 @@ export function captureMemory(
   const orders = normalizeOrdersMap(g.state.orders)
   if (Object.keys(orders).length > 0) mem.orders = orders
   else delete mem.orders
+  mem.relogio = agoraJogo(g.state)
   const cityInteriors = captureCityInteriors(g)
   if (cityInteriors) {
     mem.interiors ??= {}

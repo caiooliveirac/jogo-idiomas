@@ -2,6 +2,7 @@
 // quadro do herói com barras (XP, carimbos, palavras), relógio da cidade, fios abertos com distância
 // e seta, menu único (caderno + atalhos para mapa, missões, personagem, encomendas, teclas e som),
 // mapa grande e carimbo que cai na tela quando um capítulo se fecha. Só lê o núcleo (core/caderno.ts).
+import { agoraJogo } from '../core/tempo.ts'
 import type { Game } from '../core/game.ts'
 import { agendaSemana, barras, carimbos, chamados, relogioPainel, rumoNaTela, type Carimbo, type Chamado, type Onde } from '../core/painel.ts'
 import { fmtMoney } from '../core/rpg.ts'
@@ -139,7 +140,7 @@ export function createPainel(o: PainelOpts): Painel {
   const marcarVistos = (cidade: string, n: number) => {
     try { const v = JSON.parse(localStorage.getItem(VISTO) ?? '{}'); v[cidade] = n; localStorage.setItem(VISTO, JSON.stringify(v)) } catch { /* sem armazenamento */ }
   }
-  const agora = (g: Game) => g.state.clockBase + Math.round(g.state.t * 1000)
+  const agora = (g: Game) => agoraJogo(g.state) // relógio do mundo (12× o real, só jogando)
   const aberto = () => !menu.hidden || !mapa.hidden || !atalhos.hidden
 
   function fechar() {

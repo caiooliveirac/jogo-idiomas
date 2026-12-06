@@ -277,6 +277,8 @@ export interface SavedState {
   orders?: Record<string, OrderProgress>
   /** Estado persistido de interiores por cidade (sessão ativa, visitados e fixtures inspecionadas). */
   interiors?: Record<string, SavedCityInteriors>
+  /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
+  relogio?: number
 }
 
 export interface SaveInput {
@@ -294,6 +296,8 @@ export interface SaveInput {
   diary?: { v: 1; entries: unknown[] }
   orders?: Record<string, OrderProgress>
   interiors?: Record<string, SavedCityInteriors>
+  /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
+  relogio?: number
 }
 
 export interface MigrateOptions {
@@ -953,8 +957,14 @@ export function saveV(input: SaveInput): string {
     ...diaryField(input.diary),
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
     ...interiorsField(input.interiors),
+    ...relogioField(input.relogio),
   }
   return JSON.stringify(payload)
+}
+
+function relogioField(raw: unknown): Pick<SavedState, 'relogio'> {
+  const n = Number(raw)
+  return raw !== undefined && Number.isFinite(n) && n > 0 ? { relogio: Math.round(n) } : {}
 }
 
 function interiorsField(raw: unknown): Pick<SavedState, 'interiors'> {
@@ -1031,7 +1041,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   }
   const orders = normalizeOrdersMap(obj.orders)
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
-  const persistedInteriorsField = interiorsField(obj.interiors)
+  const persistedInteriorsField = { ...interiorsField(obj.interiors), ...relogioField(obj.relogio) }
 
   if (version < 2) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos

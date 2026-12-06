@@ -1,5 +1,6 @@
 // Entrada da página: liga núcleo, render, interface, pedagogia e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
+import { baseDoRelogio } from './core/tempo.ts'
 import { world } from './content/world.ts'
 import { ORDERS } from './content/encomendas/index.ts'
 import { stationPanel } from './ui/trem.ts'
@@ -455,6 +456,7 @@ function start(level: Level) {
       progresso: bot ? undefined : saved.progresso,
       orders: bot ? undefined : saved.orders,
       interiors: bot ? undefined : saved.interiors?.[cityId],
+      relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
       now: Date.now(),
     },
     rpg,
