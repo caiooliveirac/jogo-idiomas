@@ -1,0 +1,51 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+ ❯ src/ui/hud.test.ts (15 tests | 1 failed) 208ms
+   ❯ regressão issue #22: progresso persiste após barquinho, padaria e fim de Freiburg (6)
+     × 5) resetCityVisit limpa só o percurso da cidade mantendo hero, profile, vocab/SRS, interesses, visitas e lenaAmiga 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ui/hud.test.ts > regressão issue #22: progresso persiste após barquinho, padaria e fim de Freiburg > 5) resetCityVisit limpa só o percurso da cidade mantendo hero, profile, vocab/SRS, interesses, visitas e lenaAmiga
+AssertionError: expected { …(5) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "boat": "antes",
+  "choiceReasons": {},
+  "evidence": [],
+  "flags": [
+    "hug:visto@1969-12-31",
+  ],
+  "savedByChallenge": {},
+}
+
+ ❯ src/ui/hud.test.ts:340:38
+    338|     // Função pura: não mutou mem original
+    339|     expect(mem.progresso.freiburg).toBeDefined()
+    340|     expect(fresh.progresso.freiburg).toBeUndefined()
+       |                                      ^
+    341|     expect(fresh.hero).toEqual(beforeHero)
+    342|     expect(fresh.profile).toEqual(beforeProfile)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 64 passed (65)
+      Tests  1 failed | 704 passed (705)
+   Start at  20:04:48
+   Duration  75.91s (tests 84%, import 14%, transform 2%)
+
+    Isolate  65 workers spawned · ~119ms startup each (spawn + environment, per file)
+             at least ~7.63s faster with isolate: false — reuses workers across files instead of one per file

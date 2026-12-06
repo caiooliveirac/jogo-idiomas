@@ -278,9 +278,9 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
   const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
   const cs = visibleChoices(g)
   const choices = cs.map((c, i) => `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
-  const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'i').test(c.de)))
+  const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'iu').test(c.de)))
   const choiceVocab = wordsInChoices.length ? `<p class="choice-vocab"><small>Palavras das respostas:</small> ${wordsInChoices.map(w =>
-    renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'i').test(c.de))?.de })).join(' ')}</p>` : ''
+    renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'iu').test(c.de))?.de })).join(' ')}</p>` : ''
   const locked = lockedChoices(g).map(c => {
     const sk = g.rpg.skills.find(k => k.id === c.skill)
     return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`

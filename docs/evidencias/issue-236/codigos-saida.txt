@@ -1,0 +1,10 @@
+npm run lexico: 0
+mapa A1: 0
+mapa A2: 0
+mapa B1: 0
+meta A1: 0
+npm run consequencias: 0
+consequencia Joris: 0
+npm run turista: 0
+npm run check: 0
+npm run build: 0

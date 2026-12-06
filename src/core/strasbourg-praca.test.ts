@@ -163,12 +163,12 @@ describe('lucie_sans_aide (semGlosa) conta para o elo no A1', () => {
   })
 
   it('lacuna ou "Je ne sais plus." fecham sem travar e sem somar; errar antes tira o crédito', () => {
-    for (const texto of ['Une … , s’il vous plaît.', 'Je ne sais plus.']) {
+    for (const texto of ['Une…, s’il vous plaît.', 'Je ne sais plus.']) {
       const g = entrar('A1')
       escolher(g, c => c.de === texto)
       expect(pontosDemonstrados(g.state.profile, 'fr')).toBe(0)
       expect(g.state.phase).toBe('explorar')
-      expect(g.state.hero.items['tarte-flambee']).toBe(1)
+      expect(g.state.hero.items['tarte-flambee'] ?? 0).toBe(texto === 'Je ne sais plus.' ? 0 : 1)
     }
     const g = entrar('A2')
     choose(g, visibleChoices(g).find(c => !c.ok)!)

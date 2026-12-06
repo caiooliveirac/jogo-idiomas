@@ -28,7 +28,7 @@ export function tokenizeVocabText(text: string, lexicon: readonly Word[]): Vocab
   for (const word of lexicon) {
     let re: RegExp
     try {
-      re = new RegExp(word.re, 'gi')
+      re = new RegExp(word.re, 'giu')
     } catch {
       continue
     }

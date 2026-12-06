@@ -47,7 +47,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Je voudrais un billet de train.', 'Je voudrais acheter un billet de train ici.', 'Est-ce que je peux acheter mon billet de train chez vous ?'),
-        pt: 'Eu queria um bilhete de trem.',
+        pt: p(n, 'Eu queria um bilhete de trem.', 'Queria comprar um bilhete de trem aqui.', 'Posso comprar meu bilhete de trem com a senhora?'),
         ok: false,
         reply: [lu({
           A1: ['Un billet ? Non, ici on mange !', 'Um bilhete? Não, aqui se come!'],
@@ -57,7 +57,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'C’est quoi, une tarte flambée ?', 'Qu’est-ce qu’il y a dans une tarte flambée ?', 'Une tarte flambée, c’est une sorte de pizza ?'),
-        pt: 'O que é uma tarte flambée?',
+        pt: p(n, 'O que é uma tarte flambée?', 'O que tem numa tarte flambée?', 'Uma tarte flambée é uma espécie de pizza?'),
         ok: true,
         info: true,
         reply: [lu({
@@ -67,11 +67,11 @@ function cenas(n: Level): Dialog {
         })],
       },
       {
-        de: p(n, 'Une tarte flambée, s’il vous plaît !', 'Je voudrais une tarte flambée et un jus de pomme.', 'Je vais prendre une tarte flambée et un jus de pomme bien frais, s’il vous plaît.'),
-        pt: 'Uma tarte flambée, por favor!',
+        de: p(n, 'Une tarte flambée, s’il vous plaît !', 'Je voudrais une tarte flambée, s’il vous plaît.', 'Je vais prendre une tarte flambée bien chaude, s’il vous plaît.'),
+        pt: p(n, 'Uma tarte flambée, por favor!', 'Queria uma tarte flambée, por favor.', 'Vou levar uma tarte flambée bem quente, por favor.'),
         ok: true,
-        cost: 90,
-        producoes: ['Une tarte flambée, s’il vous plaît.', 'Je voudrais une tarte flambée.', 'Un jus de pomme, s’il vous plaît.', 'Je prends une tarte flambée et un jus de pomme.'],
+        cost: 900,
+        producoes: ['Une tarte flambée, s’il vous plaît.', 'Je voudrais une tarte flambée.', 'Je prends une tarte flambée.'],
         effect: 'fechar',
         reward: { item: 'tarte-flambee', xp: 10, friend: 'Lucie' },
         rewardOnce: 'lucie:oi:xp',
@@ -81,15 +81,23 @@ function cenas(n: Level): Dialog {
           B1: ['Voilà, toute chaude, elle sort du four ! Revenez quand vous voulez : ici, on garde toujours une place.', 'Aqui está, bem quentinha, saiu do forno! Volte quando quiser: aqui sempre guardamos um lugar.'],
         })],
       },
+      {
+        de: p(n, 'Pas aujourd’hui, merci.', 'Je ne prends rien aujourd’hui, merci.', 'Je passe juste vous dire bonjour, je reviendrai pour manger.'),
+        pt: p(n, 'Hoje não, obrigado.', 'Não vou levar nada hoje, obrigado.', 'Só passei para cumprimentá-la, voltarei para comer.'),
+        ok: true,
+        producoes: ['Merci, je reviendrai.', 'Je ne prends rien aujourd’hui.'],
+        effect: 'fechar',
+        reply: [lu({ A1: ['Pas de problème ! À bientôt !', 'Sem problema! Até breve!'], A2: ['Pas de problème ! Revenez quand vous voulez.', 'Sem problema! Volte quando quiser.'], B1: ['Pas de problème, ma porte reste ouverte même sans rien acheter.', 'Sem problema, minha porta continua aberta mesmo sem comprar nada.'] })],
+      },
     ],
   }
 
   /** Prato e bebida de cada dia da semana na winstub. */
   const cardapio: Line[] = [
-    lu({ A1: ['Lundi, c’est poisson et pain chaud.', 'Segunda é peixe e pão quente.'], A2: ['Le lundi, je sers de la viande avec le pain de Madame Roux.', 'Na segunda, sirvo carne com o pão da Madame Roux.'], B1: ['Le lundi, on commence doucement : une viande chaude avec le pain de Madame Roux.', 'Na segunda, a gente começa devagar: uma carne quente com o pão da Madame Roux.'] }, 'dia:seg'),
-    lu({ A1: ['Mardi, il y a un plat de famille.', 'Terça tem um prato de família.'], A2: ['Le mardi, il y a du poisson de la rivière, avec des pommes de terre.', 'Na terça tem peixe do rio, com batatas.'], B1: ['Le mardi, je sers du poisson avec des pommes de terre, comme le faisait ma mère.', 'Na terça, sirvo peixe com batatas, como fazia minha mãe.'] }, 'dia:ter'),
+    lu({ A1: ['Lundi, c’est du poisson et du pain.', 'Segunda é peixe e pão.'], A2: ['Le lundi, je sers du poisson avec le pain de Madame Roux.', 'Na segunda, sirvo peixe com o pão da Madame Roux.'], B1: ['Le lundi, on commence doucement : du poisson chaud avec le pain de Madame Roux.', 'Na segunda, a gente começa devagar: peixe quente com o pão da Madame Roux.'] }, 'dia:seg'),
+    lu({ A1: ['Mardi, on mange du poisson en famille.', 'Terça, comemos peixe em família.'], A2: ['Le mardi, il y a du poisson de la rivière, avec des pommes de terre.', 'Na terça tem peixe do rio, com batatas.'], B1: ['Le mardi, je sers du poisson avec des pommes de terre, comme le faisait ma mère.', 'Na terça, sirvo peixe com batatas, como fazia minha mãe.'] }, 'dia:ter'),
     lu({ A1: ['Mercredi, les enfants viennent manger ici.', 'Quarta, as crianças vêm comer aqui.'], A2: ['Le mercredi, les enfants du quartier viennent manger ici à midi.', 'Na quarta, as crianças do bairro vêm comer aqui ao meio-dia.'], B1: ['Le mercredi, il n’y a pas école le soir, alors les enfants du quartier viennent manger ici.', 'Na quarta não tem aula no fim do dia, então as crianças do bairro vêm comer aqui.'] }, 'dia:qua'),
-    lu({ A1: ['Jeudi, c’est le jour du fruit.', 'Quinta é o dia da fruta.'], A2: ['Le jeudi, c’est le jour des fruits : un plat simple et bon.', 'Na quinta é o dia das frutas: um prato simples e bom.'], B1: ['Le jeudi, c’est le jour des fruits chauds : les gens du marché arrivent avec une faim terrible.', 'Na quinta é o dia das frutas quentes: o pessoal da feira chega com uma fome terrível.'] }, 'dia:qui'),
+    lu({ A1: ['Jeudi, c’est le jour des fruits.', 'Quinta é o dia das frutas.'], A2: ['Le jeudi, c’est le jour des fruits : un plat simple et bon.', 'Na quinta é o dia das frutas: um prato simples e bom.'], B1: ['Le jeudi, c’est le jour des fruits chauds : les gens du marché arrivent avec une faim terrible.', 'Na quinta é o dia das frutas quentes: o pessoal da feira chega com uma fome terrível.'] }, 'dia:qui'),
     lu({ A1: ['Vendredi soir, tout le monde vient dîner.', 'Sexta à noite, todo mundo vem jantar.'], A2: ['Le vendredi soir, tout le quartier vient dîner : il faut arriver tôt.', 'Na sexta à noite, o bairro inteiro vem jantar: é preciso chegar cedo.'], B1: ['Le vendredi soir, tout le quartier vient dîner ici, alors il vaut mieux réserver une table.', 'Na sexta à noite, o bairro inteiro vem jantar aqui, então é melhor reservar uma mesa.'] }, 'dia:sex'),
     lu({ A1: ['Samedi, tarte flambée pour tout le monde !', 'Sábado, tarte flambée para todo mundo!'], A2: ['Le samedi, c’est tarte flambée pour tout le monde, même les voyageurs.', 'No sábado é tarte flambée para todo mundo, até para os viajantes.'], B1: ['Le samedi, le four ne s’arrête pas : tarte flambée pour tout le monde, voisins et voyageurs.', 'No sábado o forno não para: tarte flambée para todo mundo, vizinhos e viajantes.'] }, 'dia:sab'),
     lu({ A1: ['Dimanche, je mange avec ma famille.', 'Domingo, eu como com minha família.'], A2: ['Le dimanche, je ferme tôt et je mange avec ma famille.', 'No domingo, fecho cedo e como com minha família.'], B1: ['Le dimanche, je ferme après midi : c’est le seul repas de la semaine avec toute ma famille.', 'No domingo, fecho depois do meio-dia: é a única refeição da semana com a família toda.'] }, 'dia:dom'),
@@ -100,7 +108,7 @@ function cenas(n: Level): Dialog {
       lu({ A1: ['Bonjour ! Vous avez faim ce matin ?', 'Bom dia! Está com fome esta manhã?'], A2: ['Bonjour ! Vous avez déjà faim ce matin ?', 'Bom dia! Já está com fome esta manhã?'], B1: ['Bonjour ! Vous avez déjà faim ce matin, ou vous passez juste dire bonjour ?', 'Bom dia! Já está com fome esta manhã, ou só passou para dar um oi?'] }, 'periodo:manha'),
       lu({ A1: ['Bonjour ! Une table pour vous ?', 'Boa tarde! Uma mesa para você?'], A2: ['Bonjour ! Il reste une table près de la fenêtre.', 'Boa tarde! Sobrou uma mesa perto da janela.'], B1: ['Bonjour ! Il me reste justement une table près de la fenêtre, avec vue sur la cathédrale.', 'Boa tarde! Sobrou justamente uma mesa perto da janela, com vista para a catedral.'] }, 'periodo:tarde'),
       lu({ A1: ['Vous revenez ce soir ? Bonne soirée à vous !', 'Você volta hoje à noite? Boa noite para você!'], A2: ['Vous revenez dîner ce soir ? La salle sera pleine, mais on trouve une place.', 'Você volta para jantar hoje à noite? O salão vai estar cheio, mas a gente acha um lugar.'], B1: ['Vous revenez pour le dîner ce soir ? La salle sera pleine, mais pour vous, on trouve toujours une place.', 'Você volta para o jantar hoje à noite? O salão vai estar cheio, mas para você sempre achamos um lugar.'] }, ['periodo:tarde', 'dia:sex']),
-      lu({ A1: ['Comme d’habitude ? Je mets votre table.', 'O de sempre? Já ponho sua mesa.'], A2: ['Comme d’habitude ? Votre table près de la fenêtre est libre.', 'O de sempre? Sua mesa perto da janela está livre.'], B1: ['Comme d’habitude ? Votre table près de la fenêtre vous attend, je la garde pour vous.', 'O de sempre? Sua mesa perto da janela está esperando, eu guardo para você.'] }, 'lucie:habituee'),
+      lu({ A1: ['Comme d’habitude ? Votre table est prête.', 'O de sempre? Sua mesa está pronta.'], A2: ['Comme d’habitude ? Votre table près de la fenêtre est libre.', 'O de sempre? Sua mesa perto da janela está livre.'], B1: ['Comme d’habitude ? Votre table près de la fenêtre vous attend, je la garde pour vous.', 'O de sempre? Sua mesa perto da janela está esperando, eu guardo para você.'] }, 'lucie:habituee'),
       lu({ A1: ['Vous voilà ! Ça fait longtemps !', 'Aí está você! Faz tempo!'], A2: ['Vous voilà ! Ça fait longtemps, on parlait de vous.', 'Aí está você! Faz tempo, a gente falava de você.'], B1: ['Vous voilà enfin ! Ça faisait longtemps, toute la salle demandait de vos nouvelles.', 'Aí está você, enfim! Fazia tempo, o salão inteiro perguntava por você.'] }, 'ausente:3'),
       lu({ A1: ['Votre français est de plus en plus beau !', 'Seu francês está cada vez mais bonito!'], A2: ['Votre français est de plus en plus beau, on vous suit sans peine.', 'Seu francês está cada vez mais bonito, a gente acompanha sem esforço.'], B1: ['Votre français est de plus en plus beau : on vous suit sans peine, même quand la salle est pleine.', 'Seu francês está cada vez mais bonito: a gente acompanha sem esforço, mesmo com o salão cheio.'] }, ['elo:fr:bronze', '!elo:fr:prata']),
       lu({ A1: ['Vous parlez comme un vrai client d’ici !', 'Você fala como um verdadeiro freguês daqui!'], A2: ['Vous parlez déjà comme un vrai client d’ici, bravo !', 'Você já fala como um verdadeiro freguês daqui, parabéns!'], B1: ['Vous parlez déjà comme un vrai client d’ici : bientôt, vous allez parler comme les anciens du quartier !', 'Você já fala como um verdadeiro freguês daqui: logo vai falar como os antigos do bairro!'] }, 'elo:fr:prata'),
@@ -119,7 +127,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Un croissant, s’il vous plaît.', 'Je voudrais un croissant, s’il vous plaît.', 'Est-ce que vous avez encore un croissant du matin ?'),
-        pt: 'Um croissant, por favor.',
+        pt: p(n, 'Um croissant, por favor.', 'Queria um croissant, por favor.', 'A senhora ainda tem algum croissant da manhã?'),
         ok: false,
         reply: [lu({
           A1: ['Un croissant ? C’est chez Madame Roux, en face !', 'Um croissant? É na Madame Roux, em frente!'],
@@ -129,7 +137,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Quel est le prix d’un repas ?', 'Combien coûte le repas du jour ?', 'Combien coûte le repas du jour, avec la boisson ?'),
-        pt: 'Quanto custa uma refeição?',
+        pt: p(n, 'Quanto custa uma refeição?', 'Quanto custa o prato do dia?', 'Quanto custa o prato do dia com bebida?'),
         ok: true,
         info: true,
         reply: [lu({
@@ -140,9 +148,9 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Une tarte flambée, s’il vous plaît.', 'Je voudrais une tarte flambée, s’il vous plaît.', 'Une tarte flambée bien chaude pour moi, s’il vous plaît.'),
-        pt: 'Uma tarte flambée, por favor.',
+        pt: p(n, 'Uma tarte flambée, por favor.', 'Queria uma tarte flambée, por favor.', 'Uma tarte flambée bem quente para mim, por favor.'),
         ok: true,
-        cost: 90,
+        cost: 900,
         producoes: ['Une tarte flambée, s’il vous plaît.', 'Je voudrais une tarte flambée.', 'Je prends une tarte flambée.'],
         set: ['lucie:habituee'],
         effect: 'fechar',
@@ -151,9 +159,9 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Un jus de pomme, s’il vous plaît.', 'Je voudrais un jus de pomme bien frais.', 'Juste un jus de pomme bien frais, s’il vous plaît.'),
-        pt: 'Um suco de maçã, por favor.',
+        pt: p(n, 'Um suco de maçã, por favor.', 'Queria um suco de maçã bem gelado.', 'Só um suco de maçã bem gelado, por favor.'),
         ok: true,
-        cost: 30,
+        cost: 300,
         producoes: ['Un jus de pomme, s’il vous plaît.', 'Je voudrais un jus de pomme.', 'Je prends un verre de jus de pomme.'],
         set: ['lucie:habituee'],
         effect: 'fechar',
@@ -170,7 +178,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Rien aujourd’hui, merci. À demain !', 'Je passe juste dire bonjour. À demain !', 'Je ne prends rien aujourd’hui, je passais juste vous dire bonjour.'),
-        pt: 'Nada hoje, obrigado. Até amanhã!',
+        pt: p(n, 'Nada hoje, obrigado. Até amanhã!', 'Só passei para dar um oi. Até amanhã!', 'Não vou levar nada hoje, só passei para cumprimentá-la.'),
         ok: true,
         producoes: ['Bonjour Lucie, à demain !', 'Rien aujourd’hui, merci.'],
         effect: 'fechar',
@@ -194,24 +202,22 @@ function cenas(n: Level): Dialog {
         reply: [lu({ A1: ['Non, ça, on le boit ! Le plat ?', 'Não, isso a gente bebe! E o prato?'], A2: ['Non, ça, c’est pour boire ! Je parle du plat chaud.', 'Não, isso é de beber! Estou falando do prato quente.'], B1: ['Non, ça, c’est pour boire ! Je parle du plat chaud, celui qui sort du four.', 'Não, isso é de beber! Estou falando do prato quente, o que sai do forno.'] })],
       },
       {
-        de: 'Une … , s’il vous plaît.',
+        de: 'Une…, s’il vous plaît.',
         pt: 'Uma …, por favor.',
         ok: true,
-        cost: 90,
+        cost: 900,
         producoes: ['Une tarte flambée, s’il vous plaît.', 'Une tarte flambée.', 'Je voudrais une tarte flambée.', 'Je prends une tarte flambée.', 'Bonjour, une tarte flambée, s’il vous plaît.'],
         set: ['lucie:habituee', 'lucie:sans-aide'],
+        setIfDemonstrated: ['lucie:sans-aide'],
         effect: 'fechar',
         reward: { item: 'tarte-flambee' },
-        reply: [lu({ A1: ['Oui, une tarte flambée ! Très bien !', 'Sim, uma tarte flambée! Muito bem!'], A2: ['Oui, une tarte flambée ! Vous avez trouvé tout seul !', 'Sim, uma tarte flambée! Você achou sozinho, parabéns!'], B1: ['Oui, exactement, une tarte flambée ! Vous l’avez trouvée sans aucune aide !', 'Sim, exatamente, uma tarte flambée! Você achou sem ajuda nenhuma, parabéns!'] })],
+        reply: [lu({ A1: ['Oui, une tarte flambée ! Très bien !', 'Sim, uma tarte flambée! Muito bem!'], A2: ['Oui, une tarte flambée ! Bon repas et à demain !', 'Sim, uma tarte flambée! Boa refeição e até amanhã!'], B1: ['Oui, exactement, une tarte flambée ! Elle sort du four, bon repas !', 'Sim, exatamente, uma tarte flambée! Ela saiu do forno, boa refeição!'] })],
       },
       {
         de: 'Je ne sais plus.',
         pt: 'Não lembro mais.',
         ok: true,
-        cost: 90,
-        set: ['lucie:habituee'],
         effect: 'fechar',
-        reward: { item: 'tarte-flambee' },
         reply: [lu({ A1: ['Ce n’est rien : une tarte flambée !', 'Não tem problema: uma tarte flambée!'], A2: ['Ce n’est rien : c’est une tarte flambée ! À demain !', 'Não tem problema: é uma tarte flambée! Até amanhã!'], B1: ['Ce n’est rien du tout : c’était la tarte flambée ! Demain, vous allez la trouver.', 'Não tem problema nenhum: era a tarte flambée! Amanhã você vai achar.'] })],
       },
     ],
@@ -227,20 +233,20 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Ici, on dîne à cinq heures ?', 'Alors, on dîne à cinq heures ici ?', 'Donc ici, le dîner est à cinq heures de l’après-midi ?'),
-        pt: 'Aqui se janta às cinco?',
+        pt: p(n, 'Aqui se janta às cinco?', 'Então, aqui se janta às cinco?', 'Então aqui o jantar é às cinco da tarde?'),
         ok: false,
         reply: [lu({ A1: ['Non ! À cinq heures, c’est pour les enfants.', 'Não! Às cinco é para as crianças.'], A2: ['Non, à cinq heures, les enfants prennent un fruit ! On dîne à huit heures.', 'Não, às cinco as crianças comem uma fruta! O jantar é às oito.'], B1: ['Non, à cinq heures, c’est le petit repas des enfants après l’école ! Le dîner, on le prend vers huit heures.', 'Não, às cinco é o lanchinho das crianças depois da escola! O jantar a gente faz por volta das oito.'] })],
       },
       {
         de: p(n, 'Et le matin, on mange quoi ?', 'Et le matin, qu’est-ce qu’on mange ?', 'Et le matin, qu’est-ce que les gens mangent en général ?'),
-        pt: 'E de manhã, o que se come?',
+        pt: p(n, 'E de manhã, o que se come?', 'E de manhã, o que se come?', 'E de manhã, o que as pessoas costumam comer?'),
         ok: true,
         info: true,
         reply: [lu({ A1: ['Du pain, un café, un fruit.', 'Pão, um café, uma fruta.'], A2: ['Du pain de chez Roux, un café et parfois un fruit.', 'Pão da Roux, um café e às vezes uma fruta.'], B1: ['En général, un peu de pain de chez Roux, un café au lait et parfois un fruit, pas plus.', 'Em geral, um pouco de pão da Roux, um café com leite e às vezes uma fruta, nada mais.'] })],
       },
       {
         de: p(n, 'Chez moi, on mange à midi aussi !', 'Chez moi aussi, le repas de midi est important.', 'Chez moi aussi, le repas de midi compte beaucoup, mais le dîner est plus tôt.'),
-        pt: 'Na minha casa também se come ao meio-dia!',
+        pt: p(n, 'Na minha casa também se come ao meio-dia!', 'Na minha casa a refeição do meio-dia também é importante.', 'Na minha casa o almoço também é importante, mas o jantar é mais cedo.'),
         ok: true,
         producoes: ['Chez moi, on mange à midi.', 'Le dîner est à huit heures.', 'J’aime le repas de midi.', 'Chez moi, c’est pareil.'],
         effect: 'fechar',
@@ -261,20 +267,20 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Vos enfants travaillent la nuit ?', 'Vos enfants travaillent ici la nuit ?', 'Vos enfants travaillent tard le soir avec vous ?'),
-        pt: 'Seus filhos trabalham à noite?',
+        pt: p(n, 'Seus filhos trabalham à noite?', 'Seus filhos trabalham aqui à noite?', 'Seus filhos trabalham até tarde com a senhora?'),
         ok: false,
         reply: [lu({ A1: ['La nuit ? Non ! Ils dorment, ils sont petits.', 'À noite? Não! Eles dormem, são pequenos.'], A2: ['La nuit ? Non, ils sont petits : ils aident juste après l’école.', 'À noite? Não, eles são pequenos: só ajudam depois da escola.'], B1: ['Le soir ? Non, ils sont encore petits : ils aident une heure après l’école, puis c’est l’heure des devoirs.', 'À noite? Não, eles ainda são pequenos: ajudam uma hora depois da escola, depois é hora da lição de casa.'] })],
       },
       {
         de: p(n, 'Quel âge ont vos enfants ?', 'Quel âge ont Louise et Marc ?', 'Louise et Marc vont à quelle école ?'),
-        pt: 'Quantos anos têm seus filhos?',
+        pt: p(n, 'Quantos anos têm seus filhos?', 'Quantos anos têm Louise e Marc?', 'Em que escola Louise e Marc estudam?'),
         ok: true,
         info: true,
         reply: [lu({ A1: ['Louise a neuf ans, Marc sept.', 'A Louise tem nove anos, o Marc sete.'], A2: ['Louise a neuf ans, Marc sept. Leur école est dans la rue d’à côté.', 'A Louise tem nove anos, o Marc sete. A escola deles é na rua ao lado.'], B1: ['Louise a neuf ans et Marc sept ; ils vont à l’école de la rue d’à côté, celle de Bastien autrefois.', 'A Louise tem nove anos e o Marc sete; vão à escola da rua vizinha, a que era do Bastien.'] })],
       },
       {
         de: p(n, 'Ma famille aussi aime les grands repas.', 'Dans ma famille aussi, on mange tous ensemble.', 'Dans ma famille aussi, le repas du dimanche est sacré : tout le monde vient.'),
-        pt: 'Minha família também gosta de grandes refeições.',
+        pt: p(n, 'Minha família também gosta de grandes refeições.', 'Na minha família também comemos todos juntos.', 'Na minha família também, a refeição de domingo é sagrada: todos vêm.'),
         ok: true,
         producoes: ['Ma famille aime les grands repas.', 'Chez moi aussi, on mange ensemble.', 'J’aime manger avec mes amis.', 'Ma mère cuisine très bien.'],
         effect: 'fechar',
@@ -295,20 +301,20 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Je demande à Henri ?', 'Je vais demander à Henri, le bouquiniste ?', 'Vous voulez que je demande ça à Henri, à la table de livres ?'),
-        pt: 'Pergunto ao Henri?',
+        pt: p(n, 'Pergunto ao Henri?', 'Vou perguntar ao Henri, o livreiro?', 'A senhora quer que eu pergunte isso ao Henri, na banca de livros?'),
         ok: false,
         reply: [lu({ A1: ['Henri ? Il n’a pas de four ! Madame Roux.', 'O Henri? Ele não tem forno! A Madame Roux.'], A2: ['Henri ? Il vend des livres, pas du pain ! Il faut demander à Madame Roux.', 'O Henri? Ele vende livros, não pão! Tem que pedir à Madame Roux.'], B1: ['Henri ? Il a beaucoup de livres mais aucun four ! Non, c’est Madame Roux, à la boulangerie.', 'O Henri? Ele tem muitos livros mas nenhum forno! Não, é a Madame Roux, na padaria.'] })],
       },
       {
         de: p(n, 'Le four doit être très chaud ?', 'Pourquoi le four du pain est meilleur ?', 'Pourquoi le four du boulanger est-il meilleur pour la tarte ?'),
-        pt: 'O forno precisa estar muito quente?',
+        pt: p(n, 'O forno precisa estar muito quente?', 'Por que o forno de pão é melhor?', 'Por que o forno do padeiro é melhor para a tarte?'),
         ok: true,
         info: true,
         reply: [lu({ A1: ['Oui, très chaud ! Deux minutes, c’est fini.', 'Sim, muito quente! Dois minutos, pronto.'], A2: ['Oui, très chaud : en deux minutes, la tarte flambée est prête.', 'Sim, muito quente: em dois minutos a tarte fica pronta.'], B1: ['Parce qu’il est très chaud : en deux ou trois minutes, la pâte devient légère et le bord un peu noir.', 'Porque é muito quente: em dois ou três minutos a massa fica leve e a borda um pouco escura.'] })],
       },
       {
         de: p(n, 'Oui ! Je vais voir Madame Roux.', 'Bien sûr, je vais demander à Madame Roux.', 'Avec plaisir, je passe tout de suite à la boulangerie demander le four.'),
-        pt: 'Sim! Vou ver a Madame Roux.',
+        pt: p(n, 'Sim! Vou ver a Madame Roux.', 'Claro, vou perguntar à Madame Roux.', 'Com prazer, passo agora mesmo na padaria para pedir o forno.'),
         ok: true,
         producoes: ['Oui, je vais voir Madame Roux.', 'Je demande le four pour dimanche.', 'D’accord, je passe à la boulangerie.'],
         set: ['lucie:commande-roux'],
@@ -329,13 +335,13 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Le four est libre à six heures ?', 'Lucie peut venir à six heures, alors ?', 'Lucie peut donc utiliser le four dès six heures ?'),
-        pt: 'O forno está livre às seis?',
+        pt: p(n, 'O forno está livre às seis?', 'Então a Lucie pode vir às seis?', 'Então a Lucie pode usar o forno a partir das seis?'),
         ok: false,
         reply: [diz('roux', { A1: ['Non, six heures, c’est mon pain ! Dix heures.', 'Não, às seis é o meu pão! Às dez.'], A2: ['Non, à six heures, c’est mon pain ! Lucie vient à dix heures.', 'Não, às seis é o meu pão! A Lucie vem às dez.'], B1: ['Non, à six heures le four est plein de pain ! Lucie peut venir à dix heures, pas avant.', 'Não, às seis o forno está cheio de pão! A Lucie pode vir às dez, não antes.'] })],
       },
       {
         de: p(n, 'Merci ! Je dis dix heures à Lucie.', 'Merci ! Je vais dire dix heures à Lucie.', 'Merci beaucoup ! Je retourne dire à Lucie que le four est à elle à dix heures.'),
-        pt: 'Obrigado! Digo dez horas à Lucie.',
+        pt: p(n, 'Obrigado! Digo dez horas à Lucie.', 'Obrigado! Vou dizer dez horas à Lucie.', 'Muito obrigado! Vou voltar para dizer à Lucie que o forno é dela às dez.'),
         ok: true,
         producoes: ['Merci, je dis dix heures à Lucie.', 'Le four est libre à dix heures.', 'Je vais voir Lucie.'],
         effect: 'fechar',
@@ -355,13 +361,13 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Non, elle ferme dimanche.', 'Elle dit que le four est fermé dimanche.', 'Elle préfère garder son four fermé le dimanche.'),
-        pt: 'Não, ela fecha no domingo.',
+        pt: p(n, 'Não, ela fecha no domingo.', 'Ela diz que o forno fica fechado no domingo.', 'Ela prefere manter o forno fechado no domingo.'),
         ok: false,
         reply: [lu({ A1: ['Vraiment ? Je crois qu’elle a dit oui !', 'Sério? Acho que ela disse sim!'], A2: ['Vraiment ? Je l’ai vue sourire tout à l’heure, elle a dit oui !', 'Sério? Eu a vi sorrir agora há pouco, ela disse sim!'], B1: ['Vraiment ? Pourtant je l’ai vue sourire par la fenêtre : je suis sûre qu’elle a dit oui.', 'Sério? Mas eu a vi sorrir pela janela: tenho certeza de que ela disse sim.'] })],
       },
       {
         de: p(n, 'Oui ! Le four est libre à dix heures.', 'Oui ! Vous avez le four à dix heures, après le pain.', 'Oui ! Le four est à vous dimanche à dix heures, juste après le pain.'),
-        pt: 'Sim! O forno está livre às dez.',
+        pt: p(n, 'Sim! O forno está livre às dez.', 'Sim! A senhora tem o forno às dez, depois do pão.', 'Sim! O forno é seu no domingo às dez, logo depois do pão.'),
         ok: true,
         producoes: ['Oui, le four est libre à dix heures.', 'Madame Roux est d’accord.', 'Dimanche à dix heures, après le pain.'],
         effect: 'fechar',
@@ -385,20 +391,20 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Oui, je cherche la tour Eiffel.', 'Oui, où est la tour Eiffel, s’il vous plaît ?', 'Oui, est-ce que la tour Eiffel est loin d’ici ?'),
-        pt: 'Sim, procuro a Torre Eiffel.',
+        pt: p(n, 'Sim, procuro a Torre Eiffel.', 'Sim, onde fica a Torre Eiffel, por favor?', 'Sim, a Torre Eiffel fica longe daqui?'),
         ok: false,
         reply: [ba({ A1: ['La tour Eiffel ? Elle est à Paris !', 'A Torre Eiffel? Ela fica em Paris!'], A2: ['La tour Eiffel ? Elle est à Paris, à deux heures de train !', 'A Torre Eiffel? Fica em Paris, a duas horas de trem!'], B1: ['La tour Eiffel ? Elle est à Paris, à presque deux heures de train ! Ici, nous avons la cathédrale.', 'A Torre Eiffel? Fica em Paris, a quase duas horas de trem! Aqui temos a catedral.'] })],
       },
       {
         de: p(n, 'Vous habitez ici ?', 'Vous habitez sur la place ?', 'Vous habitez sur la place depuis longtemps ?'),
-        pt: 'O senhor mora aqui?',
+        pt: p(n, 'O senhor mora aqui?', 'O senhor mora na praça?', 'O senhor mora na praça há muito tempo?'),
         ok: true,
         info: true,
         reply: [ba({ A1: ['Oui, là, au troisième étage.', 'Sim, ali, no terceiro andar.'], A2: ['Oui, depuis toujours, au troisième étage, juste là.', 'Sim, desde sempre, no terceiro andar, bem ali.'], B1: ['Oui, depuis toujours, au troisième étage : de ma fenêtre, je vois la tour de la cathédrale.', 'Sim, desde sempre, no terceiro andar: da minha janela vejo a torre da catedral.'] })],
       },
       {
         de: p(n, 'Je cherche l’horloge de la cathédrale.', 'Je voudrais voir l’horloge de la cathédrale.', 'J’aimerais voir l’horloge : à quelle heure faut-il venir ?'),
-        pt: 'Procuro o relógio da catedral.',
+        pt: p(n, 'Procuro o relógio da catedral.', 'Queria ver o relógio da catedral.', 'Gostaria de ver o relógio: a que horas é preciso vir?'),
         ok: true,
         producoes: ['Je cherche l’horloge.', 'Où est l’horloge, s’il vous plaît ?', 'Je voudrais voir l’horloge de la cathédrale.'],
         effect: 'fechar',
@@ -419,13 +425,13 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Les apôtres passent à midi pile ?', 'Les apôtres passent à midi juste ?', 'Donc les apôtres passent exactement à midi ?'),
-        pt: 'Os apóstolos passam ao meio-dia em ponto?',
+        pt: p(n, 'Os apóstolos passam ao meio-dia em ponto?', 'Os apóstolos passam ao meio-dia em ponto?', 'Então os apóstolos passam exatamente ao meio-dia?'),
         ok: false,
         reply: [diz('bastien', { A1: ['Non, à midi et demi ! Lisez bien.', 'Não, ao meio-dia e meia! Leia direito.'], A2: ['Non, à midi et demi : 12 h 30, c’est écrit sur la plaque !', 'Não, ao meio-dia e meia: 12h30, está escrito na placa!'], B1: ['Non, à midi et demi : l’horloge suit l’heure du soleil, qui a une demi-heure de retard ici.', 'Não, ao meio-dia e meia: o relógio segue a hora do sol, que aqui tem meia hora de atraso.'] })],
       },
       {
         de: p(n, 'Les apôtres passent à midi et demi.', 'Je reviens à midi et demi voir les apôtres.', 'Je reviendrai à midi et demi pour voir passer les apôtres.'),
-        pt: 'Os apóstolos passam ao meio-dia e meia.',
+        pt: p(n, 'Os apóstolos passam ao meio-dia e meia.', 'Volto ao meio-dia e meia para ver os apóstolos.', 'Voltarei ao meio-dia e meia para ver os apóstolos passarem.'),
         ok: true,
         producoes: ['À midi et demi, les apôtres passent.', 'Je reviens à midi et demi.', 'L’horloge, c’est à midi et demi.'],
         set: ['horloge:lue'],
@@ -447,20 +453,20 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Pour la Petite France, à droite ?', 'Donc, pour la Petite France, je prends à droite ?', 'Si je comprends bien, la Petite France, c’est à droite ?'),
-        pt: 'Para a Petite France, à direita?',
+        pt: p(n, 'Para a Petite France, à direita?', 'Então, para a Petite France, viro à direita?', 'Se entendi bem, a Petite France fica à direita?'),
         ok: false,
         reply: [ba({ A1: ['Non, à gauche ! À droite, c’est le musée.', 'Não, à esquerda! À direita é o museu.'], A2: ['Non, à gauche ! À droite, vous allez au musée, pas à l’eau.', 'Não, à esquerda! À direita você vai ao museu, não à água.'], B1: ['Non, à gauche ! À droite, vous arrivez au musée ; pour l’eau et les ponts, c’est à gauche.', 'Não, à esquerda! À direita você chega ao museu; para a água e as pontes, é à esquerda.'] })],
       },
       {
         de: p(n, 'Le tram coûte combien ?', 'Combien coûte un billet de tram ?', 'Combien coûte un billet de tram, et où est-ce qu’on l’achète ?'),
-        pt: 'Quanto custa o bonde?',
+        pt: p(n, 'Quanto custa o bonde?', 'Quanto custa uma passagem de bonde?', 'Quanto custa uma passagem de bonde e onde se compra?'),
         ok: true,
         info: true,
         reply: [ba({ A1: ['Deux euros. On achète le billet à l’arrêt.', 'Dois euros. Compra-se o bilhete na parada.'], A2: ['Deux euros environ. On achète le billet à l’arrêt, avant de monter.', 'Uns dois euros. Compra-se o bilhete na parada, antes de subir.'], B1: ['Environ deux euros : on achète le billet à la machine de l’arrêt, avant de monter, sinon c’est une amende.', 'Uns dois euros: compra-se o bilhete na máquina da parada, antes de subir, senão é multa.'] })],
       },
       {
         de: p(n, 'À gauche, puis tout droit. Merci !', 'Merci ! À gauche, puis tout droit jusqu’à l’eau.', 'Merci ! Je prends à gauche, puis tout droit jusqu’aux ponts.'),
-        pt: 'À esquerda, depois reto. Obrigado!',
+        pt: p(n, 'À esquerda, depois reto. Obrigado!', 'Obrigado! À esquerda, depois em frente até a água.', 'Obrigado! Viro à esquerda, depois sigo em frente até as pontes.'),
         ok: true,
         producoes: ['À gauche, puis tout droit.', 'Je prends le tram derrière la cathédrale.', 'La gare, c’est tout droit.', 'Merci, je prends à gauche.'],
         effect: 'fechar',
@@ -481,20 +487,20 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Vous étiez boulanger ?', 'Vous avez travaillé à la boulangerie ?', 'Vous avez fait le même métier que Madame Roux ?'),
-        pt: 'O senhor era padeiro?',
+        pt: p(n, 'O senhor era padeiro?', 'O senhor trabalhou na padaria?', 'O senhor exerceu a mesma profissão da Madame Roux?'),
         ok: false,
         reply: [ba({ A1: ['Non, maître d’école ! Des enfants, pas du pain.', 'Não, professor! Crianças, não pão.'], A2: ['Non, maître d’école ! Je travaillais pour l’école, pas pour le pain.', 'Não, professor primário! Eu preparava aulas, não pão.'], B1: ['Non, maître d’école ! Je commençais tôt aussi, mais pour préparer des leçons, pas du pain.', 'Não, professor primário! Eu também acordava cedo, mas para preparar aulas, não pão.'] })],
       },
       {
         de: p(n, 'Votre équipe joue bien ?', 'Le Racing est une bonne équipe ?', 'Le Racing a déjà gagné quelque chose d’important ?'),
-        pt: 'O seu time joga bem?',
+        pt: p(n, 'O seu time joga bem?', 'O Racing é um bom time?', 'O Racing já ganhou algo importante?'),
         ok: true,
         info: true,
         reply: [ba({ A1: ['Parfois bien, parfois mal ! Mais je l’aime.', 'Às vezes bem, às vezes mal! Mas eu o amo.'], A2: ['Parfois bien, parfois mal ! En 1979, il a gagné le championnat.', 'Às vezes bem, às vezes mal! Em 1979, ganhou o campeonato.'], B1: ['Parfois bien, parfois mal, comme toutes les équipes ! Mais en 1979, le Racing a gagné le championnat de France.', 'Às vezes bem, às vezes mal, como todos os times! Mas em 1979 o Racing ganhou o campeonato francês.'] })],
       },
       {
         de: p(n, 'Moi aussi, j’aime le football !', 'Moi aussi, j’aime le football et les jeux de cartes.', 'Moi aussi, j’adore le football : au Brésil, c’est presque une religion !'),
-        pt: 'Eu também gosto de futebol!',
+        pt: p(n, 'Eu também gosto de futebol!', 'Também gosto de futebol e de jogos de cartas.', 'Também adoro futebol: no Brasil, é quase uma religião!'),
         ok: true,
         producoes: ['J’aime le football.', 'Moi aussi, j’aime les cartes.', 'Je joue au football avec mes amis.', 'Vous étiez maître d’école ?'],
         effect: 'fechar',
@@ -515,20 +521,20 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Kehl, c’est en Suisse ?', 'Kehl est une ville de Suisse ?', 'Kehl se trouve en Suisse, de l’autre côté du Rhin ?'),
-        pt: 'Kehl fica na Suíça?',
+        pt: p(n, 'Kehl fica na Suíça?', 'Kehl é uma cidade da Suíça?', 'Kehl fica na Suíça, do outro lado do Reno?'),
         ok: false,
         reply: [ba({ A1: ['Non, en Allemagne ! Juste après le pont.', 'Não, na Alemanha! Logo depois da ponte.'], A2: ['Non, en Allemagne ! Juste après le pont sur le Rhin.', 'Não, na Alemanha! Logo depois da ponte sobre o Reno.'], B1: ['Non, en Allemagne ! Kehl est juste après le pont sur le Rhin ; la Suisse, c’est plus au sud, vers Bâle.', 'Não, na Alemanha! Kehl fica logo depois da ponte sobre o Reno; a Suíça é mais ao sul, perto de Basileia.'] })],
       },
       {
         de: p(n, 'Vous parlez allemand aussi ?', 'Est-ce que vous parlez encore allemand ?', 'Est-ce que les gens d’ici parlent encore allemand ou alsacien ?'),
-        pt: 'O senhor fala alemão também?',
+        pt: p(n, 'O senhor fala alemão também?', 'O senhor ainda fala alemão?', 'As pessoas daqui ainda falam alemão ou alsaciano?'),
         ok: true,
         info: true,
         reply: [ba({ A1: ['Un peu ! Et la langue d’Alsace, au café.', 'Um pouco! E a língua da Alsácia (o alsaciano), no café.'], A2: ['Un peu ! Et la langue d’Alsace avec les anciens, au café.', 'Um pouco! E o alsaciano com os mais velhos, no café.'], B1: ['Un peu, oui ! Et je parle la langue d’Alsace avec les anciens au café, mais les jeunes le parlent de moins en moins.', 'Um pouco, sim! E falo alsaciano com os mais velhos no café, mas os jovens falam cada vez menos.'] })],
       },
       {
         de: p(n, 'Moi, je parle allemand et français !', 'Moi, j’apprends l’allemand et le français en voyage.', 'Moi, j’apprends les deux langues sur la route, d’une ville à l’autre.'),
-        pt: 'Eu falo alemão e francês!',
+        pt: p(n, 'Eu falo alemão e francês!', 'Aprendo alemão e francês viajando.', 'Aprendo as duas línguas na estrada, de cidade em cidade.'),
         ok: true,
         producoes: ['Je parle allemand et français.', 'J’apprends le français en voyage.', 'Je viens de Freiburg en train.', 'Je prends le tram jusqu’à Kehl.'],
         effect: 'fechar',
@@ -548,13 +554,13 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'À la gare, à midi.', 'À la gare, à midi pile.', 'Allez à la gare : ils passent à midi pile.'),
-        pt: 'Na estação, ao meio-dia.',
+        pt: p(n, 'Na estação, ao meio-dia.', 'Na estação, ao meio-dia em ponto.', 'Vá à estação: eles passam ao meio-dia em ponto.'),
         ok: false,
         reply: [ba({ A1: ['Non… Dans la cathédrale, à midi et demi !', 'Não… Na catedral, ao meio-dia e meia!'], A2: ['Non… Pas à la gare : dans la cathédrale, à midi et demi !', 'Não… Não na estação: na catedral, ao meio-dia e meia!'], B1: ['Non… Pas à la gare, mon ami : dans la cathédrale, devant l’horloge, à midi et demi !', 'Não… Não na estação, meu amigo: na catedral, diante do relógio, ao meio-dia e meia!'] })],
       },
       {
         de: p(n, 'Dans la cathédrale, à midi et demi !', 'Dans la cathédrale, devant l’horloge, à midi et demi.', 'Entrez dans la cathédrale : devant l’horloge, à midi et demi, les apôtres passent.'),
-        pt: 'Na catedral, ao meio-dia e meia!',
+        pt: p(n, 'Na catedral, ao meio-dia e meia!', 'Na catedral, diante do relógio, ao meio-dia e meia.', 'Entre na catedral: diante do relógio, ao meio-dia e meia, passam os apóstolos.'),
         ok: true,
         producoes: ['Dans la cathédrale, à midi et demi.', 'L’horloge est dans la cathédrale.', 'Les apôtres passent à midi et demi.', 'Venez à midi et demi.'],
         effect: 'fechar',
@@ -574,8 +580,8 @@ function cenas(n: Level): Dialog {
       ba({ A1: ['Bonjour ! Belle journée pour marcher, non ?', 'Bom dia! Belo dia para caminhar, não?'], A2: ['Bonjour ! Belle journée pour marcher en ville, vous ne trouvez pas ?', 'Bom dia! Belo dia para caminhar pela cidade, não acha?'], B1: ['Bonjour ! C’est une belle journée pour marcher en ville, vous ne trouvez pas ?', 'Bom dia! É um belo dia para caminhar pela cidade, não acha?'] }),
       ba({ A1: ['Un jus de pomme chez Lucie ? Je vous suis !', 'Um suco de maçã na Lucie? Eu vou junto!'], A2: ['On boit un jus de pomme chez Lucie ? Je vous suis !', 'Vamos tomar um suco de maçã na Lucie? Eu vou junto!'], B1: ['On va boire un jus de pomme chez Lucie ? Je vous suis, c’est le meilleur de la place.', 'Vamos tomar um suco de maçã na Lucie? Eu vou junto, é o melhor da praça.'] }, 'rev:jus de pomme'),
       ba({ A1: ['Ce soir, je vais au dîner chez Lucie.', 'Hoje à noite vou ao jantar na Lucie.'], A2: ['Ce soir, je vais au dîner chez Lucie, avec les voisins.', 'Hoje à noite vou ao jantar na Lucie, com os vizinhos.'], B1: ['Ce soir, je vais au dîner chez Lucie : chaque vendredi, les voisins se retrouvent autour de sa table.', 'Hoje à noite vou ao jantar na Lucie: toda sexta, os vizinhos se encontram em volta da mesa dela.'] }, 'rev:dîner'),
-      ba({ A1: ['La tarte flambée de Lucie ? La meilleure !', 'A tarte flambée da Lucie? A melhor!'], A2: ['La tarte flambée de Lucie est la meilleure de la ville.', 'A tarte flambée da Lucie é a melhor da cidade.'], B1: ['Depuis vingt ans, je n’ai jamais mangé une tarte flambée aussi fine que celle de Lucie.', 'Em quarenta anos, nunca comi uma tarte flambée tão fina quanto a da Lucie.'] }, 'rev:tarte flambée'),
-      ba({ A1: ['Henri m’a montré une gravure de Gutenberg.', 'O Henri me mostrou uma gravura de Gutenberg.'], A2: ['Henri m’a montré une vieille gravure de Gutenberg, très belle.', 'O Henri me mostrou uma gravura antiga de Gutenberg, muito bonita.'], B1: ['Henri m’a montré une vieille gravure de Gutenberg : il dit que vous l’avez aidé à la trouver.', 'O Henri me mostrou uma gravura antiga de Gutenberg: ele diz que você o ajudou a achá-la.'] }),
+      ba({ A1: ['La tarte flambée de Lucie ? La meilleure !', 'A tarte flambée da Lucie? A melhor!'], A2: ['La tarte flambée de Lucie est la meilleure de la ville.', 'A tarte flambée da Lucie é a melhor da cidade.'], B1: ['Depuis vingt ans, je n’ai jamais mangé une tarte flambée aussi fine que celle de Lucie.', 'Em vinte anos, nunca comi uma tarte flambée tão fina quanto a da Lucie.'] }, 'rev:tarte flambée'),
+      ba({ A1: ['Henri m’a montré une gravure de Gutenberg.', 'O Henri me mostrou uma gravura de Gutenberg.'], A2: ['Henri m’a montré une vieille gravure de Gutenberg, très belle.', 'O Henri me mostrou uma gravura antiga de Gutenberg, muito bonita.'], B1: ['Henri m’a montré une vieille gravure de Gutenberg : il la garde avec ses livres les plus anciens.', 'O Henri me mostrou uma gravura antiga de Gutenberg: ele a guarda junto de seus livros mais antigos.'] }),
       // Consequências cruzadas: Lucie, Roux e Théo.
       ba({ A1: ['Lucie dit que vous venez souvent chez elle.', 'A Lucie diz que você vai sempre à casa dela.'], A2: ['Lucie dit que vous êtes un client fidèle maintenant.', 'A Lucie diz que agora você é um freguês fiel.'], B1: ['Lucie dit que vous êtes devenu un client fidèle : chez elle, c’est le plus beau titre.', 'A Lucie diz que você virou um freguês fiel: na casa dela, é o título mais bonito.'] }, ['lucie:habituee', '!lucie:famille']),
       ba({ A1: ['Lucie m’a parlé de votre famille !', 'A Lucie me falou da sua família!'], A2: ['Lucie m’a parlé de votre famille et des grands repas.', 'A Lucie me falou da sua família e das grandes refeições.'], B1: ['Lucie m’a parlé de votre famille et de vos grands repas : vous avez le cœur d’ici.', 'A Lucie me falou da sua família e das suas grandes refeições: você tem o coração daqui.'] }, 'lucie:famille'),
@@ -594,24 +600,24 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Où est la mer, s’il vous plaît ?', 'Il y a la mer près d’ici ?', 'Est-ce qu’on peut aller à la mer à pied d’ici ?'),
-        pt: 'Onde fica o mar, por favor?',
+        pt: p(n, 'Onde fica o mar, por favor?', 'Tem mar perto daqui?', 'Dá para ir a pé até o mar daqui?'),
         ok: false,
         reply: [ba({ A1: ['La mer ? Non, ici c’est le Rhin !', 'O mar? Não, aqui é o Reno!'], A2: ['La mer ? Elle est très loin ! Ici, nous avons le Rhin et l’Ill.', 'O mar? Está muito longe! Aqui temos o Reno e o Ill.'], B1: ['La mer ? Elle est à plus de cinq cents kilomètres ! Ici, il faut se contenter du Rhin et de l’Ill.', 'O mar? Está a mais de quinhentos quilômetros! Aqui é preciso se contentar com o Reno e o Ill.'] })],
       },
       {
         de: p(n, 'Quelle heure est-il, s’il vous plaît ?', 'Pardon, vous avez l’heure ?', 'Pardon, vous auriez l’heure, s’il vous plaît ?'),
-        pt: 'Que horas são, por favor?',
+        pt: p(n, 'Que horas são, por favor?', 'Desculpe, o senhor tem as horas?', 'Desculpe, o senhor teria as horas, por favor?'),
         ok: true,
         info: true,
         reply: [ba({ A1: ['Regardez la cathédrale : l’horloge est là !', 'Olhe a catedral: o relógio está ali!'], A2: ['Regardez la tour : l’horloge de la cathédrale donne l’heure à toute la place.', 'Olhe a torre: o relógio da catedral dá a hora à praça inteira.'], B1: ['Regardez donc la tour : depuis des siècles, l’horloge de la cathédrale donne l’heure à toute la place.', 'Olhe a torre: há séculos o relógio da catedral dá a hora à praça inteira.'] })],
       },
       {
         de: p(n, 'Bonne journée, Bastien ! À demain.', 'Bonne journée, Bastien ! On se voit demain.', 'Bonne journée, Bastien ! Je repasse demain vous raconter ma journée.'),
-        pt: 'Bom dia, Bastien! Até amanhã.',
+        pt: p(n, 'Bom dia, Bastien! Até amanhã.', 'Tenha um bom dia, Bastien! A gente se vê amanhã.', 'Tenha um bom dia, Bastien! Amanhã passo para contar como foi meu dia.'),
         ok: true,
         producoes: ['Bonne journée, Bastien !', 'À demain, Bastien.', 'Je vais boire un jus de pomme chez Lucie.', 'J’aime la gravure de Gutenberg.'],
         effect: 'fechar',
-        reply: [ba({ A1: ['À demain ! Je reste sur la place.', 'Até amanhã! Fico na praça.'], A2: ['À demain ! Vous savez où me trouver : sur la place.', 'Até amanhã! Você sabe onde me encontrar: na praça.'], B1: ['À demain ! Vous savez où me trouver : sur la place, face à la cathédrale, comme toujours.', 'Até amanhã! Você sabe onde me encontrar: no meu banco, de frente para a catedral, como sempre.'] })],
+        reply: [ba({ A1: ['À demain ! Je reste sur la place.', 'Até amanhã! Fico na praça.'], A2: ['À demain ! Vous savez où me trouver : sur la place.', 'Até amanhã! Você sabe onde me encontrar: na praça.'], B1: ['À demain ! Vous savez où me trouver : sur la place, face à la cathédrale, comme toujours.', 'Até amanhã! Você sabe onde me encontrar: na praça, de frente para a catedral, como sempre.'] })],
       },
     ],
   }
@@ -629,6 +635,7 @@ export function ecosPraca(n: Level): { roux: Line[]; theo: Line[]; henri: Line[]
   const t = (who: string, x: Txt, cond: Line['if']): Line => ({ who, de: x[n][0], pt: x[n][1], if: cond })
   return {
     roux: [
+      t('roux', { A1: ['Le four est chaud dès le matin.', 'O forno está quente desde cedo.'], A2: ['Mon four est chaud dès le matin, avant l’arrivée des clients.', 'Meu forno está quente desde cedo, antes da chegada dos fregueses.'], B1: ['Je laisse le four bien chaud pour Lucie après le dernier pain du matin.', 'Deixo o forno bem quente para a Lucie depois do último pão da manhã.'] }, 'rev:four'),
       t('roux', { A1: ['Lucie fait la meilleure tarte flambée !', 'A Lucie faz a melhor tarte flambée!'], A2: ['Lucie fait la meilleure tarte flambée, et elle prend mon pain chaque jour.', 'A Lucie faz a melhor tarte flambée, e leva o meu pão todo dia.'], B1: ['Lucie fait la meilleure tarte flambée de la place, et je lui donne un peu de ma pâte à pain.', 'A Lucie faz a melhor tarte flambée da praça, e eu dou a ela um pouco da minha massa de pão.'] }, 'rev:tarte flambée'),
       t('roux', { A1: ['Un jus de pomme avec votre pain ?', 'Um suco de maçã com o seu pão?'], A2: ['Lucie m’apporte son jus de pomme : vous en voulez avec votre pain ?', 'A Lucie me traz o suco de maçã dela: quer com o seu pão?'], B1: ['Lucie m’apporte chaque semaine son jus de pomme : vous en voulez un verre avec votre pain ?', 'A Lucie me traz toda semana o suco de maçã dela: quer um copo com o seu pão?'] }, 'rev:jus de pomme'),
       t('roux', { A1: ['À midi et demi, l’horloge ! Allez voir !', 'Ao meio-dia e meia, o relógio! Vá ver!'], A2: ['N’oubliez pas l’horloge à midi et demi, c’est tout près.', 'Não esqueça o relógio ao meio-dia e meia, é bem perto.'], B1: ['N’oubliez pas l’horloge à midi et demi : même après cinquante ans, je m’arrête encore pour la regarder.', 'Não esqueça o relógio ao meio-dia e meia: mesmo depois de cinquenta anos, ainda paro para olhar.'] }, 'rev:horloge'),
@@ -644,9 +651,9 @@ export function ecosPraca(n: Level): { roux: Line[]; theo: Line[]; henri: Line[]
       t('theo', { A1: ['Bastien dit que tu connais la Petite France.', 'O Bastien diz que você conhece a Petite France.'], A2: ['Bastien m’a dit que tu connais déjà le chemin de la Petite France.', 'O Bastien me disse que você já conhece o caminho da Petite France.'], B1: ['Bastien m’a dit que tu connais déjà le chemin de la Petite France : viens m’y écouter un jour.', 'O Bastien me disse que você já conhece o caminho da Petite France: venha me ouvir lá um dia.'] }, 'bastien:quartiers'),
     ],
     henri: [
-      t('henri', { A1: ['Bastien m’a parlé de votre voyage.', 'O Bastien me falou da sua viagem.'], A2: ['Bastien m’a parlé de votre voyage entre deux langues.', 'O Bastien me falou da sua viagem entre duas línguas.'], B1: ['Bastien m’a parlé de votre voyage entre deux langues : Gutenberg aussi a vécu des deux côtés du Rhin.', 'O Bastien me falou da sua viagem entre duas línguas: Gutenberg também viveu dos dois lados do Reno.'] }, 'bastien:frontiere'),
+      t('henri', { A1: ['Bastien m’a parlé de ton voyage.', 'O Bastien me falou da sua viagem.'], A2: ['Bastien m’a parlé de ton voyage entre deux langues.', 'O Bastien me falou da sua viagem entre duas línguas.'], B1: ['Bastien m’a parlé de ton voyage entre deux langues : Gutenberg aussi a vécu des deux côtés du Rhin.', 'O Bastien me falou da sua viagem entre duas línguas: Gutenberg também viveu dos dois lados do Reno.'] }, 'bastien:frontiere'),
       t('henri', { A1: ['J’ai un vieux livre sur l’horloge.', 'Tenho um livro antigo sobre o relógio.'], A2: ['J’ai un vieux livre sur l’horloge, avec de belles gravures.', 'Tenho um livro antigo sobre o relógio, com belas gravuras.'], B1: ['J’ai un vieux livre sur l’horloge de Schwilgué, avec des gravures de chaque apôtre.', 'Tenho um livro antigo sobre o relógio de Schwilgué, com gravuras de cada apóstolo.'] }, 'rev:horloge'),
-      t('henri', { A1: ['Le tram passe près de ma table.', 'O bonde passa perto da minha mesa.'], A2: ['Le tram passe tout près de ma table de livres, vous savez.', 'O bonde passa bem perto da minha mesa de livros, sabe.'], B1: ['Le tram passe tout près de ma table de livres : les voyageurs descendent et achètent un livre pour la route.', 'O bonde passa bem perto da minha mesa de livros: os viajantes descem e compram um livro para a viagem.'] }, 'rev:tram'),
+      t('henri', { A1: ['Le tram passe près de ma table.', 'O bonde passa perto da minha mesa.'], A2: ['Le tram passe tout près de ma table de livres, tu sais.', 'O bonde passa bem perto da minha mesa de livros, sabe.'], B1: ['Le tram passe tout près de ma table de livres : les voyageurs descendent et achètent un livre pour la route.', 'O bonde passa bem perto da minha mesa de livros: os viajantes descem e compram um livro para a viagem.'] }, 'rev:tram'),
     ],
   }
 }

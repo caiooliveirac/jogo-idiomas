@@ -491,7 +491,7 @@ function validateCity(
       continue
     }
     try {
-      new RegExp(w.re, 'i')
+      new RegExp(w.re, 'iu')
     } catch (err) {
       errors.push({
         scope,
