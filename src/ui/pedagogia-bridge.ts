@@ -1,12 +1,14 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
+import { ORDERS } from '../content/encomendas/index.ts'
+import { restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, npcHasKnowledge, type Game } from '../core/game.ts'
 import { normalizeDiary } from '../core/diario.ts'
 import { destinations } from '../core/world.ts'
 import {
-  migrate, saveV, sanitizeCityProgress, hasCityProgressData,
-  type Assist, type ChoiceReason, type CityProgress, type SavedState,
+  migrate, saveV, sanitizeCityProgress, sanitizeTheoFlags, hasCityProgressData, normalizeOrdersMap,
+  type Assist, type ChoiceReason, type CityProgress, type OrderProgress, type SavedState,
   forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill,
 } from '../core/pedagogia.ts'
@@ -17,7 +19,7 @@ import {
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
-export type { ChallengeDef, ChoiceReason, CityProgress, SavedState } from '../core/pedagogia.ts'
+export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState } from '../core/pedagogia.ts'
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -207,7 +209,10 @@ export function cityProgressSummary(
 
 export function loadSavedMemory(raw: string | null, now = Date.now()): SavedState {
   const legacyLexicons = Object.fromEntries(Object.values(world.cities).map(c => [c.content.lang, c.content.lexicon]))
-  return migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  const mem = migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  const orders = restoreOrders(mem.orders, ORDERS)
+  if (Object.keys(orders).length) mem.orders = orders
+  return mem
 }
 
 export interface NpcChoiceStatus {
@@ -313,7 +318,7 @@ export function captureMemory(
       }
     }
     mem.world[cityKey] = {
-      flags: [...g.state.flags],
+      flags: sanitizeTheoFlags(g.state.flags),
       completedStorylets: [...g.state.completedStorylets],
       npcMemory: cloneNpcMemoryMap(g.state.npcMemory),
       ...(g.state.attemptedNodes.length ? { attemptedNodes: [...g.state.attemptedNodes] } : {}),
@@ -331,6 +336,9 @@ export function captureMemory(
   })
   if (hasCityProgressData(clean)) mem.progresso[cityKey] = clean
   else delete mem.progresso[cityKey]
+  const orders = normalizeOrdersMap(g.state.orders)
+  if (Object.keys(orders).length > 0) mem.orders = orders
+  else delete mem.orders
 }
 
 /**
@@ -340,9 +348,40 @@ export function captureMemory(
 export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
-  delete next.progresso[key]
+  const kept = sanitizeTheoFlags([
+    ...(next.progresso[key]?.flags ?? []),
+    ...(next.world?.[key]?.flags ?? []),
+  ]).filter(f => f === 'theo' || f.startsWith('theo:'))
+  if (kept.length) {
+    const previous = next.progresso[key]
+    const challengeId = 'strasbourg-theo-bis'
+    next.progresso[key] = sanitizeCityProgress({
+      flags: kept,
+      evidence: previous?.evidence.filter(e => e.challengeId === challengeId) ?? [],
+      challengeAssists: previous?.challengeAssists?.[challengeId]
+        ? { [challengeId]: previous.challengeAssists[challengeId] }
+        : {},
+      savedByChallenge: previous?.savedByChallenge[challengeId]
+        ? { [challengeId]: previous.savedByChallenge[challengeId] }
+        : {},
+      choiceReasons: previous?.choiceReasons[challengeId]
+        ? { [challengeId]: previous.choiceReasons[challengeId] }
+        : {},
+    })
+  } else {
+    delete next.progresso[key]
+  }
   if (next.world) {
-    delete next.world[key]
+    const prevWorld = next.world[key]
+    if (kept.length && prevWorld) {
+      next.world[key] = {
+        flags: kept,
+        completedStorylets: prevWorld.completedStorylets.filter(id => id === 'theo-encontro'),
+        npcMemory: prevWorld.npcMemory.theo ? { theo: structuredClone(prevWorld.npcMemory.theo) } : {},
+      }
+    } else {
+      delete next.world[key]
+    }
     if (Object.keys(next.world).length === 0) delete next.world
   }
   return next

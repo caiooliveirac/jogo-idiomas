@@ -108,5 +108,15 @@ export const rpg: RpgCatalog = {
       utility: 'Receita artesanal que combina pão da padaria com mel da região e gera afinidade no momento da fabricação.',
       routes: ['Fabricar como Gastrônomo ou Viajante combinando pão (Brezel/Laugenstange) e mel (Honig/Waldhonig)'],
     },
+    {
+      id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete',
+      utility: 'Pista do embrulho solicitado.',
+      routes: ['Vitrine de encomendas da Bäckerei Hug'],
+    },
+    {
+      id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca',
+      utility: 'Lembrança da entrega correta.',
+      routes: ['Retorno da encomenda da Bäckerei Hug'],
+    },
   ],
 }

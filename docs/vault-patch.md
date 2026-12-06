@@ -1,6 +1,6 @@
 # Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
 
-> **IMPORTANTE:** Vault real (`~/Idiomas/Idiomas`, Mac) **inacessível e não sincronizado**. No Mac, reconcilie os blocos sem sobrepor decisões nem duplicar linhas, rode `npm run peso` e remova o que entrou.
+> Vault do Mac inacessível e não sincronizado. Reconcilie os blocos, rode `npm run peso` e remova os já copiados.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
@@ -18,6 +18,7 @@
 
 ## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando
 ```markdown
+- Escala da rua: validar câmera no ombro e caminhada de 1,45 m/s no celular.
 - P-26 Evidência: 1 demonstrado só na 1ª tentativa sem ajuda; ajuda/nova tentativa = exposição; digitado ≠ fala. Rigor ok no preview?
 - P-27 Revisão: fila única em `vocab.ts`, SM-2 reduzido até auditar FSRS do legado `idiomas`. Curva e teto diário?
 - P-28 Ficha: "Personagem (nível, XP, profissão)" separado de "Idioma (6 skills)" + chips de previsão. Nomes e ordem?
@@ -33,7 +34,7 @@
 ## `specs/pedagogia.md` (≤ 1,6 KB)
 ```markdown
 # Spec — Núcleo pedagógico e validador
-Objetivo: escolher missão por interesse ou habilidade; RPG ≠ proficiência por idioma; vocabulário único; sem bloqueio CEFR; validação executável de conteúdo/custos. Contrato: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
+Missão por interesse/habilidade, RPG ≠ proficiência, vocabulário único, CEFR livre. Contratos: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
 Regras: previsão antes e evidência depois; ajuda/nova tentativa/conclusão = exposição (P-26); leitura ≠ escuta; escrita ≠ fala; A1/A2/B1 mudam suporte, não a cena; zero API paga em `src/`.
 Aceite:
 - `pedagogia.test.ts › percurso: dois desafios, previsão antes, evidência depois, vocabulário salvo`
@@ -42,11 +43,10 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-1-revisao-mundo.md` (≤ 1 KB)
+## `handoffs/2026-12-06-2-merge-main.md` (≤ 1 KB)
 ```markdown
-- Estado: #14 integrado; #44 revisou mission/21, ainda sem publicar.
-- Mudou: 8/4 opções, save Lena, FAQ/diário, rotas e profissões; gate #14 reconciliado.
-- Verificado: check/build, prova em 3 níveis e JSON integral.
-- Próximo: preview #7, agenda 30 dias, densidade/FPS #8.
-- Pendências: Mac/vault, legado #19, P-26..35.
+- #21/#75: mission/21 mesclada com main (câmera 3ª pessoa, escala 1,45 m/s, turista #60, encomendas #71).
+- Preservados: 8/4 opções livres, Guia/FAQ, Diário, profissões, procedência, save v3 (#47/#48), `?calibracao=1`.
+- Provas: `npm run check`, `npm run turista`, `npm run escala`, `npm run build` e `docs/evidencias/issue-47/verificacao.md`.
+- Pendências: vault no Mac, legado #19, validar câmera/1,45 m/s, encomendas e fluência no preview (P-26..35).
 ```

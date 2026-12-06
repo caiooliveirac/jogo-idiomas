@@ -15,8 +15,9 @@
   #topo { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
   #nivel { background: var(--acento); color: #fff; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
   #objetivo { background: rgba(251,245,234,.92); border: 1px solid var(--borda); padding: 6px 11px; border-radius: 10px; flex: 1; max-width: 460px; }
-  #fichaBtn, #missaoBtn { pointer-events: auto; background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+  #fichaBtn, #missaoBtn, #encomendasBtn { pointer-events: auto; background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; }
   #missaoBtn { background: var(--acento); }
+  #encomendasBtn { background: #4b3f72; }
   #som { pointer-events: auto; background: rgba(251,245,234,.92); border: 1px solid var(--borda); border-radius: 10px; padding: 6px 10px; }
   #rotulos { position: fixed; inset: 0; pointer-events: none; }
   .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
@@ -89,7 +90,7 @@
   #minimapa { position: fixed; left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--papel); box-shadow: 0 3px 12px rgba(60,40,20,.3); background: #e8d9c0; touch-action: none; }
   body[data-fase='dialogo'] #minimapa { display: none; }
   #estacao { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(420px, calc(100% - 150px)); background: var(--papel); border: 2px solid var(--borda); border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(60,40,20,.25); }
-  #estacao small { color: #7a6a5a; } .destinos { display: grid; gap: 6px; margin-top: 6px; } .destinos button { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 10px; } .destinos small { display: block; } .viagem { font-size: 18px; text-align: center; margin: 8px 0; } .erro { color: var(--acento); margin: 6px 0 0; }
+  #estacao small { color: #7a6a5a; } .destinos { display: grid; gap: 6px; margin-top: 6px; } .destinos button { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 10px; } .destinos button.com-pista { border-color: #4b3f72; background: #faf6ff; } .destinos small { display: block; } .estacao-pista { display: block; margin-top: 5px; padding: 5px 8px; border-radius: 8px; background: #efe9fa; color: #3a2f5c; font-size: 12px; } .viagem { font-size: 18px; text-align: center; margin: 8px 0; } .erro { color: var(--acento); margin: 6px 0 0; }
   #denovo.sec { background: #fff; color: var(--tinta); border: 2px solid var(--borda); }
 
   /* Vocabulário tocável, painel, missão e perfil por idioma (issue #3) */
@@ -260,31 +261,76 @@
   .destino.com-pista { border-color: var(--acento); background: #fff9f5; }
   .destino-meta, .destino-pista, .destino-nivel { display: block; font-size: 12px; color: #5a4b3d; }
 
+  /* Painel de encomendas orientadas a dados */
+  #encomenda { z-index: 18; }
+  #encomenda .card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow: auto; }
+  #encomenda .fechar { position: absolute; right: 10px; top: 10px; background: none; border: none; min-width: 44px; min-height: 44px; font-size: 18px; }
+  .encomenda-etapas { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 12px; font-size: 12px; }
+  .encomenda-etapas li { padding: 4px 10px; border-radius: 16px; background: #efe6d6; color: #6a5a4a; border: 1px solid var(--borda); }
+  .encomenda-etapas li.atual { background: #fff4ef; border-color: var(--acento); color: var(--acento); font-weight: 700; }
+  .encomenda-etapas li.feita { background: #e4f3e6; border-color: #82b588; color: #245c2d; font-weight: 700; }
+  .encomenda-carta { background: #fffdf7; border: 2px solid #c9b08a; border-radius: 14px; padding: 12px 14px; margin: 8px 0; }
+  .encomenda-carta.drawer { border-style: dashed; background: #fcf7eb; }
+  .encomenda-falante { margin: 0 0 6px; font-size: 14px; color: #5b4836; }
+  .encomenda-linha { margin: 6px 0; line-height: 1.45; }
+  .encomenda-linha .pt, .encomenda-legenda .pt { display: block; color: #7a6a5a; font-size: 13px; margin-top: 2px; }
+  .encomenda-destino { margin: 10px 0 4px; padding: 8px 10px; border-radius: 10px; background: #f2e8d4; font-size: 14px; }
+  .encomenda-aviso { margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: #e8f5e9; border: 1px solid #8bc091; color: #245c2d; font-weight: 600; font-size: 14px; }
+  .encomenda-erro { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: #fff4e0; border: 2px solid #d69833; }
+  .encomenda-erro strong { color: #8a5200; display: block; margin-bottom: 4px; }
+  .encomenda-barra-apoio { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .encomenda-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin: 10px 0; }
+  .encomenda-opcao { background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .encomenda-opcao.inspecionada { border-color: #4b3f72; background: #fcfaff; }
+  .encomenda-opcao.errada { border-color: #d69833; }
+  .encomenda-opcao-topo h3 { margin: 2px 0 0; font-size: 17px; }
+  .encomenda-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #7a6a5a; }
+  .encomenda-subtitulo { display: block; color: #7a6a5a; font-size: 12px; }
+  .encomenda-arte { border-radius: 10px; overflow: hidden; background: #f6ecd8; border: 1px solid #d8c6a8; }
+  .encomenda-svg { display: block; width: 100%; height: auto; max-height: 130px; }
+  .encomenda-inspecao { padding: 8px 10px; border-radius: 10px; background: #f5f0fb; border: 1px solid #cfc4e6; }
+  .encomenda-inspecao-titulo { margin: 0 0 4px; font-size: 12px; font-weight: 700; color: #4b3f72; }
+  .encomenda-opcao-acoes { display: grid; gap: 6px; margin-top: auto; }
+  .encomenda-opcao-acoes button small { display: block; font-weight: 400; color: #6a5a4a; font-size: 12px; }
+  .encomenda-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .encomenda-evidencias { display: grid; gap: 10px; margin-top: 12px; }
+  .encomendas-secao { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--borda); }
+  .encomendas-lista { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+  .encomenda-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
+  .encomenda-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
   @media (max-width: 768px), (pointer: coarse) {
     .alvo-toque { min-height: 44px; min-width: 44px; }
     .vocab-alvo.alvo-toque { padding: 8px 10px; margin: 2px 3px; border-radius: 10px; }
     .glosa { min-height: 44px; padding: 8px 6px; }
   }
-</style>
+.calibracao { position: fixed; top: 10px; left: 10px; width: min(24rem, calc(100% - 20px)); border-radius: 12px; padding: 10px 14px; background: var(--papel); color: var(--tinta); box-shadow: 0 2px 8px #352c2533 }
+  .calibracao h1 { margin: 0; font-size: 18px }
+  .calibracao p, .calibracao output { margin: 4px 0; font-size: 13px }
+  .calibracao output { display: block; font-variant-numeric: tabular-nums }
+  .calibracao button, .calibracao a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px }
+  .calibracao button { border: 0; border-radius: 7px; background: var(--acento); color: white; cursor: pointer }
+  </style>
 </head>
 <body>
 <canvas id="cena"></canvas>
 <div id="rotulos"></div>
-<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="missaoBtn" class="alvo-toque" hidden aria-label="Quadro da cidade e missões">Quadro</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
+<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="encomendasBtn" class="alvo-toque" hidden aria-label="encomendas">Encomendas</button><button id="missaoBtn" class="alvo-toque" hidden aria-label="Quadro da cidade e missões">Quadro</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
 <div id="avisos"></div>
 <canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
 <button id="guiaBtn" class="alvo-toque" hidden aria-label="Abrir Guia, FAQ e Diário">📘 Guia · Diário</button>
 <div id="ficha" class="tela" hidden></div>
 <div id="missao" class="tela" hidden></div>
 <div id="guia" class="tela" hidden></div>
+<div id="encomenda" class="tela" hidden></div>
 <div id="vocab-painel" hidden></div>
 <div id="estacao" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>
 <div id="balao" hidden></div>
 <div id="dialogo" hidden></div>
-<button id="acao" hidden>Pegar</button>
+<button id="acao" class="alvo-toque" hidden>Pegar</button>
 <div id="inicio" class="tela"></div>
 <div id="fim" class="tela" hidden></div>
-<script type="module" src="./src/main.ts"></script>
+<script type="module" src="./src/entry.ts"></script>
 </body>
 </html>

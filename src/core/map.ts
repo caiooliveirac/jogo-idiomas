@@ -1,12 +1,16 @@
 // Geometria do mapa e utilidades de caminho, sem render (T-03).
+import { furnishings } from './ambiente.ts'
+import { buildingSolids, type Side, type Solid } from './entrada.ts'
+import { escala } from './escala.ts'
 import type { Vec } from './types.ts'
 
-export interface Box { x: number; z: number; w: number; d: number; h: number; color: string; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' }
+export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' }
 export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco'; r?: number }
 
 export interface MapData {
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number }
   ground: string
+  street?: { x: number; z: number; w: number; d: number }
   boxes: Box[]
   props: Prop[]
   /** Canaleta principal até a bifurcação. */
@@ -56,12 +60,21 @@ export function distToPath(p: Vec, pts: Vec[]) {
   return best
 }
 
-const R = 0.4 // raio do personagem
+const R = escala.adulto.raioColisao
+const walls = new WeakMap<MapData, Solid[]>()
+function walkBarriers(m: MapData) {
+  let solids = walls.get(m)
+  if (!solids) {
+    solids = [...m.boxes.flatMap(buildingSolids), ...furnishings(m)].filter(s => s.bottom < escala.adulto.altura && s.top > 0)
+    walls.set(m, solids)
+  }
+  return solids
+}
 
 function blocked(m: MapData, p: Vec) {
   const b = m.bounds
   if (p.x < b.minX + R || p.x > b.maxX - R || p.z < b.minZ + R || p.z > b.maxZ - R) return true
-  for (const o of m.boxes) {
+  for (const o of walkBarriers(m)) {
     if (Math.abs(p.x - o.x) < o.w / 2 + R && Math.abs(p.z - o.z) < o.d / 2 + R) return true
   }
   for (const o of m.props) {

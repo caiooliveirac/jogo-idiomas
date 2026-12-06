@@ -53,7 +53,7 @@ export function botTick(g: Game, opt: BotOptions = {}) {
   }
   if (s.boat === 'fugindo' && s.flags.includes('ignorou')) {
     // passeia um pouco antes de mudar de ideia
-    if (s.t < 25) return setTarget(g, { x: 6, z: -16 })
+    if (s.closedNear === 'lena') return setTarget(g, { x: 6, z: -16 })
     return setTarget(g, s.lena)
   }
   if (s.boat === 'antes' && opt.padariaPrimeiro && !s.flags.includes('padaria')) return setTarget(g, g.map.anchors.hug)

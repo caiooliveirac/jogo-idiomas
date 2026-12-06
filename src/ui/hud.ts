@@ -4,6 +4,7 @@ import {
   CANONICAL_KNOWLEDGE, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, grab, hint,
   leaveConversation, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction, useGloss, visibleChoices,
 } from '../core/game.ts'
+import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
@@ -95,7 +96,7 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     <p class="sub">${levelPrompt}</p>
     <div class="levels">${LEVELS.map(l => `<button type="button" class="${opts.savedLevel === l ? 'on' : ''}" data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}${opts.savedLevel === l ? ' (nível salvo)' : ''}</small></button>`).join('')}</div>
     ${opts.hasProgress ? `<button type="button" class="inicio-novavisita alvo-toque" data-start-action="new-visit" data-l="${continueLevel}">Nova visita (rejogar ${esc(mainTitle)} mantendo perfil e vocabulário)</button>` : ''}
-    <p class="hint">Toque ou clique no chão para andar. Teclado: WASD ou setas; espaço pega ou empurra.</p>
+    <p class="hint">Toque no chão para andar. Arraste para olhar ao redor. No teclado, ande com WASD ou as setas e use espaço para pegar ou empurrar.</p>
   </div>`
 }
 
@@ -253,6 +254,8 @@ export interface HudPedagogyHooks {
   onShowEvidence(challengeId: string): void
   onDiaryChanged?(): void
   onNewVisit?: (g: Game) => void
+  orders?: readonly OrderDef[]
+  onOpenOrder?: (match: NearbyOrderMatch) => void
 }
 
 export interface Hud {
@@ -270,7 +273,13 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
 
-  $('#acao').onclick = () => { if (ref.current && !ped?.isBlocked()) grab(ref.current) }
+  let activeNearbyOrder: NearbyOrderMatch | null = null
+
+  $('#acao').onclick = () => {
+    if (!ref.current || ped?.isBlocked()) return
+    if (catchable(ref.current)) { grab(ref.current); return }
+    if (activeNearbyOrder && ped?.onOpenOrder) ped.onOpenOrder(activeNearbyOrder)
+  }
 
   function renderDialog(g: Game) {
     const s = g.state
@@ -481,9 +490,14 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       } else { box.hidden = true; lastShown = null }
 
       const c = catchable(g)
+      const nearOrder = !c && s.phase === 'explorar' && ped?.orders?.length
+        ? nearbyOrderPoint(g, ped.orders)
+        : null
+      activeNearbyOrder = nearOrder
       const btn = $('#acao')
-      btn.hidden = !c
+      btn.hidden = !c && !nearOrder
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
+      else if (nearOrder) btn.textContent = nearOrder.actionLabel
 
       const bar = $('#corrida')
       const real = s.phase === 'regata' ? s.race?.mine : s.boat === 'fugindo' && s.flags.includes('ajudando') ? s.boats.find(b => !b.decoy) : undefined
@@ -515,9 +529,10 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           })
           speak([line])
         }
-        bub.hidden = false
+        bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
 
+      const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
       const tags: [string, string, { x: number; z: number }, number][] = [
         ...g.map.labels.map(l => [`lbl:${l.text}`, l.text, l.at, 0.3] as [string, string, { x: number; z: number }, number]),
         ...g.city.npcs.filter(n => npcIsInteractive(g.city, n) || npcHasKnowledge(g, n.id)).map(n => {
@@ -526,6 +541,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           const text = aff > 0 ? `${baseName} ♥` : baseName
           return [`npc:${n.id}`, text, n.at, 2.3] as [string, string, { x: number; z: number }, number]
         }),
+        ...orderProps.map(p => [p.key, `📜 ${p.label}`, p.renderAt, 2.1] as [string, string, { x: number; z: number }, number]),
         ...(g.map.stations ?? []).map(st => [`st:${st.id}`, `🚉 ${st.label}`, st.at, 0.3] as [string, string, { x: number; z: number }, number]),
       ]
       if (g.city.lostItem) tags.push(['npc:lena', s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])
