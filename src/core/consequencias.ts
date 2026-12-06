@@ -4,6 +4,7 @@
 import type { CityContent, FlagCond, Level } from './types.ts'
 import { LEVELS } from './types.ts'
 import { ehRelogio } from './relogio.ts'
+import { ehRev } from './rev.ts'
 
 export interface Uso { cidade: string; nivel: Level; no: string; quem?: string; texto?: string }
 export interface FlagMapa { flag: string; grava: Uso[]; reage: Uso[]; motor: boolean; /** só o fim de uma conversa (`done`) grava esta flag */ fim?: boolean }
@@ -54,7 +55,7 @@ export function mapaConsequencias(cidades: CityContent[], flagsDoMotor: Set<stri
       for (const e of s.entries) for (const f of conds(e.if)) pega(f).reage.push({ cidade: c.id, nivel: 'A1', no: `spot:${s.id}`, quem: s.speaker })
     }
   }
-  return [...m.values()].filter(f => !ehRelogio(f.flag)).sort((a, b) => a.flag.localeCompare(b.flag))
+  return [...m.values()].filter(f => !ehRelogio(f.flag) && !ehRev(f.flag)).sort((a, b) => a.flag.localeCompare(b.flag))
 }
 
 /** Escolhas gravadas que ninguém lembra depois (nem conteúdo nem motor): consequência por escrever. */

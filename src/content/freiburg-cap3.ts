@@ -27,6 +27,9 @@ const ritual = (nivel: Level): Dialog[string] => ({
     { who: 'hug', de: 'Schön, dich zu sehen!', pt: 'Que bom te ver!', if: 'hug:du' },
     { who: 'hug', de: 'Wie immer?', pt: 'O de sempre?', if: 'hug:stammkunde' },
     { who: 'hug', de: nivel === 'A1' ? 'Was möchten Sie?' : 'Was darf es heute sein?', pt: 'O que vai ser hoje?', if: '!hug:stammkunde' },
+    // Palavras que o jogador já encontrou e ainda não lembrou sozinho voltam aqui (flags `rev:`, skill jogo-vocabulario).
+    { who: 'hug', if: 'rev:tüte', de: nivel === 'A1' ? 'Heute mit Tüte?' : 'Möchten Sie heute eine Tüte dazu?', pt: 'Hoje com saquinho?' },
+    { who: 'hug', if: 'rev:brot', de: nivel === 'A1' ? 'Das Brot ist noch warm!' : 'Das Brot ist heute noch ganz warm.', pt: 'O pão ainda está quentinho!' },
     ...novidade(nivel),
     // O que a padeira ouviu dos outros fios (memória que atravessa a cidade).
     { who: 'hug', if: 'lena:verdade', de: nivel === 'A1' ? 'Lena hat sich bei Jonas entschuldigt.' : 'Lena hat sich bei Jonas entschuldigt. Danke noch mal!', pt: 'A Lena pediu desculpas ao Jonas. Obrigada de novo!' },
@@ -42,6 +45,8 @@ const ritual = (nivel: Level): Dialog[string] => ({
     { de: 'Einen Nusszopf, bitte.', pt: 'Uma trança de nozes, por favor.', ok: true, cost: 220, producoes: ['Ich nehme einen Nusszopf.', 'Heute einen Nusszopf, bitte.'],
       set: ['hug:stammkunde'], effect: 'fechar', reward: { item: 'nusszopf' },
       reply: [{ who: 'hug', de: nivel === 'A1' ? 'Oh, heute ein Nusszopf! Bitte!' : 'Oh, heute einmal etwas Süßes! Bitte schön.', pt: 'Ah, hoje algo doce! Aqui está.' }] },
+    { de: 'Ja, eine Tüte, bitte.', pt: 'Sim, um saquinho, por favor.', if: 'rev:tüte', ok: true, info: true, producoes: ['Mit Tüte, bitte.', 'Ich brauche eine Tüte.'],
+      reply: [{ who: 'hug', de: 'Gern! Hier ist die Tüte.', pt: 'Claro! Aqui está o saquinho.' }] },
     { de: 'Heute nichts, danke.', pt: 'Hoje nada, obrigado.', ok: true, producoes: ['Nur schauen, danke.'], effect: 'fechar',
       reply: [{ who: 'hug', de: 'Kein Problem. Bis morgen!', pt: 'Sem problema. Até amanhã!' }] },
   ],

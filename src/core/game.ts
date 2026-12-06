@@ -2,6 +2,7 @@
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { proximoObjetivo } from './caderno.ts'
+import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
@@ -100,6 +101,8 @@ export interface State {
   interiorHistory: InteriorHistory
   /** Diálogo fechado perto deste alvo interno: não reabre até o jogador se afastar. */
   interiorClosedNear: string | null
+  /** Palavras que voltam hoje na boca dos moradores (`rev:<palavra>`); sorteadas na 1ª conversa do dia, não vão ao save. */
+  rev?: { dia: string; flags: string[] }
 }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
@@ -192,7 +195,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
 }
 
-const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f)))
 const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
@@ -397,6 +400,9 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   }
   s.target = null
   s.route = []
+  // Fica igual o dia inteiro: a fala que traz a palavra e a resposta que a pede valem juntas.
+  const hoje = diaDe(clock(s))
+  if (s.rev?.dia !== hoje) s.rev = { dia: hoje, flags: sortearRev(s.vocab, g.city, clock(s)) }
   show(g, [...prefix, ...node.lines.filter(l => has(s, l.if))])
 }
 
