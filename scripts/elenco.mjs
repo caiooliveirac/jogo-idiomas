@@ -15,6 +15,8 @@ import { escala } from '../src/content/escala.ts'
 
 const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder)
 L.register(() => ({ name: 'semTextura', loadTexture: () => Promise.resolve(new THREE.Texture()) }))
+// textura WebP (modelos leves do acervo) também não carrega no Node: o teste só mede malha e ossos
+L.register(() => ({ name: 'EXT_texture_webp', loadTexture: () => Promise.resolve(new THREE.Texture()) }))
 const carregar = n => new Promise((ok, e) => { const b = readFileSync(`public/modelos/${n}.glb`); L.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), '', ok, e) })
 
 /** Monta o personagem como `ator()` faz: altura em repouso = `altura`, pé em y = 0, clipes transferidos. */

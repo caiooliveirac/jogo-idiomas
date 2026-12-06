@@ -436,5 +436,380 @@
     0.005
    ]
   }
+ },
+ "mulher": {
+  "Walking_Woman": {
+   "rostoGraus": 18.8,
+   "pesGraus": 37,
+   "separacaoPernas": 0.085,
+   "peMaisBaixoM": [
+    0.001,
+    0.012
+   ]
+  },
+  "Idle_5": {
+   "rostoGraus": 5,
+   "pesGraus": 72.4,
+   "separacaoPernas": 0.304,
+   "peMaisBaixoM": [
+    -0.004,
+    -0.003
+   ]
+  },
+  "Idle_03": {
+   "rostoGraus": 103.9,
+   "pesGraus": 41.3,
+   "separacaoPernas": 0.223,
+   "peMaisBaixoM": [
+    -0.007,
+    0.004
+   ]
+  },
+  "Stand_and_Chat": {
+   "rostoGraus": 41.5,
+   "pesGraus": 51.9,
+   "separacaoPernas": 0.142,
+   "peMaisBaixoM": [
+    0.001,
+    0.004
+   ]
+  },
+  "Talk_with_Hands_Open": {
+   "rostoGraus": 8.1,
+   "pesGraus": 36,
+   "separacaoPernas": 0.176,
+   "peMaisBaixoM": [
+    0.002,
+    0.003
+   ]
+  },
+  "Wave_One_Hand": {
+   "rostoGraus": 12,
+   "pesGraus": 20.4,
+   "separacaoPernas": 0.099,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Agree_Gesture": {
+   "rostoGraus": 34.1,
+   "pesGraus": 40.6,
+   "separacaoPernas": 0.16,
+   "peMaisBaixoM": [
+    0.001,
+    0.005
+   ]
+  },
+  "Shrug": {
+   "rostoGraus": 16.3,
+   "pesGraus": 27.4,
+   "separacaoPernas": 0.135,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Listening_Gesture": {
+   "rostoGraus": 24.3,
+   "pesGraus": 58.6,
+   "separacaoPernas": 0.089,
+   "peMaisBaixoM": [
+    0.001,
+    0.008
+   ]
+  },
+  "Long_Breathe_and_Look_Around": {
+   "rostoGraus": 37.4,
+   "pesGraus": 36.1,
+   "separacaoPernas": 0.172,
+   "peMaisBaixoM": [
+    -0.002,
+    0.003
+   ]
+  },
+  "Checkout_Gesture": {
+   "rostoGraus": 14.6,
+   "pesGraus": 54.4,
+   "separacaoPernas": 0.156,
+   "peMaisBaixoM": [
+    0,
+    0.005
+   ]
+  },
+  "Female_Stand_Pick_Fruit_Basket": {
+   "rostoGraus": 53.5,
+   "pesGraus": 33.1,
+   "separacaoPernas": 0.12,
+   "peMaisBaixoM": [
+    0.001,
+    0.006
+   ]
+  },
+  "Female_Crouch_Pick_Fruit_Basket_Stand": {
+   "rostoGraus": 61.4,
+   "pesGraus": 32.7,
+   "separacaoPernas": 0.155,
+   "peMaisBaixoM": [
+    0.001,
+    0.017
+   ]
+  },
+  "Talk_Passionately": {
+   "rostoGraus": 11.9,
+   "pesGraus": 39.5,
+   "separacaoPernas": 0.152,
+   "peMaisBaixoM": [
+    -0.001,
+    0
+   ]
+  },
+  "Stand_and_Drink": {
+   "rostoGraus": 9.6,
+   "pesGraus": 22.5,
+   "separacaoPernas": 0.109,
+   "peMaisBaixoM": [
+    0.002,
+    0.003
+   ]
+  },
+  "Cheer_with_One_Hand_Up": {
+   "rostoGraus": 62.6,
+   "pesGraus": 27.3,
+   "separacaoPernas": 0.147,
+   "peMaisBaixoM": [
+    -0.001,
+    0.114
+   ]
+  },
+  "Female_Bend_Over_Pick_Up_Inspect": {
+   "rostoGraus": 109.4,
+   "pesGraus": 52,
+   "separacaoPernas": 0.1,
+   "peMaisBaixoM": [
+    0.001,
+    0.014
+   ]
+  },
+  "Headache_Relief": {
+   "rostoGraus": 34.4,
+   "pesGraus": 29.2,
+   "separacaoPernas": 0.113,
+   "peMaisBaixoM": [
+    0,
+    0.005
+   ]
+  },
+  "Texting_Walk_inplace": {
+   "rostoGraus": 21.7,
+   "pesGraus": 66.3,
+   "separacaoPernas": 0.088,
+   "peMaisBaixoM": [
+    -0.002,
+    0.012
+   ]
+  },
+  "Phone_Conversation": {
+   "rostoGraus": 28.3,
+   "pesGraus": 27.7,
+   "separacaoPernas": 0.148,
+   "peMaisBaixoM": [
+    -0.001,
+    0.003
+   ]
+  },
+  "Quick_Walk": {
+   "rostoGraus": 20.6,
+   "pesGraus": 117.9,
+   "separacaoPernas": 0.092,
+   "peMaisBaixoM": [
+    -0.002,
+    0.009
+   ]
+  },
+  "Confused_Scratch": {
+   "rostoGraus": 44.5,
+   "pesGraus": 46.9,
+   "separacaoPernas": 0.12,
+   "peMaisBaixoM": [
+    0,
+    0.005
+   ]
+  },
+  "Idle_6": {
+   "rostoGraus": 18.7,
+   "pesGraus": 48.4,
+   "separacaoPernas": 0.172,
+   "peMaisBaixoM": [
+    0,
+    0.001
+   ]
+  },
+  "Idle_8": {
+   "rostoGraus": 41,
+   "pesGraus": 72.7,
+   "separacaoPernas": 0.274,
+   "peMaisBaixoM": [
+    -0.002,
+    -0.001
+   ]
+  },
+  "Idle_02": {
+   "rostoGraus": 10.6,
+   "pesGraus": 40.9,
+   "separacaoPernas": 0.236,
+   "peMaisBaixoM": [
+    -0.008,
+    -0.007
+   ]
+  }
+ },
+ "homem": {
+  "Checkout_Gesture": {
+   "rostoGraus": 17.7,
+   "pesGraus": 48.6,
+   "separacaoPernas": 0.15,
+   "peMaisBaixoM": [
+    0,
+    0.001
+   ]
+  },
+  "Carry_Heavy_Object_Walk": {
+   "rostoGraus": 13.7,
+   "pesGraus": 46.7,
+   "separacaoPernas": 0.156,
+   "peMaisBaixoM": [
+    -0.001,
+    0.015
+   ]
+  },
+  "Confident_Strut": {
+   "rostoGraus": 25.7,
+   "pesGraus": 30.8,
+   "separacaoPernas": 0.073,
+   "peMaisBaixoM": [
+    -0.01,
+    0.005
+   ]
+  },
+  "Catching_Breath": {
+   "rostoGraus": 56,
+   "pesGraus": 45.4,
+   "separacaoPernas": 0.087,
+   "peMaisBaixoM": [
+    0.001,
+    0.012
+   ]
+  },
+  "Stand_and_Drink": {
+   "rostoGraus": 21.4,
+   "pesGraus": 25.4,
+   "separacaoPernas": 0.107,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Sit_Cross_Legged_on_Floor": {
+   "rostoGraus": 19.9,
+   "pesGraus": 69.5,
+   "separacaoPernas": 0.083,
+   "peMaisBaixoM": [
+    -0.017,
+    -0.017
+   ]
+  },
+  "Hand_on_Hip_Gesture": {
+   "rostoGraus": 39.6,
+   "pesGraus": 40.6,
+   "separacaoPernas": 0.116,
+   "peMaisBaixoM": [
+    0.001,
+    0.003
+   ]
+  },
+  "Phone_Call_Gesture": {
+   "rostoGraus": 61.2,
+   "pesGraus": 37.6,
+   "separacaoPernas": 0.136,
+   "peMaisBaixoM": [
+    -0.002,
+    0.001
+   ]
+  },
+  "Stand_and_Chat": {
+   "rostoGraus": 49.6,
+   "pesGraus": 45.2,
+   "separacaoPernas": 0.136,
+   "peMaisBaixoM": [
+    0.001,
+    0.004
+   ]
+  },
+  "Talk_Passionately": {
+   "rostoGraus": 22,
+   "pesGraus": 48.7,
+   "separacaoPernas": 0.149,
+   "peMaisBaixoM": [
+    -0.002,
+    -0.002
+   ]
+  },
+  "Finger_Wag_No": {
+   "rostoGraus": 88.3,
+   "pesGraus": 27.9,
+   "separacaoPernas": 0.096,
+   "peMaisBaixoM": [
+    0.001,
+    0.004
+   ]
+  },
+  "Idle_03": {
+   "rostoGraus": 26.7,
+   "pesGraus": 35.4,
+   "separacaoPernas": 0.216,
+   "peMaisBaixoM": [
+    -0.004,
+    0.006
+   ]
+  }
+ },
+ "crianca": {
+  "Jump_Rope": {
+   "rostoGraus": 18.6,
+   "pesGraus": 20.3,
+   "separacaoPernas": 0.06,
+   "peMaisBaixoM": [
+    0.001,
+    0.011
+   ]
+  },
+  "Kick_a_Soccer_Ball": {
+   "rostoGraus": 32.1,
+   "pesGraus": 15.8,
+   "separacaoPernas": 0.145,
+   "peMaisBaixoM": [
+    0,
+    0.007
+   ]
+  },
+  "Female_Crouch_Pick_Up_Place_Side": {
+   "rostoGraus": 80.3,
+   "pesGraus": 25.4,
+   "separacaoPernas": 0.094,
+   "peMaisBaixoM": [
+    0.003,
+    0.009
+   ]
+  },
+  "Confused_Scratch": {
+   "rostoGraus": 40.9,
+   "pesGraus": 39.5,
+   "separacaoPernas": 0.094,
+   "peMaisBaixoM": [
+    0,
+    0.007
+   ]
+  }
  }
 }

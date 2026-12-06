@@ -13,7 +13,7 @@ Vale para qualquer agente, de qualquer projeto ou thread, que mexa neste reposit
 - Não faça push em branch nem PR de outro agente. Precisa mudar algo de lá? Abra outro PR por cima da `main`.
 - Antes de começar, confira PRs abertos (`gh pr list`) e o último handoff para não refazer o que outro agente já fez.
 - Decisão que o jogador sente não trava a entrega: vira linha em `01-pendentes.md` no vault com a proposta usada.
-- Pediram ideias novas (de você ou de outra IA)? Siga [`.claude/skills/jogo-ideias/SKILL.md`](.claude/skills/jogo-ideias/SKILL.md): receitas e banco em `ideias.md` do vault, crivo de 8 perguntas, nada de issue sem o Caio.
+- Roteiro e narrativa: comece pelo `roteiro/inicio.md` do vault. Skills em `.claude/skills/` (qualquer IA lê o `SKILL.md`): `jogo-premissa` (premissa do herói e faíscas criativas; ler antes de criar), `jogo-ideias` (ideia nova, crivo, banco), `jogo-semana` (arco/semana jogável), `jogo-morador` (NPC e consequências), `jogo-playtest` (alguém jogou), `jogo-decidir` (pendências do Caio). Antes de ler conteúdo inteiro: `npm run fatia -- <npc>` e `npm run consequencias`.
 
 ## 3. Entregar = produção (decisão do Caio, 06/12/2026)
 - Sem `sem-merge` e sem esperar aprovação: `npm run check` verde → merge na `main` (squash) → o magalu publica sozinho em até 2 min (`deploy/auto-publicar.sh`, timer `jogo-idiomas-deploy`). Commit que falha no check não sobe; a versão anterior continua no ar.

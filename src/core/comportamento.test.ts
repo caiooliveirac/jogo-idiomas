@@ -18,7 +18,8 @@ const trechos = (linha: Gesto[]) => {
 
 describe('motor de comportamento dos personagens', () => {
   it('parado 2 min, ninguém fica sempre do mesmo jeito: ≥ 3 gestos, nunca o mesmo duas vezes seguidas, nenhum trecho > 10 s', () => {
-    for (const papel of ['heroi', 'lena'] as const) {
+    for (const papel of Object.keys(elenco) as (keyof typeof elenco)[]) {
+      if (papel === 'hug') continue // a Hug depende do lugar: teste próprio abaixo
       const { linha } = rodar(papel, papel, 120)
       const t = trechos(linha)
       expect(new Set(linha).size, papel).toBeGreaterThanOrEqual(3)
@@ -63,11 +64,11 @@ describe('motor de comportamento dos personagens', () => {
   })
 
   it('andando: correr só acima do limite do perfil; meia-volta curta não pisca para parado', () => {
-    const lena = rodar('lena', 'lena', 6, t => ({ velocidade: t < 3 ? 1.2 : 2.6 })).linha
-    expect(lena[Math.ceil(1 / quadro)]).toBe('saltitar')
-    expect(lena[Math.ceil(5 / quadro)]).toBe('correr')
+    const mia = rodar('mia', 'mia', 6, t => ({ velocidade: t < 3 ? 1.2 : 2.2 })).linha
+    expect(mia[Math.ceil(1 / quadro)]).toBe('saltitar')
+    expect(mia[Math.ceil(5 / quadro)]).toBe('correr')
     // velocidade 0 por 0,2 s no meio do passeio (vira de lado) mantém o andar
-    const meiaVolta = rodar('lena', 'lena', 4, t => ({ velocidade: t > 2 && t < 2.2 ? 0 : 1.2 })).linha
+    const meiaVolta = rodar('mia', 'mia', 4, t => ({ velocidade: t > 2 && t < 2.2 ? 0 : 1.2 })).linha
     expect(new Set(meiaVolta)).toEqual(new Set(['saltitar']))
   })
 })

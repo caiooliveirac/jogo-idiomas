@@ -9,8 +9,8 @@
       "id": "jonas",
       "who": "kind",
       "at": {
-        "x": 9,
-        "z": 9.4
+        "x": 13.5,
+        "z": 14.1
       },
       "color": "#4a7fd0",
       "scale": 0.62,
@@ -27,8 +27,8 @@
       "id": "hanna",
       "who": "hanna",
       "at": {
-        "x": 6,
-        "z": 5.4
+        "x": 9.5,
+        "z": 7.5
       },
       "color": "#c96f3b",
       "apron": "#f7efe0",
