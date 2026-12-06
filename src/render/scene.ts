@@ -12,8 +12,10 @@ import { buildingSolids, type Solid } from '../core/entrada.ts'
 import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
 import { animador, type Animar } from './animador.ts'
+import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
+import { novaAcao, type EstadoAcao } from '../core/acao.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
-import { elenco, type Papel } from '../content/elenco.ts'
+import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
@@ -35,6 +37,12 @@ export interface View {
   resize(): void
   pick(clientX: number, clientY: number): Vec | null
   project(p: Vec, y: number): { x: number; y: number; visible: boolean }
+  /** para onde o herói olha (unitário, plano do chão) */
+  frente(): Vec
+  /** duração do clipe que toca um gesto do herói (s), para a ação durar o mesmo que a animação */
+  duracaoGesto(g: Gesto): number | undefined
+  /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
+  acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number } }
 }
 
 function solidMesh(v: Solid, mat: THREE.Material) {
@@ -547,11 +555,14 @@ export function createView(
   // ditando posição, câmera e medidas, só fica invisível quando o modelo chega.
   let avatar: Ator | null = null
   let animarHeroi: Animar | null = null
+  let estiloAtual = -1
   const mente = comportamento('heroi', elenco.heroi.perfil)
+  const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 } }
+  let bike: Bicicleta | null = null, pedalador: Ciclista | null = null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
     avatar = a; scene.add(a.root)
-    animarHeroi = animador(a, elenco.heroi.gestos, sementeDe('heroi'))
+    animarHeroi = null // criado no primeiro quadro com o jeito de andar escolhido
     player.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
   })
   // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
@@ -642,6 +653,12 @@ export function createView(
 
   const view: View = {
     renderer,
+    acaoHeroi,
+    frente: () => ({ x: Math.sin(player.rotation.y), z: Math.cos(player.rotation.y) }),
+    duracaoGesto(g) {
+      const c = (elenco.heroi.gestos as Record<string, string[]>)[g]?.[0]
+      return c && avatar ? avatar.duracao(c) : undefined
+    },
     referenceFrame() {
       const foot = new THREE.Vector3(player.position.x, 0, player.position.z).project(camera)
       const top = new THREE.Vector3(player.position.x, escala.adulto.altura, player.position.z).project(camera)
@@ -685,10 +702,41 @@ export function createView(
         const v = player.position.distanceTo(antes) / Math.max(dt, 1e-3)
         avatar.root.position.copy(player.position); avatar.root.rotation.y = player.rotation.y
         avatar.root.visible = player.visible
+        const ac = acaoHeroi.estado
+        // jeito de andar escolhido pelo jogador: o clipe de `andar` muda e o animador é refeito
+        if (ac.estiloAndar !== estiloAtual || !animarHeroi) {
+          estiloAtual = ac.estiloAndar
+          const e = estilosAndar[estiloAtual % estilosAndar.length]
+          animarHeroi = animador(avatar, { ...elenco.heroi.gestos, andar: [e.clipe] }, sementeDe('heroi'))
+        }
         // andar, correr e, parado, o motor varia o gesto (respira, olha, coça a cabeça; na conversa, ouve e responde)
         const d = mente.decidir({ t: s.t, velocidade: v, conversando: s.phase === 'dialogo', distJogador: Infinity })
-        animarHeroi?.(d.gesto, v)
+        // ação do jogador manda: pulo, rolagem, gesto; na bicicleta, a pose vem do IK sobre o parado
+        let gesto: Gesto = d.gesto
+        if (ac.bicicleta) gesto = 'ocioso'
+        else if (ac.atual === 'pular') gesto = 'pular'
+        else if (ac.atual === 'rolar') gesto = 'rolar'
+        else if (ac.atual === 'gesto' && ac.gesto) gesto = ac.gesto as Gesto
+        animarHeroi(gesto, v)
         avatar.update(dt)
+        if (!ac.bicicleta) avatar.root.position.y += acaoHeroi.quadro.altura * (avatar.tem(elenco.heroi.gestos.pular[0]) ? 0 : 1)
+        // bicicleta: aparece sob o herói, rodas e pedivela giram com a distância, pernas e braços por IK
+        if (ac.bicicleta && !bike) {
+          bike = bicicleta(medidas(avatar.root)); scene.add(bike.grupo)
+          pedalador = ciclista(avatar.root)
+        }
+        if (bike) {
+          bike.grupo.visible = ac.bicicleta && avatar.root.visible
+          if (ac.bicicleta) {
+            bike.grupo.position.copy(player.position); bike.grupo.rotation.y = player.rotation.y
+            bike.rodar(player.position.distanceTo(antes))
+            bike.grupo.updateMatrixWorld(true)
+            const L = (p: THREE.Vector3) => bike!.grupo.localToWorld(p.clone())
+            const [pE, pD] = bike.pedais().map(L), [gE, gD] = bike.punhos().map(L)
+            pedalador?.posar({ selim: L(bike.selim()), pedais: [pE, pD], punhos: [gE, gD],
+              frente: new THREE.Vector3(Math.sin(player.rotation.y), 0, Math.cos(player.rotation.y)) })
+          }
+        }
       }
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()

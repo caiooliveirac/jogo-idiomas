@@ -12,6 +12,7 @@ export type Gesto =
   | 'pular' | 'saltitar' | 'brincar' | 'socorro' | 'birra'
   | 'telefone' | 'beber' | 'brindar' | 'inspecionar' | 'apregoar' | 'carregar' | 'cansado' | 'sentarChao'
   | 'pularCorda' | 'chutar' | 'agachar'
+  | 'pularCorrendo' | 'rolar' | 'reverencia' | 'dancar' | 'joinha'
 
 export interface Atividade {
   gesto: Gesto

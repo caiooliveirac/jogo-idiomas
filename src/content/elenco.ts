@@ -20,14 +20,20 @@ export const elenco = {
   heroi: {
     modelo: 'heroi_ele',
     altura: escala.adulto.altura,
-    clipes: ['anim/heroi'],
+    clipes: ['anim/heroi', 'anim/acoes'],
     gestos: {
       ocioso: ['Idle_02', 'Idle_03'],
       olhar: ['Long_Breathe_and_Look_Around'],
       cocar: ['Confused_Scratch'],
-      // o herói anda a 1,45 m/s: só o Quick_Walk (1,37 m/s natural) assenta o pé; os lentos ficam para quando ele desacelera
-      andar: ['Quick_Walk', 'Casual_Walk', 'Thoughtful_Walk'],
+      // andar padrão: o jeito escolhido em `estilosAndar` (o 1º é o padrão); aqui fica a reserva
+      andar: ['walking_2'],
       correr: ['Run_02'],
+      pular: ['Regular_Jump'],
+      pularCorrendo: ['Run_and_Jump'],
+      rolar: ['Roll_Dodge'],
+      reverencia: ['Gentlemans_Bow'],
+      dancar: ['Hip_Hop_Dance', 'Joyful_Dance_with_Hand_Sway'],
+      joinha: ['Half_Squat_with_Thumb_Up'],
       acenar: ['Big_Wave_Hello'],
       concordar: ['Agree_Gesture'],
       ombros: ['Shrug'],
@@ -383,6 +389,29 @@ export const elenco = {
     },
   },
 } satisfies Record<string, Papel>
+
+/**
+ * Jeitos de andar do herói (tecla T ou botão de gestos). O 1º é o padrão. `ritmo` × 1,45 m/s é a velocidade
+ * que o jogador anda nesse estilo, escolhida para o pé não patinar (o clipe toca entre 0,6× e 1,6×).
+ * Medida de "rebolado" em scripts/andar.mjs: o Quick_Walk (antigo padrão) rola a bacia 8,6° e gira o tronco 18,6°;
+ * o walking_2 fica em 6,8° e 7,8°.
+ */
+export const estilosAndar = [
+  { nome: 'normal', clipe: 'walking_2', ritmo: 1 },
+  { nome: 'tranquilo', clipe: 'Casual_Walk', ritmo: 0.62 },
+  { nome: 'apressado', clipe: 'Quick_Walk', ritmo: 1.1 },
+  { nome: 'orgulhoso', clipe: 'Proud_Strut', ritmo: 0.6 },
+] as const
+
+/** Gestos do herói que o jogador dispara (teclas 1–6 ou botão), na ordem do menu. */
+export const gestosHeroi = [
+  { gesto: 'acenar', rotulo: 'Acenar', tecla: '1' },
+  { gesto: 'joinha', rotulo: 'Joinha', tecla: '2' },
+  { gesto: 'reverencia', rotulo: 'Reverência', tecla: '3' },
+  { gesto: 'dancar', rotulo: 'Dançar', tecla: '4' },
+  { gesto: 'comemorar', rotulo: 'Comemorar', tecla: '5' },
+  { gesto: 'ombros', rotulo: 'Dar de ombros', tecla: '6' },
+] as const
 
 /** Clipes que ficam no ar por mais tempo (parado, andando, conversando) precisam olhar para a frente. */
 export const gestosLongos: Gesto[] = ['ocioso', 'andar', 'falar', 'ouvir']
