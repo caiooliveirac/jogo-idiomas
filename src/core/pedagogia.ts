@@ -232,6 +232,8 @@ export interface OrderProgress {
   clueAssists: Assist[]
   counterAssists: Assist[]
   audioVerified: { clue?: string; counter?: string }
+  /** Texto apresentado antes/depois do clipe invalida a modalidade somente-áudio. */
+  writtenSeen?: { clue?: boolean; counter?: boolean }
   rewarded: { clue?: boolean; counter?: boolean; return?: boolean }
   completedVariants: string[]
   lastWrongOptionId?: string
@@ -761,7 +763,8 @@ export function normalizeOrderProgress(raw: unknown, fallbackId?: string): Order
   const chosenOptionId = typeof o.chosenOptionId === 'string' ? o.chosenOptionId.trim() : ''
   const completedVariants = cleanStringList(o.completedVariants)
   const rawRewarded = o.rewarded && typeof o.rewarded === 'object' ? o.rewarded as Record<string, unknown> : {}
-  const stage: OrderStage = typeof o.stage === 'string' && ORDER_STAGES.includes(o.stage as OrderStage)
+  const validStage = typeof o.stage === 'string' && ORDER_STAGES.includes(o.stage as OrderStage)
+  const stage: OrderStage = validStage
     ? o.stage as OrderStage
     : chosenOptionId
       ? completedVariants.includes(variantId) ? 'concluida' : 'entregue'
@@ -772,6 +775,13 @@ export function normalizeOrderProgress(raw: unknown, fallbackId?: string): Order
   for (const side of ['clue', 'counter'] as const) {
     const id = rawAudio[side]
     if (typeof id === 'string' && id.trim()) audioVerified[side] = id.trim()
+  }
+  const writtenSeen: NonNullable<OrderProgress['writtenSeen']> = {}
+  const rawWritten = o.writtenSeen && typeof o.writtenSeen === 'object' ? o.writtenSeen as Record<string, unknown> : null
+  // Versões antigas desta fatia sempre exibiam texto; não se presume escuta.
+  for (const side of ['clue', 'counter'] as const) {
+    if (rawWritten?.[side] === true || (!rawWritten && stage !== 'nao-iniciada')) writtenSeen[side] = true
+    if (writtenSeen[side]) delete audioVerified[side]
   }
   const rewarded: OrderProgress['rewarded'] = {}
   for (const [i, side] of (['clue', 'counter', 'return'] as const).entries()) {
@@ -785,7 +795,7 @@ export function normalizeOrderProgress(raw: unknown, fallbackId?: string): Order
   const wrongAttempts = Math.max(count(o.wrongAttempts), count(o.mistakes), lastWrongOptionId ? 1 : 0)
   const assists = (value: unknown): Assist[] => {
     const list = cleanAssistList(value)
-    if (stage === 'pista-lida' && (!Array.isArray(value) || value.some(a => !ASSISTS.includes(a as Assist)))) {
+    if (stage === 'pista-lida' && (!validStage || !Array.isArray(value) || value.some(a => !ASSISTS.includes(a as Assist)))) {
       if (!list.includes('escolha-guiada')) list.push('escolha-guiada')
     }
     return list
@@ -793,10 +803,10 @@ export function normalizeOrderProgress(raw: unknown, fallbackId?: string): Order
   return {
     orderId, variantId, stage, inspectedOptions: cleanStringList(o.inspectedOptions),
     clueConsultCount: count(o.clueConsultCount), wrongAttempts, mistakes: wrongAttempts,
-    firstTry: o.firstTry === true && wrongAttempts === 0,
+    firstTry: validStage && o.firstTry === true && wrongAttempts === 0,
     deliveredFirstTry: o.deliveredFirstTry === true && wrongAttempts === 0,
     clueAssists: assists(o.clueAssists), counterAssists: assists(o.counterAssists),
-    audioVerified, rewarded, completedVariants, updatedAt: count(o.updatedAt),
+    audioVerified, writtenSeen, rewarded, completedVariants, updatedAt: count(o.updatedAt),
     ...(chosenOptionId ? { chosenOptionId } : {}),
     ...(lastWrongOptionId ? { lastWrongOptionId } : {}),
   }

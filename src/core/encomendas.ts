@@ -304,6 +304,7 @@ function defaultProgress(order: OrderDef, variantId: string, now: number): Order
     clueAssists: [],
     counterAssists: [],
     audioVerified: {},
+    writtenSeen: {},
     rewarded: {},
     completedVariants: [],
     updatedAt: now,
@@ -803,12 +804,15 @@ export function recordOrderTextPresented(g: Game, order: OrderDef, stage: 'clue'
   const list = stage === 'clue' ? prog.clueAssists : prog.counterAssists
   const before = list.length
   const hadAudio = Boolean(prog.audioVerified[stage])
+  const written = prog.writtenSeen ??= {}
+  const wasWritten = written[stage] === true
+  written[stage] = true
   delete prog.audioVerified[stage]
   if (g.state.level === 'A1' || g.city.tuning[g.state.level].gloss === 'sempre') {
     addUnique(list, 'glosa')
     if (stage === 'counter') addUnique(list, 'seta')
   }
-  if (hadAudio || list.length !== before) {
+  if (!wasWritten || hadAudio || list.length !== before) {
     prog.updatedAt = clock(g)
     g.state.memoryRevision++
     return true
@@ -825,7 +829,7 @@ function relevantAudioIds(order: OrderDef, progress: OrderProgress, level: Level
 
 function verifiedAudio(g: Game, order: OrderDef, prog: OrderProgress, stage: 'clue' | 'counter', audio?: OrderAudioContext): boolean {
   const id = prog.audioVerified[stage]
-  return Boolean(id && audio?.muted === false && audio.audioOnly === true &&
+  return Boolean(id && !prog.writtenSeen?.[stage] && audio?.muted === false && audio.audioOnly === true &&
     audio.availableAudioIds?.has(id) && relevantAudioIds(order, prog, g.state.level, stage).includes(id))
 }
 
@@ -844,7 +848,7 @@ export function recordOrderAudioPlayed(
 ): boolean {
   const prog = g.state.orders[order.id]
   if (!prog || prog.stage !== 'pista-lida') return false
-  if (audio.muted) return false
+  if (audio.muted || prog.writtenSeen?.[stage]) return false
   if (!clipIdPlayed || !audio.availableAudioIds?.has(clipIdPlayed)) return false
   if (audio.audioOnly !== true || !relevantAudioIds(order, prog, g.state.level, stage).includes(clipIdPlayed)) return false
   if (g.city.tuning[g.state.level].gloss === 'sempre') return false

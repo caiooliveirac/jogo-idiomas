@@ -7,7 +7,7 @@ import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import {
   chooseOption, confirmReturn, consultClue, consultOrderWord, inspectOption,
-  nearbyOrderPoint, orderPointPosition, orderRewardFlags, recordOrderAudioPlayed,
+  nearbyOrderPoint, orderPointPosition, orderRewardFlags, recordOrderAudioPlayed, recordOrderTextPresented,
   resetOrderForNextVariant, revealOrderGloss, startOrder,
 } from '../core/encomendas.ts'
 import { newGame, step, walkTo, type Game } from '../core/game.ts'
@@ -324,6 +324,32 @@ describe.each(scenarios)('revisão adversarial: $order.id', ({ order, clue, deta
     expect(chooseOption(g, order, order.options[0].id).ok).toBe(true)
     for (const lang of new Set([order.clueLang, order.counterLang])) {
       expect(getLangProfile(g.state.profile, lang).leitura).toMatchObject({ demonstrado: 0, exposicao: 1 })
+      expect(getLangProfile(g.state.profile, lang).escuta.demonstrado).toBe(0)
+    }
+  })
+
+  it('texto apresentado antes ou depois do recibo impede escuta; estágio ausente não prova autonomia', () => {
+    const fixture = structuredClone(order)
+    fixture.variants[0].clue.B1.lines[1].audioClipId = 'fixture-pista'
+    fixture.options[0].inspect.B1.audioClipId = 'fixture-detalhe'
+    const audio = { muted: false, audioOnly: true, availableAudioIds: new Set(['fixture-pista', 'fixture-detalhe']) }
+    const mem = loadSavedMemory(null)
+    let g = game(order.cluePoint.cityId, 'B1', mem)
+    startOrder(g, fixture)
+    recordOrderTextPresented(g, fixture, 'clue')
+    expect(recordOrderAudioPlayed(g, fixture, 'clue', 'fixture-pista', audio)).toBe(false)
+    expect(recordOrderAudioPlayed(g, fixture, 'counter', 'fixture-detalhe', audio)).toBe(true)
+    inspectOption(g, fixture, fixture.options[0].id)
+    expect(recordOrderAudioPlayed(g, fixture, 'counter', 'fixture-detalhe', audio)).toBe(false)
+    captureMemory(mem, g)
+    const broken = JSON.parse(JSON.stringify(mem))
+    delete broken.orders[order.id].stage
+    g = game(order.counterPoint.cityId, 'B1', loadSavedMemory(JSON.stringify(broken)))
+    expect(g.state.orders[order.id].writtenSeen).toEqual({ clue: true, counter: true })
+    expect(g.state.orders[order.id].variantId).toBe(order.variants[0].id)
+    expect(chooseOption(g, fixture, fixture.options[0].id, { audio }).evidences.every(ev => ev.skill === 'leitura' && !ev.firstTry)).toBe(true)
+    for (const lang of new Set([order.clueLang, order.counterLang])) {
+      expect(getLangProfile(g.state.profile, lang).leitura.demonstrado).toBe(0)
       expect(getLangProfile(g.state.profile, lang).escuta.demonstrado).toBe(0)
     }
   })
