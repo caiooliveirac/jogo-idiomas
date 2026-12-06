@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import * as THREE from 'three'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { elenco } from '../content/elenco.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
@@ -11,7 +11,7 @@ import { antiquarioWeberInterior, padariaHugInterior } from '../content/interior
 import { rpg } from '../content/rpg.ts'
 import { escala } from '../core/escala.ts'
 import { newGame } from '../core/game.ts'
-import { enterInterior, exitApproachPoint, exitInterior, interiorNpcPosition } from '../core/interiores.ts'
+import { enterInterior, exitApproachPoint, exitInterior, interiorNpcPosition, isInteriorBlocked, interiorWallSolids as coreWalls } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
 import { streetCamera } from './camera.ts'
 import {
@@ -24,6 +24,7 @@ import {
   interiorMoveToward,
   interiorWallSolids,
   resolveInteriorRoom,
+  resolveInteriorTheme,
   type InteriorDef,
 } from './interior.ts'
 import type { Ator } from './modelo.ts'
@@ -207,7 +208,7 @@ function makeFakeDeps() {
       root,
       atual: () => cur,
       tem: c => clipSet.has(c),
-      clipes: () => clipList,
+      clipes: () => clipList, duracao: () => 1,
       passo: c => (/walk/i.test(c) ? 1.15 : /run/i.test(c) ? 2.8 : undefined),
       gesto(clipe) {
         cur = clipe
@@ -246,8 +247,8 @@ function simulateInteriorCircuit(def: InteriorDef, waypoints: Vec[], width: numb
   const occluders = solids.map(solidBox)
   const rig = streetCamera(null, {
     solids,
-    distancia: def.id === 'padaria-hug' ? 2.55 : 2.45,
-    distanciaRetrato: def.id === 'padaria-hug' ? 2.85 : 2.75,
+    distancia: resolveInteriorTheme(def).cameraDistance,
+    distanciaRetrato: resolveInteriorTheme(def).cameraPortraitDistance,
     initialPos: waypoints[0],
     initialHeading: def.spawnHeading ?? Math.PI,
     ceilingY: room.h,
@@ -442,6 +443,10 @@ describe('carregamento sob demanda, isolamento rua ↔ interior e descarte', () 
     expect(bridge.interiors.stats().meshes).toBe(0)
     expect(enterPadaria.entry!.scene.root.parent).toBeNull()
     expect(enterWeber.entry!.scene.root.parent).toBeNull()
+    expect(streetRoot.visible).toBe(true)
+    expect(scene.background).toBe(streetBg)
+    expect(scene.fog).toBe(streetFog)
+    expect(bridge.sync({ interior: null }, { x: -4, z: 14.2 }, 16 / 9, player).entry).toBeNull()
   })
 
   it('marcadores discretos de entrada na rua diferenciam vestíbulo da padaria e fachada do casario no antiquário', () => {
@@ -704,11 +709,17 @@ describe('escala, câmera interna, teto, colisões e orçamento enxuto (desktop 
     })
     sc.dispose()
     for (const r of resolveModels) r(new THREE.Group())
+    const root = new THREE.Group()
+    const skinned = new THREE.SkinnedMesh()
+    skinned.bind(new THREE.Skeleton([new THREE.Bone()]))
+    skinned.skeleton.computeBoneTexture()
+    const freeSkeleton = vi.spyOn(skinned.skeleton, 'dispose')
+    root.add(skinned)
     resolveActor({
-      root: new THREE.Group(),
+      root,
       atual: () => 'Idle',
       tem: () => false,
-      clipes: () => [],
+      clipes: () => [], duracao: () => 1,
       passo: () => undefined,
       gesto() {},
       update() {},
@@ -716,6 +727,10 @@ describe('escala, câmera interna, teto, colisões e orçamento enxuto (desktop 
     await sc.ready()
     expect(sc.root.children).toHaveLength(0)
     expect(sc.stats().meshes).toBe(0)
+    expect(freeSkeleton).toHaveBeenCalledTimes(1)
+    expect(skinned.skeleton.boneTexture).toBeNull()
+    expect(root.parent).toBeNull()
+    expect(sc.npcs).toHaveLength(0)
   })
 
   it('normaliza formatos alternativos de map.interiors e g.state.interior e suporta porta em parede oeste', () => {
@@ -863,6 +878,7 @@ describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge d
     for (const [def, route] of [[padariaDef, padariaRoute], [weberDef, weberRoute]] as const) {
       for (const [w, h] of [[1280, 720], [390, 844]] as const) {
         const res = simulateInteriorCircuit(def, route, w, h)
+        console.info(`circuito real ${def.id} ${w}×${h}: ${JSON.stringify(res)}`)
         expect(res.outOfBounds, `real ${def.id} ${w}×${h} outOfBounds`).toBe(false)
         expect(res.hitCeiling, `real ${def.id} ${w}×${h} hitCeiling`).toBe(false)
         expect(res.blocked, `real ${def.id} ${w}×${h} blocked`).toBe(false)
@@ -934,4 +950,125 @@ describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge d
     expect(sceneSrc).toContain('(elenco as Record<string, Papel>)[n.id]')
     expect(interiorSrc).toContain('(elenco as Record<string, Papel>)[n.id]')
   })
+})
+
+describe('auditoria #133: colisão compartilhada e câmera com dados reais', () => {
+  it('paredes e colisores de caminhada do render coincidem com o núcleo em toda a planta (grade 5 cm)', () => {
+    const defs = extractMapInteriors(freiburgMapa)
+    for (const [i, core] of [padariaHugInterior, antiquarioWeberInterior].entries()) {
+      const def = defs[i]
+      const room = resolveInteriorRoom(def)
+      const walls = coreWalls(core).filter(s => s.bottom < core.height)
+      expect(interiorWallSolids(def)).toEqual(expect.arrayContaining(walls))
+      let mismatches = 0
+      for (let x = room.bounds.minX; x <= room.bounds.maxX; x += 0.05) {
+        for (let z = room.bounds.minZ; z <= room.bounds.maxZ; z += 0.05) {
+          if (isInteriorBlocked(core, { x, z }) !== interiorIsBlocked(def, { x, z })) mismatches++
+        }
+      }
+      expect(mismatches, core.id).toBe(0)
+    }
+  })
+
+  it('órbita a pitch máximo/mínimo contém centro e plano próximo da câmera em ambos os ambientes e aspectos', () => {
+    const defs = extractMapInteriors(freiburgMapa)
+    for (const [i, core] of [padariaHugInterior, antiquarioWeberInterior].entries()) {
+      const def = defs[i]
+      const room = resolveInteriorRoom(def)
+      const theme = resolveInteriorTheme(def)
+      const occluders = interiorCameraSolids(def).map(solidBox)
+      const positions = [core.exit.spawnAt, exitApproachPoint(core), ...core.fixtures.flatMap(f => f.interactAt ? [f.interactAt] : [])]
+      for (const aspect of [1280 / 720, 390 / 844]) {
+        for (const p of positions) {
+          const rig = streetCamera(null, {
+            solids: interiorCameraSolids(def), distancia: theme.cameraDistance,
+            distanciaRetrato: theme.cameraPortraitDistance, ceilingY: room.h,
+          })
+          rig.camera.aspect = aspect
+          rig.camera.updateProjectionMatrix()
+          for (const pitch of [-500, 500]) {
+            rig.snap(p, def.spawnHeading!)
+            rig.orbit(0, pitch)
+            for (let j = 0; j < 120; j++) {
+              rig.orbit((2 * Math.PI) / (120 * escala.camera.ganhoArrasteX), 0)
+              rig.follow(p, def.spawnHeading!, false, 1 / 30)
+              // Além do centro, medir os quatro cantos do near plane (NDC z = -1).
+              const samples = [
+                rig.camera.position,
+                ...[-1, 1].flatMap(x => [-1, 1].map(y => new THREE.Vector3(x, y, -1).unproject(rig.camera))),
+              ]
+              for (const v of samples) {
+                if (v.x < room.bounds.minX - 1e-6 || v.x > room.bounds.maxX + 1e-6 ||
+                    v.z < room.bounds.minZ - 1e-6 || v.z > room.bounds.maxZ + 1e-6 ||
+                    v.y <= 0 || v.y >= room.h || occluders.some(b => b.containsPoint(v))) {
+                  throw new Error(`${def.id} aspecto ${aspect} pitch ${pitch}, p=${JSON.stringify(p)}, câmera ${v.toArray()}`)
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  })
+
+  it('dispose libera buffers do esqueleto clonado sem descartar geometria e material compartilhados', async () => {
+    const geometry = new THREE.BoxGeometry()
+    const material = new THREE.MeshStandardMaterial()
+    const skinned = new THREE.SkinnedMesh(geometry, material)
+    skinned.bind(new THREE.Skeleton([new THREE.Bone()]))
+    skinned.skeleton.computeBoneTexture()
+    const root = new THREE.Group()
+    root.add(skinned)
+    const geoDispose = vi.spyOn(geometry, 'dispose')
+    const matDispose = vi.spyOn(material, 'dispose')
+    const skeletonDispose = vi.spyOn(skinned.skeleton, 'dispose')
+    const scene = buildInteriorScene(extractMapInteriors(freiburgMapa)[0], {
+      loadModel: async () => null,
+      loadActor: async () => ({
+        root, atual: () => 'Idle', tem: () => false, clipes: () => [], duracao: () => 1, passo: () => undefined, gesto() {}, update() {},
+      }),
+    })
+    await scene.ready()
+    expect(scene.npcs[0].ator?.root).toBe(root)
+    scene.dispose()
+    scene.dispose()
+    expect(skeletonDispose).toHaveBeenCalledTimes(1)
+    expect(skinned.skeleton.boneTexture).toBeNull()
+    expect(geoDispose).not.toHaveBeenCalled()
+    expect(matDispose).not.toHaveBeenCalled()
+    expect(scene.npcs).toHaveLength(0)
+    expect(scene.stats().meshes).toBe(0)
+  })
+})
+
+it('tema e estoque independem do ID; falha parcial de GLTF mantém apenas os pães provisórios faltantes', async () => {
+  const defs = extractMapInteriors({
+    ...freiburgMapa,
+    interiors: [
+      { ...padariaHugInterior, id: 'loja-a' },
+      { ...antiquarioWeberInterior, id: 'loja-b' },
+    ],
+  })
+  expect(resolveInteriorTheme(defs[0]).floorPattern).toBe('ladrilho')
+  expect(resolveInteriorTheme(defs[1]).id).toBe('antiquario')
+  const calls: string[] = []
+  const loadModel = async (name: string) => {
+    calls.push(name)
+    if (name === 'baker_basket') throw new Error('carga simulada indisponível')
+    const g = new THREE.Group()
+    g.name = 'model-brezel'
+    return g
+  }
+  const shop = buildInteriorScene(defs[0], { loadModel, loadActor: async () => null })
+  const other = buildInteriorScene(defs[1], { loadModel, loadActor: async () => null })
+  await Promise.all([shop.ready(), other.ready()])
+  expect(calls).toEqual(['hug_brezel', 'baker_basket'])
+  const counter = shop.root.getObjectByName('fixture:balcao:balcao-paes')!
+  expect(counter.getObjectByName('model-brezel')).toBeDefined()
+  const torus = counter.children.find(o => (o as THREE.Mesh).geometry?.type === 'TorusGeometry')!
+  const loaf = counter.children.find(o => (o as THREE.Mesh).geometry?.type === 'SphereGeometry')!
+  expect(torus.visible).toBe(false)
+  expect(loaf.visible).toBe(true)
+  shop.dispose()
+  other.dispose()
 })

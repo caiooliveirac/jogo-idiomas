@@ -14,12 +14,13 @@ export function createMinimap(
   const ctx = canvas.getContext('2d')!
   let scale = 1, cx = 0, cy = 0
   let f = forward()
+  let drawnSpace: ReturnType<typeof activeInterior> = null
   const toScreen = (p: Vec) => ({ x: -p.x * f.z + p.z * f.x, y: -p.x * f.x - p.z * f.z })
   const toWorld = (x: number, y: number) => ({ x: -x * f.z - y * f.x, z: x * f.x - y * f.z })
 
   canvas.addEventListener('pointerdown', e => {
     const g = getGame()
-    if (!g) return
+    if (!g || activeInterior(g) !== drawnSpace) return
     e.stopPropagation()
     const r = canvas.getBoundingClientRect()
     const x = (e.clientX - r.left) * (canvas.width / r.width), y = (e.clientY - r.top) * (canvas.height / r.height)
@@ -31,6 +32,7 @@ export function createMinimap(
     const { map: m, state: s } = g
     const W = canvas.width, H = canvas.height
     const inside = activeInterior(g)
+    drawnSpace = inside
     const b = inside ? interiorBounds(inside) : m.bounds
     const corners = [{ x: b.minX, z: b.minZ }, { x: b.maxX, z: b.minZ }, { x: b.minX, z: b.maxZ }, { x: b.maxX, z: b.maxZ }].map(toScreen)
     const minX = Math.min(...corners.map(c => c.x)), maxX = Math.max(...corners.map(c => c.x))

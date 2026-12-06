@@ -279,9 +279,19 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   $('#acao').onclick = () => {
     if (!ref.current || ped?.isBlocked()) return
     if (catchable(ref.current)) { grab(ref.current); return }
-    if (activeInteriorAct && ped?.onInteriorAction) { ped.onInteriorAction(activeInteriorAct); return }
-    if (activeNearbyPortal && ped?.onEnterInterior) { ped.onEnterInterior(activeNearbyPortal); return }
-    if (activeNearbyOrder && ped?.onOpenOrder) ped.onOpenOrder(activeNearbyOrder)
+    const g = ref.current
+    if (g.state.phase !== 'explorar') return
+    if (activeInterior(g)) {
+      if (activeInteriorAct) ped?.onInteriorAction?.(activeInteriorAct)
+      return
+    }
+    const portal = nearbyPortal(g)
+    if (portal) {
+      if (activeNearbyPortal?.interior.id === portal.interior.id) ped?.onEnterInterior?.(portal)
+      return
+    }
+    const order = ped?.orders?.length ? nearbyOrderPoint(g, ped.orders) : null
+    if (order && activeNearbyOrder?.order.id === order.order.id) ped?.onOpenOrder?.(order)
   }
 
   function renderDialog(g: Game) {

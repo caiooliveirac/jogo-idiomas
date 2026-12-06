@@ -16,6 +16,7 @@ import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
 import { createView } from './render/scene.ts'
+import { acoesHeroi } from './ui/acoes-heroi.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
@@ -147,6 +148,10 @@ const interiorCtrl = createInteriorController({
   container: document.querySelector('#interior-painel') as HTMLElement,
   onOpenVocab: openVocab,
   onPersist: () => saveState(ref.current),
+  onRevealGloss: () => {
+    const g = ref.current
+    if (g) useGloss(g, undefined, g.city.tuning[g.state.level].gloss === 'ajuda')
+  },
 })
 
 const orderCtrl = createOrderController({
@@ -485,6 +490,7 @@ else {
 }
 
 bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
+const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
@@ -502,24 +508,27 @@ addEventListener('keydown', e => {
   if (e.key.startsWith('Arrow')) e.preventDefault()
   keys.add(e.key.toLowerCase())
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
-    if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
-      if (activeInterior(ref.current)) {
-        const act = nearbyInteriorAction(ref.current)
-        if (act) executeInteriorAction(ref.current, act, interiorHost)
+    if (e.repeat) return
+    const g = ref.current
+    if (!grab(g) && g.state.phase === 'explorar') {
+      if (activeInterior(g)) {
+        const act = nearbyInteriorAction(g)
+        if (act) executeInteriorAction(g, act, interiorHost)
       } else {
-        const portal = nearbyPortal(ref.current)
+        const portal = nearbyPortal(g)
         if (portal) {
-          if (enterInterior(ref.current, portal.interior.id)) {
+          if (enterInterior(g, portal.interior.id)) {
             stopAudio()
-            saveState(ref.current)
+            saveState(g)
           }
         } else {
-          const match = nearbyOrderPoint(ref.current, ORDERS)
+          const match = nearbyOrderPoint(g, ORDERS)
           if (match) orderCtrl.openOrder(match.order, match.point, match.mode)
+          else if (e.key === ' ') acoesH.tecla(' ', g)
         }
       }
     }
-  }
+  } else if (!e.repeat && ref.current) acoesH.tecla(e.key, ref.current)
 })
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
 addEventListener('resize', () => view.resize())
@@ -558,12 +567,14 @@ function frame(now: number) {
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
     // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
+    acoesH.quadro(g, !!(dx || dz || g.state.target))
     let rem = overlayOpen() ? 0 : frameDt
     while (rem > 0) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
       if (dx || dz) nudge(g, view.movement(dx, -dz), dt)
+      acoesH.passo(g, dt)
       if (bot && !vocabCtrl.isOpen()) {
         // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
         if (g.state.phase === 'dialogo') {

@@ -259,9 +259,10 @@ export function createInteriorHost(deps: InteriorHostDeps): InteriorHost {
       if (!g) return
       const order = deps.orders.find(o => o.id === req.orderId)
       if (!order) return
-      deps.onBeforeOpen?.()
       const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
-      deps.openOrder(order, pt?.point, pt?.mode)
+      if (!pt) return
+      deps.onBeforeOpen?.()
+      deps.openOrder(order, pt.point, pt.mode)
     },
     openInspect(req) {
       const g = deps.getGame()

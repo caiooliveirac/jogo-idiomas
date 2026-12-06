@@ -279,15 +279,12 @@ export function resolveInteriorTheme(def: InteriorDef): InteriorTheme {
   const raw = def.theme
   const rec: Record<string, unknown> | undefined = isRecord(raw) ? (raw as Record<string, unknown>) : undefined
   const rawId = typeof raw === 'string' ? raw : asString(rec?.id) ?? asString(rec?.kind)
+  const floorPatternRaw = asString(rec?.floorPattern) ?? asString(rec?.floorStyle) ?? asString(rec?.piso) ?? asString(rec?.floor)
   const presetKey: 'padaria' | 'antiquario' =
-    rawId && (rawId.includes('antiq') || rawId.includes('livro'))
-      ? 'antiquario'
-      : !rawId && (def.id.includes('antiq') || def.id.includes('weber'))
-        ? 'antiquario'
-        : 'padaria'
+    rawId ? (rawId.includes('antiq') || rawId.includes('livro') ? 'antiquario' : 'padaria')
+      : floorPatternRaw === 'madeira' ? 'antiquario' : 'padaria'
   const base = INTERIOR_THEMES[presetKey]
   if (!rec) return { ...base }
-  const floorPatternRaw = asString(rec.floorPattern) ?? asString(rec.floorStyle) ?? asString(rec.piso) ?? asString(rec.floor)
   const floorPattern: FloorPattern =
     floorPatternRaw === 'madeira' || floorPatternRaw === 'ladrilho' ? floorPatternRaw : base.floorPattern
   return {
@@ -577,6 +574,16 @@ function fixtureFacing(f: InteriorFixture, room: ResolvedRoom): number {
   const s = f.solid
   if (s.w >= s.d) return s.z < room.cz ? 0 : Math.PI
   return s.x < room.cx ? Math.PI / 2 : -Math.PI / 2
+}
+
+/** SkeletonUtils.clone cria esqueleto próprio por ator; material/geometria continuam cacheados. */
+function disposeActorSkeletons(a: Ator) {
+  const skeletons = new Set<THREE.Skeleton>()
+  a.root.traverse(obj => {
+    const mesh = obj as THREE.SkinnedMesh
+    if (mesh.isSkinnedMesh) skeletons.add(mesh.skeleton)
+  })
+  for (const skeleton of skeletons) skeleton.dispose()
 }
 
 /**
@@ -879,7 +886,7 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
   })
 
   // 6. Mobiliário modular a partir dos mesmos `Solid` de `def.fixtures`
-  const breadPlaceholders: { group: THREE.Group; brezelSlots: { pos: THREE.Vector3; rotY: number }[]; basketSlots: { pos: THREE.Vector3; rotY: number }[]; provisional: THREE.Object3D[] }[] = []
+  const breadPlaceholders: { group: THREE.Group; brezelSlots: { pos: THREE.Vector3; rotY: number }[]; basketSlots: { pos: THREE.Vector3; rotY: number }[]; provisionalBrezels: THREE.Object3D[]; provisionalBaskets: THREE.Object3D[] }[] = []
 
   const buildBooksInstanced = (parent: THREE.Object3D, span: number, depth: number, shelfYs: number[], seedStr: string) => {
     const palette = ['#8f2f24', '#2e5575', '#3d6b4c', '#b47c32', '#6a4068', '#d7c59d', '#73422a']
@@ -969,8 +976,9 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
         addBox(fg, vw - 0.08, 0.02, vd - 0.08, vx, topY + 0.012, 0.03, matPaper)
       }
 
-      if (fixture.stock === 'paes' || theme.id === 'padaria') {
-        const provisional: THREE.Object3D[] = []
+      if (fixture.stock === 'paes') {
+        const provisionalBrezels: THREE.Object3D[] = []
+        const provisionalBaskets: THREE.Object3D[] = []
         const brezelSlots: { pos: THREE.Vector3; rotY: number }[] = []
         const basketSlots: { pos: THREE.Vector3; rotY: number }[] = []
         const provBrezels = new THREE.InstancedMesh(unitPretzel, matBread, 3)
@@ -984,15 +992,15 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
           brezelSlots.push({ pos: new THREE.Vector3(px, topY + 0.02, 0.04), rotY: (i - 1) * 0.2 })
         }
         fg.add(provBrezels)
-        provisional.push(provBrezels)
+        provisionalBrezels.push(provBrezels)
         const bx = span * 0.28
         const provBasket = new THREE.Mesh(unitLoaf, matBread)
         provBasket.scale.set(1.8, 0.9, 1.3)
         provBasket.position.set(bx, topY + 0.12, -0.02)
         fg.add(provBasket)
-        provisional.push(provBasket)
+        provisionalBaskets.push(provBasket)
         basketSlots.push({ pos: new THREE.Vector3(bx, topY, -0.02), rotY: 0.35 })
-        breadPlaceholders.push({ group: fg, brezelSlots, basketSlots, provisional })
+        breadPlaceholders.push({ group: fg, brezelSlots, basketSlots, provisionalBrezels, provisionalBaskets })
       } else {
         // Escrivaninha / balcão de livraria: livro aberto, pilha e tinteiro
         addBox(fg, 0.34, 0.035, 0.26, -span * 0.18, topY + 0.018, 0.04, matPaper)
@@ -1023,7 +1031,8 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
       fg.add(shelfParts)
 
       if (fixture.stock === 'paes') {
-        const provisional: THREE.Object3D[] = []
+        const provisionalBrezels: THREE.Object3D[] = []
+        const provisionalBaskets: THREE.Object3D[] = []
         const brezelSlots: { pos: THREE.Vector3; rotY: number }[] = []
         const basketSlots: { pos: THREE.Vector3; rotY: number }[] = []
         const loafMatrices: THREE.Matrix4[] = []
@@ -1053,15 +1062,15 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
           const instLoaves = new THREE.InstancedMesh(unitLoaf, matBread, loafMatrices.length)
           loafMatrices.forEach((m, i) => instLoaves.setMatrixAt(i, m))
           fg.add(instLoaves)
-          provisional.push(instLoaves)
+          provisionalBaskets.push(instLoaves)
         }
         if (pretzelMatrices.length > 0) {
           const instPretzels = new THREE.InstancedMesh(unitPretzel, matBread, pretzelMatrices.length)
           pretzelMatrices.forEach((m, i) => instPretzels.setMatrixAt(i, m))
           fg.add(instPretzels)
-          provisional.push(instPretzels)
+          provisionalBrezels.push(instPretzels)
         }
-        breadPlaceholders.push({ group: fg, brezelSlots, basketSlots, provisional })
+        breadPlaceholders.push({ group: fg, brezelSlots, basketSlots, provisionalBrezels, provisionalBaskets })
       } else if (fixture.stock === 'livros') {
         buildBooksInstanced(fg, span, depth, shelfYs, fixture.id)
       } else {
@@ -1080,7 +1089,8 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
       addBox(fg, span - 0.04, glassH, depth - 0.04, 0, baseH + glassH / 2, 0, matGlass, 'vitrine-glass')
       addBox(fg, span + 0.02, 0.03, depth + 0.02, 0, baseH + glassH, 0, matBrass)
       if (fixture.stock === 'paes') {
-        const provisional: THREE.Object3D[] = []
+        const provisionalBrezels: THREE.Object3D[] = []
+        const provisionalBaskets: THREE.Object3D[] = []
         const brezelSlots: { pos: THREE.Vector3; rotY: number }[] = []
         const basketSlots: { pos: THREE.Vector3; rotY: number }[] = []
         const count = Math.max(2, Math.floor((span - 0.3) / 0.45))
@@ -1095,8 +1105,8 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
           brezelSlots.push({ pos: new THREE.Vector3(px, baseH + 0.03, 0), rotY: 0.2 * (i - 1) })
         }
         fg.add(provVitrine)
-        provisional.push(provVitrine)
-        breadPlaceholders.push({ group: fg, brezelSlots, basketSlots, provisional })
+        provisionalBrezels.push(provVitrine)
+        breadPlaceholders.push({ group: fg, brezelSlots, basketSlots, provisionalBrezels, provisionalBaskets })
       } else {
         // Gravuras e mapas antigos sobre cavaletes inclinados
         const count = Math.max(2, Math.floor((span - 0.24) / 0.56))
@@ -1176,8 +1186,8 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
   // Carregamento assíncrono dos modelos pintados de pães (hug_brezel + baker_basket), com fallback instantâneo
   if (breadPlaceholders.length > 0) {
     const loadBreads = Promise.all([
-      loadModel('hug_brezel', 0.28),
-      loadModel('baker_basket', 0.52),
+      breadPlaceholders.some(h => h.brezelSlots.length) ? loadModel('hug_brezel', 0.28).catch(() => null) : Promise.resolve(null),
+      breadPlaceholders.some(h => h.basketSlots.length) ? loadModel('baker_basket', 0.52).catch(() => null) : Promise.resolve(null),
     ]).then(([brezel, basket]) => {
       if (disposed || (!brezel && !basket)) return
       for (const holder of breadPlaceholders) {
@@ -1197,9 +1207,8 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
             holder.group.add(clone)
           }
         }
-        if (brezel && basket) {
-          for (const p of holder.provisional) p.visible = false
-        }
+        if (brezel) for (const p of holder.provisionalBrezels) p.visible = false
+        if (basket) for (const p of holder.provisionalBaskets) p.visible = false
       }
     }).catch(() => {})
     pendingLoads.push(loadBreads)
@@ -1264,9 +1273,10 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
       const mao = n.modelo === 'frau_hug'
         ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] }
         : undefined
-      const loadNpc = loadActor(n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [])
+      const loadNpc = loadActor(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [])
         .then(a => {
-          if (disposed || !a) return
+          if (!a) return
+          if (disposed) { disposeActorSkeletons(a); return }
           npcGroup.remove(actor.mesh)
           npcGroup.add(a.root)
           runtime.mesh = a.root
@@ -1402,6 +1412,10 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     root.traverse(obj => {
       if ((obj as THREE.InstancedMesh).isInstancedMesh) (obj as THREE.InstancedMesh).dispose()
     })
+    for (const npc of npcs) if (npc.ator) disposeActorSkeletons(npc.ator)
+    npcs.length = 0
+    npcControllers.length = 0
+    breadPlaceholders.length = 0
     root.removeFromParent()
     root.clear()
     pickWalls.length = 0
