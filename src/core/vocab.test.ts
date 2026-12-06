@@ -6,7 +6,7 @@ import { freiburg } from '../content/freiburg.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import {
   DAY_MS, emptyVocabStore, lexToVocab, lookup, mergeVocab,
-  normalizeTerm, normalizeVocabStore, review, saveWord, vocabKey, vocabToLex, dueWords,
+  normalizeTerm, normalizeVocabStore, paraReencontrar, review, saveWord, vocabKey, vocabToLex, dueWords,
 } from './vocab.ts'
 import { mergeLex, noteChoice, noteHeard, noteSaid, toReview, type Lex } from './lexicon.ts'
 
@@ -216,4 +216,32 @@ it('migração não confunde termo legado desconhecido com uma substring do cat�
   }, 'de', freiburg.lexicon, 1000)
   expect(Object.keys(store.entries)).toEqual(['de:boot', 'de:bootshaus'])
   expect(store.entries['de:bootshaus']).toMatchObject({ termo: 'das Bootshaus', heard: 7, pt: '' })
+})
+
+describe('reencontro pelo mundo', () => {
+  const t0 = 1_700_000_000_000
+  const ouvir = (store: ReturnType<typeof emptyVocabStore>, termo: string, now: number, saved = false) =>
+    saveWord(store, { lang: 'de', termo, pt: '', contexto: 'A1 cena', fonte: 'dialogo', now, saved })
+
+  it('traz de volta palavra só ouvida depois de um dia, sem mexer na fila de revisão', () => {
+    const store = emptyVocabStore()
+    ouvir(store, 'das Boot', t0)
+    ouvir(store, 'die Tüte', t0 + 2 * DAY_MS)
+    expect(paraReencontrar(store, { lang: 'de', now: t0 + 2 * DAY_MS }).map(e => e.termo)).toEqual(['das Boot'])
+    expect(paraReencontrar(store, { lang: 'de', now: t0 + 3 * DAY_MS }).map(e => e.termo)).toEqual(['das Boot', 'die Tüte'])
+    expect(dueWords(store, { lang: 'de', now: t0 + 3 * DAY_MS })).toEqual([])
+  })
+  it('quem errou volta primeiro; quem já recuperou duas vezes sai da lista', () => {
+    const store = emptyVocabStore()
+    ouvir(store, 'das Boot', t0, true)
+    ouvir(store, 'die Tüte', t0, true)
+    ouvir(store, 'der Markt', t0)
+    review(store, 'die Tüte', 'errou', { lang: 'de', now: t0 + DAY_MS })
+    review(store, 'das Boot', 'recuperou', { lang: 'de', now: t0 + DAY_MS })
+    review(store, 'das Boot', 'recuperou', { lang: 'de', now: t0 + 3 * DAY_MS })
+    const lista = paraReencontrar(store, { lang: 'de', now: t0 + 9 * DAY_MS }).map(e => e.termo)
+    expect(lista).toEqual(['die Tüte', 'der Markt'])
+    expect(paraReencontrar(store, { lang: 'de', now: t0 + 9 * DAY_MS, limit: 1 }).map(e => e.termo)).toEqual(['die Tüte'])
+    expect(paraReencontrar(store, { lang: 'fr', now: t0 + 9 * DAY_MS })).toEqual([])
+  })
 })

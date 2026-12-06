@@ -47,5 +47,16 @@
       "haha"
     ]
   },
-  "excecoes": []
+  "excecoes": [],
+  "referencia": {
+    "de": {
+      "A1": "~650 entradas na lista do Goethe A1",
+      "A2": "~1300 unidades na lista do Goethe A2"
+    },
+    "fr": {
+      "A1": "~1160 das 5000 mais comuns (X-Lex)",
+      "A2": "~1650 (X-Lex)",
+      "B1": "~2420 (X-Lex)"
+    }
+  }
 }
