@@ -5,7 +5,9 @@ import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { choose, newGame, step, visibleChoices, type Game } from '../core/game.ts'
 import { LEVELS, type Level } from '../core/types.ts'
-import { setMuted } from '../audio.ts'
+import { setMuted, stop as stopAudio } from '../audio.ts'
+import { ORDERS } from '../content/encomendas/index.ts'
+import { createOrderController } from './encomendas.ts'
 import {
   MOTIFS,
   currentMotifState,
@@ -397,16 +399,24 @@ describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', ()
     expect(main).toContain("bindAudioLifecycle(window, document,")
     expect(main).toContain("function startNewVisit(level: Level) {\n  stopAudio()")
     expect(main).toContain("stationPanel(g, world, to => { stopAudio()")
+    expect(main).toContain('ORDERS, overlayOpen()')
+    expect(main).toContain('onOpen: () => stopAudio()')
     expect(main).toContain("if (e.key === 'Escape')")
 
     expect(hud).toContain('visibleMotifs(g)')
     expect(hud).toContain('stopMotif()')
     expect(hud).toContain('g.city.spots')
+    expect(hud).toContain('nearbyOrderPoint')
+    expect(hud).toContain('cityOrderProps')
 
     expect(scene).toContain("p.kind === 'estojo'")
     expect(scene).toContain("sp.kind !== 'estojo-acordeao'")
+    expect(scene).toContain('streetCamera')
+    expect(scene).toContain('orderPropMesh')
+    expect(scene).not.toContain('occluders')
 
     expect(minimap).toContain('g.city.spots')
+    expect(minimap).toContain('orderPoints')
 
     expect(html).toContain('.motivos')
     expect(html).toContain('.motivo-visual')
@@ -414,6 +424,49 @@ describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', ()
     expect(html).toContain('.motivo-barra.ativa')
     expect(html).toContain('.fala.theo b')
     expect(html).toContain('.item-provenance')
+    expect(html).toContain('#encomenda')
+    expect(html).toContain('./src/entry.ts')
+  })
+
+  it('para motivo musical sincronamente ao abrir o painel #encomenda (lista ou encomenda)', () => {
+    vi.useFakeTimers()
+    setMuted(false)
+    const g = approachEstojo(openGame(undefined, 'A1'))
+    const fake = makeFakeAudioContext()
+    const fakeContainer = {
+      hidden: true,
+      innerHTML: '',
+      querySelectorAll: () => [],
+    } as unknown as HTMLElement
+
+    const ctrl = createOrderController({
+      container: fakeContainer,
+      orders: ORDERS,
+      getGame: () => g,
+      cityNames: { freiburg: 'Freiburg', strasbourg: 'Strasbourg' },
+      isMuted: () => false,
+      availableAudioIds: () => new Set(),
+      onPersist: () => {},
+      onWalkTo: () => {},
+      onWalkToStation: () => {},
+      onOpenVocab: () => {},
+      onOpen: () => stopAudio(),
+    })
+
+    expect(playMotif('valsa', { audioContextFactory: () => fake.ctx })).toBe(true)
+    expect(currentMotifState().playing).toBe(true)
+
+    ctrl.openList()
+    expect(currentMotifState().playing).toBe(false)
+    expect(fake.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
+
+    const fake2 = makeFakeAudioContext()
+    expect(playMotif('alegre', { audioContextFactory: () => fake2.ctx })).toBe(true)
+    expect(currentMotifState().playing).toBe(true)
+
+    ctrl.openOrder(ORDERS[0])
+    expect(currentMotifState().playing).toBe(false)
+    expect(fake2.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
   })
 })
 

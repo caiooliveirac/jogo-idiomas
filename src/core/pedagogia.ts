@@ -215,6 +215,30 @@ export interface QuestRecommendation {
 
 export type ChoiceReason = 'interesse' | 'habilidade'
 export type SavedBoatState = 'antes' | 'devolvido'
+export type OrderStage = 'nao-iniciada' | 'pista-lida' | 'entregue' | 'concluida'
+export const ORDER_STAGES: readonly OrderStage[] = ['nao-iniciada', 'pista-lida', 'entregue', 'concluida']
+
+export interface OrderProgress {
+  orderId: string
+  variantId: string
+  stage: OrderStage
+  inspectedOptions: string[]
+  clueConsultCount: number
+  wrongAttempts: number
+  mistakes: number
+  firstTry: boolean
+  deliveredFirstTry: boolean
+  chosenOptionId?: string
+  clueAssists: Assist[]
+  counterAssists: Assist[]
+  audioVerified: { clue?: string; counter?: string }
+  /** Texto apresentado antes/depois do clipe invalida a modalidade somente-áudio. */
+  writtenSeen?: { clue?: boolean; counter?: boolean }
+  rewarded: { clue?: boolean; counter?: boolean; return?: boolean }
+  completedVariants: string[]
+  lastWrongOptionId?: string
+  updatedAt: number
+}
 
 export interface CityProgress {
   flags: string[]
@@ -248,6 +272,8 @@ export interface SavedState {
   world?: Record<string, SavedWorldCity>
   /** Diário do PR #46: preservado integralmente enquanto esta versão não o edita. */
   diary?: { v: 1; entries: unknown[] }
+  /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
+  orders?: Record<string, OrderProgress>
 }
 
 export interface SaveInput {
@@ -263,6 +289,7 @@ export interface SaveInput {
   world?: Record<string, SavedWorldCity>
   /** Diário do PR #46: preservado integralmente enquanto esta versão não o edita. */
   diary?: { v: 1; entries: unknown[] }
+  orders?: Record<string, OrderProgress>
 }
 
 export interface MigrateOptions {
@@ -739,6 +766,86 @@ export function normalizeProgressMap(raw: unknown): Record<string, CityProgress>
   return out
 }
 
+function cleanStringList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  return [...new Set(raw.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map(x => x.trim()))]
+}
+
+function cleanAssistList(raw: unknown): Assist[] {
+  if (!Array.isArray(raw)) return []
+  return [...new Set(raw.filter((a): a is Assist => typeof a === 'string' && ASSISTS.includes(a as Assist) && a !== 'nenhuma'))]
+}
+
+// Perder metadados de uma tentativa não pode transformá-la em demonstração
+// nem pagar uma etapa outra vez.
+export function normalizeOrderProgress(raw: unknown, fallbackId?: string): OrderProgress | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const o = raw as Record<string, unknown>
+  const orderId = fallbackId?.trim() || (typeof o.orderId === 'string' ? o.orderId.trim() : '')
+  if (!orderId || ['__proto__', 'constructor', 'prototype'].includes(orderId)) return null
+  const variantId = typeof o.variantId === 'string' ? o.variantId.trim() : ''
+  const chosenOptionId = typeof o.chosenOptionId === 'string' ? o.chosenOptionId.trim() : ''
+  const completedVariants = cleanStringList(o.completedVariants)
+  const rawRewarded = o.rewarded && typeof o.rewarded === 'object' ? o.rewarded as Record<string, unknown> : {}
+  const validStage = typeof o.stage === 'string' && ORDER_STAGES.includes(o.stage as OrderStage)
+  const stage: OrderStage = validStage
+    ? o.stage as OrderStage
+    : chosenOptionId
+      ? completedVariants.includes(variantId) ? 'concluida' : 'entregue'
+      : variantId ? 'pista-lida' : 'nao-iniciada'
+  const audioVerified: OrderProgress['audioVerified'] = {}
+  const rawAudio = o.audioVerified && typeof o.audioVerified === 'object' ? o.audioVerified as Record<string, unknown> : {}
+  // Booleanos de saves antigos não identificam o clipe efetivamente ouvido.
+  for (const side of ['clue', 'counter'] as const) {
+    const id = rawAudio[side]
+    if (typeof id === 'string' && id.trim()) audioVerified[side] = id.trim()
+  }
+  const writtenSeen: NonNullable<OrderProgress['writtenSeen']> = {}
+  const rawWritten = o.writtenSeen && typeof o.writtenSeen === 'object' ? o.writtenSeen as Record<string, unknown> : null
+  // Versões antigas desta fatia sempre exibiam texto; não se presume escuta.
+  for (const side of ['clue', 'counter'] as const) {
+    if (rawWritten?.[side] === true || (!rawWritten && stage !== 'nao-iniciada')) writtenSeen[side] = true
+    if (writtenSeen[side]) delete audioVerified[side]
+  }
+  const rewarded: OrderProgress['rewarded'] = {}
+  for (const [i, side] of (['clue', 'counter', 'return'] as const).entries()) {
+    if (rawRewarded[side] === true || ORDER_STAGES.indexOf(stage) > i || completedVariants.length) rewarded[side] = true
+  }
+  const count = (v: unknown) => {
+    const n = typeof v === 'number' || typeof v === 'string' ? Number(v) : 0
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0
+  }
+  const lastWrongOptionId = typeof o.lastWrongOptionId === 'string' ? o.lastWrongOptionId.trim() : ''
+  const wrongAttempts = Math.max(count(o.wrongAttempts), count(o.mistakes), lastWrongOptionId ? 1 : 0)
+  const assists = (value: unknown): Assist[] => {
+    const list = cleanAssistList(value)
+    if (stage === 'pista-lida' && (!validStage || !Array.isArray(value) || value.some(a => !ASSISTS.includes(a as Assist)))) {
+      if (!list.includes('escolha-guiada')) list.push('escolha-guiada')
+    }
+    return list
+  }
+  return {
+    orderId, variantId, stage, inspectedOptions: cleanStringList(o.inspectedOptions),
+    clueConsultCount: count(o.clueConsultCount), wrongAttempts, mistakes: wrongAttempts,
+    firstTry: validStage && o.firstTry === true && wrongAttempts === 0,
+    deliveredFirstTry: o.deliveredFirstTry === true && wrongAttempts === 0,
+    clueAssists: assists(o.clueAssists), counterAssists: assists(o.counterAssists),
+    audioVerified, writtenSeen, rewarded, completedVariants, updatedAt: count(o.updatedAt),
+    ...(chosenOptionId ? { chosenOptionId } : {}),
+    ...(lastWrongOptionId ? { lastWrongOptionId } : {}),
+  }
+}
+
+export function normalizeOrdersMap(raw: unknown): Record<string, OrderProgress> {
+  const out: Record<string, OrderProgress> = {}
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  for (const [id, entry] of Object.entries(raw)) {
+    const clean = normalizeOrderProgress(entry, id)
+    if (clean) out[clean.orderId] = clean
+  }
+  return out
+}
+
 function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, CityProgress> {
   const out: Record<string, CityProgress> = {}
   const items = hero?.items ?? {}
@@ -772,11 +879,6 @@ function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, Ci
   }
   return out
 }
-
-const cleanStringList = (raw: unknown): string[] =>
-  Array.isArray(raw)
-    ? [...new Set(raw.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map(x => x.trim()))]
-    : []
 
 function normalizeSavedWorldCity(raw: unknown): SavedWorldCity | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
@@ -831,6 +933,7 @@ export function saveV(input: SaveInput): string {
   const level = typeof input.level === 'string' && LEVELS.includes(input.level) ? input.level : undefined
   const progresso = normalizeProgressMap(input.progresso)
   const world = input.world ? normalizeSavedWorldMap(input.world) : {}
+  const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
   const payload: SavedState = {
     v: SAVE_VERSION,
     visitas: Math.max(0, Math.floor(Number(input.visitas) || 0)),
@@ -844,6 +947,7 @@ export function saveV(input: SaveInput): string {
     progresso,
     ...(Object.keys(world).length > 0 ? { world } : {}),
     ...diaryField(input.diary),
+    ...(Object.keys(orders).length > 0 ? { orders } : {}),
   }
   return JSON.stringify(payload)
 }
@@ -915,6 +1019,8 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
       if (!wCity.flags.includes(f)) wCity.flags.push(f)
     }
   }
+  const orders = normalizeOrdersMap(obj.orders)
+  const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
 
   if (version < 2) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos
@@ -973,7 +1079,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField }
   }
 
   const vocab = obj.vocab
@@ -982,5 +1088,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField }
 }

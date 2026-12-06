@@ -1,6 +1,6 @@
 # Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
 
-> **IMPORTANTE:** Vault real (`~/Idiomas/Idiomas`, Mac) **inacessível e não sincronizado**. No Mac, reconcilie os blocos sem sobrepor decisões nem duplicar linhas, rode `npm run peso` e remova o que entrou.
+> Vault do Mac inacessível e não sincronizado. Reconcilie os blocos, rode `npm run peso` e remova os já copiados.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
@@ -17,6 +17,7 @@
 
 ## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando
 ```markdown
+- Escala da rua: validar câmera no ombro e caminhada de 1,45 m/s no celular.
 - P-26 Evidência: 1 demonstrado só na 1ª tentativa sem ajuda; ajuda/nova tentativa = exposição; digitado ≠ fala. Rigor ok no preview?
 - P-27 Revisão: fila única em `vocab.ts`, SM-2 reduzido até auditar FSRS do legado `idiomas`. Curva e teto diário?
 - P-28 Ficha: "Personagem (nível, XP, profissão)" separado de "Idioma (6 skills)" + chips de previsão. Nomes e ordem?
@@ -32,7 +33,7 @@
 ## `specs/pedagogia.md` (≤ 1,6 KB)
 ```markdown
 # Spec — Núcleo pedagógico e validador
-Objetivo: escolher missão por interesse ou habilidade; RPG ≠ proficiência por idioma; vocabulário único; sem bloqueio CEFR; validação executável de conteúdo/custos. Contrato: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
+Missão por interesse/habilidade, RPG ≠ proficiência, vocabulário único, CEFR livre. Contratos: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
 Regras: previsão antes e evidência depois; ajuda/nova tentativa/conclusão = exposição (P-26); leitura ≠ escuta; escrita ≠ fala; A1/A2/B1 mudam suporte, não a cena; zero API paga em `src/`.
 Aceite:
 - `pedagogia.test.ts › percurso: dois desafios, previsão antes, evidência depois, vocabulário salvo`
@@ -41,11 +42,15 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-1-bis-ill.md` (≤ 1 KB)
+## `handoffs/2026-12-06-2-bis-ill-main.md` (≤ 1 KB)
 ```markdown
-- Estado: revisão #65 da missão #48, sem merge.
-- Mudou: bis com RPG apenas por recompensa explícita; releitura sem grind; memória única e diário do PR #46 preservados; parada de áudio no ciclo da página.
-- Verificado: percursos A1/A2/B1, mudo, reabertura, save, procedência e zero escuta francesa instrumental.
-- Próximo: preview humano do estojo/Théo no Ill, timbre/ritmo e ergonomia móvel.
-- Pendências: sincronizar patch no Mac; P-26..P-35 abertas; integrar o motor de storylets sem dívida legada.
+- #48 (#74): branch conciliada com `main` (3ª pessoa, escala humana `npm run escala`, #60, #47/PR #71).
+- Preservados: bis de Théo (motivos locais/mudo, memória única, dedicatória sem grind, escuta=0), encomendas (#47) e save v3 com `world`/`diary` (#46) + `orders` (#47).
+- Próximo: preview em `?cidade=strasbourg` (3ª pessoa, estojo no Ill, player/mudo, ficha, Encomendas/Henri).
+```
+
+## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
+```markdown
+- #47 t3: duas encomendas por dados; pista/ajuda/engano persistem; recompensa única; escuta só com clipe em modo só áudio; passagem de prática no replay sem saldo.
+- Provas: `docs/evidencias/issue-47/verificacao.md`; escala/circuito no `check`.
 ```
