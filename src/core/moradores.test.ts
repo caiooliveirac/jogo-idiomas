@@ -168,6 +168,21 @@ describe('capítulo 3, caderno de viagem e ritual da manhã', () => {
     expect(falas(amanha)).toContain('Herr Meier hat einen neuen Käse')
   })
 
+  it('a cena sem tradução é parte do ritual: fechar por ela também encerra o balcão do dia', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: seg }, rpg)
+    g.state.flags.push('padaria')
+    noBalcao(g)
+    expect(g.state.node).toBe('hug_dia')
+    choose(g, visibleChoices(g).find(c => c.next === 'hug_ohne')!)
+    expect(g.state.node).toBe('hug_ohne')
+    choose(g, visibleChoices(g).find(c => c.de.startsWith('Ich weiß'))!)
+    for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
+    expect(g.state.flags).toContain('hug:stammkunde')
+    exitInterior(g)
+    noBalcao(g)
+    expect(g.state.node).toBeNull() // hoje já passou no balcão, pela cena sem ajuda
+  })
+
   it('a verdade sobre o barco chega à família da Lena antes do ritual', () => {
     const g = novo()
     g.state.flags.push('padaria', 'pista:schieber')
