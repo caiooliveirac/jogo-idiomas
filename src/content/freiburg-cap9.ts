@@ -23,8 +23,26 @@ const capitulo = (n: Level): Dialog => ({
         reply: [{ who: 'seidel', de: p(n, 'Brot? Frau Hug!', 'Brot hat Frau Hug, am Morgen!', 'Brot gibt es morgen früh bei Frau Hug.'), pt: 'Pão é com a Frau Hug, de manhã!' }] },
       { de: p(n, 'Einen Saft, bitte.', 'Einen Saft, bitte.', 'Ich hätte gern einen Saft.'), pt: 'Um suco, por favor.', ok: true, cost: 200, producoes: ['Ich hätte gern einen Saft.', 'Saft, bitte.'], effect: 'fechar',
         reply: [{ who: 'seidel', de: p(n, 'Bitte! Prost!', 'Bitte schön! Prost!', 'Bitte schön, und Prost!'), pt: 'Aqui está! Saúde!' }] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'seidel_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
       { de: p(n, 'Nur Hallo sagen.', 'Ich wollte nur Hallo sagen.', 'Ich wollte nur kurz Hallo sagen.'), pt: 'Só vim dar oi.', ok: true, producoes: ['Nur Hallo!'], effect: 'fechar',
         reply: [{ who: 'seidel', de: p(n, 'Schön! Bis morgen!', 'Wie schön! Bis morgen!', 'Wie schön! Dann bis morgen.'), pt: 'Que bom! Até amanhã!' }] },
+    ],
+  },
+  seidel_ohne: {
+    semGlosa: true,
+    lines: [
+      { who: 'seidel', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, dann sprechen wir heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
+      { who: 'seidel', de: p(n, 'Am Donnerstag sitzen alle hier. Wie heißt das?', 'Jeden Donnerstag sitzen alle hier zusammen. Wie heißt das?', 'Jeden Donnerstag sitzen wir alle an einem Tisch. Wie heißt das?'), pt: 'Toda quinta todos sentam aqui juntos. Como se chama isso?' },
+    ],
+    choices: [
+      { de: 'Der Markt!', pt: 'A feira!', ok: false,
+        reply: [{ who: 'seidel', de: p(n, 'Markt? Nein! Hier am Abend!', 'Der Markt ist am Morgen! Hier am Donnerstag!', 'Der Markt ist am Morgen auf dem Platz. Ich meine unseren Abend am Donnerstag!'), pt: 'A feira é de manhã! Falo da nossa noite de quinta!' }] },
+      { de: 'Der …!', pt: 'O …!', ok: true,
+        producoes: ['Der Stammtisch.', 'Der Stammtisch!', 'Stammtisch.', 'Am Donnerstag ist Stammtisch.', 'Das ist der Stammtisch.'],
+        set: ['seidel:ohne'], effect: 'fechar',
+        reply: [{ who: 'seidel', de: p(n, 'Richtig, der Stammtisch! Prost!', 'Richtig, der Stammtisch! Bis Donnerstag, Prost!', 'Genau, der Stammtisch! Dann bis Donnerstag, und Prost!'), pt: 'Isso, o Stammtisch! Até quinta, saúde!' }] },
+      { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true, effect: 'fechar',
+        reply: [{ who: 'seidel', de: p(n, 'Kein Problem: der Stammtisch! Bis morgen!', 'Kein Problem: Das ist der Stammtisch. Bis morgen!', 'Kein Problem: Am Donnerstag ist Stammtisch. Bis morgen!'), pt: 'Sem problema: é o Stammtisch. Até amanhã!' }] },
     ],
   },
   lenz_sonntag: {
@@ -36,11 +54,29 @@ const capitulo = (n: Level): Dialog => ({
     choices: [
       { de: p(n, 'Seit 1990.', 'Seit 1990?', 'Vielleicht seit 1990?'), pt: 'Desde 1990.', ok: false,
         reply: [{ who: 'lenz', de: p(n, 'Nein! Viel älter!', 'Nein, viel älter! Das Münster ist sehr alt.', 'Viel älter! Allein das Münster ist schon über 700 Jahre alt.'), pt: 'Não, muito mais antiga! Só o Münster tem mais de 700 anos.' }] },
-      { de: p(n, 'Seit 1120.', 'Seit 1120.', 'Seit 1120, glaube ich.'), pt: 'Desde 1120.', ok: true, producoes: ['1120!', 'Seit dem Jahr 1120.'], set: ['lenz:1120'], effect: 'fechar',
+      { de: p(n, 'Seit 1120.', 'Seit 1120.', 'Seit 1120, glaube ich.'), pt: 'Desde 1120.', ok: true, producoes: ['1120!', 'Seit dem Jahr 1120.', 'Im Archiv steht 1120.', 'Seit 1120, das steht im Archiv.'], set: ['lenz:1120'], effect: 'fechar',
         reward: { xp: 10, friend: 'Dr. Lenz' }, rewardOnce: 'lenz:1120:xp',
         reply: [{ who: 'lenz', de: p(n, 'Richtig! 1120. Sehr gut!', 'Richtig, 1120! Das ist sicher.', 'Richtig, 1120. Das ist sicher, alles andere ist Legende.'), pt: 'Certo, 1120! Isso é comprovado.' }] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'lenz_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
       { de: p(n, 'Viel Spaß am Berg!', 'Viel Spaß auf dem Schlossberg!', 'Viel Spaß auf dem Schlossberg, Herr Doktor!'), pt: 'Divirta-se no Schlossberg!', ok: true, producoes: ['Schönen Sonntag!'], effect: 'fechar',
         reply: [{ who: 'lenz', de: p(n, 'Danke! Bis nächsten Sonntag!', 'Danke! Bis nächsten Sonntag!', 'Danke! Bis nächsten Sonntag, dann frage ich wieder.'), pt: 'Obrigado! Até o próximo domingo!' }] },
+    ],
+  },
+  lenz_ohne: {
+    semGlosa: true,
+    lines: [
+      { who: 'lenz', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
+      { who: 'lenz', de: p(n, 'Am Münster ist ein Stein. Was zeigt er?', 'Am Münster gibt es einen Stein für Brot. Was zeigt er?', 'Am Münster ist ein alter Stein für Brot. Was genau zeigt dieser Stein?'), pt: 'No Münster há uma pedra para o pão. O que ela mostra?' },
+    ],
+    choices: [
+      { de: 'Ein Fahrrad.', pt: 'Uma bicicleta.', ok: false,
+        reply: [{ who: 'lenz', de: p(n, 'Fahrrad? Nein! Es ist für Brot!', 'Ein Fahrrad? Nein! Es zeigt, wie groß das Brot ist.', 'Ein Fahrrad? Nein! Der Stein zeigt, wie groß ein Brot sein muss.'), pt: 'Uma bicicleta? Não! A pedra mostra o tamanho do pão.' }] },
+      { de: 'Das …!', pt: 'A …!', ok: true,
+        producoes: ['Das Maß.', 'Das Maß!', 'Ein Maß.', 'Das Maß für Brot.', 'Die Maße für das Brot.', 'Er zeigt das Maß.'],
+        set: ['lenz:ohne'], effect: 'fechar', reward: { xp: 10, friend: 'Dr. Lenz' }, rewardOnce: 'lenz:1120:xp',
+        reply: [{ who: 'lenz', de: p(n, 'Richtig, das Maß! Es steht im Archiv!', 'Richtig, das Maß für Brot! Das steht auch im Archiv.', 'Genau, das Maß für das Brot! Im Archiv haben wir die alten Bücher dazu.'), pt: 'Isso, a medida do pão! Isso também está no arquivo.' }] },
+      { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true, effect: 'fechar', reward: { xp: 10, friend: 'Dr. Lenz' }, rewardOnce: 'lenz:1120:xp',
+        reply: [{ who: 'lenz', de: p(n, 'Kein Problem: das Maß! Bis Sonntag!', 'Kein Problem: das Maß für das Brot. Bis nächsten Sonntag!', 'Kein Problem: Der Stein zeigt das Maß für Brot. Bis nächsten Sonntag!'), pt: 'Sem problema: a medida do pão. Até domingo que vem!' }] },
     ],
   },
   sommer_auftrag: {
@@ -51,11 +87,29 @@ const capitulo = (n: Level): Dialog => ({
     choices: [
       { de: p(n, 'Wir werfen sie weg!', 'Wir werfen sie weg!', 'Die werfen wir weg, oder?'), pt: 'Jogamos fora!', ok: false,
         reply: [{ who: 'sommer', de: p(n, 'Nein! Erst öffnen!', 'Nein! Erst öffnen, dann schauen.', 'Bloß nicht! Erst öffnen, dann genau schauen.'), pt: 'Não! Primeiro abrir, depois olhar.' }] },
-      { de: p(n, 'Erst öffnen, dann schauen.', 'Erst öffnen, dann schauen.', 'Erst öffnen, dann genau schauen.'), pt: 'Primeiro abrir, depois olhar.', ok: true, producoes: ['Zuerst öffnen.', 'Wir öffnen sie zuerst.'],
+      { de: p(n, 'Erst öffnen, dann schauen.', 'Erst öffnen, dann schauen.', 'Erst öffnen, dann genau schauen.'), pt: 'Primeiro abrir, depois olhar.', ok: true, producoes: ['Zuerst öffnen.', 'Wir öffnen sie zuerst.', 'Wir reparieren die Uhr!', 'Erst öffnen, dann reparieren wir die Uhr.'],
         effect: 'fechar', reward: { money: 300 },
         reply: [{ who: 'sommer', de: p(n, 'Gut! Sie läuft wieder. Drei Euro für Sie.', 'Sehr gut, sie läuft wieder! Hier sind drei Euro.', 'Sehr gut, sie läuft wieder. Hier, drei Euro für Ihre Hilfe.'), pt: 'Muito bem, voltou a funcionar! Aqui, três euros.' }] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'sommer_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
       { de: p(n, 'Heute nicht.', 'Heute habe ich keine Zeit.', 'Heute geht es leider nicht.'), pt: 'Hoje não dá.', ok: true, producoes: ['Heute nicht, danke.'], effect: 'fechar',
         reply: [{ who: 'sommer', de: 'Kein Problem. Morgen wieder!', pt: 'Sem problema. Amanhã de novo!' }] },
+    ],
+  },
+  sommer_ohne: {
+    semGlosa: true,
+    lines: [
+      { who: 'sommer', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
+      { who: 'sommer', de: p(n, 'Was mache ich hier jeden Tag?', 'Was mache ich jeden Tag in meiner Werkstatt?', 'Was mache ich hier jeden Tag in der Werkstatt mit Holz und Uhren?'), pt: 'O que eu faço todo dia aqui na oficina?' },
+    ],
+    choices: [
+      { de: 'Sie essen Käse!', pt: 'A senhora come queijo!', ok: false,
+        reply: [{ who: 'sommer', de: p(n, 'Käse? Nein! In der Werkstatt!', 'Käse? Nein, ich bin hier in der Werkstatt! Was mache ich hier?', 'Käse? Nein! Ich bin hier in meiner Werkstatt mit Werkzeug. Was mache ich hier?'), pt: 'Queijo? Não! Estou na oficina. O que eu faço aqui?' }] },
+      { de: 'Sie … hier!', pt: 'A senhora … aqui!', ok: true,
+        producoes: ['Sie arbeiten hier.', 'Sie arbeiten!', 'Sie arbeiten in der Werkstatt.', 'Arbeiten.', 'Sie arbeiten mit Holz.', 'Wir arbeiten hier.'],
+        set: ['sommer:ohne'], effect: 'fechar', reward: { money: 300 },
+        reply: [{ who: 'sommer', de: p(n, 'Richtig, ich arbeite! Hier, drei Euro!', 'Richtig, ich arbeite hier! Hier sind drei Euro für Sie.', 'Genau, ich arbeite hier jeden Tag! Hier, drei Euro für Ihre Hilfe.'), pt: 'Isso, eu trabalho aqui! Aqui, três euros pela ajuda.' }] },
+      { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true, effect: 'fechar', reward: { money: 300 },
+        reply: [{ who: 'sommer', de: p(n, 'Kein Problem: Ich arbeite hier! Drei Euro für Sie.', 'Kein Problem: Ich arbeite hier. Hier sind drei Euro.', 'Kein Problem: Ich arbeite hier in der Werkstatt. Hier, drei Euro.'), pt: 'Sem problema: eu trabalho aqui. Aqui, três euros.' }] },
     ],
   },
 })
