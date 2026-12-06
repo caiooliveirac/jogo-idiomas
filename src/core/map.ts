@@ -2,7 +2,7 @@
 import type { Vec } from './types.ts'
 
 export interface Box { x: number; z: number; w: number; d: number; h: number; color: string; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' }
-export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco'; r?: number }
+export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco' | 'estojo'; r?: number }
 
 export interface MapData {
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number }
