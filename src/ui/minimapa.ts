@@ -51,10 +51,13 @@ export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | n
       ctx.beginPath(); path.forEach((c, i) => { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) }); ctx.stroke()
     }
     const dot = (p: Vec, color: string, r = 3) => { const [x, y] = P(p); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill() }
-    if (s.hero.skills.includes('orientacao') || s.flags.includes('devolvido')) { dot({ x: m.anchors.hug.x, z: m.anchors.hug.z + 1 }, '#7a4e7e'); dot(s.lena, '#e0a020') }
+    if (s.hero.skills.includes('orientacao') || s.flags.includes('devolvido') || s.focusedNpc) {
+      for (const n of g.city.npcs) if (n.node) dot(n.at, n.color, n.id === s.focusedNpc ? 4 : 2.8)
+      if (g.city.lostItem) dot(s.lena, '#e0a020', s.focusedNpc === 'lena' ? 4 : 3)
+    }
     for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }
     const op = objectivePos(g)
-    if (op && g.city.tuning[s.level].marker) { const [x, y] = P(op); ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke() }
+    if (op && (g.city.tuning[s.level].marker || s.focusedNpc)) { const [x, y] = P(op); ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke() }
     dot(s.player, '#ffffff', 4.5); dot(s.player, '#3d6fb0', 3.2)
   }
 }

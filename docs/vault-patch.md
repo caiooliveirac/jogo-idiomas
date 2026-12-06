@@ -6,6 +6,7 @@ O vault não está no GitHub nem no magalu: nada abaixo foi escrito nele. No Mac
 ```markdown
 - Núcleo pedagógico (#1): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa pedagógica só por evidência; sem bloqueio por CEFR → `docs/pedagogia.md`.
 - Direção do jogo (05/12, #14): 12 regras com status em `docs/direcao.md` (motor de situações, NPCs com conhecimento, agenda viva, cidade = pacote, nada pago em runtime).
+- Mundo não linear integrado (#21/#28): 7+ opções simultâneas em Freiburg e 4 em Strasbourg por JSON, Guia/FAQ + Diário canônicos, ações reais de profissão, procedência de itens e save `world`+`diary` sem repetir o barquinho (#18).
 ```
 
 ## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando

@@ -1,9 +1,12 @@
-// Ficha do personagem e perfil por idioma (issue #3).
-// Mantém RPG (nível, XP, atributos do personagem, profissão, skills, inventário) separado do
-// perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
+// Ficha do personagem e perfil por idioma (issues #3 e #28).
+// Mantém RPG (nível, XP, atributos, profissões com ações reais, inventário com procedência, memória por NPC e Diário)
+// explicitamente separado do perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar".
 import type { Game } from '../core/game.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
-import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext } from '../core/rpg.ts'
+import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ProvenanceMethod } from '../core/rpg.ts'
+import { PROFESSION_GUIDE } from '../core/profissoes.ts'
+import { diaryEntriesForCity } from '../core/diario.ts'
+import { evaluateStorylets, type NpcStatus } from '../core/storylets.ts'
 import {
   LANG_SKILLS,
   SKILL_LABEL,
@@ -26,15 +29,34 @@ const PRIO_KIND_PT: Record<PriorityKind, string> = {
   revisao: 'Revisão pendente',
   interesse: 'Interesse',
 }
+const METHOD_PT: Record<ProvenanceMethod, string> = {
+  compra: 'Compra',
+  recompensa: 'Recompensa',
+  fabricacao: 'Fabricado',
+  troca: 'Troca',
+  descoberta: 'Descoberto',
+}
+const NPC_STATUS_PT: Record<NpcStatus, string> = {
+  disponivel: 'Disponível',
+  'em-andamento': 'Em andamento',
+  concluido: 'Concluído',
+}
 
 export interface SheetPedagogyState {
   activePriorities: string[]
   now?: number
 }
 
+export interface SheetCallbacks {
+  onOpenChallenge?: (challengeId: string) => void
+  onOpenDiary?: () => void
+  onGotoNpc?: (npcId: string) => void
+}
+
 /**
  * Função pura: devolve o HTML da ficha (testável sem navegador).
- * Inclui perfil por idioma da cidade, lista "Priorizar" e atributos RPG rotulados como personagem.
+ * Inclui perfil por idioma separado do RPG, memória por NPC da cidade,
+ * inventário com procedência e utilidade, profissões com ações reais e resumo do Diário.
  */
 export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
   const h = g.state.hero
@@ -51,16 +73,41 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
   const due = dueReviews(vocab, lang, now)
   const heading = langProfileHeading(lang)
   const langName = langDisplayName(lang)
+  const cityShort = g.city.name.split('·')[0].trim()
 
-  const name = (id: string) => cat.items.find(i => i.id === id)
-  const items = Object.entries(h.items).filter(([, n]) => n > 0).map(([id, n]) => `<li>${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small>${n > 1 ? ` ×${n}` : ''}</li>`).join('') || '<li>—</li>'
-  const coll = h.collection.map(id => `<li>✦ ${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small></li>`).join('') || '<li>—</li>'
+  const itemDef = (id: string) => cat.items.find(i => i.id === id)
+  const items = Object.entries(h.items)
+    .filter(([, n]) => n > 0)
+    .map(([id, n]) => {
+      const def = itemDef(id)
+      const prov = h.itemProvenance?.[id]
+      const utility = prov?.utility ?? def?.utility
+      return `<li class="inv-item">
+        <div class="inv-topo">
+          <b>${esc(def?.name ?? id)}</b> <small>${esc(def?.pt ?? '')}${n > 1 ? ` ×${n}` : ''}</small>
+          ${prov ? `<span class="inv-metodo">${esc(METHOD_PT[prov.method])}</span>` : ''}
+        </div>
+        ${prov ? `<small class="inv-origem">Origem: ${esc(prov.source)}</small>` : ''}
+        ${utility ? `<small class="inv-utilidade">Utilidade: ${esc(utility)}</small>` : ''}
+      </li>`
+    }).join('') || '<li>—</li>'
+
+  const coll = h.collection.map(id => `<li>✦ ${esc(itemDef(id)?.name ?? id)} <small>${esc(itemDef(id)?.pt ?? '')}</small></li>`).join('') || '<li>—</li>'
   const friends = Object.entries(h.friends).map(([n, v]) => `<li>${esc(n)} ${'♥'.repeat(Math.min(v, 5))}</li>`).join('') || '<li>—</li>'
   const stats = STATS.map(s => {
     const lv = statLevel(h.stats[s]), next = 8 * lv * lv, prev = 8 * (lv - 1) * (lv - 1)
     return `<li><b>${STAT_PT[s]}</b> ${lv}<i style="--p:${Math.round((h.stats[s] - prev) / (next - prev) * 100)}%"></i></li>`
   }).join('')
-  const jobs = cat.jobs.map(j => `<button type="button" class="job alvo-toque${h.job === j.id ? ' on' : ''}" data-j="${esc(j.id)}">${esc(j.pt)}<small>nv. ${jobLevel(h.jobs[j.id] ?? 0)}</small></button>`).join('')
+
+  const jobs = cat.jobs.map(j => {
+    const desc = PROFESSION_GUIDE[j.id]?.actionsSummary ?? j.resumo ?? ''
+    return `<button type="button" class="job alvo-toque${h.job === j.id ? ' on' : ''}" data-j="${esc(j.id)}">
+      <strong>${esc(j.pt)}</strong>
+      <small>nv. ${jobLevel(h.jobs[j.id] ?? 0)}</small>
+      ${desc ? `<span class="job-desc">${esc(desc)}</span>` : ''}
+    </button>`
+  }).join('')
+
   const skills = cat.skills.map(s => `<li class="${h.skills.includes(s.id) ? 'tem' : ''}">${h.skills.includes(s.id) ? '✓' : '🔒'} ${esc(s.pt)} <small>${esc(cat.jobs.find(j => j.id === s.job)?.pt ?? '')} nv. ${s.level}</small></li>`).join('')
 
   const maxExp = Math.max(4, ...LANG_SKILLS.map(sk => lp[sk].exposicao))
@@ -96,6 +143,37 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
     return `<button type="button" class="ficha-missao alvo-toque${isHi ? ' destaque' : ''}" data-open-mission="${esc(c.id)}" aria-label="${esc(`Abrir previsão de ${c.titulo}`)}">${isHi ? '★ ' : ''}${esc(c.titulo)}</button>`
   }).join('')
 
+  // (a) Progresso e memória por NPC da cidade atual
+  const evaluated = evaluateStorylets(g.city.storylets ?? [], g.state.flags, g.state.npcMemory)
+  const seenNpc = new Set<string>()
+  const npcRows = evaluated
+    .filter(x => {
+      if (seenNpc.has(x.storylet.npcId)) return false
+      seenNpc.add(x.storylet.npcId)
+      return true
+    })
+    .map(x => {
+      const st = x.storylet
+      const mem = g.state.npcMemory[st.npcId] ?? x.memory
+      const hearts = h.friends[st.npcName] ?? mem.affinity
+      const note = mem.notes.at(-1)
+      return `<li class="ficha-npc-item">
+        <div class="ficha-npc-topo">
+          <strong>${esc(st.npcName)}</strong>
+          <span class="quadro-status ${esc(x.status)}">${esc(NPC_STATUS_PT[x.status])}</span>
+        </div>
+        <small>${esc(st.role)} · ${mem.visits} visita${mem.visits === 1 ? '' : 's'}${hearts > 0 ? ` · ${'♥'.repeat(Math.min(5, hearts))}` : ''}</small>
+        ${note ? `<p class="ficha-npc-nota">${esc(note)}</p>` : ''}
+        <button type="button" class="ficha-ir-npc alvo-toque" data-sheet-goto-npc="${esc(st.npcId)}">Ir até ${esc(st.npcName)}</button>
+      </li>`
+    }).join('')
+
+  // (d) Resumo rápido do Diário de pistas
+  const diaryEntries = diaryEntriesForCity(g.state.diary)
+  const diaryPreview = diaryEntries.length
+    ? diaryEntries.slice(0, 3).map(e => `<li><strong>${esc(e.title)}</strong> <small>${esc(e.summary)}</small></li>`).join('')
+    : '<li class="ev-vazio">Nenhuma pista registrada ainda. Pergunte fora de missão ou use ações de profissão.</li>'
+
   return `<div class="card">
     <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
     <h2>Personagem · Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
@@ -113,11 +191,35 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
       ${challenges.length ? `<div class="ficha-missoes" aria-label="Missões desta cidade">${questChips}</div>` : ''}
     </section>
 
-    <h3>Atributos do personagem <small>progressão de RPG — não mede CEFR</small></h3>
-    <ul class="stats">${stats}</ul>
-    <h3>Profissão do personagem</h3><div class="jobs">${jobs}</div>
-    <h3>Skills do personagem</h3><ul class="skills">${skills}</ul>
-    <div class="cols"><div><h3>Inventário</h3><ul>${items}</ul></div><div><h3>Coleção</h3><ul>${coll}</ul></div><div><h3>Amizades</h3><ul>${friends}</ul></div></div>
+    <section class="ficha-rpg-bloco" aria-label="Progresso do personagem e do mundo">
+      <h3>Atributos do personagem <small>progressão de RPG — não mede CEFR</small></h3>
+      <ul class="stats">${stats}</ul>
+
+      <h3>Profissão do personagem <small>abre ações reais nos diálogos</small></h3>
+      <div class="jobs">${jobs}</div>
+
+      <h3>Skills do personagem</h3>
+      <ul class="skills">${skills}</ul>
+
+      <section class="ficha-npcs" aria-label="Progresso e memória por morador">
+        <h3>Moradores em ${esc(cityShort)} <small>progresso e memória por NPC</small></h3>
+        <ul class="ficha-npc-lista">${npcRows || '<li>—</li>'}</ul>
+      </section>
+
+      <section class="ficha-diario" aria-label="Resumo do Diário de pistas">
+        <div class="ficha-diario-topo">
+          <h3>Diário de pistas <small>(${diaryEntries.length})</small></h3>
+          <button type="button" class="missao-sec alvo-toque" data-open-diary="1">Abrir Diário</button>
+        </div>
+        <ul class="ficha-diario-lista">${diaryPreview}</ul>
+      </section>
+
+      <div class="cols">
+        <div><h3>Inventário <small>procedência e utilidade</small></h3><ul class="ficha-inventario">${items}</ul></div>
+        <div><h3>Coleção</h3><ul>${coll}</ul></div>
+        <div><h3>Amizades</h3><ul>${friends}</ul></div>
+      </div>
+    </section>
   </div>`
 }
 
@@ -125,8 +227,11 @@ export function renderSheet(
   g: Game,
   onChange: () => void,
   ped?: SheetPedagogyState,
-  onOpenChallenge?: (challengeId: string) => void,
+  onOpenChallenge?: ((challengeId: string) => void) | SheetCallbacks,
 ) {
+  const cb: SheetCallbacks = typeof onOpenChallenge === 'function'
+    ? { onOpenChallenge }
+    : (onOpenChallenge ?? {})
   const el = $('#ficha')
   el.innerHTML = renderSheetHtml(g, ped)
   el.hidden = false
@@ -134,19 +239,31 @@ export function renderSheet(
   el.querySelectorAll<HTMLButtonElement>('.job').forEach(b => b.onclick = () => {
     for (const e of setJob(g.state.hero, b.dataset.j!, g.rpg)) g.state.events.push({ ...e, t: g.state.t })
     onChange()
-    renderSheet(g, onChange, ped, onOpenChallenge)
+    renderSheet(g, onChange, ped, cb)
   })
   if (ped) {
     el.querySelectorAll<HTMLButtonElement>('.prio-btn').forEach(b => b.onclick = () => {
       togglePriority(ped.activePriorities, b.dataset.prio!)
       onChange()
-      renderSheet(g, onChange, ped, onOpenChallenge)
+      renderSheet(g, onChange, ped, cb)
     })
   }
-  if (onOpenChallenge) {
+  if (cb.onOpenChallenge) {
     el.querySelectorAll<HTMLButtonElement>('[data-open-mission]').forEach(b => b.onclick = () => {
       el.hidden = true
-      onOpenChallenge(b.dataset.openMission!)
+      cb.onOpenChallenge!(b.dataset.openMission!)
+    })
+  }
+  if (cb.onOpenDiary) {
+    el.querySelector<HTMLButtonElement>('[data-open-diary]')?.addEventListener('click', () => {
+      el.hidden = true
+      cb.onOpenDiary!()
+    })
+  }
+  if (cb.onGotoNpc) {
+    el.querySelectorAll<HTMLButtonElement>('[data-sheet-goto-npc]').forEach(b => b.onclick = () => {
+      el.hidden = true
+      cb.onGotoNpc!(b.dataset.sheetGotoNpc!)
     })
   }
 }

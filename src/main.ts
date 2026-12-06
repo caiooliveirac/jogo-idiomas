@@ -1,14 +1,19 @@
-// Entrada da página: liga núcleo, render, interface, pedagogia e áudio.
+// Entrada da página: liga núcleo, render, interface, pedagogia, guia/diário, quadro da cidade e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
 import { world } from './content/world.ts'
 import { stationPanel } from './ui/trem.ts'
-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, step, grab, type Game } from './core/game.ts'
+import {
+  consultWord, focusNpc, grab, newGame, nudge, saveWordInGame, setTarget, step, useGloss,
+  type Game,
+} from './core/game.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
-import { createView } from './render/scene.ts'
+import { createView, type SceneStats } from './render/scene.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
+import { addDiaryEntry, type DiaryStore } from './core/diario.ts'
+import type { WorldProgress } from './core/storylets.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
@@ -19,7 +24,11 @@ import {
   priorities, questEvidence, serializeSavedMemory, suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
-import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
+import { createGuideController, type GuideTab } from './ui/guia.ts'
+import {
+  renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
+  type CityBoardFilterMode,
+} from './ui/missao.ts'
 
 const params = new URLSearchParams(location.search)
 const bot = params.get('bot') === '1'
@@ -52,11 +61,42 @@ const cityId = (() => {
   return !bot && c && world.cities[c] ? c : 'freiburg'
 })()
 const { content: city, map: cityMap } = world.cities[cityId]
+document.title = city.name
 
 const view = createView(canvas, cityMap, city)
 const idle = newGame(city, cityMap, 'A1')
 
 const choiceReasons = new Map<string, ChoiceReason>()
+let boardFilterMode: CityBoardFilterMode = 'todos'
+let boardFilterValue = ''
+
+function updateGuideBadge() {
+  const btn = document.querySelector<HTMLButtonElement>('#guiaBtn')
+  const g = ref.current
+  if (!btn || !g) return
+  const count = g.state.diary.entries.length
+  btn.textContent = count > 0 ? `📘 Guia · Diário (${count})` : '📘 Guia · Diário'
+}
+
+const guideCtrl = createGuideController({
+  container: document.querySelector('#guia') as HTMLElement,
+  getGame: () => ref.current,
+  onGotoNpc: npcId => {
+    const g = ref.current
+    if (!g) return
+    ;(document.querySelector('#missao') as HTMLElement).hidden = true
+    ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+    if (g.state.phase === 'explorar') focusNpc(g, npcId)
+  },
+  onRecordClue: clue => {
+    const g = ref.current
+    if (!g) return
+    addDiaryEntry(g.state.diary, { ...clue, createdAt: g.state.clockBase + Math.round(g.state.t * 1000) })
+    g.state.memoryRevision++
+    saveState(g)
+    updateGuideBadge()
+  },
+})
 
 const vocabCtrl = createVocabController({
   container: document.querySelector('#vocab-painel') as HTMLElement,
@@ -102,6 +142,43 @@ function wireVocabTargetsIn(container: HTMLElement, g: Game, challengeId: string
   })
 }
 
+function showCityBoard(mode: CityBoardFilterMode = boardFilterMode, value = boardFilterValue) {
+  const g = ref.current
+  if (!g) return
+  boardFilterMode = mode
+  boardFilterValue = value
+  const prioItems = priorities(g, saved.interesses)
+  const hiIds = highlightedChallengeIds(prioItems)
+  const el = document.querySelector('#missao') as HTMLElement
+  el.innerHTML = renderCityBoardHtml({
+    game: g,
+    filterMode: boardFilterMode,
+    filterValue: boardFilterValue,
+    highlightedChallengeIds: hiIds,
+  })
+  el.hidden = false
+
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
+  el.querySelectorAll<HTMLButtonElement>('[data-board-filter]').forEach(b => b.onclick = () => {
+    const nextMode = (b.dataset.boardFilter as CityBoardFilterMode) || 'todos'
+    showCityBoard(nextMode, '')
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-board-value]').forEach(b => b.onclick = () => {
+    const nextVal = b.dataset.boardValue ?? ''
+    showCityBoard(boardFilterMode, boardFilterValue === nextVal ? '' : nextVal)
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="select"]').forEach(b => b.onclick = () => {
+    showForecast(b.dataset.challenge)
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="goto-npc"]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.npc
+    const cid = b.dataset.challenge
+    if (cid) choiceReasons.set(cid, suggestedReason(prioItems, cid))
+    el.hidden = true
+    if (npcId && g.state.phase === 'explorar') focusNpc(g, npcId)
+  })
+}
+
 function showForecast(challengeId?: string) {
   const g = ref.current
   if (!g) return
@@ -125,11 +202,13 @@ function showForecast(challengeId?: string) {
     priorityLabels,
     allChallenges: all,
     doneFlags: g.state.flags,
+    showBackToBoard: Boolean(g.city.storylets?.length),
   })
   el.hidden = false
 
   wireVocabTargetsIn(el, g, ch.id)
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="board"]').forEach(b => b.onclick = () => showCityBoard())
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="select"]').forEach(b => b.onclick = () => showForecast(b.dataset.challenge))
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="reason"]').forEach(b => b.onclick = () => {
     const nextReason = (b.dataset.reason as ChoiceReason) || 'interesse'
@@ -139,7 +218,7 @@ function showForecast(challengeId?: string) {
   el.querySelector<HTMLButtonElement>('[data-missao-action="start"]')?.addEventListener('click', () => {
     choiceReasons.set(ch.id, reason)
     el.hidden = true
-    if (g.state.phase === 'explorar') setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+    if (g.state.phase === 'explorar' && ch.contexto.npc) focusNpc(g, ch.contexto.npc)
   })
 }
 
@@ -163,6 +242,7 @@ function showEvidence(challengeId: string) {
 
   wireVocabTargetsIn(el, g, ch.id, true)
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="board"]').forEach(b => b.onclick = () => showCityBoard())
   el.querySelector<HTMLButtonElement>('[data-missao-action="preview"]')?.addEventListener('click', b => {
     const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge
     showForecast(cid)
@@ -176,11 +256,15 @@ const hud = createHud(ref, persist, {
   onPersist: () => saveState(ref.current),
   onOpenVocab: openVocab,
   onShowEvidence: cid => showEvidence(cid),
+  onDiaryChanged: () => { updateGuideBadge(); guideCtrl.refresh() },
 })
 
 const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => overlayOpen() ? null : ref.current)
 const keys = new Set<string>()
-const overlayOpen = () => vocabCtrl.isOpen() || ['#missao', '#ficha', '#fim'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+const overlayOpen = () =>
+  vocabCtrl.isOpen() ||
+  guideCtrl.isOpen() ||
+  ['#missao', '#ficha', '#fim'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 addEventListener('pagehide', () => saveState(ref.current))
 let dialogSince = 0
 
@@ -191,8 +275,13 @@ declare global {
       frames: number
       vocab: () => VocabStore
       profile: () => ProfileByLang
+      diary: () => DiaryStore
+      world: () => WorldProgress
+      viewStats: () => SceneStats
+      showCityBoard: (mode?: CityBoardFilterMode, value?: string) => void
       showForecast: (challengeId?: string) => void
       showEvidence: (challengeId: string) => void
+      openGuide: (tab?: GuideTab) => void
     }
   }
 }
@@ -201,25 +290,47 @@ window.__fb = {
   frames: 0,
   vocab: () => ref.current?.state.vocab ?? saved.vocab,
   profile: () => ref.current?.state.profile ?? saved.profile,
+  diary: () => ref.current?.state.diary ?? saved.diary,
+  world: () => ref.current?.state.worldProgress ?? saved.world,
+  viewStats: () => view.stats(),
+  showCityBoard,
   showForecast,
   showEvidence,
+  openGuide: tab => guideCtrl.open(tab),
 }
 
 function start(level: Level) {
-  const hero = bot ? undefined : normalizeHero(saved.hero)
+  const hero = bot ? undefined : normalizeHero(saved.hero, cityId)
   if (hero) hero.city = cityId
-  ref.current = newGame(city, cityMap, level, { lenaAmiga: !bot && saved.lenaAmiga, hero, profile: bot ? undefined : saved.profile, vocab: bot ? undefined : saved.vocab, now: Date.now() }, rpg)
+  ref.current = newGame(
+    city,
+    cityMap,
+    level,
+    {
+      lenaAmiga: !bot && saved.lenaAmiga,
+      hero,
+      profile: bot ? undefined : saved.profile,
+      vocab: bot ? undefined : saved.vocab,
+      diary: bot ? undefined : saved.diary,
+      world: bot ? undefined : saved.world,
+      freeExplore: !bot,
+      now: Date.now(),
+    },
+    rpg,
+  )
   document.body.dataset.nivel = level
   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
+  ;(document.querySelector('#guiaBtn') as HTMLElement).hidden = false
   document.body.dataset.fase = 'explorar'
-  if (!bot) showForecast()
+  updateGuideBadge()
+  if (!bot) showCityBoard()
 }
 
 void loadVoices()
 const pre = params.get('nivel') as Level | null
 if (pre && LEVELS.includes(pre)) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre) }
-else startScreen(start, saved.visitas, saved.lenaAmiga)
+else startScreen(start, saved.visitas, saved.lenaAmiga, city.name, city.lang)
 
 canvas.addEventListener('pointerdown', e => {
   const g = ref.current
@@ -230,6 +341,7 @@ canvas.addEventListener('pointerdown', e => {
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     vocabCtrl.close()
+    guideCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
     keys.clear()
@@ -242,14 +354,22 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
 addEventListener('resize', () => view.resize())
 
-;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
+;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showCityBoard()
+;(document.querySelector('#guiaBtn') as HTMLButtonElement).onclick = () => guideCtrl.open()
 ;(document.querySelector('#fichaBtn') as HTMLButtonElement).onclick = () => {
   if (ref.current) {
     renderSheet(
       ref.current,
       () => saveHero(ref.current!),
       { activePriorities: saved.interesses },
-      cid => showForecast(cid),
+      {
+        onOpenChallenge: cid => showForecast(cid),
+        onOpenDiary: () => guideCtrl.open('diario'),
+        onGotoNpc: npcId => {
+          const g = ref.current
+          if (g && g.state.phase === 'explorar') focusNpc(g, npcId)
+        },
+      },
     )
   }
 }
@@ -291,7 +411,12 @@ function frame(now: number) {
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
-    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) {
+      lastEv = nEv
+      lastMemoryRevision = g.state.memoryRevision
+      updateGuideBadge()
+      saveHero(g)
+    }
   } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++
   requestAnimationFrame(frame)

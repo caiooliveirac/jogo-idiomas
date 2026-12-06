@@ -9,12 +9,99 @@ import type { CityContent, Vec } from '../core/types.ts'
 const ISO = new THREE.Vector3(1, 1.15, -1).normalize()
 const CAM_DIST = 60
 
+export interface SceneStats {
+  npcCount: number
+  meshCount: number
+  drawScope: string
+}
+
 export interface View {
   renderer: THREE.WebGLRenderer
   draw(g: Game, dt: number): void
   resize(): void
   pick(clientX: number, clientY: number): Vec | null
   project(p: Vec, y: number): { x: number; y: number; visible: boolean }
+  stats(): SceneStats
+}
+
+interface SharedGeos {
+  bodyGeo: THREE.CapsuleGeometry
+  headGeo: THREE.SphereGeometry
+  armGeo: THREE.CapsuleGeometry
+  apronGeo: THREE.BoxGeometry
+  breadGeo: THREE.SphereGeometry
+  winFrameGeo: THREE.BoxGeometry
+  winPaneGeo: THREE.BoxGeometry
+  skinMat: THREE.MeshStandardMaterial
+  breadMat: THREE.MeshStandardMaterial
+  winFrameMat: THREE.MeshStandardMaterial
+  winPaneMat: THREE.MeshStandardMaterial
+  colorMat(color: string, roughness?: number): THREE.MeshStandardMaterial
+}
+
+function createSharedGeos(): SharedGeos {
+  const mats = new Map<string, THREE.MeshStandardMaterial>()
+  return {
+    bodyGeo: new THREE.CapsuleGeometry(0.34, 0.75, 4, 10),
+    headGeo: new THREE.SphereGeometry(0.27, 16, 12),
+    armGeo: new THREE.CapsuleGeometry(0.08, 0.5, 3, 6),
+    apronGeo: new THREE.BoxGeometry(0.5, 0.6, 0.06),
+    breadGeo: new THREE.SphereGeometry(0.2, 8, 6),
+    winFrameGeo: new THREE.BoxGeometry(1.1, 1.5, 0.06),
+    winPaneGeo: new THREE.BoxGeometry(0.85, 1.25, 0.08),
+    skinMat: new THREE.MeshStandardMaterial({ color: '#f0c9a8', roughness: 0.7 }),
+    breadMat: new THREE.MeshStandardMaterial({ color: '#b5702f', roughness: 0.7 }),
+    winFrameMat: new THREE.MeshStandardMaterial({ color: '#f3ead8', roughness: 0.9 }),
+    winPaneMat: new THREE.MeshStandardMaterial({ color: '#3b3a45', roughness: 0.6 }),
+    colorMat(color: string, roughness = 0.8) {
+      const key = `${color}:${roughness}`
+      let m = mats.get(key)
+      if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness }); mats.set(key, m) }
+      return m
+    },
+  }
+}
+
+/** Estimativa determinística de entidades/meshes da cena (sem abrir navegador nem WebGL). */
+export function estimateSceneStats(map: MapData, city: CityContent): SceneStats {
+  let meshCount = 1 // ground
+  for (const o of map.boxes) {
+    if (o.kind === 'barraca') {
+      meshCount += 6 // table + canopy + 4 poles
+    } else {
+      meshCount += 2 // wall + roof/spire
+      if (o.kind === 'casa') {
+        const floors = Math.max(1, Math.floor((o.h - 1.5) / 2.6))
+        const n = Math.max(1, Math.floor(o.w / 2.4))
+        meshCount += 2 * floors * n * 2 // frame + pane on both sides
+      }
+      if (o.name === 'Bäckerei Hug') meshCount += 1 + 6 + 1 + 2 + 8 + 1 + 4 + 1 + 1
+      if (o.name === 'Historisches Kaufhaus') meshCount += 4
+    }
+  }
+  for (const p of map.props) {
+    if (p.kind === 'arvore' || p.kind === 'fonte') meshCount += 2
+    else if (p.kind === 'grade') meshCount += 1
+  }
+  meshCount += (map.stations?.length ?? 0) * 3
+  for (const path of [map.water, map.branchOk, map.branchWrong]) {
+    meshCount += Math.max(0, path.length - 1) * 2
+  }
+  meshCount += 3 // player (body + head + arm)
+  for (const n of city.npcs) {
+    meshCount += 3 + (n.apron ? 1 : 0) + (n.work ? 1 : 0)
+  }
+  if (city.lostItem) {
+    meshCount += map.anchors.clumps.length * 4
+    meshCount += 3 // Lena
+  }
+  meshCount += 2 // ring + marker (carried boat começa oculto)
+  const npcCount = city.npcs.length + (city.lostItem ? 1 : 0)
+  return {
+    npcCount,
+    meshCount,
+    drawScope: `${city.id}:${npcCount}npcs:${meshCount}meshes`,
+  }
 }
 
 function cobbleTexture(base: string) {
@@ -66,32 +153,31 @@ function gableRoof(w: number, d: number, h: number, color: string) {
   return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.9, flatShading: true }))
 }
 
-function windows(b: Box, group: THREE.Group) {
-  const mat = new THREE.MeshStandardMaterial({ color: '#3b3a45', roughness: 0.6 })
-  const frame = new THREE.MeshStandardMaterial({ color: '#f3ead8', roughness: 0.9 })
+function windows(b: Box, group: THREE.Group, shared: SharedGeos) {
   const floors = Math.max(1, Math.floor((b.h - 1.5) / 2.6))
   for (const side of [1, -1]) {
     const n = Math.max(1, Math.floor(b.w / 2.4))
     for (let f = 0; f < floors; f++) for (let i = 0; i < n; i++) {
       const x = b.x - b.w / 2 + (i + 0.5) * (b.w / n), y = 2.2 + f * 2.6, z = b.z + side * (b.d / 2 + 0.02)
-      const fr = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, 0.06), frame); fr.position.set(x, y, z); group.add(fr)
-      const w = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.25, 0.08), mat); w.position.set(x, y, z); group.add(w)
+      const fr = new THREE.Mesh(shared.winFrameGeo, shared.winFrameMat); fr.position.set(x, y, z); group.add(fr)
+      const w = new THREE.Mesh(shared.winPaneGeo, shared.winPaneMat); w.position.set(x, y, z); group.add(w)
     }
   }
 }
 
-function person(color: string, scale = 1, apron?: string) {
+function person(color: string, shared: SharedGeos, scale = 1, apron?: string) {
   const g = new THREE.Group()
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.75, 4, 10), new THREE.MeshStandardMaterial({ color, roughness: 0.8 }))
+  const coatMat = shared.colorMat(color, 0.8)
+  const body = new THREE.Mesh(shared.bodyGeo, coatMat)
   body.position.y = 0.72; body.castShadow = true; g.add(body)
   if (apron) {
-    const a = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 0.06), new THREE.MeshStandardMaterial({ color: apron }))
+    const a = new THREE.Mesh(shared.apronGeo, shared.colorMat(apron, 0.9))
     a.position.set(0, 0.7, 0.33); g.add(a)
   }
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.27, 16, 12), new THREE.MeshStandardMaterial({ color: '#f0c9a8', roughness: 0.7 }))
+  const head = new THREE.Mesh(shared.headGeo, shared.skinMat)
   head.position.y = 1.5; head.castShadow = true; g.add(head)
   const arm = new THREE.Group()
-  const limb = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.5, 3, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.8 }))
+  const limb = new THREE.Mesh(shared.armGeo, coatMat)
   limb.position.y = -0.3; arm.add(limb)
   arm.position.set(0.36, 1.15, 0); arm.name = 'arm'; g.add(arm)
   g.scale.setScalar(scale)
@@ -170,16 +256,19 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
   ground.receiveShadow = true
   scene.add(ground)
 
+  const shared = createSharedGeos()
   const occluders: THREE.Group[] = []
   for (const o of map.boxes) {
     const g = new THREE.Group()
     if (o.kind === 'barraca') {
-      const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
+      const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), shared.colorMat('#8b6a4a', 0.9))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
-      const canopy = new THREE.Mesh(new THREE.BoxGeometry(o.w + 0.4, 0.15, o.d + 0.4), new THREE.MeshStandardMaterial({ color: o.color }))
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(o.w + 0.4, 0.15, o.d + 0.4), shared.colorMat(o.color, 0.85))
       canopy.position.set(o.x, o.h, o.z); canopy.castShadow = true; g.add(canopy)
+      const poleGeo = new THREE.CylinderGeometry(0.05, 0.05, o.h)
+      const poleMat = shared.colorMat('#5a4632', 0.9)
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, o.h), new THREE.MeshStandardMaterial({ color: '#5a4632' }))
+        const pole = new THREE.Mesh(poleGeo, poleMat)
         pole.position.set(o.x + sx * o.w / 2, o.h / 2, o.z + sz * o.d / 2); g.add(pole)
       }
     } else {
@@ -192,7 +281,7 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
         const roof = gableRoof(o.w, o.d, Math.min(o.w, o.d) * 0.55, o.roof ?? '#8e3b2c')
         roof.position.set(o.x, o.h, o.z); roof.castShadow = true; g.add(roof)
       }
-      if (o.kind === 'casa') windows(o, g)
+      if (o.kind === 'casa') windows(o, g, shared)
       if (o.name === 'Bäckerei Hug') {
         const front = o.z - o.d / 2
         const awning = new THREE.Mesh(new THREE.BoxGeometry(o.w - 1, 0.12, 1.8), new THREE.MeshStandardMaterial({ color: '#c94f3d' }))
@@ -268,15 +357,15 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
   const wtex = waterTexture()
   const waterMats = [...waterStrip(map.water, wtex, scene), ...waterStrip(map.branchOk, wtex, scene), ...waterStrip(map.branchWrong, wtex, scene)]
 
-  const player = person('#3d6fb0'); scene.add(player)
-  // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
+  const player = person('#3d6fb0', shared); scene.add(player)
+  // Moradores data-driven vindos de `city.npcs`; reutiliza geometrias e materiais comuns.
   const npcs = city.npcs.map(n => {
-    const p = person(n.color, n.scale ?? 1, n.apron)
+    const p = person(n.color, shared, n.scale ?? 1, n.apron)
     p.position.set(n.at.x, 0, n.at.z)
     p.rotation.y = Math.PI
     let bread: THREE.Mesh | null = null
     if (n.work) {
-      bread = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: '#b5702f' }))
+      bread = new THREE.Mesh(shared.breadGeo, shared.breadMat)
       bread.scale.set(1.6, 0.8, 1); bread.position.set(0.3, 1.05, 0.35); p.add(bread)
     }
     scene.add(p)
@@ -284,15 +373,16 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
   })
   if (city.lostItem) {
     const clumpMat = new THREE.MeshStandardMaterial({ color: '#7b8f3a', flatShading: true })
+    const leafGeo = new THREE.IcosahedronGeometry(0.16, 0)
     for (const c of map.anchors.clumps) {
       const x = map.anchors.lena.x + 4 - c
       for (let i = 0; i < 4; i++) {
-        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), clumpMat)
+        const leaf = new THREE.Mesh(leafGeo, clumpMat)
         leaf.position.set(x + (i - 1.5) * 0.18, 0.08, map.water[0].z + ((i % 2) - 0.5) * 0.25); scene.add(leaf)
       }
     }
   }
-  const lena = person('#f2c14e', 0.68); lena.visible = !!city.lostItem; scene.add(lena)
+  const lena = person('#f2c14e', shared, 0.68); lena.visible = !!city.lostItem; scene.add(lena)
 
   const boats = new Map<number, THREE.Group>()
   const boatLook = [['#ffffff', '#c8372d'], ['#ffffff', '#3a6fc0'], ['#ffffff', '#e0b030'], ['#ffffff', '#3f9a4a'], ['#ffffff', '#c8372d']]
@@ -331,6 +421,18 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
     project(p, y) {
       const v = new THREE.Vector3(p.x, y, p.z).project(camera)
       return { x: (v.x + 1) / 2 * canvas.clientWidth, y: (1 - v.y) / 2 * canvas.clientHeight, visible: Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 }
+    },
+    stats() {
+      let meshCount = 0
+      scene.traverse(obj => {
+        if ((obj as THREE.Mesh).isMesh && obj.visible) meshCount++
+      })
+      const npcCount = npcs.length + (city.lostItem ? 1 : 0)
+      return {
+        npcCount,
+        meshCount,
+        drawScope: `${city.id}:${npcCount}npcs:${meshCount}meshes`,
+      }
     },
     draw(g, dt) {
       const s = g.state

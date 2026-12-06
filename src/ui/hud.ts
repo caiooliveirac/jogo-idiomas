@@ -1,13 +1,19 @@
-// Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
+// Interface HTML por cima do canvas (T-03 + issues #3, #4, #7 e #28). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
-import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
+import {
+  activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, focusNpc, grab, hint,
+  lockedChoices, sayFree, triggerProfessionAction, useGloss, visibleChoices,
+} from '../core/game.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
 import { pathLength } from '../core/map.ts'
+import { fmtMoney } from '../core/rpg.ts'
+import { availableProfessionActions, type ProfessionActionKind } from '../core/profissoes.ts'
+import { suggestedQuestionsForNpc } from '../core/conhecimento.ts'
 import { hasAudio, speak } from '../audio.ts'
 import type { View } from '../render/scene.ts'
-import { cityChallenges, isChallengeDone, questEvidence, savedWords, type ChoiceReason } from './pedagogia-bridge.ts'
+import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedWords, type ChoiceReason } from './pedagogia-bridge.ts'
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
@@ -20,25 +26,46 @@ const LEVEL_HINT: Record<Level, string> = {
   B1: 'Sem seta e sem tradução fácil: o que dizem fora da tela guia você.',
 }
 
-export function startScreen(onStart: (l: Level) => void, visits: number, friend: boolean) {
+const PROF_KIND_LABEL: Record<ProfessionActionKind, string> = {
+  avaliar: 'Avaliar',
+  negociar: 'Negociar',
+  fabricar: 'Fabricar',
+  investigar: 'Investigar',
+  trocar: 'Trocar',
+  transportar: 'Rota',
+}
+
+export function startScreen(onStart: (l: Level) => void, visits: number, friend: boolean, cityName = 'Freiburg · Münsterplatz', lang = 'de') {
   const el = $('#inicio')
+  const [cityMain, place] = cityName.split('·').map(x => x.trim())
+  const langName = langDisplayName(lang)
   el.innerHTML = `<div class="card">
-    <h1>Freiburg <span>· Münsterplatz</span></h1>
-    <p class="sub">${visits ? `Visita nº ${visits + 1}.${friend ? ' A Lena lembra de você.' : ''}` : 'Uma manhã na praça da catedral.'} Escolha o nível do seu alemão:</p>
+    <h1>${esc(cityMain)}${place ? ` <span>· ${esc(place)}</span>` : ''}</h1>
+    <p class="sub">${visits ? `Visita nº ${visits + 1}.${friend ? ' A praça lembra das suas escolhas.' : ''}` : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'} Escolha o nível do seu ${esc(langName)}:</p>
     <div class="levels">${LEVELS.map(l => `<button data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}</small></button>`).join('')}</div>
     <p class="hint">Toque ou clique no chão para andar. Teclado: WASD ou setas; espaço pega ou empurra.</p>
   </div>`
   el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => b.onclick = () => { el.hidden = true; onStart(b.dataset.l as Level) })
 }
 
+function activeDialogNpcId(g: Game): string | null {
+  const s = g.state
+  if (s.talking) return s.talking
+  if (s.node?.startsWith('lena')) return 'lena'
+  return null
+}
+
 /**
- * Função pura: devolve o HTML do diálogo com palavras/expressões do lexicon tocáveis
- * e respeito à regra de `gloss` (A1/A2/B1). Testável sem navegador.
+ * Função pura: devolve o HTML do diálogo com palavras/expressões do lexicon tocáveis,
+ * respeito à regra de `gloss` (A1/A2/B1), ações reais de profissão (#4) e
+ * seção retrátil "Perguntar fora de missão" (#7). Testável sem navegador.
  */
 export function renderDialogHtml(g: Game): string {
   const s = g.state
   const gloss = g.city.tuning[s.level].gloss
   const names = g.city.speakers
+  const npcId = activeDialogNpcId(g)
+
   const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}">
       <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}">${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
       ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button type="button" class="glosa" data-i="${i}" aria-label="${esc(`Ver tradução da fala ${i + 1}`)}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
@@ -53,12 +80,90 @@ export function renderDialogHtml(g: Game): string {
     const sk = g.rpg.skills.find(k => k.id === c.skill)
     return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
   }).join('')
+
+  // (b) Ações reais de profissão disponíveis para este NPC (#4)
+  const profBlock = (() => {
+    if (!npcId) return ''
+    const actions = availableProfessionActions(s.hero, npcId, s.flags, g.city.id)
+    if (!actions.length) return ''
+    const unlockedBtns = actions
+      .filter(a => a.unlocked)
+      .map(a => `<button type="button" class="prof-btn alvo-toque${a.done ? ' feita' : ''}" data-prof-action="${esc(a.action.id)}">
+          <span class="prof-tag">${esc(PROF_KIND_LABEL[a.action.kind])}</span>
+          <strong>${a.done ? '✓ ' : ''}${esc(a.action.title)}</strong>
+          <small>${esc(a.action.description)}</small>
+        </button>`).join('')
+    const lockedHints = actions
+      .filter(a => !a.unlocked)
+      .slice(0, 2)
+      .map(a => `<span class="prof-locked">🔒 ${esc(a.action.title)} <small>(${esc(a.reason ?? 'troque a profissão na Ficha')})</small></span>`)
+      .join('')
+    const res = s.lastProfessionResult && s.lastProfessionResult.npcId === npcId ? s.lastProfessionResult : null
+    const feedbackHtml = res
+      ? `<div class="prof-feedback ${res.ok ? 'ok' : 'erro'}" role="status">
+          <strong>${esc(res.feedback)}</strong>
+          ${res.fairPriceCents ? `<small>Preço justo revelado: ${esc(fmtMoney(res.fairPriceCents))}</small>` : ''}
+          ${res.discountCents ? `<small>Desconto aplicado: +${esc(fmtMoney(res.discountCents))}</small>` : ''}
+          ${res.craftedItemId ? `<small>Item fabricado no inventário com procedência.</small>` : ''}
+          ${res.diaryClue ? `<small>Pista anotada no Diário.</small>` : ''}
+        </div>`
+      : ''
+    return `<section class="prof-acoes" aria-label="Ações de profissão">
+      <p class="prof-titulo">Ações de profissão</p>
+      ${unlockedBtns ? `<div class="prof-grid">${unlockedBtns}</div>` : '<p class="hint">Troque de profissão na Ficha para abrir ações especiais com este morador.</p>'}
+      ${lockedHints ? `<div class="prof-locked-lista">${lockedHints}</div>` : ''}
+      ${feedbackHtml}
+    </section>`
+  })()
+
+  // (a) Seção retrátil "Perguntar fora de missão" ligada à base canônica (#7)
+  const askBlock = (() => {
+    if (!npcId) return ''
+    const suggestions = suggestedQuestionsForNpc(npcId, g.city.id)
+    const askRes = s.lastAskResult && s.lastAskResult.npcId === npcId ? s.lastAskResult : null
+    const localNpcIds = new Set<string>([
+      ...(g.city.lostItem ? ['lena'] : []),
+      ...g.city.npcs.filter(n => n.node).map(n => n.id),
+    ])
+    const resHtml = askRes
+      ? `<div class="ask-resposta kind-${esc(askRes.kind)}" role="status">
+          <p class="ask-alvo" lang="${esc(g.city.lang)}"><b>${esc(askRes.npcName)}:</b> ${esc(askRes.target)}</p>
+          <p class="ask-pt">${esc(askRes.pt)}</p>
+          <div class="ask-meta">
+            ${askRes.kind === 'referral' && askRes.referToName
+              ? `<span class="ask-badge ref">Encaminhamento anotado no Diário → ${esc(askRes.referToName)}</span>`
+              : askRes.diaryClue
+                ? '<span class="ask-badge pista">Pista anotada no Diário</span>'
+                : askRes.kind === 'unknown'
+                  ? '<span class="ask-badge unk">Base canônica · sem invenção</span>'
+                  : ''}
+            ${askRes.referToNpcId && localNpcIds.has(askRes.referToNpcId)
+              ? `<button type="button" class="guia-ir alvo-toque" data-ask-goto="${esc(askRes.referToNpcId)}">Ir até ${esc(askRes.referToName ?? askRes.referToNpcId)}</button>`
+              : ''}
+          </div>
+        </div>`
+      : ''
+    return `<details class="perguntar-livre"${askRes ? ' open' : ''}>
+      <summary class="alvo-toque">💬 Perguntar fora de missão</summary>
+      <div class="ask-corpo">
+        <div class="ask-sugestoes">${suggestions.map(q => `<button type="button" class="ask-sugestao alvo-toque" data-ask-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+        <form class="ask-form">
+          <input name="ask" placeholder="Pergunte sobre lugares, moradores ou trem…" autocomplete="off" aria-label="Perguntar fora de missão ao morador">
+          <button type="submit" class="alvo-toque">Perguntar</button>
+        </form>
+        ${resHtml}
+      </div>
+    </details>`
+  })()
+
   return `<div class="falas">${lines}</div>
     <div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
     <div class="escolhas">${choices}${locked}</div>
     ${choiceVocab}
-    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
+    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>
+    ${profBlock}
+    ${askBlock}`
 }
 
 export interface HudPedagogyHooks {
@@ -68,6 +173,7 @@ export interface HudPedagogyHooks {
   onPersist(): void
   onOpenVocab(req: OpenVocabRequest): void
   onShowEvidence(challengeId: string): void
+  onDiaryChanged?(): void
 }
 
 export interface Hud { update(g: Game, view: View): void }
@@ -87,6 +193,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const s = g.state
     const gloss = g.city.tuning[s.level].gloss
     const cs = visibleChoices(g)
+    const npcId = activeDialogNpcId(g)
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g)
     const turn = s.shown
@@ -121,6 +228,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const choice = cs[Number(b.dataset.c)]
       if (!choice || !currentTurn()) return
       choose(g, choice)
+      ped?.onDiaryChanged?.()
     })
 
     box.querySelectorAll<HTMLButtonElement>('[data-h]').forEach(b => b.onclick = () => {
@@ -131,7 +239,51 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       if (kind === 'slow') box.querySelectorAll<HTMLElement>('.fala .pt').forEach(p => { if (s.level === 'A1' || s.level === 'A2') p.hidden = false })
     })
 
-    const form = box.querySelector('form')!
+    // Ações reais de profissão no diálogo (#4)
+    box.querySelectorAll<HTMLButtonElement>('[data-prof-action]').forEach(b => b.onclick = () => {
+      if (!currentTurn() || !npcId) return
+      triggerProfessionAction(g, b.dataset.profAction!, npcId)
+      ped?.onPersist()
+      ped?.onDiaryChanged?.()
+      renderDialog(g)
+    })
+
+    // Perguntar fora de missão no diálogo (#7)
+    box.querySelectorAll<HTMLButtonElement>('[data-ask-q]').forEach(b => b.onclick = () => {
+      if (!currentTurn() || !npcId) return
+      const q = b.dataset.askQ?.trim()
+      if (!q) return
+      askNpcOutOfQuest(g, npcId, q)
+      ped?.onPersist()
+      ped?.onDiaryChanged?.()
+      renderDialog(g)
+    })
+    const askForm = box.querySelector<HTMLFormElement>('form.ask-form')
+    if (askForm && npcId) {
+      askForm.onsubmit = e => {
+        e.preventDefault()
+        if (!currentTurn()) return
+        const input = askForm.querySelector<HTMLInputElement>('input[name="ask"]')
+        const q = input?.value.trim() ?? ''
+        if (!q) return
+        askNpcOutOfQuest(g, npcId, q)
+        ped?.onPersist()
+        ped?.onDiaryChanged?.()
+        renderDialog(g)
+      }
+    }
+    box.querySelectorAll<HTMLButtonElement>('[data-ask-goto]').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
+      const targetId = b.dataset.askGoto
+      if (!targetId) return
+      s.node = null
+      s.shown = []
+      s.phase = 'explorar'
+      s.closedNear = npcId
+      focusNpc(g, targetId)
+    })
+
+    const form = box.querySelector<HTMLFormElement>('form.livre')!
     const input = form.querySelector('input')!
     form.onsubmit = e => {
       e.preventDefault()
