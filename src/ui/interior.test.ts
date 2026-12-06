@@ -32,7 +32,7 @@ import {
 import { dist, isBlocked } from '../core/map.ts'
 import { SAVE_VERSION } from '../core/pedagogia.ts'
 import { createMinimap } from './minimapa.ts'
-import { createHud } from './hud.ts'
+import { createHud, ROTULO_PESSOA_M } from './hud.ts'
 import { stationPanel } from './trem.ts'
 import type { View } from '../render/scene.ts'
 import {
@@ -837,7 +837,17 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
       g.state.player = { ...orderById('weber-alsacia')!.cluePoint.at }
       hud.update(g, view)
       const streetLabels = visible()
-      expect(streetLabels).toContain('Lena')
+      // Nome de pessoa só aparece perto dela (e só o da mais próxima); longe, nenhum nome flutua.
+      const pessoas = [...freiburg.npcs.filter(n => n.node).map(n => freiburg.speakers[n.who] ?? n.id), 'Lena']
+      const dist = Math.hypot(g.state.lena.x - g.state.player.x, g.state.lena.z - g.state.player.z)
+      if (dist > ROTULO_PESSOA_M) expect(streetLabels).not.toContain('Lena')
+      expect(streetLabels.filter(t => pessoas.includes(t)).length).toBeLessThanOrEqual(1)
+      const salvo = g.state.player
+      g.state.player = { x: g.state.lena.x + 1, z: g.state.lena.z }
+      hud.update(g, view)
+      expect(visible()).toContain('Lena')
+      g.state.player = salvo
+      hud.update(g, view)
       expect(streetLabels.some(t => t.includes('Hauptbahnhof'))).toBe(true)
       get('#acao').onclick!()
       expect(openedOrder).toHaveBeenCalledTimes(1)

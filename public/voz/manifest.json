@@ -259,6 +259,22 @@
       "pt": "Amanhã de novo?"
     },
     {
+      "id": "lena-1caoeo1",
+      "file": "lena-1caoeo1.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_ende",
+      "de": "Mein Opa! Aus Holz.",
+      "pt": "Meu avô! Ele faz tudo de madeira."
+    },
+    {
+      "id": "lena-rcvbjr",
+      "file": "lena-rcvbjr.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_ende",
+      "de": "Ha! Das sehen wir!",
+      "pt": "Rá! Veremos!"
+    },
+    {
       "id": "joris-cgo8e8",
       "file": "joris-cgo8e8.mp3",
       "voice": "joris",
@@ -779,6 +795,62 @@
       "pt": "No sábado sigo viagem. Para Estrasburgo."
     },
     {
+      "id": "joris-tbzvbv",
+      "file": "joris-tbzvbv.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c2",
+      "de": "Ein Dach. Und Holz für Mia.",
+      "pt": "Um telhado para uma casa antiga."
+    },
+    {
+      "id": "joris-1tjhu9g",
+      "file": "joris-1tjhu9g.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c2",
+      "de": "Haha! Gut, mache ich!",
+      "pt": "Rá, combinado!"
+    },
+    {
+      "id": "joris-xrppex",
+      "file": "joris-xrppex.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "joris-158kwzl",
+      "file": "joris-158kwzl.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "de": "Ich mache Sachen aus Holz. Was bin ich?",
+      "pt": "Eu trabalho com madeira na Walz. Qual é a minha profissão?"
+    },
+    {
+      "id": "joris-1svek83",
+      "file": "joris-1svek83.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "de": "Bäcker? Nein! Ich arbeite mit Holz!",
+      "pt": "Padeiro faz pão. Eu trabalho com madeira!"
+    },
+    {
+      "id": "joris-1mrcm4i",
+      "file": "joris-1mrcm4i.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "de": "Richtig, ein Zimmermann! Und Frau Sommer hat Platz!",
+      "pt": "Isso, um carpinteiro! Ótimo, então vou para a oficina da Frau Sommer!"
+    },
+    {
+      "id": "joris-156nksk",
+      "file": "joris-156nksk.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "de": "Kein Problem: ein Zimmermann! Danke für die Werkstatt!",
+      "pt": "Sem problema: sou carpinteiro! E obrigado pela oficina!"
+    },
+    {
       "id": "mia-jte5yd",
       "file": "mia-jte5yd.mp3",
       "voice": "mia",
@@ -809,6 +881,62 @@
       "scene": "A1 mia_c2",
       "de": "Versprochen? Toll!",
       "pt": "Promete? Oba!"
+    },
+    {
+      "id": "mia-1vyx9vy",
+      "file": "mia-1vyx9vy.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c2",
+      "de": "Sehr schnell!",
+      "pt": "Muito! Mais rápido que a água!"
+    },
+    {
+      "id": "mia-1qasdbs",
+      "file": "mia-1qasdbs.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c2",
+      "de": "Toll! Äpfel!",
+      "pt": "Que legal! Adoro maçã!"
+    },
+    {
+      "id": "mia-1jxd59q",
+      "file": "mia-1jxd59q.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "de": "Super, ohne Hilfe!",
+      "pt": "Demais, hoje sem ajuda!"
+    },
+    {
+      "id": "mia-kk1lqv",
+      "file": "mia-kk1lqv.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "de": "Am Samstag ist das Rennen! Was will Freitag?",
+      "pt": "No sábado é a corrida no Bächle. O que o meu barco quer conseguir?"
+    },
+    {
+      "id": "mia-1de88fd",
+      "file": "mia-1de88fd.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "de": "Schlafen? Nein! Erster Platz im Rennen!",
+      "pt": "Dormir? Não! O Sexta-feira quer o primeiro lugar na corrida!"
+    },
+    {
+      "id": "mia-1qugg3z",
+      "file": "mia-1qugg3z.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "de": "Richtig, gewinnen! Bis Samstag!",
+      "pt": "Isso, ganhar! Até sábado!"
+    },
+    {
+      "id": "mia-1v8ggvr",
+      "file": "mia-1v8ggvr.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "de": "Kein Problem: gewinnen! Bis Samstag!",
+      "pt": "Sem problema: o Sexta-feira quer ganhar! Até sábado!"
     },
     {
       "id": "hoffmann-7e7uf3",
@@ -859,6 +987,22 @@
       "pt": "Vou contar à Frau Hug."
     },
     {
+      "id": "hoffmann-wybap3",
+      "file": "hoffmann-wybap3.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Ein Kunde. Alles ist ihm zu klein!",
+      "pt": "Um cliente. Para ele tudo é pequeno demais!"
+    },
+    {
+      "id": "hoffmann-4mod7z",
+      "file": "hoffmann-4mod7z.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Gut zu wissen!",
+      "pt": "Bom saber!"
+    },
+    {
       "id": "yilmaz-prjsnq",
       "file": "yilmaz-prjsnq.mp3",
       "voice": "yilmaz",
@@ -889,6 +1033,22 @@
       "scene": "A1 yilmaz_c2",
       "de": "Oh ja! Herr Meier! Kommen Sie mal!",
       "pt": "Ah, sim! Herr Meier! Venha cá!"
+    },
+    {
+      "id": "yilmaz-8wcwyp",
+      "file": "yilmaz-8wcwyp.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_c2",
+      "de": "Seit zwanzig Jahren!",
+      "pt": "Há vinte anos, toda manhã."
+    },
+    {
+      "id": "yilmaz-1iphnl8",
+      "file": "yilmaz-1iphnl8.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_c2",
+      "de": "Haha, das stimmt!",
+      "pt": "Rá, é verdade!"
     },
     {
       "id": "meier-4km28k",
@@ -923,6 +1083,22 @@
       "pt": "Pode deixar. Na quinta conto para todos. Prometo!"
     },
     {
+      "id": "meier-t7s5cc",
+      "file": "meier-t7s5cc.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_c2",
+      "de": "Herr Gruber. Er redet viel.",
+      "pt": "O Herr Gruber. Fala muito, mas nunca mede."
+    },
+    {
+      "id": "meier-1ukupb7",
+      "file": "meier-1ukupb7.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_c2",
+      "de": "Ha! Na gut!",
+      "pt": "Rá! Tá bom, eu pago."
+    },
+    {
       "id": "hug-rkddfs",
       "file": "hug-rkddfs.mp3",
       "voice": "hug",
@@ -955,6 +1131,22 @@
       "pt": "Vou contar à Lena. Obrigada!"
     },
     {
+      "id": "hug-fghxpj",
+      "file": "hug-fghxpj.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_lena",
+      "de": "Geschichte! Wie Dr. Lenz.",
+      "pt": "História, como o Dr. Lenz!"
+    },
+    {
+      "id": "hug-1ghf5yt",
+      "file": "hug-1ghf5yt.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_lena",
+      "de": "Natürlich!",
+      "pt": "Claro!"
+    },
+    {
       "id": "hug-1dw4zhi",
       "file": "hug-1dw4zhi.mp3",
       "voice": "hug",
@@ -985,6 +1177,22 @@
       "scene": "A1 hug_c2",
       "de": "Natürlich! Und eine Brezel dazu.",
       "pt": "Claro! E um pretzel de brinde."
+    },
+    {
+      "id": "hug-6fm45u",
+      "file": "hug-6fm45u.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_c2",
+      "de": "Seit 1954!",
+      "pt": "Desde 1954. Minha avó começou."
+    },
+    {
+      "id": "hug-o4bzux",
+      "file": "hug-o4bzux.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_c2",
+      "de": "Aber Sie haben gefragt!",
+      "pt": "Mas foi você que perguntou!"
     },
     {
       "id": "hug-1nuii87",
@@ -1363,6 +1571,14 @@
       "pt": "Um bom padeiro acorda cedo!"
     },
     {
+      "id": "hug-1rmrl77",
+      "file": "hug-1rmrl77.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Gute Nachbarn duzen sich hier oft.",
+      "pt": "Bons vizinhos se tratam por \"du\" aqui com frequência."
+    },
+    {
       "id": "hug-jrjvo",
       "file": "hug-jrjvo.mp3",
       "voice": "hug",
@@ -1433,6 +1649,14 @@
       "scene": "A1 hug_dia",
       "de": "Ja, meine Oma hat hier alles angefangen.",
       "pt": "Sim, minha avó começou tudo aqui."
+    },
+    {
+      "id": "hug-1hi47zu",
+      "file": "hug-1hi47zu.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Ja, unter Freunden duzen wir uns!",
+      "pt": "Sim, entre amigos nos tratamos por \"du\"!"
     },
     {
       "id": "hug-1q8wm31",
@@ -1619,6 +1843,22 @@
       "pt": "Ele costuma sentar na Weinstube."
     },
     {
+      "id": "lenz-10brqcf",
+      "file": "lenz-10brqcf.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Ja! Über 700 Jahre!",
+      "pt": "Mais de 700 anos!"
+    },
+    {
+      "id": "lenz-za1duo",
+      "file": "lenz-za1duo.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Natürlich! Hier.",
+      "pt": "Claro, está aqui."
+    },
+    {
       "id": "mia-1an6geh",
       "file": "mia-1an6geh.mp3",
       "voice": "mia",
@@ -1673,6 +1913,22 @@
       "scene": "A1 mia_c3",
       "de": "Danke, dass du gekommen bist!",
       "pt": "Obrigada por ter vindo!"
+    },
+    {
+      "id": "mia-1r3djyk",
+      "file": "mia-1r3djyk.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Zehn!",
+      "pt": "Dez crianças do centro antigo!"
+    },
+    {
+      "id": "mia-1qu9erv",
+      "file": "mia-1qu9erv.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Haha! Papa ist langsam!",
+      "pt": "Rá! O papai é lento!"
     },
     {
       "id": "joris-328g6g",
@@ -1793,6 +2049,22 @@
       "scene": "A1 nico_c2",
       "de": "Stimmt! Hinter dem Münster. Danke!",
       "pt": "É mesmo! Atrás do Münster. Valeu!"
+    },
+    {
+      "id": "nico-282dp",
+      "file": "nico-282dp.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c2",
+      "de": "Noch drei!",
+      "pt": "Mais três. Depois, café!"
+    },
+    {
+      "id": "nico-1l14izr",
+      "file": "nico-1l14izr.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c2",
+      "de": "Gute Idee!",
+      "pt": "Boa ideia!"
     },
     {
       "id": "selin-1fx6ayq",
@@ -1995,6 +2267,14 @@
       "pt": "Logo ao lado tem muita música!"
     },
     {
+      "id": "selin-1usc1jg",
+      "file": "selin-1usc1jg.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_dia",
+      "de": "Montags liefert Herr Hoffmann uns frische Brezeln.",
+      "pt": "Às segundas o Herr Hoffmann nos entrega pretzels frescos."
+    },
+    {
       "id": "selin-wmzwzz",
       "file": "selin-wmzwzz.mp3",
       "voice": "selin",
@@ -2035,6 +2315,46 @@
       "pt": "Sem problema. Até amanhã!"
     },
     {
+      "id": "selin-64e1rh",
+      "file": "selin-64e1rh.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "selin-1r5lqb2",
+      "file": "selin-1r5lqb2.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "de": "Wo gibt es Kaffee und Kuchen?",
+      "pt": "Onde trabalhamos hoje com café e bolo?"
+    },
+    {
+      "id": "selin-bgfzw4",
+      "file": "selin-bgfzw4.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "de": "Werkstatt? Nein! Hier gibt es Kaffee!",
+      "pt": "Na oficina? Não! Aqui tem café e bolo."
+    },
+    {
+      "id": "selin-1dx1nry",
+      "file": "selin-1dx1nry.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "de": "Richtig, im Café! Hier, vier Euro!",
+      "pt": "Isso, no café! Aqui, quatro euros pela ajuda."
+    },
+    {
+      "id": "selin-140h0z3",
+      "file": "selin-140h0z3.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "de": "Kein Problem: im Café! Hier, vier Euro.",
+      "pt": "Sem problema: trabalhamos no café. Aqui, quatro euros."
+    },
+    {
       "id": "ana-1770t2p",
       "file": "ana-1770t2p.mp3",
       "voice": "ana",
@@ -2065,6 +2385,22 @@
       "scene": "A1 ana_oi",
       "de": "Danke! Du bist von hier, oder?",
       "pt": "Obrigada! Você é daqui, né?"
+    },
+    {
+      "id": "ana-1e3b4gh",
+      "file": "ana-1e3b4gh.mp3",
+      "voice": "ana",
+      "scene": "A1 ana_oi",
+      "de": "Aus Brasilien! Und du?",
+      "pt": "Do Brasil! E você?"
+    },
+    {
+      "id": "ana-1bn97la",
+      "file": "ana-1bn97la.mp3",
+      "voice": "ana",
+      "scene": "A1 ana_oi",
+      "de": "Danke! Du bist nett!",
+      "pt": "Obrigada, você é legal!"
     },
     {
       "id": "ana-ypyf83",
@@ -2099,6 +2435,22 @@
       "pt": "Obrigada, você é muito gentil!"
     },
     {
+      "id": "ana-i1oto7",
+      "file": "ana-i1oto7.mp3",
+      "voice": "ana",
+      "scene": "A1 ana_c2",
+      "de": "Ein Jahr! Ich lerne hier.",
+      "pt": "Um ano! Estudo aqui."
+    },
+    {
+      "id": "ana-e1krt9",
+      "file": "ana-e1krt9.mp3",
+      "voice": "ana",
+      "scene": "A1 ana_c2",
+      "de": "Glück? Wie schön!",
+      "pt": "Sorte? Que bom!"
+    },
+    {
       "id": "hug-su62sd",
       "file": "hug-su62sd.mp3",
       "voice": "hug",
@@ -2129,6 +2481,22 @@
       "scene": "A1 hug_du",
       "de": "Schön! Dann bis morgen, wie immer!",
       "pt": "Que bom! Então até amanhã, como sempre!"
+    },
+    {
+      "id": "hug-1djsckv",
+      "file": "hug-1djsckv.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_du",
+      "de": "Nein, nur Freunde.",
+      "pt": "Não, só amigos e crianças."
+    },
+    {
+      "id": "hug-igdbrp",
+      "file": "hug-igdbrp.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_du",
+      "de": "Haha! Dann: du!",
+      "pt": "Rá! Então, de agora em diante: du!"
     },
     {
       "id": "seidel-fcfjjr",
@@ -2339,6 +2707,14 @@
       "pt": "Certo, um pente! Herr Meier, viu só?"
     },
     {
+      "id": "meier-12jb74j",
+      "file": "meier-12jb74j.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_qui",
+      "de": "Ja! Oben kalt, unten Sonne. Prost!",
+      "pt": "Sim, lá em cima nevou e embaixo fez sol! Saúde!"
+    },
+    {
       "id": "seidel-15w3s9u",
       "file": "seidel-15w3s9u.mp3",
       "voice": "seidel",
@@ -2393,6 +2769,14 @@
       "scene": "A1 nico_dia",
       "de": "Ich habe jetzt immer Werkzeug dabei.",
       "pt": "Agora eu sempre carrego ferramenta."
+    },
+    {
+      "id": "nico-z2q43p",
+      "file": "nico-z2q43p.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Früher musste ich immer Brezeln liefern.",
+      "pt": "Antes eu sempre tinha que entregar pretzels."
     },
     {
       "id": "nico-1gy0qp8",
@@ -2563,6 +2947,86 @@
       "pt": "Tá! Até amanhã!"
     },
     {
+      "id": "nico-fd1ojv",
+      "file": "nico-fd1ojv.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Ótimo, hoje sem ajuda!"
+    },
+    {
+      "id": "nico-12ih5r3",
+      "file": "nico-12ih5r3.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "de": "Was war am Fahrrad kaputt?",
+      "pt": "Você lembra o que quebrou na minha bicicleta?"
+    },
+    {
+      "id": "nico-1r81f0r",
+      "file": "nico-1r81f0r.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "de": "Brezel? Nein! Am Fahrrad!",
+      "pt": "O pretzel? Não, algo na bicicleta! A Frau Sommer consertou."
+    },
+    {
+      "id": "nico-1rlcuwd",
+      "file": "nico-1rlcuwd.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "de": "Richtig, die Kette! Hier, dein Kaffee!",
+      "pt": "Isso, a corrente! Aqui está seu café, até amanhã!"
+    },
+    {
+      "id": "nico-ov2w5k",
+      "file": "nico-ov2w5k.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "de": "Kein Problem: die Kette! Hier, dein Kaffee.",
+      "pt": "Sem problema: era a corrente. Aqui está seu café!"
+    },
+    {
+      "id": "vogt-1cl819m",
+      "file": "vogt-1cl819m.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "vogt-8xqp81",
+      "file": "vogt-8xqp81.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "de": "Die Kiste mache ich. Wer ist Lena für mich?",
+      "pt": "Faço a caixa com prazer. Quem é a Lena para mim?"
+    },
+    {
+      "id": "vogt-1r0gt0x",
+      "file": "vogt-1r0gt0x.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "de": "Haha, nein! Ich bin ihr Opa!",
+      "pt": "Haha, não! Eu sou o avô dela. O que ela é minha?"
+    },
+    {
+      "id": "vogt-11v07zd",
+      "file": "vogt-11v07zd.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "de": "Richtig, meine Enkelin! Morgen ist die Kiste fertig.",
+      "pt": "Isso, minha neta! Amanhã a caixa fica pronta."
+    },
+    {
+      "id": "vogt-1pcoh43",
+      "file": "vogt-1pcoh43.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "de": "Kein Problem: meine Enkelin! Die Kiste ist morgen fertig.",
+      "pt": "Sem problema: a Lena é minha neta. Amanhã a caixa fica pronta."
+    },
+    {
       "id": "sommer-10u228a",
       "file": "sommer-10u228a.mp3",
       "voice": "sommer",
@@ -2603,6 +3067,22 @@
       "pt": "Muito bem! Amanhã serramos a madeira."
     },
     {
+      "id": "sommer-qzhyy5",
+      "file": "sommer-qzhyy5.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c2",
+      "de": "Drei Tage.",
+      "pt": "Três dias, um passo por dia."
+    },
+    {
+      "id": "sommer-n3xq6d",
+      "file": "sommer-n3xq6d.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c2",
+      "de": "Haha! Ja!",
+      "pt": "Rá, isso mesmo!"
+    },
+    {
       "id": "sommer-1h5kdbj",
       "file": "sommer-1h5kdbj.mp3",
       "voice": "sommer",
@@ -2625,6 +3105,22 @@
       "scene": "A1 sommer_c3",
       "de": "Schön! Morgen malen wir.",
       "pt": "Bem reto! Amanhã vem a pintura."
+    },
+    {
+      "id": "sommer-1h0646e",
+      "file": "sommer-1h0646e.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c3",
+      "de": "Bei Herrn Vogt!",
+      "pt": "Com o Herr Vogt, aqui nesta oficina."
+    },
+    {
+      "id": "sommer-1du2tyo",
+      "file": "sommer-1du2tyo.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c3",
+      "de": "Haha! Gut so!",
+      "pt": "Rá! Isso, devagar assim!"
     },
     {
       "id": "sommer-rplhs6",
@@ -2715,6 +3211,22 @@
       "pt": "Faço com prazer. Amanhã fica pronta."
     },
     {
+      "id": "vogt-1tpcx0k",
+      "file": "vogt-1tpcx0k.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_c2",
+      "de": "Einen Tag.",
+      "pt": "Um dia. Madeira precisa de calma."
+    },
+    {
+      "id": "vogt-6y50c3",
+      "file": "vogt-6y50c3.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_c2",
+      "de": "Natürlich!",
+      "pt": "Claro que consigo!"
+    },
+    {
       "id": "nico-1hgn7vj",
       "file": "nico-1hgn7vj.mp3",
       "voice": "nico",
@@ -2737,6 +3249,22 @@
       "scene": "A1 nico_c4",
       "de": "Der erste Kaffee ist für dich!",
       "pt": "Valeu! O primeiro café é seu!"
+    },
+    {
+      "id": "nico-4sx55h",
+      "file": "nico-4sx55h.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c4",
+      "de": "Herr Vogt! Schön, oder?",
+      "pt": "O Herr Vogt! Bonita, né?"
+    },
+    {
+      "id": "nico-1pzrnhg",
+      "file": "nico-1pzrnhg.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c4",
+      "de": "Danke!",
+      "pt": "Valeu, também acho!"
     },
     {
       "id": "hug-bb0y51",
@@ -2865,6 +3393,22 @@
       "scene": "A1 hug_karte",
       "de": "Gern! Hier, eine neue Karte.",
       "pt": "De nada! E aqui um cartão novo."
+    },
+    {
+      "id": "hug-146eu8e",
+      "file": "hug-146eu8e.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_karte",
+      "de": "Zehn. Zwei schenke ich.",
+      "pt": "Dez, e dois já vinham nele."
+    },
+    {
+      "id": "hug-wdup6u",
+      "file": "hug-wdup6u.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_karte",
+      "de": "Das hoffe ich!",
+      "pt": "Assim espero!"
     },
     {
       "id": "sommer-1ypu1zx",
@@ -3115,6 +3659,46 @@
       "pt": "Sem problema. Até amanhã!"
     },
     {
+      "id": "yilmaz-7htxas",
+      "file": "yilmaz-7htxas.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "yilmaz-1aropxi",
+      "file": "yilmaz-1aropxi.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "de": "Ich habe Äpfel. Wo hat Herr Meier Käse?",
+      "pt": "Comigo tem maçãs e peras. Onde fica o Herr Meier com o queijo?"
+    },
+    {
+      "id": "yilmaz-15c98fz",
+      "file": "yilmaz-15c98fz.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "de": "Am Bahnhof? Nein! Ganz nah bei mir!",
+      "pt": "Na estação? Não! Bem pertinho de mim!"
+    },
+    {
+      "id": "yilmaz-8hrd9s",
+      "file": "yilmaz-8hrd9s.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "de": "Richtig, gleich nebenan! Bis morgen!",
+      "pt": "Isso, logo ao lado! Até amanhã!"
+    },
+    {
+      "id": "yilmaz-1dfi4di",
+      "file": "yilmaz-1dfi4di.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "de": "Kein Problem: gleich nebenan! Bis morgen!",
+      "pt": "Sem problema: logo ao lado! Até amanhã!"
+    },
+    {
       "id": "meier-1xdubmq",
       "file": "meier-1xdubmq.mp3",
       "voice": "meier",
@@ -3259,6 +3843,14 @@
       "pt": "Depois da feira eu como bolo!"
     },
     {
+      "id": "meier-1cbzb8m",
+      "file": "meier-1cbzb8m.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Frau Hug und Sie duzen sich! Schön!",
+      "pt": "A Frau Hug e você se tratam por \"du\"! Que bom!"
+    },
+    {
       "id": "meier-e0maep",
       "file": "meier-e0maep.mp3",
       "voice": "meier",
@@ -3297,6 +3889,46 @@
       "scene": "A1 meier_dia",
       "de": "Gern! Bis morgen!",
       "pt": "Claro! Até amanhã!"
+    },
+    {
+      "id": "meier-1mmqj12",
+      "file": "meier-1mmqj12.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "meier-gviesl",
+      "file": "meier-gviesl.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "de": "Im Winter ist es kalt. Was passiert draußen?",
+      "pt": "No inverno faz muito frio no Schauinsland. O que acontece então?"
+    },
+    {
+      "id": "meier-1xels8k",
+      "file": "meier-1xels8k.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "de": "Warm? Nein! Im Winter ist es kalt!",
+      "pt": "Quente no inverno? Não! Faz muito frio!"
+    },
+    {
+      "id": "meier-yf029p",
+      "file": "meier-yf029p.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "de": "Richtig, es schneit! Bis morgen!",
+      "pt": "Isso, está nevando! Até amanhã!"
+    },
+    {
+      "id": "meier-1u6lpgr",
+      "file": "meier-1u6lpgr.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "de": "Kein Problem: es schneit! Bis morgen!",
+      "pt": "Sem problema: no inverno neva! Até amanhã!"
     },
     {
       "id": "hoffmann-jgolbb",
@@ -3387,6 +4019,14 @@
       "pt": "Aqui, um saquinho para o seu pretzel!"
     },
     {
+      "id": "hoffmann-1o4itfh",
+      "file": "hoffmann-1o4itfh.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_dia",
+      "de": "Heute muss ich meine Brezeln selbst liefern.",
+      "pt": "Hoje tenho que entregar meus pretzels eu mesmo."
+    },
+    {
       "id": "hoffmann-18o9ml9",
       "file": "hoffmann-18o9ml9.mp3",
       "voice": "hoffmann",
@@ -3465,6 +4105,46 @@
       "scene": "A1 hoffmann_dia",
       "de": "Okay! Bis morgen!",
       "pt": "Tá! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-q2fnvv",
+      "file": "hoffmann-q2fnvv.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "hoffmann-tg95ae",
+      "file": "hoffmann-tg95ae.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "de": "Wer hat die Brezel am Münster gemessen?",
+      "pt": "Quem mediu o pretzel da Frau Hug no Münster?"
+    },
+    {
+      "id": "hoffmann-1qvraq1",
+      "file": "hoffmann-1qvraq1.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "de": "Mia? Nein! Ein Mann vom Archiv!",
+      "pt": "A Mia? Não! O homem do arquivo!"
+    },
+    {
+      "id": "hoffmann-d31yq4",
+      "file": "hoffmann-d31yq4.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "de": "Richtig, der Doktor! Bis morgen!",
+      "pt": "Isso, o doutor! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-prm8uc",
+      "file": "hoffmann-prm8uc.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "de": "Kein Problem: der Doktor! Bis morgen!",
+      "pt": "Sem problema: foi o doutor! Até amanhã!"
     },
     {
       "id": "vogt-1ewmoel",
@@ -3707,6 +4387,14 @@
       "pt": "Você pintou o seu barco! Demais!"
     },
     {
+      "id": "seidel-19ul14f",
+      "file": "seidel-19ul14f.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Sie und Frau Hug duzen sich? Toll!",
+      "pt": "Você e a Frau Hug se tratam por \"du\"? Que legal!"
+    },
+    {
       "id": "seidel-rb9etg",
       "file": "seidel-rb9etg.mp3",
       "voice": "seidel",
@@ -3753,6 +4441,46 @@
       "scene": "A1 seidel_abend",
       "de": "Schön! Bis morgen!",
       "pt": "Que bom! Até amanhã!"
+    },
+    {
+      "id": "seidel-157ekpu",
+      "file": "seidel-157ekpu.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "seidel-1o3eux4",
+      "file": "seidel-1o3eux4.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "de": "Am Donnerstag sitzen alle hier. Wie heißt das?",
+      "pt": "Toda quinta todos sentam aqui juntos. Como se chama isso?"
+    },
+    {
+      "id": "seidel-y2bdsn",
+      "file": "seidel-y2bdsn.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "de": "Markt? Nein! Hier am Abend!",
+      "pt": "A feira é de manhã! Falo da nossa noite de quinta!"
+    },
+    {
+      "id": "seidel-1purruj",
+      "file": "seidel-1purruj.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "de": "Richtig, der Stammtisch! Prost!",
+      "pt": "Isso, o Stammtisch! Até quinta, saúde!"
+    },
+    {
+      "id": "seidel-18ttuhn",
+      "file": "seidel-18ttuhn.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "de": "Kein Problem: der Stammtisch! Bis morgen!",
+      "pt": "Sem problema: é o Stammtisch. Até amanhã!"
     },
     {
       "id": "lenz-1jie48",
@@ -3913,6 +4641,46 @@
       "scene": "A1 lenz_sonntag",
       "de": "Danke! Bis nächsten Sonntag!",
       "pt": "Obrigado! Até o próximo domingo!"
+    },
+    {
+      "id": "lenz-1cnyo3n",
+      "file": "lenz-1cnyo3n.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "lenz-1uo2z3g",
+      "file": "lenz-1uo2z3g.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "de": "Am Münster ist ein Stein. Was zeigt er?",
+      "pt": "No Münster há uma pedra para o pão. O que ela mostra?"
+    },
+    {
+      "id": "lenz-15vdae",
+      "file": "lenz-15vdae.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "de": "Fahrrad? Nein! Es ist für Brot!",
+      "pt": "Uma bicicleta? Não! A pedra mostra o tamanho do pão."
+    },
+    {
+      "id": "lenz-5dk8ac",
+      "file": "lenz-5dk8ac.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "de": "Richtig, das Maß! Es steht im Archiv!",
+      "pt": "Isso, a medida do pão! Isso também está no arquivo."
+    },
+    {
+      "id": "lenz-1dtul4x",
+      "file": "lenz-1dtul4x.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "de": "Kein Problem: das Maß! Bis Sonntag!",
+      "pt": "Sem problema: a medida do pão. Até domingo que vem!"
     },
     {
       "id": "sommer-h2niu0",
@@ -4115,6 +4883,46 @@
       "pt": "Sem problema. Amanhã de novo!"
     },
     {
+      "id": "sommer-tsomur",
+      "file": "sommer-tsomur.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "sommer-14mnf5u",
+      "file": "sommer-14mnf5u.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "de": "Was mache ich hier jeden Tag?",
+      "pt": "O que eu faço todo dia aqui na oficina?"
+    },
+    {
+      "id": "sommer-eycn89",
+      "file": "sommer-eycn89.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "de": "Käse? Nein! In der Werkstatt!",
+      "pt": "Queijo? Não! Estou na oficina. O que eu faço aqui?"
+    },
+    {
+      "id": "sommer-1q5zapb",
+      "file": "sommer-1q5zapb.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "de": "Richtig, ich arbeite! Hier, drei Euro!",
+      "pt": "Isso, eu trabalho aqui! Aqui, três euros pela ajuda."
+    },
+    {
+      "id": "sommer-tthq5z",
+      "file": "sommer-tthq5z.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "de": "Kein Problem: Ich arbeite hier! Drei Euro für Sie.",
+      "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
+    },
+    {
       "id": "kind-fhvu7h",
       "file": "kind-fhvu7h.mp3",
       "voice": "kind",
@@ -4259,6 +5067,14 @@
       "pt": "Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch."
     },
     {
+      "id": "kind-jpmc7u",
+      "file": "kind-jpmc7u.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko2",
+      "de": "Ein Mann. Er macht Bilder aus Stein!",
+      "pt": "Um homem. Ele faz figuras de pedra!"
+    },
+    {
       "id": "kind-1udte8l",
       "file": "kind-1udte8l.mp3",
       "voice": "kind",
@@ -4355,6 +5171,14 @@
       "pt": "Toma, uma pedra do Reno! Para você."
     },
     {
+      "id": "kind-1x6rqon",
+      "file": "kind-1x6rqon.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Leute mit viel Zeit! Stein für Stein.",
+      "pt": "Gente com muito tempo! Pedra por pedra."
+    },
+    {
       "id": "mosaik-pmvuvs",
       "file": "mosaik-pmvuvs.mp3",
       "voice": "mosaik",
@@ -4387,6 +5211,22 @@
       "pt": "Isso! Certo!"
     },
     {
+      "id": "kind-ifrf01",
+      "file": "kind-ifrf01.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Schlüssel! Für die Tür.",
+      "pt": "Chaves! Para a porta."
+    },
+    {
+      "id": "kind-mlqvli",
+      "file": "kind-mlqvli.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Haha! Nein, ich bin Jonas! Aber richtig!",
+      "pt": "Haha! Não, eu sou o Jonas! Mas acertou!"
+    },
+    {
       "id": "mosaik-ok4f2v",
       "file": "mosaik-ok4f2v.mp3",
       "voice": "mosaik",
@@ -4395,12 +5235,28 @@
       "pt": "Uma figura de pedrinhas: um livro."
     },
     {
+      "id": "kind-10ydjg1",
+      "file": "kind-10ydjg1.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_buch",
+      "de": "Bücher! Viele Bücher.",
+      "pt": "Livros! Muitos livros."
+    },
+    {
       "id": "mosaik-7chxib",
       "file": "mosaik-7chxib.mp3",
       "voice": "mosaik",
       "scene": "A1 mosaik_traube",
       "de": "Ein Bild aus Steinen: eine Traube.",
       "pt": "Uma figura de pedrinhas: um cacho de uva."
+    },
+    {
+      "id": "kind-1mcm9k",
+      "file": "kind-1mcm9k.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_traube",
+      "de": "Wein! Für Mama und Papa.",
+      "pt": "Vinho! Para a mamãe e o papai."
     },
     {
       "id": "schild-7q8b7a",
@@ -5067,6 +5923,22 @@
       "pt": "Você volta amanhã?"
     },
     {
+      "id": "lena-77cx5k",
+      "file": "lena-77cx5k.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_ende",
+      "de": "Mein Opa! Er macht alles aus Holz.",
+      "pt": "Meu avô! Ele faz tudo de madeira."
+    },
+    {
+      "id": "lena-3zgnkr",
+      "file": "lena-3zgnkr.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_ende",
+      "de": "Ha! Das sehen wir morgen!",
+      "pt": "Rá! Veremos!"
+    },
+    {
       "id": "joris-1d1tiiv",
       "file": "joris-1d1tiiv.mp3",
       "voice": "joris",
@@ -5563,6 +6435,62 @@
       "pt": "No sábado, depois da corrida, sigo viagem, para Estrasburgo."
     },
     {
+      "id": "joris-1qwx09g",
+      "file": "joris-1qwx09g.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c2",
+      "de": "Ein Dach für ein altes Haus.",
+      "pt": "Um telhado para uma casa antiga."
+    },
+    {
+      "id": "joris-ftkm4n",
+      "file": "joris-ftkm4n.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c2",
+      "de": "Haha, gut, das mache ich!",
+      "pt": "Rá, combinado!"
+    },
+    {
+      "id": "joris-1si2t9i",
+      "file": "joris-1si2t9i.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "joris-1qvuzfp",
+      "file": "joris-1qvuzfp.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "de": "Ich arbeite mit Holz auf der Walz. Was ist mein Beruf?",
+      "pt": "Eu trabalho com madeira na Walz. Qual é a minha profissão?"
+    },
+    {
+      "id": "joris-1hajolx",
+      "file": "joris-1hajolx.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "de": "Ein Bäcker macht Brot. Ich arbeite mit Holz!",
+      "pt": "Padeiro faz pão. Eu trabalho com madeira!"
+    },
+    {
+      "id": "joris-g4d88h",
+      "file": "joris-g4d88h.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "de": "Richtig, ein Zimmermann! Super, dann gehe ich zu Frau Sommer!",
+      "pt": "Isso, um carpinteiro! Ótimo, então vou para a oficina da Frau Sommer!"
+    },
+    {
+      "id": "joris-j3na9c",
+      "file": "joris-j3na9c.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "de": "Kein Problem: ich bin Zimmermann! Und danke für die Werkstatt!",
+      "pt": "Sem problema: sou carpinteiro! E obrigado pela oficina!"
+    },
+    {
       "id": "mia-1fartmt",
       "file": "mia-1fartmt.mp3",
       "voice": "mia",
@@ -5593,6 +6521,62 @@
       "scene": "A2 mia_c2",
       "de": "Versprochen? Toll, dann bist du mein Fan!",
       "pt": "Promete? Oba, então você é meu fã!"
+    },
+    {
+      "id": "mia-1b4rr0k",
+      "file": "mia-1b4rr0k.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c2",
+      "de": "Sehr schnell! Schneller als das Wasser!",
+      "pt": "Muito! Mais rápido que a água!"
+    },
+    {
+      "id": "mia-a80425",
+      "file": "mia-a80425.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c2",
+      "de": "Toll! Äpfel mag ich!",
+      "pt": "Que legal! Adoro maçã!"
+    },
+    {
+      "id": "mia-182su27",
+      "file": "mia-182su27.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "de": "Super, heute ohne Hilfe!",
+      "pt": "Demais, hoje sem ajuda!"
+    },
+    {
+      "id": "mia-1nkbphz",
+      "file": "mia-1nkbphz.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "de": "Am Samstag ist das Rennen im Bächle. Was will mein Boot schaffen?",
+      "pt": "No sábado é a corrida no Bächle. O que o meu barco quer conseguir?"
+    },
+    {
+      "id": "mia-1no476k",
+      "file": "mia-1no476k.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "de": "Schlafen? Nein! Freitag will auf den ersten Platz!",
+      "pt": "Dormir? Não! O Sexta-feira quer o primeiro lugar na corrida!"
+    },
+    {
+      "id": "mia-1hsdss3",
+      "file": "mia-1hsdss3.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "de": "Richtig, gewinnen! Am Samstag kommst du, oder?",
+      "pt": "Isso, ganhar! Até sábado!"
+    },
+    {
+      "id": "mia-1s09ush",
+      "file": "mia-1s09ush.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "de": "Kein Problem: Freitag will gewinnen! Bis Samstag!",
+      "pt": "Sem problema: o Sexta-feira quer ganhar! Até sábado!"
     },
     {
       "id": "hoffmann-v29gte",
@@ -5627,6 +6611,14 @@
       "pt": "O Herr Gruber comprou uma. Vou explicar à Frau Hug."
     },
     {
+      "id": "hoffmann-b23qxa",
+      "file": "hoffmann-b23qxa.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_c2",
+      "de": "Ein Kunde. Für ihn ist alles zu klein!",
+      "pt": "Um cliente. Para ele tudo é pequeno demais!"
+    },
+    {
       "id": "yilmaz-q6fu5u",
       "file": "yilmaz-q6fu5u.mp3",
       "voice": "yilmaz",
@@ -5657,6 +6649,14 @@
       "scene": "A2 yilmaz_c2",
       "de": "Sehr gern! Herr Meier, kommen Sie mal!",
       "pt": "Com prazer! Herr Meier, venha cá!"
+    },
+    {
+      "id": "yilmaz-3009uk",
+      "file": "yilmaz-3009uk.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_c2",
+      "de": "Seit zwanzig Jahren, jeden Morgen.",
+      "pt": "Há vinte anos, toda manhã."
     },
     {
       "id": "meier-1nk0fi6",
@@ -5691,6 +6691,22 @@
       "pt": "Pode deixar. Na quinta conto para todos. Prometo!"
     },
     {
+      "id": "meier-1auh3ng",
+      "file": "meier-1auh3ng.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_c2",
+      "de": "Herr Gruber. Er redet viel, aber misst nie.",
+      "pt": "O Herr Gruber. Fala muito, mas nunca mede."
+    },
+    {
+      "id": "meier-7b25ww",
+      "file": "meier-7b25ww.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_c2",
+      "de": "Ha! Na gut, die zahle ich.",
+      "pt": "Rá! Tá bom, eu pago."
+    },
+    {
       "id": "hug-gqu9ag",
       "file": "hug-gqu9ag.mp3",
       "voice": "hug",
@@ -5723,6 +6739,22 @@
       "pt": "Conto a ela hoje à noite. Obrigada!"
     },
     {
+      "id": "hug-c31qg5",
+      "file": "hug-c31qg5.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_lena",
+      "de": "Geschichte, wie Dr. Lenz!",
+      "pt": "História, como o Dr. Lenz!"
+    },
+    {
+      "id": "hug-rac7ol",
+      "file": "hug-rac7ol.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_lena",
+      "de": "Natürlich, gern!",
+      "pt": "Claro!"
+    },
+    {
       "id": "hug-1i0j73i",
       "file": "hug-1i0j73i.mp3",
       "voice": "hug",
@@ -5753,6 +6785,14 @@
       "scene": "A2 hug_c2",
       "de": "Natürlich! Und heute gibt es eine Brezel dazu.",
       "pt": "Claro! E hoje vai um pretzel de brinde."
+    },
+    {
+      "id": "hug-cvwb4d",
+      "file": "hug-cvwb4d.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_c2",
+      "de": "Seit 1954. Meine Oma hat angefangen.",
+      "pt": "Desde 1954. Minha avó começou."
     },
     {
       "id": "hug-1ic2xq2",
@@ -6091,6 +7131,14 @@
       "pt": "Já a minha avó ficava aqui toda manhã."
     },
     {
+      "id": "hug-xzysds",
+      "file": "hug-xzysds.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Ein guter Bäcker steht jeden Morgen schon vor fünf Uhr auf.",
+      "pt": "Um bom padeiro acorda toda manhã já antes das cinco."
+    },
+    {
       "id": "hug-1sestyj",
       "file": "hug-1sestyj.mp3",
       "voice": "hug",
@@ -6347,6 +7395,22 @@
       "pt": "Ele costuma sentar na Weinstube. Pergunte a ele!"
     },
     {
+      "id": "lenz-5oa9hc",
+      "file": "lenz-5oa9hc.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_c2",
+      "de": "Ja, über 700 Jahre!",
+      "pt": "Mais de 700 anos!"
+    },
+    {
+      "id": "lenz-1x5io6h",
+      "file": "lenz-1x5io6h.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_c2",
+      "de": "Natürlich, sie liegt hier.",
+      "pt": "Claro, está aqui."
+    },
+    {
       "id": "mia-2gfexy",
       "file": "mia-2gfexy.mp3",
       "voice": "mia",
@@ -6377,6 +7441,22 @@
       "scene": "A2 mia_c3",
       "de": "Erster Platz! Der Trick von Opa Vogt hat funktioniert!",
       "pt": "Primeiro lugar! O truque do vovô Vogt funcionou!"
+    },
+    {
+      "id": "mia-hbj3uw",
+      "file": "mia-hbj3uw.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c3",
+      "de": "Zehn Kinder aus der Altstadt!",
+      "pt": "Dez crianças do centro antigo!"
+    },
+    {
+      "id": "mia-12973ae",
+      "file": "mia-12973ae.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c3",
+      "de": "Haha! Papa ist ja langsam!",
+      "pt": "Rá! O papai é lento!"
     },
     {
       "id": "joris-wkuwun",
@@ -6489,6 +7569,14 @@
       "scene": "A2 nico_c2",
       "de": "Stimmt, die Frau mit den Uhren! Danke, ich fahre sofort hin.",
       "pt": "É mesmo, a relojoeira! Valeu, vou já para lá."
+    },
+    {
+      "id": "nico-1vjtmn2",
+      "file": "nico-1vjtmn2.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c2",
+      "de": "Noch drei. Dann Kaffee!",
+      "pt": "Mais três. Depois, café!"
     },
     {
       "id": "selin-1iuw7gx",
@@ -6699,6 +7787,46 @@
       "pt": "Ótimo! Aqui, quatro euros pela ajuda."
     },
     {
+      "id": "selin-1im1zca",
+      "file": "selin-1im1zca.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "selin-10bmkof",
+      "file": "selin-10bmkof.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "de": "Wo arbeiten wir heute mit Kaffee und Kuchen?",
+      "pt": "Onde trabalhamos hoje com café e bolo?"
+    },
+    {
+      "id": "selin-h0kfba",
+      "file": "selin-h0kfba.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "de": "In der Werkstatt? Nein! Hier gibt es Kaffee und Kuchen.",
+      "pt": "Na oficina? Não! Aqui tem café e bolo."
+    },
+    {
+      "id": "selin-x8gfk0",
+      "file": "selin-x8gfk0.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "de": "Richtig, im Café! Hier sind vier Euro für deine Hilfe.",
+      "pt": "Isso, no café! Aqui, quatro euros pela ajuda."
+    },
+    {
+      "id": "selin-4cv5u0",
+      "file": "selin-4cv5u0.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "de": "Kein Problem: Wir arbeiten im Café. Hier sind vier Euro.",
+      "pt": "Sem problema: trabalhamos no café. Aqui, quatro euros."
+    },
+    {
       "id": "ana-1axwk1c",
       "file": "ana-1axwk1c.mp3",
       "voice": "ana",
@@ -6721,6 +7849,14 @@
       "scene": "A2 ana_oi",
       "de": "Im Kornhaus? Da war ich schon, da ist keine Bäckerei!",
       "pt": "No Kornhaus? Já fui lá, não tem padaria!"
+    },
+    {
+      "id": "ana-1o5qqy9",
+      "file": "ana-1o5qqy9.mp3",
+      "voice": "ana",
+      "scene": "A2 ana_oi",
+      "de": "Danke, du bist nett!",
+      "pt": "Obrigada, você é legal!"
     },
     {
       "id": "ana-1i8p7lz",
@@ -6747,6 +7883,14 @@
       "pt": "Sério? Haha, então talvez eu fique por aqui!"
     },
     {
+      "id": "ana-o42lsu",
+      "file": "ana-o42lsu.mp3",
+      "voice": "ana",
+      "scene": "A2 ana_c2",
+      "de": "Ein Jahr! Ich bin an der Uni.",
+      "pt": "Um ano! Estudo aqui."
+    },
+    {
       "id": "hug-1tf852l",
       "file": "hug-1tf852l.mp3",
       "voice": "hug",
@@ -6769,6 +7913,22 @@
       "scene": "A2 hug_du",
       "de": "Zu alt? Na hören Sie mal! Ich meine nur: du statt Sie.",
       "pt": "Velha demais? Ora essa! Só quero dizer: du em vez de Sie."
+    },
+    {
+      "id": "hug-1s64z9z",
+      "file": "hug-1s64z9z.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_du",
+      "de": "Nein, nur Freunde und Kinder.",
+      "pt": "Não, só amigos e crianças."
+    },
+    {
+      "id": "hug-192yzxm",
+      "file": "hug-192yzxm.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_du",
+      "de": "Haha! Dann also: du!",
+      "pt": "Rá! Então, de agora em diante: du!"
     },
     {
       "id": "seidel-him8ej",
@@ -6995,6 +8155,14 @@
       "pt": "Certo, um pente! Herr Meier, viu só?"
     },
     {
+      "id": "meier-whbffc",
+      "file": "meier-whbffc.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_qui",
+      "de": "Ja, oben hat es geschneit, unten war Sonne! Prost!",
+      "pt": "Sim, lá em cima nevou e embaixo fez sol! Saúde!"
+    },
+    {
       "id": "seidel-13yagrn",
       "file": "seidel-13yagrn.mp3",
       "voice": "seidel",
@@ -7155,6 +8323,14 @@
       "pt": "Hoje vi a placa no canal: não alimentar o crocodilo!"
     },
     {
+      "id": "nico-11gkka6",
+      "file": "nico-11gkka6.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_dia",
+      "de": "Am Sonntag fahre ich nur kurz über den Platz, dann sage ich: Tschüss!",
+      "pt": "No domingo só passo rapidinho pela praça e depois digo: tchau!"
+    },
+    {
       "id": "nico-10a57zv",
       "file": "nico-10a57zv.mp3",
       "voice": "nico",
@@ -7219,6 +8395,78 @@
       "pt": "Sim, só seguir em frente e você já fica bem diante dele!"
     },
     {
+      "id": "nico-tnzs63",
+      "file": "nico-tnzs63.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "de": "Super, heute ohne Hilfe!",
+      "pt": "Ótimo, hoje sem ajuda!"
+    },
+    {
+      "id": "nico-dsonqe",
+      "file": "nico-dsonqe.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "de": "Weißt du noch, was an meinem Fahrrad kaputt war?",
+      "pt": "Você lembra o que quebrou na minha bicicleta?"
+    },
+    {
+      "id": "nico-1f96glo",
+      "file": "nico-1f96glo.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "de": "Die Brezel? Nein, am Fahrrad! Frau Sommer hat es repariert.",
+      "pt": "O pretzel? Não, algo na bicicleta! A Frau Sommer consertou."
+    },
+    {
+      "id": "nico-18zh4nz",
+      "file": "nico-18zh4nz.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "de": "Richtig, die Kette! Hier ist dein Kaffee, bis morgen!",
+      "pt": "Isso, a corrente! Aqui está seu café, até amanhã!"
+    },
+    {
+      "id": "nico-12m2uz0",
+      "file": "nico-12m2uz0.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "de": "Kein Problem: Es war die Kette. Hier, dein Kaffee!",
+      "pt": "Sem problema: era a corrente. Aqui está seu café!"
+    },
+    {
+      "id": "vogt-1syi6zr",
+      "file": "vogt-1syi6zr.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "vogt-1ox66b4",
+      "file": "vogt-1ox66b4.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "de": "Die Kiste für Nico mache ich gern. Wer ist Lena für mich?",
+      "pt": "Faço a caixa com prazer. Quem é a Lena para mim?"
+    },
+    {
+      "id": "vogt-1konws",
+      "file": "vogt-1konws.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "de": "Haha, nein! Ich bin ihr Opa. Was ist sie für mich?",
+      "pt": "Haha, não! Eu sou o avô dela. O que ela é minha?"
+    },
+    {
+      "id": "vogt-19kvx0s",
+      "file": "vogt-19kvx0s.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "de": "Kein Problem: Lena ist meine Enkelin. Die Kiste ist morgen fertig.",
+      "pt": "Sem problema: a Lena é minha neta. Amanhã a caixa fica pronta."
+    },
+    {
       "id": "sommer-vr02jh",
       "file": "sommer-vr02jh.mp3",
       "voice": "sommer",
@@ -7251,6 +8499,22 @@
       "pt": "Muito bem! Amanhã serramos a madeira."
     },
     {
+      "id": "sommer-dvwp12",
+      "file": "sommer-dvwp12.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c2",
+      "de": "Drei Tage, jeden Tag ein Schritt.",
+      "pt": "Três dias, um passo por dia."
+    },
+    {
+      "id": "sommer-a76gvp",
+      "file": "sommer-a76gvp.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c2",
+      "de": "Haha, genau!",
+      "pt": "Rá, isso mesmo!"
+    },
+    {
       "id": "sommer-s938ly",
       "file": "sommer-s938ly.mp3",
       "voice": "sommer",
@@ -7273,6 +8537,22 @@
       "scene": "A2 sommer_c3",
       "de": "Schön gerade! Morgen malen wir das Boot.",
       "pt": "Bem reto! Amanhã vem a pintura."
+    },
+    {
+      "id": "sommer-17xmwys",
+      "file": "sommer-17xmwys.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c3",
+      "de": "Bei Herrn Vogt, hier in der Werkstatt.",
+      "pt": "Com o Herr Vogt, aqui nesta oficina."
+    },
+    {
+      "id": "sommer-q80ss2",
+      "file": "sommer-q80ss2.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c3",
+      "de": "Haha! Ja, so langsam!",
+      "pt": "Rá! Isso, devagar assim!"
     },
     {
       "id": "sommer-q447ra",
@@ -7363,6 +8643,22 @@
       "pt": "Faço com prazer. Amanhã fica pronta."
     },
     {
+      "id": "vogt-1b6yd74",
+      "file": "vogt-1b6yd74.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_c2",
+      "de": "Einen Tag. Holz braucht Ruhe.",
+      "pt": "Um dia. Madeira precisa de calma."
+    },
+    {
+      "id": "vogt-1qfg9f7",
+      "file": "vogt-1qfg9f7.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_c2",
+      "de": "Natürlich kann ich das!",
+      "pt": "Claro que consigo!"
+    },
+    {
       "id": "nico-d66hps",
       "file": "nico-d66hps.mp3",
       "voice": "nico",
@@ -7377,6 +8673,14 @@
       "scene": "A2 nico_c4",
       "de": "Danke! Der erste Kaffee ist für dich!",
       "pt": "Valeu! O primeiro café é seu!"
+    },
+    {
+      "id": "nico-19mi74l",
+      "file": "nico-19mi74l.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c4",
+      "de": "Danke, das finde ich auch!",
+      "pt": "Valeu, também acho!"
     },
     {
       "id": "hug-1hnk4lk",
@@ -7489,6 +8793,22 @@
       "scene": "A2 hug_karte",
       "de": "Gern! Und hier ist eine neue Karte.",
       "pt": "De nada! E aqui um cartão novo."
+    },
+    {
+      "id": "hug-1ntxavt",
+      "file": "hug-1ntxavt.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_karte",
+      "de": "Zehn. Zwei waren schon drauf.",
+      "pt": "Dez, e dois já vinham nele."
+    },
+    {
+      "id": "hug-1ind5ni",
+      "file": "hug-1ind5ni.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_karte",
+      "de": "Das hoffe ich doch!",
+      "pt": "Assim espero!"
     },
     {
       "id": "sommer-1b9skw1",
@@ -7643,6 +8963,14 @@
       "pt": "Antes do trabalho costumo pegar algo na padaria."
     },
     {
+      "id": "yilmaz-vvwzuh",
+      "file": "yilmaz-vvwzuh.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_dia",
+      "de": "Am Samstag rufen am Ende alle Kunden freundlich: Tschüss!",
+      "pt": "No sábado no fim todos os clientes dizem simpáticos: tchau!"
+    },
+    {
       "id": "yilmaz-dud3o5",
       "file": "yilmaz-dud3o5.mp3",
       "voice": "yilmaz",
@@ -7689,6 +9017,46 @@
       "scene": "A2 yilmaz_dia",
       "de": "Bitte schön! Bis morgen auf dem Markt!",
       "pt": "Aqui está! Até amanhã na feira!"
+    },
+    {
+      "id": "yilmaz-12gl85x",
+      "file": "yilmaz-12gl85x.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "yilmaz-1qzi645",
+      "file": "yilmaz-1qzi645.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "de": "Bei mir gibt es Äpfel und Birnen. Wo hat Herr Meier seinen Käse?",
+      "pt": "Comigo tem maçãs e peras. Onde fica o Herr Meier com o queijo?"
+    },
+    {
+      "id": "yilmaz-1c22jjb",
+      "file": "yilmaz-1c22jjb.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "de": "Am Bahnhof? Nein, nein! Direkt hier bei mir!",
+      "pt": "Na estação? Não! Bem pertinho de mim!"
+    },
+    {
+      "id": "yilmaz-1i6rmye",
+      "file": "yilmaz-1i6rmye.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "de": "Richtig, gleich nebenan! Sehr gut, bis morgen!",
+      "pt": "Isso, logo ao lado! Até amanhã!"
+    },
+    {
+      "id": "yilmaz-1usd21q",
+      "file": "yilmaz-1usd21q.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "de": "Kein Problem: Herr Meier ist nebenan. Bis morgen!",
+      "pt": "Sem problema: logo ao lado! Até amanhã!"
     },
     {
       "id": "meier-gda7tt",
@@ -7875,6 +9243,46 @@
       "pt": "Aqui está! Hoje está especialmente bom."
     },
     {
+      "id": "meier-1if3n0j",
+      "file": "meier-1if3n0j.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "meier-1gd6za2",
+      "file": "meier-1gd6za2.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "de": "Im Winter ist es kalt am Schauinsland. Was macht das Wetter dann?",
+      "pt": "No inverno faz muito frio no Schauinsland. O que acontece então?"
+    },
+    {
+      "id": "meier-x440i7",
+      "file": "meier-x440i7.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "de": "Warm im Winter? Nein! Es ist ganz kalt und weiß!",
+      "pt": "Quente no inverno? Não! Faz muito frio!"
+    },
+    {
+      "id": "meier-1g2sdvz",
+      "file": "meier-1g2sdvz.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "de": "Richtig, es schneit! Sehr gut, bis morgen!",
+      "pt": "Isso, está nevando! Até amanhã!"
+    },
+    {
+      "id": "meier-ojtud4",
+      "file": "meier-ojtud4.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "de": "Kein Problem: im Winter schneit es! Bis morgen!",
+      "pt": "Sem problema: no inverno neva! Até amanhã!"
+    },
+    {
       "id": "hoffmann-t6jvtn",
       "file": "hoffmann-t6jvtn.mp3",
       "voice": "hoffmann",
@@ -7961,6 +9369,14 @@
       "scene": "A2 hoffmann_dia",
       "de": "Herr Doktor Lenz kauft hier oft vor dem Archiv ein.",
       "pt": "O doutor Lenz costuma comprar aqui antes de ir ao arquivo."
+    },
+    {
+      "id": "hoffmann-qnjpo6",
+      "file": "hoffmann-qnjpo6.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_dia",
+      "de": "Schon mein Vater war Bäcker hier auf dem Markt.",
+      "pt": "Já o meu pai era padeiro aqui na feira."
     },
     {
       "id": "hoffmann-wb846f",
@@ -8065,6 +9481,46 @@
       "scene": "A2 hoffmann_dia",
       "de": "Bitte schön! Bis morgen!",
       "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-bjoph0",
+      "file": "hoffmann-bjoph0.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "hoffmann-lp6hd5",
+      "file": "hoffmann-lp6hd5.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "de": "Wer hat die Brezel von Frau Hug am Münster gemessen?",
+      "pt": "Quem mediu o pretzel da Frau Hug no Münster?"
+    },
+    {
+      "id": "hoffmann-2tctzf",
+      "file": "hoffmann-2tctzf.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "de": "Mia? Nein! Der Mann aus dem Archiv!",
+      "pt": "A Mia? Não! O homem do arquivo!"
+    },
+    {
+      "id": "hoffmann-149zin5",
+      "file": "hoffmann-149zin5.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "de": "Richtig, der Doktor! Und jetzt mögen alle meine Brezel!",
+      "pt": "Isso, o doutor! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-1exg3y6",
+      "file": "hoffmann-1exg3y6.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "de": "Kein Problem: es war der Doktor! Bis morgen!",
+      "pt": "Sem problema: foi o doutor! Até amanhã!"
     },
     {
       "id": "vogt-1k5nc9e",
@@ -8355,6 +9811,46 @@
       "pt": "Que bom! Até amanhã!"
     },
     {
+      "id": "seidel-5161n3",
+      "file": "seidel-5161n3.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "seidel-1mm1xhe",
+      "file": "seidel-1mm1xhe.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "de": "Jeden Donnerstag sitzen alle hier zusammen. Wie heißt das?",
+      "pt": "Toda quinta todos sentam aqui juntos. Como se chama isso?"
+    },
+    {
+      "id": "seidel-1ud43o",
+      "file": "seidel-1ud43o.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "de": "Der Markt ist am Morgen! Hier am Donnerstag!",
+      "pt": "A feira é de manhã! Falo da nossa noite de quinta!"
+    },
+    {
+      "id": "seidel-1ugn9eo",
+      "file": "seidel-1ugn9eo.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "de": "Richtig, der Stammtisch! Bis Donnerstag, Prost!",
+      "pt": "Isso, o Stammtisch! Até quinta, saúde!"
+    },
+    {
+      "id": "seidel-5nmetm",
+      "file": "seidel-5nmetm.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "de": "Kein Problem: Das ist der Stammtisch. Bis morgen!",
+      "pt": "Sem problema: é o Stammtisch. Até amanhã!"
+    },
+    {
       "id": "lenz-eb00mx",
       "file": "lenz-eb00mx.mp3",
       "voice": "lenz",
@@ -8417,6 +9913,14 @@
       "scene": "A2 lenz_sonntag",
       "de": "Lesen Sie mal das kleine Schild an der Wand vom Münster!",
       "pt": "Leia a plaquinha na parede do Münster!"
+    },
+    {
+      "id": "lenz-177ecbv",
+      "file": "lenz-177ecbv.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_sonntag",
+      "de": "Früher musste jeder Bäcker in Freiburg sein Brot prüfen lassen.",
+      "pt": "Antigamente todo padeiro em Freiburg tinha que deixar conferir seu pão."
     },
     {
       "id": "lenz-dhb2kz",
@@ -8497,6 +10001,46 @@
       "scene": "A2 lenz_sonntag",
       "de": "Richtig, 1120! Das ist sicher.",
       "pt": "Certo, 1120! Isso é comprovado."
+    },
+    {
+      "id": "lenz-w7l6gs",
+      "file": "lenz-w7l6gs.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "lenz-124z884",
+      "file": "lenz-124z884.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "de": "Am Münster gibt es einen Stein für Brot. Was zeigt er?",
+      "pt": "No Münster há uma pedra para o pão. O que ela mostra?"
+    },
+    {
+      "id": "lenz-nrqkze",
+      "file": "lenz-nrqkze.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "de": "Ein Fahrrad? Nein! Es zeigt, wie groß das Brot ist.",
+      "pt": "Uma bicicleta? Não! A pedra mostra o tamanho do pão."
+    },
+    {
+      "id": "lenz-moneml",
+      "file": "lenz-moneml.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "de": "Richtig, das Maß für Brot! Das steht auch im Archiv.",
+      "pt": "Isso, a medida do pão! Isso também está no arquivo."
+    },
+    {
+      "id": "lenz-1pytej4",
+      "file": "lenz-1pytej4.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "de": "Kein Problem: das Maß für das Brot. Bis nächsten Sonntag!",
+      "pt": "Sem problema: a medida do pão. Até domingo que vem!"
     },
     {
       "id": "sommer-1dla7jf",
@@ -8723,6 +10267,46 @@
       "pt": "Muito bem, voltou a funcionar! Aqui, três euros."
     },
     {
+      "id": "sommer-4nlmdo",
+      "file": "sommer-4nlmdo.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "sommer-87xnbs",
+      "file": "sommer-87xnbs.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "de": "Was mache ich jeden Tag in meiner Werkstatt?",
+      "pt": "O que eu faço todo dia aqui na oficina?"
+    },
+    {
+      "id": "sommer-1jp928d",
+      "file": "sommer-1jp928d.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "de": "Käse? Nein, ich bin hier in der Werkstatt! Was mache ich hier?",
+      "pt": "Queijo? Não! Estou na oficina. O que eu faço aqui?"
+    },
+    {
+      "id": "sommer-sk6dt",
+      "file": "sommer-sk6dt.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "de": "Richtig, ich arbeite hier! Hier sind drei Euro für Sie.",
+      "pt": "Isso, eu trabalho aqui! Aqui, três euros pela ajuda."
+    },
+    {
+      "id": "sommer-ybawjf",
+      "file": "sommer-ybawjf.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "de": "Kein Problem: Ich arbeite hier. Hier sind drei Euro.",
+      "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
+    },
+    {
       "id": "kind-1cyrp7p",
       "file": "kind-1cyrp7p.mp3",
       "voice": "kind",
@@ -8859,6 +10443,14 @@
       "pt": "Toma, uma foto do crocodilo, para o seu Wanderbuch!"
     },
     {
+      "id": "kind-9s9k2w",
+      "file": "kind-9s9k2w.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko2",
+      "de": "Ein Künstler hat es aus Stein gemacht, vor vielen Jahren.",
+      "pt": "Um artista fez de pedra, faz muitos anos."
+    },
+    {
       "id": "kind-10ti4zc",
       "file": "kind-10ti4zc.mp3",
       "voice": "kind",
@@ -8955,6 +10547,14 @@
       "pt": "Toma, uma pedra do Reno, para o seu Wanderbuch!"
     },
     {
+      "id": "kind-1hafsdu",
+      "file": "kind-1hafsdu.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Leute aus der Stadt. Sie legen Stein für Stein in den Boden.",
+      "pt": "Gente da cidade. Eles põem pedra por pedra no chão."
+    },
+    {
       "id": "mosaik-18q8cvk",
       "file": "mosaik-18q8cvk.mp3",
       "voice": "mosaik",
@@ -8987,6 +10587,22 @@
       "pt": "Isso, certo! Próxima!"
     },
     {
+      "id": "kind-l537ju",
+      "file": "kind-l537ju.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Hier macht man Schlüssel, für Tür und Fahrrad.",
+      "pt": "Aqui se fazem chaves, para porta e bicicleta."
+    },
+    {
+      "id": "kind-1u2c7g6",
+      "file": "kind-1u2c7g6.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Haha, nein! Ich bin Jonas. Aber du hast es gefunden!",
+      "pt": "Haha, não! Eu sou o Jonas. Mas você achou!"
+    },
+    {
       "id": "mosaik-re5q76",
       "file": "mosaik-re5q76.mp3",
       "voice": "mosaik",
@@ -8995,12 +10611,28 @@
       "pt": "Uma figura de pedrinhas: aberta, com muitas páginas."
     },
     {
+      "id": "kind-16y5r6r",
+      "file": "kind-16y5r6r.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_buch",
+      "de": "Bücher! Alte und neue, und auch Karten.",
+      "pt": "Livros! Velhos e novos, e também mapas."
+    },
+    {
       "id": "mosaik-6d3bge",
       "file": "mosaik-6d3bge.mp3",
       "voice": "mosaik",
       "scene": "A2 mosaik_traube",
       "de": "Ein Bild aus kleinen Steinen: viele kleine, runde Früchte.",
       "pt": "Uma figura de pedrinhas: muitas frutinhas redondas."
+    },
+    {
+      "id": "kind-1ncqy63",
+      "file": "kind-1ncqy63.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_traube",
+      "de": "Wein! Aber nur für Erwachsene.",
+      "pt": "Vinho! Mas só para adultos."
     },
     {
       "id": "schild-qw5rpb",
@@ -9025,6 +10657,14 @@
       "scene": "A2 placa_markt",
       "de": "Bäckerei am Platz: frischer Nusszopf, Brezeln mit Tüte ab einem Euro zwanzig.",
       "pt": "Padaria na praça: trança de nozes fresca, pretzels com saquinho a partir de um euro e vinte."
+    },
+    {
+      "id": "schild-1994b09",
+      "file": "schild-1994b09.mp3",
+      "voice": "schild",
+      "scene": "A2 placa_markt",
+      "de": "Unsere Bäcker fangen früh an, damit das Brot am Markt noch warm ist.",
+      "pt": "Nossos padeiros começam cedo para que o pão na feira ainda esteja quentinho."
     },
     {
       "id": "schild-ck78xa",
@@ -9201,6 +10841,14 @@
       "scene": "A2 passant_dia",
       "de": "Entschuldigung, wie heißt noch mal das rote Haus da vorn?",
       "pt": "Com licença, como se chama mesmo a casa vermelha logo ali?"
+    },
+    {
+      "id": "passant-1rkgza8",
+      "file": "passant-1rkgza8.mp3",
+      "voice": "passant",
+      "scene": "A2 passant_dia",
+      "de": "Oh, ich muss schon weiter — tschüss und bis bald!",
+      "pt": "Ah, já preciso seguir — tchau e até breve!"
     },
     {
       "id": "passant-d65ooe",
@@ -9683,6 +11331,22 @@
       "pt": "Amanhã tem feira, vai ter muita gente. Você volta?"
     },
     {
+      "id": "lena-4d5hpz",
+      "file": "lena-4d5hpz.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_ende",
+      "de": "Mein Opa, der macht einfach alles aus Holz.",
+      "pt": "Meu avô! Ele faz tudo de madeira."
+    },
+    {
+      "id": "lena-sqgxkp",
+      "file": "lena-sqgxkp.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_ende",
+      "de": "Ha! Das werden wir ja sehen!",
+      "pt": "Rá! Veremos!"
+    },
+    {
       "id": "joris-t7cjs0",
       "file": "joris-t7cjs0.mp3",
       "voice": "joris",
@@ -10139,6 +11803,54 @@
       "pt": "No sábado, depois da corrida, sigo para Estrasburgo. Talvez a gente se veja lá."
     },
     {
+      "id": "joris-5n0iej",
+      "file": "joris-5n0iej.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c2",
+      "de": "Ein Dach für ein altes Haus, und nebenbei Holz für Mia.",
+      "pt": "Um telhado para uma casa antiga."
+    },
+    {
+      "id": "joris-94l7kw",
+      "file": "joris-94l7kw.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c2",
+      "de": "Haha, gut, das mache ich! Frau Sommer hat also Platz?",
+      "pt": "Rá, combinado!"
+    },
+    {
+      "id": "joris-8ez2mw",
+      "file": "joris-8ez2mw.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "de": "Bei Frau Sommer arbeite ich wieder mit Holz. Wie heißt mein Beruf?",
+      "pt": "Eu trabalho com madeira na Walz. Qual é a minha profissão?"
+    },
+    {
+      "id": "joris-1wr3q5g",
+      "file": "joris-1wr3q5g.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "de": "Ein Bäcker macht Brot, wie Frau Hug. Ich arbeite mit Holz!",
+      "pt": "Padeiro faz pão. Eu trabalho com madeira!"
+    },
+    {
+      "id": "joris-1td0k4f",
+      "file": "joris-1td0k4f.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "de": "Genau, ein Zimmermann! Super, dann gehe ich zu Frau Sommer und nach Straßburg!",
+      "pt": "Isso, um carpinteiro! Ótimo, então vou para a oficina da Frau Sommer!"
+    },
+    {
+      "id": "joris-frtqee",
+      "file": "joris-frtqee.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "de": "Kein Problem: ich bin Zimmermann! Und danke für den Platz bei Frau Sommer!",
+      "pt": "Sem problema: sou carpinteiro! E obrigado pela oficina!"
+    },
+    {
       "id": "mia-hoyorc",
       "file": "mia-hoyorc.mp3",
       "voice": "mia",
@@ -10169,6 +11881,54 @@
       "scene": "B1 mia_c2",
       "de": "Versprochen? Toll, dann habe ich einen Fan!",
       "pt": "Promete? Oba, então tenho um fã!"
+    },
+    {
+      "id": "mia-1xgsfcn",
+      "file": "mia-1xgsfcn.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c2",
+      "de": "Sehr schnell, schneller als das Wasser im Bächle!",
+      "pt": "Muito! Mais rápido que a água!"
+    },
+    {
+      "id": "mia-ve1tqe",
+      "file": "mia-ve1tqe.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c2",
+      "de": "Toll, Äpfel mag ich am liebsten!",
+      "pt": "Que legal! Adoro maçã!"
+    },
+    {
+      "id": "mia-141h44a",
+      "file": "mia-141h44a.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "de": "Am Samstag ist das Rennen im Bächle. Was soll Freitag am Ende machen?",
+      "pt": "No sábado é a corrida no Bächle. O que o meu barco quer conseguir?"
+    },
+    {
+      "id": "mia-3l3cqx",
+      "file": "mia-3l3cqx.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "de": "Schlafen doch nicht! Freitag will auf den ersten Platz im Rennen!",
+      "pt": "Dormir? Não! O Sexta-feira quer o primeiro lugar na corrida!"
+    },
+    {
+      "id": "mia-9zxtjf",
+      "file": "mia-9zxtjf.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "de": "Genau, gewinnen! Versprochen, dass du am Samstag kommst?",
+      "pt": "Isso, ganhar! Até sábado!"
+    },
+    {
+      "id": "mia-bjbym",
+      "file": "mia-bjbym.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "de": "Kein Problem: Freitag will natürlich gewinnen! Bis Samstag!",
+      "pt": "Sem problema: o Sexta-feira quer ganhar! Até sábado!"
     },
     {
       "id": "hoffmann-1xcs1ut",
@@ -10203,6 +11963,22 @@
       "pt": "O Herr Gruber comprou uma achando que era da Frau Hug. Vou explicar a ela."
     },
     {
+      "id": "hoffmann-qzke2g",
+      "file": "hoffmann-qzke2g.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_c2",
+      "de": "Ein Kunde. Für ihn ist immer alles zu klein!",
+      "pt": "Um cliente. Para ele tudo é pequeno demais!"
+    },
+    {
+      "id": "hoffmann-17pgm8l",
+      "file": "hoffmann-17pgm8l.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_c2",
+      "de": "Gut zu wissen, das beruhigt mich.",
+      "pt": "Bom saber!"
+    },
+    {
       "id": "yilmaz-1mkinja",
       "file": "yilmaz-1mkinja.mp3",
       "voice": "yilmaz",
@@ -10235,6 +12011,22 @@
       "pt": "Com certeza! Herr Meier, venha cá, você precisa ouvir isso!"
     },
     {
+      "id": "yilmaz-18hym97",
+      "file": "yilmaz-18hym97.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_c2",
+      "de": "Seit zwanzig Jahren, jeden Morgen ab sieben.",
+      "pt": "Há vinte anos, toda manhã."
+    },
+    {
+      "id": "yilmaz-1xd6ipi",
+      "file": "yilmaz-1xd6ipi.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_c2",
+      "de": "Haha, da haben Sie recht!",
+      "pt": "Rá, é verdade!"
+    },
+    {
       "id": "meier-1rzpqpt",
       "file": "meier-1rzpqpt.mp3",
       "voice": "meier",
@@ -10257,6 +12049,22 @@
       "scene": "B1 meier_c2",
       "de": "Mache ich. Am Donnerstag erzähle ich es allen, und die erste Runde zahle ich.",
       "pt": "Pode deixar. Na quinta conto para todos, e a primeira rodada é por minha conta."
+    },
+    {
+      "id": "meier-ysafh3",
+      "file": "meier-ysafh3.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_c2",
+      "de": "Herr Gruber. Er redet viel, aber gemessen hat er nie.",
+      "pt": "O Herr Gruber. Fala muito, mas nunca mede."
+    },
+    {
+      "id": "meier-7mkqy7",
+      "file": "meier-7mkqy7.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_c2",
+      "de": "Ha! Na gut, die zahle ich, versprochen.",
+      "pt": "Rá! Tá bom, eu pago."
     },
     {
       "id": "hug-10wyf6t",
@@ -10291,6 +12099,22 @@
       "pt": "Conto a ela hoje à noite. Ela vai pedir desculpas a ele."
     },
     {
+      "id": "hug-1p1mss1",
+      "file": "hug-1p1mss1.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_lena",
+      "de": "Geschichte, genau wie Dr. Lenz früher.",
+      "pt": "História, como o Dr. Lenz!"
+    },
+    {
+      "id": "hug-p867kk",
+      "file": "hug-p867kk.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_lena",
+      "de": "Natürlich, das mache ich gern.",
+      "pt": "Claro!"
+    },
+    {
       "id": "hug-i3hpw",
       "file": "hug-i3hpw.mp3",
       "voice": "hug",
@@ -10321,6 +12145,22 @@
       "scene": "B1 hug_c2",
       "de": "Natürlich! Und heute bekommen Sie eine Brezel von mir dazu.",
       "pt": "Claro! E hoje você ganha um pretzel de brinde."
+    },
+    {
+      "id": "hug-1qkf51r",
+      "file": "hug-1qkf51r.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_c2",
+      "de": "Seit 1954. Meine Oma hat damals angefangen.",
+      "pt": "Desde 1954. Minha avó começou."
+    },
+    {
+      "id": "hug-j0rbnn",
+      "file": "hug-j0rbnn.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_c2",
+      "de": "Aber Sie haben gefragt, das zählt!",
+      "pt": "Mas foi você que perguntou!"
     },
     {
       "id": "hug-qn8gg",
@@ -10675,6 +12515,22 @@
       "pt": "Ele costuma sentar à noite na Weinstube. Pergunte a ele mesmo!"
     },
     {
+      "id": "lenz-c4s3o3",
+      "file": "lenz-c4s3o3.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_c2",
+      "de": "Über 700 Jahre, älter als das Kaufhaus.",
+      "pt": "Mais de 700 anos!"
+    },
+    {
+      "id": "lenz-chqmt6",
+      "file": "lenz-chqmt6.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_c2",
+      "de": "Natürlich, sie liegt hier im Archiv.",
+      "pt": "Claro, está aqui."
+    },
+    {
       "id": "mia-1ooa457",
       "file": "mia-1ooa457.mp3",
       "voice": "mia",
@@ -10713,6 +12569,22 @@
       "scene": "B1 mia_c3",
       "de": "Zweiter Platz! Nächstes Jahr gewinnen wir, ganz bestimmt!",
       "pt": "Segundo lugar! Ano que vem a gente ganha, com certeza!"
+    },
+    {
+      "id": "mia-xf5m8n",
+      "file": "mia-xf5m8n.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c3",
+      "de": "Zehn Kinder aus der ganzen Altstadt!",
+      "pt": "Dez crianças do centro antigo!"
+    },
+    {
+      "id": "mia-18ngwy6",
+      "file": "mia-18ngwy6.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c3",
+      "de": "Haha, Papa ist ja auch langsam!",
+      "pt": "Rá! O papai é lento!"
     },
     {
       "id": "joris-1bn2w5v",
@@ -10825,6 +12697,22 @@
       "scene": "B1 nico_c2",
       "de": "Stimmt, die Frau mit den Uhren! Die repariert ja alles. Danke, ich fahre sofort hin.",
       "pt": "É mesmo, a relojoeira! Ela conserta tudo. Valeu, vou já para lá."
+    },
+    {
+      "id": "nico-4pxwm9",
+      "file": "nico-4pxwm9.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c2",
+      "de": "Noch drei, und dann brauche ich einen Kaffee.",
+      "pt": "Mais três. Depois, café!"
+    },
+    {
+      "id": "nico-1d2uloa",
+      "file": "nico-1d2uloa.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c2",
+      "de": "Gute Idee, danke!",
+      "pt": "Boa ideia!"
     },
     {
       "id": "selin-1g4832n",
@@ -11019,6 +12907,14 @@
       "pt": "Quase todo dia, e trabalhar junto deixa o dia bem mais leve."
     },
     {
+      "id": "selin-1es90ry",
+      "file": "selin-1es90ry.mp3",
+      "voice": "selin",
+      "scene": "B1 selin_ohne",
+      "de": "Wie heißt der Ort, wo wir heute Kaffee, Tee und Kuchen bringen?",
+      "pt": "Onde trabalhamos hoje com café e bolo?"
+    },
+    {
       "id": "ana-hrzqow",
       "file": "ana-hrzqow.mp3",
       "voice": "ana",
@@ -11051,6 +12947,22 @@
       "pt": "Obrigada! Você parece ser daqui."
     },
     {
+      "id": "ana-1boh3yq",
+      "file": "ana-1boh3yq.mp3",
+      "voice": "ana",
+      "scene": "B1 ana_oi",
+      "de": "Aus Brasilien, und du?",
+      "pt": "Do Brasil! E você?"
+    },
+    {
+      "id": "ana-zy6du8",
+      "file": "ana-zy6du8.mp3",
+      "voice": "ana",
+      "scene": "B1 ana_oi",
+      "de": "Danke, du bist wirklich nett!",
+      "pt": "Obrigada, você é legal!"
+    },
+    {
       "id": "ana-85e77n",
       "file": "ana-85e77n.mp3",
       "voice": "ana",
@@ -11075,6 +12987,22 @@
       "pt": "Obrigada, você é muito gentil mesmo."
     },
     {
+      "id": "ana-onikzh",
+      "file": "ana-onikzh.mp3",
+      "voice": "ana",
+      "scene": "B1 ana_c2",
+      "de": "Ein ganzes Jahr, ich bin hier an der Uni.",
+      "pt": "Um ano! Estudo aqui."
+    },
+    {
+      "id": "ana-fozv5s",
+      "file": "ana-fozv5s.mp3",
+      "voice": "ana",
+      "scene": "B1 ana_c2",
+      "de": "Glück? Na, wie schön!",
+      "pt": "Sorte? Que bom!"
+    },
+    {
       "id": "hug-hp4wyo",
       "file": "hug-hp4wyo.mp3",
       "voice": "hug",
@@ -11097,6 +13025,22 @@
       "scene": "B1 hug_du",
       "de": "Eben darum frage ich ja! Die Ältere bietet das Du an.",
       "pt": "Justamente por isso eu pergunto! Quem é mais velha oferece o \"du\"."
+    },
+    {
+      "id": "hug-y45dqa",
+      "file": "hug-y45dqa.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_du",
+      "de": "Nein, nur Freunde, Familie und Kinder.",
+      "pt": "Não, só amigos e crianças."
+    },
+    {
+      "id": "hug-5zv7m8",
+      "file": "hug-5zv7m8.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_du",
+      "de": "Haha! Dann also ab jetzt: du!",
+      "pt": "Rá! Então, de agora em diante: du!"
     },
     {
       "id": "seidel-1f0fu9y",
@@ -11323,6 +13267,14 @@
       "pt": "Certo, um pente! Herr Meier, viu só?"
     },
     {
+      "id": "meier-8q0tnb",
+      "file": "meier-8q0tnb.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_qui",
+      "de": "Ja, genau! Oben hat es geschneit und unten war Sonne. Prost!",
+      "pt": "Sim, lá em cima nevou e embaixo fez sol! Saúde!"
+    },
+    {
       "id": "seidel-1own6o5",
       "file": "seidel-1own6o5.mp3",
       "voice": "seidel",
@@ -11475,6 +13427,14 @@
       "pt": "Na minha volta pelo canal sempre rio da placa: por favor, não alimente!"
     },
     {
+      "id": "nico-krqg2w",
+      "file": "nico-krqg2w.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_dia",
+      "de": "Am Sonntag höre ich früher auf, grüße noch schnell alle Nachbarn am Platz und rufe: Tschüss!",
+      "pt": "No domingo paro mais cedo, cumprimento rapidinho os vizinhos na praça e digo: tchau!"
+    },
+    {
       "id": "nico-1owonc4",
       "file": "nico-1owonc4.mp3",
       "voice": "nico",
@@ -11531,6 +13491,86 @@
       "pt": "Exato, ali do outro lado na sombra fico até o comecinho da tarde."
     },
     {
+      "id": "nico-188171f",
+      "file": "nico-188171f.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "de": "Sehr gut, heute versuchen wir es ohne Hilfe!",
+      "pt": "Ótimo, hoje sem ajuda!"
+    },
+    {
+      "id": "nico-1tmg4ju",
+      "file": "nico-1tmg4ju.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "de": "Weißt du noch, welches Teil an meinem Fahrrad kaputt war?",
+      "pt": "Você lembra o que quebrou na minha bicicleta?"
+    },
+    {
+      "id": "nico-a22wia",
+      "file": "nico-a22wia.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "de": "Die Brezel? Nein! Etwas am Fahrrad, Frau Sommer hat es repariert.",
+      "pt": "O pretzel? Não, algo na bicicleta! A Frau Sommer consertou."
+    },
+    {
+      "id": "nico-1xltw1p",
+      "file": "nico-1xltw1p.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "de": "Genau, die Kette! Hier ist dein Kaffee, bis morgen!",
+      "pt": "Isso, a corrente! Aqui está seu café, até amanhã!"
+    },
+    {
+      "id": "nico-1tica4s",
+      "file": "nico-1tica4s.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "de": "Kein Problem: Es war die Kette. Hier ist dein Kaffee, bis morgen!",
+      "pt": "Sem problema: era a corrente. Aqui está seu café!"
+    },
+    {
+      "id": "vogt-18wjsdq",
+      "file": "vogt-18wjsdq.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "de": "Sehr gut, dann sprechen wir heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "vogt-1bfddz6",
+      "file": "vogt-1bfddz6.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "de": "Die Kiste aus Holz mache ich gern. Sagen Sie: Wer ist Lena für mich?",
+      "pt": "Faço a caixa com prazer. Quem é a Lena para mim?"
+    },
+    {
+      "id": "vogt-1xfk3vs",
+      "file": "vogt-1xfk3vs.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "de": "Haha, nein! Ich bin doch ihr Opa. Was ist sie für mich?",
+      "pt": "Haha, não! Eu sou o avô dela. O que ela é minha?"
+    },
+    {
+      "id": "vogt-fok60x",
+      "file": "vogt-fok60x.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "de": "Genau, meine Enkelin! Und morgen ist die Kiste für Nico fertig.",
+      "pt": "Isso, minha neta! Amanhã a caixa fica pronta."
+    },
+    {
+      "id": "vogt-fwreps",
+      "file": "vogt-fwreps.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "de": "Kein Problem: Lena ist meine Enkelin. Morgen ist die Kiste fertig.",
+      "pt": "Sem problema: a Lena é minha neta. Amanhã a caixa fica pronta."
+    },
+    {
       "id": "sommer-1nnn15b",
       "file": "sommer-1nnn15b.mp3",
       "voice": "sommer",
@@ -11571,6 +13611,22 @@
       "pt": "Muito bem! Amanhã serramos a madeira."
     },
     {
+      "id": "sommer-a9pqpy",
+      "file": "sommer-a9pqpy.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c2",
+      "de": "Drei Tage, jeden Tag ein Schritt, mit Ruhe.",
+      "pt": "Três dias, um passo por dia."
+    },
+    {
+      "id": "sommer-1gdl75r",
+      "file": "sommer-1gdl75r.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c2",
+      "de": "Haha, genau so!",
+      "pt": "Rá, isso mesmo!"
+    },
+    {
       "id": "sommer-xk6xhm",
       "file": "sommer-xk6xhm.mp3",
       "voice": "sommer",
@@ -11593,6 +13649,22 @@
       "scene": "B1 sommer_c3",
       "de": "Schön gerade geschnitten! Morgen kommt die Farbe.",
       "pt": "Bem reto! Amanhã vem a pintura."
+    },
+    {
+      "id": "sommer-4jp2z1",
+      "file": "sommer-4jp2z1.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c3",
+      "de": "Bei Herrn Vogt, genau hier in dieser Werkstatt.",
+      "pt": "Com o Herr Vogt, aqui nesta oficina."
+    },
+    {
+      "id": "sommer-tvb9ie",
+      "file": "sommer-tvb9ie.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c3",
+      "de": "Haha! Ja, genau so langsam!",
+      "pt": "Rá! Isso, devagar assim!"
     },
     {
       "id": "sommer-de4j78",
@@ -11683,6 +13755,22 @@
       "pt": "Faço com prazer. Amanhã fica pronta."
     },
     {
+      "id": "vogt-8jlha7",
+      "file": "vogt-8jlha7.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_c2",
+      "de": "Einen Tag, denn Holz braucht Ruhe.",
+      "pt": "Um dia. Madeira precisa de calma."
+    },
+    {
+      "id": "vogt-d13g7m",
+      "file": "vogt-d13g7m.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_c2",
+      "de": "Natürlich, das ist leicht!",
+      "pt": "Claro que consigo!"
+    },
+    {
       "id": "nico-tq74wi",
       "file": "nico-tq74wi.mp3",
       "voice": "nico",
@@ -11697,6 +13785,14 @@
       "scene": "B1 nico_c4",
       "de": "Danke! Der erste Kaffee ist natürlich für dich, ohne dich gäbe es das nicht!",
       "pt": "Valeu! O primeiro café é seu!"
+    },
+    {
+      "id": "nico-1qw1x5n",
+      "file": "nico-1qw1x5n.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c4",
+      "de": "Herr Vogt, aus altem Holz. Schön, oder?",
+      "pt": "O Herr Vogt! Bonita, né?"
     },
     {
       "id": "hug-1u18ufw",
@@ -11809,6 +13905,22 @@
       "scene": "B1 hug_karte",
       "de": "Sehr gern! Und hier ist gleich eine neue Karte.",
       "pt": "De nada! E aqui um cartão novo."
+    },
+    {
+      "id": "hug-1hfyybi",
+      "file": "hug-1hfyybi.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_karte",
+      "de": "Zehn, und zwei waren von Anfang an drauf.",
+      "pt": "Dez, e dois já vinham nele."
+    },
+    {
+      "id": "hug-1ri799i",
+      "file": "hug-1ri799i.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_karte",
+      "de": "Das hoffe ich doch sehr!",
+      "pt": "Assim espero!"
     },
     {
       "id": "sommer-1vn16vq",
@@ -11995,6 +14107,14 @@
       "pt": "Antes da feira sempre passo rapidinho para pegar algo na padaria."
     },
     {
+      "id": "yilmaz-z9csza",
+      "file": "yilmaz-z9csza.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_dia",
+      "de": "Nach dem Markt am Samstag rufen wir alle laut über den Platz: Tschüss, bis Montag!",
+      "pt": "Depois da feira no sábado todos gritamos alto pela praça: tchau, até segunda!"
+    },
+    {
       "id": "yilmaz-1it4kzb",
       "file": "yilmaz-1it4kzb.mp3",
       "voice": "yilmaz",
@@ -12033,6 +14153,46 @@
       "scene": "B1 yilmaz_dia",
       "de": "Ja, genau einen Euro zwanzig, für meine guten Kunden immer fair.",
       "pt": "Sim, exatamente um euro e vinte, para os meus bons clientes sempre justo."
+    },
+    {
+      "id": "yilmaz-12pw0wh",
+      "file": "yilmaz-12pw0wh.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "de": "Sehr gut, heute machen wir es ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "yilmaz-14rsrga",
+      "file": "yilmaz-14rsrga.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "de": "Bei mir gibt es Äpfel und Birnen. Wo genau steht Herr Meier mit dem Käse?",
+      "pt": "Comigo tem maçãs e peras. Onde fica o Herr Meier com o queijo?"
+    },
+    {
+      "id": "yilmaz-l70rse",
+      "file": "yilmaz-l70rse.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "de": "Am Bahnhof doch nicht! Er steht ganz nah, direkt bei meinem Stand.",
+      "pt": "Na estação? Não! Bem pertinho de mim!"
+    },
+    {
+      "id": "yilmaz-1q7xyxb",
+      "file": "yilmaz-1q7xyxb.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "de": "Genau, gleich nebenan! Sehr gut, bis morgen auf dem Markt!",
+      "pt": "Isso, logo ao lado! Até amanhã!"
+    },
+    {
+      "id": "yilmaz-1w2dp7i",
+      "file": "yilmaz-1w2dp7i.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "de": "Kein Problem: Herr Meier steht gleich nebenan. Bis morgen!",
+      "pt": "Sem problema: logo ao lado! Até amanhã!"
     },
     {
       "id": "meier-16hez0a",
@@ -12227,6 +14387,38 @@
       "pt": "Claro! Até amanhã!"
     },
     {
+      "id": "meier-hccvsz",
+      "file": "meier-hccvsz.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "de": "Im Winter ist es auf dem Schauinsland sehr kalt und alles wird weiß. Was passiert dann?",
+      "pt": "No inverno faz muito frio no Schauinsland. O que acontece então?"
+    },
+    {
+      "id": "meier-1g5z2e1",
+      "file": "meier-1g5z2e1.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "de": "Warm im Winter? Nein, nein! Da ist es sehr kalt und alles wird weiß!",
+      "pt": "Quente no inverno? Não! Faz muito frio!"
+    },
+    {
+      "id": "meier-f5ak1y",
+      "file": "meier-f5ak1y.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "de": "Genau, es schneit! Am Schauinsland hat es gestern schon geschneit. Bis morgen!",
+      "pt": "Isso, está nevando! Até amanhã!"
+    },
+    {
+      "id": "meier-1x6tjvs",
+      "file": "meier-1x6tjvs.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "de": "Kein Problem: im Winter schneit es dort oft! Bis morgen!",
+      "pt": "Sem problema: no inverno neva! Até amanhã!"
+    },
+    {
       "id": "hoffmann-pfd8v2",
       "file": "hoffmann-pfd8v2.mp3",
       "voice": "hoffmann",
@@ -12417,6 +14609,38 @@
       "scene": "B1 hoffmann_dia",
       "de": "Bitte schön, ganz frisch! Bis morgen!",
       "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-1b5bvwh",
+      "file": "hoffmann-1b5bvwh.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "de": "Sie wissen ja noch: Wer hat damals die Brezel am Münster gemessen?",
+      "pt": "Quem mediu o pretzel da Frau Hug no Münster?"
+    },
+    {
+      "id": "hoffmann-ipzk1f",
+      "file": "hoffmann-ipzk1f.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "de": "Mia doch nicht! Ich meine den Mann aus dem Archiv, beim Münster.",
+      "pt": "A Mia? Não! O homem do arquivo!"
+    },
+    {
+      "id": "hoffmann-146xgf3",
+      "file": "hoffmann-146xgf3.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "de": "Genau, der Doktor! Und seitdem wollen alle meine kleine Brezel. Bis morgen!",
+      "pt": "Isso, o doutor! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-1disfwq",
+      "file": "hoffmann-1disfwq.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "de": "Kein Problem: es war der Doktor aus dem Archiv! Bis morgen!",
+      "pt": "Sem problema: foi o doutor! Até amanhã!"
     },
     {
       "id": "vogt-r6qf88",
@@ -12715,6 +14939,46 @@
       "pt": "Que bom! Até amanhã!"
     },
     {
+      "id": "seidel-ukhbt2",
+      "file": "seidel-ukhbt2.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "de": "Sehr gut, dann sprechen wir heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "seidel-t57ny4",
+      "file": "seidel-t57ny4.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "de": "Jeden Donnerstag sitzen wir alle an einem Tisch. Wie heißt das?",
+      "pt": "Toda quinta todos sentam aqui juntos. Como se chama isso?"
+    },
+    {
+      "id": "seidel-1uuelcs",
+      "file": "seidel-1uuelcs.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "de": "Der Markt ist am Morgen auf dem Platz. Ich meine unseren Abend am Donnerstag!",
+      "pt": "A feira é de manhã! Falo da nossa noite de quinta!"
+    },
+    {
+      "id": "seidel-ql8204",
+      "file": "seidel-ql8204.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "de": "Genau, der Stammtisch! Dann bis Donnerstag, und Prost!",
+      "pt": "Isso, o Stammtisch! Até quinta, saúde!"
+    },
+    {
+      "id": "seidel-leo27u",
+      "file": "seidel-leo27u.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "de": "Kein Problem: Am Donnerstag ist Stammtisch. Bis morgen!",
+      "pt": "Sem problema: é o Stammtisch. Até amanhã!"
+    },
+    {
       "id": "lenz-18l4zt7",
       "file": "lenz-18l4zt7.mp3",
       "voice": "lenz",
@@ -12873,6 +15137,46 @@
       "scene": "B1 lenz_sonntag",
       "de": "Danke! Bis nächsten Sonntag, dann frage ich wieder.",
       "pt": "Obrigado! Até o próximo domingo!"
+    },
+    {
+      "id": "lenz-753t1n",
+      "file": "lenz-753t1n.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "de": "Sehr gut, heute versuchen wir es ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "lenz-1xubudv",
+      "file": "lenz-1xubudv.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "de": "Am Münster ist ein alter Stein für Brot. Was genau zeigt dieser Stein?",
+      "pt": "No Münster há uma pedra para o pão. O que ela mostra?"
+    },
+    {
+      "id": "lenz-wyrte7",
+      "file": "lenz-wyrte7.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "de": "Ein Fahrrad? Nein! Der Stein zeigt, wie groß ein Brot sein muss.",
+      "pt": "Uma bicicleta? Não! A pedra mostra o tamanho do pão."
+    },
+    {
+      "id": "lenz-z15770",
+      "file": "lenz-z15770.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "de": "Genau, das Maß für das Brot! Im Archiv haben wir die alten Bücher dazu.",
+      "pt": "Isso, a medida do pão! Isso também está no arquivo."
+    },
+    {
+      "id": "lenz-9ws5ah",
+      "file": "lenz-9ws5ah.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "de": "Kein Problem: Der Stein zeigt das Maß für Brot. Bis nächsten Sonntag!",
+      "pt": "Sem problema: a medida do pão. Até domingo que vem!"
     },
     {
       "id": "sommer-lifmht",
@@ -13107,6 +15411,46 @@
       "pt": "Muito bem, voltou a funcionar! Aqui, três euros."
     },
     {
+      "id": "sommer-1llu32z",
+      "file": "sommer-1llu32z.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "de": "Sehr gut, heute versuchen wir es ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "sommer-14f4xff",
+      "file": "sommer-14f4xff.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "de": "Was mache ich hier jeden Tag in der Werkstatt mit Holz und Uhren?",
+      "pt": "O que eu faço todo dia aqui na oficina?"
+    },
+    {
+      "id": "sommer-1tizgf8",
+      "file": "sommer-1tizgf8.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "de": "Käse? Nein! Ich bin hier in meiner Werkstatt mit Werkzeug. Was mache ich hier?",
+      "pt": "Queijo? Não! Estou na oficina. O que eu faço aqui?"
+    },
+    {
+      "id": "sommer-pnqx4g",
+      "file": "sommer-pnqx4g.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "de": "Genau, ich arbeite hier jeden Tag! Hier, drei Euro für Ihre Hilfe.",
+      "pt": "Isso, eu trabalho aqui! Aqui, três euros pela ajuda."
+    },
+    {
+      "id": "sommer-i8bzsa",
+      "file": "sommer-i8bzsa.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "de": "Kein Problem: Ich arbeite hier in der Werkstatt. Hier, drei Euro.",
+      "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
+    },
+    {
       "id": "kind-jdh12t",
       "file": "kind-jdh12t.mp3",
       "voice": "kind",
@@ -13243,6 +15587,14 @@
       "pt": "Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!"
     },
     {
+      "id": "kind-l3lg0o",
+      "file": "kind-l3lg0o.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko2",
+      "de": "Ein Künstler hat es vor über zwanzig Jahren aus einem großen Stein gemacht. Cool, oder?",
+      "pt": "Um artista fez de uma pedra grande, há mais de vinte anos. Legal, né?"
+    },
+    {
       "id": "kind-1i2iizy",
       "file": "kind-1i2iizy.mp3",
       "voice": "kind",
@@ -13339,6 +15691,14 @@
       "pt": "Toma, essa pedra do Reno é presente. Vai para o seu Wanderbuch!"
     },
     {
+      "id": "kind-lc8yis",
+      "file": "kind-lc8yis.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Handwerker, die legen jeden Stein einzeln in den Boden. Das dauert Tage!",
+      "pt": "Artesãos, que põem cada pedra no chão, uma por uma. Isso leva dias!"
+    },
+    {
       "id": "mosaik-1glmt7c",
       "file": "mosaik-1glmt7c.mp3",
       "voice": "mosaik",
@@ -13371,6 +15731,22 @@
       "pt": "Certo! E agora a próxima figura!"
     },
     {
+      "id": "kind-m4y1pm",
+      "file": "kind-m4y1pm.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Hier macht man neue Schlüssel, wenn man seinen verloren hat.",
+      "pt": "Aqui se fazem chaves novas, quando a gente perde a sua."
+    },
+    {
+      "id": "kind-43yud7",
+      "file": "kind-43yud7.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Haha, sehr witzig! Ich bin immer noch Jonas. Aber du hast das Bild gefunden!",
+      "pt": "Haha, muito engraçado! Continuo sendo o Jonas. Mas você achou a figura!"
+    },
+    {
       "id": "mosaik-aukl3t",
       "file": "mosaik-aukl3t.mp3",
       "voice": "mosaik",
@@ -13379,12 +15755,28 @@
       "pt": "No chão há uma figura de pedrinhas: uma coisa aberta, com muitas páginas e linhas."
     },
     {
+      "id": "kind-fihq6w",
+      "file": "kind-fihq6w.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_buch",
+      "de": "Bücher, alte und neue. Mein Papa kauft hier immer Bücher über Freiburg.",
+      "pt": "Livros, velhos e novos. Meu pai sempre compra aqui livros sobre Freiburg."
+    },
+    {
       "id": "mosaik-1naltv5",
       "file": "mosaik-1naltv5.mp3",
       "voice": "mosaik",
       "scene": "B1 mosaik_traube",
       "de": "Im Boden liegt ein Bild aus kleinen Steinen: viele kleine, runde Früchte zusammen.",
       "pt": "No chão há uma figura de pedrinhas: muitas frutinhas redondas juntas."
+    },
+    {
+      "id": "kind-d7v1ps",
+      "file": "kind-d7v1ps.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_traube",
+      "de": "Wein aus dem Süden. Für Kinder gibt es dort leider nur Traubensaft.",
+      "pt": "Vinho do sul. Para criança só tem suco de uva, infelizmente."
     },
     {
       "id": "schild-imcnfk",
@@ -13593,6 +15985,14 @@
       "scene": "B1 passant_dia",
       "de": "Ich vergesse jedes Mal, wie diese kleine Straße hinter dem Münster heißt!",
       "pt": "Eu esqueço toda vez como se chama esta ruazinha atrás do Münster!"
+    },
+    {
+      "id": "passant-112y5v6",
+      "file": "passant-112y5v6.mp3",
+      "voice": "passant",
+      "scene": "B1 passant_dia",
+      "de": "Oh, die Zeit läuft mir weg, ich muss weiter — tschüss und einen schönen Tag!",
+      "pt": "Ah, o tempo está correndo, preciso seguir — tchau e tenha um ótimo dia!"
     },
     {
       "id": "passant-87hdv3",

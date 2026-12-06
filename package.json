@@ -18,7 +18,8 @@
     "consequencias": "node scripts/consequencias.mjs",
     "fatia": "node scripts/fatia.mjs",
     "lexico": "node scripts/lexico.mjs",
-    "nitidez": "node scripts/nitidez.mjs"
+    "nitidez": "node scripts/nitidez.mjs",
+    "novo": "node scripts/novo.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -16,22 +16,26 @@ const FIGURAS = [
   {
     id: 'schluessel', nome: 'Schlüssel', errada: 'Buch', at: { x: 39, z: -34.95 },
     dica: { A1: ['Ich sehe einen Schlüssel!', 'Eu vejo uma chave!'], A2: ['Ich sehe was für die Tür. Damit macht man auf!', 'Eu vejo uma coisa para a porta. Com ela se abre!'], B1: ['Ich sehe was, was du nicht siehst: man braucht es, wenn die Tür zu ist.', 'Eu vejo uma coisa que você não vê: a gente precisa dela quando a porta está fechada.'] } as Txt,
+    loja: { A1: ['Schlüssel! Für die Tür.', 'Chaves! Para a porta.'], A2: ['Hier macht man Schlüssel, für Tür und Fahrrad.', 'Aqui se fazem chaves, para porta e bicicleta.'], B1: ['Hier macht man neue Schlüssel, wenn man seinen verloren hat.', 'Aqui se fazem chaves novas, quando a gente perde a sua.'] } as Txt,
     chao: { A1: ['Ein Bild aus Steinen: ein Schlüssel.', 'Uma figura de pedrinhas: uma chave.'], A2: ['Ein Bild aus kleinen Steinen: lang, mit Zähnen, für die Tür.', 'Uma figura de pedrinhas: comprida, com dentes, para a porta.'], B1: ['Im Boden liegt ein Bild aus kleinen Steinen: etwas Langes mit Zähnen, das man in die Tür steckt.', 'No chão há uma figura de pedrinhas: uma coisa comprida com dentes, que se enfia na porta.'] } as Txt,
   },
   {
     id: 'buch', nome: 'Buch', errada: 'Traube', at: { x: 15, z: -36.45 },
     dica: { A1: ['Ich sehe ein Buch!', 'Eu vejo um livro!'], A2: ['Ich sehe was zum Lesen. Es hat viele Seiten!', 'Eu vejo uma coisa para ler. Tem muitas páginas!'], B1: ['Ich sehe was, was du nicht siehst: man liest es, und es hat viele Seiten.', 'Eu vejo uma coisa que você não vê: a gente lê, e tem muitas páginas.'] } as Txt,
+    loja: { A1: ['Bücher! Viele Bücher.', 'Livros! Muitos livros.'], A2: ['Bücher! Alte und neue, und auch Karten.', 'Livros! Velhos e novos, e também mapas.'], B1: ['Bücher, alte und neue. Mein Papa kauft hier immer Bücher über Freiburg.', 'Livros, velhos e novos. Meu pai sempre compra aqui livros sobre Freiburg.'] } as Txt,
     chao: { A1: ['Ein Bild aus Steinen: ein Buch.', 'Uma figura de pedrinhas: um livro.'], A2: ['Ein Bild aus kleinen Steinen: offen, mit vielen Seiten.', 'Uma figura de pedrinhas: aberta, com muitas páginas.'], B1: ['Im Boden liegt ein Bild aus kleinen Steinen: etwas Offenes mit vielen Seiten und Zeilen.', 'No chão há uma figura de pedrinhas: uma coisa aberta, com muitas páginas e linhas.'] } as Txt,
   },
   {
     id: 'traube', nome: 'Traube', errada: 'Schlüssel', at: { x: 33, z: 21.45 },
     dica: { A1: ['Ich sehe eine Traube!', 'Eu vejo um cacho de uva!'], A2: ['Ich sehe was zum Essen. Daraus macht man Wein!', 'Eu vejo uma coisa de comer. Com ela se faz vinho!'], B1: ['Ich sehe was, was du nicht siehst: daraus macht man Wein, hier im Süden.', 'Eu vejo uma coisa que você não vê: com ela se faz vinho, aqui no sul.'] } as Txt,
+    loja: { A1: ['Wein! Für Mama und Papa.', 'Vinho! Para a mamãe e o papai.'], A2: ['Wein! Aber nur für Erwachsene.', 'Vinho! Mas só para adultos.'], B1: ['Wein aus dem Süden. Für Kinder gibt es dort leider nur Traubensaft.', 'Vinho do sul. Para criança só tem suco de uva, infelizmente.'] } as Txt,
     chao: { A1: ['Ein Bild aus Steinen: eine Traube.', 'Uma figura de pedrinhas: um cacho de uva.'], A2: ['Ein Bild aus kleinen Steinen: viele kleine, runde Früchte.', 'Uma figura de pedrinhas: muitas frutinhas redondas.'], B1: ['Im Boden liegt ein Bild aus kleinen Steinen: viele kleine, runde Früchte zusammen.', 'No chão há uma figura de pedrinhas: muitas frutinhas redondas juntas.'] } as Txt,
   },
 ] as const
 
 const artigo = (nome: string) => (nome === 'Traube' ? 'eine' : 'ein')
 const PT: Record<string, string> = { Schlüssel: 'uma chave', Buch: 'um livro', Traube: 'um cacho de uva' }
+const DER: Record<string, [string, string]> = { Schlüssel: ['der', 'a chave'], Buch: ['das', 'o livro'], Traube: ['die', 'o cacho de uva'] }
 
 function cenas(n: Level): Dialog {
   const diz = (who: Line['who'], t: Txt, cond?: Line['if']): Line => ({ who, de: t[n][0], pt: t[n][1], ...(cond ? { if: cond } : {}) })
@@ -104,6 +108,18 @@ function cenas(n: Level): Dialog {
         set: [`mosaik:${f.id}`], effect: 'fechar', reward: { xp: 5, stat: { leitura: 1 } }, rewardOnce: `mosaik:${f.id}:xp`,
         reply: [diz('kind', { A1: ['Ja! Richtig!', 'Isso! Certo!'], A2: ['Ja, richtig! Weiter!', 'Isso, certo! Próxima!'], B1: ['Richtig! Und jetzt das nächste Bild!', 'Certo! E agora a próxima figura!'] })],
       },
+      {
+        de: por('Was kauft man hier?', 'Was kauft man in diesem Laden?', 'Und was kauft man in diesem Laden?'),
+        pt: por('O que se compra aqui?', 'O que se compra nesta loja?', 'E o que se compra nesta loja?'), ok: true, info: true,
+        reply: [diz('kind', f.loja)],
+      },
+      {
+        de: por(`Du bist ${DER[f.nome][0]} ${f.nome}!`, `Haha, du siehst aus wie ${artigo(f.nome)} ${f.nome}!`, `Weißt du was? Du bist heute ${artigo(f.nome)} ${f.nome}!`),
+        pt: por(`Você é ${DER[f.nome][1]}!`, `Haha, você parece ${PT[f.nome]}!`, `Sabe de uma coisa? Hoje você é ${PT[f.nome]}!`), ok: true,
+        producoes: [`Du bist ${artigo(f.nome)} ${f.nome}!`, `Das ist ${artigo(f.nome)} ${f.nome}, und du auch!`],
+        set: [`mosaik:${f.id}`], effect: 'fechar', reward: { xp: 5, stat: { leitura: 1 } }, rewardOnce: `mosaik:${f.id}:xp`,
+        reply: [diz('kind', { A1: ['Haha! Nein, ich bin Jonas! Aber richtig!', 'Haha! Não, eu sou o Jonas! Mas acertou!'], A2: ['Haha, nein! Ich bin Jonas. Aber du hast es gefunden!', 'Haha, não! Eu sou o Jonas. Mas você achou!'], B1: ['Haha, sehr witzig! Ich bin immer noch Jonas. Aber du hast das Bild gefunden!', 'Haha, muito engraçado! Continuo sendo o Jonas. Mas você achou a figura!'] })],
+      },
     ],
   })
 
@@ -133,6 +149,25 @@ function cenas(n: Level): Dialog {
         de: por('Aus dem Rhein? Toll!', 'Aus dem Rhein? Das ist toll!', 'Aus dem Rhein? Das wusste ich nicht!'),
         pt: por('Do Reno? Que legal!', 'Do Reno? Que legal!', 'Do Reno? Eu não sabia!'), ok: true,
         producoes: ['Aus dem Rhein!', 'Die Steine kommen aus dem Rhein.', 'Das wusste ich nicht.', 'Toll!'],
+        effect: 'fechar', reward: { xp: 10, friend: 'Jonas', item: 'kiesel-rhein', provenance: kiesel }, rewardOnce: 'mosaik:kiesel',
+        reply: [diz('kind', {
+          A1: ['Hier, ein Stein aus dem Rhein! Für dich.', 'Toma, uma pedra do Reno! Para você.'],
+          A2: ['Hier, ein Stein aus dem Rhein, für dein Wanderbuch!', 'Toma, uma pedra do Reno, para o seu Wanderbuch!'],
+          B1: ['Hier, den Stein aus dem Rhein schenke ich dir. Der kommt in dein Wanderbuch!', 'Toma, essa pedra do Reno é presente. Vai para o seu Wanderbuch!'],
+        })],
+      },
+      {
+        de: 'Wer macht die Bilder?', pt: 'Quem faz as figuras?', ok: true, info: true,
+        reply: [diz('kind', {
+          A1: ['Leute mit viel Zeit! Stein für Stein.', 'Gente com muito tempo! Pedra por pedra.'],
+          A2: ['Leute aus der Stadt. Sie legen Stein für Stein in den Boden.', 'Gente da cidade. Eles põem pedra por pedra no chão.'],
+          B1: ['Handwerker, die legen jeden Stein einzeln in den Boden. Das dauert Tage!', 'Artesãos, que põem cada pedra no chão, uma por uma. Isso leva dias!'],
+        })],
+      },
+      {
+        de: por('Morgen spielen wir wieder!', 'Morgen spielen wir wieder, ja?', 'Das war toll. Morgen spielen wir wieder, ja?'),
+        pt: por('Amanhã a gente brinca de novo!', 'Amanhã a gente brinca de novo, tá?', 'Foi muito legal. Amanhã a gente brinca de novo, tá?'), ok: true,
+        producoes: ['Morgen spielen wir wieder.', 'Noch einmal morgen!', 'Spielen wir morgen wieder?', 'Das war toll!'],
         effect: 'fechar', reward: { xp: 10, friend: 'Jonas', item: 'kiesel-rhein', provenance: kiesel }, rewardOnce: 'mosaik:kiesel',
         reply: [diz('kind', {
           A1: ['Hier, ein Stein aus dem Rhein! Für dich.', 'Toma, uma pedra do Reno! Para você.'],

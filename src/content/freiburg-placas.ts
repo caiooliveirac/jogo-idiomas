@@ -90,6 +90,7 @@ function cenas(n: Level): Dialog {
       }, 'semana:impar'),
       ...L('schild', {
         A1: ['Jeder Bäcker macht Brot früh am Morgen!', 'Todo padeiro faz pão bem cedo de manhã!'],
+        A2: ['Unsere Bäcker fangen früh an, damit das Brot am Markt noch warm ist.', 'Nossos padeiros começam cedo para que o pão na feira ainda esteja quentinho.'],
         B1: ['Unsere Bäcker stehen vor dem Markt auf, damit alles frisch auf dem Tisch liegt.', 'Nossos padeiros levantam antes da feira para que tudo chegue fresco à mesa.'],
       }, 'feira'),
     ],
@@ -309,6 +310,8 @@ function cenas(n: Level): Dialog {
       }, 'rev:heißen'),
       ...L('passant', {
         A1: ['Oh, ich muss los! Tschüss!', 'Ah, preciso ir! Tchau!'],
+        A2: ['Oh, ich muss schon weiter — tschüss und bis bald!', 'Ah, já preciso seguir — tchau e até breve!'],
+        B1: ['Oh, die Zeit läuft mir weg, ich muss weiter — tschüss und einen schönen Tag!', 'Ah, o tempo está correndo, preciso seguir — tchau e tenha um ótimo dia!'],
       }, 'rev:tschüss'),
       ...L('passant', {
         A1: ['Oh! Mein Schuh ist ganz nass!', 'Ah! Meu sapato está todo molhado!'],

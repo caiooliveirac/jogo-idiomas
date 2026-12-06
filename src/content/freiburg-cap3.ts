@@ -112,7 +112,7 @@ const A1: Dialog = {
     lines: [{ who: 'hug', de: 'Hallo! Suchen Sie Lena? Sie ist nicht da.', pt: 'Olá! Procura a Lena? Ela não está.' }],
     choices: [
       { de: 'Lena hat ein Brot?', pt: 'A Lena tem um pão?', ok: false, reply: [{ who: 'hug', de: 'Brot? Nein. Was ist mit Lena?', pt: 'Pão? Não. O que houve com a Lena?' }] },
-      { de: 'Jonas war es nicht. Es war der Schieber.', pt: 'Não foi o Jonas. Foi a comporta.', ok: true, producoes: ['Herr Hoffmann hat den Schieber aufgemacht.', 'Es war nicht Jonas.'],
+      { de: 'Jonas war es nicht. Es war der Schieber.', pt: 'Não foi o Jonas. Foi a comporta.', ok: true, producoes: ['Herr Hoffmann hat den Schieber aufgemacht.', 'Es war nicht Jonas.', 'Lena kann sich entschuldigen.'],
         set: ['lena:verdade'], effect: 'fechar', reward: { xp: 15 }, rewardOnce: 'lena:verdade:xp',
         reply: [
           { who: 'hug', de: 'Ach so! Der arme Jonas.', pt: 'Ah, então é isso! Coitado do Jonas.' },
@@ -127,7 +127,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Ihre Brezeln sind kleiner.', pt: 'Seus pretzels estão menores.', ok: false, reply: [{ who: 'hug', de: 'Nein! Der Doktor hat gemessen. Sie sind richtig.', pt: 'Não! O doutor mediu. Estão certos.' }] },
-      { de: 'Gern! Einen Stempel, bitte?', pt: 'De nada! Um carimbo, por favor?', ok: true, producoes: ['Gern geschehen!', 'Stempeln Sie mein Wanderbuch?'],
+      { de: 'Gern! Einen Stempel, bitte?', pt: 'De nada! Um carimbo, por favor?', ok: true, producoes: ['Gern geschehen!', 'Stempeln Sie mein Wanderbuch?', 'Gern! Sie sind die Oma von Lena.'],
         set: ['hug:stempel'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-hug', provenance: hug, friend: 'Frau Hug' }, rewardOnce: 'hug:stempel:item',
         reply: [{ who: 'hug', de: 'Natürlich! Und eine Brezel dazu.', pt: 'Claro! E um pretzel de brinde.' }] },
     ],
@@ -145,10 +145,10 @@ const A1: Dialog = {
         { who: 'vogt', de: 'Brot macht Frau Hug.', pt: 'Pão é a Frau Hug.' }] },
       { de: 'Haben Sie das Boot gemacht?', pt: 'O senhor fez o barco?', ok: true, info: true, reply: [{ who: 'vogt', de: 'Ja, das Schiffle! Aus Holz, in der Werkstatt.', pt: 'Sim, o Schiffle! De madeira, na oficina.' }] },
       { de: 'Waren Sie auf der Walz?', pt: 'O senhor fez a Walz?', ok: true, info: true, reply: [{ who: 'vogt', de: 'Ja! Mit dem Opa von Herrn Meier. Bis Wien!', pt: 'Sim! Com o avô do Herr Meier. Até Viena!' }] },
-      { de: 'Können Sie Mia helfen?', pt: 'O senhor pode ajudar a Mia?', if: 'rennen:zusage', ok: true, producoes: ['Mia braucht Hilfe für das Rennen.'],
+      { de: 'Können Sie Mia helfen?', pt: 'O senhor pode ajudar a Mia?', if: 'rennen:zusage', ok: true, producoes: ['Mia braucht Hilfe für das Rennen.', 'Haben Sie einen Trick für Mia?'],
         set: ['vogt:hilft', 'vogt:conheceu'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-vogt', provenance: vogt, friend: 'Herr Vogt' }, rewardOnce: 'vogt:stempel',
         reply: [{ who: 'vogt', de: 'Für das Rennen? Gern! Ich habe einen Trick.', pt: 'Para a corrida? Com prazer! Tenho um truque.' }] },
-      { de: 'Schön, Sie kennenzulernen!', pt: 'Prazer em conhecê-lo!', ok: true, producoes: ['Freut mich, Herr Vogt!'],
+      { de: 'Schön, Sie kennenzulernen!', pt: 'Prazer em conhecê-lo!', ok: true, producoes: ['Freut mich, Herr Vogt!', 'Hallo, Herr Vogt! Ich kenne Ihre Enkelin Lena.'],
         set: ['vogt:conheceu'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-vogt', provenance: vogt, friend: 'Herr Vogt' }, rewardOnce: 'vogt:stempel',
         reply: [{ who: 'vogt', de: 'Geben Sie mir Ihr Wanderbuch. So!', pt: 'Me dê seu caderno. Pronto!' }] },
     ],
@@ -161,7 +161,7 @@ const A1: Dialog = {
     choices: [
       { de: 'Ist das eine Uhr?', pt: 'Isso é um relógio?', ok: false, reply: [{ who: 'lenz', de: 'Nein, eine Form aus Holz.', pt: 'Não, uma forma de madeira.' },
         { who: 'lenz', de: 'Herr Vogt hat sie gemacht.', pt: 'O Herr Vogt a fez.' }] },
-      { de: 'Wer hat die Form gemacht?', pt: 'Quem fez a forma?', ok: true, producoes: ['Wer hat das gemacht?'],
+      { de: 'Wer hat die Form gemacht?', pt: 'Quem fez a forma?', ok: true, producoes: ['Wer hat das gemacht?', 'Sie waren im Archiv? Wer hat die Form gemacht?'],
         set: ['segredo:vogt', 'lenz:stempel'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-lenz', provenance: lenz }, rewardOnce: 'lenz:stempel:item',
         reply: [
           { who: 'lenz', de: 'Herr Vogt! Für die Oma von Frau Hug.', pt: 'O Herr Vogt! Para a avó da Frau Hug.' },
@@ -177,7 +177,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Wo ist das Rennen?', pt: 'Onde é a corrida?', ok: false, reply: [{ who: 'mia', de: 'Hier, im Bächle! Schau!', pt: 'Aqui, no Bächle! Olha!' }] },
-      { de: 'Los, Freitag, los!', pt: 'Vai, Sexta-feira, vai!', ok: true, producoes: ['Viel Glück, Mia!', 'Du schaffst das!'],
+      { de: 'Los, Freitag, los!', pt: 'Vai, Sexta-feira, vai!', ok: true, producoes: ['Viel Glück, Mia!', 'Du schaffst das!', 'Du kannst gewinnen, Mia!', 'Der Trick hilft dir, Mia!', 'Mit dem Trick kannst du gewinnen!'],
         set: ['rennen:mia'], effect: 'fechar', reward: { xp: 25, friend: 'Mia' }, rewardOnce: 'rennen:mia:xp',
         reply: [
           { who: 'mia', de: 'Erster Platz! Der Trick hat funktioniert!', pt: 'Primeiro lugar! O truque funcionou!', if: 'vogt:hilft' },
@@ -207,7 +207,7 @@ const A2: Dialog = {
     choices: [
       { de: 'Hat Lena ein Brot gekauft?', pt: 'A Lena comprou um pão?', ok: false, reply: [{ who: 'hug', de: 'Ein Brot? Nein. Was ist denn mit Lena?', pt: 'Um pão? Não. O que houve com a Lena?' }] },
       { de: 'Jonas war es nicht. Herr Hoffmann hat den Schieber aufgemacht.', pt: 'Não foi o Jonas. O Herr Hoffmann abriu a comporta.', ok: true,
-        producoes: ['Es war nicht Jonas, es war der Schieber.', 'Lena hat sich geirrt.'],
+        producoes: ['Es war nicht Jonas, es war der Schieber.', 'Lena hat sich geirrt.', 'Lena kann sich bei Jonas entschuldigen.'],
         set: ['lena:verdade'], effect: 'fechar', reward: { xp: 15 }, rewardOnce: 'lena:verdade:xp',
         reply: [
           { who: 'hug', de: 'Ach so! Dann hat Lena den armen Jonas falsch beschuldigt.', pt: 'Ah, então é isso! A Lena acusou o pobre Jonas à toa.' },
@@ -222,7 +222,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Aber Ihre Brezeln sind doch kleiner.', pt: 'Mas seus pretzels estão menores.', ok: false, reply: [{ who: 'hug', de: 'Nein, der Doktor hat sie gemessen. Sie sind genau richtig.', pt: 'Não, o doutor mediu. Estão exatamente certos.' }] },
-      { de: 'Gern geschehen! Stempeln Sie mein Wanderbuch?', pt: 'De nada! A senhora carimba meu caderno?', ok: true, producoes: ['Gern geschehen!', 'Bekomme ich einen Stempel?'],
+      { de: 'Gern geschehen! Stempeln Sie mein Wanderbuch?', pt: 'De nada! A senhora carimba meu caderno?', ok: true, producoes: ['Gern geschehen!', 'Bekomme ich einen Stempel?', 'Gern! Sie sind die Oma von Lena.'],
         set: ['hug:stempel'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-hug', provenance: hug, friend: 'Frau Hug' }, rewardOnce: 'hug:stempel:item',
         reply: [{ who: 'hug', de: 'Natürlich! Und heute gibt es eine Brezel dazu.', pt: 'Claro! E hoje vai um pretzel de brinde.' }] },
     ],
@@ -239,10 +239,10 @@ const A2: Dialog = {
       { de: 'Backen Sie auch Brot?', pt: 'O senhor também faz pão?', ok: false, reply: [{ who: 'vogt', de: 'Nein, ich bin Schreiner. Ich mache Sachen aus Holz.', pt: 'Não, sou marceneiro. Faço coisas de madeira.' }] },
       { de: 'Haben Sie das Boot von Lena gemacht?', pt: 'O senhor fez o barco da Lena?', ok: true, info: true, reply: [{ who: 'vogt', de: 'Ja, das Schiffle! Aus Holz, in der alten Werkstatt.', pt: 'Sim, o Schiffle! De madeira, na oficina antiga.' }] },
       { de: 'Waren Sie wirklich auf der Walz?', pt: 'O senhor fez mesmo a Walz?', ok: true, info: true, reply: [{ who: 'vogt', de: 'Ja! Mit dem Opa von Herrn Meier, bis nach Wien.', pt: 'Sim! Com o avô do Herr Meier, até Viena.' }] },
-      { de: 'Können Sie Mia für das Rennen helfen?', pt: 'O senhor pode ajudar a Mia na corrida?', if: 'rennen:zusage', ok: true, producoes: ['Mia braucht Hilfe für das Rennen.'],
+      { de: 'Können Sie Mia für das Rennen helfen?', pt: 'O senhor pode ajudar a Mia na corrida?', if: 'rennen:zusage', ok: true, producoes: ['Mia braucht Hilfe für das Rennen.', 'Haben Sie einen Trick für Mia?'],
         set: ['vogt:hilft', 'vogt:conheceu'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-vogt', provenance: vogt, friend: 'Herr Vogt' }, rewardOnce: 'vogt:stempel',
         reply: [{ who: 'vogt', de: 'Aber gern! Ich zeige ihr einen alten Trick.', pt: 'Com todo prazer! Vou mostrar um truque antigo a ela.' }] },
-      { de: 'Schön, Sie kennenzulernen!', pt: 'Prazer em conhecê-lo!', ok: true, producoes: ['Freut mich, Herr Vogt!'],
+      { de: 'Schön, Sie kennenzulernen!', pt: 'Prazer em conhecê-lo!', ok: true, producoes: ['Freut mich, Herr Vogt!', 'Freut mich! Ich kenne Ihre Enkelin Lena.'],
         set: ['vogt:conheceu'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-vogt', provenance: vogt, friend: 'Herr Vogt' }, rewardOnce: 'vogt:stempel',
         reply: [{ who: 'vogt', de: 'Geben Sie mir Ihr Wanderbuch. Ich schreibe Ihnen etwas.', pt: 'Me dê seu caderno. Vou escrever algo para você.' }] },
     ],
@@ -254,7 +254,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Ist das eine alte Uhr?', pt: 'Isso é um relógio antigo?', ok: false, reply: [{ who: 'lenz', de: 'Nein, eine Form aus Holz. Damit macht man Brot.', pt: 'Não, uma forma de madeira. Com ela se faz pão.' }] },
-      { de: 'Wer hat die Form gemacht?', pt: 'Quem fez a forma?', ok: true, producoes: ['Wissen Sie, wer das gemacht hat?'],
+      { de: 'Wer hat die Form gemacht?', pt: 'Quem fez a forma?', ok: true, producoes: ['Wissen Sie, wer das gemacht hat?', 'Sie waren im Archiv? Wer hat die Form gemacht?'],
         set: ['segredo:vogt', 'lenz:stempel'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-lenz', provenance: lenz }, rewardOnce: 'lenz:stempel:item',
         reply: [
           { who: 'lenz', de: 'Herr Vogt hat sie gemacht, für die Oma von Frau Hug.', pt: 'O Herr Vogt a fez, para a avó da Frau Hug.' },
@@ -269,7 +269,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Wo ist denn das Rennen?', pt: 'Onde é a corrida?', ok: false, reply: [{ who: 'mia', de: 'Hier im Bächle! Schau, alle Boote sind schon da!', pt: 'Aqui no Bächle! Olha, todos os barcos já estão aí!' }] },
-      { de: 'Los, Freitag, los!', pt: 'Vai, Sexta-feira, vai!', ok: true, producoes: ['Viel Glück, Mia!', 'Du schaffst das!'],
+      { de: 'Los, Freitag, los!', pt: 'Vai, Sexta-feira, vai!', ok: true, producoes: ['Viel Glück, Mia!', 'Du schaffst das!', 'Du kannst gewinnen, Mia!', 'Der Trick hilft dir, Mia!', 'Mit dem Trick kannst du gewinnen!'],
         set: ['rennen:mia'], effect: 'fechar', reward: { xp: 25, friend: 'Mia' }, rewardOnce: 'rennen:mia:xp',
         reply: [
           { who: 'mia', de: 'Erster Platz! Der Trick von Opa Vogt hat funktioniert!', pt: 'Primeiro lugar! O truque do vovô Vogt funcionou!', if: 'vogt:hilft' },
@@ -299,7 +299,7 @@ const B1: Dialog = {
     choices: [
       { de: 'Hat Lena heute schon Brot gekauft?', pt: 'A Lena já comprou pão hoje?', ok: false, reply: [{ who: 'hug', de: 'Brot? Nein, nein. Aber was ist denn mit Lena los?', pt: 'Pão? Não, não. Mas o que está acontecendo com a Lena?' }] },
       { de: 'Jonas hat das Boot nicht geschubst. Herr Hoffmann hat den Schieber geöffnet.', pt: 'O Jonas não empurrou o barco. O Herr Hoffmann abriu a comporta.', ok: true,
-        producoes: ['Es war nicht Jonas, sondern der Schieber.', 'Lena hat sich geirrt.'],
+        producoes: ['Es war nicht Jonas, sondern der Schieber.', 'Lena hat sich geirrt.', 'Lena sollte sich bei Jonas entschuldigen.'],
         set: ['lena:verdade'], effect: 'fechar', reward: { xp: 15 }, rewardOnce: 'lena:verdade:xp',
         reply: [
           { who: 'hug', de: 'Ach so! Dann hat Lena den armen Jonas zu Unrecht beschuldigt.', pt: 'Ah, então é isso! A Lena acusou o pobre Jonas injustamente.' },
@@ -314,7 +314,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Ehrlich gesagt finde ich sie trotzdem kleiner.', pt: 'Sinceramente, ainda acho que estão menores.', ok: false, reply: [{ who: 'hug', de: 'Der Doktor hat sie am Münster gemessen. Sie sind genau richtig!', pt: 'O doutor mediu no Münster. Estão exatamente certos!' }] },
-      { de: 'Gern geschehen! Würden Sie mein Wanderbuch stempeln?', pt: 'De nada! A senhora carimbaria meu caderno?', ok: true, producoes: ['Gern geschehen!', 'Bekomme ich einen Stempel?'],
+      { de: 'Gern geschehen! Würden Sie mein Wanderbuch stempeln?', pt: 'De nada! A senhora carimbaria meu caderno?', ok: true, producoes: ['Gern geschehen!', 'Bekomme ich einen Stempel?', 'Gern! Sie sind die Oma von Lena.'],
         set: ['hug:stempel'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-hug', provenance: hug, friend: 'Frau Hug' }, rewardOnce: 'hug:stempel:item',
         reply: [{ who: 'hug', de: 'Natürlich! Und heute bekommen Sie eine Brezel von mir dazu.', pt: 'Claro! E hoje você ganha um pretzel de brinde.' }] },
     ],
@@ -331,10 +331,10 @@ const B1: Dialog = {
       { de: 'Waren Sie früher Bäcker?', pt: 'O senhor era padeiro antes?', ok: false, reply: [{ who: 'vogt', de: 'Bäcker? Nein, ich bin Schreiner. Bei mir war alles aus Holz.', pt: 'Padeiro? Não, sou marceneiro. Comigo era tudo de madeira.' }] },
       { de: 'Haben Sie wirklich das Boot von Lena gebaut?', pt: 'O senhor fez mesmo o barco da Lena?', ok: true, info: true, reply: [{ who: 'vogt', de: 'Ja, das Schiffle. Aus einem Stück Holz, in der alten Werkstatt.', pt: 'Sim, o Schiffle. De um pedaço de madeira, na oficina antiga.' }] },
       { de: 'Stimmt es, dass Sie auf der Walz waren?', pt: 'É verdade que o senhor fez a Walz?', ok: true, info: true, reply: [{ who: 'vogt', de: 'Ja! Drei Jahre, mit dem Opa von Herrn Meier, bis nach Wien.', pt: 'Sim! Três anos, com o avô do Herr Meier, até Viena.' }] },
-      { de: 'Könnten Sie Mia für das Rennen am Samstag helfen?', pt: 'O senhor poderia ajudar a Mia na corrida de sábado?', if: 'rennen:zusage', ok: true, producoes: ['Mia braucht Hilfe für das Rennen.'],
+      { de: 'Könnten Sie Mia für das Rennen am Samstag helfen?', pt: 'O senhor poderia ajudar a Mia na corrida de sábado?', if: 'rennen:zusage', ok: true, producoes: ['Mia braucht Hilfe für das Rennen.', 'Haben Sie einen Trick für Mia?'],
         set: ['vogt:hilft', 'vogt:conheceu'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-vogt', provenance: vogt, friend: 'Herr Vogt' }, rewardOnce: 'vogt:stempel',
         reply: [{ who: 'vogt', de: 'Aber gern! Ich zeige ihr einen alten Trick für die Kurve.', pt: 'Com todo prazer! Vou mostrar a ela um truque antigo para a curva.' }] },
-      { de: 'Es freut mich sehr, Sie kennenzulernen!', pt: 'É um prazer conhecê-lo!', ok: true, producoes: ['Freut mich, Herr Vogt!'],
+      { de: 'Es freut mich sehr, Sie kennenzulernen!', pt: 'É um prazer conhecê-lo!', ok: true, producoes: ['Freut mich, Herr Vogt!', 'Freut mich! Ich kenne Ihre Enkelin Lena.'],
         set: ['vogt:conheceu'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-vogt', provenance: vogt, friend: 'Herr Vogt' }, rewardOnce: 'vogt:stempel',
         reply: [{ who: 'vogt', de: 'Geben Sie mir Ihr Wanderbuch. Ich schreibe Ihnen etwas hinein.', pt: 'Me dê seu caderno. Vou escrever algo nele.' }] },
     ],
@@ -346,7 +346,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Ist das eine Uhr aus dem Mittelalter?', pt: 'Isso é um relógio da Idade Média?', ok: false, reply: [{ who: 'lenz', de: 'Nein, eine Form. Und sie ist gar nicht so alt: Herr Vogt hat sie nachgebaut.', pt: 'Não, uma forma. E nem é tão antiga: o Herr Vogt fez uma réplica.' }] },
-      { de: 'Wissen Sie, wer die Form gemacht hat?', pt: 'O senhor sabe quem fez a forma?', ok: true, producoes: ['Wer hat das gemacht?'],
+      { de: 'Wissen Sie, wer die Form gemacht hat?', pt: 'O senhor sabe quem fez a forma?', ok: true, producoes: ['Wer hat das gemacht?', 'Sie waren im Archiv? Wer hat die Form gemacht?'],
         set: ['segredo:vogt', 'lenz:stempel'], effect: 'fechar', reward: { item: 'wanderbuch-stempel-lenz', provenance: lenz }, rewardOnce: 'lenz:stempel:item',
         reply: [
           { who: 'lenz', de: 'Herr Vogt hat sie gemacht, für die Oma von Frau Hug.', pt: 'O Herr Vogt a fez, para a avó da Frau Hug.' },
@@ -361,7 +361,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Wo findet das Rennen eigentlich statt?', pt: 'Onde é a corrida, afinal?', ok: false, reply: [{ who: 'mia', de: 'Hier im Bächle, natürlich! Schau doch, da vorne ist der Start!', pt: 'Aqui no Bächle, claro! Olha, ali na frente é a largada!' }] },
-      { de: 'Los, Freitag, los!', pt: 'Vai, Sexta-feira, vai!', ok: true, producoes: ['Viel Glück, Mia!', 'Du schaffst das!'],
+      { de: 'Los, Freitag, los!', pt: 'Vai, Sexta-feira, vai!', ok: true, producoes: ['Viel Glück, Mia!', 'Du schaffst das!', 'Du kannst gewinnen, Mia!', 'Der Trick hilft dir, Mia!', 'Mit dem Trick kannst du gewinnen!'],
         set: ['rennen:mia'], effect: 'fechar', reward: { xp: 25, friend: 'Mia' }, rewardOnce: 'rennen:mia:xp',
         reply: [
           { who: 'mia', de: 'Erster Platz! Der Trick von Opa Vogt hat wirklich funktioniert!', pt: 'Primeiro lugar! O truque do vovô Vogt funcionou mesmo!', if: 'vogt:hilft' },

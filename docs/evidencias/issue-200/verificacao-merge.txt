@@ -1,0 +1,15 @@
+Verificação pós-merge (mission/200 + main 7b52192) — 2026-12-06
+
+- npm run lexico: exit 0 · Nós novos: dentro da régua.
+  - freiburg A1: 80 palavras-alvo em uso · semente 0 · broto 38 · firme 42 · uma voz só 0 · nunca ditas 0 · 99.9% na faixa
+  - freiburg A2: 87 palavras-alvo em uso · semente 0 · broto 35 · firme 52 · uma voz só 0 · nunca ditas 0 · 99.9% na faixa
+  - freiburg B1: 87 palavras-alvo em uso · semente 0 · broto 34 · firme 53 · uma voz só 0 · nunca ditas 0 · 99.8% na faixa
+- npm run check: exit 0
+  - tsc -p .: ok
+  - vitest run: 63 passed (63) · 675 passed (675)
+  - peso fixo por sessão: 6419 B ≈ 1834 tokens
+  - VALIDAÇÃO DE ENTREGA: PASS
+  - scripts/escala.mjs: ok
+- npm run build: exit 0 (built in 1.17s + dist/escala.json)
+- npm run turista: exit 0 · 66 execuções · 60 ok · 6 observacao-editorial · 0 regressao
+- node scripts/vozes.mjs: clipes 2028 · faltam 2022 · caracteres a gerar 97873 (6 clipes gravados preservados)

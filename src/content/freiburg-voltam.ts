@@ -73,6 +73,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('hug', 'rev:bäcker', {
         A1: ['Ein guter Bäcker steht früh auf!', 'Um bom padeiro acorda cedo!'],
+        A2: ['Ein guter Bäcker steht jeden Morgen schon vor fünf Uhr auf.', 'Um bom padeiro acorda toda manhã já antes das cinco.'],
         B1: ['Als Bäcker steht man jeden Morgen um vier Uhr auf, auch im Winter.', 'Como padeiro a gente acorda todo dia às quatro da manhã, até no inverno.'],
       }),
       ...L('hug', 'rev:laugenstange', {
@@ -82,6 +83,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Haben Sie heute Ihren eigenen Beutel dabei, oder brauchen Sie Papier?', 'Você trouxe a sua própria sacola hoje, ou precisa de papel?'],
       }),
       ...L('hug', 'rev:duzen', {
+        A1: ['Gute Nachbarn duzen sich hier oft.', 'Bons vizinhos se tratam por "du" aqui com frequência.'],
         A2: ['Hier am Platz duzen sich viele Nachbarn schon lange.', 'Aqui na praça muitos vizinhos já se tratam por "du" há tempos.'],
         B1: ['In Freiburg duzen sich gute Nachbarn oft erst nach ein paar Wochen.', 'Em Freiburg bons vizinhos muitas vezes só passam a se tratar por "du" depois de algumas semanas.'],
       }),
@@ -152,6 +154,11 @@ function montar(n: Level): Record<string, Acrescimo> {
         },
       }),
       ...C('hug', 'rev:duzen', {
+        A1: {
+          de: 'Duzen sich Freunde hier?', pt: 'Amigos se tratam por "du" aqui?',
+          producoes: ['Können wir uns duzen?', 'Duzen sich alle hier?'],
+          reply: ['Ja, unter Freunden duzen wir uns!', 'Sim, entre amigos nos tratamos por "du"!'],
+        },
         A2: {
           de: 'Duzen sich hier viele Leute?', pt: 'Muita gente se trata por "du" aqui?',
           producoes: ['Kann man sich hier duzen?', 'Duzen wir uns?'],
@@ -247,6 +254,8 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('yilmaz', ['dia:sab', 'semana:par'], {
         A1: ['Am Samstag sage ich oft: Tschüss!', 'No sábado eu digo muito: tchau!'],
+        A2: ['Am Samstag rufen am Ende alle Kunden freundlich: Tschüss!', 'No sábado no fim todos os clientes dizem simpáticos: tchau!'],
+        B1: ['Nach dem Markt am Samstag rufen wir alle laut über den Platz: Tschüss, bis Montag!', 'Depois da feira no sábado todos gritamos alto pela praça: tchau, até segunda!'],
       }),
       ...L('yilmaz', ['dia:sab', 'semana:impar'], {
         A1: ['Am Samstag kaufe ich einen Nusszopf!', 'No sábado eu compro uma trança de nozes!'],
@@ -384,6 +393,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Nach dem Markt am Samstag gehe ich gern auf ein Stück Kuchen ins Café.', 'Depois da feira no sábado eu gosto de ir comer um pedaço de bolo no café.'],
       }),
       ...L('meier', ['hug:du', 'semana:par'], {
+        A1: ['Frau Hug und Sie duzen sich! Schön!', 'A Frau Hug e você se tratam por "du"! Que bom!'],
         A2: ['Frau Hug und Sie duzen sich jetzt? Wie schön!', 'A Frau Hug e você agora se tratam por "du"? Que bonito!'],
         B1: ['Ich habe gehört, Sie und Frau Hug duzen sich jetzt — das ist eine Ehre!', 'Ouvi dizer que você e a Frau Hug agora se tratam por "du" — isso é uma honra!'],
       }),
@@ -469,6 +479,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       // Ecos rotativos (seg–sáb × par/ímpar: no máximo 1 por visita)
       ...L('hoffmann', ['dia:seg', 'semana:impar'], {
         A1: ['Mein Vater war auch schon Bäcker.', 'Meu pai também já era padeiro.'],
+        A2: ['Schon mein Vater war Bäcker hier auf dem Markt.', 'Já o meu pai era padeiro aqui na feira.'],
         B1: ['Schon mein Großvater war Bäcker hier in der Stadt, das liegt in der Familie.', 'Já o meu avô era padeiro aqui na cidade, está na família.'],
       }),
       ...L('hoffmann', ['dia:ter', 'semana:par'], {
@@ -477,6 +488,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Für die Schule lege ich Mia ihre Brezel immer warm in eine Tüte.', 'Para a escola eu sempre coloco o pretzel da Mia quentinho num saquinho.'],
       }),
       ...L('hoffmann', ['dia:ter', 'semana:impar'], {
+        A1: ['Heute muss ich meine Brezeln selbst liefern.', 'Hoje tenho que entregar meus pretzels eu mesmo.'],
         A2: ['Früher konnte Nico meine Brezeln mit dem Fahrrad liefern.', 'Antes o Nico conseguia entregar meus pretzels de bicicleta.'],
         B1: ['Seit Nico sein Fahrrad mit Kaffee hat, muss ich meine Brezeln wieder selbst liefern.', 'Desde que o Nico tem a bicicleta de café, voltei a entregar meus pretzels eu mesmo.'],
       }),
@@ -648,6 +660,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Am Samstag höre ich nebenan die Stimmen vom Markt bis hinter den Tisch.', 'No sábado ouço aqui ao lado as vozes da feira até atrás do balcão.'],
       }),
       ...L('selin', ['dia:dom', 'semana:par'], {
+        A1: ['Montags liefert Herr Hoffmann uns frische Brezeln.', 'Às segundas o Herr Hoffmann nos entrega pretzels frescos.'],
         B1: ['Am Sonntag fragen manche nach einer Laugenstange, aber wir haben lieber Kuchen.', 'No domingo alguns perguntam por Laugenstange, mas nós preferimos servir bolo.'],
       }),
     ],
@@ -703,6 +716,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['In meiner Kiste liegt jetzt immer kleines Werkzeug, für alle Fälle unterwegs.', 'Na minha caixa agora sempre tem ferramentas pequenas, para qualquer emergência no caminho.'],
       }),
       ...L('nico', 'rev:liefern', {
+        A1: ['Früher musste ich immer Brezeln liefern.', 'Antes eu sempre tinha que entregar pretzels.'],
         A2: ['Früher musste ich liefern, heute mache ich meinen eigenen Kaffee!', 'Antes eu tinha que fazer entregas, hoje faço o meu próprio café!'],
         B1: ['Ich liefere jetzt keine Brezeln mehr für Herrn Hoffmann, sondern bringe heißen Kaffee direkt zum Platz.', 'Agora não entrego mais pretzels do Herr Hoffmann, levo café quente direto para a praça.'],
       }),
@@ -766,6 +780,8 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('nico', ['dia:dom', 'semana:par'], {
         A1: ['Sonntag fahre ich kurz, dann Tschüss!', 'Domingo eu rodo um pouco, depois tchau!'],
+        A2: ['Am Sonntag fahre ich nur kurz über den Platz, dann sage ich: Tschüss!', 'No domingo só passo rapidinho pela praça e depois digo: tchau!'],
+        B1: ['Am Sonntag höre ich früher auf, grüße noch schnell alle Nachbarn am Platz und rufe: Tschüss!', 'No domingo paro mais cedo, cumprimento rapidinho os vizinhos na praça e digo: tchau!'],
       }),
     ],
     choices: [
@@ -1167,6 +1183,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Alle sind froh, dass niemand mehr den armen Jonas für das Boot beschuldigt.', 'Todos estão felizes que ninguém mais acusa o pobre Jonas pelo barco.'],
       }),
       ...L('seidel', ['hug:du', 'semana:impar'], {
+        A1: ['Sie und Frau Hug duzen sich? Toll!', 'Você e a Frau Hug se tratam por "du"? Que legal!'],
         A2: ['Sie und Frau Hug duzen sich jetzt? Dann gehören Sie zu uns!', 'Você e a Frau Hug agora se tratam por "du"? Então você já é dos nossos!'],
         B1: ['Wenn Frau Hug jemanden duzen möchte, heißt das: Sie sind hier wirklich angekommen.', 'Quando a Frau Hug quer tratar alguém por "du", significa que você chegou aqui de verdade.'],
       }),
@@ -1351,6 +1368,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       // Ecos rotativos (semana:0..3 × manha/tarde: no máximo 1 fala extra por visita)
       ...L('lenz', ['semana:0', 'periodo:manha'], {
         A1: ['Früher kam jeder Bäcker hier vorbei.', 'Antigamente todo padeiro passava aqui.'],
+        A2: ['Früher musste jeder Bäcker in Freiburg sein Brot prüfen lassen.', 'Antigamente todo padeiro em Freiburg tinha que deixar conferir seu pão.'],
         B1: ['Im Mittelalter musste jeder Bäcker in Freiburg sein Brot nach dem Maß prüfen lassen.', 'Na Idade Média todo padeiro em Freiburg tinha que deixar conferir seu pão pela medida.'],
       }),
       ...L('lenz', ['semana:0', 'periodo:tarde'], {
