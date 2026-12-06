@@ -1,0 +1,37 @@
+# Verificação automatizada DEPOIS da correção (issue #22)
+# Comandos: npm run check && npm run build
+# Sem navegador (conforme regra do Caio); testes determinísticos via Vitest + tsc + peso + Vite build.
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/game.test.ts (26 tests) 346ms
+ ✓ src/core/pedagogia.test.ts (31 tests) 116ms
+ ✓ src/ui/hud.test.ts (15 tests) 84ms
+ ✓ src/core/rpg.test.ts (6 tests) 50ms
+ ✓ src/ui/missao.test.ts (9 tests) 23ms
+ ✓ src/core/vocab.test.ts (13 tests) 21ms
+ ✓ src/ui/ficha.test.ts (5 tests) 18ms
+ ✓ src/ui/vocab.test.ts (8 tests) 18ms
+ ✓ src/core/world.test.ts (7 tests) 20ms
+
+ Test Files  9 passed (9)
+      Tests  120 passed (120)
+   Duration  2.60s
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.5 KB ≈ 1014 tokens
+
+> build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 16.10 kB │ gzip:   4.27 kB
+dist/assets/index-FxyFvfSE.js  709.45 kB │ gzip: 191.26 kB
+
+✓ built in 301ms

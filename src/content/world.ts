@@ -10,5 +10,5 @@ export const world: WorldDef = {
     freiburg: { content: freiburg, map: freiburgMapa, country: 'Alemanha' },
     strasbourg: { content: strasbourg, map: strasbourgMapa, country: 'França' },
   },
-  rails: [{ a: 'freiburg', b: 'strasbourg', minutes: 80, price: 1990 }],
+  rails: [{ a: 'freiburg', b: 'strasbourg', minutes: 80, price: 1990, returnIfBroke: true }],
 }
