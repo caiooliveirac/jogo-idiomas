@@ -2,7 +2,7 @@
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
 import { world } from './content/world.ts'
 import { stationPanel } from './ui/trem.ts'
-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, step, grab, type Game } from './core/game.ts'
+import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setNpcFocus, setTarget, step, grab, type Game } from './core/game.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { createView } from './render/scene.ts'
@@ -15,7 +15,7 @@ import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
 import {
-  captureMemory, challengeById, cityChallenges, highlightedChallengeIds, loadSavedMemory, nextPendingChallenge,
+  captureMemory, challengeById, cityChallenges, cityNpcStatuses, highlightedChallengeIds, loadSavedMemory, nextPendingChallenge,
   priorities, questEvidence, serializeSavedMemory, suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
@@ -125,6 +125,8 @@ function showForecast(challengeId?: string) {
     priorityLabels,
     allChallenges: all,
     doneFlags: g.state.flags,
+    npcStatuses: cityNpcStatuses(g),
+    activeNpcFocus: g.state.activeNpcFocus,
   })
   el.hidden = false
 
@@ -139,7 +141,14 @@ function showForecast(challengeId?: string) {
   el.querySelector<HTMLButtonElement>('[data-missao-action="start"]')?.addEventListener('click', () => {
     choiceReasons.set(ch.id, reason)
     el.hidden = true
-    if (g.state.phase === 'explorar') setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+    if (ch.contexto.npc) setNpcFocus(g, ch.contexto.npc, true)
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="focus-npc"]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.npc
+    const cid = b.dataset.challenge
+    if (cid) choiceReasons.set(cid, reason)
+    el.hidden = true
+    if (npcId) setNpcFocus(g, npcId, true)
   })
 }
 
@@ -208,7 +217,19 @@ window.__fb = {
 function start(level: Level) {
   const hero = bot ? undefined : normalizeHero(saved.hero)
   if (hero) hero.city = cityId
-  ref.current = newGame(city, cityMap, level, { lenaAmiga: !bot && saved.lenaAmiga, hero, profile: bot ? undefined : saved.profile, vocab: bot ? undefined : saved.vocab, now: Date.now() }, rpg)
+  const savedWorld = bot
+    ? undefined
+    : saved.world ?? (saved.lenaAmiga && cityId === 'freiburg'
+      ? { freiburg: { flags: ['amiga', 'devolvido'], completedStorylets: ['lena-barco'], npcMemory: {} } }
+      : undefined)
+  ref.current = newGame(city, cityMap, level, {
+    lenaAmiga: !bot && saved.lenaAmiga,
+    hero,
+    profile: bot ? undefined : saved.profile,
+    vocab: bot ? undefined : saved.vocab,
+    world: savedWorld,
+    now: Date.now(),
+  }, rpg)
   document.body.dataset.nivel = level
   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
@@ -225,7 +246,13 @@ canvas.addEventListener('pointerdown', e => {
   const g = ref.current
   if (!g || overlayOpen()) return
   const p = view.pick(e.clientX, e.clientY)
-  if (p) setTarget(g, p)
+  if (p) {
+    if (g.state.activeNpcFocus) {
+      const fp = npcPos(g, g.state.activeNpcFocus)
+      if (Math.hypot(p.x - fp.x, p.z - fp.z) > 3) setNpcFocus(g, null, false)
+    }
+    setTarget(g, p)
+  }
 })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {

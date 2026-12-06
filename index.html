@@ -29,6 +29,7 @@
   .fala b { color: var(--acento); margin-right: 6px; }
   .fala.lena b { color: #b07d00; }
   .fala.passant b, .fala.kind b { color: #4a6a4a; }
+  .fala.hanna b { color: #9c4a1a; }
   .de { font-size: 17px; }
   .glosa { background: none; border: none; color: #8a7a6a; text-decoration: underline; font-size: 12px; padding: 0 0 0 4px; }
   .ajuda { font-size: 13px; color: #8a5a00; margin: 4px 0; }
@@ -128,6 +129,19 @@
   .missao-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .missao-ir { background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; min-height: 44px; font-weight: 700; }
   .missao-sec { background: #fff; color: var(--tinta); border: 2px solid var(--borda); border-radius: 10px; padding: 10px 14px; min-height: 44px; font-weight: 600; }
+  .missao-npcs { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--borda); }
+  .missao-npcs h3 { margin: 0 0 8px; }
+  .npc-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+  .npc-card { background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 9px 11px; display: grid; gap: 4px; }
+  .npc-card.foco { border-color: var(--acento); background: #fff7f4; }
+  .npc-card.feita { border-color: #9bc5a0; }
+  .npc-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .npc-status { font-size: 12px; font-weight: 700; color: #6a5a4a; }
+  .npc-card.feita .npc-status { color: #2f6b39; }
+  .npc-papel { color: #7a6a5a; font-size: 12px; }
+  .npc-resumo { margin: 0; font-size: 13px; color: #4a3f35; }
+  .npc-ir { margin-top: 4px; background: #f4ead8; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 700; text-align: left; }
+  .npc-card.foco .npc-ir { background: var(--acento); color: #fff; border-color: var(--acento); }
 
   .ev-recompensa { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #eef6ee; border: 1px solid #9bc5a0; }
   .ev-recompensa p { margin: 4px 0 0; font-size: 13px; }
