@@ -9,7 +9,8 @@ const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
 export const freiburgMapa: MapData = {
   bounds: { minX: -34, maxX: 34, minZ: -27, maxZ: 28 },
   // Casario pintado (Tripo, conceito do vault arte/casas/): enche as casas comuns em fileira geminada
-  kitCasas: ['casa1', 'casa2', 'casa3', 'casa4', 'casa5', 'casa6'],
+  kitCasas: ['casa1', 'casa2', 'casa3', 'casa4', 'casa5', 'casa6', 'casa7', 'casa8', 'casa9', 'casa10', 'casa11', 'casa12',
+    'casa13', 'casa14', 'casa15', 'casa16', 'casa17', 'casa18'],
   // Pflastermosaike: o ofício da loja em seixos do Reno, diante da porta (cultura-visual no vault)
   mosaicos: [
     { at: { x: -4, z: 14.4 }, tipo: 'brezel' },
