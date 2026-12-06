@@ -11,6 +11,7 @@ import { benchSeat, shopCounter } from '../core/ambiente.ts'
 import { buildingSolids, type Solid } from '../core/entrada.ts'
 import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
+import { carregarLena } from './lena.ts'
 import { streetCamera } from './camera.ts'
 import { ator, objeto, ritmoNatural, type Ator } from './modelo.ts'
 import { trabalho } from '../core/trabalho.ts'
@@ -497,7 +498,15 @@ export function createView(
     }
   }
   const child = person('#f2c14e', 0.68)
-  const lena = child.mesh; lena.visible = !!city.lostItem; scene.add(lena)
+  const lena = new THREE.Group()
+  lena.add(child.mesh)
+  lena.visible = !!city.lostItem
+  scene.add(lena)
+  let animarLena: Awaited<ReturnType<typeof carregarLena>> | undefined
+  if (city.id === 'freiburg' && lena.visible) {
+    carregarLena(lena, child.mesh).then(animar => { animarLena = animar })
+      .catch(error => console.warn('Falha ao carregar o modelo da Lena', error))
+  }
 
   const boats = new Map<number, THREE.Group>()
   const boatLook = [['#ffffff', '#c8372d'], ['#ffffff', '#3a6fc0'], ['#ffffff', '#e0b030'], ['#ffffff', '#3f9a4a'], ['#ffffff', '#c8372d']]
@@ -566,7 +575,7 @@ export function createView(
       lena.position.set(s.lena.x, 0, s.lena.z)
       const lm = lena.position.clone().sub(lp)
       child.stride(lm.length(), dt)
-      const lArm = lena.getObjectByName('arm')!
+      const lArm = child.mesh.getObjectByName('arm')!
       const fleeing = s.boat === 'fugindo' && s.boats.find(b => !b.decoy)
       if (fleeing && lm.lengthSq() < 1e-6) {
         lena.rotation.y = Math.atan2(fleeing.pos.x - s.lena.x, fleeing.pos.z - s.lena.z)
@@ -578,6 +587,9 @@ export function createView(
         if (lm.lengthSq() > 1e-6) lena.rotation.y = Math.atan2(lm.x, lm.z)
         lArm.rotation.x = Math.sin(s.t * 10) * (lm.lengthSq() > 1e-6 ? 0.6 : 0)
       }
+
+      const gesturing = (fleeing && lm.lengthSq() < 1e-6) || (s.flags.includes('reencontro') && s.phase === 'explorar')
+      animarLena?.(lm.length(), dt, gesturing ? lArm.rotation.x : undefined)
 
       // Frau Hug: para numa ponta do balcão, anda de frente até a outra, para de novo.
       // O relógio de trabalho não corre no diálogo, então ela conversa onde está, sem saltar.
