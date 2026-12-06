@@ -825,10 +825,21 @@ export function validateWorldContent(
     }
   }
 
+  // Flags `pista:*` atravessam a viagem (newGame as copia do progresso das outras cidades): o que uma cidade
+  // grava com esse prefixo vale como produtor conhecido nas demais (ex.: a carta do Joris lida em Estrasburgo).
+  const base = [...(options.extraKnownFlags ?? [])]
+  const pistasDeFora = new Map<string, string[]>(cityEntries.map(([id]) => [id, []]))
+  for (let volta = 0; volta < cityEntries.length; volta++) {
+    const produzidas = new Map(cityEntries.map(([id, e]) => [id, collectProducedFlags(e.content, e.map, [...base, ...pistasDeFora.get(id)!])]))
+    for (const [id] of cityEntries) {
+      pistasDeFora.set(id, [...new Set(cityEntries.filter(([o]) => o !== id).flatMap(([o]) => [...produzidas.get(o)!].filter(f => f.startsWith('pista:'))))])
+    }
+  }
+
   let totalChallenges = 0
   for (const [cityId, entry] of cityEntries) {
     totalChallenges += entry.content.challenges?.length ?? 0
-    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, options.extraKnownFlags))
+    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, [...base, ...pistasDeFora.get(cityId)!]))
     if (options.orders) {
       for (const interior of entry.map.interiors ?? []) {
         for (const target of [...interior.fixtures, ...interior.npcs]) {

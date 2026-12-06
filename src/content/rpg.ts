@@ -30,6 +30,7 @@ export const rpg: RpgCatalog = {
     { id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete' },
     { id: 'carta-weber', name: 'Empfehlungsschreiben von Weber', pt: 'carta de recomendação do Herr Weber', kind: 'bilhete' },
     { id: 'mot-roux', name: 'Mot de Madame Roux', pt: 'bilhete da Madame Roux para o Théo', kind: 'lembranca' },
+    { id: 'wanderbuch-tampon-henri', name: 'Tampon · Bouquiniste Henri', pt: 'carimbo do livreiro Henri no caderno', kind: 'lembranca' },
     { id: 'wanderbuch-tampon-roux', name: 'Tampon · Boulangerie Roux', pt: 'carimbo da padaria Roux no caderno', kind: 'lembranca' },
     { id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca' },
     { id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca' },

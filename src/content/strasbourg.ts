@@ -3,6 +3,7 @@
 import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } from '../core/types.ts'
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
 import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
+import { ECOS_HENRI, FIOS_STRASBOURG, HENRI, VOLTAM } from './strasbourg-henri.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -730,8 +731,10 @@ const B1: Dialog = {
 
 /** Junta a missão da dedicatória e os ecos do Théo (linhas a mais no estojo depois do bis). */
 const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
-  ...d, ...DEDICACE[n],
-  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n]] },
+  ...d, ...DEDICACE[n], ...HENRI[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_HENRI[n].roux, ...VOLTAM.roux] },
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ...ECOS_HENRI[n].theo, ...VOLTAM.theo] },
+  henri_oi: { ...HENRI[n].henri_oi, lines: [...HENRI[n].henri_oi.lines, ...VOLTAM.henri] },
 })
 
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
@@ -748,12 +751,17 @@ export const strasbourg: CityContent = {
     // ("fim") e a visita nova só guarda as flags `theo:*` (resetCityVisit), por isso o fio usa `theo:roux:*`.
     capitulos: [
       { node: 'roux_dedicace', if: 'theo:dedicatoria:roux', done: 'theo:roux:recu', antes: true },
-      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:mot-lu'], done: 'theo:roux:apres', antes: true },
-      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:surprise-vue'], done: 'theo:roux:apres', antes: true },
+      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:conte'], done: 'theo:roux:apres', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
     ],
+  }, {
+    // O bouquiniste arruma caixas ao lado do balcão das encomendas (strasbourg-henri.ts). A conversa de todo dia
+    // recomeça a cada visita; a carta do Joris (`pista:strassburg`) passa na frente.
+    id: 'henri', who: 'henri', at: { x: -9, z: 11.5 }, node: 'henri_oi', done: 'henri', color: '#7b4b3a', apron: '#2f3b52', work: true,
+    capitulos: [{ node: 'henri_lettre', if: 'pista:strassburg', done: 'pista:henri:apprenti', antes: true }],
   }],
+  fios: FIOS_STRASBOURG,
   spots: [
     {
       id: 'estojo-ill',
@@ -774,7 +782,7 @@ export const strasbourg: CityContent = {
       ],
     },
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo' },
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri' },
   dialog: { A1: comDedicatoria('A1', A1), A2: comDedicatoria('A2', A2), B1: comDedicatoria('B1', B1) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -801,10 +809,16 @@ export const strasbourg: CityContent = {
     { de: 'le quai', pt: 'o cais', re: '\\bquai\\b' },
     { de: 'la carte', pt: 'o cartão', re: '\\bcartes?\\b' },
     { de: 'le voyageur', pt: 'o viajante', re: '\\bvoyageurs?\\b' },
-    { de: 'le tampon', pt: 'o carimbo', re: '\\btampon\\b' },
+    { de: 'le tampon', pt: 'o carimbo', re: '\\btampons?\\b' },
     { de: 'la boulangerie', pt: 'a padaria', re: '\\bboulangerie\\b' },
     { de: 'danser', pt: 'dançar', re: '\\bdans(?:er|é|ent|e)(?![a-zà-ÿ])' },
     { de: 'le carnet', pt: 'o caderno (de viagem)', re: '\\bcarnet\\b' },
+    { de: 'le livre', pt: 'o livro', re: '\\blivres?\\b' },
+    { de: 'la lettre', pt: 'a carta', re: '\\blettres?\\b' },
+    { de: 'le métier', pt: 'o ofício', re: '\\bmétier\\b' },
+    { de: 'apprendre', pt: 'aprender', re: '\\bappren(?:dre|ez|ds|d)\\b' },
+    { de: 'le charpentier', pt: 'o carpinteiro', re: '\\bcharpentier\\b' },
+    { de: 'le bouquiniste', pt: 'o livreiro de livros antigos', re: '\\bbouquiniste\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }
