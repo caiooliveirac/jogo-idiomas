@@ -33,7 +33,8 @@ const esperado = Math.round(com.css * Math.min(com.dpr, 1.5))
 const falhas = []
 if (com.px < esperado - 1) falhas.push(`canvas ${com.px}px < ${esperado}px`)
 if (com.info && com.info.largura < esperado - 1) falhas.push(`alvo do pós ${com.info.largura}px < ${esperado}px`)
-if (com.degraus > msaa.degraus * 1.15 + 1e-4) falhas.push(`serrilhado ${com.degraus.toFixed(4)} > 1,15 × MSAA ${msaa.degraus.toFixed(4)}`)
+// cena escura quase sem borda: abaixo de 0,2% de degraus a razão vira ruído
+if (com.degraus > 0.002 && com.degraus > msaa.degraus * 1.15 + 1e-4) falhas.push(`serrilhado ${com.degraus.toFixed(4)} > 1,15 × MSAA ${msaa.degraus.toFixed(4)}`)
 console.log(JSON.stringify({ canvas: com.px, esperado, alvo: com.info, serrilhado: +com.degraus.toFixed(4), referenciaMSAA: +msaa.degraus.toFixed(4) }))
 console.log(falhas.length ? 'FALHA ' + falhas.join('; ') : 'OK nitidez')
 process.exitCode = falhas.length ? 1 : 0

@@ -10,6 +10,8 @@ import { Sky } from 'three/examples/jsm/objects/Sky.js'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js'
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
+import { horaAtual, luzDaHora, type Luz } from '../core/luz.ts'
 import { N8AOPass } from 'n8ao'
 
 const BASE = import.meta.env.BASE_URL + 'texturas/'
@@ -24,7 +26,7 @@ function direcaoSol() {
   return new THREE.Vector3().setFromSphericalCoords(1, phi, theta)
 }
 
-export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene, rua: THREE.Object3D, camera: THREE.Camera) {
+export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene, rua: THREE.Object3D, camera: THREE.Camera, nevoa?: THREE.FogExp2, fundo?: THREE.Color) {
   renderer.shadowMap.type = THREE.PCFShadowMap // PCF com raio (o PCFSoft saiu do three r18x)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 0.88
@@ -61,6 +63,37 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     sun.position.copy(alvo).addScaledVector(dir, 90)
   }
 
+  // ── hora do dia (core/luz.ts): sol/lua, céu, névoa discreta, exposição e lampiões ──
+  const lampioes: THREE.MeshStandardMaterial[] = []
+  let ultimaElevacaoIBL = Infinity, envAtual: THREE.Texture | null = scene.environment
+  const lua = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(55), THREE.MathUtils.degToRad(140))
+  function aplicarLuz(l: Luz) {
+    const sol = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - l.elevacao), THREE.MathUtils.degToRad(l.azimute))
+    u.sunPosition.value.copy(sol)
+    // sol abaixo do horizonte: o Sky físico fica preto; a noite vira um azul pintado com a névoa por cima
+    sky.visible = l.elevacao > 0.5
+    if (fundo) fundo.set(l.elevacao > 0.5 ? '#b8d4dc' : '#1d2c4e')
+    // de noite quem projeta sombra é a lua (fria e fraca); de dia, o sol
+    dir.copy(l.elevacao > 1 ? sol : lua)
+    sun.color.set(l.corSol); sun.intensity = l.intensidadeSol
+    hemi.color.set(l.ceuHemi); hemi.groundColor.set(l.chaoHemi); hemi.intensity = l.intensidadeHemi
+    renderer.toneMappingExposure = l.exposicao
+    if (nevoa) { nevoa.color.set(l.corNevoa); nevoa.density = l.densidadeNevoa }
+    for (const m of lampioes) m.emissiveIntensity = 0.6 + 3.4 * l.noite
+    bloom.strength = 0.12 + 0.55 * l.noite
+    scene.environmentIntensity = 0.3 * (1 - 0.7 * l.noite)
+    // luz ambiente refeita só quando o sol anda o bastante (PMREM custa)
+    if (Math.abs(l.elevacao - ultimaElevacaoIBL) > 2) {
+      ultimaElevacaoIBL = l.elevacao
+      ceu2.material.uniforms.sunPosition.value.copy(sol)
+      const novo = pmrem.fromScene(cenaCeu as unknown as THREE.Scene, 0.02).texture
+      scene.environment = novo
+      envAtual?.dispose(); envAtual = novo
+    }
+  }
+  let relogioHora = -1
+  const busca = typeof location !== 'undefined' ? location.search : ''
+
   const semAO = typeof location !== 'undefined' && new URLSearchParams(location.search).has('semao')
   // oclusão de ambiente: cantos, pés de parede, debaixo de toldos e personagens
   const composer = new EffectComposer(renderer)
@@ -73,6 +106,9 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   ao.setQualityMode(celular ? 'Performance' : 'Medium')
   if (celular) ao.configuration.halfRes = true
   composer.addPass(ao)
+  // brilho suave só no que é muito claro (lampiões, reflexo do sol na água) — Art Bible §4
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.12, 0.4, 1.6) // só o que passa de 1,6 em HDR (céu não entra)
+  composer.addPass(bloom)
   composer.addPass(new OutputPass())
   // O N8AO desenha a cena num alvo sem MSAA: sem isso as bordas serrilham (Caio, 06/12). SMAA (three, MIT)
   // devolve a suavização; o composer já trabalha na resolução real (CSS × pixel ratio do aparelho).
@@ -87,6 +123,15 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     info() { return { largura: composer.readBuffer.width, altura: composer.readBuffer.height, passes: composer.passes.map(p => p.constructor.name) } },
     // ?semao desliga a oclusão (aparelho fraco ou comparação)
     render() { if (semAO) renderer.render(scene, camera); else composer.render() },
+    /** Lampiões e luzes que acendem à noite (material emissivo). */
+    registrarLampiao(m: THREE.MeshStandardMaterial) { if (!lampioes.includes(m)) lampioes.push(m) },
+    /** Chamado a cada quadro; a luz só muda quando o minuto do relógio muda. */
+    tempo() {
+      const h = horaAtual(Date.now(), busca)
+      if (Math.abs(h - relogioHora) < 1 / 60) return
+      relogioHora = h
+      aplicarLuz(luzDaHora(h))
+    },
   }
 }
 
