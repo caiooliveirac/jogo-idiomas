@@ -133,7 +133,9 @@ function openVocab(req: OpenVocabRequest & { order?: OrderDef; orderStage?: 'clu
   // Se a fala atual não foi gravada, procura somente entre clipes reais existentes.
   const audio = req.line && hasAudio(req.line) ? req.line
     : (!req.order ? lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line : undefined)
-  vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)) })
+  // Palpite antes da tradução (P-41): só com palavras da própria cidade; encomendas seguem como antes.
+  const palpiteEntre = !req.order && req.lang === g.city.lang ? g.city.lexicon : undefined
+  vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)), palpiteEntre })
 }
 
 function routeToStreetPoint(g: Game | null, point: { x: number; z: number }, direct = false) {

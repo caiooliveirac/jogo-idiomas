@@ -11,7 +11,7 @@ Estudo e fontes: vault `specs/vocabulario.md`. Cena a cena: skill `jogo-aprender
 **2. Montar a lista do capítulo, nesta ordem:**
 1. **Reusar** as de "1 encontro só" e as "semente": palavra vista uma vez quase não fica. Meta: 8 encontros escritos ao longo do jogo, em dias e bocas diferentes.
 2. **Pedir** as "prontas para pedir": ouvir vem antes de dizer, e dizer precisa de treino próprio (`producoes`).
-3. **Introduzir** poucas novas (teto da régua), tiradas do "núcleo de frequência que ainda não aparece" e que caibam na cena. Palavra rara só se a cidade pede (Bächle, Brezel).
+3. **Introduzir** poucas novas (teto da régua), do "núcleo de frequência que ainda não aparece", cada uma com 3 aparições no nível (o check cobra). Rara só se a cidade pede (Bächle, Brezel).
 4. Entre duas novas que servem, prefira a **parecida com o português** e a **concreta** (objeto que se vê na cena). Falso amigo: avisar na glosa.
 
 **3. Como a palavra nova entra:**
@@ -27,4 +27,4 @@ Estudo e fontes: vault `specs/vocabulario.md`. Cena a cena: skill `jogo-aprender
 
 **5. Conferir:** rodar o mapa de novo (menos "semente", mais "voltam sozinhas") e `npm run check` (régua, `lexicon` sem repetida, `rev:` só com palavra do `lexicon`). No PR: palavras novas, reusadas e pedidas.
 
-**Não prometer:** palavras no jogo não são o vocabulário do jogador nem nível CEFR.
+**Não prometer:** palavra no jogo não é vocabulário do jogador nem nível CEFR.

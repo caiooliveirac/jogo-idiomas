@@ -99,6 +99,50 @@ export function renderVocabText(
   }).join('')
 }
 
+/** Chave da proposta P-41: em A2 e B1, um palpite entre três sentidos antes da tradução. `false` volta ao painel antigo. */
+export const PALPITE_ANTES_DA_GLOSA = true
+
+/** Palpite antes da tradução: três sentidos em português, um deles o certo. */
+export interface VocabGuess { options: string[]; correct: number; chosen: number | null }
+
+const ARTIGO_RE = /^(?:der|die|das|le|la|les|un|une)\s|^l['’]/i
+function fnv(s: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) }
+  return h >>> 0
+}
+
+/**
+ * Monta as três opções do palpite com sentidos de outras palavras do mesmo `lexicon`, de preferência da mesma
+ * classe (com ou sem artigo). Determinístico: muda com `semente` (ex.: quantas vezes a palavra já foi consultada).
+ * Devolve null se não houver dois distratores. Acertar é reconhecimento, nunca prova de que o jogador lembra.
+ */
+export function opcoesDePalpite(word: Word, lexicon: readonly Word[], semente = 0): VocabGuess | null {
+  if (!word.pt) return null
+  const nome = ARTIGO_RE.test(word.de)
+  const vistos = new Set([word.pt])
+  const distratores = lexicon
+    .filter(w => w.de !== word.de && w.pt)
+    .map(w => ({ pt: w.pt, classe: ARTIGO_RE.test(w.de) === nome ? 0 : 1, ordem: fnv(`${word.de}|${w.de}|${semente}`) }))
+    .sort((a, b) => a.classe - b.classe || a.ordem - b.ordem)
+    .filter(d => !vistos.has(d.pt) && Boolean(vistos.add(d.pt)))
+    .slice(0, 2).map(d => d.pt)
+  if (distratores.length < 2) return null
+  const correct = fnv(`${word.de}|${semente}`) % 3
+  const options = [...distratores]
+  options.splice(correct, 0, word.pt)
+  return { options, correct, chosen: null }
+}
+
+/** Termo com o artigo alemão em cor fixa (der azul, die vermelho, das verde): o gênero entra junto com a palavra (P-43). */
+export function termoHtml(term: string, lang: string): string {
+  if (lang !== 'de') return esc(term)
+  return term.split(' / ').map(parte => {
+    const m = /^(der|die|das)\s+(.+)$/i.exec(parte)
+    return m ? `<span class="art art-${m[1].toLowerCase()}">${esc(m[1])}</span> ${esc(m[2])}` : esc(parte)
+  }).join(' / ')
+}
+
 export interface VocabPanelView {
   term: string
   pt: string
@@ -113,6 +157,8 @@ export interface VocabPanelView {
   duplicateNotice: boolean
   assistedLookups: number
   retrievals: number
+  /** Palpite em curso ou já dado (P-41). Ausente = painel sem palpite. */
+  guess?: VocabGuess | null
 }
 
 /**
@@ -121,14 +167,24 @@ export interface VocabPanelView {
  * - B1 (`ajuda`): mostra primeiro o contexto no idioma alvo; tradução só com toque extra (conta como assistência).
  * - Sem áudio pré-gravado (`hasAudio === false`): botão "Ouvir" ausente (nunca quebrado).
  * - Salvar duas vezes: mostra aviso "Já está na sua lista" sem duplicar.
+ * - Com `guess` ainda sem escolha: mostra a frase, três sentidos para escolher e o botão de ver a tradução (pular).
  */
 export function renderVocabPanel(v: VocabPanelView): string {
-  const showPt = v.gloss !== 'ajuda' || v.translationRevealed
+  const aguardaPalpite = Boolean(v.guess && v.guess.chosen === null && !v.translationRevealed)
+  const showPt = !aguardaPalpite && (v.gloss !== 'ajuda' || v.translationRevealed)
   const showCtxPt = Boolean(v.contextPt) && (v.gloss === 'sempre' || v.translationRevealed)
 
+  const veredito = v.guess && v.guess.chosen !== null
+    ? (v.guess.chosen === v.guess.correct
+      ? '<p class="vocab-palpite-certo" role="status">Isso mesmo!</p>'
+      : '<p class="vocab-palpite-quase" role="status">Quase. Aqui quer dizer:</p>')
+    : ''
+  const revelar = `<button type="button" class="vocab-revelar alvo-toque" data-vocab-action="reveal" aria-label="${esc(`Mostrar tradução de ${v.term}`)}">${v.gloss === 'ajuda' ? 'Ver tradução (conta como ajuda)' : 'Ver tradução'}</button>`
   const ptBlock = showPt
-    ? `<p class="vocab-pt">${esc(v.pt)}</p>${v.gloss === 'ajuda' ? '<p class="vocab-assist-hint">Tradução revelada (conta como assistência).</p>' : ''}`
-    : `<div class="vocab-b1-gate"><button type="button" class="vocab-revelar alvo-toque" data-vocab-action="reveal" aria-label="${esc(`Mostrar tradução de ${v.term}`)}">Ver tradução (conta como ajuda)</button></div>`
+    ? `${veredito}<p class="vocab-pt">${esc(v.pt)}</p>${v.gloss === 'ajuda' ? '<p class="vocab-assist-hint">Tradução revelada (conta como assistência).</p>' : ''}`
+    : aguardaPalpite
+      ? `<div class="vocab-palpite"><p class="vocab-palpite-pergunta">O que você acha que é?</p>${v.guess!.options.map((o, i) => `<button type="button" class="vocab-opcao alvo-toque" data-vocab-action="guess" data-idx="${i}">${esc(o)}</button>`).join('')}${revelar}</div>`
+      : `<div class="vocab-b1-gate">${revelar}</div>`
 
   const audioBtn = v.hasAudio
     ? `<button type="button" class="vocab-ouvir alvo-toque" data-vocab-action="audio" aria-label="${esc(`Ouvir frase com ${v.term}`)}">🔊 Ouvir</button>`
@@ -157,10 +213,10 @@ export function renderVocabPanel(v: VocabPanelView): string {
 
   return `<div class="vocab-card" role="dialog" aria-modal="false" aria-label="${esc(`Vocabulário: ${v.term}`)}">
     <div class="vocab-topo">
-      <strong class="vocab-termo" lang="${esc(v.lang)}">${esc(v.term)}</strong>
+      <strong class="vocab-termo" lang="${esc(v.lang)}">${termoHtml(v.term, v.lang)}</strong>
       <button type="button" class="vocab-fechar alvo-toque" data-vocab-action="close" aria-label="Fechar painel de vocabulário">✕</button>
     </div>
-    ${v.gloss === 'ajuda' && !showPt ? `<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>${ptBlock}` : `${ptBlock}<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>`}
+    ${!showPt ? `<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>${ptBlock}` : `${ptBlock}<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>`}
     ${v.hasAudio && v.audioContext && v.audioContext !== v.context ? `<p class="hint">Áudio de outra fala: <span lang="${esc(v.lang)}">${esc(v.audioContext)}</span></p>` : ''}
     ${showCtxPt && v.contextPt ? `<p class="vocab-contexto-pt">${esc(v.contextPt)}</p>` : ''}
     <div class="vocab-acoes">
@@ -184,6 +240,8 @@ export interface OpenVocabRequest {
   challengeId?: string
   /** Resumo de missão já concluída não contamina o próximo desafio. */
   retrospectivo?: boolean
+  /** Palavras do mesmo idioma de onde saem os distratores do palpite (P-41); sem elas o painel abre como antes. */
+  palpiteEntre?: readonly Word[]
 }
 
 export interface VocabController {
@@ -202,7 +260,7 @@ export interface VocabControllerDeps {
 
 /** Controlador DOM do painel de vocabulário, reaproveitado por falas, missões e resumos. */
 export function createVocabController(deps: VocabControllerDeps): VocabController {
-  let active: (OpenVocabRequest & { translationRevealed: boolean; duplicateNotice: boolean; entry: VocabEntry }) | null = null
+  let active: (OpenVocabRequest & { translationRevealed: boolean; duplicateNotice: boolean; entry: VocabEntry; guess: VocabGuess | null }) | null = null
 
   let previousFocus: HTMLElement | null = null
   function paint() {
@@ -229,6 +287,7 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
       duplicateNotice: active.duplicateNotice,
       assistedLookups: active.entry.reconhecimentos,
       retrievals: active.entry.recuperacoes,
+      guess: active.guess,
     }
     deps.container.innerHTML = renderVocabPanel(view)
     deps.container.hidden = false
@@ -240,12 +299,19 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
     deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="audio"]')?.addEventListener('click', () => {
       if (active?.line && active.hasAudio) deps.onPlayAudio(active.line)
     })
-    deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="reveal"]')?.addEventListener('click', () => {
+    // Em A2 a consulta já conta a glosa como apoio ao abrir; só em B1 revelar acrescenta a ajuda.
+    const revelar = () => {
       if (!active || active.translationRevealed) return
       active.translationRevealed = true
-      deps.onRevealTranslation?.(active)
+      if (active.gloss === 'ajuda') deps.onRevealTranslation?.(active)
       paint()
-    })
+    }
+    deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="reveal"]')?.addEventListener('click', revelar)
+    deps.container.querySelectorAll<HTMLButtonElement>('[data-vocab-action="guess"]').forEach(b => b.addEventListener('click', () => {
+      if (!active?.guess || active.guess.chosen !== null) return
+      active.guess = { ...active.guess, chosen: Number(b.dataset.idx) }
+      revelar()
+    }))
     deps.container.querySelector<HTMLButtonElement>('[data-vocab-action="save"]')?.addEventListener('click', () => {
       if (!active) return
       const res = deps.onSave(active)
@@ -258,11 +324,15 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
   function open(req: OpenVocabRequest) {
     if (!active) previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const entry = deps.onLookup(req)
+    const guess = PALPITE_ANTES_DA_GLOSA && req.gloss !== 'sempre' && !req.retrospectivo && req.palpiteEntre
+      ? opcoesDePalpite(req.word, req.palpiteEntre, entry.reconhecimentos)
+      : null
     active = {
       ...req,
-      translationRevealed: req.gloss !== 'ajuda',
+      translationRevealed: guess ? false : req.gloss !== 'ajuda',
       duplicateNotice: false,
       entry,
+      guess,
     }
     paint()
   }
