@@ -3,6 +3,7 @@ name: jogo-semana
 description: Planejar ou escrever um arco, capítulo ou semana jogável do jogo de idiomas, com motivo para o jogador voltar. Use para "missão", "quest", "arco", "capítulo", "história nova", "retenção".
 ---
 # Semana jogável
+Encanação de missão (arquivo, registro na cidade, memória, teste que acusa falta): `npm run novo -- <slug> --npc <id>`. Gaste token só nas falas.
 
 A unidade de entrega é uma semana de jogo, não uma cena solta. Comece pela skill `jogo-premissa` (ano de estrada, Wanderbuch, faíscas). Contexto: vault `roteiro/inicio.md` (espinha, elenco, decisões abertas) e `ideias.md`. Por morador, use `npm run fatia`.
 
