@@ -1,0 +1,100 @@
+Sun Dec  6 17:07:37 UTC 2026
+fetch exit=0
+c0a62042f161f46f0fa3192511d422d9ee07c451
+16dc6cf33eecdb37ac1463be6b7d8b66ebc3b8a9
+6
+ancestor before=1
+16dc6cf Skill jogo-pronto: procurar modelo/animação livre antes de gerar no Tripo/Meshy (#131)
+125d157 Moradores com os modelos definitivos do visual (#125) e idles femininos (#129)
+9346802 Lena Vogt no estilo diorama (Tripo) no lugar do Meshy realista (#127)
+be0a3b0 Modelos dos moradores da fila: Hoffmann, Sommer, Meier, Joris, Seidel e Lenz (Tripo, rig Mixamo) e Mia/Yilmaz do acervo (#125)
+cf64f49 Freiburg em proporção real: cidade ×1,5 contra gente de 1,65–1,74 m, com teste de proporção (#124)
+c52364a Moradores da fila com escala, 38 animações novas, comportamento próprio e ronda (#123)
+16dc6cf Skill jogo-pronto: procurar modelo/animação livre antes de gerar no Tripo/Meshy (#131)
+125d157 Moradores com os modelos definitivos do visual (#125) e idles femininos (#129)
+9346802 Lena Vogt no estilo diorama (Tripo) no lugar do Meshy realista (#127)
+be0a3b0 Modelos dos moradores da fila: Hoffmann, Sommer, Meier, Joris, Seidel e Lenz (Tripo, rig Mixamo) e Mia/Yilmaz do acervo (#125)
+cf64f49 Freiburg em proporção real: cidade ×1,5 contra gente de 1,65–1,74 m, com teste de proporção (#124)
+c52364a Moradores da fila com escala, 38 animações novas, comportamento próprio e ronda (#123)
+c5ac00f Skill jogo-premissa: ano de estrada e faíscas criativas com evidência; skills apontam para ela (#122)
+8c5a4c2 Skills de roteiro (semana, morador, playtest, decidir) e ferramentas fatia e consequências (#121)
+0a94c9d Skill jogo-ideias: gerar e avaliar ideias novas por receitas e crivo, sem reler o projeto (#108)
+b6dfc46 Ruas mais largas, casas 10% maiores, Bächle e canal da Fischerau mais fiéis (#105)
+11e256f Lena com 1,65 m (decisão do Caio) e coluna inteira dela animada (#104)
+020a63a Fischerau depois do arco do Martinstor, letreiros de ferro, cucos, bonde e gárgula (#102)
+/bin/bash: line 2: gh: command not found
+/bin/bash: line 2: gh: command not found
+8cd018bcbb91032ef47a2fb0d4ed4e1eabcefee2
+0
+ancestor after=0
+8cd018bcbb91032ef47a2fb0d4ed4e1eabcefee2 c0a62042f161f46f0fa3192511d422d9ee07c451 16dc6cf33eecdb37ac1463be6b7d8b66ebc3b8a9 Mesclar main real, preservar interiores e restaurar elenco definitivo
+elenco/assets parity=0
+Segundo fetch (antes dos gates finais):
+6fe5f2cc7dd924a84d3fca9823dc029f306a996a
+f64b5150cedc4564155c4664994ddbbd827fd555
+1
+f64b515 Herói: andar masculino medido, correr, pular, rolar, gestos, bicicleta e skills de movimento (#137)
+f64b515 Herói: andar masculino medido, correr, pular, rolar, gestos, bicicleta e skills de movimento (#137)
+ .claude/skills/jogo-movimento-criar/SKILL.md       |  17 +
+ .claude/skills/jogo-movimento/SKILL.md             |  24 +
+ .../jogo-movimento/referencias/LEIA-licencas.md    |  10 +
+ .../skills/jogo-movimento/referencias/game-feel.md | 323 ++++++++++++++
+ .../referencias/threejs-animation.md               | 495 +++++++++++++++++++++
+ CLAUDE.md                                          |   2 +-
+ index.html                                         |   6 +
+ public/modelos/CREDITOS.md                         |   2 +
+ public/modelos/anim/acoes.glb                      | Bin 0 -> 620540 bytes
+ scripts/andar.mjs                                  |  43 ++
+ scripts/referencia-clipes.json                     | 128 ++++++
+ src/content/elenco.ts                              |  35 +-
+ src/core/acao.test.ts                              |  39 ++
+ src/core/acao.ts                                   |  82 ++++
+ src/core/comportamento.ts                          |   1 +
+ src/core/game.ts                                   |   5 +-
+ src/main.ts                                        |  13 +-
+ src/render/animador.ts                             |   1 +
+ src/render/bicicleta.test.ts                       |  44 ++
+ src/render/bicicleta.ts                            | 185 ++++++++
+ src/render/elenco.test.ts                          |  20 +-
+ src/render/modelo.ts                               |   3 +
+ src/render/scene.ts                                |  54 ++-
+ src/ui/acoes-heroi.ts                              |  93 ++++
+ 24 files changed, 1613 insertions(+), 12 deletions(-)
+Auto-merging index.html
+Auto-merging src/core/game.ts
+CONFLICT (content): Merge conflict in src/core/game.ts
+Auto-merging src/main.ts
+CONFLICT (content): Merge conflict in src/main.ts
+Auto-merging src/render/scene.ts
+Automatic merge failed; fix conflicts and then commit the result.
+merge=1
+ancestor=1
+1
+6fe5f2cc7dd924a84d3fca9823dc029f306a996a
+Merge #137 concluído:
+a7689c5a35f74a2ce8b90317d428710b9affc7aa 6fe5f2cc7dd924a84d3fca9823dc029f306a996a f64b5150cedc4564155c4664994ddbbd827fd555 Mesclar avanço da main #137 e isolar ações do herói nos interiores
+ancestor=0
+0
+From https://github.com/caiooliveirac/jogo-idiomas
+ * [new branch]      agente/136-revisar-merge-com-main-convivencia-com-m -> origin/agente/136-revisar-merge-com-main-convivencia-com-m
+fetch=0
+f64b5150cedc4564155c4664994ddbbd827fd555
+ancestor pós-fetch=0
+0
+Fetch final pós-gates:
+From https://github.com/caiooliveirac/jogo-idiomas
+   1f988e1..7a832a5  mission/93 -> origin/mission/93
+fetch=0
+a7689c5a35f74a2ce8b90317d428710b9affc7aa
+f64b5150cedc4564155c4664994ddbbd827fd555
+ancestor final=0
+0
+sem módulos de descobertas na main
+?? docs/evidencias/issue-133/
+Confirmação imediatamente antes do commit documental:
+fetch=0
+f64b5150cedc4564155c4664994ddbbd827fd555
+ancestor=0
+0
+?? docs/evidencias/issue-133/
+?? docs/evidencias/issue-94/revisao-final.md

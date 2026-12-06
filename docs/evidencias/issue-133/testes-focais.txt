@@ -1,0 +1,84 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/render/interior.test.ts > carregamento sob demanda, isolamento rua ↔ interior e descarte > boot da rua carrega 0 interiores, ativa sob demanda, isola streetRoot, reutiliza cache e limpa no dispose() 37ms
+ ✓ src/render/interior.test.ts > carregamento sob demanda, isolamento rua ↔ interior e descarte > marcadores discretos de entrada na rua diferenciam vestíbulo da padaria e fachada do casario no antiquário 2ms
+ ✓ src/render/interior.test.ts > reuso do kit 3D (padaria-hug e antiquario-weber) e comportamento de NPCs > monta padaria e antiquário com o mesmo construtor, composições/paletas distintas, pães pintados e gestos da Frau Hug 18ms
+ ✓ src/render/interior.test.ts > escala, câmera interna, teto, colisões e orçamento enxuto (desktop e celular) > respeita escala.limites (porta, maçaneta e balcão) e orçamento enxuto de malhas/geometrias 5ms
+ ✓ src/render/interior.test.ts > escala, câmera interna, teto, colisões e orçamento enxuto (desktop e celular) > clearReach e órbita manual nunca atravessam paredes nem teto (`ceilingY`) em ambos os interiores 20ms
+ ✓ src/render/interior.test.ts > escala, câmera interna, teto, colisões e orçamento enxuto (desktop e celular) > circuito completo a 30 Hz em padaria-hug e antiquario-weber (1280×720 e 390×844) 19ms
+stdout | src/render/interior.test.ts > integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena > circuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg
+circuito real padaria-hug 1280×720: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.3159505991358173,"maxCamTurn":0.12165848623672362,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real padaria-hug 390×844: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.35667530904988975,"maxCamTurn":0.1204356961555365,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real antiquario-weber 1280×720: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.2777978549292055,"maxCamTurn":0.12001156973739587,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+circuito real antiquario-weber 390×844: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.31821878824404576,"maxCamTurn":0.12002092180979675,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+
+ ✓ src/render/interior.test.ts > escala, câmera interna, teto, colisões e orçamento enxuto (desktop e celular) > snap() reposiciona a câmera instantaneamente sem chicoteada e respeitando paredes e teto 1ms
+ ✓ src/render/interior.test.ts > escala, câmera interna, teto, colisões e orçamento enxuto (desktop e celular) > createInteriorManager mantém contagem de recursos consistente e permite dispose seletivo 4ms
+ ✓ src/render/interior.test.ts > escala, câmera interna, teto, colisões e orçamento enxuto (desktop e celular) > dispose() antes do fim de cargas assíncronas ignora resultados tardios sem vazar malhas 4ms
+ ✓ src/render/interior.test.ts > escala, câmera interna, teto, colisões e orçamento enxuto (desktop e celular) > normaliza formatos alternativos de map.interiors e g.state.interior e suporta porta em parede oeste 2ms
+ ✓ src/render/interior.test.ts > integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena > extrai padaria-hug e antiquario-weber reais de freiburgMapa com portas, spawns, temas e rotina da Frau Hug sincronizados 22ms
+ ✓ src/render/interior.test.ts > integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena > circuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg 30ms
+ ✓ src/render/interior.test.ts > integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena > mantém todos os elementos da rua (incluindo Bächle, canais, barracas, enfeites e moradores em ronda) isolados dentro de streetRoot 1ms
+ ✓ src/render/interior.test.ts > auditoria #133: colisão compartilhada e câmera com dados reais > paredes e colisores de caminhada do render coincidem com o núcleo em toda a planta (grade 5 cm) 71ms
+ ✓ src/render/interior.test.ts > auditoria #133: colisão compartilhada e câmera com dados reais > órbita a pitch máximo/mínimo contém centro e plano próximo da câmera em ambos os ambientes e aspectos 33ms
+ ✓ src/render/interior.test.ts > auditoria #133: colisão compartilhada e câmera com dados reais > dispose libera buffers do esqueleto clonado sem descartar geometria e material compartilhados 3ms
+ ✓ src/render/interior.test.ts > tema e estoque independem do ID; falha parcial de GLTF mantém apenas os pães provisórios faltantes 4ms
+ ✓ src/core/interiores.test.ts > validação estrutural dos interiores de Freiburg > registra exatamente 2 interiores em Freiburg e 0 em Strasbourg, preservando o casario pintado 4ms
+ ✓ src/core/interiores.test.ts > validação estrutural dos interiores de Freiburg > aprova padaria-hug e antiquario-weber em escala, porta, balcão, corredores, spawn, retorno e alcançabilidade 20ms
+ ✓ src/core/interiores.test.ts > validação estrutural dos interiores de Freiburg > ciclo completo de trabalho da Frau Hug dentro da padaria nunca colide com móveis nem paredes 15ms
+ ✓ src/core/interiores.test.ts > validação estrutural dos interiores de Freiburg > rejeita interior inválido (portal bloqueado, corredor estreito, balcão fora de escala, trabalho em colisão, fixture inalcançável) 5ms
+ ✓ src/core/interiores.test.ts > entrada, navegação interna, colisões, isolamento da rua e saída segura > detecta portais na rua, entra, colide com paredes/móveis e navega via walkTo/nudge 3ms
+ ✓ src/core/interiores.test.ts > entrada, navegação interna, colisões, isolamento da rua e saída segura > isola totalmente triggers da rua (Bächle, Lena, estação, NPCs da rua, nearbyOrderPoint e catchable) 3ms
+ ✓ src/core/interiores.test.ts > entrada, navegação interna, colisões, isolamento da rua e saída segura > ao sair para a rua, retorna a returnAt seguro e marca closedNear para evitar diálogo acidental na saída 4ms
+ ✓ src/core/interiores.test.ts > persistência no save v3 e retrocompatibilidade v1/v2/v3 > preserva SAVE_VERSION = 3, omite interiors quando vazio e mantém retrocompatibilidade v1/v2/v3 3ms
+ ✓ src/core/interiores.test.ts > persistência no save v3 e retrocompatibilidade v1/v2/v3 > salva e restaura sessão ativa dentro de um interior com posição, visited e inspected intactos 2ms
+ ✓ src/core/interiores.test.ts > persistência no save v3 e retrocompatibilidade v1/v2/v3 > aplica fallbacks seguros se ID do interior não existe ou se posição/retorno salvos estiverem bloqueados 1ms
+ ✓ src/core/interiores.test.ts > contrato de interação por interface e zero hardcoding no motor > prioriza saída junto à porta e despacha dialog (com fallback pós-doneFlag), order, inspect (com variants) e exit 5ms
+ ✓ src/core/interiores.test.ts > contrato de interação por interface e zero hardcoding no motor > mantém pureza em src/content/interiores.ts e zero hardcoding de IDs concretos no motor 4ms
+ ✓ src/core/interiores.test.ts > auditoria #133: transições e navegação reais > caminha da âncora inicial aos dois portais na praça ×1,5 e entra pelo ponto real 99ms
+ ✓ src/core/interiores.test.ts > auditoria #133: transições e navegação reais > gate rejeita ligação de encomenda quebrada em fixture ou NPC de um interior 8ms
+ ✓ src/core/interiores.test.ts > auditoria #133: transições e navegação reais > não aceita uma segunda entrada nem ação contextual obsoleta (distância, diálogo ou outro espaço) 1ms
+ ✓ src/core/interiores.test.ts > auditoria #133: transições e navegação reais > toques nos móveis e na soleira encaminham para pontos interativos reais sem prender o jogador 6ms
+ ✓ src/core/interiores.test.ts > auditoria #133: transições e navegação reais > save de preview na escala antiga restaura a sala e corrige o retorno caminhável distante da fachada 0ms
+ ✓ src/render/proporcao.test.ts > proporção da cidade > casas comuns: entre 6,5 e 15 alturas de gente (3–5 andares de ~3,2 m com telhado) 79ms
+ ✓ src/render/proporcao.test.ts > proporção da cidade > marcos na altura relativa certa (Münster domina; portões e Kaufhaus bem acima das casas baixas) 30ms
+ ✓ src/render/proporcao.test.ts > proporção da cidade > o arco do Martinstor deixa passar gente com folga (≥ 2,2 m entre pilares) 0ms
+ ✓ src/render/scene-interiores.test.ts > createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; só monta interiores ao entrar 136ms
+stdout | src/ui/interior.test.ts > simulação de desempenho: 300 ticks nos dois interiores sem vazamento de estado > executa 300 ticks de navegação, colisão, entrada, inspeção e saída abaixo do orçamento
+núcleo 300 ticks: 5.639 ms (sem WebGL)
+
+ ✓ src/ui/interior.test.ts > renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes por história) > A1 (gloss: sempre): palavras do lexicon são botões tocáveis e tradução aparece direto 4ms
+ ✓ src/ui/interior.test.ts > renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes por história) > A2 (gloss: toque) e B1 (gloss: ajuda): ocultam tradução até revelar e mantêm vocabulário tocável 2ms
+ ✓ src/ui/interior.test.ts > renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes por história) > escapa HTML malicioso (XSS) em todos os campos e no banner de ambiente 1ms
+ ✓ src/ui/interior.test.ts > renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes por história) > resolve variantes por flags de história na padaria e no antiquário 1ms
+ ✓ src/ui/interior.test.ts > geometria, invariantes de pureza e ausência de hardcoding > portais na rua e todos os pontos interativos internos de Freiburg são caminháveis 3ms
+ ✓ src/ui/interior.test.ts > geometria, invariantes de pureza e ausência de hardcoding > src/ui/hud.ts, src/ui/interior.ts, src/main.ts e src/core/interiores.ts não têm IDs hardcoded de encomenda 1ms
+ ✓ src/ui/interior.test.ts > fluxos completos via InteriorHost (padaria e antiquário) > padaria → Frau Hug (diálogo e fallback após concluir), vitrine de encomenda por interface, forno e saída 6ms
+ ✓ src/ui/interior.test.ts > fluxos completos via InteriorHost (padaria e antiquário) > antiquário Weber → examinar gravuras e registro, abrir encomenda de Weber via interface e sair 1ms
+ ✓ src/ui/interior.test.ts > persistência de interiores em pedagogia-bridge.ts (roundtrip, resetCityVisit e retrocompatibilidade) > salva e restaura interior ativo, posição, returnAt, visited e inspected mantendo SAVE_VERSION 4ms
+ ✓ src/ui/interior.test.ts > persistência de interiores em pedagogia-bridge.ts (roundtrip, resetCityVisit e retrocompatibilidade) > resetCityVisit limpa active da cidade reiniciada sem apagar outras cidades e devolve jogador à praça 1ms
+ ✓ src/ui/interior.test.ts > persistência de interiores em pedagogia-bridge.ts (roundtrip, resetCityVisit e retrocompatibilidade) > retrocompatibilidade: saves antigos v1, v2 e v3 sem interiors continuam idênticos e omitem chave vazia 3ms
+ ✓ src/ui/interior.test.ts > simulação de desempenho: 300 ticks nos dois interiores sem vazamento de estado > executa 300 ticks de navegação, colisão, entrada, inspeção e saída abaixo do orçamento 7ms
+ ✓ src/ui/interior.test.ts > prioridade de ações, isolamento de rua e minimapa interno (sem navegador) > portais na rua não sobrepõem os pontos de encomenda da rua e interior isola estação/Bächle 1ms
+ ✓ src/ui/interior.test.ts > prioridade de ações, isolamento de rua e minimapa interno (sem navegador) > minimapa desenha planta do interior com rotação da câmera e traduz toque para setTarget interno 4ms
+ ✓ src/ui/interior.test.ts > auditoria #133: save v3 integrado, vocabulário e HUD > encomendas reais e histórico interior coexistem em v1/v2/v3, viagem e Nova visita sem duplicar recompensa 14ms
+ ✓ src/ui/interior.test.ts > auditoria #133: save v3 integrado, vocabulário e HUD > inspeção B1 tem glosa explícita e vocabulário único sem registrar auxílio na perseguição pausada da rua 2ms
+ ✓ src/ui/interior.test.ts > auditoria #133: save v3 integrado, vocabulário e HUD > HUD e estação reais não projetam rótulos ou permitem ações da rua dentro dos interiores 4ms
+ ✓ src/core/ronda.test.ts > ronda dos moradores > sem salto: entre dois quadros a posição anda no máximo 1,5× a velocidade de cruzeiro 8ms
+ ✓ src/core/ronda.test.ts > ronda dos moradores > para em cada ponto o tempo combinado, com velocidade zero, e é repetível pelo relógio 1ms
+ ✓ src/core/ronda.test.ts > ronda dos moradores > toda ronda de Freiburg passa só por chão livre (nem prédio, nem barraca, nem água) 5ms
+ ✓ src/ui/acoes-heroi.test.ts > ações da main #137 funcionam na praça, mas entrada cancela bicicleta/rolagem/corrida e bloqueia teclas e toque 8ms
+
+ Test Files  7 passed (7)
+      Tests  59 passed (59)
+   Start at  14:24:23
+   Duration  2.27s (tests 58%, import 33%, transform 7%, worker 2%)
+
+    Isolate  7 workers spawned · ~115ms startup each (spawn + environment, per file)
+             at least ~690ms faster with isolate: false — reuses workers across files instead of one per file
+
+exit=0
