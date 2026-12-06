@@ -24,6 +24,7 @@ import {
   consultOrderWord,
   inspectOption,
   nearbyOrderPoint,
+  orderPointPosition,
   openClue,
   recordOrderAudioPlayed,
   resetOrderForNextVariant,
@@ -348,11 +349,12 @@ describe('persistência cross-cidade no save v3 e idempotência de recompensas',
     expect(gPr46.state.hero.xp).toBe(0)
 
     // Se city.npcs contém weber (como no PR #46), cityOrderProps marca hasNpc e desloca prop sem colidir
+    const cityWithoutWeber = { id: 'freiburg', npcs: freiburg.npcs.filter(n => n.id !== 'weber') }
     const cityWithWeber = {
       id: 'freiburg',
-      npcs: [...freiburg.npcs, { id: 'weber', who: 'passant' as const, at: { x: 24, z: -4 }, color: '#4b3f72' }],
+      npcs: [...cityWithoutWeber.npcs, { id: 'weber', who: 'passant' as const, at: { x: 24, z: -4 }, color: '#4b3f72' }],
     }
-    const propsMain = cityOrderProps(ORDERS, freiburg, freiburgMapa)
+    const propsMain = cityOrderProps(ORDERS, cityWithoutWeber, freiburgMapa)
     const propsPr46 = cityOrderProps(ORDERS, cityWithWeber, freiburgMapa)
     expect(propsMain[0].hasNpc).toBe(false)
     expect(propsMain[0].renderAt).toEqual({ x: 24, z: -4 })
@@ -517,7 +519,7 @@ describe('evidência pedagógica rigorosa: A1, A2, B1, ajuda vs domínio e leitu
     expect(nearbyOrderPoint(gFr, ORDERS)).toBeNull()
 
     // Aproxima da Buchhandlung Weber em Freiburg
-    gFr.state.player = { ...weberOrder.cluePoint.at }
+    gFr.state.player = orderPointPosition(weberOrder.cluePoint, gFr.city, gFr.map)
     const nearClue = nearbyOrderPoint(gFr, ORDERS)
     expect(nearClue?.order.id).toBe('weber-alsacia')
     expect(nearClue?.mode).toBe('clue')
@@ -527,7 +529,7 @@ describe('evidência pedagógica rigorosa: A1, A2, B1, ajuda vs domínio e leitu
 
     // Em Strasbourg após pista lida, aproxima do balcão do Henri
     const gSt = newGame(strasbourg, strasbourgMapa, 'A1', { orders: gFr.state.orders, now: 2000 }, rpg)
-    gSt.state.player = { ...weberOrder.counterPoint.at }
+    gSt.state.player = orderPointPosition(weberOrder.counterPoint, gSt.city, gSt.map)
     const nearCounter = nearbyOrderPoint(gSt, ORDERS)
     expect(nearCounter?.mode).toBe('counter')
     expect(nearCounter?.actionLabel).toContain('Henri')

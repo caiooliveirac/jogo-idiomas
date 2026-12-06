@@ -77,7 +77,10 @@ describe('encomenda da padaria da Frau Hug: validação por dados, geometria e a
     ]
     for (const rel of engineFiles) {
       const src = readFileSync(join(process.cwd(), rel), 'utf8')
-      expect(src).not.toMatch(/hug-padaria|embrulho-levar|embrulho-servir|pedido-levar|pedido-servir|bestellzettel-hug|stempelkarte-hug/)
+      // No PR #46, hug-padaria também é ID legado do storylet da compra,
+      // num namespace separado. Não confundir essa dívida preexistente com a encomenda.
+      expect(src).not.toMatch(/embrulho-levar|embrulho-servir|pedido-levar|pedido-servir|bestellzettel-hug|stempelkarte-hug/)
+      if (rel !== 'src/core/game.ts') expect(src).not.toContain('hug-padaria')
     }
   })
 

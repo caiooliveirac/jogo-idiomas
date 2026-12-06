@@ -397,8 +397,12 @@ export function validateOrderDef(
     if (opts.world && pt.cityId) {
       const city = opts.world.cities[pt.cityId]
       if (!city) errors.push(`${name}.cityId inexistente no mundo: ${pt.cityId}`)
-      else if (Number.isFinite(pt.at?.x) && Number.isFinite(pt.at?.z) && isBlocked(city.map, pt.at)) {
-        errors.push(`${name} não é caminhável em ${pt.cityId} (${pt.at.x}, ${pt.at.z})`)
+      else if (Number.isFinite(pt.at?.x) && Number.isFinite(pt.at?.z)) {
+        if (isBlocked(city.map, pt.at)) errors.push(`${name} não é caminhável em ${pt.cityId} (${pt.at.x}, ${pt.at.z})`)
+        const at = orderPointPosition(pt, city.content, city.map)
+        if (pt.npcId && city.content.npcs.some(n => n.id === pt.npcId)) {
+          req(city.content.npcs.every(n => dist(at, n.at) > TALK_RADIUS + 0.6), `${name} interfere no raio de conversa`)
+        }
       }
     }
   }
@@ -590,10 +594,10 @@ const DEFAULT_PROP_COLORS: Record<OrderPropKind, string> = {
  * livre para que seja possível escolher o objeto OU conversar com o morador. */
 export function orderPointPosition(point: OrderPoint, city: Pick<CityContent, 'npcs'>, map?: MapData): Vec {
   if (!point.npcId || !city.npcs.some(n => n.id === point.npcId)) return { ...point.at }
-  for (const radius of [3.2, 4, 5, 6]) {
+  for (const radius of [3.6, 4.2, 5, 6]) {
     for (let i = 0; i < 8; i++) {
       const at = { x: point.at.x + Math.cos(i * Math.PI / 4) * radius, z: point.at.z + Math.sin(i * Math.PI / 4) * radius }
-      if ((!map || !isBlocked(map, at)) && city.npcs.every(n => dist(at, n.at) > TALK_RADIUS + 0.3)) return at
+      if ((!map || !isBlocked(map, at)) && city.npcs.every(n => dist(at, n.at) > TALK_RADIUS + 0.7)) return at
     }
   }
   return { ...point.at }
