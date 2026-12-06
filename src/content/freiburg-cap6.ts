@@ -43,10 +43,13 @@ const quinta = (n: Level): N => ({
       reply: [{ who: 'vogt', de: porNivel(n, 'In vier Wochen! Prost!', 'Das erzähle ich in vier Wochen. Prost!', 'Den Rest erzähle ich in vier Wochen. Jetzt erst mal: Prost!'), pt: 'O resto eu conto daqui a quatro semanas. Saúde!' }] },
     { de: porNivel(n, 'Ein Hund!', 'Ein Hund?', 'Vielleicht ein Hund?'), pt: 'Um cachorro!', if: 'semana:2', ok: false,
       reply: [{ who: 'seidel', de: porNivel(n, 'Nein! Ein Hund beißt!', 'Nein, ein Hund beißt doch! Noch einmal.', 'Nein, ein Hund beißt doch manchmal! Noch ein Versuch.'), pt: 'Não, cachorro morde! Tente de novo.' }] },
-    { de: porNivel(n, 'Ein Kamm!', 'Ein Kamm!', 'Das ist ein Kamm!'), pt: 'Um pente!', if: 'semana:2', ok: true, producoes: ['Ein Kamm.', 'Der Kamm!'], effect: 'fechar', reward: { friend: 'Martina Seidel', xp: 10 },
+    { de: porNivel(n, 'Ein Kamm!', 'Ein Kamm!', 'Das ist ein Kamm!'), pt: 'Um pente!', if: 'semana:2', ok: true, producoes: ['Ein Kamm.', 'Der Kamm!', 'Tolles Rätsel, ein Kamm!', 'Ein Kamm hat Zähne!', 'Ein Kamm, er hat Zähne!'], effect: 'fechar', reward: { friend: 'Martina Seidel', xp: 10 },
       reply: [{ who: 'seidel', de: porNivel(n, 'Richtig! Prost!', 'Richtig, ein Kamm! Herr Meier, hören Sie das?', 'Richtig, ein Kamm! Herr Meier, sehen Sie: Unser Gast ist schneller als Sie!'), pt: 'Certo, um pente! Herr Meier, viu só?' }] },
     { de: porNivel(n, 'Ist der Berg hoch?', 'Wie hoch ist der Schauinsland?', 'Wie hoch ist der Schauinsland eigentlich?'), pt: 'Quão alto é o Schauinsland?', if: 'semana:3', ok: true, info: true,
       reply: [{ who: 'meier', de: porNivel(n, 'Sehr hoch! Über tausend Meter.', 'Über tausend Meter! Man fährt mit der Bahn hoch.', 'Über tausend Meter. Hoch fährt man mit der Bahn.'), pt: 'Mais de mil metros. Sobe-se de trem (teleférico).' }] },
+    { de: porNivel(n, 'Toll! Es hat geschneit!', 'Toll, oben hat es geschneit!', 'Wirklich? Oben hat es geschneit und unten war Sonne!'), pt: 'Demais, lá em cima nevou!', if: 'semana:3', ok: true,
+      producoes: ['Es hat geschneit!', 'Oben hat es geschneit!', 'Am Berg schneit es schon!'], effect: 'fechar', reward: { friend: 'Herr Meier', xp: 10 },
+      reply: [{ who: 'meier', de: porNivel(n, 'Ja! Oben kalt, unten Sonne. Prost!', 'Ja, oben hat es geschneit, unten war Sonne! Prost!', 'Ja, genau! Oben hat es geschneit und unten war Sonne. Prost!'), pt: 'Sim, lá em cima nevou e embaixo fez sol! Saúde!' }] },
     { de: 'Prost!', pt: 'Saúde!', ok: true, producoes: ['Prost, alle zusammen!', 'Zum Wohl!'], effect: 'fechar', reward: { xp: 5 },
       reply: [{ who: 'seidel', de: porNivel(n, 'Prost! Bis Donnerstag!', 'Prost! Bis nächsten Donnerstag!', 'Prost! Und bis nächsten Donnerstag, gleiche Zeit!'), pt: 'Saúde! Até a próxima quinta!' }] },
   ],
@@ -66,13 +69,53 @@ const cafe = (n: Level): N => ({
       reply: [{ who: 'nico', de: 'Bitte schön! Bis morgen!', pt: 'Aqui está! Até amanhã!' }] },
     { de: 'Ohne Milch, bitte.', pt: 'Sem leite, por favor.', ok: true, cost: 150, producoes: ['Einen Kaffee ohne Milch.', 'Schwarz, bitte.'], effect: 'fechar', reward: { item: 'kaffee' },
       reply: [{ who: 'nico', de: 'Schwarz, wie Joris! Bis morgen!', pt: 'Preto, como o Joris! Até amanhã!' }] },
+    { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'nico_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     { de: 'Heute nicht, danke.', pt: 'Hoje não, obrigado.', ok: true, producoes: ['Nein, danke.'], effect: 'fechar', reply: [{ who: 'nico', de: 'Okay! Bis morgen!', pt: 'Tá! Até amanhã!' }] },
+  ],
+})
+
+const nicoSemAjuda = (n: Level): N => ({
+  semGlosa: true,
+  lines: [
+    { who: 'nico', de: porNivel(n, 'Gut, ohne Hilfe!', 'Super, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Ótimo, hoje sem ajuda!' },
+    { who: 'nico', de: porNivel(n, 'Was war am Fahrrad kaputt?', 'Weißt du noch, was an meinem Fahrrad kaputt war?', 'Weißt du noch, welches Teil an meinem Fahrrad kaputt war?'), pt: 'Você lembra o que quebrou na minha bicicleta?' },
+  ],
+  choices: [
+    { de: 'Die Brezel!', pt: 'O pretzel!', ok: false,
+      reply: [{ who: 'nico', de: porNivel(n, 'Brezel? Nein! Am Fahrrad!', 'Die Brezel? Nein, am Fahrrad! Frau Sommer hat es repariert.', 'Die Brezel? Nein! Etwas am Fahrrad, Frau Sommer hat es repariert.'), pt: 'O pretzel? Não, algo na bicicleta! A Frau Sommer consertou.' }] },
+    { de: 'Die …!', pt: 'A …!', ok: true, cost: 150,
+      producoes: ['Die Kette.', 'Die Kette!', 'Die Kette war kaputt.', 'Die Kette war ab.', 'Deine Kette war kaputt.', 'Frau Sommer hat die Kette repariert.'],
+      set: ['nico:ohne'], effect: 'fechar', reward: { item: 'kaffee' },
+      reply: [{ who: 'nico', de: porNivel(n, 'Richtig, die Kette! Hier, dein Kaffee!', 'Richtig, die Kette! Hier ist dein Kaffee, bis morgen!', 'Genau, die Kette! Hier ist dein Kaffee, bis morgen!'), pt: 'Isso, a corrente! Aqui está seu café, até amanhã!' }] },
+    { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true, cost: 150, effect: 'fechar', reward: { item: 'kaffee' },
+      reply: [{ who: 'nico', de: porNivel(n, 'Kein Problem: die Kette! Hier, dein Kaffee.', 'Kein Problem: Es war die Kette. Hier, dein Kaffee!', 'Kein Problem: Es war die Kette. Hier ist dein Kaffee, bis morgen!'), pt: 'Sem problema: era a corrente. Aqui está seu café!' }] },
+  ],
+})
+
+const vogtSemAjuda = (n: Level): N => ({
+  semGlosa: true,
+  lines: [
+    { who: 'vogt', de: porNivel(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, dann sprechen wir heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
+    { who: 'vogt', de: porNivel(n, 'Die Kiste mache ich. Wer ist Lena für mich?', 'Die Kiste für Nico mache ich gern. Wer ist Lena für mich?', 'Die Kiste aus Holz mache ich gern. Sagen Sie: Wer ist Lena für mich?'), pt: 'Faço a caixa com prazer. Quem é a Lena para mim?' },
+  ],
+  choices: [
+    { de: 'Ihre Oma!', pt: 'Sua avó!', ok: false,
+      reply: [{ who: 'vogt', de: porNivel(n, 'Haha, nein! Ich bin ihr Opa!', 'Haha, nein! Ich bin ihr Opa. Was ist sie für mich?', 'Haha, nein! Ich bin doch ihr Opa. Was ist sie für mich?'), pt: 'Haha, não! Eu sou o avô dela. O que ela é minha?' }] },
+    { de: 'Ihre …!', pt: 'Sua …!', ok: true,
+      producoes: ['Ihre Enkelin.', 'Ihre Enkelin!', 'Lena ist Ihre Enkelin.', 'Sie ist Ihre Enkelin.', 'Die Enkelin.', 'Eine Enkelin.'],
+      set: ['vogt:kiste', 'vogt:ohne'], effect: 'fechar', reward: { friend: 'Herr Vogt', xp: 10 }, rewardOnce: 'vogt:kiste:xp',
+      reply: [{ who: 'vogt', de: porNivel(n, 'Richtig, meine Enkelin! Morgen ist die Kiste fertig.', 'Richtig, meine Enkelin! Morgen ist die Kiste fertig.', 'Genau, meine Enkelin! Und morgen ist die Kiste für Nico fertig.'), pt: 'Isso, minha neta! Amanhã a caixa fica pronta.' }] },
+    { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true,
+      set: ['vogt:kiste'], effect: 'fechar', reward: { friend: 'Herr Vogt', xp: 10 }, rewardOnce: 'vogt:kiste:xp',
+      reply: [{ who: 'vogt', de: porNivel(n, 'Kein Problem: meine Enkelin! Die Kiste ist morgen fertig.', 'Kein Problem: Lena ist meine Enkelin. Die Kiste ist morgen fertig.', 'Kein Problem: Lena ist meine Enkelin. Morgen ist die Kiste fertig.'), pt: 'Sem problema: a Lena é minha neta. Amanhã a caixa fica pronta.' }] },
   ],
 })
 
 const capitulo = (n: Level): Dialog => ({
   seidel_qui: quinta(n),
   nico_dia: cafe(n),
+  nico_ohne: nicoSemAjuda(n),
+  vogt_ohne: vogtSemAjuda(n),
   sommer_c2: {
     lines: [
       { who: 'sommer', de: porNivel(n, 'Heute bauen wir ein Boot. Für Sie!', 'Heute bauen wir Ihr eigenes Boot.', 'Heute fangen wir mit Ihrem eigenen Boot an. Ein Schritt pro Tag.'), pt: 'Hoje começamos o seu próprio barco. Um passo por dia.' },
@@ -81,7 +124,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
     choices: [
       { de: 'Zuerst malen!', pt: 'Primeiro pintar!', ok: false, reply: [{ who: 'sommer', de: porNivel(n, 'Nein! Erst messen.', 'Nein, nein! Erst messen, dann markieren.', 'Malen? Viel zu früh! Erst messen, dann markieren.'), pt: 'Não! Primeiro medir, depois marcar.' }] },
-      { de: 'Erst messen, dann markieren.', pt: 'Primeiro medir, depois marcar.', ok: true, producoes: ['Erst messen!', 'Zuerst messen.'], set: ['boot:gemessen'], effect: 'fechar',
+      { de: 'Erst messen, dann markieren.', pt: 'Primeiro medir, depois marcar.', ok: true, producoes: ['Erst messen!', 'Zuerst messen.', 'Erst messen, dann bauen wir das Boot.', 'Wir bauen das Boot!'], set: ['boot:gemessen'], effect: 'fechar',
         reward: { xp: 10 }, rewardOnce: 'boot:gemessen:xp',
         reply: [{ who: 'sommer', de: porNivel(n, 'Gut! Morgen sägen wir.', 'Sehr gut! Morgen sägen wir das Holz.', 'Sehr gut gemessen. Morgen sägen wir das Holz, kommen Sie wieder.'), pt: 'Muito bem! Amanhã serramos a madeira.' }] },
     ],
@@ -92,7 +135,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
     choices: [
       { de: 'Ich säge ganz schnell!', pt: 'Vou serrar bem rápido!', ok: false, reply: [{ who: 'sommer', de: porNivel(n, 'Nein! Langsam!', 'Langsam! Holz braucht Ruhe.', 'Bloß nicht! Langsam, Holz braucht Ruhe und Geduld.'), pt: 'Devagar! Madeira precisa de calma.' }] },
-      { de: 'Ich säge langsam.', pt: 'Vou serrar devagar.', ok: true, producoes: ['Langsam, mit Ruhe.', 'Ich mache es langsam.'], set: ['boot:gesaegt'], effect: 'fechar',
+      { de: 'Ich säge langsam.', pt: 'Vou serrar devagar.', ok: true, producoes: ['Langsam, mit Ruhe.', 'Ich mache es langsam.', 'Vorsicht, ich säge langsam.', 'Vorsicht, langsam!'], set: ['boot:gesaegt'], effect: 'fechar',
         reward: { xp: 10 }, rewardOnce: 'boot:gesaegt:xp',
         reply: [{ who: 'sommer', de: porNivel(n, 'Schön! Morgen malen wir.', 'Schön gerade! Morgen malen wir das Boot.', 'Schön gerade geschnitten! Morgen kommt die Farbe.'), pt: 'Bem reto! Amanhã vem a pintura.' }] },
     ],
@@ -118,9 +161,9 @@ const capitulo = (n: Level): Dialog => ({
     ],
     choices: [
       { de: 'Herr Meier macht Kisten.', pt: 'O Herr Meier faz caixas.', ok: false, reply: [{ who: 'nico', de: porNivel(n, 'Meier? Der hat Käse!', 'Herr Meier? Der hat Käse, keine Kisten!', 'Herr Meier? Der verkauft Käse, aber Kisten baut er nicht.'), pt: 'O Herr Meier? Ele vende queijo, não faz caixas.' }] },
-      { de: 'Herr Vogt macht Sachen aus Holz.', pt: 'O Herr Vogt faz coisas de madeira.', if: 'vogt:conheceu', ok: true, producoes: ['Frag Herrn Vogt.', 'Herr Vogt kann das.'], set: ['nico:kiste'], effect: 'fechar',
+      { de: 'Herr Vogt macht Sachen aus Holz.', pt: 'O Herr Vogt faz coisas de madeira.', if: 'vogt:conheceu', ok: true, producoes: ['Frag Herrn Vogt.', 'Herr Vogt kann das.', 'Super, die Kette ist repariert! Frag Herrn Vogt.'], set: ['nico:kiste'], effect: 'fechar',
         reward: { xp: 10 }, rewardOnce: 'nico:kiste:xp', reply: [{ who: 'nico', de: porNivel(n, 'Der Opa von Lena? Super!', 'Der Opa von Lena? Super, ich frage ihn!', 'Der Opa von Lena? Perfekt, den frage ich heute Abend!'), pt: 'O avô da Lena? Perfeito, vou perguntar a ele!' }] },
-      { de: 'Frag in der Weinstube.', pt: 'Pergunte na Weinstube.', ok: true, producoes: ['In der Weinstube weiß man das.'], set: ['nico:kiste'], effect: 'fechar',
+      { de: 'Frag in der Weinstube.', pt: 'Pergunte na Weinstube.', ok: true, producoes: ['In der Weinstube weiß man das.', 'Toll, die Kette ist repariert! Frag in der Weinstube.'], set: ['nico:kiste'], effect: 'fechar',
         reward: { xp: 10 }, rewardOnce: 'nico:kiste:xp', reply: [{ who: 'nico', de: porNivel(n, 'Gute Idee! Danke!', 'Gute Idee, da sind alle! Danke!', 'Gute Idee, in der Weinstube kennen sich alle. Danke!'), pt: 'Boa ideia, lá todo mundo se conhece. Valeu!' }] },
     ],
   },
@@ -133,6 +176,7 @@ const capitulo = (n: Level): Dialog => ({
       { de: 'Ja, eine Kiste aus Holz.', pt: 'Sim, uma caixa de madeira.', ok: true, producoes: ['Ja, für den Kaffee.', 'Können Sie eine Kiste machen?'], set: ['vogt:kiste'], effect: 'fechar',
         reward: { friend: 'Herr Vogt', xp: 10 }, rewardOnce: 'vogt:kiste:xp',
         reply: [{ who: 'vogt', de: porNivel(n, 'Gern! Morgen ist sie fertig.', 'Mache ich gern. Morgen ist sie fertig.', 'Das mache ich gern, das ist schnell gemacht. Morgen ist sie fertig.'), pt: 'Faço com prazer. Amanhã fica pronta.' }] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'vogt_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     ],
   },
   nico_c4: {

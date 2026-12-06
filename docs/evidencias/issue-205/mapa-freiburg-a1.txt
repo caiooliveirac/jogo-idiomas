@@ -1,0 +1,93 @@
+
+> lexico
+> node scripts/lexico.mjs --mapa freiburg --nivel A1 --tudo
+
+# freiburg A1 · 78 palavras-alvo em uso
+Palavras diferentes nas falas: 425 (ordem de grandeza do nível: ~650 entradas na lista do Goethe A1) · dos 300 lemas mais comuns do idioma aparecem 175
+Dose de encontros escritos: semente (1–2) 33 · broto (3–7) 30 · firme (8+) 15
+Reusar na próxima cena (1 encontro só): der Bäcker, der Kamm, drüben, langsamer, noch einmal, aufmachen, bauen, das Gitter, das Rätsel, der Saft, der Schieber, der Zahn, links, malen … (+8)
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): gewinnen, der Trick, sich entschuldigen, der Doktor, der Zimmermann, füttern, nebenan
+Uma voz só (2+ encontros): das Archiv, das Werkzeug, der Nusszopf, die Birne, das Maß, die Kette, die Tüte
+Voltam sozinhas na boca de um morador (fala com rev:): sägen, der Kuchen, die Milch, die Tüte, die Kiste, das Fahrrad, das Brot
+Parecidas com o português (mais leves): das Archiv, der Doktor, das Café, das Krokodil, der Papa / der Opa, die Brezel
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): der Bäcker, der Kamm, drüben, das Gitter, der Schieber, der Nusszopf, die Traube, schneien, die Birne, sägen, die Bäckerei, die Enkelin, die Weinstube, das Krokodil … (+5)
+Núcleo de frequência que ainda não aparece: lassen, einfach, Leben, Mensch, weit, selbst, nun, liegen, denken, letzt, stellen, gerade, dabei, warum, Land, Teil, halten, Welt, bekommen, Ende, dafür, bereits, nie, jung, wenig, wichtig, Leute, spät, eigentlich, Seite … (+61)
+  der Bäcker · 0 encontro(s) em 1 cena(s), 0 voz(es), dita
+  der Kamm · 0 encontro(s) em 1 cena(s), 0 voz(es), dita, pedida
+  drüben · 0 encontro(s) em 1 cena(s), 0 voz(es), dita, pedida
+  langsamer · 0 encontro(s) em 1 cena(s), 0 voz(es), dita · posto 574
+  noch einmal · 0 encontro(s) em 1 cena(s), 0 voz(es), dita
+  aufmachen · 1 encontro(s) em 2 cena(s), 1 voz(es), dita, pedida · posto 4950
+  bauen · 1 encontro(s) em 1 cena(s), 1 voz(es), dita, pedida · posto 479
+  das Gitter · 1 encontro(s) em 1 cena(s), 1 voz(es)
+  das Rätsel · 1 encontro(s) em 1 cena(s), 1 voz(es), dita, pedida · posto 4096
+  der Saft · 1 encontro(s) em 2 cena(s), 1 voz(es), dita, pedida · posto 5366
+  der Schieber · 1 encontro(s) em 2 cena(s), 1 voz(es), dita, pedida
+  der Zahn · 1 encontro(s) em 1 cena(s), 1 voz(es), dita, pedida · posto 2180
+  links · 1 encontro(s) em 1 cena(s), 1 voz(es) · posto 668
+  malen · 1 encontro(s) em 2 cena(s), 1 voz(es), dita · posto 2218
+  markieren · 1 encontro(s) em 2 cena(s), 1 voz(es), dita · posto 3701
+  meins / deins · 1 encontro(s) em 1 cena(s), 1 voz(es) · posto 5487
+  nass · 1 encontro(s) em 1 cena(s), 1 voz(es) · posto 3631
+  putzen · 1 encontro(s) em 1 cena(s), 1 voz(es) · posto 4321
+  reparieren · 1 encontro(s) em 4 cena(s), 1 voz(es), dita, pedida · posto 3757
+  tschüss · 1 encontro(s) em 1 cena(s), 1 voz(es), dita · posto 5769
+  Vorsicht! · 1 encontro(s) em 1 cena(s), 1 voz(es), dita, pedida · posto 2869
+  zwanzig · 1 encontro(s) em 1 cena(s), 1 voz(es) · posto 4105
+  das Archiv · 2 encontro(s) em 3 cena(s), 1 voz(es), dita, pedida · posto 2494
+  das Schild · 2 encontro(s) em 3 cena(s), 2 voz(es), dita · posto 2474
+  das Werkzeug · 2 encontro(s) em 1 cena(s), 1 voz(es), dita · posto 3206
+  der Markt · 2 encontro(s) em 2 cena(s), 2 voz(es), dita · posto 697
+  der Nusszopf · 2 encontro(s) em 2 cena(s), 1 voz(es), dita, pedida
+  der Schlüssel · 2 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida · posto 2798
+  die Oma · 2 encontro(s) em 3 cena(s), 2 voz(es), dita · posto 2153
+  die Traube · 2 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida
+  gewinnen · 2 encontro(s) em 2 cena(s), 2 voz(es) · posto 302
+  heißen · 2 encontro(s) em 2 cena(s), 2 voz(es), dita · posto 165
+  schneien · 2 encontro(s) em 2 cena(s), 2 voz(es), dita, pedida
+  beißen · 3 encontro(s) em 4 cena(s), 2 voz(es), dita, pedida · posto 3504
+  der Platz · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida · posto 234
+  der Trick · 3 encontro(s) em 2 cena(s), 2 voz(es) · posto 4504
+  die Birne · 3 encontro(s) em 1 cena(s), 1 voz(es), dita, pedida
+  die Uhr · 3 encontro(s) em 4 cena(s), 2 voz(es), dita, pedida · posto 160
+  sägen · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta
+  sich entschuldigen · 3 encontro(s) em 3 cena(s), 3 voz(es)
+  das Maß · 4 encontro(s) em 2 cena(s), 1 voz(es), dita, pedida · posto 2375
+  der Doktor · 4 encontro(s) em 3 cena(s), 3 voz(es) · posto 3909
+  der Kuchen · 4 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida, volta · posto 2400
+  der Tee · 4 encontro(s) em 2 cena(s), 2 voz(es), dita, pedida · posto 2734
+  der Zimmermann · 4 encontro(s) em 3 cena(s), 3 voz(es) · posto 5510
+  die Bäckerei · 4 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida
+  die Enkelin · 4 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida
+  die Kette · 4 encontro(s) em 3 cena(s), 1 voz(es), dita, pedida · posto 2516
+  die Weinstube · 4 encontro(s) em 5 cena(s), 4 voz(es), dita, pedida
+  füttern · 4 encontro(s) em 2 cena(s), 3 voz(es) · posto 5132
+  nebenan · 4 encontro(s) em 4 cena(s), 2 voz(es) · posto 5548
+  rot · 4 encontro(s) em 4 cena(s), 2 voz(es), dita, pedida · posto 430
+  arbeiten · 5 encontro(s) em 5 cena(s), 2 voz(es), dita, pedida · posto 206
+  das Café · 5 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida · posto 3525
+  die Milch · 5 encontro(s) em 2 cena(s), 3 voz(es), dita, pedida, volta · posto 2334
+  die Tüte · 5 encontro(s) em 3 cena(s), 1 voz(es), dita, pedida, volta · posto 5868
+  das Krokodil · 6 encontro(s) em 4 cena(s), 2 voz(es), dita, pedida
+  das Wanderbuch · 6 encontro(s) em 7 cena(s), 6 voz(es), dita, pedida
+  der Apfel · 7 encontro(s) em 8 cena(s), 4 voz(es), dita, pedida · posto 3600
+  der Papa / der Opa · 7 encontro(s) em 9 cena(s), 5 voz(es), dita, pedida · posto 2437
+  die Kiste · 7 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida, volta · posto 3720
+  messen · 7 encontro(s) em 7 cena(s), 5 voz(es), dita, pedida · posto 1539
+  Prost! · 7 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida
+  der Stammtisch · 8 encontro(s) em 7 cena(s), 2 voz(es), dita, pedida
+  der Stein · 8 encontro(s) em 8 cena(s), 3 voz(es), dita, pedida · posto 1079
+  der Stempel · 8 encontro(s) em 5 cena(s), 3 voz(es), dita, pedida
+  das Fahrrad · 9 encontro(s) em 6 cena(s), 3 voz(es), dita, volta · posto 2088
+  die Werkstatt · 9 encontro(s) em 9 cena(s), 6 voz(es), dita, pedida · posto 3783
+  Hilfe · 9 encontro(s) em 19 cena(s), 7 voz(es), dita, pedida · posto 476
+  das Holz · 11 encontro(s) em 11 cena(s), 5 voz(es), dita, pedida · posto 1918
+  das Rennen · 11 encontro(s) em 10 cena(s), 7 voz(es), dita, pedida · posto 1009
+  das Brot · 14 encontro(s) em 14 cena(s), 6 voz(es), dita, pedida, volta · posto 2347
+  morgen · 14 encontro(s) em 12 cena(s), 6 voz(es), dita, pedida · posto 310
+  der Käse · 17 encontro(s) em 18 cena(s), 9 voz(es), dita, pedida · posto 3286
+  danke · 18 encontro(s) em 32 cena(s), 10 voz(es), dita, pedida · posto 146
+  richtig · 22 encontro(s) em 18 cena(s), 11 voz(es), dita, pedida · posto 149
+  die Brezel · 24 encontro(s) em 19 cena(s), 8 voz(es), dita, pedida
+  das Boot · 26 encontro(s) em 15 cena(s), 8 voz(es), dita, pedida · posto 1741
+

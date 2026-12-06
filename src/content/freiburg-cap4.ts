@@ -30,7 +30,26 @@ const pedido = (nivel: Level): Dialog[string] => ({
       reward: { money: 400 }, reply: [{ who: 'selin', de: nivel === 'A1' ? 'Super! Hier, vier Euro für dich.' : 'Super, genau! Hier sind vier Euro für deine Hilfe.', pt: 'Ótimo! Aqui, quatro euros pela ajuda.' }] },
     { de: 'Einen Tee mit Milch und eine Brezel.', pt: 'Um chá com leite e um pretzel.', if: 'dia:sab', ok: true, producoes: ['Tee mit Milch und eine Brezel.'], effect: 'fechar',
       reward: { money: 400 }, reply: [{ who: 'selin', de: nivel === 'A1' ? 'Super! Hier, vier Euro für dich.' : 'Super, genau! Hier sind vier Euro für deine Hilfe.', pt: 'Ótimo! Aqui, quatro euros pela ajuda.' }] },
+    { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'selin_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     { de: 'Heute habe ich keine Zeit.', pt: 'Hoje não tenho tempo.', ok: true, producoes: ['Heute nicht, sorry.'], effect: 'fechar', reply: [{ who: 'selin', de: 'Kein Problem. Bis morgen!', pt: 'Sem problema. Até amanhã!' }] },
+  ],
+})
+
+const selinSemAjuda = (nivel: Level): Dialog[string] => ({
+  semGlosa: true,
+  lines: [
+    { who: 'selin', de: nivel === 'A1' ? 'Gut, ohne Hilfe!' : 'Sehr gut, heute ohne Hilfe!', pt: 'Muito bem, hoje sem ajuda!' },
+    { who: 'selin', de: nivel === 'A1' ? 'Wo gibt es Kaffee und Kuchen?' : nivel === 'A2' ? 'Wo arbeiten wir heute mit Kaffee und Kuchen?' : 'Wie heißt der Ort, wo wir heute Kaffee, Tee und Kuchen bringen?', pt: 'Onde trabalhamos hoje com café e bolo?' },
+  ],
+  choices: [
+    { de: 'In der Werkstatt.', pt: 'Na oficina.', ok: false,
+      reply: [{ who: 'selin', de: nivel === 'A1' ? 'Werkstatt? Nein! Hier gibt es Kaffee!' : 'In der Werkstatt? Nein! Hier gibt es Kaffee und Kuchen.', pt: 'Na oficina? Não! Aqui tem café e bolo.' }] },
+    { de: 'Im …!', pt: 'No …!', ok: true,
+      producoes: ['Im Café.', 'Im Café!', 'Das Café.', 'Wir arbeiten im Café.', 'Ich arbeite im Café.', 'Ich helfe im Café.'],
+      set: ['selin:ohne'], effect: 'fechar', reward: { money: 400 },
+      reply: [{ who: 'selin', de: nivel === 'A1' ? 'Richtig, im Café! Hier, vier Euro!' : 'Richtig, im Café! Hier sind vier Euro für deine Hilfe.', pt: 'Isso, no café! Aqui, quatro euros pela ajuda.' }] },
+    { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true, effect: 'fechar', reward: { money: 400 },
+      reply: [{ who: 'selin', de: nivel === 'A1' ? 'Kein Problem: im Café! Hier, vier Euro.' : 'Kein Problem: Wir arbeiten im Café. Hier sind vier Euro.', pt: 'Sem problema: trabalhamos no café. Aqui, quatro euros.' }] },
   ],
 })
 
@@ -54,7 +73,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Herr Meier hat Werkzeug.', pt: 'O Herr Meier tem ferramenta.', ok: false, reply: [{ who: 'nico', de: 'Herr Meier? Er hat Käse, kein Werkzeug!', pt: 'O Herr Meier? Ele tem queijo, não ferramenta!' }] },
-      { de: 'Frau Sommer hat eine Werkstatt.', pt: 'A Frau Sommer tem uma oficina.', ok: true, producoes: ['Geh zu Frau Sommer!', 'Frag Frau Sommer.'], set: ['nico:sommer'], effect: 'fechar',
+      { de: 'Frau Sommer hat eine Werkstatt.', pt: 'A Frau Sommer tem uma oficina.', ok: true, producoes: ['Geh zu Frau Sommer!', 'Frag Frau Sommer.', 'Frau Sommer repariert die Kette.', 'Sie kann die Kette reparieren.'], set: ['nico:sommer'], effect: 'fechar',
         reward: { xp: 15 }, rewardOnce: 'nico:sommer:xp', reply: [{ who: 'nico', de: 'Stimmt! Hinter dem Münster. Danke!', pt: 'É mesmo! Atrás do Münster. Valeu!' }] },
     ],
   },
@@ -65,13 +84,14 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Ich möchte einen Käse.', pt: 'Quero um queijo.', ok: false, reply: [{ who: 'selin', de: 'Käse? Das ist ein Café! Kaffee, Tee, Kuchen.', pt: 'Queijo? Isto é um café! Café, chá, bolo.' }] },
-      { de: 'Ja, gern! Was mache ich?', pt: 'Sim, claro! O que eu faço?', ok: true, producoes: ['Ich helfe dir.', 'Ja, ich helfe!'], set: ['selin:turno'], effect: 'fechar',
+      { de: 'Ja, gern! Was mache ich?', pt: 'Sim, claro! O que eu faço?', ok: true, producoes: ['Ich helfe dir.', 'Ja, ich helfe!', 'Ich helfe im Café!', 'Ich arbeite gern im Café.'], set: ['selin:turno'], effect: 'fechar',
         reward: { friend: 'Selin', xp: 10 }, rewardOnce: 'selin:turno:xp',
         reply: [{ who: 'selin', de: 'Du hörst den Gast. Dann sagst du es mir.', pt: 'Você ouve o cliente. Depois me diz.' }, { who: 'selin', de: 'Komm morgen wieder!', pt: 'Volte amanhã!' }] },
       { de: 'Heute nicht, danke.', pt: 'Hoje não, obrigado.', ok: true, producoes: ['Nein, danke.'], effect: 'fechar', reply: [{ who: 'selin', de: 'Schade. Vielleicht morgen!', pt: 'Pena. Talvez amanhã!' }] },
     ],
   },
   selin_dia: pedido('A1'),
+  selin_ohne: selinSemAjuda('A1'),
   ana_oi: {
     lines: [
       { who: 'ana', de: 'Entschuldigung! Ich bin neu hier.', pt: 'Com licença! Sou nova aqui.' },
@@ -127,7 +147,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Herr Meier hat sicher Werkzeug.', pt: 'O Herr Meier com certeza tem ferramenta.', ok: false, reply: [{ who: 'nico', de: 'Herr Meier? Der hat Käse, kein Werkzeug!', pt: 'O Herr Meier? Ele tem queijo, não ferramenta!' }] },
-      { de: 'Frau Sommer hat eine Werkstatt hinter dem Münster.', pt: 'A Frau Sommer tem uma oficina atrás do Münster.', ok: true, producoes: ['Geh zu Frau Sommer!', 'Frag Frau Sommer in der Werkstatt.'], set: ['nico:sommer'], effect: 'fechar',
+      { de: 'Frau Sommer hat eine Werkstatt hinter dem Münster.', pt: 'A Frau Sommer tem uma oficina atrás do Münster.', ok: true, producoes: ['Geh zu Frau Sommer!', 'Frag Frau Sommer in der Werkstatt.', 'Frau Sommer repariert die Kette.', 'Sie kann die Kette reparieren.'], set: ['nico:sommer'], effect: 'fechar',
         reward: { xp: 15 }, rewardOnce: 'nico:sommer:xp', reply: [{ who: 'nico', de: 'Stimmt, die Frau mit den Uhren! Danke, ich fahre sofort hin.', pt: 'É mesmo, a relojoeira! Valeu, vou já para lá.' }] },
     ],
   },
@@ -138,13 +158,14 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Ich hätte gern einen Käse.', pt: 'Eu queria um queijo.', ok: false, reply: [{ who: 'selin', de: 'Käse? Das ist ein Café! Hier gibt es Kaffee, Tee und Kuchen.', pt: 'Queijo? Isto é um café! Aqui tem café, chá e bolo.' }] },
-      { de: 'Ja, gern! Was soll ich machen?', pt: 'Sim, claro! O que devo fazer?', ok: true, producoes: ['Ich helfe dir gern.', 'Was muss ich tun?'], set: ['selin:turno'], effect: 'fechar',
+      { de: 'Ja, gern! Was soll ich machen?', pt: 'Sim, claro! O que devo fazer?', ok: true, producoes: ['Ich helfe dir gern.', 'Was muss ich tun?', 'Ich helfe dir im Café!', 'Ich arbeite gern im Café.'], set: ['selin:turno'], effect: 'fechar',
         reward: { friend: 'Selin', xp: 10 }, rewardOnce: 'selin:turno:xp',
         reply: [{ who: 'selin', de: 'Du hörst, was der Gast bestellt, und sagst es mir.', pt: 'Você ouve o que o cliente pede e me diz.' }, { who: 'selin', de: 'Komm morgen wieder, dann bezahle ich dich!', pt: 'Volte amanhã, aí eu te pago!' }] },
       { de: 'Heute leider nicht.', pt: 'Hoje infelizmente não.', ok: true, producoes: ['Nein, danke.'], effect: 'fechar', reply: [{ who: 'selin', de: 'Schade. Vielleicht morgen!', pt: 'Pena. Talvez amanhã!' }] },
     ],
   },
   selin_dia: pedido('A2'),
+  selin_ohne: selinSemAjuda('A2'),
   ana_oi: {
     lines: [
       { who: 'ana', de: 'Entschuldigung! Ich bin neu hier und spreche noch wenig Deutsch.', pt: 'Com licença! Sou nova aqui e ainda falo pouco alemão.' },
@@ -200,7 +221,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Frag doch Herrn Meier am Käsestand.', pt: 'Pergunte ao Herr Meier na banca de queijo.', ok: false, reply: [{ who: 'nico', de: 'Herrn Meier? Der hat Käse, aber bestimmt kein Werkzeug für Fahrräder.', pt: 'O Herr Meier? Ele tem queijo, mas com certeza não tem ferramenta para bicicleta.' }] },
-      { de: 'Frau Sommer hat eine Werkstatt hinter dem Münster, sie hilft dir sicher.', pt: 'A Frau Sommer tem uma oficina atrás do Münster, ela com certeza te ajuda.', ok: true, producoes: ['Geh zu Frau Sommer!', 'Frag Frau Sommer in ihrer Werkstatt.'], set: ['nico:sommer'], effect: 'fechar',
+      { de: 'Frau Sommer hat eine Werkstatt hinter dem Münster, sie hilft dir sicher.', pt: 'A Frau Sommer tem uma oficina atrás do Münster, ela com certeza te ajuda.', ok: true, producoes: ['Geh zu Frau Sommer!', 'Frag Frau Sommer in ihrer Werkstatt.', 'Frau Sommer repariert deine Kette.', 'Sie kann die Kette reparieren.'], set: ['nico:sommer'], effect: 'fechar',
         reward: { xp: 15 }, rewardOnce: 'nico:sommer:xp', reply: [{ who: 'nico', de: 'Stimmt, die Frau mit den Uhren! Die repariert ja alles. Danke, ich fahre sofort hin.', pt: 'É mesmo, a relojoeira! Ela conserta tudo. Valeu, vou já para lá.' }] },
     ],
   },
@@ -211,13 +232,14 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Ich hätte gern ein Stück Bergkäse.', pt: 'Eu queria um pedaço de queijo da montanha.', ok: false, reply: [{ who: 'selin', de: 'Käse? Das ist ein Café! Bei uns gibt es Kaffee, Tee und Kuchen.', pt: 'Queijo? Isto é um café! Aqui tem café, chá e bolo.' }] },
-      { de: 'Ja, gern! Was soll ich machen?', pt: 'Sim, claro! O que devo fazer?', ok: true, producoes: ['Ich helfe dir gern.', 'Was muss ich tun?'], set: ['selin:turno'], effect: 'fechar',
+      { de: 'Ja, gern! Was soll ich machen?', pt: 'Sim, claro! O que devo fazer?', ok: true, producoes: ['Ich helfe dir gern.', 'Was muss ich tun?', 'Ich helfe dir gern im Café.', 'Ich arbeite gern im Café.'], set: ['selin:turno'], effect: 'fechar',
         reward: { friend: 'Selin', xp: 10 }, rewardOnce: 'selin:turno:xp',
         reply: [{ who: 'selin', de: 'Du hörst genau zu, was der Gast bestellt, und sagst es mir.', pt: 'Você ouve bem o que o cliente pede e me diz.' }, { who: 'selin', de: 'Komm ab morgen jeden Tag, dann bezahle ich dich!', pt: 'Venha todo dia a partir de amanhã, e eu te pago!' }] },
       { de: 'Heute geht es leider nicht.', pt: 'Hoje infelizmente não dá.', ok: true, producoes: ['Nein, danke.'], effect: 'fechar', reply: [{ who: 'selin', de: 'Schade. Vielleicht ein anderes Mal!', pt: 'Pena. Talvez outra vez!' }] },
     ],
   },
   selin_dia: pedido('B1'),
+  selin_ohne: selinSemAjuda('B1'),
   ana_oi: {
     lines: [
       { who: 'ana', de: 'Entschuldigung! Ich bin gerade erst angekommen und spreche noch nicht so gut Deutsch.', pt: 'Com licença! Acabei de chegar e ainda não falo alemão tão bem.' },
