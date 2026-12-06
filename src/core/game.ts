@@ -28,6 +28,9 @@ export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
 export const PLAYER_SPEED = escala.movimento.caminhada
 const RUN_SPEED = escala.movimento.corrida
 export const TALK_RADIUS = 2.6
+/** Falas soltas (`aoPassar`): raio em que se ouve e intervalo mínimo entre duas. */
+export const AMBIENT_RADIUS = 7
+export const AMBIENT_GAP = 35
 export const CATCH_RADIUS = 2.0
 const ESCAPE_RADIUS = 13
 const REUNION_AWAY = 14
@@ -816,10 +819,33 @@ export function step(g: Game, dt: number) {
   void t
 }
 
+// Estado só de sessão das falas soltas (não vai para o save): próxima hora liberada e quantas já tocaram.
+const ambient = new WeakMap<Game, { next: number; count: number }>()
+
+/** Ouve-se de passagem uma fala de `aoPassar` de quem está perto (sem abrir diálogo). true = falou. */
+export function ambientStep(g: Game): boolean {
+  const s = g.state
+  const lines = g.city.aoPassar
+  if (!lines?.length || s.bubble || s.phase !== 'explorar') return false
+  const a = ambient.get(g) ?? { next: 0, count: 0 }
+  ambient.set(g, a)
+  if (s.t < a.next) return false
+  const perto = lines.filter(l => has(s, l.if) && dist(s.player, npcPos(g, l.npc)) < AMBIENT_RADIUS && dist(s.player, npcPos(g, l.npc)) >= TALK_RADIUS)
+  if (!perto.length) return false
+  const line = perto[a.count % perto.length]
+  a.count++
+  a.next = s.t + AMBIENT_GAP
+  s.bubble = { line, until: s.t + 5, at: { ...npcPos(g, line.npc) } }
+  noteHeard(s.lex, g.city.lexicon, [line], s.t)
+  recordWordsFromLines(g, [line], 'dialogo', `aoPassar ${line.npc}`)
+  return true
+}
+
 function exploreStep(g: Game, dt: number) {
   const s = g.state, m = g.map
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
+  ambientStep(g)
   if (g.city.lostItem && lostItemStep(g, dt)) return
   // Moradores genéricos: chegar perto abre a conversa até a flag `done` existir.
   // Quem só passa a caminho de outro lugar não é parado: abre se o jogador parou ou vai até o morador.

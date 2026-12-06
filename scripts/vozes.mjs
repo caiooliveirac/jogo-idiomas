@@ -36,6 +36,8 @@ for (const [level, dialog] of Object.entries(freiburg.dialog)) {
   for (const [k, l] of Object.entries(freiburg.barks[level])) add(l, `${level} ${k}`)
 }
 
+for (const l of freiburg.aoPassar ?? []) add(l, `aoPassar ${l.npc}`)
+
 const clips = [...seen.values()]
 const manifest = { v: 1, lang: 'de', model: old?.model ?? 'eleven_v4', flow_id: old?.flow_id ?? '22mDiyMMi4E3MUnzCRh0', made: new Date().toISOString().slice(0, 10), voices, clips }
 writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n')

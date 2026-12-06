@@ -8,6 +8,7 @@ import { CAPITULO2 } from './freiburg-cap2.ts'
 import { CAPITULO3 } from './freiburg-cap3.ts'
 import { CAPITULO4 } from './freiburg-cap4.ts'
 import { FIOS_FREIBURG } from './freiburg-fios.ts'
+import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -395,4 +396,5 @@ export const freiburg: CityContent = {
     regata_perdeu: { xp: 20, item: 'schiffle', friend: 'Lena' },
   },
   challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA],
+  aoPassar: aoPassarFreiburg,
 }
