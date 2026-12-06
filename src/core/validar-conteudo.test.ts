@@ -1,0 +1,243 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { DESAFIO_BARCO, QUESTS } from '../content/desafios.ts'
+import { rpg } from '../content/rpg.ts'
+import { world } from '../content/world.ts'
+import { clipId } from './clip.ts'
+import type { ChallengeDef, QuestDef } from './pedagogia.ts'
+import type { WorldDef } from './world.ts'
+import {
+  PAID_API_HOSTS,
+  findPaidApiReferences,
+  validateContentPurity,
+  validateWorldContent,
+} from './validar-conteudo.ts'
+
+function cloneWorld(): WorldDef {
+  return structuredClone(world)
+}
+
+function cloneQuests(): QuestDef[] {
+  return structuredClone(QUESTS)
+}
+
+function realMp3Files(): string[] {
+  const dir = join(process.cwd(), 'public/voz')
+  return readdirSync(dir).filter(f => f.endsWith('.mp3'))
+}
+
+function listTsFiles(dir: string): string[] {
+  const out: string[] = []
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name)
+    if (statSync(full).isDirectory()) out.push(...listTsFiles(full))
+    else if (name.endsWith('.ts') || name.endsWith('.mjs') || name.endsWith('.js')) out.push(full)
+  }
+  return out
+}
+
+describe('validador executável de conteúdo, quests e cidades', () => {
+  it('aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria', () => {
+    const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.errors).toEqual([])
+    expect(res.ok).toBe(true)
+    expect(res.totals.cities).toBe(2)
+    expect(res.totals.quests).toBe(QUESTS.length)
+
+    const fr = res.cities.find(c => c.cityId === 'freiburg')
+    const st = res.cities.find(c => c.cityId === 'strasbourg')
+    expect(fr).toBeDefined()
+    expect(st).toBeDefined()
+    expect(fr!.npcsUteis).toBe(2) // Frau Hug + Lena
+    expect(fr!.figurantes).toBe(2) // Jonas + Passante
+    expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
+    expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
+    expect(st!.npcsUteis).toBe(1) // Madame Roux
+    expect(st!.clipesTotais).toBeGreaterThan(0)
+    expect(st!.clipesComMp3).toBe(0)
+    expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
+  })
+
+  it('bloqueia quest com bloqueio por nível CEFR', () => {
+    const quests = cloneQuests()
+    ;(quests[0] as unknown as { bloqueadaPorNivel: boolean }).bloqueadaPorNivel = true
+    const res = validateWorldContent(world, quests, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'cefr-lock-forbidden')).toBe(true)
+  })
+
+  it('bloqueia desafio de escuta sem .mp3 real e aprova quando todos os .mp3 existem', () => {
+    const w = cloneWorld()
+    const ch: ChallengeDef = structuredClone(DESAFIO_BARCO)
+    ch.id = 'falsa-escuta'
+    ch.skill = 'escuta'
+    ch.modalidade = 'escuta-identificar'
+    w.cities.freiburg.content.challenges = [...(w.cities.freiburg.content.challenges ?? []), ch]
+
+    const fail = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(fail.ok).toBe(false)
+    expect(fail.errors.some(e => e.code === 'listening-without-audio' && e.scope.includes('falsa-escuta'))).toBe(true)
+
+    // Fornecendo todos os .mp3 dos nós lena_oi e lena_volta, a escuta passa a ser honesta.
+    const requiredMp3 = new Set<string>(realMp3Files())
+    for (const level of ['A1', 'A2', 'B1'] as const) {
+      for (const nid of ['lena_oi', 'lena_volta']) {
+        const node = w.cities.freiburg.content.dialog[level][nid]
+        for (const l of node.lines) requiredMp3.add(`${clipId(l)}.mp3`)
+        for (const c of node.choices) for (const r of c.reply ?? []) if (r.pista) requiredMp3.add(`${clipId(r)}.mp3`)
+      }
+    }
+    const pass = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: requiredMp3 })
+    expect(pass.errors.filter(e => e.code === 'listening-without-audio')).toEqual([])
+    expect(pass.ok).toBe(true)
+  })
+
+  it('bloqueia nó travado sem saída ou preso atrás de skill', () => {
+    const w1 = cloneWorld()
+    // Só escolhas info e ok:false
+    w1.cities.strasbourg.content.dialog.A1.roux_pago.choices = [
+      { de: 'Info?', pt: 'Info?', ok: true, info: true, reply: [{ who: 'roux', de: 'Oui.', pt: 'Sim.' }] },
+      { de: 'Errado', pt: 'Errado', ok: false, reply: [{ who: 'roux', de: 'Non.', pt: 'Não.' }] },
+    ]
+    const r1 = validateWorldContent(w1, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(r1.ok).toBe(false)
+    expect(r1.errors.some(e => e.code === 'node-no-reachable-exit' && e.scope.includes('roux_pago'))).toBe(true)
+
+    // Saída trancada atrás de skill
+    const w2 = cloneWorld()
+    w2.cities.strasbourg.content.dialog.A2.roux_pago.choices[0].skill = 'pechinchar'
+    const r2 = validateWorldContent(w2, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(r2.ok).toBe(false)
+    expect(r2.errors.some(e => e.code === 'node-no-reachable-exit' && e.scope.includes('A2/roux_pago'))).toBe(true)
+
+    // Saída condicional sem par complementar (!flag ausente)
+    const w3 = cloneWorld()
+    w3.cities.freiburg.content.dialog.A1.hug_tuete.choices =
+      w3.cities.freiburg.content.dialog.A1.hug_tuete.choices.filter(c => c.if !== 'devolvido')
+    const r3 = validateWorldContent(w3, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(r3.ok).toBe(false)
+    expect(r3.errors.some(e => e.code === 'node-no-reachable-exit' && e.scope.includes('A1/hug_tuete'))).toBe(true)
+  })
+
+  it('bloqueia choice.next apontando para nó inexistente', () => {
+    const w = cloneWorld()
+    w.cities.strasbourg.content.dialog.B1.roux_oi.choices[0].next = 'no_fantasma'
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'choice-next-missing' && e.message.includes('no_fantasma'))).toBe(true)
+  })
+
+  it('bloqueia divergência de nós entre A1, A2 e B1', () => {
+    const w = cloneWorld()
+    delete w.cities.strasbourg.content.dialog.B1.roux_pago
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'dialog-node-divergence' && e.message.includes('roux_pago'))).toBe(true)
+  })
+
+  it('bloqueia escolha ok:false sem reply de reformulação', () => {
+    const w = cloneWorld()
+    w.cities.strasbourg.content.dialog.A1.roux_oi.choices[1].reply = []
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'wrong-choice-no-reply')).toBe(true)
+  })
+
+  it('bloqueia item, coleção ou skill inexistentes no RpgCatalog', () => {
+    const w = cloneWorld()
+    w.cities.strasbourg.content.dialog.A1.roux_pago.choices[0].reward = { item: 'espada-magica', collect: 'coroa-fake' }
+    w.cities.strasbourg.content.dialog.A1.roux_oi.choices.push({
+      de: 'Skill?', pt: 'Skill?', ok: true, info: true, skill: 'teletransporte',
+      reply: [{ who: 'roux', de: 'Non.', pt: 'Não.' }],
+    })
+    w.cities.freiburg.content.eventRewards = { ...w.cities.freiburg.content.eventRewards, barco_pego: { item: 'moeda-fake' } }
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'unknown-rpg-item' && e.message.includes('espada-magica'))).toBe(true)
+    expect(res.errors.some(e => e.code === 'unknown-rpg-item' && e.message.includes('moeda-fake'))).toBe(true)
+    expect(res.errors.some(e => e.code === 'unknown-rpg-collect' && e.message.includes('coroa-fake'))).toBe(true)
+    expect(res.errors.some(e => e.code === 'unknown-rpg-skill' && e.message.includes('teletransporte'))).toBe(true)
+  })
+
+  it('bloqueia flag órfã sem produtor em fala, escolha ou NPC', () => {
+    const w = cloneWorld()
+    w.cities.strasbourg.content.dialog.A1.roux_oi.lines.push({
+      who: 'roux', de: 'Secret !', pt: 'Segredo!', if: 'flag_sem_produtor',
+    })
+    w.cities.strasbourg.content.dialog.A1.roux_oi.choices.push({
+      de: 'Opção secreta', pt: 'Opção secreta', ok: true, info: true, if: 'flag_escolha_orfa',
+      reply: [{ who: 'roux', de: 'Chut.', pt: 'Psiu.' }],
+    })
+    w.cities.strasbourg.content.npcs[0].if = '!outra_flag_orfa'
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'orphan-flag' && e.message.includes('flag_sem_produtor'))).toBe(true)
+    expect(res.errors.some(e => e.code === 'orphan-flag' && e.message.includes('flag_escolha_orfa'))).toBe(true)
+    expect(res.errors.some(e => e.code === 'orphan-flag' && e.message.includes('outra_flag_orfa'))).toBe(true)
+  })
+
+  it('bloqueia âncora ou NPC posicionados dentro de prédio', () => {
+    const w = cloneWorld()
+    // Centro do Münster em Freiburg: { x: 2, z: -8, w: 26, d: 11 }
+    w.cities.freiburg.map.anchors.start = { x: 2, z: -8 }
+    w.cities.strasbourg.content.npcs[0].at = { x: 0, z: -8 } // Centro da Cathédrale
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'anchor-blocked')).toBe(true)
+    expect(res.errors.some(e => e.code === 'npc-inside-box')).toBe(true)
+  })
+
+  it('bloqueia desafio que exige produção sem producoes nos nós referenciados', () => {
+    const w = cloneWorld()
+    delete w.cities.strasbourg.content.dialog.B1.roux_oi.choices[0].producoes
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'production-without-variants' && e.message.includes('strasbourg/B1'))).toBe(true)
+  })
+
+  it('bloqueia regex inválida no lexicon, idioma divergente, porNivel igual e cidade sem helpers/stations/wie_bitte', () => {
+    const w = cloneWorld()
+    w.cities.strasbourg.content.lexicon.push({ de: 'quebrada', pt: 'quebrada', re: '[unclosed' })
+    w.cities.strasbourg.content.challenges![0].lang = 'de'
+    w.cities.strasbourg.content.challenges![0].porNivel.A2.suporte =
+      w.cities.strasbourg.content.challenges![0].porNivel.A1.suporte
+    w.cities.strasbourg.map.stations = []
+    w.cities.strasbourg.content.helpers.repeat = ''
+    w.cities.strasbourg.content.barks.B1.wie_bitte = { who: 'roux', de: '', pt: '' }
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'lexicon-invalid-regex')).toBe(true)
+    expect(res.errors.some(e => e.code === 'challenge-lang-mismatch')).toBe(true)
+    expect(res.errors.some(e => e.code === 'challenge-level-suporte-dup')).toBe(true)
+    expect(res.errors.some(e => e.code === 'city-no-stations')).toBe(true)
+    expect(res.errors.some(e => e.code === 'city-no-helpers')).toBe(true)
+    expect(res.errors.some(e => e.code === 'city-no-wie-bitte')).toBe(true)
+  })
+
+  it('fronteira: src/content/ é puro (sem DOM/rede) e nenhum arquivo em src/ chama APIs pagas', () => {
+    const contentDir = join(process.cwd(), 'src/content')
+    for (const file of readdirSync(contentDir).filter(f => f.endsWith('.ts'))) {
+      const src = readFileSync(join(contentDir, file), 'utf8')
+      expect(validateContentPurity(file, src), file).toEqual([])
+    }
+
+    // Nenhum arquivo em src/ pode conter URL ou chamada de API paga.
+    const srcFiles = listTsFiles(join(process.cwd(), 'src'))
+    expect(srcFiles.length).toBeGreaterThan(10)
+    for (const file of srcFiles) {
+      const src = readFileSync(file, 'utf8')
+      expect(findPaidApiReferences(src), file).toEqual([])
+    }
+
+    // Prova negativa: o detector bloqueia cada um dos 4 hosts pagos quando aparecem no código.
+    expect(PAID_API_HOSTS.length).toBe(4)
+    for (const host of PAID_API_HOSTS) {
+      const fakeCall = `await fetch('https://${host}/v1/test')`
+      expect(findPaidApiReferences(fakeCall)).toContain(host)
+      const contentIssues = validateContentPurity('fake.ts', fakeCall)
+      expect(contentIssues.some(i => i.code === 'paid-api-in-content')).toBe(true)
+      expect(contentIssues.some(i => i.code === 'content-dom-or-net')).toBe(true)
+    }
+  })
+})
