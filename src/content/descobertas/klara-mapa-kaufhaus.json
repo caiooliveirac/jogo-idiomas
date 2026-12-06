@@ -26,7 +26,8 @@
   },
   "sourcePoint": {
     "cityId": "freiburg",
-    "at": { "x": -20, "z": 12.8 },
+    "at": { "x": -30, "z": 19.2 },
+    "mapAnchor": { "label": "Historisches Kaufhaus", "offset": { "x": 1.5, "z": -2.55 } },
     "label": "Historisches Kaufhaus · Klara",
     "propKind": "mapa",
     "npcId": "klara",
@@ -39,7 +40,8 @@
       "id": "fischbrunnen",
       "title": "Fischbrunnen",
       "subtitle": "Am Ostrand des Marktes",
-      "at": { "x": 15.5, "z": 4 },
+      "at": { "x": 27, "z": 3.5 },
+      "mapAnchor": { "label": "Fischbrunnen", "offset": { "x": 0, "z": -2.5 } },
       "featureLabel": "fonte octogonal de peixes a leste da feira",
       "arrivalLabel": "Confirmar chegada na Fischbrunnen",
       "artwork": {
@@ -123,7 +125,7 @@
       "id": "kornhaus",
       "title": "Kornhaus",
       "subtitle": "Am Nordrand hinter dem Münster",
-      "at": { "x": -8, "z": -17.5 },
+      "at": { "x": -12, "z": -35.25 },
       "mapAnchor": { "label": "Kornhaus", "offset": { "x": 0, "z": 3 } },
       "featureLabel": "celeiro histórico com frontão em degraus ao norte",
       "arrivalLabel": "Confirmar chegada no Kornhaus",
@@ -208,7 +210,8 @@
       "id": "martinstor",
       "title": "Martinstor",
       "subtitle": "Am Ende der südlichen Gasse",
-      "at": { "x": -11.5, "z": 23.5 },
+      "at": { "x": -17.25, "z": 37.5 },
+      "mapAnchor": { "label": "↓ Martinstor", "offset": { "x": 0, "z": -3 } },
       "featureLabel": "torre medieval de passagem ao sul no fim da ruela do Bächle",
       "arrivalLabel": "Confirmar chegada rumo ao Martinstor",
       "artwork": {

@@ -90,11 +90,13 @@ describe('encomenda da padaria da Frau Hug: validação por dados, geometria e a
     expect(hugOrder.counterPoint.at).toEqual(pt)
     expect(hugOrder.returnPoint.at).toEqual(pt)
 
-    // Junto à fachada da Bäckerei Hug ({ x: -4, z: 18, w: 10, d: 6 } => x em [-9, 1], fachada em z = 15)
-    expect(pt.x).toBeGreaterThanOrEqual(-9)
-    expect(pt.x).toBeLessThanOrEqual(1)
-    expect(pt.z).toBeLessThan(15)
-    expect(pt.z).toBeGreaterThanOrEqual(12.5)
+    // Junto à fachada da Bäckerei Hug (medida na caixa do mapa, que acompanha a escala da cidade)
+    const bk = freiburgMapa.boxes.find(b => b.name === 'Bäckerei Hug')!
+    const fachada = bk.z - bk.d / 2
+    expect(pt.x).toBeGreaterThanOrEqual(bk.x - bk.w / 2)
+    expect(pt.x).toBeLessThanOrEqual(bk.x + bk.w / 2)
+    expect(pt.z).toBeLessThan(fachada)
+    expect(pt.z).toBeGreaterThanOrEqual(fachada - 2.5)
 
     // Mais de 3,5 m de hug, âncora de hug e lenaWait (evita disparar diálogo clássico por acidente)
     const hugNpc = freiburg.npcs.find(n => n.id === 'hug')!
@@ -131,7 +133,7 @@ describe('encomenda da padaria da Frau Hug: validação por dados, geometria e a
     // Caminhar do início até o ponto da encomenda chega sem disparar hug_oi (escala humana 1,45 m/s)
     const gWalk = newGame(freiburg, freiburgMapa, 'A2', { now: 1000 }, rpg)
     setTarget(gWalk, pt)
-    for (let i = 0; i < 600 && gWalk.state.target; i++) step(gWalk, 1 / 30)
+    for (let i = 0; i < 1500 && gWalk.state.target; i++) step(gWalk, 1 / 30)
     expect(dist(gWalk.state.player, pt)).toBeLessThan(0.5)
     expect(gWalk.state.phase).toBe('explorar')
     expect(gWalk.state.node).toBeNull()
