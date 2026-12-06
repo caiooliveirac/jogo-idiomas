@@ -33,8 +33,8 @@ export function pontosDemonstrados(profile: ProfileByLang | undefined, lang: str
 /** Intervalo crescente (dias reais) para a MESMA cena voltar a contar no elo, como na revisão espaçada. */
 export const ELO_INTERVALOS = [1, 3, 7, 14] as const
 
-/** Última vez que uma cena contou para o elo (`dia` AAAA-MM-DD) e quantas vezes já contou. */
-export interface EloCena { dia: string; vezes: number }
+/** Última vez que uma cena contou para o elo (`dia` AAAA-MM-DD do intervalo, quantas `vezes`, e `ultimo` se contou por palavra nova no meio). */
+export interface EloCena { dia: string; vezes: number; ultimo?: string }
 /**
  * Pontos que valem para o elo, guardados no herói (atravessa cidades). Sem registro, usa a soma do perfil.
  * `historico` (`<lang>:<cena>` → última vez que contou) e `palavras` (`<lang>:<termo>`, chaves de `vocabKey`)
@@ -48,61 +48,102 @@ export interface EloHero {
   cenas?: string[]
 }
 export function pontosDoElo(state: { profile?: ProfileByLang; hero?: { elo?: EloHero } }, lang: string): number {
-  const p = state.hero?.elo?.pontos?.[lang.trim().toLowerCase()]
-  return typeof p === 'number' ? p : pontosDemonstrados(state.profile, lang)
+  const l = lang.trim().toLowerCase()
+  if (!l || CHAVES_PROIBIDAS.has(l)) return 0
+  const p = state.hero?.elo?.pontos?.[l]
+  return typeof p === 'number' && Number.isFinite(p) && p >= 0 ? p : pontosDemonstrados(state.profile, l)
 }
 
+const CHAVES_PROIBIDAS = new Set(['__proto__', 'constructor', 'prototype'])
 const DIA_RX = /^(\d{4})-(\d{2})-(\d{2})$/
+const round2 = (n: number) => Math.round(n * 100) / 100
+
+function parseDiaUTC(dia: string): number {
+  const m = DIA_RX.exec(dia)
+  if (!m) return NaN
+  const y = +m[1], mo = +m[2], d = +m[3]
+  const ms = Date.UTC(y, mo - 1, d)
+  const dt = new Date(ms)
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return NaN
+  return ms
+}
+
+function ehDiaValido(dia: string): boolean {
+  return Number.isFinite(parseDiaUTC(dia))
+}
+
 /** Dias de calendário entre dois `AAAA-MM-DD` (meia-noite UTC: imune a horário de verão). NaN se inválido. */
 export function diasEntre(de: string, ate: string): number {
-  const a = DIA_RX.exec(de), b = DIA_RX.exec(ate)
-  if (!a || !b) return NaN
-  const ms = (m: RegExpExecArray) => Date.UTC(+m[1], +m[2] - 1, +m[3])
-  return Math.round((ms(b) - ms(a)) / 86_400_000)
+  const a = parseDiaUTC(de), b = parseDiaUTC(ate)
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN
+  return Math.round((b - a) / 86_400_000)
 }
 
 /** Chave canônica de palavra-alvo: aceita `nusszopf`, `der Nusszopf` ou `de:nusszopf` → `de:nusszopf`. */
 export function chavePalavra(lang: string, palavra: string): string {
   const l = lang.trim().toLowerCase()
+  if (!l || CHAVES_PROIBIDAS.has(l)) return ''
   const t = palavra.trim()
   const semIdioma = t.toLowerCase().startsWith(`${l}:`) ? t.slice(l.length + 1) : t
   const k = vocabKey(l, semIdioma)
   return k === `${l}:` ? '' : k
 }
 
+function normalizarChaveSalva(raw: string): string {
+  const i = raw.indexOf(':')
+  if (i <= 0) return ''
+  return chavePalavra(raw.slice(0, i), raw.slice(i + 1))
+}
+
 /**
  * Soma ao elo a evidência nova de uma cena (pedido da frente de evidência: o elo não é contador de presença).
- * - Mesma cena no mesmo dia real nunca conta de novo (PR #197).
+ * - Mesma cena no mesmo dia real ou com relógio atrasado nunca conta de novo (PR #197).
  * - A mesma cena volta a contar só depois de um intervalo crescente: 1, 3, 7 e, daí em diante, 14 dias reais
  *   desde a última vez que contou (`ELO_INTERVALOS`).
- * - Exceção: dentro do intervalo, conta se a evidência traz uma palavra-alvo ainda não demonstrada nesse
- *   idioma (`palavras`); isso não zera o intervalo da cena, então repetir a mesma palavra no dia seguinte não conta.
+ * - Exceção: em outro dia dentro do intervalo, conta uma vez se a evidência traz uma palavra-alvo ainda não
+ *   demonstrada nesse idioma (`palavras`); isso não zera o intervalo da cena, então repetir a mesma palavra
+ *   no mesmo dia ou no dia seguinte não conta.
  * `base` é a soma do perfil antes da escolha, para quem ainda não tinha registro começar de onde estava.
  * O perfil de habilidades (`state.profile`) continua registrando tudo; aqui só decide o elo. Nunca tira pontos.
  */
 export function somarAoElo(hero: { elo?: EloHero }, lang: string, cena: string, delta: number, diaReal: string, base: number, palavras?: readonly string[]): boolean {
-  if (!(delta > 0)) return false
+  if (!(delta > 0) || !Number.isFinite(delta) || !ehDiaValido(diaReal)) return false
   const l = lang.trim().toLowerCase()
+  const c = cena.trim()
+  if (!l || !c || CHAVES_PROIBIDAS.has(l)) return false
   const elo = (hero.elo ??= { pontos: {} })
   migrarDiaECenas(elo)
   const historico = (elo.historico ??= {})
-  const conhecidas = new Set(elo.palavras ?? [])
+  const conhecidas = new Set((elo.palavras ?? []).map(normalizarChaveSalva).filter(Boolean))
   const alvo = [...new Set((palavras ?? []).map(p => chavePalavra(l, p)).filter(Boolean))]
   const novas = alvo.filter(k => !conhecidas.has(k))
-  const chave = `${l}:${cena}`
-  const reg = historico[chave]
+  const chave = `${l}:${c}`
+  const reg = Object.prototype.hasOwnProperty.call(historico, chave) ? historico[chave] : undefined
   if (!reg) {
     historico[chave] = { dia: diaReal, vezes: 1 }
   } else {
+    const ultimoDia = reg.ultimo && ehDiaValido(reg.ultimo) && diasEntre(reg.dia, reg.ultimo) > 0 ? reg.ultimo : reg.dia
+    const desdeUltimo = diasEntre(ultimoDia, diaReal)
     const decorridos = diasEntre(reg.dia, diaReal)
+    if (!(desdeUltimo > 0) || !(decorridos > 0)) return false
     const espera = ELO_INTERVALOS[Math.min(Math.max(reg.vezes, 1) - 1, ELO_INTERVALOS.length - 1)]
-    if (decorridos > 0 && decorridos >= espera) {
+    if (decorridos >= espera) {
       reg.dia = diaReal
       reg.vezes++
-    } else if (!novas.length) return false
+      delete reg.ultimo
+    } else if (novas.length) {
+      reg.ultimo = diaReal
+    } else {
+      return false
+    }
   }
-  if (novas.length) elo.palavras = [...(elo.palavras ?? []), ...novas]
-  elo.pontos[l] = (typeof elo.pontos[l] === 'number' ? elo.pontos[l] : base) + delta
+  if (novas.length) elo.palavras = [...conhecidas, ...novas]
+  const pontos = (elo.pontos ??= {})
+  const atual = pontos[l]
+  const inicio = typeof atual === 'number' && Number.isFinite(atual) && atual >= 0
+    ? atual
+    : (Number.isFinite(base) && base >= 0 ? base : 0)
+  pontos[l] = round2(inicio + delta)
   return true
 }
 
@@ -110,12 +151,17 @@ export function somarAoElo(hero: { elo?: EloHero }, lang: string, cena: string, 
 function migrarDiaECenas(elo: EloHero) {
   if (elo.dia === undefined && elo.cenas === undefined) return
   const historico = (elo.historico ??= {})
-  if (typeof elo.dia === 'string' && DIA_RX.test(elo.dia)) {
-    for (const c of elo.cenas ?? []) {
-      if (typeof c !== 'string' || !c) continue
-      const r = historico[c]
+  if (typeof elo.dia === 'string' && ehDiaValido(elo.dia)) {
+    for (const rawCena of elo.cenas ?? []) {
+      if (typeof rawCena !== 'string') continue
+      const c = rawCena.trim()
+      if (!c || CHAVES_PROIBIDAS.has(c)) continue
+      const r = Object.prototype.hasOwnProperty.call(historico, c) ? historico[c] : undefined
       if (!r) historico[c] = { dia: elo.dia, vezes: 1 }
-      else if (diasEntre(r.dia, elo.dia) > 0) r.dia = elo.dia
+      else if (diasEntre(r.dia, elo.dia) > 0) {
+        r.dia = elo.dia
+        if (r.ultimo && !(diasEntre(r.dia, r.ultimo) > 0)) delete r.ultimo
+      }
     }
   }
   delete elo.dia
@@ -124,26 +170,36 @@ function migrarDiaECenas(elo: EloHero) {
 
 /** Lê `hero.elo` de qualquer save (antigo, PR #197 ou novo): clona, descarta lixo e migra `dia`/`cenas`. */
 export function normalizeEloHero(raw: unknown): EloHero | undefined {
-  if (!raw || typeof raw !== 'object') return undefined
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
   const r = raw as Record<string, unknown>
   const pontos: Record<string, number> = {}
-  if (r.pontos && typeof r.pontos === 'object') {
+  if (r.pontos && typeof r.pontos === 'object' && !Array.isArray(r.pontos)) {
     for (const [k, v] of Object.entries(r.pontos as Record<string, unknown>)) {
-      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) pontos[k.trim().toLowerCase()] = v
+      const lang = k.trim().toLowerCase()
+      if (!lang || CHAVES_PROIBIDAS.has(lang)) continue
+      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) pontos[lang] = v
     }
   }
   const elo: EloHero = { pontos }
-  if (r.historico && typeof r.historico === 'object') {
+  if (r.historico && typeof r.historico === 'object' && !Array.isArray(r.historico)) {
     const historico: Record<string, EloCena> = {}
     for (const [k, v] of Object.entries(r.historico as Record<string, unknown>)) {
+      const key = k.trim()
+      if (!key || CHAVES_PROIBIDAS.has(key)) continue
       const c = v as Partial<EloCena> | null
-      if (!c || typeof c !== 'object' || typeof c.dia !== 'string' || !DIA_RX.test(c.dia)) continue
+      if (!c || typeof c !== 'object' || Array.isArray(c) || typeof c.dia !== 'string' || !ehDiaValido(c.dia)) continue
       const vezes = typeof c.vezes === 'number' && Number.isFinite(c.vezes) ? Math.max(1, Math.floor(c.vezes)) : 1
-      historico[k] = { dia: c.dia, vezes }
+      const ultimo = typeof c.ultimo === 'string' && ehDiaValido(c.ultimo) && diasEntre(c.dia, c.ultimo) > 0 ? c.ultimo : undefined
+      historico[key] = ultimo ? { dia: c.dia, vezes, ultimo } : { dia: c.dia, vezes }
     }
     elo.historico = historico
   }
-  if (Array.isArray(r.palavras)) elo.palavras = [...new Set(r.palavras.filter((p): p is string => typeof p === 'string' && p.includes(':')))]
+  if (Array.isArray(r.palavras)) {
+    elo.palavras = [...new Set(r.palavras
+      .filter((p): p is string => typeof p === 'string')
+      .map(normalizarChaveSalva)
+      .filter(Boolean))]
+  }
   if (typeof r.dia === 'string') elo.dia = r.dia
   if (Array.isArray(r.cenas)) elo.cenas = r.cenas.filter((c): c is string => typeof c === 'string')
   migrarDiaECenas(elo)
