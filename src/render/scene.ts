@@ -355,7 +355,7 @@ export function createSpaceBridge(opts: {
   streetRoot: THREE.Group
   streetRig: ReturnType<typeof streetCamera>
   streetBg: THREE.Color
-  streetFog: THREE.Fog
+  streetFog: THREE.Fog | THREE.FogExp2
   streetBuildings: readonly THREE.Object3D[]
   streetBounds: MapData['bounds']
   interiorDefs: readonly InteriorDef[]
@@ -552,7 +552,7 @@ export function createView(
   const scene = new THREE.Scene()
   const streetBg = new THREE.Color('#b8d4dc')
   // névoa quente só ao longe, para recortar o Münster (Art Bible §4); o céu do ambiente.ts cobre o fundo
-  const streetFog = new THREE.Fog('#e6d6bd', 70, 190)
+  const streetFog = new THREE.FogExp2('#e6d6bd', 0.005) // discreta; cor e densidade mudam com a hora (core/luz.ts)
   scene.background = streetBg
   scene.fog = streetFog
   const rig = streetCamera(map)
@@ -563,7 +563,8 @@ export function createView(
   scene.add(streetRoot)
 
   // céu, sol e sombra macia que segue o jogador e oclusão de ambiente (ambiente.ts), só na rua
-  const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera)
+  let lampioesRegistrados = false
+  const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg)
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
 
@@ -1020,6 +1021,8 @@ export function createView(
       const tuneAgua = g.city.tuning[s.level]
       correnteza(waterMats, dt * (0.6 + tuneAgua.boatSpeed * 0.4)); correnteza(aguasCanal, dt)
       amb.seguirSol(player.position)
+      if (!lampioesRegistrados) { lampioesRegistrados = true; streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) }) }
+      amb.tempo()
 
       // jogador (compartilhado entre rua e interior; evita salto de velocidade no quadro da troca)
       const antes = player.position.clone()
