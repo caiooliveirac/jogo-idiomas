@@ -78,10 +78,7 @@ if (existsSync('docs/vault-patch.md')) {
     seen.add(file)
     measure('patch/' + file, block, max)
   }
-  for (const f of ['00-decisoes.md', 'inicio.md', '01-pendentes.md', 'specs/pedagogia.md']) {
-    if (!seen.has(f)) fail(`PATCH ausente: ${f}`)
-  }
-  if (![...seen].some(f => f.startsWith('handoffs/'))) fail('PATCH ausente: handoff')
+  // Patch vazio = vault já sincronizado; blocos presentes passam pelos mesmos tetos.
 }
 console.log(`peso fixo por sessão: ${sessionLoad} B ≈ ${Math.round(sessionLoad / 3.5)} tokens (sem contrato sob demanda)`)
 process.exitCode = bad ? 1 : 0

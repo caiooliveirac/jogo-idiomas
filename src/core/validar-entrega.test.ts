@@ -36,7 +36,7 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
     mutate('src/core/clip.ts', '\n// https://' + ['api', 'openai', 'com'].join('.') + '\n', 'paid-api')
     const patch = join(root, 'docs/vault-patch.md')
     const originalPatch = readFileSync(patch, 'utf8')
-    const oversizedBlock = originalPatch.replace(/(## `specs\/pedagogia.md`[^\n]*\n```markdown\n)[\s\S]*?(?=^```)/m, '$1' + 'x'.repeat(1700) + '\n')
+    const oversizedBlock = originalPatch + '\n## `specs/pedagogia.md` (≤ 1,6 KB)\n```markdown\n' + 'x'.repeat(1700) + '\n```\n'
     // Mesmo se o total também estourar, o gate deve apontar a nota específica.
     writeFileSync(patch, oversizedBlock)
     const block = run()
