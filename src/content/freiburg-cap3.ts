@@ -24,6 +24,7 @@ const ritual = (nivel: Level): Dialog[string] => ({
   lines: [
     { who: 'hug', de: 'Guten Morgen!', pt: 'Bom dia!', if: 'periodo:manha' },
     { who: 'hug', de: 'Guten Tag!', pt: 'Boa tarde!', if: 'periodo:tarde' },
+    { who: 'hug', de: 'Schön, dich zu sehen!', pt: 'Que bom te ver!', if: 'hug:du' },
     { who: 'hug', de: 'Wie immer?', pt: 'O de sempre?', if: 'hug:stammkunde' },
     { who: 'hug', de: nivel === 'A1' ? 'Was möchten Sie?' : 'Was darf es heute sein?', pt: 'O que vai ser hoje?', if: '!hug:stammkunde' },
     ...novidade(nivel),

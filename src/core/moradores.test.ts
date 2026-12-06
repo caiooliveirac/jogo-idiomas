@@ -18,6 +18,7 @@ function chegar(g: Game, id: string) {
   const p = at(id)
   g.state.player = { x: p.x + 1.2, z: p.z }
   g.state.target = null
+  g.state.closedNear = null // como quem se afastou e voltou
   for (let i = 0; i < 5 && !g.state.node; i++) step(g, 1 / 30)
 }
 function conversar(g: Game, id: string, escolha: (de: string) => boolean) {
@@ -177,5 +178,47 @@ describe('capítulo 3, caderno de viagem e ritual da manhã', () => {
     conversar(g, 'joris', de => de.startsWith('Gute Reise'))
     expect(g.state.hero.items['brief-joris']).toBe(1)
     expect(g.state.flags).toContain('pista:strassburg')
+  })
+})
+
+describe('capítulo 4: gente nova e o fim da temporada', () => {
+  const qua9h = new Date(2026, 11, 9, 9, 0).getTime()
+  const qui9h = new Date(2026, 11, 10, 9, 0).getTime()
+
+  it('turno no café: o herói ouve o pedido, recebe 4 € e o turno volta no dia seguinte com outro pedido', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: qua9h }, rpg)
+    conversar(g, 'selin', de => de.startsWith('Ja, gern'))
+    chegar(g, 'selin')
+    expect(g.state.node).toBeNull() // "volte amanhã"
+    const amanha = newGame(freiburg, freiburgMapa, 'A2', { now: qui9h }, rpg)
+    amanha.state.flags.push(...g.state.flags)
+    const antes = amanha.state.hero.money
+    chegar(amanha, 'selin')
+    expect(amanha.state.node).toBe('selin_dia')
+    expect(falas(amanha)).toContain('Tee mit Milch') // quinta: o outro cardápio
+    choose(amanha, visibleChoices(amanha).find(c => c.de.startsWith('Einen Tee'))!)
+    expect(amanha.state.hero.money - antes).toBe(400)
+  })
+
+  it('o Nico pergunta o caminho e depois precisa da oficina da Sommer', () => {
+    const g = novo()
+    conversar(g, 'nico', de => de.startsWith('Im Süden'))
+    conversar(g, 'nico', de => de.startsWith('Frau Sommer hat'))
+    expect(g.state.flags).toEqual(expect.arrayContaining(['nico:weg', 'nico:sommer']))
+  })
+
+  it('fim da temporada: a recém-chegada só aparece depois do Joris partir; o herói conta a lenda e a Hug oferece o du', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: qua9h }, rpg)
+    chegar(g, 'ana')
+    expect(g.state.node).toBeNull()
+    g.state.flags.push('joris:abschied', 'padaria')
+    conversar(g, 'ana', de => de.startsWith('Die Bäckerei Hug'))
+    conversar(g, 'ana', de => de.startsWith('Wer ins Bächle'))
+    expect(g.state.flags).toContain('temporada:anfitriao')
+    expect(g.state.hero.items['karte-ana']).toBe(1)
+    noBalcao(g)
+    expect(g.state.node).toBe('hug_du')
+    choose(g, visibleChoices(g).find(c => c.de.startsWith('Ja, sehr gern'))!)
+    expect(g.state.flags).toContain('hug:du')
   })
 })
