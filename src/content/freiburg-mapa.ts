@@ -49,7 +49,9 @@ export const freiburgMapa: MapData = {
     { x: -45.75, z: 25.5, w: 10.5, d: 9, floors: 3, color: VERDE, roof: TELHA, kind: 'casa' },
     // Atrás do lado sul (forma a Gasse rumo ao Martinstor)
     { x: -31.5, z: 36.75, w: 15, d: 10.5, floors: 3, color: CREME, roof: TELHA, kind: 'casa' },
-    { x: -6, z: 36.75, w: 15, d: 10.5, floors: 4, color: AZUL, roof: TELHA, kind: 'casa' },
+    // Weinstube am Bächle (Martina Seidel, Stammtisch de quinta): fachada para a Gasse, perto do braço do Bächle
+    { x: -9, z: 36.75, w: 9, d: 10.5, floors: 3, color: OCRE, roof: TELHA, name: 'Weinstube am Bächle', kind: 'casa', modelo: { nome: 'weinstube', giro: Math.PI } },
+    { x: -1.5, z: 36.75, w: 6, d: 10.5, floors: 4, color: AZUL, roof: TELHA, kind: 'casa' },
     { x: 12, z: 36.75, w: 19.5, d: 10.5, floors: 3, color: OCRE, roof: TELHA, kind: 'casa' },
     // Münstermarkt: o carrinho de mel e presunto da Floresta Negra fecha a fileira de barracas
     { x: -12, z: 3.75, w: 2.4, d: 1.6, h: 1.4, color: '#8b6a4a', kind: 'barraca', modelo: { nome: 'mercado6', giro: -Math.PI / 2 } },
@@ -68,12 +70,16 @@ export const freiburgMapa: MapData = {
     { x: 3, z: 45.75, w: 33, d: 7.5, floors: 3, color: ROSA, roof: TELHA, kind: 'casa', frente: '-z' },
     { x: -42, z: 45.75, w: 36, d: 7.5, floors: 3, color: VERDE, roof: TELHA, kind: 'casa', frente: '-z' },
     // Lado norte: Kornhaus e vizinhos
-    { x: -36, z: -40.5, w: 18, d: 9, floors: 3, color: CREME, roof: TELHA, kind: 'casa' },
+    // Stadtarchiv (Dr. Lenz): lado norte, de frente para o Münster
+    { x: -39, z: -40.5, w: 12, d: 9, floors: 3, color: CREME, roof: ARDOSIA, name: 'Stadtarchiv', kind: 'casa', modelo: { nome: 'archiv', giro: -Math.PI / 2 } },
+    { x: -30, z: -40.5, w: 6, d: 9, floors: 3, color: CREME, roof: TELHA, kind: 'casa', kit: ['casa10'] },
     { x: -12, z: -42, w: 21, d: 9, floors: 4, color: '#c9b79a', roof: TELHA, name: 'Kornhaus', kind: 'casa', modelo: { nome: 'kornhaus', giro: -Math.PI / 2, area: { x: -12, z: -49.5, w: 15, d: 24 } } },
     { x: 15, z: -42, w: 18, d: 9, floors: 3, color: ROSA, roof: TELHA, kind: 'casa' },
     { x: 39, z: -40.5, w: 15, d: 9, floors: 4, color: OCRE, roof: TELHA, kind: 'casa' },
     // Leste e oeste
-    { x: 52.5, z: -6, w: 9, d: 18, floors: 3, color: AZUL, roof: TELHA, kind: 'casa' },
+    // Uhrmacherwerkstatt Sommer, atrás do coro do Münster, rumo à Konviktstraße (era a oficina do Opa Vogt)
+    { x: 52.5, z: -10.5, w: 9, d: 9, floors: 3, color: CREME, roof: TELHA, name: 'Uhrmacherwerkstatt Sommer', kind: 'casa', modelo: { nome: 'werkstatt', giro: Math.PI } },
+    { x: 52.5, z: -1.5, w: 9, d: 9, floors: 3, color: AZUL, roof: TELHA, kind: 'casa' },
     { x: -54.75, z: -9, w: 9, d: 21, floors: 3, color: OCRE, roof: TELHA, kind: 'casa' },
     // Barracas do mercado (fora da faixa do Bächle)
     { x: -30, z: 0, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca', modelo: { nome: 'mercado1', giro: -Math.PI / 2 } },
@@ -106,6 +112,9 @@ export const freiburgMapa: MapData = {
     { text: 'Münster', at: { x: 3, z: -12 } },
     { text: 'Bäckerei Hug', at: { x: -6, z: 23.25 } },
     { text: 'Historisches Kaufhaus', at: { x: -31.5, z: 21.75 } },
+    { text: 'Weinstube am Bächle', at: { x: -15, z: 36 } },
+    { text: 'Stadtarchiv', at: { x: -39, z: -34.5 } },
+    { text: 'Uhrmacherwerkstatt', at: { x: 46.5, z: -10.5 } },
     { text: 'Kornhaus', at: { x: -12, z: -38.25 } },
     { text: 'Fischbrunnen', at: { x: 27, z: 6 } },
     { text: '↓ Martinstor', at: { x: -17.25, z: 40.5 } },

@@ -252,7 +252,7 @@ export const freiburg: CityContent = {
     { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
     // Capítulo 2 (freiburg-cap2.ts): oficina atrás do Münster, medidas de pão no contraforte, Weinstube no Bächle.
-    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', at: { x: 25.5, z: -22.5 }, color: '#6a5a8a', modelo: 'sommer' },
+    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', at: { x: 46.8, z: -10.5 }, color: '#6a5a8a', modelo: 'sommer' },
     { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
     { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
   ],

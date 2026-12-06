@@ -30,7 +30,7 @@ describe('proporção da cidade', () => {
     }
   }, 120_000)
   it('marcos na altura relativa certa (Münster domina; portões e Kaufhaus bem acima das casas baixas)', async () => {
-    const minimo: Record<string, number> = { muenster: 45, kaufhaus: 15, kornhaus: 15, martinstor: 20, schwabentor: 18 }
+    const minimo: Record<string, number> = { muenster: 45, kaufhaus: 15, kornhaus: 15, martinstor: 20, schwabentor: 18, werkstatt: 11, weinstube: 11, archiv: 12 }
     for (const b of freiburgMapa.boxes) {
       if (!b.modelo || !(b.modelo.nome in minimo)) continue
       const a = b.modelo.area ?? b
