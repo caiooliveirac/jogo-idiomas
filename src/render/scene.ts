@@ -437,6 +437,28 @@ export function createView(
     scene.add(placa)
   }
 
+  // Canais rasos (Fischerau): leito de seixos, lâmina d'água fina e meio-fio baixo de arenito
+  for (const c of map.canais ?? []) {
+    const leito = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#8a8470', roughness: 1 }))
+    leito.rotation.x = -Math.PI / 2; leito.position.set(c.x, 0.015, c.z); scene.add(leito)
+    for (let i = 0; i < 60; i++) {
+      const seixo = new THREE.Mesh(new THREE.SphereGeometry(0.05 + (i % 3) * 0.02, 6, 4), new THREE.MeshStandardMaterial({ color: ['#a39e8c', '#7d786a', '#b8b1a0'][i % 3], roughness: 1 }))
+      seixo.scale.y = 0.4; seixo.position.set(c.x + (((i * 37) % 100) / 100 - 0.5) * c.w * 0.8, 0.03, c.z + (((i * 61) % 100) / 100 - 0.5) * c.d * 0.95); scene.add(seixo)
+    }
+    const agua = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#6fa8c0', transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1 }))
+    agua.rotation.x = -Math.PI / 2; agua.position.set(c.x, 0.1, c.z); scene.add(agua)
+    const arenito = new THREE.MeshStandardMaterial({ color: '#b0563f', roughness: 0.95 })
+    const longoZ = c.d >= c.w
+    for (const lado of [-1, 1]) {
+      const meio = new THREE.Mesh(new THREE.BoxGeometry(longoZ ? 0.25 : c.w, 0.2, longoZ ? c.d : 0.25), arenito)
+      meio.position.set(c.x + (longoZ ? lado * (c.w / 2 + 0.12) : 0), 0.1, c.z + (longoZ ? 0 : lado * (c.d / 2 + 0.12))); meio.receiveShadow = true; scene.add(meio)
+    }
+  }
+  // Enfeites pintados (letreiros, ponte, crocodilo, bonde, cucos, gárgula)
+  for (const e of map.enfeites ?? []) {
+    void marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro).then(m => { if (m) { m.position.y = e.y ?? 0; scene.add(m) } })
+  }
+
   // Casario do kit: a caixa simples só some quando TODAS as casas da fileira chegaram
   const porCaixa = new Map<object, ReturnType<typeof casario>>()
   for (const v of casario(map)) porCaixa.set(v.box, [...(porCaixa.get(v.box) ?? []), v])

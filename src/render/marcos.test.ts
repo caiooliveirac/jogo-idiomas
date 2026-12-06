@@ -18,3 +18,12 @@ describe('marcos pintados de Freiburg', () => {
     for (const b of freiburgMapa.boxes) if (b.parteDe) expect(nomes.has(b.parteDe)).toBe(true)
   })
 })
+
+describe('enfeites e casas com kit próprio', () => {
+  it('todo enfeite e toda casa de kit próprio têm arquivo e crédito', () => {
+    const creditos = readFileSync('public/modelos/CREDITOS.md', 'utf8')
+    const nomes = [...(freiburgMapa.enfeites ?? []).map(e => e.nome), ...freiburgMapa.boxes.flatMap(b => b.kit ?? [])]
+    expect(nomes.length).toBeGreaterThan(5)
+    for (const n of nomes) { expect(existsSync(`public/modelos/${n}.glb`), n).toBe(true); expect(creditos, n).toContain(`${n}.glb`) }
+  })
+})

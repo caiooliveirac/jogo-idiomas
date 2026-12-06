@@ -7,11 +7,21 @@ const ARENITO = '#b0563f', OCRE = '#d9a85b', CREME = '#e9dcc0', ROSA = '#d99a8a'
 const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
 
 export const freiburgMapa: MapData = {
-  bounds: { minX: -34, maxX: 34, minZ: -27, maxZ: 28 },
+  bounds: { minX: -34, maxX: 34, minZ: -27, maxZ: 45 },
   // Casario pintado (Tripo, conceito do vault arte/casas/): enche as casas comuns em fileira geminada
   kitCasas: ['casa1', 'casa2', 'casa3', 'casa4', 'casa5', 'casa6', 'casa7', 'casa8', 'casa9', 'casa10', 'casa11', 'casa12',
     'casa13', 'casa14', 'casa15', 'casa16', 'casa17', 'casa18'],
   // Pflastermosaike: o ofício da loja em seixos do Reno, diante da porta (cultura-visual no vault)
+  canais: [{ x: -8, z: 39, w: 2, d: 12 }],
+  enfeites: [
+    { nome: 'canal_ponte', at: { x: -8, z: 37 }, giro: Math.PI / 2, tamanho: 2.6 },
+    { nome: 'crocodilo', at: { x: -9.4, z: 41.5 }, giro: Math.PI / 2, tamanho: 1.1 },
+    { nome: 'placa_brezel', at: { x: -0.5, z: 14.45 }, giro: 0, tamanho: 1.1, y: 2.9 },
+    { nome: 'placa_uva', at: { x: 18, z: 14.45 }, giro: 0, tamanho: 1.0, y: 2.9 },
+    { nome: 'cucos', at: { x: -2, z: 4 }, giro: -Math.PI / 2, tamanho: 1.6 },
+    { nome: 'bonde', at: { x: -37, z: 6 }, giro: 0, tamanho: 10 },
+    { nome: 'gargula', at: { x: 4, z: -1.0 }, giro: Math.PI, tamanho: 1.2, y: 9 },
+  ],
   mosaicos: [
     { at: { x: -4, z: 14.4 }, tipo: 'brezel' },
     { at: { x: -20, z: 13.3 }, tipo: 'brasao', lado: 1.6 },
@@ -40,8 +50,18 @@ export const freiburgMapa: MapData = {
     { x: -8, z: 2.5, w: 2.4, d: 1.6, h: 1.4, color: '#8b6a4a', kind: 'barraca', modelo: { nome: 'mercado6', giro: -Math.PI / 2 } },
     // Schwabentor a leste, de onde vem o Bächle (fora dos limites caminháveis, horizonte)
     { x: 38.5, z: 11, w: 5, d: 5, h: 18, color: CREME, roof: '#6b4a3a', name: 'Schwabentor', kind: 'casa', modelo: { nome: 'schwabentor', giro: Math.PI } },
-    // Martinstor ao fundo da Gasse (fora dos limites caminháveis: é o horizonte do braço certo do Bächle)
-    { x: -11.5, z: 31.5, w: 5, d: 5, h: 18, color: CREME, roof: '#5f8f7a', name: 'Martinstor', kind: 'casa', modelo: { nome: 'martinstor', giro: Math.PI / 2 } },
+    // Martinstor no fim da Gasse: dá para passar pelo arco (dois pilares de colisão, vão de 1,8 m)
+    { x: -13.3, z: 30.5, w: 1.4, d: 5, h: 18, color: CREME, roof: '#5f8f7a', name: 'Martinstor', kind: 'casa', modelo: { nome: 'martinstor', giro: Math.PI / 2, area: { x: -11.5, z: 30.5, w: 5, d: 5 } } },
+    { x: -9.7, z: 30.5, w: 1.4, d: 5, h: 18, color: CREME, roof: '#5f8f7a', kind: 'casa', parteDe: 'Martinstor' },
+    // Fischerau, depois do Martinstor: viela com canal raso e estreito (~2 m) e casas com varanda sobre a água
+    { x: -17.5, z: 39, w: 7, d: 12, floors: 3, color: OCRE, roof: TELHA, kind: 'casa', frente: '+x', kit: ['casa7', 'casa16', 'casa11'] },
+    { x: -4, z: 39, w: 6, d: 12, floors: 3, color: CREME, roof: TELHA, kind: 'casa', frente: '-x', kit: ['canal_casa1', 'canal_casa2'] },
+    { x: -11.5, z: 46.5, w: 14, d: 3, floors: 3, color: ROSA, roof: TELHA, kind: 'casa', frente: '-z' },
+    // quarteirões que fecham a área nova dos dois lados
+    { x: -27.5, z: 37, w: 13, d: 18, floors: 3, color: CREME, roof: TELHA, kind: 'casa', frente: '+x' },
+    { x: 17, z: 37, w: 34, d: 18, floors: 3, color: OCRE, roof: TELHA, kind: 'casa', frente: '-z' },
+    { x: 2, z: 30.5, w: 22, d: 5, floors: 3, color: ROSA, roof: TELHA, kind: 'casa', frente: '-z' },
+    { x: -24, z: 30.5, w: 20, d: 5, floors: 3, color: VERDE, roof: TELHA, kind: 'casa', frente: '-z' },
     // Lado norte: Kornhaus e vizinhos
     { x: -24, z: -22, w: 12, d: 6, floors: 3, color: CREME, roof: TELHA, kind: 'casa' },
     { x: -8, z: -23, w: 14, d: 6, floors: 4, color: '#c9b79a', roof: TELHA, name: 'Kornhaus', kind: 'casa', modelo: { nome: 'kornhaus', giro: -Math.PI / 2, area: { x: -8, z: -28, w: 10, d: 16 } } },
