@@ -285,6 +285,6 @@ it('não aceita previsão de desafio ausente do catálogo executado', () => {
 
 it('não aceita escuta anunciada apenas nas oportunidades sem áudio', () => {
   const w = cloneWorld()
-  w.cities.strasbourg.content.challenges![0].oportunidades.escuta = 1
+  w.cities.strasbourg.content.challenges![0].oportunidades = { escuta: 1 }
   expect(validateWorldContent(w, QUESTS, rpg).errors.some(e => e.code === 'listening-without-audio')).toBe(true)
 })
