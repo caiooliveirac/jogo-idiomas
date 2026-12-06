@@ -40,3 +40,22 @@ describe('rotina da padeira', () => {
     expect(trabalho(at, 7.3).pos).toEqual(antes)
   })
 })
+
+describe('rotina da padeira no mapa real', () => {
+  it('nunca entra em estante, balcão ou parede (corpo de 0,3 m)', async () => {
+    const { freiburg } = await import('../content/freiburg.ts')
+    const { freiburgMapa } = await import('../content/freiburg-mapa.ts')
+    const { furnishings } = await import('./ambiente.ts')
+    const { buildingSolids } = await import('./entrada.ts')
+    const hug = freiburg.npcs.find(n => n.id === 'hug')!
+    const solidos = [...furnishings(freiburgMapa), ...freiburgMapa.boxes.flatMap(buildingSolids)].filter(s => s.bottom < 1.6 && s.top > 0.1)
+    const r = 0.3
+    for (let t = 0; t < 30; t += 0.05) {
+      const p = trabalho(hug.at, t).pos
+      for (const s of solidos) {
+        const dentro = Math.abs(p.x - s.x) < s.w / 2 + r && Math.abs(p.z - s.z) < s.d / 2 + r
+        expect(dentro, `t=${t.toFixed(2)} em (${p.x.toFixed(2)}, ${p.z.toFixed(2)}) toca sólido em (${s.x}, ${s.z})`).toBe(false)
+      }
+    }
+  })
+})

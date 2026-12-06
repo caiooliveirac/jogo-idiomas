@@ -3,7 +3,7 @@
 // de posição ao abrir nem ao fechar a conversa.
 import type { Vec } from './types.ts'
 
-export const rotina = { meiaVolta: 1.8, parada: 4, velocidade: 1.0 }
+export const rotina = { meiaVolta: 1.2, parada: 4, velocidade: 1.0 }
 
 /** Posição, sentido do passo (+1/-1, 0 parada) e velocidade em m/s no instante `t` do trabalho. */
 export function trabalho(at: Vec, t: number): { pos: Vec; sentido: number; velocidade: number } {

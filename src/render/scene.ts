@@ -591,7 +591,9 @@ export function createView(
         const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
         // de frente para quem fala com ela; andando, para onde vai; parada, para a rua
         const alvo = talking ? Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z)
-          : andando ? Math.atan2(w.sentido, 0) : Math.PI
+          : andando ? Math.atan2(w.sentido, 0)
+          // parada: na ponta da vitrine arruma a estante (de costas para a rua); na do balcão, atende
+          : w.pos.x < n.def.at.x ? 0 : Math.PI
         virar(n.mesh, alvo, dt, talking ? 6 : 9)
         if (n.ator) {
           if (talking) n.ator.gesto(n.conversa < 1.6 ? 'Wave' : 'Interact')
