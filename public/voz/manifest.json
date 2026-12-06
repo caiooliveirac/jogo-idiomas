@@ -254,11 +254,11 @@
       "pt": "Amanhã de novo?"
     },
     {
-      "id": "joris-um6e2n",
-      "file": "joris-um6e2n.mp3",
+      "id": "joris-nmht4z",
+      "file": "joris-nmht4z.mp3",
       "voice": "joris",
       "scene": "A1 joris_oi",
-      "de": "Servus! Du reist auch, oder?",
+      "de": "Hallo! Du reist auch, oder?",
       "pt": "Olá! Você também está viajando, né?"
     },
     {
@@ -302,12 +302,12 @@
       "pt": "Não, barco não. Sou carpinteiro. Madeira!"
     },
     {
-      "id": "joris-1sv9v81",
-      "file": "joris-1sv9v81.mp3",
+      "id": "joris-1d8otyw",
+      "file": "joris-1d8otyw.mp3",
       "voice": "joris",
       "scene": "A1 joris_oi",
-      "de": "Tschüss! Gute Reise!",
-      "pt": "Tchau! Boa viagem!"
+      "de": "Danke! Bis bald!",
+      "pt": "Obrigado! Até logo!"
     },
     {
       "id": "yilmaz-1kyqwqm",
@@ -334,12 +334,20 @@
       "pt": "Um e vinte. Obrigada!"
     },
     {
-      "id": "yilmaz-hyqt39",
-      "file": "yilmaz-hyqt39.mp3",
+      "id": "yilmaz-p2ey8b",
+      "file": "yilmaz-p2ey8b.mp3",
       "voice": "yilmaz",
       "scene": "A1 yilmaz_oi",
-      "de": "Psst … die Brezeln von Frau Hug sind kleiner, sagt man. Ich glaube das nicht.",
-      "pt": "Psiu… dizem que os pretzels da Frau Hug estão menores. Eu não acredito."
+      "de": "Man sagt: Die Brezeln von Frau Hug sind kleiner.",
+      "pt": "Dizem que os pretzels da Frau Hug estão menores."
+    },
+    {
+      "id": "yilmaz-pv49j7",
+      "file": "yilmaz-pv49j7.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_oi",
+      "de": "Ich glaube das nicht.",
+      "pt": "Eu não acredito."
     },
     {
       "id": "yilmaz-199t3rs",
@@ -350,11 +358,11 @@
       "pt": "Atrás do Münster. Konviktstraße."
     },
     {
-      "id": "yilmaz-k7v9an",
-      "file": "yilmaz-k7v9an.mp3",
+      "id": "yilmaz-1bog9p2",
+      "file": "yilmaz-1bog9p2.mp3",
       "voice": "yilmaz",
       "scene": "A1 yilmaz_oi",
-      "de": "Käse? Nein, nein. Käse hat Herr Meier, da drüben!",
+      "de": "Käse? Nein, nein. Käse hat Herr Meier, nebenan!",
       "pt": "Queijo? Não, não. Queijo é com o Herr Meier, ali!"
     },
     {
@@ -366,11 +374,11 @@
       "pt": "Sem problema. Bom dia!"
     },
     {
-      "id": "meier-lltw8s",
-      "file": "meier-lltw8s.mp3",
+      "id": "meier-y3msd3",
+      "file": "meier-y3msd3.mp3",
       "voice": "meier",
       "scene": "A1 meier_oi",
-      "de": "Grüß Gott! Bergkäse? Probieren Sie!",
+      "de": "Guten Morgen! Käse? Probieren Sie!",
       "pt": "Bom dia! Queijo da montanha? Prove!"
     },
     {
@@ -382,12 +390,20 @@
       "pt": "Oh, um caderno de viagem! Que bonito!"
     },
     {
-      "id": "meier-zveue",
-      "file": "meier-zveue.mp3",
+      "id": "meier-2qv8qm",
+      "file": "meier-2qv8qm.mp3",
       "voice": "meier",
       "scene": "A1 meier_oi",
-      "de": "Gut, oder? Donnerstag sind wir in der Weinstube. Kommen Sie!",
-      "pt": "Bom, né? Quinta estamos na Weinstube. Venha!"
+      "de": "Gut, oder?",
+      "pt": "Bom, né?"
+    },
+    {
+      "id": "meier-16dw4lt",
+      "file": "meier-16dw4lt.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_oi",
+      "de": "Donnerstag sind wir in der Weinstube. Kommen Sie!",
+      "pt": "Quinta estamos na Weinstube. Venha!"
     },
     {
       "id": "meier-1iiw8du",
@@ -430,19 +446,27 @@
       "pt": "A gente se conhece? Eu sou o Jonas. Jonas Hoffmann."
     },
     {
-      "id": "hoffmann-rqbxhe",
-      "file": "hoffmann-rqbxhe.mp3",
+      "id": "hoffmann-1utoar8",
+      "file": "hoffmann-1utoar8.mp3",
       "voice": "hoffmann",
       "scene": "A1 hoffmann_oi",
-      "de": "Das Boot? Oh! Ich habe das Wasser aufgemacht. Zum Putzen. Entschuldigung!",
-      "pt": "O barco? Ah! Eu abri a água. Para limpar. Desculpe!"
+      "de": "Das Boot? Oh! Ich habe den Schieber aufgemacht.",
+      "pt": "O barco? Ah! Eu abri a comporta."
     },
     {
-      "id": "hoffmann-bz8ogu",
-      "file": "hoffmann-bz8ogu.mp3",
+      "id": "hoffmann-13knb2m",
+      "file": "hoffmann-13knb2m.mp3",
       "voice": "hoffmann",
       "scene": "A1 hoffmann_oi",
-      "de": "Ich backe Brezeln. Um eins hole ich Mia.",
+      "de": "Zum Putzen. Das tut mir leid!",
+      "pt": "Para limpar. Sinto muito!"
+    },
+    {
+      "id": "hoffmann-6dg2ss",
+      "file": "hoffmann-6dg2ss.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_oi",
+      "de": "Ich mache Brezeln. Um eins hole ich Mia.",
       "pt": "Faço pretzels. À uma eu busco a Mia."
     },
     {
@@ -470,11 +494,11 @@
       "pt": "Oi! Estou fazendo um barco. Para sábado!"
     },
     {
-      "id": "mia-o9rdvn",
-      "file": "mia-o9rdvn.mp3",
+      "id": "mia-13ivnc3",
+      "file": "mia-13ivnc3.mp3",
       "voice": "mia",
       "scene": "A1 mia_oi",
-      "de": "Papa hat das Wasser schnell gemacht. Ups!",
+      "de": "Papa hat das Wasser schnell gemacht!",
       "pt": "O papai deixou a água rápida. Ops!"
     },
     {
@@ -486,11 +510,11 @@
       "pt": "Você tem um caderno de viagem! Igual ao Joris!"
     },
     {
-      "id": "mia-bkutfc",
-      "file": "mia-bkutfc.mp3",
+      "id": "mia-arnz99",
+      "file": "mia-arnz99.mp3",
       "voice": "mia",
       "scene": "A1 mia_oi",
-      "de": "Freitag! Alle meine Boote heißen Freitag.",
+      "de": "Freitag! Mein Boot heißt immer Freitag.",
       "pt": "Sexta-feira! Todos os meus barcos se chamam Sexta-feira."
     },
     {
@@ -502,20 +526,20 @@
       "pt": "Sim! Preciso de madeira. O Joris tem madeira!"
     },
     {
-      "id": "mia-10trqza",
-      "file": "mia-10trqza.mp3",
+      "id": "mia-f9s8fv",
+      "file": "mia-f9s8fv.mp3",
       "voice": "mia",
       "scene": "A1 mia_oi",
-      "de": "Nein! Ein Boot! B-O-O-T!",
-      "pt": "Não! Um barco! B-A-R-C-O!"
+      "de": "Nein! Kein Brot! Ein Boot!",
+      "pt": "Não! Pão não! Um barco!"
     },
     {
-      "id": "mia-1e2pmk8",
-      "file": "mia-1e2pmk8.mp3",
+      "id": "mia-a4n0gj",
+      "file": "mia-a4n0gj.mp3",
       "voice": "mia",
       "scene": "A1 mia_oi",
-      "de": "Tschüss! Samstag ist Rennen!",
-      "pt": "Tchau! Sábado tem corrida!"
+      "de": "Bis Samstag! Dann ist Rennen!",
+      "pt": "Até sábado! Aí tem corrida!"
     },
     {
       "id": "lena-12q9bsr",
@@ -806,11 +830,11 @@
       "pt": "Você volta amanhã?"
     },
     {
-      "id": "joris-1rc2ddv",
-      "file": "joris-1rc2ddv.mp3",
+      "id": "joris-1d1tiiv",
+      "file": "joris-1d1tiiv.mp3",
       "voice": "joris",
       "scene": "A2 joris_oi",
-      "de": "Servus! Du bist auch unterwegs, oder? Man sieht das an den Schuhen.",
+      "de": "Hallo! Du bist auch unterwegs, oder? Man sieht das an den Schuhen.",
       "pt": "Olá! Você também está na estrada, né? Dá para ver pelos sapatos."
     },
     {
@@ -886,27 +910,35 @@
       "pt": "Um e vinte, por favor. Muito obrigada!"
     },
     {
-      "id": "yilmaz-1avkkd6",
-      "file": "yilmaz-1avkkd6.mp3",
+      "id": "yilmaz-vzxyzg",
+      "file": "yilmaz-vzxyzg.mp3",
       "voice": "yilmaz",
       "scene": "A2 yilmaz_oi",
-      "de": "Übrigens … man sagt, die Brezeln von Frau Hug sind kleiner geworden. So ein Unsinn!",
-      "pt": "Aliás… dizem que os pretzels da Frau Hug ficaram menores. Que bobagem!"
+      "de": "Übrigens: Man sagt, die Brezeln von Frau Hug sind kleiner geworden.",
+      "pt": "Aliás: dizem que os pretzels da Frau Hug ficaram menores."
     },
     {
-      "id": "yilmaz-15tp0a6",
-      "file": "yilmaz-15tp0a6.mp3",
+      "id": "yilmaz-1b095ua",
+      "file": "yilmaz-1b095ua.mp3",
       "voice": "yilmaz",
       "scene": "A2 yilmaz_oi",
-      "de": "In der Konviktstraße, die Straße mit den Blumen. Sagen Sie, ich schicke Sie!",
+      "de": "Das glaube ich nicht!",
+      "pt": "Nisso eu não acredito!"
+    },
+    {
+      "id": "yilmaz-148qa8b",
+      "file": "yilmaz-148qa8b.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_oi",
+      "de": "Hinter dem Münster, in der Konviktstraße mit den Blumen. Sagen Sie, ich schicke Sie!",
       "pt": "Na Konviktstraße, a rua das flores. Diga que fui eu que mandei!"
     },
     {
-      "id": "yilmaz-1l6d5xr",
-      "file": "yilmaz-1l6d5xr.mp3",
+      "id": "yilmaz-vdcgcc",
+      "file": "yilmaz-vdcgcc.mp3",
       "voice": "yilmaz",
       "scene": "A2 yilmaz_oi",
-      "de": "Käse? Nein, ich habe nur Obst. Käse verkauft Herr Meier, gleich nebenan.",
+      "de": "Käse? Nein, ich habe nur Äpfel und Birnen. Käse hat Herr Meier, gleich nebenan.",
       "pt": "Queijo? Não, só tenho frutas. Queijo quem vende é o Herr Meier, logo ao lado."
     },
     {
@@ -918,35 +950,35 @@
       "pt": "Sem problema. Tenha um bom dia!"
     },
     {
-      "id": "meier-8hpw0p",
-      "file": "meier-8hpw0p.mp3",
+      "id": "meier-wsw8u4",
+      "file": "meier-wsw8u4.mp3",
       "voice": "meier",
       "scene": "A2 meier_oi",
-      "de": "Grüß Gott! Dieser Bergkäse passt gut zu dunklem Brot. Wollen Sie probieren?",
+      "de": "Guten Morgen! Dieser Käse passt gut zu Brot. Wollen Sie probieren?",
       "pt": "Bom dia! Este queijo da montanha combina bem com pão escuro. Quer provar?"
     },
     {
-      "id": "meier-1nedh6u",
-      "file": "meier-1nedh6u.mp3",
+      "id": "meier-19afgv1",
+      "file": "meier-19afgv1.mp3",
       "voice": "meier",
       "scene": "A2 meier_oi",
-      "de": "Ah, ein Wanderbuch! Mein Großvater hatte auch so eins.",
+      "de": "Ah, ein Wanderbuch! Mein Opa hatte auch so eins.",
       "pt": "Ah, um caderno de viagem! Meu avô também tinha um assim."
     },
     {
-      "id": "meier-1nl28ia",
-      "file": "meier-1nl28ia.mp3",
+      "id": "meier-1tjp8d5",
+      "file": "meier-1tjp8d5.mp3",
       "voice": "meier",
       "scene": "A2 meier_oi",
-      "de": "Nicht wahr? Donnerstagabend sitzen wir in der Weinstube. Kommen Sie gern vorbei!",
+      "de": "Nicht wahr? Am Donnerstag sitzen wir in der Weinstube. Kommen Sie gern!",
       "pt": "Não é? Quinta à noite estamos na Weinstube. Apareça por lá!"
     },
     {
-      "id": "meier-1qx38ro",
-      "file": "meier-1qx38ro.mp3",
+      "id": "meier-1poo3x5",
+      "file": "meier-1poo3x5.mp3",
       "voice": "meier",
       "scene": "A2 meier_oi",
-      "de": "Kleiner? Na ja, Herr Gruber behauptet das. Gemessen hat es keiner …",
+      "de": "Kleiner? Na ja, Herr Gruber sagt das. Aber gemessen hat es keiner …",
       "pt": "Menores? Bem, o Herr Gruber afirma isso. Ninguém mediu…"
     },
     {
@@ -982,20 +1014,36 @@
       "pt": "O senhor me olha assim… alguém disse meu nome? Jonas?"
     },
     {
-      "id": "hoffmann-1ecsov1",
-      "file": "hoffmann-1ecsov1.mp3",
+      "id": "hoffmann-8hs773",
+      "file": "hoffmann-8hs773.mp3",
       "voice": "hoffmann",
       "scene": "A2 hoffmann_oi",
-      "de": "Geschubst? Nein! Ich habe am Morgen den Schieber am Bächle aufgemacht, zum Putzen. Dann war das Wasser viel schneller. Das tut mir leid!",
-      "pt": "Empurrou? Não! De manhã abri a comporta do Bächle, para limpar. Aí a água ficou bem mais rápida. Sinto muito!"
+      "de": "Geschubst? Nein! Ich habe am Morgen den Schieber am Bächle aufgemacht.",
+      "pt": "Empurrou? Não! De manhã abri a comporta do Bächle."
     },
     {
-      "id": "hoffmann-11xevow",
-      "file": "hoffmann-11xevow.mp3",
+      "id": "hoffmann-1ddrspu",
+      "file": "hoffmann-1ddrspu.mp3",
       "voice": "hoffmann",
       "scene": "A2 hoffmann_oi",
-      "de": "Ich habe einen Brezelstand. Um ein Uhr hole ich Mia von der Schule ab.",
-      "pt": "Tenho uma banca de pretzel. À uma hora busco a Mia na escola."
+      "de": "Zum Putzen. Dann war das Wasser viel schneller. Das tut mir leid!",
+      "pt": "Para limpar. Aí a água ficou bem mais rápida. Sinto muito!"
+    },
+    {
+      "id": "hoffmann-1jhxu6o",
+      "file": "hoffmann-1jhxu6o.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_oi",
+      "de": "Ich verkaufe Brezeln hier am Markt.",
+      "pt": "Vendo pretzels aqui na feira."
+    },
+    {
+      "id": "hoffmann-1gsybp",
+      "file": "hoffmann-1gsybp.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_oi",
+      "de": "Um ein Uhr hole ich Mia von der Schule ab.",
+      "pt": "À uma hora busco a Mia na escola."
     },
     {
       "id": "hoffmann-pw5yhd",
@@ -1038,11 +1086,11 @@
       "pt": "Você tem um caderno de viagem! Igualzinho ao Joris!"
     },
     {
-      "id": "mia-1fpi6vm",
-      "file": "mia-1fpi6vm.mp3",
+      "id": "mia-1w6ap75",
+      "file": "mia-1w6ap75.mp3",
       "voice": "mia",
       "scene": "A2 mia_oi",
-      "de": "Freitag! Alle meine Boote heißen Freitag. Freitag ist der beste Tag.",
+      "de": "Freitag! Mein Boot heißt immer Freitag. Freitag ist der beste Tag.",
       "pt": "Sexta-feira! Todos os meus barcos se chamam Sexta-feira. Sexta é o melhor dia."
     },
     {
@@ -1054,12 +1102,12 @@
       "pt": "Sim! Preciso de um pedaço de madeira. O Joris com certeza tem!"
     },
     {
-      "id": "mia-1vu2dol",
-      "file": "mia-1vu2dol.mp3",
+      "id": "mia-1xewljb",
+      "file": "mia-1xewljb.mp3",
       "voice": "mia",
       "scene": "A2 mia_oi",
-      "de": "Nein! Papa backt. Ich baue Boote!",
-      "pt": "Não! O papai que assa. Eu faço barcos!"
+      "de": "Nein! Papa macht Brezeln. Ich baue Boote!",
+      "pt": "Não! O papai faz pretzels. Eu faço barcos!"
     },
     {
       "id": "mia-5qxdzt",
@@ -1398,27 +1446,27 @@
       "pt": "Amanhã tem feira, vai ter muita gente. Você volta?"
     },
     {
-      "id": "joris-l0jp4h",
-      "file": "joris-l0jp4h.mp3",
+      "id": "joris-t7cjs0",
+      "file": "joris-t7cjs0.mp3",
       "voice": "joris",
       "scene": "B1 joris_oi",
-      "de": "Servus! Du bist auch unterwegs, oder? Das erkennt man an den Schuhen und am Blick auf die Straßenschilder.",
+      "de": "Hallo! Du bist auch unterwegs, oder? Das sieht man an den Schuhen und an deinem Blick auf die Schilder.",
       "pt": "Olá! Você também está na estrada, né? Dá para ver pelos sapatos e pelo olhar nas placas."
     },
     {
-      "id": "joris-1ow9xut",
-      "file": "joris-1ow9xut.mp3",
+      "id": "joris-1ujhbwe",
+      "file": "joris-1ujhbwe.mp3",
       "voice": "joris",
       "scene": "B1 joris_oi",
-      "de": "Die Kleine mit dem Boot braucht Holz? Ich habe noch Reststücke, die gebe ich ihr gern.",
+      "de": "Die Kleine mit dem Boot braucht Holz? Ich habe noch Reste, die gebe ich ihr gern.",
       "pt": "A pequena do barco precisa de madeira? Ainda tenho retalhos, dou com prazer."
     },
     {
-      "id": "joris-bhho2h",
-      "file": "joris-bhho2h.mp3",
+      "id": "joris-fg9uns",
+      "file": "joris-fg9uns.mp3",
       "voice": "joris",
       "scene": "B1 joris_oi",
-      "de": "Dann gehört dir ein Wanderbuch. Wer dir etwas beibringt, setzt einen Stempel hinein. Meiner ist der erste!",
+      "de": "Dann gehört dir ein Wanderbuch. Wer dir etwas zeigt, setzt einen Stempel hinein. Meiner ist der erste!",
       "pt": "Então você merece um caderno de viagem. Quem te ensinar algo põe um carimbo nele. O meu é o primeiro!"
     },
     {
@@ -1446,11 +1494,11 @@
       "pt": "O barco? Não, sou carpinteiro. Mas fazer barcos eu saberia, se fosse preciso."
     },
     {
-      "id": "joris-1cmievo",
-      "file": "joris-1cmievo.mp3",
+      "id": "joris-e7js8j",
+      "file": "joris-e7js8j.mp3",
       "voice": "joris",
       "scene": "B1 joris_oi",
-      "de": "Gleichfalls! Man sieht sich, Freiburg ist klein.",
+      "de": "Dich auch! Man sieht sich, Freiburg ist klein.",
       "pt": "Igualmente! A gente se vê, Freiburg é pequena."
     },
     {
@@ -1462,19 +1510,19 @@
       "pt": "Bom dia! Em dia de feira levanto às quatro e meia, mas em compensação as maçãs vêm fresquinhas da região."
     },
     {
-      "id": "yilmaz-bvoge2",
-      "file": "yilmaz-bvoge2.mp3",
+      "id": "yilmaz-1f6kqwt",
+      "file": "yilmaz-1f6kqwt.mp3",
       "voice": "yilmaz",
       "scene": "B1 yilmaz_oi",
-      "de": "Ein Zimmermann sucht eine Werkstatt? Frau Sommer, die Uhrmacherin hinter dem Münster, hätte bestimmt Platz.",
+      "de": "Ein Zimmermann sucht eine Werkstatt? Frau Sommer hat eine hinter dem Münster. Sie hätte bestimmt Platz.",
       "pt": "Um carpinteiro procura oficina? A Frau Sommer, relojoeira atrás do Münster, com certeza teria espaço."
     },
     {
-      "id": "yilmaz-q1ktk0",
-      "file": "yilmaz-q1ktk0.mp3",
+      "id": "yilmaz-gta9ep",
+      "file": "yilmaz-gta9ep.mp3",
       "voice": "yilmaz",
       "scene": "B1 yilmaz_oi",
-      "de": "Eins zwanzig. Und nehmen Sie das hier mit, eine Birne geht aufs Haus.",
+      "de": "Eins zwanzig. Und nehmen Sie das hier mit, eine Birne schenke ich Ihnen.",
       "pt": "Um e vinte. E leve isto, uma pera é por conta da casa."
     },
     {
@@ -1486,19 +1534,19 @@
       "pt": "Já ouviu? Dizem que os pretzels da Frau Hug ficaram menores. Não acredito em uma palavra."
     },
     {
-      "id": "yilmaz-1vuskd3",
-      "file": "yilmaz-1vuskd3.mp3",
+      "id": "yilmaz-e390xh",
+      "file": "yilmaz-e390xh.mp3",
       "voice": "yilmaz",
       "scene": "B1 yilmaz_oi",
-      "de": "Gehen Sie hinter dem Münster in die Konviktstraße, die mit den Glyzinien. Sagen Sie einfach, ich hätte Sie geschickt.",
+      "de": "Gehen Sie hinter dem Münster in die Konviktstraße, die mit den Blumen. Sagen Sie einfach, ich hätte Sie geschickt.",
       "pt": "Vá por trás do Münster até a Konviktstraße, a das glicínias. Diga só que fui eu que mandei."
     },
     {
-      "id": "yilmaz-srrcrh",
-      "file": "yilmaz-srrcrh.mp3",
+      "id": "yilmaz-tuwg5z",
+      "file": "yilmaz-tuwg5z.mp3",
       "voice": "yilmaz",
       "scene": "B1 yilmaz_oi",
-      "de": "Bergkäse? Da sind Sie bei mir falsch. Herr Meier nebenan hat den besten.",
+      "de": "Käse? Da sind Sie bei mir falsch. Herr Meier nebenan hat den besten.",
       "pt": "Queijo da montanha? Aqui o senhor errou. O Herr Meier, ao lado, tem o melhor."
     },
     {
@@ -1510,52 +1558,52 @@
       "pt": "De nada! Amanhã tem feira de novo."
     },
     {
-      "id": "meier-ctc7pr",
-      "file": "meier-ctc7pr.mp3",
+      "id": "meier-194duoj",
+      "file": "meier-194duoj.mp3",
       "voice": "meier",
       "scene": "B1 meier_oi",
-      "de": "Grüß Gott! Also, na ja, das Wetter wird heute besser, als der Wetterbericht sagt. Probieren Sie mal den Bergkäse!",
+      "de": "Guten Morgen! Das Wetter wird heute besser, als man sagt. Probieren Sie mal meinen Käse!",
       "pt": "Bom dia! Então, pois é, o tempo hoje vai ficar melhor do que a previsão diz. Prove o queijo da montanha!"
     },
     {
-      "id": "meier-1e2974l",
-      "file": "meier-1e2974l.mp3",
+      "id": "meier-hzpj1g",
+      "file": "meier-hzpj1g.mp3",
       "voice": "meier",
       "scene": "B1 meier_oi",
-      "de": "Ein Wanderbuch! Mein Großvater ist auch einmal gewandert, als Bäcker, bis nach Wien.",
+      "de": "Ein Wanderbuch! Mein Opa war auch auf der Walz, als junger Mann, bis nach Wien.",
       "pt": "Um caderno de viagem! Meu avô também andou pela estrada, como padeiro, até Viena."
     },
     {
-      "id": "meier-1ieqcal",
-      "file": "meier-1ieqcal.mp3",
+      "id": "meier-yxpcgp",
+      "file": "meier-yxpcgp.mp3",
       "voice": "meier",
       "scene": "B1 meier_oi",
-      "de": "Sag ich doch! Donnerstagabend sitzen wir in der Weinstube am Bächle. Kommen Sie gern dazu, da hört man alles, was in der Stadt passiert.",
+      "de": "Sag ich doch! Am Donnerstag sitzen wir in der Weinstube am Bächle. Kommen Sie dazu, da hört man alles aus der Stadt.",
       "pt": "Eu não disse? Quinta à noite estamos na Weinstube am Bächle. Venha junto, lá se ouve tudo o que acontece na cidade."
     },
     {
-      "id": "meier-1krnw9s",
-      "file": "meier-1krnw9s.mp3",
+      "id": "meier-1nv7z6t",
+      "file": "meier-1nv7z6t.mp3",
       "voice": "meier",
       "scene": "B1 meier_oi",
-      "de": "Na ja, Herr Gruber behauptet es steif und fest. Gemessen hat es allerdings niemand. Am Münster gibt es doch alte Brotmaße …",
+      "de": "Herr Gruber ist ganz sicher. Gemessen hat es aber niemand. Am Münster gibt es doch alte Maße für Brot …",
       "pt": "Bem, o Herr Gruber afirma com toda a convicção. Mas ninguém mediu. No Münster tem umas medidas antigas de pão…"
     },
     {
-      "id": "meier-1qg29og",
-      "file": "meier-1qg29og.mp3",
+      "id": "meier-94wg62",
+      "file": "meier-94wg62.mp3",
       "voice": "meier",
       "scene": "B1 meier_oi",
-      "de": "Obst? Nein, das ist das Reich von Frau Yilmaz, gleich nebenan. Ich bleibe beim Käse.",
+      "de": "Äpfel? Nein, die hat Frau Yilmaz, gleich nebenan. Ich bleibe beim Käse.",
       "pt": "Frutas? Não, esse é o reino da Frau Yilmaz, logo ao lado. Eu fico com o queijo."
     },
     {
-      "id": "meier-1tg6gh6",
-      "file": "meier-1tg6gh6.mp3",
+      "id": "meier-tzabpk",
+      "file": "meier-tzabpk.mp3",
       "voice": "meier",
       "scene": "B1 meier_oi",
-      "de": "Jederzeit! Ich stehe hier jeden Morgen außer sonntags.",
-      "pt": "Quando quiser! Fico aqui toda manhã, menos domingo."
+      "de": "Gern! Ich bin jeden Morgen hier, nur am Sonntag nicht.",
+      "pt": "Quando quiser! Estou aqui toda manhã, só no domingo não."
     },
     {
       "id": "hoffmann-6gtwjg",
@@ -1574,28 +1622,28 @@
       "pt": "O senhor me olha como se alguém tivesse falado de mim. Era sobre um Jonas?"
     },
     {
-      "id": "hoffmann-1l0sdf0",
-      "file": "hoffmann-1l0sdf0.mp3",
+      "id": "hoffmann-18a0hym",
+      "file": "hoffmann-18a0hym.mp3",
       "voice": "hoffmann",
       "scene": "B1 hoffmann_oi",
-      "de": "Geschubst? Ach du meine Güte. Ich habe heute früh den Schieber am Bächle geöffnet, um die Blätter rauszuspülen. Danach war die Strömung viel stärker. Das war wohl mein Fehler.",
-      "pt": "Empurrou? Minha nossa. Hoje cedo abri a comporta do Bächle para tirar as folhas. Depois a correnteza ficou bem mais forte. Deve ter sido culpa minha."
+      "de": "Geschubst? Oh nein. Ich habe heute früh den Schieber am Bächle geöffnet, wegen der Blätter.",
+      "pt": "Empurrou? Ah, não. Hoje cedo abri a comporta do Bächle, por causa das folhas."
     },
     {
-      "id": "hoffmann-h47iem",
-      "file": "hoffmann-h47iem.mp3",
+      "id": "hoffmann-1dsw6z1",
+      "file": "hoffmann-1dsw6z1.mp3",
       "voice": "hoffmann",
       "scene": "B1 hoffmann_oi",
-      "de": "Ich habe den Brezelstand. Um ein Uhr ist Feierabend, dann hole ich Mia von der Schule ab.",
+      "de": "Danach war das Wasser viel schneller. Das war wohl mein Fehler.",
+      "pt": "Depois a água ficou bem mais rápida. Deve ter sido culpa minha."
+    },
+    {
+      "id": "hoffmann-jomvim",
+      "file": "hoffmann-jomvim.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_oi",
+      "de": "Ich verkaufe hier Brezeln. Um ein Uhr mache ich Schluss und hole Mia von der Schule ab.",
       "pt": "Tenho a banca de pretzel. À uma hora encerro e busco a Mia na escola."
-    },
-    {
-      "id": "hoffmann-12rh0v1",
-      "file": "hoffmann-12rh0v1.mp3",
-      "voice": "hoffmann",
-      "scene": "B1 hoffmann_oi",
-      "de": "Mia, wo sind deine Manieren? Sag schön Hallo.",
-      "pt": "Mia, cadê seus modos? Diga oi direitinho."
     },
     {
       "id": "hoffmann-17iokir",
@@ -1614,11 +1662,11 @@
       "pt": "Oi! Sábado é a corrida de barquinhos do Bächle, e o meu barco ainda não está pronto!"
     },
     {
-      "id": "mia-51rz0v",
-      "file": "mia-51rz0v.mp3",
+      "id": "mia-lvn0cj",
+      "file": "mia-lvn0cj.mp3",
       "voice": "mia",
       "scene": "B1 mia_oi",
-      "de": "Papa hat den Schieber aufgemacht, deshalb ist das Boot weggeschwommen. Er schämt sich ein bisschen.",
+      "de": "Papa hat den Schieber aufgemacht, deshalb war das Boot weg. Jetzt ist er ein bisschen traurig.",
       "pt": "O papai abriu a comporta, por isso o barco foi embora. Ele está meio envergonhado."
     },
     {
@@ -1630,19 +1678,19 @@
       "pt": "Isso é um caderno de viagem? O Joris também tem um, cheio de carimbos!"
     },
     {
-      "id": "mia-xb5wl3",
-      "file": "mia-xb5wl3.mp3",
+      "id": "mia-1jamsmc",
+      "file": "mia-1jamsmc.mp3",
       "voice": "mia",
       "scene": "B1 mia_oi",
-      "de": "Klar: Freitag! Alle meine Boote heißen Freitag, weil Freitag der Tag ist, an dem man nach Hause kommt.",
+      "de": "Klar: Freitag! Mein Boot heißt immer Freitag, weil man am Freitag nach Hause kommt.",
       "pt": "Claro: Sexta-feira! Todos os meus barcos se chamam assim, porque sexta é o dia de voltar para casa."
     },
     {
-      "id": "mia-1xr2so9",
-      "file": "mia-1xr2so9.mp3",
+      "id": "mia-1jp6vz",
+      "file": "mia-1jp6vz.mp3",
       "voice": "mia",
       "scene": "B1 mia_oi",
-      "de": "Ein gerades Stück Holz für den Mast. Frag Joris, der Zimmermann hat immer Reste dabei!",
+      "de": "Ein langes Stück Holz für mein Boot. Frag Joris, der Zimmermann hat immer Holz dabei!",
       "pt": "Um pedaço reto de madeira para o mastro. Pergunta ao Joris, o carpinteiro sempre tem sobras!"
     },
     {

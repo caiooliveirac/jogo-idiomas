@@ -727,8 +727,10 @@ function exploreStep(g: Game, dt: number) {
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
   if (g.city.lostItem && lostItemStep(g, dt)) return
   // Moradores genéricos: chegar perto abre a conversa até a flag `done` existir.
+  // Quem só passa a caminho de outro lugar não é parado: abre se o jogador parou ou vai até o morador.
+  const indo = (p: Vec) => !s.target || dist(s.target, p) < TALK_RADIUS
   for (const n of g.city.npcs) {
-    if (!n.node || (n.done && s.flags.includes(n.done)) || !has(s, n.if) || s.closedNear === n.id || !near(n.at)) continue
+    if (!n.node || (n.done && s.flags.includes(n.done)) || !has(s, n.if) || s.closedNear === n.id || !near(n.at) || !indo(n.at)) continue
     openNode(g, n.node, [], n.id)
     return
   }
