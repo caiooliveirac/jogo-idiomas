@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord } from '../core/game.ts'
+import { newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord, focusNpc, askNpcOutOfQuest } from '../core/game.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { strasbourg } from '../content/strasbourg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { rpg } from '../content/rpg.ts'
 import { DESAFIO_BARCO, DESAFIO_PADARIA } from '../content/desafios.ts'
 import { freiburg } from '../content/freiburg.ts'
 import {
@@ -10,7 +13,7 @@ import {
   cityChallenges,
   computePedagogicalReward,
 } from './pedagogia-bridge.ts'
-import { formatForecastDots, renderEvidenceCard, renderForecastCard, renderSessionEvidenceSummary } from './missao.ts'
+import { formatForecastDots, renderCityBoardHtml, renderEvidenceCard, renderForecastCard, renderSessionEvidenceSummary } from './missao.ts'
 
 describe('cartão de missão: previsão antes e evidência depois', () => {
   it('formata a previsão por habilidade em bolinhas legíveis em uma olhada', () => {
@@ -110,4 +113,54 @@ it('o cartão usa o mesmo contrato do núcleo e não promete iniciar corrida ant
   expect(html).not.toContain('data-missao-action="start"')
   expect(renderForecastCard({ challenge: corrida, level: 'B1', lexicon: freiburg.lexicon, reason: 'interesse', highlighted: false, doneFlags: ['devolvido', 'padaria', 'reencontro'] })).toContain('data-missao-action="start"')
   expect(cityChallenges('freiburg')).toBe(freiburg.challenges)
+})
+
+describe('Quadro Não Linear da Cidade (renderCityBoardHtml)', () => {
+  it('Freiburg mostra >= 7 opções simultâneas com progresso por NPC, filtros por interesse/habilidade/NPC e nada trancado', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true }, rpg)
+    askNpcOutOfQuest(g, 'weber', 'Por que viajar de trem para Strasbourg?')
+
+    const allHtml = renderCityBoardHtml({ game: g, filterMode: 'todos' })
+    const optionMatches = allHtml.match(/class="quadro-opcao /g) ?? []
+    expect(optionMatches.length).toBeGreaterThanOrEqual(7)
+    expect(allHtml).toContain('7 opções abertas agora')
+    expect(allHtml).toContain('Todos')
+    expect(allHtml).toContain('Por interesse')
+    expect(allHtml).toContain('Por habilidade')
+    expect(allHtml).toContain('Por NPC')
+    expect(allHtml).toContain('Ir até Opa Heinrich')
+    expect(allHtml).toContain('Ir até Klara')
+    expect(allHtml).toContain('Ir até Lukas')
+    expect(allHtml).toContain('Ir até Herr Weber')
+    expect(allHtml).toContain('Em andamento')
+    expect(allHtml).not.toContain('disabled')
+
+    const byInterest = renderCityBoardHtml({ game: g, filterMode: 'interesse', filterValue: 'viagem' })
+    expect(byInterest).toContain('Pista do Herr Weber para Strasbourg')
+    expect(byInterest).not.toContain('Barraca da Klara na feira')
+
+    const bySkill = renderCityBoardHtml({ game: g, filterMode: 'habilidade', filterValue: 'fala' })
+    expect(bySkill).toContain('Padaria da Frau Hug')
+    expect(bySkill).toContain('Barraca da Klara na feira')
+
+    const byNpc = renderCityBoardHtml({ game: g, filterMode: 'npc', filterValue: 'opa' })
+    expect(byNpc).toContain('Oficina do Opa Heinrich')
+    expect(byNpc).not.toContain('Padaria da Frau Hug')
+
+    const dest = focusNpc(g, 'weber')
+    expect(dest).toEqual(freiburg.npcs.find(n => n.id === 'weber')!.at)
+    expect(g.state.focusedNpc).toBe('weber')
+  })
+
+  it('Strasbourg mostra 4 opções simultâneas com progresso por NPC e botões Ir até <NPC>', () => {
+    const g = newGame(strasbourg, strasbourgMapa, 'A1', { freeExplore: true }, rpg)
+    const html = renderCityBoardHtml({ game: g, filterMode: 'todos' })
+    const optionMatches = html.match(/class="quadro-opcao /g) ?? []
+    expect(optionMatches).toHaveLength(4)
+    expect(html).toContain('Ir até Madame Roux')
+    expect(html).toContain('Ir até Monsieur Henri')
+    expect(html).toContain('Ir até Camille')
+    expect(html).toContain('Ir até Théo')
+    expect(html).not.toContain('disabled')
+  })
 })

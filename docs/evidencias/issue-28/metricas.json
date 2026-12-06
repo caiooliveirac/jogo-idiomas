@@ -1,0 +1,57 @@
+{
+  "cityDensityMetrics": [
+    {
+      "cityId": "freiburg",
+      "name": "Freiburg · Münsterplatz",
+      "lang": "de",
+      "npcCount": 8,
+      "interactiveNpcCount": 7,
+      "simultaneousOptions": 7,
+      "challengeCount": 8,
+      "storyletCount": 8,
+      "lexiconCount": 29,
+      "stationCount": 1,
+      "landmarkCount": 7
+    },
+    {
+      "cityId": "strasbourg",
+      "name": "Strasbourg · Place de la Cathédrale",
+      "lang": "fr",
+      "npcCount": 4,
+      "interactiveNpcCount": 4,
+      "simultaneousOptions": 4,
+      "challengeCount": 4,
+      "storyletCount": 4,
+      "lexiconCount": 11,
+      "stationCount": 1,
+      "landmarkCount": 4
+    }
+  ],
+  "canonicalIntentsTotal": 15,
+  "npcKnowledgeTotal": 12,
+  "professionActionsTotal": 8,
+  "sceneStats": {
+    "freiburg": {
+      "npcCount": 8,
+      "meshCount": 643,
+      "drawScope": "freiburg:8npcs:643meshes"
+    },
+    "strasbourg": {
+      "npcCount": 4,
+      "meshCount": 208,
+      "drawScope": "strasbourg:4npcs:208meshes"
+    }
+  },
+  "docsBytes": {
+    "docs/direcao.md": {
+      "bytes": 2999,
+      "limit": 3584,
+      "ok": true
+    },
+    "docs/vault-patch.md": {
+      "bytes": 3006,
+      "limit": 4096,
+      "ok": true
+    }
+  }
+}

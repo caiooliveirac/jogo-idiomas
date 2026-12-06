@@ -1,0 +1,47 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/game.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 320[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m src/ui/hud.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/ui/missao.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/ui/ficha.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/ui/guia.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/ui/trem.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m116 passed[39m[22m[90m (116)[39m
+[2m   Start at [22m 23:21:40
+[2m   Duration [22m 2.54s[2m (tests 54%, import 35%, transform 6%, worker 4%)[22m
+
+[2m    Isolate [22m [33m11 workers spawned[39m[2m · ~112ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.12s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.5 KB ≈ 1014 tokens
+
+> build
+> vite build
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 22.27 kB │ gzip:   5.35 kB
+dist/assets/index-BeMhm8Zf.js  826.14 kB │ gzip: 224.89 kB
+
+[32m✓ built in 261ms[39m
