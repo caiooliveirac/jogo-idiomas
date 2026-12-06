@@ -359,3 +359,26 @@ describe('capítulo 8: a feira de cada dia', () => {
     expect(amanha.state.hero.items.bergkaese).toBe(0)
   })
 })
+
+describe('capítulo 9: tarde, noite e domingo', () => {
+  const quando = (d: number, h: number) => new Date(2026, 11, d, h, 0).getTime()
+  it('à noite a Martina conta a novidade do dia; na quinta é Stammtisch; domingo o Lenz pergunta de 1120', () => {
+    const ter = newGame(freiburg, freiburgMapa, 'A2', { now: quando(8, 21), relogio: quando(8, 21) }, rpg)
+    ter.state.flags.push('seidel:c1')
+    dentro(ter, 'weinstube-seidel', 'seidel')
+    expect(ter.state.node).toBe('seidel_abend')
+    expect(falas(ter)).toContain('Nico hat heute viel Kaffee verkauft!')
+    const dom = newGame(freiburg, freiburgMapa, 'A2', { now: quando(13, 10), relogio: quando(13, 10) }, rpg)
+    dom.state.flags.push('lenz:c1')
+    conversarDentro(dom, 'stadtarchiv', 'lenz', de => de.startsWith('Seit 1120'))
+    expect(dom.state.flags).toContain('lenz:1120')
+  })
+
+  it('à tarde a Sommer paga um conserto: primeiro abrir, depois olhar', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: quando(9, 15), relogio: quando(9, 15) }, rpg)
+    g.state.flags.push('sommer:c1', 'sommer:lektion', 'sommer:c2', 'boot:gemessen', 'sommer:c3', 'boot:gesaegt', 'sommer:c4', 'boot:fertig')
+    const antes = g.state.hero.money
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Erst öffnen'))
+    expect(g.state.hero.money - antes).toBe(300)
+  })
+})

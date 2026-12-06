@@ -11,6 +11,7 @@ import { CAPITULO6 } from './freiburg-cap6.ts'
 import { PROVA_HUG } from './provas-elo.ts'
 import { CAPITULO7 } from './freiburg-cap7.ts'
 import { CAPITULO8 } from './freiburg-cap8.ts'
+import { CAPITULO9 } from './freiburg-cap9.ts'
 import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 
@@ -261,9 +262,9 @@ export const freiburg: CityContent = {
     { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }, { node: 'joris_c3', if: 'rennen:mia', done: 'joris:c3' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
     // Capítulo 2 (freiburg-cap2.ts): oficina atrás do Münster, medidas de pão no contraforte, Weinstube no Bächle.
-    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', capitulos: [{ node: 'sommer_c2', if: 'sommer:lektion', done: 'sommer:c2', outroDia: true }, { node: 'sommer_c3', if: 'boot:gemessen', done: 'sommer:c3', outroDia: true }, { node: 'sommer_c4', if: 'boot:gesaegt', done: 'sommer:c4', outroDia: true }, { node: 'sommer_kaffee', if: ['tem:kaffee', 'sommer:c2'], done: 'sommer:kaffee-c', outroDia: true }], at: { x: 46.8, z: -13.6 }, color: '#6a5a8a', modelo: 'sommer' },
-    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
-    { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', capitulos: [{ node: 'seidel_qui', if: ['stammtisch:dabei', 'dia:qui', 'periodo:noite'], done: 'seidel:qui', diario: true }], at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
+    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', capitulos: [{ node: 'sommer_c2', if: 'sommer:lektion', done: 'sommer:c2', outroDia: true }, { node: 'sommer_c3', if: 'boot:gemessen', done: 'sommer:c3', outroDia: true }, { node: 'sommer_c4', if: 'boot:gesaegt', done: 'sommer:c4', outroDia: true }, { node: 'sommer_kaffee', if: ['tem:kaffee', 'sommer:c2'], done: 'sommer:kaffee-c', outroDia: true }, { node: 'sommer_auftrag', if: ['sommer:lektion', 'periodo:tarde'], done: 'sommer:auftrag', diario: true }], at: { x: 46.8, z: -13.6 }, color: '#6a5a8a', modelo: 'sommer' },
+    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }, { node: 'lenz_sonntag', if: ['lenz:c1', 'dia:dom', '!periodo:noite'], done: 'lenz:domingo', diario: true }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
+    { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', capitulos: [{ node: 'seidel_qui', if: ['stammtisch:dabei', 'dia:qui', 'periodo:noite'], done: 'seidel:qui', diario: true }, { node: 'seidel_abend', if: ['seidel:c1', 'periodo:noite', '!dia:qui'], done: 'seidel:abend', diario: true }], at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
     // Capítulo 4 (freiburg-cap4.ts): Nico (entregas de bicicleta), Selin (turno diário no café), Ana (fim da temporada).
     { id: 'nico', who: 'nico', node: 'nico_oi', done: 'nico:c1', capitulos: [{ node: 'nico_c2', if: 'nico:weg', done: 'nico:c2' }, { node: 'nico_c3', if: 'nico:sommer', done: 'nico:c3', outroDia: true }, { node: 'nico_c4', if: 'vogt:kiste', done: 'nico:c4', outroDia: true }, { node: 'nico_dia', if: ['nico:kaffeerad', '!periodo:noite'], done: 'nico:dia', diario: true }], at: { x: 12, z: 13 }, color: '#2f7a5a', modelo: 'player_m',
       // entregador: roda a cidade de bicicleta e para em cada ponto (padaria, Bächle, Fischbrunnen, feira)
@@ -281,7 +282,7 @@ export const freiburg: CityContent = {
   // O que os moradores lembram entre visitas: o enredo (capítulos, fios, carimbos e prêmios já dados) não volta a zero.
   memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
     'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:'],
-  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1 } },
+  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1 } },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
