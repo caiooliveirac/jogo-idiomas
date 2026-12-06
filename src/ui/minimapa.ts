@@ -52,6 +52,16 @@ export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | n
     }
     const dot = (p: Vec, color: string, r = 3) => { const [x, y] = P(p); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill() }
     if (s.hero.skills.includes('orientacao') || s.flags.includes('devolvido')) { dot({ x: m.anchors.hug.x, z: m.anchors.hug.z + 1 }, '#7a4e7e'); dot(s.lena, '#e0a020') }
+    for (const sp of g.city.spots ?? []) {
+      const [x, y] = P(sp.at)
+      ctx.fillStyle = '#d98a24'
+      ctx.strokeStyle = '#fff8e6'
+      ctx.lineWidth = 1.6
+      ctx.beginPath()
+      ctx.arc(x, y, 4.2, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+    }
     for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }
     const op = objectivePos(g)
     if (op && g.city.tuning[s.level].marker) { const [x, y] = P(op); ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke() }

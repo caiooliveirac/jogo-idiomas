@@ -1,0 +1,417 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { strasbourg } from '../content/strasbourg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { rpg } from '../content/rpg.ts'
+import { choose, newGame, step, visibleChoices, type Game } from '../core/game.ts'
+import type { Level } from '../core/types.ts'
+import { setMuted } from '../audio.ts'
+import {
+  MOTIFS,
+  currentMotifState,
+  onMotifChange,
+  playMotif,
+  stopMotif,
+  type AudioContextLike,
+  type AudioParamLike,
+  type GainNodeLike,
+  type MotifPlaybackState,
+  type OscillatorNodeLike,
+} from '../audio-motivos.ts'
+import { renderDialogHtml } from './hud.ts'
+import { renderSheetHtml } from './ficha.ts'
+import { captureMemory, loadSavedMemory, serializeSavedMemory, type SavedState } from './pedagogia-bridge.ts'
+
+function openGame(mem?: SavedState, level: Level = 'A1'): Game {
+  return newGame(
+    strasbourg,
+    strasbourgMapa,
+    level,
+    mem
+      ? {
+          hero: mem.hero && { ...mem.hero, city: 'strasbourg' },
+          lenaAmiga: mem.lenaAmiga,
+          profile: mem.profile,
+          vocab: mem.vocab,
+          progress: mem.progresso.strasbourg,
+          now: 5000,
+        }
+      : { now: 5000 },
+    rpg,
+  )
+}
+
+function approachEstojo(g: Game): Game {
+  const spot = strasbourg.spots![0]
+  g.state.player = { ...spot.at }
+  step(g, 0.1)
+  return g
+}
+
+function walkAwayFromEstojo(g: Game): void {
+  g.state.player = { ...strasbourgMapa.anchors.start }
+  step(g, 0.1)
+}
+
+function reopenStrasbourg(mem: SavedState, g: Game, level: Level = g.state.level): Game {
+  captureMemory(mem, g)
+  const reloaded = loadSavedMemory(serializeSavedMemory(mem))
+  return openGame(reloaded, level)
+}
+
+function makeFakeAudioContext() {
+  const oscillators: { stop: ReturnType<typeof vi.fn<() => void>>; disconnect: ReturnType<typeof vi.fn<() => void>> }[] = []
+  const gains: { setValueAtTime: ReturnType<typeof vi.fn<(value: number, startTime: number) => void>>; cancelScheduledValues: ReturnType<typeof vi.fn<(cancelTime: number) => void>> }[] = []
+  const param = () => {
+    const setValueAtTime = vi.fn<(value: number, startTime: number) => void>()
+    const linearRampToValueAtTime = vi.fn<(value: number, endTime: number) => void>()
+    const exponentialRampToValueAtTime = vi.fn<(value: number, endTime: number) => void>()
+    const cancelScheduledValues = vi.fn<(cancelTime: number) => void>()
+    const p: AudioParamLike & {
+      setValueAtTime: typeof setValueAtTime
+      cancelScheduledValues: typeof cancelScheduledValues
+    } = {
+      value: 0,
+      setValueAtTime,
+      linearRampToValueAtTime,
+      exponentialRampToValueAtTime,
+      cancelScheduledValues,
+    }
+    return p
+  }
+  const ctx: AudioContextLike = {
+    currentTime: 1,
+    state: 'running',
+    destination: { connect: vi.fn() },
+    resume: vi.fn(),
+    createOscillator: vi.fn(() => {
+      const stop = vi.fn<() => void>()
+      const disconnect = vi.fn<() => void>()
+      oscillators.push({ stop, disconnect })
+      const osc: OscillatorNodeLike = {
+        type: 'sawtooth',
+        frequency: param(),
+        detune: param(),
+        connect: vi.fn(),
+        disconnect,
+        start: vi.fn(),
+        stop,
+      }
+      return osc
+    }),
+    createGain: vi.fn(() => {
+      const gParam = param()
+      gains.push({ setValueAtTime: gParam.setValueAtTime, cancelScheduledValues: gParam.cancelScheduledValues })
+      const node: GainNodeLike = {
+        gain: gParam,
+        connect: vi.fn(),
+        disconnect: vi.fn(),
+      }
+      return node
+    }),
+    createBiquadFilter: vi.fn(() => ({
+      type: 'lowpass' as BiquadFilterType,
+      frequency: param(),
+      Q: param(),
+      connect: vi.fn(),
+      disconnect: vi.fn(),
+    })),
+  }
+  return { ctx, oscillators, gains }
+}
+
+afterEach(() => {
+  stopMotif()
+  setMuted(false)
+  vi.useRealTimers()
+})
+
+describe('UI do diálogo do bis do Théo (renderDialogHtml)', () => {
+  it('renderiza em theo_estreia os dois motivos (3/4 vs 2/4), alvo-toque e equivalente visual legível', () => {
+    const g = approachEstojo(openGame(undefined, 'A1'))
+    expect(g.state.node).toBe('theo_estreia')
+
+    const html = renderDialogHtml(g)
+    expect(html).toContain('class="motivos"')
+    expect(html).toContain('class="motivo-btn alvo-toque" data-motif="valsa"')
+    expect(html).toContain('class="motivo-btn alvo-toque" data-motif="alegre"')
+    expect(html).toContain('3/4 suave')
+    expect(html).toContain('2/4 animado')
+    expect(html).toContain('▶ Ouvir')
+    expect(html).toContain('class="motivo-visual" role="status" aria-live="polite"')
+    expect(html).toContain(MOTIFS.valsa.moodPt)
+    expect(html).toContain(MOTIFS.valsa.patternText)
+    expect(html).toContain(MOTIFS.alegre.moodPt)
+    expect(html).toContain(MOTIFS.alegre.patternText)
+
+    const valsaBars = html.match(/data-motif-track="valsa"[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? ''
+    const alegreBars = html.match(/data-motif-track="alegre"[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? ''
+    expect((valsaBars.match(/class="motivo-barra(?:\s|")/g) ?? []).length).toBe(MOTIFS.valsa.steps.length)
+    expect((alegreBars.match(/class="motivo-barra(?:\s|")/g) ?? []).length).toBe(MOTIFS.alegre.steps.length)
+  })
+
+  it('renderiza reconhecimento em francês em theo_bis_retorno, motivo único em theo_bis_tocar e releitura em theo_pos_bis', () => {
+    const mem = loadSavedMemory(null, 5000)
+    const g1 = approachEstojo(openGame(mem, 'A1'))
+    choose(g1, visibleChoices(g1).find(c => c.set?.includes('theo:estilo-valsa'))!)
+    choose(g1, visibleChoices(g1).find(c => c.effect === 'fechar')!)
+
+    const g2 = approachEstojo(reopenStrasbourg(mem, g1, 'A2'))
+    expect(g2.state.node).toBe('theo_bis_retorno')
+    const retornoHtml = renderDialogHtml(g2)
+    expect(retornoHtml).toContain('Je n’ai pas oublié')
+    expect(retornoHtml).toContain('valse')
+    expect(retornoHtml).toContain('data-motif="valsa"')
+    expect(retornoHtml).toContain('data-motif="alegre"')
+    expect(retornoHtml).toContain('3/4')
+    expect(retornoHtml).toContain('2/4')
+
+    choose(g2, visibleChoices(g2).find(c => c.set?.includes('theo:bis-repetir'))!)
+    expect(g2.state.node).toBe('theo_bis_tocar')
+    const tocarHtml = renderDialogHtml(g2)
+    expect(tocarHtml).toContain('Valse du Quai de l’Ill')
+    expect(tocarHtml).toContain('data-motif="valsa"')
+    expect(tocarHtml).not.toContain('data-motif="alegre"')
+
+    choose(g2, visibleChoices(g2).find(c => c.set?.includes('theo:dedicatoria:roux'))!)
+    walkAwayFromEstojo(g2)
+    approachEstojo(g2)
+    expect(g2.state.node).toBe('theo_pos_bis')
+    const posHtml = renderDialogHtml(g2)
+    expect(posHtml).toContain('Valse du Quai de l’Ill')
+    expect(posHtml).toContain('Madame Roux')
+    expect(posHtml).toContain('data-motif="valsa"')
+    expect(posHtml).toContain('data-motif="alegre"')
+  })
+
+  it('escapa HTML malicioso em falas e rótulos dinâmicos de motivos no diálogo', () => {
+    const g = approachEstojo(openGame(undefined, 'A1'))
+    const origMotifs = g.city.dialog.A1.theo_estreia.motifs
+    g.state.shown = [{ who: 'theo', de: '<img src=x onerror=1> Salut !', pt: '<script>bad()</script>' }]
+    g.city.dialog.A1.theo_estreia.motifs = [{ id: 'valsa', label: '<b>Valsa</b> <script>x()</script>' }]
+    try {
+      const html = renderDialogHtml(g)
+      expect(html).not.toContain('<img src=x')
+      expect(html).not.toContain('<script>bad()</script>')
+      expect(html).not.toContain('<script>x()</script>')
+      expect(html).toContain('&lt;img src=x onerror=1&gt;')
+      expect(html).toContain('&lt;script&gt;bad()&lt;/script&gt;')
+      expect(html).toContain('&lt;b&gt;Valsa&lt;/b&gt; &lt;script&gt;x()&lt;/script&gt;')
+    } finally {
+      g.city.dialog.A1.theo_estreia.motifs = origMotifs
+    }
+  })
+})
+
+describe('percurso completo no mudo com pista visual e zero fr.escuta', () => {
+  it('no mudo, playMotif(valsa) e playMotif(alegre) atualizam o equivalente visual sem criar áudio', () => {
+    vi.useFakeTimers()
+    setMuted(true)
+    const g = approachEstojo(openGame(undefined, 'A1'))
+    const audioFactory = vi.fn(() => makeFakeAudioContext().ctx)
+    const seen: MotifPlaybackState[] = []
+    const unsub = onMotifChange(st => seen.push(st))
+
+    expect(playMotif('valsa', { audioContextFactory: audioFactory })).toBe(true)
+    expect(audioFactory).not.toHaveBeenCalled()
+    expect(currentMotifState()).toMatchObject({ motifId: 'valsa', playing: true, stepIndex: 0, bar: 1, beat: 1, muted: true })
+
+    const valsaHtml = renderDialogHtml(g)
+    expect(valsaHtml).toContain('Modo mudo · pista visual ativa')
+    expect(valsaHtml).toContain('Visualizar no mudo')
+    expect(valsaHtml).toContain('Visualizando no mudo')
+    expect(valsaHtml).toContain('Compasso 1/3 · Tempo 1 · Pista visual no mudo')
+    expect(valsaHtml).toContain('class="motivo-barra ativa compasso-inicio" data-step="0"')
+
+    vi.advanceTimersByTime(600)
+    expect(currentMotifState().stepIndex).toBe(1)
+    expect(renderDialogHtml(g)).toContain('class="motivo-barra ativa" data-step="1"')
+
+    expect(playMotif('alegre', { audioContextFactory: audioFactory })).toBe(true)
+    expect(audioFactory).not.toHaveBeenCalled()
+    expect(currentMotifState()).toMatchObject({ motifId: 'alegre', playing: true, stepIndex: 0, bar: 1, beat: 1, muted: true })
+
+    const alegreHtml = renderDialogHtml(g)
+    expect(alegreHtml).toContain('Danse des Ponts Couverts (2/4 animado) · Compasso 1/3 · Tempo 1 · Pista visual no mudo')
+    expect(alegreHtml).toContain('data-motif-track="alegre"')
+
+    vi.advanceTimersByTime(4000)
+    expect(currentMotifState().playing).toBe(false)
+    expect(seen.some(s => s.motifId === 'valsa' && s.muted)).toBe(true)
+    expect(seen.some(s => s.motifId === 'alegre' && s.muted)).toBe(true)
+    unsub()
+  })
+
+  it('percurso 1 no mudo: valsa → fechar/reabrir → repetir completa com pista visual e zero fr.escuta', () => {
+    vi.useFakeTimers()
+    setMuted(true)
+    const audioFactory = vi.fn(() => makeFakeAudioContext().ctx)
+    const mem = loadSavedMemory(null, 5000)
+
+    const g1 = approachEstojo(openGame(mem, 'A1'))
+    playMotif('valsa', { audioContextFactory: audioFactory })
+    expect(renderDialogHtml(g1)).toContain('Pista visual no mudo')
+    stopMotif()
+
+    choose(g1, visibleChoices(g1).find(c => c.set?.includes('theo:estilo-valsa'))!)
+    choose(g1, visibleChoices(g1).find(c => c.effect === 'fechar')!)
+
+    const g2 = approachEstojo(reopenStrasbourg(mem, g1, 'A1'))
+    expect(g2.state.node).toBe('theo_bis_retorno')
+    expect(renderDialogHtml(g2)).toContain('Je me souviens')
+    expect(renderDialogHtml(g2)).toContain('Visualizar no mudo')
+
+    choose(g2, visibleChoices(g2).find(c => c.set?.includes('theo:bis-repetir'))!)
+    expect(g2.state.node).toBe('theo_bis_tocar')
+    playMotif('valsa', { audioContextFactory: audioFactory })
+    expect(renderDialogHtml(g2)).toContain('Valse du Quai de l’Ill (3/4 suave) · Compasso 1/3 · Tempo 1 · Pista visual no mudo')
+    stopMotif()
+
+    choose(g2, visibleChoices(g2).find(c => c.set?.includes('theo:dedicatoria:roux'))!)
+    expect(audioFactory).not.toHaveBeenCalled()
+    expect(g2.state.flags).toContain('theo:bis-concluido')
+    expect(g2.state.profile.fr.escuta).toMatchObject({ demonstrado: 0, exposicao: 0 })
+    expect(g2.state.evidence.some(ev => ev.skill === 'escuta')).toBe(false)
+  })
+
+  it('percurso 2 no mudo: alegre → voltar → surpreender completa com pista visual e zero fr.escuta', () => {
+    vi.useFakeTimers()
+    setMuted(true)
+    const audioFactory = vi.fn(() => makeFakeAudioContext().ctx)
+
+    const g = approachEstojo(openGame(undefined, 'A2'))
+    playMotif('alegre', { audioContextFactory: audioFactory })
+    expect(renderDialogHtml(g)).toContain('Danse des Ponts Couverts (2/4 animado) · Compasso 1/3 · Tempo 1 · Pista visual no mudo')
+    stopMotif()
+
+    choose(g, visibleChoices(g).find(c => c.set?.includes('theo:estilo-alegre'))!)
+    choose(g, visibleChoices(g).find(c => c.effect === 'fechar')!)
+
+    walkAwayFromEstojo(g)
+    approachEstojo(g)
+    expect(g.state.node).toBe('theo_bis_retorno')
+    expect(renderDialogHtml(g)).toContain('Je n’ai pas oublié')
+    expect(renderDialogHtml(g)).toContain('joyeux')
+
+    choose(g, visibleChoices(g).find(c => c.set?.includes('theo:bis-surpreender'))!)
+    expect(g.state.node).toBe('theo_bis_tocar')
+    playMotif('valsa', { audioContextFactory: audioFactory })
+    expect(renderDialogHtml(g)).toContain('Valse du Quai de l’Ill (3/4 suave)')
+    stopMotif()
+
+    choose(g, visibleChoices(g).find(c => c.set?.includes('theo:dedicatoria:lena'))!)
+    walkAwayFromEstojo(g)
+    approachEstojo(g)
+    expect(g.state.node).toBe('theo_pos_bis')
+    expect(renderDialogHtml(g)).toContain('Lena')
+    expect(audioFactory).not.toHaveBeenCalled()
+    expect(g.state.profile.fr.escuta).toMatchObject({ demonstrado: 0, exposicao: 0 })
+    expect(g.state.evidence.some(ev => ev.skill === 'escuta')).toBe(false)
+  })
+})
+
+describe('ficha do personagem com procedência da dedicatória (renderSheetHtml)', () => {
+  it('exibe Dédicace de l’Ill com título musical escolhido e dedicatória no Inventário e Coleção', () => {
+    const g = approachEstojo(openGame(undefined, 'A1'))
+    choose(g, visibleChoices(g).find(c => c.set?.includes('theo:estilo-valsa'))!)
+    choose(g, visibleChoices(g).find(c => c.effect === 'fechar')!)
+    walkAwayFromEstojo(g)
+    approachEstojo(g)
+    choose(g, visibleChoices(g).find(c => c.set?.includes('theo:bis-surpreender'))!)
+    choose(g, visibleChoices(g).find(c => c.set?.includes('theo:dedicatoria:lena'))!)
+
+    const html = renderSheetHtml(g, { activePriorities: [], now: 6000 })
+    expect(html).toContain('Dédicace de l’Ill')
+    expect(html).toContain('Chanson d’Alsace')
+    expect(html).toContain('class="item-provenance"')
+    expect(html).toContain('Bis à beira do Ill: « Danse des Ponts Couverts »')
+    expect(html).toContain('surpresa · dedicada a Lena (Freiburg)')
+    expect(html).toContain('Strasbourg · Théo')
+  })
+
+  it('escapa HTML dinâmico em itemProvenance na ficha', () => {
+    const g = openGame(undefined, 'A1')
+    g.state.hero.items['dedicatoria-ill'] = 1
+    g.state.hero.collection.push('cancao-alsacia')
+    g.state.hero.itemProvenance = {
+      'dedicatoria-ill': [
+        {
+          city: '<img src=x>',
+          npc: '<b>Théo</b>',
+          story: '<script>alert(1)</script>',
+          note: 'para <svg onload=1>',
+        },
+      ],
+      'cancao-alsacia': [
+        {
+          city: 'strasbourg',
+          story: '<em>bis</em>',
+        },
+      ],
+    }
+
+    const html = renderSheetHtml(g, { activePriorities: [], now: 6000 })
+    expect(html).not.toContain('<script>alert(1)</script>')
+    expect(html).not.toContain('<img src=x>')
+    expect(html).not.toContain('<svg onload=1>')
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;')
+    expect(html).toContain('&lt;img src=x&gt;')
+    expect(html).toContain('&lt;b&gt;Théo&lt;/b&gt;')
+    expect(html).toContain('para &lt;svg onload=1&gt;')
+    expect(html).toContain('&lt;em&gt;bis&lt;/em&gt;')
+  })
+})
+
+describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', () => {
+  it('silencia áudio imediatamente ao mutar (setMuted(true)) e encerra tudo com stopMotif()', () => {
+    vi.useFakeTimers()
+    setMuted(false)
+    const g = approachEstojo(openGame(undefined, 'A1'))
+    const fake = makeFakeAudioContext()
+
+    expect(playMotif('valsa', { audioContextFactory: () => fake.ctx })).toBe(true)
+    expect(fake.oscillators.length).toBeGreaterThan(0)
+    expect(currentMotifState().playing).toBe(true)
+    expect(currentMotifState().muted).toBe(false)
+
+    setMuted(true)
+    expect(currentMotifState().muted).toBe(true)
+    expect(fake.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
+    expect(fake.gains.some(gn => gn.setValueAtTime.mock.calls.some(args => args[0] === 0))).toBe(true)
+    expect(renderDialogHtml(g)).toContain('Modo mudo · pista visual ativa')
+
+    stopMotif()
+    expect(currentMotifState()).toMatchObject({ motifId: null, playing: false, stepIndex: -1, bar: 0, beat: 0 })
+    expect(renderDialogHtml(g)).not.toContain('motivo-barra ativa')
+  })
+
+  it('mantém contratos de ciclo de vida, alvo-toque e exatamente um localStorage em main.ts', () => {
+    const main = readFileSync('src/main.ts', 'utf8')
+    const hud = readFileSync('src/ui/hud.ts', 'utf8')
+    const scene = readFileSync('src/render/scene.ts', 'utf8')
+    const minimap = readFileSync('src/ui/minimapa.ts', 'utf8')
+    const html = readFileSync('index.html', 'utf8')
+
+    expect(main.match(/\blocalStorage\b/g)).toHaveLength(1)
+    expect(main).toContain('stopMotif()')
+    expect(main).toContain("addEventListener('pagehide'")
+    expect(main).toContain("document.addEventListener('visibilitychange'")
+    expect(main).toContain("if (e.key === 'Escape')")
+
+    expect(hud).toContain('visibleMotifs(g)')
+    expect(hud).toContain('stopMotif()')
+    expect(hud).toContain('g.city.spots')
+
+    expect(scene).toContain("p.kind === 'estojo'")
+    expect(scene).toContain("sp.kind !== 'estojo-acordeao'")
+
+    expect(minimap).toContain('g.city.spots')
+
+    expect(html).toContain('.motivos')
+    expect(html).toContain('.motivo-visual')
+    expect(html).toContain('.motivo-barras')
+    expect(html).toContain('.motivo-barra.ativa')
+    expect(html).toContain('.fala.theo b')
+    expect(html).toContain('.item-provenance')
+  })
+})

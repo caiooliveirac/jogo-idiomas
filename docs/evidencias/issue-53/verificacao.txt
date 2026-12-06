@@ -1,0 +1,117 @@
+# Evidência de verificação — issue #53 (t3)
+Data: 2026-12-06T08:50:16-03:00
+Branch: agente/53-integrar-estojo-3d-player-musical-com-pi
+Base (origin/mission/48): 9091d63
+
+## npm run check && npm run build
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/validar-entrega.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1476[2mms[22m[39m
+   [33m[2m✓[22m[39m CLI aceita repo válido e rejeita mutações reais com status não zero[33m 1474[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 287[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 221[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m src/core/theo-bis.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m src/ui/hud.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+ [32m✓[39m src/core/validar-conteudo.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m src/ui/theo-bis-ui.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m src/ui/missao.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/audio-motivos.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/ui/ficha.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m208 passed[39m[22m[90m (208)[39m
+[2m   Start at [22m 08:50:18
+[2m   Duration [22m 5.09s[2m (tests 80%, import 15%, worker 2%, transform 2%)[22m
+
+[2m    Isolate [22m [33m15 workers spawned[39m[2m · ~116ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.63s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+OK  CLAUDE.md: 965 B / 1024 B
+OK  docs/constituicao.md: 5984 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4459 B / 4608 B
+OK  docs/vault-patch.md: 4038 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2199 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2435 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1260 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2064 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 1846 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1105 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 362 B / 2048 B
+OK  patch/01-pendentes.md: 1145 B / 3072 B
+OK  patch/specs/pedagogia.md: 938 B / 1638 B
+OK  patch/handoffs/2026-12-05-1-constituicao-validador.md: 640 B / 1024 B
+peso fixo por sessão: 3732 B ≈ 1066 tokens (sem contrato sob demanda)
+OK  CLAUDE.md: 965 B / 1024 B
+OK  docs/constituicao.md: 5984 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4459 B / 4608 B
+OK  docs/vault-patch.md: 4038 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2199 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2435 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1260 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2064 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 1846 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1105 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 362 B / 2048 B
+OK  patch/01-pendentes.md: 1145 B / 3072 B
+OK  patch/specs/pedagogia.md: 938 B / 1638 B
+OK  patch/handoffs/2026-12-05-1-constituicao-validador.md: 640 B / 1024 B
+peso fixo por sessão: 3732 B ≈ 1066 tokens (sem contrato sob demanda)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 2 · Quests: 1 · Desafios: 5
+  [PASS] freiburg (de) — densidade: 2 NPCs úteis (meta 12–16), 2 figurantes (meta 2–3), 5 locais nomeados / 7 placas (meta 6–8) · áudio: 1/114 MP3 (0.9%), 4713 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 1 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 4 placas (meta 6–8) · áudio: 0/106 MP3 (0%), 8750 chars pendentes
+Áudio (read-only public/voz/): 1 MP3 em disco · manifest.json: 1/105 marcados com bytes · total mundo: 1/220 MP3, 13463 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (47 arquivos)
+Constituição: 46 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+
+> build
+> vite build
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 19.10 kB │ gzip:   4.88 kB
+dist/assets/index-Bi3x9kGg.js  766.48 kB │ gzip: 206.81 kB
+
+[32m✓ built in 269ms[39m
