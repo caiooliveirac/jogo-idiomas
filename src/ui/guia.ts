@@ -114,7 +114,7 @@ function renderDiaryItem(entry: DiaryEntry): string {
 
   const canGo = Boolean(entry.npcId || entry.place || entry.targetCity)
   const gotoBtn = canGo
-    ? `<button type="button" class="diario-ir alvo-toque"${entry.npcId ? ` data-guia-goto-npc="${esc(entry.npcId)}"` : ''}${entry.place ? ` data-guia-goto-place="${esc(entry.place)}"` : ''}${entry.targetCity ? ` data-guia-goto-city="${esc(entry.targetCity)}"` : ''} aria-label="${esc(`Ir para referência de ${entry.title}`)}">→ Ir até lá</button>`
+    ? `<button type="button" class="diario-ir alvo-toque"${entry.npcId ? ` data-guia-goto-npc="${esc(entry.npcId)}"` : ''}${entry.place ? ` data-guia-goto-place="${esc(entry.place)}"` : ''} data-guia-goto-city="${esc(entry.targetCity ?? entry.city)}" aria-label="${esc(`Ir para referência de ${entry.title}`)}">→ Ir até lá</button>`
     : ''
   const resolveBtn = !entry.resolved
     ? `<button type="button" class="diario-resolver alvo-toque" data-diario-resolve="${esc(entry.id)}" aria-label="${esc(`Marcar como resolvida: ${entry.title}`)}">✓ Marcar resolvida</button>`
@@ -139,7 +139,7 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
   const scope: DiaryScope = view.diaryScope ?? 'city'
   const cityEntries = diaryForCity(view.diary, view.cityId)
   const visibleEntries = scope === 'all' ? view.diary.entries : cityEntries
-  const travelClues = travelCluesFromDiary(view.diary, view.cityId)
+  const travelClues = travelCluesFromDiary(view.diary, view.cityId, { onlyUnresolved: true })
   const pendingCount = cityEntries.filter(e => !e.resolved).length
 
   let bodyHtml = ''
@@ -207,8 +207,9 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
         </section>`
       : ''
 
-    const listHtml = visibleEntries.length
-      ? `<ul class="diario-lista">${visibleEntries.map(renderDiaryItem).join('')}</ul>`
+    const entries = visibleEntries.filter(e => !travelClues.some(t => t.id === e.id))
+    const listHtml = entries.length
+      ? `<ul class="diario-lista">${entries.map(renderDiaryItem).join('')}</ul>`
       : '<p class="diario-vazio">Nenhuma anotação ainda. Pergunte ao Guia ou aos moradores para descobrir pistas e encaminhamentos.</p>'
 
     bodyHtml = `<section class="guia-painel-aba" role="tabpanel" aria-label="Diário">

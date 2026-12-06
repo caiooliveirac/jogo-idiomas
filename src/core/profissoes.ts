@@ -399,6 +399,7 @@ export function availableProfessionActions(
 ): AvailableProfessionAction[] {
   const out: AvailableProfessionAction[] = []
   for (const action of catalog.actions) {
+    if (action.city !== hero.city) continue
     if (!action.npcIds.includes('*') && !action.npcIds.includes(npcId)) continue
     if (action.notFlags?.some(f => flags.includes(f))) continue
     if (action.ifFlags?.some(f => !hasFlag(flags, f))) continue
@@ -533,9 +534,9 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
     const baseDiscount = action.offer.discountCents ?? -40
     const hasBonus = Boolean(action.offer.bonusIfFlag && ctx.flags.includes(action.offer.bonusIfFlag))
     const totalDiscount = baseDiscount + (hasBonus ? (action.offer.bonusDiscountCents ?? 0) : 0)
-    priceDelta = totalDiscount
+    priceDelta = Math.min(0, totalDiscount - (ctx.npcMemory[ctx.npcId]?.priceDelta ?? 0))
     const currentDelta = ctx.npcMemory[ctx.npcId]?.priceDelta ?? 0
-    effectivePrice = Math.max(0, action.offer.askingPrice + currentDelta + totalDiscount)
+    effectivePrice = Math.max(0, action.offer.askingPrice + currentDelta + priceDelta)
   }
 
   if (action.kind === 'investigar' && action.investigation) {

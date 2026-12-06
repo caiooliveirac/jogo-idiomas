@@ -137,7 +137,14 @@ export function highlightedChallengeIds(items: readonly PriorityItem[]) {
 
 export function loadSavedMemory(raw: string | null, now = Date.now()): SavedState {
   const legacyLexicons = Object.fromEntries(Object.values(world.cities).map(c => [c.content.lang, c.content.lexicon]))
-  return migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  const mem = migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  // Saves anteriores a world (inclusive quem já viajou) registravam a
+  // devolução apenas em lenaAmiga. Nunca perca esse progresso ao trocar de cidade.
+  if (mem.lenaAmiga) {
+    mem.world ??= {}
+    mem.world.freiburg ??= { flags: ['amiga', 'devolvido'], completedStorylets: ['lena-barco'], npcMemory: {} }
+  }
+  return mem
 }
 
 export interface NpcChoiceStatus {

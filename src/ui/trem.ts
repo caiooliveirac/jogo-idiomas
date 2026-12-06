@@ -45,7 +45,7 @@ export function renderStationHtml(
       : `<small class="destino-pista livre" data-pista-ativa="false"><span class="ev-tag">Exploração livre</span> ${esc(m.motivo)}</small>`
     return `<button type="button" class="destino${m.temPista ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
       `<strong>🚆 ${esc(cityName)}</strong>` +
-      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${m.minutes} min · ${esc(fmtMoney(m.price))}</small>` +
+      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${esc(String(m.minutes))} min · ${esc(fmtMoney(m.price))}</small>` +
       pistaBadge +
       `<small class="destino-nivel">${esc(m.avisoNivel)}</small>` +
       `</button>`
@@ -67,6 +67,7 @@ export function requestStationTravel(
   world: WorldDef,
   to: string,
 ): { ok: true; to: string; cityName: string } | { ok: false; error: string } {
+  if (g.state.hero.city !== g.city.id) return { ok: false, error: 'Viagem já iniciada.' }
   const r = travel(g.state.hero, world, to)
   if (!r.ok) return { ok: false, error: `Não dá: ${r.why}.` }
   for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
@@ -80,8 +81,9 @@ export function stationPanel(
   motives?: TravelMotiveView[],
 ) {
   const el = $('#estacao')
+  if (g.state.hero.city !== g.city.id) return
   const st = g.state.atStation
-  if (!st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
+  if (!st || g.state.phase !== 'explorar') { el.hidden = true; shownFor = ''; return }
   const resolvedMotives = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
   const key = `${st}|${g.state.hero.money}|${g.state.level}|${g.state.diary.entries.length}|${resolvedMotives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
   if (shownFor === key) { el.hidden = false; return }

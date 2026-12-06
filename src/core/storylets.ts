@@ -388,7 +388,7 @@ export function applyStoryletConsequences(
     mem.interactions++
     if (typeof cons.affinityDelta === 'number') mem.affinity += cons.affinityDelta
     for (const tag of tags) if (!mem.tags.includes(tag)) mem.tags.push(tag)
-    if (typeof cons.priceDelta === 'number') mem.priceDelta += cons.priceDelta
+    if (typeof cons.priceDelta === 'number') mem.priceDelta = Math.min(mem.priceDelta, cons.priceDelta)
     for (const clue of clues) if (!mem.clues.includes(clue)) mem.clues.push(clue)
     for (const sid of doneIds) if (!mem.completed.includes(sid)) mem.completed.push(sid)
   }
