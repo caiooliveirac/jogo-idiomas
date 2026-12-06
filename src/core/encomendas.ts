@@ -652,6 +652,7 @@ export function nearbyOrderPoint(
   orders: readonly OrderDef[],
   radius = TALK_RADIUS,
 ): NearbyOrderMatch | null {
+  if (g.state.interior) return null
   let best: NearbyOrderMatch | null = null
   for (const order of orders) {
     const prog = g.state.orders[order.id]

@@ -14,6 +14,10 @@ import {
   applyEvidenceByLang, emptyLangProfile, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
   type Assist, type ChallengeDef, type CityProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
+import {
+  activeInterior, interiorMapData, interiorNpcPosition, matchesFlag, restoreInteriorSession,
+  type InteriorSession, type SavedCityInteriors,
+} from './interiores.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
 export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
@@ -86,6 +90,12 @@ export interface State {
   savedByChallenge: Record<string, string[]>
   /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
   orders: Record<string, OrderProgress>
+  /** Sessão ativa de interior (null quando o jogador está na rua). */
+  interior: InteriorSession | null
+  /** Histórico persistível de interiores visitados e fixtures inspecionadas nesta cidade. */
+  interiorHistory: { visited: string[]; inspected: string[] }
+  /** Diálogo fechado perto deste alvo interno: não reabre até o jogador se afastar. */
+  interiorClosedNear: string | null
 }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
@@ -105,6 +115,8 @@ export interface Memory {
   progresso?: Record<string, CityProgress>
   /** Progresso persistido das encomendas entre cidades e sessões. */
   orders?: Record<string, OrderProgress>
+  /** Estado persistido de interiores (desta cidade ou mapa por cidade do SavedState). */
+  interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
 }
@@ -151,6 +163,13 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     ? Object.fromEntries(Object.entries(progress.savedByChallenge).map(([k, v]) => [k, [...v]]))
     : {}
   const orders = normalizeOrdersMap(memory.orders)
+  const rawCityInteriors = memory.interiors && typeof memory.interiors === 'object'
+    ? ('visited' in memory.interiors || 'inspected' in memory.interiors || 'active' in memory.interiors)
+      ? memory.interiors as SavedCityInteriors
+      : (memory.interiors as Record<string, SavedCityInteriors>)[city.id]
+        ?? (memory.interiors as Record<string, SavedCityInteriors>)[city.id.trim().toLowerCase()]
+    : undefined
+  const restoredInterior = restoreInteriorSession(map, rawCityInteriors)
 
   return {
     city, map, rpg,
@@ -158,19 +177,18 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     racePath: channel ? [{ x: map.anchors.lena.x + 4, z: channel.z }, ...map.water.slice(1)] : [],
     state: {
       level, phase: 'explorar', t: 0,
-      player: { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
+      player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
       boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
       evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
+      interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
     },
   }
 }
 
-const hasOne = (s: State, f: string) => (f.startsWith('!') ? !s.flags.includes(f.slice(1)) : s.flags.includes(f))
-export const has = (s: State, f?: FlagCond): boolean =>
-  !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
+export const has = (s: State, f?: FlagCond): boolean => matchesFlag(s, f)
 const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push(f); s.memoryRevision++ } }
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
@@ -290,8 +308,16 @@ export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto
   return e
 }
 
-/** Onde está um morador ou ponto de exploração agora (Lena anda; os outros ficam na âncora). */
+/** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, Lena/âncoras). */
 export function npcPos(g: Game, id: string): Vec {
+  const interior = activeInterior(g)
+  if (interior) {
+    const inpc = interior.npcs.find(n => n.id === id)
+    if (inpc) return interiorNpcPosition(inpc, g.state.hugWork).pos
+    const fix = interior.fixtures.find(f => f.id === id)
+    if (fix) return fix.interactAt ?? { x: fix.x, z: fix.z }
+    return g.state.player
+  }
   if (id === 'lena') return g.state.lena
   return g.city.npcs.find(n => n.id === id)?.at
     ?? g.city.spots?.find(sp => sp.id === id)?.at
@@ -352,6 +378,14 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   show(g, [...prefix, ...node.lines.filter(l => has(s, l.if))])
 }
 
+/** Abre um nó de diálogo explicitamente por interface (ex.: NPC dentro de um interior). */
+export function openDialogNode(g: Game, nodeId: string, speakerId: string): boolean {
+  if (g.state.phase !== 'explorar') return false
+  if (!g.city.dialog[g.state.level]?.[nodeId]) return false
+  openNode(g, nodeId, [], speakerId)
+  return true
+}
+
 function bark(g: Game, key: BarkKey, at: Vec, seconds = 5) {
   const line = g.city.barks[g.state.level][key]
   if (!line) return
@@ -367,7 +401,8 @@ function closeDialog(g: Game, near: string) {
   s.shown = []
   s.nodeAssists = []
   s.phase = 'explorar'
-  s.closedNear = near
+  if (s.interior) s.interiorClosedNear = near
+  else s.closedNear = near
 }
 
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
@@ -478,6 +513,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   }
   const npc = g.city.npcs.find(n => n.id === near)
   if (npc?.done && choice.effect) flag(s, npc.done)
+  const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
+  if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
+    flag(s, inpc.interaction.doneFlag)
+  }
 }
 
 /** Resposta com as próprias palavras: casa com a escolha mais parecida (sem IA, custo zero). */
@@ -573,6 +612,7 @@ function startRace(g: Game) {
 
 export function catchable(g: Game): Boat | null {
   const s = g.state
+  if (s.interior) return null
   if (s.phase === 'regata') return s.race?.stuck && dist(s.player, s.race.mine.pos) <= CATCH_RADIUS ? s.race.mine : null
   if (s.phase !== 'explorar' || s.boat !== 'fugindo' || s.carrying) return null
   let best: Boat | null = null
@@ -657,10 +697,15 @@ export function setTarget(g: Game, p: Vec | null) {
   if (s.phase === 'explorar' || s.phase === 'regata') { s.target = p; s.route = [] }
 }
 
+function activeCollisionMap(g: Game): MapData {
+  const interior = activeInterior(g)
+  return interior ? interiorMapData(interior) : g.map
+}
+
 /** Caminhada até um destino indicado por um painel, contornando obstáculos. */
 export function walkTo(g: Game, target: Vec) {
   if (g.state.phase !== 'explorar') return
-  const route = walkingRoute(g.map, g.state.player, target)
+  const route = walkingRoute(activeCollisionMap(g), g.state.player, target)
   g.state.target = route.shift() ?? null
   g.state.route = route
 }
@@ -668,6 +713,7 @@ export function walkTo(g: Game, target: Vec) {
 // A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.
 function travelSpeed(g: Game) {
   const s = g.state
+  if (s.interior) return PLAYER_SPEED
   return s.phase === 'regata' || s.boat === 'fugindo' ? RUN_SPEED : PLAYER_SPEED
 }
 
@@ -678,7 +724,7 @@ export function nudge(g: Game, dir: Vec, dt: number) {
   if (!L) return
   s.target = null
   s.route = []
-  s.player = moveToward(g.map, s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, travelSpeed(g) * dt)
+  s.player = moveToward(activeCollisionMap(g), s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, travelSpeed(g) * dt)
 }
 
 export function useGloss(g: Game, challengeId = activeChallenge(g)?.id, apoio = true) {
@@ -698,12 +744,23 @@ function stepBoat(path: Vec[], b: Boat, ds: number) {
 
 export function step(g: Game, dt: number) {
   const s = g.state, m = g.map, t = tune(g)
+  const interior = activeInterior(g)
+  const navMap = interior ? interiorMapData(interior) : m
   s.t += dt
   if (s.phase !== 'dialogo') s.hugWork += dt
   if (s.bubble && s.t > s.bubble.until) s.bubble = null
   if (s.target && s.phase !== 'dialogo' && s.phase !== 'fim') {
-    s.player = moveToward(m, s.player, s.target, travelSpeed(g) * dt)
+    s.player = moveToward(navMap, s.player, s.target, travelSpeed(g) * dt)
     if (dist(s.player, s.target) < 0.15) s.target = s.route.shift() ?? null
+  }
+  if (interior) {
+    // Espaço interno isolado da rua: sem Bächle, Lena, NPCs da rua, estações nem regata.
+    s.atStation = null
+    if (s.interiorClosedNear && dist(s.player, npcPos(g, s.interiorClosedNear)) > TALK_RADIUS + 1.0) {
+      s.interiorClosedNear = null
+    }
+    void t
+    return
   }
   if (s.closedNear && dist(s.player, npcPos(g, s.closedNear)) > TALK_RADIUS + 1.5) s.closedNear = null
   if (!s.flags.includes('lenda') && s.phase === 'explorar' &&
@@ -839,6 +896,14 @@ function raceStep(g: Game, dt: number) {
 /** Onde está o que importa agora (seta de A1, câmera do robô). */
 export function objectivePos(g: Game): Vec | null {
   const s = g.state, m = g.map
+  const interior = activeInterior(g)
+  if (interior) {
+    const pendingNpc = interior.npcs.find(n =>
+      n.interaction?.kind === 'dialog' && !(n.interaction.doneFlag && has(s, n.interaction.doneFlag)),
+    )
+    if (pendingNpc) return interiorNpcPosition(pendingNpc, s.hugWork).pos
+    return { ...interior.exit.at }
+  }
   if (!g.city.lostItem) {
     return g.city.npcs.find(n => n.node && has(s, n.if) && !(n.done && s.flags.includes(n.done)))?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
@@ -857,6 +922,15 @@ export function objectivePos(g: Game): Vec | null {
 /** Dica de objetivo em português (UI). */
 export function hint(g: Game): string {
   const s = g.state
+  const interior = activeInterior(g)
+  if (interior) {
+    if (s.phase === 'fim') return 'Fim por hoje'
+    const pendingNpc = interior.npcs.find(n =>
+      n.interaction?.kind === 'dialog' && !(n.interaction.doneFlag && has(s, n.interaction.doneFlag)),
+    )
+    if (pendingNpc) return `Você está em ${interior.name}. Converse com ${pendingNpc.name} ou explore o local.`
+    return `Você está em ${interior.name}. Explore o interior ou vá até a porta para sair.`
+  }
   if (s.atStation) return 'Estação de trem: escolha o destino'
   if (!g.city.lostItem) {
     if (s.phase === 'fim') return 'Fim por hoje'
