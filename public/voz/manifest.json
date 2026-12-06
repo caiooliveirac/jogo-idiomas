@@ -1259,6 +1259,14 @@
       "pt": "A Lena é minha neta."
     },
     {
+      "id": "vogt-1lcim2x",
+      "file": "vogt-1lcim2x.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Ich liebe Bergkäse vom Markt!",
+      "pt": "Adoro o queijo da montanha da feira!"
+    },
+    {
       "id": "vogt-1m1c3ul",
       "file": "vogt-1m1c3ul.mp3",
       "voice": "vogt",
@@ -2321,6 +2329,190 @@
       "scene": "A1 mia_apfel",
       "de": "Hoffentlich!",
       "pt": "Tomara!"
+    },
+    {
+      "id": "yilmaz-1m4284r",
+      "file": "yilmaz-1m4284r.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_dia",
+      "de": "Guten Morgen!",
+      "pt": "Bom dia! Que bom te ver na feira."
+    },
+    {
+      "id": "yilmaz-1bwujgt",
+      "file": "yilmaz-1bwujgt.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_dia",
+      "de": "Heute sind die Äpfel super!",
+      "pt": "Hoje as maçãs estão especialmente boas!"
+    },
+    {
+      "id": "yilmaz-11nt08m",
+      "file": "yilmaz-11nt08m.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_dia",
+      "de": "Heute sind die Birnen super!",
+      "pt": "Hoje as peras estão especialmente doces!"
+    },
+    {
+      "id": "yilmaz-1r5uc0g",
+      "file": "yilmaz-1r5uc0g.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_dia",
+      "de": "Käse? Herr Meier, nebenan!",
+      "pt": "Queijo é com o Herr Meier, ao lado!"
+    },
+    {
+      "id": "yilmaz-1pnixp5",
+      "file": "yilmaz-1pnixp5.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_dia",
+      "de": "Bitte schön! Bis morgen!",
+      "pt": "Aqui está! Até amanhã na feira!"
+    },
+    {
+      "id": "yilmaz-dohs7g",
+      "file": "yilmaz-dohs7g.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_dia",
+      "de": "Kein Problem. Bis morgen!",
+      "pt": "Sem problema. Até amanhã!"
+    },
+    {
+      "id": "meier-1xdubmq",
+      "file": "meier-1xdubmq.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Grüße! Das Wetter heute?",
+      "pt": "E aí, o que o tempo vai fazer hoje?"
+    },
+    {
+      "id": "meier-1svuedx",
+      "file": "meier-1svuedx.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Ich sage: Sonne!",
+      "pt": "Eu digo: hoje vem o sol!"
+    },
+    {
+      "id": "meier-dqs2ix",
+      "file": "meier-dqs2ix.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Ich sage: Regen!",
+      "pt": "Eu digo: hoje vem chuva!"
+    },
+    {
+      "id": "meier-1ukafj",
+      "file": "meier-1ukafj.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Bis Donnerstag!",
+      "pt": "A gente se vê na quinta!"
+    },
+    {
+      "id": "meier-e0maep",
+      "file": "meier-e0maep.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Die hat Frau Yilmaz!",
+      "pt": "Maçãs são com a Frau Yilmaz, ao lado!"
+    },
+    {
+      "id": "meier-bop15n",
+      "file": "meier-bop15n.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Bitte schön! Sehr gut!",
+      "pt": "Aqui está! Hoje está especialmente bom."
+    },
+    {
+      "id": "meier-1eqav23",
+      "file": "meier-1eqav23.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_dia",
+      "de": "Gern! Bis morgen!",
+      "pt": "Claro! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-jgolbb",
+      "file": "hoffmann-jgolbb.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_dia",
+      "de": "Hallo! Eine kleine Brezel?",
+      "pt": "Oi! Um pretzel pequeno por um euro?"
+    },
+    {
+      "id": "hoffmann-lq1vdu",
+      "file": "hoffmann-lq1vdu.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_dia",
+      "de": "Die kleine Brezel ist jetzt berühmt!",
+      "pt": "Desde a história do boato, todo mundo quer o pretzel pequeno!"
+    },
+    {
+      "id": "hoffmann-k1hvhd",
+      "file": "hoffmann-k1hvhd.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_dia",
+      "de": "Mia ist in der Schule.",
+      "pt": "A Mia está na escola agora."
+    },
+    {
+      "id": "hoffmann-ymjs3f",
+      "file": "hoffmann-ymjs3f.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_dia",
+      "de": "Groß? Bei Frau Hug!",
+      "pt": "Os grandes são da Frau Hug!"
+    },
+    {
+      "id": "hoffmann-zu9kn0",
+      "file": "hoffmann-zu9kn0.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_dia",
+      "de": "Bitte! Bis morgen!",
+      "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-160ttn8",
+      "file": "hoffmann-160ttn8.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_dia",
+      "de": "Okay! Bis morgen!",
+      "pt": "Tá! Até amanhã!"
+    },
+    {
+      "id": "vogt-1ewmoel",
+      "file": "vogt-1ewmoel.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_kaese",
+      "de": "Guten Tag! Wie geht es Ihnen?",
+      "pt": "Boa tarde! Como vai?"
+    },
+    {
+      "id": "vogt-3rf50n",
+      "file": "vogt-3rf50n.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_kaese",
+      "de": "Brot? Ich habe Brot!",
+      "pt": "Pão eu tenho em casa, obrigado!"
+    },
+    {
+      "id": "vogt-8bwhvw",
+      "file": "vogt-8bwhvw.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_kaese",
+      "de": "Bergkäse! Sie wissen das noch!",
+      "pt": "Queijo da montanha! Você lembrou que eu adoro!"
+    },
+    {
+      "id": "vogt-e4ilo3",
+      "file": "vogt-e4ilo3.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_kaese",
+      "de": "Bis bald!",
+      "pt": "Até logo!"
     },
     {
       "id": "lena-12q9bsr",
@@ -3523,6 +3715,14 @@
       "pt": "Você é o visitante com o caderno de viagem, não é?"
     },
     {
+      "id": "vogt-170ytaw",
+      "file": "vogt-170ytaw.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Bergkäse vom Markt, den liebe ich!",
+      "pt": "Queijo da montanha da feira, eu adoro!"
+    },
+    {
       "id": "vogt-ub7eq7",
       "file": "vogt-ub7eq7.mp3",
       "voice": "vogt",
@@ -4385,6 +4585,150 @@
       "scene": "A2 mia_apfel",
       "de": "Käse? Nein, den mag ich nicht!",
       "pt": "Queijo? Eca!"
+    },
+    {
+      "id": "yilmaz-1r30vp0",
+      "file": "yilmaz-1r30vp0.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_dia",
+      "de": "Guten Morgen! Schön, Sie zu sehen.",
+      "pt": "Bom dia! Que bom te ver na feira."
+    },
+    {
+      "id": "yilmaz-93qsmt",
+      "file": "yilmaz-93qsmt.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_dia",
+      "de": "Heute sind die Äpfel besonders gut!",
+      "pt": "Hoje as maçãs estão especialmente boas!"
+    },
+    {
+      "id": "yilmaz-1x4zjq",
+      "file": "yilmaz-1x4zjq.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_dia",
+      "de": "Heute sind die Birnen besonders süß!",
+      "pt": "Hoje as peras estão especialmente doces!"
+    },
+    {
+      "id": "yilmaz-wyn0s0",
+      "file": "yilmaz-wyn0s0.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_dia",
+      "de": "Käse hat Herr Meier, nebenan!",
+      "pt": "Queijo é com o Herr Meier, ao lado!"
+    },
+    {
+      "id": "yilmaz-8vii7i",
+      "file": "yilmaz-8vii7i.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_dia",
+      "de": "Bitte schön! Bis morgen auf dem Markt!",
+      "pt": "Aqui está! Até amanhã na feira!"
+    },
+    {
+      "id": "meier-gda7tt",
+      "file": "meier-gda7tt.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_dia",
+      "de": "Na, was sagt das Wetter heute?",
+      "pt": "E aí, o que o tempo vai fazer hoje?"
+    },
+    {
+      "id": "meier-2iemns",
+      "file": "meier-2iemns.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_dia",
+      "de": "Ich sage: heute kommt die Sonne!",
+      "pt": "Eu digo: hoje vem o sol!"
+    },
+    {
+      "id": "meier-17kwls2",
+      "file": "meier-17kwls2.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_dia",
+      "de": "Ich sage: heute kommt Regen!",
+      "pt": "Eu digo: hoje vem chuva!"
+    },
+    {
+      "id": "meier-1pyj2ui",
+      "file": "meier-1pyj2ui.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_dia",
+      "de": "Wir sehen uns am Donnerstag!",
+      "pt": "A gente se vê na quinta!"
+    },
+    {
+      "id": "meier-q6njb3",
+      "file": "meier-q6njb3.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_dia",
+      "de": "Äpfel hat Frau Yilmaz, nebenan!",
+      "pt": "Maçãs são com a Frau Yilmaz, ao lado!"
+    },
+    {
+      "id": "meier-1uxl50r",
+      "file": "meier-1uxl50r.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_dia",
+      "de": "Bitte schön! Der ist heute besonders gut.",
+      "pt": "Aqui está! Hoje está especialmente bom."
+    },
+    {
+      "id": "hoffmann-t6jvtn",
+      "file": "hoffmann-t6jvtn.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_dia",
+      "de": "Hallo! Eine kleine Brezel für einen Euro?",
+      "pt": "Oi! Um pretzel pequeno por um euro?"
+    },
+    {
+      "id": "hoffmann-1lksfc2",
+      "file": "hoffmann-1lksfc2.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_dia",
+      "de": "Seit der Geschichte will jeder die kleine Brezel!",
+      "pt": "Desde a história do boato, todo mundo quer o pretzel pequeno!"
+    },
+    {
+      "id": "hoffmann-ku6lay",
+      "file": "hoffmann-ku6lay.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_dia",
+      "de": "Mia ist jetzt in der Schule.",
+      "pt": "A Mia está na escola agora."
+    },
+    {
+      "id": "hoffmann-ezwv4s",
+      "file": "hoffmann-ezwv4s.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_dia",
+      "de": "Große Brezeln hat Frau Hug!",
+      "pt": "Os grandes são da Frau Hug!"
+    },
+    {
+      "id": "hoffmann-1jvck8m",
+      "file": "hoffmann-1jvck8m.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_dia",
+      "de": "Bitte schön! Bis morgen!",
+      "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "vogt-1k5nc9e",
+      "file": "vogt-1k5nc9e.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_kaese",
+      "de": "Guten Tag! Wie geht es Ihnen heute?",
+      "pt": "Boa tarde! Como vai?"
+    },
+    {
+      "id": "vogt-r8or5b",
+      "file": "vogt-r8or5b.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_kaese",
+      "de": "Brot habe ich zu Hause, danke!",
+      "pt": "Pão eu tenho em casa, obrigado!"
     },
     {
       "id": "lena-pg5o5e",
@@ -5363,6 +5707,14 @@
       "pt": "Você é a pessoa jovem do caderno de viagem de quem todos falam, não é?"
     },
     {
+      "id": "vogt-5070ej",
+      "file": "vogt-5070ej.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_oi",
+      "de": "Bergkäse vom Markt esse ich am liebsten.",
+      "pt": "Queijo da montanha da feira é o que eu mais gosto de comer."
+    },
+    {
       "id": "vogt-psfwd4",
       "file": "vogt-psfwd4.mp3",
       "voice": "vogt",
@@ -6241,6 +6593,158 @@
       "scene": "B1 mia_apfel",
       "de": "Ein Apfel! Du weißt noch, dass ich Äpfel liebe!",
       "pt": "Uma maçã! Você lembrou que eu amo maçã!"
+    },
+    {
+      "id": "yilmaz-galk86",
+      "file": "yilmaz-galk86.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_dia",
+      "de": "Guten Morgen! Schön, dass Sie wieder auf dem Markt sind.",
+      "pt": "Bom dia! Que bom te ver na feira."
+    },
+    {
+      "id": "yilmaz-1szmdwz",
+      "file": "yilmaz-1szmdwz.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_dia",
+      "de": "Heute sind die Äpfel besonders gut, ganz frisch aus der Region.",
+      "pt": "Hoje as maçãs estão especialmente boas!"
+    },
+    {
+      "id": "yilmaz-b38sn1",
+      "file": "yilmaz-b38sn1.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_dia",
+      "de": "Heute sind die Birnen besonders süß, probieren Sie mal!",
+      "pt": "Hoje as peras estão especialmente doces!"
+    },
+    {
+      "id": "yilmaz-3wpnt4",
+      "file": "yilmaz-3wpnt4.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_dia",
+      "de": "Käse? Den hat doch Herr Meier, gleich nebenan!",
+      "pt": "Queijo é com o Herr Meier, ao lado!"
+    },
+    {
+      "id": "meier-16hez0a",
+      "file": "meier-16hez0a.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_dia",
+      "de": "Na, wissen Sie schon, was das Wetter heute macht?",
+      "pt": "E aí, o que o tempo vai fazer hoje?"
+    },
+    {
+      "id": "meier-fsj7kk",
+      "file": "meier-fsj7kk.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_dia",
+      "de": "Ich sage: Heute kommt die Sonne, egal was das Radio sagt!",
+      "pt": "Eu digo: hoje vem o sol!"
+    },
+    {
+      "id": "meier-1xv8hsn",
+      "file": "meier-1xv8hsn.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_dia",
+      "de": "Ich sage: Heute kommt Regen, bleiben Sie lieber drinnen!",
+      "pt": "Eu digo: hoje vem chuva!"
+    },
+    {
+      "id": "meier-hfpho2",
+      "file": "meier-hfpho2.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_dia",
+      "de": "Und am Donnerstag sehen wir uns am Stammtisch!",
+      "pt": "A gente se vê na quinta!"
+    },
+    {
+      "id": "meier-1hdsa1f",
+      "file": "meier-1hdsa1f.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_dia",
+      "de": "Äpfel? Die hat Frau Yilmaz, gleich nebenan.",
+      "pt": "Maçãs são com a Frau Yilmaz, ao lado!"
+    },
+    {
+      "id": "meier-ocjca8",
+      "file": "meier-ocjca8.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_dia",
+      "de": "Bitte schön! Der ist heute besonders kräftig.",
+      "pt": "Aqui está! Hoje está especialmente bom."
+    },
+    {
+      "id": "meier-1p6jovl",
+      "file": "meier-1p6jovl.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_dia",
+      "de": "Aber gern! Bis morgen!",
+      "pt": "Claro! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-pfd8v2",
+      "file": "hoffmann-pfd8v2.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_dia",
+      "de": "Hallo! Wie wäre es mit einer kleinen Brezel für einen Euro?",
+      "pt": "Oi! Um pretzel pequeno por um euro?"
+    },
+    {
+      "id": "hoffmann-1vkxzxv",
+      "file": "hoffmann-1vkxzxv.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_dia",
+      "de": "Seit der Geschichte mit dem Gerücht will jeder meine kleine Brezel!",
+      "pt": "Desde a história do boato, todo mundo quer o pretzel pequeno!"
+    },
+    {
+      "id": "hoffmann-1gd00eb",
+      "file": "hoffmann-1gd00eb.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_dia",
+      "de": "Mia ist jetzt in der Schule, um eins hole ich sie ab.",
+      "pt": "A Mia está na escola agora."
+    },
+    {
+      "id": "hoffmann-ijkqem",
+      "file": "hoffmann-ijkqem.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_dia",
+      "de": "Große Brezeln macht Frau Hug, ich mache nur die kleinen.",
+      "pt": "Os grandes são da Frau Hug!"
+    },
+    {
+      "id": "hoffmann-211m9j",
+      "file": "hoffmann-211m9j.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_dia",
+      "de": "Bitte schön, ganz frisch! Bis morgen!",
+      "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "vogt-r6qf88",
+      "file": "vogt-r6qf88.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_kaese",
+      "de": "Guten Tag! Schön, Sie zu sehen. Wie geht es Ihnen?",
+      "pt": "Boa tarde! Como vai?"
+    },
+    {
+      "id": "vogt-1fdkkb",
+      "file": "vogt-1fdkkb.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_kaese",
+      "de": "Brot? Danke, aber das habe ich zu Hause.",
+      "pt": "Pão eu tenho em casa, obrigado!"
+    },
+    {
+      "id": "vogt-18vt5zd",
+      "file": "vogt-18vt5zd.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_kaese",
+      "de": "Bergkäse vom Markt! Sie wissen noch, dass ich den so liebe.",
+      "pt": "Queijo da montanha! Você lembrou que eu adoro!"
     },
     {
       "id": "lena-1ge8mf3",

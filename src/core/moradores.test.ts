@@ -319,7 +319,7 @@ describe('capítulo 7: cartão de carimbos, boas-vindas e presente lembrado', ()
   })
 
   it('presente lembrado: a Mia disse que ama maçã; levar uma, outro dia, sai do inventário e ela lembra', () => {
-    const g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(8) }, rpg)
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(8, 15) }, rpg) // à tarde, sem feira (o pai não chama)
     g.state.flags.push('mia:c1', 'hoffmann:c1')
     chegar(g, 'mia')
     expect(g.state.node).toBeNull() // sem maçã, nada
@@ -327,5 +327,35 @@ describe('capítulo 7: cartão de carimbos, boas-vindas e presente lembrado', ()
     conversar(g, 'mia', de => de.startsWith('Ich habe einen Apfel'))
     expect(g.state.hero.items.apfel).toBe(0)
     expect(g.state.flags).toContain('mia:apfel')
+  })
+})
+
+describe('capítulo 8: a feira de cada dia', () => {
+  const quando = (d: number, h: number) => new Date(2026, 11, d, h, 0).getTime()
+
+  it('na terça de manhã a Yilmaz oferece pera; à tarde, sem feira, não há ritual', () => {
+    const terca = newGame(freiburg, freiburgMapa, 'A2', { now: quando(8, 9), relogio: quando(8, 9) }, rpg)
+    terca.state.flags.push('yilmaz:c1')
+    chegar(terca, 'yilmaz')
+    expect(terca.state.node).toBe('yilmaz_dia')
+    expect(visibleChoices(terca).map(c => c.de)).toContain('Ich nehme zwei Birnen.')
+    expect(visibleChoices(terca).map(c => c.de)).not.toContain('Ich nehme zwei Äpfel.')
+    const tarde = newGame(freiburg, freiburgMapa, 'A2', { now: quando(8, 16), relogio: quando(8, 16) }, rpg)
+    tarde.state.flags.push('yilmaz:c1')
+    chegar(tarde, 'yilmaz')
+    expect(tarde.state.node).toBeNull()
+  })
+
+  it('o Bergkäse do Meier vira o presente do Opa Vogt', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: quando(9, 9), relogio: quando(9, 9) }, rpg)
+    g.state.flags.push('meier:c1', 'segredo:vogt', 'vogt:c1')
+    conversar(g, 'meier', de => de.startsWith('Ein Stück Bergkäse'))
+    expect(g.state.hero.items.bergkaese).toBe(1)
+    const amanha = newGame(freiburg, freiburgMapa, 'A2', { now: quando(10, 9), relogio: quando(10, 9) }, rpg)
+    amanha.state.flags = [...g.state.flags]
+    amanha.state.hero = g.state.hero
+    conversar(amanha, 'vogt', de => de.startsWith('Ich habe Bergkäse'))
+    expect(amanha.state.flags).toContain('vogt:kaese')
+    expect(amanha.state.hero.items.bergkaese).toBe(0)
   })
 })

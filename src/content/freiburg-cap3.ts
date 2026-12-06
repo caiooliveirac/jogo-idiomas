@@ -94,6 +94,7 @@ const A1: Dialog = {
     lines: [
       { who: 'vogt', de: 'Guten Abend. Ich bin Herr Vogt.', pt: 'Boa noite. Sou o Herr Vogt.' },
       { who: 'vogt', de: 'Lena ist meine Enkelin.', pt: 'A Lena é minha neta.' },
+      { who: 'vogt', de: 'Ich liebe Bergkäse vom Markt!', pt: 'Adoro o queijo da montanha da feira!' },
     ],
     choices: [
       { de: 'Sind Sie der Bäcker?', pt: 'O senhor é o padeiro?', ok: false, reply: [{ who: 'vogt', de: 'Nein, ich mache Sachen aus Holz.', pt: 'Não, eu faço coisas de madeira.' },
@@ -187,6 +188,7 @@ const A2: Dialog = {
     lines: [
       { who: 'vogt', de: 'Guten Abend. Ich bin Herr Vogt, der Opa von Lena.', pt: 'Boa noite. Sou o Herr Vogt, avô da Lena.' },
       { who: 'vogt', de: 'Sie sind der Gast mit dem Wanderbuch, oder?', pt: 'Você é o visitante com o caderno de viagem, não é?' },
+      { who: 'vogt', de: 'Bergkäse vom Markt, den liebe ich!', pt: 'Queijo da montanha da feira, eu adoro!' },
     ],
     choices: [
       { de: 'Backen Sie auch Brot?', pt: 'O senhor também faz pão?', ok: false, reply: [{ who: 'vogt', de: 'Nein, ich bin Schreiner. Ich mache Sachen aus Holz.', pt: 'Não, sou marceneiro. Faço coisas de madeira.' }] },
@@ -277,6 +279,7 @@ const B1: Dialog = {
     lines: [
       { who: 'vogt', de: 'Guten Abend. Ich bin Herr Vogt, der Opa von Lena.', pt: 'Boa noite. Sou o Herr Vogt, avô da Lena.' },
       { who: 'vogt', de: 'Sie sind der junge Mensch mit dem Wanderbuch, von dem alle erzählen, oder?', pt: 'Você é a pessoa jovem do caderno de viagem de quem todos falam, não é?' },
+      { who: 'vogt', de: 'Bergkäse vom Markt esse ich am liebsten.', pt: 'Queijo da montanha da feira é o que eu mais gosto de comer.' },
     ],
     choices: [
       { de: 'Waren Sie früher Bäcker?', pt: 'O senhor era padeiro antes?', ok: false, reply: [{ who: 'vogt', de: 'Bäcker? Nein, ich bin Schreiner. Bei mir war alles aus Holz.', pt: 'Padeiro? Não, sou marceneiro. Comigo era tudo de madeira.' }] },
