@@ -574,13 +574,14 @@ export const gestosLongos: Gesto[] = ['ocioso', 'andar', 'falar', 'ouvir']
  */
 export const corposFigurantes = {
   // player_m, player_f, base_old e base_young viraram Nico, Selin, Vogt e Ana: a multidão não usa rosto de morador
-  homem: { modelos: ['base_m'], altura: 1.76, clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+  // + 4 corpos do Tripo (06/12): estudante, trabalhador, turista e a senhora da feira
+  homem: { modelos: ['base_m', 'fig_trabalhador', 'fig_estudante'], altura: 1.76, clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
     gestos: { ocioso: ['Idle_02', 'Idle_3', 'Idle_7', 'Idle_11'], andar: ['walking_2', 'Casual_Walk', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
       telefone: ['Phone_Call_Gesture'], beber: ['Stand_and_Drink'], pegar: ['Collect_Object'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'], correr: ['Run_02'] } },
-  mulher: { modelos: ['keller'], altura: 1.63, clipes: ['anim/mulher'],
+  mulher: { modelos: ['keller', 'fig_turista'], altura: 1.63, clipes: ['anim/mulher'],
     gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around'], telefone: ['Phone_Conversation'],
       beber: ['Stand_and_Drink'], pegar: ['Female_Stand_Pick_Fruit_Basket'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
-  idoso: { modelos: ['keller'], altura: 1.6, clipes: ['anim/mulher'],
+  idoso: { modelos: ['fig_senhora', 'keller'], altura: 1.6, clipes: ['anim/mulher'],
     gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman'], olhar: ['Long_Breathe_and_Look_Around'], pegar: ['Female_Stand_Pick_Fruit_Basket'],
       beber: ['Stand_and_Drink'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
   crianca: { modelos: ['kid_boy'], altura: 1.3, clipes: ['anim/lena', 'anim/crianca'],

@@ -137,6 +137,7 @@ export const rpg: RpgCatalog = {
     { id: 'wanderbuch-stempel-henri', name: 'Tampon · Henri, bouquiniste', pt: 'carimbo do Henri, em Estrasburgo', kind: 'lembranca' },
     { id: 'mein-schiffle', name: 'Mein eigenes Schiffle', pt: 'o seu próprio barquinho, feito na oficina da Sommer', kind: 'lembranca' },
     { id: 'kaffee', name: 'Kaffee vom Fahrrad', pt: 'café da bicicleta do Nico', kind: 'comida' },
+    { id: 'birne', name: 'Birne', pt: 'pera', kind: 'comida' },
     { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
     { id: 'medalha-barco-salvo', name: 'Medaille · Das gerettete Boot', pt: 'medalha: o barquinho salvo do Bächle', kind: 'lembranca' },
     { id: 'medalha-stammkunde', name: 'Medaille · Stammkunde', pt: 'medalha: freguês da Bäckerei Hug ("Wie immer?")', kind: 'lembranca' },

@@ -5,6 +5,8 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { retargetar } from './clipe.ts'
+import { montarRosto } from './rosto.ts'
+import { rostos } from '../content/rostos.ts'
 
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
@@ -62,6 +64,8 @@ export interface Ator {
 }
 
 const LOCOMOCAO = /walk|run|skip|strut/i
+/** Clipes de conversa: a boca mexe enquanto um deles toca. */
+const FALA = /talk|chat|interact|conversation|explain|argu/i
 
 /**
  * Velocidade do pé de apoio em relação ao quadril num clipe que anda sem sair do lugar:
@@ -178,6 +182,8 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
   acoes.get(cur)?.play()
+  // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
+  const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
   return {
     root,
     atual: () => cur,
@@ -211,7 +217,7 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
       prev?.fadeOut(transicao)
       cur = clipe
     },
-    update(dt) { mixer.update(dt) },
+    update(dt) { mixer.update(dt); rosto?.update(dt, FALA.test(cur)) },
   }
 }
 
