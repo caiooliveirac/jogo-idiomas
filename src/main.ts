@@ -546,18 +546,20 @@ addEventListener('keydown', e => {
   if (e.key.startsWith('Arrow')) e.preventDefault()
   keys.add(e.key.toLowerCase())
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
-    if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
-      const match = nearbyOrderPoint(ref.current, ORDERS)
+    const g0 = ref.current
+    if (!grab(g0) && g0.state.phase === 'explorar') {
+      const match = nearbyOrderPoint(g0, ORDERS)
       if (match) {
         orderCtrl.openOrder(match.order, match.point, match.mode)
       } else {
-        const arrival = nearbyDiscoveryArrival(ref.current, DISCOVERIES)
+        const arrival = nearbyDiscoveryArrival(g0, DISCOVERIES)
         if (arrival) {
           discoveryCtrl.openArrival(arrival.discovery, arrival.target)
         } else {
-          const disc = nearbyDiscoveryPoint(ref.current, DISCOVERIES)
+          const disc = nearbyDiscoveryPoint(g0, DISCOVERIES)
           if (disc) discoveryCtrl.openDiscovery(disc.discovery, disc.point, disc.mode)
-          else if (e.key === ' ') acoesH.tecla(' ', ref.current)
+          // Espaço sem nada para pegar, encomenda ou descoberta por perto: pula
+          else if (e.key === ' ') acoesH.tecla(' ', g0)
         }
       }
     }
