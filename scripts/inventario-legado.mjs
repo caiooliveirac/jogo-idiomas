@@ -48,23 +48,28 @@ function walkFiles(baseDir, relDir = '', options = {}) {
       out.push(...walkFiles(baseDir, childRel, options))
     } else if (entry.isFile()) {
       out.push({ rel: toPosix(childRel), abs: childAbs, size: statSync(childAbs).size })
+    } else {
+      throw new Error(`Tipo de arquivo não suportado na origem: ${childRel}`)
     }
   }
   return out
 }
 
-function readJsonSafe(filePath) {
+function lerJsonOpcional(filePath) {
   if (!existsSync(filePath)) return null
   try {
-    return JSON.parse(readFileSync(filePath, 'utf8'))
-  } catch {
-    return null
+    const dados = JSON.parse(readFileSync(filePath, 'utf8'))
+    if (dados === null || typeof dados !== 'object') throw new Error('esperado objeto ou lista JSON')
+    return dados
+  } catch (err) {
+    throw new Error(`JSON inválido em ${filePath}: ${err.message}`)
   }
 }
 
 function listDirFiles(baseDir, relDir, predicate = () => true) {
   const dir = join(baseDir, relDir)
   if (!existsSync(dir)) return []
+  if (!statSync(dir).isDirectory()) throw new Error(`Esperado diretório: ${dir}`)
   return readdirSync(dir, { withFileTypes: true })
     .filter(e => e.isFile() && predicate(e.name))
     .map(e => {
@@ -92,6 +97,7 @@ function lerMetadadosGit(origemDir, repoFallback) {
     try {
       return execFileSync('git', ['-C', origemDir, ...args], {
         encoding: 'utf8',
+        env: { ...process.env, LC_ALL: 'C', GIT_CONFIG_NOSYSTEM: '1' },
         stdio: ['ignore', 'pipe', 'ignore'],
       }).trim()
     } catch {
@@ -113,14 +119,27 @@ function lerMetadadosGit(origemDir, repoFallback) {
 }
 
 function auditarAudiosElevenLabs(origemDir) {
-  const pastas = ['audio/de/eleven', 'audio/de/npc', 'audio/fr/npc']
+  const falasPorChave = new Map()
+  for (const f of listDirFiles(origemDir, 'src/data/rpg/historias', n => n.endsWith('.json'))) {
+    const j = lerJsonOpcional(f.abs)
+    for (const h of Array.isArray(j?.historias) ? j.historias : []) {
+      for (const fala of Array.isArray(h?.falas) ? h.falas : []) {
+        for (const [faixa, dados] of Object.entries(fala.nivel || {})) {
+          falasPorChave.set(`${j.pack}/${fala.id}/${faixa}`, dados.fala)
+        }
+      }
+    }
+  }
+  const pastas = [...new Set(walkFiles(origemDir, 'audio')
+    .map(f => f.rel.match(/^audio\/[^/]+\/(?:eleven|npc)\//)?.[0].slice(0, -1))
+    .filter(Boolean))].sort(cmpAscii)
   const porPasta = {}
   const porIdioma = {}
   let totalMp3 = 0
   let totalBytes = 0
 
   for (const pasta of pastas) {
-    const mp3s = listDirFiles(origemDir, pasta, name => name.endsWith('.mp3'))
+    const mp3s = walkFiles(origemDir, pasta).filter(f => /\.mp3$/i.test(f.rel)).map(f => ({ ...f, name: f.rel.slice(pasta.length + 1) }))
     const bytes = sumBytes(mp3s)
     const lang = pasta.split('/')[1]
     porIdioma[lang] = (porIdioma[lang] || 0) + mp3s.length
@@ -128,15 +147,15 @@ function auditarAudiosElevenLabs(origemDir) {
     totalBytes += bytes
 
     const info = { mp3: mp3s.length, bytes }
-    if (pasta === 'audio/de/eleven') {
-      const manifest = readJsonSafe(join(origemDir, 'audio/de/manifest.json'))
+    if (pasta.endsWith('/eleven')) {
+      const manifest = lerJsonOpcional(join(origemDir, `audio/${lang}/manifest.json`))
       if (manifest && Array.isArray(manifest.clips)) {
         info.clipesManifesto = manifest.clips.length
         info.creditosManifesto = manifest.clips.reduce((acc, c) => acc + (Number(c.credits) || 0), 0)
         info.modelo = manifest.model || null
       }
     } else {
-      const script = readJsonSafe(join(origemDir, `${pasta}/script.json`))
+      const script = lerJsonOpcional(join(origemDir, `${pasta}/script.json`))
       if (script && Array.isArray(script.clips)) {
         const noDisco = new Set(mp3s.map(m => m.name))
         const comMp3NoDisco = script.clips.filter(c => c.file && noDisco.has(c.file)).length
@@ -144,12 +163,28 @@ function auditarAudiosElevenLabs(origemDir) {
         info.clipesComMp3NoDisco = comMp3NoDisco
         info.clipesSemMp3NoDisco = Math.max(0, script.clips.length - comMp3NoDisco)
         info.modelo = script.model || null
+        const correspondencias = {}
+        for (const c of script.clips) {
+          if (typeof c.key !== 'string' || !noDisco.has(c.file) || !falasPorChave.has(c.key)) continue
+          const texto = falasPorChave.get(c.key)
+          if (typeof texto !== 'string' || texto !== c[lang]) continue
+          const pack = c.key.split('/')[0]
+          ;(correspondencias[pack] ??= new Set()).add(c.file)
+        }
+        info.mp3ComChaveETextoHistoria = sortObjectKeys(Object.fromEntries(Object.entries(correspondencias).map(([k, v]) => [k, v.size])))
+        info.clipesComMp3PorPacote = sortObjectKeys(script.clips.reduce((acc, c) => {
+          if (c.key?.includes('/') && noDisco.has(c.file)) {
+            const pack = c.key.split('/')[0]
+            acc[pack] = (acc[pack] || 0) + 1
+          }
+          return acc
+        }, {}))
       }
     }
     porPasta[pasta] = info
   }
 
-  const voicesJson = readJsonSafe(join(origemDir, 'src/data/voices.json'))
+  const voicesJson = lerJsonOpcional(join(origemDir, 'src/data/voices.json'))
   const langsObj = voicesJson?.langs && typeof voicesJson.langs === 'object' ? voicesJson.langs : {}
   const idiomasVozes = Object.keys(langsObj).length
   const vozesCatalogadas = Object.values(langsObj).reduce(
@@ -171,22 +206,48 @@ function auditarAudiosElevenLabs(origemDir) {
 }
 
 function auditarAudiosHumanos(origemDir) {
-  const mp3s = listDirFiles(origemDir, 'audio/de/human', name => name.endsWith('.mp3'))
-  const bytes = sumBytes(mp3s)
-  const humanJson = readJsonSafe(join(origemDir, 'audio/de/human.json'))
-  const clips = Array.isArray(humanJson?.clips) ? humanJson.clips : []
+  const mp3s = walkFiles(origemDir, 'audio').filter(f => /^audio\/[^/]+\/human\/.*\.mp3$/i.test(f.rel))
+  const idiomas = [...new Set([
+    ...mp3s.map(f => f.rel.split('/')[1]),
+    ...walkFiles(origemDir, 'audio').filter(f => /^audio\/[^/]+\/human\.json$/.test(f.rel)).map(f => f.rel.split('/')[1]),
+  ])].sort(cmpAscii)
   const licencas = {}
-  for (const clip of clips) {
-    const lic = clip?.lic || 'desconhecida'
-    licencas[lic] = (licencas[lic] || 0) + 1
+  const porIdioma = {}
+  const fontes = new Set()
+  const manifests = []
+  let registrosManifesto = 0
+  let registrosSemMp3 = 0
+  for (const lang of idiomas) {
+    const manifestoPath = `audio/${lang}/human.json`
+    const humanJson = lerJsonOpcional(join(origemDir, manifestoPath))
+    if (humanJson) manifests.push(manifestoPath)
+    if (humanJson?.source) fontes.add(humanJson.source)
+    const clips = Array.isArray(humanJson?.clips) ? humanJson.clips : []
+    const arquivos = new Map(mp3s.filter(f => f.rel.split('/')[1] === lang).map(f => [f.rel, f]))
+    const licPorArquivo = new Map()
+    for (const clip of clips) {
+      const rel = `audio/${lang}/${clip.file}`
+      if (licPorArquivo.has(rel)) throw new Error(`Registro humano duplicado: ${rel}`)
+      licPorArquivo.set(rel, clip.lic || 'desconhecida')
+      if (!arquivos.has(rel)) registrosSemMp3++
+    }
+    registrosManifesto += clips.length
+    porIdioma[lang] = arquivos.size
+    for (const rel of arquivos.keys()) {
+      const lic = licPorArquivo.get(rel) || 'desconhecida'
+      licencas[lic] = (licencas[lic] || 0) + 1
+    }
   }
   return {
     quantidade: mp3s.length,
     detalhes: {
       totalMp3: mp3s.length,
-      totalBytes: bytes,
-      registrosManifesto: clips.length,
-      fonte: humanJson?.source || 'tatoeba',
+      totalBytes: sumBytes(mp3s),
+      registrosManifesto,
+      registrosSemMp3,
+      porIdioma,
+      manifests,
+      fonte: [...fontes].sort(cmpAscii).join(', ') || null,
       licencas: sortObjectKeys(licencas),
     },
   }
@@ -225,22 +286,28 @@ function auditarModelos3D(origemDir) {
   }
 }
 
+// Registro de fonte/licença é dependência direta de pack.ts, não runtime do Corpus Engine.
+const FONTES_LEXICO = ['src/lib/corpus/sources.json', 'src/lib/corpus/sources.ts', 'src/lib/corpus/types.ts']
 function auditarVocabulario(origemDir) {
   const lexFiles = listDirFiles(origemDir, 'src/data/lang/lex', n => n.endsWith('.json'))
   const packFiles = listDirFiles(origemDir, 'src/data/lang/packs', n => n.endsWith('.json'))
 
   const idiomasSet = new Set()
   let totalSentidosSn = 0
+  let totalSentidosIndividuais = 0
   let totalColocacoesCo = 0
   const destaqueLex = {}
 
   for (const f of lexFiles) {
     const lang = f.name.replace(/\.json$/, '')
     idiomasSet.add(lang)
-    const j = readJsonSafe(f.abs)
-    const sn = j?.sn && typeof j.sn === 'object' ? Object.keys(j.sn).length : 0
-    const co = j?.co && typeof j.co === 'object' ? Object.keys(j.co).length : 0
+    const j = lerJsonOpcional(f.abs)
+    if (!j?.sn || typeof j.sn !== 'object' || Array.isArray(j.sn) ||
+        !j?.co || typeof j.co !== 'object' || Array.isArray(j.co)) throw new Error(`Léxico inválido: ${f.rel}`)
+    const sn = Object.keys(j.sn).length
+    const co = Object.keys(j.co).length
     totalSentidosSn += sn
+    totalSentidosIndividuais += Object.values(j?.sn || {}).reduce((n, v) => n + (Array.isArray(v) ? v.length : 1), 0)
     totalColocacoesCo += co
     if (lang === 'de' || lang === 'fr') {
       destaqueLex[lang] = { sentidosSn: sn, colocacoesCo: co, bytes: f.size }
@@ -256,8 +323,9 @@ function auditarVocabulario(origemDir) {
   for (const f of packFiles) {
     const lang = f.name.replace(/\.json$/, '')
     idiomasSet.add(lang)
-    const j = readJsonSafe(f.abs)
-    const formas = Array.isArray(j?.forms) ? j.forms.length : 0
+    const j = lerJsonOpcional(f.abs)
+    if (!['forms', 'lemmas', 'ex', 'tx'].every(k => Array.isArray(j?.[k]))) throw new Error(`Pack de idioma inválido: ${f.rel}`)
+    const formas = j.forms.length
     const lemas = Array.isArray(j?.lemmas) ? j.lemmas.length : 0
     const exemplos = Array.isArray(j?.ex) ? j.ex.length : 0
     const traducoes = Array.isArray(j?.tx) ? j.tx.length : 0
@@ -271,10 +339,12 @@ function auditarVocabulario(origemDir) {
   }
 
   const idiomas = [...idiomasSet].sort(cmpAscii)
-  const auxiliares = ['src/data/lang/lex.ts', 'src/data/lang/pack.ts', 'src/data/lang/vocabtest.ts', 'src/data/lang/human.ts']
-    .map(rel => join(origemDir, rel))
-    .filter(existsSync)
-    .map(abs => ({ size: statSync(abs).size }))
+  const auxiliares = [
+    ...listDirFiles(origemDir, 'src/data/lang', n => n.endsWith('.ts')),
+    ...auditarGrupoArquivos(origemDir, [
+      ...FONTES_LEXICO, 'src/lib/languages.ts', 'src/lib/text.ts', 'src/lib/words.ts', 'src/lib/polyglot.ts',
+    ]).lista,
+  ]
 
   return {
     quantidade: idiomas.length,
@@ -284,12 +354,14 @@ function auditarVocabulario(origemDir) {
       idiomasPacks: packFiles.length,
       idiomas,
       totalSentidosSn,
+      totalSentidosIndividuais,
       totalColocacoesCo,
       totalFormas,
       totalLemas,
       totalExemplos,
       totalTraducoes,
       totalBytes: sumBytes(lexFiles) + sumBytes(packFiles) + sumBytes(auxiliares),
+      arquivosAuxiliares: auxiliares.map(f => f.rel).sort(cmpAscii),
       destaqueLex: sortObjectKeys(destaqueLex),
       destaquePacks: sortObjectKeys(destaquePacks),
       temVocabTest: existsSync(join(origemDir, 'src/data/lang/vocabtest.ts')),
@@ -347,9 +419,10 @@ function auditarRevisaoEnredo(origemDir) {
   const porIdioma = {}
 
   for (const f of jsonFiles) {
-    const j = readJsonSafe(f.abs)
-    if (!j || typeof j !== 'object') continue
+    const j = lerJsonOpcional(f.abs)
+    if (j?.formato !== 'revisao/1' || !Array.isArray(j.perfis)) throw new Error(`Formato revisao/1 inválido: ${f.rel}`)
     const lang = j.lingua || f.name.replace(/\.json$/, '')
+    if (Object.hasOwn(porIdioma, lang)) throw new Error(`Revisão duplicada: ${lang}`)
     const modelosObj = j.modelos && typeof j.modelos === 'object' ? j.modelos : {}
     let falasModelos = 0
     for (const m of Object.values(modelosObj)) {
@@ -432,9 +505,10 @@ function auditarHistoriasJson(origemDir) {
   const porPacote = {}
 
   for (const f of jsonFiles) {
-    const j = readJsonSafe(f.abs)
-    if (!j || typeof j !== 'object') continue
+    const j = lerJsonOpcional(f.abs)
+    if (j?.formato !== 'historia/1' || !Array.isArray(j.historias)) throw new Error(`Formato historia/1 inválido: ${f.rel}`)
     const packId = j.pack || f.name.replace(/\.json$/, '')
+    if (Object.hasOwn(porPacote, packId)) throw new Error(`Pacote duplicado: ${packId}`)
     const historiasArr = Array.isArray(j.historias) ? j.historias : []
     const arcosArr = Array.isArray(j.arcos) ? j.arcos : []
     const npcs = j.npcs && typeof j.npcs === 'object' ? Object.keys(j.npcs).length : 0
@@ -446,8 +520,8 @@ function auditarHistoriasJson(origemDir) {
     const titulos = []
 
     for (const h of historiasArr) {
-      if (h?.quest?.titulo) titulos.push(h.quest.titulo)
-      else if (h?.diario) titulos.push(h.diario)
+      if (h?.diario) titulos.push(h.diario)
+      else if (h?.quest?.titulo) titulos.push(h.quest.titulo)
       const qNos = Array.isArray(h?.quest?.nos) ? h.quest.nos : []
       nos += qNos.length
       for (const no of qNos) {
@@ -498,7 +572,7 @@ function auditarHistoriasJson(origemDir) {
     }
   }
 
-  const personasJson = readJsonSafe(join(origemDir, 'src/data/personas.json'))
+  const personasJson = lerJsonOpcional(join(origemDir, 'src/data/personas.json'))
   const personasLangs = personasJson?.langs && typeof personasJson.langs === 'object' ? personasJson.langs : {}
   const personasTotal = Object.values(personasLangs).reduce(
     (acc, v) => acc + (Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : 0),
@@ -559,23 +633,19 @@ function auditarSkillsPipeline(origemDir) {
 function auditarSyncProgresso(origemDir) {
   const migrations = listDirFiles(origemDir, 'db/migrations', n => n.endsWith('.sql'))
   const arquivosSync = [
-    'server/sync.mjs',
-    'server/syncMerge.mjs',
-    'src/lib/sync.ts',
-    'src/lib/sync.test.ts',
-    'src/lib/syncMerge.test.ts',
-  ]
-    .map(rel => ({ rel, abs: join(origemDir, rel) }))
-    .filter(x => existsSync(x.abs))
-    .map(x => ({ ...x, size: statSync(x.abs).size }))
+    ...walkFiles(origemDir, 'server').filter(f => /^server\/sync/i.test(f.rel)),
+    ...listDirFiles(origemDir, 'src/lib', n => /^sync.*\.ts$/.test(n)),
+  ].sort((a,b) => cmpAscii(a.rel,b.rel))
 
+  const apoio = listDirFiles(origemDir, 'src/lib', n => /^(?:store|bridge|exportData|importCards|events)(?:\.test)?\.ts$/.test(n))
   return {
     quantidade: migrations.length,
     detalhes: {
       migrationsSql: migrations.map(m => m.rel),
       modulosSync: arquivosSync.map(a => a.rel),
-      totalArquivos: migrations.length + arquivosSync.length,
-      totalBytes: sumBytes(migrations) + sumBytes(arquivosSync),
+      arquivosApoioPersistencia: apoio.map(f => f.rel),
+      totalArquivos: migrations.length + arquivosSync.length + apoio.length,
+      totalBytes: sumBytes(migrations) + sumBytes(arquivosSync) + sumBytes(apoio),
       autenticacao: 'token_unico_bearer (IDIOMAS_TOKEN, sem login multiusuario)',
     },
   }
@@ -606,10 +676,8 @@ function auditarPacotesRpgTs(origemDir) {
   )
   const wrappersJson = []
   const pacotesTsPorMigrar = []
-  let bytesTop = 0
 
   for (const f of topFiles) {
-    bytesTop += f.size
     const txt = readFileSync(f.abs, 'utf8')
     if (/\bpacoteJson\s*\(/.test(txt)) wrappersJson.push(f.rel)
     else pacotesTsPorMigrar.push(f.rel)
@@ -652,11 +720,21 @@ function auditarMoradoresNpcs(origemDir) {
 
   let encontrosAssuntos = 0
   let npcsComEncontros = 0
+  let favoresEncontros = 0
   const encontrosFile = join(origemDir, 'src/data/rpg/npcs/de-encontros.ts')
   if (existsSync(encontrosFile)) {
     const txt = readFileSync(encontrosFile, 'utf8')
-    encontrosAssuntos = [...txt.matchAll(/\bid:\s*['"]([^'"]+)['"]/g)].length
-    npcsComEncontros = [...txt.matchAll(/^\s{2}['"][a-z0-9-]+['"]\s*:\s*\{/gm)].length
+    // Contagem estática das duas representações usadas no legado: objetos e chamadas encontro([...]).
+    // Não importar nem executar código do checkout.
+    const diretos = [...txt.matchAll(/^\s{2}['"]([a-z0-9-]+)['"]\s*:\s*\{/gm)]
+    const gerados = [...txt.matchAll(/^\s{2}['"]([a-z0-9-]+)['"]\s*:\s*encontro\(\[([\s\S]*?)^\s{2}\],/gm)]
+    npcsComEncontros = new Set([...diretos, ...gerados].map(m => m[1])).size
+    encontrosAssuntos = [...txt.matchAll(/assuntos:\s*\[([\s\S]*?)\]\s*[,}]/g)]
+      .reduce((n, m) => n + [...m[1].matchAll(/\bid:\s*['"]/g)].length, 0)
+    encontrosAssuntos += gerados.reduce((n, m) => n + [...m[2].matchAll(/^\s{4}\[/gm)].length, 0)
+    // O corpo da função auxiliar não é instância de favor.
+    const declaracoesDiretas = txt.split(/\bfunction encontro\s*\(/)[0]
+    favoresEncontros = [...declaracoesDiretas.matchAll(/\bfavor:\s*\{/g)].length + gerados.length
   }
 
   return {
@@ -665,6 +743,7 @@ function auditarMoradoresNpcs(origemDir) {
       moradoresFreiburg,
       npcsComEncontros,
       assuntosEncontros: encontrosAssuntos,
+      favoresEncontros,
       arquivosDadosNpcs: dataFiles.length,
       modulosMotorNpcTs: libFiles.filter(f => f.rel.endsWith('.ts') && !f.rel.endsWith('.test.ts')).length,
       totalBytes: sumBytes(dataFiles) + sumBytes(libFiles),
@@ -680,14 +759,14 @@ function auditarCulturaBiblioteca(origemDir) {
 
   let fichasCultura = 0
   for (const f of culturaFiles) {
-    const j = readJsonSafe(f.abs)
+    const j = lerJsonOpcional(f.abs)
     if (Array.isArray(j)) fichasCultura += j.length
     else if (j && typeof j === 'object') fichasCultura += Object.keys(j).length
   }
 
   let entradasBiblioteca = 0
   for (const f of bibliotecaFiles) {
-    const j = readJsonSafe(f.abs)
+    const j = lerJsonOpcional(f.abs)
     if (Array.isArray(j)) entradasBiblioteca += j.length
     else if (j && typeof j === 'object') {
       const arrays = Object.values(j).filter(Array.isArray)
@@ -805,9 +884,8 @@ function auditarGrupoArquivos(origemDir, caminhos, filtro = () => true) {
 }
 
 function auditarRotasBackendLegado(origemDir) {
-  const excluir = new Set(['server/sync.mjs', 'server/syncMerge.mjs'])
-  const todos = walkFiles(origemDir, 'server').filter(f => !excluir.has(f.rel))
-  const rotasMjs = todos.filter(f => f.rel.endsWith('.mjs'))
+  const todos = walkFiles(origemDir, 'server').filter(f => !/^server\/sync/i.test(f.rel))
+  const rotasMjs = todos.filter(f => f.rel.endsWith('.mjs') && !f.rel.endsWith('.test.mjs'))
   const testes = todos.filter(f => f.rel.endsWith('.test.ts') || f.rel.endsWith('.test.mjs'))
   return {
     quantidade: rotasMjs.length,
@@ -858,15 +936,25 @@ function auditarDocsPlanosScripts(origemDir) {
 
 export function gerarInventario(origemDir, opcoes = {}) {
   const absOrigem = resolve(origemDir)
-  if (!existsSync(absOrigem)) {
+  if (!existsSync(absOrigem) || !statSync(absOrigem).isDirectory()) {
     throw new Error(`Diretório de origem não encontrado: ${absOrigem}`)
   }
 
   const todosRepo = walkFiles(absOrigem)
+  // Um checkout Git deve representar o commit informado, não uma mistura com arquivos locais.
+  if (existsSync(join(absOrigem, '.git'))) {
+    const status = execFileSync('git', ['--no-optional-locks', '-C', absOrigem, 'status', '--porcelain', '--untracked-files=all', '--ignored'], { encoding: 'utf8' })
+    if (status.trim()) throw new Error('Origem Git deve estar limpa (incluindo arquivos ignorados); use um clone dedicado.')
+    const tracked = execFileSync('git', ['-C', absOrigem, 'ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean).sort(cmpAscii)
+    const presentes = todosRepo.map(f => f.rel).sort(cmpAscii)
+    if (tracked.length !== presentes.length || tracked.some((f, i) => f !== presentes[i])) throw new Error('Checkout Git incompleto ou divergente do índice')
+  }
   const metaGit = lerMetadadosGit(absOrigem, opcoes.repo)
 
   const eleven = auditarAudiosElevenLabs(absOrigem)
   const humanos = auditarAudiosHumanos(absOrigem)
+  const mp3Repo = todosRepo.filter(f => /\.mp3$/i.test(f.rel))
+  const mp3SemClassificacao = mp3Repo.filter(f => !/^audio\/[^/]+\/(?:human|eleven|npc)\/.*\.mp3$/i.test(f.rel))
   const modelos3d = auditarModelos3D(absOrigem)
   const vocab = auditarVocabulario(absOrigem)
   const fsrsPed = auditarModulosTs(absOrigem, {
@@ -889,6 +977,8 @@ export function gerarInventario(origemDir, opcoes = {}) {
   const diretorInv = auditarDiretorInventario(absOrigem)
   const cidades = auditarCidadesRegioes(absOrigem)
   const missoesCenas = auditarMissoesCenas(absOrigem)
+  const nucleoRpg = listDirFiles(absOrigem, 'src/lib/rpg', n => n.endsWith('.ts'))
+  const nucleoRpgProd = nucleoRpg.filter(f => !f.name.endsWith('.test.ts'))
 
   const legacyHtml = auditarGrupoArquivos(absOrigem, ['legacy'])
   const viewsLegadas = auditarGrupoArquivos(absOrigem, ['src/views'])
@@ -901,7 +991,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
     'src/lib/game',
     'src/lib/corpus',
     'src/sw',
-  ])
+  ], f => !FONTES_LEXICO.includes(f.rel))
   const backendLegado = auditarRotasBackendLegado(absOrigem)
   const pwaLegado = auditarGrupoArquivos(absOrigem, [
     'public/splash',
@@ -931,12 +1021,8 @@ export function gerarInventario(origemDir, opcoes = {}) {
       unidade: 'arquivos_mp3',
       detalhes: eleven.detalhes,
       origem: [
-        'audio/de/eleven/',
-        'audio/de/manifest.json',
-        'audio/de/npc/',
-        'audio/de/npc/script.json',
-        'audio/fr/npc/',
-        'audio/fr/npc/script.json',
+        ...Object.keys(eleven.detalhes.porPasta).map(p => p + '/'),
+        ...Object.keys(eleven.detalhes.porIdioma).map(l => `audio/${l}/manifest.json`),
         'src/data/voices.json',
       ],
       classificacao: 'aproveitar',
@@ -945,7 +1031,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
       caminho:
         'Copiar os MP3 já pagos que casam por texto exato com as falas migradas para public/voz/, registrar no manifesto com hash de src/core/clip.ts e importar os IDs de elenco de src/data/voices.json sem gerar áudio novo.',
       fatia: 2,
-      observacoes: `Economia imediata (regra 10): o jogo novo hoje tem apenas 1/105 MP3 gravado (hug-zjgggl.mp3); no legado foram auditados ${eleven.quantidade} MP3 ElevenLabs prontos no git (${eleven.detalhes.porIdioma.de || 0} em alemão e ${eleven.detalhes.porIdioma.fr || 0} em francês). Atenção: script.json lista clipes extras ainda sem MP3 no disco.`,
+      observacoes: `Economia imediata (regra 10): o jogo novo usa áudio pré-gravado; no legado foram auditados ${eleven.quantidade} MP3 ElevenLabs prontos no git (${eleven.detalhes.porIdioma.de || 0} em alemão e ${eleven.detalhes.porIdioma.fr || 0} em francês). Atenção: script.json lista clipes extras ainda sem MP3 no disco.`,
     },
     {
       id: 'audios-humanos-tatoeba',
@@ -954,11 +1040,16 @@ export function gerarInventario(origemDir, opcoes = {}) {
       quantidade: humanos.quantidade,
       unidade: 'arquivos_mp3',
       detalhes: humanos.detalhes,
-      origem: ['audio/de/human/', 'audio/de/human.json'],
+      origem: [
+        ...Object.keys(humanos.detalhes.porIdioma).map(l => `audio/${l}/human/`),
+        ...humanos.detalhes.manifests,
+        'audio/de/human/',
+        'audio/de/human.json',
+      ],
       classificacao: 'aproveitar',
       esforco: 'pequeno',
       destino: 'public/voz/human/ e src/core/vocab.ts',
-      caminho: `Copiar os ${humanos.quantidade} MP3 humanos e o índice audio/de/human.json preservando autor e licença (${resumoLicencasHumanos}), filtrando por licença compatível caso o projeto adote uso comercial.`,
+      caminho: `Selecionar os ${humanos.quantidade} MP3 humanos e seus índices preservando autor e licença (${resumoLicencasHumanos}), filtrando por licença compatível com o uso pretendido e excluindo registros sem licença comprovada.`,
       fatia: 2,
       observacoes: `Custo zero e voz humana real (${resumoLicencasHumanos}); exige manter atribuição de autor registrada em human.json e respeitar restrição NC nos clipes CC BY-NC 4.0.`,
     },
@@ -976,7 +1067,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
       caminho:
         'Copiar os ativos CC0 de public/world/ com CREDITS.md e kit.json (conferindo sha256) e carregar seletivamente via GLTFLoader em src/render/scene.ts somente após validar o orçamento de render no celular.',
       fatia: 5,
-      observacoes: `Todos os ${modelos3d.quantidade} arquivos .glb do git são CC0 1.0 (Quaternius, Kenney e stadtarchiv.glb autoral); respeitar política "mecânica antes do visual" e piso de FPS da regra 9.`,
+      observacoes: `Segundo CREDITS.md no commit auditado, os modelos do kit são CC0 1.0 (Quaternius, Kenney e stadtarchiv.glb autoral); respeitar política "mecânica antes do visual" e piso de FPS da regra 9.`,
     },
     {
       id: 'vocabulario-lexico-packs',
@@ -991,14 +1082,16 @@ export function gerarInventario(origemDir, opcoes = {}) {
         'src/data/lang/pack.ts',
         'src/data/lang/packs/',
         'src/data/lang/vocabtest.ts',
+        'src/data/lang/human.ts',
+        ...vocab.detalhes.arquivosAuxiliares,
       ],
       classificacao: 'aproveitar',
       esforco: 'pequeno',
       destino: 'public/lang/, src/core/vocab.ts e src/core/lexicon.ts',
       caminho:
-        'Servir sob demanda os JSONs dos idiomas ativos (começando por de e fr, sem inflar o bundle inicial) e integrar lemas, sentidos, exemplos e o teste X_Lex (vocabtest.ts) no serviço único src/core/vocab.ts.',
+        'Servir sob demanda os JSONs dos idiomas ativos (começando por de e fr, sem inflar o bundle inicial) e preservar registro de fontes/licenças e integrar lemas, sentidos, exemplos e o teste X_Lex (vocabtest.ts) no serviço único src/core/vocab.ts.',
       fatia: 2,
-      observacoes: `Patrimônio já curado para ${vocab.quantidade} idiomas (${vocab.detalhes.totalFormas} formas, ${vocab.detalhes.totalLemas} lemas, ${vocab.detalhes.totalSentidosSn} sentidos, ${vocab.detalhes.totalExemplos} exemplos). Em jogo-idiomas, entra alimentando a fila única de vocab.ts sem duplicar dicionário.`,
+      observacoes: `Patrimônio já curado para ${vocab.quantidade} idiomas (${vocab.detalhes.totalFormas} formas, ${vocab.detalhes.totalLemas} lemas, ${vocab.detalhes.totalSentidosSn} entradas com sentidos, ${vocab.detalhes.totalExemplos} exemplos). Em jogo-idiomas, entra alimentando a fila única de vocab.ts sem duplicar dicionário.`,
     },
     {
       id: 'flashcards-fsrs-pedagogia',
@@ -1010,6 +1103,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
       origem: [
         'src/lib/cefr/',
         'src/lib/fsrs.ts',
+        'src/lib/fsrs.test.ts',
         'src/lib/lexicon/',
         'src/lib/mastery/',
         'src/lib/mining/',
@@ -1022,7 +1116,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
         'Substituir o SM-2 reduzido em src/core/vocab.ts pelo porte puro de FSRS-6 (src/lib/fsrs.ts) e portar seletivamente funções puras de mastery/cefr/mining para reforçar o contrato de evidência de src/core/pedagogia.ts sem criar SRS paralelo.',
       fatia: 3,
       observacoes:
-        'Fecha a pendência P-27 de docs/vault-patch.md ("auditar FSRS do app antigo"). Manter src/core/ 100% puro sem DOM nem rede e respeitar regra 3 (exposição não prova recuperação).',
+        'Subsidiará a implementação da pendência P-27 de docs/vault-patch.md ("auditar FSRS do app antigo"). Manter src/core/ 100% puro sem DOM nem rede e respeitar regra 3 (exposição não prova recuperação).',
     },
     {
       id: 'revisao-espacada-enredo',
@@ -1049,14 +1143,12 @@ export function gerarInventario(origemDir, opcoes = {}) {
       detalhes: historiasJson.detalhes,
       origem: [
         'src/data/personas.json',
-        'src/data/rpg/historias/cafe-carreira.json',
-        'src/data/rpg/historias/misterio-pao.json',
-        'src/data/rpg/historias/padaria.json',
+        'src/data/rpg/historias/',
       ],
       classificacao: 'aproveitar',
       esforco: 'pequeno',
       destino: 'src/content/historias/',
-      caminho: `Copiar integralmente os ${historiasJson.detalhes.pacotesJson} arquivos historia/1 (padaria.json, misterio-pao.json e cafe-carreira.json "Ajudante no café") sem alterar nenhuma fala, preservando o casamento exato dos MP3 já pagos.`,
+      caminho: `Copiar integralmente os ${historiasJson.detalhes.pacotesJson} arquivos historia/1 sem alterar nenhuma fala, preservando o casamento exato dos MP3 já pagos.`,
       fatia: 1,
       observacoes: `Trabalho mais recente do legado (PRs 500–505): ${historiasJson.detalhes.historias} histórias/capítulos, ${historiasJson.detalhes.arcos} arco(s), ${historiasJson.detalhes.nos} nós, ${historiasJson.detalhes.saidasEscolhas} saídas e ${historiasJson.detalhes.totalFalas} falas (${historiasJson.detalhes.falasPorFaixa} por faixa + ${historiasJson.detalhes.falasMemoria} de memória). Entra inteiro sem desperdício.`,
     },
@@ -1068,10 +1160,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
       unidade: 'skills',
       detalhes: skills.detalhes,
       origem: [
-        '.claude/skills/criar-historia/SKILL.md',
-        '.claude/skills/criar-reencontro/SKILL.md',
-        '.claude/skills/escrever-falas/SKILL.md',
-        '.claude/skills/migrar-historia/SKILL.md',
+        ...skills.detalhes.skills.map(n => `.claude/skills/${n}/SKILL.md`),
         'docs/conteudo/',
       ],
       classificacao: 'aproveitar',
@@ -1090,16 +1179,13 @@ export function gerarInventario(origemDir, opcoes = {}) {
       unidade: 'migrations_sql',
       detalhes: sync.detalhes,
       origem: [
-        'db/migrations/001_bridge.sql',
-        'db/migrations/002_sync.sql',
-        'db/migrations/003_corpus.sql',
-        'server/sync.mjs',
-        'server/syncMerge.mjs',
-        'src/lib/sync.ts',
+        'db/migrations/',
+        ...sync.detalhes.modulosSync,
+        ...sync.detalhes.arquivosApoioPersistencia,
       ],
       classificacao: 'aproveitar',
       esforco: 'medio',
-      destino: 'server/sync/ (opcional), db/migrations/ e src/core/save.ts',
+      destino: 'server/sync/ (opcional), db/migrations/ e src/core/pedagogia.ts e src/main.ts',
       caminho:
         'Reaproveitar o protocolo de cursor rev + fusão determinística (sync.mjs, syncMerge.mjs e 002_sync.sql) quando o jogo novo precisar de backup/sync entre Mac e celular, mantendo o jogo 100% jogável offline com localStorage.',
       fatia: 6,
@@ -1137,9 +1223,9 @@ export function gerarInventario(origemDir, opcoes = {}) {
       esforco: 'grande',
       destino: 'src/content/historias/*.json',
       caminho:
-        'Migrar em lotes pequenos para historia/1 usando a skill migrar-historia com prova de identidade e trava de fala inalterada, priorizando os pacotes que já possuem MP3 ElevenLabs pagos (familia-hoffmann, luna, historia-trem, familia-cartas, relogio, casa, cidade-minka, astronomo, casa-untermiete).',
+        'Migrar em lotes pequenos para historia/1 usando a skill migrar-historia com prova de identidade e trava de fala inalterada, priorizando os pacotes com correspondência comprovada de texto e MP3 no disco.',
       fatia: 4,
-      observacoes: `${packsTs.detalhes.wrappersJaEmJson.length} wrapper(s) já migrado(s) para JSON foram excluídos desta contagem (${packsTs.quantidade} módulos TS restantes). A conversão em lotes aproveita dezenas de MP3 ElevenLabs já pagos no git.`,
+      observacoes: `${packsTs.detalhes.wrappersJaEmJson.length} wrapper(s) já migrado(s) para JSON foram excluídos desta contagem (${packsTs.quantidade} módulos TS restantes). Conferir correspondência com MP3 versionados e cache externo antes de prometer cobertura de voz.`,
     },
     {
       id: 'moradores-elenco-memoria',
@@ -1156,7 +1242,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
       classificacao: 'converter',
       esforco: 'medio',
       destino: 'src/content/freiburg-npcs.json e src/core/npc-memoria.ts',
-      caminho: `Converter os ${moradores.quantidade} moradores e ${moradores.detalhes.assuntosEncontros} assuntos/favores de Freiburg para dados JSON tipados e adaptar o registro de memória/elenco de src/lib/rpg/npc/ para o contrato de NPCs úteis fora de missão (regra 5).`,
+      caminho: `Converter os ${moradores.quantidade} moradores e ${moradores.detalhes.assuntosEncontros} assuntos e ${moradores.detalhes.favoresEncontros} favores de Freiburg para dados JSON tipados e adaptar o registro de memória/elenco de src/lib/rpg/npc/ para o contrato de NPCs úteis fora de missão (regra 5).`,
       fatia: 4,
       observacoes:
         'Elimina a duplicidade de personagens em Freiburg e fornece elenco consistente com IDs canônicos (frau-hug, cidade-res-selin, cidade-res-vogt, herr-kuhn etc.) já usados em cafe-carreira.json e misterio-pao.json.',
@@ -1233,6 +1319,27 @@ export function gerarInventario(origemDir, opcoes = {}) {
         'No legado, essas missões dependiam de geração/roteiro no idioma da sessão e cenas em primitivas 2D; só entram se convertidas em dados estáticos sem custo de runtime.',
     },
 
+    {
+      id: 'nucleo-rpg-legado',
+      nome: 'Núcleo RPG: situações, profissões, economia, rotinas e persistência',
+      tipo: 'motor_conteudo',
+      quantidade: nucleoRpgProd.length,
+      unidade: 'modulos_ts',
+      detalhes: {
+        modulosProducao: nucleoRpgProd.map(f => f.rel),
+        arquivosTeste: nucleoRpg.length - nucleoRpgProd.length,
+        totalArquivos: nucleoRpg.length,
+        totalBytes: sumBytes(nucleoRpg),
+      },
+      origem: nucleoRpg.length ? nucleoRpg.map(f => f.rel) : ['src/lib/rpg/*.ts'],
+      classificacao: 'converter',
+      esforco: 'grande',
+      destino: 'src/core/game.ts, src/core/rpg.ts, src/core/pedagogia.ts e src/content/',
+      caminho: 'Selecionar contratos puros de quest, stories, arcos, skills, economia, rotinas e itens; adaptar estado e save sem duplicar o núcleo novo. Portar em lotes junto das histórias, agenda e inventário.',
+      fatia: 1,
+      observacoes: 'Inclui dados e regras que não ficam nas subpastas de packs: Luna, piloto, residentes e atividades. Não executar nem portar o runtime antigo em bloco.',
+    },
+
     // --- LARGAR ---
     {
       id: 'prototipo-monolitico-legacy',
@@ -1245,7 +1352,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
         totalBytes: legacyHtml.bytes,
         arquivos: legacyHtml.lista.map(f => f.rel),
       },
-      origem: ['legacy/deutschwerk.html'],
+      origem: ['legacy/'],
       classificacao: 'largar',
       esforco: 'nenhum',
       destino: 'nenhum',
@@ -1284,7 +1391,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
       },
       origem: [
         'src/lib/agents/',
-        'src/lib/corpus/',
+        ...camadasLibSw.lista.filter(f => f.rel.startsWith('src/lib/corpus/')).map(f => f.rel),
         'src/lib/formats/',
         'src/lib/game/',
         'src/lib/scenario/',
@@ -1308,6 +1415,7 @@ export function gerarInventario(origemDir, opcoes = {}) {
       unidade: 'modulos_mjs',
       detalhes: backendLegado.detalhes,
       origem: [
+        ...walkFiles(absOrigem, 'server').filter(f => !/^server\/sync/i.test(f.rel)).map(f => f.rel),
         'server/audioPath.mjs',
         'server/convai.mjs',
         'server/convaiQuality.mjs',
@@ -1367,13 +1475,13 @@ export function gerarInventario(origemDir, opcoes = {}) {
       destino: 'nenhum',
       caminho: 'Não migrar: manter como arquivo histórico somente leitura no repo idiomas (docs/conteudo/ foi preservado à parte).',
       fatia: null,
-      observacoes: `Responde pela maior parte do peso do repo antigo (~${mbDocsScripts} MB em evidências, arte, capturas, specs e ${docsPlanosScripts.detalhes.arquivosScriptsLegados} scripts). Trazer isso violaria a disciplina enxuta do jogo-idiomas.`,
+      observacoes: `Responde pela maior parte do peso do repo antigo (~${mbDocsScripts} MiB em evidências, arte, capturas, specs e ${docsPlanosScripts.detalhes.arquivosScriptsLegados} scripts). Trazer isso violaria a disciplina enxuta do jogo-idiomas.`,
     },
   ]
 
   // Normalização e ordenação 100% determinísticas
   for (const item of itens) {
-    item.origem = [...item.origem].sort(cmpAscii)
+    item.origem = [...new Set(item.origem)].sort(cmpAscii)
   }
   itens.sort((a, b) => {
     const c = ORDEM_CLASSIFICACAO[a.classificacao] - ORDEM_CLASSIFICACAO[b.classificacao]
@@ -1407,6 +1515,27 @@ export function gerarInventario(origemDir, opcoes = {}) {
     pwaLegado.bytes +
     docsPlanosScripts.detalhes.totalBytes
 
+  // Cobertura por caminhos declarados, não soma de unidades heterogêneas.
+  const cobertos = new Set()
+  const sobrepostos = []
+  const semClassificacao = {}
+  for (const f of todosRepo) {
+    const categorias = itens.filter(item => {
+      if (item.id === 'planos-docs-evidencias-scripts' && f.rel.startsWith('docs/conteudo/')) return false
+      return item.origem.some(o => o.endsWith('/') ? f.rel.startsWith(o) : f.rel === o)
+    })
+    if (categorias.length) cobertos.add(f.rel)
+    if (categorias.length > 1) sobrepostos.push(f.rel)
+    if (!categorias.length) {
+      const partes = f.rel.split('/')
+      const grupo = partes[0] === 'src' && partes.length > 3 ? partes.slice(0, 3).join('/') :
+        partes[0] === 'src' && partes.length === 3 ? partes.slice(0, 2).join('/') : partes[0]
+      semClassificacao[grupo] ??= { arquivos: 0, bytes: 0 }
+      semClassificacao[grupo].arquivos++
+      semClassificacao[grupo].bytes += f.size
+    }
+  }
+
   const manifesto = {
     schema: SCHEMA_VERSAO,
     fonte: {
@@ -1416,9 +1545,17 @@ export function gerarInventario(origemDir, opcoes = {}) {
     },
     resumo: {
       totalItens: itens.length,
+      coberturaCaminhos: {
+        arquivosCobertos: cobertos.size,
+        arquivosSemClassificacao: todosRepo.length - cobertos.size,
+        arquivosComReferenciaSobreposta: sobrepostos,
+        semClassificacaoPorGrupo: sortObjectKeys(semClassificacao),
+      },
       porClassificacao,
       porEsforco,
       totaisVerificados: {
+        audiosMp3Repo: mp3Repo.length,
+        audiosMp3SemClassificacao: mp3SemClassificacao.map(f => f.rel),
         audiosMp3ElevenLabs: eleven.quantidade,
         audiosMp3Humanos: humanos.quantidade,
         modelos3dGlb: modelos3d.quantidade,
@@ -1496,13 +1633,17 @@ export function validarManifesto(manifesto) {
     if (typeof manifesto.fonte.repo !== 'string' || !manifesto.fonte.repo.trim()) {
       erros.push('fonte.repo deve ser string não vazia')
     }
-    if (!Number.isInteger(manifesto.fonte.totalArquivosRepo) || manifesto.fonte.totalArquivosRepo < 0) {
+    if (manifesto.fonte.commit !== null && (typeof manifesto.fonte.commit !== 'string' || !/^[0-9a-f]{40,64}$/.test(manifesto.fonte.commit))) erros.push('fonte.commit inválido')
+    if (manifesto.fonte.commitCurto !== (typeof manifesto.fonte.commit === 'string' ? manifesto.fonte.commit.slice(0, 7) : null)) erros.push('fonte.commitCurto incoerente')
+    if (!Number.isSafeInteger(manifesto.fonte.totalArquivosRepo) || manifesto.fonte.totalArquivosRepo < 0) {
       erros.push('fonte.totalArquivosRepo deve ser inteiro >= 0')
     }
   }
+  if (!Number.isSafeInteger(manifesto.fonte?.totalBytesRepo) || manifesto.fonte.totalBytesRepo < 0) erros.push('fonte.totalBytesRepo inválido')
   if (!Array.isArray(manifesto.limitesAuditoria) || manifesto.limitesAuditoria.length === 0) {
     erros.push('limitesAuditoria deve listar ao menos um limite explícito')
   }
+  if (Array.isArray(manifesto.limitesAuditoria) && manifesto.limitesAuditoria.some(l => !l || ['id', 'onde', 'motivo'].some(k => typeof l[k] !== 'string' || !l[k].trim()))) erros.push('limite de auditoria inválido')
   if (!Array.isArray(manifesto.itens) || manifesto.itens.length === 0) {
     erros.push('itens deve ser uma lista não vazia')
     return { valido: false, erros }
@@ -1527,8 +1668,8 @@ export function validarManifesto(manifesto) {
     }
     if (typeof item.nome !== 'string' || !item.nome.trim()) erros.push(`${p}: nome obrigatório`)
     if (typeof item.tipo !== 'string' || !item.tipo.trim()) erros.push(`${p}: tipo obrigatório`)
-    if (typeof item.quantidade !== 'number' || !Number.isFinite(item.quantidade) || item.quantidade < 0) {
-      erros.push(`${p}: quantidade deve ser número finito >= 0`)
+    if (typeof item.quantidade !== 'number' || !Number.isSafeInteger(item.quantidade) || item.quantidade < 0) {
+      erros.push(`${p}: quantidade deve ser inteiro seguro >= 0`)
     }
     if (typeof item.unidade !== 'string' || !item.unidade.trim()) erros.push(`${p}: unidade obrigatória`)
     if (!item.detalhes || typeof item.detalhes !== 'object' || Array.isArray(item.detalhes)) {
@@ -1542,6 +1683,7 @@ export function validarManifesto(manifesto) {
     } else {
       contagemClass[item.classificacao]++
     }
+    if (typeof item.caminho !== 'string' || !item.caminho.trim()) erros.push(`${p}: caminho obrigatório`)
     if (item.classificacao === 'largar') {
       if (item.esforco !== 'nenhum') erros.push(`${p}: item largar deve ter esforco "nenhum"`)
       if (item.destino !== 'nenhum') erros.push(`${p}: item largar deve ter destino "nenhum"`)
@@ -1553,14 +1695,11 @@ export function validarManifesto(manifesto) {
       if (typeof item.destino !== 'string' || !item.destino.trim() || item.destino === 'nenhum') {
         erros.push(`${p}: item ${item.classificacao} exige destino concreto no jogo-idiomas`)
       }
-      if (typeof item.caminho !== 'string' || !item.caminho.trim()) {
-        erros.push(`${p}: item ${item.classificacao} exige caminho concreto não vazio`)
-      }
       if (!Number.isInteger(item.fatia) || item.fatia < 1) {
         erros.push(`${p}: item ${item.classificacao} exige fatia inteira >= 1`)
       }
     }
-    if (item.esforco in contagemEsf) contagemEsf[item.esforco]++
+    if (typeof item.esforco === 'string' && Object.hasOwn(contagemEsf, item.esforco)) contagemEsf[item.esforco]++
     if (typeof item.observacoes !== 'string' || !item.observacoes.trim()) {
       erros.push(`${p}: observacoes obrigatório`)
     }
@@ -1584,6 +1723,64 @@ export function validarManifesto(manifesto) {
     }
   }
 
+  const porId = new Map(manifesto.itens.filter(i => i && typeof i === 'object').map(i => [i.id, i]))
+  const campos = {
+    audiosMp3ElevenLabs: ['audios-elevenlabs-pagos', 'totalMp3'],
+    audiosMp3Humanos: ['audios-humanos-tatoeba', 'totalMp3'],
+    modelos3dGlb: ['modelos-3d-kit-cc0', 'modelosGlb'],
+    idiomasVocabulario: ['vocabulario-lexico-packs', 'idiomasTotal'],
+    historiasJson: ['textos-dialogo-historias-json', 'historias'],
+    arcosJson: ['textos-dialogo-historias-json', 'arcos'],
+    nosHistoriasJson: ['textos-dialogo-historias-json', 'nos'],
+    saidasHistoriasJson: ['textos-dialogo-historias-json', 'saidasEscolhas'],
+    falasHistoriasJson: ['textos-dialogo-historias-json', 'totalFalas'],
+    reencontrosPerfisJson: ['revisao-espacada-enredo', 'perfisReencontro'],
+    falasRevisaoJson: ['revisao-espacada-enredo', 'totalFalas'],
+    pacotesHistoriasTsPorMigrar: ['pacotes-historias-rpg-ts', 'totalPorMigrar'],
+    moradoresFreiburg: ['moradores-elenco-memoria', 'moradoresFreiburg'],
+    fichasCultura: ['cultura-biblioteca-narrativa', 'fichasCultura'],
+    entradasBibliotecaNarrativa: ['cultura-biblioteca-narrativa', 'entradasBiblioteca'],
+    skillsPipeline: ['skills-pipeline-conteudo', 'skills'],
+    migrationsBanco: ['sincronizacao-progresso-auth', 'migrationsSql'],
+  }
+  const totais = manifesto.resumo?.totaisVerificados
+  for (const [k, [id, detalhe]] of Object.entries(campos)) {
+    const v = porId.get(id)?.detalhes?.[detalhe]
+    const n = Array.isArray(v) ? v.length : v
+    if (!Number.isSafeInteger(n) || n < 0 || totais?.[k] !== n) erros.push(`resumo.totaisVerificados.${k} incoerente`)
+  }
+  if (!Array.isArray(totais?.audiosMp3SemClassificacao) || totais.audiosMp3Repo !==
+      totais.audiosMp3ElevenLabs + totais.audiosMp3Humanos + totais.audiosMp3SemClassificacao.length) erros.push('resumo.totaisVerificados.audiosMp3Repo incoerente')
+  const quantidades = {
+    'audios-elevenlabs-pagos': 'totalMp3',
+    'audios-humanos-tatoeba': 'totalMp3',
+    'modelos-3d-kit-cc0': 'modelosGlb',
+    'vocabulario-lexico-packs': 'idiomasTotal',
+    'textos-dialogo-historias-json': 'totalFalas',
+    'revisao-espacada-enredo': 'perfisReencontro',
+    'pacotes-historias-rpg-ts': 'totalPorMigrar',
+    'moradores-elenco-memoria': 'moradoresFreiburg',
+    'skills-pipeline-conteudo': 'skills',
+    'sincronizacao-progresso-auth': 'migrationsSql',
+    'flashcards-fsrs-pedagogia': 'modulosProducao',
+    'compilador-pipeline-historia': 'modulosProducao',
+    'nucleo-rpg-legado': 'modulosProducao',
+    'cidades-regioes-mundo': 'regioesDefinidas',
+    'rotas-backend-legado': 'modulosServidorMjs',
+  }
+  for (const [id, campo] of Object.entries(quantidades)) {
+    const item = porId.get(id)
+    const v = item?.detalhes?.[campo]
+    if (!item || item.quantidade !== (Array.isArray(v) ? v.length : v)) erros.push(`${id}: quantidade incoerente com detalhes.${campo}`)
+  }
+  for (const [chave, campo] of [['arquivosLargar', 'totalArquivos'], ['bytesLargar', 'totalBytes']]) {
+    const n = manifesto.itens.filter(i => i?.classificacao === 'largar').reduce((acc, i) => acc + i.detalhes?.[campo], 0)
+    if (!Number.isSafeInteger(n) || n < 0 || totais?.[chave] !== n) erros.push(`resumo.totaisVerificados.${chave} incoerente`)
+  }
+  const cobertura = manifesto.resumo?.coberturaCaminhos
+  if (!cobertura || !Number.isSafeInteger(cobertura.arquivosCobertos) || cobertura.arquivosCobertos < 0 || !Number.isSafeInteger(cobertura.arquivosSemClassificacao) || cobertura.arquivosSemClassificacao < 0 ||
+    cobertura.arquivosCobertos + cobertura.arquivosSemClassificacao !== manifesto.fonte?.totalArquivosRepo) erros.push('resumo.coberturaCaminhos incoerente')
+
   return { valido: erros.length === 0, erros }
 }
 
@@ -1594,6 +1791,7 @@ export function serializarManifesto(manifesto) {
 function parseArgs(argv) {
   const opts = {
     origem: process.env.IDIOMAS_REPO_DIR || null,
+    origemExplicita: false,
     clone: false,
     cloneUrl: DEFAULT_CLONE_URL,
     out: DEFAULT_OUT_REL,
@@ -1608,11 +1806,12 @@ function parseArgs(argv) {
       opts.check = true
     } else if (arg === '--origem') {
       const next = argv[++i]
-      if (!next) throw new Error('--origem exige um diretório')
+      if (!next || next.startsWith('-')) throw new Error('--origem exige um diretório')
       opts.origem = next
+      opts.origemExplicita = true
     } else if (arg === '--out') {
       const next = argv[++i]
-      if (!next) throw new Error('--out exige um caminho de arquivo')
+      if (!next || next.startsWith('-')) throw new Error('--out exige um caminho de arquivo')
       opts.out = next
     } else if (arg === '--clone') {
       opts.clone = true
@@ -1625,6 +1824,7 @@ function parseArgs(argv) {
       throw new Error(`Argumento desconhecido: ${arg}`)
     }
   }
+  if (opts.origemExplicita && opts.clone) throw new Error('Escolha --origem ou --clone, não ambos')
   return opts
 }
 
@@ -1657,16 +1857,23 @@ function executarCli(argv) {
     let origemEfetiva = opts.origem
     if (opts.clone) {
       tempDir = mkdtempSync(join(tmpdir(), 'inventario-idiomas-'))
+      const relTemp = relative(resolve(dirname(fileURLToPath(import.meta.url)), '..'), tempDir)
+      if (relTemp === '' || !relTemp.startsWith('..' + sep)) throw new Error('TMPDIR deve ficar fora do repositório')
       const cloneDir = join(tempDir, 'idiomas')
-      execFileSync('git', ['clone', '--depth', '1', '--quiet', opts.cloneUrl, cloneDir], {
+      execFileSync('git', ['clone', '--depth', '1', '--quiet', '--', opts.cloneUrl, cloneDir], {
         stdio: ['ignore', 'pipe', 'pipe'],
       })
       origemEfetiva = cloneDir
     }
 
     const manifesto = gerarInventario(origemEfetiva)
+    if (!manifesto.fonte.totalArquivosRepo) console.error('Aviso: origem vazia, todas as contagens são zero.')
     const json = serializarManifesto(manifesto)
     const outPath = resolve(opts.out)
+    const relOut = relative(resolve(origemEfetiva), outPath)
+    if (!opts.check && (relOut === '' || (!relOut.startsWith('..' + sep) && relOut !== '..'))) {
+      throw new Error('A saída não pode sobrescrever arquivos da origem')
+    }
 
     if (opts.check) {
       if (!existsSync(outPath)) {

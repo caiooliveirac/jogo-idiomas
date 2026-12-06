@@ -11,19 +11,106 @@
     "totalBytesRepo": 168508668
   },
   "resumo": {
-    "totalItens": 22,
+    "totalItens": 23,
+    "coberturaCaminhos": {
+      "arquivosCobertos": 2018,
+      "arquivosSemClassificacao": 62,
+      "arquivosComReferenciaSobreposta": [
+        "src/lib/world/kit.json"
+      ],
+      "semClassificacaoPorGrupo": {
+        ".claude": {
+          "arquivos": 1,
+          "bytes": 191
+        },
+        ".github": {
+          "arquivos": 2,
+          "bytes": 1133
+        },
+        ".gitignore": {
+          "arquivos": 1,
+          "bytes": 194
+        },
+        ".oxlintrc.json": {
+          "arquivos": 1,
+          "bytes": 749
+        },
+        "AGENTS.md": {
+          "arquivos": 1,
+          "bytes": 388
+        },
+        "CLAUDE.md": {
+          "arquivos": 1,
+          "bytes": 6649
+        },
+        "GEMINI.md": {
+          "arquivos": 1,
+          "bytes": 389
+        },
+        "README.md": {
+          "arquivos": 1,
+          "bytes": 4278
+        },
+        "audio": {
+          "arquivos": 1,
+          "bytes": 6380
+        },
+        "deploy": {
+          "arquivos": 2,
+          "bytes": 1692
+        },
+        "index.html": {
+          "arquivos": 1,
+          "bytes": 6882
+        },
+        "package-lock.json": {
+          "arquivos": 1,
+          "bytes": 95636
+        },
+        "package.json": {
+          "arquivos": 1,
+          "bytes": 1188
+        },
+        "src": {
+          "arquivos": 7,
+          "bytes": 73353
+        },
+        "src/contracts": {
+          "arquivos": 1,
+          "bytes": 722
+        },
+        "src/lib": {
+          "arquivos": 36,
+          "bytes": 256443
+        },
+        "tsconfig.json": {
+          "arquivos": 1,
+          "bytes": 340
+        },
+        "vite.config.ts": {
+          "arquivos": 1,
+          "bytes": 1749
+        },
+        "vitest.config.ts": {
+          "arquivos": 1,
+          "bytes": 485
+        }
+      }
+    },
     "porClassificacao": {
       "aproveitar": 9,
-      "converter": 7,
+      "converter": 8,
       "largar": 6
     },
     "porEsforco": {
       "pequeno": 7,
       "medio": 7,
-      "grande": 2,
+      "grande": 3,
       "nenhum": 6
     },
     "totaisVerificados": {
+      "audiosMp3Repo": 154,
+      "audiosMp3SemClassificacao": [],
       "audiosMp3ElevenLabs": 104,
       "audiosMp3Humanos": 50,
       "modelos3dGlb": 16,
@@ -41,8 +128,8 @@
       "entradasBibliotecaNarrativa": 48,
       "skillsPipeline": 4,
       "migrationsBanco": 3,
-      "arquivosLargar": 1405,
-      "bytesLargar": 121859757
+      "arquivosLargar": 1402,
+      "bytesLargar": 121849668
     }
   },
   "limitesAuditoria": [
@@ -144,7 +231,7 @@
             "npcsProprios": 1,
             "itensProprios": 2,
             "titulos": [
-              "Um turno de ajudante no café"
+              "Ajudante no café"
             ],
             "bytes": 22653
           },
@@ -184,7 +271,7 @@
             "npcsProprios": 1,
             "itensProprios": 4,
             "titulos": [
-              "Uma madrugada na padaria"
+              "Madrugada na padaria"
             ],
             "bytes": 25287
           }
@@ -192,14 +279,12 @@
       },
       "origem": [
         "src/data/personas.json",
-        "src/data/rpg/historias/cafe-carreira.json",
-        "src/data/rpg/historias/misterio-pao.json",
-        "src/data/rpg/historias/padaria.json"
+        "src/data/rpg/historias/"
       ],
       "classificacao": "aproveitar",
       "esforco": "pequeno",
       "destino": "src/content/historias/",
-      "caminho": "Copiar integralmente os 3 arquivos historia/1 (padaria.json, misterio-pao.json e cafe-carreira.json \"Ajudante no café\") sem alterar nenhuma fala, preservando o casamento exato dos MP3 já pagos.",
+      "caminho": "Copiar integralmente os 3 arquivos historia/1 sem alterar nenhuma fala, preservando o casamento exato dos MP3 já pagos.",
       "fatia": 1,
       "observacoes": "Trabalho mais recente do legado (PRs 500–505): 5 histórias/capítulos, 1 arco(s), 24 nós, 78 saídas e 67 falas (48 por faixa + 19 de memória). Entra inteiro sem desperdício."
     },
@@ -230,7 +315,17 @@
             "clipesRoteirizados": 169,
             "clipesComMp3NoDisco": 91,
             "clipesSemMp3NoDisco": 78,
-            "modelo": "eleven_v4"
+            "modelo": "eleven_v4",
+            "mp3ComChaveETextoHistoria": {
+              "misterio-pao": 17
+            },
+            "clipesComMp3PorPacote": {
+              "feira-relogio": 6,
+              "luna": 15,
+              "memoria": 6,
+              "misterio-pao": 17,
+              "piloto-mapa": 10
+            }
           },
           "audio/fr/npc": {
             "mp3": 4,
@@ -238,7 +333,11 @@
             "clipesRoteirizados": 9,
             "clipesComMp3NoDisco": 4,
             "clipesSemMp3NoDisco": 5,
-            "modelo": "eleven_v4"
+            "modelo": "eleven_v4",
+            "mp3ComChaveETextoHistoria": {},
+            "clipesComMp3PorPacote": {
+              "piloto-mapa": 4
+            }
           }
         },
         "idiomasVozesCatalogadas": 25,
@@ -248,9 +347,8 @@
         "audio/de/eleven/",
         "audio/de/manifest.json",
         "audio/de/npc/",
-        "audio/de/npc/script.json",
+        "audio/fr/manifest.json",
         "audio/fr/npc/",
-        "audio/fr/npc/script.json",
         "src/data/voices.json"
       ],
       "classificacao": "aproveitar",
@@ -258,7 +356,7 @@
       "destino": "public/voz/ e scripts/vozes.mjs",
       "caminho": "Copiar os MP3 já pagos que casam por texto exato com as falas migradas para public/voz/, registrar no manifesto com hash de src/core/clip.ts e importar os IDs de elenco de src/data/voices.json sem gerar áudio novo.",
       "fatia": 2,
-      "observacoes": "Economia imediata (regra 10): o jogo novo hoje tem apenas 1/105 MP3 gravado (hug-zjgggl.mp3); no legado foram auditados 104 MP3 ElevenLabs prontos no git (100 em alemão e 4 em francês). Atenção: script.json lista clipes extras ainda sem MP3 no disco."
+      "observacoes": "Economia imediata (regra 10): o jogo novo usa áudio pré-gravado; no legado foram auditados 104 MP3 ElevenLabs prontos no git (100 em alemão e 4 em francês). Atenção: script.json lista clipes extras ainda sem MP3 no disco."
     },
     {
       "id": "audios-humanos-tatoeba",
@@ -270,6 +368,13 @@
         "totalMp3": 50,
         "totalBytes": 566501,
         "registrosManifesto": 50,
+        "registrosSemMp3": 0,
+        "porIdioma": {
+          "de": 50
+        },
+        "manifests": [
+          "audio/de/human.json"
+        ],
         "fonte": "tatoeba",
         "licencas": {
           "CC BY 4.0": 9,
@@ -283,7 +388,7 @@
       "classificacao": "aproveitar",
       "esforco": "pequeno",
       "destino": "public/voz/human/ e src/core/vocab.ts",
-      "caminho": "Copiar os 50 MP3 humanos e o índice audio/de/human.json preservando autor e licença (9 CC BY 4.0, 41 CC BY-NC 4.0), filtrando por licença compatível caso o projeto adote uso comercial.",
+      "caminho": "Selecionar os 50 MP3 humanos e seus índices preservando autor e licença (9 CC BY 4.0, 41 CC BY-NC 4.0), filtrando por licença compatível com o uso pretendido e excluindo registros sem licença comprovada.",
       "fatia": 2,
       "observacoes": "Custo zero e voz humana real (9 CC BY 4.0, 41 CC BY-NC 4.0); exige manter atribuição de autor registrada em human.json e respeitar restrição NC nos clipes CC BY-NC 4.0."
     },
@@ -325,12 +430,29 @@
           "zh"
         ],
         "totalSentidosSn": 81302,
+        "totalSentidosIndividuais": 134304,
         "totalColocacoesCo": 21502,
         "totalFormas": 485441,
         "totalLemas": 329210,
         "totalExemplos": 19888,
         "totalTraducoes": 46268,
-        "totalBytes": 26398884,
+        "totalBytes": 26446021,
+        "arquivosAuxiliares": [
+          "src/data/lang/human.test.ts",
+          "src/data/lang/human.ts",
+          "src/data/lang/lex.test.ts",
+          "src/data/lang/lex.ts",
+          "src/data/lang/pack.test.ts",
+          "src/data/lang/pack.ts",
+          "src/data/lang/vocabtest.ts",
+          "src/lib/corpus/sources.json",
+          "src/lib/corpus/sources.ts",
+          "src/lib/corpus/types.ts",
+          "src/lib/languages.ts",
+          "src/lib/polyglot.ts",
+          "src/lib/text.ts",
+          "src/lib/words.ts"
+        ],
         "destaqueLex": {
           "de": {
             "sentidosSn": 3840,
@@ -362,18 +484,29 @@
         "temVocabTest": true
       },
       "origem": [
+        "src/data/lang/human.test.ts",
+        "src/data/lang/human.ts",
+        "src/data/lang/lex.test.ts",
         "src/data/lang/lex.ts",
         "src/data/lang/lex/",
+        "src/data/lang/pack.test.ts",
         "src/data/lang/pack.ts",
         "src/data/lang/packs/",
-        "src/data/lang/vocabtest.ts"
+        "src/data/lang/vocabtest.ts",
+        "src/lib/corpus/sources.json",
+        "src/lib/corpus/sources.ts",
+        "src/lib/corpus/types.ts",
+        "src/lib/languages.ts",
+        "src/lib/polyglot.ts",
+        "src/lib/text.ts",
+        "src/lib/words.ts"
       ],
       "classificacao": "aproveitar",
       "esforco": "pequeno",
       "destino": "public/lang/, src/core/vocab.ts e src/core/lexicon.ts",
-      "caminho": "Servir sob demanda os JSONs dos idiomas ativos (começando por de e fr, sem inflar o bundle inicial) e integrar lemas, sentidos, exemplos e o teste X_Lex (vocabtest.ts) no serviço único src/core/vocab.ts.",
+      "caminho": "Servir sob demanda os JSONs dos idiomas ativos (começando por de e fr, sem inflar o bundle inicial) e preservar registro de fontes/licenças e integrar lemas, sentidos, exemplos e o teste X_Lex (vocabtest.ts) no serviço único src/core/vocab.ts.",
       "fatia": 2,
-      "observacoes": "Patrimônio já curado para 25 idiomas (485441 formas, 329210 lemas, 81302 sentidos, 19888 exemplos). Em jogo-idiomas, entra alimentando a fila única de vocab.ts sem duplicar dicionário."
+      "observacoes": "Patrimônio já curado para 25 idiomas (485441 formas, 329210 lemas, 81302 entradas com sentidos, 19888 exemplos). Em jogo-idiomas, entra alimentando a fila única de vocab.ts sem duplicar dicionário."
     },
     {
       "id": "flashcards-fsrs-pedagogia",
@@ -426,6 +559,7 @@
       },
       "origem": [
         "src/lib/cefr/",
+        "src/lib/fsrs.test.ts",
         "src/lib/fsrs.ts",
         "src/lib/lexicon/",
         "src/lib/mastery/",
@@ -437,7 +571,7 @@
       "destino": "src/core/vocab.ts e src/core/pedagogia.ts",
       "caminho": "Substituir o SM-2 reduzido em src/core/vocab.ts pelo porte puro de FSRS-6 (src/lib/fsrs.ts) e portar seletivamente funções puras de mastery/cefr/mining para reforçar o contrato de evidência de src/core/pedagogia.ts sem criar SRS paralelo.",
       "fatia": 3,
-      "observacoes": "Fecha a pendência P-27 de docs/vault-patch.md (\"auditar FSRS do app antigo\"). Manter src/core/ 100% puro sem DOM nem rede e respeitar regra 3 (exposição não prova recuperação)."
+      "observacoes": "Subsidiará a implementação da pendência P-27 de docs/vault-patch.md (\"auditar FSRS do app antigo\"). Manter src/core/ 100% puro sem DOM nem rede e respeitar regra 3 (exposição não prova recuperação)."
     },
     {
       "id": "revisao-espacada-enredo",
@@ -546,7 +680,7 @@
       "destino": "public/world/ e src/render/scene.ts",
       "caminho": "Copiar os ativos CC0 de public/world/ com CREDITS.md e kit.json (conferindo sha256) e carregar seletivamente via GLTFLoader em src/render/scene.ts somente após validar o orçamento de render no celular.",
       "fatia": 5,
-      "observacoes": "Todos os 16 arquivos .glb do git são CC0 1.0 (Quaternius, Kenney e stadtarchiv.glb autoral); respeitar política \"mecânica antes do visual\" e piso de FPS da regra 9."
+      "observacoes": "Segundo CREDITS.md no commit auditado, os modelos do kit são CC0 1.0 (Quaternius, Kenney e stadtarchiv.glb autoral); respeitar política \"mecânica antes do visual\" e piso de FPS da regra 9."
     },
     {
       "id": "sincronizacao-progresso-auth",
@@ -563,25 +697,45 @@
         "modulosSync": [
           "server/sync.mjs",
           "server/syncMerge.mjs",
-          "src/lib/sync.ts",
           "src/lib/sync.test.ts",
+          "src/lib/sync.ts",
           "src/lib/syncMerge.test.ts"
         ],
-        "totalArquivos": 8,
-        "totalBytes": 50164,
+        "arquivosApoioPersistencia": [
+          "src/lib/bridge.test.ts",
+          "src/lib/bridge.ts",
+          "src/lib/events.test.ts",
+          "src/lib/events.ts",
+          "src/lib/exportData.test.ts",
+          "src/lib/exportData.ts",
+          "src/lib/importCards.test.ts",
+          "src/lib/importCards.ts",
+          "src/lib/store.ts"
+        ],
+        "totalArquivos": 17,
+        "totalBytes": 124704,
         "autenticacao": "token_unico_bearer (IDIOMAS_TOKEN, sem login multiusuario)"
       },
       "origem": [
-        "db/migrations/001_bridge.sql",
-        "db/migrations/002_sync.sql",
-        "db/migrations/003_corpus.sql",
+        "db/migrations/",
         "server/sync.mjs",
         "server/syncMerge.mjs",
-        "src/lib/sync.ts"
+        "src/lib/bridge.test.ts",
+        "src/lib/bridge.ts",
+        "src/lib/events.test.ts",
+        "src/lib/events.ts",
+        "src/lib/exportData.test.ts",
+        "src/lib/exportData.ts",
+        "src/lib/importCards.test.ts",
+        "src/lib/importCards.ts",
+        "src/lib/store.ts",
+        "src/lib/sync.test.ts",
+        "src/lib/sync.ts",
+        "src/lib/syncMerge.test.ts"
       ],
       "classificacao": "aproveitar",
       "esforco": "medio",
-      "destino": "server/sync/ (opcional), db/migrations/ e src/core/save.ts",
+      "destino": "server/sync/ (opcional), db/migrations/ e src/core/pedagogia.ts e src/main.ts",
       "caminho": "Reaproveitar o protocolo de cursor rev + fusão determinística (sync.mjs, syncMerge.mjs e 002_sync.sql) quando o jogo novo precisar de backup/sync entre Mac e celular, mantendo o jogo 100% jogável offline com localStorage.",
       "fatia": 6,
       "observacoes": "Nota honesta: o legado não possui login multiusuário/OAuth, apenas autenticação por token único (Bearer IDIOMAS_TOKEN) para sincronizar o progresso do dono na tabela sync_doc."
@@ -617,6 +771,119 @@
       "observacoes": "Peça-chave da Fatia 1: transforma o motor do jogo-idiomas em orientado a dados (tirando Lena/Hug/regata hardcoded de src/core/game.ts) e faz cafe-carreira.json, padaria.json e misterio-pao.json rodarem inteiros no jogo novo."
     },
     {
+      "id": "nucleo-rpg-legado",
+      "nome": "Núcleo RPG: situações, profissões, economia, rotinas e persistência",
+      "tipo": "motor_conteudo",
+      "quantidade": 35,
+      "unidade": "modulos_ts",
+      "detalhes": {
+        "modulosProducao": [
+          "src/lib/rpg/acontecimentos.ts",
+          "src/lib/rpg/arcos.ts",
+          "src/lib/rpg/arcosSave.ts",
+          "src/lib/rpg/banca.ts",
+          "src/lib/rpg/bancada.ts",
+          "src/lib/rpg/bancadaCasos.ts",
+          "src/lib/rpg/bancadaSave.ts",
+          "src/lib/rpg/bonds.ts",
+          "src/lib/rpg/calendar.ts",
+          "src/lib/rpg/casa.ts",
+          "src/lib/rpg/classes.ts",
+          "src/lib/rpg/collections.ts",
+          "src/lib/rpg/curriculum.ts",
+          "src/lib/rpg/domino.ts",
+          "src/lib/rpg/economia.ts",
+          "src/lib/rpg/gravando.ts",
+          "src/lib/rpg/imoveis.ts",
+          "src/lib/rpg/items.ts",
+          "src/lib/rpg/luna.ts",
+          "src/lib/rpg/melhorias.ts",
+          "src/lib/rpg/moradores.ts",
+          "src/lib/rpg/oficina.ts",
+          "src/lib/rpg/oficinaCasos.ts",
+          "src/lib/rpg/pilot.ts",
+          "src/lib/rpg/pilotLines.ts",
+          "src/lib/rpg/provenance.ts",
+          "src/lib/rpg/quest.ts",
+          "src/lib/rpg/relogio.ts",
+          "src/lib/rpg/residentes.ts",
+          "src/lib/rpg/routines.ts",
+          "src/lib/rpg/save.ts",
+          "src/lib/rpg/skills.ts",
+          "src/lib/rpg/stories.ts",
+          "src/lib/rpg/validate.ts",
+          "src/lib/rpg/vizinhoConvite.ts"
+        ],
+        "arquivosTeste": 21,
+        "totalArquivos": 56,
+        "totalBytes": 617799
+      },
+      "origem": [
+        "src/lib/rpg/acontecimentos.ts",
+        "src/lib/rpg/arcos.ts",
+        "src/lib/rpg/arcosSave.ts",
+        "src/lib/rpg/banca.test.ts",
+        "src/lib/rpg/banca.ts",
+        "src/lib/rpg/bancada.test.ts",
+        "src/lib/rpg/bancada.ts",
+        "src/lib/rpg/bancadaCasos.ts",
+        "src/lib/rpg/bancadaSave.ts",
+        "src/lib/rpg/berthier.test.ts",
+        "src/lib/rpg/bonds.test.ts",
+        "src/lib/rpg/bonds.ts",
+        "src/lib/rpg/calendar.ts",
+        "src/lib/rpg/casa.test.ts",
+        "src/lib/rpg/casa.ts",
+        "src/lib/rpg/cidade.test.ts",
+        "src/lib/rpg/classes.ts",
+        "src/lib/rpg/collections.ts",
+        "src/lib/rpg/curriculum.ts",
+        "src/lib/rpg/domino.test.ts",
+        "src/lib/rpg/domino.ts",
+        "src/lib/rpg/economia.test.ts",
+        "src/lib/rpg/economia.ts",
+        "src/lib/rpg/gravando.test.ts",
+        "src/lib/rpg/gravando.ts",
+        "src/lib/rpg/herbario.test.ts",
+        "src/lib/rpg/imoveis.test.ts",
+        "src/lib/rpg/imoveis.ts",
+        "src/lib/rpg/items.ts",
+        "src/lib/rpg/luna.ts",
+        "src/lib/rpg/melhorias.test.ts",
+        "src/lib/rpg/melhorias.ts",
+        "src/lib/rpg/moradores.test.ts",
+        "src/lib/rpg/moradores.ts",
+        "src/lib/rpg/oficina.test.ts",
+        "src/lib/rpg/oficina.ts",
+        "src/lib/rpg/oficinaCasos.ts",
+        "src/lib/rpg/pilot.ts",
+        "src/lib/rpg/pilotLines.test.ts",
+        "src/lib/rpg/pilotLines.ts",
+        "src/lib/rpg/provenance.ts",
+        "src/lib/rpg/quest.ts",
+        "src/lib/rpg/relogio.test.ts",
+        "src/lib/rpg/relogio.ts",
+        "src/lib/rpg/residentes.ts",
+        "src/lib/rpg/routines.ts",
+        "src/lib/rpg/rpg.test.ts",
+        "src/lib/rpg/save.ts",
+        "src/lib/rpg/skills.ts",
+        "src/lib/rpg/stempel.test.ts",
+        "src/lib/rpg/stories.test.ts",
+        "src/lib/rpg/stories.ts",
+        "src/lib/rpg/troedel.test.ts",
+        "src/lib/rpg/validate.ts",
+        "src/lib/rpg/vizinhoConvite.test.ts",
+        "src/lib/rpg/vizinhoConvite.ts"
+      ],
+      "classificacao": "converter",
+      "esforco": "grande",
+      "destino": "src/core/game.ts, src/core/rpg.ts, src/core/pedagogia.ts e src/content/",
+      "caminho": "Selecionar contratos puros de quest, stories, arcos, skills, economia, rotinas e itens; adaptar estado e save sem duplicar o núcleo novo. Portar em lotes junto das histórias, agenda e inventário.",
+      "fatia": 1,
+      "observacoes": "Inclui dados e regras que não ficam nas subpastas de packs: Luna, piloto, residentes e atividades. Não executar nem portar o runtime antigo em bloco."
+    },
+    {
       "id": "cultura-biblioteca-narrativa",
       "nome": "Fichas culturais de Freiburg e biblioteca narrativa em JSON",
       "tipo": "conteudo_dados",
@@ -650,8 +917,9 @@
       "unidade": "moradores",
       "detalhes": {
         "moradoresFreiburg": 24,
-        "npcsComEncontros": 16,
-        "assuntosEncontros": 50,
+        "npcsComEncontros": 24,
+        "assuntosEncontros": 49,
+        "favoresEncontros": 24,
         "arquivosDadosNpcs": 2,
         "modulosMotorNpcTs": 8,
         "totalBytes": 154617
@@ -664,7 +932,7 @@
       "classificacao": "converter",
       "esforco": "medio",
       "destino": "src/content/freiburg-npcs.json e src/core/npc-memoria.ts",
-      "caminho": "Converter os 24 moradores e 50 assuntos/favores de Freiburg para dados JSON tipados e adaptar o registro de memória/elenco de src/lib/rpg/npc/ para o contrato de NPCs úteis fora de missão (regra 5).",
+      "caminho": "Converter os 24 moradores e 49 assuntos e 24 favores de Freiburg para dados JSON tipados e adaptar o registro de memória/elenco de src/lib/rpg/npc/ para o contrato de NPCs úteis fora de missão (regra 5).",
       "fatia": 4,
       "observacoes": "Elimina a duplicidade de personagens em Freiburg e fornece elenco consistente com IDs canônicos (frau-hug, cidade-res-selin, cidade-res-vogt, herr-kuhn etc.) já usados em cafe-carreira.json e misterio-pao.json."
     },
@@ -734,9 +1002,9 @@
       "classificacao": "converter",
       "esforco": "grande",
       "destino": "src/content/historias/*.json",
-      "caminho": "Migrar em lotes pequenos para historia/1 usando a skill migrar-historia com prova de identidade e trava de fala inalterada, priorizando os pacotes que já possuem MP3 ElevenLabs pagos (familia-hoffmann, luna, historia-trem, familia-cartas, relogio, casa, cidade-minka, astronomo, casa-untermiete).",
+      "caminho": "Migrar em lotes pequenos para historia/1 usando a skill migrar-historia com prova de identidade e trava de fala inalterada, priorizando os pacotes com correspondência comprovada de texto e MP3 no disco.",
       "fatia": 4,
-      "observacoes": "2 wrapper(s) já migrado(s) para JSON foram excluídos desta contagem (38 módulos TS restantes). A conversão em lotes aproveita dezenas de MP3 ElevenLabs já pagos no git."
+      "observacoes": "2 wrapper(s) já migrado(s) para JSON foram excluídos desta contagem (38 módulos TS restantes). Conferir correspondência com MP3 versionados e cache externo antes de prometer cobertura de voz."
     },
     {
       "id": "cidades-regioes-mundo",
@@ -860,15 +1128,16 @@
       "id": "camadas-sobrepostas-lib-sw",
       "nome": "Camadas sobrepostas de engines/protótipos em src/lib/ e Service Worker antigo",
       "tipo": "codigo_sobreposto",
-      "quantidade": 102,
+      "quantidade": 99,
       "unidade": "arquivos",
       "detalhes": {
-        "totalArquivos": 102,
-        "totalBytes": 539550
+        "totalArquivos": 99,
+        "totalBytes": 529461
       },
       "origem": [
         "src/lib/agents/",
-        "src/lib/corpus/",
+        "src/lib/corpus/client.ts",
+        "src/lib/corpus/corpus.test.ts",
         "src/lib/formats/",
         "src/lib/game/",
         "src/lib/scenario/",
@@ -977,7 +1246,7 @@
       "destino": "nenhum",
       "caminho": "Não migrar: manter como arquivo histórico somente leitura no repo idiomas (docs/conteudo/ foi preservado à parte).",
       "fatia": null,
-      "observacoes": "Responde pela maior parte do peso do repo antigo (~113 MB em evidências, arte, capturas, specs e 92 scripts). Trazer isso violaria a disciplina enxuta do jogo-idiomas."
+      "observacoes": "Responde pela maior parte do peso do repo antigo (~113 MiB em evidências, arte, capturas, specs e 92 scripts). Trazer isso violaria a disciplina enxuta do jogo-idiomas."
     },
     {
       "id": "prototipo-monolitico-legacy",
@@ -993,7 +1262,7 @@
         ]
       },
       "origem": [
-        "legacy/deutschwerk.html"
+        "legacy/"
       ],
       "classificacao": "largar",
       "esforco": "nenhum",
@@ -1028,14 +1297,20 @@
       "origem": [
         "server/audioPath.mjs",
         "server/convai.mjs",
+        "server/convai.test.ts",
         "server/convaiQuality.mjs",
         "server/corpus.mjs",
+        "server/corpus.test.ts",
         "server/mcp.mjs",
         "server/speak.mjs",
+        "server/speak.test.ts",
         "server/speakLang.mjs",
         "server/static.mjs",
+        "server/static.test.ts",
         "server/tts.mjs",
-        "server/worldPath.mjs"
+        "server/tts.test.ts",
+        "server/worldPath.mjs",
+        "server/worldPath.test.ts"
       ],
       "classificacao": "largar",
       "esforco": "nenhum",

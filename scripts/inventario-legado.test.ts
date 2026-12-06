@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -60,7 +60,7 @@ function montarFixtureCompleta(): string {
           ],
         },
         falas: [
-          { id: 'f1', nivel: { A0: { de: 'Hallo' }, B1: { de: 'Guten Tag' } } },
+          { id: 'f1', nivel: { A0: { fala: 'Hallo' }, B1: { fala: 'Guten Tag' } } },
           { id: 'f2', nivel: { A0: { de: 'Danke' }, B1: { de: 'Vielen Dank' } } },
         ],
       },
@@ -139,7 +139,7 @@ function montarFixtureCompleta(): string {
     v: 1,
     model: 'eleven_v4',
     clips: [
-      { id: 'hug-1', file: 'hug-1.mp3' },
+      { id: 'hug-1', file: 'hug-1.mp3', key: 'cafe-carreira/f1/A0', de: 'Hallo' },
       { id: 'hug-2', file: 'hug-2.mp3' },
     ],
   })
@@ -313,6 +313,7 @@ describe('inventario-legado (gerador offline em fixture temporária)', () => {
     expect(eleven.detalhes.porPasta['audio/de/npc'].clipesRoteirizados).toBe(2)
     expect(eleven.detalhes.porPasta['audio/de/npc'].clipesSemMp3NoDisco).toBe(1)
     expect(eleven.detalhes.vozesCatalogadas).toBe(3)
+    expect(eleven.detalhes.porPasta['audio/de/npc'].mp3ComChaveETextoHistoria).toEqual({ 'cafe-carreira': 1 })
 
     const hum = porId.get('audios-humanos-tatoeba') as any
     expect(hum.quantidade).toBe(2)
@@ -469,6 +470,7 @@ describe('manifesto versionado docs/inventario/jogo-antigo.json', () => {
       'compilador-pipeline-historia',
       'pacotes-historias-rpg-ts',
       'moradores-elenco-memoria',
+      'nucleo-rpg-legado',
       'cultura-biblioteca-narrativa',
       'diretor-agenda-inventario-rpg',
       'cidades-regioes-mundo',
@@ -510,11 +512,178 @@ describe('manifesto versionado docs/inventario/jogo-antigo.json', () => {
 
     // Presença explícita do capítulo "Ajudante no café" (cafe-carreira.json) nos detalhes reais
     const histPacotes = porId.get('textos-dialogo-historias-json').detalhes.porPacote
-    expect(histPacotes['cafe-carreira']).toBeDefined()
+    expect(histPacotes['cafe-carreira'].titulos).toContain('Ajudante no café')
     expect(histPacotes['misterio-pao']).toBeDefined()
     expect(histPacotes['padaria']).toBeDefined()
 
     // Limites explícitos da auditoria (o que está fora do git no magalu)
     expect(manifesto.limitesAuditoria.some((l: any) => l.onde.includes('magalu'))).toBe(true)
+  })
+})
+
+describe('regressões da auditoria independente', () => {
+  const porId = (m: any, id: string) => m.itens.find((i: any) => i.id === id).detalhes
+  const executar = (args: string[], env = process.env) =>
+    spawnSync(process.execPath, [SCRIPT_PATH, ...args], { env, encoding: 'utf8' })
+
+  it('origem vazia é explícita; origem inexistente, arquivo e JSON inválido falham', () => {
+    const origem = criarDirTemp()
+    const out = join(criarDirTemp(), 'out.json')
+    const vazio = executar(['--origem', origem, '--out', out])
+    expect(vazio.status).toBe(0)
+    expect(vazio.stderr).toContain('origem vazia')
+    const m = JSON.parse(readFileSync(out, 'utf8'))
+    expect(m.fonte.totalArquivosRepo).toBe(0)
+    expect(m.itens.every((i: any) => i.quantidade === 0)).toBe(true)
+    expect(executar(['--origem', join(origem, 'ausente'), '--out', out]).status).toBe(1)
+    expect(executar(['--origem', out]).status).toBe(1)
+    expect(executar(['--origem', '--check']).stderr).toContain('--origem exige')
+    gravar(origem, 'src/data/rpg/historias/pacote.json', '{')
+    expect(executar(['--origem', origem, '--out', out]).stderr).toContain('JSON inválido')
+    expect(readFileSync(out, 'utf8')).toBe(serializarManifesto(m))
+  })
+
+  it('conta encontros gerados e favores separadamente, idiomas adicionais e núcleo RPG', () => {
+    const origem = montarFixtureCompleta()
+    gravar(origem, 'src/data/rpg/npcs/de-encontros.ts', [
+      'export const ENCONTROS_DE = {',
+      "  'frau-hug': {",
+      "    assuntos: [{ id: 'pao' }, { id: 'massa' }],",
+      "    favor: { id: 'favor-1' },",
+      '  },',
+      '}',
+      'Object.assign(ENCONTROS_DE, {',
+      "  'selin': encontro([",
+      "    ['Assunto A', ['P', 'Q'], ['R', 'S']],",
+      "    ['Assunto B', ['P', 'Q'], ['R', 'S']],",
+      "  ], 'lugar', 0, 'favor'),",
+      '})',
+    ].join('\n'))
+    gravar(origem, 'audio/es/npc/novo.mp3', Buffer.alloc(12))
+    gravar(origem, 'audio/es/human/1.mp3', Buffer.alloc(10))
+    gravar(origem, 'audio/es/human/2.mp3', Buffer.alloc(10))
+    gravarJson(origem, 'audio/es/human.json', { source: 'tatoeba', clips: [
+      { file: 'human/1.mp3', lic: 'CC BY 4.0' }, { file: 'human/ausente.mp3', lic: 'CC BY-NC 4.0' },
+    ] })
+    gravar(origem, 'outro/sem-origem.mp3', Buffer.alloc(10))
+    gravarJson(origem, 'audio/es/npc/script.json', {
+      clips: [{ file: 'novo.mp3', key: 'pacote/fala/A0' }, { file: 'ausente.mp3', key: 'pacote/fala/B1' }],
+    })
+    gravarJson(origem, 'src/data/lang/lex/de.json', { sn: { brot: [1, 2], wasser: [3] }, co: {} })
+    gravar(origem, 'server/syncExtra.mjs', '')
+    gravarJson(origem, 'src/lib/corpus/sources.json', { sources: [] })
+    gravar(origem, 'src/lib/corpus/client.ts', '')
+    gravar(origem, 'src/lib/rpg/quest.ts', '')
+    gravar(origem, 'src/lib/rpg/quest.test.ts', '')
+    const m = gerarInventario(origem)
+    expect(porId(m, 'moradores-elenco-memoria')).toMatchObject({ npcsComEncontros: 2, assuntosEncontros: 4, favoresEncontros: 2 })
+    expect(porId(m, 'audios-elevenlabs-pagos')).toMatchObject({ totalMp3: 5, porIdioma: { de: 3, fr: 1, es: 1 } })
+    expect(porId(m, 'audios-elevenlabs-pagos').porPasta['audio/es/npc'].clipesComMp3PorPacote).toEqual({ pacote: 1 })
+    expect(porId(m, 'audios-humanos-tatoeba')).toMatchObject({
+      totalMp3: 4, porIdioma: { de: 2, es: 2 }, registrosSemMp3: 1,
+      licencas: { 'CC BY 4.0': 2, 'CC BY-NC 4.0': 1, desconhecida: 1 },
+    })
+    expect(m.resumo.totaisVerificados).toMatchObject({ audiosMp3Repo: 10, audiosMp3SemClassificacao: ['outro/sem-origem.mp3'] })
+    expect(porId(m, 'vocabulario-lexico-packs').totalSentidosIndividuais).toBe(4)
+    expect(porId(m, 'sincronizacao-progresso-auth').modulosSync).toContain('server/syncExtra.mjs')
+    expect(porId(m, 'vocabulario-lexico-packs').arquivosAuxiliares).toContain('src/lib/corpus/sources.json')
+    const semRegistro = gerarInventario(origem)
+    expect(semRegistro.itens.find((i: any) => i.id === 'camadas-sobrepostas-lib-sw')?.origem).not.toContain('src/lib/corpus/sources.json')
+    expect(semRegistro.resumo.coberturaCaminhos.arquivosComReferenciaSobreposta).not.toContain('src/lib/corpus/sources.json')
+    expect(porId(m, 'rotas-backend-legado').modulosServidorMjs).not.toContain('server/syncExtra.mjs')
+    expect(porId(m, 'nucleo-rpg-legado')).toMatchObject({ modulosProducao: ['src/lib/rpg/quest.ts'], arquivosTeste: 1 })
+    gravarJson(origem, 'audio/de/npc/script.json', { clips: [{ file: 'hug-1.mp3', key: 'cafe-carreira/f1/A0', de: 'Texto diferente' }] })
+    expect(porId(gerarInventario(origem), 'audios-elevenlabs-pagos').porPasta['audio/de/npc'].mp3ComChaveETextoHistoria).toEqual({})
+  })
+
+  it('rejeita formato incorreto e chaves de pacote/idioma repetidas', () => {
+    const origem = montarFixtureCompleta()
+    const pacote = JSON.parse(readFileSync(join(origem, 'src/data/rpg/historias/cafe-carreira.json'), 'utf8'))
+    gravarJson(origem, 'src/data/rpg/historias/duplicado.json', pacote)
+    expect(() => gerarInventario(origem)).toThrow('Pacote duplicado')
+    gravarJson(origem, 'src/data/rpg/historias/duplicado.json', { ...pacote, formato: 'historia/2' })
+    expect(() => gerarInventario(origem)).toThrow('Formato historia/1 inválido')
+  })
+
+  it('clone de repo local (file://) limpa TMPDIR em sucesso, divergência, falha de clone e erro após clone', () => {
+    const origem = montarFixtureCompleta()
+    const tmp = criarDirTemp('inv-clone-tmp-')
+    const out = join(criarDirTemp(), 'out.json')
+    const git = (...args: string[]) => execFileSync('git', ['-C', origem, ...args], { stdio: 'pipe' })
+    git('init', '-b', 'main')
+    git('add', '.')
+    git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-m', 'fixture')
+    const args = ['--clone', 'file://' + origem, '--out', out]
+    const env = { ...process.env, TMPDIR: tmp, GIT_ALLOW_PROTOCOL: 'file' }
+    expect(executar(args, env).status).toBe(0)
+    expect(readdirSync(tmp)).toEqual([])
+    expect(executar([...args, '--check'], env).status).toBe(0)
+    expect(readdirSync(tmp)).toEqual([])
+    writeFileSync(out, 'divergente')
+    expect(executar([...args, '--check'], env).status).toBe(1)
+    expect(readdirSync(tmp)).toEqual([])
+    expect(executar(['--clone', 'file://' + join(origem, 'ausente'), '--out', out], env).status).toBe(1)
+    expect(readdirSync(tmp)).toEqual([])
+    gravar(origem, 'src/data/rpg/historias/invalido.json', '{')
+    expect(() => gerarInventario(origem)).toThrow('limpa')
+    git('add', '.')
+    git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-m', 'JSON inválido')
+    expect(executar(args, env).stderr).toContain('JSON inválido')
+    expect(readdirSync(tmp)).toEqual([])
+  })
+
+  it('validador relacional rejeita resumos adulterados e tipos inválidos sem lançar', () => {
+    const base = gerarInventario(montarFixtureCompleta())
+    for (const adulterar of [
+      (m: any) => { m.fonte.totalBytesRepo = -1 },
+      (m: any) => { m.fonte.commit = { slice: 3 } },
+      (m: any) => { m.resumo.totaisVerificados.historiasJson++ },
+      (m: any) => { m.resumo.totaisVerificados.bytesLargar++ },
+      (m: any) => { m.resumo.coberturaCaminhos.arquivosCobertos++ },
+      (m: any) => { m.itens[0].quantidade = 0.5 },
+      (m: any) => { m.itens[0].quantidade++ },
+      (m: any) => { m.itens[0].esforco = 'constructor' },
+      (m: any) => { m.itens[0] = null },
+      (m: any) => { m.itens[1].id = m.itens[0].id },
+      (m: any) => { m.limitesAuditoria[0] = null },
+    ]) {
+      const m = structuredClone(base)
+      adulterar(m)
+      expect(validarManifesto(m).valido).toBe(false)
+    }
+  })
+
+  it('manifesto real fecha somas por pacote, áudio, licença e cobertura', () => {
+    const m = JSON.parse(readFileSync(MANIFESTO_PATH, 'utf8'))
+    const hist = porId(m, 'textos-dialogo-historias-json')
+    const pacotes = Object.values(hist.porPacote) as any[]
+    for (const campo of ['historias', 'arcos', 'nos', 'falasPorFaixa', 'falasMemoria', 'totalFalas']) {
+      expect(hist[campo]).toBe(pacotes.reduce((n, p) => n + p[campo], 0))
+    }
+    const audio = porId(m, 'audios-elevenlabs-pagos')
+    const pastas = Object.values(audio.porPasta) as any[]
+    expect(audio.totalMp3).toBe(pastas.reduce((n, p) => n + p.mp3, 0))
+    expect(audio.totalBytes).toBe(pastas.reduce((n, p) => n + p.bytes, 0))
+    expect(audio.totalMp3).toBe(Object.values(audio.porIdioma).reduce((n: number, p) => n + Number(p), 0))
+    expect(pastas.filter(p => 'clipesRoteirizados' in p).every(p => p.clipesComMp3NoDisco + p.clipesSemMp3NoDisco === p.clipesRoteirizados)).toBe(true)
+    const humanos = porId(m, 'audios-humanos-tatoeba')
+    expect(humanos.totalMp3).toBe(Object.values(humanos.licencas).reduce((n: number, p) => n + Number(p), 0))
+    const cobertura = m.resumo.coberturaCaminhos
+    expect(cobertura.arquivosSemClassificacao).toBe(Object.values(cobertura.semClassificacaoPorGrupo).reduce((n: number, p: any) => n + p.arquivos, 0))
+    const guia = readFileSync(join(REPO_ROOT, 'docs/inventario/README.md'), 'utf8')
+    expect(guia).toContain(`${m.resumo.totalItens} itens`)
+    for (const i of m.itens) {
+      const linha = guia.split('\n').find(l => l.startsWith('| \`' + i.id + '\` |'))
+      expect(linha, i.id).toBeDefined()
+      expect(linha).toContain('**' + i.quantidade.toLocaleString('pt-BR') + ' ')
+    }
+    const fmt = (n: number) => n.toLocaleString('pt-BR')
+    const mib = (n: number) => (n / 1048576).toFixed(1).replace('.', ',')
+    expect(guia).toContain(`${fmt(m.fonte.totalArquivosRepo)} arquivos / ${mib(m.fonte.totalBytesRepo)} MiB`)
+    expect(guia).toContain(`${fmt(m.resumo.totaisVerificados.arquivosLargar)} arquivos / ${mib(m.resumo.totaisVerificados.bytesLargar)} MiB`)
+    expect(guia).toContain(`${fmt(cobertura.arquivosCobertos)} de ${fmt(m.fonte.totalArquivosRepo)} arquivos`)
+    expect(guia).toContain(`${audio.porPasta['audio/de/npc'].mp3ComChaveETextoHistoria['misterio-pao']} MP3 versionados`)
+    const npc = porId(m, 'moradores-elenco-memoria')
+    expect(guia).toContain(`${npc.npcsComEncontros} com encontros, ${npc.assuntosEncontros} assuntos e ${npc.favoresEncontros} favores`)
   })
 })
