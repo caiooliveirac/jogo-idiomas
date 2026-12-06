@@ -6,12 +6,13 @@ description: Gerar as vozes pré-gravadas (ElevenLabs) de uma cena, uma vez só,
 
 1. `node scripts/vozes.mjs` → recria `public/voz/manifest.json` do conteúdo (nome do mp3 = hash de quem fala + texto; mesma frase em dois níveis = um arquivo) e imprime os caracteres que faltam.
 2. Vozes por personagem ficam em `voices` no manifesto (ids só de `creative_list_voices` ou do Caio).
-3. Gerar onde está a chave (`.env` do app idiomas no magalu), só o que falta:
+3. Antes de gerar, reaproveitar: `acervo/legado-idiomas/manifesto.json` tem 104 mp3 já pagos (`tipo: audio`, `texto` exato, voice_id); fala igual = copiar o mp3, custo zero.
+4. Gerar onde está a chave (`.env` do app idiomas no magalu), só o que falta:
    ```bash
    ssh magalu mkdir -p /tmp/voz && scp scripts/gerar-vozes.mjs public/voz/manifest.json magalu:/tmp/voz/
    ssh magalu "cd /tmp/voz && node gerar-vozes.mjs /tmp/voz --env ~/idiomas/.env --dry"   # confere o total
    ssh magalu "cd /tmp/voz && node gerar-vozes.mjs /tmp/voz --env ~/idiomas/.env"
    scp 'magalu:/tmp/voz/*.mp3' magalu:/tmp/voz/manifest.json public/voz/
    ```
-4. `quota_exceeded` = conta sem crédito: parar e avisar o Caio. Nunca repetir geração.
-5. mp3 vão para o git. A página nunca chama a API.
+5. `quota_exceeded` = conta sem crédito: parar e avisar o Caio. Nunca repetir geração.
+6. mp3 vão para o git. A página nunca chama a API.
