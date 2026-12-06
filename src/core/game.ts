@@ -281,8 +281,12 @@ function recordAssist(g: Game, assist: Assist, challengeId = activeChallenge(g)?
 export interface RecordEvidenceMeta {
   /** Palavra-alvo (`vocab:de:tüte`), nó (`freiburg:hug_dia`) ou desafio (`ev.challengeId`). */
   alvo?: string
+  /** Cena/nó associado para o controle de intervalo por cena (`historico`); omitido em vocabulário e desafios fora de diálogo. */
+  cena?: string
   /** Frase produzida pelo jogador (`fala`/`escrita`); omitida para vocabulário ou desafios sem frase. */
   frase?: string
+  /** Palavras-alvo do léxico presentes na produção (`vocabKey`), para a exceção de novidade de cena. */
+  palavras?: readonly string[]
 }
 
 function nomeIdioma(lang: string): string {
@@ -310,7 +314,9 @@ export function recordEvidence(g: Game, ev: Evidence, meta?: RecordEvidenceMeta)
       lang,
       alvo,
       skill: ev.skill,
+      cena: meta?.cena,
       frase: meta?.frase,
+      palavras: meta?.palavras,
       delta: sc.demonstrado,
       diaReal: diaDe(clock(s)),
       base,
@@ -517,6 +523,13 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   }
 }
 
+/** Palavras do léxico da cidade presentes no texto demonstrado (chaves `vocabKey`), para o elo saber se há novidade. */
+function palavrasAlvo(g: Game, texto: string): string[] {
+  const vistas = new Set<string>()
+  for (const w of g.city.lexicon) if (wordRe(w).test(texto)) vistas.add(vocabKey(g.city.lang, w.de))
+  return [...vistas]
+}
+
 /** Depois de cada escolha: confirma prova de elo concluída e medalhas que passaram a valer, de surpresa. */
 function conferirElosEMedalhas(g: Game) {
   const s = g.state
@@ -567,7 +580,12 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   noteSaid(s.lex, g.city.lexicon, ownWords ?? choice.de, s.t)
   if (!rewardOnly && !alreadyRewarded) stat(g, 'fala', ownWords ? 3 : 1)
   for (const f of choice.set ?? []) flag(s, f)
-  const eloMeta: RecordEvidenceMeta = { alvo: `${g.city.id}:${nodeId ?? '?'}`, frase: ownWords }
+  const eloMeta: RecordEvidenceMeta = {
+    alvo: `${g.city.id}:${nodeId ?? '?'}`,
+    cena: nodeId ?? '?',
+    frase: ownWords,
+    palavras: ownWords ? palavrasAlvo(g, ownWords) : undefined,
+  }
   if (!choice.ok) {
     s.stats.mistakes++
     s.nodeMistakes++

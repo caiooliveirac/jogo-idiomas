@@ -42,7 +42,7 @@ export interface Hero {
   collection: string[]
   friends: Record<string, number>
   city: string
-  /** Pontos e memória anti-repetição do elo por idioma (teto diário por par + intervalo crescente); ver core/elos.ts. */
+  /** Pontos e memória anti-repetição do elo por idioma (teto diário por par, intervalo crescente 1/3/7/14d e palavra-alvo nova); ver core/elos.ts. */
   elo?: EloHero
 }
 

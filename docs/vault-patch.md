@@ -53,3 +53,8 @@ Aceite:
 - #47 t3: duas encomendas por dados; pista/ajuda/engano persistem; recompensa única; escuta só com clipe em modo só áudio; passagem de prática no replay sem saldo.
 - Provas: `docs/evidencias/issue-47/verificacao.md`; escala/circuito no `check`.
 ```
+
+## `specs/elos-e-conquistas.md` (acrescentar)
+```markdown
+- Anti-repetição (#203): máx. 1/dia por par (alvo, skill); cena/frase/alvo repetidos só voltam após 1, 3, 7, 14 dias reais (ou palavra-alvo nova na cena); bloqueio = só exposição. `elos.test.ts › intervalo crescente: o ritual em 5 dias seguidos soma no máximo 3 vezes; em 8 dias não chega a Prata`
+```

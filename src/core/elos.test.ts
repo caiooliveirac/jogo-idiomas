@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  diasEntre, ELO_PISO, eloDe, flagDeElo, intervaloEloDias, INTERVALOS_ELO,
+  chavePalavra, diasEntre, ELO_INTERVALOS, ELO_PISO, eloDe, flagDeElo, intervaloEloDias, INTERVALOS_ELO,
   normalizarFraseElo, normalizeEloHero, pontosDoElo, proximoElo, somarAoElo,
   type EloHero,
 } from './elos.ts'
@@ -14,6 +14,7 @@ import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { emptyLangProfile, migrate, saveV } from './pedagogia.ts'
+import { normalizeHero } from './rpg.ts'
 import { renderCadernoHtml } from '../ui/ficha.ts'
 
 const diaRealMs = (offsetDias: number, hora = 10) => new Date(2026, 11, 7 + offsetDias, hora, 0).getTime()
@@ -104,69 +105,128 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     expect(renderCadernoHtml(g)).toContain('prova para Prata')
   })
 
-  it('normalizarFraseElo e diasEntre: NFC, pontuação, tremas/ß, DST e relógio para trás', () => {
+  it('intervalo crescente: o ritual em 5 dias seguidos soma no máximo 3 vezes; em 8 dias não chega a Prata', () => {
+    const hero: { elo?: EloHero } = {}
+    const somou: number[] = []
+    for (let d = 0; d < 8; d++) {
+      const dia = `2026-12-${String(7 + d).padStart(2, '0')}`
+      if (somarAoElo(hero, 'de', 'hug_dia', 1, dia, 0, ['de:brezel'])) somou.push(d)
+      if (d === 4) expect(somou).toEqual([0, 1, 4]) // dia 0, +1 dia, +3 dias
+    }
+    expect(somou).toEqual([0, 1, 4]) // o próximo só depois de mais 7 dias
+    expect(pontosDoElo({ hero }, 'de')).toBe(3)
+    expect(eloDe(pontosDoElo({ hero }, 'de'))).toBe('bronze')
+    expect(hero.elo!.historico!['de:hug_dia']).toEqual({ dia: '2026-12-11', vezes: 3 })
+  })
+
+  it('sequência completa: 1, 3, 7 e 14 dias; antes do prazo não conta, no prazo conta', () => {
+    expect([...ELO_INTERVALOS]).toEqual([1, 3, 7, 14])
+    expect([...INTERVALOS_ELO]).toEqual([1, 3, 7, 14])
+    const hero: { elo?: EloHero } = {}
+    const base = Date.UTC(2026, 0, 1)
+    const dia = (n: number) => new Date(base + n * 86_400_000).toISOString().slice(0, 10)
+    let d = 0
+    expect(somarAoElo(hero, 'de', 'meier_dia', 1, dia(d), 0)).toBe(true)
+    for (const espera of [1, 3, 7, 14, 14, 14]) {
+      if (espera > 1) expect(somarAoElo(hero, 'de', 'meier_dia', 1, dia(d + espera - 1), 0)).toBe(false)
+      d += espera
+      expect(somarAoElo(hero, 'de', 'meier_dia', 1, dia(d), 0)).toBe(true)
+      expect(somarAoElo(hero, 'de', 'meier_dia', 1, dia(d), 0)).toBe(false) // mesmo dia nunca
+    }
+    expect(pontosDoElo({ hero }, 'de')).toBe(7)
+    // Relógio atrasado (dia anterior ao último) nunca cumpre intervalo.
+    expect(somarAoElo(hero, 'de', 'meier_dia', 1, dia(0), 0)).toBe(false)
+    // Atravessa horário de verão e virada de ano sem erro de um dia.
+    expect(diasEntre('2026-03-28', '2026-03-29')).toBe(1)
+    expect(diasEntre('2026-10-24', '2026-10-31')).toBe(7)
+    expect(diasEntre('2026-12-31', '2027-01-14')).toBe(14)
+  })
+
+  it('normalizarFraseElo, chavePalavra e diasEntre: NFC, pontuação, tremas/ß, DST e relógio para trás', () => {
     expect(INTERVALOS_ELO.slice(0, 3)).toEqual([1, 3, 7])
-    expect([intervaloEloDias(1), intervaloEloDias(2), intervaloEloDias(3)]).toEqual([1, 3, 7])
-    expect(intervaloEloDias(4)).toBeGreaterThanOrEqual(7)
+    expect([intervaloEloDias(1), intervaloEloDias(2), intervaloEloDias(3), intervaloEloDias(4)]).toEqual([1, 3, 7, 14])
 
     expect(normalizarFraseElo('  EINE  TÜTE,  BITTE!! ')).toBe('eine tüte bitte')
     expect(normalizarFraseElo('Eine Tu\u0308te, bitte.')).toBe('eine tüte bitte')
     expect(normalizarFraseElo('J’aimerais un air rythmé.')).toBe("j'aimerais un air rythmé")
     expect(normalizarFraseElo('Ich weiß es nicht mehr.')).toBe('ich weiß es nicht mehr')
 
+    expect(chavePalavra('de', 'der Nusszopf')).toBe('de:nusszopf')
+    expect(chavePalavra('de', 'de:nusszopf')).toBe('de:nusszopf')
+    expect(chavePalavra('fr', 'de:nusszopf')).toBe('fr:de:nusszopf')
+
     expect(diasEntre('2026-12-07', '2026-12-07')).toBe(0)
     expect(diasEntre('2026-12-07', '2026-12-08')).toBe(1)
     expect(diasEntre('2026-03-28', '2026-03-29')).toBe(1) // transição DST
     expect(diasEntre('2026-10-24', '2026-10-25')).toBe(1) // transição DST
     expect(diasEntre('2028-02-28', '2028-03-01')).toBe(2) // ano bissexto
-    expect(diasEntre('2026-02-29', '2026-03-01')).toBeNull() // data inválida
+    expect(diasEntre('2026-02-29', '2026-03-01')).toBeNull() // data impossível
     expect(diasEntre('2026-12-10', '2026-12-09')).toBe(-1) // relógio para trás
 
     const hero: { elo?: EloHero } = {}
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-10', base: 0 })).toBe(true)
-    // Relógio andando para trás (diff < 0): não pontua a frase nem limpa os pares do dia mais recente.
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-09', base: 1 })).toBe(false)
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Ich nehme einen Nusszopf.', delta: 1, diaReal: '2026-12-09', base: 1 })).toBe(false)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-10', base: 0 })).toBe(true)
+    // Relógio andando para trás (diff < 0): não pontua a frase, não pontua nem palavra nova, e não limpa os pares nem regride `dia`.
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-09', base: 1 })).toBe(false)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Ich nehme einen Nusszopf.', palavras: ['de:nusszopf'], delta: 1, diaReal: '2026-12-09', base: 1 })).toBe(false)
     expect(pontosDoElo({ hero }, 'de')).toBe(1)
     expect(hero.elo?.dia).toBe('2026-12-10')
   })
 
-  it('somarAoElo: teto diário por par e intervalo crescente (1, 3, 7 dias reais), sem queimar o par em bloqueio', () => {
+  it('cena diferente no mesmo dia soma; palavra-alvo nova soma uma vez e repeti-la no dia seguinte não conta', () => {
+    const hero: { elo?: EloHero } = {}
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-07', 0, ['die Brezel'])).toBe(true)
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-07', 0, ['die Tüte'])).toBe(false) // mesma cena no mesmo dia nunca
+    expect(somarAoElo(hero, 'de', 'selin_dia', 1, '2026-12-07', 0, ['de:kuchen'])).toBe(true)
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-08', 0, ['brezel'])).toBe(true) // +1 dia: intervalo cumprido
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 0, ['de:brezel'])).toBe(false) // falta chegar a 3 dias
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 0, ['der Nusszopf'])).toBe(true) // palavra-alvo nova
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 0, ['nusszopf'])).toBe(false) // já não é nova
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 0, ['das Brot'])).toBe(false) // teto diário da cena já consumido hoje
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-10', 0, ['de:nusszopf'])).toBe(false) // nem no dia seguinte
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-11', 0, ['de:nusszopf'])).toBe(true) // 3 dias depois da última volta
+    expect(pontosDoElo({ hero }, 'de')).toBe(5)
+    expect(hero.elo!.palavras).toEqual(['de:brezel', 'de:kuchen', 'de:nusszopf'])
+    expect(somarAoElo(hero, 'de', 'hug_dia', 0, '2026-12-30', 0)).toBe(false) // sem evidência nada soma
+  })
+
+  it('somarAoElo: teto diário por par e intervalo crescente (1, 3, 7, 14 dias reais), sem queimar o par em bloqueio', () => {
     const hero: { elo?: EloHero } = {}
     // Dia 0: 1ª demonstração parte de `base` (4 -> 5).
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-07', base: 4 })).toBe(true)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-07', base: 4 })).toBe(true)
     expect(pontosDoElo({ hero }, 'de')).toBe(5)
-    // Mesmo par no mesmo dia com outra frase nova: bloqueado pela regra 1.
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Ich nehme einen Nusszopf.', delta: 1, diaReal: '2026-12-07', base: 5 })).toBe(false)
+    // Mesmo par no mesmo dia com outra frase/palavra nova: bloqueado pelo teto diário (regra 1).
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Ich nehme einen Nusszopf.', palavras: ['de:nusszopf'], delta: 1, diaReal: '2026-12-07', base: 5 })).toBe(false)
     // Mesma frase exata trocando fala por escrita no mesmo dia: bloqueado pela regra 2.
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'escrita', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-07', base: 5 })).toBe(false)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'escrita', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-07', base: 5 })).toBe(false)
     // Outro nó e frase nova no mesmo dia: conta.
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:selin_dia', skill: 'fala', frase: 'Einen Tee, bitte.', delta: 1, diaReal: '2026-12-07', base: 5 })).toBe(true)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:selin_dia', cena: 'selin_dia', skill: 'fala', frase: 'Einen Tee, bitte.', palavras: ['de:tee'], delta: 1, diaReal: '2026-12-07', base: 5 })).toBe(true)
     expect(pontosDoElo({ hero }, 'de')).toBe(6)
 
     // Dia 1 (+1): 2ª vez da frase conta (próximo intervalo: 3 dias).
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-08', base: 6 })).toBe(true)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-08', base: 6 })).toBe(true)
     expect(pontosDoElo({ hero }, 'de')).toBe(7)
     // Dia 2 (+1 após Dia 1): bloqueado pelo intervalo de 3 dias — NÃO queima o par do dia!
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-09', base: 7 })).toBe(false)
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Ich nehme einen Nusszopf.', delta: 1, diaReal: '2026-12-09', base: 7 })).toBe(true)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-09', base: 7 })).toBe(false)
+    // Palavra-alvo nova no mesmo dia conta uma vez sem reiniciar o intervalo da cena.
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Ich nehme einen Nusszopf.', palavras: ['de:nusszopf'], delta: 1, diaReal: '2026-12-09', base: 7 })).toBe(true)
     expect(pontosDoElo({ hero }, 'de')).toBe(8)
-    // Dia 3 (+2 após Dia 1): ainda bloqueado.
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-10', base: 8 })).toBe(false)
+    // Dia 3 (+2 após Dia 1): ainda bloqueado tanto para "Wie immer" quanto para "Nusszopf" (já conhecido).
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-10', base: 8 })).toBe(false)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Ich nehme einen Nusszopf.', palavras: ['de:nusszopf'], delta: 1, diaReal: '2026-12-10', base: 8 })).toBe(false)
     // Dia 4 (+3 após Dia 1): 3ª vez conta (próximo intervalo: 7 dias).
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-11', base: 8 })).toBe(true)
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-11', base: 8 })).toBe(true)
     expect(pontosDoElo({ hero }, 'de')).toBe(9)
     // Dias 5..10 (+1..+6 após Dia 4): todos bloqueados.
     for (let d = 12; d <= 17; d++) {
-      expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: `2026-12-${String(d).padStart(2, '0')}`, base: 9 })).toBe(false)
+      expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: `2026-12-${String(d).padStart(2, '0')}`, base: 9 })).toBe(false)
     }
-    // Dia 11 (+7 após Dia 4): 4ª vez volta a contar.
-    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-18', base: 9 })).toBe(true)
+    // Dia 11 (+7 após Dia 4): 4ª vez volta a contar (próximo intervalo: 14 dias).
+    expect(somarAoElo(hero, { lang: 'de', alvo: 'freiburg:hug_dia', cena: 'hug_dia', skill: 'fala', frase: 'Wie immer, bitte.', delta: 1, diaReal: '2026-12-18', base: 9 })).toBe(true)
     expect(pontosDoElo({ hero }, 'de')).toBe(10)
     expect(pontosDoElo({ hero }, 'fr')).toBe(0)
   })
 
-  it('repetir a mesma frase em hug_dia (A2/B1) em dias seguidos não sobe o elo, mas registra exposição; outra frase ou voltar após 1, 3, 7 dias sobe', () => {
+  it('repetir a mesma frase em hug_dia (A2/B1) em dias seguidos não sobe o elo, mas registra exposição; outra palavra-alvo ou voltar após 1, 3, 7 dias sobe', () => {
     for (const nivel of ['A2', 'B1'] as const) {
       let saved = migrate(null)
       const jogarDia = (offsetDias: number, frase: string, extraT = 0) => {
@@ -193,24 +253,34 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
           expect(pontosDoElo(mesmoDia.state, 'de')).toBe(1)
           expect(mesmoDia.state.profile.de.fala.demonstrado).toBe(1)
           expect(mesmoDia.state.profile.de.fala.exposicao).toBe(2)
-          // Desfaz só a exposição extra na linha principal de d=0..11 para manter a contagem d+1 limpa.
           saved.profile.de.fala.exposicao = 1
         }
-        if (d === 2) {
-          // Com "Wie immer, bitte." bloqueada no dia 2, dizer outra frase no mesmo ritual sobe o elo!
-          const ramo = newGame(freiburg, freiburgMapa, nivel, {
-            hero: structuredClone(saved.hero), profile: structuredClone(saved.profile), vocab: structuredClone(saved.vocab), now: diaRealMs(2),
+        if (d === 5) {
+          // Dia 5 (dentro dos 7 dias de espera após o dia 4): Nusszopf (palavra-alvo nova) sobe o elo uma vez...
+          const ramoDia5 = newGame(freiburg, freiburgMapa, nivel, {
+            hero: structuredClone(saved.hero), profile: structuredClone(saved.profile), vocab: structuredClone(saved.vocab), now: diaRealMs(5),
           }, rpg)
-          expect(openDialogNode(ramo, 'hug_dia', 'hug')).toBe(true)
-          expect(sayFree(ramo, 'Ich nehme einen Nusszopf.', 'fala')?.ok).toBe(true)
-          expect(pontosDoElo(ramo.state, 'de')).toBe(3)
-          expect(ramo.state.profile.de.fala.demonstrado).toBe(3)
+          expect(openDialogNode(ramoDia5, 'hug_dia', 'hug')).toBe(true)
+          expect(sayFree(ramoDia5, 'Ich nehme einen Nusszopf.', 'fala')?.ok).toBe(true)
+          expect(pontosDoElo(ramoDia5.state, 'de')).toBe(4)
+          expect(ramoDia5.state.profile.de.fala.demonstrado).toBe(4)
+          expect(ramoDia5.state.hero.elo?.palavras).toContain('de:nusszopf')
+
+          // ...mas repetir Nusszopf no dia 6 já NÃO sobe (palavra já conhecida e cena ainda na espera de 7 dias), mantendo exposição.
+          const ramoDia6 = newGame(freiburg, freiburgMapa, nivel, {
+            hero: structuredClone(ramoDia5.state.hero), profile: structuredClone(ramoDia5.state.profile), vocab: structuredClone(ramoDia5.state.vocab), now: diaRealMs(6),
+          }, rpg)
+          expect(openDialogNode(ramoDia6, 'hug_dia', 'hug')).toBe(true)
+          expect(sayFree(ramoDia6, 'Ich nehme einen Nusszopf.', 'fala')?.ok).toBe(true)
+          expect(pontosDoElo(ramoDia6.state, 'de')).toBe(4)
+          expect(ramoDia6.state.profile.de.fala.demonstrado).toBe(4)
+          expect(ramoDia6.state.profile.de.fala.exposicao).toBe(ramoDia5.state.profile.de.fala.exposicao + 1)
         }
       }
     }
   })
 
-  it('repetir Eine Tüte, bitte. em hug_ohne (A1) em dias seguidos bloqueia fala e palavra-alvo após o 1º intervalo, mas outra frase ou voltar após 1, 3, 7 dias sobe', () => {
+  it('repetir Eine Tüte, bitte. em hug_ohne (A1) em dias seguidos bloqueia fala e palavra-alvo após o 1º intervalo; outra palavra-alvo ou voltar após 1, 3, 7 dias sobe', () => {
     let saved = migrate(null)
     const jogarOhne = (offsetDias: number, frase: string, viaRitual: boolean) => {
       const g = newGame(freiburg, freiburgMapa, 'A1', {
@@ -242,17 +312,30 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
       expect(g.state.profile.de.fala.exposicao, `A1 hug_ohne dia ${d} fala exp`).toBe(d + 1)
       expect(g.state.profile.de.vocabulario.exposicao, `A1 hug_ohne dia ${d} vocab exp`).toBe(d + 1)
 
+      if (d === 0) {
+        // Repetir hug_ohne no mesmo dia real não soma nada.
+        const mesmoDia = newGame(freiburg, freiburgMapa, 'A1', {
+          hero: structuredClone(saved.hero), profile: structuredClone(saved.profile), vocab: structuredClone(saved.vocab), now: diaRealMs(0, 14),
+        }, rpg)
+        expect(openDialogNode(mesmoDia, 'hug_ohne', 'hug')).toBe(true)
+        expect(sayFree(mesmoDia, 'Eine Tüte, bitte.', 'fala')?.ok).toBe(true)
+        expect(pontosDoElo(mesmoDia.state, 'de')).toBe(2)
+        expect(mesmoDia.state.profile.de.fala.exposicao).toBe(2)
+        expect(mesmoDia.state.profile.de.vocabulario.exposicao).toBe(2)
+      }
+
       if (d === 2) {
-        // Outra frase nova no dia 2: `vocab:de:tüte` segue em espera, mas a frase nova sobe +1 em fala e no elo!
-        const ramo = newGame(freiburg, freiburgMapa, 'A1', {
+        // Reformular na mesma cena com a mesma palavra já demonstrada (`de:tüte`) não fura a espera de 3 dias; registra só exposição.
+        const ramoMesmaPalavra = newGame(freiburg, freiburgMapa, 'A1', {
           hero: structuredClone(saved.hero), profile: structuredClone(saved.profile), vocab: structuredClone(saved.vocab), now: diaRealMs(2),
         }, rpg)
-        expect(openDialogNode(ramo, 'hug_ohne', 'hug')).toBe(true)
-        expect(sayFree(ramo, 'Ich brauche eine Tüte.', 'fala')?.ok).toBe(true)
-        expect(pontosDoElo(ramo.state, 'de')).toBe(5)
-        expect(ramo.state.profile.de.fala.demonstrado).toBe(3)
-        expect(ramo.state.profile.de.vocabulario.demonstrado).toBe(2)
-        expect(ramo.state.profile.de.vocabulario.exposicao).toBe(4)
+        expect(openDialogNode(ramoMesmaPalavra, 'hug_ohne', 'hug')).toBe(true)
+        expect(sayFree(ramoMesmaPalavra, 'Ich brauche eine Tüte.', 'fala')?.ok).toBe(true)
+        expect(pontosDoElo(ramoMesmaPalavra.state, 'de')).toBe(4)
+        expect(ramoMesmaPalavra.state.profile.de.fala.demonstrado).toBe(2)
+        expect(ramoMesmaPalavra.state.profile.de.vocabulario.demonstrado).toBe(2)
+        expect(ramoMesmaPalavra.state.profile.de.fala.exposicao).toBe(4)
+        expect(ramoMesmaPalavra.state.profile.de.vocabulario.exposicao).toBe(4)
 
         // Recuperar OUTRA palavra-alvo do léxico (`vocab:de:brezel` em `hug_tuete`, A2) sobe vocabulário e elo mesmo com `tüte` em espera.
         const ramoVocab = newGame(freiburg, freiburgMapa, 'A2', {
@@ -346,20 +429,21 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     expect(gSt.state.profile.de.leitura.exposicao).toBe(2)
   })
 
-  it('saves antigos (pré-#197 e PR #197) nunca rebaixam e saves novos preservam intervalos em round-trip idempotente', () => {
+  it('saves antigos (pré-#197 e PR #197) nunca rebaixam e saves novos preservam histórico, palavras e intervalos em round-trip idempotente', () => {
     // 1) Save pré-#197: só `profile` sem `hero.elo`.
     const pre197 = migrate(saveV({
-      hero: { ...newGame(freiburg, freiburgMapa, 'A2', {}, rpg).state.hero },
-      profile: { de: { ...emptyLangProfile(), leitura: { demonstrado: 5, exposicao: 6, ultimo: 100 } } },
+      hero: normalizeHero({ collection: ['elo-de-bronze'] }),
+      profile: { de: { ...emptyLangProfile(), leitura: { demonstrado: 9, exposicao: 9, ultimo: 100 } } },
     }))
     expect(pre197.hero?.elo).toBeUndefined()
+    expect(eloDe(pontosDoElo({ profile: pre197.profile, hero: pre197.hero }, 'de'))).toBe('prata')
     const gPre = newGame(freiburg, freiburgMapa, 'A2', { hero: pre197.hero, profile: pre197.profile, now: diaRealMs(0) }, rpg)
-    expect(pontosDoElo(gPre.state, 'de')).toBe(5)
+    expect(pontosDoElo(gPre.state, 'de')).toBe(9)
     expect(openDialogNode(gPre, 'hug_dia', 'hug')).toBe(true)
     expect(sayFree(gPre, 'Wie immer, bitte.', 'fala')?.ok).toBe(true)
-    expect(pontosDoElo(gPre.state, 'de')).toBe(6)
+    expect(pontosDoElo(gPre.state, 'de')).toBe(10)
 
-    // 2) Save do PR #197: `{ pontos, dia, cenas }`.
+    // 2) Save do PR #197: `{ pontos, dia, cenas }` migra para `historico`, mantém pontos e bloqueia o mesmo dia.
     const pr197Raw = JSON.stringify({
       v: 3,
       visitas: 1,
@@ -367,38 +451,66 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
       lex: {},
       hero: {
         city: 'freiburg',
-        elo: { pontos: { de: 5 }, dia: '2026-12-07', cenas: ['de:hug_dia'] },
+        elo: { pontos: { de: 12 }, dia: '2026-12-07', cenas: ['de:hug_dia', 'de:selin_dia'] },
       },
-      profile: { de: { ...emptyLangProfile(), fala: { demonstrado: 5, exposicao: 5, ultimo: 100 } } },
+      profile: { de: { ...emptyLangProfile(), fala: { demonstrado: 12, exposicao: 12, ultimo: 100 } } },
       vocab: { v: 1, entries: {} },
       interesses: [],
       progresso: {},
     })
     const pr197 = migrate(pr197Raw)
-    expect(pr197.hero?.elo).toEqual({ pontos: { de: 5 }, dia: '2026-12-07', cenas: ['de:hug_dia'] })
+    expect(pr197.hero?.elo).toEqual({
+      pontos: { de: 12 },
+      historico: { 'de:hug_dia': { dia: '2026-12-07', vezes: 1 }, 'de:selin_dia': { dia: '2026-12-07', vezes: 1 } },
+    })
+
     const gPr197MesmoDia = newGame(freiburg, freiburgMapa, 'A2', { hero: pr197.hero, profile: pr197.profile, now: diaRealMs(0) }, rpg)
-    expect(pontosDoElo(gPr197MesmoDia.state, 'de')).toBe(5)
+    expect(pontosDoElo(gPr197MesmoDia.state, 'de')).toBe(12)
     expect(openDialogNode(gPr197MesmoDia, 'hug_dia', 'hug')).toBe(true)
     expect(sayFree(gPr197MesmoDia, 'Wie immer, bitte.', 'fala')?.ok).toBe(true)
-    expect(pontosDoElo(gPr197MesmoDia.state, 'de')).toBe(5) // bloqueado pela cena legada no mesmo dia
+    expect(pontosDoElo(gPr197MesmoDia.state, 'de')).toBe(12) // bloqueado pela cena migrada no mesmo dia
 
     const gPr197OutroDia = newGame(freiburg, freiburgMapa, 'A2', { hero: pr197.hero, profile: pr197.profile, now: diaRealMs(1) }, rpg)
     expect(openDialogNode(gPr197OutroDia, 'hug_dia', 'hug')).toBe(true)
     expect(sayFree(gPr197OutroDia, 'Wie immer, bitte.', 'fala')?.ok).toBe(true)
-    expect(pontosDoElo(gPr197OutroDia.state, 'de')).toBe(6)
+    expect(pontosDoElo(gPr197OutroDia.state, 'de')).toBe(13)
     expect(gPr197OutroDia.state.hero.elo?.cenas).toBeUndefined()
+    expect(gPr197OutroDia.state.hero.elo?.historico?.['de:hug_dia']).toEqual({ dia: '2026-12-08', vezes: 2 })
 
-    // 3) Round-trip idempotente de save novo e sanitização defensiva de `normalizeEloHero`.
+    // `somarAoElo` também migra um elo do PR #197 que ainda não passou por `normalizeHero`.
+    const cru: { elo?: EloHero } = { elo: { pontos: { de: 4 }, dia: '2026-12-07', cenas: ['de:hug_dia'] } }
+    expect(somarAoElo(cru, 'de', 'hug_dia', 1, '2026-12-07', 0)).toBe(false)
+    expect(cru.elo).toEqual({ pontos: { de: 4 }, historico: { 'de:hug_dia': { dia: '2026-12-07', vezes: 1 } } })
+
+    // 3) Round-trip idempotente de save novo, clonagem profunda e sanitização defensiva.
     const roundTrip1 = migrate(saveV({ hero: gPr197OutroDia.state.hero, profile: gPr197OutroDia.state.profile }))
     const roundTrip2 = migrate(saveV(roundTrip1))
     expect(roundTrip2).toEqual(roundTrip1)
     expect(roundTrip1.hero?.elo).toEqual(gPr197OutroDia.state.hero.elo)
     expect(normalizeEloHero(gPr197OutroDia.state.hero.elo)).toEqual(gPr197OutroDia.state.hero.elo)
 
+    const novo: EloHero = {
+      pontos: { de: 20 },
+      dia: '2026-12-01',
+      pares: ['de:freiburg:hug_dia:fala'],
+      historico: { 'de:hug_dia': { dia: '2026-12-01', vezes: 3 } },
+      palavras: ['de:brezel'],
+      frases: { 'frase:de:wie immer bitte': { dia: '2026-12-01', vezes: 3 } },
+    }
+    const clone = normalizeHero({ elo: novo })
+    expect(clone.elo).toEqual(novo)
+    expect(clone.elo).not.toBe(novo)
+    expect(clone.elo!.historico).not.toBe(novo.historico)
+    expect(clone.elo!.frases).not.toBe(novo.frases)
+    expect(clone.elo!.palavras).not.toBe(novo.palavras)
+    expect(clone.elo!.pares).not.toBe(novo.pares)
+
     const sujo = normalizeEloHero({
       pontos: { DE: 3.126, fr: -2, bad: Number.NaN, __proto__: 99 },
       dia: '2026-12-08',
       pares: ['DE:freiburg:hug_dia:fala', 'de:freiburg:hug_dia:fala', ''],
+      historico: { a: null, b: { dia: 'ontem', vezes: 1 }, 'DE:HUG_DIA': { dia: '2026-12-08', vezes: 2.4 } },
+      palavras: [1, 'de:tüte', 'DE:Tüte', 'invalida', 'de:'],
       frases: {
         'FRASE:DE:Wie immer bitte': { dia: '2026-12-08', vezes: 2.9 },
         invalida: { dia: '2026-02-29', vezes: 1 },
@@ -409,6 +521,8 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
       pontos: { de: 3.13 },
       dia: '2026-12-08',
       pares: ['de:freiburg:hug_dia:fala'],
+      historico: { 'de:hug_dia': { dia: '2026-12-08', vezes: 2 } },
+      palavras: ['de:tüte'],
       frases: { 'frase:de:wie immer bitte': { dia: '2026-12-08', vezes: 2 } },
     })
     expect(normalizeEloHero(sujo)).toEqual(sujo)
