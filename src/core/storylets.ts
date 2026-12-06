@@ -1,226 +1,460 @@
-// Motor não linear de storylets, memória por NPC e progresso por cidade (sem DOM).
-// Regra 1 (múltiplas opções simultâneas) e Regra 2 (situações, ações, condições e consequências por dados).
-import type { Skill } from './pedagogia.ts'
+// Motor declarativo de situações/storylets e memória por NPC (100% puro: zero DOM/three/áudio/rede).
+// Conteúdo novo entra como pacote JSON mesclado em CityContent, sem `if` por personagem.
+import { LEVELS, type Choice, type CityContent, type Dialog, type Level, type NpcDef, type Word } from './types.ts'
+import { applyReward, type Hero, type Reward, type RpgCatalog, type RpgEvent } from './rpg.ts'
+import type { ChallengeDef, Skill } from './pedagogia.ts'
 
-export const WORLD_PROGRESS_SCHEMA = 1 as const
+export interface StoryletCondition {
+  /** Flags obrigatórias no estado da cidade (aceita negação com `!flag`). */
+  ifFlags?: string[]
+  /** Flags proibidas no estado da cidade. */
+  notFlags?: string[]
+  /** Afinidade mínima exigida na memória do NPC. */
+  minAffinity?: number
+  /** Afinidade máxima permitida na memória do NPC. */
+  maxAffinity?: number
+  /** NPC cuja memória é avaliada (padrão: `storylet.npcId`). */
+  affinityNpcId?: string
+  /** Profissão ativa exigida no herói. */
+  requiredJob?: string
+  /** Skill exigida no herói. */
+  requiredSkill?: string
+  /** Item exigido no inventário do herói (quantidade > 0). */
+  requiredItem?: string
+  /** Tags obrigatórias na memória do NPC. */
+  requiredTags?: string[]
+  /** Tags proibidas na memória do NPC. */
+  notTags?: string[]
+  /** Se verdadeiro, continua elegível mesmo após constar em `completedStorylets`. */
+  repeatable?: boolean
+}
 
-export type NpcStatus = 'disponivel' | 'em-andamento' | 'concluido'
+export interface StoryletConsequence {
+  /** Flags a registrar no estado da cidade. */
+  setFlags?: string[]
+  /** Flags a remover do estado da cidade. */
+  unsetFlags?: string[]
+  /** NPC afetado na memória (padrão: NPC do diálogo atual). */
+  npcId?: string
+  /** Delta de afinidade na memória do NPC (positivo ou negativo). */
+  affinityDelta?: number
+  /** Tag(s) lembrada(s) pelo NPC (ex.: 'cortes', 'negociou', 'gentil'). */
+  rememberTag?: string | string[]
+  /** Ajuste de preço em centavos para este NPC (negativo = desconto). */
+  priceDelta?: number
+  /** Pistas gravadas na memória do NPC e expostas como flags `pista:<id>`. */
+  clues?: string[]
+  /** ID(s) de storylets concluídos por esta escolha. */
+  completeStorylet?: string | string[]
+  /** Recompensa RPG opcional associada à consequência. */
+  reward?: Reward
+  /** Registro opcional para o resumo da partida. */
+  log?: string
+}
 
-export interface NpcMemoryEntry {
+export interface StoryletDef {
+  id: string
   npcId: string
-  visits: number
+  title: string
+  summary: string
+  /** Nó inicial do diálogo deste storylet (deve existir em A1/A2/B1). */
+  entryNode: string
+  /** Nós adicionais pertencentes a este storylet. */
+  nodes?: string[]
+  /** Prioridade de seleção entre storylets elegíveis do mesmo NPC (maior vence). */
+  priority?: number
+  /** Tags de interesse para escolha livre. */
+  interests?: string[]
+  /** Habilidades linguísticas trabalhadas. */
+  skills?: Skill[]
+  /** Ação de profissão destacada (ex.: investigar, negociar). */
+  professionAction?: string
+  /** Desafio pedagógico associado em `city.challenges`, se houver. */
+  challengeId?: string
+  /** Condições avaliadas dinamicamente sobre o estado e a memória do NPC. */
+  conditions?: StoryletCondition
+}
+
+export interface NpcMemory {
   affinity: number
-  status: NpcStatus
-  choices: string[]
-  notes: string[]
-  lastNode?: string
-  lastInteractionAt: number
+  tags: string[]
+  /** Ajuste de preço acumulado em centavos (negativo = desconto). */
+  priceDelta: number
+  clues: string[]
+  completed: string[]
+  interactions: number
 }
 
 export interface CityProgress {
   flags: string[]
   completedStorylets: string[]
-  npcMemory: Record<string, NpcMemoryEntry>
+  npcMemory: Record<string, NpcMemory>
 }
 
-export interface WorldProgress {
-  v: typeof WORLD_PROGRESS_SCHEMA
-  cities: Record<string, CityProgress>
-}
-
-export interface StoryletDef {
+export interface TravelLead {
   id: string
-  city: string
-  npcId: string
-  npcName: string
-  role: string
+  toCity: string
   title: string
   summary: string
-  entryNode: string
-  challengeId?: string
-  interesses: string[]
-  skills: Skill[]
-  requiresFlags?: string[]
-  doneFlags?: string[]
-  /** Se verdadeiro, aguarda uma condição narrativa leve (ex.: corrida no reencontro), nunca por CEFR. */
-  requiresConditionNote?: string
+  npcId?: string
+  ifFlags?: string[]
 }
 
-export interface EvaluatedStorylet {
-  storylet: StoryletDef
-  status: NpcStatus
-  ready: boolean
-  memory: NpcMemoryEntry
+export interface StoryletPackJson {
+  cityId?: string
+  speakers?: Record<string, string>
+  npcs?: NpcDef[]
+  dialog?: Partial<Record<Level, Dialog>>
+  lexicon?: Word[]
+  challenges?: ChallengeDef[]
+  storylets?: StoryletDef[]
+  travelLeads?: TravelLead[]
 }
 
-export function emptyNpcMemory(npcId: string): NpcMemoryEntry {
+/** Recorte mínimo de estado necessário para avaliar storylets e aplicar consequências. */
+export interface StoryletStateView {
+  level: Level
+  flags: string[]
+  completedStorylets: string[]
+  npcMemory: Record<string, NpcMemory>
+  hero: Hero
+  log?: string[]
+}
+
+export function emptyNpcMemory(): NpcMemory {
+  return { affinity: 0, tags: [], priceDelta: 0, clues: [], completed: [], interactions: 0 }
+}
+
+const dedupStrings = (raw: unknown): string[] =>
+  Array.isArray(raw) ? [...new Set(raw.filter((x): x is string => typeof x === 'string' && x.trim().length > 0))] : []
+
+export function normalizeNpcMemory(raw: unknown): NpcMemory {
+  if (!raw || typeof raw !== 'object') return emptyNpcMemory()
+  const obj = raw as Partial<NpcMemory>
   return {
-    npcId,
-    visits: 0,
-    affinity: 0,
-    status: 'disponivel',
-    choices: [],
-    notes: [],
-    lastInteractionAt: 0,
+    affinity: Math.trunc(Number(obj.affinity) || 0),
+    tags: dedupStrings(obj.tags),
+    priceDelta: Math.trunc(Number(obj.priceDelta) || 0),
+    clues: dedupStrings(obj.clues),
+    completed: dedupStrings(obj.completed),
+    interactions: Math.max(0, Math.trunc(Number(obj.interactions) || 0)),
   }
+}
+
+export function cloneNpcMemoryMap(raw?: Record<string, NpcMemory>): Record<string, NpcMemory> {
+  const out: Record<string, NpcMemory> = {}
+  if (!raw || typeof raw !== 'object') return out
+  for (const [id, mem] of Object.entries(raw)) {
+    const key = id.trim()
+    if (!key) continue
+    out[key] = normalizeNpcMemory(mem)
+  }
+  return out
 }
 
 export function emptyCityProgress(): CityProgress {
   return { flags: [], completedStorylets: [], npcMemory: {} }
 }
 
-export function emptyWorldProgress(): WorldProgress {
-  return { v: WORLD_PROGRESS_SCHEMA, cities: {} }
-}
-
-const VALID_STATUS = new Set<NpcStatus>(['disponivel', 'em-andamento', 'concluido'])
-
-export function normalizeNpcMemoryEntry(npcId: string, raw: unknown): NpcMemoryEntry {
-  const base = emptyNpcMemory(npcId)
-  if (!raw || typeof raw !== 'object') return base
-  const obj = raw as Partial<NpcMemoryEntry>
-  return {
-    npcId,
-    visits: Math.max(0, Math.floor(Number(obj.visits) || 0)),
-    affinity: Math.max(0, Math.floor(Number(obj.affinity) || 0)),
-    status: obj.status && VALID_STATUS.has(obj.status) ? obj.status : 'disponivel',
-    choices: Array.isArray(obj.choices) ? [...new Set(obj.choices.filter((x): x is string => typeof x === 'string' && x.length > 0))] : [],
-    notes: Array.isArray(obj.notes) ? [...new Set(obj.notes.filter((x): x is string => typeof x === 'string' && x.length > 0))] : [],
-    ...(typeof obj.lastNode === 'string' && obj.lastNode ? { lastNode: obj.lastNode } : {}),
-    lastInteractionAt: Math.max(0, Number(obj.lastInteractionAt) || 0),
-  }
-}
-
 export function normalizeCityProgress(raw: unknown): CityProgress {
   if (!raw || typeof raw !== 'object') return emptyCityProgress()
   const obj = raw as Partial<CityProgress>
-  const npcMemory: Record<string, NpcMemoryEntry> = {}
-  if (obj.npcMemory && typeof obj.npcMemory === 'object') {
-    for (const [id, entry] of Object.entries(obj.npcMemory)) {
-      if (!id.trim()) continue
-      npcMemory[id] = normalizeNpcMemoryEntry(id, entry)
-    }
-  }
   return {
-    flags: Array.isArray(obj.flags) ? [...new Set(obj.flags.filter((x): x is string => typeof x === 'string' && x.length > 0))] : [],
-    completedStorylets: Array.isArray(obj.completedStorylets)
-      ? [...new Set(obj.completedStorylets.filter((x): x is string => typeof x === 'string' && x.length > 0))]
-      : [],
-    npcMemory,
+    flags: dedupStrings(obj.flags),
+    completedStorylets: dedupStrings(obj.completedStorylets),
+    npcMemory: cloneNpcMemoryMap(obj.npcMemory),
   }
 }
 
-export function normalizeWorldProgress(raw: unknown): WorldProgress {
-  const out = emptyWorldProgress()
+export function normalizeWorldProgress(raw: unknown): Record<string, CityProgress> {
+  const out: Record<string, CityProgress> = {}
   if (!raw || typeof raw !== 'object') return out
-  const cities = (raw as Partial<WorldProgress>).cities
-  if (!cities || typeof cities !== 'object') return out
-  for (const [cityId, progress] of Object.entries(cities)) {
-    if (!cityId.trim()) continue
-    out.cities[cityId] = normalizeCityProgress(progress)
+  for (const [cityId, prog] of Object.entries(raw as Record<string, unknown>)) {
+    const key = cityId.trim()
+    if (!key) continue
+    out[key] = normalizeCityProgress(prog)
   }
   return out
 }
 
-export function cloneWorldProgress(w: WorldProgress): WorldProgress {
-  return normalizeWorldProgress(w)
-}
+export const hasFlag = (flags: readonly string[], expr?: string) =>
+  !expr || (expr.startsWith('!') ? !flags.includes(expr.slice(1)) : flags.includes(expr))
 
-export function ensureNpcMemory(map: Record<string, NpcMemoryEntry>, npcId: string): NpcMemoryEntry {
-  return (map[npcId] ??= emptyNpcMemory(npcId))
-}
-
-export interface NoteNpcInteractionInput {
-  nodeId?: string
-  choice?: string
-  note?: string
-  affinityDelta?: number
-  status?: NpcStatus
-  now?: number
-  countVisit?: boolean
-}
-
-export function noteNpcInteraction(
-  map: Record<string, NpcMemoryEntry>,
-  npcId: string,
-  input: NoteNpcInteractionInput = {},
-): NpcMemoryEntry {
-  const m = ensureNpcMemory(map, npcId)
-  if (input.countVisit) m.visits++
-  if (input.affinityDelta) m.affinity = Math.max(0, m.affinity + input.affinityDelta)
-  if (input.nodeId) m.lastNode = input.nodeId
-  if (input.choice && !m.choices.includes(input.choice)) m.choices.push(input.choice)
-  if (input.note && !m.notes.includes(input.note)) m.notes.push(input.note)
-  if (input.status) {
-    if (m.status !== 'concluido' || input.status === 'concluido') m.status = input.status
-  } else if (m.status === 'disponivel' && (input.countVisit || input.choice || input.note)) {
-    m.status = 'em-andamento'
+function mergeById<T extends { id: string }>(base: readonly T[] | undefined, extra: readonly T[] | undefined): T[] {
+  const out = [...(base ?? [])]
+  for (const item of extra ?? []) {
+    const idx = out.findIndex(x => x.id === item.id)
+    if (idx >= 0) out[idx] = item
+    else out.push(item)
   }
-  if (input.now !== undefined) m.lastInteractionAt = Math.max(m.lastInteractionAt, input.now)
-  return m
+  return out
 }
 
-export function storyletStatus(
-  st: StoryletDef,
-  flags: readonly string[],
-  npcMemory: Record<string, NpcMemoryEntry>,
-): NpcStatus {
-  if (st.doneFlags?.some(f => flags.includes(f))) return 'concluido'
-  const mem = npcMemory[st.npcId]
-  if (mem?.status === 'concluido' && (!st.doneFlags || st.doneFlags.length === 0)) return 'concluido'
-  if (mem && (mem.visits > 0 || mem.choices.length > 0 || mem.notes.length > 0)) return 'em-andamento'
-  return 'disponivel'
-}
-
-export function evaluateStorylets(
-  storylets: readonly StoryletDef[],
-  flags: readonly string[],
-  npcMemory: Record<string, NpcMemoryEntry>,
-): EvaluatedStorylet[] {
-  return storylets.map(storylet => {
-    const status = storyletStatus(storylet, flags, npcMemory)
-    const ready = !storylet.requiresFlags?.length || storylet.requiresFlags.every(f =>
-      f.startsWith('!') ? !flags.includes(f.slice(1)) : flags.includes(f))
-    return {
-      storylet,
-      status,
-      ready,
-      memory: npcMemory[storylet.npcId] ?? emptyNpcMemory(storylet.npcId),
+function mergeNpcs(base: readonly NpcDef[], extra: readonly NpcDef[] | undefined): NpcDef[] {
+  const out = base.map(n => ({ ...n, at: { ...n.at }, ...(n.storyletIds ? { storyletIds: [...n.storyletIds] } : {}) }))
+  for (const incoming of extra ?? []) {
+    const idx = out.findIndex(n => n.id === incoming.id)
+    if (idx >= 0) {
+      const prev = out[idx]
+      const storyletIds = [...new Set([...(prev.storyletIds ?? []), ...(incoming.storyletIds ?? [])])]
+      out[idx] = {
+        ...prev,
+        ...incoming,
+        at: incoming.at ? { ...incoming.at } : prev.at,
+        ...(storyletIds.length ? { storyletIds } : {}),
+      }
+    } else {
+      out.push({
+        ...incoming,
+        at: { ...incoming.at },
+        ...(incoming.storyletIds ? { storyletIds: [...incoming.storyletIds] } : {}),
+      })
     }
-  })
+  }
+  return out
 }
 
-export interface SituationActionRule {
-  storyId: string
-  action: string
-  ifFlags?: string[]
-  setFlags?: string[]
-  npcId: string
-  note: string
-  affinityDelta?: number
+function mergeLexicon(base: readonly Word[], extra: readonly Word[] | undefined): Word[] {
+  const out = [...base]
+  const seen = new Set(out.map(w => w.de.trim().toLowerCase()))
+  for (const w of extra ?? []) {
+    const key = w.de.trim().toLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push({ ...w })
+  }
+  return out
 }
 
-/** Prova pura da regra 2: a mesma ação em duas histórias distintas produz consequências só pelos dados. */
-export function applySituationAction(
-  rules: readonly SituationActionRule[],
-  storyId: string,
-  action: string,
-  flags: string[],
-  npcMemory: Record<string, NpcMemoryEntry>,
-  now = 0,
-): SituationActionRule | null {
-  const rule = rules.find(r =>
-    r.storyId === storyId &&
-    r.action === action &&
-    (r.ifFlags ?? []).every(f => f.startsWith('!') ? !flags.includes(f.slice(1)) : flags.includes(f)),
+/** Mescla um pacote JSON reutilizável em `CityContent` sem mutar a cidade base. */
+export function loadStoryletPack(baseCity: CityContent, pack: StoryletPackJson): CityContent {
+  const dialog: Record<Level, Dialog> = {
+    A1: { ...baseCity.dialog.A1, ...(pack.dialog?.A1 ?? {}) },
+    A2: { ...baseCity.dialog.A2, ...(pack.dialog?.A2 ?? {}) },
+    B1: { ...baseCity.dialog.B1, ...(pack.dialog?.B1 ?? {}) },
+  }
+  for (const level of LEVELS) {
+    dialog[level] = { ...baseCity.dialog[level], ...(pack.dialog?.[level] ?? {}) }
+  }
+  const challenges = mergeById(baseCity.challenges, pack.challenges)
+  const storylets = mergeById(baseCity.storylets, pack.storylets)
+  const travelLeads = mergeById(baseCity.travelLeads, pack.travelLeads)
+
+  return {
+    ...baseCity,
+    speakers: { ...baseCity.speakers, ...(pack.speakers ?? {}) },
+    npcs: mergeNpcs(baseCity.npcs, pack.npcs),
+    dialog,
+    lexicon: mergeLexicon(baseCity.lexicon, pack.lexicon),
+    challenges,
+    ...(storylets.length ? { storylets } : {}),
+    ...(travelLeads.length ? { travelLeads } : {}),
+  }
+}
+
+/** Avalia uma condição declarativa sobre estado, herói e memória do NPC (zero `if` de personagem). */
+export function matchesCondition(
+  state: StoryletStateView,
+  cond: StoryletCondition | undefined,
+  storyletId: string,
+  defaultNpcId: string,
+): boolean {
+  if (!cond?.repeatable && state.completedStorylets.includes(storyletId)) return false
+  if (!cond) return true
+
+  for (const f of cond.ifFlags ?? []) {
+    if (!hasFlag(state.flags, f)) return false
+  }
+  for (const f of cond.notFlags ?? []) {
+    if (state.flags.includes(f)) return false
+  }
+
+  const memNpc = cond.affinityNpcId ?? defaultNpcId
+  const mem = state.npcMemory[memNpc]
+  const affinity = mem?.affinity ?? 0
+  if (typeof cond.minAffinity === 'number' && affinity < cond.minAffinity) return false
+  if (typeof cond.maxAffinity === 'number' && affinity > cond.maxAffinity) return false
+
+  const tags = mem?.tags ?? []
+  for (const t of cond.requiredTags ?? []) {
+    if (!tags.includes(t)) return false
+  }
+  for (const t of cond.notTags ?? []) {
+    if (tags.includes(t)) return false
+  }
+
+  if (cond.requiredJob && state.hero.job !== cond.requiredJob) return false
+  if (cond.requiredSkill && !state.hero.skills.includes(cond.requiredSkill)) return false
+  if (cond.requiredItem && (state.hero.items[cond.requiredItem] ?? 0) <= 0) return false
+
+  return true
+}
+
+function storyletsForNpc(city: CityContent, npcId: string): StoryletDef[] {
+  const all = city.storylets ?? []
+  const npc = city.npcs.find(n => n.id === npcId)
+  const linked = new Set(npc?.storyletIds ?? [])
+  return all.filter(st => st.npcId === npcId || linked.has(st.id))
+}
+
+/** Lista todos os storylets elegíveis da cidade (ou de um NPC específico), ordenados por prioridade. */
+export function eligibleStorylets(state: StoryletStateView, city: CityContent, npcId?: string): StoryletDef[] {
+  const pool = npcId ? storyletsForNpc(city, npcId) : (city.storylets ?? [])
+  return pool
+    .map((st, idx) => ({ st, idx }))
+    .filter(({ st }) => matchesCondition(state, st.conditions, st.id, st.npcId))
+    .sort((a, b) => ((b.st.priority ?? 0) - (a.st.priority ?? 0)) || (a.idx - b.idx))
+    .map(({ st }) => st)
+}
+
+/** Resolve o storylet ativo de um NPC com base em `storylets` e `npcMemory`. */
+export function resolveNpcStorylet(state: StoryletStateView, city: CityContent, npcId: string): StoryletDef | null {
+  const dialog = city.dialog[state.level]
+  for (const st of eligibleStorylets(state, city, npcId)) {
+    if (dialog[st.entryNode]) return st
+  }
+  return null
+}
+
+/** Escolhe o nó de diálogo ativo de um NPC (via storylets declarativos ou fallback legado `node`/`done`). */
+export function resolveNpcNode(state: StoryletStateView, city: CityContent, npcId: string): string | null {
+  const npcStorylets = storyletsForNpc(city, npcId)
+  if (npcStorylets.length > 0) {
+    return resolveNpcStorylet(state, city, npcId)?.entryNode ?? null
+  }
+  const npc = city.npcs.find(n => n.id === npcId)
+  if (!npc?.node) return null
+  if (npc.done && state.flags.includes(npc.done)) return null
+  if (!hasFlag(state.flags, npc.if)) return null
+  return city.dialog[state.level][npc.node] ? npc.node : null
+}
+
+/** Custo efetivo de uma escolha em centavos, considerando o ajuste de preço salvo na memória do NPC. */
+export function effectiveChoiceCost(
+  state: Pick<StoryletStateView, 'npcMemory'>,
+  choice: Pick<Choice, 'cost'>,
+  npcId?: string | null,
+): number {
+  if (!choice.cost || choice.cost <= 0) return 0
+  const delta = npcId ? (state.npcMemory[npcId]?.priceDelta ?? 0) : 0
+  return Math.max(0, choice.cost + delta)
+}
+
+const toList = (v?: string | string[]): string[] => !v ? [] : Array.isArray(v) ? v : [v]
+
+/**
+ * Aplica consequências declarativas de uma escolha no estado, na memória do NPC e no herói.
+ * Altera flags, afinidade, tags lembradas, ajuste de preço/desconto, pistas, conclusão de storylets e recompensas.
+ */
+export function applyStoryletConsequences(
+  state: StoryletStateView,
+  hero: Hero,
+  rpg: RpgCatalog,
+  choice: Choice,
+  npcId?: string | null,
+): RpgEvent[] {
+  const cons = choice.consequences
+  if (!cons) return []
+  const events: RpgEvent[] = []
+
+  for (const f of cons.setFlags ?? []) {
+    if (!state.flags.includes(f)) state.flags.push(f)
+  }
+  for (const f of cons.unsetFlags ?? []) {
+    const idx = state.flags.indexOf(f)
+    if (idx >= 0) state.flags.splice(idx, 1)
+  }
+
+  const targetNpc = cons.npcId ?? npcId ?? undefined
+  const tags = toList(cons.rememberTag)
+  const clues = cons.clues ?? []
+  const doneIds = toList(cons.completeStorylet)
+
+  const touchesMemory = Boolean(
+    targetNpc && (
+      typeof cons.affinityDelta === 'number' ||
+      tags.length > 0 ||
+      typeof cons.priceDelta === 'number' ||
+      clues.length > 0 ||
+      doneIds.length > 0
+    ),
   )
-  if (!rule) return null
-  for (const f of rule.setFlags ?? []) if (!flags.includes(f)) flags.push(f)
-  noteNpcInteraction(npcMemory, rule.npcId, {
-    choice: `${storyId}:${action}`,
-    note: rule.note,
-    affinityDelta: rule.affinityDelta ?? 1,
-    now,
-  })
-  return rule
+
+  const mem = touchesMemory && targetNpc
+    ? (state.npcMemory[targetNpc] ??= emptyNpcMemory())
+    : null
+
+  if (mem) {
+    mem.interactions++
+    if (typeof cons.affinityDelta === 'number') mem.affinity += cons.affinityDelta
+    for (const tag of tags) if (!mem.tags.includes(tag)) mem.tags.push(tag)
+    if (typeof cons.priceDelta === 'number') mem.priceDelta += cons.priceDelta
+    for (const clue of clues) if (!mem.clues.includes(clue)) mem.clues.push(clue)
+    for (const sid of doneIds) if (!mem.completed.includes(sid)) mem.completed.push(sid)
+  }
+
+  for (const clue of clues) {
+    const flagName = clue.startsWith('pista:') ? clue : `pista:${clue}`
+    if (!state.flags.includes(flagName)) state.flags.push(flagName)
+  }
+  for (const sid of doneIds) {
+    if (!state.completedStorylets.includes(sid)) state.completedStorylets.push(sid)
+  }
+  if (cons.log && state.log && !state.log.includes(cons.log)) {
+    state.log.push(cons.log)
+  }
+  if (cons.reward) {
+    events.push(...applyReward(hero, cons.reward, rpg))
+  }
+  return events
+}
+
+/** Verdadeiro se o NPC possui qualquer interação (storylets declarativos ou nó legado). */
+export function npcIsInteractive(city: CityContent, npc: NpcDef): boolean {
+  return Boolean(npc.node || npc.storyletIds?.length || city.storylets?.some(st => st.npcId === npc.id))
+}
+
+export interface NpcProgressView {
+  npcId: string
+  name: string
+  role?: string
+  summary?: string
+  affinity: number
+  priceDelta: number
+  tags: string[]
+  clues: string[]
+  completed: number
+  total: number
+  activeStorylet: StoryletDef | null
+  available: boolean
+  done: boolean
+}
+
+/** Projeção pura do progresso por NPC na cidade atual (usada pelo quadro de escolhas). */
+export function npcProgress(state: StoryletStateView, city: CityContent, npcId: string): NpcProgressView {
+  const npc = city.npcs.find(n => n.id === npcId)
+  const mem = state.npcMemory[npcId]
+  const npcStories = storyletsForNpc(city, npcId)
+  const nonRepeatable = npcStories.filter(s => !s.conditions?.repeatable)
+  const completedCount = nonRepeatable.filter(s => state.completedStorylets.includes(s.id)).length
+  const activeStorylet = resolveNpcStorylet(state, city, npcId)
+  const activeNode = resolveNpcNode(state, city, npcId)
+  const legacyDone = Boolean(npc?.done && state.flags.includes(npc.done))
+  const done = nonRepeatable.length > 0 ? completedCount >= nonRepeatable.length : legacyDone
+  const who = npc?.who ?? npcId
+  return {
+    npcId,
+    name: city.speakers[who] ?? npcId,
+    role: npc?.role,
+    summary: activeStorylet?.summary ?? npc?.summary,
+    affinity: mem?.affinity ?? 0,
+    priceDelta: mem?.priceDelta ?? 0,
+    tags: [...(mem?.tags ?? [])],
+    clues: [...(mem?.clues ?? [])],
+    completed: nonRepeatable.length > 0 ? completedCount : (legacyDone ? 1 : 0),
+    total: nonRepeatable.length > 0 ? nonRepeatable.length : (npc?.node ? 1 : 0),
+    activeStorylet,
+    available: Boolean(activeNode),
+    done,
+  }
 }

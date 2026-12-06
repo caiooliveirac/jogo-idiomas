@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord, focusNpc, askNpcOutOfQuest } from '../core/game.ts'
+import {
+  askNpcOutOfQuest, newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord, focusNpc,
+} from '../core/game.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
@@ -8,12 +10,16 @@ import { DESAFIO_BARCO, DESAFIO_PADARIA } from '../content/desafios.ts'
 import { freiburg } from '../content/freiburg.ts'
 import {
   challengeForecast,
+  cityNpcStatuses,
   questEvidence,
   challengeById,
   cityChallenges,
   computePedagogicalReward,
 } from './pedagogia-bridge.ts'
-import { formatForecastDots, renderCityBoardHtml, renderEvidenceCard, renderForecastCard, renderSessionEvidenceSummary } from './missao.ts'
+import {
+  formatForecastDots, renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
+  renderSessionEvidenceSummary,
+} from './missao.ts'
 
 describe('cartão de missão: previsão antes e evidência depois', () => {
   it('formata a previsão por habilidade em bolinhas legíveis em uma olhada', () => {
@@ -115,16 +121,44 @@ it('o cartão usa o mesmo contrato do núcleo e não promete iniciar corrida ant
   expect(cityChallenges('freiburg')).toBe(freiburg.challenges)
 })
 
-describe('Quadro Não Linear da Cidade (renderCityBoardHtml)', () => {
-  it('Freiburg mostra >= 7 opções simultâneas com progresso por NPC, filtros por interesse/habilidade/NPC e nada trancado', () => {
+it('quadro de escolha livre lista todos os NPCs simultâneos com status, afinidade e botão de foco', () => {
+  const g = newGame(freiburg, freiburgMapa, 'A2')
+  g.state.flags.push('hanna:feito', 'hanna:desconto')
+  g.state.completedStorylets.push('hanna-feira')
+  g.state.npcMemory.hanna = { affinity: 2, tags: ['cortes'], priceDelta: -50, clues: [], completed: ['hanna-feira'], interactions: 2 }
+  g.state.activeNpcFocus = 'jonas'
+
+  const statuses = cityNpcStatuses(g)
+  expect(statuses.map(s => s.npcId)).toEqual(['lena', 'hug', 'jonas', 'hanna', 'opa', 'klara', 'lukas', 'weber'])
+  const html = renderForecastCard({
+    challenge: challengeById('freiburg-jonas-versao')!,
+    level: 'A2',
+    lexicon: freiburg.lexicon,
+    reason: 'interesse',
+    highlighted: false,
+    allChallenges: cityChallenges('freiburg'),
+    doneFlags: g.state.flags,
+    npcStatuses: statuses,
+    activeNpcFocus: g.state.activeNpcFocus,
+  })
+  expect(html).toContain('Moradores disponíveis agora')
+  expect(html).toContain('data-missao-action="focus-npc" data-npc="jonas"')
+  expect(html).toContain('data-missao-action="focus-npc" data-npc="hanna"')
+  expect(html).toContain('Seguindo até Jonas')
+  expect(html).toContain('Concluído · ♥2 · desconto ativo')
+  expect(html).not.toContain('disabled')
+})
+
+describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () => {
+  it('Freiburg exibe >= 7 opções simultâneas com progresso por NPC e filtros por interesse, habilidade e NPC sem trancar nada', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true }, rpg)
-    askNpcOutOfQuest(g, 'weber', 'Por que viajar de trem para Strasbourg?')
+    askNpcOutOfQuest(g, 'weber', 'Qual livro o Herr Weber procura em Strasbourg?')
 
     const allHtml = renderCityBoardHtml({ game: g, filterMode: 'todos' })
     const optionMatches = allHtml.match(/class="quadro-opcao /g) ?? []
     expect(optionMatches.length).toBeGreaterThanOrEqual(7)
-    expect(allHtml).toContain('7 opções abertas agora')
-    expect(allHtml).toContain('Todos')
+    expect(allHtml).toContain('8 opções abertas agora')
+    expect(allHtml).toContain('Todos (8)')
     expect(allHtml).toContain('Por interesse')
     expect(allHtml).toContain('Por habilidade')
     expect(allHtml).toContain('Por NPC')
@@ -132,6 +166,7 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml)', () => {
     expect(allHtml).toContain('Ir até Klara')
     expect(allHtml).toContain('Ir até Lukas')
     expect(allHtml).toContain('Ir até Herr Weber')
+    expect(allHtml).toContain('Ir até Hanna')
     expect(allHtml).toContain('Em andamento')
     expect(allHtml).not.toContain('disabled')
 
@@ -149,7 +184,7 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml)', () => {
 
     const dest = focusNpc(g, 'weber')
     expect(dest).toEqual(freiburg.npcs.find(n => n.id === 'weber')!.at)
-    expect(g.state.focusedNpc).toBe('weber')
+    expect(g.state.activeNpcFocus).toBe('weber')
   })
 
   it('Strasbourg mostra 4 opções simultâneas com progresso por NPC e botões Ir até <NPC>', () => {
@@ -157,8 +192,9 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml)', () => {
     const html = renderCityBoardHtml({ game: g, filterMode: 'todos' })
     const optionMatches = html.match(/class="quadro-opcao /g) ?? []
     expect(optionMatches).toHaveLength(4)
+    expect(html).toContain('4 opções abertas agora')
     expect(html).toContain('Ir até Madame Roux')
-    expect(html).toContain('Ir até Monsieur Henri')
+    expect(html).toContain('Ir até Henri')
     expect(html).toContain('Ir até Camille')
     expect(html).toContain('Ir até Théo')
     expect(html).not.toContain('disabled')

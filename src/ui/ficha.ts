@@ -5,12 +5,13 @@ import type { Game } from '../core/game.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
 import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ProvenanceMethod } from '../core/rpg.ts'
 import { PROFESSION_GUIDE } from '../core/profissoes.ts'
-import { diaryEntriesForCity } from '../core/diario.ts'
-import { evaluateStorylets, type NpcStatus } from '../core/storylets.ts'
+import { diaryForCity } from '../core/diario.ts'
+import { npcProgress } from '../core/storylets.ts'
 import {
   LANG_SKILLS,
   SKILL_LABEL,
   cityChallenges,
+  cityNpcStatuses,
   dueReviews,
   highlightedChallengeIds,
   langDisplayName,
@@ -36,11 +37,11 @@ const METHOD_PT: Record<ProvenanceMethod, string> = {
   troca: 'Troca',
   descoberta: 'Descoberto',
 }
-const NPC_STATUS_PT: Record<NpcStatus, string> = {
+const NPC_STATUS_PT = {
   disponivel: 'Disponível',
   'em-andamento': 'Em andamento',
   concluido: 'Concluído',
-}
+} as const
 
 export interface SheetPedagogyState {
   activePriorities: string[]
@@ -144,34 +145,42 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
   }).join('')
 
   // (a) Progresso e memória por NPC da cidade atual
-  const evaluated = evaluateStorylets(g.city.storylets ?? [], g.state.flags, g.state.npcMemory)
-  const seenNpc = new Set<string>()
-  const npcRows = evaluated
-    .filter(x => {
-      if (seenNpc.has(x.storylet.npcId)) return false
-      seenNpc.add(x.storylet.npcId)
-      return true
-    })
-    .map(x => {
-      const st = x.storylet
-      const mem = g.state.npcMemory[st.npcId] ?? x.memory
-      const hearts = h.friends[st.npcName] ?? mem.affinity
-      const note = mem.notes.at(-1)
-      return `<li class="ficha-npc-item">
-        <div class="ficha-npc-topo">
-          <strong>${esc(st.npcName)}</strong>
-          <span class="quadro-status ${esc(x.status)}">${esc(NPC_STATUS_PT[x.status])}</span>
-        </div>
-        <small>${esc(st.role)} · ${mem.visits} visita${mem.visits === 1 ? '' : 's'}${hearts > 0 ? ` · ${'♥'.repeat(Math.min(5, hearts))}` : ''}</small>
-        ${note ? `<p class="ficha-npc-nota">${esc(note)}</p>` : ''}
-        <button type="button" class="ficha-ir-npc alvo-toque" data-sheet-goto-npc="${esc(st.npcId)}">Ir até ${esc(st.npcName)}</button>
-      </li>`
-    }).join('')
+  const npcRows = cityNpcStatuses(g).map(st => {
+    const prog = npcProgress(g.state, g.city, st.npcId)
+    const mem = g.state.npcMemory[st.npcId]
+    const interactions = mem?.interactions ?? (st.done ? 1 : 0)
+    const hearts = Math.max(h.friends[st.name] ?? 0, st.affinity)
+    const statusKey: keyof typeof NPC_STATUS_PT = st.done
+      ? 'concluido'
+      : (interactions > 0 || hearts > 0 || prog.tags.length > 0 || prog.clues.length > 0)
+        ? 'em-andamento'
+        : 'disponivel'
+    const noteParts = [
+      ...prog.tags.map(t => `lembra: ${t}`),
+      ...prog.clues.map(c => `pista: ${c}`),
+      ...(st.priceDelta < 0 ? [`desconto: ${fmtMoney(Math.abs(st.priceDelta))}`] : []),
+    ]
+    const metaParts = [
+      ...(st.role ? [st.role] : []),
+      `${interactions} interação${interactions === 1 ? '' : 'ões'}`,
+      ...(hearts > 0 ? ['♥'.repeat(Math.min(5, hearts))] : []),
+    ]
+    return `<li class="ficha-npc-item">
+      <div class="ficha-npc-topo">
+        <strong>${esc(st.name)}</strong>
+        <span class="quadro-status ${esc(statusKey)}">${esc(NPC_STATUS_PT[statusKey])}</span>
+      </div>
+      <small>${esc(metaParts.join(' · '))}</small>
+      ${noteParts.length ? `<p class="ficha-npc-nota">${esc(noteParts.join(' · '))}</p>` : ''}
+      <button type="button" class="ficha-ir-npc alvo-toque" data-sheet-goto-npc="${esc(st.npcId)}">Ir até ${esc(st.name)}</button>
+    </li>`
+  }).join('')
 
   // (d) Resumo rápido do Diário de pistas
-  const diaryEntries = diaryEntriesForCity(g.state.diary)
+  const cityDiary = diaryForCity(g.state.diary, g.city.id, { includeIncoming: true })
+  const diaryEntries = cityDiary.length ? cityDiary : g.state.diary.entries
   const diaryPreview = diaryEntries.length
-    ? diaryEntries.slice(0, 3).map(e => `<li><strong>${esc(e.title)}</strong> <small>${esc(e.summary)}</small></li>`).join('')
+    ? diaryEntries.slice(-3).reverse().map(e => `<li><strong>${esc(e.title)}</strong> <small>${esc(e.detail)}</small></li>`).join('')
     : '<li class="ev-vazio">Nenhuma pista registrada ainda. Pergunte fora de missão ou use ações de profissão.</li>'
 
   return `<div class="card">

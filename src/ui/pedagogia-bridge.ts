@@ -1,11 +1,11 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { world } from '../content/world.ts'
-import { syncWorldProgress, type Game } from '../core/game.ts'
-import { cloneDiary } from '../core/diario.ts'
-import { cloneWorldProgress } from '../core/storylets.ts'
+import type { Game } from '../core/game.ts'
+import { normalizeDiary } from '../core/diario.ts'
 import { migrate, saveV, type SavedState, forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill } from '../core/pedagogia.ts'
+import { cloneNpcMemoryMap, npcIsInteractive, npcProgress } from '../core/storylets.ts'
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
@@ -140,14 +140,81 @@ export function loadSavedMemory(raw: string | null, now = Date.now()): SavedStat
   return migrate(raw, { defaultLang: 'de', legacyLexicons, now })
 }
 
+export interface NpcChoiceStatus {
+  npcId: string
+  name: string
+  role?: string
+  summary?: string
+  challengeId?: string
+  affinity: number
+  priceDelta: number
+  done: boolean
+  available: boolean
+  focused: boolean
+}
+
+/** Lista todos os NPCs interativos simultâneos da cidade com progresso e memória real. */
+export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
+  const s = g.state
+  const chs = g.city.challenges ?? []
+  const out: NpcChoiceStatus[] = []
+  if (g.city.lostItem) {
+    const ch = chs.find(c => c.contexto.npc === 'lena')
+    const done = s.flags.includes('devolvido') || s.completedStorylets.includes('lena-barco')
+    const aff = s.npcMemory.lena?.affinity ?? (done || s.flags.includes('amiga') ? 1 : 0)
+    out.push({
+      npcId: 'lena',
+      name: g.city.speakers.lena ?? 'Lena',
+      role: 'Criança no Bächle',
+      summary: done ? 'Barquinho devolvido · corrida livre após a padaria' : 'Barquinho no Bächle perto da Fischbrunnen',
+      challengeId: ch?.id,
+      affinity: aff,
+      priceDelta: s.npcMemory.lena?.priceDelta ?? 0,
+      done,
+      available: !done || s.flags.includes('reencontro'),
+      focused: s.activeNpcFocus === 'lena',
+    })
+  }
+  for (const n of g.city.npcs) {
+    if (!npcIsInteractive(g.city, n)) continue
+    const p = npcProgress(s, g.city, n.id)
+    const ch = chs.find(c => c.contexto.npc === n.id)
+    out.push({
+      npcId: n.id,
+      name: p.name,
+      role: p.role,
+      summary: p.summary,
+      challengeId: p.activeStorylet?.challengeId ?? ch?.id,
+      affinity: p.affinity,
+      priceDelta: p.priceDelta,
+      done: p.done,
+      available: p.available,
+      focused: s.activeNpcFocus === n.id,
+    })
+  }
+  return out
+}
+
 export function captureMemory(mem: SavedState, g: Game, end = false) {
   mem.hero = g.state.hero
   mem.profile = g.state.profile
   mem.vocab = g.state.vocab
   mem.lex = vocabToLex(mem.vocab)
-  mem.diary = cloneDiary(g.state.diary)
-  mem.world = cloneWorldProgress(syncWorldProgress(g))
+  const diary = normalizeDiary(g.state.diary)
+  if (diary.entries.length > 0 || mem.diary) mem.diary = diary
   mem.lenaAmiga ||= g.state.flags.includes('devolvido')
+  const hasCityProgress =
+    g.state.flags.length > 0 ||
+    g.state.completedStorylets.length > 0 ||
+    Object.keys(g.state.npcMemory).length > 0
+  if (hasCityProgress || mem.world?.[g.city.id]) {
+    mem.world ??= {}
+    mem.world[g.city.id] = {
+      flags: [...g.state.flags],
+      completedStorylets: [...g.state.completedStorylets],
+      npcMemory: cloneNpcMemoryMap(g.state.npcMemory),
+    }
+  }
   if (end) mem.visitas++
 }
 export const serializeSavedMemory = (mem: SavedState) => saveV(mem)

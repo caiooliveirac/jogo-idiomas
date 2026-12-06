@@ -1,119 +1,198 @@
-// Diário de pistas, encaminhamentos e descobertas (sem DOM, áudio ou rede).
-// Garante que o jogador nunca fique preso (regra 12) e preserva pistas de viagem (#8) e NPCs (#7).
+// Diário estruturado de pistas, encaminhamentos, NPCs e viagens (regras 5 e 12 — issue #26).
+// Módulo 100% puro: zero DOM, three.js, áudio ou chamadas de rede.
 
 export const DIARY_SCHEMA = 1 as const
 
-export type DiaryEntryKind = 'pista' | 'encaminhamento' | 'profissao' | 'viagem' | 'descoberta'
+export const DIARY_KINDS = ['pista', 'encaminhamento', 'npc', 'viagem', 'fato'] as const
+export type DiaryKind = (typeof DIARY_KINDS)[number]
+
+const VALID_KINDS = new Set<string>(DIARY_KINDS)
 
 export interface DiaryEntry {
   id: string
-  kind: DiaryEntryKind
   city: string
+  kind: DiaryKind
   title: string
-  summary: string
+  detail: string
   npcId?: string
-  referToNpcId?: string
-  travelTo?: string
-  intentId?: string
-  createdAt: number
+  place?: string
+  targetCity?: string
+  t: number
+  resolved?: boolean
 }
 
+export type DiaryEntryInput = Omit<DiaryEntry, 't'> & { t?: number }
+
 export interface DiaryStore {
-  v: typeof DIARY_SCHEMA
+  v: 1
   entries: DiaryEntry[]
 }
 
+/** Cria um diário vazio no schema atual. */
 export function emptyDiary(): DiaryStore {
   return { v: DIARY_SCHEMA, entries: [] }
 }
 
-export function cloneDiary(store: DiaryStore): DiaryStore {
-  return {
-    v: DIARY_SCHEMA,
-    entries: store.entries.map(e => ({ ...e })),
-  }
+function cleanText(v: unknown): string {
+  return typeof v === 'string' ? v.trim() : ''
 }
 
-const VALID_KINDS = new Set<DiaryEntryKind>(['pista', 'encaminhamento', 'profissao', 'viagem', 'descoberta'])
+function cleanOptionalText(v: unknown): string | undefined {
+  const s = cleanText(v)
+  return s ? s : undefined
+}
 
+function cleanTimestamp(v: unknown, fallback = 0): number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : fallback
+}
+
+function cloneEntry(e: DiaryEntry): DiaryEntry {
+  const out: DiaryEntry = {
+    id: e.id,
+    city: e.city,
+    kind: e.kind,
+    title: e.title,
+    detail: e.detail,
+    t: e.t,
+  }
+  if (e.npcId) out.npcId = e.npcId
+  if (e.place) out.place = e.place
+  if (e.targetCity) out.targetCity = e.targetCity
+  if (e.resolved) out.resolved = true
+  return out
+}
+
+function sanitizeEntry(raw: unknown): DiaryEntry | null {
+  if (!raw || typeof raw !== 'object') return null
+  const r = raw as Record<string, unknown>
+  const id = cleanText(r.id)
+  const city = cleanText(r.city)
+  const kind = cleanText(r.kind)
+  const title = cleanText(r.title)
+  const detail = cleanText(r.detail)
+  if (!id || !city || !title || !detail || !VALID_KINDS.has(kind)) return null
+
+  const entry: DiaryEntry = {
+    id,
+    city,
+    kind: kind as DiaryKind,
+    title,
+    detail,
+    t: cleanTimestamp(r.t, 0),
+  }
+  const npcId = cleanOptionalText(r.npcId)
+  const place = cleanOptionalText(r.place)
+  const targetCity = cleanOptionalText(r.targetCity)
+  if (npcId) entry.npcId = npcId
+  if (place) entry.place = place
+  if (targetCity) entry.targetCity = targetCity
+  if (r.resolved === true) entry.resolved = true
+  return entry
+}
+
+/**
+ * Normaliza e valida um objeto arbitrário (ex.: vindo de localStorage/JSON) em um `DiaryStore` seguro.
+ * Descarta entradas corrompidas e deduplica por `id` mantendo a primeira ocorrência.
+ */
 export function normalizeDiary(raw: unknown): DiaryStore {
   if (!raw || typeof raw !== 'object') return emptyDiary()
-  const rawEntries = (raw as Partial<DiaryStore>).entries
-  if (!Array.isArray(rawEntries)) return emptyDiary()
+  const obj = raw as Record<string, unknown>
+  if (!Array.isArray(obj.entries)) return emptyDiary()
+
   const seen = new Set<string>()
   const entries: DiaryEntry[] = []
-  for (const item of rawEntries) {
-    if (!item || typeof item !== 'object') continue
-    const e = item as Partial<DiaryEntry>
-    const id = typeof e.id === 'string' ? e.id.trim() : ''
-    const title = typeof e.title === 'string' ? e.title.trim() : ''
-    const summary = typeof e.summary === 'string' ? e.summary.trim() : ''
-    if (!id || !title || !summary || seen.has(id)) continue
-    seen.add(id)
-    const kind: DiaryEntryKind = e.kind && VALID_KINDS.has(e.kind) ? e.kind : 'pista'
-    entries.push({
-      id,
-      kind,
-      city: typeof e.city === 'string' && e.city.trim() ? e.city.trim() : 'freiburg',
-      title,
-      summary,
-      ...(typeof e.npcId === 'string' && e.npcId ? { npcId: e.npcId } : {}),
-      ...(typeof e.referToNpcId === 'string' && e.referToNpcId ? { referToNpcId: e.referToNpcId } : {}),
-      ...(typeof e.travelTo === 'string' && e.travelTo ? { travelTo: e.travelTo } : {}),
-      ...(typeof e.intentId === 'string' && e.intentId ? { intentId: e.intentId } : {}),
-      createdAt: Math.max(0, Number(e.createdAt) || 0),
-    })
+  for (const item of obj.entries) {
+    const clean = sanitizeEntry(item)
+    if (!clean || seen.has(clean.id)) continue
+    seen.add(clean.id)
+    entries.push(clean)
   }
   return { v: DIARY_SCHEMA, entries }
 }
 
-export interface AddDiaryInput {
-  id: string
-  kind: DiaryEntryKind
-  city: string
-  title: string
-  summary: string
-  npcId?: string
-  referToNpcId?: string
-  travelTo?: string
-  intentId?: string
-  createdAt?: number
-}
+/**
+ * Adiciona uma entrada ao diário de forma pura (sem mutar `store`), deduplicando por `id`.
+ * Se já existir uma entrada com o mesmo `id`, preserva o registro existente (e seu estado `resolved`),
+ * completando apenas metadados opcionais ausentes (`npcId`, `place`, `targetCity`).
+ */
+export function addDiaryEntry(
+  store: DiaryStore,
+  entry: DiaryEntryInput,
+  now = Date.now(),
+): DiaryStore {
+  const base = normalizeDiary(store)
+  const sanitized = sanitizeEntry({
+    ...entry,
+    t: entry.t ?? cleanTimestamp(now, 0),
+  })
+  if (!sanitized) return base
 
-/** Grava uma pista/encaminhamento no diário sem duplicar o mesmo id. */
-export function addDiaryEntry(store: DiaryStore, input: AddDiaryInput): { entry: DiaryEntry; added: boolean } {
-  const id = input.id.trim()
-  const existing = store.entries.find(e => e.id === id)
-  if (existing) {
-    if (!existing.travelTo && input.travelTo) existing.travelTo = input.travelTo
-    if (!existing.referToNpcId && input.referToNpcId) existing.referToNpcId = input.referToNpcId
-    return { entry: existing, added: false }
+  const idx = base.entries.findIndex(e => e.id === sanitized.id)
+  if (idx >= 0) {
+    const prev = base.entries[idx]
+    const merged: DiaryEntry = cloneEntry(prev)
+    if (!merged.npcId && sanitized.npcId) merged.npcId = sanitized.npcId
+    if (!merged.place && sanitized.place) merged.place = sanitized.place
+    if (!merged.targetCity && sanitized.targetCity) merged.targetCity = sanitized.targetCity
+    if (sanitized.resolved) merged.resolved = true
+    const entries = base.entries.map((e, i) => (i === idx ? merged : e))
+    return { v: DIARY_SCHEMA, entries }
   }
-  const entry: DiaryEntry = {
-    id,
-    kind: input.kind,
-    city: input.city,
-    title: input.title.trim(),
-    summary: input.summary.trim(),
-    ...(input.npcId ? { npcId: input.npcId } : {}),
-    ...(input.referToNpcId ? { referToNpcId: input.referToNpcId } : {}),
-    ...(input.travelTo ? { travelTo: input.travelTo } : {}),
-    ...(input.intentId ? { intentId: input.intentId } : {}),
-    createdAt: Math.max(0, Number(input.createdAt) || 0),
+
+  return {
+    v: DIARY_SCHEMA,
+    entries: [...base.entries, sanitized],
   }
-  store.entries.push(entry)
-  return { entry, added: true }
 }
 
-export function hasDiaryEntry(store: DiaryStore, id: string): boolean {
-  return store.entries.some(e => e.id === id)
+/** Marca uma entrada do diário como resolvida (função pura). */
+export function resolveDiaryEntry(store: DiaryStore, id: string): DiaryStore {
+  const base = normalizeDiary(store)
+  const cleanId = cleanText(id)
+  if (!cleanId) return base
+  return {
+    v: DIARY_SCHEMA,
+    entries: base.entries.map(e => (e.id === cleanId ? { ...cloneEntry(e), resolved: true } : e)),
+  }
 }
 
-export function diaryEntriesForCity(store: DiaryStore, cityId?: string): DiaryEntry[] {
-  const list = cityId ? store.entries.filter(e => e.city === cityId || e.travelTo === cityId) : store.entries
-  return [...list].sort((a, b) => b.createdAt - a.createdAt || a.id.localeCompare(b.id))
+/**
+ * Retorna as entradas do diário para `cityId`.
+ * Por padrão retorna entradas registradas naquela cidade; com `includeIncoming: true` inclui pistas
+ * vindas de outras cidades cuja `targetCity` aponta para `cityId`.
+ */
+export function diaryForCity(
+  store: DiaryStore,
+  cityId: string,
+  opts: { includeIncoming?: boolean } = {},
+): DiaryEntry[] {
+  const base = normalizeDiary(store)
+  const target = cleanText(cityId)
+  if (!target) return []
+  return base.entries
+    .filter(e => e.city === target || (opts.includeIncoming === true && e.targetCity === target))
+    .map(cloneEntry)
 }
 
-export function diaryTravelClues(store: DiaryStore, toCity?: string): DiaryEntry[] {
-  return store.entries.filter(e => Boolean(e.travelTo) && (!toCity || e.travelTo === toCity))
+/**
+ * Retorna pistas e indicações de viagem que partem de `fromCity` para outra cidade.
+ * Útil para motivar viagens a partir de pistas reais (regras 4 e 12).
+ */
+export function travelCluesFromDiary(
+  store: DiaryStore,
+  fromCity: string,
+  opts: { onlyUnresolved?: boolean } = {},
+): DiaryEntry[] {
+  const base = normalizeDiary(store)
+  const origin = cleanText(fromCity)
+  if (!origin) return []
+  return base.entries
+    .filter(e => {
+      if (e.city !== origin) return false
+      if (!e.targetCity || e.targetCity === origin) return false
+      if (opts.onlyUnresolved && e.resolved) return false
+      return true
+    })
+    .sort((a, b) => Number(Boolean(a.resolved)) - Number(Boolean(b.resolved)) || b.t - a.t)
+    .map(cloneEntry)
 }

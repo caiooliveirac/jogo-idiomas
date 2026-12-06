@@ -29,6 +29,7 @@
   .fala b { color: var(--acento); margin-right: 6px; }
   .fala.lena b { color: #b07d00; }
   .fala.passant b, .fala.kind b { color: #4a6a4a; }
+  .fala.hanna b { color: #9c4a1a; }
   .de { font-size: 17px; }
   .glosa { background: none; border: none; color: #8a7a6a; text-decoration: underline; font-size: 12px; padding: 0 0 0 4px; }
   .ajuda { font-size: 13px; color: #8a5a00; margin: 4px 0; }
@@ -128,6 +129,19 @@
   .missao-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .missao-ir { background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; min-height: 44px; font-weight: 700; }
   .missao-sec { background: #fff; color: var(--tinta); border: 2px solid var(--borda); border-radius: 10px; padding: 10px 14px; min-height: 44px; font-weight: 600; }
+  .missao-npcs { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--borda); }
+  .missao-npcs h3 { margin: 0 0 8px; }
+  .npc-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+  .npc-card { background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 9px 11px; display: grid; gap: 4px; }
+  .npc-card.foco { border-color: var(--acento); background: #fff7f4; }
+  .npc-card.feita { border-color: #9bc5a0; }
+  .npc-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .npc-status { font-size: 12px; font-weight: 700; color: #6a5a4a; }
+  .npc-card.feita .npc-status { color: #2f6b39; }
+  .npc-papel { color: #7a6a5a; font-size: 12px; }
+  .npc-resumo { margin: 0; font-size: 13px; color: #4a3f35; }
+  .npc-ir { margin-top: 4px; background: #f4ead8; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 700; text-align: left; }
+  .npc-card.foco .npc-ir { background: var(--acento); color: #fff; border-color: var(--acento); }
 
   .ev-recompensa { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #eef6ee; border: 1px solid #9bc5a0; }
   .ev-recompensa p { margin: 4px 0 0; font-size: 13px; }
@@ -160,33 +174,38 @@
   .ficha-missao { background: #fff; border: 2px solid var(--borda); border-radius: 20px; padding: 6px 12px; min-height: 44px; font-size: 13px; }
   .ficha-missao.destaque { border-color: #c8961e; background: #fff8de; font-weight: 700; }
 
-  /* Quadro da Cidade, Guia/FAQ flutuante, Diário, profissões e estação motivada (issue #28) */
+  /* Quadro da Cidade, Guia/FAQ flutuante, Diário, profissões e estação motivada (issues #26, #27, #28) */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
   #guiaBtn { position: fixed; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 8; min-width: 44px; min-height: 44px; background: var(--tinta); color: #fff; border: 2px solid var(--papel); border-radius: 24px; padding: 8px 14px; font-weight: 700; box-shadow: 0 4px 16px rgba(43,36,32,.3); }
   body[data-fase='dialogo'] #guiaBtn { top: calc(max(10px, env(safe-area-inset-top)) + 48px); bottom: auto; }
   #guia { z-index: 20; }
-  #guia .card { position: relative; max-height: 90vh; overflow: auto; width: min(620px, 100%); }
+  #guia .card, #guia .guia-card { position: relative; max-height: 90vh; overflow: auto; width: min(640px, 100%); }
   #guia .fechar { position: absolute; right: 10px; top: 10px; background: none; border: none; min-width: 44px; min-height: 44px; font-size: 18px; }
-  .guia-tabs { display: flex; gap: 8px; margin: 10px 0 12px; }
-  .guia-tab { flex: 1; min-height: 44px; background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 8px 12px; font-weight: 700; }
-  .guia-tab.on { border-color: var(--acento); background: #fff7f4; color: var(--acento); }
-  .guia-form, .ask-form { display: flex; gap: 6px; margin: 8px 0; }
-  .guia-form input, .ask-form input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 2px solid var(--borda); border-radius: 10px; background: #fff; min-height: 44px; }
-  .guia-form button, .ask-form button { min-height: 44px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700; }
-  .guia-resposta, .ask-resposta { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--borda); }
-  .guia-resposta.ok, .ask-resposta.kind-answer { border-color: #6b9e72; background: #f3faf4; }
-  .ask-resposta.kind-referral { border-color: #3f6f9a; background: #f1f7fc; }
-  .guia-resposta-kicker { margin: 0 0 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6a5a4a; }
-  .guia-resposta-acoes, .diario-acoes, .ask-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
-  .guia-ir, .ficha-ir-npc { background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; min-height: 44px; font-size: 13px; font-weight: 700; }
-  .guia-anotar { background: #fff; color: var(--acento); border: 2px solid var(--acento); border-radius: 10px; padding: 6px 12px; min-height: 44px; font-size: 13px; font-weight: 700; }
-  .guia-faq-lista { display: grid; gap: 6px; margin-top: 6px; }
-  .guia-faq-btn { text-align: left; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 11px; min-height: 44px; display: grid; gap: 2px; }
-  .guia-faq-btn small { color: #7a6a5a; font-size: 12px; }
+  .guia-abas, .guia-tabs, .diario-escopo { display: flex; gap: 8px; margin: 10px 0 12px; flex-wrap: wrap; }
+  .guia-aba, .guia-tab, .escopo-btn { flex: 1; min-height: 44px; background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 8px 12px; font-weight: 700; }
+  .guia-aba.on, .guia-tab.on, .escopo-btn.on { border-color: var(--acento); background: #fff7f4; color: var(--acento); }
+  .guia-form, .npc-ask-form, .ask-form { display: flex; gap: 6px; margin: 8px 0; }
+  .guia-form input, .npc-ask-input, .ask-form input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 2px solid var(--borda); border-radius: 10px; background: #fff; min-height: 44px; }
+  .guia-enviar, .npc-ask-enviar, .guia-form button, .ask-form button { min-height: 44px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700; }
+  .guia-resposta, .npc-resposta, .ask-resposta { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--borda); display: grid; gap: 6px; }
+  .guia-resposta.encontrado, .npc-resposta.sabe, .guia-resposta.ok { border-color: #6b9e72; background: #f3faf4; }
+  .npc-resposta.encaminha { border-color: #3f6f9a; background: #f1f7fc; }
+  .guia-fala-alvo, .npc-fala-alvo { margin: 0; font-size: 15px; font-weight: 600; }
+  .guia-fala-pt, .npc-fala-pt { margin: 0; font-size: 13px; color: #5a4b3d; }
+  .guia-encaminhamento, .npc-encaminhamento { margin-top: 4px; padding: 8px 10px; border-radius: 10px; background: #eef5fc; border: 1px solid #b3cde6; display: grid; gap: 4px; }
+  .encaminhamento-etiqueta, .guia-topico, .npc-badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #4a5a6a; background: #e8eef4; padding: 2px 7px; border-radius: 8px; }
+  .guia-ir, .npc-ir, .diario-ir, .ficha-ir-npc { background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; min-height: 44px; font-size: 13px; font-weight: 700; width: fit-content; }
+  .diario-resolver { background: #fff; color: #245c2d; border: 2px solid #6b9e72; border-radius: 10px; padding: 6px 12px; min-height: 44px; font-size: 13px; font-weight: 700; }
+  .guia-sugestoes-lista, .npc-sugestoes-lista, .guia-faq-lista { display: grid; gap: 6px; margin-top: 6px; }
+  .guia-sugestao, .npc-sugestao, .guia-faq-btn { text-align: left; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 11px; min-height: 44px; display: grid; gap: 2px; }
+  .guia-sugestao small, .npc-sugestao small { color: #7a6a5a; font-size: 12px; }
   .diario-lista { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
-  .diario-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
-  .diario-topo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .diario-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+  .diario-item.resolvida { opacity: .72; }
+  .diario-item-topo, .diario-item-acoes, .diario-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .diario-detalhe, .diario-meta, .guia-diario-aviso, .npc-diario-aviso { margin: 0; font-size: 13px; color: #5a4b3d; }
   .diario-tag, .ask-badge, .prof-tag, .inv-metodo { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 8px; background: #efe4d0; color: #544537; }
-  .diario-viagem { font-size: 12px; font-weight: 700; color: #1f4f7a; background: #ddebf8; padding: 4px 8px; border-radius: 8px; }
+  .diario-viagem, .diario-pistas-viagem { font-size: 12px; color: #1f4f7a; background: #ddebf8; padding: 8px 10px; border-radius: 10px; margin-bottom: 10px; }
 
   .quadro-card { width: min(680px, 100%); }
   .quadro-filtros, .quadro-subfiltros { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
@@ -195,53 +214,43 @@
   .quadro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 10px 0; }
   .quadro-opcao { background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 11px 12px; display: grid; gap: 6px; align-content: start; }
   .quadro-opcao.destaque { border-color: #c8961e; background: #fffdf3; }
+  .quadro-opcao.foco { border-color: var(--acento); background: #fff7f4; }
   .quadro-opcao-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .quadro-opcao h3 { margin: 0; font-size: 15px; }
   .quadro-npc-meta, .quadro-resumo, .quadro-progresso, .quadro-oportunidades { margin: 0; font-size: 13px; color: #5a4b3d; }
-  .quadro-nota { display: block; color: #7a6a5a; margin-top: 2px; }
-  .quadro-afinidade { color: var(--acento); }
   .quadro-status { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
   .quadro-status.disponivel { background: #eef2f7; color: #2b4c6f; }
   .quadro-status.em-andamento { background: #fdf0cc; color: #7a5400; }
   .quadro-status.concluido { background: #dff2e1; color: #245c2d; }
-  .quadro-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-  .quadro-tag { font-size: 11px; padding: 2px 7px; border-radius: 8px; }
-  .quadro-tag.interesse { background: #ddebf8; color: #1f4f7a; }
-  .quadro-tag.skill { background: #f3e6d3; color: #5c4228; }
   .quadro-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .quadro-acoes button { flex: 1; min-width: 110px; }
 
   .prof-acoes { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--borda); }
-  .prof-titulo { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6a5a4a; }
-  .prof-grid { display: grid; gap: 6px; }
+  .prof-acoes-topo { margin: 0 0 6px; font-size: 13px; color: #5a4b3d; }
+  .prof-lista { display: grid; gap: 6px; }
   .prof-btn { text-align: left; background: #fff9ee; border: 2px solid #c99d4b; border-radius: 11px; padding: 8px 10px; min-height: 44px; display: grid; gap: 2px; }
   .prof-btn.feita { border-color: #82ad88; background: #f3faf4; }
-  .prof-btn small { color: #6a5a4a; font-size: 12px; }
-  .prof-locked-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .prof-locked { font-size: 12px; color: #7a6a5a; background: #f3ece0; padding: 3px 8px; border-radius: 8px; }
+  .prof-btn small, .prof-trancada small { color: #6a5a4a; font-size: 12px; }
+  .prof-trancada { background: #f5efe4; border: 1px solid var(--borda); border-radius: 10px; padding: 7px 10px; display: grid; gap: 2px; font-size: 13px; opacity: .82; }
   .prof-feedback { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #eef6ee; border: 1px solid #8ab890; display: grid; gap: 2px; font-size: 13px; }
   .prof-feedback.erro { background: #fcebe8; border-color: #d68b7c; }
 
-  .perguntar-livre { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--borda); }
-  .perguntar-livre summary { cursor: pointer; font-weight: 700; color: var(--tinta); padding: 6px 4px; min-height: 44px; display: flex; align-items: center; }
-  .ask-sugestoes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-  .ask-sugestao { background: #fff; border: 1px solid var(--borda); border-radius: 18px; padding: 6px 10px; min-height: 44px; font-size: 13px; text-align: left; }
-  .ask-alvo { margin: 0 0 2px; font-size: 15px; }
-  .ask-pt { margin: 0; font-size: 13px; color: #5a4b3d; }
+  .ask-livre { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--borda); }
+  .ask-livre summary { cursor: pointer; font-weight: 700; color: var(--tinta); padding: 6px 4px; min-height: 44px; display: flex; align-items: center; }
+  .npc-ask { display: grid; gap: 6px; margin-top: 6px; }
+  .npc-ask-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: #5a4b3d; }
 
   .ficha-rpg-bloco { margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--borda); }
   .job { text-align: left; display: grid; gap: 2px; flex: 1 1 200px; }
   .job-desc { font-size: 12px; color: #5a4b3d; font-weight: 400; }
   .ficha-npc-lista, .ficha-diario-lista, .ficha-inventario { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 7px; }
   .ficha-npc-item, .inv-item { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; display: grid; gap: 3px; }
-  .ficha-npc-topo, .inv-topo, .ficha-diario-topo, .estacao-topo, .destino-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ficha-npc-topo, .inv-topo, .ficha-diario-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .ficha-npc-nota, .inv-origem, .inv-utilidade { margin: 0; font-size: 12px; color: #6a5a4a; display: block; }
-  .destino-btn { display: grid; gap: 5px; }
-  .destino-btn.motivado { border-color: var(--acento); background: #fff9f5; }
-  .destino-motivo { display: grid; gap: 2px; }
-  .motivo-badge { width: fit-content; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 8px; }
-  .motivo-badge.pista { background: #fff3d1; color: #6e4f00; }
-  .motivo-badge.livre { background: #eef2f7; color: #2b4c6f; }
+  .estacao-livre { margin: 4px 0 8px; color: #5a4b3d; }
+  .destino { display: grid; gap: 4px; text-align: left; min-height: 44px; }
+  .destino.com-pista { border-color: var(--acento); background: #fff9f5; }
+  .destino-meta, .destino-pista, .destino-nivel { display: block; font-size: 12px; color: #5a4b3d; }
 
   @media (max-width: 768px), (pointer: coarse) {
     .alvo-toque { min-height: 44px; min-width: 44px; }

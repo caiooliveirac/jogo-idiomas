@@ -1,26 +1,14 @@
 // Tipos do núcleo (T-03): nada aqui conhece DOM, three.js ou áudio.
 import type { Reward } from './rpg.ts'
 import type { ChallengeDef } from './pedagogia.ts'
-import type { StoryletDef } from './storylets.ts'
+import type { StoryletConsequence, StoryletDef, TravelLead } from './storylets.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
 export interface Vec { x: number; z: number }
 
-export type Speaker =
-  | 'hug'
-  | 'lena'
-  | 'passant'
-  | 'kind'
-  | 'roux'
-  | 'agent'
-  | 'opa'
-  | 'klara'
-  | 'lukas'
-  | 'weber'
-  | 'henri'
-  | 'camille'
-  | 'theo'
+/** Identificador aberto de falante (sem union fechada por personagem). */
+export type Speaker = string
 
 /** Uma fala. `if` mostra só com a flag; `if: '!x'` só sem ela. */
 export interface Line { who: Speaker; de: string; pt: string; if?: string; pista?: boolean }
@@ -43,10 +31,14 @@ export interface Choice {
   if?: string
   /** Recompensa ao escolher (XP, dinheiro, item, coleção, amizade, XP de profissão). */
   reward?: Reward
-  /** Custo em centavos (pago ao escolher). */
+  /** Custo em centavos (pago ao escolher; ajustado por `npcMemory[npc].priceDelta`). */
   cost?: number
   /** Só aparece para quem tem a skill; sem ela, aparece trancada. */
   skill?: string
+  /** Consequências declarativas (flags, memória/afinidade/preço por NPC, pistas, storylets). */
+  consequences?: StoryletConsequence
+  /** Ação real de profissão/habilidade associada a esta escolha (ex.: investigar, negociar, avaliar). */
+  professionAction?: string
 }
 
 export interface DialogNode { lines: Line[]; choices: Choice[] }
@@ -56,7 +48,7 @@ export type Dialog = Record<string, DialogNode>
 export type BarkKey = 'grito' | 'lenda' | 'braco_errado' | 'barco_errado' | 'barco_preso' | 'voltou' | 'reencontro' | 'folhas' | 'wie_bitte'
 export type Barks = Partial<Record<BarkKey, Line>> & { wie_bitte: Line }
 
-/** Morador genérico: chegar perto abre `node` (se houver). `done` = flag que encerra a conversa. */
+/** Morador genérico: pode usar `storyletIds` (motor declarativo) ou `node`/`done` legados. */
 export interface NpcDef {
   id: string
   who: Speaker
@@ -69,6 +61,12 @@ export interface NpcDef {
   scale?: number
   /** Anda de um lado para o outro trabalhando (ex.: arrumando pães). */
   work?: boolean
+  /** Papel social/profissão exibido no quadro de escolhas (ex.: "Feirante"). */
+  role?: string
+  /** Resumo curto do que este NPC oferece na cidade. */
+  summary?: string
+  /** IDs de storylets ligados a este NPC em `CityContent.storylets`. */
+  storyletIds?: string[]
 }
 
 export interface LevelTuning {
@@ -109,6 +107,8 @@ export interface CityContent {
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
   challenges?: ChallengeDef[]
-  /** Storylets não lineares simultâneos desta cidade (dados JSON). */
+  /** Situações/storylets declarativos carregados de dados JSON ou catálogo da cidade. */
   storylets?: StoryletDef[]
+  /** Pistas narrativas que motivam viagens para outras cidades. */
+  travelLeads?: TravelLead[]
 }

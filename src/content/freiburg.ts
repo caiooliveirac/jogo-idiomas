@@ -1,20 +1,11 @@
 // Conteúdo da fatia vertical de Freiburg (T-06). Só dados: o motor não tem frase alemã.
 // Mesmos nós nos três níveis; o que muda é o que o jogador precisa entender para agir (T-09).
 // Ao mudar uma fala, rode `node scripts/vozes.mjs` para atualizar o manifesto de áudio.
-import type { Barks, CityContent, Dialog, NpcDef, Speaker, Word } from '../core/types.ts'
-import type { ChallengeDef } from '../core/pedagogia.ts'
-import type { StoryletDef } from '../core/storylets.ts'
+import type { Barks, CityContent, Dialog } from '../core/types.ts'
+import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
-import freiburgMundoRaw from './data/freiburg-mundo.json' with { type: 'json' }
-
-const freiburgMundo = freiburgMundoRaw as {
-  speakers: Partial<Record<Speaker, string>>
-  npcs: NpcDef[]
-  lexicon: Word[]
-  storylets: StoryletDef[]
-  challenges: ChallengeDef[]
-  dialog: { A1: Dialog; A2: Dialog; B1: Dialog }
-}
+import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
+import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 
 const A1: Dialog = {
   lena_oi: {
@@ -243,24 +234,23 @@ const B1: Dialog = {
 
 const barks = (b: Barks) => b
 
-export const freiburg: CityContent = {
+const freiburgBase: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
   lang: 'de',
   lostItem: true,
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
-    { id: 'hug', who: 'hug', at: { x: -4, z: 14.7 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true },
-    { id: 'jonas', who: 'kind', at: { x: 22, z: 4.5 }, node: 'jonas_oi', done: 'jonas_feito', color: '#4a7fd0', scale: 0.62 },
+    {
+      id: 'hug', who: 'hug', at: { x: -4, z: 14.7 }, node: 'hug_oi', done: 'padaria',
+      color: '#7a4e7e', apron: '#ffffff', work: true,
+      role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
+    },
+    { id: 'jonas', who: 'kind', at: { x: 9, z: 9.4 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -27, z: 9 }, color: '#5a7a5a' },
-    ...freiburgMundo.npcs,
   ],
-  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', ...freiburgMundo.speakers },
-  dialog: {
-    A1: { ...A1, ...freiburgMundo.dialog.A1 },
-    A2: { ...A2, ...freiburgMundo.dialog.A2 },
-    B1: { ...B1, ...freiburgMundo.dialog.B1 },
-  },
+  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas' },
+  dialog: { A1, A2, B1 },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
@@ -324,7 +314,6 @@ export const freiburg: CityContent = {
     { de: 'der Nusszopf', pt: 'a trança doce de nozes', re: 'Nusszopf' },
     { de: 'der Beutel', pt: 'a sacola', re: 'Beutel' },
     { de: 'die Bäckerei', pt: 'a padaria', re: 'Bäckerei' },
-    ...freiburgMundo.lexicon,
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
   shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
@@ -334,6 +323,10 @@ export const freiburg: CityContent = {
     regata_venceu: { xp: 30, item: 'schiffle', friend: 'Lena' },
     regata_perdeu: { xp: 20, item: 'schiffle', friend: 'Lena' },
   },
-  challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA, ...freiburgMundo.challenges],
-  storylets: freiburgMundo.storylets,
+  challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA],
 }
+
+export const freiburg: CityContent = loadStoryletPack(
+  loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson),
+  freiburgMundo as StoryletPackJson,
+)

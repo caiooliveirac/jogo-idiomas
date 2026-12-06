@@ -27,7 +27,8 @@ export function botTick(g: Game, opt: BotOptions = {}) {
     if (info && opt.perguntar) return choose(g, info)
     const ignore = cs.find(c => c.effect === 'ignorar')
     if (ignore && opt.ignorar && !s.flags.includes('ignorou')) return choose(g, ignore)
-    const ok = cs.find(c => c.ok && !c.info && c.effect !== 'ignorar' && !c.set?.includes('rennen:nein'))
+    const ok = cs.find(c => c.ok && !c.info && c.effect !== 'ignorar' && c.effect !== 'fechar' && !c.set?.includes('rennen:nein'))
+      ?? cs.find(c => c.ok && !c.info && c.effect !== 'ignorar' && !c.set?.includes('rennen:nein'))
     if (!ok) return
     if (opt.textoLivre) { if (!sayFree(g, ok.de.replace(/[!?.,]/g, '').toLowerCase())) choose(g, ok); return }
     return choose(g, ok)

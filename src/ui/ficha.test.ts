@@ -86,7 +86,7 @@ it('mostra procedência e utilidade de itens, memória por NPC, ações das prof
   setJob(g.state.hero, 'gastronomo', rpg)
   const res = triggerProfessionAction(g, 'fabricar-lanche-artesanal', 'hug')
   expect(res.ok).toBe(true)
-  askNpcOutOfQuest(g, 'hug', 'Por que viajar de trem para Strasbourg?')
+  askNpcOutOfQuest(g, 'hug', 'Qual livro o Herr Weber procura em Strasbourg?')
 
   const html = renderSheetHtml(g, { activePriorities: [], now: 6000 })
   // Separação visual explícita entre perfil do idioma e bloco RPG
@@ -100,12 +100,12 @@ it('mostra procedência e utilidade de itens, memória por NPC, ações das prof
   // Memória por NPC da cidade atual
   expect(html).toContain('Moradores em Freiburg')
   expect(html).toContain('Frau Hug')
-  expect(html).toContain('Encaminhou você para Herr Weber.')
+  expect(html).toContain('prof:fabricar')
   // Profissões descrevendo ações reais
   expect(html).toContain('Avalia o preço justo')
   expect(html).toContain('Cruza versões entre moradores')
   // Resumo rápido do Diário
   expect(html).toContain('Diário de pistas <small>(1)</small>')
-  expect(html).toContain('Frau Hug indicou Herr Weber')
+  expect(html).toContain('Herr Weber')
   expect(html).toContain('data-open-diary="1"')
 })

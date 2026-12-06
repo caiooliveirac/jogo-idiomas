@@ -1,7 +1,7 @@
 // Ações reais de profissão (regra 4, issue #4): sem DOM, áudio ou rede.
 // Profissão e habilidade abrem ações concretas (avaliar, negociar, fabricar, investigar, trocar, transportar)
 // que alteram estado real (preço justo, desconto, item com procedência, pista no diário, memória de NPC).
-import type { DiaryEntryKind } from './diario.ts'
+import type { DiaryKind } from './diario.ts'
 import {
   applyReward, fmtMoney, jobLevel, recordItemProvenance,
   type Hero, type ProvenanceMethod, type Reward, type RpgCatalog, type RpgEvent,
@@ -31,10 +31,11 @@ export interface ProfessionActionDef {
   reward?: Reward
   diaryClue?: {
     id: string
-    kind: DiaryEntryKind
+    kind: DiaryKind
     title: string
-    summary: string
-    travelTo?: string
+    detail: string
+    place?: string
+    targetCity?: string
   }
   setFlags?: string[]
   npcNote: string
@@ -91,16 +92,17 @@ export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
     kind: 'transportar',
     title: 'Traçar rota regional até Strasbourg',
     description: 'Cruza horários do Hauptbahnhof e anota a conexão Freiburg ↔ Strasbourg no diário.',
-    npcIds: ['weber', 'opa', 'passant', 'theo', 'henri'],
+    npcIds: ['weber', 'opa', 'passant', 'camille', 'theo', 'henri'],
     doneFlag: 'prof:rota-trem',
     reward: { xp: 10, jobXp: 12 },
-    setFlags: ['pista:strasbourg-weber'],
+    setFlags: ['pista:strasbourg-livro', 'pista:weber'],
     diaryClue: {
       id: 'prof:rota-trem',
       kind: 'viagem',
       title: 'Rota regional Freiburg ↔ Strasbourg',
-      summary: 'A linha direta leva 80 min até Strasbourg (Place de la Cathédrale), onde Monsieur Henri espera notícias.',
-      travelTo: 'strasbourg',
+      detail: 'A linha direta leva 80 min até Strasbourg (Place de la Cathédrale), onde Henri espera notícias na Maison Kammerzell.',
+      place: 'Hauptbahnhof',
+      targetCity: 'strasbourg',
     },
     npcNote: 'Compartilhou detalhes práticos da rota de trem entre Freiburg e Strasbourg.',
     feedback: 'Rota regional traçada: pista de viagem para Strasbourg gravada no Diário.',
@@ -112,16 +114,17 @@ export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
     kind: 'avaliar',
     title: 'Avaliar preço justo da banca',
     description: 'Analisa qualidade artesanal e revela a faixa de preço justa do mercado.',
-    npcIds: ['klara', 'hug', 'weber', 'roux', 'camille'],
+    npcIds: ['klara', 'hanna', 'hug', 'weber', 'roux', 'camille'],
     doneFlag: 'prof:avaliar-preco',
     fairPriceCents: 240,
     reward: { xp: 10, jobXp: 12 },
     setFlags: ['pista:preco-justo'],
     diaryClue: {
       id: 'prof:preco-justo',
-      kind: 'profissao',
+      kind: 'fato',
       title: 'Avaliação de preço justo (2,40 €)',
-      summary: 'Na Münstermarkt e nas bancas artesanais, produtos frescos custam em torno de 1,20 € a 2,40 € — acima disso cabe negociar.',
+      detail: 'Na Münstermarkt e nas bancas artesanais, produtos frescos custam em torno de 1,20 € a 2,40 € — acima disso cabe negociar.',
+      place: 'Münstermarkt',
     },
     npcNote: 'Percebeu seu olhar atento para qualidade e preço justo.',
     feedback: 'Preço justo revelado: 2,40 € para itens artesanais da praça (anotado no Diário).',
@@ -134,7 +137,7 @@ export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
     kind: 'negociar',
     title: 'Negociar desconto de mercado',
     description: 'Usa a skill Pechinchar para obter desconto imediato na banca.',
-    npcIds: ['klara', 'hug', 'weber', 'roux', 'camille'],
+    npcIds: ['klara', 'hanna', 'hug', 'weber', 'roux', 'camille'],
     doneFlag: 'prof:pechinchar',
     discountCents: 30,
     reward: { money: 30, xp: 8, jobXp: 12 },
@@ -150,14 +153,15 @@ export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
     kind: 'avaliar',
     title: 'Anotar ingredientes e técnica local',
     description: 'Identifica farinha, fermentação e temperos locais, registrando pista culinária.',
-    npcIds: ['hug', 'klara', 'roux'],
+    npcIds: ['hug', 'klara', 'hanna', 'roux'],
     doneFlag: 'prof:ingredientes',
     reward: { xp: 10, jobXp: 12 },
     diaryClue: {
       id: 'prof:ingredientes',
-      kind: 'profissao',
+      kind: 'pista',
       title: 'Caderno de ingredientes da praça',
-      summary: 'Frau Hug usa soda leve (Lauge) nas Brezeln; Klara traz maçãs da Floresta Negra; Madame Roux assa croissants com manteiga alsaciana.',
+      detail: 'Frau Hug usa soda leve (Lauge) nas Brezeln; Klara e Hanna trazem maçãs e mel da Floresta Negra; Madame Roux assa croissants alsacianos.',
+      place: 'Münsterplatz',
     },
     npcNote: 'Trocou segredos sobre ingredientes frescos e modo de preparo.',
     feedback: 'Pista culinária descoberta e anotada no Diário (+12 XP de Gastrônomo).',
@@ -169,7 +173,7 @@ export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
     kind: 'fabricar',
     title: 'Montar lanche artesanal da praça',
     description: 'Combina pão local e frutas da feira em um kit de viagem com procedência.',
-    npcIds: ['hug', 'klara', 'roux'],
+    npcIds: ['hug', 'klara', 'hanna', 'roux'],
     doneFlag: 'prof:lanche-artesanal',
     craftedItem: {
       id: 'lanche-artesanal',
@@ -216,8 +220,9 @@ export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
       id: 'prof:versoes',
       kind: 'pista',
       title: 'Versões cruzadas na praça',
-      summary: 'Jonas jura que foi o vento no Bächle; Lukas confirma a correnteza forte; Herr Weber procura um livro enviado por engano a Strasbourg.',
-      travelTo: 'strasbourg',
+      detail: 'Jonas jura que foi o vento no Bächle; Lukas confirma a correnteza forte; Herr Weber procura um livro enviado por engano a Strasbourg.',
+      place: 'Münsterplatz',
+      targetCity: 'strasbourg',
     },
     npcNote: 'Deu um depoimento detalhado que ajudou a cruzar as versões.',
     feedback: 'Pista investigativa descoberta e registrada no Diário.',
@@ -239,13 +244,14 @@ export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
       method: 'descoberta',
     },
     reward: { xp: 18, jobXp: 16 },
-    setFlags: ['pista:strasbourg-weber', 'pista:recibo-henri'],
+    setFlags: ['pista:strasbourg-livro', 'pista:weber', 'pista:recibo-henri'],
     diaryClue: {
       id: 'prof:contradicao',
       kind: 'viagem',
       title: 'Contradição resolvida: livraria em Strasbourg',
-      summary: 'O recibo do frete mostra que a edição rara foi entregue na Maison Kammerzell, para Monsieur Henri.',
-      travelTo: 'strasbourg',
+      detail: 'O recibo do frete mostra que a edição rara foi entregue na Maison Kammerzell, para Henri.',
+      place: 'Maison Kammerzell',
+      targetCity: 'strasbourg',
     },
     npcNote: 'Ficou impressionado com a leitura minuciosa das contradições.',
     feedback: 'Contradição resolvida: recibo anotado no inventário e pista de Strasbourg no Diário.',

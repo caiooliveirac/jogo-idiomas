@@ -1,57 +1,53 @@
 {
-  "cityDensityMetrics": [
-    {
-      "cityId": "freiburg",
-      "name": "Freiburg · Münsterplatz",
-      "lang": "de",
-      "npcCount": 8,
-      "interactiveNpcCount": 7,
-      "simultaneousOptions": 7,
-      "challengeCount": 8,
-      "storyletCount": 8,
-      "lexiconCount": 29,
-      "stationCount": 1,
-      "landmarkCount": 7
-    },
-    {
-      "cityId": "strasbourg",
-      "name": "Strasbourg · Place de la Cathédrale",
-      "lang": "fr",
-      "npcCount": 4,
-      "interactiveNpcCount": 4,
-      "simultaneousOptions": 4,
-      "challengeCount": 4,
-      "storyletCount": 4,
-      "lexiconCount": 11,
-      "stationCount": 1,
-      "landmarkCount": 4
-    }
-  ],
-  "canonicalIntentsTotal": 15,
-  "npcKnowledgeTotal": 12,
-  "professionActionsTotal": 8,
-  "sceneStats": {
+  "issue": 28,
+  "parte": "t5 (integracao pos-merge com t1, t3 e t4)",
+  "cidades": {
     "freiburg": {
-      "npcCount": 8,
-      "meshCount": 643,
-      "drawScope": "freiburg:8npcs:643meshes"
+      "npcsTotais": 9,
+      "npcsUteis": 8,
+      "figurantes": 1,
+      "opcoesSimultaneas": 8,
+      "desafios": 9,
+      "storylets": 10,
+      "locaisNomeados": 8,
+      "cena3D": {
+        "npcCount": 9,
+        "meshCount": 647,
+        "drawScope": "freiburg:9npcs:647meshes"
+      }
     },
     "strasbourg": {
-      "npcCount": 4,
-      "meshCount": 208,
-      "drawScope": "strasbourg:4npcs:208meshes"
+      "npcsTotais": 4,
+      "npcsUteis": 4,
+      "figurantes": 0,
+      "opcoesSimultaneas": 4,
+      "desafios": 4,
+      "storylets": 0,
+      "locaisNomeados": 6,
+      "cena3D": {
+        "npcCount": 4,
+        "meshCount": 208,
+        "drawScope": "strasbourg:4npcs:208meshes"
+      }
     }
   },
-  "docsBytes": {
-    "docs/direcao.md": {
-      "bytes": 2999,
-      "limit": 3584,
-      "ok": true
-    },
-    "docs/vault-patch.md": {
-      "bytes": 3006,
-      "limit": 4096,
-      "ok": true
-    }
+  "conhecimentoCanonico": {
+    "totalIntencoes": 22,
+    "freiburgIntencoes": 14,
+    "strasbourgIntencoes": 8,
+    "totalNpcsMapeados": 13,
+    "idsQuebrados": []
+  },
+  "profissoes": {
+    "totalAcoesReais": 8,
+    "totalItensCatalogo": 18,
+    "idsNpcQuebrados": []
+  },
+  "orcamentoDocsBytes": {
+    "direcaoMd": 3192,
+    "direcaoLimite": 3584,
+    "vaultPatchMd": 3198,
+    "vaultPatchLimite": 4096,
+    "arquivosProibidosCriados": []
   }
 }
