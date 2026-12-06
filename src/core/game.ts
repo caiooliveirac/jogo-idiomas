@@ -594,7 +594,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     award(g, ensureProvenance(choice.reward))
     if (choice.rewardOnce) flag(s, choice.rewardOnce)
   }
-  if (choice.consequences) {
+  if (choice.consequences && !alreadyRewarded) {
     const consChoice = (choice.consequences.reward?.item || choice.consequences.reward?.collect) && !choice.consequences.reward.provenance
       ? { ...choice, consequences: { ...choice.consequences, reward: ensureProvenance(choice.consequences.reward) } }
       : choice
@@ -602,7 +602,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     if (consEv.length) push(g, consEv)
     s.memoryRevision++
   }
-  recordDialogCluesInDiary(g, choice, s.talking)
+  recordDialogCluesInDiary(g, choice, choice.consequences?.npcId ?? s.talking)
   for (const clue of choice.consequences?.resolveClues ?? []) s.diary = resolveDiaryEntry(s.diary, clue)
   if (choice.info) {
     if (!rewardOnly) stat(g, 'cultura', 1)

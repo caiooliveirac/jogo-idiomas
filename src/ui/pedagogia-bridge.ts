@@ -334,7 +334,7 @@ export function captureMemory(
   if (hasWorldProgress || prevWorld) {
     mem.world ??= {}
     const mergedWorldAssists: Record<string, Assist[]> = {}
-    for (const src of [prevWorld?.challengeAssists, g.state.challengeAssists]) {
+    for (const src of [prevWorld?.challengeAssists, g.state.challengeAssists, challengeAssists]) {
       if (!src) continue
       for (const [id, list] of Object.entries(src)) {
         if (list.length) mergedWorldAssists[id] = [...new Set([...(mergedWorldAssists[id] ?? []), ...list])]
@@ -386,30 +386,30 @@ export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
     ...(prevWorld?.flags.filter(f => f.startsWith('pista:')) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
   ])]
+  const theoChallenges = new Set(['strasbourg-theo-bis', 'strasbourg-theo-musica'])
+  const onlyTheo = <T>(record: Record<string, T> | undefined) =>
+    Object.fromEntries(Object.entries(record ?? {}).filter(([id]) => theoChallenges.has(id)))
   if (kept.length) {
-    const challengeId = 'strasbourg-theo-bis'
     next.progresso[key] = sanitizeCityProgress({
       flags: kept,
-      evidence: (previous?.evidence ?? []).filter(e => e.challengeId === challengeId),
-      challengeAssists: previous?.challengeAssists?.[challengeId]
-        ? { [challengeId]: previous.challengeAssists[challengeId] }
-        : {},
-      savedByChallenge: previous?.savedByChallenge[challengeId]
-        ? { [challengeId]: previous.savedByChallenge[challengeId] }
-        : {},
-      choiceReasons: previous?.choiceReasons[challengeId]
-        ? { [challengeId]: previous.choiceReasons[challengeId] }
-        : {},
+      evidence: (previous?.evidence ?? []).filter(e => theoChallenges.has(e.challengeId)),
+      challengeAssists: onlyTheo(previous?.challengeAssists),
+      savedByChallenge: onlyTheo(previous?.savedByChallenge),
+      choiceReasons: onlyTheo(previous?.choiceReasons),
     })
   } else {
     delete next.progresso[key]
   }
   if (next.world) {
     if (kept.length && prevWorld) {
+      const attemptedNodes = prevWorld.attemptedNodes?.filter(id => /^[^:]+:theo_/.test(id)) ?? []
+      const assists = onlyTheo(prevWorld.challengeAssists)
       next.world[key] = {
         flags: kept,
         completedStorylets: prevWorld.completedStorylets.filter(id => id === 'theo-encontro'),
         npcMemory: prevWorld.npcMemory.theo ? { theo: structuredClone(prevWorld.npcMemory.theo) } : {},
+        ...(attemptedNodes.length ? { attemptedNodes } : {}),
+        ...(Object.keys(assists).length ? { challengeAssists: assists } : {}),
       }
     } else {
       delete next.world[key]

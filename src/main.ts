@@ -105,6 +105,7 @@ function updateGuideBadge() {
 
 const guideCtrl = createGuideController({
   container: document.querySelector('#guia') as HTMLElement,
+  onOpen: () => stopAudio(),
   base: CANONICAL_KNOWLEDGE,
   getCityId: () => ref.current?.city.id ?? cityId,
   getLevel: () => ref.current?.state.level ?? 'A1',
@@ -319,6 +320,7 @@ function showBoard() {
     const npcId = b.dataset.boardGoto
     if (npcId) {
       const cid = cityNpcStatuses(g).find(st => st.npcId === npcId)?.challengeId
+        ?? g.city.challenges?.find(ch => ch.contexto.npc === npcId)?.id
       if (cid) choiceReasons.set(cid, boardFilterMode === 'habilidade' ? 'habilidade' : 'interesse')
       focusAndWalk(g, npcId)
     }

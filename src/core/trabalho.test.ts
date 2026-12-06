@@ -42,6 +42,18 @@ describe('rotina da padeira', () => {
 })
 
 describe('rotina da padeira no mapa real', () => {
+  it('preserva a âncora e o modelo da Frau Hug e inclui as duas shopShelves na colisão', async () => {
+    const { freiburg } = await import('../content/freiburg.ts')
+    const { freiburgMapa } = await import('../content/freiburg-mapa.ts')
+    const { furnishings, shopShelves } = await import('./ambiente.ts')
+    const hug = freiburg.npcs.find(n => n.id === 'hug')!
+    const bakery = freiburgMapa.boxes.find(b => b.name === 'Bäckerei Hug')!
+    expect(hug.at).toEqual({ x: -4.6, z: 14.0 })
+    expect(hug.modelo).toBe('frau_hug')
+    const shelves = shopShelves(bakery)
+    expect(shelves).toHaveLength(2)
+    for (const shelf of shelves) expect(furnishings(freiburgMapa)).toContainEqual(shelf)
+  })
   it('nunca entra em estante, balcão ou parede (corpo de 0,3 m)', async () => {
     const { freiburg } = await import('../content/freiburg.ts')
     const { freiburgMapa } = await import('../content/freiburg-mapa.ts')

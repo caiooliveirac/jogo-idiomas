@@ -29,6 +29,10 @@ export interface SceneStats {
   npcCount: number
   meshCount: number
   drawScope: string
+  /** Contagem provisória antes dos GLBs ou contagem de meshes visíveis em runtime. */
+  meshScope: 'fallback' | 'visible'
+  /** Instâncias de arte ambiental previstas (não draw calls nem clipes carregados). */
+  environmentModels: { marcos: number; casas: number; enfeites: number }
 }
 
 export interface View {
@@ -43,7 +47,25 @@ export interface View {
   stats(): SceneStats
 }
 
-/** Estimativa determinística de entidades/meshes da cena (sem abrir navegador nem WebGL). */
+function environmentModels(map: MapData): SceneStats['environmentModels'] {
+  return {
+    marcos: map.boxes.filter(b => b.modelo).length + map.props.filter(p => p.kind === 'fonte' && p.modelo).length,
+    casas: casario(map).length,
+    enfeites: map.enfeites?.length ?? 0,
+  }
+}
+
+/** Contagem real da árvore visível (grupos escondidos não contribuem, InstancedMesh conta uma vez). */
+export function visibleMeshCount(root: THREE.Object3D): number {
+  let count = 0
+  root.traverseVisible(obj => { if ((obj as THREE.Mesh).isMesh) count++ })
+  return count
+}
+
+/** Estimativa da cena provisória (antes dos GLBs), sem abrir navegador nem WebGL.
+ * Os modelos de marcos/casario substituem os meshes provisórios após carregar;
+ * os enfeites chegam depois. Por isso as instâncias planejadas são reportadas
+ * à parte e o meshCount real vem de view.stats(), não de uma soma de GLBs. */
 export function estimateSceneStats(map: MapData, city: CityContent, orderProps: readonly OrderSceneProp[] = []): SceneStats {
   let meshCount = 1 // ground
   if (map.street) meshCount += 1
@@ -92,6 +114,8 @@ export function estimateSceneStats(map: MapData, city: CityContent, orderProps: 
     npcCount,
     meshCount,
     drawScope: `${city.id}:${npcCount}npcs:${meshCount}meshes`,
+    meshScope: 'fallback',
+    environmentModels: environmentModels(map),
   }
 }
 
@@ -383,6 +407,7 @@ export function createView(
     scene.add(paving)
   }
   const buildings: THREE.Mesh[] = []
+  const plannedModels = environmentModels(map)
   // grupos desenhados por prédio, para o modelo pintado esconder o desenho simples quando chegar
   const desenhoPorNome = new Map<string, THREE.Group[]>()
   const desenhoPorCaixa = new Map<object, THREE.Group>()
@@ -716,15 +741,14 @@ export function createView(
       return { x: (v.x + 1) / 2 * canvas.clientWidth, y: (1 - v.y) / 2 * canvas.clientHeight, visible: Math.abs(v.z) < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 }
     },
     stats() {
-      let meshCount = 0
-      scene.traverseVisible(obj => {
-        if ((obj as THREE.Mesh).isMesh) meshCount++
-      })
+      const meshCount = visibleMeshCount(scene)
       const npcCount = npcs.length + (city.lostItem ? 1 : 0)
       return {
         npcCount,
         meshCount,
         drawScope: `${city.id}:${npcCount}npcs:${meshCount}meshes`,
+        meshScope: 'visible',
+        environmentModels: { ...plannedModels },
       }
     },
     draw(g, dt) {

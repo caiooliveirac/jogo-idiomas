@@ -359,6 +359,7 @@ type SR = { lang: string; interimResults: boolean; onresult: (e: { results: Arra
 
 export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex, ped?: HudPedagogyHooks): Hud {
   let lastShown: Line[] | null = null
+  let dialogRevision = 0
   let lastPhase = ''
   let bubbleKey = ''
   let initializedChallenges = false
@@ -391,7 +392,8 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g, currentMotifState())
     const turn = s.shown
-    const currentTurn = () => ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
+    const revision = ++dialogRevision
+    const currentTurn = () => revision === dialogRevision && ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
     box.querySelectorAll<HTMLButtonElement>('[data-dialog-leave]').forEach(b => b.onclick = () => {
       if (currentTurn()) { stopAudio(); leaveConversation(g) }
     })
@@ -482,6 +484,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     // Ações reais de profissão no diálogo (#4)
     box.querySelectorAll<HTMLButtonElement>('[data-prof-action]').forEach(b => b.onclick = () => {
       if (!currentTurn() || !npcId) return
+      stopAudio()
       triggerProfessionAction(g, b.dataset.profAction!, npcId)
       ped?.onPersist()
       ped?.onDiaryChanged?.()
@@ -493,6 +496,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       if (!currentTurn() || !npcId) return
       const q = b.dataset.npcSuggest?.trim()
       if (!q) return
+      stopAudio()
       askNpcOutOfQuest(g, npcId, q)
       ped?.onPersist()
       ped?.onDiaryChanged?.()
@@ -506,6 +510,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         const input = askForm.querySelector<HTMLInputElement>('input[name="query"]')
         const q = input?.value.trim() ?? ''
         if (!q) return
+        stopAudio()
         askNpcOutOfQuest(g, npcId, q)
         ped?.onPersist()
         ped?.onDiaryChanged?.()
@@ -514,6 +519,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     }
     box.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc], [data-npc-goto-place], [data-npc-goto-city]').forEach(b => b.onclick = () => {
       if (!currentTurn()) return
+      stopAudio()
       navigateToReference(g, { npcId: b.dataset.npcGotoNpc, place: b.dataset.npcGotoPlace, city: b.dataset.npcGotoCity })
     })
 
@@ -616,6 +622,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   return {
     syncInitialChallenges(g) {
       initializedChallenges = true
+      dialogRevision++
       lastShown = null
       lastPhase = ''
       seenChallenges.clear()

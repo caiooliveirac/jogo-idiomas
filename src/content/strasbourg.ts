@@ -97,6 +97,7 @@ const THEO_BIS_A1: Dialog = {
         ok: true,
         producoes: ['Joue une valse douce.', 'Je préfère une mélodie tranquille.'],
         set: ['theo:estilo-valsa'],
+        consequences: { unsetFlags: ['theo:estilo-alegre'] },
         next: 'theo_estreia_som',
       },
       {
@@ -105,6 +106,7 @@ const THEO_BIS_A1: Dialog = {
         ok: true,
         producoes: ['Je veux un air entraînant.', 'Joue quelque chose de vif.'],
         set: ['theo:estilo-alegre'],
+        consequences: { unsetFlags: ['theo:estilo-valsa'] },
         next: 'theo_estreia_som',
       },
       {
@@ -137,6 +139,10 @@ const THEO_BIS_A1: Dialog = {
         ok: true,
         producoes: ['C’est super, merci beaucoup.', 'J’adore ta mélodie.'],
         set: ['theo', 'theo:ouviu'],
+        consequences: {
+          npcId: 'theo', completeStorylet: 'theo-encontro', affinityDelta: 1,
+          clues: ['pista:freiburg-musica-alsacia'],
+        },
         rewardOnce: 'theo:estreia-recompensada',
         reward: { xp: 10, collect: 'cancao-alsacia', friend: 'Théo', stat: { cultura: 1 } },
         effect: 'fechar',
@@ -165,6 +171,7 @@ const THEO_BIS_A1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Encore la valse douce, merci.', 'Rejoue la mélodie tranquille.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -174,6 +181,7 @@ const THEO_BIS_A1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Change pour un air vif.', 'Je veux une surprise rythmée.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -183,6 +191,7 @@ const THEO_BIS_A1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Encore l’air vif, merci.', 'Rejoue la chanson rythmée.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -192,6 +201,7 @@ const THEO_BIS_A1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Change pour une mélodie douce.', 'Je veux une surprise tranquille.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -302,6 +312,7 @@ const THEO_BIS_A2: Dialog = {
         ok: true,
         producoes: ['Une mélodie douce pour le quai.', 'Je voudrais une valse tranquille.'],
         set: ['theo:estilo-valsa'],
+        consequences: { unsetFlags: ['theo:estilo-alegre'] },
         next: 'theo_estreia_som',
       },
       {
@@ -310,6 +321,7 @@ const THEO_BIS_A2: Dialog = {
         ok: true,
         producoes: ['Je voudrais une chanson entraînante.', 'Joue une musique vive.'],
         set: ['theo:estilo-alegre'],
+        consequences: { unsetFlags: ['theo:estilo-valsa'] },
         next: 'theo_estreia_som',
       },
       {
@@ -342,6 +354,10 @@ const THEO_BIS_A2: Dialog = {
         ok: true,
         producoes: ['C’est magnifique, à tout à l’heure.', 'Merci pour cette chanson.'],
         set: ['theo', 'theo:ouviu'],
+        consequences: {
+          npcId: 'theo', completeStorylet: 'theo-encontro', affinityDelta: 1,
+          clues: ['pista:freiburg-musica-alsacia'],
+        },
         rewardOnce: 'theo:estreia-recompensada',
         reward: { xp: 10, collect: 'cancao-alsacia', friend: 'Théo', stat: { cultura: 1 } },
         effect: 'fechar',
@@ -370,6 +386,7 @@ const THEO_BIS_A2: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Je veux encore la valse douce.', 'Rejoue le même morceau tranquille.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -379,6 +396,7 @@ const THEO_BIS_A2: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Changeons de rythme cette fois.', 'Je veux découvrir la danse vive.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -388,6 +406,7 @@ const THEO_BIS_A2: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Je veux encore la chanson entraînante.', 'Rejoue le même rythme vif.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -397,6 +416,7 @@ const THEO_BIS_A2: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Changeons de rythme avec une mélodie douce.', 'Je veux découvrir la mélodie tranquille.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -507,6 +527,7 @@ const THEO_BIS_B1: Dialog = {
         ok: true,
         producoes: ['Une mélodie paisible me plairait beaucoup.', 'Je choisis une valse douce.'],
         set: ['theo:estilo-valsa'],
+        consequences: { unsetFlags: ['theo:estilo-alegre'] },
         next: 'theo_estreia_som',
       },
       {
@@ -515,6 +536,7 @@ const THEO_BIS_B1: Dialog = {
         ok: true,
         producoes: ['J’aimerais un air rythmé.', 'Joue une danse alsacienne vive.'],
         set: ['theo:estilo-alegre'],
+        consequences: { unsetFlags: ['theo:estilo-valsa'] },
         next: 'theo_estreia_som',
       },
       {
@@ -547,6 +569,10 @@ const THEO_BIS_B1: Dialog = {
         ok: true,
         producoes: ['Bravo, ta musique est splendide.', 'J’ai vraiment aimé cette mélodie.'],
         set: ['theo', 'theo:ouviu'],
+        consequences: {
+          npcId: 'theo', completeStorylet: 'theo-encontro', affinityDelta: 1,
+          clues: ['pista:freiburg-musica-alsacia'],
+        },
         rewardOnce: 'theo:estreia-recompensada',
         reward: { xp: 10, collect: 'cancao-alsacia', friend: 'Théo', stat: { cultura: 1 } },
         effect: 'fechar',
@@ -575,6 +601,7 @@ const THEO_BIS_B1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Je reste fidèle à la valse douce.', 'Rejoue la même ambiance paisible.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -584,6 +611,7 @@ const THEO_BIS_B1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Changeons d’atmosphère avec un air entraînant.', 'Fais-moi découvrir la danse alsacienne.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -593,6 +621,7 @@ const THEO_BIS_B1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Je reste fidèle à la danse entraînante.', 'Rejoue le même tempo dynamique.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -602,6 +631,7 @@ const THEO_BIS_B1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Changeons d’atmosphère avec une mélodie apaisante.', 'Fais-moi entendre la valse douce.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {

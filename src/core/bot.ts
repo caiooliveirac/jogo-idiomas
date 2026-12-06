@@ -1,5 +1,5 @@
 // Robô que joga a aventura (T-04). Usado nos testes, no smoke headless e no vídeo (?bot=1).
-import { catchable, choose, grab, objectivePos, setTarget, visibleChoices, sayFree, type Game } from './game.ts'
+import { catchable, choose, grab, objectivePos, setTarget, visibleChoices, sayFree, walkTo, type Game } from './game.ts'
 import { dist } from './map.ts'
 
 export interface BotOptions {
@@ -49,6 +49,14 @@ export function botTick(g: Game, opt: BotOptions = {}) {
     const aim = decoy ?? real
     if (!aim) return
     if (catchable(g) === aim) return void grab(g)
+    // Depois do desvio (ou de examinar barcos errados), o alvo parado pode
+    // estar atrás de uma casa. Use a mesma rota pedestre do toque humano;
+    // não recalcular o caminho em todo tick nem atravessar a padaria.
+    if (!aim.moving) {
+      const destination = s.route.at(-1) ?? s.target
+      if (!destination || dist(destination, aim.pos) > 0.5) walkTo(g, aim.pos)
+      return
+    }
     return setTarget(g, { x: aim.pos.x + aim.dir.x * 1.2, z: aim.pos.z + aim.dir.z * 1.2 - (aim.dir.x ? 0.9 : 0) })
   }
   if (s.boat === 'fugindo' && s.flags.includes('ignorou')) {

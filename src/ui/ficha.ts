@@ -2,6 +2,7 @@
 // Mantém RPG (nível, XP, atributos, profissões com ações reais, inventário com procedência, memória por NPC e Diário)
 // explicitamente separado do perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar".
 import type { Game } from '../core/game.ts'
+import { world } from '../content/world.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
 import { STATS, fmtMoney, getItemProvenance, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
 import { PROFESSION_GUIDE } from '../core/profissoes.ts'
@@ -55,11 +56,11 @@ function formatCityLabel(city: string): string {
 
 function renderItemProvenance(
   entries: readonly ItemProvenance[] | undefined,
-  npcLabel: (id?: string) => string,
+  npcLabel: (id: string, city: string) => string,
 ): string {
   if (!entries?.length) return ''
   return entries.map(p => {
-    const who = p.npc ? npcLabel(p.npc) : ''
+    const who = p.npc ? npcLabel(p.npc, p.city) : ''
     const origin = [formatCityLabel(p.city), who].filter(Boolean).join(' · ')
     return `<span class="item-provenance"><b>Origem: ${esc(p.story)}</b>${p.note ? ` — ${esc(p.note)}` : ''}${origin ? ` <small>(${esc(origin)})</small>` : ''}</span>`
   }).join('')
@@ -88,10 +89,10 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
   const cityShort = g.city.name.split('·')[0].trim()
 
   const itemDef = (id: string) => cat.items.find(i => i.id === id)
-  const npcLabel = (id?: string) => {
-    if (!id) return ''
-    const npc = g.city.npcs.find(n => n.id === id)
-    return g.city.speakers[npc?.who ?? id] ?? id
+  const npcLabel = (id: string, cityId: string) => {
+    const city = cityId === g.city.id ? g.city : world.cities[cityId]?.content
+    const npc = city?.npcs.find(n => n.id === id)
+    return city?.speakers[npc?.who ?? id] ?? id
   }
   const items = Object.entries(h.items)
     .filter(([, n]) => n > 0)

@@ -42,11 +42,11 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-4-merge-main-21.md` (≤ 1 KB)
+## `handoffs/2026-12-06-codex-revisao-115.md` (≤ 1 KB)
 ```markdown
-- #101: merge real de `origin/main` (`020a63a`, PRs #69/#72/#76/#85–#102) em `mission/21`, sem rebase.
-- Conciliados: mundo não linear (#21: 8/4 NPCs, Guia, Diário, profissões), bis de Théo (#48: `estojo-ill`, motivos/mudo, memória única), encomendas (#47) e 3D (`heroi_ele`, `frau_hug`, `lena`, marcos, 18 casas, mosaicos, Münstermarkt, Fischerau).
-- Verificado: `npm run check` (tsc, vitest, peso, validar, escala), `npm run build` e `npm run turista` verdes.
-- Próximo passo: revisão adversarial `r3t2` antes de integrar PR #46 na `main`.
-- Pendências: vault real não sincronizado neste container; conferência visual humana no link de preview.
+- Estado: #115 revisa a árvore da #114; main 0a94c9d é ancestral real da branch local (sem push/deploy).
+- Mudou: escala de Lena 1,65 m/coluna, ruas largas, Bächle/Fischerau, protocolo; memória única do Théo, áudio, save v3, robô e rotas.
+- Verificação: matriz 384 percursos, 12 cruzamentos NPC/estojo e gates em `docs/evidencias/issue-115/`; relatório `docs/evidencias/issue-21/revisao-merge-f7639a4.md`.
+- Próximo: orquestrador preservar ancestralidade no candidato #46 e publicar preview para checagem jogável.
+- Pendências: vault sem acesso de escrita; arte/animações, mudo, Guia/Diário, ergonomia e FPS em aparelho real.
 ```
