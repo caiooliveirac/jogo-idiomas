@@ -126,6 +126,12 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
   const base = newHero(city)
   if (!h || typeof h !== 'object' || Array.isArray(h)) return base
   const itemProvenance = normalizeProvenanceMap(h.itemProvenance)
+  const rawElo = h.elo && typeof h.elo === 'object' && !Array.isArray(h.elo) ? h.elo : undefined
+  const elo = rawElo ? {
+    pontos: countMap(rawElo.pontos),
+    dia: typeof rawElo.dia === 'string' ? rawElo.dia : '',
+    cenas: stringIds(rawElo.cenas),
+  } : undefined
   return {
     level: Math.max(1, finiteCount(h.level, 1)),
     xp: finiteCount(h.xp),
@@ -139,6 +145,7 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
     collection: stringIds(h.collection),
     city: typeof h.city === 'string' && h.city.trim() ? h.city : city,
     ...(itemProvenance ? { itemProvenance } : {}),
+    ...(elo ? { elo } : {}),
   }
 }
 
