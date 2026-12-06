@@ -635,6 +635,33 @@
     0,
     0.005
    ]
+  },
+  "Idle_6": {
+   "rostoGraus": 18.7,
+   "pesGraus": 48.4,
+   "separacaoPernas": 0.172,
+   "peMaisBaixoM": [
+    0,
+    0.001
+   ]
+  },
+  "Idle_8": {
+   "rostoGraus": 41,
+   "pesGraus": 72.7,
+   "separacaoPernas": 0.274,
+   "peMaisBaixoM": [
+    -0.002,
+    -0.001
+   ]
+  },
+  "Idle_02": {
+   "rostoGraus": 10.6,
+   "pesGraus": 40.9,
+   "separacaoPernas": 0.236,
+   "peMaisBaixoM": [
+    -0.008,
+    -0.007
+   ]
   }
  },
  "homem": {

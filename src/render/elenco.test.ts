@@ -80,12 +80,16 @@ describe('elenco: escala, passo e gestos', () => {
       for (const pac of elenco[id].clipes) {
       const ref = referencia[pac.split('/')[1]]
       Object.assign(todos, ref)
-      const nomes = Object.keys(ref)
+      // só os clipes que este personagem usa (o pacote é compartilhado)
+      const usados = new Set(Object.values(elenco[id].gestos as Record<string, string[]>).flat())
+      const nomes = Object.keys(ref).filter(n => usados.has(n))
+      if (!nomes.length) continue
       const r = await postura(elenco[id].modelo, pac, nomes) as Record<string, Medida>
       for (const n of nomes) {
         const a = ref[n], b = r[n]
-        // clipe que já vira o rosto para o lado (> 60°) mede com mais ruído: folga maior
-        expect(Math.abs(b.rostoGraus - a.rostoGraus), `${n} rosto ${a.rostoGraus}→${b.rostoGraus}`).toBeLessThanOrEqual(a.rostoGraus > 60 ? 45 : 20)
+        // rosto: clipe que já vira o rosto para o lado (> 60°) mede com mais ruído; olhando para baixo (> 90°,
+        // ex.: curvar para inspecionar) a direção horizontal da cabeça não se define e não entra
+        if (a.rostoGraus <= 90) expect(Math.abs(b.rostoGraus - a.rostoGraus), `${n} rosto ${a.rostoGraus}→${b.rostoGraus}`).toBeLessThanOrEqual(a.rostoGraus > 60 ? 45 : 20)
         expect(b.separacaoPernas, `${n} pernas`).toBeGreaterThanOrEqual(a.separacaoPernas * 0.6)
         expect(b.peMaisBaixoM[0], `${n} afunda`).toBeGreaterThanOrEqual(Math.min(-0.02, a.peMaisBaixoM[0] - 0.01))
         expect(b.peMaisBaixoM[1], `${n} flutua`).toBeLessThanOrEqual(a.peMaisBaixoM[1] + 0.03)
