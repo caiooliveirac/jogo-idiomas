@@ -1023,6 +1023,7 @@ export function createView(
       amb.seguirSol(player.position)
       if (!lampioesRegistrados) { lampioesRegistrados = true; streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) }) }
       amb.tempo()
+      amb.animar(dt, player.position, rig.camera)
 
       // jogador (compartilhado entre rua e interior; evita salto de velocidade no quadro da troca)
       const antes = player.position.clone()

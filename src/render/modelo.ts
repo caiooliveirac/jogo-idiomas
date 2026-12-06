@@ -101,6 +101,23 @@ export function medirPasso(o: THREE.Object3D, mixer: THREE.AnimationMixer, acao:
 /** Clipes já transferidos, por modelo/altura/fonte/clipe: clones do mesmo modelo reusam (figurantes). */
 const clipesProntos = new Map<string, THREE.AnimationClip>()
 
+let sombraMat: THREE.MeshBasicMaterial | null = null
+/** Gradiente radial escuro e transparente, compartilhado por todos os personagens. */
+function materialSombraContato() {
+  if (sombraMat) return sombraMat
+  let tex: THREE.Texture
+  if (typeof document !== 'undefined') {
+    const c = document.createElement('canvas'); c.width = c.height = 64
+    const g = c.getContext('2d')!
+    const r = g.createRadialGradient(32, 32, 2, 32, 32, 31)
+    r.addColorStop(0, 'rgba(0,0,0,0.85)'); r.addColorStop(0.55, 'rgba(0,0,0,0.35)'); r.addColorStop(1, 'rgba(0,0,0,0)')
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64)
+    tex = new THREE.CanvasTexture(c)
+  } else tex = new THREE.Texture()
+  sombraMat = new THREE.MeshBasicMaterial({ map: tex, color: '#2a2030', transparent: true, opacity: 0.55, depthWrite: false })
+  return sombraMat
+}
+
 export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[]): Promise<Ator | null> {
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
   const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
@@ -114,6 +131,10 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   o.scale.multiplyScalar(altura / (box.max.y - box.min.y || 1))
   root.updateMatrixWorld(true)
   o.position.y -= new THREE.Box3().setFromObject(o).min.y
+  // sombra de contato: mancha macia sob os pés (a sombra do sol some à noite e sob toldos)
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(altura * 0.6, altura * 0.6), materialSombraContato())
+  blob.rotation.x = -Math.PI / 2; blob.position.y = 0.012; blob.renderOrder = 1; blob.name = 'sombra-contato'
+  root.add(blob)
 
   if (mao) {
     let bone: THREE.Bone | null = null

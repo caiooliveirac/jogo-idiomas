@@ -43,7 +43,7 @@ vi.mock('./ambiente.ts', async () => {
   const three = await vi.importActual<typeof THREE>('three')
   return {
     montarAmbiente: (renderer: { render: (s: THREE.Scene, c: THREE.Camera) => void }, scene: THREE.Scene, _rua: THREE.Object3D, camera: THREE.Camera) =>
-      ({ seguirSol() {}, resize() {}, tempo() {}, registrarLampiao() {}, render() { renderer.render(scene, camera) } }),
+      ({ seguirSol() {}, resize() {}, tempo() {}, animar() {}, registrarLampiao() {}, render() { renderer.render(scene, camera) } }),
     texturaChao: () => new three.Texture(),
     materialAgua: () => new three.MeshPhysicalMaterial({ normalMap: new three.Texture(), clearcoatNormalMap: new three.Texture() }),
     correnteza() {},
