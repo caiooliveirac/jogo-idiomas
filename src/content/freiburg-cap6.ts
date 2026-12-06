@@ -76,6 +76,7 @@ const capitulo = (n: Level): Dialog => ({
   sommer_c2: {
     lines: [
       { who: 'sommer', de: porNivel(n, 'Heute bauen wir ein Boot. Für Sie!', 'Heute bauen wir Ihr eigenes Boot.', 'Heute fangen wir mit Ihrem eigenen Boot an. Ein Schritt pro Tag.'), pt: 'Hoje começamos o seu próprio barco. Um passo por dia.' },
+      { who: 'sommer', de: porNivel(n, 'Ohne Kaffee arbeite ich nicht!', 'Ohne Kaffee kann ich nicht arbeiten.', 'Ohne meinen Kaffee am Morgen kann ich nicht arbeiten, wissen Sie.'), pt: 'Sem café eu não trabalho!' },
       { who: 'sommer', de: porNivel(n, 'Was machen wir zuerst?', 'Was machen wir zuerst?', 'Erinnern Sie sich? Was machen wir zuerst?'), pt: 'O que fazemos primeiro?' },
     ],
     choices: [

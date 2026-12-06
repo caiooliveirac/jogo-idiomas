@@ -107,6 +107,15 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    id: 'stempelkarte', titulo: 'Cartão da padaria', abre: 'hug:stammkunde', paralelo: true,
+    etapas: [
+      { feito: [], objetivo: 'Carimbo 1 (presente da casa)' },
+      { feito: [], objetivo: 'Carimbo 2 (presente da casa)' },
+      ...[1, 2, 3, 4, 5, 6, 7].map(i => ({ feito: `n:hug:dia@:${i}`, objetivo: `Carimbo ${i + 2}: uma manhã ou tarde no balcão`, onde: 'Bäckerei Hug' })),
+      { feito: 'n:hug:dia@:8', objetivo: 'Carimbo 10: Nusszopf por conta da casa', onde: 'Bäckerei Hug' },
+    ],
+  },
+  {
     id: 'carimbos', titulo: 'Carimbos do caderno', abre: 'wanderbuch', paralelo: true,
     etapas: [
       { feito: 'wanderbuch:ganho', objetivo: 'Joris, o carpinteiro em andança' },

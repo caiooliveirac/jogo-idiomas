@@ -81,6 +81,7 @@ const A1: Dialog = {
       { who: 'mia', de: 'Hallo! Ich baue ein Boot. Für Samstag!', pt: 'Oi! Estou fazendo um barco. Para sábado!' },
       { who: 'mia', de: 'Papa hat das Wasser schnell gemacht!', pt: 'O papai deixou a água rápida. Ops!', if: 'pista:schieber' },
       { who: 'mia', de: 'Du hast ein Wanderbuch! Wie Joris!', pt: 'Você tem um caderno de viagem! Igual ao Joris!', if: 'wanderbuch' },
+      { who: 'mia', de: 'Ich liebe Äpfel!', pt: 'Eu amo maçã!' },
     ],
     choices: [
       { de: 'Wie heißt das Boot?', pt: 'Como o barco se chama?', ok: true, info: true, reply: [{ who: 'mia', de: 'Freitag! Mein Boot heißt immer Freitag.', pt: 'Sexta-feira! Todos os meus barcos se chamam Sexta-feira.' }] },
@@ -165,6 +166,7 @@ const A2: Dialog = {
       { who: 'mia', de: 'Hallo! Ich baue ein Boot für das Rennen am Samstag!', pt: 'Oi! Estou fazendo um barco para a corrida de sábado!' },
       { who: 'mia', de: 'Papa hat das Wasser schneller gemacht. Deshalb war das Boot so schnell!', pt: 'O papai deixou a água mais rápida. Por isso o barco estava tão rápido!', if: 'pista:schieber' },
       { who: 'mia', de: 'Du hast ein Wanderbuch! Genau wie Joris!', pt: 'Você tem um caderno de viagem! Igualzinho ao Joris!', if: 'wanderbuch' },
+      { who: 'mia', de: 'Weißt du was? Ich liebe Äpfel!', pt: 'Sabe de uma coisa? Eu amo maçã!' },
     ],
     choices: [
       { de: 'Wie heißt dein Boot?', pt: 'Como se chama o seu barco?', ok: true, info: true, reply: [{ who: 'mia', de: 'Freitag! Mein Boot heißt immer Freitag. Freitag ist der beste Tag.', pt: 'Sexta-feira! Todos os meus barcos se chamam Sexta-feira. Sexta é o melhor dia.' }] },

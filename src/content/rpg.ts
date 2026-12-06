@@ -73,6 +73,8 @@ export const rpg: RpgCatalog = {
     { id: 'elo-fr-mestre', name: 'Pokal · Mestre (français)', pt: 'troféu do elo Mestre em francês', kind: 'lembranca' },
     { id: 'elo-fr-grao-mestre', name: 'Pokal · Grão-Mestre (français)', pt: 'troféu do elo Grão-Mestre em francês', kind: 'lembranca' },
     { id: 'elo-fr-desafiante', name: 'Pokal · Desafiante (français)', pt: 'troféu do elo Desafiante em francês', kind: 'lembranca' },
+    { id: 'medalha-stempelkarte', name: 'Medaille · Volle Karte', pt: 'medalha: o cartão de carimbos da padaria cheio', kind: 'lembranca' },
+    { id: 'medalha-gemerkt', name: 'Medaille · Gut zugehört', pt: 'medalha: você lembrou do que um morador gosta', kind: 'lembranca' },
     { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
   ],
   // Medalhas de surpresa (vault specs/elos-e-conquistas.md): nunca anunciadas antes; a condição é o que o herói fez.
@@ -85,6 +87,8 @@ export const rpg: RpgCatalog = {
     { id: 'eigenes-boot', nome: 'Mein eigenes Boot', pt: 'o seu próprio barco, feito em três dias', quando: 'boot:fertig' },
     { id: 'gastgeber', nome: 'Gastgeber', pt: 'de turista a anfitrião: você contou a lenda do Bächle', quando: 'temporada:anfitriao' },
     { id: 'du', nome: 'Das Du', pt: 'a Frau Hug ofereceu o "du"', quando: 'hug:du' },
+    { id: 'stempelkarte', nome: 'Volle Karte', pt: 'o cartão de carimbos da padaria cheio', quando: 'hug:karte-voll' },
+    { id: 'gemerkt', nome: 'Gut zugehört', pt: 'você lembrou do que um morador gosta', quando: 'sommer:kaffee' },
     { id: 'rhein', nome: 'Über den Rhein', pt: 'a carta do Joris entregue do outro lado do Reno', quando: 'pista:henri' },
   ],
 }

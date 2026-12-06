@@ -291,3 +291,41 @@ describe('capítulo 6: o que volta toda semana e o que se constrói em dias', ()
     expect(visibleChoices(g).map(c => c.de)).toEqual(expect.arrayContaining(['Mit Milch, bitte.', 'Ohne Milch, bitte.']))
   })
 })
+
+describe('capítulo 7: cartão de carimbos, boas-vindas e presente lembrado', () => {
+  const dia = (d: number, h = 9) => new Date(2026, 11, d, h, 0).getTime()
+
+  it('cartão da padaria: começa com 2, cada dia no balcão carimba e o 10º dá um Nusszopf', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(7), relogio: dia(7) }, rpg)
+    g.state.flags.push('padaria', 'hug:stammkunde')
+    noBalcao(g)
+    expect(falas(g)).toContain('Zwei Stempel sind schon drauf')
+    exitInterior(g)
+    for (let d = 1; d <= 8; d++) g.state.flags.push(`hug:dia@2026-11-${String(d).padStart(2, '0')}`)
+    const antes = g.state.hero.items.nusszopf ?? 0
+    noBalcao(g)
+    expect(g.state.node).toBe('hug_karte')
+    choose(g, visibleChoices(g).find(c => c.de.startsWith('Vielen Dank'))!)
+    expect(g.state.hero.items.nusszopf).toBe(antes + 1)
+    expect(g.state.hero.collection).toContain('medalha-stempelkarte')
+  })
+
+  it('boas-vindas de quem sumiu dias reais (não do relógio do jogo), sem cobrança', () => {
+    const volta = newGame(freiburg, freiburgMapa, 'A2', { now: dia(12), relogio: dia(7), ultimaSessao: dia(7) }, rpg)
+    expect(volta.state.ausenciaDias).toBe(5)
+    expect(has(volta.state, 'ausente:3')).toBe(true)
+    const seguida = newGame(freiburg, freiburgMapa, 'A2', { now: dia(7, 11), relogio: dia(9), ultimaSessao: dia(7) }, rpg)
+    expect(has(seguida.state, 'ausente:3')).toBe(false)
+  })
+
+  it('presente lembrado: a Mia disse que ama maçã; levar uma, outro dia, sai do inventário e ela lembra', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(8) }, rpg)
+    g.state.flags.push('mia:c1', 'hoffmann:c1')
+    chegar(g, 'mia')
+    expect(g.state.node).toBeNull() // sem maçã, nada
+    g.state.hero.items.apfel = 1
+    conversar(g, 'mia', de => de.startsWith('Ich habe einen Apfel'))
+    expect(g.state.hero.items.apfel).toBe(0)
+    expect(g.state.flags).toContain('mia:apfel')
+  })
+})

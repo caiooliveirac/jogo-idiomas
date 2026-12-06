@@ -457,6 +457,7 @@ function start(level: Level) {
       orders: bot ? undefined : saved.orders,
       interiors: bot ? undefined : saved.interiors?.[cityId],
       relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
+      ultimaSessao: bot ? undefined : saved.ultimaSessao,
       now: Date.now(),
     },
     rpg,

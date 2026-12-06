@@ -257,12 +257,12 @@ export interface InteriorValidationResult {
   errors: InteriorValidationIssue[]
 }
 
-type FlagState = Pick<State, 'flags'> & Partial<Pick<State, 'clockBase' | 'jogoBase' | 't' | 'profile' | 'hero'>>
+type FlagState = Pick<State, 'flags'> & Partial<Pick<State, 'clockBase' | 'jogoBase' | 't' | 'profile' | 'hero' | 'ausenciaDias'>>
 
 const hasOneFlag = (state: FlagState, f: string) => {
   if (state.flags.includes(f)) return true
   if (ehFlagDeElo(f)) return Boolean(flagDeElo(state, f))
-  if (ehContagem(f)) return Boolean(flagDeContagem(state.flags, state.hero, agoraJogo(state), f))
+  if (ehContagem(f)) return Boolean(flagDeContagem(state.flags, state.hero, state.ausenciaDias, f))
   if (typeof state.clockBase === 'number' && ehRelogio(f)) {
     return relogio(agoraJogo(state)).includes(f)
   }

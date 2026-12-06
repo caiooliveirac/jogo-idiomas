@@ -279,6 +279,8 @@ export interface SavedState {
   interiors?: Record<string, SavedCityInteriors>
   /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
   relogio?: number
+  /** Instante real em que a última sessão foi salva (boas-vindas depois de sumir). */
+  ultimaSessao?: number
 }
 
 export interface SaveInput {
@@ -298,6 +300,8 @@ export interface SaveInput {
   interiors?: Record<string, SavedCityInteriors>
   /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
   relogio?: number
+  /** Instante real em que a última sessão foi salva (boas-vindas depois de sumir). */
+  ultimaSessao?: number
 }
 
 export interface MigrateOptions {
@@ -958,6 +962,7 @@ export function saveV(input: SaveInput): string {
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
     ...interiorsField(input.interiors),
     ...relogioField(input.relogio),
+    ...(Number.isFinite(Number(input.ultimaSessao)) && Number(input.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(input.ultimaSessao)) } : {}),
   }
   return JSON.stringify(payload)
 }
@@ -1041,7 +1046,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   }
   const orders = normalizeOrdersMap(obj.orders)
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
-  const persistedInteriorsField = { ...interiorsField(obj.interiors), ...relogioField(obj.relogio) }
+  const persistedInteriorsField = { ...interiorsField(obj.interiors), ...relogioField(obj.relogio), ...(Number.isFinite(Number(obj.ultimaSessao)) && Number(obj.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(obj.ultimaSessao)) } : {}) }
 
   if (version < 2) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos

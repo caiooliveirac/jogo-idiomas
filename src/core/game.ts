@@ -95,6 +95,8 @@ export interface State {
   clockBase: number
   /** Instante do mundo no início da sessão (ms de calendário); o mundo anda 12× (core/tempo.ts). */
   jogoBase: number
+  /** Dias reais desde a sessão anterior (boas-vindas `ausente:N`); 0 na primeira. */
+  ausenciaDias: number
   /** Pista de identificação efetivamente apresentada, não só a conclusão do resgate. */
   boatCue: boolean
   /** Mudanças persistíveis, inclusive quando não há eventos de XP. */
@@ -136,6 +138,8 @@ export interface Memory {
   now?: number
   /** Relógio do mundo salvo (ms de calendário do jogo); sem ele, começa em `now`. */
   relogio?: number
+  /** Instante real da sessão anterior (para as boas-vindas de quem sumiu). */
+  ultimaSessao?: number
 }
 
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
@@ -199,13 +203,13 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, jogoBase: memory.relogio ?? clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, jogoBase: memory.relogio ?? clockBase, ausenciaDias: memory.ultimaSessao && clockBase > memory.ultimaSessao ? Math.floor((clockBase - memory.ultimaSessao) / 86_400_000) : 0, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
     },
   }
 }
 
-const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(mundo(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f))) || (ehContagem(f) && Boolean(flagDeContagem(s.flags, s.hero, mundo(s), f)))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(mundo(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f))) || (ehContagem(f) && Boolean(flagDeContagem(s.flags, s.hero, s.ausenciaDias, f)))
 const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))

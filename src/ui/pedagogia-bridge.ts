@@ -254,6 +254,7 @@ export function captureMemory(
   if (Object.keys(orders).length > 0) mem.orders = orders
   else delete mem.orders
   mem.relogio = agoraJogo(g.state)
+  mem.ultimaSessao = g.state.clockBase + Math.round(g.state.t * 1000)
   const cityInteriors = captureCityInteriors(g)
   if (cityInteriors) {
     mem.interiors ??= {}
