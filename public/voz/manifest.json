@@ -24,6 +24,11 @@
       "id": "jNcIGmn4T3ZFrZDsIroj",
       "name": "(biblioteca, Alex Vox, jovem)",
       "role": "menino"
+    },
+    "yilmaz": {
+      "id": "otF9rqKzRHFgfwf6serQ",
+      "name": "(voz da Frau Yilmaz no jogo antigo)",
+      "role": "Frau Yilmaz, feirante de frutas, ~40 anos"
     }
   },
   "clips": [
@@ -4524,6 +4529,66 @@
       "scene": "B1 wie_bitte",
       "de": "Wie meinst du das? Sag es noch mal anders.",
       "pt": "Como assim? Diz de outro jeito."
+    },
+    {
+      "id": "yilmaz-7qsvv6",
+      "file": "yilmaz-7qsvv6.mp3",
+      "voice": "yilmaz",
+      "scene": "aoPassar yilmaz",
+      "de": "Frisches Obst, frisches Gemüse! Was darf’s denn sein? Heute gibt es Erdbeeren aus der Pfalz.",
+      "pt": "Fruta fresca, verdura fresca! O que vai ser? Hoje tem morango do Palatinado.",
+      "bytes": 103278,
+      "sha256": "4d58c6077f5893ccaca80b26f473a05bd0ff35d576988d44093a8a3e1d80f8f3",
+      "origem": "acervo:voz-de-yilmaz-hallo",
+      "voice_id": "otF9rqKzRHFgfwf6serQ"
+    },
+    {
+      "id": "yilmaz-za7y3t",
+      "file": "yilmaz-za7y3t.mp3",
+      "voice": "yilmaz",
+      "scene": "aoPassar yilmaz",
+      "de": "Schönen Tag noch! Und bis Samstag!",
+      "pt": "Tenha um bom dia! E até sábado!",
+      "bytes": 48526,
+      "sha256": "806c5fd0f53eb731d671a18849d6b20e9fa324abe6db1730945e07310c246ffd",
+      "origem": "acervo:voz-de-yilmaz-tschuess",
+      "voice_id": "otF9rqKzRHFgfwf6serQ"
+    },
+    {
+      "id": "passant-100m2cr",
+      "file": "passant-100m2cr.mp3",
+      "voice": "passant",
+      "scene": "aoPassar passant",
+      "de": "Ich wohne in einer kleinen Wohnung in der Nähe vom Bahnhof.",
+      "pt": "Moro num apartamento pequeno perto da estação.",
+      "bytes": 71921,
+      "sha256": "ca6616701994bd4723590c614fa477f9f6f6cf0af75ba22804a7ca3bc30844a6",
+      "origem": "acervo:voz-de-01-wohnung",
+      "voice_id": "Seca2SXp7hIZ3wdrjhWc"
+    },
+    {
+      "id": "passant-19j0422",
+      "file": "passant-19j0422.mp3",
+      "voice": "passant",
+      "scene": "aoPassar passant",
+      "de": "Die Straße ist nass, und der Fluss führt viel mehr Wasser als gestern.",
+      "pt": "A rua está molhada, e o rio está com bem mais água do que ontem.",
+      "bytes": 88640,
+      "sha256": "65fa2d38e27a09129f12627c1c1cfdb78a2d78796e7c7902873571b4f25f616b",
+      "origem": "acervo:voz-de-02-strasse",
+      "voice_id": "Seca2SXp7hIZ3wdrjhWc"
+    },
+    {
+      "id": "passant-1c78hmr",
+      "file": "passant-1c78hmr.mp3",
+      "voice": "passant",
+      "scene": "aoPassar passant",
+      "de": "Das Krankenhaus liegt hinter dem Bahnhof, neben der alten Apotheke.",
+      "pt": "O hospital fica atrás da estação, ao lado da farmácia antiga.",
+      "bytes": 82370,
+      "sha256": "e3f99269e12d6b1ba2ecc7bbcea92be9bd9b351c244366f2da18e561f7ba62d0",
+      "origem": "acervo:voz-de-03-krankenhaus",
+      "voice_id": "Seca2SXp7hIZ3wdrjhWc"
     }
   ]
 }

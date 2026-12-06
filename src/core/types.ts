@@ -13,6 +13,9 @@ export type FlagCond = string | readonly string[]
 /** Uma fala. `if` mostra só com a(s) flag(s); `'!x'` só sem ela. */
 export interface Line { who: Speaker; de: string; pt: string; if?: FlagCond; pista?: boolean }
 
+/** Fala solta que o jogador ouve ao passar perto de `npc` (sem abrir diálogo). Ex.: áudio já pago do acervo. */
+export interface AmbientLine extends Line { npc: string }
+
 export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
 
 export interface Choice {
@@ -161,4 +164,6 @@ export interface CityContent {
   fios?: Fio[]
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
   challenges?: ChallengeDef[]
+  /** Falas ouvidas ao passar perto de um morador, em rodízio, no máximo uma a cada AMBIENT_GAP s. */
+  aoPassar?: AmbientLine[]
 }
