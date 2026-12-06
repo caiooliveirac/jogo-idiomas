@@ -275,7 +275,7 @@ export interface SavedState {
   diary?: { v: 1; entries: unknown[] }
   /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
   orders?: Record<string, OrderProgress>
-  /** Estado persistido dos interiores por cidade (interior ativo, visitados e fixtures inspecionadas). */
+  /** Estado persistido de interiores por cidade (sessão ativa, visitados e fixtures inspecionadas). */
   interiors?: Record<string, SavedCityInteriors>
 }
 
@@ -938,7 +938,6 @@ export function saveV(input: SaveInput): string {
   const progresso = normalizeProgressMap(input.progresso)
   const world = input.world ? normalizeSavedWorldMap(input.world) : {}
   const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
-  const interiors = input.interiors ? normalizeInteriorsMap(input.interiors) : {}
   const payload: SavedState = {
     v: SAVE_VERSION,
     visitas: Math.max(0, Math.floor(Number(input.visitas) || 0)),
@@ -953,9 +952,14 @@ export function saveV(input: SaveInput): string {
     ...(Object.keys(world).length > 0 ? { world } : {}),
     ...diaryField(input.diary),
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
-    ...(Object.keys(interiors).length > 0 ? { interiors } : {}),
+    ...interiorsField(input.interiors),
   }
   return JSON.stringify(payload)
+}
+
+function interiorsField(raw: unknown): Pick<SavedState, 'interiors'> {
+  const interiors = normalizeInteriorsMap(raw)
+  return Object.keys(interiors).length > 0 ? { interiors } : {}
 }
 
 function diaryField(raw: unknown): Pick<SavedState, 'diary'> {
@@ -1027,8 +1031,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   }
   const orders = normalizeOrdersMap(obj.orders)
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
-  const interiors = normalizeInteriorsMap(obj.interiors)
-  const interiorsField = Object.keys(interiors).length > 0 ? { interiors } : {}
+  const persistedInteriorsField = interiorsField(obj.interiors)
 
   if (version < 2) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos
@@ -1087,7 +1090,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField, ...interiorsField }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField, ...persistedInteriorsField }
   }
 
   const vocab = obj.vocab
@@ -1096,5 +1099,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField, ...interiorsField }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField, ...persistedInteriorsField }
 }

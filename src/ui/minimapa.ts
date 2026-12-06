@@ -1,8 +1,8 @@
-// Minimapa reaproveitável: desenha qualquer MapData, girado igual à câmera (o que está em cima na tela
-// está em cima no minimapa). Tocar nele manda o herói andar até lá.
+// Minimapa reaproveitável: desenha qualquer MapData ou interior ativo, girado igual à câmera
+// (o que está em cima na tela está em cima no minimapa). Tocar nele manda o herói andar até lá.
 import type { Game } from '../core/game.ts'
 import { objectivePos, setTarget } from '../core/game.ts'
-import { activeInterior, interiorsForCity } from '../core/interiores.ts'
+import { activeInterior, interiorBounds, interiorNpcPosition } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
 
 export function createMinimap(
@@ -31,7 +31,7 @@ export function createMinimap(
     const { map: m, state: s } = g
     const W = canvas.width, H = canvas.height
     const inside = activeInterior(g)
-    const b = inside ? inside.bounds : m.bounds
+    const b = inside ? interiorBounds(inside) : m.bounds
     const corners = [{ x: b.minX, z: b.minZ }, { x: b.maxX, z: b.minZ }, { x: b.minX, z: b.maxZ }, { x: b.maxX, z: b.maxZ }].map(toScreen)
     const minX = Math.min(...corners.map(c => c.x)), maxX = Math.max(...corners.map(c => c.x))
     const minY = Math.min(...corners.map(c => c.y)), maxY = Math.max(...corners.map(c => c.y))
@@ -53,8 +53,8 @@ export function createMinimap(
     ctx.clearRect(0, 0, W, H)
 
     if (inside) {
-      ctx.fillStyle = inside.floorColor
-      ctx.strokeStyle = '#5c4936'
+      ctx.fillStyle = inside.theme.floorColor
+      ctx.strokeStyle = inside.theme.trimColor ?? '#5c4936'
       ctx.lineWidth = 4
       ctx.beginPath()
       for (const [i, c] of [{ x: b.minX, z: b.minZ }, { x: b.maxX, z: b.minZ }, { x: b.maxX, z: b.maxZ }, { x: b.minX, z: b.maxZ }].entries()) {
@@ -66,14 +66,15 @@ export function createMinimap(
       ctx.fill()
       ctx.stroke()
 
-      for (const o of inside.solids) {
-        ctx.fillStyle = o.color
+      for (const fx of inside.fixtures) {
+        if (fx.solid === false) continue
+        ctx.fillStyle = fx.color ?? inside.theme.woodColor
         ctx.beginPath()
         const pts = [
-          { x: o.x - o.w / 2, z: o.z - o.d / 2 },
-          { x: o.x + o.w / 2, z: o.z - o.d / 2 },
-          { x: o.x + o.w / 2, z: o.z + o.d / 2 },
-          { x: o.x - o.w / 2, z: o.z + o.d / 2 },
+          { x: fx.x - fx.w / 2, z: fx.z - fx.d / 2 },
+          { x: fx.x + fx.w / 2, z: fx.z - fx.d / 2 },
+          { x: fx.x + fx.w / 2, z: fx.z + fx.d / 2 },
+          { x: fx.x - fx.w / 2, z: fx.z + fx.d / 2 },
         ]
         pts.forEach((c, i) => { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) })
         ctx.closePath()
@@ -82,13 +83,14 @@ export function createMinimap(
 
       // Porta de saída destacada
       ringedDot(inside.exit.at, '#2f7d49', '#fff8e6', 5.2)
-      // Fixtures interativos (encomenda vs inspeção)
+      // Fixtures interativas (encomenda vs inspeção)
       for (const fx of inside.fixtures) {
-        ringedDot(fx.at, fx.kind === 'order' ? '#5d478b' : '#d98a24', '#fff8e6', 4.0)
+        if (!fx.interaction) continue
+        ringedDot({ x: fx.x, z: fx.z }, fx.interaction.kind === 'order' ? '#5d478b' : '#d98a24', '#fff8e6', 4.0)
       }
-      // NPCs internos
+      // NPCs internos na posição viva de rotina
       for (const npc of inside.npcs) {
-        ringedDot(npc.at, '#7a4e7e', '#fff8e6', 4.6)
+        ringedDot(interiorNpcPosition(npc, s.hugWork).pos, npc.color || '#7a4e7e', '#fff8e6', 4.6)
       }
       dot(s.player, '#ffffff', 5.0); dot(s.player, '#3d6fb0', 3.5)
       return
@@ -115,8 +117,8 @@ export function createMinimap(
       ringedDot(sp.at, '#d98a24', '#fff8e6', 4.2)
     }
     // Marcadores discretos para portais de estabelecimentos abertos na rua
-    for (const portal of interiorsForCity(g.city.id)) {
-      ringedDot(portal.portal.at, '#b8432f', '#fff8e6', 3.2)
+    for (const interior of m.interiors ?? []) {
+      ringedDot(interior.portal.at, '#b8432f', '#fff8e6', 3.2)
     }
     for (const pt of orderPoints) dot(pt, '#5d478b', 3.4)
     for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }

@@ -1,6 +1,7 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
 import { clipId } from './clip.ts'
+import { validateInteriorDef } from './interiores.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
@@ -520,6 +521,18 @@ function validateCity(
       errors.push({ scope, code: 'spot-inside-box', message: `Ponto "${spot.id}" está dentro de um prédio ou fora do mapa` })
     } else if (!hasWalkableApproach(map, spot.at)) {
       errors.push({ scope, code: 'spot-unreachable', message: `Ponto "${spot.id}" não possui ponto caminhável ao alcance de interação` })
+    }
+  }
+  const seenInteriors = new Set<string>()
+  for (const interior of map.interiors ?? []) {
+    const iScope = `${scope}:interior:${interior.id || 'sem-id'}`
+    if (interior.id && seenInteriors.has(interior.id)) {
+      errors.push({ scope: iScope, code: 'interior-duplicate', message: `interior duplicado em ${cityId}: "${interior.id}"` })
+    }
+    if (interior.id) seenInteriors.add(interior.id)
+    const iRes = validateInteriorDef(interior, map, city)
+    for (const issue of iRes.errors) {
+      errors.push({ scope: iScope, code: issue.code, message: issue.message })
     }
   }
 

@@ -4,7 +4,7 @@ import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices,
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeInterior, interiorLabels, nearbyInteriorAction, nearbyPortal,
-  type InteriorActionMatch, type InteriorPortalMatch,
+  type NearbyInteriorAction, type NearbyPortalMatch,
 } from '../core/interiores.ts'
 import { renderInteriorBannerHtml } from './interior.ts'
 import type { Level, Line } from '../core/types.ts'
@@ -243,8 +243,8 @@ export interface HudPedagogyHooks {
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
   onOpenOrder?: (match: NearbyOrderMatch) => void
-  onEnterInterior?: (portal: InteriorPortalMatch) => void
-  onInteriorAction?: (action: InteriorActionMatch) => void
+  onEnterInterior?: (portal: NearbyPortalMatch) => void
+  onInteriorAction?: (action: NearbyInteriorAction) => void
   onExitInterior?: () => void
 }
 
@@ -272,8 +272,8 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   let activeNearbyOrder: NearbyOrderMatch | null = null
-  let activeNearbyPortal: InteriorPortalMatch | null = null
-  let activeInteriorAct: InteriorActionMatch | null = null
+  let activeNearbyPortal: NearbyPortalMatch | null = null
+  let activeInteriorAct: NearbyInteriorAction | null = null
   let lastBannerInteriorId = ''
 
   $('#acao').onclick = () => {
@@ -501,8 +501,8 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const btn = $('#acao')
       btn.hidden = !c && !nearAct && !nearPortal && !nearOrder
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
-      else if (nearAct) btn.textContent = nearAct.actionLabel
-      else if (nearPortal) btn.textContent = nearPortal.actionLabel
+      else if (nearAct) btn.textContent = nearAct.label
+      else if (nearPortal) btn.textContent = nearPortal.label
       else if (nearOrder) btn.textContent = nearOrder.actionLabel
 
       const banner = document.querySelector<HTMLElement>('#interior-banner')
@@ -560,7 +560,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
       const tags: [string, string, { x: number; z: number }, number, boolean][] = []
       if (inside) {
-        for (const lbl of interiorLabels(inside)) {
+        for (const lbl of interiorLabels(inside, s.hugWork)) {
           tags.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
         }
       } else {

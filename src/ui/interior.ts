@@ -5,17 +5,17 @@ import { openDialogNode, type Game } from '../core/game.ts'
 import {
   exitInterior,
   markFixtureInspected,
-  resolveInspectContent,
+  resolveInspectPayload,
   type InteriorDef,
   type InteriorHost,
-  type InteriorInspectDef,
-  type ResolvedInspect,
+  type InteriorInspectPayload,
+  type ResolvedInspectPayload,
 } from '../core/interiores.ts'
 import type { LevelTuning, Word } from '../core/types.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 
 export interface RenderInteriorInspectOpts {
-  inspect: InteriorInspectDef | ResolvedInspect
+  inspect: InteriorInspectPayload | ResolvedInspectPayload
   flags?: readonly string[]
   interiorName?: string
   lang: string
@@ -25,28 +25,46 @@ export interface RenderInteriorInspectOpts {
   alreadyInspected?: boolean
 }
 
-function isResolvedInspect(v: InteriorInspectDef | ResolvedInspect): v is ResolvedInspect {
-  return 'variantMatched' in v
+function mergeLexicon(base: readonly Word[], extra?: readonly Word[]): Word[] {
+  if (!extra?.length) return [...base]
+  const seen = new Set(base.map(w => w.de))
+  const merged = [...base]
+  for (const w of extra) {
+    if (!seen.has(w.de)) {
+      seen.add(w.de)
+      merged.push(w)
+    }
+  }
+  return merged
 }
 
 /**
  * Função pura: renderiza o cartão acessível de inspeção de fixture/história (`#interior-painel`),
- * com escape HTML, palavras tocáveis do `city.lexicon`, respeito a `gloss` (A1/A2/B1) e alvos `.alvo-toque >= 44px`.
+ * com escape HTML, palavras tocáveis do `city.lexicon` + vocabulário da fixture, respeito a `gloss` (A1/A2/B1)
+ * e alvos `.alvo-toque >= 44px`.
  */
 export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): string {
-  const resolved = isResolvedInspect(opts.inspect)
-    ? opts.inspect
-    : resolveInspectContent(opts.inspect, opts.flags ?? [])
+  const resolved: ResolvedInspectPayload = 'variants' in opts.inspect && opts.inspect.variants?.length
+    ? resolveInspectPayload(opts.inspect, { flags: [...(opts.flags ?? [])] })
+    : opts.inspect
+  const lexicon = mergeLexicon(opts.lexicon, resolved.vocab)
   const showPt = opts.gloss === 'sempre' || Boolean(opts.translationRevealed)
-  const deHtml = renderVocabText(resolved.de, opts.lexicon, {
-    context: resolved.de,
-    contextPt: showPt ? resolved.pt : undefined,
-    source: 'interior',
-  })
   const glossLabel = opts.gloss === 'ajuda' ? 'Ver tradução (apoio)' : 'Ver tradução'
-  const ptBlock = showPt
-    ? `<p class="interior-pt">${esc(resolved.pt)}</p>`
-    : `<div class="interior-glosa-wrap"><button type="button" class="glosa alvo-toque" data-interior-action="reveal-gloss" aria-label="Ver tradução do texto em alemão">${esc(glossLabel)}</button><p class="interior-pt" hidden>${esc(resolved.pt)}</p></div>`
+
+  let textBodyHtml: string
+  if (resolved.textDe) {
+    const deHtml = renderVocabText(resolved.textDe, lexicon, {
+      context: resolved.textDe,
+      contextPt: showPt ? resolved.textPt : undefined,
+      source: 'interior',
+    })
+    const ptBlock = showPt
+      ? `<p class="interior-pt">${esc(resolved.textPt)}</p>`
+      : `<div class="interior-glosa-wrap"><button type="button" class="glosa alvo-toque" data-interior-action="reveal-gloss" aria-label="Ver tradução do texto em alemão">${esc(glossLabel)}</button><p class="interior-pt" hidden>${esc(resolved.textPt)}</p></div>`
+    textBodyHtml = `<p class="de" lang="${esc(opts.lang)}">${deHtml}</p>${ptBlock}`
+  } else {
+    textBodyHtml = `<p class="interior-pt">${esc(resolved.textPt)}</p>`
+  }
 
   const subtitleHtml = resolved.subtitle
     ? `<p class="interior-subtitulo">${esc(resolved.subtitle)}</p>`
@@ -54,8 +72,8 @@ export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): stri
   const kickerHtml = opts.interiorName
     ? `<p class="interior-kicker">${esc(opts.interiorName)}${opts.alreadyInspected ? ' · ✓ examinado' : ''}</p>`
     : ''
-  const noteHtml = resolved.historyNote
-    ? `<div class="interior-historia"><b>Contexto e história</b><p>${esc(resolved.historyNote)}</p></div>`
+  const noteHtml = resolved.notePt
+    ? `<div class="interior-historia"><b>Contexto e história</b><p>${esc(resolved.notePt)}</p></div>`
     : ''
 
   return `<div class="card interior-card" role="dialog" aria-modal="false" aria-label="${esc(resolved.title)}">
@@ -68,8 +86,7 @@ export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): stri
       <button type="button" class="interior-fechar alvo-toque" data-interior-action="close" aria-label="Fechar painel de inspeção">✕</button>
     </div>
     <div class="interior-texto">
-      <p class="de" lang="${esc(opts.lang)}">${deHtml}</p>
-      ${ptBlock}
+      ${textBodyHtml}
     </div>
     ${noteHtml}
     <div class="interior-acoes">
@@ -84,12 +101,12 @@ export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): stri
  */
 export function renderInteriorBannerHtml(interior: Pick<InteriorDef, 'id' | 'name' | 'exit'>): string {
   return `<span class="interior-badge-nome">🏠 ${esc(interior.name)}</span>
-    <button type="button" class="interior-sair alvo-toque" data-interior-action="exit" aria-label="${esc(`${interior.exit.actionLabel} (${interior.name})`)}" data-interior-id="${esc(interior.id)}">🚪 ${esc(interior.exit.actionLabel)}</button>`
+    <button type="button" class="interior-sair alvo-toque" data-interior-action="exit" aria-label="${esc(`${interior.exit.label} (${interior.name})`)}" data-interior-id="${esc(interior.id)}">🚪 ${esc(interior.exit.label)}</button>`
 }
 
 export interface OpenInteriorInspectRequest {
   interiorName: string
-  inspect: ResolvedInspect
+  inspect: ResolvedInspectPayload
   lang: string
   gloss: LevelTuning['gloss']
   lexicon: readonly Word[]
@@ -125,6 +142,7 @@ export function createInteriorController(deps: InteriorControllerDeps): Interior
       return
     }
     const cur = active
+    const lexicon = mergeLexicon(cur.lexicon, cur.inspect.vocab)
     deps.container.innerHTML = renderInteriorInspectHtml({
       inspect: cur.inspect,
       interiorName: cur.interiorName,
@@ -149,14 +167,14 @@ export function createInteriorController(deps: InteriorControllerDeps): Interior
     deps.container.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(btn => {
       btn.onclick = () => {
         if (!active) return
-        const word = active.lexicon.find(w => w.de === btn.dataset.vocab)
+        const word = lexicon.find(w => w.de === btn.dataset.vocab)
         if (!word) return
         deps.onOpenVocab({
           word,
           lang: active.lang,
           gloss: active.gloss,
-          context: active.inspect.de,
-          contextPt: active.inspect.pt,
+          context: active.inspect.textDe ?? active.inspect.textPt,
+          contextPt: active.inspect.textPt,
           hasAudio: false,
           fonte: 'dialogo',
         })
@@ -204,19 +222,17 @@ export interface InteriorHostDeps {
  * inspeção de fixtures (com persistência em `interiorHistory`) e saída para a praça sem hardcoding.
  */
 export function createInteriorHost(deps: InteriorHostDeps): InteriorHost {
-  function openInspectInternal(interior: InteriorDef, fixtureId: string, inspect: InteriorInspectDef) {
+  function openInspectPanel(interior: InteriorDef, payload: ResolvedInspectPayload, alreadyInspected: boolean) {
     const g = deps.getGame()
     if (!g) return
     deps.onBeforeOpen?.()
-    const newlyMarked = markFixtureInspected(g, interior.id, fixtureId)
-    const resolved = resolveInspectContent(inspect, g.state.flags)
     deps.interiorCtrl.open({
       interiorName: interior.name,
-      inspect: resolved,
+      inspect: payload,
       lang: g.city.lang,
       gloss: g.city.tuning[g.state.level].gloss,
       lexicon: g.city.lexicon,
-      alreadyInspected: !newlyMarked,
+      alreadyInspected,
     })
     deps.onPersist()
   }
@@ -228,13 +244,14 @@ export function createInteriorHost(deps: InteriorHostDeps): InteriorHost {
       const alreadyDone = Boolean(req.doneFlag && g.state.flags.includes(req.doneFlag))
       if (!alreadyDone) {
         deps.onBeforeOpen?.()
-        if (openDialogNode(g, req.nodeId, req.npcId)) {
+        if (openDialogNode(g, req.node, req.speakerId)) {
           deps.onPersist()
           return
         }
       }
       if (req.fallbackInspect) {
-        openInspectInternal(req.interior, req.id, req.fallbackInspect)
+        const newlyMarked = markFixtureInspected(g, req.interior.id, req.sourceId)
+        openInspectPanel(req.interior, req.fallbackInspect, !newlyMarked)
       }
     },
     openOrder(req) {
@@ -247,7 +264,12 @@ export function createInteriorHost(deps: InteriorHostDeps): InteriorHost {
       deps.openOrder(order, pt?.point, pt?.mode)
     },
     openInspect(req) {
-      openInspectInternal(req.interior, req.id, req.inspect)
+      const g = deps.getGame()
+      if (!g) return
+      const alreadyInspected = req.alreadyInspected !== undefined
+        ? req.alreadyInspected
+        : !markFixtureInspected(g, req.interior.id, req.id)
+      openInspectPanel(req.interior, req.payload, alreadyInspected)
     },
     exit() {
       const g = deps.getGame()

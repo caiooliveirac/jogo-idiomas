@@ -10,7 +10,7 @@ import {
 } from './core/encomendas.ts'
 import {
   activeInterior, enterInterior, executeInteriorAction, exitInterior,
-  nearbyInteriorAction, nearbyPortal, type ActiveInteriorState,
+  nearbyInteriorAction, nearbyPortal, type InteriorSession,
 } from './core/interiores.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
@@ -105,7 +105,7 @@ const vocabCtrl = createVocabController({
     const g = ref.current!
     const e = activeOrderVocab
       ? consultOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
-      : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo)
+      : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo, req.word.pt)
     saveState(g)
     return e
   },
@@ -117,7 +117,7 @@ const vocabCtrl = createVocabController({
       return res
     }
     const duplicate = Boolean(g.state.vocab.entries[vocabKey(req.lang, req.word.de)]?.saved)
-    const entry = saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId)
+    const entry = saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId, req.word.pt)
     saveState(g)
     return { entry, duplicate }
   },
@@ -352,7 +352,7 @@ const hud = createHud(ref, persist, {
     }
   },
   onInteriorAction: action => {
-    executeInteriorAction(action, interiorHost)
+    if (ref.current) executeInteriorAction(ref.current, action, interiorHost)
   },
   onExitInterior: () => {
     const g = ref.current
@@ -379,7 +379,7 @@ declare global {
   interface Window {
     __fb: {
       game: () => Game | null
-      interior: () => ActiveInteriorState | null
+      interior: () => InteriorSession | null
       frames: number
       vocab: () => VocabStore
       profile: () => ProfileByLang
@@ -505,7 +505,7 @@ addEventListener('keydown', e => {
     if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
       if (activeInterior(ref.current)) {
         const act = nearbyInteriorAction(ref.current)
-        if (act) executeInteriorAction(act, interiorHost)
+        if (act) executeInteriorAction(ref.current, act, interiorHost)
       } else {
         const portal = nearbyPortal(ref.current)
         if (portal) {
