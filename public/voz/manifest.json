@@ -3,7 +3,7 @@
   "lang": "de",
   "model": "eleven_v4",
   "flow_id": "22mDiyMMi4E3MUnzCRh0",
-  "made": "2026-12-05",
+  "made": "2026-12-06",
   "voices": {
     "hug": {
       "id": "2u6kiLUHZQyWv9FSjahn",
@@ -100,6 +100,14 @@
       "pt": "Eu sou a Lena!"
     },
     {
+      "id": "lena-hj3637",
+      "file": "lena-hj3637.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_volta",
+      "de": "Ja! Jonas! … Oder der Wind?",
+      "pt": "Sim! O Jonas! … Ou o vento?"
+    },
+    {
       "id": "lena-vc187h",
       "file": "lena-vc187h.mp3",
       "voice": "lena",
@@ -124,6 +132,14 @@
       "pt": "Olá! Eu sou a Frau Hug. Um pretzel?",
       "bytes": 51034,
       "sha256": "6597d7140aa7e324bed7c5c6574035bdc6b7f90b558ac9d0e2bd6cffc1124065"
+    },
+    {
+      "id": "hug-qq6lez",
+      "file": "hug-qq6lez.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_oi",
+      "de": "Mehl, Wasser, Salz!",
+      "pt": "Farinha, água, sal!"
     },
     {
       "id": "hug-djgo00",
@@ -166,6 +182,14 @@
       "pt": "Minha neta Lena brinca no Bächle."
     },
     {
+      "id": "hug-614eoc",
+      "file": "hug-614eoc.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_tuete",
+      "de": "Haha! Okay, neunzig Cent.",
+      "pt": "Haha! Tá, noventa centavos."
+    },
+    {
       "id": "hug-1uhgj7a",
       "file": "hug-1uhgj7a.mp3",
       "voice": "hug",
@@ -190,11 +214,11 @@
       "pt": "Dois barcos! Uma corrida?"
     },
     {
-      "id": "lena-15v8ojj",
-      "file": "lena-15v8ojj.mp3",
+      "id": "lena-8s33ey",
+      "file": "lena-8s33ey.mp3",
       "voice": "lena",
       "scene": "A1 lena_rennen",
-      "de": "Ja! Das grüne ist für dich. Das rote ist meins.",
+      "de": "Ja! Das grüne ist deins. Das rote ist meins.",
       "pt": "Sim! O verde é seu. O vermelho é meu."
     },
     {
@@ -366,6 +390,14 @@
       "pt": "Eu me chamo Lena. E você?"
     },
     {
+      "id": "lena-d7rwaw",
+      "file": "lena-d7rwaw.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_volta",
+      "de": "Jonas hat geschubst! Oder … vielleicht war es der Wind.",
+      "pt": "O Jonas empurrou! Ou… talvez tenha sido o vento."
+    },
+    {
       "id": "lena-8mg4j9",
       "file": "lena-8mg4j9.mp3",
       "voice": "lena",
@@ -388,6 +420,14 @@
       "scene": "A2 hug_oi",
       "de": "Guten Morgen! Was darf’s sein?",
       "pt": "Bom dia! O que vai ser?"
+    },
+    {
+      "id": "hug-zdlv5h",
+      "file": "hug-zdlv5h.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_oi",
+      "de": "Mehl, Wasser, Salz und Lauge. Darum ist sie so braun.",
+      "pt": "Farinha, água, sal e soda. Por isso fica tão marrom."
     },
     {
       "id": "hug-e508iu",
@@ -428,6 +468,14 @@
       "scene": "A2 hug_tuete",
       "de": "Ach, und meine Enkelin Lena spielt immer am Bächle, beim Fischbrunnen.",
       "pt": "Ah, e minha neta Lena sempre brinca no Bächle, perto da Fischbrunnen."
+    },
+    {
+      "id": "hug-ps7f1h",
+      "file": "hug-ps7f1h.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_tuete",
+      "de": "Na gut, für Sie einen Euro.",
+      "pt": "Tá bom, para o senhor um euro."
     },
     {
       "id": "hug-mm9pqb",
@@ -646,6 +694,14 @@
       "pt": "Eu sou a Lena. Você é novo aqui?"
     },
     {
+      "id": "lena-3kf0hu",
+      "file": "lena-3kf0hu.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_volta",
+      "de": "Jonas hat es geschubst! … Na ja, vielleicht war es auch nur der Wind.",
+      "pt": "O Jonas empurrou! … Bom, talvez tenha sido só o vento."
+    },
+    {
       "id": "lena-1dix97h",
       "file": "lena-1dix97h.mp3",
       "voice": "lena",
@@ -668,6 +724,14 @@
       "scene": "B1 hug_oi",
       "de": "Morgen! Die Brezeln sind leider schon aus, aber ich hätte noch Laugenstangen, ganz frisch aus dem Ofen.",
       "pt": "Bom dia! Os pretzels infelizmente acabaram, mas ainda tenho Laugenstangen, fresquinhas do forno."
+    },
+    {
+      "id": "hug-1vcz31a",
+      "file": "hug-1vcz31a.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_oi",
+      "de": "Hefeteig, gemahlene Haselnüsse, ein bisschen Zimt und oben Zuckerguss.",
+      "pt": "Massa de fermento, avelã moída, um pouco de canela e glacê por cima."
     },
     {
       "id": "hug-1x584xz",
@@ -732,6 +796,14 @@
       "scene": "B1 hug_tuete",
       "de": "Die Papiertüte ist umsonst. Nur für Plastik nehme ich zehn Cent.",
       "pt": "O saquinho de papel é de graça. Só o de plástico custa dez centavos."
+    },
+    {
+      "id": "hug-d79ipi",
+      "file": "hug-d79ipi.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "de": "Weil Sie so freundlich fragen: zehn Cent weniger.",
+      "pt": "Como o senhor pediu com educação: dez centavos a menos."
     },
     {
       "id": "hug-zi3pg9",

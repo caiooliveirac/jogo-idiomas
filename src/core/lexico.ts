@@ -43,6 +43,12 @@ export function lerFreq(txt: string): Freq {
 
 interface Cena { no: string; falas: Line[]; ditas: string[]; temOk: boolean; temProducao: boolean }
 
+/** Balões do mundo e frases de apoio contam como mais um lugar de reencontro, mas não são cena a conferir. */
+const avisos = (c: CityContent, nivel: Level): Cena => ({
+  no: '(avisos)', falas: Object.values(c.barks?.[nivel] ?? {}).filter((l): l is Line => !!l?.de),
+  ditas: Object.values(c.helpers ?? {}).filter(Boolean), temOk: false, temProducao: false,
+})
+
 function cenas(c: CityContent, nivel: Level): Cena[] {
   return Object.entries(c.dialog[nivel] ?? {}).map(([no, n]) => {
     const certas = n.choices.filter(ch => ch.ok && !ch.info)
@@ -82,6 +88,7 @@ export function resumo(c: CityContent, nivel: Level, freq: Freq, nomes: string[]
     cobertura: total ? Math.round(1000 * dentro / total) / 10 : 100,
     mediaPorFala: falas ? Math.round(10 * total / falas) / 10 : 0,
     alvos: alvos.map(({ w, re }) => {
+      const cs = [...cenas(c, nivel), avisos(c, nivel)]
       const onde = cs.filter(cena => cena.falas.some(l => tem(re, l.de)) || cena.ditas.some(d => tem(re, d)))
       const vozes = new Set(cs.flatMap(cena => cena.falas.filter(l => tem(re, l.de)).map(l => l.who)))
       return { palavra: w.de, cenas: onde.length, vozes: vozes.size, dita: cs.some(cena => cena.ditas.some(d => tem(re, d))) }
@@ -114,7 +121,7 @@ export function regua(cidades: CityContent[], freqs: Record<string, Freq>, base:
     if (!freq) continue
     const antigos = new Set(base.antigos[c.id] ?? []), alvos = alvoRe(c), proprio = nomesDe(c, base.nomes[c.lang] ?? [])
     for (const nivel of LEVELS) {
-      const cs = cenas(c, nivel)
+      const cs = cenas(c, nivel), extra = avisos(c, nivel)
       const usa = (cena: Cena, re: RegExp) => cena.falas.some(l => tem(re, l.de)) || cena.ditas.some(d => tem(re, d))
       for (const cena of cs) {
         if (soNovos && antigos.has(cena.no)) continue
@@ -130,7 +137,7 @@ export function regua(cidades: CityContent[], freqs: Record<string, Freq>, base:
         }
         if (raras.size) add('rara-sem-glosa', [...raras].join(', '))
         const daqui = alvos.filter(a => usa(cena, a.re))
-        const soDaqui = daqui.filter(a => !cs.some(o => o !== cena && usa(o, a.re)))
+        const soDaqui = daqui.filter(a => ![...cs, extra].some(o => o !== cena && usa(o, a.re)))
         if (soDaqui.length > TETO[nivel].novasPorCena) add('novas-demais', `${soDaqui.length} (teto ${TETO[nivel].novasPorCena}): ${soDaqui.map(a => a.w.de).join(', ')}`)
         if (cs.length > 1 && cena.falas.length && daqui.length === soDaqui.length) add('sem-reencontro', daqui.length ? `só palavras exclusivas: ${daqui.map(a => a.w.de).join(', ')}` : 'nenhuma palavra do `lexicon` aparece aqui')
         if (cena.temOk && !cena.temProducao) add('sem-fala-propria', 'nenhuma escolha certa com `producoes`')

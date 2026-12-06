@@ -9,7 +9,7 @@ const vazio: Base = { antigos: {}, nomes: {}, excecoes: [] }
 const cidade = (dialogo: Dialog): CityContent => ({
   id: 't', name: 'Teste', lang: 'de', speakers: { ana: 'Ana' }, npcs: [], intro: '',
   dialog: { A1: dialogo, A2: {}, B1: {} },
-  barks: {} as CityContent['barks'], tuning: {} as CityContent['tuning'],
+  barks: { A1: { wie_bitte: { who: 'ana', de: 'Wie bitte?', pt: '' } } } as CityContent['barks'], tuning: {} as CityContent['tuning'],
   lexicon: [{ de: 'das Boot', pt: 'o barco', re: 'Boot' }, { de: 'der Zimt', pt: 'a canela', re: 'Zimt' }],
   helpers: { repeat: '', slow: '' },
 })
