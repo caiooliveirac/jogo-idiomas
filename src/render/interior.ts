@@ -1236,7 +1236,7 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     }
     root.add(npcGroup)
 
-    const papel: Papel | undefined = Object.values(elenco).find(e => e.modelo === n.modelo)
+    const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
     const mente = papel ? comportamento(`${def.id}:${n.id}`, papel.perfil) : null
 
     const runtime: InteriorNpcRuntime = {

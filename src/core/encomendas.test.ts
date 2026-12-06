@@ -352,14 +352,14 @@ describe('persistência cross-cidade no save v3 e idempotência de recompensas',
     const cityWithoutWeber = { id: 'freiburg', npcs: freiburg.npcs.filter(n => n.id !== 'weber') }
     const cityWithWeber = {
       id: 'freiburg',
-      npcs: [...cityWithoutWeber.npcs, { id: 'weber', who: 'passant' as const, at: { x: 24, z: -4 }, color: '#4b3f72' }],
+      npcs: [...cityWithoutWeber.npcs, { id: 'weber', who: 'passant' as const, at: { x: 36, z: -6 }, color: '#4b3f72' }],
     }
     const propsMain = cityOrderProps(ORDERS, cityWithoutWeber, freiburgMapa)
     const propsPr46 = cityOrderProps(ORDERS, cityWithWeber, freiburgMapa)
     expect(propsMain[0].hasNpc).toBe(false)
-    expect(propsMain[0].renderAt).toEqual({ x: 24, z: -4 })
+    expect(propsMain[0].renderAt).toEqual({ x: 36, z: -6 })
     expect(propsPr46[0].hasNpc).toBe(true)
-    expect(propsPr46[0].renderAt).not.toEqual({ x: 24, z: -4 })
+    expect(propsPr46[0].renderAt).not.toEqual({ x: 36, z: -6 })
     expect(isBlocked(freiburgMapa, propsPr46[0].renderAt)).toBe(false)
   })
 })

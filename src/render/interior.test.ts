@@ -921,9 +921,17 @@ describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge d
     bridge.dispose()
   })
 
-  it('mantém todos os elementos da rua (incluindo Bächle, canais, barracas e enfeites) isolados dentro de streetRoot', () => {
+  it('mantém todos os elementos da rua (incluindo Bächle, canais, barracas, enfeites e moradores em ronda) isolados dentro de streetRoot', () => {
     const sceneSrc = readFileSync(join(process.cwd(), 'src/render/scene.ts'), 'utf8')
+    const interiorSrc = readFileSync(join(process.cwd(), 'src/render/interior.ts'), 'utf8')
     const directAdds = [...sceneSrc.matchAll(/\bscene\.add\(([^)]+)\)/g)].map(m => m[1].trim())
     expect(directAdds.sort()).toEqual(['a.root', 'player', 'ring', 'streetRoot'])
+    expect(sceneSrc).toContain('moradorParado(')
+    expect(sceneSrc).toContain('ronda(')
+    expect(sceneSrc.indexOf('if (entry)')).toBeGreaterThan(0)
+    expect(sceneSrc.indexOf('if (!n.def.work) { moradorParado(n, dt); continue }')).toBeGreaterThan(sceneSrc.indexOf('if (entry)'))
+    // Coerência do lookup de papel por n.id em rua e interior (PR #123)
+    expect(sceneSrc).toContain('(elenco as Record<string, Papel>)[n.id]')
+    expect(interiorSrc).toContain('(elenco as Record<string, Papel>)[n.id]')
   })
 })

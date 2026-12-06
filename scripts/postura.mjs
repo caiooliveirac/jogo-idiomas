@@ -11,6 +11,8 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 
 const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder)
 L.register(() => ({ name: 'semTextura', loadTexture: () => Promise.resolve(new THREE.Texture()) }))
+// textura WebP (modelos leves do acervo) também não carrega no Node: o teste só mede malha e ossos
+L.register(() => ({ name: 'EXT_texture_webp', loadTexture: () => Promise.resolve(new THREE.Texture()) }))
 const carregar = n => new Promise((ok, e) => { const b = readFileSync(n.endsWith(".glb") ? n : `public/modelos/${n}.glb`); L.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), '', ok, e) })
 
 export async function postura(nome, clipsDe, nomes = ['Idle', 'Walk', 'Run']) {

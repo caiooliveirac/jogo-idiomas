@@ -194,7 +194,7 @@ describe('aventura do barquinho', () => {
     const g = newGame(freiburg, freiburgMapa, 'A1')
     const revBefore = g.state.memoryRevision
     // Pisar no Bächle dispara flag('lenda')
-    g.state.player = { x: 0, z: 11 }
+    g.state.player = { x: 0, z: freiburgMapa.water[0].z }
     step(g, 0.1)
     expect(g.state.flags).toContain('lenda')
     expect(g.state.memoryRevision).toBeGreaterThan(revBefore)
