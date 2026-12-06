@@ -16,3 +16,15 @@ describe('kit de casas', () => {
     for (const c of kit) expect((await frente(`public/modelos/${c}.glb`)).lado, c).toBe('+x')
   }, 60_000)
 })
+
+describe('mosaicos de seixos', () => {
+  it('cada mosaico tem textura e fica fora de prédio', async () => {
+    const { buildingSolids } = await import('../core/entrada.ts')
+    const solidos = freiburgMapa.boxes.flatMap(buildingSolids)
+    for (const m of freiburgMapa.mosaicos ?? []) {
+      expect(existsSync(`public/texturas/mosaico_${m.tipo}.jpg`), m.tipo).toBe(true)
+      const dentro = solidos.some(s => Math.abs(m.at.x - s.x) < s.w / 2 && Math.abs(m.at.z - s.z) < s.d / 2)
+      expect(dentro, m.tipo).toBe(false)
+    }
+  })
+})

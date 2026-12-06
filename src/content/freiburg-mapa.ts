@@ -10,6 +10,15 @@ export const freiburgMapa: MapData = {
   bounds: { minX: -34, maxX: 34, minZ: -27, maxZ: 28 },
   // Casario pintado (Tripo, conceito do vault arte/casas/): enche as casas comuns em fileira geminada
   kitCasas: ['casa1', 'casa2', 'casa3', 'casa4', 'casa5', 'casa6'],
+  // Pflastermosaike: o ofício da loja em seixos do Reno, diante da porta (cultura-visual no vault)
+  mosaicos: [
+    { at: { x: -4, z: 14.4 }, tipo: 'brezel' },
+    { at: { x: -20, z: 13.3 }, tipo: 'brasao', lado: 1.6 },
+    { at: { x: 8, z: 14.3 }, tipo: 'cafe' },
+    { at: { x: 22, z: 14.3 }, tipo: 'vinho' },
+    { at: { x: 10, z: -19.3 }, tipo: 'livro' },
+    { at: { x: 26, z: -18.3 }, tipo: 'chave' },
+  ],
   ground: '#cdbb9c',
   boxes: [
     // Münster: nave, torre oeste, coro

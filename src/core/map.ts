@@ -27,6 +27,8 @@ export interface MapData {
   stations?: { id: string; at: Vec; label: string }[]
   /** Kit de casas pintadas (public/modelos/<nome>.glb) que enche as casas comuns, em fileira geminada. */
   kitCasas?: string[]
+  /** Mosaicos de seixos do Reno na calçada diante das lojas (public/texturas/mosaico_<tipo>.jpg). */
+  mosaicos?: { at: Vec; tipo: string; lado?: number }[]
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
