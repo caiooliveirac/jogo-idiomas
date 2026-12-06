@@ -44,25 +44,62 @@ export async function objeto(nome: string, tamanho: number): Promise<THREE.Group
   return wrap
 }
 
-export type Gesto = 'Idle' | 'Walk' | 'Run' | 'Wave' | 'Interact'
-
-/** Velocidade (m/s) em que cada clipe do Meshy assenta o pé sem patinar, medida no modelo de 1,6–1,7 m. */
+/** Velocidade (m/s) em que o Walk/Run originais do Meshy assentam o pé, medida no modelo de 1,6–1,7 m. */
 export const ritmoNatural = { Walk: 1.3, Run: 3.0 }
 
 export interface Ator {
   root: THREE.Group
-  /** Troca de gesto com transição curta; `ritmo` acelera ou freia o clipe. */
-  gesto(g: Gesto, ritmo?: number): void
-  atual(): Gesto
+  /** Toca um clipe pelo nome (troca com transição curta); `ritmo` acelera ou freia. */
+  gesto(clipe: string, ritmo?: number): void
+  atual(): string
+  tem(clipe: string): boolean
+  clipes(): string[]
+  /** Velocidade (m/s) em que o pé de apoio não patina no clipe de locomoção, medida no próprio modelo. */
+  passo(clipe: string): number | undefined
   update(dt: number): void
 }
 
-/** Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz. */
-export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe?: string): Promise<Ator | null> {
-  // Esqueletos Mixamo (Meshy, Tripo) aceitam os mesmos clipes: um modelo sem animação pega os de outro.
-  const [g, fonte] = await Promise.all([carregar(nome), clipsDe ? carregar(clipsDe) : null])
+const LOCOMOCAO = /walk|run|skip|strut/i
+
+/**
+ * Velocidade do pé de apoio em relação ao quadril num clipe que anda sem sair do lugar:
+ * em cada quadro, o dedo mais baixo é o que está no chão; a velocidade dele para trás é a do corpo para a frente.
+ */
+export function medirPasso(o: THREE.Object3D, mixer: THREE.AnimationMixer, acao: THREE.AnimationAction): number | undefined {
+  const toes: THREE.Object3D[] = [], hips: THREE.Object3D[] = []
+  o.traverse(x => {
+    const n = x.name.replace(/^.*mixamorig:?/i, '').toLowerCase()
+    if ((x as THREE.Bone).isBone && (n === 'lefttoebase' || n === 'righttoebase')) toes.push(x)
+    if ((x as THREE.Bone).isBone && n === 'hips') hips.push(x)
+  })
+  if (toes.length < 2 || !hips.length) return undefined
+  const d = acao.getClip().duration, N = 60, dt = d / N
+  const pw = (x: THREE.Object3D) => x.getWorldPosition(new THREE.Vector3())
+  acao.reset().play()
+  const vs: number[] = []
+  let antes: { i: number; p: THREE.Vector3 } | null = null
+  for (let k = 0; k <= N; k++) {
+    mixer.setTime(k * dt); o.updateMatrixWorld(true)
+    const h = pw(hips[0]), ps = toes.map(pw)
+    const i = ps[0].y <= ps[1].y ? 0 : 1
+    const rel = ps[i].sub(h).setY(0)
+    if (antes && antes.i === i) vs.push(rel.distanceTo(antes.p) / dt)
+    antes = { i, p: rel }
+  }
+  acao.stop()
+  vs.sort((a, b) => a - b)
+  return vs.length ? vs[Math.floor(vs.length / 2)] : undefined
+}
+
+/**
+ * Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz.
+ * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
+ * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
+ */
+export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = []): Promise<Ator | null> {
+  const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
+  const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
   if (!g) return null
-  const clips = fonte?.animations ?? g.animations
   const o = SkeletonUtils.clone(g.scene)
   prepara(o)
   o.updateMatrixWorld(true)
@@ -93,30 +130,48 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
 
   // Todo clipe passa pela transferência (mesmo o do próprio modelo): alinha eixos e repouso
   // entre esqueletos e assenta o pé no chão. Ver clipe.ts e a prova em scripts/postura.mjs.
-  const origem = fonte ? fonte.scene : SkeletonUtils.clone(g.scene)
   const mixer = new THREE.AnimationMixer(o)
   const acoes = new Map<string, THREE.AnimationAction>()
-  for (const clip of clips) {
+  const passos = new Map<string, number | undefined>()
+  const origens: [THREE.AnimationClip[], THREE.Object3D][] = [[g.animations, SkeletonUtils.clone(g.scene)]]
+  for (const f of outras) if (f) origens.push([f.animations, f.scene])
+  for (const [clips, origem] of origens) for (const clip of clips) {
+    if (clip.duration < 0.05) continue
     const nomeClip = clip.name.split('|').pop()!
-    const c = retargetar(clip, origem, o)
-    const a = mixer.clipAction(c)
+    const a = mixer.clipAction(retargetar(clip, origem, o))
     if (nomeClip === 'Wave') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
+    acoes.get(nomeClip)?.stop()
     acoes.set(nomeClip, a)
+    passos.delete(nomeClip)
   }
-  let cur: Gesto = 'Idle'
-  acoes.get('Idle')?.play()
+  let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
+  acoes.get(cur)?.play()
   return {
     root,
     atual: () => cur,
-    gesto(gesto, ritmo = 1) {
-      const a = acoes.get(gesto)
+    tem: c => acoes.has(c),
+    clipes: () => [...acoes.keys()],
+    passo(c) {
+      if (!LOCOMOCAO.test(c) || !acoes.has(c)) return undefined
+      if (!passos.has(c)) {
+        // mede num clone para não interromper o que está tocando
+        const copia = SkeletonUtils.clone(o)
+        const m = new THREE.AnimationMixer(copia)
+        root.add(copia); root.updateMatrixWorld(true)
+        passos.set(c, medirPasso(copia, m, m.clipAction(acoes.get(c)!.getClip())))
+        root.remove(copia); m.uncacheRoot(copia)
+      }
+      return passos.get(c)
+    },
+    gesto(clipe, ritmo = 1) {
+      const a = acoes.get(clipe)
       if (!a) return
       a.timeScale = ritmo
-      if (cur === gesto) return
+      if (cur === clipe) return
       const prev = acoes.get(cur)
-      a.reset().fadeIn(0.25).play()
-      prev?.fadeOut(0.25)
-      cur = gesto
+      a.reset().fadeIn(0.3).play()
+      prev?.fadeOut(0.3)
+      cur = clipe
     },
     update(dt) { mixer.update(dt) },
   }

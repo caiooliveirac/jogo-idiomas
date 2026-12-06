@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest'
+import { comportamento, type Contexto, type Gesto } from './comportamento.ts'
+import { elenco } from '../content/elenco.ts'
+
+const quadro = 1 / 30
+function rodar(id: string, papel: keyof typeof elenco, segundos: number, ctx: (t: number) => Partial<Contexto> = () => ({})) {
+  const m = comportamento(id, elenco[papel].perfil)
+  const linha: Gesto[] = []
+  for (let t = 0; t < segundos; t += quadro) linha.push(m.decidir({ t, velocidade: 0, conversando: false, distJogador: Infinity, ...ctx(t) }).gesto)
+  return { m, linha }
+}
+/** Trechos contínuos do mesmo gesto, em segundos. */
+const trechos = (linha: Gesto[]) => {
+  const r: { g: Gesto; s: number }[] = []
+  for (const g of linha) { if (r.at(-1)?.g === g) r.at(-1)!.s += quadro; else r.push({ g, s: quadro }) }
+  return r
+}
+
+describe('motor de comportamento dos personagens', () => {
+  it('parado 2 min, ninguém fica sempre do mesmo jeito: ≥ 3 gestos, nunca o mesmo duas vezes seguidas, nenhum trecho > 10 s', () => {
+    for (const papel of ['heroi', 'lena'] as const) {
+      const { linha } = rodar(papel, papel, 120)
+      const t = trechos(linha)
+      expect(new Set(linha).size, papel).toBeGreaterThanOrEqual(3)
+      expect(t.length, papel).toBeGreaterThanOrEqual(12)
+      expect(Math.max(...t.map(x => x.s)), papel).toBeLessThanOrEqual(10)
+      for (let i = 1; i < t.length; i++) expect(t[i].g).not.toBe(t[i - 1].g)
+    }
+  })
+
+  it('é repetível pelo id e diferente entre personagens com o mesmo perfil', () => {
+    expect(rodar('lena', 'lena', 60).linha).toEqual(rodar('lena', 'lena', 60).linha)
+    expect(rodar('lena', 'lena', 60).linha).not.toEqual(rodar('outra-crianca', 'lena', 60).linha)
+  })
+
+  it('Frau Hug: na estante arruma os pães, no balcão atende; trocar de ponta troca a atividade na hora', () => {
+    const estante = rodar('hug', 'hug', 60, () => ({ lugar: 'estante' })).linha
+    expect(new Set(estante)).toEqual(new Set<Gesto>(['arrumar', 'olhar']))
+    const balcao = rodar('hug', 'hug', 60, () => ({ lugar: 'balcao' })).linha
+    expect(new Set(balcao)).toEqual(new Set<Gesto>(['cobrar', 'ocioso', 'cintura']))
+    const troca = rodar('hug', 'hug', 8, t => ({ lugar: t < 4 ? 'estante' : 'balcao' })).linha
+    expect(['cobrar', 'ocioso', 'cintura']).toContain(troca[Math.ceil(4 / quadro) + 1])
+  })
+
+  it('na conversa: cumprimenta primeiro, depois alterna ≥ 3 gestos de fala em 15 s, sempre olhando o jogador', () => {
+    const m = comportamento('hug', elenco.hug.perfil)
+    const linha: Gesto[] = []
+    for (let t = 0; t < 15; t += quadro) {
+      const d = m.decidir({ t, velocidade: 0, conversando: true, distJogador: 1.2, lugar: 'balcao' })
+      expect(d.olharJogador).toBe(true)
+      linha.push(d.gesto)
+    }
+    expect(linha[0]).toBe('acenar')
+    expect(new Set(linha.slice(Math.ceil(2 / quadro))).size).toBeGreaterThanOrEqual(3)
+  })
+
+  it('nota o jogador chegando: um cumprimento só, e não de novo antes do intervalo', () => {
+    const perto = (t: number) => ({ distJogador: (t > 5 && t < 15) || t > 20 ? 2 : 10 })
+    const { linha } = rodar('lena', 'lena', 30, perto)
+    const acenos = trechos(linha).filter(x => x.g === 'acenar')
+    expect(acenos).toHaveLength(1)
+    expect(linha[Math.ceil(5 / quadro) + 1]).toBe('acenar')
+  })
+
+  it('andando: correr só acima do limite do perfil; meia-volta curta não pisca para parado', () => {
+    const lena = rodar('lena', 'lena', 6, t => ({ velocidade: t < 3 ? 1.2 : 2.2 })).linha
+    expect(lena[Math.ceil(1 / quadro)]).toBe('saltitar')
+    expect(lena[Math.ceil(5 / quadro)]).toBe('correr')
+    // velocidade 0 por 0,2 s no meio do passeio (vira de lado) mantém o andar
+    const meiaVolta = rodar('lena', 'lena', 4, t => ({ velocidade: t > 2 && t < 2.2 ? 0 : 1.2 })).linha
+    expect(new Set(meiaVolta)).toEqual(new Set(['saltitar']))
+  })
+})

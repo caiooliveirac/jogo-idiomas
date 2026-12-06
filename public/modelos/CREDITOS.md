@@ -22,3 +22,16 @@ estilo "diorama pintado" (conceito A da Art Bible). Origem no servidor: `/dados/
 | casa6.glb | Tripo Studio (conta do Caio, 06/12/2026): imagem única HD v3.1, 20 mil triângulos, textura 2K, do conceito jogo-idiomas-vault/arte/casas/kit.png | task 01a24bbe-dd16-745b-b495-d435f2a87ba4 → modelo 01a24bc0-2de0-7a13-b217-0f6301ea0b39 | a5409994bd68acc7b3b8e59af491151ba83f719b79e7e1b177444d7704009f70 |
 
 Conceito da personagem: `idiomas/docs/arte/personagens/frau_hug.png`.
+
+## Pacotes de animação (`anim/`, só esqueleto + clipes)
+
+Biblioteca de animações do Meshy (assinatura do Caio, API, 06/12/2026, 3 créditos por movimento, 144 no total).
+Gerados no esqueleto de um personagem do acervo e transferidos para o personagem do jogo por `src/render/clipe.ts`;
+conferidos em `src/render/elenco.test.ts` contra `scripts/referencia-clipes.json` (medidas no esqueleto original).
+Montagem: `scripts/anim-pacote.mjs`.
+
+| Arquivo | Esqueleto de origem (rig Meshy) | Tarefas de animação | sha256 |
+|---|---|---|---|
+| anim/heroi.glb | player_m (rig 01a246d9-21fc-70e5-b7a2-977b20e282c2) | 01a24bbe-4b60-77b9-a8a8-818c17dcaece, 01a24bbe-4e2b-73c6-8e46-7c85ef49f0ff | 629696ad7e42fb82bfd27f46cbf5cff299061050031805608a16e9914d426271 |
+| anim/hug.glb | frau_hug (rig 01a24687-d274-700c-b27e-d6466facbb29) | 01a24bbe-50b2-7340-adad-1e464c687c90, 01a24bbe-52c8-76be-945b-cb0f69dcd5f8 | adea23c9afe48d31e5f726c5e0cd0b91637c37aab75e9c12de303f2efb406186 |
+| anim/lena.glb | kid_girl (rig 01a2434c-c601-725d-afd3-d91066b06908) | 01a24bbe-54c6-7037-8d48-9812f86936cb, 01a24bbe-57fc-7388-90ef-b41c6d8a347f | 6b987d58e9b29b434e7879d055aa64116e91fd78a6819d72652596e3051a4f32 |
