@@ -11,9 +11,11 @@ import { benchSeat, shopCounter } from '../core/ambiente.ts'
 import { buildingSolids, type Solid } from '../core/entrada.ts'
 import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
-import { carregarLena } from './lena.ts'
+import { animador, type Animar } from './animador.ts'
+import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
+import { elenco, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
-import { ator, casaNaVaga, marco, objeto, ritmoNatural, type Ator } from './modelo.ts'
+import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
 
@@ -499,9 +501,12 @@ export function createView(
   // Avatar do Caio (Tripo, esqueleto Mixamo) com os clipes da Frau Hug; o boneco segue por baixo
   // ditando posição, câmera e medidas, só fica invisível quando o modelo chega.
   let avatar: Ator | null = null
-  void ator('heroi_ele', escala.adulto.altura, undefined, 'frau_hug').then(a => {
+  let animarHeroi: Animar | null = null
+  const mente = comportamento('heroi', elenco.heroi.perfil)
+  void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
     avatar = a; scene.add(a.root)
+    animarHeroi = animador(a, elenco.heroi.gestos, sementeDe('heroi'))
     player.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
   })
   // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
@@ -516,16 +521,18 @@ export function createView(
       bread.scale.set(1.6, 0.8, 1); bread.position.set(0.3, 1.05, 0.35); p.add(bread)
     }
     scene.add(p)
-    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; conversa: number } =
-      { def: n, mesh: p, bread, stride: actor.stride, ator: null, conversa: 0 }
+    const papel: Papel | undefined = Object.values(elenco).find(e => e.modelo === n.modelo)
+    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null } =
+      { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null }
     if (n.modelo) {
       // Frau Hug pintada (Meshy) com a Brezel na mão direita; o boneco simples sai quando ela chega
       const mao = n.modelo === 'frau_hug' ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] } : undefined
-      void ator(n.modelo, 1.62 * (n.scale ?? 1), mao).then(a => {
+      void ator(n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? []).then(a => {
         if (!a) return
         a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
         scene.remove(p); scene.add(a.root)
         entry.mesh = a.root; entry.ator = a
+        if (papel) entry.animar = animador(a, papel.gestos, sementeDe(n.id))
       })
     }
     return entry
@@ -540,16 +547,23 @@ export function createView(
       }
     }
   }
-  const child = person('#f2c14e', 0.68)
+  const child = person('#f2c14e', elenco.lena.altura / escala.adulto.altura)
   const lena = new THREE.Group()
   lena.add(child.mesh)
   lena.visible = !!city.lostItem
   scene.add(lena)
-  let animarLena: Awaited<ReturnType<typeof carregarLena>> | undefined
+  // Lena pintada (Meshy) com clipes de criança; o boneco simples fica até ela chegar
+  let animarLena: Animar | null = null
+  const menteLena = comportamento('lena', elenco.lena.perfil)
   if (city.id === 'freiburg' && lena.visible) {
-    carregarLena(lena, child.mesh).then(animar => { animarLena = animar })
-      .catch(error => console.warn('Falha ao carregar o modelo da Lena', error))
+    void ator(elenco.lena.modelo, elenco.lena.altura, undefined, elenco.lena.clipes).then(a => {
+      if (!a) return
+      lena.add(a.root); child.mesh.visible = false
+      animarLena = animador(a, elenco.lena.gestos, sementeDe('lena'))
+      lenaAtor = a
+    })
   }
+  let lenaAtor: Ator | null = null
 
   const boats = new Map<number, THREE.Group>()
   const boatLook = [['#ffffff', '#c8372d'], ['#ffffff', '#3a6fc0'], ['#ffffff', '#e0b030'], ['#ffffff', '#3f9a4a'], ['#ffffff', '#c8372d']]
@@ -608,9 +622,9 @@ export function createView(
         const v = player.position.distanceTo(antes) / Math.max(dt, 1e-3)
         avatar.root.position.copy(player.position); avatar.root.rotation.y = player.rotation.y
         avatar.root.visible = player.visible
-        if (v > 2.7) avatar.gesto('Run', THREE.MathUtils.clamp(v / ritmoNatural.Run, 0.8, 1.6))
-        else if (v > 0.2) avatar.gesto('Walk', THREE.MathUtils.clamp(v / ritmoNatural.Walk, 0.6, 1.5))
-        else avatar.gesto('Idle')
+        // andar, correr e, parado, o motor varia o gesto (respira, olha, coça a cabeça; na conversa, ouve e responde)
+        const d = mente.decidir({ t: s.t, velocidade: v, conversando: s.phase === 'dialogo', distJogador: Infinity })
+        animarHeroi?.(d.gesto, v)
         avatar.update(dt)
       }
       // Lena: brinca, aponta o barco que foge, acena no reencontro
@@ -631,8 +645,19 @@ export function createView(
         lArm.rotation.x = Math.sin(s.t * 10) * (lm.lengthSq() > 1e-6 ? 0.6 : 0)
       }
 
-      const gesturing = (fleeing && lm.lengthSq() < 1e-6) || (s.flags.includes('reencontro') && s.phase === 'explorar')
-      animarLena?.(lm.length(), dt, gesturing ? lArm.rotation.x : undefined)
+      if (lenaAtor && animarLena) {
+        const vl = lm.length() / Math.max(dt, 1e-3)
+        const parada = lm.lengthSq() < 1e-6
+        const distL = Math.hypot(s.player.x - s.lena.x, s.player.z - s.lena.z)
+        let g: Gesto = menteLena.decidir({ t: s.t, velocidade: vl, conversando: s.talking === 'lena' && s.phase === 'dialogo', distJogador: distL }).gesto
+        // momentos da história mandam no gesto: barco fugindo = pede socorro; reencontro = acena; fim da corrida = festa
+        if (fleeing && parada) g = 'socorro'
+        else if (s.flags.includes('reencontro') && s.phase === 'explorar' && parada) g = 'acenar'
+        else if (s.phase === 'fim' && parada) g = 'comemorar'
+        else if (parada && distL < 4 && s.talking !== 'lena') lena.rotation.y = Math.atan2(s.player.x - s.lena.x, s.player.z - s.lena.z)
+        animarLena(g, vl)
+        lenaAtor.update(dt)
+      }
 
       // Frau Hug: para numa ponta do balcão, anda de frente até a outra, para de novo.
       // O relógio de trabalho não corre no diálogo, então ela conversa onde está, sem saltar.
@@ -642,7 +667,6 @@ export function createView(
         const w = trabalho(n.def.at, s.hugWork)
         const delta = Math.hypot(w.pos.x - n.mesh.position.x, w.pos.z - n.mesh.position.z)
         n.mesh.position.set(w.pos.x, 0, w.pos.z)
-        n.conversa = talking ? n.conversa + dt : 0
         const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
         // de frente para quem fala com ela; andando, para onde vai; parada, para a rua
         const alvo = talking ? Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z)
@@ -650,10 +674,12 @@ export function createView(
           // parada: na ponta da vitrine arruma a estante (de costas para a rua); na do balcão, atende
           : w.pos.x < n.def.at.x ? 0 : Math.PI
         virar(n.mesh, alvo, dt, talking ? 6 : 9)
-        if (n.ator) {
-          if (talking) n.ator.gesto(n.conversa < 1.6 ? 'Wave' : 'Interact')
-          else if (andando) n.ator.gesto('Walk', THREE.MathUtils.clamp(w.velocidade / ritmoNatural.Walk, 0.6, 1.4))
-          else n.ator.gesto('Idle')
+        if (n.ator && n.animar && n.mente) {
+          const d = n.mente.decidir({ t: s.t, velocidade: andando ? w.velocidade : 0, conversando: talking,
+            distJogador: Math.hypot(s.player.x - w.pos.x, s.player.z - w.pos.z), lugar: w.pos.x < n.def.at.x ? 'estante' : 'balcao' })
+          // notou o jogador chegando: cumprimenta de frente para ele
+          if (!talking && !andando && d.gesto === 'acenar') virar(n.mesh, Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z), dt, 6)
+          n.animar(d.gesto, w.velocidade)
           n.ator.update(dt)
         } else {
           n.stride(andando ? delta : 0, dt)

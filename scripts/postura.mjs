@@ -11,9 +11,9 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 
 const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder)
 L.register(() => ({ name: 'semTextura', loadTexture: () => Promise.resolve(new THREE.Texture()) }))
-const carregar = n => new Promise((ok, e) => { const b = readFileSync(`public/modelos/${n}.glb`); L.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), '', ok, e) })
+const carregar = n => new Promise((ok, e) => { const b = readFileSync(n.endsWith(".glb") ? n : `public/modelos/${n}.glb`); L.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), '', ok, e) })
 
-export async function postura(nome, clipsDe) {
+export async function postura(nome, clipsDe, nomes = ['Idle', 'Walk', 'Run']) {
   const [g, fonte] = await Promise.all([carregar(nome), clipsDe ? carregar(clipsDe) : null])
   const o = g.scene
   let mesh; o.traverse(x => { if (!mesh && x.isSkinnedMesh) mesh = x })
@@ -39,7 +39,7 @@ export async function postura(nome, clipsDe) {
   const altura = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y
   const clips = fonte?.animations ?? g.animations
   const res = {}
-  for (const nomeClip of ['Idle', 'Walk', 'Run']) {
+  for (const nomeClip of nomes) {
     const bruto = clips.find(c => c.name.split('|').pop() === nomeClip)
     if (!bruto) continue
     const clip = retargetar(bruto, fonte ? fonte.scene : SkeletonUtils.clone(o), o)
@@ -67,12 +67,12 @@ export async function postura(nome, clipsDe) {
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href && process.argv[2]) {
-  const r = await postura(process.argv[2], process.argv[3])
+  const r = await postura(process.argv[2], process.argv[3] || undefined, process.argv[4] ? process.argv[4].split(',') : undefined)
   let ok = true
   for (const [c, m] of Object.entries(r)) {
     // rosto até 35° (olhar de lado faz parte do Idle), pés de apoio até 60° (ponta aberta é natural), canelas separadas ≥ 6% da altura
     // e o pé de apoio no chão: entre -2% e +4% da altura (sem afundar nem flutuar)
-    const bom = m.rostoGraus <= 35 && m.pesGraus <= 60 && m.separacaoPernas >= 0.06 && m.peMaisBaixoM[0] >= -0.02 && m.peMaisBaixoM[1] <= (c === 'Run' ? 0.12 : 0.04)
+    const bom = m.rostoGraus <= 35 && m.pesGraus <= 60 && m.separacaoPernas >= 0.06 && m.peMaisBaixoM[0] >= -0.02 && m.peMaisBaixoM[1] <= (/run|jump|hop|skip|cheer/i.test(c) ? 0.12 : 0.04)
     ok &&= bom
     console.log(`${bom ? 'OK  ' : 'FALHA'} ${process.argv[2]} ${c}`, JSON.stringify(m))
   }

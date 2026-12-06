@@ -4,7 +4,16 @@ const nomeOsso = (n: string) => n.replace(/^.*mixamorig:?/i, '').replace(/[:_]/g
 
 function ossos(raiz: THREE.Object3D) {
   const m = new Map<string, THREE.Bone>()
-  raiz.traverse(x => { if ((x as THREE.Bone).isBone && !m.has(nomeOsso(x.name))) m.set(nomeOsso(x.name), x as THREE.Bone) })
+  const colunas: THREE.Bone[] = []
+  raiz.traverse(x => {
+    if (!(x as THREE.Bone).isBone) return
+    // a coluna muda de nome entre exportadores (Mixamo: Spine → Spine1 → Spine2; Meshy web:
+    // Spine02 → Spine01 → Spine, de baixo para cima): vale a ordem a partir do quadril, não o nome
+    if (/^spine\d*$/.test(nomeOsso(x.name))) { colunas.push(x as THREE.Bone); return }
+    if (!m.has(nomeOsso(x.name))) m.set(nomeOsso(x.name), x as THREE.Bone)
+  })
+  const fundura = (b: THREE.Object3D) => { let d = 0; for (let p = b.parent; p; p = p.parent) d++; return d }
+  colunas.sort((a, b) => fundura(a) - fundura(b)).forEach((b, i) => { const n = i ? `spine${i}` : 'spine'; if (!m.has(n)) m.set(n, b) })
   return m
 }
 
