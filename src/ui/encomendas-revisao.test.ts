@@ -63,7 +63,7 @@ function game(cityId: string, level: Level, mem: SavedState) {
 
 function walk(g: Game, to: Vec) {
   walkTo(g, to)
-  for (let i = 0; i < 1200 && g.state.target && g.state.phase === 'explorar'; i++) step(g, .05)
+  for (let i = 0; i < 2400 && g.state.target && g.state.phase === 'explorar'; i++) step(g, .05)
   expect(g.state.phase).toBe('explorar')
   expect(dist(g.state.player, to)).toBeLessThan(.2)
 }

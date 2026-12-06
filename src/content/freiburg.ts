@@ -238,9 +238,18 @@ export const freiburg: CityContent = {
   lostItem: true,
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
-    { id: 'hug', who: 'hug', at: { x: -4.6, z: 14.0 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
-    { id: 'jonas', who: 'kind', at: { x: 9, z: 9.4 }, color: '#4a7fd0', scale: 0.62 },
-    { id: 'passant', who: 'passant', at: { x: -27, z: 9 }, color: '#5a7a5a' },
+    { id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
+    { id: 'jonas', who: 'kind', at: { x: 13.5, z: 14.1 }, color: '#4a7fd0', scale: 0.62 },
+    { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
+    // Moradores da fila do roteiro (vault roteiro/inicio.md): por ora só presença e gestos (src/content/elenco.ts);
+    // falas e capítulos de vínculo vêm com a skill jogo-morador.
+    // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
+    { id: 'mia', who: 'mia', at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
+    { id: 'hoffmann', who: 'hoffmann', at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
+    { id: 'yilmaz', who: 'yilmaz', at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
+    { id: 'meier', who: 'meier', at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
+    { id: 'joris', who: 'joris', at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
+      ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
   ],
   speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas' },
   dialog: { A1, A2, B1 },

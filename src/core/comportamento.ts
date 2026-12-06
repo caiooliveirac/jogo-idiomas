@@ -10,6 +10,8 @@ export type Gesto =
   | 'acenar' | 'concordar' | 'ombros' | 'falar' | 'ouvir' | 'negar' | 'cintura'
   | 'comemorar' | 'arrumar' | 'pegar' | 'cobrar'
   | 'pular' | 'saltitar' | 'brincar' | 'socorro' | 'birra'
+  | 'telefone' | 'beber' | 'brindar' | 'inspecionar' | 'apregoar' | 'carregar' | 'cansado' | 'sentarChao'
+  | 'pularCorda' | 'chutar' | 'agachar'
 
 export interface Atividade {
   gesto: Gesto

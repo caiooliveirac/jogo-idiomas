@@ -20,7 +20,7 @@
   },
   "cluePoint": {
     "cityId": "freiburg",
-    "at": { "x": 24, "z": -4 },
+    "at": { "x": 36, "z": -6 },
     "label": "Buchhandlung Weber · Carta",
     "propKind": "estante",
     "npcId": "weber",
@@ -40,7 +40,7 @@
   },
   "returnPoint": {
     "cityId": "freiburg",
-    "at": { "x": 24, "z": -4 },
+    "at": { "x": 36, "z": -6 },
     "label": "Buchhandlung Weber · Retorno",
     "propKind": "estante",
     "npcId": "weber",

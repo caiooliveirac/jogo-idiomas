@@ -20,7 +20,7 @@
   },
   "cluePoint": {
     "cityId": "freiburg",
-    "at": { "x": -8.2, "z": 13.4 },
+    "at": { "x": -12.3, "z": 20.1 },
     "label": "Bäckerei Hug · Encomenda",
     "propKind": "vitrine",
     "actionLabel": "Ver bilhete da encomenda (Bäckerei Hug)",
@@ -29,7 +29,7 @@
   },
   "counterPoint": {
     "cityId": "freiburg",
-    "at": { "x": -8.2, "z": 13.4 },
+    "at": { "x": -12.3, "z": 20.1 },
     "label": "Bäckerei Hug · Encomenda",
     "propKind": "vitrine",
     "actionLabel": "Escolher embrulho na Bäckerei Hug",
@@ -38,7 +38,7 @@
   },
   "returnPoint": {
     "cityId": "freiburg",
-    "at": { "x": -8.2, "z": 13.4 },
+    "at": { "x": -12.3, "z": 20.1 },
     "label": "Bäckerei Hug · Encomenda",
     "propKind": "vitrine",
     "actionLabel": "Entregar embrulho com Frau Hug",
