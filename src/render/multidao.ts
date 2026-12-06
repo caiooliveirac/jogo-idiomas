@@ -4,6 +4,7 @@
 import * as THREE from 'three'
 import { ator, type Ator } from './modelo.ts'
 import { animador, type Animar } from './animador.ts'
+import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { multidao, ondeEsta, reagir, type ConteudoMultidao, type Figurante, type Heroi } from '../core/multidao.ts'
 import { novoPedal, passoPedal, rumoAte, type EstadoPedal } from '../core/pedal.ts'
@@ -23,6 +24,7 @@ interface Vivo {
   /** reação ao herói: último aceno e passo para o lado em curso (suavizado) */
   aceno: number
   desvio: Vec
+  vida?: Vivacidade | null
 }
 
 const tingir = (o: THREE.Object3D, matiz: number) => {
@@ -141,6 +143,11 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
           n++
           v.animar(e.v > 0 ? 'andar' : (r?.gesto ?? e.gesto ?? 'ocioso'), e.v)
           a.update(dt)
+          // de perto: respira, tem postura do corpo e vira a cabeça para o herói quando reage
+          if (longe < 15) {
+            if (v.vida === undefined) v.vida = vivacidade(a.root, v.f.corpo === 'crianca' ? jeitos.crianca : v.f.corpo === 'idoso' ? jeitos.idoso : jeitos.normal)
+            v.vida?.update(dt, r?.olhar ? new THREE.Vector3(jogador.x, 1.6, jogador.z) : null, false)
+          }
         }
       }
       this.animados = n

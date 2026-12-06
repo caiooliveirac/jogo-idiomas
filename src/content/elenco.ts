@@ -14,6 +14,8 @@ export interface Papel {
   /** clipes por gesto abstrato; mais de um = variantes em rodízio */
   gestos: Partial<Record<Gesto, string[]>>
   perfil: Perfil
+  /** postura, respiração e atenção do olhar (src/render/vivacidade.ts › jeitos) */
+  jeito?: 'normal' | 'idoso' | 'ereto' | 'agitado' | 'crianca'
 }
 
 export const elenco = {
@@ -67,6 +69,7 @@ export const elenco = {
   },
   hug: {
     modelo: 'frau_hug',
+    jeito: 'idoso',
     // senhora alemã de ~65 anos; antes 1,62 m (menor que a média)
     altura: 1.64,
     clipes: ['anim/hug'],
@@ -136,6 +139,7 @@ export const elenco = {
   mia: {
     // Mia Hoffmann, 8 anos, do barquinho no Bächle (T-17).
     modelo: 'mia',
+    jeito: 'crianca',
     altura: 1.28,
     clipes: ['anim/lena', 'anim/crianca'],
     gestos: {
@@ -238,6 +242,7 @@ export const elenco = {
   meier: {
     // Herr Meier, queijos do Münstermarkt: tranquilo, irônico, leal.
     modelo: 'meier',
+    jeito: 'idoso',
     altura: 1.76,
     clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
@@ -272,6 +277,7 @@ export const elenco = {
   joris: {
     // Joris Beck, oficial em andança (espelho do herói): passa pela praça carregando a trouxa.
     modelo: 'joris',
+    jeito: 'ereto',
     altura: 1.78,
     clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
@@ -308,6 +314,7 @@ export const elenco = {
   sommer: {
     // Frau Sommer, relojoeira (1ª mestre; oficina ainda não existe).
     modelo: 'sommer',
+    jeito: 'ereto',
     altura: 1.62,
     clipes: ['anim/mulher'],
     gestos: {
@@ -337,6 +344,7 @@ export const elenco = {
   lenz: {
     // Dr. Lenz, arquivista (mistério do pão; arquivo ainda não existe).
     modelo: 'lenz',
+    jeito: 'ereto',
     altura: 1.68,
     clipes: ['anim/mulher'],
     gestos: {
@@ -400,6 +408,7 @@ export const elenco = {
   vogt: {
     // Opa Vogt, avô da Lena, freguês antigo da Weinstube: devagar, copo na mão, olha muito
     modelo: 'base_old',
+    jeito: 'idoso',
     altura: 1.72,
     clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
@@ -432,6 +441,7 @@ export const elenco = {
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',
+    jeito: 'agitado',
     altura: 1.78,
     clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
     gestos: {
