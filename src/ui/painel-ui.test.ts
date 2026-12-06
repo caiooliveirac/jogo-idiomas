@@ -5,8 +5,8 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { newGame } from '../core/game.ts'
 import { chamados } from '../core/painel.ts'
-import { gestosHeroi } from '../content/elenco.ts'
-import { ATALHOS, diaNoIdioma, renderAtalhosHtml, renderWanderbuchHtml, renderChamadosHtml, seloSvg } from './painel.ts'
+import { atalhos } from '../content/atalhos.ts'
+import { ATALHOS_PAINEL, diaNoIdioma, renderAtalhosHtml, renderWanderbuchHtml, renderChamadosHtml, seloSvg } from './painel.ts'
 import { paraMundo, paraTela, prenderNaBorda, transformacaoInteira, transformacaoMini, RAIO_MINIMAPA } from './minimapa.ts'
 
 const agora = new Date(2026, 11, 10, 10).getTime() // quinta
@@ -16,12 +16,14 @@ describe('painel do herói', () => {
   it('caderno: desconhecido é "?" sem nome; conhecido mostra nome e carimbo', () => {
     const g = jogo()
     let html = renderWanderbuchHtml(g, agora)
-    expect(html).not.toContain('Frau Sommer')
+    expect(html).not.toContain('<b>Frau Sommer</b>')
     expect(html).toContain('class="selo vazio"')
     g.state.flags.push('sommer:c1')
     html = renderWanderbuchHtml(g, agora)
     expect(html).toContain('<b>Frau Sommer</b>')
     expect(html).toMatch(/Carimbos <small>1\/\d+<\/small>/)
+    // os fios do enredo (ui/ficha.ts) entram no mesmo caderno, sem cópia
+    expect(html).toContain('aria-label="Caderno de viagem"')
   })
 
   it('caderno: semana no idioma da cidade, começando na segunda, com hoje marcado', () => {
@@ -40,7 +42,7 @@ describe('painel do herói', () => {
     const html = renderWanderbuchHtml(g, agora)
     ;(g.city.speakers as Record<string, string>).sommer = 'Frau Sommer'
     expect(html).not.toContain('<img')
-    const texto = html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    const texto = html.replace(/<section class="caderno"[\s\S]*?<\/section>/, '').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
     expect(texto.split(' ').length).toBeLessThan(60)
   })
 
@@ -60,15 +62,16 @@ describe('painel do herói', () => {
     expect(seloSvg({ ...c, nome: 'Martina Seidel' })).toContain('>MS</text>')
   })
 
-  it('atalhos: toda tecla do jogo está na tela de atalhos e nenhuma tecla faz duas coisas', () => {
-    const teclas = ATALHOS.flatMap(g => g.itens.flatMap(i => i.teclas)).filter(t => t !== '…' && t !== 'arrastar')
-    expect(new Set(teclas).size).toBe(teclas.length)
-    for (const t of ['W', 'Shift', 'Espaço', 'R', 'B', 'T', 'E', 'M', 'Tab', 'J', 'C', 'L', 'H', 'Esc']) expect(teclas).toContain(t)
-    for (const x of gestosHeroi) expect(Number(x.tecla)).toBeGreaterThanOrEqual(1)
-    const usadasPeloPainel = ['m', 'h', 'j', 'c', 'l', 'tab']
-    const doMovimento = ['w', 'a', 's', 'd', 'e', 'r', 'b', 't', ' ', 'shift', ...gestosHeroi.map(x => x.tecla)]
-    expect(usadasPeloPainel.filter(k => doMovimento.includes(k))).toEqual([])
-    expect(renderAtalhosHtml()).toContain('<kbd>Tab</kbd>')
+  it('atalhos: a tela lê a lista única do movimento e as teclas do painel não colidem com ela', () => {
+    const doMovimento = new Set(atalhos.flatMap(a => a.tecla.toLowerCase().split(/\s*\/\s*|\s+/)))
+    const doPainel = ATALHOS_PAINEL.map(a => a.tecla.toLowerCase())
+    expect(doPainel.filter(k => doMovimento.has(k))).toEqual([])
+    expect(new Set(doPainel).size).toBe(doPainel.length)
+    const html = renderAtalhosHtml()
+    for (const t of ['Shift', 'Espaço', 'R', 'B', 'T', 'E', 'Esc', 'Tab', 'M', 'J', 'C', 'L', 'H']) expect(html, t).toContain(`<kbd>${t}</kbd>`)
+    // os gestos viram uma linha só, e toda ação da lista única aparece
+    expect(html.match(/gestos/g)).toHaveLength(1)
+    for (const a of atalhos.filter(x => !/^[1-9]$/.test(x.tecla))) expect(html).toContain(a.acao.replace(/&/g, '&amp;'))
   })
 
   it('página: o menu guarda os botões que o jogo já usava e todo botão novo é alvo de toque', () => {

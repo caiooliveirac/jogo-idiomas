@@ -1,9 +1,10 @@
-// Mapa reaproveitável: desenha qualquer MapData, girado igual à câmera (o que está em cima na tela
+// Mapa reaproveitável: desenha qualquer MapData ou o interior ativo, girado igual à câmera (o que está em cima na tela
 // está em cima no mapa). O minimapa acompanha o herói e prende na borda o que está longe; o mapa
 // grande mostra a cidade inteira com os nomes. Tocar em qualquer um manda o herói andar até lá.
 import type { Game } from '../core/game.ts'
 import { setTarget } from '../core/game.ts'
-import { marcasDoMapa, type Marca } from '../core/painel.ts'
+import { marcasDoMapa, type Marca, type Onde } from '../core/painel.ts'
+import { activeInterior, interiorBounds, interiorNpcPosition } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
 
 /** Raio (m) que o minimapa mostra em volta do herói. */
@@ -15,6 +16,8 @@ export interface MapaExtra {
   /** bicicleta estacionada, se houver */
   bicicleta: Vec | null
   pontosEncomenda: readonly Vec[]
+  /** posição viva dos moradores (view.moradores()) */
+  onde?: Onde
 }
 
 export interface Transformacao { f: Vec; escala: number; cx: number; cy: number }
@@ -106,16 +109,21 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = cor; ctx.fill()
     ctx.lineWidth = 1.6 * k; ctx.strokeStyle = contorno; ctx.stroke()
   }
-  for (const pt of extra.pontosEncomenda) { const q = lugar(pt); if (!q.fora) bola(q.x, q.y, 3.4 * k, '#5d478b') }
+  // portas de estabelecimentos abertos na rua
+  for (const it of m.interiors ?? []) { const q = lugar(it.portal.at); if (!q.fora) bola(q.x, q.y, 3.2 * k, '#b8432f') }
+  // pontos de exploração da cidade (estojo do acordeão…)
+  for (const sp of g.city.spots ?? []) { const q = lugar(sp.at); if (!q.fora) bola(q.x, q.y, 4.2 * k, '#d98a24') }
+  const orderPoints = extra.pontosEncomenda
+  for (const pt of orderPoints) { const q = lugar(pt); if (!q.fora) bola(q.x, q.y, 3.4 * k, '#5d478b') }
 
   const pulso = 1 + 0.18 * Math.sin(s.t * 4)
   const desenharMarca = (mc: Marca) => {
     const q = lugar(mc.at)
-    if (q.fora && (mc.tipo === 'morador' || mc.tipo === 'estacao' || mc.tipo === 'lugar')) return
+    if (q.fora && (mc.tipo === 'morador' || mc.tipo === 'estacao')) return
     const r = (q.fora ? 3.4 : 4.6) * k
     if (mc.tipo === 'estacao') {
-      ctx.fillStyle = TINTA; ctx.fillRect(q.x - 5 * k, q.y - 4 * k, 10 * k, 8 * k)
-      ctx.fillStyle = '#fbf5ea'; ctx.fillRect(q.x - 3.4 * k, q.y - 2.4 * k, 2.6 * k, 2.6 * k); ctx.fillRect(q.x + 0.8 * k, q.y - 2.4 * k, 2.6 * k, 2.6 * k)
+      ctx.fillStyle = TINTA; ctx.font = `${Math.round(12 * k)}px system-ui, sans-serif`; ctx.textAlign = 'center'
+      ctx.fillText('🚉', q.x, q.y + 4 * k)
     } else if (mc.tipo === 'objetivo') {
       ctx.strokeStyle = mc.cor; ctx.lineWidth = 2.4 * k
       ctx.beginPath(); ctx.arc(q.x, q.y, 7 * k * pulso, 0, Math.PI * 2); ctx.stroke()
@@ -133,8 +141,8 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
       }
     }
   }
-  const ordem: Marca['tipo'][] = ['estacao', 'lugar', 'morador', 'novo', 'aberto', 'objetivo']
-  const marcas = marcasDoMapa(g)
+  const ordem: Marca['tipo'][] = ['estacao', 'morador', 'novo', 'aberto', 'objetivo']
+  const marcas = marcasDoMapa(g, extra.onde)
   for (const tipo of ordem) for (const mc of marcas) if (mc.tipo === tipo) desenharMarca(mc)
 
   if (extra.bicicleta) {
@@ -163,19 +171,55 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   ctx.restore()
 }
 
+type Interior = NonNullable<ReturnType<typeof activeInterior>>
+
+/** Dentro de um estabelecimento: a planta do cômodo inteira, com móveis, porta de saída e quem trabalha ali. */
+function desenharInterior(ctx: CanvasRenderingContext2D, g: Game, inside: Interior, t: Transformacao, W: number, k: number) {
+  const P = (p: Vec) => { const q = paraTela(t, p); return [q.x, q.y] as const }
+  const ret = (x: number, z: number, w: number, d: number) => {
+    ctx.beginPath()
+    ;[{ x: x - w / 2, z: z - d / 2 }, { x: x + w / 2, z: z - d / 2 }, { x: x + w / 2, z: z + d / 2 }, { x: x - w / 2, z: z + d / 2 }]
+      .forEach((c, i) => { const [a, b] = P(c); if (i) ctx.lineTo(a, b); else ctx.moveTo(a, b) })
+    ctx.closePath()
+  }
+  const bola = (p: Vec, r: number, cor: string) => {
+    const [x, y] = P(p)
+    ctx.beginPath(); ctx.arc(x, y, r * k, 0, Math.PI * 2); ctx.fillStyle = cor; ctx.fill()
+    ctx.lineWidth = 1.6 * k; ctx.strokeStyle = '#fbf5ea'; ctx.stroke()
+  }
+  ctx.save()
+  ctx.clearRect(0, 0, W, W)
+  ctx.beginPath(); ctx.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2); ctx.clip()
+  ctx.fillStyle = '#d9c9a8'; ctx.fillRect(0, 0, W, W)
+  const b = interiorBounds(inside)
+  ctx.fillStyle = inside.theme.floorColor; ctx.strokeStyle = inside.theme.trimColor ?? '#5c4936'; ctx.lineWidth = 3 * k
+  ret((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, b.maxZ - b.minZ); ctx.fill(); ctx.stroke()
+  for (const fx of inside.fixtures) {
+    if (fx.solid === false) continue
+    ctx.fillStyle = fx.color ?? inside.theme.woodColor
+    ret(fx.x, fx.z, fx.w, fx.d); ctx.fill()
+  }
+  bola(inside.exit.at, 5.2, '#2f7d49')
+  for (const fx of inside.fixtures) if (fx.interaction) bola({ x: fx.x, z: fx.z }, 4, fx.interaction.kind === 'order' ? '#5d478b' : '#d98a24')
+  for (const npc of inside.npcs) bola(interiorNpcPosition(npc, g.state.hugWork).pos, 4.6, npc.color || '#7a4e7e')
+  bola(g.state.player, 4.6, '#3d6fb0')
+  ctx.restore()
+}
+
 export function createMinimap(
   canvas: HTMLCanvasElement,
   getGame: () => Game | null,
   forward: () => Vec,
   orderPoints: readonly Vec[] = [],
-  extra: () => Pick<MapaExtra, 'rumo' | 'bicicleta'> = () => ({ rumo: forward(), bicicleta: null }),
+  extra: () => Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde'> = () => ({ rumo: forward(), bicicleta: null }),
 ) {
   const ctx = canvas.getContext('2d')!
   let t: Transformacao = { f: forward(), escala: 1, cx: 0, cy: 0 }
+  let espaco: ReturnType<typeof activeInterior> = null
 
   canvas.addEventListener('pointerdown', e => {
     const g = getGame()
-    if (!g) return
+    if (!g || activeInterior(g) !== espaco) return
     e.stopPropagation()
     const r = canvas.getBoundingClientRect()
     const x = (e.clientX - r.left) * (canvas.width / r.width), y = (e.clientY - r.top) * (canvas.height / r.height)
@@ -184,6 +228,12 @@ export function createMinimap(
 
   return function draw(g: Game) {
     const W = canvas.width
+    espaco = activeInterior(g)
+    if (espaco) {
+      t = transformacaoInteira(forward(), interiorBounds(espaco), W, W, 0.66)
+      desenharInterior(ctx, g, espaco, t, W, W / 120)
+      return
+    }
     t = transformacaoMini(forward(), g.state.player, W)
     desenhar(ctx, g, t, W, W, { ...extra(), pontosEncomenda: orderPoints }, { mini: true, k: W / 120 })
   }

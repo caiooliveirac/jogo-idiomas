@@ -157,6 +157,16 @@
   .idioma-barra .exp { position: absolute; left: 0; top: 0; bottom: 0; background: #dec79e; }
   .idioma-barra .dem { position: absolute; left: 0; top: 0; bottom: 0; background: #3f9a4a; }
   .prio-lista { display: grid; gap: 7px; margin-top: 6px; }
+  .caderno { margin: 12px 0; padding: 12px; border-radius: 14px; background: #fffaf0; border: 1px solid var(--borda); }
+  .caderno h3 { margin-top: 0; }
+  .caderno .fios { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+  .caderno .fio { display: grid; gap: 2px; }
+  .caderno .fio span { color: #4a3a2a; }
+  .fio-hoje, .fio-espera { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .fio-hoje { background: #2f6b3a; color: #fff; }
+  .fio-espera { background: #eadfcd; color: #6a5a4a; }
+  .fio-lista { margin: 6px 0; } .fio-lista ul { list-style: none; padding-left: 4px; margin: 4px 0; }
+  .fio-lista li.feita { color: #6a7a5a; }
   .prio-btn { text-align: left; background: #fbf7ef; border: 2px solid var(--borda); border-radius: 12px; padding: 8px 11px; min-height: 44px; display: grid; gap: 2px; }
   .prio-btn.on { border-color: var(--acento); background: #fff5f1; }
   .prio-btn small { color: #6a5a4a; font-size: 12px; }
@@ -237,6 +247,26 @@
   .encomenda-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
   .encomenda-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
+  /* Interiores jogáveis: indicador de ambiente, saída acessível e painel de inspeção */
+  #interior-banner { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 48px); left: 10px; z-index: 6; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(251,245,234,.95); border: 2px solid var(--borda); border-radius: 12px; padding: 4px 8px 4px 12px; box-shadow: 0 4px 14px rgba(43,36,32,.16); }
+  .interior-badge-nome { font-weight: 700; font-size: 14px; color: var(--tinta); }
+  .interior-sair { background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; min-height: 44px; font-weight: 700; font-size: 14px; }
+  .interior-sair:hover, .interior-sair:focus-visible { background: #983222; outline: 2px solid var(--tinta); outline-offset: 1px; }
+  #interior-painel { z-index: 20; }
+  #interior-painel .interior-card { position: relative; width: min(560px, 100%); max-height: 88vh; overflow: auto; }
+  .interior-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .interior-kicker { margin: 0 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #7a6a5a; }
+  .interior-subtitulo { margin: 2px 0 0; font-size: 14px; color: #6a5a4a; }
+  .interior-fechar { background: #fff; border: 1px solid var(--borda); border-radius: 10px; min-width: 44px; min-height: 44px; font-size: 18px; flex-shrink: 0; }
+  .interior-texto { margin: 12px 0; padding: 12px 14px; background: #fffdf7; border: 2px solid var(--borda); border-radius: 12px; }
+  .interior-texto .de { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
+  .interior-pt { margin: 6px 0 0; font-size: 14px; color: #5f5042; }
+  .interior-glosa-wrap { margin-top: 6px; }
+  .interior-historia { margin: 10px 0 0; padding: 10px 12px; border-left: 4px solid #b8843b; background: #f6eedf; border-radius: 0 10px 10px 0; font-size: 14px; color: #4e3b28; }
+  .interior-historia b { display: block; margin-bottom: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #6e4a1c; }
+  .interior-historia p { margin: 0; }
+  .interior-acoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
   @media (max-width: 768px), (pointer: coarse) {
     .alvo-toque { min-height: 44px; min-width: 44px; }
     .motivos .motivo-btn.alvo-toque { min-height: 48px; }
@@ -267,6 +297,7 @@
   <span id="objetivo">Freiburg · Münsterplatz</span>
   <button id="relogio" class="alvo-toque" hidden aria-label="Dia e hora na cidade"><i class="astro"></i><b id="relogioDia"></b><span id="relogioHora"></span><i class="feira" title="feira aberta"></i></button>
 </div>
+<div id="interior-banner" hidden aria-live="polite"></div>
 <div id="avisos"></div>
 <canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
 <button id="mapaMini" class="alvo-toque" aria-label="Abrir o mapa (M)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -288,6 +319,7 @@
 <div id="ficha" class="tela" hidden></div>
 <div id="missao" class="tela" hidden></div>
 <div id="encomenda" class="tela" hidden></div>
+<div id="interior-painel" class="tela" hidden></div>
 <div id="vocab-painel" hidden></div>
 <div id="estacao" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>

@@ -427,3 +427,23 @@ export const gestosHeroi = [
 
 /** Clipes que ficam no ar por mais tempo (parado, andando, conversando) precisam olhar para a frente. */
 export const gestosLongos: Gesto[] = ['ocioso', 'andar', 'falar', 'ouvir']
+
+/**
+ * Corpos da multidão (gente sem fala, src/core/multidao.ts): modelos leves do acervo, um ou mais por corpo,
+ * com os pacotes e os clipes de cada gesto. Altura fixa por modelo (os clipes transferidos são
+ * reaproveitados entre clones); a variação de tamanho vem de ±4% na escala.
+ */
+export const corposFigurantes = {
+  homem: { modelos: ['base_m', 'player_m'], altura: 1.76, clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: { ocioso: ['Idle_02', 'Idle_3', 'Idle_7', 'Idle_11'], andar: ['walking_2', 'Casual_Walk', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      telefone: ['Phone_Call_Gesture'], beber: ['Stand_and_Drink'], pegar: ['Collect_Object'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'], correr: ['Run_02'] } },
+  mulher: { modelos: ['base_young', 'player_f'], altura: 1.66, clipes: ['anim/mulher'],
+    gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around'], telefone: ['Phone_Conversation'],
+      beber: ['Stand_and_Drink'], pegar: ['Female_Stand_Pick_Fruit_Basket'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
+  idoso: { modelos: ['base_old'], altura: 1.72, clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: { ocioso: ['Idle_6', 'Idle_9', 'Idle_15'], andar: ['Casual_Walk', 'walking_2'], olhar: ['Long_Breathe_and_Look_Around'], pegar: ['Collect_Object'],
+      beber: ['Stand_and_Drink'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
+  crianca: { modelos: ['kid_boy'], altura: 1.3, clipes: ['anim/lena', 'anim/crianca'],
+    gestos: { ocioso: ['Happy_Sway_Standing'], andar: ['Skip_Forward'], correr: ['Run_02'], brincar: ['Indoor_Play', 'Hop_with_Arms_Raised'], pularCorda: ['Jump_Rope'],
+      chutar: ['Kick_a_Soccer_Ball'], agachar: ['Female_Crouch_Pick_Up_Place_Side'], olhar: ['Look_Around_Dumbfounded'] } },
+} as const satisfies Record<string, { modelos: readonly string[]; altura: number; clipes: readonly string[]; gestos: Partial<Record<Gesto, readonly string[]>> }>

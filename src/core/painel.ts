@@ -1,5 +1,5 @@
-// Caderno de viagem (Wanderbuch) e painel do herói, sem DOM: tudo aqui é leitura do estado do jogo.
-// Carimbos = capítulos vividos com cada morador; fios = conversas que estão abertas agora;
+// Painel do herói (HUD), sem DOM: tudo aqui é leitura do estado do jogo. Os fios do enredo ficam em caderno.ts.
+// Carimbos = capítulos vividos com cada morador; chamados = conversas que estão abertas agora;
 // agenda = dias da semana em que um morador conhecido tem algo próprio; barras = progresso real.
 // Regra do mapa (vault specs/minimapa.md): morador só aparece depois de conhecido; quem ainda é
 // desconhecido só aparece como "?" nos níveis com seta (tuning.marker).
@@ -35,14 +35,17 @@ export interface Chamado {
   novo: boolean
 }
 
-export interface Marca { at: Vec; cor: string; tipo: 'morador' | 'aberto' | 'novo' | 'lugar' | 'estacao' | 'objetivo'; nome: string }
+export interface Marca { at: Vec; cor: string; tipo: 'morador' | 'aberto' | 'novo' | 'estacao' | 'objetivo'; nome: string }
+
+/** Posição viva de um morador vinda da cena (`view.moradores()`); sem ela, vale a conta do núcleo. */
+export type Onde = (id: string) => Vec | undefined
 
 const CORRIDA = ['venceu', 'perdeu', 'rennen:nein']
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
 
 /** Onde o morador está agora (quem faz ronda anda; a cena usa a mesma conta). */
-export function posMorador(g: Game, n: NpcDef): Vec {
-  return n.ronda ? ronda(n.ronda, g.state.t + sementeDe(n.id) % 97).pos : n.at
+export function posMorador(g: Game, n: NpcDef, onde?: Onde): Vec {
+  return onde?.(n.id) ?? (n.ronda ? ronda(n.ronda, g.state.t + sementeDe(n.id) % 97).pos : n.at)
 }
 
 const nomeDe = (g: Game, n: NpcDef) => g.city.speakers[n.who] ?? n.id
@@ -67,7 +70,7 @@ export function carimbos(g: Game): Carimbo[] {
 }
 
 /** Conversas e lugares abertos agora, do mais perto ao mais longe. */
-export function chamados(g: Game, max = 3): Chamado[] {
+export function chamados(g: Game, max = 3, onde?: Onde): Chamado[] {
   const s = g.state
   const seta = g.city.tuning[s.level].marker
   const out: Chamado[] = []
@@ -75,7 +78,7 @@ export function chamados(g: Game, max = 3): Chamado[] {
     if (!n.node || !capituloAtual(s, n)) continue
     const novo = !conhece(g, n)
     if (novo && !seta) continue
-    const at = posMorador(g, n)
+    const at = posMorador(g, n, onde)
     out.push({ id: n.id, nome: nomeDe(g, n), cor: n.color, at, dist: dist(at, s.player), tipo: 'morador', novo })
   }
   for (const sp of g.city.spots ?? []) {
@@ -86,12 +89,11 @@ export function chamados(g: Game, max = 3): Chamado[] {
 }
 
 /** O que o mapa desenha além do chão: moradores conhecidos, quem tem conversa aberta, lugares, estação e objetivo. */
-export function marcasDoMapa(g: Game): Marca[] {
+export function marcasDoMapa(g: Game, onde?: Onde): Marca[] {
   const s = g.state
   const seta = g.city.tuning[s.level].marker
   const out: Marca[] = []
   for (const st of g.map.stations ?? []) out.push({ at: st.at, cor: '#2b2420', tipo: 'estacao', nome: st.label })
-  for (const sp of g.city.spots ?? []) out.push({ at: sp.at, cor: '#d98a24', tipo: 'lugar', nome: sp.label })
   if (g.city.lostItem && (s.flags.includes('devolvido') || s.flags.includes('amiga') || s.hero.skills.includes('orientacao'))) {
     out.push({ at: s.lena, cor: '#e0a020', tipo: 'morador', nome: g.city.speakers.lena ?? 'Lena' })
   }
@@ -100,7 +102,7 @@ export function marcasDoMapa(g: Game): Marca[] {
     const aberto = Boolean(capituloAtual(s, n))
     const sabe = conhece(g, n) || s.hero.skills.includes('orientacao')
     if (!sabe && !(aberto && seta)) continue
-    out.push({ at: posMorador(g, n), cor: n.color, tipo: sabe ? (aberto ? 'aberto' : 'morador') : 'novo', nome: nomeDe(g, n) })
+    out.push({ at: posMorador(g, n, onde), cor: n.color, tipo: sabe ? (aberto ? 'aberto' : 'morador') : 'novo', nome: nomeDe(g, n) })
   }
   const op = objectivePos(g)
   if (op && seta) out.push({ at: op, cor: '#ffcc33', tipo: 'objetivo', nome: '' })

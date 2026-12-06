@@ -274,6 +274,32 @@ export function dueWords(
   return opts.limit !== undefined ? list.slice(0, opts.limit) : list
 }
 
+/**
+ * Palavras que o mundo deve trazer de volta (pedido de morador, placa, recado): vistas ou ouvidas, ainda pouco
+ * recuperadas e sem aparecer há pelo menos `minDias`. Inclui as não salvas, porque quem só ouviu também esquece;
+ * a fila de revisão (`dueWords`) continua só com as salvas. Errou ou venceu na fila: volta primeiro.
+ */
+export function paraReencontrar(
+  store: VocabStore,
+  opts: { lang?: string; now?: number; limit?: number; minDias?: number; maxRecuperacoes?: number } = {},
+): VocabEntry[] {
+  const now = opts.now ?? Date.now()
+  const lang = opts.lang?.trim().toLowerCase()
+  const espera = (opts.minDias ?? 1) * DAY_MS
+  const teto = opts.maxRecuperacoes ?? 2
+  const vencida = (e: VocabEntry) => e.saved && e.due <= now
+  const list = Object.values(store.entries)
+    .filter(e => (!lang || e.lang === lang) && e.recuperacoes < teto && (vencida(e) || now - e.ultimo >= espera))
+    .sort((a, b) => {
+      if ((a.erros > 0) !== (b.erros > 0)) return a.erros > 0 ? -1 : 1
+      if (vencida(a) !== vencida(b)) return vencida(a) ? -1 : 1
+      if (a.recuperacoes !== b.recuperacoes) return a.recuperacoes - b.recuperacoes
+      if (a.ultimo !== b.ultimo) return a.ultimo - b.ultimo
+      return a.key.localeCompare(b.key)
+    })
+  return opts.limit !== undefined ? list.slice(0, opts.limit) : list
+}
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**

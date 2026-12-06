@@ -22,7 +22,7 @@ describe('caderno de viagem (painel do herói)', () => {
     g.state.flags.push('mia:c1', 'padaria', 'devolvido')
     const cs = carimbos(g)
     expect(cs.find(c => c.id === 'mia')).toMatchObject({ feitos: 1, conhecido: true })
-    expect(cs.find(c => c.id === 'hug')).toMatchObject({ feitos: 1, total: 1 })
+    expect(cs.find(c => c.id === 'hug')).toMatchObject({ feitos: 1, conhecido: true })
     expect(cs.find(c => c.id === 'lena')).toMatchObject({ feitos: 1, conhecido: true })
     for (const c of cs) expect(c.feitos).toBeLessThanOrEqual(c.total)
     const b = barras(g)

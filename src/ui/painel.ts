@@ -3,42 +3,29 @@
 // e seta, menu único (caderno + atalhos para mapa, missões, personagem, encomendas, teclas e som),
 // mapa grande e carimbo que cai na tela quando um capítulo se fecha. Só lê o núcleo (core/caderno.ts).
 import type { Game } from '../core/game.ts'
-import { walkTo } from '../core/game.ts'
-import { agendaSemana, barras, carimbos, chamados, relogioPainel, rumoNaTela, type Carimbo, type Chamado } from '../core/painel.ts'
+import { agendaSemana, barras, carimbos, chamados, relogioPainel, rumoNaTela, type Carimbo, type Chamado, type Onde } from '../core/painel.ts'
 import { fmtMoney } from '../core/rpg.ts'
 import { DIAS } from '../core/relogio.ts'
 import { dueWords } from '../core/vocab.ts'
 import type { Vec } from '../core/types.ts'
 import { desenharMapaGrande, type MapaExtra } from './minimapa.ts'
 import { esc } from './vocab.ts'
+import { renderCadernoHtml } from './ficha.ts'
+import { atalhos, type Atalho } from '../content/atalhos.ts'
+import { activeInterior } from '../core/interiores.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 const VISTO = 'jogo-idiomas:carimbosVistos'
 
-/** Atalhos do jogo: tecla no computador e o equivalente no toque. Fonte única da tela de atalhos. */
-export const ATALHOS: readonly { grupo: string; itens: readonly { teclas: readonly string[]; faz: string; toque: string }[] }[] = [
-  { grupo: 'Andar', itens: [
-    { teclas: ['W', 'A', 'S', 'D'], faz: 'Andar', toque: 'tocar no chão' },
-    { teclas: ['Shift'], faz: 'Correr', toque: '🏃' },
-    { teclas: ['Espaço'], faz: 'Pular', toque: '⤴' },
-    { teclas: ['R'], faz: 'Rolar', toque: '↻' },
-    { teclas: ['B'], faz: 'Bicicleta', toque: '🚲' },
-    { teclas: ['T'], faz: 'Jeito de andar', toque: '😊' },
-    { teclas: ['1', '…', '6'], faz: 'Gestos', toque: '😊' },
-  ] },
-  { grupo: 'Cidade', itens: [
-    { teclas: ['E'], faz: 'Pegar ou abrir', toque: 'botão vermelho' },
-    { teclas: ['arrastar'], faz: 'Girar a câmera', toque: 'arrastar' },
-    { teclas: ['M'], faz: 'Mapa', toque: 'tocar em ⤢ no minimapa' },
-  ] },
-  { grupo: 'Caderno', itens: [
-    { teclas: ['Tab'], faz: 'Caderno e menu', toque: 'tocar no retrato' },
-    { teclas: ['J'], faz: 'Missões', toque: 'menu' },
-    { teclas: ['C'], faz: 'Personagem', toque: 'menu' },
-    { teclas: ['L'], faz: 'Encomendas', toque: 'menu' },
-    { teclas: ['H'], faz: 'Atalhos', toque: 'menu' },
-    { teclas: ['Esc'], faz: 'Fechar', toque: '✕' },
-  ] },
+/** Teclas do painel (as do herói vêm de src/content/atalhos.ts, lista única da thread de movimento). */
+export const ATALHOS_PAINEL: readonly Atalho[] = [
+  { tecla: 'Tab', acao: 'caderno e menu', toque: 'tocar no retrato' },
+  { tecla: 'M', acao: 'mapa da cidade', toque: '⤢ no minimapa' },
+  { tecla: 'J', acao: 'missões', toque: 'menu' },
+  { tecla: 'C', acao: 'personagem', toque: 'menu' },
+  { tecla: 'L', acao: 'encomendas', toque: 'menu' },
+  { tecla: 'H', acao: 'atalhos', toque: 'menu' },
+  { tecla: 'arrastar', acao: 'girar a câmera', toque: 'arrastar' },
 ]
 
 const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h }
@@ -88,6 +75,7 @@ export function renderWanderbuchHtml(g: Game, agora: number): string {
   return `<h2>Caderno de viagem <small>${esc(g.city.name.split('·')[0].trim())}</small></h2>
     <h3>Carimbos <small>${b.carimbos.feitos}/${b.carimbos.total}</small></h3>
     <ul class="carimbos">${selos}</ul>
+    ${renderCadernoHtml(g)}
     <h3>Semana</h3>
     <ul class="semana">${semana}</ul>
     ${rever.length ? `<h3>Para dizer de novo <small>toque e confira</small></h3><div class="reveres">${palavras}</div>` : ''}
@@ -103,16 +91,24 @@ export function renderChamadosHtml(fios: readonly Chamado[]): string {
 }
 
 export function renderAtalhosHtml(): string {
-  const grupos = ATALHOS.map(gr => `<h3>${esc(gr.grupo)}</h3><ul class="teclas">${gr.itens.map(i =>
-    `<li><span class="caps">${i.teclas.map(t => t === '…' ? '…' : `<kbd>${esc(t)}</kbd>`).join('')}</span><b>${esc(i.faz)}</b><small>${esc(i.toque)}</small></li>`).join('')}</ul>`).join('')
-  return `<div class="card atalhos"><button type="button" class="fechar alvo-toque" aria-label="Fechar atalhos">✕</button><h2>Atalhos</h2>${grupos}</div>`
+  const caps = (t: string) => t.split(/\s*\/\s*|\s+/).filter(Boolean).map(x => `<kbd>${esc(x)}</kbd>`).join('')
+  const linha = (i: Atalho) => `<li><span class="caps">${caps(i.tecla)}</span><b>${esc(i.acao)}</b><small>${esc(i.toque ?? '')}</small></li>`
+  const grupo = (titulo: string, itens: readonly Atalho[]) => itens.length ? `<h3>${esc(titulo)}</h3><ul class="teclas">${itens.map(linha).join('')}</ul>` : ''
+  // os seis gestos viram uma linha só
+  const gestos = atalhos.filter(a => /^[1-9]$/.test(a.tecla))
+  const pe = atalhos.filter(a => a.quando === 'a pé' && !gestos.includes(a))
+  if (gestos.length) pe.push({ tecla: `${gestos[0].tecla} – ${gestos[gestos.length - 1].tecla}`.replace(/\s/g, '\u00a0'), acao: 'gestos', toque: gestos[0].toque })
+  return `<div class="card atalhos"><button type="button" class="fechar alvo-toque" aria-label="Fechar atalhos">✕</button><h2>Atalhos</h2>
+    ${grupo('A pé', pe)}${grupo('De bicicleta', atalhos.filter(a => a.quando === 'de bicicleta'))}${grupo('Sempre', atalhos.filter(a => !a.quando))}${grupo('Caderno e mapa', ATALHOS_PAINEL)}</div>`
 }
 
 export interface PainelOpts {
   getGame(): Game | null
   /** direção para onde a câmera olha (mesma do minimapa) */
   frente(): Vec
-  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta'>
+  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde'>
+  /** manda o herói até um ponto da rua (sai do interior se for preciso) */
+  andarAte(p: Vec): void
   pontosEncomenda: readonly Vec[]
   /** outra tela do jogo (ficha, missão, encomenda, vocabulário, fim) está aberta */
   outroAberto(): boolean
@@ -170,7 +166,7 @@ export function createPainel(o: PainelOpts): Painel {
   }
   function abrirMapa() {
     const g = o.getGame()
-    if (!g) return
+    if (!g || activeInterior(g)) return
     fechar()
     mapa.hidden = false
     toqueParaMundo = desenharMapaGrande(tela, g, o.frente(), { ...o.extraMapa(), pontosEncomenda: o.pontosEncomenda })
@@ -200,14 +196,14 @@ export function createPainel(o: PainelOpts): Painel {
   tela.addEventListener('pointerdown', e => {
     const g = o.getGame()
     if (!g || !toqueParaMundo || g.state.phase !== 'explorar') return
-    walkTo(g, toqueParaMundo(e.clientX, e.clientY))
+    o.andarAte(toqueParaMundo(e.clientX, e.clientY))
     mapa.hidden = true
   })
   fiosEl.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-chamado]')
     const g = o.getGame()
     const f = fios.find(x => x.id === b?.dataset.chamado)
-    if (g && f && g.state.phase === 'explorar' && !o.outroAberto() && !aberto()) walkTo(g, f.at)
+    if (g && f && g.state.phase === 'explorar' && !o.outroAberto() && !aberto()) o.andarAte(f.at)
   })
 
   // dica de tecla nos botões de ação (só aparece com mouse): o rótulo já diz a tecla entre parênteses
@@ -253,7 +249,9 @@ export function createPainel(o: PainelOpts): Painel {
       }
       if (n % 6 === 0) {
         const f = o.frente()
-        fios = g.state.phase === 'explorar' ? chamados(g) : []
+        const dentro = Boolean(activeInterior(g))
+        document.body.dataset.interior = String(dentro)
+        fios = g.state.phase === 'explorar' && !dentro ? chamados(g, 3, o.extraMapa().onde) : []
         const chave = fios.map(x => x.id + (x.novo ? '?' : '')).join('|')
         if (chave !== chaveFios) { chaveFios = chave; fiosEl.innerHTML = renderChamadosHtml(fios) }
         fios.forEach((x, i) => {

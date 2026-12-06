@@ -1,0 +1,106 @@
+{
+ "ACOES_1845": {
+  "entrar": "historia-1845-entrar",
+  "cruzar": "historia-1845-cruzar",
+  "acompanhar": "historia-1845-acompanhar",
+  "anotarObservacao": "historia-1845-anotar-observacao",
+  "despachar": "historia-1845-despachar",
+  "guardar": "historia-1845-guardar",
+  "errar": "historia-1845-trocar-caixas"
+ },
+ "FATO_1845": {
+  "id": "F1845-02",
+  "texto": "A ferrovia de Baden chegou a Freiburg em 1845, ligando a cidade a Offenburg.",
+  "fonte": "Landesarchiv Baden-Württemberg · K33, Teil 1, p. 45 (pesquisa #180)",
+  "url": "https://www.landesarchiv-bw.de/sixcms/media.php/120/K33_175_Jahre_Eisenbahn_am_Oberrhein_Text_Teil1.pdf"
+ },
+ "FONTES_1845": {
+  "historia-1845-aviso": {
+   "titulo": "Aviso de despacho",
+   "pista": "historia-1845-pista-aviso",
+   "abrir": "Ler o aviso de despacho",
+   "contexto": "O aviso usa as mesmas marcas pintadas nas caixas.",
+   "falas": {
+    "A0": {
+     "de": "Die Kisten mit △ kommen zum Zug. Die Kisten mit ○ bleiben hier.",
+     "pt": "As caixas com △ vão para o trem. As caixas com ○ ficam aqui."
+    },
+    "B1": {
+     "de": "Bitte bringen Sie die Kisten mit dem Dreieck zum Zug. Die mit dem Kreis bleiben bis zur Abholung hier.",
+     "pt": "Por favor, leve as caixas com triângulo até o trem. As que têm um círculo ficam aqui até a retirada."
+    }
+   }
+  },
+  "historia-1845-porte": {
+   "titulo": "Carta de porte",
+   "pista": "historia-1845-pista-porte",
+   "abrir": "Ler a carta de porte",
+   "contexto": "O canto com a marca da caixa se rasgou. O número da remessa ainda está legível.",
+   "falas": {
+    "A0": {
+     "de": "Nummer 27. Eine Kiste für Offenburg. Heute.",
+     "pt": "Número 27. Uma caixa para Offenburg. Hoje."
+    },
+    "B1": {
+     "de": "Sendung Nr. 27: eine Kiste für Offenburg. Die Kiste soll noch heute auf den Zug.",
+     "pt": "Remessa nº 27: uma caixa para Offenburg. A caixa deve seguir no trem ainda hoje."
+    }
+   },
+   "dar": {
+    "historia-1845-canhoto": 1
+   }
+  },
+  "historia-1845-testemunho": {
+   "titulo": "Testemunho de Selma Reinacher",
+   "pista": "historia-1845-pista-testemunho",
+   "abrir": "Consultar Selma Reinacher",
+   "npc": "historia-1845-selma-reinacher",
+   "contexto": "Selma preparou as duas caixas e viu os números antes de as etiquetas se soltarem.",
+   "falas": {
+    "A0": {
+     "de": "Die Nummer 27 hat ein Dreieck. Die Nummer 72 hat einen Kreis.",
+     "pt": "O número 27 tem um triângulo. O número 72 tem um círculo."
+    },
+    "B1": {
+     "de": "Die 27 habe ich auf der Kiste mit dem Dreieck gefunden. Auf der anderen Kiste, der mit dem Kreis, stand die 72.",
+     "pt": "Encontrei o 27 na caixa com triângulo. Na outra caixa, a que tem um círculo, estava o 72."
+    }
+   }
+  },
+  "historia-1845-oficio-livro": {
+   "titulo": "Livro de carga de 1845 (Frachtbuch)",
+   "pista": "historia-1845-oficio-pista-livro",
+   "abrir": "Decifrar o livro de carga de 1845 (Investigação 1)",
+   "contexto": "Com Investigação 1, você decifra as abreviações apagadas do livro de carga: além do trem para Offenburg, há uma conexão para a segunda caixa.",
+   "falas": {
+    "A0": {
+     "de": "Buch, August 1845: Nummer 27 (△) geht mit dem Zug nach Offenburg. Nummer 72 (○) bleibt nicht hier: Um vier Uhr holt die Postkutsche nach Basel die Kiste ab.",
+     "pt": "Livro, agosto de 1845: número 27 (△) vai de trem para Offenburg. Número 72 (○) não fica aqui: às quatro horas a diligência para Basel busca a caixa."
+    },
+    "B1": {
+     "de": "Frachtbuch, August 1845: Sendung Nr. 27 (Dreieck) fährt heute als Fracht mit dem Zug nach Offenburg. Sendung Nr. 72 (Kreis) darf nicht im Depot liegen bleiben – um vier Uhr übernimmt die Postkutsche nach Basel diese Kiste am Platz.",
+     "pt": "Livro de carga, agosto de 1845: remessa nº 27 (triângulo) segue hoje como carga no trem para Offenburg. Remessa nº 72 (círculo) não pode ficar parada no depósito — às quatro horas a diligência para Basel recolhe esta caixa na praça."
+    }
+   }
+  }
+ },
+ "NOS_1845": {
+  "arquivo": "historia-1845-arquivo",
+  "despacho": "historia-1845-despacho",
+  "aviso": "historia-1845-aviso",
+  "porte": "historia-1845-porte",
+  "testemunho": "historia-1845-testemunho",
+  "observar": "historia-1845-observar",
+  "decisao": "historia-1845-decisao",
+  "recusa": "historia-1845-recusa",
+  "trem": "historia-1845-trem",
+  "deposito": "historia-1845-deposito",
+  "voltouTrem": "historia-1845-voltou-trem",
+  "voltouDeposito": "historia-1845-voltou-deposito"
+ },
+ "OBSERVACAO_1845": [
+  "Você vira as caixas: sob o △ (triângulo) aparece o número 27. Sob o ○ (círculo), o número 72.",
+  "Na mesa de triagem, a ficha 27 está sobre o envelope endereçado a Offenburg.",
+  "No carrinho que segue para o trem há uma placa com △. O balcão de retirada traz uma placa com ○."
+ ]
+}

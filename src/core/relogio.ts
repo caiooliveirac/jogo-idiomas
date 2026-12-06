@@ -13,3 +13,9 @@ export function relogio(ms: number): string[] {
   if (dia !== 'dom' && h >= 7 && h < 14) out.push('feira')
   return out
 }
+
+/** Dia do aparelho como chave estável (AAAA-MM-DD), para rituais diários. */
+export function diaDe(ms: number): string {
+  const d = new Date(ms)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}

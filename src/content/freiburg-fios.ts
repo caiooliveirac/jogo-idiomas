@@ -1,0 +1,78 @@
+// Fios do enredo de Freiburg no caderno de viagem (vault roteiro/enredo-freiburg.md).
+// Cada fio aparece quando o jogador o descobre; nenhum é obrigatório e vários ficam abertos ao mesmo tempo.
+// As direções seguem o mapa: Münster no centro, padaria ao sul, Schwabentor a leste, Martinstor ao sul-oeste.
+import type { Fio } from '../core/types.ts'
+
+export const FIOS_FREIBURG: Fio[] = [
+  {
+    id: 'quinta', titulo: 'Quinta à noite', abre: 'stammtisch:convite',
+    etapas: [
+      { feito: 'stammtisch:dabei', objetivo: 'Vá ao Stammtisch na Weinstube', onde: 'sul da praça, rumo ao Martinstor', quando: 'dia:qui' },
+      { feito: 'vogt:conheceu', objetivo: 'Converse com o Herr Vogt, o avô da Lena', onde: 'Weinstube am Bächle' },
+    ],
+  },
+  {
+    id: 'corrida', titulo: 'A corrida de sábado', abre: 'mia:holz',
+    etapas: [
+      { feito: 'joris:werkstatt', objetivo: 'A Mia precisa de madeira: arranje uma oficina para o Joris', onde: 'o Joris anda pela praça' },
+      { feito: 'rennen:zusage', objetivo: 'Conte à Mia que a madeira vem e prometa ir à corrida', onde: 'leste, junto ao Bächle' },
+      { feito: 'rennen:mia', objetivo: 'Torça pela Mia no Bächle', onde: 'leste, junto ao Bächle', quando: 'dia:sab' },
+      { feito: 'joris:abschied', objetivo: 'Despeça-se do Joris, que parte para Estrasburgo', onde: 'o Joris anda pela praça' },
+    ],
+  },
+  {
+    id: 'oficina', titulo: 'Uma oficina para o Joris', abre: 'joris:sucht',
+    etapas: [
+      { feito: 'pista:werkstatt', objetivo: 'Pergunte na feira quem tem uma oficina', onde: 'Frau Yilmaz, banca de frutas diante do Münster' },
+      { feito: 'sommer:platz', objetivo: 'Peça lugar para o Joris à Frau Sommer', onde: 'oficina a leste do Münster' },
+      { feito: 'joris:c2', objetivo: 'Leve a resposta ao Joris', onde: 'o Joris anda pela praça' },
+    ],
+  },
+  {
+    id: 'pao', titulo: 'O pão que encolheu', abre: 'pao:boato',
+    etapas: [
+      { feito: 'pao:gemessen', objetivo: 'Meça a Brezel nas marcas antigas do Münster com o Dr. Lenz', onde: 'lado noroeste da catedral' },
+      { feito: 'pao:aufgeklaert', objetivo: 'Conte o resultado ao Herr Hoffmann', onde: 'banca de pretzel, leste, junto ao Bächle' },
+      { feito: 'hug:stempel', objetivo: 'Passe na Frau Hug: ela já sabe', onde: 'Bäckerei Hug, lado sul da praça' },
+      { feito: 'pao:meier:korrigiert', objetivo: 'Peça ao Herr Meier que desminta o boato', onde: 'banca de queijos diante do Münster' },
+    ],
+  },
+  {
+    id: 'barco', titulo: 'Quem empurrou o barco?', abre: 'pista:jonas',
+    etapas: [
+      { feito: 'pista:schieber', objetivo: 'Pergunte ao Herr Jonas Hoffmann o que aconteceu', onde: 'banca de pretzel, leste, junto ao Bächle' },
+      { feito: 'lena:verdade', objetivo: 'Conte a verdade à família da Lena', onde: 'Bäckerei Hug, lado sul da praça' },
+    ],
+  },
+  {
+    id: 'forma', titulo: 'A forma de 1317', abre: 'pao:gemessen',
+    etapas: [
+      { feito: 'lenz:stempel', objetivo: 'Volte ao Dr. Lenz: ele achou algo no arquivo', onde: 'lado noroeste do Münster' },
+      { feito: 'vogt:conheceu', objetivo: 'Pergunte ao Herr Vogt sobre a forma', onde: 'Weinstube am Bächle' },
+    ],
+  },
+  {
+    id: 'carimbos', titulo: 'Carimbos do caderno', abre: 'wanderbuch', paralelo: true,
+    etapas: [
+      { feito: 'wanderbuch:ganho', objetivo: 'Joris, o carpinteiro em andança' },
+      { feito: 'sommer:stempel', objetivo: 'Frau Sommer: peça que ela mostre como trabalha', onde: 'oficina a leste do Münster' },
+      { feito: 'hug:stempel', objetivo: 'Frau Hug: ajude a padaria', onde: 'Bäckerei Hug' },
+      { feito: 'lenz:stempel', objetivo: 'Dr. Lenz: descubra a forma de 1317', onde: 'lado noroeste do Münster' },
+      { feito: 'vogt:stempel', objetivo: 'Herr Vogt: conheça o avô da Lena', onde: 'Weinstube am Bächle' },
+    ],
+  },
+  {
+    id: 'praca', titulo: 'Gente da praça', paralelo: true,
+    etapas: [
+      { feito: 'padaria', objetivo: 'Peça uma Brezel à Frau Hug', onde: 'Bäckerei Hug, lado sul da praça' },
+      { feito: 'joris:c1', objetivo: 'Fale com o viajante de chapéu preto', onde: 'oeste da praça' },
+      { feito: 'yilmaz:c1', objetivo: 'Compre frutas da Frau Yilmaz', onde: 'Münstermarkt, diante da catedral' },
+      { feito: 'meier:c1', objetivo: 'Prove o queijo do Herr Meier', onde: 'Münstermarkt, ao lado da Yilmaz' },
+      { feito: 'hoffmann:c1', objetivo: 'Conheça o Herr Hoffmann', onde: 'leste, junto ao Bächle' },
+      { feito: 'mia:c1', objetivo: 'Conheça a Mia e o barco dela', onde: 'leste, junto ao Bächle' },
+      { feito: 'sommer:c1', objetivo: 'Visite a oficina da Frau Sommer', onde: 'a leste do Münster' },
+      { feito: 'lenz:c1', objetivo: 'Fale com o Dr. Lenz', onde: 'lado noroeste do Münster' },
+      { feito: 'seidel:c1', objetivo: 'Entre na Weinstube da Martina Seidel', onde: 'sul, rumo ao Martinstor' },
+    ],
+  },
+]

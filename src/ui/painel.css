@@ -34,6 +34,7 @@
 #corrida:not([hidden]) ~ #chamados { top: calc(var(--topo) + 84px); }
 body #corrida { top: calc(var(--topo) + 62px); }
 body:not([data-fase='explorar']) #chamados { display: none; }
+body #interior-banner { top: calc(var(--topo) + 64px); }
 .chamado { display: flex; align-items: center; gap: 6px; padding: 2px 9px 2px 6px; min-height: 30px; border: 1.5px solid var(--tinta); border-radius: 4px 12px 12px 4px; background: rgba(251,245,234,.94); box-shadow: 0 2px 5px rgba(60,40,20,.2); font-size: 13px; }
 .chamado:nth-child(odd) { transform: rotate(-.7deg); } .chamado:nth-child(even) { transform: rotate(.5deg); }
 .chamado i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--papel); box-shadow: 0 0 0 1.5px var(--tinta); flex: none; }
@@ -46,7 +47,7 @@ body:not([data-fase='explorar']) #chamados { display: none; }
 #minimapa { position: fixed; left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); width: 132px; height: 132px; border-radius: 50%; border: 3px solid var(--papel); outline: 2px solid var(--tinta); box-shadow: 0 4px 14px rgba(60,40,20,.35); background: #d9c9a8; touch-action: none; }
 #mapaMini { position: fixed; left: 108px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 100px); width: 34px; height: 34px; min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--tinta); background: var(--papel); box-shadow: var(--sombra); }
 #mapaMini::before { content: ''; position: absolute; inset: -6px; }
-body:not([data-fase]) #mapaMini, body:not([data-fase]) #minimapa, body[data-fase='dialogo'] #mapaMini, body[data-fase='fim'] #mapaMini { display: none; }
+body[data-interior='true'] #mapaMini, body:not([data-fase]) #mapaMini, body:not([data-fase]) #minimapa, body[data-fase='dialogo'] #mapaMini, body[data-fase='fim'] #mapaMini { display: none; }
 
 /* menu: o caderno aberto */
 #menu, #mapaGrande, #atalhos { z-index: 9; }
@@ -86,7 +87,8 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 .card.mapa canvas { display: block; width: 100%; height: min(78vh, 720px); border-radius: 12px; touch-action: none; }
 .card.atalhos { width: min(520px, 100%); }
 .teclas { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
-.teclas li { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 8px; font-size: 14px; }
+.teclas li { display: grid; grid-template-columns: 124px 1fr auto; align-items: center; gap: 8px; font-size: 14px; }
+.teclas b { font-weight: 500; } .teclas b::first-letter { text-transform: uppercase; }
 .teclas .caps { display: flex; gap: 3px; flex-wrap: wrap; } .teclas small { color: #7a6a5a; font-size: 12px; text-align: right; }
 
 /* dica de tecla nos botões de ação: só com mouse */
@@ -114,6 +116,7 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
   #corrida:not([hidden]) ~ #chamados { top: calc(var(--topo) + 114px); }
   body #corrida { top: calc(var(--topo) + 92px); }
   #avisos { top: calc(var(--topo) + 96px) !important; }
+  body #interior-banner { top: calc(var(--topo) + 94px); }
   .chamado:nth-child(n+3) { display: none; }
   #minimapa { width: 112px; height: 112px; }
   #mapaMini { left: 90px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 82px); }
@@ -121,3 +124,7 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
   #menuAtalhos { grid-template-columns: repeat(3, 1fr); }
   .teclas li { grid-template-columns: 96px 1fr; } .teclas small { display: none; }
 }
+
+/* fios do enredo (ui/ficha.ts) dentro do caderno */
+.wanderbuch .caderno { background: rgba(255,250,240,.86); margin-right: 0; }
+.wanderbuch .caderno h3 small { display: none; }

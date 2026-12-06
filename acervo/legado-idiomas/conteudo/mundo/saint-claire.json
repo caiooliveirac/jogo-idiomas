@@ -1,0 +1,2531 @@
+{
+ "SAINT_CLAIRE": {
+  "id": "fr-saint-claire",
+  "lang": "fr",
+  "name": "Quartier Saint-Claire",
+  "culture": "Praça de calcário, padaria, café e bistrô de um bairro francês. A Route des Champs cruza um riacho entre campos de lavanda e trigo.",
+  "size": {
+   "width": 76,
+   "depth": 60
+  },
+  "palette": {
+   "sky": "#accbd9",
+   "fog": "#cddad5",
+   "sun": "#ffebc7",
+   "vegetation": "#7e9159"
+  },
+  "view": {
+   "yaw": 0.1,
+   "pitch": 0.43,
+   "distance": 23.8,
+   "targetHeight": 2.9
+  },
+  "terrain": {
+   "ground": {
+    "light": "ground/painted-plaza",
+    "hd": "saint-claire/plaster-normal"
+   },
+   "heights": {
+    "columns": 39,
+    "rows": 31,
+    "meters": [
+     1.3,
+     1.53,
+     1.71,
+     1.82,
+     1.82,
+     1.72,
+     1.55,
+     1.32,
+     1.08,
+     0.87,
+     0.72,
+     0.67,
+     0.72,
+     0.86,
+     1.07,
+     1.31,
+     1.54,
+     1.72,
+     1.82,
+     1.82,
+     1.72,
+     1.54,
+     1.31,
+     1.07,
+     0.86,
+     0.72,
+     0.67,
+     0.72,
+     0.87,
+     1.08,
+     0.84,
+     0.6,
+     1.25,
+     1.82,
+     1.81,
+     1.71,
+     1.53,
+     1.3,
+     1.06,
+     1.47,
+     1.28,
+     1.2,
+     1.22,
+     1.18,
+     1.07,
+     0.93,
+     0.77,
+     0.62,
+     0.5,
+     0.45,
+     0.47,
+     0.54,
+     0.67,
+     0.83,
+     0.99,
+     1.12,
+     1.2,
+     1.22,
+     1.18,
+     1.07,
+     0.92,
+     0.76,
+     0.61,
+     0.5,
+     0.45,
+     0.47,
+     0.55,
+     0.68,
+     0.84,
+     0.52,
+     0.18,
+     0.73,
+     1.22,
+     1.17,
+     1.06,
+     0.91,
+     0.86,
+     0.9,
+     1.62,
+     1.35,
+     1.03,
+     0.72,
+     0.67,
+     0.59,
+     0.49,
+     0.4,
+     0.32,
+     0.28,
+     0.27,
+     0.31,
+     0.38,
+     0.47,
+     0.57,
+     0.66,
+     0.72,
+     0.74,
+     0.72,
+     0.67,
+     0.58,
+     0.49,
+     0.39,
+     0.32,
+     0.28,
+     0.28,
+     0.31,
+     0.39,
+     0.48,
+     0.58,
+     0.19,
+     -0.23,
+     0.27,
+     0.72,
+     0.66,
+     0.58,
+     0.67,
+     0.74,
+     0.78,
+     1.73,
+     1.4,
+     1.02,
+     0.67,
+     0.38,
+     0.26,
+     0.22,
+     0.17,
+     0.15,
+     0.14,
+     0.15,
+     0.18,
+     0.23,
+     0.28,
+     0.32,
+     0.36,
+     0.38,
+     0.37,
+     0.35,
+     0.31,
+     0.26,
+     0.21,
+     0.17,
+     0.15,
+     0.14,
+     0.15,
+     0.18,
+     0.23,
+     0.28,
+     0.33,
+     -0.11,
+     -0.57,
+     -0.1,
+     0.35,
+     0.37,
+     0.49,
+     0.58,
+     0.63,
+     0.7,
+     1.81,
+     1.4,
+     0.98,
+     0.62,
+     0.34,
+     0.16,
+     0.07,
+     0.05,
+     0.05,
+     0.05,
+     0.06,
+     0.08,
+     0.09,
+     0.11,
+     0.13,
+     0.13,
+     0.14,
+     0.13,
+     0.12,
+     0.1,
+     0.08,
+     0.07,
+     0.05,
+     0.05,
+     0.05,
+     0.06,
+     0.08,
+     0.1,
+     0.11,
+     0.13,
+     -0.34,
+     -0.81,
+     -0.35,
+     0.22,
+     0.33,
+     0.43,
+     0.49,
+     0.56,
+     0.67,
+     1.83,
+     1.36,
+     0.92,
+     0.55,
+     0.29,
+     0.13,
+     0.05,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     -0.46,
+     -0.92,
+     -0.37,
+     0.2,
+     0.29,
+     0.36,
+     0.43,
+     0.52,
+     0.69,
+     1.8,
+     1.29,
+     0.83,
+     0.49,
+     0.25,
+     0.11,
+     0.04,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.92,
+     -0.38,
+     0.17,
+     0.25,
+     0.31,
+     0.39,
+     0.52,
+     0.76,
+     1.72,
+     1.18,
+     0.74,
+     0.42,
+     0.22,
+     0.1,
+     0.04,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.93,
+     -0.39,
+     0.15,
+     0.21,
+     0.28,
+     0.38,
+     0.56,
+     0.87,
+     1.6,
+     1.06,
+     0.64,
+     0.36,
+     0.19,
+     0.09,
+     0.04,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.93,
+     -0.4,
+     0.13,
+     0.19,
+     0.26,
+     0.39,
+     0.63,
+     1.02,
+     1.45,
+     0.93,
+     0.55,
+     0.31,
+     0.17,
+     0.1,
+     0.05,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.93,
+     -0.41,
+     0.11,
+     0.17,
+     0.27,
+     0.44,
+     0.74,
+     1.19,
+     1.28,
+     0.8,
+     0.47,
+     0.28,
+     0.17,
+     0.1,
+     0.06,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.93,
+     -0.42,
+     0.1,
+     0.17,
+     0.29,
+     0.51,
+     0.86,
+     1.36,
+     1.11,
+     0.68,
+     0.41,
+     0.26,
+     0.18,
+     0.12,
+     0.06,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.94,
+     -0.43,
+     0.09,
+     0.18,
+     0.33,
+     0.59,
+     0.99,
+     1.53,
+     0.95,
+     0.59,
+     0.38,
+     0.27,
+     0.2,
+     0.14,
+     0.08,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.94,
+     -0.43,
+     0.1,
+     0.2,
+     0.39,
+     0.69,
+     1.12,
+     1.66,
+     0.82,
+     0.53,
+     0.38,
+     0.29,
+     0.23,
+     0.16,
+     0.09,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.94,
+     -0.43,
+     0.11,
+     0.23,
+     0.45,
+     0.79,
+     1.24,
+     1.77,
+     0.72,
+     0.51,
+     0.4,
+     0.34,
+     0.27,
+     0.18,
+     0.1,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.94,
+     -0.43,
+     0.12,
+     0.27,
+     0.52,
+     0.88,
+     1.33,
+     1.82,
+     0.67,
+     0.53,
+     0.46,
+     0.39,
+     0.31,
+     0.21,
+     0.1,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.09,
+     -0.18,
+     -0.04,
+     0.14,
+     0.31,
+     0.58,
+     0.95,
+     1.38,
+     1.83,
+     0.68,
+     0.59,
+     0.53,
+     0.46,
+     0.35,
+     0.23,
+     0.11,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.06,
+     0.17,
+     0.36,
+     0.64,
+     1,
+     1.4,
+     1.78,
+     0.73,
+     0.68,
+     0.62,
+     0.53,
+     0.39,
+     0.24,
+     0.11,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.07,
+     0.19,
+     0.4,
+     0.68,
+     1.03,
+     1.38,
+     1.68,
+     0.84,
+     0.79,
+     0.72,
+     0.59,
+     0.42,
+     0.25,
+     0.11,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.09,
+     -0.17,
+     -0.01,
+     0.21,
+     0.43,
+     0.71,
+     1.02,
+     1.32,
+     1.55,
+     0.97,
+     0.92,
+     0.81,
+     0.64,
+     0.45,
+     0.26,
+     0.11,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.93,
+     -0.38,
+     0.23,
+     0.45,
+     0.71,
+     0.99,
+     1.23,
+     1.39,
+     1.14,
+     1.06,
+     0.9,
+     0.69,
+     0.46,
+     0.25,
+     0.1,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.93,
+     -0.37,
+     0.25,
+     0.46,
+     0.7,
+     0.93,
+     1.12,
+     1.22,
+     1.31,
+     1.18,
+     0.97,
+     0.71,
+     0.45,
+     0.24,
+     0.1,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.93,
+     -0.37,
+     0.26,
+     0.45,
+     0.67,
+     0.86,
+     0.99,
+     1.05,
+     1.48,
+     1.28,
+     1.01,
+     0.71,
+     0.44,
+     0.22,
+     0.09,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.92,
+     -0.36,
+     0.26,
+     0.44,
+     0.62,
+     0.76,
+     0.85,
+     0.9,
+     1.63,
+     1.36,
+     1.03,
+     0.7,
+     0.41,
+     0.2,
+     0.08,
+     0.02,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.92,
+     -0.36,
+     0.25,
+     0.41,
+     0.56,
+     0.67,
+     0.73,
+     0.78,
+     1.74,
+     1.4,
+     1.02,
+     0.66,
+     0.38,
+     0.18,
+     0.06,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.47,
+     -0.92,
+     -0.36,
+     0.24,
+     0.37,
+     0.49,
+     0.57,
+     0.63,
+     0.7,
+     1.81,
+     1.4,
+     0.98,
+     0.61,
+     0.34,
+     0.15,
+     0.06,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     -0.46,
+     -0.92,
+     -0.37,
+     0.22,
+     0.33,
+     0.42,
+     0.49,
+     0.55,
+     0.67,
+     1.83,
+     1.36,
+     0.91,
+     0.55,
+     0.29,
+     0.13,
+     0.06,
+     0.05,
+     0.05,
+     0.06,
+     0.07,
+     0.09,
+     0.11,
+     0.12,
+     0.13,
+     0.14,
+     0.13,
+     0.12,
+     0.1,
+     0.09,
+     0.07,
+     0.06,
+     0.05,
+     0.05,
+     0.06,
+     0.07,
+     0.09,
+     0.11,
+     0.12,
+     0.13,
+     -0.34,
+     -0.82,
+     -0.36,
+     0.2,
+     0.29,
+     0.36,
+     0.43,
+     0.52,
+     0.69,
+     1.8,
+     1.28,
+     0.83,
+     0.48,
+     0.25,
+     0.17,
+     0.14,
+     0.14,
+     0.16,
+     0.19,
+     0.24,
+     0.29,
+     0.33,
+     0.36,
+     0.38,
+     0.37,
+     0.34,
+     0.3,
+     0.25,
+     0.21,
+     0.17,
+     0.14,
+     0.14,
+     0.16,
+     0.19,
+     0.24,
+     0.29,
+     0.33,
+     0.36,
+     0.38,
+     -0.1,
+     -0.61,
+     -0.17,
+     0.25,
+     0.25,
+     0.31,
+     0.39,
+     0.52,
+     0.77,
+     1.72,
+     1.18,
+     0.74,
+     0.43,
+     0.35,
+     0.29,
+     0.27,
+     0.29,
+     0.35,
+     0.44,
+     0.53,
+     0.63,
+     0.7,
+     0.74,
+     0.73,
+     0.69,
+     0.62,
+     0.53,
+     0.43,
+     0.34,
+     0.29,
+     0.27,
+     0.29,
+     0.35,
+     0.44,
+     0.54,
+     0.63,
+     0.7,
+     0.74,
+     0.73,
+     0.22,
+     -0.33,
+     0.05,
+     0.42,
+     0.34,
+     0.29,
+     0.38,
+     0.56,
+     0.88,
+     1.6,
+     1.05,
+     0.76,
+     0.61,
+     0.5,
+     0.45,
+     0.47,
+     0.55,
+     0.68,
+     0.84,
+     1,
+     1.13,
+     1.21,
+     1.22,
+     1.17,
+     1.06,
+     0.91,
+     0.75,
+     0.61,
+     0.5,
+     0.45,
+     0.47,
+     0.55,
+     0.68,
+     0.84,
+     1,
+     1.13,
+     1.21,
+     1.22,
+     1.17,
+     0.58,
+     -0.04,
+     0.27,
+     0.6,
+     0.5,
+     0.45,
+     0.47,
+     0.64,
+     1.03,
+     1.44,
+     1.2,
+     0.97,
+     0.79,
+     0.69,
+     0.68,
+     0.77,
+     0.95,
+     1.18,
+     1.42,
+     1.63,
+     1.78,
+     1.83,
+     1.78,
+     1.64,
+     1.43,
+     1.19,
+     0.96,
+     0.78,
+     0.68,
+     0.68,
+     0.78,
+     0.96,
+     1.19,
+     1.43,
+     1.64,
+     1.78,
+     1.83,
+     1.78,
+     1.63,
+     0.95,
+     0.23,
+     0.48,
+     0.78,
+     0.68,
+     0.68,
+     0.79,
+     0.97,
+     1.2
+    ]
+   },
+   "paint": {
+    "plaza": {
+     "at": {
+      "x": -1,
+      "z": -0.7
+     },
+     "width": 40,
+     "depth": 28,
+     "stone": "#bdb4a4",
+     "inlay": "#a58e7c"
+    },
+    "fields": [
+     {
+      "at": {
+       "x": 32,
+       "z": 14
+      },
+      "width": 16,
+      "depth": 15,
+      "color": "#88769e",
+      "yaw": 0.25
+     },
+     {
+      "at": {
+       "x": 35,
+       "z": -10
+      },
+      "width": 17,
+      "depth": 16,
+      "color": "#ba9652",
+      "yaw": -0.21
+     },
+     {
+      "at": {
+       "x": -33,
+       "z": 15
+      },
+      "width": 18,
+      "depth": 15,
+      "color": "#a69b59",
+      "yaw": 0.6
+     }
+    ],
+    "stream": {
+     "x": 24,
+     "width": 2.55,
+     "color": "#568c89"
+    }
+   },
+   "paths": [
+    {
+     "points": [
+      {
+       "x": 11.3,
+       "z": 5.6
+      },
+      {
+       "x": 18.5,
+       "z": 3
+      },
+      {
+       "x": 26,
+       "z": 3
+      },
+      {
+       "x": 33,
+       "z": 3
+      },
+      {
+       "x": 38,
+       "z": 3
+      }
+     ],
+     "width": 4.3,
+     "surface": {
+      "light": "ground/road"
+     }
+    }
+   ],
+   "obstacles": [
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 24,
+       "z": -14.675
+      },
+      "width": 2.55,
+      "depth": 30.65,
+      "yaw": 0
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 24,
+       "z": 17.675
+      },
+      "width": 2.55,
+      "depth": 24.65,
+      "yaw": 0
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 17.1,
+       "z": 13.9
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 1.5707963267948966
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 16.840599536364316,
+       "z": 15.53779007018722
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 1.2566370614359172
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 16.08779007018722,
+       "z": 17.015261837150106
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0.9424777960769379
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 14.915261837150108,
+       "z": 18.187790070187223
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0.6283185307179586
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 13.437790070187223,
+       "z": 18.940599536364314
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0.3141592653589793
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 11.8,
+       "z": 19.2
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 10.16220992981278,
+       "z": 18.940599536364314
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -0.3141592653589793
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 8.684738162849893,
+       "z": 18.187790070187223
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -0.6283185307179586
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 7.51220992981278,
+       "z": 17.01526183715011
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -0.9424777960769379
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 7.512209929812779,
+       "z": 10.784738162849894
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -2.199114857512855
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 8.684738162849893,
+       "z": 9.61220992981278
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -2.5132741228718345
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 10.162209929812779,
+       "z": 8.859400463635687
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -2.827433388230814
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 11.799999999999999,
+       "z": 8.600000000000001
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -3.141592653589793
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 13.437790070187221,
+       "z": 8.859400463635687
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -3.4557519189487724
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 14.915261837150107,
+       "z": 9.612209929812778
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -3.7699111843077517
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 16.08779007018722,
+       "z": 10.78473816284989
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -4.084070449666731
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 16.840599536364316,
+       "z": 12.262209929812778
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -4.39822971502571
+     }
+    },
+    {
+     "shape": "circle",
+     "center": {
+      "x": 33,
+      "z": 0.9100000000000001
+     },
+     "radius": 0.45
+    },
+    {
+     "shape": "circle",
+     "center": {
+      "x": 33,
+      "z": 5.09
+     },
+     "radius": 0.45
+    }
+   ]
+  },
+  "spawns": {
+   "home": {
+    "x": 0.8,
+    "z": 3.7
+   },
+   "allemagne": {
+    "x": 28.3,
+    "z": 3
+   }
+  },
+  "lots": [
+   {
+    "id": "boulangerie",
+    "sign": "Boulangerie",
+    "bounds": {
+     "center": {
+      "x": -7.3,
+      "z": -10.6
+     },
+     "width": 7.4,
+     "depth": 6.2,
+     "yaw": 0
+    },
+    "floors": 2,
+    "finish": {
+     "walls": "#dfc49b",
+     "roof": "#56647a",
+     "trim": "#68755a",
+     "storefront": "#46675c",
+     "awning": "#6c8974"
+    },
+    "appearance": {
+     "light": "lot/masonry"
+    },
+    "door": {
+     "x": -7.3,
+     "z": -6.449999999999999
+    }
+   },
+   {
+    "id": "cafe",
+    "sign": "Café des Tilleuls",
+    "bounds": {
+     "center": {
+      "x": 0.4,
+      "z": -11
+     },
+     "width": 7.4,
+     "depth": 7,
+     "yaw": 0
+    },
+    "floors": 3,
+    "finish": {
+     "walls": "#e6d4b4",
+     "roof": "#46546a",
+     "trim": "#5e776f",
+     "storefront": "#3f6259",
+     "awning": "#ad594b"
+    },
+    "appearance": {
+     "light": "lot/masonry"
+    },
+    "door": {
+     "x": 0.4,
+     "z": -6.45
+    }
+   },
+   {
+    "id": "bistrot",
+    "sign": "Bistrot du Marché",
+    "bounds": {
+     "center": {
+      "x": 8,
+      "z": -10.4
+     },
+     "width": 7.3,
+     "depth": 5.8,
+     "yaw": 0
+    },
+    "floors": 2,
+    "finish": {
+     "walls": "#d5bd99",
+     "roof": "#4c5a70",
+     "trim": "#697b83",
+     "storefront": "#4b6175",
+     "awning": "#58748c"
+    },
+    "appearance": {
+     "light": "lot/masonry"
+    },
+    "door": {
+     "x": 8,
+     "z": -6.45
+    }
+   },
+   {
+    "id": "radio",
+    "sign": "Radio Saint-Claire",
+    "bounds": {
+     "center": {
+      "x": 15.2,
+      "z": -10.7
+     },
+     "width": 6.6,
+     "depth": 6.4,
+     "yaw": 0
+    },
+    "floors": 2,
+    "finish": {
+     "walls": "#dec9b4",
+     "roof": "#6b6775",
+     "trim": "#8a675a",
+     "storefront": "#785752"
+    },
+    "station": "radio",
+    "appearance": {
+     "light": "lot/masonry"
+    },
+    "door": {
+     "x": 15.2,
+     "z": -6.449999999999999
+    }
+   },
+   {
+    "id": "archives",
+    "sign": "Archives",
+    "bounds": {
+     "center": {
+      "x": -17.2,
+      "z": -6.9
+     },
+     "width": 7.7,
+     "depth": 6.4,
+     "yaw": 1.5707963267948966
+    },
+    "floors": 2,
+    "finish": {
+     "walls": "#dbcaab",
+     "roof": "#4e5767",
+     "trim": "#63706b",
+     "storefront": "#456557"
+    },
+    "station": "arquivo",
+    "appearance": {
+     "light": "lot/masonry"
+    },
+    "door": {
+     "x": -12.95,
+     "z": -6.9
+    }
+   },
+   {
+    "id": "bibliotheque",
+    "sign": "Bibliothèque",
+    "bounds": {
+     "center": {
+      "x": -17.2,
+      "z": 1.65
+     },
+     "width": 8.1,
+     "depth": 6.4,
+     "yaw": 1.5707963267948966
+    },
+    "floors": 3,
+    "finish": {
+     "walls": "#e1cdb1",
+     "roof": "#46546a",
+     "trim": "#6a7b79",
+     "storefront": "#5b696b"
+    },
+    "station": "biblioteca",
+    "appearance": {
+     "light": "lot/masonry"
+    },
+    "door": {
+     "x": -12.95,
+     "z": 1.6500000000000001
+    }
+   },
+   {
+    "id": "gymnase",
+    "sign": "Gymnase",
+    "bounds": {
+     "center": {
+      "x": -12.2,
+      "z": 13
+     },
+     "width": 8.3,
+     "depth": 6,
+     "yaw": 3.141592653589793
+    },
+    "floors": 2,
+    "finish": {
+     "walls": "#c9b19a",
+     "roof": "#635361",
+     "trim": "#786a60",
+     "storefront": "#765b4f"
+    },
+    "station": "ginasio",
+    "appearance": {
+     "light": "lot/masonry"
+    },
+    "door": {
+     "x": -12.2,
+     "z": 8.95
+    }
+   }
+  ],
+  "props": [
+   {
+    "id": "fontaine",
+    "at": {
+     "x": -3.9,
+     "z": -0.1
+    },
+    "appearance": {
+     "light": "prop/fountain"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -3.9,
+      "z": -0.1
+     },
+     "radius": 1.62
+    },
+    "scale": 3.5
+   },
+   {
+    "id": "kiosque",
+    "at": {
+     "x": -11,
+     "z": 4.7
+    },
+    "appearance": {
+     "light": "prop/kiosk"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -11,
+      "z": 4.7
+     },
+     "radius": 2.12
+    },
+    "sign": "Place du Marché",
+    "station": "praca",
+    "access": {
+     "x": -8.35,
+     "z": 4.7
+    }
+   },
+   {
+    "id": "arenes",
+    "at": {
+     "x": 11.8,
+     "z": 13.9
+    },
+    "appearance": {
+     "light": "prop/arena"
+    },
+    "sign": "Les Arènes",
+    "station": "arena",
+    "access": {
+     "x": 6,
+     "z": 13.9
+    }
+   },
+   {
+    "id": "colonne-morris",
+    "at": {
+     "x": 11,
+     "z": -1.8
+    },
+    "appearance": {
+     "light": "prop/litfass"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 11,
+      "z": -1.8
+     },
+     "radius": 0.77
+    },
+    "sign": "Spectacles"
+   },
+   {
+    "id": "terrasse-cafe",
+    "at": {
+     "x": 0.15,
+     "z": -4.7
+    },
+    "appearance": {
+     "light": "prop/cafe"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 0.15,
+      "z": -4.7
+     },
+     "radius": 0.96
+    },
+    "yaw": 0.31
+   },
+   {
+    "id": "terrasse-bistrot",
+    "at": {
+     "x": 8.7,
+     "z": -4.55
+    },
+    "appearance": {
+     "light": "prop/cafe"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 8.7,
+      "z": -4.55
+     },
+     "radius": 0.96
+    },
+    "yaw": -0.32
+   },
+   {
+    "id": "marche",
+    "at": {
+     "x": 5.3,
+     "z": 3.4
+    },
+    "appearance": {
+     "light": "prop/stall"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 5.3,
+      "z": 3.4
+     },
+     "radius": 1.62
+    },
+    "yaw": -0.25,
+    "scale": 0.88,
+    "sign": "Fruits du marché"
+   },
+   {
+    "id": "bac-cafe",
+    "at": {
+     "x": 3.7,
+     "z": -4.5
+    },
+    "appearance": {
+     "light": "prop/planter"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 3.7,
+      "z": -4.5
+     },
+     "radius": 0.7
+    },
+    "yaw": 0.19
+   },
+   {
+    "id": "bac-boulangerie",
+    "at": {
+     "x": -8.5,
+     "z": -4.6
+    },
+    "appearance": {
+     "light": "prop/planter"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -8.5,
+      "z": -4.6
+     },
+     "radius": 0.7
+    }
+   },
+   {
+    "id": "banc-fontaine",
+    "at": {
+     "x": -5.5,
+     "z": 3
+    },
+    "appearance": {
+     "light": "prop/bench"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -5.5,
+      "z": 3
+     },
+     "radius": 0.67
+    },
+    "yaw": 0.16
+   },
+   {
+    "id": "reverbere-est",
+    "at": {
+     "x": 14.7,
+     "z": 2
+    },
+    "appearance": {
+     "light": "prop/lamp"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 14.7,
+      "z": 2
+     },
+     "radius": 0.24
+    }
+   },
+   {
+    "id": "reverbere-ouest",
+    "at": {
+     "x": -10.8,
+     "z": -2.5
+    },
+    "appearance": {
+     "light": "prop/lamp"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -10.8,
+      "z": -2.5
+     },
+     "radius": 0.24
+    }
+   },
+   {
+    "id": "route-des-champs",
+    "at": {
+     "x": 20.1,
+     "z": 5.65
+    },
+    "appearance": {
+     "light": "prop/marker-post"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 20.1,
+      "z": 5.65
+     },
+     "radius": 0.28
+    },
+    "yaw": -0.16,
+    "sign": "Route des Champs"
+   },
+   {
+    "id": "pont-parapet-1",
+    "at": {
+     "x": 24,
+     "z": 0.85
+    },
+    "appearance": {
+     "light": "prop/stone-parapet"
+    },
+    "obstacle": {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 24,
+       "z": 0.85
+      },
+      "width": 6.4,
+      "depth": 0.4,
+      "yaw": 0
+     }
+    }
+   },
+   {
+    "id": "pont-parapet-2",
+    "at": {
+     "x": 24,
+     "z": 5.15
+    },
+    "appearance": {
+     "light": "prop/stone-parapet"
+    },
+    "obstacle": {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 24,
+       "z": 5.15
+      },
+      "width": 6.4,
+      "depth": 0.4,
+      "yaw": 0
+     }
+    }
+   },
+   {
+    "id": "platane-1",
+    "at": {
+     "x": 19,
+     "z": -3
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 19,
+      "z": -3
+     },
+     "radius": 0.30810000000000004
+    },
+    "scale": 0.79
+   },
+   {
+    "id": "platane-2",
+    "at": {
+     "x": 28,
+     "z": -1.3
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 28,
+      "z": -1.3
+     },
+     "radius": 0.3432
+    },
+    "scale": 0.88
+   },
+   {
+    "id": "platane-3",
+    "at": {
+     "x": 30,
+     "z": 7.7
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 30,
+      "z": 7.7
+     },
+     "radius": 0.39
+    },
+    "scale": 1
+   },
+   {
+    "id": "platane-4",
+    "at": {
+     "x": 36,
+     "z": 12
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 36,
+      "z": 12
+     },
+     "radius": 0.3744
+    },
+    "scale": 0.96
+   },
+   {
+    "id": "platane-5",
+    "at": {
+     "x": 28,
+     "z": 18
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 28,
+      "z": 18
+     },
+     "radius": 0.3588
+    },
+    "scale": 0.92
+   },
+   {
+    "id": "platane-6",
+    "at": {
+     "x": 32,
+     "z": -19
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 32,
+      "z": -19
+     },
+     "radius": 0.42900000000000005
+    },
+    "scale": 1.1
+   },
+   {
+    "id": "platane-7",
+    "at": {
+     "x": 16,
+     "z": -15
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 16,
+      "z": -15
+     },
+     "radius": 0.33540000000000003
+    },
+    "scale": 0.86
+   },
+   {
+    "id": "platane-8",
+    "at": {
+     "x": 8,
+     "z": -18
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 8,
+      "z": -18
+     },
+     "radius": 0.35490000000000005
+    },
+    "scale": 0.91
+   },
+   {
+    "id": "platane-9",
+    "at": {
+     "x": -7,
+     "z": -17
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -7,
+      "z": -17
+     },
+     "radius": 0.41730000000000006
+    },
+    "scale": 1.07
+   },
+   {
+    "id": "platane-10",
+    "at": {
+     "x": -20,
+     "z": -14
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -20,
+      "z": -14
+     },
+     "radius": 0.3705
+    },
+    "scale": 0.95
+   },
+   {
+    "id": "platane-11",
+    "at": {
+     "x": -26,
+     "z": 4
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -26,
+      "z": 4
+     },
+     "radius": 0.42510000000000003
+    },
+    "scale": 1.09
+   },
+   {
+    "id": "platane-12",
+    "at": {
+     "x": -19,
+     "z": 14
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -19,
+      "z": 14
+     },
+     "radius": 0.4641
+    },
+    "scale": 1.19
+   },
+   {
+    "id": "platane-13",
+    "at": {
+     "x": 14,
+     "z": 17
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 14,
+      "z": 17
+     },
+     "radius": 0.3393
+    },
+    "scale": 0.87
+   },
+   {
+    "id": "platane-14",
+    "at": {
+     "x": 6,
+     "z": 19
+    },
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 6,
+      "z": 19
+     },
+     "radius": 0.35490000000000005
+    },
+    "scale": 0.91
+   }
+  ],
+  "residents": [
+   {
+    "id": "camille",
+    "at": {
+     "x": 1.8,
+     "z": -5.65
+    },
+    "name": "Camille",
+    "greeting": "Bonjour ! En terrasse ou à l’intérieur ?",
+    "appearance": {
+     "light": "resident/worker"
+    }
+   },
+   {
+    "id": "lucie",
+    "at": {
+     "x": -6.35,
+     "z": -5.65
+    },
+    "name": "Lucie",
+    "greeting": "Bonjour ! Les baguettes sortent du four.",
+    "appearance": {
+     "light": "resident/worker"
+    }
+   },
+   {
+    "id": "nadia",
+    "at": {
+     "x": -12.6,
+     "z": -6.4
+    },
+    "name": "Nadia",
+    "greeting": "Bonjour ! Vous cherchez un document ?",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Arquivista"
+   },
+   {
+    "id": "ines",
+    "at": {
+     "x": -12.8,
+     "z": 1.65
+    },
+    "name": "Inès",
+    "greeting": "Bonjour ! Vous aimez les romans policiers ?",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Bibliotecária"
+   },
+   {
+    "id": "malik",
+    "at": {
+     "x": 15.1,
+     "z": -5.9
+    },
+    "name": "Malik",
+    "greeting": "Salut ! On enregistre l’émission du matin.",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Radialista"
+   },
+   {
+    "id": "jeanne",
+    "at": {
+     "x": -10.2,
+     "z": 7.5
+    },
+    "name": "Jeanne",
+    "greeting": "Bonjour ! Le concert commence à midi.",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Pregoeiro"
+   },
+   {
+    "id": "mathis",
+    "at": {
+     "x": 5.65,
+     "z": 12.6
+    },
+    "name": "Mathis",
+    "greeting": "Salut ! Le chemin des champs passe par le vieux pont.",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Guarda da Arena"
+   }
+  ],
+  "exits": [
+   {
+    "id": "route-des-champs",
+    "kind": "road",
+    "at": {
+     "x": 33,
+     "z": 3
+    },
+    "radius": 1.55,
+    "preloadRadius": 14,
+    "toRegion": "de-altstadt",
+    "toSpawn": "estrada",
+    "labelPt": "Estrada para a Alemanha",
+    "sign": "Vers l’Allemagne"
+   }
+  ],
+  "assets": {
+   "light": [
+    "lot/masonry",
+    "prop/kiosk",
+    "prop/stone-parapet",
+    "prop/marker-post",
+    "ground/painted-plaza",
+    "ground/road",
+    "prop/fountain",
+    "prop/arena",
+    "prop/litfass",
+    "prop/cafe",
+    "prop/stall",
+    "prop/planter",
+    "prop/bench",
+    "prop/lamp",
+    "prop/tree",
+    "resident/worker",
+    "adventurer",
+    "worker"
+   ],
+   "hd": [
+    "saint-claire/plaster-grain",
+    "saint-claire/plaster-normal",
+    "saint-claire/basis-js",
+    "saint-claire/basis-wasm",
+    "saint-claire/basis-license"
+   ]
+  },
+  "budget": {
+   "siteLightBytes": 2100000,
+   "siteHighBytes": 2600000,
+   "artifactAddedBytes": 0
+  }
+ },
+ "SAINT_CLAIRE_ASSETS": {
+  "lot/masonry": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/kiosk": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/stone-parapet": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/marker-post": {
+   "bytes": 0,
+   "offline": true
+  },
+  "ground/painted-plaza": {
+   "bytes": 0,
+   "offline": true
+  },
+  "saint-claire/plaster-grain": {
+   "bytes": 40000,
+   "dependencies": [
+    "saint-claire/basis-js",
+    "saint-claire/basis-wasm"
+   ]
+  },
+  "saint-claire/plaster-normal": {
+   "bytes": 300000,
+   "dependencies": [
+    "saint-claire/basis-js",
+    "saint-claire/basis-wasm"
+   ]
+  },
+  "saint-claire/basis-js": {
+   "bytes": 100000,
+   "dependencies": [
+    "saint-claire/basis-license"
+   ]
+  },
+  "saint-claire/basis-wasm": {
+   "bytes": 650000,
+   "dependencies": [
+    "saint-claire/basis-license"
+   ]
+  },
+  "saint-claire/basis-license": {
+   "bytes": 12000
+  }
+ }
+}

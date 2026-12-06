@@ -1,0 +1,988 @@
+{
+ "AVISO_CHAVE": {
+  "npc": "loot-frau-pfaff",
+  "fala": "Schlüssel verloren! Roter Anhänger, wahrscheinlich in der Gerberau. Bitte in der Bäckerei abgeben. Finderlohn! – M. Pfaff",
+  "glosa": "Chaves perdidas! Chaveiro vermelho, provavelmente na Gerberau. Por favor, deixe na padaria. Recompensa! M. Pfaff",
+  "pergunta": "O que fazer com as chaves que você achou?",
+  "opcoes": [
+   "Deixar na padaria: são da Frau Pfaff",
+   "Levar à polícia: o aviso pede",
+   "Ficar com elas: o aviso oferece como recompensa"
+  ],
+  "certa": 0,
+  "porque": [
+   "Isso: \"bitte in der Bäckerei abgeben\" = por favor, entregue na padaria. Chaveiro vermelho, Gerberau: são essas.",
+   "O aviso não fala de polícia (\"Polizei\"); pede a padaria.",
+   "\"Finderlohn\" é a recompensa para quem acha, paga pela dona; as chaves voltam para ela."
+  ]
+ },
+ "KISTEN": [
+  {
+   "spot": "konviktstrasse",
+   "item": "loot-kochbuch",
+   "schild": "Zu verschenken! Bitte nehmen.",
+   "schildPt": "Para doar! Pode pegar.",
+   "livre": true,
+   "porque": [
+    "Isso: \"zu verschenken\" é para doar, e \"bitte nehmen\" convida a pegar.",
+    "\"Bitte nehmen\" pede que você pegue, não que deixe.",
+    "Nada aqui fala de preço (\"kostet\", \"Euro\")."
+   ]
+  },
+  {
+   "spot": "schwabentor",
+   "item": "loot-teekanne",
+   "schild": "Nicht zu verschenken – wird gleich abgeholt!",
+   "schildPt": "Não é para doar: vão buscar já já!",
+   "livre": false,
+   "porque": [
+    "\"Nicht zu verschenken\" é o contrário: não é para doar.",
+    "Isso: \"nicht\" nega, e \"wird gleich abgeholt\" = vão buscar daqui a pouco.",
+    "Não há preço na placa; a caixa simplesmente não é para levar."
+   ]
+  },
+  {
+   "spot": "gerberau",
+   "item": "loot-karte-schwabentor",
+   "schild": "Zu verschenken. Nur eine Sache pro Person, danke!",
+   "schildPt": "Para doar. Só uma coisa por pessoa, obrigado!",
+   "livre": true,
+   "porque": [
+    "Isso: pode pegar, mas \"nur eine Sache pro Person\" = só uma coisa por pessoa.",
+    "É para doar (\"zu verschenken\"); o limite é de uma coisa, não proibição.",
+    "Não há preço; \"pro Person\" fala de quantidade."
+   ]
+  },
+  {
+   "spot": "augustinerplatz",
+   "item": "loot-pfennig",
+   "schild": "Alte Münzen – gratis zum Mitnehmen",
+   "schildPt": "Moedas antigas: de graça para levar",
+   "livre": true,
+   "porque": [
+    "Isso: \"gratis zum Mitnehmen\" = de graça para levar.",
+    "\"Mitnehmen\" é levar junto: a placa convida.",
+    "\"gratis\" é justamente de graça."
+   ]
+  },
+  {
+   "spot": "muensterplatz",
+   "item": "loot-teekanne",
+   "schild": "Bitte nicht mitnehmen – Umzug!",
+   "schildPt": "Por favor, não leve: é mudança!",
+   "livre": false,
+   "porque": [
+    "\"Bitte nicht mitnehmen\" pede para não levar.",
+    "Isso: a caixa é de uma mudança (\"Umzug\") e não é para levar.",
+    "Não há preço; é um pedido para não mexer."
+   ]
+  },
+  {
+   "spot": "konviktstrasse",
+   "item": "loot-karte-martinstor",
+   "schild": "Alte Postkarten zu verschenken. Viel Spaß!",
+   "schildPt": "Postais antigos para doar. Divirta-se!",
+   "livre": true,
+   "porque": [
+    "Isso: postais antigos \"zu verschenken\", para doar.",
+    "A placa deseja \"viel Spaß\" (divirta-se) a quem pegar.",
+    "Não há preço na placa."
+   ]
+  },
+  {
+   "spot": "gerberau",
+   "item": "loot-postkarte",
+   "schild": "Für die Nachbarn: einfach mitnehmen :)",
+   "schildPt": "Para os vizinhos: é só levar :)",
+   "livre": true,
+   "porque": [
+    "Isso: \"einfach mitnehmen\" = é só levar.",
+    "\"Für die Nachbarn\" é para os vizinhos, e na rua você é vizinho também.",
+    "Nada fala de pagar."
+   ]
+  }
+ ],
+ "LOOT_COLLECTIONS": [
+  {
+   "id": "loot-mosaicos",
+   "nome": "Mosaicos da calçada",
+   "produto": "loot-mosaik-heft",
+   "desbloqueia": [
+    "o mosaico escondido do brasão, no lado sul do Münster"
+   ],
+   "pecas": [
+    {
+     "item": "loot-mosaik-brezel",
+     "pista": "na calçada: Münsterplatz"
+    },
+    {
+     "item": "loot-mosaik-fisch",
+     "pista": "na calçada: Gerberau, junto ao Bächle"
+    },
+    {
+     "item": "loot-mosaik-schluessel",
+     "pista": "na calçada: Schwabentor"
+    },
+    {
+     "item": "loot-mosaik-schere",
+     "pista": "na calçada: Konviktstraße"
+    },
+    {
+     "item": "loot-mosaik-buch",
+     "pista": "na calçada: Augustinerplatz"
+    }
+   ]
+  },
+  {
+   "id": "loot-greta",
+   "nome": "Os postais da Greta (1958)",
+   "produto": "loot-greta-album",
+   "desbloqueia": [
+    "o fim da história da Greta e do Paul"
+   ],
+   "pecas": [
+    {
+     "item": "loot-karte-muenster",
+     "pista": "o Münster: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-schwabentor",
+     "pista": "o Schwabentor: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-martinstor",
+     "pista": "o Martinstor: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-schlossberg",
+     "pista": "o Schlossberg: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-baechle",
+     "pista": "o Bächle: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    }
+   ]
+  },
+  {
+   "id": "loot-herbario",
+   "nome": "Herbário de inverno (Freiburg e Saint-Claire)",
+   "produto": "loot-herbarium",
+   "desbloqueia": [
+    "o Botanischer Garten quer o seu herbário para a vitrine de inverno"
+   ],
+   "pecas": [
+    {
+     "item": "loot-herbar-efeu",
+     "pista": "hera: muralha do Schwabentor; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-stechpalme",
+     "pista": "azevinho: jardim da frente na Konviktstraße; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-mistel",
+     "pista": "visco: árvores do Augustinerplatz; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-tanne",
+     "pista": "abeto-branco: trilha do Schlossberg; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-kastanie",
+     "pista": "castanheiro (o ouriço): chão do Schlossberg; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-bruyere",
+     "pista": "urze-de-inverno: colina de Saint-Claire (trem ou correio pelo Herr Faller); depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-fragon",
+     "pista": "gilbardeira: bosque atrás da praça de Saint-Claire (trem ou correio pelo Herr Faller); depois, prensar por um dia"
+    }
+   ]
+  },
+  {
+   "id": "loot-sonderstempel",
+   "nome": "Carimbos especiais de Freiburg (1957–1958)",
+   "produto": "loot-stempel-mappe",
+   "desbloqueia": [
+    "o Herr Faller passa a te chamar de colega"
+   ],
+   "pecas": [
+    {
+     "item": "loot-stempel-uni",
+     "pista": "caixa de envelopes da Frau Wössner (1 €, muda todo dia): ler os carimbos e tirar o certo"
+    },
+    {
+     "item": "loot-stempel-briefmarke",
+     "pista": "caixa de envelopes da Frau Wössner (1 €, muda todo dia): ler os carimbos e tirar o certo"
+    },
+    {
+     "item": "loot-stempel-weihnacht",
+     "pista": "caixa de envelopes da Frau Wössner (1 €, muda todo dia): ler os carimbos e tirar o certo"
+    }
+   ]
+  }
+ ],
+ "LOOT_ITEMS": [
+  {
+   "id": "loot-mosaik-brezel",
+   "kind": "documento",
+   "nome": "Foto: Brezel-Mosaik",
+   "glosa": "foto do mosaico da brezel, diante da padaria",
+   "origem": "muensterplatz",
+   "usos": [
+    "loot-mosaicos"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-mosaik-fisch",
+   "kind": "documento",
+   "nome": "Foto: Fisch-Mosaik",
+   "glosa": "foto do mosaico do peixe, diante de um café que já foi peixaria",
+   "origem": "gerberau",
+   "usos": [
+    "loot-mosaicos"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-mosaik-schluessel",
+   "kind": "documento",
+   "nome": "Foto: Schlüssel-Mosaik",
+   "glosa": "foto do mosaico da chave, diante de uma ótica que já foi serralheria",
+   "origem": "schwabentor",
+   "usos": [
+    "loot-mosaicos"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-mosaik-schere",
+   "kind": "documento",
+   "nome": "Foto: Scheren-Mosaik",
+   "glosa": "foto do mosaico da tesoura, diante do salão",
+   "origem": "konviktstrasse",
+   "usos": [
+    "loot-mosaicos"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-mosaik-buch",
+   "kind": "documento",
+   "nome": "Foto: Buch-Mosaik",
+   "glosa": "foto do mosaico do livro, diante de uma livraria que mudou de endereço",
+   "origem": "augustinerplatz",
+   "usos": [
+    "loot-mosaicos"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-mosaik-wappen",
+   "kind": "documento",
+   "nome": "Foto: Wappen-Mosaik",
+   "glosa": "foto do mosaico raro do brasão da cidade, no lado sul do Münster",
+   "origem": "muensterplatz",
+   "usos": [],
+   "raridade": "raro",
+   "unico": true
+  },
+  {
+   "id": "loot-mosaik-heft",
+   "kind": "objeto",
+   "nome": "Heft der Pflastermosaike",
+   "glosa": "caderno com as fotos dos cinco mosaicos da calçada",
+   "origem": "montagem",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "incomum",
+   "unico": true
+  },
+  {
+   "id": "loot-karte-muenster",
+   "kind": "documento",
+   "nome": "Postkarte: Münster (1958)",
+   "glosa": "postal da Greta com o Münster, 1958",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-greta"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-karte-schwabentor",
+   "kind": "documento",
+   "nome": "Postkarte: Schwabentor (1958)",
+   "glosa": "postal da Greta com o Schwabentor, 1958",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-greta"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-karte-martinstor",
+   "kind": "documento",
+   "nome": "Postkarte: Martinstor (1958)",
+   "glosa": "postal da Greta com o Martinstor, 1958",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-greta"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-karte-schlossberg",
+   "kind": "documento",
+   "nome": "Postkarte: Schlossberg (1958)",
+   "glosa": "postal da Greta com o Schlossberg, 1958",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-greta"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-karte-baechle",
+   "kind": "documento",
+   "nome": "Postkarte: Bächle (1958)",
+   "glosa": "postal da Greta com o Bächle, 1958",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-greta"
+   ],
+   "raridade": "incomum"
+  },
+  {
+   "id": "loot-greta-album",
+   "kind": "objeto",
+   "nome": "Gretas Postkarten, 1958",
+   "glosa": "os cinco postais da Greta para o Paul, reunidos num álbum",
+   "origem": "montagem",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "unico": true
+  },
+  {
+   "id": "loot-postkarte",
+   "kind": "documento",
+   "nome": "eine alte Postkarte",
+   "glosa": "um postal antigo qualquer, de outra pessoa",
+   "origem": "rua",
+   "usos": [],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-kochbuch",
+   "kind": "objeto",
+   "nome": "ein altes Kochbuch",
+   "glosa": "um livro de receitas antigo, com anotações a lápis",
+   "origem": "rua",
+   "usos": [],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-pfennig",
+   "kind": "objeto",
+   "nome": "ein Pfennig von 1950",
+   "glosa": "moeda de 1 Pfennig de 1950, ainda com \"Bank deutscher Länder\"",
+   "origem": "rua",
+   "usos": [],
+   "raridade": "incomum"
+  },
+  {
+   "id": "loot-teekanne",
+   "kind": "objeto",
+   "nome": "eine Teekanne",
+   "glosa": "um bule (que não era para levar)",
+   "origem": "rua",
+   "usos": [],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-planta-efeu",
+   "kind": "materia",
+   "nome": "Efeu",
+   "glosa": "hera, fresca (precisa prensar)",
+   "origem": "muralha do Schwabentor",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-stechpalme",
+   "kind": "materia",
+   "nome": "Stechpalme",
+   "glosa": "azevinho, fresca (precisa prensar)",
+   "origem": "jardim da frente na Konviktstraße",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-mistel",
+   "kind": "materia",
+   "nome": "Mistel",
+   "glosa": "visco, fresca (precisa prensar)",
+   "origem": "árvores do Augustinerplatz",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-tanne",
+   "kind": "materia",
+   "nome": "Weißtanne",
+   "glosa": "abeto-branco, fresca (precisa prensar)",
+   "origem": "trilha do Schlossberg",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-kastanie",
+   "kind": "materia",
+   "nome": "Edelkastanie",
+   "glosa": "castanheiro (o ouriço), fresca (precisa prensar)",
+   "origem": "chão do Schlossberg",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-bruyere",
+   "kind": "materia",
+   "nome": "bruyère d'hiver",
+   "glosa": "urze-de-inverno, fresca (precisa prensar)",
+   "origem": "colina de Saint-Claire",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-fragon",
+   "kind": "materia",
+   "nome": "petit houx",
+   "glosa": "gilbardeira, fresca (precisa prensar)",
+   "origem": "bosque atrás da praça de Saint-Claire",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-efeu",
+   "kind": "documento",
+   "nome": "Efeu, gepresst",
+   "glosa": "hera prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-stechpalme",
+   "kind": "documento",
+   "nome": "Stechpalme, gepresst",
+   "glosa": "azevinho prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-mistel",
+   "kind": "documento",
+   "nome": "Mistel, gepresst",
+   "glosa": "visco prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-tanne",
+   "kind": "documento",
+   "nome": "Weißtanne, gepresst",
+   "glosa": "abeto-branco prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-kastanie",
+   "kind": "documento",
+   "nome": "Edelkastanie, gepresst",
+   "glosa": "castanheiro (o ouriço) prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-bruyere",
+   "kind": "documento",
+   "nome": "bruyère d'hiver, gepresst",
+   "glosa": "urze-de-inverno prensada, de Saint-Claire",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "incomum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-fragon",
+   "kind": "documento",
+   "nome": "petit houx, gepresst",
+   "glosa": "gilbardeira prensada, de Saint-Claire",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "incomum",
+   "unico": true
+  },
+  {
+   "id": "loot-loeschpapier",
+   "kind": "materia",
+   "nome": "Löschpapier",
+   "glosa": "folha de papel mata-borrão, para prensar plantas",
+   "origem": "papelaria",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-herbarium",
+   "kind": "objeto",
+   "nome": "Winterherbarium",
+   "glosa": "herbário de inverno: cinco plantas de Freiburg e duas de Saint-Claire",
+   "origem": "montagem",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "unico": true
+  },
+  {
+   "id": "loot-troedel-kaffeemuehle",
+   "kind": "objeto",
+   "nome": "Alte Kaffeemühle",
+   "glosa": "moedor de café de manivela, de madeira",
+   "origem": "troedel",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-troedel-schallplatte",
+   "kind": "objeto",
+   "nome": "Schallplatte „Schwarzwaldpolka“",
+   "glosa": "disco de vinil de uma banda de sopros da Floresta Negra",
+   "origem": "troedel",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-troedel-zinnfigur",
+   "kind": "objeto",
+   "nome": "Zinnfigur Münsterturm",
+   "glosa": "torre do Münster em estanho, do tamanho de uma mão",
+   "origem": "troedel",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "incomum"
+  },
+  {
+   "id": "loot-troedel-spieldose",
+   "kind": "objeto",
+   "nome": "Spieldose",
+   "glosa": "caixinha de música que toca \"Stille Nacht\"",
+   "origem": "troedel",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "incomum"
+  },
+  {
+   "id": "loot-troedel-taschenuhr",
+   "kind": "lembranca",
+   "nome": "Taschenuhr „Für Paul“",
+   "glosa": "relógio de bolso com a gravação \"Für Paul · G. · 1960\"",
+   "origem": "troedel",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "unico": true
+  },
+  {
+   "id": "loot-kougelhopf-form",
+   "kind": "objeto",
+   "nome": "Moule à kougelhopf",
+   "glosa": "forma de barro de kougelhopf, o bolo alsaciano de Natal, da avó da Madame Berthier",
+   "origem": "loot-mme-berthier",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "unico": true
+  },
+  {
+   "id": "loot-stempel-uni",
+   "kind": "documento",
+   "nome": "Brief mit Sonderstempel",
+   "glosa": "envelope com carimbo especial: 500 anos da Universidade de Freiburg, 1457–1957, carimbo especial",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-sonderstempel"
+   ],
+   "raridade": "raro"
+  },
+  {
+   "id": "loot-stempel-briefmarke",
+   "kind": "documento",
+   "nome": "Brief mit Sonderstempel",
+   "glosa": "envelope com carimbo especial: Dia do Selo, Freiburg im Breisgau, 26/10/1958",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-sonderstempel"
+   ],
+   "raridade": "raro"
+  },
+  {
+   "id": "loot-stempel-weihnacht",
+   "kind": "documento",
+   "nome": "Brief mit Sonderstempel",
+   "glosa": "envelope com carimbo especial: Agência de correio de Natal da Münsterplatz, Freiburg 1958, Feliz Natal",
+   "origem": "loot-frau-woessner",
+   "usos": [
+    "loot-sonderstempel"
+   ],
+   "raridade": "raro"
+  },
+  {
+   "id": "loot-umschlag",
+   "kind": "documento",
+   "nome": "Alter Briefumschlag",
+   "glosa": "envelope velho com carimbo comum",
+   "origem": "loot-frau-woessner",
+   "usos": [],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-stempel-mappe",
+   "kind": "objeto",
+   "nome": "Sammlermappe Sonderstempel",
+   "glosa": "pasta de colecionador com os três carimbos especiais de Freiburg, 1957–1958",
+   "origem": "montagem",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "unico": true
+  },
+  {
+   "id": "loot-schluessel",
+   "kind": "objeto",
+   "nome": "ein Schlüsselbund mit rotem Anhänger",
+   "glosa": "molho de chaves com chaveiro vermelho, achado no Bächle",
+   "origem": "gerberau",
+   "usos": [
+    "loot-achados-perdidos"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  }
+ ],
+ "LOOT_NPCS": {
+  "loot-frau-woessner": {
+   "nome": "Frau Wössner",
+   "papel": "banca de coisas antigas no Augustinerplatz",
+   "lingua": "de"
+  },
+  "loot-herr-faller": {
+   "nome": "Herr Faller",
+   "papel": "colecionador de postais, sempre na banca da Frau Wössner",
+   "lingua": "de"
+  },
+  "loot-frau-pfaff": {
+   "nome": "Frau Pfaff",
+   "papel": "padeira na Münsterplatz",
+   "lingua": "de"
+  },
+  "loot-mme-berthier": {
+   "nome": "Madame Berthier",
+   "papel": "florista do mercado de Saint-Claire, correspondente do Herr Faller",
+   "lingua": "fr"
+  }
+ },
+ "LOOT_SPOTS": [
+  {
+   "id": "muensterplatz",
+   "nome": "Münsterplatz"
+  },
+  {
+   "id": "gerberau",
+   "nome": "Gerberau, junto ao Bächle"
+  },
+  {
+   "id": "schwabentor",
+   "nome": "Schwabentor"
+  },
+  {
+   "id": "konviktstrasse",
+   "nome": "Konviktstraße"
+  },
+  {
+   "id": "augustinerplatz",
+   "nome": "Augustinerplatz"
+  }
+ ],
+ "MOSAICOS": [
+  {
+   "item": "loot-mosaik-brezel",
+   "spot": "muensterplatz",
+   "nome": "Foto: Brezel-Mosaik",
+   "glosa": "foto do mosaico da brezel, diante da padaria",
+   "fala": {
+    "fala": "Bäckerei Pfaff · seit 1921 · Brezeln frisch aus dem Ofen",
+    "glosa": "Padaria Pfaff · desde 1921 · brezels fresquinhas do forno",
+    "pergunta": "O mosaico da brezel está na frente de quê?",
+    "opcoes": [
+     "De uma padaria aberta desde 1921",
+     "De uma fábrica de fornos",
+     "De uma padaria que fechou em 1921"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"Bäckerei\" é padaria e \"seit 1921\" é desde 1921, ainda aberta.",
+     "\"Ofen\" é forno, mas é de onde saem as brezels (\"aus dem Ofen\"), não o que se vende.",
+     "\"seit\" quer dizer desde: ela abriu em 1921 e continua aberta."
+    ]
+   }
+  },
+  {
+   "item": "loot-mosaik-fisch",
+   "spot": "gerberau",
+   "nome": "Foto: Fisch-Mosaik",
+   "glosa": "foto do mosaico do peixe, diante de um café que já foi peixaria",
+   "fala": {
+    "fala": "Café am Bächle. Und der Fisch vor der Tür? Bis 1968 war hier die Fischhandlung Huber.",
+    "glosa": "Café am Bächle. E o peixe na frente da porta? Até 1968, aqui era a peixaria Huber.",
+    "pergunta": "Por que há um peixe na calçada de um café?",
+    "opcoes": [
+     "Até 1968, ali era uma peixaria",
+     "O café serve peixe desde 1968",
+     "O peixe lembra os peixes do Bächle"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"Bis 1968 war hier die Fischhandlung Huber\" = até 1968 aqui era a peixaria Huber.",
+     "\"Bis\" é até, não desde: em 1968 a peixaria acabou.",
+     "A placa não fala dos peixes do riacho; explica o que havia ali antes."
+    ]
+   }
+  },
+  {
+   "item": "loot-mosaik-schluessel",
+   "spot": "schwabentor",
+   "nome": "Foto: Schlüssel-Mosaik",
+   "glosa": "foto do mosaico da chave, diante de uma ótica que já foi serralheria",
+   "fala": {
+    "fala": "Optik Kern – früher Schlosserei Kern. Seit 1952 in der Familie.",
+    "glosa": "Ótica Kern, antes serralheria Kern. Desde 1952 na família.",
+    "pergunta": "Por que há uma chave na frente de uma ótica?",
+    "opcoes": [
+     "A mesma família tinha ali uma serralheria",
+     "A ótica também faz cópias de chave",
+     "A ótica abriu em 1952 num prédio vazio"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"früher Schlosserei Kern\" = antes era a serralheria Kern, da mesma família.",
+     "A placa não fala de cópias de chave (\"Schlüssel nachmachen\").",
+     "\"Seit 1952 in der Familie\" diz que o lugar é da família desde 1952, não que estava vazio."
+    ]
+   }
+  },
+  {
+   "item": "loot-mosaik-schere",
+   "spot": "konviktstrasse",
+   "nome": "Foto: Scheren-Mosaik",
+   "glosa": "foto do mosaico da tesoura, diante do salão",
+   "fala": {
+    "fala": "Salon Gül · Friseur · Herren 18 € · Damen ab 25 € · Ohne Termin!",
+    "glosa": "Salão Gül · cabeleireiro · homens 18 € · mulheres a partir de 25 € · sem hora marcada!",
+    "pergunta": "O que a vitrine diz?",
+    "opcoes": [
+     "Cabeleireiro, dá para ir sem hora marcada",
+     "Cabeleireiro, só com hora marcada",
+     "Costureira, consertos a partir de 18 €"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"Friseur\" é cabeleireiro e \"Ohne Termin\" é sem hora marcada.",
+     "\"Ohne\" é sem: não precisa marcar (\"Termin\").",
+     "A tesoura serve aos dois, mas \"Friseur\" é cabeleireiro."
+    ]
+   }
+  },
+  {
+   "item": "loot-mosaik-buch",
+   "spot": "augustinerplatz",
+   "nome": "Foto: Buch-Mosaik",
+   "glosa": "foto do mosaico do livro, diante de uma livraria que mudou de endereço",
+   "fala": {
+    "fala": "Liebe Kundschaft, wir sind umgezogen! Sie finden uns jetzt in der Gerberau 12.",
+    "glosa": "Caros clientes, nós nos mudamos! Agora vocês nos encontram na Gerberau 12.",
+    "pergunta": "O que aconteceu com a livraria do mosaico?",
+    "opcoes": [
+     "Mudou para a Gerberau 12",
+     "Fechou para sempre",
+     "Abre de novo no dia 12"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"wir sind umgezogen\" = nós nos mudamos; \"jetzt in der Gerberau 12\" = agora na Gerberau 12.",
+     "Se tivesse fechado, diria \"geschlossen\"; aqui diz onde encontrá-los agora.",
+     "12 é o número da casa na rua Gerberau, não uma data."
+    ]
+   }
+  }
+ ],
+ "MOSAICO_ESCONDIDO": {
+  "item": "loot-mosaik-wappen",
+  "spot": "muensterplatz",
+  "nome": "Foto: Wappen-Mosaik",
+  "glosa": "foto do mosaico raro do brasão da cidade, no lado sul do Münster",
+  "fala": {
+   "fala": "Das Mosaik zeigt das Wappen der Stadt: ein rotes Kreuz auf weißem Grund.",
+   "glosa": "O mosaico mostra o brasão da cidade: uma cruz vermelha em fundo branco.",
+   "pergunta": "O que mostra o mosaico escondido?",
+   "opcoes": [
+    "O brasão da cidade, uma cruz vermelha no branco",
+    "O brasão da cidade, uma cruz branca no vermelho",
+    "Uma igreja vermelha num campo branco"
+   ],
+   "certa": 0,
+   "porque": [
+    "Isso: \"ein rotes Kreuz auf weißem Grund\".",
+    "Invertido: a cruz é vermelha (\"rotes Kreuz\") e o fundo é branco (\"weißem Grund\").",
+    "\"Kreuz\" é cruz, não igreja (\"Kirche\")."
+   ]
+  }
+ },
+ "POSTAIS": [
+  {
+   "item": "loot-karte-muenster",
+   "nom": "das Münster",
+   "acc": "das Münster",
+   "pt": "o Münster",
+   "preco": 3,
+   "verso": "Lieber Paul, heute bin ich auf den Münsterturm gestiegen. Von oben sieht man bis zum Schwarzwald. Du fehlst mir. Deine Greta",
+   "versoPt": "Querido Paul, hoje subi na torre do Münster. Lá de cima dá para ver até a Floresta Negra. Sinto sua falta. Sua Greta"
+  },
+  {
+   "item": "loot-karte-schwabentor",
+   "nom": "das Schwabentor",
+   "acc": "das Schwabentor",
+   "pt": "o Schwabentor",
+   "preco": 3,
+   "verso": "Lieber Paul, das Studium ist schwer, aber die Stadt ist schön. Jeden Sonntag gehe ich durch das Schwabentor auf den Schlossberg. Schreib mir bald! Greta",
+   "versoPt": "Querido Paul, a faculdade é difícil, mas a cidade é linda. Todo domingo passo pelo Schwabentor e subo o Schlossberg. Me escreva logo! Greta"
+  },
+  {
+   "item": "loot-karte-martinstor",
+   "nom": "das Martinstor",
+   "acc": "das Martinstor",
+   "pt": "o Martinstor",
+   "preco": 3,
+   "verso": "Lieber Paul, hast du meinen Brief bekommen? Hier regnet es seit Tagen. Unter dem Martinstor warte ich auf die Straßenbahn und denke an Basel. Greta",
+   "versoPt": "Querido Paul, você recebeu minha carta? Aqui chove há dias. Embaixo do Martinstor espero o bonde e penso em Basileia. Greta"
+  },
+  {
+   "item": "loot-karte-schlossberg",
+   "nom": "der Schlossberg",
+   "acc": "den Schlossberg",
+   "pt": "o Schlossberg",
+   "preco": 3,
+   "verso": "Paul! Du kommst wirklich im Mai? Ich zeige dir den Schlossberg und die ganze Stadt. Ich zähle die Tage. Greta",
+   "versoPt": "Paul! Você vem mesmo em maio? Eu te mostro o Schlossberg e a cidade inteira. Estou contando os dias. Greta"
+  },
+  {
+   "item": "loot-karte-baechle",
+   "nom": "das Bächle",
+   "acc": "das Bächle",
+   "pt": "o Bächle",
+   "preco": 5,
+   "verso": "Lieber Paul, gestern bin ich in ein Bächle getreten. Du weißt, was man hier sagt: Jetzt muss ich einen Freiburger heiraten. Also zieh bald her! Deine Greta",
+   "versoPt": "Querido Paul, ontem pisei num Bächle. Você sabe o que dizem aqui: agora tenho que casar com alguém de Freiburg. Então se mude logo para cá! Sua Greta"
+  }
+ ],
+ "PRECO_VENDA": {
+  "loot-postkarte": 1,
+  "loot-kochbuch": 2,
+  "loot-teekanne": 2,
+  "loot-pfennig": 4,
+  "loot-greta-album": 30,
+  "loot-herbarium": 25,
+  "loot-karte-muenster": 2,
+  "loot-karte-schwabentor": 2,
+  "loot-karte-martinstor": 2,
+  "loot-karte-schlossberg": 2,
+  "loot-karte-baechle": 2,
+  "loot-troedel-kaffeemuehle": 8,
+  "loot-troedel-schallplatte": 3,
+  "loot-troedel-zinnfigur": 5,
+  "loot-troedel-spieldose": 10,
+  "loot-troedel-taschenuhr": 14,
+  "loot-umschlag": 1,
+  "loot-stempel-mappe": 24,
+  "loot-stempel-uni": 5,
+  "loot-stempel-briefmarke": 5,
+  "loot-stempel-weihnacht": 5
+ }
+}

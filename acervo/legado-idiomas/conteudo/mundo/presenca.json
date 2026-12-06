@@ -1,0 +1,265 @@
+{
+ "PRESENCE_TABLES": {
+  "de-altstadt": {
+   "lang": "de",
+   "priority": [
+    "muensterplatz",
+    "cafe",
+    "weinstube",
+    "gerberau",
+    "archiv",
+    "antiquariat",
+    "werkstatt",
+    "rathausplatz"
+   ],
+   "primeCount": {
+    "muensterplatz": 5,
+    "cafe": 2,
+    "weinstube": 2,
+    "gerberau": 1
+   },
+   "staticEquivalents": {
+    "frau-yilmaz": [
+     "muensterplatz"
+    ],
+    "frau-keller": [
+     "casa"
+    ]
+   },
+   "spots": {
+    "muensterplatz": [
+     {
+      "id": "mp-norte-oeste",
+      "at": {
+       "x": -3.2,
+       "z": -5.4
+      },
+      "yaw": 0.45
+     },
+     {
+      "id": "mp-norte-leste",
+      "at": {
+       "x": 1.5,
+       "z": -6
+      },
+      "yaw": -0.35
+     },
+     {
+      "id": "mp-centro-oeste",
+      "at": {
+       "x": -2.6,
+       "z": -2
+      },
+      "yaw": 0.9
+     },
+     {
+      "id": "mp-centro-leste",
+      "at": {
+       "x": 2.5,
+       "z": -2.5
+      },
+      "yaw": -0.8
+     },
+     {
+      "id": "mp-passeio-norte",
+      "at": {
+       "x": -1.4,
+       "z": -8.6
+      },
+      "yaw": 0.15
+     },
+     {
+      "id": "mp-feira-oeste",
+      "at": {
+       "x": 4.8,
+       "z": -1.8
+      },
+      "yaw": -0.7
+     },
+     {
+      "id": "mp-feira-ervas",
+      "at": {
+       "x": 11.4,
+       "z": -0.6
+      },
+      "yaw": -1.2
+     },
+     {
+      "id": "mp-feira-sul",
+      "at": {
+       "x": 6.2,
+       "z": 2.2
+      },
+      "yaw": -2.2
+     }
+    ],
+    "cafe": [
+     {
+      "id": "cafe-mesa-o",
+      "at": {
+       "x": 3.1,
+       "z": -9.5
+      },
+      "yaw": 0.55
+     },
+     {
+      "id": "cafe-mesa-c",
+      "at": {
+       "x": 4.4,
+       "z": -7.8
+      },
+      "yaw": -0.35
+     },
+     {
+      "id": "cafe-mesa-l",
+      "at": {
+       "x": 8.6,
+       "z": -9
+      },
+      "yaw": -0.5
+     },
+     {
+      "id": "cafe-baeckerei",
+      "at": {
+       "x": 11.4,
+       "z": -9.5
+      },
+      "yaw": -0.9
+     }
+    ],
+    "weinstube": [
+     {
+      "id": "ws-esquina-n",
+      "at": {
+       "x": 14.2,
+       "z": -8.6
+      },
+      "yaw": -0.6
+     },
+     {
+      "id": "ws-entrada",
+      "at": {
+       "x": 14.5,
+       "z": -6.2
+      },
+      "yaw": -1.2
+     },
+     {
+      "id": "ws-calcada",
+      "at": {
+       "x": 17.8,
+       "z": -5.4
+      },
+      "yaw": -1.5
+     },
+     {
+      "id": "ws-passeio",
+      "at": {
+       "x": 16.5,
+       "z": -2.8
+      },
+      "yaw": -2
+     }
+    ],
+    "gerberau": [
+     {
+      "id": "gb-passeio-o",
+      "at": {
+       "x": -4.8,
+       "z": -8.6
+      },
+      "yaw": 0.4
+     },
+     {
+      "id": "gb-palco-n",
+      "at": {
+       "x": -11.5,
+       "z": -1.8
+      },
+      "yaw": 0.9
+     },
+     {
+      "id": "gb-palco-s",
+      "at": {
+       "x": -11.8,
+       "z": 5.5
+      },
+      "yaw": 1.4
+     }
+    ],
+    "archiv": [
+     {
+      "id": "ar-porta",
+      "at": {
+       "x": -19.2,
+       "z": -8.8
+      },
+      "yaw": 0.2
+     },
+     {
+      "id": "ar-banco",
+      "at": {
+       "x": -13.2,
+       "z": -10.2
+      },
+      "yaw": 0.1
+     }
+    ],
+    "antiquariat": [
+     {
+      "id": "aq-calcada",
+      "at": {
+       "x": 12.6,
+       "z": 8.2
+      },
+      "yaw": -2.4
+     },
+     {
+      "id": "aq-esquina",
+      "at": {
+       "x": 16.4,
+       "z": 6.8
+      },
+      "yaw": -2.1
+     }
+    ],
+    "werkstatt": [
+     {
+      "id": "wk-calcada",
+      "at": {
+       "x": 18.8,
+       "z": 2.2
+      },
+      "yaw": -1.6
+     },
+     {
+      "id": "wk-esquina",
+      "at": {
+       "x": 20.4,
+       "z": -1.6
+      },
+      "yaw": -1.4
+     }
+    ],
+    "rathausplatz": [
+     {
+      "id": "rp-sul",
+      "at": {
+       "x": -1.4,
+       "z": 7.4
+      },
+      "yaw": 2.9
+     },
+     {
+      "id": "rp-oeste",
+      "at": {
+       "x": -8.8,
+       "z": 7.6
+      },
+      "yaw": 2.1
+     }
+    ]
+   }
+  }
+ }
+}

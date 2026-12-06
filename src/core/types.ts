@@ -59,7 +59,27 @@ export type BarkKey = 'grito' | 'lenda' | 'braco_errado' | 'barco_errado' | 'bar
 export type Barks = Partial<Record<BarkKey, Line>> & { wie_bitte: Line }
 
 /** Capítulo seguinte de um morador: abre `node` quando `if` vale e `done` ainda não existe. */
-export interface Capitulo { node: string; if?: FlagCond; done: string }
+export interface Capitulo {
+  node: string
+  if?: FlagCond
+  done: string
+  /** Ritual diário: volta a abrir a cada dia do aparelho (a flag gravada é `done@AAAA-MM-DD`). */
+  diario?: boolean
+}
+
+/** Etapa de um fio do enredo no caderno de viagem: termina quando a condição `feito` vale. */
+export interface FioEtapa {
+  feito: FlagCond
+  /** O que fazer, em português curto (aparece na dica e no caderno). */
+  objetivo: string
+  /** Onde fica, em palavras de quem anda pela praça. */
+  onde?: string
+  /** Condição de relógio em que a etapa é "hoje" (ex.: 'dia:qui'). */
+  quando?: FlagCond
+}
+
+/** Fio do enredo: aparece no caderno quando `abre` vale. `paralelo` = lista de tarefas sem ordem. */
+export interface Fio { id: string; titulo: string; abre?: FlagCond; paralelo?: boolean; etapas: FioEtapa[] }
 
 /** Morador genérico: chegar perto abre `node` (se houver). `done` = flag que encerra a conversa. */
 export interface NpcDef {
@@ -135,6 +155,8 @@ export interface CityContent {
   shop?: Record<Level, Record<string, number>>
   /** Recompensas de eventos do mundo (não de escolhas). */
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
+  /** Fios do enredo mostrados no caderno de viagem e na dica de objetivo. */
+  fios?: Fio[]
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
   challenges?: ChallengeDef[]
 }

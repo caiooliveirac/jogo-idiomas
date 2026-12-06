@@ -1,0 +1,2444 @@
+{
+ "ARCOS": [
+  {
+   "id": "lanterna",
+   "titulo": "A lanterna da segunda cadeira",
+   "tipo": "historia",
+   "lugar": "Uhrenwerkstatt Sommer · porta na Konviktstraße",
+   "capitulos": [
+    {
+     "quest": "lanterna-1",
+     "titulo": "O vidro vermelho",
+     "gancho": "Entre os relógios da vitrine de Sommer há uma luz vermelha que não marca hora nenhuma. Ela faz sinal para você."
+    },
+    {
+     "quest": "lanterna-2",
+     "titulo": "Depois do expediente",
+     "depoisDe": 2,
+     "gancho": "Sommer espera uma carta sobre a fotografia das duas cadeiras. Prometeu guardar uma xícara para você."
+    }
+   ]
+  },
+  {
+   "id": "pao",
+   "titulo": "O pão que encolheu",
+   "tipo": "misterio",
+   "lugar": "Münstermarkt",
+   "capitulos": [
+    {
+     "quest": "pao-1",
+     "titulo": "A acusação"
+    },
+    {
+     "quest": "pao-2",
+     "titulo": "O saco da Gerberau",
+     "gancho": "Quem ainda usa os sacos da padaria Hug, fechada há dez anos?",
+     "depoisDe": 1
+    },
+    {
+     "quest": "pao-3",
+     "titulo": "A forma de 1317",
+     "gancho": "O Jonas achou uma forma de madeira com \"1317\" entalhado: o mesmo ano de uma das medidas de pão gravadas no Münster.",
+     "depoisDe": 1
+    }
+   ]
+  },
+  {
+   "id": "historia-1845",
+   "titulo": "Freiburg, 1845",
+   "tipo": "historia",
+   "lugar": "Arquivo de Freiburg",
+   "capitulos": [
+    {
+     "quest": "historia-1845-encomenda",
+     "titulo": "A encomenda da ferrovia",
+     "gancho": "No arquivo, uma carta de porte liga duas caixas sem etiqueta ao trem de Offenburg."
+    }
+   ]
+  }
+ ],
+ "BONDS": [
+  {
+   "id": "luna",
+   "npc": "frau-keller",
+   "nome": "Frau Keller e Luna",
+   "tipo": "animal",
+   "responsavel": "frau-keller",
+   "lingua": "de",
+   "gosta": [
+    "passear no Stadtgarten",
+    "olhar os patos",
+    "cobertores macios"
+   ],
+   "limites": [
+    "não come doce",
+    "tem medo do bonde",
+    "a Frau Keller decide sobre a Luna; o jogador ajuda"
+   ],
+   "conhecidos": [
+    "mia-hoffmann"
+   ],
+   "companhia": "a Luna",
+   "capitulos": [
+    {
+     "id": "gassi",
+     "quest": "luna-gassi",
+     "titulo": "Passear com a Luna",
+     "convite": "A Frau Keller está com o joelho ruim e pergunta se você leva a Luna para passear.",
+     "iniciativa": "npc"
+    },
+    {
+     "id": "pfote",
+     "quest": "luna-pfote",
+     "titulo": "A pata da Luna",
+     "convite": "A Frau Keller vem correndo: a Luna se machucou e ela pede ajuda.",
+     "requer": [
+      "gassi"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    },
+    {
+     "id": "schlossberg",
+     "quest": "luna-schlossberg",
+     "titulo": "Subir o Schlossberg",
+     "convite": "A Luna já está boa. A Frau Keller quer mostrar o caminho preferido dela no Schlossberg.",
+     "requer": [
+      "pfote"
+     ],
+     "depoisDe": 2,
+     "iniciativa": "npc",
+     "companheiro": true
+    }
+   ]
+  },
+  {
+   "id": "familia-mia",
+   "npc": "mia-hoffmann",
+   "nome": "Mia e Jonas, do andar de cima",
+   "tipo": "vizinho",
+   "responsavel": "jonas-hoffmann",
+   "lingua": "de",
+   "gosta": [
+    "estrelas e planetas",
+    "brincar de \"Ich sehe was\"",
+    "a Luna da Frau Keller",
+    "maçã vermelha"
+   ],
+   "limites": [
+    "doce só depois do almoço (regra do Jonas)",
+    "o Jonas decide sobre a Mia; o jogador ajuda",
+    "a Mia nunca fica sozinha com desconhecidos: o jogador só leva quando o Jonas pede"
+   ],
+   "conhecidos": [
+    "frau-keller"
+   ],
+   "capitulos": [
+    {
+     "id": "ball",
+     "quest": "familia-ball",
+     "titulo": "A bola no Bächle",
+     "convite": "Uma menina grita na rua: alguma coisa dela está descendo pelo Bächle.",
+     "iniciativa": "npc"
+    },
+    {
+     "id": "markt",
+     "quest": "familia-markt",
+     "titulo": "A Mia na feira",
+     "convite": "O Jonas, o pai da Mia, bate na sua porta de avental: ele precisa de um favor.",
+     "requer": [
+      "ball"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    },
+    {
+     "id": "sterne",
+     "quest": "familia-sterne",
+     "titulo": "Uma noite de estrelas",
+     "convite": "O Jonas chama você baixinho na escada: ele está planejando uma surpresa para a Mia.",
+     "requer": [
+      "markt"
+     ],
+     "depoisDe": 2,
+     "iniciativa": "npc"
+    }
+   ]
+  },
+  {
+   "id": "familia-cartas",
+   "npc": "fam-mae",
+   "nome": "Sua família: as cartas da bisavó Helena",
+   "tipo": "familia",
+   "lingua": "pt",
+   "gosta": [
+    "histórias da família",
+    "fotos antigas",
+    "saber das pessoas que você conhece em Freiburg"
+   ],
+   "limites": [
+    "a mãe não viaja agora; participa por telefone e vídeo",
+    "as cartas são da família: não se vendem"
+   ],
+   "conhecidos": [
+    "frau-keller",
+    "dr-lenz"
+   ],
+   "capitulos": [
+    {
+     "id": "briefe",
+     "quest": "famc-briefe",
+     "titulo": "A caixa da mãe",
+     "convite": "Chegou uma caixa do Brasil, e sua mãe está ligando: \"abre, são as cartas da bisa Helena!\"",
+     "iniciativa": "npc"
+    },
+    {
+     "id": "claire",
+     "quest": "famc-claire",
+     "titulo": "A resposta da Claire",
+     "convite": "Uma carta de Estrasburgo chegou, escrita em francês.",
+     "requer": [
+      "briefe"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    },
+    {
+     "id": "kueche",
+     "quest": "famc-kueche",
+     "titulo": "Duas famílias na cozinha",
+     "convite": "A Frau Keller convida você e a Claire para um café, e sua mãe quer entrar por vídeo.",
+     "requer": [
+      "claire"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    }
+   ]
+  },
+  {
+   "id": "viz-nico",
+   "npc": "nico-brugger",
+   "nome": "Nico, o amigo da bicicleta",
+   "tipo": "amigo",
+   "lingua": "de",
+   "gosta": [
+    "bicicleta",
+    "café forte",
+    "ideias novas",
+    "a Brezel do Jonas"
+   ],
+   "limites": [
+    "não pega dinheiro emprestado de amigo",
+    "se você disser não, ele não insiste"
+   ],
+   "conhecidos": [
+    "jonas-hoffmann",
+    "frau-keller"
+   ],
+   "capitulos": [
+    {
+     "id": "platten",
+     "quest": "viz-platten",
+     "titulo": "Um pneu furado na Dreisam",
+     "convite": "Um rapaz de capacete xinga na ciclovia da Dreisam: o pneu da bicicleta de entregas furou.",
+     "iniciativa": "npc"
+    },
+    {
+     "id": "idee",
+     "quest": "viz-idee",
+     "titulo": "A ideia do Nico",
+     "convite": "O Nico manda mensagem: \"Café? Tenho uma ideia e preciso de você.\"",
+     "requer": [
+      "platten"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    },
+    {
+     "id": "eroeffnung",
+     "quest": "viz-eroeffnung",
+     "titulo": "O primeiro dia do Kaffeerad",
+     "convite": "O Nico: \"Amanhã às oito, Platz der Alten Synagoge. Vem?\"",
+     "requer": [
+      "idee"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    }
+   ]
+  },
+  {
+   "id": "rom-valentina",
+   "npc": "rom-valentina",
+   "nome": "Valentina, do tango",
+   "tipo": "romance",
+   "lingua": "de",
+   "gosta": [
+    "tango",
+    "música ao vivo",
+    "caminhar no fim da tarde",
+    "empanadas que lembram Buenos Aires"
+   ],
+   "limites": [
+    "nada avança se você não pedir",
+    "ela pode responder que precisa de tempo, e isso é respeitado",
+    "dizer não ou ficar só na amizade não muda nada no resto do jogo"
+   ],
+   "conhecidos": [
+    "nico-brugger"
+   ],
+   "capitulos": [
+    {
+     "id": "kurs",
+     "quest": "rom-kurs",
+     "titulo": "Uma aula experimental de tango",
+     "convite": "No poste da sua rua, um cartaz: \"Tango-Schnupperkurs, donnerstags, ohne Partner\".",
+     "iniciativa": "npc"
+    },
+    {
+     "id": "milonga",
+     "quest": "rom-milonga",
+     "titulo": "A milonga de sábado",
+     "convite": "A Valentina: \"Am Samstag ist Milonga im Studio. Kommst du? Ganz locker.\"",
+     "requer": [
+      "kurs"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    },
+    {
+     "id": "spaziergang",
+     "quest": "rom-spaziergang",
+     "titulo": "Um passeio no Schlossberg",
+     "convite": "A Valentina: \"Hast du Lust, morgen den Sonnenuntergang am Schlossberg anzuschauen?\"",
+     "requer": [
+      "milonga"
+     ],
+     "depoisDe": 1,
+     "iniciativa": "npc"
+    }
+   ]
+  }
+ ],
+ "FATOS_MUNDO": {
+  "spur-marke": "examinar a marca do relógio",
+  "spur-etikett": "decifrar a etiqueta",
+  "spur-carta": "ouvir a carta no arquivo",
+  "oficina-wehrle": "descobrir quem fez o relógio",
+  "anleitung": "entender as instruções da oficina",
+  "auftrag": "falar com o Herr Brandt",
+  "q-original": "só com o cuco original de 1887",
+  "q-replica": "só com uma réplica fiel",
+  "tem-cuco": "você já tem um cuco",
+  "endereco-laurent": "ler o bilhete em francês",
+  "recado-brandt": "ler o aviso da porta",
+  "pedido-mapa": "ouvir o pedido da feirante",
+  "astro-auftrag": "saber o que a Dr. Albrecht precisa",
+  "astro-sucher": "ajustar o buscador do telescópio",
+  "astro-karte": "conseguir uma carta celeste",
+  "astro-mond": "mostrar a Lua às crianças",
+  "astro-jupiter": "mostrar Júpiter às crianças",
+  "cidade-pista-fisch": "saber onde a Minka fica de manhã",
+  "cidade-pista-baechle": "saber onde a Minka vai à noite",
+  "pao-klage": "entender a acusação",
+  "pao-leicht": "pesar o pão",
+  "pao-tuete": "examinar o saco de papel",
+  "pao-hug": "ouvir a Frau Hug",
+  "pao-nicht-hug": "provar que o pão não é da Frau Hug",
+  "pao-brotmass": "ver as medidas de pão do Münster",
+  "pao-kern": "descobrir quem tem os sacos velhos",
+  "pao-teig": "entender como o Jonas pesa",
+  "pao-erklaert": "explicar o erro ao Jonas",
+  "pao-form": "pegar a forma",
+  "pao-1911": "ler o entalhe da forma",
+  "pao-geschichte": "ouvir a Dr. Lenz sobre as medidas",
+  "pao-passt": "comparar a forma com a pedra",
+  "fam-sem-doce": "saber a regra do Jonas sobre doces",
+  "fam-schoko": "a Mia comeu chocolate",
+  "fam-emprestado": "o binóculo é emprestado",
+  "fam-embacado": "o binóculo do Jonas está embaçado",
+  "casa-viu-altbau": "ler o anúncio do Altbau",
+  "casa-viu-neubau": "ler o anúncio do Neubau",
+  "casa-viu-traum": "ler o anúncio da \"casa dos sonhos\"",
+  "casa-tipp-keller": "perguntar à Frau Keller",
+  "casa-golpe-visto": "você já sabe que é golpe",
+  "festival-larve1": "descobrir o primeiro Narr",
+  "festival-larve2": "descobrir o segundo Narr",
+  "festival-larve3": "descobrir o terceiro Narr",
+  "casa-inserat": "pôr o anúncio do quarto",
+  "casa-leu-paula": "ler a mensagem da Paula",
+  "casa-leu-timo": "ler a mensagem do Timo",
+  "casa-leu-smith": "ler a mensagem do \"Mr. Smith\"",
+  "casa-smith-visto": "você já sabe que é golpe",
+  "famc-gerberau": "descobrir onde a Liesel morava",
+  "famc-strassburg": "descobrir para onde a Liesel foi",
+  "casa-garten-aushang": "ler o aviso no quadro da associação",
+  "casa-garten-gesehen": "ver o jardim com o Herr Schwörer",
+  "casa-garten-morsch": "achar o defeito da casinha",
+  "pad-teig": "preparar a massa pela receita",
+  "pad-brezel": "trançar as Brezeln",
+  "pad-lauge": "saber mexer na soda com segurança",
+  "pad-bedient": "atender o primeiro freguês",
+  "pad-bestellung": "anotar a encomenda do Kinderhaus",
+  "sol-auftrag": "saber o que a Dr. Hartmann quer",
+  "sol-werte": "comparar os valores dos módulos",
+  "sol-blick": "olhar o módulo de perto",
+  "sol-sturm": "saber o que aconteceu na semana",
+  "sol-ursache": "achar a causa",
+  "sol-anleitung": "saber como limpar sem estragar",
+  "sol-sauber": "limpar o módulo",
+  "sol-gemessen": "medir de novo",
+  "gui-auftrag": "saber o que a Frau Burkart precisa",
+  "gui-turm": "responder sobre a torre do Münster",
+  "gui-baechle": "resolver o pé molhado no Bächle",
+  "gui-tor": "explicar a placa do Martinstor",
+  "hs-auftrag": "falar com o Herr Brandt",
+  "hs-karte": "ler o convite",
+  "hs-gravur": "ler o entalhe da tampa",
+  "hs-zeitung": "ouvir a Dr. Lenz no arquivo",
+  "hs-kern": "descobrir de quem era o relógio",
+  "festival-regeln": "entender as regras do Wichteln",
+  "festival-weiss-model": "descobrir do que o Herr Brandt gosta",
+  "festival-hat-geschenk": "você já tem um presente",
+  "festival-karte": "escrever o cartão",
+  "festival-nik-auftrag": "saber o que o Jonas pediu",
+  "festival-nik-wunsch": "descobrir o que a Mia deseja",
+  "casa-laden-leu-lea": "ler a candidatura da Lea",
+  "casa-laden-leu-sutter": "ler a candidatura do Herr Sutter",
+  "casa-laden-leu-emre": "ler a candidatura do Emre",
+  "historia-1845-oficio-pista-livro": "decifrar o livro de carga de 1845",
+  "ms-entrega-reparada": "o café já recusou o pacote",
+  "ms-investigacao-numero": "número 12 do suporte",
+  "ms-investigacao-seta-velha": "a seta do galpão era antiga",
+  "ms-encomenda-adquirido": "peso já obtido",
+  "ms-encomenda-novo": "comprar a peça nova",
+  "ms-encomenda-feito": "receber a peça sob medida",
+  "ms-encomenda-usado": "recuperar a peça usada",
+  "ms-encomenda-recusa": "modelo da vitrine reservado",
+  "ms-troca-cadeia": "a cadeia de trocas foi iniciada",
+  "ms-troca-recusa": "a edição numerada exige algodão",
+  "ms-emprego-corrigido": "os guarda-chuvas foram separados para a conferência",
+  "ms-vizinho-passagem-livre": "os vasos foram afastados da porta",
+  "ms-perdido-outra-praca": "a Augustinerplatz não é o local do encontro",
+  "ms-festa-som-baixo": "o volume da festa foi reduzido",
+  "ms-segredo-consentimento": "Elke autorizou contar apenas a Ida em particular",
+  "ms-segredo-recolheu-caixa": "a caixa voltou a ficar fechada, longe da roda",
+  "cafe-milch": "saber a regra do leite",
+  "cafe-karte": "conhecer os preços da lousa",
+  "cafe-bestellung": "atender o primeiro pedido da fila",
+  "cafe-kasse": "fechar uma conta no caixa"
+ },
+ "HISTORIAS": [
+  {
+   "id": "piloto-mapa",
+   "nome": "O mapa da feirante"
+  },
+  {
+   "id": "feira-relogio",
+   "nome": "O relógio cuco"
+  },
+  {
+   "id": "astro-noite",
+   "nome": "Noite no observatório"
+  },
+  {
+   "id": "cidade-minka",
+   "nome": "A gata da Frau Sommer"
+  },
+  {
+   "id": "casa-wohnung",
+   "nome": "Um apartamento só seu"
+  },
+  {
+   "id": "festival-fasnet",
+   "nome": "Fasnet: Narri – Narro"
+  },
+  {
+   "id": "casa-untermiete",
+   "nome": "Sublocar o quarto da WG"
+  },
+  {
+   "id": "casa-kleingarten",
+   "nome": "Um jardim no Dietenbach"
+  },
+  {
+   "id": "pad-madrugada",
+   "nome": "Madrugada na padaria"
+  },
+  {
+   "id": "sol-labor",
+   "nome": "Laboratório solar"
+  },
+  {
+   "id": "gui-tour",
+   "nome": "Guia por uma tarde"
+  },
+  {
+   "id": "hs-trem",
+   "nome": "O primeiro trem (1845)"
+  },
+  {
+   "id": "festival-wichteln",
+   "nome": "Wichteln no Advento"
+  },
+  {
+   "id": "festival-nikolaus",
+   "nome": "A bota da Mia (Nikolaus)"
+  },
+  {
+   "id": "casa-laden",
+   "nome": "Uma loja na Altstadt"
+  },
+  {
+   "id": "historia-1845-encomenda",
+   "nome": "A encomenda de 1845"
+  },
+  {
+   "id": "ms-entrega",
+   "nome": "Os programas do coreto"
+  },
+  {
+   "id": "ms-investigacao",
+   "nome": "A placa das aves"
+  },
+  {
+   "id": "ms-encomenda",
+   "nome": "Um peso para as folhas"
+  },
+  {
+   "id": "ms-troca",
+   "nome": "De banca em banca"
+  },
+  {
+   "id": "ms-emprego",
+   "nome": "O turno dos guarda-chuvas"
+  },
+  {
+   "id": "ms-vizinho",
+   "nome": "Um canto para os vasos"
+  },
+  {
+   "id": "ms-malentendido",
+   "nome": "Xícara ou bolsa?"
+  },
+  {
+   "id": "ms-perdido",
+   "nome": "A torre certa"
+  },
+  {
+   "id": "ms-festa",
+   "nome": "Um lugar no Hoffest"
+  },
+  {
+   "id": "ms-segredo",
+   "nome": "As raposas de papel"
+  },
+  {
+   "id": "cafe-aushilfe",
+   "nome": "Ajudante no café"
+  }
+ ],
+ "MEMORIA_MUNDO": {
+  "herr-brandt": {
+   "vendeu-original": {
+    "de": "Ihre Uhr hat einen Sammler aus Basel glücklich gemacht. Er fragt, ob Sie noch mehr finden.",
+    "pt": "O seu relógio deixou feliz um colecionador de Basileia. Ele pergunta se você acha mais."
+   },
+   "vendeu": {
+    "de": "Die Uhr ist schon weg, ein Tourist hat sie gekauft. Danke für die Arbeit!",
+    "pt": "O relógio já foi, um turista comprou. Obrigado pelo trabalho!"
+   },
+   "emprestou": {
+    "de": "Alle bleiben vor Ihrer Uhr stehen! Und um zwölf ruft der Kuckuck. Die Kinder lieben das.",
+    "pt": "Todo mundo para na frente do seu relógio! E ao meio-dia o cuco canta. As crianças adoram."
+   },
+   "guardou": {
+    "de": "Und? Ruft der Kuckuck noch pünktlich? Schade für die Ausstellung, aber bei Ihnen ist sie gut aufgehoben.",
+    "pt": "E aí? O cuco ainda canta na hora certa? Pena para a exposição, mas com você ele está em boas mãos."
+   },
+   "lanterna-recibo-achado": {
+    "de": "Ohne Ihren Beleg hätte ich das alte Verkaufsbuch nie wieder aufgeschlagen. 1998! Wie die Zeit vergeht.",
+    "pt": "Sem seu recibo eu nunca mais teria aberto aquele velho livro de vendas. 1998! Como o tempo passa."
+   },
+   "fam-fernglas-zurueck": {
+    "de": "Das Fernglas kam pünktlich zurück, sogar geputzt. Ihnen leihe ich gern wieder etwas.",
+    "pt": "O binóculo voltou no dia certo, até limpo. Para você eu empresto de novo com prazer."
+   },
+   "festival-larve": {
+    "de": "An der Fasnet erkennt mich sonst keiner. Sie haben ein gutes Auge – das braucht man in meinem Beruf.",
+    "pt": "Na Fasnet ninguém me reconhece. Você tem bom olho, e isso faz falta na minha profissão."
+   },
+   "hs-vendeu": {
+    "de": "Die Uhr von 1845 hat ein Eisenbahnfreund aus Offenburg gekauft. Er hatte Tränen in den Augen.",
+    "pt": "O relógio de 1845 foi comprado por um fã de trens de Offenburg. Ele ficou com os olhos cheios de lágrimas."
+   },
+   "hs-guardou": {
+    "de": "Tickt die alte Uhr noch bei Ihnen? Ich würde sie auch nicht mehr hergeben.",
+    "pt": "O relógio velho ainda faz tique-taque aí com você? Eu também não largaria mais dele."
+   },
+   "festival-wichtel-springerle": {
+    "de": "Springerle, mit einem alten Model … Wie bei meiner Mutter. Ich weiß bis heute nicht, wer mein Wichtel war. Aber ich habe da so eine Ahnung.",
+    "pt": "Springerle, de forma antiga… Como os da minha mãe. Até hoje não sei quem foi o meu Wichtel. Mas tenho um palpite."
+   },
+   "freiburg-tasse-inschrift": {
+    "de": "Haben Sie die kleine Inschrift unter der Tasse gesehen? Solche Dinge machen ein Andenken persönlich.",
+    "pt": "Viu a pequena inscrição sob a caneca? Essas coisas tornam uma lembrança pessoal."
+   },
+   "dir-caderno-lembranca": {
+    "de": "Weißt du noch, das kleine Zeichen im Heft?",
+    "pt": "Lembra daquele pequeno sinal no caderno?"
+   },
+   "dir-caderno-engano": {
+    "de": "Das falsche Zeichen war fast noch lustiger!",
+    "pt": "O sinal errado foi quase mais engraçado!"
+   },
+   "dir-caderno-recusa": {
+    "de": "Das Heft läuft nicht weg.",
+    "pt": "O caderno não vai fugir."
+   },
+   "dir-caderno-pausa": {
+    "de": "Ich habe die Seite markiert. Wir können später weitermachen.",
+    "pt": "Marquei a página. Podemos continuar depois."
+   },
+   "dir-caderno-mural": {
+    "de": "Jetzt kann jeder ein kleines Zeichen dalassen.",
+    "pt": "Agora qualquer pessoa pode deixar um pequeno sinal."
+   },
+   "dir-caderno-coautoria": {
+    "de": "Das ist unser Zeichen, das haben wir zusammen erfunden.",
+    "pt": "Esse é o nosso sinal, nós o inventamos juntos."
+   },
+   "dir-abrigo-emprestado": {
+    "de": "Das Band am Schirm war eine gute Idee.",
+    "pt": "A fita no guarda-chuva foi uma boa ideia."
+   },
+   "dir-abrigo-partilhado": {
+    "de": "Hier darf man auch ohne Kaffee warten.",
+    "pt": "Aqui pode esperar mesmo sem café."
+   },
+   "dir-abrigo-molhado": {
+    "de": "Nass geworden, aber nicht verloren!",
+    "pt": "Molhou, mas não se perdeu!"
+   },
+   "dir-abrigo-recusa": {
+    "de": "Schon gut. Wir haben uns geeinigt.",
+    "pt": "Tudo bem. Chegamos a um acordo."
+   },
+   "dir-oficina-ajustado": {
+    "de": "Manchmal muss man nur die Rückseite ansehen.",
+    "pt": "Às vezes basta olhar o verso."
+   },
+   "dir-oficina-modelo": {
+    "de": "Unser Muster hilft jetzt auch anderen.",
+    "pt": "Nosso modelo agora ajuda outras pessoas."
+   },
+   "dir-oficina-enganou": {
+    "de": "Ohne Gewalt geht es besser.",
+    "pt": "Sem forçar funciona melhor."
+   },
+   "dir-oficina-recusa": {
+    "de": "Das Stück kann warten.",
+    "pt": "A peça pode esperar."
+   },
+   "dir-vista-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-vista-etiqueta-corrigida": {
+    "de": "Die Beschriftung sagt nur, was wir wissen.",
+    "pt": "A etiqueta só diz o que sabemos."
+   },
+   "dir-vista-album": {
+    "de": "Rosa hat jetzt das richtige Bild im Album.",
+    "pt": "Rosa agora tem a vista certa no álbum."
+   },
+   "dir-vista-etiqueta-contestada": {
+    "de": "Eine falsche Beschriftung darf eine neue Frage werden.",
+    "pt": "Uma etiqueta errada pode virar uma nova pergunta."
+   },
+   "dir-vida-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-vida-primeira-separada": {
+    "de": "Die Quelle und die erfundene Seite liegen getrennt.",
+    "pt": "A fonte e a página inventada ficam separadas."
+   },
+   "dir-vida-primeira-lida": {
+    "de": "Die Frage nach dem zweiten Blatt ist noch da.",
+    "pt": "A pergunta sobre a segunda folha continua aqui."
+   },
+   "dir-vida-carta-reservada": {
+    "de": "Wir haben die Stimme im Brief respektiert.",
+    "pt": "Respeitamos a voz da carta."
+   },
+   "dir-vida-leitura-anonima": {
+    "de": "Der Name ist nicht nötig, um die Geschichte zu erzählen.",
+    "pt": "O nome não é necessário para contar a história."
+   },
+   "dir-vida-rascunho-contestado": {
+    "de": "In unserem Heft bleibt Platz für eine Korrektur.",
+    "pt": "No caderno ainda há espaço para uma correção."
+   },
+   "dir-vestigios-viu": {
+    "de": "Du hast die Spur im Bild gesehen.",
+    "pt": "Você viu o rastro no desenho."
+   },
+   "dir-vestigios-leu": {
+    "de": "Du hast das kleine Wort gefunden.",
+    "pt": "Você encontrou a palavrinha."
+   },
+   "dir-vestigios-recusa": {
+    "de": "Nur lesen ist auch schön.",
+    "pt": "Só ler também é bom."
+   },
+   "dir-vestigios-enganou": {
+    "de": "Auch das andere Ende gehört zur Linie.",
+    "pt": "A outra ponta também faz parte da linha."
+   },
+   "dir-vestigios-resposta": {
+    "de": "Auf der Seite ist noch Platz.",
+    "pt": "Ainda há espaço na página."
+   },
+   "dir-vestigios-leitura": {
+    "de": "Das Heft gehört allen Lesern.",
+    "pt": "O caderno pertence a todos os leitores."
+   },
+   "dir-vestigios-privado": {
+    "de": "Nicht jeder Vers braucht einen Namen.",
+    "pt": "Nem todo verso precisa de um nome."
+   }
+  },
+  "toni-wehrle": {
+   "bisneto": {
+    "de": "Ich habe meiner Mutter von der Uhr erzählt. Sie hat geweint. Nächstes Jahr bringe ich alte Fotos mit.",
+    "pt": "Contei à minha mãe sobre o relógio. Ela chorou. Ano que vem eu trago fotos antigas."
+   },
+   "lanterna-estrela-feita": {
+    "de": "Na, wie geht es Ihnen? Den kleinen Stern habe ich nur einmal geschnitzt, für Ihre Geschichte mit Frau Sommer.",
+    "pt": "E aí, como vai? Só entalhei uma estrelinha dessas, para a sua história com a Frau Sommer."
+   }
+  },
+  "frau-sommer": {
+   "restaurou": {
+    "de": "Die Wehrle-Uhr? So ein schönes Werk hatte ich lange nicht auf dem Tisch.",
+    "pt": "O relógio do Wehrle? Fazia tempo que não tinha um mecanismo tão bonito na bancada."
+   },
+   "lanterna-em-casa": {
+    "de": "Bei Ihnen leuchtet jetzt ein Stück meiner alten Werkstatt. Hier steht das Foto am Fenster. Kommen Sie ruhig auf einen Tee herein.",
+    "pt": "Agora há um pedacinho da minha velha oficina brilhando na sua casa. Aqui, a foto fica na janela. Entre para tomar chá quando quiser."
+   },
+   "lanterna-na-oficina": {
+    "de": "Die rote Laterne steht wieder am Fenster. Jeder, der vorbeigeht, kann sie sehen. Schön, dass Sie sie hiergelassen haben.",
+    "pt": "A lanterna vermelha voltou à janela. Quem passar pode vê-la. Que bom que você a deixou aqui."
+   },
+   "lanterna-segunda-cadeira": {
+    "de": "Seit unserem Gespräch steht neben der Werkbank wieder eine zweite Tasse. Klingeln Sie ruhig, wenn Sie vorbeikommen.",
+    "pt": "Desde nossa conversa, voltou a haver uma segunda xícara ao lado da bancada. Pode tocar a campainha quando passar."
+   },
+   "cidade-minka": {
+    "de": "Minka schläft wieder jeden Tag auf der Werkbank. Abends bleibt sie jetzt drinnen – meistens.",
+    "pt": "A Minka voltou a dormir todo dia na bancada. À noite ela agora fica dentro de casa (quase sempre)."
+   },
+   "festival-wichtel-erraten": {
+    "de": "Sie haben mich erraten! Die Katze auf dem Keks war wohl zu deutlich, was?",
+    "pt": "Você me descobriu! A gata no biscoito foi óbvia demais, né?"
+   },
+   "dir-caderno-lembranca": {
+    "de": "Weißt du noch, das kleine Zeichen im Heft?",
+    "pt": "Lembra daquele pequeno sinal no caderno?"
+   },
+   "dir-caderno-engano": {
+    "de": "Das falsche Zeichen war fast noch lustiger!",
+    "pt": "O sinal errado foi quase mais engraçado!"
+   },
+   "dir-caderno-recusa": {
+    "de": "Das Heft läuft nicht weg.",
+    "pt": "O caderno não vai fugir."
+   },
+   "dir-caderno-pausa": {
+    "de": "Ich habe die Seite markiert. Wir können später weitermachen.",
+    "pt": "Marquei a página. Podemos continuar depois."
+   },
+   "dir-caderno-mural": {
+    "de": "Jetzt kann jeder ein kleines Zeichen dalassen.",
+    "pt": "Agora qualquer pessoa pode deixar um pequeno sinal."
+   },
+   "dir-caderno-coautoria": {
+    "de": "Das ist unser Zeichen, das haben wir zusammen erfunden.",
+    "pt": "Esse é o nosso sinal, nós o inventamos juntos."
+   },
+   "dir-barquinho-resgate": {
+    "de": "Das Boot ist wieder da!",
+    "pt": "O barco voltou!"
+   },
+   "dir-barquinho-rastro": {
+    "de": "Wir haben auf die Wasserspur geachtet.",
+    "pt": "Prestamos atenção ao rastro da água."
+   },
+   "dir-barquinho-regata": {
+    "de": "Auch langsame Boote kommen an.",
+    "pt": "Até os barcos lentos chegam."
+   },
+   "dir-barquinho-empate": {
+    "de": "Zwei Sieger mit einem Preis!",
+    "pt": "Dois vencedores com um prêmio!"
+   },
+   "dir-barquinho-sumiu": {
+    "de": "Wir suchen weiter. Keine Eile.",
+    "pt": "Continuamos procurando. Sem pressa."
+   },
+   "dir-barquinho-recusa": {
+    "de": "Nächstes Mal kannst du einfach zuschauen.",
+    "pt": "Da próxima vez você pode só assistir."
+   },
+   "dir-oficina-ajustado": {
+    "de": "Manchmal muss man nur die Rückseite ansehen.",
+    "pt": "Às vezes basta olhar o verso."
+   },
+   "dir-oficina-modelo": {
+    "de": "Unser Muster hilft jetzt auch anderen.",
+    "pt": "Nosso modelo agora ajuda outras pessoas."
+   },
+   "dir-oficina-enganou": {
+    "de": "Ohne Gewalt geht es besser.",
+    "pt": "Sem forçar funciona melhor."
+   },
+   "dir-oficina-recusa": {
+    "de": "Das Stück kann warten.",
+    "pt": "A peça pode esperar."
+   }
+  },
+  "dr-lenz": {
+   "lanterna-foto-vista": {
+    "de": "Seit unserem Gespräch achte ich auf die kleinen Dinge am Rand eines Fotos. Eine zweite Tasse kann wichtig sein.",
+    "pt": "Desde nossa conversa, reparo nas pequenas coisas à margem de uma foto. Uma segunda xícara pode ser importante."
+   },
+   "pao-museu": {
+    "de": "Die Brotform ist jetzt im Augustinermuseum, mit dem Namen Karl Hug. Schauen Sie mal vorbei!",
+    "pt": "A forma de pão agora está no Augustinermuseum, com o nome de Karl Hug. Passe lá para ver!"
+   },
+   "famc-archiv": {
+    "de": "Zur Familie Schill habe ich noch ein Foto der Schneiderei gefunden, um 1955. Kommen Sie vorbei!",
+    "pt": "Sobre a família Schill, achei mais uma foto da alfaiataria, de 1955 mais ou menos. Passe aqui!"
+   },
+   "hs-museu": {
+    "de": "Die Uhr liegt jetzt neben der Lithographie vom Bahnhof. Die Leute bleiben lange davor stehen.",
+    "pt": "O relógio agora está ao lado da litografia da estação. As pessoas ficam um tempão olhando."
+   },
+   "historia-1845-oficio-baldeacao": {
+    "de": "Sie haben das Frachtbuch von 1845 entziffert! Dank Ihnen erreichte auch die Kiste 72 noch die Postkutsche nach Basel – echte Archivarbeit.",
+    "pt": "Você decifrou o livro de carga de 1845! Graças a você, a caixa 72 também alcançou a diligência para Basel — verdadeiro trabalho de arquivo."
+   },
+   "historia-1845-oficio-despacho": {
+    "de": "Die Kiste 27 kam nach Offenburg – gut gelöst! Was mit der 72 geschah, bleibt offen. Mit etwas Übung im Archiv lesen wir zusammen auch das alte Frachtbuch.",
+    "pt": "A caixa 27 seguiu para Offenburg — bem resolvido! O que aconteceu com a 72 fica em aberto. Com um pouco de prática no arquivo, lemos juntos também o livro de carga antigo."
+   },
+   "historia-1845-oficio-deposito": {
+    "de": "Beide Kisten blieben sicher im Depot. Wenn Sie das alte Frachtbuch später einmal entziffern, zeigt es sogar den Weg der zweiten Kiste nach Basel.",
+    "pt": "As duas caixas ficaram seguras no depósito. Quando você decifrar o livro de carga antigo um dia, ele mostra até o caminho da segunda caixa para Basel."
+   },
+   "dir-vista-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-vista-etiqueta-corrigida": {
+    "de": "Die Beschriftung sagt nur, was wir wissen.",
+    "pt": "A etiqueta só diz o que sabemos."
+   },
+   "dir-vista-album": {
+    "de": "Rosa hat jetzt das richtige Bild im Album.",
+    "pt": "Rosa agora tem a vista certa no álbum."
+   },
+   "dir-vista-etiqueta-contestada": {
+    "de": "Eine falsche Beschriftung darf eine neue Frage werden.",
+    "pt": "Uma etiqueta errada pode virar uma nova pergunta."
+   },
+   "dir-vida-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-vida-primeira-separada": {
+    "de": "Die Quelle und die erfundene Seite liegen getrennt.",
+    "pt": "A fonte e a página inventada ficam separadas."
+   },
+   "dir-vida-primeira-lida": {
+    "de": "Die Frage nach dem zweiten Blatt ist noch da.",
+    "pt": "A pergunta sobre a segunda folha continua aqui."
+   },
+   "dir-vida-carta-reservada": {
+    "de": "Wir haben die Stimme im Brief respektiert.",
+    "pt": "Respeitamos a voz da carta."
+   },
+   "dir-vida-leitura-anonima": {
+    "de": "Der Name ist nicht nötig, um die Geschichte zu erzählen.",
+    "pt": "O nome não é necessário para contar a história."
+   },
+   "dir-vida-rascunho-contestado": {
+    "de": "In unserem Heft bleibt Platz für eine Korrektur.",
+    "pt": "No caderno ainda há espaço para uma correção."
+   },
+   "dir-expo-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-expo-cuidada": {
+    "de": "Unser Muster ist jetzt gut beschriftet.",
+    "pt": "Agora nosso modelo tem uma boa etiqueta."
+   },
+   "dir-expo-contestada": {
+    "de": "Die Frage nach dem Original war wichtig.",
+    "pt": "A pergunta sobre o original foi importante."
+   }
+  },
+  "astro-albrecht": {
+   "assistente": {
+    "de": "Donnerstag ist wieder Führung. Der Schlüssel passt noch, oder? Ich bringe Tee mit.",
+    "pt": "Quinta tem visita de novo. A chave ainda serve, né? Eu levo chá."
+   },
+   "visitante": {
+    "de": "Lena hat ihrer Mutter alles über die Krater erzählt. Kommen Sie wieder, wann Sie wollen!",
+    "pt": "A Lena contou tudo sobre as crateras para a mãe dela. Volte quando quiser!"
+   }
+  },
+  "astro-vogt": {
+   "ausgeliehen": {
+    "de": "Na, haben die Kinder den Jupiter gefunden? Die Sternkarte wartet morgen früh auf ihren Platz.",
+    "pt": "E aí, as crianças acharam Júpiter? A carta celeste espera o lugar dela amanhã cedo."
+   }
+  },
+  "loot-frau-pfaff": {
+   "loot-chaves": {
+    "de": "Ah, Sie sind das mit meinen Schlüsseln! Für Sie ist die Brezel heute umsonst.",
+    "pt": "Ah, foi você que achou minhas chaves! Para você, a brezel hoje é de graça."
+   }
+  },
+  "loot-herr-faller": {
+   "loot-troca": {
+    "de": "Schön, Sie zu sehen! Ich habe heute wieder etwas für Sie, schauen Sie mal.",
+    "pt": "Que bom te ver! Hoje tenho de novo algo para você, dá uma olhada."
+   }
+  },
+  "frau-hug": {
+   "pao-defendeu": {
+    "de": "Da sind Sie ja! Ihre Brezel liegt schon bereit. Herr Albiez grüßt mich jetzt wieder freundlich.",
+    "pt": "Aí está você! Sua Brezel já está separada. O Herr Albiez voltou a me cumprimentar com simpatia."
+   },
+   "pao-advertencia": {
+    "de": "Die Abmahnung hängt noch an meinem Stand. Aber irgendwann kommt die Wahrheit raus, da bin ich sicher.",
+    "pt": "A advertência ainda está pendurada na minha banca. Mas uma hora a verdade aparece, tenho certeza."
+   },
+   "pao-jonas": {
+    "de": "Jonas backt jetzt früh morgens mit mir. Seine Brote wiegen 510 Gramm, ich habe selbst nachgewogen!",
+    "pt": "O Jonas agora assa comigo de madrugada. Os pães dele pesam 510 gramas, eu mesma conferi!"
+   },
+   "pao-forma": {
+    "de": "Mein Urgroßvater wäre stolz. Das Foto von 1911 soll bei Ihnen bleiben, Sie haben es verdient.",
+    "pt": "Meu bisavô teria orgulho. A foto de 1911 deve ficar com você, você mereceu."
+   },
+   "pad-aushilfe": {
+    "de": "Samstag um vier, nicht vergessen! Die Schürze hängt an Ihrem Haken.",
+    "pt": "Sábado às quatro, não esquece! O avental está no seu gancho."
+   },
+   "pad-rezept": {
+    "de": "Und? Haben Sie den Dambedei zu Hause nachgebacken? Mehr Butter, das ist das Geheimnis.",
+    "pt": "E aí? Você refez o Dambedei em casa? Mais manteiga, esse é o segredo."
+   },
+   "pad-danke": {
+    "de": "Schön, Sie zu sehen! Eine Brezel geht aufs Haus.",
+    "pt": "Que bom te ver! Uma Brezel é por conta da casa."
+   }
+  },
+  "herr-albiez": {
+   "pao-publico": {
+    "de": "Seit dem öffentlichen Wiegen kommen mehr Leute zum Markt. Alle wollen sehen, ob ihr Brot stimmt.",
+    "pt": "Desde a pesagem pública, vem mais gente à feira. Todo mundo quer ver se o seu pão está certo."
+   },
+   "pao-jonas": {
+    "de": "Gut, dass Sie mit dem jungen Kern zu mir gekommen sind. So ein Fehler passiert, wenn man neu ist.",
+    "pt": "Ainda bem que você veio comigo com o jovem Kern. Esse tipo de erro acontece quando a gente é novo."
+   }
+  },
+  "jonas-kern": {
+   "pao-segredo": {
+    "de": "Niemand weiß es, nur wir zwei. Meine Brote wiegen jetzt 505 Gramm. Danke!",
+    "pt": "Ninguém sabe, só nós dois. Meus pães agora pesam 505 gramas. Obrigado!"
+   },
+   "pao-placa": {
+    "de": "Die Form hängt jetzt an meinem Stand. Die Kunden fragen mich jeden Tag nach der Geschichte.",
+    "pt": "A forma agora está pendurada na minha banca. Os fregueses me perguntam a história todo dia."
+   },
+   "pao-guardou": {
+    "de": "Steht die Form noch bei Ihnen im Regal? Passen Sie gut auf sie auf!",
+    "pt": "A forma ainda está na sua estante? Cuide bem dela!"
+   },
+   "hs-uhr": {
+    "de": "Antons Uhr hängt jetzt über meinem Ofen. Um zwölf Uhr vierzig mache ich immer eine kleine Pause.",
+    "pt": "O relógio do Anton agora fica pendurado em cima do meu forno. Às 12h40 eu sempre faço uma pausinha."
+   }
+  },
+  "mia-hoffmann": {
+   "fam-luna-ball": {
+    "de": "Luna hat meinen Ball gerettet! Darf ich sie mal streicheln?",
+    "pt": "A Luna salvou minha bola! Posso fazer carinho nela um dia?"
+   },
+   "fam-erklaert": {
+    "de": "Ich hab meiner Lehrerin das mit dem Bächle und der Feuerwehr erzählt. Sie wusste das nicht!",
+    "pt": "Contei pra minha professora a história do Bächle e dos bombeiros. Ela não sabia!"
+   },
+   "fam-nein": {
+    "de": "Papa hat mir nach dem Mittagessen Schokolade gekauft. Du hattest recht!",
+    "pt": "O papai comprou chocolate pra mim depois do almoço. Você tinha razão!"
+   },
+   "fam-saturn": {
+    "de": "Ich hab den Saturn gemalt! Mit Ringen aus Eis. Gibt es hier eine echte Astronomin?",
+    "pt": "Eu desenhei Saturno! Com anéis de gelo. Tem uma astrônoma de verdade aqui?"
+   },
+   "fam-mond": {
+    "de": "Nächstes Mal sehen wir den Saturn, oder? Den Mond hab ich schon gemalt.",
+    "pt": "Da próxima vez a gente vê Saturno, né? A Lua eu já desenhei."
+   },
+   "soube:luna:schlossberg": {
+    "de": "Frau Keller sagt, Luna geht jetzt mit dir spazieren. Darf ich mal mit?",
+    "pt": "A Frau Keller disse que a Luna agora passeia com você. Posso ir junto um dia?"
+   },
+   "festival-nik-sternkarte": {
+    "de": "Der Nikolaus hat mir eine Sternkarte in den Stiefel gelegt! Mit dem Großen Wagen! Woher wusste er das?",
+    "pt": "O Nikolaus pôs um mapa de estrelas na minha bota! Com a Ursa Maior! Como ele sabia?"
+   },
+   "festival-nik-vers": {
+    "de": "Ich habe dem echten Nikolaus mein Gedicht aufgesagt. Ganz ohne Fehler! Na ja, fast.",
+    "pt": "Eu recitei meu verso para o Nikolaus de verdade. Sem nenhum erro! Bom, quase."
+   },
+   "dir-barquinho-resgate": {
+    "de": "Das Boot ist wieder da!",
+    "pt": "O barco voltou!"
+   },
+   "dir-barquinho-rastro": {
+    "de": "Wir haben auf die Wasserspur geachtet.",
+    "pt": "Prestamos atenção ao rastro da água."
+   },
+   "dir-barquinho-regata": {
+    "de": "Auch langsame Boote kommen an.",
+    "pt": "Até os barcos lentos chegam."
+   },
+   "dir-barquinho-empate": {
+    "de": "Zwei Sieger mit einem Preis!",
+    "pt": "Dois vencedores com um prêmio!"
+   },
+   "dir-barquinho-sumiu": {
+    "de": "Wir suchen weiter. Keine Eile.",
+    "pt": "Continuamos procurando. Sem pressa."
+   },
+   "dir-barquinho-recusa": {
+    "de": "Nächstes Mal kannst du einfach zuschauen.",
+    "pt": "Da próxima vez você pode só assistir."
+   }
+  },
+  "jonas-hoffmann": {
+   "fam-nass": {
+    "de": "Sie sind ins Bächle getreten? Wissen Sie, was man hier sagt? Wer ins Bächle tritt, heiratet einen Freiburger!",
+    "pt": "Você pisou no Bächle? Sabe o que dizem aqui? Quem pisa no Bächle casa com alguém de Freiburg!"
+   },
+   "fam-apfel": {
+    "de": "Mia isst jetzt jeden Tag einen roten Apfel. Ich weiß nicht, wie Sie das geschafft haben.",
+    "pt": "A Mia agora come uma maçã vermelha todo dia. Não sei como você conseguiu isso."
+   },
+   "fam-schoko": {
+    "de": "Mia hat mir von der Schokolade erzählt … Beim nächsten Mal lieber eine Brezel, ja?",
+    "pt": "A Mia me contou do chocolate… Da próxima vez, melhor uma Brezel, tá?"
+   },
+   "fam-entschuldigt": {
+    "de": "Die Sache mit der Schokolade? Schon vergessen. Danke, dass Sie es gesagt haben.",
+    "pt": "Aquela história do chocolate? Já esqueci. Obrigado por ter falado."
+   },
+   "fam-sterne": {
+    "de": "Mia redet seit Freitag nur noch von Planeten. Das war das schönste Geschenk.",
+    "pt": "A Mia desde sexta só fala de planetas. Foi o presente mais bonito."
+   },
+   "soube:viz-nico:idee": {
+    "de": "Nico will ein Kaffeerad? Dann soll er meine Brezeln verkaufen!",
+    "pt": "O Nico quer um Kaffeerad? Então ele tem que vender as minhas Brezeln!"
+   },
+   "dir-balcao-dividido": {
+    "de": "Die Abholzeiten funktionieren gut!",
+    "pt": "Os horários de retirada estão funcionando bem!"
+   },
+   "dir-balcao-horario": {
+    "de": "Unsere Bestellung war pünktlich fertig.",
+    "pt": "Nossa encomenda ficou pronta na hora."
+   },
+   "dir-balcao-confusao": {
+    "de": "Zwei gleiche Namen, zwei Bestellungen. Jetzt nehme ich Nummern!",
+    "pt": "Dois nomes iguais, duas encomendas. Agora uso números!"
+   },
+   "dir-balcao-recusa": {
+    "de": "Heute habe ich wieder genug Zeit.",
+    "pt": "Hoje tenho tempo de novo."
+   }
+  },
+  "frau-keller": {
+   "soube:familia-mia:ball": {
+    "de": "Die kleine Mia von oben erzählt jedem, dass Sie ihren Ball aus dem Bächle gerettet haben.",
+    "pt": "A pequena Mia lá de cima conta para todo mundo que você salvou a bola dela do Bächle."
+   },
+   "soube:familia-mia:sterne": {
+    "de": "Ich habe Sie am Freitag mit Mia und Jonas auf dem Schlossberg gesehen. Wie schön!",
+    "pt": "Eu vi vocês na sexta com a Mia e o Jonas no Schlossberg. Que bonito!"
+   },
+   "casa-vizinho": {
+    "de": "Schön, dass wir jetzt Nachbarn im selben Haus sind! Luna wartet jeden Morgen an der Treppe auf Sie.",
+    "pt": "Que bom que agora somos vizinhos no mesmo prédio! A Luna espera você na escada toda manhã."
+   },
+   "festival-larve": {
+    "de": "Luna hat mich verraten, die Gute. Nächstes Jahr binde ich sie weiter weg an!",
+    "pt": "A Luna me entregou, a boazinha. Ano que vem eu amarro ela mais longe!"
+   },
+   "famc-baumann": {
+    "de": "Ich habe heute an die Schills gedacht. Die Schneiderei war genau da, wo jetzt das Café ist.",
+    "pt": "Pensei hoje nos Schill. A alfaiataria ficava exatamente onde hoje é o café."
+   },
+   "soube:familia-cartas:claire": {
+    "de": "Die Enkelin von Liesel Schill war in Freiburg? Bringen Sie sie doch mal zu mir!",
+    "pt": "A neta da Liesel Schill esteve em Freiburg? Traga ela aqui em casa um dia!"
+   },
+   "famc-lied": {
+    "de": "Ich summe seit Tagen das Lied der Brasilianerin. Siebzig Jahre, und ich kann es noch!",
+    "pt": "Faz dias que eu cantarolo a música da brasileira. Setenta anos, e eu ainda sei!"
+   },
+   "freiburg-brezel-lanche": {
+    "de": "Die halbe Brezel im Stadtgarten war genau richtig. Gehen wir wieder eine Runde spazieren?",
+    "pt": "Aquela metade da brezel no Stadtgarten caiu muito bem. Vamos dar outra volta?"
+   },
+   "freiburg-brezel-presente": {
+    "de": "Danke noch einmal für die Brezel! Auf dem Spaziergang hat sie besonders gut geschmeckt.",
+    "pt": "Obrigada mais uma vez pela brezel! No passeio ela estava especialmente gostosa."
+   },
+   "soube:viz-nico:eroeffnung": {
+    "de": "Am Platz der Alten Synagoge gibt es jetzt Kaffee vom Fahrrad. Ist das Ihr Freund?",
+    "pt": "Agora tem café de bicicleta na Platz der Alten Synagoge. É o seu amigo?"
+   },
+   "domino-jogador-bateu": {
+    "de": "Ich denke noch an unsere Domino-Runde! Beim nächsten Mal passe ich besser auf Ihre Steine auf.",
+    "pt": "Ainda penso na nossa partida de dominó! Da próxima vez vou prestar mais atenção nas suas pedras."
+   },
+   "domino-oponente-bateu": {
+    "de": "Na, Lust auf eine Revanche beim Domino? Die Steine liegen schon bereit.",
+    "pt": "E aí, com vontade de uma revanche no dominó? As pedras já estão prontas."
+   },
+   "domino-bloqueio-jogador": {
+    "de": "Als beim Domino der Tisch zu war, lagen Sie beim Zählen vorn. Gut gespielt!",
+    "pt": "Quando a mesa travou no dominó, você estava na frente na contagem. Bem jogado!"
+   },
+   "domino-bloqueio-oponente": {
+    "de": "In unserer letzten Domino-Runde hat am Ende die Blockade entschieden — beim Zählen lag ich vorn!",
+    "pt": "Na nossa última partida de dominó o bloqueio decidiu no fim — na contagem eu fiquei na frente!"
+   },
+   "domino-bloqueio-empate": {
+    "de": "Unentschieden beim Block-Domino, das passiert mir fast nie! Wir müssen das bald klären.",
+    "pt": "Empate no dominó de bloqueio, isso quase nunca acontece comigo! Temos que desempatar logo."
+   },
+   "domino-saiu": {
+    "de": "Schade, dass wir das Domino abbrechen mussten — sagen Sie einfach Bescheid, wenn Sie wieder Zeit für eine Runde haben.",
+    "pt": "Pena que tivemos que interromper o dominó — é só avisar quando tiver tempo de novo para uma rodada."
+   },
+   "dir-abrigo-emprestado": {
+    "de": "Das Band am Schirm war eine gute Idee.",
+    "pt": "A fita no guarda-chuva foi uma boa ideia."
+   },
+   "dir-abrigo-partilhado": {
+    "de": "Hier darf man auch ohne Kaffee warten.",
+    "pt": "Aqui pode esperar mesmo sem café."
+   },
+   "dir-abrigo-molhado": {
+    "de": "Nass geworden, aber nicht verloren!",
+    "pt": "Molhou, mas não se perdeu!"
+   },
+   "dir-abrigo-recusa": {
+    "de": "Schon gut. Wir haben uns geeinigt.",
+    "pt": "Tudo bem. Chegamos a um acordo."
+   }
+  },
+  "frau-yilmaz": {
+   "festival-larve": {
+    "de": "Narri! Dass du mich hinter der Larve erkannt hast … Der Wecker hat mich verraten, oder?",
+    "pt": "\"Narri!\" Que você me reconheceu atrás da máscara… Foi o despertador que me entregou, né?"
+   },
+   "dir-balcao-dividido": {
+    "de": "Die Abholzeiten funktionieren gut!",
+    "pt": "Os horários de retirada estão funcionando bem!"
+   },
+   "dir-balcao-horario": {
+    "de": "Unsere Bestellung war pünktlich fertig.",
+    "pt": "Nossa encomenda ficou pronta na hora."
+   },
+   "dir-balcao-confusao": {
+    "de": "Zwei gleiche Namen, zwei Bestellungen. Jetzt nehme ich Nummern!",
+    "pt": "Dois nomes iguais, duas encomendas. Agora uso números!"
+   },
+   "dir-balcao-recusa": {
+    "de": "Heute habe ich wieder genug Zeit.",
+    "pt": "Hoje tenho tempo de novo."
+   },
+   "dir-vida-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-vida-primeira-separada": {
+    "de": "Die Quelle und die erfundene Seite liegen getrennt.",
+    "pt": "A fonte e a página inventada ficam separadas."
+   },
+   "dir-vida-primeira-lida": {
+    "de": "Die Frage nach dem zweiten Blatt ist noch da.",
+    "pt": "A pergunta sobre a segunda folha continua aqui."
+   },
+   "dir-vida-carta-reservada": {
+    "de": "Wir haben die Stimme im Brief respektiert.",
+    "pt": "Respeitamos a voz da carta."
+   },
+   "dir-vida-leitura-anonima": {
+    "de": "Der Name ist nicht nötig, um die Geschichte zu erzählen.",
+    "pt": "O nome não é necessário para contar a história."
+   },
+   "dir-vida-rascunho-contestado": {
+    "de": "In unserem Heft bleibt Platz für eine Korrektur.",
+    "pt": "No caderno ainda há espaço para uma correção."
+   }
+  },
+  "claire-roux": {
+   "famc-treffen": {
+    "de": "Je repasse à Freiburg au printemps. On ira voir la Gerberau ensemble ?",
+    "pt": "Volto a Freiburg na primavera. Vamos ver a Gerberau juntos?"
+   },
+   "famc-album": {
+    "de": "Ma fille a vu l’album. Elle veut apprendre le portugais !",
+    "pt": "Minha filha viu o álbum. Ela quer aprender português!"
+   },
+   "famc-tradutor": {
+    "de": "Le téléphone traduisait n’importe quoi, mais on a bien ri. La prochaine fois, je viens avec un dictionnaire !",
+    "pt": "O celular traduzia qualquer coisa, mas a gente riu muito. Da próxima vez eu venho com um dicionário!"
+   }
+  },
+  "herr-gruber": {
+   "pad-bedient": {
+    "de": "Ah, der neue Lehrling! Diesmal stimmt das Wechselgeld hoffentlich wieder.",
+    "pt": "Ah, o aprendiz novo! Desta vez o troco está certo de novo, espero."
+   }
+  },
+  "pad-ziegler": {
+   "pad-bestellung": {
+    "de": "Die Kinder haben die Dambedei geliebt! Einer hatte sogar drei Rosinenaugen.",
+    "pt": "As crianças adoraram os Dambedei! Um tinha até três olhos de passa."
+   }
+  },
+  "sol-hartmann": {
+   "sol-hiwi": {
+    "de": "Montag um acht ist Messrunde. Ihr Ausweis funktioniert jetzt auch an der Dachtür.",
+    "pt": "Segunda às oito tem ronda de medição. O seu crachá agora abre também a porta do telhado."
+   },
+   "sol-balkon": {
+    "de": "Und, wie viel Watt macht Ihr Balkon? Schicken Sie mir mal ein Foto!",
+    "pt": "E aí, quantos watts a sua varanda faz? Me manda uma foto!"
+   },
+   "sol-danke": {
+    "de": "Schön, Sie zu sehen! B7 läuft seitdem wie neu.",
+    "pt": "Que bom te ver! O B7 está funcionando como novo desde então."
+   },
+   "sol-erklaert": {
+    "de": "Der Besucher vom Tag der offenen Tür hat sich gemeldet. Er plant jetzt Module auf seinem Dach.",
+    "pt": "O visitante do dia de portas abertas deu notícia. Agora ele está planejando módulos no telhado dele."
+   }
+  },
+  "gui-burkart": {
+   "gui-vertretung": {
+    "de": "Meine Stimme ist zurück, aber die Gruppe am Samstag will Sie! Ich bin fast eifersüchtig.",
+    "pt": "Minha voz voltou, mas o grupo de sábado quer você! Quase tenho ciúme."
+   },
+   "gui-trinkgeld": {
+    "de": "Der Honigtee hat geholfen. Danke! Hier, die Postkarte gehört jetzt Ihnen.",
+    "pt": "O chá de mel ajudou. Obrigada! Tome, o postal agora é seu."
+   },
+   "gui-danke": {
+    "de": "Schön, Sie zu sehen! Die Gruppe hat noch lange vom Bächle geredet.",
+    "pt": "Que bom te ver! O grupo falou do Bächle por muito tempo."
+   }
+  },
+  "gui-herr-kowalski": {
+   "gui-legende": {
+    "de": "Postkarte aus Hamburg: „Nasser Fuß, aber noch nicht verheiratet. Ich komme wieder!“",
+    "pt": "Postal de Hamburgo: \"Pé molhado, mas ainda não casei. Eu volto!\""
+   }
+  },
+  "nico-brugger": {
+   "viz-geholfen": {
+    "de": "Ohne dich wäre ich zu spät gekommen. Der nächste Kaffee geht auf mich!",
+    "pt": "Sem você eu teria chegado atrasado. O próximo café é por minha conta!"
+   },
+   "viz-lieferung": {
+    "de": "Die Kundin in der Wiehre hat gefragt, wer du bist. Ich habe gesagt: mein Kollege!",
+    "pt": "A cliente da Wiehre perguntou quem era você. Eu disse: meu colega!"
+   },
+   "viz-partner": {
+    "de": "Partner! Ich habe schon ein Schild gemalt: „Kaffeerad Nico & Co.\"",
+    "pt": "Sócio! Já pintei a placa: \"Kaffeerad Nico & Cia.\""
+   },
+   "viz-ehrlich": {
+    "de": "Du hattest recht mit der Genehmigung. Danke, dass du ehrlich warst.",
+    "pt": "Você tinha razão sobre a licença. Obrigado por ter sido sincero."
+   },
+   "viz-nein": {
+    "de": "Kein Problem! Freunde bleiben Freunde. Und du bist mein erster Kunde.",
+    "pt": "Sem problema! Amigos continuam amigos. E você é meu primeiro cliente."
+   },
+   "viz-ueberlegt": {
+    "de": "Überleg in Ruhe. Das Kaffeerad läuft nicht weg.",
+    "pt": "Pensa com calma. O Kaffeerad não vai fugir."
+   },
+   "viz-streit": {
+    "de": "Sorry wegen neulich. Ich war nervös wegen dem Kaffeerad. Du hattest ja nicht unrecht.",
+    "pt": "Desculpa pelo outro dia. Eu estava nervoso por causa do Kaffeerad. Você não estava errado."
+   },
+   "viz-erster-tag": {
+    "de": "Die Franzosen von gestern kommen morgen wieder, wegen dir!",
+    "pt": "Os franceses de ontem vão voltar amanhã, por sua causa!"
+   },
+   "viz-umzug": {
+    "de": "Am Uni-Gelände läuft es sogar besser. Glück gehabt, oder?",
+    "pt": "No terreno da universidade está vendendo até melhor. Deu sorte, né?"
+   },
+   "soube:rom-valentina:spaziergang": {
+    "de": "Ich habe dich mit der Tango-Lehrerin am Schlossberg gesehen. Erzähl!",
+    "pt": "Te vi com a professora de tango no Schlossberg. Conta!"
+   },
+   "dir-barquinho-resgate": {
+    "de": "Das Boot ist wieder da!",
+    "pt": "O barco voltou!"
+   },
+   "dir-barquinho-rastro": {
+    "de": "Wir haben auf die Wasserspur geachtet.",
+    "pt": "Prestamos atenção ao rastro da água."
+   },
+   "dir-barquinho-regata": {
+    "de": "Auch langsame Boote kommen an.",
+    "pt": "Até os barcos lentos chegam."
+   },
+   "dir-barquinho-empate": {
+    "de": "Zwei Sieger mit einem Preis!",
+    "pt": "Dois vencedores com um prêmio!"
+   },
+   "dir-barquinho-sumiu": {
+    "de": "Wir suchen weiter. Keine Eile.",
+    "pt": "Continuamos procurando. Sem pressa."
+   },
+   "dir-barquinho-recusa": {
+    "de": "Nächstes Mal kannst du einfach zuschauen.",
+    "pt": "Da próxima vez você pode só assistir."
+   },
+   "dir-mural-claro": {
+    "de": "Seit dem neuen Zettel fragen weniger Leute nach der Uhrzeit.",
+    "pt": "Desde o novo bilhete, menos gente pergunta a hora."
+   },
+   "dir-mural-conversa": {
+    "de": "Eine Frage ist besser als ein falscher Termin.",
+    "pt": "Uma pergunta é melhor que uma data errada."
+   },
+   "dir-mural-torto": {
+    "de": "Zum Glück ist noch Platz für eine Korrektur.",
+    "pt": "Ainda bem que há espaço para uma correção."
+   },
+   "dir-mural-recusa": {
+    "de": "Wir können auch jemand anderen fragen.",
+    "pt": "Podemos perguntar a outra pessoa."
+   },
+   "dir-oficina-ajustado": {
+    "de": "Manchmal muss man nur die Rückseite ansehen.",
+    "pt": "Às vezes basta olhar o verso."
+   },
+   "dir-oficina-modelo": {
+    "de": "Unser Muster hilft jetzt auch anderen.",
+    "pt": "Nosso modelo agora ajuda outras pessoas."
+   },
+   "dir-oficina-enganou": {
+    "de": "Ohne Gewalt geht es besser.",
+    "pt": "Sem forçar funciona melhor."
+   },
+   "dir-oficina-recusa": {
+    "de": "Das Stück kann warten.",
+    "pt": "A peça pode esperar."
+   }
+  },
+  "rom-valentina": {
+   "rom-fuss": {
+    "de": "Mein Fuß hat dir verziehen. Er sagt, du tanzt schon viel besser.",
+    "pt": "O meu pé te perdoou. Ele diz que você já dança bem melhor."
+   },
+   "rom-gelacht": {
+    "de": "Ich muss immer noch lachen, wenn ich an deinen ersten Schritt denke.",
+    "pt": "Eu ainda rio quando lembro do seu primeiro passo."
+   },
+   "rom-erzaehlt": {
+    "de": "Du hast mich nach Buenos Aires gefragt. Das fragt hier fast niemand.",
+    "pt": "Você me perguntou de Buenos Aires. Quase ninguém aqui pergunta isso."
+   },
+   "rom-getanzt": {
+    "de": "Die anderen haben gefragt, wer der Neue bei der Milonga war.",
+    "pt": "O pessoal perguntou quem era a pessoa nova na milonga."
+   },
+   "rom-date": {
+    "de": "Ich freue mich auf Freitag. Ich kenne ein kleines argentinisches Restaurant in der Wiehre.",
+    "pt": "Estou ansiosa por sexta. Conheço um restaurantezinho argentino na Wiehre."
+   },
+   "rom-freunde": {
+    "de": "Ich bin froh, dass wir Freunde sind. Kommst du Donnerstag wieder zum Kurs?",
+    "pt": "Fico feliz que somos amigos. Você volta ao curso na quinta?"
+   },
+   "rom-aussicht": {
+    "de": "Der Abend am Schlossberg war schön. Einfach so, ohne viele Worte.",
+    "pt": "A noite no Schlossberg foi bonita. Assim, sem muitas palavras."
+   }
+  },
+  "ms-entrega-hannes": {
+   "ms-entrega-pessoal-feita": {
+    "de": "Danke, dass Sie die Programme persönlich gebracht haben!",
+    "pt": "Obrigado por trazer os programas pessoalmente!"
+   }
+  },
+  "ms-entrega-nora": {
+   "ms-entrega-caixa-feita": {
+    "de": "Die Programme sind gut angekommen. Danke!",
+    "pt": "Os programas chegaram bem. Obrigada!"
+   }
+  },
+  "ms-investigacao-gerd": {
+   "ms-investigacao-ouviu": {
+    "de": "Gut, dass Sie erst gefragt haben!",
+    "pt": "Que bom que você perguntou primeiro!"
+   }
+  },
+  "ms-investigacao-ilka": {
+   "ms-investigacao-conferiu": {
+    "de": "Dank Ihrer Notiz finde ich die Tafel jetzt sofort.",
+    "pt": "Graças à sua anotação encontro a placa imediatamente."
+   }
+  },
+  "ms-encomenda-leona": {
+   "ms-encomenda-compra": {
+    "de": "Der neue Briefbeschwerer passt genau. Danke!",
+    "pt": "O peso de papel novo serve direitinho. Obrigada!"
+   },
+   "ms-encomenda-trabalho": {
+    "de": "Suses Schriftzug ist wunderbar. Danke für die Bestellung!",
+    "pt": "A inscrição de Suse é maravilhosa. Obrigada pela encomenda!"
+   },
+   "ms-encomenda-reuso": {
+    "de": "Schön, dass das alte Glas wieder gebraucht wird!",
+    "pt": "Que bom que o vidro velho voltou a ser utilizado!"
+   }
+  },
+  "ms-troca-benno": {
+   "ms-troca-druck": {
+    "de": "Mit Ihrem Stoff sind meine Druckplatten wieder sauber!",
+    "pt": "Com seu tecido as minhas matrizes estão limpas de novo!"
+   },
+   "ms-troca-hilfe": {
+    "de": "Die Probedrucke sind jetzt wunderbar sortiert. Danke!",
+    "pt": "Agora as provas estão muito bem organizadas. Obrigado!"
+   }
+  },
+  "ms-emprego-dietz": {
+   "ms-emprego-atendeu": {
+    "de": "Auf Sie konnte ich mich verlassen. Mein Schirm war gleich da!",
+    "pt": "Pude contar com você. Meu guarda-chuva apareceu logo!"
+   }
+  },
+  "ms-emprego-rike": {
+   "ms-emprego-organizou": {
+    "de": "Mit Ihrer Ordnung ging die Ausgabe viel schneller.",
+    "pt": "Com a sua organização a retirada foi bem mais rápida."
+   }
+  },
+  "ms-vizinho-marlene": {
+   "ms-vizinho-fez": {
+    "de": "Die Töpfe stehen jetzt wunderbar im Hof. Danke fürs Tragen!",
+    "pt": "Os vasos estão muito bem no pátio agora. Obrigada por carregá-los!"
+   },
+   "ms-vizinho-emprestou": {
+    "de": "Mit Ihrem Wagen ging das ganz leicht. Er steht wieder im Schrank.",
+    "pt": "Com seu carrinho foi bem fácil. Ele está de volta no armário."
+   }
+  },
+  "ms-vizinho-oskar": {
+   "ms-vizinho-dividiu": {
+    "de": "Zu zweit ging das schnell. Beim nächsten Mal helfe ich gern wieder.",
+    "pt": "A dois foi rápido. Da próxima vez ajudo de novo com prazer."
+   }
+  },
+  "ms-malentendido-lea": {
+   "ms-malentendido-perguntou": {
+    "de": "Gut, dass Sie noch einmal nachgefragt haben. So lernen wir voneinander.",
+    "pt": "Que bom que você perguntou de novo. Assim aprendemos uns com os outros."
+   },
+   "ms-malentendido-mostrou": {
+    "de": "Mit den Bildern war der Unterschied zwischen Tasse und Tasche gleich klar. Die Idee merke ich mir.",
+    "pt": "Com as imagens, a diferença entre xícara e bolsa ficou clara na hora. Vou lembrar dessa ideia."
+   }
+  },
+  "ms-perdido-sana": {
+   "ms-perdido-companhia": {
+    "de": "Danke, dass Sie nach dem Weg gefragt haben und mit mir gegangen sind. Das hat mir Mut gemacht.",
+    "pt": "Obrigada por perguntar o caminho e vir comigo. Isso me deu coragem."
+   },
+   "ms-perdido-aprendeu-mapa": {
+    "de": "Jetzt finde ich den Weg vom Schwabentor zum Münster auch allein.",
+    "pt": "Agora também encontro sozinha o caminho do Schwabentor até a catedral."
+   }
+  },
+  "ms-festa-dina": {
+   "ms-festa-preparou-mesa": {
+    "de": "Mit den Gläsern haben Sie mir sehr geholfen. Beim nächsten Hoffest bringe ich wieder Sirup mit.",
+    "pt": "Você me ajudou muito com os copos. Na próxima festa do pátio trago xarope de novo."
+   }
+  },
+  "ms-festa-milo": {
+   "ms-festa-respeitou-hora": {
+    "de": "Danke, dass du auf mich gewartet hast. Endlich konnte ich mal beim Hoffest mitmachen!",
+    "pt": "Obrigado por me esperar. Finalmente deu para eu participar da festa do pátio!"
+   }
+  },
+  "ms-segredo-ida": {
+   "ms-segredo-contou-com-cuidado": {
+    "de": "Mama hat mir gezeigt, wie sie die Füchse faltet. Danke, dass Sie es nur mir erzählt haben.",
+    "pt": "Mamãe me mostrou como dobra as raposinhas. Obrigada por contar só a mim."
+   }
+  },
+  "ms-segredo-elke": {
+   "ms-segredo-guardou": {
+    "de": "Der kleine Fuchs ist bei Ihnen gut aufgehoben. Danke, dass das unter uns geblieben ist.",
+    "pt": "A raposinha está em boas mãos com você. Obrigada por manter isso entre nós."
+   },
+   "ms-segredo-devolveu": {
+    "de": "Danke, dass Sie mir die Schachtel einfach zurückgebracht haben. Das hat mir gutgetan.",
+    "pt": "Obrigada por simplesmente devolver a caixinha para mim. Isso me fez bem."
+   }
+  },
+  "cidade-res-schaefer": {
+   "dir-achados-devolvido": {
+    "de": "Das Fundstück ist wieder beim Besitzer. Danke für Ihre Hilfe!",
+    "pt": "O achado voltou ao dono. Obrigado pela ajuda!"
+   },
+   "dir-achados-duvida": {
+    "de": "Gut, dass Sie nicht geraten haben. Wir fragen noch einmal nach.",
+    "pt": "Ainda bem que não chutou a resposta. Vamos perguntar de novo."
+   },
+   "dir-achados-recusa": {
+    "de": "Keine Sorge, wir kümmern uns um das Fundstück.",
+    "pt": "Não se preocupe, nós cuidamos do achado."
+   },
+   "dir-achados-pausa": {
+    "de": "Das Fundstück liegt noch sicher hier.",
+    "pt": "O achado ainda está guardado aqui."
+   },
+   "dir-achados-aviso": {
+    "de": "Auf unserem Zettel steht jetzt nur das Nötigste. Gute Idee!",
+    "pt": "No nosso recado agora só está o necessário. Boa ideia!"
+   },
+   "dir-barquinho-resgate": {
+    "de": "Das Boot ist wieder da!",
+    "pt": "O barco voltou!"
+   },
+   "dir-barquinho-rastro": {
+    "de": "Wir haben auf die Wasserspur geachtet.",
+    "pt": "Prestamos atenção ao rastro da água."
+   },
+   "dir-barquinho-regata": {
+    "de": "Auch langsame Boote kommen an.",
+    "pt": "Até os barcos lentos chegam."
+   },
+   "dir-barquinho-empate": {
+    "de": "Zwei Sieger mit einem Preis!",
+    "pt": "Dois vencedores com um prêmio!"
+   },
+   "dir-barquinho-sumiu": {
+    "de": "Wir suchen weiter. Keine Eile.",
+    "pt": "Continuamos procurando. Sem pressa."
+   },
+   "dir-barquinho-recusa": {
+    "de": "Nächstes Mal kannst du einfach zuschauen.",
+    "pt": "Da próxima vez você pode só assistir."
+   },
+   "dir-lenda-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-lenda-classes-separadas": {
+    "de": "Jetzt haben der Brauch und der Beleg beide Platz.",
+    "pt": "Agora a tradição e a evidência têm lugar."
+   },
+   "dir-lenda-relato-atribuido": {
+    "de": "Ich erzähle die Geschichte als Geschichte.",
+    "pt": "Conto a história como história."
+   },
+   "dir-lenda-rascunho-contestado": {
+    "de": "Wir sollten noch einmal über die Überschrift sprechen.",
+    "pt": "Devíamos conversar de novo sobre o título."
+   }
+  },
+  "cidade-res-selin": {
+   "dir-achados-devolvido": {
+    "de": "Das Fundstück ist wieder beim Besitzer. Danke für Ihre Hilfe!",
+    "pt": "O achado voltou ao dono. Obrigado pela ajuda!"
+   },
+   "dir-achados-duvida": {
+    "de": "Gut, dass Sie nicht geraten haben. Wir fragen noch einmal nach.",
+    "pt": "Ainda bem que não chutou a resposta. Vamos perguntar de novo."
+   },
+   "dir-achados-recusa": {
+    "de": "Keine Sorge, wir kümmern uns um das Fundstück.",
+    "pt": "Não se preocupe, nós cuidamos do achado."
+   },
+   "dir-achados-pausa": {
+    "de": "Das Fundstück liegt noch sicher hier.",
+    "pt": "O achado ainda está guardado aqui."
+   },
+   "dir-achados-aviso": {
+    "de": "Auf unserem Zettel steht jetzt nur das Nötigste. Gute Idee!",
+    "pt": "No nosso recado agora só está o necessário. Boa ideia!"
+   },
+   "dir-abrigo-emprestado": {
+    "de": "Das Band am Schirm war eine gute Idee.",
+    "pt": "A fita no guarda-chuva foi uma boa ideia."
+   },
+   "dir-abrigo-partilhado": {
+    "de": "Hier darf man auch ohne Kaffee warten.",
+    "pt": "Aqui pode esperar mesmo sem café."
+   },
+   "dir-abrigo-molhado": {
+    "de": "Nass geworden, aber nicht verloren!",
+    "pt": "Molhou, mas não se perdeu!"
+   },
+   "dir-abrigo-recusa": {
+    "de": "Schon gut. Wir haben uns geeinigt.",
+    "pt": "Tudo bem. Chegamos a um acordo."
+   },
+   "dir-balcao-dividido": {
+    "de": "Die Abholzeiten funktionieren gut!",
+    "pt": "Os horários de retirada estão funcionando bem!"
+   },
+   "dir-balcao-horario": {
+    "de": "Unsere Bestellung war pünktlich fertig.",
+    "pt": "Nossa encomenda ficou pronta na hora."
+   },
+   "dir-balcao-confusao": {
+    "de": "Zwei gleiche Namen, zwei Bestellungen. Jetzt nehme ich Nummern!",
+    "pt": "Dois nomes iguais, duas encomendas. Agora uso números!"
+   },
+   "dir-balcao-recusa": {
+    "de": "Heute habe ich wieder genug Zeit.",
+    "pt": "Hoje tenho tempo de novo."
+   },
+   "dir-mural-claro": {
+    "de": "Seit dem neuen Zettel fragen weniger Leute nach der Uhrzeit.",
+    "pt": "Desde o novo bilhete, menos gente pergunta a hora."
+   },
+   "dir-mural-conversa": {
+    "de": "Eine Frage ist besser als ein falscher Termin.",
+    "pt": "Uma pergunta é melhor que uma data errada."
+   },
+   "dir-mural-torto": {
+    "de": "Zum Glück ist noch Platz für eine Korrektur.",
+    "pt": "Ainda bem que há espaço para uma correção."
+   },
+   "dir-mural-recusa": {
+    "de": "Wir können auch jemand anderen fragen.",
+    "pt": "Podemos perguntar a outra pessoa."
+   },
+   "dir-vestigios-viu": {
+    "de": "Du hast die Spur im Bild gesehen.",
+    "pt": "Você viu o rastro no desenho."
+   },
+   "dir-vestigios-leu": {
+    "de": "Du hast das kleine Wort gefunden.",
+    "pt": "Você encontrou a palavrinha."
+   },
+   "dir-vestigios-recusa": {
+    "de": "Nur lesen ist auch schön.",
+    "pt": "Só ler também é bom."
+   },
+   "dir-vestigios-enganou": {
+    "de": "Auch das andere Ende gehört zur Linie.",
+    "pt": "A outra ponta também faz parte da linha."
+   },
+   "dir-vestigios-resposta": {
+    "de": "Auf der Seite ist noch Platz.",
+    "pt": "Ainda há espaço na página."
+   },
+   "dir-vestigios-leitura": {
+    "de": "Das Heft gehört allen Lesern.",
+    "pt": "O caderno pertence a todos os leitores."
+   },
+   "dir-vestigios-privado": {
+    "de": "Nicht jeder Vers braucht einen Namen.",
+    "pt": "Nem todo verso precisa de um nome."
+   },
+   "cafe-maschine": {
+    "de": "Und, wie ist dein Milchschaum heute? Zeig mal her!",
+    "pt": "E aí, como está a sua espuma de leite hoje? Mostra aí!"
+   }
+  },
+  "cidade-res-maurer": {
+   "dir-achados-devolvido": {
+    "de": "Das Fundstück ist wieder beim Besitzer. Danke für Ihre Hilfe!",
+    "pt": "O achado voltou ao dono. Obrigado pela ajuda!"
+   },
+   "dir-achados-duvida": {
+    "de": "Gut, dass Sie nicht geraten haben. Wir fragen noch einmal nach.",
+    "pt": "Ainda bem que não chutou a resposta. Vamos perguntar de novo."
+   },
+   "dir-achados-recusa": {
+    "de": "Keine Sorge, wir kümmern uns um das Fundstück.",
+    "pt": "Não se preocupe, nós cuidamos do achado."
+   },
+   "dir-achados-pausa": {
+    "de": "Das Fundstück liegt noch sicher hier.",
+    "pt": "O achado ainda está guardado aqui."
+   },
+   "dir-achados-aviso": {
+    "de": "Auf unserem Zettel steht jetzt nur das Nötigste. Gute Idee!",
+    "pt": "No nosso recado agora só está o necessário. Boa ideia!"
+   },
+   "dir-balcao-dividido": {
+    "de": "Die Abholzeiten funktionieren gut!",
+    "pt": "Os horários de retirada estão funcionando bem!"
+   },
+   "dir-balcao-horario": {
+    "de": "Unsere Bestellung war pünktlich fertig.",
+    "pt": "Nossa encomenda ficou pronta na hora."
+   },
+   "dir-balcao-confusao": {
+    "de": "Zwei gleiche Namen, zwei Bestellungen. Jetzt nehme ich Nummern!",
+    "pt": "Dois nomes iguais, duas encomendas. Agora uso números!"
+   },
+   "dir-balcao-recusa": {
+    "de": "Heute habe ich wieder genug Zeit.",
+    "pt": "Hoje tenho tempo de novo."
+   },
+   "dir-advento-convite": {
+    "de": "An unserem Tisch ist immer noch ein Platz frei.",
+    "pt": "Ainda há um lugar livre na nossa mesa."
+   },
+   "dir-advento-anonimo": {
+    "de": "Ein Stern braucht keinen Namen.",
+    "pt": "Uma estrela não precisa de nome."
+   },
+   "dir-advento-emenda": {
+    "de": "Nicht zu verkaufen! Jetzt ist es klar.",
+    "pt": "Não está à venda! Agora está claro."
+   }
+  },
+  "cidade-res-kuhn": {
+   "dir-caderno-lembranca": {
+    "de": "Weißt du noch, das kleine Zeichen im Heft?",
+    "pt": "Lembra daquele pequeno sinal no caderno?"
+   },
+   "dir-caderno-engano": {
+    "de": "Das falsche Zeichen war fast noch lustiger!",
+    "pt": "O sinal errado foi quase mais engraçado!"
+   },
+   "dir-caderno-recusa": {
+    "de": "Das Heft läuft nicht weg.",
+    "pt": "O caderno não vai fugir."
+   },
+   "dir-caderno-pausa": {
+    "de": "Ich habe die Seite markiert. Wir können später weitermachen.",
+    "pt": "Marquei a página. Podemos continuar depois."
+   },
+   "dir-caderno-mural": {
+    "de": "Jetzt kann jeder ein kleines Zeichen dalassen.",
+    "pt": "Agora qualquer pessoa pode deixar um pequeno sinal."
+   },
+   "dir-caderno-coautoria": {
+    "de": "Das ist unser Zeichen, das haben wir zusammen erfunden.",
+    "pt": "Esse é o nosso sinal, nós o inventamos juntos."
+   },
+   "dir-abrigo-emprestado": {
+    "de": "Das Band am Schirm war eine gute Idee.",
+    "pt": "A fita no guarda-chuva foi uma boa ideia."
+   },
+   "dir-abrigo-partilhado": {
+    "de": "Hier darf man auch ohne Kaffee warten.",
+    "pt": "Aqui pode esperar mesmo sem café."
+   },
+   "dir-abrigo-molhado": {
+    "de": "Nass geworden, aber nicht verloren!",
+    "pt": "Molhou, mas não se perdeu!"
+   },
+   "dir-abrigo-recusa": {
+    "de": "Schon gut. Wir haben uns geeinigt.",
+    "pt": "Tudo bem. Chegamos a um acordo."
+   },
+   "cafe-trinkgeld": {
+    "de": "Na, was haben Sie mit meinem Trinkgeld gemacht? Stimmt so, wie immer!",
+    "pt": "E aí, o que você fez com a minha gorjeta? Pode ficar com o troco, como sempre!"
+   }
+  },
+  "cidade-res-vogt": {
+   "dir-barquinho-resgate": {
+    "de": "Das Boot ist wieder da!",
+    "pt": "O barco voltou!"
+   },
+   "dir-barquinho-rastro": {
+    "de": "Wir haben auf die Wasserspur geachtet.",
+    "pt": "Prestamos atenção ao rastro da água."
+   },
+   "dir-barquinho-regata": {
+    "de": "Auch langsame Boote kommen an.",
+    "pt": "Até os barcos lentos chegam."
+   },
+   "dir-barquinho-empate": {
+    "de": "Zwei Sieger mit einem Preis!",
+    "pt": "Dois vencedores com um prêmio!"
+   },
+   "dir-barquinho-sumiu": {
+    "de": "Wir suchen weiter. Keine Eile.",
+    "pt": "Continuamos procurando. Sem pressa."
+   },
+   "dir-barquinho-recusa": {
+    "de": "Nächstes Mal kannst du einfach zuschauen.",
+    "pt": "Da próxima vez você pode só assistir."
+   },
+   "dir-mural-claro": {
+    "de": "Seit dem neuen Zettel fragen weniger Leute nach der Uhrzeit.",
+    "pt": "Desde o novo bilhete, menos gente pergunta a hora."
+   },
+   "dir-mural-conversa": {
+    "de": "Eine Frage ist besser als ein falscher Termin.",
+    "pt": "Uma pergunta é melhor que uma data errada."
+   },
+   "dir-mural-torto": {
+    "de": "Zum Glück ist noch Platz für eine Korrektur.",
+    "pt": "Ainda bem que há espaço para uma correção."
+   },
+   "dir-mural-recusa": {
+    "de": "Wir können auch jemand anderen fragen.",
+    "pt": "Podemos perguntar a outra pessoa."
+   },
+   "dir-expo-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-expo-cuidada": {
+    "de": "Unser Muster ist jetzt gut beschriftet.",
+    "pt": "Agora nosso modelo tem uma boa etiqueta."
+   },
+   "dir-expo-contestada": {
+    "de": "Die Frage nach dem Original war wichtig.",
+    "pt": "A pergunta sobre o original foi importante."
+   },
+   "cafe-lena": {
+    "de": "Ah, die neue Aushilfe! Wie immer, bitte – Sie wissen ja schon.",
+    "pt": "Ah, o ajudante novo! O de sempre, por favor – você já sabe."
+   }
+  },
+  "cidade-res-ruf": {
+   "dir-lenda-recusa": {
+    "de": "Kein Problem. Wir haben noch Zeit.",
+    "pt": "Sem problema. Ainda temos tempo."
+   },
+   "dir-lenda-classes-separadas": {
+    "de": "Jetzt haben der Brauch und der Beleg beide Platz.",
+    "pt": "Agora a tradição e a evidência têm lugar."
+   },
+   "dir-lenda-relato-atribuido": {
+    "de": "Ich erzähle die Geschichte als Geschichte.",
+    "pt": "Conto a história como história."
+   },
+   "dir-lenda-rascunho-contestado": {
+    "de": "Wir sollten noch einmal über die Überschrift sprechen.",
+    "pt": "Devíamos conversar de novo sobre o título."
+   },
+   "dir-advento-convite": {
+    "de": "An unserem Tisch ist immer noch ein Platz frei.",
+    "pt": "Ainda há um lugar livre na nossa mesa."
+   },
+   "dir-advento-anonimo": {
+    "de": "Ein Stern braucht keinen Namen.",
+    "pt": "Uma estrela não precisa de nome."
+   },
+   "dir-advento-emenda": {
+    "de": "Nicht zu verkaufen! Jetzt ist es klar.",
+    "pt": "Não está à venda! Agora está claro."
+   }
+  },
+  "dir-iris-bender": {
+   "dir-desenhista-observado": {
+    "de": "Du hast gesehen, wohin das Wasser fließt.",
+    "pt": "Você viu para onde a água corre."
+   },
+   "dir-desenhista-legendado": {
+    "de": "Die Skizze hat jetzt eine ehrliche Beschriftung.",
+    "pt": "O esboço agora tem uma legenda honesta."
+   },
+   "dir-desenhista-confundiu": {
+    "de": "Unsere Frage bleibt im Heft.",
+    "pt": "Nossa pergunta fica no caderno."
+   },
+   "dir-desenhista-recusa": {
+    "de": "Du kannst jederzeit einfach schauen.",
+    "pt": "Você pode simplesmente observar quando quiser."
+   },
+   "dir-desenhista-exposto": {
+    "de": "Die zwei Seiten hängen nebeneinander.",
+    "pt": "As duas páginas estão penduradas lado a lado."
+   },
+   "dir-desenhista-duvidas": {
+    "de": "Das Fragezeichen hat auch einen Platz.",
+    "pt": "O ponto de interrogação também tem lugar."
+   }
+  },
+  "dir-joris-beck": {
+   "dir-barquinho-regata-artesao": {
+    "de": "Mein kleines Reststück hat dem Boot geholfen.",
+    "pt": "Minha pequena sobra de madeira ajudou o barquinho."
+   },
+   "dir-walz-amostra": {
+    "de": "Deine Idee steht im Reisebuch.",
+    "pt": "Sua ideia está no caderno de viagem."
+   },
+   "dir-walz-escutou": {
+    "de": "Danke fürs Zuhören.",
+    "pt": "Obrigado por ouvir."
+   },
+   "dir-walz-engano": {
+    "de": "Heute ist das Werkzeug wieder Werkzeug.",
+    "pt": "Hoje a ferramenta voltou a ser ferramenta."
+   },
+   "dir-walz-recusa": {
+    "de": "Nein ist auch eine Antwort. Gute Reise!",
+    "pt": "Não também é resposta. Boa viagem!"
+   },
+   "dir-walz-titulo": {
+    "de": "Ein Titel nur zum Spaß, eine gute Erinnerung!",
+    "pt": "Um título só de brincadeira, uma boa lembrança!"
+   },
+   "dir-walz-testemunha": {
+    "de": "Ohne Zuschauer gibt es kein Fest.",
+    "pt": "Sem espectadores não há festa."
+   },
+   "dir-walz-brincadeira": {
+    "de": "Erst arbeiten, dann die große Rede!",
+    "pt": "Primeiro trabalhar, depois o grande discurso!"
+   }
+  },
+  "cafe-fehrenbach": {
+   "cafe-samstag": {
+    "de": "Samstag um halb acht! Selin hat Ihnen schon eine Tasse hingestellt.",
+    "pt": "Sábado às sete e meia! A Selin já separou uma xícara para você."
+   }
+  }
+ },
+ "SAUDACOES": {
+  "luna": {
+   "primeira": {
+    "de": "Hallo! Ich bin Frau Keller, Ihre Nachbarin. Und das hier ist Luna.",
+    "pt": "Olá! Eu sou a Frau Keller, sua vizinha. E esta aqui é a Luna."
+   },
+   "reencontro": {
+    "de": "Ach, schön, Sie wiederzusehen! Luna hat Sie sofort erkannt.",
+    "pt": "Ah, que bom te ver de novo! A Luna te reconheceu na hora."
+   },
+   "depois-recusa": {
+    "de": "Kein Problem! Ein andermal vielleicht.",
+    "pt": "Sem problema! Quem sabe outra hora."
+   },
+   "depois-capitulo": {
+    "de": "Danke noch mal für heute! Luna schläft schon.",
+    "pt": "Obrigada de novo por hoje! A Luna já está dormindo."
+   },
+   "rotina": {
+    "de": "Hallo! Luna freut sich, Sie zu sehen.",
+    "pt": "Olá! A Luna fica feliz em te ver."
+   }
+  },
+  "familia-mia": {
+   "primeira": {
+    "de": "Hallo! Ich bin Mia. Ich wohne oben!",
+    "pt": "Olá! Eu sou a Mia. Eu moro em cima!"
+   },
+   "reencontro": {
+    "de": "Du bist wieder da! Komm, ich zeig dir was!",
+    "pt": "Você voltou! Vem, vou te mostrar uma coisa!"
+   },
+   "depois-recusa": {
+    "de": "Okay! Dann ein andermal.",
+    "pt": "Tá bom! Então outra hora."
+   },
+   "depois-capitulo": {
+    "de": "Das war heute so toll! Erzähl das Papa nicht … doch, erzähl es ihm!",
+    "pt": "Hoje foi muito legal! Não conta pro papai… não, conta sim!"
+   },
+   "rotina": {
+    "de": "Hallo! Weißt du, was ich heute gemacht hab?",
+    "pt": "Oi! Sabe o que eu fiz hoje?"
+   }
+  },
+  "familia-cartas": {
+   "primeira": {
+    "de": "Filho, filha, sei lá como te chamar agora que você mora na Alemanha! Tô mandando uma coisa pra você.",
+    "pt": ""
+   },
+   "reencontro": {
+    "de": "Que saudade! Me conta tudo: e a Frau Keller, e a cachorrinha?",
+    "pt": ""
+   },
+   "depois-recusa": {
+    "de": "Tudo bem, sem pressa. As cartas esperaram setenta anos, esperam mais um pouco.",
+    "pt": ""
+   },
+   "depois-capitulo": {
+    "de": "Chorei aqui. A bisa ia gostar de saber disso.",
+    "pt": ""
+   },
+   "rotina": {
+    "de": "Oi! Achei mais uma foto da bisa Helena, depois te mando.",
+    "pt": ""
+   }
+  },
+  "viz-nico": {
+   "primeira": {
+    "de": "Hey! Hast du kurz Zeit?",
+    "pt": "Ei! Tem um minutinho?"
+   },
+   "reencontro": {
+    "de": "Da bist du ja! Lange nicht gesehen. Kaffee?",
+    "pt": "Olha você aí! Quanto tempo. Café?"
+   },
+   "depois-recusa": {
+    "de": "Alles gut, ein andermal.",
+    "pt": "Tudo bem, fica para outra vez."
+   },
+   "depois-capitulo": {
+    "de": "Das war ein Tag, oder?",
+    "pt": "Que dia, hein?"
+   },
+   "rotina": {
+    "de": "Ich muss los, drei Lieferungen bis zehn. Bis später!",
+    "pt": "Tenho que ir, três entregas até as dez. Até mais!"
+   }
+  },
+  "rom-valentina": {
+   "primeira": {
+    "de": "Hallo! Bist du zum ersten Mal hier? Keine Sorge, alle fangen so an.",
+    "pt": "Oi! É a sua primeira vez aqui? Não se preocupe, todo mundo começa assim."
+   },
+   "reencontro": {
+    "de": "Da bist du ja! Ich habe gerade an dich gedacht.",
+    "pt": "Olha você aí! Eu estava pensando em você agora mesmo."
+   },
+   "depois-recusa": {
+    "de": "Kein Problem, ein andermal.",
+    "pt": "Sem problema, fica para outra vez."
+   },
+   "depois-capitulo": {
+    "de": "Das war schön. Danke dir.",
+    "pt": "Foi bom. Obrigada."
+   },
+   "rotina": {
+    "de": "Heute Abend unterrichte ich, aber morgen habe ich frei.",
+    "pt": "Hoje à noite eu dou aula, mas amanhã estou de folga."
+   }
+  }
+ },
+ "WORLD_NPCS": {
+  "frau-yilmaz": {
+   "nome": "Frau Yilmaz",
+   "papel": "feirante da banca de frutas",
+   "lingua": "de"
+  },
+  "herr-meier": {
+   "nome": "Herr Meier",
+   "papel": "dono da banca vizinha",
+   "lingua": "de"
+  },
+  "herr-brandt": {
+   "nome": "Herr Brandt",
+   "papel": "antiquário",
+   "lingua": "de"
+  },
+  "mme-laurent": {
+   "nome": "Madame Laurent",
+   "papel": "padeira",
+   "lingua": "fr"
+  },
+  "theo-laurent": {
+   "nome": "Théo",
+   "papel": "filho dela, no café",
+   "lingua": "fr"
+  },
+  "frau-sommer": {
+   "nome": "Frau Sommer",
+   "papel": "relojoeira, oficina na Konviktstraße",
+   "lingua": "de"
+  },
+  "toni-wehrle": {
+   "nome": "Toni Wehrle",
+   "papel": "entalhador da Floresta Negra, banca no Weihnachtsmarkt",
+   "lingua": "de"
+  },
+  "dr-lenz": {
+   "nome": "Dr. Lenz",
+   "papel": "historiadora do arquivo da cidade",
+   "lingua": "de"
+  },
+  "frau-keller": {
+   "nome": "Frau Keller",
+   "papel": "sua vizinha, dona da Luna",
+   "lingua": "de"
+  },
+  "dr-aydin": {
+   "nome": "Dr. Aydin",
+   "papel": "veterinária do bairro",
+   "lingua": "de"
+  },
+  "astro-albrecht": {
+   "nome": "Dr. Albrecht",
+   "papel": "astrônoma do observatório popular",
+   "lingua": "de"
+  },
+  "astro-vogt": {
+   "nome": "Herr Brenner",
+   "papel": "bibliotecário da Stadtbibliothek",
+   "lingua": "de"
+  },
+  "loot-frau-woessner": {
+   "nome": "Frau Wössner",
+   "papel": "banca de coisas antigas no Augustinerplatz",
+   "lingua": "de"
+  },
+  "loot-herr-faller": {
+   "nome": "Herr Faller",
+   "papel": "colecionador de postais, sempre na banca da Frau Wössner",
+   "lingua": "de"
+  },
+  "loot-frau-pfaff": {
+   "nome": "Frau Pfaff",
+   "papel": "padeira na Münsterplatz",
+   "lingua": "de"
+  },
+  "loot-mme-berthier": {
+   "nome": "Madame Berthier",
+   "papel": "florista do mercado de Saint-Claire, correspondente do Herr Faller",
+   "lingua": "fr"
+  },
+  "frau-hug": {
+   "nome": "Frau Hug",
+   "papel": "padeira, banca de pão no Münstermarkt",
+   "lingua": "de"
+  },
+  "herr-gruber": {
+   "nome": "Herr Gruber",
+   "papel": "aposentado, freguês de toda manhã",
+   "lingua": "de"
+  },
+  "herr-albiez": {
+   "nome": "Herr Albiez",
+   "papel": "Marktmeister, fiscal da feira",
+   "lingua": "de"
+  },
+  "jonas-kern": {
+   "nome": "Jonas Kern",
+   "papel": "padeiro novo, banca de pão de fermentação natural",
+   "lingua": "de"
+  },
+  "mia-hoffmann": {
+   "nome": "Mia",
+   "papel": "a menina de 8 anos do andar de cima",
+   "lingua": "de"
+  },
+  "jonas-hoffmann": {
+   "nome": "Jonas Hoffmann",
+   "papel": "padeiro, pai da Mia, seu vizinho de cima",
+   "lingua": "de"
+  },
+  "casa-frau-brunner": {
+   "nome": "Frau Brunner",
+   "papel": "proprietária do Altbau no Augustinerplatz",
+   "lingua": "de"
+  },
+  "casa-herr-mertens": {
+   "nome": "Herr Mertens",
+   "papel": "administradora de imóveis no Stühlinger",
+   "lingua": "de"
+  },
+  "casa-herr-baumann": {
+   "nome": "Herr Baumann",
+   "papel": "dono do prédio da Frau Keller, na Wiehre",
+   "lingua": "de"
+  },
+  "casa-paula": {
+   "nome": "Paula",
+   "papel": "estudante de medicina, candidata ao seu quarto",
+   "lingua": "de"
+  },
+  "casa-timo": {
+   "nome": "Timo",
+   "papel": "DJ, candidato ao seu quarto",
+   "lingua": "de"
+  },
+  "fam-mae": {
+   "nome": "Sua mãe",
+   "papel": "no Brasil, por telefone e vídeo",
+   "lingua": "pt"
+  },
+  "claire-roux": {
+   "nome": "Claire Roux",
+   "papel": "neta da Liesel Schill, de Estrasburgo",
+   "lingua": "fr"
+  },
+  "casa-frau-riedle": {
+   "nome": "Frau Riedle",
+   "papel": "freguesa(o) da banca: aposentada, faz bolo de maçã com nozes todo sábado",
+   "lingua": "de"
+  },
+  "casa-herr-kaltenbach": {
+   "nome": "Herr Kaltenbach",
+   "papel": "freguesa(o) da banca: cozinheiro de uma Gasthaus, tem pressa",
+   "lingua": "de"
+  },
+  "casa-gerda-dorn": {
+   "nome": "Gerda Dorn",
+   "papel": "freguesa(o) da banca: professora, conversa enquanto escolhe",
+   "lingua": "de"
+  },
+  "casa-frau-gsell": {
+   "nome": "Frau Gsell",
+   "papel": "presidente da associação de jardins do Dietenbach",
+   "lingua": "de"
+  },
+  "casa-herr-schwoerer": {
+   "nome": "Herr Schwörer",
+   "papel": "jardineiro aposentado que está entregando o jardim",
+   "lingua": "de"
+  },
+  "pad-ziegler": {
+   "nome": "Frau Ziegler",
+   "papel": "educadora do Kinderhaus Herdern",
+   "lingua": "de"
+  },
+  "sol-hartmann": {
+   "nome": "Dr. Hartmann",
+   "papel": "pesquisadora de energia solar da universidade",
+   "lingua": "de"
+  },
+  "gui-burkart": {
+   "nome": "Frau Burkart",
+   "papel": "guia da cidade, hoje sem voz",
+   "lingua": "de"
+  },
+  "gui-herr-kowalski": {
+   "nome": "Herr Kowalski",
+   "papel": "turista de Hamburgo, pé molhado",
+   "lingua": "de"
+  },
+  "freiburg-frau-vogt": {
+   "nome": "Frau Vogt",
+   "papel": "vende Kinderpunsch na banca do mercado de Natal",
+   "lingua": "de"
+  },
+  "casa-frau-dufner": {
+   "nome": "Frau Dufner",
+   "papel": "cuida das lojas vazias na prefeitura",
+   "lingua": "de"
+  },
+  "casa-lea-wehinger": {
+   "nome": "Lea Wehinger",
+   "papel": "torrefadora de café, candidata à sua loja",
+   "lingua": "de"
+  },
+  "casa-herr-sutter": {
+   "nome": "Herr Sutter",
+   "papel": "encadernador, candidato à sua loja",
+   "lingua": "de"
+  },
+  "casa-emre": {
+   "nome": "Emre",
+   "papel": "conserta celulares, candidato à sua loja",
+   "lingua": "de"
+  },
+  "nico-brugger": {
+   "nome": "Nico Brugger",
+   "papel": "entregador de bicicleta, mora na esquina",
+   "lingua": "de"
+  },
+  "viz-touristin": {
+   "nome": "Madame Girard",
+   "papel": "turista de Montréal",
+   "lingua": "fr"
+  },
+  "viz-ordnungsamt": {
+   "nome": "Herr Rombach",
+   "papel": "fiscal da prefeitura (Ordnungsamt)",
+   "lingua": "de"
+  },
+  "rom-valentina": {
+   "nome": "Valentina Ferreyra",
+   "papel": "professora de tango de Buenos Aires, estúdio na Wiehre",
+   "lingua": "de"
+  },
+  "historia-1845-selma-reinacher": {
+   "nome": "Selma Reinacher",
+   "papel": "ajudante do despacho (ficção)",
+   "lingua": "de"
+  },
+  "ms-entrega-nora": {
+   "nome": "Nora Eberle",
+   "papel": "impressora de pequenos concertos",
+   "lingua": "de"
+  },
+  "ms-entrega-hannes": {
+   "nome": "Hannes Vetter",
+   "papel": "organizador do ensaio de sopros",
+   "lingua": "de"
+  },
+  "ms-investigacao-ilka": {
+   "nome": "Ilka Baumann",
+   "papel": "monitora de passeios de observação de aves",
+   "lingua": "de"
+  },
+  "ms-investigacao-gerd": {
+   "nome": "Gerd Birk",
+   "papel": "jardineiro do parque",
+   "lingua": "de"
+  },
+  "ms-encomenda-leona": {
+   "nome": "Leona Maier",
+   "papel": "organiza oficinas de caligrafia",
+   "lingua": "de"
+  },
+  "ms-encomenda-tilo": {
+   "nome": "Tilo Hess",
+   "papel": "vende artigos de papelaria na feira",
+   "lingua": "de"
+  },
+  "ms-encomenda-suse": {
+   "nome": "Suse Kern",
+   "papel": "artesã de madeira na Konviktstraße",
+   "lingua": "de"
+  },
+  "ms-troca-mara": {
+   "nome": "Mara Schill",
+   "papel": "costureira e artesã de feira",
+   "lingua": "de"
+  },
+  "ms-troca-benno": {
+   "nome": "Benno Zeh",
+   "papel": "gravurista do Bächle",
+   "lingua": "de"
+  },
+  "ms-emprego-rike": {
+   "nome": "Rike Vogt",
+   "papel": "coordena o guarda-volumes da sessão de leitura",
+   "lingua": "de"
+  },
+  "ms-emprego-dietz": {
+   "nome": "Herr Dietz",
+   "papel": "frequenta a sessão de leitura do parque",
+   "lingua": "de"
+  },
+  "ms-vizinho-marlene": {
+   "nome": "Marlene Hager",
+   "papel": "vizinha que cultiva ervas na janela",
+   "lingua": "de"
+  },
+  "ms-vizinho-oskar": {
+   "nome": "Oskar Reuter",
+   "papel": "morador do andar térreo",
+   "lingua": "de"
+  },
+  "ms-malentendido-lea": {
+   "nome": "Lea Kurz",
+   "papel": "participante de uma mesa de conversa em alemão",
+   "lingua": "de"
+  },
+  "ms-perdido-sana": {
+   "nome": "Sana Roth",
+   "papel": "visitante à procura da prima",
+   "lingua": "de"
+  },
+  "ms-perdido-benedikt": {
+   "nome": "Benedikt Hauser",
+   "papel": "morador da Gerberau em seu passeio habitual",
+   "lingua": "de"
+  },
+  "ms-festa-anja": {
+   "nome": "Anja Kapp",
+   "papel": "moradora que organiza o encontro do prédio",
+   "lingua": "de"
+  },
+  "ms-festa-dina": {
+   "nome": "Dina Falk",
+   "papel": "vizinha que faz xarope caseiro de sabugueiro",
+   "lingua": "de"
+  },
+  "ms-festa-milo": {
+   "nome": "Milo Frank",
+   "papel": "vizinho que chega tarde do trabalho e gosta de adivinhas",
+   "lingua": "de"
+  },
+  "ms-segredo-elke": {
+   "nome": "Elke Rehm",
+   "papel": "mãe de Ida, recém-chegada ao prédio",
+   "lingua": "de"
+  },
+  "ms-segredo-ida": {
+   "nome": "Ida Rehm",
+   "papel": "filha adulta de Elke, que a visita aos domingos",
+   "lingua": "de"
+  },
+  "cidade-res-schaefer": {
+   "nome": "Paul Schäfer",
+   "papel": "cuida dos Bächle para a prefeitura",
+   "lingua": "de"
+  },
+  "cidade-res-selin": {
+   "nome": "Selin",
+   "papel": "barista do café da Augustinerplatz",
+   "lingua": "de"
+  },
+  "cidade-res-maurer": {
+   "nome": "Frau Maurer",
+   "papel": "florista da feira",
+   "lingua": "de"
+  },
+  "cidade-res-kuhn": {
+   "nome": "Herr Kuhn",
+   "papel": "aposentado, nascido em Freiburg",
+   "lingua": "de"
+  },
+  "cidade-res-vogt": {
+   "nome": "Lena Vogt",
+   "papel": "estudante da universidade",
+   "lingua": "de"
+  },
+  "cidade-res-ruf": {
+   "nome": "Herr Ruf",
+   "papel": "guia vestido de guarda-noturno",
+   "lingua": "de"
+  },
+  "dir-iris-bender": {
+   "nome": "Iris Bender",
+   "lingua": "de",
+   "papel": "desenhista técnica em férias; faz um álbum de percursos da chuva, um desenho por dia de visita"
+  },
+  "dir-joris-beck": {
+   "nome": "Joris Beck",
+   "lingua": "de",
+   "papel": "carpinteiro já formado, oficial em andança (Wandergeselle); atualmente hóspede de colegas em Freiburg"
+  },
+  "cafe-fehrenbach": {
+   "nome": "Herr Fehrenbach",
+   "papel": "dono do café da Augustinerplatz",
+   "lingua": "de"
+  }
+ }
+}
