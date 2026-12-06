@@ -142,7 +142,7 @@ describe('cenários curados (segue-pista) e isolamento de gabarito', () => {
       expect(hug.evidencia.categoria).toBe('demonstrada')
       expect(hug.evidencia.demonstradoPorSkill.escrita).toBeGreaterThanOrEqual(2)
     }
-  })
+  }, 30_000) // simula o percurso inteiro (~4 s sozinho; com a VPS carregada passava de 5 s)
 
   it('auditarIsolamentoVisao detecta vazamento caso alguma propriedade de gabarito seja injetada', () => {
     const contaminado = {
