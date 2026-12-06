@@ -1,0 +1,45 @@
+$ wc -c CLAUDE.md docs/*.md docs/contratos/*.md .claude/skills/*/SKILL.md
+  965 CLAUDE.md
+ 5906 docs/constituicao.md
+  354 docs/direcao.md
+ 4517 docs/pedagogia.md
+ 4033 docs/vault-patch.md
+ 2489 docs/contratos/agenda-recompensas.md
+ 2199 docs/contratos/mundo-cidade.md
+ 2395 docs/contratos/narrativa-estado.md
+ 2042 docs/contratos/npc-knowledge.md
+ 2329 docs/contratos/pipeline-conteudo.md
+ 2436 .claude/skills/jogo-cena/SKILL.md
+ 1095 .claude/skills/jogo-publicar/SKILL.md
+ 2064 .claude/skills/jogo-sessao/SKILL.md
+ 1719 .claude/skills/jogo-verificar/SKILL.md
+ 1105 .claude/skills/jogo-vozes/SKILL.md
+35648 total
+
+$ npm run peso
+
+> peso
+> node scripts/peso.mjs
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.6 KB ≈ 1066 tokens
+
+$ npm run validar
+
+> validar
+> node scripts/validar-entrega.mjs
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 2 · Quests: 1 · Desafios: 4
+  [PASS] freiburg (de) — densidade: 2 NPCs úteis (meta 12–16), 2 figurantes (meta 2–3), 5 locais nomeados / 7 placas (meta 6–8) · áudio: 1/114 MP3 (0.9%), 4713 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 1 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 4 placas (meta 6–8) · áudio: 0/10 MP3 (0%), 406 chars pendentes
+Áudio (read-only public/voz/): 1 MP3 em disco · manifest.json: 1/105 marcados com bytes · total mundo: 1/124 MP3, 5119 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (39 arquivos)
+Constituição: 38 links relativos verificados (0 quebrados)
+Orçamento de contexto: 14/14 arquivos dentro do teto (maior contrato: 2489 B / 2560 B)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
