@@ -26,11 +26,14 @@ describe('elenco: escala, passo e gestos', () => {
     }
   }, 60_000)
 
-  it('a coluna inteira da Lena (Spine02 → Spine01 → Spine, nomes do Meshy web) recebe trilha em todo clipe', async () => {
+  it('a coluna inteira da Lena (3 ossos de coluna, pescoço e cabeça, qualquer convenção de nome) recebe trilha em todo clipe', async () => {
+    // Lena é do Tripo desde 06/12 (Mixamo: Spine, Spine1, Spine2, Neck, Head); antes era Meshy web (Spine02…)
     const { clipes } = await m('lena')
     for (const [nome, c] of clipes) {
-      const alvos = new Set(c.tracks.map((t: { name: string }) => t.name.split('.')[0]))
-      for (const osso of ['Spine02', 'Spine01', 'Spine', 'neck', 'Head']) expect(alvos.has(osso), `${nome} ${osso}`).toBe(true)
+      const alvos = [...new Set(c.tracks.map((t: { name: string }) => t.name.split('.')[0]))] as string[]
+      expect(alvos.filter(o => /spine/i.test(o)).length, `${nome} coluna`).toBeGreaterThanOrEqual(3)
+      expect(alvos.some(o => /neck/i.test(o)), `${nome} pescoço`).toBe(true)
+      expect(alvos.some(o => /head$/i.test(o)), `${nome} cabeça`).toBe(true)
     }
   }, 60_000)
 
