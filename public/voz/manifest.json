@@ -1027,6 +1027,14 @@
       "pt": "Hoje com saquinho?"
     },
     {
+      "id": "hug-q7ysz5",
+      "file": "hug-q7ysz5.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Nico hat jetzt eine Kiste am Fahrrad.",
+      "pt": "O Nico agora tem uma caixa de madeira na bicicleta."
+    },
+    {
       "id": "hug-4oytv4",
       "file": "hug-4oytv4.mp3",
       "voice": "hug",
@@ -1297,6 +1305,14 @@
       "scene": "A1 mia_c3",
       "de": "Opa Vogt hat mir einen Trick gezeigt!",
       "pt": "O vovô Vogt me ensinou um truque!"
+    },
+    {
+      "id": "mia-4kkxle",
+      "file": "mia-4kkxle.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Du hast ein eigenes Boot! Super!",
+      "pt": "Você tem um barco seu! Demais!"
     },
     {
       "id": "mia-1hbzwaw",
@@ -1657,6 +1673,302 @@
       "scene": "A1 hug_du",
       "de": "Schön! Dann bis morgen, wie immer!",
       "pt": "Que bom! Então até amanhã, como sempre!"
+    },
+    {
+      "id": "seidel-fcfjjr",
+      "file": "seidel-fcfjjr.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Donnerstag! Setzen Sie sich!",
+      "pt": "É quinta! Sente-se com a gente."
+    },
+    {
+      "id": "meier-m3bxa7",
+      "file": "meier-m3bxa7.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_qui",
+      "de": "Am Samstag spielt der SC Freiburg.",
+      "pt": "No sábado o SC Freiburg joga. Eu digo: dois a um!"
+    },
+    {
+      "id": "seidel-168ch1r",
+      "file": "seidel-168ch1r.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Ich sage: eins zu eins. Und Sie?",
+      "pt": "E eu digo: um a um. E você?"
+    },
+    {
+      "id": "vogt-aln1oc",
+      "file": "vogt-aln1oc.mp3",
+      "voice": "vogt",
+      "scene": "A1 seidel_qui",
+      "de": "Heute erzähle ich von Wien.",
+      "pt": "Hoje conto como construí um telhado em Viena, na Walz."
+    },
+    {
+      "id": "vogt-1xny8t3",
+      "file": "vogt-1xny8t3.mp3",
+      "voice": "vogt",
+      "scene": "A1 seidel_qui",
+      "de": "Ich habe jeden Tag Holz gesägt!",
+      "pt": "Em Viena serrei madeira todo dia."
+    },
+    {
+      "id": "vogt-1ubb2wt",
+      "file": "vogt-1ubb2wt.mp3",
+      "voice": "vogt",
+      "scene": "A1 seidel_qui",
+      "de": "Es war Winter. Sehr kalt!",
+      "pt": "Era inverno, muito frio, e só tínhamos pão e queijo."
+    },
+    {
+      "id": "seidel-1htxl7d",
+      "file": "seidel-1htxl7d.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_qui",
+      "de": "Brot? Hier ist Stammtisch!",
+      "pt": "Pão é com a Frau Hug. Hoje é Stammtisch!"
+    },
+    {
+      "id": "vogt-1rbnfxi",
+      "file": "vogt-1rbnfxi.mp3",
+      "voice": "vogt",
+      "scene": "A1 seidel_qui",
+      "de": "Drei Monate!",
+      "pt": "Três meses. Depois a Walz continuou."
+    },
+    {
+      "id": "meier-jta51z",
+      "file": "meier-jta51z.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_qui",
+      "de": "Ha! Wir sehen am Samstag!",
+      "pt": "Rá! No sábado a gente vê quem tem razão!"
+    },
+    {
+      "id": "vogt-19qqxt9",
+      "file": "vogt-19qqxt9.mp3",
+      "voice": "vogt",
+      "scene": "A1 seidel_qui",
+      "de": "Nächsten Donnerstag! Prost!",
+      "pt": "Na próxima quinta eu conto mais. Saúde!"
+    },
+    {
+      "id": "nico-6c5g1x",
+      "file": "nico-6c5g1x.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Hallo! Einen Kaffee?",
+      "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-14n5b2k",
+      "file": "nico-14n5b2k.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Mit Milch oder ohne?",
+      "pt": "Com leite ou sem?"
+    },
+    {
+      "id": "nico-1v5fx2s",
+      "file": "nico-1v5fx2s.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Käse? Ich habe nur Kaffee!",
+      "pt": "Queijo? Só tenho café!"
+    },
+    {
+      "id": "nico-y55hsm",
+      "file": "nico-y55hsm.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Bitte schön! Bis morgen!",
+      "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "nico-jly842",
+      "file": "nico-jly842.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Schwarz, wie Joris! Bis morgen!",
+      "pt": "Preto, como o Joris! Até amanhã!"
+    },
+    {
+      "id": "nico-l9edv8",
+      "file": "nico-l9edv8.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Okay! Bis morgen!",
+      "pt": "Tá! Até amanhã!"
+    },
+    {
+      "id": "sommer-10u228a",
+      "file": "sommer-10u228a.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c2",
+      "de": "Heute bauen wir ein Boot. Für Sie!",
+      "pt": "Hoje começamos o seu próprio barco. Um passo por dia."
+    },
+    {
+      "id": "sommer-1wrdhk3",
+      "file": "sommer-1wrdhk3.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c2",
+      "de": "Was machen wir zuerst?",
+      "pt": "O que fazemos primeiro?"
+    },
+    {
+      "id": "sommer-1hpu1y2",
+      "file": "sommer-1hpu1y2.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c2",
+      "de": "Nein! Erst messen.",
+      "pt": "Não! Primeiro medir, depois marcar."
+    },
+    {
+      "id": "sommer-1y9bems",
+      "file": "sommer-1y9bems.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c2",
+      "de": "Gut! Morgen sägen wir.",
+      "pt": "Muito bem! Amanhã serramos a madeira."
+    },
+    {
+      "id": "sommer-1h5kdbj",
+      "file": "sommer-1h5kdbj.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c3",
+      "de": "Heute sägen wir. Vorsicht!",
+      "pt": "Hoje serramos a madeira. Cuidado com os dedos!"
+    },
+    {
+      "id": "sommer-t6shbn",
+      "file": "sommer-t6shbn.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c3",
+      "de": "Nein! Langsam!",
+      "pt": "Devagar! Madeira precisa de calma."
+    },
+    {
+      "id": "sommer-1sphwu8",
+      "file": "sommer-1sphwu8.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c3",
+      "de": "Schön! Morgen malen wir.",
+      "pt": "Bem reto! Amanhã vem a pintura."
+    },
+    {
+      "id": "sommer-rplhs6",
+      "file": "sommer-rplhs6.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c4",
+      "de": "Jetzt die Farbe. Welche Farbe?",
+      "pt": "Agora a cor. Qual cor você quer?"
+    },
+    {
+      "id": "sommer-ux215w",
+      "file": "sommer-ux215w.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c4",
+      "de": "Haha! Rot, blau oder grün?",
+      "pt": "Haha! Tenho vermelho, azul ou verde."
+    },
+    {
+      "id": "sommer-1xym352",
+      "file": "sommer-1xym352.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c4",
+      "de": "Fertig! Ihr eigenes Boot!",
+      "pt": "Pronto! É o seu próprio barco. Mostre à Mia!"
+    },
+    {
+      "id": "nico-1x6ixjm",
+      "file": "nico-1x6ixjm.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c3",
+      "de": "Frau Sommer hat die Kette repariert!",
+      "pt": "A Frau Sommer consertou minha corrente!"
+    },
+    {
+      "id": "nico-1xjj02e",
+      "file": "nico-1xjj02e.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c3",
+      "de": "Jetzt brauche ich eine Kiste.",
+      "pt": "Agora preciso de uma caixa de madeira para o café."
+    },
+    {
+      "id": "nico-1s1abd5",
+      "file": "nico-1s1abd5.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c3",
+      "de": "Meier? Der hat Käse!",
+      "pt": "O Herr Meier? Ele vende queijo, não faz caixas."
+    },
+    {
+      "id": "nico-5a3t3",
+      "file": "nico-5a3t3.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c3",
+      "de": "Der Opa von Lena? Super!",
+      "pt": "O avô da Lena? Perfeito, vou perguntar a ele!"
+    },
+    {
+      "id": "nico-1puyo27",
+      "file": "nico-1puyo27.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c3",
+      "de": "Gute Idee! Danke!",
+      "pt": "Boa ideia, lá todo mundo se conhece. Valeu!"
+    },
+    {
+      "id": "vogt-b8c18d",
+      "file": "vogt-b8c18d.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_c2",
+      "de": "Nico braucht eine Kiste?",
+      "pt": "O Nico precisa de uma caixa para o café?"
+    },
+    {
+      "id": "vogt-maxunr",
+      "file": "vogt-maxunr.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_c2",
+      "de": "Käse? Nein, eine Kiste!",
+      "pt": "Queijo? Achei que fosse uma caixa de madeira."
+    },
+    {
+      "id": "vogt-1sm1pwm",
+      "file": "vogt-1sm1pwm.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_c2",
+      "de": "Gern! Morgen ist sie fertig.",
+      "pt": "Faço com prazer. Amanhã fica pronta."
+    },
+    {
+      "id": "nico-1hgn7vj",
+      "file": "nico-1hgn7vj.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c4",
+      "de": "Schau! Mein Fahrrad mit Kaffee!",
+      "pt": "Olha! Minha bicicleta de café está pronta!"
+    },
+    {
+      "id": "nico-1v4e0v0",
+      "file": "nico-1v4e0v0.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c4",
+      "de": "Hier! Vor dir!",
+      "pt": "Aqui! Na sua frente!"
+    },
+    {
+      "id": "nico-ultwof",
+      "file": "nico-ultwof.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_c4",
+      "de": "Der erste Kaffee ist für dich!",
+      "pt": "Valeu! O primeiro café é seu!"
     },
     {
       "id": "lena-12q9bsr",
@@ -2643,6 +2955,14 @@
       "pt": "Hoje com saquinho?"
     },
     {
+      "id": "hug-za1oqo",
+      "file": "hug-za1oqo.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Der Nico hat jetzt eine Kiste aus Holz am Fahrrad.",
+      "pt": "O Nico agora tem uma caixa de madeira na bicicleta."
+    },
+    {
       "id": "hug-wo2o8r",
       "file": "hug-wo2o8r.mp3",
       "voice": "hug",
@@ -3161,6 +3481,254 @@
       "scene": "A2 hug_du",
       "de": "Zu alt? Na hören Sie mal! Ich meine nur: du statt Sie.",
       "pt": "Velha demais? Ora essa! Só quero dizer: du em vez de Sie."
+    },
+    {
+      "id": "seidel-him8ej",
+      "file": "seidel-him8ej.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Es ist Donnerstag! Setzen Sie sich zu uns.",
+      "pt": "É quinta! Sente-se com a gente."
+    },
+    {
+      "id": "meier-jeo3kr",
+      "file": "meier-jeo3kr.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_qui",
+      "de": "Am Samstag spielt der SC Freiburg. Ich sage: zwei zu eins!",
+      "pt": "No sábado o SC Freiburg joga. Eu digo: dois a um!"
+    },
+    {
+      "id": "seidel-kowhmc",
+      "file": "seidel-kowhmc.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Und ich sage: eins zu eins. Und Sie?",
+      "pt": "E eu digo: um a um. E você?"
+    },
+    {
+      "id": "vogt-1ixywbh",
+      "file": "vogt-1ixywbh.mp3",
+      "voice": "vogt",
+      "scene": "A2 seidel_qui",
+      "de": "Heute erzähle ich, wie ich in Wien ein Dach gebaut habe.",
+      "pt": "Hoje conto como construí um telhado em Viena, na Walz."
+    },
+    {
+      "id": "vogt-y6c9g8",
+      "file": "vogt-y6c9g8.mp3",
+      "voice": "vogt",
+      "scene": "A2 seidel_qui",
+      "de": "In Wien habe ich jeden Tag Holz gesägt.",
+      "pt": "Em Viena serrei madeira todo dia."
+    },
+    {
+      "id": "vogt-w9010h",
+      "file": "vogt-w9010h.mp3",
+      "voice": "vogt",
+      "scene": "A2 seidel_qui",
+      "de": "Es war Winter und sehr kalt. Wir hatten nur Brot und Käse.",
+      "pt": "Era inverno, muito frio, e só tínhamos pão e queijo."
+    },
+    {
+      "id": "seidel-gmc1ip",
+      "file": "seidel-gmc1ip.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_qui",
+      "de": "Brot hat Frau Hug. Hier ist Stammtisch!",
+      "pt": "Pão é com a Frau Hug. Hoje é Stammtisch!"
+    },
+    {
+      "id": "vogt-1ymx2f7",
+      "file": "vogt-1ymx2f7.mp3",
+      "voice": "vogt",
+      "scene": "A2 seidel_qui",
+      "de": "Drei Monate. Dann ging die Walz weiter.",
+      "pt": "Três meses. Depois a Walz continuou."
+    },
+    {
+      "id": "meier-18rwvds",
+      "file": "meier-18rwvds.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_qui",
+      "de": "Ha! Mal sehen, wer am Samstag recht hat!",
+      "pt": "Rá! No sábado a gente vê quem tem razão!"
+    },
+    {
+      "id": "vogt-1ei8k58",
+      "file": "vogt-1ei8k58.mp3",
+      "voice": "vogt",
+      "scene": "A2 seidel_qui",
+      "de": "Nächsten Donnerstag erzähle ich mehr. Prost!",
+      "pt": "Na próxima quinta eu conto mais. Saúde!"
+    },
+    {
+      "id": "nico-teahdp",
+      "file": "nico-teahdp.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_dia",
+      "de": "Hallo! Einen Kaffee vom Fahrrad?",
+      "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-171vs0f",
+      "file": "nico-171vs0f.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_dia",
+      "de": "Mit Milch oder ohne Milch?",
+      "pt": "Com leite ou sem?"
+    },
+    {
+      "id": "sommer-vr02jh",
+      "file": "sommer-vr02jh.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c2",
+      "de": "Heute bauen wir Ihr eigenes Boot.",
+      "pt": "Hoje começamos o seu próprio barco. Um passo por dia."
+    },
+    {
+      "id": "sommer-19gac2d",
+      "file": "sommer-19gac2d.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c2",
+      "de": "Nein, nein! Erst messen, dann markieren.",
+      "pt": "Não! Primeiro medir, depois marcar."
+    },
+    {
+      "id": "sommer-jim7t7",
+      "file": "sommer-jim7t7.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c2",
+      "de": "Sehr gut! Morgen sägen wir das Holz.",
+      "pt": "Muito bem! Amanhã serramos a madeira."
+    },
+    {
+      "id": "sommer-s938ly",
+      "file": "sommer-s938ly.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c3",
+      "de": "Heute sägen wir das Holz. Vorsicht mit den Fingern!",
+      "pt": "Hoje serramos a madeira. Cuidado com os dedos!"
+    },
+    {
+      "id": "sommer-1nroezc",
+      "file": "sommer-1nroezc.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c3",
+      "de": "Langsam! Holz braucht Ruhe.",
+      "pt": "Devagar! Madeira precisa de calma."
+    },
+    {
+      "id": "sommer-azac5m",
+      "file": "sommer-azac5m.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c3",
+      "de": "Schön gerade! Morgen malen wir das Boot.",
+      "pt": "Bem reto! Amanhã vem a pintura."
+    },
+    {
+      "id": "sommer-q447ra",
+      "file": "sommer-q447ra.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c4",
+      "de": "Jetzt kommt die Farbe. Welche Farbe möchten Sie?",
+      "pt": "Agora a cor. Qual cor você quer?"
+    },
+    {
+      "id": "sommer-1i86vmr",
+      "file": "sommer-1i86vmr.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c4",
+      "de": "Haha! Ich habe Rot, Blau oder Grün.",
+      "pt": "Haha! Tenho vermelho, azul ou verde."
+    },
+    {
+      "id": "sommer-rl4r33",
+      "file": "sommer-rl4r33.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c4",
+      "de": "Fertig! Das ist Ihr eigenes Boot.",
+      "pt": "Pronto! É o seu próprio barco. Mostre à Mia!"
+    },
+    {
+      "id": "nico-1rfijcx",
+      "file": "nico-1rfijcx.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c3",
+      "de": "Frau Sommer hat meine Kette repariert. Super!",
+      "pt": "A Frau Sommer consertou minha corrente!"
+    },
+    {
+      "id": "nico-b6b8pv",
+      "file": "nico-b6b8pv.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c3",
+      "de": "Jetzt brauche ich eine Kiste für den Kaffee.",
+      "pt": "Agora preciso de uma caixa de madeira para o café."
+    },
+    {
+      "id": "nico-11sh3ia",
+      "file": "nico-11sh3ia.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c3",
+      "de": "Herr Meier? Der hat Käse, keine Kisten!",
+      "pt": "O Herr Meier? Ele vende queijo, não faz caixas."
+    },
+    {
+      "id": "nico-1d3051d",
+      "file": "nico-1d3051d.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c3",
+      "de": "Der Opa von Lena? Super, ich frage ihn!",
+      "pt": "O avô da Lena? Perfeito, vou perguntar a ele!"
+    },
+    {
+      "id": "nico-6p546o",
+      "file": "nico-6p546o.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c3",
+      "de": "Gute Idee, da sind alle! Danke!",
+      "pt": "Boa ideia, lá todo mundo se conhece. Valeu!"
+    },
+    {
+      "id": "vogt-1yuytdk",
+      "file": "vogt-1yuytdk.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_c2",
+      "de": "Der Nico braucht eine Kiste für Kaffee?",
+      "pt": "O Nico precisa de uma caixa para o café?"
+    },
+    {
+      "id": "vogt-5we95k",
+      "file": "vogt-5we95k.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_c2",
+      "de": "Käse? Ich dachte, eine Kiste!",
+      "pt": "Queijo? Achei que fosse uma caixa de madeira."
+    },
+    {
+      "id": "vogt-1l7quul",
+      "file": "vogt-1l7quul.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_c2",
+      "de": "Mache ich gern. Morgen ist sie fertig.",
+      "pt": "Faço com prazer. Amanhã fica pronta."
+    },
+    {
+      "id": "nico-d66hps",
+      "file": "nico-d66hps.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c4",
+      "de": "Schau mal! Mein Fahrrad mit Kaffee ist fertig!",
+      "pt": "Olha! Minha bicicleta de café está pronta!"
+    },
+    {
+      "id": "nico-18clcdd",
+      "file": "nico-18clcdd.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_c4",
+      "de": "Danke! Der erste Kaffee ist für dich!",
+      "pt": "Valeu! O primeiro café é seu!"
     },
     {
       "id": "lena-pg5o5e",
@@ -4505,6 +5073,262 @@
       "scene": "B1 hug_du",
       "de": "Eben darum frage ich ja! Die Ältere bietet das Du an.",
       "pt": "Justamente por isso eu pergunto! Quem é mais velha oferece o \"du\"."
+    },
+    {
+      "id": "seidel-1f0fu9y",
+      "file": "seidel-1f0fu9y.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Es ist wieder Donnerstag! Setzen Sie sich, Ihr Platz ist frei.",
+      "pt": "É quinta! Sente-se com a gente."
+    },
+    {
+      "id": "meier-zw6ots",
+      "file": "meier-zw6ots.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_qui",
+      "de": "Am Samstag spielt der SC Freiburg, und ich sage: zwei zu eins für uns!",
+      "pt": "No sábado o SC Freiburg joga. Eu digo: dois a um!"
+    },
+    {
+      "id": "seidel-djkqd5",
+      "file": "seidel-djkqd5.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Und ich wette: eins zu eins. Was sagen Sie?",
+      "pt": "E eu digo: um a um. E você?"
+    },
+    {
+      "id": "vogt-1yxaba8",
+      "file": "vogt-1yxaba8.mp3",
+      "voice": "vogt",
+      "scene": "B1 seidel_qui",
+      "de": "Heute erzähle ich, wie ich auf der Walz in Wien ein Dach gebaut habe.",
+      "pt": "Hoje conto como construí um telhado em Viena, na Walz."
+    },
+    {
+      "id": "vogt-1bbwnij",
+      "file": "vogt-1bbwnij.mp3",
+      "voice": "vogt",
+      "scene": "B1 seidel_qui",
+      "de": "In Wien habe ich jeden Tag Holz gesägt, von morgens bis abends.",
+      "pt": "Em Viena serrei madeira todo dia."
+    },
+    {
+      "id": "vogt-1eeyxdp",
+      "file": "vogt-1eeyxdp.mp3",
+      "voice": "vogt",
+      "scene": "B1 seidel_qui",
+      "de": "Es war Winter, sehr kalt, und wir hatten drei Wochen lang nur Brot und Käse.",
+      "pt": "Era inverno, muito frio, e só tínhamos pão e queijo."
+    },
+    {
+      "id": "seidel-1r6bfl5",
+      "file": "seidel-1r6bfl5.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_qui",
+      "de": "Brot gibt es bei Frau Hug. Heute Abend ist Stammtisch!",
+      "pt": "Pão é com a Frau Hug. Hoje é Stammtisch!"
+    },
+    {
+      "id": "vogt-730ewf",
+      "file": "vogt-730ewf.mp3",
+      "voice": "vogt",
+      "scene": "B1 seidel_qui",
+      "de": "Drei Monate. Dann ging die Walz weiter, nach Salzburg.",
+      "pt": "Três meses. Depois a Walz continuou."
+    },
+    {
+      "id": "meier-kzbw4a",
+      "file": "meier-kzbw4a.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_qui",
+      "de": "Ha! Am Samstag sehen wir, wer recht hat. Wer verliert, zahlt die Runde!",
+      "pt": "Rá! No sábado a gente vê quem tem razão!"
+    },
+    {
+      "id": "vogt-13gm2ox",
+      "file": "vogt-13gm2ox.mp3",
+      "voice": "vogt",
+      "scene": "B1 seidel_qui",
+      "de": "Das erzähle ich nächsten Donnerstag. Jetzt erst mal: Prost!",
+      "pt": "Na próxima quinta eu conto mais. Saúde!"
+    },
+    {
+      "id": "nico-154da8p",
+      "file": "nico-154da8p.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_dia",
+      "de": "Hallo! Einen frischen Kaffee vom Fahrrad?",
+      "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-7kevkv",
+      "file": "nico-7kevkv.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_dia",
+      "de": "Wie immer? Mit Milch oder lieber ohne?",
+      "pt": "Com leite ou sem?"
+    },
+    {
+      "id": "sommer-1nnn15b",
+      "file": "sommer-1nnn15b.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c2",
+      "de": "Heute fangen wir mit Ihrem eigenen Boot an. Ein Schritt pro Tag.",
+      "pt": "Hoje começamos o seu próprio barco. Um passo por dia."
+    },
+    {
+      "id": "sommer-1s3hb19",
+      "file": "sommer-1s3hb19.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c2",
+      "de": "Erinnern Sie sich? Was machen wir zuerst?",
+      "pt": "O que fazemos primeiro?"
+    },
+    {
+      "id": "sommer-vbhoyg",
+      "file": "sommer-vbhoyg.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c2",
+      "de": "Malen? Viel zu früh! Erst messen, dann markieren.",
+      "pt": "Não! Primeiro medir, depois marcar."
+    },
+    {
+      "id": "sommer-1f5wevb",
+      "file": "sommer-1f5wevb.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c2",
+      "de": "Sehr gut gemessen. Morgen sägen wir das Holz, kommen Sie wieder.",
+      "pt": "Muito bem! Amanhã serramos a madeira."
+    },
+    {
+      "id": "sommer-xk6xhm",
+      "file": "sommer-xk6xhm.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c3",
+      "de": "Heute wird gesägt. Vorsicht mit den Fingern, die Säge ist scharf!",
+      "pt": "Hoje serramos a madeira. Cuidado com os dedos!"
+    },
+    {
+      "id": "sommer-vlwvok",
+      "file": "sommer-vlwvok.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c3",
+      "de": "Bloß nicht! Langsam, Holz braucht Ruhe und Geduld.",
+      "pt": "Devagar! Madeira precisa de calma."
+    },
+    {
+      "id": "sommer-18lotld",
+      "file": "sommer-18lotld.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c3",
+      "de": "Schön gerade geschnitten! Morgen kommt die Farbe.",
+      "pt": "Bem reto! Amanhã vem a pintura."
+    },
+    {
+      "id": "sommer-de4j78",
+      "file": "sommer-de4j78.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c4",
+      "de": "Der letzte Schritt: die Farbe. Welche Farbe soll Ihr Boot haben?",
+      "pt": "Agora a cor. Qual cor você quer?"
+    },
+    {
+      "id": "sommer-1dqhtkg",
+      "file": "sommer-1dqhtkg.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c4",
+      "de": "Haha, die gibt es nicht. Ich habe Rot, Blau oder Grün.",
+      "pt": "Haha! Tenho vermelho, azul ou verde."
+    },
+    {
+      "id": "sommer-zy28hl",
+      "file": "sommer-zy28hl.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c4",
+      "de": "Fertig! Das ist Ihr eigenes Boot. Zeigen Sie es der Mia!",
+      "pt": "Pronto! É o seu próprio barco. Mostre à Mia!"
+    },
+    {
+      "id": "nico-kqbhsd",
+      "file": "nico-kqbhsd.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c3",
+      "de": "Frau Sommer hat meine Kette repariert, in fünf Minuten!",
+      "pt": "A Frau Sommer consertou minha corrente!"
+    },
+    {
+      "id": "nico-1xllgcp",
+      "file": "nico-1xllgcp.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c3",
+      "de": "Jetzt fehlt mir nur noch eine Kiste aus Holz für den Kaffee.",
+      "pt": "Agora preciso de uma caixa de madeira para o café."
+    },
+    {
+      "id": "nico-2lifcn",
+      "file": "nico-2lifcn.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c3",
+      "de": "Herr Meier? Der verkauft Käse, aber Kisten baut er nicht.",
+      "pt": "O Herr Meier? Ele vende queijo, não faz caixas."
+    },
+    {
+      "id": "nico-165k5r2",
+      "file": "nico-165k5r2.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c3",
+      "de": "Der Opa von Lena? Perfekt, den frage ich heute Abend!",
+      "pt": "O avô da Lena? Perfeito, vou perguntar a ele!"
+    },
+    {
+      "id": "nico-s7cy5e",
+      "file": "nico-s7cy5e.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c3",
+      "de": "Gute Idee, in der Weinstube kennen sich alle. Danke!",
+      "pt": "Boa ideia, lá todo mundo se conhece. Valeu!"
+    },
+    {
+      "id": "vogt-5h1pxj",
+      "file": "vogt-5h1pxj.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_c2",
+      "de": "Der junge Nico braucht eine Kiste für seinen Kaffee, habe ich gehört?",
+      "pt": "O Nico precisa de uma caixa para o café?"
+    },
+    {
+      "id": "vogt-505xm5",
+      "file": "vogt-505xm5.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_c2",
+      "de": "Käse? Ich dachte, er braucht eine Kiste aus Holz.",
+      "pt": "Queijo? Achei que fosse uma caixa de madeira."
+    },
+    {
+      "id": "vogt-13m114f",
+      "file": "vogt-13m114f.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_c2",
+      "de": "Das mache ich gern, das ist schnell gemacht. Morgen ist sie fertig.",
+      "pt": "Faço com prazer. Amanhã fica pronta."
+    },
+    {
+      "id": "nico-tq74wi",
+      "file": "nico-tq74wi.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c4",
+      "de": "Schau mal! Mein Fahrrad mit Kaffee ist endlich fertig, mit der Kiste von Herrn Vogt!",
+      "pt": "Olha! Minha bicicleta de café está pronta!"
+    },
+    {
+      "id": "nico-jzp8fc",
+      "file": "nico-jzp8fc.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_c4",
+      "de": "Danke! Der erste Kaffee ist natürlich für dich, ohne dich gäbe es das nicht!",
+      "pt": "Valeu! O primeiro café é seu!"
     },
     {
       "id": "lena-1ge8mf3",

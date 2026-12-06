@@ -43,6 +43,8 @@ export const rpg: RpgCatalog = {
     { id: 'brief-joris', name: 'Brief an Henri', pt: 'carta do Joris para um mestre em Estrasburgo', kind: 'bilhete' },
     { id: 'karte-ana', name: 'Karte von Ana', pt: 'cartão da Ana, a recém-chegada que você recebeu', kind: 'lembranca' },
     { id: 'wanderbuch-stempel-henri', name: 'Tampon · Henri, bouquiniste', pt: 'carimbo do Henri, em Estrasburgo', kind: 'lembranca' },
+    { id: 'mein-schiffle', name: 'Mein eigenes Schiffle', pt: 'o seu próprio barquinho, feito na oficina da Sommer', kind: 'lembranca' },
+    { id: 'kaffee', name: 'Kaffee vom Fahrrad', pt: 'café da bicicleta do Nico', kind: 'comida' },
     { id: 'apfel', name: 'Apfel', pt: 'maçã', kind: 'comida' },
     { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
     { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
