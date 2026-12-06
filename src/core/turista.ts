@@ -90,7 +90,6 @@ export interface PlacaVisivel {
 }
 
 export interface BarcoVisivel {
-  readonly id: number
   readonly posicao: Readonly<Vec>
   readonly direcao: Readonly<Vec>
   readonly movendo: boolean
@@ -152,6 +151,7 @@ export interface ResultadoEncontro {
   classificacao: Classificacao
   motivoClassificacao: string
   persistiuNoSave: boolean
+  objetivoDeclarado: boolean
   flagsFinais: string[]
   flagsPersistidas: string[]
   interrompidoPorGuarda: boolean
@@ -322,7 +322,6 @@ export function construirVisaoJogador(g: Game, historico: readonly FalaVisivel[]
   const barcos: BarcoVisivel[] = s.boats
     .filter(b => !b.checked && boatVisible(g, b))
     .map(b => ({
-      id: b.id,
       posicao: { x: b.pos.x, z: b.pos.z },
       direcao: { x: b.dir.x, z: b.dir.z },
       movendo: b.moving,
@@ -519,7 +518,7 @@ export function verificarPersistenciaNoSave(g: Game, now = DEFAULT_NOW): {
     progresso: { [g.city.id]: rawProgress },
   })
   const restored = migrate(serialized, { defaultLang: g.city.lang, now })
-  const progressoSalvo = restored.progresso[g.city.id] ?? sanitizeCityProgress(rawProgress)
+  const progressoSalvo = sanitizeCityProgress(restored.progresso[g.city.id])
   return { progressoSalvo, flagsPersistidas: [...progressoSalvo.flags] }
 }
 
@@ -534,20 +533,22 @@ function classificarResultadoMundo(
   const flagsInicio = alvo.flagsInicio ?? []
 
   const cumpriuNoEstado = flagsConclusao.length > 0 && flagsConclusao.some(f => s.flags.includes(f))
-  const persistiuObjetivo = flagsConclusao.length > 0 && flagsConclusao.some(f => flagsPersistidas.includes(f))
+  const persistiuObjetivo = flagsConclusao.length > 0 && flagsConclusao.some(f => s.flags.includes(f) && flagsPersistidas.includes(f))
 
+  if (interrompidoPorGuarda || s.phase === 'dialogo') return { resultado: 'errou-sem-concluir', persistiuNoSave: false }
   if (cumpriuNoEstado && persistiuObjetivo) {
     return { resultado: 'cumpriu-objetivo', persistiuNoSave: true }
   }
   if (s.stats.mistakes > 0 || interrompidoPorGuarda) {
     return { resultado: 'errou-sem-concluir', persistiuNoSave: false }
   }
-  const iniciouBarco = g.city.lostItem && alvo.npcId === 'lena' && (s.boat === 'fugindo' || s.boat === 'pego' || s.flags.includes('ajudando'))
+  if (cumpriuNoEstado) return { resultado: 'errou-sem-concluir', persistiuNoSave: false }
+  const iniciouBarco = g.city.lostItem && alvo.npcId === 'lena' && (s.boat === 'pego' || s.flags.includes('ajudando'))
   const iniciouPorFlag = flagsInicio.some(f => s.flags.includes(f))
   if (iniciouBarco || iniciouPorFlag || s.phase === 'regata') {
     return { resultado: 'iniciou-objetivo', persistiuNoSave: false }
   }
-  return { resultado: 'terminou-conversa', persistiuNoSave: persistiuObjetivo }
+  return { resultado: 'terminou-conversa', persistiuNoSave: false }
 }
 
 function criarJogoNovo(city: CityContent, map: MapData, level: Level, opts: OpcoesSimulacao): Game {
@@ -653,10 +654,15 @@ export function simularPrimeiroBotao(
     motivoParada = `não alcançou ${alvo.npcId} dentro do tempo limite`
   }
 
+  if (entrouEmDialogo && g.state.talking !== alvo.npcId) {
+    interrompidoPorGuarda = true
+    motivoParada = 'abriu diálogo de outro NPC'
+  }
+
   // 2) No diálogo, toca sempre visibleChoices(g)[0] com guarda determinística.
   const estadosVistos = new Set<string>()
   let turnos = 0
-  while (g.state.phase === 'dialogo' && turnos < maxTurnos) {
+  while (!interrompidoPorGuarda && g.state.phase === 'dialogo' && turnos < maxTurnos) {
     const cs = visibleChoices(g)
     if (cs.length === 0) {
       interrompidoPorGuarda = true
@@ -696,7 +702,7 @@ export function simularPrimeiroBotao(
   const evidencia = resumirEvidencia(g)
 
   return {
-    id: alvo.id ?? `${city.id}:${alvo.npcId}:${level}:primeiro-botao`,
+    id: alvo.id ?? `${city.id}:${alvo.npcId}:${level}`,
     cidade: city.id,
     nivel: level,
     npc: alvo.npcId,
@@ -707,6 +713,7 @@ export function simularPrimeiroBotao(
     classificacao: 'ok',
     motivoClassificacao: '',
     persistiuNoSave,
+    objetivoDeclarado: alvo.flagsConclusao.length > 0,
     flagsFinais: [...g.state.flags],
     flagsPersistidas,
     interrompidoPorGuarda,
@@ -748,7 +755,14 @@ export function simularSeguePista(
   const estadosDialogo = new Set<string>()
 
   while (g.state.t < maxTempo && turnosDialogo < maxTurnos) {
-    if (g.state.phase === 'dialogo') abriuDialogo = true
+    if (g.state.phase === 'dialogo') {
+      if (g.state.talking !== alvo.npcId) {
+        interrompidoPorGuarda = true
+        motivoParada = 'abriu diálogo de outro NPC'
+        break
+      }
+      abriuDialogo = true
+    }
     registrarFalasHistorico(g, historico, falasVistas)
 
     // Encerra naturalmente ao cumprir objetivo fora de diálogo, chegar em 'fim' ou fechar conversa sem objetivo.
@@ -765,7 +779,8 @@ export function simularSeguePista(
 
     const acao = decisor(visao)
     if (acao.tipo === 'parar') {
-      motivoParada = acao.motivo
+      interrompidoPorGuarda = true
+      motivoParada = acao.motivo ?? 'roteiro interrompido antes de terminar'
       break
     }
 
@@ -838,6 +853,10 @@ export function simularSeguePista(
     step(g, dt)
   }
 
+  if (!abriuDialogo || (g.state.phase === 'dialogo' && turnosDialogo >= maxTurnos)) {
+    interrompidoPorGuarda = true
+    motivoParada ??= 'limite de turnos ou encontro não alcançado'
+  }
   if (g.state.t >= maxTempo && g.state.phase !== 'fim' && !(alvo.flagsConclusao.some(f => g.state.flags.includes(f)))) {
     interrompidoPorGuarda = true
     motivoParada = 'tempo limite da simulação atingido'
@@ -848,7 +867,7 @@ export function simularSeguePista(
   const evidencia = resumirEvidencia(g)
 
   return {
-    id: alvo.id ?? `${city.id}:${alvo.npcId}:${level}:segue-pista`,
+    id: alvo.id ?? `${city.id}:${alvo.npcId}:${level}`,
     cidade: city.id,
     nivel: level,
     npc: alvo.npcId,
@@ -859,6 +878,7 @@ export function simularSeguePista(
     classificacao: 'ok',
     motivoClassificacao: '',
     persistiuNoSave,
+    objetivoDeclarado: alvo.flagsConclusao.length > 0,
     flagsFinais: [...g.state.flags],
     flagsPersistidas,
     interrompidoPorGuarda,
@@ -955,31 +975,39 @@ export function criarDecisorCenarioCurado(cenario: CenarioCuradoDados): DecisorJ
   if (!cenario.exploracao) {
     return criarDecisorPorRegras(cenario.regrasDialogo, cenario.npc)
   }
-  const exp = cenario.exploracao
+  const { exploracao: exp, regrasDialogo, npc: npcId } = cenario
   let conversouPrimeiro = false
   let passouCurva = false
 
   return (visao: VisaoJogador): AcaoJogador => {
     if (visao.fase === 'dialogo') {
-      const acao = avaliarRegrasDialogo(visao, cenario.regrasDialogo)
-      if (!acao) return { tipo: 'parar', motivo: `nenhuma regra casou no diálogo de ${cenario.npc}` }
+      const acao = avaliarRegrasDialogo(visao, regrasDialogo)
+      if (!acao) return { tipo: 'parar', motivo: `nenhuma regra casou no diálogo de ${npcId}` }
       conversouPrimeiro = true
       return acao
     }
     if (visao.fase !== 'explorar') return { tipo: 'parar' }
 
-    const npc = visao.npcsVisiveis.find(n => n.id === cenario.npc)
+    const npc = visao.npcsVisiveis.find(n => n.id === npcId)
     if (!conversouPrimeiro) {
-      if (!npc) return { tipo: 'parar', motivo: `NPC ${cenario.npc} não visível na praça` }
+      if (!npc) return { tipo: 'parar', motivo: `NPC ${npcId} não visível na praça` }
       return { tipo: 'ir-para', destino: { x: npc.posicao.x, z: npc.posicao.z } }
     }
     if (visao.carregando) {
-      if (!npc) return { tipo: 'parar', motivo: `NPC ${cenario.npc} não visível para devolução` }
+      if (!npc) return { tipo: 'parar', motivo: `NPC ${npcId} não visível para devolução` }
       return { tipo: 'ir-para', destino: { x: npc.posicao.x, z: npc.posicao.z } }
     }
 
     // Resgate de barco em movimento sem ler decoy/owner: usa apenas movimento visível e placa da pista.
-    const placaAlvo = visao.placas.find(p => p.texto.toLowerCase().includes(exp.placaDestino.toLowerCase()))
+    const ouvido = visao.historicoFalas.map(f => f.texto).join(' ').toLowerCase()
+    const leuDirecao = ouvido.includes(exp.placaDestino.toLowerCase()) &&
+      (exp.pistasDirecao ?? []).every(p => ouvido.includes(p.toLowerCase()))
+    const placaAlvo = leuDirecao
+      ? visao.placas.find(p => p.texto.toLowerCase().includes(exp.placaDestino.toLowerCase()))
+      : undefined
+    if (visao.nivel === 'B1' && !placaAlvo) {
+      return { tipo: 'parar', motivo: 'direção da pista não foi lida' }
+    }
     const movendoAlcancavel = visao.barcos.find(b => b.alcancavel && b.movendo)
     if (movendoAlcancavel) return { tipo: 'pegar' }
 
@@ -1055,6 +1083,7 @@ export function validarEncomendaDados(raw: unknown): EncomendaDados {
   if (!Array.isArray(obj.cenas) || obj.cenas.length === 0) {
     throw new Error('encomenda de dados: campo "cenas" deve ser array não vazio')
   }
+  const ids = new Set<string>()
   const cenas: CenaDados[] = obj.cenas.map((item, idx) => {
     if (!item || typeof item !== 'object') throw new Error(`cena[${idx}] inválida`)
     const c = item as Record<string, unknown>
@@ -1063,6 +1092,9 @@ export function validarEncomendaDados(raw: unknown): EncomendaDados {
         throw new Error(`cena[${idx}]: campo "${campo}" obrigatório`)
       }
     }
+    const id = (c.id as string).trim()
+    if (ids.has(id)) throw new Error(`cena[${idx}]: id duplicado "${id}"`)
+    ids.add(id)
     if (typeof c.dependeDePista !== 'boolean') {
       throw new Error(`cena[${idx}]: campo "dependeDePista" deve ser booleano`)
     }
@@ -1085,7 +1117,7 @@ export function validarEncomendaDados(raw: unknown): EncomendaDados {
       idioma: (c.idioma as string).trim(),
       npc: (c.npc as string).trim(),
       nomeNpc: typeof c.nomeNpc === 'string' ? c.nomeNpc.trim() : undefined,
-      niveis,
+      niveis: [...new Set(niveis)],
       dialog: c.dialog as Partial<Record<Level, Dialog>>,
       noInicial: (c.noInicial as string).trim(),
       flagConclusao: typeof c.flagConclusao === 'string' && c.flagConclusao.trim() ? c.flagConclusao.trim() : undefined,
@@ -1227,26 +1259,30 @@ export function classificarResultados(lista: readonly ResultadoEncontro[]): Resu
   const tratados = new Set<ResultadoEncontro>()
 
   for (const [chave, itens] of grupos) {
-    const variantes = new Set(itens.map(i => `${i.id}|${i.npc}`))
-    if (variantes.size < 2) continue // precisa de >= 2 variantes contrastantes para gate automático
+    const variantes = new Set(itens.map(i => i.id))
+    if (variantes.size < 2) continue
 
     const primeiros = itens.filter(i => i.estrategia === 'primeiro-botao')
     const pistas = itens.filter(i => i.estrategia === 'segue-pista')
+    const coberturaCompleta = (rs: ResultadoEncontro[]) =>
+      rs.length === variantes.size && [...variantes].every(id => rs.some(r => r.id === id))
+    const resolveu = (r: ResultadoEncontro) =>
+      !r.interrompidoPorGuarda && r.erros === 0 &&
+      (r.resultado === 'cumpriu-objetivo' || (!r.objetivoDeclarado && r.resultado === 'terminou-conversa'))
 
-    const primeiroCumpriuTodasSemErro =
-      primeiros.length >= variantes.size &&
-      primeiros.every(i => i.resultado === 'cumpriu-objetivo' && i.erros === 0)
-    const primeiroErrouAlguma = primeiros.some(i => i.erros > 0 || i.resultado === 'errou-sem-concluir')
-    const pistaResolveuTodas =
-      pistas.length >= variantes.size &&
-      pistas.every(i => i.resultado === 'cumpriu-objetivo' && i.erros === 0)
+    const primeiroCumpriuTodasSemErro = coberturaCompleta(primeiros) && primeiros.every(resolveu)
+    // Uma guarda técnica, sozinha, não comprova que o jogador errou a pista.
+    const primeiroErrouAlguma = primeiros.some(i => i.erros > 0)
+    const pistaResolveuTodas = coberturaCompleta(pistas) && pistas.every(resolveu)
 
-    const passouContrato = !primeiroCumpriuTodasSemErro && primeiroErrouAlguma && pistaResolveuTodas
+    const passouContrato = coberturaCompleta(primeiros) &&
+      !primeiroCumpriuTodasSemErro && primeiroErrouAlguma && pistaResolveuTodas &&
+      primeiros.every(r => !r.interrompidoPorGuarda || r.erros > 0)
     const motivoFalha = primeiroCumpriuTodasSemErro
       ? `regressão (${chave}): primeiro-botao cumpriu todas as variantes contrastantes sem erro`
       : !pistaResolveuTodas
         ? `regressão (${chave}): segue-pista não resolveu todas as variantes contrastantes com 0 erros`
-        : `regressão (${chave}): primeiro-botao não foi barrado em nenhuma variante contrastante`
+        : `regressão (${chave}): primeiro-botao sem cobertura completa ou sem erro real em nenhuma variante contrastante`
 
     for (const item of itens) {
       tratados.add(item)
@@ -1268,10 +1304,12 @@ export function classificarResultados(lista: readonly ResultadoEncontro[]): Resu
     } else {
       item.classificacao = 'ok'
       item.motivoClassificacao = item.resultado === 'terminou-conversa'
-        ? 'conversa livre/despedida concluída normalmente'
+        ? item.objetivoDeclarado ? 'conversa encerrada sem cumprir objetivo declarado' : 'conversa livre/despedida concluída normalmente'
         : item.resultado === 'iniciou-objetivo'
           ? 'apenas iniciou objetivo pendente (não cumpriu sem agir)'
-          : 'encontro verificado sem regressão'
+          : item.resultado === 'errou-sem-concluir'
+            ? 'encontro não concluído (sem contrato contrastante)'
+            : 'encontro verificado sem regressão'
     }
   }
 

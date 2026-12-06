@@ -8,9 +8,13 @@ import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { CENARIOS_CURADOS } from '../content/turista-cenarios.ts'
 import { LEVELS } from './types.ts'
+import { newGame, type Boat } from './game.ts'
 import {
   PROPRIEDADES_GABARITO,
   auditarIsolamentoVisao,
+  classificarResultados,
+  construirVisaoJogador,
+  criarDecisorPorRegras,
   executarCenariosCurados,
   executarEncomendaDados,
   formatarLinhaResultado,
@@ -359,8 +363,152 @@ describe('pureza e formato do relatório', () => {
         status = (err as { status?: number }).status ?? 0
       }
       expect(status).toBe(1)
+      const pistaQuebrada = lerProva()
+      pistaQuebrada.cenas[1].roteiroHumano = [{ quandoFalaContem: ['nur Orangensaft'], escolherTextoContem: 'Einen Apfelsaft' }]
+      writeFileSync(mutPath, JSON.stringify(pistaQuebrada))
+      expect(() => execFileSync(process.execPath, ['scripts/turista.mjs', '--dados', mutPath], { encoding: 'utf8' }))
+        .toThrow(expect.objectContaining({ status: 1 }))
+      expect(() => execFileSync(process.execPath, ['scripts/turista.mjs', '--dados='], { stdio: 'pipe' }))
+        .toThrow(expect.objectContaining({ status: 1 }))
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
+  })
+})
+
+describe('revisão adversarial #57', () => {
+  it('o primeiro botão ignora skill trancada e avança após informação consumida', () => {
+    const dados = lerProva()
+    dados.cenas = [dados.cenas[0]]
+    const cena = dados.cenas[0]
+    const no = cena.dialog.B1!.kiosk_oi
+    no.choices.unshift(
+      { de: 'Trancada', pt: 'Trancada', ok: false, skill: 'ingredientes' },
+      { de: 'Was gibt es?', pt: 'O que tem?', ok: true, info: true, reply: no.lines },
+    )
+    cena.roteiroHumano = [
+      { quandoFalaContem: ['nur Apfelsaft'], escolherTextoContem: 'Was gibt es?' },
+      { quandoFalaContem: ['nur Apfelsaft'], escolherTextoContem: 'Einen Apfelsaft' },
+    ]
+    const views: VisaoJogador[] = []
+    const [primeiro, pista] = executarEncomendaDados(dados, { aoObservarVisao: v => views.push(v) })
+    expect(primeiro).toMatchObject({ resultado: 'cumpriu-objetivo', erros: 0, persistiuNoSave: true })
+    expect(primeiro.evidencia.totalEvidencias).toBe(2)
+    expect(primeiro.flagsPersistidas).toContain('bebida_ok')
+    expect(pista.resultado).toBe('cumpriu-objetivo')
+    const dialogos = views.filter(v => v.fase === 'dialogo')
+    expect(dialogos.map(v => v.opcoes.map(o => o.texto))).toEqual([
+      ['Was gibt es?', 'Einen Apfelsaft, bitte.', 'Einen Orangensaft, bitte.'],
+      ['Einen Apfelsaft, bitte.', 'Einen Orangensaft, bitte.'],
+    ])
+  })
+
+  it('mudar apenas o gabarito não muda o snapshot nem a decisão; muda o resultado real', () => {
+    const dados = lerProva()
+    dados.cenas = [dados.cenas[0]]
+    const snapshots = (d: EncomendaDados) => {
+      const visoes: VisaoJogador[] = []
+      const resultados = executarEncomendaDados(d, { aoObservarVisao: v => {
+        if (v.fase === 'dialogo') visoes.push(v)
+      } })
+      return { visao: visoes[0], pista: resultados[1] }
+    }
+    const antes = snapshots(dados)
+    const c = dados.cenas[0].dialog.B1!.kiosk_oi.choices[0]
+    c.ok = false
+    c.effect = 'fechar'
+    c.set = ['outro']
+    c.next = 'inexistente'
+    c.producoes = []
+    const depois = snapshots(dados)
+    expect(depois.visao).toEqual(antes.visao)
+    const decisor = criarDecisorPorRegras(dados.cenas[0].roteiroHumano!)
+    expect(decisor(depois.visao)).toEqual(decisor(antes.visao))
+    expect(Object.isFrozen(antes.visao)).toBe(true)
+    expect(Object.isFrozen(antes.visao.opcoes)).toBe(true)
+    expect(Object.isFrozen(antes.visao.opcoes[0])).toBe(true)
+    expect(antes.pista.resultado).toBe('cumpriu-objetivo')
+    expect(depois.pista.resultado).toBe('errou-sem-concluir')
+    expect(depois.pista.erros).toBe(1)
+  })
+
+  it('recusa contrato com roteiro ausente, duplicado ou interrompido, sem confundir guarda com erro real', () => {
+    const dados = lerProva()
+    dados.cenas[1].roteiroHumano = []
+    expect(temRegressao(executarEncomendaDados(dados))).toBe(true)
+    const duplicado = lerProva()
+    duplicado.cenas[1].id = duplicado.cenas[0].id
+    expect(() => executarEncomendaDados(duplicado)).toThrow(/id duplicado/)
+    const resultados = executarEncomendaDados(lerProva())
+    const alterados = resultados.map(r => r.estrategia === 'primeiro-botao' && r.erros > 0
+      ? { ...r, erros: 0 } : r)
+    expect(temRegressao(classificarResultados(alterados))).toBe(true)
+    const cortesia = lerProva()
+    cortesia.cenas = [cortesia.cenas[2]]
+    cortesia.cenas[0].roteiroHumano = [{ quandoFalaContem: ['inexistente'], escolherTextoContem: 'x' }]
+    const [primeiro, pista] = executarEncomendaDados(cortesia)
+    expect(primeiro.resultado).toBe('terminou-conversa')
+    expect(pista).toMatchObject({ resultado: 'errou-sem-concluir', interrompidoPorGuarda: true })
+    expect(temRegressao([primeiro, pista])).toBe(false)
+  })
+
+  it('barco projetado não carrega identidade interna nem referência de posição/direção', () => {
+    const { content, map } = world.cities.freiburg
+    const g = newGame(content, map, 'A1')
+    const barco: Boat = { id: 7, s: 42, pos: { ...g.state.player }, dir: { x: 1, z: 0 },
+      moving: true, decoy: false, owner: 'lena' }
+    g.state.boats.push(barco)
+    const antes = construirVisaoJogador(g, [])
+    expect(antes.barcos).toHaveLength(1)
+    expect(antes.barcos[0]).not.toHaveProperty('id')
+    expect(antes.barcos[0].posicao).not.toBe(barco.pos)
+    expect(antes.barcos[0].direcao).not.toBe(barco.dir)
+    expect(Object.isFrozen(antes.barcos[0].posicao)).toBe(true)
+    barco.decoy = true
+    barco.owner = 'jonas'
+    barco.s = 99
+    barco.id = 123
+    expect(construirVisaoJogador(g, [])).toEqual(antes)
+    barco.pos.x += 1
+    expect(antes.barcos[0].posicao.x).not.toBe(barco.pos.x)
+  })
+
+  it('grupo contrastante pode medir conversa sem objetivo, mas desistência não cumpre objetivo declarado', () => {
+    const dados = lerProva()
+    dados.cenas = dados.cenas.slice(0, 2)
+    for (const cena of dados.cenas) {
+      delete cena.flagConclusao
+      for (const escolha of cena.dialog.B1!.kiosk_oi.choices) {
+        if (escolha.ok) escolha.effect = 'fechar'
+        delete escolha.set
+      }
+    }
+    expect(temRegressao(executarEncomendaDados(dados))).toBe(false)
+    dados.cenas[1].dialog.B1!.kiosk_oi.choices.reverse()
+    expect(temRegressao(executarEncomendaDados(dados))).toBe(true)
+    dados.cenas[1].dialog.B1!.kiosk_oi.choices.reverse()
+    dados.cenas[1].flagConclusao = 'bebida_ok'
+    dados.cenas[1].dialog.B1!.kiosk_oi.choices[1].effect = undefined
+    expect(temRegressao(executarEncomendaDados(dados))).toBe(true)
+  })
+
+  it('flag de conclusão transitória não vira objetivo cumprido no save', () => {
+    const dados = lerProva()
+    dados.cenas = [dados.cenas[0]]
+    const cena = dados.cenas[0]
+    cena.flagConclusao = 'ajudando'
+    cena.dialog.B1!.kiosk_oi.choices[0].set = ['ajudando']
+    const [primeiro] = executarEncomendaDados(dados)
+    expect(primeiro.flagsFinais).toContain('ajudando')
+    expect(primeiro.flagsPersistidas).not.toContain('ajudando')
+    expect(primeiro).toMatchObject({ resultado: 'errou-sem-concluir', persistiuNoSave: false })
+  })
+
+  it('a direção B1 da Lena precisa existir no texto efetivamente lido', () => {
+    const copia = structuredClone(world)
+    const lines = copia.cities.freiburg.content.dialog.B1.lena_oi.lines
+    lines.find(l => l.de.includes('Martinstor'))!.de = 'Es ist irgendwo.'
+    const [lena] = executarCenariosCurados(copia, [CENARIOS_CURADOS[0]], ['B1'], { rpg })
+    expect(lena).toMatchObject({ resultado: 'errou-sem-concluir', motivoParada: 'direção da pista não foi lida' })
   })
 })
