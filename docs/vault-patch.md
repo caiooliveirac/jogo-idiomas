@@ -41,11 +41,11 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-05-1-constituicao-validador.md` (≤ 1 KB)
+## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
 ```markdown
-- Estado: revisão #20 + merge `main` (#37) na `mission/14`, `sem-merge`.
-- Mudou: `validar-conteudo.ts` + CLI `npm run validar` no `check`; `docs/constituicao.md` + 5 contratos em `docs/contratos/`; `pedagogia.md`, `peso.mjs`, `CLAUDE.md` e skills atualizados.
-- Verificado: ciclos/flags circulares, imports, contratos/patch/testes citados; CLI com casos negativos e telemetria.
-- Próximo passo: motor de storylets/consequências (Princípios 1–2) tirando `lostItemStep`/`reunionStep` hardcoded de `game.ts`.
-- Pendências: sincronizar este patch no Mac; auditar legado `idiomas` (ElevenLabs/Fable/FSRS/gramática); P-26..P-35 abertas.
+- #47 t3: revisão das duas encomendas por dados; autonomia de main preservada.
+- Pista/ajuda/engano persistem; recompensa única; escuta exige clipe pertinente e modo só áudio.
+- Roteamento pedestre reaproveitado de #46, passagem de prática no replay sem saldo.
+- Provas e ensaio #46: docs/evidencias/issue-47/verificacao.md; dono valida no preview.
+- Pendências: vault real não sincronizado; validar conforto da passagem de prática, arte, toque e fluência (P-26/P-31/P-35).
 ```

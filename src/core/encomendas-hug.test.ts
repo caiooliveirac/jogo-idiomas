@@ -77,7 +77,10 @@ describe('encomenda da padaria da Frau Hug: validação por dados, geometria e a
     ]
     for (const rel of engineFiles) {
       const src = readFileSync(join(process.cwd(), rel), 'utf8')
-      expect(src).not.toMatch(/hug-padaria|embrulho-levar|embrulho-servir|pedido-levar|pedido-servir|bestellzettel-hug|stempelkarte-hug/)
+      // No PR #46, hug-padaria também é ID legado do storylet da compra,
+      // num namespace separado. Não confundir essa dívida preexistente com a encomenda.
+      expect(src).not.toMatch(/embrulho-levar|embrulho-servir|pedido-levar|pedido-servir|bestellzettel-hug|stempelkarte-hug/)
+      if (rel !== 'src/core/game.ts') expect(src).not.toContain('hug-padaria')
     }
   })
 
@@ -426,7 +429,7 @@ describe('pedagogia honesta na padaria: A1, A2, B1, ajuda vs domínio e leitura 
     expect(gSwap.state.profile.de.leitura.exposicao).toBeGreaterThan(1)
   })
 
-  it('honestidade de escuta: nunca credita escuta mudo ou sem áudio real; só credita com evidência real de escuta sem texto', () => {
+  it('honestidade de escuta: nega MP3 inexistente ou mudo e testa contrato de reprodução somente-áudio', () => {
     const realManifest = loadManifestRealClips()
     expect(realManifest.has('hug-encomenda-fake')).toBe(false)
 
@@ -456,16 +459,19 @@ describe('pedagogia honesta na padaria: A1, A2, B1, ajuda vs domínio e leitura 
     expect(gMuted.state.profile.de.escuta.demonstrado).toBe(0)
     expect(gMuted.state.profile.de.leitura.demonstrado).toBe(1)
 
-    // 3. Apenas com evidência real de escuta sem texto em pista e balcão (e som ligado) -> credita escuta
+    // 3. Fixture do contrato somente-áudio, sem alegar reprodução real no jogo.
+    const audioOrder = structuredClone(hugOrder)
+    audioOrder.variants[1].clue.B1.lines[1].audioClipId = 'hug-pista-1'
+    audioOrder.options[1].inspect.B1.audioClipId = 'hug-balcao-1'
     const gListen = newGame(freiburg, freiburgMapa, 'B1', { now: 3000 }, rpg)
-    startOrder(gListen, hugOrder, { variantId: 'pedido-servir' })
-    expect(recordOrderAudioPlayed(gListen, hugOrder, 'clue', 'hug-pista-1', {
+    startOrder(gListen, audioOrder, { variantId: 'pedido-servir' })
+    expect(recordOrderAudioPlayed(gListen, audioOrder, 'clue', 'hug-pista-1', {
       muted: false, availableAudioIds: fakeReady, audioOnly: true,
     })).toBe(true)
-    expect(recordOrderAudioPlayed(gListen, hugOrder, 'counter', 'hug-balcao-1', {
+    expect(recordOrderAudioPlayed(gListen, audioOrder, 'counter', 'hug-balcao-1', {
       muted: false, availableAudioIds: fakeReady, audioOnly: true,
     })).toBe(true)
-    chooseOption(gListen, hugOrder, 'embrulho-servir', { audio: { muted: false, availableAudioIds: fakeReady, audioOnly: true } })
+    chooseOption(gListen, audioOrder, 'embrulho-servir', { audio: { muted: false, availableAudioIds: fakeReady, audioOnly: true } })
     expect(gListen.state.profile.de.escuta.demonstrado).toBe(1)
     expect(gListen.state.profile.de.leitura.demonstrado).toBe(0)
   })

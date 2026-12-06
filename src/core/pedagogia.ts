@@ -231,7 +231,9 @@ export interface OrderProgress {
   chosenOptionId?: string
   clueAssists: Assist[]
   counterAssists: Assist[]
-  audioVerified: { clue?: boolean; counter?: boolean }
+  audioVerified: { clue?: string; counter?: string }
+  /** Texto apresentado antes/depois do clipe invalida a modalidade somente-áudio. */
+  writtenSeen?: { clue?: boolean; counter?: boolean }
   rewarded: { clue?: boolean; counter?: boolean; return?: boolean }
   completedVariants: string[]
   lastWrongOptionId?: string
@@ -750,56 +752,70 @@ function cleanAssistList(raw: unknown): Assist[] {
   return [...new Set(raw.filter((a): a is Assist => typeof a === 'string' && ASSISTS.includes(a as Assist) && a !== 'nenhuma'))]
 }
 
+// Perder metadados de uma tentativa não pode transformá-la em demonstração
+// nem pagar uma etapa outra vez.
 export function normalizeOrderProgress(raw: unknown, fallbackId?: string): OrderProgress | null {
-  if (!raw || typeof raw !== 'object') return null
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
   const o = raw as Record<string, unknown>
-  const orderId = (typeof o.orderId === 'string' && o.orderId.trim()) ? o.orderId.trim() : (fallbackId?.trim() ?? '')
-  if (!orderId) return null
-  const stage: OrderStage = typeof o.stage === 'string' && ORDER_STAGES.includes(o.stage as OrderStage)
-    ? o.stage as OrderStage
-    : 'nao-iniciada'
+  const orderId = fallbackId?.trim() || (typeof o.orderId === 'string' ? o.orderId.trim() : '')
+  if (!orderId || ['__proto__', 'constructor', 'prototype'].includes(orderId)) return null
   const variantId = typeof o.variantId === 'string' ? o.variantId.trim() : ''
-  const rawAudio = o.audioVerified && typeof o.audioVerified === 'object' ? o.audioVerified as Record<string, unknown> : {}
-  const audioVerified: { clue?: boolean; counter?: boolean } = {}
-  if (rawAudio.clue === true) audioVerified.clue = true
-  if (rawAudio.counter === true) audioVerified.counter = true
+  const chosenOptionId = typeof o.chosenOptionId === 'string' ? o.chosenOptionId.trim() : ''
+  const completedVariants = cleanStringList(o.completedVariants)
   const rawRewarded = o.rewarded && typeof o.rewarded === 'object' ? o.rewarded as Record<string, unknown> : {}
-  const rewarded: { clue?: boolean; counter?: boolean; return?: boolean } = {}
-  if (rawRewarded.clue === true) rewarded.clue = true
-  if (rawRewarded.counter === true) rewarded.counter = true
-  if (rawRewarded.return === true) rewarded.return = true
-  const wrongAttempts = Math.max(0, Math.floor(Number(o.wrongAttempts) || 0))
-  const mistakes = Math.max(wrongAttempts, Math.floor(Number(o.mistakes) || 0))
-  const progress: OrderProgress = {
-    orderId,
-    variantId,
-    stage,
-    inspectedOptions: cleanStringList(o.inspectedOptions),
-    clueConsultCount: Math.max(0, Math.floor(Number(o.clueConsultCount) || 0)),
-    wrongAttempts,
-    mistakes,
-    firstTry: o.firstTry === undefined ? wrongAttempts === 0 : Boolean(o.firstTry) && wrongAttempts === 0,
-    deliveredFirstTry: Boolean(o.deliveredFirstTry),
-    clueAssists: cleanAssistList(o.clueAssists),
-    counterAssists: cleanAssistList(o.counterAssists),
-    audioVerified,
-    rewarded,
-    completedVariants: cleanStringList(o.completedVariants),
-    updatedAt: Math.max(0, Number(o.updatedAt) || 0),
+  const validStage = typeof o.stage === 'string' && ORDER_STAGES.includes(o.stage as OrderStage)
+  const stage: OrderStage = validStage
+    ? o.stage as OrderStage
+    : chosenOptionId
+      ? completedVariants.includes(variantId) ? 'concluida' : 'entregue'
+      : variantId ? 'pista-lida' : 'nao-iniciada'
+  const audioVerified: OrderProgress['audioVerified'] = {}
+  const rawAudio = o.audioVerified && typeof o.audioVerified === 'object' ? o.audioVerified as Record<string, unknown> : {}
+  // Booleanos de saves antigos não identificam o clipe efetivamente ouvido.
+  for (const side of ['clue', 'counter'] as const) {
+    const id = rawAudio[side]
+    if (typeof id === 'string' && id.trim()) audioVerified[side] = id.trim()
   }
-  if (typeof o.chosenOptionId === 'string' && o.chosenOptionId.trim()) {
-    progress.chosenOptionId = o.chosenOptionId.trim()
+  const writtenSeen: NonNullable<OrderProgress['writtenSeen']> = {}
+  const rawWritten = o.writtenSeen && typeof o.writtenSeen === 'object' ? o.writtenSeen as Record<string, unknown> : null
+  // Versões antigas desta fatia sempre exibiam texto; não se presume escuta.
+  for (const side of ['clue', 'counter'] as const) {
+    if (rawWritten?.[side] === true || (!rawWritten && stage !== 'nao-iniciada')) writtenSeen[side] = true
+    if (writtenSeen[side]) delete audioVerified[side]
   }
-  if (typeof o.lastWrongOptionId === 'string' && o.lastWrongOptionId.trim()) {
-    progress.lastWrongOptionId = o.lastWrongOptionId.trim()
+  const rewarded: OrderProgress['rewarded'] = {}
+  for (const [i, side] of (['clue', 'counter', 'return'] as const).entries()) {
+    if (rawRewarded[side] === true || ORDER_STAGES.indexOf(stage) > i || completedVariants.length) rewarded[side] = true
   }
-  return progress
+  const count = (v: unknown) => {
+    const n = typeof v === 'number' || typeof v === 'string' ? Number(v) : 0
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0
+  }
+  const lastWrongOptionId = typeof o.lastWrongOptionId === 'string' ? o.lastWrongOptionId.trim() : ''
+  const wrongAttempts = Math.max(count(o.wrongAttempts), count(o.mistakes), lastWrongOptionId ? 1 : 0)
+  const assists = (value: unknown): Assist[] => {
+    const list = cleanAssistList(value)
+    if (stage === 'pista-lida' && (!validStage || !Array.isArray(value) || value.some(a => !ASSISTS.includes(a as Assist)))) {
+      if (!list.includes('escolha-guiada')) list.push('escolha-guiada')
+    }
+    return list
+  }
+  return {
+    orderId, variantId, stage, inspectedOptions: cleanStringList(o.inspectedOptions),
+    clueConsultCount: count(o.clueConsultCount), wrongAttempts, mistakes: wrongAttempts,
+    firstTry: validStage && o.firstTry === true && wrongAttempts === 0,
+    deliveredFirstTry: o.deliveredFirstTry === true && wrongAttempts === 0,
+    clueAssists: assists(o.clueAssists), counterAssists: assists(o.counterAssists),
+    audioVerified, writtenSeen, rewarded, completedVariants, updatedAt: count(o.updatedAt),
+    ...(chosenOptionId ? { chosenOptionId } : {}),
+    ...(lastWrongOptionId ? { lastWrongOptionId } : {}),
+  }
 }
 
 export function normalizeOrdersMap(raw: unknown): Record<string, OrderProgress> {
   const out: Record<string, OrderProgress> = {}
-  if (!raw || typeof raw !== 'object') return out
-  for (const [id, entry] of Object.entries(raw as Record<string, unknown>)) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  for (const [id, entry] of Object.entries(raw)) {
     const clean = normalizeOrderProgress(entry, id)
     if (clean) out[clean.orderId] = clean
   }

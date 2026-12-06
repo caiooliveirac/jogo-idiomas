@@ -118,6 +118,8 @@ export interface OrderTravelPrompt {
   when: 'to-counter' | 'to-return'
   title: string
   summary: string
+  /** Passagem de prática quando o jogador já concluiu um pedido e ficou sem saldo. */
+  replayFareIfBroke?: boolean
 }
 
 export interface OrderDef {
@@ -302,6 +304,7 @@ function defaultProgress(order: OrderDef, variantId: string, now: number): Order
     clueAssists: [],
     counterAssists: [],
     audioVerified: {},
+    writtenSeen: {},
     rewarded: {},
     completedVariants: [],
     updatedAt: now,
@@ -318,6 +321,55 @@ export function getActiveVariant(order: OrderDef, progress?: OrderProgress): Ord
     if (found) return found
   }
   return order.variants[0]
+}
+
+/** Reconcilia campos dependentes do catálogo depois da migração estrutural do save. */
+export function restoreOrders(raw: unknown, orders: readonly OrderDef[]): Record<string, OrderProgress> {
+  const map = normalizeOrdersMap(raw)
+  for (const order of orders) {
+    const progress = map[order.id]
+    if (!progress) continue
+    const resolved = progress.stage === 'entregue' || progress.stage === 'concluida'
+    const variant = order.variants.find(v => v.id === progress.variantId)
+      ?? (resolved ? order.variants.find(v => v.correctOptionId === progress.chosenOptionId) : undefined)
+    if (!variant) {
+      // Sem a pista original, não inventar prova autônoma. Reabre a pista recuperável.
+      progress.variantId = order.variants[0].id
+      if (!resolved) {
+        progress.stage = 'nao-iniciada'
+        addUnique(progress.clueAssists, 'escolha-guiada')
+      }
+      progress.audioVerified = {}
+      progress.firstTry = false
+      progress.deliveredFirstTry = false
+    } else {
+      progress.variantId = variant.id
+    }
+    progress.inspectedOptions = progress.inspectedOptions.filter(id => order.options.some(o => o.id === id))
+    progress.completedVariants = progress.completedVariants.filter(id => order.variants.some(v => v.id === id))
+    if (resolved) {
+      progress.chosenOptionId = getActiveVariant(order, progress).correctOptionId
+      delete progress.lastWrongOptionId
+      if (progress.stage === 'concluida') addUnique(progress.completedVariants, progress.variantId)
+    }
+  }
+  return map
+}
+
+/** Flags históricas de etapas pagas pertencem à cidade correspondente.
+ * Usado também ao restaurar/reiniciar uma visita sem apagar o livro já obtido. */
+export function orderRewardFlags(orders: readonly OrderDef[], progress: Record<string, OrderProgress> | undefined, cityId: string): string[] {
+  const flags = new Set<string>()
+  for (const order of orders) {
+    const p = progress?.[order.id]
+    if (!p) continue
+    for (const stage of ['clue', 'counter', 'return'] as const) {
+      if (p.rewarded[stage] && order[`${stage}Point`].cityId === cityId) {
+        for (const f of order[`${stage}Reward`]?.flags ?? []) flags.add(f)
+      }
+    }
+  }
+  return [...flags]
 }
 
 /**
@@ -346,14 +398,24 @@ export function validateOrderDef(
     if (opts.world && pt.cityId) {
       const city = opts.world.cities[pt.cityId]
       if (!city) errors.push(`${name}.cityId inexistente no mundo: ${pt.cityId}`)
-      else if (Number.isFinite(pt.at?.x) && Number.isFinite(pt.at?.z) && isBlocked(city.map, pt.at)) {
-        errors.push(`${name} não é caminhável em ${pt.cityId} (${pt.at.x}, ${pt.at.z})`)
+      else if (Number.isFinite(pt.at?.x) && Number.isFinite(pt.at?.z)) {
+        if (isBlocked(city.map, pt.at)) errors.push(`${name} não é caminhável em ${pt.cityId} (${pt.at.x}, ${pt.at.z})`)
+        const at = orderPointPosition(pt, city.content, city.map)
+        if (pt.npcId && city.content.npcs.some(n => n.id === pt.npcId)) {
+          req(city.content.npcs.every(n => dist(at, n.at) > TALK_RADIUS + 0.6), `${name} interfere no raio de conversa`)
+        }
       }
     }
   }
   checkPoint('cluePoint', order.cluePoint)
   checkPoint('counterPoint', order.counterPoint)
   checkPoint('returnPoint', order.returnPoint)
+  if (opts.world) {
+    for (const [point, lang] of [[order.cluePoint, order.clueLang], [order.counterPoint, order.counterLang], [order.returnPoint, order.clueLang]] as const) {
+      const city = opts.world.cities[point?.cityId]
+      if (city) req(city.content.lang === lang, `idioma incompatível em ${point.cityId}: ${lang}`)
+    }
+  }
 
   const optionIds = new Set<string>()
   if (!Array.isArray(order.options) || order.options.length !== 2) {
@@ -529,6 +591,19 @@ const DEFAULT_PROP_COLORS: Record<OrderPropKind, string> = {
   vitrine: '#b58450',
 }
 
+/** Ponto físico do móvel. No mundo com moradores, deixa o raio de diálogo
+ * livre para que seja possível escolher o objeto OU conversar com o morador. */
+export function orderPointPosition(point: OrderPoint, city: Pick<CityContent, 'npcs'>, map?: MapData): Vec {
+  if (!point.npcId || !city.npcs.some(n => n.id === point.npcId)) return { ...point.at }
+  for (const radius of [3.6, 4.2, 5, 6]) {
+    for (let i = 0; i < 8; i++) {
+      const at = { x: point.at.x + Math.cos(i * Math.PI / 4) * radius, z: point.at.z + Math.sin(i * Math.PI / 4) * radius }
+      if ((!map || !isBlocked(map, at)) && city.npcs.every(n => dist(at, n.at) > TALK_RADIUS + 0.7)) return at
+    }
+  }
+  return { ...point.at }
+}
+
 /**
  * Projeção genérica dos objetos consultáveis de encomendas na cidade atual para o render 3D e rótulos.
  * Deduplica pontos nas mesmas coordenadas e evita colidir visualmente quando o NPC já está em `city.npcs`.
@@ -545,17 +620,7 @@ export function cityOrderProps(
       if (pt.cityId !== city.id) continue
       if (props.some(existing => dist(existing.at, pt.at) < 0.75)) continue
       const hasNpc = Boolean(pt.npcId && city.npcs.some(n => n.id === pt.npcId))
-      let renderAt: Vec = { ...pt.at }
-      if (hasNpc) {
-        const offsets: Vec[] = [
-          { x: pt.at.x + 1.15, z: pt.at.z },
-          { x: pt.at.x - 1.15, z: pt.at.z },
-          { x: pt.at.x, z: pt.at.z - 1.15 },
-          { x: pt.at.x, z: pt.at.z + 1.15 },
-        ]
-        const free = map ? offsets.find(p => !isBlocked(map, p)) : offsets[0]
-        if (free) renderAt = free
-      }
+      const renderAt = orderPointPosition(pt, city, map)
       props.push({
         key: `${order.id}:${pt.cityId}:${pt.at.x}:${pt.at.z}`,
         orderId: order.id,
@@ -603,7 +668,7 @@ export function nearbyOrderPoint(
       if (pt.cityId !== g.city.id) continue
       if (seenCoords.some(prev => samePoint(prev, pt))) continue
       seenCoords.push(pt)
-      const d = dist(g.state.player, pt.at)
+      const d = dist(g.state.player, orderPointPosition(pt, g.city, g.map))
       if (d <= radius && (!best || d < best.distance)) {
         const mode = resolveOrderViewMode(order, prog, pt)
         best = {
@@ -656,8 +721,7 @@ export function startOrder(
 
   if (existing && existing.stage !== 'nao-iniciada') {
     const variant = getActiveVariant(order, existing)
-    if (g.city.tuning[g.state.level].gloss === 'sempre') addUnique(existing.clueAssists, 'glosa')
-    existing.updatedAt = now
+    recordOrderTextPresented(g, order, 'clue')
     return {
       progress: existing,
       variant,
@@ -668,12 +732,10 @@ export function startOrder(
   }
 
   let chosenVariant: OrderVariant | undefined
-  if (opts.variantId) chosenVariant = order.variants.find(v => v.id === opts.variantId)
-  if (!chosenVariant && existing?.variantId) {
-    chosenVariant = order.variants.find(v => v.id === existing.variantId)
-  }
+  if (existing?.variantId) chosenVariant = order.variants.find(v => v.id === existing.variantId)
+  if (!chosenVariant && opts.variantId) chosenVariant = order.variants.find(v => v.id === opts.variantId)
   if (!chosenVariant) {
-    const idx = opts.seed !== undefined ? Math.abs(Math.floor(opts.seed)) % order.variants.length : 0
+    const idx = Number.isFinite(opts.seed) ? Math.abs(Math.floor(opts.seed!)) % order.variants.length : 0
     chosenVariant = order.variants[idx]
   }
 
@@ -717,7 +779,7 @@ export function recordOrderAssist(
 ) {
   if (assist === 'nenhuma') return
   const prog = g.state.orders[order.id]
-  if (!prog) return
+  if (!prog || prog.stage !== 'pista-lida') return
   const list = stage === 'clue' ? prog.clueAssists : prog.counterAssists
   addUnique(list, assist)
   if (assist === 'glosa') g.state.stats.glossUsed++
@@ -735,6 +797,42 @@ export function revealOrderGloss(g: Game, order: OrderDef, stage: 'clue' | 'coun
   recordOrderAssist(g, order, stage, 'glosa')
 }
 
+/** Registra apoio no momento da apresentação, inclusive se fechar antes de escolher. */
+export function recordOrderTextPresented(g: Game, order: OrderDef, stage: 'clue' | 'counter'): boolean {
+  const prog = getOrderProgress(g, order)
+  if (prog?.stage !== 'pista-lida') return false
+  const list = stage === 'clue' ? prog.clueAssists : prog.counterAssists
+  const before = list.length
+  const hadAudio = Boolean(prog.audioVerified[stage])
+  const written = prog.writtenSeen ??= {}
+  const wasWritten = written[stage] === true
+  written[stage] = true
+  delete prog.audioVerified[stage]
+  if (g.state.level === 'A1' || g.city.tuning[g.state.level].gloss === 'sempre') {
+    addUnique(list, 'glosa')
+    if (stage === 'counter') addUnique(list, 'seta')
+  }
+  if (!wasWritten || hadAudio || list.length !== before) {
+    prog.updatedAt = clock(g)
+    g.state.memoryRevision++
+    return true
+  }
+  return false
+}
+
+function relevantAudioIds(order: OrderDef, progress: OrderProgress, level: Level, stage: 'clue' | 'counter'): string[] {
+  const variant = getActiveVariant(order, progress)
+  const lines = stage === 'clue' ? variant.clue[level].lines
+    : order.options.flatMap(o => [o.inspect[level], level === 'B1' ? o.description : o.caption])
+  return lines.flatMap(l => l.audioClipId ? [l.audioClipId] : [])
+}
+
+function verifiedAudio(g: Game, order: OrderDef, prog: OrderProgress, stage: 'clue' | 'counter', audio?: OrderAudioContext): boolean {
+  const id = prog.audioVerified[stage]
+  return Boolean(id && !prog.writtenSeen?.[stage] && audio?.muted === false && audio.audioOnly === true &&
+    audio.availableAudioIds?.has(id) && relevantAudioIds(order, prog, g.state.level, stage).includes(id))
+}
+
 /**
  * Registra reprodução real de áudio pré-gravado para a etapa.
  * Regra 3 / 10: só autoriza crédito de `escuta` quando o jogo NÃO está mudo,
@@ -749,14 +847,14 @@ export function recordOrderAudioPlayed(
   audio: OrderAudioContext,
 ): boolean {
   const prog = g.state.orders[order.id]
-  if (!prog) return false
-  if (audio.muted) return false
+  if (!prog || prog.stage !== 'pista-lida') return false
+  if (audio.muted || prog.writtenSeen?.[stage]) return false
   if (!clipIdPlayed || !audio.availableAudioIds?.has(clipIdPlayed)) return false
-  if (audio.audioOnly !== true) return false
+  if (audio.audioOnly !== true || !relevantAudioIds(order, prog, g.state.level, stage).includes(clipIdPlayed)) return false
   if (g.city.tuning[g.state.level].gloss === 'sempre') return false
   const assists = stage === 'clue' ? prog.clueAssists : prog.counterAssists
   if (assists.includes('glosa') || assists.includes('painel')) return false
-  prog.audioVerified[stage] = true
+  prog.audioVerified[stage] = clipIdPlayed
   prog.updatedAt = clock(g)
   g.state.memoryRevision++
   return true
@@ -853,10 +951,13 @@ export function consultClue(
 ): ConsultClueResult {
   const prog = g.state.orders[order.id] ?? startOrder(g, order).progress
   const variant = getActiveVariant(order, prog)
-  prog.clueConsultCount++
+  if (prog.stage === 'pista-lida') {
+    prog.clueConsultCount++
+    recordOrderTextPresented(g, order, 'clue')
+  }
   const isAlwaysGloss = g.city.tuning[g.state.level].gloss === 'sempre'
   const assisted = Boolean(opts.revealGloss || isAlwaysGloss)
-  if (assisted) {
+  if (assisted && prog.stage === 'pista-lida') {
     addUnique(prog.clueAssists, 'glosa')
     delete prog.audioVerified.clue
     if (opts.revealGloss) g.state.stats.glossUsed++
@@ -883,10 +984,10 @@ export function inspectOption(
   optionId: string,
   opts: { revealGloss?: boolean } = {},
 ): InspectOptionResult {
-  const prog = g.state.orders[order.id] ?? startOrder(g, order).progress
+  const prog = g.state.orders[order.id] ?? defaultProgress(order, order.variants[0].id, clock(g))
   const option = order.options.find(o => o.id === optionId)
   const level = g.state.level
-  if (!option) {
+  if (!option || prog.stage !== 'pista-lida') {
     return {
       ok: false,
       progress: prog,
@@ -895,6 +996,7 @@ export function inspectOption(
       showDescription: level === 'B1',
     }
   }
+  recordOrderTextPresented(g, order, 'counter')
   addUnique(prog.inspectedOptions, option.id)
   if (g.city.tuning[level].gloss === 'sempre') {
     addUnique(prog.counterAssists, 'glosa')
@@ -1038,7 +1140,7 @@ export function chooseOption(
       ok: false,
       firstTry: wasFirstAttempt,
       assists: prog.counterAssists,
-      audioVerified: Boolean(prog.audioVerified.counter),
+      audioVerified: verifiedAudio(g, order, prog, 'counter', opts.audio),
       muted,
       isA1,
       t: now,
@@ -1063,9 +1165,14 @@ export function chooseOption(
 
   // Escolha correta! Avalia evidência linguística real antes de marcar entregue.
   const firstTry = prog.firstTry && prog.wrongAttempts === 0
-  const blindGuessInB1 = level === 'B1' && prog.inspectedOptions.length === 0 && !prog.audioVerified.counter
-  const clueAssists = [...prog.clueAssists]
-  const counterAssists = [...prog.counterAssists]
+  const clueAudio = verifiedAudio(g, order, prog, 'clue', opts.audio)
+  const counterAudio = verifiedAudio(g, order, prog, 'counter', opts.audio)
+  const blindGuessInB1 = level === 'B1' && !order.options.some(o => prog.inspectedOptions.includes(o.id)) && !counterAudio
+  // Uma decisão cruza as duas pistas: ajuda em qualquer ponta contamina a inferência.
+  const sharedAssists = [...new Set([...prog.clueAssists, ...prog.counterAssists])]
+  if (prog.completedVariants.includes(variant.id)) addUnique(sharedAssists, 'escolha-guiada')
+  const clueAssists = [...sharedAssists]
+  const counterAssists = [...sharedAssists]
   if (blindGuessInB1) {
     addUnique(clueAssists, 'escolha-guiada')
     addUnique(counterAssists, 'escolha-guiada')
@@ -1076,7 +1183,7 @@ export function chooseOption(
 
   if (sameLang) {
     const mergedAssists = [...new Set([...clueAssists, ...counterAssists])]
-    const audioBoth = Boolean(prog.audioVerified.clue && prog.audioVerified.counter)
+    const audioBoth = clueAudio && counterAudio
     const ev = buildStageEvidence({
       challengeId: counterChallengeId,
       lang: order.clueLang,
@@ -1100,7 +1207,7 @@ export function chooseOption(
       ok: true,
       firstTry,
       assists: clueAssists,
-      audioVerified: Boolean(prog.audioVerified.clue),
+      audioVerified: clueAudio,
       muted,
       isA1,
       t: now,
@@ -1114,7 +1221,7 @@ export function chooseOption(
       ok: true,
       firstTry,
       assists: counterAssists,
-      audioVerified: Boolean(prog.audioVerified.counter),
+      audioVerified: counterAudio,
       muted,
       isA1,
       t: now,
@@ -1240,6 +1347,7 @@ export function resetOrderForNextVariant(
   explicitVariantId?: string,
 ): OrderProgress {
   const prev = g.state.orders[order.id]
+  if (prev && prev.stage !== 'concluida') return prev
   const now = clock(g)
   let nextVariant = explicitVariantId
     ? order.variants.find(v => v.id === explicitVariantId)
