@@ -1,0 +1,1341 @@
+commit 1c7bc96e7d9461e3b4b31467f1281148e490f940
+Merge: dcef387 ddaa08a
+Author: QA local <qa@local.invalid>
+
+    Ensaio local: reconcilia encomendas com mundo do PR 46
+
+diff --git a/docs/vault-patch.md b/docs/vault-patch.md
+remerge CONFLICT (content): Merge conflict in docs/vault-patch.md
+index 9e70a07..edae135 100644
+--- a/docs/vault-patch.md
++++ b/docs/vault-patch.md
+@@ -42,15 +42,6 @@ Aceite:
+ - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
+ ```
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
+-```markdown
+-- #47 t3: revisão das duas encomendas por dados; autonomia de main preservada.
+-- Pista/ajuda/engano persistem; recompensa única; escuta exige clipe pertinente e modo só áudio.
+-- Roteamento pedestre reaproveitado de #46, passagem de prática no replay sem saldo.
+-- Provas e ensaio #46: docs/evidencias/issue-47/verificacao.md; dono valida no preview.
+-- Pendências: vault real não sincronizado; validar conforto da passagem de prática, arte, toque e fluência (P-26/P-31/P-35).
+-=======
+ ## `handoffs/2026-12-06-1-revisao-mundo.md` (≤ 1 KB)
+ ```markdown
+ - Estado: #14 integrado; #44 revisou mission/21, ainda sem publicar.
+@@ -58,5 +49,5 @@ Aceite:
+ - Verificado: check/build, prova em 3 níveis e JSON integral.
+ - Próximo: preview #7, agenda 30 dias, densidade/FPS #8.
+ - Pendências: Mac/vault, legado #19, P-26..35.
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++- #47: encomendas, prova e pendências no relatório docs/evidencias/issue-47/verificacao.md.
+ ```
+diff --git a/index.html b/index.html
+remerge CONFLICT (content): Merge conflict in index.html
+index 2e91fde..ca08b9a 100644
+--- a/index.html
++++ b/index.html
+@@ -183,7 +183,6 @@
+   .ficha-missao { background: #fff; border: 2px solid var(--borda); border-radius: 20px; padding: 6px 12px; min-height: 44px; font-size: 13px; }
+   .ficha-missao.destaque { border-color: #c8961e; background: #fff8de; font-weight: 700; }
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+   /* Painel de encomendas orientadas a dados */
+   #encomenda { z-index: 18; }
+   #encomenda .card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow: auto; }
+@@ -221,7 +220,6 @@
+   .encomendas-lista { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+   .encomenda-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
+   .encomenda-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+-=======
+   /* Quadro da Cidade, Guia/FAQ flutuante, Diário, profissões e estação motivada (issues #26, #27, #28) */
+   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+   #guiaBtn { position: fixed; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 8; min-width: 44px; min-height: 44px; background: var(--tinta); color: #fff; border: 2px solid var(--papel); border-radius: 24px; padding: 8px 14px; font-weight: 700; box-shadow: 0 4px 16px rgba(43,36,32,.3); }
+@@ -299,7 +297,6 @@
+   .destino { display: grid; gap: 4px; text-align: left; min-height: 44px; }
+   .destino.com-pista { border-color: var(--acento); background: #fff9f5; }
+   .destino-meta, .destino-pista, .destino-nivel { display: block; font-size: 12px; color: #5a4b3d; }
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ 
+   @media (max-width: 768px), (pointer: coarse) {
+     .alvo-toque { min-height: 44px; min-width: 44px; }
+@@ -311,21 +308,14 @@
+ <body>
+ <canvas id="cena"></canvas>
+ <div id="rotulos"></div>
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="encomendasBtn" class="alvo-toque" hidden aria-label="encomendas">Encomendas</button><button id="missaoBtn" class="alvo-toque" hidden aria-label="previsão das missões">Missões</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
+-=======
+-<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="missaoBtn" class="alvo-toque" hidden aria-label="Quadro da cidade e missões">Quadro</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="encomendasBtn" class="alvo-toque" hidden aria-label="encomendas">Encomendas</button><button id="missaoBtn" class="alvo-toque" hidden aria-label="Quadro da cidade e missões">Quadro</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
+ <div id="avisos"></div>
+ <canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
+ <button id="guiaBtn" class="alvo-toque" hidden aria-label="Abrir Guia, FAQ e Diário">📘 Guia · Diário</button>
+ <div id="ficha" class="tela" hidden></div>
+ <div id="missao" class="tela" hidden></div>
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+ <div id="encomenda" class="tela" hidden></div>
+-=======
+ <div id="guia" class="tela" hidden></div>
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ <div id="vocab-painel" hidden></div>
+ <div id="estacao" hidden></div>
+ <div id="corrida" hidden><i></i><b hidden></b></div>
+diff --git a/src/content/rpg.ts b/src/content/rpg.ts
+remerge CONFLICT (content): Merge conflict in src/content/rpg.ts
+index 3114cf7..5f1aa5f 100644
+--- a/src/content/rpg.ts
++++ b/src/content/rpg.ts
+@@ -18,21 +18,6 @@ export const rpg: RpgCatalog = {
+     { id: 'contradicao', job: 'investigador', level: 2, name: 'Widerspruch', pt: 'Perceber contradição' },
+   ],
+   items: [
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    { id: 'brezel', name: 'Brezel', pt: 'pretzel', kind: 'comida' },
+-    { id: 'laugenstange', name: 'Laugenstange', pt: 'palito de pretzel', kind: 'comida' },
+-    { id: 'nusszopf', name: 'Nusszopf', pt: 'trança de nozes', kind: 'comida' },
+-    { id: 'tuete', name: 'Papiertüte', pt: 'saquinho de papel', kind: 'ferramenta' },
+-    { id: 'schiffle', name: 'Opas Schiffle', pt: 'o barquinho do avô da Lena', kind: 'lembranca' },
+-    { id: 'lenda-baechle', name: 'Die Bächle-Legende', pt: 'a lenda do Bächle', kind: 'lembranca' },
+-    { id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida' },
+-    { id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete' },
+-    { id: 'carta-weber', name: 'Empfehlungsschreiben von Weber', pt: 'carta de recomendação do Herr Weber', kind: 'bilhete' },
+-    { id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca' },
+-    { id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca' },
+-    { id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete' },
+-    { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
+-=======
+     {
+       id: 'brezel', name: 'Brezel', pt: 'pretzel', kind: 'comida',
+       utility: 'Lanche tradicional de Freiburg; pode ser combinado com mel da Floresta Negra na receita de pão temperado.',
+@@ -123,6 +108,7 @@ export const rpg: RpgCatalog = {
+       utility: 'Receita artesanal que combina pão da padaria com mel da região e gera afinidade no momento da fabricação.',
+       routes: ['Fabricar como Gastrônomo ou Viajante combinando pão (Brezel/Laugenstange) e mel (Honig/Waldhonig)'],
+     },
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++    { id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete', utility: 'Pista do embrulho solicitado.', routes: ['Vitrine de encomendas da Bäckerei Hug'] },
++    { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca', utility: 'Lembrança da entrega correta.', routes: ['Retorno da encomenda da Bäckerei Hug'] },
+   ],
+ }
+diff --git a/src/core/encomendas-pr46.test.ts b/src/core/encomendas-pr46.test.ts
+new file mode 100644
+index 0000000..50d8779
+--- /dev/null
++++ b/src/core/encomendas-pr46.test.ts
+@@ -0,0 +1,118 @@
++// Este teste consta somente no ensaio integrado com mission/21.
++import { expect, it } from 'vitest'
++import { ORDERS } from '../content/encomendas/index.ts'
++import { rpg } from '../content/rpg.ts'
++import { world } from '../content/world.ts'
++import { choose, newGame, setNpcFocus, step, visibleChoices, type Game } from './game.ts'
++import { chooseOption, confirmReturn, inspectOption, startOrder } from './encomendas.ts'
++import { resolveNpcNode } from './storylets.ts'
++import { travel } from './world.ts'
++import { captureMemory, loadSavedMemory, serializeSavedMemory } from '../ui/pedagogia-bridge.ts'
++import type { SavedState } from './pedagogia.ts'
++
++const order = ORDERS.find(o => o.id === 'weber-alsacia')!
++function game(cityId: string, mem: SavedState): Game {
++  const city = world.cities[cityId]
++  return newGame(city.content, city.map, 'B1', { ...mem, freeExplore: true, now: 1000 }, rpg)
++}
++function hop(g: Game, mem: SavedState, to: string) {
++  expect(travel(g.state.hero, world, to).ok).toBe(true)
++  captureMemory(mem, g)
++  return game(to, loadSavedMemory(serializeSavedMemory(mem)))
++}
++function focus(g: Game, npcId: string) {
++  setNpcFocus(g, npcId)
++  for (let i = 0; i < 1200 && g.state.phase === 'explorar'; i++) step(g, .05)
++  expect(g.state.phase).toBe('dialogo')
++  expect(g.state.talking).toBe(npcId)
++}
++function chooseWhere(g: Game, pred: (c: ReturnType<typeof visibleChoices>[number]) => boolean) {
++  const c = visibleChoices(g).find(pred)
++  expect(c).toBeDefined()
++  choose(g, c!)
++}
++
++it('catálogo integrado preserva IDs únicos, NPCs e consequências reais de Weber e Henri', () => {
++  for (const [cityId, npcId, challengeId] of [
++    ['freiburg', 'weber', 'freiburg-weber-livro'],
++    ['strasbourg', 'henri', 'strasbourg-henri-livro'],
++  ]) {
++    const c = world.cities[cityId].content
++    expect(c.npcs.filter(n => n.id === npcId)).toHaveLength(1)
++    expect(c.challenges?.filter(ch => ch.id === challengeId)).toHaveLength(1)
++    expect(new Set(c.npcs.map(n => n.id)).size).toBe(c.npcs.length)
++    expect(new Set(c.challenges?.map(ch => ch.id)).size).toBe(c.challenges?.length)
++  }
++  for (const id of ['carta-weber', 'recado-henri', 'livro-alsacia', 'bestellzettel-hug', 'stempelkarte-hug']) {
++    expect(rpg.items.filter(i => i.id === id)).toHaveLength(1)
++  }
++  expect(new Set(rpg.items.map(i => i.id)).size).toBe(rpg.items.length)
++
++  const mem = loadSavedMemory(null)
++  let g = game('freiburg', mem)
++  expect(startOrder(g, order, { variantId: 'pedido-catedral' }).rewardGranted).toBe(true)
++  expect(g.state.completedStorylets).toContain('weber-encomenda')
++  expect(g.state.npcMemory.weber.affinity).toBe(1)
++  expect(g.state.diary.entries.some(e => e.id === 'pista:strasbourg-livro' && !e.resolved)).toBe(true)
++  g = hop(g, mem, 'strasbourg')
++  expect(g.state.orders[order.id].variantId).toBe('pedido-catedral')
++  expect(g.state.flags).toContain('pista:strasbourg-livro')
++  inspectOption(g, order, order.options[1].id)
++  expect(chooseOption(g, order, order.options[1].id).rewardGranted).toBe(true)
++  expect(g.state.completedStorylets).toContain('henri-encontro')
++  expect(g.state.npcMemory.henri.affinity).toBe(1)
++  expect(g.state.flags).toContain('henri')
++  expect(g.state.diary.entries.some(e => e.id === 'pista:freiburg-recado-henri' && !e.resolved)).toBe(true)
++  expect(g.state.hero.collection.filter(id => id === 'recado-henri')).toHaveLength(1)
++  expect(resolveNpcNode(g.state, g.city, 'henri')).toBe('henri_retorno')
++  g = hop(g, mem, 'freiburg')
++  expect(g.state.npcMemory.weber.affinity).toBe(1)
++  expect(g.state.flags).toContain('pista:freiburg-recado-henri')
++  expect(confirmReturn(g, order).rewardGranted).toBe(true)
++  expect(g.state.npcMemory.weber.affinity).toBe(3)
++  expect(g.state.flags).toContain('weber:entregue')
++  expect(g.state.flags).toContain('pista:weber-entregue')
++  expect(resolveNpcNode(g.state, g.city, 'weber')).toBeNull()
++  expect(g.state.diary.entries.find(e => e.id === 'pista:strasbourg-livro')?.resolved).toBe(true)
++  expect(g.state.diary.entries.find(e => e.id === 'pista:freiburg-recado-henri')?.resolved).toBe(true)
++  expect(g.state.hero.items['carta-weber']).toBe(1)
++  expect(g.state.hero.items['livro-alsacia']).toBe(1)
++  expect(g.state.hero.itemProvenance?.['livro-alsacia']?.some(p => p.npc === 'weber')).toBe(true)
++  captureMemory(mem, g)
++  const restored = loadSavedMemory(serializeSavedMemory(mem))
++  expect(restored.orders).toEqual(mem.orders)
++  expect(restored.world).toEqual(mem.world)
++  expect(restored.diary).toEqual(mem.diary)
++  g = game('freiburg', restored)
++  const hero = structuredClone(g.state.hero)
++  expect(confirmReturn(g, order).rewardGranted).toBe(false)
++  expect(chooseOption(g, order, order.options[0].id).rewardGranted).toBe(false)
++  expect(g.state.hero).toEqual(hero)
++})
++
++it('save legado do PR46: diálogo real antes da encomenda não paga os mesmos efeitos duas vezes', () => {
++  const mem = loadSavedMemory(null)
++  let g = game('freiburg', mem)
++  focus(g, 'weber')
++  chooseWhere(g, c => c.ok && c.next === 'weber_carta')
++  chooseWhere(g, c => c.ok && Boolean(c.consequences?.setFlags?.includes('weber:feito')))
++  expect(g.state.hero.items['carta-weber']).toBe(1)
++  expect(startOrder(g, order).rewardGranted).toBe(false)
++  g = hop(g, mem, 'strasbourg')
++  focus(g, 'henri')
++  chooseWhere(g, c => c.ok && c.next === 'henri_livro')
++  chooseWhere(g, c => c.ok && Boolean(c.set?.includes('pista:freiburg-recado-henri')))
++  const before = structuredClone(g.state.hero)
++  inspectOption(g, order, order.options[0].id)
++  expect(chooseOption(g, order, order.options[0].id).rewardGranted).toBe(false)
++  expect(g.state.hero).toEqual(before)
++  g = hop(g, mem, 'freiburg')
++  focus(g, 'weber')
++  chooseWhere(g, c => c.ok && Boolean(c.set?.includes('weber:entregue')))
++  const beforeReturn = structuredClone(g.state.hero)
++  expect(confirmReturn(g, order).rewardGranted).toBe(false)
++  expect(g.state.hero).toEqual(beforeReturn)
++  expect(g.state.hero.items['livro-alsacia']).toBe(1)
++  expect(g.state.hero.items['carta-weber']).toBe(1)
++  expect(g.state.hero.collection.filter(id => id === 'recado-henri')).toHaveLength(1)
++})
+diff --git a/src/core/encomendas.ts b/src/core/encomendas.ts
+index b7f85a1..76827c5 100644
+--- a/src/core/encomendas.ts
++++ b/src/core/encomendas.ts
+@@ -1,14 +1,16 @@
+ // Motor genérico de encomendas orientado a dados (sem DOM, three.js ou áudio).
+ // Regras 2, 3, 4, 9 e 10: zero hardcoding de personagem ou ID de encomenda.
+ // Suporta encomendas entre cidades (ex.: Freiburg ↔ Strasbourg) e na mesma cidade.
+-import { award, TALK_RADIUS, type Game } from './game.ts'
++import { award, recordDialogCluesInDiary, TALK_RADIUS, type Game } from './game.ts'
+ import { dist, isBlocked, type MapData } from './map.ts'
+ import {
+   applyEvidenceByLang, CHALLENGE_SCHEMA, normalizeOrderProgress, normalizeOrdersMap, ORDER_STAGES,
+   type Assist, type ChallengeDef, type Evidence, type OrderProgress, type OrderStage,
+ } from './pedagogia.ts'
++import { applyStoryletConsequences } from './storylets.ts'
++import { resolveDiaryEntry } from './diario.ts'
+ import type { Reward, RpgCatalog } from './rpg.ts'
+-import { LEVELS, type CityContent, type Level, type Vec, type Word } from './types.ts'
++import { LEVELS, type CityContent, type Choice, type Level, type Vec, type Word } from './types.ts'
+ import { review, saveWord, type VocabEntry } from './vocab.ts'
+ import type { WorldDef } from './world.ts'
+ 
+@@ -268,8 +270,22 @@ function applyEvidenceToGame(g: Game, ev: Evidence) {
+   g.state.memoryRevision++
+ }
+ 
++// Ponte de integração #46: reutiliza a consequência já declarada pelo
++// morador quando o guard de unicidade identifica a mesma entrega. Não roda
++// um segundo diálogo nem registra uma evidência adicional.
++function compatibleChoice(g: Game, order: OrderDef, stage: 'clue' | 'counter' | 'return', effect: OrderStageEffect): Choice | undefined {
++  const point = order[`${stage}Point`]
++  const guard = effect.alreadyRewardedIfFlag
++  if (!guard || !point.npcId || g.city.id !== point.cityId) return
++  const nodes = g.city.storylets?.filter(st => st.npcId === point.npcId).flatMap(st => st.nodes ?? [st.entryNode]) ?? []
++  return nodes.flatMap(id => g.city.dialog[g.state.level][id]?.choices ?? []).find(choice =>
++    choice.ok && [...(choice.set ?? []), ...(choice.consequences?.setFlags ?? [])].includes(guard) &&
++    Boolean(choice.reward || choice.consequences?.reward))
++}
++
+ function applyStageEffect(
+   g: Game,
++  order: OrderDef,
+   progress: OrderProgress,
+   stageKey: 'clue' | 'counter' | 'return',
+   effect?: OrderStageEffect,
+@@ -278,7 +294,22 @@ function applyStageEffect(
+   const alreadyFlagged = Boolean(effect.alreadyRewardedIfFlag && g.state.flags.includes(effect.alreadyRewardedIfFlag))
+   let granted = false
+   if (!progress.rewarded[stageKey] && !alreadyFlagged && effect.reward) {
+-    award(g, effect.reward)
++    const choice = compatibleChoice(g, order, stageKey, effect)
++    const point = order[`${stageKey}Point`]
++    const reward = choice?.consequences?.reward ?? choice?.reward
++    award(g, { ...effect.reward, ...reward, ...((effect.reward.item || effect.reward.collect) ? {
++      provenance: reward?.provenance ?? { city: g.city.id, npc: point.npcId, story: order.title },
++    } : {}) })
++    if (choice) {
++      for (const f of choice.set ?? []) setFlag(g, f)
++      if (choice.consequences) {
++        applyStoryletConsequences(g.state, g.state.hero, g.rpg, {
++          ...choice, consequences: { ...choice.consequences, reward: undefined },
++        }, point.npcId)
++      }
++      recordDialogCluesInDiary(g, choice, point.npcId ?? null)
++      for (const clue of choice.consequences?.resolveClues ?? []) g.state.diary = resolveDiaryEntry(g.state.diary, clue)
++    }
+     granted = true
+   }
+   progress.rewarded[stageKey] = true
+@@ -756,7 +787,7 @@ export function startOrder(
+   }
+ 
+   g.state.orders[order.id] = prog
+-  const rewardGranted = applyStageEffect(g, prog, 'clue', order.clueReward)
++  const rewardGranted = applyStageEffect(g, order, prog, 'clue', order.clueReward)
+   g.state.memoryRevision++
+ 
+   return {
+@@ -1240,7 +1271,7 @@ export function chooseOption(
+   delete prog.lastWrongOptionId
+   prog.updatedAt = now
+ 
+-  const rewardGranted = applyStageEffect(g, prog, 'counter', order.counterReward)
++  const rewardGranted = applyStageEffect(g, order, prog, 'counter', order.counterReward)
+   logOnce(
+     g,
+     firstTry
+@@ -1320,7 +1351,7 @@ export function confirmReturn(g: Game, order: OrderDef): ConfirmReturnResult {
+   prog.stage = 'concluida'
+   addUnique(prog.completedVariants, variant.id)
+   prog.updatedAt = clock(g)
+-  const rewardGranted = applyStageEffect(g, prog, 'return', order.returnReward)
++  const rewardGranted = applyStageEffect(g, order, prog, 'return', order.returnReward)
+   logOnce(g, `Concluiu a encomenda "${order.title}" (${variant.summary}).`)
+   g.state.memoryRevision++
+ 
+diff --git a/src/core/game.ts b/src/core/game.ts
+remerge CONFLICT (content): Merge conflict in src/core/game.ts
+index 3f9ffed..c649182 100644
+--- a/src/core/game.ts
++++ b/src/core/game.ts
+@@ -44,10 +44,7 @@ export interface State {
+   t: number
+   player: Vec
+   target: Vec | null
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-=======
+   /** Trechos caminháveis até um destino explícito. */
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+   route: Vec[]
+   lena: Vec
+   hugWork: number
+@@ -97,10 +94,6 @@ export interface State {
+   memoryRevision: number
+   /** Palavras explicitamente salvas por desafio nesta sessão. */
+   savedByChallenge: Record<string, string[]>
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
+-  orders: Record<string, OrderProgress>
+-=======
+   /** Memória persistível por NPC (afinidade, tags, desconto/preço, pistas, concluídos). */
+   npcMemory: Record<string, NpcMemory>
+   /** IDs de storylets concluídos nesta cidade. */
+@@ -116,7 +109,8 @@ export interface State {
+   /** Último feedback de ação real de profissão no diálogo ativo. */
+   lastProfessionResult: ProfessionActionResult | null
+   purchaseError: string | null
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
++  orders: Record<string, OrderProgress>
+ }
+ 
+ export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
+@@ -132,12 +126,6 @@ export interface Memory {
+   lex?: Lex
+   /** Progresso persistido desta cidade (flags duráveis, barco, evidências e palavras salvas). */
+   progress?: CityProgress
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  /** Pistas narrativas duráveis trazidas de outras cidades. */
+-  progresso?: Record<string, CityProgress>
+-  /** Progresso persistido das encomendas entre cidades e sessões. */
+-  orders?: Record<string, OrderProgress>
+-=======
+   /** Mapa de progresso por cidade (compatível ao espalhar SavedState). */
+   progresso?: Record<string, CityProgress>
+   /** Progresso salvo de storylets e memória por NPC por cidade. */
+@@ -146,7 +134,8 @@ export interface Memory {
+   diary?: DiaryStore
+   /** Em sessão humana, impede encerramento forçado em #fim após uma interação. */
+   freeExplore?: boolean
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  /** Encomendas persistidas entre cidades. */
++  orders?: Record<string, OrderProgress>
+   /** Timestamp base em ms para determinismo em testes. */
+   now?: number
+ }
+@@ -164,17 +153,6 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
+     : memory.lex
+       ? lexToVocab(memory.lex, lang, city.lexicon, clockBase)
+       : emptyVocabStore()
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  const progress = memory.progress ? sanitizeCityProgress(memory.progress) : memory.progresso?.[city.id] ? sanitizeCityProgress(memory.progresso[city.id]) : null
+-  const flags: string[] = progress ? [...progress.flags] : []
+-  const addFlag = (f: string) => { if (!flags.includes(f)) flags.push(f) }
+-  for (const [id, other] of Object.entries(memory.progresso ?? {})) {
+-    if (id !== city.id) for (const f of sanitizeCityProgress(other).flags) if (f.startsWith('pista:')) addFlag(f)
+-  }
+-  if (memory.lenaAmiga) addFlag('amiga')
+-
+-  let boat: BoatEvent = 'antes'
+-=======
+   const cityKey = city.id.trim().toLowerCase()
+   const progress = memory.progress
+     ? sanitizeCityProgress(memory.progress)
+@@ -234,7 +212,6 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
+     const i = flags.indexOf('rennen_aberto')
+     if (i >= 0) flags.splice(i, 1)
+   }
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+   let lena: Vec = { ...map.anchors.lena }
+   if (boatDone) {
+     addFlag('devolvido')
+@@ -253,11 +230,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
+   const savedByChallenge: Record<string, string[]> = progress
+     ? Object.fromEntries(Object.entries(progress.savedByChallenge).map(([k, v]) => [k, [...v]]))
+     : {}
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+   const orders = normalizeOrdersMap(memory.orders)
+-
+-  return {
+-=======
+   const challengeAssists: Record<string, Assist[]> = {}
+   for (const src of [savedCity?.challengeAssists, progress?.challengeAssists]) {
+     if (!src) continue
+@@ -266,28 +239,19 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
+     }
+   }
+   const g: Game = {
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+     city, map, rpg,
+     path: city.lostItem ? [start, ...map.water.slice(1), ...map.branchOk.slice(1)] : [],
+     racePath: city.lostItem ? [{ x: start.x + 4, z: start.z }, ...map.water.slice(1)] : [],
+     state: {
+       level, phase: 'explorar', t: 0,
+       player: { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-      boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
+-      boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
+-      stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
+-      lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
+-      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
+-=======
+       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
+       boats: [], carrying: boatCaught, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
+       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
+       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
+-      evidence, profile, vocab, nodeAssists: [], challengeAssists, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge,
++      evidence, profile, vocab, nodeAssists: [], challengeAssists, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
+       npcMemory, completedStorylets, activeNpcFocus: null,
+       diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null,
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+     },
+   }
+   if (boat === 'fugindo') {
+@@ -521,7 +485,7 @@ function recordClue(g: Game, id: string, npcId: string | null, detail: string) {
+   }, clock(s))
+ }
+ 
+-function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string | null) {
++export function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string | null) {
+   const clues = new Set<string>()
+   for (const f of [...(choice.set ?? []), ...(choice.consequences?.setFlags ?? [])]) if (f.startsWith('pista:')) clues.add(f)
+   for (const c of choice.consequences?.clues ?? []) clues.add(c.startsWith('pista:') ? c : `pista:${c}`)
+@@ -904,8 +868,6 @@ export function setTarget(g: Game, p: Vec | null) {
+   if (s.phase === 'explorar' || s.phase === 'regata') { s.target = p; s.route = [] }
+ }
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-=======
+ /** Define o NPC em foco (a partir do quadro de escolhas); opcionalmente inicia caminhada até ele. */
+ export function setNpcFocus(g: Game, npcId: string | null, walk = true) {
+   const s = g.state
+@@ -920,15 +882,12 @@ export function setNpcFocus(g: Game, npcId: string | null, walk = true) {
+   }
+ }
+ 
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ /** Caminhada até um destino indicado por um painel, contornando obstáculos. */
+ export function walkTo(g: Game, target: Vec) {
+   if (g.state.phase !== 'explorar') return
+   const route = walkingRoute(g.map, g.state.player, target)
+   g.state.target = route.shift() ?? null
+   g.state.route = route
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-=======
+ }
+ 
+ /** Resolve referências do diário/FAQ contra NPCs e locais reais da cidade. */
+@@ -1024,7 +983,6 @@ export function triggerProfessionAction(g: Game, actionId: string, npcId: string
+   s.lastProfessionResult = res
+   s.memoryRevision++
+   return res
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ }
+ 
+ export function nudge(g: Game, dir: Vec, dt: number) {
+@@ -1034,10 +992,7 @@ export function nudge(g: Game, dir: Vec, dt: number) {
+   if (!L) return
+   s.target = null
+   s.route = []
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-=======
+   s.activeNpcFocus = null
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+   s.player = moveToward(g.map, s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, PLAYER_SPEED * dt)
+ }
+ 
+diff --git a/src/core/pedagogia.ts b/src/core/pedagogia.ts
+remerge CONFLICT (content): Merge conflict in src/core/pedagogia.ts
+index 73de334..de28b53 100644
+--- a/src/core/pedagogia.ts
++++ b/src/core/pedagogia.ts
+@@ -262,15 +262,12 @@ export interface SavedState {
+   vocab: VocabStore
+   interesses: string[]
+   progresso: Record<string, CityProgress>
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
+-  orders?: Record<string, OrderProgress>
+-=======
+   /** Progresso persistido de storylets e memória por NPC por cidade. */
+   world?: Record<string, StoryletCityProgress>
+   /** Diário persistido de pistas, encaminhamentos e motivos de viagem. */
+   diary?: DiaryStore
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
++  orders?: Record<string, OrderProgress>
+ }
+ 
+ export interface SaveInput {
+@@ -283,12 +280,9 @@ export interface SaveInput {
+   vocab?: VocabStore
+   interesses?: string[]
+   progresso?: Record<string, CityProgress>
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  orders?: Record<string, OrderProgress>
+-=======
+   world?: Record<string, StoryletCityProgress>
+   diary?: DiaryStore
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  orders?: Record<string, OrderProgress>
+ }
+ 
+ export interface MigrateOptions {
+@@ -877,12 +871,9 @@ export function saveV(input: SaveInput): string {
+   const lex = input.lex ? { ...input.lex } : vocabToLex(vocab)
+   const level = typeof input.level === 'string' && LEVELS.includes(input.level) ? input.level : undefined
+   const progresso = normalizeProgressMap(input.progresso)
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
+-=======
+   const world = input.world ? normalizeWorldProgress(input.world) : {}
+   const diary = input.diary ? normalizeDiary(input.diary) : null
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
+   const payload: SavedState = {
+     v: SAVE_VERSION,
+     visitas: Math.max(0, Math.floor(Number(input.visitas) || 0)),
+@@ -894,12 +885,9 @@ export function saveV(input: SaveInput): string {
+     vocab,
+     interesses: [...new Set((input.interesses ?? []).map(i => i.trim().toLowerCase()).filter(Boolean))],
+     progresso,
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    ...(Object.keys(orders).length > 0 ? { orders } : {}),
+-=======
+     ...(Object.keys(world).length > 0 ? { world } : {}),
+     ...(diary && diary.entries.length > 0 ? { diary } : {}),
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++    ...(Object.keys(orders).length > 0 ? { orders } : {}),
+   }
+   return JSON.stringify(payload)
+ }
+@@ -1009,11 +997,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
+     }
+     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
+     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...ordersField }
+-=======
+-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...diaryField }
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...diaryField, ...ordersField }
+   }
+ 
+   const vocab = obj.vocab
+@@ -1022,9 +1006,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
+   const profile = normalizeProfiles(obj.profile)
+   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...ordersField }
+-=======
+-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...diaryField }
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...diaryField, ...ordersField }
+ }
+diff --git a/src/core/validar-conteudo.ts b/src/core/validar-conteudo.ts
+remerge CONFLICT (content): Merge conflict in src/core/validar-conteudo.ts
+index e24f93f..b03a5db 100644
+--- a/src/core/validar-conteudo.ts
++++ b/src/core/validar-conteudo.ts
+@@ -75,42 +75,11 @@ export function findPaidApiReferences(source: string): string[] {
+ 
+ /** Auditoria estática compartilhada: permite JSON e exatamente os loaders puros do core. */
+ export function validateContentPurity(fileName: string, source: string): ValidationIssue[] {
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  const issues: ValidationIssue[] = []
+-  const scope = `content:${fileName}`
+-  const stripped = source.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g,
+-    (match, literal) => literal ? match : ' ')
+-  const modules = /\b(?:import|export)\s*(?:(type)\s+)?([^;'"`]*?\bfrom\s*|\s*)(['"])([^'"]+)\3/g
+-  for (const match of stripped.matchAll(modules)) {
+-    const [, typeOnly, clause, , target] = match
+-    const local = /^\.\/(?!\.\.)[\w/-]+\.(?:ts|json)$/.test(target) && !target.includes('/../')
+-    const core = /^(?:\.\.\/){1,2}core\/[\w-]+\.ts$/.test(target)
+-    const schema = (target === '../core/pedagogia.ts' || target === '../../core/pedagogia.ts') &&
+-      /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
+-    if (!local && !(core && (typeOnly || schema))) {
+-      issues.push({ scope, code: core ? 'content-core-runtime-import' : 'content-impure-import', message: `importação proibida: ${target}` })
+-    }
+-  }
+-  const code = stripped.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ')
+-  if (/\b(?:import\s*\(|require\s*\()/.test(code)) {
+-    issues.push({ scope, code: 'content-impure-import', message: 'importação dinâmica/require proibida em conteúdo' })
+-  }
+-  const forbiddenGlobals = code.match(FORBIDDEN_CONTENT_GLOBALS_RE)
+-  if (forbiddenGlobals?.length) {
+-    issues.push({ scope, code: 'content-dom-or-net', message: `API proibida: ${[...new Set(forbiddenGlobals)].join(', ')}` })
+-  }
+-  const paid = findPaidApiReferences(source)
+-  for (const host of paid) {
+-    issues.push({ scope, code: 'paid-api-in-content', message: `referência a API paga proibida em conteúdo: ${host}` })
+-  }
+-  return issues
+-=======
+   return validateModuleBoundary(fileName, source, 'content').map(i => ({
+     scope: `content:${fileName}`,
+     code: i.code === 'paid-api' ? 'paid-api-in-content' : i.code === 'impure-global' ? 'content-dom-or-net' : 'content-impure-import',
+     message: i.message,
+   }))
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ }
+ 
+ function normalizeAudioIds(files: Iterable<string> | undefined): Set<string> {
+diff --git a/src/core/validar-entrega.test.ts b/src/core/validar-entrega.test.ts
+remerge CONFLICT (content): Merge conflict in src/core/validar-entrega.test.ts
+index b1f5b16..e02c2f5 100644
+--- a/src/core/validar-entrega.test.ts
++++ b/src/core/validar-entrega.test.ts
+@@ -33,8 +33,7 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
+     mutate('docs/vault-patch.md', '\n`game.test.ts › teste inexistente`\n', 'teste não encontrado')
+     mutate('docs/contratos/npc-knowledge.md', '\n`game.test.ts › teste inexistente`\n', 'teste não encontrado')
+     mutate('src/content/world.ts', "\nimport '../ui/hud.ts'\n", 'content-impure-import')
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    mutate('src/core/clip.ts', '\n// https://' + ['api', 'openai', 'com'].join('.') + '\n', 'paid-api')
++    mutate('src/core/clip.ts', '\n// https://' + ['api', ['open', 'ai'].join(''), 'com'].join('.') + '\n', 'paid-api')
+     const orderFile = join(root, 'src/content/encomendas/hug-padaria.json')
+     const originalOrder = readFileSync(orderFile, 'utf8')
+     const invalidOrder = JSON.parse(originalOrder)
+@@ -44,9 +43,6 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
+     expect(invalid.status).toBe(1)
+     expect(invalid.stdout).toContain('[order] hug-padaria: nenhuma variante aponta')
+     writeFileSync(orderFile, originalOrder)
+-=======
+-    mutate('src/core/clip.ts', '\n// https://' + ['api', ['open', 'ai'].join(''), 'com'].join('.') + '\n', 'paid-api')
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+     const patch = join(root, 'docs/vault-patch.md')
+     const originalPatch = readFileSync(patch, 'utf8')
+     const oversizedBlock = originalPatch.replace(/(## `specs\/pedagogia.md`[^\n]*\n```markdown\n)[\s\S]*?(?=^```)/m, '$1' + 'x'.repeat(1700) + '\n')
+diff --git a/src/core/world.ts b/src/core/world.ts
+index bbd09af..3b17136 100644
+--- a/src/core/world.ts
++++ b/src/core/world.ts
+@@ -117,7 +117,7 @@ export function travel(h: Hero, w: WorldDef, to: string, practiceFare = false):
+   if (!courtesy) h.money -= d.price
+   recordItemProvenance(h, 'bilhete-trem', {
+     city: h.city,
+-    story: courtesy ? `Retorno de cortesia de trem para ${to}` : `Viagem de trem para ${to}`,
++    story: courtesy ? (d.returnIfBroke ? `Retorno de cortesia de trem para ${to}` : `Passagem de prática para ${to}`) : `Viagem de trem para ${to}`,
+   })
+   h.city = to
+   return { ok: true, events: [{ kind: 'money', text: courtesy ? (d.returnIfBroke ? 'Retorno de cortesia (sem saldo para o bilhete)' : 'Passagem de prática da encomenda') : `−${fmtMoney(d.price)} (bilhete)` }] }
+diff --git a/src/main.ts b/src/main.ts
+remerge CONFLICT (content): Merge conflict in src/main.ts
+index 009620e..0f65fdb 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,22 +1,17 @@
+ // Entrada da página: liga núcleo, render, interface, pedagogia, guia/diário, quadro da cidade e áudio.
+ // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
+ import { world } from './content/world.ts'
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-import { ORDERS } from './content/encomendas/index.ts'
+-import { stationPanel } from './ui/trem.ts'
+-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, type Game } from './core/game.ts'
+-import {
+-  activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
+-  revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
+-} from './core/encomendas.ts'
+-=======
+ import { expandClueAliases } from './core/storylets.ts'
+ import { stationPanel } from './ui/trem.ts'
+ import {
+   CANONICAL_KNOWLEDGE, activeChallenge, consultWord, grab, newGame, leaveConversation, navigateToReference, npcPos, nudge, saveWordInGame,
+   setNpcFocus, setTarget, step, useGloss, walkTo, type Game,
+ } from './core/game.ts'
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++import { ORDERS } from './content/encomendas/index.ts'
++import {
++  activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
++  revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
++} from './core/encomendas.ts'
+ import { botTick } from './core/bot.ts'
+ import { LEVELS, type Level } from './core/types.ts'
+ import { createView, type SceneStats } from './render/scene.ts'
+@@ -35,16 +30,12 @@ import {
+   suggestedReason, type ChoiceReason,
+ } from './ui/pedagogia-bridge.ts'
+ import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
+-import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
+-=======
+ import { createGuideController, type GuideTab } from './ui/guia.ts'
+ import {
+   renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
+   type CityBoardFilterMode,
+ } from './ui/missao.ts'
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
+ import { memoryStorage } from './ui/memoria.ts'
+ import { isGameWorkerScope } from './ui/cache.ts'
+ 
+@@ -98,10 +89,8 @@ const currentOrderProps = cityOrderProps(ORDERS, city, cityMap)
+ const view = createView(canvas, cityMap, city, currentOrderProps)
+ const idle = newGame(city, cityMap, 'A1')
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+ let activeOrderVocab: { order: OrderDef; stage: 'clue' | 'counter' } | null = null
+ 
+-=======
+ let boardFilterMode: CityBoardFilterMode = 'todos'
+ let boardFilterValue = ''
+ 
+@@ -146,7 +135,6 @@ const guideCtrl = createGuideController({
+     return g ? g.state.clockBase + Math.round(g.state.t * 1000) : Date.now()
+   },
+ })
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ const vocabCtrl = createVocabController({
+   container: document.querySelector('#vocab-painel') as HTMLElement,
+   onPlayAudio: line => { playLine(line) },
+@@ -184,17 +172,13 @@ const vocabCtrl = createVocabController({
+ function openVocab(req: OpenVocabRequest & { order?: OrderDef; orderStage?: 'clue' | 'counter' }) {
+   const g = ref.current
+   if (!g) return
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+   activeOrderVocab = req.order ? { order: req.order, stage: req.orderStage ?? 'clue' } : null
+   // Se a fala atual não foi gravada, procura somente entre clipes reais existentes.
+-=======
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+   const audio = req.line && hasAudio(req.line) ? req.line
+     : (!req.order ? lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line : undefined)
+   vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)) })
+ }
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+ const orderCtrl = createOrderController({
+   container: document.querySelector('#encomenda') as HTMLElement,
+   orders: ORDERS,
+@@ -214,32 +198,29 @@ const orderCtrl = createOrderController({
+     }
+     return out
+   },
+-  onPersist: () => saveState(ref.current),
++  onPersist: () => { saveState(ref.current); updateGuideBadge() },
+   onWalkTo: point => {
+     const g = ref.current
+-    if (g && g.state.phase === 'explorar') walkTo(g, point)
++    if (g && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, point) }
+   },
+   onWalkToStation: () => {
+     const g = ref.current
+     const st = g?.map.stations?.[0]
+-    if (g && st && g.state.phase === 'explorar') walkTo(g, st.at)
++    if (g && st && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, st.at) }
+   },
+   onOpenVocab: openVocab,
+ })
+ 
+-function wireVocabTargetsIn(container: HTMLElement, g: Game, challengeId: string, retrospectivo = false) {
+-=======
+ function overlayOpen() {
+   return !(document.querySelector('#inicio') as HTMLElement).hidden ||
+     !(document.querySelector('#fim') as HTMLElement).hidden ||
+     !(document.querySelector('#ficha') as HTMLElement).hidden ||
+     !(document.querySelector('#missao') as HTMLElement).hidden ||
+     guideCtrl.isOpen() ||
+-    vocabCtrl.isOpen()
++    vocabCtrl.isOpen() || orderCtrl.isOpen()
+ }
+ 
+ function bindCardVocab(container: HTMLElement, g: Game, fonte: 'quest' | 'desafio', challengeId: string, retrospectivo = false) {
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+   const gloss = g.city.tuning[g.state.level].gloss
+   container.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
+     const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+@@ -258,6 +239,44 @@ function focusAndWalk(g: Game, npcId: string) {
+   setNpcFocus(g, npcId, true)
+ }
+ 
++function bindOrderList(el: HTMLElement, g: Game) {
++  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="station"]').forEach(b => {
++    b.onclick = () => {
++      el.hidden = true
++      const st = g.map.stations?.[0]
++      if (st && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, st.at) }
++    }
++  })
++  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="walk"]').forEach(b => {
++    b.onclick = () => {
++      const order = ORDERS.find(o => o.id === b.dataset.order)
++      if (!order) return
++      const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
++      el.hidden = true
++      if (pt && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, orderPointPosition(pt.point, g.city, g.map)) }
++    }
++  })
++  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="open"]').forEach(b => {
++    b.onclick = () => {
++      const order = ORDERS.find(o => o.id === b.dataset.order)
++      if (!order) return
++      const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
++      el.hidden = true
++      orderCtrl.openOrder(order, pt?.point, pt?.mode)
++    }
++  })
++  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="consult"]').forEach(b => {
++    b.onclick = () => {
++      const order = ORDERS.find(o => o.id === b.dataset.order)
++      if (!order) return
++      consultClue(g, order)
++      saveState(g)
++      el.hidden = true
++      orderCtrl.openOrder(order, order.cluePoint, 'clue')
++    }
++  })
++}
++
+ function showBoard() {
+   const g = ref.current
+   if (!g) return
+@@ -271,7 +290,9 @@ function showBoard() {
+     filterMode: boardFilterMode,
+     filterValue: boardFilterValue,
+     highlightedChallengeIds: highlighted,
++    ordersHtml: renderOrdersListHtml({ orders: ORDERS, progressMap: g.state.orders, currentCityId: g.city.id, cityNames }),
+   })
++  bindOrderList(el, g)
+   el.hidden = false
+ 
+   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => {
+@@ -349,46 +370,8 @@ function showForecast(challengeId?: string) {
+   })
+   el.hidden = false
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  wireVocabTargetsIn(el, g, ch.id, Boolean(ch.contexto.fimFlags?.some(f => g.state.flags.includes(f))))
+-  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="station"]').forEach(b => {
+-    b.onclick = () => {
+-      el.hidden = true
+-      const st = g.map.stations?.[0]
+-      if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+-    }
+-  })
+-  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="walk"]').forEach(b => {
+-    b.onclick = () => {
+-      const order = ORDERS.find(o => o.id === b.dataset.order)
+-      if (!order) return
+-      const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
+-      el.hidden = true
+-      if (pt && g.state.phase === 'explorar') walkTo(g, orderPointPosition(pt.point, g.city, g.map))
+-    }
+-  })
+-  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="open"]').forEach(b => {
+-    b.onclick = () => {
+-      const order = ORDERS.find(o => o.id === b.dataset.order)
+-      if (!order) return
+-      const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
+-      el.hidden = true
+-      orderCtrl.openOrder(order, pt?.point, pt?.mode)
+-    }
+-  })
+-  el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="consult"]').forEach(b => {
+-    b.onclick = () => {
+-      const order = ORDERS.find(o => o.id === b.dataset.order)
+-      if (!order) return
+-      consultClue(g, order)
+-      saveState(g)
+-      el.hidden = true
+-      orderCtrl.openOrder(order, order.cluePoint, 'clue')
+-    }
+-  })
+-=======
+   bindCardVocab(el, g, 'quest', ch.id, Boolean(ch.contexto.fimFlags?.some(f => g.state.flags.includes(f))))
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  bindOrderList(el, g)
+   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
+   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="select"]').forEach(b => b.onclick = () => showForecast(b.dataset.challenge))
+   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="reason"]').forEach(b => b.onclick = () => {
+@@ -445,7 +428,7 @@ const hud = createHud(ref, persist, {
+   choiceReasons,
+   bot,
+   isBlocked: overlayOpen,
+-  onPersist: () => saveState(ref.current),
++  onPersist: () => { saveState(ref.current); updateGuideBadge() },
+   onOpenVocab: openVocab,
+   onShowEvidence: showEvidence,
+   onDiaryChanged: () => {
+@@ -457,18 +440,8 @@ const hud = createHud(ref, persist, {
+   onOpenOrder: match => orderCtrl.openOrder(match.order, match.point, match.mode),
+ })
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-const minimap = createMinimap(
+-  document.querySelector('#minimapa') as HTMLCanvasElement,
+-  () => overlayOpen() ? null : ref.current,
+-  currentOrderProps.map(p => p.renderAt),
+-)
++const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => ref.current, overlayOpen, currentOrderProps.map(p => p.renderAt))
+ const keys = new Set<string>()
+-const overlayOpen = () => vocabCtrl.isOpen() || orderCtrl.isOpen() || ['#missao', '#ficha', '#fim', '#encomenda'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+-=======
+-const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => ref.current, overlayOpen)
+-const keys = new Set<string>()
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ addEventListener('pagehide', () => saveState(ref.current))
+ document.addEventListener('visibilitychange', () => {
+   if (document.visibilityState === 'hidden') saveState(ref.current)
+@@ -541,14 +514,11 @@ function start(level: Level) {
+       profile: bot ? undefined : saved.profile,
+       vocab: bot ? undefined : saved.vocab,
+       progress,
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+       progresso: bot ? undefined : saved.progresso,
+-      orders: bot ? undefined : saved.orders,
+-=======
+       world: bot ? undefined : saved.world,
+       diary: bot ? undefined : saved.diary,
+       freeExplore: !bot,
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++      orders: bot ? undefined : saved.orders,
+       now: Date.now(),
+     },
+     rpg,
+@@ -557,6 +527,7 @@ function start(level: Level) {
+   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
+     if (!flags.includes(flag)) flags.push(flag)
+   }
++  expandClueAliases(city, flags)
+   hud.syncInitialChallenges(ref.current)
+   lastEv = ref.current.state.events.length
+   lastMemoryRevision = ref.current.state.memoryRevision
+@@ -567,12 +538,9 @@ function start(level: Level) {
+   document.body.dataset.nivel = level
+   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
+   ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  ;(document.querySelector('#encomendasBtn') as HTMLElement).hidden = false
+-=======
+   ;(document.querySelector('#guiaBtn') as HTMLElement).hidden = false
+   updateGuideBadge()
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++  ;(document.querySelector('#encomendasBtn') as HTMLElement).hidden = false
+   document.body.dataset.fase = 'explorar'
+   if (!bot) showBoard()
+ }
+@@ -637,13 +605,16 @@ addEventListener('keydown', e => {
+ addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
+ addEventListener('resize', () => view.resize())
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => orderCtrl.openList()
+-;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
+-=======
+ ;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showBoard()
+ ;(document.querySelector('#guiaBtn') as HTMLButtonElement).onclick = () => guideCtrl.toggle()
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => {
++  guideCtrl.close()
++  vocabCtrl.close()
++  ;(document.querySelector('#missao') as HTMLElement).hidden = true
++  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
++  if (ref.current?.state.phase === 'dialogo') leaveConversation(ref.current)
++  orderCtrl.openList()
++}
+ ;(document.querySelector('#fichaBtn') as HTMLButtonElement).onclick = () => {
+   if (ref.current) {
+     renderSheet(
+@@ -687,17 +658,13 @@ function frame(now: number) {
+     document.body.dataset.fase = g.state.phase
+     view.draw(g, Math.min(0.05, frameDt))
+     hud.update(g, view)
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen())
+-=======
+     stationPanel(g, world, to => {
+       saveHero(g)
+       const u = new URL(location.href)
+       u.searchParams.set('cidade', to)
+       u.searchParams.set('nivel', g.state.level)
+       location.href = u.toString()
+-    })
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++    }, ORDERS, overlayOpen())
+     const nEv = g.state.events.length
+     toasts(g)
+     if (window.__fb.frames % 3 === 0) minimap(g)
+diff --git a/src/ui/hud.ts b/src/ui/hud.ts
+remerge CONFLICT (content): Merge conflict in src/ui/hud.ts
+index e6edf09..582ca49 100644
+--- a/src/ui/hud.ts
++++ b/src/ui/hud.ts
+@@ -1,14 +1,10 @@
+ // Interface HTML por cima do canvas (T-03 + issues #3, #4, #7, #25 e #28). Português na UI, idioma alvo no conteúdo.
+ import type { Game } from '../core/game.ts'
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
+-import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
+-=======
+ import {
+   CANONICAL_KNOWLEDGE, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, grab, hint,
+   leaveConversation, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction, useGloss, visibleChoices,
+ } from '../core/game.ts'
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
+ import type { Level, Line } from '../core/types.ts'
+ import { LEVELS } from '../core/types.ts'
+ import { type Lex } from '../core/lexicon.ts'
+@@ -536,14 +532,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
+         bub.hidden = false
+       } else { bub.hidden = true; bubbleKey = '' }
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+       const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
+-      const tags: [string, { x: number; z: number }, number][] = [
+-        ...g.map.labels.map(l => [l.text, l.at, 0.3] as [string, { x: number; z: number }, number]),
+-        ...g.city.npcs.filter(n => n.node).map(n => [g.city.speakers[n.who] ?? n.id, n.at, 2.3] as [string, { x: number; z: number }, number]),
+-        ...orderProps.map(p => [`📜 ${p.label}`, p.renderAt, 2.1] as [string, { x: number; z: number }, number]),
+-        ...(g.map.stations ?? []).map(st => [`🚉 ${st.label}`, st.at, 0.3] as [string, { x: number; z: number }, number]),
+-=======
+       const tags: [string, string, { x: number; z: number }, number][] = [
+         ...g.map.labels.map(l => [`lbl:${l.text}`, l.text, l.at, 0.3] as [string, string, { x: number; z: number }, number]),
+         ...g.city.npcs.filter(n => npcIsInteractive(g.city, n) || npcHasKnowledge(g, n.id)).map(n => {
+@@ -552,8 +541,8 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
+           const text = aff > 0 ? `${baseName} ♥` : baseName
+           return [`npc:${n.id}`, text, n.at, 2.3] as [string, string, { x: number; z: number }, number]
+         }),
++        ...orderProps.map(p => [p.key, `📜 ${p.label}`, p.renderAt, 2.1] as [string, string, { x: number; z: number }, number]),
+         ...(g.map.stations ?? []).map(st => [`st:${st.id}`, `🚉 ${st.label}`, st.at, 0.3] as [string, string, { x: number; z: number }, number]),
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+       ]
+       if (g.city.lostItem) tags.push(['npc:lena', s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])
+       for (const [key, text, at, y] of tags) {
+diff --git a/src/ui/minimapa.ts b/src/ui/minimapa.ts
+remerge CONFLICT (content): Merge conflict in src/ui/minimapa.ts
+index 5ba822a..5907fa5 100644
+--- a/src/ui/minimapa.ts
++++ b/src/ui/minimapa.ts
+@@ -10,15 +10,7 @@ const S = Math.SQRT1_2
+ const toScreen = (p: Vec) => ({ x: (-p.x - p.z) * S, y: -(-p.x + p.z) * S })
+ const toWorld = (x: number, y: number): Vec => ({ x: (-x + y) * S, z: (-x - y) * S })
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-export function createMinimap(
+-  canvas: HTMLCanvasElement,
+-  getGame: () => Game | null,
+-  orderPoints: readonly Vec[] = [],
+-) {
+-=======
+-export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null, isBlocked = () => false) {
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null, isBlocked = () => false, orderPoints: readonly Vec[] = []) {
+   const ctx = canvas.getContext('2d')!
+   let scale = 1, cx = 0, cy = 0
+ 
+@@ -63,17 +55,13 @@ export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | n
+       ctx.beginPath(); path.forEach((c, i) => { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) }); ctx.stroke()
+     }
+     const dot = (p: Vec, color: string, r = 3) => { const [x, y] = P(p); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill() }
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    if (s.hero.skills.includes('orientacao') || s.flags.includes('devolvido')) { dot({ x: m.anchors.hug.x, z: m.anchors.hug.z + 1 }, '#7a4e7e'); dot(s.lena, '#e0a020') }
+-    for (const pt of orderPoints) dot(pt, '#5d478b', 3.4)
+-=======
+     const showAll = s.hero.skills.includes('orientacao')
+     for (const n of g.city.npcs) {
+       if (!(npcIsInteractive(g.city, n) || npcHasKnowledge(g, n.id)) && !showAll) continue
+       dot(n.at, n.color, s.activeNpcFocus === n.id ? 4 : 3.2)
+     }
+     if (g.city.lostItem) dot(s.lena, '#e0a020', s.activeNpcFocus === 'lena' ? 4 : 3.2)
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++    for (const pt of orderPoints) dot(pt, '#5d478b', 3.4)
+     for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }
+     const op = objectivePos(g)
+     if (op && (g.city.tuning[s.level].marker || s.activeNpcFocus)) { const [x, y] = P(op); ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.stroke() }
+diff --git a/src/ui/missao.ts b/src/ui/missao.ts
+remerge CONFLICT (content): Merge conflict in src/ui/missao.ts
+index fc342c0..ace04cd 100644
+--- a/src/ui/missao.ts
++++ b/src/ui/missao.ts
+@@ -51,6 +51,7 @@ const INTEREST_PT: Record<string, string> = {
+ export type CityBoardFilterMode = 'todos' | 'interesse' | 'habilidade' | 'npc'
+ 
+ export interface CityBoardOpts {
++  ordersHtml?: string
+   game: Game
+   filterMode?: CityBoardFilterMode
+   filterValue?: string
+@@ -236,6 +237,7 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
+     <div class="missao-acoes">
+       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
+     </div>
++  ${opts.ordersHtml ?? ''}
+   </div>`
+ }
+ 
+@@ -289,12 +291,8 @@ export interface ForecastCardOpts {
+ export function renderForecastCard(opts: ForecastCardOpts): string {
+   const {
+     challenge, level, lexicon, reason, highlighted,
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    priorityLabels = [], allChallenges = [], doneFlags = [], cityName, destinations = [], ordersHtml = '',
+-=======
+     priorityLabels = [], allChallenges = [], doneFlags = [],
+-    npcStatuses = [], activeNpcFocus = null, cityName, destinations = [],
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++    npcStatuses = [], activeNpcFocus = null, cityName, destinations = [], ordersHtml = "",
+   } = opts
+   const fc = challengeForecast(challenge, level)
+   const dots = formatForecastDots(fc.porSkill)
+@@ -409,11 +407,8 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
+     </div>
+     <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
+     <div class="missao-acoes">${actionsHtml}</div>
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-    ${ordersHtml}
+-=======
+     ${npcBoard}
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++    ${ordersHtml}
+     <p class="hint">Todas as missões continuam abertas — nenhuma aventura fica trancada pelo nível.</p>
+   </div>`
+ }
+diff --git a/src/ui/trem.ts b/src/ui/trem.ts
+remerge CONFLICT (content): Merge conflict in src/ui/trem.ts
+index 5451784..888a12a 100644
+--- a/src/ui/trem.ts
++++ b/src/ui/trem.ts
+@@ -1,54 +1,20 @@
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-// Painel da estação: destinos, tempo, preço e pistas narrativas de encomendas ativas (Regra 4).
+-// Viajar recarrega a página na cidade nova com o mesmo herói e o mesmo progresso salvo v3.
+-import { activeOrderTravelPrompts, type OrderDef } from '../core/encomendas.ts'
+-=======
+ // Painel da estação: destinos, idioma, tempo, preço e motivo narrativo/pista ativa (sem bloqueio por CEFR).
+ // Viajar recarrega a página na cidade nova com o mesmo herói.
+ import { esc } from './vocab.ts'
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
++import { activeOrderTravelPrompts, type OrderDef } from '../core/encomendas.ts'
+ import type { Game } from '../core/game.ts'
+ import { addDiaryEntry } from '../core/diario.ts'
+ import { fmtMoney } from '../core/rpg.ts'
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-import { destinations, travel, type WorldDef } from '../core/world.ts'
+-import { esc } from './vocab.ts'
+-=======
+ import { travel, travelMotives, type TravelMotiveView, type WorldDef } from '../core/world.ts'
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ 
+ const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
+ let shownFor = ''
+ 
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+ export function hasPracticeFare(g: Game, orders: readonly OrderDef[], to: string): boolean {
+   return activeOrderTravelPrompts(orders, g.state.orders, g.state.hero.city).some(p =>
+     p.toCity === to && p.replayFareIfBroke && g.state.orders[p.orderId]?.completedVariants.length > 0)
+ }
+ 
+-/** Função pura: renderiza o HTML do painel da estação com motivos narrativos de encomendas ativas. */
+-export function renderStationHtml(
+-  g: Game,
+-  world: WorldDef,
+-  orders: readonly OrderDef[] = [],
+-): string {
+-  const fromCity = g.state.hero.city
+-  const prompts = activeOrderTravelPrompts(orders, g.state.orders, fromCity)
+-
+-  const opts = destinations(world, fromCity).map(d => {
+-    const c = world.cities[d.to]
+-    const priceLabel = g.state.hero.money < d.price
+-      ? d.returnIfBroke ? 'retorno de cortesia' : hasPracticeFare(g, orders, d.to) ? 'passagem de prática' : fmtMoney(d.price)
+-      : fmtMoney(d.price)
+-    const cityPrompts = prompts.filter(p => p.toCity === d.to)
+-    const promptHtml = cityPrompts.length
+-      ? cityPrompts.map(p => `<span class="estacao-pista">📜 <b>${esc(p.title)}:</b> ${esc(p.summary)}</span>`).join('')
+-      : ''
+-    return `<button type="button" class="alvo-toque${cityPrompts.length ? ' com-pista' : ''}" data-to="${esc(d.to)}">🚆 ${esc(c.content.name)}<small>${esc(c.country)} · ${d.minutes} min · ${esc(priceLabel)}</small>${promptHtml}</button>`
+-  }).join('')
+-
+-  return `<b>Estação</b> <small>você tem ${esc(fmtMoney(g.state.hero.money))}</small><div class="destinos">${opts}</div><p class="erro" hidden></p>`
+-=======
+ const LANG_NAMES: Record<string, string> = {
+   de: 'alemão',
+   fr: 'francês',
+@@ -64,23 +30,30 @@ function langLabel(lang: string): string {
+ export function renderStationHtml(
+   g: Game,
+   world: WorldDef,
+-  motives?: TravelMotiveView[],
++  motivesOrOrders?: readonly TravelMotiveView[] | readonly OrderDef[],
+   errorMsg?: string,
+ ): string {
++  const orders = motivesOrOrders?.length && 'variants' in motivesOrOrders[0] ? motivesOrOrders as readonly OrderDef[] : []
++  const motives = orders.length ? undefined : motivesOrOrders as readonly TravelMotiveView[] | undefined
+   const list = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
++  const prompts = activeOrderTravelPrompts(orders, g.state.orders, g.city.id)
+   const opts = list.map(m => {
+     const city = world.cities[m.to]
+     const cityName = city?.content.name ?? m.cityName
+     const country = city?.country ?? m.country
+     const langText = `${langLabel(m.lang)} (${m.lang})`
+-    const priceLabel = m.returnIfBroke && g.state.hero.money < m.price ? 'retorno de cortesia' : fmtMoney(m.price)
++    const priceLabel = g.state.hero.money < m.price
++      ? m.returnIfBroke ? 'retorno de cortesia' : hasPracticeFare(g, orders, m.to) ? 'passagem de prática' : fmtMoney(m.price)
++      : fmtMoney(m.price)
++    const orderPrompts = prompts.filter(p => p.toCity === m.to)
++    const orderHtml = orderPrompts.map(p => `<small class="destino-pista ativa">📜 <b>${esc(p.title)}:</b> ${esc(p.summary)}</small>`).join('')
+     const pistaBadge = m.temPista
+       ? `<small class="destino-pista ativa" data-pista-ativa="true"><span class="ev-tag ok">Pista ativa</span> ${esc(m.motivo)}${m.destinoLocal ? ` · ${esc(m.destinoLocal)}` : ''}</small>`
+       : `<small class="destino-pista livre" data-pista-ativa="false"><span class="ev-tag">Exploração livre</span> ${esc(m.motivo)}</small>`
+-    return `<button type="button" class="destino${m.temPista ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
++    return `<button type="button" class="destino${m.temPista || orderPrompts.length ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
+       `<strong>🚆 ${esc(cityName)}</strong>` +
+       `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${esc(String(m.minutes))} min · ${esc(priceLabel)}</small>` +
+-      pistaBadge +
++      pistaBadge + orderHtml +
+       `<small class="destino-nivel">${esc(m.avisoNivel)}</small>` +
+       `</button>`
+   }).join('')
+@@ -100,9 +73,10 @@ export function requestStationTravel(
+   g: Game,
+   world: WorldDef,
+   to: string,
++  orders: readonly OrderDef[] = [],
+ ): { ok: true; to: string; cityName: string } | { ok: false; error: string } {
+   if (g.state.hero.city !== g.city.id) return { ok: false, error: 'Viagem já iniciada.' }
+-  const r = travel(g.state.hero, world, to)
++  const r = travel(g.state.hero, world, to, hasPracticeFare(g, orders, to))
+   if (!r.ok) return { ok: false, error: `Não dá: ${r.why}.` }
+   const from = g.city.id
+   g.state.diary = addDiaryEntry(g.state.diary, {
+@@ -114,47 +88,30 @@ export function requestStationTravel(
+   g.state.memoryRevision++
+   for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
+   return { ok: true, to, cityName: world.cities[to].content.name }
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+ }
+ 
+ export function stationPanel(
+   g: Game,
+   world: WorldDef,
+   onTravel: (to: string) => void,
+-<<<<<<< dcef387 (Impede crédito de escuta após texto e autonomia em estágio de save ausente)
+-  orders: readonly OrderDef[] = [],
++  motivesOrOrders?: readonly TravelMotiveView[] | readonly OrderDef[],
+   blocked = false,
+-) {
+-  const el = $('#estacao')
+-  const st = g.state.atStation
+-  if (blocked || !st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
+-  const ordersSig = Object.values(g.state.orders).map(o => `${o.orderId}:${o.stage}`).sort().join('|')
+-  const key = `${st}:${g.state.hero.money}:${ordersSig}`
+-  if (shownFor === key) { el.hidden = false; return }
+-  shownFor = key
+-  el.innerHTML = renderStationHtml(g, world, orders)
+-  el.hidden = false
+-  el.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach(b => b.onclick = () => {
+-    const r = travel(g.state.hero, world, b.dataset.to!, hasPracticeFare(g, orders, b.dataset.to!))
+-    if (!r.ok) { const e = el.querySelector<HTMLElement>('.erro')!; e.hidden = false; e.textContent = `Não dá: ${r.why}.`; return }
+-    for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
+-    el.innerHTML = `<p class="viagem">🚆 ${esc(world.cities[b.dataset.to!].content.name)}…</p>`
+-    onTravel(b.dataset.to!)
+-=======
+-  motives?: TravelMotiveView[],
+ ) {
+   const el = $('#estacao')
+   if (g.state.hero.city !== g.city.id) return
+   const st = g.state.atStation
+-  if (!st || g.state.phase !== 'explorar') { el.hidden = true; shownFor = ''; return }
++  if (blocked || !st || g.state.phase !== 'explorar') { el.hidden = true; shownFor = ''; return }
++  const orders = motivesOrOrders?.length && 'variants' in motivesOrOrders[0] ? motivesOrOrders as readonly OrderDef[] : []
++  const motives = orders.length ? undefined : motivesOrOrders as readonly TravelMotiveView[] | undefined
+   const resolvedMotives = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
+-  const key = `${st}|${g.state.hero.money}|${g.state.level}|${g.state.diary.entries.length}|${resolvedMotives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
++  const ordersSig = Object.values(g.state.orders).map(o => `${o.orderId}:${o.stage}`).sort().join('|')
++  const key = `${ordersSig}|${st}|${g.state.hero.money}|${g.state.level}|${g.state.diary.entries.length}|${resolvedMotives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
+   if (shownFor === key) { el.hidden = false; return }
+   shownFor = key
+-  el.innerHTML = renderStationHtml(g, world, resolvedMotives)
++  el.innerHTML = renderStationHtml(g, world, orders.length ? orders : resolvedMotives)
+   el.hidden = false
+   el.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach(b => b.onclick = () => {
+-    const res = requestStationTravel(g, world, b.dataset.to!)
++    const res = requestStationTravel(g, world, b.dataset.to!, orders)
+     if (!res.ok) {
+       const e = el.querySelector<HTMLElement>('.erro')!
+       e.hidden = false
+@@ -163,6 +120,5 @@ export function stationPanel(
+     }
+     el.innerHTML = `<p class="viagem">🚆 ${esc(res.cityName)}…</p>`
+     onTravel(res.to)
+->>>>>>> ddaa08a (Reconciliar mundo não linear com constituição e gate da missão #14)
+   })
+ }
