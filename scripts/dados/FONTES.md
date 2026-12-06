@@ -6,3 +6,11 @@ dados CC BY-SA 4.0) e **Universal Dependencies** (German-GSD, French-GSD, CC BY-
 Usados só por `npm run lexico` e pelos testes; não entram no pacote do jogo. Outro idioma: mesmo recorte do pacote do legado.
 
 `regua-base.json`: nós anteriores à régua (só relatório), nomes próprios e exceções com motivo.
+
+`lemas-de.txt`, `lemas-fr.txt`: os 3000 lemas mais comuns em ordem, com a classe (N V A D F P X), dos mesmos pacotes.
+A lista alemã grafa ß como ss (`heissen`, `gross`); a busca de posto aceita as duas grafias.
+
+`regua-base.json › referencia`: ordem de grandeza por nível, só para comparar com o que o jogo já mostra.
+Alemão: listas de palavras do Goethe-Institut (A1 cerca de 650 entradas, metade delas ativa; A2 cerca de 1300 unidades).
+Francês: Milton e Alexiou (2009), teste X-Lex sobre os 5000 lemas mais comuns (A1 1160, A2 1650, B1 2422).
+São medidas diferentes e nenhuma é meta do jogo nem certificado.

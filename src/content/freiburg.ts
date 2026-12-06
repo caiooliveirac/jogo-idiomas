@@ -351,13 +351,9 @@ export const freiburg: CityContent = {
     // Palavras fora da faixa de frequência do nível que as falas já usavam: ganham glosa e entram na revisão (régua de aquisição).
     { de: 'tschüss', pt: 'tchau', re: '[Tt]schüss' },
     { de: 'die Oma', pt: 'a vovó', re: '\\bOma\\b' },
-    { de: 'der Opa', pt: 'o vovô', re: '\\bOpa\\b' },
-    { de: 'das Brot', pt: 'o pão', re: '\\bBrot\\b' },
     { de: 'nass', pt: 'molhado', re: '\\b[Nn]ass\\b' },
     { de: 'meins / deins', pt: 'o meu / o seu', re: '\\b[MmDd]eins\\b' },
     { de: 'weiß', pt: 'branco', re: '\\bweiße[nrs]?\\b' },
-    { de: 'heißen', pt: 'chamar-se', re: '\\bheiß(e|t)\\b' },
-    { de: 'schubsen', pt: 'empurrar', re: '(ge|an)?[Ss]chubs\\w*' },
     { de: 'drüben', pt: 'ali do outro lado', re: 'drüben' },
     { de: 'geradeaus', pt: 'em frente', re: 'geradeaus' },
     { de: 'der Schreiner', pt: 'o marceneiro', re: 'Schreiner' },
