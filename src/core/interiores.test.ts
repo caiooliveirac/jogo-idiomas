@@ -65,11 +65,15 @@ describe('validação estrutural dos interiores de Freiburg', () => {
     const hugOrder = orderById('hug-padaria')!
     expect(dist(padariaHugInterior.portal.at, hugOrder.cluePoint.at)).toBeGreaterThan(3.5)
 
-    // Prédio leste { x: 52.5, z: -6 } (escala ×1,5) permanece intacto no casario pintado e o portal encosta na sua fachada oeste (x = 48)
-    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 52.5 && b.z === -6)
+    // Prédio leste { x: 52.5, z: -1.5 } (metade sul do quarteirão leste após #146, ao lado da Uhrmacherwerkstatt Sommer)
+    // permanece intacto no casario pintado e o portal encosta no centro da sua fachada oeste (x = 48), longe da Sommer
+    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 52.5 && b.z === -1.5)
     expect(eastHouse).toBeDefined()
     expect(eastHouse!.x - eastHouse!.w / 2).toBe(48)
     expect(antiquarioWeberInterior.portal.at.x).toBeCloseTo(eastHouse!.x - eastHouse!.w / 2 - 0.8, 2)
+    expect(antiquarioWeberInterior.portal.at.z).toBeCloseTo(eastHouse!.z, 2)
+    const sommer = freiburg.npcs.find(n => n.id === 'sommer')!
+    expect(dist(antiquarioWeberInterior.portal.at, sommer.at)).toBeGreaterThan(5)
 
     // Portal do Antiquariat Weber fica a > 2,6 m do ponto externo da encomenda weber-alsacia
     const weberOrder = orderById('weber-alsacia')!

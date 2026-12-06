@@ -272,10 +272,10 @@ export const antiquarioWeberInterior: InteriorDef = {
     cameraDistancePortrait: 2.9,
   },
   portal: {
-    at: { x: 47.2, z: -6.0 },
+    at: { x: 47.2, z: -1.5 },
     facing: 'west',
     radius: 1.7,
-    returnAt: { x: 46.6, z: -6.0 },
+    returnAt: { x: 46.6, z: -1.5 },
     returnHeading: -Math.PI / 2,
     label: 'Entrar no Antiquariat Weber',
     plaque: 'Antiquariat Weber',
