@@ -10,7 +10,7 @@ const kaese = { city: 'freiburg', npc: 'Herr Meier', story: 'Provado na banca de
 const A1: Dialog = {
   joris_oi: {
     lines: [
-      { who: 'joris', de: 'Hallo! Du reist auch, oder?', pt: 'Olá! Você também está viajando, né?' },
+      { who: 'joris', de: 'Hallo! Du bist auch neu hier, oder?', pt: 'Olá! Você também está viajando, né?' },
       { who: 'joris', de: 'Holz für Mia? Klar, ich habe Reste.', pt: 'Madeira para a Mia? Claro, tenho sobras.', if: 'mia:holz' },
     ],
     choices: [
@@ -20,7 +20,7 @@ const A1: Dialog = {
           { who: 'joris', de: 'Super! Hier, ein Wanderbuch. Mein Stempel ist der erste!', pt: 'Ótimo! Aqui, um caderno de viagem. Meu carimbo é o primeiro!' },
           { who: 'joris', de: 'Ich suche eine Werkstatt. Bis bald!', pt: 'Estou procurando uma oficina. Até logo!' },
         ] },
-      { de: 'Wer bist du?', pt: 'Quem é você?', ok: true, info: true, reply: [{ who: 'joris', de: 'Joris. Zimmermann. Ich wandere drei Jahre.', pt: 'Joris. Carpinteiro. Viajo por três anos.' }] },
+      { de: 'Wer bist du?', pt: 'Quem é você?', ok: true, info: true, reply: [{ who: 'joris', de: 'Joris. Zimmermann. Ich bin drei Jahre unterwegs.', pt: 'Joris. Carpinteiro. Viajo por três anos.' }] },
       { de: 'Ein Boot?', pt: 'Um barco?', ok: false, reply: [{ who: 'joris', de: 'Nein, kein Boot. Ich bin Zimmermann. Holz!', pt: 'Não, barco não. Sou carpinteiro. Madeira!' }] },
       { de: 'Gute Reise!', pt: 'Boa viagem!', ok: true, producoes: ['Bis bald!', 'Gute Reise, Joris!'], effect: 'fechar', reply: [{ who: 'joris', de: 'Danke! Bis bald!', pt: 'Obrigado! Até logo!' }] },
     ],
@@ -190,7 +190,7 @@ const B1: Dialog = {
           { who: 'joris', de: 'Dann gehört dir ein Wanderbuch. Wer dir etwas zeigt, setzt einen Stempel hinein. Meiner ist der erste!', pt: 'Então você merece um caderno de viagem. Quem te ensinar algo põe um carimbo nele. O meu é o primeiro!' },
           { who: 'joris', de: 'Ich brauche übrigens für ein paar Tage eine Werkstatt. Falls du von einer hörst, gib mir Bescheid.', pt: 'Aliás, preciso de uma oficina por uns dias. Se ouvir falar de uma, me avise.' },
         ] },
-      { de: 'Und warum darfst du nicht nach Hause?', pt: 'E por que você não pode ir para casa?', ok: true, info: true, reply: [{ who: 'joris', de: 'So will es die Walz: drei Jahre und ein Tag, und nie näher als fünfzig Kilometer an die Heimat.', pt: 'Assim manda a Walz: três anos e um dia, e nunca a menos de cinquenta quilômetros de casa.' }] },
+      { de: 'Und warum darfst du nicht nach Hause?', pt: 'E por que você não pode ir para casa?', ok: true, info: true, reply: [{ who: 'joris', de: 'So ist die Regel: drei Jahre und ein Tag unterwegs, und nie in die Nähe von zu Hause.', pt: 'Assim manda a Walz: três anos e um dia, e nunca a menos de cinquenta quilômetros de casa.' }] },
       { de: 'Suchst du auch das Boot im Bächle?', pt: 'Você também procura o barco no Bächle?', ok: false, reply: [{ who: 'joris', de: 'Das Boot? Nein, ich bin Zimmermann. Aber Boote bauen könnte ich, wenn es sein muss.', pt: 'O barco? Não, sou carpinteiro. Mas fazer barcos eu saberia, se fosse preciso.' }] },
       { de: 'Schön, dich kennenzulernen. Gute Reise!', pt: 'Prazer em te conhecer. Boa viagem!', ok: true, producoes: ['Freut mich, Joris. Bis bald!'], effect: 'fechar', reply: [{ who: 'joris', de: 'Dich auch! Man sieht sich, Freiburg ist klein.', pt: 'Igualmente! A gente se vê, Freiburg é pequena.' }] },
     ],
@@ -223,7 +223,7 @@ const B1: Dialog = {
         reward: { item: 'bergkaese', provenance: kaese, friend: 'Herr Meier' }, rewardOnce: 'bergkaese:ganho',
         reply: [{ who: 'meier', de: 'Sag ich doch! Am Donnerstag sitzen wir in der Weinstube am Bächle. Kommen Sie dazu, da hört man alles aus der Stadt.', pt: 'Eu não disse? Quinta à noite estamos na Weinstube am Bächle. Venha junto, lá se ouve tudo o que acontece na cidade.' }] },
       { de: 'Ist an dem Gerücht über die Brezeln etwas dran?', pt: 'Tem algo de verdade no boato dos pretzels?', if: 'pao:boato', ok: true, info: true, set: ['pao:meier'],
-        reply: [{ who: 'meier', de: 'Herr Gruber ist ganz sicher. Gemessen hat es aber niemand. Am Münster gibt es doch alte Maße für Brot …', pt: 'Bem, o Herr Gruber afirma com toda a convicção. Mas ninguém mediu. No Münster tem umas medidas antigas de pão…' }] },
+        reply: [{ who: 'meier', de: 'Herr Gruber ist ganz sicher. Gemessen hat es aber niemand. Am Münster kann man Brot doch messen …', pt: 'Bem, o Herr Gruber afirma com toda a convicção. Mas ninguém mediu. No Münster tem umas medidas antigas de pão…' }] },
       { de: 'Verkaufen Sie auch Äpfel?', pt: 'O senhor vende maçãs também?', ok: false, reply: [{ who: 'meier', de: 'Äpfel? Nein, die hat Frau Yilmaz, gleich nebenan. Ich bleibe beim Käse.', pt: 'Frutas? Não, esse é o reino da Frau Yilmaz, logo ao lado. Eu fico com o queijo.' }] },
       { de: 'Vielleicht ein anderes Mal, danke.', pt: 'Talvez outra hora, obrigado.', ok: true, producoes: ['Heute nicht, danke.'], effect: 'fechar', reply: [{ who: 'meier', de: 'Gern! Ich bin jeden Morgen hier, nur am Sonntag nicht.', pt: 'Quando quiser! Estou aqui toda manhã, só no domingo não.' }] },
     ],

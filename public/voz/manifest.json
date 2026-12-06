@@ -254,11 +254,11 @@
       "pt": "Amanhã de novo?"
     },
     {
-      "id": "joris-nmht4z",
-      "file": "joris-nmht4z.mp3",
+      "id": "joris-cgo8e8",
+      "file": "joris-cgo8e8.mp3",
       "voice": "joris",
       "scene": "A1 joris_oi",
-      "de": "Hallo! Du reist auch, oder?",
+      "de": "Hallo! Du bist auch neu hier, oder?",
       "pt": "Olá! Você também está viajando, né?"
     },
     {
@@ -268,6 +268,22 @@
       "scene": "A1 joris_oi",
       "de": "Holz für Mia? Klar, ich habe Reste.",
       "pt": "Madeira para a Mia? Claro, tenho sobras."
+    },
+    {
+      "id": "joris-6086is",
+      "file": "joris-6086is.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_oi",
+      "de": "Nein, kein Boot. Ich bin Zimmermann. Holz!",
+      "pt": "Não, barco não. Sou carpinteiro. Madeira!"
+    },
+    {
+      "id": "joris-1wl25hu",
+      "file": "joris-1wl25hu.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_oi",
+      "de": "Joris. Zimmermann. Ich bin drei Jahre unterwegs.",
+      "pt": "Joris. Carpinteiro. Viajo por três anos."
     },
     {
       "id": "joris-if3r4r",
@@ -284,22 +300,6 @@
       "scene": "A1 joris_oi",
       "de": "Ich suche eine Werkstatt. Bis bald!",
       "pt": "Estou procurando uma oficina. Até logo!"
-    },
-    {
-      "id": "joris-7qvz4z",
-      "file": "joris-7qvz4z.mp3",
-      "voice": "joris",
-      "scene": "A1 joris_oi",
-      "de": "Joris. Zimmermann. Ich wandere drei Jahre.",
-      "pt": "Joris. Carpinteiro. Viajo por três anos."
-    },
-    {
-      "id": "joris-6086is",
-      "file": "joris-6086is.mp3",
-      "voice": "joris",
-      "scene": "A1 joris_oi",
-      "de": "Nein, kein Boot. Ich bin Zimmermann. Holz!",
-      "pt": "Não, barco não. Sou carpinteiro. Madeira!"
     },
     {
       "id": "joris-1d8otyw",
@@ -326,6 +326,22 @@
       "pt": "Um carpinteiro? A Frau Sommer tem uma oficina."
     },
     {
+      "id": "yilmaz-1bog9p2",
+      "file": "yilmaz-1bog9p2.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_oi",
+      "de": "Käse? Nein, nein. Käse hat Herr Meier, nebenan!",
+      "pt": "Queijo? Não, não. Queijo é com o Herr Meier, ali!"
+    },
+    {
+      "id": "yilmaz-199t3rs",
+      "file": "yilmaz-199t3rs.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_oi",
+      "de": "Hinter dem Münster. Konviktstraße.",
+      "pt": "Atrás do Münster. Konviktstraße."
+    },
+    {
       "id": "yilmaz-mabica",
       "file": "yilmaz-mabica.mp3",
       "voice": "yilmaz",
@@ -348,22 +364,6 @@
       "scene": "A1 yilmaz_oi",
       "de": "Ich glaube das nicht.",
       "pt": "Eu não acredito."
-    },
-    {
-      "id": "yilmaz-199t3rs",
-      "file": "yilmaz-199t3rs.mp3",
-      "voice": "yilmaz",
-      "scene": "A1 yilmaz_oi",
-      "de": "Hinter dem Münster. Konviktstraße.",
-      "pt": "Atrás do Münster. Konviktstraße."
-    },
-    {
-      "id": "yilmaz-1bog9p2",
-      "file": "yilmaz-1bog9p2.mp3",
-      "voice": "yilmaz",
-      "scene": "A1 yilmaz_oi",
-      "de": "Käse? Nein, nein. Käse hat Herr Meier, nebenan!",
-      "pt": "Queijo? Não, não. Queijo é com o Herr Meier, ali!"
     },
     {
       "id": "yilmaz-1mnfkwv",
@@ -390,6 +390,22 @@
       "pt": "Oh, um caderno de viagem! Que bonito!"
     },
     {
+      "id": "meier-89cnvd",
+      "file": "meier-89cnvd.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_oi",
+      "de": "Äpfel? Die hat Frau Yilmaz, nebenan.",
+      "pt": "Maçãs? Quem tem é a Frau Yilmaz, ao lado."
+    },
+    {
+      "id": "meier-1iiw8du",
+      "file": "meier-1iiw8du.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_oi",
+      "de": "Kleiner? Herr Gruber sagt das. Ich habe nicht gemessen …",
+      "pt": "Menores? O Herr Gruber diz isso. Eu não medi…"
+    },
+    {
       "id": "meier-2qv8qm",
       "file": "meier-2qv8qm.mp3",
       "voice": "meier",
@@ -404,22 +420,6 @@
       "scene": "A1 meier_oi",
       "de": "Donnerstag sind wir in der Weinstube. Kommen Sie!",
       "pt": "Quinta estamos na Weinstube. Venha!"
-    },
-    {
-      "id": "meier-1iiw8du",
-      "file": "meier-1iiw8du.mp3",
-      "voice": "meier",
-      "scene": "A1 meier_oi",
-      "de": "Kleiner? Herr Gruber sagt das. Ich habe nicht gemessen …",
-      "pt": "Menores? O Herr Gruber diz isso. Eu não medi…"
-    },
-    {
-      "id": "meier-89cnvd",
-      "file": "meier-89cnvd.mp3",
-      "voice": "meier",
-      "scene": "A1 meier_oi",
-      "de": "Äpfel? Die hat Frau Yilmaz, nebenan.",
-      "pt": "Maçãs? Quem tem é a Frau Yilmaz, ao lado."
     },
     {
       "id": "meier-1ar638r",
@@ -444,6 +444,14 @@
       "scene": "A1 hoffmann_oi",
       "de": "Kennen wir uns? Ich bin Jonas. Jonas Hoffmann.",
       "pt": "A gente se conhece? Eu sou o Jonas. Jonas Hoffmann."
+    },
+    {
+      "id": "hoffmann-1rjdo7j",
+      "file": "hoffmann-1rjdo7j.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_oi",
+      "de": "Nein, nein: sie ist Mia. Und Sie?",
+      "pt": "Não, não: ela é a Mia. E você?"
     },
     {
       "id": "hoffmann-1utoar8",
@@ -478,14 +486,6 @@
       "pt": "Diga oi, Mia!"
     },
     {
-      "id": "hoffmann-1rjdo7j",
-      "file": "hoffmann-1rjdo7j.mp3",
-      "voice": "hoffmann",
-      "scene": "A1 hoffmann_oi",
-      "de": "Nein, nein: sie ist Mia. Und Sie?",
-      "pt": "Não, não: ela é a Mia. E você?"
-    },
-    {
       "id": "mia-1qtzdxh",
       "file": "mia-1qtzdxh.mp3",
       "voice": "mia",
@@ -510,6 +510,14 @@
       "pt": "Você tem um caderno de viagem! Igual ao Joris!"
     },
     {
+      "id": "mia-f9s8fv",
+      "file": "mia-f9s8fv.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_oi",
+      "de": "Nein! Kein Brot! Ein Boot!",
+      "pt": "Não! Pão não! Um barco!"
+    },
+    {
       "id": "mia-arnz99",
       "file": "mia-arnz99.mp3",
       "voice": "mia",
@@ -524,14 +532,6 @@
       "scene": "A1 mia_oi",
       "de": "Ja! Ich brauche Holz. Joris hat Holz!",
       "pt": "Sim! Preciso de madeira. O Joris tem madeira!"
-    },
-    {
-      "id": "mia-f9s8fv",
-      "file": "mia-f9s8fv.mp3",
-      "voice": "mia",
-      "scene": "A1 mia_oi",
-      "de": "Nein! Kein Brot! Ein Boot!",
-      "pt": "Não! Pão não! Um barco!"
     },
     {
       "id": "mia-a4n0gj",
@@ -846,6 +846,22 @@
       "pt": "A Mia precisa de madeira para o barco? Ainda tenho sobras, sem problema."
     },
     {
+      "id": "joris-12ozsqq",
+      "file": "joris-12ozsqq.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_oi",
+      "de": "Ein Boot? Nein. Ich bin Zimmermann, ich baue Dächer, keine Boote.",
+      "pt": "Um barco? Não. Sou carpinteiro, faço telhados, não barcos."
+    },
+    {
+      "id": "joris-1ozy9ae",
+      "file": "joris-1ozy9ae.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_oi",
+      "de": "Drei Jahre und ein Tag unterwegs, von Meister zu Meister. Nach Hause darf ich nicht.",
+      "pt": "Três anos e um dia na estrada, de mestre em mestre. Para casa não posso ir."
+    },
+    {
       "id": "joris-c560eb",
       "file": "joris-c560eb.mp3",
       "voice": "joris",
@@ -860,22 +876,6 @@
       "scene": "A2 joris_oi",
       "de": "Ich suche übrigens eine Werkstatt für ein paar Tage. Wenn du eine findest, sag Bescheid!",
       "pt": "Aliás, procuro uma oficina por uns dias. Se você achar uma, me avise!"
-    },
-    {
-      "id": "joris-1ozy9ae",
-      "file": "joris-1ozy9ae.mp3",
-      "voice": "joris",
-      "scene": "A2 joris_oi",
-      "de": "Drei Jahre und ein Tag unterwegs, von Meister zu Meister. Nach Hause darf ich nicht.",
-      "pt": "Três anos e um dia na estrada, de mestre em mestre. Para casa não posso ir."
-    },
-    {
-      "id": "joris-12ozsqq",
-      "file": "joris-12ozsqq.mp3",
-      "voice": "joris",
-      "scene": "A2 joris_oi",
-      "de": "Ein Boot? Nein. Ich bin Zimmermann, ich baue Dächer, keine Boote.",
-      "pt": "Um barco? Não. Sou carpinteiro, faço telhados, não barcos."
     },
     {
       "id": "joris-1kmk2ie",
@@ -902,6 +902,22 @@
       "pt": "Um carpinteiro procura oficina? A Frau Sommer tem uma, atrás do Münster."
     },
     {
+      "id": "yilmaz-vdcgcc",
+      "file": "yilmaz-vdcgcc.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_oi",
+      "de": "Käse? Nein, ich habe nur Äpfel und Birnen. Käse hat Herr Meier, gleich nebenan.",
+      "pt": "Queijo? Não, só tenho frutas. Queijo quem vende é o Herr Meier, logo ao lado."
+    },
+    {
+      "id": "yilmaz-148qa8b",
+      "file": "yilmaz-148qa8b.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_oi",
+      "de": "Hinter dem Münster, in der Konviktstraße mit den Blumen. Sagen Sie, ich schicke Sie!",
+      "pt": "Na Konviktstraße, a rua das flores. Diga que fui eu que mandei!"
+    },
+    {
       "id": "yilmaz-hdzwys",
       "file": "yilmaz-hdzwys.mp3",
       "voice": "yilmaz",
@@ -924,22 +940,6 @@
       "scene": "A2 yilmaz_oi",
       "de": "Das glaube ich nicht!",
       "pt": "Nisso eu não acredito!"
-    },
-    {
-      "id": "yilmaz-148qa8b",
-      "file": "yilmaz-148qa8b.mp3",
-      "voice": "yilmaz",
-      "scene": "A2 yilmaz_oi",
-      "de": "Hinter dem Münster, in der Konviktstraße mit den Blumen. Sagen Sie, ich schicke Sie!",
-      "pt": "Na Konviktstraße, a rua das flores. Diga que fui eu que mandei!"
-    },
-    {
-      "id": "yilmaz-vdcgcc",
-      "file": "yilmaz-vdcgcc.mp3",
-      "voice": "yilmaz",
-      "scene": "A2 yilmaz_oi",
-      "de": "Käse? Nein, ich habe nur Äpfel und Birnen. Käse hat Herr Meier, gleich nebenan.",
-      "pt": "Queijo? Não, só tenho frutas. Queijo quem vende é o Herr Meier, logo ao lado."
     },
     {
       "id": "yilmaz-1cgxfr7",
@@ -966,12 +966,12 @@
       "pt": "Ah, um caderno de viagem! Meu avô também tinha um assim."
     },
     {
-      "id": "meier-1tjp8d5",
-      "file": "meier-1tjp8d5.mp3",
+      "id": "meier-11roovh",
+      "file": "meier-11roovh.mp3",
       "voice": "meier",
       "scene": "A2 meier_oi",
-      "de": "Nicht wahr? Am Donnerstag sitzen wir in der Weinstube. Kommen Sie gern!",
-      "pt": "Não é? Quinta à noite estamos na Weinstube. Apareça por lá!"
+      "de": "Äpfel? Da müssen Sie zu Frau Yilmaz, gleich nebenan.",
+      "pt": "Maçãs? Aí o senhor tem que ir à Frau Yilmaz, logo ao lado."
     },
     {
       "id": "meier-1poo3x5",
@@ -982,12 +982,12 @@
       "pt": "Menores? Bem, o Herr Gruber afirma isso. Ninguém mediu…"
     },
     {
-      "id": "meier-11roovh",
-      "file": "meier-11roovh.mp3",
+      "id": "meier-1tjp8d5",
+      "file": "meier-1tjp8d5.mp3",
       "voice": "meier",
       "scene": "A2 meier_oi",
-      "de": "Äpfel? Da müssen Sie zu Frau Yilmaz, gleich nebenan.",
-      "pt": "Maçãs? Aí o senhor tem que ir à Frau Yilmaz, logo ao lado."
+      "de": "Nicht wahr? Am Donnerstag sitzen wir in der Weinstube. Kommen Sie gern!",
+      "pt": "Não é? Quinta à noite estamos na Weinstube. Apareça por lá!"
     },
     {
       "id": "meier-1o7qoz1",
@@ -1012,6 +1012,14 @@
       "scene": "A2 hoffmann_oi",
       "de": "Sie schauen so … hat jemand meinen Namen gesagt? Jonas?",
       "pt": "O senhor me olha assim… alguém disse meu nome? Jonas?"
+    },
+    {
+      "id": "hoffmann-1gj2fou",
+      "file": "hoffmann-1gj2fou.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_oi",
+      "de": "Nein, nein: Sie ist Mia. Und wie heißen Sie?",
+      "pt": "Não, não: ela é a Mia. E como você se chama?"
     },
     {
       "id": "hoffmann-8hs773",
@@ -1054,14 +1062,6 @@
       "pt": "Mia, diga oi direitinho!"
     },
     {
-      "id": "hoffmann-1gj2fou",
-      "file": "hoffmann-1gj2fou.mp3",
-      "voice": "hoffmann",
-      "scene": "A2 hoffmann_oi",
-      "de": "Nein, nein: Sie ist Mia. Und wie heißen Sie?",
-      "pt": "Não, não: ela é a Mia. E como você se chama?"
-    },
-    {
       "id": "mia-1c56rxn",
       "file": "mia-1c56rxn.mp3",
       "voice": "mia",
@@ -1086,6 +1086,14 @@
       "pt": "Você tem um caderno de viagem! Igualzinho ao Joris!"
     },
     {
+      "id": "mia-1xewljb",
+      "file": "mia-1xewljb.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_oi",
+      "de": "Nein! Papa macht Brezeln. Ich baue Boote!",
+      "pt": "Não! O papai faz pretzels. Eu faço barcos!"
+    },
+    {
       "id": "mia-1w6ap75",
       "file": "mia-1w6ap75.mp3",
       "voice": "mia",
@@ -1100,14 +1108,6 @@
       "scene": "A2 mia_oi",
       "de": "Ja! Ich brauche ein Stück Holz. Joris hat bestimmt welches!",
       "pt": "Sim! Preciso de um pedaço de madeira. O Joris com certeza tem!"
-    },
-    {
-      "id": "mia-1xewljb",
-      "file": "mia-1xewljb.mp3",
-      "voice": "mia",
-      "scene": "A2 mia_oi",
-      "de": "Nein! Papa macht Brezeln. Ich baue Boote!",
-      "pt": "Não! O papai faz pretzels. Eu faço barcos!"
     },
     {
       "id": "mia-5qxdzt",
@@ -1462,6 +1462,22 @@
       "pt": "A pequena do barco precisa de madeira? Ainda tenho retalhos, dou com prazer."
     },
     {
+      "id": "joris-14um7xt",
+      "file": "joris-14um7xt.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_oi",
+      "de": "Das Boot? Nein, ich bin Zimmermann. Aber Boote bauen könnte ich, wenn es sein muss.",
+      "pt": "O barco? Não, sou carpinteiro. Mas fazer barcos eu saberia, se fosse preciso."
+    },
+    {
+      "id": "joris-s8os6d",
+      "file": "joris-s8os6d.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_oi",
+      "de": "So ist die Regel: drei Jahre und ein Tag unterwegs, und nie in die Nähe von zu Hause.",
+      "pt": "Assim manda a Walz: três anos e um dia, e nunca a menos de cinquenta quilômetros de casa."
+    },
+    {
       "id": "joris-fg9uns",
       "file": "joris-fg9uns.mp3",
       "voice": "joris",
@@ -1476,22 +1492,6 @@
       "scene": "B1 joris_oi",
       "de": "Ich brauche übrigens für ein paar Tage eine Werkstatt. Falls du von einer hörst, gib mir Bescheid.",
       "pt": "Aliás, preciso de uma oficina por uns dias. Se ouvir falar de uma, me avise."
-    },
-    {
-      "id": "joris-15x1j6s",
-      "file": "joris-15x1j6s.mp3",
-      "voice": "joris",
-      "scene": "B1 joris_oi",
-      "de": "So will es die Walz: drei Jahre und ein Tag, und nie näher als fünfzig Kilometer an die Heimat.",
-      "pt": "Assim manda a Walz: três anos e um dia, e nunca a menos de cinquenta quilômetros de casa."
-    },
-    {
-      "id": "joris-14um7xt",
-      "file": "joris-14um7xt.mp3",
-      "voice": "joris",
-      "scene": "B1 joris_oi",
-      "de": "Das Boot? Nein, ich bin Zimmermann. Aber Boote bauen könnte ich, wenn es sein muss.",
-      "pt": "O barco? Não, sou carpinteiro. Mas fazer barcos eu saberia, se fosse preciso."
     },
     {
       "id": "joris-e7js8j",
@@ -1518,6 +1518,22 @@
       "pt": "Um carpinteiro procura oficina? A Frau Sommer, relojoeira atrás do Münster, com certeza teria espaço."
     },
     {
+      "id": "yilmaz-tuwg5z",
+      "file": "yilmaz-tuwg5z.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_oi",
+      "de": "Käse? Da sind Sie bei mir falsch. Herr Meier nebenan hat den besten.",
+      "pt": "Queijo da montanha? Aqui o senhor errou. O Herr Meier, ao lado, tem o melhor."
+    },
+    {
+      "id": "yilmaz-e390xh",
+      "file": "yilmaz-e390xh.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_oi",
+      "de": "Gehen Sie hinter dem Münster in die Konviktstraße, die mit den Blumen. Sagen Sie einfach, ich hätte Sie geschickt.",
+      "pt": "Vá por trás do Münster até a Konviktstraße, a das glicínias. Diga só que fui eu que mandei."
+    },
+    {
       "id": "yilmaz-gta9ep",
       "file": "yilmaz-gta9ep.mp3",
       "voice": "yilmaz",
@@ -1532,22 +1548,6 @@
       "scene": "B1 yilmaz_oi",
       "de": "Haben Sie es schon gehört? Angeblich sind die Brezeln von Frau Hug kleiner geworden. Ich glaube kein Wort davon.",
       "pt": "Já ouviu? Dizem que os pretzels da Frau Hug ficaram menores. Não acredito em uma palavra."
-    },
-    {
-      "id": "yilmaz-e390xh",
-      "file": "yilmaz-e390xh.mp3",
-      "voice": "yilmaz",
-      "scene": "B1 yilmaz_oi",
-      "de": "Gehen Sie hinter dem Münster in die Konviktstraße, die mit den Blumen. Sagen Sie einfach, ich hätte Sie geschickt.",
-      "pt": "Vá por trás do Münster até a Konviktstraße, a das glicínias. Diga só que fui eu que mandei."
-    },
-    {
-      "id": "yilmaz-tuwg5z",
-      "file": "yilmaz-tuwg5z.mp3",
-      "voice": "yilmaz",
-      "scene": "B1 yilmaz_oi",
-      "de": "Käse? Da sind Sie bei mir falsch. Herr Meier nebenan hat den besten.",
-      "pt": "Queijo da montanha? Aqui o senhor errou. O Herr Meier, ao lado, tem o melhor."
     },
     {
       "id": "yilmaz-6uhlfd",
@@ -1574,28 +1574,28 @@
       "pt": "Um caderno de viagem! Meu avô também andou pela estrada, como padeiro, até Viena."
     },
     {
-      "id": "meier-yxpcgp",
-      "file": "meier-yxpcgp.mp3",
-      "voice": "meier",
-      "scene": "B1 meier_oi",
-      "de": "Sag ich doch! Am Donnerstag sitzen wir in der Weinstube am Bächle. Kommen Sie dazu, da hört man alles aus der Stadt.",
-      "pt": "Eu não disse? Quinta à noite estamos na Weinstube am Bächle. Venha junto, lá se ouve tudo o que acontece na cidade."
-    },
-    {
-      "id": "meier-1nv7z6t",
-      "file": "meier-1nv7z6t.mp3",
-      "voice": "meier",
-      "scene": "B1 meier_oi",
-      "de": "Herr Gruber ist ganz sicher. Gemessen hat es aber niemand. Am Münster gibt es doch alte Maße für Brot …",
-      "pt": "Bem, o Herr Gruber afirma com toda a convicção. Mas ninguém mediu. No Münster tem umas medidas antigas de pão…"
-    },
-    {
       "id": "meier-94wg62",
       "file": "meier-94wg62.mp3",
       "voice": "meier",
       "scene": "B1 meier_oi",
       "de": "Äpfel? Nein, die hat Frau Yilmaz, gleich nebenan. Ich bleibe beim Käse.",
       "pt": "Frutas? Não, esse é o reino da Frau Yilmaz, logo ao lado. Eu fico com o queijo."
+    },
+    {
+      "id": "meier-rs1t8w",
+      "file": "meier-rs1t8w.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_oi",
+      "de": "Herr Gruber ist ganz sicher. Gemessen hat es aber niemand. Am Münster kann man Brot doch messen …",
+      "pt": "Bem, o Herr Gruber afirma com toda a convicção. Mas ninguém mediu. No Münster tem umas medidas antigas de pão…"
+    },
+    {
+      "id": "meier-yxpcgp",
+      "file": "meier-yxpcgp.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_oi",
+      "de": "Sag ich doch! Am Donnerstag sitzen wir in der Weinstube am Bächle. Kommen Sie dazu, da hört man alles aus der Stadt.",
+      "pt": "Eu não disse? Quinta à noite estamos na Weinstube am Bächle. Venha junto, lá se ouve tudo o que acontece na cidade."
     },
     {
       "id": "meier-tzabpk",
@@ -1622,6 +1622,14 @@
       "pt": "O senhor me olha como se alguém tivesse falado de mim. Era sobre um Jonas?"
     },
     {
+      "id": "hoffmann-17iokir",
+      "file": "hoffmann-17iokir.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_oi",
+      "de": "Zur Familie Hug? Das wüsste ich! Ihre Enkelin ist Lena. Und wer sind Sie?",
+      "pt": "Da família Hug? Eu saberia! A neta dela é a Lena. E quem é você?"
+    },
+    {
       "id": "hoffmann-18a0hym",
       "file": "hoffmann-18a0hym.mp3",
       "voice": "hoffmann",
@@ -1644,14 +1652,6 @@
       "scene": "B1 hoffmann_oi",
       "de": "Ich verkaufe hier Brezeln. Um ein Uhr mache ich Schluss und hole Mia von der Schule ab.",
       "pt": "Tenho a banca de pretzel. À uma hora encerro e busco a Mia na escola."
-    },
-    {
-      "id": "hoffmann-17iokir",
-      "file": "hoffmann-17iokir.mp3",
-      "voice": "hoffmann",
-      "scene": "B1 hoffmann_oi",
-      "de": "Zur Familie Hug? Das wüsste ich! Ihre Enkelin ist Lena. Und wer sind Sie?",
-      "pt": "Da família Hug? Eu saberia! A neta dela é a Lena. E quem é você?"
     },
     {
       "id": "mia-1cetk5s",
@@ -1678,6 +1678,14 @@
       "pt": "Isso é um caderno de viagem? O Joris também tem um, cheio de carimbos!"
     },
     {
+      "id": "mia-1xr10v6",
+      "file": "mia-1xr10v6.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_oi",
+      "de": "Manchmal. Aber jetzt geht es um mein Boot, nicht um Brezeln!",
+      "pt": "Às vezes. Mas agora o assunto é meu barco, não pretzel!"
+    },
+    {
       "id": "mia-1jamsmc",
       "file": "mia-1jamsmc.mp3",
       "voice": "mia",
@@ -1692,14 +1700,6 @@
       "scene": "B1 mia_oi",
       "de": "Ein langes Stück Holz für mein Boot. Frag Joris, der Zimmermann hat immer Holz dabei!",
       "pt": "Um pedaço reto de madeira para o mastro. Pergunta ao Joris, o carpinteiro sempre tem sobras!"
-    },
-    {
-      "id": "mia-1xr10v6",
-      "file": "mia-1xr10v6.mp3",
-      "voice": "mia",
-      "scene": "B1 mia_oi",
-      "de": "Manchmal. Aber jetzt geht es um mein Boot, nicht um Brezeln!",
-      "pt": "Às vezes. Mas agora o assunto é meu barco, não pretzel!"
     },
     {
       "id": "mia-t4ddvf",
