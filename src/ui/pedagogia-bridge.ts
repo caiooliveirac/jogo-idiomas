@@ -270,7 +270,7 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   for (const n of g.city.npcs) {
     if (!npcIsInteractive(g.city, n)) continue
     const p = npcProgress(s, g.city, n.id)
-    if (!p.available && !p.done) continue
+    if ((n.if || !n.node) && !p.available && !p.done) continue
     const ch = chs.find(c => c.contexto.npc === n.id)
     out.push({
       npcId: n.id,

@@ -1246,7 +1246,7 @@ function wantsToTalk(s: State, at: Vec, npcId: string): boolean {
   if (s.activeNpcFocus) return s.activeNpcFocus === npcId
   if (s.carrying || (s.boat === 'fugindo' && s.flags.includes('ajudando'))) return false
   const destination = s.route.at(-1) ?? s.target
-  return !destination || dist(destination, at) <= TALK_RADIUS + 0.6
+  return !destination || dist(destination, at) < TALK_RADIUS
 }
 
 /** Morador com conhecimento continua conversável após a missão, incluindo o passante. */
