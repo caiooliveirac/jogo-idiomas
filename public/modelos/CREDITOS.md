@@ -74,9 +74,9 @@ Pacotes de animação (Meshy, 3 cr/movimento, 114 no total), mesma montagem e co
 | anim/homem.glb | player_m (rig 01a246d9-21fc-70e5-b7a2-977b20e282c2) | 01a24c2e-8cdf-7519-900a-e7a44d727e8c, 01a24c2e-8fb6-71c8-ad6c-68a7e3004ee1 | 4f50d1b49b3966dc13c1a116eba2d49314d4762de6e113f6a1360c80a7abe01a |
 | anim/crianca.glb | kid_girl (rig 01a2434c-c601-725d-afd3-d91066b06908) | 01a24c2e-91f9-7637-b4db-bc92d6185727 | cbe46d41a0c6739923f13062beeab363437e0cdad568884253a528428851ec82 |
 
-Modelos provisórios dos moradores (acervo do jogo antigo, `/dados/world/hd/people/`, Meshy da assinatura do Caio, 05/12/2026),
-com textura reduzida para 1024 px WebP por `scripts/leve.mjs` (malha e esqueleto intactos). Saem quando a thread do visual
-entregar o modelo de cada morador (`conteudo/freiburg/elenco-movimento.md` no vault).
+Modelos provisórios dos moradores (acervo do jogo antigo, `/dados/world/hd/people/`): usados de 06/12 até o PR #125 trazer os
+definitivos e removidos em seguida. Ficam aqui só como procedência. `mia.glb` e `yilmaz.glb` (acervo) passaram por
+`scripts/leve.mjs` (textura 1024 px WebP, malha e esqueleto intactos): 12 MB → 1,0 MB e 3,5 MB → 0,46 MB.
 
 | Arquivo | Usado por | Meshy modelo → rig |
 |---|---|---|
@@ -93,6 +93,8 @@ entregar o modelo de cada morador (`conteudo/freiburg/elenco-movimento.md` no va
 | joris.glb | Tripo Studio (conta do Caio, 06/12/2026): morador da fila do roteiro, multivista HD v3.5 + textura 2K + rig Mixamo (frente +X no repouso; clipe.ts alinha) a partir de jogo-idiomas-vault/arte/moradores/joris.png | modelo 01a24c39-1bdc-74e8-a032-389e778f5b18 → rig 01a24c39-d624-73e0-a7e5-4870db1c9068 | 3b47c0b24ffb0b1255766e83a594b85f50b4962da9c8dd6713195a551adf50d0 |
 | seidel.glb | Tripo Studio (conta do Caio, 06/12/2026): morador da fila do roteiro, multivista HD v3.5 + textura 2K + rig Mixamo (frente +X no repouso; clipe.ts alinha) a partir de jogo-idiomas-vault/arte/moradores/seidel.png | modelo 01a24c3b-76cd-7be7-abd4-dbe05c51ec29 → rig 01a24c3d-49bb-7508-a84b-b0e27b06688d | eb033198893cbe764dd206b4085121dbe07b46550b53c284d1ba98a5c7bfd16c |
 | lenz.glb | Tripo Studio (conta do Caio, 06/12/2026): morador da fila do roteiro, multivista HD v3.5 + textura 2K + rig Mixamo (frente +X no repouso; clipe.ts alinha) a partir de jogo-idiomas-vault/arte/moradores/lenz.png | modelo 01a24c3e-c5ba-737f-99bb-574d331aa850 → rig 01a24c3f-108c-71d2-949b-e409b7bb41ce | b5cf8e53cb8fe4d3087c1c47f8a7f625ac0fdf9651edb6cd8c664d71f970b7ee |
-| mia.glb | Meshy do jogo antigo (/dados/world/hd/people/kid_girl.glb, conta do Caio), rig Mixamo com clipes próprios | Meshy 01a2434b-442e-7783-8f89-f58828064117 | 6b998ea9b466dd561e228ecdd86b45e47382cb50f3706527df4f86e8ac6303be |
-| yilmaz.glb | Meshy do jogo antigo (/dados/world/hd/people/baker.glb, conta do Caio), rig Mixamo com clipes próprios | Meshy 01a24683-8aec-748b-950a-a49a0892e57a | 1b179279d903195ac54663f86cd41925b2d308013031f28f78e7d4d4f0e2d35e |
+| mia.glb | Meshy do jogo antigo (/dados/world/hd/people/kid_girl.glb, conta do Caio), rig Mixamo com clipes próprios | Meshy 01a2434b-442e-7783-8f89-f58828064117 | dae7350771c1b25c108ed72c79569797d6d7105caced58dc620d1864a426ea63 (textura 1024 WebP, scripts/leve.mjs) |
+| yilmaz.glb | Meshy do jogo antigo (/dados/world/hd/people/baker.glb, conta do Caio), rig Mixamo com clipes próprios | Meshy 01a24683-8aec-748b-950a-a49a0892e57a | d2e9e7c4e49232cc51243698e3586339b9f2d51261eb40a5892b177f48442269 (textura 1024 WebP, scripts/leve.mjs) |
 | lena.glb | Tripo Studio (conta do Caio, 06/12/2026): Lena Vogt adulta no estilo diorama (substitui o Meshy realista do #85), multivista HD v3.5 + textura 2K + rig Mixamo, conceito jogo-idiomas-vault/arte/moradores/lena.png | modelo 01a24c43-8a22-7c91-a9ca-78cb99e8b964 → rig 01a24c43-cc26-7eaf-907d-179296d47aa8 | 6195983993c3e67a1fd9a56c87f9e0e1e9f10a3d9e33a577fc7f4d80fff7c8f0 |
+
+Idles femininos extras (Idle 6, Idle 8, Idle 2) em anim/mulher.glb: tarefa 01a24c42-7a1e-7723-afb7-22eaee7e4ef5 (9 créditos). sha256 novo de anim/mulher.glb: 1d41286f7ddef1b98491fcac5d8152089a3b224e547d1034eaf9fe9ab3dc2f80
