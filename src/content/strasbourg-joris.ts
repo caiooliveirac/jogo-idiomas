@@ -55,7 +55,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'En pierre ?', 'Il est en pierre ?', 'Il est fait en pierre, non ?'),
-        pt: 'De pedra?',
+        pt: p(n, 'De pedra?', 'É de pedra?', 'É feito de pedra, não?'),
         ok: false,
         reply: [fala({
           A1: ['Non ! La pierre est en bas. Lève la tête !', 'Não! A pedra fica embaixo. Levante a cabeça!'],
@@ -65,7 +65,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Ton équipe, c’est combien de personnes ?', 'Il y a combien de personnes dans ton équipe ?', 'Combien de personnes travaillent dans ton équipe ?'),
-        pt: 'Quantas pessoas tem a sua equipe?',
+        pt: p(n, 'Quantas pessoas tem a sua equipe?', 'Quantas pessoas há na sua equipe?', 'Quantas pessoas trabalham na sua equipe?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -76,7 +76,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'En bois !', 'Il est en bois !', 'En haut, il est fait en bois !'),
-        pt: 'De madeira!',
+        pt: p(n, 'De madeira!', 'É de madeira!', 'Em cima, é feito de madeira!'),
         ok: true,
         producoes: ['Le toit est en bois.', 'En bois !', 'C’est du bois.', 'Il est en bois.'],
         effect: 'fechar',
@@ -117,7 +117,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Je fais des toits.', 'J’apprends à faire des toits.', 'J’apprends à faire des toits, comme toi.'),
-        pt: 'Faço telhados.',
+        pt: p(n, 'Faço telhados.', 'Aprendo a fazer telhados.', 'Aprendo a fazer telhados, como você.'),
         ok: false,
         reply: [fala({
           A1: ['Des toits ? Non ! Ça, c’est mon métier !', 'Telhados? Não! Esse é o meu ofício!'],
@@ -127,7 +127,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'J’apprends à lire les titres.', 'J’apprends à lire les titres et à aider les clients.', 'J’apprends à lire chaque titre et à conseiller les clients.'),
-        pt: 'Aprendo a ler os títulos.',
+        pt: p(n, 'Aprendo a ler os títulos.', 'Aprendo a ler os títulos e ajudar os fregueses.', 'Aprendo a ler cada título e aconselhar os fregueses.'),
         ok: true,
         producoes: ['J’apprends le métier de bouquiniste.', 'Je travaille avec les livres.', 'J’aide Henri avec les livres.', 'J’apprends à lire les titres.'],
         set: ['joris:apprenti-vu'],
@@ -174,7 +174,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Colmar ? C’est à Fribourg ?', 'Colmar, c’est près de Fribourg ?', 'Colmar, ce n’est pas en Allemagne, près de Fribourg ?'),
-        pt: 'Colmar? Fica em Freiburg?',
+        pt: p(n, 'Colmar? Fica em Freiburg?', 'Colmar fica perto de Freiburg?', 'Colmar não fica na Alemanha, perto de Freiburg?'),
         ok: false,
         reply: [fala({
           A1: ['Non ! Colmar est en Alsace, ici.', 'Não! Colmar fica na Alsácia, aqui.'],
@@ -184,7 +184,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Tu pars avec ton équipe ?', 'Ton équipe part avec toi ?', 'Ton équipe part avec toi, ou tu voyages seul ?'),
-        pt: 'Você vai com a sua equipe?',
+        pt: p(n, 'Você vai com a sua equipe?', 'Sua equipe vai com você?', 'Sua equipe vai com você ou você viaja sozinho?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -195,7 +195,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Bonne route, Joris !', 'Bonne route, Joris ! À bientôt à Colmar !', 'Bonne route, Joris ! On se retrouve à Colmar, promis.'),
-        pt: 'Boa viagem, Joris!',
+        pt: p(n, 'Boa viagem, Joris!', 'Boa viagem, Joris! Até breve em Colmar!', 'Boa viagem, Joris! A gente se encontra em Colmar, prometo.'),
         ok: true,
         producoes: ['Bonne route, Joris !', 'À bientôt à Colmar !', 'Bon voyage, Joris !', 'On se retrouve à Colmar.', 'Bonne route avec tes outils !'],
         set: ['joris:route'],

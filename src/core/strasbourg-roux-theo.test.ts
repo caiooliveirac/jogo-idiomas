@@ -162,7 +162,7 @@ describe('cenas semGlosa em Strasbourg (Roux e Théo)', () => {
       choose(g, visibleChoices(g).find(c => c.de === texto)!)
       expect(pontosDemonstrados(g.state.profile, 'fr')).toBe(0)
       expect(g.state.phase).toBe('explorar')
-      expect(g.state.hero.items.pain).toBe(1)
+      expect(g.state.hero.items['pain'] ?? 0).toBe(texto === 'Je ne sais plus.' ? 0 : 1)
     }
     for (const texto of ['C’est le … !', 'Je ne sais plus.']) {
       const g = entrarTheo('A1')

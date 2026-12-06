@@ -149,7 +149,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Un billet de train, s’il vous plaît.', 'Je voudrais un billet de train.', 'Pourrais-je acheter un billet de train ici ?'),
-        pt: 'Um bilhete de trem, por favor.',
+        pt: p(n, 'Um bilhete de trem, por favor.', 'Queria um bilhete de trem.', 'Eu poderia comprar um bilhete de trem aqui?'),
         ok: false,
         reply: [fala({
           A1: ['Un billet ? Non, la gare est loin !', 'Um bilhete? Não, a estação é longe!'],
@@ -159,7 +159,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Oui, un pain chaud !', 'Oui, je veux bien un pain chaud !', 'Oui, volontiers : donnez-moi un pain encore chaud !'),
-        pt: 'Sim, um pão quentinho!',
+        pt: p(n, 'Sim, um pão quentinho!', 'Sim, quero um pão quente!', 'Sim, com prazer: dê-me um pão ainda quente!'),
         if: 'rev:pain',
         ok: true,
         info: true,
@@ -172,7 +172,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Un pain, s’il vous plaît.', 'Je voudrais un pain, s’il vous plaît.', 'Je vais prendre un grand pain frais, s’il vous plaît.'),
-        pt: 'Um pão, por favor.',
+        pt: p(n, 'Um pão, por favor.', 'Queria um pão, por favor.', 'Vou levar um pão grande e fresco, por favor.'),
         ok: true,
         cost: 150,
         producoes: ['Bonjour, un pain, s’il vous plaît.', 'Je voudrais un pain.', 'Je prends un pain.', 'Un pain, merci.'],
@@ -187,7 +187,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Un croissant, s’il vous plaît.', 'Je voudrais un croissant, s’il vous plaît.', 'Je prends un croissant pour la route, s’il vous plaît.'),
-        pt: 'Um croissant, por favor.',
+        pt: p(n, 'Um croissant, por favor.', 'Queria um croissant, por favor.', 'Levo um croissant para a viagem, por favor.'),
         ok: true,
         cost: 120,
         producoes: ['Bonjour, un croissant, s’il vous plaît.', 'Je voudrais un croissant.', 'Je prends un croissant.'],
@@ -202,7 +202,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Un café, s’il vous plaît.', 'Je voudrais un café chaud, s’il vous plaît.', 'Un café bien chaud pour bien commencer la journée, s’il vous plaît.'),
-        pt: 'Um café, por favor.',
+        pt: p(n, 'Um café, por favor.', 'Queria um café quente, por favor.', 'Um café bem quente para começar bem o dia, por favor.'),
         ok: true,
         cost: 180,
         producoes: ['Bonjour, un café, s’il vous plaît.', 'Je voudrais un café chaud.', 'Un café avec du lait, s’il vous plaît.'],
@@ -226,7 +226,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Bonjour ! Rien maintenant, merci.', 'Bonjour ! Je passe seulement dire bonjour.', 'Bonjour Madame Roux ! Je ne prends rien aujourd’hui, je passe juste vous saluer.'),
-        pt: 'Bom dia! Nada agora, obrigado.',
+        pt: p(n, 'Bom dia! Nada agora, obrigado.', 'Bom dia! Só passei para dar um oi.', 'Bom dia, Madame Roux! Não vou levar nada hoje, só passei para cumprimentá-la.'),
         ok: true,
         producoes: ['Bonjour, je passe dire bonjour.', 'Rien, merci beaucoup.', 'Bonjour Madame Roux !'],
         effect: 'fechar',
@@ -250,7 +250,7 @@ function cenas(n: Level): Dialog {
         B1: ['Parfait, essayons sans aucune aide : je suis sûre que vous vous en souvenez !', 'Perfeito, vamos tentar sem ajuda nenhuma: tenho certeza de que você lembra!'],
       }),
       fala({
-        A1: ['Il est chaud et bon. Vous voulez quoi ?', 'Ele está quente e gostoso. Você quer o quê?'],
+        A1: ['On le coupe à table. Vous voulez quoi ?', 'A gente o corta à mesa. Você quer o quê?'],
         A2: ['Il est chaud, frais et on le mange à chaque repas. Vous prenez quoi ?', 'Ele é quente, fresco e a gente come em toda refeição. O que você leva?'],
         B1: ['Il sort chaud chaque matin, il est frais, et on le partage à table à chaque repas. Vous voulez quoi ?', 'Ele sai quente toda manhã, é fresco, e a gente divide à mesa em toda refeição. O que você quer?'],
       }),
@@ -273,26 +273,24 @@ function cenas(n: Level): Dialog {
         cost: 150,
         producoes: ['Un pain, s’il vous plaît.', 'Un pain.', 'Je voudrais un pain.', 'Je prends un pain.', 'Je veux un pain, s’il vous plaît.', 'Bonjour, un pain, s’il vous plaît.'],
         set: ['roux:habitue', 'roux:sans-aide'],
+        setIfDemonstrated: ['roux:sans-aide'],
         effect: 'fechar',
         reward: { item: 'pain' },
         reply: [fala({
           A1: ['Oui, un pain ! À demain !', 'Sim, um pão! Até amanhã!'],
-          A2: ['Oui, un pain ! Vous avez trouvé seul ! À demain !', 'Sim, um pão! Você achou sozinho! Até amanhã!'],
-          B1: ['Oui, exactement, un pain ! Vous n’aviez vraiment besoin d’aucune aide. À demain !', 'Sim, exatamente, um pão! Você não precisou mesmo de ajuda nenhuma. Até amanhã!'],
+          A2: ['Oui, un pain ! À demain, et bon repas !', 'Sim, um pão! Até amanhã e boa refeição!'],
+          B1: ['Oui, exactement, un pain ! Vous voilà avec votre pain du jour. À demain !', 'Sim, exatamente, um pão! Aqui está seu pão do dia. Até amanhã!'],
         })],
       },
       {
         de: 'Je ne sais plus.',
         pt: 'Não lembro mais.',
         ok: true,
-        cost: 150,
-        set: ['roux:habitue'],
         effect: 'fechar',
-        reward: { item: 'pain' },
         reply: [fala({
           A1: ['Ce n’est rien : un pain !', 'Não tem problema: um pão!'],
           A2: ['Ce n’est rien : c’est un pain ! À demain !', 'Não tem problema: é um pão! Até amanhã!'],
-          B1: ['Ce n’est rien du tout : vous avez oublié le mot pain ! Prenez donc, et à demain !', 'Não tem problema nenhum: você esqueceu a palavra pão! Leve então, e até amanhã!'],
+          B1: ['Ce n’est rien du tout : vous avez oublié le mot pain ! À demain !', 'Não tem problema nenhum: você esqueceu a palavra pão! Até amanhã!'],
         })],
       },
     ],
@@ -320,7 +318,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Vous ouvrez à midi ?', 'Vous ouvrez seulement à midi ?', 'Est-ce que la boulangerie ouvre seulement à midi ?'),
-        pt: 'A senhora abre ao meio-dia?',
+        pt: p(n, 'A senhora abre ao meio-dia?', 'A senhora só abre ao meio-dia?', 'A padaria só abre ao meio-dia?'),
         ok: false,
         reply: [fala({
           A1: ['À midi ? Jamais ! Trop tard !', 'Ao meio-dia? Jamais! Tarde demais!'],
@@ -330,7 +328,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Quel est le prix du pain ?', 'Quel est le prix d’un grand pain ?', 'Est-ce que le prix change selon le jour ?'),
-        pt: 'Qual é o preço do pão?',
+        pt: p(n, 'Qual é o preço do pão?', 'Qual é o preço de um pão grande?', 'O preço muda conforme o dia?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -341,7 +339,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Est-ce que vous ouvrez tôt demain ?', 'Vous ouvrez encore à six heures demain ?', 'Est-ce que vous pouvez vraiment tenir ce rythme chaque matin ?'),
-        pt: 'A senhora abre cedo amanhã?',
+        pt: p(n, 'A senhora abre cedo amanhã?', 'A senhora abre às seis de novo amanhã?', 'A senhora realmente consegue manter esse ritmo toda manhã?'),
         ok: true,
         producoes: ['Bonjour ! Vous ouvrez à six heures ?', 'Le prix du pain est très bon.', 'Vous commencez très tôt le matin !'],
         effect: 'fechar',
@@ -377,8 +375,8 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       {
-        de: p(n, 'Vous travaillez seule ici ?', 'Personne ne passe dans ce quartier ?', 'Est-ce que cette maison est nouvelle ?'),
-        pt: 'A senhora trabalha sozinha aqui?',
+        de: p(n, 'Vous travaillez seule ici ?', 'Personne ne passe dans ce quartier ?', 'Est-ce que vous travaillez seule dans cette grande maison ?'),
+        pt: p(n, 'A senhora trabalha sozinha aqui?', 'Ninguém passa neste bairro?', 'A senhora trabalha sozinha nesta casa grande?'),
         ok: false,
         reply: [fala({
           A1: ['Non ! Ma famille et mes voisins aident.', 'Não! Minha família e meus vizinhos ajudam.'],
@@ -388,7 +386,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Henri habite aussi dans le quartier ?', 'Est-ce que Henri vit près d’ici ?', 'Vous connaissez Henri et Théo depuis longtemps ?'),
-        pt: 'O Henri mora no bairro também?',
+        pt: p(n, 'O Henri mora no bairro também?', 'O Henri mora aqui perto?', 'A senhora conhece Henri e Théo há muito tempo?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -399,7 +397,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Quelle belle histoire de famille !', 'Votre mère a créé un vrai lieu de vie.', 'Quelle belle histoire ! On sent vraiment que tout le quartier vous aime.'),
-        pt: 'Que bela história de família!',
+        pt: p(n, 'Que bela história de família!', 'Sua mãe criou um verdadeiro lugar de convivência.', 'Que bela história! Dá para sentir que todo o bairro gosta da senhora.'),
         ok: true,
         producoes: ['Votre boulangerie est très belle.', 'J’aime la carte de ce quartier.', 'Bienvenue dans ce beau quartier !', 'Quelle belle histoire de famille !'],
         effect: 'fechar',
@@ -436,7 +434,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Théo joue à la gare ?', 'Il doit venir à la gare ?', 'Vous voulez qu’il joue devant la gare ?'),
-        pt: 'O Théo toca na estação?',
+        pt: p(n, 'O Théo toca na estação?', 'Ele deve ir à estação?', 'A senhora quer que ele toque diante da estação?'),
         ok: false,
         reply: [fala({
           A1: ['Non ! Ici, devant la boulangerie !', 'Não! Aqui, na frente da padaria!'],
@@ -446,7 +444,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'C’est à quelle heure, dimanche ?', 'À quelle heure devons-nous arriver dimanche ?', 'Est-ce que tout le monde peut venir dimanche matin ?'),
-        pt: 'A que horas é no domingo?',
+        pt: p(n, 'A que horas é no domingo?', 'A que horas devemos chegar no domingo?', 'Todo mundo pode vir no domingo de manhã?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -457,7 +455,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Oui ! Je vais voir Théo maintenant.', 'Oui, avec plaisir ! Je vais prévenir Théo.', 'Avec grand plaisir ! Je pars voir Théo au bord de la rivière tout de suite.'),
-        pt: 'Sim! Vou ver o Théo agora.',
+        pt: p(n, 'Sim! Vou ver o Théo agora.', 'Sim, com prazer! Vou avisar Théo.', 'Com muito prazer! Vou agora mesmo ver Théo à beira do rio.'),
         ok: true,
         producoes: ['Oui, je vais voir Théo.', 'D’accord, je dis dix heures à Théo.', 'Oui, s’il vous plaît, je porte votre message.'],
         set: ['roux:recado-theo'],
@@ -490,7 +488,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Non, il part en train.', 'Il dit qu’il ne joue jamais.', 'Il préfère rester loin de la place.'),
-        pt: 'Não, ele parte de trem.',
+        pt: p(n, 'Não, ele parte de trem.', 'Ele diz que nunca toca.', 'Ele prefere ficar longe da praça.'),
         ok: false,
         reply: [fala({
           A1: ['Vraiment ? Je crois que non !', 'Sério? Acho que não!'],
@@ -500,7 +498,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Oui ! Il vient dimanche à dix heures.', 'Oui ! Il apporte son accordéon à dix heures.', 'Oui, avec joie ! Il arrive dimanche à dix heures avec son accordéon.'),
-        pt: 'Sim! Ele vem domingo às dez horas.',
+        pt: p(n, 'Sim! Ele vem domingo às dez horas.', 'Sim! Ele traz o acordeão às dez horas.', 'Sim, com alegria! Ele chega domingo às dez com o acordeão.'),
         ok: true,
         producoes: ['Oui, il vient dimanche !', 'Il vient avec son accordéon.', 'Oui, à dix heures !', 'Voilà mon cahier pour un tampon.'],
         effect: 'fechar',

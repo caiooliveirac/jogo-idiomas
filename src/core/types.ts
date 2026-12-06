@@ -33,6 +33,8 @@ export interface Choice {
   next?: string
   effect?: Effect
   set?: string[]
+  /** Subconjunto de set que só é gravado com produção autônoma demonstrada (não por clique na lacuna). */
+  setIfDemonstrated?: string[]
   if?: FlagCond
   /** Recompensa ao escolher (XP, dinheiro, item, coleção, amizade, XP de profissão). */
   reward?: Reward

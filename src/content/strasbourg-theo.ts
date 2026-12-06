@@ -18,15 +18,15 @@ function cenas(n: Level): Dialog {
       fala({
         A1: ['Ici, le temps change très vite !', 'Aqui, o tempo muda muito rápido!'],
         A2: ['Au bord de la rivière, le temps change souvent pendant la journée !', 'À beira do rio, o tempo muda com frequência durante o dia!'],
-        B1: ['Au bord de la rivière, le temps change tellement vite qu’on peut voir deux saisons dans le même jour.', 'À beira do rio, o tempo muda tão rápido que dá para ver duas estações no mesmo dia.'],
+        B1: ['Au bord de la rivière, le temps change tellement vite qu’on peut voir deux saisons le même jour.', 'À beira do rio, o tempo muda tão rápido que dá para ver duas estações no mesmo dia.'],
       }),
       fala({
-        A1: ['Le matin, le vent passe avant le soleil.', 'De manhã, o vento passa antes do sol.'],
+        A1: ['Le vent est froid, puis le soleil arrive.', 'O vento está frio, depois chega o sol.'],
         A2: ['Le matin, le vent est frais, puis le soleil arrive vers midi.', 'De manhã o vento é fresco, depois o sol chega perto do meio-dia.'],
         B1: ['Le matin, le vent froid passe sur l’eau, puis le soleil revient chauffer les pierres vers midi.', 'De manhã o vento frio passa na água, depois o sol volta a aquecer as pedras perto do meio-dia.'],
       }),
       fala({
-        A1: ['En hiver, il fait froid et nuit tôt.', 'No inverno faz frio e escurece cedo.'],
+        A1: ['En hiver, il fait froid. La nuit vient tôt.', 'No inverno faz frio e escurece cedo.'],
         A2: ['En hiver, la pluie et le froid arrivent vite, mais l’été est chaud !', 'No inverno, a chuva e o frio chegam rápido, mas o verão é quente!'],
         B1: ['En hiver, la nuit tombe tôt avec la pluie ou la neige, alors qu’en été on reste dehors jusqu’au soir.', 'No inverno a noite cai cedo com chuva ou neve, enquanto no verão ficamos lá fora até tarde.'],
       }),
@@ -34,7 +34,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Il fait toujours chaud ici ?', 'Le soleil brille donc toute l’année ?', 'Est-ce qu’il fait toujours sec et chaud à Strasbourg ?'),
-        pt: 'Sempre faz calor aqui?',
+        pt: p(n, 'Sempre faz calor aqui?', 'Então o sol brilha o ano inteiro?', 'É sempre seco e quente em Estrasburgo?'),
         ok: false,
         reply: [fala({
           A1: ['Non ! En hiver, il y a la pluie !', 'Não! No inverno há chuva!'],
@@ -43,8 +43,8 @@ function cenas(n: Level): Dialog {
         })],
       },
       {
-        de: p(n, 'Quelle saison préfères-tu ?', 'Quelle saison est la meilleure pour jouer ?', 'Comment fais-tu quand la pluie commence pendant un morceau ?'),
-        pt: 'Qual estação você prefere?',
+        de: p(n, 'Quelle saison préfères-tu ?', 'Quelle saison est la meilleure pour jouer ?', 'Quelle saison préfères-tu pour jouer au bord de l’eau ?'),
+        pt: p(n, 'Qual estação você prefere?', 'Qual é a melhor estação para tocar?', 'Qual estação você prefere para tocar à beira da água?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -55,7 +55,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'J’aime le soleil près de la rivière !', 'J’aime bien le soleil et le temps doux.', 'Je préfère aussi le soleil doux du printemps au bord de l’Ill.'),
-        pt: 'Eu gosto do sol perto do rio!',
+        pt: p(n, 'Eu gosto do sol perto do rio!', 'Gosto do sol e do tempo ameno.', 'Também prefiro o sol suave da primavera à beira do Ill.'),
         ok: true,
         producoes: ['J’aime le soleil !', 'Le temps est beau près de la rivière.', 'J’aime le printemps et le soleil.', 'Pas de pluie, juste du soleil !'],
         set: ['theo:meteo'],
@@ -93,7 +93,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'C’est à droite vers la gare ?', 'Je dois prendre à droite vers la gare ?', 'Il faut donc partir à droite derrière la gare ?'),
-        pt: 'É à direita rumo à estação?',
+        pt: p(n, 'É à direita rumo à estação?', 'Devo virar à direita rumo à estação?', 'Então é preciso ir à direita atrás da estação?'),
         ok: false,
         reply: [fala({
           A1: ['Non, à gauche ! La gare est derrière.', 'Não, à esquerda! A estação fica atrás.'],
@@ -103,7 +103,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Est-ce que c’est loin d’ici ?', 'C’est loin à pied depuis la place ?', 'Combien de temps faut-il pour faire le tour à pied ?'),
-        pt: 'É longe daqui?',
+        pt: p(n, 'É longe daqui?', 'É longe a pé desde a praça?', 'Quanto tempo se leva para dar a volta a pé?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -114,7 +114,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Merci ! Je cherche le pont et les toits.', 'Super ! Je vais voir les ponts et la carte.', 'Merci pour le conseil ! Je vais traverser le pont et regarder les vieux toits.'),
-        pt: 'Obrigado! Vou procurar a ponte e os telhados.',
+        pt: p(n, 'Obrigado! Vou procurar a ponte e os telhados.', 'Legal! Vou ver as pontes e o mapa.', 'Obrigado pelo conselho! Vou atravessar a ponte e olhar os telhados antigos.'),
         ok: true,
         producoes: ['Je regarde la carte et le toit.', 'Je vais voir le vieux pont.', 'Où est le bouquiniste sur la carte ?', 'Merci pour ton conseil !'],
         set: ['theo:promenade'],
@@ -152,7 +152,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Il faut payer un gros prix ?', 'Le concert de dimanche coûte cher ?', 'Est-ce qu’il faut payer un droit d’entrée pour ce concert ?'),
-        pt: 'Tem que pagar um preço alto?',
+        pt: p(n, 'Tem que pagar um preço alto?', 'O concerto de domingo é caro?', 'É preciso pagar ingresso para esse concerto?'),
         ok: false,
         reply: [fala({
           A1: ['Non, rien ! Bienvenue sans payer !', 'Não, nada! Bem-vindo sem pagar!'],
@@ -162,7 +162,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'C’est difficile d’apprendre l’accordéon ?', 'Comment as-tu appris ce métier de musique ?', 'Est-ce que tu donnes parfois un conseil à ceux qui commencent ?'),
-        pt: 'É difícil aprender acordeão?',
+        pt: p(n, 'É difícil aprender acordeão?', 'Como você aprendeu esse ofício musical?', 'Você às vezes dá conselhos a quem está começando?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -173,7 +173,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'J’arrive dimanche pour l’accordéon !', 'Je viens dimanche écouter ton accordéon !', 'Compte sur moi dimanche : j’ai vraiment hâte d’entendre ton accordéon sur le quai !'),
-        pt: 'Eu chego no domingo para o acordeão!',
+        pt: p(n, 'Eu chego no domingo para o acordeão!', 'Vou ouvir seu acordeão no domingo!', 'Conte comigo no domingo: estou ansioso para ouvir seu acordeão no cais!'),
         ok: true,
         producoes: ['J’aime ton accordéon !', 'Je viens dimanche écouter l’accordéon.', 'À dimanche avec l’accordéon !', 'Nous jouons ensemble dimanche !'],
         set: ['theo:dimanche'],
@@ -206,7 +206,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'À deux heures de la nuit.', 'Elle t’attend à deux heures de la nuit.', 'Elle m’a demandé de te dire : deux heures de la nuit.'),
-        pt: 'Às duas horas da madrugada.',
+        pt: p(n, 'Às duas horas da madrugada.', 'Ela espera você às duas da madrugada.', 'Ela me pediu para dizer: duas da madrugada.'),
         ok: false,
         reply: [fala({
           A1: ['La nuit ? Non ! Quelle heure le matin ?', 'À noite? Não! Que horas de manhã?'],
@@ -216,7 +216,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Tu viens même sous la pluie ?', 'Et si la pluie tombe dimanche matin ?', 'Est-ce que tu joues aussi si le temps change et qu’il y a de la pluie ?'),
-        pt: 'Você vem mesmo na chuva?',
+        pt: p(n, 'Você vem mesmo na chuva?', 'E se chover domingo de manhã?', 'Você também toca se o tempo mudar e chover?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -227,7 +227,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Bonjour ! Dimanche à dix heures, devant la porte.', 'Bonjour de Madame Roux ! Dimanche à dix heures.', 'Bonjour de la part de Madame Roux ! Elle t’attend dimanche à dix heures avec ton accordéon.'),
-        pt: 'Bom dia! Domingo às dez horas, na frente da porta.',
+        pt: p(n, 'Bom dia! Domingo às dez horas, na frente da porta.', 'Cumprimentos da Madame Roux! Domingo às dez horas.', 'Cumprimentos da Madame Roux! Ela espera você domingo às dez com seu acordeão.'),
         ok: true,
         producoes: ['Bonjour ! Dimanche à dix heures.', 'Madame Roux t’attend à dix heures avec l’accordéon.', 'Dimanche à dix heures devant la boulangerie.', 'Bonjour de Madame Roux !'],
         set: ['theo:recado-ok'],
@@ -281,11 +281,12 @@ function cenas(n: Level): Dialog {
         ok: true,
         producoes: ['Le pont.', 'Un pont.', 'C’est le pont.', 'C’est un pont.', 'Sur le pont.', 'Le vieux pont.'],
         set: ['theo:sans-aide'],
+        setIfDemonstrated: ['theo:sans-aide'],
         effect: 'fechar',
         reply: [fala({
           A1: ['Oui, le pont ! Tu parles bien !', 'Sim, a ponte! Você fala bem!'],
-          A2: ['Oui, le pont ! Tu l’as trouvé tout seul, sans aide !', 'Sim, a ponte! Você encontrou sozinho, sem ajuda!'],
-          B1: ['Exactement, le pont ! Tu l’as retrouvé tout seul, sans aucune traduction : quel progrès !', 'Exatamente, a ponte! Você lembrou sozinho, sem tradução nenhuma: que progresso!'],
+          A2: ['Oui, le pont ! C’est bien le mot que je cherchais !', 'Sim, a ponte! É mesmo a palavra que eu procurava!'],
+          B1: ['Exactement, le pont ! C’est le mot que je voulais te faire retrouver !', 'Exatamente, a ponte! É a palavra que eu queria que você lembrasse!'],
         })],
       },
       {
@@ -351,21 +352,21 @@ export const ECOS_ROUX_THEO: Record<Level, Line[]> = {
 export const ESCOLHAS_THEO_POS_BIS = (n: Level): Choice[] => [
   {
     de: p(n, 'Quel temps fait-il ici ?', 'Quel temps fait-il souvent sur l’Ill ?', 'Comment change le temps au fil des saisons sur l’Ill ?'),
-    pt: 'Como está o tempo aqui?',
+    pt: p(n, 'Como está o tempo aqui?', 'Como costuma ser o tempo no Ill?', 'Como o tempo muda ao longo das estações no Ill?'),
     ok: true,
     next: 'theo_meteo',
     producoes: ['Quel temps fait-il ?', 'Tu parles du temps et des saisons ?'],
   },
   {
     de: p(n, 'Comment aller à la Petite France ?', 'Tu me montres le chemin vers la Petite France ?', 'Quel est le plus beau chemin à pied vers la Petite France ?'),
-    pt: 'Como ir à Petite France?',
+    pt: p(n, 'Como ir à Petite France?', 'Você me mostra o caminho para a Petite France?', 'Qual é o caminho mais bonito a pé até a Petite France?'),
     ok: true,
     next: 'theo_promenade',
     producoes: ['Où est la Petite France ?', 'Montre-moi le chemin vers les ponts.'],
   },
   {
     de: p(n, 'Tu joues le dimanche ici ?', 'Que fais-tu le dimanche sur le quai ?', 'Est-ce que tu organises toujours ta musique du dimanche sur le quai ?'),
-    pt: 'Você toca no domingo aqui?',
+    pt: p(n, 'Você toca no domingo aqui?', 'O que você faz no domingo no cais?', 'Você ainda organiza sua música de domingo no cais?'),
     ok: true,
     next: 'theo_dimanche',
     producoes: ['Tu joues dimanche ?', 'Parle-moi du dimanche sur le quai.'],

@@ -105,7 +105,7 @@ function cenas(n: Level): Dialog {
         B1: ['Ma vieille table est en bois : Joris l’a vue et il dit qu’elle va vivre encore cent ans.', 'Minha banca velha é de madeira: o Joris olhou e diz que ela vai durar mais cem anos.'],
       }, 'rev:bois'),
       fala({
-        A1: ['Mon outil ? Une petite main pour les pages.', 'Minha ferramenta? Uma mãozinha para as páginas.'],
+        A1: ['Mon outil ? Ma main, pour tourner les pages.', 'Minha ferramenta? Minha mão, para virar as páginas.'],
         A2: ['Mon outil à moi, c’est la main : je tourne chaque page avec soin.', 'Minha ferramenta é a mão: viro cada página com cuidado.'],
         B1: ['Joris a ses outils ; moi, mon seul outil, c’est la main qui tourne chaque page sans la casser.', 'O Joris tem as ferramentas dele; a minha única ferramenta é a mão que vira cada página sem rasgar.'],
       }, 'rev:outil'),
@@ -143,7 +143,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Prenez ce livre de musique.', 'Je vous conseille ce livre de musique.', 'Je vous conseille plutôt ce livre de valses.'),
-        pt: 'Leve este livro de música.',
+        pt: p(n, 'Leve este livro de música.', 'Recomendo este livro de música.', 'Recomendo antes este livro de valsas.'),
         ok: false,
         reply: [fala({
           A1: ['La musique ? Non, elle veut le pays !', 'A música? Não, ela quer o país!'],
@@ -153,7 +153,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Quel prix pour ce livre ?', 'Quel est le prix de ce livre ?', 'Quel prix je donne pour ce livre ?'),
-        pt: 'Qual o preço deste livro?',
+        pt: p(n, 'Qual o preço deste livro?', 'Qual é o preço deste livro?', 'Que preço eu dou para este livro?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -164,7 +164,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Madame, voici « La vie en Alsace ».', 'Madame, je vous conseille « La vie en Alsace ».', 'Madame, je vous conseille « La vie en Alsace » : il parle des gens d’ici.'),
-        pt: 'Senhora, aqui está « La vie en Alsace ».',
+        pt: p(n, 'Senhora, aqui está « La vie en Alsace ».', 'Senhora, recomendo « La vie en Alsace ».', 'Senhora, recomendo « La vie en Alsace »: fala das pessoas daqui.'),
         ok: true,
         producoes: ['Je vous conseille ce livre.', 'Voici un livre sur le pays.', 'Ce livre parle de la vie ici.', 'Madame, voici un livre pour vous.', 'Voici un livre pour la cliente.'],
         effect: 'fechar',
@@ -186,7 +186,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Je range la caisse, et à demain !', 'Aujourd’hui, je range seulement la caisse. À demain !', 'Aujourd’hui je range seulement la caisse de livres, et je reviens demain.'),
-        pt: 'Arrumo a caixa, e até amanhã!',
+        pt: p(n, 'Arrumo a caixa, e até amanhã!', 'Hoje só arrumo a caixa. Até amanhã!', 'Hoje só arrumo a caixa de livros e volto amanhã.'),
         ok: true,
         producoes: ['Je range les livres.', 'À demain, Henri !', 'Je reviens demain.'],
         effect: 'fechar',
@@ -236,12 +236,14 @@ function cenas(n: Level): Dialog {
         ok: true,
         producoes: ['C’est un livre.', 'C’est un livre !', 'Un livre.', 'Un livre !', 'Le livre.', 'Des livres.'],
         set: ['henri:sans-aide'],
+        setIfDemonstrated: ['henri:sans-aide'],
         effect: 'fechar',
         reward: { xp: 10 },
+        rewardOnce: 'henri:sans-aide:xp',
         reply: [fala({
           A1: ['Oui, un livre ! Très bien ! À demain !', 'Sim, um livro! Muito bem! Até amanhã!'],
-          A2: ['Oui, un livre ! Tu l’as trouvé seul. À demain !', 'Sim, um livro! Você achou sozinho. Até amanhã!'],
-          B1: ['Oui, exactement, un livre ! Tu l’as trouvé seul, sans aucune aide. À demain !', 'Sim, exatamente, um livro! Você achou sozinho, sem ajuda nenhuma. Até amanhã!'],
+          A2: ['Oui, un livre ! C’est bien ça. À demain !', 'Sim, um livro! É isso mesmo. Até amanhã!'],
+          B1: ['Oui, exactement, un livre ! C’est bien ce que je voulais dire. À demain !', 'Sim, exatamente, um livro! É mesmo o que eu queria dizer. Até amanhã!'],
         })],
       },
       {
@@ -295,7 +297,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'Avec les voyages.', 'Avec les livres de voyage.', 'Je le mets avec les livres de voyage.'),
-        pt: 'Com as viagens.',
+        pt: p(n, 'Com as viagens.', 'Com os livros de viagem.', 'Coloco com os livros de viagem.'),
         ok: false,
         reply: [fala({
           A1: ['Non. Le mot important : « école ».', 'Não. A palavra importante: « école ».'],
@@ -305,7 +307,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Il y a combien de livres ?', 'Il y a combien de livres dans la caisse ?', 'Combien de livres y a-t-il dans cette caisse ?'),
-        pt: 'Quantos livros tem?',
+        pt: p(n, 'Quantos livros tem?', 'Quantos livros tem na caixa?', 'Quantos livros há nesta caixa?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -316,7 +318,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Avec les livres d’école.', 'Il va avec les livres d’école.', 'Je le mets avec les livres d’école, bien sûr.'),
-        pt: 'Com os livros de escola.',
+        pt: p(n, 'Com os livros de escola.', 'Vai com os livros escolares.', 'Coloco com os livros escolares, claro.'),
         ok: true,
         producoes: ['Avec les livres d’école.', 'C’est un livre d’école.', 'Avec l’école.', 'Il va avec l’école.', 'La page parle de l’école.'],
         effect: 'fechar',
@@ -334,9 +336,9 @@ function cenas(n: Level): Dialog {
   const henri_gutenberg: DialogNode = {
     lines: [
       fala({
-        A1: ['Regarde cette gravure : Gutenberg et l’imprimerie.', 'Olha esta gravura. É o Gutenberg.'],
+        A1: ['Regarde cette gravure : Gutenberg et l’imprimerie.', 'Olha esta gravura: Gutenberg e a imprensa.'],
         A2: ['Regarde cette vieille gravure : c’est Gutenberg, l’homme de l’imprimerie.', 'Olha esta gravura antiga: é o Gutenberg, o homem da imprensa.'],
-        B1: ['Regarde cette vieille gravure : c’est Gutenberg, l’homme qui a donné l’imprimerie au monde.', 'Olha esta gravura antiga: é o Gutenberg, o homem que deu a imprensa ao mundo.'],
+        B1: ['Regarde cette vieille gravure : c’est Gutenberg, l’homme qui a changé l’histoire de l’imprimerie en Europe.', 'Olha esta gravura antiga: é o Gutenberg, o homem que mudou a história da imprensa na Europa.'],
       }),
       fala({
         A1: ['Avant, on écrivait chaque livre à la main.', 'Antes, cada livro era escrito à mão.'],
@@ -372,7 +374,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'À Fribourg.', 'Il a vécu à Fribourg.', 'Il a vécu à Fribourg, je crois.'),
-        pt: 'Em Freiburg.',
+        pt: p(n, 'Em Freiburg.', 'Ele viveu em Freiburg.', 'Ele viveu em Freiburg, acho.'),
         ok: false,
         reply: [fala({
           A1: ['Fribourg ? Non ! Lis encore la page.', 'Freiburg? Não! Leia a página de novo.'],
@@ -382,7 +384,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'C’est vrai ?', 'C’est une histoire vraie ?', 'C’est une histoire vraie ou une légende ?'),
-        pt: 'É verdade?',
+        pt: p(n, 'É verdade?', 'É uma história verdadeira?', 'É uma história verdadeira ou uma lenda?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -393,7 +395,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'À Strasbourg !', 'Il a vécu ici, à Strasbourg !', 'Il a vécu ici, à Strasbourg, avant Mayence.'),
-        pt: 'Em Estrasburgo!',
+        pt: p(n, 'Em Estrasburgo!', 'Ele viveu aqui, em Estrasburgo!', 'Ele viveu aqui, em Estrasburgo, antes de Mainz.'),
         ok: true,
         producoes: ['Il a vécu à Strasbourg.', 'À Strasbourg.', 'Ici, à Strasbourg.', 'Gutenberg a vécu ici.', 'Il a pensé à l’imprimerie ici.'],
         effect: 'fechar',
@@ -434,7 +436,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, '« La guerre de cent ans ».', 'Je propose « La guerre de cent ans ».', 'Je vous propose « La guerre de cent ans ».'),
-        pt: '« La guerre de cent ans ».',
+        pt: p(n, '« La guerre de cent ans ».', 'Proponho « La guerre de cent ans ».', 'Proponho à senhora « La guerre de cent ans ».'),
         ok: false,
         reply: [fala({
           A1: ['La guerre ? Pour un enfant ? Non !', 'A guerra? Para uma criança? Não!'],
@@ -444,7 +446,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'Il aime quoi, votre fils ?', 'Qu’est-ce qu’il aime, votre fils ?', 'Qu’est-ce que votre fils aime, en ce moment ?'),
-        pt: 'Do que seu filho gosta?',
+        pt: p(n, 'Do que seu filho gosta?', 'Do que seu filho gosta?', 'Do que seu filho gosta atualmente?'),
         ok: true,
         info: true,
         reply: [fala({
@@ -455,7 +457,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, '« Petites histoires d’animaux ».', 'Je vous conseille « Petites histoires d’animaux ».', 'Pour votre fils, je vous conseille « Petites histoires d’animaux ».'),
-        pt: '« Petites histoires d’animaux ».',
+        pt: p(n, '« Petites histoires d’animaux ».', 'Recomendo « Petites histoires d’animaux ».', 'Para seu filho, recomendo « Petites histoires d’animaux ».'),
         ok: true,
         producoes: ['Je vous conseille ce livre.', 'C’est un bon cadeau.', 'Pour votre fils, ce livre.', 'Voici un cadeau pour votre fils.'],
         set: ['henri:cadeau-choisi'],
@@ -497,7 +499,7 @@ function cenas(n: Level): Dialog {
     choices: [
       {
         de: p(n, 'À Théo, sur le quai.', 'Je le donne à Théo, sur le quai.', 'Je le donne à Théo, au bord de l’Ill.'),
-        pt: 'Ao Théo, no cais.',
+        pt: p(n, 'Ao Théo, no cais.', 'Entrego ao Théo, no cais.', 'Entrego ao Théo, à beira do Ill.'),
         ok: false,
         reply: [fala({
           A1: ['À Théo ? Non ! Lui, c’est la musique.', 'Ao Théo? Não! Ele é a música.'],
@@ -507,7 +509,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: p(n, 'À Madame Roux, à la boulangerie.', 'Je le porte à Madame Roux, à la boulangerie.', 'Je le porte tout de suite à Madame Roux, à la boulangerie.'),
-        pt: 'À Madame Roux, na padaria.',
+        pt: p(n, 'À Madame Roux, na padaria.', 'Levo à Madame Roux, na padaria.', 'Levo agora mesmo à Madame Roux, na padaria.'),
         ok: true,
         producoes: ['Je le porte à Madame Roux.', 'C’est pour Madame Roux.', 'À la boulangerie !', 'Je vais chez Madame Roux.'],
         set: ['henri:colis-roux'],
@@ -550,7 +552,7 @@ function rouxColis(n: Level): Dialog {
       choices: [
         {
           de: p(n, 'De la part de Joris.', 'C’est de la part de Joris.', 'C’est de la part de Joris, le charpentier.'),
-          pt: 'Da parte do Joris.',
+          pt: p(n, 'Da parte do Joris.', 'É da parte do Joris.', 'É da parte do Joris, o carpinteiro.'),
           ok: false,
           reply: [fala({
             A1: ['Joris ? Non, lui, c’est le bois !', 'O Joris? Não, ele é a madeira!'],
@@ -560,7 +562,7 @@ function rouxColis(n: Level): Dialog {
         },
         {
           de: p(n, 'De la part d’Henri.', 'C’est de la part d’Henri, le bouquiniste.', 'C’est de la part d’Henri, le bouquiniste : un cadeau.'),
-          pt: 'Da parte do Henri.',
+          pt: p(n, 'Da parte do Henri.', 'É da parte do Henri, o livreiro.', 'É da parte do Henri, o livreiro: um presente.'),
           ok: true,
           producoes: ['De la part d’Henri.', 'C’est un cadeau d’Henri.', 'Henri vous donne ce livre.'],
           effect: 'fechar',

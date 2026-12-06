@@ -312,11 +312,11 @@ export function lookup(city: CityContent, termo: string, opts: LookupOptions = {
   const cleaned = cleanTerm(termo)
   const norm = normalizeTerm(cleaned, city.lang)
   const word = city.lexicon.find(w => normalizeTerm(w.de, city.lang) === norm)
-    ?? city.lexicon.find(w => new RegExp(w.re, 'i').test(cleaned))
+    ?? city.lexicon.find(w => new RegExp(w.re, 'iu').test(cleaned))
     ?? null
 
   const matcher = word
-    ? new RegExp(word.re, 'i')
+    ? new RegExp(word.re, 'iu')
     : norm
       ? new RegExp(`(?:^|[^\\p{L}])${escapeRe(norm)}(?:[^\\p{L}]|$)`, 'iu')
       : null
