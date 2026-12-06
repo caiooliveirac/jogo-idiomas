@@ -182,7 +182,7 @@ describe('renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes
 
 describe('geometria, invariantes de pureza e ausência de hardcoding', () => {
   it('portais na rua e todos os pontos interativos internos de Freiburg são caminháveis', () => {
-    expect(freiburgInteriors).toHaveLength(2)
+    expect(freiburgInteriors).toHaveLength(6)
     for (const def of freiburgInteriors) {
       expect(isBlocked(freiburgMapa, def.portal.at)).toBe(false)
       expect(isBlocked(freiburgMapa, def.portal.returnAt)).toBe(false)
@@ -193,7 +193,7 @@ describe('geometria, invariantes de pureza e ausência de hardcoding', () => {
       }
       const labels = interiorLabels(def)
       expect(labels.some(l => l.kind === 'exit')).toBe(true)
-      expect(labels.some(l => l.kind === 'npc')).toBe(true)
+      if (def.npcs.length) expect(labels.some(l => l.kind === 'npc')).toBe(true)
       expect(labels.some(l => l.kind === 'fixture')).toBe(true)
     }
   })

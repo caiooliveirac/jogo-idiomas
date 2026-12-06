@@ -1572,6 +1572,7 @@ function normalizeFixture(raw: unknown, idx: number): InteriorFixture | null {
     mesa: 'mesa', table: 'mesa',
     forno: 'forno', oven: 'forno',
     quadro: 'quadro', board: 'quadro', sign: 'quadro', mapa: 'quadro',
+    decor: 'mesa',
   }
   const kindRaw = (asString(raw.kind) ?? asString(raw.type) ?? 'balcao').toLowerCase()
   const kind: FixtureKind = kindAliases[kindRaw] ?? 'balcao'
