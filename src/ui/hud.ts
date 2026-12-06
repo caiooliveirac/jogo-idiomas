@@ -1,6 +1,6 @@
 // Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
-import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
+import { aceitarConvite, encerrarConversa, activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeDiscoveryDestination,
@@ -28,6 +28,8 @@ import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedW
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
+import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento } from '../core/nivelamento.ts'
+import { NIVELAMENTO } from '../content/nivelamento.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 
@@ -96,8 +98,37 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     ${showContinue ? `<button type="button" class="inicio-continuar alvo-toque" data-start-action="continue" data-l="${continueLevel}">${esc(continueLabel)}</button>` : ''}
     <p class="sub">${levelPrompt}</p>
     <div class="levels">${LEVELS.map(l => `<button type="button" class="${opts.savedLevel === l ? 'on' : ''}" data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}${opts.savedLevel === l ? ' (nível salvo)' : ''}</small></button>`).join('')}</div>
+    ${NIVELAMENTO[opts.lang] ? `<button type="button" class="inicio-nivelar alvo-toque" data-start-action="nivelar">Não sei meu nível · teste rápido de palavras (2 min)</button>` : ''}
     ${opts.hasProgress ? `<button type="button" class="inicio-novavisita alvo-toque" data-start-action="new-visit" data-l="${continueLevel}">Nova visita (rejogar ${esc(mainTitle)} mantendo perfil e vocabulário)</button>` : ''}
     <p class="hint">Toque no chão para andar. Arraste para olhar ao redor. No teclado, ande com WASD ou as setas e use espaço para pegar ou empurrar.</p>
+  </div>`
+}
+
+/** Função pura: o teste de nivelamento (P-42). Cada palavra é um botão que liga e desliga. */
+export function renderNivelamentoHtml(itens: readonly ItemNivelamento[], marcadas: ReadonlySet<string>, lang: string): string {
+  const langName = langDisplayName(lang)
+  return `<div class="card nivelamento" role="dialog" aria-label="Teste rápido de palavras">
+    <h2>Que palavras de ${esc(langName)} você conhece?</h2>
+    <p class="sub">Toque nas que você sabe o que significam. Algumas foram inventadas: deixe essas de fora.</p>
+    <div class="niv-grade">${itens.map(i => `<button type="button" class="niv-palavra alvo-toque${marcadas.has(i.palavra) ? ' on' : ''}" data-niv="${esc(i.palavra)}" aria-pressed="${marcadas.has(i.palavra)}" lang="${esc(lang)}">${esc(i.palavra)}</button>`).join('')}</div>
+    <div class="niv-acoes">
+      <button type="button" class="inicio-continuar alvo-toque" data-niv-action="pronto">Pronto (${marcadas.size} marcada${marcadas.size === 1 ? '' : 's'})</button>
+      <button type="button" class="inicio-novavisita alvo-toque" data-niv-action="voltar">Voltar e escolher sozinho</button>
+    </div>
+    <p class="hint">Formato X-Lex (Meara e Milton). Frequência: wordfreq, CC BY-SA 4.0.</p>
+  </div>`
+}
+
+/** Função pura: o resultado, sempre como sugestão do jogo; o jogador ainda escolhe o nível. */
+export function renderResultadoNivelamentoHtml(r: ResultadoNivelamento, lang: string): string {
+  const langName = langDisplayName(lang)
+  return `<div class="card nivelamento" role="dialog" aria-label="Sugestão de nível">
+    <h2>Sugestão: começar em ${r.nivel}</h2>
+    <p>Estimativa do jogo: você reconhece cerca de <b>${r.estimativa.toLocaleString('pt-BR')}</b> das 5.000 palavras mais comuns do ${esc(langName)}.</p>
+    ${r.duvidoso ? `<p class="aviso-niv">Você marcou ${r.falsasMarcadas} palavras inventadas, então a estimativa vale pouco. Se quiser, refaça marcando só as que sabe o que significam.</p>` : ''}
+    <p class="sub">É uma estimativa do jogo, não um certificado. Dá para trocar de nível depois, sem perder nada.</p>
+    <div class="levels">${LEVELS.map(l => `<button type="button" class="${l === r.nivel ? 'on' : ''}" data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}${l === r.nivel ? ' (sugerido)' : ''}</small></button>`).join('')}</div>
+    <button type="button" class="inicio-novavisita alvo-toque" data-niv-action="refazer">Refazer o teste</button>
   </div>`
 }
 
@@ -105,9 +136,7 @@ export function startScreen(
   opts: StartScreenOpts & { onStart: (l: Level) => void; onNewVisit?: (l: Level) => void },
 ) {
   const el = $('#inicio')
-  el.innerHTML = renderStartScreenHtml(opts)
-  el.hidden = false
-  el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => {
+  const ligarNiveis = () => el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => {
     b.onclick = () => {
       const level = (b.dataset.l as Level) || opts.savedLevel || 'A1'
       el.hidden = true
@@ -115,6 +144,38 @@ export function startScreen(
       else opts.onStart(level)
     }
   })
+  const inicio = () => {
+    el.innerHTML = renderStartScreenHtml(opts)
+    ligarNiveis()
+    el.querySelector<HTMLButtonElement>('[data-start-action="nivelar"]')?.addEventListener('click', () => nivelar())
+  }
+  const nivelar = () => {
+    const banco = NIVELAMENTO[opts.lang]
+    if (!banco) return
+    const itens = montarTeste(banco, Date.now())
+    const marcadas = new Set<string>()
+    const pintar = () => {
+      el.innerHTML = renderNivelamentoHtml(itens, marcadas, opts.lang)
+      el.querySelectorAll<HTMLButtonElement>('[data-niv]').forEach(b => b.onclick = () => {
+        const w = b.dataset.niv!
+        if (marcadas.has(w)) marcadas.delete(w)
+        else marcadas.add(w)
+        b.classList.toggle('on', marcadas.has(w))
+        b.setAttribute('aria-pressed', String(marcadas.has(w)))
+        const pronto = el.querySelector<HTMLButtonElement>('[data-niv-action="pronto"]')
+        if (pronto) pronto.textContent = `Pronto (${marcadas.size} marcada${marcadas.size === 1 ? '' : 's'})`
+      })
+      el.querySelector<HTMLButtonElement>('[data-niv-action="voltar"]')!.onclick = inicio
+      el.querySelector<HTMLButtonElement>('[data-niv-action="pronto"]')!.onclick = () => {
+        el.innerHTML = renderResultadoNivelamentoHtml(pontuar(itens, marcadas, opts.lang), opts.lang)
+        ligarNiveis()
+        el.querySelector<HTMLButtonElement>('[data-niv-action="refazer"]')!.onclick = nivelar
+      }
+    }
+    pintar()
+  }
+  inicio()
+  el.hidden = false
 }
 
 /** Função pura: devolve desafios já concluídos na cidade (para pré-popular `seenChallenges` na restauração). */
@@ -217,7 +278,7 @@ function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
  */
 export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
-  const gloss = g.city.tuning[s.level].gloss
+  const gloss = glossAgora(g)
   const names = g.city.speakers
   const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}">
       <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}">${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
@@ -234,11 +295,16 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
     const sk = g.rpg.skills.find(k => k.id === c.skill)
     return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
   }).join('')
-  return `<div class="falas">${lines}</div>
+  const bye = g.city.helpers.bye
+  const sair = bye
+    ? `<button type="button" class="escolha despedida" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}">${esc(bye)}</span><small>sair da conversa</small></button>`
+    : ''
+  return `<button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
+    <div class="falas">${lines}</div>
     ${motifsHtml}
     <div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
-    <div class="escolhas">${choices}${locked}</div>
+    <div class="escolhas">${choices}${locked}${sair}</div>
     ${choiceVocab}
     <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
 }
@@ -255,6 +321,8 @@ export interface HudPedagogyHooks {
   onOpenOrder?: (match: NearbyOrderMatch) => void
   discoveries?: readonly DiscoveryDef[]
   onOpenDiscovery?: (match: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch) => void
+  /** jogador saiu da conversa (✕, despedida) */
+  onSairConversa?: () => void
   onEnterInterior?: (portal: NearbyPortalMatch) => void
   onInteriorAction?: (action: NearbyInteriorAction) => void
   onExitInterior?: () => void
@@ -262,6 +330,8 @@ export interface HudPedagogyHooks {
 
 export interface Hud {
   update(g: Game, view: View): void
+  /** tecla durante a conversa (1–9 resposta, R repetir, V devagar, T tradução, Enter escrever): true se usou */
+  teclaDialogo(key: string): boolean
   syncInitialChallenges(g: Game): void
 }
 
@@ -294,6 +364,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     if (catchable(ref.current)) { grab(ref.current); return }
     const g = ref.current
     if (g.state.phase !== 'explorar') return
+    if (aceitarConvite(g)) return
     if (activeInterior(g)) {
       if (activeInteriorAct) ped?.onInteriorAction?.(activeInteriorAct)
       return
@@ -325,7 +396,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   function renderDialog(g: Game) {
     cleanupMotifUi()
     const s = g.state
-    const gloss = g.city.tuning[s.level].gloss
+    const gloss = glossAgora(g)
     const cs = visibleChoices(g)
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g, currentMotifState())
@@ -396,6 +467,13 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       b.hidden = true
       ;(b.nextElementSibling as HTMLElement).hidden = false
       useGloss(g)
+    })
+
+    box.querySelectorAll<HTMLButtonElement>('[data-sair]').forEach(b => b.onclick = () => {
+      if (ref.current !== g || s.phase !== 'dialogo') return
+      stopAudio()
+      encerrarConversa(g)
+      ped?.onSairConversa?.()
     })
 
     box.querySelectorAll<HTMLButtonElement>('.escolha[data-c]').forEach(b => b.onclick = () => {
@@ -504,6 +582,23 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   return {
+    teclaDialogo(key) {
+      const box = $('#dialogo')
+      if (box.hidden) return false
+      const k = key.toLowerCase()
+      const clicar = (sel: string) => { const b = box.querySelector<HTMLButtonElement>(sel); if (!b || b.disabled) return false; b.click(); return true }
+      if (/^[1-9]$/.test(k)) return clicar(`.escolha[data-c="${Number(k) - 1}"]`)
+      if (k === 'r') return clicar('[data-h="repeat"]')
+      if (k === 'v') return clicar('[data-h="slow"]')
+      if (k === 't') {
+        const gl = [...box.querySelectorAll<HTMLButtonElement>('.glosa')].filter(b => !b.hidden)
+        gl.forEach(b => b.click())
+        return gl.length > 0
+      }
+      if (k === 'escape' || k === '0') return clicar('.dialogo-fechar')
+      if (k === 'enter') { const i = box.querySelector<HTMLInputElement>('.livre input'); i?.focus(); return Boolean(i) }
+      return false
+    },
     syncInitialChallenges(g) {
       seenChallenges.clear()
       for (const id of completedChallengeIds(g.city.id, g.state.flags)) seenChallenges.add(id)
@@ -541,8 +636,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       activeNearbyOrder = nearOrder
       activeNearbyDiscovery = nearDiscovery
       const btn = $('#acao')
-      btn.hidden = !c && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
+      const convite = !c && s.phase === 'explorar' ? s.convite : null
+      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
+      btn.classList?.toggle('falar', Boolean(convite))
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
+      else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
       else if (nearAct) btn.textContent = nearAct.label
       else if (nearPortal) btn.textContent = nearPortal.label
       else if (nearOrder) btn.textContent = nearOrder.actionLabel

@@ -39,7 +39,22 @@ class ElementStub {
   style: Record<string, string> = {}
   className = ''
   dataset: Record<string, string> = {}
-  classList = { add: (_: string) => {}, remove: (_: string) => {} }
+  classList = {
+    add: (cls: string) => {
+      const parts = this.className.split(' ').filter(Boolean)
+      if (!parts.includes(cls)) this.className = [...parts, cls].join(' ')
+    },
+    remove: (cls: string) => {
+      this.className = this.className.split(' ').filter(c => c && c !== cls).join(' ')
+    },
+    toggle: (cls: string, force?: boolean) => {
+      const has = this.className.split(' ').includes(cls)
+      const on = force ?? !has
+      if (on) this.classList.add(cls)
+      else this.classList.remove(cls)
+      return on
+    },
+  }
   textContent = ''
   value = ''
   isConnected = true

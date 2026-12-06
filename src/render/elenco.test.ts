@@ -106,8 +106,8 @@ describe('elenco: escala, passo e gestos', () => {
     await cobre('hug', ['andar'], rotina.velocidade)
     for (const v of [1.0, 1.4]) await cobre('lena', ['andar'], v)
     for (const v of [2.4, 2.8]) await cobre('lena', ['correr'], v)
-    for (const v of [0.8, 1.4]) await cobre('mia', ['saltitar'], v)
-    for (const v of [1.9, 2.8]) await cobre('mia', ['correr'], v)
+    for (const v of [0.6, 1.2]) await cobre('mia', ['saltitar'], v)
+    for (const v of [1.8, 2.8]) await cobre('mia', ['correr'], v)
     // quem faz ronda pela cidade anda na velocidade da ronda sem patinar
     for (const n of freiburg.npcs) if (n.ronda && !n.bicicleta && n.id in elenco) for (const v of [0.6 * n.ronda.velocidade, n.ronda.velocidade, 1.4 * n.ronda.velocidade]) await cobre(n.id as keyof typeof elenco, ['andar', 'carregar'], v)
   }, 60_000)
@@ -127,7 +127,8 @@ describe('elenco: escala, passo e gestos', () => {
         const a = ref[n], b = r[n]
         // rosto: clipe que já vira o rosto para o lado (> 60°) mede com mais ruído; olhando para baixo (> 90°,
         // ex.: curvar para inspecionar) a direção horizontal da cabeça não se define e não entra
-        if (a.rostoGraus <= 90) expect(Math.abs(b.rostoGraus - a.rostoGraus), `${n} rosto ${a.rostoGraus}→${b.rostoGraus}`).toBeLessThanOrEqual(a.rostoGraus > 60 ? 45 : 20)
+        // só conta virar MAIS que o original (olhar mais para a frente que o clipe de origem não é defeito)
+        if (a.rostoGraus <= 90) expect(b.rostoGraus - a.rostoGraus, `${n} rosto ${a.rostoGraus}→${b.rostoGraus}`).toBeLessThanOrEqual(a.rostoGraus > 60 ? 45 : 20)
         expect(b.separacaoPernas, `${n} pernas`).toBeGreaterThanOrEqual(a.separacaoPernas * 0.6)
         expect(b.peMaisBaixoM[0], `${n} afunda`).toBeGreaterThanOrEqual(Math.min(-0.02, a.peMaisBaixoM[0] - 0.01))
         expect(b.peMaisBaixoM[1], `${n} flutua`).toBeLessThanOrEqual(a.peMaisBaixoM[1] + 0.03)

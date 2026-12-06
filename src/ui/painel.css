@@ -51,23 +51,31 @@ body[data-interior='true'] #mapaMini, body:not([data-fase]) #mapaMini, body:not(
 
 /* menu: o caderno aberto */
 #menu, #mapaGrande, #atalhos { z-index: 9; }
-.card.wanderbuch, .card.atalhos, .card.mapa { position: relative; max-height: 92vh; overflow: auto; border: 2px solid var(--tinta); }
-.card.wanderbuch { width: min(600px, 100%); background: linear-gradient(90deg, transparent 27px, rgba(184,67,47,.28) 27px 28.5px, transparent 28.5px), repeating-linear-gradient(var(--papel) 0 27px, #e6d8bd 27px 28px); padding-left: 40px; }
+.card.atalhos, .card.mapa { position: relative; max-height: 92vh; overflow: auto; border: 2px solid var(--tinta); }
+/* livro: altura fixa, guias de ícone no topo, página que troca, rodapé com ações; nada pula de lugar ao trocar de guia */
+#menu .card.livro { position: relative; display: flex; flex-direction: column; width: min(620px, 100%); height: min(640px, 92vh); padding: 0; overflow: hidden; border: 2px solid var(--tinta); }
+#menuGuias { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 2px solid var(--tinta); background: #efe2c8; flex: none; }
+#menuGuias .guia { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 62px; padding: 6px 2px 5px; border: none; border-right: 1px solid rgba(43,36,32,.25); background: none; font-size: 12px; font-weight: 600; color: #6a5a4a; }
+#menuGuias .guia:last-child { border-right: none; }
+#menuGuias .guia.on { background: var(--papel); color: var(--tinta); box-shadow: inset 0 3px 0 var(--acento); margin-bottom: -2px; }
+#menuGuias svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#menuGuias kbd { position: absolute; right: 4px; top: 4px; }
+#cadernoPagina { flex: 1; min-height: 0; overflow: auto; padding: 8px 16px 14px 44px; background: linear-gradient(90deg, transparent 31px, rgba(184,67,47,.28) 31px 32.5px, transparent 32.5px), repeating-linear-gradient(var(--papel) 0 27px, #e6d8bd 27px 28px); }
+#cadernoPagina > h3:first-child, #cadernoPagina > section:first-child h3 { margin-top: 6px; }
 .card .fechar { position: absolute; right: 8px; top: 8px; background: none; border: none; min-width: 44px; min-height: 44px; font-size: 18px; z-index: 1; }
-#menuAtalhos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 44px 6px 0; }
-#menuAtalhos button { min-width: 0; }
-#menuAtalhos button { position: relative; display: grid; justify-items: center; gap: 2px; min-height: 64px; padding: 8px 4px 6px; border: 1.5px solid var(--tinta); border-radius: 12px; background: #fff; font-size: 12px; font-weight: 600; box-shadow: 0 2px 0 rgba(43,36,32,.25); }
+#menuAtalhos { display: flex; gap: 6px; padding: 7px 10px; border-top: 2px solid var(--tinta); background: #efe2c8; flex: none; align-items: center; }
+#menuAtalhos button { position: relative; display: flex; align-items: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 0 10px; border: 1.5px solid var(--tinta); border-radius: 10px; background: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 2px 0 rgba(43,36,32,.25); }
+#menuAtalhos .fechar { position: static; margin-left: auto; background: var(--tinta); color: var(--papel); box-shadow: none; }
 #menuAtalhos button:active { transform: translateY(2px); box-shadow: none; }
-#menuAtalhos svg { width: 26px; height: 26px; fill: none; stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-#menuAtalhos kbd { position: absolute; right: 5px; top: 4px; }
+#menuAtalhos svg { width: 20px; height: 20px; fill: none; stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #som { font-size: 24px !important; }
 #som.mudo { background: #fbe1db !important; }
 kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px solid var(--tinta); border-bottom-width: 2.5px; border-radius: 5px; background: #fff; font: 600 11px/1.4 system-ui, sans-serif; text-align: center; }
-@media (pointer: coarse) { #menuAtalhos kbd { display: none; } }
+@media (pointer: coarse) { #menuGuias kbd { display: none; } }
 
-.wanderbuch h2 { font: 700 22px/1.2 Georgia, serif; margin: 10px 0 4px; } .wanderbuch h2 small { font-weight: 400; font-style: italic; color: #7a6a5a; font-size: 15px; }
-.wanderbuch > div > h3, .atalhos h3 { margin: 14px 0 6px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
-.wanderbuch > div > h3 small { letter-spacing: 0; text-transform: none; font-weight: 400; color: #7a6a5a; }
+.livro h2 { font: 700 22px/1.2 Georgia, serif; margin: 10px 0 4px; } .livro h2 small { font-weight: 400; font-style: italic; color: #7a6a5a; font-size: 15px; }
+.livro h3, .atalhos h3 { margin: 14px 0 6px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
+.livro h3 small { letter-spacing: 0; text-transform: none; font-weight: 400; color: #7a6a5a; }
 .carimbos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px 6px; }
 .morador { display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 12px; }
 .morador b { font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -124,12 +132,67 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
   #chamados { gap: 8px; }
   #minimapa { width: 104px; height: 104px; }
   #mapaMini { left: 84px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px); }
-  .card.wanderbuch { padding: 14px 12px 16px 36px; }
-  #menuAtalhos { grid-template-columns: repeat(3, 1fr); } #menuAtalhos button { font-size: 11px; min-height: 58px; }
+  #cadernoPagina { padding: 6px 10px 12px 30px; background-position: -12px 0, 0 0; }
+  #menuAtalhos { gap: 5px; padding: 6px 8px; } #menuAtalhos span { display: none; } #menuAtalhos button { padding: 0; justify-content: center; flex: 1; }
+  #menuGuias .guia { font-size: 11px; min-height: 56px; }
+  .livro .idioma-skills { grid-template-columns: 1fr; gap: 4px; } .livro .idioma-barra { margin-top: 2px; }
+  .livro .stats { grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .carimbos { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; } .carimbos .selo { width: 42px; height: 42px; }
   .teclas li { grid-template-columns: 96px 1fr; } .teclas small { display: none; }
 }
 
 /* fios do enredo (ui/ficha.ts) dentro do caderno */
-.wanderbuch .caderno { background: rgba(255,250,240,.86); margin-right: 0; }
-.wanderbuch .caderno h3 small { display: none; }
+.livro .caderno { background: rgba(255,250,240,.86); margin-right: 0; }
+.livro .caderno h3 small { display: none; }
+
+/* ficha nas guias: compacta para caber numa tela */
+.livro .ficha-titulo { margin: 6px 0 4px; font: 700 20px/1.2 Georgia, serif; }
+.livro .stats { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.livro .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2px 10px; margin: 0; }
+.livro .amizades { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; }
+.livro .idioma-perfil, .livro .priorizar { margin: 8px 0; padding: 8px 10px; background: rgba(255,255,255,.75); }
+.livro .idioma-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.livro .idioma-skill-topo { font-size: 13px; } .livro .idioma-contagem { font-size: 11px; }
+.livro .prio-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+.livro .prio-btn { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; }
+.livro .ficha-missoes { margin-top: 8px; }
+.livro .skills li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.livro .skills small { display: none; }
+.livro .fio-lista summary { min-height: 40px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.livro .prio-btn small { display: none; }
+
+/* atalhos em guias */
+.guias-mini { display: flex; gap: 4px; margin: 4px 40px 10px 0; flex-wrap: wrap; }
+.guia-mini { min-height: 40px; padding: 0 12px; border: 1.5px solid var(--tinta); border-radius: 20px; background: #fff; font-weight: 600; font-size: 13px; }
+.guia-mini.on { background: var(--tinta); color: var(--papel); }
+
+/* número da resposta (1–9) na conversa: só com teclado */
+.escolhas { counter-reset: resp; }
+.escolha[data-c] { counter-increment: resp; position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .escolha[data-c] { padding-left: 48px !important; }
+  .escolha[data-c]::before { content: counter(resp); position: absolute; left: 10px; top: 10px; min-width: 20px; padding: 0 4px; border: 1px solid var(--tinta); border-bottom-width: 2.5px; border-radius: 5px; background: #fff; font: 600 12px/1.5 system-ui, sans-serif; text-align: center; }
+  .escolha[data-c]:nth-child(n+10)::before { content: none; }
+  .apoio button[data-h='repeat']::after { content: ' R'; font: 600 10px system-ui; opacity: .6; }
+  .apoio button[data-h='slow']::after { content: ' V'; font: 600 10px system-ui; opacity: .6; }
+}
+
+/* missão: detalhe recolhido */
+.missao-mais { margin-top: 10px; border-top: 1px dashed var(--borda); padding-top: 6px; }
+.missao-mais summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: #6e4e2d; }
+.livro details.priorizar > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; } .livro details.priorizar > summary h3 { margin: 0; display: inline; }
+
+/* conversa: dá para sair sempre, e ela ocupa menos a tela */
+#dialogo { padding-top: 10px; }
+.dialogo-fechar { position: sticky; top: 0; float: right; margin: -4px -6px 0 8px; width: 40px; height: 40px; border: 1.5px solid var(--tinta); border-radius: 50%; background: var(--papel); font-size: 16px; z-index: 1; }
+.dialogo-quem { margin: 0 0 4px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
+.escolha.despedida { background: #f4ecdc; border-style: dashed; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.escolha.despedida small { margin-left: auto; }
+#acao.falar { background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); box-shadow: 0 5px 0 rgba(43,36,32,.35); animation: convida 1.8s ease-in-out infinite; }
+@keyframes convida { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { #acao.falar { animation: none; } }
+@media (hover: hover) and (pointer: fine) {
+  #acao.falar::after { content: 'E'; margin-left: 8px; padding: 0 5px; border: 1px solid var(--tinta); border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 11px/1.5 system-ui, sans-serif; }
+  .dialogo-fechar::after { content: 'Esc'; position: absolute; top: 42px; right: -2px; font: 600 9px system-ui; color: #7a6a5a; }
+}
+@media (max-width: 560px) { #dialogo { max-height: 52vh; } }

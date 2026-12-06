@@ -5,7 +5,7 @@ import { world } from './content/world.ts'
 import { DISCOVERIES } from './content/descobertas/index.ts'
 import { ORDERS } from './content/encomendas/index.ts'
 import { stationPanel } from './ui/trem.ts'
-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, TALK_RADIUS, type Game } from './core/game.ts'
+import { aceitarConvite, encerrarConversa, consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, TALK_RADIUS, type Game } from './core/game.ts'
 import { dist } from './core/map.ts'
 import {
   activeDiscoveryDestination, activeDiscoveryPointInCity, discoveryPointPosition, discoveryTargetPosition,
@@ -31,7 +31,7 @@ import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
-import { renderSheet, toasts } from './ui/ficha.ts'
+import { toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { createPainel } from './ui/painel.ts'
 import './ui/painel.css'
@@ -567,6 +567,7 @@ function start(level: Level) {
       relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
       ultimaSessao: bot ? undefined : saved.ultimaSessao,
       now: Date.now(),
+      convite: !bot,
     },
     rpg,
   )
@@ -613,7 +614,12 @@ else {
   })
 }
 
-bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
+bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => {
+  const g = ref.current!
+  // tocar no chão no meio da conversa = sair dela e ir até lá
+  if (!bot && encerrarConversa(g)) stopAudio()
+  setTarget(g, p)
+})
 const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
 const painel = createPainel({
   getGame: () => ref.current,
@@ -623,11 +629,17 @@ const painel = createPainel({
   pontosEncomenda: currentOrderProps.map(p => p.renderAt),
   outroAberto,
   bot,
+  ficha: {
+    ped: () => ({ activePriorities: saved.interesses }),
+    onChange: () => { if (ref.current) saveHero(ref.current) },
+    abrirMissao: cid => showForecast(cid),
+  },
 })
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    // Esc fecha o que estiver aberto; sem nada aberto, abre o caderno (menu)
+    // Esc fecha o que estiver aberto (inclusive a conversa); sem nada aberto, abre o caderno (menu)
+    if (!overlayOpen() && ref.current && encerrarConversa(ref.current)) { stopAudio(); keys.clear(); return }
     const havia = overlayOpen()
     painel.fechar()
     if (!havia && ref.current && ref.current.state.phase === 'explorar') painel.abrirMenu()
@@ -643,6 +655,7 @@ addEventListener('keydown', e => {
   }
   const digitando = e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')
   if (!digitando && ref.current?.state.phase === 'explorar' && painel.tecla(e)) { keys.clear(); return }
+  if (!digitando && !overlayOpen() && ref.current?.state.phase === 'dialogo' && !e.ctrlKey && !e.metaKey && !e.altKey && hud.teclaDialogo(e.key)) { e.preventDefault(); return }
   if (overlayOpen() || digitando) return
   if (e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button')) return
   if (e.key.startsWith('Arrow')) e.preventDefault()
@@ -650,7 +663,7 @@ addEventListener('keydown', e => {
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
     if (e.repeat) return
     const g = ref.current
-    if (!grab(g)) {
+    if (!grab(g) && !aceitarConvite(g)) {
       if (e.key === ' ' && !activeInterior(g) && acoesH.pilotando()) {
         acoesH.tecla(' ', g)
       } else if (g.state.phase === 'explorar') {
@@ -689,16 +702,7 @@ addEventListener('resize', () => view.resize())
 
 ;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => orderCtrl.openList()
 ;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
-;(document.querySelector('#fichaBtn') as HTMLButtonElement).onclick = () => {
-  if (ref.current) {
-    renderSheet(
-      ref.current,
-      () => saveHero(ref.current!),
-      { activePriorities: saved.interesses },
-      cid => showForecast(cid),
-    )
-  }
-}
+// #fichaBtn é a guia Herói do caderno (src/ui/painel.ts liga o clique)
 const som = document.querySelector('#som') as HTMLButtonElement
 const syncMuteButton = () => {
   som.textContent = muted ? '🔇' : '🔊'
@@ -727,6 +731,7 @@ function frame(now: number) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
+      if ((dx || dz) && !bot && g.state.phase === 'dialogo' && !overlayOpen() && encerrarConversa(g)) stopAudio()
       if ((dx || dz) && !acoesH.pilotando()) nudge(g, view.movement(dx, -dz), dt)
       acoesH.passo(g, dt)
       if (bot && !vocabCtrl.isOpen()) {

@@ -29,6 +29,29 @@ export function pontosDemonstrados(profile: ProfileByLang | undefined, lang: str
   return Object.values(p).reduce((soma, sk) => soma + (sk?.demonstrado ?? 0), 0)
 }
 
+/** Pontos que valem para o elo, guardados no herói (atravessa cidades). Sem registro, usa a soma do perfil. */
+export interface EloHero { pontos: Record<string, number>; dia?: string; cenas?: string[] }
+export function pontosDoElo(state: { profile?: ProfileByLang; hero?: { elo?: EloHero } }, lang: string): number {
+  const p = state.hero?.elo?.pontos?.[lang.trim().toLowerCase()]
+  return typeof p === 'number' ? p : pontosDemonstrados(state.profile, lang)
+}
+/**
+ * Soma ao elo a evidência nova de uma cena, só a primeira vez por cena em cada dia REAL (pedido da frente de
+ * vocabulário: repetir o ritual diário não infla o elo). `base` é a soma do perfil antes da escolha, para quem
+ * ainda não tinha registro começar de onde estava.
+ */
+export function somarAoElo(hero: { elo?: EloHero }, lang: string, cena: string, delta: number, diaReal: string, base: number): boolean {
+  if (!(delta > 0)) return false
+  const l = lang.trim().toLowerCase()
+  const elo = (hero.elo ??= { pontos: {} })
+  if (elo.dia !== diaReal) { elo.dia = diaReal; elo.cenas = [] }
+  const chave = `${l}:${cena}`
+  if (elo.cenas!.includes(chave)) return false
+  elo.cenas!.push(chave)
+  elo.pontos[l] = (typeof elo.pontos[l] === 'number' ? elo.pontos[l] : base) + delta
+  return true
+}
+
 export function eloDe(pontos: number): Elo {
   let atual: Elo = 'ferro'
   for (const e of ELOS) if (pontos >= ELO_PISO[e]) atual = e
@@ -46,7 +69,7 @@ export function proximoElo(pontos: number): { elo: Elo; faltam: number } | null 
 export interface Medalha { id: string; nome: string; pt: string; quando: FlagCond; elogio?: { who: string; de: string; pt: string } }
 
 const ELO_RX = /^elo:([a-z]{2,3}):([a-z-]+)$/
-type EstadoVirtual = { profile?: ProfileByLang; hero?: Pick<Hero, 'collection'> }
+type EstadoVirtual = { profile?: ProfileByLang; hero?: Pick<Hero, 'collection' | 'elo'> }
 
 /** Troféu de um tier confirmado, guardado na coleção do herói. */
 export const trofeu = (lang: string, elo: Elo) => `elo-${lang}-${elo}`
@@ -59,7 +82,7 @@ export function eloConfirmado(collection: readonly string[] | undefined, lang: s
 /** Próximo tier a confirmar, se a evidência já chegou lá. */
 export function provaPendente(state: EstadoVirtual, lang: string): Elo | null {
   const conf = ELOS.indexOf(eloConfirmado(state.hero?.collection, lang))
-  const alc = ELOS.indexOf(eloDe(pontosDemonstrados(state.profile, lang)))
+  const alc = ELOS.indexOf(eloDe(pontosDoElo(state, lang)))
   return alc > conf ? ELOS[conf + 1] : null
 }
 
