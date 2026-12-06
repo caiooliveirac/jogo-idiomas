@@ -1,6 +1,7 @@
 // Enredo de Freiburg, capítulo 1 (vault roteiro/enredo-freiburg.md): moradores que se lembram uns dos outros.
 import { describe, expect, it } from 'vitest'
-import { choose, has, newGame, setTarget, step, visibleChoices, type Game } from './game.ts'
+import { choose, has, newGame, openDialogNode, setTarget, step, visibleChoices, type Game } from './game.ts'
+import { enterInterior, executeInteriorAction, exitInterior, interiorNpcPosition, nearbyInteriorAction, activeInterior } from './interiores.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
@@ -26,6 +27,19 @@ function conversar(g: Game, id: string, escolha: (de: string) => boolean) {
   for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
 }
 const falas = (g: Game) => g.state.shown.map(l => l.de).join(' | ')
+/** Entra na padaria e fala com a Frau Hug no balcão (os capítulos dela acontecem lá dentro). */
+function noBalcao(g: Game) {
+  enterInterior(g, 'padaria-hug')
+  const hug = activeInterior(g)!.npcs.find(n => n.id === 'hug')!
+  const p = interiorNpcPosition(hug, g.state.hugWork).pos
+  g.state.player = { x: p.x, z: p.z + 0.8 }
+  const acao = nearbyInteriorAction(g)
+  if (acao?.targetId !== 'hug') return
+  executeInteriorAction(g, acao, {
+    openDialog: req => { openDialogNode(g, req.node, req.speakerId) },
+    openOrder: () => {}, openInspect: () => {}, exit: () => { exitInterior(g) },
+  })
+}
 
 describe('moradores do capítulo 1', () => {
   it('quem só passa pela feira não é parado; quem vai até o morador conversa', () => {
@@ -122,17 +136,23 @@ describe('capítulo 3, caderno de viagem e ritual da manhã', () => {
     expect(fios.some(f => f.id === 'quinta')).toBe(false) // sem convite, o fio da quinta nem aparece
   })
 
-  it('o ritual da manhã volta no dia seguinte e a novidade muda com o dia', () => {
+  it('o ritual do balcão volta no dia seguinte, só lá dentro, e a novidade muda com o dia', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', { now: seg }, rpg)
     g.state.flags.push('padaria')
-    conversar(g, 'hug', de => de.startsWith('Eine Brezel'))
-    expect(g.state.flags).toContain('hug:stammkunde')
     chegar(g, 'hug')
-    expect(g.state.node).toBeNull() // hoje já passou na padaria
+    expect(g.state.node).toBeNull() // na rua a Frau Hug não puxa o ritual: ele é no balcão
+    noBalcao(g)
+    expect(g.state.node).toBe('hug_dia')
+    choose(g, visibleChoices(g).find(c => c.de.startsWith('Eine Brezel'))!)
+    for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
+    expect(g.state.flags).toContain('hug:stammkunde')
+    exitInterior(g)
+    noBalcao(g)
+    expect(g.state.node).not.toBe('hug_dia') // hoje já passou no balcão
 
     const amanha = newGame(freiburg, freiburgMapa, 'A2', { now: ter }, rpg)
     amanha.state.flags.push(...g.state.flags)
-    chegar(amanha, 'hug')
+    noBalcao(amanha)
     expect(amanha.state.node).toBe('hug_dia')
     expect(falas(amanha)).toContain('Wie immer?')
     expect(falas(amanha)).toContain('Herr Meier hat einen neuen Käse')
@@ -141,7 +161,9 @@ describe('capítulo 3, caderno de viagem e ritual da manhã', () => {
   it('a verdade sobre o barco chega à família da Lena antes do ritual', () => {
     const g = novo()
     g.state.flags.push('padaria', 'pista:schieber')
-    conversar(g, 'hug', de => de.startsWith('Jonas war es nicht'))
+    noBalcao(g)
+    expect(g.state.node).toBe('hug_lena')
+    choose(g, visibleChoices(g).find(c => c.de.startsWith('Jonas war es nicht'))!)
     expect(g.state.flags).toContain('lena:verdade')
   })
 

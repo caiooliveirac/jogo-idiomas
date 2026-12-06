@@ -974,20 +974,36 @@
       "pt": "Claro! E um pretzel de brinde."
     },
     {
-      "id": "hug-1rxk6or",
-      "file": "hug-1rxk6or.mp3",
+      "id": "hug-1nuii87",
+      "file": "hug-1nuii87.mp3",
       "voice": "hug",
       "scene": "A1 hug_dia",
-      "de": "Guten Morgen! Wie immer?",
-      "pt": "Bom dia! O de sempre?"
+      "de": "Guten Morgen!",
+      "pt": "Bom dia!"
     },
     {
-      "id": "hug-11goi1f",
-      "file": "hug-11goi1f.mp3",
+      "id": "hug-639igz",
+      "file": "hug-639igz.mp3",
       "voice": "hug",
       "scene": "A1 hug_dia",
-      "de": "Guten Morgen! Was möchten Sie?",
-      "pt": "Bom dia! O que vai ser hoje?"
+      "de": "Guten Tag!",
+      "pt": "Boa tarde!"
+    },
+    {
+      "id": "hug-1ttgy1v",
+      "file": "hug-1ttgy1v.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Wie immer?",
+      "pt": "O de sempre?"
+    },
+    {
+      "id": "hug-2l5717",
+      "file": "hug-2l5717.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Was möchten Sie?",
+      "pt": "O que vai ser hoje?"
     },
     {
       "id": "hug-i3nqho",
@@ -2270,12 +2286,12 @@
       "pt": "Claro! E hoje vai um pretzel de brinde."
     },
     {
-      "id": "hug-hddfjm",
-      "file": "hug-hddfjm.mp3",
+      "id": "hug-1ic2xq2",
+      "file": "hug-1ic2xq2.mp3",
       "voice": "hug",
       "scene": "A2 hug_dia",
-      "de": "Guten Morgen! Was darf es heute sein?",
-      "pt": "Bom dia! O que vai ser hoje?"
+      "de": "Was darf es heute sein?",
+      "pt": "O que vai ser hoje?"
     },
     {
       "id": "hug-v009ya",

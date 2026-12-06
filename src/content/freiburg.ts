@@ -243,7 +243,7 @@ export const freiburg: CityContent = {
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
     { id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
-      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_dia', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
+      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
     { id: 'jonas', who: 'kind', at: { x: 13.5, z: 14.1 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).

@@ -3,7 +3,7 @@
 // contrato declarativo de interações por interface, persistência sanitizada e validação estrutural.
 import { escala } from './escala.ts'
 import type { Side, Solid } from './entrada.ts'
-import type { Game, State } from './game.ts'
+import { capituloAtual, type Game, type State } from './game.ts'
 import { dist, isBlocked, walkingRoute, type MapData } from './map.ts'
 import { ehRelogio, relogio } from './relogio.ts'
 import { rotina, trabalho } from './trabalho.ts'
@@ -804,6 +804,14 @@ export function executeInteriorAction(
       return true
     }
     case 'dialog': {
+      // Capítulos do morador (enredo): se o mesmo morador da rua tem um capítulo ativo, ele acontece aqui dentro.
+      const moradorRua = g.city.npcs.find(n => n.id === targetId)
+      const cap = moradorRua ? capituloAtual(g.state, moradorRua) : null
+      if (cap && cap.node !== interaction.node) {
+        host.openDialog({ node: cap.node, speakerId: interaction.speakerId, interior, sourceId: targetId })
+        host.onChanged?.()
+        return true
+      }
       const done = Boolean(interaction.doneFlag && matchesFlag(g.state, interaction.doneFlag))
       if (done && interaction.fallbackInspect) {
         const newlyMarked = markFixtureInspected(g, interior.id, targetId)

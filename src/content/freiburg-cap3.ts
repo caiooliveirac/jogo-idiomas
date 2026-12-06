@@ -1,5 +1,5 @@
 // Capítulo 3 do enredo de Freiburg (vault roteiro/enredo-freiburg.md): o Opa Vogt, a corrida de sábado,
-// a despedida do Joris e o ritual da manhã na padaria (volta todo dia). Só dados (T-06).
+// a despedida do Joris e o ritual do balcão na padaria (todo dia, de manhã e à tarde; lá dentro). Só dados (T-06).
 // Palavras que voltam de outras cenas (régua de aquisição): Holz, Werkstatt, Walz, Samstag, Brezel, Wanderbuch.
 import type { Dialog, Level } from '../core/types.ts'
 
@@ -22,8 +22,10 @@ const novidade = (nivel: Level) => [
 
 const ritual = (nivel: Level): Dialog[string] => ({
   lines: [
-    { who: 'hug', de: 'Guten Morgen! Wie immer?', pt: 'Bom dia! O de sempre?', if: 'hug:stammkunde' },
-    { who: 'hug', de: nivel === 'A1' ? 'Guten Morgen! Was möchten Sie?' : 'Guten Morgen! Was darf es heute sein?', pt: 'Bom dia! O que vai ser hoje?', if: '!hug:stammkunde' },
+    { who: 'hug', de: 'Guten Morgen!', pt: 'Bom dia!', if: 'periodo:manha' },
+    { who: 'hug', de: 'Guten Tag!', pt: 'Boa tarde!', if: 'periodo:tarde' },
+    { who: 'hug', de: 'Wie immer?', pt: 'O de sempre?', if: 'hug:stammkunde' },
+    { who: 'hug', de: nivel === 'A1' ? 'Was möchten Sie?' : 'Was darf es heute sein?', pt: 'O que vai ser hoje?', if: '!hug:stammkunde' },
     ...novidade(nivel),
     // O que a padeira ouviu dos outros fios (memória que atravessa a cidade).
     { who: 'hug', if: 'lena:verdade', de: nivel === 'A1' ? 'Lena hat sich bei Jonas entschuldigt.' : 'Lena hat sich bei Jonas entschuldigt. Danke noch mal!', pt: 'A Lena pediu desculpas ao Jonas. Obrigada de novo!' },

@@ -531,13 +531,16 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     case 'fim': s.phase = 'fim'; break
     case 'fechar': break
   }
-  const npc = !s.interior ? g.city.npcs.find(n => n.id === near) : undefined
+  const morador = g.city.npcs.find(n => n.id === near)
+  // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
+  const npc = !s.interior || (morador && morador.node !== nodeId && capituloAtual(s, morador)?.node === nodeId) ? morador : undefined
   const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
   if (cap && npc?.capitulos?.some(c => c.diario)) flag(s, `${npc.id}:visto@${diaDe(clock(s))}`)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
   if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
     flag(s, inpc.interaction.doneFlag)
+    if (morador?.capitulos?.some(c => c.diario)) flag(s, `${morador.id}:visto@${diaDe(clock(s))}`)
   }
 }
 
@@ -816,6 +819,8 @@ function exploreStep(g: Game, dt: number) {
   for (const n of g.city.npcs) {
     const cap = capituloAtual(s, n)
     if (!cap || s.closedNear === n.id || !near(n.at) || !indo(n.at)) continue
+    // Quem também mora num interior (ex.: Frau Hug na padaria) vive os capítulos seguintes lá dentro.
+    if (cap.node !== n.node && g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))) continue
     openNode(g, cap.node, [], n.id)
     return
   }
