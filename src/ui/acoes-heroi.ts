@@ -1,8 +1,9 @@
 // Teclas e botões das ações do herói: correr, pular, rolar, gestos, bicicleta e jeito de andar.
 // Só liga entrada ao núcleo (src/core/acao.ts); a pose fica na cena. Regras: skill `jogo-movimento`.
 import { walkTo, type Game } from '../core/game.ts'
-import { iniciarAcao, moveu, novaAcao, passoAcao, ritmoAcao, alternarBicicleta, type Acao } from '../core/acao.ts'
+import { iniciarAcao, moveu, sentar, novaAcao, passoAcao, ritmoAcao, alternarBicicleta, type Acao } from '../core/acao.ts'
 import { moveToward } from '../core/map.ts'
+import { assentoPerto, assentos, comoSentar, type Assento } from '../core/assentos.ts'
 import { passoPedal, rumoAte, type Comando } from '../core/pedal.ts'
 import { campainha, somBicicleta } from './som-bicicleta.ts'
 import type { View } from '../render/scene.ts'
@@ -65,6 +66,19 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
   const tocar = () => { campainha(); if (jogo) view.acaoHeroi.campainhaEm = jogo.state.t }
   const bSino = botao('🔔', 'campainha (Espaço)', () => { if (jogo && pode(jogo) && ac.bicicleta) tocar() })
   bSino.hidden = true
+  // F ou 🪑 perto de um banco: senta e vê a cidade passar; andar levanta
+  let lugares: Assento[] | null = null
+  const sentarPerto = (g: Game) => {
+    lugares ??= assentos(g.map)
+    const a = assentoPerto(lugares, g.state.player)
+    if (!a) return false
+    const c = comoSentar(a, g.state.player)
+    if (!sentar(ac, { pos: a.pos, altura: a.altura, rumo: c.rumo, pes: c.pes, levantar: c.levantar })) return false
+    g.state.player = { ...a.pos }; g.state.target = null; g.state.route = []
+    return true
+  }
+  const bSentar = botao('🪑', 'sentar (F)', () => { if (jogo && pode(jogo)) sentarPerto(jogo) })
+  bSentar.hidden = true
   const menu = document.createElement('div')
   menu.id = 'gestosMenu'; menu.hidden = true
   for (const x of gestosHeroi) {
@@ -122,6 +136,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
       if (k === 'r') return tentar(g, 'rolar')
       if (k === 'b') return bicicletaTecla(g)
       if (k === 't') { trocarEstilo(); return true }
+      if (k === 'f') return sentarPerto(g)
       const gesto = gestosHeroi.find(x => x.tecla === k)
       if (gesto) return tentar(g, 'gesto', gesto.gesto)
       return false
@@ -136,7 +151,9 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
         return
       }
       ac.correndo = !ac.bicicleta && (correrToque || keys.has('shift'))
-      if (movendo) moveu(ac)
+      if (movendo) { const p = moveu(ac); if (p) g.state.player = { ...p } }
+      lugares ??= assentos(g.map)
+      bSentar.hidden = ac.bicicleta || !!ac.sentado || !assentoPerto(lugares, g.state.player)
       const estilo = estilosAndar[ac.estiloAndar % estilosAndar.length]
       g.state.ritmo = ac.bicicleta || ac.correndo ? ritmoAcao(ac) : estilo.ritmo
       view.acaoHeroi.quadro = passoAcao(ac, g.state.t)

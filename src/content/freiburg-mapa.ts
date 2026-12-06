@@ -89,6 +89,8 @@ export const freiburgMapa: MapData = {
     { x: 36, z: -21, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca', modelo: { nome: 'mercado5', giro: -Math.PI / 2 } },
   ],
   props: [
+    // bancos para sentar e ver a cidade passar (src/core/assentos.ts)
+    { x: 24, z: 12.5, kind: 'banco' }, { x: 31, z: 12.5, kind: 'banco' }, { x: -36, z: 13, kind: 'banco' }, { x: -6, z: 1, kind: 'banco' }, { x: 20, z: 1, kind: 'banco' },
     { x: 27, z: 6, kind: 'fonte', r: 1.2, modelo: { nome: 'fischbrunnen', giro: Math.PI / 2 } },
     { x: -42, z: -25.5, kind: 'arvore', r: 0.8 },
     { x: 43.5, z: -22.5, kind: 'arvore', r: 0.8 },

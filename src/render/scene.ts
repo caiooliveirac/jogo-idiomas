@@ -822,7 +822,7 @@ export function createView(
   let estiloAtual = -1
   const mente = comportamento('heroi', elenco.heroi.perfil)
   const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
-  let bike: Bicicleta | null = null, pedalador: Ciclista | null = null
+  let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
   const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(scene, map, multidaoFreiburg) : null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
@@ -996,7 +996,7 @@ export function createView(
         const d = mente.decidir({ t: s.t, velocidade: v, conversando: s.phase === 'dialogo', distJogador: Infinity })
         // ação do jogador manda: pulo, rolagem, gesto; na bicicleta, a pose vem do IK sobre o parado
         let gesto: Gesto = d.gesto
-        if (riding) gesto = 'ocioso'
+        if (riding || (!entry && ac.sentado && ac.atual !== 'gesto')) gesto = 'ocioso'
         else if (!entry && ac.atual === 'pular') gesto = 'pular'
         else if (!entry && ac.atual === 'rolar') gesto = 'rolar'
         else if (!entry && ac.atual === 'gesto' && ac.gesto) gesto = ac.gesto as Gesto
@@ -1047,6 +1047,17 @@ export function createView(
 
       const tune = g.city.tuning[s.level]
       for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
+      // sentado no banco: quadril no assento, pés no chão à frente, mãos nas coxas (IK, como na bicicleta)
+      if (avatar && !entry && acaoHeroi.estado.sentado) {
+        const st = acaoHeroi.estado.sentado
+        sentador ??= ciclista(avatar.root)
+        avatar.root.rotation.set(0, st.rumo, 0); player.rotation.y = st.rumo
+        const f = new THREE.Vector3(Math.sin(st.rumo), 0, Math.cos(st.rumo)), lado = new THREE.Vector3(f.z, 0, -f.x)
+        const base = new THREE.Vector3(st.pos.x, st.altura + 0.09, st.pos.z)
+        const pe = (k: number) => new THREE.Vector3(st.pes.x, 0.09, st.pes.z).addScaledVector(lado, k * 0.13)
+        const mao = (k: number) => base.clone().addScaledVector(f, 0.3).addScaledVector(lado, k * 0.15).setY(st.altura + 0.17)
+        sentador?.posar({ selim: base, pedais: [pe(1), pe(-1)], punhos: [mao(1), mao(-1)], frente: f })
+      }
       // ?multidao=0 desliga (medir FPS no celular com e sem)
       if (multidaoCidade && !semMultidao) {
         const ac = acaoHeroi.estado
