@@ -261,11 +261,15 @@ export const freiburg: CityContent = {
     { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
     { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
     // Capítulo 4 (freiburg-cap4.ts): Nico (entregas de bicicleta), Selin (turno diário no café), Ana (fim da temporada).
-    { id: 'nico', who: 'nico', node: 'nico_oi', done: 'nico:c1', capitulos: [{ node: 'nico_c2', if: 'nico:weg', done: 'nico:c2' }], at: { x: 12, z: 13 }, color: '#2f7a5a' },
-    { id: 'selin', who: 'selin', node: 'selin_oi', done: 'selin:c1', capitulos: [{ node: 'selin_dia', if: ['selin:turno', '!periodo:noite'], done: 'selin:dia', diario: true }], at: { x: -2, z: -31 }, color: '#b0573a' },
-    { id: 'ana', who: 'ana', node: 'ana_oi', done: 'ana:c1', if: 'joris:abschied', capitulos: [{ node: 'ana_c2', if: 'ana:weg', done: 'ana:c2' }], at: { x: -19, z: 14 }, color: '#3a6ab0' },
+    { id: 'nico', who: 'nico', node: 'nico_oi', done: 'nico:c1', capitulos: [{ node: 'nico_c2', if: 'nico:weg', done: 'nico:c2' }], at: { x: 12, z: 13 }, color: '#2f7a5a', modelo: 'player_m',
+      // entregador: roda a cidade de bicicleta e para em cada ponto (padaria, Bächle, Fischbrunnen, feira)
+      ronda: { pontos: [{ x: -6, z: 19.5 }, { x: 0, z: 11 }, { x: 30, z: 11 }, { x: 42, z: 4 }, { x: 30, z: -1.5 }, { x: -20, z: -1.5 }, { x: -27, z: -3 }, { x: -35, z: -3 }, { x: -35, z: 6 }, { x: -20, z: 11 }], velocidade: 3.4, parada: 8 }, bicicleta: true },
+    { id: 'selin', who: 'selin', node: 'selin_oi', done: 'selin:c1', capitulos: [{ node: 'selin_dia', if: ['selin:turno', '!periodo:noite'], done: 'selin:dia', diario: true }], at: { x: -2, z: -31 }, color: '#b0573a', modelo: 'player_f' },
+    { id: 'ana', who: 'ana', node: 'ana_oi', done: 'ana:c1', if: 'joris:abschied', capitulos: [{ node: 'ana_c2', if: 'ana:weg', done: 'ana:c2' }], at: { x: -19, z: 14 }, color: '#3a6ab0', modelo: 'base_young',
+      // recém-chegada: anda devagar pela praça olhando o celular e os marcos
+      ronda: { pontos: [{ x: -19, z: 14 }, { x: -8, z: 12 }, { x: 4, z: 8.5 }, { x: -4, z: 4 }, { x: -24, z: 9 }], velocidade: 1.2, parada: 7 } },
     // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
-    { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632' },
+    { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
   ],
   speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
   fios: FIOS_FREIBURG,

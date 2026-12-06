@@ -40,7 +40,8 @@ const tingir = (o: THREE.Object3D, matiz: number) => {
   })
 }
 
-export function cenaMultidao(scene: THREE.Scene, mapa: MapData, conteudo: ConteudoMultidao) {
+/** `scene` é o grupo da rua (streetRoot): entrar num interior esconde a multidão junto. */
+export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: ConteudoMultidao) {
   let horaAtual = -1
   let vivos: Vivo[] = []
   const pombos = bandoDePombos(scene, conteudo.pontos.filter(p => p.serve.pombos).map(p => p.at))
@@ -149,7 +150,7 @@ export function cenaMultidao(scene: THREE.Scene, mapa: MapData, conteudo: Conteu
 }
 
 /** Pombos de Freiburg: bicam o chão perto da fonte, voam quando o jogador chega perto e voltam depois. */
-export function bandoDePombos(scene: THREE.Scene, ninhos: Vec[], porNinho = 6) {
+export function bandoDePombos(scene: THREE.Object3D, ninhos: Vec[], porNinho = 6) {
   const cinza = new THREE.MeshStandardMaterial({ color: '#8a8f99', roughness: 0.9 })
   const pescoco = new THREE.MeshStandardMaterial({ color: '#5f7a72', roughness: 0.6, metalness: 0.2 })
   const bico = new THREE.MeshStandardMaterial({ color: '#d9a45a' })

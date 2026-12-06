@@ -105,6 +105,8 @@ export interface NpcDef {
   modelo?: string
   /** Passeia em laço por estes pontos, parando em cada um (ex.: o oficial em andança cruzando a praça). */
   ronda?: { pontos: Vec[]; velocidade: number; parada: number }
+  /** faz a ronda de bicicleta (desce e fica ao lado dela nas paradas) */
+  bicicleta?: boolean
 }
 
 export interface LevelTuning {
