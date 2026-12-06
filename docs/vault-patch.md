@@ -6,6 +6,7 @@
 ```markdown
 - Núcleo pedagógico (#1, PR #12): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa só por evidência; sem bloqueio CEFR → `docs/pedagogia.md`.
 - Constituição e validador (05/12, #14/#16): raiz `docs/constituicao.md` → 6 contratos (`docs/pedagogia.md` + `docs/contratos/*.md`), `npm run validar` no `check`, `sem-merge` e publicação só após aprovação.
+- #44: 8/4 opções livres, memória por NPC e diário; não repetir barco após save.
 ```
 
 ## `inicio.md` (≤ 2 KB)
@@ -26,8 +27,8 @@
 - P-31 Densidade: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; piso 30 FPS mobile. Confirmar após medir 4/8/12 animados.
 - P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
 - P-33 Pesquisa de design: agente com web e revisão independente por ideia nova?
-- P-34 Japão/China: escolher cidades concretas só depois de Strasbourg provar o pacote (#8).
-- P-35 Trem: retorno Strasbourg → Freiburg de cortesia só quando faltar saldo, para não prender o jogador (regra 12). Confirmar no preview.
+- P-34 Japão/China: após densidade/FPS de Strasbourg (#8).
+- P-35 Trem: retorno sem travar por saldo (regra 12); reembolso Henri (19,90 € uma vez), conferir equilíbrio no preview.
 ```
 
 ## `specs/pedagogia.md` (≤ 1,6 KB)
@@ -42,16 +43,11 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
+## `handoffs/2026-12-06-3-revisao-merge.md` (≤ 1 KB)
 ```markdown
-- #47 t3: revisão das duas encomendas por dados; autonomia de main preservada.
-- Pista/ajuda/engano persistem; recompensa única; escuta exige clipe pertinente e modo só áudio.
-- Roteamento pedestre reaproveitado de #46, passagem de prática no replay sem saldo.
-- Provas e ensaio #46: docs/evidencias/issue-47/verificacao.md; dono valida no preview.
-- Pendências: vault real não sincronizado; validar conforto da passagem de prática, arte, toque e fluência (P-26/P-31/P-35).
-```
-
-## `handoffs/2026-12-06-escala.md`
-```markdown
-- Freiburg/Strasbourg em metros. Circuito jogável e relatório: `npm run escala` (incluído no check).
+- #83: main c59713a já incorporada no squash t7; ancestralidade reconciliada.
+- Robô: 36 percursos; turista: 48 execuções, zero regressão; escala e build verdes.
+- Save v3: guardas de encomenda restaurados antes de carregar cidade; Théo com estilo único e bis preservado.
+- Minimap completo e stats de meshes articulados/instanciados corrigidos; provas em docs/evidencias/issue-83/.
+- Pendente: vault real não sincronizado; playtest humano no preview #46, ergonomia, FPS e fluência.
 ```

@@ -1,9 +1,13 @@
 {
   "v": 1,
   "lang": "de",
+  "langs": [
+    "de",
+    "fr"
+  ],
   "model": "eleven_v4",
   "flow_id": "22mDiyMMi4E3MUnzCRh0",
-  "made": "2026-12-05",
+  "made": "2026-12-06",
   "voices": {
     "hug": {
       "id": "2u6kiLUHZQyWv9FSjahn",
@@ -33,7 +37,9 @@
       "voice": "lena",
       "scene": "A1 lena_oi",
       "de": "Du schon wieder! Mein Boot ist weg!",
-      "pt": "Você de novo! Meu barco sumiu!"
+      "pt": "Você de novo! Meu barco sumiu!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-oi0inf",
@@ -41,7 +47,9 @@
       "voice": "lena",
       "scene": "A1 lena_oi",
       "de": "Mein Boot! Mein Boot!",
-      "pt": "Meu barco! Meu barco!"
+      "pt": "Meu barco! Meu barco!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-mzqckx",
@@ -49,7 +57,9 @@
       "voice": "lena",
       "scene": "A1 lena_oi",
       "de": "Da!",
-      "pt": "Ali!"
+      "pt": "Ali!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1cc567d",
@@ -57,7 +67,9 @@
       "voice": "lena",
       "scene": "A1 lena_oi",
       "de": "Ja! Das rote! Da, im Wasser!",
-      "pt": "Sim! O vermelho! Ali, na água!"
+      "pt": "Sim! O vermelho! Ali, na água!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1a12s9u",
@@ -65,7 +77,9 @@
       "voice": "lena",
       "scene": "A1 lena_oi",
       "de": "Nein! Mein Boot! Da!",
-      "pt": "Não! Meu barco! Ali!"
+      "pt": "Não! Meu barco! Ali!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-2xvzwi",
@@ -73,7 +87,9 @@
       "voice": "lena",
       "scene": "A1 lena_oi",
       "de": "Oh … Tschüss.",
-      "pt": "Ah… tchau."
+      "pt": "Ah… tchau.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-vridur",
@@ -81,7 +97,9 @@
       "voice": "lena",
       "scene": "A1 lena_volta",
       "de": "Mein Boot! Danke!",
-      "pt": "Meu barco! Obrigada!"
+      "pt": "Meu barco! Obrigada!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-9zzky2",
@@ -89,7 +107,9 @@
       "voice": "lena",
       "scene": "A1 lena_volta",
       "de": "Mein Boot! Nass … aber danke!",
-      "pt": "Meu barco! Molhado… mas obrigada!"
+      "pt": "Meu barco! Molhado… mas obrigada!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-ogfr1j",
@@ -97,7 +117,19 @@
       "voice": "lena",
       "scene": "A1 lena_volta",
       "de": "Ich bin Lena!",
-      "pt": "Eu sou a Lena!"
+      "pt": "Eu sou a Lena!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lena-hj3637",
+      "file": "lena-hj3637.mp3",
+      "voice": "lena",
+      "scene": "A1 lena_volta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja! Jonas! … Oder der Wind?",
+      "pt": "Sim! O Jonas! … Ou o vento?"
     },
     {
       "id": "lena-vc187h",
@@ -105,7 +137,9 @@
       "voice": "lena",
       "scene": "A1 lena_volta",
       "de": "Lena! Oma hat die Bäckerei. Da!",
-      "pt": "Lena! A vovó tem a padaria. Ali!"
+      "pt": "Lena! A vovó tem a padaria. Ali!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-1347f6",
@@ -113,7 +147,9 @@
       "voice": "hug",
       "scene": "A1 hug_oi",
       "de": "Hallo! Du hast Lena geholfen! Danke!",
-      "pt": "Olá! Você ajudou a Lena! Obrigada!"
+      "pt": "Olá! Você ajudou a Lena! Obrigada!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-zjgggl",
@@ -123,7 +159,19 @@
       "de": "Hallo! Ich bin Frau Hug. Eine Brezel?",
       "pt": "Olá! Eu sou a Frau Hug. Um pretzel?",
       "bytes": 51034,
-      "sha256": "6597d7140aa7e324bed7c5c6574035bdc6b7f90b558ac9d0e2bd6cffc1124065"
+      "sha256": "6597d7140aa7e324bed7c5c6574035bdc6b7f90b558ac9d0e2bd6cffc1124065",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-qq6lez",
+      "file": "hug-qq6lez.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mehl, Wasser, Salz!",
+      "pt": "Farinha, água, sal!"
     },
     {
       "id": "hug-djgo00",
@@ -131,7 +179,9 @@
       "voice": "hug",
       "scene": "A1 hug_oi",
       "de": "Ein Boot? Haha, nein! Hier gibt es Brot.",
-      "pt": "Um barco? Haha, não! Aqui tem pão."
+      "pt": "Um barco? Haha, não! Aqui tem pão.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-5u68yy",
@@ -139,7 +189,9 @@
       "voice": "hug",
       "scene": "A1 hug_tuete",
       "de": "Für dich gratis!",
-      "pt": "Para você, de graça!"
+      "pt": "Para você, de graça!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-1je6y9i",
@@ -147,7 +199,9 @@
       "voice": "hug",
       "scene": "A1 hug_tuete",
       "de": "Ein Euro, bitte.",
-      "pt": "Um euro, por favor."
+      "pt": "Um euro, por favor.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-a8frpu",
@@ -155,7 +209,9 @@
       "voice": "hug",
       "scene": "A1 hug_tuete",
       "de": "Hier, in der Tüte.",
-      "pt": "Aqui, no saquinho."
+      "pt": "Aqui, no saquinho.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-1al0778",
@@ -163,7 +219,19 @@
       "voice": "hug",
       "scene": "A1 hug_tuete",
       "de": "Meine Enkelin Lena spielt am Bächle.",
-      "pt": "Minha neta Lena brinca no Bächle."
+      "pt": "Minha neta Lena brinca no Bächle.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-614eoc",
+      "file": "hug-614eoc.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_tuete",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha! Okay, neunzig Cent.",
+      "pt": "Haha! Tá, noventa centavos."
     },
     {
       "id": "hug-1uhgj7a",
@@ -171,7 +239,9 @@
       "voice": "hug",
       "scene": "A1 hug_tuete",
       "de": "Zehn? Nein! Ein Euro!",
-      "pt": "Dez? Não! Um euro!"
+      "pt": "Dez? Não! Um euro!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1870mn2",
@@ -179,7 +249,9 @@
       "voice": "lena",
       "scene": "A1 lena_rennen",
       "de": "Hallo! Du! Mein Freund vom Boot!",
-      "pt": "Oi! Você! Meu amigo do barco!"
+      "pt": "Oi! Você! Meu amigo do barco!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1gm88kl",
@@ -187,7 +259,9 @@
       "voice": "lena",
       "scene": "A1 lena_rennen",
       "de": "Zwei Boote! Ein Rennen?",
-      "pt": "Dois barcos! Uma corrida?"
+      "pt": "Dois barcos! Uma corrida?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-15v8ojj",
@@ -195,7 +269,9 @@
       "voice": "lena",
       "scene": "A1 lena_rennen",
       "de": "Ja! Das grüne ist für dich. Das rote ist meins.",
-      "pt": "Sim! O verde é seu. O vermelho é meu."
+      "pt": "Sim! O verde é seu. O vermelho é meu.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1s3o7mv",
@@ -203,7 +279,9 @@
       "voice": "lena",
       "scene": "A1 lena_rennen",
       "de": "Schade! Morgen?",
-      "pt": "Que pena! Amanhã?"
+      "pt": "Que pena! Amanhã?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-x23mk",
@@ -211,7 +289,9 @@
       "voice": "lena",
       "scene": "A1 lena_ende",
       "de": "Du bist schnell! Super!",
-      "pt": "Você é rápido! Demais!"
+      "pt": "Você é rápido! Demais!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1ukdsc6",
@@ -219,7 +299,9 @@
       "voice": "lena",
       "scene": "A1 lena_ende",
       "de": "Ich bin schneller! Haha!",
-      "pt": "Eu sou mais rápida! Haha!"
+      "pt": "Eu sou mais rápida! Haha!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-8xwld6",
@@ -227,7 +309,779 @@
       "voice": "lena",
       "scene": "A1 lena_ende",
       "de": "Morgen wieder?",
-      "pt": "Amanhã de novo?"
+      "pt": "Amanhã de novo?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-10qrpeq",
+      "file": "kind-10qrpeq.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin Jonas.",
+      "pt": "Oi! Eu sou o Jonas."
+    },
+    {
+      "id": "kind-1ouzf70",
+      "file": "kind-1ouzf70.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lena sagt meinen Namen?",
+      "pt": "A Lena falou meu nome?"
+    },
+    {
+      "id": "kind-d1ybur",
+      "file": "kind-d1ybur.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Boot ist blau!",
+      "pt": "Meu barco é azul!"
+    },
+    {
+      "id": "kind-hh481o",
+      "file": "kind-hh481o.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Ich bin Jonas, nicht die Bäckerei!",
+      "pt": "Haha, não! Eu sou o Jonas, não a padaria!"
+    },
+    {
+      "id": "kind-19g2j24",
+      "file": "kind-19g2j24.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke! Die Wahrheit: Der Wind war stark!",
+      "pt": "Obrigado! A verdade: o vento estava forte!"
+    },
+    {
+      "id": "kind-1vsf6db",
+      "file": "kind-1vsf6db.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein! Mein Boot ist blau! Es war der Wind.",
+      "pt": "Não! Meu barco é azul! Foi o vento."
+    },
+    {
+      "id": "kind-14ozrg6",
+      "file": "kind-14ozrg6.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau! Danke, dass du zuhörst!",
+      "pt": "Exato! Obrigado por ouvir!"
+    },
+    {
+      "id": "kind-cowubd",
+      "file": "kind-cowubd.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Von Lenas Opa! Er baut super Boote.",
+      "pt": "Do avô da Lena! Ele faz barcos ótimos."
+    },
+    {
+      "id": "kind-1mmv1nw",
+      "file": "kind-1mmv1nw.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein! Meins ist blau! Das rote ist Lenas Boot.",
+      "pt": "Não! O meu é azul! O vermelho é o barco da Lena."
+    },
+    {
+      "id": "kind-wzvhuj",
+      "file": "kind-wzvhuj.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo Freund! Du kennst die Wahrheit über den Wind!",
+      "pt": "Oi, amigo! Você conhece a verdade sobre o vento!"
+    },
+    {
+      "id": "kind-ptmwxm",
+      "file": "kind-ptmwxm.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hanna auf dem Markt hat super Honig!",
+      "pt": "A Hanna na feira tem um mel ótimo!"
+    },
+    {
+      "id": "kind-1qwlxk9",
+      "file": "kind-1qwlxk9.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bis bald am Bächle!",
+      "pt": "Até logo no Bächle!"
+    },
+    {
+      "id": "kind-1t4rleg",
+      "file": "kind-1t4rleg.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am gelben Stand auf dem Markt!",
+      "pt": "Na barraca amarela na feira!"
+    },
+    {
+      "id": "kind-osmjwv",
+      "file": "kind-osmjwv.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Bahnhof ist dort drüben, nicht hier!",
+      "pt": "A estação é logo ali, não aqui!"
+    },
+    {
+      "id": "kind-1hdkhgw",
+      "file": "kind-1hdkhgw.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du denkst immer noch, ich war es?",
+      "pt": "Você ainda acha que fui eu?"
+    },
+    {
+      "id": "kind-ouh5cf",
+      "file": "kind-ouh5cf.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Alles gut! Freunde!",
+      "pt": "Tudo bem! Amigos!"
+    },
+    {
+      "id": "kind-17mvego",
+      "file": "kind-17mvego.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Äpfel gibt es bei Hanna auf dem Markt!",
+      "pt": "Maçãs tem com a Hanna na feira!"
+    },
+    {
+      "id": "hanna-qtvuf5",
+      "file": "hanna-qtvuf5.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin Hanna. Frischer Honig und Äpfel!",
+      "pt": "Olá! Eu sou a Hanna. Mel fresco e maçãs!"
+    },
+    {
+      "id": "hanna-n20v5z",
+      "file": "hanna-n20v5z.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Honig kostet zwei Euro fünfzig.",
+      "pt": "O mel custa dois euros e cinquenta."
+    },
+    {
+      "id": "hanna-1j31uze",
+      "file": "hanna-1j31uze.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja! Echter Schwarzwaldhonig, heute früh abgefüllt!",
+      "pt": "Sim! Mel legítimo da Floresta Negra, envasado hoje cedo!"
+    },
+    {
+      "id": "hanna-rs9rwc",
+      "file": "hanna-rs9rwc.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Hier ist der Markt: Honig und Äpfel!",
+      "pt": "Haha, não! Aqui é a feira: mel e maçãs!"
+    },
+    {
+      "id": "hanna-7xpnn2",
+      "file": "hanna-7xpnn2.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für dich nur zwei Euro! Honig oder Äpfel?",
+      "pt": "Para você, só dois euros! Mel ou maçãs?"
+    },
+    {
+      "id": "hanna-64jgyn",
+      "file": "hanna-64jgyn.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zwei Euro fünfzig! Honig oder Äpfel?",
+      "pt": "Dois euros e cinquenta! Mel ou maçãs?"
+    },
+    {
+      "id": "hanna-axmoal",
+      "file": "hanna-axmoal.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bitte schön! Guten Appetit!",
+      "pt": "Aqui está! Bom apetite!"
+    },
+    {
+      "id": "hanna-1nv0x66",
+      "file": "hanna-1nv0x66.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier! Schön frisch!",
+      "pt": "Aqui! Bem fresquinhas!"
+    },
+    {
+      "id": "hanna-1enx9o4",
+      "file": "hanna-1enx9o4.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Aus dem Schwarzwald! Sogar Gäste aus Straßburg lieben ihn.",
+      "pt": "Da Floresta Negra! Até visitantes de Strasbourg adoram."
+    },
+    {
+      "id": "hanna-mtrqu",
+      "file": "hanna-mtrqu.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zwanzig? Nein, nein! Nur ein paar Euro!",
+      "pt": "Vinte? Não, não! Só alguns euros!"
+    },
+    {
+      "id": "hanna-be67by",
+      "file": "hanna-be67by.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo Stammgast! Dein Rabatt gilt weiter!",
+      "pt": "Oi, cliente fiel! Seu desconto continua valendo!"
+    },
+    {
+      "id": "hanna-1f4czk0",
+      "file": "hanna-1f4czk0.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "In Straßburg gibt es auch tolle Märkte!",
+      "pt": "Em Strasbourg também tem feiras ótimas!"
+    },
+    {
+      "id": "hanna-1dhwnsn",
+      "file": "hanna-1dhwnsn.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gern! Nur ein Euro für dich!",
+      "pt": "Claro! Só um euro para você!"
+    },
+    {
+      "id": "hanna-ni0zsl",
+      "file": "hanna-ni0zsl.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bis bald am Stand!",
+      "pt": "Até logo na barraca!"
+    },
+    {
+      "id": "hanna-8qoqn4",
+      "file": "hanna-8qoqn4.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Boote gibt es am Bächle, hier nur Obst und Honig!",
+      "pt": "Barcos tem no Bächle, aqui só frutas e mel!"
+    },
+    {
+      "id": "hanna-49r50c",
+      "file": "hanna-49r50c.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo wieder! Heute etwas mehr Zeit?",
+      "pt": "Olá de novo! Hoje com um pouco mais de tempo?"
+    },
+    {
+      "id": "hanna-131rv4h",
+      "file": "hanna-131rv4h.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke! Ab jetzt bekommst du Stammgast-Rabatt!",
+      "pt": "Obrigada! A partir de agora você ganha desconto de cliente fiel!"
+    },
+    {
+      "id": "hanna-8mco7v",
+      "file": "hanna-8mco7v.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Brezeln hat Frau Hug drüben in der Bäckerei!",
+      "pt": "Pretzels tem com a Frau Hug ali na padaria!"
+    },
+    {
+      "id": "opa-5cmhob",
+      "file": "opa-5cmhob.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Willkommen in meiner Werkstatt.",
+      "pt": "Olá! Bem-vindo à minha oficina."
+    },
+    {
+      "id": "opa-ajnejo",
+      "file": "opa-ajnejo.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du hast Lenas Boot gerettet! Danke!",
+      "pt": "Você salvou o barco da Lena! Obrigado!"
+    },
+    {
+      "id": "opa-p4evy6",
+      "file": "opa-p4evy6.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich arbeite hier mit Holz. Brauchst du ein Segel?",
+      "pt": "Eu trabalho aqui com madeira. Você precisa de uma vela?"
+    },
+    {
+      "id": "opa-t0hsjy",
+      "file": "opa-t0hsjy.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist Tannenholz aus dem Schwarzwald!",
+      "pt": "É madeira de pinho da Floresta Negra!"
+    },
+    {
+      "id": "opa-2xtl3r",
+      "file": "opa-2xtl3r.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Hier ist eine Werkstatt, keine Bäckerei.",
+      "pt": "Haha, não! Aqui é uma oficina, não uma padaria."
+    },
+    {
+      "id": "opa-1wag2st",
+      "file": "opa-1wag2st.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Super! Deine Handarbeit hilft wirklich!",
+      "pt": "Ótimo! Seu trabalho manual ajuda muito!"
+    },
+    {
+      "id": "opa-e47fph",
+      "file": "opa-e47fph.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Segel aus Holz ist fast fertig. Soll ich es reparieren und polieren?",
+      "pt": "A vela de madeira está quase pronta. Posso consertar e polir?"
+    },
+    {
+      "id": "opa-1ay6rcr",
+      "file": "opa-1ay6rcr.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bücher hat Herr Weber! Hier gibt es dein Segel aus Holz.",
+      "pt": "Livros é com o Herr Weber! Aqui tem a sua vela de madeira."
+    },
+    {
+      "id": "opa-1j405ze",
+      "file": "opa-1j405ze.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_artesao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo, mein Freund! Das Segel hält gut, oder?",
+      "pt": "Olá, meu amigo! A vela está firme, né?"
+    },
+    {
+      "id": "opa-qtrc9y",
+      "file": "opa-qtrc9y.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_artesao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lena freut sich immer noch über das Boot!",
+      "pt": "A Lena ainda está feliz com o barco!"
+    },
+    {
+      "id": "klara-ysjwnq",
+      "file": "klara-ysjwnq.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin Klara. Schau die Tafel am Kaufhaus!",
+      "pt": "Olá! Eu sou a Klara. Olha a placa no Kaufhaus!"
+    },
+    {
+      "id": "klara-1siaikl",
+      "file": "klara-1siaikl.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Auf der Tafel steht: „Kaufhaus · 1520 · Handel am Münsterplatz“.",
+      "pt": "Na placa está escrito: “Kaufhaus · 1520 · Comércio na Münsterplatz”."
+    },
+    {
+      "id": "klara-12b91t5",
+      "file": "klara-12b91t5.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Rot zeigt die alte Geschichte der Stadt!",
+      "pt": "O vermelho mostra a história antiga da cidade!"
+    },
+    {
+      "id": "klara-1wiwqpi",
+      "file": "klara-1wiwqpi.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, lies noch mal: „Kaufhaus · 1520 · Handel“!",
+      "pt": "Não, leia de novo: “Kaufhaus · 1520 · Comércio”!"
+    },
+    {
+      "id": "klara-tjvknq",
+      "file": "klara-tjvknq.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du findest dich schon super zurecht!",
+      "pt": "Você já se orienta super bem!"
+    },
+    {
+      "id": "klara-1o8kp14",
+      "file": "klara-1o8kp14.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau! Und zwei Tipps: Lukas hat Waldhonig am Kornhaus, und Herr Weber sucht ein altes Buch in Strasbourg.",
+      "pt": "Exato! E duas dicas: o Lukas tem mel silvestre no Kornhaus, e o Herr Weber procura um livro antigo em Strasbourg."
+    },
+    {
+      "id": "klara-tu807t",
+      "file": "klara-tu807t.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, der Markt ist offen! Lukas wartet am Kornhaus.",
+      "pt": "Não, a feira está aberta! O Lukas espera no Kornhaus."
+    },
+    {
+      "id": "klara-1123cmw",
+      "file": "klara-1123cmw.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_guia",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo wieder! Hast du das Kornhaus und die Buchhandlung schon gesehen?",
+      "pt": "Olá de novo! Você já viu o Kornhaus e a livraria?"
+    },
+    {
+      "id": "lukas-4reps6",
+      "file": "lukas-4reps6.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin Lukas am Kornhaus.",
+      "pt": "Olá! Eu sou o Lukas, no Kornhaus."
+    },
+    {
+      "id": "lukas-d78vfz",
+      "file": "lukas-d78vfz.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ah, Klara schickt dich! Willkommen!",
+      "pt": "Ah, a Klara te mandou! Bem-vindo!"
+    },
+    {
+      "id": "lukas-1n2vch9",
+      "file": "lukas-1n2vch9.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich habe Waldhonig und Gewürze. Ein Glas kostet 3,20 Euro. Sag: „Ich möchte ___ Glas Waldhonig.“",
+      "pt": "Eu tenho mel silvestre e especiarias. Um pote custa 3,20 euros. Diga: “Eu quero ___ pote de mel silvestre.”"
+    },
+    {
+      "id": "lukas-l5q8sj",
+      "file": "lukas-l5q8sj.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Oho, gutes Auge! 2,60 Euro ist wirklich der faire Preis.",
+      "pt": "Opa, bom olho! 2,60 euros é mesmo o preço justo."
+    },
+    {
+      "id": "lukas-1ps2vpx",
+      "file": "lukas-1ps2vpx.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Hier gibt es ein Glas Waldhonig und Gewürze.",
+      "pt": "Haha, não! Aqui tem um pote de mel silvestre e especiarias."
+    },
+    {
+      "id": "lukas-1pfw9fk",
+      "file": "lukas-1pfw9fk.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du kennst den fairen Preis wirklich gut!",
+      "pt": "Você conhece mesmo o preço justo!"
+    },
+    {
+      "id": "lukas-162f407",
+      "file": "lukas-162f407.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Super, für dich gibt es Rabatt auf den Waldhonig!",
+      "pt": "Ótimo, para você tem desconto no mel silvestre!"
+    },
+    {
+      "id": "lukas-1p1fg14",
+      "file": "lukas-1p1fg14.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, dann bleibt der Preis bei 3,20 Euro.",
+      "pt": "Certo, então o preço fica em 3,20 euros."
+    },
+    {
+      "id": "lukas-skwo1g",
+      "file": "lukas-skwo1g.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, viel weniger! Maximal 3,20 Euro.",
+      "pt": "Não, bem menos! No máximo 3,20 euros."
+    },
+    {
+      "id": "lukas-1muby2y",
+      "file": "lukas-1muby2y.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_parceiro",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo, Stammkunde! Dein Rabatt am Kornhaus gilt immer.",
+      "pt": "Olá, freguês fiel! Seu desconto no Kornhaus vale sempre."
+    },
+    {
+      "id": "lukas-xm457r",
+      "file": "lukas-xm457r.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo wieder! Hast du heute Zeit für ein Gespräch?",
+      "pt": "Olá de novo! Você tem tempo hoje para conversar?"
+    },
+    {
+      "id": "lukas-1j4cyjd",
+      "file": "lukas-1j4cyjd.mp3",
+      "voice": "lukas",
+      "scene": "A1 lukas_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke! Ab jetzt bekommst du auch Rabatt.",
+      "pt": "Obrigado! A partir de agora você também ganha desconto."
+    },
+    {
+      "id": "weber-wb87o1",
+      "file": "weber-wb87o1.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Willkommen in der Buchhandlung Weber.",
+      "pt": "Bom dia! Bem-vindo à Buchhandlung Weber."
+    },
+    {
+      "id": "weber-1qk35cd",
+      "file": "weber-1qk35cd.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ach, Klara vom Kaufhaus hat Sie geschickt!",
+      "pt": "Ah, a Klara do Kaufhaus mandou você!"
+    },
+    {
+      "id": "weber-1cb4ok9",
+      "file": "weber-1cb4ok9.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sie haben sogar das Rätsel am Bächle gelöst!",
+      "pt": "Você até resolveu o mistério do Bächle!"
+    },
+    {
+      "id": "weber-m2jov3",
+      "file": "weber-m2jov3.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich suche ein altes Buch über das Elsass. Nur Henri in Strasbourg hat es!",
+      "pt": "Eu procuro um livro antigo sobre a Alsácia. Só o Henri em Strasbourg tem!"
+    },
+    {
+      "id": "weber-qkgkpt",
+      "file": "weber-qkgkpt.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Chronik kam nach Strasbourg — genau an die Maison Kammerzell.",
+      "pt": "A crônica foi parar em Strasbourg — bem na Maison Kammerzell."
+    },
+    {
+      "id": "weber-32m3v3",
+      "file": "weber-32m3v3.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mit dem Zug vom Hauptbahnhof! 80 Minuten, 19,90 Euro.",
+      "pt": "De trem saindo da Hauptbahnhof! 80 minutos, 19,90 euros."
+    },
+    {
+      "id": "weber-1n6jrfs",
+      "file": "weber-1n6jrfs.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, ein Buch über das Elsass — bei Henri in Strasbourg!",
+      "pt": "Não, um livro sobre a Alsácia — com o Henri em Strasbourg!"
+    },
+    {
+      "id": "weber-1keca4h",
+      "file": "weber-1keca4h.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Es ist die Chronik des Elsass — danke für die genauen Fragen!",
+      "pt": "É a Crônica da Alsácia — obrigado pelas perguntas precisas!"
+    },
+    {
+      "id": "weber-1n2j000",
+      "file": "weber-1n2j000.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier ist mein Brief für Henri bei der Maison Kammerzell in Strasbourg.",
+      "pt": "Aqui está minha carta para o Henri na Maison Kammerzell, em Strasbourg."
+    },
+    {
+      "id": "weber-zseah7",
+      "file": "weber-zseah7.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Strasbourg ist eine Stadt in Frankreich — gleich mit dem Zug!",
+      "pt": "Haha, não! Strasbourg é uma cidade na França — logo ali de trem!"
+    },
+    {
+      "id": "weber-amhgya",
+      "file": "weber-amhgya.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_strasbourg",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haben Sie Henri in Strasbourg schon getroffen?",
+      "pt": "Você já encontrou o Henri em Strasbourg?"
+    },
+    {
+      "id": "weber-1lyw8sr",
+      "file": "weber-1lyw8sr.mp3",
+      "voice": "weber",
+      "scene": "A1 weber_strasbourg",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wunderbar! Sie haben eine Nachricht von Henri! Hier ist mein Dankeschön.",
+      "pt": "Maravilha! Você trouxe um recado do Henri! Aqui está o meu agradecimento."
     },
     {
       "id": "lena-12q9bsr",
@@ -235,7 +1089,9 @@
       "voice": "lena",
       "scene": "A1 grito",
       "de": "Mein Boot!",
-      "pt": "Meu barco!"
+      "pt": "Meu barco!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-ro3on9",
@@ -243,7 +1099,9 @@
       "voice": "passant",
       "scene": "A1 lenda",
       "de": "Oh! Du stehst im Bächle! Jetzt heiratest du in Freiburg!",
-      "pt": "Oh! Você pisou no Bächle! Agora você vai casar em Freiburg!"
+      "pt": "Oh! Você pisou no Bächle! Agora você vai casar em Freiburg!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1es2jro",
@@ -251,7 +1109,9 @@
       "voice": "passant",
       "scene": "A1 braco_errado",
       "de": "Das Boot? Nicht hier. Links!",
-      "pt": "O barco? Não aqui. À esquerda!"
+      "pt": "O barco? Não aqui. À esquerda!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-o1c8fg",
@@ -259,7 +1119,9 @@
       "voice": "lena",
       "scene": "A1 barco_errado",
       "de": "Nein! Nicht das! Das rote!",
-      "pt": "Não! Esse não! O vermelho!"
+      "pt": "Não! Esse não! O vermelho!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-csyjod",
@@ -267,7 +1129,9 @@
       "voice": "passant",
       "scene": "A1 barco_preso",
       "de": "Das Boot ist am Gitter!",
-      "pt": "O barco está na grade!"
+      "pt": "O barco está na grade!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-mzrxez",
@@ -275,7 +1139,9 @@
       "voice": "lena",
       "scene": "A1 voltou",
       "de": "Hallo! Du bist wieder da!",
-      "pt": "Oi! Você voltou!"
+      "pt": "Oi! Você voltou!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1jy1irq",
@@ -283,7 +1149,9 @@
       "voice": "lena",
       "scene": "A1 reencontro",
       "de": "Hallo! Hier! Komm!",
-      "pt": "Oi! Aqui! Vem!"
+      "pt": "Oi! Aqui! Vem!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-v9kjmh",
@@ -291,7 +1159,9 @@
       "voice": "lena",
       "scene": "A1 folhas",
       "de": "Dein Boot hängt! Schnell!",
-      "pt": "Seu barco prendeu! Rápido!"
+      "pt": "Seu barco prendeu! Rápido!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1ch0jgp",
@@ -299,7 +1169,9 @@
       "voice": "lena",
       "scene": "A1 wie_bitte",
       "de": "Wie bitte?",
-      "pt": "Como?"
+      "pt": "Como?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-5b5u6b",
@@ -307,7 +1179,9 @@
       "voice": "lena",
       "scene": "A2 lena_oi",
       "de": "Ach, du bist es! Mein Boot schwimmt schon wieder weg!",
-      "pt": "Ah, é você! Meu barco está indo embora de novo!"
+      "pt": "Ah, é você! Meu barco está indo embora de novo!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-8epckp",
@@ -315,7 +1189,9 @@
       "voice": "lena",
       "scene": "A2 lena_oi",
       "de": "Hilfe! Mein Boot schwimmt weg!",
-      "pt": "Socorro! Meu barco está indo embora!"
+      "pt": "Socorro! Meu barco está indo embora!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-ix2noe",
@@ -323,7 +1199,9 @@
       "voice": "lena",
       "scene": "A2 lena_oi",
       "de": "Ja, das rote mit dem weißen Segel!",
-      "pt": "Sim, o vermelho com a vela branca!"
+      "pt": "Sim, o vermelho com a vela branca!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-c9l4lx",
@@ -331,7 +1209,9 @@
       "voice": "lena",
       "scene": "A2 lena_oi",
       "de": "Was? Mein Boot! Es schwimmt weg!",
-      "pt": "O quê? Meu barco! Está indo embora!"
+      "pt": "O quê? Meu barco! Está indo embora!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1yguv1i",
@@ -339,7 +1219,9 @@
       "voice": "lena",
       "scene": "A2 lena_oi",
       "de": "Oh … okay.",
-      "pt": "Ah… tá."
+      "pt": "Ah… tá.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-sozs4l",
@@ -347,7 +1229,9 @@
       "voice": "lena",
       "scene": "A2 lena_volta",
       "de": "Du hast es gefunden! Danke!",
-      "pt": "Você achou! Obrigada!"
+      "pt": "Você achou! Obrigada!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-19w23dr",
@@ -355,7 +1239,9 @@
       "voice": "lena",
       "scene": "A2 lena_volta",
       "de": "Oh, es war am Gitter … aber es ist noch ganz. Danke!",
-      "pt": "Ah, estava na grade… mas ainda está inteiro. Obrigada!"
+      "pt": "Ah, estava na grade… mas ainda está inteiro. Obrigada!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-14tmpic",
@@ -363,7 +1249,19 @@
       "voice": "lena",
       "scene": "A2 lena_volta",
       "de": "Ich heiße Lena. Und du?",
-      "pt": "Eu me chamo Lena. E você?"
+      "pt": "Eu me chamo Lena. E você?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lena-d7rwaw",
+      "file": "lena-d7rwaw.mp3",
+      "voice": "lena",
+      "scene": "A2 lena_volta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jonas hat geschubst! Oder … vielleicht war es der Wind.",
+      "pt": "O Jonas empurrou! Ou… talvez tenha sido o vento."
     },
     {
       "id": "lena-8mg4j9",
@@ -371,7 +1269,9 @@
       "voice": "lena",
       "scene": "A2 lena_volta",
       "de": "Haha! Meine Oma hat eine Bäckerei, gleich da drüben!",
-      "pt": "Haha! Minha avó tem uma padaria, logo ali!"
+      "pt": "Haha! Minha avó tem uma padaria, logo ali!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-v1dg0",
@@ -379,7 +1279,9 @@
       "voice": "hug",
       "scene": "A2 hug_oi",
       "de": "Ach, Sie sind das! Lena hat mir alles erzählt.",
-      "pt": "Ah, é o senhor! A Lena me contou tudo."
+      "pt": "Ah, é o senhor! A Lena me contou tudo.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-rhacft",
@@ -387,7 +1289,19 @@
       "voice": "hug",
       "scene": "A2 hug_oi",
       "de": "Guten Morgen! Was darf’s sein?",
-      "pt": "Bom dia! O que vai ser?"
+      "pt": "Bom dia! O que vai ser?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-zdlv5h",
+      "file": "hug-zdlv5h.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mehl, Wasser, Salz und Lauge. Darum ist sie so braun.",
+      "pt": "Farinha, água, sal e soda. Por isso fica tão marrom."
     },
     {
       "id": "hug-e508iu",
@@ -395,7 +1309,9 @@
       "voice": "hug",
       "scene": "A2 hug_oi",
       "de": "Der Bahnhof ist geradeaus. Aber hier ist eine Bäckerei! Was möchten Sie?",
-      "pt": "A estação é em frente. Mas aqui é uma padaria! O que o senhor quer?"
+      "pt": "A estação é em frente. Mas aqui é uma padaria! O que o senhor quer?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-uvajac",
@@ -403,7 +1319,9 @@
       "voice": "hug",
       "scene": "A2 hug_tuete",
       "de": "Die geht heute aufs Haus.",
-      "pt": "Hoje é por conta da casa."
+      "pt": "Hoje é por conta da casa.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-nd9pwk",
@@ -411,7 +1329,9 @@
       "voice": "hug",
       "scene": "A2 hug_tuete",
       "de": "Das macht einen Euro zwanzig.",
-      "pt": "Dá um euro e vinte."
+      "pt": "Dá um euro e vinte.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-1ocwjgm",
@@ -419,7 +1339,9 @@
       "voice": "hug",
       "scene": "A2 hug_tuete",
       "de": "Möchten Sie eine Tüte?",
-      "pt": "O senhor quer um saquinho?"
+      "pt": "O senhor quer um saquinho?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-owljdf",
@@ -427,7 +1349,19 @@
       "voice": "hug",
       "scene": "A2 hug_tuete",
       "de": "Ach, und meine Enkelin Lena spielt immer am Bächle, beim Fischbrunnen.",
-      "pt": "Ah, e minha neta Lena sempre brinca no Bächle, perto da Fischbrunnen."
+      "pt": "Ah, e minha neta Lena sempre brinca no Bächle, perto da Fischbrunnen.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-ps7f1h",
+      "file": "hug-ps7f1h.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_tuete",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Na gut, für Sie einen Euro.",
+      "pt": "Tá bom, para o senhor um euro."
     },
     {
       "id": "hug-mm9pqb",
@@ -435,7 +1369,9 @@
       "voice": "hug",
       "scene": "A2 hug_tuete",
       "de": "Nein, nein: ein Euro zwanzig. Eins, zwei, null.",
-      "pt": "Não, não: um euro e vinte. Um, dois, zero."
+      "pt": "Não, não: um euro e vinte. Um, dois, zero.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-mbjjwd",
@@ -443,7 +1379,9 @@
       "voice": "lena",
       "scene": "A2 lena_rennen",
       "de": "Da bist du ja wieder! Schau mal, ich habe zwei Boote.",
-      "pt": "Aí está você de novo! Olha, eu tenho dois barcos."
+      "pt": "Aí está você de novo! Olha, eu tenho dois barcos.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1nhk4nm",
@@ -451,7 +1389,9 @@
       "voice": "lena",
       "scene": "A2 lena_rennen",
       "de": "Wollen wir ein Rennen machen? Bis zum Kaufhaus!",
-      "pt": "Vamos apostar uma corrida? Até o Kaufhaus!"
+      "pt": "Vamos apostar uma corrida? Até o Kaufhaus!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-2h5esz",
@@ -459,7 +1399,9 @@
       "voice": "lena",
       "scene": "A2 lena_rennen",
       "de": "Das grüne! Opa hat es gebaut.",
-      "pt": "O verde! O vovô que fez."
+      "pt": "O verde! O vovô que fez.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-shawwg",
@@ -467,7 +1409,9 @@
       "voice": "lena",
       "scene": "A2 lena_rennen",
       "de": "Okay! Dann morgen!",
-      "pt": "Tá! Então amanhã!"
+      "pt": "Tá! Então amanhã!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1w4h58e",
@@ -475,7 +1419,9 @@
       "voice": "lena",
       "scene": "A2 lena_ende",
       "de": "Wow, du hast gewonnen! Morgen will ich Revanche!",
-      "pt": "Uau, você ganhou! Amanhã eu quero revanche!"
+      "pt": "Uau, você ganhou! Amanhã eu quero revanche!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-125u4cw",
@@ -483,7 +1429,9 @@
       "voice": "lena",
       "scene": "A2 lena_ende",
       "de": "Gewonnen! Aber du warst knapp dran.",
-      "pt": "Ganhei! Mas foi por pouco."
+      "pt": "Ganhei! Mas foi por pouco.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-19ludkw",
@@ -491,7 +1439,789 @@
       "voice": "lena",
       "scene": "A2 lena_ende",
       "de": "Kommst du morgen wieder?",
-      "pt": "Você volta amanhã?"
+      "pt": "Você volta amanhã?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-12tweee",
+      "file": "kind-12tweee.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hey, ich bin Jonas. Hast du ein Boot gesehen?",
+      "pt": "Ei, eu sou o Jonas. Você viu um barco?"
+    },
+    {
+      "id": "kind-jq1w1c",
+      "file": "kind-jq1w1c.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hat Lena dir erzählt, dass ich geschubst habe?",
+      "pt": "A Lena te contou que eu empurrei?"
+    },
+    {
+      "id": "kind-1m9na6z",
+      "file": "kind-1m9na6z.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich spiele hier mit meinem blauen Boot.",
+      "pt": "Eu estou brincando aqui com meu barco azul."
+    },
+    {
+      "id": "kind-1l87xzj",
+      "file": "kind-1l87xzj.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein! Die Bäckerei ist bei Frau Hug, ich spiele am Bächle.",
+      "pt": "Não! A padaria é da Frau Hug, eu estou brincando no Bächle."
+    },
+    {
+      "id": "kind-18lvvys",
+      "file": "kind-18lvvys.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke, dass du fragst! Die Wahrheit ist: Am Fischbrunnen kam starker Wind und hat das rote Boot weggetrieben.",
+      "pt": "Obrigado por perguntar! A verdade é: na Fischbrunnen bateu um vento forte e levou o barco vermelho."
+    },
+    {
+      "id": "kind-6ff9dr",
+      "file": "kind-6ff9dr.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, wirklich nicht! Meins ist das blaue Boot. Der Wind war schuld!",
+      "pt": "Não, de verdade! O meu é o barco azul. A culpa foi do vento!"
+    },
+    {
+      "id": "kind-4im89m",
+      "file": "kind-4im89m.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau! Endlich glaubt mir jemand!",
+      "pt": "Exato! Finalmente alguém acredita em mim!"
+    },
+    {
+      "id": "kind-r9w9a0",
+      "file": "kind-r9w9a0.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lenas Opa! Er schenkt den Kindern am Platz kleine Boote.",
+      "pt": "O avô da Lena! Ele dá barquinhos para as crianças da praça."
+    },
+    {
+      "id": "kind-5y4zjv",
+      "file": "kind-5y4zjv.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, hör zu: Meins ist blau, das rote gehört Lena!",
+      "pt": "Não, presta atenção: o meu é azul, o vermelho é da Lena!"
+    },
+    {
+      "id": "kind-eqqjsg",
+      "file": "kind-eqqjsg.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hey! Gut, dass wir über die Wahrheit gesprochen haben.",
+      "pt": "Ei! Que bom que conversamos sobre a verdade."
+    },
+    {
+      "id": "kind-1cl6cft",
+      "file": "kind-1cl6cft.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wenn du Hunger hast: Hanna am gelben Stand hat tollen Honig und Äpfel!",
+      "pt": "Se estiver com fome: a Hanna na barraca amarela tem mel e maçãs ótimos!"
+    },
+    {
+      "id": "kind-yfph1r",
+      "file": "kind-yfph1r.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sag ihr liebe Grüße von mir!",
+      "pt": "Manda um oi pra ela por mim!"
+    },
+    {
+      "id": "kind-19ociw7",
+      "file": "kind-19ociw7.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die süßen Äpfel und das Bächle direkt daneben!",
+      "pt": "As maçãs doces e o Bächle bem ao lado!"
+    },
+    {
+      "id": "kind-1q5bszs",
+      "file": "kind-1q5bszs.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Der Hauptbahnhof ist am westlichen Rand.",
+      "pt": "Haha, não! A estação fica na borda oeste."
+    },
+    {
+      "id": "kind-1ohcxd6",
+      "file": "kind-1ohcxd6.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Glaubst du mir jetzt, dass es der Wind war?",
+      "pt": "Você acredita em mim agora que foi o vento?"
+    },
+    {
+      "id": "kind-bdenq0",
+      "file": "kind-bdenq0.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Okay, vergessen wir es! Schön, dass wir Freunde sind.",
+      "pt": "Tá bom, vamos esquecer isso! Que bom que somos amigos."
+    },
+    {
+      "id": "kind-a2kbiw",
+      "file": "kind-a2kbiw.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Honig verkauft Hanna am Marktstand, nicht ich!",
+      "pt": "Quem vende mel é a Hanna na barraca, não eu!"
+    },
+    {
+      "id": "hanna-o6i0y3",
+      "file": "hanna-o6i0y3.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Ich bin Hanna. Heute habe ich frischen Schwarzwaldhonig und knackige Äpfel.",
+      "pt": "Bom dia! Eu sou a Hanna. Hoje tenho mel fresco da Floresta Negra e maçãs crocantes."
+    },
+    {
+      "id": "hanna-1vd47kd",
+      "file": "hanna-1vd47kd.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Glas Honig kostet zwei Euro fünfzig.",
+      "pt": "Um pote de mel custa dois euros e cinquenta."
+    },
+    {
+      "id": "hanna-1dq735p",
+      "file": "hanna-1dq735p.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gern! Dunkel, aromatisch und direkt vom Imker aus dem Schwarzwald.",
+      "pt": "Claro! Escuro, aromático e direto do apicultor da Floresta Negra."
+    },
+    {
+      "id": "hanna-j07w1a",
+      "file": "hanna-j07w1a.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier ist ein Obst- und Honigstand! Der Bahnhof ist drüben links.",
+      "pt": "Aqui é uma barraca de frutas e mel! A estação fica ali à esquerda."
+    },
+    {
+      "id": "hanna-ljyc4j",
+      "file": "hanna-ljyc4j.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weil Sie so freundlich sind: nur zwei Euro statt zwei Euro fünfzig!",
+      "pt": "Porque você é tão simpático: só dois euros em vez de dois euros e cinquenta!"
+    },
+    {
+      "id": "hanna-10z1sc5",
+      "file": "hanna-10z1sc5.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das kostet zwei Euro fünfzig für den Honig oder ein Euro fünfzig für Äpfel.",
+      "pt": "Custa dois euros e cinquenta o mel ou um euro e cinquenta as maçãs."
+    },
+    {
+      "id": "hanna-lgrfh6",
+      "file": "hanna-lgrfh6.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was darf ich einpacken?",
+      "pt": "O que posso embrulhar?"
+    },
+    {
+      "id": "hanna-1exaj26",
+      "file": "hanna-1exaj26.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gern! Kommen Sie bald wieder!",
+      "pt": "Com prazer! Volte logo!"
+    },
+    {
+      "id": "hanna-atik5a",
+      "file": "hanna-atik5a.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wunderbar, die sind ganz frisch vom Hof!",
+      "pt": "Maravilha, são fresquinhas do pomar!"
+    },
+    {
+      "id": "hanna-1aozw9j",
+      "file": "hanna-1aozw9j.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja! Viele kommen mit dem Zug aus Straßburg herüber.",
+      "pt": "Sim! Muitos vêm de trem de Strasbourg."
+    },
+    {
+      "id": "hanna-1e0dw4d",
+      "file": "hanna-1e0dw4d.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fünfzig? Nein, nein! Nur zwei Euro bis zwei Euro fünfzig!",
+      "pt": "Cinquenta? Não, não! Só de dois a dois euros e cinquenta!"
+    },
+    {
+      "id": "hanna-190xc4b",
+      "file": "hanna-190xc4b.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön, Sie wiederzusehen! Mein Stammgast-Rabatt gilt natürlich weiter.",
+      "pt": "Que bom rever você! Meu desconto de cliente fiel claro que continua valendo."
+    },
+    {
+      "id": "hanna-437wdb",
+      "file": "hanna-437wdb.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Falls Sie nach Straßburg fahren: Grüßen Sie den Markt an der Kathedrale!",
+      "pt": "Se você for a Strasbourg: mande lembranças à feira na catedral!"
+    },
+    {
+      "id": "hanna-1l1y5wz",
+      "file": "hanna-1l1y5wz.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für Sie nur einen Euro! Viel Spaß auf dem Platz!",
+      "pt": "Para você, só um euro! Bom passeio na praça!"
+    },
+    {
+      "id": "hanna-1b34lid",
+      "file": "hanna-1b34lid.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bis zum nächsten Mal!",
+      "pt": "Até a próxima!"
+    },
+    {
+      "id": "hanna-1b7tgjy",
+      "file": "hanna-1b7tgjy.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schiffle baut Lenas Opa! Bei mir gibt es Honig und Äpfel.",
+      "pt": "Quem faz Schiffle é o avô da Lena! Comigo tem mel e maçãs."
+    },
+    {
+      "id": "hanna-1rygtsr",
+      "file": "hanna-1rygtsr.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo wieder! Haben Sie heute etwas mehr Ruhe für den Markt?",
+      "pt": "Olá de novo! Hoje você está com um pouco mais de calma para a feira?"
+    },
+    {
+      "id": "hanna-1sdt5m4",
+      "file": "hanna-1sdt5m4.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schon gut! Ab jetzt bekommen Sie meinen Stammgast-Rabatt.",
+      "pt": "Tudo bem! A partir de agora você ganha meu desconto de cliente fiel."
+    },
+    {
+      "id": "hanna-150947w",
+      "file": "hanna-150947w.mp3",
+      "voice": "hanna",
+      "scene": "A2 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die gibt es in der Bäckerei Hug gleich gegenüber!",
+      "pt": "Essa tem na padaria Hug logo ali em frente!"
+    },
+    {
+      "id": "opa-1f8pdlk",
+      "file": "opa-1f8pdlk.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Komm rein in meine Werkstatt hinter dem Münster.",
+      "pt": "Bom dia! Pode entrar na minha oficina atrás do Münster."
+    },
+    {
+      "id": "opa-q67dpz",
+      "file": "opa-q67dpz.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lena hat mir erzählt, dass du ihr Schiffle gerettet hast! Vielen Dank!",
+      "pt": "A Lena me contou que você salvou o barquinho dela! Muito obrigado!"
+    },
+    {
+      "id": "opa-9zyl",
+      "file": "opa-9zyl.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich baue hier Teile aus Holz. Möchtest du ein Ersatzsegel bestellen oder etwas reparieren lassen?",
+      "pt": "Eu faço peças de madeira aqui. Você quer encomendar uma vela reserva ou consertar algo?"
+    },
+    {
+      "id": "opa-1g06mte",
+      "file": "opa-1g06mte.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Aus dem Schwarzwald, ganz leichtes Tannenholz — perfekt fürs Bächle.",
+      "pt": "Da Floresta Negra, madeira de pinho bem leve — perfeita para o Bächle."
+    },
+    {
+      "id": "opa-1qea8i6",
+      "file": "opa-1qea8i6.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, dafür gehst du besser zu meiner Frau in die Bäckerei Hug! Hier baue ich mit Holz.",
+      "pt": "Haha, para isso é melhor ir falar com a minha esposa na Bäckerei Hug! Aqui eu trabalho com madeira."
+    },
+    {
+      "id": "opa-5c8zum",
+      "file": "opa-5c8zum.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du hast wirklich ruhige Hände an der Werkbank!",
+      "pt": "Você tem mesmo mãos firmes na bancada!"
+    },
+    {
+      "id": "opa-zswlbq",
+      "file": "opa-zswlbq.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Ersatzsegel aus Holz ist zugeschnitten. Soll ich es jetzt für dich fertig reparieren und glätten?",
+      "pt": "A vela reserva de madeira está cortada. Posso terminar o reparo e lixar para você agora?"
+    },
+    {
+      "id": "opa-gdho9n",
+      "file": "opa-gdho9n.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dann schau bei Herr Weber auf der Ostseite vorbei — hier wartet erst dein Holzsegel!",
+      "pt": "Então passe no Herr Weber no lado leste — aqui primeiro está esperando a sua vela de madeira!"
+    },
+    {
+      "id": "opa-12v7h8r",
+      "file": "opa-12v7h8r.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_artesao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön, dich wieder in der Werkstatt zu sehen! Das Holzsegel ist jederzeit bereit.",
+      "pt": "Bom te ver de novo na oficina! A vela de madeira está sempre pronta."
+    },
+    {
+      "id": "opa-1ej3fjy",
+      "file": "opa-1ej3fjy.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_artesao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lena spricht immer noch davon, wie schnell du ihr Boot gerettet hast.",
+      "pt": "A Lena ainda fala de como você salvou o barco dela rápido."
+    },
+    {
+      "id": "klara-94iron",
+      "file": "klara-94iron.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin Klara und erkläre Besuchern das Historische Kaufhaus.",
+      "pt": "Olá! Eu sou a Klara e apresento o Historisches Kaufhaus aos visitantes."
+    },
+    {
+      "id": "klara-ckj89d",
+      "file": "klara-ckj89d.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Auf der Tafel steht: „Erbaut 1520 — Handel, Markt und Zoll am Münsterplatz“.",
+      "pt": "Na placa está escrito: “Construído em 1520 — Comércio, feira e alfândega na Münsterplatz”."
+    },
+    {
+      "id": "klara-1hy3wu0",
+      "file": "klara-1hy3wu0.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Alte Habsburger Herrscher — ein echtes Stück Freiburger Geschichte.",
+      "pt": "Antigos governantes Habsburgo — um pedaço autêntico da história de Freiburg."
+    },
+    {
+      "id": "klara-1uc3pds",
+      "file": "klara-1uc3pds.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, schau noch mal auf die Tafel: 1520 gab es noch keine Züge, nur Handel und Zoll!",
+      "pt": "Não, olhe de novo a placa: em 1520 ainda não havia trens, só comércio e alfândega!"
+    },
+    {
+      "id": "klara-2zugns",
+      "file": "klara-2zugns.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dein Orientierungssinn ist beeindruckend!",
+      "pt": "Seu senso de orientação é impressionante!"
+    },
+    {
+      "id": "klara-1kittgi",
+      "file": "klara-1kittgi.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Perfekt gelesen! Wenn du weitergehst: Am Kornhaus verkauft Lukas Waldhonig, und im Osten sucht Herr Weber ein seltenes Buch aus Strasbourg.",
+      "pt": "Lido perfeitamente! Se você seguir adiante: no Kornhaus o Lukas vende mel silvestre, e a leste o Herr Weber procura um livro raro de Strasbourg."
+    },
+    {
+      "id": "klara-625nk",
+      "file": "klara-625nk.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Es liegt auf der Nordseite gegenüber vom Münster.",
+      "pt": "Haha, não! Fica no lado norte, em frente ao Münster."
+    },
+    {
+      "id": "klara-y1iajf",
+      "file": "klara-y1iajf.mp3",
+      "voice": "klara",
+      "scene": "A2 klara_guia",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo wieder! Hilft dir meine Platzkarte beim Erkunden?",
+      "pt": "Olá de novo! Meu mapa da praça está ajudando na exploração?"
+    },
+    {
+      "id": "lukas-15o4rci",
+      "file": "lukas-15o4rci.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Willkommen an meinem Stand beim Kornhaus, ich bin Lukas.",
+      "pt": "Olá! Bem-vindo à minha banca junto ao Kornhaus, eu sou o Lukas."
+    },
+    {
+      "id": "lukas-kcpl25",
+      "file": "lukas-kcpl25.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön, dass Klara dich hergeschickt hat!",
+      "pt": "Que bom que a Klara te mandou para cá!"
+    },
+    {
+      "id": "lukas-136sfcm",
+      "file": "lukas-136sfcm.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier gibt es Waldhonig und Gewürze für 3,20 Euro. Wie bestellst du höflich? „Ich hätte gern ___ Glas Waldhonig.“",
+      "pt": "Aqui tem mel silvestre e especiarias por 3,20 euros. Como você pede com educação? “Eu gostaria de ___ pote de mel silvestre.”"
+    },
+    {
+      "id": "lukas-f3dd5",
+      "file": "lukas-f3dd5.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Respekt, du kennst die Preise auf dem Markt! 2,60 Euro ist fair für diesen Waldhonig.",
+      "pt": "Respeito, você conhece os preços da feira! 2,60 euros é justo por esse mel silvestre."
+    },
+    {
+      "id": "lukas-k1vhs0",
+      "file": "lukas-k1vhs0.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, Tickets gibt es am Hauptbahnhof! Hier am Kornhaus habe ich ein Glas Waldhonig.",
+      "pt": "Haha, bilhetes são na Hauptbahnhof! Aqui no Kornhaus eu tenho um pote de mel silvestre."
+    },
+    {
+      "id": "lukas-16eisgg",
+      "file": "lukas-16eisgg.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Deine Einschätzung des Preises war punktgenau!",
+      "pt": "Sua avaliação do preço foi certeira!"
+    },
+    {
+      "id": "lukas-1wyumac",
+      "file": "lukas-1wyumac.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Abgemacht — mit deinem Rabatt merkst du den Unterschied gleich an der Kasse.",
+      "pt": "Combinado — com o seu desconto você já sente a diferença na hora de pagar."
+    },
+    {
+      "id": "lukas-91tcnz",
+      "file": "lukas-91tcnz.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Alles klar, dann mache ich ein Glas zum regulären Preis von 3,20 Euro fertig.",
+      "pt": "Tudo certo, então preparo um pote no preço regular de 3,20 euros."
+    },
+    {
+      "id": "lukas-16c9x52",
+      "file": "lukas-16c9x52.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Um Himmels willen, nein! Höchstens 3,20 Euro, und mit Rabatt noch weniger.",
+      "pt": "Pelo amor de Deus, não! No máximo 3,20 euros, e com desconto menos ainda."
+    },
+    {
+      "id": "lukas-13dwmm3",
+      "file": "lukas-13dwmm3.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_parceiro",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo wieder! Für gute Handelspartner bleibt der Rabatt am Kornhaus immer gespeichert.",
+      "pt": "Olá de novo! Para bons parceiros comerciais, o desconto no Kornhaus fica sempre guardado."
+    },
+    {
+      "id": "lukas-4udfim",
+      "file": "lukas-4udfim.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön, dass du noch mal vorbeischaust! Möchtest du in Ruhe über den Waldhonig sprechen?",
+      "pt": "Que bom que você passou de novo! Quer conversar com calma sobre o mel silvestre?"
+    },
+    {
+      "id": "lukas-1ffa8a2",
+      "file": "lukas-1ffa8a2.mp3",
+      "voice": "lukas",
+      "scene": "A2 lukas_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das freut mich! Ab heute gilt auch für dich mein Stammkundenrabatt.",
+      "pt": "Isso me alegra! A partir de hoje vale meu desconto de cliente fiel para você também."
+    },
+    {
+      "id": "weber-gynr8c",
+      "file": "weber-gynr8c.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Treten Sie ein in die Buchhandlung Weber.",
+      "pt": "Bom dia! Entre na Buchhandlung Weber."
+    },
+    {
+      "id": "weber-pgyb3v",
+      "file": "weber-pgyb3v.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ah, Klara vom Historischen Kaufhaus hat Ihnen von mir erzählt!",
+      "pt": "Ah, a Klara do Historisches Kaufhaus falou de mim para você!"
+    },
+    {
+      "id": "weber-1ps1ghq",
+      "file": "weber-1ps1ghq.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Man spricht schon darüber, wie gründlich Sie am Bächle nachgefragt haben!",
+      "pt": "Já estão comentando como você investigou direito a história do Bächle!"
+    },
+    {
+      "id": "weber-er0vgw",
+      "file": "weber-er0vgw.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich suche seit Monaten ein seltenes Buch über das Elsass. Nur mein Kollege Henri an der Maison Kammerzell in Strasbourg hat ein Exemplar.",
+      "pt": "Procuro há meses um livro raro sobre a Alsácia. Só meu colega Henri na Maison Kammerzell em Strasbourg tem um exemplar."
+    },
+    {
+      "id": "weber-eca0yu",
+      "file": "weber-eca0yu.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut bemerkt! Der Band wechselte nach dem Bau der Rheinbrücke ins Elsass und landete bei Henri.",
+      "pt": "Bem observado! O volume foi para a Alsácia depois da construção da ponte do Reno e acabou com o Henri."
+    },
+    {
+      "id": "weber-1xih46w",
+      "file": "weber-1xih46w.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ab dem Hauptbahnhof dauert der Zug 80 Minuten und kostet 19,90 Euro.",
+      "pt": "Saindo da Hauptbahnhof o trem leva 80 minutos e custa 19,90 euros."
+    },
+    {
+      "id": "weber-du6k02",
+      "file": "weber-du6k02.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für Holzarbeiten ist Opa Schreiner zuständig — ich suche ein Buch über das Elsass bei Henri in Strasbourg!",
+      "pt": "Para trabalhos em madeira é o Opa Schreiner — eu procuro um livro sobre a Alsácia com o Henri em Strasbourg!"
+    },
+    {
+      "id": "weber-wcmmm",
+      "file": "weber-wcmmm.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Es handelt sich um die „Chronik des Elsass“ mit dem alten Stich der Rheinbrücke — genau das habe ich notiert.",
+      "pt": "Trata-se da “Crônica da Alsácia” com a gravura antiga da ponte do Reno — anotei exatamente isso."
+    },
+    {
+      "id": "weber-1jclftv",
+      "file": "weber-1jclftv.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nehmen Sie bitte dieses Empfehlungsschreiben mit. Zeigen Sie den Brief Henri bei der Maison Kammerzell in Strasbourg.",
+      "pt": "Por favor, leve esta carta de recomendação. Mostre a carta ao Henri na Maison Kammerzell em Strasbourg."
+    },
+    {
+      "id": "weber-166ejr7",
+      "file": "weber-166ejr7.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bloß nicht! Der Brief muss trocken bei Henri in Strasbourg ankommen.",
+      "pt": "De jeito nenhum! A carta precisa chegar seca ao Henri em Strasbourg."
+    },
+    {
+      "id": "weber-1hy2wgw",
+      "file": "weber-1hy2wgw.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_strasbourg",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mit meinem Brief in der Tasche erwartet Sie Henri an der Maison Kammerzell in Strasbourg.",
+      "pt": "Com minha carta no bolso, o Henri espera você na Maison Kammerzell em Strasbourg."
+    },
+    {
+      "id": "weber-epj0ej",
+      "file": "weber-epj0ej.mp3",
+      "voice": "weber",
+      "scene": "A2 weber_strasbourg",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fantastisch! Sie bringen mir tatsächlich Nachricht von Henri aus Strasbourg!",
+      "pt": "Fantástico! Você trouxe mesmo notícias do Henri lá de Strasbourg!"
     },
     {
       "id": "lena-pg5o5e",
@@ -499,7 +2229,9 @@
       "voice": "lena",
       "scene": "A2 grito",
       "de": "Mein Boot! Hilfe!",
-      "pt": "Meu barco! Socorro!"
+      "pt": "Meu barco! Socorro!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-ctknkb",
@@ -507,7 +2239,9 @@
       "voice": "passant",
       "scene": "A2 lenda",
       "de": "Vorsicht! Wer ins Bächle tritt, heiratet jemanden aus Freiburg!",
-      "pt": "Cuidado! Quem pisa no Bächle casa com alguém de Freiburg!"
+      "pt": "Cuidado! Quem pisa no Bächle casa com alguém de Freiburg!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-o4l554",
@@ -515,7 +2249,9 @@
       "voice": "passant",
       "scene": "A2 braco_errado",
       "de": "Ein rotes Boot? Das ist nach links geschwommen, nicht hierher.",
-      "pt": "Um barco vermelho? Ele foi para a esquerda, não para cá."
+      "pt": "Um barco vermelho? Ele foi para a esquerda, não para cá.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-cri96t",
@@ -523,7 +2259,9 @@
       "voice": "lena",
       "scene": "A2 barco_errado",
       "de": "Nein, das ist das Boot von Jonas! Meins ist rot.",
-      "pt": "Não, esse é o barco do Jonas! O meu é vermelho."
+      "pt": "Não, esse é o barco do Jonas! O meu é vermelho.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1ifqt9d",
@@ -531,7 +2269,9 @@
       "voice": "passant",
       "scene": "A2 barco_preso",
       "de": "Schau mal, da hängt ein Boot am Gitter!",
-      "pt": "Olha, tem um barco preso na grade!"
+      "pt": "Olha, tem um barco preso na grade!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1rdcjes",
@@ -539,7 +2279,9 @@
       "voice": "lena",
       "scene": "A2 voltou",
       "de": "Hallo! Schön, dass du wieder da bist!",
-      "pt": "Oi! Que bom que você voltou!"
+      "pt": "Oi! Que bom que você voltou!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-169tegt",
@@ -547,7 +2289,9 @@
       "voice": "lena",
       "scene": "A2 reencontro",
       "de": "He, hallo! Komm mal her!",
-      "pt": "Ei, oi! Vem cá!"
+      "pt": "Ei, oi! Vem cá!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-15gmlxy",
@@ -555,7 +2299,9 @@
       "voice": "lena",
       "scene": "A2 folhas",
       "de": "Dein Boot hängt in den Blättern!",
-      "pt": "Seu barco prendeu nas folhas!"
+      "pt": "Seu barco prendeu nas folhas!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-121vcyj",
@@ -563,7 +2309,9 @@
       "voice": "lena",
       "scene": "A2 wie_bitte",
       "de": "Wie bitte? Das verstehe ich nicht.",
-      "pt": "Como? Não entendi."
+      "pt": "Como? Não entendi.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-138o5xs",
@@ -571,7 +2319,9 @@
       "voice": "lena",
       "scene": "B1 lena_oi",
       "de": "Du kommst wie gerufen! Mein Schiffle ist schon wieder abgehauen!",
-      "pt": "Você chegou na hora certa! Meu Schiffle fugiu de novo!"
+      "pt": "Você chegou na hora certa! Meu Schiffle fugiu de novo!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-s2m9br",
@@ -579,7 +2329,9 @@
       "voice": "lena",
       "scene": "B1 lena_oi",
       "de": "Mein Schiffle ist weggeschwommen!",
-      "pt": "Meu Schiffle foi embora boiando!"
+      "pt": "Meu Schiffle foi embora boiando!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1tqfqmo",
@@ -587,7 +2339,9 @@
       "voice": "lena",
       "scene": "B1 lena_oi",
       "de": "Es ist am Kaufhaus vorbei und dann links abgebogen, Richtung Martinstor.",
-      "pt": "Passou pelo Kaufhaus e depois virou à esquerda, na direção do Martinstor."
+      "pt": "Passou pelo Kaufhaus e depois virou à esquerda, na direção do Martinstor.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-ljpsgu",
@@ -595,7 +2349,9 @@
       "voice": "lena",
       "scene": "B1 lena_oi",
       "de": "Unten am Gitter vor dem Martinstor. Da bleibt alles hängen, und dann geht es kaputt!",
-      "pt": "Lá embaixo, na grade antes do Martinstor. Tudo fica preso ali, e aí quebra!"
+      "pt": "Lá embaixo, na grade antes do Martinstor. Tudo fica preso ali, e aí quebra!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-p7qsfc",
@@ -603,7 +2359,9 @@
       "voice": "lena",
       "scene": "B1 lena_oi",
       "de": "Mein Opa. Er ist Schreiner, seine Werkstatt ist gleich hinter dem Münster.",
-      "pt": "Meu avô. Ele é marceneiro, a oficina dele fica logo atrás do Münster."
+      "pt": "Meu avô. Ele é marceneiro, a oficina dele fica logo atrás do Münster.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-16q95wu",
@@ -611,7 +2369,9 @@
       "voice": "lena",
       "scene": "B1 lena_oi",
       "de": "Nein! Das hat Opa gebaut! Bitte hilf mir!",
-      "pt": "Não! Foi o vovô que construiu! Por favor, me ajude!"
+      "pt": "Não! Foi o vovô que construiu! Por favor, me ajude!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-583vuj",
@@ -619,7 +2379,9 @@
       "voice": "lena",
       "scene": "B1 lena_oi",
       "de": "Na toll …",
-      "pt": "Que ótimo…"
+      "pt": "Que ótimo…",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1o194lo",
@@ -627,7 +2389,9 @@
       "voice": "lena",
       "scene": "B1 lena_volta",
       "de": "Du hast es erwischt, bevor es ans Gitter kam!",
-      "pt": "Você pegou antes de chegar na grade!"
+      "pt": "Você pegou antes de chegar na grade!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-jivp6i",
@@ -635,7 +2399,9 @@
       "voice": "lena",
       "scene": "B1 lena_volta",
       "de": "Es ist am Gitter hängen geblieben, das Segel ist eingerissen. Aber Opa kann das reparieren.",
-      "pt": "Ficou preso na grade, a vela rasgou. Mas o vovô conserta."
+      "pt": "Ficou preso na grade, a vela rasgou. Mas o vovô conserta.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1f93sfu",
@@ -643,7 +2409,19 @@
       "voice": "lena",
       "scene": "B1 lena_volta",
       "de": "Ich bin Lena. Bist du neu hier?",
-      "pt": "Eu sou a Lena. Você é novo aqui?"
+      "pt": "Eu sou a Lena. Você é novo aqui?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lena-3kf0hu",
+      "file": "lena-3kf0hu.mp3",
+      "voice": "lena",
+      "scene": "B1 lena_volta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jonas hat es geschubst! … Na ja, vielleicht war es auch nur der Wind.",
+      "pt": "O Jonas empurrou! … Bom, talvez tenha sido só o vento."
     },
     {
       "id": "lena-1dix97h",
@@ -651,7 +2429,9 @@
       "voice": "lena",
       "scene": "B1 lena_volta",
       "de": "Er baut Möbel, Spielzeug, einfach alles aus Holz. Frag ihn mal!",
-      "pt": "Ele faz móveis, brinquedos, tudo de madeira. Pergunta pra ele!"
+      "pt": "Ele faz móveis, brinquedos, tudo de madeira. Pergunta pra ele!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-1d9wlxc",
@@ -659,7 +2439,9 @@
       "voice": "hug",
       "scene": "B1 hug_oi",
       "de": "Ach, Sie sind der Held vom Bächle! Lena erzählt seit zehn Minuten von nichts anderem.",
-      "pt": "Ah, o senhor é o herói do Bächle! A Lena não fala de outra coisa há dez minutos."
+      "pt": "Ah, o senhor é o herói do Bächle! A Lena não fala de outra coisa há dez minutos.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-108gti2",
@@ -667,7 +2449,19 @@
       "voice": "hug",
       "scene": "B1 hug_oi",
       "de": "Morgen! Die Brezeln sind leider schon aus, aber ich hätte noch Laugenstangen, ganz frisch aus dem Ofen.",
-      "pt": "Bom dia! Os pretzels infelizmente acabaram, mas ainda tenho Laugenstangen, fresquinhas do forno."
+      "pt": "Bom dia! Os pretzels infelizmente acabaram, mas ainda tenho Laugenstangen, fresquinhas do forno.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-1vcz31a",
+      "file": "hug-1vcz31a.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hefeteig, gemahlene Haselnüsse, ein bisschen Zimt und oben Zuckerguss.",
+      "pt": "Massa de fermento, avelã moída, um pouco de canela e glacê por cima."
     },
     {
       "id": "hug-1x584xz",
@@ -675,7 +2469,9 @@
       "voice": "hug",
       "scene": "B1 hug_oi",
       "de": "Wie gesagt, die Brezeln sind heute schon weg. Eine Laugenstange ist fast dasselbe!",
-      "pt": "Como eu disse, os pretzels já acabaram hoje. Uma Laugenstange é quase a mesma coisa!"
+      "pt": "Como eu disse, os pretzels já acabaram hoje. Uma Laugenstange é quase a mesma coisa!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-1bvwb35",
@@ -683,7 +2479,9 @@
       "voice": "hug",
       "scene": "B1 hug_oi",
       "de": "Ein Stück Nusszopf vielleicht? Der ist von heute früh.",
-      "pt": "Um pedaço de Nusszopf, talvez? É de hoje cedo."
+      "pt": "Um pedaço de Nusszopf, talvez? É de hoje cedo.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-fvopvn",
@@ -691,23 +2489,29 @@
       "voice": "hug",
       "scene": "B1 hug_tuete",
       "de": "Das geht heute aufs Haus, keine Widerrede.",
-      "pt": "Hoje é por conta da casa, sem discussão."
+      "pt": "Hoje é por conta da casa, sem discussão.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
-      "id": "hug-8uh8cz",
-      "file": "hug-8uh8cz.mp3",
+      "id": "hug-1kk8523",
+      "file": "hug-1kk8523.mp3",
       "voice": "hug",
       "scene": "B1 hug_tuete",
-      "de": "Eine Laugenstange, das macht einen Euro vierzig.",
-      "pt": "Uma Laugenstange, dá um euro e quarenta."
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Laugenstange kostet normalerweise einen Euro vierzig.",
+      "pt": "Uma Laugenstange normalmente custa um euro e quarenta."
     },
     {
-      "id": "hug-4pzj2w",
-      "file": "hug-4pzj2w.mp3",
+      "id": "hug-w52rfk",
+      "file": "hug-w52rfk.mp3",
       "voice": "hug",
       "scene": "B1 hug_tuete",
-      "de": "Ein Stück Nusszopf, das macht zwei Euro dreißig.",
-      "pt": "Um pedaço de Nusszopf, dá dois euros e trinta."
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Stück Nusszopf kostet normalerweise zwei Euro dreißig.",
+      "pt": "Um pedaço de Nusszopf normalmente custa dois euros e trinta."
     },
     {
       "id": "hug-rrl847",
@@ -715,7 +2519,9 @@
       "voice": "hug",
       "scene": "B1 hug_tuete",
       "de": "Brauchen Sie eine Tüte, oder haben Sie einen Beutel dabei?",
-      "pt": "O senhor precisa de um saquinho ou trouxe uma sacola?"
+      "pt": "O senhor precisa de um saquinho ou trouxe uma sacola?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-14tj0c",
@@ -723,7 +2529,9 @@
       "voice": "hug",
       "scene": "B1 hug_tuete",
       "de": "Und falls Sie meine Enkelin Lena sehen: Die spielt bestimmt wieder am Bächle.",
-      "pt": "E se o senhor vir minha neta Lena: com certeza está brincando no Bächle de novo."
+      "pt": "E se o senhor vir minha neta Lena: com certeza está brincando no Bächle de novo.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "hug-iaz2rr",
@@ -731,7 +2539,19 @@
       "voice": "hug",
       "scene": "B1 hug_tuete",
       "de": "Die Papiertüte ist umsonst. Nur für Plastik nehme ich zehn Cent.",
-      "pt": "O saquinho de papel é de graça. Só o de plástico custa dez centavos."
+      "pt": "O saquinho de papel é de graça. Só o de plástico custa dez centavos.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-d79ipi",
+      "file": "hug-d79ipi.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_tuete",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weil Sie so freundlich fragen: zehn Cent weniger.",
+      "pt": "Como o senhor pediu com educação: dez centavos a menos."
     },
     {
       "id": "hug-zi3pg9",
@@ -739,7 +2559,9 @@
       "voice": "hug",
       "scene": "B1 hug_tuete",
       "de": "Die sind doch aus! Also: Tüte oder Beutel?",
-      "pt": "Mas eles acabaram! Então: saquinho ou sacola?"
+      "pt": "Mas eles acabaram! Então: saquinho ou sacola?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1n8z6qs",
@@ -747,7 +2569,9 @@
       "voice": "lena",
       "scene": "B1 lena_rennen",
       "de": "Da bist du ja! Opa hat mir noch ein Schiffle gebaut, für dich.",
-      "pt": "Aí está você! O vovô fez mais um Schiffle, pra você."
+      "pt": "Aí está você! O vovô fez mais um Schiffle, pra você.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-u2gdn9",
@@ -755,7 +2579,9 @@
       "voice": "lena",
       "scene": "B1 lena_rennen",
       "de": "Wir machen ein Bächle-Rennen bis zum Kaufhaus. Aber Vorsicht: Bei den Blättern bleibt man gern hängen, dann musst du anschubsen!",
-      "pt": "Vamos fazer uma corrida no Bächle até o Kaufhaus. Mas cuidado: nas folhas a gente costuma prender, aí você tem que dar um empurrão!"
+      "pt": "Vamos fazer uma corrida no Bächle até o Kaufhaus. Mas cuidado: nas folhas a gente costuma prender, aí você tem que dar um empurrão!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1at5btu",
@@ -763,7 +2589,9 @@
       "voice": "lena",
       "scene": "B1 lena_rennen",
       "de": "Dann läufst du hin und gibst ihm einen Schubs. Aber nicht ins Bächle treten!",
-      "pt": "Aí você corre até lá e dá um empurrão. Mas não pise no Bächle!"
+      "pt": "Aí você corre até lá e dá um empurrão. Mas não pise no Bächle!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1cpqe7c",
@@ -771,7 +2599,9 @@
       "voice": "lena",
       "scene": "B1 lena_rennen",
       "de": "Schade. Aber morgen ist Markt, da bin ich auch hier!",
-      "pt": "Que pena. Mas amanhã tem feira, e eu vou estar aqui!"
+      "pt": "Que pena. Mas amanhã tem feira, e eu vou estar aqui!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-e6u2dr",
@@ -779,7 +2609,9 @@
       "voice": "lena",
       "scene": "B1 lena_ende",
       "de": "Unglaublich, du hast mich geschlagen! Das erzähle ich Opa.",
-      "pt": "Inacreditável, você me venceu! Vou contar pro vovô."
+      "pt": "Inacreditável, você me venceu! Vou contar pro vovô.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-hcw5sh",
@@ -787,7 +2619,9 @@
       "voice": "lena",
       "scene": "B1 lena_ende",
       "de": "Gewonnen! Ich kenne eben jede Kurve im Bächle.",
-      "pt": "Ganhei! Eu conheço cada curva do Bächle."
+      "pt": "Ganhei! Eu conheço cada curva do Bächle.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-nrkleo",
@@ -795,7 +2629,789 @@
       "voice": "lena",
       "scene": "B1 lena_ende",
       "de": "Morgen ist Markt, da sind ganz viele Leute. Kommst du wieder?",
-      "pt": "Amanhã tem feira, vai ter muita gente. Você volta?"
+      "pt": "Amanhã tem feira, vai ter muita gente. Você volta?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-9lf5j2",
+      "file": "kind-9lf5j2.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Na, schaust du dir auch die Bächle an? Ich bin Jonas.",
+      "pt": "E aí, também está olhando os Bächle? Eu sou o Jonas."
+    },
+    {
+      "id": "kind-s9pai3",
+      "file": "kind-s9pai3.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lass mich raten: Lena hat behauptet, ich hätte ihr Schiffle geschubst?",
+      "pt": "Deixa eu adivinhar: a Lena disse que eu empurrei o Schiffle dela?"
+    },
+    {
+      "id": "kind-1ev9i3c",
+      "file": "kind-1ev9i3c.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich lasse hier nur mein eigenes blaues Boot schwimmen.",
+      "pt": "Eu só estou soltando o meu próprio barco azul aqui."
+    },
+    {
+      "id": "kind-1rf9th1",
+      "file": "kind-1rf9th1.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nusszopf? Da musst du zu Frau Hugs Bäckerei hinübergehen!",
+      "pt": "Nusszopf? Aí você precisa ir até a padaria da Frau Hug!"
+    },
+    {
+      "id": "kind-1x2wa65",
+      "file": "kind-1x2wa65.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fair von dir! Die Wahrheit ist: Eine Böe vom Münster hat Lenas rotes Segel erfasst, während ich mein blaues Boot festgehalten habe.",
+      "pt": "Justo da sua parte! A verdade é: uma rajada de vento vinda do Münster pegou a vela vermelha da Lena enquanto eu segurava meu barco azul."
+    },
+    {
+      "id": "kind-4ftjju",
+      "file": "kind-4ftjju.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Stimmt überhaupt nicht! Mein Boot ist blau, und es war eindeutig der Wind vom Platz!",
+      "pt": "Não é nada disso! Meu barco é azul, e claramente foi o vento da praça!"
+    },
+    {
+      "id": "kind-nh2v78",
+      "file": "kind-nh2v78.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke! Schön, dass jemand genau hinhört.",
+      "pt": "Obrigado! Bom ver alguém que presta atenção."
+    },
+    {
+      "id": "kind-9egj9e",
+      "file": "kind-9egj9e.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Er repariert in seiner Werkstatt alle Spielzeugboote der Nachbarschaft.",
+      "pt": "Ele conserta na oficina dele todos os barquinhos de brinquedo da vizinhança."
+    },
+    {
+      "id": "kind-ztq1kq",
+      "file": "kind-ztq1kq.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_versao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein! Das rote hat Lenas Opa gebaut, und meins ist blau!",
+      "pt": "Não! O vermelho foi o avô da Lena quem fez, e o meu é azul!"
+    },
+    {
+      "id": "kind-1hpbblb",
+      "file": "kind-1hpbblb.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hey! Gut, dass du damals die Wahrheit über den Wind geklärt hast.",
+      "pt": "Ei! Que bom que você esclareceu a verdade sobre o vento."
+    },
+    {
+      "id": "kind-fqlx3f",
+      "file": "kind-fqlx3f.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wenn du noch etwas für unterwegs suchst, sprich mal mit Hanna am gelben Marktstand.",
+      "pt": "Se ainda estiver procurando algo para o caminho, fale com a Hanna na barraca amarela."
+    },
+    {
+      "id": "kind-1wjff3n",
+      "file": "kind-1wjff3n.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mach das, ihr Honig ist berühmt!",
+      "pt": "Vai lá, o mel dela é famoso!"
+    },
+    {
+      "id": "kind-1qmz020",
+      "file": "kind-1qmz020.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nur ein paar Schritte Richtung Münster, direkt vor den Ständen.",
+      "pt": "Só alguns passos em direção ao Münster, bem diante das barracas."
+    },
+    {
+      "id": "kind-sncw",
+      "file": "kind-sncw.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_amigo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dafür musst du zum Hauptbahnhof am Rand des Platzes!",
+      "pt": "Para isso você precisa ir até a estação na ponta da praça!"
+    },
+    {
+      "id": "kind-1silxoi",
+      "file": "kind-1silxoi.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bist du noch misstrauisch, oder glaubst du jetzt an die Windböe?",
+      "pt": "Ainda está desconfiado, ou agora acredita na rajada de vento?"
+    },
+    {
+      "id": "kind-1i8bgq5",
+      "file": "kind-1i8bgq5.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schwamm drüber! Jetzt sind wir quitt.",
+      "pt": "Águas passadas! Agora estamos quites."
+    },
+    {
+      "id": "kind-1h0zp76",
+      "file": "kind-1h0zp76.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_calma",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frag lieber Hanna am gelben Stand, ich verkaufe nichts!",
+      "pt": "Pergunte para a Hanna na barraca amarela, eu não vendo nada!"
+    },
+    {
+      "id": "hanna-1nhe12l",
+      "file": "hanna-1nhe12l.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen auf dem Münstermarkt! Ich bin Hanna. Heute gibt es dunklen Schwarzwaldhonig und erntefrische Äpfel.",
+      "pt": "Bom dia na feira do Münster! Eu sou a Hanna. Hoje tem mel escuro da Floresta Negra e maçãs recém-colhidas."
+    },
+    {
+      "id": "hanna-19zc1lx",
+      "file": "hanna-19zc1lx.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Regulär kostet das Glas zwei Euro fünfzig.",
+      "pt": "O preço normal do pote é dois euros e cinquenta."
+    },
+    {
+      "id": "hanna-1u7vdiv",
+      "file": "hanna-1u7vdiv.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gutes Auge! Er stammt von den Tannenwäldern oberhalb des Dreisamtals.",
+      "pt": "Bom olho! Ele vem das florestas de abetos acima do vale do Dreisam."
+    },
+    {
+      "id": "hanna-1qt9urh",
+      "file": "hanna-1qt9urh.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Marktstand stemple ich leider keine Fahrkarten! Möchten Sie Honig oder Äpfel?",
+      "pt": "Na barraca da feira infelizmente não carimbo bilhetes! Quer mel ou maçãs?"
+    },
+    {
+      "id": "hanna-1y7vf7a",
+      "file": "hanna-1y7vf7a.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für so aufmerksame Gäste mache ich gern Rabatt: zwei Euro für das Glas Honig oder einen Euro für Äpfel.",
+      "pt": "Para visitantes tão atenciosos faço desconto com prazer: dois euros pelo pote de mel ou um euro pelas maçãs."
+    },
+    {
+      "id": "hanna-1hw0dsy",
+      "file": "hanna-1hw0dsy.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Regulärer Marktpreis: zwei Euro fünfzig für Honig, ein Euro fünfzig für Äpfel.",
+      "pt": "Preço normal da feira: dois euros e cinquenta o mel, um euro e cinquenta as maçãs."
+    },
+    {
+      "id": "hanna-gsdskm",
+      "file": "hanna-gsdskm.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wofür entscheiden Sie sich?",
+      "pt": "Qual você escolhe?"
+    },
+    {
+      "id": "hanna-1dy1lkm",
+      "file": "hanna-1dy1lkm.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine ausgezeichnete Wahl! Bis zum nächsten Markttag!",
+      "pt": "Uma excelente escolha! Até o próximo dia de feira!"
+    },
+    {
+      "id": "hanna-1srxwrz",
+      "file": "hanna-1srxwrz.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Perfekt für einen Spaziergang über den Münsterplatz!",
+      "pt": "Perfeito para um passeio pela Münsterplatz!"
+    },
+    {
+      "id": "hanna-xyniz4",
+      "file": "hanna-xyniz4.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Viele aus Freiburg, aber am Wochenende fahren sogar Leute aus Straßburg extra herüber.",
+      "pt": "Muitos de Freiburg, mas no fim de semana até gente de Strasbourg vem de propósito."
+    },
+    {
+      "id": "hanna-869ikz",
+      "file": "hanna-869ikz.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_compra",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dreißig Euro wäre doch übertrieben! Bleiben wir beim fairen Marktpreis.",
+      "pt": "Trinta euros seria exagero! Vamos ficar no preço justo da feira."
+    },
+    {
+      "id": "hanna-ica766",
+      "file": "hanna-ica766.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Willkommen zurück! Für meinen neuen Stammgast bleibt der Rabatt natürlich bestehen.",
+      "pt": "Bem-vindo de volta! Para meu novo cliente fiel o desconto claro que continua."
+    },
+    {
+      "id": "hanna-1ifigv5",
+      "file": "hanna-1ifigv5.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Übrigens: Falls Sie den Zug nach Straßburg nehmen, dort reden alle über die Bäckerei an der Kathedrale.",
+      "pt": "A propósito: se você pegar o trem para Strasbourg, lá todo mundo fala da padaria perto da catedral."
+    },
+    {
+      "id": "hanna-11s5hez",
+      "file": "hanna-11s5hez.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gern, ein Euro genau! Gute Reise, falls es nach Straßburg geht.",
+      "pt": "Com prazer, exatamente um euro! Boa viagem, se for a Strasbourg."
+    },
+    {
+      "id": "hanna-13icju4",
+      "file": "hanna-13icju4.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Immer wieder gern!",
+      "pt": "Sempre às ordens!"
+    },
+    {
+      "id": "hanna-1nx1gfs",
+      "file": "hanna-1nx1gfs.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_fiel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Da sind Sie beim Schreiner besser aufgehoben – ich bleibe bei Honig und Obst!",
+      "pt": "Para isso o marceneiro é melhor — eu fico com mel e frutas!"
+    },
+    {
+      "id": "hanna-b33yol",
+      "file": "hanna-b33yol.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag wieder! Haben Sie heute etwas mehr Zeit zum Plaudern?",
+      "pt": "Bom dia de novo! Hoje tem um pouco mais de tempo para conversar?"
+    },
+    {
+      "id": "hanna-187dpb3",
+      "file": "hanna-187dpb3.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wie nett! Dann notiere ich ab sofort den Stammgast-Rabatt für Sie.",
+      "pt": "Que gentileza! Então a partir de agora anoto o desconto de cliente fiel para você."
+    },
+    {
+      "id": "hanna-180qbjt",
+      "file": "hanna-180qbjt.mp3",
+      "voice": "hanna",
+      "scene": "B1 hanna_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Croissants finden Sie eher in Straßburg – hier gibt es Honig und Äpfel.",
+      "pt": "Croissants você acha mais em Strasbourg — aqui tem mel e maçãs."
+    },
+    {
+      "id": "opa-d0lb1e",
+      "file": "opa-d0lb1e.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Grüß Gott! Willkommen in meiner kleinen Werkstatt hinter dem Münster.",
+      "pt": "Olá! Bem-vindo à minha pequena oficina atrás do Münster."
+    },
+    {
+      "id": "opa-68uk3d",
+      "file": "opa-68uk3d.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lena hat mir begeistert erzählt, dass du ihr Schiffle aus dem Bächle gerettet hast — das vergesse ich dir nicht!",
+      "pt": "A Lena me contou empolgada que você resgatou o barquinho dela do Bächle — não vou esquecer isso!"
+    },
+    {
+      "id": "opa-14nyko1",
+      "file": "opa-14nyko1.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich fertige hier Ersatzteile und Spielzeug aus Schwarzwaldholz. Möchtest du ein Ersatzsegel in Auftrag geben oder selbst mit anpacken?",
+      "pt": "Eu fabrico peças de reposição e brinquedos com madeira da Floresta Negra aqui. Quer encomendar uma vela reserva ou colocar a mão na massa?"
+    },
+    {
+      "id": "opa-qk2tth",
+      "file": "opa-qk2tth.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weil Tannenholz leicht bleibt, kaum reißt und auch bei starker Strömung sauber im Wasser liegt.",
+      "pt": "Porque o pinho continua leve, quase não racha e se mantém estável na água mesmo com correnteza forte."
+    },
+    {
+      "id": "opa-n9navf",
+      "file": "opa-n9navf.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, da musst du rüber zu meiner Frau in die Bäckerei Hug! Bei mir duftet es nur nach frisch gehobeltem Holz.",
+      "pt": "Haha, para isso você tem que ir até a minha esposa na Bäckerei Hug! Aqui só cheira a madeira recém-aplainada."
+    },
+    {
+      "id": "opa-vdztce",
+      "file": "opa-vdztce.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Alle Achtung — wer so sauber arbeitet, hat echtes Handwerksgefühl!",
+      "pt": "Meus parabéns — quem trabalha com tanto capricho tem verdadeiro talento artesanal!"
+    },
+    {
+      "id": "opa-5el3ap",
+      "file": "opa-5el3ap.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Rohling fürs Ersatzsegel ist fertig gesägt. Soll ich die Kanten jetzt reparieren, glätten und versiegeln?",
+      "pt": "A peça bruta da vela reserva já está serrada. Posso ajustar, lixar e selar as bordas agora?"
+    },
+    {
+      "id": "opa-1fcqi05",
+      "file": "opa-1fcqi05.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_bancada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für seltene Bücher gehst du am besten zu Herr Weber auf der Ostseite — aber vergiss dein Holzsegel nicht!",
+      "pt": "Para livros raros o melhor é ir falar com o Herr Weber no lado leste — mas não esqueça sua vela de madeira!"
+    },
+    {
+      "id": "opa-1lwaqtb",
+      "file": "opa-1lwaqtb.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_artesao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön, dass du wieder vorbeischaust! Falls mal wieder etwas aus Holz klemmt, steht meine Werkbank offen.",
+      "pt": "Que bom que você passou de novo! Se algum dia algo de madeira emperrar, minha bancada está aberta."
+    },
+    {
+      "id": "opa-3qzeel",
+      "file": "opa-3qzeel.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_artesao",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lena schwärmt noch immer davon, wie schnell du am Bächle reagiert hast.",
+      "pt": "A Lena ainda fala com admiração de como você reagiu rápido no Bächle."
+    },
+    {
+      "id": "klara-qwazk4",
+      "file": "klara-qwazk4.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Ich bin Klara und führe Gäste durch die Geschichte rund um das Historische Kaufhaus.",
+      "pt": "Bom dia! Eu sou a Klara e guio visitantes pela história ao redor do Historisches Kaufhaus."
+    },
+    {
+      "id": "klara-jtagvr",
+      "file": "klara-jtagvr.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Lies mal die alte Tafel neben dem Bogen: „Erbaut ab 1520 als städtisches Zoll- und Handelshaus am Münsterplatz“.",
+      "pt": "Leia a placa antiga ao lado do arco: “Construído a partir de 1520 como casa municipal de alfândega e comércio na Münsterplatz”."
+    },
+    {
+      "id": "klara-b1pvh0",
+      "file": "klara-b1pvh0.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sie bildet den kräftigen Gegenpol zum Sandstein des Münsters — und markiert sogar das Ziel beim Bächle-Rennen.",
+      "pt": "Ela cria um contraste marcante com o arenito do Münster — e marca até a linha de chegada na corrida do Bächle."
+    },
+    {
+      "id": "klara-1wkldji",
+      "file": "klara-1wkldji.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schau noch einmal genau auf die Inschrift: 1520, als städtisches Zoll- und Handelshaus!",
+      "pt": "Olhe mais uma vez com atenção para a inscrição: 1520, como casa municipal de alfândega e comércio!"
+    },
+    {
+      "id": "klara-vkr7l3",
+      "file": "klara-vkr7l3.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mit deinem Blick für den Platzplan entgeht dir kein einziges Detail!",
+      "pt": "Com seu olhar para o mapa da praça não passa nenhum detalhe!"
+    },
+    {
+      "id": "klara-1panjw1",
+      "file": "klara-1panjw1.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau getroffen! Noch zwei nützliche Hinweise: Am Kornhaus handelt Lukas mit seltenem Waldhonig, und in der Buchhandlung Weber wartet eine Spur zu einem Buch in Strasbourg.",
+      "pt": "Na mosca! Mais duas dicas úteis: no Kornhaus o Lukas negocia mel silvestre raro, e na Buchhandlung Weber há uma pista de um livro em Strasbourg."
+    },
+    {
+      "id": "klara-azckie",
+      "file": "klara-azckie.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_placa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, zum Glück nicht! Es steht direkt an der Nordseite des Münsterplatzes.",
+      "pt": "Haha, felizmente não! Ele fica bem no lado norte da Münsterplatz."
+    },
+    {
+      "id": "klara-zjcwtb",
+      "file": "klara-zjcwtb.mp3",
+      "voice": "klara",
+      "scene": "B1 klara_guia",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön, dich wieder am Kaufhaus zu treffen! Hast du schon alle Ecken der Platzkarte abgehakt?",
+      "pt": "Que bom te encontrar de novo no Kaufhaus! Já conferiu todos os cantos do mapa da praça?"
+    },
+    {
+      "id": "lukas-p05q1u",
+      "file": "lukas-p05q1u.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Ich bin Lukas — hier am Kornhaus gibt es Waldhonig und feine Gewürze.",
+      "pt": "Bom dia! Eu sou o Lukas — aqui no Kornhaus há mel silvestre e especiarias finas."
+    },
+    {
+      "id": "lukas-gozvuq",
+      "file": "lukas-gozvuq.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Aha, Klara hat dich geschickt — sie kennt die besten Stände am Platz!",
+      "pt": "Aha, a Klara te mandou — ela conhece as melhores bancas da praça!"
+    },
+    {
+      "id": "lukas-1ol86ev",
+      "file": "lukas-1ol86ev.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Glas Waldhonig steht für 3,20 Euro auf der Liste. Ergänze die höfliche Anfrage: „Könnte ich bitte ___ Glas Waldhonig bekommen?“",
+      "pt": "O pote de mel silvestre está listado por 3,20 euros. Complete o pedido polido: “Eu poderia receber ___ pote de mel silvestre, por favor?”"
+    },
+    {
+      "id": "lukas-u6zl2o",
+      "file": "lukas-u6zl2o.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Beeindruckend, da spricht ein Kenner! 2,60 Euro ist tatsächlich der faire Gegenwert für diese Charge.",
+      "pt": "Impressionante, aí fala quem entende! 2,60 euros é de fato o valor justo para esse lote."
+    },
+    {
+      "id": "lukas-172uxbn",
+      "file": "lukas-172uxbn.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Da bist du am Kornhaus falsch abgebogen — hier geht es um ein Glas Waldhonig und Gewürze!",
+      "pt": "Aí você dobrou errado no Kornhaus — aqui o assunto é um pote de mel silvestre e especiarias!"
+    },
+    {
+      "id": "lukas-gulko8",
+      "file": "lukas-gulko8.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dass du die Qualität so genau einschätzen konntest, rechne ich dir hoch an!",
+      "pt": "Valorizo muito você ter avaliado a qualidade com tanta precisão!"
+    },
+    {
+      "id": "lukas-1ezula3",
+      "file": "lukas-1ezula3.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fairer Handel gehört zum Kornhaus: Dein Rabatt wird direkt vom Preis abgezogen.",
+      "pt": "Comércio justo faz parte do Kornhaus: seu desconto já é abatido direto do preço."
+    },
+    {
+      "id": "lukas-a8s8mr",
+      "file": "lukas-a8s8mr.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "In Ordnung, dann bleibt es beim regulären Preis von 3,20 Euro.",
+      "pt": "Certo, então fica no preço normal de 3,20 euros."
+    },
+    {
+      "id": "lukas-2phcdm",
+      "file": "lukas-2phcdm.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_negocio",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Keine Sorge, das ist Waldhonig und kein Gold — maximal 3,20 Euro!",
+      "pt": "Não se preocupe, é mel silvestre e não ouro — no máximo 3,20 euros!"
+    },
+    {
+      "id": "lukas-1lkmdu0",
+      "file": "lukas-1lkmdu0.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_parceiro",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Willkommen zurück am Kornhaus! Dein ausgehandelter Rabatt bleibt natürlich bestehen.",
+      "pt": "Bem-vindo de volta ao Kornhaus! Seu desconto negociado claro que continua valendo."
+    },
+    {
+      "id": "lukas-vfug1w",
+      "file": "lukas-vfug1w.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön, dich noch einmal zu sehen — beim letzten Mal ging alles sehr schnell. Hast du jetzt kurz Zeit?",
+      "pt": "Bom te ver mais uma vez — da última vez foi tudo muito corrido. Tem um minutinho agora?"
+    },
+    {
+      "id": "lukas-sttsry",
+      "file": "lukas-sttsry.mp3",
+      "voice": "lukas",
+      "scene": "B1 lukas_retorno",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Vielen Dank! Dafür richte ich dir gern den Stammkundenrabatt ein.",
+      "pt": "Muito obrigado! Por isso faço questão de ativar o desconto de cliente fiel para você."
+    },
+    {
+      "id": "weber-pcjwpi",
+      "file": "weber-pcjwpi.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag und herzlich willkommen in der Buchhandlung Weber.",
+      "pt": "Bom dia e seja muito bem-vindo à Buchhandlung Weber."
+    },
+    {
+      "id": "weber-rwnbv6",
+      "file": "weber-rwnbv6.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wie schön, dass Klara Sie vom Kaufhaus hierher geschickt hat!",
+      "pt": "Que ótimo que a Klara mandou você do Kaufhaus para cá!"
+    },
+    {
+      "id": "weber-anp227",
+      "file": "weber-anp227.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich habe gehört, dass Sie am Bächle beide Seiten angehört haben — genau so jemanden brauche ich!",
+      "pt": "Ouvi dizer que você ouviu os dois lados no Bächle — preciso exatamente de alguém assim!"
+    },
+    {
+      "id": "weber-1b65pbr",
+      "file": "weber-1b65pbr.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich suche dringend eine seltene Chronik über das Elsass, die hier vergriffen ist. Nur der Bouquiniste Henri an der Maison Kammerzell in Strasbourg besitzt noch ein Exemplar.",
+      "pt": "Procuro urgentemente uma crônica rara sobre a Alsácia que está esgotada aqui. Só o bouquiniste Henri na Maison Kammerzell em Strasbourg ainda possui um exemplar."
+    },
+    {
+      "id": "weber-60m1jr",
+      "file": "weber-60m1jr.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Scharf beobachtet! Der Band wurde damals über die Rheinbrücke nach Strasbourg verliehen und nie zurückgeführt — Henri bewahrt ihn bis heute auf.",
+      "pt": "Observação afiada! O volume foi emprestado pela ponte do Reno para Strasbourg na época e nunca voltou — Henri o guarda até hoje."
+    },
+    {
+      "id": "weber-11s4ldb",
+      "file": "weber-11s4ldb.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Vom Hauptbahnhof im Westen fährt der Zug in 80 Minuten nach Strasbourg; das Ticket kostet 19,90 Euro — ganz ohne Sprachhürde.",
+      "pt": "Da Hauptbahnhof a oeste o trem leva 80 minutos até Strasbourg; o bilhete custa 19,90 euros — sem nenhuma barreira de nível."
+    },
+    {
+      "id": "weber-aw58z3",
+      "file": "weber-aw58z3.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Holzboot ist hübsch, aber ich suche tatsächlich ein seltenes Buch über das Elsass bei Henri in Strasbourg!",
+      "pt": "Um barquinho de madeira é bonito, mas eu procuro mesmo um livro raro sobre a Alsácia com o Henri em Strasbourg!"
+    },
+    {
+      "id": "weber-1gpdq3j",
+      "file": "weber-1gpdq3j.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich habe den Kupferstich der Rheinbrücke und die Signatur direkt auf dem Empfehlungsschreiben vermerkt.",
+      "pt": "Anotei a gravura da ponte do Reno e a catalogação diretamente na carta de recomendação."
+    },
+    {
+      "id": "weber-19uueub",
+      "file": "weber-19uueub.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier ist mein Empfehlungsschreiben für Henri. Sobald Sie ihn an der Maison Kammerzell treffen, weiß er sofort Bescheid.",
+      "pt": "Aqui está minha carta de recomendação para o Henri. Assim que você o encontrar na Maison Kammerzell, ele vai saber na hora."
+    },
+    {
+      "id": "weber-1frwxx6",
+      "file": "weber-1frwxx6.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_carta",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, die steht direkt gegenüber der Kathedrale in Strasbourg — der Zug bringt Sie hin.",
+      "pt": "Não, ela fica bem em frente à catedral em Strasbourg — o trem leva você até lá."
+    },
+    {
+      "id": "weber-mampa3",
+      "file": "weber-mampa3.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_strasbourg",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Falls Sie Richtung Hauptbahnhof gehen: Henri freut sich in Strasbourg sicher über mein Empfehlungsschreiben.",
+      "pt": "Caso você vá na direção da Hauptbahnhof: o Henri em Strasbourg com certeza vai gostar da minha carta de recomendação."
+    },
+    {
+      "id": "weber-1uy2czr",
+      "file": "weber-1uy2czr.mp3",
+      "voice": "weber",
+      "scene": "B1 weber_strasbourg",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sie sind aus Strasbourg zurück und bringen Henris Nachricht? Das ist eine wunderbare Neuigkeit!",
+      "pt": "Você voltou de Strasbourg trazendo o recado do Henri? Que notícia maravilhosa!"
     },
     {
       "id": "lena-1ge8mf3",
@@ -803,7 +3419,9 @@
       "voice": "lena",
       "scene": "B1 grito",
       "de": "Mein Schiffle! Halt!",
-      "pt": "Meu Schiffle! Para!"
+      "pt": "Meu Schiffle! Para!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-15ew8yz",
@@ -811,7 +3429,9 @@
       "voice": "passant",
       "scene": "B1 lenda",
       "de": "Vorsicht! Wer ins Bächle tritt, heiratet eine Freiburgerin oder einen Freiburger!",
-      "pt": "Cuidado! Quem pisa no Bächle casa com uma freiburguesa ou um freiburguês!"
+      "pt": "Cuidado! Quem pisa no Bächle casa com uma freiburguesa ou um freiburguês!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1y6aru3",
@@ -819,7 +3439,9 @@
       "voice": "passant",
       "scene": "B1 braco_errado",
       "de": "Suchst du ein rotes Schiffle? Das ist zum Martinstor geschwommen, in die andere Richtung!",
-      "pt": "Procurando um Schiffle vermelho? Ele foi para o Martinstor, para o outro lado!"
+      "pt": "Procurando um Schiffle vermelho? Ele foi para o Martinstor, para o outro lado!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1tsa3zb",
@@ -827,7 +3449,9 @@
       "voice": "lena",
       "scene": "B1 barco_errado",
       "de": "Nein, das gehört Jonas. Meins ist das rote mit dem weißen Segel.",
-      "pt": "Não, esse é do Jonas. O meu é o vermelho com a vela branca."
+      "pt": "Não, esse é do Jonas. O meu é o vermelho com a vela branca.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-rpeeao",
@@ -835,7 +3459,9 @@
       "voice": "passant",
       "scene": "B1 barco_preso",
       "de": "Da unten am Gitter hängt ein Schiffle fest.",
-      "pt": "Lá embaixo, na grade, tem um Schiffle preso."
+      "pt": "Lá embaixo, na grade, tem um Schiffle preso.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-9yuxmt",
@@ -843,7 +3469,9 @@
       "voice": "lena",
       "scene": "B1 voltou",
       "de": "Na, da bist du ja wieder! Ich hab schon auf dich gewartet.",
-      "pt": "Olha você aí de novo! Eu estava te esperando."
+      "pt": "Olha você aí de novo! Eu estava te esperando.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-19zspfy",
@@ -851,7 +3479,9 @@
       "voice": "lena",
       "scene": "B1 reencontro",
       "de": "Hey, hier drüben! Ich hab eine Überraschung!",
-      "pt": "Ei, aqui! Tenho uma surpresa!"
+      "pt": "Ei, aqui! Tenho uma surpresa!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-1dz8ukk",
@@ -859,7 +3489,9 @@
       "voice": "lena",
       "scene": "B1 folhas",
       "de": "Ha, dein Schiffle hängt fest!",
-      "pt": "Ha, seu Schiffle prendeu!"
+      "pt": "Ha, seu Schiffle prendeu!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "lena-12ddepy",
@@ -867,7 +3499,1109 @@
       "voice": "lena",
       "scene": "B1 wie_bitte",
       "de": "Wie meinst du das? Sag es noch mal anders.",
-      "pt": "Como assim? Diz de outro jeito."
+      "pt": "Como assim? Diz de outro jeito.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "roux-1mnnyt5",
+      "file": "roux-1mnnyt5.mp3",
+      "voice": "roux",
+      "scene": "A1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, vous connaissez Henri ! Bonjour !",
+      "pt": "Ah, você conhece o Henri! Bom dia!"
+    },
+    {
+      "id": "roux-153kabr",
+      "file": "roux-153kabr.mp3",
+      "voice": "roux",
+      "scene": "A1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Un croissant ?",
+      "pt": "Bom dia! Um croissant?"
+    },
+    {
+      "id": "roux-um63ep",
+      "file": "roux-um63ep.mp3",
+      "voice": "roux",
+      "scene": "A1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Juste à gauche ! Henri y vend des livres.",
+      "pt": "Logo à esquerda! O Henri vende livros lá."
+    },
+    {
+      "id": "roux-17ucocz",
+      "file": "roux-17ucocz.mp3",
+      "voice": "roux",
+      "scene": "A1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, l’allemand ! Ici, on parle français. Un croissant ?",
+      "pt": "Ah, alemão! Aqui se fala francês. Um croissant?"
+    },
+    {
+      "id": "roux-18ouib0",
+      "file": "roux-18ouib0.mp3",
+      "voice": "roux",
+      "scene": "A1 roux_pago",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Un euro vingt, merci !",
+      "pt": "Um euro e vinte, obrigada!"
+    },
+    {
+      "id": "henri-g4jrru",
+      "file": "henri-g4jrru.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Vous venez de Fribourg pour le livre de Herr Weber ?",
+      "pt": "Bom dia! Você vem de Freiburg buscar o livro do Herr Weber?"
+    },
+    {
+      "id": "henri-1onfo9f",
+      "file": "henri-1onfo9f.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Bienvenue à ma librairie devant la Maison Kammerzell.",
+      "pt": "Bom dia! Bem-vindo à minha livraria em frente à Maison Kammerzell."
+    },
+    {
+      "id": "henri-knf26k",
+      "file": "henri-knf26k.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous cherchez un livre ?",
+      "pt": "Você procura um livro?"
+    },
+    {
+      "id": "henri-csnff6",
+      "file": "henri-csnff6.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La Maison Kammerzell ! Elle est très ancienne, près de la cathédrale.",
+      "pt": "A Maison Kammerzell! Ela é muito antiga, perto da catedral."
+    },
+    {
+      "id": "henri-1wdpo9j",
+      "file": "henri-1wdpo9j.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Haha ! La boulangerie est à droite. Ici, j’ai des livres !",
+      "pt": "Haha! A padaria fica à direita. Aqui eu tenho livros!"
+    },
+    {
+      "id": "henri-aaa7hc",
+      "file": "henri-aaa7hc.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous êtes très poli, merci !",
+      "pt": "Você é muito educado, obrigado!"
+    },
+    {
+      "id": "henri-17kz23",
+      "file": "henri-17kz23.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "D’accord ! En français, on aime dire « bonjour » et « s’il vous plaît ».",
+      "pt": "Tudo bem! Em francês, gostamos de dizer «bonjour» e «s’il vous plaît»."
+    },
+    {
+      "id": "henri-9y3lvh",
+      "file": "henri-9y3lvh.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voici le livre pour Herr Weber et un message pour Fribourg.",
+      "pt": "Aqui está o livro para o Herr Weber e um recado para Freiburg."
+    },
+    {
+      "id": "henri-1uxcni2",
+      "file": "henri-1uxcni2.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Prenez ce message pour mon ami libraire à Fribourg !",
+      "pt": "Leve este recado para o meu amigo livreiro em Freiburg!"
+    },
+    {
+      "id": "henri-1boe7tj",
+      "file": "henri-1boe7tj.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voici le prix du billet de retour, dix-neuf euros quatre-vingt-dix.",
+      "pt": "Aqui está o valor da passagem de volta, dezenove euros e noventa."
+    },
+    {
+      "id": "henri-10s8bfo",
+      "file": "henri-10s8bfo.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Demandez à Camille près de la gare ! Ici, le message est gratuit.",
+      "pt": "Pergunte para a Camille perto da estação! Aqui o recado é de graça."
+    },
+    {
+      "id": "camille-1kqn2ay",
+      "file": "camille-1kqn2ay.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Bienvenue à Strasbourg !",
+      "pt": "Bom dia! Bem-vindo a Strasbourg!"
+    },
+    {
+      "id": "camille-w5b0ys",
+      "file": "camille-w5b0ys.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous cherchez Henri ? Il est devant la Maison Kammerzell, à droite.",
+      "pt": "Procurando o Henri? Ele está em frente à Maison Kammerzell, à direita."
+    },
+    {
+      "id": "camille-1qrfaqg",
+      "file": "camille-1qrfaqg.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Regardez le panneau : la cathédrale est tout droit, la gare est à gauche.",
+      "pt": "Olhe a placa: a catedral fica em frente, a estação fica à esquerda."
+    },
+    {
+      "id": "camille-gmmof5",
+      "file": "camille-gmmof5.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La rivière l’Ill est au sud. Théo joue de la musique là-bas.",
+      "pt": "O rio l’Ill fica ao sul. O Théo toca música lá."
+    },
+    {
+      "id": "camille-19lv5q7",
+      "file": "camille-19lv5q7.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Non, à gauche c’est la gare ! La cathédrale est tout droit.",
+      "pt": "Não, à esquerda fica a estação! A catedral fica em frente."
+    },
+    {
+      "id": "camille-1ro0zqz",
+      "file": "camille-1ro0zqz.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_plano",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Parfait ! Et le train pour Fribourg part toujours de la gare.",
+      "pt": "Perfeito! E o trem para Freiburg sai sempre da estação."
+    },
+    {
+      "id": "camille-1m1hjaa",
+      "file": "camille-1m1hjaa.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_plano",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Haha, non ! Le train est à la gare, juste derrière moi.",
+      "pt": "Haha, não! O trem fica na estação, logo atrás de mim."
+    },
+    {
+      "id": "theo-12subvj",
+      "file": "theo-12subvj.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Salut ! J’aime jouer de l’accordéon près de la rivière l’Ill.",
+      "pt": "Oi! Eu gosto de tocar acordeão perto do rio l’Ill."
+    },
+    {
+      "id": "theo-n2ik68",
+      "file": "theo-n2ik68.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu veux une chanson calme ou une musique joyeuse ?",
+      "pt": "Você quer uma canção calma ou uma música alegre?"
+    },
+    {
+      "id": "theo-ys5s4r",
+      "file": "theo-ys5s4r.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Oui ! Une vieille mélodie de Strasbourg.",
+      "pt": "Sim! Uma melodia antiga de Strasbourg."
+    },
+    {
+      "id": "theo-1ll6b2v",
+      "file": "theo-1ll6b2v.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je suis musicien, pas chef de gare ! Calme ou joyeuse ?",
+      "pt": "Sou músico, não chefe de estação! Calma ou alegre?"
+    },
+    {
+      "id": "theo-1khqez9",
+      "file": "theo-1khqez9.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voilà une valse douce au bord de la rivière !",
+      "pt": "Aqui vai uma valsa suave à beira do rio!"
+    },
+    {
+      "id": "theo-k3a1vo",
+      "file": "theo-k3a1vo.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Et voilà une chanson joyeuse pour danser sur la place !",
+      "pt": "E aqui vai uma canção alegre para dançar na praça!"
+    },
+    {
+      "id": "theo-1wxytji",
+      "file": "theo-1wxytji.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu aimes la musique ?",
+      "pt": "Você gosta da música?"
+    },
+    {
+      "id": "theo-pstjka",
+      "file": "theo-pstjka.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "À gauche, chez Madame Roux ! Mais dis-moi si tu aimes ma chanson.",
+      "pt": "À esquerda, na Madame Roux! Mas me diga se gostou da minha canção."
+    },
+    {
+      "id": "roux-u1gllc",
+      "file": "roux-u1gllc.mp3",
+      "voice": "roux",
+      "scene": "A1 roux_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, bonjour ! Encore vous !",
+      "pt": "Ah, bom dia! Você outra vez!"
+    },
+    {
+      "id": "henri-wms2sl",
+      "file": "henri-wms2sl.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Le message est avec vous.",
+      "pt": "Bom dia! O recado está com você."
+    },
+    {
+      "id": "henri-17u4sb7",
+      "file": "henri-17u4sb7.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Merci pour votre gentillesse !",
+      "pt": "Obrigado pela sua gentileza!"
+    },
+    {
+      "id": "henri-xd40s0",
+      "file": "henri-xd40s0.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous allez droit au but !",
+      "pt": "Você vai direto ao assunto!"
+    },
+    {
+      "id": "camille-ysakn9",
+      "file": "camille-ysakn9.mp3",
+      "voice": "camille",
+      "scene": "A1 camille_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Vous avez le plan.",
+      "pt": "Bom dia! Você tem o mapa."
+    },
+    {
+      "id": "theo-ro6awt",
+      "file": "theo-ro6awt.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Salut ! Encore de la musique ?",
+      "pt": "Oi! Mais música?"
+    },
+    {
+      "id": "theo-1wpp7wp",
+      "file": "theo-1wpp7wp.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous aimez la valse !",
+      "pt": "Você gosta da valsa!"
+    },
+    {
+      "id": "theo-kp5qy",
+      "file": "theo-kp5qy.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous aimez les airs joyeux !",
+      "pt": "Você gosta das músicas alegres!"
+    },
+    {
+      "id": "roux-1u7rb4n",
+      "file": "roux-1u7rb4n.mp3",
+      "voice": "roux",
+      "scene": "A1 wie_bitte",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pardon ? Je n’ai pas compris.",
+      "pt": "Como? Não entendi."
+    },
+    {
+      "id": "roux-trysld",
+      "file": "roux-trysld.mp3",
+      "voice": "roux",
+      "scene": "A2 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Henri m’a dit que vous passiez sur la place !",
+      "pt": "O Henri me disse que você estava passando pela praça!"
+    },
+    {
+      "id": "roux-ahszov",
+      "file": "roux-ahszov.mp3",
+      "voice": "roux",
+      "scene": "A2 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Vous désirez ?",
+      "pt": "Bom dia! O que deseja?"
+    },
+    {
+      "id": "roux-zj3ynn",
+      "file": "roux-zj3ynn.mp3",
+      "voice": "roux",
+      "scene": "A2 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bien sûr ! Sa librairie est juste devant la Maison Kammerzell, à gauche.",
+      "pt": "Claro! A livraria dele fica bem em frente à Maison Kammerzell, à esquerda."
+    },
+    {
+      "id": "roux-1jrn29x",
+      "file": "roux-1jrn29x.mp3",
+      "voice": "roux",
+      "scene": "A2 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La gare ? Derrière vous ! Mais ici, c’est une boulangerie.",
+      "pt": "A estação? Atrás do senhor! Mas aqui é uma padaria."
+    },
+    {
+      "id": "roux-45d2pn",
+      "file": "roux-45d2pn.mp3",
+      "voice": "roux",
+      "scene": "A2 roux_pago",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voilà. Ça fait un euro vingt.",
+      "pt": "Aqui está. Dá um euro e vinte."
+    },
+    {
+      "id": "henri-1s5vwdt",
+      "file": "henri-1s5vwdt.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Herr Weber de Fribourg m’a écrit au sujet d’un livre ancien. C’est bien vous ?",
+      "pt": "Bom dia! O Herr Weber de Freiburg me escreveu sobre um livro antigo. É você mesmo?"
+    },
+    {
+      "id": "henri-1quvb6s",
+      "file": "henri-1quvb6s.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je suis Henri, bouquiniste devant la Maison Kammerzell.",
+      "pt": "Bom dia! Eu sou Henri, livreiro em frente à Maison Kammerzell."
+    },
+    {
+      "id": "henri-82zj6m",
+      "file": "henri-82zj6m.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Qu’est-ce qui vous amène aujourd’hui ?",
+      "pt": "O que traz você aqui hoje?"
+    },
+    {
+      "id": "henri-whatfp",
+      "file": "henri-whatfp.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Entre dix et quarante euros, selon la reliure et l’année.",
+      "pt": "Entre dez e quarenta euros, conforme a encadernação e o ano."
+    },
+    {
+      "id": "henri-1wyruzo",
+      "file": "henri-1wyruzo.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La gare est à l’ouest ! Ici on parle de livres. Vous cherchez un titre précis ?",
+      "pt": "A estação fica a oeste! Aqui falamos de livros. Você procura algum título específico?"
+    },
+    {
+      "id": "henri-1e257pf",
+      "file": "henri-1e257pf.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Votre politesse fait plaisir à entendre !",
+      "pt": "Sua educação dá gosto de ouvir!"
+    },
+    {
+      "id": "henri-eqh2mk",
+      "file": "henri-eqh2mk.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "On prend le temps ici à Strasbourg — un « bonjour » ouvre bien des portes.",
+      "pt": "A gente vai com calma aqui em Strasbourg — um «bonjour» abre muitas portas."
+    },
+    {
+      "id": "henri-q795z9",
+      "file": "henri-q795z9.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "J’ai gardé le livre de Herr Weber et une lettre pour son retour à Fribourg.",
+      "pt": "Guardei o livro do Herr Weber e uma carta para o retorno a Freiburg."
+    },
+    {
+      "id": "henri-19xeyzc",
+      "file": "henri-19xeyzc.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Si vous rentrez à Fribourg, pouvez-vous déposer ce message sur la Münsterplatz ?",
+      "pt": "Se você voltar para Freiburg, pode entregar este recado na Münsterplatz?"
+    },
+    {
+      "id": "henri-1gfkzag",
+      "file": "henri-1gfkzag.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La cathédrale n’est pas à vendre ! Mais mon message est prêt pour Fribourg.",
+      "pt": "A catedral não está à venda! Mas meu recado está pronto para Freiburg."
+    },
+    {
+      "id": "camille-ixtxz8",
+      "file": "camille-ixtxz8.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je suis Camille, guide près de la gare.",
+      "pt": "Bom dia! Sou Camille, guia perto da estação."
+    },
+    {
+      "id": "camille-eo6c1d",
+      "file": "camille-eo6c1d.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pour le livre de Herr Weber, allez voir Henri à la Maison Kammerzell, sur votre droite.",
+      "pt": "Para o livro do Herr Weber, fale com o Henri na Maison Kammerzell, à sua direita."
+    },
+    {
+      "id": "camille-12qjyqm",
+      "file": "camille-12qjyqm.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Sur le plan : la cathédrale est tout droit, la boulangerie Roux est plus loin à droite, et la rivière l’Ill coule au sud.",
+      "pt": "No mapa: a catedral é em frente, a padaria Roux fica mais adiante à direita, e o rio l’Ill corre ao sul."
+    },
+    {
+      "id": "camille-1ohfkpk",
+      "file": "camille-1ohfkpk.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Environ quatre-vingts minutes, avec des départs toute la journée.",
+      "pt": "Cerca de oitenta minutos, com saídas o dia inteiro."
+    },
+    {
+      "id": "camille-sdtcly",
+      "file": "camille-sdtcly.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Regardez bien le panneau : l’Ill passe au sud, derrière les maisons.",
+      "pt": "Olhe bem a placa: o l’Ill passa ao sul, atrás das casas."
+    },
+    {
+      "id": "camille-i1jf5j",
+      "file": "camille-i1jf5j.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_plano",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Exactement ! Quand vous voudrez rentrer à Fribourg, passez simplement par la gare.",
+      "pt": "Exatamente! Quando quiser voltar para Freiburg, passe simplesmente pela estação."
+    },
+    {
+      "id": "camille-bvmv2h",
+      "file": "camille-bvmv2h.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_plano",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pas du tout ! Le train est ouvert à tout le monde, il suffit du billet.",
+      "pt": "De jeito nenhum! O trem é aberto a todos, basta o bilhete."
+    },
+    {
+      "id": "theo-h305zu",
+      "file": "theo-h305zu.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je joue de l’accordéon ici, au bord de la rivière l’Ill.",
+      "pt": "Bom dia! Eu toco acordeão aqui, à beira do rio l’Ill."
+    },
+    {
+      "id": "theo-a8dzxd",
+      "file": "theo-a8dzxd.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous préférez écouter une valse calme ou un air joyeux d’Alsace ?",
+      "pt": "Você prefere ouvir uma valsa calma ou uma melodia alegre da Alsácia?"
+    },
+    {
+      "id": "theo-1cfltye",
+      "file": "theo-1cfltye.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Presque ! Quand le soleil brille sur le quai, la musique porte loin.",
+      "pt": "Quase! Quando o sol brilha no cais, a música vai longe."
+    },
+    {
+      "id": "theo-1vnmyxl",
+      "file": "theo-1vnmyxl.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Non, ça c’est Henri devant la Maison Kammerzell ! Moi je joue de la musique : valse ou air joyeux ?",
+      "pt": "Não, isso é o Henri em frente à Maison Kammerzell! Eu toco música: valsa ou melodia alegre?"
+    },
+    {
+      "id": "theo-1ilsntz",
+      "file": "theo-1ilsntz.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Cette valse lente rappelle le courant tranquille de l’Ill.",
+      "pt": "Esta valsa lenta lembra a correnteza tranquila do l’Ill."
+    },
+    {
+      "id": "theo-1myeudl",
+      "file": "theo-1myeudl.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Cet air joyeux réveille tout le quartier jusqu’à la cathédrale !",
+      "pt": "Essa melodia alegre acorda o bairro inteiro até a catedral!"
+    },
+    {
+      "id": "theo-12sxyfi",
+      "file": "theo-12sxyfi.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Alors, qu’en pensez-vous ?",
+      "pt": "E então, o que achou?"
+    },
+    {
+      "id": "theo-9vg30t",
+      "file": "theo-9vg30t.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Haha, le prix d’un croissant ! Non, ma musique est offerte aux voyageurs curieux.",
+      "pt": "Haha, o preço de um croissant! Não, minha música é presente para viajantes curiosos."
+    },
+    {
+      "id": "roux-1jr3zm1",
+      "file": "roux-1jr3zm1.mp3",
+      "voice": "roux",
+      "scene": "A2 roux_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour, je me souviens de votre commande !",
+      "pt": "Bom dia, lembro do seu pedido!"
+    },
+    {
+      "id": "henri-1xvicks",
+      "file": "henri-1xvicks.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous avez déjà mon message pour Freiburg.",
+      "pt": "Você já tem meu recado para Freiburg."
+    },
+    {
+      "id": "camille-icrejk",
+      "file": "camille-icrejk.mp3",
+      "voice": "camille",
+      "scene": "A2 camille_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous connaissez déjà le chemin de la gare !",
+      "pt": "Você já conhece o caminho da estação!"
+    },
+    {
+      "id": "theo-hlxqjw",
+      "file": "theo-hlxqjw.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Content de vous revoir près de l’Ill !",
+      "pt": "Feliz de vê-lo outra vez perto do Ill!"
+    },
+    {
+      "id": "roux-meqtu8",
+      "file": "roux-meqtu8.mp3",
+      "voice": "roux",
+      "scene": "A2 wie_bitte",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pardon ? Pouvez-vous répéter autrement ?",
+      "pt": "Como? Pode repetir de outro jeito?"
+    },
+    {
+      "id": "roux-1yt8hlq",
+      "file": "roux-1yt8hlq.mp3",
+      "voice": "roux",
+      "scene": "B1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tiens, Henri m’a parlé d’un visiteur venu de Fribourg !",
+      "pt": "Olha só, o Henri me falou de um visitante vindo de Freiburg!"
+    },
+    {
+      "id": "roux-orl52k",
+      "file": "roux-orl52k.mp3",
+      "voice": "roux",
+      "scene": "B1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Les croissants sortent du four, mais il ne reste plus de pains au chocolat.",
+      "pt": "Bom dia! Os croissants estão saindo do forno, mas não sobrou pain au chocolat."
+    },
+    {
+      "id": "roux-x26av5",
+      "file": "roux-x26av5.mp3",
+      "voice": "roux",
+      "scene": "B1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Passez chez Henri devant la Maison Kammerzell, puis écoutez Théo au bord de l’Ill.",
+      "pt": "Passe no Henri em frente à Maison Kammerzell e depois ouça o Théo na beira do l’Ill."
+    },
+    {
+      "id": "roux-1tzlgqy",
+      "file": "roux-1tzlgqy.mp3",
+      "voice": "roux",
+      "scene": "B1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je viens de vous dire qu’il n’y en a plus !",
+      "pt": "Acabei de dizer que não tem mais!"
+    },
+    {
+      "id": "roux-sqxcqp",
+      "file": "roux-sqxcqp.mp3",
+      "voice": "roux",
+      "scene": "B1 roux_pago",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Un euro vingt. Vous venez d’arriver ?",
+      "pt": "Um euro e vinte. Acabou de chegar?"
+    },
+    {
+      "id": "henri-ptb3fj",
+      "file": "henri-ptb3fj.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah ! Vous arrivez de Fribourg avec la commande de Herr Weber ? J’ai mis le volume rare de côté pour vous.",
+      "pt": "Ah! Você chega de Freiburg com a encomenda do Herr Weber? Deixei o volume raro separado para você."
+    },
+    {
+      "id": "henri-1kow53v",
+      "file": "henri-1kow53v.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je tiens cet étal de bouquiniste au pied de la Maison Kammerzell depuis vingt ans.",
+      "pt": "Bom dia! Cuido desta banca de sebo ao pé da Maison Kammerzell há vinte anos."
+    },
+    {
+      "id": "henri-1sb95qr",
+      "file": "henri-1sb95qr.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Dites-moi ce que vous recherchez, et nous verrons ce que mes caisses renferment.",
+      "pt": "Diga-me o que procura e veremos o que minhas caixas guardam."
+    },
+    {
+      "id": "henri-12pn2ym",
+      "file": "henri-12pn2ym.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Au grain du papier, à la couture du dos et aux notes manuscrites dans les marges.",
+      "pt": "Pela textura do papel, pela costura da lombada e pelas anotações à mão nas margens."
+    },
+    {
+      "id": "henri-4fqupi",
+      "file": "henri-4fqupi.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Le restaurant est à l’intérieur de la Maison Kammerzell ; dehors, c’est ma librairie ! Que cherchez-vous à lire ?",
+      "pt": "O restaurante fica dentro da Maison Kammerzell; aqui fora é a minha livraria! O que procura para ler?"
+    },
+    {
+      "id": "henri-vhtgz",
+      "file": "henri-vhtgz.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Quelle courtoisie ! On voit que vous aimez vraiment les livres et les belles rencontres.",
+      "pt": "Quanta cortesia! Dá para ver que você gosta de verdade de livros e de bons encontros."
+    },
+    {
+      "id": "henri-8zfgqe",
+      "file": "henri-8zfgqe.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous allez droit au but — un petit mot aimable rend toujours la conversation plus chaleureuse ici.",
+      "pt": "Você vai direto ao ponto — uma palavra gentil sempre deixa a conversa mais acolhedora por aqui."
+    },
+    {
+      "id": "henri-r01oue",
+      "file": "henri-r01oue.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tenez : le livre commandé par Herr Weber, accompagné d’un billet cacheté à lui remettre à Fribourg.",
+      "pt": "Aqui está: o livro encomendado pelo Herr Weber, junto com um bilhete lacrado para entregar a ele em Freiburg."
+    },
+    {
+      "id": "henri-1yp32qm",
+      "file": "henri-1yp32qm.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Permettez-moi de vous confier un message pour mon confrère Herr Weber, à Fribourg : il adore les récits du Rhin.",
+      "pt": "Permita-me confiar a você um recado para meu colega Herr Weber, em Freiburg: ele adora histórias do Reno."
+    },
+    {
+      "id": "henri-1kxrpw6",
+      "file": "henri-1kxrpw6.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_livro",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Mais voyons ! Le train entre Strasbourg et Fribourg n’exige aucun diplôme, juste votre curiosité.",
+      "pt": "Que isso! O trem entre Strasbourg e Freiburg não exige diploma algum, apenas sua curiosidade."
+    },
+    {
+      "id": "camille-oo4ubb",
+      "file": "camille-oo4ubb.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je renseigne les voyageurs qui débarquent de la gare.",
+      "pt": "Bom dia! Eu oriento os viajantes que desembarcam na estação."
+    },
+    {
+      "id": "camille-12cai1z",
+      "file": "camille-12cai1z.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Si vous venez pour la piste de Herr Weber, Henri vous attend devant la Maison Kammerzell, sur le côté sud de la place.",
+      "pt": "Se você veio pela pista do Herr Weber, o Henri espera você em frente à Maison Kammerzell, no lado sul da praça."
+    },
+    {
+      "id": "camille-rau5kc",
+      "file": "camille-rau5kc.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Sur le panneau d’orientation : face à vous se dresse la cathédrale ; sur la droite s’alignent la Maison Kammerzell puis la boulangerie Roux ; plus au sud longe le quai de l’Ill.",
+      "pt": "Na placa de orientação: à sua frente ergue-se a catedral; à direita alinham-se a Maison Kammerzell e depois a padaria Roux; mais ao sul estende-se o cais do l’Ill."
+    },
+    {
+      "id": "camille-dum2rd",
+      "file": "camille-dum2rd.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Oui, le train relie les deux rives du Rhin en quatre-vingts minutes, dans les deux sens.",
+      "pt": "Sim, o trem liga as duas margens do Reno em oitenta minutos, nos dois sentidos."
+    },
+    {
+      "id": "camille-11iwila",
+      "file": "camille-11iwila.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pas tout à fait : la gare est à l’ouest, tandis que la boulangerie Roux est au sud-est, après la Maison Kammerzell.",
+      "pt": "Não exatamente: a estação fica a oeste, enquanto a padaria Roux fica a sudeste, depois da Maison Kammerzell."
+    },
+    {
+      "id": "camille-1n1zgnn",
+      "file": "camille-1n1zgnn.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_plano",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous vous repérez déjà comme un habitué ! N’hésitez pas à revenir à la gare quand vous souhaiterez regagner Fribourg.",
+      "pt": "Você já se orienta como um morador local! Volte à estação quando quiser retornar a Freiburg."
+    },
+    {
+      "id": "camille-1eqt5ll",
+      "file": "camille-1eqt5ll.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_plano",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Jamais de la vie ! On voyage librement quel que soit son niveau.",
+      "pt": "Jamais! A gente viaja livremente em qualquer nível."
+    },
+    {
+      "id": "theo-1ft6f1i",
+      "file": "theo-1ft6f1i.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je m’installe souvent près du quai de l’Ill avec mon accordéon pour faire vivre les airs d’Alsace.",
+      "pt": "Bom dia! Costumo me instalar perto do cais do l’Ill com meu acordeão para manter vivas as melodias da Alsácia."
+    },
+    {
+      "id": "theo-hb502n",
+      "file": "theo-hb502n.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Si je vous dédie un morceau, vous penchez plutôt pour une valse mélancolique ou pour une chanson populaire pleine d’entrain ?",
+      "pt": "Se eu dedicar uma peça a você, prefere uma valsa melancólica ou uma canção popular cheia de animação?"
+    },
+    {
+      "id": "theo-1k0fg46",
+      "file": "theo-1k0fg46.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Elles mêlent des danses de village et des chansons de bateliers qui naviguaient entre le Rhin et l’Ill.",
+      "pt": "Elas misturam danças de vilarejo e canções de barqueiros que navegavam entre o Reno e o l’Ill."
+    },
+    {
+      "id": "theo-174lf85",
+      "file": "theo-174lf85.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, ça ressemble plutôt au Bächle de Fribourg ! Ici, je manie l’accordéon : valse douce ou chanson pleine d’entrain ?",
+      "pt": "Ah, isso parece mais o Bächle de Freiburg! Aqui eu toco acordeão: valsa suave ou canção animada?"
+    },
+    {
+      "id": "theo-1s0dcsw",
+      "file": "theo-1s0dcsw.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous voyez comme cette valse ralentit le rythme de toute la place ?",
+      "pt": "Viu como essa valsa desacelera o ritmo de toda a praça?"
+    },
+    {
+      "id": "theo-hzoh16",
+      "file": "theo-hzoh16.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Avec un tempo pareil, même les passants près de la cathédrale battent la mesure !",
+      "pt": "Com um andamento desses, até os passantes perto da catedral marcam o compasso!"
+    },
+    {
+      "id": "theo-gn2g7f",
+      "file": "theo-gn2g7f.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ce morceau vous a plu ?",
+      "pt": "Gostou desta peça?"
+    },
+    {
+      "id": "theo-1f7ewlt",
+      "file": "theo-1f7ewlt.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Aucun billet ! Un mot gentil en français vaut tous les applaudissements.",
+      "pt": "Nenhum ingresso! Uma palavra gentil em francês vale todos os aplausos."
+    },
+    {
+      "id": "roux-9t2eow",
+      "file": "roux-9t2eow.mp3",
+      "voice": "roux",
+      "scene": "B1 roux_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous revoilà ! J’espère que mon croissant vous a plu.",
+      "pt": "Você voltou! Espero que tenha gostado do meu croissant."
+    },
+    {
+      "id": "henri-tpzw6",
+      "file": "henri-tpzw6.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous avez mon billet pour Herr Weber. Merci de faire le lien entre nos villes.",
+      "pt": "Você tem meu bilhete para Herr Weber. Obrigado por ligar nossas cidades."
+    },
+    {
+      "id": "camille-1q1u1xy",
+      "file": "camille-1q1u1xy.mp3",
+      "voice": "camille",
+      "scene": "B1 camille_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je vois que vous retrouvez votre chemin sans problème.",
+      "pt": "Vejo que você encontra seu caminho sem problema."
+    },
+    {
+      "id": "theo-qep90e",
+      "file": "theo-qep90e.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Heureux de vous revoir au bord de l’eau.",
+      "pt": "Feliz de vê-lo de novo à beira da água."
+    },
+    {
+      "id": "roux-muh3ek",
+      "file": "roux-muh3ek.mp3",
+      "voice": "roux",
+      "scene": "B1 wie_bitte",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Excusez-moi, je n’ai pas saisi. Pouvez-vous reformuler ?",
+      "pt": "Com licença, não compreendi. Pode reformular?"
     }
   ]
 }

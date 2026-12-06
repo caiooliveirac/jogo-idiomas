@@ -1,17 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord } from '../core/game.ts'
+import {
+  askNpcOutOfQuest, newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord, focusNpc,
+} from '../core/game.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { strasbourg } from '../content/strasbourg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { rpg } from '../content/rpg.ts'
 import { DESAFIO_BARCO, DESAFIO_PADARIA } from '../content/desafios.ts'
 import { freiburg } from '../content/freiburg.ts'
 import {
   challengeForecast,
+  cityNpcStatuses,
   questEvidence,
   challengeById,
   cityChallenges,
   cityDestinations,
   computePedagogicalReward,
 } from './pedagogia-bridge.ts'
-import { formatForecastDots, renderEvidenceCard, renderForecastCard, renderSessionEvidenceSummary } from './missao.ts'
+import {
+  formatForecastDots, renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
+  renderSessionEvidenceSummary,
+} from './missao.ts'
 
 describe('cartão de missão: previsão antes e evidência depois', () => {
   it('formata a previsão por habilidade em bolinhas legíveis em uma olhada', () => {
@@ -113,6 +122,86 @@ it('o cartão usa o mesmo contrato do núcleo e não promete iniciar corrida ant
   expect(cityChallenges('freiburg')).toBe(freiburg.challenges)
 })
 
+it('quadro de escolha livre lista todos os NPCs simultâneos com status, afinidade e botão de foco', () => {
+  const g = newGame(freiburg, freiburgMapa, 'A2')
+  g.state.flags.push('hanna:feito', 'hanna:desconto')
+  g.state.completedStorylets.push('hanna-feira')
+  g.state.npcMemory.hanna = { affinity: 2, tags: ['cortes'], priceDelta: -50, clues: [], completed: ['hanna-feira'], interactions: 2 }
+  g.state.activeNpcFocus = 'jonas'
+
+  const statuses = cityNpcStatuses(g)
+  expect(statuses.map(s => s.npcId)).toEqual(['lena', 'hug', 'jonas', 'hanna', 'opa', 'klara', 'lukas', 'weber'])
+  const html = renderForecastCard({
+    challenge: challengeById('freiburg-jonas-versao')!,
+    level: 'A2',
+    lexicon: freiburg.lexicon,
+    reason: 'interesse',
+    highlighted: false,
+    allChallenges: cityChallenges('freiburg'),
+    doneFlags: g.state.flags,
+    npcStatuses: statuses,
+    activeNpcFocus: g.state.activeNpcFocus,
+  })
+  expect(html).toContain('Moradores disponíveis agora')
+  expect(html).toContain('data-missao-action="focus-npc" data-npc="jonas"')
+  expect(html).toContain('data-missao-action="focus-npc" data-npc="hanna"')
+  expect(html).toContain('Seguindo até Jonas')
+  expect(html).toContain('Concluído · ♥2 · desconto ativo')
+  expect(html).not.toContain('disabled')
+})
+
+describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () => {
+  it('Freiburg exibe >= 7 opções simultâneas com progresso por NPC e filtros por interesse, habilidade e NPC sem trancar nada', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true }, rpg)
+    askNpcOutOfQuest(g, 'weber', 'Qual livro o Herr Weber procura em Strasbourg?')
+
+    const allHtml = renderCityBoardHtml({ game: g, filterMode: 'todos' })
+    const optionMatches = allHtml.match(/class="quadro-opcao /g) ?? []
+    expect(optionMatches.length).toBeGreaterThanOrEqual(7)
+    expect(allHtml).toContain('8 opções abertas agora')
+    expect(allHtml).toContain('Todos (8)')
+    expect(allHtml).toContain('Por interesse')
+    expect(allHtml).toContain('Por habilidade')
+    expect(allHtml).toContain('Por NPC')
+    expect(allHtml).toContain('Ir até Opa Schreiner')
+    expect(allHtml).toContain('Ir até Klara')
+    expect(allHtml).toContain('Ir até Lukas')
+    expect(allHtml).toContain('Ir até Herr Weber')
+    expect(allHtml).toContain('Ir até Hanna')
+    expect(allHtml).toContain('Em andamento')
+    expect(allHtml).not.toContain('disabled')
+
+    const byInterest = renderCityBoardHtml({ game: g, filterMode: 'interesse', filterValue: 'viagem' })
+    expect(byInterest).toContain('Encomenda rara do Herr Weber')
+    expect(byInterest).not.toContain('Placas do Historisches Kaufhaus')
+
+    const bySkill = renderCityBoardHtml({ game: g, filterMode: 'habilidade', filterValue: 'fala' })
+    expect(bySkill).toContain('Padaria da Frau Hug')
+    expect(bySkill).toContain('Especiarias e mel no Kornhaus')
+
+    const byNpc = renderCityBoardHtml({ game: g, filterMode: 'npc', filterValue: 'opa' })
+    expect(byNpc).toContain('Oficina do Opa Schreiner')
+    expect(byNpc).not.toContain('Padaria da Frau Hug')
+
+    const dest = focusNpc(g, 'weber')
+    expect(dest).toEqual(freiburg.npcs.find(n => n.id === 'weber')!.at)
+    expect(g.state.activeNpcFocus).toBe('weber')
+  })
+
+  it('Strasbourg mostra 4 opções simultâneas com progresso por NPC e botões Ir até <NPC>', () => {
+    const g = newGame(strasbourg, strasbourgMapa, 'A1', { freeExplore: true }, rpg)
+    const html = renderCityBoardHtml({ game: g, filterMode: 'todos' })
+    const optionMatches = html.match(/class="quadro-opcao /g) ?? []
+    expect(optionMatches).toHaveLength(4)
+    expect(html).toContain('4 opções abertas agora')
+    expect(html).toContain('Ir até Madame Roux')
+    expect(html).toContain('Ir até Henri')
+    expect(html).toContain('Ir até Camille')
+    expect(html).toContain('Ir até Théo')
+    expect(html).not.toContain('disabled')
+  })
+})
+
 it('desafio concluído oferece Ver evidências e ir para a próxima missão pendente (sem reempurrar o barco)', () => {
   const html = renderForecastCard({
     challenge: DESAFIO_BARCO,
@@ -133,14 +222,16 @@ it('desafio concluído oferece Ver evidências e ir para a próxima missão pend
 })
 
 it('quando todas as missões da cidade terminam, mostra conclusão e oferece estação/Strasbourg, evidências e nova visita', () => {
+  const all = cityChallenges('freiburg')
+  const allDoneFlags = all.flatMap(c => c.contexto.fimFlags?.[0] ? [c.contexto.fimFlags[0]] : [])
   const html = renderForecastCard({
     challenge: challengeById('corrida-baechle')!,
     level: 'A2',
     lexicon: freiburg.lexicon,
     reason: 'interesse',
     highlighted: false,
-    allChallenges: cityChallenges('freiburg'),
-    doneFlags: ['devolvido', 'padaria', 'venceu'],
+    allChallenges: all,
+    doneFlags: allDoneFlags,
     cityName: freiburg.name,
     destinations: cityDestinations('freiburg'),
   })

@@ -29,12 +29,29 @@ import {
 const provaPath = resolve(process.cwd(), 'src/content/data/turista-prova.json')
 const lerProva = (): EncomendaDados => JSON.parse(readFileSync(provaPath, 'utf8')) as EncomendaDados
 
-describe('turista do primeiro botão — varredura da main', () => {
+describe('turista do primeiro botão — varredura do mundo integrado', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
-  it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    expect(resultados).toHaveLength(9)
+  it('cobre os 8 NPCs interativos de Freiburg e os 4 de Strasbourg nos 3 níveis (36 encontros) sem regressão nem crédito autônomo', () => {
+    expect(resultados).toHaveLength(36)
     expect(temRegressao(resultados)).toBe(false)
+    expect(resultados.every(r => r.evidencia.demonstradoTotal === 0)).toBe(true)
+
+    const freiburgStoryletNpcs: ReadonlyArray<readonly [string, string]> = [
+      ['hug', 'padaria'],
+      ['jonas', 'jonas:feito'],
+      ['hanna', 'hanna:feito'],
+      ['opa', 'opa:feito'],
+      ['klara', 'klara:feito'],
+      ['lukas', 'lukas:feito'],
+      ['weber', 'weber:feito'],
+    ]
+    const strasbourgNpcs: ReadonlyArray<readonly [string, string]> = [
+      ['roux', 'roux'],
+      ['henri', 'henri'],
+      ['camille', 'camille'],
+      ['theo', 'theo'],
+    ]
 
     for (const nivel of LEVELS) {
       const lena = resultados.find(r => r.cidade === 'freiburg' && r.npc === 'lena' && r.nivel === nivel)!
@@ -47,25 +64,29 @@ describe('turista do primeiro botão — varredura da main', () => {
       expect(lena.flagsPersistidas).not.toContain('devolvido')
       expect(lena.flagsPersistidas).not.toContain('ajudando')
 
-      const hug = resultados.find(r => r.cidade === 'freiburg' && r.npc === 'hug' && r.nivel === nivel)!
-      expect(hug).toBeDefined()
-      expect(hug.resultado).toBe('cumpriu-objetivo')
-      expect(hug.erros).toBe(0)
-      expect(hug.evidencia.demonstradoTotal).toBe(0)
-      expect(hug.evidencia.categoria).toBe('exposicao-assistida')
-      expect(hug.classificacao).toBe('observacao-editorial')
-      expect(hug.persistiuNoSave).toBe(true)
-      expect(hug.flagsPersistidas).toContain('padaria')
+      for (const [npcId, doneFlag] of freiburgStoryletNpcs) {
+        const res = resultados.find(r => r.cidade === 'freiburg' && r.npc === npcId && r.nivel === nivel)!
+        expect(res, `freiburg/${nivel}/${npcId}`).toBeDefined()
+        expect(res.resultado, `freiburg/${nivel}/${npcId}`).toBe('cumpriu-objetivo')
+        expect(res.erros, `freiburg/${nivel}/${npcId}`).toBe(0)
+        expect(res.evidencia.demonstradoTotal, `freiburg/${nivel}/${npcId}`).toBe(0)
+        expect(res.evidencia.categoria, `freiburg/${nivel}/${npcId}`).toBe('exposicao-assistida')
+        expect(res.classificacao, `freiburg/${nivel}/${npcId}`).toBe('observacao-editorial')
+        expect(res.persistiuNoSave, `freiburg/${nivel}/${npcId}`).toBe(true)
+        expect(res.flagsPersistidas, `freiburg/${nivel}/${npcId}`).toContain(doneFlag)
+      }
 
-      const roux = resultados.find(r => r.cidade === 'strasbourg' && r.npc === 'roux' && r.nivel === nivel)!
-      expect(roux).toBeDefined()
-      expect(roux.resultado).toBe('cumpriu-objetivo')
-      expect(roux.erros).toBe(0)
-      expect(roux.evidencia.demonstradoTotal).toBe(0)
-      expect(roux.evidencia.categoria).toBe('exposicao-assistida')
-      expect(roux.classificacao).toBe('observacao-editorial')
-      expect(roux.persistiuNoSave).toBe(true)
-      expect(roux.flagsPersistidas).toContain('roux')
+      for (const [npcId, doneFlag] of strasbourgNpcs) {
+        const res = resultados.find(r => r.cidade === 'strasbourg' && r.npc === npcId && r.nivel === nivel)!
+        expect(res, `strasbourg/${nivel}/${npcId}`).toBeDefined()
+        expect(res.resultado, `strasbourg/${nivel}/${npcId}`).toBe('cumpriu-objetivo')
+        expect(res.erros, `strasbourg/${nivel}/${npcId}`).toBe(0)
+        expect(res.evidencia.demonstradoTotal, `strasbourg/${nivel}/${npcId}`).toBe(0)
+        expect(res.evidencia.categoria, `strasbourg/${nivel}/${npcId}`).toBe('exposicao-assistida')
+        expect(res.classificacao, `strasbourg/${nivel}/${npcId}`).toBe('observacao-editorial')
+        expect(res.persistiuNoSave, `strasbourg/${nivel}/${npcId}`).toBe(true)
+        expect(res.flagsPersistidas, `strasbourg/${nivel}/${npcId}`).toContain(doneFlag)
+      }
     }
   })
 })

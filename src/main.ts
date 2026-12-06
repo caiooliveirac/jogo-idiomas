@@ -1,9 +1,13 @@
-// Entrada da página: liga núcleo, render, interface, pedagogia e áudio.
+// Entrada da página: liga núcleo, render, interface, pedagogia, guia/diário, quadro da cidade e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
 import { world } from './content/world.ts'
 import { ORDERS } from './content/encomendas/index.ts'
+import { expandClueAliases } from './core/storylets.ts'
 import { stationPanel } from './ui/trem.ts'
-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, type Game } from './core/game.ts'
+import {
+  CANONICAL_KNOWLEDGE, activeChallenge, consultWord, grab, newGame, leaveConversation, navigateToReference, npcPos, nudge, saveWordInGame,
+  setNpcFocus, setTarget, step, useGloss, walkTo, type Game,
+} from './core/game.ts'
 import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
   revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
@@ -11,22 +15,27 @@ import {
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
-import { createView } from './render/scene.ts'
+import { createView, type SceneStats } from './render/scene.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
+import { emptyDiary, type DiaryStore } from './core/diario.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
 import {
-  captureMemory, challengeById, cityChallenges, cityDestinations, cityProgressSummary,
-  highlightedChallengeIds, nextPendingChallenge,
-  priorities, questEvidence, resetCityVisit, suggestedReason, type ChoiceReason,
+  captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
+  highlightedChallengeIds, nextPendingChallenge, priorities, questEvidence, resetCityVisit,
+  suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
-import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
+import { createGuideController, type GuideTab } from './ui/guia.ts'
+import {
+  renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
+  type CityBoardFilterMode,
+} from './ui/missao.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { memoryStorage } from './ui/memoria.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
@@ -82,7 +91,51 @@ const view = createView(canvas, cityMap, city, currentOrderProps)
 const idle = newGame(city, cityMap, 'A1')
 
 let activeOrderVocab: { order: OrderDef; stage: 'clue' | 'counter' } | null = null
+let boardFilterMode: CityBoardFilterMode = 'todos'
+let boardFilterValue = ''
 
+function updateGuideBadge() {
+  const btn = document.querySelector<HTMLButtonElement>('#guiaBtn')
+  const g = ref.current
+  if (!btn || !g) return
+  const count = g.state.diary.entries.length
+  btn.textContent = count > 0 ? `📘 Guia · Diário (${count})` : '📘 Guia · Diário'
+}
+
+const guideCtrl = createGuideController({
+  container: document.querySelector('#guia') as HTMLElement,
+  base: CANONICAL_KNOWLEDGE,
+  getCityId: () => ref.current?.city.id ?? cityId,
+  getLevel: () => ref.current?.state.level ?? 'A1',
+  getFlags: () => ref.current?.state.flags ?? [],
+  getDiary: () => ref.current?.state.diary ?? saved.diary ?? emptyDiary(),
+  onDiaryChange: (next, added) => {
+    const g = ref.current
+    if (!g) return
+    g.state.diary = next
+    if (added?.id.startsWith('pista:') && !g.state.flags.includes(added.id)) g.state.flags.push(added.id)
+    expandClueAliases(g.city, g.state.flags)
+    g.state.memoryRevision++
+    saveState(g)
+    updateGuideBadge()
+  },
+  onAskResult: () => {
+    const g = ref.current
+    if (g && activeChallenge(g)) useGloss(g)
+  },
+  onNavigate: target => {
+    const g = ref.current
+    if (!g || !navigateToReference(g, target)) return
+    guideCtrl.close()
+    orderCtrl.close()
+    ;(document.querySelector('#missao') as HTMLElement).hidden = true
+    ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+  },
+  now: () => {
+    const g = ref.current
+    return g ? g.state.clockBase + Math.round(g.state.t * 1000) : Date.now()
+  },
+})
 const vocabCtrl = createVocabController({
   container: document.querySelector('#vocab-painel') as HTMLElement,
   onPlayAudio: line => { playLine(line) },
@@ -146,74 +199,56 @@ const orderCtrl = createOrderController({
     }
     return out
   },
-  onPersist: () => saveState(ref.current),
+  onPersist: () => { saveState(ref.current); updateGuideBadge() },
   onWalkTo: point => {
     const g = ref.current
-    if (g && g.state.phase === 'explorar') walkTo(g, point)
+    if (g && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, point) }
   },
   onWalkToStation: () => {
     const g = ref.current
     const st = g?.map.stations?.[0]
-    if (g && st && g.state.phase === 'explorar') walkTo(g, st.at)
+    if (g && st && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, st.at) }
   },
   onOpenVocab: openVocab,
 })
 
-function wireVocabTargetsIn(container: HTMLElement, g: Game, challengeId: string, retrospectivo = false) {
+function overlayOpen() {
+  return !(document.querySelector('#inicio') as HTMLElement).hidden ||
+    !(document.querySelector('#fim') as HTMLElement).hidden ||
+    !(document.querySelector('#ficha') as HTMLElement).hidden ||
+    !(document.querySelector('#missao') as HTMLElement).hidden ||
+    !(document.querySelector('#encomenda') as HTMLElement).hidden ||
+    guideCtrl.isOpen() ||
+    vocabCtrl.isOpen() ||
+    orderCtrl.isOpen()
+}
+
+function bindCardVocab(container: HTMLElement, g: Game, fonte: 'quest' | 'desafio', challengeId: string, retrospectivo = false) {
   const gloss = g.city.tuning[g.state.level].gloss
-  container.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => {
-    b.onclick = () => {
-      const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
-      if (!word) return
-      openVocab({ word, lang: g.city.lang, gloss, context: b.dataset.ctx || b.textContent || word.de,
-        contextPt: b.dataset.ctxPt, hasAudio: false, fonte: retrospectivo ? 'desafio' : 'quest', challengeId, retrospectivo })
-    }
+  container.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
+    const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
+    if (!word) return
+    openVocab({
+      word, lang: g.city.lang, gloss, context: b.dataset.ctx ?? word.de,
+      hasAudio: false, fonte, challengeId, retrospectivo,
+    })
   })
 }
 
-function showForecast(challengeId?: string) {
-  const g = ref.current
-  if (!g) return
-  const all = cityChallenges(g.city.id)
-  if (!all.length) return
-  const next = nextPendingChallenge(g.city.id, g.state.flags)
-  const ch = (challengeId ? all.find(c => c.id === challengeId) : undefined)
-    ?? next
-    ?? all[all.length - 1]
-  const prioItems = priorities(g, saved.interesses)
-  const hiIds = highlightedChallengeIds(prioItems)
-  const priorityLabels = prioItems.filter(p => p.active && p.matchingChallengeIds.includes(ch.id)).map(p => p.label)
-  const reason = choiceReasons.get(ch.id) ?? suggestedReason(prioItems, ch.id)
+function focusAndWalk(g: Game, npcId: string) {
+  ;(document.querySelector('#missao') as HTMLElement).hidden = true
+  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+  guideCtrl.close()
+  orderCtrl.close()
+  setNpcFocus(g, npcId, true)
+}
 
-  const ordersHtml = renderOrdersListHtml({
-    orders: ORDERS,
-    progressMap: g.state.orders,
-    currentCityId: g.city.id,
-    cityNames,
-  })
-
-  const el = document.querySelector('#missao') as HTMLElement
-  el.innerHTML = renderForecastCard({
-    challenge: ch,
-    level: g.state.level,
-    lexicon: g.city.lexicon,
-    reason,
-    highlighted: hiIds.has(ch.id),
-    priorityLabels,
-    allChallenges: all,
-    doneFlags: g.state.flags,
-    cityName: g.city.name,
-    destinations: cityDestinations(g.city.id),
-    ordersHtml,
-  })
-  el.hidden = false
-
-  wireVocabTargetsIn(el, g, ch.id, Boolean(ch.contexto.fimFlags?.some(f => g.state.flags.includes(f))))
+function bindOrderList(el: HTMLElement, g: Game) {
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="station"]').forEach(b => {
     b.onclick = () => {
       el.hidden = true
       const st = g.map.stations?.[0]
-      if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+      if (st && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, st.at) }
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="walk"]').forEach(b => {
@@ -222,7 +257,7 @@ function showForecast(challengeId?: string) {
       if (!order) return
       const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
       el.hidden = true
-      if (pt && g.state.phase === 'explorar') walkTo(g, orderPointPosition(pt.point, g.city, g.map))
+      if (pt && g.state.phase === 'explorar') { setNpcFocus(g, null, false); walkTo(g, orderPointPosition(pt.point, g.city, g.map)) }
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="open"]').forEach(b => {
@@ -244,6 +279,105 @@ function showForecast(challengeId?: string) {
       orderCtrl.openOrder(order, order.cluePoint, 'clue')
     }
   })
+}
+
+function showBoard() {
+  const g = ref.current
+  if (!g) return
+  guideCtrl.close()
+  orderCtrl.close()
+  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+  const prioItems = priorities(g, saved.interesses)
+  const highlighted = highlightedChallengeIds(prioItems)
+  const el = document.querySelector('#missao') as HTMLElement
+  el.innerHTML = renderCityBoardHtml({
+    game: g,
+    filterMode: boardFilterMode,
+    filterValue: boardFilterValue,
+    highlightedChallengeIds: highlighted,
+    ordersHtml: renderOrdersListHtml({ orders: ORDERS, progressMap: g.state.orders, currentCityId: g.city.id, cityNames }),
+  })
+  bindOrderList(el, g)
+  el.hidden = false
+
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => {
+    el.hidden = true
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-board-mode]').forEach(b => b.onclick = () => {
+    boardFilterMode = (b.dataset.boardMode as CityBoardFilterMode) ?? 'todos'
+    boardFilterValue = ''
+    showBoard()
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-board-value]').forEach(b => b.onclick = () => {
+    const val = b.dataset.boardValue ?? ''
+    boardFilterValue = boardFilterValue === val ? '' : val
+    showBoard()
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-board-goto]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.boardGoto
+    if (npcId) {
+      const cid = cityNpcStatuses(g).find(st => st.npcId === npcId)?.challengeId
+      if (cid) choiceReasons.set(cid, boardFilterMode === 'habilidade' ? 'habilidade' : 'interesse')
+      focusAndWalk(g, npcId)
+    }
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-board-preview]').forEach(b => b.onclick = () => {
+    const cid = b.dataset.boardPreview
+    if (cid) {
+      choiceReasons.set(cid, boardFilterMode === 'habilidade' ? 'habilidade' : 'interesse')
+      showForecast(cid)
+    }
+  })
+}
+
+function showForecast(challengeId?: string) {
+  const g = ref.current
+  if (!g) return
+  guideCtrl.close()
+  orderCtrl.close()
+  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+  const chs = cityChallenges(g.city.id)
+  if (!chs.length) { showBoard(); return }
+  const next = nextPendingChallenge(g.city.id, g.state.flags)
+  const ch = (challengeId ? chs.find(c => c.id === challengeId) ?? challengeById(challengeId) : undefined)
+    ?? next
+    ?? chs[chs.length - 1]
+  if (!ch) { showBoard(); return }
+  const prioItems = priorities(g, saved.interesses)
+  const highlighted = highlightedChallengeIds(prioItems)
+  const reason = choiceReasons.get(ch.id) ?? suggestedReason(prioItems, ch.id)
+  choiceReasons.set(ch.id, reason)
+  const priorityLabels = prioItems
+    .filter(p => p.active && p.matchingChallengeIds.includes(ch.id))
+    .map(p => p.label)
+
+  const ordersHtml = renderOrdersListHtml({
+    orders: ORDERS,
+    progressMap: g.state.orders,
+    currentCityId: g.city.id,
+    cityNames,
+  })
+
+  const el = document.querySelector('#missao') as HTMLElement
+  el.innerHTML = renderForecastCard({
+    challenge: ch,
+    level: g.state.level,
+    lexicon: g.city.lexicon,
+    reason,
+    highlighted: highlighted.has(ch.id),
+    priorityLabels,
+    allChallenges: chs,
+    doneFlags: g.state.flags,
+    npcStatuses: cityNpcStatuses(g),
+    activeNpcFocus: g.state.activeNpcFocus,
+    cityName: g.city.name,
+    destinations: cityDestinations(g.city.id),
+    ordersHtml,
+  })
+  el.hidden = false
+
+  bindCardVocab(el, g, 'quest', ch.id, Boolean(ch.contexto.fimFlags?.some(f => g.state.flags.includes(f))))
+  bindOrderList(el, g)
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="select"]').forEach(b => b.onclick = () => showForecast(b.dataset.challenge))
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="reason"]').forEach(b => b.onclick = () => {
@@ -252,11 +386,16 @@ function showForecast(challengeId?: string) {
     saveState(g)
     showForecast(ch.id)
   })
-  el.querySelector<HTMLButtonElement>('[data-missao-action="start"]')?.addEventListener('click', () => {
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="start"]').forEach(b => b.onclick = () => {
     choiceReasons.set(ch.id, reason)
     saveState(g)
     el.hidden = true
-    if (g.state.phase === 'explorar') setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+    const npcId = b.dataset.npc ?? ch.contexto.npc
+    if (npcId) setNpcFocus(g, npcId, true)
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="focus-npc"]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.npc
+    if (npcId) focusAndWalk(g, npcId)
   })
   el.querySelector<HTMLButtonElement>('[data-missao-action="evidence"]')?.addEventListener('click', b => {
     const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge || ch.id
@@ -274,37 +413,34 @@ function showForecast(challengeId?: string) {
 
 function showEvidence(challengeId: string) {
   const g = ref.current
-  if (!g) return
   const ch = challengeById(challengeId)
-  if (!ch || ch.lang !== g.city.lang || !cityChallenges(g.city.id).includes(ch)) return
-  const ev = questEvidence(g, ch, choiceReasons.get(ch.id))
+  if (!g || !ch) return
+  const ev = questEvidence(g, ch, choiceReasons.get(ch.id) ?? 'interesse')
   const next = nextPendingChallenge(g.city.id, g.state.flags)
-
   const el = document.querySelector('#missao') as HTMLElement
   el.innerHTML = renderEvidenceCard({
     challenge: ch,
     evidence: ev,
     lexicon: g.city.lexicon,
     nextChallenge: next && next.id !== ch.id ? next : undefined,
-    standalone: true,
   })
   el.hidden = false
-
-  wireVocabTargetsIn(el, g, ch.id, true)
+  bindCardVocab(el, g, 'desafio', ch.id, true)
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
-  el.querySelector<HTMLButtonElement>('[data-missao-action="preview"]')?.addEventListener('click', b => {
-    const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge
-    showForecast(cid)
-  })
+  el.querySelectorAll<HTMLButtonElement>('[data-missao-action="preview"]').forEach(b => b.onclick = () => showForecast(b.dataset.challenge))
 }
 
 const hud = createHud(ref, persist, {
   choiceReasons,
   bot,
-  isBlocked: () => overlayOpen(),
-  onPersist: () => saveState(ref.current),
+  isBlocked: overlayOpen,
+  onPersist: () => { saveState(ref.current); updateGuideBadge() },
   onOpenVocab: openVocab,
-  onShowEvidence: cid => showEvidence(cid),
+  onShowEvidence: showEvidence,
+  onDiaryChanged: () => {
+    updateGuideBadge()
+    if (guideCtrl.isOpen()) guideCtrl.render()
+  },
   onNewVisit: g => startNewVisit(g.state.level),
   orders: ORDERS,
   onOpenOrder: match => orderCtrl.openOrder(match.order, match.point, match.mode),
@@ -312,12 +448,12 @@ const hud = createHud(ref, persist, {
 
 const minimap = createMinimap(
   document.querySelector('#minimapa') as HTMLCanvasElement,
-  () => overlayOpen() ? null : ref.current,
+  () => ref.current,
   () => view.movement(0, 1),
+  overlayOpen,
   currentOrderProps.map(p => p.renderAt),
 )
 const keys = new Set<string>()
-const overlayOpen = () => vocabCtrl.isOpen() || orderCtrl.isOpen() || ['#missao', '#ficha', '#fim', '#encomenda'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 addEventListener('pagehide', () => saveState(ref.current))
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') saveState(ref.current)
@@ -331,8 +467,12 @@ declare global {
       frames: number
       vocab: () => VocabStore
       profile: () => ProfileByLang
+      diary: () => DiaryStore
+      sceneStats: () => SceneStats
+      showBoard: () => void
       showForecast: (challengeId?: string) => void
       showEvidence: (challengeId: string) => void
+      openGuide: (tab?: GuideTab) => void
     }
   }
 }
@@ -341,8 +481,12 @@ window.__fb = {
   frames: 0,
   vocab: () => ref.current?.state.vocab ?? saved.vocab,
   profile: () => ref.current?.state.profile ?? saved.profile,
+  diary: () => ref.current?.state.diary ?? saved.diary ?? emptyDiary(),
+  sceneStats: () => view.stats(),
+  showBoard,
   showForecast,
   showEvidence,
+  openGuide: tab => guideCtrl.open(tab),
 }
 
 function startNewVisit(level: Level) {
@@ -352,6 +496,7 @@ function startNewVisit(level: Level) {
     storage.save(saved)
   }
   choiceReasons.clear()
+  guideCtrl.close()
   vocabCtrl.close()
   orderCtrl.close()
   keys.clear()
@@ -364,7 +509,7 @@ function startNewVisit(level: Level) {
 }
 
 function start(level: Level) {
-  const hero = bot ? undefined : normalizeHero(saved.hero)
+  const hero = bot ? undefined : normalizeHero(saved.hero, cityId)
   if (hero) hero.city = cityId
   const progress = bot ? undefined : saved.progresso[cityId]
   choiceReasons.clear()
@@ -382,6 +527,9 @@ function start(level: Level) {
       vocab: bot ? undefined : saved.vocab,
       progress,
       progresso: bot ? undefined : saved.progresso,
+      world: bot ? undefined : saved.world,
+      diary: bot ? undefined : saved.diary,
+      freeExplore: !bot,
       orders: bot ? undefined : saved.orders,
       now: Date.now(),
     },
@@ -391,6 +539,7 @@ function start(level: Level) {
   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
     if (!flags.includes(flag)) flags.push(flag)
   }
+  expandClueAliases(city, flags)
   hud.syncInitialChallenges(ref.current)
   lastEv = ref.current.state.events.length
   lastMemoryRevision = ref.current.state.memoryRevision
@@ -401,16 +550,20 @@ function start(level: Level) {
   document.body.dataset.nivel = level
   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
+  ;(document.querySelector('#guiaBtn') as HTMLElement).hidden = false
+  updateGuideBadge()
   ;(document.querySelector('#encomendasBtn') as HTMLElement).hidden = false
   document.body.dataset.fase = 'explorar'
-  if (!bot) showForecast()
+  if (!bot) showBoard()
 }
 
 void loadVoices()
 const pre = params.get('nivel') as Level | null
-if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1') }
-else {
-  const summary = cityProgressSummary(cityId, saved.progresso[cityId])
+if (bot || (pre && LEVELS.includes(pre))) {
+  ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+  start(pre && LEVELS.includes(pre) ? pre : 'A1')
+} else {
+  const summary = cityProgressSummary(cityId, saved.progresso[cityId], saved.world?.[cityId])
   startScreen({
     cityName: city.name,
     lang: city.lang,
@@ -427,14 +580,25 @@ else {
   })
 }
 
-bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
+bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => {
+  const g = ref.current!
+  if (g.state.activeNpcFocus) {
+    const fp = npcPos(g, g.state.activeNpcFocus)
+    if (Math.hypot(p.x - fp.x, p.z - fp.z) > 3) setNpcFocus(g, null, false)
+  }
+  if (g.state.phase === 'explorar') walkTo(g, p)
+  else setTarget(g, p)
+})
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    const wasOverlay = overlayOpen()
+    guideCtrl.close()
     vocabCtrl.close()
     orderCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+    if (!wasOverlay && ref.current?.state.freeExplore) leaveConversation(ref.current)
     keys.clear()
     return
   }
@@ -452,15 +616,30 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
 addEventListener('resize', () => view.resize())
 
-;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => orderCtrl.openList()
-;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
+;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showBoard()
+;(document.querySelector('#guiaBtn') as HTMLButtonElement).onclick = () => {
+  orderCtrl.close()
+  guideCtrl.toggle()
+}
+;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => {
+  guideCtrl.close()
+  vocabCtrl.close()
+  ;(document.querySelector('#missao') as HTMLElement).hidden = true
+  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+  if (ref.current?.state.phase === 'dialogo') leaveConversation(ref.current)
+  orderCtrl.openList()
+}
 ;(document.querySelector('#fichaBtn') as HTMLButtonElement).onclick = () => {
   if (ref.current) {
     renderSheet(
       ref.current,
       () => saveHero(ref.current!),
       { activePriorities: saved.interesses },
-      cid => showForecast(cid),
+      {
+        onOpenChallenge: cid => showForecast(cid),
+        onOpenDiary: () => guideCtrl.open('diario'),
+        onGotoNpc: npcId => focusAndWalk(ref.current!, npcId),
+      },
     )
   }
 }
@@ -475,14 +654,13 @@ function frame(now: number) {
   if (g) {
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
-    // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
-    let rem = overlayOpen() ? 0 : frameDt
+    let rem = overlayOpen() || g.state.hero.city !== g.city.id ? 0 : frameDt
     while (rem > 0) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
       if (dx || dz) nudge(g, view.movement(dx, -dz), dt)
-      if (bot && !vocabCtrl.isOpen()) {
+      if (bot && !vocabCtrl.isOpen() && !guideCtrl.isOpen() && !orderCtrl.isOpen()) {
         // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
         if (g.state.phase === 'dialogo') {
           dialogSince += dt
@@ -495,11 +673,22 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)
-    stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen())
+    stationPanel(g, world, to => {
+      saveHero(g)
+      const u = new URL(location.href)
+      u.searchParams.set('cidade', to)
+      u.searchParams.set('nivel', g.state.level)
+      location.href = u.toString()
+    }, ORDERS, overlayOpen())
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
-    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) {
+      lastEv = nEv
+      lastMemoryRevision = g.state.memoryRevision
+      saveHero(g)
+      updateGuideBadge()
+    }
   } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++
   requestAnimationFrame(frame)

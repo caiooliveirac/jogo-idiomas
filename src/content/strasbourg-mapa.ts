@@ -1,4 +1,4 @@
-// Greybox da praça da catedral de Strasbourg (esboço). Mesma linguagem visual de Freiburg.
+// Mapa greybox da praça da catedral de Strasbourg (pacote multi-NPC). Mesma linguagem visual de Freiburg.
 import type { MapData } from '../core/map.ts'
 
 const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
@@ -22,9 +22,11 @@ export const strasbourgMapa: MapData = {
   anchors: { start: { x: -24, z: 8 }, hug: { x: 6, z: 9.6 }, lena: { x: 0, z: 0 }, lenaWait: { x: 0, z: 0 }, decoys: [], clumps: [] },
   labels: [
     { text: 'Cathédrale', at: { x: 0, z: -8 } },
-    { text: 'Maison Kammerzell', at: { x: -14, z: 13.5 } },
+    { text: 'Maison Kammerzell', at: { x: -14, z: 14.8 } },
+    { text: 'Bouquiniste Henri', at: { x: -14, z: 12.2 } },
     { text: 'Boulangerie Roux', at: { x: 4, z: 13.5 } },
-    { text: '~ l’Ill ~', at: { x: 10, z: 22.5 } },
+    { text: 'Quai de l’Ill', at: { x: 10, z: 22.5 } },
+    { text: 'Gare', at: { x: -27, z: 10 } },
   ],
   stations: [{ id: 'strasbourg', at: { x: -27, z: 10 }, label: 'Gare' }],
 }

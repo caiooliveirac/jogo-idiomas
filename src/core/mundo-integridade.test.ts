@@ -1,0 +1,263 @@
+// Gate de auditoria do conteúdo bruto + composição real: nenhum arquivo de dados é ignorado.
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { clipId } from './clip.ts'
+import { join, relative } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { world } from '../content/world.ts'
+import { QUESTS } from '../content/desafios.ts'
+import { rpg } from '../content/rpg.ts'
+import { CANONICAL_KNOWLEDGE, askGuide, askNpc, parseKnowledgeBase } from './conhecimento.ts'
+import { LEVELS } from './types.ts'
+import type { CityPackJson, StoryletPackJson } from './storylets.ts'
+import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
+import { validarEncomendaDados } from './turista.ts'
+import { validateStoryletWorld, worldNpcExists, worldProducedFlags } from './validar-storylets.ts'
+import { cityDensityMetrics } from './world.ts'
+
+const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+  const path = join(dir, e.name)
+  return e.isDirectory() ? files(path) : [path]
+})
+const audioFiles = () => files('public/voz').filter(p => {
+  if (!p.endsWith('.mp3') || !statSync(p).isFile() || statSync(p).size < 4) return false
+  const head = readFileSync(p).subarray(0, 4)
+  return head.subarray(0, 3).toString() === 'ID3' || (head[0] === 0xff && (head[1] & 0xe0) === 0xe0)
+}).map(p => p.split('/').at(-1)!)
+const dataPaths = files('src/content/data').filter(p => p.endsWith('.json')).sort()
+
+describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR', () => {
+  it('todas as cidades passam a validação integral, sem produtor de flag inventado', () => {
+    expect(validateStoryletWorld(world, QUESTS, rpg, audioFiles())).toEqual([])
+    expect(audioFiles()).toContain('hug-zjgggl.mp3')
+    expect(QUESTS.flatMap(q => q.desafios).length).toBe(Object.values(world.cities).reduce((n, city) => n + (city.content.challenges?.length ?? 0), 0))
+  })
+
+  it('varre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição', () => {
+    const rawNodes = new Set<string>(), rawNpcs = new Set<string>(), rawStories = new Set<string>()
+    let knowledgeFiles = 0, packs = 0, fixtureFiles = 0
+    for (const file of dataPaths) {
+      const raw = JSON.parse(readFileSync(file, 'utf8'))
+      if ('intents' in raw) {
+        expect(parseKnowledgeBase(raw)).toEqual(CANONICAL_KNOWLEDGE)
+        knowledgeFiles++
+        continue
+      }
+      if ('cenas' in raw) {
+        expect(validarEncomendaDados(raw).cenas.length, file).toBeGreaterThan(0)
+        fixtureFiles++
+        continue
+      }
+      const pack = raw as StoryletPackJson & Partial<CityPackJson>
+      const id = pack.cityId ?? pack.id
+      expect(id, file).toBeTruthy()
+      const city = world.cities[id!]?.content
+      expect(city, file).toBeDefined()
+      expect(pack.dialog, file).toBeDefined()
+      packs++
+      const dialog = pack.dialog!
+      const a1 = Object.keys(dialog.A1!).sort()
+      expect(a1.length, file).toBeGreaterThan(0)
+      for (const level of LEVELS) {
+        expect(Object.keys(dialog[level]!).sort(), file).toEqual(a1)
+        for (const [node, def] of Object.entries(dialog[level]!)) {
+          const key = `${id}/${level}/${node}`
+          expect(rawNodes.has(key), key).toBe(false)
+          rawNodes.add(key)
+          expect(city.dialog[level][node], key).toEqual(def)
+        }
+      }
+      for (const n of pack.npcs ?? []) {
+        const key = `${id}/${n.id}`
+        expect(rawNpcs.has(key), key).toBe(false)
+        rawNpcs.add(key)
+        expect(city.npcs.find(npc => npc.id === n.id), key).toEqual(n)
+      }
+      for (const st of pack.storylets ?? []) {
+        const key = `${id}/${st.id}`
+        expect(rawStories.has(key), key).toBe(false)
+        rawStories.add(key)
+        expect(city.storylets?.find(s => s.id === st.id), key).toEqual(st)
+      }
+      for (const ch of pack.challenges ?? []) expect(city.challenges?.find(c => c.id === ch.id), ch.id).toEqual(ch)
+      for (const lead of pack.travelLeads ?? []) expect(city.travelLeads?.find(l => l.id === lead.id), lead.id).toEqual(lead)
+      for (const [key, note] of Object.entries(pack.clueNotes ?? {})) expect(city.clueNotes?.[key]).toEqual(note)
+      for (const [key, aliases] of Object.entries(pack.clueAliases ?? {})) expect(city.clueAliases?.[key]).toEqual(aliases)
+      for (const [key, name] of Object.entries(pack.speakers ?? {})) expect(city.speakers[key]).toBe(name)
+      // O pacote completo não pode perder campos modernos durante a conversão null → Infinity.
+      if (pack.tuning) {
+        const { v: _version, tuning, ...body } = pack
+        expect(city).toEqual({
+          ...body, tuning: Object.fromEntries(LEVELS.map(l => [l, { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
+        })
+      }
+    }
+    expect(knowledgeFiles).toBe(1)
+    expect(packs + knowledgeFiles + fixtureFiles).toBe(dataPaths.length)
+    expect(packs).toBeGreaterThanOrEqual(3)
+  })
+
+  it('manifesto offline cobre todas as falas das cidades e metadados de MP3 batem com o arquivo real', () => {
+    const manifest = JSON.parse(readFileSync('public/voz/manifest.json', 'utf8')) as {
+      clips: { id: string; file: string; city: string; lang: string; bytes?: number; sha256?: string }[]
+    }
+    const expected = new Set<string>()
+    for (const { content: c } of Object.values(world.cities)) for (const level of LEVELS) {
+      const lines = [
+        ...Object.values(c.dialog[level]).flatMap(n => [...n.lines, ...n.choices.flatMap(ch => ch.reply ?? [])]),
+        ...Object.values(c.barks[level]).filter(l => l !== undefined),
+      ]
+      for (const line of lines) {
+        const id = clipId(line)
+        expected.add(id)
+        expect(manifest.clips.find(x => x.id === id)).toMatchObject({ city: c.id, lang: c.lang, file: `${id}.mp3` })
+      }
+    }
+    expect(new Set(manifest.clips.map(c => c.id))).toEqual(expected)
+    expect(manifest.clips.length).toBe(expected.size)
+    const recorded = manifest.clips.filter(c => c.bytes || c.sha256)
+    expect(recorded.map(c => c.file).sort()).toEqual(audioFiles().sort())
+    for (const c of recorded) {
+      const mp3 = readFileSync(join('public/voz', c.file))
+      expect(c.bytes).toBe(mp3.length)
+      expect(c.sha256).toBe(createHash('sha256').update(mp3).digest('hex'))
+    }
+  })
+
+  it('todo campo bloqueadaPorNivel declarado no mundo ou JSON é false, inclusive dados futuros', () => {
+    const visit = (value: unknown) => {
+      if (!value || typeof value !== 'object') return
+      for (const [key, nested] of Object.entries(value)) {
+        if (key === 'bloqueadaPorNivel') expect(nested).toBe(false)
+        visit(nested)
+      }
+    }
+    visit(world)
+    visit(QUESTS)
+    for (const path of dataPaths) visit(JSON.parse(readFileSync(path, 'utf8')))
+    for (const q of QUESTS) expect(q.bloqueadaPorNivel).toBe(false)
+    for (const rail of world.rails) for (const m of rail.motives ?? []) expect(m.bloqueadaPorNivel).toBe(false)
+  })
+
+  it('provas negativas: rejeita nó ausente/ciclo, skill obrigatória, reply vazio, flag circular, áudio fictício e NPC bloqueado', () => {
+    const mutate = (code: string, fn: (w: typeof world) => void) => {
+      const w = structuredClone(world)
+      fn(w)
+      expect(validateStoryletWorld(w, QUESTS, rpg, audioFiles()).some(e => e.code === code), code).toBe(true)
+    }
+    mutate('dialog-node-divergence', w => { delete w.cities.strasbourg.content.dialog.B1.roux_pago })
+    mutate('choice-next-missing', w => { w.cities.strasbourg.content.dialog.A1.roux_oi.choices[0].next = 'ausente' })
+    mutate('node-no-reachable-exit', w => { w.cities.strasbourg.content.dialog.A1.roux_pago.choices[0].next = 'roux_oi' })
+    mutate('node-no-reachable-exit', w => { w.cities.strasbourg.content.dialog.A1.roux_pago.choices[0].skill = 'pechinchar' })
+    mutate('wrong-choice-no-reply', w => { w.cities.strasbourg.content.dialog.A1.roux_oi.choices.find(c => !c.ok)!.reply = [] })
+    mutate('orphan-flag', w => {
+      w.cities.strasbourg.content.dialog.A1.roux_oi.choices.push({ de: 'Secret', pt: 'Segredo', ok: true, info: true, if: 'sem-origem', set: ['sem-origem'] })
+      // Não aceitar uma flag produzida somente atrás da própria condição.
+      expect(worldProducedFlags(w, 'A1').strasbourg.has('sem-origem')).toBe(false)
+    })
+    mutate('orphan-flag', w => { w.cities.freiburg.content.storylets![0].conditions!.ifFlags = ['inexistente'] })
+    mutate('listening-without-audio', w => { w.cities.strasbourg.content.challenges![0].modalidade = 'escuta-identificar' })
+    mutate('npc-blocked', w => { w.cities.freiburg.content.npcs[0].at = { x: 2, z: -8 } })
+    const badQuest = structuredClone(QUESTS)
+    Reflect.deleteProperty(badQuest[0], 'bloqueadaPorNivel')
+    expect(validateStoryletWorld(world, badQuest, rpg, audioFiles()).some(e => e.code === 'cefr-lock-forbidden')).toBe(true)
+    const badKnowledge = structuredClone(CANONICAL_KNOWLEDGE)
+    badKnowledge.intents[0].referral.npcId = 'morador-inexistente'
+    expect(validateStoryletWorld(world, QUESTS, rpg, audioFiles(), badKnowledge).some(e => e.code === 'unknown-npc')).toBe(true)
+  })
+})
+
+describe('rede canônica #7: todos os moradores, todas as intenções e os três níveis', () => {
+  it('cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente', () => {
+    let comparisons = 0
+    for (const level of LEVELS) {
+      const flags = worldProducedFlags(world, level)
+      for (const intent of CANONICAL_KNOWLEDGE.intents) {
+        // Todos os produtores ativos, mais o estado inicial sem as intenções condicionais.
+        const local = [...flags[intent.city]]
+        for (const query of [intent.suggestedQuestion.pt, intent.suggestedQuestion.target]) {
+          const guide = askGuide(CANONICAL_KNOWLEDGE, intent.city, query, level, local)
+          expect(guide.intentId, `${intent.intentId}/${query}`).toBe(intent.intentId)
+          expect(guide.diaryEntry).toBeDefined()
+          for (const npc of Object.values(CANONICAL_KNOWLEDGE.npcs).filter(n => n.city === intent.city)) {
+            comparisons++
+            const ans = askNpc(CANONICAL_KNOWLEDGE, intent.city, npc.id, query, level, local)
+            expect(ans.intentId).toBe(guide.intentId)
+            expect(ans.known).toBe(intent.owners.includes(npc.id))
+            if (ans.known) {
+              expect(ans.factId).toBe(guide.factId)
+              expect(ans.canonicalFact).toEqual(guide.canonicalFact)
+              expect(ans.factData).toEqual(guide.factData)
+              expect(ans.reply.target).toContain(guide.reply.target)
+              expect(ans.reply.pt).toContain(guide.reply.pt)
+              expect(ans.diaryEntry).toBeDefined()
+            } else {
+              expect(ans.canonicalFact).toBeUndefined()
+              expect(ans.reply.target).toContain(npc.dontKnowLine[level].target)
+              expect(ans.reply.pt).toContain(npc.dontKnowLine[level].pt)
+              expect(ans.diaryEntry?.kind).toBe('encaminhamento')
+              if (ans.referral?.npcId) expect(worldNpcExists(world, ans.referral.city ?? intent.city, ans.referral.npcId)).toBe(true)
+              expect(ans.referral?.place).toBe(intent.referral.place)
+              expect(ans.clue).toBeUndefined()
+            }
+          }
+        }
+      }
+    }
+    expect(comparisons).toBe(948) // (14*9 + 8*4) * 3 níveis * 2 idiomas da pergunta
+  })
+
+  it('preços, duração, idiomas e frases de apoio do Guia correspondem às compras e ao trem reais', () => {
+    const fact = (id: string) => CANONICAL_KNOWLEDGE.intents.find(i => i.intentId === id)!.fact.data!
+    const shop = world.cities.freiburg.content.shop!
+    expect(fact('freiburg:padaria-precos')).toMatchObject({
+      brezelA1Cents: shop.A1.Brezel, brezelA2Cents: shop.A2.Brezel,
+      laugenstangeCents: shop.B1.Laugenstange, nusszopfCents: shop.B1.Nusszopf,
+    })
+    for (const level of LEVELS) {
+      const croissant = world.cities.strasbourg.content.dialog[level].roux_pago.choices.find(c => c.reward?.item === 'croissant')
+      expect(croissant?.cost).toBe(fact('strasbourg:boulangerie-roux').croissantCents)
+    }
+    for (const [id, intent] of [['freiburg', 'hauptbahnhof-trem'], ['strasbourg', 'gare-trem-freiburg']]) {
+      const rail = world.rails.find(r => r.a === id || r.b === id)!
+      expect(fact(`${id}:${intent}`)).toMatchObject({ minutes: rail.minutes, priceCents: rail.price })
+      expect(fact(`${id}:vocabulario-ajuda`)).toMatchObject(world.cities[id].content.helpers)
+    }
+    const metrics = cityDensityMetrics(world)
+    expect(metrics.freiburg).toMatchObject({ npcsUteis: 9, opcoesSimultaneas: 8 })
+    expect(metrics.strasbourg).toMatchObject({ npcsUteis: 4, opcoesSimultaneas: 4 })
+  })
+})
+
+describe('pureza e zero API paga em toda a árvore src/', () => {
+  it('núcleo sem dependências impuras, conteúdo somente dados/loaders puros; varredura também de JSON e testes para custos', () => {
+    const sourceFiles = files('src').filter(p => /\.(ts|tsx|js|mjs|json|css|html)$/.test(p))
+    expect(sourceFiles.length).toBeGreaterThan(40)
+    for (const path of sourceFiles) {
+      const source = readFileSync(path, 'utf8')
+      expect(paidReferences(source), relative('.', path)).toEqual([])
+      if (path.endsWith('.test.ts') || path.endsWith('.json')) continue
+      if (path.startsWith('src/core/')) expect(validateModuleBoundary(path, source, 'core'), path).toEqual([])
+      if (path.startsWith('src/content/')) expect(validateModuleBoundary(path, source, 'content'), path).toEqual([])
+    }
+  })
+
+  it('guardas rejeitam dependências de UI/render, rede e SDK externo, inclusive imports side-effect/multilinha', () => {
+    for (const source of [
+      "import '../render/scene.ts'",
+      "import {\n createHud\n} from '../ui/hud.ts'",
+      "export {x} from 'node:fs'",
+      "import 'three'",
+      "const sound = import('../audio.ts')",
+      `const x = ${['docu', 'ment'].join('')}.title`,
+      `const q = ${['fet', 'ch'].join('')}('local')`,
+    ]) {
+      expect(validateModuleBoundary('fixture', source, 'core'), source).not.toEqual([])
+      expect(validateModuleBoundary('fixture', source, 'content'), source).not.toEqual([])
+    }
+    for (const name of [['open','ai'], ['eleven','labs'], ['anthro','pic'], ['gem','ini']].map(p => p.join(''))) {
+      expect(paidReferences(`import sdk from '${name}'`)).toContain(name)
+    }
+    expect(validateModuleBoundary('fixture', "import raw from './data/test.json' with { type: 'json' }\nimport { loadCityPack, type CityPackJson } from '../core/storylets.ts'", 'content')).toEqual([])
+  })
+})

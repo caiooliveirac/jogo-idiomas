@@ -13,6 +13,12 @@ import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
 import { streetCamera } from './camera.ts'
 
+export interface SceneStats {
+  npcCount: number
+  meshCount: number
+  drawScope: string
+}
+
 export interface View {
   renderer: THREE.WebGLRenderer
   draw(g: Game, dt: number): void
@@ -22,6 +28,53 @@ export interface View {
   resize(): void
   pick(clientX: number, clientY: number): Vec | null
   project(p: Vec, y: number): { x: number; y: number; visible: boolean }
+  stats(): SceneStats
+}
+
+/** Estimativa determinística de entidades/meshes da cena (sem abrir navegador nem WebGL). */
+export function estimateSceneStats(map: MapData, city: CityContent, orderProps: readonly OrderSceneProp[] = []): SceneStats {
+  let meshCount = 1 // ground
+  if (map.street) meshCount += 1
+  for (const o of map.boxes) {
+    if (o.kind === 'barraca') {
+      meshCount += 6 // table + canopy + 4 poles
+    } else {
+      meshCount += buildingSolids(o).length + 1 // walls + roof/spire
+      if (o.kind === 'casa') {
+        meshCount += 1 // facade: um InstancedMesh, independentemente dos pavimentos
+      }
+      if (o.name === 'Bäckerei Hug') meshCount += 1 + 6 + 1 + 2 + 4 + 8 + 1 + 4 + 1
+      if (o.name === 'Historisches Kaufhaus') meshCount += 4
+    }
+  }
+  for (const p of map.props) {
+    if (p.kind === 'arvore' || p.kind === 'fonte') meshCount += 2
+    else if (p.kind === 'banco') meshCount += 3
+    else if (p.kind === 'grade') meshCount += 1
+  }
+  meshCount += (map.stations?.length ?? 0) * 3
+  for (const path of [map.water, map.branchOk, map.branchWrong]) {
+    meshCount += Math.max(0, path.length - 1) * 2
+  }
+  meshCount += 22 // person: 10 partes do tronco/cabeça e 12 dos membros
+  for (const n of city.npcs) {
+    meshCount += 22 + (n.apron ? 1 : 0) + (n.work ? 1 : 0)
+  }
+  if (city.lostItem) {
+    meshCount += map.anchors.clumps.length * 4
+    meshCount += 22 // Lena
+  }
+  for (const prop of orderProps) {
+    meshCount += (prop.propKind === 'estante' || prop.propKind === 'balcao' ? 4 : 2)
+      + (prop.sign && !prop.hasNpc ? 1 : 0)
+  }
+  meshCount += 2 // ring + marker (carried boat começa oculto)
+  const npcCount = city.npcs.length + (city.lostItem ? 1 : 0)
+  return {
+    npcCount,
+    meshCount,
+    drawScope: `${city.id}:${npcCount}npcs:${meshCount}meshes`,
+  }
 }
 
 function solidMesh(v: Solid, mat: THREE.Material) {
@@ -222,7 +275,7 @@ export function createView(
     const height = wallHeight(o)
     const g = new THREE.Group()
     if (o.kind === 'barraca') {
-      const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
+      const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a', roughness: 0.9 }))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
       const canopy = new THREE.Mesh(new THREE.BoxGeometry(o.w + 0.4, 0.15, o.d + 0.4), new THREE.MeshStandardMaterial({ color: o.color }))
       canopy.position.set(o.x, height, o.z); canopy.castShadow = true; g.add(canopy)
@@ -343,7 +396,7 @@ export function createView(
     p.rotation.y = Math.PI
     let bread: THREE.Mesh | null = null
     if (n.work) {
-      bread = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: '#b5702f' }))
+      bread = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: '#b5702f', roughness: 0.7 }))
       bread.scale.set(1.6, 0.8, 1); bread.position.set(0.3, 1.05, 0.35); p.add(bread)
     }
     scene.add(p)
@@ -351,10 +404,11 @@ export function createView(
   })
   if (city.lostItem) {
     const clumpMat = new THREE.MeshStandardMaterial({ color: '#7b8f3a', flatShading: true })
+    const leafGeo = new THREE.IcosahedronGeometry(0.16, 0)
     for (const c of map.anchors.clumps) {
       const x = map.anchors.lena.x + 4 - c
       for (let i = 0; i < 4; i++) {
-        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), clumpMat)
+        const leaf = new THREE.Mesh(leafGeo, clumpMat)
         leaf.position.set(x + (i - 1.5) * 0.18, 0.08, map.water[0].z + ((i % 2) - 0.5) * 0.25); scene.add(leaf)
       }
     }
@@ -407,6 +461,18 @@ export function createView(
     project(p, y) {
       const v = new THREE.Vector3(p.x, y, p.z).project(camera)
       return { x: (v.x + 1) / 2 * canvas.clientWidth, y: (1 - v.y) / 2 * canvas.clientHeight, visible: Math.abs(v.z) < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 }
+    },
+    stats() {
+      let meshCount = 0
+      scene.traverseVisible(obj => {
+        if ((obj as THREE.Mesh).isMesh) meshCount++
+      })
+      const npcCount = npcs.length + (city.lostItem ? 1 : 0)
+      return {
+        npcCount,
+        meshCount,
+        drawScope: `${city.id}:${npcCount}npcs:${meshCount}meshes`,
+      }
     },
     draw(g, dt) {
       const s = g.state

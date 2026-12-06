@@ -1,0 +1,289 @@
+{
+  "cityId": "freiburg",
+  "cityName": "Freiburg · Münsterplatz",
+  "opcoesSimultaneasTotal": 8,
+  "npcsInterativos": [
+    {
+      "id": "lena",
+      "name": "Lena",
+      "at": {
+        "x": 20,
+        "z": 9.4
+      },
+      "walkable": true,
+      "origem": "lostItem (barquinho + corrida)"
+    },
+    {
+      "id": "hug",
+      "name": "Frau Hug",
+      "role": "Padeira (Bäckerei Hug)",
+      "at": {
+        "x": -4,
+        "z": 14.7
+      },
+      "walkable": true,
+      "storylets": []
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas",
+      "role": "Vizinho do Bächle",
+      "at": {
+        "x": 9,
+        "z": 9.4
+      },
+      "walkable": true,
+      "storylets": [
+        "jonas-versao",
+        "jonas-amigo",
+        "jonas-reconciliar"
+      ]
+    },
+    {
+      "id": "hanna",
+      "name": "Hanna",
+      "role": "Feirante da Münsterplatz",
+      "at": {
+        "x": 6,
+        "z": 5.4
+      },
+      "walkable": true,
+      "storylets": [
+        "hanna-feira",
+        "hanna-cliente",
+        "hanna-retorno"
+      ]
+    },
+    {
+      "id": "opa",
+      "name": "Opa Schreiner",
+      "role": "Marceneiro (Werkstatt)",
+      "at": {
+        "x": 2,
+        "z": -16.5
+      },
+      "walkable": true,
+      "storylets": [
+        "opa-oficina",
+        "opa-artesao"
+      ]
+    },
+    {
+      "id": "klara",
+      "name": "Klara",
+      "role": "Guia cultural (Kaufhaus)",
+      "at": {
+        "x": -20,
+        "z": 12.8
+      },
+      "walkable": true,
+      "storylets": [
+        "klara-kaufhaus",
+        "klara-guia"
+      ]
+    },
+    {
+      "id": "lukas",
+      "name": "Lukas",
+      "role": "Comerciante (Kornhaus)",
+      "at": {
+        "x": -8,
+        "z": -17.5
+      },
+      "walkable": true,
+      "storylets": [
+        "lukas-comercio",
+        "lukas-parceiro",
+        "lukas-retorno"
+      ]
+    },
+    {
+      "id": "weber",
+      "name": "Herr Weber",
+      "role": "Livreiro (Buchhandlung Weber)",
+      "at": {
+        "x": 24,
+        "z": -4
+      },
+      "walkable": true,
+      "storylets": [
+        "weber-encomenda",
+        "weber-strasbourg"
+      ]
+    }
+  ],
+  "desafiosBasePreservados": 2,
+  "desafiosFreiburgCompleto": 9,
+  "questsFreiburg": 7,
+  "storyletsFreiburg": 15,
+  "travelLeadsFreiburg": [
+    {
+      "id": "lead-strasbourg-feira",
+      "toCity": "strasbourg",
+      "ifFlags": [
+        "hanna:feito"
+      ]
+    },
+    {
+      "id": "lead-strasbourg-livro-weber",
+      "toCity": "strasbourg",
+      "ifFlags": [
+        "pista:strasbourg-livro"
+      ]
+    }
+  ],
+  "acoesProfissao": [
+    {
+      "id": "lukas-avaliar-mel",
+      "kind": "avaliar",
+      "npcIds": [
+        "lukas"
+      ],
+      "jobs": [
+        "mercador"
+      ],
+      "skills": [
+        "avaliar"
+      ]
+    },
+    {
+      "id": "lukas-negociar-mel",
+      "kind": "negociar",
+      "npcIds": [
+        "lukas"
+      ],
+      "jobs": [
+        "mercador"
+      ],
+      "skills": [
+        "pechinchar"
+      ]
+    },
+    {
+      "id": "hanna-negociar-feira",
+      "kind": "negociar",
+      "npcIds": [
+        "hanna"
+      ],
+      "jobs": [
+        "mercador"
+      ],
+      "skills": [
+        "pechinchar"
+      ]
+    },
+    {
+      "id": "jonas-investigar-versoes",
+      "kind": "investigar",
+      "npcIds": [
+        "jonas"
+      ],
+      "jobs": [
+        "investigador"
+      ],
+      "skills": [
+        "versoes",
+        "contradicao"
+      ]
+    },
+    {
+      "id": "weber-investigar-livro",
+      "kind": "investigar",
+      "npcIds": [
+        "weber"
+      ],
+      "jobs": [
+        "investigador"
+      ],
+      "skills": [
+        "versoes",
+        "contradicao"
+      ]
+    },
+    {
+      "id": "opa-fabricar-vela",
+      "kind": "fabricar",
+      "npcIds": [
+        "opa"
+      ],
+      "jobs": [
+        "gastronomo",
+        "viajante"
+      ],
+      "skills": [
+        "ingredientes",
+        "receita"
+      ]
+    },
+    {
+      "id": "gastronomo-fabricar-pao-mel",
+      "kind": "fabricar",
+      "npcIds": [
+        "hug",
+        "hanna",
+        "lukas",
+        "opa"
+      ],
+      "jobs": [
+        "gastronomo",
+        "viajante"
+      ],
+      "skills": [
+        "ingredientes",
+        "receita"
+      ]
+    }
+  ],
+  "itensComUtilidade": [
+    "brezel",
+    "laugenstange",
+    "nusszopf",
+    "tuete",
+    "schiffle",
+    "lenda-baechle",
+    "croissant",
+    "honig",
+    "apfel",
+    "bilhete-trem",
+    "carta-weber",
+    "mel-floresta",
+    "vela-madeira",
+    "livro-alsacia",
+    "mapa-praca",
+    "pao-mel"
+  ],
+  "telemetriaDensidade": {
+    "cityId": "freiburg",
+    "cityName": "Freiburg · Münsterplatz",
+    "country": "Alemanha",
+    "idioma": "de",
+    "npcsUteis": 8,
+    "figurantes": 2,
+    "locaisNomeados": 11,
+    "desafios": 9,
+    "opcoesSimultaneas": 8,
+    "referenciaRegra9": {
+      "npcsUteis": {
+        "atual": 8,
+        "min": 12,
+        "max": 16,
+        "status": "abaixo",
+        "faltamParaMinimo": 4
+      },
+      "figurantes": {
+        "atual": 2,
+        "min": 2,
+        "max": 3,
+        "status": "na-faixa",
+        "faltamParaMinimo": 0
+      },
+      "locaisNomeados": {
+        "atual": 11,
+        "min": 6,
+        "max": 8,
+        "status": "acima",
+        "faltamParaMinimo": 0
+      }
+    }
+  }
+}

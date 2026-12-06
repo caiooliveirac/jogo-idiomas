@@ -24,7 +24,7 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 - **A1/A2/B1:** mapa, nós e enredo únicos; variar suporte (`gloss`, seta, visibilidade/velocidade) e complexidade. Errar nunca trava.
 
 ## 4. Inventário (legado e áudio)
-**Verificado:** 124 clipes no mundo, 105 no manifesto de Freiburg; só `hug-zjgggl.mp3` gravado. **Inacessível aqui:** repo antigo `idiomas` e vault `~/Idiomas/Idiomas` ([`vault-patch.md`](vault-patch.md)). \*Legado = `idiomas` (auditar no Mac/magalu).
+**Verificado:** 457 clipes no mundo e no manifesto; só `hug-zjgggl.mp3` gravado. **Inacessível aqui:** repo antigo `idiomas` e vault `~/Idiomas/Idiomas` ([`vault-patch.md`](vault-patch.md)). \*Legado = `idiomas` (auditar no Mac/magalu).
 
 |Item|Origem|Licença|Compat.?|Decisão|
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 |i+1|Krashen + legado\*|Aberta / \*|Sim|Aplicar em A1–B1; auditar \*|
 |FSRS|`ts-fsrs` + legado\*|MIT / \*|Sim|SM-2 reduzido em `vocab.ts`; auditar \*|
 |Recuperação ativa|Literatura + `sayFree`|Aberta / próp.|Sim|Peso pleno na evidência|
-|Cloze|Literatura + legado\*|Aberta / \*|Sim|Tipo no contrato; sem exercício nesta fatia|
+|Cloze|Literatura + legado\*|Aberta / \*|Sim|Lacuna guiada no diálogo de Lukas; teste isolado pendente|
 |Escuta|`audio.ts` + legado\*|Próp. / \*|Sim|MP3 local obrigatório; barco textual|
 |Leitura|`freiburg.ts` + legado\*|Próp. / \*|Sim|Diálogos/quests + toque léxico|
 |Escrita|`sayFree` + legado\*|Próp. / \*|Parcial|Texto em `sayFree` (≠ fala)|

@@ -1,0 +1,1838 @@
+{
+  "v": 1,
+  "cities": {
+    "freiburg": {
+      "id": "freiburg",
+      "name": "Freiburg · Münsterplatz",
+      "lang": "de",
+      "notUnderstood": {
+        "A1": {
+          "target": "Das verstehe ich leider nicht. Ich weiß dazu nichts.",
+          "pt": "Infelizmente não entendi isso. Não sei nada sobre esse assunto."
+        },
+        "A2": {
+          "target": "Tut mir leid, das verstehe ich nicht und ich will nichts erfinden.",
+          "pt": "Desculpe, não entendi isso e não quero inventar nada."
+        },
+        "B1": {
+          "target": "Entschuldigung, dazu habe ich keine verlässliche Information. Frag mich gern etwas anderes zur Stadt.",
+          "pt": "Desculpe, não tenho informação confiável sobre isso. Pode me perguntar outra coisa sobre a cidade."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "Frag {npc} bei {place}.",
+          "pt": "Pergunte a {npc} em {place}."
+        },
+        "A2": {
+          "target": "Am besten fragst du {npc} bei {place}.",
+          "pt": "O melhor é perguntar para {npc} em {place}."
+        },
+        "B1": {
+          "target": "Da kann dir {npc} bei {place} viel besser weiterhelfen.",
+          "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
+        }
+      }
+    },
+    "strasbourg": {
+      "id": "strasbourg",
+      "name": "Strasbourg · Place de la Cathédrale",
+      "lang": "fr",
+      "notUnderstood": {
+        "A1": {
+          "target": "Pardon, je ne comprends pas. Je ne sais pas.",
+          "pt": "Desculpe, não entendi. Não sei responder."
+        },
+        "A2": {
+          "target": "Désolé, je ne comprends pas cette question et je préfère ne rien inventer.",
+          "pt": "Desculpe, não entendi essa pergunta e prefiro não inventar nada."
+        },
+        "B1": {
+          "target": "Je suis désolé, je n’ai pas d’information fiable à ce sujet. Essayez plutôt une autre question sur la ville.",
+          "pt": "Sinto muito, não tenho informação confiável sobre isso. Tente outra pergunta sobre a cidade."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "Demande à {npc}, à {place}.",
+          "pt": "Pergunte para {npc}, em {place}."
+        },
+        "A2": {
+          "target": "Tu devrais demander à {npc}, près de {place}.",
+          "pt": "Você deveria perguntar para {npc}, perto de {place}."
+        },
+        "B1": {
+          "target": "Le mieux est de vous adresser à {npc}, du côté de {place}.",
+          "pt": "O melhor é falar com {npc}, ali em {place}."
+        }
+      }
+    }
+  },
+  "npcs": {
+    "lena": {
+      "id": "lena",
+      "name": "Lena",
+      "city": "freiburg",
+      "place": "Fischbrunnen",
+      "tone": "animada e direta",
+      "knownTopics": ["pessoa", "costume", "lugar", "preco"],
+      "knownIntents": [
+        "freiburg:padaria-precos",
+        "freiburg:baechle-lenda",
+        "freiburg:oficina-opa",
+        "freiburg:jonas-barcos",
+        "freiburg:orientacao-muenster-fischbrunnen",
+        "freiburg:padaria-cortesia"
+      ],
+      "intro": {
+        "A1": { "target": "Oh, das weiß ich!", "pt": "Ah, isso eu sei!" },
+        "A2": { "target": "Klar, das kenne ich gut!", "pt": "Claro, conheço bem isso!" },
+        "B1": { "target": "Klar, da kenne ich mich super aus!", "pt": "Claro, nisso eu me garanto!" }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Hmm, das weiß ich nicht.", "pt": "Hmm, isso eu não sei." },
+        "A2": { "target": "Ehrlich gesagt weiß ich das nicht genau.", "pt": "Pra falar a verdade, eu não sei isso direito." },
+        "B1": { "target": "Da bin ich überfragt, ich will dir keinen Quatsch erzählen.", "pt": "Aí você me pegou, não quero te falar bobagem." }
+      }
+    },
+    "hug": {
+      "id": "hug",
+      "name": "Frau Hug",
+      "city": "freiburg",
+      "place": "Bäckerei Hug",
+      "tone": "acolhedora e prática",
+      "knownTopics": ["preco", "lugar", "costume"],
+      "knownIntents": [
+        "freiburg:padaria-precos",
+        "freiburg:oficina-opa",
+        "freiburg:mercado-hanna",
+        "freiburg:vocabulario-ajuda",
+        "freiburg:padaria-cortesia"
+      ],
+      "intro": {
+        "A1": { "target": "Gern!", "pt": "Com prazer!" },
+        "A2": { "target": "Aber gern, ich erkläre es Ihnen.", "pt": "Mas com prazer, eu explico." },
+        "B1": { "target": "Natürlich, das sage ich Ihnen gern ganz genau.", "pt": "Claro, eu lhe digo isso com toda precisão." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Das weiß ich leider nicht.", "pt": "Infelizmente não sei isso." },
+        "A2": { "target": "Tut mir leid, damit kenne ich mich nicht aus.", "pt": "Desculpe, não entendo muito disso." },
+        "B1": { "target": "Da muss ich passen, ich stehe den ganzen Morgen hinter der Theke.", "pt": "Nisso vou ficar devendo, fico a manhã toda atrás do balcão." }
+      }
+    },
+    "jonas": {
+      "id": "jonas",
+      "name": "Jonas",
+      "city": "freiburg",
+      "place": "Bächle",
+      "tone": "curioso e brincalhão",
+      "knownTopics": ["pessoa", "pista"],
+      "knownIntents": [
+        "freiburg:jonas-barcos",
+        "freiburg:pista-jonas-versao"
+      ],
+      "intro": {
+        "A1": { "target": "Hey, hör zu!", "pt": "Ei, escuta!" },
+        "A2": { "target": "Na klar, ich war ja direkt dabei!", "pt": "Claro, eu estava bem ali!" },
+        "B1": { "target": "Warte, ich erzähle dir genau, wie es war!", "pt": "Espera, eu te conto direitinho como foi!" }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Keine Ahnung!", "pt": "Não faço ideia!" },
+        "A2": { "target": "Sorry, davon weiß ich echt nichts.", "pt": "Foi mal, disso eu não sei mesmo." },
+        "B1": { "target": "Keine Ahnung, ich kümmere mich meistens nur um die Boote im Bächle.", "pt": "Sem ideia, eu quase só cuido dos barquinhos no Bächle." }
+      }
+    },
+    "passant": {
+      "id": "passant",
+      "name": "Passante",
+      "city": "freiburg",
+      "place": "Rathaus",
+      "tone": "prestativo e observador",
+      "knownTopics": ["lugar", "costume", "viagem", "pista"],
+      "knownIntents": [
+        "freiburg:baechle-lenda",
+        "freiburg:kaufhaus",
+        "freiburg:kornhaus",
+        "freiburg:hauptbahnhof-trem",
+        "freiburg:vocabulario-ajuda",
+        "freiburg:orientacao-muenster-fischbrunnen",
+        "freiburg:pista-jonas-versao"
+      ],
+      "intro": {
+        "A1": { "target": "Ja, schau mal:", "pt": "Sim, olha só:" },
+        "A2": { "target": "Gern, ich gehe hier jeden Tag vorbei.", "pt": "Claro, eu passo aqui todo dia." },
+        "B1": { "target": "Da helfe ich gern, ich kenne den Platz wie meine Westentasche.", "pt": "Ajudo com prazer, conheço a praça como a palma da mão." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Tut mir leid, ich weiß es nicht.", "pt": "Desculpe, eu não sei." },
+        "A2": { "target": "Das weiß ich leider nicht genau.", "pt": "Infelizmente não sei isso ao certo." },
+        "B1": { "target": "Dazu kann ich leider nichts Sicheres sagen.", "pt": "Sobre isso infelizmente não posso afirmar nada com certeza." }
+      }
+    },
+    "hanna": {
+      "id": "hanna",
+      "name": "Hanna",
+      "city": "freiburg",
+      "place": "Marktstand",
+      "tone": "calorosa e energética",
+      "knownTopics": ["preco", "profissao", "lugar"],
+      "knownIntents": [
+        "freiburg:mercado-hanna",
+        "freiburg:profissoes",
+        "freiburg:orientacao-muenster-fischbrunnen"
+      ],
+      "intro": {
+        "A1": { "target": "Hallo! Ja!", "pt": "Olá! Sim!" },
+        "A2": { "target": "Komm her, ich sage es dir gern!", "pt": "Chega mais, eu te conto com prazer!" },
+        "B1": { "target": "Immer gern, auf dem Markt bekommt man so einiges mit!", "pt": "Sempre com prazer, na feira a gente fica sabendo de muita coisa!" }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Oh, das weiß ich nicht.", "pt": "Ah, isso eu não sei." },
+        "A2": { "target": "Tut mir leid, da kenne ich mich nicht aus.", "pt": "Desculpe, nisso não sei ajudar." },
+        "B1": { "target": "Da kann ich dir leider nichts Genaues sagen, mein Kopf steckt voller Gemüse und Blumen.", "pt": "Nisso não consigo te dar certeza, minha cabeça está cheia de legumes e flores." }
+      }
+    },
+    "opa": {
+      "id": "opa",
+      "name": "Opa",
+      "city": "freiburg",
+      "place": "Werkstatt",
+      "tone": "calmo e experiente",
+      "knownTopics": ["lugar", "profissao", "pessoa"],
+      "knownIntents": [
+        "freiburg:oficina-opa",
+        "freiburg:profissoes",
+        "freiburg:jonas-barcos"
+      ],
+      "intro": {
+        "A1": { "target": "Ja, natürlich.", "pt": "Sim, claro." },
+        "A2": { "target": "Mit Ruhe, ich erkläre es dir.", "pt": "Com calma, eu te explico." },
+        "B1": { "target": "Gern, in der Werkstatt hat man Zeit für gute Fragen.", "pt": "Com prazer, na oficina a gente tem tempo para boas perguntas." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Hmm, das weiß ich nicht.", "pt": "Hmm, isso eu não sei." },
+        "A2": { "target": "Das ist nicht mein Gebiet.", "pt": "Essa não é a minha área." },
+        "B1": { "target": "Da muss ich ehrlich passen, ich bleibe lieber bei Holz und Hobel.", "pt": "Aí preciso ser sincero e passar a vez, fico melhor com madeira e plaina." }
+      }
+    },
+    "klara": {
+      "id": "klara",
+      "name": "Klara",
+      "city": "freiburg",
+      "place": "Historisches Kaufhaus",
+      "tone": "detalhista e culta",
+      "knownTopics": ["lugar", "costume", "viagem"],
+      "knownIntents": [
+        "freiburg:baechle-lenda",
+        "freiburg:kaufhaus",
+        "freiburg:kornhaus",
+        "freiburg:livraria-weber-strasbourg",
+        "freiburg:vocabulario-ajuda",
+        "freiburg:orientacao-muenster-fischbrunnen"
+      ],
+      "intro": {
+        "A1": { "target": "Gute Frage!", "pt": "Boa pergunta!" },
+        "A2": { "target": "Das erzähle ich sehr gern.", "pt": "Conto isso com muito prazer." },
+        "B1": { "target": "Sehr gern, das gehört zu den wichtigsten Details rund um den Platz.", "pt": "Com muito prazer, isso faz parte dos detalhes mais importantes da praça." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Das weiß ich leider nicht.", "pt": "Infelizmente não sei isso." },
+        "A2": { "target": "Das kann ich leider nicht sicher beantworten.", "pt": "Infelizmente não posso responder isso com segurança." },
+        "B1": { "target": "Da möchte ich nicht raten, das liegt außerhalb meines Bereichs.", "pt": "Prefiro não chutar, isso foge da minha área." }
+      }
+    },
+    "lukas": {
+      "id": "lukas",
+      "name": "Lukas",
+      "city": "freiburg",
+      "place": "Kornhaus",
+      "tone": "organizado e solícito",
+      "knownTopics": ["lugar", "profissao", "viagem", "preco"],
+      "knownIntents": [
+        "freiburg:kaufhaus",
+        "freiburg:kornhaus",
+        "freiburg:mercado-hanna",
+        "freiburg:hauptbahnhof-trem",
+        "freiburg:profissoes"
+      ],
+      "intro": {
+        "A1": { "target": "Klar, gern!", "pt": "Claro, com prazer!" },
+        "A2": { "target": "Kein Problem, ich habe die Infos hier.", "pt": "Sem problema, tenho essas informações aqui." },
+        "B1": { "target": "Sehr gern, im Kornhaus behalten wir über solche Dinge den Überblick.", "pt": "Com prazer, no Kornhaus a gente mantém controle sobre essas coisas." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Das weiß ich nicht.", "pt": "Isso eu não sei." },
+        "A2": { "target": "Dazu habe ich leider keine Infos.", "pt": "Infelizmente não tenho informações sobre isso." },
+        "B1": { "target": "Das steht leider nicht auf meiner Liste, ich will nichts Falsches sagen.", "pt": "Isso infelizmente não está na minha lista, não quero dizer nada errado." }
+      }
+    },
+    "weber": {
+      "id": "weber",
+      "name": "Herr Weber",
+      "city": "freiburg",
+      "place": "Buchhandlung Weber",
+      "tone": "atencioso e literário",
+      "knownTopics": ["viagem", "pista", "profissao", "costume"],
+      "knownIntents": [
+        "freiburg:livraria-weber-strasbourg",
+        "freiburg:hauptbahnhof-trem",
+        "freiburg:profissoes",
+        "freiburg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": { "target": "Ach, ja!", "pt": "Ah, sim!" },
+        "A2": { "target": "Sehr gern, hören Sie zu.", "pt": "Com muito prazer, escute só." },
+        "B1": { "target": "Wunderbar, dass Sie danach fragen.", "pt": "Ótimo que você perguntou sobre isso." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Das weiß ich leider nicht.", "pt": "Infelizmente não sei isso." },
+        "A2": { "target": "Tut mir leid, darüber weiß ich nichts.", "pt": "Desculpe, não sei nada sobre isso." },
+        "B1": { "target": "Darüber steht leider nichts in meinen Büchern, ich muss passen.", "pt": "Infelizmente não há nada sobre isso nos meus livros, preciso passar a vez." }
+      }
+    },
+    "roux": {
+      "id": "roux",
+      "name": "Madame Roux",
+      "city": "strasbourg",
+      "place": "Boulangerie Roux",
+      "tone": "gentil e prática",
+      "knownTopics": ["preco", "lugar", "viagem", "pessoa"],
+      "knownIntents": [
+        "strasbourg:boulangerie-roux",
+        "strasbourg:henri-kammerzell",
+        "strasbourg:gare-trem-freiburg",
+        "strasbourg:cathedrale"
+      ],
+      "intro": {
+        "A1": { "target": "Oui, bien sûr !", "pt": "Sim, claro!" },
+        "A2": { "target": "Avec plaisir, écoutez :", "pt": "Com prazer, escute:" },
+        "B1": { "target": "Mais bien sûr, je vous dis tout de suite.", "pt": "Mas é claro, eu lhe digo agora mesmo." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Désolée, je ne sais pas.", "pt": "Desculpe, eu não sei." },
+        "A2": { "target": "Je ne sais pas exactement, désolée.", "pt": "Não sei exatamente, desculpe." },
+        "B1": { "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.", "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe." }
+      }
+    },
+    "henri": {
+      "id": "henri",
+      "name": "Henri",
+      "city": "strasbourg",
+      "place": "Maison Kammerzell",
+      "tone": "erudito e cordial",
+      "knownTopics": ["pessoa", "lugar", "pista", "costume", "preco"],
+      "knownIntents": [
+        "strasbourg:boulangerie-roux",
+        "strasbourg:henri-kammerzell",
+        "strasbourg:cathedrale",
+        "strasbourg:rio-ill-musica",
+        "strasbourg:encomenda-livro-freiburg",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:encomenda-confirmada"
+      ],
+      "intro": {
+        "A1": { "target": "Ah, oui !", "pt": "Ah, sim!" },
+        "A2": { "target": "Volontiers, je connais bien ce sujet.", "pt": "Com gosto, conheço bem esse assunto." },
+        "B1": { "target": "Avec grand plaisir, vous frappez à la bonne porte.", "pt": "Com grande prazer, você bateu na porta certa." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Je ne sais pas, pardon.", "pt": "Não sei, perdão." },
+        "A2": { "target": "Pardon, ce n’est pas mon domaine.", "pt": "Perdão, essa não é a minha área." },
+        "B1": { "target": "Je ne voudrais rien inventer : je n’ai pas cette information sous la main.", "pt": "Eu não gostaria de inventar nada: não tenho essa informação comigo." }
+      }
+    },
+    "camille": {
+      "id": "camille",
+      "name": "Camille",
+      "city": "strasbourg",
+      "place": "Gare",
+      "tone": "objetiva e prestativa",
+      "knownTopics": ["viagem", "lugar", "pista", "costume"],
+      "knownIntents": [
+        "strasbourg:gare-trem-freiburg",
+        "strasbourg:cathedrale",
+        "strasbourg:encomenda-livro-freiburg",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": { "target": "Oui, voilà :", "pt": "Sim, aqui está:" },
+        "A2": { "target": "Bien sûr, je peux vous renseigner.", "pt": "Claro, posso lhe informar." },
+        "B1": { "target": "Tout à fait, voici l’information exacte.", "pt": "Com certeza, aqui está a informação exata." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Je ne sais pas.", "pt": "Eu não sei." },
+        "A2": { "target": "Désolée, je ne connais pas cette réponse.", "pt": "Desculpe, não sei essa resposta." },
+        "B1": { "target": "Je ne dispose pas de cette information à la gare, mieux vaut vérifier ailleurs.", "pt": "Não tenho essa informação aqui na estação, melhor confirmar em outro lugar." }
+      }
+    },
+    "theo": {
+      "id": "theo",
+      "name": "Théo",
+      "city": "strasbourg",
+      "place": "Quai de l’Ill",
+      "tone": "descontraído e poético",
+      "knownTopics": ["costume", "lugar", "pessoa"],
+      "knownIntents": [
+        "strasbourg:henri-kammerzell",
+        "strasbourg:cathedrale",
+        "strasbourg:rio-ill-musica",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": { "target": "Hé, oui !", "pt": "Ei, sim!" },
+        "A2": { "target": "Bien sûr, écoute ça :", "pt": "Claro, escuta só:" },
+        "B1": { "target": "Avec plaisir, au bord de l’eau on apprend vite la ville.", "pt": "Com prazer, à beira da água a gente aprende rápido a cidade." }
+      },
+      "dontKnowLine": {
+        "A1": { "target": "Oups, je ne sais pas.", "pt": "Opa, não sei." },
+        "A2": { "target": "Franchement, je ne sais pas trop.", "pt": "Sinceramente, não sei bem." },
+        "B1": { "target": "Je sèche complètement là-dessus, je préfère te diriger vers quelqu’un qui sait.", "pt": "Nisso estou totalmente por fora, prefiro te encaminhar para quem sabe." }
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": "freiburg:padaria-precos",
+      "city": "freiburg",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "Was kostet eine Brezel in der Bäckerei Hug?",
+        "pt": "Quanto custa um pretzel na Bäckerei Hug?"
+      },
+      "aliases": {
+        "pt": [
+          "padaria",
+          "padaria hug",
+          "preco da padaria",
+          "precos da padaria",
+          "quanto custa o pretzel",
+          "quanto custa a brezel",
+          "onde fica a padaria",
+          "frau hug",
+          "laugenstange",
+          "nusszopf",
+          "saquinho",
+          "pao"
+        ],
+        "de": [
+          "bäckerei",
+          "baeckerei",
+          "bäckerei hug",
+          "was kostet eine brezel",
+          "wie viel kostet die brezel",
+          "brezel preis",
+          "laugenstange",
+          "nusszopf",
+          "papiertüte",
+          "wo ist die bäckerei"
+        ],
+        "fr": [
+          "boulangerie hug",
+          "prix bretzel",
+          "combien coute le bretzel",
+          "ou est la boulangerie"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:padaria-precos",
+        "data": {
+          "brezelA1Cents": 100,
+          "brezelA2Cents": 120,
+          "laugenstangeCents": 140,
+          "nusszopfCents": 230,
+          "plasticBagCents": 10,
+          "place": "Bäckerei Hug"
+        },
+        "text": {
+          "A1": {
+            "target": "Die Bäckerei Hug ist im Süden am Platz. Normalerweise kostet eine Brezel 1 Euro. Die Papiertüte ist gratis.",
+            "pt": "A Bäckerei Hug fica ao sul da praça. O preço normal do pretzel é 1 euro. O saquinho de papel é grátis."
+          },
+          "A2": {
+            "target": "Die Bäckerei Hug liegt südlich auf dem Münsterplatz. Regulär kostet eine Brezel 1,20 Euro, und die Papiertüte kostet nichts.",
+            "pt": "A Bäckerei Hug fica no lado sul da Münsterplatz. O preço normal do pretzel é 1,20 euro, e o saquinho de papel não custa nada."
+          },
+          "B1": {
+            "target": "In der Bäckerei Hug am Südrand des Münsterplatzes sind Brezeln früh ausverkauft; regulär kostet eine Laugenstange 1,40 Euro, Nusszopf 2,30 Euro. Papiertüten sind umsonst; Plastik kostet 10 Cent.",
+            "pt": "Na Bäckerei Hug, na borda sul da Münsterplatz, os pretzels acabam cedo; no preço normal, uma Laugenstange custa 1,40 euro, o Nusszopf custa 2,30 euros. Saquinhos de papel são grátis e plástico custa 10 centavos."
+          }
+        }
+      },
+      "owners": ["hug", "lena"],
+      "referral": {
+        "npcId": "hug",
+        "npcName": "Frau Hug",
+        "place": "Bäckerei Hug"
+      }
+    },
+    {
+      "intentId": "freiburg:baechle-lenda",
+      "city": "freiburg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Was ist die Legende vom Bächle?",
+        "pt": "Qual é a lenda do Bächle?"
+      },
+      "aliases": {
+        "pt": [
+          "baechle",
+          "bachle",
+          "lenda do baechle",
+          "canal de agua",
+          "pisar na agua",
+          "pisar no baechle",
+          "casar em freiburg"
+        ],
+        "de": [
+          "bächle",
+          "baechle",
+          "legende",
+          "bächle legende",
+          "ins bächle treten",
+          "heiraten in freiburg",
+          "wasserkanal"
+        ],
+        "fr": [
+          "legende du baechle",
+          "canal eau freiburg",
+          "marcher dans le baechle"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:baechle-lenda",
+        "data": {
+          "place": "Bächle"
+        },
+        "text": {
+          "A1": {
+            "target": "Das Bächle ist der kleine Wasserkanal. Wer ins Bächle tritt, heiratet in Freiburg!",
+            "pt": "O Bächle é o pequeno canal de água. Quem pisa no Bächle casa em Freiburg!"
+          },
+          "A2": {
+            "target": "Die Bächle fließen über den Platz bis zum Martinstor. Die Legende sagt: Wer hineintritt, heiratet jemanden aus Freiburg!",
+            "pt": "Os Bächle correm pela praça até o Martinstor. A lenda diz: quem pisa dentro casa com alguém de Freiburg!"
+          },
+          "B1": {
+            "target": "Die Freiburger Bächle ziehen sich durch die Altstadt bis zum Gitter am Martinstor. Nach der bekannten Legende heiratet jeder, der aus Versehen ins Bächle tritt, eine Freiburgerin oder einen Freiburger.",
+            "pt": "Os Bächle de Freiburg cortam o centro histórico até a grade no Martinstor. Segundo a famosa lenda, quem pisa por acidente no Bächle casa com uma freiburguesa ou um freiburguês."
+          }
+        }
+      },
+      "owners": ["passant", "lena", "klara"],
+      "referral": {
+        "npcId": "passant",
+        "npcName": "Passante",
+        "place": "Rathaus"
+      },
+      "unlocksClue": {
+        "id": "fato:freiburg-lenda-baechle",
+        "kind": "fato",
+        "title": "A lenda do Bächle",
+        "detail": "Quem pisa nos canais Bächle, segundo a tradição local, acaba casando com alguém de Freiburg.",
+        "place": "Bächle"
+      }
+    },
+    {
+      "intentId": "freiburg:oficina-opa",
+      "city": "freiburg",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Wo ist die Werkstatt von Opa?",
+        "pt": "Onde fica a oficina do Opa?"
+      },
+      "aliases": {
+        "pt": [
+          "opa",
+          "avo da lena",
+          "oficina do opa",
+          "marceneiro",
+          "quem faz os barcos",
+          "quem construiu o barco",
+          "madeira"
+        ],
+        "de": [
+          "opa",
+          "werkstatt",
+          "opas werkstatt",
+          "wo ist opa",
+          "schreiner",
+          "wer baut die boote",
+          "wer hat das boot gebaut",
+          "holzboot"
+        ],
+        "fr": [
+          "atelier du grand pere",
+          "menuisier",
+          "ou est opa",
+          "qui fabrique les bateaux"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:oficina-opa",
+        "data": {
+          "place": "Werkstatt",
+          "npcId": "opa"
+        },
+        "text": {
+          "A1": {
+            "target": "Opa ist Schreiner. Seine Werkstatt ist hinter dem Münster. Er baut Holzboote.",
+            "pt": "O Opa é marceneiro. A oficina dele fica atrás do Münster. Ele faz barquinhos de madeira."
+          },
+          "A2": {
+            "target": "Lenas Opa ist Schreiner und hat seine Werkstatt gleich hinter dem Münster. Dort baut und repariert er die kleinen Boote.",
+            "pt": "O avô da Lena é marceneiro e tem sua oficina logo atrás do Münster. Lá ele constrói e conserta os barquinhos."
+          },
+          "B1": {
+            "target": "Opa führt eine kleine Schreinerei direkt hinter dem Münster. Neben Möbeln fertigt und repariert er aus Holz auch die berühmten Bächle-Schiffle.",
+            "pt": "O Opa mantém uma pequena marcenaria logo atrás do Münster. Além de móveis, ele fabrica e conserta em madeira os famosos Schiffle do Bächle."
+          }
+        }
+      },
+      "owners": ["opa", "lena", "hug"],
+      "referral": {
+        "npcId": "opa",
+        "npcName": "Opa",
+        "place": "Werkstatt"
+      },
+      "unlocksClue": {
+        "id": "npc:freiburg-oficina-opa",
+        "kind": "npc",
+        "title": "Oficina de marcenaria do Opa",
+        "detail": "Opa trabalha atrás do Münster fazendo móveis e barquinhos de madeira (Schiffle).",
+        "npcId": "opa",
+        "place": "Werkstatt"
+      }
+    },
+    {
+      "intentId": "freiburg:kaufhaus",
+      "city": "freiburg",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Was ist das Historische Kaufhaus?",
+        "pt": "O que é o Historisches Kaufhaus?"
+      },
+      "aliases": {
+        "pt": [
+          "kaufhaus",
+          "historisches kaufhaus",
+          "predio vermelho",
+          "casa vermelha",
+          "klara",
+          "onde fica a klara"
+        ],
+        "de": [
+          "kaufhaus",
+          "historisches kaufhaus",
+          "rotes gebäude",
+          "rotes gebaeude",
+          "klara",
+          "wo ist das kaufhaus"
+        ],
+        "fr": [
+          "kaufhaus",
+          "batiment rouge",
+          "maison des marchands"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:kaufhaus",
+        "data": {
+          "place": "Historisches Kaufhaus",
+          "npcId": "klara"
+        },
+        "text": {
+          "A1": {
+            "target": "Das Historische Kaufhaus ist das rote Haus im Süden neben der Bäckerei Hug. Dort triffst du Klara.",
+            "pt": "O Historisches Kaufhaus é a casa vermelha ao sul, ao lado da Bäckerei Hug. Lá você encontra a Klara."
+          },
+          "A2": {
+            "target": "Das rote Historische Kaufhaus steht südlich am Platz neben der Bäckerei Hug. Klara kennt seine Geschichte und es ist das Ziel beim Bächle-Rennen.",
+            "pt": "O Historisches Kaufhaus vermelho fica ao sul da praça, ao lado da Bäckerei Hug. Klara conhece sua história e ele é a linha de chegada na corrida do Bächle."
+          },
+          "B1": {
+            "target": "Das dunkelrote Historische Kaufhaus am Südrand des Münsterplatzes war früher das Zentrum für Handel und Zoll. Heute erklärt Klara dort die Stadtgeschichte, und das Bächle-Rennen endet genau vor seiner Fassade.",
+            "pt": "O Historisches Kaufhaus vermelho-escuro na borda sul da Münsterplatz foi antigamente centro de comércio e alfândega. Hoje Klara explica ali a história da cidade, e a corrida no Bächle termina bem diante de sua fachada."
+          }
+        }
+      },
+      "owners": ["klara", "passant", "lukas"],
+      "referral": {
+        "npcId": "klara",
+        "npcName": "Klara",
+        "place": "Historisches Kaufhaus"
+      }
+    },
+    {
+      "intentId": "freiburg:kornhaus",
+      "city": "freiburg",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Wo ist das Kornhaus?",
+        "pt": "Onde fica o Kornhaus?"
+      },
+      "aliases": {
+        "pt": [
+          "kornhaus",
+          "celeiro",
+          "lukas",
+          "lado norte",
+          "onde fica o kornhaus",
+          "onde fica o lukas"
+        ],
+        "de": [
+          "kornhaus",
+          "wo ist das kornhaus",
+          "lukas",
+          "norden am platz"
+        ],
+        "fr": [
+          "kornhaus",
+          "grenier a ble",
+          "ou est le kornhaus"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:kornhaus",
+        "data": {
+          "place": "Kornhaus",
+          "npcId": "lukas"
+        },
+        "text": {
+          "A1": {
+            "target": "Das Kornhaus ist im Norden, gegenüber vom Münster. Dort arbeitet Lukas.",
+            "pt": "O Kornhaus fica ao norte, em frente ao Münster. Lá trabalha o Lukas."
+          },
+          "A2": {
+            "target": "Das Kornhaus liegt an der Nordseite des Münsterplatzes. Lukas organisiert dort Infos zu Markt und Berufen.",
+            "pt": "O Kornhaus fica no lado norte da Münsterplatz. Lukas organiza ali informações sobre a feira e as profissões."
+          },
+          "B1": {
+            "target": "Das alte Kornhaus an der Nordseite des Platzes diente früher als Getreidelager. Heute ist es ein Treffpunkt für Veranstaltungen, und Lukas kennt dort alle Ansprechpartner rund um Berufe und Markt.",
+            "pt": "O antigo Kornhaus no lado norte da praça servia antes como armazém de grãos. Hoje é ponto de encontro para eventos, e Lukas conhece ali todos os contatos sobre profissões e feira."
+          }
+        }
+      },
+      "owners": ["lukas", "passant", "klara"],
+      "referral": {
+        "npcId": "lukas",
+        "npcName": "Lukas",
+        "place": "Kornhaus"
+      }
+    },
+    {
+      "intentId": "freiburg:mercado-hanna",
+      "city": "freiburg",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "Was verkauft Hanna auf dem Markt?",
+        "pt": "O que a Hanna vende na feira?"
+      },
+      "aliases": {
+        "pt": [
+          "hanna",
+          "mercado",
+          "feira",
+          "barraca",
+          "frutas",
+          "mel",
+          "macas",
+          "barraca da hanna",
+          "comprar frutas"
+        ],
+        "de": [
+          "hanna",
+          "markt",
+          "marktstand",
+          "obst",
+          "honig",
+          "apfel",
+          "äpfel",
+          "was verkauft hanna",
+          "münstermarkt"
+        ],
+        "fr": [
+          "marche hanna",
+          "miel pommes",
+          "stand du marche"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:mercado-hanna",
+        "data": {
+          "place": "Marktstand",
+          "npcId": "hanna"
+        },
+        "text": {
+          "A1": {
+            "target": "Hanna hat einen Stand auf dem Münsterplatz. Sie verkauft Honig und Äpfel.",
+            "pt": "Hanna tem uma barraca na Münsterplatz. Ela vende mel e maçãs."
+          },
+          "A2": {
+            "target": "Hanna bietet an ihrem Marktstand Schwarzwaldhonig und frische Äpfel an.",
+            "pt": "Hanna oferece mel da Floresta Negra e maçãs frescas na sua barraca."
+          },
+          "B1": {
+            "target": "Am gelben Stand auf dem Münsterplatz verkauft Hanna regionalen Schwarzwaldhonig und Äpfel; freundliche Kundschaft kann einen Rabatt bekommen.",
+            "pt": "Na barraca amarela da Münsterplatz, Hanna vende mel regional da Floresta Negra e maçãs; clientes corteses podem obter desconto."
+          }
+        }
+      },
+      "owners": ["hanna", "hug", "lukas"],
+      "referral": {
+        "npcId": "hanna",
+        "npcName": "Hanna",
+        "place": "Marktstand"
+      }
+    },
+    {
+      "intentId": "freiburg:livraria-weber-strasbourg",
+      "city": "freiburg",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "Welches Buch sucht Herr Weber in Strasbourg?",
+        "pt": "Qual livro o Herr Weber procura em Strasbourg?"
+      },
+      "aliases": {
+        "pt": [
+          "weber",
+          "herr weber",
+          "livraria",
+          "livro",
+          "livro raro",
+          "pista de strasbourg",
+          "motivo para ir a strasbourg",
+          "encomenda de livro",
+          "livreiro henri"
+        ],
+        "de": [
+          "weber",
+          "herr weber",
+          "buchhandlung",
+          "buchhandlung weber",
+          "buch",
+          "altes buch",
+          "strasbourg buch",
+          "straßburg buch",
+          "henri"
+        ],
+        "fr": [
+          "librairie weber",
+          "livre strasbourg",
+          "commande de livre",
+          "bouquiniste henri"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:livraria-weber-strasbourg",
+        "data": {
+          "place": "Buchhandlung Weber",
+          "targetCity": "strasbourg",
+          "contactNpc": "henri"
+        },
+        "text": {
+          "A1": {
+            "target": "Herr Weber hat ein altes Buch in Strasbourg bestellt. Henri an der Maison Kammerzell ist sein Kontakt.",
+            "pt": "Herr Weber encomendou um livro antigo em Strasbourg. O contato dele é Henri, na Maison Kammerzell."
+          },
+          "A2": {
+            "target": "Herr Weber sucht eine Chronik aus dem Elsass. Falls die Bestellung noch offen ist, hält Henri das Buch an der Maison Kammerzell bereit.",
+            "pt": "Herr Weber encomendou uma crônica da Alsácia. Se a entrega ainda estiver pendente, Henri guarda o livro na Maison Kammerzell."
+          },
+          "B1": {
+            "target": "Herr Weber hat eine seltene Ausgabe zur Rheinbrücke und zum Elsass bei Henri in Strasbourg reserviert. Solange die Lieferung offen ist, geht die Suche an der Maison Kammerzell weiter.",
+            "pt": "Herr Weber reservou uma edição rara sobre a ponte do Reno e a Alsácia com Henri, em Strasbourg. Enquanto a entrega estiver pendente, a busca continua na Maison Kammerzell."
+          }
+        }
+      },
+      "owners": ["weber", "klara"],
+      "referral": {
+        "npcId": "weber",
+        "npcName": "Herr Weber",
+        "place": "Buchhandlung Weber"
+      },
+      "unlocksClue": {
+        "id": "pista:weber-strasbourg",
+        "ifFlag": "!pista:weber-entregue",
+        "kind": "viagem",
+        "title": "Livro raro para Herr Weber em Strasbourg",
+        "detail": "Procurar o livreiro Henri na Maison Kammerzell (Strasbourg) pelo livro antigo sobre a Alsácia e a ponte do Reno.",
+        "npcId": "henri",
+        "place": "Maison Kammerzell",
+        "targetCity": "strasbourg"
+      }
+    },
+    {
+      "intentId": "freiburg:hauptbahnhof-trem",
+      "city": "freiburg",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "Wo ist der Hauptbahnhof und wie fährt der Zug nach Strasbourg?",
+        "pt": "Onde fica a Hauptbahnhof e como ir de trem para Strasbourg?"
+      },
+      "aliases": {
+        "pt": [
+          "estacao",
+          "estacao de trem",
+          "trem",
+          "hauptbahnhof",
+          "viajar para strasbourg",
+          "ir para strasbourg",
+          "bilhete de trem",
+          "quanto custa o trem",
+          "passagem"
+        ],
+        "de": [
+          "hauptbahnhof",
+          "bahnhof",
+          "zug",
+          "zug nach strasbourg",
+          "zug nach straßburg",
+          "zugticket",
+          "fahrkarte",
+          "wo ist der bahnhof",
+          "wie lange fährt der zug"
+        ],
+        "fr": [
+          "gare de freiburg",
+          "train pour strasbourg",
+          "billet de train",
+          "prix du train"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:hauptbahnhof-trem",
+        "data": {
+          "place": "Hauptbahnhof",
+          "targetCity": "strasbourg",
+          "minutes": 80,
+          "priceCents": 1990
+        },
+        "text": {
+          "A1": {
+            "target": "Der Hauptbahnhof ist im Westen beim Rathaus. Der Zug nach Strasbourg dauert 80 Minuten und kostet 19,90 Euro.",
+            "pt": "A Hauptbahnhof fica a oeste, perto do Rathaus. O trem para Strasbourg leva 80 minutos e custa 19,90 euros."
+          },
+          "A2": {
+            "target": "Geh vom Münsterplatz nach Westen Richtung Rathaus zum Hauptbahnhof. Die Zugfahrt nach Strasbourg dauert 80 Minuten und das Ticket kostet 19,90 Euro.",
+            "pt": "Siga da Münsterplatz para oeste na direção do Rathaus até a Hauptbahnhof. A viagem de trem para Strasbourg dura 80 minutos e o bilhete custa 19,90 euros."
+          },
+          "B1": {
+            "target": "Der Hauptbahnhof liegt westlich des Platzes hinter dem Rathaus. Von dort fährt der Zug in 80 Minuten nach Strasbourg; die einfache Fahrkarte kostet 19,90 Euro.",
+            "pt": "A Hauptbahnhof fica a oeste da praça, depois do Rathaus. De lá o trem segue em 80 minutos até Strasbourg; o bilhete custa 19,90 euros."
+          }
+        }
+      },
+      "owners": ["passant", "weber", "lukas"],
+      "referral": {
+        "npcId": "passant",
+        "npcName": "Passante",
+        "place": "Rathaus"
+      },
+      "unlocksClue": {
+        "id": "viagem:freiburg-strasbourg-trem",
+        "kind": "viagem",
+        "title": "Trem Freiburg → Strasbourg",
+        "detail": "Saída pela Hauptbahnhof (oeste do Rathaus): 80 minutos de viagem, bilhete por € 19,90.",
+        "place": "Gare",
+        "targetCity": "strasbourg"
+      }
+    },
+    {
+      "intentId": "freiburg:profissoes",
+      "city": "freiburg",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "Wie kann ich meinen Beruf wechseln oder neue Fähigkeiten lernen?",
+        "pt": "Como posso aprender ou mudar de profissão?"
+      },
+      "aliases": {
+        "pt": [
+          "profissao",
+          "profissoes",
+          "mudar de profissao",
+          "aprender profissao",
+          "habilidades",
+          "skills",
+          "viajante",
+          "gastronomo",
+          "mercador",
+          "investigador",
+          "pechinchar"
+        ],
+        "de": [
+          "beruf",
+          "berufe",
+          "beruf wechseln",
+          "fähigkeiten",
+          "faehigkeiten",
+          "reisende",
+          "gastronom",
+          "händler",
+          "haendler",
+          "ermittler",
+          "feilschen"
+        ],
+        "fr": [
+          "metier",
+          "profession",
+          "changer de metier",
+          "competences"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:profissoes",
+        "data": {
+          "jobs": "viajante,gastronomo,mercador,investigador"
+        },
+        "text": {
+          "A1": {
+            "target": "Es gibt vier Berufe: Reisende, Gastronom, Händler und Ermittler. Du kannst deinen Beruf in deiner Übersicht wechseln.",
+            "pt": "Existem quatro profissões: Viajante, Gastrônomo, Mercador e Investigador. Você pode trocar de profissão na sua Ficha."
+          },
+          "A2": {
+            "target": "Du kannst jederzeit zwischen Reisende, Gastronom, Händler und Ermittler wechseln. Jeder Beruf öffnet eigene Aktionen wie Feilschen, Zutaten fragen oder Nachfragen.",
+            "pt": "Você pode alternar a qualquer hora entre Viajante, Gastrônomo, Mercador e Investigador. Cada profissão abre ações próprias como pechinchar, perguntar ingredientes ou investigar versões."
+          },
+          "B1": {
+            "target": "In deiner Charakterübersicht wählst du frei zwischen Reisende, Gastronom, Händler und Ermittler. Durch praktische Gespräche sammelst du Berufserfahrung und schaltest echte Handlungen wie Schätzen, Rezepte verstehen oder Widersprüche erkennen frei.",
+            "pt": "Na sua Ficha você escolhe livremente entre Viajante, Gastrônomo, Mercador e Investigador. Com conversas práticas você ganha experiência de ofício e libera ações reais como avaliar preços, entender receitas ou perceber contradições."
+          }
+        }
+      },
+      "owners": ["lukas", "opa", "hanna", "weber"],
+      "referral": {
+        "npcId": "lukas",
+        "npcName": "Lukas",
+        "place": "Kornhaus"
+      }
+    },
+    {
+      "intentId": "freiburg:jonas-barcos",
+      "city": "freiburg",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "Wer ist Jonas und welches Boot gehört ihm?",
+        "pt": "Quem é o Jonas e qual barco é dele?"
+      },
+      "aliases": {
+        "pt": [
+          "jonas",
+          "barco do jonas",
+          "barcos",
+          "barquinho",
+          "corrida de barcos",
+          "regata",
+          "barco vermelho",
+          "lena"
+        ],
+        "de": [
+          "jonas",
+          "boote",
+          "boot",
+          "schiffle",
+          "rennen",
+          "rotes boot",
+          "wer ist jonas",
+          "jonas boot"
+        ],
+        "fr": [
+          "jonas",
+          "bateaux",
+          "bateau rouge",
+          "course de bateaux"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:jonas-barcos",
+        "data": {
+          "npcId": "jonas",
+          "place": "Bächle"
+        },
+        "text": {
+          "A1": {
+            "target": "Jonas spielt mit Booten am Bächle. Lenas Boot ist rot, das andere Boot gehört Jonas.",
+            "pt": "Jonas brinca com barquinhos no Bächle. O barco da Lena é vermelho; o outro barco é do Jonas."
+          },
+          "A2": {
+            "target": "Jonas lässt oft Boote am Bächle fahren. Achtung beim Suchen: Lenas Boot ist rot mit weißem Segel, das andere gehört Jonas.",
+            "pt": "Jonas costuma soltar barquinhos no Bächle. Atenção ao procurar: o barco da Lena é vermelho com vela branca, o outro é do Jonas."
+          },
+          "B1": {
+            "target": "Jonas ist fast jeden Tag mit seinem Schiffle am Bächle unterwegs. Wenn Lenas rotes Schiffle mit dem weißen Segel wegschwimmt, verwechselt man es leicht mit seinem — und Lena vermutet sogar, dass er es geschubst hat.",
+            "pt": "Jonas está quase todo dia com seu Schiffle no Bächle. Quando o Schiffle vermelho de vela branca da Lena escapa, é fácil confundir com o dele — e Lena até suspeita que ele empurrou."
+          }
+        }
+      },
+      "owners": ["jonas", "lena", "opa"],
+      "referral": {
+        "npcId": "jonas",
+        "npcName": "Jonas",
+        "place": "Bächle"
+      }
+    },
+    {
+      "intentId": "freiburg:vocabulario-ajuda",
+      "city": "freiburg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Wie bitte ich auf Deutsch um Hilfe oder langsamer zu sprechen?",
+        "pt": "Como peço ajuda ou para falar mais devagar em alemão?"
+      },
+      "aliases": {
+        "pt": [
+          "vocabulario",
+          "ajuda",
+          "repetir",
+          "mais devagar",
+          "nao entendi",
+          "como pedir ajuda",
+          "salvar palavra",
+          "alemao"
+        ],
+        "de": [
+          "noch einmal",
+          "langsamer",
+          "hilfe",
+          "wortschatz",
+          "vokabeln",
+          "wie bitte",
+          "verstehe nicht"
+        ],
+        "fr": [
+          "vocabulaire allemand",
+          "repeter",
+          "plus lentement",
+          "aide langue"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:vocabulario-ajuda",
+        "data": {
+          "repeat": "Noch einmal, bitte.",
+          "slow": "Langsamer, bitte."
+        },
+        "text": {
+          "A1": {
+            "target": "Sag „Noch einmal, bitte.“ oder „Langsamer, bitte.“ Tippe auf Wörter, um sie zu speichern.",
+            "pt": "Diga „Noch einmal, bitte.“ (mais uma vez) ou „Langsamer, bitte.“ (mais devagar). Toque nas palavras para salvar."
+          },
+          "A2": {
+            "target": "Wenn jemand zu schnell spricht, helfen „Noch einmal, bitte.“ und „Langsamer, bitte.“ Jedes markierte Wort kannst du antippen und für deine Wiederholung speichern.",
+            "pt": "Se alguém falar rápido demais, ajudam „Noch einmal, bitte.“ e „Langsamer, bitte.“ Você pode tocar em cada palavra destacada e salvar para revisão."
+          },
+          "B1": {
+            "target": "Im Gespräch kannst du jederzeit „Noch einmal, bitte.“ oder „Langsamer, bitte.“ verwenden. Markierte Wörter lassen sich antippen und ohne Duplikate in deine Lernliste aufnehmen.",
+            "pt": "Na conversa você pode usar „Noch einmal, bitte.“ ou „Langsamer, bitte.“. As palavras destacadas podem ser tocadas, consultadas e salvas sem duplicatas."
+          }
+        }
+      },
+      "owners": ["weber", "klara", "hug", "passant"],
+      "referral": {
+        "npcId": "weber",
+        "npcName": "Herr Weber",
+        "place": "Buchhandlung Weber"
+      }
+    },
+    {
+      "intentId": "freiburg:orientacao-muenster-fischbrunnen",
+      "city": "freiburg",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Wie orientiere ich mich am Münsterplatz und beim Fischbrunnen?",
+        "pt": "Como me orientar na Münsterplatz e perto da Fischbrunnen?"
+      },
+      "aliases": {
+        "pt": [
+          "muenster",
+          "munster",
+          "munsterplatz",
+          "fischbrunnen",
+          "fonte",
+          "rathaus",
+          "martinstor",
+          "orientacao",
+          "onde estou",
+          "mapa da praca"
+        ],
+        "de": [
+          "münster",
+          "muenster",
+          "münsterplatz",
+          "fischbrunnen",
+          "rathaus",
+          "martinstor",
+          "orientierung",
+          "wo bin ich"
+        ],
+        "fr": [
+          "orientation place",
+          "fontaine fischbrunnen",
+          "cathedrale freiburg"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:orientacao-muenster-fischbrunnen",
+        "data": {
+          "place": "Münsterplatz"
+        },
+        "text": {
+          "A1": {
+            "target": "Das Münster ist in der Mitte. Im Osten ist der Fischbrunnen, im Westen das Rathaus, im Süden die Bäckerei Hug.",
+            "pt": "O Münster fica no centro. A leste está a Fischbrunnen, a oeste o Rathaus, ao sul a Bäckerei Hug."
+          },
+          "A2": {
+            "target": "Der Turm vom Münster hilft dir immer: Im Osten liegt der Fischbrunnen, im Norden das Kornhaus, im Süden Kaufhaus und Bäckerei Hug, und im Westen geht es zum Rathaus.",
+            "pt": "A torre do Münster sempre ajuda: a leste fica a Fischbrunnen, ao norte o Kornhaus, ao sul o Kaufhaus e a Bäckerei Hug, e a oeste segue para o Rathaus."
+          },
+          "B1": {
+            "target": "Nimm den Münsterturm als Kompass: östlich plätschert der Fischbrunnen, nördlich steht das Kornhaus, südlich liegen Kaufhaus, Bäckerei Hug und der Weg zum Martinstor, und westlich führen die Gassen Richtung Rathaus und Hauptbahnhof.",
+            "pt": "Use a torre do Münster como bússola: a leste corre a Fischbrunnen, ao norte fica o Kornhaus, ao sul estão o Kaufhaus, a Bäckerei Hug e o caminho ao Martinstor, e a oeste seguem as ruas rumo ao Rathaus e à Hauptbahnhof."
+          }
+        }
+      },
+      "owners": ["passant", "lena", "hanna", "klara"],
+      "referral": {
+        "npcId": "passant",
+        "npcName": "Passante",
+        "place": "Rathaus"
+      }
+    },
+    {
+      "intentId": "freiburg:padaria-cortesia",
+      "city": "freiburg",
+      "topic": "preco",
+      "ifFlag": "devolvido",
+      "suggestedQuestion": {
+        "target": "Bekomme ich bei Frau Hug etwas aufs Haus?",
+        "pt": "Tenho alguma cortesia na Bäckerei Hug depois de ajudar a Lena?"
+      },
+      "aliases": {
+        "pt": [
+          "cortesia",
+          "de graca",
+          "gratis",
+          "por conta da casa",
+          "desconto da lena",
+          "recompensa na padaria"
+        ],
+        "de": [
+          "gratis",
+          "aufs haus",
+          "umsonst",
+          "belohnung bäckerei",
+          "kostenlos brezel"
+        ],
+        "fr": [
+          "gratuit boulangerie",
+          "offert par la maison"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:padaria-cortesia",
+        "data": {
+          "free": true,
+          "place": "Bäckerei Hug"
+        },
+        "text": {
+          "A1": {
+            "target": "Du hast Lena geholfen! Wenn du noch nichts bestellt hast, ist die Brezel gratis.",
+            "pt": "Você ajudou a Lena! Se ainda não fez o pedido, o pretzel é de graça."
+          },
+          "A2": {
+            "target": "Weil du Lenas Boot gerettet hast, geht dein erstes Gebäck aufs Haus, sofern du noch nicht bestellt hast.",
+            "pt": "Como você salvou o barco da Lena, o primeiro pão é por conta da casa, se ainda não fez o pedido."
+          },
+          "B1": {
+            "target": "Frau Hug bedankt sich für die Rettung des Schiffles: Wenn deine erste Bestellung noch aussteht, geht sie aufs Haus.",
+            "pt": "Frau Hug agradece pelo resgate do Schiffle: se o primeiro pedido ainda não foi feito, ele é por conta da casa."
+          }
+        }
+      },
+      "owners": ["hug", "lena"],
+      "referral": {
+        "npcId": "hug",
+        "npcName": "Frau Hug",
+        "place": "Bäckerei Hug"
+      }
+    },
+    {
+      "intentId": "freiburg:pista-jonas-versao",
+      "city": "freiburg",
+      "topic": "pista",
+      "ifFlag": "pista:jonas",
+      "suggestedQuestion": {
+        "target": "Hat Jonas wirklich Lenas Boot geschubst?",
+        "pt": "O Jonas empurrou mesmo o barco da Lena?"
+      },
+      "aliases": {
+        "pt": [
+          "quem empurrou o barco",
+          "jonas empurrou",
+          "versao do jonas",
+          "o que aconteceu com o barco",
+          "vento ou jonas"
+        ],
+        "de": [
+          "hat jonas geschubst",
+          "jonas geschubst",
+          "was ist passiert",
+          "wind oder jonas",
+          "version von jonas"
+        ],
+        "fr": [
+          "jonas a pousse le bateau",
+          "qui a pousse le bateau"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:pista-jonas-versao",
+        "data": {
+          "npcId": "jonas",
+          "place": "Bächle"
+        },
+        "text": {
+          "A1": {
+            "target": "Jonas sagt: Der Wind war stark. Sein Boot ist blau, Lenas Boot ist rot. Frag ihn am Bächle.",
+            "pt": "Jonas diz: o vento estava forte. O barco dele é azul e o da Lena é vermelho. Pergunte a ele no Bächle."
+          },
+          "A2": {
+            "target": "Jonas sagt, eine Windböe hat Lenas rotes Boot losgerissen. Sein eigenes blaues Boot blieb am Rand.",
+            "pt": "Jonas diz que uma rajada de vento soltou o barco vermelho da Lena. O próprio barco azul ficou na margem."
+          },
+          "B1": {
+            "target": "Jonas bestreitet, das Schiffle geschubst zu haben; seiner Aussage nach hat eine kräftige Windböe am Fischbrunnen Lenas rotes Boot losgerissen.",
+            "pt": "Jonas nega ter empurrado o Schiffle; segundo sua versão, uma rajada forte na Fischbrunnen soltou o barco vermelho da Lena."
+          }
+        }
+      },
+      "owners": ["jonas", "passant"],
+      "referral": {
+        "npcId": "jonas",
+        "npcName": "Jonas",
+        "place": "Bächle"
+      },
+      "unlocksClue": {
+        "id": "pista:freiburg-versao-jonas",
+        "kind": "pista",
+        "title": "A versão do Jonas sobre o barco",
+        "detail": "Segundo Jonas, uma rajada de vento soltou o barco vermelho da Lena; o barco azul dele ficou na margem.",
+        "npcId": "jonas",
+        "place": "Bächle"
+      }
+    },
+    {
+      "intentId": "strasbourg:boulangerie-roux",
+      "city": "strasbourg",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "Combien coûte un croissant à la Boulangerie Roux ?",
+        "pt": "Quanto custa um croissant na Boulangerie Roux?"
+      },
+      "aliases": {
+        "pt": [
+          "padaria",
+          "boulangerie",
+          "madame roux",
+          "roux",
+          "croissant",
+          "quanto custa o croissant",
+          "pain au chocolat",
+          "preco do croissant"
+        ],
+        "de": [
+          "bäckerei roux",
+          "croissant preis",
+          "was kostet ein croissant"
+        ],
+        "fr": [
+          "boulangerie",
+          "boulangerie roux",
+          "madame roux",
+          "croissant",
+          "combien coute un croissant",
+          "prix croissant",
+          "pain au chocolat"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:boulangerie-roux",
+        "data": {
+          "croissantCents": 120,
+          "place": "Boulangerie Roux"
+        },
+        "text": {
+          "A1": {
+            "target": "La Boulangerie Roux est sur la place. Un croissant coûte 1,20 euro.",
+            "pt": "A Boulangerie Roux fica na praça. Um croissant custa 1,20 euro."
+          },
+          "A2": {
+            "target": "Chez Madame Roux, sur la Place de la Cathédrale, le croissant frais coûte 1,20 euro. Les pains au chocolat partent très vite le matin.",
+            "pt": "Na banca da Madame Roux, na Place de la Cathédrale, o croissant fresco custa 1,20 euro. Os pains au chocolat acabam bem rápido pela manhã."
+          },
+          "B1": {
+            "target": "À la Boulangerie Roux, juste à côté de la Maison Kammerzell, les croissants sortent chauds du four pour 1,20 euro, mais il faut venir tôt si vous voulez un pain au chocolat.",
+            "pt": "Na Boulangerie Roux, bem ao lado da Maison Kammerzell, os croissants saem quentes do forno por 1,20 euro, mas é preciso chegar cedo se quiser um pain au chocolat."
+          }
+        }
+      },
+      "owners": ["roux", "henri"],
+      "referral": {
+        "npcId": "roux",
+        "npcName": "Madame Roux",
+        "place": "Boulangerie Roux"
+      }
+    },
+    {
+      "intentId": "strasbourg:henri-kammerzell",
+      "city": "strasbourg",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "Où trouver Henri près de la Maison Kammerzell ?",
+        "pt": "Onde encontrar o livreiro Henri na Maison Kammerzell?"
+      },
+      "aliases": {
+        "pt": [
+          "henri",
+          "livreiro",
+          "bouquiniste",
+          "maison kammerzell",
+          "kammerzell",
+          "casa de enxaimel",
+          "livros antigos"
+        ],
+        "de": [
+          "henri",
+          "buchhändler strasbourg",
+          "maison kammerzell",
+          "kammerzell"
+        ],
+        "fr": [
+          "henri",
+          "bouquiniste",
+          "maison kammerzell",
+          "kammerzell",
+          "ou est henri",
+          "livres anciens"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:henri-kammerzell",
+        "data": {
+          "npcId": "henri",
+          "place": "Maison Kammerzell"
+        },
+        "text": {
+          "A1": {
+            "target": "Henri est bouquiniste à la Maison Kammerzell, sur la place de la Cathédrale.",
+            "pt": "Henri é livreiro de usados na Maison Kammerzell, na praça da Catedral."
+          },
+          "A2": {
+            "target": "Tu trouves Henri devant la Maison Kammerzell, la grande maison à colombages sur la place. Il connaît très bien les livres anciens.",
+            "pt": "Você encontra o Henri diante da Maison Kammerzell, a grande casa de enxaimel na praça. Ele conhece muito bem livros antigos."
+          },
+          "B1": {
+            "target": "Henri tient son étal de bouquiniste contre la célèbre Maison Kammerzell, reconnaissable à ses boiseries sculptées. C’est la meilleure personne pour les ouvrages rares et l’histoire alsacienne.",
+            "pt": "Henri mantém sua banca de bouquiniste junto à famosa Maison Kammerzell, reconhecível pelos entalhes em madeira. É a melhor pessoa para obras raras e história da Alsácia."
+          }
+        }
+      },
+      "owners": ["henri", "roux", "theo"],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Maison Kammerzell"
+      }
+    },
+    {
+      "intentId": "strasbourg:gare-trem-freiburg",
+      "city": "strasbourg",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "Où est la Gare pour retourner à Fribourg en train ?",
+        "pt": "Onde fica a Gare e o trem de volta a Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "gare",
+          "estacao",
+          "estacao de trem",
+          "camille",
+          "trem para freiburg",
+          "voltar para freiburg",
+          "bilhete",
+          "passagem"
+        ],
+        "de": [
+          "bahnhof strasbourg",
+          "zug nach freiburg",
+          "zurück nach freiburg",
+          "camille"
+        ],
+        "fr": [
+          "gare",
+          "ou est la gare",
+          "train pour fribourg",
+          "train freiburg",
+          "retourner a fribourg",
+          "camille",
+          "billet de train"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:gare-trem-freiburg",
+        "data": {
+          "place": "Gare",
+          "npcId": "camille",
+          "targetCity": "freiburg",
+          "minutes": 80,
+          "priceCents": 1990
+        },
+        "text": {
+          "A1": {
+            "target": "La Gare est à l’ouest de la place. Camille aide les voyageurs. Le train pour Fribourg dure 80 minutes et coûte 19,90 euros.",
+            "pt": "A Gare fica a oeste da praça. Camille ajuda os viajantes. O trem para Freiburg leva 80 minutos e custa 19,90 euros."
+          },
+          "A2": {
+            "target": "La Gare se trouve à l’ouest de la Place de la Cathédrale, où travaille Camille. Le train retour vers Fribourg met 80 minutes pour 19,90 euros.",
+            "pt": "A Gare fica a oeste da Place de la Cathédrale, onde trabalha Camille. O trem de volta para Freiburg leva 80 minutos por 19,90 euros."
+          },
+          "B1": {
+            "target": "Pour rentrer à Fribourg, rejoignez la Gare à l’ouest de la place et parlez à Camille : la liaison directe dure 80 minutes et le billet coûte 19,90 euros.",
+            "pt": "Para voltar a Freiburg, siga até a Gare a oeste da praça e fale com Camille: a ligação leva 80 minutos e o bilhete custa 19,90 euros."
+          }
+        }
+      },
+      "owners": ["camille", "roux"],
+      "referral": {
+        "npcId": "camille",
+        "npcName": "Camille",
+        "place": "Gare"
+      },
+      "unlocksClue": {
+        "id": "viagem:strasbourg-freiburg-trem",
+        "kind": "viagem",
+        "title": "Trem de volta Strasbourg → Freiburg",
+        "detail": "Camille orienta na Gare (a oeste da praça): 80 minutos de trem de volta a Freiburg, € 19,90.",
+        "place": "Hauptbahnhof",
+        "targetCity": "freiburg"
+      }
+    },
+    {
+      "intentId": "strasbourg:cathedrale",
+      "city": "strasbourg",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Que faut-il savoir sur la Cathédrale de Strasbourg ?",
+        "pt": "O que vale saber sobre a Cathédrale de Strasbourg?"
+      },
+      "aliases": {
+        "pt": [
+          "catedral",
+          "cathedrale",
+          "igreja",
+          "relogio astronomico",
+          "arenito rosa",
+          "torre"
+        ],
+        "de": [
+          "kathedrale",
+          "münster strasbourg",
+          "astronomische uhr"
+        ],
+        "fr": [
+          "cathedrale",
+          "cathédrale",
+          "horloge astronomique",
+          "gres rose",
+          "tour de la cathedrale"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:cathedrale",
+        "data": {
+          "place": "Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "La Cathédrale est au centre de la place. Elle est en pierre rose et a une grande tour.",
+            "pt": "A Cathédrale fica no centro da praça. Ela é de pedra rosa e tem uma grande torre."
+          },
+          "A2": {
+            "target": "La Cathédrale de Strasbourg, en grès rose, domine le centre de la place. À l’intérieur, son horloge astronomique est très célèbre.",
+            "pt": "A Cathédrale de Strasbourg, de arenito rosa, domina o centro da praça. Lá dentro, seu relógio astronômico é muito famoso."
+          },
+          "B1": {
+            "target": "Bâtie en grès rose des Vosges, la Cathédrale de Strasbourg se reconnaît à sa flèche unique et à son horloge astronomique ; elle sert aussi de point de repère pour toute la vieille ville.",
+            "pt": "Construída em arenito rosa dos Vosges, a Cathédrale de Strasbourg se reconhece pela torre única e pelo relógio astronômico; ela também serve de referência para todo o centro histórico."
+          }
+        }
+      },
+      "owners": ["henri", "theo", "camille", "roux"],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Cathédrale"
+      }
+    },
+    {
+      "intentId": "strasbourg:rio-ill-musica",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Où est la rivière l’Ill et qui joue de la musique là-bas ?",
+        "pt": "Onde fica o rio l’Ill e a música do Théo?"
+      },
+      "aliases": {
+        "pt": [
+          "rio",
+          "ill",
+          "rio ill",
+          "theo",
+          "musica",
+          "musico",
+          "beira do rio"
+        ],
+        "de": [
+          "fluss ill",
+          "theo",
+          "musik am fluss"
+        ],
+        "fr": [
+          "ill",
+          "l ill",
+          "riviere ill",
+          "rivière",
+          "theo",
+          "théo",
+          "musique",
+          "musicien"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:rio-ill-musica",
+        "data": {
+          "npcId": "theo",
+          "place": "Quai de l’Ill"
+        },
+        "text": {
+          "A1": {
+            "target": "La rivière l’Ill est au sud de la place. Théo joue de la musique au bord de l’eau.",
+            "pt": "O rio l’Ill fica ao sul da praça. Théo toca música à beira da água."
+          },
+          "A2": {
+            "target": "En marchant vers le sud de la place, tu arrives au bord de l’Ill. Théo y joue de la musique et aime partager des expressions locales.",
+            "pt": "Caminhando para o sul da praça, você chega à margem do rio l’Ill. Théo toca música ali e gosta de compartilhar expressões locais."
+          },
+          "B1": {
+            "target": "Au sud de la Place de la Cathédrale coule l’Ill, la rivière qui entoure le centre historique. Théo s’y installe souvent avec son instrument et raconte les petites habitudes de Strasbourg.",
+            "pt": "Ao sul da Place de la Cathédrale corre o l’Ill, o rio que contorna o centro histórico. Théo costuma se instalar ali com seu instrumento e conta os pequenos costumes de Strasbourg."
+          }
+        }
+      },
+      "owners": ["theo", "henri"],
+      "referral": {
+        "npcId": "theo",
+        "npcName": "Théo",
+        "place": "Quai de l’Ill"
+      }
+    },
+    {
+      "intentId": "strasbourg:encomenda-livro-freiburg",
+      "city": "strasbourg",
+      "topic": "pista",
+      "suggestedQuestion": {
+        "target": "Où est le livre commandé depuis Fribourg ?",
+        "pt": "Onde está a encomenda do livro de Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "encomenda",
+          "livro de freiburg",
+          "livro do weber",
+          "encomenda do livro",
+          "ponte do reno",
+          "alsacia"
+        ],
+        "de": [
+          "buch bestellung",
+          "buch für weber",
+          "buch fuer weber",
+          "rheinbrücke buch"
+        ],
+        "fr": [
+          "commande",
+          "commande de livre",
+          "livre de fribourg",
+          "livre freiburg",
+          "livre pour weber",
+          "pont du rhin",
+          "alsace"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:encomenda-livro-freiburg",
+        "data": {
+          "npcId": "henri",
+          "place": "Maison Kammerzell",
+          "targetCity": "freiburg"
+        },
+        "text": {
+          "A1": {
+            "target": "Henri a réservé le livre de Herr Weber de Fribourg à la Maison Kammerzell.",
+            "pt": "Henri reservou o livro de Herr Weber de Freiburg na Maison Kammerzell."
+          },
+          "A2": {
+            "target": "La commande du livre sur l’Alsace vient de Herr Weber de Fribourg. Si elle est encore en cours, Henri garde l’exemplaire à la Maison Kammerzell.",
+            "pt": "A encomenda do livro sobre a Alsácia é de Herr Weber, em Freiburg. Se ainda estiver pendente, Henri guarda o exemplar na Maison Kammerzell."
+          },
+          "B1": {
+            "target": "Le livre ancien sur le pont du Rhin et l’Alsace a été réservé par Henri pour la Buchhandlung Weber de Fribourg. La livraison se fait avec son message.",
+            "pt": "O livro antigo sobre a ponte do Reno e a Alsácia foi reservado por Henri para a Buchhandlung Weber em Freiburg. A entrega é feita com o recado dele."
+          }
+        }
+      },
+      "owners": ["henri", "camille"],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Maison Kammerzell"
+      },
+      "unlocksClue": {
+        "id": "pista:strasbourg-encomenda-weber",
+        "ifFlag": "!pista:weber-entregue",
+        "kind": "pista",
+        "title": "Encomenda do livro de Freiburg",
+        "detail": "Henri guarda na Maison Kammerzell o livro antigo sobre a Alsácia encomendado por Herr Weber (Freiburg).",
+        "npcId": "weber",
+        "place": "Buchhandlung Weber",
+        "targetCity": "freiburg"
+      }
+    },
+    {
+      "intentId": "strasbourg:vocabulario-ajuda",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Comment demander de répéter ou parler plus lentement en français ?",
+        "pt": "Como pedir para repetir ou falar mais devagar em francês?"
+      },
+      "aliases": {
+        "pt": [
+          "vocabulario",
+          "ajuda",
+          "repetir",
+          "mais devagar",
+          "frances",
+          "como pedir ajuda em frances"
+        ],
+        "de": [
+          "französisch hilfe",
+          "langsamer auf französisch"
+        ],
+        "fr": [
+          "encore une fois",
+          "plus lentement",
+          "repeter",
+          "répéter",
+          "vocabulaire",
+          "aide francais"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:vocabulario-ajuda",
+        "data": {
+          "repeat": "Encore une fois, s’il vous plaît.",
+          "slow": "Plus lentement, s’il vous plaît."
+        },
+        "text": {
+          "A1": {
+            "target": "Dis « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »",
+            "pt": "Diga « Encore une fois, s’il vous plaît. » (mais uma vez) ou « Plus lentement, s’il vous plaît. » (mais devagar)."
+          },
+          "A2": {
+            "target": "Pour suivre sans stress, utilise « Encore une fois, s’il vous plaît. » et « Plus lentement, s’il vous plaît. », et touche les mots pour les garder dans ta liste.",
+            "pt": "Para acompanhar sem pressa, use « Encore une fois, s’il vous plaît. » e « Plus lentement, s’il vous plaît. », e toque nas palavras para guardar na sua lista."
+          },
+          "B1": {
+            "target": "N’hésite jamais à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : les mots surlignés peuvent être enregistrés dans ton profil de français.",
+            "pt": "Use « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: as palavras destacadas podem ser salvas no seu perfil de francês."
+          }
+        }
+      },
+      "owners": ["theo", "henri", "camille"],
+      "referral": {
+        "npcId": "theo",
+        "npcName": "Théo",
+        "place": "Quai de l’Ill"
+      }
+    },
+    {
+      "intentId": "strasbourg:encomenda-confirmada",
+      "city": "strasbourg",
+      "topic": "pista",
+      "ifFlag": "pista:weber",
+      "suggestedQuestion": {
+        "target": "Le paquet du livre pour Herr Weber est-il prêt ?",
+        "pt": "O pacote do livro para Herr Weber já está pronto?"
+      },
+      "aliases": {
+        "pt": [
+          "pacote pronto",
+          "retirar livro",
+          "levar livro para weber",
+          "confirmar encomenda"
+        ],
+        "de": [
+          "paket fertig",
+          "buch abholen weber"
+        ],
+        "fr": [
+          "paquet pret",
+          "paquet prêt",
+          "recuperer le livre",
+          "livre pret pour weber"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:encomenda-confirmada",
+        "data": {
+          "ready": true,
+          "targetCity": "freiburg",
+          "npcId": "henri",
+          "contactNpc": "weber",
+          "place": "Maison Kammerzell"
+        },
+        "text": {
+          "A1": {
+            "target": "Oui ! Le paquet de Herr Weber a été préparé à la Maison Kammerzell.",
+            "pt": "Sim! O pacote de Herr Weber foi preparado na Maison Kammerzell."
+          },
+          "A2": {
+            "target": "Avec la recommandation de Herr Weber, le livre a été emballé. S’il n’a pas encore été livré, prenez le message pour Fribourg.",
+            "pt": "Com a referência de Herr Weber, o livro foi embrulhado. Se ainda não foi entregue, leve o recado para Freiburg."
+          },
+          "B1": {
+            "target": "La référence de Herr Weber a permis de réserver et de protéger l’édition ancienne. Si la livraison reste à faire, elle se conclut à la Buchhandlung Weber de Fribourg.",
+            "pt": "A referência de Herr Weber permitiu reservar e proteger a edição antiga. Se a entrega estiver pendente, ela termina na Buchhandlung Weber em Freiburg."
+          }
+        }
+      },
+      "owners": ["henri"],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Maison Kammerzell"
+      },
+      "unlocksClue": {
+        "id": "pista:strasbourg-entrega-pronta",
+        "ifFlag": "!pista:weber-entregue",
+        "kind": "viagem",
+        "title": "Pacote pronto para devolver a Herr Weber",
+        "detail": "Henri confirmou que o livro antigo está embrulhado na Maison Kammerzell para levar a Herr Weber em Freiburg.",
+        "npcId": "weber",
+        "place": "Buchhandlung Weber",
+        "targetCity": "freiburg"
+      }
+    }
+  ]
+}

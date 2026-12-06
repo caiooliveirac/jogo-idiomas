@@ -7,13 +7,16 @@ import { newGame, step, choose, visibleChoices, useGloss, sayFree, saveWordInGam
 import { travel } from '../core/world.ts'
 import { review } from '../core/vocab.ts'
 import type { Level } from '../core/types.ts'
-import { captureMemory, loadSavedMemory, serializeSavedMemory, nextPendingChallenge, resetCityVisit, type SavedState, type ChoiceReason } from './pedagogia-bridge.ts'
+import {
+  captureMemory, challengeById, cityChallenges, cityProgressSummary, isChallengeDone,
+  loadSavedMemory, nextPendingChallenge, resetCityVisit, serializeSavedMemory,
+  type ChoiceReason, type SavedState,
+} from './pedagogia-bridge.ts'
 import { completedChallengeIds, newlyCompletedChallenges } from './hud.ts'
 import { memoryStorage } from './memoria.ts'
 import { isGameWorkerScope } from './cache.ts'
 import { scoreEvidence } from '../core/pedagogia.ts'
 import { renderForecastCard } from './missao.ts'
-import { cityChallenges, cityProgressSummary } from './pedagogia-bridge.ts'
 
 function open(mem: SavedState, city = 'freiburg', level: Level = 'A2') {
   const { content, map } = world.cities[city]
@@ -34,7 +37,7 @@ describe('auditoria issue 31', () => {
     [{}, 'freiburg-padaria-pedido'],
     [{ brezel: 1 }, 'corrida-baechle'],
     [{ laugenstange: 2, croissant: 1 }, 'corrida-baechle'],
-    [{ nusszopf: 1, schiffle: 1, croissant: 1 }, undefined],
+    [{ nusszopf: 1, schiffle: 1, croissant: 1 }, 'freiburg-jonas-versao'],
   ] as const)('migra save v2 com amizade e inventário %j sem criar crédito', (items, next) => {
     const mem = loadSavedMemory(JSON.stringify({ v: 2, lenaAmiga: true, visitas: 3,
       hero: { city: 'freiburg', items, xp: 50 }, profile: {}, vocab: { v: 1, entries: {} } }))
@@ -42,6 +45,7 @@ describe('auditoria issue 31', () => {
     const g = open(mem, 'freiburg', 'A1')
     expect(g.state.boat).toBe('devolvido')
     expect(nextPendingChallenge(g.city.id, g.state.flags)?.id).toBe(next)
+    if ('schiffle' in items) expect(isChallengeDone(challengeById('corrida-baechle')!, g.state.flags)).toBe(true)
     expect(g.state.evidence).toEqual([])
     expect(Object.values(g.state.profile.de).every(s => s.demonstrado === 0)).toBe(true)
     g.state.player = { ...g.state.lena }
@@ -49,7 +53,8 @@ describe('auditoria issue 31', () => {
     expect(g.state.node).not.toBe('lena_oi')
     if ('croissant' in items) {
       const fr = open(mem, 'strasbourg')
-      expect(nextPendingChallenge(fr.city.id, fr.state.flags)).toBeUndefined()
+      expect(isChallengeDone(challengeById('banca-roux')!, fr.state.flags)).toBe(true)
+      expect(nextPendingChallenge(fr.city.id, fr.state.flags)?.id).toBe('strasbourg-henri-livro')
       expect(fr.state.evidence).toEqual([])
     }
   })
@@ -65,7 +70,10 @@ describe('auditoria issue 31', () => {
     const next = reopen(mem, g)
     expect(next.state.flags).not.toContain(stage)
     expect(runBot(next, step).phase).toBe('fim')
-    expect(nextPendingChallenge(next.city.id, next.state.flags)).toBeUndefined()
+    for (const id of ['freiburg-barco-escuta', 'freiburg-padaria-pedido', 'corrida-baechle']) {
+      expect(isChallengeDone(challengeById(id)!, next.state.flags)).toBe(true)
+    }
+    expect(nextPendingChallenge(next.city.id, next.state.flags)?.id).toBe('freiburg-jonas-versao')
   })
   it('não transforma tentativa interrompida com glosa em produção autônoma ao trocar nível', () => {
     const mem = loadSavedMemory(null)
@@ -227,15 +235,24 @@ it('corrida recusada permanece encerrada e o cartão não força repetir', () =>
   until(g, () => g.state.node === 'lena_rennen')
   choose(g, visibleChoices(g).find(c => c.set?.includes('rennen:nein'))!)
   const next = reopen(mem, g)
-  expect(nextPendingChallenge(next.city.id, next.state.flags)).toBeUndefined()
+  expect(isChallengeDone(challengeById('corrida-baechle')!, next.state.flags)).toBe(true)
+  expect(nextPendingChallenge(next.city.id, next.state.flags)?.id).toBe('freiburg-jonas-versao')
   const seen = new Set(completedChallengeIds(next.city.id, next.state.flags))
   expect(newlyCompletedChallenges(next.city.id, next.state.flags, seen)).toEqual([])
   const all = cityChallenges(next.city.id)
-  const card = renderForecastCard({ challenge: all.at(-1)!, allChallenges: all, doneFlags: next.state.flags,
+  const card = renderForecastCard({ challenge: challengeById('corrida-baechle')!, allChallenges: all, doneFlags: next.state.flags,
     level: next.state.level, lexicon: next.city.lexicon, reason: 'interesse', highlighted: false,
     cityName: next.city.name, destinations: cityProgressSummary(next.city.id).destinations })
-  expect(card).toContain('data-missao-action="station"')
-  expect(card).toContain('data-missao-action="new-visit"')
+  expect(card).toContain('data-missao-action="evidence"')
+  expect(card).not.toContain('data-missao-action="start"')
+  // Ao concluir também todos os demais moradores, o cartão oferece estação e nova visita.
+  const allDoneFlags = [...new Set([...next.state.flags, ...all.flatMap(c => c.contexto.fimFlags?.[0] ? [c.contexto.fimFlags[0]] : [])])]
+  expect(nextPendingChallenge(next.city.id, allDoneFlags)).toBeUndefined()
+  const doneCard = renderForecastCard({ challenge: challengeById('corrida-baechle')!, allChallenges: all, doneFlags: allDoneFlags,
+    level: next.state.level, lexicon: next.city.lexicon, reason: 'interesse', highlighted: false,
+    cityName: next.city.name, destinations: cityProgressSummary(next.city.id).destinations })
+  expect(doneCard).toContain('data-missao-action="station"')
+  expect(doneCard).toContain('data-missao-action="new-visit"')
   next.state.player = { ...next.state.lena }
   step(next, 0.1)
   expect(next.state.node).toBeNull()
@@ -260,4 +277,34 @@ it('falha transitória de leitura não permite substituir o save desconhecido po
   const mem = storage.load()
   storage.save(mem)
   expect(setItem).not.toHaveBeenCalled()
+})
+
+it('resetCityVisit limpa progresso e world da cidade alvo sem perder Strasbourg, diário nem perfil (#18 + #21)', () => {
+  const mem = loadSavedMemory(null, 10_000)
+  const gf = newGame(world.cities.freiburg.content, world.cities.freiburg.map, 'A2', { freeExplore: true, now: 10_000 }, rpg)
+  gf.state.flags.push('devolvido', 'amiga', 'hanna:feito')
+  gf.state.boat = 'devolvido'
+  gf.state.completedStorylets.push('lena-barco', 'hanna-feira')
+  gf.state.npcMemory.hanna = { affinity: 2, tags: ['cortes'], priceDelta: -50, clues: [], completed: ['hanna-feira'], interactions: 1 }
+  captureMemory(mem, gf)
+  const gs = newGame(world.cities.strasbourg.content, world.cities.strasbourg.map, 'A2', { hero: mem.hero, freeExplore: true, now: 11_000 }, rpg)
+  gs.state.flags.push('roux')
+  gs.state.completedStorylets.push('roux-croissant')
+  captureMemory(mem, gs)
+
+  const fresh = resetCityVisit(mem, 'freiburg')
+  expect(fresh.progresso.freiburg).toBeUndefined()
+  expect(fresh.world?.freiburg).toBeUndefined()
+  expect(fresh.progresso.strasbourg?.flags).toContain('roux')
+  expect(fresh.world?.strasbourg?.completedStorylets).toContain('roux-croissant')
+  expect(fresh.lenaAmiga).toBe(true)
+
+  const reloaded = loadSavedMemory(serializeSavedMemory(fresh), 12_000)
+  const replay = newGame(world.cities.freiburg.content, world.cities.freiburg.map, 'A2', {
+    lenaAmiga: reloaded.lenaAmiga, hero: reloaded.hero, profile: reloaded.profile,
+    vocab: reloaded.vocab, progress: reloaded.progresso.freiburg, world: reloaded.world, freeExplore: true, now: 12_000,
+  }, rpg)
+  expect(replay.state.boat).toBe('antes')
+  expect(replay.state.flags).toEqual(['amiga'])
+  expect(replay.state.npcMemory).toEqual({})
 })

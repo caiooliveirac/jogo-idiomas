@@ -49,11 +49,11 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const st = res.cities.find(c => c.cityId === 'strasbourg')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(2) // Frau Hug + Lena
-    expect(fr!.figurantes).toBe(2) // Jonas + Passante
+    expect(fr!.npcsUteis).toBe(9) // 8 opções e Passante (conhecimento)
+    expect(fr!.figurantes).toBe(1) // Flanierer
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(1) // Madame Roux
+    expect(st!.npcsUteis).toBe(4) // Roux, Henri, Camille e Théo
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
@@ -75,7 +75,9 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     ch.modalidade = 'escuta-identificar'
     w.cities.freiburg.content.challenges = [...(w.cities.freiburg.content.challenges ?? []), ch]
 
-    const fail = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    const quests = cloneQuests()
+    quests.find(q => q.id === ch.contexto.quest)!.desafios.push(ch)
+    const fail = validateWorldContent(w, quests, rpg, { availableAudioFiles: realMp3Files() })
     expect(fail.ok).toBe(false)
     expect(fail.errors.some(e => e.code === 'listening-without-audio' && e.scope.includes('falsa-escuta'))).toBe(true)
 
@@ -88,7 +90,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
         for (const c of node.choices) for (const r of c.reply ?? []) if (r.pista) requiredMp3.add(`${clipId(r)}.mp3`)
       }
     }
-    const pass = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: requiredMp3 })
+    const pass = validateWorldContent(w, quests, rpg, { availableAudioFiles: requiredMp3 })
     expect(pass.errors.filter(e => e.code === 'listening-without-audio')).toEqual([])
     expect(pass.ok).toBe(true)
   })
@@ -138,7 +140,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
 
   it('bloqueia escolha ok:false sem reply de reformulação', () => {
     const w = cloneWorld()
-    w.cities.strasbourg.content.dialog.A1.roux_oi.choices[1].reply = []
+    w.cities.strasbourg.content.dialog.A1.roux_oi.choices.find(c => !c.ok)!.reply = []
     const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.ok).toBe(false)
     expect(res.errors.some(e => e.code === 'wrong-choice-no-reply')).toBe(true)

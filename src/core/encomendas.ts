@@ -1,14 +1,16 @@
 // Motor genérico de encomendas orientado a dados (sem DOM, three.js ou áudio).
 // Regras 2, 3, 4, 9 e 10: zero hardcoding de personagem ou ID de encomenda.
 // Suporta encomendas entre cidades (ex.: Freiburg ↔ Strasbourg) e na mesma cidade.
-import { award, TALK_RADIUS, type Game } from './game.ts'
+import { award, recordDialogCluesInDiary, TALK_RADIUS, type Game } from './game.ts'
 import { dist, isBlocked, type MapData } from './map.ts'
 import {
   applyEvidenceByLang, CHALLENGE_SCHEMA, normalizeOrderProgress, normalizeOrdersMap, ORDER_STAGES,
   type Assist, type ChallengeDef, type Evidence, type OrderProgress, type OrderStage,
 } from './pedagogia.ts'
+import { applyStoryletConsequences } from './storylets.ts'
+import { resolveDiaryEntry } from './diario.ts'
 import type { Reward, RpgCatalog } from './rpg.ts'
-import { LEVELS, type CityContent, type Level, type Vec, type Word } from './types.ts'
+import { LEVELS, type Choice, type CityContent, type Level, type Vec, type Word } from './types.ts'
 import { review, saveWord, type VocabEntry } from './vocab.ts'
 import type { WorldDef } from './world.ts'
 
@@ -268,8 +270,22 @@ function applyEvidenceToGame(g: Game, ev: Evidence) {
   g.state.memoryRevision++
 }
 
+// Ponte de integração #46: reutiliza a consequência já declarada pelo
+// morador quando o guard de unicidade identifica a mesma entrega. Não roda
+// um segundo diálogo nem registra uma evidência adicional.
+function compatibleChoice(g: Game, order: OrderDef, stage: 'clue' | 'counter' | 'return', effect: OrderStageEffect): Choice | undefined {
+  const point = order[`${stage}Point`]
+  const guard = effect.alreadyRewardedIfFlag
+  if (!guard || !point.npcId || g.city.id !== point.cityId) return
+  const nodes = g.city.storylets?.filter(st => st.npcId === point.npcId).flatMap(st => st.nodes ?? [st.entryNode]) ?? []
+  return nodes.flatMap(id => g.city.dialog[g.state.level][id]?.choices ?? []).find(choice =>
+    choice.ok && [...(choice.set ?? []), ...(choice.consequences?.setFlags ?? [])].includes(guard) &&
+    Boolean(choice.reward || choice.consequences?.reward))
+}
+
 function applyStageEffect(
   g: Game,
+  order: OrderDef,
   progress: OrderProgress,
   stageKey: 'clue' | 'counter' | 'return',
   effect?: OrderStageEffect,
@@ -278,7 +294,22 @@ function applyStageEffect(
   const alreadyFlagged = Boolean(effect.alreadyRewardedIfFlag && g.state.flags.includes(effect.alreadyRewardedIfFlag))
   let granted = false
   if (!progress.rewarded[stageKey] && !alreadyFlagged && effect.reward) {
-    award(g, effect.reward)
+    const choice = compatibleChoice(g, order, stageKey, effect)
+    const point = order[`${stageKey}Point`]
+    const reward = choice?.consequences?.reward ?? choice?.reward
+    award(g, { ...effect.reward, ...reward, ...((effect.reward.item || effect.reward.collect) ? {
+      provenance: reward?.provenance ?? { city: g.city.id, npc: point.npcId, story: order.title },
+    } : {}) })
+    if (choice) {
+      for (const f of choice.set ?? []) setFlag(g, f)
+      if (choice.consequences) {
+        applyStoryletConsequences(g.state, g.state.hero, g.rpg, {
+          ...choice, consequences: { ...choice.consequences, reward: undefined },
+        }, point.npcId)
+      }
+      recordDialogCluesInDiary(g, choice, point.npcId ?? null)
+      for (const clue of choice.consequences?.resolveClues ?? []) g.state.diary = resolveDiaryEntry(g.state.diary, clue)
+    }
     granted = true
   }
   progress.rewarded[stageKey] = true
@@ -756,7 +787,7 @@ export function startOrder(
   }
 
   g.state.orders[order.id] = prog
-  const rewardGranted = applyStageEffect(g, prog, 'clue', order.clueReward)
+  const rewardGranted = applyStageEffect(g, order, prog, 'clue', order.clueReward)
   g.state.memoryRevision++
 
   return {
@@ -1240,7 +1271,7 @@ export function chooseOption(
   delete prog.lastWrongOptionId
   prog.updatedAt = now
 
-  const rewardGranted = applyStageEffect(g, prog, 'counter', order.counterReward)
+  const rewardGranted = applyStageEffect(g, order, prog, 'counter', order.counterReward)
   logOnce(
     g,
     firstTry
@@ -1320,7 +1351,7 @@ export function confirmReturn(g: Game, order: OrderDef): ConfirmReturnResult {
   prog.stage = 'concluida'
   addUnique(prog.completedVariants, variant.id)
   prog.updatedAt = clock(g)
-  const rewardGranted = applyStageEffect(g, prog, 'return', order.returnReward)
+  const rewardGranted = applyStageEffect(g, order, prog, 'return', order.returnReward)
   logOnce(g, `Concluiu a encomenda "${order.title}" (${variant.summary}).`)
   g.state.memoryRevision++
 
