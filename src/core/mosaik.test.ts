@@ -106,3 +106,26 @@ describe.each(LEVELS)('Ich sehe was (%s)', level => {
     expect(g2.state.node).toBe('mosaik_traube')
   })
 })
+
+describe('opções de fala nas cenas do Jonas (pedido do Caio: mais de um jeito de responder)', () => {
+  const nos = ['jonas_kroko2', 'jonas_mosaik2', 'mosaik_schluessel', 'mosaik_buch', 'mosaik_traube']
+  it.each(LEVELS)('%s: cada nó tem erro, curiosidade e duas respostas certas com intenções diferentes', level => {
+    for (const id of nos) {
+      const no = freiburg.dialog[level][id]
+      expect(no.choices.filter(c => !c.ok).length, id).toBeGreaterThanOrEqual(1)
+      expect(no.choices.filter(c => c.ok && c.info).length, id).toBeGreaterThanOrEqual(1)
+      const validas = no.choices.filter(c => c.ok && !c.info)
+      expect(validas.length, id).toBeGreaterThanOrEqual(2)
+      expect(validas.every(c => c.producoes?.length), id).toBe(true)
+    }
+  })
+
+  it.each(LEVELS)('%s: a resposta brincalhona no chão também conta a figura', level => {
+    const g = jogo(level)
+    chegar(g, JONAS.at); certa(g)
+    chegar(g, SPOT('traube').at, 0)
+    const brincadeira = visibleChoices(g).filter(c => c.ok && !c.info)[1]
+    choose(g, brincadeira)
+    expect(g.state.flags).toContain('mosaik:traube')
+  })
+})
