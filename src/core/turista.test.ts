@@ -32,8 +32,8 @@ const lerProva = (): EncomendaDados => JSON.parse(readFileSync(provaPath, 'utf8'
 describe('turista do primeiro botão — varredura do mundo integrado', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
-  it('cobre os 16 NPCs de Freiburg e os 4 de Strasbourg nos 3 níveis sem regressão nem crédito autônomo', () => {
-    expect(resultados).toHaveLength(60)
+  it('cobre os 20 NPCs de Freiburg e os 5 de Strasbourg nos 3 níveis sem regressão nem crédito autônomo', () => {
+    expect(resultados).toHaveLength(75)
     expect(temRegressao(resultados)).toBe(false)
     expect(resultados.every(r => r.evidencia.demonstradoTotal === 0)).toBe(true)
 
@@ -48,13 +48,12 @@ describe('turista do primeiro botão — varredura do mundo integrado', () => {
     ]
     const strasbourgNpcs: ReadonlyArray<readonly [string, string]> = [
       ['roux', 'roux'],
-      ['henri', 'henri'],
       ['camille', 'camille'],
       ['theo', 'theo'],
     ]
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel'].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }
@@ -163,7 +162,7 @@ describe('cenários curados (segue-pista) e isolamento de gabarito', () => {
       expect(hug.evidencia.categoria).toBe('demonstrada')
       expect(hug.evidencia.demonstradoPorSkill.escrita).toBeGreaterThanOrEqual(2)
     }
-  })
+  }, 30_000) // simula o percurso inteiro (~4 s sozinho; com a VPS carregada passava de 5 s)
 
   it('auditarIsolamentoVisao detecta vazamento caso alguma propriedade de gabarito seja injetada', () => {
     const contaminado = {

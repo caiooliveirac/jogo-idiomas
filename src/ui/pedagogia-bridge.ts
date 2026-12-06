@@ -1,10 +1,12 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
+import { agoraJogo } from '../core/tempo.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, npcHasKnowledge, type Game } from '../core/game.ts'
 import { normalizeDiary } from '../core/diario.ts'
+import { captureCityInteriors, clearActiveCityInteriors, type SavedCityInteriors } from '../core/interiores.ts'
 import { destinations } from '../core/world.ts'
 import {
   migrate, saveV, sanitizeCityProgress, sanitizeTheoFlags, hasCityProgressData, normalizeOrdersMap,
@@ -20,6 +22,7 @@ import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
 export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
+export type { SavedCityInteriors }
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -267,6 +270,7 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   for (const n of g.city.npcs) {
     if (!npcIsInteractive(g.city, n)) continue
     const p = npcProgress(s, g.city, n.id)
+    if (n.if && !p.available && !p.done) continue
     const ch = chs.find(c => c.contexto.npc === n.id)
     out.push({
       npcId: n.id,
@@ -365,6 +369,16 @@ export function captureMemory(
   const orders = normalizeOrdersMap(g.state.orders)
   if (Object.keys(orders).length > 0) mem.orders = orders
   else delete mem.orders
+  mem.relogio = agoraJogo(g.state)
+  mem.ultimaSessao = g.state.clockBase + Math.round(g.state.t * 1000)
+  const cityInteriors = captureCityInteriors(g)
+  if (cityInteriors) {
+    mem.interiors ??= {}
+    mem.interiors[cityKey] = cityInteriors
+  } else if (mem.interiors) {
+    delete mem.interiors[cityKey]
+    if (Object.keys(mem.interiors).length === 0) delete mem.interiors
+  }
 }
 
 /**
@@ -377,13 +391,15 @@ export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const key = cityId.trim().toLowerCase()
   const previous = next.progresso[key]
   const prevWorld = next.world?.[key]
+  const memoria = Object.values(world.cities).find(c => c.content.id === key)?.content.memoria ?? []
+  const keepFlag = (f: string) => f.startsWith('pista:') || memoria.some(p => f.startsWith(p))
   const kept = [...new Set([
     ...sanitizeTheoFlags([
       ...(previous?.flags ?? []),
       ...(prevWorld?.flags ?? []),
     ]).filter(f => f === 'theo' || f.startsWith('theo:')),
-    ...(previous?.flags.filter(f => f.startsWith('pista:')) ?? []),
-    ...(prevWorld?.flags.filter(f => f.startsWith('pista:')) ?? []),
+    ...(previous?.flags.filter(keepFlag) ?? []),
+    ...(prevWorld?.flags.filter(keepFlag) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
   ])]
   const theoChallenges = new Set(['strasbourg-theo-bis', 'strasbourg-theo-musica'])
@@ -415,6 +431,12 @@ export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
       delete next.world[key]
     }
     if (Object.keys(next.world).length === 0) delete next.world
+  }
+  if (next.interiors?.[key]) {
+    const keptInterior = clearActiveCityInteriors(next.interiors[key])
+    if (keptInterior) next.interiors[key] = keptInterior
+    else delete next.interiors[key]
+    if (Object.keys(next.interiors).length === 0) delete next.interiors
   }
   return next
 }

@@ -1,0 +1,254 @@
+{
+ "FASNET_ITEMS": [
+  {
+   "id": "festival-orden",
+   "kind": "lembranca",
+   "nome": "Narrenorden",
+   "glosa": "medalha de Fasnet que um Narr dá a quem descobre quem ele é",
+   "origem": "weinstube",
+   "usos": [
+    "festival-fasnet"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "festival-plakette",
+   "kind": "lembranca",
+   "nome": "Fasnetplakette",
+   "glosa": "plaqueta da guilda: você desfilou na Fasnetmendig",
+   "origem": "zunft",
+   "usos": [],
+   "raridade": "incomum",
+   "unico": true
+  },
+  {
+   "id": "festival-kuechli",
+   "kind": "lembranca",
+   "nome": "Fasnetsküchli (Rezept)",
+   "glosa": "receita das Fasnetsküchli, rabiscada num guardanapo à meia-noite",
+   "origem": "weinstube",
+   "usos": [],
+   "raridade": "comum",
+   "unico": true
+  }
+ ],
+ "FASNET_LINES": [
+  {
+   "id": "festival-narr1",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "Narr de máscara sorridente, voz abafada pela madeira, rindo",
+   "nivel": {
+    "A0": {
+     "fala": "Narri! Ich gehe früh nach Hause. Um halb fünf klingelt mein Wecker. Morgens verkaufe ich Äpfel!",
+     "glosa": "\"Narri!\" Vou para casa cedo. Às quatro e meia toca o meu despertador. De manhã eu vendo maçãs!",
+     "ensina": [
+      "de.A1.fasnet",
+      "de.A1.quando"
+     ],
+     "pergunta": "Quem está atrás da máscara?",
+     "opcoes": [
+      "A Frau Yilmaz, a feirante",
+      "O Herr Brandt, o antiquário",
+      "A Frau Sommer, a relojoeira"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: acorda às 4h30 e vende maçãs de manhã (\"Morgens verkaufe ich Äpfel\"): é a feirante.",
+      "O antiquário não acorda às 4h30 nem vende maçãs.",
+      "A relojoeira conserta relógios; quem vende maçãs na feira é a Frau Yilmaz."
+     ]
+    },
+    "B1": {
+     "fala": "Narri! Na, kennst du mich nicht? Aber jetzt muss ich los: Um halb fünf klingelt mein Wecker, und die Äpfel stellen sich nicht von allein auf den Stand.",
+     "glosa": "\"Narri!\" E aí, não me reconhece? Mas agora tenho que ir: às quatro e meia toca meu despertador, e as maçãs não se arrumam sozinhas na banca.",
+     "ensina": [
+      "de.A1.fasnet"
+     ],
+     "pergunta": "Quem está atrás da máscara?",
+     "opcoes": [
+      "A Frau Yilmaz, a feirante",
+      "O Herr Brandt, o antiquário",
+      "A Frau Keller, a vizinha"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: despertador às 4h30 e maçãs na banca (\"Stand\"): a feirante.",
+      "O antiquário abre às 10h e não tem banca de maçãs.",
+      "A Frau Keller passeia com a Luna; banca de maçãs é da Frau Yilmaz."
+     ]
+    }
+   }
+  },
+  {
+   "id": "festival-narr2",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "Narr de nariz comprido, mexendo num relógio de bolso imaginário",
+   "nivel": {
+    "A0": {
+     "fala": "Narro! Am Montag ist mein Laden zu. Dann suche ich alte Sachen auf dem Markt. Ich liebe alte Sachen!",
+     "glosa": "\"Narro!\" Na segunda minha loja fica fechada. Aí eu procuro coisas velhas na feira. Eu adoro coisas velhas!",
+     "ensina": [
+      "de.A1.fasnet"
+     ],
+     "pergunta": "Quem está atrás da máscara?",
+     "opcoes": [
+      "O Herr Brandt, o antiquário",
+      "A Frau Yilmaz, a feirante",
+      "A Frau Keller, a vizinha"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: loja fechada na segunda e paixão por coisas velhas: o antiquário.",
+      "A feirante trabalha na feira; não fecha loja na segunda.",
+      "A Frau Keller não tem loja."
+     ]
+    },
+    "B1": {
+     "fala": "Narro! Montags ist bei mir zu, da wühle ich in den Kisten auf dem Markt. Bei mir riecht alles nach Papier und Staub. Nur meine Larve ist neu, die habe ich nicht im Laden gefunden!",
+     "glosa": "\"Narro!\" Às segundas a minha loja fecha, aí eu remexo nas caixas da feira. Lá em casa tudo cheira a papel e poeira. Só a minha Larve é nova: essa eu não achei na loja!",
+     "ensina": [
+      "de.A1.fasnet"
+     ],
+     "pergunta": "Quem está atrás da máscara?",
+     "opcoes": [
+      "O Herr Brandt, o antiquário",
+      "A Frau Sommer, a relojoeira",
+      "A Frau Yilmaz, a feirante"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: fecha às segundas, caixas, papel e poeira: o antiquário.",
+      "A oficina da relojoeira abre de segunda a sexta.",
+      "A feirante vende frutas; não tem loja com papel e poeira."
+     ]
+    }
+   }
+  },
+  {
+   "id": "festival-narr3",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "Narr de bochechas vermelhas; lá fora, um latido conhecido",
+   "nivel": {
+    "A0": {
+     "fala": "Narri! Hörst du? Draußen bellt ein Hund. Das ist meiner! Jeden Abend gehen wir in den Stadtgarten.",
+     "glosa": "\"Narri!\" Está ouvindo? Lá fora um cachorro late. É o meu! Toda noite a gente vai ao Stadtgarten.",
+     "ensina": [
+      "de.A1.fasnet",
+      "de.A1.quando"
+     ],
+     "pergunta": "Quem está atrás da máscara?",
+     "opcoes": [
+      "A Frau Keller, a vizinha",
+      "A Frau Sommer, a relojoeira",
+      "O Herr Brandt, o antiquário"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: o cachorro lá fora e o passeio no Stadtgarten toda noite: a dona da Luna.",
+      "A Frau Sommer tem uma gata, não um cachorro.",
+      "O Herr Brandt não tem cachorro."
+     ]
+    },
+    "B1": {
+     "fala": "Narri! Hörst du das Bellen draußen? Die wartet auf mich, die Gute. Jeden Morgen um sieben geht es in den Stadtgarten, Fasnet hin oder her.",
+     "glosa": "\"Narri!\" Está ouvindo o latido lá fora? Ela está me esperando, a boazinha. Toda manhã às sete a gente vai ao Stadtgarten, com Fasnet ou sem.",
+     "ensina": [
+      "de.A1.fasnet",
+      "de.A1.quando"
+     ],
+     "pergunta": "Quem está atrás da máscara?",
+     "opcoes": [
+      "A Frau Keller, a vizinha",
+      "A Frau Yilmaz, a feirante",
+      "A Frau Sommer, a relojoeira"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: a cachorra que espera lá fora e o passeio às 7h no Stadtgarten: a Frau Keller.",
+      "A feirante às 7h já está na banca, não no Stadtgarten.",
+      "A Frau Sommer tem uma gata, e gata não late."
+     ]
+    }
+   }
+  },
+  {
+   "id": "festival-narro",
+   "lingua": "de",
+   "modalidade": "falar",
+   "cena": "o Zunftmeister sobe num banco, a Beize inteira em silêncio",
+   "nivel": {
+    "A0": {
+     "fala": "Der Zunftmeister ruft: „Narri!“ Alle schauen dich an.",
+     "glosa": "O mestre da guilda grita: \"Narri!\" Todo mundo olha para você.",
+     "ensina": [
+      "de.A1.fasnet"
+     ],
+     "pergunta": "Responda como em Freiburg.",
+     "opcoes": [
+      "Narro!",
+      "Helau!",
+      "Alaaf!"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: na Fasnet alemânica, ao \"Narri!\" se responde \"Narro!\".",
+      "\"Helau\" é grito do Karneval de outras regiões, como Mainz e Düsseldorf.",
+      "\"Alaaf\" é o grito do Karneval de Colônia."
+     ],
+     "opcoesGlosa": [
+      "\"Narro!\" (a resposta da Fasnet alemânica)",
+      "\"Helau!\" (grito de Mainz e Düsseldorf)",
+      "\"Alaaf!\" (grito de Colônia)"
+     ]
+    },
+    "B1": {
+     "fala": "Der Zunftmeister: „Wer drei Larven erkannt hat, darf am Fasnetmendig mit uns laufen. Narri!“",
+     "glosa": "O mestre da guilda: \"Quem reconheceu três Larven pode desfilar com a gente na segunda de Fasnet. Narri!\"",
+     "ensina": [
+      "de.A1.fasnet"
+     ],
+     "pergunta": "Responda ao grito e aceite o convite.",
+     "opcoes": [
+      "Narro! Ich laufe gern mit.",
+      "Helau! Ich laufe gern mit.",
+      "Alaaf! Ich laufe gern mit."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Narro!\" e \"gern\" aceita com gosto.",
+      "\"Helau\" é de Mainz e Düsseldorf: aqui soa como turista.",
+      "\"Alaaf\" é de Colônia; em Freiburg a resposta é \"Narro!\"."
+     ],
+     "opcoesGlosa": [
+      "\"Narro!\" Desfilo com prazer.",
+      "\"Helau!\" Desfilo com prazer.",
+      "\"Alaaf!\" Desfilo com prazer."
+     ]
+    }
+   }
+  }
+ ],
+ "FASNET_MEMORIA": {
+  "frau-yilmaz": {
+   "festival-larve": {
+    "de": "Narri! Dass du mich hinter der Larve erkannt hast … Der Wecker hat mich verraten, oder?",
+    "pt": "\"Narri!\" Que você me reconheceu atrás da máscara… Foi o despertador que me entregou, né?"
+   }
+  },
+  "herr-brandt": {
+   "festival-larve": {
+    "de": "An der Fasnet erkennt mich sonst keiner. Sie haben ein gutes Auge – das braucht man in meinem Beruf.",
+    "pt": "Na Fasnet ninguém me reconhece. Você tem bom olho, e isso faz falta na minha profissão."
+   }
+  },
+  "frau-keller": {
+   "festival-larve": {
+    "de": "Luna hat mich verraten, die Gute. Nächstes Jahr binde ich sie weiter weg an!",
+    "pt": "A Luna me entregou, a boazinha. Ano que vem eu amarro ela mais longe!"
+   }
+  }
+ }
+}

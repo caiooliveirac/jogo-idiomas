@@ -1,0 +1,239 @@
+{
+ "FREGUESES": [
+  {
+   "id": "casa-frau-riedle",
+   "nome": "Frau Riedle",
+   "cesta": {
+    "aepfel": 1,
+    "walnuesse": 1
+   },
+   "jeito": "aposentada, faz bolo de maçã com nozes todo sábado"
+  },
+  {
+   "id": "casa-herr-kaltenbach",
+   "nome": "Herr Kaltenbach",
+   "cesta": {
+    "kartoffeln": 2,
+    "karotten": 0.5
+   },
+   "jeito": "cozinheiro de uma Gasthaus, tem pressa"
+  },
+  {
+   "id": "casa-gerda-dorn",
+   "nome": "Gerda Dorn",
+   "cesta": {
+    "orangen": 1,
+    "radieschen": 1
+   },
+   "jeito": "professora, conversa enquanto escolhe"
+  }
+ ],
+ "FREGUES_NPCS": {
+  "casa-frau-riedle": {
+   "nome": "Frau Riedle",
+   "papel": "freguesa(o) da banca: aposentada, faz bolo de maçã com nozes todo sábado",
+   "lingua": "de"
+  },
+  "casa-herr-kaltenbach": {
+   "nome": "Herr Kaltenbach",
+   "papel": "freguesa(o) da banca: cozinheiro de uma Gasthaus, tem pressa",
+   "lingua": "de"
+  },
+  "casa-gerda-dorn": {
+   "nome": "Gerda Dorn",
+   "papel": "freguesa(o) da banca: professora, conversa enquanto escolhe",
+   "lingua": "de"
+  }
+ },
+ "PEDIDOS": [
+  {
+   "id": "aepfel1",
+   "cesta": {
+    "aepfel": 1
+   },
+   "A0": {
+    "de": "Ein Kilo Äpfel, bitte.",
+    "pt": "Um quilo de maçãs, por favor."
+   },
+   "B1": {
+    "de": "Ich hätte gern ein Kilo von den Äpfeln, aber bitte die roten.",
+    "pt": "Eu queria um quilo das maçãs, mas as vermelhas, por favor."
+   }
+  },
+  {
+   "id": "pfund-karotten",
+   "cesta": {
+    "karotten": 0.5
+   },
+   "A0": {
+    "de": "Ein Pfund Karotten, bitte.",
+    "pt": "Meio quilo (um \"Pfund\") de cenouras, por favor."
+   },
+   "B1": {
+    "de": "Geben Sie mir bitte ein Pfund Karotten – für Suppe, die dürfen ruhig krumm sein.",
+    "pt": "Me dá meio quilo de cenouras, por favor; é para sopa, podem ser tortas."
+   }
+  },
+  {
+   "id": "kartoffeln-salat",
+   "cesta": {
+    "kartoffeln": 2,
+    "feldsalat": 1
+   },
+   "A0": {
+    "de": "Zwei Kilo Kartoffeln und eine Schale Feldsalat.",
+    "pt": "Dois quilos de batatas e uma bandeja de alface-de-cordeiro."
+   },
+   "B1": {
+    "de": "Für heute Abend: zwei Kilo festkochende Kartoffeln und eine Schale Feldsalat, bitte.",
+    "pt": "Para hoje à noite: dois quilos de batatas firmes e uma bandeja de alface-de-cordeiro, por favor."
+   }
+  },
+  {
+   "id": "radieschen-nuesse",
+   "cesta": {
+    "radieschen": 1,
+    "walnuesse": 1
+   },
+   "A0": {
+    "de": "Einen Bund Radieschen und eine Tüte Walnüsse.",
+    "pt": "Um maço de rabanetes e um saquinho de nozes."
+   },
+   "B1": {
+    "de": "Einen Bund Radieschen – und haben Sie noch Walnüsse? Dann nehme ich eine Tüte.",
+    "pt": "Um maço de rabanetes; e ainda tem nozes? Então levo um saquinho."
+   }
+  },
+  {
+   "id": "halb-orangen",
+   "cesta": {
+    "orangen": 0.5
+   },
+   "A0": {
+    "de": "Ein halbes Kilo Orangen, bitte.",
+    "pt": "Meio quilo de laranjas, por favor."
+   },
+   "B1": {
+    "de": "Ein halbes Kilo Orangen – nicht die Mandarinen, die richtigen Orangen.",
+    "pt": "Meio quilo de laranjas; não as tangerinas, laranjas mesmo."
+   }
+  },
+  {
+   "id": "nein-zwei",
+   "cesta": {
+    "aepfel": 2
+   },
+   "A0": {
+    "de": "Drei Kilo Äpfel … nein, zwei! Zwei Kilo, bitte.",
+    "pt": "Três quilos de maçãs… não, dois! Dois quilos, por favor."
+   },
+   "B1": {
+    "de": "Drei Kilo Äpfel … ach nein, so viel kann ich gar nicht tragen. Machen wir zwei.",
+    "pt": "Três quilos de maçãs… ah, não, não consigo carregar tanto. Vamos de dois."
+   }
+  },
+  {
+   "id": "salat-pfund-aepfel",
+   "cesta": {
+    "feldsalat": 1,
+    "aepfel": 0.5
+   },
+   "A0": {
+    "de": "Eine Schale Feldsalat und ein Pfund Äpfel.",
+    "pt": "Uma bandeja de alface-de-cordeiro e meio quilo de maçãs."
+   },
+   "B1": {
+    "de": "Einmal Feldsalat und ein Pfund Äpfel, die sauren, für den Kuchen.",
+    "pt": "Uma alface-de-cordeiro e meio quilo de maçãs, as azedas, para o bolo."
+   }
+  },
+  {
+   "id": "je-ein-kilo",
+   "cesta": {
+    "karotten": 1,
+    "kartoffeln": 1
+   },
+   "A0": {
+    "de": "Ein Kilo Karotten und ein Kilo Kartoffeln.",
+    "pt": "Um quilo de cenouras e um quilo de batatas."
+   },
+   "B1": {
+    "de": "Je ein Kilo Karotten und Kartoffeln, bitte.",
+    "pt": "Um quilo de cada: cenouras e batatas, por favor."
+   }
+  }
+ ],
+ "PRODUTOS": [
+  {
+   "id": "aepfel",
+   "nome": "Äpfel",
+   "glosa": "maçãs",
+   "preco": 3,
+   "unidade": "kg",
+   "un": "€/kg"
+  },
+  {
+   "id": "kartoffeln",
+   "nome": "Kartoffeln",
+   "glosa": "batatas",
+   "preco": 2,
+   "unidade": "kg",
+   "un": "€/kg"
+  },
+  {
+   "id": "karotten",
+   "nome": "Karotten",
+   "glosa": "cenouras",
+   "preco": 2,
+   "unidade": "kg",
+   "un": "€/kg"
+  },
+  {
+   "id": "orangen",
+   "nome": "Orangen",
+   "glosa": "laranjas",
+   "preco": 4,
+   "unidade": "kg",
+   "un": "€/kg"
+  },
+  {
+   "id": "feldsalat",
+   "nome": "Feldsalat",
+   "glosa": "alface-de-cordeiro",
+   "preco": 2.5,
+   "unidade": "stueck",
+   "un": "€/Schale"
+  },
+  {
+   "id": "walnuesse",
+   "nome": "Walnüsse",
+   "glosa": "nozes",
+   "preco": 4,
+   "unidade": "stueck",
+   "un": "€/Tüte"
+  },
+  {
+   "id": "radieschen",
+   "nome": "Radieschen",
+   "glosa": "rabanetes",
+   "preco": 1.5,
+   "unidade": "stueck",
+   "un": "€/Bund"
+  }
+ ],
+ "STAND_ITEMS": [
+  {
+   "id": "casa-standplatz",
+   "kind": "documento",
+   "nome": "Standplatz auf dem Münstermarkt",
+   "glosa": "o ponto da banca no mercado da Münsterplatz (seu)",
+   "origem": "frau-yilmaz",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "protegido": true,
+   "unico": true
+  }
+ ]
+}

@@ -1,6 +1,9 @@
 // Extensão do contrato #14 para as situações declarativas entregues na #21.
 // Pura: o teste/CLI fornece o mundo, o catálogo, a base de conhecimento e os nomes de MP3 reais.
+import { ehContagem } from './contagem.ts'
+import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
+import { revEscritas, revSemPalavra } from './rev.ts'
 import { LEVELS, type Choice, type Dialog, type Effect, type FlagCond, type Level } from './types.ts'
 import { isBlocked } from './map.ts'
 import { clipId } from './clip.ts'
@@ -21,7 +24,7 @@ const boatFlags = ['amiga', 'saudou', 'barco_iniciado', 'falou_lena', 'reabriu',
 const positive = (f: string) => f.replace(/^!/, '')
 const clueFlag = (f: string) => f.startsWith('pista:') ? f : `pista:${f}`
 const flagList = (f?: FlagCond): readonly string[] => !f ? [] : typeof f === 'string' ? [f] : f
-const possible = (known: Set<string>, f?: FlagCond) => flagList(f).every(x => x.startsWith('!') || known.has(x))
+const possible = (known: Set<string>, f?: FlagCond) => flagList(f).every(x => x.startsWith('!') || known.has(x) || ehContagem(x))
 
 /** Ponto fixo por nível: produtores alcançáveis, incl. storylets, profissão, FAQ e pistas entre cidades. */
 export function worldProducedFlags(
@@ -31,8 +34,16 @@ export function worldProducedFlags(
   extra: Iterable<string> = [],
 ): Record<string, Set<string>> {
   const external = [...extra, ...RELOGIO_FLAGS]
-  const result: Record<string, Set<string>> = Object.fromEntries(Object.entries(world.cities).map(([id, { content }]) =>
-    [id, new Set([...external, ...(content.lostItem ? boatFlags : []), ...(content.barks[level].lenda || content.eventRewards?.lenda ? ['lenda'] : [])])]))
+  const result: Record<string, Set<string>> = Object.fromEntries(Object.entries(world.cities).map(([id, { content, map }]) => {
+    const revOrfas = new Set(revSemPalavra(content))
+    const revValidas = revEscritas(content).filter(f => !revOrfas.has(f))
+    return [id, new Set([
+      ...external,
+      ...revValidas,
+      ...(content.lostItem ? boatFlags : []),
+      ...(map.water.length > 1 || content.barks[level].lenda || content.eventRewards?.lenda ? ['lenda'] : []),
+    ])]
+  }))
   let before = -1
   const size = () => Object.values(result).reduce((n, s) => n + s.size, 0)
   while (size() !== before) {
@@ -59,13 +70,18 @@ export function worldProducedFlags(
       const entries: Array<{ node: string; done?: string }> = []
       for (const npc of content.npcs) {
         const stories = (content.storylets ?? []).filter(s => s.npcId === npc.id || npc.storyletIds?.includes(s.id))
-        if (stories.length) {
-          for (const st of stories) if (st.conditions?.ifFlags?.every(f => possible(known, f)) ?? true) {
+        for (const st of stories) {
+          if (st.conditions?.ifFlags?.every(f => possible(known, f)) ?? true) {
             entries.push({ node: st.entryNode, done: npc.done })
           }
-        } else if (possible(known, npc.if)) {
+        }
+        if (possible(known, npc.if)) {
           if (npc.node) entries.push({ node: npc.node, done: npc.done })
-          for (const cap of npc.capitulos ?? []) if ((!npc.done || known.has(npc.done)) && possible(known, cap.if)) entries.push({ node: cap.node, done: cap.done })
+          for (const cap of npc.capitulos ?? []) {
+            if ((cap.antes || !npc.done || known.has(npc.done)) && possible(known, cap.if)) {
+              entries.push({ node: cap.node, done: cap.done })
+            }
+          }
         }
       }
       for (const sp of content.spots ?? []) {
@@ -173,10 +189,15 @@ export function validateStoryletWorld(
   const ids = (xs: { id: string }[]) => new Set(xs.map(x => x.id))
   const items = ids(rpg.items), skills = ids(rpg.skills), jobs = ids(rpg.jobs)
   const audio = new Set(audioFiles)
-  const external = [...extraKnownFlags]
+  const elos = Object.values(world.cities).flatMap(e => [...ELOS, 'pronto'].map(t => `elo:${e.content.lang}:${t}`))
+  const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
+  const external = [...extraKnownFlags, ...elos, ...medalhas]
   const knownByLevel = Object.fromEntries(LEVELS.map(l => [l, worldProducedFlags(world, l, base, professions, external)])) as Record<Level, Record<string, Set<string>>>
   const checkFlags = (flags: readonly string[], city: string, level: Level, scope: string) => {
-    for (const f of flags) check(knownByLevel[level][city]?.has(positive(f)), scope, 'orphan-flag', `flag sem produtor alcançável: ${f}`)
+    for (const f of flags) {
+      const pos = positive(f)
+      check(knownByLevel[level][city]?.has(pos) || ehContagem(pos), scope, 'orphan-flag', `flag sem produtor alcançável: ${f}`)
+    }
   }
   const ref = (city: string, npc: string | undefined, place: string | undefined, scope: string) => {
     check(world.cities[city], scope, 'unknown-city', city)
@@ -204,6 +225,7 @@ export function validateStoryletWorld(
     check(c.id === id, id, 'city-id-mismatch', c.id)
     check(ids(c.npcs).size === c.npcs.length, id, 'duplicate-npc', 'NPC duplicado')
     const stories = c.storylets ?? [], challenges = c.challenges ?? []
+    const storyletNodes = new Set(stories.flatMap(s => [s.entryNode, ...(s.nodes ?? [])]))
     check(ids(stories).size === stories.length, id, 'duplicate-storylet', 'storylet duplicado')
     check(ids(challenges).size === challenges.length, id, 'duplicate-challenge-id', 'desafio duplicado')
     check(map.stations?.length, id, 'city-no-stations', 'estação ausente')
@@ -262,9 +284,11 @@ export function validateStoryletWorld(
           for (const sid of typeof completed === 'string' ? [completed] : completed ?? []) check(stories.some(s => s.id === sid), where, 'storylet-missing', sid)
           checkFlags([...(ch.consequences?.unsetFlags ?? []), ...(ch.consequences?.resolveClues ?? []).filter(f => f.startsWith('pista:'))], id, level, where)
           reward(ch.reward, where); reward(ch.consequences?.reward, where)
-          for (const p of ch.producoes ?? []) {
-            const k = answerKey(p)
-            check(k && !node.choices.some(x => answerKey(x.de) === k) && !node.lines.some(l => answerKey(l.de).includes(k)), where, 'production-copy', p)
+          if (storyletNodes.has(key)) {
+            for (const p of ch.producoes ?? []) {
+              const k = answerKey(p)
+              check(k && !node.choices.some(x => answerKey(x.de) === k) && !node.lines.some(l => answerKey(l.de).includes(k)), where, 'production-copy', p)
+            }
           }
         }
       }

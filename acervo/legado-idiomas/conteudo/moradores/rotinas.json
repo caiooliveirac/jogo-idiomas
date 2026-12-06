@@ -1,0 +1,560 @@
+{
+ "LUGARES": {
+  "muensterplatz": {
+   "id": "muensterplatz",
+   "nome": "Münsterplatz, o mercado da praça",
+   "de": "Münsterplatz"
+  },
+  "antiquariat": {
+   "id": "antiquariat",
+   "nome": "Antiquariat Brandt",
+   "de": "Antiquariat Brandt"
+  },
+  "werkstatt": {
+   "id": "werkstatt",
+   "nome": "oficina da Frau Sommer (Konviktstraße)",
+   "de": "Uhrenwerkstatt Sommer"
+  },
+  "archiv": {
+   "id": "archiv",
+   "nome": "arquivo da cidade",
+   "de": "Stadtarchiv"
+  },
+  "stadtgarten": {
+   "id": "stadtgarten",
+   "nome": "Stadtgarten",
+   "de": "Stadtgarten"
+  },
+  "schlossberg": {
+   "id": "schlossberg",
+   "nome": "trilha do Schlossberg",
+   "de": "Schlossberg"
+  },
+  "gerberau": {
+   "id": "gerberau",
+   "nome": "Gerberau, rua do Bächle",
+   "de": "Gerberau"
+  },
+  "tierarzt": {
+   "id": "tierarzt",
+   "nome": "clínica veterinária Dr. Aydin",
+   "de": "Tierarztpraxis Dr. Aydin"
+  },
+  "weinstube": {
+   "id": "weinstube",
+   "nome": "Weinstube am Bächle (Stammtisch das quintas)",
+   "de": "Weinstube am Bächle"
+  },
+  "cafe": {
+   "id": "cafe",
+   "nome": "café da Augustinerplatz",
+   "de": "Café am Augustinerplatz"
+  },
+  "rathausplatz": {
+   "id": "rathausplatz",
+   "nome": "Rathausplatz (mercado de Natal)",
+   "de": "Rathausplatz"
+  },
+  "casa": {
+   "id": "casa",
+   "nome": "em casa (toque a campainha)",
+   "de": "zu Hause"
+  },
+  "schule": {
+   "id": "schule",
+   "nome": "escola primária da Altstadt",
+   "de": "Grundschule"
+  },
+  "seepark": {
+   "id": "seepark",
+   "nome": "Seepark",
+   "de": "Seepark"
+  },
+  "cidade-fischerau": {
+   "id": "cidade-fischerau",
+   "nome": "Fischerau",
+   "de": "Fischerau"
+  },
+  "cidade-konviktstrasse": {
+   "id": "cidade-konviktstrasse",
+   "nome": "Konviktstraße",
+   "de": "Konviktstraße"
+  },
+  "dreisam": {
+   "id": "dreisam",
+   "nome": "ciclovia da Dreisam",
+   "de": "Dreisamuferweg"
+  }
+ },
+ "ROTINAS": [
+  {
+   "npc": "frau-yilmaz",
+   "trabalho": "muensterplatz",
+   "folga": {
+    "lugar": "casa",
+    "faz": "descansando em casa (acorda às 4h30 nos dias de feira)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "06:00",
+     "ate": "14:30",
+     "lugar": "muensterplatz",
+     "faz": "na banca de frutas, lado sul da praça",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      3
+     ],
+     "de": "15:30",
+     "ate": "18:00",
+     "lugar": "cafe",
+     "faz": "tomando café com as amigas da feira"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "10:00",
+     "ate": "17:00",
+     "lugar": "stadtgarten",
+     "faz": "passeando com os netos"
+    }
+   ]
+  },
+  {
+   "npc": "herr-meier",
+   "trabalho": "muensterplatz",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "06:00",
+     "ate": "14:30",
+     "lugar": "muensterplatz",
+     "faz": "na banca vizinha à da Frau Yilmaz",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      4
+     ],
+     "de": "19:00",
+     "ate": "23:00",
+     "lugar": "weinstube",
+     "faz": "no Stammtisch das quintas, discutindo futebol"
+    }
+   ]
+  },
+  {
+   "npc": "herr-brandt",
+   "trabalho": "antiquariat",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, no andar de cima do antiquário (é só tocar)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      6
+     ],
+     "de": "11:15",
+     "ate": "12:15",
+     "lugar": "muensterplatz",
+     "faz": "ouvindo o órgão do meio-dia no Münster",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "10:00",
+     "ate": "18:00",
+     "lugar": "antiquariat",
+     "faz": "atrás do balcão do antiquário"
+    },
+    {
+     "dias": [
+      4
+     ],
+     "de": "19:00",
+     "ate": "23:00",
+     "lugar": "weinstube",
+     "faz": "no Stammtisch, contando histórias de objetos antigos"
+    },
+    {
+     "dias": [
+      1
+     ],
+     "de": "09:00",
+     "ate": "13:00",
+     "lugar": "muensterplatz",
+     "faz": "garimpando nas bancas da feira (o antiquário fecha às segundas)",
+     "evento": "muenstermarkt"
+    }
+   ]
+  },
+  {
+   "npc": "frau-sommer",
+   "trabalho": "werkstatt",
+   "folga": {
+    "lugar": "werkstatt",
+    "faz": "em casa, nos fundos da oficina (a porta da oficina tem campainha)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "12:30",
+     "ate": "13:15",
+     "lugar": "muensterplatz",
+     "faz": "almoçando uma Lange Rote no lado norte da feira",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:30",
+     "ate": "17:30",
+     "lugar": "werkstatt",
+     "faz": "na bancada, de lupa na testa"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "werkstatt",
+     "faz": "atendendo quem traz relógio para conserto"
+    }
+   ]
+  },
+  {
+   "npc": "dr-lenz",
+   "trabalho": "archiv",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, lendo"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "de": "09:00",
+     "ate": "16:30",
+     "lugar": "archiv",
+     "faz": "na sala de leitura do arquivo"
+    },
+    {
+     "dias": [
+      5
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "archiv",
+     "faz": "no arquivo (às sextas só de manhã)"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "schlossberg",
+     "faz": "caminhando no Schlossberg"
+    }
+   ]
+  },
+  {
+   "npc": "frau-keller",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, ao lado da sua (a Luna late quando você chega)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "07:00",
+     "ate": "08:00",
+     "lugar": "stadtgarten",
+     "faz": "passeando com a Luna"
+    },
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "18:00",
+     "ate": "19:00",
+     "lugar": "stadtgarten",
+     "faz": "passeando com a Luna, perto do lago"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "09:00",
+     "ate": "11:00",
+     "lugar": "muensterplatz",
+     "faz": "fazendo a feira de sábado",
+     "evento": "muenstermarkt"
+    }
+   ]
+  },
+  {
+   "npc": "dr-aydin",
+   "trabalho": "tierarzt",
+   "folga": {
+    "lugar": "tierarzt",
+    "faz": "de plantão (urgência: toque a campainha da clínica)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:00",
+     "ate": "18:00",
+     "lugar": "tierarzt",
+     "faz": "atendendo na clínica"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "tierarzt",
+     "faz": "atendendo na clínica (sábado só de manhã)"
+    }
+   ]
+  },
+  {
+   "npc": "nico-brugger",
+   "trabalho": "dreisam",
+   "folga": {
+    "lugar": "cafe",
+    "faz": "tomando café e desenhando planos num guardanapo"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "07:30",
+     "ate": "12:00",
+     "lugar": "dreisam",
+     "faz": "fazendo entregas de bicicleta pela ciclovia da Dreisam"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "15:00",
+     "ate": "18:00",
+     "lugar": "dreisam",
+     "faz": "fazendo as entregas da tarde"
+    }
+   ]
+  },
+  {
+   "npc": "jonas-hoffmann",
+   "trabalho": "muensterplatz",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, no 3º andar do seu prédio"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "06:00",
+     "ate": "13:00",
+     "lugar": "muensterplatz",
+     "faz": "vendendo Brezel na banca dele",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "13:00",
+     "ate": "13:45",
+     "lugar": "schule",
+     "faz": "buscando a Mia na escola"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "10:00",
+     "ate": "12:00",
+     "lugar": "seepark",
+     "faz": "andando de bicicleta com a Mia"
+    }
+   ]
+  },
+  {
+   "npc": "mia-hoffmann",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, no 3º andar (dá para ouvir ela cantando)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:00",
+     "ate": "13:00",
+     "lugar": "schule",
+     "faz": "na aula"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "15:00",
+     "ate": "17:00",
+     "lugar": "gerberau",
+     "faz": "soltando barquinhos no Bächle"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "10:00",
+     "ate": "12:00",
+     "lugar": "muensterplatz",
+     "faz": "ajudando o pai a embrulhar Brezel",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "10:00",
+     "ate": "12:00",
+     "lugar": "seepark",
+     "faz": "andando de bicicleta com o pai"
+    }
+   ]
+  },
+  {
+   "npc": "toni-wehrle",
+   "trabalho": "rathausplatz",
+   "folga": {
+    "lugar": "rathausplatz",
+    "faz": "arrumando a banca fechada (ele dorme numa pensão ali perto)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "10:00",
+     "ate": "20:30",
+     "lugar": "rathausplatz",
+     "faz": "entalhando na banca do mercado de Natal",
+     "evento": "weihnachtsmarkt"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "11:30",
+     "ate": "19:30",
+     "lugar": "rathausplatz",
+     "faz": "entalhando na banca do mercado de Natal",
+     "evento": "weihnachtsmarkt"
+    }
+   ]
+  }
+ ]
+}

@@ -289,7 +289,7 @@ export function cityDensityMetrics(w: WorldDef): Record<string, CityDensityMetri
     const figurantes = content.npcs.filter(n => !useful(n)).length
     const locaisNomeados = countNamedPlaces(map)
     const desafios = (content.challenges ?? []).length
-    const fresh = { level: 'A1' as const, flags: [], completedStorylets: [], npcMemory: {}, hero: newHero(cityId) }
+    const fresh = { level: 'A1' as const, flags: [], completedStorylets: [], npcMemory: {}, hero: newHero(cityId), freeExplore: true }
     const opcoesSimultaneas = content.npcs.filter(n => resolveNpcNode(fresh, content, n.id) !== null).length + extraLostItemNpc
 
     out[cityId] = {

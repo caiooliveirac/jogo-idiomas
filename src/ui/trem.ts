@@ -100,7 +100,7 @@ export function stationPanel(
   const el = $('#estacao')
   if (g.state.hero.city !== g.city.id) return
   const st = g.state.atStation
-  if (blocked || !st || g.state.phase !== 'explorar') { el.hidden = true; shownFor = ''; return }
+  if (blocked || g.state.interior || !st || g.state.phase !== 'explorar') { el.hidden = true; shownFor = ''; return }
   const orders = motivesOrOrders?.length && 'variants' in motivesOrOrders[0] ? motivesOrOrders as readonly OrderDef[] : []
   const motives = orders.length ? undefined : motivesOrOrders as readonly TravelMotiveView[] | undefined
   const resolvedMotives = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
@@ -111,6 +111,7 @@ export function stationPanel(
   el.innerHTML = renderStationHtml(g, world, orders.length ? orders : resolvedMotives)
   el.hidden = false
   el.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach(b => b.onclick = () => {
+    if (g.state.interior || g.state.atStation !== st || g.state.phase !== 'explorar') return
     const res = requestStationTravel(g, world, b.dataset.to!, orders)
     if (!res.ok) {
       const e = el.querySelector<HTMLElement>('.erro')!

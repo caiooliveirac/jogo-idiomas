@@ -1,0 +1,2695 @@
+{
+ "MISSIONS": [
+  {
+   "id": "consulta",
+   "v": 1,
+   "genre": "medicina",
+   "minLevel": "A1",
+   "maxTurns": 22,
+   "timeout": "tempo",
+   "title": "Consulta no pronto-socorro",
+   "pt": "Você atende um paciente, descobre o que ele tem, explica em linguagem simples e passa o caso para a colega.",
+   "learnerRole": "a junior doctor on duty in the emergency department",
+   "learnerRolePt": "médico residente de plantão",
+   "setting": "emergency department of a city hospital in a country where the target language is spoken; evening shift",
+   "cast": [
+    {
+     "char": "paciente",
+     "role": "the patient, a local adult with a real complaint, a little worried, answers only what is asked",
+     "pt": "paciente"
+    },
+    {
+     "char": "colega",
+     "role": "the senior physician on duty, friendly but busy, expects a short structured handover",
+     "pt": "médica sênior"
+    }
+   ],
+   "slots": [
+    {
+     "id": "queixa",
+     "pt": "Queixa principal",
+     "en": "main complaint (one concrete symptom)",
+     "revealAfter": "q_queixa"
+    },
+    {
+     "id": "inicio",
+     "pt": "Quando começou",
+     "en": "when and how it started",
+     "revealAfter": "q_inicio"
+    },
+    {
+     "id": "remedios",
+     "pt": "Remédios em uso",
+     "en": "regular medication (one or two real drug names)",
+     "revealAfter": "q_remedios"
+    },
+    {
+     "id": "alergia",
+     "pt": "Alergia",
+     "en": "a drug allergy that matters for treatment",
+     "revealAfter": "q_alergia"
+    },
+    {
+     "id": "medo",
+     "pt": "O que o preocupa",
+     "en": "the hidden worry behind the visit (e.g. a relative died of something similar)",
+     "revealAfter": "q_medo"
+    },
+    {
+     "id": "hipotese",
+     "pt": "Diagnóstico provável",
+     "en": "the most likely diagnosis given the history (keep it plausible and common)"
+    }
+   ],
+   "vars": [
+    {
+     "id": "confianca",
+     "pt": "Confiança do paciente",
+     "en": "patient trust (goes up with empathy and clear language, down with jargon or rushing)",
+     "min": 0,
+     "max": 5,
+     "start": 2,
+     "maxStep": 1
+    }
+   ],
+   "objectives": [
+    {
+     "id": "apresentar",
+     "pt": "Apresentar-se e explicar seu papel",
+     "en": "introduces themself by name and role",
+     "kind": "social"
+    },
+    {
+     "id": "q_queixa",
+     "pt": "Descobrir a queixa principal",
+     "en": "asks what brings the patient / what the problem is",
+     "kind": "elicit",
+     "slot": "queixa"
+    },
+    {
+     "id": "q_inicio",
+     "pt": "Descobrir quando começou",
+     "en": "asks since when / how it started",
+     "kind": "elicit",
+     "slot": "inicio",
+     "requires": [
+      "q_queixa"
+     ]
+    },
+    {
+     "id": "q_remedios",
+     "pt": "Perguntar pelos remédios",
+     "en": "asks about regular medication",
+     "kind": "elicit",
+     "slot": "remedios"
+    },
+    {
+     "id": "q_alergia",
+     "pt": "Perguntar por alergias",
+     "en": "asks about allergies",
+     "kind": "elicit",
+     "slot": "alergia"
+    },
+    {
+     "id": "q_medo",
+     "pt": "Descobrir o que preocupa o paciente",
+     "en": "asks what worries the patient most / their concerns (open, empathic question)",
+     "kind": "elicit",
+     "slot": "medo",
+     "optional": true
+    },
+    {
+     "id": "explicar",
+     "pt": "Explicar a hipótese em linguagem simples",
+     "en": "explains the likely problem in plain, non-technical language",
+     "kind": "convey",
+     "requires": [
+      "q_queixa",
+      "q_inicio"
+     ]
+    },
+    {
+     "id": "plano",
+     "pt": "Propor exame ou tratamento e pedir consentimento",
+     "en": "proposes a test or treatment and asks for the patient's agreement",
+     "kind": "request",
+     "requires": [
+      "explicar"
+     ]
+    },
+    {
+     "id": "checar",
+     "pt": "Checar se o paciente entendeu",
+     "en": "checks understanding (asks the patient to repeat or if they have questions)",
+     "kind": "social",
+     "optional": true
+    },
+    {
+     "id": "passagem",
+     "pt": "Passar o caso para a colega em poucas frases",
+     "en": "gives the senior colleague a short structured handover (who, problem, findings, plan)",
+     "kind": "convey"
+    }
+   ],
+   "phases": [
+    {
+     "id": "acolher",
+     "pt": "Acolher",
+     "objectives": [
+      "apresentar"
+     ],
+     "exit": {
+      "all": [
+       "apresentar"
+      ]
+     },
+     "next": "anamnese",
+     "cast": [
+      "paciente"
+     ]
+    },
+    {
+     "id": "anamnese",
+     "pt": "Anamnese",
+     "objectives": [
+      "q_queixa",
+      "q_inicio",
+      "q_remedios",
+      "q_alergia",
+      "q_medo"
+     ],
+     "exit": {
+      "all": [
+       "q_queixa",
+       "q_inicio",
+       "q_remedios",
+       "q_alergia"
+      ]
+     },
+     "next": "explicar",
+     "cast": [
+      "paciente"
+     ]
+    },
+    {
+     "id": "explicar",
+     "pt": "Explicar e combinar",
+     "objectives": [
+      "explicar",
+      "plano",
+      "checar"
+     ],
+     "exit": {
+      "all": [
+       "explicar",
+       "plano"
+      ]
+     },
+     "next": "passagem",
+     "cast": [
+      "paciente"
+     ]
+    },
+    {
+     "id": "passagem",
+     "pt": "Passagem de caso",
+     "objectives": [
+      "passagem"
+     ],
+     "exit": {
+      "all": [
+       "passagem"
+      ]
+     },
+     "cast": [
+      "colega"
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "excelente",
+     "pt": "Paciente seguro e caso bem passado",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "passagem",
+       "q_medo"
+      ],
+      "vars": [
+       [
+        "confianca",
+        ">=",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ok",
+     "pt": "Caso resolvido",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "passagem"
+      ]
+     }
+    },
+    {
+     "id": "desconfianca",
+     "pt": "O paciente perdeu a confiança e pediu outro médico",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "confianca",
+        "<=",
+        0
+       ]
+      ],
+      "minTurn": 4
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "O plantão apertou e a consulta ficou pela metade",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "time",
+     "pt": "Expressões de tempo e duração",
+     "en": "time and duration expressions (since, for, ago, until) with the right prepositions",
+     "cats": [
+      "Preposição/Partícula",
+      "Tempo/Aspecto"
+     ]
+    },
+    {
+     "id": "past",
+     "pt": "Narrar no passado",
+     "en": "narrating past events in the right past tense",
+     "cats": [
+      "Tempo/Aspecto",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "instruct",
+     "pt": "Dar instruções claras",
+     "en": "giving clear instructions (imperative or polite equivalent, sequencing words)",
+     "cats": [
+      "Conjugação",
+      "Registro"
+     ]
+    },
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "polite",
+     "pt": "Pedido educado (condicional, modal de cortesia)",
+     "en": "polite requests with the conditional or courtesy modals",
+     "cats": [
+      "Registro",
+      "Conjugação"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aluguel",
+   "v": 1,
+   "genre": "burocracia",
+   "minLevel": "A1",
+   "maxTurns": 20,
+   "timeout": "tempo",
+   "title": "Alugar um apartamento",
+   "pt": "Você visita um apartamento, descobre as condições, negocia e sai sabendo quais documentos levar.",
+   "learnerRole": "a foreign doctor who just moved to the city for a hospital job and needs a flat quickly",
+   "learnerRolePt": "médico estrangeiro recém-chegado",
+   "setting": "viewing of a small rented flat in a typical residential building of a city where the target language is spoken",
+   "cast": [
+    {
+     "char": "senhorio",
+     "role": "the landlord/landlady, cautious with foreigners at first, warms up with clear, polite answers; follows local rental customs",
+     "pt": "senhorio"
+    }
+   ],
+   "slots": [
+    {
+     "id": "valor",
+     "pt": "Aluguel",
+     "en": "monthly rent with currency, and whether utilities are included",
+     "revealAfter": "q_valor"
+    },
+    {
+     "id": "caucao",
+     "pt": "Caução",
+     "en": "deposit amount (local custom)",
+     "revealAfter": "q_caucao"
+    },
+    {
+     "id": "data",
+     "pt": "Disponível a partir de",
+     "en": "date the flat is free",
+     "revealAfter": "q_data"
+    },
+    {
+     "id": "docs",
+     "pt": "Documentos exigidos",
+     "en": "two or three documents the landlord requires (local custom, e.g. proof of income, ID, previous landlord reference)",
+     "revealAfter": "q_docs"
+    },
+    {
+     "id": "problema",
+     "pt": "Defeito escondido",
+     "en": "one hidden problem of the flat the landlord only admits if asked directly (noise, heating, mould…)",
+     "revealAfter": "q_problema"
+    }
+   ],
+   "vars": [
+    {
+     "id": "interesse",
+     "pt": "Disposição do senhorio",
+     "en": "how willing the landlord is to rent to the learner",
+     "min": 0,
+     "max": 5,
+     "start": 2,
+     "maxStep": 1
+    }
+   ],
+   "objectives": [
+    {
+     "id": "cumprimentar",
+     "pt": "Cumprimentar e dizer quem você é",
+     "en": "greets and says who they are and why they are here",
+     "kind": "social"
+    },
+    {
+     "id": "q_valor",
+     "pt": "Perguntar o valor do aluguel",
+     "en": "asks about the rent / costs",
+     "kind": "elicit",
+     "slot": "valor"
+    },
+    {
+     "id": "q_caucao",
+     "pt": "Perguntar pela caução",
+     "en": "asks about the deposit",
+     "kind": "elicit",
+     "slot": "caucao"
+    },
+    {
+     "id": "q_data",
+     "pt": "Perguntar quando fica livre",
+     "en": "asks when the flat is available / when they can move in",
+     "kind": "elicit",
+     "slot": "data"
+    },
+    {
+     "id": "q_problema",
+     "pt": "Perguntar por defeitos",
+     "en": "asks directly about problems with the flat (noise, heating, damage, neighbours)",
+     "kind": "elicit",
+     "slot": "problema",
+     "optional": true
+    },
+    {
+     "id": "convencer",
+     "pt": "Mostrar que é um bom inquilino",
+     "en": "convinces the landlord they are a reliable tenant (job, income, habits)",
+     "kind": "convey",
+     "requires": [
+      "cumprimentar"
+     ]
+    },
+    {
+     "id": "negociar",
+     "pt": "Negociar uma condição",
+     "en": "negotiates one condition (lower deposit, earlier date, repair before moving in, furniture)",
+     "kind": "request",
+     "requires": [
+      "q_valor"
+     ]
+    },
+    {
+     "id": "q_docs",
+     "pt": "Perguntar quais documentos levar",
+     "en": "asks which documents are needed",
+     "kind": "elicit",
+     "slot": "docs"
+    },
+    {
+     "id": "combinar",
+     "pt": "Combinar o próximo passo",
+     "en": "agrees on the next step (when to bring documents, sign, call)",
+     "kind": "decide",
+     "requires": [
+      "q_docs"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "visita",
+     "pt": "Visita",
+     "objectives": [
+      "cumprimentar",
+      "q_valor",
+      "q_caucao",
+      "q_data",
+      "q_problema"
+     ],
+     "exit": {
+      "all": [
+       "cumprimentar",
+       "q_valor",
+       "q_data"
+      ]
+     },
+     "next": "negociar"
+    },
+    {
+     "id": "negociar",
+     "pt": "Negociação",
+     "objectives": [
+      "convencer",
+      "negociar"
+     ],
+     "exit": {
+      "all": [
+       "convencer",
+       "negociar"
+      ]
+     },
+     "next": "fechar"
+    },
+    {
+     "id": "fechar",
+     "pt": "Fechar",
+     "objectives": [
+      "q_docs",
+      "combinar"
+     ],
+     "exit": {
+      "all": [
+       "combinar"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "chave",
+     "pt": "Apartamento garantido",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "combinar"
+      ],
+      "vars": [
+       [
+        "interesse",
+        ">=",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "lista",
+     "pt": "Você entrou na lista de interessados",
+     "outcome": "partial",
+     "when": {
+      "all": [
+       "combinar"
+      ]
+     }
+    },
+    {
+     "id": "recusa",
+     "pt": "O senhorio preferiu outro inquilino",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "interesse",
+        "<=",
+        0
+       ]
+      ],
+      "minTurn": 4
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "A visita acabou sem acordo",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "polite",
+     "pt": "Pedido educado (condicional, modal de cortesia)",
+     "en": "polite requests with the conditional or courtesy modals",
+     "cats": [
+      "Registro",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "numbers",
+     "pt": "Números, preços e datas",
+     "en": "numbers, prices, dates and quantities said naturally",
+     "cats": [
+      "Escolha de palavra",
+      "Concordância"
+     ]
+    },
+    {
+     "id": "hedge",
+     "pt": "Suavizar e negociar",
+     "en": "hedging and negotiating (I would suggest, maybe we could, it might be)",
+     "cats": [
+      "Registro",
+      "Colocação"
+     ],
+     "minLevel": "B1"
+    },
+    {
+     "id": "compare",
+     "pt": "Comparar opções",
+     "en": "comparing options (comparatives, superlatives, rather than)",
+     "cats": [
+      "Concordância",
+      "Escolha de palavra"
+     ]
+    },
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    }
+   ]
+  },
+  {
+   "id": "aeroporto",
+   "v": 1,
+   "genre": "viagem",
+   "minLevel": "A1",
+   "maxTurns": 18,
+   "timeout": "tempo",
+   "title": "Mala perdida no aeroporto",
+   "pt": "Sua mala não chegou. Você descreve o voo e a mala, entende o procedimento e confirma o número do protocolo.",
+   "learnerRole": "a traveller who just landed for a medical conference; the suitcase did not arrive",
+   "learnerRolePt": "viajante a caminho de um congresso",
+   "setting": "lost-and-found / baggage service desk at the main airport of a country where the target language is spoken",
+   "cast": [
+    {
+     "char": "atendente",
+     "role": "the baggage-service agent, efficient, follows the procedure, uses standard airport phrases",
+     "pt": "atendente"
+    }
+   ],
+   "slots": [
+    {
+     "id": "onde",
+     "pt": "Onde está a mala",
+     "en": "where the suitcase probably is (stayed at the transfer airport, will come on a later flight)",
+     "revealAfter": "q_onde"
+    },
+    {
+     "id": "prazo",
+     "pt": "Quando chega",
+     "en": "when it will be delivered and how",
+     "revealAfter": "q_prazo"
+    },
+    {
+     "id": "protocolo",
+     "pt": "Número do protocolo",
+     "en": "a file reference code (3 letters + 5 digits, e.g. FRA12345)",
+     "revealAfter": "endereco"
+    },
+    {
+     "id": "reembolso",
+     "pt": "O que a companhia paga",
+     "en": "what the airline reimburses for essentials and up to which amount",
+     "revealAfter": "q_reembolso"
+    }
+   ],
+   "vars": [],
+   "objectives": [
+    {
+     "id": "relatar",
+     "pt": "Dizer o que aconteceu e o número do voo",
+     "en": "explains the suitcase did not arrive and gives the flight",
+     "kind": "convey"
+    },
+    {
+     "id": "descrever",
+     "pt": "Descrever a mala",
+     "en": "describes the suitcase (colour, size, material, distinctive features)",
+     "kind": "convey",
+     "requires": [
+      "relatar"
+     ]
+    },
+    {
+     "id": "q_onde",
+     "pt": "Perguntar onde a mala está",
+     "en": "asks where the suitcase is",
+     "kind": "elicit",
+     "slot": "onde",
+     "requires": [
+      "relatar"
+     ]
+    },
+    {
+     "id": "endereco",
+     "pt": "Dar o endereço de entrega",
+     "en": "gives the delivery address (hotel name and street)",
+     "kind": "convey",
+     "requires": [
+      "descrever"
+     ]
+    },
+    {
+     "id": "q_prazo",
+     "pt": "Perguntar quando chega",
+     "en": "asks when / how it will be delivered",
+     "kind": "elicit",
+     "slot": "prazo"
+    },
+    {
+     "id": "q_reembolso",
+     "pt": "Perguntar o que pode comprar enquanto isso",
+     "en": "asks whether they can buy essentials and get reimbursed",
+     "kind": "elicit",
+     "slot": "reembolso",
+     "optional": true
+    },
+    {
+     "id": "confirmar",
+     "pt": "Confirmar o número do protocolo em voz alta",
+     "en": "repeats the file reference back to confirm it",
+     "kind": "decide",
+     "mustMention": "protocolo",
+     "requires": [
+      "endereco"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "relatar",
+     "pt": "Relatar",
+     "objectives": [
+      "relatar",
+      "descrever",
+      "q_onde"
+     ],
+     "exit": {
+      "all": [
+       "relatar",
+       "descrever"
+      ]
+     },
+     "next": "resolver"
+    },
+    {
+     "id": "resolver",
+     "pt": "Resolver",
+     "objectives": [
+      "endereco",
+      "q_prazo",
+      "q_reembolso",
+      "confirmar"
+     ],
+     "exit": {
+      "all": [
+       "confirmar"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "resolvido",
+     "pt": "Mala a caminho do hotel",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "confirmar",
+       "q_prazo"
+      ]
+     }
+    },
+    {
+     "id": "quase",
+     "pt": "Protocolo aberto, mas você não sabe quando a mala chega",
+     "outcome": "partial",
+     "when": {
+      "all": [
+       "confirmar"
+      ]
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "A fila andou e você ficou sem protocolo",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "past",
+     "pt": "Narrar no passado",
+     "en": "narrating past events in the right past tense",
+     "cats": [
+      "Tempo/Aspecto",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "objects",
+     "pt": "Objetos e casos (quem faz o quê a quem)",
+     "en": "direct and indirect objects, case or particle marking",
+     "cats": [
+      "Caso/Declinação",
+      "Preposição/Partícula",
+      "Gênero/Artigo"
+     ]
+    },
+    {
+     "id": "numbers",
+     "pt": "Números, preços e datas",
+     "en": "numbers, prices, dates and quantities said naturally",
+     "cats": [
+      "Escolha de palavra",
+      "Concordância"
+     ]
+    },
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "polite",
+     "pt": "Pedido educado (condicional, modal de cortesia)",
+     "en": "polite requests with the conditional or courtesy modals",
+     "cats": [
+      "Registro",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "time",
+     "pt": "Expressões de tempo e duração",
+     "en": "time and duration expressions (since, for, ago, until) with the right prepositions",
+     "cats": [
+      "Preposição/Partícula",
+      "Tempo/Aspecto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "congresso",
+   "v": 1,
+   "genre": "medicina",
+   "minLevel": "A2",
+   "maxTurns": 20,
+   "timeout": "tempo",
+   "title": "Networking no congresso",
+   "pt": "No intervalo de um congresso de saúde digital, você puxa conversa, troca ideias de pesquisa e marca um próximo contato. A colega do hospital aparece.",
+   "learnerRole": "a physician building a digital-health startup, attending a medical informatics congress",
+   "learnerRolePt": "médico e fundador de healthtech",
+   "setting": "coffee break of a digital-health / medical informatics congress in a city where the target language is spoken",
+   "cast": [
+    {
+     "char": "pesquisadora",
+     "role": "a researcher who just gave a talk on remote patient monitoring; curious, a bit reserved with strangers",
+     "pt": "pesquisadora"
+    },
+    {
+     "char": "colega",
+     "role": "the senior physician from the learner's hospital, who happens to be at the congress and joins the conversation",
+     "pt": "médica sênior"
+    }
+   ],
+   "slots": [
+    {
+     "id": "pesquisa",
+     "pt": "Pesquisa dela",
+     "en": "her current research project in one sentence (realistic, local)",
+     "revealAfter": "q_pesquisa"
+    },
+    {
+     "id": "desafio",
+     "pt": "Maior dificuldade",
+     "en": "the main practical obstacle in her project (data protection, adherence, reimbursement…)",
+     "revealAfter": "q_desafio"
+    },
+    {
+     "id": "evento",
+     "pt": "Próximo encontro",
+     "en": "a concrete next opportunity to meet (workshop, lab visit, call) with day",
+     "revealAfter": "contato"
+    }
+   ],
+   "vars": [
+    {
+     "id": "abertura",
+     "pt": "Abertura da pesquisadora",
+     "en": "how open the researcher is to collaborate",
+     "min": 0,
+     "max": 5,
+     "start": 1,
+     "maxStep": 1
+    }
+   ],
+   "objectives": [
+    {
+     "id": "abordar",
+     "pt": "Puxar conversa sobre a palestra",
+     "en": "starts small talk referring to her talk or the congress",
+     "kind": "social"
+    },
+    {
+     "id": "apresentar",
+     "pt": "Apresentar-se e o seu projeto",
+     "en": "introduces themself and their project briefly",
+     "kind": "convey",
+     "requires": [
+      "abordar"
+     ]
+    },
+    {
+     "id": "q_pesquisa",
+     "pt": "Perguntar sobre a pesquisa dela",
+     "en": "asks about her research",
+     "kind": "elicit",
+     "slot": "pesquisa"
+    },
+    {
+     "id": "q_desafio",
+     "pt": "Descobrir a maior dificuldade dela",
+     "en": "asks about difficulties or challenges in her project",
+     "kind": "elicit",
+     "slot": "desafio",
+     "requires": [
+      "q_pesquisa"
+     ]
+    },
+    {
+     "id": "conectar",
+     "pt": "Ligar o seu projeto ao dela",
+     "en": "connects their project to her challenge with a concrete idea",
+     "kind": "convey",
+     "requires": [
+      "q_desafio"
+     ]
+    },
+    {
+     "id": "apresentar_colega",
+     "pt": "Apresentar a colega à pesquisadora",
+     "en": "introduces the senior colleague to the researcher",
+     "kind": "social",
+     "optional": true
+    },
+    {
+     "id": "contato",
+     "pt": "Combinar um próximo contato",
+     "en": "proposes a next step and exchanges contact details",
+     "kind": "request",
+     "requires": [
+      "conectar"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "abordar",
+     "pt": "Abordagem",
+     "objectives": [
+      "abordar",
+      "apresentar"
+     ],
+     "exit": {
+      "all": [
+       "apresentar"
+      ]
+     },
+     "next": "trocar",
+     "cast": [
+      "pesquisadora"
+     ]
+    },
+    {
+     "id": "trocar",
+     "pt": "Troca",
+     "objectives": [
+      "q_pesquisa",
+      "q_desafio",
+      "conectar"
+     ],
+     "exit": {
+      "all": [
+       "conectar"
+      ]
+     },
+     "next": "combinar",
+     "cast": [
+      "pesquisadora"
+     ]
+    },
+    {
+     "id": "combinar",
+     "pt": "A colega chega",
+     "objectives": [
+      "apresentar_colega",
+      "contato"
+     ],
+     "exit": {
+      "all": [
+       "contato"
+      ]
+     },
+     "cast": [
+      "pesquisadora",
+      "colega"
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "parceria",
+     "pt": "Encontro marcado para colaborar",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "contato"
+      ],
+      "vars": [
+       [
+        "abertura",
+        ">=",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cartao",
+     "pt": "Cartões trocados, sem compromisso",
+     "outcome": "partial",
+     "when": {
+      "all": [
+       "contato"
+      ]
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "O intervalo acabou",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "opinion",
+     "pt": "Opinião com argumento",
+     "en": "giving an opinion with a supporting argument and a concession",
+     "cats": [
+      "Conectivo",
+      "Colocação"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "reported",
+     "pt": "Discurso indireto",
+     "en": "reported speech (he said that…, she asked whether…)",
+     "cats": [
+      "Ordem das palavras",
+      "Tempo/Aspecto",
+      "Conjugação"
+     ],
+     "minLevel": "B1"
+    },
+    {
+     "id": "hedge",
+     "pt": "Suavizar e negociar",
+     "en": "hedging and negotiating (I would suggest, maybe we could, it might be)",
+     "cats": [
+      "Registro",
+      "Colocação"
+     ],
+     "minLevel": "B1"
+    },
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "past",
+     "pt": "Narrar no passado",
+     "en": "narrating past events in the right past tense",
+     "cats": [
+      "Tempo/Aspecto",
+      "Conjugação"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pitch",
+   "v": 1,
+   "genre": "startup",
+   "minLevel": "A2",
+   "maxTurns": 18,
+   "timeout": "tempo",
+   "title": "Pitch para investidora",
+   "pt": "Você tem dez minutos com uma investidora de saúde digital: problema, solução, objeções difíceis e o pedido.",
+   "learnerRole": "founder of an early-stage digital-health startup (remote monitoring for heart-failure patients)",
+   "learnerRolePt": "fundador de startup de saúde digital",
+   "setting": "short meeting in the office of a health-tech venture fund in a country where the target language is spoken",
+   "cast": [
+    {
+     "char": "investidora",
+     "role": "a partner at a health-tech fund, sharp and sceptical, asks hard questions, respects precise numbers",
+     "pt": "investidora"
+    }
+   ],
+   "slots": [
+    {
+     "id": "objecao1",
+     "pt": "Objeção regulatória",
+     "en": "her main regulatory objection (local medical-device or reimbursement rules)",
+     "revealAfter": "solucao"
+    },
+    {
+     "id": "objecao2",
+     "pt": "Objeção de mercado",
+     "en": "her market objection (who pays, sales cycle to hospitals, competition)",
+     "revealAfter": "resp1"
+    },
+    {
+     "id": "tese",
+     "pt": "O que ela procura",
+     "en": "what her fund really looks for in a deal (stage, ticket size, traction metric)",
+     "revealAfter": "q_tese"
+    }
+   ],
+   "vars": [
+    {
+     "id": "interesse",
+     "pt": "Interesse da investidora",
+     "en": "investor interest (precise answers and numbers raise it, vagueness lowers it)",
+     "min": 0,
+     "max": 5,
+     "start": 1,
+     "maxStep": 1
+    }
+   ],
+   "objectives": [
+    {
+     "id": "abrir",
+     "pt": "Abrir com o problema",
+     "en": "opens with the problem and why it matters",
+     "kind": "convey"
+    },
+    {
+     "id": "solucao",
+     "pt": "Explicar a solução",
+     "en": "explains the solution and how it works",
+     "kind": "convey",
+     "requires": [
+      "abrir"
+     ]
+    },
+    {
+     "id": "resp1",
+     "pt": "Responder à objeção regulatória",
+     "en": "answers the regulatory objection concretely",
+     "kind": "convey",
+     "requires": [
+      "solucao"
+     ]
+    },
+    {
+     "id": "resp2",
+     "pt": "Responder à objeção de mercado",
+     "en": "answers the market objection concretely",
+     "kind": "convey",
+     "requires": [
+      "resp1"
+     ]
+    },
+    {
+     "id": "q_tese",
+     "pt": "Perguntar o que o fundo procura",
+     "en": "asks what the fund looks for / its investment thesis",
+     "kind": "elicit",
+     "slot": "tese",
+     "optional": true
+    },
+    {
+     "id": "pedido",
+     "pt": "Fazer o pedido (valor e uso)",
+     "en": "makes the ask: amount and what it will be used for",
+     "kind": "request",
+     "requires": [
+      "resp2"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "apresentar",
+     "pt": "Apresentação",
+     "objectives": [
+      "abrir",
+      "solucao"
+     ],
+     "exit": {
+      "all": [
+       "solucao"
+      ]
+     },
+     "next": "objecoes"
+    },
+    {
+     "id": "objecoes",
+     "pt": "Objeções",
+     "objectives": [
+      "resp1",
+      "resp2",
+      "q_tese"
+     ],
+     "exit": {
+      "all": [
+       "resp2"
+      ]
+     },
+     "next": "pedido"
+    },
+    {
+     "id": "pedido",
+     "pt": "Pedido",
+     "objectives": [
+      "pedido"
+     ],
+     "exit": {
+      "all": [
+       "pedido"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "term",
+     "pt": "Ela quer marcar a due diligence",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "pedido"
+      ],
+      "vars": [
+       [
+        "interesse",
+        ">=",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "talvez",
+     "pt": "Ela vai pensar",
+     "outcome": "partial",
+     "when": {
+      "all": [
+       "pedido"
+      ]
+     }
+    },
+    {
+     "id": "nao",
+     "pt": "Ela encerrou a reunião",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "interesse",
+        "<=",
+        0
+       ]
+      ],
+      "minTurn": 5
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "Os dez minutos acabaram",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "numbers",
+     "pt": "Números, preços e datas",
+     "en": "numbers, prices, dates and quantities said naturally",
+     "cats": [
+      "Escolha de palavra",
+      "Concordância"
+     ]
+    },
+    {
+     "id": "opinion",
+     "pt": "Opinião com argumento",
+     "en": "giving an opinion with a supporting argument and a concession",
+     "cats": [
+      "Conectivo",
+      "Colocação"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "hedge",
+     "pt": "Suavizar e negociar",
+     "en": "hedging and negotiating (I would suggest, maybe we could, it might be)",
+     "cats": [
+      "Registro",
+      "Colocação"
+     ],
+     "minLevel": "B1"
+    },
+    {
+     "id": "compare",
+     "pt": "Comparar opções",
+     "en": "comparing options (comparatives, superlatives, rather than)",
+     "cats": [
+      "Concordância",
+      "Escolha de palavra"
+     ]
+    },
+    {
+     "id": "polite",
+     "pt": "Pedido educado (condicional, modal de cortesia)",
+     "en": "polite requests with the conditional or courtesy modals",
+     "cats": [
+      "Registro",
+      "Conjugação"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "detetive",
+   "v": 1,
+   "genre": "jogo",
+   "minLevel": "A2",
+   "maxTurns": 24,
+   "timeout": "tempo",
+   "title": "O notebook sumido",
+   "pt": "O notebook com dados de pacientes sumiu da sala de uma startup. Você interroga a testemunha, cruza as pistas e acusa a pessoa certa.",
+   "learnerRole": "an external data-protection investigator called in by a small health-tech startup",
+   "learnerRolePt": "investigador de proteção de dados",
+   "setting": "meeting room of a small health-tech startup office, the morning after a laptop with patient data disappeared",
+   "cast": [
+    {
+     "char": "testemunha",
+     "role": "the office manager who was there that evening; cooperative but nervous, answers precisely what is asked and nothing more",
+     "pt": "testemunha"
+    }
+   ],
+   "slots": [
+    {
+     "id": "hora",
+     "pt": "Quando foi visto pela última vez",
+     "en": "when the laptop was last seen and by whom",
+     "revealAfter": "q_hora"
+    },
+    {
+     "id": "suspeitos",
+     "pt": "Quem estava no escritório",
+     "en": "three people who were in the office that evening, with first and last names and roles",
+     "revealAfter": "q_quem"
+    },
+    {
+     "id": "detalhe",
+     "pt": "Detalhe estranho",
+     "en": "one odd detail the witness noticed (door code used late, a taxi, a deleted calendar entry)",
+     "revealAfter": "q_detalhe"
+    },
+    {
+     "id": "alibi",
+     "pt": "Álibi que não fecha",
+     "en": "which suspect's alibi contradicts the odd detail",
+     "revealAfter": "q_alibi"
+    },
+    {
+     "id": "culpado",
+     "pt": "Culpado",
+     "en": "the full name of the guilty person (one of the three suspects, consistent with the clues)"
+    }
+   ],
+   "vars": [
+    {
+     "id": "nervos",
+     "pt": "Nervosismo da testemunha",
+     "en": "witness stress: rises with aggressive or accusing questions, falls with calm ones; at 5 the witness stops talking",
+     "min": 0,
+     "max": 5,
+     "start": 2,
+     "maxStep": 1,
+     "bad": true
+    }
+   ],
+   "objectives": [
+    {
+     "id": "acalmar",
+     "pt": "Apresentar-se e acalmar a testemunha",
+     "en": "introduces themself and reassures the witness",
+     "kind": "social"
+    },
+    {
+     "id": "q_hora",
+     "pt": "Descobrir quando o notebook foi visto",
+     "en": "asks when the laptop was last seen",
+     "kind": "elicit",
+     "slot": "hora"
+    },
+    {
+     "id": "q_quem",
+     "pt": "Descobrir quem estava lá",
+     "en": "asks who was in the office that evening",
+     "kind": "elicit",
+     "slot": "suspeitos"
+    },
+    {
+     "id": "q_detalhe",
+     "pt": "Descobrir algo fora do comum",
+     "en": "asks whether anything unusual happened",
+     "kind": "elicit",
+     "slot": "detalhe",
+     "requires": [
+      "q_quem"
+     ]
+    },
+    {
+     "id": "q_alibi",
+     "pt": "Confrontar um álibi",
+     "en": "asks about where a specific suspect was / checks an alibi",
+     "kind": "elicit",
+     "slot": "alibi",
+     "requires": [
+      "q_detalhe"
+     ]
+    },
+    {
+     "id": "reconstruir",
+     "pt": "Reconstruir a noite em voz alta",
+     "en": "summarises the sequence of events in their own words",
+     "kind": "convey",
+     "requires": [
+      "q_alibi",
+      "q_hora"
+     ]
+    },
+    {
+     "id": "acusar",
+     "pt": "Acusar o culpado pelo nome",
+     "en": "names the person they believe took the laptop",
+     "kind": "decide",
+     "mustMention": "culpado",
+     "exclusiveFrom": "suspeitos",
+     "requires": [
+      "reconstruir"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "entrada",
+     "pt": "Entrada",
+     "objectives": [
+      "acalmar"
+     ],
+     "exit": {
+      "all": [
+       "acalmar"
+      ]
+     },
+     "next": "interrogar"
+    },
+    {
+     "id": "interrogar",
+     "pt": "Interrogatório",
+     "objectives": [
+      "q_hora",
+      "q_quem",
+      "q_detalhe",
+      "q_alibi"
+     ],
+     "exit": {
+      "all": [
+       "q_alibi",
+       "q_hora"
+      ]
+     },
+     "next": "deduzir"
+    },
+    {
+     "id": "deduzir",
+     "pt": "Dedução",
+     "objectives": [
+      "reconstruir",
+      "acusar"
+     ],
+     "exit": {
+      "all": [
+       "acusar"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "resolvido",
+     "pt": "Caso resolvido",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "acusar"
+      ]
+     }
+    },
+    {
+     "id": "calou",
+     "pt": "A testemunha se fechou e pediu um advogado",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "nervos",
+        ">=",
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "O caso esfriou",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "past",
+     "pt": "Narrar no passado",
+     "en": "narrating past events in the right past tense",
+     "cats": [
+      "Tempo/Aspecto",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "reported",
+     "pt": "Discurso indireto",
+     "en": "reported speech (he said that…, she asked whether…)",
+     "cats": [
+      "Ordem das palavras",
+      "Tempo/Aspecto",
+      "Conjugação"
+     ],
+     "minLevel": "B1"
+    },
+    {
+     "id": "time",
+     "pt": "Expressões de tempo e duração",
+     "en": "time and duration expressions (since, for, ago, until) with the right prepositions",
+     "cats": [
+      "Preposição/Partícula",
+      "Tempo/Aspecto"
+     ]
+    },
+    {
+     "id": "objects",
+     "pt": "Objetos e casos (quem faz o quê a quem)",
+     "en": "direct and indirect objects, case or particle marking",
+     "cats": [
+      "Caso/Declinação",
+      "Preposição/Partícula",
+      "Gênero/Artigo"
+     ]
+    },
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    }
+   ]
+  },
+  {
+   "id": "escape",
+   "v": 1,
+   "genre": "jogo",
+   "minLevel": "A2",
+   "maxTurns": 22,
+   "timeout": "tempo",
+   "title": "A sala do arquivo",
+   "pt": "A porta do arquivo antigo do hospital fechou com você dentro. Pelo interfone, um técnico do outro lado ajuda, mas só vê o que você descreve. Descubra o código e saia antes de a luz de emergência apagar.",
+   "learnerRole": "a visiting doctor who went into the old hospital archive to find a patient file and got locked in",
+   "learnerRolePt": "médico trancado no arquivo",
+   "setting": "basement archive of an old hospital in a city where the target language is spoken, lit only by emergency lights, with an intercom by the door",
+   "cast": [
+    {
+     "char": "tecnico",
+     "role": "the night maintenance technician on the intercom: calm, helpful, cannot see the room and only knows what the learner describes; gives one clue per precise question",
+     "pt": "técnico do interfone"
+    }
+   ],
+   "slots": [
+    {
+     "id": "painel",
+     "pt": "Como funciona o painel",
+     "en": "how the door keypad works (how many digits, what happens after a wrong code)",
+     "revealAfter": "q_painel"
+    },
+    {
+     "id": "pista1",
+     "pt": "Primeira pista",
+     "en": "the first clue the technician remembers about where the code is written (an object in the room, e.g. a calendar, a clock, a shelf label)",
+     "revealAfter": "descrever"
+    },
+    {
+     "id": "pista2",
+     "pt": "Segunda pista",
+     "en": "a second clue that tells how to read or combine what the learner found (e.g. only the red numbers, read backwards)",
+     "revealAfter": "q_pista"
+    },
+    {
+     "id": "codigo",
+     "pt": "Código da porta",
+     "en": "the door code: a short number (3 or 4 digits) consistent with both clues, written in digits"
+    }
+   ],
+   "vars": [
+    {
+     "id": "bateria",
+     "pt": "Luz de emergência",
+     "en": "emergency light battery: drops by 1 on wasted turns (vague talk, repeated questions, wrong codes); at 0 the room goes dark",
+     "min": 0,
+     "max": 5,
+     "start": 5,
+     "maxStep": 1
+    }
+   ],
+   "objectives": [
+    {
+     "id": "contato",
+     "pt": "Chamar pelo interfone e explicar a situação",
+     "en": "calls on the intercom and explains who they are and that they are locked in",
+     "kind": "social"
+    },
+    {
+     "id": "q_painel",
+     "pt": "Perguntar como funciona o painel da porta",
+     "en": "asks how the door keypad / lock works",
+     "kind": "elicit",
+     "slot": "painel",
+     "requires": [
+      "contato"
+     ]
+    },
+    {
+     "id": "descrever",
+     "pt": "Descrever a sala com precisão",
+     "en": "describes the room precisely: at least two objects and where they are (spatial prepositions)",
+     "kind": "convey",
+     "slot": "pista1",
+     "requires": [
+      "contato"
+     ]
+    },
+    {
+     "id": "q_pista",
+     "pt": "Pedir como ler o que encontrou",
+     "en": "asks how to read or combine what they found / asks for the second clue",
+     "kind": "elicit",
+     "slot": "pista2",
+     "requires": [
+      "descrever"
+     ]
+    },
+    {
+     "id": "raciocinar",
+     "pt": "Explicar o raciocínio em voz alta",
+     "en": "explains their reasoning: what they found and how the clues combine (because, so, if)",
+     "kind": "convey",
+     "requires": [
+      "q_pista"
+     ]
+    },
+    {
+     "id": "abrir",
+     "pt": "Dizer o código certo",
+     "en": "says the code they want to try on the keypad",
+     "kind": "decide",
+     "mustMention": "codigo",
+     "requires": [
+      "raciocinar",
+      "q_painel"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "alarme",
+     "pt": "Alarme",
+     "objectives": [
+      "contato",
+      "q_painel"
+     ],
+     "exit": {
+      "all": [
+       "contato"
+      ]
+     },
+     "next": "busca"
+    },
+    {
+     "id": "busca",
+     "pt": "Busca",
+     "objectives": [
+      "descrever",
+      "q_pista"
+     ],
+     "exit": {
+      "all": [
+       "q_pista"
+      ]
+     },
+     "next": "saida"
+    },
+    {
+     "id": "saida",
+     "pt": "Saída",
+     "objectives": [
+      "raciocinar",
+      "abrir"
+     ],
+     "exit": {
+      "all": [
+       "abrir"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "livre",
+     "pt": "A porta abriu",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "abrir"
+      ]
+     }
+    },
+    {
+     "id": "escuro",
+     "pt": "A luz apagou: o técnico precisou descer para abrir",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "bateria",
+        "<=",
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "O turno do técnico acabou",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "objects",
+     "pt": "Objetos e casos (quem faz o quê a quem)",
+     "en": "direct and indirect objects, case or particle marking",
+     "cats": [
+      "Caso/Declinação",
+      "Preposição/Partícula",
+      "Gênero/Artigo"
+     ]
+    },
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "numbers",
+     "pt": "Números, preços e datas",
+     "en": "numbers, prices, dates and quantities said naturally",
+     "cats": [
+      "Escolha de palavra",
+      "Concordância"
+     ]
+    },
+    {
+     "id": "instruct",
+     "pt": "Dar instruções claras",
+     "en": "giving clear instructions (imperative or polite equivalent, sequencing words)",
+     "cats": [
+      "Conjugação",
+      "Registro"
+     ]
+    },
+    {
+     "id": "past",
+     "pt": "Narrar no passado",
+     "en": "narrating past events in the right past tense",
+     "cats": [
+      "Tempo/Aspecto",
+      "Conjugação"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mercado",
+   "v": 1,
+   "genre": "cotidiano",
+   "minLevel": "A1",
+   "maxTurns": 18,
+   "timeout": "tempo",
+   "title": "Feira com orçamento",
+   "pt": "Você recebe amigos para jantar e tem um valor fixo para gastar na feira. Pergunte preços, compare, peça a quantidade certa e não passe do orçamento.",
+   "learnerRole": "someone hosting four friends for dinner tonight, shopping at an open-air market with a fixed amount of cash",
+   "learnerRolePt": "anfitrião do jantar",
+   "setting": "busy open-air food market on a Saturday morning in a city where the target language is spoken; prices in the local currency",
+   "cast": [
+    {
+     "char": "feirante",
+     "role": "a talkative market stallholder selling vegetables, fruit and cheese; proud of the products, open to a small discount for a friendly, polite customer",
+     "pt": "feirante"
+    }
+   ],
+   "slots": [
+    {
+     "id": "orcamento",
+     "pt": "Seu orçamento",
+     "en": "the cash the learner has for the whole shopping, a round amount in local currency (shown to the learner at the start)"
+    },
+    {
+     "id": "precos",
+     "pt": "Preços do dia",
+     "en": "today's prices per kilo or unit for three products the learner needs (local currency)",
+     "revealAfter": "q_precos"
+    },
+    {
+     "id": "oferta",
+     "pt": "Oferta escondida",
+     "en": "one deal the stallholder only mentions if asked (two for one, end-of-day price, a cheaper variety)",
+     "revealAfter": "q_oferta"
+    },
+    {
+     "id": "total",
+     "pt": "Total da compra",
+     "en": "the total the stallholder charges, consistent with prices and quantities agreed",
+     "revealAfter": "q_total"
+    }
+   ],
+   "vars": [
+    {
+     "id": "gasto",
+     "pt": "Parte do orçamento gasta",
+     "en": "share of the budget already spent, from 0 (nothing) to 10 (all of it); each purchase raises it in proportion to its price",
+     "min": 0,
+     "max": 10,
+     "start": 0,
+     "maxStep": 3,
+     "bad": true
+    }
+   ],
+   "objectives": [
+    {
+     "id": "cumprimentar",
+     "pt": "Cumprimentar e dizer o que procura",
+     "en": "greets the stallholder and says what they are looking for and for how many people",
+     "kind": "social"
+    },
+    {
+     "id": "q_precos",
+     "pt": "Perguntar os preços",
+     "en": "asks the prices of the products they need",
+     "kind": "elicit",
+     "slot": "precos",
+     "requires": [
+      "cumprimentar"
+     ]
+    },
+    {
+     "id": "comparar",
+     "pt": "Comparar duas opções",
+     "en": "compares two products or varieties (price, quality, freshness) before choosing",
+     "kind": "convey",
+     "requires": [
+      "q_precos"
+     ]
+    },
+    {
+     "id": "q_oferta",
+     "pt": "Perguntar se há alguma oferta",
+     "en": "asks whether there is a discount, a deal or something cheaper",
+     "kind": "elicit",
+     "slot": "oferta",
+     "optional": true
+    },
+    {
+     "id": "pedir",
+     "pt": "Pedir quantidades exatas",
+     "en": "orders precise quantities (kilos, grams, units) of at least two products",
+     "kind": "request",
+     "requires": [
+      "q_precos"
+     ]
+    },
+    {
+     "id": "q_total",
+     "pt": "Perguntar o total",
+     "en": "asks how much everything costs in total",
+     "kind": "elicit",
+     "slot": "total",
+     "requires": [
+      "pedir"
+     ]
+    },
+    {
+     "id": "conferir",
+     "pt": "Conferir o troco ou ajustar a compra",
+     "en": "checks the total against their budget and either pays and checks the change, or removes/changes an item to fit the budget",
+     "kind": "decide",
+     "requires": [
+      "q_total"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "chegar",
+     "pt": "Chegada",
+     "objectives": [
+      "cumprimentar",
+      "q_precos",
+      "q_oferta"
+     ],
+     "exit": {
+      "all": [
+       "q_precos"
+      ]
+     },
+     "next": "escolher"
+    },
+    {
+     "id": "escolher",
+     "pt": "Escolha",
+     "objectives": [
+      "comparar",
+      "pedir"
+     ],
+     "exit": {
+      "all": [
+       "pedir"
+      ]
+     },
+     "next": "pagar"
+    },
+    {
+     "id": "pagar",
+     "pt": "Pagamento",
+     "objectives": [
+      "q_total",
+      "conferir"
+     ],
+     "exit": {
+      "all": [
+       "conferir"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "estourou",
+     "pt": "O dinheiro não deu",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "gasto",
+        ">=",
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "id": "economia",
+     "pt": "Compra feita e sobrou dinheiro",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "conferir",
+       "comparar"
+      ],
+      "vars": [
+       [
+        "gasto",
+        "<=",
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "justo",
+     "pt": "Compra feita no limite",
+     "outcome": "partial",
+     "when": {
+      "all": [
+       "conferir"
+      ]
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "A feira fechou",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "numbers",
+     "pt": "Números, preços e datas",
+     "en": "numbers, prices, dates and quantities said naturally",
+     "cats": [
+      "Escolha de palavra",
+      "Concordância"
+     ]
+    },
+    {
+     "id": "compare",
+     "pt": "Comparar opções",
+     "en": "comparing options (comparatives, superlatives, rather than)",
+     "cats": [
+      "Concordância",
+      "Escolha de palavra"
+     ]
+    },
+    {
+     "id": "polite",
+     "pt": "Pedido educado (condicional, modal de cortesia)",
+     "en": "polite requests with the conditional or courtesy modals",
+     "cats": [
+      "Registro",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "objects",
+     "pt": "Objetos e casos (quem faz o quê a quem)",
+     "en": "direct and indirect objects, case or particle marking",
+     "cats": [
+      "Caso/Declinação",
+      "Preposição/Partícula",
+      "Gênero/Artigo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "negociacao",
+   "v": 1,
+   "genre": "trabalho",
+   "minLevel": "B1",
+   "maxTurns": 20,
+   "timeout": "tempo",
+   "title": "Contrato com a clínica",
+   "pt": "Uma rede de clínicas quer usar o software da sua startup. A diretora quer pagar menos; você precisa de um contrato que feche as contas. Descubra o que ela realmente precisa e troque concessões.",
+   "learnerRole": "co-founder of a small digital-health startup selling a remote patient monitoring service to clinics",
+   "learnerRolePt": "cofundador da startup",
+   "setting": "meeting room at the head office of a private clinic network in a country where the target language is spoken; local business etiquette",
+   "cast": [
+    {
+     "char": "diretora",
+     "role": "the clinic network's operations director: friendly but firm, under budget pressure, has one hidden priority she only reveals to a good listener",
+     "pt": "diretora de operações"
+    }
+   ],
+   "slots": [
+    {
+     "id": "oferta_dela",
+     "pt": "Primeira oferta dela",
+     "en": "her opening offer: price per month and contract length, clearly below what the learner needs",
+     "revealAfter": "q_oferta"
+    },
+    {
+     "id": "prioridade",
+     "pt": "O que ela realmente precisa",
+     "en": "her hidden priority, more important to her than price (fast rollout before an audit, staff training included, data stored in-country…)",
+     "revealAfter": "q_prioridade"
+    },
+    {
+     "id": "limite",
+     "pt": "Até onde ela pode ir",
+     "en": "the maximum she can approve without the board, in local currency per month",
+     "revealAfter": "troca"
+    }
+   ],
+   "vars": [
+    {
+     "id": "distancia",
+     "pt": "Distância entre as partes",
+     "en": "how far apart the two positions are: falls when the learner listens, trades concessions and justifies with numbers; rises with pressure or rigid demands",
+     "min": 0,
+     "max": 5,
+     "start": 4,
+     "maxStep": 1,
+     "bad": true
+    }
+   ],
+   "objectives": [
+    {
+     "id": "abrir",
+     "pt": "Abrir a reunião e agradecer",
+     "en": "opens the meeting politely and frames the goal (a deal good for both sides)",
+     "kind": "social"
+    },
+    {
+     "id": "q_oferta",
+     "pt": "Pedir a proposta dela",
+     "en": "asks for her proposal / what she has in mind",
+     "kind": "elicit",
+     "slot": "oferta_dela",
+     "requires": [
+      "abrir"
+     ]
+    },
+    {
+     "id": "ancorar",
+     "pt": "Apresentar seu preço com argumento",
+     "en": "states their own price or condition and justifies it with a concrete argument (cost, value, results)",
+     "kind": "convey",
+     "requires": [
+      "q_oferta"
+     ]
+    },
+    {
+     "id": "q_prioridade",
+     "pt": "Descobrir o que mais importa para ela",
+     "en": "asks what matters most to her besides price / what would make this a success for her",
+     "kind": "elicit",
+     "slot": "prioridade",
+     "requires": [
+      "q_oferta"
+     ]
+    },
+    {
+     "id": "troca",
+     "pt": "Propor uma troca de concessões",
+     "en": "proposes a conditional trade: if she gives something, the learner gives something linked to her priority",
+     "kind": "request",
+     "requires": [
+      "q_prioridade"
+     ]
+    },
+    {
+     "id": "resumir",
+     "pt": "Resumir o acordo em voz alta",
+     "en": "summarises the agreed terms (price, length, what each side does) to confirm",
+     "kind": "convey",
+     "requires": [
+      "troca"
+     ]
+    },
+    {
+     "id": "fechar",
+     "pt": "Fechar ou adiar com próximo passo",
+     "en": "closes: agrees, or proposes a concrete next step and date",
+     "kind": "decide",
+     "requires": [
+      "resumir"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "abertura",
+     "pt": "Abertura",
+     "objectives": [
+      "abrir",
+      "q_oferta"
+     ],
+     "exit": {
+      "all": [
+       "q_oferta"
+      ]
+     },
+     "next": "barganha"
+    },
+    {
+     "id": "barganha",
+     "pt": "Barganha",
+     "objectives": [
+      "ancorar",
+      "q_prioridade",
+      "troca"
+     ],
+     "exit": {
+      "all": [
+       "ancorar",
+       "troca"
+      ]
+     },
+     "next": "acordo"
+    },
+    {
+     "id": "acordo",
+     "pt": "Acordo",
+     "objectives": [
+      "resumir",
+      "fechar"
+     ],
+     "exit": {
+      "all": [
+       "fechar"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "ganha_ganha",
+     "pt": "Contrato fechado, bom para os dois",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "fechar"
+      ],
+      "vars": [
+       [
+        "distancia",
+        "<=",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "meio",
+     "pt": "Acordo fechado, mas apertado",
+     "outcome": "partial",
+     "when": {
+      "all": [
+       "fechar"
+      ]
+     }
+    },
+    {
+     "id": "impasse",
+     "pt": "Ela encerrou: posições distantes demais",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "distancia",
+        ">=",
+        5
+       ]
+      ],
+      "minTurn": 4
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "A reunião acabou sem acordo",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "hedge",
+     "pt": "Suavizar e negociar",
+     "en": "hedging and negotiating (I would suggest, maybe we could, it might be)",
+     "cats": [
+      "Registro",
+      "Colocação"
+     ],
+     "minLevel": "B1"
+    },
+    {
+     "id": "numbers",
+     "pt": "Números, preços e datas",
+     "en": "numbers, prices, dates and quantities said naturally",
+     "cats": [
+      "Escolha de palavra",
+      "Concordância"
+     ]
+    },
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "polite",
+     "pt": "Pedido educado (condicional, modal de cortesia)",
+     "en": "polite requests with the conditional or courtesy modals",
+     "cats": [
+      "Registro",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "compare",
+     "pt": "Comparar opções",
+     "en": "comparing options (comparatives, superlatives, rather than)",
+     "cats": [
+      "Concordância",
+      "Escolha de palavra"
+     ]
+    },
+    {
+     "id": "opinion",
+     "pt": "Opinião com argumento",
+     "en": "giving an opinion with a supporting argument and a concession",
+     "cats": [
+      "Conectivo",
+      "Colocação"
+     ],
+     "minLevel": "A2"
+    }
+   ]
+  },
+  {
+   "id": "entrevista",
+   "v": 1,
+   "genre": "trabalho",
+   "minLevel": "A2",
+   "maxTurns": 20,
+   "timeout": "tempo",
+   "title": "Entrevista no hospital",
+   "pt": "Você se candidatou a uma vaga de médico assistente num hospital universitário. A chefe do serviço entrevista: trajetória, um caso difícil, uma fraqueza, e no fim a sua pergunta.",
+   "learnerRole": "a foreign-trained physician applying for a resident/assistant doctor position",
+   "learnerRolePt": "médico candidato à vaga",
+   "setting": "office of the head of department at a university hospital in a country where the target language is spoken; formal register",
+   "cast": [
+    {
+     "char": "chefe",
+     "role": "the head of department: experienced, direct, values concrete examples and honesty, slightly sceptical about language skills",
+     "pt": "chefe do serviço"
+    }
+   ],
+   "slots": [
+    {
+     "id": "vaga",
+     "pt": "Como é a vaga",
+     "en": "what the position involves: shifts, team, what they expect in the first months",
+     "revealAfter": "q_vaga"
+    },
+    {
+     "id": "caso",
+     "pt": "O caso difícil",
+     "en": "the tricky scenario the head asks about (a conflict with a nurse, a mistake, a family that wants everything done)",
+     "revealAfter": "trajetoria"
+    },
+    {
+     "id": "duvida",
+     "pt": "A dúvida dela",
+     "en": "her real concern about the candidate (language, recognition of the diploma, night shifts), revealed only if the candidate asks for feedback",
+     "revealAfter": "q_duvida"
+    }
+   ],
+   "vars": [
+    {
+     "id": "impressao",
+     "pt": "Impressão da chefe",
+     "en": "how convinced the head is: concrete examples and honest answers raise it, vague or memorised answers lower it",
+     "min": 0,
+     "max": 5,
+     "start": 2,
+     "maxStep": 1
+    }
+   ],
+   "objectives": [
+    {
+     "id": "apresentar",
+     "pt": "Apresentar-se com formalidade",
+     "en": "greets formally and introduces themself",
+     "kind": "social"
+    },
+    {
+     "id": "trajetoria",
+     "pt": "Contar a trajetória no passado",
+     "en": "summarises their training and experience in the past tense with at least one date or duration",
+     "kind": "convey",
+     "slot": "caso",
+     "requires": [
+      "apresentar"
+     ]
+    },
+    {
+     "id": "responder_caso",
+     "pt": "Responder ao caso com situação, ação e resultado",
+     "en": "answers the tricky scenario with a concrete example: situation, what they did, result",
+     "kind": "convey",
+     "requires": [
+      "trajetoria"
+     ]
+    },
+    {
+     "id": "fraqueza",
+     "pt": "Falar de um ponto fraco e do plano",
+     "en": "names one honest weakness and what they are doing about it",
+     "kind": "convey",
+     "requires": [
+      "trajetoria"
+     ]
+    },
+    {
+     "id": "q_vaga",
+     "pt": "Perguntar sobre a vaga",
+     "en": "asks a specific question about the position, team or training",
+     "kind": "elicit",
+     "slot": "vaga"
+    },
+    {
+     "id": "q_duvida",
+     "pt": "Pedir um retorno franco",
+     "en": "asks whether she has any doubt or concern about their application",
+     "kind": "elicit",
+     "slot": "duvida",
+     "optional": true
+    },
+    {
+     "id": "encerrar",
+     "pt": "Encerrar com motivação e próximo passo",
+     "en": "closes: says why they want this job and asks about the next step",
+     "kind": "decide",
+     "requires": [
+      "q_vaga"
+     ]
+    }
+   ],
+   "phases": [
+    {
+     "id": "abertura",
+     "pt": "Abertura",
+     "objectives": [
+      "apresentar",
+      "trajetoria"
+     ],
+     "exit": {
+      "all": [
+       "trajetoria"
+      ]
+     },
+     "next": "perguntas"
+    },
+    {
+     "id": "perguntas",
+     "pt": "Perguntas difíceis",
+     "objectives": [
+      "responder_caso",
+      "fraqueza"
+     ],
+     "exit": {
+      "all": [
+       "responder_caso",
+       "fraqueza"
+      ]
+     },
+     "next": "vez"
+    },
+    {
+     "id": "vez",
+     "pt": "Sua vez",
+     "objectives": [
+      "q_vaga",
+      "q_duvida",
+      "encerrar"
+     ],
+     "exit": {
+      "all": [
+       "encerrar"
+      ]
+     }
+    }
+   ],
+   "endings": [
+    {
+     "id": "contratado",
+     "pt": "Ela quer você no plantão de teste",
+     "outcome": "success",
+     "when": {
+      "all": [
+       "encerrar"
+      ],
+      "vars": [
+       [
+        "impressao",
+        ">=",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "lista",
+     "pt": "Você foi para a segunda fase",
+     "outcome": "partial",
+     "when": {
+      "all": [
+       "encerrar"
+      ]
+     }
+    },
+    {
+     "id": "nao",
+     "pt": "Ela agradeceu e encerrou cedo",
+     "outcome": "fail",
+     "when": {
+      "vars": [
+       [
+        "impressao",
+        "<=",
+        0
+       ]
+      ],
+      "minTurn": 4
+     }
+    },
+    {
+     "id": "tempo",
+     "pt": "A próxima candidata chegou",
+     "outcome": "partial",
+     "when": {
+      "minTurn": 999
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "past",
+     "pt": "Narrar no passado",
+     "en": "narrating past events in the right past tense",
+     "cats": [
+      "Tempo/Aspecto",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "time",
+     "pt": "Expressões de tempo e duração",
+     "en": "time and duration expressions (since, for, ago, until) with the right prepositions",
+     "cats": [
+      "Preposição/Partícula",
+      "Tempo/Aspecto"
+     ]
+    },
+    {
+     "id": "cause",
+     "pt": "Explicar causa e consequência",
+     "en": "explaining cause and consequence with subordinate clauses (because, so that, therefore)",
+     "cats": [
+      "Conectivo",
+      "Ordem das palavras"
+     ],
+     "minLevel": "A2"
+    },
+    {
+     "id": "questions",
+     "pt": "Perguntas abertas bem formadas",
+     "en": "well-formed open questions (wh-questions, word order in questions)",
+     "cats": [
+      "Ordem das palavras"
+     ]
+    },
+    {
+     "id": "polite",
+     "pt": "Pedido educado (condicional, modal de cortesia)",
+     "en": "polite requests with the conditional or courtesy modals",
+     "cats": [
+      "Registro",
+      "Conjugação"
+     ]
+    },
+    {
+     "id": "opinion",
+     "pt": "Opinião com argumento",
+     "en": "giving an opinion with a supporting argument and a concession",
+     "cats": [
+      "Conectivo",
+      "Colocação"
+     ],
+     "minLevel": "A2"
+    }
+   ]
+  }
+ ]
+}

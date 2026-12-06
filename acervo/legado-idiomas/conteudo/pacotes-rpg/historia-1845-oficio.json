@@ -1,0 +1,133 @@
+{
+ "ACOES_1845_OFICIO": {
+  "abrirLivro": "historia-1845-oficio-livro-abrir",
+  "anotarLivro": "historia-1845-oficio-livro-anotar",
+  "prepararGuia": "historia-1845-oficio-preparar-guia",
+  "encaminhar": "historia-1845-oficio-encaminhar",
+  "encaminharAjuda": "historia-1845-oficio-encaminhar-ajuda",
+  "voltarPosto": "historia-1845-oficio-voltar-posto",
+  "retornarBaldeacao": "historia-1845-oficio-retornar-baldeacao"
+ },
+ "FATO_1845_OFICIO": {
+  "id": "F1845-06",
+  "texto": "Em agosto de 1845, o trem seguia de Freiburg para o norte até Offenburg, enquanto a ligação ao sul até Basel continuava feita por diligência postal (Postkutsche), com três saídas diárias.",
+  "fonte": "Fonte secundária · Wikipedia DE, „Freiburg (Breisgau) Hauptbahnhof“ (pesquisa #180, F1845-06)",
+  "url": "https://de.wikipedia.org/wiki/Freiburg_(Breisgau)_Hauptbahnhof"
+ },
+ "FONTES_1845_OFICIO": {
+  "historia-1845-oficio-livro": {
+   "titulo": "Livro de carga de 1845 (Frachtbuch)",
+   "pista": "historia-1845-oficio-pista-livro",
+   "abrir": "Decifrar o livro de carga de 1845 (Investigação 1)",
+   "contexto": "Com Investigação 1, você decifra as abreviações apagadas do livro de carga: além do trem para Offenburg, há uma conexão para a segunda caixa.",
+   "falas": {
+    "A0": {
+     "de": "Buch, August 1845: Nummer 27 (△) geht mit dem Zug nach Offenburg. Nummer 72 (○) bleibt nicht hier: Um vier Uhr holt die Postkutsche nach Basel die Kiste ab.",
+     "pt": "Livro, agosto de 1845: número 27 (△) vai de trem para Offenburg. Número 72 (○) não fica aqui: às quatro horas a diligência para Basel busca a caixa."
+    },
+    "B1": {
+     "de": "Frachtbuch, August 1845: Sendung Nr. 27 (Dreieck) fährt heute als Fracht mit dem Zug nach Offenburg. Sendung Nr. 72 (Kreis) darf nicht im Depot liegen bleiben – um vier Uhr übernimmt die Postkutsche nach Basel diese Kiste am Platz.",
+     "pt": "Livro de carga, agosto de 1845: remessa nº 27 (triângulo) segue hoje como carga no trem para Offenburg. Remessa nº 72 (círculo) não pode ficar parada no depósito — às quatro horas a diligência para Basel recolhe esta caixa na praça."
+    }
+   }
+  }
+ },
+ "ITENS_1845_OFICIO": [
+  {
+   "id": "historia-1845-oficio-extrato",
+   "kind": "documento",
+   "nome": "Auszug aus dem Frachtbuch 1845",
+   "glosa": "extrato do livro de carga de 1845: conexão trem–diligência (ficção)",
+   "origem": "historia-1845-oficio-livro",
+   "usos": [],
+   "raridade": "incomum",
+   "unico": true
+  }
+ ],
+ "MEMORIA_1845_OFICIO": {
+  "dr-lenz": {
+   "historia-1845-oficio-baldeacao": {
+    "de": "Sie haben das Frachtbuch von 1845 entziffert! Dank Ihnen erreichte auch die Kiste 72 noch die Postkutsche nach Basel – echte Archivarbeit.",
+    "pt": "Você decifrou o livro de carga de 1845! Graças a você, a caixa 72 também alcançou a diligência para Basel — verdadeiro trabalho de arquivo."
+   },
+   "historia-1845-oficio-despacho": {
+    "de": "Die Kiste 27 kam nach Offenburg – gut gelöst! Was mit der 72 geschah, bleibt offen. Mit etwas Übung im Archiv lesen wir zusammen auch das alte Frachtbuch.",
+    "pt": "A caixa 27 seguiu para Offenburg — bem resolvido! O que aconteceu com a 72 fica em aberto. Com um pouco de prática no arquivo, lemos juntos também o livro de carga antigo."
+   },
+   "historia-1845-oficio-deposito": {
+    "de": "Beide Kisten blieben sicher im Depot. Wenn Sie das alte Frachtbuch später einmal entziffern, zeigt es sogar den Weg der zweiten Kiste nach Basel.",
+    "pt": "As duas caixas ficaram seguras no depósito. Quando você decifrar o livro de carga antigo um dia, ele mostra até o caminho da segunda caixa para Basel."
+   }
+  }
+ },
+ "SAIDA_EXTENSAO_1845_OFICIO": {
+  "id": "historia-1845-oficio-livro-abrir",
+  "acao": "examinar",
+  "texto": "Decifrar o livro de carga de 1845 (Investigação 1)",
+  "skill": {
+   "id": "investigacao",
+   "nivel": 1
+  },
+  "para": "historia-1845-oficio-livro",
+  "treina": [
+   "investigacao"
+  ]
+ },
+ "TAREFA_1845_OFICIO": {
+  "id": "historia-1845-oficio-encaminhar",
+  "npc": "historia-1845-selma-reinacher",
+  "lingua": "de",
+  "modalidade": "ler",
+  "cena": "Selma segura a pena sobre a guia de baldeação enquanto você dita o registro do livro de carga",
+  "nivel": {
+   "A0": {
+    "fala": "Selma: „Im Buch steht noch etwas zu Nummer 72? Was schreibe ich auf den Zettel?“",
+    "glosa": "Selma: \"No livro diz mais alguma coisa sobre o número 72? O que eu escrevo no bilhete?\"",
+    "ensina": [
+     "de.A1.instrucoes"
+    ],
+    "pergunta": "Escolha a guia de baldeação em alemão para encaminhar as duas caixas:",
+    "opcoes": [
+     "Erst Nr. 27 (△) zum Zug nach Offenburg, dann Nr. 72 (○) um vier Uhr zur Postkutsche nach Basel.",
+     "Erst Nr. 27 (△) zur Postkutsche nach Basel, dann Nr. 72 (○) zum Zug nach Offenburg.",
+     "Nr. 27 (△) und Nr. 72 (○) bleiben heute beide im Lager."
+    ],
+    "opcoesGlosa": [
+     "Primeiro a nº 27 (△) para o trem de Offenburg, depois a nº 72 (○) às quatro horas para a diligência de Basel.",
+     "Primeiro a nº 27 (△) para a diligência de Basel, depois a nº 72 (○) para o trem de Offenburg.",
+     "A nº 27 (△) e a nº 72 (○) ficam hoje as duas no depósito."
+    ],
+    "certa": 0,
+    "porque": [
+     "Certo: \"Erst … dann …\" separa as duas conexões — a 27 (△) vai no trem para Offenburg e a 72 (○) segue às 16h na diligência para Basel.",
+     "Os destinos ficaram invertidos: no livro de carga, a 27 vai de trem para Offenburg e a 72 segue de diligência para Basel.",
+     "O livro avisa \"bleibt nicht hier\": a caixa 72 tem baldeação às quatro horas."
+    ]
+   },
+   "B1": {
+    "fala": "Selma: „Sie können diese alte Schrift im Frachtbuch wirklich lesen! Soll die 72 also nicht ins Depot – was trage ich auf dem Laufzettel ein?“",
+    "glosa": "Selma: \"Você consegue mesmo ler essa letra antiga no livro de carga! Então a 72 não vai para o depósito — o que eu anoto na guia de encaminhamento?\"",
+    "ensina": [
+     "de.A2.conselhos"
+    ],
+    "pergunta": "Escolha a anotação correta para a guia de despacho em alemão:",
+    "opcoes": [
+     "Sendung 27 (Dreieck) mit dem Zug nach Offenburg; die 72 (Kreis) darf nicht im Depot bleiben, sondern geht um vier Uhr an die Postkutsche nach Basel.",
+     "Sendung 27 (Kreis) geht um vier Uhr an die Postkutsche nach Basel; die 72 (Dreieck) fährt heute mit dem Zug nach Offenburg.",
+     "Beide Sendungen sollten heute im Depot bleiben und erst morgen nach Offenburg weitergeschickt werden."
+    ],
+    "opcoesGlosa": [
+     "Remessa 27 (triângulo) no trem para Offenburg; a 72 (círculo) não pode ficar no depósito, mas segue às quatro horas para a diligência de Basel.",
+     "Remessa 27 (círculo) segue às quatro horas para a diligência de Basel; a 72 (triângulo) vai hoje no trem para Offenburg.",
+     "As duas remessas deveriam ficar hoje no depósito e só seguir amanhã para Offenburg."
+    ],
+    "certa": 0,
+    "porque": [
+     "Certo: \"darf nicht im Depot bleiben\" retoma o alerta do livro de carga e garante o trem de Offenburg para a 27 e a diligência das 16h para a 72.",
+     "As marcas e os destinos foram trocados: 27 corresponde ao triângulo (Offenburg) e 72 ao círculo (Basel).",
+     "O livro registra despacho imediato hoje para as duas caixas, sem deixar a 72 parada no depósito."
+    ]
+   }
+  }
+ }
+}

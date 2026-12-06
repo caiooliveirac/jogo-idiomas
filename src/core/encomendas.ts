@@ -625,7 +625,7 @@ const DEFAULT_PROP_COLORS: Record<OrderPropKind, string> = {
 /** Ponto físico do móvel. No mundo com moradores, deixa o raio de diálogo
  * livre para que seja possível escolher o objeto OU conversar com o morador. */
 export function orderPointPosition(point: OrderPoint, city: Pick<CityContent, 'npcs'>, map?: MapData): Vec {
-  if (!point.npcId || !city.npcs.some(n => n.id === point.npcId)) return { ...point.at }
+  if (!point.npcId || city.npcs.every(n => dist(point.at, n.at) > TALK_RADIUS + 0.6)) return { ...point.at }
   for (const radius of [3.6, 4.2, 5, 6]) {
     for (let i = 0; i < 8; i++) {
       const at = { x: point.at.x + Math.cos(i * Math.PI / 4) * radius, z: point.at.z + Math.sin(i * Math.PI / 4) * radius }
@@ -683,6 +683,7 @@ export function nearbyOrderPoint(
   orders: readonly OrderDef[],
   radius = TALK_RADIUS,
 ): NearbyOrderMatch | null {
+  if (g.state.interior) return null
   let best: NearbyOrderMatch | null = null
   for (const order of orders) {
     const prog = g.state.orders[order.id]

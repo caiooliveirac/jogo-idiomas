@@ -1,9 +1,12 @@
-// 2ª cidade (Strasbourg) como pacote JSON portável de dados (#21) + bis musical à beira do Ill (#48).
-// Regras 4 e 9: mesma engine, idioma francês, 4 NPCs simultâneos (um único Théo, sem duplicar) e ponto `estojo-ill`.
-import type { Choice, CityContent, Dialog, FlagCond, Line, MotifCue } from '../core/types.ts'
-import { loadCityPack, type CityPackJson } from '../core/storylets.ts'
+// Conteúdo da 2ª cidade (Strasbourg): mesma engine, idioma francês, mapa próprio.
+// Mantém apenas Madame Roux em `npcs` e usa o estojo de acordeão em `spots` para não duplicar Théo com o PR #46.
+import { HENRI } from './strasbourg-henri.ts'
+import { PROVA_HENRI } from './provas-elo.ts'
+import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue, NpcDef } from '../core/types.ts'
 import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
-import { DESAFIO_THEO_BIS } from './desafios.ts'
+import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
+import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
+import { APRENDIZ, ECOS_APRENDIZ, FIOS_APRENDIZ, VOLTAM } from './strasbourg-aprendiz.ts'
 import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
 
 const ESTREIA_MOTIFS: MotifCue[] = [
@@ -82,7 +85,23 @@ function dedicationChoices(specs: readonly DedicationSpec[]): Choice[] {
   return out
 }
 
-const THEO_BIS_A1: Dialog = {
+const A1: Dialog = {
+  roux_oi: {
+    lines: [{ who: 'roux', de: 'Bonjour ! Un croissant ?', pt: 'Bom dia! Um croissant?' }],
+    choices: [
+      { de: 'Oui, s’il vous plaît !', pt: 'Sim, por favor!', ok: true, producoes: ['Je voudrais un croissant.'], next: 'roux_pago' },
+      { de: 'Ein Brezel?', pt: 'Um pretzel?', ok: false, reply: [{ who: 'roux', de: 'Ah, l’allemand ! Ici, on parle français. Un croissant ?', pt: 'Ah, alemão! Aqui se fala francês. Um croissant?' }] },
+    ],
+  },
+  roux_pago: {
+    lines: [{ who: 'roux', de: 'Un euro vingt, merci !', pt: 'Um euro e vinte, obrigada!' }],
+    choices: [{
+      de: 'Merci, au revoir !', pt: 'Obrigado, tchau!', ok: true, cost: 120,
+      reward: { item: 'croissant', xp: 10 },
+      consequences: { npcId: 'roux', completeStorylet: 'roux-encontro', affinityDelta: 1 },
+      effect: 'fim',
+    }],
+  },
   theo_estreia: {
     rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
@@ -297,7 +316,23 @@ const THEO_BIS_A1: Dialog = {
   },
 }
 
-const THEO_BIS_A2: Dialog = {
+const A2: Dialog = {
+  roux_oi: {
+    lines: [{ who: 'roux', de: 'Bonjour ! Vous désirez ?', pt: 'Bom dia! O que deseja?' }],
+    choices: [
+      { de: 'Un croissant, s’il vous plaît.', pt: 'Um croissant, por favor.', ok: true, producoes: ['Je voudrais un croissant.'], next: 'roux_pago' },
+      { de: 'Où est la gare ?', pt: 'Onde fica a estação?', ok: false, reply: [{ who: 'roux', de: 'La gare ? Derrière vous ! Mais ici, c’est une boulangerie.', pt: 'A estação? Atrás do senhor! Mas aqui é uma padaria.' }] },
+    ],
+  },
+  roux_pago: {
+    lines: [{ who: 'roux', de: 'Voilà. Ça fait un euro vingt.', pt: 'Aqui está. Dá um euro e vinte.' }],
+    choices: [{
+      de: 'Merci, bonne journée !', pt: 'Obrigado, bom dia!', ok: true, cost: 120,
+      reward: { item: 'croissant', xp: 10 },
+      consequences: { npcId: 'roux', completeStorylet: 'roux-encontro', affinityDelta: 1 },
+      effect: 'fim',
+    }],
+  },
   theo_estreia: {
     rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
@@ -512,7 +547,23 @@ const THEO_BIS_A2: Dialog = {
   },
 }
 
-const THEO_BIS_B1: Dialog = {
+const B1: Dialog = {
+  roux_oi: {
+    lines: [{ who: 'roux', de: 'Bonjour ! Les croissants sortent du four, mais il ne reste plus de pains au chocolat.', pt: 'Bom dia! Os croissants estão saindo do forno, mas não sobrou pain au chocolat.' }],
+    choices: [
+      { de: 'Alors je prends un croissant.', pt: 'Então levo um croissant.', ok: true, producoes: ['Je voudrais un croissant.'], next: 'roux_pago' },
+      { de: 'Un pain au chocolat, s’il vous plaît.', pt: 'Um pain au chocolat, por favor.', ok: false, reply: [{ who: 'roux', de: 'Je viens de vous dire qu’il n’y en a plus !', pt: 'Acabei de dizer que não tem mais!' }] },
+    ],
+  },
+  roux_pago: {
+    lines: [{ who: 'roux', de: 'Un euro vingt. Vous venez d’arriver ?', pt: 'Um euro e vinte. Acabou de chegar?' }],
+    choices: [{
+      de: 'Oui, j’arrive de Fribourg en train.', pt: 'Sim, cheguei de Freiburg de trem.', ok: true, cost: 120,
+      reward: { item: 'croissant', xp: 10 },
+      consequences: { npcId: 'roux', completeStorylet: 'roux-encontro', affinityDelta: 1 },
+      effect: 'fim',
+    }],
+  },
   theo_estreia: {
     rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
@@ -727,10 +778,45 @@ const THEO_BIS_B1: Dialog = {
   },
 }
 
-const strasbourgBase: CityContent = loadCityPack(strasbourgPack as CityPackJson)
+/** Junta a missão da dedicatória e os ecos do Théo (linhas a mais no estojo depois do bis). */
+const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...DEDICACE[n], ...APRENDIZ[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_APRENDIZ[n].roux, ...VOLTAM.roux] },
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo] },
+})
 
-const theoBisPack: StoryletPackJson = {
-  cityId: 'strasbourg',
+const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
+
+const strasbourgBase: CityContent = {
+  id: 'strasbourg',
+  name: 'Strasbourg · Place de la Cathédrale',
+  lang: 'fr',
+  challenges: [DESAFIO_ROUX],
+  intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
+  npcs: [{
+    id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true,
+    role: 'Padeira (Boulangerie Roux)',
+    summary: 'Atende na praça da catedral com croissants quentinhos e conversas em francês.',
+    storyletIds: ['roux-encontro', 'roux-retorno'],
+    // A dedicatória do bis do Théo (strasbourg-dedicace.ts) passa na frente do croissant: comprar encerra o dia
+    // ("fim") e a visita nova só guarda as flags `theo:*` (resetCityVisit), por isso o fio usa `theo:roux:*`.
+    capitulos: [
+      { node: 'roux_dedicace', if: 'theo:dedicatoria:roux', done: 'theo:roux:recu', antes: true },
+      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:conte'], done: 'theo:roux:apres', antes: true },
+      { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
+      { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
+    ],
+  },
+  // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
+  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg',
+    role: 'Livreiro (Bouquiniste Henri)',
+    summary: 'Guarda livros raros em frente à Maison Kammerzell; recebe a carta do Joris e a encomenda de Herr Weber.',
+    storyletIds: ['henri-encontro', 'henri-retorno'],
+    capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true }, { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
+    // strasbourg-aprendiz.ts: depois do recado, o Henri propõe o ofício ("agora não" deixa a proposta de pé)
+    { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
+  { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
+  ],
   spots: [
     {
       id: 'estojo-ill',
@@ -740,6 +826,8 @@ const theoBisPack: StoryletPackJson = {
       speaker: 'theo',
       doneFlag: 'theo:bis-concluido',
       entries: [
+        { node: 'theo_mot', if: ['theo:roux:mot', '!theo:roux:mot-lu'] },
+        { node: 'theo_surprise', if: ['theo:roux:surprise', '!theo:roux:surprise-vue'] },
         { node: 'theo_pos_bis', if: 'theo:bis-concluido' },
         { node: 'theo_bis_retorno', if: ['theo:estilo-valsa', 'theo:ouviu'] },
         { node: 'theo_bis_retorno', if: ['theo:estilo-alegre', 'theo:ouviu'] },
@@ -749,15 +837,80 @@ const theoBisPack: StoryletPackJson = {
       ],
     },
   ],
-  dialog: { A1: THEO_BIS_A1, A2: THEO_BIS_A2, B1: THEO_BIS_B1 },
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris' },
+  memoria: ['henri:', 'joris:'],
+  provaElo: { npc: 'Henri', onde: 'na banca de livros' },
+  fios: [
+    ...FIOS_APRENDIZ,
+    { id: 'lettre', titulo: 'A carta do Joris', abre: 'pista:strassburg', etapas: [
+      { feito: 'henri:lettre', objetivo: 'Entregue a carta ao Henri, o bouquiniste', onde: 'perto da estação, junto ao balcão das encomendas' },
+      { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
+      { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
+    ] },
+  ],
+  dialog: { A1: { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, A2: { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, B1: { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 } },
+  barks: { A1: bark, A2: bark, B1: bark },
+  tuning: {
+    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
+    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
+    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+  },
   lexicon: [
+    { de: 'bonjour', pt: 'bom dia', re: 'bonjour' },
+    { de: 'le croissant', pt: 'o croissant', re: 'croissant' },
+    { de: 'merci', pt: 'obrigado', re: 'merci' },
+    { de: 'la lettre', pt: 'a carta', re: 'lettre' },
+    { de: 'le toit', pt: 'o telhado', re: '\\btoit\\b' },
+    { de: 'bienvenue', pt: 'bem-vindo', re: '[Bb]ienvenue' },
+    { de: 'le cahier', pt: 'o caderno', re: 'cahier' },
+    { de: 'la gravure', pt: 'a gravura', re: 'gravures?' },
+    { de: 'la cathédrale', pt: 'a catedral', re: 'cathédrale' },
+    { de: 'est-ce que', pt: '(marca de pergunta)', re: 'est-ce' },
+    { de: 's’il vous plaît', pt: 'por favor', re: 's.il vous pla' },
+    { de: 'la gare', pt: 'a estação', re: '\\bgare\\b' },
     { de: 'la valse', pt: 'a valsa', re: '\\bvalses?\\b' },
+    { de: 'l’accordéon', pt: 'o acordeão', re: 'accordéon' },
+    { de: 'la musique', pt: 'a música', re: '\\bmusique\\b' },
+    { de: 'la rivière', pt: 'o rio', re: '\\brivière\\b' },
     { de: 'le bis', pt: 'o bis', re: '\\bbis\\b' },
     { de: 'la dédicace', pt: 'a dedicatória', re: '\\bdédicace\\b' },
     { de: 'calme', pt: 'calma / tranquilo', re: '\\bcalmes?\\b' },
     { de: 'joyeux', pt: 'alegre / animado', re: '\\bjoyeu(?:x|se|ses)\\b' },
+    { de: 'le mot', pt: 'o bilhete / o recado', re: '\\bmots?\\b' },
+    { de: 'la surprise', pt: 'a surpresa', re: '\\bsurprises?\\b' },
+    { de: 'le quai', pt: 'o cais', re: '\\bquai\\b' },
+    { de: 'la carte', pt: 'o cartão', re: '\\bcartes?\\b' },
+    { de: 'le voyageur', pt: 'o viajante', re: '\\bvoyageurs?\\b' },
+    { de: 'le tampon', pt: 'o carimbo', re: '\\btampons?\\b' },
+    { de: 'la boulangerie', pt: 'a padaria', re: '\\bboulangerie\\b' },
+    { de: 'danser', pt: 'dançar', re: '\\bdans(?:er|é|ent|e)(?![a-zà-ÿ])' },
+    { de: 'le livre', pt: 'o livro', re: '\\blivres?\\b' },
+    { de: 'le métier', pt: 'o ofício', re: '\\bmétier\\b' },
+    { de: 'apprendre', pt: 'aprender', re: '\\bappren(?:dre|ez|ds|d)\\b' },
+    { de: 'le charpentier', pt: 'o carpinteiro', re: '\\bcharpentier\\b' },
+    { de: 'le bouquiniste', pt: 'o livreiro de livros antigos', re: '\\bbouquiniste\\b' },
   ],
-  challenges: [DESAFIO_THEO_BIS],
+  helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }
 
-export const strasbourg: CityContent = loadStoryletPack(strasbourgBase, theoBisPack)
+const rawStrasbourgPack = strasbourgPack as unknown as StoryletPackJson
+const pickExtraDialog = (d?: Dialog): Dialog => Object.fromEntries(
+  Object.entries(d ?? {}).filter(([id]) => id !== 'roux_oi' && id !== 'roux_pago'),
+)
+const strasbourgExtras: StoryletPackJson = {
+  cityId: 'strasbourg',
+  speakers: rawStrasbourgPack.speakers,
+  npcs: (rawStrasbourgPack.npcs ?? []).filter((n: NpcDef) => n.id !== 'roux' && n.id !== 'henri'),
+  dialog: {
+    A1: pickExtraDialog(rawStrasbourgPack.dialog?.A1),
+    A2: pickExtraDialog(rawStrasbourgPack.dialog?.A2),
+    B1: pickExtraDialog(rawStrasbourgPack.dialog?.B1),
+  },
+  lexicon: rawStrasbourgPack.lexicon,
+  challenges: [...(rawStrasbourgPack.challenges ?? []).filter(c => c.id !== 'banca-roux'), DESAFIO_THEO_BIS],
+  storylets: rawStrasbourgPack.storylets,
+  travelLeads: rawStrasbourgPack.travelLeads,
+  clueAliases: rawStrasbourgPack.clueAliases,
+}
+
+export const strasbourg: CityContent = loadStoryletPack(strasbourgBase, strasbourgExtras)

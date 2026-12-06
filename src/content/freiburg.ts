@@ -8,6 +8,13 @@ import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'jso
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 import { MORADORES } from './freiburg-moradores.ts'
 import { CAPITULO2 } from './freiburg-cap2.ts'
+import { CAPITULO3 } from './freiburg-cap3.ts'
+import { CAPITULO4 } from './freiburg-cap4.ts'
+import { CAPITULO6 } from './freiburg-cap6.ts'
+import { PROVA_HUG } from './provas-elo.ts'
+import { CAPITULO7 } from './freiburg-cap7.ts'
+import { FIOS_FREIBURG } from './freiburg-fios.ts'
+import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -245,25 +252,42 @@ const freiburgBase: CityContent = {
   npcs: [
     {
       id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
+      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }],
       color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug',
       role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
     },
+    { id: 'jonas', who: 'kind', at: { x: 20, z: 14.1 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
-    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
+    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }, { node: 'mia_apfel', if: ['tem:apfel', 'mia:c1'], done: 'mia:apfel-c', outroDia: true }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
     { id: 'hoffmann', who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', capitulos: [{ node: 'hoffmann_c2', if: 'pao:gemessen', done: 'hoffmann:c2' }], at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
     { id: 'yilmaz', who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', capitulos: [{ node: 'yilmaz_c2', if: 'pao:gemessen', done: 'yilmaz:c2' }], at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
     { id: 'meier', who: 'meier', node: 'meier_oi', done: 'meier:c1', capitulos: [{ node: 'meier_c2', if: 'pao:gemessen', done: 'meier:c2' }], at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
-    { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
+    { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }, { node: 'joris_c3', if: 'rennen:mia', done: 'joris:c3' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
     // Capítulo 2 (freiburg-cap2.ts): oficina atrás do Münster, medidas de pão no contraforte, Weinstube no Bächle.
-    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', at: { x: 25.5, z: -22.5 }, color: '#6a5a8a', modelo: 'sommer' },
-    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
-    { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
+    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', capitulos: [{ node: 'sommer_c2', if: 'sommer:lektion', done: 'sommer:c2', outroDia: true }, { node: 'sommer_c3', if: 'boot:gemessen', done: 'sommer:c3', outroDia: true }, { node: 'sommer_c4', if: 'boot:gesaegt', done: 'sommer:c4', outroDia: true }, { node: 'sommer_kaffee', if: ['tem:kaffee', 'sommer:c2'], done: 'sommer:kaffee-c', outroDia: true }], at: { x: 46.8, z: -13.6 }, color: '#6a5a8a', modelo: 'sommer' },
+    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
+    { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', capitulos: [{ node: 'seidel_qui', if: ['stammtisch:dabei', 'dia:qui', 'periodo:noite'], done: 'seidel:qui', diario: true }], at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
+    // Capítulo 4 (freiburg-cap4.ts): Nico (entregas de bicicleta), Selin (turno diário no café), Ana (fim da temporada).
+    { id: 'nico', who: 'nico', node: 'nico_oi', done: 'nico:c1', capitulos: [{ node: 'nico_c2', if: 'nico:weg', done: 'nico:c2' }, { node: 'nico_c3', if: 'nico:sommer', done: 'nico:c3', outroDia: true }, { node: 'nico_c4', if: 'vogt:kiste', done: 'nico:c4', outroDia: true }, { node: 'nico_dia', if: ['nico:kaffeerad', '!periodo:noite'], done: 'nico:dia', diario: true }], at: { x: 12, z: 13 }, color: '#2f7a5a', modelo: 'player_m',
+      // entregador: roda a cidade de bicicleta e para em cada ponto (padaria, Bächle, Fischbrunnen, feira)
+      ronda: { pontos: [{ x: -6, z: 19.5 }, { x: 0, z: 11 }, { x: 30, z: 11 }, { x: 42, z: 4 }, { x: 30, z: -1.5 }, { x: -20, z: -1.5 }, { x: -27, z: -3 }, { x: -35, z: -3 }, { x: -35, z: 6 }, { x: -20, z: 11 }], velocidade: 3.4, parada: 8 }, bicicleta: true },
+    { id: 'selin', who: 'selin', node: 'selin_oi', done: 'selin:c1', capitulos: [{ node: 'selin_dia', if: ['selin:turno', '!periodo:noite'], done: 'selin:dia', diario: true }], at: { x: -2, z: -31 }, color: '#b0573a', modelo: 'player_f' },
+    { id: 'ana', who: 'ana', node: 'ana_oi', done: 'ana:c1', if: 'joris:abschied', capitulos: [{ node: 'ana_c2', if: 'ana:weg', done: 'ana:c2' }], at: { x: -19, z: 14 }, color: '#3a6ab0', modelo: 'base_young',
+      // recém-chegada: anda devagar pela praça olhando o celular e os marcos
+      ronda: { pontos: [{ x: -19, z: 14 }, { x: -8, z: 12 }, { x: 4, z: 8.5 }, { x: -4, z: 4 }, { x: -24, z: 9 }], velocidade: 1.2, parada: 7 } },
+    // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
+    { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
   ],
-  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel' },
-  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1 } },
+  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
+  provaElo: { npc: 'Frau Hug', onde: 'no balcão da padaria' },
+  fios: FIOS_FREIBURG,
+  // O que os moradores lembram entre visitas: o enredo (capítulos, fios, carimbos e prêmios já dados) não volta a zero.
+  memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
+    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:'],
+  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1 } },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
@@ -332,7 +356,37 @@ const freiburgBase: CityContent = {
     { de: 'das Maß', pt: 'a medida', re: 'Maße?|Masse?' },
     { de: 'markieren', pt: 'marcar', re: 'markier\\w*' },
     { de: 'der Doktor', pt: 'o doutor', re: 'Doktor' },
+    { de: 'das Archiv', pt: 'o arquivo', re: 'Archiv' },
+    { de: 'der Trick', pt: 'o truque', re: 'Trick' },
+    { de: 'die Kurve', pt: 'a curva', re: 'Kurve' },
+    { de: 'beschuldigen', pt: 'acusar', re: 'beschuldig\\w*' },
+    { de: 'sich entschuldigen', pt: 'pedir desculpas', re: '[Ee]ntschuldig\\w*' },
+    { de: 'süß', pt: 'doce', re: '[Ss]üß\\w*' },
+    { de: 'der Bäcker', pt: 'o padeiro', re: 'Bäcker\\b' },
+    { de: 'das Fahrrad', pt: 'a bicicleta', re: 'Fahrr(a|ä)d\\w*' },
+    { de: 'die Kette', pt: 'a corrente', re: 'Kette' },
+    { de: 'das Werkzeug', pt: 'a ferramenta', re: 'Werkzeug' },
+    { de: 'liefern', pt: 'entregar', re: '[Ll]iefer\\w*' },
+    { de: 'das Café', pt: 'o café (lugar)', re: 'Café' },
+    { de: 'der Tee', pt: 'o chá', re: '\\bTee\\b' },
+    { de: 'der Kuchen', pt: 'o bolo', re: 'Kuchen' },
+    { de: 'die Milch', pt: 'o leite', re: 'Milch' },
+    { de: 'arbeiten', pt: 'trabalhar', re: '[Aa]rbeit\\w*' },
+    { de: 'duzen', pt: 'tratar por "du"', re: 'duzen' },
+    { de: 'sägen', pt: 'serrar', re: '[Ss]äge\\w*|gesägt|sägen' },
+    { de: 'Vorsicht!', pt: 'Cuidado!', re: 'Vorsicht' },
+    { de: 'malen', pt: 'pintar', re: '\\bmalen\\b|gemalt' },
+    { de: 'reparieren', pt: 'consertar', re: 'reparier\\w*' },
+    { de: 'die Kiste', pt: 'a caixa (de madeira)', re: 'Kisten?' },
+    { de: 'Prost!', pt: 'Saúde! (brinde)', re: 'Prost' },
+    { de: 'das Rätsel', pt: 'a adivinha', re: 'Rätsel' },
+    { de: 'der Zahn', pt: 'o dente', re: 'Zahn|Zähne' },
+    { de: 'beißen', pt: 'morder', re: 'beiß\\w*|beißt' },
+    { de: 'der Kamm', pt: 'o pente', re: 'Kamm' },
+    { de: 'schneien', pt: 'nevar', re: 'geschneit|schneit' },
+    { de: 'heißen', pt: 'chamar-se', re: 'hei(ß|ss)(e|t|en)\\b' },
     { de: 'der Papa / der Opa', pt: 'o papai / o vovô', re: '\\b(Papa|Opa)\\b' },
+    { de: 'das Brot', pt: 'o pão', re: '\\bBrot\\b' },
     { de: 'zwanzig', pt: 'vinte', re: 'zwanzig' },
     { de: 'die Tüte', pt: 'o saquinho', re: 'Tüte' },
     { de: 'danke', pt: 'obrigado', re: 'danke' },
@@ -354,12 +408,9 @@ const freiburgBase: CityContent = {
     // Palavras fora da faixa de frequência do nível que as falas já usavam: ganham glosa e entram na revisão (régua de aquisição).
     { de: 'tschüss', pt: 'tchau', re: '[Tt]schüss' },
     { de: 'die Oma', pt: 'a vovó', re: '\\bOma\\b' },
-    { de: 'der Opa', pt: 'o vovô', re: '\\bOpa\\b' },
-    { de: 'das Brot', pt: 'o pão', re: '\\bBrot\\b' },
     { de: 'nass', pt: 'molhado', re: '\\b[Nn]ass\\b' },
     { de: 'meins / deins', pt: 'o meu / o seu', re: '\\b[MmDd]eins\\b' },
     { de: 'weiß', pt: 'branco', re: '\\bweiße[nrs]?\\b' },
-    { de: 'heißen', pt: 'chamar-se', re: '\\bhei(ß|ss)(e|t|en)\\b' },
     { de: 'schubsen', pt: 'empurrar', re: '(ge|an)?[Ss]chubs\\w*' },
     { de: 'drüben', pt: 'ali do outro lado', re: 'drüben' },
     { de: 'geradeaus', pt: 'em frente', re: 'geradeaus' },
@@ -374,6 +425,7 @@ const freiburgBase: CityContent = {
     regata_perdeu: { xp: 20, item: 'schiffle', friend: 'Lena' },
   },
   challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA],
+  aoPassar: aoPassarFreiburg,
 }
 
 const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson)

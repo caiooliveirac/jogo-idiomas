@@ -4,7 +4,7 @@ import { strasbourg } from '../content/strasbourg.ts'
 import { newGame, consultWord, saveWordInGame, step, sayFree } from '../core/game.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { savedWords } from './pedagogia-bridge.ts'
-import { renderVocabPanel, renderVocabText } from './vocab.ts'
+import { opcoesDePalpite, renderVocabPanel, renderVocabText, termoHtml, type VocabPanelView } from './vocab.ts'
 
 describe('vocabulário tocável (renderVocabText)', () => {
   it('transforma palavras e expressões do lexicon em botões acessíveis com classe de alvo mínimo', () => {
@@ -193,5 +193,65 @@ describe('painel de vocabulário (renderVocabPanel e serviço)', () => {
     expect(html).toContain('role="dialog"')
     expect(html).toContain('aria-label="Fechar painel de vocabulário"')
     expect(html).toContain('alvo-toque')
+  })
+})
+
+describe('palpite antes da tradução (P-41) e cor do artigo (P-43)', () => {
+  const tuete = freiburg.lexicon.find(w => w.de === 'die Tüte')!
+  const base: VocabPanelView = {
+    term: 'die Tüte', pt: 'o saquinho', context: 'Möchten Sie eine Tüte?', contextPt: 'O senhor quer um saquinho?', lang: 'de',
+    gloss: 'toque', translationRevealed: false, hasAudio: false, saved: false, duplicateNotice: false, assistedLookups: 1, retrievals: 0,
+  }
+
+  it('monta três sentidos com o certo entre eles, sem repetir, e muda a ordem a cada consulta', () => {
+    const g = opcoesDePalpite(tuete, freiburg.lexicon, 0)!
+    expect(g.options).toHaveLength(3)
+    expect(new Set(g.options).size).toBe(3)
+    expect(g.options[g.correct]).toBe('o saquinho')
+    expect(g.chosen).toBeNull()
+    // Distratores da mesma classe: outros substantivos com artigo.
+    const outros = g.options.filter((_, i) => i !== g.correct)
+    for (const pt of outros) expect(/^(der|die|das)\s/.test(freiburg.lexicon.find(w => w.pt === pt)!.de)).toBe(true)
+    const ordens = new Set([0, 1, 2, 3, 4, 5, 6, 7].map(n => opcoesDePalpite(tuete, freiburg.lexicon, n)!.options.join('|')))
+    expect(ordens.size).toBeGreaterThan(1)
+    expect(opcoesDePalpite(tuete, [tuete], 0)).toBeNull()
+  })
+
+  it('com palpite pendente mostra a frase e as opções, esconde a tradução e deixa pular', () => {
+    const html = renderVocabPanel({ ...base, guess: { options: ['a grade', 'o saquinho', 'a vela'], correct: 1, chosen: null } })
+    expect(html).toContain('O que você acha que é?')
+    expect(html.match(/data-vocab-action="guess"/g)).toHaveLength(3)
+    expect(html).toContain('Möchten Sie eine Tüte?')
+    expect(html).not.toContain('class="vocab-pt"')
+    expect(html).not.toContain('O senhor quer um saquinho?')
+    expect(html).toContain('data-vocab-action="reveal"')
+    expect(html).toContain('>Ver tradução</button>')
+    const b1 = renderVocabPanel({ ...base, gloss: 'ajuda', guess: { options: ['a grade', 'o saquinho', 'a vela'], correct: 1, chosen: null } })
+    expect(b1).toContain('Ver tradução (conta como ajuda)')
+  })
+
+  it('depois do palpite mostra a tradução com o veredito, certo ou quase', () => {
+    const certo = renderVocabPanel({ ...base, translationRevealed: true, guess: { options: ['a grade', 'o saquinho', 'a vela'], correct: 1, chosen: 1 } })
+    expect(certo).toContain('Isso mesmo!')
+    expect(certo).toContain('<p class="vocab-pt">o saquinho</p>')
+    expect(certo).not.toContain('data-vocab-action="guess"')
+    const quase = renderVocabPanel({ ...base, translationRevealed: true, guess: { options: ['a grade', 'o saquinho', 'a vela'], correct: 1, chosen: 0 } })
+    expect(quase).toContain('Quase. Aqui quer dizer:')
+    expect(quase).toContain('<p class="vocab-pt">o saquinho</p>')
+  })
+
+  it('sem palpite o painel de A2 continua mostrando a tradução ao abrir', () => {
+    const html = renderVocabPanel({ ...base, translationRevealed: true })
+    expect(html).toContain('<p class="vocab-pt">o saquinho</p>')
+    expect(html).not.toContain('O que você acha que é?')
+  })
+
+  it('pinta o artigo alemão e deixa os outros idiomas como estão', () => {
+    expect(termoHtml('die Tüte', 'de')).toBe('<span class="art art-die">die</span> Tüte')
+    expect(termoHtml('der Papa / der Opa', 'de')).toBe('<span class="art art-der">der</span> Papa / <span class="art art-der">der</span> Opa')
+    expect(termoHtml('danke', 'de')).toBe('danke')
+    expect(termoHtml('la gare', 'fr')).toBe('la gare')
+    expect(termoHtml('das <b>', 'de')).toBe('<span class="art art-das">das</span> &lt;b&gt;')
+    expect(renderVocabPanel({ ...base, translationRevealed: true })).toContain('<span class="art art-die">die</span> Tüte')
   })
 })

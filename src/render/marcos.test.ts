@@ -6,7 +6,7 @@ const modelos = [...freiburgMapa.boxes.flatMap(b => b.modelo ? [b.modelo.nome] :
 
 describe('marcos pintados de Freiburg', () => {
   it('os cinco marcos têm modelo, arquivo em public/modelos e crédito registrado', () => {
-    expect(modelos.sort()).toEqual(['fischbrunnen', 'kaufhaus', 'kornhaus', 'martinstor', 'mercado1', 'mercado2', 'mercado3', 'mercado4', 'mercado5', 'mercado6', 'muenster', 'schwabentor'])
+    expect(modelos.sort()).toEqual(['fischbrunnen', 'kaufhaus', 'kornhaus', 'martinstor', 'mercado1', 'mercado2', 'mercado3', 'mercado4', 'mercado5', 'mercado6', 'muenster', 'schwabentor', 'weinstube', 'werkstatt', 'archiv'].sort())
     const creditos = readFileSync('public/modelos/CREDITOS.md', 'utf8')
     for (const m of modelos) {
       expect(existsSync(`public/modelos/${m}.glb`), m).toBe(true)

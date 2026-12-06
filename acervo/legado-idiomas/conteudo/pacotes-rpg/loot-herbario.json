@@ -1,0 +1,396 @@
+{
+ "HERBARIO_COL": {
+  "id": "loot-herbario",
+  "nome": "Herbário de inverno (Freiburg e Saint-Claire)",
+  "produto": "loot-herbarium",
+  "desbloqueia": [
+   "o Botanischer Garten quer o seu herbário para a vitrine de inverno"
+  ],
+  "pecas": [
+   {
+    "item": "loot-herbar-efeu",
+    "pista": "hera: muralha do Schwabentor; depois, prensar por um dia"
+   },
+   {
+    "item": "loot-herbar-stechpalme",
+    "pista": "azevinho: jardim da frente na Konviktstraße; depois, prensar por um dia"
+   },
+   {
+    "item": "loot-herbar-mistel",
+    "pista": "visco: árvores do Augustinerplatz; depois, prensar por um dia"
+   },
+   {
+    "item": "loot-herbar-tanne",
+    "pista": "abeto-branco: trilha do Schlossberg; depois, prensar por um dia"
+   },
+   {
+    "item": "loot-herbar-kastanie",
+    "pista": "castanheiro (o ouriço): chão do Schlossberg; depois, prensar por um dia"
+   },
+   {
+    "item": "loot-herbar-bruyere",
+    "pista": "urze-de-inverno: colina de Saint-Claire (trem ou correio pelo Herr Faller); depois, prensar por um dia"
+   },
+   {
+    "item": "loot-herbar-fragon",
+    "pista": "gilbardeira: bosque atrás da praça de Saint-Claire (trem ou correio pelo Herr Faller); depois, prensar por um dia"
+   }
+  ]
+ },
+ "HERBARIO_ITEMS": [
+  {
+   "id": "loot-planta-efeu",
+   "kind": "materia",
+   "nome": "Efeu",
+   "glosa": "hera, fresca (precisa prensar)",
+   "origem": "muralha do Schwabentor",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-stechpalme",
+   "kind": "materia",
+   "nome": "Stechpalme",
+   "glosa": "azevinho, fresca (precisa prensar)",
+   "origem": "jardim da frente na Konviktstraße",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-mistel",
+   "kind": "materia",
+   "nome": "Mistel",
+   "glosa": "visco, fresca (precisa prensar)",
+   "origem": "árvores do Augustinerplatz",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-tanne",
+   "kind": "materia",
+   "nome": "Weißtanne",
+   "glosa": "abeto-branco, fresca (precisa prensar)",
+   "origem": "trilha do Schlossberg",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-kastanie",
+   "kind": "materia",
+   "nome": "Edelkastanie",
+   "glosa": "castanheiro (o ouriço), fresca (precisa prensar)",
+   "origem": "chão do Schlossberg",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-bruyere",
+   "kind": "materia",
+   "nome": "bruyère d'hiver",
+   "glosa": "urze-de-inverno, fresca (precisa prensar)",
+   "origem": "colina de Saint-Claire",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-planta-fragon",
+   "kind": "materia",
+   "nome": "petit houx",
+   "glosa": "gilbardeira, fresca (precisa prensar)",
+   "origem": "bosque atrás da praça de Saint-Claire",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-efeu",
+   "kind": "documento",
+   "nome": "Efeu, gepresst",
+   "glosa": "hera prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-stechpalme",
+   "kind": "documento",
+   "nome": "Stechpalme, gepresst",
+   "glosa": "azevinho prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-mistel",
+   "kind": "documento",
+   "nome": "Mistel, gepresst",
+   "glosa": "visco prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-tanne",
+   "kind": "documento",
+   "nome": "Weißtanne, gepresst",
+   "glosa": "abeto-branco prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-kastanie",
+   "kind": "documento",
+   "nome": "Edelkastanie, gepresst",
+   "glosa": "castanheiro (o ouriço) prensada, de Freiburg",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "comum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-bruyere",
+   "kind": "documento",
+   "nome": "bruyère d'hiver, gepresst",
+   "glosa": "urze-de-inverno prensada, de Saint-Claire",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "incomum",
+   "unico": true
+  },
+  {
+   "id": "loot-herbar-fragon",
+   "kind": "documento",
+   "nome": "petit houx, gepresst",
+   "glosa": "gilbardeira prensada, de Saint-Claire",
+   "origem": "prensa",
+   "usos": [
+    "loot-herbario"
+   ],
+   "raridade": "incomum",
+   "unico": true
+  },
+  {
+   "id": "loot-loeschpapier",
+   "kind": "materia",
+   "nome": "Löschpapier",
+   "glosa": "folha de papel mata-borrão, para prensar plantas",
+   "origem": "papelaria",
+   "usos": [
+    "loot-prensa"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "loot-herbarium",
+   "kind": "objeto",
+   "nome": "Winterherbarium",
+   "glosa": "herbário de inverno: cinco plantas de Freiburg e duas de Saint-Claire",
+   "origem": "montagem",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "unico": true
+  }
+ ],
+ "PLANTAS": [
+  {
+   "id": "efeu",
+   "lingua": "de",
+   "lugar": "muralha do Schwabentor",
+   "nome": "Efeu",
+   "pt": "hera",
+   "guia": {
+    "fala": "Efeu: klettert an Mauern und Bäumen. Die Blätter bleiben auch im Winter grün und haben drei bis fünf Spitzen.",
+    "glosa": "Hera: sobe em muros e árvores. As folhas ficam verdes também no inverno e têm de três a cinco pontas.",
+    "pergunta": "Qual destas é a planta do guia?",
+    "opcoes": [
+     "A trepadeira no muro, folhas verde-escuras com pontas",
+     "O arbusto de folhas brilhantes com espinhos",
+     "O musgo baixinho entre as pedras"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"klettert an Mauern\" = sobe nos muros; \"drei bis fünf Spitzen\" = três a cinco pontas.",
+     "Folhas com espinho seriam \"stachelig\"; o guia fala de pontas (\"Spitzen\") e de subir no muro.",
+     "Musgo não sobe no muro nem tem folhas com pontas."
+    ]
+   }
+  },
+  {
+   "id": "stechpalme",
+   "lingua": "de",
+   "lugar": "jardim da frente na Konviktstraße",
+   "nome": "Stechpalme",
+   "pt": "azevinho",
+   "guia": {
+    "fala": "Stechpalme: ein Strauch mit glänzenden, stacheligen Blättern. Im Winter trägt er rote Beeren.",
+    "glosa": "Azevinho: um arbusto de folhas brilhantes e espinhosas. No inverno dá frutinhas vermelhas.",
+    "pergunta": "Qual destas é a planta do guia?",
+    "opcoes": [
+     "O arbusto de folhas brilhantes e espinhosas, com frutinhas vermelhas",
+     "A trepadeira verde no muro",
+     "O arbusto sem folhas, com frutinhas brancas"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"glänzend\" = brilhante, \"stachelig\" = espinhoso, \"rote Beeren\" = frutinhas vermelhas.",
+     "A trepadeira não é um \"Strauch\" (arbusto) e não tem frutinhas vermelhas.",
+     "As frutinhas do guia são vermelhas (\"rote\"), e as folhas ficam no inverno."
+    ]
+   }
+  },
+  {
+   "id": "mistel",
+   "lingua": "de",
+   "lugar": "árvores do Augustinerplatz",
+   "nome": "Mistel",
+   "pt": "visco",
+   "guia": {
+    "fala": "Mistel: wächst nicht im Boden, sondern hoch oben auf Bäumen. Sie ist rund wie eine Kugel und hat weiße Beeren.",
+    "glosa": "Visco: não cresce no chão, mas lá no alto das árvores. É redondo como uma bola e tem frutinhas brancas.",
+    "pergunta": "Qual destas é a planta do guia?",
+    "opcoes": [
+     "A bola verde no alto da árvore, com frutinhas brancas",
+     "O ninho de pássaro no galho",
+     "O arbusto redondo no canteiro, com frutinhas vermelhas"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"nicht im Boden, sondern auf Bäumen\" = não no chão, mas nas árvores; \"weiße Beeren\" = frutinhas brancas.",
+     "Ninho não tem frutinhas (\"Beeren\"); o guia descreve uma planta.",
+     "O guia diz que não cresce no chão (\"nicht im Boden\"), e as frutinhas são brancas."
+    ]
+   }
+  },
+  {
+   "id": "tanne",
+   "lingua": "de",
+   "lugar": "trilha do Schlossberg",
+   "nome": "Weißtanne",
+   "pt": "abeto-branco",
+   "guia": {
+    "fala": "Weißtanne: flache Nadeln, auf der Unterseite zwei weiße Streifen. Der Baum des Schwarzwalds.",
+    "glosa": "Abeto-branco: agulhas achatadas, com duas listras brancas embaixo. A árvore da Floresta Negra.",
+    "pergunta": "Qual destas é a planta do guia?",
+    "opcoes": [
+     "O galho de agulhas achatadas, com listras brancas por baixo",
+     "O galho de agulhas finas e longas, em tufos de duas",
+     "O galho de agulhas curtas e pontudas que espetam"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"flache Nadeln\" = agulhas achatadas; \"zwei weiße Streifen\" = duas listras brancas.",
+     "Agulhas longas em pares são de pinheiro (\"Kiefer\"); o guia fala de agulhas achatadas.",
+     "Agulhas que espetam são de espruce (\"Fichte\"); o guia diz achatadas e com listras brancas."
+    ]
+   }
+  },
+  {
+   "id": "kastanie",
+   "lingua": "de",
+   "lugar": "chão do Schlossberg",
+   "nome": "Edelkastanie",
+   "pt": "castanheiro (o ouriço)",
+   "guia": {
+    "fala": "Edelkastanie: die Früchte stecken in einer stacheligen Hülle, wie ein kleiner Igel. Im Herbst und Winter liegt sie auf dem Weg.",
+    "glosa": "Castanheiro: as castanhas ficam numa casca espinhosa, como um pequeno ouriço. No outono e no inverno ela fica caída no caminho.",
+    "pergunta": "Qual destas é a planta do guia?",
+    "opcoes": [
+     "A casca cheia de espinhos caída no caminho",
+     "A bolota lisa com chapeuzinho",
+     "A pinha marrom de escamas"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"stachelige Hülle\" = casca espinhosa; \"wie ein kleiner Igel\" = como um pequeno ouriço.",
+     "A bolota lisa é do carvalho (\"Eichel\"); o guia fala de espinhos.",
+     "Pinha é de conífera (\"Zapfen\"); o guia fala de uma casca espinhosa."
+    ]
+   }
+  },
+  {
+   "id": "bruyere",
+   "lingua": "fr",
+   "lugar": "colina de Saint-Claire",
+   "nome": "bruyère d'hiver",
+   "pt": "urze-de-inverno",
+   "guia": {
+    "fala": "Bruyère d'hiver : petit arbuste aux fleurs roses. Elle fleurit en plein hiver, même sous la neige.",
+    "glosa": "Urze-de-inverno: arbustinho de flores rosas. Floresce em pleno inverno, mesmo debaixo da neve.",
+    "pergunta": "Qual destas é a planta do guia?",
+    "opcoes": [
+     "O arbustinho de flores rosas, florido no frio",
+     "O arbusto alto de flores amarelas",
+     "A planta seca e sem flor, esperando a primavera"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"fleurs roses\" = flores rosas; \"fleurit en plein hiver\" = floresce em pleno inverno.",
+     "\"Petit arbuste\" é arbustinho, e as flores são rosas (\"roses\"), não amarelas.",
+     "O guia diz que ela floresce no inverno (\"fleurit en plein hiver\")."
+    ]
+   }
+  },
+  {
+   "id": "fragon",
+   "lingua": "fr",
+   "lugar": "bosque atrás da praça de Saint-Claire",
+   "nome": "petit houx",
+   "pt": "gilbardeira",
+   "guia": {
+    "fala": "Petit houx : feuilles dures et piquantes. Sa baie rouge pousse au milieu de la feuille.",
+    "glosa": "Gilbardeira: folhas duras e espinhosas. A frutinha vermelha nasce no meio da folha.",
+    "pergunta": "Qual destas é a planta do guia?",
+    "opcoes": [
+     "A plantinha espinhosa com a frutinha vermelha no meio da folha",
+     "O arbusto com cachos de frutinhas vermelhas nos galhos",
+     "A planta macia de frutinhas pretas"
+    ],
+    "certa": 0,
+    "porque": [
+     "Isso: \"piquantes\" = espinhosas; \"au milieu de la feuille\" = no meio da folha.",
+     "Frutinhas em cacho nos galhos são do azevinho grande; o guia diz no meio da folha.",
+     "O guia diz folhas duras (\"dures\") e frutinha vermelha (\"rouge\")."
+    ]
+   }
+  }
+ ]
+}
