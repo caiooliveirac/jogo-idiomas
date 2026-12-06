@@ -499,7 +499,7 @@ function frame(now: number) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
-      if (dx || dz) nudge(g, view.movement(dx, -dz), dt)
+      if ((dx || dz) && !acoesH.pilotando()) nudge(g, view.movement(dx, -dz), dt)
       acoesH.passo(g, dt)
       if (bot && !vocabCtrl.isOpen()) {
         // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível

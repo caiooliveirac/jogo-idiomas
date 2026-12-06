@@ -48,6 +48,16 @@ describe('elenco: escala, passo e gestos', () => {
     }
   }, 60_000)
 
+  it('todo jeito de ficar parado em rodízio é em pé: topo da cabeça a até 4,5% da altura (nada de agachar ou abrir as pernas)', async () => {
+    for (const id of ids) {
+      const x = await m(id)
+      for (const c of elenco[id].gestos.ocioso as readonly string[]) {
+        const [menor] = alturaNoClipe(x, x.clipes.get(c))
+        expect(menor / elenco[id].altura, `${id} ${c} ${menor.toFixed(2)}`).toBeGreaterThanOrEqual(0.955)
+      }
+    }
+  }, 120_000)
+
   it('altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles', async () => {
     const alt: Record<string, number> = {}
     for (const id of ids) {
