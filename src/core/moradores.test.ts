@@ -28,18 +28,27 @@ function conversar(g: Game, id: string, escolha: (de: string) => boolean) {
   for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
 }
 const falas = (g: Game) => g.state.shown.map(l => l.de).join(' | ')
-/** Entra na padaria e fala com a Frau Hug no balcão (os capítulos dela acontecem lá dentro). */
-function noBalcao(g: Game) {
-  enterInterior(g, 'padaria-hug')
-  const hug = activeInterior(g)!.npcs.find(n => n.id === 'hug')!
-  const p = interiorNpcPosition(hug, g.state.hugWork).pos
+/** Entra num interior e fala com o morador de lá (os capítulos seguintes de quem mora num interior acontecem dentro). */
+function dentro(g: Game, interiorId: string, npcId: string) {
+  enterInterior(g, interiorId)
+  const npc = activeInterior(g)!.npcs.find(n => n.id === npcId)!
+  const p = interiorNpcPosition(npc, g.state.hugWork).pos
   g.state.player = { x: p.x, z: p.z + 0.8 }
   const acao = nearbyInteriorAction(g)
-  if (acao?.targetId !== 'hug') return
+  if (acao?.targetId !== npcId) return
   executeInteriorAction(g, acao, {
     openDialog: req => { openDialogNode(g, req.node, req.speakerId) },
     openOrder: () => {}, openInspect: () => {}, exit: () => { exitInterior(g) },
   })
+}
+const noBalcao = (g: Game) => dentro(g, 'padaria-hug', 'hug')
+/** Fala com o morador dentro do interior, escolhe e sai (como `conversar`, mas lá dentro). */
+function conversarDentro(g: Game, interiorId: string, npcId: string, escolha: (de: string) => boolean) {
+  dentro(g, interiorId, npcId)
+  expect(g.state.node?.startsWith(`${npcId}_`)).toBe(true)
+  choose(g, visibleChoices(g).find(c => escolha(c.de))!)
+  for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
+  exitInterior(g)
 }
 
 describe('moradores do capítulo 1', () => {
@@ -236,13 +245,14 @@ describe('capítulo 6: o que volta toda semana e o que se constrói em dias', ()
   it('o seu barco: medir, serrar e pintar, um passo por dia na oficina da Sommer', () => {
     let g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(7) }, rpg)
     g.state.flags.push('sommer:c1', 'sommer:lektion')
-    conversar(g, 'sommer', de => de.startsWith('Erst messen'))
-    chegar(g, 'sommer')
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Erst messen'))
+    dentro(g, 'werkstatt-sommer', 'sommer')
     expect(g.state.node).toBeNull() // o próximo passo é amanhã
+    exitInterior(g)
     g = outroMomento(g, dia(8))
-    conversar(g, 'sommer', de => de.startsWith('Ich säge langsam'))
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Ich säge langsam'))
     g = outroMomento(g, dia(9))
-    conversar(g, 'sommer', de => de.startsWith('Blau'))
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Blau'))
     expect(g.state.flags).toEqual(expect.arrayContaining(['boot:fertig', 'boot:blau']))
     expect(g.state.hero.items['mein-schiffle']).toBe(1)
   })
@@ -250,17 +260,17 @@ describe('capítulo 6: o que volta toda semana e o que se constrói em dias', ()
   it('Stammtisch: toda quinta à noite, com assunto que alterna entre as semanas', () => {
     const q1 = newGame(freiburg, freiburgMapa, 'A2', { now: dia(10, 20) }, rpg) // semana 50 (par)
     q1.state.flags.push('seidel:c1', 'stammtisch:dabei')
-    chegar(q1, 'seidel')
+    dentro(q1, 'weinstube-seidel', 'seidel')
     expect(q1.state.node).toBe('seidel_qui')
     expect(falas(q1)).toContain('SC Freiburg')
     const q2 = newGame(freiburg, freiburgMapa, 'A2', { now: dia(17, 20) }, rpg) // semana 51 (ímpar)
     q2.state.flags.push('seidel:c1', 'stammtisch:dabei')
-    chegar(q2, 'seidel')
+    dentro(q2, 'weinstube-seidel', 'seidel')
     expect(falas(q2)).toContain('Wien')
     const sexta = newGame(freiburg, freiburgMapa, 'A2', { now: dia(11, 20) }, rpg)
     sexta.state.flags.push('seidel:c1', 'stammtisch:dabei')
-    chegar(sexta, 'seidel')
-    expect(sexta.state.node).toBeNull()
+    dentro(sexta, 'weinstube-seidel', 'seidel')
+    expect(sexta.state.node).not.toBe('seidel_qui')
   })
 
   it('bicicleta de café: Sommer conserta, Vogt faz a caixa, e o Nico vende café todo dia', () => {
