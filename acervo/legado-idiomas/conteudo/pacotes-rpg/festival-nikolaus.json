@@ -1,0 +1,283 @@
+{
+ "NIKOLAUS_ITEMS": [
+  {
+   "id": "festival-nikolaustuete",
+   "kind": "objeto",
+   "nome": "Nikolaustüte",
+   "glosa": "saquinho com tangerina, nozes e um Nikolaus de chocolate, para a bota da Mia",
+   "origem": "jonas-hoffmann",
+   "usos": [
+    "festival-nikolaus"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "festival-dambedei",
+   "kind": "lembranca",
+   "nome": "ein Dambedei",
+   "glosa": "boneco de massa doce com olhos de passas, o pão do Nikolaus em Baden",
+   "origem": "jonas-hoffmann",
+   "usos": [],
+   "raridade": "comum",
+   "unico": true
+  }
+ ],
+ "NIKOLAUS_LINES": [
+  {
+   "id": "festival-nik-jonas",
+   "npc": "jonas-hoffmann",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "de avental com farinha, falando baixo para a Mia não ouvir",
+   "nivel": {
+    "A0": {
+     "fala": "Heute ist Nikolausabend. Mias Stiefel steht vor der Tür. Ich arbeite heute Nacht. Bitte legen Sie die Tüte in den Stiefel, vor sechs Uhr!",
+     "glosa": "Hoje é noite de Nikolaus. A bota da Mia está na frente da porta. Eu trabalho esta noite. Por favor, ponha o saquinho na bota antes das seis!",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que o Jonas pede?",
+     "opcoes": [
+      "Pôr o saquinho na bota da Mia antes das seis",
+      "Levar a Mia para a escola às seis",
+      "Comprar uma bota nova para a Mia"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"die Tüte in den Stiefel, vor sechs Uhr\".",
+      "Ele não fala de escola; \"vor sechs Uhr\" é o prazo para a bota.",
+      "\"Stiefel steht vor der Tür\": a bota já está lá."
+     ]
+    },
+    "B1": {
+     "fala": "Sie wissen ja, heute Nacht kommt der Nikolaus. Mias Stiefel steht schon geputzt vor der Tür, aber ich muss um drei in die Backstube. Könnten Sie die Tüte reinlegen? Am besten, bevor sie um halb sieben aufwacht, sonst ist der Zauber weg.",
+     "glosa": "Você sabe, esta noite vem o Nikolaus. A bota da Mia já está limpinha na frente da porta, mas eu tenho que ir para a padaria às três. Você poderia pôr o saquinho dentro? De preferência antes de ela acordar às seis e meia, senão a magia acaba.",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que, onde e até quando?",
+     "opcoes": [
+      "O saquinho na bota da porta, antes das 6h30",
+      "O saquinho na bota da porta, depois das 6h30",
+      "O saquinho na padaria, às três"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Stiefel … vor der Tür\" e \"bevor sie um halb sieben aufwacht\".",
+      "\"bevor\" = antes; depois a magia acaba.",
+      "Às três é quando ele vai para a padaria (\"Backstube\")."
+     ]
+    }
+   }
+  },
+  {
+   "id": "festival-nik-zettel",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "bilhete com letra apressada e um saquinho vermelho pendurado na maçaneta",
+   "nivel": {
+    "A0": {
+     "fala": "Hallo! Heute ist Nikolaus. Bitte die Tüte in Mias Stiefel legen (vor der Tür, 3. Stock). Vor 6 Uhr! Danke, Jonas",
+     "glosa": "Oi! Hoje é Nikolaus. Por favor, pôr o saquinho na bota da Mia (na frente da porta, 3º andar). Antes das 6h! Obrigado, Jonas",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que diz o bilhete?",
+     "opcoes": [
+      "Pôr o saquinho na bota da Mia, 3º andar, antes das 6h",
+      "Pôr o saquinho na sua própria bota antes das 6h",
+      "Devolver o saquinho ao Jonas no 3º andar"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"in Mias Stiefel legen\", \"3. Stock\", \"Vor 6 Uhr\".",
+      "É a bota da Mia (\"Mias Stiefel\").",
+      "\"legen\" = pôr, colocar; não é devolver."
+     ]
+    },
+    "B1": {
+     "fala": "Liebe Nachbarin, lieber Nachbar, ich stehe um drei in der Backstube und schaffe es nicht. Könnten Sie die Tüte in Mias Stiefel legen? Er steht vor unserer Tür. Bitte vor halb sieben, und leise! Tausend Dank, Jonas",
+     "glosa": "Querida vizinha, querido vizinho, às três eu estou na padaria e não consigo. Você poderia pôr o saquinho na bota da Mia? Ela está na frente da nossa porta. Por favor, antes das seis e meia, e em silêncio! Mil obrigados, Jonas",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que o Jonas pede?",
+     "opcoes": [
+      "Pôr o saquinho na bota da Mia antes das 6h30, sem barulho",
+      "Pôr o saquinho na bota da Mia às três, na padaria",
+      "Acordar a Mia às 6h30 para ver a bota"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"in Mias Stiefel legen\", \"vor halb sieben\" e \"leise\".",
+      "Às três é quando ele vai à padaria.",
+      "\"leise\" = em silêncio; ninguém deve acordar a Mia."
+     ]
+    }
+   }
+  },
+  {
+   "id": "festival-nik-wunsch",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "papel dobrado em quatro, letra de criança e uma estrela desenhada",
+   "nivel": {
+    "A0": {
+     "fala": "Lieber Nikolaus! Ich wünsche mir Mandarinen und Nüsse. Und ich liebe Sterne. Deine Mia (8)",
+     "glosa": "Querido Nikolaus! Eu quero tangerinas e nozes. E eu amo estrelas. Sua Mia (8)",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que a Mia deseja?",
+     "opcoes": [
+      "Tangerinas, nozes, e ela ama estrelas",
+      "Chocolate e uma boneca",
+      "Uma bota nova e meias"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Mandarinen und Nüsse\" e \"ich liebe Sterne\".",
+      "Ela não pede chocolate nem boneca.",
+      "Ela não fala de bota nova."
+     ]
+    },
+    "B1": {
+     "fala": "Lieber Nikolaus, ich war dieses Jahr fast immer brav. Ich wünsche mir Mandarinen, Nüsse und, wenn es geht, eine Karte vom Himmel, damit ich den Großen Wagen finde. Papa sagt, das ist zu schwer für dich. Deine Mia",
+     "glosa": "Querido Nikolaus, este ano eu me comportei quase sempre. Eu quero tangerinas, nozes e, se der, um mapa do céu, para eu achar a Ursa Maior. O papai diz que isso é difícil demais para você. Sua Mia",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que daria mais alegria à Mia?",
+     "opcoes": [
+      "Um mapa do céu para achar a Ursa Maior",
+      "Um carrinho de brinquedo",
+      "Mais nozes do que tangerinas"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"eine Karte vom Himmel, damit ich den Großen Wagen finde\". \"Großer Wagen\" = Ursa Maior.",
+      "\"Wagen\" aqui é a constelação, não um carrinho.",
+      "Ela pede as duas coisas; o pedido especial é o mapa."
+     ]
+    }
+   }
+  },
+  {
+   "id": "festival-nik-vers",
+   "npc": "mia-hoffmann",
+   "lingua": "de",
+   "modalidade": "falar",
+   "cena": "sentada no degrau, de touca, nervosa",
+   "nivel": {
+    "A0": {
+     "fala": "Lieber, guter Nikolaus … und dann? Ich weiß es nicht mehr!",
+     "glosa": "Querido, bom Nikolaus… e depois? Não lembro mais!",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "Complete o verso para a Mia.",
+     "opcoes": [
+      "Bring den kleinen Kindern was!",
+      "Bring den kleinen Kindern Haus!",
+      "Gib mir sofort Schokolade!"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"bring den kleinen Kindern was\" = traga alguma coisa para as crianças pequenas.",
+      "\"Haus\" até rima com \"Nikolaus\", mas o verso não é esse.",
+      "Rima nenhuma, e nada educado com o Nikolaus!"
+     ],
+     "opcoesGlosa": [
+      "Traga alguma coisa para as crianças pequenas!",
+      "Traga casa para as crianças pequenas!",
+      "Me dá chocolate agora!"
+     ]
+    },
+    "B1": {
+     "fala": "Ich kann den Anfang und das Ende, aber die Mitte ist weg. „Lieber, guter Nikolaus, bring den kleinen Kindern was …“ und dann kommt was mit den Großen.",
+     "glosa": "Eu sei o começo e o fim, mas o meio sumiu. \"Querido, bom Nikolaus, traga alguma coisa para as crianças pequenas…\" e depois vem algo com os grandes.",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "Diga a parte dos grandes.",
+     "opcoes": [
+      "Die Großen lässt du laufen, die können sich was kaufen.",
+      "Die Großen lässt du laufen, die müssen alles verkaufen.",
+      "Die Großen bleiben zu Hause und machen eine Pause."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"deixa os grandes irem, eles podem comprar algo para si\". É o verso tradicional.",
+      "Rima, mas o verso diz \"sich was kaufen\" (comprar algo para si).",
+      "Rima também, mas não é o verso que a Mia aprendeu."
+     ],
+     "opcoesGlosa": [
+      "Os grandes você deixa ir, eles podem comprar algo para si.",
+      "Os grandes você deixa ir, eles têm que vender tudo.",
+      "Os grandes ficam em casa e fazem uma pausa."
+     ]
+    }
+   }
+  },
+  {
+   "id": "festival-nik-heft",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "caderno da escola com adesivos de planeta",
+   "nivel": {
+    "A0": {
+     "fala": "Mein Nikolaus-Gedicht: Lieber, guter Nikolaus, bring den kleinen Kindern was. Die Großen lässt du laufen, die können sich was kaufen.",
+     "glosa": "Meu verso do Nikolaus: Querido, bom Nikolaus, traga alguma coisa para as crianças pequenas. Os grandes você deixa ir, eles podem comprar algo para si.",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que o verso pede ao Nikolaus?",
+     "opcoes": [
+      "Que traga algo para as crianças; os grandes compram sozinhos",
+      "Que traga algo para os grandes; as crianças compram sozinhas",
+      "Que não traga nada para ninguém"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"bring den kleinen Kindern was\" e \"die Großen … können sich was kaufen\".",
+      "É ao contrário: os pequenos ganham, os grandes compram.",
+      "\"bring … was\" = traga alguma coisa."
+     ]
+    },
+    "B1": {
+     "fala": "Hausaufgabe bis 6. Dezember: das Nikolaus-Gedicht auswendig lernen. „Lieber, guter Nikolaus, bring den kleinen Kindern was. Die Großen lässt du laufen, die können sich was kaufen.“ Tipp von Frau Weber: laut üben, am besten vor Publikum!",
+     "glosa": "Lição de casa até 6 de dezembro: decorar o verso do Nikolaus. \"Querido, bom Nikolaus, traga alguma coisa para as crianças pequenas. Os grandes você deixa ir, eles podem comprar algo para si.\" Dica da professora Weber: treinar em voz alta, de preferência para uma plateia!",
+     "ensina": [
+      "de.A1.nikolaus"
+     ],
+     "pergunta": "O que a professora recomenda?",
+     "opcoes": [
+      "Treinar em voz alta, de preferência com plateia",
+      "Ler em silêncio antes de dormir",
+      "Escrever o verso dez vezes"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"laut üben, am besten vor Publikum\".",
+      "\"laut\" = em voz alta, não em silêncio.",
+      "Ela não fala de escrever; \"auswendig lernen\" = decorar."
+     ]
+    }
+   }
+  }
+ ],
+ "NIKOLAUS_MEMORIA": {
+  "mia-hoffmann": {
+   "festival-nik-sternkarte": {
+    "de": "Der Nikolaus hat mir eine Sternkarte in den Stiefel gelegt! Mit dem Großen Wagen! Woher wusste er das?",
+    "pt": "O Nikolaus pôs um mapa de estrelas na minha bota! Com a Ursa Maior! Como ele sabia?"
+   },
+   "festival-nik-vers": {
+    "de": "Ich habe dem echten Nikolaus mein Gedicht aufgesagt. Ganz ohne Fehler! Na ja, fast.",
+    "pt": "Eu recitei meu verso para o Nikolaus de verdade. Sem nenhum erro! Bom, quase."
+   }
+  }
+ }
+}

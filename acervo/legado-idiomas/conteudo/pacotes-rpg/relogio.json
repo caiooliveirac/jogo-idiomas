@@ -1,0 +1,693 @@
+{
+ "FATOS": {
+  "spur-marke": "examinar a marca do relógio",
+  "spur-etikett": "decifrar a etiqueta",
+  "spur-carta": "ouvir a carta no arquivo",
+  "oficina-wehrle": "descobrir quem fez o relógio",
+  "anleitung": "entender as instruções da oficina",
+  "auftrag": "falar com o Herr Brandt",
+  "q-original": "só com o cuco original de 1887",
+  "q-replica": "só com uma réplica fiel",
+  "tem-cuco": "você já tem um cuco",
+  "endereco-laurent": "ler o bilhete em francês",
+  "recado-brandt": "ler o aviso da porta",
+  "pedido-mapa": "ouvir o pedido da feirante"
+ },
+ "MEMORIA_FALAS": {
+  "herr-brandt": {
+   "vendeu-original": {
+    "de": "Ihre Uhr hat einen Sammler aus Basel glücklich gemacht. Er fragt, ob Sie noch mehr finden.",
+    "pt": "O seu relógio deixou feliz um colecionador de Basileia. Ele pergunta se você acha mais."
+   },
+   "vendeu": {
+    "de": "Die Uhr ist schon weg, ein Tourist hat sie gekauft. Danke für die Arbeit!",
+    "pt": "O relógio já foi, um turista comprou. Obrigado pelo trabalho!"
+   },
+   "emprestou": {
+    "de": "Alle bleiben vor Ihrer Uhr stehen! Und um zwölf ruft der Kuckuck. Die Kinder lieben das.",
+    "pt": "Todo mundo para na frente do seu relógio! E ao meio-dia o cuco canta. As crianças adoram."
+   },
+   "guardou": {
+    "de": "Und? Ruft der Kuckuck noch pünktlich? Schade für die Ausstellung, aber bei Ihnen ist sie gut aufgehoben.",
+    "pt": "E aí? O cuco ainda canta na hora certa? Pena para a exposição, mas com você ele está em boas mãos."
+   }
+  },
+  "toni-wehrle": {
+   "bisneto": {
+    "de": "Ich habe meiner Mutter von der Uhr erzählt. Sie hat geweint. Nächstes Jahr bringe ich alte Fotos mit.",
+    "pt": "Contei à minha mãe sobre o relógio. Ela chorou. Ano que vem eu trago fotos antigas."
+   }
+  },
+  "frau-sommer": {
+   "restaurou": {
+    "de": "Die Wehrle-Uhr? So ein schönes Werk hatte ich lange nicht auf dem Tisch.",
+    "pt": "O relógio do Wehrle? Fazia tempo que não tinha um mecanismo tão bonito na bancada."
+   }
+  }
+ },
+ "RELOGIO_ITEMS": [
+  {
+   "id": "uhr-defekt",
+   "kind": "objeto",
+   "nome": "die alte Kuckucksuhr",
+   "glosa": "o relógio cuco antigo, sem o cuco",
+   "origem": "herr-brandt",
+   "usos": [
+    "feira-relogio"
+   ],
+   "raridade": "incomum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "kuckuck-original",
+   "kind": "objeto",
+   "nome": "der Original-Kuckuck",
+   "glosa": "o cuco original de 1887, achado numa caixa de peças",
+   "origem": "herr-brandt",
+   "usos": [
+    "feira-relogio"
+   ],
+   "raridade": "raro",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "kuckuck-wehrle",
+   "kind": "objeto",
+   "nome": "ein Kuckuck nach Wehrle-Art",
+   "glosa": "cuco entalhado pelo bisneto do relojoeiro, fiel ao original",
+   "origem": "toni-wehrle",
+   "usos": [
+    "feira-relogio"
+   ],
+   "raridade": "incomum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "kuckuck-neu",
+   "kind": "objeto",
+   "nome": "ein neuer Kuckuck",
+   "glosa": "cuco novo, comprado na banca",
+   "origem": "toni-wehrle",
+   "usos": [
+    "feira-relogio"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "kuckuck-alt",
+   "kind": "objeto",
+   "nome": "ein alter Kuckuck",
+   "glosa": "cuco antigo de outra fábrica, da caixa do pai da Frau Keller",
+   "origem": "frau-keller",
+   "usos": [
+    "feira-relogio"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "kuckuck-werkstatt",
+   "kind": "objeto",
+   "nome": "ein einfacher Werkstatt-Kuckuck",
+   "glosa": "cuco simples de reposição, da gaveta da oficina",
+   "origem": "frau-sommer",
+   "usos": [
+    "feira-relogio"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "kuckucksuhr",
+   "kind": "objeto",
+   "nome": "die Kuckucksuhr von 1887",
+   "glosa": "o relógio cuco restaurado, funcionando",
+   "origem": "frau-sommer",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "raro",
+   "unico": true
+  },
+  {
+   "id": "plakette",
+   "kind": "lembranca",
+   "nome": "Plakette: Leihgabe zur Uhrenausstellung",
+   "glosa": "plaqueta de quem emprestou o relógio para a exposição",
+   "origem": "herr-brandt",
+   "usos": [],
+   "raridade": "incomum",
+   "unico": true
+  },
+  {
+   "id": "tasse",
+   "kind": "lembranca",
+   "nome": "Tasse vom Weihnachtsmarkt",
+   "glosa": "caneca do mercado de Natal (você ficou com ela em vez de devolver o Pfand)",
+   "origem": "toni-wehrle",
+   "usos": [],
+   "raridade": "comum",
+   "unico": true
+  }
+ ],
+ "RELOGIO_LINES": [
+  {
+   "id": "brandt-uhr",
+   "npc": "herr-brandt",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "animado, girando o relógio nas mãos",
+   "nivel": {
+    "A0": {
+     "fala": "Schauen Sie! Eine Kuckucksuhr, sehr alt. Aber der Kuckuck fehlt. Sie ist für die Ausstellung.",
+     "glosa": "Olhe! Um relógio cuco, muito antigo. Mas falta o cuco. É para a exposição.",
+     "ensina": [
+      "de.A1.falta"
+     ],
+     "pergunta": "O que há com o relógio, e para que é?",
+     "opcoes": [
+      "Falta o cuco; é para a exposição",
+      "Falta o pêndulo; é para a exposição",
+      "Falta o cuco; é para vender amanhã"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"der Kuckuck fehlt\" e \"für die Ausstellung\".",
+      "\"Kuckuck\" é o passarinho que canta; pêndulo seria \"Pendel\".",
+      "\"Ausstellung\" = exposição; ele não fala de vender."
+     ]
+    },
+    "B1": {
+     "fala": "Die hier habe ich letzte Woche auf einem Dachboden in Herdern gefunden. Schwarzwald, schätze ich, über hundert Jahre alt. Leider fehlt der Kuckuck, und das Etikett ist kaum lesbar. Wenn Sie sie bis zur Ausstellung im Kaufhaus zum Laufen bringen, gehört sie Ihnen.",
+     "glosa": "Este aqui eu achei semana passada num sótão em Herdern. Floresta Negra, eu acho, mais de cem anos. Infelizmente falta o cuco, e a etiqueta mal dá para ler. Se você fizer ele funcionar até a exposição no Kaufhaus, ele é seu.",
+     "ensina": [
+      "de.B1.relato",
+      "de.A1.falta"
+     ],
+     "pergunta": "Qual é o trato?",
+     "opcoes": [
+      "Se o relógio funcionar até a exposição, ele fica com você",
+      "Se o relógio funcionar até a exposição, ele paga a restauração",
+      "Se você achar o cuco até a exposição, ele vende barato"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Wenn Sie sie … zum Laufen bringen, gehört sie Ihnen\" = se fizer funcionar, é seu.",
+      "\"gehört sie Ihnen\" = pertence a você; ele não fala em pagar.",
+      "Ele pede o relógio funcionando (\"zum Laufen bringen\"), e o prêmio é o próprio relógio."
+     ]
+    }
+   }
+  },
+  {
+   "id": "brandt-zettel",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "bilhete preso no relógio, letra apressada",
+   "nivel": {
+    "A0": {
+     "fala": "Die Uhr ist für Sie! Der Kuckuck fehlt. Bitte reparieren. Danke! – Brandt",
+     "glosa": "O relógio é para você! Falta o cuco. Por favor, consertar. Obrigado! – Brandt",
+     "ensina": [
+      "de.A1.falta",
+      "de.A0.saudar"
+     ],
+     "pergunta": "O que o bilhete pede?",
+     "opcoes": [
+      "Consertar o relógio, que está sem o cuco",
+      "Devolver o relógio, que está sem o cuco",
+      "Comprar um cuco para o Herr Brandt"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Der Kuckuck fehlt. Bitte reparieren.\"",
+      "\"Die Uhr ist für Sie\" = o relógio é para você; não é para devolver.",
+      "Ele pede o conserto (\"reparieren\"), não uma compra (\"kaufen\")."
+     ]
+    },
+    "B1": {
+     "fala": "Bin gleich zurück, nur kurz bei der Bank. Die Kuckucksuhr ist für Sie: Wenn Sie sie bis zur Ausstellung zum Laufen bringen, gehört sie Ihnen. Der Kuckuck fehlt leider. – Brandt",
+     "glosa": "Volto já, só fui rapidinho ao banco. O relógio cuco é para você: se fizer funcionar até a exposição, é seu. O cuco infelizmente está faltando. – Brandt",
+     "ensina": [
+      "de.A2.recado",
+      "de.A1.falta"
+     ],
+     "pergunta": "O que o bilhete diz?",
+     "opcoes": [
+      "Ele volta já; o relógio é seu se funcionar até a exposição",
+      "Ele volta amanhã; o relógio é seu se funcionar até a exposição",
+      "Ele volta já; o relógio vai para a exposição sem conserto"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Bin gleich zurück\" e \"gehört sie Ihnen\".",
+      "\"gleich zurück\" = volto já.",
+      "Ele quer o relógio funcionando (\"zum Laufen bringen\")."
+     ]
+    }
+   }
+  },
+  {
+   "id": "marke",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "marca a fogo na madeira, no verso do relógio",
+   "nivel": {
+    "A0": {
+     "fala": "Uhrmacher J. Wehrle · Furtwangen im Schwarzwald · 1887",
+     "glosa": "Relojoeiro J. Wehrle · Furtwangen, na Floresta Negra · 1887",
+     "ensina": [
+      "de.A1.procedencia"
+     ],
+     "pergunta": "Onde e quando o relógio foi feito?",
+     "opcoes": [
+      "Em Furtwangen, em 1887",
+      "Em Freiburg, em 1887",
+      "Em Furtwangen, em 1878"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Furtwangen im Schwarzwald · 1887\".",
+      "A marca diz Furtwangen, não Freiburg.",
+      "Leia de novo o ano: 1887."
+     ]
+    },
+    "B1": {
+     "fala": "Gebaut von Johann Wehrle, Uhrmacher in Furtwangen, im Jahre 1887. Gehäuse aus Tannenholz, Kuckuck handgeschnitzt aus Nussbaum.",
+     "glosa": "Feito por Johann Wehrle, relojoeiro em Furtwangen, no ano de 1887. Caixa de pinho, cuco entalhado à mão em nogueira.",
+     "ensina": [
+      "de.A1.procedencia"
+     ],
+     "pergunta": "De que madeira era o cuco original?",
+     "opcoes": [
+      "Nogueira, entalhado à mão",
+      "Pinho, entalhado à mão",
+      "Nogueira, feito em fábrica"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Kuckuck handgeschnitzt aus Nussbaum\".",
+      "Pinho (\"Tannenholz\") é a caixa, não o cuco.",
+      "\"handgeschnitzt\" = entalhado à mão."
+     ]
+    }
+   }
+  },
+  {
+   "id": "etikett",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "etiqueta de papel rasgada, metade ilegível",
+   "nivel": {
+    "A0": {
+     "fala": "… Wehrle … Schwarzw… · Kuckuck handgeschnitzt · …",
+     "glosa": "… Wehrle … Floresta Ne… · Cuco entalhado à mão · …",
+     "ensina": [
+      "de.A1.procedencia"
+     ],
+     "pergunta": "O que dá para ler na etiqueta?",
+     "opcoes": [
+      "O nome Wehrle e que o cuco era entalhado à mão",
+      "O nome Wehrle e que o cuco era de fábrica",
+      "Só a palavra Floresta Negra"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Wehrle\" e \"Kuckuck handgeschnitzt\".",
+      "\"handgeschnitzt\" = entalhado à mão, o contrário de fábrica.",
+      "Dá para ler mais: o nome Wehrle e o cuco entalhado."
+     ]
+    },
+    "B1": {
+     "fala": "Uhrenfabri… Wehrle & Sohn · Furtw… · Ersatzteile nur vom Hersteller. Original-Kuckuck bitte in der Werkst… nachbestellen.",
+     "glosa": "Fábrica de relógi… Wehrle & Filho · Furtw… · Peças de reposição só do fabricante. Cuco original: favor encomendar de novo na ofici…",
+     "ensina": [
+      "de.A1.procedencia"
+     ],
+     "pergunta": "O que a etiqueta recomenda se faltar o cuco?",
+     "opcoes": [
+      "Encomendar um cuco original na oficina Wehrle",
+      "Comprar um cuco em qualquer loja",
+      "Mandar o relógio inteiro de volta a Furtwangen"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Original-Kuckuck bitte in der Werkst[att] nachbestellen\".",
+      "\"nur vom Hersteller\" = só do fabricante.",
+      "A etiqueta fala em encomendar a peça (\"nachbestellen\"), não em devolver o relógio."
+     ]
+    }
+   }
+  },
+  {
+   "id": "lenz-brief",
+   "npc": "dr-lenz",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "concentrada, lendo devagar uma letra antiga",
+   "nivel": {
+    "A0": {
+     "fala": "Der Brief ist von 1890. Johann Wehrle schreibt: Der Kuckuck ist aus Nussbaum. Die Werkstatt bekommt sein Sohn Anton.",
+     "glosa": "A carta é de 1890. Johann Wehrle escreve: o cuco é de nogueira. A oficina fica com o filho dele, Anton.",
+     "ensina": [
+      "de.A1.procedencia",
+      "de.A1.historia"
+     ],
+     "pergunta": "O que a carta conta?",
+     "opcoes": [
+      "O cuco é de nogueira; o filho Anton fica com a oficina",
+      "O cuco é de nogueira; o filho Anton vende a oficina",
+      "O cuco é de pinho; o filho Anton fica com a oficina"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"aus Nussbaum\" e \"Die Werkstatt bekommt sein Sohn Anton\".",
+      "\"bekommt\" = recebe, fica com; não vende.",
+      "\"Nussbaum\" = nogueira."
+     ]
+    },
+    "B1": {
+     "fala": "Das ist Kurrentschrift, die kann heute kaum noch jemand lesen. Johann Wehrle schreibt 1890 an einen Kunden in Freiburg: Den Kuckuck schnitze er immer selbst, aus Nussbaum, mit roten Flügelspitzen. Und die Werkstatt übernimmt bald sein Sohn Anton.",
+     "glosa": "Isto é letra Kurrent, quase ninguém sabe ler hoje. Johann Wehrle escreve em 1890 a um cliente em Freiburg: o cuco ele sempre entalha pessoalmente, em nogueira, com as pontas das asas vermelhas. E logo o filho, Anton, vai assumir a oficina.",
+     "ensina": [
+      "de.A1.procedencia",
+      "de.A1.historia"
+     ],
+     "pergunta": "O que a carta revela?",
+     "opcoes": [
+      "O cuco era de nogueira com pontas das asas vermelhas; o filho Anton assumiria a oficina",
+      "O cuco era de nogueira com pontas das asas vermelhas; o filho Anton fecharia a oficina",
+      "O cuco era vermelho por inteiro; o filho Anton assumiria a oficina"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"aus Nussbaum, mit roten Flügelspitzen\" e \"übernimmt bald sein Sohn Anton\".",
+      "\"übernimmt\" = assume, continua; não fecha.",
+      "Só as pontas das asas (\"Flügelspitzen\") são vermelhas."
+     ]
+    }
+   }
+  },
+  {
+   "id": "keller-kiste",
+   "npc": "frau-keller",
+   "lingua": "de",
+   "modalidade": "falar",
+   "cena": "na porta, com a Luna farejando o relógio",
+   "nivel": {
+    "A0": {
+     "fala": "Der Vater von Frau Keller hatte viele alte Uhren.",
+     "glosa": "O pai da Frau Keller tinha muitos relógios antigos.",
+     "ensina": [
+      "de.A1.pedir"
+     ],
+     "pergunta": "Peça um cuco velho à Frau Keller.",
+     "opcoes": [
+      "Haben Sie vielleicht einen alten Kuckuck?",
+      "Haben Sie vielleicht einen alten Kuchen?",
+      "Sie haben vielleicht einen alten Kuckuck."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: pergunta pelo verbo, com \"vielleicht\" para ser gentil.",
+      "\"Kuchen\" = bolo! O passarinho é \"Kuckuck\".",
+      "Com o verbo em 2º lugar vira afirmação, não pedido."
+     ],
+     "opcoesGlosa": [
+      "A senhora teria, por acaso, um cuco velho?",
+      "A senhora teria, por acaso, um bolo velho?",
+      "A senhora talvez tenha um cuco velho."
+     ]
+    },
+    "B1": {
+     "fala": "Frau Keller erzählt oft von ihrem Vater, der in seiner Freizeit alte Uhren repariert hat. Im Keller steht noch seine Kiste.",
+     "glosa": "A Frau Keller sempre conta do pai, que consertava relógios antigos nas horas vagas. No porão ainda está a caixa dele.",
+     "ensina": [
+      "de.A1.pedir",
+      "de.A1.falta"
+     ],
+     "pergunta": "Explique o que falta e peça com cuidado.",
+     "opcoes": [
+      "Haben Sie vielleicht noch Teile von Ihrem Vater? Mir fehlt ein Kuckuck für eine alte Uhr.",
+      "Haben Sie vielleicht noch Teile von Ihrem Vater? Mir fehlt eine Uhr für einen alten Kuckuck.",
+      "Geben Sie mir die Teile von Ihrem Vater. Mir fehlt ein Kuckuck."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: pedido gentil e o que falta (\"Mir fehlt ein Kuckuck\").",
+      "Ficou invertido: falta o cuco para o relógio, não o relógio para o cuco.",
+      "É sobre as coisas do pai dela: uma ordem (\"Geben Sie mir\") soa dura."
+     ],
+     "opcoesGlosa": [
+      "A senhora ainda teria peças do seu pai? Me falta um cuco para um relógio antigo.",
+      "A senhora ainda teria peças do seu pai? Me falta um relógio para um cuco antigo.",
+      "Me dê as peças do seu pai. Me falta um cuco."
+     ]
+    }
+   }
+  },
+  {
+   "id": "toni-preis",
+   "npc": "toni-wehrle",
+   "lingua": "de",
+   "modalidade": "falar",
+   "cena": "simpático, mãos cheias de lascas de madeira",
+   "nivel": {
+    "A0": {
+     "fala": "Toni: „Ein Kuckuck? Zwölf Euro.“",
+     "glosa": "Toni: \"Um cuco? Doze euros.\"",
+     "ensina": [
+      "de.A0.preco"
+     ],
+     "pergunta": "Compre o cuco.",
+     "opcoes": [
+      "Einen Kuckuck, bitte. Hier, zwölf Euro.",
+      "Einen Kuckuck, bitte. Hier, zwanzig Euro.",
+      "Zwei Kuckucke, bitte. Hier, zwölf Euro."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: um cuco, doze euros (\"zwölf\").",
+      "\"zwanzig\" = vinte; o preço é \"zwölf\" = doze.",
+      "\"Zwei\" = dois, e você paga por um só."
+     ],
+     "opcoesGlosa": [
+      "Um cuco, por favor. Aqui, doze euros.",
+      "Um cuco, por favor. Aqui, vinte euros.",
+      "Dois cucos, por favor. Aqui, doze euros."
+     ]
+    },
+    "B1": {
+     "fala": "Toni: „Die großen kosten fünfzehn, die kleinen zwölf. Alles handgeschnitzt, hier am Stand. Für Ihre Uhr passt nur ein kleiner.“",
+     "glosa": "Toni: \"Os grandes custam quinze, os pequenos doze. Tudo entalhado à mão, aqui na banca. Para o seu relógio, só serve um pequeno.\"",
+     "ensina": [
+      "de.A0.preco",
+      "de.A1.procedencia"
+     ],
+     "pergunta": "Leve o que serve no relógio e pague.",
+     "opcoes": [
+      "Dann nehme ich einen kleinen. Zwölf Euro, bitte.",
+      "Dann nehme ich einen großen. Zwölf Euro, bitte.",
+      "Dann nehme ich einen kleinen. Fünfzehn Euro, bitte."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: o pequeno serve (\"passt nur ein kleiner\") e custa doze.",
+      "O grande não cabe no relógio, e custa quinze.",
+      "Quinze é o preço do grande; o pequeno custa doze."
+     ],
+     "opcoesGlosa": [
+      "Então levo um pequeno. Doze euros, por favor.",
+      "Então levo um grande. Doze euros, por favor.",
+      "Então levo um pequeno. Quinze euros, por favor."
+     ]
+    }
+   }
+  },
+  {
+   "id": "toni-feilschen",
+   "npc": "toni-wehrle",
+   "lingua": "de",
+   "modalidade": "falar",
+   "cena": "divertido, gosta de uma boa conversa de preço",
+   "nivel": {
+    "A0": {
+     "fala": "Toni: „Zwölf Euro.“ Sie haben nicht viel Geld.",
+     "glosa": "Toni: \"Doze euros.\" Você não tem muito dinheiro.",
+     "ensina": [
+      "de.A0.preco"
+     ],
+     "pergunta": "Proponha oito euros, com educação.",
+     "opcoes": [
+      "Geht es auch für acht Euro?",
+      "Geht es auch für achtzehn Euro?",
+      "Es geht für acht Euro."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Geht es auch für…?\" = dá para fazer por…?",
+      "\"achtzehn\" = dezoito, mais caro que doze.",
+      "Sem o verbo no começo é afirmação, não pergunta."
+     ],
+     "opcoesGlosa": [
+      "Dá para fazer por oito euros?",
+      "Dá para fazer por dezoito euros?",
+      "Dá por oito euros."
+     ]
+    },
+    "B1": {
+     "fala": "Toni hält den Kuckuck hoch: „Zwölf Euro, und das ist schon ein Freundschaftspreis.“",
+     "glosa": "Toni levanta o cuco: \"Doze euros, e isso já é preço de amigo.\"",
+     "ensina": [
+      "de.B1.negociar"
+     ],
+     "pergunta": "Proponha oito euros e ofereça algo em troca.",
+     "opcoes": [
+      "Sagen wir acht Euro? Dafür erzähle ich am ganzen Markt von Ihrem Stand.",
+      "Sagen wir acht Euro? Sonst kaufe ich nie wieder bei Ihnen.",
+      "Acht Euro. Mehr ist das nicht wert."
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Sagen wir…\" propõe, e você oferece algo em troca.",
+      "Ameaçar (\"sonst…\") estraga a conversa e a relação.",
+      "Desvalorizar o trabalho dele (\"nicht wert\") ofende o artesão."
+     ],
+     "opcoesGlosa": [
+      "Digamos oito euros? Em troca, falo da sua banca no mercado inteiro.",
+      "Digamos oito euros? Senão nunca mais compro com você.",
+      "Oito euros. Não vale mais que isso."
+     ]
+    }
+   }
+  },
+  {
+   "id": "toni-ahne",
+   "npc": "toni-wehrle",
+   "lingua": "de",
+   "modalidade": "falar",
+   "cena": "surpreso, depois emocionado",
+   "nivel": {
+    "A0": {
+     "fala": "Am Stand steht: „Holzschnitzerei Wehrle“.",
+     "glosa": "Na banca está escrito: \"Entalhes Wehrle\".",
+     "ensina": [
+      "de.A1.procedencia"
+     ],
+     "pergunta": "Conte a ele quem fez o relógio.",
+     "opcoes": [
+      "Diese Uhr ist von Johann Wehrle. Ist das Ihre Familie?",
+      "Diese Uhr ist für Johann Wehrle. Ist das Ihre Familie?",
+      "Diese Uhr ist von Johann Wehrle. Sind Sie Johann?"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"ist von\" = é de, foi feito por.",
+      "\"für\" = para; quem fez vai com \"von\".",
+      "O Johann fez o relógio em 1887: o Toni pode ser da família, não ele mesmo."
+     ],
+     "opcoesGlosa": [
+      "Este relógio é do Johann Wehrle. É a sua família?",
+      "Este relógio é para o Johann Wehrle. É a sua família?",
+      "Este relógio é do Johann Wehrle. O senhor é o Johann?"
+     ]
+    },
+    "B1": {
+     "fala": "Am Stand hängt ein altes Schild: „Holzschnitzerei Wehrle, seit 1862“.",
+     "glosa": "Na banca há uma placa antiga: \"Entalhes Wehrle, desde 1862\".",
+     "ensina": [
+      "de.A1.procedencia"
+     ],
+     "pergunta": "Diga quem fez o relógio, onde e quando, e pergunte pela família.",
+     "opcoes": [
+      "Diese Uhr hat Johann Wehrle 1887 in Furtwangen gebaut. Gehört er zu Ihrer Familie?",
+      "Diese Uhr hat Johann Wehrle 1887 in Freiburg gebaut. Gehört er zu Ihrer Familie?",
+      "Diese Uhr hat Johann Wehrle 1887 in Furtwangen gekauft. Gehört er zu Ihrer Familie?"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: quem (\"Johann Wehrle\"), quando (\"1887\"), onde (\"Furtwangen\") e \"gebaut\".",
+      "A marca diz Furtwangen, não Freiburg.",
+      "\"gekauft\" = comprou; ele construiu (\"gebaut\")."
+     ],
+     "opcoesGlosa": [
+      "Este relógio foi feito por Johann Wehrle em 1887, em Furtwangen. Ele é da sua família?",
+      "Este relógio foi feito por Johann Wehrle em 1887, em Freiburg. Ele é da sua família?",
+      "Este relógio foi comprado por Johann Wehrle em 1887, em Furtwangen. Ele é da sua família?"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sommer-anleitung",
+   "npc": "frau-sommer",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "precisa e paciente, lupa na testa",
+   "nivel": {
+    "A0": {
+     "fala": "Erst putzen, dann ölen. Dann den Kuckuck einsetzen. Vorsichtig, bitte!",
+     "glosa": "Primeiro limpar, depois lubrificar. Depois colocar o cuco. Com cuidado, por favor!",
+     "ensina": [
+      "de.A1.instrucoes"
+     ],
+     "pergunta": "Qual é a ordem?",
+     "opcoes": [
+      "Limpar, lubrificar, colocar o cuco",
+      "Lubrificar, limpar, colocar o cuco",
+      "Colocar o cuco, limpar, lubrificar"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Erst putzen, dann ölen. Dann den Kuckuck…\"",
+      "\"Erst\" vem antes: primeiro limpar (\"putzen\").",
+      "O cuco entra por último (\"Dann den Kuckuck einsetzen\")."
+     ]
+    },
+    "B1": {
+     "fala": "Zuerst reinigen wir das Werk, aber ohne Wasser. Dann kommt ein Tropfen Öl an jede Achse, wirklich nur einer. Erst wenn das Pendel gleichmäßig schwingt, setzen Sie den Kuckuck ein, sonst verbiegt sich der Draht.",
+     "glosa": "Primeiro limpamos o mecanismo, mas sem água. Depois vai uma gota de óleo em cada eixo, só uma mesmo. Só quando o pêndulo balançar regular, você coloca o cuco; senão o arame entorta.",
+     "ensina": [
+      "de.A1.instrucoes"
+     ],
+     "pergunta": "Quando colocar o cuco, e por quê?",
+     "opcoes": [
+      "Só quando o pêndulo balançar regular; senão o arame entorta",
+      "Antes de lubrificar; senão o arame entorta",
+      "Só quando o pêndulo balançar regular; senão o óleo escorre"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Erst wenn das Pendel gleichmäßig schwingt\" e \"sonst verbiegt sich der Draht\".",
+      "O cuco é o último passo; o óleo vem antes (\"Dann kommt ein Tropfen Öl\").",
+      "O risco é o arame (\"Draht\") entortar, não o óleo."
+     ]
+    }
+   }
+  }
+ ],
+ "RELOGIO_NPCS": {
+  "frau-sommer": {
+   "nome": "Frau Sommer",
+   "papel": "relojoeira, oficina na Konviktstraße",
+   "lingua": "de"
+  },
+  "toni-wehrle": {
+   "nome": "Toni Wehrle",
+   "papel": "entalhador da Floresta Negra, banca no Weihnachtsmarkt",
+   "lingua": "de"
+  },
+  "dr-lenz": {
+   "nome": "Dr. Lenz",
+   "papel": "historiadora do arquivo da cidade",
+   "lingua": "de"
+  }
+ }
+}

@@ -1,0 +1,926 @@
+{
+ "ROTINAS_CIDADE": [
+  {
+   "npc": "frau-yilmaz",
+   "trabalho": "muensterplatz",
+   "folga": {
+    "lugar": "casa",
+    "faz": "descansando em casa (acorda às 4h30 nos dias de feira)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "06:00",
+     "ate": "14:30",
+     "lugar": "muensterplatz",
+     "faz": "na banca de frutas, lado sul da praça",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      3
+     ],
+     "de": "15:30",
+     "ate": "18:00",
+     "lugar": "cafe",
+     "faz": "tomando café com as amigas da feira"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "10:00",
+     "ate": "17:00",
+     "lugar": "stadtgarten",
+     "faz": "passeando com os netos"
+    }
+   ]
+  },
+  {
+   "npc": "herr-meier",
+   "trabalho": "muensterplatz",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "06:00",
+     "ate": "14:30",
+     "lugar": "muensterplatz",
+     "faz": "na banca vizinha à da Frau Yilmaz",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      4
+     ],
+     "de": "19:00",
+     "ate": "23:00",
+     "lugar": "weinstube",
+     "faz": "no Stammtisch das quintas, discutindo futebol"
+    }
+   ]
+  },
+  {
+   "npc": "herr-brandt",
+   "trabalho": "antiquariat",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, no andar de cima do antiquário (é só tocar)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      6
+     ],
+     "de": "11:15",
+     "ate": "12:15",
+     "lugar": "muensterplatz",
+     "faz": "ouvindo o órgão do meio-dia no Münster",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "10:00",
+     "ate": "18:00",
+     "lugar": "antiquariat",
+     "faz": "atrás do balcão do antiquário"
+    },
+    {
+     "dias": [
+      4
+     ],
+     "de": "19:00",
+     "ate": "23:00",
+     "lugar": "weinstube",
+     "faz": "no Stammtisch, contando histórias de objetos antigos"
+    },
+    {
+     "dias": [
+      1
+     ],
+     "de": "09:00",
+     "ate": "13:00",
+     "lugar": "muensterplatz",
+     "faz": "garimpando nas bancas da feira (o antiquário fecha às segundas)",
+     "evento": "muenstermarkt"
+    }
+   ]
+  },
+  {
+   "npc": "frau-sommer",
+   "trabalho": "werkstatt",
+   "folga": {
+    "lugar": "werkstatt",
+    "faz": "em casa, nos fundos da oficina (a porta da oficina tem campainha)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "12:30",
+     "ate": "13:15",
+     "lugar": "muensterplatz",
+     "faz": "almoçando uma Lange Rote no lado norte da feira",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:30",
+     "ate": "17:30",
+     "lugar": "werkstatt",
+     "faz": "na bancada, de lupa na testa"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "werkstatt",
+     "faz": "atendendo quem traz relógio para conserto"
+    }
+   ]
+  },
+  {
+   "npc": "dr-lenz",
+   "trabalho": "archiv",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, lendo"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "de": "09:00",
+     "ate": "16:30",
+     "lugar": "archiv",
+     "faz": "na sala de leitura do arquivo"
+    },
+    {
+     "dias": [
+      5
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "archiv",
+     "faz": "no arquivo (às sextas só de manhã)"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "schlossberg",
+     "faz": "caminhando no Schlossberg"
+    }
+   ]
+  },
+  {
+   "npc": "frau-keller",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, ao lado da sua (a Luna late quando você chega)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "07:00",
+     "ate": "08:00",
+     "lugar": "stadtgarten",
+     "faz": "passeando com a Luna"
+    },
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "18:00",
+     "ate": "19:00",
+     "lugar": "stadtgarten",
+     "faz": "passeando com a Luna, perto do lago"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "09:00",
+     "ate": "11:00",
+     "lugar": "muensterplatz",
+     "faz": "fazendo a feira de sábado",
+     "evento": "muenstermarkt"
+    }
+   ]
+  },
+  {
+   "npc": "dr-aydin",
+   "trabalho": "tierarzt",
+   "folga": {
+    "lugar": "tierarzt",
+    "faz": "de plantão (urgência: toque a campainha da clínica)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:00",
+     "ate": "18:00",
+     "lugar": "tierarzt",
+     "faz": "atendendo na clínica"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "09:00",
+     "ate": "12:00",
+     "lugar": "tierarzt",
+     "faz": "atendendo na clínica (sábado só de manhã)"
+    }
+   ]
+  },
+  {
+   "npc": "nico-brugger",
+   "trabalho": "dreisam",
+   "folga": {
+    "lugar": "cafe",
+    "faz": "tomando café e desenhando planos num guardanapo"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "07:30",
+     "ate": "12:00",
+     "lugar": "dreisam",
+     "faz": "fazendo entregas de bicicleta pela ciclovia da Dreisam"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "15:00",
+     "ate": "18:00",
+     "lugar": "dreisam",
+     "faz": "fazendo as entregas da tarde"
+    }
+   ]
+  },
+  {
+   "npc": "jonas-hoffmann",
+   "trabalho": "muensterplatz",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, no 3º andar do seu prédio"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "06:00",
+     "ate": "13:00",
+     "lugar": "muensterplatz",
+     "faz": "vendendo Brezel na banca dele",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "13:00",
+     "ate": "13:45",
+     "lugar": "schule",
+     "faz": "buscando a Mia na escola"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "10:00",
+     "ate": "12:00",
+     "lugar": "seepark",
+     "faz": "andando de bicicleta com a Mia"
+    }
+   ]
+  },
+  {
+   "npc": "mia-hoffmann",
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa, no 3º andar (dá para ouvir ela cantando)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:00",
+     "ate": "13:00",
+     "lugar": "schule",
+     "faz": "na aula"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "15:00",
+     "ate": "17:00",
+     "lugar": "gerberau",
+     "faz": "soltando barquinhos no Bächle"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "10:00",
+     "ate": "12:00",
+     "lugar": "muensterplatz",
+     "faz": "ajudando o pai a embrulhar Brezel",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "10:00",
+     "ate": "12:00",
+     "lugar": "seepark",
+     "faz": "andando de bicicleta com o pai"
+    }
+   ]
+  },
+  {
+   "npc": "toni-wehrle",
+   "trabalho": "rathausplatz",
+   "folga": {
+    "lugar": "rathausplatz",
+    "faz": "arrumando a banca fechada (ele dorme numa pensão ali perto)"
+   },
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "10:00",
+     "ate": "20:30",
+     "lugar": "rathausplatz",
+     "faz": "entalhando na banca do mercado de Natal",
+     "evento": "weihnachtsmarkt"
+    },
+    {
+     "dias": [
+      0
+     ],
+     "de": "11:30",
+     "ate": "19:30",
+     "lugar": "rathausplatz",
+     "faz": "entalhando na banca do mercado de Natal",
+     "evento": "weihnachtsmarkt"
+    }
+   ]
+  },
+  {
+   "npc": "cidade-res-maurer",
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "06:30",
+     "ate": "14:00",
+     "lugar": "muensterplatz",
+     "faz": "vendendo flores no lado norte da praça",
+     "evento": "muenstermarkt"
+    }
+   ],
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa"
+   }
+  },
+  {
+   "npc": "cidade-res-schaefer",
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "07:00",
+     "ate": "15:00",
+     "lugar": "gerberau",
+     "faz": "tirando folhas do Bächle com um rodo"
+    }
+   ],
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa"
+   }
+  },
+  {
+   "npc": "cidade-res-vogt",
+   "blocos": [
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "10:00",
+     "ate": "12:00",
+     "lugar": "cafe",
+     "faz": "estudando com o notebook e um café grande"
+    },
+    {
+     "dias": [
+      2,
+      4
+     ],
+     "de": "19:00",
+     "ate": "22:30",
+     "lugar": "weinstube",
+     "faz": "com a turma do curso"
+    },
+    {
+     "dias": [
+      6
+     ],
+     "de": "14:00",
+     "ate": "17:00",
+     "lugar": "schlossberg",
+     "faz": "subindo o Schlossberg com amigos"
+    }
+   ],
+   "folga": {
+    "lugar": "casa",
+    "faz": "na república estudantil (WG)"
+   }
+  },
+  {
+   "npc": "cidade-res-selin",
+   "blocos": [
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "07:30",
+     "ate": "16:00",
+     "lugar": "cafe",
+     "faz": "atrás do balcão"
+    }
+   ],
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa"
+   }
+  },
+  {
+   "npc": "cidade-res-ruf",
+   "blocos": [
+    {
+     "dias": [
+      3,
+      5,
+      6
+     ],
+     "de": "20:00",
+     "ate": "21:30",
+     "lugar": "muensterplatz",
+     "faz": "guiando turistas com lanterna e capa"
+    }
+   ],
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa"
+   }
+  },
+  {
+   "npc": "cidade-res-kuhn",
+   "blocos": [
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "08:00",
+     "ate": "10:30",
+     "lugar": "cafe",
+     "faz": "lendo o jornal na mesa da janela"
+    },
+    {
+     "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "14:00",
+     "ate": "16:00",
+     "lugar": "stadtgarten",
+     "faz": "dando migalhas aos pombos num banco"
+    }
+   ],
+   "folga": {
+    "lugar": "casa",
+    "faz": "em casa"
+   }
+  },
+  {
+   "npc": "dir-joris-beck",
+   "folga": {
+    "lugar": "cafe",
+    "faz": "tomando café e anotando nomes no caderno de viagem"
+   },
+   "blocos": [
+    {
+     "dias": [
+      2,
+      4,
+      6
+     ],
+     "de": "08:00",
+     "ate": "13:00",
+     "lugar": "muensterplatz",
+     "faz": "mostrando amostras de encaixe com autorização de uma banca",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      1,
+      3,
+      5
+     ],
+     "de": "08:00",
+     "ate": "15:00",
+     "lugar": "werkstatt",
+     "faz": "consertando a própria caixa com sobras de madeira, convidado pela Sommer"
+    },
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "15:00",
+     "ate": "18:00",
+     "lugar": "gerberau",
+     "faz": "passeando a pé, reparando em como as pessoas carregam as coisas"
+    }
+   ]
+  },
+  {
+   "npc": "dir-iris-bender",
+   "folga": {
+    "lugar": "cafe",
+    "faz": "legendando esboços com um lápis sempre mal apontado"
+   },
+   "blocos": [
+    {
+     "dias": [
+      0,
+      1,
+      3,
+      5
+     ],
+     "de": "08:00",
+     "ate": "14:30",
+     "lugar": "muensterplatz",
+     "faz": "observando a direção das gárgulas do Münster do chão"
+    },
+    {
+     "dias": [
+      2,
+      4,
+      6
+     ],
+     "de": "08:00",
+     "ate": "14:30",
+     "lugar": "cafe",
+     "faz": "passando esboços para o caderno e conferindo o que esqueceu"
+    },
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "14:30",
+     "ate": "18:30",
+     "lugar": "stadtgarten",
+     "faz": "desenhando a partir de anotações, na ponta do banco"
+    }
+   ]
+  }
+ ],
+ "ROTINAS_DIRETOR": [
+  {
+   "npc": "dir-joris-beck",
+   "folga": {
+    "lugar": "cafe",
+    "faz": "tomando café e anotando nomes no caderno de viagem"
+   },
+   "blocos": [
+    {
+     "dias": [
+      2,
+      4,
+      6
+     ],
+     "de": "08:00",
+     "ate": "13:00",
+     "lugar": "muensterplatz",
+     "faz": "mostrando amostras de encaixe com autorização de uma banca",
+     "evento": "muenstermarkt"
+    },
+    {
+     "dias": [
+      1,
+      3,
+      5
+     ],
+     "de": "08:00",
+     "ate": "15:00",
+     "lugar": "werkstatt",
+     "faz": "consertando a própria caixa com sobras de madeira, convidado pela Sommer"
+    },
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "15:00",
+     "ate": "18:00",
+     "lugar": "gerberau",
+     "faz": "passeando a pé, reparando em como as pessoas carregam as coisas"
+    }
+   ]
+  },
+  {
+   "npc": "dir-iris-bender",
+   "folga": {
+    "lugar": "cafe",
+    "faz": "legendando esboços com um lápis sempre mal apontado"
+   },
+   "blocos": [
+    {
+     "dias": [
+      0,
+      1,
+      3,
+      5
+     ],
+     "de": "08:00",
+     "ate": "14:30",
+     "lugar": "muensterplatz",
+     "faz": "observando a direção das gárgulas do Münster do chão"
+    },
+    {
+     "dias": [
+      2,
+      4,
+      6
+     ],
+     "de": "08:00",
+     "ate": "14:30",
+     "lugar": "cafe",
+     "faz": "passando esboços para o caderno e conferindo o que esqueceu"
+    },
+    {
+     "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "de": "14:30",
+     "ate": "18:30",
+     "lugar": "stadtgarten",
+     "faz": "desenhando a partir de anotações, na ponta do banco"
+    }
+   ]
+  }
+ ],
+ "ROTINA_IRIS": {
+  "npc": "dir-iris-bender",
+  "folga": {
+   "lugar": "cafe",
+   "faz": "legendando esboços com um lápis sempre mal apontado"
+  },
+  "blocos": [
+   {
+    "dias": [
+     0,
+     1,
+     3,
+     5
+    ],
+    "de": "08:00",
+    "ate": "14:30",
+    "lugar": "muensterplatz",
+    "faz": "observando a direção das gárgulas do Münster do chão"
+   },
+   {
+    "dias": [
+     2,
+     4,
+     6
+    ],
+    "de": "08:00",
+    "ate": "14:30",
+    "lugar": "cafe",
+    "faz": "passando esboços para o caderno e conferindo o que esqueceu"
+   },
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "de": "14:30",
+    "ate": "18:30",
+    "lugar": "stadtgarten",
+    "faz": "desenhando a partir de anotações, na ponta do banco"
+   }
+  ]
+ },
+ "ROTINA_JORIS": {
+  "npc": "dir-joris-beck",
+  "folga": {
+   "lugar": "cafe",
+   "faz": "tomando café e anotando nomes no caderno de viagem"
+  },
+  "blocos": [
+   {
+    "dias": [
+     2,
+     4,
+     6
+    ],
+    "de": "08:00",
+    "ate": "13:00",
+    "lugar": "muensterplatz",
+    "faz": "mostrando amostras de encaixe com autorização de uma banca",
+    "evento": "muenstermarkt"
+   },
+   {
+    "dias": [
+     1,
+     3,
+     5
+    ],
+    "de": "08:00",
+    "ate": "15:00",
+    "lugar": "werkstatt",
+    "faz": "consertando a própria caixa com sobras de madeira, convidado pela Sommer"
+   },
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "de": "15:00",
+    "ate": "18:00",
+    "lugar": "gerberau",
+    "faz": "passeando a pé, reparando em como as pessoas carregam as coisas"
+   }
+  ]
+ }
+}

@@ -1,0 +1,375 @@
+{
+ "LADEN_ITEMS": [
+  {
+   "id": "casa-laden-schluessel",
+   "kind": "documento",
+   "nome": "Schlüssel: Ladenlokal Konviktstraße",
+   "glosa": "chave da loja na Konviktstraße",
+   "origem": "casa-frau-dufner",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "incomum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "casa-laden-theke",
+   "kind": "objeto",
+   "nome": "Ladentheke",
+   "glosa": "balcão da loja",
+   "origem": "casa-laden",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "casa-laden-vertrag-lea",
+   "kind": "documento",
+   "nome": "Nutzungsvertrag: Kaffeerösterei",
+   "glosa": "contrato com Lea Wehinger (Kaffeerösterei)",
+   "origem": "casa-lea-wehinger",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "casa-laden-vertrag-sutter",
+   "kind": "documento",
+   "nome": "Nutzungsvertrag: Buchbinderei",
+   "glosa": "contrato com Herr Sutter (Buchbinderei)",
+   "origem": "casa-herr-sutter",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "casa-laden-vertrag-emre",
+   "kind": "documento",
+   "nome": "Nutzungsvertrag: Handyreparatur",
+   "glosa": "contrato com Emre (Handyreparatur)",
+   "origem": "casa-emre",
+   "usos": [
+    "casa"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  }
+ ],
+ "LADEN_LINES": [
+  {
+   "id": "laden-plakat",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "cartaz colorido da prefeitura, colado por dentro do vidro",
+   "nivel": {
+    "A0": {
+     "fala": "Dieser Laden ist leer. Sie haben eine Idee? Sie bekommen den Laden für sechs Monate. Sie zahlen nur Strom und Wasser.",
+     "glosa": "Esta loja está vazia. Você tem uma ideia? Você ganha a loja por seis meses. Você paga só luz e água.",
+     "ensina": [
+      "de.A1.laden"
+     ],
+     "pergunta": "O que a cidade oferece?",
+     "opcoes": [
+      "A loja por seis meses, pagando só luz e água",
+      "A loja para sempre, de graça",
+      "A loja por seis meses, com aluguel cheio"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"für sechs Monate\" e \"nur Strom und Wasser\".",
+      "\"für sechs Monate\" = por seis meses, não para sempre.",
+      "\"nur Strom und Wasser\" = só luz e água, sem aluguel."
+     ]
+    },
+    "B1": {
+     "fala": "Leerstand beleben! Im Rahmen der Zwischennutzung stellt die Stadt Freiburg dieses Ladenlokal befristet auf sechs Monate zur Verfügung – Sie tragen lediglich die Nebenkosten. Gesucht werden Konzepte, die das Schaufenster beleben.",
+     "glosa": "Dar vida às lojas vazias! No programa de uso temporário, a cidade de Freiburg disponibiliza esta loja por seis meses: você arca só com as despesas. Procuram-se ideias que deem vida à vitrine.",
+     "ensina": [
+      "de.B1.gewerbe",
+      "de.A2.anuncio"
+     ],
+     "pergunta": "O que se pede em troca?",
+     "opcoes": [
+      "Uma ideia que dê vida à vitrine; você paga só as despesas",
+      "Seis meses de aluguel adiantado",
+      "Comprar a loja depois de seis meses"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Konzepte, die das Schaufenster beleben\" e \"lediglich die Nebenkosten\".",
+      "Não há aluguel: \"lediglich die Nebenkosten\" = apenas as despesas.",
+      "\"befristet auf sechs Monate\" = por seis meses; ninguém fala em comprar."
+     ]
+    }
+   }
+  },
+  {
+   "id": "dufner-bedingungen",
+   "npc": "casa-frau-dufner",
+   "lingua": "de",
+   "modalidade": "ouvir",
+   "cena": "simpática, com pressa, carimbando a ficha",
+   "nivel": {
+    "A0": {
+     "fala": "Hier ist der Schlüssel. Der Laden ist sechs Monate Ihr Laden. Aber bitte: Er ist jeden Tag geöffnet, und das Fenster ist schön.",
+     "glosa": "Aqui está a chave. A loja é sua por seis meses. Mas, por favor: ela abre todo dia, e a vitrine fica bonita.",
+     "ensina": [
+      "de.A1.laden"
+     ],
+     "pergunta": "O que ela pede?",
+     "opcoes": [
+      "Abrir todo dia e deixar a vitrine bonita",
+      "Abrir só no fim de semana",
+      "Fechar a vitrine com papel"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"jeden Tag geöffnet\" e \"das Fenster ist schön\".",
+      "\"jeden Tag\" = todo dia.",
+      "\"schön\" = bonita: a vitrine tem de aparecer."
+     ]
+    },
+    "B1": {
+     "fala": "Der Vertrag ist befristet, sechs Monate, mit Option auf Verlängerung. Wichtig ist uns nur: Das Schaufenster darf nicht zugeklebt sein, und der Laden sollte mindestens vier Tage die Woche geöffnet haben. Untervermieten dürfen Sie, solange jemand ihn betreibt.",
+     "glosa": "O contrato é por seis meses, com opção de renovar. Para nós só importa: a vitrine não pode estar tapada, e a loja deve abrir pelo menos quatro dias por semana. Sublocar pode, desde que alguém a opere.",
+     "ensina": [
+      "de.B1.gewerbe"
+     ],
+     "pergunta": "Você pode passar a loja para outra pessoa operar?",
+     "opcoes": [
+      "Pode, desde que alguém a opere e ela abra pelo menos quatro dias",
+      "Não pode, só você opera",
+      "Pode, e ela pode ficar fechada"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Untervermieten dürfen Sie, solange jemand ihn betreibt\" e \"mindestens vier Tage\".",
+      "\"Untervermieten dürfen Sie\" = sublocar o senhor pode.",
+      "\"mindestens vier Tage die Woche geöffnet\" = aberta pelo menos quatro dias."
+     ]
+    }
+   }
+  },
+  {
+   "id": "merkblatt-lesen",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "folheto dobrado na bandeja do balcão",
+   "nivel": {
+    "A0": {
+     "fala": "Zwischennutzung: sechs Monate. Der Laden ist jeden Tag geöffnet. Das Fenster ist nicht leer. Den Schlüssel bekommen Sie hier.",
+     "glosa": "Uso temporário: seis meses. A loja abre todo dia. A vitrine não fica vazia. A chave você recebe aqui.",
+     "ensina": [
+      "de.A1.laden"
+     ],
+     "pergunta": "Quais são as regras?",
+     "opcoes": [
+      "Seis meses, abrir todo dia, vitrine não vazia",
+      "Seis semanas, abrir todo dia, vitrine vazia",
+      "Seis meses, abrir quando quiser"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"sechs Monate\", \"jeden Tag geöffnet\", \"nicht leer\".",
+      "\"Monate\" = meses, e a vitrine \"nicht leer\" = não vazia.",
+      "\"jeden Tag\" = todo dia, não quando quiser."
+     ]
+    },
+    "B1": {
+     "fala": "Merkblatt Zwischennutzung: Laufzeit befristet auf sechs Monate. Das Schaufenster darf nicht zugeklebt werden. Öffnung an mindestens vier Tagen pro Woche. Untervermietung an Betreiber ist zulässig. Schlüsselübergabe nach Abgabe dieses Formulars.",
+     "glosa": "Folheto do uso temporário: prazo de seis meses. A vitrine não pode ser tapada. Abertura em pelo menos quatro dias por semana. A sublocação a quem opere é permitida. Entrega da chave depois de entregar este formulário.",
+     "ensina": [
+      "de.B1.gewerbe"
+     ],
+     "pergunta": "Como você consegue a chave?",
+     "opcoes": [
+      "Entregando o formulário",
+      "Esperando seis meses",
+      "Pagando uma caução"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"Schlüsselübergabe nach Abgabe dieses Formulars\".",
+      "Seis meses é o prazo de uso, não a espera.",
+      "O folheto não fala em caução (\"Kaution\")."
+     ]
+    }
+   }
+  },
+  {
+   "id": "bewerbung-lea",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "carta com cheiro de café e um saquinho de grãos de amostra",
+   "nivel": {
+    "A0": {
+     "fala": "Hallo! Ich bin Lea. Ich röste Kaffee. Ich zahle drei Euro am Tag. Und ich kaufe gern Gemüse aus Ihrem Garten für mein Café.",
+     "glosa": "Olá! Sou a Lea. Eu torro café. Pago três euros por dia. E compro com prazer verduras do seu jardim para o meu café.",
+     "ensina": [
+      "de.A1.laden",
+      "de.A1.garten"
+     ],
+     "pergunta": "O que a Lea oferece?",
+     "opcoes": [
+      "Três euros por dia e compra verduras do seu jardim",
+      "Cinco euros por dia e mais nada",
+      "Três euros por dia e vende flores"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"drei Euro am Tag\" e \"Gemüse aus Ihrem Garten\".",
+      "\"drei\" = três, e ela fala do seu jardim.",
+      "\"Gemüse\" = verduras, não flores."
+     ]
+    },
+    "B1": {
+     "fala": "Ich betreibe eine kleine Kaffeerösterei und suche ein Schaufenster in der Altstadt. Ich könnte drei Euro pro Tag abgeben. Außerdem koche ich mittags mit regionalem Gemüse – wenn Sie einen Garten haben, nehme ich Ihre Ernte zum vollen Preis.",
+     "glosa": "Tenho uma pequena torrefação e procuro uma vitrine na Altstadt. Eu poderia repassar três euros por dia. Além disso, cozinho no almoço com verdura da região: se você tem um jardim, levo a sua colheita pelo preço cheio.",
+     "ensina": [
+      "de.B1.gewerbe",
+      "de.A1.garten"
+     ],
+     "pergunta": "O que ela faz com a colheita do seu jardim?",
+     "opcoes": [
+      "Compra pelo preço cheio, para o almoço",
+      "Troca por café",
+      "Revende pela metade do preço"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"nehme ich Ihre Ernte zum vollen Preis\".",
+      "Ela paga em dinheiro, não em café.",
+      "\"zum vollen Preis\" = pelo preço cheio, não pela metade."
+     ]
+    }
+   }
+  },
+  {
+   "id": "bewerbung-sutter",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "carta à mão, papel grosso, letra caprichada",
+   "nivel": {
+    "A0": {
+     "fala": "Guten Tag. Ich bin Buchbinder. Ich mache alte Bücher wieder schön. Ich zahle zwei Euro am Tag, jeden Tag.",
+     "glosa": "Bom dia. Sou encadernador. Deixo livros velhos bonitos de novo. Pago dois euros por dia, todo dia.",
+     "ensina": [
+      "de.A1.laden",
+      "de.A0.saudar"
+     ],
+     "pergunta": "Como o Herr Sutter paga?",
+     "opcoes": [
+      "Dois euros por dia, todo dia",
+      "Dois euros por semana",
+      "Vinte euros por dia, às vezes"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"zwei Euro am Tag, jeden Tag\".",
+      "\"am Tag\" = por dia, não por semana.",
+      "\"zwei\" = dois, e \"jeden Tag\" = todo dia."
+     ]
+    },
+    "B1": {
+     "fala": "Sehr geehrte Damen und Herren, seit vierzig Jahren binde und restauriere ich Bücher. Viel abgeben kann ich nicht, zwei Euro pro Tag, aber darauf können Sie sich verlassen: Ich war in meinem Leben keinen Tag zu spät mit einer Zahlung.",
+     "glosa": "Prezados, há quarenta anos encaderno e restauro livros. Não consigo repassar muito, dois euros por dia, mas nisso o senhor pode confiar: nunca na vida atrasei um pagamento.",
+     "ensina": [
+      "de.B1.gewerbe"
+     ],
+     "pergunta": "Qual é o ponto forte do Herr Sutter?",
+     "opcoes": [
+      "É confiável: nunca atrasou um pagamento",
+      "Paga mais do que todos",
+      "Abre só no fim de semana"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"darauf können Sie sich verlassen\" e \"keinen Tag zu spät\".",
+      "\"Viel abgeben kann ich nicht\" = não consigo repassar muito.",
+      "Ele não fala em horário reduzido."
+     ]
+    }
+   }
+  },
+  {
+   "id": "bewerbung-emre",
+   "lingua": "de",
+   "modalidade": "ler",
+   "cena": "e-mail curto, enviado do celular",
+   "nivel": {
+    "A0": {
+     "fala": "Hi, ich bin Emre. Ich repariere Handys. Ich zahle fünf Euro am Tag! Manchmal ist der Laden zu, wenn Teile fehlen.",
+     "glosa": "Oi, sou o Emre. Conserto celulares. Pago cinco euros por dia! Às vezes a loja fica fechada, quando faltam peças.",
+     "ensina": [
+      "de.A1.laden",
+      "de.A0.preco"
+     ],
+     "pergunta": "Qual é o porém com o Emre?",
+     "opcoes": [
+      "Paga cinco por dia, mas às vezes fecha por falta de peças",
+      "Paga pouco e nunca fecha",
+      "Paga cinco por dia e nunca fecha"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"fünf Euro am Tag\" e \"Manchmal ist der Laden zu\".",
+      "\"fünf\" = cinco: é o que mais paga.",
+      "\"Manchmal ist der Laden zu\" = às vezes a loja fica fechada."
+     ]
+    },
+    "B1": {
+     "fala": "Moin! Handyreparatur läuft super, ich könnte fünf Euro pro Tag abgeben. Einziger Haken: Meine Ersatzteile kommen aus dem Ausland, und wenn eine Lieferung beim Zoll hängt, bleibt der Laden auch mal einen Tag geschlossen.",
+     "glosa": "Oi! Conserto de celular vai muito bem, eu poderia repassar cinco euros por dia. Único porém: minhas peças vêm do exterior, e quando uma entrega fica presa na alfândega, a loja às vezes fica um dia fechada.",
+     "ensina": [
+      "de.B1.gewerbe"
+     ],
+     "pergunta": "Por que a loja dele às vezes fecha?",
+     "opcoes": [
+      "Porque as peças ficam presas na alfândega",
+      "Porque ele viaja muito",
+      "Porque os vizinhos reclamam"
+     ],
+     "certa": 0,
+     "porque": [
+      "Isso: \"wenn eine Lieferung beim Zoll hängt\".",
+      "Ele não fala em viajar.",
+      "Nada de vizinhos: o problema é o \"Zoll\" (alfândega)."
+     ]
+    }
+   }
+  }
+ ],
+ "LADEN_NPCS": {
+  "casa-frau-dufner": {
+   "nome": "Frau Dufner",
+   "papel": "cuida das lojas vazias na prefeitura",
+   "lingua": "de"
+  },
+  "casa-lea-wehinger": {
+   "nome": "Lea Wehinger",
+   "papel": "torrefadora de café, candidata à sua loja",
+   "lingua": "de"
+  },
+  "casa-herr-sutter": {
+   "nome": "Herr Sutter",
+   "papel": "encadernador, candidato à sua loja",
+   "lingua": "de"
+  },
+  "casa-emre": {
+   "nome": "Emre",
+   "papel": "conserta celulares, candidato à sua loja",
+   "lingua": "de"
+  }
+ }
+}
