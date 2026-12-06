@@ -19,6 +19,7 @@ O vault não está no GitHub nem no magalu: nada abaixo foi escrito nele. No Mac
 - P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
 - P-33 Pesquisa de design: agente com web (Grok?) e revisão independente por ideia nova?
 - P-34 Japão/China: escolher as cidades concretas só depois de Strasbourg provar o pacote.
+- P-35 Trem: retorno Strasbourg → Freiburg de cortesia só quando faltar saldo, para não prender o jogador (regra 12). Confirmar no preview.
 ```
 
 ## `specs/pedagogia.md` (≤ 1,6 KB)

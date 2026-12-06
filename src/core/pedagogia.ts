@@ -222,6 +222,7 @@ export interface CityProgress {
   evidence: Evidence[]
   savedByChallenge: Record<string, string[]>
   choiceReasons: Record<string, ChoiceReason>
+  challengeAssists?: Record<string, Assist[]>
 }
 
 export interface SavedState {
@@ -584,7 +585,7 @@ export function rankQuests(quests: QuestDef[], prio: Priorities, level: Level): 
 }
 
 const TRANSIENT_BOAT_FLAGS = new Set(['falou_lena', 'reabriu', 'ajudando', 'ignorou', 'saudou'])
-const RACE_DONE_FLAGS = ['venceu', 'perdeu', 'rennen:nein']
+export const RACE_DONE_FLAGS = ['venceu', 'perdeu', 'rennen:nein', 'rennen:concluido']
 
 export function emptyCityProgress(): CityProgress {
   return { flags: [], boat: 'antes', evidence: [], savedByChallenge: {}, choiceReasons: {} }
@@ -599,13 +600,14 @@ function normalizeEvidence(raw: unknown): Evidence | null {
   const assists = Array.isArray(e.assists)
     ? [...new Set(e.assists.filter((a): a is Assist => typeof a === 'string' && ASSISTS.includes(a as Assist)))]
     : []
+  const validAssists = Array.isArray(e.assists) && e.assists.every(a => ASSISTS.includes(a as Assist))
   const ev: Evidence = {
     challengeId,
     lang,
     skill: e.skill as Skill,
-    ok: Boolean(e.ok),
-    firstTry: Boolean(e.firstTry),
-    assists: assists.length ? assists : ['nenhuma'],
+    ok: e.ok === true,
+    firstTry: e.firstTry === true,
+    assists: validAssists ? (assists.length ? assists : ['nenhuma']) : ['escolha-guiada'],
     t: Math.max(0, Number(e.t) || 0),
   }
   if (typeof e.modalidade === 'string' && MODALIDADES.includes(e.modalidade as Modalidade)) {
@@ -639,7 +641,8 @@ export function sanitizeCityProgress(raw: unknown): CityProgress {
     if (TRANSIENT_BOAT_FLAGS.has(f)) continue
     if (!hasDevolvido && (f === 'pego' || f === 'preso' || f === 'amiga_nova' || f === 'amiga')) continue
     if (!hasPadaria && (f.startsWith('item:') || f.startsWith('tuete:'))) continue
-    if (!hasRaceDone && f === 'rennen_aberto') continue
+    if ((!hasDevolvido || !hasPadaria) && RACE_DONE_FLAGS.includes(f)) continue
+    if ((!hasRaceDone || !hasDevolvido || !hasPadaria) && f === 'rennen_aberto') continue
     if ((!hasDevolvido || !hasPadaria) && f === 'reencontro') continue
     flags.push(f)
   }
@@ -673,8 +676,17 @@ export function sanitizeCityProgress(raw: unknown): CityProgress {
     }
   }
 
+  const challengeAssists: Record<string, Assist[]> = {}
+  if (obj.challengeAssists && typeof obj.challengeAssists === 'object') {
+    for (const [id, values] of Object.entries(obj.challengeAssists)) {
+      if (!Array.isArray(values)) continue
+      const assists = [...new Set(values.filter((a): a is Assist => ASSISTS.includes(a as Assist) && a !== 'nenhuma'))]
+      if (assists.length) challengeAssists[id] = assists
+    }
+  }
   return {
     flags,
+    ...(Object.keys(challengeAssists).length ? { challengeAssists } : {}),
     boat: hasDevolvido ? 'devolvido' : 'antes',
     evidence,
     savedByChallenge,
@@ -688,6 +700,7 @@ export function hasCityProgressData(progress: CityProgress): boolean {
     || progress.evidence.length > 0
     || Object.keys(progress.savedByChallenge).length > 0
     || Object.keys(progress.choiceReasons).length > 0
+    || Object.keys(progress.challengeAssists ?? {}).length > 0
 }
 
 export function normalizeProgressMap(raw: unknown): Record<string, CityProgress> {
@@ -714,6 +727,7 @@ function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, Ci
   ]
   const foundBakery = bakeryItems.find(([id]) => (items[id] ?? 0) > 0)
   if (foundBakery) freiburgFlags.push('padaria', foundBakery[1])
+  if (lenaAmiga && foundBakery && (items.schiffle ?? 0) > 0) freiburgFlags.push('rennen:concluido')
   if (freiburgFlags.length) {
     out.freiburg = sanitizeCityProgress({
       flags: freiburgFlags,
@@ -856,14 +870,14 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active])], progresso }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso }
   }
 
   const vocab = obj.vocab
     ? cloneVocabStore(normalizeVocabStore(obj.vocab))
     : lexToVocab(rawLex, defaultLang, opts.lexicon, opts.now ?? 0)
   const profile = normalizeProfiles(obj.profile)
-  const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab, defaultLang)
+  const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
   return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso }
 }

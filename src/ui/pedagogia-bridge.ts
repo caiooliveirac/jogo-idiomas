@@ -1,11 +1,11 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { world } from '../content/world.ts'
-import type { Game } from '../core/game.ts'
+import { activeChallenge, type Game } from '../core/game.ts'
 import { destinations } from '../core/world.ts'
 import {
   migrate, saveV, sanitizeCityProgress, hasCityProgressData,
-  type ChoiceReason, type CityProgress, type SavedState,
+  type Assist, type ChoiceReason, type CityProgress, type SavedState,
   forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill,
 } from '../core/pedagogia.ts'
@@ -173,7 +173,7 @@ export function cityProgressSummary(cityId: string, progress?: CityProgress): Ci
   const pendingChallenges = all.filter(c => !isChallengeDone(c, flags))
   const nextChallenge = pendingChallenges[0]
   const allDone = all.length > 0 && pendingChallenges.length === 0
-  const hasProgress = completedChallenges.length > 0 || (progress?.evidence.length ?? 0) > 0
+  const hasProgress = progress ? hasCityProgressData(progress) : false
   return {
     cityId,
     cityName: entry?.content.name ?? cityId,
@@ -212,7 +212,18 @@ export function captureMemory(
   if (choiceReasons) {
     for (const [cid, reason] of choiceReasons) reasonsObj[cid] = reason
   }
+  // A retomada reinicia a cena, não a primeira tentativa pedagógica.
+  const challengeAssists: Record<string, Assist[]> = {}
+  const active = activeChallenge(g)
+  for (const ch of g.city.challenges ?? []) {
+    if (isChallengeDone(ch, g.state.flags)) continue
+    const assists = [...(g.state.challengeAssists[ch.id] ?? [])]
+    if (active?.id === ch.id || ((g.state.boat === 'pego' || g.state.boat === 'fugindo') && ch.contexto.evento === 'barco_pego') ||
+        g.state.evidence.some(e => e.challengeId === ch.id && !e.ok)) assists.push('escolha-guiada')
+    if (assists.length) challengeAssists[ch.id] = assists
+  }
   const clean = sanitizeCityProgress({
+    challengeAssists,
     flags: g.state.flags,
     boat: g.state.boat === 'devolvido' || g.state.flags.includes('devolvido') ? 'devolvido' : 'antes',
     evidence: g.state.evidence,

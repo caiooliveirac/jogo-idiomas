@@ -16,20 +16,19 @@ import { createMinimap } from './ui/minimapa.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityProgressSummary,
-  highlightedChallengeIds, loadSavedMemory, nextPendingChallenge,
-  priorities, questEvidence, resetCityVisit, serializeSavedMemory, suggestedReason, type ChoiceReason,
+  highlightedChallengeIds, nextPendingChallenge,
+  priorities, questEvidence, resetCityVisit, suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
+import { memoryStorage } from './ui/memoria.ts'
+import { isGameWorkerScope } from './ui/cache.ts'
 
 // Guarda contra eventual Service Worker residual sob /jogo/ (nunca toca em SW da raiz /).
 if ('serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrations === 'function') {
   void navigator.serviceWorker.getRegistrations().then(regs => {
     for (const reg of regs) {
-      try {
-        const scopePath = new URL(reg.scope).pathname
-        if (scopePath === '/jogo' || scopePath.startsWith('/jogo/')) void reg.unregister()
-      } catch { /* ignora scope inválido */ }
+      if (isGameWorkerScope(reg.scope)) void reg.unregister().catch(() => {})
     }
   }).catch(() => {})
 }
@@ -38,16 +37,15 @@ const params = new URLSearchParams(location.search)
 const bot = params.get('bot') === '1'
 const canvas = document.querySelector('#cena') as HTMLCanvasElement
 const ref: { current: Game | null } = { current: null }
-const KEY = 'freiburg-memoria-v1'
-
-let saved = bot ? loadSavedMemory(null) : loadSavedMemory(localStorage.getItem(KEY))
+const storage = memoryStorage(bot, () => localStorage)
+let saved = storage.load()
 
 const choiceReasons = new Map<string, ChoiceReason>()
 
 const saveState = (g?: Game | null) => {
   if (bot) return
   if (g) captureMemory(saved, g, false, choiceReasons)
-  localStorage.setItem(KEY, serializeSavedMemory(saved))
+  storage.save(saved)
 }
 let finished = false
 let lastEv = 0
@@ -147,7 +145,7 @@ function showForecast(challengeId?: string) {
   })
   el.hidden = false
 
-  wireVocabTargetsIn(el, g, ch.id)
+  wireVocabTargetsIn(el, g, ch.id, Boolean(ch.contexto.fimFlags?.some(f => g.state.flags.includes(f))))
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="select"]').forEach(b => b.onclick = () => showForecast(b.dataset.challenge))
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="reason"]').forEach(b => b.onclick = () => {
@@ -172,7 +170,7 @@ function showForecast(challengeId?: string) {
     if (st && g.state.phase === 'explorar') setTarget(g, st.at)
   })
   el.querySelector<HTMLButtonElement>('[data-missao-action="new-visit"]')?.addEventListener('click', () => {
-    startNewVisit(g.state.level, false)
+    startNewVisit(g.state.level)
   })
 }
 
@@ -209,7 +207,7 @@ const hud = createHud(ref, persist, {
   onPersist: () => saveState(ref.current),
   onOpenVocab: openVocab,
   onShowEvidence: cid => showEvidence(cid),
-  onNewVisit: g => startNewVisit(g.state.level, true),
+  onNewVisit: g => startNewVisit(g.state.level),
 })
 
 const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => overlayOpen() ? null : ref.current)
@@ -242,17 +240,15 @@ window.__fb = {
   showEvidence,
 }
 
-function startNewVisit(level: Level, reload = false) {
+function startNewVisit(level: Level) {
   if (!bot) {
     saved = resetCityVisit(saved, cityId)
     saved.level = level
-    localStorage.setItem(KEY, serializeSavedMemory(saved))
+    storage.save(saved)
   }
   choiceReasons.clear()
-  if (reload) {
-    location.reload()
-    return
-  }
+  vocabCtrl.close()
+  keys.clear()
   ;(document.querySelector('#missao') as HTMLElement).hidden = true
   ;(document.querySelector('#fim') as HTMLElement).hidden = true
   ;(document.querySelector('#ficha') as HTMLElement).hidden = true
@@ -299,7 +295,7 @@ function start(level: Level) {
 
 void loadVoices()
 const pre = params.get('nivel') as Level | null
-if (pre && LEVELS.includes(pre)) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre) }
+if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1') }
 else {
   const summary = cityProgressSummary(cityId, saved.progresso[cityId])
   startScreen({
@@ -314,7 +310,7 @@ else {
     hasProgress: summary.hasProgress,
     nextDestinationName: summary.destinations[0]?.name.split('·')[0].trim(),
     onStart: start,
-    onNewVisit: level => startNewVisit(level, false),
+    onNewVisit: level => startNewVisit(level),
   })
 }
 
