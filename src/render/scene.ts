@@ -59,7 +59,7 @@ export interface View {
   /** onde cada morador com fala está desenhado agora (para minimapa e HUD) */
   moradores(): { id: string; pos: Vec }[]
   /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
-  acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number } }
+  acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number }; campainhaEm: number }
 }
 
 function solidMesh(v: Solid, mat: THREE.Material) {
@@ -819,7 +819,7 @@ export function createView(
   let animarHeroi: Animar | null = null
   let estiloAtual = -1
   const mente = comportamento('heroi', elenco.heroi.perfil)
-  const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 } }
+  const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
   const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(scene, map, multidaoFreiburg) : null
@@ -1046,7 +1046,10 @@ export function createView(
       const tune = g.city.tuning[s.level]
       for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
       // ?multidao=0 desliga (medir FPS no celular com e sem)
-      if (multidaoCidade && !semMultidao) multidaoCidade.update(s.clockBase + s.t * 1000, s.t, dt, s.player)
+      if (multidaoCidade && !semMultidao) {
+        const ac = acaoHeroi.estado
+        multidaoCidade.update(s.clockBase + s.t * 1000, s.t, dt, { pos: s.player, bicicleta: ac.bicicleta, v: ac.pedal?.v ?? 0, rumo: ac.pedal?.rumo ?? 0, campainhaEm: acaoHeroi.campainhaEm })
+      }
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()
       lena.position.set(s.lena.x, 0, s.lena.z)

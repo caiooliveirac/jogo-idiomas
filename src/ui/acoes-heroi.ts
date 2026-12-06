@@ -61,7 +61,9 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
     return r !== 'ocupado'
   }
   const bBike = botao('🚲', 'bicicleta (B)', () => { if (jogo && pode(jogo)) bicicletaTecla(jogo) })
-  const bSino = botao('🔔', 'campainha (Espaço)', () => { if (jogo && pode(jogo) && ac.bicicleta) campainha() })
+  // a campainha também avisa a multidão (quem está perto se vira; criança acena)
+  const tocar = () => { campainha(); if (jogo) view.acaoHeroi.campainhaEm = jogo.state.t }
+  const bSino = botao('🔔', 'campainha (Espaço)', () => { if (jogo && pode(jogo) && ac.bicicleta) tocar() })
   bSino.hidden = true
   const menu = document.createElement('div')
   menu.id = 'gestosMenu'; menu.hidden = true
@@ -115,7 +117,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
       syncSpace(g)
       if (!pode(g)) return false
       const k = key.toLowerCase()
-      if (k === ' ' && ac.bicicleta) { campainha(); return true }
+      if (k === ' ' && ac.bicicleta) { tocar(); return true }
       if (k === ' ') return tentar(g, 'pular')
       if (k === 'r') return tentar(g, 'rolar')
       if (k === 'b') return bicicletaTecla(g)
