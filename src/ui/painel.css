@@ -40,7 +40,7 @@ body #interior-banner { top: calc(var(--topo) + 64px); }
 .chamado i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--papel); box-shadow: 0 0 0 1.5px var(--tinta); flex: none; }
 .chamado b { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .chamado.novo b { font-family: Georgia, serif; }
-.chamado-dist { color: #6a5a4a; font-variant-numeric: tabular-nums; }
+.chamado-dist { color: #6a5a4a; font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; }
 .chamado-seta { color: var(--acento); flex: none; }
 
 /* minimapa: moldura de tinta e botão de abrir o mapa */
@@ -119,10 +119,14 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
   #avisos { top: calc(var(--topo) + 96px) !important; }
   body #interior-banner { top: calc(var(--topo) + 94px); }
   .chamado:nth-child(n+3) { display: none; }
-  #minimapa { width: 112px; height: 112px; }
-  #mapaMini { left: 90px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 82px); }
+  /* 36 px à vista, 44 px ao toque */
+  .chamado { min-height: 36px; position: relative; } .chamado::before { content: ''; position: absolute; inset: -4px 0; }
+  #chamados { gap: 8px; }
+  #minimapa { width: 104px; height: 104px; }
+  #mapaMini { left: 84px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px); }
   .card.wanderbuch { padding: 14px 12px 16px 36px; }
-  #menuAtalhos { grid-template-columns: repeat(3, 1fr); }
+  #menuAtalhos { grid-template-columns: repeat(3, 1fr); } #menuAtalhos button { font-size: 11px; min-height: 58px; }
+  .carimbos { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; } .carimbos .selo { width: 42px; height: 42px; }
   .teclas li { grid-template-columns: 96px 1fr; } .teclas small { display: none; }
 }
 

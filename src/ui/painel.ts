@@ -73,9 +73,9 @@ export function renderWanderbuchHtml(g: Game, agora: number): string {
   const rever = dueWords(g.state.vocab, { lang: g.city.lang, now: agora, limit: 6 })
   const palavras = rever.map(e => `<button type="button" class="rever alvo-toque" data-pt="${esc(e.pt ?? '')}" lang="${esc(g.city.lang)}">${esc(e.termo)}</button>`).join('')
   return `<h2>Caderno de viagem <small>${esc(g.city.name.split('·')[0].trim())}</small></h2>
+    ${renderCadernoHtml(g)}
     <h3>Carimbos <small>${b.carimbos.feitos}/${b.carimbos.total}</small></h3>
     <ul class="carimbos">${selos}</ul>
-    ${renderCadernoHtml(g)}
     <h3>Semana</h3>
     <ul class="semana">${semana}</ul>
     ${rever.length ? `<h3>Para dizer de novo <small>toque e confira</small></h3><div class="reveres">${palavras}</div>` : ''}
