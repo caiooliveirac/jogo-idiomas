@@ -57,6 +57,7 @@ describe('validação estrutural dos interiores de Freiburg', () => {
     // Bäckerei Hug (escala ×1,5) mantém o portal dentro do vestíbulo norte e returnAt livre diante da fachada
     const bakery = freiburgMapa.boxes.find(b => b.name === 'Bäckerei Hug')!
     const bakeryFront = bakery.z - bakery.d / 2
+    expect(bakeryFront).toBe(22.5)
     expect(padariaHugInterior.portal.at.x).toBeCloseTo(bakery.x, 2)
     expect(padariaHugInterior.portal.at.z).toBeGreaterThan(bakeryFront)
     expect(padariaHugInterior.portal.at.z).toBeLessThan(bakeryFront + escala.porta.vestibulo)
@@ -67,10 +68,12 @@ describe('validação estrutural dos interiores de Freiburg', () => {
     // Prédio leste { x: 52.5, z: -6 } (escala ×1,5) permanece intacto no casario pintado e o portal encosta na sua fachada oeste (x = 48)
     const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 52.5 && b.z === -6)
     expect(eastHouse).toBeDefined()
+    expect(eastHouse!.x - eastHouse!.w / 2).toBe(48)
     expect(antiquarioWeberInterior.portal.at.x).toBeCloseTo(eastHouse!.x - eastHouse!.w / 2 - 0.8, 2)
 
     // Portal do Antiquariat Weber fica a > 2,6 m do ponto externo da encomenda weber-alsacia
     const weberOrder = orderById('weber-alsacia')!
+    expect(weberOrder.cluePoint.at).toEqual({ x: 36, z: -6 })
     expect(dist(antiquarioWeberInterior.portal.at, weberOrder.cluePoint.at)).toBeGreaterThan(2.6)
   })
 
@@ -561,6 +564,25 @@ describe('contrato de interação por interface e zero hardcoding no motor', () 
 })
 
 describe('auditoria #133: transições e navegação reais', () => {
+  it('caminha da âncora inicial aos dois portais na praça ×1,5 e entra pelo ponto real', () => {
+    for (const def of freiburgInteriors) {
+      const g = newGame(freiburg, freiburgMapa, 'A1', {
+        progress: { flags: ['devolvido', 'padaria', 'reencontro', 'rennen:nein'], boat: 'devolvido', evidence: [], savedByChallenge: {}, challengeAssists: {}, choiceReasons: {} },
+      })
+      walkTo(g, def.portal.at)
+      for (let i = 0; i < 3600 && g.state.target; i++) {
+        step(g, 1 / 30)
+        expect(isBlocked(freiburgMapa, g.state.player)).toBe(false)
+        expect(g.state.phase).toBe('explorar')
+      }
+      expect(dist(g.state.player, def.portal.at)).toBeLessThan(0.16)
+      expect(nearbyPortal(g)?.interior).toBe(def)
+      expect(enterInterior(g, def.id)).toBe(def)
+      expect(g.state.player).toEqual(def.exit.spawnAt)
+      expect(exitInterior(g)?.returnAt).toEqual(def.portal.returnAt)
+    }
+  })
+
   it('gate rejeita ligação de encomenda quebrada em fixture ou NPC de um interior', () => {
     const invalid = structuredClone(padariaHugInterior)
     const fixture = invalid.fixtures.find(f => f.interaction?.kind === 'order')!

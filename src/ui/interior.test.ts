@@ -543,6 +543,7 @@ describe('simulação de desempenho: 300 ticks nos dois interiores sem vazamento
 
     const elapsedMs = performance.now() - t0
     expect(ticks).toBe(300)
+    console.info(`núcleo 300 ticks: ${elapsedMs.toFixed(3)} ms (sem WebGL)`)
     expect(elapsedMs).toBeLessThan(250)
     expect(g.state.interior).toBeNull()
     expect(isBlocked(freiburgMapa, g.state.player)).toBe(false)

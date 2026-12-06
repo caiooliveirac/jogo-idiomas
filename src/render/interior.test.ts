@@ -878,6 +878,7 @@ describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge d
     for (const [def, route] of [[padariaDef, padariaRoute], [weberDef, weberRoute]] as const) {
       for (const [w, h] of [[1280, 720], [390, 844]] as const) {
         const res = simulateInteriorCircuit(def, route, w, h)
+        console.info(`circuito real ${def.id} ${w}×${h}: ${JSON.stringify(res)}`)
         expect(res.outOfBounds, `real ${def.id} ${w}×${h} outOfBounds`).toBe(false)
         expect(res.hitCeiling, `real ${def.id} ${w}×${h} hitCeiling`).toBe(false)
         expect(res.blocked, `real ${def.id} ${w}×${h} blocked`).toBe(false)
