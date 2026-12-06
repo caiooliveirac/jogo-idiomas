@@ -11,8 +11,10 @@ export interface Vec { x: number; z: number }
 /** Identificador aberto de falante (sem union fechada por personagem). */
 export type Speaker = string
 
-/** Uma fala. `if` mostra só com a flag; `if: '!x'` só sem ela. */
-export interface Line { who: Speaker; de: string; pt: string; if?: string; pista?: boolean }
+export type FlagCond = string | readonly string[]
+
+/** Uma fala. `if` mostra só com a(s) flag(s); `'!x'` só sem ela. */
+export interface Line { who: Speaker; de: string; pt: string; if?: FlagCond; pista?: boolean }
 
 export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
 
@@ -29,9 +31,11 @@ export interface Choice {
   next?: string
   effect?: Effect
   set?: string[]
-  if?: string
+  if?: FlagCond
   /** Recompensa ao escolher (XP, dinheiro, item, coleção, amizade, XP de profissão). */
   reward?: Reward
+  /** Flag que impede conceder a recompensa mais de uma vez. */
+  rewardOnce?: string
   /** Custo em centavos (pago ao escolher; ajustado por `npcMemory[npc].priceDelta`). */
   cost?: number
   /** Só aparece para quem tem a skill; sem ela, aparece trancada. */
@@ -42,7 +46,19 @@ export interface Choice {
   professionAction?: string
 }
 
-export interface DialogNode { lines: Line[]; choices: Choice[] }
+export interface MotifCue {
+  id: 'valsa' | 'alegre'
+  label?: string
+  if?: FlagCond
+}
+
+export interface DialogNode {
+  lines: Line[]
+  choices: Choice[]
+  motifs?: MotifCue[]
+  /** RPG só por recompensas explícitas; prática e curiosidade continuam gerando evidências reais. */
+  rewardOnly?: boolean
+}
 export type Dialog = Record<string, DialogNode>
 
 /** Falas soltas (balões) disparadas por eventos do mundo. Só `wie_bitte` é obrigatória. */
@@ -56,7 +72,7 @@ export interface NpcDef {
   at: Vec
   node?: string
   done?: string
-  if?: string
+  if?: FlagCond
   color: string
   apron?: string
   scale?: number
@@ -68,6 +84,8 @@ export interface NpcDef {
   summary?: string
   /** IDs de storylets ligados a este NPC em `CityContent.storylets`. */
   storyletIds?: string[]
+  /** Modelo pintado em public/modelos/<modelo>.glb; sem ele (ou até carregar) fica o boneco simples. */
+  modelo?: string
 }
 
 export interface LevelTuning {
@@ -84,6 +102,21 @@ export interface LevelTuning {
 
 export interface Word { de: string; pt: string; re: string }
 
+export interface ExploreSpotEntry {
+  node: string
+  if?: FlagCond
+}
+
+export interface ExploreSpotDef {
+  id: string
+  at: Vec
+  label: string
+  kind: 'estojo-acordeao'
+  speaker?: Speaker
+  entries: ExploreSpotEntry[]
+  doneFlag?: string
+}
+
 export interface CityContent {
   id: string
   name: string
@@ -91,6 +124,8 @@ export interface CityContent {
   lang: string
   speakers: Partial<Record<Speaker, string>>
   npcs: NpcDef[]
+  /** Pontos de exploração interativos da cidade (sem duplicar NPCs). */
+  spots?: ExploreSpotDef[]
   /** Liga o encontro "perder algo → devolver → reencontrar" do barquinho (Freiburg). */
   lostItem?: boolean
   /** Dica em português quando não há objetivo do encontro. */

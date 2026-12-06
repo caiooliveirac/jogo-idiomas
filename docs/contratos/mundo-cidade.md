@@ -24,6 +24,8 @@ Princípio **#9** (raiz: [`docs/constituicao.md`](../constituicao.md); implement
 - **Medição empírica obrigatória** antes de travar densidade final: testar **4, 8 e 12 NPCs animados** em aparelho real (ou registrar explicitamente quando medido em WebGL por software).
 - **Arquitetura de cena:** interiores segregados, carregamento regional, culling e LOD conforme a necessidade — **nunca renderizar a cidade inteira de uma vez**.
 
+Para arte e movimento, seguir o [ciclo de produção e seu ponto de retomada](../oficina-visual.md). Ele vale para reparos na cidade atual e para as próximas cidades.
+
 ## Verificação
 - Estática (`npm run validar`): estações, âncoras caminháveis, NPCs alcançáveis, idioma coerente e telemetria de densidade em [`src/core/validar-conteudo.ts`](../../src/core/validar-conteudo.ts) (`validar-conteudo.test.ts › bloqueia âncora ou NPC posicionados dentro de prédio`).
 - Prova no jogo: benchmark 4/8/12 NPCs e fluidez em celular no preview.

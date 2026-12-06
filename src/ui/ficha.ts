@@ -3,7 +3,7 @@
 // explicitamente separado do perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar".
 import type { Game } from '../core/game.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
-import { STATS, fmtMoney, getItemProvenance, jobLevel, setJob, statLevel, xpToNext } from '../core/rpg.ts'
+import { STATS, fmtMoney, getItemProvenance, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
 import { PROFESSION_GUIDE } from '../core/profissoes.ts'
 import { diaryForCity } from '../core/diario.ts'
 import { npcProgress } from '../core/storylets.ts'
@@ -47,6 +47,24 @@ export interface SheetCallbacks {
   onGotoNpc?: (npcId: string) => void
 }
 
+function formatCityLabel(city: string): string {
+  const c = city.trim()
+  if (!c) return ''
+  return c[0].toUpperCase() + c.slice(1)
+}
+
+function renderItemProvenance(
+  entries: readonly ItemProvenance[] | undefined,
+  npcLabel: (id?: string) => string,
+): string {
+  if (!entries?.length) return ''
+  return entries.map(p => {
+    const who = p.npc ? npcLabel(p.npc) : ''
+    const origin = [formatCityLabel(p.city), who].filter(Boolean).join(' · ')
+    return `<span class="item-provenance"><b>Origem: ${esc(p.story)}</b>${p.note ? ` — ${esc(p.note)}` : ''}${origin ? ` <small>(${esc(origin)})</small>` : ''}</span>`
+  }).join('')
+}
+
 /**
  * Função pura: devolve o HTML da ficha (testável sem navegador).
  * Inclui perfil por idioma separado do RPG, memória por NPC da cidade,
@@ -81,11 +99,7 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
       const def = itemDef(id)
       const provs = getItemProvenance(h, id)
       const firstCity = provs[0]?.city
-      const provHtml = provs.map(p => {
-        const who = npcLabel(p.npc)
-        const originMeta = [who, p.city].filter(Boolean).join(' · ')
-        return `<small class="inv-origem">Origem: ${esc(p.story)}${originMeta ? ` (${esc(originMeta)})` : ''}</small>${p.note ? `<small class="inv-nota">${esc(p.note)}</small>` : ''}`
-      }).join('')
+      const provHtml = renderItemProvenance(provs, npcLabel)
       const utility = def?.utility
       return `<li class="inv-item">
         <div class="inv-topo">
@@ -97,7 +111,7 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
       </li>`
     }).join('') || '<li>—</li>'
 
-  const coll = h.collection.map(id => `<li>✦ ${esc(itemDef(id)?.name ?? id)} <small>${esc(itemDef(id)?.pt ?? '')}</small>${getItemProvenance(h, id).map(p => `<small class="inv-origem">Origem: ${esc(p.story)} · ${esc(p.city)}</small>`).join('')}</li>`).join('') || '<li>—</li>'
+  const coll = h.collection.map(id => `<li>✦ ${esc(itemDef(id)?.name ?? id)} <small>${esc(itemDef(id)?.pt ?? '')}</small>${renderItemProvenance(getItemProvenance(h, id), npcLabel)}</li>`).join('') || '<li>—</li>'
   const friends = Object.entries(h.friends).map(([n, v]) => `<li>${esc(n)} ${'♥'.repeat(Math.max(0, Math.min(v, 5)))}</li>`).join('') || '<li>—</li>'
   const stats = STATS.map(s => {
     const lv = statLevel(h.stats[s]), next = 8 * lv * lv, prev = 8 * (lv - 1) * (lv - 1)

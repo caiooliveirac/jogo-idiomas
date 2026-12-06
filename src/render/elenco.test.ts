@@ -1,0 +1,75 @@
+// Prova numérica do elenco na montagem do jogo: altura contra a porta, pé sem patinar nas velocidades
+// do jogo e clipes do Meshy transferidos sem torcer (comparados ao clipe no esqueleto original).
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { elenco, gestosLongos } from '../content/elenco.ts'
+import { escala } from '../content/escala.ts'
+import { rotina } from '../core/trabalho.ts'
+// @ts-expect-error script .mjs sem tipos
+import { montar, alturaNoClipe, passo } from '../../scripts/elenco.mjs'
+// @ts-expect-error script .mjs sem tipos
+import { postura } from '../../scripts/postura.mjs'
+
+type Medida = { rostoGraus: number; pesGraus: number; separacaoPernas: number; peMaisBaixoM: [number, number] }
+const referencia: Record<string, Record<string, Medida>> = JSON.parse(readFileSync('scripts/referencia-clipes.json', 'utf8'))
+const ids = Object.keys(elenco) as (keyof typeof elenco)[]
+
+describe('elenco: escala, passo e gestos', () => {
+  const montados = new Map<string, Awaited<ReturnType<typeof montar>>>()
+  const m = async (id: keyof typeof elenco) => { if (!montados.has(id)) montados.set(id, await montar(elenco[id])); return montados.get(id)! }
+
+  it('todo clipe citado no elenco existe no modelo ou nos pacotes dele', async () => {
+    for (const id of ids) {
+      const { clipes } = await m(id)
+      for (const [g, lista] of Object.entries(elenco[id].gestos)) for (const c of lista as string[]) expect(clipes.has(c), `${id} ${g} ${c}`).toBe(true)
+    }
+  }, 60_000)
+
+  it('altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles', async () => {
+    const alt: Record<string, number> = {}
+    for (const id of ids) {
+      const x = await m(id)
+      const [menor, maior] = alturaNoClipe(x, x.clipes.get(elenco[id].gestos.ocioso[0]))
+      expect(Math.abs(maior / elenco[id].altura - 1), `${id} ${maior}`).toBeLessThanOrEqual(0.03)
+      expect(maior, id).toBeLessThanOrEqual(escala.porta.altura - 0.3)
+      alt[id] = (menor + maior) / 2
+    }
+    // Lena (7–8 anos) entre 70% e 78% do herói; Frau Hug entre 92% e 97%
+    expect(alt.lena / alt.heroi).toBeGreaterThanOrEqual(0.70)
+    expect(alt.lena / alt.heroi).toBeLessThanOrEqual(0.78)
+    expect(alt.hug / alt.heroi).toBeGreaterThanOrEqual(0.92)
+    expect(alt.hug / alt.heroi).toBeLessThanOrEqual(0.97)
+  }, 60_000)
+
+  it('pé sem patinar: há clipe que cobre cada velocidade do jogo com ritmo entre 0,6 e 1,6', async () => {
+    const cobre = async (id: keyof typeof elenco, gestos: string[], v: number) => {
+      const x = await m(id)
+      const ritmos = gestos.flatMap(g => (elenco[id].gestos as Record<string, string[]>)[g] ?? []).map(c => v / passo(x, x.clipes.get(c)))
+      expect(ritmos.some(r => r >= 0.6 && r <= 1.6), `${id} ${v} m/s: ${ritmos.map(r => r.toFixed(2))}`).toBe(true)
+    }
+    await cobre('heroi', ['andar'], escala.movimento.caminhada)
+    await cobre('heroi', ['correr'], escala.movimento.corrida)
+    await cobre('hug', ['andar'], rotina.velocidade)
+    for (const v of [0.8, 1.4]) await cobre('lena', ['saltitar'], v)
+    for (const v of [1.9, 2.8]) await cobre('lena', ['correr'], v)
+  }, 60_000)
+
+  for (const id of ids) {
+    it(`${id}: cada clipe do pacote transferido mantém rosto, pernas e pé no chão do original`, async () => {
+      const ref = referencia[elenco[id].clipes[0].split('/')[1]]
+      const nomes = Object.keys(ref)
+      const r = await postura(elenco[id].modelo, elenco[id].clipes[0], nomes) as Record<string, Medida>
+      for (const n of nomes) {
+        const a = ref[n], b = r[n]
+        expect(Math.abs(b.rostoGraus - a.rostoGraus), `${n} rosto ${a.rostoGraus}→${b.rostoGraus}`).toBeLessThanOrEqual(20)
+        expect(b.separacaoPernas, `${n} pernas`).toBeGreaterThanOrEqual(a.separacaoPernas * 0.6)
+        expect(b.peMaisBaixoM[0], `${n} afunda`).toBeGreaterThanOrEqual(-0.02)
+        expect(b.peMaisBaixoM[1], `${n} flutua`).toBeLessThanOrEqual(a.peMaisBaixoM[1] + 0.03)
+      }
+      // o que fica no ar por mais tempo (parado, andando, conversando) olha para a frente
+      for (const g of gestosLongos) for (const c of (elenco[id].gestos as Record<string, string[]>)[g] ?? []) {
+        if (ref[c]) expect(ref[c].rostoGraus, `${id} ${g} ${c}`).toBeLessThanOrEqual(55)
+      }
+    }, 180_000)
+  }
+})

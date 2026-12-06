@@ -1,0 +1,20 @@
+Auditoria de compatibilidade read-only — issue #65
+Referência do PR #46: origin/mission/21 @ ddaa08ab630bbc43c71449a69b0e84d4334ba0c4.
+Comandos:
+  git show origin/mission/21:src/content/data/strasbourg-storylets.json
+  git diff origin/main..origin/mission/21 -- src/core/pedagogia.ts src/ui/pedagogia-bridge.ts
+  git show origin/mission/21:src/core/storylets.ts
+  git show origin/mission/21:src/core/diario.ts
+  git show origin/mission/21:src/core/rpg.ts
+A referência local chama-se origin/main, não main.
+Contrato encontrado:
+- A1/A2/B1: theo_oi seta theo:estilo-valsa OU theo:estilo-alegre.
+- theo_bis seta theo:ouviu e pista:freiburg-musica-alsacia, recompensa cancao-alsacia,
+  XP 15, amizade Théo e cultura 2; consequência completeStorylet: theo-encontro.
+- theo-retorno repeatable, condicionado a theo; theo-encontro notFlags theo.
+- Save v3: progresso, world[city] {flags, completedStorylets, npcMemory, attemptedNodes?, challengeAssists?},
+  diary {v:1, entries}; NPC memory {affinity,tags,priceDelta,clues,completed,interactions}.
+- ItemProvenance {city,npc?,story,note?} preservado.
+- PR #46 combina flags de world e progresso no newGame; esta versão é compatível via migrate/captureMemory.
+Testes: src/core/theo-bis.test.ts, grupo compatibilidade com save v3 e grupo Auditoria #65.
+Fixtures representam o contrato efetivamente lido; nenhum código do PR #46 foi integrado ou executado.

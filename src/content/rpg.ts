@@ -61,7 +61,12 @@ export const rpg: RpgCatalog = {
     {
       id: 'cancao-alsacia', name: 'Chanson d’Alsace', pt: 'canção alsaciana do Théo', kind: 'lembranca',
       utility: 'Lembrança musical compartilhada por Théo junto ao rio l’Ill em Strasbourg.',
-      routes: ['Conversar com Théo no Quai de l’Ill em Strasbourg'],
+      routes: ['Conversar com Théo no Quai de l’Ill em Strasbourg', 'Estreia junto ao estojo de acordeão no Quai de l’Ill'],
+    },
+    {
+      id: 'dedicatoria-ill', name: 'Dédicace de l’Ill', pt: 'cartão de dedicatória do bis do Théo', kind: 'lembranca',
+      utility: 'Cartão assinado por Théo com a melodia tocada no bis e a dedicatória escolhida à beira do l’Ill.',
+      routes: ['Voltar ao estojo de acordeão no Quai de l’Ill após ouvir Théo e dedicar o bis'],
     },
     {
       id: 'honig', name: 'Schwarzwaldhonig', pt: 'mel da Floresta Negra', kind: 'comida',

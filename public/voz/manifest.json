@@ -3894,6 +3894,326 @@
       "pt": "Você gosta das músicas alegres!"
     },
     {
+      "id": "theo-1qaxlck",
+      "file": "theo-1qaxlck.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Salut ! Moi, c’est Théo. J’ai posé mon étui d’accordéon près de la rivière l’Ill.",
+      "pt": "Oi! Eu sou o Théo. Deixei meu estojo de acordeão perto do rio l’Ill."
+    },
+    {
+      "id": "theo-dgn755",
+      "file": "theo-dgn755.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu veux une valse calme ou une musique joyeuse ?",
+      "pt": "Você quer uma valsa calma ou uma música alegre?"
+    },
+    {
+      "id": "theo-1iqefa2",
+      "file": "theo-1iqefa2.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "C’est l’Ill ! Elle traverse Strasbourg près de la cathédrale.",
+      "pt": "É o l’Ill! Ele atravessa Strasbourg perto da catedral."
+    },
+    {
+      "id": "theo-1akrktg",
+      "file": "theo-1akrktg.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je suis musicien, pas la gare ! Tu veux une valse calme ou une musique joyeuse ?",
+      "pt": "Sou músico, não a estação! Você quer uma valsa calma ou uma música alegre?"
+    },
+    {
+      "id": "theo-1xmfuyz",
+      "file": "theo-1xmfuyz.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voilà une valse calme au bord de la rivière !",
+      "pt": "Aqui vai uma valsa calma à beira do rio!"
+    },
+    {
+      "id": "theo-bzwwdf",
+      "file": "theo-bzwwdf.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Et voilà une musique joyeuse pour le quai !",
+      "pt": "E aqui vai uma música alegre para o cais!"
+    },
+    {
+      "id": "theo-zf06q3",
+      "file": "theo-zf06q3.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu aimes la musique ? Reviens plus tard pour un bis !",
+      "pt": "Você gosta da música? Volte mais tarde para um bis!"
+    },
+    {
+      "id": "theo-qktysk",
+      "file": "theo-qktysk.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Juste derrière, chez Madame Roux ! Mais dis-moi : tu aimes la musique ?",
+      "pt": "Logo atrás, na Madame Roux! Mas me diga: você gosta da música?"
+    },
+    {
+      "id": "theo-7ltese",
+      "file": "theo-7ltese.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, te revoilà ! Je me souviens : tu as demandé une valse calme.",
+      "pt": "Ah, você voltou! Eu me lembro: você pediu uma valsa calma."
+    },
+    {
+      "id": "theo-1d8dyjk",
+      "file": "theo-1d8dyjk.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, te revoilà ! Je me souviens : tu as demandé une musique joyeuse.",
+      "pt": "Ah, você voltou! Eu me lembro: você pediu uma música alegre."
+    },
+    {
+      "id": "theo-x4h7ni",
+      "file": "theo-x4h7ni.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pour le bis, je répète ou je te surprends ?",
+      "pt": "Para o bis, eu repito ou faço uma surpresa?"
+    },
+    {
+      "id": "theo-1dvsb1y",
+      "file": "theo-1dvsb1y.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Oui ! La valse s’appelle « Valse du Quai de l’Ill » et la danse « Danse des Ponts Couverts ».",
+      "pt": "Sim! A valsa se chama « Valse du Quai de l’Ill » e a dança « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-1e1fg51",
+      "file": "theo-1e1fg51.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Juste au nord de la place ! Et pour le bis : je répète ou je te surprends ?",
+      "pt": "Logo ao norte da praça! E para o bis: eu repito ou faço uma surpresa?"
+    },
+    {
+      "id": "theo-1ep2p3h",
+      "file": "theo-1ep2p3h.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu restes fidèle à la valse calme ! Voici « Valse du Quai de l’Ill » en bis.",
+      "pt": "Você continua fiel à valsa calma! Aqui vai « Valse du Quai de l’Ill » de bis."
+    },
+    {
+      "id": "theo-1my4uiu",
+      "file": "theo-1my4uiu.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu restes fidèle à la musique joyeuse ! Voici « Danse des Ponts Couverts » en bis.",
+      "pt": "Você continua fiel à música alegre! Aqui vai « Danse des Ponts Couverts » de bis."
+    },
+    {
+      "id": "theo-1d9oi3i",
+      "file": "theo-1d9oi3i.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu avais choisi la valse calme, mais tu aimes la surprise ! Voici « Danse des Ponts Couverts ».",
+      "pt": "Você tinha escolhido a valsa calma, mas gosta de surpresa! Aqui vai « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-1jboeiz",
+      "file": "theo-1jboeiz.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu avais choisi la musique joyeuse, mais tu aimes la surprise ! Voici « Valse du Quai de l’Ill ».",
+      "pt": "Você tinha escolhido a música alegre, mas gosta de surpresa! Aqui vai « Valse du Quai de l’Ill »."
+    },
+    {
+      "id": "theo-19fwd59",
+      "file": "theo-19fwd59.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "J’écris une dédicace sur une carte. Pour qui est ce bis ?",
+      "pt": "Vou escrever uma dedicatória num cartão. Para quem é este bis?"
+    },
+    {
+      "id": "theo-5le2mo",
+      "file": "theo-5le2mo.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Noté ! « Pour Madame Roux ». Tiens ta carte de dédicace, merci !",
+      "pt": "Anotado! « Para Madame Roux ». Fique com seu cartão de dedicatória, obrigado!"
+    },
+    {
+      "id": "theo-f29jk5",
+      "file": "theo-f29jk5.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Super ! « Pour Lena à Fribourg ». Voici ta carte de dédicace !",
+      "pt": "Ótimo! « Para Lena em Freiburg ». Aqui está seu cartão de dedicatória!"
+    },
+    {
+      "id": "theo-8gmzh9",
+      "file": "theo-8gmzh9.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Belle idée ! « Pour les voyageurs de l’Ill ». Tiens ta carte !",
+      "pt": "Bela ideia! « Para os viajantes do Ill ». Fique com o cartão!"
+    },
+    {
+      "id": "theo-1rqntdp",
+      "file": "theo-1rqntdp.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Haha, le bis est déjà joué ! Pour qui j’écris la dédicace : Madame Roux, Lena ou les voyageurs ?",
+      "pt": "Haha, o bis já foi tocado! Para quem escrevo a dedicatória: Madame Roux, Lena ou os viajantes?"
+    },
+    {
+      "id": "theo-13ltb8",
+      "file": "theo-13ltb8.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Salut, mon ami du quai ! Content de te revoir près de l’accordéon.",
+      "pt": "Oi, meu amigo do cais! Que bom ver você de novo perto do acordeão."
+    },
+    {
+      "id": "theo-njnhcj",
+      "file": "theo-njnhcj.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ta dédicace : « Valse du Quai de l’Ill » (bis répété).",
+      "pt": "Sua dedicatória: « Valse du Quai de l’Ill » (bis repetido)."
+    },
+    {
+      "id": "theo-vmj6tl",
+      "file": "theo-vmj6tl.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ta dédicace : « Valse du Quai de l’Ill » (bis surprise).",
+      "pt": "Sua dedicatória: « Valse du Quai de l’Ill » (bis surpresa)."
+    },
+    {
+      "id": "theo-bjl3yu",
+      "file": "theo-bjl3yu.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ta dédicace : « Danse des Ponts Couverts » (bis répété).",
+      "pt": "Sua dedicatória: « Danse des Ponts Couverts » (bis repetido)."
+    },
+    {
+      "id": "theo-4zp2xg",
+      "file": "theo-4zp2xg.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ta dédicace : « Danse des Ponts Couverts » (bis surprise).",
+      "pt": "Sua dedicatória: « Danse des Ponts Couverts » (bis surpresa)."
+    },
+    {
+      "id": "theo-irnmrc",
+      "file": "theo-irnmrc.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "« Pour Madame Roux, merci pour les croissants ! — Théo »",
+      "pt": "« Para Madame Roux, obrigado pelos croissants! — Théo »"
+    },
+    {
+      "id": "theo-18664ee",
+      "file": "theo-18664ee.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "« Pour Lena à Fribourg, au bord de l’eau ! — Théo »",
+      "pt": "« Para Lena em Freiburg, à beira da água! — Théo »"
+    },
+    {
+      "id": "theo-28zo3e",
+      "file": "theo-28zo3e.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "« Pour les voyageurs de l’Ill ! — Théo »",
+      "pt": "« Para os viajantes do Ill! — Théo »"
+    },
+    {
+      "id": "theo-19ih0rz",
+      "file": "theo-19ih0rz.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Plus loin sur l’Ill, vers la Petite France ! C’est un très joli quartier de Strasbourg.",
+      "pt": "Mais adiante no l’Ill, rumo à Petite France! É um bairro lindo de Strasbourg."
+    },
+    {
+      "id": "theo-reaffq",
+      "file": "theo-reaffq.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Oui ! Elle écoute l’accordéon depuis sa boulangerie.",
+      "pt": "Sim! Ela ouve o acordeão lá da padaria dela."
+    },
+    {
       "id": "roux-1u7rb4n",
       "file": "roux-1u7rb4n.mp3",
       "voice": "roux",
@@ -4244,6 +4564,326 @@
       "pt": "Feliz de vê-lo outra vez perto do Ill!"
     },
     {
+      "id": "theo-f8oyvp",
+      "file": "theo-f8oyvp.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je suis Théo, je viens jouer de l’accordéon au bord de la rivière l’Ill.",
+      "pt": "Bom dia! Eu sou o Théo, venho tocar acordeão à beira do rio l’Ill."
+    },
+    {
+      "id": "theo-15va0pg",
+      "file": "theo-15va0pg.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Écoute deux mesures si tu veux : tu préfères une valse calme ou un air joyeux ?",
+      "pt": "Ouça dois compassos se quiser: você prefere uma valsa calma ou uma melodia alegre?"
+    },
+    {
+      "id": "theo-1fd2o3r",
+      "file": "theo-1fd2o3r.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "L’eau porte bien le son de l’accordéon, et Madame Roux l’entend même de sa boulangerie !",
+      "pt": "A água leva bem o som do acordeão, e Madame Roux escuta até lá da padaria!"
+    },
+    {
+      "id": "theo-1px3h7",
+      "file": "theo-1px3h7.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Les croissants sont juste derrière, chez Madame Roux ! Ici, c’est la musique : valse calme ou air joyeux ?",
+      "pt": "Os croissants estão logo atrás, na Madame Roux! Aqui é música: valsa calma ou melodia alegre?"
+    },
+    {
+      "id": "theo-u7fd6g",
+      "file": "theo-u7fd6g.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Écoute cette valse calme : l’accordéon suit doucement le courant de l’Ill.",
+      "pt": "Ouça esta valsa calma: o acordeão acompanha suavemente a correnteza do l’Ill."
+    },
+    {
+      "id": "theo-npt1yw",
+      "file": "theo-npt1yw.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voilà un air joyeux ! Même les passants près de la cathédrale marquent le rythme.",
+      "pt": "Aqui vai uma melodia alegre! Até os passantes perto da catedral marcam o ritmo."
+    },
+    {
+      "id": "theo-1rofwm8",
+      "file": "theo-1rofwm8.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Cette musique te plaît ? Si tu reviens près de mon étui, je te jouerai un bis.",
+      "pt": "Gostou dessa música? Se voltar perto do meu estojo, eu toco um bis para você."
+    },
+    {
+      "id": "theo-13xz9ul",
+      "file": "theo-13xz9ul.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Rien du tout ! Un merci en français me suffit. Alors, cette musique te plaît ?",
+      "pt": "Nada! Um obrigado em francês já basta. Então, gostou da música?"
+    },
+    {
+      "id": "theo-19slhhy",
+      "file": "theo-19slhhy.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, quel plaisir de te revoir ! Je n’ai pas oublié : tu avais choisi une valse calme au bord de l’Ill.",
+      "pt": "Ah, que prazer rever você! Não esqueci: você tinha escolhido uma valsa calma à beira do l’Ill."
+    },
+    {
+      "id": "theo-9w4iq7",
+      "file": "theo-9w4iq7.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, quel plaisir de te revoir ! Je n’ai pas oublié : tu avais choisi un air joyeux près de l’accordéon.",
+      "pt": "Ah, que prazer rever você! Não esqueci: você tinha escolhido uma melodia alegre perto do acordeão."
+    },
+    {
+      "id": "theo-1kzbjq",
+      "file": "theo-1kzbjq.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pour ce bis, tu veux que je répète ton air ou que je te surprenne avec l’autre ?",
+      "pt": "Para este bis, quer que eu repita a sua melodia ou surpreenda você com a outra?"
+    },
+    {
+      "id": "theo-3xqrug",
+      "file": "theo-3xqrug.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La valse s’appelle « Valse du Quai de l’Ill », et l’air vif « Danse des Ponts Couverts ».",
+      "pt": "A valsa se chama « Valse du Quai de l’Ill », e a peça animada « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-10ne77y",
+      "file": "theo-10ne77y.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La gare est à l’ouest, derrière la Maison Kammerzell. Mais avant : tu veux que je répète ou que je te surprenne ?",
+      "pt": "A estação fica a oeste, atrás da Maison Kammerzell. Mas antes: quer que eu repita ou faça uma surpresa?"
+    },
+    {
+      "id": "theo-1rzj6xh",
+      "file": "theo-1rzj6xh.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Fidèle à ta première valse calme ! Voici en bis « Valse du Quai de l’Ill », rien que pour toi.",
+      "pt": "Fiel à sua primeira valsa calma! Aqui vai de bis « Valse du Quai de l’Ill », só para você."
+    },
+    {
+      "id": "theo-1eugfuj",
+      "file": "theo-1eugfuj.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Toujours partant pour l’air joyeux ! Voici en bis « Danse des Ponts Couverts ».",
+      "pt": "Sempre animado para a melodia alegre! Aqui vai de bis « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-epi7rs",
+      "file": "theo-epi7rs.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La dernière fois tu préférais la valse calme, alors quelle belle surprise de changer de rythme ! Voici « Danse des Ponts Couverts ».",
+      "pt": "Da última vez você preferia a valsa calma, que bela surpresa mudar de ritmo! Aqui vai « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-1soavd3",
+      "file": "theo-1soavd3.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La dernière fois tu adorais l’air joyeux, alors j’aime te surprendre avec la douceur ! Voici « Valse du Quai de l’Ill ».",
+      "pt": "Da última vez você adorava a melodia alegre, então gosto de surpreender com suavidade! Aqui vai « Valse du Quai de l’Ill »."
+    },
+    {
+      "id": "theo-1f0g9d5",
+      "file": "theo-1f0g9d5.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je prépare une petite carte de dédicace avec le titre. À qui veux-tu dédier ce bis ?",
+      "pt": "Estou preparando um cartão de dedicatória com o título. A quem você quer dedicar este bis?"
+    },
+    {
+      "id": "theo-1nc1ng0",
+      "file": "theo-1nc1ng0.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Quelle gentille idée ! J’écris « Pour Madame Roux » sur ta carte de dédicace.",
+      "pt": "Que ideia gentil! Vou escrever « Para Madame Roux » no seu cartão de dedicatória."
+    },
+    {
+      "id": "theo-zyl1w3",
+      "file": "theo-zyl1w3.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Une dédicace qui traverse le Rhin ! Voilà ta carte pour Lena.",
+      "pt": "Uma dedicatória que atravessa o Reno! Aqui está o seu cartão para a Lena."
+    },
+    {
+      "id": "theo-1747ics",
+      "file": "theo-1747ics.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Un bis partagé avec tout le quai ! Voici ta carte de dédicace.",
+      "pt": "Um bis compartilhado com todo o cais! Aqui está o seu cartão de dedicatória."
+    },
+    {
+      "id": "theo-1pqnf33",
+      "file": "theo-1pqnf33.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Moi je n’ai que ma plume et mon accordéon ! Pour qui est la dédicace ?",
+      "pt": "Eu só tenho minha caneta e meu acordeão! Para quem é a dedicatória?"
+    },
+    {
+      "id": "theo-1bk683",
+      "file": "theo-1bk683.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Salut l’habitué du Quai de l’Ill ! Tu passes toujours quand la lumière est belle sur la rivière.",
+      "pt": "Oi, frequentador assíduo do Quai de l’Ill! Você sempre passa quando a luz está bonita no rio."
+    },
+    {
+      "id": "theo-7dle4m",
+      "file": "theo-7dle4m.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu peux relire ta dédicace : « Valse du Quai de l’Ill » — ton bis fidèle à la valse calme.",
+      "pt": "Pode reler sua dedicatória: « Valse du Quai de l’Ill » — seu bis fiel à valsa calma."
+    },
+    {
+      "id": "theo-1jj2oi2",
+      "file": "theo-1jj2oi2.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu peux relire ta dédicace : « Valse du Quai de l’Ill » — la belle surprise douce après l’air joyeux.",
+      "pt": "Pode reler sua dedicatória: « Valse du Quai de l’Ill » — a bela surpresa suave depois do tema alegre."
+    },
+    {
+      "id": "theo-xajoeu",
+      "file": "theo-xajoeu.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu peux relire ta dédicace : « Danse des Ponts Couverts » — ton bis fidèle à l’air joyeux.",
+      "pt": "Pode reler sua dedicatória: « Danse des Ponts Couverts » — seu bis fiel ao tema alegre."
+    },
+    {
+      "id": "theo-xez43s",
+      "file": "theo-xez43s.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu peux relire ta dédicace : « Danse des Ponts Couverts » — la belle surprise vive après la valse calme.",
+      "pt": "Pode reler sua dedicatória: « Danse des Ponts Couverts » — a bela surpresa animada depois da valsa calma."
+    },
+    {
+      "id": "theo-ux4xno",
+      "file": "theo-ux4xno.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Signée : « Pour Madame Roux, voisine du quai et reine des croissants. — Théo »",
+      "pt": "Assinada: « Para Madame Roux, vizinha do cais e rainha dos croissants. — Théo »"
+    },
+    {
+      "id": "theo-19q2koc",
+      "file": "theo-19q2koc.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Signée : « Pour Lena à Fribourg, d’une rivière à l’autre. — Théo »",
+      "pt": "Assinada: « Para Lena em Freiburg, de um rio a outro. — Théo »"
+    },
+    {
+      "id": "theo-kjzwve",
+      "file": "theo-kjzwve.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Signée : « Pour tous les voyageurs qui s’arrêtent écouter l’Ill. — Théo »",
+      "pt": "Assinada: « Para todos os viajantes que param para ouvir o l’Ill. — Théo »"
+    },
+    {
+      "id": "theo-gdiuym",
+      "file": "theo-gdiuym.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ce sont de vieux ponts de pierre et des tours médiévales sur l’Ill, dans le quartier de la Petite France.",
+      "pt": "São pontes antigas de pedra e torres medievais sobre o l’Ill, no bairro da Petite France."
+    },
+    {
+      "id": "theo-17oyaz6",
+      "file": "theo-17oyaz6.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La cathédrale au nord, la Maison Kammerzell juste à gauche et la gare à l’ouest pour rentrer à Fribourg.",
+      "pt": "A catedral ao norte, a Maison Kammerzell logo à esquerda e a estação a oeste para voltar a Freiburg."
+    },
+    {
       "id": "roux-meqtu8",
       "file": "roux-meqtu8.mp3",
       "voice": "roux",
@@ -4592,6 +5232,326 @@
       "lang": "fr",
       "de": "Heureux de vous revoir au bord de l’eau.",
       "pt": "Feliz de vê-lo de novo à beira da água."
+    },
+    {
+      "id": "theo-jeoddy",
+      "file": "theo-jeoddy.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je m’appelle Théo. Mon étui d’accordéon reste toujours ouvert sur le quai de l’Ill pour accueillir les curieux.",
+      "pt": "Bom dia! Meu nome é Théo. Meu estojo de acordeão fica sempre aberto no cais do l’Ill para acolher os curiosos."
+    },
+    {
+      "id": "theo-q4qhx7",
+      "file": "theo-q4qhx7.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Si je joue un premier morceau pour toi, tu penches plutôt pour une valse calme au fil de l’eau ou pour une musique joyeuse qui fait danser la place ?",
+      "pt": "Se eu tocar uma primeira peça para você, prefere uma valsa calma ao sabor da água ou uma música alegre que faça a praça dançar?"
+    },
+    {
+      "id": "theo-kp0apd",
+      "file": "theo-kp0apd.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Des bals de village et des chansons de bateliers qui naviguaient entre le Rhin et l’Ill.",
+      "pt": "Dos bailes de vilarejo e das canções de barqueiros que navegavam entre o Reno e o l’Ill."
+    },
+    {
+      "id": "theo-1l40x4t",
+      "file": "theo-1l40x4t.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, tu penses au Bächle de Fribourg ! Ici je manie l’accordéon : valse calme ou musique joyeuse ?",
+      "pt": "Ah, você está pensando no Bächle de Freiburg! Aqui eu toco acordeão: valsa calma ou música alegre?"
+    },
+    {
+      "id": "theo-1o0bips",
+      "file": "theo-1o0bips.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu entends comme cette valse calme ralentit tout le quai de l’Ill ? Je m’en souviendrai si tu repasses.",
+      "pt": "Percebe como essa valsa calma desacelera todo o cais do l’Ill? Vou me lembrar disso se você voltar."
+    },
+    {
+      "id": "theo-196rh93",
+      "file": "theo-196rh93.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Avec un tempo aussi joyeux, tout le bord de l’Ill s’anime d’un coup ! Je retiens ton goût pour ta prochaine visite.",
+      "pt": "Com um andamento tão alegre, toda a margem do l’Ill se anima de repente! Vou guardar seu gosto para a próxima visita."
+    },
+    {
+      "id": "theo-a5596v",
+      "file": "theo-a5596v.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ce premier morceau t’a plu ? Si tu reviens au bord de l’eau, je te réserve un vrai bis.",
+      "pt": "Gostou desta primeira peça? Se voltar à beira da água, guardo um bis de verdade para você."
+    },
+    {
+      "id": "theo-1rg9klg",
+      "file": "theo-1rg9klg.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_estreia_som",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Aucun billet ! Un mot aimable en français vaut tous les applaudissements. Alors, ce morceau t’a plu ?",
+      "pt": "Nenhum ingresso! Uma palavra gentil em francês vale todos os aplausos. Então, gostou da peça?"
+    },
+    {
+      "id": "theo-g3zhg5",
+      "file": "theo-g3zhg5.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tiens, te revoilà sur le quai ! Je me souviens très bien de ta première visite : tu avais préféré une valse calme au bord de l’Ill.",
+      "pt": "Olha, você de volta no cais! Lembro muito bem da sua primeira visita: você tinha preferido uma valsa calma à beira do l’Ill."
+    },
+    {
+      "id": "theo-15zg27r",
+      "file": "theo-15zg27r.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tiens, te revoilà sur le quai ! Je me souviens très bien de ta première visite : tu avais choisi une musique joyeuse pour animer la place.",
+      "pt": "Olha, você de volta no cais! Lembro muito bem da sua primeira visita: você tinha escolhido uma música alegre para animar a praça."
+    },
+    {
+      "id": "theo-4thvo8",
+      "file": "theo-4thvo8.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pour ce bis à l’accordéon, préfères-tu que je reprenne le même style ou que je te surprenne en changeant d’ambiance ?",
+      "pt": "Para este bis no acordeão, prefere que eu retome o mesmo estilo ou que eu surpreenda você mudando o clima?"
+    },
+    {
+      "id": "theo-25p0gc",
+      "file": "theo-25p0gc.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bien sûr : la valse s’appelle « Valse du Quai de l’Ill » et la danse vive « Danse des Ponts Couverts ».",
+      "pt": "Claro: a valsa se chama « Valse du Quai de l’Ill » e a dança animada « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-192h5ux",
+      "file": "theo-192h5ux.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_retorno",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Il vaut mieux vérifier à la gare, à l’ouest ! D’ici là, pour ce bis : on répète ou tu préfères une surprise ?",
+      "pt": "Melhor conferir na estação, a oeste! Até lá, para este bis: repetimos ou você prefere uma surpresa?"
+    },
+    {
+      "id": "theo-ckn5vp",
+      "file": "theo-ckn5vp.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu restes fidèle à la valse calme de ta première visite ! Écoute ce bis : « Valse du Quai de l’Ill ».",
+      "pt": "Você continua fiel à valsa calma da sua primeira visita! Ouça este bis: « Valse du Quai de l’Ill »."
+    },
+    {
+      "id": "theo-fjnk4e",
+      "file": "theo-fjnk4e.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu gardes le goût de la musique joyeuse que tu m’avais demandée ! Voici en bis « Danse des Ponts Couverts ».",
+      "pt": "Você manteve o gosto pela música alegre que tinha me pedido! Aqui vai de bis « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-13veeii",
+      "file": "theo-13veeii.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Toi qui avais préféré la valse calme la première fois, te voilà prêt pour un virage joyeux ! Voici « Danse des Ponts Couverts ».",
+      "pt": "Você que tinha preferido a valsa calma da primeira vez, eis que topa uma virada alegre! Aqui vai « Danse des Ponts Couverts »."
+    },
+    {
+      "id": "theo-1n09ghh",
+      "file": "theo-1n09ghh.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Après l’entrain joyeux de ta première visite, je te fais découvrir le versant paisible : voici « Valse du Quai de l’Ill ».",
+      "pt": "Depois da animação alegre da sua primeira visita, deixo você descobrir o lado sereno: aqui vai « Valse du Quai de l’Ill »."
+    },
+    {
+      "id": "theo-1jc3epc",
+      "file": "theo-1jc3epc.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je signe toujours une carte de dédicace après un vrai bis. À qui souhaites-tu dédier ce morceau ?",
+      "pt": "Eu sempre assino um cartão de dedicatória depois de um bis de verdade. A quem você deseja dedicar esta peça?"
+    },
+    {
+      "id": "theo-1l58its",
+      "file": "theo-1l58its.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Elle va sourire derrière son comptoir ! Voilà ta carte de dédicace pour Madame Roux.",
+      "pt": "Ela vai sorrir atrás do balcão! Aqui está o seu cartão de dedicatória para Madame Roux."
+    },
+    {
+      "id": "theo-1c68z3h",
+      "file": "theo-1c68z3h.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Une mélodie qui franchit le Rhin jusqu’à Fribourg ! Voici ta carte signée pour Lena.",
+      "pt": "Uma melodia que cruza o Reno até Freiburg! Aqui está o seu cartão assinado para a Lena."
+    },
+    {
+      "id": "theo-nwybjk",
+      "file": "theo-nwybjk.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "C’est l’esprit même de ce quai ! Garde cette carte de dédicace en souvenir.",
+      "pt": "É o próprio espírito deste cais! Guarde este cartão de dedicatória como lembrança."
+    },
+    {
+      "id": "theo-1siml9j",
+      "file": "theo-1siml9j.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_bis_tocar",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Jamais ! Mais je t’offre volontiers la carte de dédicace : Madame Roux, Lena à Fribourg ou les voyageurs de l’Ill ?",
+      "pt": "Jamais! Mas te ofereço com prazer o cartão de dedicatória: Madame Roux, Lena em Freiburg ou os viajantes do Ill?"
+    },
+    {
+      "id": "theo-1jgy6qz",
+      "file": "theo-1jgy6qz.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, mon complice du Quai de l’Ill ! On dirait que ce coin près de l’accordéon est devenu notre rendez-vous.",
+      "pt": "Ah, meu cúmplice do Quai de l’Ill! Parece que este canto perto do acordeão virou nosso ponto de encontro."
+    },
+    {
+      "id": "theo-wg8f1p",
+      "file": "theo-wg8f1p.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voici ta dédicace à relire quand tu veux : « Valse du Quai de l’Ill », ce bis répété dans la douceur.",
+      "pt": "Aqui está sua dedicatória para reler quando quiser: « Valse du Quai de l’Ill », esse bis repetido na suavidade."
+    },
+    {
+      "id": "theo-be8glb",
+      "file": "theo-be8glb.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voici ta dédicace à relire : « Valse du Quai de l’Ill », la surprise apaisée qui a suivi ton air joyeux.",
+      "pt": "Aqui está sua dedicatória para reler: « Valse du Quai de l’Ill », a surpresa serena que seguiu sua melodia alegre."
+    },
+    {
+      "id": "theo-152v5qw",
+      "file": "theo-152v5qw.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voici ta dédicace à relire quand tu veux : « Danse des Ponts Couverts », ce bis joyeux repris avec entrain.",
+      "pt": "Aqui está sua dedicatória para reler quando quiser: « Danse des Ponts Couverts », esse bis alegre retomado com animação."
+    },
+    {
+      "id": "theo-16yj0od",
+      "file": "theo-16yj0od.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Voici ta dédicace à relire : « Danse des Ponts Couverts », le virage joyeux qui a surpris tout le quai.",
+      "pt": "Aqui está sua dedicatória para reler: « Danse des Ponts Couverts », a virada alegre que surpreendeu todo o cais."
+    },
+    {
+      "id": "theo-1m9qtq8",
+      "file": "theo-1m9qtq8.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Signée : « Pour Madame Roux, dont la boulangerie veille sur la place et sur nos mélodies. — Théo »",
+      "pt": "Assinada: « Para Madame Roux, cuja padaria guarda a praça e nossas melodias. — Théo »"
+    },
+    {
+      "id": "theo-z36d01",
+      "file": "theo-z36d01.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Signée : « Pour Lena à Fribourg : des eaux du Bächle jusqu’au quai de l’Ill, la musique voyage vite. — Théo »",
+      "pt": "Assinada: « Para Lena em Freiburg: das águas do Bächle até o cais do l’Ill, a música viaja rápido. — Théo »"
+    },
+    {
+      "id": "theo-xxc52q",
+      "file": "theo-xxc52q.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Signée : « Pour les voyageurs de l’Ill, qui prennent le temps d’écouter la ville vivre. — Théo »",
+      "pt": "Assinada: « Para os viajantes do Ill, que tiram tempo para ouvir a cidade viver. — Théo »"
+    },
+    {
+      "id": "theo-1fzs0w1",
+      "file": "theo-1fzs0w1.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Parce que leurs arches au-dessus de l’Ill résonnent merveilleusement quand on joue près de la Petite France.",
+      "pt": "Porque os arcos sobre o l’Ill ressoam maravilhosamente quando tocamos perto da Petite France."
+    },
+    {
+      "id": "theo-1j6qdkz",
+      "file": "theo-1j6qdkz.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Parfois un violoniste nous rejoint le dimanche entre la Maison Kammerzell et la boulangerie de Madame Roux.",
+      "pt": "Às vezes um violinista se junta a nós aos domingos entre a Maison Kammerzell e a padaria da Madame Roux."
     },
     {
       "id": "roux-muh3ek",

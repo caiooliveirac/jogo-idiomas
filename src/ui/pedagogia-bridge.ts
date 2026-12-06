@@ -19,7 +19,7 @@ import {
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
-export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState } from '../core/pedagogia.ts'
+export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -296,7 +296,16 @@ export function captureMemory(
   mem.vocab = g.state.vocab
   mem.lex = vocabToLex(mem.vocab)
   const diary = normalizeDiary(g.state.diary)
-  if (diary.entries.length > 0 || mem.diary) mem.diary = diary
+  if (diary.entries.length > 0) {
+    if (mem.diary) {
+      const merged = normalizeDiary(mem.diary)
+      const byId = new Map(merged.entries.map(e => [e.id, e]))
+      for (const e of diary.entries) byId.set(e.id, e)
+      mem.diary = { v: 1, entries: [...byId.values()] }
+    } else {
+      mem.diary = diary
+    }
+  }
   mem.lenaAmiga ||= g.state.flags.includes('devolvido')
   const cityKey = g.city.id.trim().toLowerCase()
   const reasonsObj: Record<string, ChoiceReason> = { ...(mem.progresso[cityKey]?.choiceReasons ?? {}) }
@@ -314,6 +323,7 @@ export function captureMemory(
     if (assists.length) challengeAssists[ch.id] = [...new Set(assists)]
   }
   const durableWorldFlags = g.state.flags.filter(f => f !== 'amiga' || g.state.flags.includes('devolvido'))
+  const prevWorld = mem.world?.[cityKey]
   const hasWorldProgress =
     durableWorldFlags.length > 0 ||
     g.state.completedStorylets.length > 0 ||
@@ -321,19 +331,23 @@ export function captureMemory(
     g.state.attemptedNodes.length > 0 ||
     Object.keys(challengeAssists).length > 0 ||
     Object.keys(g.state.challengeAssists).length > 0
-  if (hasWorldProgress || mem.world?.[cityKey]) {
+  if (hasWorldProgress || prevWorld) {
     mem.world ??= {}
     const mergedWorldAssists: Record<string, Assist[]> = {}
-    for (const src of [g.state.challengeAssists, challengeAssists]) {
+    for (const src of [prevWorld?.challengeAssists, g.state.challengeAssists]) {
+      if (!src) continue
       for (const [id, list] of Object.entries(src)) {
         if (list.length) mergedWorldAssists[id] = [...new Set([...(mergedWorldAssists[id] ?? []), ...list])]
       }
     }
+    const mergedCompleted = [...new Set([...(prevWorld?.completedStorylets ?? []), ...g.state.completedStorylets])]
+    const mergedNpcMemory = { ...cloneNpcMemoryMap(prevWorld?.npcMemory), ...cloneNpcMemoryMap(g.state.npcMemory) }
+    const mergedAttempted = [...new Set([...(prevWorld?.attemptedNodes ?? []), ...g.state.attemptedNodes])]
     mem.world[cityKey] = {
-      flags: sanitizeTheoFlags(g.state.flags),
-      completedStorylets: [...g.state.completedStorylets],
-      npcMemory: cloneNpcMemoryMap(g.state.npcMemory),
-      ...(g.state.attemptedNodes.length ? { attemptedNodes: [...g.state.attemptedNodes] } : {}),
+      flags: sanitizeTheoFlags(durableWorldFlags),
+      completedStorylets: mergedCompleted,
+      npcMemory: mergedNpcMemory,
+      ...(mergedAttempted.length ? { attemptedNodes: mergedAttempted } : {}),
       ...(Object.keys(mergedWorldAssists).length ? { challengeAssists: mergedWorldAssists } : {}),
     }
   }
@@ -355,21 +369,28 @@ export function captureMemory(
 
 /**
  * Função pura: inicia uma nova visita da cidade indicada limpando apenas o progresso daquela cidade,
- * mantendo herói, perfil por idioma, vocabulário/SRS, diário, interesses, visitas, nível e amizade com a Lena.
+ * mantendo herói, perfil por idioma, vocabulário/SRS, diário, interesses, visitas, nível,
+ * amizade com a Lena, encomendas e memória do bis irrepetível.
  */
 export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
-  const kept = sanitizeTheoFlags([
-    ...(next.progresso[key]?.flags ?? []),
-    ...(next.world?.[key]?.flags ?? []),
-  ]).filter(f => f === 'theo' || f.startsWith('theo:'))
+  const previous = next.progresso[key]
+  const prevWorld = next.world?.[key]
+  const kept = [...new Set([
+    ...sanitizeTheoFlags([
+      ...(previous?.flags ?? []),
+      ...(prevWorld?.flags ?? []),
+    ]).filter(f => f === 'theo' || f.startsWith('theo:')),
+    ...(previous?.flags.filter(f => f.startsWith('pista:')) ?? []),
+    ...(prevWorld?.flags.filter(f => f.startsWith('pista:')) ?? []),
+    ...orderRewardFlags(ORDERS, next.orders, key),
+  ])]
   if (kept.length) {
-    const previous = next.progresso[key]
     const challengeId = 'strasbourg-theo-bis'
     next.progresso[key] = sanitizeCityProgress({
       flags: kept,
-      evidence: previous?.evidence.filter(e => e.challengeId === challengeId) ?? [],
+      evidence: (previous?.evidence ?? []).filter(e => e.challengeId === challengeId),
       challengeAssists: previous?.challengeAssists?.[challengeId]
         ? { [challengeId]: previous.challengeAssists[challengeId] }
         : {},
@@ -384,7 +405,6 @@ export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
     delete next.progresso[key]
   }
   if (next.world) {
-    const prevWorld = next.world[key]
     if (kept.length && prevWorld) {
       next.world[key] = {
         flags: kept,

@@ -1,16 +1,13 @@
 ---
 name: jogo-publicar
-description: Publicar o jogo de idiomas em idiomas.mnrs.com.br/jogo/ (magalu) e fazer rollback. SOMENTE após aprovação deliberada do dono — nunca automaticamente em PR sem-merge.
+description: Conferir a publicação do jogo de idiomas (automática a cada merge na main) e fazer rollback. Use para ver o que está no ar, investigar um build que não subiu ou voltar versão.
 ---
-# Publicar (somente após aprovação deliberada)
+# Publicar (automático desde 06/12/2026)
 
-> **Regra obrigatória:** nunca executar esta skill automaticamente ao fim de uma tarefa nem em PR marcado com `sem-merge`. Só rodar quando o dono aprovar explicitamente o merge na `main` e a publicação.
+Decisão do Caio: tudo que passa no `npm run check` e entra na `main` vai para produção sem aprovação manual. Ver `AGENTS.md` §3.
 
-Carregar apenas `docs/contratos/pipeline-conteudo.md` via jogo-sessao. Registrar regra aplicada + evidência observável e decisão no vault/Claude Mem (ou patch).
-
-1. Aprovação deliberada confirmada + `jogo-verificar` (`npm run check && npm run build`) verde + `git push` na `main`.
-2. `deploy/publish.sh` — clone limpo de `origin/main`, `npm ci`, check, build, envio, troca de symlink em `/var/www/jogo/current` e conferência `/healthz` == SHA (rollback automático se falhar).
-3. `npm run smoke -- --url https://idiomas.mnrs.com.br/jogo/` contra o LIVE.
-4. Rollback manual: `ssh magalu bash /var/www/jogo/rollback.sh [sha]`.
-
-Nginx: `deploy/nginx.conf` é snippet em `/etc/nginx/snippets/jogo-idiomas.conf`, incluído no server de `idiomas.mnrs.com.br` (app legado segue na raiz).
+- **Como sobe:** timer `jogo-idiomas-deploy` (magalu, a cada 2 min) roda `deploy/auto-publicar.sh`: clone limpo da `main`, `npm ci`, check, build, `activate.sh` (troca atômica do symlink e confere `/healthz` == SHA; rollback se não bater).
+- **Conferir:** `curl -s https://idiomas.mnrs.com.br/jogo/healthz` == `git rev-parse origin/main`. Build que falhou: SHA em `/var/www/jogo/.auto/falhou`, log em `/var/www/jogo/.auto/ultimo.log`; o site segue na versão anterior. Corrija com novo commit na `main`.
+- **Rollback:** `bash /var/www/jogo/rollback.sh [sha]` no magalu (o timer não sobrescreve enquanto a `main` não mudar).
+- **Instalar o timer** (uma vez): `sudo cp deploy/jogo-idiomas-deploy.{service,timer} /etc/systemd/system/ && cp deploy/auto-publicar.sh /var/www/jogo/ && sudo systemctl enable --now jogo-idiomas-deploy.timer`.
+- `deploy/publish.sh` (Mac → magalu por ssh) continua como caminho manual.

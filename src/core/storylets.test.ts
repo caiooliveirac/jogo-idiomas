@@ -7,7 +7,7 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { DESAFIOS_FREIBURG } from '../content/desafios.ts'
 import { rpg } from '../content/rpg.ts'
 import freiburgStorylets from '../content/data/freiburg-storylets.json' with { type: 'json' }
-import { LEVELS, type Level } from './types.ts'
+import { LEVELS, type FlagCond } from './types.ts'
 import { isBlocked } from './map.ts'
 import { newHero, setJob } from './rpg.ts'
 import { migrate, SAVE_VERSION, saveV, validateChallenge } from './pedagogia.ts'
@@ -70,11 +70,12 @@ describe('motor declarativo de storylets e pacote JSON de Freiburg', () => {
       for (const [nodeId, node] of Object.entries(dialog)) {
         // Saída alcançável sem skill obrigatória
         expect(node.choices.some(c => c.ok && !c.info && !c.skill), `${level}/${nodeId}`).toBe(true)
+        const condFlags = (c?: FlagCond) => !c ? [] : typeof c === 'string' ? [c] : c
         for (const l of node.lines) {
-          if (l.if) readFlags.add(l.if.replace(/^!/, ''))
+          for (const f of condFlags(l.if)) readFlags.add(f.replace(/^!/, ''))
         }
         for (const c of node.choices) {
-          if (c.if) readFlags.add(c.if.replace(/^!/, ''))
+          for (const f of condFlags(c.if)) readFlags.add(f.replace(/^!/, ''))
           if (!c.ok) expect(c.reply && c.reply.length > 0, `${level}/${nodeId}: ${c.de}`).toBe(true)
           for (const f of c.set ?? []) writtenFlags.add(f)
           for (const f of c.consequences?.setFlags ?? []) writtenFlags.add(f)

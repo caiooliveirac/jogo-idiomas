@@ -19,6 +19,7 @@
   #missaoBtn { background: var(--acento); }
   #encomendasBtn { background: #4b3f72; }
   #som { pointer-events: auto; background: rgba(251,245,234,.92); border: 1px solid var(--borda); border-radius: 10px; padding: 6px 10px; }
+  #som.mudo { background: #fbe1db; border-color: var(--acento); }
   #rotulos { position: fixed; inset: 0; pointer-events: none; }
   .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
   .rotulo.npc { background: rgba(251,245,234,.95); color: var(--tinta); border: 1px solid var(--borda); font-weight: 600; }
@@ -29,6 +30,7 @@
   .fala { margin-bottom: 8px; }
   .fala b { color: var(--acento); margin-right: 6px; }
   .fala.lena b { color: #b07d00; }
+  .fala.theo b { color: #8c5319; }
   .fala.passant b, .fala.kind b { color: #4a6a4a; }
   .fala.hanna b { color: #9c4a1a; }
   .de { font-size: 17px; }
@@ -261,6 +263,37 @@
   .destino.com-pista { border-color: var(--acento); background: #fff9f5; }
   .destino-meta, .destino-pista, .destino-nivel { display: block; font-size: 12px; color: #5a4b3d; }
 
+  /* Player de motivos musicais com pista visual (issue #53) e procedência de itens */
+  .motivos { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #f6eedf; border: 1px solid var(--borda); display: grid; gap: 8px; }
+  .motivos-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+  .motivos-titulo { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6e4e2d; }
+  .motivo-modo { color: #6a5a4a; font-weight: 600; }
+  .motivos-controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; }
+  .motivos .motivo-btn { display: grid; gap: 3px; text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 9px 11px; min-height: 44px; }
+  .motivos .motivo-btn:hover, .motivos .motivo-btn:focus-visible { border-color: #a46422; outline: 2px solid rgba(164,100,34,.2); outline-offset: 1px; }
+  .motivos .motivo-btn.tocando { border-color: var(--acento); background: #fff6f1; box-shadow: 0 0 0 2px rgba(184,67,47,.14); }
+  .motivo-btn-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .motivo-compasso { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #f2e4cc; color: #6e4a1c; white-space: nowrap; }
+  .motivo-sub { color: #6a5a4a; font-size: 12px; }
+  .motivo-acao { font-size: 13px; font-weight: 700; color: var(--acento); margin-top: 2px; }
+  .motivo-visual { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; display: grid; gap: 8px; }
+  .motivo-status { margin: 0; font-size: 13px; font-weight: 600; color: #4e3b28; }
+  .motivo-pista { display: grid; gap: 4px; padding: 6px 8px; border-radius: 8px; background: #fbf7ef; border: 1px solid #eadfcb; }
+  .motivo-pista.ativa { border-color: var(--acento); background: #fff8f3; }
+  .motivo-pista-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+  .motivo-pista-meter { font-weight: 700; color: #8c5319; }
+  .motivo-pista-desc { color: #6a5a4a; font-size: 12px; }
+  .motivo-barras { display: flex; align-items: flex-end; gap: 4px; height: 50px; padding-top: 4px; }
+  .motivo-barra { flex: 1; min-width: 12px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+  .motivo-barra.compasso-inicio { margin-left: 4px; padding-left: 4px; border-left: 1px dashed #d4c09e; }
+  .motivo-barra.compasso-inicio:first-child { margin-left: 0; padding-left: 0; border-left: none; }
+  .motivo-barra i { display: block; width: 100%; max-width: 18px; height: calc(var(--h, 50%) * 0.72); min-height: 6px; border-radius: 4px 4px 2px 2px; background: #d4b88d; transition: background-color .12s ease, transform .12s ease; }
+  .motivo-barra small { font-size: 10px; line-height: 1; color: #8a7a6a; }
+  .motivo-barra.ativa i { background: var(--acento); transform: scaleY(1.12); transform-origin: bottom; box-shadow: 0 0 0 2px rgba(184,67,47,.2); }
+  .motivo-barra.ativa small { color: var(--acento); font-weight: 700; }
+  .item-provenance { display: block; margin: 3px 0 6px; padding: 4px 7px; border-left: 3px solid #c99438; background: #f8f1e3; border-radius: 0 6px 6px 0; font-size: 12px; color: #5c4936; }
+  .item-provenance b { color: #6e4a1c; }
+
   /* Painel de encomendas orientadas a dados */
   #encomenda { z-index: 18; }
   #encomenda .card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow: auto; }
@@ -301,6 +334,7 @@
 
   @media (max-width: 768px), (pointer: coarse) {
     .alvo-toque { min-height: 44px; min-width: 44px; }
+    .motivos .motivo-btn.alvo-toque { min-height: 48px; }
     .vocab-alvo.alvo-toque { padding: 8px 10px; margin: 2px 3px; border-radius: 10px; }
     .glosa { min-height: 44px; padding: 8px 6px; }
   }

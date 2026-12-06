@@ -63,6 +63,16 @@ export function createMinimap(
       dot(n.at, n.color, s.activeNpcFocus === n.id ? 4 : 3.2)
     }
     if (g.city.lostItem) dot(s.lena, '#e0a020', s.activeNpcFocus === 'lena' ? 4 : 3.2)
+    for (const sp of g.city.spots ?? []) {
+      const [x, y] = P(sp.at)
+      ctx.fillStyle = '#d98a24'
+      ctx.strokeStyle = '#fff8e6'
+      ctx.lineWidth = 1.6
+      ctx.beginPath()
+      ctx.arc(x, y, s.activeNpcFocus === sp.id ? 4.8 : 4.2, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+    }
     for (const pt of orderPoints) dot(pt, '#5d478b', 3.4)
     for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }
     const op = objectivePos(g)

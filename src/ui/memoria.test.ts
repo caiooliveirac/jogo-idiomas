@@ -55,6 +55,7 @@ describe('auditoria issue 31', () => {
       const fr = open(mem, 'strasbourg')
       expect(isChallengeDone(challengeById('banca-roux')!, fr.state.flags)).toBe(true)
       expect(nextPendingChallenge(fr.city.id, fr.state.flags)?.id).toBe('strasbourg-henri-livro')
+      expect(isChallengeDone(challengeById('strasbourg-theo-bis')!, fr.state.flags)).toBe(false)
       expect(fr.state.evidence).toEqual([])
     }
   })
