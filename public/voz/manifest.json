@@ -1549,6 +1549,56 @@
       "lang": "de"
     },
     {
+      "id": "hug-1rrplrs",
+      "file": "hug-1rrplrs.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-668tve",
+      "file": "hug-668tve.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Was brauchen Sie für die Brezel?",
+      "pt": "O pretzel ainda está quente. Do que você precisa para levar?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-1l06f8s",
+      "file": "hug-1l06f8s.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Ein Boot? Nein! Für die Brezel!",
+      "pt": "Um barco? Não! Algo para o pretzel.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-1fvlqjt",
+      "file": "hug-1fvlqjt.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Richtig, eine Tüte! Bis morgen!",
+      "pt": "Isso, um saquinho! Até amanhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-j7ul3b",
+      "file": "hug-j7ul3b.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Kein Problem: eine Tüte! Bis morgen!",
+      "pt": "Sem problema: um saquinho! Até amanhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
       "id": "vogt-159cezi",
       "file": "vogt-159cezi.mp3",
       "voice": "vogt",
@@ -3135,6 +3185,206 @@
       "scene": "A1 vogt_kaese",
       "de": "Bis bald!",
       "pt": "Até logo!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-na1trx",
+      "file": "seidel-na1trx.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Guten Abend!",
+      "pt": "Boa noite! Que bom que você veio.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-uebzxg",
+      "file": "seidel-uebzxg.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Herr Vogt war heute in der Werkstatt.",
+      "pt": "O Herr Vogt esteve hoje de novo na oficina.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-czafc2",
+      "file": "seidel-czafc2.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Nico hat viel Kaffee verkauft!",
+      "pt": "O Nico vendeu muito café hoje!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1lwxeq1",
+      "file": "seidel-1lwxeq1.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Morgen ist Stammtisch!",
+      "pt": "Amanhã tem Stammtisch de novo!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1h81pcu",
+      "file": "seidel-1h81pcu.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Morgen ist das Rennen!",
+      "pt": "Amanhã é a corrida no Bächle!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1mb0ez",
+      "file": "seidel-1mb0ez.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Heute war das Rennen!",
+      "pt": "Hoje foi a corrida. As crianças fizeram um barulhão!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-19h3q1b",
+      "file": "seidel-19h3q1b.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Sonntag. Alles ist ruhig.",
+      "pt": "Domingo. Hoje está tudo calmo.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-rb9etg",
+      "file": "seidel-rb9etg.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Brot? Frau Hug!",
+      "pt": "Pão é com a Frau Hug, de manhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-7enezf",
+      "file": "seidel-7enezf.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Bitte! Prost!",
+      "pt": "Aqui está! Saúde!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1roq6jn",
+      "file": "seidel-1roq6jn.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_abend",
+      "de": "Schön! Bis morgen!",
+      "pt": "Que bom! Até amanhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-1jie48",
+      "file": "lenz-1jie48.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_sonntag",
+      "de": "Sonntag! Ich gehe auf den Schlossberg.",
+      "pt": "Aos domingos eu subo o Schlossberg.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-dxhkqt",
+      "file": "lenz-dxhkqt.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_sonntag",
+      "de": "Dort sieht man die ganze Stadt.",
+      "pt": "De lá se vê a cidade inteira.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-6dxzpe",
+      "file": "lenz-6dxzpe.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_sonntag",
+      "de": "Seit wann gibt es Freiburg?",
+      "pt": "Desde quando existe Freiburg?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-1c7cu29",
+      "file": "lenz-1c7cu29.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_sonntag",
+      "de": "Nein! Viel älter!",
+      "pt": "Não, muito mais antiga! Só o Münster tem mais de 700 anos.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-1570zkk",
+      "file": "lenz-1570zkk.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_sonntag",
+      "de": "Richtig! 1120. Sehr gut!",
+      "pt": "Certo, 1120! Isso é comprovado.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-3n8mdg",
+      "file": "lenz-3n8mdg.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_sonntag",
+      "de": "Danke! Bis nächsten Sonntag!",
+      "pt": "Obrigado! Até o próximo domingo!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-h2niu0",
+      "file": "sommer-h2niu0.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_auftrag",
+      "de": "Ich habe eine Uhr. Sie ist kaputt.",
+      "pt": "Hoje chegou um relógio parado. Me ajuda?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-1aft7jn",
+      "file": "sommer-1aft7jn.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_auftrag",
+      "de": "Nein! Erst öffnen!",
+      "pt": "Não! Primeiro abrir, depois olhar.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-4j6jz1",
+      "file": "sommer-4j6jz1.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_auftrag",
+      "de": "Gut! Sie läuft wieder. Drei Euro für Sie.",
+      "pt": "Muito bem, voltou a funcionar! Aqui, três euros.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-10fy8vl",
+      "file": "sommer-10fy8vl.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_auftrag",
+      "de": "Kein Problem. Morgen wieder!",
+      "pt": "Sem problema. Amanhã de novo!",
       "city": "freiburg",
       "lang": "de"
     },
@@ -5389,6 +5639,56 @@
       "lang": "de"
     },
     {
+      "id": "hug-wsgo7d",
+      "file": "hug-wsgo7d.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-wu35ua",
+      "file": "hug-wu35ua.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Die Brezel ist noch warm. Was brauchen Sie dafür?",
+      "pt": "O pretzel ainda está quente. Do que você precisa para levar?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-19zee7d",
+      "file": "hug-19zee7d.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Ein Boot? Nein, nein! Etwas für die Brezel.",
+      "pt": "Um barco? Não! Algo para o pretzel.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-11lv0mf",
+      "file": "hug-11lv0mf.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Richtig, eine Tüte! Bitte schön, bis morgen!",
+      "pt": "Isso, um saquinho! Até amanhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "hug-118ohm9",
+      "file": "hug-118ohm9.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Kein Problem: Sie brauchen eine Tüte. Bis morgen!",
+      "pt": "Sem problema: um saquinho! Até amanhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
       "id": "vogt-12y12k2",
       "file": "vogt-12y12k2.mp3",
       "voice": "vogt",
@@ -6675,6 +6975,186 @@
       "scene": "A2 vogt_kaese",
       "de": "Brot habe ich zu Hause, danke!",
       "pt": "Pão eu tenho em casa, obrigado!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1m8bs64",
+      "file": "seidel-1m8bs64.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Guten Abend! Schön, dass Sie da sind.",
+      "pt": "Boa noite! Que bom que você veio.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1tm541s",
+      "file": "seidel-1tm541s.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Herr Vogt war heute wieder in der Werkstatt.",
+      "pt": "O Herr Vogt esteve hoje de novo na oficina.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-56576r",
+      "file": "seidel-56576r.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Nico hat heute viel Kaffee verkauft!",
+      "pt": "O Nico vendeu muito café hoje!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-kp1g7x",
+      "file": "seidel-kp1g7x.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Morgen ist wieder Stammtisch!",
+      "pt": "Amanhã tem Stammtisch de novo!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-19qno3i",
+      "file": "seidel-19qno3i.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Morgen ist das Rennen am Bächle!",
+      "pt": "Amanhã é a corrida no Bächle!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-ut4tzf",
+      "file": "seidel-ut4tzf.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Heute war das Rennen. Die Kinder waren so laut!",
+      "pt": "Hoje foi a corrida. As crianças fizeram um barulhão!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-9vw8m0",
+      "file": "seidel-9vw8m0.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Sonntag. Heute ist alles ruhig.",
+      "pt": "Domingo. Hoje está tudo calmo.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-121anbg",
+      "file": "seidel-121anbg.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Brot hat Frau Hug, am Morgen!",
+      "pt": "Pão é com a Frau Hug, de manhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-zp8ou1",
+      "file": "seidel-zp8ou1.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Bitte schön! Prost!",
+      "pt": "Aqui está! Saúde!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1zgvr2",
+      "file": "seidel-1zgvr2.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_abend",
+      "de": "Wie schön! Bis morgen!",
+      "pt": "Que bom! Até amanhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-eb00mx",
+      "file": "lenz-eb00mx.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_sonntag",
+      "de": "Am Sonntag gehe ich auf den Schlossberg.",
+      "pt": "Aos domingos eu subo o Schlossberg.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-rz2wzm",
+      "file": "lenz-rz2wzm.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_sonntag",
+      "de": "Von dort sieht man die ganze Stadt.",
+      "pt": "De lá se vê a cidade inteira.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-oemdh0",
+      "file": "lenz-oemdh0.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_sonntag",
+      "de": "Wissen Sie, seit wann es Freiburg gibt?",
+      "pt": "Desde quando existe Freiburg?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-2x3ftq",
+      "file": "lenz-2x3ftq.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_sonntag",
+      "de": "Nein, viel älter! Das Münster ist sehr alt.",
+      "pt": "Não, muito mais antiga! Só o Münster tem mais de 700 anos.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-kmi4t5",
+      "file": "lenz-kmi4t5.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_sonntag",
+      "de": "Richtig, 1120! Das ist sicher.",
+      "pt": "Certo, 1120! Isso é comprovado.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-1dla7jf",
+      "file": "sommer-1dla7jf.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_auftrag",
+      "de": "Heute habe ich eine kaputte Uhr. Helfen Sie mir?",
+      "pt": "Hoje chegou um relógio parado. Me ajuda?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-3jxfgu",
+      "file": "sommer-3jxfgu.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_auftrag",
+      "de": "Nein! Erst öffnen, dann schauen.",
+      "pt": "Não! Primeiro abrir, depois olhar.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-wyxt9q",
+      "file": "sommer-wyxt9q.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_auftrag",
+      "de": "Sehr gut, sie läuft wieder! Hier sind drei Euro.",
+      "pt": "Muito bem, voltou a funcionar! Aqui, três euros.",
       "city": "freiburg",
       "lang": "de"
     },
@@ -9975,6 +10455,206 @@
       "scene": "B1 vogt_kaese",
       "de": "Bergkäse vom Markt! Sie wissen noch, dass ich den so liebe.",
       "pt": "Queijo da montanha! Você lembrou que eu adoro!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1rb3mcj",
+      "file": "seidel-1rb3mcj.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Guten Abend! Schön, dass Sie wieder hier sind.",
+      "pt": "Boa noite! Que bom que você veio.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1y2puup",
+      "file": "seidel-1y2puup.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Herr Vogt war heute wieder bei Frau Sommer in der Werkstatt.",
+      "pt": "O Herr Vogt esteve hoje de novo na oficina.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-51ydrn",
+      "file": "seidel-51ydrn.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Nico hat heute so viel Kaffee verkauft wie noch nie.",
+      "pt": "O Nico vendeu muito café hoje!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-btyrpf",
+      "file": "seidel-btyrpf.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Morgen ist wieder Stammtisch, kommen Sie doch!",
+      "pt": "Amanhã tem Stammtisch de novo!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1p6r5ti",
+      "file": "seidel-1p6r5ti.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Morgen ist das Rennen am Bächle, die Kinder sind ganz aufgeregt.",
+      "pt": "Amanhã é a corrida no Bächle!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1w3knms",
+      "file": "seidel-1w3knms.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Heute war das Rennen, und die Kinder waren so laut wie nie.",
+      "pt": "Hoje foi a corrida. As crianças fizeram um barulhão!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1ckvwbt",
+      "file": "seidel-1ckvwbt.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Sonntag. Heute ist die ganze Altstadt ruhig.",
+      "pt": "Domingo. Hoje está tudo calmo.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1utrot2",
+      "file": "seidel-1utrot2.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Brot gibt es morgen früh bei Frau Hug.",
+      "pt": "Pão é com a Frau Hug, de manhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-1b9skh3",
+      "file": "seidel-1b9skh3.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Bitte schön, und Prost!",
+      "pt": "Aqui está! Saúde!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "seidel-15ufljy",
+      "file": "seidel-15ufljy.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_abend",
+      "de": "Wie schön! Dann bis morgen.",
+      "pt": "Que bom! Até amanhã!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-18l4zt7",
+      "file": "lenz-18l4zt7.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_sonntag",
+      "de": "Am Sonntag gehe ich immer auf den Schlossberg.",
+      "pt": "Aos domingos eu subo o Schlossberg.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-1jtufnk",
+      "file": "lenz-1jtufnk.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_sonntag",
+      "de": "Von dort oben sieht man die ganze Stadt und das Münster.",
+      "pt": "De lá se vê a cidade inteira.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-bt5q9y",
+      "file": "lenz-bt5q9y.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_sonntag",
+      "de": "Eine Frage: Seit wann gibt es Freiburg eigentlich?",
+      "pt": "Desde quando existe Freiburg?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-15xq1h2",
+      "file": "lenz-15xq1h2.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_sonntag",
+      "de": "Viel älter! Allein das Münster ist schon über 700 Jahre alt.",
+      "pt": "Não, muito mais antiga! Só o Münster tem mais de 700 anos.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-1jzrklc",
+      "file": "lenz-1jzrklc.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_sonntag",
+      "de": "Richtig, 1120. Das ist sicher, alles andere ist Legende.",
+      "pt": "Certo, 1120! Isso é comprovado.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "lenz-909hnh",
+      "file": "lenz-909hnh.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_sonntag",
+      "de": "Danke! Bis nächsten Sonntag, dann frage ich wieder.",
+      "pt": "Obrigado! Até o próximo domingo!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-lifmht",
+      "file": "sommer-lifmht.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_auftrag",
+      "de": "Heute ist eine alte Uhr gekommen, sie steht still. Helfen Sie mir?",
+      "pt": "Hoje chegou um relógio parado. Me ajuda?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-1mfs35x",
+      "file": "sommer-1mfs35x.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_auftrag",
+      "de": "Was ist der erste Schritt?",
+      "pt": "O que fazemos primeiro?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-18b4cm",
+      "file": "sommer-18b4cm.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_auftrag",
+      "de": "Bloß nicht! Erst öffnen, dann genau schauen.",
+      "pt": "Não! Primeiro abrir, depois olhar.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "sommer-1d6pct1",
+      "file": "sommer-1d6pct1.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_auftrag",
+      "de": "Sehr gut, sie läuft wieder. Hier, drei Euro für Ihre Hilfe.",
+      "pt": "Muito bem, voltou a funcionar! Aqui, três euros.",
       "city": "freiburg",
       "lang": "de"
     },

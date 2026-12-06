@@ -59,8 +59,31 @@ const ritual = (nivel: Level): Dialog[string] => ({
       reply: [{ who: 'hug', de: nivel === 'A1' ? 'Oh, heute ein Nusszopf! Bitte!' : 'Oh, heute einmal etwas Süßes! Bitte schön.', pt: 'Ah, hoje algo doce! Aqui está.' }] },
     { de: 'Ja, eine Tüte, bitte.', pt: 'Sim, um saquinho, por favor.', if: 'rev:tüte', ok: true, info: true, producoes: ['Mit Tüte, bitte.', 'Ich brauche eine Tüte.'],
       reply: [{ who: 'hug', de: 'Gern! Hier ist die Tüte.', pt: 'Claro! Aqui está o saquinho.' }] },
+    // Cena curta sem tradução (`hug_ohne`): só aparece no dia em que a Tüte não acabou de ser dita aqui.
+    { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', if: '!rev:tüte', ok: true, next: 'hug_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     { de: 'Heute nichts, danke.', pt: 'Hoje nada, obrigado.', ok: true, producoes: ['Nur schauen, danke.'], effect: 'fechar',
       reply: [{ who: 'hug', de: 'Kein Problem. Bis morgen!', pt: 'Sem problema. Até amanhã!' }] },
+  ],
+})
+
+// Cena curta sem tradução no balcão (o jogador pede para entrar): a Frau Hug pergunta sem dizer a palavra e as
+// respostas na tela têm lacuna. Digitar ou falar a frase inteira é o que conta para o elo, também no A1
+// (`semGlosa`); tocar na resposta com lacuna ou dizer que esqueceu fecha a compra do mesmo jeito, sem contar.
+const semAjuda = (nivel: Level): Dialog[string] => ({
+  semGlosa: true,
+  lines: [
+    { who: 'hug', de: nivel === 'A1' ? 'Gut, ohne Hilfe!' : 'Sehr gut, heute ohne Hilfe!', pt: 'Muito bem, hoje sem ajuda!' },
+    { who: 'hug', de: nivel === 'A1' ? 'Was brauchen Sie für die Brezel?' : 'Die Brezel ist noch warm. Was brauchen Sie dafür?', pt: 'O pretzel ainda está quente. Do que você precisa para levar?' },
+  ],
+  choices: [
+    { de: 'Ein Boot, bitte.', pt: 'Um barco, por favor.', ok: false,
+      reply: [{ who: 'hug', de: nivel === 'A1' ? 'Ein Boot? Nein! Für die Brezel!' : 'Ein Boot? Nein, nein! Etwas für die Brezel.', pt: 'Um barco? Não! Algo para o pretzel.' }] },
+    { de: 'Eine …, bitte.', pt: 'Um(a) …, por favor.', ok: true, cost: 110,
+      producoes: ['Eine Tüte, bitte.', 'Eine Tüte.', 'Ich brauche eine Tüte.', 'Ich möchte eine Tüte.', 'Ich hätte gern eine Tüte.', 'In einer Tüte, bitte.'],
+      set: ['hug:stammkunde', 'hug:ohne'], effect: 'fechar', reward: { item: 'brezel' },
+      reply: [{ who: 'hug', de: nivel === 'A1' ? 'Richtig, eine Tüte! Bis morgen!' : 'Richtig, eine Tüte! Bitte schön, bis morgen!', pt: 'Isso, um saquinho! Até amanhã!' }] },
+    { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true, cost: 110, set: ['hug:stammkunde'], effect: 'fechar', reward: { item: 'brezel' },
+      reply: [{ who: 'hug', de: nivel === 'A1' ? 'Kein Problem: eine Tüte! Bis morgen!' : 'Kein Problem: Sie brauchen eine Tüte. Bis morgen!', pt: 'Sem problema: um saquinho! Até amanhã!' }] },
   ],
 })
 
@@ -90,6 +113,7 @@ const A1: Dialog = {
     ],
   },
   hug_dia: ritual('A1'),
+  hug_ohne: semAjuda('A1'),
   vogt_oi: {
     lines: [
       { who: 'vogt', de: 'Guten Abend. Ich bin Herr Vogt.', pt: 'Boa noite. Sou o Herr Vogt.' },
@@ -184,6 +208,7 @@ const A2: Dialog = {
     ],
   },
   hug_dia: ritual('A2'),
+  hug_ohne: semAjuda('A2'),
   vogt_oi: {
     lines: [
       { who: 'vogt', de: 'Guten Abend. Ich bin Herr Vogt, der Opa von Lena.', pt: 'Boa noite. Sou o Herr Vogt, avô da Lena.' },
@@ -275,6 +300,7 @@ const B1: Dialog = {
     ],
   },
   hug_dia: ritual('B1'),
+  hug_ohne: semAjuda('B1'),
   vogt_oi: {
     lines: [
       { who: 'vogt', de: 'Guten Abend. Ich bin Herr Vogt, der Opa von Lena.', pt: 'Boa noite. Sou o Herr Vogt, avô da Lena.' },

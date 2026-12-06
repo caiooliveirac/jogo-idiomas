@@ -1,7 +1,7 @@
 // Interface HTML por cima do canvas (T-03 + issues #3, #4, #7, #25 e #28). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
 import {
-  CANONICAL_KNOWLEDGE, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, grab, hint,
+  CANONICAL_KNOWLEDGE, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, glossAgora, grab, hint,
   leaveConversation, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
   useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
@@ -235,7 +235,7 @@ function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
  */
 export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
-  const gloss = g.city.tuning[s.level].gloss
+  const gloss = glossAgora(g)
   const names = g.city.speakers
   const npcId = activeDialogNpcId(g)
 
@@ -409,7 +409,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   function renderDialog(g: Game) {
     cleanupMotifUi()
     const s = g.state
-    const gloss = g.city.tuning[s.level].gloss
+    const gloss = glossAgora(g)
     const cs = visibleChoices(g)
     const npcId = activeDialogNpcId(g)
     const box = $('#dialogo')
