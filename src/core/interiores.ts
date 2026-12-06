@@ -163,6 +163,11 @@ export interface InteriorSession {
   returnHeading: number
 }
 
+export interface InteriorHistory {
+  visited: string[]
+  inspected: string[]
+}
+
 export interface SavedActiveInterior {
   id: string
   player: Vec
@@ -196,6 +201,7 @@ export interface InteriorHost {
     interior: InteriorDef
     sourceId: string
     payload: ResolvedInspectPayload
+    alreadyInspected?: boolean
   }): void
   exit(req: { interior: InteriorDef }): void
   onChanged?: () => void
@@ -225,6 +231,14 @@ export interface InteriorNpcPose {
   velocidade: number
   facing: number
   place?: string
+}
+
+export interface InteriorLabel {
+  key: string
+  text: string
+  at: Vec
+  y: number
+  kind: 'exit' | 'npc' | 'fixture'
 }
 
 export interface InteriorValidationIssue {
@@ -411,6 +425,11 @@ export function interiorMapData(def: InteriorDef): MapData {
   return m
 }
 
+/** Verifica colisão pedestre no interior usando a mesma física de `map.ts`. */
+export function isInteriorBlocked(def: InteriorDef, p: Vec): boolean {
+  return isBlocked(interiorMapData(def), p)
+}
+
 /** Ponto caminhável logo dentro da soleira da porta interna (para saída e validação de rota). */
 export function exitApproachPoint(def: InteriorDef): Vec {
   const inset = escala.adulto.raioColisao + 0.24
@@ -463,6 +482,29 @@ export function interiorNpcPosition(npc: InteriorNpcDef, hugWork: number): Inter
     facing: moving ? moveFacing : idleFacing,
     ...(place ? { place } : {}),
   }
+}
+
+/** Rótulos projetáveis no espaço interno (porta de saída, NPCs e fixtures interativas). */
+export function interiorLabels(def: InteriorDef, hugWork = 0): InteriorLabel[] {
+  return [
+    { key: `interior:${def.id}:exit`, text: `🚪 ${def.exit.label}`, at: { ...def.exit.at }, y: 1.4, kind: 'exit' },
+    ...def.npcs.map(npc => ({
+      key: `interior:${def.id}:npc:${npc.id}`,
+      text: npc.name,
+      at: interiorNpcPosition(npc, hugWork).pos,
+      y: 2.1,
+      kind: 'npc' as const,
+    })),
+    ...def.fixtures
+      .filter(fx => Boolean(fx.interaction))
+      .map(fx => ({
+        key: `interior:${def.id}:fx:${fx.id}`,
+        text: fx.interaction?.kind === 'order' ? `📜 ${fx.label}` : `🔍 ${fx.label}`,
+        at: { x: fx.x, z: fx.z },
+        y: Math.min(2.1, fx.top + 0.45),
+        kind: 'fixture' as const,
+      })),
+  ]
 }
 
 /** Portal de interior mais próximo na rua (null se já estiver dentro de um interior ou fora de `explorar`). */
@@ -672,6 +714,14 @@ export function markFixtureInspected(g: Game, interiorId: string, fixtureId: str
   return true
 }
 
+/** Verifica se uma fixture/alvo interno já foi inspecionado nesta cidade. */
+export function isFixtureInspected(g: Game, interiorId: string, fixtureId: string): boolean {
+  const iId = interiorId.trim()
+  const fId = fixtureId.trim()
+  if (!iId || !fId) return false
+  return g.state.interiorHistory.inspected.includes(fixtureInspectKey(iId, fId))
+}
+
 /** Resolve o texto inspecionável aplicando a primeira variação compatível com as flags do estado. */
 export function resolveInspectPayload(
   payload: InteriorInspectPayload,
@@ -723,18 +773,18 @@ export function executeInteriorAction(
       host.onChanged?.()
       return true
     case 'inspect': {
-      markFixtureInspected(g, interior.id, interaction.id)
+      const newlyMarked = markFixtureInspected(g, interior.id, interaction.id)
       const payload = resolveInspectPayload(interaction.payload, g.state)
-      host.openInspect({ id: interaction.id, interior, sourceId: targetId, payload })
+      host.openInspect({ id: interaction.id, interior, sourceId: targetId, payload, alreadyInspected: !newlyMarked })
       host.onChanged?.()
       return true
     }
     case 'dialog': {
       const done = Boolean(interaction.doneFlag && matchesFlag(g.state, interaction.doneFlag))
       if (done && interaction.fallbackInspect) {
-        markFixtureInspected(g, interior.id, targetId)
+        const newlyMarked = markFixtureInspected(g, interior.id, targetId)
         const payload = resolveInspectPayload(interaction.fallbackInspect, g.state)
-        host.openInspect({ id: targetId, interior, sourceId: targetId, payload })
+        host.openInspect({ id: targetId, interior, sourceId: targetId, payload, alreadyInspected: !newlyMarked })
         host.onChanged?.()
         return true
       }
@@ -787,7 +837,7 @@ export function sanitizeCityInteriors(raw: unknown): SavedCityInteriors {
   if (obj.active && typeof obj.active === 'object' && !Array.isArray(obj.active)) {
     const a = obj.active as Record<string, unknown>
     const id = typeof a.id === 'string' ? a.id.trim() : ''
-    const player = cleanVec(a.player)
+    const player = cleanVec(a.player) ?? cleanVec(a.at)
     const returnAt = cleanVec(a.returnAt)
     const returnHeading = typeof a.returnHeading === 'number' && Number.isFinite(a.returnHeading) ? a.returnHeading : 0
     if (id && !PROTOTYPE_KEYS.has(id) && player && returnAt) {
@@ -836,6 +886,13 @@ export function captureCityInteriors(g: Game): SavedCityInteriors | null {
     visited: s.interiorHistory.visited,
     inspected: s.interiorHistory.inspected,
   })
+  return hasCityInteriorsData(clean) ? clean : null
+}
+
+/** Remove apenas a sessão ativa de interior (ex.: "Nova visita"), preservando histórico se existir. */
+export function clearActiveCityInteriors(saved: SavedCityInteriors | undefined | null): SavedCityInteriors | null {
+  if (!saved) return null
+  const clean = sanitizeCityInteriors({ visited: saved.visited, inspected: saved.inspected })
   return hasCityInteriorsData(clean) ? clean : null
 }
 

@@ -16,7 +16,7 @@ import {
 } from './pedagogia.ts'
 import {
   activeInterior, interiorMapData, interiorNpcPosition, matchesFlag, restoreInteriorSession,
-  type InteriorSession, type SavedCityInteriors,
+  type InteriorHistory, type InteriorSession, type SavedCityInteriors,
 } from './interiores.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
@@ -93,7 +93,7 @@ export interface State {
   /** Sessão ativa de interior (null quando o jogador está na rua). */
   interior: InteriorSession | null
   /** Histórico persistível de interiores visitados e fixtures inspecionadas nesta cidade. */
-  interiorHistory: { visited: string[]; inspected: string[] }
+  interiorHistory: InteriorHistory
   /** Diálogo fechado perto deste alvo interno: não reabre até o jogador se afastar. */
   interiorClosedNear: string | null
 }
@@ -115,7 +115,7 @@ export interface Memory {
   progresso?: Record<string, CityProgress>
   /** Progresso persistido das encomendas entre cidades e sessões. */
   orders?: Record<string, OrderProgress>
-  /** Estado persistido de interiores (desta cidade ou mapa por cidade do SavedState). */
+  /** Estado persistido de interiores desta cidade ou mapa por cidade (compatível com `{ ...saved }`). */
   interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
@@ -272,11 +272,11 @@ function recordWordsFromText(g: Game, text: string, autonomous: boolean, ok: boo
 }
 
 /** Salvar no painel é explícito; exibição/consulta da palavra não coloca na fila. */
-export function saveWordInGame(g: Game, termo: string, fonte: VocabSource = 'dialogo', contexto?: string, challengeId = activeChallenge(g)?.id) {
+export function saveWordInGame(g: Game, termo: string, fonte: VocabSource = 'dialogo', contexto?: string, challengeId = activeChallenge(g)?.id, ptFallback?: string) {
   const s = g.state
   const info = lookup(g.city, termo, { level: s.level })
   const e = saveWord(s.vocab, {
-    lang: g.city.lang, termo: info.termo || termo, pt: info.pt ?? '',
+    lang: g.city.lang, termo: info.termo || termo, pt: info.pt || ptFallback || '',
     contexto: contexto ?? info.contexto ?? `${s.level} ${s.node ?? s.phase}`,
     fonte, audio: info.audio, now: clock(s), heard: false,
   })
@@ -289,11 +289,11 @@ export function saveWordInGame(g: Game, termo: string, fonte: VocabSource = 'dia
 }
 
 /** Um único gancho para qualquer abertura do painel (incluindo B1 antes de traduzir). */
-export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto: string, challengeId = activeChallenge(g)?.id, apoio = true) {
+export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto: string, challengeId = activeChallenge(g)?.id, apoio = true, ptFallback?: string) {
   const s = g.state
   const info = lookup(g.city, termo, { level: s.level })
   const e = saveWord(s.vocab, {
-    lang: g.city.lang, termo: info.termo || termo, pt: info.pt ?? '', contexto,
+    lang: g.city.lang, termo: info.termo || termo, pt: info.pt || ptFallback || '', contexto,
     fonte, audio: info.audio, now: clock(s), saved: false, heard: false,
   })
   review(s.vocab, e.key, 'reconheceu-assistido', { now: clock(s) })
@@ -379,7 +379,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
 }
 
 /** Abre um nó de diálogo explicitamente por interface (ex.: NPC dentro de um interior). */
-export function openDialogNode(g: Game, nodeId: string, speakerId: string): boolean {
+export function openDialogNode(g: Game, nodeId: string, speakerId?: string): boolean {
   if (g.state.phase !== 'explorar') return false
   if (!g.city.dialog[g.state.level]?.[nodeId]) return false
   openNode(g, nodeId, [], speakerId)

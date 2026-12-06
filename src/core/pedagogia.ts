@@ -3,8 +3,8 @@
 // proficiência demonstrada por idioma vive aqui e só sobe com evidência observável.
 import { LEVELS, type Level, type Word } from './types.ts'
 import { normalizeHero, type Hero } from './rpg.ts'
-import { normalizeInteriorsMap, type SavedCityInteriors } from './interiores.ts'
 import type { Lex } from './lexicon.ts'
+import { normalizeInteriorsMap, type SavedCityInteriors } from './interiores.ts'
 import {
   cloneVocabStore, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
   normalizeVocabStore, normalizeTerm, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
@@ -275,7 +275,7 @@ export interface SavedState {
   diary?: { v: 1; entries: unknown[] }
   /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
   orders?: Record<string, OrderProgress>
-  /** Estado persistido de interiores por cidade (sessão ativa, visitados e inspecionados). */
+  /** Estado persistido de interiores por cidade (sessão ativa, visitados e fixtures inspecionadas). */
   interiors?: Record<string, SavedCityInteriors>
 }
 

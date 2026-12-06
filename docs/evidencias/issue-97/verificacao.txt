@@ -2,11 +2,12 @@ Evidência de verificação — issue #97 (missão #94, parte t1)
 Branch: agente/97-criar-nucleo-contrato-de-interacao-persi
 Data: 2026-12-06
 
-1. Verificações executadas (todas com código de saída 0):
+1. Verificações executadas após merge com `mission/94` (incluindo t3 / PR #103, todas com código de saída 0):
 - `npm run check`:
   - `tsc -p .`: 0 erros
-  - `vitest run`: 30 arquivos de teste · 346 testes aprovados · 0 falhas
-    - `src/core/interiores.test.ts`: 12/12 aprovados (70 ms)
+  - `vitest run`: 31 arquivos de teste · 360 testes aprovados · 0 falhas
+    - `src/core/interiores.test.ts`: 12/12 aprovados (72 ms)
+    - `src/ui/interior.test.ts`: 14/14 aprovados (37 ms)
     - `src/core/game.test.ts`: 27/27 aprovados
     - `src/core/trabalho.test.ts`: 5/5 aprovados
     - `src/core/encomendas.test.ts`: 13/13 aprovados
@@ -22,10 +23,10 @@ Data: 2026-12-06
     - Pureza de `src/content/interiores.ts` aprovada (`validateContentPurity` = 0 erros)
     - `validateWorldContent` validou `padaria-hug` e `antiquario-weber` via `validateInteriorDef` = 0 erros
     - Encomendas validadas: 2 · variantes: 4
-    - Referências a APIs pagas em `src/`: 0 (86 arquivos)
+    - Referências a APIs pagas em `src/`: 0 (89 arquivos)
     - Links relativos da constituição: 47 verificados (0 quebrados)
   - `node scripts/escala.mjs`: OK (todas as métricas de escala, porta, balcão, câmera e percurso aprovadas)
-- `npm run build`: PASS (`vite build` em 357 ms + `dist/escala.json`)
+- `npm run build`: PASS (`vite build` em 393 ms · 67 módulos + `dist/escala.json`)
 - `npm run turista`: PASS — 21 execuções · 15 ok · 6 observacao-editorial · 0 regressão
 
 2. Métricas estruturais dos 2 interiores de Freiburg:

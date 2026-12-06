@@ -8,6 +8,10 @@ import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
   revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
 } from './core/encomendas.ts'
+import {
+  activeInterior, enterInterior, executeInteriorAction, exitInterior,
+  nearbyInteriorAction, nearbyPortal, type InteriorSession,
+} from './core/interiores.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
@@ -29,6 +33,7 @@ import {
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
+import { createInteriorController, createInteriorHost } from './ui/interior.ts'
 import { memoryStorage } from './ui/memoria.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
 
@@ -100,7 +105,7 @@ const vocabCtrl = createVocabController({
     const g = ref.current!
     const e = activeOrderVocab
       ? consultOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
-      : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo)
+      : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo, req.word.pt)
     saveState(g)
     return e
   },
@@ -112,7 +117,7 @@ const vocabCtrl = createVocabController({
       return res
     }
     const duplicate = Boolean(g.state.vocab.entries[vocabKey(req.lang, req.word.de)]?.saved)
-    const entry = saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId)
+    const entry = saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId, req.word.pt)
     saveState(g)
     return { entry, duplicate }
   },
@@ -127,6 +132,22 @@ function openVocab(req: OpenVocabRequest & { order?: OrderDef; orderStage?: 'clu
     : (!req.order ? lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line : undefined)
   vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)) })
 }
+
+function routeToStreetPoint(g: Game | null, point: { x: number; z: number }, direct = false) {
+  if (!g || g.state.phase !== 'explorar') return
+  if (activeInterior(g)) {
+    interiorCtrl.close()
+    if (exitInterior(g)) saveState(g)
+  }
+  if (direct) setTarget(g, point)
+  else walkTo(g, point)
+}
+
+const interiorCtrl = createInteriorController({
+  container: document.querySelector('#interior-painel') as HTMLElement,
+  onOpenVocab: openVocab,
+  onPersist: () => saveState(ref.current),
+})
 
 const orderCtrl = createOrderController({
   container: document.querySelector('#encomenda') as HTMLElement,
@@ -148,17 +169,23 @@ const orderCtrl = createOrderController({
     return out
   },
   onPersist: () => saveState(ref.current),
-  onWalkTo: point => {
-    const g = ref.current
-    if (g && g.state.phase === 'explorar') walkTo(g, point)
-  },
+  onWalkTo: point => routeToStreetPoint(ref.current, point),
   onWalkToStation: () => {
     const g = ref.current
     const st = g?.map.stations?.[0]
-    if (g && st && g.state.phase === 'explorar') walkTo(g, st.at)
+    if (st) routeToStreetPoint(g, st.at)
   },
   onOpenVocab: openVocab,
   onOpen: () => stopAudio(),
+})
+
+const interiorHost = createInteriorHost({
+  getGame: () => ref.current,
+  orders: ORDERS,
+  interiorCtrl,
+  openOrder: (order, point, mode) => orderCtrl.openOrder(order, point, mode),
+  onPersist: () => saveState(ref.current),
+  onBeforeOpen: () => stopAudio(),
 })
 
 function wireVocabTargetsIn(container: HTMLElement, g: Game, challengeId: string, retrospectivo = false) {
@@ -215,7 +242,7 @@ function showForecast(challengeId?: string) {
     b.onclick = () => {
       el.hidden = true
       const st = g.map.stations?.[0]
-      if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+      if (st) routeToStreetPoint(g, st.at)
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="walk"]').forEach(b => {
@@ -224,7 +251,7 @@ function showForecast(challengeId?: string) {
       if (!order) return
       const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
       el.hidden = true
-      if (pt && g.state.phase === 'explorar') walkTo(g, orderPointPosition(pt.point, g.city, g.map))
+      if (pt) routeToStreetPoint(g, orderPointPosition(pt.point, g.city, g.map))
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="open"]').forEach(b => {
@@ -258,7 +285,13 @@ function showForecast(challengeId?: string) {
     choiceReasons.set(ch.id, reason)
     saveState(g)
     el.hidden = true
-    if (g.state.phase === 'explorar') setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+    if (g.state.phase === 'explorar') {
+      if (activeInterior(g)) {
+        interiorCtrl.close()
+        if (exitInterior(g)) saveState(g)
+      }
+      setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+    }
   })
   el.querySelector<HTMLButtonElement>('[data-missao-action="evidence"]')?.addEventListener('click', b => {
     const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge || ch.id
@@ -267,7 +300,7 @@ function showForecast(challengeId?: string) {
   el.querySelector<HTMLButtonElement>('[data-missao-action="station"]')?.addEventListener('click', () => {
     el.hidden = true
     const st = g.map.stations?.[0]
-    if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+    if (st) routeToStreetPoint(g, st.at)
   })
   el.querySelector<HTMLButtonElement>('[data-missao-action="new-visit"]')?.addEventListener('click', () => {
     startNewVisit(g.state.level)
@@ -310,6 +343,22 @@ const hud = createHud(ref, persist, {
   onNewVisit: g => startNewVisit(g.state.level),
   orders: ORDERS,
   onOpenOrder: match => orderCtrl.openOrder(match.order, match.point, match.mode),
+  onEnterInterior: portal => {
+    const g = ref.current
+    if (!g) return
+    if (enterInterior(g, portal.interior.id)) {
+      stopAudio()
+      saveState(g)
+    }
+  },
+  onInteriorAction: action => {
+    if (ref.current) executeInteriorAction(ref.current, action, interiorHost)
+  },
+  onExitInterior: () => {
+    const g = ref.current
+    const inside = g ? activeInterior(g) : null
+    if (inside) interiorHost.exit({ interior: inside })
+  },
 })
 
 const minimap = createMinimap(
@@ -319,7 +368,10 @@ const minimap = createMinimap(
   currentOrderProps.map(p => p.renderAt),
 )
 const keys = new Set<string>()
-const overlayOpen = () => vocabCtrl.isOpen() || orderCtrl.isOpen() || ['#missao', '#ficha', '#fim', '#encomenda'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+const overlayOpen = () => vocabCtrl.isOpen()
+  || orderCtrl.isOpen()
+  || interiorCtrl.isOpen()
+  || ['#missao', '#ficha', '#fim', '#encomenda', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
 
@@ -327,6 +379,7 @@ declare global {
   interface Window {
     __fb: {
       game: () => Game | null
+      interior: () => InteriorSession | null
       frames: number
       vocab: () => VocabStore
       profile: () => ProfileByLang
@@ -337,6 +390,7 @@ declare global {
 }
 window.__fb = {
   game: () => ref.current,
+  interior: () => ref.current?.state.interior ?? null,
   frames: 0,
   vocab: () => ref.current?.state.vocab ?? saved.vocab,
   profile: () => ref.current?.state.profile ?? saved.profile,
@@ -355,6 +409,7 @@ function startNewVisit(level: Level) {
   choiceReasons.clear()
   vocabCtrl.close()
   orderCtrl.close()
+  interiorCtrl.close()
   keys.clear()
   ;(document.querySelector('#missao') as HTMLElement).hidden = true
   ;(document.querySelector('#fim') as HTMLElement).hidden = true
@@ -384,6 +439,7 @@ function start(level: Level) {
       progress,
       progresso: bot ? undefined : saved.progresso,
       orders: bot ? undefined : saved.orders,
+      interiors: bot ? undefined : saved.interiors?.[cityId],
       now: Date.now(),
     },
     rpg,
@@ -435,6 +491,7 @@ addEventListener('keydown', e => {
     stopAudio()
     vocabCtrl.close()
     orderCtrl.close()
+    interiorCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
     keys.clear()
@@ -446,8 +503,21 @@ addEventListener('keydown', e => {
   keys.add(e.key.toLowerCase())
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
     if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
-      const match = nearbyOrderPoint(ref.current, ORDERS)
-      if (match) orderCtrl.openOrder(match.order, match.point, match.mode)
+      if (activeInterior(ref.current)) {
+        const act = nearbyInteriorAction(ref.current)
+        if (act) executeInteriorAction(ref.current, act, interiorHost)
+      } else {
+        const portal = nearbyPortal(ref.current)
+        if (portal) {
+          if (enterInterior(ref.current, portal.interior.id)) {
+            stopAudio()
+            saveState(ref.current)
+          }
+        } else {
+          const match = nearbyOrderPoint(ref.current, ORDERS)
+          if (match) orderCtrl.openOrder(match.order, match.point, match.mode)
+        }
+      }
     }
   }
 })
@@ -507,7 +577,7 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)
-    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen())
+    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen() || Boolean(g.state.interior))
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
