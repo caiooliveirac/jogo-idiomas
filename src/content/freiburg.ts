@@ -7,6 +7,7 @@ import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 import { MORADORES } from './freiburg-moradores.ts'
+import { KROKODIL } from './freiburg-krokodil.ts'
 import { CAPITULO2 } from './freiburg-cap2.ts'
 import { CAPITULO3 } from './freiburg-cap3.ts'
 import { CAPITULO4 } from './freiburg-cap4.ts'
@@ -258,8 +259,10 @@ const freiburgBase: CityContent = {
       color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug',
       role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
     },
-    { id: 'jonas', who: 'kind', at: { x: 20, z: 14.1 }, color: '#4a7fd0', scale: 0.62 },
-    { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
+    // Missão "Bitte nicht füttern!" (freiburg-krokodil.ts): o Jonas jura que há um crocodilo no canal; o turista pede o caminho.
+    { id: 'jonas', who: 'kind', at: { x: 27, z: 14 }, /* brinca junto ao Fischbrunnen, longe do Nico */ color: '#4a7fd0', scale: 0.62, node: 'jonas_kroko', done: 'kroko:c1',
+      capitulos: [{ node: 'jonas_kroko2', if: 'kroko:gesehen', done: 'kroko:c2' }] },
+    { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a', capitulos: [{ node: 'passant_kroko', if: 'kroko:gesehen', done: 'kroko:c3' }] },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
     { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }, { node: 'mia_apfel', if: ['tem:apfel', 'mia:c1'], done: 'mia:apfel-c', outroDia: true }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
@@ -283,13 +286,16 @@ const freiburgBase: CityContent = {
     // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
     { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }, { node: 'vogt_kaese', if: ['tem:bergkaese', 'vogt:c1'], done: 'vogt:kaese-c', outroDia: true }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
   ],
-  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
+  speakers: { schild: 'Schild', hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
   provaElo: { npc: 'Frau Hug', onde: 'no balcão da padaria' },
   fios: FIOS_FREIBURG,
   // O que os moradores lembram entre visitas: o enredo (capítulos, fios, carimbos e prêmios já dados) não volta a zero.
+  // A placa do canal (freiburg-krokodil.ts): só abre para quem apostou com o Jonas.
+  spots: [{ id: 'krokodil-schild', at: { x: -14.5, z: 62.25 }, label: 'Schild am Kanal', kind: 'placa', speaker: 'schild',
+    entries: [{ node: 'kroko_schild', if: ['kroko:wette', '!kroko:gesehen'] }] }],
   memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
-    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:'],
-  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1 } },
+    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:', 'kroko:'],
+  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...KROKODIL.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...KROKODIL.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...KROKODIL.B1 } },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
@@ -417,6 +423,10 @@ const freiburgBase: CityContent = {
     { de: 'drüben', pt: 'ali do outro lado', re: 'drüben' },
     { de: 'geradeaus', pt: 'em frente', re: 'geradeaus' },
     { de: 'der Schreiner', pt: 'o marceneiro', re: 'Schreiner' },
+    { de: 'das Krokodil', pt: 'o crocodilo', re: 'Krokodil' },
+    { de: 'füttern', pt: 'alimentar (um bicho)', re: 'füttern' },
+    { de: 'das Schild', pt: 'a placa', re: '\\bSchild\\b' },
+    { de: 'der Stein', pt: 'a pedra', re: '\\bStein\\b' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
   shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
@@ -430,5 +440,15 @@ const freiburgBase: CityContent = {
   aoPassar: aoPassarFreiburg,
 }
 
-const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson)
+const rawFreiburgStorylets = freiburgStorylets as StoryletPackJson
+const freiburgStoryletsPatch: StoryletPackJson = {
+  ...rawFreiburgStorylets,
+  // Preserva `node: 'jonas_kroko'`, `done: 'kroko:c1'` e `capitulos` da main no Jonas, anexando os storylets da #21.
+  npcs: (rawFreiburgStorylets.npcs ?? []).map(n => {
+    if (n.id !== 'jonas') return n
+    const { node: _node, ...rest } = n
+    return rest
+  }),
+}
+const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStoryletsPatch)
 export const freiburg: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)

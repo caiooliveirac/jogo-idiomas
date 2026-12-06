@@ -154,7 +154,8 @@ export interface ExploreSpotDef {
   id: string
   at: Vec
   label: string
-  kind: 'estojo-acordeao'
+  /** `placa`: algo para ler no lugar (ex.: a placa do crocodilo); só o estojo tem objeto 3D próprio. */
+  kind: 'estojo-acordeao' | 'placa'
   speaker?: Speaker
   entries: ExploreSpotEntry[]
   doneFlag?: string

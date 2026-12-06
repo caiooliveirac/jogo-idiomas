@@ -3389,6 +3389,186 @@
       "lang": "de"
     },
     {
+      "id": "kind-fhvu7h",
+      "file": "kind-fhvu7h.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hey! Im Kanal wohnt ein Krokodil!",
+      "pt": "Ei! Mora um crocodilo no canal!"
+    },
+    {
+      "id": "kind-16ijnd7",
+      "file": "kind-16ijnd7.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Da ist sogar ein Schild! Ein Schild am Wasser!",
+      "pt": "Tem até uma placa! Uma placa na água!"
+    },
+    {
+      "id": "kind-bdkzrm",
+      "file": "kind-bdkzrm.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Brezel? Nein! Ein Krokodil! Im Wasser!",
+      "pt": "Uma Brezel? Não! Um crocodilo! Na água!"
+    },
+    {
+      "id": "kind-1qliqiv",
+      "file": "kind-1qliqiv.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Doch! Geh gucken! Hinter dem Martinstor.",
+      "pt": "É sim! Vai lá ver! Depois do Martinstor."
+    },
+    {
+      "id": "schild-1hjjxiu",
+      "file": "schild-1hjjxiu.mp3",
+      "voice": "schild",
+      "scene": "A1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bitte nicht füttern!",
+      "pt": "Por favor, não alimente!"
+    },
+    {
+      "id": "kind-1iwm0mj",
+      "file": "kind-1iwm0mj.mp3",
+      "voice": "kind",
+      "scene": "A1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin auch hier! Siehst du es?",
+      "pt": "Oi! Eu também estou aqui! Está vendo?"
+    },
+    {
+      "id": "kind-1ng0pqn",
+      "file": "kind-1ng0pqn.mp3",
+      "voice": "kind",
+      "scene": "A1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha! Schau genau. Ist es echt?",
+      "pt": "Haha! Olha direito. Ele é de verdade?"
+    },
+    {
+      "id": "kind-1d4wjir",
+      "file": "kind-1d4wjir.mp3",
+      "voice": "kind",
+      "scene": "A1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "„Bitte nicht füttern!“ Also: kein Brot!",
+      "pt": "\"Por favor, não alimente!\" Ou seja: nada de pão!"
+    },
+    {
+      "id": "kind-jkm85o",
+      "file": "kind-jkm85o.mp3",
+      "voice": "kind",
+      "scene": "A1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Stimmt! Aber nicht füttern, okay?",
+      "pt": "É verdade! Mas não dá comida, tá?"
+    },
+    {
+      "id": "passant-1r5rhp6",
+      "file": "passant-1r5rhp6.mp3",
+      "voice": "passant",
+      "scene": "A1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Entschuldigung! Wo ist das Krokodil?",
+      "pt": "Com licença! Onde fica o crocodilo?"
+    },
+    {
+      "id": "passant-1nb2n1q",
+      "file": "passant-1nb2n1q.mp3",
+      "voice": "passant",
+      "scene": "A1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Bahnhof? Da war ich. Kein Krokodil!",
+      "pt": "Na estação? Estive lá. Nenhum crocodilo!"
+    },
+    {
+      "id": "passant-hnrn7g",
+      "file": "passant-hnrn7g.mp3",
+      "voice": "passant",
+      "scene": "A1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das frage ich Sie!",
+      "pt": "Eu é que pergunto ao senhor!"
+    },
+    {
+      "id": "passant-18x4yli",
+      "file": "passant-18x4yli.mp3",
+      "voice": "passant",
+      "scene": "A1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke! Ich suche das Schild. Und nicht füttern, ja?",
+      "pt": "Obrigado! Vou procurar a placa. E não dar comida, né?"
+    },
+    {
+      "id": "kind-1ggtshv",
+      "file": "kind-1ggtshv.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du hast gesagt: „Nein!“ Haha!",
+      "pt": "Você disse: \"Não!\" Haha!"
+    },
+    {
+      "id": "kind-1d81l0v",
+      "file": "kind-1d81l0v.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du hast gefragt: „Beißt es?“ Haha!",
+      "pt": "Você perguntou: \"Ele morde?\" Haha!"
+    },
+    {
+      "id": "kind-frb1rw",
+      "file": "kind-frb1rw.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Mann hat das Krokodil gefunden!",
+      "pt": "Um homem achou o crocodilo!"
+    },
+    {
+      "id": "kind-tiv0br",
+      "file": "kind-tiv0br.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein! Du hast es gesehen. Aus was ist es?",
+      "pt": "Não! Você viu. É feito de quê?"
+    },
+    {
+      "id": "kind-8yzprc",
+      "file": "kind-8yzprc.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier, ein Foto vom Stein-Krokodil! Für dein Wanderbuch.",
+      "pt": "Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch."
+    },
+    {
       "id": "kind-10qrpeq",
       "file": "kind-10qrpeq.mp3",
       "voice": "kind",
@@ -7159,6 +7339,176 @@
       "lang": "de"
     },
     {
+      "id": "kind-1cyrp7p",
+      "file": "kind-1cyrp7p.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hey du! Weißt du was? Im Kanal wohnt ein Krokodil!",
+      "pt": "Ei, você! Sabe de uma coisa? Mora um crocodilo no canal!"
+    },
+    {
+      "id": "kind-ee7y8",
+      "file": "kind-ee7y8.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Da hängt sogar ein Schild am Gitter!",
+      "pt": "Tem até uma placa na grade!"
+    },
+    {
+      "id": "kind-1pvvupn",
+      "file": "kind-1pvvupn.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Brezel? Hör doch zu: ein Krokodil, im Wasser!",
+      "pt": "Uma Brezel? Escuta: um crocodilo, na água!"
+    },
+    {
+      "id": "kind-1yz883s",
+      "file": "kind-1yz883s.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Doch! Geh gucken, hinter dem Martinstor, am Kanal!",
+      "pt": "É sim! Vai lá ver, depois do Martinstor, no canal!"
+    },
+    {
+      "id": "kind-x25lb4",
+      "file": "kind-x25lb4.mp3",
+      "voice": "kind",
+      "scene": "A2 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin auch da. Siehst du das Krokodil?",
+      "pt": "Oi! Eu também estou aqui. Está vendo o crocodilo?"
+    },
+    {
+      "id": "kind-1nmq67i",
+      "file": "kind-1nmq67i.mp3",
+      "voice": "kind",
+      "scene": "A2 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha! Schau mal genau hin. Ist das ein echtes Tier?",
+      "pt": "Haha! Olha bem. Isso é um bicho de verdade?"
+    },
+    {
+      "id": "kind-vzo4w",
+      "file": "kind-vzo4w.mp3",
+      "voice": "kind",
+      "scene": "A2 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "„Bitte nicht füttern!“ Also kein Brot und keine Brezel!",
+      "pt": "\"Por favor, não alimente!\" Então nada de pão nem de Brezel!"
+    },
+    {
+      "id": "kind-1wamabt",
+      "file": "kind-1wamabt.mp3",
+      "voice": "kind",
+      "scene": "A2 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Stimmt, aus Stein! Aber trotzdem: nicht füttern!",
+      "pt": "É verdade, de pedra! Mas mesmo assim: não alimente!"
+    },
+    {
+      "id": "passant-1lgfp2s",
+      "file": "passant-1lgfp2s.mp3",
+      "voice": "passant",
+      "scene": "A2 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Entschuldigung, ich suche das Krokodil im Kanal. Wo ist es?",
+      "pt": "Com licença, estou procurando o crocodilo do canal. Onde fica?"
+    },
+    {
+      "id": "passant-1bsichi",
+      "file": "passant-1bsichi.mp3",
+      "voice": "passant",
+      "scene": "A2 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Bahnhof? Da komme ich gerade her. Kein Krokodil!",
+      "pt": "Na estação? Acabei de vir de lá. Nenhum crocodilo!"
+    },
+    {
+      "id": "passant-3wzqow",
+      "file": "passant-3wzqow.mp3",
+      "voice": "passant",
+      "scene": "A2 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das frage ich ja Sie! Ich will nur ein Foto.",
+      "pt": "Eu é que estou perguntando! Só quero uma foto."
+    },
+    {
+      "id": "passant-1g5u9dl",
+      "file": "passant-1g5u9dl.mp3",
+      "voice": "passant",
+      "scene": "A2 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Vielen Dank! Und ich weiß schon: nicht füttern!",
+      "pt": "Muito obrigado! E já sei: não alimentar!"
+    },
+    {
+      "id": "kind-1iukgnh",
+      "file": "kind-1iukgnh.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du hast gesagt: „Das glaube ich nicht!“ Und jetzt?",
+      "pt": "Você disse: \"Não acredito!\" E agora?"
+    },
+    {
+      "id": "kind-80ghre",
+      "file": "kind-80ghre.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du hast mich gefragt, ob es beißt. Haha!",
+      "pt": "Você me perguntou se ele morde. Haha!"
+    },
+    {
+      "id": "kind-1chljy1",
+      "file": "kind-1chljy1.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Mann sagt, du hast ihm den Weg gezeigt!",
+      "pt": "Um homem disse que você mostrou o caminho para ele!"
+    },
+    {
+      "id": "kind-1hjicaj",
+      "file": "kind-1hjicaj.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein! Du hast es doch gesehen. Aus was ist es?",
+      "pt": "Não! Você viu. É feito de quê?"
+    },
+    {
+      "id": "kind-y8oy6s",
+      "file": "kind-y8oy6s.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier, ein Foto vom Krokodil, für dein Wanderbuch!",
+      "pt": "Toma, uma foto do crocodilo, para o seu Wanderbuch!"
+    },
+    {
       "id": "kind-12tweee",
       "file": "kind-12tweee.mp3",
       "voice": "kind",
@@ -10657,6 +11007,176 @@
       "pt": "Muito bem, voltou a funcionar! Aqui, três euros.",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "kind-jdh12t",
+      "file": "kind-jdh12t.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hey, du! Glaubst du mir? Im Kanal bei der Fischerau wohnt ein echtes Krokodil!",
+      "pt": "Ei, você! Acredita em mim? Mora um crocodilo de verdade no canal da Fischerau!"
+    },
+    {
+      "id": "kind-1xg3rco",
+      "file": "kind-1xg3rco.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Gitter hängt sogar ein Schild, das hat bestimmt die Stadt gemacht!",
+      "pt": "Na grade tem até uma placa, com certeza foi a prefeitura que pôs!"
+    },
+    {
+      "id": "kind-12emn1m",
+      "file": "kind-12emn1m.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Brezel? Du hörst mir gar nicht zu: ein Krokodil, im Wasser, hier in Freiburg!",
+      "pt": "Uma Brezel? Você nem está me ouvindo: um crocodilo, na água, aqui em Freiburg!"
+    },
+    {
+      "id": "kind-1qkw5xc",
+      "file": "kind-1qkw5xc.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Doch, ganz bestimmt! Geh durch das Martinstor und schau in den Kanal, dann siehst du es.",
+      "pt": "É sim, com certeza! Passa pelo Martinstor e olha dentro do canal, aí você vê."
+    },
+    {
+      "id": "kind-s9g9cr",
+      "file": "kind-s9g9cr.mp3",
+      "voice": "kind",
+      "scene": "B1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Ich bin heimlich auch gekommen. Na, siehst du das Krokodil im Wasser?",
+      "pt": "Oi! Eu também vim, escondido. E aí, está vendo o crocodilo na água?"
+    },
+    {
+      "id": "kind-1fb6fi8",
+      "file": "kind-1fb6fi8.mp3",
+      "voice": "kind",
+      "scene": "B1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, du hast Angst! Schau mal ganz genau hin: bewegt es sich überhaupt?",
+      "pt": "Haha, você está com medo! Olha bem direitinho: ele se mexe, por acaso?"
+    },
+    {
+      "id": "kind-a0dgtv",
+      "file": "kind-a0dgtv.mp3",
+      "voice": "kind",
+      "scene": "B1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "„Bitte nicht füttern!“ Man darf ihm also kein Brot geben, auch keine Brezel.",
+      "pt": "\"Por favor, não alimente!\" Então não se pode dar pão a ele, nem Brezel."
+    },
+    {
+      "id": "kind-1hjr4o6",
+      "file": "kind-1hjr4o6.mp3",
+      "voice": "kind",
+      "scene": "B1 kroko_schild",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Stimmt, aus Stein! Aber die Regel gilt trotzdem: nicht füttern, sonst wird es dick!",
+      "pt": "É verdade, de pedra! Mas a regra continua valendo: não alimente, senão ele engorda!"
+    },
+    {
+      "id": "passant-v0oq63",
+      "file": "passant-v0oq63.mp3",
+      "voice": "passant",
+      "scene": "B1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Entschuldigen Sie, ein Freund hat mir von einem Krokodil im Kanal erzählt. Wissen Sie, wo das ist?",
+      "pt": "Com licença, um amigo me falou de um crocodilo no canal. O senhor sabe onde fica?"
+    },
+    {
+      "id": "passant-1tf6yhl",
+      "file": "passant-1tf6yhl.mp3",
+      "voice": "passant",
+      "scene": "B1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Beim Bahnhof? Da komme ich gerade her, und ein Krokodil habe ich nicht gesehen.",
+      "pt": "Perto da estação? Acabei de vir de lá, e não vi crocodilo nenhum."
+    },
+    {
+      "id": "passant-1e3cfsa",
+      "file": "passant-1e3cfsa.mp3",
+      "voice": "passant",
+      "scene": "B1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das wollte ich eigentlich Sie fragen! Ich möchte nur ein Foto für meine Kinder.",
+      "pt": "Era isso que eu queria perguntar ao senhor! Só quero uma foto para os meus filhos."
+    },
+    {
+      "id": "passant-p00ur",
+      "file": "passant-p00ur.mp3",
+      "voice": "passant",
+      "scene": "B1 passant_kroko",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Vielen Dank! Und keine Sorge, ich habe schon gehört: bitte nicht füttern!",
+      "pt": "Muito obrigado! E fique tranquilo, já ouvi: por favor, não alimentar!"
+    },
+    {
+      "id": "kind-uv2xrc",
+      "file": "kind-uv2xrc.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weißt du noch? Du hast gesagt: „Das glaube ich dir nicht!“ Und jetzt?",
+      "pt": "Lembra? Você disse: \"Não acredito em você!\" E agora?"
+    },
+    {
+      "id": "kind-1aic94o",
+      "file": "kind-1aic94o.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weißt du noch? Du wolltest wissen, ob es beißt. Du hast mir geglaubt!",
+      "pt": "Lembra? Você queria saber se ele morde. Você acreditou em mim!"
+    },
+    {
+      "id": "kind-1oghe3s",
+      "file": "kind-1oghe3s.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Tourist hat mir erzählt, dass du ihm den Weg zum Krokodil gezeigt hast!",
+      "pt": "Um turista me contou que você mostrou a ele o caminho até o crocodilo!"
+    },
+    {
+      "id": "kind-dvhsqe",
+      "file": "kind-dvhsqe.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ach was, du hast es doch selbst gesehen! Aus was ist es denn?",
+      "pt": "Que nada, você mesmo viu! É feito de quê, então?"
+    },
+    {
+      "id": "kind-1xasw19",
+      "file": "kind-1xasw19.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko2",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weißt du was? Hier, mein Foto vom Krokodil. Das kommt in dein Wanderbuch!",
+      "pt": "Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!"
     },
     {
       "id": "kind-9lf5j2",

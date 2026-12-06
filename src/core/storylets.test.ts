@@ -114,7 +114,8 @@ describe('motor declarativo de storylets e pacote JSON de Freiburg', () => {
       expect(g.state.phase).toBe('explorar')
       expect(g.state.completedStorylets).toContain('hanna-feira')
 
-      // 2) Agora focar Jonas — sem forçar Lena
+      // 2) Agora focar Jonas (após a aposta do crocodilo da main, cai no storylet `jonas_oi`) — sem forçar Lena
+      g.state.flags.push('kroko:c1')
       setNpcFocus(g, 'jonas', true)
       expect(objectivePos(g)).toEqual(npcPos(g, 'jonas'))
       expect(hint(g)).toContain('Jonas')
@@ -183,6 +184,7 @@ describe('motor declarativo de storylets e pacote JSON de Freiburg', () => {
     const inv = newHero('freiburg')
     setJob(inv, 'investigador', rpg)
     const gInv = newGame(freiburg, freiburgMapa, 'B1', { hero: inv, now: 1000 }, rpg)
+    gInv.state.flags.push('kroko:c1')
     gInv.state.player = { ...npcPos(gInv, 'jonas') }
     step(gInv, 0.1)
     expect(gInv.state.node).toBe('jonas_oi')
@@ -198,6 +200,7 @@ describe('motor declarativo de storylets e pacote JSON de Freiburg', () => {
 
     // Caminho 2: acusar Jonas leva a diálogo defensivo e nó seguinte `jonas_calma` (com reconciliação possível)
     const gAcusa = newGame(freiburg, freiburgMapa, 'A2', { now: 1000 }, rpg)
+    gAcusa.state.flags.push('kroko:c1')
     gAcusa.state.player = { ...npcPos(gAcusa, 'jonas') }
     step(gAcusa, 0.1)
     choose(gAcusa, visibleChoices(gAcusa).find(c => c.consequences?.rememberTag === 'acusou')!)
@@ -261,6 +264,7 @@ describe('motor declarativo de storylets e pacote JSON de Freiburg', () => {
     expect(resolveNpcNode(g2.state, freiburg, 'hanna')).toBe('hanna_fiel')
     expect(npcProgress(g2.state, freiburg, 'hanna')).toMatchObject({ done: true, affinity: 2, priceDelta: -50 })
 
+    g2.state.flags.push('kroko:c1')
     g2.state.player = { ...npcPos(g2, 'jonas') }
     step(g2, 0.1)
     expect(g2.state.node).toBe('jonas_oi')

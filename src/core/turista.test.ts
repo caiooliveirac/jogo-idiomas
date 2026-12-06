@@ -32,14 +32,13 @@ const lerProva = (): EncomendaDados => JSON.parse(readFileSync(provaPath, 'utf8'
 describe('turista do primeiro botão — varredura do mundo integrado', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
-  it('cobre os 20 NPCs de Freiburg e os 5 de Strasbourg nos 3 níveis sem regressão nem crédito autônomo', () => {
-    expect(resultados).toHaveLength(75)
+  it('cobre os 21 NPCs de Freiburg e os 5 de Strasbourg nos 3 níveis sem regressão nem crédito autônomo', () => {
+    expect(resultados).toHaveLength(78)
     expect(temRegressao(resultados)).toBe(false)
     expect(resultados.every(r => r.evidencia.demonstradoTotal === 0)).toBe(true)
 
     const freiburgStoryletNpcs: ReadonlyArray<readonly [string, string]> = [
       ['hug', 'padaria'],
-      ['jonas', 'jonas:feito'],
       ['hanna', 'hanna:feito'],
       ['opa', 'opa:feito'],
       ['klara', 'klara:feito'],
@@ -52,8 +51,8 @@ describe('turista do primeiro botão — varredura do mundo integrado', () => {
       ['theo', 'theo'],
     ]
 
-    // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri'].includes(r.npc))) {
+    // Moradores do capítulo 1 e missão do crocodilo: o erro plausível vem primeiro ou depende de pista, então o clique às cegas não conclui.
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'jonas', 'passant', 'henri'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }

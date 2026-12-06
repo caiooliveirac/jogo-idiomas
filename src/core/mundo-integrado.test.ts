@@ -81,7 +81,7 @@ describe('revisão #44: escolhas reais e persistência #18', () => {
           playConversation(g)
         }
         expect(g.state.phase).toBe('explorar')
-        expect(g.state.flags).toEqual(expect.arrayContaining(['padaria', 'jonas:feito', 'hanna:feito', 'opa:feito', 'klara:feito', 'lukas:feito', 'weber:feito']))
+        expect(g.state.flags).toEqual(expect.arrayContaining(['padaria', 'kroko:c1', 'hanna:feito', 'opa:feito', 'klara:feito', 'lukas:feito', 'weber:feito']))
         expect(g.state.boat).toBe('fugindo') // Lena pode aguardar enquanto as outras histórias acontecem.
       }
     })

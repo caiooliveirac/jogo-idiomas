@@ -1,7 +1,7 @@
 // Quadro Não Linear da Cidade + Cartões de Missão (issues #3, #25 e #28).
 // Permite escolher livremente entre todas as opções simultâneas da cidade (por interesse, habilidade ou NPC),
 // mantendo previsão antes da quest e evidência real depois (XP do personagem ≠ proficiência do idioma).
-import type { Game } from '../core/game.ts'
+import { has, type Game } from '../core/game.ts'
 import type { Level, Word } from '../core/types.ts'
 import { npcProgress } from '../core/storylets.ts'
 import {
@@ -170,7 +170,9 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
   const langName = langDisplayName(g.city.lang)
   const labelMap: Record<string, string> = { ...INTEREST_PT }
   for (const item of all) Object.assign(labelMap, item.interestLabels)
-  const spots = (g.city.spots ?? []).map(sp => {
+  const spots = (g.city.spots ?? []).filter(sp =>
+    sp.entries.some(e => has(g.state, e.if)) || Boolean(sp.doneFlag && g.state.flags.includes(sp.doneFlag)),
+  ).map(sp => {
     const challenge = g.city.challenges?.find(c => c.contexto.npc === sp.id)
     const interest = challenge?.interesse?.id.replace(/^interesse:/, '')
     if (interest && challenge?.interesse) labelMap[interest] = challenge.interesse.titulo

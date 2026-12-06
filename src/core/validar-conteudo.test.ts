@@ -49,7 +49,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const st = res.cities.find(c => c.cityId === 'strasbourg')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(21) // 14 da main (Hug, Lena + 12 moradores) + Jonas, Hanna, Opa, Klara, Lukas, Weber + Passante (conhecimento)
+    expect(fr!.npcsUteis).toBe(21) // 16 da main (Hug, Lena + 12 moradores + Jonas + Passante) + Hanna, Opa, Klara, Lukas, Weber
     expect(fr!.figurantes).toBe(1) // Flanierer
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3

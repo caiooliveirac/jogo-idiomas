@@ -76,8 +76,8 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
         const key = `${id}/${n.id}`
         expect(rawNpcs.has(key), key).toBe(false)
         rawNpcs.add(key)
-        // Em Strasbourg, `roux` e `henri` partem da definição da main (capítulos, portão `if` e posição) com storylets anexados.
-        if (id === 'strasbourg' && (n.id === 'roux' || n.id === 'henri')) {
+        // Em Strasbourg (`roux`, `henri`) e Freiburg (`jonas`), os NPCs partem da definição da main (capítulos/nó inicial) com storylets anexados.
+        if ((id === 'strasbourg' && (n.id === 'roux' || n.id === 'henri')) || (id === 'freiburg' && n.id === 'jonas')) {
           const composed = city.npcs.find(npc => npc.id === n.id)
           expect(composed, key).toBeDefined()
           expect(composed?.storyletIds, key).toEqual(n.storyletIds)
