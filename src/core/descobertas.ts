@@ -115,6 +115,9 @@ export interface DiscoveryTarget {
   subtitle?: string
   /** Posição física caminhável do marco/destino no mapa da cidade. */
   at: Vec
+  /** Opcional: acompanha uma placa do mapa quando a geometria da cidade muda.
+   * `at` continua sendo a posição de referência em mapas sem esta placa. */
+  mapAnchor?: { label: string; offset: Vec }
   /** Cidade opcional do destino quando diferir da cidade da fonte. */
   cityId?: string
   /** Rótulo curto da característica distintiva (para logs e resumos). */
@@ -340,6 +343,9 @@ export const PROPRIEDADES_GABARITO_DESCOBERTA = [
   'wrongTargetFeedback',
   'rightFeedback',
   'arrivalConfirm',
+  // IDs editoriais podem conter o destino (e não aparecem na cena).
+  'variantId',
+  'varianteId',
 ] as const
 
 const GABARITO_DESCOBERTA_SET = new Set<string>(PROPRIEDADES_GABARITO_DESCOBERTA)
@@ -364,7 +370,6 @@ export interface AlvoDescobertaVisivel {
 /** Snapshot imutável e sem gabarito com apenas o que o jogador vê na descoberta. */
 export interface VisaoDescoberta {
   readonly descobertaId: string
-  readonly varianteId: string
   readonly cidade: string
   readonly idioma: string
   readonly nivel: Level
@@ -531,20 +536,33 @@ export function discoveryRewardFlags(
   discoveries: readonly DiscoveryDef[],
   progress: Record<string, DiscoveryProgress> | undefined,
   cityId: string,
+  previousFlags: readonly string[] = [],
 ): string[] {
   const flags = new Set<string>()
   for (const def of discoveries) {
     const p = progress?.[def.id]
-    if (!p) continue
-    if (p.rewarded.discover && def.sourcePoint.cityId === cityId) {
-      for (const f of def.discoverReward?.flags ?? []) flags.add(f)
+    // A flag legada pode anteceder o catálogo (storylets) e não ter um
+    // DiscoveryProgress. Preservá-la ao reiniciar visita impede repagamento.
+    if (def.sourcePoint.cityId === cityId) {
+      const effect = def.discoverReward
+      if (p?.rewarded.discover) for (const f of effect?.flags ?? []) flags.add(f)
+      if (effect?.alreadyRewardedIfFlag && previousFlags.includes(effect.alreadyRewardedIfFlag)) {
+        flags.add(effect.alreadyRewardedIfFlag)
+        for (const f of effect.flags ?? []) if (previousFlags.includes(f)) flags.add(f)
+      }
     }
-    if (p.rewarded.arrival) {
+    if (p?.rewarded.arrival) {
       const chosen = def.targets.find(t => t.id === p.chosenTargetId)
       const destCity = targetCityOf(def, chosen)
       if (destCity === cityId) {
         for (const f of def.arrivalReward?.flags ?? []) flags.add(f)
       }
+    }
+    const arrival = def.arrivalReward
+    if (def.targets.some(t => targetCityOf(def, t) === cityId) &&
+        arrival?.alreadyRewardedIfFlag && previousFlags.includes(arrival.alreadyRewardedIfFlag)) {
+      flags.add(arrival.alreadyRewardedIfFlag)
+      for (const f of arrival.flags ?? []) if (previousFlags.includes(f)) flags.add(f)
     }
   }
   return [...flags]
@@ -646,6 +664,15 @@ export function discoveryPointPosition(
     }
   }
   return { ...point.at }
+}
+
+/** Uma única posição física para caminhada, confirmação, HUD, minimapa e gate. */
+export function discoveryTargetPosition(target: DiscoveryTarget, map: MapData): Vec {
+  const anchor = target.mapAnchor
+  const label = anchor && map.labels.find(l => l.text === anchor.label)
+  return label && anchor && Number.isFinite(anchor.offset?.x) && Number.isFinite(anchor.offset?.z)
+    ? { x: label.at.x + anchor.offset.x, z: label.at.z + anchor.offset.z }
+    : { ...target.at }
 }
 
 function validateSvgAttrValue(key: string, value: unknown): boolean {
@@ -753,18 +780,23 @@ export function validateDiscoveryDef(
       req(Boolean(target.title?.trim()), `targets[${idx}].title ausente`)
       req(Boolean(target.featureLabel?.trim()), `targets[${idx}].featureLabel ausente`)
       req(Number.isFinite(target.at?.x) && Number.isFinite(target.at?.z), `targets[${idx}].at inválido`)
+      if (target.mapAnchor) {
+        req(typeof target.mapAnchor.label === 'string' && Boolean(target.mapAnchor.label.trim()) && Number.isFinite(target.mapAnchor.offset?.x) &&
+          Number.isFinite(target.mapAnchor.offset?.z), `targets[${idx}].mapAnchor inválido`)
+      }
       req(isValidLocalizedText(target.caption), `targets[${idx}].caption incompleta`)
       req(isValidLocalizedText(target.description), `targets[${idx}].description incompleta`)
 
       // Posição caminhável e não sobreposta a outro target na mesma cidade
       const tCityId = targetCityOf(def, target)
+      const map = opts.world?.cities[tCityId]?.map
       for (let j = 0; j < idx; j++) {
         const prev = def.targets[j]
         if (
           targetCityOf(def, prev) === tCityId &&
           Number.isFinite(prev.at?.x) && Number.isFinite(prev.at?.z) &&
           Number.isFinite(target.at?.x) && Number.isFinite(target.at?.z) &&
-          sameCoords(prev.at, target.at)
+          sameCoords(map ? discoveryTargetPosition(prev, map) : prev.at, map ? discoveryTargetPosition(target, map) : target.at)
         ) {
           errors.push(`targets[${idx}] sobrepõe posição fixa de targets[${j}] em ${tCityId}`)
         }
@@ -774,8 +806,11 @@ export function validateDiscoveryDef(
         if (!city) {
           errors.push(`targets[${idx}].cityId inexistente no mundo: ${tCityId}`)
         } else if (Number.isFinite(target.at?.x) && Number.isFinite(target.at?.z)) {
-          if (isBlocked(city.map, target.at)) {
-            errors.push(`targets[${idx}] (${target.id}) não é caminhável em ${tCityId} (${target.at.x}, ${target.at.z})`)
+          if (target.mapAnchor) req(city.map.labels.some(l => l.text === target.mapAnchor!.label),
+            `targets[${idx}].mapAnchor: placa inexistente em ${tCityId}`)
+          const at = discoveryTargetPosition(target, city.map)
+          if (isBlocked(city.map, at)) {
+            errors.push(`targets[${idx}] (${target.id}) não é caminhável em ${tCityId} (${at.x}, ${at.z})`)
           }
         }
       }
@@ -1160,7 +1195,7 @@ export function nearbyDiscoveryArrival(
     const expectedId = prog.chosenTargetId ?? getActiveDiscoveryVariant(def, prog).correctTargetId
     for (const target of def.targets) {
       if (targetCityOf(def, target) !== g.city.id) continue
-      const d = dist(g.state.player, target.at)
+      const d = dist(g.state.player, discoveryTargetPosition(target, g.map))
       if (d <= radius && (!best || d < best.distance)) {
         best = {
           discovery: def,
@@ -1191,7 +1226,7 @@ export function activeDiscoveryTravelPrompts(
         out.push({ ...prompt, discoveryId: def.id, discoveryTitle: def.title })
       } else if (prompt.when === 'to-destination' && stage === 'destino-descoberto') {
         out.push({ ...prompt, discoveryId: def.id, discoveryTitle: def.title })
-      } else if (prompt.when === 'after-complete' && stage === 'concluida') {
+      } else if (prompt.when === 'after-complete' && (stage === 'concluida' || Boolean(prog?.completedVariants.length))) {
         out.push({ ...prompt, discoveryId: def.id, discoveryTitle: def.title })
       }
     }
@@ -1673,6 +1708,7 @@ export function submitDiscoveryChoice(
 
   prog.stage = 'destino-descoberto'
   prog.chosenTargetId = chosenTarget.id
+  prog.assists = assists
   prog.resolvedFirstTry = firstTry
   prog.resolvedMode = skill
   delete prog.lastWrongTargetId
@@ -1810,7 +1846,9 @@ export function submitDiscoveryProduction(
   const firstTry = prog.firstTry && prog.wrongAttempts === 0
   const isReplay = prog.completedVariants.includes(variant.id)
   const assists = [...prog.assists.filter((a): a is Exclude<Assist, 'nenhuma'> => a !== 'nenhuma')]
-  if (isReplay) addUnique(assists, 'escolha-guiada')
+  // Uma frase decorada antes de consultar a fonte não prova que o jogador
+  // interpretou esta variante: a aventura avança, mas só como exposição.
+  if (isReplay || !prog.inspectedSource) addUnique(assists, 'escolha-guiada')
 
   const ev: Evidence = {
     challengeId,
@@ -1830,6 +1868,7 @@ export function submitDiscoveryProduction(
 
   prog.stage = 'destino-descoberto'
   prog.chosenTargetId = target.id
+  prog.assists = assists
   prog.resolvedFirstTry = firstTry
   prog.resolvedMode = input
   delete prog.lastWrongTargetId
@@ -1925,13 +1964,13 @@ export function confirmDiscoveryArrival(
       }
     }
   } else {
-    if (targetCityOf(def, expectedTarget) === g.city.id && dist(g.state.player, expectedTarget.at) <= TALK_RADIUS) {
+    if (targetCityOf(def, expectedTarget) === g.city.id && dist(g.state.player, discoveryTargetPosition(expectedTarget, g.map)) <= TALK_RADIUS) {
       reachedTarget = expectedTarget
     } else {
       let bestWrong: { target: DiscoveryTarget; d: number } | undefined
       for (const t of def.targets) {
         if (targetCityOf(def, t) !== g.city.id) continue
-        const d = dist(g.state.player, t.at)
+        const d = dist(g.state.player, discoveryTargetPosition(t, g.map))
         if (d <= TALK_RADIUS && (!bestWrong || d < bestWrong.d)) {
           bestWrong = { target: t, d }
         }
@@ -1952,6 +1991,16 @@ export function confirmDiscoveryArrival(
         }
       }
       reachedTarget = bestWrong.target
+    }
+  }
+
+  // O ID identifica o marco, não substitui a presença física. A mesma
+  // guarda vale para o marco errado e para o correto, inclusive entre cidades.
+  if (targetCityOf(def, reachedTarget) !== g.city.id || dist(g.state.player, discoveryTargetPosition(reachedTarget, g.map)) > TALK_RADIUS) {
+    return {
+      ok: false, stage: prog.stage, progress: prog, variant,
+      speaker: confirmScene.speaker, lines: [], firstTry: false,
+      rewardGranted: false, alreadyCompleted: false, wrongLandmark: false, tooFar: true,
     }
   }
 
@@ -2078,14 +2127,17 @@ export function construirVisaoDescoberta(
   prog: DiscoveryProgress,
   level: Level,
   comTraducao: boolean,
+  world?: WorldDef,
 ): VisaoDescoberta {
   const src = variant.source[level]
-  const falasFonte: FalaDescobertaVisivel[] = src.lines.map(l => (
+  const sourceVisible = prog.inspectedSource || level === 'A1' || comTraducao
+  const falasFonte: FalaDescobertaVisivel[] = (sourceVisible ? src.lines : []).map(l => (
     comTraducao ? { texto: l.text, traducao: l.pt } : { texto: l.text }
   ))
   const inspected = new Set(prog.inspectedTargets)
   const alvos: AlvoDescobertaVisivel[] = def.targets.map((t, indice) => {
     const isInspected = inspected.has(t.id)
+    const map = world?.cities[targetCityOf(def, t)]?.map
     return {
       indice,
       id: t.id,
@@ -2095,13 +2147,12 @@ export function construirVisaoDescoberta(
       ...(level === 'B1' && isInspected ? { descricao: t.description.text } : {}),
       ...(isInspected ? { inspecao: t.inspect[level].text } : {}),
       ...(level === 'A1' ? { arteAlt: t.artwork.alt } : {}),
-      posicao: { x: t.at.x, z: t.at.z },
+      posicao: map ? discoveryTargetPosition(t, map) : { ...t.at },
     }
   })
 
   return deepFreeze({
     descobertaId: def.id,
-    varianteId: variant.id,
     cidade: def.sourcePoint.cityId,
     idioma: def.lang.trim().toLowerCase(),
     nivel: level,
@@ -2336,7 +2387,7 @@ export function auditDiscoveriesFirstButton(
                   now: now + 500,
                 }, opts.rpg)
               : g
-            const reached = walkPlayerTo(gDest, firstTarget.at)
+            const reached = walkPlayerTo(gDest, discoveryTargetPosition(firstTarget, gDest.map))
             const arrival = reached ? confirmDiscoveryArrival(gDest, def) : null
             if (arrival?.ok) {
               g.state.discoveries = gDest.state.discoveries
@@ -2386,7 +2437,7 @@ export function auditDiscoveriesFirstButton(
 
           const prog = g.state.discoveries[def.id]
           const comTraducao = sourceCity.content.tuning[level].gloss === 'sempre'
-          const visao = construirVisaoDescoberta(def, variant, prog, level, comTraducao)
+          const visao = construirVisaoDescoberta(def, variant, prog, level, comTraducao, world)
           const violacoes = auditarIsolamentoVisaoDescoberta(visao)
           opts.aoObservarVisao?.(visao)
 
@@ -2420,7 +2471,7 @@ export function auditDiscoveriesFirstButton(
                       now: now + 500,
                     }, opts.rpg)
                   : g
-                const reached = walkPlayerTo(gDest, chosenTarget.at)
+                const reached = walkPlayerTo(gDest, discoveryTargetPosition(chosenTarget, gDest.map))
                 const arrival = reached ? confirmDiscoveryArrival(gDest, def) : null
                 if (arrival?.ok) {
                   g.state.discoveries = gDest.state.discoveries

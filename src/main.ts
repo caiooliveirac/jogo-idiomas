@@ -7,8 +7,8 @@ import { stationPanel } from './ui/trem.ts'
 import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, TALK_RADIUS, type Game } from './core/game.ts'
 import { dist } from './core/map.ts'
 import {
-  activeDiscoveryDestination, activeDiscoveryPointInCity, consultDiscoveryWord, discoveryPointPosition,
-  discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint, revealDiscoveryGloss, saveDiscoveryWord,
+  activeDiscoveryDestination, activeDiscoveryPointInCity, discoveryPointPosition, discoveryTargetPosition,
+  discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint,
   type DiscoveryDef,
 } from './core/descobertas.ts'
 import {
@@ -36,7 +36,7 @@ import {
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
-import { createDiscoveryController, renderDiscoveriesListHtml } from './ui/descobertas.ts'
+import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { memoryStorage } from './ui/memoria.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
 
@@ -91,15 +91,16 @@ const view = createView(canvas, cityMap, city, currentOrderProps)
 const idle = newGame(city, cityMap, 'A1')
 
 let activeOrderVocab: { order: OrderDef; stage: 'clue' | 'counter' } | null = null
-let activeDiscoveryVocab: DiscoveryDef | null = null
+let activeDiscoveryVocab: ReturnType<typeof discoveryVocabCallbacks> | null = null
 
 const vocabCtrl = createVocabController({
   container: document.querySelector('#vocab-painel') as HTMLElement,
   onPlayAudio: line => { playLine(line) },
   onRevealTranslation: req => {
     const g = ref.current!
-    if (activeDiscoveryVocab && !req.retrospectivo) {
-      revealDiscoveryGloss(g, activeDiscoveryVocab)
+    if (activeDiscoveryVocab) {
+      activeDiscoveryVocab.onRevealTranslation?.(req)
+      return
     } else if (activeOrderVocab && !req.retrospectivo) {
       revealOrderGloss(g, activeOrderVocab.order, activeOrderVocab.stage)
     } else {
@@ -109,9 +110,8 @@ const vocabCtrl = createVocabController({
   },
   onLookup: req => {
     const g = ref.current!
-    const e = activeDiscoveryVocab
-      ? consultDiscoveryWord(g, activeDiscoveryVocab, req.word, req.context, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
-      : activeOrderVocab
+    if (activeDiscoveryVocab) return activeDiscoveryVocab.onLookup(req)
+    const e = activeOrderVocab
         ? consultOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
         : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo)
     saveState(g)
@@ -119,11 +119,7 @@ const vocabCtrl = createVocabController({
   },
   onSave: req => {
     const g = ref.current!
-    if (activeDiscoveryVocab) {
-      const res = saveDiscoveryWord(g, activeDiscoveryVocab, req.word, req.context)
-      saveState(g)
-      return res
-    }
+    if (activeDiscoveryVocab) return activeDiscoveryVocab.onSave(req)
     if (activeOrderVocab) {
       const res = saveOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage)
       saveState(g)
@@ -140,7 +136,7 @@ function openVocab(req: OpenVocabRequest & { order?: OrderDef; orderStage?: 'clu
   const g = ref.current
   if (!g) return
   activeOrderVocab = req.order ? { order: req.order, stage: req.orderStage ?? 'clue' } : null
-  activeDiscoveryVocab = req.discovery ?? null
+  activeDiscoveryVocab = req.discovery ? discoveryVocabCallbacks(g, req.discovery, () => saveState(g)) : null
   // Se a fala atual não foi gravada, procura somente entre clipes reais existentes.
   const audio = req.line && hasAudio(req.line) ? req.line
     : (!req.order && !req.discovery ? lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line : undefined)
@@ -220,7 +216,7 @@ function showForecast(challengeId?: string) {
   const g = ref.current
   if (!g) return
   const all = cityChallenges(g.city.id)
-  if (!all.length) return
+  if (!all.length) { discoveryCtrl.openList(); return }
   const next = nextPendingChallenge(g.city.id, g.state.flags)
   const ch = (challengeId ? all.find(c => c.id === challengeId) : undefined)
     ?? next
@@ -275,7 +271,7 @@ function showForecast(challengeId?: string) {
       const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
       el.hidden = true
       if (pt && g.state.phase === 'explorar') {
-        walkTo(g, pt.target ? pt.target.at : discoveryPointPosition(pt.point, g.city, g.map))
+        walkTo(g, pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map))
       }
     }
   })
@@ -286,7 +282,7 @@ function showForecast(challengeId?: string) {
       const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
       el.hidden = true
       if (pt?.mode === 'arrival' && pt.target) {
-        if (dist(g.state.player, pt.target.at) <= TALK_RADIUS) discoveryCtrl.openArrival(def, pt.target)
+        if (dist(g.state.player, discoveryTargetPosition(pt.target, g.map)) <= TALK_RADIUS) discoveryCtrl.openArrival(def, pt.target)
         else discoveryCtrl.openDiscovery(def, def.sourcePoint, 'discovered-wait-arrival')
       } else {
         discoveryCtrl.openDiscovery(def, pt?.point, pt?.mode)
@@ -411,7 +407,7 @@ const minimap = createMinimap(
   currentDiscoveryPoints,
   g => DISCOVERIES.flatMap(d => {
     const dest = activeDiscoveryDestination(d, g.state.discoveries[d.id])
-    return dest && dest.cityId === g.city.id ? [dest.target.at] : []
+    return dest && dest.cityId === g.city.id ? [discoveryTargetPosition(dest.target, g.map)] : []
   }),
 )
 const keys = new Set<string>()

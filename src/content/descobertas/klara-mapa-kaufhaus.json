@@ -124,6 +124,7 @@
       "title": "Kornhaus",
       "subtitle": "Am Nordrand hinter dem Münster",
       "at": { "x": -8, "z": -17.5 },
+      "mapAnchor": { "label": "Kornhaus", "offset": { "x": 0, "z": 3 } },
       "featureLabel": "celeiro histórico com frontão em degraus ao norte",
       "arrivalLabel": "Confirmar chegada no Kornhaus",
       "artwork": {

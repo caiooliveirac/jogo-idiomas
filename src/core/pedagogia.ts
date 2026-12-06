@@ -914,9 +914,23 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
 
   const assists = cleanAssistList(o.assists)
   if (hintUsed && !assists.includes('seta')) assists.push('seta')
+  // Campos ausentes ou de tipo inesperado numa tentativa em andamento não
+  // constituem prova de que nunca houve ajuda/erro. Um reset limpo é o único
+  // estado "não iniciada" elegível a uma nova primeira tentativa.
+  const validCount = (value: unknown) => typeof value === 'number' && Number.isInteger(value) && value >= 0
+  const completeAttempt = validStage &&
+    Boolean(variantId) &&
+    typeof o.inspectedSource === 'boolean' &&
+    Array.isArray(o.inspectedTargets) && o.inspectedTargets.every(t => typeof t === 'string') &&
+    typeof o.hintUsed === 'boolean' &&
+    validCount(o.wrongAttempts) && validCount(o.wrongArrivals) &&
+    typeof o.writtenSeen === 'boolean' &&
+    Array.isArray(o.completedVariants) && o.completedVariants.every(v => typeof v === 'string') &&
+    Boolean(o.rewarded && typeof o.rewarded === 'object' && !Array.isArray(o.rewarded)) &&
+    Array.isArray(o.assists) && o.assists.every(a => ASSISTS.includes(a as Assist))
   if (
-    stage === 'fonte-aberta' &&
-    (!validStage || !Array.isArray(o.assists) || o.assists.some(a => !ASSISTS.includes(a as Assist)))
+    (stage === 'fonte-aberta' || stage === 'nao-iniciada') &&
+    (!completeAttempt || Boolean(chosenTargetId) || (stage === 'nao-iniciada' && inspectedSource))
   ) {
     if (!assists.includes('escolha-guiada')) assists.push('escolha-guiada')
   }
@@ -925,7 +939,7 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
   let writtenSeen: boolean | undefined
   if (stage === 'nao-iniciada') {
     writtenSeen = false
-  } else if (hintUsed || o.writtenSeen === true) {
+  } else if (hasTextHelp || inspectedSource || inspectedTargets.length > 0 || o.writtenSeen === true) {
     writtenSeen = true
   } else if (o.writtenSeen === false) {
     writtenSeen = false
@@ -942,7 +956,7 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
   const rawRewarded = o.rewarded && typeof o.rewarded === 'object' ? o.rewarded as Record<string, unknown> : {}
   const rewarded: DiscoveryProgress['rewarded'] = {}
   const stageIdx = DISCOVERY_STAGES.indexOf(stage)
-  if (rawRewarded.discover === true || stageIdx >= 2 || completedVariants.length > 0) rewarded.discover = true
+  if (rawRewarded.discover === true || stageIdx >= 2 || chosenTargetId || completedVariants.length > 0) rewarded.discover = true
   if (rawRewarded.arrival === true || stageIdx >= 3 || completedVariants.length > 0) rewarded.arrival = true
 
   const resolved = stage === 'destino-descoberto' || stage === 'concluida'
@@ -960,8 +974,8 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
     hintUsed,
     wrongAttempts,
     wrongArrivals,
-    firstTry: validStage && o.firstTry === true && wrongAttempts === 0,
-    resolvedFirstTry: validStage && resolved && o.resolvedFirstTry === true && wrongAttempts === 0,
+    firstTry: completeAttempt && o.firstTry === true && wrongAttempts === 0,
+    resolvedFirstTry: completeAttempt && resolved && o.resolvedFirstTry === true && wrongAttempts === 0,
     assists,
     ...(audioVerified ? { audioVerified } : {}),
     writtenSeen,
@@ -969,7 +983,7 @@ export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): D
     rewarded,
     completedVariants,
     updatedAt: count(o.updatedAt),
-    ...(chosenTargetId ? { chosenTargetId } : {}),
+    ...(chosenTargetId && resolved ? { chosenTargetId } : {}),
     ...(lastWrongTargetId && !resolved ? { lastWrongTargetId } : {}),
   }
 }

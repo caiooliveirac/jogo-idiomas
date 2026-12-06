@@ -874,6 +874,7 @@ describe('fluxo completo em A1/A2/B1, variantes, erro recuperável e chegada fí
     expect(far.tooFar).toBe(true)
 
     // 4) Chegada a marco errado da mesma descoberta (por ID e por proximidade física)
+    g.state.player = { ...def.targets.find(t => t.id === 'ziel-uhrturm')!.at }
     const wrongLandmark = confirmDiscoveryArrival(g, def, 'ziel-uhrturm')
     expect(wrongLandmark.ok).toBe(false)
     expect(wrongLandmark.wrongLandmark).toBe(true)
@@ -888,6 +889,7 @@ describe('fluxo completo em A1/A2/B1, variantes, erro recuperável e chegada fí
     expect(wrongByWalk.progress.wrongArrivals).toBe(2)
 
     // 5) Chegada ao marco certo -> conclui com cena afterRecovery
+    g.state.player = { ...def.targets.find(t => t.id === 'ziel-brunnen')!.at }
     const okArr = confirmDiscoveryArrival(g, def, 'ziel-brunnen')
     expect(okArr.ok).toBe(true)
     expect(okArr.stage).toBe('concluida')
@@ -924,6 +926,7 @@ describe('fluxo completo em A1/A2/B1, variantes, erro recuperável e chegada fí
     openDiscovery(g, deDef, { variantId: 'var-brunnen' })
     inspectDiscoverySource(g, deDef)
     submitDiscoveryChoice(g, deDef, 'ziel-brunnen')
+    g.state.player = { ...deDef.targets.find(t => t.id === 'ziel-brunnen')!.at }
     confirmDiscoveryArrival(g, deDef, 'ziel-brunnen')
     const afterPrompts = activeDiscoveryTravelPrompts([deDef, frDef], g.state.discoveries, 'stadt-nord')
     expect(afterPrompts.map(p => p.discoveryId)).toEqual(['nord-karte', 'sud-itineraire'])
@@ -1117,6 +1120,7 @@ describe('não-intercambialidade estrita: leitura ≠ escuta ≠ escrita ≠ fal
     // 2) Fala válida -> credita SOMENTE fala
     const gSpeak = newGame(city.content, city.map, 'B1', { now: 1000 }, TEST_RPG)
     openDiscovery(gSpeak, def, { variantId: 'var-passerelle' })
+    inspectDiscoverySource(gSpeak, def)
     const resS = submitDiscoveryProduction(gSpeak, def, "Je m’oriente vers les lanternes de la passerelle", 'fala')
     expect(resS.ok).toBe(true)
     expect(resS.progress.resolvedMode).toBe('fala')
@@ -1172,6 +1176,7 @@ describe('replay sem farm, idempotência de recompensas e persistência no save 
     // Reset bloqueado enquanto não concluída
     expect(resetDiscoveryForNextVariant(g, def).stage).toBe('fonte-aberta')
     expect(submitDiscoveryChoice(g, def, 'ziel-brunnen').rewardGranted).toBe(true)
+    g.state.player = { ...def.targets.find(t => t.id === 'ziel-brunnen')!.at }
     expect(confirmDiscoveryArrival(g, def, 'ziel-brunnen').rewardGranted).toBe(true)
     expect(g.state.profile.de.leitura.demonstrado).toBe(1)
     const xpAfterFirst = g.state.hero.xp
@@ -1189,6 +1194,7 @@ describe('replay sem farm, idempotência de recompensas e persistência no save 
     const r2 = submitDiscoveryChoice(g, def, 'ziel-uhrturm')
     expect(r2.ok).toBe(true)
     expect(r2.rewardGranted).toBe(false)
+    g.state.player = { ...def.targets.find(t => t.id === 'ziel-uhrturm')!.at }
     const a2 = confirmDiscoveryArrival(g, def, 'ziel-uhrturm')
     expect(a2.ok).toBe(true)
     expect(a2.rewardGranted).toBe(false)
@@ -1213,6 +1219,7 @@ describe('replay sem farm, idempotência de recompensas e persistência no save 
     openDiscovery(gFlag, def, { variantId: 'var-brunnen' })
     inspectDiscoverySource(gFlag, def)
     expect(submitDiscoveryChoice(gFlag, def, 'ziel-brunnen').rewardGranted).toBe(false)
+    gFlag.state.player = { ...def.targets.find(t => t.id === 'ziel-brunnen')!.at }
     expect(confirmDiscoveryArrival(gFlag, def, 'ziel-brunnen').rewardGranted).toBe(false)
     expect(gFlag.state.hero.xp).toBe(0)
   })
@@ -1293,6 +1300,7 @@ describe('replay sem farm, idempotência de recompensas e persistência no save 
       now: 2500,
     }, TEST_RPG)
     expect(getActiveDiscoveryVariant(def, getDiscoveryProgress(gReloaded, def)).id).toBe('var-uhrturm')
+    gReloaded.state.player = { ...def.targets.find(t => t.id === 'ziel-uhrturm')!.at }
     const arr = confirmDiscoveryArrival(gReloaded, def, 'ziel-uhrturm')
     expect(arr.ok).toBe(true)
     expect(arr.stage).toBe('concluida')

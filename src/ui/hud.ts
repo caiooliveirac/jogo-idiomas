@@ -5,6 +5,7 @@ import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef 
 import {
   activeDiscoveryDestination,
   discoveryPointPosition,
+  discoveryTargetPosition,
   nearbyDiscoveryArrival,
   nearbyDiscoveryPoint,
   type DiscoveryDef,
@@ -552,7 +553,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (dest && dest.cityId === g.city.id) {
           discoveryTags.push([
             `★ ${dest.target.title}`,
-            dest.target.at,
+            discoveryTargetPosition(dest.target, g.map),
             2.3,
             `disc:dest:${def.id}`,
             'rotulo npc descoberta-destino',
