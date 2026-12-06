@@ -2,7 +2,7 @@
 import type { Gesto } from '../core/comportamento.ts'
 import type { Ator } from './modelo.ts'
 
-const LOCOMOVE: Gesto[] = ['andar', 'apressado', 'correr', 'saltitar']
+const LOCOMOVE: Gesto[] = ['andar', 'apressado', 'correr', 'saltitar', 'carregar']
 /** Quando o modelo não tem o gesto pedido, usa o parente mais próximo. */
 const RESERVA: Partial<Record<Gesto, Gesto>> = {
   apressado: 'andar', saltitar: 'correr', correr: 'andar',
@@ -10,6 +10,8 @@ const RESERVA: Partial<Record<Gesto, Gesto>> = {
   concordar: 'falar', ombros: 'falar', negar: 'falar', cintura: 'falar', ouvir: 'ocioso', falar: 'acenar',
   comemorar: 'acenar', socorro: 'acenar', pular: 'comemorar', brincar: 'pular', birra: 'negar',
   arrumar: 'pegar', pegar: 'ocioso', cobrar: 'falar', virarEsq: 'ocioso', virarDir: 'ocioso', acenar: 'ocioso',
+  telefone: 'falar', beber: 'ocioso', brindar: 'comemorar', inspecionar: 'olhar', apregoar: 'falar', carregar: 'andar',
+  cansado: 'ocioso', sentarChao: 'ocioso', pularCorda: 'brincar', chutar: 'brincar', agachar: 'pegar',
 }
 
 export type Animar = (g: Gesto, velocidade: number) => string | undefined

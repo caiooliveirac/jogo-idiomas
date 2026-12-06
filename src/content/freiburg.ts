@@ -241,6 +241,14 @@ export const freiburg: CityContent = {
     { id: 'hug', who: 'hug', at: { x: -4.6, z: 14.0 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
     { id: 'jonas', who: 'kind', at: { x: 9, z: 9.4 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -27, z: 9 }, color: '#5a7a5a' },
+    // Moradores da fila do roteiro (vault roteiro/inicio.md): por ora só presença e gestos (src/content/elenco.ts);
+    // falas e capítulos de vínculo vêm com a skill jogo-morador. Modelos provisórios do acervo até o visual entregar.
+    { id: 'mia', who: 'mia', at: { x: 27, z: 9.6 }, color: '#e05a7a', modelo: 'kid_girl' },
+    { id: 'hoffmann', who: 'hoffmann', at: { x: 28.6, z: 8.2 }, color: '#4a6a8a', modelo: 'base_m' },
+    { id: 'yilmaz', who: 'yilmaz', at: { x: 13.2, z: 3 }, color: '#c9703d', modelo: 'base_young' },
+    { id: 'meier', who: 'meier', at: { x: 3.8, z: 3 }, color: '#8a7a4a', modelo: 'base_old' },
+    { id: 'joris', who: 'joris', at: { x: -18, z: 6 }, color: '#2f2f2f', modelo: 'player_m',
+      ronda: { pontos: [{ x: -18, z: 6 }, { x: 0, z: 6.5 }, { x: 16, z: 6 }, { x: 0, z: 7.5 }], velocidade: 1.25, parada: 6 } },
   ],
   speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas' },
   dialog: { A1, A2, B1 },

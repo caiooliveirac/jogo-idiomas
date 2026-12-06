@@ -63,3 +63,27 @@ Montagem: `scripts/anim-pacote.mjs`.
 | cucos.glb | Tripo Studio (conta do Caio, 06/12/2026): imagem única HD v3.1, textura 2K, conceito do vault arte/cultura/ (ref. Wikimedia Commons) | task 01a24be9-8352-70f3-9421-3e5dd0ad1411 → modelo 01a24bec-3271-7bb4-a632-304c46d7c6d1 | 964cf9028825d7f6753f374dde8764c31a84491c67f16dc6851ae64a4b782198 |
 | bonde.glb | Tripo Studio (conta do Caio, 06/12/2026): imagem única HD v3.1, textura 2K, conceito do vault arte/cultura/ (ref. Wikimedia Commons) | task 01a24bec-5d86-72da-8785-04cd27c4520f → modelo 01a24bed-47fe-75c8-b492-8f210e4a2231 | feea256b83cd7135a223a33b16a3373edf322dc7c0cc510ab1b1cc6f0545a314 |
 | gargula.glb | Tripo Studio (conta do Caio, 06/12/2026): imagem única HD v3.1, textura 2K, conceito do vault arte/cultura/ (ref. Wikimedia Commons) | task 01a24bed-78ba-7058-ae43-401ff1acc98b → modelo 01a24bee-a5a3-75af-8966-a6e13514fd4f | 1ac9f7f63e59981795d167822c701ad0647ee855b7e547648e7fe21a97d79e93 |
+
+## Moradores: pacotes novos e modelos provisórios (06/12/2026)
+
+Pacotes de animação (Meshy, 3 cr/movimento, 114 no total), mesma montagem e conferência dos de cima:
+
+| Arquivo | Esqueleto de origem (rig Meshy) | Tarefas | sha256 |
+|---|---|---|---|
+| anim/mulher.glb | player_f (rig 01a246d7-a6db-7323-9efa-1e13b6e5e9a5) | 01a24c2e-8437-76e2-ad87-c96925d7b5bf, 01a24c2e-8736-722c-acb0-2f1551cbfd8d, 01a24c2e-897e-7122-8751-3d62e043aea4 | 9b15d552e5e5bf27145dd01648cfbb694cd87364773ad98ab46c2fffbf929413 |
+| anim/homem.glb | player_m (rig 01a246d9-21fc-70e5-b7a2-977b20e282c2) | 01a24c2e-8cdf-7519-900a-e7a44d727e8c, 01a24c2e-8fb6-71c8-ad6c-68a7e3004ee1 | 4f50d1b49b3966dc13c1a116eba2d49314d4762de6e113f6a1360c80a7abe01a |
+| anim/crianca.glb | kid_girl (rig 01a2434c-c601-725d-afd3-d91066b06908) | 01a24c2e-91f9-7637-b4db-bc92d6185727 | cbe46d41a0c6739923f13062beeab363437e0cdad568884253a528428851ec82 |
+
+Modelos provisórios dos moradores (acervo do jogo antigo, `/dados/world/hd/people/`, Meshy da assinatura do Caio, 05/12/2026),
+com textura reduzida para 1024 px WebP por `scripts/leve.mjs` (malha e esqueleto intactos). Saem quando a thread do visual
+entregar o modelo de cada morador (`conteudo/freiburg/elenco-movimento.md` no vault).
+
+| Arquivo | Usado por | Meshy modelo → rig |
+|---|---|---|
+| kid_girl.glb | Mia | 01a2434b-442e-7783-8f89-f58828064117 → 01a2434c-c601-725d-afd3-d91066b06908 |
+| base_m.glb | Hoffmann (pai da Mia) | 01a246e6-8e4c-7530-b794-e2e99172a0e4 → 01a246e9-4fd7-7530-a05d-00a31177a958 |
+| base_old.glb | Herr Meier | 01a246eb-3bfa-7605-b291-29bcf3302a76 → 01a246ec-bfdc-73d0-a9d5-9224d88c5def |
+| base_young.glb | Frau Yilmaz, Martina Seidel | 01a246ef-872b-77b2-9313-aa19ffa44f3f → 01a246f0-b33f-7104-a085-51ab40c38fda |
+| player_m.glb | Joris Beck | 01a246d7-a0ec-70b5-8aa2-a369d47495ac → 01a246d9-21fc-70e5-b7a2-977b20e282c2 |
+| player_f.glb | Dr. Lenz | 01a246d6-4b83-70be-a193-b1f4062f0cc1 → 01a246d7-a6db-7323-9efa-1e13b6e5e9a5 |
+| keller.glb | Frau Sommer | 01a246f3-7406-7750-8bc0-08201445d845 → 01a246f4-7b5a-776a-b737-05bd5d3fee2b |
