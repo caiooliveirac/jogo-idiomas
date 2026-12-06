@@ -104,7 +104,7 @@ describe('painel do herói', () => {
     const doMovimento = new Set(atalhos.flatMap(a => a.tecla.toLowerCase().split(/\s*\/\s*|\s+/)))
     for (const a of ABAS) expect(doMovimento.has(a.tecla), a.tecla).toBe(false)
     expect(doMovimento.has('q')).toBe(false)
-    expect(ATALHOS_DIALOGO.map(a => a.tecla)).toEqual(['1 – 9', 'Enter', 'R', 'V', 'T'])
+    expect(ATALHOS_DIALOGO.map(a => a.tecla)).toEqual(['1 – 9', 'Enter', 'R', 'V', 'T', 'Esc'])
     const html = renderAtalhosHtml()
     expect(html.match(/class="teclas"/g)).toHaveLength(4)
     expect(html.match(/ hidden data-grupo/g)).toHaveLength(3)
