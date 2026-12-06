@@ -1,7 +1,8 @@
 // Ficha do personagem e perfil por idioma (issue #3).
 // Mantém RPG (nível, XP, atributos do personagem, profissão, skills, inventário) separado do
 // perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
-import type { Game } from '../core/game.ts'
+import { has, type Game } from '../core/game.ts'
+import { lerCaderno, type FioVisto } from '../core/caderno.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
 import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
 import {
@@ -44,6 +45,31 @@ function renderItemProvenance(entries?: readonly ItemProvenance[]): string {
     const origin = [formatCityLabel(p.city), p.npc].filter(Boolean).join(' · ')
     return `<span class="item-provenance"><b>${esc(p.story)}</b>${p.note ? ` — ${esc(p.note)}` : ''}${origin ? ` <small>(${esc(origin)})</small>` : ''}</span>`
   }).join('')
+}
+
+/** Caderno de viagem: fios do enredo abertos (próximo passo), listas da praça e o que já foi fechado. */
+export function renderCadernoHtml(g: Game): string {
+  const fios = g.city.fios ? lerCaderno(g.city.fios, c => has(g.state, c)) : []
+  if (!fios.length) return ''
+  const passo = (f: FioVisto) => {
+    const e = f.atual!
+    const badge = e.hoje ? ' <span class="fio-hoje">hoje</span>' : e.espera ? ' <span class="fio-espera">outro dia</span>' : ''
+    return `<li class="fio"><b>${esc(f.titulo)}</b>${badge}<span>${esc(e.objetivo)}${e.onde ? ` <small>· ${esc(e.onde)}</small>` : ''}</span></li>`
+  }
+  const lista = (f: FioVisto) => {
+    const feitas = f.etapas.filter(e => e.feita).length
+    const itens = f.etapas.map(e => `<li class="${e.feita ? 'feita' : ''}">${e.feita ? '✓' : '○'} ${esc(e.objetivo)}${!e.feita && e.onde ? ` <small>· ${esc(e.onde)}</small>` : ''}</li>`).join('')
+    return `<details class="fio-lista"${f.fechado ? '' : ' open'}><summary><b>${esc(f.titulo)}</b> <small>${feitas}/${f.etapas.length}</small></summary><ul>${itens}</ul></details>`
+  }
+  const abertos = fios.filter(f => !f.fechado && !f.paralelo)
+  const listas = fios.filter(f => f.paralelo)
+  const fechados = fios.filter(f => f.fechado && !f.paralelo)
+  return `<section class="caderno" aria-label="Caderno de viagem">
+    <h3>Caderno de viagem <small>fios abertos ao mesmo tempo, nenhum obrigatório</small></h3>
+    ${abertos.length ? `<ul class="fios">${abertos.map(passo).join('')}</ul>` : '<p class="hint">Nenhum fio aberto agora: converse com quem está na praça.</p>'}
+    ${listas.map(lista).join('')}
+    ${fechados.length ? `<p class="hint">Fechados: ${fechados.map(f => `✓ ${esc(f.titulo)}`).join(' · ')}</p>` : ''}
+  </section>`
 }
 
 /**
@@ -114,6 +140,8 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
     <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
     <h2>Personagem · Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
     <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
+
+    ${renderCadernoHtml(g)}
 
     <section class="idioma-perfil" aria-label="${esc(heading)}">
       <h3>${esc(heading)} <small>demonstrado sem ajuda × exposição · separado do XP</small></h3>

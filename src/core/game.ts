@@ -1,6 +1,7 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
-import { ehRelogio, relogio } from './relogio.ts'
+import { diaDe, ehRelogio, relogio } from './relogio.ts'
+import { proximoObjetivo } from './caderno.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
@@ -200,7 +201,14 @@ const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push
 export function capituloAtual(s: State, n: NpcDef): { node: string; done?: string } | null {
   if (!has(s, n.if)) return null
   if (n.node && !(n.done && s.flags.includes(n.done))) return { node: n.node, done: n.done }
-  return n.capitulos?.find(c => has(s, c.if) && !s.flags.includes(c.done)) ?? null
+  const hoje = diaDe(clock(s))
+  for (const c of n.capitulos ?? []) {
+    // Ritual diário espera o dia seguinte se hoje já houve outra conversa encerrada com o morador.
+    if (c.diario && s.flags.includes(`${n.id}:visto@${hoje}`)) continue
+    const done = c.diario ? `${c.done}@${hoje}` : c.done
+    if (has(s, c.if) && !s.flags.includes(done)) return { node: c.node, done }
+  }
+  return null
 }
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
@@ -523,12 +531,16 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     case 'fim': s.phase = 'fim'; break
     case 'fechar': break
   }
-  const npc = !s.interior ? g.city.npcs.find(n => n.id === near) : undefined
+  const morador = g.city.npcs.find(n => n.id === near)
+  // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
+  const npc = !s.interior || (morador && morador.node !== nodeId && capituloAtual(s, morador)?.node === nodeId) ? morador : undefined
   const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
+  if (cap && npc?.capitulos?.some(c => c.diario)) flag(s, `${npc.id}:visto@${diaDe(clock(s))}`)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
   if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
     flag(s, inpc.interaction.doneFlag)
+    if (morador?.capitulos?.some(c => c.diario)) flag(s, `${morador.id}:visto@${diaDe(clock(s))}`)
   }
 }
 
@@ -807,6 +819,8 @@ function exploreStep(g: Game, dt: number) {
   for (const n of g.city.npcs) {
     const cap = capituloAtual(s, n)
     if (!cap || s.closedNear === n.id || !near(n.at) || !indo(n.at)) continue
+    // Quem também mora num interior (ex.: Frau Hug na padaria) vive os capítulos seguintes lá dentro.
+    if (cap.node !== n.node && g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))) continue
     openNode(g, cap.node, [], n.id)
     return
   }
@@ -959,7 +973,7 @@ export function hint(g: Game): string {
   if (!g.city.lostItem) {
     if (s.phase === 'fim') return 'Fim por hoje'
     const pendingNpc = g.city.npcs.some(n => capituloAtual(s, n))
-    if (pendingNpc) return g.city.intro
+    if (pendingNpc) return objetivo(g) ?? g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`
     if (g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
@@ -967,7 +981,7 @@ export function hint(g: Game): string {
   }
   if (s.phase === 'regata') return s.race?.stuck ? 'Seu barco (verde) prendeu nas folhas: corra e empurre!' : 'Corrida de barquinhos até o Kaufhaus!'
   if (s.phase === 'fim') return 'Fim da aventura de hoje'
-  if (s.boat === 'antes') return s.flags.includes('padaria') ? 'Passeie pelo Bächle' : 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.'
+  if (s.boat === 'antes') return s.flags.includes('padaria') ? objetivo(g) ?? 'Passeie pelo Bächle' : 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.'
   if (s.boat === 'fugindo') {
     if (s.boats.find(b => !b.decoy && !b.moving)) return 'O barquinho parou na grade. Ainda dá para buscar.'
     if (s.flags.includes('ignorou')) return 'Continue o passeio, ou volte e ajude a Lena'
@@ -977,6 +991,11 @@ export function hint(g: Game): string {
   if (s.boat === 'pego') return 'Leve o barquinho de volta para a Lena'
   if (!s.flags.includes('padaria')) return 'A padaria da Frau Hug fica no lado sul da praça'
   if (!isRaceDone(s) && s.flags.includes('reencontro')) return 'A Lena voltou para a Fischbrunnen'
-  if (isRaceDone(s)) return g.map.stations?.length ? 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.' : 'Passeie pela praça'
-  return 'Passeie pela praça'
+  if (isRaceDone(s)) return objetivo(g) ?? (g.map.stations?.length ? 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.' : 'Passeie pela praça')
+  return objetivo(g) ?? 'Passeie pela praça'
+}
+
+/** Próximo passo do caderno de viagem (fios do enredo), ou null se não houver fio aberto. */
+export function objetivo(g: Game): string | null {
+  return g.city.fios ? proximoObjetivo(g.city.fios, c => has(g.state, c)) : null
 }

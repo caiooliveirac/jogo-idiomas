@@ -910,6 +910,414 @@
       "pt": "Pode deixar. Na quinta conto para todos. Prometo!"
     },
     {
+      "id": "hug-rkddfs",
+      "file": "hug-rkddfs.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_lena",
+      "de": "Hallo! Suchen Sie Lena? Sie ist nicht da.",
+      "pt": "Olá! Procura a Lena? Ela não está."
+    },
+    {
+      "id": "hug-qlnzs7",
+      "file": "hug-qlnzs7.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_lena",
+      "de": "Brot? Nein. Was ist mit Lena?",
+      "pt": "Pão? Não. O que houve com a Lena?"
+    },
+    {
+      "id": "hug-1tfq981",
+      "file": "hug-1tfq981.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_lena",
+      "de": "Ach so! Der arme Jonas.",
+      "pt": "Ah, então é isso! Coitado do Jonas."
+    },
+    {
+      "id": "hug-13nbck3",
+      "file": "hug-13nbck3.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_lena",
+      "de": "Ich sage es Lena. Danke!",
+      "pt": "Vou contar à Lena. Obrigada!"
+    },
+    {
+      "id": "hug-1dw4zhi",
+      "file": "hug-1dw4zhi.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_c2",
+      "de": "Herr Hoffmann hat alles erzählt.",
+      "pt": "O Herr Hoffmann contou tudo."
+    },
+    {
+      "id": "hug-ykja1u",
+      "file": "hug-ykja1u.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_c2",
+      "de": "Meine Brezeln sind richtig! Danke!",
+      "pt": "Meus pretzels estão certos! Obrigada!"
+    },
+    {
+      "id": "hug-po4e8v",
+      "file": "hug-po4e8v.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_c2",
+      "de": "Nein! Der Doktor hat gemessen. Sie sind richtig.",
+      "pt": "Não! O doutor mediu. Estão certos."
+    },
+    {
+      "id": "hug-j1lu5r",
+      "file": "hug-j1lu5r.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_c2",
+      "de": "Natürlich! Und eine Brezel dazu.",
+      "pt": "Claro! E um pretzel de brinde."
+    },
+    {
+      "id": "hug-1nuii87",
+      "file": "hug-1nuii87.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Guten Morgen!",
+      "pt": "Bom dia!"
+    },
+    {
+      "id": "hug-639igz",
+      "file": "hug-639igz.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Guten Tag!",
+      "pt": "Boa tarde!"
+    },
+    {
+      "id": "hug-1ttgy1v",
+      "file": "hug-1ttgy1v.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Wie immer?",
+      "pt": "O de sempre?"
+    },
+    {
+      "id": "hug-2l5717",
+      "file": "hug-2l5717.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Was möchten Sie?",
+      "pt": "O que vai ser hoje?"
+    },
+    {
+      "id": "hug-i3nqho",
+      "file": "hug-i3nqho.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Heute hat Frau Yilmaz frische Äpfel.",
+      "pt": "Hoje a Frau Yilmaz tem maçãs fresquinhas."
+    },
+    {
+      "id": "hug-4q95m1",
+      "file": "hug-4q95m1.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Herr Meier hat neuen Käse.",
+      "pt": "O Herr Meier tem um queijo novo da montanha."
+    },
+    {
+      "id": "hug-1cfdhq3",
+      "file": "hug-1cfdhq3.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Mia macht ein Boot für Samstag.",
+      "pt": "A pequena Mia já está fazendo o barco para a corrida de sábado."
+    },
+    {
+      "id": "hug-1czwzxt",
+      "file": "hug-1czwzxt.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Heute Abend ist Stammtisch.",
+      "pt": "Hoje à noite tem Stammtisch de novo na Weinstube."
+    },
+    {
+      "id": "hug-1ctb2ac",
+      "file": "hug-1ctb2ac.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Morgen ist das Rennen!",
+      "pt": "Amanhã é a corrida no Bächle. As crianças já estão animadas."
+    },
+    {
+      "id": "hug-h1agt7",
+      "file": "hug-h1agt7.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Heute ist das Rennen!",
+      "pt": "Hoje é a corrida! Vá ao Bächle, rápido!"
+    },
+    {
+      "id": "hug-xzq2y6",
+      "file": "hug-xzq2y6.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Sonntag. Heute ist alles ruhig.",
+      "pt": "Hoje é domingo, não tem feira. Bem calmo aqui."
+    },
+    {
+      "id": "hug-g76oec",
+      "file": "hug-g76oec.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Lena hat sich bei Jonas entschuldigt.",
+      "pt": "A Lena pediu desculpas ao Jonas. Obrigada de novo!"
+    },
+    {
+      "id": "hug-107n87q",
+      "file": "hug-107n87q.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Herr Vogt hat meine alte Form gemacht.",
+      "pt": "Você conhece o Herr Vogt? Ele fez minha forma de pão antiga."
+    },
+    {
+      "id": "hug-65a87p",
+      "file": "hug-65a87p.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Joris ist jetzt in Straßburg.",
+      "pt": "O carpinteiro agora está em Estrasburgo, diz a Frau Sommer."
+    },
+    {
+      "id": "hug-1j0ham5",
+      "file": "hug-1j0ham5.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Käse? Den hat Herr Meier!",
+      "pt": "Queijo é com o Herr Meier, na feira."
+    },
+    {
+      "id": "hug-1q8wm31",
+      "file": "hug-1q8wm31.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Bitte schön! Bis morgen!",
+      "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "hug-3xeu8l",
+      "file": "hug-3xeu8l.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Oh, heute ein Nusszopf! Bitte!",
+      "pt": "Ah, hoje algo doce! Aqui está."
+    },
+    {
+      "id": "hug-uohit4",
+      "file": "hug-uohit4.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Kein Problem. Bis morgen!",
+      "pt": "Sem problema. Até amanhã!"
+    },
+    {
+      "id": "vogt-159cezi",
+      "file": "vogt-159cezi.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Guten Abend. Ich bin Herr Vogt.",
+      "pt": "Boa noite. Sou o Herr Vogt."
+    },
+    {
+      "id": "vogt-81fmj",
+      "file": "vogt-81fmj.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Lena ist meine Enkelin.",
+      "pt": "A Lena é minha neta."
+    },
+    {
+      "id": "vogt-1m1c3ul",
+      "file": "vogt-1m1c3ul.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Nein, ich mache Sachen aus Holz.",
+      "pt": "Não, eu faço coisas de madeira."
+    },
+    {
+      "id": "vogt-uqb5ar",
+      "file": "vogt-uqb5ar.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Brot macht Frau Hug.",
+      "pt": "Pão é a Frau Hug."
+    },
+    {
+      "id": "vogt-1nywtqa",
+      "file": "vogt-1nywtqa.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Ja, das Schiffle! Aus Holz, in der Werkstatt.",
+      "pt": "Sim, o Schiffle! De madeira, na oficina."
+    },
+    {
+      "id": "vogt-8lfjq5",
+      "file": "vogt-8lfjq5.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Ja! Mit dem Opa von Herrn Meier. Bis Wien!",
+      "pt": "Sim! Com o avô do Herr Meier. Até Viena!"
+    },
+    {
+      "id": "vogt-vz39g9",
+      "file": "vogt-vz39g9.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Für das Rennen? Gern! Ich habe einen Trick.",
+      "pt": "Para a corrida? Com prazer! Tenho um truque."
+    },
+    {
+      "id": "vogt-q435u4",
+      "file": "vogt-q435u4.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_oi",
+      "de": "Geben Sie mir Ihr Wanderbuch. So!",
+      "pt": "Me dê seu caderno. Pronto!"
+    },
+    {
+      "id": "lenz-xgtr8w",
+      "file": "lenz-xgtr8w.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Ich war im Archiv. Ich habe etwas gefunden!",
+      "pt": "Fui ao arquivo. Achei uma coisa!"
+    },
+    {
+      "id": "lenz-1icekxv",
+      "file": "lenz-1icekxv.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Eine alte Form für Brot. Mit 1317!",
+      "pt": "Uma forma antiga de pão. Com 1317!"
+    },
+    {
+      "id": "lenz-g12mvb",
+      "file": "lenz-g12mvb.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Nein, eine Form aus Holz.",
+      "pt": "Não, uma forma de madeira."
+    },
+    {
+      "id": "lenz-8hoq6k",
+      "file": "lenz-8hoq6k.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Herr Vogt hat sie gemacht.",
+      "pt": "O Herr Vogt a fez."
+    },
+    {
+      "id": "lenz-1pxt5p8",
+      "file": "lenz-1pxt5p8.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Herr Vogt! Für die Oma von Frau Hug.",
+      "pt": "O Herr Vogt! Para a avó da Frau Hug."
+    },
+    {
+      "id": "lenz-1exqcik",
+      "file": "lenz-1exqcik.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_c2",
+      "de": "Er sitzt oft in der Weinstube.",
+      "pt": "Ele costuma sentar na Weinstube."
+    },
+    {
+      "id": "mia-1an6geh",
+      "file": "mia-1an6geh.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Du bist da! Gleich beginnt das Rennen!",
+      "pt": "Você veio! A corrida já vai começar!"
+    },
+    {
+      "id": "mia-bww1sd",
+      "file": "mia-bww1sd.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Opa Vogt hat mir einen Trick gezeigt!",
+      "pt": "O vovô Vogt me ensinou um truque!"
+    },
+    {
+      "id": "mia-1hbzwaw",
+      "file": "mia-1hbzwaw.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Hier, im Bächle! Schau!",
+      "pt": "Aqui, no Bächle! Olha!"
+    },
+    {
+      "id": "mia-exxuz1",
+      "file": "mia-exxuz1.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Erster Platz! Der Trick hat funktioniert!",
+      "pt": "Primeiro lugar! O truque funcionou!"
+    },
+    {
+      "id": "mia-1f9gt6a",
+      "file": "mia-1f9gt6a.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Zweiter Platz! Nächstes Mal gewinnen wir!",
+      "pt": "Segundo lugar! Na próxima a gente ganha!"
+    },
+    {
+      "id": "mia-ua2smj",
+      "file": "mia-ua2smj.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c3",
+      "de": "Danke, dass du gekommen bist!",
+      "pt": "Obrigada por ter vindo!"
+    },
+    {
+      "id": "joris-328g6g",
+      "file": "joris-328g6g.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c3",
+      "de": "Das Rennen war toll! Jetzt gehe ich weiter.",
+      "pt": "A corrida foi ótima! Agora sigo viagem."
+    },
+    {
+      "id": "joris-9ljwi4",
+      "file": "joris-9ljwi4.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c3",
+      "de": "Ich gehe nach Straßburg.",
+      "pt": "Vou para Estrasburgo."
+    },
+    {
+      "id": "joris-1x9ibg9",
+      "file": "joris-1x9ibg9.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c3",
+      "de": "Nein, die Walz geht weiter. Immer weiter!",
+      "pt": "Não, a Walz continua. Sempre em frente!"
+    },
+    {
+      "id": "joris-156lq1n",
+      "file": "joris-156lq1n.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c3",
+      "de": "Für Henri, einen Meister in Straßburg. Für dich!",
+      "pt": "Para o Henri, um mestre em Estrasburgo. Para você!"
+    },
+    {
+      "id": "joris-13gyzse",
+      "file": "joris-13gyzse.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c3",
+      "de": "Danke! Nimm den Brief. Bis bald!",
+      "pt": "Obrigado! Leve a carta. Até logo!"
+    },
+    {
       "id": "lena-12q9bsr",
       "file": "lena-12q9bsr.mp3",
       "voice": "lena",
@@ -1814,6 +2222,350 @@
       "pt": "Pode deixar. Na quinta conto para todos. Prometo!"
     },
     {
+      "id": "hug-gqu9ag",
+      "file": "hug-gqu9ag.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_lena",
+      "de": "Hallo! Suchen Sie Lena? Sie ist heute an der Uni.",
+      "pt": "Olá! Procura a Lena? Hoje ela está na universidade."
+    },
+    {
+      "id": "hug-kubtr8",
+      "file": "hug-kubtr8.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_lena",
+      "de": "Ein Brot? Nein. Was ist denn mit Lena?",
+      "pt": "Um pão? Não. O que houve com a Lena?"
+    },
+    {
+      "id": "hug-1b1ykq4",
+      "file": "hug-1b1ykq4.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_lena",
+      "de": "Ach so! Dann hat Lena den armen Jonas falsch beschuldigt.",
+      "pt": "Ah, então é isso! A Lena acusou o pobre Jonas à toa."
+    },
+    {
+      "id": "hug-14fpo07",
+      "file": "hug-14fpo07.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_lena",
+      "de": "Ich sage es ihr heute Abend. Danke!",
+      "pt": "Conto a ela hoje à noite. Obrigada!"
+    },
+    {
+      "id": "hug-1i0j73i",
+      "file": "hug-1i0j73i.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_c2",
+      "de": "Herr Hoffmann hat mir alles erzählt.",
+      "pt": "O Herr Hoffmann me contou tudo."
+    },
+    {
+      "id": "hug-jtuyq3",
+      "file": "hug-jtuyq3.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_c2",
+      "de": "Meine Brezeln sind richtig! Danke, dass Sie mir geholfen haben.",
+      "pt": "Meus pretzels estão certos! Obrigada por ter me ajudado."
+    },
+    {
+      "id": "hug-oyvi11",
+      "file": "hug-oyvi11.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_c2",
+      "de": "Nein, der Doktor hat sie gemessen. Sie sind genau richtig.",
+      "pt": "Não, o doutor mediu. Estão exatamente certos."
+    },
+    {
+      "id": "hug-je7x6g",
+      "file": "hug-je7x6g.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_c2",
+      "de": "Natürlich! Und heute gibt es eine Brezel dazu.",
+      "pt": "Claro! E hoje vai um pretzel de brinde."
+    },
+    {
+      "id": "hug-1ic2xq2",
+      "file": "hug-1ic2xq2.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Was darf es heute sein?",
+      "pt": "O que vai ser hoje?"
+    },
+    {
+      "id": "hug-v009ya",
+      "file": "hug-v009ya.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Heute hat Frau Yilmaz ganz frische Äpfel.",
+      "pt": "Hoje a Frau Yilmaz tem maçãs fresquinhas."
+    },
+    {
+      "id": "hug-11jsyw1",
+      "file": "hug-11jsyw1.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Herr Meier hat einen neuen Käse aus den Bergen.",
+      "pt": "O Herr Meier tem um queijo novo da montanha."
+    },
+    {
+      "id": "hug-1svx2v6",
+      "file": "hug-1svx2v6.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Die kleine Mia baut schon ihr Boot für das Rennen am Samstag.",
+      "pt": "A pequena Mia já está fazendo o barco para a corrida de sábado."
+    },
+    {
+      "id": "hug-be6axn",
+      "file": "hug-be6axn.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Heute Abend ist wieder Stammtisch in der Weinstube.",
+      "pt": "Hoje à noite tem Stammtisch de novo na Weinstube."
+    },
+    {
+      "id": "hug-l9tdgn",
+      "file": "hug-l9tdgn.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Morgen ist das Rennen am Bächle. Die Kinder freuen sich schon.",
+      "pt": "Amanhã é a corrida no Bächle. As crianças já estão animadas."
+    },
+    {
+      "id": "hug-soe6q1",
+      "file": "hug-soe6q1.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Heute ist das Rennen! Gehen Sie zum Bächle, schnell!",
+      "pt": "Hoje é a corrida! Vá ao Bächle, rápido!"
+    },
+    {
+      "id": "hug-rkst1m",
+      "file": "hug-rkst1m.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Heute ist Sonntag, da ist kein Markt. Ganz ruhig hier.",
+      "pt": "Hoje é domingo, não tem feira. Bem calmo aqui."
+    },
+    {
+      "id": "hug-gy54ji",
+      "file": "hug-gy54ji.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Lena hat sich bei Jonas entschuldigt. Danke noch mal!",
+      "pt": "A Lena pediu desculpas ao Jonas. Obrigada de novo!"
+    },
+    {
+      "id": "hug-ornffn",
+      "file": "hug-ornffn.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Sie kennen Herrn Vogt? Er hat meine alte Form für Brot gemacht.",
+      "pt": "Você conhece o Herr Vogt? Ele fez minha forma de pão antiga."
+    },
+    {
+      "id": "hug-yxg7q1",
+      "file": "hug-yxg7q1.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Der Zimmermann ist jetzt in Straßburg, sagt Frau Sommer.",
+      "pt": "O carpinteiro agora está em Estrasburgo, diz a Frau Sommer."
+    },
+    {
+      "id": "hug-1hxn0mg",
+      "file": "hug-1hxn0mg.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Käse gibt es bei Herrn Meier, auf dem Markt.",
+      "pt": "Queijo é com o Herr Meier, na feira."
+    },
+    {
+      "id": "hug-5afabp",
+      "file": "hug-5afabp.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Bitte schön! Bis morgen, dann wieder wie immer?",
+      "pt": "Aqui está! Até amanhã!"
+    },
+    {
+      "id": "hug-1fl7jcs",
+      "file": "hug-1fl7jcs.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Oh, heute einmal etwas Süßes! Bitte schön.",
+      "pt": "Ah, hoje algo doce! Aqui está."
+    },
+    {
+      "id": "vogt-12y12k2",
+      "file": "vogt-12y12k2.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Guten Abend. Ich bin Herr Vogt, der Opa von Lena.",
+      "pt": "Boa noite. Sou o Herr Vogt, avô da Lena."
+    },
+    {
+      "id": "vogt-tlkqs6",
+      "file": "vogt-tlkqs6.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Sie sind der Gast mit dem Wanderbuch, oder?",
+      "pt": "Você é o visitante com o caderno de viagem, não é?"
+    },
+    {
+      "id": "vogt-ub7eq7",
+      "file": "vogt-ub7eq7.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Nein, ich bin Schreiner. Ich mache Sachen aus Holz.",
+      "pt": "Não, sou marceneiro. Faço coisas de madeira."
+    },
+    {
+      "id": "vogt-1tlk1dm",
+      "file": "vogt-1tlk1dm.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Ja, das Schiffle! Aus Holz, in der alten Werkstatt.",
+      "pt": "Sim, o Schiffle! De madeira, na oficina antiga."
+    },
+    {
+      "id": "vogt-7mmvge",
+      "file": "vogt-7mmvge.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Ja! Mit dem Opa von Herrn Meier, bis nach Wien.",
+      "pt": "Sim! Com o avô do Herr Meier, até Viena."
+    },
+    {
+      "id": "vogt-1td04f9",
+      "file": "vogt-1td04f9.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Aber gern! Ich zeige ihr einen alten Trick.",
+      "pt": "Com todo prazer! Vou mostrar um truque antigo a ela."
+    },
+    {
+      "id": "vogt-2m24wi",
+      "file": "vogt-2m24wi.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_oi",
+      "de": "Geben Sie mir Ihr Wanderbuch. Ich schreibe Ihnen etwas.",
+      "pt": "Me dê seu caderno. Vou escrever algo para você."
+    },
+    {
+      "id": "lenz-stv55r",
+      "file": "lenz-stv55r.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_c2",
+      "de": "Ich war im Archiv und habe etwas gefunden!",
+      "pt": "Fui ao arquivo e achei uma coisa!"
+    },
+    {
+      "id": "lenz-ym22xk",
+      "file": "lenz-ym22xk.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_c2",
+      "de": "Eine alte Form für Brot, mit der Zahl 1317.",
+      "pt": "Uma forma antiga de pão, com o número 1317."
+    },
+    {
+      "id": "lenz-n8hysc",
+      "file": "lenz-n8hysc.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_c2",
+      "de": "Nein, eine Form aus Holz. Damit macht man Brot.",
+      "pt": "Não, uma forma de madeira. Com ela se faz pão."
+    },
+    {
+      "id": "lenz-1xujbbk",
+      "file": "lenz-1xujbbk.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_c2",
+      "de": "Herr Vogt hat sie gemacht, für die Oma von Frau Hug.",
+      "pt": "O Herr Vogt a fez, para a avó da Frau Hug."
+    },
+    {
+      "id": "lenz-14rjfq4",
+      "file": "lenz-14rjfq4.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_c2",
+      "de": "Er sitzt oft in der Weinstube. Fragen Sie ihn!",
+      "pt": "Ele costuma sentar na Weinstube. Pergunte a ele!"
+    },
+    {
+      "id": "mia-2gfexy",
+      "file": "mia-2gfexy.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c3",
+      "de": "Du bist wirklich gekommen! Gleich beginnt das Rennen!",
+      "pt": "Você veio mesmo! A corrida já vai começar!"
+    },
+    {
+      "id": "mia-qfvw62",
+      "file": "mia-qfvw62.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c3",
+      "de": "Opa Vogt hat mir einen Trick für die Kurve gezeigt!",
+      "pt": "O vovô Vogt me mostrou um truque para a curva!"
+    },
+    {
+      "id": "mia-ia8jnj",
+      "file": "mia-ia8jnj.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c3",
+      "de": "Hier im Bächle! Schau, alle Boote sind schon da!",
+      "pt": "Aqui no Bächle! Olha, todos os barcos já estão aí!"
+    },
+    {
+      "id": "mia-pa6e1o",
+      "file": "mia-pa6e1o.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c3",
+      "de": "Erster Platz! Der Trick von Opa Vogt hat funktioniert!",
+      "pt": "Primeiro lugar! O truque do vovô Vogt funcionou!"
+    },
+    {
+      "id": "joris-wkuwun",
+      "file": "joris-wkuwun.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c3",
+      "de": "Das Rennen war toll! Aber jetzt muss ich weiter.",
+      "pt": "A corrida foi ótima! Mas agora tenho que seguir."
+    },
+    {
+      "id": "joris-1hqdni0",
+      "file": "joris-1hqdni0.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c3",
+      "de": "Ich gehe nach Straßburg. Die Walz geht weiter.",
+      "pt": "Vou para Estrasburgo. A Walz continua."
+    },
+    {
+      "id": "joris-1p68386",
+      "file": "joris-1p68386.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c3",
+      "de": "Nein, auf der Walz darf man nicht lange bleiben.",
+      "pt": "Não, na Walz não se pode ficar muito tempo."
+    },
+    {
+      "id": "joris-1e5u93o",
+      "file": "joris-1e5u93o.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c3",
+      "de": "Ein Brief für Henri, einen Meister in Straßburg. Der ist für dich!",
+      "pt": "Uma carta para o Henri, um mestre em Estrasburgo. É para você!"
+    },
+    {
+      "id": "joris-cvtjx0",
+      "file": "joris-cvtjx0.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c3",
+      "de": "Danke! Nimm den Brief, Henri hilft dir. Bis bald!",
+      "pt": "Obrigado! Leve a carta, o Henri vai te ajudar. Até logo!"
+    },
+    {
       "id": "lena-pg5o5e",
       "file": "lena-pg5o5e.mp3",
       "voice": "lena",
@@ -2716,6 +3468,230 @@
       "scene": "B1 meier_c2",
       "de": "Mache ich. Am Donnerstag erzähle ich es allen, und die erste Runde zahle ich.",
       "pt": "Pode deixar. Na quinta conto para todos, e a primeira rodada é por minha conta."
+    },
+    {
+      "id": "hug-10wyf6t",
+      "file": "hug-10wyf6t.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_lena",
+      "de": "Hallo! Suchen Sie Lena? Sie ist heute an der Uni, erst am Abend wieder da.",
+      "pt": "Olá! Procura a Lena? Hoje ela está na universidade, só volta à noite."
+    },
+    {
+      "id": "hug-1oul4k6",
+      "file": "hug-1oul4k6.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_lena",
+      "de": "Brot? Nein, nein. Aber was ist denn mit Lena los?",
+      "pt": "Pão? Não, não. Mas o que está acontecendo com a Lena?"
+    },
+    {
+      "id": "hug-19hr1y7",
+      "file": "hug-19hr1y7.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_lena",
+      "de": "Ach so! Dann hat Lena den armen Jonas zu Unrecht beschuldigt.",
+      "pt": "Ah, então é isso! A Lena acusou o pobre Jonas injustamente."
+    },
+    {
+      "id": "hug-o3535k",
+      "file": "hug-o3535k.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_lena",
+      "de": "Ich sage es ihr heute Abend. Sie wird sich bei ihm entschuldigen.",
+      "pt": "Conto a ela hoje à noite. Ela vai pedir desculpas a ele."
+    },
+    {
+      "id": "hug-i3hpw",
+      "file": "hug-i3hpw.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_c2",
+      "de": "Herr Hoffmann war heute hier und hat mir alles erzählt.",
+      "pt": "O Herr Hoffmann esteve aqui hoje e me contou tudo."
+    },
+    {
+      "id": "hug-18fbf9y",
+      "file": "hug-18fbf9y.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_c2",
+      "de": "Meine Brezeln sind also richtig. Danke, dass Sie das herausgefunden haben!",
+      "pt": "Então meus pretzels estão certos. Obrigada por ter descoberto!"
+    },
+    {
+      "id": "hug-4pz4s3",
+      "file": "hug-4pz4s3.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_c2",
+      "de": "Der Doktor hat sie am Münster gemessen. Sie sind genau richtig!",
+      "pt": "O doutor mediu no Münster. Estão exatamente certos!"
+    },
+    {
+      "id": "hug-1aw4yke",
+      "file": "hug-1aw4yke.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_c2",
+      "de": "Natürlich! Und heute bekommen Sie eine Brezel von mir dazu.",
+      "pt": "Claro! E hoje você ganha um pretzel de brinde."
+    },
+    {
+      "id": "vogt-1ycnv2d",
+      "file": "vogt-1ycnv2d.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_oi",
+      "de": "Sie sind der junge Mensch mit dem Wanderbuch, von dem alle erzählen, oder?",
+      "pt": "Você é a pessoa jovem do caderno de viagem de quem todos falam, não é?"
+    },
+    {
+      "id": "vogt-psfwd4",
+      "file": "vogt-psfwd4.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_oi",
+      "de": "Bäcker? Nein, ich bin Schreiner. Bei mir war alles aus Holz.",
+      "pt": "Padeiro? Não, sou marceneiro. Comigo era tudo de madeira."
+    },
+    {
+      "id": "vogt-1xarmy6",
+      "file": "vogt-1xarmy6.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_oi",
+      "de": "Ja, das Schiffle. Aus einem Stück Holz, in der alten Werkstatt.",
+      "pt": "Sim, o Schiffle. De um pedaço de madeira, na oficina antiga."
+    },
+    {
+      "id": "vogt-no1pcw",
+      "file": "vogt-no1pcw.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_oi",
+      "de": "Ja! Drei Jahre, mit dem Opa von Herrn Meier, bis nach Wien.",
+      "pt": "Sim! Três anos, com o avô do Herr Meier, até Viena."
+    },
+    {
+      "id": "vogt-1ptkcwy",
+      "file": "vogt-1ptkcwy.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_oi",
+      "de": "Aber gern! Ich zeige ihr einen alten Trick für die Kurve.",
+      "pt": "Com todo prazer! Vou mostrar a ela um truque antigo para a curva."
+    },
+    {
+      "id": "vogt-994af1",
+      "file": "vogt-994af1.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_oi",
+      "de": "Geben Sie mir Ihr Wanderbuch. Ich schreibe Ihnen etwas hinein.",
+      "pt": "Me dê seu caderno. Vou escrever algo nele."
+    },
+    {
+      "id": "lenz-vnfa3w",
+      "file": "lenz-vnfa3w.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_c2",
+      "de": "Ich war im Archiv und habe etwas Spannendes gefunden!",
+      "pt": "Fui ao arquivo e achei algo empolgante!"
+    },
+    {
+      "id": "lenz-1wwqy0c",
+      "file": "lenz-1wwqy0c.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_c2",
+      "de": "Eine alte Form für Brot aus Holz, mit der Zahl 1317, wie an der Wand vom Münster.",
+      "pt": "Uma forma antiga de pão, de madeira, com o número 1317, como na parede do Münster."
+    },
+    {
+      "id": "lenz-lbgugj",
+      "file": "lenz-lbgugj.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_c2",
+      "de": "Nein, eine Form. Und sie ist gar nicht so alt: Herr Vogt hat sie nachgebaut.",
+      "pt": "Não, uma forma. E nem é tão antiga: o Herr Vogt fez uma réplica."
+    },
+    {
+      "id": "lenz-kaonwe",
+      "file": "lenz-kaonwe.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_c2",
+      "de": "Er sitzt oft abends in der Weinstube. Fragen Sie ihn selbst!",
+      "pt": "Ele costuma sentar à noite na Weinstube. Pergunte a ele mesmo!"
+    },
+    {
+      "id": "mia-1ooa457",
+      "file": "mia-1ooa457.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c3",
+      "de": "Du bist wirklich gekommen! Gleich beginnt das Rennen, alle Boote sind schon im Wasser!",
+      "pt": "Você veio mesmo! A corrida já vai começar, todos os barcos já estão na água!"
+    },
+    {
+      "id": "mia-del67l",
+      "file": "mia-del67l.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c3",
+      "de": "Opa Vogt hat mir einen Trick für die Kurve beim Kaufhaus gezeigt!",
+      "pt": "O vovô Vogt me mostrou um truque para a curva perto do Kaufhaus!"
+    },
+    {
+      "id": "mia-65t00t",
+      "file": "mia-65t00t.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c3",
+      "de": "Hier im Bächle, natürlich! Schau doch, da vorne ist der Start!",
+      "pt": "Aqui no Bächle, claro! Olha, ali na frente é a largada!"
+    },
+    {
+      "id": "mia-sz7ir9",
+      "file": "mia-sz7ir9.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c3",
+      "de": "Erster Platz! Der Trick von Opa Vogt hat wirklich funktioniert!",
+      "pt": "Primeiro lugar! O truque do vovô Vogt funcionou mesmo!"
+    },
+    {
+      "id": "mia-1o8nh70",
+      "file": "mia-1o8nh70.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c3",
+      "de": "Zweiter Platz! Nächstes Jahr gewinnen wir, ganz bestimmt!",
+      "pt": "Segundo lugar! Ano que vem a gente ganha, com certeza!"
+    },
+    {
+      "id": "joris-1bn2w5v",
+      "file": "joris-1bn2w5v.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c3",
+      "de": "Das Rennen war toll! Aber jetzt muss ich weiter, so ist die Walz.",
+      "pt": "A corrida foi ótima! Mas agora tenho que seguir, a Walz é assim."
+    },
+    {
+      "id": "joris-msl1x8",
+      "file": "joris-msl1x8.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c3",
+      "de": "Mein nächster Halt ist Straßburg, auf der anderen Seite vom Rhein.",
+      "pt": "Minha próxima parada é Estrasburgo, do outro lado do Reno."
+    },
+    {
+      "id": "joris-1acj318",
+      "file": "joris-1acj318.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c3",
+      "de": "Leider nicht. Auf der Walz darf man nirgends zu lange bleiben.",
+      "pt": "Infelizmente não. Na Walz não se pode ficar muito tempo em lugar nenhum."
+    },
+    {
+      "id": "joris-1xxb98c",
+      "file": "joris-1xxb98c.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c3",
+      "de": "Eine Empfehlung für Henri, einen Meister in Straßburg. Sie ist für dich!",
+      "pt": "Uma recomendação para o Henri, um mestre em Estrasburgo. É para você!"
+    },
+    {
+      "id": "joris-o296l",
+      "file": "joris-o296l.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c3",
+      "de": "Danke! Nimm den Brief mit, Henri wird dir helfen. Bis bald!",
+      "pt": "Obrigado! Leve a carta, o Henri vai te ajudar. Até logo!"
     },
     {
       "id": "lena-1ge8mf3",
