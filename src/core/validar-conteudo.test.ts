@@ -49,7 +49,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const st = res.cities.find(c => c.cityId === 'strasbourg')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(7) // Frau Hug + Lena + capítulo 1 de Mia, Hoffmann, Yilmaz, Meier e Joris
+    expect(fr!.npcsUteis).toBe(10) // Frau Hug + Lena + Mia, Hoffmann, Yilmaz, Meier, Joris, Sommer, Lenz e Seidel
     expect(fr!.figurantes).toBe(2) // Jonas + Passante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
