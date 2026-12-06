@@ -7,7 +7,7 @@
 //                                                  o que reusar, o que pedir e o que falta do núcleo de frequência
 import { readFileSync, existsSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
-import { DOSE_BROTO, DOSE_FIRME, PORQUE, duplicadas, lacunas, lerFreq, lerLemas, mapa, regua, resumo } from '../src/core/lexico.ts'
+import { DOSE_BROTO, DOSE_FIRME, ESTREIA_MIN, PORQUE, duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, regua, resumo } from '../src/core/lexico.ts'
 import { revSemPalavra } from '../src/core/rev.ts'
 import { LEVELS } from '../src/core/types.ts'
 
@@ -77,9 +77,16 @@ const repetidas = cidades.flatMap(c => duplicadas(c).map(d => `${c.id}: ${d}`))
 if (repetidas.length) { console.log(`\nLexicon com entradas repetidas (junte numa só):`); for (const r of repetidas) console.log(`  ${r}`) }
 const orfas = cidades.flatMap(c => revSemPalavra(c).map(f => `${c.id}: ${f}`))
 if (orfas.length) { console.log(`\nFlag rev: sem palavra no lexicon (confira a grafia ou crie a entrada):`); for (const r of orfas) console.log(`  ${r}`) }
+const curtas = estreiasCurtas(cidades, base)
+if (curtas.length) {
+  console.log(`\nPalavra nova com menos de ${ESTREIA_MIN} aparições no nível (uma vez só quase não fica):`)
+  for (const e of curtas) console.log(`  ${e.cidade} ${e.nivel} · ${e.palavra}: ${e.aparicoes}`)
+  console.log('  → repita em outra fala, numa resposta, num balão (`barks`) ou numa fala de volta (`rev:`); se a palavra não é alvo, troque por uma comum.')
+  console.log('  → exceção consciente: scripts/dados/regua-base.json › sementesAceitas, com motivo.')
+}
 const novos = regua(cidades, freqs, base, !tudo)
 console.log(novos.length ? `\n${tudo ? 'Achados (antigos e novos)' : 'Nós novos fora da régua'}: ${novos.length}` : '\nNós novos: dentro da régua.')
 mostra(novos)
 if (novos.length && !tudo) console.log('Exceção consciente: uma linha em scripts/dados/regua-base.json › excecoes, com motivo.')
 console.log('Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).')
-process.exitCode = (novos.length && !tudo) || repetidas.length || orfas.length ? 1 : 0
+process.exitCode = (novos.length && !tudo) || repetidas.length || orfas.length || curtas.length ? 1 : 0

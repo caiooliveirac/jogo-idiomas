@@ -17,6 +17,10 @@ export interface Base {
   /** Nomes próprios por idioma (pessoas, ruas, marcas): não contam como palavra rara. */
   nomes: Record<string, string[]>
   excecoes: Excecao[]
+  /** Palavras-alvo que já existiam em 06/12/2026: a regra da estreia só vale para as que vierem depois. */
+  palavrasAntigas?: Record<string, string[]>
+  /** Palavra nova que pode aparecer menos de 3 vezes, com motivo (ex.: nome de doce que só a placa mostra). */
+  sementesAceitas?: { cidade: string; palavra: string; motivo: string }[]
 }
 
 /** Tetos por nível. Régua de autoria calibrada no conteúdo de 06/12, não limiar científico. */
@@ -181,6 +185,8 @@ export interface PalavraMapa {
   expressao: boolean
   /** Falas do nível em que o jogador lê/ouve a palavra (diálogo + balões). */
   encontros: number
+  /** Respostas visíveis do jogador que trazem a palavra (também são leitura). */
+  escolhas: number
   cenas: string[]
   vozes: number
   /** Aparece numa resposta que o jogador pode escolher. */
@@ -225,6 +231,7 @@ export function mapa(c: CityContent, nivel: Level, freq: Freq): PalavraMapa[] {
       parecida: parecida(w.de, w.pt),
       expressao: principal.length > 1,
       encontros: falas.length,
+      escolhas: Object.values(c.dialog[nivel] ?? {}).reduce((n, node) => n + node.choices.filter(ch => tem(re, ch.de)).length, 0),
       cenas: todas.filter(cena => cena.falas.some(l => tem(re, l.de)) || cena.ditas.some(d => tem(re, d))).map(cena => cena.no),
       vozes: new Set(falas.map(l => l.who)).size,
       dita: todas.some(cena => cena.ditas.some(d => tem(re, d))),
@@ -267,5 +274,27 @@ export function duplicadas(c: CityContent): string[] {
     if (a.w.de === b.w.de) out.push(`"${a.w.de}" aparece duas vezes`)
     else if (cabecas(b.w).some(h => tem(a.re, h)) && cabecas(a.w).some(h => tem(b.re, h))) out.push(`"${a.w.de}" e "${b.w.de}" casam a mesma palavra`)
   }))
+  return out
+}
+
+/** Mínimo de aparições (falas + respostas visíveis) para uma palavra-alvo nova estrear num nível. */
+export const ESTREIA_MIN = DOSE_BROTO
+export interface Estreia { cidade: string; nivel: Level; palavra: string; aparicoes: number }
+
+/**
+ * Palavras-alvo novas que estreiam com menos de `ESTREIA_MIN` aparições num nível em que são usadas.
+ * Uma aparição só quase não deixa rastro; repetir na estreia é o que o capítulo pode fazer hoje pelo de amanhã.
+ */
+export function estreiasCurtas(cidades: CityContent[], base: Base): Estreia[] {
+  const out: Estreia[] = []
+  for (const c of cidades) {
+    const antigas = base.palavrasAntigas?.[c.id]
+    if (!antigas) continue
+    const livres = new Set([...antigas, ...(base.sementesAceitas ?? []).filter(s => s.cidade === c.id).map(s => s.palavra)])
+    for (const nivel of LEVELS) for (const p of mapa(c, nivel, new Map())) {
+      const aparicoes = p.encontros + p.escolhas
+      if (!livres.has(p.palavra) && aparicoes < ESTREIA_MIN) out.push({ cidade: c.id, nivel, palavra: p.palavra, aparicoes })
+    }
+  }
   return out
 }

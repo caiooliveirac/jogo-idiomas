@@ -37,7 +37,7 @@ const runs = video
   ? [{ name: 'desktop', level: 'B1', ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'celular', level: 'A2', mobile: true, ctx: { ...devices['iPhone 13'] } }]
   : [{ name: 'desktop-A1', level: 'A1', checkVocab: true, ctx: { viewport: { width: 1280, height: 720 } } },
-     { name: 'desktop-A2', level: 'A2', ctx: { viewport: { width: 1280, height: 720 } } },
+     { name: 'desktop-A2', level: 'A2', checkVocab: true, ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'desktop-B1', level: 'B1', checkVocab: true, ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'celular-B1', level: 'B1', mobile: true, checkVocab: true, ctx: { ...devices['iPhone 13'] } },
      { name: 'strasbourg-A2', level: 'A2', city: 'strasbourg', ctx: { viewport: { width: 1280, height: 720 } } }]
@@ -100,6 +100,16 @@ for (const r of runs) {
       })
       if (!lookup.panel || !lookup.sameStore || lookup.profile.demonstrado !== 0 || lookup.profile.exposicao < 1) {
         errors.push('consulta do painel não usou evidência assistida do núcleo')
+      }
+      // Palpite antes da tradução (P-41): A2 escolhe um sentido; B1 pula pelo botão de revelar, como antes.
+      if (r.level !== 'A1') {
+        const palpites = panel.locator('[data-vocab-action="guess"]')
+        if (await palpites.count() !== 3) errors.push(`${r.level} deveria oferecer três palpites antes da tradução`)
+        else if (await panel.locator('.vocab-pt').count() !== 0) errors.push('tradução visível antes do palpite')
+        else if (r.level === 'A2') {
+          await palpites.first().click()
+          if (await panel.locator('.vocab-palpite-certo, .vocab-palpite-quase').count() !== 1) errors.push('palpite sem veredito')
+        }
       }
       if (r.level === 'B1') {
         const reveal = panel.locator('[data-vocab-action="reveal"]')

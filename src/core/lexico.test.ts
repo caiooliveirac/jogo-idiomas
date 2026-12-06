@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
-import { duplicadas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, type Base, type Freq } from './lexico.ts'
+import { duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, type Base, type Freq } from './lexico.ts'
 import type { CityContent, Dialog } from './types.ts'
 import { revSemPalavra } from './rev.ts'
 
@@ -58,6 +58,8 @@ describe('régua de autoria', () => {
     for (const e of base.excecoes) expect(e.motivo.length, `exceção sem motivo: ${e.no}`).toBeGreaterThan(10)
     expect(cidades.flatMap(c => duplicadas(c).map(d => `${c.id}: ${d}`)), 'junte as entradas repetidas do lexicon numa só').toEqual([])
     expect(cidades.flatMap(c => revSemPalavra(c).map(f => `${c.id}: ${f}`)), 'flag rev: precisa de uma palavra do lexicon').toEqual([])
+    expect(estreiasCurtas(cidades, base).map(e => `${e.cidade} ${e.nivel} · ${e.palavra}: ${e.aparicoes} aparição(ões)`), 'palavra nova estreia com 3 aparições no nível: rode `npm run lexico`').toEqual([])
+    for (const s of base.sementesAceitas ?? []) expect(s.motivo.length, `semente aceita sem motivo: ${s.palavra}`).toBeGreaterThan(10)
   })
 })
 
@@ -70,7 +72,15 @@ describe('mapa de vocabulário', () => {
     const m = mapa(cidade(tres), 'A1', freq)
     expect(m.map(p => p.palavra)).toEqual(['der Zimt', 'das Boot'])
     expect(m[1]).toMatchObject({ encontros: 4, vozes: 2, dita: true, pedida: true, volta: false, dose: 'broto', posto: 900, cenas: ['a', 'b', 'c'] })
-    expect(m[0]).toMatchObject({ encontros: 1, dita: false, pedida: false, dose: 'semente', posto: undefined })
+    expect(m[0]).toMatchObject({ encontros: 1, escolhas: 0, dita: false, pedida: false, dose: 'semente', posto: undefined })
+  })
+  it('palavra nova precisa estrear com 3 aparições no nível; antiga e exceção com motivo ficam de fora', () => {
+    const c = cidade(tres)
+    expect(estreiasCurtas([c], vazio)).toEqual([])
+    const base: Base = { ...vazio, palavrasAntigas: { t: ['das Boot'] } }
+    expect(estreiasCurtas([c], base)).toEqual([{ cidade: 't', nivel: 'A1', palavra: 'der Zimt', aparicoes: 1 }])
+    expect(estreiasCurtas([c], { ...base, sementesAceitas: [{ cidade: 't', palavra: 'der Zimt', motivo: 'só no cardápio' }] })).toEqual([])
+    expect(estreiasCurtas([c], { ...vazio, palavrasAntigas: { t: ['der Zimt'] } })).toEqual([])
   })
   it('reconhece palavra parecida com o português sem confundir artigo com começo de palavra', () => {
     expect(parecida('la musique', 'a música')).toBe(true)
