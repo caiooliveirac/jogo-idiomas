@@ -427,7 +427,7 @@ export const freiburg: CityContent = {
     { de: 'der Schlüssel', pt: 'a chave', re: 'Schlüssel' },
     { de: 'die Traube', pt: 'o cacho de uva', re: 'Traube' },
   ],
-  helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
+  helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.', bye: 'Tschüss, bis später!', byePt: 'Tchau, até mais!' },
   shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
   eventRewards: {
     lenda: { collect: 'lenda-baechle', xp: 5 },

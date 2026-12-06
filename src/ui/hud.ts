@@ -1,6 +1,6 @@
 // Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
-import { activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
+import { aceitarConvite, encerrarConversa, activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeInterior, interiorLabels, nearbyInteriorAction, nearbyPortal,
@@ -285,11 +285,16 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
     const sk = g.rpg.skills.find(k => k.id === c.skill)
     return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
   }).join('')
-  return `<div class="falas">${lines}</div>
+  const bye = g.city.helpers.bye
+  const sair = bye
+    ? `<button type="button" class="escolha despedida" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}">${esc(bye)}</span><small>sair da conversa</small></button>`
+    : ''
+  return `<button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
+    <div class="falas">${lines}</div>
     ${motifsHtml}
     <div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
-    <div class="escolhas">${choices}${locked}</div>
+    <div class="escolhas">${choices}${locked}${sair}</div>
     ${choiceVocab}
     <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
 }
@@ -304,6 +309,8 @@ export interface HudPedagogyHooks {
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
   onOpenOrder?: (match: NearbyOrderMatch) => void
+  /** jogador saiu da conversa (✕, despedida) */
+  onSairConversa?: () => void
   onEnterInterior?: (portal: NearbyPortalMatch) => void
   onInteriorAction?: (action: NearbyInteriorAction) => void
   onExitInterior?: () => void
@@ -344,6 +351,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     if (catchable(ref.current)) { grab(ref.current); return }
     const g = ref.current
     if (g.state.phase !== 'explorar') return
+    if (aceitarConvite(g)) return
     if (activeInterior(g)) {
       if (activeInteriorAct) ped?.onInteriorAction?.(activeInteriorAct)
       return
@@ -431,6 +439,13 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       b.hidden = true
       ;(b.nextElementSibling as HTMLElement).hidden = false
       useGloss(g)
+    })
+
+    box.querySelectorAll<HTMLButtonElement>('[data-sair]').forEach(b => b.onclick = () => {
+      if (ref.current !== g || s.phase !== 'dialogo') return
+      stopAudio()
+      encerrarConversa(g)
+      ped?.onSairConversa?.()
     })
 
     box.querySelectorAll<HTMLButtonElement>('.escolha[data-c]').forEach(b => b.onclick = () => {
@@ -552,6 +567,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         gl.forEach(b => b.click())
         return gl.length > 0
       }
+      if (k === 'escape' || k === '0') return clicar('.dialogo-fechar')
       if (k === 'enter') { const i = box.querySelector<HTMLInputElement>('.livre input'); i?.focus(); return Boolean(i) }
       return false
     },
@@ -588,8 +604,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       activeNearbyPortal = nearPortal
       activeNearbyOrder = nearOrder
       const btn = $('#acao')
-      btn.hidden = !c && !nearAct && !nearPortal && !nearOrder
+      const convite = !c && s.phase === 'explorar' ? s.convite : null
+      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder
+      btn.classList?.toggle('falar', Boolean(convite))
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
+      else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
       else if (nearAct) btn.textContent = nearAct.label
       else if (nearPortal) btn.textContent = nearPortal.label
       else if (nearOrder) btn.textContent = nearOrder.actionLabel

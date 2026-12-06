@@ -4,7 +4,7 @@ import { baseDoRelogio } from './core/tempo.ts'
 import { world } from './content/world.ts'
 import { ORDERS } from './content/encomendas/index.ts'
 import { stationPanel } from './ui/trem.ts'
-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, type Game } from './core/game.ts'
+import { aceitarConvite, encerrarConversa, consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, type Game } from './core/game.ts'
 import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
   revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
@@ -459,6 +459,7 @@ function start(level: Level) {
       relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
       ultimaSessao: bot ? undefined : saved.ultimaSessao,
       now: Date.now(),
+      convite: !bot,
     },
     rpg,
   )
@@ -502,7 +503,12 @@ else {
   })
 }
 
-bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
+bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => {
+  const g = ref.current!
+  // tocar no chão no meio da conversa = sair dela e ir até lá
+  if (!bot && encerrarConversa(g)) stopAudio()
+  setTarget(g, p)
+})
 const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
 const painel = createPainel({
   getGame: () => ref.current,
@@ -521,7 +527,8 @@ const painel = createPainel({
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    // Esc fecha o que estiver aberto; sem nada aberto, abre o caderno (menu)
+    // Esc fecha o que estiver aberto (inclusive a conversa); sem nada aberto, abre o caderno (menu)
+    if (!overlayOpen() && ref.current && encerrarConversa(ref.current)) { stopAudio(); keys.clear(); return }
     const havia = overlayOpen()
     painel.fechar()
     if (!havia && ref.current && ref.current.state.phase === 'explorar') painel.abrirMenu()
@@ -544,7 +551,7 @@ addEventListener('keydown', e => {
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
     if (e.repeat) return
     const g = ref.current
-    if (!grab(g)) {
+    if (!grab(g) && !aceitarConvite(g)) {
       if (e.key === ' ' && !activeInterior(g) && acoesH.pilotando()) {
         acoesH.tecla(' ', g)
       } else if (g.state.phase === 'explorar') {
@@ -602,6 +609,7 @@ function frame(now: number) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
+      if ((dx || dz) && !bot && g.state.phase === 'dialogo' && !overlayOpen() && encerrarConversa(g)) stopAudio()
       if ((dx || dz) && !acoesH.pilotando()) nudge(g, view.movement(dx, -dz), dt)
       acoesH.passo(g, dt)
       if (bot && !vocabCtrl.isOpen()) {
