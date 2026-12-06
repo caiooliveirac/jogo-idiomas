@@ -1243,6 +1243,46 @@
       "pt": "Sem problema. Até amanhã!"
     },
     {
+      "id": "hug-1rrplrs",
+      "file": "hug-1rrplrs.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "hug-668tve",
+      "file": "hug-668tve.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Was brauchen Sie für die Brezel?",
+      "pt": "O pretzel ainda está quente. Do que você precisa para levar?"
+    },
+    {
+      "id": "hug-1l06f8s",
+      "file": "hug-1l06f8s.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Ein Boot? Nein! Für die Brezel!",
+      "pt": "Um barco? Não! Algo para o pretzel."
+    },
+    {
+      "id": "hug-1fvlqjt",
+      "file": "hug-1fvlqjt.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Richtig, eine Tüte! Bis morgen!",
+      "pt": "Isso, um saquinho! Até amanhã!"
+    },
+    {
+      "id": "hug-j7ul3b",
+      "file": "hug-j7ul3b.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_ohne",
+      "de": "Kein Problem: eine Tüte! Bis morgen!",
+      "pt": "Sem problema: um saquinho! Até amanhã!"
+    },
+    {
       "id": "vogt-159cezi",
       "file": "vogt-159cezi.mp3",
       "voice": "vogt",
@@ -3857,6 +3897,46 @@
       "scene": "A2 hug_dia",
       "de": "Oh, heute einmal etwas Süßes! Bitte schön.",
       "pt": "Ah, hoje algo doce! Aqui está."
+    },
+    {
+      "id": "hug-wsgo7d",
+      "file": "hug-wsgo7d.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "hug-wu35ua",
+      "file": "hug-wu35ua.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Die Brezel ist noch warm. Was brauchen Sie dafür?",
+      "pt": "O pretzel ainda está quente. Do que você precisa para levar?"
+    },
+    {
+      "id": "hug-19zee7d",
+      "file": "hug-19zee7d.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Ein Boot? Nein, nein! Etwas für die Brezel.",
+      "pt": "Um barco? Não! Algo para o pretzel."
+    },
+    {
+      "id": "hug-11lv0mf",
+      "file": "hug-11lv0mf.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Richtig, eine Tüte! Bitte schön, bis morgen!",
+      "pt": "Isso, um saquinho! Até amanhã!"
+    },
+    {
+      "id": "hug-118ohm9",
+      "file": "hug-118ohm9.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_ohne",
+      "de": "Kein Problem: Sie brauchen eine Tüte. Bis morgen!",
+      "pt": "Sem problema: um saquinho! Até amanhã!"
     },
     {
       "id": "vogt-12y12k2",

@@ -1,6 +1,6 @@
 // Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
-import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
+import { activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeInterior, interiorLabels, nearbyInteriorAction, nearbyPortal,
@@ -207,7 +207,7 @@ function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
  */
 export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
-  const gloss = g.city.tuning[s.level].gloss
+  const gloss = glossAgora(g)
   const names = g.city.speakers
   const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}">
       <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}">${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
@@ -297,7 +297,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   function renderDialog(g: Game) {
     cleanupMotifUi()
     const s = g.state
-    const gloss = g.city.tuning[s.level].gloss
+    const gloss = glossAgora(g)
     const cs = visibleChoices(g)
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g, currentMotifState())
