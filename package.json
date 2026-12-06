@@ -10,7 +10,8 @@
     "check": "tsc -p . && vitest run && node scripts/peso.mjs",
     "smoke": "node scripts/smoke.mjs",
     "video": "node scripts/smoke.mjs --video",
-    "peso": "node scripts/peso.mjs"
+    "peso": "node scripts/peso.mjs",
+    "turista": "node scripts/turista.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
