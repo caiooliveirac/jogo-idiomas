@@ -116,6 +116,7 @@ export function matchIntent(query: string, cityId?: string): CanonicalIntent | n
   if (!folded) return null
   const qTokens = tokens(query)
   if (!qTokens.length) return null
+  const qSet = new Set(qTokens)
 
   let best: CanonicalIntent | null = null
   let bestScore = 0
@@ -126,14 +127,20 @@ export function matchIntent(query: string, cityId?: string): CanonicalIntent | n
     for (const kw of intent.keywords) {
       const fkw = foldQuery(kw)
       if (!fkw) continue
-      if (folded.includes(fkw)) score += fkw.length >= 5 ? 3 : 2
-      else if (qTokens.some(t => t === fkw || (t.length >= 4 && (t.startsWith(fkw.slice(0, 4)) || fkw.startsWith(t.slice(0, 4)))))) {
-        score += 1.5
+      if (fkw.includes(' ')) {
+        if (` ${folded} `.includes(` ${fkw} `)) score += 4
+      } else if (qSet.has(fkw)) {
+        score += 3
+      } else if (
+        fkw.length >= 5 &&
+        qTokens.some(t => t.length >= 5 && (t.startsWith(fkw) || fkw.startsWith(t) || t.slice(0, 5) === fkw.slice(0, 5)))
+      ) {
+        score += 2
       }
     }
-    const qWords = tokens(intent.question)
+    const qWords = new Set(tokens(intent.question))
     for (const t of qTokens) {
-      if (qWords.includes(t)) score += 1
+      if (qWords.has(t)) score += 1.2
     }
     if (score > 0 && cityId && intent.city === cityId) score += 0.6
     if (score > bestScore) {
@@ -142,7 +149,7 @@ export function matchIntent(query: string, cityId?: string): CanonicalIntent | n
     }
   }
 
-  return bestScore >= 2 ? best : null
+  return bestScore >= 3 ? best : null
 }
 
 /** Consulta do Guia/FAQ flutuante sobre a mesma base canônica usada pelos NPCs. */
