@@ -130,7 +130,7 @@ it('quadro de escolha livre lista todos os NPCs simultâneos com status, afinida
   g.state.activeNpcFocus = 'jonas'
 
   const statuses = cityNpcStatuses(g)
-  expect(statuses.map(s => s.npcId)).toEqual(['lena', 'hug', 'jonas', 'hanna', 'opa', 'klara', 'lukas', 'weber'])
+  expect(statuses.map(s => s.npcId)).toEqual(['lena', 'hug', 'mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'jonas', 'hanna', 'opa', 'klara', 'lukas', 'weber'])
   const html = renderForecastCard({
     challenge: challengeById('freiburg-jonas-versao')!,
     level: 'A2',
@@ -158,8 +158,8 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () 
     const allHtml = renderCityBoardHtml({ game: g, filterMode: 'todos' })
     const optionMatches = allHtml.match(/class="quadro-opcao /g) ?? []
     expect(optionMatches.length).toBeGreaterThanOrEqual(7)
-    expect(allHtml).toContain('8 opções abertas agora')
-    expect(allHtml).toContain('Todos (8)')
+    expect(allHtml).toContain('16 opções abertas agora')
+    expect(allHtml).toContain('Todos (16)')
     expect(allHtml).toContain('Por interesse')
     expect(allHtml).toContain('Por habilidade')
     expect(allHtml).toContain('Por NPC')

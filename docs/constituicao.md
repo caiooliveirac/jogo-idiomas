@@ -28,12 +28,12 @@ Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14`
 | Vocabulário único por idioma sem SRS paralelo (`#1`/`#10`, PR `#12`) | **Parcial** | [`vocab.ts`](../src/core/vocab.ts), [`ui/vocab.ts`](../src/ui/vocab.ts); seleção em qualquer texto e FSRS pendentes |
 | Modalidade honesta (barco textual, escrita ≠ fala, ajuda = exposição) (`#1`, `#4` adendos) | **Feito** | [`desafios.ts`](../src/content/desafios.ts), [`validar-conteudo.ts`](../src/core/validar-conteudo.ts), `validar-conteudo.test.ts › bloqueia desafio de escuta sem .mp3 real e aprova quando todos os .mp3 existem` |
 | Validador de quests/cidades/custos/orçamento no `check` (`#14`, `#16`) | **Feito** | [`validar-conteudo.ts`](../src/core/validar-conteudo.ts), [`validar-entrega.mjs`](../scripts/validar-entrega.mjs), [`peso.mjs`](../scripts/peso.mjs) |
-| Escolha livre e motor de storylets (#1/#4/#21) | **Parcial** | #44: 8 opções Freiburg, 4 Strasbourg, rotas e save/reload provados; barco/corrida legados no core |
+| Escolha livre e motor de storylets (#1/#4/#21) | **Parcial** | #21 + #143/#144: 16 opções Freiburg, 4 Strasbourg, capítulos e storylets coexistem; barco/corrida legados no core |
 | Profissões e viagem por pista (#1/#4) | **Parcial** | #44: avaliar, negociar, fabricar, investigar, ida/volta real; troca/transporte específicos pendentes |
 | NPCs fora de missão + base canônica + FAQ (#7) | **Feito** | #44: 22 intenções, 13 perfis, diário persistente e encaminhamentos testados |
-| Cidade portável, densidade 12–16 NPCs e 30–60 FPS mobile (#8) | **Parcial** | #44: portabilidade provada, 9/4 úteis; densidade e benchmark 4/8/12 pendentes |
+| Cidade portável, densidade 12–16 NPCs e 30–60 FPS mobile (#8) | **Parcial** | #21: portabilidade provada, 17/4 úteis; densidade e benchmark 4/8/12 pendentes |
 | Agenda e inventário (#4) | **Parcial** | #44: procedência, receita e recado reais; agenda 30 dias e reparo do Schiffle pendentes |
-| Áudio pré-gravado sem API paga em runtime (`#14`, `jogo-vozes`) | **Parcial** | Zero API paga em `src/`; `public/voz/` tem 1/553 clipes do mundo (manifesto atualizado) (`hug-zjgggl.mp3`); auditar legado `idiomas` |
+| Áudio pré-gravado sem API paga em runtime (`#14`, `jogo-vozes`) | **Parcial** | Zero API paga em `src/`; `public/voz/` tem 1/784 clipes do mundo (manifesto atualizado) (`hug-zjgggl.mp3`); auditar legado `idiomas` |
 
 ## 4. Próximas entregas jogáveis (ordem)
 1. **Revisão humana no preview:** #115 auditou escolha livre, diário, ida/volta, bis musical e save; aprovar #7.

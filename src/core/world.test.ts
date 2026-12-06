@@ -268,14 +268,14 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
     const fb = metrics.freiburg
     expect(fb.idioma).toBe('de')
-    expect(fb.npcsUteis).toBe(9)
-    expect(fb.figurantes).toBe(6) // Flanierer + Mia, Hoffmann, Yilmaz, Meier e Joris (só presença e gestos)
+    expect(fb.npcsUteis).toBe(17)
+    expect(fb.figurantes).toBe(1) // Flanierer
     expect(fb.locaisNomeados).toBeGreaterThanOrEqual(6)
     expect(fb.desafios).toBeGreaterThanOrEqual(7)
     expect(fb.opcoesSimultaneas).toBeGreaterThanOrEqual(7)
     expect(fb.referenciaRegra9.npcsUteis.min).toBe(DENSITY_REF_RULE_9.npcsUteis.min)
     expect(fb.referenciaRegra9.npcsUteis.max).toBe(DENSITY_REF_RULE_9.npcsUteis.max)
-    expect(fb.referenciaRegra9.figurantes.status).toBe('acima')
+    expect(fb.referenciaRegra9.figurantes.status).toBe('abaixo')
     expect(['na-faixa', 'acima']).toContain(fb.referenciaRegra9.locaisNomeados.status)
 
     const sx = metrics.strasbourg

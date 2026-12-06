@@ -1,5 +1,6 @@
 // Extensão do contrato #14 para as situações declarativas entregues na #21.
 // Pura: o teste/CLI fornece o mundo, o catálogo, a base de conhecimento e os nomes de MP3 reais.
+import { RELOGIO_FLAGS } from './relogio.ts'
 import { LEVELS, type Choice, type Dialog, type Effect, type FlagCond, type Level } from './types.ts'
 import { isBlocked } from './map.ts'
 import { clipId } from './clip.ts'
@@ -29,7 +30,7 @@ export function worldProducedFlags(
   professions: ProfessionCatalog = DEFAULT_PROFESSION_CATALOG,
   extra: Iterable<string> = [],
 ): Record<string, Set<string>> {
-  const external = [...extra]
+  const external = [...extra, ...RELOGIO_FLAGS]
   const result: Record<string, Set<string>> = Object.fromEntries(Object.entries(world.cities).map(([id, { content }]) =>
     [id, new Set([...external, ...(content.lostItem ? boatFlags : []), ...(content.barks[level].lenda || content.eventRewards?.lenda ? ['lenda'] : [])])]))
   let before = -1
@@ -62,7 +63,10 @@ export function worldProducedFlags(
           for (const st of stories) if (st.conditions?.ifFlags?.every(f => possible(known, f)) ?? true) {
             entries.push({ node: st.entryNode, done: npc.done })
           }
-        } else if (npc.node && possible(known, npc.if)) entries.push({ node: npc.node, done: npc.done })
+        } else if (possible(known, npc.if)) {
+          if (npc.node) entries.push({ node: npc.node, done: npc.done })
+          for (const cap of npc.capitulos ?? []) if (possible(known, cap.if)) entries.push({ node: cap.node, done: cap.done })
+        }
       }
       for (const sp of content.spots ?? []) {
         for (const e of sp.entries) {

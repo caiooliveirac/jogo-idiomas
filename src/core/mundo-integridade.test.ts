@@ -231,7 +231,7 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
       expect(fact(`${id}:vocabulario-ajuda`)).toMatchObject(world.cities[id].content.helpers)
     }
     const metrics = cityDensityMetrics(world)
-    expect(metrics.freiburg).toMatchObject({ npcsUteis: 9, opcoesSimultaneas: 8 })
+    expect(metrics.freiburg).toMatchObject({ npcsUteis: 17, opcoesSimultaneas: 16 })
     expect(metrics.strasbourg).toMatchObject({ npcsUteis: 4, opcoesSimultaneas: 4 })
   })
 })

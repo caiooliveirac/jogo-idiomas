@@ -22,6 +22,20 @@ describe('mapa de consequências', () => {
     expect(semConsequencia(mapa).map(f => f.flag)).toContain('escolha:orfa')
     expect(semOrigem(mapa).map(f => f.flag)).toContain('condicao:sem-origem')
   })
+  it('a pista do Jonas tem consequência: o Herr Hoffmann reage (enredo de 06/12)', () => {
+    const mapa = mapaConsequencias(cidades)
+    expect(semConsequencia(mapa).map(f => f.flag)).not.toContain('pista:jonas')
+    expect(mapa.find(f => f.flag === 'pista:jonas')?.reage.some(u => u.quem === 'hoffmann')).toBe(true)
+  })
+  it('fios cruzados: o que um morador grava, outro lembra', () => {
+    const mapa = mapaConsequencias(cidades)
+    const quem = (flag: string) => new Set(mapa.find(f => f.flag === flag)?.reage.map(u => u.quem))
+    expect(quem('wanderbuch')).toEqual(new Set(['meier', 'mia']))
+    expect(quem('joris:sucht').has('yilmaz')).toBe(true)
+    expect(quem('pao:boato').size).toBeGreaterThan(0)
+    expect(quem('pista:schieber').has('mia')).toBe(true)
+    expect(quem('mia:holz').has('joris')).toBe(true)
+  })
 
   it('verifica consequência real de pista:jonas no mundo combinado (lena grava → kind reage em A1/A2/B1)', () => {
     const mapa = mapaConsequencias(cidades)

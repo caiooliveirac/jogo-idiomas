@@ -123,5 +123,9 @@ export const rpg: RpgCatalog = {
       utility: 'Lembrança da entrega correta.',
       routes: ['Retorno da encomenda da Bäckerei Hug'],
     },
+    { id: 'wanderbuch', name: 'Wanderbuch', pt: 'caderno de viagem (carimbos dos mestres)', kind: 'lembranca' },
+    { id: 'wanderbuch-stempel-sommer', name: 'Stempel · Frau Sommer', pt: 'carimbo da Frau Sommer no caderno', kind: 'lembranca' },
+    { id: 'notiz-lenz', name: 'Notiz von Dr. Lenz', pt: 'anotação do Dr. Lenz: a Brezel medida no Münster', kind: 'lembranca' },
+    { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
   ],
 }

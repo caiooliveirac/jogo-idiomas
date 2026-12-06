@@ -52,7 +52,7 @@ describe('revisão #44: escolhas reais e persistência #18', () => {
   for (const level of LEVELS) {
     it(`${level}: todos os moradores podem ser a primeira escolha e o percurso não força Lena`, () => {
       const ids = cityNpcStatuses(start(level)).map(n => n.npcId)
-      expect(ids).toHaveLength(8)
+      expect(ids).toHaveLength(16)
       for (const id of ids) {
         const g = start(level)
         expect(g.state.activeNpcFocus).toBeNull()
@@ -72,7 +72,7 @@ describe('revisão #44: escolhas reais e persistência #18', () => {
       }
     })
 
-    it(`${level}: atravessa Freiburg visitando os 8 moradores em ordens opostas`, () => {
+    it(`${level}: atravessa Freiburg visitando os 16 moradores em ordens opostas`, () => {
       const ids = cityNpcStatuses(start(level)).map(n => n.npcId)
       for (const order of [ids, [...ids].reverse()]) {
         const g = start(level)

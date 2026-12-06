@@ -1,5 +1,6 @@
 // Motor declarativo de situações/storylets e memória por NPC (100% puro: zero DOM/three/áudio/rede).
 // Conteúdo novo entra como pacote JSON mesclado em CityContent, sem `if` por personagem.
+import { relogio } from './relogio.ts'
 import { LEVELS, type Choice, type CityContent, type Dialog, type ExploreSpotDef, type FlagCond, type Level, type LevelTuning, type NpcDef, type Word } from './types.ts'
 import { applyReward, type Hero, type Reward, type RpgCatalog, type RpgEvent } from './rpg.ts'
 import { ASSISTS, type Assist, type ChallengeDef, type Skill } from './pedagogia.ts'
@@ -131,6 +132,8 @@ export interface StoryletStateView {
   npcMemory: Record<string, NpcMemory>
   hero: Hero
   log?: string[]
+  clockBase?: number
+  t?: number
 }
 
 export function emptyNpcMemory(): NpcMemory {
@@ -323,6 +326,10 @@ export function expandClueAliases(city: CityContent, flags: string[]) {
   }
 }
 
+/** Condições do relógio são efêmeras: nunca entram nas flags persistidas. */
+const flagsAtuais = (state: StoryletStateView) => state.clockBase === undefined
+  ? state.flags : [...state.flags, ...relogio(state.clockBase + Math.round((state.t ?? 0) * 1000))]
+
 /** Avalia uma condição declarativa sobre estado, herói e memória do NPC (zero `if` de personagem). */
 export function matchesCondition(
   state: StoryletStateView,
@@ -333,11 +340,12 @@ export function matchesCondition(
   if (!cond?.repeatable && state.completedStorylets.includes(storyletId)) return false
   if (!cond) return true
 
+  const flags = flagsAtuais(state)
   for (const f of cond.ifFlags ?? []) {
-    if (!hasFlag(state.flags, f)) return false
+    if (!hasFlag(flags, f)) return false
   }
   for (const f of cond.notFlags ?? []) {
-    if (state.flags.includes(f)) return false
+    if (flags.includes(f)) return false
   }
 
   const memNpc = cond.affinityNpcId ?? defaultNpcId
@@ -387,6 +395,14 @@ export function resolveNpcStorylet(state: StoryletStateView, city: CityContent, 
   return null
 }
 
+/** Capítulo legado ativo, com o mesmo relógio virtual usado pelas escolhas. */
+export function capituloAtual(state: StoryletStateView, npc: NpcDef): { node: string; done?: string } | null {
+  const flags = flagsAtuais(state)
+  if (!hasFlag(flags, npc.if)) return null
+  if (npc.node && !(npc.done && state.flags.includes(npc.done))) return { node: npc.node, done: npc.done }
+  return npc.capitulos?.find(c => hasFlag(flags, c.if) && !state.flags.includes(c.done)) ?? null
+}
+
 /** Escolhe o nó de diálogo ativo de um NPC (via storylets declarativos ou fallback legado `node`/`done`). */
 export function resolveNpcNode(state: StoryletStateView, city: CityContent, npcId: string): string | null {
   const npcStorylets = storyletsForNpc(city, npcId)
@@ -394,10 +410,8 @@ export function resolveNpcNode(state: StoryletStateView, city: CityContent, npcI
     return resolveNpcStorylet(state, city, npcId)?.entryNode ?? null
   }
   const npc = city.npcs.find(n => n.id === npcId)
-  if (!npc?.node) return null
-  if (npc.done && state.flags.includes(npc.done)) return null
-  if (!hasFlag(state.flags, npc.if)) return null
-  return city.dialog[state.level][npc.node] ? npc.node : null
+  const cap = npc && capituloAtual(state, npc)
+  return cap && city.dialog[state.level][cap.node] ? cap.node : null
 }
 
 /** Custo efetivo de uma escolha em centavos, considerando o ajuste de preço salvo na memória do NPC. */
@@ -482,7 +496,7 @@ export function applyStoryletConsequences(
 
 /** Verdadeiro se o NPC possui qualquer interação (storylets declarativos ou nó legado). */
 export function npcIsInteractive(city: CityContent, npc: NpcDef): boolean {
-  return Boolean(npc.node || npc.storyletIds?.length || city.storylets?.some(st => st.npcId === npc.id))
+  return Boolean(npc.node || npc.capitulos?.length || npc.storyletIds?.length || city.storylets?.some(st => st.npcId === npc.id))
 }
 
 export interface NpcProgressView {
@@ -510,7 +524,9 @@ export function npcProgress(state: StoryletStateView, city: CityContent, npcId: 
   const completedCount = nonRepeatable.filter(s => state.completedStorylets.includes(s.id)).length
   const activeStorylet = resolveNpcStorylet(state, city, npcId)
   const activeNode = resolveNpcNode(state, city, npcId)
-  const legacyDone = Boolean(npc?.done && state.flags.includes(npc.done))
+  const legacyFlags = [npc?.done, ...(npc?.capitulos ?? []).map(c => c.done)].filter((f): f is string => !!f)
+  const legacyCompleted = legacyFlags.filter(f => state.flags.includes(f)).length
+  const legacyDone = legacyFlags.length > 0 && legacyCompleted === legacyFlags.length
   const finishedChallenge = city.challenges?.some(ch => ch.contexto.npc === npcId &&
     ch.contexto.fimFlags?.some(f => state.flags.includes(f)))
   const done = Boolean(legacyDone || finishedChallenge || (nonRepeatable.length > 0 && completedCount >= nonRepeatable.length))
@@ -524,8 +540,8 @@ export function npcProgress(state: StoryletStateView, city: CityContent, npcId: 
     priceDelta: mem?.priceDelta ?? 0,
     tags: [...(mem?.tags ?? [])],
     clues: [...(mem?.clues ?? [])],
-    completed: nonRepeatable.length > 0 ? completedCount : (legacyDone ? 1 : 0),
-    total: nonRepeatable.length > 0 ? nonRepeatable.length : (npc?.node ? 1 : 0),
+    completed: nonRepeatable.length > 0 ? completedCount : legacyCompleted,
+    total: nonRepeatable.length > 0 ? nonRepeatable.length : ((npc?.node ? 1 : 0) + (npc?.capitulos?.length ?? 0)),
     activeStorylet,
     available: Boolean(activeNode),
     done,

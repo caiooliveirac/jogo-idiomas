@@ -6,7 +6,7 @@
 ```markdown
 - Núcleo pedagógico (#1, PR #12): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa só por evidência; sem bloqueio CEFR → `docs/pedagogia.md`.
 - Constituição e validador (05–06/12, #14/#16/#86): raiz `docs/constituicao.md` → 6 contratos, `AGENTS.md` (protocolo comum), `npm run validar` no `check`, check verde → produção automática.
-- #21/#44 + main (#48/#76/#87–#102): 8/4 opções livres, bis do Théo (`estojo-ill`), elenco/casario/marcos/Fischerau 3D, memória única e diário.
+- #21 + main (#48/#137/#142–#144): 16/4 opções livres, capítulos por condição, bis do Théo, memória única, diário, ações do herói e bicicleta.
 ```
 
 ## `inicio.md` (≤ 2 KB)

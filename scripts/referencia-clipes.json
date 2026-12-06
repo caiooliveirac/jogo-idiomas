@@ -811,5 +811,288 @@
     0.007
    ]
   }
+ },
+ "acoes": {
+  "walking_2": {
+   "rostoGraus": 23.1,
+   "pesGraus": 43.7,
+   "separacaoPernas": 0.071,
+   "peMaisBaixoM": [
+    -0.008,
+    0.006
+   ]
+  },
+  "Excited_Walk_M": {
+   "rostoGraus": 70.9,
+   "pesGraus": 112.4,
+   "separacaoPernas": 0.074,
+   "peMaisBaixoM": [
+    -0.002,
+    0.043
+   ]
+  },
+  "Proud_Strut": {
+   "rostoGraus": 22.7,
+   "pesGraus": 67.9,
+   "separacaoPernas": 0.097,
+   "peMaisBaixoM": [
+    -0.003,
+    0.009
+   ]
+  },
+  "Stylish_Walk": {
+   "rostoGraus": 25.5,
+   "pesGraus": 79.2,
+   "separacaoPernas": 0.06,
+   "peMaisBaixoM": [
+    0,
+    0.01
+   ]
+  },
+  "RunFast": {
+   "rostoGraus": 28.7,
+   "pesGraus": 31.8,
+   "separacaoPernas": 0.094,
+   "peMaisBaixoM": [
+    -0.005,
+    0.109
+   ]
+  },
+  "Regular_Jump": {
+   "rostoGraus": 16.2,
+   "pesGraus": 69.4,
+   "separacaoPernas": 0.173,
+   "peMaisBaixoM": [
+    -0.001,
+    0.431
+   ]
+  },
+  "happy_jump_m": {
+   "rostoGraus": 49.3,
+   "pesGraus": 64.1,
+   "separacaoPernas": 0.121,
+   "peMaisBaixoM": [
+    0.001,
+    0.016
+   ]
+  },
+  "Run_and_Jump": {
+   "rostoGraus": 118.9,
+   "pesGraus": 47,
+   "separacaoPernas": 0.094,
+   "peMaisBaixoM": [
+    0.001,
+    0.961
+   ]
+  },
+  "Roll_Dodge": {
+   "rostoGraus": 177.9,
+   "pesGraus": 88.5,
+   "separacaoPernas": 0.03,
+   "peMaisBaixoM": [
+    -0.02,
+    0.42
+   ]
+  },
+  "Run_Jump_and_Roll": {
+   "rostoGraus": 175.5,
+   "pesGraus": 36.8,
+   "separacaoPernas": 0.076,
+   "peMaisBaixoM": [
+    0.002,
+    0.893
+   ]
+  },
+  "Gentlemans_Bow": {
+   "rostoGraus": 102.4,
+   "pesGraus": 35.8,
+   "separacaoPernas": 0.097,
+   "peMaisBaixoM": [
+    0,
+    0.005
+   ]
+  },
+  "Joyful_Dance_with_Hand_Sway": {
+   "rostoGraus": 47.4,
+   "pesGraus": 46.5,
+   "separacaoPernas": 0.118,
+   "peMaisBaixoM": [
+    0,
+    0.001
+   ]
+  },
+  "Hip_Hop_Dance": {
+   "rostoGraus": 28.9,
+   "pesGraus": 45.6,
+   "separacaoPernas": 0.171,
+   "peMaisBaixoM": [
+    -0.002,
+    0.007
+   ]
+  },
+  "Half_Squat_with_Thumb_Up": {
+   "rostoGraus": 86.7,
+   "pesGraus": 44.8,
+   "separacaoPernas": 0.111,
+   "peMaisBaixoM": [
+    -0.006,
+    0.012
+   ]
+  }
+ },
+ "variacoes": {
+  "Idle_3": {
+   "rostoGraus": 20.2,
+   "pesGraus": 32.9,
+   "separacaoPernas": 0.113,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Idle_4": {
+   "rostoGraus": 26.7,
+   "pesGraus": 33.3,
+   "separacaoPernas": 0.105,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Idle_5": {
+   "rostoGraus": 10.9,
+   "pesGraus": 66.9,
+   "separacaoPernas": 0.288,
+   "peMaisBaixoM": [
+    -0.008,
+    -0.007
+   ]
+  },
+  "Idle_6": {
+   "rostoGraus": 27.3,
+   "pesGraus": 57.5,
+   "separacaoPernas": 0.169,
+   "peMaisBaixoM": [
+    -0.001,
+    -0.001
+   ]
+  },
+  "Idle_7": {
+   "rostoGraus": 11.7,
+   "pesGraus": 37.1,
+   "separacaoPernas": 0.148,
+   "peMaisBaixoM": [
+    -0.001,
+    0
+   ]
+  },
+  "Idle_8": {
+   "rostoGraus": 49.7,
+   "pesGraus": 66.4,
+   "separacaoPernas": 0.259,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Idle_9": {
+   "rostoGraus": 24.6,
+   "pesGraus": 38.4,
+   "separacaoPernas": 0.124,
+   "peMaisBaixoM": [
+    0,
+    0.001
+   ]
+  },
+  "Idle_10": {
+   "rostoGraus": 19.4,
+   "pesGraus": 79.1,
+   "separacaoPernas": 0.359,
+   "peMaisBaixoM": [
+    -0.002,
+    -0.001
+   ]
+  },
+  "Idle_11": {
+   "rostoGraus": 19.2,
+   "pesGraus": 34.2,
+   "separacaoPernas": 0.166,
+   "peMaisBaixoM": [
+    0,
+    0
+   ]
+  },
+  "Idle_12": {
+   "rostoGraus": 17.8,
+   "pesGraus": 40.8,
+   "separacaoPernas": 0.105,
+   "peMaisBaixoM": [
+    -0.002,
+    -0.002
+   ]
+  },
+  "Idle_13": {
+   "rostoGraus": 48.7,
+   "pesGraus": 85.8,
+   "separacaoPernas": 0.263,
+   "peMaisBaixoM": [
+    -0.003,
+    0.001
+   ]
+  },
+  "Idle_14": {
+   "rostoGraus": 58.6,
+   "pesGraus": 83.9,
+   "separacaoPernas": 0.183,
+   "peMaisBaixoM": [
+    -0.001,
+    0.011
+   ]
+  },
+  "Idle_15": {
+   "rostoGraus": 41.7,
+   "pesGraus": 45.5,
+   "separacaoPernas": 0.128,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Short_Breathe_and_Look_Around": {
+   "rostoGraus": 25.6,
+   "pesGraus": 33.7,
+   "separacaoPernas": 0.172,
+   "peMaisBaixoM": [
+    0.001,
+    0.002
+   ]
+  },
+  "Walk_Slowly_and_Look_Around": {
+   "rostoGraus": 78.8,
+   "pesGraus": 46.7,
+   "separacaoPernas": 0.084,
+   "peMaisBaixoM": [
+    -0.001,
+    0.011
+   ]
+  },
+  "Walking_Scan_with_Sudden_Look_Back": {
+   "rostoGraus": 133.5,
+   "pesGraus": 85.7,
+   "separacaoPernas": 0.137,
+   "peMaisBaixoM": [
+    -0.001,
+    0.012
+   ]
+  },
+  "Walking_with_Phone": {
+   "rostoGraus": 28,
+   "pesGraus": 60.2,
+   "separacaoPernas": 0.097,
+   "peMaisBaixoM": [
+    -0.007,
+    0.006
+   ]
+  }
  }
 }

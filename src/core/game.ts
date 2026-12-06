@@ -1,5 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { ehRelogio, relogio } from './relogio.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
@@ -16,7 +17,7 @@ import {
 } from './pedagogia.ts'
 import {
   applyStoryletConsequences, cloneNpcMemoryMap, effectiveChoiceCost, emptyNpcMemory, expandClueAliases,
-  normalizeCityProgress, resolveNpcNode, resolveNpcStorylet, type CityProgress as StoryletCityProgress, type NpcMemory,
+  normalizeCityProgress, capituloAtual, resolveNpcNode, resolveNpcStorylet, type CityProgress as StoryletCityProgress, type NpcMemory,
 } from './storylets.ts'
 import { addDiaryEntry, normalizeDiary, resolveDiaryEntry, type DiaryStore } from './diario.ts'
 import { askNpc, CANONICAL_KNOWLEDGE, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
@@ -68,6 +69,10 @@ export interface State {
   closedNear: string | null
   /** Com quem é o diálogo aberto. */
   talking: string | null
+  /** Multiplicador da caminhada vindo das ações do herói (correr, bicicleta: src/core/acao.ts); ausente = 1. */
+  ritmo?: number
+  /** A bicicleta aplica a física no sub-passo da UI; o núcleo não caminha em duplicidade. */
+  pilotando?: boolean
   /** Estação em que o jogador está parado (abre o painel de viagem). */
   atStation: string | null
   bubble: Bubble | null
@@ -265,7 +270,9 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   return g
 }
 
-const hasOne = (s: State, f: string) => (f.startsWith('!') ? !s.flags.includes(f.slice(1)) : s.flags.includes(f))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f))
+const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
+export { capituloAtual } from './storylets.ts'
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
 const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push(f); s.memoryRevision++ } }
@@ -516,6 +523,8 @@ function rememberAttempt(s: State) {
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
+  const chapterNpc = g.city.npcs.find(n => n.id === s.talking)
+  const cap = chapterNpc && capituloAtual(s, chapterNpc)
   // Uma escolha paga não pode criar saldo negativo, nem conceder a recompensa antes de pagar.
   const purchase = choice.effect === 'padaria' && !s.flags.includes('devolvido')
     ? Math.max(0, (g.city.shop?.[s.level]?.[s.flags.find(f => f.startsWith('item:'))?.slice(5) ?? ''] ?? 0) + (s.npcMemory.hug?.priceDelta ?? 0))
@@ -706,8 +715,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     case 'fim': if (!s.freeExplore) s.phase = 'fim'; break
     case 'fechar': break
   }
-  const npc = g.city.npcs.find(n => n.id === near)
-  if (npc?.done && choice.effect) flag(s, npc.done)
+  if (choice.effect && cap?.done) flag(s, cap.done)
 }
 
 /** Resposta com as próprias palavras: casa com a escolha mais parecida (sem IA, custo zero). */
@@ -1021,7 +1029,8 @@ export function triggerProfessionAction(g: Game, actionId: string, npcId: string
 // A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.
 function travelSpeed(g: Game) {
   const s = g.state
-  return s.phase === 'regata' || s.boat === 'fugindo' ? RUN_SPEED : PLAYER_SPEED
+  const base = s.phase === 'regata' || s.boat === 'fugindo' ? RUN_SPEED : PLAYER_SPEED
+  return Math.max(base, PLAYER_SPEED * (s.ritmo ?? 1))
 }
 
 export function nudge(g: Game, dir: Vec, dt: number) {
@@ -1055,7 +1064,7 @@ export function step(g: Game, dt: number) {
   s.t += dt
   if (s.phase !== 'dialogo') s.hugWork += dt
   if (s.bubble && s.t > s.bubble.until) s.bubble = null
-  if (s.target && s.phase !== 'dialogo' && s.phase !== 'fim') {
+  if (s.target && !s.pilotando && s.phase !== 'dialogo' && s.phase !== 'fim') {
     s.player = moveToward(m, s.player, s.target, travelSpeed(g) * dt)
     if (dist(s.player, s.target) < 0.15) s.target = s.route.shift() ?? null
   }
@@ -1268,7 +1277,7 @@ export function objectivePos(g: Game): Vec | null {
   }
   if (s.freeExplore) return null
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => !(n.done && s.flags.includes(n.done)) && resolveNpcNode(s, g.city, n.id) !== null)?.at
+    return g.city.npcs.find(n => resolveNpcNode(s, g.city, n.id) !== null)?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
@@ -1306,7 +1315,7 @@ export function hint(g: Game): string {
     return 'Explore livremente: escolha um morador em Missões ou consulte o Guia.'
   }
   if (!g.city.lostItem) {
-    const pendingNpc = g.city.npcs.some(n => !(n.done && s.flags.includes(n.done)) && resolveNpcNode(s, g.city, n.id) !== null)
+    const pendingNpc = g.city.npcs.some(n => resolveNpcNode(s, g.city, n.id) !== null)
     if (pendingNpc) return g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`

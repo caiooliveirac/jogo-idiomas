@@ -44,7 +44,7 @@ it('estimativa conta meshes, não janelas instanciadas; inclui personagens artic
   expect(estimateSceneStats(map, content, props).meshCount).toBeGreaterThan(estimateSceneStats(map, content).meshCount)
   const planned = estimateSceneStats(map, content, props)
   expect(planned.meshScope).toBe('fallback')
-  expect(planned.npcCount).toBe(15)
+  expect(planned.npcCount).toBe(18)
   expect(planned.environmentModels).toEqual({ marcos: 12, casas: casario(map).length, enfeites: map.enfeites!.length })
   expect(planned.environmentModels.casas).toBeGreaterThan(18)
   expect(planned.environmentModels.enfeites).toBeGreaterThan(5)

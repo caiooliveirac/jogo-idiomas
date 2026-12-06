@@ -65,13 +65,18 @@ export type Dialog = Record<string, DialogNode>
 export type BarkKey = 'grito' | 'lenda' | 'braco_errado' | 'barco_errado' | 'barco_preso' | 'voltou' | 'reencontro' | 'folhas' | 'wie_bitte'
 export type Barks = Partial<Record<BarkKey, Line>> & { wie_bitte: Line }
 
-/** Morador genérico: pode usar `storyletIds` (motor declarativo) ou `node`/`done` legados. */
+/** Capítulo seguinte de um morador: abre `node` quando `if` vale e `done` ainda não existe. */
+export interface Capitulo { node: string; if?: FlagCond; done: string }
+
+/** Morador genérico: chegar perto abre `node` (se houver). `done` = flag que encerra a conversa. */
 export interface NpcDef {
   id: string
   who: Speaker
   at: Vec
   node?: string
   done?: string
+  /** Capítulos depois do primeiro (`node`/`done`): o morador volta a falar quando a condição de um vale. */
+  capitulos?: Capitulo[]
   if?: FlagCond
   color: string
   apron?: string

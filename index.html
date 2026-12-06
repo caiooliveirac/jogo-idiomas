@@ -41,6 +41,12 @@
   .escolha:hover { border-color: var(--acento); }
   #repetir { position: fixed; right: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 4px); z-index: 2; background: none; border: none; font-size: 20px; }
   #acao { position: fixed; right: 16px; bottom: max(24px, env(safe-area-inset-bottom)); background: var(--acento); color: #fff; border: none; border-radius: 30px; padding: 16px 22px; font-weight: 700; font-size: 17px; box-shadow: 0 5px 0 #7a2a1d; }
+  #acoesHeroi { position: fixed; right: 12px; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 70px); display: flex; flex-direction: column; gap: 8px; }
+  #acoesHeroi button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--borda); background: rgba(251,245,234,.92); font-size: 20px; box-shadow: 0 3px 8px rgba(60,40,20,.25); }
+  #acoesHeroi button[aria-pressed='true'] { background: var(--acento); color: #fff; }
+  #gestosMenu { position: fixed; right: 68px; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 70px); display: grid; gap: 6px; background: var(--papel); border: 2px solid var(--borda); border-radius: 12px; padding: 8px; }
+  #gestosMenu button { text-align: left; min-height: 40px; background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; }
+  body:not([data-fase]) #acoesHeroi, body[data-fase='dialogo'] #acoesHeroi, body[data-fase='fim'] #acoesHeroi, body[data-fase='dialogo'] #gestosMenu { display: none; }
   #corrida { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 44px); left: 10px; width: min(300px, 60%); height: 12px; border-radius: 6px; background: rgba(251,245,234,.92); border: 1px solid var(--borda); overflow: hidden; }
   #corrida i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4f8fb0, #b8432f); }
   #corrida { overflow: visible; }

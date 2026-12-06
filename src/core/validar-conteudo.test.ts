@@ -49,8 +49,8 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const st = res.cities.find(c => c.cityId === 'strasbourg')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(9) // 8 opções e Passante (conhecimento)
-    expect(fr!.figurantes).toBe(6) // Flanierer + Mia, Hoffmann, Yilmaz, Meier e Joris (só presença e gestos, falas na jogo-morador)
+    expect(fr!.npcsUteis).toBe(17) // 16 com diálogo + Passante (conhecimento)
+    expect(fr!.figurantes).toBe(1) // Flanierer
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
     expect(st!.npcsUteis).toBe(4) // Roux, Henri, Camille e Théo

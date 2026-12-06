@@ -2,7 +2,10 @@
 // do jogo e clipes do Meshy transferidos sem torcer (comparados ao clipe no esqueleto original).
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { elenco, gestosLongos } from '../content/elenco.ts'
+import { elenco, gestosLongos, estilosAndar } from '../content/elenco.ts'
+import { acoes } from '../core/acao.ts'
+// @ts-expect-error script .mjs sem tipos
+import { jeitoDeAndar } from '../../scripts/andar.mjs'
 import { escala } from '../content/escala.ts'
 import { rotina } from '../core/trabalho.ts'
 import { freiburg } from '../content/freiburg.ts'
@@ -18,6 +21,14 @@ const ids = Object.keys(elenco) as (keyof typeof elenco)[]
 describe('elenco: escala, passo e gestos', () => {
   const montados = new Map<string, Awaited<ReturnType<typeof montar>>>()
   const m = async (id: keyof typeof elenco) => { if (!montados.has(id)) montados.set(id, await montar(elenco[id])); return montados.get(id)! }
+
+  it('andar padrão do herói rebola menos que o antigo (Quick_Walk): bacia e giro de tronco menores', async () => {
+    const h = await m('heroi')
+    const novo = jeitoDeAndar(h, h.clipes.get(estilosAndar[0].clipe)), antigo = jeitoDeAndar(h, h.clipes.get('Quick_Walk'))
+    expect(novo.bacia).toBeLessThan(antigo.bacia)
+    expect(novo.tronco).toBeLessThanOrEqual(antigo.tronco / 2)
+    expect(novo.passoLargura).toBeGreaterThan(antigo.passoLargura)
+  }, 60_000)
 
   it('todo clipe citado no elenco existe no modelo ou nos pacotes dele', async () => {
     for (const id of ids) {
@@ -36,6 +47,16 @@ describe('elenco: escala, passo e gestos', () => {
       expect(alvos.some(o => /head$/i.test(o)), `${nome} cabeça`).toBe(true)
     }
   }, 60_000)
+
+  it('todo jeito de ficar parado em rodízio é em pé: topo da cabeça a até 4,5% da altura (nada de agachar ou abrir as pernas)', async () => {
+    for (const id of ids) {
+      const x = await m(id)
+      for (const c of elenco[id].gestos.ocioso as readonly string[]) {
+        const [menor] = alturaNoClipe(x, x.clipes.get(c))
+        expect(menor / elenco[id].altura, `${id} ${c} ${menor.toFixed(2)}`).toBeGreaterThanOrEqual(0.955)
+      }
+    }
+  }, 120_000)
 
   it('altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles', async () => {
     const alt: Record<string, number> = {}
@@ -65,6 +86,13 @@ describe('elenco: escala, passo e gestos', () => {
     }
     await cobre('heroi', ['andar'], escala.movimento.caminhada)
     await cobre('heroi', ['correr'], escala.movimento.corrida)
+    await cobre('heroi', ['correr'], escala.movimento.caminhada * acoes.correr)
+    // cada jeito de andar que o jogador escolhe anda na própria velocidade sem patinar
+    const h = await m('heroi')
+    for (const e of estilosAndar) {
+      const r = escala.movimento.caminhada * e.ritmo / passo(h, h.clipes.get(e.clipe))
+      expect(r >= 0.6 && r <= 1.6, `${e.nome} ${e.clipe} ritmo ${r.toFixed(2)}`).toBe(true)
+    }
     await cobre('hug', ['andar'], rotina.velocidade)
     for (const v of [1.0, 1.4]) await cobre('lena', ['andar'], v)
     for (const v of [2.4, 2.8]) await cobre('lena', ['correr'], v)
