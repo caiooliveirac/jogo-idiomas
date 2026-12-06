@@ -4,16 +4,22 @@ description: Abrir e fechar uma sessão de trabalho no jogo de idiomas. Use no i
 ---
 # Sessão: abrir e fechar
 
-**Abrir (antes de tocar em código):**
-1. Ler só três notas do vault `~/Idiomas/Idiomas`: `00-decisoes.md`, `01-pendentes.md` e o handoff mais recente (`ls ~/Idiomas/Idiomas/handoffs | grep -v _modelo | sort | tail -1`).
-2. Abrir [`docs/constituicao.md`](docs/constituicao.md) e carregar **apenas** o(s) contrato(s) pertinente(s) da tarefa (`docs/pedagogia.md` ou `docs/contratos/*.md`), mais a spec/nota de `codigo/` do vault via `inicio.md`. Sem spec: criar pelo `specs/_modelo.md` antes de codar. Não carregar todos os contratos de uma vez nem inventar regra fora deles (dúvida de design → `01-pendentes.md`).
-3. Memória informal de agentes (Claude Mem ou chat) auxilia continuidade, mas **nunca** é fonte de verdade.
-4. Devolver o plano em 3–5 linhas citando a regra/contrato e os critérios de aceite observáveis que vai provar.
+**Abrir.** O vault é o repo privado `caiooliveirac/jogo-idiomas-vault`, branch `main`. Com o conector GitHub, leia o arquivo indicado na tarefa. Com CLI:
+```sh
+repo=caiooliveirac/jogo-idiomas-vault
+gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/$nota?ref=main"
+```
+Defina `nota` com o caminho relativo. Se faltar o caminho, filtre a linha pertinente de `inicio.md` e abra a nota apontada. Carregue apenas essa nota no contexto e o contrato do código relevante. Para uma cena inédita use `specs/_modelo.md`. Registre dúvidas de design em `01-pendentes.md`.
 
-**Durante:** uma tarefa por sessão; decisão sentida pelo jogador (ritmo, personagem, recompensa, voz, dificuldade) não se trava — vira linha em `01-pendentes.md` com a proposta usada.
+**Fechar.** Rode jogo-verificar. No resumo/PR cite regra aplicada, evidência e o que falta validar jogando. Respeite sem-merge e aprovação para publicação do jogo.
 
-**Fechar:**
-1. Rodar `jogo-verificar` (`npm run check && npm run build`). **Não** rodar `jogo-publicar` automaticamente (PRs respeitam `sem-merge`; publicação exige aprovação deliberada).
-2. No resumo/PR, registrar explicitamente **cada regra/contrato aplicado + evidência observável** (comandos, testes, números) e o que exige prova no jogo.
-3. Escrever `handoffs/AAAA-MM-DD-N-<tarefa>.md` (5 linhas pelo `_modelo.md`), atualizar spec/`codigo/` velhas e registrar decisões no Obsidian e Claude Mem. `npm run peso` precisa passar sem aumentar tetos.
-4. Sem acesso ao vault (magalu/CI): gravar pendências, decisões e handoff em `docs/vault-patch.md`, explicitando que o vault real não foi sincronizado. Com vault local: `git -C ~/Idiomas/Idiomas add -A && git -C ~/Idiomas/Idiomas commit -m "<tarefa>"`.
+No vault, crie `handoffs/AAAA-MM-DD-<issue-ou-id-unico>-<tarefa>.md` (até 1 KB, cinco linhas: estado, mudança, evidência, próximo passo, pendências). Use um caminho exclusivo e reutilize-o ao retomar a mesma entrega. Pelo conector, crie o arquivo em main e confira seu conteúdo e commit no remoto. Com Git, use um clone isolado:
+```sh
+v=$(mktemp -d)
+gh repo clone "$repo" "$v" -- --branch main --depth 1
+# Grave as cinco linhas em "$v/$handoff" (handoff = caminho relativo acima).
+git -C "$v" add -- "$handoff"
+git -C "$v" commit -m "Handoff da tarefa"
+git -C "$v" push origin HEAD:main
+```
+Confira o arquivo remoto com o mesmo comando de leitura e registre o link permanente do handoff no resumo. Em avanço concorrente, faça fetch/rebase e repita o push preservando as duas notas. Em conflito de nome, preserve o arquivo existente. Falha de permissão: registre o handoff pendente com seu conteúdo e o acesso necessário (Contents: write no vault). Só declare sincronizado após confirmação no GitHub.

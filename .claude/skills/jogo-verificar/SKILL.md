@@ -4,7 +4,7 @@ description: Provar que o jogo e seu conteúdo funcionam sem abrir navegador nem
 ---
 # Verificar (sem screenshot)
 
-Via jogo-sessao, carregar só o contrato pertinente; registrar decisões no vault/Claude Mem (ou patch).
+Via jogo-sessao, carregar só o contrato pertinente; registrar decisões no handoff remoto via jogo-sessao.
 
 ```bash
 npm run check     # tsc + vitest + peso de contexto + validador de entrega (`npm run validar`)
