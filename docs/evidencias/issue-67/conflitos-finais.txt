@@ -1,0 +1,22 @@
+Ensaio final (merge a partir da branch revisada)
+Base da branch: dcef387d16dac4361dd7459ab73b5a725fbc1722
+Base PR46: ddaa08ab630bbc43c71449a69b0e84d4334ba0c4
+Merge local descartável: 1c7bc96e7d9461e3b4b31467f1281148e490f940
+Conflitos:
+docs/vault-patch.md
+index.html
+src/content/rpg.ts
+src/core/game.ts
+src/core/pedagogia.ts
+src/core/validar-conteudo.ts
+src/core/validar-entrega.test.ts
+src/main.ts
+src/ui/hud.ts
+src/ui/minimapa.ts
+src/ui/missao.ts
+src/ui/trem.ts
+Todos resolvidos exclusivamente na cópia. git diff --name-only --diff-filter=U: vazio. git status --short após commit local: vazio.
+Geometria integrada: Freiburg 9 registros NPC / 9 desafios; Strasbourg 4 / 4. Catálogo 20 itens únicos.
+Móveis: Weber (26.546,-1.454), Henri (-10.4,11.5), distância mínima aos NPCs 3.60 m cada; Hug (-8.2,13.4), 4.20 m.
+Reaplicação do remerge-diff, normalizando exclusivamente rótulos dos conflitos: git apply --check PASS; tree idêntica ao merge testado 719c5f4e5488971dc9becfbbbc2744ca41322ec6.
+Limpeza: /tmp/compat-pr46-issue47 inexistente após shutil.rmtree.

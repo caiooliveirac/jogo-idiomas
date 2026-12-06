@@ -11,6 +11,7 @@ import { CANONICAL_KNOWLEDGE, askGuide, askNpc, parseKnowledgeBase } from './con
 import { LEVELS } from './types.ts'
 import type { CityPackJson, StoryletPackJson } from './storylets.ts'
 import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
+import { validarEncomendaDados } from './turista.ts'
 import { validateStoryletWorld, worldNpcExists, worldProducedFlags } from './validar-storylets.ts'
 import { cityDensityMetrics } from './world.ts'
 
@@ -34,12 +35,17 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
 
   it('varre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição', () => {
     const rawNodes = new Set<string>(), rawNpcs = new Set<string>(), rawStories = new Set<string>()
-    let knowledgeFiles = 0, packs = 0
+    let knowledgeFiles = 0, packs = 0, fixtureFiles = 0
     for (const file of dataPaths) {
       const raw = JSON.parse(readFileSync(file, 'utf8'))
       if ('intents' in raw) {
         expect(parseKnowledgeBase(raw)).toEqual(CANONICAL_KNOWLEDGE)
         knowledgeFiles++
+        continue
+      }
+      if ('cenas' in raw) {
+        expect(validarEncomendaDados(raw).cenas.length, file).toBeGreaterThan(0)
+        fixtureFiles++
         continue
       }
       const pack = raw as StoryletPackJson & Partial<CityPackJson>
@@ -87,7 +93,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       }
     }
     expect(knowledgeFiles).toBe(1)
-    expect(packs + knowledgeFiles).toBe(dataPaths.length)
+    expect(packs + knowledgeFiles + fixtureFiles).toBe(dataPaths.length)
     expect(packs).toBeGreaterThanOrEqual(3)
   })
 
