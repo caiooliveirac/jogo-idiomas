@@ -25,6 +25,8 @@ export interface MapData {
   labels: { text: string; at: Vec }[]
   /** Estações de trem: chegar perto abre o painel de viagem. */
   stations?: { id: string; at: Vec; label: string }[]
+  /** Kit de casas pintadas (public/modelos/<nome>.glb) que enche as casas comuns, em fileira geminada. */
+  kitCasas?: string[]
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
