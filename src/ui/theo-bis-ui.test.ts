@@ -4,7 +4,7 @@ import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { choose, newGame, step, visibleChoices, type Game } from '../core/game.ts'
-import type { Level } from '../core/types.ts'
+import { LEVELS, type Level } from '../core/types.ts'
 import { setMuted } from '../audio.ts'
 import {
   MOTIFS,
@@ -393,9 +393,10 @@ describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', ()
     const html = readFileSync('index.html', 'utf8')
 
     expect(main.match(/\blocalStorage\b/g)).toHaveLength(1)
-    expect(main).toContain('stopMotif()')
-    expect(main).toContain("addEventListener('pagehide'")
-    expect(main).toContain("document.addEventListener('visibilitychange'")
+    expect(main).toContain('stopAudio()')
+    expect(main).toContain("bindAudioLifecycle(window, document,")
+    expect(main).toContain("function startNewVisit(level: Level) {\n  stopAudio()")
+    expect(main).toContain("stationPanel(g, world, to => { stopAudio()")
     expect(main).toContain("if (e.key === 'Escape')")
 
     expect(hud).toContain('visibleMotifs(g)')
@@ -414,4 +415,46 @@ describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', ()
     expect(html).toContain('.fala.theo b')
     expect(html).toContain('.item-provenance')
   })
+})
+
+describe('Auditoria #65 — dois percursos no mudo em todos os níveis', () => {
+  for (const level of LEVELS) {
+    for (const style of ['valsa', 'alegre'] as const) {
+      it(`${level}: ${style} com pista visual completa e sem evidência de escuta`, () => {
+        vi.useFakeTimers()
+        setMuted(true)
+        const factory = vi.fn(() => makeFakeAudioContext().ctx)
+        const mem = loadSavedMemory(null)
+        let g = approachEstojo(openGame(mem, level))
+        const pick = (flag: string) => choose(g, visibleChoices(g).find(c => c.set?.includes(flag))!)
+        const watch = (id: 'valsa' | 'alegre') => {
+          const steps: number[] = []
+          playMotif(id, { audioContextFactory: factory, onUpdate: state => {
+            if (state.playing) {
+              expect(state.muted).toBe(true)
+              expect(renderDialogHtml(g, state)).toContain('Pista visual no mudo')
+              steps.push(state.stepIndex)
+            }
+          } })
+          vi.runAllTimers()
+          expect(steps).toEqual(MOTIFS[id].steps.map((_, i) => i))
+          expect(currentMotifState().playing).toBe(false)
+        }
+        watch(style)
+        pick('theo:estilo-' + style)
+        watch(style)
+        pick('theo:ouviu')
+        if (style === 'valsa') g = approachEstojo(reopenStrasbourg(mem, g, level))
+        else { walkAwayFromEstojo(g); approachEstojo(g) }
+        expect(g.state.node).toBe('theo_bis_retorno')
+        pick(style === 'valsa' ? 'theo:bis-repetir' : 'theo:bis-surpreender')
+        watch('valsa')
+        pick('theo:dedicatoria:roux')
+        expect(factory).not.toHaveBeenCalled()
+        expect(g.state.hero.items['dedicatoria-ill']).toBe(1)
+        expect(g.state.profile.fr.escuta).toMatchObject({ demonstrado: 0, exposicao: 0 })
+        expect(g.state.evidence.filter(ev => ev.skill === 'escuta')).toEqual([])
+      })
+    }
+  }
 })

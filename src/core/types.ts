@@ -45,7 +45,13 @@ export interface MotifCue {
   if?: FlagCond
 }
 
-export interface DialogNode { lines: Line[]; choices: Choice[]; motifs?: MotifCue[] }
+export interface DialogNode {
+  lines: Line[]
+  choices: Choice[]
+  motifs?: MotifCue[]
+  /** RPG só por recompensas explícitas; prática e curiosidade continuam gerando evidências reais. */
+  rewardOnly?: boolean
+}
 export type Dialog = Record<string, DialogNode>
 
 /** Falas soltas (balões) disparadas por eventos do mundo. Só `wie_bitte` é obrigatória. */

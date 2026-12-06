@@ -41,11 +41,11 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-05-1-constituicao-validador.md` (≤ 1 KB)
+## `handoffs/2026-12-06-1-bis-ill.md` (≤ 1 KB)
 ```markdown
-- Estado: revisão #20 + merge `main` (#37) na `mission/14`, `sem-merge`.
-- Mudou: `validar-conteudo.ts` + CLI `npm run validar` no `check`; `docs/constituicao.md` + 5 contratos em `docs/contratos/`; `pedagogia.md`, `peso.mjs`, `CLAUDE.md` e skills atualizados.
-- Verificado: ciclos/flags circulares, imports, contratos/patch/testes citados; CLI com casos negativos e telemetria.
-- Próximo passo: motor de storylets/consequências (Princípios 1–2) tirando `lostItemStep`/`reunionStep` hardcoded de `game.ts`.
-- Pendências: sincronizar este patch no Mac; auditar legado `idiomas` (ElevenLabs/Fable/FSRS/gramática); P-26..P-35 abertas.
+- Estado: revisão #65 da missão #48, sem merge.
+- Mudou: bis com RPG apenas por recompensa explícita; releitura sem grind; memória única e diário do PR #46 preservados; parada de áudio no ciclo da página.
+- Verificado: percursos A1/A2/B1, mudo, reabertura, save, procedência e zero escuta francesa instrumental.
+- Próximo: preview humano do estojo/Théo no Ill, timbre/ritmo e ergonomia móvel.
+- Pendências: sincronizar patch no Mac; P-26..P-35 abertas; integrar o motor de storylets sem dívida legada.
 ```

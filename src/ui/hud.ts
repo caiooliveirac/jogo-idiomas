@@ -270,12 +270,12 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g, currentMotifState())
     const turn = s.shown
-    const currentTurn = () => !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
+    const currentTurn = () => ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
 
     const motifButtons = box.querySelectorAll<HTMLButtonElement>('[data-motif]')
     if (motifButtons.length > 0) {
       const syncMotifUi = (ms: MotifPlaybackState) => {
-        if (s.shown !== turn || s.phase !== 'dialogo') {
+        if (ref.current !== g || s.shown !== turn || s.phase !== 'dialogo') {
           cleanupMotifUi()
           return
         }
@@ -377,6 +377,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (!currentTurn()) return
         const t = e.results[0][0].transcript
         input.value = t
+        stopMotif()
         sayFree(g, t, 'fala')
       }
       r.onend = () => mic.classList.remove('on')

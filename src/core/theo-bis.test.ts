@@ -328,6 +328,7 @@ describe('O bis à beira do Ill — proteção anti-multiplicação de recompens
         collection: [...g.state.hero.collection],
         theoFriend: g.state.hero.friends['Théo'],
         provenance: structuredClone(g.state.hero.itemProvenance),
+        stats: { ...g.state.hero.stats },
       }
       expect(snap.dedicatoria).toBe(1)
       expect(snap.collection).toEqual(['cancao-alsacia'])
@@ -360,6 +361,7 @@ describe('O bis à beira do Ill — proteção anti-multiplicação de recompens
       expect(g.state.hero.collection).toEqual(snap.collection)
       expect(g.state.hero.friends['Théo']).toBe(snap.theoFriend)
       expect(g.state.hero.itemProvenance).toEqual(snap.provenance)
+      expect(g.state.hero.stats).toEqual(snap.stats)
       assertNoListeningEvidence(g)
     })
   }
@@ -498,14 +500,14 @@ describe('O bis à beira do Ill — compatibilidade com save v3 do PR #46 (memó
       expect(shownFrench(g)).toMatch(expectedFr)
       assertNoListeningEvidence(g)
 
-      // resetCityVisit limpa apenas strasbourg (progresso e world), preservando freiburg
+      // Nova visita preserva a memória irrepetível e não altera Freiburg
       const fresh = resetCityVisit(mem, 'strasbourg')
-      expect(fresh.progresso.strasbourg).toBeUndefined()
-      expect(fresh.world?.strasbourg).toBeUndefined()
+      expect(fresh.progresso.strasbourg.flags).toContain(styleFlag)
+      expect(fresh.world?.strasbourg?.flags).toContain(styleFlag)
       expect(fresh.world?.freiburg?.completedStorylets).toEqual(['lena-barco'])
       const afterReset = openFromMem(loadSavedMemory(serializeSavedMemory(fresh)), 'A1', 41_000)
       approachSpot(afterReset)
-      expect(afterReset.state.node).toBe('theo_estreia')
+      expect(afterReset.state.node).toBe('theo_bis_retorno')
     })
   }
 
@@ -624,5 +626,69 @@ describe('O bis à beira do Ill — integridade pedagógica e produção própri
       },
     }, 'strasbourg')
     expect(norm.itemProvenance?.['dedicatoria-ill']).toEqual([prov])
+  })
+})
+
+describe('Auditoria #65 — interrupções, recompensas e round-trip', () => {
+  for (const level of LEVELS) {
+    it(`${level}: reabrir estreia parcial, interromper bis repetidamente e reiniciar visita não remunera duas vezes`, () => {
+      let mem = loadSavedMemory(null)
+      let g = openFromMem(mem, level)
+      approachSpot(g)
+      pickByFlag(g, 'theo:estilo-alegre')
+      const initial = structuredClone(g.state.hero)
+      ;({ mem, g } = saveAndReopen(mem, g))
+      approachSpot(g)
+      expect(g.state.node).toBe('theo_estreia_som')
+      expect(g.state.hero).toEqual(initial)
+      pickByFlag(g, 'theo:ouviu')
+      const debut = structuredClone(g.state.hero)
+      for (let i = 0; i < 5; i++) {
+        ;({ mem, g } = saveAndReopen(mem, g))
+        approachSpot(g)
+        pickByFlag(g, i % 2 ? 'theo:bis-surpreender' : 'theo:bis-repetir')
+        expect(g.state.hero).toEqual(debut)
+      }
+      pickByFlag(g, 'theo:dedicatoria:roux')
+      const completed = structuredClone(g.state.hero)
+      captureMemory(mem, g)
+      mem = resetCityVisit(mem, 'strasbourg')
+      g = openFromMem(loadSavedMemory(serializeSavedMemory(mem)), level)
+      approachSpot(g)
+      expect(g.state.node).toBe('theo_pos_bis')
+      expect(shownFrench(g)).toContain('Danse des Ponts Couverts')
+      choose(g, visibleChoices(g).find(c => c.info)!)
+      choose(g, visibleChoices(g).find(c => c.effect === 'fechar')!)
+      expect(g.state.hero).toEqual(completed)
+      assertNoListeningEvidence(g)
+    })
+  }
+
+  it('preserva diário, tentativas e apoios do schema PR #46 e resolve conflito de preferência', () => {
+    const diary = { v: 1, entries: [{ id: 'pista:freiburg-musica-alsacia', city: 'strasbourg', kind: 'pista',
+      title: 'Musique', detail: 'Théo indique Freiburg', npcId: 'theo', targetCity: 'freiburg', t: 123 }] }
+    const worldCity = {
+      flags: ['theo', 'theo:ouviu', 'theo:estilo-alegre', 'theo:bis-repetir'],
+      completedStorylets: ['theo-encontro'],
+      npcMemory: { theo: { affinity: 1, tags: [], priceDelta: 0, clues: [], completed: ['theo-encontro'], interactions: 1 } },
+      attemptedNodes: ['B1:theo_bis'],
+      challengeAssists: { 'strasbourg-theo-musica': ['glosa'] },
+    }
+    const mem = loadSavedMemory(JSON.stringify({ v: 3, diary, world: { strasbourg: worldCity },
+      progresso: { strasbourg: { flags: ['theo:estilo-valsa'] } } }))
+    expect(mem.profile).toEqual({})
+    expect(mem.progresso.strasbourg.challengeAssists).toEqual(worldCity.challengeAssists)
+    const g = openFromMem(mem, 'B1')
+    approachSpot(g)
+    expect(g.state.flags.filter(f => f.startsWith('theo:estilo-'))).toEqual(['theo:estilo-valsa'])
+    expect(g.state.flags).not.toContain('theo:bis-repetir')
+    captureMemory(mem, g)
+    const roundTrip = loadSavedMemory(serializeSavedMemory(mem))
+    expect(roundTrip.diary).toEqual(diary)
+    expect(roundTrip.world?.strasbourg?.attemptedNodes).toEqual(worldCity.attemptedNodes)
+    expect(roundTrip.world?.strasbourg?.npcMemory).toEqual(worldCity.npcMemory)
+    expect(roundTrip.world?.strasbourg?.challengeAssists).toEqual(worldCity.challengeAssists)
+    expect(roundTrip.world?.strasbourg?.flags.filter(f => f.startsWith('theo:estilo-'))).toEqual(['theo:estilo-valsa'])
+    assertNoListeningEvidence(g)
   })
 })

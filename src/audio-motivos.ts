@@ -450,6 +450,7 @@ export function playMotif(id: MotifId, opts?: PlayMotifOptions): boolean {
 
     emitState(activeOnUpdate)
 
+    if (token !== sessionToken) return
     const delayMs = Math.max(10, Math.round(step.duration * 1000))
     activeTimer = setTimeout(() => {
       activeTimer = null

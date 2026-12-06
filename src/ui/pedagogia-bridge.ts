@@ -232,9 +232,13 @@ export function captureMemory(
   })
   if (hasCityProgressData(clean)) mem.progresso[cityKey] = clean
   else delete mem.progresso[cityKey]
-  if (mem.world?.[cityKey]) {
+  if (mem.world?.[cityKey] || clean.flags.some(f => f.startsWith('theo:'))) {
+    mem.world ??= {}
+    const previous = mem.world[cityKey]
     mem.world[cityKey] = {
-      ...mem.world[cityKey],
+      completedStorylets: [],
+      npcMemory: {},
+      ...previous,
       flags: [...clean.flags],
     }
   }
@@ -242,14 +246,27 @@ export function captureMemory(
 
 /**
  * Função pura: inicia uma nova visita da cidade indicada limpando apenas o progresso daquela cidade,
- * mantendo herói, perfil por idioma, vocabulário/SRS, interesses, visitas, nível e amizade com a Lena.
+ * mantendo herói, perfil, vocabulário/SRS, interesses, diário e memória do bis irrepetível.
  */
 export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
-  delete next.progresso[key]
+  const kept = next.progresso[key]?.flags.filter(f => f === 'theo' || f.startsWith('theo:')) ?? []
+  if (kept.length) {
+    const previous = next.progresso[key]
+    const challengeId = 'strasbourg-theo-bis'
+    next.progresso[key] = sanitizeCityProgress({
+      flags: kept,
+      evidence: previous.evidence.filter(e => e.challengeId === challengeId),
+      challengeAssists: { [challengeId]: previous.challengeAssists?.[challengeId] ?? [] },
+      savedByChallenge: { [challengeId]: previous.savedByChallenge[challengeId] ?? [] },
+      choiceReasons: { [challengeId]: previous.choiceReasons[challengeId] },
+    })
+  }
+  else delete next.progresso[key]
   if (next.world) {
-    delete next.world[key]
+    if (kept.length && next.world[key]) next.world[key].flags = kept
+    else delete next.world[key]
     if (Object.keys(next.world).length === 0) delete next.world
   }
   return next

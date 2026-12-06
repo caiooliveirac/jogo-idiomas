@@ -13,8 +13,8 @@ import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
-import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
-import { stopMotif } from './audio-motivos.ts'
+import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
+import './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityProgressSummary,
   highlightedChallengeIds, nextPendingChallenge,
@@ -214,16 +214,7 @@ const hud = createHud(ref, persist, {
 const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => overlayOpen() ? null : ref.current)
 const keys = new Set<string>()
 const overlayOpen = () => vocabCtrl.isOpen() || ['#missao', '#ficha', '#fim'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
-addEventListener('pagehide', () => {
-  stopMotif()
-  saveState(ref.current)
-})
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') {
-    stopMotif()
-    saveState(ref.current)
-  }
-})
+bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
 
 declare global {
@@ -248,8 +239,9 @@ window.__fb = {
 }
 
 function startNewVisit(level: Level) {
-  stopMotif()
+  stopAudio()
   if (!bot) {
+    saveState(ref.current)
     saved = resetCityVisit(saved, cityId)
     saved.level = level
     storage.save(saved)
@@ -330,7 +322,7 @@ canvas.addEventListener('pointerdown', e => {
 })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    stopMotif()
+    stopAudio()
     vocabCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
@@ -397,7 +389,7 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, Math.min(0.05, frameDt))
     hud.update(g, view)
-    stationPanel(g, world, to => { stopMotif(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() })
+    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() })
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)

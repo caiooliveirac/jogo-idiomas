@@ -59,9 +59,10 @@ function next() {
   a.playbackRate = rate
   ;(a as HTMLAudioElement & { preservesPitch: boolean }).preservesPitch = true
   current = a
-  a.onended = next
-  a.onerror = next
-  a.play().catch(next)
+  const advance = () => { if (current === a) next() }
+  a.onended = advance
+  a.onerror = advance
+  a.play().catch(advance)
 }
 
 export function speak(lines: Line[], r = 1) {
@@ -73,7 +74,7 @@ export function speak(lines: Line[], r = 1) {
 
 export function stopVoice() {
   queue = []
-  if (current) { current.onended = null; current.pause(); current = null }
+  if (current) { current.onended = null; current.onerror = null; current.pause(); current = null }
 }
 
 export function stop() {
@@ -86,4 +87,16 @@ export function setMuted(v: boolean) {
   muted = v
   if (v) stopVoice()
   for (const listener of muteListeners) listener(v)
+}
+
+/** Interrompe áudio antes de persistir ao sair/ocultar a página. Testável sem DOM. */
+export function bindAudioLifecycle(page: EventTarget, visibility: EventTarget & { readonly visibilityState: string }, persist: () => void) {
+  const halt = () => { stop(); persist() }
+  const hide = () => { if (visibility.visibilityState === 'hidden') halt() }
+  page.addEventListener('pagehide', halt)
+  visibility.addEventListener('visibilitychange', hide)
+  return () => {
+    page.removeEventListener('pagehide', halt)
+    visibility.removeEventListener('visibilitychange', hide)
+  }
 }

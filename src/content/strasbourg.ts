@@ -92,6 +92,7 @@ const A1: Dialog = {
     choices: [{ de: 'Merci, au revoir !', pt: 'Obrigado, tchau!', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
   },
   theo_estreia: {
+    rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
     lines: [
       { who: 'theo', de: 'Salut ! Moi, c’est Théo. J’ai posé mon étui d’accordéon près de la rivière l’Ill.', pt: 'Oi! Eu sou o Théo. Deixei meu estojo de acordeão perto do rio l’Ill.' },
@@ -130,6 +131,7 @@ const A1: Dialog = {
     ],
   },
   theo_estreia_som: {
+    rewardOnly: true,
     motifs: ESTREIA_SOM_MOTIFS,
     lines: [
       { who: 'theo', de: 'Voilà une valse calme au bord de la rivière !', pt: 'Aqui vai uma valsa calma à beira do rio!', if: 'theo:estilo-valsa' },
@@ -156,6 +158,7 @@ const A1: Dialog = {
     ],
   },
   theo_bis_retorno: {
+    rewardOnly: true,
     motifs: RETORNO_MOTIFS,
     lines: [
       { who: 'theo', de: 'Ah, te revoilà ! Je me souviens : tu as demandé une valse calme.', pt: 'Ah, você voltou! Eu me lembro: você pediu uma valsa calma.', if: 'theo:estilo-valsa' },
@@ -215,6 +218,7 @@ const A1: Dialog = {
     ],
   },
   theo_bis_tocar: {
+    rewardOnly: true,
     motifs: TOCAR_MOTIFS,
     lines: [
       { who: 'theo', de: 'Tu restes fidèle à la valse calme ! Voici « Valse du Quai de l’Ill » en bis.', pt: 'Você continua fiel à valsa calma! Aqui vai « Valse du Quai de l’Ill » de bis.', if: ['theo:estilo-valsa', 'theo:bis-repetir'] },
@@ -259,6 +263,7 @@ const A1: Dialog = {
     ],
   },
   theo_pos_bis: {
+    rewardOnly: true,
     motifs: POS_BIS_MOTIFS,
     lines: [
       { who: 'theo', de: 'Salut, mon ami du quai ! Content de te revoir près de l’accordéon.', pt: 'Oi, meu amigo do cais! Que bom ver você de novo perto do acordeão.' },
@@ -303,6 +308,7 @@ const A2: Dialog = {
     choices: [{ de: 'Merci, bonne journée !', pt: 'Obrigado, bom dia!', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
   },
   theo_estreia: {
+    rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
     lines: [
       { who: 'theo', de: 'Bonjour ! Je suis Théo, je viens jouer de l’accordéon au bord de la rivière l’Ill.', pt: 'Bom dia! Eu sou o Théo, venho tocar acordeão à beira do rio l’Ill.' },
@@ -341,6 +347,7 @@ const A2: Dialog = {
     ],
   },
   theo_estreia_som: {
+    rewardOnly: true,
     motifs: ESTREIA_SOM_MOTIFS,
     lines: [
       { who: 'theo', de: 'Écoute cette valse calme : l’accordéon suit doucement le courant de l’Ill.', pt: 'Ouça esta valsa calma: o acordeão acompanha suavemente a correnteza do l’Ill.', if: 'theo:estilo-valsa' },
@@ -367,6 +374,7 @@ const A2: Dialog = {
     ],
   },
   theo_bis_retorno: {
+    rewardOnly: true,
     motifs: RETORNO_MOTIFS,
     lines: [
       { who: 'theo', de: 'Ah, quel plaisir de te revoir ! Je n’ai pas oublié : tu avais choisi une valse calme au bord de l’Ill.', pt: 'Ah, que prazer rever você! Não esqueci: você tinha escolhido uma valsa calma à beira do l’Ill.', if: 'theo:estilo-valsa' },
@@ -426,6 +434,7 @@ const A2: Dialog = {
     ],
   },
   theo_bis_tocar: {
+    rewardOnly: true,
     motifs: TOCAR_MOTIFS,
     lines: [
       { who: 'theo', de: 'Fidèle à ta première valse calme ! Voici en bis « Valse du Quai de l’Ill », rien que pour toi.', pt: 'Fiel à sua primeira valsa calma! Aqui vai de bis « Valse du Quai de l’Ill », só para você.', if: ['theo:estilo-valsa', 'theo:bis-repetir'] },
@@ -470,6 +479,7 @@ const A2: Dialog = {
     ],
   },
   theo_pos_bis: {
+    rewardOnly: true,
     motifs: POS_BIS_MOTIFS,
     lines: [
       { who: 'theo', de: 'Salut l’habitué du Quai de l’Ill ! Tu passes toujours quand la lumière est belle sur la rivière.', pt: 'Oi, frequentador assíduo do Quai de l’Ill! Você sempre passa quando a luz está bonita no rio.' },
@@ -514,6 +524,7 @@ const B1: Dialog = {
     choices: [{ de: 'Oui, j’arrive de Fribourg en train.', pt: 'Sim, cheguei de Freiburg de trem.', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
   },
   theo_estreia: {
+    rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
     lines: [
       { who: 'theo', de: 'Bonjour ! Je m’appelle Théo. Mon étui d’accordéon reste toujours ouvert sur le quai de l’Ill pour accueillir les curieux.', pt: 'Bom dia! Meu nome é Théo. Meu estojo de acordeão fica sempre aberto no cais do l’Ill para acolher os curiosos.' },
@@ -552,6 +563,7 @@ const B1: Dialog = {
     ],
   },
   theo_estreia_som: {
+    rewardOnly: true,
     motifs: ESTREIA_SOM_MOTIFS,
     lines: [
       { who: 'theo', de: 'Tu entends comme cette valse calme ralentit tout le quai de l’Ill ? Je m’en souviendrai si tu repasses.', pt: 'Percebe como essa valsa calma desacelera todo o cais do l’Ill? Vou me lembrar disso se você voltar.', if: 'theo:estilo-valsa' },
@@ -578,6 +590,7 @@ const B1: Dialog = {
     ],
   },
   theo_bis_retorno: {
+    rewardOnly: true,
     motifs: RETORNO_MOTIFS,
     lines: [
       { who: 'theo', de: 'Tiens, te revoilà sur le quai ! Je me souviens très bien de ta première visite : tu avais préféré une valse calme au bord de l’Ill.', pt: 'Olha, você de volta no cais! Lembro muito bem da sua primeira visita: você tinha preferido uma valsa calma à beira do l’Ill.', if: 'theo:estilo-valsa' },
@@ -637,6 +650,7 @@ const B1: Dialog = {
     ],
   },
   theo_bis_tocar: {
+    rewardOnly: true,
     motifs: TOCAR_MOTIFS,
     lines: [
       { who: 'theo', de: 'Tu restes fidèle à la valse calme de ta première visite ! Écoute ce bis : « Valse du Quai de l’Ill ».', pt: 'Você continua fiel à valsa calma da sua primeira visita! Ouça este bis: « Valse du Quai de l’Ill ».', if: ['theo:estilo-valsa', 'theo:bis-repetir'] },
@@ -681,6 +695,7 @@ const B1: Dialog = {
     ],
   },
   theo_pos_bis: {
+    rewardOnly: true,
     motifs: POS_BIS_MOTIFS,
     lines: [
       { who: 'theo', de: 'Ah, mon complice du Quai de l’Ill ! On dirait que ce coin près de l’accordéon est devenu notre rendez-vous.', pt: 'Ah, meu cúmplice do Quai de l’Ill! Parece que este canto perto do acordeão virou nosso ponto de encontro.' },
@@ -731,8 +746,10 @@ export const strasbourg: CityContent = {
       doneFlag: 'theo:bis-concluido',
       entries: [
         { node: 'theo_pos_bis', if: 'theo:bis-concluido' },
-        { node: 'theo_bis_retorno', if: 'theo:estilo-valsa' },
-        { node: 'theo_bis_retorno', if: 'theo:estilo-alegre' },
+        { node: 'theo_bis_retorno', if: ['theo:estilo-valsa', 'theo:ouviu'] },
+        { node: 'theo_bis_retorno', if: ['theo:estilo-alegre', 'theo:ouviu'] },
+        { node: 'theo_estreia_som', if: 'theo:estilo-valsa' },
+        { node: 'theo_estreia_som', if: 'theo:estilo-alegre' },
         { node: 'theo_estreia' },
       ],
     },
