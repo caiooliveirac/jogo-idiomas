@@ -86,8 +86,8 @@ export const elenco = {
   },
   lena: {
     modelo: 'lena',
-    // ~7–8 anos (P-02). Antes 1,18 m com cabeça de adulta: parecia uma miniatura.
-    altura: 1.30,
+    // tamanho de gente adulta (decisão do Caio, 06/12: "uns 1,65 m"); antes 1,18 e depois 1,30
+    altura: 1.65,
     clipes: ['anim/lena'],
     gestos: {
       ocioso: ['Happy_Sway_Standing'],
@@ -116,8 +116,8 @@ export const elenco = {
       andar: ['saltitar'],
       raioNotar: 4,
       intervaloCumprimento: 25,
-      // saltitar cobre até ~1,5 m/s; daí para cima ela corre
-      correrAcima: 1.6,
+      // com 1,65 m, saltitar cobre até ~1,9 m/s e correr a partir de ~2,35: troca no meio
+      correrAcima: 2.1,
     },
   },
 } satisfies Record<string, Papel>
