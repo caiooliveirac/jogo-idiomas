@@ -1,11 +1,11 @@
 # Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
 
-> **IMPORTANTE:** O vault Obsidian real (`~/Idiomas/Idiomas`, no Mac do Caio) **não está acessível neste ambiente e não foi sincronizado**. No Mac, reconcilie os blocos com as notas (não sobreponha decisões nem duplique linhas), rode `npm run peso` no repo e remova daqui o que já entrou.
+> **IMPORTANTE:** Vault real (`~/Idiomas/Idiomas`, Mac) **inacessível e não sincronizado**. No Mac, reconcilie os blocos sem sobrepor decisões nem duplicar linhas, rode `npm run peso` e remova o que entrou.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
 - Núcleo pedagógico (#1, PR #12): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa só por evidência; sem bloqueio CEFR → `docs/pedagogia.md`.
-- Constituição e validador (05/12, #14/#16): fonte única raiz em `docs/constituicao.md` → 6 contratos curtos (`docs/pedagogia.md` + `docs/contratos/*.md`), validador executável `npm run validar` no `npm run check`, `sem-merge` e publicação só após aprovação deliberada.
+- Constituição e validador (05/12, #14/#16): raiz `docs/constituicao.md` → 6 contratos (`docs/pedagogia.md` + `docs/contratos/*.md`), `npm run validar` no `check`, `sem-merge` e publicação só após aprovação.
 ```
 
 ## `inicio.md` (≤ 2 KB)
@@ -26,6 +26,7 @@
 - P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
 - P-33 Pesquisa de design: agente com web e revisão independente por ideia nova?
 - P-34 Japão/China: escolher cidades concretas só depois de Strasbourg provar o pacote (#8).
+- P-35 Trem: retorno Strasbourg → Freiburg de cortesia só quando faltar saldo, para não prender o jogador (regra 12). Confirmar no preview.
 ```
 
 ## `specs/pedagogia.md` (≤ 1,6 KB)
@@ -42,9 +43,9 @@ Aceite:
 
 ## `handoffs/2026-12-05-1-constituicao-validador.md` (≤ 1 KB)
 ```markdown
-- Estado: revisão #20 da `mission/14`, `sem-merge`.
+- Estado: revisão #20 + merge `main` (#37) na `mission/14`, `sem-merge`.
 - Mudou: `validar-conteudo.ts` + CLI `npm run validar` no `check`; `docs/constituicao.md` + 5 contratos em `docs/contratos/`; `pedagogia.md`, `peso.mjs`, `CLAUDE.md` e skills atualizados.
 - Verificado: ciclos/flags circulares, imports, contratos/patch/testes citados; CLI com casos negativos e telemetria.
 - Próximo passo: motor de storylets/consequências (Princípios 1–2) tirando `lostItemStep`/`reunionStep` hardcoded de `game.ts`.
-- Pendências: sincronizar este patch no Mac; auditar legado `idiomas` (ElevenLabs/Fable/FSRS/gramática); P-26..P-34 abertas.
+- Pendências: sincronizar este patch no Mac; auditar legado `idiomas` (ElevenLabs/Fable/FSRS/gramática); P-26..P-35 abertas.
 ```

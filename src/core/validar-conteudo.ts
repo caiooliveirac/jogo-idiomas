@@ -68,7 +68,7 @@ const EFFECT_FLAGS: Record<Effect, string[]> = {
   fechar: [],
 }
 
-/** Flags geradas pelo motor de jogo no ciclo de encontro `lostItem` (Freiburg). */
+/** Flags geradas pelo motor de jogo no ciclo de encontro `lostItem` (Freiburg) e migração de save v2→v3. */
 const LOST_ITEM_ENGINE_FLAGS = [
   'amiga',
   'saudou',
@@ -76,10 +76,12 @@ const LOST_ITEM_ENGINE_FLAGS = [
   'reabriu',
   'pego',
   'preso',
+  'resgate_recompensado',
   'reencontro',
   'rennen_aberto',
   'venceu',
   'perdeu',
+  'rennen:concluido',
 ]
 
 /** Hosts de APIs pagas proibidos em runtime (`src/`). Montados por segmentos para evitar falso positivo em grep literal. */

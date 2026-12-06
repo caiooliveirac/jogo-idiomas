@@ -10,8 +10,8 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, emptyLangProfile, normalizeProfiles, scoreEvidence,
-  type Assist, type ChallengeDef, type Evidence, type ProfileByLang,
+  applyEvidenceByLang, emptyLangProfile, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
+  type Assist, type ChallengeDef, type CityProgress, type Evidence, type ProfileByLang,
 } from './pedagogia.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
@@ -94,6 +94,8 @@ export interface Memory {
   vocab?: VocabStore
   /** Save legado de Lex (migrado para vocab quando vocab não for passado). */
   lex?: Lex
+  /** Progresso persistido desta cidade (flags duráveis, barco, evidências e palavras salvas). */
+  progress?: CityProgress
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
 }
@@ -111,24 +113,51 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     : memory.lex
       ? lexToVocab(memory.lex, lang, city.lexicon, clockBase)
       : emptyVocabStore()
+  const progress = memory.progress ? sanitizeCityProgress(memory.progress) : null
+  const flags: string[] = progress ? [...progress.flags] : []
+  const addFlag = (f: string) => { if (!flags.includes(f)) flags.push(f) }
+  if (memory.lenaAmiga) addFlag('amiga')
+
+  let boat: BoatEvent = 'antes'
+  let lena: Vec = { ...map.anchors.lena }
+  if (progress && (progress.boat === 'devolvido' || flags.includes('devolvido'))) {
+    boat = 'devolvido'
+    addFlag('devolvido')
+    addFlag('amiga')
+    const raceDone = RACE_DONE_FLAGS.some(f => flags.includes(f))
+    if (flags.includes('padaria') && !raceDone) {
+      addFlag('reencontro')
+      lena = { ...map.anchors.lena }
+    } else if (!raceDone) {
+      lena = { ...map.anchors.lenaWait }
+    } else {
+      lena = { ...map.anchors.lena }
+    }
+  }
+  const evidence: Evidence[] = progress ? progress.evidence.map(e => ({ ...e, assists: [...e.assists] })) : []
+  const savedByChallenge: Record<string, string[]> = progress
+    ? Object.fromEntries(Object.entries(progress.savedByChallenge).map(([k, v]) => [k, [...v]]))
+    : {}
+
   return {
     city, map, rpg,
     path: [start, ...map.water.slice(1), ...map.branchOk.slice(1)],
     racePath: [{ x: map.anchors.lena.x + 4, z: map.water[0].z }, ...map.water.slice(1)],
     state: {
       level, phase: 'explorar', t: 0,
-      player: { ...map.anchors.start }, target: null, lena: { ...map.anchors.lena }, hugWork: 0,
-      boat: 'antes', node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
-      boats: [], carrying: false, race: null, flags: memory.lenaAmiga ? ['amiga'] : [], closedNear: null, talking: null, atStation: null, bubble: null,
+      player: { ...map.anchors.start }, target: null, lena, hugWork: 0,
+      boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
+      boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence: [], profile, vocab, nodeAssists: [], challengeAssists: {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge: {},
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge,
     },
   }
 }
 
 export const has = (s: State, f?: string) => !f || (f.startsWith('!') ? !s.flags.includes(f.slice(1)) : s.flags.includes(f))
-const flag = (s: State, f: string) => { if (!s.flags.includes(f)) s.flags.push(f) }
+const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push(f); s.memoryRevision++ } }
+const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
 const logOnce = (s: State, msg: string) => { if (!s.log.includes(msg)) s.log.push(msg) }
 const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.push({ ...e, t: g.state.t }) }
@@ -567,7 +596,11 @@ export function grab(g: Game) {
   }
   flag(s, b.moving ? 'pego' : 'preso')
   stat(g, 'folego', 3)
-  award(g, g.city.eventRewards?.barco_pego)
+  // O resgate pode precisar ser refeito após fechar antes de devolver, mas o prêmio não.
+  if (!s.flags.includes('resgate_recompensado')) {
+    award(g, g.city.eventRewards?.barco_pego)
+    flag(s, 'resgate_recompensado')
+  }
   if (ch) {
     const firstTry = s.stats.wrongBoat === 0 && !s.stats.wrongBranch
     const hasCue = s.boatCue && s.flags.includes('ajudando')
@@ -706,6 +739,7 @@ function lostItemStep(g: Game, dt: number): boolean {
 
 function reunionStep(g: Game, dt: number) {
   const s = g.state, m = g.map
+  if (isRaceDone(s)) return
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
 
   // Reencontro: os dois feitos, e o jogador longe da Fischbrunnen → Lena volta lá com dois barcos.
@@ -751,12 +785,15 @@ function raceStep(g: Game, dt: number) {
 /** Onde está o que importa agora (seta de A1, câmera do robô). */
 export function objectivePos(g: Game): Vec | null {
   const s = g.state, m = g.map
-  if (!g.city.lostItem) return g.city.npcs.find(n => n.node && !(n.done && s.flags.includes(n.done)))?.at ?? null
+  if (!g.city.lostItem) {
+    return g.city.npcs.find(n => n.node && !(n.done && s.flags.includes(n.done)))?.at ?? m.stations?.[0]?.at ?? null
+  }
   if (s.phase === 'regata') return s.race?.stuck ? s.race.mine.pos : null
   if (s.boat === 'fugindo' && s.flags.includes('ajudando')) return s.boats.find(b => !b.decoy)?.pos ?? null
   if (s.boat === 'fugindo' || s.boat === 'pego' || s.boat === 'antes') return s.boat === 'antes' && s.flags.includes('padaria') ? null : s.lena
   if (!s.flags.includes('padaria')) return m.anchors.hug
-  if (s.flags.includes('reencontro')) return s.lena
+  if (!isRaceDone(s) && s.flags.includes('reencontro')) return s.lena
+  if (isRaceDone(s)) return m.stations?.[0]?.at ?? null
   return null
 }
 
@@ -764,7 +801,12 @@ export function objectivePos(g: Game): Vec | null {
 export function hint(g: Game): string {
   const s = g.state
   if (s.atStation) return 'Estação de trem: escolha o destino'
-  if (!g.city.lostItem) return s.phase === 'fim' ? 'Fim por hoje' : g.city.intro
+  if (!g.city.lostItem) {
+    if (s.phase === 'fim') return 'Fim por hoje'
+    const pendingNpc = g.city.npcs.some(n => n.node && !(n.done && s.flags.includes(n.done)))
+    if (!pendingNpc && g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
+    return g.city.intro
+  }
   if (s.phase === 'regata') return s.race?.stuck ? 'Seu barco (verde) prendeu nas folhas: corra e empurre!' : 'Corrida de barquinhos até o Kaufhaus!'
   if (s.phase === 'fim') return 'Fim da aventura de hoje'
   if (s.boat === 'antes') return s.flags.includes('padaria') ? 'Passeie pelo Bächle' : 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.'
@@ -776,6 +818,7 @@ export function hint(g: Game): string {
   }
   if (s.boat === 'pego') return 'Leve o barquinho de volta para a Lena'
   if (!s.flags.includes('padaria')) return 'A padaria da Frau Hug fica no lado sul da praça'
-  if (s.flags.includes('reencontro')) return 'A Lena voltou para a Fischbrunnen'
+  if (!isRaceDone(s) && s.flags.includes('reencontro')) return 'A Lena voltou para a Fischbrunnen'
+  if (isRaceDone(s)) return g.map.stations?.length ? 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.' : 'Passeie pela praça'
   return 'Passeie pela praça'
 }

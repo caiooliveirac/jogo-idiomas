@@ -288,3 +288,16 @@ it('não aceita escuta anunciada apenas nas oportunidades sem áudio', () => {
   w.cities.strasbourg.content.challenges![0].oportunidades = { escuta: 1 }
   expect(validateWorldContent(w, QUESTS, rpg).errors.some(e => e.code === 'listening-without-audio')).toBe(true)
 })
+
+it('reconhece flags de motor/migração v2→v3 só em cidade com lostItem e rejeita fimFlags órfã', () => {
+  const w = cloneWorld()
+  w.cities.strasbourg.content.challenges![0].contexto.fimFlags = ['roux', 'rennen:concluido']
+  const badStrasbourg = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+  expect(badStrasbourg.errors.some(e => e.code === 'orphan-flag' && e.message.includes('rennen:concluido'))).toBe(true)
+
+  const w2 = cloneWorld()
+  w2.cities.freiburg.content.challenges![0].contexto.fimFlags = ['devolvido', 'resgate_recompensado', 'fim_fantasma']
+  const badFreiburg = validateWorldContent(w2, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+  expect(badFreiburg.errors.some(e => e.code === 'orphan-flag' && e.message.includes('fim_fantasma'))).toBe(true)
+  expect(badFreiburg.errors.some(e => e.code === 'orphan-flag' && e.message.includes('resgate_recompensado'))).toBe(false)
+})
