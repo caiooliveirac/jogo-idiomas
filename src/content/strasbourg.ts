@@ -796,12 +796,13 @@ export const strasbourg: CityContent = {
     { node: 'joris_route', if: ['joris:bois', 'pista:colmar'], done: 'joris:depart', outroDia: true },
   ], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
   // strasbourg-praca.ts: moradores sempre presentes (sem `pista:strassburg`), para quem entra direto em Strasbourg.
+  // O 1º encontro abre a qualquer hora; capítulos e ritual só de dia, como Roux e Henri (a seta não fica presa neles à noite).
   { id: 'lucie', who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, capitulos: [
-    { node: 'lucie_repas', if: 'lucie:c1', done: 'lucie:repas', outroDia: true },
-    { node: 'lucie_famille', if: 'lucie:repas', done: 'lucie:famille', outroDia: true },
-    { node: 'lucie_roux', if: 'lucie:famille', done: 'lucie:roux', outroDia: true },
-    { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie'], done: 'lucie:merci' },
-    { node: 'lucie_dia', if: 'lucie:c1', done: 'lucie:dia', diario: true },
+    { node: 'lucie_repas', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:repas', outroDia: true },
+    { node: 'lucie_famille', if: ['lucie:repas', '!periodo:noite'], done: 'lucie:famille', outroDia: true },
+    { node: 'lucie_roux', if: ['lucie:famille', '!periodo:noite'], done: 'lucie:roux', outroDia: true },
+    { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie', '!periodo:noite'], done: 'lucie:merci' },
+    { node: 'lucie_dia', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:dia', diario: true },
   ] },
   { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', at: { x: -4, z: 1.5 }, color: '#4b5d3a', capitulos: [
     { node: 'bastien_quartiers', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:quartiers', outroDia: true },
