@@ -1,28 +1,98 @@
-// Painel da estação: destinos, tempo e preço; viajar recarrega a página na cidade nova com o mesmo herói.
+// Painel da estação: destinos, idioma, tempo, preço e motivo narrativo/pista ativa (sem bloqueio por CEFR).
+// Viajar recarrega a página na cidade nova com o mesmo herói.
 import type { Game } from '../core/game.ts'
 import { fmtMoney } from '../core/rpg.ts'
-import { destinations, travel, type WorldDef } from '../core/world.ts'
+import { travel, travelMotives, type DiaryClueRef, type TravelMotiveView, type WorldDef } from '../core/world.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 let shownFor = ''
+
+const LANG_NAMES: Record<string, string> = {
+  de: 'alemão',
+  fr: 'francês',
+  en: 'inglês',
+  es: 'espanhol',
+}
+
+function esc(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function langLabel(lang: string): string {
+  return LANG_NAMES[lang.trim().toLowerCase()] ?? lang
+}
+
+/** Renderização pura do painel da estação (testável sem navegador). */
+export function renderStationHtml(
+  g: Game,
+  world: WorldDef,
+  motives?: TravelMotiveView[],
+  errorMsg?: string,
+): string {
+  const list = motives ?? travelMotives(world, g.state.hero.city, g.state.flags)
+  const opts = list.map(m => {
+    const city = world.cities[m.to]
+    const cityName = city?.content.name ?? m.cityName
+    const country = city?.country ?? m.country
+    const langText = `${langLabel(m.lang)} (${m.lang})`
+    const pistaBadge = m.temPista
+      ? `<small class="destino-pista ativa" data-pista-ativa="true"><span class="ev-tag ok">Pista ativa</span> ${esc(m.motivo)}${m.destinoLocal ? ` · ${esc(m.destinoLocal)}` : ''}</small>`
+      : `<small class="destino-pista livre" data-pista-ativa="false"><span class="ev-tag">Exploração livre</span> ${esc(m.motivo)}</small>`
+    return `<button type="button" class="destino${m.temPista ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
+      `<strong>🚆 ${esc(cityName)}</strong>` +
+      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${m.minutes} min · ${esc(fmtMoney(m.price))}</small>` +
+      pistaBadge +
+      `<small class="destino-nivel">${esc(m.avisoNivel)}</small>` +
+      `</button>`
+  }).join('')
+
+  const emptyNote = list.length === 0 ? '<p class="estacao-vazia"><small>Nenhum trem disponível nesta estação.</small></p>' : ''
+  const errHtml = errorMsg
+    ? `<p class="erro" role="alert">${esc(errorMsg)}</p>`
+    : '<p class="erro" role="alert" hidden></p>'
+
+  return `<b>Estação</b> <small>você tem ${esc(fmtMoney(g.state.hero.money))} · nível ${esc(g.state.level)}</small>` +
+    `<p class="estacao-livre"><small>Viagem livre em qualquer nível (A1, A2 ou B1) — sem bloqueio por CEFR.</small></p>` +
+    `<div class="destinos">${opts}</div>${emptyNote}${errHtml}`
+}
+
+/** Tenta embarcar no trem a partir da estação, retornando erro legível quando falta dinheiro. */
+export function requestStationTravel(
+  g: Game,
+  world: WorldDef,
+  to: string,
+): { ok: true; to: string; cityName: string } | { ok: false; error: string } {
+  const r = travel(g.state.hero, world, to)
+  if (!r.ok) return { ok: false, error: `Não dá: ${r.why}.` }
+  for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
+  return { ok: true, to, cityName: world.cities[to].content.name }
+}
 
 export function stationPanel(g: Game, world: WorldDef, onTravel: (to: string) => void) {
   const el = $('#estacao')
   const st = g.state.atStation
   if (!st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
-  if (shownFor === st + g.state.hero.money) { el.hidden = false; return }
-  shownFor = st + g.state.hero.money
-  const opts = destinations(world, g.state.hero.city).map(d => {
-    const c = world.cities[d.to]
-    return `<button data-to="${d.to}">🚆 ${c.content.name}<small>${c.country} · ${d.minutes} min · ${fmtMoney(d.price)}</small></button>`
-  }).join('')
-  el.innerHTML = `<b>Estação</b> <small>você tem ${fmtMoney(g.state.hero.money)}</small><div class="destinos">${opts}</div><p class="erro" hidden></p>`
+  const diaryClues = (g.state as { diaryClues?: readonly DiaryClueRef[] }).diaryClues ?? []
+  const motives = travelMotives(world, g.state.hero.city, g.state.flags, diaryClues)
+  const key = `${st}|${g.state.hero.money}|${g.state.level}|${motives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
+  if (shownFor === key) { el.hidden = false; return }
+  shownFor = key
+  el.innerHTML = renderStationHtml(g, world, motives)
   el.hidden = false
   el.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach(b => b.onclick = () => {
-    const r = travel(g.state.hero, world, b.dataset.to!)
-    if (!r.ok) { const e = el.querySelector<HTMLElement>('.erro')!; e.hidden = false; e.textContent = `Não dá: ${r.why}.`; return }
-    for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
-    el.innerHTML = `<p class="viagem">🚆 ${world.cities[b.dataset.to!].content.name}…</p>`
-    setTimeout(() => onTravel(b.dataset.to!), 1600)
+    const res = requestStationTravel(g, world, b.dataset.to!)
+    if (!res.ok) {
+      const e = el.querySelector<HTMLElement>('.erro')!
+      e.hidden = false
+      e.textContent = res.error
+      return
+    }
+    el.innerHTML = `<p class="viagem">🚆 ${esc(res.cityName)}…</p>`
+    setTimeout(() => onTravel(res.to), 1600)
   })
 }
