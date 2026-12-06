@@ -1,0 +1,35 @@
+# Reprodução automatizada ANTES da correção (issue #22)
+# Comando: npx vitest run src/ui/hud.test.ts (sobre o commit 4c204dc)
+# Resultado: 2 testes de reprodução falharam confirmando que:
+#   1) após concluir o barquinho ('devolvido'), reabrir recriava boat === 'antes' e
+#      nextPendingChallenge retornava 'freiburg-barco-escuta' em vez de 'freiburg-padaria-pedido';
+#   2) após concluir todas as missões de Freiburg, reabrir recriava boat === 'antes',
+#      nextPendingChallenge voltava ao barquinho e evidence ficava vazio.
+
+ FAIL  src/ui/hud.test.ts > reprodução issue #22: progresso persiste após barquinho e fim de Freiburg > reabrir após concluir o barquinho não reinicia lena_oi e avança para a padaria
+AssertionError: expected 'antes' to be 'devolvido' // Object.is equality
+
+Expected: "devolvido"
+Received: "antes"
+
+ ❯ src/ui/hud.test.ts:177:27
+    175|       now: 2000,
+    176|     }, rpg)
+    177|     expect(g2.state.boat).toBe('devolvido')
+       |                           ^
+    178|     expect(nextPendingChallenge('freiburg', g2.state.flags)?.id).toBe(…
+    179|     expect(objectivePos(g2)).toEqual(freiburgMapa.anchors.hug)
+
+ FAIL  src/ui/hud.test.ts > reprodução issue #22: progresso persiste após barquinho e fim de Freiburg > reabrir após concluir todas as missões de Freiburg não volta ao barquinho
+AssertionError: expected 'antes' to be 'devolvido' // Object.is equality
+
+Expected: "devolvido"
+Received: "antes"
+
+ ❯ src/ui/hud.test.ts:202:27
+    200|       now: 3000,
+    201|     }, rpg)
+    202|     expect(g2.state.boat).toBe('devolvido')
+       |                           ^
+    203|     expect(nextPendingChallenge('freiburg', g2.state.flags)).toBeUndef…
+    204|     expect(g2.state.evidence.length).toBeGreaterThan(0)

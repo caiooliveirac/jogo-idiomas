@@ -2,14 +2,25 @@ import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { newGame, step, sayFree, consultWord, saveWordInGame } from '../core/game.ts'
-import { renderDialogHtml } from './hud.ts'
+import { newGame, step, sayFree, consultWord, saveWordInGame, objectivePos, hint } from '../core/game.ts'
+import { SAVE_VERSION } from '../core/pedagogia.ts'
+import { DAY_MS, review } from '../core/vocab.ts'
+import { botTick, runBot } from '../core/bot.ts'
+import { completedChallengeIds, newlyCompletedChallenges, renderDialogHtml, renderStartScreenHtml } from './hud.ts'
+import { renderForecastCard } from './missao.ts'
 import {
+  cityChallenges,
+  cityDestinations,
+  cityProgressSummary,
   loadSavedMemory,
   captureMemory,
+  nextPendingChallenge,
+  questEvidence,
+  resetCityVisit,
   savedWords,
   serializeSavedMemory,
   togglePriority,
+  type ChoiceReason,
 } from './pedagogia-bridge.ts'
 
 function openLena(level: 'A1' | 'A2' | 'B1') {
@@ -64,7 +75,7 @@ describe('persistência versionada e retrocompatibilidade (freiburg-memoria-v1)'
     expect(loaded.lex['das Boot'].said).toBe(2)
     expect(loaded.hero?.level).toBe(2)
     expect(loaded.hero?.money).toBe(2880)
-    expect(loaded.v).toBe(2)
+    expect(loaded.v).toBe(SAVE_VERSION)
     expect(loaded.vocab.v).toBe(1)
   })
 
@@ -95,7 +106,7 @@ describe('persistência versionada e retrocompatibilidade (freiburg-memoria-v1)'
     const loaded = loadSavedMemory('{invalido')
     expect(loaded.visitas).toBe(0)
     expect(loaded.lenaAmiga).toBe(false)
-    expect(loaded.v).toBe(2)
+    expect(loaded.v).toBe(SAVE_VERSION)
     expect(loaded.vocab.v).toBe(1)
   })
 })
@@ -151,4 +162,234 @@ it('migração da UI intermediária mantém encontros não salvos fora da fila',
   }), 1000)
   expect(mem.vocab.entries['de:boot']).toMatchObject({ heard: 8, said: 2, saved: false })
   expect(savedWords(mem.vocab, 'de')).toEqual([])
+})
+
+describe('regressão issue #22: progresso persiste após barquinho, padaria e fim de Freiburg', () => {
+  it('1) concluir o barquinho, serializar, recarregar e reabrir avança para a padaria sem reiniciar lena_oi', () => {
+    const mem = loadSavedMemory(null, 1000)
+    const reasons = new Map<string, ChoiceReason>([['freiburg-barco-escuta', 'habilidade']])
+    const g1 = newGame(freiburg, freiburgMapa, 'A2', { profile: mem.profile, vocab: mem.vocab, now: 1000 }, rpg)
+    while (!g1.state.flags.includes('devolvido') && g1.state.t < 200) {
+      botTick(g1)
+      step(g1, 1 / 30)
+    }
+    expect(g1.state.flags).toContain('devolvido')
+    captureMemory(mem, g1, false, reasons)
+    const raw = serializeSavedMemory(mem)
+    const reloaded = loadSavedMemory(raw, 2000)
+    expect(reloaded.level).toBe('A2')
+    expect(reloaded.progresso.freiburg.choiceReasons['freiburg-barco-escuta']).toBe('habilidade')
+    expect(loadSavedMemory(serializeSavedMemory(reloaded))).toEqual(reloaded)
+
+    const g2 = newGame(freiburg, freiburgMapa, reloaded.level ?? 'A2', {
+      lenaAmiga: reloaded.lenaAmiga,
+      hero: reloaded.hero,
+      profile: reloaded.profile,
+      vocab: reloaded.vocab,
+      progress: reloaded.progresso.freiburg,
+      now: 2000,
+    }, rpg)
+    expect(g2.state.boat).toBe('devolvido')
+    expect(objectivePos(g2)).toEqual(freiburgMapa.anchors.hug)
+    expect(hint(g2)).toContain('Frau Hug')
+
+    const next = nextPendingChallenge('freiburg', g2.state.flags)!
+    expect(next.id).toBe('freiburg-padaria-pedido')
+    const card = renderForecastCard({
+      challenge: next,
+      level: g2.state.level,
+      lexicon: freiburg.lexicon,
+      reason: 'interesse',
+      highlighted: false,
+      allChallenges: cityChallenges('freiburg'),
+      doneFlags: g2.state.flags,
+      cityName: freiburg.name,
+      destinations: cityDestinations('freiburg'),
+    })
+    expect(card).toContain('Padaria da Frau Hug')
+    expect(card).toContain('✓ O barquinho da Lena')
+
+    // Pré-popular seenChallenges evita abrir evidência antiga do barco no frame 1
+    const seen = new Set(completedChallengeIds('freiburg', g2.state.flags))
+    expect(seen.has('freiburg-barco-escuta')).toBe(true)
+    expect(newlyCompletedChallenges('freiburg', g2.state.flags, seen)).toEqual([])
+
+    // Andar perto da Lena não dispara startEscape nem abre lena_oi
+    g2.state.player = { ...g2.state.lena }
+    for (let i = 0; i < 20; i++) step(g2, 0.1)
+    expect(g2.state.node).not.toBe('lena_oi')
+    expect(g2.state.boat).toBe('devolvido')
+  })
+
+  it('2) concluir barquinho + padaria e reabrir deixa reencontro e corrida prontos sem repetir barco nem padaria', () => {
+    const mem = loadSavedMemory(null, 1000)
+    const g1 = newGame(freiburg, freiburgMapa, 'A2', { profile: mem.profile, vocab: mem.vocab, now: 1000 }, rpg)
+    while (!(g1.state.flags.includes('devolvido') && g1.state.flags.includes('padaria')) && g1.state.t < 300) {
+      botTick(g1)
+      step(g1, 1 / 30)
+    }
+    captureMemory(mem, g1)
+    const reloaded = loadSavedMemory(serializeSavedMemory(mem), 3000)
+    const g2 = newGame(freiburg, freiburgMapa, 'A2', {
+      lenaAmiga: reloaded.lenaAmiga,
+      hero: reloaded.hero,
+      profile: reloaded.profile,
+      vocab: reloaded.vocab,
+      progress: reloaded.progresso.freiburg,
+      now: 3000,
+    }, rpg)
+    expect(g2.state.boat).toBe('devolvido')
+    expect(g2.state.flags).toEqual(expect.arrayContaining(['devolvido', 'padaria', 'reencontro']))
+    expect(nextPendingChallenge('freiburg', g2.state.flags)?.id).toBe('corrida-baechle')
+
+    // Aproximar da Frau Hug não reabre a padaria; aproximar da Lena abre a corrida
+    g2.state.player = { ...freiburgMapa.anchors.hug }
+    step(g2, 0.1)
+    expect(g2.state.node).toBeNull()
+    g2.state.player = { ...freiburgMapa.anchors.lena }
+    step(g2, 0.1)
+    expect(g2.state.node).toBe('lena_rennen')
+  })
+
+  it('3) concluir todas as missões de Freiburg persiste evidências, perfil, vocabulário/SRS e oferece estação/Strasbourg ou nova visita', () => {
+    const t0 = 10_000
+    const mem = loadSavedMemory(null, t0)
+    const g1 = newGame(freiburg, freiburgMapa, 'A2', { profile: mem.profile, vocab: mem.vocab, now: t0 }, rpg)
+    // Salva palavra e registra recuperação SRS
+    const entry = saveWordInGame(g1, 'die Brezel', 'desafio', 'hug_oi', 'freiburg-padaria-pedido')
+    review(g1.state.vocab, entry.key, 'recuperou', { now: t0 + 500 })
+    // Roda até concluir todas as missões
+    runBot(g1, step, { textoLivre: true })
+    expect(g1.state.phase).toBe('fim')
+    captureMemory(mem, g1, true)
+
+    const reloaded = loadSavedMemory(serializeSavedMemory(mem), t0 + 5000)
+    const g2 = newGame(freiburg, freiburgMapa, reloaded.level ?? 'A2', {
+      lenaAmiga: reloaded.lenaAmiga,
+      hero: reloaded.hero,
+      profile: reloaded.profile,
+      vocab: reloaded.vocab,
+      progress: reloaded.progresso.freiburg,
+      now: t0 + 5000,
+    }, rpg)
+    expect(g2.state.boat).toBe('devolvido')
+    expect(nextPendingChallenge('freiburg', g2.state.flags)).toBeUndefined()
+    expect(g2.state.evidence.length).toBeGreaterThan(0)
+    expect(questEvidence(g2, cityChallenges('freiburg')[0]).evidences.length).toBeGreaterThan(0)
+    expect(g2.state.profile.de).toEqual(g1.state.profile.de)
+    expect(g2.state.vocab.entries['de:brezel']).toMatchObject({
+      saved: true,
+      recuperacoes: 1,
+      intervaloDias: 1,
+      due: t0 + 500 + DAY_MS,
+    })
+
+    const summary = cityProgressSummary('freiburg', reloaded.progresso.freiburg)
+    expect(summary.allDone).toBe(true)
+    expect(summary.destinations[0]?.to).toBe('strasbourg')
+  })
+
+  it('4) migração de save v2 do Caio (lenaAmiga: true) marca o barquinho concluído sem inventar proficiência', () => {
+    const v2Raw = JSON.stringify({
+      v: 2,
+      visitas: 1,
+      lenaAmiga: true,
+      lex: { 'das Boot': { heard: 6, understood: 4, said: 2, last: 999 } },
+      hero: { level: 2, xp: 40, money: 2500, city: 'freiburg', friends: { Lena: 1 } },
+      profile: {},
+      vocab: { v: 1, entries: {} },
+      interesses: [],
+    })
+    const loaded = loadSavedMemory(v2Raw, 5000)
+    expect(loaded.v).toBe(SAVE_VERSION)
+    expect(loaded.progresso.freiburg.boat).toBe('devolvido')
+    expect(loaded.progresso.freiburg.flags).toContain('devolvido')
+    expect(loaded.profile).toEqual({})
+
+    const g = newGame(freiburg, freiburgMapa, 'A1', {
+      lenaAmiga: loaded.lenaAmiga,
+      hero: loaded.hero,
+      profile: loaded.profile,
+      vocab: loaded.vocab,
+      progress: loaded.progresso.freiburg,
+      now: 5000,
+    }, rpg)
+    expect(g.state.boat).toBe('devolvido')
+    expect(nextPendingChallenge('freiburg', g.state.flags)?.id).toBe('freiburg-padaria-pedido')
+    expect(g.state.profile.de.leitura.demonstrado).toBe(0)
+    expect(g.state.profile.de.escuta.demonstrado).toBe(0)
+  })
+
+  it('5) resetCityVisit limpa só o percurso da cidade mantendo hero, profile, vocab/SRS, interesses, visitas e lenaAmiga', () => {
+    const t0 = 20_000
+    const mem = loadSavedMemory(null, t0)
+    togglePriority(mem.interesses, 'fraqueza:de:fala')
+    const g1 = newGame(freiburg, freiburgMapa, 'A2', { profile: mem.profile, vocab: mem.vocab, now: t0 }, rpg)
+    const e = saveWordInGame(g1, 'die Tüte', 'desafio', 'hug_tuete')
+    review(g1.state.vocab, e.key, 'recuperou', { now: t0 + 100 })
+    runBot(g1, step, { textoLivre: true })
+    captureMemory(mem, g1, true)
+
+    const beforeHero = structuredClone(mem.hero)
+    const beforeProfile = structuredClone(mem.profile)
+    const beforeVocab = structuredClone(mem.vocab)
+
+    const fresh = resetCityVisit(mem, 'freiburg')
+    // Função pura: não mutou mem original
+    expect(mem.progresso.freiburg).toBeDefined()
+    expect(fresh.progresso.freiburg).toBeUndefined()
+    expect(fresh.hero).toEqual(beforeHero)
+    expect(fresh.profile).toEqual(beforeProfile)
+    expect(fresh.vocab).toEqual(beforeVocab)
+    expect(fresh.interesses).toEqual(['fraqueza:de:fala'])
+    expect(fresh.visitas).toBe(1)
+    expect(fresh.lenaAmiga).toBe(true)
+
+    // Ao recarregar o save v3 após nova visita, o barco recomeça limpo (com Lena amiga)
+    const reloaded = loadSavedMemory(serializeSavedMemory(fresh), t0 + 1000)
+    expect(reloaded.progresso.freiburg).toBeUndefined()
+    const gReplay = newGame(freiburg, freiburgMapa, 'A2', {
+      lenaAmiga: reloaded.lenaAmiga,
+      hero: reloaded.hero,
+      profile: reloaded.profile,
+      vocab: reloaded.vocab,
+      progress: reloaded.progresso.freiburg,
+      now: t0 + 1000,
+    }, rpg)
+    expect(gReplay.state.boat).toBe('antes')
+    expect(gReplay.state.flags).toEqual(['amiga'])
+  })
+
+  it('renderStartScreenHtml exibe cidade/idioma ativos, resumo do progresso, Continuar e Nova visita', () => {
+    const freiburgHtml = renderStartScreenHtml({
+      cityName: 'Freiburg · Münsterplatz',
+      lang: 'de',
+      visits: 1,
+      friend: true,
+      savedLevel: 'A2',
+      completedTitles: ['O barquinho da Lena'],
+      nextTitle: 'Padaria da Frau Hug',
+      allDone: false,
+      hasProgress: true,
+    })
+    expect(freiburgHtml).toContain('Freiburg')
+    expect(freiburgHtml).toContain('✓ O barquinho da Lena')
+    expect(freiburgHtml).toContain('Padaria da Frau Hug')
+    expect(freiburgHtml).toContain('Continuar em A2')
+    expect(freiburgHtml).toContain('mantém seu progresso')
+    expect(freiburgHtml).toContain('data-start-action="new-visit"')
+
+    const strasbourgHtml = renderStartScreenHtml({
+      cityName: 'Strasbourg · Place de la Cathédrale',
+      lang: 'fr',
+      visits: 2,
+      friend: true,
+      savedLevel: 'B1',
+      hasProgress: false,
+    })
+    expect(strasbourgHtml).toContain('Strasbourg')
+    expect(strasbourgHtml).toContain('francês')
+    expect(strasbourgHtml).not.toContain('Freiburg')
+    expect(strasbourgHtml).not.toContain('alemão')
+  })
 })

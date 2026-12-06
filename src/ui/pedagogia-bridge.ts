@@ -2,19 +2,23 @@
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { world } from '../content/world.ts'
 import type { Game } from '../core/game.ts'
-import { migrate, saveV, type SavedState, forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
-  type ChallengeDef, type Evidence, type Skill } from '../core/pedagogia.ts'
+import { destinations } from '../core/world.ts'
+import {
+  migrate, saveV, sanitizeCityProgress, hasCityProgressData,
+  type ChoiceReason, type CityProgress, type SavedState,
+  forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
+  type ChallengeDef, type Evidence, type Skill,
+} from '../core/pedagogia.ts'
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
-export type { ChallengeDef } from '../core/pedagogia.ts'
+export type { ChallengeDef, ChoiceReason, CityProgress, SavedState } from '../core/pedagogia.ts'
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
   leitura: 'Leitura', escuta: 'Escuta', fala: 'Fala', escrita: 'Escrita', gramatica: 'Gramática', vocabulario: 'Vocabulário',
 }
 export const SKILL_LABEL = { ...SKILL_SHORT, vocabulario: 'Recuperação de vocabulário' }
-export type ChoiceReason = 'interesse' | 'habilidade'
 
 export function langDisplayName(lang: string) {
   return ({ de: 'alemão', fr: 'francês', en: 'inglês', es: 'espanhol' } as Record<string, string>)[lang] ?? lang
@@ -131,6 +135,58 @@ export function highlightedChallengeIds(items: readonly PriorityItem[]) {
   return new Set(items.filter(i => i.active).flatMap(i => i.matchingChallengeIds))
 }
 
+export interface CityDestinationInfo {
+  to: string
+  name: string
+  country: string
+  minutes: number
+  price: number
+}
+
+export interface CityProgressSummary {
+  cityId: string
+  cityName: string
+  lang: string
+  completedChallenges: ChallengeDef[]
+  pendingChallenges: ChallengeDef[]
+  nextChallenge: ChallengeDef | undefined
+  allDone: boolean
+  hasProgress: boolean
+  destinations: CityDestinationInfo[]
+}
+
+export function cityDestinations(cityId: string): CityDestinationInfo[] {
+  return destinations(world, cityId).map(d => ({
+    to: d.to,
+    name: world.cities[d.to]?.content.name ?? d.to,
+    country: world.cities[d.to]?.country ?? '',
+    minutes: d.minutes,
+    price: d.price,
+  }))
+}
+
+export function cityProgressSummary(cityId: string, progress?: CityProgress): CityProgressSummary {
+  const entry = world.cities[cityId]
+  const all = cityChallenges(cityId)
+  const flags = progress?.flags ?? []
+  const completedChallenges = all.filter(c => isChallengeDone(c, flags))
+  const pendingChallenges = all.filter(c => !isChallengeDone(c, flags))
+  const nextChallenge = pendingChallenges[0]
+  const allDone = all.length > 0 && pendingChallenges.length === 0
+  const hasProgress = completedChallenges.length > 0 || (progress?.evidence.length ?? 0) > 0
+  return {
+    cityId,
+    cityName: entry?.content.name ?? cityId,
+    lang: entry?.content.lang ?? 'de',
+    completedChallenges,
+    pendingChallenges,
+    nextChallenge,
+    allDone,
+    hasProgress,
+    destinations: cityDestinations(cityId),
+  }
+}
+
 // Mesmo caminho de migração/serialização usado em main, testável sem localStorage.
 
 export function loadSavedMemory(raw: string | null, now = Date.now()): SavedState {
@@ -138,12 +194,43 @@ export function loadSavedMemory(raw: string | null, now = Date.now()): SavedStat
   return migrate(raw, { defaultLang: 'de', legacyLexicons, now })
 }
 
-export function captureMemory(mem: SavedState, g: Game, end = false) {
+export function captureMemory(
+  mem: SavedState,
+  g: Game,
+  end = false,
+  choiceReasons?: ReadonlyMap<string, ChoiceReason>,
+) {
   mem.hero = g.state.hero
+  mem.level = g.state.level
   mem.profile = g.state.profile
   mem.vocab = g.state.vocab
   mem.lex = vocabToLex(mem.vocab)
   mem.lenaAmiga ||= g.state.flags.includes('devolvido')
   if (end) mem.visitas++
+  const cityKey = g.city.id.trim().toLowerCase()
+  const reasonsObj: Record<string, ChoiceReason> = { ...(mem.progresso[cityKey]?.choiceReasons ?? {}) }
+  if (choiceReasons) {
+    for (const [cid, reason] of choiceReasons) reasonsObj[cid] = reason
+  }
+  const clean = sanitizeCityProgress({
+    flags: g.state.flags,
+    boat: g.state.boat === 'devolvido' || g.state.flags.includes('devolvido') ? 'devolvido' : 'antes',
+    evidence: g.state.evidence,
+    savedByChallenge: g.state.savedByChallenge,
+    choiceReasons: reasonsObj,
+  })
+  if (hasCityProgressData(clean)) mem.progresso[cityKey] = clean
+  else delete mem.progresso[cityKey]
 }
+
+/**
+ * Função pura: inicia uma nova visita da cidade indicada limpando apenas o progresso daquela cidade,
+ * mantendo herói, perfil por idioma, vocabulário/SRS, interesses, visitas, nível e amizade com a Lena.
+ */
+export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
+  const next = migrate(saveV(mem))
+  delete next.progresso[cityId.trim().toLowerCase()]
+  return next
+}
+
 export const serializeSavedMemory = (mem: SavedState) => saveV(mem)

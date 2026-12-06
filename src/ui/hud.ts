@@ -7,7 +7,7 @@ import { type Lex } from '../core/lexicon.ts'
 import { pathLength } from '../core/map.ts'
 import { hasAudio, speak } from '../audio.ts'
 import type { View } from '../render/scene.ts'
-import { cityChallenges, isChallengeDone, questEvidence, savedWords, type ChoiceReason } from './pedagogia-bridge.ts'
+import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedWords, type ChallengeDef, type ChoiceReason } from './pedagogia-bridge.ts'
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
@@ -20,15 +20,94 @@ const LEVEL_HINT: Record<Level, string> = {
   B1: 'Sem seta e sem tradução fácil: o que dizem fora da tela guia você.',
 }
 
-export function startScreen(onStart: (l: Level) => void, visits: number, friend: boolean) {
-  const el = $('#inicio')
-  el.innerHTML = `<div class="card">
-    <h1>Freiburg <span>· Münsterplatz</span></h1>
-    <p class="sub">${visits ? `Visita nº ${visits + 1}.${friend ? ' A Lena lembra de você.' : ''}` : 'Uma manhã na praça da catedral.'} Escolha o nível do seu alemão:</p>
-    <div class="levels">${LEVELS.map(l => `<button data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}</small></button>`).join('')}</div>
+export interface StartScreenOpts {
+  cityName: string
+  lang: string
+  visits: number
+  friend: boolean
+  savedLevel?: Level
+  completedTitles?: readonly string[]
+  nextTitle?: string
+  allDone?: boolean
+  hasProgress?: boolean
+  nextDestinationName?: string
+}
+
+/** Função pura: renderiza a tela inicial com nome/idioma da cidade, progresso salvo, Continuar e Nova visita. */
+export function renderStartScreenHtml(opts: StartScreenOpts): string {
+  const [mainTitle, subTitle] = opts.cityName.split('·').map(s => s.trim())
+  const langName = langDisplayName(opts.lang)
+  const completed = opts.completedTitles ?? []
+  const continueLevel: Level = opts.savedLevel ?? 'A1'
+  const showContinue = Boolean(opts.hasProgress || opts.savedLevel)
+
+  let progressHtml = ''
+  if (opts.hasProgress) {
+    const doneLine = completed.length
+      ? `<p><b>Concluído:</b> ${completed.map(t => `✓ ${esc(t)}`).join(' · ')}</p>`
+      : ''
+    const nextLine = opts.allDone
+      ? `<p><b>Todas as missões concluídas!</b>${opts.nextDestinationName ? ` Próximo destino: ${esc(opts.nextDestinationName)}.` : ' Explore livremente ou comece uma nova visita.'}</p>`
+      : opts.nextTitle
+        ? `<p><b>Próximo passo:</b> ${esc(opts.nextTitle)}</p>`
+        : ''
+    progressHtml = `<div class="inicio-progresso" aria-label="Progresso salvo">${doneLine}${nextLine}</div>`
+  }
+
+  const visitLine = opts.visits
+    ? `Visita nº ${opts.visits + 1}.${opts.friend && opts.lang === 'de' ? ' A Lena lembra de você.' : ''}`
+    : opts.lang === 'fr'
+      ? 'Uma manhã na praça da catedral em francês.'
+      : 'Uma manhã na praça da catedral.'
+
+  const continueLabel = opts.hasProgress
+    ? opts.allDone
+      ? `Continuar em ${continueLevel} · Escolher próximo passo`
+      : opts.nextTitle
+        ? `Continuar em ${continueLevel} · ${opts.nextTitle}`
+        : `Continuar em ${continueLevel}`
+    : `Continuar em ${continueLevel}`
+
+  const levelPrompt = opts.hasProgress
+    ? `Ou escolha outro nível de ${esc(langName)} (mantém seu progresso):`
+    : `Escolha o nível do seu ${esc(langName)}:`
+
+  return `<div class="card">
+    <h1>${esc(mainTitle)}${subTitle ? ` <span>· ${esc(subTitle)}</span>` : ''}</h1>
+    <p class="sub">${esc(visitLine)}</p>
+    ${progressHtml}
+    ${showContinue ? `<button type="button" class="inicio-continuar alvo-toque" data-start-action="continue" data-l="${continueLevel}">${esc(continueLabel)}</button>` : ''}
+    <p class="sub">${levelPrompt}</p>
+    <div class="levels">${LEVELS.map(l => `<button type="button" class="${opts.savedLevel === l ? 'on' : ''}" data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}${opts.savedLevel === l ? ' (nível salvo)' : ''}</small></button>`).join('')}</div>
+    ${opts.hasProgress ? `<button type="button" class="inicio-novavisita alvo-toque" data-start-action="new-visit" data-l="${continueLevel}">Nova visita (rejogar ${esc(mainTitle)} mantendo perfil e vocabulário)</button>` : ''}
     <p class="hint">Toque ou clique no chão para andar. Teclado: WASD ou setas; espaço pega ou empurra.</p>
   </div>`
-  el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => b.onclick = () => { el.hidden = true; onStart(b.dataset.l as Level) })
+}
+
+export function startScreen(
+  opts: StartScreenOpts & { onStart: (l: Level) => void; onNewVisit?: (l: Level) => void },
+) {
+  const el = $('#inicio')
+  el.innerHTML = renderStartScreenHtml(opts)
+  el.hidden = false
+  el.querySelectorAll<HTMLButtonElement>('button[data-l]').forEach(b => {
+    b.onclick = () => {
+      const level = (b.dataset.l as Level) || opts.savedLevel || 'A1'
+      el.hidden = true
+      if (b.dataset.startAction === 'new-visit' && opts.onNewVisit) opts.onNewVisit(level)
+      else opts.onStart(level)
+    }
+  })
+}
+
+/** Função pura: devolve desafios já concluídos na cidade (para pré-popular `seenChallenges` na restauração). */
+export function completedChallengeIds(cityId: string, flags: readonly string[]): string[] {
+  return cityChallenges(cityId).filter(ch => isChallengeDone(ch, flags)).map(ch => ch.id)
+}
+
+/** Função pura: devolve apenas desafios concluídos ainda não vistos nesta sessão. */
+export function newlyCompletedChallenges(cityId: string, flags: readonly string[], seen: ReadonlySet<string>): ChallengeDef[] {
+  return cityChallenges(cityId).filter(ch => !seen.has(ch.id) && isChallengeDone(ch, flags))
 }
 
 /**
@@ -68,9 +147,13 @@ export interface HudPedagogyHooks {
   onPersist(): void
   onOpenVocab(req: OpenVocabRequest): void
   onShowEvidence(challengeId: string): void
+  onNewVisit?: (g: Game) => void
 }
 
-export interface Hud { update(g: Game, view: View): void }
+export interface Hud {
+  update(g: Game, view: View): void
+  syncInitialChallenges(g: Game): void
+}
 
 type SR = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; start(): void }
 
@@ -163,8 +246,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
   function syncWorldEvidences(g: Game) {
     if (!ped) return
-    for (const ch of cityChallenges(g.city.id)) {
-      if (seenChallenges.has(ch.id) || !isChallengeDone(ch, g.state.flags)) continue
+    for (const ch of newlyCompletedChallenges(g.city.id, g.state.flags, seenChallenges)) {
       seenChallenges.add(ch.id)
       ped.onPersist()
       if (!ped.bot && g.state.phase !== 'fim' && ch.contexto.evento) ped.onShowEvidence(ch.id)
@@ -212,11 +294,18 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         context: b.dataset.ctx ?? word.de, hasAudio: false, fonte: 'desafio', retrospectivo: true })
     })
     $('#fim').hidden = false
-    $('#denovo').onclick = () => location.reload()
+    $('#denovo').onclick = () => {
+      if (ped?.onNewVisit) ped.onNewVisit(g)
+      else location.reload()
+    }
     $('#seguir').onclick = () => { $('#fim').hidden = true; g.state.phase = 'explorar' }
   }
 
   return {
+    syncInitialChallenges(g) {
+      seenChallenges.clear()
+      for (const id of completedChallengeIds(g.city.id, g.state.flags)) seenChallenges.add(id)
+    },
     update(g, view) {
       const s = g.state
       $('#nivel').textContent = s.level

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { LEVELS, type Level } from './types.ts'
-import { newGame, step, choose, visibleChoices, matchChoice, sayFree, type Memory } from './game.ts'
+import { newGame, step, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, type Memory } from './game.ts'
 import { runBot, type BotOptions } from './bot.ts'
 import { isBlocked, pathLength } from './map.ts'
 import { toReview } from './lexicon.ts'
@@ -88,6 +88,102 @@ describe('aventura do barquinho', () => {
     expect(s.lex['das Boot'].heard).toBeGreaterThan(0)
     expect(s.lex['rot'].said).toBeGreaterThan(0)
     expect(toReview(s.lex)).toContain('die Tüte')
+  })
+
+  it('restaurar progresso após barquinho posiciona Lena na padaria, não dispara fuga e aponta para Frau Hug', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', {
+      lenaAmiga: true,
+      progress: {
+        flags: ['devolvido', 'pego'],
+        boat: 'devolvido',
+        evidence: [{
+          challengeId: 'freiburg-barco-escuta', lang: 'de', skill: 'leitura',
+          ok: true, firstTry: true, assists: ['nenhuma'], t: 5000,
+        }],
+        savedByChallenge: { 'freiburg-barco-escuta': ['de:boot'] },
+        choiceReasons: { 'freiburg-barco-escuta': 'interesse' },
+      },
+    })
+    expect(g.state.boat).toBe('devolvido')
+    expect(g.state.flags).toEqual(expect.arrayContaining(['devolvido', 'amiga', 'pego']))
+    expect(g.state.lena).toEqual(freiburgMapa.anchors.lenaWait)
+    expect(g.state.evidence).toHaveLength(1)
+    expect(g.state.savedByChallenge['freiburg-barco-escuta']).toEqual(['de:boot'])
+    expect(objectivePos(g)).toEqual(freiburgMapa.anchors.hug)
+    expect(hint(g)).toContain('Frau Hug')
+
+    // Andar perto da Lena e da Fischbrunnen não dispara startEscape nem lena_oi
+    g.state.player = { ...freiburgMapa.anchors.lena }
+    for (let i = 0; i < 20; i++) step(g, 0.1)
+    expect(g.state.boat).toBe('devolvido')
+    expect(g.state.node).toBeNull()
+    g.state.player = { ...g.state.lena }
+    for (let i = 0; i < 20; i++) step(g, 0.1)
+    expect(g.state.boat).toBe('devolvido')
+    expect(g.state.node).not.toBe('lena_oi')
+  })
+
+  it('restaurar barquinho + padaria deixa reencontro e corrida prontos sem repetir barco nem padaria', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', {
+      lenaAmiga: true,
+      progress: {
+        flags: ['devolvido', 'padaria', 'item:Brezel', 'rennen_aberto'],
+        boat: 'devolvido',
+        evidence: [],
+        savedByChallenge: {},
+        choiceReasons: {},
+      },
+    })
+    expect(g.state.boat).toBe('devolvido')
+    expect(g.state.flags).toContain('reencontro')
+    expect(g.state.flags).not.toContain('rennen_aberto')
+    expect(g.state.lena).toEqual(freiburgMapa.anchors.lena)
+    expect(objectivePos(g)).toEqual(freiburgMapa.anchors.lena)
+    expect(hint(g)).toContain('Fischbrunnen')
+
+    // Chegar perto da Frau Hug não reabre padaria
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    expect(g.state.node).toBeNull()
+
+    // Chegar perto da Lena abre diretamente a corrida (lena_rennen), sem softlock
+    g.state.player = { ...freiburgMapa.anchors.lena }
+    step(g, 0.1)
+    expect(g.state.node).toBe('lena_rennen')
+  })
+
+  it('restaurar todas as missões concluídas não reinicia barco nem corrida e aponta para a estação', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', {
+      lenaAmiga: true,
+      progress: {
+        flags: ['devolvido', 'padaria', 'reencontro', 'venceu'],
+        boat: 'devolvido',
+        evidence: [],
+        savedByChallenge: {},
+        choiceReasons: {},
+      },
+    })
+    expect(g.state.boat).toBe('devolvido')
+    expect(objectivePos(g)).toEqual(freiburgMapa.stations![0].at)
+    expect(hint(g)).toContain('estação de trem')
+
+    // Chegar perto da Lena ou da Frau Hug não reabre barco, padaria nem corrida
+    g.state.player = { ...freiburgMapa.anchors.lena }
+    for (let i = 0; i < 15; i++) step(g, 0.1)
+    expect(g.state.node).toBeNull()
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    for (let i = 0; i < 15; i++) step(g, 0.1)
+    expect(g.state.node).toBeNull()
+  })
+
+  it('flag() incrementa memoryRevision imediatamente ao registrar nova flag', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1')
+    const revBefore = g.state.memoryRevision
+    // Pisar no Bächle dispara flag('lenda')
+    g.state.player = { x: 0, z: 11 }
+    step(g, 0.1)
+    expect(g.state.flags).toContain('lenda')
+    expect(g.state.memoryRevision).toBeGreaterThan(revBefore)
   })
 })
 
