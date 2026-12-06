@@ -60,6 +60,8 @@ export interface State {
   closedNear: string | null
   /** Com quem é o diálogo aberto. */
   talking: string | null
+  /** Multiplicador da caminhada vindo das ações do herói (correr, bicicleta: src/core/acao.ts); ausente = 1. */
+  ritmo?: number
   /** Estação em que o jogador está parado (abre o painel de viagem). */
   atStation: string | null
   bubble: Bubble | null
@@ -721,7 +723,8 @@ export function walkTo(g: Game, target: Vec) {
 function travelSpeed(g: Game) {
   const s = g.state
   if (s.interior) return PLAYER_SPEED
-  return s.phase === 'regata' || s.boat === 'fugindo' ? RUN_SPEED : PLAYER_SPEED
+  const base = s.phase === 'regata' || s.boat === 'fugindo' ? RUN_SPEED : PLAYER_SPEED
+  return Math.max(base, PLAYER_SPEED * (s.ritmo ?? 1))
 }
 
 export function nudge(g: Game, dir: Vec, dt: number) {

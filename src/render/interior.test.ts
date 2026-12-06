@@ -208,7 +208,7 @@ function makeFakeDeps() {
       root,
       atual: () => cur,
       tem: c => clipSet.has(c),
-      clipes: () => clipList,
+      clipes: () => clipList, duracao: () => 1,
       passo: c => (/walk/i.test(c) ? 1.15 : /run/i.test(c) ? 2.8 : undefined),
       gesto(clipe) {
         cur = clipe
@@ -719,7 +719,7 @@ describe('escala, câmera interna, teto, colisões e orçamento enxuto (desktop 
       root,
       atual: () => 'Idle',
       tem: () => false,
-      clipes: () => [],
+      clipes: () => [], duracao: () => 1,
       passo: () => undefined,
       gesto() {},
       update() {},
@@ -1025,7 +1025,7 @@ describe('auditoria #133: colisão compartilhada e câmera com dados reais', () 
     const scene = buildInteriorScene(extractMapInteriors(freiburgMapa)[0], {
       loadModel: async () => null,
       loadActor: async () => ({
-        root, atual: () => 'Idle', tem: () => false, clipes: () => [], passo: () => undefined, gesto() {}, update() {},
+        root, atual: () => 'Idle', tem: () => false, clipes: () => [], duracao: () => 1, passo: () => undefined, gesto() {}, update() {},
       }),
     })
     await scene.ready()

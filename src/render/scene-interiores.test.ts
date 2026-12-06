@@ -32,6 +32,11 @@ vi.mock('three', async importOriginal => {
     },
   }
 })
+// Os atores são dublês sem esqueleto: o IK real é verificado em bicicleta.test.ts.
+vi.mock('./bicicleta.ts', async importOriginal => {
+  const mod = await importOriginal<typeof import('./bicicleta.ts')>()
+  return { ...mod, medidas: () => ({ perna: 0.82, braco: 0.55 }), ciclista: () => ({ posar() {} }) }
+})
 vi.mock('./modelo.ts', () => ({
   ator: (name: string) => new Promise<Ator>(resolve => { loads.actors.push({ name, resolve }) }),
   objeto: async (name: string) => { loads.objects.push(name); return null },
@@ -45,7 +50,7 @@ function fakeActor(name: string): Ator {
   const root = new THREE.Group()
   root.name = name
   return {
-    root, atual: () => 'Idle', tem: () => true, clipes: () => [],
+    root, atual: () => 'Idle', tem: () => true, clipes: () => [], duracao: () => 1,
     passo: () => 1.45, gesto: vi.fn(), update: vi.fn(),
   }
 }
@@ -70,8 +75,9 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   const actorCount = loads.actors.length
   const objectCount = loads.objects.length
   const residents = models.map(name => fakeActor(name))
+  const hero = fakeActor(elenco.heroi.modelo)
   for (const req of loads.actors) {
-    if (req.name !== elenco.joris.modelo) req.resolve(residents.find(a => a.root.name === req.name) ?? fakeActor(req.name))
+    if (req.name !== elenco.joris.modelo) req.resolve(residents.find(a => a.root.name === req.name) ?? (req.name === elenco.heroi.modelo ? hero : fakeActor(req.name)))
   }
   await Promise.resolve()
   view.draw(g, 1 / 30)
@@ -80,11 +86,21 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
     expect(r.update).toHaveBeenCalled()
   }
 
+  view.acaoHeroi.estado.bicicleta = true
+  view.draw(g, 1 / 30)
+  const bike = scene.getObjectByName('bicicleta-heroi')!
+  expect(bike.parent).toBe(street)
+  expect(bike.visible).toBe(true)
+
   g.state.player = { ...bakery.portal.at }
   enterInterior(g, bakery.id)
   view.draw(g, 1 / 30)
   expect(roots().map(o => o.name)).toEqual([`interior:${bakery.id}`])
   expect(street.visible).toBe(false)
+  expect(bike.visible).toBe(false) // mesmo com input antigo entre dois quadros
+  expect(bike.parent).toBe(street)
+  expect(hero.root.position.y).toBe(0)
+  view.acaoHeroi.estado.bicicleta = false
   expect(loads.actors.slice(actorCount).map(a => a.name)).toEqual([elenco.hug.modelo])
   expect(loads.objects.slice(objectCount)).toEqual(['hug_brezel', 'baker_basket'])
 
