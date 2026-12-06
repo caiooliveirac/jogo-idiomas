@@ -10,6 +10,7 @@ import {
 } from './core/encomendas.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
+import { bindStreetPointer } from './render/input.ts'
 import { createView } from './render/scene.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
@@ -312,6 +313,7 @@ const hud = createHud(ref, persist, {
 const minimap = createMinimap(
   document.querySelector('#minimapa') as HTMLCanvasElement,
   () => overlayOpen() ? null : ref.current,
+  () => view.movement(0, 1),
   currentOrderProps.map(p => p.renderAt),
 )
 const keys = new Set<string>()
@@ -425,12 +427,8 @@ else {
   })
 }
 
-canvas.addEventListener('pointerdown', e => {
-  const g = ref.current
-  if (!g || overlayOpen()) return
-  const p = view.pick(e.clientX, e.clientY)
-  if (p) setTarget(g, p)
-})
+bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
+addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     vocabCtrl.close()
@@ -440,7 +438,9 @@ addEventListener('keydown', e => {
     keys.clear()
     return
   }
-  if (overlayOpen() || (e.target instanceof HTMLElement && e.target.closest('input, textarea, button, [contenteditable]'))) return
+  if (overlayOpen() || (e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]'))) return
+  if (e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button')) return
+  if (e.key.startsWith('Arrow')) e.preventDefault()
   keys.add(e.key.toLowerCase())
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
     if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
@@ -481,8 +481,7 @@ function frame(now: number) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
-      // câmera ao nordeste: "cima" na tela = sudoeste do mundo
-      if (dx || dz) nudge(g, { x: -dx + dz, z: -dx - dz }, dt)
+      if (dx || dz) nudge(g, view.movement(dx, -dz), dt)
       if (bot && !vocabCtrl.isOpen()) {
         // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
         if (g.state.phase === 'dialogo') {
@@ -494,7 +493,7 @@ function frame(now: number) {
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
     document.body.dataset.fase = g.state.phase
-    view.draw(g, Math.min(0.05, frameDt))
+    view.draw(g, frameDt)
     hud.update(g, view)
     stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen())
     const nEv = g.state.events.length

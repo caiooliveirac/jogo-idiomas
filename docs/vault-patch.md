@@ -1,6 +1,6 @@
 # Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
 
-> **IMPORTANTE:** Vault real (`~/Idiomas/Idiomas`, Mac) **inacessível e não sincronizado**. No Mac, reconcilie os blocos sem sobrepor decisões nem duplicar linhas, rode `npm run peso` e remova o que entrou.
+> Vault do Mac inacessível e não sincronizado. Reconcilie os blocos, rode `npm run peso` e remova os já copiados.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
@@ -17,6 +17,7 @@
 
 ## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando
 ```markdown
+- Escala da rua: validar câmera no ombro e caminhada de 1,45 m/s no celular.
 - P-26 Evidência: 1 demonstrado só na 1ª tentativa sem ajuda; ajuda/nova tentativa = exposição; digitado ≠ fala. Rigor ok no preview?
 - P-27 Revisão: fila única em `vocab.ts`, SM-2 reduzido até auditar FSRS do legado `idiomas`. Curva e teto diário?
 - P-28 Ficha: "Personagem (nível, XP, profissão)" separado de "Idioma (6 skills)" + chips de previsão. Nomes e ordem?
@@ -32,7 +33,7 @@
 ## `specs/pedagogia.md` (≤ 1,6 KB)
 ```markdown
 # Spec — Núcleo pedagógico e validador
-Objetivo: escolher missão por interesse ou habilidade; RPG ≠ proficiência por idioma; vocabulário único; sem bloqueio CEFR; validação executável de conteúdo/custos. Contrato: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
+Missão por interesse/habilidade, RPG ≠ proficiência, vocabulário único, CEFR livre. Contratos: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
 Regras: previsão antes e evidência depois; ajuda/nova tentativa/conclusão = exposição (P-26); leitura ≠ escuta; escrita ≠ fala; A1/A2/B1 mudam suporte, não a cena; zero API paga em `src/`.
 Aceite:
 - `pedagogia.test.ts › percurso: dois desafios, previsão antes, evidência depois, vocabulário salvo`
@@ -48,4 +49,9 @@ Aceite:
 - Roteamento pedestre reaproveitado de #46, passagem de prática no replay sem saldo.
 - Provas e ensaio #46: docs/evidencias/issue-47/verificacao.md; dono valida no preview.
 - Pendências: vault real não sincronizado; validar conforto da passagem de prática, arte, toque e fluência (P-26/P-31/P-35).
+```
+
+## `handoffs/2026-12-06-escala.md`
+```markdown
+- Freiburg/Strasbourg em metros. Circuito jogável e relatório: `npm run escala` (incluído no check).
 ```

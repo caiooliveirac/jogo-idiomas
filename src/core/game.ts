@@ -1,5 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
@@ -17,7 +18,8 @@ import {
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
 export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
 
-export const PLAYER_SPEED = 4.5
+export const PLAYER_SPEED = escala.movimento.caminhada
+const RUN_SPEED = escala.movimento.corrida
 export const TALK_RADIUS = 2.6
 export const CATCH_RADIUS = 2.0
 const ESCAPE_RADIUS = 13
@@ -110,7 +112,7 @@ export interface Memory {
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
 
 export function newGame(city: CityContent, map: MapData, level: Level, memory: Memory = {}, rpg: RpgCatalog = EMPTY_RPG): Game {
-  const start = { x: map.anchors.lena.x, z: map.water[0].z }
+  const channel = map.water[0]
   const clockBase = memory.now ?? 0
   const profile = normalizeProfiles(memory.profile)
   const lang = city.lang.trim().toLowerCase()
@@ -152,8 +154,8 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
 
   return {
     city, map, rpg,
-    path: [start, ...map.water.slice(1), ...map.branchOk.slice(1)],
-    racePath: [{ x: map.anchors.lena.x + 4, z: map.water[0].z }, ...map.water.slice(1)],
+    path: channel ? [{ x: map.anchors.lena.x, z: channel.z }, ...map.water.slice(1), ...map.branchOk.slice(1)] : [],
+    racePath: channel ? [{ x: map.anchors.lena.x + 4, z: channel.z }, ...map.water.slice(1)] : [],
     state: {
       level, phase: 'explorar', t: 0,
       player: { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
@@ -646,6 +648,12 @@ export function walkTo(g: Game, target: Vec) {
   g.state.route = route
 }
 
+// A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.
+function travelSpeed(g: Game) {
+  const s = g.state
+  return s.phase === 'regata' || s.boat === 'fugindo' ? RUN_SPEED : PLAYER_SPEED
+}
+
 export function nudge(g: Game, dir: Vec, dt: number) {
   const s = g.state
   if (s.phase !== 'explorar' && s.phase !== 'regata') return
@@ -653,7 +661,7 @@ export function nudge(g: Game, dir: Vec, dt: number) {
   if (!L) return
   s.target = null
   s.route = []
-  s.player = moveToward(g.map, s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, PLAYER_SPEED * dt)
+  s.player = moveToward(g.map, s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, travelSpeed(g) * dt)
 }
 
 export function useGloss(g: Game, challengeId = activeChallenge(g)?.id, apoio = true) {
@@ -677,7 +685,7 @@ export function step(g: Game, dt: number) {
   if (s.phase !== 'dialogo') s.hugWork += dt
   if (s.bubble && s.t > s.bubble.until) s.bubble = null
   if (s.target && s.phase !== 'dialogo' && s.phase !== 'fim') {
-    s.player = moveToward(m, s.player, s.target, PLAYER_SPEED * dt)
+    s.player = moveToward(m, s.player, s.target, travelSpeed(g) * dt)
     if (dist(s.player, s.target) < 0.15) s.target = s.route.shift() ?? null
   }
   if (s.closedNear && dist(s.player, npcPos(g, s.closedNear)) > TALK_RADIUS + 1.5) s.closedNear = null

@@ -4,18 +4,17 @@ import type { Game } from '../core/game.ts'
 import { objectivePos, setTarget } from '../core/game.ts'
 import type { Vec } from '../core/types.ts'
 
-const S = Math.SQRT1_2
-// eixos da tela no mundo (câmera ao nordeste): direita = (-1,-1), cima = (-1,+1)
-const toScreen = (p: Vec) => ({ x: (-p.x - p.z) * S, y: -(-p.x + p.z) * S })
-const toWorld = (x: number, y: number): Vec => ({ x: (-x + y) * S, z: (-x - y) * S })
-
 export function createMinimap(
   canvas: HTMLCanvasElement,
   getGame: () => Game | null,
+  forward: () => Vec,
   orderPoints: readonly Vec[] = [],
 ) {
   const ctx = canvas.getContext('2d')!
   let scale = 1, cx = 0, cy = 0
+  let f = forward()
+  const toScreen = (p: Vec) => ({ x: -p.x * f.z + p.z * f.x, y: -p.x * f.x - p.z * f.z })
+  const toWorld = (x: number, y: number) => ({ x: -x * f.z - y * f.x, z: x * f.x - y * f.z })
 
   canvas.addEventListener('pointerdown', e => {
     const g = getGame()
@@ -27,6 +26,7 @@ export function createMinimap(
   })
 
   return function draw(g: Game) {
+    f = forward()
     const { map: m, state: s } = g
     const W = canvas.width, H = canvas.height
     const b = m.bounds

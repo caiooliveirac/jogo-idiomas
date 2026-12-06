@@ -81,7 +81,7 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     <p class="sub">${levelPrompt}</p>
     <div class="levels">${LEVELS.map(l => `<button type="button" class="${opts.savedLevel === l ? 'on' : ''}" data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}${opts.savedLevel === l ? ' (nível salvo)' : ''}</small></button>`).join('')}</div>
     ${opts.hasProgress ? `<button type="button" class="inicio-novavisita alvo-toque" data-start-action="new-visit" data-l="${continueLevel}">Nova visita (rejogar ${esc(mainTitle)} mantendo perfil e vocabulário)</button>` : ''}
-    <p class="hint">Toque ou clique no chão para andar. Teclado: WASD ou setas; espaço pega ou empurra.</p>
+    <p class="hint">Toque no chão para andar. Arraste para olhar ao redor. No teclado, ande com WASD ou as setas e use espaço para pegar ou empurrar.</p>
   </div>`
 }
 
@@ -369,7 +369,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           })
           speak([line])
         }
-        bub.hidden = false
+        bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
 
       const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []

@@ -128,10 +128,10 @@ describe('encomenda da padaria da Frau Hug: validação por dados, geometria e a
     g.state.player = { ...freiburgMapa.anchors.hug }
     expect(nearbyOrderPoint(g, ORDERS)).toBeNull()
 
-    // Caminhar do início até o ponto da encomenda chega sem disparar hug_oi
+    // Caminhar do início até o ponto da encomenda chega sem disparar hug_oi (escala humana 1,45 m/s)
     const gWalk = newGame(freiburg, freiburgMapa, 'A2', { now: 1000 }, rpg)
     setTarget(gWalk, pt)
-    for (let i = 0; i < 300; i++) step(gWalk, 1 / 30)
+    for (let i = 0; i < 600 && gWalk.state.target; i++) step(gWalk, 1 / 30)
     expect(dist(gWalk.state.player, pt)).toBeLessThan(0.5)
     expect(gWalk.state.phase).toBe('explorar')
     expect(gWalk.state.node).toBeNull()

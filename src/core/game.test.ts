@@ -3,12 +3,26 @@ import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { LEVELS, type Level } from './types.ts'
-import { newGame, step, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, type Memory } from './game.ts'
+import { newGame, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, type Memory } from './game.ts'
 import { runBot, type BotOptions } from './bot.ts'
 import { isBlocked, pathLength } from './map.ts'
 import { toReview } from './lexicon.ts'
 
 const play = (level: Level, opt: BotOptions = {}, mem: Memory = {}) => runBot(newGame(freiburg, freiburgMapa, level, mem), step, opt)
+
+it('anda 1,45 m por segundo tanto pelo teclado quanto pelo destino tocado', () => {
+  for (const input of ['teclado', 'toque']) {
+    const g = newGame(freiburg, freiburgMapa, 'A1')
+    const start = { ...g.state.player }
+    if (input === 'toque') setTarget(g, { x: start.x + 4, z: start.z })
+    for (let i = 0; i < 20; i++) {
+      if (input === 'teclado') nudge(g, { x: 1, z: 0 }, 0.05)
+      step(g, 0.05)
+    }
+    expect(g.state.player.x - start.x).toBeCloseTo(1.45, 5)
+    expect(g.state.player.z).toBe(start.z)
+  }
+})
 
 describe('aventura do barquinho', () => {
   for (const level of LEVELS) {
