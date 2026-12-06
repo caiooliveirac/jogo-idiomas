@@ -90,6 +90,7 @@ export interface ProfessionActionDef {
   npcReaction: string
   /** Flag(s) gravadas ao executar a ação. */
   setFlags?: string[]
+  unsetFlags?: string[]
   /** Tag(s) lembradas em `npcMemory[npcId].tags`. */
   rememberTags?: string[]
   /** Delta de afinidade aplicado ao NPC. */
@@ -208,6 +209,7 @@ export const DEFAULT_PROFESSION_CATALOG: ProfessionCatalog = {
       nonBlockingNote: 'Também é possível conseguir desconto sendo cortês em alemão ou aceitar a amostra livre sem pagar.',
       npcReaction: 'Lukas sorri, anota seu nome no caderno do Kornhaus e reduz o preço real do Waldhonig.',
       setFlags: ['lukas:desconto'],
+      unsetFlags: ['lukas:cheio'],
       rememberTags: ['negociou'],
       affinityDelta: 2,
       jobXp: 15,
@@ -233,6 +235,7 @@ export const DEFAULT_PROFESSION_CATALOG: ProfessionCatalog = {
       nonBlockingNote: 'Cumprimentar Hanna com gentileza em alemão também conquista o mesmo desconto sem profissão.',
       npcReaction: 'Hanna ri do bom humor, abaixa o preço de 2,50 € para 2,00 € e guarda seu desconto de freguês.',
       setFlags: ['hanna:desconto'],
+      unsetFlags: ['hanna:cheio'],
       rememberTags: ['negociou'],
       affinityDelta: 1,
       jobXp: 10,
@@ -292,7 +295,7 @@ export const DEFAULT_PROFESSION_CATALOG: ProfessionCatalog = {
         },
       },
       investigation: {
-        clueFlags: ['pista:klara-weber', 'pista:strasbourg-livro', 'pista:vento_baechle'],
+        clueFlags: ['pista:klara-weber', 'pista:strasbourg-livro', 'pista:weber-strasbourg'],
         verifiedClue: 'pista:strasbourg-livro',
         unlockFlag: 'weber:pista-verificada',
         finding: 'A edição rara sobre a ponte do Reno saiu dos arquivos de Freiburg e está reservada com Henri na Maison Kammerzell em Strasbourg.',
@@ -322,7 +325,7 @@ export const DEFAULT_PROFESSION_CATALOG: ProfessionCatalog = {
           city: 'freiburg',
           npc: 'opa',
           story: 'Fabricada na bancada da oficina do Opa Schreiner atrás do Münster',
-          note: 'Vela reserva de madeira de pinho para reparar ou reforçar o Schiffle da Lena.',
+          note: 'Vela reserva de pinho fabricada na oficina; é uma lembrança de ofício.',
         },
       },
     },
@@ -415,6 +418,10 @@ export function availableProfessionActions(
       continue
     }
 
+    if (action.investigation && !action.investigation.clueFlags.some(f => flags.includes(f))) {
+      out.push({ action, unlocked: false, optional: true, lockedReason: 'Converse com os moradores primeiro para obter uma pista a cruzar.' })
+      continue
+    }
     if (action.kind === 'fabricar' && action.craft?.inputGroups?.length) {
       const check = resolveCraftInputs(hero, action.craft.inputGroups)
       if (!check.ok) {
@@ -453,7 +460,7 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
     }
   }
 
-  if (!action.npcIds.includes('*') && !action.npcIds.includes(ctx.npcId)) {
+  if (action.city !== (ctx.cityId ?? ctx.hero.city) || (!action.npcIds.includes('*') && !action.npcIds.includes(ctx.npcId))) {
     return {
       ok: false,
       actionId,
@@ -479,7 +486,7 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
     }
   }
 
-  if (action.ifFlags?.some(f => !hasFlag(ctx.flags, f))) {
+  if (action.ifFlags?.some(f => !hasFlag(ctx.flags, f)) || (action.investigation && !action.investigation.clueFlags.some(f => ctx.flags.includes(f)))) {
     return {
       ok: false,
       actionId,
@@ -601,6 +608,7 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
   const consequences: StoryletConsequence = {
     npcId: ctx.npcId,
     ...(setFlags.length ? { setFlags } : {}),
+    ...(action.unsetFlags?.length ? { unsetFlags: [...action.unsetFlags] } : {}),
     ...(typeof action.affinityDelta === 'number' ? { affinityDelta: action.affinityDelta } : {}),
     ...(rememberTags.length ? { rememberTag: rememberTags } : {}),
     ...(typeof priceDelta === 'number' ? { priceDelta } : {}),
@@ -611,6 +619,10 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
 
   if (shouldApply) {
     for (const f of setFlags) ensureFlag(ctx.flags, f)
+    for (const f of action.unsetFlags ?? []) {
+      const idx = ctx.flags.indexOf(f)
+      if (idx >= 0) ctx.flags.splice(idx, 1)
+    }
     const mem = (ctx.npcMemory[ctx.npcId] ??= emptyNpcMemory())
     mem.interactions++
     if (typeof action.affinityDelta === 'number') mem.affinity += action.affinityDelta

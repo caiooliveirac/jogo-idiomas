@@ -40,7 +40,7 @@ export const rpg: RpgCatalog = {
     },
     {
       id: 'schiffle', name: 'Opas Schiffle', pt: 'o barquinho do avô da Lena', kind: 'lembranca',
-      utility: 'Barquinho artesanal feito pelo Opa Schreiner; pode receber vela reserva na oficina atrás do Münster.',
+      utility: 'Lembrança da corrida feita pelo Opa Schreiner; personalização com vela é uma possibilidade futura.',
       routes: ['Reencontro e corrida no Bächle com a Lena'],
     },
     {
@@ -52,6 +52,11 @@ export const rpg: RpgCatalog = {
       id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida',
       utility: 'Pão clássico da Boulangerie Roux em Strasbourg.',
       routes: ['Pedido em francês na Boulangerie Roux'],
+    },
+    {
+      id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca',
+      utility: 'Recado literário de Henri que abre a entrega da crônica com Herr Weber em Freiburg.',
+      routes: ['Conversa com Henri em Strasbourg, com ou sem pista anterior'],
     },
     {
       id: 'cancao-alsacia', name: 'Chanson d’Alsace', pt: 'canção alsaciana do Théo', kind: 'lembranca',
@@ -85,7 +90,7 @@ export const rpg: RpgCatalog = {
     },
     {
       id: 'vela-madeira', name: 'Ersatzsegel aus Holz', pt: 'vela reserva artesanal de madeira', kind: 'ferramenta',
-      utility: 'Peça artesanal para reparar e reforçar o barquinho Schiffle da Lena no Bächle.',
+      utility: 'Peça artesanal da oficina do Opa; uso como reparo do Schiffle ainda não é uma mecânica.',
       routes: ['Encomenda em alemão na oficina do Opa Schreiner', 'Fabricação na bancada com habilidade de receita/oficina'],
     },
     {
@@ -100,7 +105,7 @@ export const rpg: RpgCatalog = {
     },
     {
       id: 'pao-mel', name: 'Honigbrot', pt: 'pão temperado com mel da Floresta Negra', kind: 'comida',
-      utility: 'Receita artesanal que combina pão da padaria com mel da região; útil em viagens e para ganhar afinidade.',
+      utility: 'Receita artesanal que combina pão da padaria com mel da região e gera afinidade no momento da fabricação.',
       routes: ['Fabricar como Gastrônomo ou Viajante combinando pão (Brezel/Laugenstange) e mel (Honig/Waldhonig)'],
     },
   ],

@@ -93,8 +93,10 @@ function buildCityBoardOptions(g: Game): BoardOption[] {
     const npcStories = storylets.filter(x => x.npcId === st.npcId)
     const prog = npcProgress(s, g.city, st.npcId)
     const primaryStory = prog.activeStorylet ?? npcStories[0]
-    const ch = (st.challengeId ? challenges.find(c => c.id === st.challengeId) : undefined)
-      ?? challenges.find(c => c.contexto.npc === st.npcId)
+    const ch = prog.activeStorylet
+      ? challenges.find(c => c.id === prog.activeStorylet?.challengeId)
+      : (st.challengeId ? challenges.find(c => c.id === st.challengeId) : undefined)
+        ?? challenges.find(c => c.contexto.npc === st.npcId)
 
     const interestLabels: Record<string, string> = {}
     const interests: string[] = []
@@ -137,7 +139,7 @@ function buildCityBoardOptions(g: Game): BoardOption[] {
       skills,
       forecast,
       status,
-      ready: !st.done && st.available,
+      ready: Boolean(st.available && (!st.done || prog.activeStorylet || (ch && !isChallengeDone(ch, s.flags)))),
       affinity: st.affinity,
       priceDelta: st.priceDelta,
       tags: prog.tags,

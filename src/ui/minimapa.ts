@@ -10,13 +10,13 @@ const S = Math.SQRT1_2
 const toScreen = (p: Vec) => ({ x: (-p.x - p.z) * S, y: -(-p.x + p.z) * S })
 const toWorld = (x: number, y: number): Vec => ({ x: (-x + y) * S, z: (-x - y) * S })
 
-export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null) {
+export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null, isBlocked = () => false) {
   const ctx = canvas.getContext('2d')!
   let scale = 1, cx = 0, cy = 0
 
   canvas.addEventListener('pointerdown', e => {
     const g = getGame()
-    if (!g) return
+    if (!g || isBlocked()) return
     e.stopPropagation()
     const r = canvas.getBoundingClientRect()
     const x = (e.clientX - r.left) * (canvas.width / r.width), y = (e.clientY - r.top) * (canvas.height / r.height)

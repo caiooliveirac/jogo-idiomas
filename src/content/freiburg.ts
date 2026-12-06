@@ -53,7 +53,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Hier, ein Euro.', pt: 'Aqui, um euro.', ok: true, producoes: ['Das ist ein Euro.'], effect: 'padaria', if: '!devolvido' },
-      { de: 'Billiger, bitte?', pt: 'Mais barato, por favor?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 10, jobXp: 10 }, reply: [{ who: 'hug', de: 'Haha! Okay, neunzig Cent.', pt: 'Haha! Tá, noventa centavos.' }] },
+      { de: 'Billiger, bitte?', pt: 'Mais barato, por favor?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { jobXp: 10 }, consequences: { priceDelta: -10 }, reply: [{ who: 'hug', de: 'Haha! Okay, neunzig Cent.', pt: 'Haha! Tá, noventa centavos.' }] },
       { de: 'Hier, zehn Euro.', pt: 'Aqui, dez euros.', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Zehn? Nein! Ein Euro!', pt: 'Dez? Não! Um euro!' }] },
       { de: 'Danke schön!', pt: 'Muito obrigado!', ok: true, producoes: ['Vielen Dank!'], effect: 'padaria', if: 'devolvido' },
     ],
@@ -125,7 +125,7 @@ const A2: Dialog = {
     choices: [
       { de: 'Ja, gern. Danke!', pt: 'Sim, por favor. Obrigado!', ok: true, producoes: ['Ja, eine Tüte bitte.', 'Ich möchte eine Tüte.'], effect: 'padaria', set: ['tuete:ja'] },
       { de: 'Nein danke, ich esse sie gleich.', pt: 'Não, obrigado, vou comer já.', ok: true, producoes: ['Nein, ich brauche keine Tüte.'], effect: 'padaria' },
-      { de: 'Geht es ein bisschen billiger?', pt: 'Dá para fazer um pouco mais barato?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 20, jobXp: 10 }, reply: [{ who: 'hug', de: 'Na gut, für Sie einen Euro.', pt: 'Tá bom, para o senhor um euro.' }] },
+      { de: 'Geht es ein bisschen billiger?', pt: 'Dá para fazer um pouco mais barato?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { jobXp: 10 }, consequences: { priceDelta: -20 }, reply: [{ who: 'hug', de: 'Na gut, für Sie einen Euro.', pt: 'Tá bom, para o senhor um euro.' }] },
       { de: 'Zwölf Euro?', pt: 'Doze euros?', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Nein, nein: ein Euro zwanzig. Eins, zwei, null.', pt: 'Não, não: um euro e vinte. Um, dois, zero.' }] },
     ],
   },
@@ -195,8 +195,8 @@ const B1: Dialog = {
   hug_tuete: {
     lines: [
       { who: 'hug', de: 'Das geht heute aufs Haus, keine Widerrede.', pt: 'Hoje é por conta da casa, sem discussão.', if: 'devolvido' },
-      { who: 'hug', de: 'Eine Laugenstange, das macht einen Euro vierzig.', pt: 'Uma Laugenstange, dá um euro e quarenta.', if: 'item:Laugenstange' },
-      { who: 'hug', de: 'Ein Stück Nusszopf, das macht zwei Euro dreißig.', pt: 'Um pedaço de Nusszopf, dá dois euros e trinta.', if: 'item:Nusszopf' },
+      { who: 'hug', de: 'Eine Laugenstange kostet normalerweise einen Euro vierzig.', pt: 'Uma Laugenstange normalmente custa um euro e quarenta.', if: 'item:Laugenstange' },
+      { who: 'hug', de: 'Ein Stück Nusszopf kostet normalerweise zwei Euro dreißig.', pt: 'Um pedaço de Nusszopf normalmente custa dois euros e trinta.', if: 'item:Nusszopf' },
       { who: 'hug', de: 'Brauchen Sie eine Tüte, oder haben Sie einen Beutel dabei?', pt: 'O senhor precisa de um saquinho ou trouxe uma sacola?' },
       { who: 'hug', de: 'Und falls Sie meine Enkelin Lena sehen: Die spielt bestimmt wieder am Bächle.', pt: 'E se o senhor vir minha neta Lena: com certeza está brincando no Bächle de novo.', if: '!devolvido' },
     ],
@@ -204,7 +204,7 @@ const B1: Dialog = {
       { de: 'Was kostet die Tüte?', pt: 'Quanto custa o saquinho?', ok: true, info: true, reply: [{ who: 'hug', de: 'Die Papiertüte ist umsonst. Nur für Plastik nehme ich zehn Cent.', pt: 'O saquinho de papel é de graça. Só o de plástico custa dez centavos.' }] },
       { de: 'Eine Tüte wäre nett, danke.', pt: 'Um saquinho seria ótimo, obrigado.', ok: true, producoes: ['Ich hätte gern eine Tüte.', 'Ich brauche eine Tüte.'], effect: 'padaria', set: ['tuete:ja'] },
       { de: 'Nein danke, ich habe einen Beutel dabei.', pt: 'Não, obrigado, trouxe uma sacola.', ok: true, producoes: ['Nein, ich habe schon einen Beutel.'], effect: 'padaria' },
-      { de: 'Ist da noch ein kleiner Rabatt drin?', pt: 'Ainda cabe um descontinho?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 10, jobXp: 10 }, reply: [{ who: 'hug', de: 'Weil Sie so freundlich fragen: zehn Cent weniger.', pt: 'Como o senhor pediu com educação: dez centavos a menos.' }] },
+      { de: 'Ist da noch ein kleiner Rabatt drin?', pt: 'Ainda cabe um descontinho?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { jobXp: 10 }, consequences: { priceDelta: -10 }, reply: [{ who: 'hug', de: 'Weil Sie so freundlich fragen: zehn Cent weniger.', pt: 'Como o senhor pediu com educação: dez centavos a menos.' }] },
       { de: 'Ich nehme lieber eine Brezel.', pt: 'Prefiro um pretzel.', ok: false, reply: [{ who: 'hug', de: 'Die sind doch aus! Also: Tüte oder Beutel?', pt: 'Mas eles acabaram! Então: saquinho ou sacola?' }] },
     ],
   },
@@ -242,11 +242,10 @@ const freiburgBase: CityContent = {
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
     {
-      id: 'hug', who: 'hug', at: { x: -4, z: 14.7 }, node: 'hug_oi', done: 'padaria',
+      id: 'hug', who: 'hug', at: { x: -4, z: 13.6 }, node: 'hug_oi', done: 'padaria',
       color: '#7a4e7e', apron: '#ffffff', work: true,
       role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
     },
-    { id: 'jonas', who: 'kind', at: { x: 9, z: 9.4 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -27, z: 9 }, color: '#5a7a5a' },
   ],
   speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas' },

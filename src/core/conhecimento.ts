@@ -1,5 +1,6 @@
 // Motor determinístico de base canônica de conhecimento, Guia/FAQ e perguntas a NPCs (regras 5 e 12 — issue #26).
 // Módulo 100% puro: zero DOM, three.js, áudio ou chamadas de rede/IA paga em runtime.
+import rawKnowledge from '../content/data/conhecimento.json' with { type: 'json' }
 import type { Level } from './types.ts'
 import type { DiaryEntryInput, DiaryKind } from './diario.ts'
 
@@ -263,6 +264,8 @@ export function parseKnowledgeBase(raw: unknown): KnowledgeBase {
   return obj as unknown as KnowledgeBase
 }
 
+export const CANONICAL_KNOWLEDGE = parseKnowledgeBase(rawKnowledge)
+
 function collectIntentAliases(intent: KnowledgeIntent): string[] {
   const all = [
     ...intent.aliases.pt,
@@ -505,6 +508,14 @@ function buildClueEntry(cityId: string, clue: KnowledgeClueDef): DiaryEntryInput
   }
 }
 
+function buildFactEntry(intent: KnowledgeIntent, query: string, level: Level): DiaryEntryInput {
+  return {
+    id: intent.fact.id, city: intent.city, kind: 'fato', title: `Pergunta: ${query}`,
+    detail: intent.fact.text[level].pt, npcId: intent.referral.npcId,
+    place: intent.referral.place, targetCity: intent.referral.city,
+  }
+}
+
 function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral): KnowledgeReferral {
   const npcName = referral.npcName ?? (referral.npcId ? base.npcs[referral.npcId]?.name : undefined)
   return {
@@ -664,7 +675,7 @@ export function askGuide(
     reply: { ...canonicalFact },
     referral,
     clue,
-    diaryEntry: clue,
+    diaryEntry: clue ?? buildFactEntry(intent, query, level),
     suggestions: suggestions.slice(0, 4),
     score,
   }
@@ -689,7 +700,7 @@ export function askNpc(
 ): NpcAnswer {
   const cityMeta = base.cities[cityId]
   const lang = cityMeta?.lang ?? 'de'
-  const npc = base.npcs[npcId]
+  const npc = base.npcs[npcId]?.city === cityId ? base.npcs[npcId] : undefined
   const npcName = npc?.name ?? npcId
   const npcTone = npc?.tone ?? 'local'
   const match = matchIntent(base, cityId, query, flags)
@@ -741,7 +752,7 @@ export function askNpc(
       factData: intent.fact.data ? { ...intent.fact.data } : undefined,
       reply,
       clue,
-      diaryEntry: clue,
+      diaryEntry: clue ?? buildFactEntry(intent, query, level),
       suggestions: suggestions.slice(0, 3),
       score,
     }

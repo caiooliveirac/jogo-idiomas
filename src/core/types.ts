@@ -1,5 +1,6 @@
 // Tipos do núcleo (T-03): nada aqui conhece DOM, three.js ou áudio.
 import type { Reward } from './rpg.ts'
+import type { DiaryEntryInput } from './diario.ts'
 import type { ChallengeDef } from './pedagogia.ts'
 import type { StoryletConsequence, StoryletDef, TravelLead } from './storylets.ts'
 export type Level = 'A1' | 'A2' | 'B1'
@@ -111,4 +112,8 @@ export interface CityContent {
   storylets?: StoryletDef[]
   /** Pistas narrativas que motivam viagens para outras cidades. */
   travelLeads?: TravelLead[]
+  /** Metadados de pistas locais, compartilhados por diálogos e profissões. */
+  clueNotes?: Record<string, Omit<DiaryEntryInput, 'id' | 'city' | 't'>>
+  /** Compatibilidade declarativa entre IDs de pistas narrativas. */
+  clueAliases?: Record<string, string[]>
 }

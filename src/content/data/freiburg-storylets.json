@@ -8,22 +8,38 @@
     {
       "id": "jonas",
       "who": "kind",
-      "at": { "x": 9, "z": 9.4 },
+      "at": {
+        "x": 9,
+        "z": 9.4
+      },
       "color": "#4a7fd0",
       "scale": 0.62,
       "role": "Vizinho do Bächle",
       "summary": "Conta sua versão sobre o barquinho e dá pistas sobre a praça.",
-      "storyletIds": ["jonas-versao", "jonas-amigo", "jonas-reconciliar"]
+      "storyletIds": [
+        "jonas-versao",
+        "jonas-amigo",
+        "jonas-reconciliar"
+      ],
+      "node": "jonas_oi"
     },
     {
       "id": "hanna",
       "who": "hanna",
-      "at": { "x": 6, "z": 5.4 },
+      "at": {
+        "x": 6,
+        "z": 5.4
+      },
       "color": "#c96f3b",
       "apron": "#f7efe0",
       "role": "Feirante da Münsterplatz",
       "summary": "Vende mel da Floresta Negra e maçãs frescas; lembra cortesia e negociação.",
-      "storyletIds": ["hanna-feira", "hanna-cliente", "hanna-retorno"]
+      "storyletIds": [
+        "hanna-feira",
+        "hanna-cliente",
+        "hanna-retorno"
+      ],
+      "node": "hanna_oi"
     }
   ],
   "storylets": [
@@ -54,9 +70,15 @@
       "interests": ["amizade", "feira"],
       "skills": ["leitura"],
       "conditions": {
-        "ifFlags": ["jonas:feito", "pista:vento_baechle"],
+        "ifFlags": [
+          "jonas:feito",
+          "pista:vento_baechle"
+        ],
         "minAffinity": 1,
-        "repeatable": true
+        "repeatable": true,
+        "notFlags": [
+          "jonas:acusou"
+        ]
       }
     },
     {
@@ -70,8 +92,10 @@
       "interests": ["investigacao", "amizade"],
       "skills": ["leitura"],
       "conditions": {
-        "ifFlags": ["jonas:feito", "jonas:acusou"],
-        "maxAffinity": 0
+        "ifFlags": [
+          "jonas:feito",
+          "jonas:acusou"
+        ]
       }
     },
     {
@@ -117,20 +141,28 @@
       "interests": ["feira", "comercio"],
       "skills": ["fala", "leitura"],
       "conditions": {
-        "ifFlags": ["hanna:feito", "hanna:cheio"],
-        "maxAffinity": 0,
-        "repeatable": true
+        "ifFlags": [
+          "hanna:feito",
+          "hanna:cheio"
+        ],
+        "repeatable": true,
+        "notFlags": [
+          "hanna:desconto"
+        ]
       }
     }
   ],
   "travelLeads": [
     {
-      "id": "lead-strasbourg-feira",
+      "id": "pista:strasbourg-feira",
       "toCity": "strasbourg",
       "title": "Fregueses de Strasbourg",
       "summary": "Hanna contou que fregueses da praça da catedral em Strasbourg sempre trazem notícias de lá.",
       "npcId": "hanna",
-      "ifFlags": ["hanna:feito"]
+      "ifFlags": [
+        "pista:strasbourg-feira"
+      ],
+      "targetPlace": "Place de la Cathédrale"
     }
   ],
   "lexicon": [
@@ -464,9 +496,14 @@
             "consequences": {
               "affinityDelta": 0,
               "rememberTag": "apressado",
-              "setFlags": ["hanna:cheio"],
-              "unsetFlags": ["hanna:desconto"]
-            }
+              "setFlags": [
+                "hanna:cheio"
+              ],
+              "unsetFlags": [
+                "hanna:desconto"
+              ]
+            },
+            "if": "!hanna:desconto"
           },
           {
             "de": "Ein Zugticket, bitte.",
@@ -548,10 +585,20 @@
             "cost": 150,
             "consequences": {
               "affinityDelta": 1,
-              "reward": { "item": "apfel", "xp": 10 }
+              "reward": {
+                "item": "apfel",
+                "xp": 10
+              }
             },
             "reply": [
-              { "who": "hanna", "de": "Gern! Nur ein Euro für dich!", "pt": "Claro! Só um euro para você!" }
+              {
+                "who": "hanna",
+                "de": "Gern! Nur ein Euro für dich!",
+                "pt": "Claro! Só um euro para você!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
             ]
           },
           {
@@ -560,7 +607,14 @@
             "ok": true,
             "effect": "fechar",
             "reply": [
-              { "who": "hanna", "de": "Bis bald am Stand!", "pt": "Até logo na barraca!" }
+              {
+                "who": "hanna",
+                "de": "Bis bald am Stand!",
+                "pt": "Até logo na barraca!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
             ]
           },
           {
@@ -840,9 +894,14 @@
             "consequences": {
               "affinityDelta": 0,
               "rememberTag": "apressado",
-              "setFlags": ["hanna:cheio"],
-              "unsetFlags": ["hanna:desconto"]
-            }
+              "setFlags": [
+                "hanna:cheio"
+              ],
+              "unsetFlags": [
+                "hanna:desconto"
+              ]
+            },
+            "if": "!hanna:desconto"
           },
           {
             "de": "Wo fährt der Zug nach Paris ab?",
@@ -925,10 +984,20 @@
             "cost": 150,
             "consequences": {
               "affinityDelta": 1,
-              "reward": { "item": "apfel", "xp": 10 }
+              "reward": {
+                "item": "apfel",
+                "xp": 10
+              }
             },
             "reply": [
-              { "who": "hanna", "de": "Für Sie nur einen Euro! Viel Spaß auf dem Platz!", "pt": "Para você, só um euro! Bom passeio na praça!" }
+              {
+                "who": "hanna",
+                "de": "Für Sie nur einen Euro! Viel Spaß auf dem Platz!",
+                "pt": "Para você, só um euro! Bom passeio na praça!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
             ]
           },
           {
@@ -937,7 +1006,14 @@
             "ok": true,
             "effect": "fechar",
             "reply": [
-              { "who": "hanna", "de": "Bis zum nächsten Mal!", "pt": "Até a próxima!" }
+              {
+                "who": "hanna",
+                "de": "Bis zum nächsten Mal!",
+                "pt": "Até a próxima!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
             ]
           },
           {
@@ -1217,9 +1293,14 @@
             "consequences": {
               "affinityDelta": 0,
               "rememberTag": "apressado",
-              "setFlags": ["hanna:cheio"],
-              "unsetFlags": ["hanna:desconto"]
-            }
+              "setFlags": [
+                "hanna:cheio"
+              ],
+              "unsetFlags": [
+                "hanna:desconto"
+              ]
+            },
+            "if": "!hanna:desconto"
           },
           {
             "de": "Können Sie mir das Zugticket nach Straßburg abstempeln?",
@@ -1302,10 +1383,20 @@
             "cost": 150,
             "consequences": {
               "affinityDelta": 1,
-              "reward": { "item": "apfel", "xp": 10 }
+              "reward": {
+                "item": "apfel",
+                "xp": 10
+              }
             },
             "reply": [
-              { "who": "hanna", "de": "Sehr gern, ein Euro genau! Gute Reise, falls es nach Straßburg geht.", "pt": "Com prazer, exatamente um euro! Boa viagem, se for a Strasbourg." }
+              {
+                "who": "hanna",
+                "de": "Sehr gern, ein Euro genau! Gute Reise, falls es nach Straßburg geht.",
+                "pt": "Com prazer, exatamente um euro! Boa viagem, se for a Strasbourg."
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
             ]
           },
           {
@@ -1314,7 +1405,14 @@
             "ok": true,
             "effect": "fechar",
             "reply": [
-              { "who": "hanna", "de": "Immer wieder gern!", "pt": "Sempre às ordens!" }
+              {
+                "who": "hanna",
+                "de": "Immer wieder gern!",
+                "pt": "Sempre às ordens!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
             ]
           },
           {

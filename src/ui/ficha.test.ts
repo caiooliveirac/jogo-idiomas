@@ -95,7 +95,7 @@ it('mostra procedência e utilidade de itens, memória por NPC, ações das prof
   // Procedência e utilidade do item fabricado
   expect(html).toContain('Ersatzsegel aus Holz')
   expect(html).toContain('Origem: Fabricada na bancada da oficina do Opa Schreiner atrás do Münster')
-  expect(html).toContain('Utilidade: Peça artesanal para reparar e reforçar o barquinho Schiffle da Lena')
+  expect(html).toContain('Utilidade: Peça artesanal da oficina do Opa; uso como reparo do Schiffle ainda não é uma mecânica.')
   // Memória por NPC da cidade atual
   expect(html).toContain('Moradores em Freiburg')
   expect(html).toContain('Opa Schreiner')

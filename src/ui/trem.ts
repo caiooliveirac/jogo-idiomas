@@ -1,6 +1,8 @@
 // Painel da estação: destinos, idioma, tempo, preço e motivo narrativo/pista ativa (sem bloqueio por CEFR).
 // Viajar recarrega a página na cidade nova com o mesmo herói.
+import { esc } from './vocab.ts'
 import type { Game } from '../core/game.ts'
+import { addDiaryEntry } from '../core/diario.ts'
 import { fmtMoney } from '../core/rpg.ts'
 import { travel, travelMotives, type TravelMotiveView, type WorldDef } from '../core/world.ts'
 
@@ -14,14 +16,7 @@ const LANG_NAMES: Record<string, string> = {
   es: 'espanhol',
 }
 
-function esc(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
+
 
 function langLabel(lang: string): string {
   return LANG_NAMES[lang.trim().toLowerCase()] ?? lang
@@ -70,6 +65,14 @@ export function requestStationTravel(
   if (g.state.hero.city !== g.city.id) return { ok: false, error: 'Viagem já iniciada.' }
   const r = travel(g.state.hero, world, to)
   if (!r.ok) return { ok: false, error: `Não dá: ${r.why}.` }
+  const from = g.city.id
+  g.state.diary = addDiaryEntry(g.state.diary, {
+    id: `viagem:realizada:${from}:${to}`, city: from, targetCity: to, kind: 'viagem',
+    title: `Viagem para ${world.cities[to].content.name}`,
+    detail: 'Embarque realizado de trem.', resolved: true,
+    place: world.cities[to].map.stations?.[0]?.label,
+  }, g.state.clockBase + Math.round(g.state.t * 1000))
+  g.state.memoryRevision++
   for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
   return { ok: true, to, cityName: world.cities[to].content.name }
 }

@@ -89,7 +89,7 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
       const utility = def?.utility
       return `<li class="inv-item">
         <div class="inv-topo">
-          <b>${esc(def?.name ?? id)}</b> <small>${esc(def?.pt ?? '')}${n > 1 ? ` ×${n}` : ''}</small>
+          <b>${esc(def?.name ?? id)}</b> <small>${esc(def?.pt ?? '')}${n > 1 ? ` ×${esc(String(n))}` : ''}</small>
           ${firstCity ? `<span class="inv-metodo">${esc(firstCity)}</span>` : ''}
         </div>
         ${provHtml}
@@ -97,8 +97,8 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
       </li>`
     }).join('') || '<li>—</li>'
 
-  const coll = h.collection.map(id => `<li>✦ ${esc(itemDef(id)?.name ?? id)} <small>${esc(itemDef(id)?.pt ?? '')}</small></li>`).join('') || '<li>—</li>'
-  const friends = Object.entries(h.friends).map(([n, v]) => `<li>${esc(n)} ${'♥'.repeat(Math.min(v, 5))}</li>`).join('') || '<li>—</li>'
+  const coll = h.collection.map(id => `<li>✦ ${esc(itemDef(id)?.name ?? id)} <small>${esc(itemDef(id)?.pt ?? '')}</small>${getItemProvenance(h, id).map(p => `<small class="inv-origem">Origem: ${esc(p.story)} · ${esc(p.city)}</small>`).join('')}</li>`).join('') || '<li>—</li>'
+  const friends = Object.entries(h.friends).map(([n, v]) => `<li>${esc(n)} ${'♥'.repeat(Math.max(0, Math.min(v, 5)))}</li>`).join('') || '<li>—</li>'
   const stats = STATS.map(s => {
     const lv = statLevel(h.stats[s]), next = 8 * lv * lv, prev = 8 * (lv - 1) * (lv - 1)
     return `<li><b>${STAT_PT[s]}</b> ${lv}<i style="--p:${Math.round((h.stats[s] - prev) / (next - prev) * 100)}%"></i></li>`
@@ -113,7 +113,7 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
     </button>`
   }).join('')
 
-  const skills = cat.skills.map(s => `<li class="${h.skills.includes(s.id) ? 'tem' : ''}">${h.skills.includes(s.id) ? '✓' : '🔒'} ${esc(s.pt)} <small>${esc(cat.jobs.find(j => j.id === s.job)?.pt ?? '')} nv. ${s.level}</small></li>`).join('')
+  const skills = cat.skills.map(s => `<li class="${h.skills.includes(s.id) ? 'tem' : ''}">${h.skills.includes(s.id) ? '✓' : '🔒'} ${esc(s.pt)} <small>${esc(cat.jobs.find(j => j.id === s.job)?.pt ?? '')} nv. ${esc(String(s.level))}</small></li>`).join('')
 
   const maxExp = Math.max(4, ...LANG_SKILLS.map(sk => lp[sk].exposicao))
   const langRows = LANG_SKILLS.map(sk => {
@@ -166,7 +166,7 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
     ]
     const metaParts = [
       ...(st.role ? [st.role] : []),
-      `${interactions} interação${interactions === 1 ? '' : 'ões'}`,
+      `${interactions} ${interactions === 1 ? 'interação' : 'interações'}`,
       ...(hearts > 0 ? ['♥'.repeat(Math.min(5, hearts))] : []),
     ]
     return `<li class="ficha-npc-item">
@@ -189,7 +189,7 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
 
   return `<div class="card">
     <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
-    <h2>Personagem · Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
+    <h2>Personagem · Nível ${esc(String(h.level))} <small>${esc(String(h.xp))}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
     <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
 
     <section class="idioma-perfil" aria-label="${esc(heading)}">

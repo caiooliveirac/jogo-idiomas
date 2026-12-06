@@ -1,7 +1,7 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { world } from '../content/world.ts'
-import type { Game } from '../core/game.ts'
+import { npcHasKnowledge, type Game } from '../core/game.ts'
 import { normalizeDiary } from '../core/diario.ts'
 import { migrate, saveV, type SavedState, forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill } from '../core/pedagogia.ts'
@@ -142,7 +142,9 @@ export function loadSavedMemory(raw: string | null, now = Date.now()): SavedStat
   // devolução apenas em lenaAmiga. Nunca perca esse progresso ao trocar de cidade.
   if (mem.lenaAmiga) {
     mem.world ??= {}
-    mem.world.freiburg ??= { flags: ['amiga', 'devolvido'], completedStorylets: ['lena-barco'], npcMemory: {} }
+    const progress = mem.world.freiburg ??= { flags: [], completedStorylets: [], npcMemory: {} }
+    for (const f of ['amiga', 'devolvido']) if (!progress.flags.includes(f)) progress.flags.push(f)
+    if (!progress.completedStorylets.includes('lena-barco')) progress.completedStorylets.push('lena-barco')
   }
   return mem
 }
@@ -166,8 +168,10 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   const chs = g.city.challenges ?? []
   const out: NpcChoiceStatus[] = []
   if (g.city.lostItem) {
-    const ch = chs.find(c => c.contexto.npc === 'lena')
     const done = s.flags.includes('devolvido') || s.completedStorylets.includes('lena-barco')
+    const ch = done && s.flags.includes('reencontro')
+      ? chs.find(c => c.id === 'corrida-baechle' && !isChallengeDone(c, s.flags)) ?? chs.find(c => c.contexto.npc === 'lena')
+      : chs.find(c => c.contexto.npc === 'lena')
     const aff = s.npcMemory.lena?.affinity ?? (done || s.flags.includes('amiga') ? 1 : 0)
     out.push({
       npcId: 'lena',
@@ -178,7 +182,7 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
       affinity: aff,
       priceDelta: s.npcMemory.lena?.priceDelta ?? 0,
       done,
-      available: !done || s.flags.includes('reencontro'),
+      available: true,
       focused: s.activeNpcFocus === 'lena',
     })
   }
@@ -195,7 +199,7 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
       affinity: p.affinity,
       priceDelta: p.priceDelta,
       done: p.done,
-      available: p.available,
+      available: p.available || npcHasKnowledge(g, n.id),
       focused: s.activeNpcFocus === n.id,
     })
   }

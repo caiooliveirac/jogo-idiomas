@@ -6,12 +6,14 @@ import { LEVELS, type Level } from './types.ts'
 import { botTick, runBot } from './bot.ts'
 import {
   askNpcOutOfQuest, catchable, choose, grab, leaveConversation, navigateToReference, newGame,
-  objectivePos, setNpcFocus, step, visibleChoices, type Game,
+  objectivePos, setNpcFocus, step, triggerProfessionAction, visibleChoices, type Game,
 } from './game.ts'
 import { dist, isBlocked } from './map.ts'
 import { captureMemory, cityNpcStatuses, loadSavedMemory, serializeSavedMemory } from '../ui/pedagogia-bridge.ts'
 import { requestStationTravel } from '../ui/trem.ts'
 import { travelMotives } from './world.ts'
+import { setJob } from './rpg.ts'
+import { resolveNpcNode } from './storylets.ts'
 import type { SavedState } from './pedagogia.ts'
 
 const start = (level: Level, cityId = 'freiburg', mem = loadSavedMemory(null, 1000), freeExplore = true) => {
@@ -22,7 +24,7 @@ function until(g: Game, done: () => boolean, tick?: () => void) {
   for (let i = 0; i < 1800 && !done(); i++) {
     tick?.()
     step(g, 0.05)
-    expect(isBlocked(g.map, g.state.player)).toBe(false)
+    if (isBlocked(g.map, g.state.player)) throw new Error('jogador entrou em obstáculo durante percurso')
   }
   expect(done(), JSON.stringify({ city: g.city.id, player: g.state.player, target: g.state.target,
     phase: g.state.phase, talking: g.state.talking, flags: g.state.flags, focus: g.state.activeNpcFocus })).toBe(true)
@@ -57,6 +59,16 @@ describe('revisão #44: escolhas reais e persistência #18', () => {
         expect(objectivePos(g)).toBeNull()
         visit(g, id)
         if (id !== 'lena') expect(g.state.boat).toBe('antes')
+      }
+    })
+
+    it(`${level}: todo par ordenado de moradores é acessível pelo quadro`, () => {
+      const ids = cityNpcStatuses(start(level)).map(n => n.npcId)
+      for (const first of ids) for (const second of ids.filter(id => id !== first)) {
+        const g = start(level)
+        visit(g, first)
+        playConversation(g)
+        visit(g, second)
       }
     })
 
@@ -148,8 +160,7 @@ describe('revisão #44: escolhas reais e persistência #18', () => {
 describe('revisão #44: portabilidade, diário e moradores fora de missão', () => {
   for (const level of LEVELS) it(`${level}: carta, trem, Henri e retorno preservam estado e perfis por cidade`, () => {
     let g = start(level)
-    // O jogador tem dinheiro suficiente para a ida e volta nesta prova de viagem.
-    g.state.hero.money = 6000
+    expect(g.state.hero.money).toBe(3000)
     visit(g, 'weber')
     playConversation(g)
     expect(g.state.hero.items['carta-weber']).toBe(1)
@@ -168,6 +179,12 @@ describe('revisão #44: portabilidade, diário e moradores fora de missão', () 
       playConversation(g)
     }
     expect(g.state.flags).toEqual(expect.arrayContaining(['henri', 'theo', 'camille', 'roux']))
+    expect(g.state.npcMemory.henri.completed).toContain('henri-encontro')
+    const money = g.state.hero.money
+    visit(g, 'henri')
+    expect(g.state.node).toBe('henri_retorno')
+    playConversation(g)
+    expect(g.state.hero.money).toBe(money)
     expect(g.state.diary.entries.find(e => e.id === 'pista:freiburg-recado-henri')).toMatchObject({ targetCity: 'freiburg', npcId: 'weber' })
     expect(navigateToReference(g, { city: 'freiburg', npcId: 'weber' })).toBe(true)
     until(g, () => Boolean(g.state.atStation))
@@ -180,6 +197,10 @@ describe('revisão #44: portabilidade, diário e moradores fora de missão', () 
     visit(g, 'weber')
     expect(g.state.node).toBe('weber_strasbourg')
     playConversation(g)
+    expect(g.state.hero.items['livro-alsacia']).toBe(1)
+    visit(g, 'weber')
+    expect(g.state.node).toBeNull()
+    leaveConversation(g)
     expect(g.state.hero.items['livro-alsacia']).toBe(1)
   })
 
@@ -207,5 +228,79 @@ describe('revisão #44: portabilidade, diário e moradores fora de missão', () 
     expect(askNpcOutOfQuest(g, 'passant', 'Qual a lenda do Bächle?').known).toBe(true)
     leaveConversation(g)
     expect(dist(g.state.player, g.city.npcs.find(n => n.id === 'passant')!.at)).toBeLessThan(2.6)
+  })
+})
+
+describe('regressões da integração das ações e economia', () => {
+  it('desconto de profissão + diálogo + retomada não acumula abatimentos indevidos', () => {
+    let g = start('A2')
+    setJob(g.state.hero, 'mercador', rpg)
+    visit(g, 'hanna')
+    expect(triggerProfessionAction(g, 'hanna-negociar-feira', 'hanna').ok).toBe(true)
+    choose(g, visibleChoices(g).find(c => c.consequences?.rememberTag === 'cortes')!)
+    expect(g.state.npcMemory.hanna.priceDelta).toBe(-50)
+    g = saveReload(g).g
+    visit(g, 'hanna')
+    choose(g, visibleChoices(g).find(c => c.consequences?.rememberTag === 'cortes')!)
+    expect(g.state.npcMemory.hanna.priceDelta).toBe(-50)
+    const money = g.state.hero.money
+    choose(g, visibleChoices(g).find(c => c.cost === 250)!)
+    expect(g.state.hero.money).toBe(money - 200)
+    expect(resolveNpcNode(g.state, g.city, 'hanna')).toBe('hanna_fiel')
+  })
+
+  it('avaliar antes de aceitar preço cheio não elimina a oportunidade de reconciliação e desconto', () => {
+    const g = start('A2')
+    setJob(g.state.hero, 'mercador', rpg)
+    visit(g, 'lukas')
+    expect(triggerProfessionAction(g, 'lukas-avaliar-mel', 'lukas').ok).toBe(true)
+    choose(g, visibleChoices(g).find(c => c.consequences?.rememberTag === 'direto')!)
+    playConversation(g)
+    expect(resolveNpcNode(g.state, g.city, 'lukas')).toBe('lukas_retorno')
+    visit(g, 'lukas')
+    expect(triggerProfessionAction(g, 'lukas-negociar-mel', 'lukas').ok).toBe(true)
+    expect(g.state.flags).not.toContain('lukas:cheio')
+    expect(g.state.npcMemory.lukas.priceDelta).toBe(-80)
+  })
+
+  it('sem pista ainda, investigação não inventa confirmação; sem dinheiro, compra não concede item e saída continua livre', () => {
+    const g = start('B1')
+    setJob(g.state.hero, 'investigador', rpg)
+    visit(g, 'weber')
+    expect(triggerProfessionAction(g, 'weber-investigar-livro', 'weber').ok).toBe(false)
+    expect(g.state.flags).not.toContain('pista:strasbourg-livro')
+    leaveConversation(g)
+    visit(g, 'hanna')
+    choose(g, visibleChoices(g).find(c => c.consequences?.rememberTag === 'cortes')!)
+    g.state.hero.money = 0
+    choose(g, visibleChoices(g).find(c => c.cost === 250)!)
+    expect(g.state.hero.money).toBe(0)
+    expect(g.state.hero.items.honig).toBeUndefined()
+    expect(g.state.purchaseError).toContain('Faltam')
+    visit(g, 'klara') // selecionar outro NPC também encerra a conversa anterior
+  })
+
+  it('Hanna dá uma pista de visita própria, sem depender da linha do Herr Weber', () => {
+    const g = start('A2')
+    visit(g, 'hanna')
+    playConversation(g)
+    visit(g, 'hanna')
+    playConversation(g)
+    expect(g.state.flags).toContain('pista:strasbourg-feira')
+    const motive = travelMotives(world, g.city.id, g.state.flags, g.state.diary)[0]
+    expect(motive.temPista).toBe(true)
+    expect(motive.motivo).toContain('Hanna')
+    expect(g.state.diary.entries.find(e => e.id === 'pista:strasbourg-feira')?.targetCity).toBe('strasbourg')
+  })
+
+  it('pergunta factual sem pista também sobrevive ao save e não mede proficiência autônoma', () => {
+    let g = start('B1')
+    visit(g, 'hug')
+    const answer = askNpcOutOfQuest(g, 'hug', 'Quanto custa a Brezel na padaria?')
+    expect(answer.known).toBe(true)
+    expect(answer.diaryEntry?.kind).toBe('fato')
+    expect(g.state.nodeAssists).toContain('painel')
+    g = saveReload(g).g
+    expect(g.state.diary.entries.find(e => e.id === answer.factId)?.detail).toBe(answer.canonicalFact?.pt)
   })
 })

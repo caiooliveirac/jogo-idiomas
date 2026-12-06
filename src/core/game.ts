@@ -14,15 +14,13 @@ import {
   type Assist, type ChallengeDef, type Evidence, type ProfileByLang,
 } from './pedagogia.ts'
 import {
-  applyStoryletConsequences, cloneNpcMemoryMap, effectiveChoiceCost, emptyNpcMemory,
+  applyStoryletConsequences, cloneNpcMemoryMap, effectiveChoiceCost, emptyNpcMemory, expandClueAliases,
   normalizeCityProgress, resolveNpcNode, resolveNpcStorylet, type CityProgress, type NpcMemory,
 } from './storylets.ts'
 import { addDiaryEntry, normalizeDiary, type DiaryStore } from './diario.ts'
-import { askNpc, parseKnowledgeBase, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
-import { DEFAULT_PROFESSION_CATALOG, executeProfessionAction, type ProfessionActionResult } from './profissoes.ts'
-import rawKnowledge from '../content/data/conhecimento.json' with { type: 'json' }
-
-export const CANONICAL_KNOWLEDGE: KnowledgeBase = parseKnowledgeBase(rawKnowledge)
+import { askNpc, CANONICAL_KNOWLEDGE, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
+import { executeProfessionAction, type ProfessionActionResult } from './profissoes.ts'
+export { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
 export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
@@ -134,7 +132,7 @@ export interface Memory {
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
 
 export function newGame(city: CityContent, map: MapData, level: Level, memory: Memory = {}, rpg: RpgCatalog = EMPTY_RPG): Game {
-  const start = { x: map.anchors.lena.x, z: map.water[0].z }
+  const start = { x: map.anchors.lena.x, z: map.water[0]?.z ?? map.anchors.start.z }
   const clockBase = memory.now ?? 0
   const profile = normalizeProfiles(memory.profile)
   const lang = city.lang.trim().toLowerCase()
@@ -157,15 +155,9 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     }
   }
   for (const e of diary.entries) {
-    if (e.targetCity === city.id && e.id.startsWith('pista:') && !flags.includes(e.id)) flags.push(e.id)
-    if (city.id === 'strasbourg' && (e.id === 'pista:weber-strasbourg' || e.id === 'pista:strasbourg-livro')) {
-      if (!flags.includes('pista:strasbourg-livro')) flags.push('pista:strasbourg-livro')
-      if (!flags.includes('pista:weber')) flags.push('pista:weber')
-    }
+    if ((e.city === city.id || e.targetCity === city.id) && e.id.startsWith('pista:') && !flags.includes(e.id)) flags.push(e.id)
   }
-  if (city.id === 'strasbourg' && flags.includes('pista:strasbourg-livro') && !flags.includes('pista:weber')) {
-    flags.push('pista:weber')
-  }
+  expandClueAliases(city, flags)
   if (city.lostItem && memory.lenaAmiga && !flags.includes('amiga')) flags.push('amiga')
   const completedStorylets = savedCity ? [...savedCity.completedStorylets] : []
   const npcMemory = savedCity ? cloneNpcMemoryMap(savedCity.npcMemory) : {}
@@ -185,8 +177,8 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     : { ...map.anchors.lena }
   const g: Game = {
     city, map, rpg,
-    path: [start, ...map.water.slice(1), ...map.branchOk.slice(1)],
-    racePath: [{ x: map.anchors.lena.x + 4, z: map.water[0].z }, ...map.water.slice(1)],
+    path: city.lostItem ? [start, ...map.water.slice(1), ...map.branchOk.slice(1)] : [],
+    racePath: city.lostItem ? [{ x: start.x + 4, z: start.z }, ...map.water.slice(1)] : [],
     state: {
       level, phase: 'explorar', t: 0,
       player: { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
@@ -196,7 +188,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
       evidence: [], profile, vocab, nodeAssists: [], challengeAssists: {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge: {},
       npcMemory, completedStorylets, activeNpcFocus: null,
-      diary, freeExplore: Boolean(memory.freeExplore), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null,
+      diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null,
     },
   }
   if (boat === 'fugindo') {
@@ -413,69 +405,26 @@ export function leaveConversation(g: Game) {
   if (g.state.phase === 'dialogo' && g.state.talking) closeDialog(g, g.state.talking)
 }
 
-function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string | null) {
+function recordClue(g: Game, id: string, npcId: string | null, detail: string) {
   const s = g.state
-  const allClues = new Set<string>()
-  for (const f of [...(choice.set ?? []), ...(choice.consequences?.setFlags ?? [])]) if (f.startsWith('pista:')) allClues.add(f)
-  for (const c of choice.consequences?.clues ?? []) allClues.add(c.startsWith('pista:') ? c : `pista:${c}`)
-  if (!allClues.size) return
-
-  const now = clock(s)
+  const lead = g.city.travelLeads?.find(l => l.id === id)
+  const note = g.city.clueNotes?.[id]
   const npcName = npcId ? (g.city.speakers[g.city.npcs.find(n => n.id === npcId)?.who ?? npcId] ?? npcId) : g.city.name
-  for (const clueId of allClues) {
-    if (clueId === 'pista:strasbourg-livro') {
-      s.diary = addDiaryEntry(s.diary, {
-        id: clueId,
-        city: g.city.id,
-        kind: 'viagem',
-        title: 'Pista do Herr Weber: livro raro em Strasbourg',
-        detail: 'Levar a carta de recomendação do Herr Weber para o livreiro Henri na Maison Kammerzell em Strasbourg (trem pelo Hauptbahnhof).',
-        npcId: 'henri',
-        place: 'Maison Kammerzell',
-        targetCity: 'strasbourg',
-      }, now)
-    } else if (clueId === 'pista:klara-weber') {
-      s.diary = addDiaryEntry(s.diary, {
-        id: clueId,
-        city: g.city.id,
-        kind: 'pista',
-        title: 'Pista da Klara: crônica rara na Buchhandlung Weber',
-        detail: 'Klara contou que Herr Weber procura uma crônica rara da Alsácia na Buchhandlung Weber.',
-        npcId: 'weber',
-        place: 'Buchhandlung Weber',
-      }, now)
-    } else if (clueId === 'pista:kornhaus-lukas') {
-      s.diary = addDiaryEntry(s.diary, {
-        id: clueId,
-        city: g.city.id,
-        kind: 'pista',
-        title: 'Pista da Klara: mel silvestre no Kornhaus',
-        detail: 'Klara indicou Lukas no Kornhaus para conhecer mel silvestre e especiarias da praça.',
-        npcId: 'lukas',
-        place: 'Kornhaus',
-      }, now)
-    } else if (clueId === 'pista:freiburg-recado-henri' || clueId === 'pista:freiburg-trem-camille' || clueId === 'pista:freiburg-musica-alsacia') {
-      s.diary = addDiaryEntry(s.diary, {
-        id: clueId,
-        city: g.city.id,
-        kind: 'viagem',
-        title: `Novidade de ${npcName} para Freiburg`,
-        detail: choice.reply?.[0]?.pt ?? `Levar o recado de ${npcName} de volta para a Münsterplatz em Freiburg.`,
-        ...(clueId === 'pista:freiburg-recado-henri' ? { npcId: 'weber' } : {}),
-        place: 'Münsterplatz',
-        targetCity: 'freiburg',
-      }, now)
-    } else if (clueId !== 'pista:weber') {
-      s.diary = addDiaryEntry(s.diary, {
-        id: clueId,
-        city: g.city.id,
-        kind: 'pista',
-        title: `Pista com ${npcName}`,
-        detail: choice.reply?.[0]?.pt ?? choice.pt,
-        npcId: npcId ?? undefined,
-      }, now)
-    }
-  }
+  s.diary = addDiaryEntry(s.diary, {
+    id, city: g.city.id,
+    ...(lead ? {
+      kind: 'viagem' as const, title: lead.title, detail: lead.summary,
+      npcId: lead.targetNpcId, place: lead.targetPlace, targetCity: lead.toCity,
+    } : note ?? { kind: 'pista' as const, title: `Pista com ${npcName}`, detail, npcId: npcId ?? undefined }),
+  }, clock(s))
+}
+
+function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string | null) {
+  const clues = new Set<string>()
+  for (const f of [...(choice.set ?? []), ...(choice.consequences?.setFlags ?? [])]) if (f.startsWith('pista:')) clues.add(f)
+  for (const c of choice.consequences?.clues ?? []) clues.add(c.startsWith('pista:') ? c : `pista:${c}`)
+  for (const id of clues) recordClue(g, id, npcId, choice.reply?.[0]?.pt ?? choice.pt)
+  expandClueAliases(g.city, g.state.flags)
 }
 
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
@@ -531,11 +480,11 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   const effectiveCost = effectiveChoiceCost(s, choice, s.talking)
   if (effectiveCost) award(g, { money: -effectiveCost })
   const ensureProvenance = (r?: Reward): Reward | undefined => {
-    if (!r?.item || r.provenance) return r
+    if ((!r?.item && !r?.collect) || r.provenance) return r
     const npcId = s.talking ?? undefined
     const npc = npcId ? g.city.npcs.find(n => n.id === npcId) : undefined
     const npcName = npc ? (g.city.speakers[npc.who] ?? npc.id) : (npcId ? (g.city.speakers[npcId] ?? npcId) : g.city.name)
-    const itemDef = g.rpg.items.find(i => i.id === r.item)
+    const itemDef = g.rpg.items.find(i => i.id === (r.item ?? r.collect))
     return {
       ...r,
       provenance: {
@@ -548,7 +497,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   }
   award(g, ensureProvenance(choice.reward))
   if (choice.consequences) {
-    const consChoice = choice.consequences.reward?.item && !choice.consequences.reward.provenance
+    const consChoice = (choice.consequences.reward?.item || choice.consequences.reward?.collect) && !choice.consequences.reward.provenance
       ? { ...choice, consequences: { ...choice.consequences, reward: ensureProvenance(choice.consequences.reward) } }
       : choice
     const consEv = applyStoryletConsequences(s, s.hero, g.rpg, consChoice, s.talking)
@@ -905,6 +854,7 @@ export function askNpcOutOfQuest(
   if (ans.clue) {
     s.diary = addDiaryEntry(s.diary, ans.clue, now)
     if (ans.clue.id.startsWith('pista:')) flag(s, ans.clue.id)
+    expandClueAliases(g.city, s.flags)
   }
   if (ans.diaryEntry) {
     s.diary = addDiaryEntry(s.diary, ans.diaryEntry, now)
@@ -934,20 +884,9 @@ export function triggerProfessionAction(g: Game, actionId: string, npcId: string
   })
   if (res.events.length) push(g, res.events)
   if (res.ok) {
-    const actionDef = DEFAULT_PROFESSION_CATALOG.actions.find(a => a.id === actionId)
     if (res.verifiedClue) {
-      const isStrasbourgLead = res.verifiedClue.clue === 'pista:strasbourg-livro'
-      s.diary = addDiaryEntry(s.diary, {
-        id: res.verifiedClue.clue,
-        city: g.city.id,
-        kind: isStrasbourgLead ? 'viagem' : 'pista',
-        title: isStrasbourgLead
-          ? 'Pista verificada: crônica da Alsácia em Strasbourg'
-          : (actionDef?.title ?? 'Pista verificada na praça'),
-        detail: res.verifiedClue.finding,
-        npcId: isStrasbourgLead ? 'henri' : npcId,
-        ...(isStrasbourgLead ? { place: 'Maison Kammerzell', targetCity: 'strasbourg' } : {}),
-      }, now)
+      recordClue(g, res.verifiedClue.clue, npcId, res.verifiedClue.finding)
+      expandClueAliases(g.city, s.flags)
     }
     if (res.appraisal) {
       s.diary = addDiaryEntry(s.diary, {
@@ -1001,11 +940,12 @@ export function step(g: Game, dt: number) {
     if (dist(s.player, s.target) < 0.15) s.target = s.route.shift() ?? null
   }
   if (s.closedNear && dist(s.player, npcPos(g, s.closedNear)) > TALK_RADIUS + 1.5) s.closedNear = null
-  if (!s.flags.includes('lenda') && s.phase === 'explorar' &&
+  if ((g.city.barks[s.level].lenda || g.city.eventRewards?.lenda) && !s.flags.includes('lenda') && s.phase === 'explorar' &&
       [m.water, m.branchOk, m.branchWrong].some(p => distToPath(s.player, p) < 0.45)) {
     flag(s, 'lenda')
     bark(g, 'lenda', s.player, 6)
-    award(g, g.city.eventRewards?.lenda)
+    const reward = g.city.eventRewards?.lenda
+    if (reward) award(g, { ...reward, provenance: { city: g.city.id, story: 'Descoberta cultural ao explorar a cidade' } })
   }
 
   if (s.phase === 'explorar') exploreStep(g, dt)

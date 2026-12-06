@@ -41,7 +41,7 @@ export function startScreen(onStart: (l: Level) => void, visits: number, friend:
   const langName = langDisplayName(lang)
   el.innerHTML = `<div class="card">
     <h1>${esc(cityMain)}${place ? ` <span>· ${esc(place)}</span>` : ''}</h1>
-    <p class="sub">${visits ? `Visita nº ${visits + 1}.${friend ? ' A praça lembra das suas escolhas.' : ''}` : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'} Escolha o nível do seu ${esc(langName)}:</p>
+    <p class="sub">${visits ? `Visita nº ${esc(String(visits + 1))}.${friend ? ' A praça lembra das suas escolhas.' : ''}` : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'} Escolha o nível do seu ${esc(langName)}:</p>
     <div class="levels">${LEVELS.map(l => `<button data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}</small></button>`).join('')}</div>
     <p class="hint">Toque ou clique no chão para andar. Teclado: WASD ou setas; espaço pega ou empurra.</p>
   </div>`
@@ -74,7 +74,7 @@ export function renderDialogHtml(g: Game): string {
   const cs = visibleChoices(g)
   const choices = cs.map((c, i) => {
     const effCost = effectiveChoiceCost(s, c, npcId)
-    const discountNote = c.cost && effCost < c.cost ? ` (${fmtMoney(effCost)} com desconto)` : ''
+    const discountNote = c.cost ? ` (${fmtMoney(effCost)}${effCost < c.cost ? ' com desconto' : ''})` : ''
     return `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${discountNote ? ` <small>${esc(discountNote)}</small>` : ''}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`
   }).join('')
   const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'i').test(c.de)))
@@ -359,7 +359,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     $('#fim').innerHTML = `<div class="card">
       <h2>Fim da visita · ${esc(s.level)}</h2>
       <p class="sub">${s.flags.includes('venceu') ? 'Você ganhou a corrida de barquinhos!' : s.flags.includes('perdeu') ? 'A Lena chegou antes — mas você ganhou um barquinho de madeira!' : 'A praça ainda tem histórias abertas.'}</p>
-      <p class="hint">Personagem: Nível ${s.hero.level} (${s.hero.xp} XP · progressão de RPG, separada do perfil do idioma).</p>
+      <p class="hint">Personagem: Nível ${esc(String(s.hero.level))} (${esc(String(s.hero.xp))} XP · progressão de RPG, separada do perfil do idioma).</p>
       ${evidenceBlock}
       <ul class="log">${s.log.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Passeio tranquilo pela praça.</li>'}</ul>
       <h3>Vocabulário da sessão <small>atividade histórica · toque numa palavra para salvar ou revisar</small></h3>

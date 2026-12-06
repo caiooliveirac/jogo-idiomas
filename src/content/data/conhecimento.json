@@ -73,7 +73,7 @@
       "id": "lena",
       "name": "Lena",
       "city": "freiburg",
-      "place": "Bächle / Fischbrunnen",
+      "place": "Fischbrunnen",
       "tone": "animada e direta",
       "knownTopics": ["pessoa", "costume", "lugar", "preco"],
       "knownIntents": [
@@ -146,7 +146,7 @@
       "id": "passant",
       "name": "Passante",
       "city": "freiburg",
-      "place": "Rathaus / Münsterplatz",
+      "place": "Rathaus",
       "tone": "prestativo e observador",
       "knownTopics": ["lugar", "costume", "viagem", "pista"],
       "knownIntents": [
@@ -173,7 +173,7 @@
       "id": "hanna",
       "name": "Hanna",
       "city": "freiburg",
-      "place": "Barraca da Münsterplatz",
+      "place": "Marktstand",
       "tone": "calorosa e energética",
       "knownTopics": ["preco", "profissao", "lugar"],
       "knownIntents": [
@@ -196,7 +196,7 @@
       "id": "opa",
       "name": "Opa",
       "city": "freiburg",
-      "place": "Oficina atrás do Münster",
+      "place": "Werkstatt",
       "tone": "calmo e experiente",
       "knownTopics": ["lugar", "profissao", "pessoa"],
       "knownIntents": [
@@ -369,7 +369,7 @@
       "id": "theo",
       "name": "Théo",
       "city": "strasbourg",
-      "place": "Rio l’Ill",
+      "place": "Quai de l’Ill",
       "tone": "descontraído e poético",
       "knownTopics": ["costume", "lugar", "pessoa"],
       "knownIntents": [
@@ -445,16 +445,16 @@
         },
         "text": {
           "A1": {
-            "target": "Die Bäckerei Hug ist im Süden am Platz. Eine Brezel kostet 1 Euro. Die Papiertüte ist gratis.",
-            "pt": "A Bäckerei Hug fica ao sul da praça. Um pretzel custa 1 euro. O saquinho de papel é grátis."
+            "target": "Die Bäckerei Hug ist im Süden am Platz. Normalerweise kostet eine Brezel 1 Euro. Die Papiertüte ist gratis.",
+            "pt": "A Bäckerei Hug fica ao sul da praça. O preço normal do pretzel é 1 euro. O saquinho de papel é grátis."
           },
           "A2": {
-            "target": "Die Bäckerei Hug liegt südlich auf dem Münsterplatz. Eine Brezel kostet 1,20 Euro, und die Papiertüte kostet nichts.",
-            "pt": "A Bäckerei Hug fica no lado sul da Münsterplatz. Um pretzel custa 1,20 euro, e o saquinho de papel não custa nada."
+            "target": "Die Bäckerei Hug liegt südlich auf dem Münsterplatz. Regulär kostet eine Brezel 1,20 Euro, und die Papiertüte kostet nichts.",
+            "pt": "A Bäckerei Hug fica no lado sul da Münsterplatz. O preço normal do pretzel é 1,20 euro, e o saquinho de papel não custa nada."
           },
           "B1": {
-            "target": "In der Bäckerei Hug am Südrand des Münsterplatzes sind Brezeln früh ausverkauft; eine Laugenstange kostet 1,40 Euro, Nusszopf 2,30 Euro, Papiertüten sind umsonst und Plastik kostet 10 Cent.",
-            "pt": "Na Bäckerei Hug, na borda sul da Münsterplatz, os pretzels acabam cedo; uma Laugenstange custa 1,40 euro, o Nusszopf custa 2,30 euros, saquinhos de papel são grátis e plástico custa 10 centavos."
+            "target": "In der Bäckerei Hug am Südrand des Münsterplatzes sind Brezeln früh ausverkauft; regulär kostet eine Laugenstange 1,40 Euro, Nusszopf 2,30 Euro. Papiertüten sind umsonst; Plastik kostet 10 Cent.",
+            "pt": "Na Bäckerei Hug, na borda sul da Münsterplatz, os pretzels acabam cedo; no preço normal, uma Laugenstange custa 1,40 euro, o Nusszopf custa 2,30 euros. Saquinhos de papel são grátis e plástico custa 10 centavos."
           }
         }
       },
@@ -522,14 +522,14 @@
       "referral": {
         "npcId": "passant",
         "npcName": "Passante",
-        "place": "Rathaus / Münsterplatz"
+        "place": "Rathaus"
       },
       "unlocksClue": {
         "id": "fato:freiburg-lenda-baechle",
         "kind": "fato",
         "title": "A lenda do Bächle",
         "detail": "Quem pisa nos canais Bächle, segundo a tradição local, acaba casando com alguém de Freiburg.",
-        "place": "Bächle / Münsterplatz"
+        "place": "Bächle"
       }
     },
     {
@@ -570,7 +570,7 @@
       "fact": {
         "id": "fact:freiburg:oficina-opa",
         "data": {
-          "place": "Oficina atrás do Münster",
+          "place": "Werkstatt",
           "npcId": "opa"
         },
         "text": {
@@ -592,7 +592,7 @@
       "referral": {
         "npcId": "opa",
         "npcName": "Opa",
-        "place": "Oficina atrás do Münster"
+        "place": "Werkstatt"
       },
       "unlocksClue": {
         "id": "npc:freiburg-oficina-opa",
@@ -600,7 +600,7 @@
         "title": "Oficina de marcenaria do Opa",
         "detail": "Opa trabalha atrás do Münster fazendo móveis e barquinhos de madeira (Schiffle).",
         "npcId": "opa",
-        "place": "Oficina atrás do Münster"
+        "place": "Werkstatt"
       }
     },
     {
@@ -734,8 +734,8 @@
           "feira",
           "barraca",
           "frutas",
-          "legumes",
-          "flores",
+          "mel",
+          "macas",
           "barraca da hanna",
           "comprar frutas"
         ],
@@ -744,36 +744,36 @@
           "markt",
           "marktstand",
           "obst",
-          "gemüse",
-          "gemuese",
-          "blumen",
+          "honig",
+          "apfel",
+          "äpfel",
           "was verkauft hanna",
           "münstermarkt"
         ],
         "fr": [
           "marche hanna",
-          "fruits legumes",
+          "miel pommes",
           "stand du marche"
         ]
       },
       "fact": {
         "id": "fact:freiburg:mercado-hanna",
         "data": {
-          "place": "Barraca da Münsterplatz",
+          "place": "Marktstand",
           "npcId": "hanna"
         },
         "text": {
           "A1": {
-            "target": "Hanna hat einen Stand auf dem Münsterplatz. Sie verkauft Obst, Gemüse und Blumen.",
-            "pt": "A Hanna tem uma barraca na Münsterplatz. Ela vende frutas, legumes e flores."
+            "target": "Hanna hat einen Stand auf dem Münsterplatz. Sie verkauft Honig und Äpfel.",
+            "pt": "Hanna tem uma barraca na Münsterplatz. Ela vende mel e maçãs."
           },
           "A2": {
-            "target": "Morgens steht Hanna an ihrem Stand auf dem Münsterplatz mit frischem Obst, Gemüse und Blumen aus dem Schwarzwald.",
-            "pt": "De manhã a Hanna fica na barraca da Münsterplatz com frutas frescas, legumes e flores da Floresta Negra."
+            "target": "Hanna bietet an ihrem Marktstand Schwarzwaldhonig und frische Äpfel an.",
+            "pt": "Hanna oferece mel da Floresta Negra e maçãs frescas na sua barraca."
           },
           "B1": {
-            "target": "Am Stand von Hanna auf dem Münstermarkt gibt es morgens regionale Früchte, Gemüse und Blumen aus dem Schwarzwald — ideal, um im Alltag Preise zu vergleichen und auf Deutsch zu verhandeln.",
-            "pt": "Na barraca da Hanna na feira da Münsterplatz há de manhã frutas regionais, legumes e flores da Floresta Negra — ideal para comparar preços no cotidiano e negociar em alemão."
+            "target": "Am gelben Stand auf dem Münsterplatz verkauft Hanna regionalen Schwarzwaldhonig und Äpfel; freundliche Kundschaft kann einen Rabatt bekommen.",
+            "pt": "Na barraca amarela da Münsterplatz, Hanna vende mel regional da Floresta Negra e maçãs; clientes corteses podem obter desconto."
           }
         }
       },
@@ -781,7 +781,7 @@
       "referral": {
         "npcId": "hanna",
         "npcName": "Hanna",
-        "place": "Barraca da Münsterplatz"
+        "place": "Marktstand"
       }
     },
     {
@@ -925,14 +925,14 @@
       "referral": {
         "npcId": "passant",
         "npcName": "Passante",
-        "place": "Hauptbahnhof"
+        "place": "Rathaus"
       },
       "unlocksClue": {
         "id": "viagem:freiburg-strasbourg-trem",
         "kind": "viagem",
         "title": "Trem Freiburg → Strasbourg",
         "detail": "Saída pela Hauptbahnhof (oeste do Rathaus): 80 minutos de viagem, bilhete por € 19,90.",
-        "place": "Hauptbahnhof",
+        "place": "Gare",
         "targetCity": "strasbourg"
       }
     },
@@ -1120,8 +1120,8 @@
             "pt": "Se alguém falar rápido demais, ajudam „Noch einmal, bitte.“ e „Langsamer, bitte.“ Você pode tocar em cada palavra destacada e salvar para revisão."
           },
           "B1": {
-            "target": "Im Gespräch kannst du jederzeit „Noch einmal, bitte.“ oder „Langsamer, bitte.“ verwenden. Außerdem lässt sich jedes Wort im Dialog antippen, nachschlagen und ohne Duplikate in deine Lernliste aufnehmen.",
-            "pt": "Na conversa você pode usar a qualquer momento „Noch einmal, bitte.“ ou „Langsamer, bitte.“ Além disso, cada palavra do diálogo pode ser tocada, consultada e salva sem duplicatas na sua lista."
+            "target": "Im Gespräch kannst du jederzeit „Noch einmal, bitte.“ oder „Langsamer, bitte.“ verwenden. Markierte Wörter lassen sich antippen und ohne Duplikate in deine Lernliste aufnehmen.",
+            "pt": "Na conversa você pode usar „Noch einmal, bitte.“ ou „Langsamer, bitte.“. As palavras destacadas podem ser tocadas, consultadas e salvas sem duplicatas."
           }
         }
       },
@@ -1193,7 +1193,7 @@
       "referral": {
         "npcId": "passant",
         "npcName": "Passante",
-        "place": "Rathaus / Münsterplatz"
+        "place": "Rathaus"
       }
     },
     {
@@ -1234,16 +1234,16 @@
         },
         "text": {
           "A1": {
-            "target": "Du hast Lena geholfen! Heute ist die erste Brezel bei Frau Hug gratis.",
-            "pt": "Você ajudou a Lena! Hoje o primeiro pretzel na Frau Hug é de graça."
+            "target": "Du hast Lena geholfen! Wenn du noch nichts bestellt hast, ist die Brezel gratis.",
+            "pt": "Você ajudou a Lena! Se ainda não fez o pedido, o pretzel é de graça."
           },
           "A2": {
-            "target": "Weil du Lenas Boot gerettet hast, geht dein erstes Gebäck in der Bäckerei Hug heute aufs Haus.",
-            "pt": "Como você salvou o barco da Lena, seu primeiro pão na Bäckerei Hug hoje é por conta da casa."
+            "target": "Weil du Lenas Boot gerettet hast, geht dein erstes Gebäck aufs Haus, sofern du noch nicht bestellt hast.",
+            "pt": "Como você salvou o barco da Lena, o primeiro pão é por conta da casa, se ainda não fez o pedido."
           },
           "B1": {
-            "target": "Seit du Lenas Schiffle gerettet hast, spricht Frau Hug nur noch von dir — deine erste Bestellung in der Bäckerei geht heute ohne Widerrede aufs Haus.",
-            "pt": "Desde que você salvou o Schiffle da Lena, Frau Hug não para de falar de você — seu primeiro pedido na padaria hoje sai por conta da casa, sem discussão."
+            "target": "Frau Hug bedankt sich für die Rettung des Schiffles: Wenn deine erste Bestellung noch aussteht, geht sie aufs Haus.",
+            "pt": "Frau Hug agradece pelo resgate do Schiffle: se o primeiro pedido ainda não foi feito, ele é por conta da casa."
           }
         }
       },
@@ -1291,16 +1291,16 @@
         },
         "text": {
           "A1": {
-            "target": "Der Wind war stark! Jonas wollte helfen, aber das rote Boot schwamm schnell weg.",
-            "pt": "O vento estava forte! Jonas quis ajudar, mas o barco vermelho saiu rápido na água."
+            "target": "Jonas sagt: Der Wind war stark. Sein Boot ist blau, Lenas Boot ist rot. Frag ihn am Bächle.",
+            "pt": "Jonas diz: o vento estava forte. O barco dele é azul e o da Lena é vermelho. Pergunte a ele no Bächle."
           },
           "A2": {
-            "target": "Jonas sagt, eine Windböe hat am Fischbrunnen gedrückt und er hat das rote Boot nur versehentlich angestoßen.",
-            "pt": "Jonas diz que uma rajada de vento soprou na Fischbrunnen e ele só encostou no barco vermelho sem querer."
+            "target": "Jonas sagt, eine Windböe hat Lenas rotes Boot losgerissen. Sein eigenes blaues Boot blieb am Rand.",
+            "pt": "Jonas diz que uma rajada de vento soltou o barco vermelho da Lena. O próprio barco azul ficou na margem."
           },
           "B1": {
-            "target": "Laut Jonas kam am Fischbrunnen plötzlich eine kräftige Böe auf; beim Versuch, sein eigenes Schiffle festzuhalten, hat er Lenas rotes Boot versehentlich in die starke Strömung Richtung Kaufhaus gestoßen.",
-            "pt": "Segundo Jonas, veio de repente uma rajada forte na Fischbrunnen; ao tentar segurar seu próprio Schiffle, ele acabou empurrando sem querer o barco vermelho da Lena para a correnteza rumo ao Kaufhaus."
+            "target": "Jonas bestreitet, das Schiffle geschubst zu haben; seiner Aussage nach hat eine kräftige Windböe am Fischbrunnen Lenas rotes Boot losgerissen.",
+            "pt": "Jonas nega ter empurrado o Schiffle; segundo sua versão, uma rajada forte na Fischbrunnen soltou o barco vermelho da Lena."
           }
         }
       },
@@ -1314,7 +1314,7 @@
         "id": "pista:freiburg-versao-jonas",
         "kind": "pista",
         "title": "A versão do Jonas sobre o barco",
-        "detail": "Jonas afirma que uma rajada de vento na Fischbrunnen o fez encostar sem querer no barco da Lena.",
+        "detail": "Segundo Jonas, uma rajada de vento soltou o barco vermelho da Lena; o barco azul dele ficou na margem.",
         "npcId": "jonas",
         "place": "Bächle"
       }
@@ -1512,8 +1512,7 @@
         "kind": "viagem",
         "title": "Trem de volta Strasbourg → Freiburg",
         "detail": "Camille orienta na Gare (a oeste da praça): 80 minutos de trem de volta a Freiburg, € 19,90.",
-        "npcId": "camille",
-        "place": "Gare",
+        "place": "Hauptbahnhof",
         "targetCity": "freiburg"
       }
     },
@@ -1612,7 +1611,7 @@
         "id": "fact:strasbourg:rio-ill-musica",
         "data": {
           "npcId": "theo",
-          "place": "Rio l’Ill"
+          "place": "Quai de l’Ill"
         },
         "text": {
           "A1": {
@@ -1633,7 +1632,7 @@
       "referral": {
         "npcId": "theo",
         "npcName": "Théo",
-        "place": "Rio l’Ill"
+        "place": "Quai de l’Ill"
       }
     },
     {
@@ -1753,8 +1752,8 @@
             "pt": "Para acompanhar sem pressa, use « Encore une fois, s’il vous plaît. » e « Plus lentement, s’il vous plaît. », e toque nas palavras para guardar na sua lista."
           },
           "B1": {
-            "target": "N’hésite jamais à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : chaque mot cliqué dans le dialogue peut être enregistré séparément dans ton profil de français.",
-            "pt": "Nunca hesite em dizer « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: cada palavra clicada no diálogo pode ser salva separadamente no seu perfil de francês."
+            "target": "N’hésite jamais à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : les mots surlignés peuvent être enregistrés dans ton profil de français.",
+            "pt": "Use « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: as palavras destacadas podem ser salvas no seu perfil de francês."
           }
         }
       },
@@ -1762,7 +1761,7 @@
       "referral": {
         "npcId": "theo",
         "npcName": "Théo",
-        "place": "Rio l’Ill"
+        "place": "Quai de l’Ill"
       }
     },
     {
@@ -1797,7 +1796,9 @@
         "data": {
           "ready": true,
           "targetCity": "freiburg",
-          "npcId": "weber"
+          "npcId": "henri",
+          "contactNpc": "weber",
+          "place": "Maison Kammerzell"
         },
         "text": {
           "A1": {
