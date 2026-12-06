@@ -747,6 +747,54 @@ describe('validador declarativo validateDiscoveryDef e contrato de desafio', () 
     expect(rFew.errors.some(e => e.includes('pelo menos 3 destinos'))).toBe(true)
     expect(rFew.errors.some(e => e.includes('pelo menos 2 variantes'))).toBe(true)
   })
+
+  it('resolve e valida sourcePoint.mapAnchor (placa válida, placa inexistente, bloqueio e raio de NPC)', () => {
+    const city = TEST_WORLD.cities['stadt-nord']
+
+    // Placa válida prevalece sobre fallback bloqueado e passa em validateDiscoveryDef
+    const anchored = makeGermanDiscovery()
+    anchored.sourcePoint.at = { x: 0, z: -12 } // fallback bloqueado dentro de Nordbau
+    anchored.sourcePoint.mapAnchor = { label: 'Markt', offset: { x: 4, z: -2 } }
+    expect(discoveryPointPosition(anchored.sourcePoint, city.content, city.map)).toEqual({ x: 4, z: -2 })
+    expect(discoveryPointPosition(anchored.sourcePoint, city.content)).toEqual({ x: 0, z: -12 }) // sem map usa fallback
+    expect(validateDiscoveryDef(anchored, { world: TEST_WORLD, rpg: TEST_RPG })).toEqual({ ok: true, errors: [] })
+
+    // Quando npcId existe na cidade, resolve mapAnchor antes de desviar do raio do NPC
+    const anchoredNpc = makeGermanDiscovery()
+    anchoredNpc.sourcePoint.npcId = 'guia'
+    anchoredNpc.sourcePoint.at = { x: 4, z: 4 }
+    anchoredNpc.sourcePoint.mapAnchor = { label: 'Markt', offset: { x: -14, z: -14 } } // coincide com guia (-14, -14)
+    const adjusted = discoveryPointPosition(anchoredNpc.sourcePoint, city.content, city.map)
+    expect(isBlocked(city.map, adjusted)).toBe(false)
+    expect(Math.hypot(adjusted.x - (-14), adjusted.z - (-14))).toBeGreaterThan(TALK_RADIUS + 0.6)
+    expect(validateDiscoveryDef(anchoredNpc, { world: TEST_WORLD, rpg: TEST_RPG })).toEqual({ ok: true, errors: [] })
+
+    // Placa inexistente é rejeitada
+    const missingLabel = makeGermanDiscovery()
+    missingLabel.sourcePoint.mapAnchor = { label: 'Placa Inexistente', offset: { x: 1, z: 1 } }
+    const resMissing = validateDiscoveryDef(missingLabel, { world: TEST_WORLD, rpg: TEST_RPG })
+    expect(resMissing.ok).toBe(false)
+    expect(resMissing.errors.some(e => e.includes('sourcePoint.mapAnchor: placa inexistente'))).toBe(true)
+
+    // Formato inválido ou ponto resolvido bloqueado / colado em NPC é rejeitado
+    const badAnchor = makeGermanDiscovery()
+    badAnchor.sourcePoint.mapAnchor = { label: '  ', offset: { x: Number.NaN, z: 0 } }
+    const resBad = validateDiscoveryDef(badAnchor, { world: TEST_WORLD, rpg: TEST_RPG })
+    expect(resBad.ok).toBe(false)
+    expect(resBad.errors.some(e => e.includes('sourcePoint.mapAnchor inválido'))).toBe(true)
+
+    const blockedAnchor = makeGermanDiscovery()
+    blockedAnchor.sourcePoint.mapAnchor = { label: 'Markt', offset: { x: 0, z: -12 } } // dentro de Nordbau
+    const resBlocked = validateDiscoveryDef(blockedAnchor, { world: TEST_WORLD, rpg: TEST_RPG })
+    expect(resBlocked.ok).toBe(false)
+    expect(resBlocked.errors.some(e => e.includes('sourcePoint não é caminhável'))).toBe(true)
+
+    const nearNpc = makeGermanDiscovery()
+    nearNpc.sourcePoint.mapAnchor = { label: 'Markt', offset: { x: -13.5, z: -14 } } // 0,5 m do guia sem npcId
+    const resNpc = validateDiscoveryDef(nearNpc, { world: TEST_WORLD, rpg: TEST_RPG })
+    expect(resNpc.ok).toBe(false)
+    expect(resNpc.errors.some(e => e.includes('sourcePoint interfere no raio de conversa de NPC'))).toBe(true)
+  })
 })
 
 describe('fluxo completo em A1/A2/B1, variantes, erro recuperável e chegada física no mundo', () => {

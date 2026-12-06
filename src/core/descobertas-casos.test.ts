@@ -17,6 +17,7 @@ import {
   consultDiscoveryWord,
   discoveryEvidenceChallenge,
   discoveryLexiconForLang,
+  discoveryPointPosition,
   discoveryTargetPosition,
   inspectDiscoverySource,
   inspectDiscoveryTarget,
@@ -34,12 +35,30 @@ import { newGame, TALK_RADIUS } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { validateChallenge } from './pedagogia.ts'
 import { getItemProvenance } from './rpg.ts'
+import { ronda } from './ronda.ts'
 import { temRegressao } from './turista.ts'
-import { LEVELS } from './types.ts'
+import { LEVELS, type Vec } from './types.ts'
 import { findPaidApiReferences, validateContentPurity } from './validar-conteudo.ts'
 
 const KLARA_ID = 'klara-mapa-kaufhaus'
 const CAMILLE_ID = 'camille-orientacao-gare'
+
+function distToSegment(p: Vec, a: Vec, b: Vec): number {
+  const dx = b.x - a.x
+  const dz = b.z - a.z
+  const len2 = dx * dx + dz * dz
+  if (len2 === 0) return dist(p, a)
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / len2))
+  return dist(p, { x: a.x + t * dx, z: a.z + t * dz })
+}
+
+function distToRondaLoop(p: Vec, pontos: readonly Vec[]): number {
+  let min = Infinity
+  for (let i = 0; i < pontos.length; i++) {
+    min = Math.min(min, distToSegment(p, pontos[i], pontos[(i + 1) % pontos.length]))
+  }
+  return min
+}
 
 function requireDiscovery(id: string): DiscoveryDef {
   const def = discoveryById(id)
@@ -147,63 +166,115 @@ describe('catálogo, validação declarativa e pureza dos casos Klara e Camille'
 })
 
 describe('caminhabilidade real, distâncias seguras e rotas pedestres em Freiburg e Strasbourg', () => {
-  it('Klara (Freiburg): origem e 3 marcos são caminháveis, alcançáveis e sem sobrepor NPCs/encomendas', () => {
+  it('Klara (Freiburg ×1,5): origem e 3 marcos ancorados são caminháveis, alcançáveis e respeitam NPCs, ronda, encomendas e estação', () => {
     const klara = requireDiscovery(KLARA_ID)
     const { content, map } = world.cities.freiburg
-    expect(isBlocked(freiburgMapa, klara.sourcePoint.at)).toBe(false)
+    const sourceAt = discoveryPointPosition(klara.sourcePoint, content, map)
+    expect(klara.sourcePoint.mapAnchor).toBeDefined()
+    expect(sourceAt).toEqual({ x: -30, z: 19.2 })
+    expect(isBlocked(freiburgMapa, sourceAt)).toBe(false)
 
-    for (const npc of content.npcs) {
-      expect(dist(klara.sourcePoint.at, npc.at)).toBeGreaterThan(TALK_RADIUS + 1)
-    }
-    for (const order of ORDERS) {
-      if (order.cluePoint.cityId === 'freiburg') {
-        expect(dist(klara.sourcePoint.at, order.cluePoint.at)).toBeGreaterThan(TALK_RADIUS + 1)
+    const startToSource = walkingRoute(map, map.anchors.start, sourceAt)
+    expect(startToSource.length).toBeGreaterThan(0)
+    expect(dist(startToSource[startToSource.length - 1], sourceAt)).toBeLessThan(0.01)
+
+    const pontosKlara: Array<{ id: string; at: Vec }> = [
+      { id: 'sourcePoint', at: sourceAt },
+      ...klara.targets.map(t => {
+        expect(t.mapAnchor, `${t.id} sem mapAnchor`).toBeDefined()
+        return { id: t.id, at: discoveryTargetPosition(t, map) }
+      }),
+    ]
+
+    const safeDist = TALK_RADIUS + 1
+    for (const pt of pontosKlara) {
+      expect(isBlocked(map, pt.at), `${pt.id} bloqueado`).toBe(false)
+      for (const npc of content.npcs) {
+        expect(dist(pt.at, npc.at), `${pt.id} colado em ${npc.id}`).toBeGreaterThan(safeDist)
+        if (npc.ronda) {
+          expect(
+            distToRondaLoop(pt.at, npc.ronda.pontos),
+            `${pt.id} invade trajetória fechada da ronda de ${npc.id}`,
+          ).toBeGreaterThan(safeDist)
+          for (let t = 0; t <= 200; t += 1) {
+            expect(
+              dist(pt.at, ronda(npc.ronda, t).pos),
+              `${pt.id} colide com ronda de ${npc.id} em t=${t}s`,
+            ).toBeGreaterThan(safeDist)
+          }
+        }
+      }
+      // Lena (inclusive passeio ±4 em x) e lenaWait
+      for (const lenaPos of [
+        map.anchors.lena,
+        { x: map.anchors.lena.x - 4, z: map.anchors.lena.z },
+        { x: map.anchors.lena.x + 4, z: map.anchors.lena.z },
+        map.anchors.lenaWait,
+      ]) {
+        expect(dist(pt.at, lenaPos), `${pt.id} próximo de Lena`).toBeGreaterThan(safeDist)
+      }
+      // Encomendas e estação em Freiburg
+      for (const order of ORDERS) {
+        if (order.cluePoint.cityId === 'freiburg') {
+          expect(dist(pt.at, order.cluePoint.at), `${pt.id} próximo da pista ${order.id}`).toBeGreaterThan(safeDist)
+        }
+        if (order.counterPoint.cityId === 'freiburg') {
+          expect(dist(pt.at, order.counterPoint.at), `${pt.id} próximo do balcão ${order.id}`).toBeGreaterThan(safeDist)
+        }
+      }
+      for (const st of map.stations ?? []) {
+        expect(dist(pt.at, st.at), `${pt.id} próximo da estação ${st.label}`).toBeGreaterThan(safeDist)
       }
     }
 
     for (const target of klara.targets) {
-      expect(isBlocked(map, discoveryTargetPosition(target, map)), `${target.id} bloqueado`).toBe(false)
-      const fromSource = walkingRoute(map, klara.sourcePoint.at, discoveryTargetPosition(target, map))
+      const targetAt = discoveryTargetPosition(target, map)
+      const fromSource = walkingRoute(map, sourceAt, targetAt)
       expect(fromSource.length).toBeGreaterThan(0)
-      expect(dist(fromSource[fromSource.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
+      expect(dist(fromSource[fromSource.length - 1], targetAt)).toBeLessThan(0.01)
 
-      const fromStart = walkingRoute(map, map.anchors.start, discoveryTargetPosition(target, map))
+      const fromStart = walkingRoute(map, map.anchors.start, targetAt)
       expect(fromStart.length).toBeGreaterThan(0)
-      expect(dist(fromStart[fromStart.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
+      expect(dist(fromStart[fromStart.length - 1], targetAt)).toBeLessThan(0.01)
     }
   })
 
   it('Camille (Strasbourg): origem e 3 marcos são caminháveis, longe da árvore/Gare/Henri/Théo e alcançáveis', () => {
     const camille = requireDiscovery(CAMILLE_ID)
     const { content, map } = world.cities.strasbourg
-    expect(isBlocked(strasbourgMapa, camille.sourcePoint.at)).toBe(false)
+    const sourceAt = discoveryPointPosition(camille.sourcePoint, content, map)
+    expect(isBlocked(strasbourgMapa, sourceAt)).toBe(false)
 
     // Longe da árvore (-20, 6) e fora do raio da Gare (-27, 10)
-    expect(dist(camille.sourcePoint.at, { x: -20, z: 6 })).toBeGreaterThan(2)
+    expect(dist(sourceAt, { x: -20, z: 6 })).toBeGreaterThan(2)
     for (const st of map.stations ?? []) {
-      expect(dist(camille.sourcePoint.at, st.at)).toBeGreaterThan(TALK_RADIUS + 2)
+      expect(dist(sourceAt, st.at)).toBeGreaterThan(TALK_RADIUS + 2)
     }
+    const startToSource = walkingRoute(map, map.anchors.start, sourceAt)
+    expect(startToSource.length).toBeGreaterThan(0)
+    expect(dist(startToSource[startToSource.length - 1], sourceAt)).toBeLessThan(0.01)
 
     // Maison Kammerzell fora do balcão de Henri (-14, 11.5); Quai de l'Ill fora do estojo de Théo (12.5, 19.6)
     const kammerzell = camille.targets.find(t => t.id === 'maison-kammerzell')!
     const quaiIll = camille.targets.find(t => t.id === 'quai-ill')!
     const henriOrder = ORDERS.find(o => o.id === 'weber-alsacia')!
-    expect(dist(kammerzell.at, henriOrder.counterPoint.at)).toBeGreaterThan(TALK_RADIUS + 1)
+    expect(dist(discoveryTargetPosition(kammerzell, map), henriOrder.counterPoint.at)).toBeGreaterThan(TALK_RADIUS + 1)
     const estojo = content.spots!.find(s => s.id === 'estojo-ill')!
-    expect(dist(quaiIll.at, estojo.at)).toBeGreaterThan(TALK_RADIUS + 1)
+    expect(dist(discoveryTargetPosition(quaiIll, map), estojo.at)).toBeGreaterThan(TALK_RADIUS + 1)
 
     for (const target of camille.targets) {
-      expect(isBlocked(map, discoveryTargetPosition(target, map)), `${target.id} bloqueado`).toBe(false)
+      const targetAt = discoveryTargetPosition(target, map)
+      expect(isBlocked(map, targetAt), `${target.id} bloqueado`).toBe(false)
       for (const npc of content.npcs) {
-        expect(dist(discoveryTargetPosition(target, map), npc.at)).toBeGreaterThan(TALK_RADIUS + 1)
+        expect(dist(targetAt, npc.at)).toBeGreaterThan(TALK_RADIUS + 1)
       }
-      const fromSource = walkingRoute(map, camille.sourcePoint.at, discoveryTargetPosition(target, map))
+      const fromSource = walkingRoute(map, sourceAt, targetAt)
       expect(fromSource.length).toBeGreaterThan(0)
-      expect(dist(fromSource[fromSource.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
+      expect(dist(fromSource[fromSource.length - 1], targetAt)).toBeLessThan(0.01)
 
-      const fromStart = walkingRoute(map, map.anchors.start, discoveryTargetPosition(target, map))
+      const fromStart = walkingRoute(map, map.anchors.start, targetAt)
       expect(fromStart.length).toBeGreaterThan(0)
-      expect(dist(fromStart[fromStart.length - 1], discoveryTargetPosition(target, map))).toBeLessThan(0.01)
+      expect(dist(fromStart[fromStart.length - 1], targetAt)).toBeLessThan(0.01)
     }
   })
 })

@@ -117,13 +117,15 @@ afterEach(() => vi.unstubAllGlobals())
 function walk(g: Game, at: Vec) {
   expect(isBlocked(g.map, at)).toBe(false)
   walkTo(g, at)
-  for (let i = 0; i < 2400 && g.state.target && g.state.phase === 'explorar'; i++) {
+  let steps = 0
+  for (; steps < 2400 && g.state.target && g.state.phase === 'explorar'; steps++) {
     const before = { ...g.state.player }
     step(g, 0.05)
     expect(dist(before, g.state.player)).toBeLessThanOrEqual(4.5 * 0.05 + 1e-8)
     expect(isBlocked(g.map, g.state.player)).toBe(false)
   }
-  expect(g.state.phase).toBe('explorar')
+  expect(steps, 'estourou limite de passos até ' + JSON.stringify(at)).toBeLessThan(2400)
+  expect(g.state.phase, 'diálogo acidental no caminho até ' + JSON.stringify(at)).toBe('explorar')
   expect(g.state.target).toBeNull()
   expect(dist(g.state.player, at), 'rota até ' + JSON.stringify(at)).toBeLessThan(0.2)
 }

@@ -54,11 +54,11 @@ Aceite:
 - Prova: `docs/evidencias/issue-47/verificacao.md`; escala no check.
 ```
 
-## `handoffs/2026-12-06-codex-fabrica-descobertas.md` (≤ 1 KB)
+## `handoffs/2026-12-06-gemini-merge-descobertas.md` (≤ 1 KB)
 ```markdown
-- Estado: #93/t4 (#113), revisado para mission/93; sem merge/deploy.
-- Mudou: presença física, anti-palpite/gabarito, microfone, save v3/flags #46, Kornhaus ancorado à placa.
-- Verificado: check/build/turista, QA UI de/fr, mutações CLI (`docs/evidencias/issue-113/`).
-- Próximo: dono valida o preview; orquestrador integra à missão.
-- Pendências: MP3 Fatia 2 (escuta 0), Web Speech sem nota de pronúncia, NPCs/storylets #46, SM-2→FSRS-6 (P-27).
+- Estado: #93/r2t5 (#130), merge real `origin/main` em `mission/93`; sem push/deploy.
+- Mudou: `mapAnchor` em `DiscoveryPoint`, Klara ancorada em Freiburg ×1,5, testes de ronda/moradores.
+- Verificado: check, build e turista (`docs/evidencias/issue-130/`).
+- Próximo: revisão r2t6 e preview de Freiburg ×1,5 para o dono.
+- Pendências: MP3 Fatia 2, Web Speech sem nota de pronúncia, NPCs #46, FSRS-6 (P-27).
 ```

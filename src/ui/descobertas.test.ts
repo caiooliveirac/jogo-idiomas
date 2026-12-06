@@ -676,8 +676,16 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
       onPersist: () => { persists++ },
       onWalkTo: pt => {
         walkedTo = pt
+        expect(isBlocked(g.map, pt)).toBe(false)
         walkTo(g, pt)
-        for (let i = 0; i < 600 && g.state.target; i++) step(g, 0.05)
+        let steps = 0
+        for (; steps < 2400 && g.state.target && g.state.phase === 'explorar'; steps++) {
+          step(g, 0.05)
+          expect(isBlocked(g.map, g.state.player)).toBe(false)
+        }
+        expect(steps).toBeLessThan(2400)
+        expect(g.state.phase).toBe('explorar')
+        expect(g.state.target).toBeNull()
       },
       onWalkToStation: () => {},
       onOpenVocab: () => {},
@@ -1123,6 +1131,21 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
     })
     expect(frHtml).toContain('1. Interpretar fonte (francês)')
     expect(frHtml).toContain('lang="fr"')
+
+    // Proximidade e caminhada real em Strasbourg (sem bloqueio nem diálogo acidental)
+    for (const dest of [fixtureFr.sourcePoint.at, ...fixtureFr.targets.map(t => t.at)]) {
+      expect(isBlocked(gFr.map, dest)).toBe(false)
+      walkTo(gFr, dest)
+      let steps = 0
+      for (; steps < 2400 && gFr.state.target && gFr.state.phase === 'explorar'; steps++) {
+        step(gFr, 0.05)
+        expect(isBlocked(gFr.map, gFr.state.player)).toBe(false)
+      }
+      expect(steps).toBeLessThan(2400)
+      expect(gFr.state.phase).toBe('explorar')
+      expect(gFr.state.target).toBeNull()
+      expect(dist(gFr.state.player, dest)).toBeLessThan(0.2)
+    }
 
     // Proximidade: ponto de descoberta e chegada são detectáveis sem colidir com encomendas existentes
     gFr.state.player = { ...fixtureFr.sourcePoint.at }

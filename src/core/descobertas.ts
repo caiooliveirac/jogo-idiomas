@@ -97,6 +97,9 @@ export interface DiscoveryArtwork {
 export interface DiscoveryPoint {
   cityId: string
   at: Vec
+  /** Opcional: acompanha uma placa do mapa quando a geometria da cidade muda.
+   * `at` continua sendo a posição de referência em mapas sem esta placa. */
+  mapAnchor?: { label: string; offset: Vec }
   label: string
   propKind?: DiscoveryPropKind
   /** ID opcional de morador quando presente em `city.npcs`. */
@@ -647,32 +650,40 @@ export function discoveryEvidenceChallenge(
   }
 }
 
-/** Posição física de um ponto consultável; evita sobrepor o raio de conversa de NPCs já presentes na cidade. */
+function resolveMapAnchor(
+  fallback: Vec,
+  anchor: { label: string; offset: Vec } | undefined,
+  map?: MapData,
+): Vec {
+  const label = anchor && map?.labels.find(l => l.text === anchor.label)
+  return label && anchor && Number.isFinite(anchor.offset?.x) && Number.isFinite(anchor.offset?.z)
+    ? { x: label.at.x + anchor.offset.x, z: label.at.z + anchor.offset.z }
+    : { ...fallback }
+}
+
+/** Posição física de um ponto consultável; resolve `mapAnchor` e evita sobrepor o raio de conversa de NPCs já presentes na cidade. */
 export function discoveryPointPosition(
   point: DiscoveryPoint,
   city: Pick<CityContent, 'npcs'>,
   map?: MapData,
 ): Vec {
-  if (!point.npcId || !city.npcs.some(n => n.id === point.npcId)) return { ...point.at }
+  const base = resolveMapAnchor(point.at, point.mapAnchor, map)
+  if (!point.npcId || !city.npcs.some(n => n.id === point.npcId)) return base
   for (const radius of [3.6, 4.2, 5, 6]) {
     for (let i = 0; i < 8; i++) {
       const at = {
-        x: point.at.x + Math.cos(i * Math.PI / 4) * radius,
-        z: point.at.z + Math.sin(i * Math.PI / 4) * radius,
+        x: base.x + Math.cos(i * Math.PI / 4) * radius,
+        z: base.z + Math.sin(i * Math.PI / 4) * radius,
       }
       if ((!map || !isBlocked(map, at)) && city.npcs.every(n => dist(at, n.at) > TALK_RADIUS + 0.7)) return at
     }
   }
-  return { ...point.at }
+  return base
 }
 
 /** Uma única posição física para caminhada, confirmação, HUD, minimapa e gate. */
 export function discoveryTargetPosition(target: DiscoveryTarget, map: MapData): Vec {
-  const anchor = target.mapAnchor
-  const label = anchor && map.labels.find(l => l.text === anchor.label)
-  return label && anchor && Number.isFinite(anchor.offset?.x) && Number.isFinite(anchor.offset?.z)
-    ? { x: label.at.x + anchor.offset.x, z: label.at.z + anchor.offset.z }
-    : { ...target.at }
+  return resolveMapAnchor(target.at, target.mapAnchor, map)
 }
 
 function validateSvgAttrValue(key: string, value: unknown): boolean {
@@ -733,6 +744,13 @@ export function validateDiscoveryDef(
       req(DISCOVERY_PROP_KINDS.includes(sp.propKind), `sourcePoint.propKind inválido: ${String(sp.propKind)}`)
     }
     req(Number.isFinite(sp.at?.x) && Number.isFinite(sp.at?.z), 'sourcePoint.at inválido')
+    if (sp.mapAnchor) {
+      req(
+        typeof sp.mapAnchor.label === 'string' && Boolean(sp.mapAnchor.label.trim()) &&
+        Number.isFinite(sp.mapAnchor.offset?.x) && Number.isFinite(sp.mapAnchor.offset?.z),
+        'sourcePoint.mapAnchor inválido',
+      )
+    }
     if (opts.world && sp.cityId) {
       const city = opts.world.cities[sp.cityId]
       if (!city) {
@@ -744,17 +762,21 @@ export function validateDiscoveryDef(
             `idioma incompatível em ${sp.cityId}: esperado ${city.content.lang}, recebido ${def.lang}`,
           )
         }
+        if (sp.mapAnchor) {
+          req(
+            city.map.labels.some(l => l.text === sp.mapAnchor!.label),
+            `sourcePoint.mapAnchor: placa inexistente em ${sp.cityId}`,
+          )
+        }
         if (Number.isFinite(sp.at?.x) && Number.isFinite(sp.at?.z)) {
-          if (isBlocked(city.map, sp.at)) {
-            errors.push(`sourcePoint não é caminhável em ${sp.cityId} (${sp.at.x}, ${sp.at.z})`)
-          }
           const resolvedAt = discoveryPointPosition(sp, city.content, city.map)
-          if (sp.npcId && city.content.npcs.some(n => n.id === sp.npcId)) {
-            req(
-              city.content.npcs.every(n => dist(resolvedAt, n.at) > TALK_RADIUS + 0.6),
-              'sourcePoint interfere no raio de conversa de NPC',
-            )
+          if (isBlocked(city.map, resolvedAt)) {
+            errors.push(`sourcePoint não é caminhável em ${sp.cityId} (${resolvedAt.x}, ${resolvedAt.z})`)
           }
+          req(
+            city.content.npcs.every(n => dist(resolvedAt, n.at) > TALK_RADIUS + 0.6),
+            'sourcePoint interfere no raio de conversa de NPC',
+          )
         }
       }
     }
@@ -1082,6 +1104,7 @@ function targetAsPoint(def: DiscoveryDef, target: DiscoveryTarget): DiscoveryPoi
   return {
     cityId: targetCityOf(def, target),
     at: { ...target.at },
+    ...(target.mapAnchor ? { mapAnchor: { label: target.mapAnchor.label, offset: { ...target.mapAnchor.offset } } } : {}),
     label: target.title,
     actionLabel: target.arrivalLabel ?? def.actions.arrivalActionLabel ?? `Confirmar chegada: ${target.title}`,
   }
