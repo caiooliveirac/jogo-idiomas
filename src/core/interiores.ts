@@ -5,6 +5,7 @@ import { escala } from './escala.ts'
 import type { Side, Solid } from './entrada.ts'
 import type { Game, State } from './game.ts'
 import { dist, isBlocked, walkingRoute, type MapData } from './map.ts'
+import { ehRelogio, relogio } from './relogio.ts'
 import { rotina, trabalho } from './trabalho.ts'
 import { LEVELS, type CityContent, type FlagCond, type Speaker, type Vec, type Word } from './types.ts'
 
@@ -251,13 +252,21 @@ export interface InteriorValidationResult {
   errors: InteriorValidationIssue[]
 }
 
-const hasOneFlag = (flags: readonly string[], f: string) =>
-  f.startsWith('!') ? !flags.includes(f.slice(1)) : flags.includes(f)
+type FlagState = Pick<State, 'flags'> & Partial<Pick<State, 'clockBase' | 't'>>
 
-/** Mesma semântica de `has(state, cond)` em `game.ts`, sem acoplamento circular. */
-export function matchesFlag(state: Pick<State, 'flags'>, cond?: FlagCond): boolean {
+const hasOneFlag = (state: FlagState, f: string) => {
+  if (state.flags.includes(f)) return true
+  if (typeof state.clockBase === 'number' && ehRelogio(f)) {
+    return relogio(state.clockBase + Math.round((state.t ?? 0) * 1000)).includes(f)
+  }
+  return false
+}
+
+/** Mesma semântica de `has(state, cond)` em `game.ts` (inclusive flags de relógio), sem acoplamento circular. */
+export function matchesFlag(state: FlagState, cond?: FlagCond): boolean {
   if (!cond) return true
-  return typeof cond === 'string' ? hasOneFlag(state.flags, cond) : cond.every(f => hasOneFlag(state.flags, f))
+  const evalOne = (f: string) => (f.startsWith('!') ? !hasOneFlag(state, f.slice(1)) : hasOneFlag(state, f))
+  return typeof cond === 'string' ? evalOne(cond) : cond.every(evalOne)
 }
 
 export function fixtureInspectKey(interiorId: string, fixtureId: string): string {
@@ -537,7 +546,7 @@ export function nearbyPortal(g: Game): NearbyPortalMatch | null {
 function labelForInteraction(
   interaction: InteriorInteraction,
   fallbackName: string,
-  state: Pick<State, 'flags'>,
+  state: FlagState,
   exitLabel: string,
 ): string {
   switch (interaction.kind) {
@@ -660,7 +669,9 @@ function nearestStreetTriggerId(g: Game, at: Vec): string | null {
   for (const npc of g.city.npcs) {
     const d = dist(at, npc.at)
     if (d >= STREET_TALK_RADIUS) continue
-    const active = Boolean(npc.node && !(npc.done && s.flags.includes(npc.done)) && matchesFlag(s, npc.if))
+    const activeFirst = Boolean(npc.node && !(npc.done && s.flags.includes(npc.done)))
+    const activeChapter = Boolean(npc.capitulos?.some(c => matchesFlag(s, c.if) && !s.flags.includes(c.done)))
+    const active = matchesFlag(s, npc.if) && (activeFirst || activeChapter)
     if (active && (!bestActive || d < bestActive.d)) bestActive = { id: npc.id, d }
     if (!bestAny || d < bestAny.d) bestAny = { id: npc.id, d }
   }
@@ -733,7 +744,7 @@ export function isFixtureInspected(g: Game, interiorId: string, fixtureId: strin
 /** Resolve o texto inspecionável aplicando a primeira variação compatível com as flags do estado. */
 export function resolveInspectPayload(
   payload: InteriorInspectPayload,
-  state: Pick<State, 'flags'>,
+  state: FlagState,
 ): ResolvedInspectPayload {
   const matched = payload.variants?.find(v => matchesFlag(state, v.if))
   if (!matched) {

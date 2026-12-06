@@ -968,7 +968,7 @@ export function createView(
       }
       if (avatar) {
         const v = switched ? 0 : player.position.distanceTo(antes) / Math.max(dt, 1e-3)
-        avatar.root.position.copy(player.position); avatar.root.rotation.y = player.rotation.y
+        avatar.root.position.copy(player.position); avatar.root.rotation.set(0, player.rotation.y, 0)
         avatar.root.visible = player.visible
         const ac = acaoHeroi.estado
         const riding = !entry && ac.bicicleta
@@ -990,21 +990,34 @@ export function createView(
         animarHeroi(gesto, v)
         avatar.update(dt)
         if (!entry && !riding) avatar.root.position.y += acaoHeroi.quadro.altura * (avatar.tem(elenco.heroi.gestos.pular[0]) ? 0 : 1)
-        // bicicleta: aparece sob o herói, rodas e pedivela giram com a distância, pernas e braços por IK
-        if (riding && !bike) {
+        // bicicleta: estacionada no descanso onde o herói desceu, ou embaixo dele pedalando (sempre sob streetRoot)
+        if (!entry && (ac.bicicleta || ac.estacionada) && !bike) {
           bike = bicicleta(medidas(avatar.root)); bike.grupo.name = 'bicicleta-heroi'; streetRoot.add(bike.grupo)
           pedalador = ciclista(avatar.root)
         }
         if (bike) {
-          bike.grupo.visible = riding && avatar.root.visible
-          if (riding) {
-            bike.grupo.position.copy(player.position); bike.grupo.rotation.y = player.rotation.y
-            bike.rodar(player.position.distanceTo(antes))
+          bike.grupo.visible = !entry && ((ac.bicicleta && avatar.root.visible) || !!ac.estacionada)
+          if (riding && ac.pedal) {
+            const pd = ac.pedal
+            bike.estacionar(false)
+            bike.grupo.position.set(player.position.x, 0, player.position.z); bike.grupo.rotation.set(0, pd.rumo, 0)
+            bike.atualizar(pd)
+            // corpo acompanha o rumo e inclina junto na curva
+            avatar.root.rotation.set(0, pd.rumo, pd.inclinacao, 'YXZ')
+            player.rotation.y = pd.rumo
             bike.grupo.updateMatrixWorld(true)
             const L = (p: THREE.Vector3) => bike!.grupo.localToWorld(p.clone())
+            // saindo do lugar com força, levanta do selim
+            const empe = pd.pedalando > 0.5 && pd.v < 2.2 ? 0.07 : 0
+            const sel = L(bike.selim().add(new THREE.Vector3(0, empe, empe * 0.8)))
             const [pE, pD] = bike.pedais().map(L), [gE, gD] = bike.punhos().map(L)
-            pedalador?.posar({ selim: L(bike.selim()), pedais: [pE, pD], punhos: [gE, gD],
-              frente: new THREE.Vector3(Math.sin(player.rotation.y), 0, Math.cos(player.rotation.y)) })
+            pedalador?.posar({ selim: sel, pedais: [pE, pD], punhos: [gE, gD],
+              frente: new THREE.Vector3(Math.sin(pd.rumo), 0, Math.cos(pd.rumo)) })
+          } else if (!entry && ac.estacionada) {
+            avatar.root.rotation.set(0, player.rotation.y, 0)
+            bike.grupo.position.set(ac.estacionada.pos.x, 0, ac.estacionada.pos.z); bike.grupo.rotation.set(0, ac.estacionada.rumo, 0)
+            bike.atualizar({ rodado: 0, pedalando: 0, guidao: 0.35, inclinacao: 0 })
+            bike.estacionar(true)
           }
         }
       }

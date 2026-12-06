@@ -7,6 +7,7 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { elenco } from '../content/elenco.ts'
 import { freiburgInteriors } from '../content/interiores.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
+import { alternarBicicleta } from '../core/acao.ts'
 import { cityOrderProps } from '../core/encomendas.ts'
 import { newGame } from '../core/game.ts'
 import { enterInterior, exitInterior } from '../core/interiores.ts'
@@ -44,7 +45,12 @@ vi.mock('./modelo.ts', () => ({
   casaNaVaga: async () => null,
 }))
 
-afterEach(() => { vi.unstubAllGlobals() })
+afterEach(() => {
+  vi.unstubAllGlobals()
+  loads.actors.length = 0
+  loads.objects.length = 0
+  loads.scene = null
+})
 
 function fakeActor(name: string): Ator {
   const root = new THREE.Group()
@@ -69,7 +75,7 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   const [bakery, antique] = freiburgInteriors
   const roots = () => scene.children.filter(o => o.name.startsWith('interior:'))
   expect(roots()).toEqual([])
-  const residentIds = ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris'] as const
+  const residentIds = ['mia', 'hoffmann', 'yilmaz', 'meier', 'sommer', 'lenz', 'seidel', 'joris'] as const
   const models = residentIds.map(id => elenco[id].modelo)
   expect(loads.actors.filter(a => models.includes(a.name as typeof models[number])).map(a => a.name).sort()).toEqual([...models].sort())
   const actorCount = loads.actors.length
@@ -86,11 +92,16 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
     expect(r.update).toHaveBeenCalled()
   }
 
-  view.acaoHeroi.estado.bicicleta = true
+  // Bicicleta holandesa (#142) com física/inclinação na rua e ocultação/estacionamento sob streetRoot no interior.
+  expect(alternarBicicleta(view.acaoHeroi.estado, g.state.player, 0.4)).toBe('montou')
+  view.acaoHeroi.estado.pedal!.v = 1.8
+  view.acaoHeroi.estado.pedal!.pedalando = 1
+  view.acaoHeroi.estado.pedal!.inclinacao = 0.25
   view.draw(g, 1 / 30)
   const bike = scene.getObjectByName('bicicleta-heroi')!
   expect(bike.parent).toBe(street)
   expect(bike.visible).toBe(true)
+  expect(hero.root.rotation.z).toBeCloseTo(0.25)
 
   g.state.player = { ...bakery.portal.at }
   enterInterior(g, bakery.id)
@@ -100,7 +111,14 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   expect(bike.visible).toBe(false) // mesmo com input antigo entre dois quadros
   expect(bike.parent).toBe(street)
   expect(hero.root.position.y).toBe(0)
+  expect(hero.root.rotation.x).toBe(0)
+  expect(hero.root.rotation.z).toBe(0)
+  // Simula o estacionamento que acoesHeroi realiza ao entrar: bicicleta preservada fora e oculta dentro
   view.acaoHeroi.estado.bicicleta = false
+  view.acaoHeroi.estado.pedal = null
+  view.acaoHeroi.estado.estacionada = { pos: { ...bakery.portal.returnAt }, rumo: 0.4 }
+  view.draw(g, 1 / 30)
+  expect(bike.visible).toBe(false)
   expect(loads.actors.slice(actorCount).map(a => a.name)).toEqual([elenco.hug.modelo])
   expect(loads.objects.slice(objectCount)).toEqual(['hug_brezel', 'baker_basket'])
 
@@ -126,6 +144,11 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   exitInterior(g)
   view.draw(g, 1 / 30)
   expect(street.visible).toBe(true)
+  expect(bike.parent).toBe(street)
+  expect(bike.visible).toBe(true)
+  expect(bike.position.x).toBeCloseTo(bakery.portal.returnAt.x)
+  expect(bike.position.z).toBeCloseTo(bakery.portal.returnAt.z)
+  expect(hero.root.rotation.z).toBe(0)
   expect(joris.update).toHaveBeenCalled()
   const oldJoris = joris.root.position.clone()
   g.state.t += 15
@@ -150,4 +173,34 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   expect(loadedBakery.children).toHaveLength(meshesBefore)
   expect(loads.actors).toHaveLength(actorCount + 1)
   expect(loads.objects).toHaveLength(objectCount + 2)
+})
+
+it('createView não instancia bicicleta dentro de interior e só a cria sob streetRoot ao voltar para a praça', async () => {
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa))
+  const hero = fakeActor(elenco.heroi.modelo)
+  loads.actors.find(a => a.name === elenco.heroi.modelo)!.resolve(hero)
+  await Promise.resolve()
+
+  const [bakery] = freiburgInteriors
+  g.state.player = { ...bakery.portal.at }
+  enterInterior(g, bakery.id)
+  view.acaoHeroi.estado.estacionada = { pos: { ...bakery.portal.returnAt }, rumo: 0.3 }
+  view.draw(g, 1 / 30)
+  const scene = loads.scene!
+  const street = scene.getObjectByName('street-root')!
+  expect(scene.getObjectByName('bicicleta-heroi')).toBeUndefined()
+
+  exitInterior(g)
+  view.draw(g, 1 / 30)
+  const bike = scene.getObjectByName('bicicleta-heroi')!
+  expect(bike.parent).toBe(street)
+  expect(bike.visible).toBe(true)
+  expect(bike.position.x).toBeCloseTo(bakery.portal.returnAt.x)
+  expect(bike.position.z).toBeCloseTo(bakery.portal.returnAt.z)
 })

@@ -1,8 +1,10 @@
 // Teclas e botões das ações do herói: correr, pular, rolar, gestos, bicicleta e jeito de andar.
 // Só liga entrada ao núcleo (src/core/acao.ts); a pose fica na cena. Regras: skill `jogo-movimento`.
-import type { Game } from '../core/game.ts'
+import { walkTo, type Game } from '../core/game.ts'
 import { iniciarAcao, moveu, novaAcao, passoAcao, ritmoAcao, alternarBicicleta, type Acao } from '../core/acao.ts'
 import { moveToward } from '../core/map.ts'
+import { passoPedal, rumoAte, type Comando } from '../core/pedal.ts'
+import { campainha, somBicicleta } from './som-bicicleta.ts'
 import type { View } from '../render/scene.ts'
 import { estilosAndar, gestosHeroi } from '../content/elenco.ts'
 import type { Gesto } from '../core/comportamento.ts'
@@ -14,14 +16,17 @@ export interface AcoesHeroi {
   tecla(key: string, g: Game): boolean
   /** a cada quadro, antes dos sub-passos: ritmo no núcleo e quadro da ação para a cena */
   quadro(g: Game, movendo: boolean): void
-  /** dentro de cada sub-passo: avanço da rolagem */
+  /** dentro de cada sub-passo: avanço da rolagem e física da bicicleta */
   passo(g: Game, dt: number): void
+  /** pedalando: o main não move o herói pelas setas (são guidão, pedal e freio) */
+  pilotando(): boolean
 }
 
 export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean): AcoesHeroi {
   const ac = view.acaoHeroi.estado
   try { ac.estiloAndar = Number(localStorage.getItem(ESTILO)) || 0 } catch { /* sem armazenamento */ }
   let correrToque = false
+  let alvo: { x: number; z: number } | null = null, ultimoFreio = 0
   const pode = (g: Game) => livre() && !g.state.interior && (g.state.phase === 'explorar' || g.state.phase === 'regata')
   const tentar = (g: Game, a: Acao, gesto?: Gesto) =>
     pode(g) && iniciarAcao(ac, a, g.state.t, gesto, view.duracaoGesto(gesto ?? (a === 'pular' ? 'pular' : 'rolar')))
@@ -45,7 +50,19 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
   const bCorrer = botao('🏃', 'correr (Shift)', () => { if (!jogo || !pode(jogo)) return; correrToque = !correrToque; bCorrer.setAttribute('aria-pressed', String(correrToque)) })
   botao('⤴', 'pular (Espaço)', () => jogo && tentar(jogo, 'pular'))
   botao('↻', 'rolar (R)', () => jogo && tentar(jogo, 'rolar'))
-  const bBike = botao('🚲', 'bicicleta (B)', () => { if (!jogo || !pode(jogo)) return; alternarBicicleta(ac); bBike.setAttribute('aria-pressed', String(ac.bicicleta)) })
+  // B: monta perto da bicicleta, desce devagar (ela fica estacionada); longe, o herói caminha até ela
+  const bicicletaTecla = (g: Game) => {
+    const r = alternarBicicleta(ac, g.state.player, view.frente().x || view.frente().z ? Math.atan2(view.frente().x, view.frente().z) : 0)
+    if (r === 'longe' && ac.estacionada) walkTo(g, ac.estacionada.pos)
+    if (r === 'montou') { g.state.target = null; g.state.route = []; alvo = null; ultimoFreio = 0 }
+    if (r === 'desceu') { alvo = null; ultimoFreio = 0 }
+    bBike.setAttribute('aria-pressed', String(ac.bicicleta))
+    bSino.hidden = !ac.bicicleta
+    return r !== 'ocupado'
+  }
+  const bBike = botao('🚲', 'bicicleta (B)', () => { if (jogo && pode(jogo)) bicicletaTecla(jogo) })
+  const bSino = botao('🔔', 'campainha (Espaço)', () => { if (jogo && pode(jogo) && ac.bicicleta) campainha() })
+  bSino.hidden = true
   const menu = document.createElement('div')
   menu.id = 'gestosMenu'; menu.hidden = true
   for (const x of gestosHeroi) {
@@ -63,15 +80,29 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
   document.body.append(caixa, menu)
 
   // Bicicleta/rolagem/pulo da praça não foram calibrados para os cômodos.
-  // Cancela a ação em curso na transição e ao iniciar outro Game; preserva só o estilo selecionado.
+  // Cancela a ação em curso na transição e ao iniciar outro Game; preserva o estilo de andar
+  // e a bicicleta estacionada fora (estacionando em returnAt se o jogador entrou pedalando).
   function syncSpace(g: Game) {
     const dentro = Boolean(g.state.interior)
-    if (jogo !== g || (dentro && !estavaDentro)) {
-      Object.assign(ac, novaAcao(), { estiloAndar: ac.estiloAndar, gesto: undefined })
+    const novoJogo = jogo !== g
+    if (novoJogo || (dentro && !estavaDentro)) {
+      const estacionada = novoJogo
+        ? null
+        : ac.estacionada ?? (ac.bicicleta && g.state.interior
+          ? {
+              pos: { ...g.state.interior.returnAt },
+              rumo: ac.pedal?.rumo ?? g.state.interior.returnHeading,
+            }
+          : null)
+      Object.assign(ac, novaAcao(), { estiloAndar: ac.estiloAndar, gesto: undefined, estacionada })
       view.acaoHeroi.quadro = { altura: 0, avanco: 0, progresso: 0 }
       correrToque = false
+      alvo = null
+      ultimoFreio = 0
+      somBicicleta(null, 0)
       bCorrer.setAttribute('aria-pressed', 'false')
       bBike.setAttribute('aria-pressed', 'false')
+      bSino.hidden = true
       menu.hidden = true
     }
     jogo = g
@@ -84,9 +115,10 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
       syncSpace(g)
       if (!pode(g)) return false
       const k = key.toLowerCase()
+      if (k === ' ' && ac.bicicleta) { campainha(); return true }
       if (k === ' ') return tentar(g, 'pular')
       if (k === 'r') return tentar(g, 'rolar')
-      if (k === 'b') { alternarBicicleta(ac); bBike.setAttribute('aria-pressed', String(ac.bicicleta)); return true }
+      if (k === 'b') return bicicletaTecla(g)
       if (k === 't') { trocarEstilo(); return true }
       const gesto = gestosHeroi.find(x => x.tecla === k)
       if (gesto) return tentar(g, 'gesto', gesto.gesto)
@@ -96,6 +128,8 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
       syncSpace(g)
       if (g.state.interior) {
         g.state.ritmo = 1
+        bSino.hidden = true
+        somBicicleta(null, 0)
         document.body.dataset.bicicleta = 'false'
         return
       }
@@ -104,11 +138,34 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
       const estilo = estilosAndar[ac.estiloAndar % estilosAndar.length]
       g.state.ritmo = ac.bicicleta || ac.correndo ? ritmoAcao(ac) : estilo.ritmo
       view.acaoHeroi.quadro = passoAcao(ac, g.state.t)
+      bSino.hidden = !ac.bicicleta
+      somBicicleta(ac.bicicleta ? ac.pedal : null, ultimoFreio)
       document.body.dataset.bicicleta = String(ac.bicicleta)
     },
+    pilotando: () => Boolean(ac.bicicleta && !jogo?.state.interior),
     passo(g, dt) {
+      if (g.state.interior) return
+      if (ac.bicicleta && ac.pedal) {
+        const s = g.state
+        // toque no chão: vai pedalando até lá; teclas: W/↑ pedala, S/↓ freia, A/D/←/→ viram
+        if (s.target) { alvo = s.target; s.target = null; s.route = [] }
+        const k = (a: string, b: string) => (keys.has(a) || keys.has(b) ? 1 : 0)
+        const teclas = k('w', 'arrowup') + k('s', 'arrowdown') + k('a', 'arrowleft') + k('d', 'arrowright') > 0
+        let c: Comando | null = null
+        if (teclas) { alvo = null; c = { acelerar: k('w', 'arrowup'), frear: k('s', 'arrowdown'), virar: k('d', 'arrowright') - k('a', 'arrowleft') } }
+        else if (alvo) { c = rumoAte(ac.pedal, s.player, alvo); if (!c) alvo = null }
+        c ??= { acelerar: 0, frear: ac.pedal.v > 0 ? 0.15 : 0, virar: 0 }
+        if (s.phase !== 'explorar' && s.phase !== 'regata') c = { acelerar: 0, frear: 1, virar: 0 }
+        ultimoFreio = c.frear
+        passoPedal(ac.pedal, c, dt, (d, dir) => {
+          const p = s.player, np = moveToward(g.map, p, { x: p.x + dir.x * 10, z: p.z + dir.z * 10 }, d)
+          s.player = np
+          return Math.hypot(np.x - p.x, np.z - p.z)
+        })
+        return
+      }
       const av = view.acaoHeroi.quadro.avanco
-      if (!av || g.state.interior || g.state.phase !== 'explorar') return
+      if (!av || g.state.phase !== 'explorar') return
       const f = view.frente(), p = g.state.player
       g.state.player = moveToward(g.map, p, { x: p.x + f.x * 10, z: p.z + f.z * 10 }, av * dt)
     },

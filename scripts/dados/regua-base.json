@@ -1,0 +1,51 @@
+{
+  "nota": "Régua de autoria (npm run lexico). antigos = nós anteriores a 06/12/2026, só relatório. Nó novo que precisa fugir de uma regra entra em excecoes com motivo.",
+  "antigos": {
+    "freiburg": [
+      "hug_oi",
+      "hug_tuete",
+      "lena_ende",
+      "lena_oi",
+      "lena_rennen",
+      "lena_volta"
+    ],
+    "strasbourg": [
+      "roux_oi",
+      "roux_pago",
+      "theo_bis_retorno",
+      "theo_bis_tocar",
+      "theo_estreia",
+      "theo_estreia_som",
+      "theo_pos_bis"
+    ]
+  },
+  "nomes": {
+    "de": [
+      "Bächle",
+      "Kaufhaus",
+      "Martinstor",
+      "Fischbrunnen",
+      "Münster",
+      "Münstermarkt",
+      "Freiburg",
+      "haha",
+      "Konviktstraße",
+      "Gruber",
+      "Walz",
+      "Vogt",
+      "Lenas",
+      "Brandt",
+      "Straßburg"
+    ],
+    "fr": [
+      "Ill",
+      "Lena",
+      "Fribourg",
+      "Kammerzell",
+      "Rhin",
+      "Strasbourg",
+      "haha"
+    ]
+  },
+  "excecoes": []
+}

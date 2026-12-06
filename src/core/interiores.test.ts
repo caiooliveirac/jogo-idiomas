@@ -13,7 +13,7 @@ import { casasComuns } from './casario.ts'
 import { nearbyOrderPoint } from './encomendas.ts'
 import { escala } from './escala.ts'
 import {
-  catchable, choose, hint, newGame, npcPos, nudge, objectivePos,
+  capituloAtual, catchable, choose, has, hint, newGame, npcPos, nudge, objectivePos,
   openDialogNode, setTarget, step, visibleChoices, walkTo,
 } from './game.ts'
 import {
@@ -65,11 +65,15 @@ describe('validação estrutural dos interiores de Freiburg', () => {
     const hugOrder = orderById('hug-padaria')!
     expect(dist(padariaHugInterior.portal.at, hugOrder.cluePoint.at)).toBeGreaterThan(3.5)
 
-    // Prédio leste { x: 52.5, z: -6 } (escala ×1,5) permanece intacto no casario pintado e o portal encosta na sua fachada oeste (x = 48)
-    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 52.5 && b.z === -6)
+    // Prédio leste { x: 52.5, z: -1.5 } (metade sul do quarteirão leste após #146, ao lado da Uhrmacherwerkstatt Sommer)
+    // permanece intacto no casario pintado e o portal encosta no centro da sua fachada oeste (x = 48), longe da Sommer
+    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 52.5 && b.z === -1.5)
     expect(eastHouse).toBeDefined()
     expect(eastHouse!.x - eastHouse!.w / 2).toBe(48)
     expect(antiquarioWeberInterior.portal.at.x).toBeCloseTo(eastHouse!.x - eastHouse!.w / 2 - 0.8, 2)
+    expect(antiquarioWeberInterior.portal.at.z).toBeCloseTo(eastHouse!.z, 2)
+    const sommer = freiburg.npcs.find(n => n.id === 'sommer')!
+    expect(dist(antiquarioWeberInterior.portal.at, sommer.at)).toBeGreaterThan(5)
 
     // Portal do Antiquariat Weber fica a > 2,6 m do ponto externo da encomenda weber-alsacia
     const weberOrder = orderById('weber-alsacia')!
@@ -678,5 +682,70 @@ describe('auditoria #133: transições e navegação reais', () => {
     expect(g.state.closedNear).toBe('hug')
     expect(g.state.phase).toBe('explorar')
     expect(g.state.interiorHistory.inspected).toEqual(['padaria-hug:quadro-dia'])
+  })
+
+  it('preserva relógio da cidade, capítulos do cap. 2 e evita disparo acidental de capítulo ao sair do interior', () => {
+    const quinta20h = new Date(2026, 11, 10, 20, 0).getTime()
+    const segunda9h = new Date(2026, 11, 7, 9, 0).getTime()
+    const gQui = newGame(freiburg, freiburgMapa, 'A2', { now: quinta20h }, rpg)
+    expect(has(gQui.state, 'dia:qui')).toBe(true)
+    expect(has(gQui.state, 'periodo:noite')).toBe(true)
+    expect(has(gQui.state, '!feira')).toBe(true)
+
+    const gSeg = newGame(freiburg, freiburgMapa, 'A2', { now: segunda9h }, rpg)
+    expect(has(gSeg.state, 'dia:seg')).toBe(true)
+    expect(has(gSeg.state, 'feira')).toBe(true)
+
+    // Capítulo 2 (Joris): capituloAtual avança normalmente na rua e permanece isolado dentro do interior
+    const joris = freiburg.npcs.find(n => n.id === 'joris')!
+    expect(capituloAtual(gQui.state, joris)?.node).toBe('joris_oi')
+    gQui.state.flags.push('joris:c1')
+    expect(capituloAtual(gQui.state, joris)).toBeNull()
+    gQui.state.flags.push('sommer:platz')
+    expect(capituloAtual(gQui.state, joris)).toMatchObject({ node: 'joris_c2', done: 'joris:c2' })
+
+    // Dentro de um interior, moradores dos caps. 1 e 2 da rua não abrem diálogo nem vazam em objectivePos/hint
+    gQui.state.player = { ...padariaHugInterior.portal.at }
+    enterInterior(gQui, padariaHugInterior.id)
+    for (let i = 0; i < 10; i++) step(gQui, 1 / 30)
+    expect(gQui.state.phase).toBe('explorar')
+    expect(gQui.state.node).toBeNull()
+    expect(hint(gQui)).toContain(padariaHugInterior.name)
+
+    // Concluir diálogo de capítulo 2 na rua marca `joris:c2` (preservando capituloAtual em choose)
+    exitInterior(gQui)
+    gQui.state.closedNear = null
+    gQui.state.player = { x: joris.at.x + 1.0, z: joris.at.z }
+    step(gQui, 1 / 30)
+    expect(gQui.state.node).toBe('joris_c2')
+    const cap2Choice = visibleChoices(gQui).find(c => c.de.startsWith('Frau Sommer hat Platz'))!
+    choose(gQui, cap2Choice)
+    expect(gQui.state.flags).toContain('joris:c2')
+
+    // Ao sair junto a um morador cujo capítulo 1 já terminou mas o capítulo 2 está ativo (mesmo com flag de relógio),
+    // closedNear prioriza o morador com capítulo ativo e impede abertura acidental na rua.
+    const cap2NearExitCity = {
+      ...freiburg,
+      npcs: [
+        {
+          ...freiburg.npcs.find(n => n.id === 'hug')!,
+          at: { x: padariaHugInterior.portal.returnAt.x + 0.1, z: padariaHugInterior.portal.returnAt.z },
+        },
+        {
+          ...joris,
+          at: { x: padariaHugInterior.portal.returnAt.x + 0.6, z: padariaHugInterior.portal.returnAt.z },
+          capitulos: [{ node: 'joris_c2', if: ['sommer:platz', 'dia:qui'], done: 'joris:c2' }],
+        },
+      ],
+    }
+    const gExit = newGame(cap2NearExitCity, freiburgMapa, 'A2', { now: quinta20h }, rpg)
+    gExit.state.flags.push('padaria', 'joris:c1', 'sommer:platz')
+    gExit.state.player = { ...padariaHugInterior.portal.at }
+    enterInterior(gExit, padariaHugInterior.id)
+    exitInterior(gExit)
+    expect(gExit.state.closedNear).toBe('joris')
+    step(gExit, 1 / 30)
+    expect(gExit.state.phase).toBe('explorar')
+    expect(gExit.state.node).toBeNull()
   })
 })

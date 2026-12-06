@@ -11,7 +11,7 @@ const nome = (n: string) => n.replace(/^.*mixamorig:?/i, '').replace(/[:_]/g, ''
 
 describe('bicicleta: pose de quem pedala', () => {
   for (const id of ['heroi', 'joris', 'lena'] as const) {
-    it(`${id}: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta`, async () => {
+    it(`${id}: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando`, async () => {
       const m = await montar(elenco[id])
       const bike = bicicleta(medidas(m.root))
       const cena = new THREE.Group(); cena.add(bike.grupo); cena.add(m.root)
@@ -22,9 +22,11 @@ describe('bicicleta: pose de quem pedala', () => {
       const ossos: Record<string, THREE.Object3D> = {}
       m.root.traverse((x: THREE.Object3D) => { if ((x as THREE.Bone).isBone) ossos[nome(x.name)] ??= x })
       const pw = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3())
-      let pe = 0, mao = 0, quadril = 0
+      let pe = 0, mao = 0, quadril = 0, rodado = 0
       for (let k = 0; k < 12; k++) {
-        bike.rodar((2 * Math.PI * 0.34) / 0.4 / 12) // 1/12 de volta do pedal
+        // 1/12 de volta do pedal, com o guidão virando e a bicicleta inclinando como numa curva
+        rodado += (2 * Math.PI * 0.35) / 0.42 / 12
+        bike.atualizar({ rodado, pedalando: 1, guidao: 0.3 * Math.sin(k), inclinacao: 0.3 * Math.sin(k) })
         m.root.position.set(0, 0, 0)
         mixer.setTime(0.1 * k); cena.updateMatrixWorld(true)
         const L = (v: THREE.Vector3) => bike.grupo.localToWorld(v.clone())

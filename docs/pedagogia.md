@@ -8,7 +8,7 @@ Contrato único do Princípio #3 (roteador raiz: [`docs/constituicao.md`](consti
 - **Sem bloqueio por CEFR:** CEFR ajusta suporte e complexidade, nunca tranca aventuras ou países.
 - **Recompensa só por evidência:** exige evidência observável real — nunca mera conclusão, clique assistido ou XP.
 - **Honestidade de modalidade:** escuta exige áudio `.mp3` real + resposta demonstrada (**leitura/text-only ≠ escuta**); **digitação ≠ fala**; **ajuda ≠ domínio**.
-- Escopo: ver [mundo](contratos/mundo-cidade.md). Intercalar modalidades e recuperação ativa; preservar input compreensível (i+1).
+- Escopo: ver [mundo](contratos/mundo-cidade.md). Intercalar modalidades e recuperação ativa; preservar input compreensível (i+1). **Autoria:** régua em `src/core/lexico.ts` (`npm run lexico`, skill `jogo-aprender`).
 
 ## 2. Contrato de desafio, previsão e evidência
 Contrato: [`src/core/pedagogia.ts`](../src/core/pedagogia.ts) · catálogo: [`src/content/desafios.ts`](../src/content/desafios.ts) · NPCs/quests: [`src/content/freiburg.ts`](../src/content/freiburg.ts), [`strasbourg.ts`](../src/content/strasbourg.ts), [`rpg.ts`](../src/content/rpg.ts).

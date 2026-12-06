@@ -18,4 +18,4 @@ papel e lugar · rotina por dia da semana · o que sabe e a quem encaminha quand
 
 **4. Regras do motor:** só dado em `src/content/`; nada de `if` de personagem em `src/core/game.ts`; mesmos nós em A1/A2/B1; toda escolha errada reformula; recompensa repetível com `rewardOnce`.
 
-**5. Provar:** `npm run consequencias` (a flag que você tratou sai da lista), `npm run check`. No PR: quem lembra o quê, e o que só o Caio julga jogando.
+**5. Provar:** `npm run lexico` (falas dentro da régua: skill `jogo-aprender`), `npm run consequencias` (a flag que você tratou sai da lista), `npm run check`. No PR: quem lembra o quê, e o que só o Caio julga jogando.
