@@ -1,5 +1,6 @@
 // Render greybox isométrico (T-02, T-05). Só lê o estado do jogo; não decide nada.
 import * as THREE from 'three'
+import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game } from '../core/game.ts'
 import { boatVisible, objectivePos } from '../core/game.ts'
 import type { Box, MapData } from '../core/map.ts'
@@ -139,7 +140,62 @@ function waterStrip(pts: Vec[], tex: THREE.Texture, scene: THREE.Scene) {
   return mats
 }
 
-export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityContent): View {
+function orderPropMesh(prop: OrderSceneProp) {
+  const g = new THREE.Group()
+  const wood = new THREE.MeshStandardMaterial({ color: prop.color, roughness: 0.85 })
+  const topMat = new THREE.MeshStandardMaterial({ color: '#d8be98', roughness: 0.8 })
+  const paperMat = new THREE.MeshStandardMaterial({ color: '#fbf5ea', roughness: 0.9 })
+  const coverA = new THREE.MeshStandardMaterial({ color: '#8f2f20', roughness: 0.75 })
+  const coverB = new THREE.MeshStandardMaterial({ color: '#2f5d8a', roughness: 0.75 })
+
+  if (prop.propKind === 'estante') {
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.5, 0.5), wood)
+    body.position.y = 0.75; body.castShadow = true; g.add(body)
+    const shelfA = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.24, 0.36), coverA)
+    shelfA.position.set(0, 1.15, 0.14); g.add(shelfA)
+    const shelfB = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.24, 0.36), coverB)
+    shelfB.position.set(0, 0.65, 0.14); g.add(shelfB)
+    const note = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.32), paperMat)
+    note.position.set(0, 1.53, 0); g.add(note)
+  } else if (prop.propKind === 'balcao') {
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.92, 0.85), wood)
+    base.position.y = 0.46; base.castShadow = true; g.add(base)
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.1, 0.95), topMat)
+    top.position.y = 0.96; top.castShadow = true; g.add(top)
+    const itemA = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 0.42), coverA)
+    itemA.position.set(-0.38, 1.05, 0); g.add(itemA)
+    const itemB = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 0.42), coverB)
+    itemB.position.set(0.38, 1.05, 0); g.add(itemB)
+  } else if (prop.propKind === 'vitrine') {
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.85, 0.75), wood)
+    base.position.y = 0.425; base.castShadow = true; g.add(base)
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.48, 0.68), new THREE.MeshStandardMaterial({ color: '#fff0d0', transparent: true, opacity: 0.6, roughness: 0.3 }))
+    glass.position.y = 1.09; g.add(glass)
+  } else {
+    // 'mesa'
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.8), wood)
+    base.position.y = 0.4; base.castShadow = true; g.add(base)
+    const note = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.42), paperMat)
+    note.position.y = 0.82; g.add(note)
+  }
+
+  if (prop.sign && !prop.hasNpc) {
+    const sign = textSign(prop.sign, 2.0, 0.42, '#3b2a1e', '#f6e4b8')
+    sign.position.set(0, 1.95, 0)
+    sign.rotation.y = Math.PI * 0.75
+    g.add(sign)
+  }
+
+  g.position.set(prop.renderAt.x, 0, prop.renderAt.z)
+  return g
+}
+
+export function createView(
+  canvas: HTMLCanvasElement,
+  map: MapData,
+  city: CityContent,
+  orderProps: readonly OrderSceneProp[] = [],
+): View {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
@@ -263,6 +319,11 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
     const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.2, 2.2), new THREE.MeshStandardMaterial({ color: '#f2f2f2' }))
     roof.position.set(st.at.x - 1.2, 2.5, st.at.z); scene.add(roof)
     const sign = textSign(st.label, 2.6, 0.5, '#ffffff', '#2f5d8a'); sign.position.set(st.at.x - 1.2, 2.9, st.at.z); sign.rotation.y = Math.PI * 0.75; scene.add(sign)
+  }
+
+  // Objetos consultáveis de encomendas gerados puramente a partir de dados.
+  for (const prop of orderProps) {
+    scene.add(orderPropMesh(prop))
   }
 
   const wtex = waterTexture()
