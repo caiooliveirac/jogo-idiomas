@@ -16,7 +16,8 @@
     "escala": "node scripts/escala.mjs",
     "inventario": "node scripts/inventario-legado.mjs",
     "consequencias": "node scripts/consequencias.mjs",
-    "fatia": "node scripts/fatia.mjs"
+    "fatia": "node scripts/fatia.mjs",
+    "lexico": "node scripts/lexico.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
