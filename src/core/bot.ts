@@ -43,7 +43,9 @@ export function botTick(g: Game, opt: BotOptions = {}) {
 
   if (s.boat === 'fugindo' && (s.flags.includes('ajudando') || (s.flags.includes('ignorou') && s.flags.includes('reabriu')))) {
     if (opt.ignorar && s.flags.includes('ignorou') && !s.flags.includes('reabriu')) return setTarget(g, s.lena)
-    if (opt.bracoErrado && !s.stats.wrongBranch && s.player.x > -26) return setTarget(g, { x: -28, z: 10.2 })
+    // vai até 4 m do fim do braço errado (o jogo marca a 7 m), qualquer que seja a escala do mapa
+    const fim = g.map.branchWrong[g.map.branchWrong.length - 1]
+    if (opt.bracoErrado && !s.stats.wrongBranch && s.player.x > fim.x + 6) return setTarget(g, { x: fim.x + 4, z: fim.z - 0.8 })
     const real = s.boats.find(b => !b.decoy)
     const decoy = (opt.erros ?? 0) > 0 ? s.boats.find(b => b.decoy && !b.checked) : undefined
     const aim = decoy ?? real
@@ -61,7 +63,7 @@ export function botTick(g: Game, opt: BotOptions = {}) {
   }
   if (s.boat === 'fugindo' && s.flags.includes('ignorou')) {
     // passeia um pouco antes de mudar de ideia
-    if (s.closedNear === 'lena') return setTarget(g, { x: 6, z: -16 })
+    if (s.closedNear === 'lena') return setTarget(g, { x: 6 * (g.map.escala ?? 1), z: -16 * (g.map.escala ?? 1) })
     return setTarget(g, s.lena)
   }
   if (s.boat === 'antes' && opt.padariaPrimeiro && !s.flags.includes('padaria')) return setTarget(g, g.map.anchors.hug)

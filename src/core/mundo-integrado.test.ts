@@ -21,7 +21,7 @@ const start = (level: Level, cityId = 'freiburg', mem = loadSavedMemory(null, 10
   return newGame(content, map, level, { ...mem, freeExplore, now: 1000 }, rpg)
 }
 function until(g: Game, done: () => boolean, tick?: () => void) {
-  for (let i = 0; i < 1800 && !done(); i++) {
+  for (let i = 0; i < 3600 && !done(); i++) {
     tick?.()
     step(g, 0.05)
     if (isBlocked(g.map, g.state.player)) throw new Error('jogador entrou em obstáculo durante percurso')

@@ -11,8 +11,8 @@
       "id": "opa",
       "who": "opa",
       "at": {
-        "x": 2,
-        "z": -16.5
+        "x": 3,
+        "z": -24.75
       },
       "node": "opa_oi",
       "color": "#8b5e3c",
@@ -28,8 +28,8 @@
       "id": "klara",
       "who": "klara",
       "at": {
-        "x": -20,
-        "z": 12.8
+        "x": -30,
+        "z": 19.2
       },
       "node": "klara_oi",
       "color": "#a83c32",
@@ -44,8 +44,8 @@
       "id": "lukas",
       "who": "lukas",
       "at": {
-        "x": -8,
-        "z": -17.5
+        "x": -12,
+        "z": -26.25
       },
       "node": "lukas_oi",
       "color": "#3c6e71",
@@ -62,8 +62,8 @@
       "id": "weber",
       "who": "weber",
       "at": {
-        "x": 24,
-        "z": -4
+        "x": 36,
+        "z": -6
       },
       "node": "weber_oi",
       "color": "#4b3f72",
@@ -78,8 +78,8 @@
       "id": "flanierer",
       "who": "passant",
       "at": {
-        "x": -24,
-        "z": -15
+        "x": -36,
+        "z": -22.5
       },
       "color": "#6b7d65"
     }

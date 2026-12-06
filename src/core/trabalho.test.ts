@@ -48,7 +48,7 @@ describe('rotina da padeira no mapa real', () => {
     const { furnishings, shopShelves } = await import('./ambiente.ts')
     const hug = freiburg.npcs.find(n => n.id === 'hug')!
     const bakery = freiburgMapa.boxes.find(b => b.name === 'Bäckerei Hug')!
-    expect(hug.at).toEqual({ x: -4.6, z: 14.0 })
+    expect(hug.at).toEqual({ x: -6.6, z: 21.5 })
     expect(hug.modelo).toBe('frau_hug')
     const shelves = shopShelves(bakery)
     expect(shelves).toHaveLength(2)

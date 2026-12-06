@@ -1,7 +1,7 @@
 // Render de rua em terceira pessoa (T-02, T-05). Só lê o estado do jogo; não decide nada.
 import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
-import type { Game } from '../core/game.ts'
+import type { Game, State as GameState } from '../core/game.ts'
 import { boatVisible, objectivePos } from '../core/game.ts'
 import type { MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
@@ -18,6 +18,7 @@ import { streetCamera } from './camera.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
+import { ronda } from '../core/ronda.ts'
 
 /** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
 function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
@@ -638,6 +639,23 @@ export function createView(
     player.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
   })
   // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
+  // Morador sem balcão: parado no lugar dele ou de ronda pela cidade; o motor escolhe o gesto.
+  function moradorParado(n: (typeof npcs)[number], dt: number) {
+    if (!n.ator || !n.animar || !n.mente || !estadoAtual) return
+    const s = estadoAtual
+    const talking = s.phase === 'dialogo' && s.talking === n.def.id
+    const r = n.def.ronda && !talking ? ronda(n.def.ronda, s.t + sementeDe(n.def.id) % 97) : null
+    const pos = r ? r.pos : n.def.at
+    n.mesh.position.set(pos.x, 0, pos.z)
+    const dist = Math.hypot(s.player.x - pos.x, s.player.z - pos.z)
+    const d = n.mente.decidir({ t: s.t, velocidade: r?.velocidade ?? 0, conversando: talking, distJogador: dist })
+    const andando = (r?.velocidade ?? 0) > 0.2
+    if (andando) virar(n.mesh, Math.atan2(r!.dir.x, r!.dir.z), dt, 8)
+    else if (d.olharJogador) virar(n.mesh, Math.atan2(s.player.x - pos.x, s.player.z - pos.z), dt, 4)
+    n.animar(d.gesto, r?.velocidade ?? 0)
+    n.ator.update(dt)
+  }
+  let estadoAtual: GameState | null = null
   const npcs = city.npcs.map(n => {
     const actor = person(n.color, n.scale ?? 1, n.apron)
     const p = actor.mesh
@@ -649,7 +667,7 @@ export function createView(
       bread.scale.set(1.6, 0.8, 1); bread.position.set(0.3, 1.05, 0.35); p.add(bread)
     }
     scene.add(p)
-    const papel: Papel | undefined = Object.values(elenco).find(e => e.modelo === n.modelo)
+    const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
     const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null } =
       { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null }
     if (n.modelo) {
@@ -753,6 +771,7 @@ export function createView(
     },
     draw(g, dt) {
       const s = g.state
+      estadoAtual = s
       const tune = g.city.tuning[s.level]
       for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
       // jogador
@@ -802,7 +821,7 @@ export function createView(
       // Frau Hug: para numa ponta do balcão, anda de frente até a outra, para de novo.
       // O relógio de trabalho não corre no diálogo, então ela conversa onde está, sem saltar.
       for (const n of npcs) {
-        if (!n.def.work) continue
+        if (!n.def.work) { moradorParado(n, dt); continue }
         const talking = s.phase === 'dialogo' && s.talking === n.def.id
         const w = trabalho(n.def.at, s.hugWork)
         const delta = Math.hypot(w.pos.x - n.mesh.position.x, w.pos.z - n.mesh.position.z)

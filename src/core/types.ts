@@ -86,6 +86,8 @@ export interface NpcDef {
   storyletIds?: string[]
   /** Modelo pintado em public/modelos/<modelo>.glb; sem ele (ou até carregar) fica o boneco simples. */
   modelo?: string
+  /** Passeia em laço por estes pontos, parando em cada um (ex.: o oficial em andança cruzando a praça). */
+  ronda?: { pontos: Vec[]; velocidade: number; parada: number }
 }
 
 export interface LevelTuning {

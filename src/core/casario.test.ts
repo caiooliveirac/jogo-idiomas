@@ -30,13 +30,15 @@ describe('casario', () => {
 describe('Martinstor e Fischerau', () => {
   it('dá para ir da Gasse até a Fischerau passando pelo arco do Martinstor', async () => {
     const { walkingRoute, isBlocked } = await import('./map.ts')
-    const de = { x: -11.5, z: 20 }, para = { x: -11.5, z: 40 }
+    const k = freiburgMapa.escala ?? 1
+    const de = { x: -11.5 * k, z: 20 * k }, para = { x: -11.5 * k, z: 40 * k }
     const rota = walkingRoute(freiburgMapa, de, para)
     expect(rota.at(-1)).toEqual(para)
     // o canal raso não é caminho e o arco é o único jeito de passar
-    expect(isBlocked(freiburgMapa, { x: -8, z: 39 })).toBe(true)
-    expect(isBlocked(freiburgMapa, { x: -13.3, z: 30.5 })).toBe(true)
-    expect(isBlocked(freiburgMapa, { x: -11.5, z: 30.5 })).toBe(false)
+    const canal = freiburgMapa.canais![0]
+    expect(isBlocked(freiburgMapa, { x: canal.x, z: canal.z })).toBe(true)
+    expect(isBlocked(freiburgMapa, { x: -13.3 * k, z: 30.5 * k })).toBe(true)
+    expect(isBlocked(freiburgMapa, { x: -11.5 * k, z: 30.5 * k })).toBe(false)
   })
 })
 
@@ -50,9 +52,10 @@ describe('largura das ruas (medida com gente de 1,65–1,74 m)', () => {
     return a + b + 2 * 0.36 // devolve o vão entre paredes (o bloqueio já desconta o raio do corpo)
   }
   it('Gasse e viela da Fischerau com pelo menos 6,5 m; rua norte do Münster com pelo menos 10 m', async () => {
-    expect(await vao({ x: -12, z: 24 }, 'x')).toBeGreaterThanOrEqual(6.5)
-    expect(await vao({ x: -12, z: 17 }, 'x')).toBeGreaterThanOrEqual(5.8)
-    expect(await vao({ x: -12.5, z: 39 }, 'x')).toBeGreaterThanOrEqual(6.5)
-    expect(await vao({ x: 0, z: -19 }, 'z')).toBeGreaterThanOrEqual(10)
+    const k = freiburgMapa.escala ?? 1
+    expect(await vao({ x: -12 * k, z: 24 * k }, 'x')).toBeGreaterThanOrEqual(6.5)
+    expect(await vao({ x: -12 * k, z: 17 * k }, 'x')).toBeGreaterThanOrEqual(5.8)
+    expect(await vao({ x: -12.5 * k, z: 39 * k }, 'x')).toBeGreaterThanOrEqual(6.5)
+    expect(await vao({ x: 0, z: -19 * k }, 'z')).toBeGreaterThanOrEqual(10)
   })
 })
