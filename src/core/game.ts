@@ -1,5 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
@@ -17,8 +18,8 @@ import {
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
 export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
 
-export const PLAYER_SPEED = 1.45
-const RUN_SPEED = 4.5
+export const PLAYER_SPEED = escala.movimento.caminhada
+const RUN_SPEED = escala.movimento.corrida
 export const TALK_RADIUS = 2.6
 export const CATCH_RADIUS = 2.0
 const ESCAPE_RADIUS = 13
@@ -104,7 +105,7 @@ export interface Memory {
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
 
 export function newGame(city: CityContent, map: MapData, level: Level, memory: Memory = {}, rpg: RpgCatalog = EMPTY_RPG): Game {
-  const start = { x: map.anchors.lena.x, z: map.water[0].z }
+  const channel = map.water[0]
   const clockBase = memory.now ?? 0
   const profile = normalizeProfiles(memory.profile)
   const lang = city.lang.trim().toLowerCase()
@@ -142,8 +143,8 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
 
   return {
     city, map, rpg,
-    path: [start, ...map.water.slice(1), ...map.branchOk.slice(1)],
-    racePath: [{ x: map.anchors.lena.x + 4, z: map.water[0].z }, ...map.water.slice(1)],
+    path: channel ? [{ x: map.anchors.lena.x, z: channel.z }, ...map.water.slice(1), ...map.branchOk.slice(1)] : [],
+    racePath: channel ? [{ x: map.anchors.lena.x + 4, z: channel.z }, ...map.water.slice(1)] : [],
     state: {
       level, phase: 'explorar', t: 0,
       player: { ...map.anchors.start }, target: null, lena, hugWork: 0,

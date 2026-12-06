@@ -173,7 +173,13 @@
     .vocab-alvo.alvo-toque { padding: 8px 10px; margin: 2px 3px; border-radius: 10px; }
     .glosa { min-height: 44px; padding: 8px 6px; }
   }
-</style>
+.calibracao { position: fixed; top: 10px; left: 10px; width: min(24rem, calc(100% - 20px)); border-radius: 12px; padding: 10px 14px; background: var(--papel); color: var(--tinta); box-shadow: 0 2px 8px #352c2533 }
+  .calibracao h1 { margin: 0; font-size: 18px }
+  .calibracao p, .calibracao output { margin: 4px 0; font-size: 13px }
+  .calibracao output { display: block; font-variant-numeric: tabular-nums }
+  .calibracao button, .calibracao a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px }
+  .calibracao button { border: 0; border-radius: 7px; background: var(--acento); color: white; cursor: pointer }
+  </style>
 </head>
 <body>
 <canvas id="cena"></canvas>
@@ -191,6 +197,6 @@
 <button id="acao" hidden>Pegar</button>
 <div id="inicio" class="tela"></div>
 <div id="fim" class="tela" hidden></div>
-<script type="module" src="./src/main.ts"></script>
+<script type="module" src="./src/entry.ts"></script>
 </body>
 </html>

@@ -5,18 +5,29 @@ import { boatVisible, objectivePos } from '../core/game.ts'
 import type { MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
+import { escala, wallHeight } from '../core/escala.ts'
+import { benchSeat, shopCounter } from '../core/ambiente.ts'
+import { buildingSolids, type Solid } from '../core/entrada.ts'
 import { facade } from './facade.ts'
-import { person } from './person.ts'
+import { person, updatePlayer } from './person.ts'
 import { streetCamera } from './camera.ts'
 
 export interface View {
   renderer: THREE.WebGLRenderer
   draw(g: Game, dt: number): void
+  referenceFrame(): { fraction: number; visible: boolean }
   orbit(dx: number, dy: number): void
   movement(right: number, forward: number): Vec
   resize(): void
   pick(clientX: number, clientY: number): Vec | null
   project(p: Vec, y: number): { x: number; y: number; visible: boolean }
+}
+
+function solidMesh(v: Solid, mat: THREE.Material) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(v.w, v.top - v.bottom, v.d), mat)
+  mesh.position.set(v.x, (v.bottom + v.top) / 2, v.z)
+  mesh.castShadow = mesh.receiveShadow = true
+  return mesh
 }
 
 function cobbleTexture(base: string) {
@@ -142,27 +153,40 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
   ground.receiveShadow = true
   scene.add(ground)
 
+  if (map.street) {
+    const street = map.street
+    const paving = new THREE.Mesh(new THREE.PlaneGeometry(street.w, street.d), new THREE.MeshStandardMaterial({ color: '#a99a83', roughness: 1 }))
+    paving.rotation.x = -Math.PI / 2
+    paving.position.set(street.x, 0.002, street.z)
+    paving.receiveShadow = true
+    scene.add(paving)
+  }
   const buildings: THREE.Mesh[] = []
   for (const o of map.boxes) {
+    const height = wallHeight(o)
     const g = new THREE.Group()
     if (o.kind === 'barraca') {
       const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
       const canopy = new THREE.Mesh(new THREE.BoxGeometry(o.w + 0.4, 0.15, o.d + 0.4), new THREE.MeshStandardMaterial({ color: o.color }))
-      canopy.position.set(o.x, o.h, o.z); canopy.castShadow = true; g.add(canopy)
+      canopy.position.set(o.x, height, o.z); canopy.castShadow = true; g.add(canopy)
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, o.h), new THREE.MeshStandardMaterial({ color: '#5a4632' }))
-        pole.position.set(o.x + sx * o.w / 2, o.h / 2, o.z + sz * o.d / 2); g.add(pole)
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, height), new THREE.MeshStandardMaterial({ color: '#5a4632' }))
+        pole.position.set(o.x + sx * o.w / 2, height / 2, o.z + sz * o.d / 2); g.add(pole)
       }
     } else {
-      const wall = new THREE.Mesh(new THREE.BoxGeometry(o.w, o.h, o.d), new THREE.MeshStandardMaterial({ color: o.color, roughness: 0.95 }))
-      wall.position.set(o.x, o.h / 2, o.z); wall.castShadow = wall.receiveShadow = true; g.add(wall); buildings.push(wall)
-      if (o.kind === 'muenster' && o.h > 20) {
+      const masonry = new THREE.MeshStandardMaterial({ color: o.color, roughness: 0.95 })
+      for (const v of buildingSolids(o)) {
+        const wall = solidMesh(v, masonry)
+        g.add(wall)
+        buildings.push(wall)
+      }
+      if (o.kind === 'muenster' && height > 20) {
         const spire = new THREE.Mesh(new THREE.ConeGeometry(o.w * 0.55, 14, 8), new THREE.MeshStandardMaterial({ color: o.color, flatShading: true }))
-        spire.position.set(o.x, o.h + 7, o.z); spire.castShadow = true; g.add(spire)
+        spire.position.set(o.x, height + 7, o.z); spire.castShadow = true; g.add(spire)
       } else {
         const roof = gableRoof(o.w, o.d, Math.min(o.w, o.d) * 0.55, o.roof ?? '#8e3b2c')
-        roof.position.set(o.x, o.h, o.z); roof.castShadow = true; g.add(roof)
+        roof.position.set(o.x, height, o.z); roof.castShadow = true; g.add(roof)
       }
       if (o.kind === 'casa') facade(o, g, o.name === 'Bäckerei Hug')
       if (o.name === 'Bäckerei Hug') {
@@ -179,6 +203,10 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
         const glass = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.6), new THREE.MeshStandardMaterial({ color: '#ffd9a0', emissive: '#ffb860', emissiveIntensity: 0.6, roughness: 0.3 }))
         glass.position.set(o.x - 2.6, 1.6, front - 0.02); glass.rotation.y = Math.PI; g.add(glass)
         const glass2 = glass.clone(); glass2.position.x = o.x + 2.6; g.add(glass2)
+        const shelfFinish = new THREE.MeshStandardMaterial({ color: '#77513a' })
+        for (const bay of [-2.6, 2.6]) for (const y of [0.85, 1.40]) {
+          g.add(solidMesh({ x: o.x + bay, z: front - 0.19, w: 3.46, d: 0.64, bottom: y - 0.055, top: y + 0.024 }, shelfFinish))
+        }
         const breadMat = new THREE.MeshStandardMaterial({ color: '#b5702f', roughness: 0.7 })
         for (let i = 0; i < 8; i++) {
           const loaf = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), breadMat)
@@ -186,8 +214,8 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
           loaf.position.set(o.x + (i < 4 ? -3.8 : 1.4) + (i % 4) * 0.8, 1.05 + (i % 2) * 0.55, front - 0.15)
           g.add(loaf)
         }
-        const counter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1, 0.8), new THREE.MeshStandardMaterial({ color: '#d8b98a' }))
-        counter.position.set(o.x + 2.6, 0.5, front - 1.25); counter.castShadow = true; g.add(counter)
+        const counter = solidMesh(shopCounter(o), new THREE.MeshStandardMaterial({ color: '#d8b98a' }))
+        g.add(counter)
         for (let i = 0; i < 4; i++) {
           const b = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.06, 6, 12), breadMat)
           b.rotation.x = -Math.PI / 2; b.position.set(o.x + 1.5 + i * 0.7, 1.05, front - 1.25); g.add(b)
@@ -216,6 +244,14 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
       basin.position.set(p.x, 0.35, p.z); basin.castShadow = true; scene.add(basin)
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 2.6, 8), new THREE.MeshStandardMaterial({ color: '#a89676' }))
       col.position.set(p.x, 1.3, p.z); col.castShadow = true; scene.add(col)
+    } else if (p.kind === 'banco') {
+      const wood = new THREE.MeshStandardMaterial({ color: '#84603e' })
+      const seat = solidMesh(benchSeat(p), wood)
+      scene.add(seat)
+      for (const sign of [-1, 1]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.10, escala.mobiliario.banco - 0.08, 0.36), wood)
+        leg.position.set(p.x + sign * 0.56, (escala.mobiliario.banco - 0.08) / 2, p.z); scene.add(leg)
+      }
     } else if (p.kind === 'grade') {
       const gr = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.8), new THREE.MeshStandardMaterial({ color: '#333333', metalness: 0.6 }))
       gr.position.set(p.x, 0.08, p.z); scene.add(gr)
@@ -280,6 +316,11 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
 
   const view: View = {
     renderer,
+    referenceFrame() {
+      const foot = new THREE.Vector3(player.position.x, 0, player.position.z).project(camera)
+      const top = new THREE.Vector3(player.position.x, escala.adulto.altura, player.position.z).project(camera)
+      return { fraction: Math.abs(top.y - foot.y) / 2, visible: player.visible && Math.abs(foot.z) < 1 }
+    },
     orbit: rig.orbit,
     movement: rig.movement,
     resize() {
@@ -299,8 +340,8 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
         if (Math.abs(wall.face.normal.y) > 0.5) return null
         return { x: wall.point.x + wall.face.normal.x * 0.48, z: wall.point.z + wall.face.normal.z * 0.48 }
       }
-      return { x: THREE.MathUtils.clamp(groundHit.x, b.minX + 0.4, b.maxX - 0.4),
-        z: THREE.MathUtils.clamp(groundHit.z, b.minZ + 0.4, b.maxZ - 0.4) }
+      return { x: THREE.MathUtils.clamp(groundHit.x, b.minX + escala.adulto.raioColisao, b.maxX - escala.adulto.raioColisao),
+        z: THREE.MathUtils.clamp(groundHit.z, b.minZ + escala.adulto.raioColisao, b.maxZ - escala.adulto.raioColisao) }
     },
     project(p, y) {
       const v = new THREE.Vector3(p.x, y, p.z).project(camera)
@@ -311,11 +352,7 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
       const tune = g.city.tuning[s.level]
       for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
       // jogador
-      const prev = player.position.clone()
-      player.position.set(s.player.x, 0, s.player.z)
-      const mv = player.position.clone().sub(prev)
-      if (mv.lengthSq() > 1e-6) player.rotation.y = Math.atan2(mv.x, mv.z)
-      hero.stride(mv.length(), dt)
+      updatePlayer(hero, rig, s.player, !!s.target, dt)
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()
       lena.position.set(s.lena.x, 0, s.lena.z)
@@ -367,7 +404,6 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
       const showMarker = !!op && (!onBoat || tune.marker) && s.phase !== 'dialogo' && s.phase !== 'fim'
       marker.visible = showMarker
       if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
-      player.visible = rig.follow(s.player, player.rotation.y, !!s.target && mv.lengthSq() > 1e-6, dt)
       renderer.render(scene, camera)
     },
   }

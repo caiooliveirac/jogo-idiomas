@@ -53,5 +53,5 @@ Aceite:
 
 ## `handoffs/2026-12-06-escala.md`
 ```markdown
-- Freiburg e Strasbourg usam câmera e fachadas em metros. Corrida preservada na perseguição.
+- Freiburg/Strasbourg em metros. Circuito jogável e relatório: `npm run escala` (incluído no check).
 ```

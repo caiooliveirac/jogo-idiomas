@@ -5,6 +5,7 @@ import { stationPanel } from './ui/trem.ts'
 import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, step, grab, type Game } from './core/game.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
+import { bindStreetPointer } from './render/input.ts'
 import { createView } from './render/scene.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
@@ -314,29 +315,7 @@ else {
   })
 }
 
-let gesture: { id: number; x: number; y: number; dragged: boolean } | null = null
-canvas.addEventListener('pointerdown', e => {
-  if (!ref.current || overlayOpen() || gesture || e.button !== 0) return
-  canvas.setPointerCapture(e.pointerId)
-  gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, dragged: false }
-})
-canvas.addEventListener('pointermove', e => {
-  if (!gesture || gesture.id !== e.pointerId || overlayOpen()) return
-  const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y
-  if (!gesture.dragged && Math.hypot(dx, dy) < 6) return
-  gesture.dragged = true
-  gesture.x = e.clientX; gesture.y = e.clientY
-  view.orbit(dx, dy)
-})
-canvas.addEventListener('pointerup', e => {
-  if (gesture?.id !== e.pointerId) return
-  if (!gesture.dragged && ref.current && !overlayOpen()) {
-    const p = view.pick(e.clientX, e.clientY)
-    if (p) setTarget(ref.current, p)
-  }
-  gesture = null
-})
-canvas.addEventListener('lostpointercapture', e => { if (gesture?.id === e.pointerId) gesture = null })
+bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
