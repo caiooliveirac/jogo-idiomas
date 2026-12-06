@@ -19,4 +19,4 @@ npm run video     # grava videos/desktop.webm e videos/celular.webm (só marcos 
 deploy/publish.sh # publica origin/main em idiomas.mnrs.com.br/jogo/ (só após aprovação)
 ```
 
-Estrutura: `src/core` (lógica pura), `src/render` (three.js isométrico), `src/ui` (HTML), `src/content/<cidade>*.ts` (só dados), `public/voz` (mp3 pré-gravados + manifesto).
+Estrutura: `src/core` (lógica pura), `src/render` (Three.js em terceira pessoa), `src/ui` (HTML), `src/content/<cidade>*.ts` (só dados), `public/voz` (mp3 pré-gravados + manifesto).
