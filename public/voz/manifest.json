@@ -515,6 +515,14 @@
       "pt": "Você tem um caderno de viagem! Igual ao Joris!"
     },
     {
+      "id": "mia-1jhmtct",
+      "file": "mia-1jhmtct.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_oi",
+      "de": "Ich liebe Äpfel!",
+      "pt": "Eu amo maçã!"
+    },
+    {
       "id": "mia-f9s8fv",
       "file": "mia-f9s8fv.mp3",
       "voice": "mia",
@@ -1017,6 +1025,38 @@
       "scene": "A1 hug_dia",
       "de": "Was möchten Sie?",
       "pt": "O que vai ser hoje?"
+    },
+    {
+      "id": "hug-17sf9mc",
+      "file": "hug-17sf9mc.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Da sind Sie ja! Schön!",
+      "pt": "Aí está você de novo! Que bom te ver."
+    },
+    {
+      "id": "hug-1tty8rk",
+      "file": "hug-1tty8rk.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Am Donnerstag haben alle gefragt.",
+      "pt": "Na quinta todos perguntaram por você."
+    },
+    {
+      "id": "hug-bj29p",
+      "file": "hug-bj29p.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Ihre Karte! Zwei Stempel sind schon drauf.",
+      "pt": "Aqui está seu cartão de carimbos. Já vem com dois!"
+    },
+    {
+      "id": "hug-1c75car",
+      "file": "hug-1c75car.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Noch ein Stempel für Sie!",
+      "pt": "E mais um carimbo no seu cartão!"
     },
     {
       "id": "hug-1r2xaf0",
@@ -1923,6 +1963,14 @@
       "pt": "Hoje começamos o seu próprio barco. Um passo por dia."
     },
     {
+      "id": "sommer-13bnby5",
+      "file": "sommer-13bnby5.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_c2",
+      "de": "Ohne Kaffee arbeite ich nicht!",
+      "pt": "Sem café eu não trabalho!"
+    },
+    {
       "id": "sommer-1wrdhk3",
       "file": "sommer-1wrdhk3.mp3",
       "voice": "sommer",
@@ -2177,6 +2225,102 @@
       "scene": "A1 hug_prova",
       "de": "Kein Problem. Morgen wieder!",
       "pt": "Sem problema. Amanhã de novo!"
+    },
+    {
+      "id": "hug-gmb5t2",
+      "file": "hug-gmb5t2.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_karte",
+      "de": "Die Karte ist voll!",
+      "pt": "Seu cartão de carimbos está cheio!"
+    },
+    {
+      "id": "hug-1vn7ci8",
+      "file": "hug-1vn7ci8.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_karte",
+      "de": "Ein Nusszopf für Sie. Von mir!",
+      "pt": "Por isso, uma trança de nozes de graça!"
+    },
+    {
+      "id": "hug-iuqrby",
+      "file": "hug-iuqrby.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_karte",
+      "de": "Nichts! Er ist von mir!",
+      "pt": "Nada! É de graça."
+    },
+    {
+      "id": "hug-vddv4r",
+      "file": "hug-vddv4r.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_karte",
+      "de": "Gern! Hier, eine neue Karte.",
+      "pt": "De nada! E aqui um cartão novo."
+    },
+    {
+      "id": "sommer-1ypu1zx",
+      "file": "sommer-1ypu1zx.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_kaffee",
+      "de": "Ach, heute geht es mir nicht gut.",
+      "pt": "Ah, hoje não estou muito bem."
+    },
+    {
+      "id": "sommer-1kn7xc6",
+      "file": "sommer-1kn7xc6.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_kaffee",
+      "de": "Hier? Nein! Ich arbeite.",
+      "pt": "Aqui? Não, preciso trabalhar!"
+    },
+    {
+      "id": "sommer-pvv722",
+      "file": "sommer-pvv722.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_kaffee",
+      "de": "Kaffee! Sie wissen das noch!",
+      "pt": "Café! Você lembrou que sem café eu não trabalho!"
+    },
+    {
+      "id": "sommer-1hosmcs",
+      "file": "sommer-1hosmcs.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_kaffee",
+      "de": "Danke. Bis morgen!",
+      "pt": "Obrigada. Até amanhã!"
+    },
+    {
+      "id": "mia-145cqck",
+      "file": "mia-145cqck.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_apfel",
+      "de": "Ich möchte etwas essen!",
+      "pt": "Quero comer alguma coisa!"
+    },
+    {
+      "id": "mia-1ruejey",
+      "file": "mia-1ruejey.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_apfel",
+      "de": "Käse? Nein, danke!",
+      "pt": "Queijo? Eca!"
+    },
+    {
+      "id": "mia-1yjnoh7",
+      "file": "mia-1yjnoh7.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_apfel",
+      "de": "Ein Apfel! Du weißt das noch!",
+      "pt": "Uma maçã! Você lembrou que eu amo maçã!"
+    },
+    {
+      "id": "mia-1a6b2hv",
+      "file": "mia-1a6b2hv.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_apfel",
+      "de": "Hoffentlich!",
+      "pt": "Tomara!"
     },
     {
       "id": "lena-12q9bsr",
@@ -2723,6 +2867,14 @@
       "pt": "Você tem um caderno de viagem! Igualzinho ao Joris!"
     },
     {
+      "id": "mia-lz66sg",
+      "file": "mia-lz66sg.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_oi",
+      "de": "Weißt du was? Ich liebe Äpfel!",
+      "pt": "Sabe de uma coisa? Eu amo maçã!"
+    },
+    {
       "id": "mia-1xewljb",
       "file": "mia-1xewljb.mp3",
       "voice": "mia",
@@ -3153,6 +3305,38 @@
       "scene": "A2 hug_dia",
       "de": "Was darf es heute sein?",
       "pt": "O que vai ser hoje?"
+    },
+    {
+      "id": "hug-3dyk13",
+      "file": "hug-3dyk13.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Da sind Sie ja wieder! Wie schön, Sie zu sehen.",
+      "pt": "Aí está você de novo! Que bom te ver."
+    },
+    {
+      "id": "hug-1uirxq8",
+      "file": "hug-1uirxq8.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Am Donnerstag haben alle nach Ihnen gefragt.",
+      "pt": "Na quinta todos perguntaram por você."
+    },
+    {
+      "id": "hug-pfr81h",
+      "file": "hug-pfr81h.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Hier ist Ihre Stempelkarte. Zwei Stempel sind schon drauf!",
+      "pt": "Aqui está seu cartão de carimbos. Já vem com dois!"
+    },
+    {
+      "id": "hug-1p2mosc",
+      "file": "hug-1p2mosc.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Und noch ein Stempel auf Ihre Karte!",
+      "pt": "E mais um carimbo no seu cartão!"
     },
     {
       "id": "hug-1uuaexn",
@@ -3907,6 +4091,14 @@
       "pt": "Hoje começamos o seu próprio barco. Um passo por dia."
     },
     {
+      "id": "sommer-jv3f42",
+      "file": "sommer-jv3f42.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_c2",
+      "de": "Ohne Kaffee kann ich nicht arbeiten.",
+      "pt": "Sem café eu não trabalho!"
+    },
+    {
       "id": "sommer-19gac2d",
       "file": "sommer-19gac2d.mp3",
       "voice": "sommer",
@@ -4129,6 +4321,70 @@
       "scene": "A2 hug_prova",
       "de": "Richtig! Herzlichen Glückwunsch!",
       "pt": "Certo! Parabéns!"
+    },
+    {
+      "id": "hug-1h0bnb2",
+      "file": "hug-1h0bnb2.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_karte",
+      "de": "Ihre Stempelkarte ist voll!",
+      "pt": "Seu cartão de carimbos está cheio!"
+    },
+    {
+      "id": "hug-1du2ih1",
+      "file": "hug-1du2ih1.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_karte",
+      "de": "Dafür gibt es einen Nusszopf, von mir!",
+      "pt": "Por isso, uma trança de nozes de graça!"
+    },
+    {
+      "id": "hug-hgsqv3",
+      "file": "hug-hgsqv3.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_karte",
+      "de": "Nichts! Er ist von mir.",
+      "pt": "Nada! É de graça."
+    },
+    {
+      "id": "hug-1u1z0ki",
+      "file": "hug-1u1z0ki.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_karte",
+      "de": "Gern! Und hier ist eine neue Karte.",
+      "pt": "De nada! E aqui um cartão novo."
+    },
+    {
+      "id": "sommer-1b9skw1",
+      "file": "sommer-1b9skw1.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_kaffee",
+      "de": "Ach, heute geht es mir nicht so gut.",
+      "pt": "Ah, hoje não estou muito bem."
+    },
+    {
+      "id": "sommer-91vjbc",
+      "file": "sommer-91vjbc.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_kaffee",
+      "de": "Hier? Nein, ich muss arbeiten!",
+      "pt": "Aqui? Não, preciso trabalhar!"
+    },
+    {
+      "id": "mia-1lupqgm",
+      "file": "mia-1lupqgm.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_apfel",
+      "de": "Ich möchte so gern etwas essen!",
+      "pt": "Quero comer alguma coisa!"
+    },
+    {
+      "id": "mia-1sx2zzh",
+      "file": "mia-1sx2zzh.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_apfel",
+      "de": "Käse? Nein, den mag ich nicht!",
+      "pt": "Queijo? Eca!"
     },
     {
       "id": "lena-pg5o5e",
@@ -5659,6 +5915,14 @@
       "pt": "Hoje começamos o seu próprio barco. Um passo por dia."
     },
     {
+      "id": "sommer-1t8czk",
+      "file": "sommer-1t8czk.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_c2",
+      "de": "Ohne meinen Kaffee am Morgen kann ich nicht arbeiten, wissen Sie.",
+      "pt": "Sem café eu não trabalho!"
+    },
+    {
       "id": "sommer-1s3hb19",
       "file": "sommer-1s3hb19.mp3",
       "voice": "sommer",
@@ -5889,6 +6153,94 @@
       "scene": "B1 hug_prova",
       "de": "Ganz richtig! Herzlichen Glückwunsch!",
       "pt": "Certo! Parabéns!"
+    },
+    {
+      "id": "hug-1vzztul",
+      "file": "hug-1vzztul.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_karte",
+      "de": "Schauen Sie: Ihre Stempelkarte ist voll, zehn Stempel!",
+      "pt": "Seu cartão de carimbos está cheio!"
+    },
+    {
+      "id": "hug-18vt9e",
+      "file": "hug-18vt9e.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_karte",
+      "de": "Dafür bekommen Sie einen Nusszopf, natürlich von mir.",
+      "pt": "Por isso, uma trança de nozes de graça!"
+    },
+    {
+      "id": "hug-178m71n",
+      "file": "hug-178m71n.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_karte",
+      "de": "Gar nichts, der ist von mir!",
+      "pt": "Nada! É de graça."
+    },
+    {
+      "id": "hug-90lza",
+      "file": "hug-90lza.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_karte",
+      "de": "Sehr gern! Und hier ist gleich eine neue Karte.",
+      "pt": "De nada! E aqui um cartão novo."
+    },
+    {
+      "id": "sommer-1vn16vq",
+      "file": "sommer-1vn16vq.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_kaffee",
+      "de": "Ach, heute geht es mir nicht so gut, die Uhren lassen mich nicht schlafen.",
+      "pt": "Ah, hoje não estou muito bem."
+    },
+    {
+      "id": "sommer-9k4ffd",
+      "file": "sommer-9k4ffd.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_kaffee",
+      "de": "Hier in der Werkstatt? Nein, ich muss doch arbeiten!",
+      "pt": "Aqui? Não, preciso trabalhar!"
+    },
+    {
+      "id": "sommer-1rd618q",
+      "file": "sommer-1rd618q.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_kaffee",
+      "de": "Ein Kaffee! Sie wissen noch, dass ich ohne Kaffee nicht arbeiten kann.",
+      "pt": "Café! Você lembrou que sem café eu não trabalho!"
+    },
+    {
+      "id": "sommer-8jy2l4",
+      "file": "sommer-8jy2l4.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_kaffee",
+      "de": "Danke, das ist lieb. Bis morgen!",
+      "pt": "Obrigada. Até amanhã!"
+    },
+    {
+      "id": "mia-4glvc1",
+      "file": "mia-4glvc1.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_apfel",
+      "de": "Ich möchte etwas essen, aber Papa ist noch am Stand.",
+      "pt": "Quero comer alguma coisa!"
+    },
+    {
+      "id": "mia-4jttk",
+      "file": "mia-4jttk.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_apfel",
+      "de": "Käse? Nein danke, den mag ich gar nicht!",
+      "pt": "Queijo? Eca!"
+    },
+    {
+      "id": "mia-f0nk5k",
+      "file": "mia-f0nk5k.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_apfel",
+      "de": "Ein Apfel! Du weißt noch, dass ich Äpfel liebe!",
+      "pt": "Uma maçã! Você lembrou que eu amo maçã!"
     },
     {
       "id": "lena-1ge8mf3",

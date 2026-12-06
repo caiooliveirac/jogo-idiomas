@@ -1,5 +1,6 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
+import { ehContagem } from './contagem.ts'
 import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
 import { revEscritas, revSemPalavra } from './rev.ts'
@@ -287,7 +288,7 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
   // Aproximação monotônica: não aceita produtores atrás da própria flag ou
   // em nós sem entrada. Negação e skills opcionais podem ser satisfeitas;
   // a prova de saída acima não depende de nenhuma delas.
-  const possible = (condition?: FlagCond) => flagList(condition).every(f => f.startsWith('!') || produced.has(f))
+  const possible = (condition?: FlagCond) => flagList(condition).every(f => f.startsWith('!') || produced.has(f) || ehContagem(f))
   let changed = true
   while (changed) {
     const before = produced.size
@@ -610,9 +611,11 @@ function validateCity(
 
   // Flags produzidas na cidade
   const producedFlags = collectProducedFlags(city, map, extraKnownFlags)
+  // Contagens, ausência e itens do herói (core/contagem.ts) são flags virtuais: sempre conhecidas.
+  const conhecida = (f: string) => producedFlags.has(f) || ehContagem(f)
   for (const npc of city.npcs) {
     for (const rawFlag of [...flagList(npc.if), ...(npc.capitulos ?? []).flatMap(c => flagList(c.if))]) {
-      if (!producedFlags.has(stripNot(rawFlag))) {
+      if (!conhecida(stripNot(rawFlag))) {
         errors.push({
           scope,
           code: 'orphan-flag',
@@ -624,7 +627,7 @@ function validateCity(
   for (const spot of city.spots ?? []) {
     for (const entry of spot.entries) {
       for (const rawFlag of flagList(entry.if)) {
-        if (!producedFlags.has(stripNot(rawFlag))) {
+        if (!conhecida(stripNot(rawFlag))) {
           errors.push({
             scope,
             code: 'orphan-flag',
@@ -661,7 +664,7 @@ function validateCity(
       // Flags em linhas e motivos musicais
       for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
         for (const rawFlag of flagList(line.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -672,7 +675,7 @@ function validateCity(
       }
       for (const motif of node.motifs ?? []) {
         for (const rawFlag of flagList(motif.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -723,7 +726,7 @@ function validateCity(
           })
         }
         for (const rawFlag of flagList(c.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -764,7 +767,7 @@ function validateCity(
     seenChallengeIds.add(ch.id)
     validateChallengeAgainstCity(ch, city, availableAudio, errors, `${scope}:challenge`)
     for (const flag of ch.contexto?.fimFlags ?? []) {
-      if (!producedFlags.has(flag)) errors.push({ scope, code: 'orphan-flag', message: `desafio ${ch.id} termina com flag sem produtor: ${flag}` })
+      if (!conhecida(flag)) errors.push({ scope, code: 'orphan-flag', message: `desafio ${ch.id} termina com flag sem produtor: ${flag}` })
     }
   }
 

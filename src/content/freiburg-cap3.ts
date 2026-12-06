@@ -27,6 +27,11 @@ const ritual = (nivel: Level): Dialog[string] => ({
     { who: 'hug', de: 'Schön, dich zu sehen!', pt: 'Que bom te ver!', if: 'hug:du' },
     { who: 'hug', de: 'Wie immer?', pt: 'O de sempre?', if: 'hug:stammkunde' },
     { who: 'hug', de: nivel === 'A1' ? 'Was möchten Sie?' : 'Was darf es heute sein?', pt: 'O que vai ser hoje?', if: '!hug:stammkunde' },
+    // Boas-vindas de quem sumiu (dias reais, nunca cobrança) e o cartão de carimbos (começa com 2 de 10).
+    { who: 'hug', if: 'ausente:3', de: nivel === 'A1' ? 'Da sind Sie ja! Schön!' : 'Da sind Sie ja wieder! Wie schön, Sie zu sehen.', pt: 'Aí está você de novo! Que bom te ver.' },
+    { who: 'hug', if: ['ausente:3', 'stammtisch:dabei'], de: nivel === 'A1' ? 'Am Donnerstag haben alle gefragt.' : 'Am Donnerstag haben alle nach Ihnen gefragt.', pt: 'Na quinta todos perguntaram por você.' },
+    { who: 'hug', if: ['hug:stammkunde', '!n:hug:dia@:1'], de: nivel === 'A1' ? 'Ihre Karte! Zwei Stempel sind schon drauf.' : 'Hier ist Ihre Stempelkarte. Zwei Stempel sind schon drauf!', pt: 'Aqui está seu cartão de carimbos. Já vem com dois!' },
+    { who: 'hug', if: ['n:hug:dia@:1', '!n:hug:dia@:8'], de: nivel === 'A1' ? 'Noch ein Stempel für Sie!' : 'Und noch ein Stempel auf Ihre Karte!', pt: 'E mais um carimbo no seu cartão!' },
     // Palavras que o jogador já encontrou e ainda não lembrou sozinho voltam aqui (flags `rev:`, skill jogo-vocabulario).
     { who: 'hug', if: 'rev:tüte', de: nivel === 'A1' ? 'Heute mit Tüte?' : 'Möchten Sie heute eine Tüte dazu?', pt: 'Hoje com saquinho?' },
     { who: 'hug', if: 'rev:kiste', de: nivel === 'A1' ? 'Nico hat jetzt eine Kiste am Fahrrad.' : 'Der Nico hat jetzt eine Kiste aus Holz am Fahrrad.', pt: 'O Nico agora tem uma caixa de madeira na bicicleta.' },
