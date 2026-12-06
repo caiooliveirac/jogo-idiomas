@@ -598,6 +598,7 @@
       "fromCity": "freiburg",
       "toCity": "strasbourg",
       "when": "to-counter",
+      "replayFareIfBroke": true,
       "title": "Encomenda literária de Herr Weber",
       "summary": "Leve a carta de Herr Weber ao balcão do livreiro Henri, em frente à Maison Kammerzell em Strasbourg."
     },

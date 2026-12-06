@@ -3,10 +3,10 @@
 import { world } from './content/world.ts'
 import { ORDERS } from './content/encomendas/index.ts'
 import { stationPanel } from './ui/trem.ts'
-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, step, grab, type Game } from './core/game.ts'
+import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, type Game } from './core/game.ts'
 import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
-  revealOrderGloss, saveOrderWord, type OrderDef,
+  revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
 } from './core/encomendas.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
@@ -148,12 +148,12 @@ const orderCtrl = createOrderController({
   onPersist: () => saveState(ref.current),
   onWalkTo: point => {
     const g = ref.current
-    if (g && g.state.phase === 'explorar') setTarget(g, point)
+    if (g && g.state.phase === 'explorar') walkTo(g, point)
   },
   onWalkToStation: () => {
     const g = ref.current
     const st = g?.map.stations?.[0]
-    if (g && st && g.state.phase === 'explorar') setTarget(g, st.at)
+    if (g && st && g.state.phase === 'explorar') walkTo(g, st.at)
   },
   onOpenVocab: openVocab,
 })
@@ -212,7 +212,7 @@ function showForecast(challengeId?: string) {
     b.onclick = () => {
       el.hidden = true
       const st = g.map.stations?.[0]
-      if (st && g.state.phase === 'explorar') setTarget(g, st.at)
+      if (st && g.state.phase === 'explorar') walkTo(g, st.at)
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="walk"]').forEach(b => {
@@ -221,7 +221,7 @@ function showForecast(challengeId?: string) {
       if (!order) return
       const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
       el.hidden = true
-      if (pt && g.state.phase === 'explorar') setTarget(g, pt.point.at)
+      if (pt && g.state.phase === 'explorar') walkTo(g, orderPointPosition(pt.point, g.city, g.map))
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="open"]').forEach(b => {
@@ -264,7 +264,7 @@ function showForecast(challengeId?: string) {
   el.querySelector<HTMLButtonElement>('[data-missao-action="station"]')?.addEventListener('click', () => {
     el.hidden = true
     const st = g.map.stations?.[0]
-    if (st && g.state.phase === 'explorar') setTarget(g, st.at)
+    if (st && g.state.phase === 'explorar') walkTo(g, st.at)
   })
   el.querySelector<HTMLButtonElement>('[data-missao-action="new-visit"]')?.addEventListener('click', () => {
     startNewVisit(g.state.level)
@@ -379,11 +379,16 @@ function start(level: Level) {
       profile: bot ? undefined : saved.profile,
       vocab: bot ? undefined : saved.vocab,
       progress,
+      progresso: bot ? undefined : saved.progresso,
       orders: bot ? undefined : saved.orders,
       now: Date.now(),
     },
     rpg,
   )
+  const flags = ref.current.state.flags
+  for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
+    if (!flags.includes(flag)) flags.push(flag)
+  }
   hud.syncInitialChallenges(ref.current)
   lastEv = ref.current.state.events.length
   lastMemoryRevision = ref.current.state.memoryRevision
@@ -491,7 +496,7 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, Math.min(0.05, frameDt))
     hud.update(g, view)
-    stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS)
+    stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen())
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)

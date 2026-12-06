@@ -11,7 +11,9 @@ import {
   inspectOption,
   orderEvidenceChallenge,
   orderLexiconForLang,
+  orderPointPosition,
   resetOrderForNextVariant,
+  recordOrderTextPresented,
   resolveOrderViewMode,
   revealOrderGloss,
   saveOrderWord,
@@ -49,7 +51,8 @@ export function renderOrderArtworkSvg(artwork: OrderArtwork): string {
     .filter(layer => ALLOWED_ARTWORK_KINDS.includes(layer.kind))
     .map(layer => {
       const attrs = Object.entries(layer.attrs)
-        .filter(([k]) => SAFE_SVG_ATTRS.has(k))
+        .filter(([k, v]) => SAFE_SVG_ATTRS.has(k) &&
+          (k !== 'fill' && k !== 'stroke' || /^(?:#[\da-f]{3,8}|none|[a-z]+)$/i.test(String(v))))
         .map(([k, v]) => `${k}="${esc(String(v))}"`)
         .join(' ')
       return `<${layer.kind}${attrs ? ` ${attrs}` : ''} />`
@@ -76,7 +79,7 @@ function renderLocalizedLine(
   })
   const ptHtml = showPt
     ? `<span class="pt">${esc(line.pt)}</span>`
-    : `<button type="button" class="glosa" data-order-action="reveal-gloss" data-stage="${stage}" data-gloss-id="${esc(glossId)}" aria-label="${esc('Ver tradução desta frase')}">ver tradução</button>`
+    : `<button type="button" class="glosa alvo-toque" data-order-action="reveal-gloss" data-stage="${stage}" data-gloss-id="${esc(glossId)}" aria-label="${esc('Ver tradução desta frase')}">ver tradução</button>`
   return `<p class="encomenda-linha" data-vocab-lang="${esc(lang)}" data-vocab-stage="${stage}"><span class="de" lang="${esc(lang)}">${textHtml}</span>${ptHtml}</p>`
 }
 
@@ -157,13 +160,13 @@ export function renderOrderPanelHtml(opts: RenderOrderPanelOpts): string {
       <p class="encomenda-falante"><strong>${esc(speaker)}</strong> · <span>${esc(clue.heading)}</span></p>
       ${linesHtml}
     </section>
-    <p class="encomenda-destino"><strong>Próximo passo:</strong> levar o pedido até <b>${esc(order.counterPoint.label)}</b> (${esc(cityLabel(order.counterPoint.cityId))}).</p>
+    ${progress?.stage === 'pista-lida' && currentCityId === order.cluePoint.cityId ? `<p class="encomenda-destino"><strong>Próximo passo:</strong> levar o pedido até <b>${esc(order.counterPoint.label)}</b> (${esc(cityLabel(order.counterPoint.cityId))}).</p>` : ''}
     <div class="encomenda-acoes">
-      ${counterInOtherCity
+      ${progress?.stage === 'pista-lida' && currentCityId === order.cluePoint.cityId ? counterInOtherCity
         ? `<button type="button" class="missao-ir alvo-toque" data-order-action="goto-station">Ir para a estação (rumo a ${esc(cityLabel(order.counterPoint.cityId))})</button>`
         : counterAtSameSpot
           ? `<button type="button" class="missao-ir alvo-toque" data-order-action="open-counter">Escolher no balcão</button>`
-          : `<button type="button" class="missao-ir alvo-toque" data-order-action="goto-counter">Ir até ${esc(order.counterPoint.label)}</button>`}
+          : `<button type="button" class="missao-ir alvo-toque" data-order-action="goto-counter">Ir até ${esc(order.counterPoint.label)}</button>` : ''}
       <button type="button" class="missao-sec alvo-toque" data-order-action="close">Guardar e continuar</button>
     </div>`
   } else if (mode === 'counter') {
@@ -263,7 +266,9 @@ export function renderOrderPanelHtml(opts: RenderOrderPanelOpts): string {
       <div class="encomenda-acoes">
         ${returnInOtherCity
           ? `<button type="button" class="missao-ir alvo-toque" data-order-action="goto-station">Ir para a estação (voltar a ${esc(cityLabel(order.returnPoint.cityId))})</button>`
-          : `<button type="button" class="missao-ir alvo-toque" data-order-action="goto-return">Ir até ${esc(order.returnPoint.label)}</button>`}
+          : Math.hypot(order.returnPoint.at.x - order.counterPoint.at.x, order.returnPoint.at.z - order.counterPoint.at.z) < 0.75
+            ? `<button type="button" class="missao-ir alvo-toque" data-order-action="open-return">${esc(order.actions.returnActionLabel)}</button>`
+            : `<button type="button" class="missao-ir alvo-toque" data-order-action="goto-return">Ir até ${esc(order.returnPoint.label)}</button>`}
         <button type="button" class="missao-sec alvo-toque" data-order-action="close">Continuar</button>
       </div>
     </section>`
@@ -300,7 +305,7 @@ export function renderOrderPanelHtml(opts: RenderOrderPanelOpts): string {
           standalone: false,
         })
       }).filter(Boolean)
-      if (cards.length) evidenceHtml = `<div class="encomenda-evidencias">${cards.join('')}</div>`
+      if (cards.length) evidenceHtml = `<div class="encomenda-evidencias"><h3>Histórico de evidências da encomenda</h3>${cards.join('')}</div>`
     }
 
     bodyHtml = `<section class="encomenda-bloco${mode === 'done' ? ' encomenda-sucesso' : ''}">
@@ -473,7 +478,7 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
         if (!order) return
         const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
         close()
-        if (pt) deps.onWalkTo(pt.point.at)
+        if (pt) deps.onWalkTo(orderPointPosition(pt.point, g.city, g.map))
       }
     })
     root.querySelectorAll<HTMLButtonElement>('[data-order-list-action="open"]').forEach(b => {
@@ -499,6 +504,9 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
     const g = deps.getGame()
     if (!g || !active) return close()
     const { order, mode } = active
+    if (mode === 'clue' || mode === 'counter') {
+      if (recordOrderTextPresented(g, order, mode)) deps.onPersist()
+    }
     const progress = g.state.orders[order.id]
     const speakerOverrides: Record<string, string> = {}
     for (const [k, v] of Object.entries(g.city.speakers)) if (v) speakerOverrides[k] = v
@@ -527,11 +535,11 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
       b.onclick = () => { close(); deps.onWalkToStation() }
     })
     deps.container.querySelectorAll<HTMLButtonElement>('[data-order-action="goto-clue"]').forEach(b => {
-      b.onclick = () => { close(); deps.onWalkTo(order.cluePoint.at) }
+      b.onclick = () => { close(); deps.onWalkTo(orderPointPosition(order.cluePoint, g.city, g.map)) }
     })
     deps.container.querySelectorAll<HTMLButtonElement>('[data-order-action="open-counter"]').forEach(b => {
       b.onclick = () => {
-        if (!active) return
+        if (!active || g.state.orders[order.id]?.stage !== 'pista-lida' || order.counterPoint.cityId !== g.city.id) return
         active.mode = 'counter'
         active.notice = undefined
         paintOrder()
@@ -539,13 +547,16 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
     })
     deps.container.querySelectorAll<HTMLButtonElement>('[data-order-action="goto-counter"]').forEach(b => {
       b.onclick = () => {
-        if (order.counterPoint.cityId === g.city.id) { close(); deps.onWalkTo(order.counterPoint.at) }
+        if (order.counterPoint.cityId === g.city.id) { close(); deps.onWalkTo(orderPointPosition(order.counterPoint, g.city, g.map)) }
         else { close(); deps.onWalkToStation() }
       }
     })
+    deps.container.querySelectorAll<HTMLButtonElement>('[data-order-action="open-return"]').forEach(b => {
+      b.onclick = () => { if (active) { active.mode = 'return'; active.notice = undefined; paintOrder() } }
+    })
     deps.container.querySelectorAll<HTMLButtonElement>('[data-order-action="goto-return"]').forEach(b => {
       b.onclick = () => {
-        if (order.returnPoint.cityId === g.city.id) { close(); deps.onWalkTo(order.returnPoint.at) }
+        if (order.returnPoint.cityId === g.city.id) { close(); deps.onWalkTo(orderPointPosition(order.returnPoint, g.city, g.map)) }
         else { close(); deps.onWalkToStation() }
       }
     })
@@ -587,9 +598,7 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
         deps.onPersist()
         if (res.ok) {
           active.notice = res.swapped ? 'Troca confirmada!' : 'Exemplar confirmado!'
-          active.mode = order.returnPoint.cityId === g.city.id && order.returnPoint.at.x === order.counterPoint.at.x && order.returnPoint.at.z === order.counterPoint.at.z
-            ? 'return'
-            : 'delivered-wait-return'
+          active.mode = 'delivered-wait-return'
         } else {
           active.notice = undefined
         }
@@ -641,7 +650,7 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
         const word = lex.find(w => w.de === b.dataset.vocab)
         if (!word) return
         const gloss = g.city.tuning[g.state.level].gloss
-        const retrospectivo = active?.mode === 'done'
+        const retrospectivo = g.state.orders[order.id]?.stage !== 'pista-lida'
         deps.onOpenVocab({
           word,
           lang,
@@ -667,7 +676,9 @@ export function createOrderController(deps: OrderControllerDeps): OrderControlle
     listOpen = false
     const prog = g.state.orders[order.id]
     const targetPoint = point ?? activeOrderPointInCity(order, prog, g.city.id)?.point ?? order.cluePoint
-    let mode = forceMode ?? resolveOrderViewMode(order, prog, targetPoint)
+    const mode = targetPoint.cityId !== g.city.id
+      ? forceMode === 'clue' && prog && prog.stage !== 'nao-iniciada' ? 'clue' : 'need-clue'
+      : forceMode === 'clue' && prog?.stage !== 'nao-iniciada' ? 'clue' : resolveOrderViewMode(order, prog, targetPoint)
     let notice: string | undefined
 
     if (mode === 'clue') {

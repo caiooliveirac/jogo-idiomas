@@ -376,7 +376,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const tags: [string, { x: number; z: number }, number][] = [
         ...g.map.labels.map(l => [l.text, l.at, 0.3] as [string, { x: number; z: number }, number]),
         ...g.city.npcs.filter(n => n.node).map(n => [g.city.speakers[n.who] ?? n.id, n.at, 2.3] as [string, { x: number; z: number }, number]),
-        ...orderProps.filter(p => !p.hasNpc).map(p => [`📜 ${p.label}`, p.renderAt, 2.1] as [string, { x: number; z: number }, number]),
+        ...orderProps.map(p => [`📜 ${p.label}`, p.renderAt, 2.1] as [string, { x: number; z: number }, number]),
         ...(g.map.stations ?? []).map(st => [`🚉 ${st.label}`, st.at, 0.3] as [string, { x: number; z: number }, number]),
       ]
       if (g.city.lostItem) tags.push([s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])

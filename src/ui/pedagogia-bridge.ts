@@ -1,5 +1,7 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
+import { ORDERS } from '../content/encomendas/index.ts'
+import { restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
 import { destinations } from '../core/world.ts'
@@ -191,7 +193,10 @@ export function cityProgressSummary(cityId: string, progress?: CityProgress): Ci
 
 export function loadSavedMemory(raw: string | null, now = Date.now()): SavedState {
   const legacyLexicons = Object.fromEntries(Object.values(world.cities).map(c => [c.content.lang, c.content.lexicon]))
-  return migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  const mem = migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  const orders = restoreOrders(mem.orders, ORDERS)
+  if (Object.keys(orders).length) mem.orders = orders
+  return mem
 }
 
 export function captureMemory(

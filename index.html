@@ -187,7 +187,7 @@
   .encomenda-erro { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: #fff4e0; border: 2px solid #d69833; }
   .encomenda-erro strong { color: #8a5200; display: block; margin-bottom: 4px; }
   .encomenda-barra-apoio { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .encomenda-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+  .encomenda-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin: 10px 0; }
   .encomenda-opcao { background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .encomenda-opcao.inspecionada { border-color: #4b3f72; background: #fcfaff; }
   .encomenda-opcao.errada { border-color: #d69833; }
@@ -228,7 +228,7 @@
 <div id="corrida" hidden><i></i><b hidden></b></div>
 <div id="balao" hidden></div>
 <div id="dialogo" hidden></div>
-<button id="acao" hidden>Pegar</button>
+<button id="acao" class="alvo-toque" hidden>Pegar</button>
 <div id="inicio" class="tela"></div>
 <div id="fim" class="tela" hidden></div>
 <script type="module" src="./src/main.ts"></script>

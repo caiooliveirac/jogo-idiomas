@@ -254,7 +254,7 @@ describe('UI de encomendas (renderizadores puros HTML/SVG sem navegador)', () =>
     sameSpot.counterPoint = { ...sameSpot.cluePoint }
     const sameSpotHtml = renderOrderPanelHtml({
       order: sameSpot,
-      progress: gSt.state.orders['weber-alsacia'],
+      progress: { ...gSt.state.orders['weber-alsacia'], stage: 'pista-lida' },
       level: 'A2',
       gloss: 'toque',
       mode: 'clue',

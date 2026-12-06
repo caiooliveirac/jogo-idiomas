@@ -461,7 +461,7 @@ describe('evidência pedagógica rigorosa: A1, A2, B1, ajuda vs domínio e leitu
     expect(gGloss.state.profile.fr.leitura.exposicao).toBe(1)
   })
 
-  it('honestidade de escuta: nunca credita escuta sem MP3 real/com som mudo; só credita com áudio real no manifesto sem texto', () => {
+  it('honestidade de escuta: nega MP3 inexistente ou mudo e testa contrato de reprodução somente-áudio', () => {
     const realManifest = loadManifestRealClips()
     expect(realManifest.has('hug-zjgggl')).toBe(true)
     expect(realManifest.has('weber-fake-clip')).toBe(false)
@@ -492,16 +492,20 @@ describe('evidência pedagógica rigorosa: A1, A2, B1, ajuda vs domínio e leitu
     expect(gMuted.state.profile.de.escuta.demonstrado).toBe(0)
     expect(gMuted.state.profile.fr.escuta.demonstrado).toBe(0)
 
-    // 3. Clipe real no manifesto, som ligado e modo somente-áudio sem texto/glosa em B1 -> credita escuta!
+    // 3. Contrato de um futuro adaptador somente-áudio: fixture declarativa,
+    // IDs e recibos simulados. Não há clipes reais desta encomenda no acervo.
+    const audioOrder = structuredClone(weberOrder)
+    audioOrder.variants[0].clue.B1.lines[1].audioClipId = 'weber-pista-1'
+    audioOrder.options[0].inspect.B1.audioClipId = 'henri-balcao-1'
     const gListen = newGame(freiburg, freiburgMapa, 'B1', { now: 3000 }, rpg)
-    startOrder(gListen, weberOrder, { variantId: 'pedido-ponte' })
-    expect(recordOrderAudioPlayed(gListen, weberOrder, 'clue', 'weber-pista-1', {
+    startOrder(gListen, audioOrder, { variantId: 'pedido-ponte' })
+    expect(recordOrderAudioPlayed(gListen, audioOrder, 'clue', 'weber-pista-1', {
       muted: false, availableAudioIds: withAudio, audioOnly: true,
     })).toBe(true)
-    expect(recordOrderAudioPlayed(gListen, weberOrder, 'counter', 'henri-balcao-1', {
+    expect(recordOrderAudioPlayed(gListen, audioOrder, 'counter', 'henri-balcao-1', {
       muted: false, availableAudioIds: withAudio, audioOnly: true,
     })).toBe(true)
-    chooseOption(gListen, weberOrder, 'edicao-ponte', { audio: { muted: false, availableAudioIds: withAudio, audioOnly: true } })
+    chooseOption(gListen, audioOrder, 'edicao-ponte', { audio: { muted: false, availableAudioIds: withAudio, audioOnly: true } })
     expect(gListen.state.profile.de.escuta.demonstrado).toBe(1)
     expect(gListen.state.profile.fr.escuta.demonstrado).toBe(1)
     expect(gListen.state.profile.de.leitura.demonstrado).toBe(0)
