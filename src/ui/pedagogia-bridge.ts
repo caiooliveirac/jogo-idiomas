@@ -1,7 +1,7 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { ORDERS } from '../content/encomendas/index.ts'
-import { restoreOrders } from '../core/encomendas.ts'
+import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, npcHasKnowledge, type Game } from '../core/game.ts'
 import { normalizeDiary } from '../core/diario.ts'
@@ -211,7 +211,19 @@ export function loadSavedMemory(raw: string | null, now = Date.now()): SavedStat
   const legacyLexicons = Object.fromEntries(Object.values(world.cities).map(c => [c.content.lang, c.content.lexicon]))
   const mem = migrate(raw, { defaultLang: 'de', legacyLexicons, now })
   const orders = restoreOrders(mem.orders, ORDERS)
-  if (Object.keys(orders).length) mem.orders = orders
+  if (Object.keys(orders).length) {
+    mem.orders = orders
+    // As etapas já pagas são a fonte histórica das flags compartilhadas.
+    // Restaurar antes de criar qualquer cidade também propaga pistas para as demais.
+    for (const cityId of Object.keys(world.cities)) {
+      const flags = orderRewardFlags(ORDERS, orders, cityId)
+      if (!flags.length) continue
+      const previous = mem.progresso[cityId]
+      mem.progresso[cityId] = sanitizeCityProgress({
+        ...previous, flags: [...(previous?.flags ?? []), ...flags],
+      })
+    }
+  }
   return mem
 }
 

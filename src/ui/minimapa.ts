@@ -1,8 +1,7 @@
 // Minimapa reaproveitável: desenha qualquer MapData, girado igual à câmera (o que está em cima na tela
 // está em cima no minimapa). Tocar nele manda o herói andar até lá.
 import type { Game } from '../core/game.ts'
-import { objectivePos, npcHasKnowledge, setNpcFocus, walkTo, setTarget } from '../core/game.ts'
-import { npcIsInteractive } from '../core/storylets.ts'
+import { objectivePos, setNpcFocus, walkTo, setTarget } from '../core/game.ts'
 import type { Vec } from '../core/types.ts'
 
 export function createMinimap(
@@ -60,9 +59,7 @@ export function createMinimap(
       ctx.beginPath(); path.forEach((c, i) => { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) }); ctx.stroke()
     }
     const dot = (p: Vec, color: string, r = 3) => { const [x, y] = P(p); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill() }
-    const showAll = s.hero.skills.includes('orientacao')
     for (const n of g.city.npcs) {
-      if (!(npcIsInteractive(g.city, n) || npcHasKnowledge(g, n.id)) && !showAll) continue
       dot(n.at, n.color, s.activeNpcFocus === n.id ? 4 : 3.2)
     }
     if (g.city.lostItem) dot(s.lena, '#e0a020', s.activeNpcFocus === 'lena' ? 4 : 3.2)

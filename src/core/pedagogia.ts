@@ -886,6 +886,37 @@ function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, Ci
 }
 
 /** Serializa estado versionado (perfil, vocab, progresso das cidades e metadados) para string JSON sem depender de localStorage. */
+/** Reconciliar antes de descartar flags transitórias: a conclusão pode estar
+ * em um dos formatos e a dedicatória correspondente no outro. Não cria
+ * evidência ou recompensa, só conserva memória narrativa já persistida. */
+function reconcileTheoProgress(
+  progresso: Record<string, CityProgress>,
+  world: Record<string, StoryletCityProgress>,
+  ...rawMaps: unknown[]
+) {
+  const isTheo = (f: string) => f === 'theo' || f.startsWith('theo:')
+  const rawFlags: Record<string, string[]> = {}
+  for (const raw of rawMaps) {
+    if (!raw || typeof raw !== 'object') continue
+    for (const [city, entry] of Object.entries(raw)) {
+      if (!entry || typeof entry !== 'object') continue
+      const key = city.trim().toLowerCase()
+      const flags = (entry as { flags?: unknown }).flags
+      if (!key || !Array.isArray(flags)) continue
+      ;(rawFlags[key] ??= []).push(...flags.filter((f): f is string => typeof f === 'string').map(f => f.trim()).filter(isTheo))
+    }
+  }
+  for (const key of new Set([...Object.keys(progresso), ...Object.keys(world), ...Object.keys(rawFlags)])) {
+    const p = progresso[key], w = world[key]
+    const theo = sanitizeTheoFlags([
+      ...(p?.flags.filter(isTheo) ?? []), ...(w?.flags.filter(isTheo) ?? []), ...(rawFlags[key] ?? []),
+    ])
+    if (p) p.flags = [...p.flags.filter(f => !isTheo(f)), ...theo]
+    else if (theo.length) progresso[key] = sanitizeCityProgress({ flags: theo })
+    if (w) w.flags = [...w.flags.filter(f => !isTheo(f)), ...theo]
+  }
+}
+
 export function saveV(input: SaveInput): string {
   const vocab = input.vocab ? normalizeVocabStore(input.vocab) : lexToVocab(input.lex ?? {}, 'de')
   const profile = normalizeProfiles(input.profile)
@@ -893,7 +924,7 @@ export function saveV(input: SaveInput): string {
   const level = typeof input.level === 'string' && LEVELS.includes(input.level) ? input.level : undefined
   const progresso = normalizeProgressMap(input.progresso)
   const world = input.world ? normalizeWorldProgress(input.world) : {}
-  for (const entry of Object.values(world)) entry.flags = sanitizeTheoFlags(entry.flags)
+  reconcileTheoProgress(progresso, world, input.progresso, input.world)
   const diary = input.diary ? normalizeDiary(input.diary) : null
   const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
   const payload: SavedState = {
@@ -951,7 +982,6 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     ? [...new Set(obj.interesses.filter((x): x is string => typeof x === 'string').map(x => x.trim().toLowerCase()).filter(Boolean))]
     : []
   const world = normalizeWorldProgress(obj.world)
-  for (const entry of Object.values(world)) entry.flags = sanitizeTheoFlags(entry.flags)
   const diary = normalizeDiary(obj.diary)
   const diaryField = diary.entries.length > 0 ? { diary } : {}
   const progresso = obj.progresso && typeof obj.progresso === 'object'
@@ -959,28 +989,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     : version < 3
       ? inferLegacyProgress(lenaAmiga, hero)
       : {}
-  // Sincroniza memória única de Théo (#48) entre `progresso` e `world` sem ressuscitar flags transitórias de bis.
-  const isTheoFlag = (f: string) => f === 'theo' || f.startsWith('theo:')
-  for (const cityKey of new Set([...Object.keys(progresso), ...Object.keys(world)])) {
-    const pCity = progresso[cityKey]
-    const wCity = world[cityKey]
-    const combinedTheo = sanitizeTheoFlags([
-      ...(pCity?.flags.filter(isTheoFlag) ?? []),
-      ...(wCity?.flags.filter(isTheoFlag) ?? []),
-    ])
-    if (combinedTheo.length > 0) {
-      if (pCity) {
-        pCity.flags = [...pCity.flags.filter(f => !isTheoFlag(f)), ...combinedTheo]
-      } else {
-        progresso[cityKey] = sanitizeCityProgress({ flags: combinedTheo })
-      }
-      if (wCity) {
-        wCity.flags = [...wCity.flags.filter(f => !isTheoFlag(f)), ...combinedTheo]
-      }
-    } else if (wCity) {
-      wCity.flags = wCity.flags.filter(f => !isTheoFlag(f))
-    }
-  }
+  reconcileTheoProgress(progresso, world, obj.progresso, obj.world)
   const worldField = Object.keys(world).length > 0 ? { world } : {}
   const orders = normalizeOrdersMap(obj.orders)
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
