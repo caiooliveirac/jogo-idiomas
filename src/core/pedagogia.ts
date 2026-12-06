@@ -495,6 +495,28 @@ export function applyEvidenceByLang(profiles: ProfileByLang, ev: Evidence): Prof
   return out
 }
 
+/** Aplica apenas a exposição de uma evidência (mantém `demonstrado` inalterado; usado em repetições fora da janela do elo). */
+export function applyExposure(profile: LangProfile, ev: Evidence): LangProfile {
+  const score = scoreEvidence(ev)
+  const next = normalizeLangProfile(profile)
+  if (score.nivel === 'sem-evidencia') return next
+  const cur = next[ev.skill]
+  next[ev.skill] = {
+    demonstrado: cur.demonstrado,
+    exposicao: round2(cur.exposicao + score.exposicao),
+    ultimo: Math.max(cur.ultimo, ev.t),
+  }
+  return next
+}
+
+/** Aplica apenas exposição no mapa de perfis por idioma, isolando cada língua. */
+export function applyExposureByLang(profiles: ProfileByLang, ev: Evidence): ProfileByLang {
+  const lang = ev.lang.trim().toLowerCase()
+  const out = normalizeProfiles(profiles)
+  out[lang] = applyExposure(out[lang] ?? emptyLangProfile(), ev)
+  return out
+}
+
 /** Converte um resultado de revisão de vocabulário em `Evidence` para a skill `'vocabulario'`. */
 export function vocabReviewEvidence(entry: Pick<VocabEntry, 'key' | 'lang'>, outcome: ReviewOutcome, t: number): Evidence {
   if (outcome === 'recuperou') {

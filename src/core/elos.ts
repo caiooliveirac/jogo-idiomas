@@ -9,7 +9,7 @@
 //   `elo:<lang>:pronto` vale quando a evidência já passou do confirmado (há prova esperando);
 //   `medalha:<id>` vale quando o herói já tem a medalha.
 import type { Hero } from './rpg.ts'
-import type { ProfileByLang } from './pedagogia.ts'
+import type { ProfileByLang, Skill } from './pedagogia.ts'
 import type { FlagCond } from './types.ts'
 
 export const ELOS = ['ferro', 'bronze', 'prata', 'ouro', 'platina', 'diamante', 'mestre', 'grao-mestre', 'desafiante'] as const
@@ -23,32 +23,212 @@ export const ELO_PISO: Record<Elo, number> = {
   ferro: 0, bronze: 3, prata: 8, ouro: 15, platina: 25, diamante: 40, mestre: 60, 'grao-mestre': 90, desafiante: 130,
 }
 
+/** Intervalos crescentes (em dias reais) exigidos antes que a mesma frase ou palavra-alvo volte a somar ao elo. */
+export const INTERVALOS_ELO = [1, 3, 7, 14, 30] as const
+
+const DIA_RX = /^(\d{4})-(\d{2})-(\d{2})$/
+const DIA_MS = 86_400_000
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+const round2 = (n: number) => Math.round(n * 100) / 100
+
+function parseDiaUtc(dia: string): number | null {
+  const m = DIA_RX.exec(dia)
+  if (!m) return null
+  const ano = Number(m[1]), mes = Number(m[2]), d = Number(m[3])
+  const utc = Date.UTC(ano, mes - 1, d)
+  const check = new Date(utc)
+  if (check.getUTCFullYear() !== ano || check.getUTCMonth() !== mes - 1 || check.getUTCDate() !== d) return null
+  return utc
+}
+
+/** Diferença assinada em dias reais entre chaves `AAAA-MM-DD` via Date.UTC (imune a DST; negativa se o relógio voltar). */
+export function diasEntre(de: string, ate: string): number | null {
+  const a = parseDiaUtc(de)
+  const b = parseDiaUtc(ate)
+  if (a === null || b === null) return null
+  return Math.round((b - a) / DIA_MS)
+}
+
+/** Intervalo em dias reais exigido após `vezes` demonstrações pontuadas da mesma chave. */
+export function intervaloEloDias(vezes: number): number {
+  if (!(vezes >= 1) || !Number.isFinite(vezes)) return 0
+  return INTERVALOS_ELO[Math.min(Math.floor(vezes) - 1, INTERVALOS_ELO.length - 1)]
+}
+
+/** Normaliza frase para a chave anti-repetição do elo (NFC, minúsculas, apóstrofo unificado, sem pontuação/espaços extras, preservando tremas/ß). */
+export function normalizarFraseElo(texto: string): string {
+  return texto
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[^\p{L}\p{N}']+/gu, ' ')
+    .trim()
+}
+
 export function pontosDemonstrados(profile: ProfileByLang | undefined, lang: string): number {
   const p = profile?.[lang.trim().toLowerCase()]
   if (!p) return 0
-  return Object.values(p).reduce((soma, sk) => soma + (sk?.demonstrado ?? 0), 0)
+  return round2(Object.values(p).reduce((soma, sk) => soma + (sk?.demonstrado ?? 0), 0))
 }
 
-/** Pontos que valem para o elo, guardados no herói (atravessa cidades). Sem registro, usa a soma do perfil. */
-export interface EloHero { pontos: Record<string, number>; dia?: string; cenas?: string[] }
-export function pontosDoElo(state: { profile?: ProfileByLang; hero?: { elo?: EloHero } }, lang: string): number {
-  const p = state.hero?.elo?.pontos?.[lang.trim().toLowerCase()]
-  return typeof p === 'number' ? p : pontosDemonstrados(state.profile, lang)
+export interface EloFraseRegistro {
+  /** Último dia real (`AAAA-MM-DD`) em que esta chave somou ao elo. */
+  dia: string
+  /** Quantas vezes esta chave já somou ao elo (determina o próximo intervalo em `INTERVALOS_ELO`). */
+  vezes: number
 }
-/**
- * Soma ao elo a evidência nova de uma cena, só a primeira vez por cena em cada dia REAL (pedido da frente de
- * vocabulário: repetir o ritual diário não infla o elo). `base` é a soma do perfil antes da escolha, para quem
- * ainda não tinha registro começar de onde estava.
- */
-export function somarAoElo(hero: { elo?: EloHero }, lang: string, cena: string, delta: number, diaReal: string, base: number): boolean {
-  if (!(delta > 0)) return false
+
+/** Pontos e memória anti-repetição do elo guardados no herói (atravessa cidades). Sem registro, usa a soma do perfil. */
+export interface EloHero {
+  pontos: Record<string, number>
+  /** Último dia real (`AAAA-MM-DD`) em que houve demonstração pontuada. */
+  dia?: string
+  /** Pares `${lang}:${alvo}:${skill}` já pontuados em `dia` (teto diário por par). */
+  pares?: string[]
+  /** Histórico de intervalo crescente por chave de frase (`frase:...`) ou alvo (`alvo:...`). */
+  frases?: Record<string, EloFraseRegistro>
+  /** Campo legado do PR #197, preservado só para leitura/migração de saves antigos. */
+  cenas?: string[]
+}
+
+export interface SomarAoEloInput {
+  lang: string
+  alvo: string
+  skill: Skill
+  frase?: string
+  delta: number
+  diaReal: string
+  base: number
+}
+
+/** Sanitiza `EloHero` de forma pura e estritamente idempotente (compatível com saves pré-#197 e PR #197). */
+export function normalizeEloHero(raw: unknown): EloHero | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+  const obj = raw as Record<string, unknown>
+
+  const pontos: Record<string, number> = {}
+  if (obj.pontos && typeof obj.pontos === 'object' && !Array.isArray(obj.pontos)) {
+    for (const [k, v] of Object.entries(obj.pontos as Record<string, unknown>)) {
+      const lang = k.trim().toLowerCase()
+      const n = Number(v)
+      if (!lang || FORBIDDEN_KEYS.has(lang) || !Number.isFinite(n) || n < 0) continue
+      pontos[lang] = round2(n)
+    }
+  }
+
+  const dia = typeof obj.dia === 'string' && parseDiaUtc(obj.dia.trim()) !== null ? obj.dia.trim() : undefined
+
+  const pares = dia && Array.isArray(obj.pares)
+    ? [...new Set(obj.pares
+      .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+      .map(x => x.normalize('NFC').trim().toLowerCase()))]
+    : []
+
+  const frases: Record<string, EloFraseRegistro> = {}
+  if (obj.frases && typeof obj.frases === 'object' && !Array.isArray(obj.frases)) {
+    for (const [k, v] of Object.entries(obj.frases as Record<string, unknown>)) {
+      const chave = k.normalize('NFC').trim().toLowerCase()
+      if (!chave || FORBIDDEN_KEYS.has(chave) || !v || typeof v !== 'object' || Array.isArray(v)) continue
+      const entry = v as Record<string, unknown>
+      const d = typeof entry.dia === 'string' ? entry.dia.trim() : ''
+      const vezes = Math.floor(Number(entry.vezes))
+      if (parseDiaUtc(d) === null || !Number.isFinite(vezes) || vezes < 1) continue
+      frases[chave] = { dia: d, vezes }
+    }
+  }
+
+  const cenas = dia && Array.isArray(obj.cenas)
+    ? [...new Set(obj.cenas
+      .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+      .map(x => x.normalize('NFC').trim().toLowerCase()))]
+    : []
+
+  const hasPontos = Object.keys(pontos).length > 0
+  const hasFrases = Object.keys(frases).length > 0
+  if (!hasPontos && !dia && !hasFrases) return undefined
+
+  return {
+    pontos,
+    ...(dia ? { dia } : {}),
+    ...(pares.length ? { pares } : {}),
+    ...(hasFrases ? { frases } : {}),
+    ...(cenas.length ? { cenas } : {}),
+  }
+}
+
+export function pontosDoElo(state: { profile?: ProfileByLang; hero?: { elo?: EloHero } }, lang: string): number {
   const l = lang.trim().toLowerCase()
+  const pontos = state.hero?.elo?.pontos
+  const p = pontos && Object.hasOwn(pontos, l) ? pontos[l] : undefined
+  return typeof p === 'number' && Number.isFinite(p) && p >= 0 ? p : pontosDemonstrados(state.profile, l)
+}
+
+function bloqueadoPorCenaLegada(cenas: readonly string[] | undefined, lang: string, alvo: string): boolean {
+  if (!cenas?.length || alvo.startsWith('vocab:')) return false
+  const prefix = `${lang}:`
+  for (const c of cenas) {
+    const norm = c.normalize('NFC').trim().toLowerCase()
+    if (!norm.startsWith(prefix)) continue
+    const cena = norm.slice(prefix.length)
+    if (cena && (alvo === cena || alvo.endsWith(`:${cena}`))) return true
+  }
+  return false
+}
+
+/**
+ * Soma ao elo uma demonstração sem ajuda se ela trouxer evidência nova:
+ * - Regra 1 (teto diário): no máximo 1 demonstração por `${lang}:${alvo}:${skill}` em `diaReal` (só consome o par se pontuar).
+ * - Regra 2 (intervalo crescente): a mesma frase exata (`frase:${lang}:...`) ou o mesmo alvo sem frase (`alvo:${lang}:${alvo}:${skill}`)
+ *   só volta a contar após `INTERVALOS_ELO` (1, 3, 7, 14, 30 dias reais). `base` inicializa saves antigos sem rebaixar ninguém.
+ */
+export function somarAoElo(hero: { elo?: EloHero }, input: SomarAoEloInput): boolean {
+  if (!(input.delta > 0) || !Number.isFinite(input.delta)) return false
+  const lang = input.lang.trim().toLowerCase()
+  const alvo = input.alvo.normalize('NFC').trim().toLowerCase()
+  const diaReal = input.diaReal.trim()
+  if (!lang || !alvo || FORBIDDEN_KEYS.has(lang) || parseDiaUtc(diaReal) === null) return false
+
+  const chavePar = `${lang}:${alvo}:${input.skill}`
+  const fraseNorm = input.frase ? normalizarFraseElo(input.frase) : ''
+  const chaveRep = fraseNorm ? `frase:${lang}:${fraseNorm}` : `alvo:${lang}:${alvo}:${input.skill}`
+
+  const existente = hero.elo
+  const diaAnterior = existente?.dia && parseDiaUtc(existente.dia.trim()) !== null ? existente.dia.trim() : undefined
+  const diffDia = diaAnterior ? diasEntre(diaAnterior, diaReal) : null
+
+  // Regra 1: teto diário por par (também respeita `cenas` legado do PR #197 no mesmo dia e não reseta se o relógio voltar).
+  if (diffDia !== null && diffDia <= 0) {
+    if (existente?.pares?.includes(chavePar) || bloqueadoPorCenaLegada(existente?.cenas, lang, alvo)) {
+      return false
+    }
+  }
+
+  // Regra 2: intervalo crescente em dias reais (diff < 0 nunca pontua).
+  const reg = existente?.frases?.[chaveRep]
+  if (reg) {
+    const diff = diasEntre(reg.dia, diaReal)
+    if (diff === null || diff < intervaloEloDias(reg.vezes)) return false
+  }
+
   const elo = (hero.elo ??= { pontos: {} })
-  if (elo.dia !== diaReal) { elo.dia = diaReal; elo.cenas = [] }
-  const chave = `${l}:${cena}`
-  if (elo.cenas!.includes(chave)) return false
-  elo.cenas!.push(chave)
-  elo.pontos[l] = (typeof elo.pontos[l] === 'number' ? elo.pontos[l] : base) + delta
+  const diaEfetivo = diffDia !== null && diffDia < 0 && diaAnterior ? diaAnterior : diaReal
+  if (!diaAnterior || (diffDia !== null && diffDia > 0)) {
+    elo.dia = diaReal
+    elo.pares = [chavePar]
+    delete elo.cenas
+  } else {
+    elo.dia = diaAnterior
+    ;(elo.pares ??= []).push(chavePar)
+  }
+
+  const prevVezes = elo.frases?.[chaveRep]?.vezes ?? 0
+  ;(elo.frases ??= {})[chaveRep] = { dia: diaEfetivo, vezes: prevVezes + 1 }
+
+  const baseSeguro = Number.isFinite(input.base) && input.base > 0 ? input.base : 0
+  const atual = Object.hasOwn(elo.pontos, lang) && typeof elo.pontos[lang] === 'number' && Number.isFinite(elo.pontos[lang]) && elo.pontos[lang] >= 0
+    ? elo.pontos[lang]
+    : baseSeguro
+  elo.pontos[lang] = round2(atual + input.delta)
   return true
 }
 
