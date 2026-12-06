@@ -8,6 +8,7 @@ import {
   questEvidence,
   challengeById,
   cityChallenges,
+  cityDestinations,
   computePedagogicalReward,
 } from './pedagogia-bridge.ts'
 import { formatForecastDots, renderEvidenceCard, renderForecastCard, renderSessionEvidenceSummary } from './missao.ts'
@@ -110,4 +111,44 @@ it('o cartão usa o mesmo contrato do núcleo e não promete iniciar corrida ant
   expect(html).not.toContain('data-missao-action="start"')
   expect(renderForecastCard({ challenge: corrida, level: 'B1', lexicon: freiburg.lexicon, reason: 'interesse', highlighted: false, doneFlags: ['devolvido', 'padaria', 'reencontro'] })).toContain('data-missao-action="start"')
   expect(cityChallenges('freiburg')).toBe(freiburg.challenges)
+})
+
+it('desafio concluído oferece Ver evidências e ir para a próxima missão pendente (sem reempurrar o barco)', () => {
+  const html = renderForecastCard({
+    challenge: DESAFIO_BARCO,
+    level: 'A2',
+    lexicon: freiburg.lexicon,
+    reason: 'interesse',
+    highlighted: false,
+    allChallenges: cityChallenges('freiburg'),
+    doneFlags: ['devolvido'],
+    cityName: freiburg.name,
+    destinations: cityDestinations('freiburg'),
+  })
+  expect(html).toContain('✓ O barquinho da Lena')
+  expect(html).toContain('data-missao-action="evidence"')
+  expect(html).toContain('Ver evidências')
+  expect(html).toContain('Próxima: Padaria da Frau Hug')
+  expect(html).not.toContain('data-missao-action="start"')
+})
+
+it('quando todas as missões da cidade terminam, mostra conclusão e oferece estação/Strasbourg, evidências e nova visita', () => {
+  const html = renderForecastCard({
+    challenge: challengeById('corrida-baechle')!,
+    level: 'A2',
+    lexicon: freiburg.lexicon,
+    reason: 'interesse',
+    highlighted: false,
+    allChallenges: cityChallenges('freiburg'),
+    doneFlags: ['devolvido', 'padaria', 'venceu'],
+    cityName: freiburg.name,
+    destinations: cityDestinations('freiburg'),
+  })
+  expect(html).toContain('Todas as missões de Freiburg concluídas!')
+  expect(html).toContain('data-missao-action="station"')
+  expect(html).toContain('Strasbourg')
+  expect(html).toContain('data-missao-action="evidence"')
+  expect(html).toContain('data-missao-action="new-visit"')
+  expect(html).toContain('Explorar livremente')
+  expect(html).not.toContain('data-missao-action="start"')
 })
