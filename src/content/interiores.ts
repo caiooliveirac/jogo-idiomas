@@ -153,8 +153,8 @@ export const padariaHugInterior: InteriorDef = {
             },
             {
               if: 'pao:gemessen',
-              textDe: 'Seit Doktor Lenz das alte Maß geprüft hat, duftet das Brot in der Bäckerei doppelt so gut: zwanzig frische Laugenstangen ziehen gerade aus der Hitze.',
-              textPt: 'Desde que o Doutor Lenz conferiu a medida antiga, o pão na padaria cheira o dobro melhor: vinte Laugenstangen frescas estão saindo agora do calor.',
+              textDe: 'Seit Doktor Lenz das alte Maß geprüft hat, duftet das Brot in der Bäckerei doppelt so gut: zwanzig frische Laugenstangen kommen gerade aus dem Ofen.',
+              textPt: 'Desde que o Doutor Lenz conferiu a medida antiga, o pão na padaria cheira o dobro melhor: vinte Laugenstangen frescas estão saindo agora do forno.',
               notePt: 'O boato do mercado acabou, e o forno a lenha trabalha a todo vapor.',
             },
             {
@@ -219,8 +219,8 @@ export const padariaHugInterior: InteriorDef = {
             },
             {
               if: 'hug:stammkunde',
-              textDe: 'Tagespreis für Stammkunden: Brot 3,20 €, Laugenstange 1,20 €, süßer Nusszopf 2,20 € — bitte Beutel mitbringen oder eine Tüte nehmen. Danke, tschüss!',
-              textPt: 'Preço do dia para clientes fiéis: pão 3,20 €, Laugenstange 1,20 €, Nusszopf doce 2,20 € — traga sua sacola ou leve um saquinho. Obrigada, tchau!',
+              textDe: 'Tagespreis für Stammkunden: Brot 3,20 €, Laugenstange 1,20 €, süßer Nusszopf 2,30 € — bitte Beutel mitbringen oder eine Tüte nehmen. Danke, tschüss!',
+              textPt: 'Preço do dia para clientes fiéis: pão 3,20 €, Laugenstange 1,20 €, Nusszopf doce 2,30 € — traga sua sacola ou leve um saquinho. Obrigada, tchau!',
               notePt: 'Na lousa, Frau Hug marcou com giz o lembrete de trazer sacola reutilizável.',
             },
             {
@@ -861,7 +861,7 @@ export const werkstattSommerInterior: InteriorDef = {
           variants: [
             {
               if: 'boot:fertig',
-              textDe: 'Dein Boot ist fertig: sauber gemessen, gesägt und gemalt! Wenn du noch einmal eine Uhr reparieren oder Werkzeug putzen willst, komm nachmittags vorbei.',
+              textDe: 'Ihr Boot ist fertig: sauber gemessen, gesägt und angemalt! Wenn Sie noch einmal eine Uhr reparieren oder Werkzeug putzen wollen, kommen Sie nachmittags vorbei.',
               textPt: 'Seu barco está pronto: medido, serrado e pintado com capricho! Se quiser consertar um relógio ou limpar ferramenta mais uma vez, passe aqui à tarde.',
               notePt: 'Frau Sommer guarda um raro sorriso de aprovação ao olhar o acabamento da madeira.',
             },
@@ -917,8 +917,8 @@ export const stadtarchivInterior: InteriorDef = {
             },
             {
               if: 'pista:schieber',
-              textDe: 'Wasserplan im Archiv: Jeder Schieber im Bächle lässt sich aufmachen, wenn man das Wasser putzen will. Vorsicht: Wer den Schieber zu schnell aufmacht, lässt kleine Boote drüben bis ans Gitter treiben — ganz ohne Schubsen!',
-              textPt: 'Planta das águas no arquivo: cada comporta do Bächle pode ser aberta quando se quer limpar a água. Cuidado: quem abre a comporta rápido demais faz barquinhos irem parar ali do outro lado, até a grade — sem ninguém empurrar!',
+              textDe: 'Wasserplan im Archiv: Jeder Schieber im Bächle lässt sich aufmachen, wenn man das Bächle putzen will. Vorsicht: Wer den Schieber zu schnell aufmacht, lässt kleine Boote drüben bis ans Gitter treiben — ganz ohne Schubsen!',
+              textPt: 'Planta das águas no arquivo: cada comporta do Bächle pode ser aberta quando se quer limpar o Bächle. Cuidado: quem abre a comporta rápido demais faz barquinhos irem parar ali do outro lado, até a grade — sem ninguém empurrar!',
               notePt: 'O mapa explica por que o barco da Lena disparou sozinho na correnteza.',
             },
             {
@@ -1050,14 +1050,14 @@ export const quartoHeroiInterior: InteriorDef = {
             },
             {
               if: 'mosaik:c2',
-              textDe: 'Runde mit Jonas: Drei Bilder aus Steinen im Boden gefunden — Schlüssel, Buch und Traube. Die runden Steine kommen aus dem Rhein. Wir haben das Rätsel gewonnen!',
-              textPt: 'Ronda com o Jonas: Achei três figuras de pedras no chão — chave, livro e cacho de uva. As pedras redondas vêm do Reno. Ganhamos a adivinha!',
+              textDe: 'Runde mit Jonas: Drei Bilder aus Steinen im Boden gefunden — Schlüssel, Buch und Traube. Die runden Steine kommen aus dem Rhein. Wir haben das Rätsel gelöst und gewonnen!',
+              textPt: 'Ronda com o Jonas: Achei três figuras de pedras no chão — chave, livro e cacho de uva. As pedras redondas vêm do Reno. Resolvemos a adivinha e ganhamos!',
               notePt: 'O seixo do Reno que o Jonas deu repousa ao lado do caderno, lembrando os mosaicos diante das lojas.',
             },
             {
               if: 'kroko:gesehen',
-              textDe: 'Notiz vom Kanal: Hinter dem Martinstor hängt am Gitter ein Schild: „Bitte nicht füttern!“ Das Krokodil ist aus Stein und beißt keinen Zahn weit — aber der Trick von Jonas war richtig gut.',
-              textPt: 'Nota do canal: Depois do Martinstor há uma placa na grade: "Por favor, não alimente!" O crocodilo é de pedra e não morde nem um dente — mas o truque do Jonas foi muito bom.',
+              textDe: 'Notiz vom Kanal: Hinter dem Martinstor hängt am Gitter ein Schild: „Bitte nicht füttern!“ Das Krokodil ist aus Stein und beißt nicht — aber der Trick von Jonas war richtig gut.',
+              textPt: 'Nota do canal: Depois do Martinstor há uma placa na grade: "Por favor, não alimente!" O crocodilo é de pedra e não morde — mas o truque do Jonas foi muito bom.',
               notePt: 'A foto do crocodilo de pedra da Fischerau está presa entre as folhas do caderno.',
             },
             {
@@ -1141,8 +1141,8 @@ export const quartoHeroiInterior: InteriorDef = {
             },
             {
               if: 'hug:stempel',
-              textDe: 'Danke, dass du unsere Ehre beim Brot gerettet hast! Für dich liegt morgens immer eine süße Laugenstange oder ein Nusszopf im Beutel bereit — wir können uns gern duzen. Tschüss! — Frau Hug',
-              textPt: 'Obrigada por salvar a nossa honra com o pão! De manhã sempre deixo uma Laugenstange doce ou um Nusszopf na sacola para você — podemos nos tratar por "du". Tchau! — Frau Hug',
+              textDe: 'Danke, dass du unsere Ehre beim Brot gerettet hast! Für dich liegt morgens immer eine frische Laugenstange oder ein Nusszopf im Beutel bereit — wir können uns gern duzen. Tschüss! — Frau Hug',
+              textPt: 'Obrigada por salvar a nossa honra com o pão! De manhã sempre deixo uma Laugenstange fresquinha ou um Nusszopf na sacola para você — podemos nos tratar por "du". Tchau! — Frau Hug',
               notePt: 'Cartão da padaria com um carimbo de Brezel no canto inferior.',
             },
             {
@@ -1183,8 +1183,8 @@ export const quartoHeroiInterior: InteriorDef = {
             },
             {
               if: 'mia:c1',
-              textDe: 'Mein Boot heißt Freitag! Papa sagt, das grüne ist meins und das rote ist deins — oder umgekehrt! Beim nächsten Rennen am Bächle will ich gewinnen, und bring einen Apfel oder eine Birne mit! — Mia',
-              textPt: 'Meu barco se chama Freitag! O papai diz que o verde é meu e o vermelho é seu — ou ao contrário! Na próxima corrida no Bächle quero ganhar, e traga uma maçã ou uma pera! — Mia',
+              textDe: 'Mein Boot heißt Freitag! Papa sagt, mein Boot ist schneller als deins! Beim nächsten Rennen am Bächle will ich gewinnen, und bring einen Apfel oder eine Birne mit! — Mia',
+              textPt: 'Meu barco se chama Freitag! O papai diz que o meu barco é mais rápido que o seu! Na próxima corrida no Bächle quero ganhar, e traga uma maçã ou uma pera! — Mia',
               notePt: 'Bilhete desenhado a lápis de cor pela Mia, com dois barquinhos na margem.',
             },
           ],
