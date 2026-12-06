@@ -141,3 +141,30 @@ export async function marco(nome: string, x: number, z: number, w: number, d: nu
   wrap.position.set(x, 0, z)
   return wrap
 }
+
+/** Casa do kit numa vaga do casario: gira para a frente, escala por igual para caber na vaga,
+ * alinha a fachada com a frente da caixa (para a fileira ficar reta) e espelha às vezes. */
+export async function casaNaVaga(v: { modelo: string; x: number; z: number; largura: number; profundidade: number; frente: '+x' | '-x' | '+z' | '-z'; espelho: boolean }, giro: number): Promise<THREE.Group | null> {
+  const g = await carregar(v.modelo)
+  if (!g) return null
+  const o = g.scene.clone(true)
+  prepara(o)
+  o.rotation.y = giro
+  const wrap = new THREE.Group()
+  wrap.add(o)
+  wrap.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(wrap)
+  const s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3())
+  const aoLongoX = v.frente === '+z' || v.frente === '-z'
+  const ao = aoLongoX ? s.x : s.z, fundo = aoLongoX ? s.z : s.x
+  const k = Math.min(v.largura / (ao || 1), v.profundidade / (fundo || 1))
+  o.position.set(-c.x, -box.min.y, -c.z)
+  const inner = new THREE.Group(); inner.add(o)
+  inner.scale.setScalar(k)
+  if (v.espelho) { if (aoLongoX) inner.scale.x *= -1; else inner.scale.z *= -1 }
+  const recuo = (v.profundidade - fundo * k) / 2
+  const sinal = v.frente[0] === '+' ? 1 : -1
+  const out = new THREE.Group(); out.add(inner)
+  out.position.set(v.x + (aoLongoX ? 0 : sinal * recuo), 0, v.z + (aoLongoX ? sinal * recuo : 0))
+  return out
+}

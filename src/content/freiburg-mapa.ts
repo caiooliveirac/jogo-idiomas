@@ -8,6 +8,8 @@ const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
 
 export const freiburgMapa: MapData = {
   bounds: { minX: -34, maxX: 34, minZ: -27, maxZ: 28 },
+  // Casario pintado (Tripo, conceito do vault arte/casas/): enche as casas comuns em fileira geminada
+  kitCasas: ['casa1', 'casa2', 'casa3', 'casa4', 'casa5', 'casa6'],
   ground: '#cdbb9c',
   boxes: [
     // Münster: nave, torre oeste, coro

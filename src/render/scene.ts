@@ -13,7 +13,8 @@ import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
 import { carregarLena } from './lena.ts'
 import { streetCamera } from './camera.ts'
-import { ator, marco, objeto, ritmoNatural, type Ator } from './modelo.ts'
+import { ator, casaNaVaga, marco, objeto, ritmoNatural, type Ator } from './modelo.ts'
+import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
 
 /** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
@@ -314,9 +315,11 @@ export function createView(
   const buildings: THREE.Mesh[] = []
   // grupos desenhados por prédio, para o modelo pintado esconder o desenho simples quando chegar
   const desenhoPorNome = new Map<string, THREE.Group[]>()
+  const desenhoPorCaixa = new Map<object, THREE.Group>()
   for (const o of map.boxes) {
     const height = wallHeight(o)
     const g = new THREE.Group()
+    desenhoPorCaixa.set(o, g)
     const dono = o.parteDe ?? o.name
     if (dono) desenhoPorNome.set(dono, [...(desenhoPorNome.get(dono) ?? []), g])
     if (o.kind === 'barraca') {
@@ -417,6 +420,17 @@ export function createView(
       if (!m) return
       for (const grupo of desenhoPorNome.get(o.name!) ?? []) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
       scene.add(m)
+    })
+  }
+
+  // Casario do kit: a caixa simples só some quando TODAS as casas da fileira chegaram
+  const porCaixa = new Map<object, ReturnType<typeof casario>>()
+  for (const v of casario(map)) porCaixa.set(v.box, [...(porCaixa.get(v.box) ?? []), v])
+  for (const [caixa, vagas] of porCaixa) {
+    void Promise.all(vagas.map(v => casaNaVaga(v, giroPara(v.frente)))).then(casas => {
+      if (casas.some(c => !c)) return
+      desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+      for (const c of casas) scene.add(c!)
     })
   }
 
