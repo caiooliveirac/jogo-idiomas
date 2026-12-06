@@ -17,7 +17,7 @@ Princípios **#8, #10 e #11** (raiz: [`docs/constituicao.md`](../constituicao.md
 - **Testes automatizados por padrão:** alcançabilidade, persistência, alternativas, evidências pedagógicas, desempenho, pureza e orçamento (`npm run check && npm run build`).
 - **Julgamento humano nos marcos:** vídeo/capturas só em marcos visuais humanos (nunca em todo PR); sem abrir navegador no servidor para "olhar tela". O dono julga diversão, arte e ergonomia no preview; longe da tela, avançar sistemas e conteúdo testáveis.
 - **Entrega real:** doc, contrato ou teste isolado **não** é entrega jogável — exigir integração e efeito observável.
-- **Governança:** respeitar `sem-merge` e publicação deliberada (`jogo-publicar` só após aprovação); registrar decisões no Obsidian (ou [`docs/vault-patch.md`](../vault-patch.md)) e Claude Mem.
+- **Governança:** check verde → merge → produção automática (`AGENTS.md`); registrar decisões no Obsidian (ou [`docs/vault-patch.md`](../vault-patch.md)) e Claude Mem.
 
 ## Verificação
 - `npm run validar` garante zero API paga em `src/` (`validar-conteudo.test.ts › fronteira: src/content/ é puro (sem DOM/rede) e nenhum arquivo em src/ chama APIs pagas`).

@@ -1,0 +1,13 @@
+[Unit]
+Description=Jogo de idiomas: publica a main (puxado pelo magalu)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Environment=HOME=/home/ubuntu
+ExecStart=/var/www/jogo/auto-publicar.sh
+TimeoutStartSec=40min
+Nice=10
+MemoryMax=3G
