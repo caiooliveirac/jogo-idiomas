@@ -311,6 +311,8 @@ export interface HudPedagogyHooks {
 
 export interface Hud {
   update(g: Game, view: View): void
+  /** tecla durante a conversa (1–9 resposta, R repetir, V devagar, T tradução, Enter escrever): true se usou */
+  teclaDialogo(key: string): boolean
   syncInitialChallenges(g: Game): void
 }
 
@@ -537,6 +539,22 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   return {
+    teclaDialogo(key) {
+      const box = $('#dialogo')
+      if (box.hidden) return false
+      const k = key.toLowerCase()
+      const clicar = (sel: string) => { const b = box.querySelector<HTMLButtonElement>(sel); if (!b || b.disabled) return false; b.click(); return true }
+      if (/^[1-9]$/.test(k)) return clicar(`.escolha[data-c="${Number(k) - 1}"]`)
+      if (k === 'r') return clicar('[data-h="repeat"]')
+      if (k === 'v') return clicar('[data-h="slow"]')
+      if (k === 't') {
+        const gl = [...box.querySelectorAll<HTMLButtonElement>('.glosa')].filter(b => !b.hidden)
+        gl.forEach(b => b.click())
+        return gl.length > 0
+      }
+      if (k === 'enter') { const i = box.querySelector<HTMLInputElement>('.livre input'); i?.focus(); return Boolean(i) }
+      return false
+    },
     syncInitialChallenges(g) {
       seenChallenges.clear()
       for (const id of completedChallengeIds(g.city.id, g.state.flags)) seenChallenges.add(id)
