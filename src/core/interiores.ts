@@ -117,6 +117,8 @@ export interface InteriorFixtureDef {
   interactAt?: Vec
   interactRadius?: number
   interaction?: InteriorInteraction
+  /** Peça pintada em public/modelos/<modelo>.glb (ex.: 'interior/ofi_bancada'); o volume continua o do sólido. */
+  modelo?: string
 }
 
 export interface InteriorNpcWorkDef {

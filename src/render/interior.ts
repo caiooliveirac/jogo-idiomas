@@ -10,7 +10,7 @@ import type { NpcDef, Vec } from '../core/types.ts'
 import { elenco, type Papel } from '../content/elenco.ts'
 import { animador, type Animar } from './animador.ts'
 import { streetCamera } from './camera.ts'
-import { ator, objeto, type Ator } from './modelo.ts'
+import { ator, marco, objeto, type Ator } from './modelo.ts'
 import { person } from './person.ts'
 
 export type FixtureKind = 'balcao' | 'estante' | 'vitrine' | 'mesa' | 'forno' | 'quadro'
@@ -59,6 +59,8 @@ export interface InteriorFixture {
   text?: string
   color?: string
   collides?: boolean
+  /** Peça pintada (public/modelos/<modelo>.glb) no lugar do desenho procedural. */
+  modelo?: string
 }
 
 export interface InteriorNpcWorkConfig {
@@ -1181,6 +1183,16 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     }
 
     root.add(fg)
+    if (fixture.modelo) {
+      // peça pintada (Tripo, frente +x): gira para a frente do móvel (+z local) e cabe no sólido;
+      // o desenho procedural some quando ela chega e continua servindo de toque e colisão
+      void marco(fixture.modelo, s.x, s.z, s.w, s.d, yaw - Math.PI / 2).then(m => {
+        if (disposed || !m) return
+        fg.traverse(o => { if ((o as THREE.Mesh).isMesh) o.visible = false })
+        m.traverse(o => { const mm = o as THREE.Mesh; if (mm.isMesh) { mm.castShadow = true; mm.receiveShadow = true } })
+        root.add(m)
+      })
+    }
   }
 
   // Carregamento assíncrono dos modelos pintados de pães (hug_brezel + baker_basket), com fallback instantâneo
@@ -1577,6 +1589,7 @@ function normalizeFixture(raw: unknown, idx: number): InteriorFixture | null {
     text: asString(raw.text) ?? asString(raw.caption) ?? asString(raw.sign) ?? asString(raw.label),
     color: asString(raw.color),
     collides: typeof raw.collides === 'boolean' ? raw.collides : typeof raw.solid === 'boolean' ? raw.solid : undefined,
+    modelo: asString(raw.modelo),
   }
 }
 
