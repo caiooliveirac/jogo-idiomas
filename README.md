@@ -4,7 +4,10 @@ RPG single-player de exploração e aprendizado de idiomas. Primeira cidade: Fre
 
 - **Jogar:** https://idiomas.mnrs.com.br/jogo/ (celular e desktop)
 - **Wiki/decisões:** vault Obsidian `~/Idiomas/Idiomas` (no Mac do Caio) — `00 Decisões travadas`, `01 Pendentes do Caio`, `handoffs/`.
+- **Direção do jogo:** [`docs/direcao.md`](docs/direcao.md) — as 12 regras de produto, status e ordem das próximas entregas.
 - **Pedagogia:** [`docs/pedagogia.md`](docs/pedagogia.md) — constituição pedagógica, contrato de desafios, vocabulário único e inventário.
+- **Vault fora do Mac:** [`docs/vault-patch.md`](docs/vault-patch.md) — o que falta copiar para o Obsidian (decisões e pendências do Caio).
+- `docs/missoes/` e `docs/evidencias/`: relatórios e logs dos agentes por issue (histórico, não regra).
 
 ```bash
 npm install

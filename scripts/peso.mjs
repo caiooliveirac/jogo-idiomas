@@ -8,6 +8,7 @@ const vault = join(homedir(), 'Idiomas/Idiomas')
 const KB = 1024
 const rules = [
   ['CLAUDE.md', 1 * KB],
+  ['docs/direcao.md', 3.5 * KB], ['docs/pedagogia.md', 4 * KB], ['docs/vault-patch.md', 4 * KB],
   ...readdirSync('.claude/skills').map(d => [`.claude/skills/${d}/SKILL.md`, 2.5 * KB]),
   [join(vault, '00-decisoes.md'), 2.6 * KB],
   [join(vault, '01-pendentes.md'), 3 * KB],
@@ -28,7 +29,7 @@ for (const [file, max] of rules) {
   const name = file.replace(vault + '/', 'vault/')
   // skill: só a descrição carrega sempre; o corpo entra quando a skill é usada (jogo-sessao é usada sempre)
   if (name.includes('.claude/skills/') && !name.includes('-sessao/')) sessionLoad += Buffer.byteLength(readFileSync(file, 'utf8').match(/^description:.*$/m)?.[0] ?? '')
-  else if (!/^vault\/(codigo|specs)|inicio|gdd/.test(name)) sessionLoad += size
+  else if (!/^vault\/(codigo|specs)|inicio|gdd|^docs\//.test(name)) sessionLoad += size
   if (size > max) { bad++; console.log(`ACIMA  ${name}: ${size} B (limite ${max})`) }
 }
 console.log(`peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): ${(sessionLoad / KB).toFixed(1)} KB ≈ ${Math.round(sessionLoad / 3.5)} tokens`)
