@@ -715,7 +715,16 @@ export const quartoHeroiInterior: InteriorDef = {
     {
       id: 'quarto-elos', label: 'Prateleira dos elos', kind: 'quadro', x: 0.2, z: 2.25, w: 1.8, d: 0.3, bottom: 1.0, top: 1.5, solid: false,
       modelo: 'interior/quarto_elos', stock: 'nenhum', interactAt: { x: 0.2, z: 1.3 }, interactRadius: 1.3,
-      interaction: { kind: 'inspect', id: 'quarto-elos', actionLabel: 'Ver os troféus dos elos', payload: { title: 'Elos', subtitle: 'Ferro → Desafiante', textPt: 'Ferro, bronze, prata, ouro, platina, diamante, mestre, grão-mestre, desafiante. Cada troféu acende quando a evidência do seu alemão chega lá — e nunca apaga.', notePt: 'Regra em specs/elos-e-conquistas: só evidência sobe, nada cai, nada tranca.' } },
+      interaction: { kind: 'inspect', id: 'quarto-elos', actionLabel: 'Ver os troféus dos elos', payload: { title: 'Elos', subtitle: 'Ferro → Desafiante', textPt: 'Ferro, bronze, prata, ouro, platina, diamante, mestre, grão-mestre, desafiante. Cada troféu acende quando a evidência do seu alemão chega lá — e nunca apaga.', notePt: 'Regra em specs/elos-e-conquistas: só evidência sobe, nada cai, nada tranca.', variants: [
+        { if: 'elo:de:desafiante', textPt: 'Troféus acesos: Ferro, Bronze, Prata, Ouro, Platina, Diamante, Mestre, Grão-Mestre, Desafiante. Todos acesos. Não há ninguém para vencer: só a sua estrada.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+        { if: 'elo:de:grao-mestre', textPt: 'Troféus acesos: Ferro, Bronze, Prata, Ouro, Platina, Diamante, Mestre, Grão-Mestre. O próximo é Desafiante: ele acende quando o seu alemão mostrar mais, sem ajuda.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+        { if: 'elo:de:mestre', textPt: 'Troféus acesos: Ferro, Bronze, Prata, Ouro, Platina, Diamante, Mestre. O próximo é Grão-Mestre: ele acende quando o seu alemão mostrar mais, sem ajuda.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+        { if: 'elo:de:diamante', textPt: 'Troféus acesos: Ferro, Bronze, Prata, Ouro, Platina, Diamante. O próximo é Mestre: ele acende quando o seu alemão mostrar mais, sem ajuda.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+        { if: 'elo:de:platina', textPt: 'Troféus acesos: Ferro, Bronze, Prata, Ouro, Platina. O próximo é Diamante: ele acende quando o seu alemão mostrar mais, sem ajuda.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+        { if: 'elo:de:ouro', textPt: 'Troféus acesos: Ferro, Bronze, Prata, Ouro. O próximo é Platina: ele acende quando o seu alemão mostrar mais, sem ajuda.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+        { if: 'elo:de:prata', textPt: 'Troféus acesos: Ferro, Bronze, Prata. O próximo é Ouro: ele acende quando o seu alemão mostrar mais, sem ajuda.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+        { if: 'elo:de:bronze', textPt: 'Troféus acesos: Ferro, Bronze. O próximo é Prata: ele acende quando o seu alemão mostrar mais, sem ajuda.', notePt: 'Elo é estimativa do jogo, não certificado. Nunca cai.' },
+      ] } },
     },
     {
       id: 'quarto-medalhas', label: 'Vitrine de medalhas', kind: 'vitrine', x: 2.35, z: -0.2, w: 0.5, d: 1.3, bottom: 0, top: 1.4, solid: true,

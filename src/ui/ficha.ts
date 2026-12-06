@@ -3,6 +3,7 @@
 // perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
 import { has, type Game } from '../core/game.ts'
 import { lerCaderno, type FioVisto } from '../core/caderno.ts'
+import { ELO_NOME, eloDe, pontosDemonstrados, proximoElo } from '../core/elos.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
 import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
 import {
@@ -50,7 +51,13 @@ function renderItemProvenance(entries?: readonly ItemProvenance[]): string {
 /** Caderno de viagem: fios do enredo abertos (próximo passo), listas da praça e o que já foi fechado. */
 export function renderCadernoHtml(g: Game): string {
   const fios = g.city.fios ? lerCaderno(g.city.fios, c => has(g.state, c)) : []
-  if (!fios.length) return ''
+  const pontos = pontosDemonstrados(g.state.profile, g.city.lang)
+  const prox = proximoElo(pontos)
+  const idioma = g.city.lang === 'fr' ? 'francês' : g.city.lang === 'de' ? 'alemão' : g.city.lang
+  const medalhas = (g.rpg.medalhas ?? []).filter(m => g.state.hero.collection.includes(`medalha-${m.id}`))
+  const elo = `<p class="caderno-elo"><b>Elo de ${esc(idioma)}: ${esc(ELO_NOME[eloDe(pontos)])}</b> <small>${pontos.toFixed(1).replace('.', ',')} de evidência sem ajuda${prox ? ` · ${esc(ELO_NOME[prox.elo])} em ${String(prox.faltam).replace('.', ',')}` : ''} · estimativa do jogo, não certificado; nunca cai</small></p>`
+    + (medalhas.length ? `<p class="caderno-medalhas">${medalhas.map(m => `<span title="${esc(m.pt)}">🏅 ${esc(m.nome)}</span>`).join(' ')}</p>` : '')
+  if (!fios.length) return `<section class="caderno" aria-label="Caderno de viagem"><h3>Caderno de viagem</h3>${elo}</section>`
   const passo = (f: FioVisto) => {
     const e = f.atual!
     const badge = e.hoje ? ' <span class="fio-hoje">hoje</span>' : e.espera ? ' <span class="fio-espera">outro dia</span>' : ''
@@ -66,6 +73,7 @@ export function renderCadernoHtml(g: Game): string {
   const fechados = fios.filter(f => f.fechado && !f.paralelo)
   return `<section class="caderno" aria-label="Caderno de viagem">
     <h3>Caderno de viagem <small>fios abertos ao mesmo tempo, nenhum obrigatório</small></h3>
+    ${elo}
     ${abertos.length ? `<ul class="fios">${abertos.map(passo).join('')}</ul>` : '<p class="hint">Nenhum fio aberto agora: converse com quem está na praça.</p>'}
     ${listas.map(lista).join('')}
     ${fechados.length ? `<p class="hint">Fechados: ${fechados.map(f => `✓ ${esc(f.titulo)}`).join(' · ')}</p>` : ''}

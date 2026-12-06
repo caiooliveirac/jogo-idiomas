@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest'
+import { ELO_PISO, eloDe, flagDeElo, proximoElo } from './elos.ts'
+import { choose, newGame, sayFree, step, visibleChoices } from './game.ts'
+import { freiburg } from '../content/freiburg.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { rpg } from '../content/rpg.ts'
+import { emptyLangProfile } from './pedagogia.ts'
+import { renderCadernoHtml } from '../ui/ficha.ts'
+
+describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
+  it('elo por pontos de evidência, do Ferro ao Desafiante, com o próximo marco', () => {
+    expect(eloDe(0)).toBe('ferro')
+    expect(eloDe(ELO_PISO.prata)).toBe('prata')
+    expect(eloDe(ELO_PISO.desafiante + 50)).toBe('desafiante')
+    expect(proximoElo(9)).toEqual({ elo: 'ouro', faltam: 6 })
+    expect(proximoElo(500)).toBeNull()
+  })
+
+  it('flags virtuais: elo acumulado por idioma e medalha na coleção', () => {
+    const profile = { de: { ...emptyLangProfile(), leitura: { demonstrado: 5, exposicao: 9, ultimo: 0 }, fala: { demonstrado: 4, exposicao: 4, ultimo: 0 } } }
+    const hero = { collection: ['medalha-du'] }
+    expect(flagDeElo({ profile, hero }, 'elo:de:bronze')).toBe(true)
+    expect(flagDeElo({ profile, hero }, 'elo:de:prata')).toBe(true)
+    expect(flagDeElo({ profile, hero }, 'elo:de:ouro')).toBe(false)
+    expect(flagDeElo({ profile, hero }, 'elo:fr:bronze')).toBe(false)
+    expect(flagDeElo({ profile, hero }, 'medalha:du')).toBe(true)
+    expect(flagDeElo({ profile, hero }, 'medalha:rhein')).toBe(false)
+    expect(flagDeElo({ profile, hero }, 'pao:boato')).toBeUndefined()
+  })
+
+  it('medalha chega de surpresa quando o feito acontece, e o caderno mostra elo e medalhas', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 9, 9, 0).getTime() }, rpg)
+    g.state.flags.push('joris:abschied', 'ana:c1', 'ana:weg')
+    const ana = freiburg.npcs.find(n => n.id === 'ana')!
+    g.state.player = { x: ana.at.x + 1, z: ana.at.z }
+    for (let i = 0; i < 5 && !g.state.node; i++) step(g, 1 / 30)
+    expect(g.state.node).toBe('ana_c2')
+    expect(g.state.hero.collection).not.toContain('medalha-gastgeber')
+    choose(g, visibleChoices(g).find(c => c.de.startsWith('Wer ins Bächle'))!)
+    expect(g.state.hero.collection).toContain('medalha-gastgeber')
+    expect(g.state.events.some(e => e.kind === 'collect' && e.text.includes('Gastgeber'))).toBe(true)
+    const html = renderCadernoHtml(g)
+    expect(html).toContain('Elo de alemão: Ferro')
+    expect(html).toContain('Gastgeber')
+    expect(html).not.toContain('Das Du') // medalha ainda não ganha nunca aparece
+  })
+
+  it('o elo sobe só com evidência própria e avisa quando muda', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 9, 9, 0).getTime() }, rpg)
+    g.state.profile.de = { ...emptyLangProfile(), leitura: { demonstrado: 2.95, exposicao: 3, ultimo: 0 } }
+    const hug = freiburg.npcs.find(n => n.id === 'hug')!
+    g.state.player = { x: hug.at.x + 1, z: hug.at.z }
+    for (let i = 0; i < 5 && !g.state.node; i++) step(g, 1 / 30)
+    const antes = eloDe(2.95)
+    expect(g.state.node).toBe('hug_oi') // cena com desafio: só ela gera evidência
+    sayFree(g, 'Ich möchte eine Brezel.', 'escrita')
+    const depois = eloDe(Object.values(g.state.profile.de).reduce((a, s) => a + s.demonstrado, 0))
+    expect(antes).toBe('ferro')
+    expect(depois).toBe('bronze') // dizer o pedido com as próprias palavras, sem ajuda, é evidência demonstrada
+    expect(g.state.events.some(e => e.kind === 'level' && e.text === 'Elo de alemão: Bronze!')).toBe(true)
+  })
+})
