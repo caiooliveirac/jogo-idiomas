@@ -12,7 +12,7 @@ import {
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
-export type { ChallengeDef, ChoiceReason, CityProgress, SavedState } from '../core/pedagogia.ts'
+export type { ChallengeDef, ChoiceReason, CityProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -232,6 +232,12 @@ export function captureMemory(
   })
   if (hasCityProgressData(clean)) mem.progresso[cityKey] = clean
   else delete mem.progresso[cityKey]
+  if (mem.world?.[cityKey]) {
+    mem.world[cityKey] = {
+      ...mem.world[cityKey],
+      flags: [...clean.flags],
+    }
+  }
 }
 
 /**
@@ -240,7 +246,12 @@ export function captureMemory(
  */
 export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const next = migrate(saveV(mem))
-  delete next.progresso[cityId.trim().toLowerCase()]
+  const key = cityId.trim().toLowerCase()
+  delete next.progresso[key]
+  if (next.world) {
+    delete next.world[key]
+    if (Object.keys(next.world).length === 0) delete next.world
+  }
   return next
 }
 
