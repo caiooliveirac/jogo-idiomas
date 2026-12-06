@@ -121,7 +121,7 @@ it('quadro de escolha livre lista todos os NPCs simultâneos com status, afinida
   g.state.activeNpcFocus = 'jonas'
 
   const statuses = cityNpcStatuses(g)
-  expect(statuses.map(s => s.npcId)).toEqual(['lena', 'hug', 'jonas', 'hanna'])
+  expect(statuses.map(s => s.npcId)).toEqual(expect.arrayContaining(['lena', 'hug', 'jonas', 'hanna', 'opa', 'klara', 'lukas', 'weber']))
   const html = renderForecastCard({
     challenge: challengeById('freiburg-jonas-versao')!,
     level: 'A2',

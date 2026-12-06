@@ -5,6 +5,7 @@ import type { Barks, CityContent, Dialog } from '../core/types.ts'
 import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
+import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 
 const A1: Dialog = {
   lena_oi: {
@@ -325,4 +326,5 @@ const freiburgBase: CityContent = {
   challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA],
 }
 
-export const freiburg: CityContent = loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson)
+const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson)
+export const freiburg: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)
