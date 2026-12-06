@@ -68,7 +68,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('hug', 'rev:oma', {
         A1: ['Meine Oma war auch immer hier.', 'Minha avó também estava sempre aqui.'],
-        A2: ['Schon meine Oma stand hier morgens an diesem Tisch.', 'Já a minha avó ficava aqui de manhã neste balcão.'],
+        A2: ['Schon meine Oma stand hier jeden Morgen.', 'Já a minha avó ficava aqui toda manhã.'],
         B1: ['Schon meine Oma hat dieses Rezept für unsere Bäckerei geschrieben.', 'Já a minha avó escreveu esta receita para a nossa padaria.'],
       }),
       ...L('hug', 'rev:bäcker', {
@@ -136,14 +136,14 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...C('hug', 'rev:oma', {
         A1: {
-          de: 'War Ihre Oma auch hier?', pt: 'Sua avó também era daqui?',
+          de: 'War Ihre Oma auch hier?', pt: 'Sua avó também ficava aqui?',
           producoes: ['War deine Oma hier?', 'Hatte Ihre Oma die Bäckerei?'],
           reply: ['Ja, meine Oma hat hier alles angefangen.', 'Sim, minha avó começou tudo aqui.'],
         },
         A2: {
-          de: 'Hat Ihre Oma diese Bäckerei geöffnet?', pt: 'Sua avó abriu esta padaria?',
+          de: 'Hat Ihre Oma diese Bäckerei eröffnet?', pt: 'Sua avó abriu esta padaria?',
           producoes: ['War das die Bäckerei Ihrer Oma?', 'Hat deine Oma hier gebacken?'],
-          reply: ['Ja, meine Oma hat diese Bäckerei vor vielen Jahren begonnen.', 'Sim, minha avó começou esta padaria há muitos anos.'],
+          reply: ['Ja, meine Oma hat diese Bäckerei vor vielen Jahren eröffnet.', 'Sim, minha avó abriu esta padaria há muitos anos.'],
         },
         B1: {
           de: 'Hat Ihre Oma diese Bäckerei damals aufgebaut?', pt: 'Sua avó montou esta padaria naquela época?',
@@ -207,7 +207,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Falls Sie Käse suchen: Herr Meier steht wie immer gleich nebenan.', 'Se estiver procurando queijo: o Herr Meier está como sempre logo ao lado.'],
       }),
       ...L('yilmaz', 'rev:zwanzig', {
-        A1: ['Zwei Äpfel kosten ein Euro zwanzig.', 'Duas maçãs custam um euro e vinte.'],
+        A1: ['Zwei Äpfel kosten einen Euro zwanzig.', 'Duas maçãs custam um euro e vinte.'],
         A2: ['Für zwei Stück macht das wie immer einen Euro zwanzig.', 'Por duas unidades dá um euro e vinte, como sempre.'],
         B1: ['Zwei Äpfel machen genau einen Euro zwanzig, das bleibt bei mir immer gleich.', 'Duas maçãs dão exatamente um euro e vinte, comigo o preço não muda.'],
       }),
@@ -291,7 +291,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...C('yilmaz', 'rev:zwanzig', {
         A1: {
-          de: 'Kostet das ein Euro zwanzig?', pt: 'Isso custa um euro e vinte?',
+          de: 'Kostet das einen Euro zwanzig?', pt: 'Isso custa um euro e vinte?',
           producoes: ['Ein Euro zwanzig?', 'Macht das zwanzig Cent?'],
           reply: ['Genau! Ein Euro zwanzig für zwei Äpfel.', 'Exatamente! Um euro e vinte por duas maçãs.'],
         },
@@ -482,7 +482,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('hoffmann', ['dia:qua', 'semana:par'], {
         A1: ['Morgens arbeite ich mit Hilfe von Mia.', 'De manhã eu trabalho com a ajuda da Mia.'],
-        A2: ['Vor der Schule gibt mir Mia oft kurz Hilfe beim Stand.', 'Antes da escola a Mia costuma me dar uma ajuda rápida na banca.'],
+        A2: ['Vor der Schule ist Mia mir oft eine kleine Hilfe am Stand.', 'Antes da escola a Mia costuma me dar uma ajuda rápida na banca.'],
         B1: ['Am Wochenende arbeitet Mia gern mit, ihre Hilfe macht mich richtig stolz.', 'No fim de semana a Mia gosta de trabalhar junto, a ajuda dela me deixa orgulhoso.'],
       }),
       ...L('hoffmann', ['dia:qui', 'semana:par'], {
@@ -553,8 +553,8 @@ function montar(n: Level): Record<string, Acrescimo> {
           reply: ['Am Anfang ja, aber sich entschuldigen hilft immer.', 'No começo sim, mas pedir desculpas sempre ajuda.'],
         },
         B1: {
-          de: 'Finden Sie auch, dass sich entschuldigen Mut braucht?', pt: 'O senhor também acha que pedir desculpas exige coragem?',
-          producoes: ['Sich zu entschuldigen ist wichtig.', 'Ich entschuldige mich gern, wenn ich irre.'],
+          de: 'Finden Sie auch, dass es Mut braucht, sich zu entschuldigen?', pt: 'O senhor também acha que pedir desculpas exige coragem?',
+          producoes: ['Sich zu entschuldigen ist wichtig.', 'Ich entschuldige mich, wenn ich mich irre.'],
           reply: ['Auf jeden Fall! Wer sich entschuldigt, zeigt echte Größe.', 'Com certeza! Quem pede desculpas mostra grandeza de verdade.'],
         },
       }),
@@ -624,8 +624,8 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('selin', ['dia:ter', 'semana:impar'], {
         A1: ['Nico fährt mit dem Fahrrad vorbei.', 'O Nico passa de bicicleta aqui perto.'],
-        A2: ['Gerade ist Nico mit seinem Fahrrad am Café gefahren.', 'Agora mesmo o Nico passou de bicicleta pelo café.'],
-        B1: ['Nico lacht mich jedes Mal an, wenn er mit dem Fahrrad direkt am Café ist.', 'O Nico sorri para mim toda vez que passa de bicicleta bem diante do café.'],
+        A2: ['Gerade kam Nico mit seinem Fahrrad am Café vorbei.', 'Agora mesmo o Nico passou de bicicleta pelo café.'],
+        B1: ['Nico lacht mich jedes Mal an, wenn er mit dem Fahrrad zum Café kommt.', 'O Nico sorri para mim toda vez que chega de bicicleta ao café.'],
       }),
       ...L('selin', ['dia:qua', 'semana:par'], {
         A1: ['Die Milch ist heute ganz frisch.', 'O leite hoje está bem fresco.'],
@@ -695,7 +695,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       ...L('nico', 'rev:kette', {
         A1: ['Die Kette läuft wieder ganz leicht!', 'A corrente está rodando bem leve de novo!'],
         A2: ['Seit Frau Sommer geholfen hat, läuft die Kette perfekt.', 'Desde que a Frau Sommer ajudou, a corrente roda perfeitamente.'],
-        B1: ['Die Kette hat seit der Werkstatt keinen einzigen Ton mehr gemacht, super!', 'A corrente não fez mais nenhum barulho desde a oficina, ótimo!'],
+        B1: ['Die Kette hat seit dem Besuch in der Werkstatt keinen einzigen Ton mehr gemacht, super!', 'A corrente não fez mais nenhum barulho desde a visita à oficina, ótimo!'],
       }),
       ...L('nico', 'rev:werkzeug', {
         A1: ['Ich habe jetzt immer Werkzeug dabei.', 'Agora eu sempre carrego ferramenta.'],
@@ -704,7 +704,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('nico', 'rev:liefern', {
         A2: ['Früher musste ich liefern, heute mache ich meinen eigenen Kaffee!', 'Antes eu tinha que fazer entregas, hoje faço o meu próprio café!'],
-        B1: ['Ich liefere jetzt keine fremden Pakete mehr, sondern bringe heißen Kaffee direkt zum Platz.', 'Agora não entrego mais pacotes dos outros, levo café quente direto para a praça.'],
+        B1: ['Ich liefere jetzt keine Brezeln mehr für Herrn Hoffmann, sondern bringe heißen Kaffee direkt zum Platz.', 'Agora não entrego mais pretzels do Herr Hoffmann, levo café quente direto para a praça.'],
       }),
       ...L('nico', 'rev:reparieren', {
         A1: ['Frau Sommer kann alles reparieren!', 'A Frau Sommer sabe consertar tudo!'],
@@ -757,7 +757,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       ...L('nico', ['dia:sex', 'semana:par'], {
         A1: ['Danke für deine Hilfe letzte Woche!', 'Valeu pela sua ajuda na semana passada!'],
         A2: ['Ohne deine Hilfe hätte ich dieses Fahrrad mit Kaffee gar nicht.', 'Sem a sua ajuda eu nem teria esta bicicleta de café.'],
-        B1: ['Ich vergesse nicht, wie viel deine Hilfe mir beim Start geholfen hat.', 'Eu não esqueço o quanto a sua ajuda me ajudou no começo.'],
+        B1: ['Ich vergesse nicht, wie viel mir deine Hilfe beim Start bedeutet hat.', 'Eu não esqueço o quanto a sua ajuda significou para mim no começo.'],
       }),
       ...L('nico', ['dia:sab', 'semana:impar'], {
         A1: ['Das Krokodil im Kanal darf niemand füttern!', 'Ninguém pode alimentar o crocodilo no canal!'],
@@ -909,7 +909,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       ...L('sommer', 'rev:holz', {
         A1: ['Das Holz hier ist sehr alt.', 'A madeira aqui é muito antiga.'],
         A2: ['Altes Holz braucht Zeit, genau wie eine alte Uhr.', 'Madeira antiga precisa de tempo, exatamente como um relógio antigo.'],
-        B1: ['Gutes Holz wirft man nie weg; mein Vorgänger Herr Vogt sah das genauso.', 'Madeira boa nunca se joga fora; meu antecessor Herr Vogt pensava igual.'],
+        B1: ['Gutes Holz wirft man nie weg; Herr Vogt sieht das genauso.', 'Madeira boa nunca se joga fora; o Herr Vogt pensa igual.'],
       }),
       ...L('sommer', 'rev:messen', {
         A1: ['Erst messen, dann arbeiten!', 'Primeiro medir, depois trabalhar!'],
@@ -927,7 +927,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Etwas Eigenes zu bauen gibt ein Gefühl, das kein neues Ding ersetzen kann.', 'Construir algo próprio dá uma sensação que nenhuma coisa nova substitui.'],
       }),
       ...L('sommer', 'rev:malen', {
-        A1: ['Am Ende malen wir das Holz.', 'No final pintamos a madeira.'],
+        A1: ['Am Ende malen wir das Holz an.', 'No final pintamos a madeira.'],
         A2: ['Vor dem Malen muss das Holz ganz trocken und sauber sein.', 'Antes de pintar a madeira precisa estar bem seca e limpa.'],
         B1: ['Schauen Sie, dieses kleine Schild habe ich gestern noch von Hand gemalt.', 'Olhe, esta plaquinha eu ainda pintei à mão ontem.'],
       }),
@@ -986,7 +986,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Mit Ihrer Hilfe schaffe ich am Samstag sogar noch eine kleine Arbeit extra.', 'Com a sua ajuda no sábado consigo terminar até um trabalhinho extra.'],
       }),
       ...L('sommer', ['dia:dom', 'semana:impar'], {
-        A1: ['Am Sonntag säge ich ganz ruhig.', 'No domingo eu serro bem calmo.'],
+        A1: ['Am Sonntag säge ich nicht.', 'No domingo eu não serro.'],
         A2: ['Am Sonntag säge ich nicht, die Nachbarn wollen Ruhe haben.', 'No domingo não serro, os vizinhos querem descansar.'],
         B1: ['Am Sonntag bleibt die Säge liegen, da arbeite ich nur an ganz ruhigen Dingen.', 'No domingo a serra fica quieta, só trabalho em coisas bem silenciosas.'],
       }),
@@ -1087,7 +1087,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Wussten Sie, dass sogar das Krokodil aus Stein am Kanal richtige Zähne hat?', 'Sabia que até o crocodilo de pedra no canal tem dentes de verdade?'],
       }),
       ...L('seidel', 'rev:beißen', {
-        A1: ['Keine Angst, unser Hund beißt nicht!', 'Sem medo, nosso cachorro não morde!'],
+        A1: ['Keine Angst, ein Kamm beißt nicht!', 'Sem medo, pente não morde!'],
         A2: ['Keine Sorge, das Krokodil im Kanal beißt niemanden.', 'Não se preocupe, o crocodilo do canal não morde ninguém.'],
         B1: ['Jonas erzählt jedem Gast, dass das Krokodil nur beißt, wenn man es vergisst.', 'O Jonas conta para cada visitante que o crocodilo só morde se a gente esquecer dele.'],
       }),
@@ -1129,7 +1129,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('seidel', ['dia:qua', 'semana:par'], {
         A1: ['Frau Sommer schaut auf die Uhr.', 'A Frau Sommer olha para o relógio.'],
-        A2: ['Unsere alte Uhr an der Wand hat Frau Sommer wieder gut gemacht.', 'O nosso relógio antigo na parede a Frau Sommer deixou bom de novo.'],
+        A2: ['Unsere alte Uhr an der Wand hat Frau Sommer wieder repariert.', 'A Frau Sommer consertou de novo o nosso relógio antigo da parede.'],
         B1: ['Immer wenn unsere große Uhr schlägt, wissen alle Gäste: gleich kommt die nächste Runde.', 'Sempre que o nosso relógio grande bate, todos os clientes sabem: já vem a próxima rodada.'],
       }),
       ...L('seidel', ['dia:qua', 'semana:impar'], {
@@ -1157,12 +1157,12 @@ function montar(n: Level): Record<string, Acrescimo> {
         A2: ['Am Sonntag am Abend können Sie den schönsten Platz wählen.', 'No domingo à noite você pode escolher o lugar mais bonito.'],
         B1: ['Am Sonntag ist es ruhig am Platz, da sitzen wir gern noch lange zusammen.', 'No domingo a praça fica calma, e gostamos de ficar sentados juntos até tarde.'],
       }),
-      ...L('seidel', ['boot:fertig', 'semana:par'], {
-        A1: ['Sie haben ein Boot gemalt! Super!', 'Você pintou um barco! Demais!'],
-        A2: ['Mia sagt, Sie haben Ihr Boot richtig schön gemalt!', 'A Mia disse que você pintou o seu barco muito bonito!'],
-        B1: ['Mia hat mir stolz erzählt, dass Sie Ihr eigenes Boot gebaut und gemalt haben.', 'A Mia me contou toda orgulhosa que você construiu e pintou o seu próprio barco.'],
+      ...L('seidel', ['boot:fertig', 'semana:0'], {
+        A1: ['Sie haben Ihr Boot angemalt! Super!', 'Você pintou o seu barco! Demais!'],
+        A2: ['Mia sagt, Sie haben Ihr Boot richtig schön angemalt!', 'A Mia disse que você pintou o seu barco muito bonito!'],
+        B1: ['Mia hat mir stolz erzählt, dass Sie Ihr eigenes Boot gebaut und angemalt haben.', 'A Mia me contou toda orgulhosa que você construiu e pintou o seu próprio barco.'],
       }),
-      ...L('seidel', ['lena:verdade', 'semana:par'], {
+      ...L('seidel', ['lena:verdade', 'semana:2'], {
         A2: ['Gut, dass niemand mehr Jonas ohne Grund beschuldigt!', 'Que bom que ninguém mais acusa o Jonas sem motivo!'],
         B1: ['Alle sind froh, dass niemand mehr den armen Jonas für das Boot beschuldigt.', 'Todos estão felizes que ninguém mais acusa o pobre Jonas pelo barco.'],
       }),
@@ -1232,7 +1232,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       ...L('vogt', 'rev:opa', {
         A1: ['Als Opa bin ich sehr stolz!', 'Como avô eu sou muito orgulhoso!'],
         A2: ['Meine Enkelin sagt immer: Opa, erzähl noch eine Geschichte!', 'Minha neta sempre diz: vovô, conta mais uma história!'],
-        B1: ['Als Opa freut man sich über jeden Abend, an dem die ganze Familie zusammen sitzt.', 'Como avô a gente se alegra com cada noite em que a família inteira senta junta.'],
+        B1: ['Als Opa freut man sich über jeden Abend, an dem die ganze Familie zusammen am Tisch sitzt.', 'Como avô a gente se alegra com cada noite em que a família inteira senta junta.'],
       }),
       ...L('vogt', 'rev:trick', {
         A1: ['Jeder Mensch kennt einen guten Trick!', 'Todo mundo conhece um bom truque!'],
@@ -1245,7 +1245,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       ...L('vogt', 'rev:meins', {
         A1: ['Das Glas ist meins, das ist deins!', 'Esse copo é meu, aquele é seu!'],
-        A2: ['Pass auf beim Glas: das links ist meins, das rechts deins!', 'Cuidado com o copo: o da esquerda é meu, o da direita é seu!'],
+        A2: ['Pass auf beim Glas: das linke ist meins, das rechte deins!', 'Cuidado com o copo: o da esquerda é meu, o da direita é seu!'],
         B1: ['Bei uns am Stammtisch weiß jeder sofort, welches Glas meins und welches deins ist.', 'Aqui no nosso Stammtisch todo mundo sabe na hora qual copo é meu e qual é seu.'],
       }),
       // Ecos rotativos por semana (semana:0..3 -> no máximo 1 fala extra por visita)
@@ -1275,17 +1275,17 @@ function montar(n: Level): Record<string, Acrescimo> {
         A1: {
           de: 'Verraten Sie mir Ihren Trick?', pt: 'O senhor me conta o seu truque?',
           producoes: ['Wie geht der Trick?', 'Ist das ein guter Trick?'],
-          reply: ['Mein Trick ist ganz leicht: wenig Holz!', 'Meu truque é bem simples: pouca madeira!'],
+          reply: ['Mein Trick: vorne ist das Boot leicht!', 'Meu truque: na frente o barco é leve!'],
         },
         A2: {
           de: 'Was war Ihr Trick für das Boot?', pt: 'Qual era o seu truque para o barco?',
           producoes: ['Wie geht Ihr Trick?', 'Verraten Sie mir den Trick?'],
-          reply: ['Mein Trick ist ganz leicht: vorne schön sauber!', 'Meu truque é bem simples: bem lisinho na frente!'],
+          reply: ['Mein Trick ist für die Kurve: vorne schön leicht!', 'Meu truque é para a curva: bem leve na frente!'],
         },
         B1: {
           de: 'Verraten Sie uns am Stammtisch endlich Ihren alten Trick?', pt: 'O senhor finalmente conta o seu velho truque aqui no Stammtisch?',
           producoes: ['Wie funktioniert der Trick?', 'Was ist Ihr Trick?'],
-          reply: ['Na gut: Mein Trick war nur ein bisschen Wachs unten am Holz!', 'Tá bom: meu truque era só um pouco de cera embaixo da madeira!'],
+          reply: ['Na gut: Mein Trick ist für die Kurve, das Boot muss vorne leicht sein!', 'Tá bom: meu truque é para a curva, o barco tem que ser leve na frente!'],
         },
       }),
       ...C('vogt', 'rev:schreiner', {
@@ -1308,7 +1308,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         },
         A2: {
           de: 'Warte mal: welches Glas ist meins?', pt: 'Espera aí: qual copo é meu?',
-          producoes: ['Das links ist meins.', 'Ist das meins oder deins?'],
+          producoes: ['Das linke ist meins.', 'Ist das meins oder deins?'],
           reply: ['Das hier am Tisch ist deins, das andere ist meins!', 'Este aqui na mesa é seu, o outro é meu!'],
         },
         B1: {
@@ -1350,7 +1350,7 @@ function montar(n: Level): Record<string, Acrescimo> {
       }),
       // Ecos rotativos (semana:0..3 × manha/tarde: no máximo 1 fala extra por visita)
       ...L('lenz', ['semana:0', 'periodo:manha'], {
-        A1: ['Früher sah man jeden Bäcker hier.', 'Antigamente se via cada padeiro aqui.'],
+        A1: ['Früher kam jeder Bäcker hier vorbei.', 'Antigamente todo padeiro passava aqui.'],
         B1: ['Im Mittelalter musste jeder Bäcker in Freiburg sein Brot nach dem Maß prüfen lassen.', 'Na Idade Média todo padeiro em Freiburg tinha que deixar conferir seu pão pela medida.'],
       }),
       ...L('lenz', ['semana:0', 'periodo:tarde'], {

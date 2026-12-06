@@ -84,9 +84,9 @@ function cenas(n: Level): Dialog {
         B1: ['Am Stand von Frau Yilmaz: Trauben, frischer Saft und süße Birnen; der Käse steht gleich nebenan.', 'Na banca da Frau Yilmaz: uvas, suco fresco e peras doces; o queijo fica logo ao lado.'],
       }, 'semana:par'),
       ...L('schild', {
-        A1: ['Bäckerei Hug: Nusszopf und Tüte, ein Euro zwanzig.', 'Bäckerei Hug: trança de nozes e saquinho, um euro e vinte.'],
-        A2: ['Bäckerei am Platz: frischer Nusszopf, Brezeln mit Tüte ab ein Euro zwanzig.', 'Padaria na praça: trança de nozes fresca, pretzels com saquinho a partir de um euro e vinte.'],
-        B1: ['Bäckerei am Platz: Nusszopf, Laugenstangen und Brezeln — gern mit Tüte oder eigenem Beutel, ab ein Euro zwanzig.', 'Padaria na praça: trança de nozes, Laugenstangen e pretzels — com saquinho ou sacola própria, a partir de 1,20 €.'],
+        A1: ['Bäckerei Hug: Brezel und Tüte, ein Euro zwanzig.', 'Bäckerei Hug: pretzel e saquinho, um euro e vinte.'],
+        A2: ['Bäckerei am Platz: frischer Nusszopf, Brezeln mit Tüte ab einem Euro zwanzig.', 'Padaria na praça: trança de nozes fresca, pretzels com saquinho a partir de um euro e vinte.'],
+        B1: ['Bäckerei am Platz: Nusszopf, Laugenstangen und Brezeln — gern mit Tüte oder eigenem Beutel, ab einem Euro zwanzig.', 'Padaria na praça: trança de nozes, Laugenstangen e pretzels — com saquinho ou sacola própria, a partir de 1,20 €.'],
       }, 'semana:impar'),
       ...L('schild', {
         A1: ['Jeder Bäcker macht Brot früh am Morgen!', 'Todo padeiro faz pão bem cedo de manhã!'],
@@ -111,7 +111,7 @@ function cenas(n: Level): Dialog {
         info: true,
         reply: L('schild', {
           A1: ['Nebenan: Käse, Saft und eine Tüte!', 'Ao lado: queijo, suco e um saquinho!'],
-          A2: ['Hinweis: Äpfel kosten ein Euro zwanzig, Tüten gibt es am Stand.', 'Aviso: maçãs custam um euro e vinte, há saquinhos na banca.'],
+          A2: ['Hinweis: Zwei Äpfel kosten einen Euro zwanzig, Tüten gibt es am Stand.', 'Aviso: duas maçãs custam um euro e vinte, há saquinhos na banca.'],
           B1: ['Hinweis: Nebenan gibt es Käse und Obst; wer einen Beutel dabei hat, spart Papier.', 'Aviso: ao lado há queijo e frutas; quem tem uma sacola economiza papel.'],
         }),
       },
@@ -139,8 +139,8 @@ function cenas(n: Level): Dialog {
         B1: ['Werkstatt hinter dem Münster: wir reparieren alte Uhren, Ketten für das Fahrrad und feines Werkzeug.', 'Oficina atrás do Münster: consertamos relógios antigos, correntes de bicicleta e ferramentas finas.'],
       }, 'semana:par'),
       ...L('schild', {
-        A1: ['Werkzeug, Kiste und Kette: gut arbeiten!', 'Ferramenta, caixa e corrente: trabalhar bem!'],
-        A2: ['Arbeit am Platz: Zimmermann, Schreiner und Werkzeug für jede Kiste am Fahrrad.', 'Ofício na praça: carpinteiro, marceneiro e ferramenta para cada caixa na bicicleta.'],
+        A1: ['Werkzeug für Kiste und Kette!', 'Ferramenta para caixa e corrente!'],
+        A2: ['Hier arbeiten Zimmermann und Schreiner mit gutem Werkzeug, auch für die Kiste am Fahrrad.', 'Aqui trabalham carpinteiro e marceneiro com boa ferramenta, também para a caixa da bicicleta.'],
         B1: ['Arbeit am Platz: Schreiner, Zimmermann und das Fahrrad mit Kaffee — wir arbeiten hier und liefern frisch.', 'Ofício na praça: marceneiro, carpinteiro e a bicicleta de café — trabalhamos aqui e entregamos fresco.'],
       }, 'semana:impar'),
     ],
@@ -186,17 +186,17 @@ function cenas(n: Level): Dialog {
       }),
       ...L('schild', {
         A1: ['Wand am Münster: messen, markieren, bauen!', 'Parede do Münster: medir, marcar, construir!'],
-        A2: ['1317: Am Stein messen und markieren die Bürger das alte Maß für Brot.', '1317: na pedra os cidadãos medem e marcam a antiga medida de pão.'],
-        B1: ['Im Jahr 1317: Am Stein vom Münster kann man bis heute das alte Maß messen und markieren sehen.', 'No ano de 1317: na pedra do Münster pode-se ver até hoje a antiga medida marcada para conferir.'],
+        A2: ['1317: Am Stein markieren die Bürger das alte Maß. Damit messen sie Brot.', '1317: na pedra os cidadãos marcam a medida antiga. Com ela medem o pão.'],
+        B1: ['Im Jahr 1317: Am Stein vom Münster sieht man bis heute die Markierung des alten Maßes, mit dem man Brot gemessen hat.', 'No ano de 1317: na pedra do Münster se vê até hoje a marca da medida antiga com que se media o pão.'],
       }, 'semana:par'),
       ...L('schild', {
-        A1: ['Dieses Schild zeigt: Schlüssel und Oma!', 'Esta placa mostra: chave e avó!'],
+        A1: ['Steine im Boden: Schlüssel, Buch, Traube!', 'Pedras no chão: chave, livro, uva!'],
         A2: ['Im Boden: Steine aus dem Rhein zeigen Schlüssel, Buch und Traube.', 'No chão: pedras do Reno mostram chave, livro e cacho de uva.'],
         B1: ['Auf diesem Schild erklärt das Archiv die Steine vom Rhein: Schlüssel, Buch und Traube vor den Türen.', 'Nesta placa o arquivo explica as pedras do Reno: chave, livro e cacho de uva diante das portas.'],
       }, 'semana:impar'),
       ...L('schild', {
-        A1: ['Das Archiv putzen und Bilder malen!', 'Limpar o arquivo e pintar figuras!'],
-        A2: ['Im Wanderbuch: Stempel sammeln, Steine putzen und alte Bilder malen.', 'No caderno de viagem: colecionar carimbos, limpar pedras e pintar figuras antigas.'],
+        A1: ['Im Archiv: alte Bilder, von Hand gemalt!', 'No arquivo: figuras antigas, pintadas à mão!'],
+        A2: ['Im Archiv gibt es einen Stempel. Die alten Steine putzen wir jeden Montag.', 'No arquivo tem um carimbo. As pedras antigas a gente limpa toda segunda.'],
         B1: ['Für Ihr Wanderbuch: Im Archiv gibt es einen Stempel und von Hand gemalte alte Karten.', 'Para o seu caderno de viagem: no arquivo há um carimbo e mapas antigos pintados à mão.'],
       }),
     ],
@@ -217,8 +217,8 @@ function cenas(n: Level): Dialog {
         ok: true,
         info: true,
         reply: L('schild', {
-          A1: ['Im Wanderbuch: ein Stempel vom Archiv!', 'No caderno de viagem: um carimbo do arquivo!'],
-          A2: ['Alte Formen für die Oma und Steine mit Bildern wie dem Schlüssel.', 'Formas antigas para a avó e pedras com figuras como a chave.'],
+          A1: ['Das Maß zeigt: So groß ist ein Brot!', 'A medida mostra: deste tamanho é um pão!'],
+          A2: ['Alte Formen für Brot, Karten und Steine mit Bildern wie dem Schlüssel.', 'Formas antigas de pão, mapas e pedras com figuras como a chave.'],
           B1: ['Die kleinen Steine stammen aus dem Rhein, und die Oma von Frau Hug kannte sie alle.', 'As pedrinhas vêm do Reno, e a avó da Frau Hug conhecia todas elas.'],
         }),
       },
@@ -238,7 +238,7 @@ function cenas(n: Level): Dialog {
       ...L('schild', {
         A1: ['Vorsicht am Bächle! Schuhe werden nass!', 'Cuidado no Bächle! Os sapatos ficam molhados!'],
         A2: ['Vorsicht am Bächle: Immer geradeaus oder links, nicht ins Wasser treten!', 'Cuidado no Bächle: sempre em frente ou à esquerda, não pise na água!'],
-        B1: ['Vorsicht am Bächle: Wer ins Wasser tritt, heiratet in Freiburg — also Augen auf am Platz!', 'Cuidado no Bächle: quem pisa na água casa em Freiburg — então atenção na praça!'],
+        B1: ['Vorsicht am Bächle: Wer ins Wasser tritt, heiratet jemanden aus Freiburg — also Augen auf am Platz!', 'Cuidado no Bächle: quem pisa na água casa com alguém de Freiburg — então atenção na praça!'],
       }),
       ...L('schild', {
         A1: ['Links zum Gitter! Den Schieber nicht aufmachen!', 'À esquerda para a grade! Não abrir a comporta!'],
@@ -366,7 +366,7 @@ function cenas(n: Level): Dialog {
       }, ['dia:sex', 'semana:impar']),
       ...L('passant', {
         A1: ['Danke für Ihre Hilfe am Platz!', 'Obrigado pela sua ajuda na praça!'],
-        A2: ['Am Samstag brauchen viele Gäste hier kurze Hilfe beim Suchen vom Weg.', 'No sábado muitos visitantes aqui precisam de uma ajudinha para achar o caminho.'],
+        A2: ['Am Samstag brauchen viele Gäste hier kurz Hilfe bei der Suche nach dem Weg.', 'No sábado muitos visitantes aqui precisam de uma ajudinha para achar o caminho.'],
         B1: ['Am vollen Samstag bin ich immer froh über freundliche Hilfe, wenn ich etwas suche.', 'No sábado lotado eu fico sempre feliz com uma ajuda simpática quando estou procurando algo.'],
       }, ['dia:sab', 'semana:par']),
       ...L('passant', {
@@ -379,12 +379,12 @@ function cenas(n: Level): Dialog {
         B1: ['Am Sonntag setze ich mich gern eine Stunde an den Platz und schaue einfach den Leuten zu.', 'No domingo gosto de sentar uma hora na praça e simplesmente observar as pessoas.'],
       }, ['dia:dom', 'semana:par']),
       ...L('passant', {
-        A1: ['Welches Boot ist meins? Das kleine rote!', 'Qual barco é meu? O pequeno vermelho!'],
+        A1: ['Die Kinder rufen: Meins ist schneller!', 'As crianças gritam: o meu é mais rápido!'],
         A2: ['Die Kinder rufen immer lustig am Wasser: Meins ist schneller als deins!', 'As crianças sempre gritam engraçado na água: o meu é mais rápido que o seu!'],
         B1: ['Gestern riefen zwei Kinder am Bächle die ganze Zeit lachend: Meins ist vorn, nicht deins!', 'Ontem duas crianças gritaram o tempo todo rindo no Bächle: o meu está na frente, não o seu!'],
       }, ['dia:dom', 'semana:impar']),
       ...L('passant', {
-        A1: ['Das Schild am Kanal ist lustig!', 'A placa no canal é engraçada!'],
+        A1: ['Danke! Ich habe das Schild am Kanal gefunden!', 'Obrigado! Achei a placa no canal!'],
         A2: ['Ich habe das Schild am Kanal wirklich gefunden — danke noch mal!', 'Eu realmente achei a placa no canal — obrigado mais uma vez!'],
         B1: ['Das kleine Schild am Kanal mit dem Krokodil ist mein bestes Foto aus Freiburg geworden!', 'A plaquinha no canal com o crocodilo virou a minha melhor foto de Freiburg!'],
       }, ['kroko:gesehen', 'semana:par']),
@@ -454,7 +454,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: por('Schönen Tag noch! Bis morgen!', 'Danke, Ihnen auch einen schönen Tag auf dem Platz!', 'Das freut mich! Einen schönen Tag noch auf dem Platz!'),
-        pt: por('Bom dia ainda! Até amanhã!', 'Obrigado, bom dia para você também na praça!', 'Que bom! Tenha um ótimo dia na praça!'),
+        pt: por('Tenha um bom dia! Até amanhã!', 'Obrigado, bom dia para você também na praça!', 'Que bom! Tenha um ótimo dia na praça!'),
         ok: true,
         producoes: ['Schönen Tag noch!', 'Bis morgen!', 'Danke, gleichfalls!'],
         effect: 'fechar',
