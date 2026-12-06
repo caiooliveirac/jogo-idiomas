@@ -6,7 +6,7 @@ import { LEVELS, type Level } from './types.ts'
 import { botTick, runBot } from './bot.ts'
 import {
   askNpcOutOfQuest, catchable, choose, grab, leaveConversation, navigateToReference, newGame,
-  objectivePos, setNpcFocus, step, triggerProfessionAction, visibleChoices, type Game,
+  objectivePos, sayFree, setNpcFocus, step, triggerProfessionAction, useGloss, visibleChoices, type Game,
 } from './game.ts'
 import { dist, isBlocked } from './map.ts'
 import { captureMemory, cityNpcStatuses, loadSavedMemory, serializeSavedMemory } from '../ui/pedagogia-bridge.ts'
@@ -198,8 +198,11 @@ describe('revisão #44: portabilidade, diário e moradores fora de missão', () 
     expect(g.state.node).toBe('weber_strasbourg')
     playConversation(g)
     expect(g.state.hero.items['livro-alsacia']).toBe(1)
+    expect(g.state.diary.entries.find(e => e.id === 'pista:freiburg-recado-henri')?.resolved).toBe(true)
+    expect(travelMotives(world, g.city.id, g.state.flags, g.state.diary)[0].temPista).toBe(false)
     visit(g, 'weber')
     expect(g.state.node).toBeNull()
+    expect(askNpcOutOfQuest(g, 'weber', 'Qual livro o Herr Weber procura em Strasbourg?').clue).toBeUndefined()
     leaveConversation(g)
     expect(g.state.hero.items['livro-alsacia']).toBe(1)
   })
@@ -303,4 +306,35 @@ describe('regressões da integração das ações e economia', () => {
     g = saveReload(g).g
     expect(g.state.diary.entries.find(e => e.id === answer.factId)?.detail).toBe(answer.canonicalFact?.pt)
   })
+})
+
+it('reabrir um nó após erro ou ajuda não converte uma tentativa conhecida em produção autônoma', () => {
+  let g = start('A2')
+  visit(g, 'hug')
+  const wrong = visibleChoices(g).find(c => !c.ok)!
+  choose(g, wrong)
+  useGloss(g)
+  g = saveReload(g).g
+  visit(g, 'hug')
+  const production = visibleChoices(g).find(c => c.ok && c.producoes?.length)!
+  const picked = sayFree(g, production.producoes![0])
+  expect(picked?.ok).toBe(true)
+  const ev = g.state.evidence.find(e => e.skill === 'escrita' && e.challengeId === 'freiburg-padaria-pedido')!
+  expect(ev.firstTry).toBe(false)
+  expect(ev.assists).toContain('glosa')
+  expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+})
+
+it('encerramento substantivo dos storylets JSON conta a produção própria; despedida não dá XP gratuito', () => {
+  const g = start('A2')
+  visit(g, 'opa')
+  choose(g, visibleChoices(g).find(c => c.ok && !c.info && !c.skill)!)
+  const before = g.state.profile.de.escrita.demonstrado
+  expect(sayFree(g, 'Bitte machen Sie das Segel fertig.', 'escrita')?.ok).toBe(true)
+  expect(g.state.profile.de.escrita.demonstrado).toBe(before + 1)
+  visit(g, 'opa')
+  expect(g.state.node).toBe('opa_artesao')
+  const xp = g.state.hero.xp
+  playConversation(g)
+  expect(g.state.hero.xp).toBe(xp)
 })

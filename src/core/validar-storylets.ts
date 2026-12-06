@@ -44,7 +44,7 @@ export function worldProducedFlags(
       }
       for (const [source, aliases] of Object.entries(content.clueAliases ?? {})) if (known.has(source)) add(aliases)
       for (const i of base.intents) {
-        if (i.city === cityId && possible(known, i.ifFlag) && i.unlocksClue?.id.startsWith('pista:')) add([i.unlocksClue.id])
+        if (i.city === cityId && possible(known, i.ifFlag) && i.unlocksClue?.id.startsWith('pista:') && possible(known, i.unlocksClue.ifFlag)) add([i.unlocksClue.id])
       }
       for (const action of professions.actions) {
         if (action.city !== cityId || !action.npcIds.some(id => id === '*' || content.npcs.some(n => n.id === id) || (id === 'lena' && content.lostItem))) continue
@@ -200,7 +200,7 @@ export function validateStoryletWorld(
           if (ch.consequences?.npcId) ref(id, ch.consequences.npcId, undefined, where)
           const completed = ch.consequences?.completeStorylet
           for (const sid of typeof completed === 'string' ? [completed] : completed ?? []) check(stories.some(s => s.id === sid), where, 'storylet-missing', sid)
-          checkFlags(ch.consequences?.unsetFlags ?? [], id, level, where)
+          checkFlags([...(ch.consequences?.unsetFlags ?? []), ...(ch.consequences?.resolveClues ?? []).filter(f => f.startsWith('pista:'))], id, level, where)
           reward(ch.reward, where); reward(ch.consequences?.reward, where)
           for (const p of ch.producoes ?? []) {
             const k = answerKey(p)
@@ -216,7 +216,7 @@ export function validateStoryletWorld(
         for (const node of [st.entryNode, ...(st.nodes ?? [])]) check(d[node], scope, 'storylet-node-missing', node)
         checkFlags([...(st.conditions?.ifFlags ?? []), ...(st.conditions?.notFlags ?? [])], id, level, st.id)
       }
-      for (const l of c.travelLeads ?? []) checkFlags(l.ifFlags ?? [], id, level, l.id)
+      for (const l of c.travelLeads ?? []) checkFlags([...(l.ifFlags ?? []), ...(l.notFlags ?? [])], id, level, l.id)
       checkFlags(Object.keys(c.clueNotes ?? {}), id, level, scope)
       for (const [source, aliases] of Object.entries(c.clueAliases ?? {})) checkFlags([source, ...aliases], id, level, scope)
       for (const ch of challenges) {
@@ -254,7 +254,7 @@ export function validateStoryletWorld(
     ref(rail.a, undefined, undefined, 'rail'); ref(rail.b, undefined, undefined, 'rail')
     for (const m of rail.motives ?? []) {
       check(m.bloqueadaPorNivel === false, m.id, 'cefr-lock-forbidden', 'bloqueadaPorNivel deve ser false')
-      for (const level of LEVELS) checkFlags(m.clueFlags, m.from, level, m.id)
+      for (const level of LEVELS) checkFlags([...m.clueFlags, ...(m.notFlags ?? [])], m.from, level, m.id)
     }
   }
 
@@ -281,6 +281,7 @@ export function validateStoryletWorld(
     }
     for (const level of LEVELS) {
       if (i.ifFlag) checkFlags([i.ifFlag], i.city, level, scope)
+      if (i.unlocksClue?.ifFlag) checkFlags([i.unlocksClue.ifFlag], i.city, level, scope)
       check(nonempty(i.fact.text[level]?.target) && nonempty(i.fact.text[level]?.pt), scope, 'knowledge-text', level)
     }
   }

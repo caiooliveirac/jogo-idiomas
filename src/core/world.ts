@@ -14,6 +14,8 @@ export interface TravelRouteMotive {
   to: string
   /** Flags ou pistas (no estado ou no diário) que ativam este motivo narrativo. */
   clueFlags: string[]
+  /** Flags de conclusão que tornam a pista de viagem histórica. */
+  notFlags?: string[]
   /** Título curto quando a pista está ativa. */
   titulo: string
   /** Motivo narrativo exibido ao jogador na estação. */
@@ -162,9 +164,9 @@ export function travelMotives(
     if (!target) continue
 
     const routeMotives = (r.motives ?? []).filter(m => m.from === fromCity && m.to === to)
-    const matched = routeMotives.filter(m => m.clueFlags.some(c => active.has(c)))
+    const matched = routeMotives.filter(m => !m.notFlags?.some(f => flags.includes(f)) && m.clueFlags.some(c => active.has(c)))
     const localLeads = (w.cities[fromCity]?.content.travelLeads ?? []).filter(l =>
-      l.toCity === to && l.ifFlags?.every(f => hasFlag([...active], f)))
+      l.toCity === to && !l.notFlags?.some(f => flags.includes(f)) && (l.ifFlags ?? []).every(f => hasFlag([...active], f)))
     const diaryLeads = diaryEntries.filter(e => !e.resolved && e.city === fromCity && e.targetCity === to)
 
     if (matched.length > 0) {

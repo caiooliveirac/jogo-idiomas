@@ -217,13 +217,17 @@ export function captureMemory(mem: SavedState, g: Game, end = false) {
   const hasCityProgress =
     g.state.flags.length > 0 ||
     g.state.completedStorylets.length > 0 ||
-    Object.keys(g.state.npcMemory).length > 0
+    Object.keys(g.state.npcMemory).length > 0 ||
+    g.state.attemptedNodes.length > 0 ||
+    Object.keys(g.state.challengeAssists).length > 0
   if (hasCityProgress || mem.world?.[g.city.id]) {
     mem.world ??= {}
     mem.world[g.city.id] = {
       flags: [...g.state.flags],
       completedStorylets: [...g.state.completedStorylets],
       npcMemory: cloneNpcMemoryMap(g.state.npcMemory),
+      ...(g.state.attemptedNodes.length ? { attemptedNodes: [...g.state.attemptedNodes] } : {}),
+      ...(Object.keys(g.state.challengeAssists).length ? { challengeAssists: structuredClone(g.state.challengeAssists) } : {}),
     }
   }
   if (end) mem.visitas++

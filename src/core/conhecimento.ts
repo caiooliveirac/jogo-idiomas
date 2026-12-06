@@ -37,6 +37,8 @@ export interface KnowledgeClueDef {
   npcId?: string
   place?: string
   targetCity?: string
+  /** A pista pode se tornar histórica depois da entrega, sem apagar o fato. */
+  ifFlag?: string
 }
 
 export interface KnowledgeIntent {
@@ -655,7 +657,7 @@ export function askGuide(
   const { intent, score } = match
   const canonicalFact = intent.fact.text[level]
   const referral = resolveReferral(base, intent.referral)
-  const clue = intent.unlocksClue ? buildClueEntry(cityId, intent.unlocksClue) : undefined
+  const clue = intent.unlocksClue && matchesFlag(intent.unlocksClue.ifFlag, flags) ? buildClueEntry(cityId, intent.unlocksClue) : undefined
   const suggestions = suggestedQuestions(base, cityId, undefined, flags, 5).filter(
     s => s.intentId !== intent.intentId,
   )
@@ -729,7 +731,7 @@ export function askNpc(
   if (npc && npc.city === cityId && npcKnowsIntent(base, npcId, intent)) {
     const canonicalFact = intent.fact.text[level]
     const reply = combineSentences(npc.intro[level], canonicalFact)
-    const clue = intent.unlocksClue ? buildClueEntry(cityId, intent.unlocksClue) : undefined
+    const clue = intent.unlocksClue && matchesFlag(intent.unlocksClue.ifFlag, flags) ? buildClueEntry(cityId, intent.unlocksClue) : undefined
     const suggestions = suggestedQuestions(base, cityId, npcId, flags, 5).filter(
       s => s.intentId !== intent.intentId,
     )

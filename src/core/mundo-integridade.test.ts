@@ -1,5 +1,7 @@
 // Gate de auditoria do conteúdo bruto + composição real: nenhum arquivo de dados é ignorado.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { clipId } from './clip.ts'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
@@ -87,6 +89,33 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
     expect(knowledgeFiles).toBe(1)
     expect(packs + knowledgeFiles).toBe(dataPaths.length)
     expect(packs).toBeGreaterThanOrEqual(3)
+  })
+
+  it('manifesto offline cobre todas as falas das cidades e metadados de MP3 batem com o arquivo real', () => {
+    const manifest = JSON.parse(readFileSync('public/voz/manifest.json', 'utf8')) as {
+      clips: { id: string; file: string; city: string; lang: string; bytes?: number; sha256?: string }[]
+    }
+    const expected = new Set<string>()
+    for (const { content: c } of Object.values(world.cities)) for (const level of LEVELS) {
+      const lines = [
+        ...Object.values(c.dialog[level]).flatMap(n => [...n.lines, ...n.choices.flatMap(ch => ch.reply ?? [])]),
+        ...Object.values(c.barks[level]).filter(l => l !== undefined),
+      ]
+      for (const line of lines) {
+        const id = clipId(line)
+        expected.add(id)
+        expect(manifest.clips.find(x => x.id === id)).toMatchObject({ city: c.id, lang: c.lang, file: `${id}.mp3` })
+      }
+    }
+    expect(new Set(manifest.clips.map(c => c.id))).toEqual(expected)
+    expect(manifest.clips.length).toBe(expected.size)
+    const recorded = manifest.clips.filter(c => c.bytes || c.sha256)
+    expect(recorded.map(c => c.file).sort()).toEqual(audioFiles().sort())
+    for (const c of recorded) {
+      const mp3 = readFileSync(join('public/voz', c.file))
+      expect(c.bytes).toBe(mp3.length)
+      expect(c.sha256).toBe(createHash('sha256').update(mp3).digest('hex'))
+    }
   })
 
   it('todo campo bloqueadaPorNivel declarado no mundo ou JSON é false, inclusive dados futuros', () => {

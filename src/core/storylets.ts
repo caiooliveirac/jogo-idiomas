@@ -2,7 +2,7 @@
 // Conteúdo novo entra como pacote JSON mesclado em CityContent, sem `if` por personagem.
 import { LEVELS, type Choice, type CityContent, type Dialog, type Level, type LevelTuning, type NpcDef, type Word } from './types.ts'
 import { applyReward, type Hero, type Reward, type RpgCatalog, type RpgEvent } from './rpg.ts'
-import type { ChallengeDef, Skill } from './pedagogia.ts'
+import { ASSISTS, type Assist, type ChallengeDef, type Skill } from './pedagogia.ts'
 
 export interface StoryletCondition {
   /** Flags obrigatórias no estado da cidade (aceita negação com `!flag`). */
@@ -40,10 +40,12 @@ export interface StoryletConsequence {
   affinityDelta?: number
   /** Tag(s) lembrada(s) pelo NPC (ex.: 'cortes', 'negociou', 'gentil'). */
   rememberTag?: string | string[]
-  /** Ajuste de preço em centavos para este NPC (negativo = desconto). */
+  /** Desconto-alvo em centavos (negativo); mantém o melhor desconto sem acumular. */
   priceDelta?: number
   /** Pistas gravadas na memória do NPC e expostas como flags `pista:<id>`. */
   clues?: string[]
+  /** Entradas do diário resolvidas pelo encerramento desta atividade. */
+  resolveClues?: string[]
   /** ID(s) de storylets concluídos por esta escolha. */
   completeStorylet?: string | string[]
   /** Recompensa RPG opcional associada à consequência. */
@@ -78,7 +80,7 @@ export interface StoryletDef {
 export interface NpcMemory {
   affinity: number
   tags: string[]
-  /** Ajuste de preço acumulado em centavos (negativo = desconto). */
+  /** Ajuste de preço persistente em centavos (negativo = desconto). */
   priceDelta: number
   clues: string[]
   completed: string[]
@@ -89,6 +91,9 @@ export interface CityProgress {
   flags: string[]
   completedStorylets: string[]
   npcMemory: Record<string, NpcMemory>
+  /** Tentativas e apoios sobrevivem a reabrir uma cena, sem transformar repetição em evidência autônoma. */
+  attemptedNodes?: string[]
+  challengeAssists?: Record<string, Assist[]>
 }
 
 export interface TravelLead {
@@ -99,6 +104,7 @@ export interface TravelLead {
   /** Morador que oferece a pista na cidade de origem. */
   npcId?: string
   ifFlags?: string[]
+  notFlags?: string[]
   targetNpcId?: string
   targetPlace?: string
 }
@@ -166,10 +172,17 @@ export function emptyCityProgress(): CityProgress {
 export function normalizeCityProgress(raw: unknown): CityProgress {
   if (!raw || typeof raw !== 'object') return emptyCityProgress()
   const obj = raw as Partial<CityProgress>
+  const attemptedNodes = dedupStrings(obj.attemptedNodes)
+  const challengeAssists = Object.fromEntries(Object.entries(obj.challengeAssists ?? {}).flatMap(([id, list]) => {
+    const assists = dedupStrings(list).filter((a): a is Assist => ASSISTS.includes(a as Assist))
+    return id && assists.length ? [[id, assists]] : []
+  }))
   return {
     flags: dedupStrings(obj.flags),
     completedStorylets: dedupStrings(obj.completedStorylets),
     npcMemory: cloneNpcMemoryMap(obj.npcMemory),
+    ...(attemptedNodes.length ? { attemptedNodes } : {}),
+    ...(Object.keys(challengeAssists).length ? { challengeAssists } : {}),
   }
 }
 

@@ -831,16 +831,16 @@
         },
         "text": {
           "A1": {
-            "target": "Herr Weber sucht ein altes Buch in Strasbourg. Der Buchhändler Henri bei der Maison Kammerzell hat es.",
-            "pt": "Herr Weber procura um livro antigo em Strasbourg. O livreiro Henri, na Maison Kammerzell, tem esse livro."
+            "target": "Herr Weber hat ein altes Buch in Strasbourg bestellt. Henri an der Maison Kammerzell ist sein Kontakt.",
+            "pt": "Herr Weber encomendou um livro antigo em Strasbourg. O contato dele é Henri, na Maison Kammerzell."
           },
           "A2": {
-            "target": "In der Buchhandlung Weber wartet eine Spur nach Strasbourg: Herr Weber sucht ein altes Buch über das Elsass beim Buchhändler Henri an der Maison Kammerzell.",
-            "pt": "Na Buchhandlung Weber há uma pista para Strasbourg: Herr Weber procura um livro antigo sobre a Alsácia com o livreiro Henri na Maison Kammerzell."
+            "target": "Herr Weber sucht eine Chronik aus dem Elsass. Falls die Bestellung noch offen ist, hält Henri das Buch an der Maison Kammerzell bereit.",
+            "pt": "Herr Weber encomendou uma crônica da Alsácia. Se a entrega ainda estiver pendente, Henri guarda o livro na Maison Kammerzell."
           },
           "B1": {
-            "target": "Herr Weber von der Buchhandlung Weber sucht eine seltene Ausgabe über die Rheinbrücke und das Elsass. Ein Exemplar liegt bei dem Bouquiniste Henri an der Maison Kammerzell in Strasbourg bereit.",
-            "pt": "Herr Weber, da Buchhandlung Weber, procura uma edição rara sobre a ponte do Reno e a Alsácia. Um exemplar está com o bouquiniste Henri na Maison Kammerzell, em Strasbourg."
+            "target": "Herr Weber hat eine seltene Ausgabe zur Rheinbrücke und zum Elsass bei Henri in Strasbourg reserviert. Solange die Lieferung offen ist, geht die Suche an der Maison Kammerzell weiter.",
+            "pt": "Herr Weber reservou uma edição rara sobre a ponte do Reno e a Alsácia com Henri, em Strasbourg. Enquanto a entrega estiver pendente, a busca continua na Maison Kammerzell."
           }
         }
       },
@@ -852,6 +852,7 @@
       },
       "unlocksClue": {
         "id": "pista:weber-strasbourg",
+        "ifFlag": "!pista:weber-entregue",
         "kind": "viagem",
         "title": "Livro raro para Herr Weber em Strasbourg",
         "detail": "Procurar o livreiro Henri na Maison Kammerzell (Strasbourg) pelo livro antigo sobre a Alsácia e a ponte do Reno.",
@@ -1677,16 +1678,16 @@
         },
         "text": {
           "A1": {
-            "target": "Henri a le livre pour Herr Weber de Fribourg, à la Maison Kammerzell.",
-            "pt": "Henri tem o livro para Herr Weber de Freiburg, na Maison Kammerzell."
+            "target": "Henri a réservé le livre de Herr Weber de Fribourg à la Maison Kammerzell.",
+            "pt": "Henri reservou o livro de Herr Weber de Freiburg na Maison Kammerzell."
           },
           "A2": {
-            "target": "La commande du livre sur l’Alsace vient de Herr Weber à Fribourg. Henri garde l’exemplaire de côté à la Maison Kammerzell.",
-            "pt": "A encomenda do livro sobre a Alsácia veio de Herr Weber, em Freiburg. Henri guarda o exemplar separado na Maison Kammerzell."
+            "target": "La commande du livre sur l’Alsace vient de Herr Weber de Fribourg. Si elle est encore en cours, Henri garde l’exemplaire à la Maison Kammerzell.",
+            "pt": "A encomenda do livro sobre a Alsácia é de Herr Weber, em Freiburg. Se ainda estiver pendente, Henri guarda o exemplar na Maison Kammerzell."
           },
           "B1": {
-            "target": "Le livre ancien sur le pont du Rhin et l’Alsace, commandé par la Buchhandlung Weber à Fribourg, est conservé par Henri à la Maison Kammerzell en attendant un voyageur de retour.",
-            "pt": "O livro antigo sobre a ponte do Reno e a Alsácia, encomendado pela Buchhandlung Weber em Freiburg, está guardado por Henri na Maison Kammerzell à espera de um viajante de volta."
+            "target": "Le livre ancien sur le pont du Rhin et l’Alsace a été réservé par Henri pour la Buchhandlung Weber de Fribourg. La livraison se fait avec son message.",
+            "pt": "O livro antigo sobre a ponte do Reno e a Alsácia foi reservado por Henri para a Buchhandlung Weber em Freiburg. A entrega é feita com o recado dele."
           }
         }
       },
@@ -1698,6 +1699,7 @@
       },
       "unlocksClue": {
         "id": "pista:strasbourg-encomenda-weber",
+        "ifFlag": "!pista:weber-entregue",
         "kind": "pista",
         "title": "Encomenda do livro de Freiburg",
         "detail": "Henri guarda na Maison Kammerzell o livro antigo sobre a Alsácia encomendado por Herr Weber (Freiburg).",
@@ -1802,16 +1804,16 @@
         },
         "text": {
           "A1": {
-            "target": "Oui ! Le paquet pour Herr Weber est prêt à la Maison Kammerzell.",
-            "pt": "Sim! O pacote para Herr Weber está pronto na Maison Kammerzell."
+            "target": "Oui ! Le paquet de Herr Weber a été préparé à la Maison Kammerzell.",
+            "pt": "Sim! O pacote de Herr Weber foi preparado na Maison Kammerzell."
           },
           "A2": {
-            "target": "Comme tu viens de la part de Herr Weber, le paquet est déjà emballé et prêt pour ton train vers Fribourg.",
-            "pt": "Como você vem da parte de Herr Weber, o pacote já está embrulhado e pronto para o seu trem de volta a Freiburg."
+            "target": "Avec la recommandation de Herr Weber, le livre a été emballé. S’il n’a pas encore été livré, prenez le message pour Fribourg.",
+            "pt": "Com a referência de Herr Weber, o livro foi embrulhado. Se ainda não foi entregue, leve o recado para Freiburg."
           },
           "B1": {
-            "target": "Avec la référence de Herr Weber, tout est en règle : l’édition ancienne est protégée dans du papier kraft et prête à repartir vers la Buchhandlung Weber à Fribourg.",
-            "pt": "Com a referência de Herr Weber, está tudo certo: a edição antiga está protegida em papel kraft e pronta para seguir de volta à Buchhandlung Weber, em Freiburg."
+            "target": "La référence de Herr Weber a permis de réserver et de protéger l’édition ancienne. Si la livraison reste à faire, elle se conclut à la Buchhandlung Weber de Fribourg.",
+            "pt": "A referência de Herr Weber permitiu reservar e proteger a edição antiga. Se a entrega estiver pendente, ela termina na Buchhandlung Weber em Freiburg."
           }
         }
       },
@@ -1823,6 +1825,7 @@
       },
       "unlocksClue": {
         "id": "pista:strasbourg-entrega-pronta",
+        "ifFlag": "!pista:weber-entregue",
         "kind": "viagem",
         "title": "Pacote pronto para devolver a Herr Weber",
         "detail": "Henri confirmou que o livro antigo está embrulhado na Maison Kammerzell para levar a Herr Weber em Freiburg.",

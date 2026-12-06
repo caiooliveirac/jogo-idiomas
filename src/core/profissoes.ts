@@ -541,9 +541,8 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
     const baseDiscount = action.offer.discountCents ?? -40
     const hasBonus = Boolean(action.offer.bonusIfFlag && ctx.flags.includes(action.offer.bonusIfFlag))
     const totalDiscount = baseDiscount + (hasBonus ? (action.offer.bonusDiscountCents ?? 0) : 0)
-    priceDelta = Math.min(0, totalDiscount - (ctx.npcMemory[ctx.npcId]?.priceDelta ?? 0))
-    const currentDelta = ctx.npcMemory[ctx.npcId]?.priceDelta ?? 0
-    effectivePrice = Math.max(0, action.offer.askingPrice + currentDelta + priceDelta)
+    priceDelta = Math.min(totalDiscount, ctx.npcMemory[ctx.npcId]?.priceDelta ?? 0)
+    effectivePrice = Math.max(0, action.offer.askingPrice + priceDelta)
   }
 
   if (action.kind === 'investigar' && action.investigation) {
@@ -627,7 +626,7 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
     mem.interactions++
     if (typeof action.affinityDelta === 'number') mem.affinity += action.affinityDelta
     for (const tag of rememberTags) if (!mem.tags.includes(tag)) mem.tags.push(tag)
-    if (typeof priceDelta === 'number') mem.priceDelta += priceDelta
+    if (typeof priceDelta === 'number') mem.priceDelta = Math.min(mem.priceDelta, priceDelta)
     for (const clue of clues) {
       if (!mem.clues.includes(clue)) mem.clues.push(clue)
       ensureFlag(ctx.flags, normalizeClueFlag(clue))

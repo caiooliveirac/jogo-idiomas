@@ -240,7 +240,7 @@ describe('expansão de Freiburg em JSON (freiburg-mundo.json · regras 1, 2, 4 e
       for (const f of ch.contexto.fimFlags ?? []) readFlags.add(f)
     }
     for (const lead of pack.travelLeads ?? []) {
-      for (const f of lead.ifFlags ?? []) readFlags.add(f.replace(/^!/, ''))
+      for (const f of [...(lead.ifFlags ?? []), ...(lead.notFlags ?? [])]) readFlags.add(f.replace(/^!/, ''))
     }
 
     const norm = (t: string) => t.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()

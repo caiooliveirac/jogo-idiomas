@@ -247,7 +247,8 @@
         "pista:strasbourg-livro"
       ],
       "targetNpcId": "henri",
-      "targetPlace": "Maison Kammerzell"
+      "targetPlace": "Maison Kammerzell",
+      "notFlags": ["pista:weber-entregue"]
     }
   ],
   "lexicon": [
@@ -967,6 +968,7 @@
             "effect": "fechar",
             "consequences": {
               "affinityDelta": 2,
+              "resolveClues": ["pista:strasbourg-livro", "pista:weber-strasbourg", "pista:freiburg-recado-henri", "pista:strasbourg-encomenda-weber", "pista:strasbourg-entrega-pronta"],
               "reward": {
                 "xp": 30,
                 "item": "livro-alsacia",
@@ -980,9 +982,7 @@
               },
               "log": "Entregou o recado de Henri ao Herr Weber e recebeu a crônica da Alsácia."
             },
-            "set": [
-              "weber:entregue"
-            ]
+            "set": ["weber:entregue", "pista:weber-entregue"]
           },
           {
             "de": "Ich fahre bald mit dem Zug nach Strasbourg.",
@@ -1511,6 +1511,7 @@
             "effect": "fechar",
             "consequences": {
               "affinityDelta": 2,
+              "resolveClues": ["pista:strasbourg-livro", "pista:weber-strasbourg", "pista:freiburg-recado-henri", "pista:strasbourg-encomenda-weber", "pista:strasbourg-entrega-pronta"],
               "reward": {
                 "xp": 30,
                 "item": "livro-alsacia",
@@ -1524,9 +1525,7 @@
               },
               "log": "Entregou o recado de Henri ao Herr Weber e recebeu a crônica da Alsácia."
             },
-            "set": [
-              "weber:entregue"
-            ]
+            "set": ["weber:entregue", "pista:weber-entregue"]
           },
           {
             "de": "Ich mache mich vom Hauptbahnhof aus auf den Weg.",
@@ -2055,6 +2054,7 @@
             "effect": "fechar",
             "consequences": {
               "affinityDelta": 2,
+              "resolveClues": ["pista:strasbourg-livro", "pista:weber-strasbourg", "pista:freiburg-recado-henri", "pista:strasbourg-encomenda-weber", "pista:strasbourg-entrega-pronta"],
               "reward": {
                 "xp": 30,
                 "item": "livro-alsacia",
@@ -2068,9 +2068,7 @@
               },
               "log": "Entregou o recado de Henri ao Herr Weber e recebeu a crônica da Alsácia."
             },
-            "set": [
-              "weber:entregue"
-            ]
+            "set": ["weber:entregue", "pista:weber-entregue"]
           },
           {
             "de": "Sobald ich nach Strasbourg fahre, suche ich Henri als Erstes auf.",
@@ -2083,6 +2081,14 @@
     }
   },
   "clueNotes": {
+    "pista:weber-entregue": {
+      "kind": "fato",
+      "title": "Encomenda literária concluída",
+      "detail": "O recado de Henri chegou ao Herr Weber em Freiburg; a crônica da Alsácia foi entregue.",
+      "npcId": "weber",
+      "place": "Buchhandlung Weber",
+      "resolved": true
+    },
     "pista:klara-weber": {
       "kind": "pista",
       "title": "Pista da Klara: crônica rara na Buchhandlung Weber",

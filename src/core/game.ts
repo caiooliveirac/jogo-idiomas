@@ -17,7 +17,7 @@ import {
   applyStoryletConsequences, cloneNpcMemoryMap, effectiveChoiceCost, emptyNpcMemory, expandClueAliases,
   normalizeCityProgress, resolveNpcNode, resolveNpcStorylet, type CityProgress, type NpcMemory,
 } from './storylets.ts'
-import { addDiaryEntry, normalizeDiary, type DiaryStore } from './diario.ts'
+import { addDiaryEntry, normalizeDiary, resolveDiaryEntry, type DiaryStore } from './diario.ts'
 import { askNpc, CANONICAL_KNOWLEDGE, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
 import { executeProfessionAction, type ProfessionActionResult } from './profissoes.ts'
 export { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
@@ -53,6 +53,9 @@ export interface State {
   shown: Line[]
   usedInfo: string[]
   nodeMistakes: number
+  /** Voltar/recarregar uma cena já respondida não reinicia a primeira tentativa pedagógica. */
+  nodePriorAttempt: boolean
+  attemptedNodes: string[]
   /** Enunciados exibidos neste turno, inclusive antes de esclarecimentos. */
   nodeText: string[]
   boats: Boat[]
@@ -182,11 +185,11 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     state: {
       level, phase: 'explorar', t: 0,
       player: { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
-      boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
+      boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
       boats: [], carrying: boatCaught, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence: [], profile, vocab, nodeAssists: [], challengeAssists: {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge: {},
+      evidence: [], profile, vocab, nodeAssists: [], challengeAssists: savedCity?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge: {},
       npcMemory, completedStorylets, activeNpcFocus: null,
       diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null,
     },
@@ -342,6 +345,7 @@ export function lockedChoices(g: Game): Choice[] {
 }
 
 function show(g: Game, lines: Line[]) {
+  lines = lines.filter(l => has(g.state, l.if))
   g.state.shown = lines
   g.state.nodeText.push(...lines.map(l => l.de), ...visibleChoices(g).map(c => c.de))
   noteHeard(g.state.lex, g.city.lexicon, lines, g.state.t)
@@ -365,6 +369,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.usedInfo = []
   s.nodeText = []
   s.nodeMistakes = 0
+  s.nodePriorAttempt = s.attemptedNodes.includes(`${s.level}:${id}`)
   s.purchaseError = null
   s.nodeAssists = []
   if (tune(g).gloss === 'sempre') {
@@ -427,6 +432,11 @@ function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string | null)
   expandClueAliases(g.city, g.state.flags)
 }
 
+function rememberAttempt(s: State) {
+  const key = `${s.level}:${s.node}`
+  if (s.node && !s.attemptedNodes.includes(key)) s.attemptedNodes.push(key)
+}
+
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
@@ -453,7 +463,8 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   if (!production) addAssist(assists, 'escolha-guiada')
   const finalAssists: Assist[] = assists.length ? [...new Set(assists)] : ['nenhuma']
   const skill = production || ownWords ? input : 'leitura'
-  const firstTry = s.nodeMistakes === 0
+  const firstTry = s.nodeMistakes === 0 && !s.nodePriorAttempt
+  rememberAttempt(s)
   const ev: Evidence = {
     challengeId: ch?.id ?? `${g.city.id}:${nodeId}`, lang: g.city.lang, skill,
     ok: choice.ok, firstTry, assists: finalAssists, t: clock(s),
@@ -505,6 +516,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     s.memoryRevision++
   }
   recordDialogCluesInDiary(g, choice, s.talking)
+  for (const clue of choice.consequences?.resolveClues ?? []) s.diary = resolveDiaryEntry(s.diary, clue)
   if (choice.info) {
     stat(g, 'cultura', 1)
     s.stats.info++
@@ -518,7 +530,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     if (s.level === 'A1') logOnce(s, `Esclareceu com uma frase curta: "${choice.de}"`)
     return
   }
-  const nonEvidenceExit = choice.effect === 'ignorar' || choice.effect === 'fechar' || Boolean(choice.set?.includes('rennen:nein'))
+  // 'fechar' é o encerramento normal de muitos storylets JSON, não apenas
+  // um botão de desistir. Uma produção própria válida deve sobreviver ao término.
+  const meaningfulClose = Boolean(choice.reward || choice.consequences?.reward || choice.consequences?.completeStorylet || choice.producoes?.length)
+  const nonEvidenceExit = choice.effect === 'ignorar' || (choice.effect === 'fechar' && !meaningfulClose) || Boolean(choice.set?.includes('rennen:nein'))
   if (!nonEvidenceExit) {
     recordWordsFromText(g, ownWords ?? choice.de, scoreEvidence(ev).demonstrado > 0, true, ch)
     recordEvidence(g, ev)
@@ -530,7 +545,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
       if (entry) entry.understood++
     }
   }
-  if (s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
+  if (!nonEvidenceExit && s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
   if (choice.set?.includes('item:Nusszopf')) logOnce(s, 'Entendeu que a Brezel tinha acabado e pediu algo doce: levou Nusszopf.')
   if (choice.set?.includes('item:Laugenstange')) logOnce(s, 'Entendeu que a Brezel tinha acabado e levou Laugenstange.')
   if (choice.next) return openNode(g, choice.next, choice.reply ?? [])
@@ -621,10 +636,11 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
     recordWordsFromText(g, text, false, false, ch)
     recordEvidence(g, {
       challengeId: ch?.id ?? `${g.city.id}:${s.node}`, lang: g.city.lang, skill: input,
-      ok: false, firstTry: s.nodeMistakes === 0, assists: [...s.nodeAssists], t: clock(s),
+      ok: false, firstTry: s.nodeMistakes === 0 && !s.nodePriorAttempt, assists: [...s.nodeAssists], t: clock(s),
       modalidade: input === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: true,
       detalhe: `Resposta não reconhecida: "${text}"`,
     })
+    rememberAttempt(s)
     s.nodeMistakes++
     s.stats.mistakes++
     if (ch?.contexto.evento === 'barco_pego') recordAssist(g, 'escolha-guiada', ch.id)
@@ -1163,7 +1179,11 @@ export function hint(g: Game): string {
     const detail = st?.title ?? npc?.summary
     return detail ? `Indo falar com ${name} · ${detail}` : `Indo falar com ${name}`
   }
-  if (s.freeExplore) return 'Explore livremente: escolha um morador em Missões ou consulte o Guia.'
+  if (s.freeExplore) {
+    if (s.boat === 'pego') return 'Você está com o barco da Lena. Devolva quando quiser, ou escolha outro morador.'
+    if (s.boat === 'fugindo' && s.flags.includes('ajudando')) return 'O barco da Lena espera por você; retome pelo quadro quando quiser.'
+    return 'Explore livremente: escolha um morador em Missões ou consulte o Guia.'
+  }
   if (!g.city.lostItem) return g.city.intro
   if (s.boat === 'antes') return s.flags.includes('padaria') ? 'Passeie pelo Bächle' : 'Explore a Münsterplatz: converse com moradores ou abra Missões.'
   if (s.boat === 'fugindo') {

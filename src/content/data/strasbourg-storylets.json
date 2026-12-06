@@ -1626,9 +1626,8 @@
       "npcId": "henri",
       "targetNpcId": "weber",
       "targetPlace": "Buchhandlung Weber",
-      "ifFlags": [
-        "pista:freiburg-recado-henri"
-      ]
+      "ifFlags": ["pista:freiburg-recado-henri"],
+      "notFlags": ["pista:weber-entregue"]
     },
     {
       "id": "pista:freiburg-trem-camille",
