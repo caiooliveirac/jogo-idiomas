@@ -29,6 +29,7 @@ describe.each(LEVELS)('vocabulário auditado por nível (%s)', level => {
     for (const word of newWords) {
       const p = m.find(p => p.palavra === word.de)!
       expect(p.encontros, word.de).toBeGreaterThanOrEqual(3)
+      expect(p.pedida, word.de).toBe(true)
       const key = vocabKey('fr', word.de)
       const rev = 'rev:' + key.slice(3)
       const re = new RegExp(word.re, 'iu')

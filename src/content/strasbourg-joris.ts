@@ -69,7 +69,7 @@ function cenas(n: Level): Dialog {
         ok: true,
         info: true,
         reply: [fala({
-          A1: ['Trois personnes, et moi. Chacun a son outil.', 'Três pessoas, e eu. Uma boa equipe!'],
+          A1: ['Trois personnes, et moi. Chacun a son outil.', 'Três pessoas, e eu. Cada um tem sua ferramenta.'],
           A2: ['Trois personnes, et moi. Chacun a son outil et sa place.', 'Três pessoas, e eu. Cada um tem sua ferramenta e seu lugar.'],
           B1: ['Trois personnes, et moi : un vieux maître, deux jeunes, chacun avec son outil et sa place.', 'Três pessoas, e eu: um mestre velho, dois jovens, cada um com sua ferramenta e seu lugar.'],
         })],
@@ -78,7 +78,7 @@ function cenas(n: Level): Dialog {
         de: p(n, 'En bois !', 'Il est en bois !', 'En haut, il est fait en bois !'),
         pt: p(n, 'De madeira!', 'É de madeira!', 'Em cima, é feito de madeira!'),
         ok: true,
-        producoes: ['Le toit est en bois.', 'En bois !', 'C’est du bois.', 'Il est en bois.'],
+        producoes: ['Le toit est en bois.', 'En bois !', 'C’est du bois.', 'Il est en bois.', 'Ton équipe travaille le bois du toit.'],
         effect: 'fechar',
         reward: { xp: 10, friend: 'Joris' },
         reply: [fala({
