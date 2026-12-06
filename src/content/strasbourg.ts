@@ -10,6 +10,7 @@ import { FIOS_ROUX, ROUX_CAPS } from './strasbourg-roux.ts'
 import { ECOS_ROUX_THEO, ESCOLHAS_THEO_POS_BIS, THEO_CAPS } from './strasbourg-theo.ts'
 import { FIOS_HENRI, HENRI_CAPS, ecosHenri } from './strasbourg-henri-caps.ts'
 import { FIOS_JORIS, JORIS_CAPS } from './strasbourg-joris.ts'
+import { FIOS_PRACA, PRACA, ecosPraca } from './strasbourg-praca.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -737,11 +738,14 @@ const B1: Dialog = {
 
 /** Junta a missão da dedicatória, capítulos de Roux/Théo e ecos no estojo depois do bis. */
 const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
-  ...d, ...DEDICACE[n], ...APRENDIZ[n], ...ROUX_CAPS[n], ...THEO_CAPS[n], ...HENRI_CAPS[n], ...JORIS_CAPS[n],
+  ...d, ...DEDICACE[n], ...APRENDIZ[n], ...ROUX_CAPS[n], ...THEO_CAPS[n], ...HENRI_CAPS[n], ...JORIS_CAPS[n], ...PRACA[n],
   roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_APRENDIZ[n].roux, ...VOLTAM.roux, ...ecosHenri(n).roux] },
+  // strasbourg-praca.ts: Lucie e Bastien voltam na boca da Roux (ritual), do Théo e do Henri (ritual do aprendiz).
+  roux_dia: { ...ROUX_CAPS[n].roux_dia, lines: [...ROUX_CAPS[n].roux_dia.lines, ...ecosPraca(n).roux] },
+  henri_dia: { ...HENRI_CAPS[n].henri_dia, lines: [...HENRI_CAPS[n].henri_dia.lines, ...ecosPraca(n).henri] },
   theo_pos_bis: {
     ...d.theo_pos_bis,
-    lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo, ...ECOS_ROUX_THEO[n], ...ecosHenri(n).theo],
+    lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo, ...ECOS_ROUX_THEO[n], ...ecosHenri(n).theo, ...ecosPraca(n).theo],
     choices: [...d.theo_pos_bis.choices.slice(0, -1), ...ESCOLHAS_THEO_POS_BIS(n), d.theo_pos_bis.choices[d.theo_pos_bis.choices.length - 1]],
   },
 })
@@ -765,6 +769,8 @@ export const strasbourg: CityContent = {
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
       // Encomenda do Henri (strasbourg-henri-caps.ts): o livro de pão da mãe passa na frente do croissant.
       { node: 'roux_colis_henri', if: 'henri:colis-roux', done: 'roux:colis-henri', antes: true },
+      // Pedido da Lucie (strasbourg-praca.ts): o forno de domingo para as tartes flambées passa na frente do croissant.
+      { node: 'roux_lucie', if: 'lucie:commande-roux', done: 'roux:lucie', antes: true },
       // Capítulos cotidianos e ritual diário (strasbourg-roux.ts): só abrem de dia e depois do primeiro croissant (`roux`).
       { node: 'roux_four', if: ['roux', '!periodo:noite'], done: 'roux:four', outroDia: true },
       { node: 'roux_quartier', if: ['roux:four', '!periodo:noite'], done: 'roux:quartier', outroDia: true },
@@ -789,6 +795,21 @@ export const strasbourg: CityContent = {
     { node: 'joris_apprenti', if: ['joris:bois', 'henri:apprenti'], done: 'joris:apprenti' },
     { node: 'joris_route', if: ['joris:bois', 'pista:colmar'], done: 'joris:depart', outroDia: true },
   ], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
+  // strasbourg-praca.ts: moradores sempre presentes (sem `pista:strassburg`), para quem entra direto em Strasbourg.
+  { id: 'lucie', who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, capitulos: [
+    { node: 'lucie_repas', if: 'lucie:c1', done: 'lucie:repas', outroDia: true },
+    { node: 'lucie_famille', if: 'lucie:repas', done: 'lucie:famille', outroDia: true },
+    { node: 'lucie_roux', if: 'lucie:famille', done: 'lucie:roux', outroDia: true },
+    { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie'], done: 'lucie:merci' },
+    { node: 'lucie_dia', if: 'lucie:c1', done: 'lucie:dia', diario: true },
+  ] },
+  { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', at: { x: -4, z: 1.5 }, color: '#4b5d3a', capitulos: [
+    { node: 'bastien_quartiers', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:quartiers', outroDia: true },
+    { node: 'bastien_ecole', if: ['bastien:quartiers', '!periodo:noite'], done: 'bastien:ecole', outroDia: true },
+    { node: 'bastien_frontiere', if: ['bastien:ecole', '!periodo:noite'], done: 'bastien:frontiere', outroDia: true },
+    { node: 'bastien_touriste', if: ['bastien:frontiere', '!periodo:noite'], done: 'bastien:guide', outroDia: true },
+    { node: 'bastien_dia', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:dia', diario: true },
+  ] },
   ],
   spots: [
     {
@@ -810,15 +831,26 @@ export const strasbourg: CityContent = {
         { node: 'theo_estreia' },
       ],
     },
+    // strasbourg-praca.ts: placa do Relógio Astronômico, diante da catedral (fato real: apóstolos às 12h30).
+    {
+      id: 'horloge-plaque',
+      at: { x: 5, z: -0.8 },
+      label: 'Placa · Horloge astronomique',
+      kind: 'placa',
+      speaker: 'plaque',
+      doneFlag: 'horloge:lue',
+      entries: [{ node: 'horloge_plaque' }],
+    },
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris' },
-  memoria: ['henri:', 'joris:', 'roux:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Placa do relógio', touriste: 'Turista' },
+  memoria: ['henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'horloge:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
     ...FIOS_ROUX,
     ...FIOS_HENRI,
     ...FIOS_JORIS,
+    ...FIOS_PRACA,
     { id: 'lettre', titulo: 'A carta do Joris', abre: 'pista:strassburg', etapas: [
       { feito: 'henri:lettre', objetivo: 'Entregue a carta ao Henri, o bouquiniste', onde: 'perto da estação, junto ao balcão das encomendas' },
       { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
@@ -882,6 +914,13 @@ export const strasbourg: CityContent = {
     { de: 'l’outil', pt: 'a ferramenta', re: '\\boutils?\\b' },
     { de: 'l’équipe', pt: 'a equipe', re: '(?<![\\p{L}])équipes?(?![\\p{L}])' },
     { de: 'la route', pt: 'a estrada', re: '\\broutes?\\b' },
+    { de: 'la tarte flambée', pt: 'a tarte flambée (massa fina com creme e toucinho)', re: '\\btartes? flambées?' },
+    { de: 'le jus de pomme', pt: 'o suco de maçã', re: '\\bjus de pomme' },
+    { de: 'le dîner', pt: 'o jantar / jantar', re: '\\bdîn(?:er|ers|e|ent)(?![\\p{L}])' },
+    { de: 'l’horloge', pt: 'o relógio (de torre)', re: '\\bhorloges?\\b' },
+    { de: 'l’apôtre', pt: 'o apóstolo', re: '\\bapôtres?\\b' },
+    { de: 'le tram', pt: 'o bonde', re: '\\btrams?\\b' },
+    { de: 'le four', pt: 'o forno', re: '\\bfours?\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }
