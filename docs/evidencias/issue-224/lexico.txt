@@ -1,0 +1,9 @@
+freiburg A1: 62 cenas, 398 falas, 5.3 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 78, em um lugar só 23, nunca ditas pelo jogador 27
+freiburg A2: 62 cenas, 389 falas, 7.6 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 85, em um lugar só 18, nunca ditas pelo jogador 29
+freiburg B1: 62 cenas, 390 falas, 10.5 palavras/fala, 99.7% na faixa do nível · palavras-alvo em uso: 86, em um lugar só 17, nunca ditas pelo jogador 28
+strasbourg A1: 42 cenas, 328 falas, 7.2 palavras/fala, 99.6% na faixa do nível · palavras-alvo em uso: 49, em um lugar só 0, nunca ditas pelo jogador 1
+strasbourg A2: 42 cenas, 327 falas, 11 palavras/fala, 99.3% na faixa do nível · palavras-alvo em uso: 49, em um lugar só 0, nunca ditas pelo jogador 2
+strasbourg B1: 42 cenas, 327 falas, 16.2 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 49, em um lugar só 0, nunca ditas pelo jogador 2
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
