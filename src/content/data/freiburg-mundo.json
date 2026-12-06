@@ -1,0 +1,501 @@
+{
+  "cityId": "freiburg",
+  "speakers": {
+    "opa": "Opa Heinrich",
+    "klara": "Klara",
+    "lukas": "Lukas",
+    "weber": "Herr Weber"
+  },
+  "npcs": [
+    {
+      "id": "opa",
+      "who": "opa",
+      "at": { "x": 18, "z": -16 },
+      "node": "opa_oi",
+      "done": "opa_feito",
+      "color": "#7b5a3c",
+      "apron": "#d8c3a5",
+      "work": true
+    },
+    {
+      "id": "klara",
+      "who": "klara",
+      "at": { "x": 11, "z": 0.4 },
+      "node": "klara_oi",
+      "done": "klara_feito",
+      "color": "#b85a4a",
+      "apron": "#f6efe2"
+    },
+    {
+      "id": "lukas",
+      "who": "lukas",
+      "at": { "x": -22, "z": -15 },
+      "node": "lukas_oi",
+      "done": "lukas_feito",
+      "color": "#4b6b52"
+    },
+    {
+      "id": "weber",
+      "who": "weber",
+      "at": { "x": -8, "z": -17.5 },
+      "node": "weber_oi",
+      "done": "weber_feito",
+      "color": "#3d4f6b"
+    }
+  ],
+  "lexicon": [
+    { "de": "die Werkstatt", "pt": "a oficina", "re": "Werkstatt" },
+    { "de": "das Holz", "pt": "a madeira", "re": "Holz" },
+    { "de": "der Apfel", "pt": "a maçã", "re": "Äpfel|Apfel" },
+    { "de": "der Preis", "pt": "o preço", "re": "Preis" },
+    { "de": "die Geschichte", "pt": "a história", "re": "Geschichte" },
+    { "de": "der Zug", "pt": "o trem", "re": "Zug" },
+    { "de": "das Buch", "pt": "o livro", "re": "Buch|Bücher" },
+    { "de": "der Bahnhof", "pt": "a estação de trem", "re": "Bahnhof" }
+  ],
+  "storylets": [
+    {
+      "id": "freiburg-barco",
+      "city": "freiburg",
+      "npcId": "lena",
+      "npcName": "Lena",
+      "role": "Fischbrunnen · Bächle",
+      "title": "O barquinho da Lena",
+      "summary": "Resgatar o barquinho vermelho no Bächle seguindo as pistas da Lena.",
+      "entryNode": "lena_oi",
+      "challengeId": "freiburg-barco-escuta",
+      "interesses": ["historia", "amizade", "cidade"],
+      "skills": ["leitura", "vocabulario"],
+      "doneFlags": ["devolvido"]
+    },
+    {
+      "id": "freiburg-padaria",
+      "city": "freiburg",
+      "npcId": "hug",
+      "npcName": "Frau Hug",
+      "role": "Bäckerei Hug",
+      "title": "Padaria da Frau Hug",
+      "summary": "Fazer seu pedido no balcão da padaria por escolha, texto livre ou voz.",
+      "entryNode": "hug_oi",
+      "challengeId": "freiburg-padaria-pedido",
+      "interesses": ["gastronomia", "cotidiano"],
+      "skills": ["fala", "escrita", "leitura", "vocabulario"],
+      "doneFlags": ["padaria"]
+    },
+    {
+      "id": "freiburg-oficina-opa",
+      "city": "freiburg",
+      "npcId": "opa",
+      "npcName": "Opa Heinrich",
+      "role": "Oficina atrás do Münster",
+      "title": "Oficina do Opa Heinrich",
+      "summary": "Conhecer a marcenaria do avô da Lena e escolher madeira para um carimbo artesanal.",
+      "entryNode": "opa_oi",
+      "challengeId": "freiburg-opa-oficina",
+      "interesses": ["artesanato", "historia"],
+      "skills": ["leitura", "vocabulario"],
+      "doneFlags": ["opa_feito"]
+    },
+    {
+      "id": "freiburg-mercado-klara",
+      "city": "freiburg",
+      "npcId": "klara",
+      "npcName": "Klara",
+      "role": "Münstermarkt",
+      "title": "Barraca da Klara na feira",
+      "summary": "Negociar maçãs da Floresta Negra e conferir o preço justo na feira.",
+      "entryNode": "klara_oi",
+      "challengeId": "freiburg-klara-feira",
+      "interesses": ["gastronomia", "comercio", "cotidiano"],
+      "skills": ["fala", "escrita", "vocabulario"],
+      "doneFlags": ["klara_feito"]
+    },
+    {
+      "id": "freiburg-cronica-lukas",
+      "city": "freiburg",
+      "npcId": "lukas",
+      "npcName": "Lukas",
+      "role": "Crônicas da praça",
+      "title": "Notas históricas do Lukas",
+      "summary": "Conversar sobre a lenda do Bächle e investigar o que realmente aconteceu na praça.",
+      "entryNode": "lukas_oi",
+      "challengeId": "freiburg-lukas-historia",
+      "interesses": ["historia", "investigacao", "cidade"],
+      "skills": ["leitura", "escuta", "vocabulario"],
+      "doneFlags": ["lukas_feito"]
+    },
+    {
+      "id": "freiburg-encomenda-weber",
+      "city": "freiburg",
+      "npcId": "weber",
+      "npcName": "Herr Weber",
+      "role": "Kornhaus · Livreiro",
+      "title": "Pista do Herr Weber para Strasbourg",
+      "summary": "Descobrir a encomenda extraviada de um livro alsaciano e ganhar motivo real para pegar o trem.",
+      "entryNode": "weber_oi",
+      "challengeId": "freiburg-weber-viagem",
+      "interesses": ["viagem", "investigacao", "livros"],
+      "skills": ["leitura", "escrita", "vocabulario"],
+      "doneFlags": ["weber_feito"]
+    },
+    {
+      "id": "freiburg-versao-jonas",
+      "city": "freiburg",
+      "npcId": "jonas",
+      "npcName": "Jonas",
+      "role": "Perto da Fischbrunnen",
+      "title": "A versão do Jonas",
+      "summary": "Ouvir o lado do Jonas sobre o barquinho da Lena e comparar versões na praça.",
+      "entryNode": "jonas_oi",
+      "challengeId": "freiburg-jonas-versao",
+      "interesses": ["investigacao", "amizade"],
+      "skills": ["leitura", "fala", "vocabulario"],
+      "doneFlags": ["jonas_feito"]
+    },
+    {
+      "id": "freiburg-corrida",
+      "city": "freiburg",
+      "npcId": "lena",
+      "npcName": "Lena",
+      "role": "Fischbrunnen · Reencontro",
+      "title": "Corrida de barquinhos",
+      "summary": "Apostar uma corrida amigável no Bächle até o Kaufhaus no reencontro com a Lena.",
+      "entryNode": "lena_rennen",
+      "challengeId": "corrida-baechle",
+      "interesses": ["amizade", "cidade"],
+      "skills": ["leitura", "vocabulario"],
+      "requiresFlags": ["reencontro"],
+      "doneFlags": ["venceu", "perdeu", "rennen:nein"],
+      "requiresConditionNote": "Disponível no reencontro com a Lena depois do barco e da padaria."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "freiburg-opa-oficina",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Oficina do Opa Heinrich",
+      "oportunidades": { "leitura": 2, "vocabulario": 2 },
+      "interesse": { "id": "interesse:artesanato-oficina", "titulo": "Artesanato e oficina", "detalhe": "Visitar a marcenaria do Opa Heinrich atrás do Münster." },
+      "modalidade": "escolha-dialogo",
+      "skill": "leitura",
+      "skillsSecundarias": ["vocabulario"],
+      "mecanismo": "Compreender o vocabulário de madeira e oficina com Opa Heinrich para receber um carimbo artesanal.",
+      "contexto": {
+        "quest": "freiburg-opa",
+        "no": "opa_oi",
+        "npc": "opa",
+        "fimFlags": ["opa_feito"],
+        "cena": "Atrás do Münster, Opa Heinrich trabalha com das Holz em die Werkstatt."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução visível e termos diretos de madeira.", "complexidade": "Cumprimentar e escolher a madeira na oficina." },
+        "A2": { "suporte": "Tradução sob toque no diálogo.", "complexidade": "Reconhecer a diferença entre pinho e carvalho e responder." },
+        "B1": { "suporte": "Tradução só sob pedido.", "complexidade": "Conversar sobre o barco da Lena e o trabalho de marcenaria." }
+      },
+      "evidencia": {
+        "demonstrado": "Responder com compreensão do contexto da oficina na primeira tentativa sem ajuda.",
+        "exposicao": "Concluir usando tradução ou escolha guiada."
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["die Werkstatt", "das Holz", "bauen"]
+    },
+    {
+      "id": "freiburg-klara-feira",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Barraca da Klara na feira",
+      "oportunidades": { "fala": 2, "escrita": 2, "vocabulario": 2 },
+      "interesse": { "id": "interesse:feira-comercio", "titulo": "Feira e negociação", "detalhe": "Comprar frutas locais e praticar preços na Münstermarkt." },
+      "modalidade": "fala-livre",
+      "skill": "fala",
+      "skillsSecundarias": ["escrita", "vocabulario"],
+      "mecanismo": "Pedir maçãs da Floresta Negra e conferir o preço na barraca da Klara por texto livre, voz ou escolha.",
+      "contexto": {
+        "quest": "freiburg-klara",
+        "no": "klara_oi",
+        "npc": "klara",
+        "fimFlags": ["klara_feito"],
+        "cena": "Na Münstermarkt, Klara vende der Apfel e conversa sobre der Preis."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução sempre visível e valores simples.", "complexidade": "Pedir maçãs e aceitar o preço." },
+        "A2": { "suporte": "Tradução ao tocar e campo livre aberto.", "complexidade": "Confirmar quantidade e preço justo." },
+        "B1": { "suporte": "Sem tradução fácil; campo livre prioritário.", "complexidade": "Comparar safra da Floresta Negra e fechar a compra." }
+      },
+      "evidencia": {
+        "demonstrado": "Produção própria validada ao pedir maçãs na barraca sem copiar opções.",
+        "exposicao": "Escolha guiada ou consulta ao painel.",
+        "exigeProducao": true
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["der Apfel", "der Preis", "der Markt"]
+    },
+    {
+      "id": "freiburg-lukas-historia",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Notas históricas do Lukas",
+      "oportunidades": { "leitura": 2, "escuta": 1, "vocabulario": 2 },
+      "interesse": { "id": "interesse:historia-cidade", "titulo": "História e investigação", "detalhe": "Descobrir crônicas do Bächle e pistas da cidade com Lukas." },
+      "modalidade": "escolha-dialogo",
+      "skill": "leitura",
+      "skillsSecundarias": ["escuta", "vocabulario"],
+      "mecanismo": "Interpretar pistas históricas sobre o Bächle e o Kornhaus na conversa com Lukas.",
+      "contexto": {
+        "quest": "freiburg-lukas",
+        "no": "lukas_oi",
+        "npc": "lukas",
+        "fimFlags": ["lukas_feito"],
+        "cena": "Lukas anota die Geschichte da Münsterplatz e das águas do Bächle."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução visível com frases curtas.", "complexidade": "Reconhecer a lenda e pegar a anotação." },
+        "A2": { "suporte": "Tradução ao tocar.", "complexidade": "Relacionar o Kornhaus, o Bächle e o livro do Herr Weber." },
+        "B1": { "suporte": "Sem glosa inicial.", "complexidade": "Discutir fontes locais e seguir pistas cruzadas." }
+      },
+      "evidencia": {
+        "demonstrado": "Identificar o fato correto nas notas históricas na primeira tentativa sem ajuda.",
+        "exposicao": "Diálogo guiado ou consulta de tradução."
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["die Geschichte", "das Boot", "der Markt"]
+    },
+    {
+      "id": "freiburg-weber-viagem",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Pista do Herr Weber para Strasbourg",
+      "oportunidades": { "leitura": 2, "escrita": 2, "vocabulario": 2 },
+      "interesse": { "id": "interesse:viagem-trem", "titulo": "Viagem de trem e livros", "detalhe": "Receber a carta do Herr Weber e descobrir por que ir até Strasbourg." },
+      "modalidade": "escrita-curta",
+      "skill": "escrita",
+      "skillsSecundarias": ["leitura", "vocabulario"],
+      "mecanismo": "Compreender o pedido do livreiro Herr Weber sobre um livro enviado a Strasbourg e confirmar a rota no Hauptbahnhof.",
+      "contexto": {
+        "quest": "freiburg-weber",
+        "no": "weber_oi",
+        "npc": "weber",
+        "fimFlags": ["weber_feito"],
+        "cena": "Diante do Kornhaus, Herr Weber fala de das Buch e de der Zug saindo de der Bahnhof para Strasbourg."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução visível e destino explícito.", "complexidade": "Aceitar levar a carta pelo trem." },
+        "A2": { "suporte": "Tradução ao tocar e resposta livre opcional.", "complexidade": "Confirmar destinatário e estação." },
+        "B1": { "suporte": "Tradução só sob ajuda.", "complexidade": "Entender a troca de encomendas entre Freiburg e Strasbourg." }
+      },
+      "evidencia": {
+        "demonstrado": "Responder por escrita própria ou confirmar o destino sem ajuda na primeira tentativa.",
+        "exposicao": "Escolha guiada ou consulta ao painel."
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["das Buch", "der Zug", "der Bahnhof"]
+    },
+    {
+      "id": "freiburg-jonas-versao",
+      "v": 1,
+      "lang": "de",
+      "titulo": "A versão do Jonas",
+      "oportunidades": { "leitura": 2, "fala": 1, "vocabulario": 2 },
+      "interesse": { "id": "interesse:investigacao-praca", "titulo": "Versões da praça", "detalhe": "Ouvir o lado do Jonas sobre o barquinho no Bächle." },
+      "modalidade": "escolha-dialogo",
+      "skill": "leitura",
+      "skillsSecundarias": ["fala", "vocabulario"],
+      "mecanismo": "Ouvir a versão do Jonas sobre o barquinho da Lena e distinguir acidente de brincadeira.",
+      "contexto": {
+        "quest": "freiburg-jonas",
+        "no": "jonas_oi",
+        "npc": "jonas",
+        "fimFlags": ["jonas_feito"],
+        "cena": "Perto da fonte, Jonas explica o que houve com das Boot no Bächle."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução visível.", "complexidade": "Ouvir a explicação curta do Jonas." },
+        "A2": { "suporte": "Tradução ao tocar.", "complexidade": "Comparar a versão dele com a da Lena." },
+        "B1": { "suporte": "Tradução só com ajuda.", "complexidade": "Avaliar nuances sobre o vento e a correnteza." }
+      },
+      "evidencia": {
+        "demonstrado": "Interpretar a versão do Jonas sem ajuda na primeira tentativa.",
+        "exposicao": "Escolha guiada ou consulta ao painel."
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["das Boot", "das Segel", "rot"]
+    }
+  ],
+  "dialog": {
+    "A1": {
+      "opa_oi": {
+        "lines": [
+          { "who": "opa", "de": "Hallo! Willkommen in meiner Werkstatt!", "pt": "Olá! Bem-vindo à minha oficina!" },
+          { "who": "opa", "de": "Ich baue Boote aus Holz. Für Lena!", "pt": "Eu construo barcos de madeira. Para a Lena!", "if": "devolvido" },
+          { "who": "opa", "de": "Möchtest du einen Holzstempel?", "pt": "Você quer um carimbo de madeira?" }
+        ],
+        "choices": [
+          { "de": "Ja, gern! Aus Holz!", "pt": "Sim, com prazer! De madeira!", "ok": true, "effect": "fechar", "set": ["opa_feito", "pista:oficina-opa"], "reward": { "xp": 15, "item": "holz-stempel", "friend": "Opa Heinrich", "provenance": { "source": "Oficina do Opa Heinrich", "cityId": "freiburg", "npcId": "opa", "method": "recompensa", "utility": "Carimbo artesanal feito atrás do Münster." } }, "reply": [{ "who": "opa", "de": "Hier, bitte! Viel Spaß in Freiburg!", "pt": "Aqui, por favor! Bom passeio em Freiburg!" }] },
+          { "de": "Was machst du hier?", "pt": "O que você faz aqui?", "ok": true, "info": true, "reply": [{ "who": "opa", "de": "Ich bin Schreiner. Ich baue kleine Boote aus Holz.", "pt": "Eu sou marceneiro. Eu construo barquinhos de madeira." }] },
+          { "de": "Eine Brezel, bitte.", "pt": "Um pretzel, por favor.", "ok": false, "reply": [{ "who": "opa", "de": "Haha, nein! Brot gibt es bei meiner Frau in der Bäckerei!", "pt": "Haha, não! Pão tem com minha esposa na padaria!" }] }
+        ]
+      },
+      "klara_oi": {
+        "lines": [
+          { "who": "klara", "de": "Guten Tag! Frische Äpfel vom Markt!", "pt": "Bom dia! Maçãs frescas da feira!" },
+          { "who": "klara", "de": "Der Preis ist zwei Euro.", "pt": "O preço é dois euros." }
+        ],
+        "choices": [
+          { "de": "Einen Apfel, bitte!", "pt": "Uma maçã, por favor!", "ok": true, "producoes": ["Ich möchte einen Apfel.", "Ich hätte gern einen Apfel."], "cost": 200, "effect": "fechar", "set": ["klara_feito"], "reward": { "xp": 15, "item": "apfel-markt", "friend": "Klara", "provenance": { "source": "Barraca da Klara (Münstermarkt)", "cityId": "freiburg", "npcId": "klara", "method": "compra", "utility": "Maçãs frescas da Floresta Negra." } }, "reply": [{ "who": "klara", "de": "Danke schön! Guten Appetit!", "pt": "Muito obrigada! Bom apetite!" }] },
+          { "de": "Woher kommen die Äpfel?", "pt": "De onde vêm as maçãs?", "ok": true, "info": true, "reply": [{ "who": "klara", "de": "Aus dem Schwarzwald, ganz frisch!", "pt": "Da Floresta Negra, bem frescas!" }] },
+          { "de": "Ein Zugticket, bitte.", "pt": "Um bilhete de trem, por favor.", "ok": false, "reply": [{ "who": "klara", "de": "Zugtickets gibt es am Bahnhof, nicht hier am Markt!", "pt": "Bilhetes de trem são na estação, não aqui na feira!" }] }
+        ]
+      },
+      "lukas_oi": {
+        "lines": [
+          { "who": "lukas", "de": "Hallo! Ich schreibe die Geschichte von Freiburg.", "pt": "Olá! Eu escrevo a história de Freiburg." },
+          { "who": "lukas", "de": "Kennst du das Bächle?", "pt": "Você conhece o Bächle?" }
+        ],
+        "choices": [
+          { "de": "Ja! Eine tolle Geschichte!", "pt": "Sim! Uma ótima história!", "ok": true, "effect": "fechar", "set": ["lukas_feito", "pista:cronica-lukas"], "reward": { "xp": 15, "item": "notiz-lukas", "friend": "Lukas", "provenance": { "source": "Notas históricas do Lukas", "cityId": "freiburg", "npcId": "lukas", "method": "descoberta", "utility": "Resumo das lendas do Bächle e do Kornhaus." } }, "reply": [{ "who": "lukas", "de": "Hier ist meine Notiz. Frag auch Herr Weber am Kornhaus!", "pt": "Aqui está minha anotação. Pergunte também ao Herr Weber no Kornhaus!" }] },
+          { "de": "Was ist das Kornhaus?", "pt": "O que é o Kornhaus?", "ok": true, "info": true, "reply": [{ "who": "lukas", "de": "Das große alte Haus im Norden. Herr Weber kennt alle Bücher dort!", "pt": "A casa antiga grande ao norte. O Herr Weber conhece todos os livros lá!" }] },
+          { "de": "Ich kaufe Brot.", "pt": "Eu compro pão.", "ok": false, "reply": [{ "who": "lukas", "de": "Hier gibt es nur Geschichte, kein Brot!", "pt": "Aqui só tem história, não pão!" }] }
+        ]
+      },
+      "weber_oi": {
+        "lines": [
+          { "who": "weber", "de": "Guten Tag! Mein Buch ist in Strasbourg!", "pt": "Bom dia! Meu livro está em Strasbourg!" },
+          { "who": "weber", "de": "Der Zug fährt vom Bahnhof direkt nach Strasbourg. Zu Monsieur Henri.", "pt": "O trem sai da estação direto para Strasbourg. Até o Monsieur Henri." }
+        ],
+        "choices": [
+          { "de": "Ich nehme den Zug nach Strasbourg!", "pt": "Eu pego o trem para Strasbourg!", "ok": true, "producoes": ["Ich fahre nach Strasbourg.", "Ich bringe den Brief nach Strasbourg."], "effect": "fechar", "set": ["weber_feito", "pista:strasbourg-weber"], "reward": { "xp": 20, "item": "brief-weber", "friend": "Herr Weber", "provenance": { "source": "Encomenda do Herr Weber (Kornhaus)", "cityId": "freiburg", "npcId": "weber", "method": "recompensa", "utility": "Carta e pista para procurar Monsieur Henri em Strasbourg." } }, "reply": [{ "who": "weber", "de": "Wunderbar! Zeig Monsieur Henri diesen Brief in Strasbourg!", "pt": "Maravilha! Mostre esta carta ao Monsieur Henri em Strasbourg!" }] },
+          { "de": "Wo ist der Bahnhof?", "pt": "Onde fica a estação?", "ok": true, "info": true, "reply": [{ "who": "weber", "de": "Im Westen vom Platz, am Hauptbahnhof!", "pt": "A oeste da praça, no Hauptbahnhof!" }] },
+          { "de": "Ist das ein Boot?", "pt": "Isso é um barco?", "ok": false, "reply": [{ "who": "weber", "de": "Nein, ein seltenes Buch aus dem Elsass!", "pt": "Não, um livro raro da Alsácia!" }] }
+        ]
+      },
+      "jonas_oi": {
+        "lines": [
+          { "who": "kind", "de": "Hey! Ich bin Jonas. Das Boot von Lena war schnell!", "pt": "Ei! Eu sou o Jonas. O barco da Lena foi rápido!" },
+          { "who": "kind", "de": "Ich habe nicht geschubst! Das war der Wind!", "pt": "Eu não empurrei! Foi o vento!" }
+        ],
+        "choices": [
+          { "de": "Okay, Jonas! Der Wind war stark.", "pt": "Tá bem, Jonas! O vento estava forte.", "ok": true, "effect": "fechar", "set": ["jonas_feito", "pista:versao-jonas"], "reward": { "xp": 12, "friend": "Jonas" }, "reply": [{ "who": "kind", "de": "Genau! Danke, dass du zuhörst!", "pt": "Exato! Obrigado por ouvir!" }] },
+          { "de": "Welches Boot ist deins?", "pt": "Qual barco é o seu?", "ok": true, "info": true, "reply": [{ "who": "kind", "de": "Das blaue Boot! Lenas Boot ist rot.", "pt": "O barco azul! O barco da Lena é vermelho." }] },
+          { "de": "Gib mir Brot!", "pt": "Me dê pão!", "ok": false, "reply": [{ "who": "kind", "de": "Ich habe kein Brot, nur mein Boot!", "pt": "Eu não tenho pão, só meu barco!" }] }
+        ]
+      }
+    },
+    "A2": {
+      "opa_oi": {
+        "lines": [
+          { "who": "opa", "de": "Guten Tag! Schau dich ruhig in meiner Werkstatt um.", "pt": "Bom dia! Fique à vontade para olhar minha oficina." },
+          { "who": "opa", "de": "Lena hat erzählt, dass du ihr Schiffle gerettet hast. Danke!", "pt": "A Lena contou que você salvou o Schiffle dela. Obrigado!", "if": "devolvido" },
+          { "who": "opa", "de": "Möchtest du einen kleinen Holzstempel als Erinnerung?", "pt": "Você gostaria de um pequeno carimbo de madeira como lembrança?" }
+        ],
+        "choices": [
+          { "de": "Ja, sehr gern! Handarbeit aus Holz gefällt mir.", "pt": "Sim, com muito prazer! Artesanato de madeira me agrada.", "ok": true, "effect": "fechar", "set": ["opa_feito", "pista:oficina-opa"], "reward": { "xp": 15, "item": "holz-stempel", "friend": "Opa Heinrich", "provenance": { "source": "Oficina do Opa Heinrich", "cityId": "freiburg", "npcId": "opa", "method": "recompensa", "utility": "Carimbo artesanal feito atrás do Münster." } }, "reply": [{ "who": "opa", "de": "Nimm ihn mit! Wenn du nach Strasbourg fährst, grüß die Handwerker dort.", "pt": "Leve com você! Se for a Strasbourg, mande lembranças aos artesãos de lá." }] },
+          { "de": "Welches Holz benutzt du für die Boote?", "pt": "Qual madeira você usa para os barcos?", "ok": true, "info": true, "reply": [{ "who": "opa", "de": "Leichtes Tannenholz aus dem Schwarzwald, damit es gut schwimmt.", "pt": "Madeira leve de abeto da Floresta Negra, para boiar bem." }] },
+          { "de": "Ich möchte eine Brezel kaufen.", "pt": "Eu quero comprar um pretzel.", "ok": false, "reply": [{ "who": "opa", "de": "Da musst du zu Frau Hug auf der Südseite gehen!", "pt": "Para isso você precisa ir até a Frau Hug no lado sul!" }] }
+        ]
+      },
+      "klara_oi": {
+        "lines": [
+          { "who": "klara", "de": "Guten Morgen! Möchten Sie frische Äpfel aus dem Schwarzwald?", "pt": "Bom dia! O senhor gostaria de maçãs frescas da Floresta Negra?" },
+          { "who": "klara", "de": "Eine Tüte kostet zwei Euro.", "pt": "Um saquinho custa dois euros." }
+        ],
+        "choices": [
+          { "de": "Gern, ich nehme eine Tüte Äpfel.", "pt": "Claro, vou levar um saquinho de maçãs.", "ok": true, "producoes": ["Ich möchte einen Apfel.", "Ich hätte gern Äpfel."], "cost": 200, "effect": "fechar", "set": ["klara_feito"], "reward": { "xp": 15, "item": "apfel-markt", "friend": "Klara", "provenance": { "source": "Barraca da Klara (Münstermarkt)", "cityId": "freiburg", "npcId": "klara", "method": "compra", "utility": "Maçãs frescas da Floresta Negra." } }, "reply": [{ "who": "klara", "de": "Bitte sehr! Schönen Tag auf dem Markt!", "pt": "Aqui está! Bom dia na feira!" }] },
+          { "de": "Ist der Preis heute fair?", "pt": "O preço hoje está justo?", "ok": true, "info": true, "reply": [{ "who": "klara", "de": "Ja, direkt vom Hof. Aber Händler handeln trotzdem gern!", "pt": "Sim, direto da fazenda. Mas mercadores ainda gostam de negociar!" }] },
+          { "de": "Verkaufen Sie Zugtickets?", "pt": "Você vende bilhetes de trem?", "ok": false, "reply": [{ "who": "klara", "de": "Nein, nur Obst vom Markt! Der Bahnhof ist im Westen.", "pt": "Não, só frutas da feira! A estação fica a oeste." }] }
+        ]
+      },
+      "lukas_oi": {
+        "lines": [
+          { "who": "lukas", "de": "Hallo! Ich sammle Geschichten rund um das Münster und das Bächle.", "pt": "Olá! Eu coleciono histórias em torno do Münster e do Bächle." },
+          { "who": "lukas", "de": "Wusstest du, dass das Bächle seit dem Mittelalter durch die Stadt fließt?", "pt": "Você sabia que o Bächle corre pela cidade desde a Idade Média?" }
+        ],
+        "choices": [
+          { "de": "Spannend! Kann ich deine Notiz lesen?", "pt": "Interessante! Posso ler sua anotação?", "ok": true, "effect": "fechar", "set": ["lukas_feito", "pista:cronica-lukas"], "reward": { "xp": 15, "item": "notiz-lukas", "friend": "Lukas", "provenance": { "source": "Notas históricas do Lukas", "cityId": "freiburg", "npcId": "lukas", "method": "descoberta", "utility": "Resumo das lendas do Bächle e do Kornhaus." } }, "reply": [{ "who": "lukas", "de": "Klar, behalte sie! Und sprich mit Herr Weber über das Buch in Strasbourg.", "pt": "Claro, fique com ela! E fale com o Herr Weber sobre o livro em Strasbourg." }] },
+          { "de": "Hast du gesehen, was mit Lenas Boot passiert ist?", "pt": "Você viu o que aconteceu com o barco da Lena?", "ok": true, "info": true, "reply": [{ "who": "lukas", "de": "Es gab eine Böe am Brunnen — Jonas stand nur daneben.", "pt": "Deu uma rajada de vento na fonte — o Jonas só estava ao lado." }] },
+          { "de": "Wo gibt es hier Croissants?", "pt": "Onde tem croissants aqui?", "ok": false, "reply": [{ "who": "lukas", "de": "Echte Croissants findest du erst drüben in Strasbourg!", "pt": "Croissants de verdade você só encontra lá em Strasbourg!" }] }
+        ]
+      },
+      "weber_oi": {
+        "lines": [
+          { "who": "weber", "de": "Guten Tag! Ich suche ein altes Buch, das versehentlich nach Strasbourg ging.", "pt": "Bom dia! Estou procurando um livro antigo que foi por engano para Strasbourg." },
+          { "who": "weber", "de": "Der Zug vom Hauptbahnhof braucht nur achtzig Minuten zu Monsieur Henri.", "pt": "O trem do Hauptbahnhof leva só oitenta minutos até o Monsieur Henri." }
+        ],
+        "choices": [
+          { "de": "Ich fahre mit dem Zug nach Strasbourg und frage Monsieur Henri.", "pt": "Vou de trem até Strasbourg e pergunto ao Monsieur Henri.", "ok": true, "producoes": ["Ich fahre nach Strasbourg.", "Ich bringe den Brief nach Strasbourg."], "effect": "fechar", "set": ["weber_feito", "pista:strasbourg-weber"], "reward": { "xp": 20, "item": "brief-weber", "friend": "Herr Weber", "provenance": { "source": "Encomenda do Herr Weber (Kornhaus)", "cityId": "freiburg", "npcId": "weber", "method": "recompensa", "utility": "Carta e pista para procurar Monsieur Henri em Strasbourg." } }, "reply": [{ "who": "weber", "de": "Vielen Dank! Mit diesem Brief weiß Monsieur Henri sofort Bescheid.", "pt": "Muito obrigado! Com esta carta o Monsieur Henri saberá na hora." }] },
+          { "de": "Wo finde ich Monsieur Henri in Strasbourg?", "pt": "Onde encontro o Monsieur Henri em Strasbourg?", "ok": true, "info": true, "reply": [{ "who": "weber", "de": "Direkt bei der Maison Kammerzell, am Platz vor der Kathedrale.", "pt": "Bem junto à Maison Kammerzell, na praça diante da catedral." }] },
+          { "de": "Haben Sie Äpfel im Angebot?", "pt": "O senhor tem maçãs em oferta?", "ok": false, "reply": [{ "who": "weber", "de": "Nein, ich bin Buchhändler! Äpfel hat Klara auf dem Markt.", "pt": "Não, sou livreiro! Maçãs tem com a Klara na feira." }] }
+        ]
+      },
+      "jonas_oi": {
+        "lines": [
+          { "who": "kind", "de": "Hallo! Alle denken, ich hätte Lenas Boot geschubst.", "pt": "Olá! Todo mundo acha que eu empurrei o barco da Lena." },
+          { "who": "kind", "de": "Aber wirklich, der Wind hat das Segel gepackt!", "pt": "Mas sério, o vento pegou a vela!" }
+        ],
+        "choices": [
+          { "de": "Ich glaube dir, Jonas. Der Wind am Brunnen ist tückisch.", "pt": "Eu acredito em você, Jonas. O vento na fonte é traiçoeiro.", "ok": true, "effect": "fechar", "set": ["jonas_feito", "pista:versao-jonas"], "reward": { "xp": 12, "friend": "Jonas" }, "reply": [{ "who": "kind", "de": "Danke! Lukas hat es auch gesehen.", "pt": "Obrigado! O Lukas também viu." }] },
+          { "de": "Wie erkenne ich dein Boot?", "pt": "Como eu reconheço o seu barco?", "ok": true, "info": true, "reply": [{ "who": "kind", "de": "Meins ist blau, Lenas Boot ist rot mit weißem Segel.", "pt": "O meu é azul, o da Lena é vermelho com vela branca." }] },
+          { "de": "Verkaufst du Holzstempel?", "pt": "Você vende carimbos de madeira?", "ok": false, "reply": [{ "who": "kind", "de": "Nein! Das macht Lenas Opa in seiner Werkstatt.", "pt": "Não! Quem faz isso é o avô da Lena na oficina dele." }] }
+        ]
+      }
+    },
+    "B1": {
+      "opa_oi": {
+        "lines": [
+          { "who": "opa", "de": "Grüß Gott! Komm herein, meine Werkstatt riecht heute nach frischem Holz.", "pt": "Olá! Entre, minha oficina hoje está cheirando a madeira fresca." },
+          { "who": "opa", "de": "Lena hat schon geschwärmt, wie geschickt du ihr Schiffle gerettet hast.", "pt": "A Lena já elogiou o quanto você foi hábil salvando o Schiffle dela.", "if": "devolvido" },
+          { "who": "opa", "de": "Wenn du möchtest, schnitze ich dir noch einen kleinen Holzstempel zum Mitnehmen.", "pt": "Se quiser, ainda entalho um pequeno carimbo de madeira para você levar." }
+        ],
+        "choices": [
+          { "de": "Das wäre wunderbar, echtes Freiburger Handwerk!", "pt": "Seria maravilhoso, verdadeiro artesanato de Freiburg!", "ok": true, "effect": "fechar", "set": ["opa_feito", "pista:oficina-opa"], "reward": { "xp": 15, "item": "holz-stempel", "friend": "Opa Heinrich", "provenance": { "source": "Oficina do Opa Heinrich", "cityId": "freiburg", "npcId": "opa", "method": "recompensa", "utility": "Carimbo artesanal feito atrás do Münster." } }, "reply": [{ "who": "opa", "de": "Bitte sehr! Zeig ihn ruhig mal in Strasbourg, die Leute dort schätzen Handwerk.", "pt": "Aqui está! Pode mostrar em Strasbourg, o pessoal lá valoriza artesanato." }] },
+          { "de": "Warum baust du die Schiffle aus Tannenholz?", "pt": "Por que você faz os barquinhos de madeira de abeto?", "ok": true, "info": true, "reply": [{ "who": "opa", "de": "Es ist leicht, biegsam und hält die Strömung im Bächle lange aus.", "pt": "É leve, flexível e aguenta bastante a correnteza do Bächle." }] },
+          { "de": "Kann ich hier eine Laugenstange bekommen?", "pt": "Posso conseguir uma Laugenstange aqui?", "ok": false, "reply": [{ "who": "opa", "de": "Hier gibt es nur Späne und Holz — die Bäckerei ist drüben bei Frau Hug!", "pt": "Aqui só tem serragem e madeira — a padaria fica ali na Frau Hug!" }] }
+        ]
+      },
+      "klara_oi": {
+        "lines": [
+          { "who": "klara", "de": "Guten Morgen! Auf dem Münstermarkt gibt es heute aromatische Schwarzwald-Äpfel.", "pt": "Bom dia! Na Münstermarkt hoje tem maçãs aromáticas da Floresta Negra." },
+          { "who": "klara", "de": "Der Preis liegt bei zwei Euro für den Beutel — frisch gepflückt.", "pt": "O preço está em dois euros pela sacola — colhidas frescas." }
+        ],
+        "choices": [
+          { "de": "Die sehen fantastisch aus, ich nehme einen Beutel Äpfel.", "pt": "Estão lindas, vou levar uma sacola de maçãs.", "ok": true, "producoes": ["Ich hätte gern Äpfel.", "Ich möchte einen Apfel."], "cost": 200, "effect": "fechar", "set": ["klara_feito"], "reward": { "xp": 15, "item": "apfel-markt", "friend": "Klara", "provenance": { "source": "Barraca da Klara (Münstermarkt)", "cityId": "freiburg", "npcId": "klara", "method": "compra", "utility": "Maçãs frescas da Floresta Negra." } }, "reply": [{ "who": "klara", "de": "Sehr gern! Falls du später nach Strasbourg reist, sind sie ideal für den Zug.", "pt": "Com prazer! Se viajar depois para Strasbourg, são ideais para o trem." }] },
+          { "de": "Wie erkenne ich auf dem Markt einen fairen Preis?", "pt": "Como reconheço um preço justo na feira?", "ok": true, "info": true, "reply": [{ "who": "klara", "de": "Schau nach regionaler Herkunft — erfahrene Händler schätzen Qualität auf den ersten Blick.", "pt": "Olhe a procedência regional — mercadores experientes avaliam a qualidade de primeira." }] },
+          { "de": "Fährt hier der Zug nach Frankreich ab?", "pt": "O trem para a França sai daqui?", "ok": false, "reply": [{ "who": "klara", "de": "Nicht vom Marktstand! Geh nach Westen zum Hauptbahnhof.", "pt": "Não da barraca da feira! Vá para oeste até o Hauptbahnhof." }] }
+        ]
+      },
+      "lukas_oi": {
+        "lines": [
+          { "who": "lukas", "de": "Hallo! Ich recherchiere die Stadtgeschichte zwischen Kaufhaus, Kornhaus und Bächle.", "pt": "Olá! Estou pesquisando a história urbana entre o Kaufhaus, o Kornhaus e o Bächle." },
+          { "who": "lukas", "de": "Gerade eben notierte ich noch, wie eng Freiburg und Strasbourg historisch verbunden sind.", "pt": "Agora mesmo eu anotava o quanto Freiburg e Strasbourg são ligadas historicamente." }
+        ],
+        "choices": [
+          { "de": "Darf ich deine historische Notiz mitnehmen?", "pt": "Posso levar sua anotação histórica comigo?", "ok": true, "effect": "fechar", "set": ["lukas_feito", "pista:cronica-lukas"], "reward": { "xp": 15, "item": "notiz-lukas", "friend": "Lukas", "provenance": { "source": "Notas históricas do Lukas", "cityId": "freiburg", "npcId": "lukas", "method": "descoberta", "utility": "Resumo das lendas do Bächle e do Kornhaus." } }, "reply": [{ "who": "lukas", "de": "Gern! Frag auch Herr Weber am Kornhaus — er sucht ein Buch aus dem Elsass.", "pt": "Com prazer! Pergunte também ao Herr Weber no Kornhaus — ele procura um livro da Alsácia." }] },
+          { "de": "Stimmt es, dass Jonas Lenas Boot angestoßen hat?", "pt": "É verdade que o Jonas empurrou o barco da Lena?", "ok": true, "info": true, "reply": [{ "who": "lukas", "de": "Nein, ich stand genau daneben: eine Windböe hat das Boot mitgerissen.", "pt": "Não, eu estava bem ao lado: uma rajada de vento levou o barco." }] },
+          { "de": "Kann ich bei dir Äpfel kaufen?", "pt": "Posso comprar maçãs com você?", "ok": false, "reply": [{ "who": "lukas", "de": "Äpfel findest du an Klaras Marktstand, bei mir gibt es nur Chroniken.", "pt": "Maçãs você acha na barraca da Klara, comigo só tem crônicas." }] }
+        ]
+      },
+      "weber_oi": {
+        "lines": [
+          { "who": "weber", "de": "Guten Tag! Eine seltene elsässische Chronik aus meiner Lieferung landete fälschlich in Strasbourg.", "pt": "Bom dia! Uma crônica alsaciana rara da minha remessa foi parar por engano em Strasbourg." },
+          { "who": "weber", "de": "Mein Kollege Monsieur Henri an der Maison Kammerzell hält das Buch zurück — der Zug fährt direkt vom Hauptbahnhof.", "pt": "Meu colega Monsieur Henri junto à Maison Kammerzell está guardando o livro — o trem sai direto do Hauptbahnhof." }
+        ],
+        "choices": [
+          { "de": "Ich nehme den Zug nach Strasbourg und hole das Buch bei Monsieur Henri ab.", "pt": "Vou pegar o trem para Strasbourg e buscar o livro com o Monsieur Henri.", "ok": true, "producoes": ["Ich fahre nach Strasbourg.", "Ich bringe den Brief nach Strasbourg."], "effect": "fechar", "set": ["weber_feito", "pista:strasbourg-weber"], "reward": { "xp": 20, "item": "brief-weber", "friend": "Herr Weber", "provenance": { "source": "Encomenda do Herr Weber (Kornhaus)", "cityId": "freiburg", "npcId": "weber", "method": "recompensa", "utility": "Carta e pista para procurar Monsieur Henri em Strasbourg." } }, "reply": [{ "who": "weber", "de": "Ausgezeichnet! Mit diesem Brief weiß Monsieur Henri sofort, worum es geht.", "pt": "Excelente! Com esta carta o Monsieur Henri saberá imediatamente do que se trata." }] },
+          { "de": "Wie lange dauert die Fahrt mit dem Zug?", "pt": "Quanto tempo leva a viagem de trem?", "ok": true, "info": true, "reply": [{ "who": "weber", "de": "Etwa achtzig Minuten direkt über den Rhein — und im Bahnhof siehst du die Verbindung.", "pt": "Cerca de oitenta minutos cruzando o Reno — e na estação você vê a conexão." }] },
+          { "de": "Gibt es hier frisches Gebäck?", "pt": "Tem pão fresco aqui?", "ok": false, "reply": [{ "who": "weber", "de": "Hier vor dem Kornhaus handle ich nur mit Büchern; Gebäck gibt es bei Frau Hug.", "pt": "Aqui diante do Kornhaus só lido com livros; pães há na Frau Hug." }] }
+        ]
+      },
+      "jonas_oi": {
+        "lines": [
+          { "who": "kind", "de": "Hey! Nur damit du es weißt: Ich habe Lenas Schiffle nicht absichtlich weggeschubst.", "pt": "Ei! Só para você saber: eu não empurrei o Schiffle da Lena de propósito." },
+          { "who": "kind", "de": "Das Segel hat eine Böe erwischt und schon war es in der Strömung.", "pt": "A vela pegou uma rajada e logo já estava na correnteza." }
+        ],
+        "choices": [
+          { "de": "Verstanden, Jonas — gut, dass ich auch deine Version gehört habe.", "pt": "Entendido, Jonas — ainda bem que ouvi a sua versão também.", "ok": true, "effect": "fechar", "set": ["jonas_feito", "pista:versao-jonas"], "reward": { "xp": 12, "friend": "Jonas" }, "reply": [{ "who": "kind", "de": "Danke! Wenn du mehr wissen willst, Lukas hat alles vom Rand aus beobachtet.", "pt": "Obrigado! Se quiser saber mais, o Lukas observou tudo da beirada." }] },
+          { "de": "Woran erkennt man dein eigenes Schiffle?", "pt": "Por onde se reconhece o seu próprio Schiffle?", "ok": true, "info": true, "reply": [{ "who": "kind", "de": "Meins hat einen blauen Rumpf; das rote mit weißem Segel gehört Lena.", "pt": "O meu tem casco azul; o vermelho com vela branca é da Lena." }] },
+          { "de": "Wo kann ich hier Briefe verschicken?", "pt": "Onde posso enviar cartas aqui?", "ok": false, "reply": [{ "who": "kind", "de": "Da musst du die Erwachsenen fragen, zum Beispiel Herr Weber am Kornhaus!", "pt": "Isso você tem que perguntar aos adultos, por exemplo ao Herr Weber no Kornhaus!" }] }
+        ]
+      }
+    }
+  }
+}

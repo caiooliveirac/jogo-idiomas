@@ -1,7 +1,9 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { world } from '../content/world.ts'
-import type { Game } from '../core/game.ts'
+import { syncWorldProgress, type Game } from '../core/game.ts'
+import { cloneDiary } from '../core/diario.ts'
+import { cloneWorldProgress } from '../core/storylets.ts'
 import { migrate, saveV, type SavedState, forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill } from '../core/pedagogia.ts'
 import type { Level } from '../core/types.ts'
@@ -143,6 +145,8 @@ export function captureMemory(mem: SavedState, g: Game, end = false) {
   mem.profile = g.state.profile
   mem.vocab = g.state.vocab
   mem.lex = vocabToLex(mem.vocab)
+  mem.diary = cloneDiary(g.state.diary)
+  mem.world = cloneWorldProgress(syncWorldProgress(g))
   mem.lenaAmiga ||= g.state.flags.includes('devolvido')
   if (end) mem.visitas++
 }

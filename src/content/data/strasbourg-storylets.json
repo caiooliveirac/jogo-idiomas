@@ -1,0 +1,304 @@
+{
+  "cityId": "strasbourg",
+  "speakers": {
+    "henri": "Monsieur Henri",
+    "camille": "Camille",
+    "theo": "Théo"
+  },
+  "npcs": [
+    {
+      "id": "henri",
+      "who": "henri",
+      "at": { "x": -14, "z": 11.8 },
+      "node": "henri_oi",
+      "done": "henri_feito",
+      "color": "#5c4238"
+    },
+    {
+      "id": "camille",
+      "who": "camille",
+      "at": { "x": 16, "z": 0.5 },
+      "node": "camille_oi",
+      "done": "camille_feito",
+      "color": "#9b4d6a",
+      "apron": "#f4ead7"
+    },
+    {
+      "id": "theo",
+      "who": "theo",
+      "at": { "x": -6, "z": 1.5 },
+      "node": "theo_oi",
+      "done": "theo_feito",
+      "color": "#457463"
+    }
+  ],
+  "lexicon": [
+    { "de": "le livre", "pt": "o livro", "re": "livre" },
+    { "de": "la cathédrale", "pt": "a catedral", "re": "cathédrale" },
+    { "de": "le train", "pt": "o trem", "re": "\\btrain\\b" },
+    { "de": "la carte", "pt": "o cartão / o mapa", "re": "\\bcarte\\b" },
+    { "de": "le prix", "pt": "o preço", "re": "\\bprix\\b" },
+    { "de": "la rivière", "pt": "o rio", "re": "rivière|Ill" }
+  ],
+  "storylets": [
+    {
+      "id": "strasbourg-banca-roux",
+      "city": "strasbourg",
+      "npcId": "roux",
+      "npcName": "Madame Roux",
+      "role": "Boulangerie Roux",
+      "title": "Banca da Madame Roux",
+      "summary": "Cumprimentar e pedir um croissant fresco em francês na praça da catedral.",
+      "entryNode": "roux_oi",
+      "challengeId": "banca-roux",
+      "interesses": ["gastronomia", "cotidiano", "viagem"],
+      "skills": ["fala", "escrita", "leitura", "vocabulario"],
+      "doneFlags": ["roux"]
+    },
+    {
+      "id": "strasbourg-livraria-henri",
+      "city": "strasbourg",
+      "npcId": "henri",
+      "npcName": "Monsieur Henri",
+      "role": "Maison Kammerzell · Livraria",
+      "title": "Encomenda com Monsieur Henri",
+      "summary": "Entregar a pista do Herr Weber e retirar o caderno alsaciano na Maison Kammerzell.",
+      "entryNode": "henri_oi",
+      "challengeId": "strasbourg-henri-livro",
+      "interesses": ["livros", "viagem", "investigacao"],
+      "skills": ["leitura", "escrita", "vocabulario"],
+      "doneFlags": ["henri_feito"]
+    },
+    {
+      "id": "strasbourg-atelie-camille",
+      "city": "strasbourg",
+      "npcId": "camille",
+      "npcName": "Camille",
+      "role": "Ateliê da Praça",
+      "title": "Ateliê de gravuras da Camille",
+      "summary": "Conversar sobre gravuras da catedral, avaliar o preço e levar uma lembrança alsaciana.",
+      "entryNode": "camille_oi",
+      "challengeId": "strasbourg-camille-atelie",
+      "interesses": ["artesanato", "comercio"],
+      "skills": ["fala", "leitura", "vocabulario"],
+      "doneFlags": ["camille_feito"]
+    },
+    {
+      "id": "strasbourg-guia-theo",
+      "city": "strasbourg",
+      "npcId": "theo",
+      "npcName": "Théo",
+      "role": "Diante da Cathédrale",
+      "title": "Passeio arquitetônico com Théo",
+      "summary": "Conhecer a catedral de arenito rosa, o rio l’Ill e as conexões de volta a Freiburg.",
+      "entryNode": "theo_oi",
+      "challengeId": "strasbourg-theo-catedral",
+      "interesses": ["historia", "cidade", "viagem"],
+      "skills": ["leitura", "escuta", "vocabulario"],
+      "doneFlags": ["theo_feito"]
+    }
+  ],
+  "challenges": [
+    {
+      "id": "strasbourg-henri-livro",
+      "v": 1,
+      "lang": "fr",
+      "titulo": "Encomenda com Monsieur Henri",
+      "oportunidades": { "leitura": 2, "escrita": 2, "vocabulario": 2 },
+      "interesse": { "id": "interesse:livros-alsacia", "titulo": "Livros e pista de viagem", "detalhe": "Seguir a pista do Herr Weber até a livraria da Maison Kammerzell." },
+      "modalidade": "escrita-curta",
+      "skill": "escrita",
+      "skillsSecundarias": ["leitura", "vocabulario"],
+      "mecanismo": "Confirmar a retirada de le livre de Freiburg com Monsieur Henri em francês.",
+      "contexto": {
+        "quest": "strasbourg-henri",
+        "no": "henri_oi",
+        "npc": "henri",
+        "fimFlags": ["henri_feito"],
+        "cena": "Na Maison Kammerzell, Monsieur Henri guarda le livre vindo de Freiburg por le train."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução sempre visível.", "complexidade": "Cumprimentar e pedir o livro." },
+        "A2": { "suporte": "Tradução sob toque.", "complexidade": "Explicar a ligação com Herr Weber e pegar o caderno." },
+        "B1": { "suporte": "Tradução só sob ajuda.", "complexidade": "Confirmar o envio trocado entre Freiburg e Strasbourg." }
+      },
+      "evidencia": {
+        "demonstrado": "Produção escrita própria ou confirmação sem ajuda na primeira tentativa.",
+        "exposicao": "Escolha guiada ou consulta ao painel."
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["le livre", "le train", "bonjour", "merci"]
+    },
+    {
+      "id": "strasbourg-camille-atelie",
+      "v": 1,
+      "lang": "fr",
+      "titulo": "Ateliê de gravuras da Camille",
+      "oportunidades": { "fala": 2, "leitura": 2, "vocabulario": 2 },
+      "interesse": { "id": "interesse:artesanato-strasbourg", "titulo": "Arte e comércio local", "detalhe": "Escolher uma gravura da catedral e praticar preços em francês." },
+      "modalidade": "fala-livre",
+      "skill": "fala",
+      "skillsSecundarias": ["leitura", "vocabulario"],
+      "mecanismo": "Perguntar sobre a gravura e o preço no ateliê da Camille usando francês.",
+      "contexto": {
+        "quest": "strasbourg-camille",
+        "no": "camille_oi",
+        "npc": "camille",
+        "fimFlags": ["camille_feito"],
+        "cena": "Camille mostra la carte gravada de la cathédrale e explica le prix."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução visível e valores claros.", "complexidade": "Pedir um cartão gravado." },
+        "A2": { "suporte": "Tradução ao tocar.", "complexidade": "Escolher motivo da gravura e pagar." },
+        "B1": { "suporte": "Tradução sob pedido.", "complexidade": "Conversar sobre técnica de gravura e preço justo." }
+      },
+      "evidencia": {
+        "demonstrado": "Produção própria validada ao pedir a gravura sem copiar opções.",
+        "exposicao": "Escolha guiada ou consulta ao painel.",
+        "exigeProducao": true
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["la carte", "le prix", "la cathédrale"]
+    },
+    {
+      "id": "strasbourg-theo-catedral",
+      "v": 1,
+      "lang": "fr",
+      "titulo": "Passeio arquitetônico com Théo",
+      "oportunidades": { "leitura": 2, "escuta": 1, "vocabulario": 2 },
+      "interesse": { "id": "interesse:arquitetura-catedral", "titulo": "Catedral e história", "detalhe": "Explorar curiosidades de Strasbourg e o caminho até a Gare com Théo." },
+      "modalidade": "escolha-dialogo",
+      "skill": "leitura",
+      "skillsSecundarias": ["escuta", "vocabulario"],
+      "mecanismo": "Interpretar orientações urbanas sobre a catedral, o rio l’Ill e a estação de trem.",
+      "contexto": {
+        "quest": "strasbourg-theo",
+        "no": "theo_oi",
+        "npc": "theo",
+        "fimFlags": ["theo_feito"],
+        "cena": "Diante de la cathédrale, Théo aponta la rivière e o caminho de la gare."
+      },
+      "porNivel": {
+        "A1": { "suporte": "Tradução visível.", "complexidade": "Reconhecer marcos da praça." },
+        "A2": { "suporte": "Tradução ao tocar.", "complexidade": "Seguir a explicação sobre o arenito rosa e o rio." },
+        "B1": { "suporte": "Tradução sob ajuda.", "complexidade": "Comparar a catedral de Strasbourg com o Münster de Freiburg." }
+      },
+      "evidencia": {
+        "demonstrado": "Responder corretamente às referências urbanas sem ajuda na primeira tentativa.",
+        "exposicao": "Escolha guiada ou consulta de tradução."
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["la cathédrale", "la rivière", "la gare"]
+    }
+  ],
+  "dialog": {
+    "A1": {
+      "henri_oi": {
+        "lines": [
+          { "who": "henri", "de": "Bonjour ! Vous avez la lettre de Herr Weber !", "pt": "Bom dia! Você está com a carta do Herr Weber!", "if": "pista:strasbourg-weber" },
+          { "who": "henri", "de": "Bonjour ! Je suis Henri. J’ai un livre de Fribourg.", "pt": "Bom dia! Eu sou o Henri. Tenho um livro de Freiburg.", "if": "!pista:strasbourg-weber" },
+          { "who": "henri", "de": "Voici le livre pour Fribourg !", "pt": "Aqui está o livro para Freiburg!" }
+        ],
+        "choices": [
+          { "de": "Merci, Monsieur Henri !", "pt": "Obrigado, Monsieur Henri!", "ok": true, "producoes": ["Je cherche le livre.", "Merci pour le livre."], "effect": "fechar", "set": ["henri_feito", "pista:freiburg-henri"], "reward": { "xp": 20, "item": "livre-alsace", "friend": "Monsieur Henri", "provenance": { "source": "Livraria do Monsieur Henri (Maison Kammerzell)", "cityId": "strasbourg", "npcId": "henri", "method": "recompensa", "utility": "Caderno alsaciano ligado à pista do Herr Weber em Freiburg." } }, "reply": [{ "who": "henri", "de": "Bon retour en train à Fribourg !", "pt": "Boa volta de trem para Freiburg!" }] },
+          { "de": "Où est la gare ?", "pt": "Onde fica a estação?", "ok": true, "info": true, "reply": [{ "who": "henri", "de": "À l’ouest de la place !", "pt": "A oeste da praça!" }] },
+          { "de": "Un croissant, merci.", "pt": "Um croissant, obrigado.", "ok": false, "reply": [{ "who": "henri", "de": "Non, ici c’est une librairie ! Les croissants sont chez Madame Roux.", "pt": "Não, aqui é uma livraria! Os croissants ficam na Madame Roux." }] }
+        ]
+      },
+      "camille_oi": {
+        "lines": [
+          { "who": "camille", "de": "Bonjour ! Une carte de la cathédrale ?", "pt": "Bom dia! Um cartão da catedral?" },
+          { "who": "camille", "de": "Le prix est deux euros.", "pt": "O preço é dois euros." }
+        ],
+        "choices": [
+          { "de": "Oui, une carte, s’il vous plaît !", "pt": "Sim, um cartão, por favor!", "ok": true, "producoes": ["Je voudrais une carte.", "Une carte, s’il vous plaît."], "cost": 200, "effect": "fechar", "set": ["camille_feito"], "reward": { "xp": 15, "item": "carte-camille", "friend": "Camille", "provenance": { "source": "Ateliê da Camille (Strasbourg)", "cityId": "strasbourg", "npcId": "camille", "method": "compra", "utility": "Gravura da Cathédrale de Strasbourg." } }, "reply": [{ "who": "camille", "de": "Merci beaucoup !", "pt": "Muito obrigada!" }] },
+          { "de": "C’est fait main ?", "pt": "É feito à mão?", "ok": true, "info": true, "reply": [{ "who": "camille", "de": "Oui, gravé dans mon atelier !", "pt": "Sim, gravado no meu ateliê!" }] },
+          { "de": "Un billet de train !", "pt": "Um bilhete de trem!", "ok": false, "reply": [{ "who": "camille", "de": "Le train, c’est à la gare ! Ici, je fais des cartes.", "pt": "O trem é na estação! Aqui eu faço cartões." }] }
+        ]
+      },
+      "theo_oi": {
+        "lines": [
+          { "who": "theo", "de": "Salut ! Regarde la cathédrale, elle est très haute !", "pt": "Oi! Olha a catedral, ela é bem alta!" },
+          { "who": "theo", "de": "Au sud, il y a la rivière l’Ill.", "pt": "Ao sul fica o rio l’Ill." }
+        ],
+        "choices": [
+          { "de": "Merci pour le plan, Théo !", "pt": "Obrigado pelo mapa, Théo!", "ok": true, "effect": "fechar", "set": ["theo_feito", "pista:catedral-theo"], "reward": { "xp": 15, "item": "plan-theo", "friend": "Théo", "provenance": { "source": "Passeio com Théo (Cathédrale)", "cityId": "strasbourg", "npcId": "theo", "method": "descoberta", "utility": "Mapa comentado da catedral, do rio l’Ill e da Gare." } }, "reply": [{ "who": "theo", "de": "Bonne promenade à Strasbourg !", "pt": "Bom passeio em Strasbourg!" }] },
+          { "de": "Le train va à Fribourg ?", "pt": "O trem vai para Freiburg?", "ok": true, "info": true, "reply": [{ "who": "theo", "de": "Oui ! Depuis la gare, quatre-vingts minutes.", "pt": "Sim! Saindo da Gare, oitenta minutos." }] },
+          { "de": "Je veux acheter du pain.", "pt": "Quero comprar pão.", "ok": false, "reply": [{ "who": "theo", "de": "Va voir Madame Roux juste là-bas !", "pt": "Vá ver a Madame Roux logo ali!" }] }
+        ]
+      }
+    },
+    "A2": {
+      "henri_oi": {
+        "lines": [
+          { "who": "henri", "de": "Bonjour ! Herr Weber m’a prévenu : vous venez de Fribourg avec sa lettre !", "pt": "Bom dia! O Herr Weber me avisou: você veio de Freiburg com a carta dele!", "if": "pista:strasbourg-weber" },
+          { "who": "henri", "de": "Bonjour ! Je tiens la librairie près de la Maison Kammerzell. J’attends un messager de Fribourg.", "pt": "Bom dia! Eu cuido da livraria junto à Maison Kammerzell. Estou esperando um mensageiro de Freiburg.", "if": "!pista:strasbourg-weber" },
+          { "who": "henri", "de": "Le livre d’Alsace est prêt pour le retour en train.", "pt": "O livro da Alsácia está pronto para a volta de trem." }
+        ],
+        "choices": [
+          { "de": "Je prends le livre pour Herr Weber, merci !", "pt": "Eu levo o livro para o Herr Weber, obrigado!", "ok": true, "producoes": ["Je cherche le livre.", "Merci pour le livre."], "effect": "fechar", "set": ["henri_feito", "pista:freiburg-henri"], "reward": { "xp": 20, "item": "livre-alsace", "friend": "Monsieur Henri", "provenance": { "source": "Livraria do Monsieur Henri (Maison Kammerzell)", "cityId": "strasbourg", "npcId": "henri", "method": "recompensa", "utility": "Caderno alsaciano ligado à pista do Herr Weber em Freiburg." } }, "reply": [{ "who": "henri", "de": "Parfait ! Transmettez mes salutations à Fribourg.", "pt": "Perfeito! Transmita minhas lembranças em Freiburg." }] },
+          { "de": "Pourquoi le livre est-il arrivé ici ?", "pt": "Por que o livro veio parar aqui?", "ok": true, "info": true, "reply": [{ "who": "henri", "de": "Une erreur d’étiquette sur le train régional entre Fribourg et Strasbourg.", "pt": "Um erro de etiqueta no trem regional entre Freiburg e Strasbourg." }] },
+          { "de": "Avez-vous des croissants chauds ?", "pt": "O senhor tem croissants quentes?", "ok": false, "reply": [{ "who": "henri", "de": "Ici je ne vends que des livres ! Demandez à Madame Roux.", "pt": "Aqui só vendo livros! Pergunte à Madame Roux." }] }
+        ]
+      },
+      "camille_oi": {
+        "lines": [
+          { "who": "camille", "de": "Bonjour ! Je grave des cartes de la cathédrale et des maisons à colombages.", "pt": "Bom dia! Eu gravo cartões da catedral e das casas em enxaimel." },
+          { "who": "camille", "de": "Chaque carte coûte deux euros.", "pt": "Cada cartão custa dois euros." }
+        ],
+        "choices": [
+          { "de": "J’aime beaucoup celle-ci, je la prends s’il vous plaît.", "pt": "Gostei muito deste, vou levar por favor.", "ok": true, "producoes": ["Je voudrais une carte.", "Une carte, s’il vous plaît."], "cost": 200, "effect": "fechar", "set": ["camille_feito"], "reward": { "xp": 15, "item": "carte-camille", "friend": "Camille", "provenance": { "source": "Ateliê da Camille (Strasbourg)", "cityId": "strasbourg", "npcId": "camille", "method": "compra", "utility": "Gravura da Cathédrale de Strasbourg." } }, "reply": [{ "who": "camille", "de": "Merci ! Un beau souvenir de Strasbourg.", "pt": "Obrigada! Uma bela lembrança de Strasbourg." }] },
+          { "de": "Connaissez-vous un menuisier à Fribourg ?", "pt": "Você conhece um marceneiro em Freiburg?", "ok": true, "info": true, "reply": [{ "who": "camille", "de": "Oui, Opa Heinrich ! Nos artisans échangent souvent des idées.", "pt": "Sim, Opa Heinrich! Nossos artesãos trocam ideias com frequência." }] },
+          { "de": "Où achète-t-on le ticket de train ?", "pt": "Onde se compra o bilhete de trem?", "ok": false, "reply": [{ "who": "camille", "de": "À la gare, pas à mon atelier ! Voulez-vous une carte ?", "pt": "Na estação, não no meu ateliê! Você quer um cartão?" }] }
+        ]
+      },
+      "theo_oi": {
+        "lines": [
+          { "who": "theo", "de": "Bonjour ! Vous admirez la cathédrale en grès rose ?", "pt": "Bom dia! Está admirando a catedral de arenito rosa?" },
+          { "who": "theo", "de": "Si vous descendez vers le sud, vous arrivez au bord de la rivière l’Ill.", "pt": "Se descer para o sul, chega à margem do rio l’Ill." }
+        ],
+        "choices": [
+          { "de": "Merci, je vais garder votre plan de la place.", "pt": "Obrigado, vou guardar seu mapa da praça.", "ok": true, "effect": "fechar", "set": ["theo_feito", "pista:catedral-theo"], "reward": { "xp": 15, "item": "plan-theo", "friend": "Théo", "provenance": { "source": "Passeio com Théo (Cathédrale)", "cityId": "strasbourg", "npcId": "theo", "method": "descoberta", "utility": "Mapa comentado da catedral, do rio l’Ill e da Gare." } }, "reply": [{ "who": "theo", "de": "Avec plaisir ! N’oubliez pas la librairie de Monsieur Henri.", "pt": "Com prazer! Não esqueça a livraria do Monsieur Henri." }] },
+          { "de": "Est-elle pareille au Münster de Fribourg ?", "pt": "Ela é parecida com o Münster de Freiburg?", "ok": true, "info": true, "reply": [{ "who": "theo", "de": "Toutes deux sont en grès rouge des Vosges et de la Forêt-Noire !", "pt": "Ambas são de arenito vermelho dos Vosges e da Floresta Negra!" }] },
+          { "de": "Je voudrais commander un livre rare.", "pt": "Queria encomendar um livro raro.", "ok": false, "reply": [{ "who": "theo", "de": "Pour les livres, allez voir Monsieur Henri devant la Maison Kammerzell.", "pt": "Para livros, vá ver o Monsieur Henri diante da Maison Kammerzell." }] }
+        ]
+      }
+    },
+    "B1": {
+      "henri_oi": {
+        "lines": [
+          { "who": "henri", "de": "Ah, vous voilà ! La lettre de Herr Weber confirme enfin l’échange du colis.", "pt": "Ah, aí está você! A carta do Herr Weber finalmente confirma a troca do pacote.", "if": "pista:strasbourg-weber" },
+          { "who": "henri", "de": "Bonjour ! Un cahier d’Alsace destiné à Fribourg attend justement ici, près de la Maison Kammerzell.", "pt": "Bom dia! Um caderno da Alsácia destinado a Freiburg está justamente esperando aqui, junto à Maison Kammerzell.", "if": "!pista:strasbourg-weber" },
+          { "who": "henri", "de": "Pouvez-vous le rapporter à Fribourg lors de votre prochain trajet en train ?", "pt": "Você pode levá-lo de volta a Freiburg na sua próxima viagem de trem?" }
+        ],
+        "choices": [
+          { "de": "Bien sûr, je rapporte ce livre à Herr Weber par le train.", "pt": "Claro, levo este livro de volta ao Herr Weber de trem.", "ok": true, "producoes": ["Je cherche le livre.", "Merci pour le livre."], "effect": "fechar", "set": ["henri_feito", "pista:freiburg-henri"], "reward": { "xp": 20, "item": "livre-alsace", "friend": "Monsieur Henri", "provenance": { "source": "Livraria do Monsieur Henri (Maison Kammerzell)", "cityId": "strasbourg", "npcId": "henri", "method": "recompensa", "utility": "Caderno alsaciano ligado à pista do Herr Weber em Freiburg." } }, "reply": [{ "who": "henri", "de": "Mille mercis ! Herr Weber sera ravi de retrouver cette édition.", "pt": "Mil agradecimentos! O Herr Weber ficará encantado em reaver esta edição." }] },
+          { "de": "Comment les deux villes échangent-elles ces éditions ?", "pt": "Como as duas cidades trocam essas edições?", "ok": true, "info": true, "reply": [{ "who": "henri", "de": "Par le train régional qui relie Fribourg et Strasbourg toute la journée.", "pt": "Pelo trem regional que liga Freiburg e Strasbourg o dia todo." }] },
+          { "de": "Vendez-vous des baguettes ici ?", "pt": "Vocês vendem baguetes aqui?", "ok": false, "reply": [{ "who": "henri", "de": "Ce n’est pas une boulangerie — voyez plutôt Madame Roux de l’autre côté.", "pt": "Não é uma padaria — fale com a Madame Roux do outro lado." }] }
+        ]
+      },
+      "camille_oi": {
+        "lines": [
+          { "who": "camille", "de": "Bonjour ! J’imprime à la main des cartes gravées inspirées de la cathédrale.", "pt": "Bom dia! Imprimo à mão cartões gravados inspirados na catedral." },
+          { "who": "camille", "de": "Le prix est fixé à deux euros, mais j’apprécie toujours parler d’artisanat.", "pt": "O preço está fixado em dois euros, mas sempre gosto de falar sobre artesanato." }
+        ],
+        "choices": [
+          { "de": "Votre travail est remarquable, je prends cette carte gravée.", "pt": "Seu trabalho é notável, vou levar este cartão gravado.", "ok": true, "producoes": ["Je voudrais une carte.", "Une carte, s’il vous plaît."], "cost": 200, "effect": "fechar", "set": ["camille_feito"], "reward": { "xp": 15, "item": "carte-camille", "friend": "Camille", "provenance": { "source": "Ateliê da Camille (Strasbourg)", "cityId": "strasbourg", "npcId": "camille", "method": "compra", "utility": "Gravura da Cathédrale de Strasbourg." } }, "reply": [{ "who": "camille", "de": "Merci infiniment ! Bonne continuation sur la place.", "pt": "Muito obrigada! Boa continuação pela praça." }] },
+          { "de": "Combien de temps faut-il pour graver une plaque ?", "pt": "Quanto tempo leva para gravar uma placa?", "ok": true, "info": true, "reply": [{ "who": "camille", "de": "Plusieurs jours de patience, un peu comme la menuiserie d’Opa Heinrich.", "pt": "Vários dias de paciência, um pouco como a marcenaria do Opa Heinrich." }] },
+          { "de": "Où puis-je acheter un croissant ?", "pt": "Onde posso comprar um croissant?", "ok": false, "reply": [{ "who": "camille", "de": "À la boulangerie de Madame Roux ! Ici, ce sont des gravures.", "pt": "Na padaria da Madame Roux! Aqui são gravuras." }] }
+        ]
+      },
+      "theo_oi": {
+        "lines": [
+          { "who": "theo", "de": "Bonjour ! Entre la flèche de la cathédrale et la rivière l’Ill, chaque façade raconte une époque.", "pt": "Bom dia! Entre a torre da catedral e o rio l’Ill, cada fachada conta uma época." },
+          { "who": "theo", "de": "Je distribue ce petit plan commenté pour les voyageurs venus par le train.", "pt": "Eu distribuo este pequeno mapa comentado para viajantes vindos de trem." }
+        ],
+        "choices": [
+          { "de": "Je le prends avec plaisir, cela m’aide beaucoup à m’orienter.", "pt": "Aceito com prazer, isso me ajuda muito a me orientar.", "ok": true, "effect": "fechar", "set": ["theo_feito", "pista:catedral-theo"], "reward": { "xp": 15, "item": "plan-theo", "friend": "Théo", "provenance": { "source": "Passeio com Théo (Cathédrale)", "cityId": "strasbourg", "npcId": "theo", "method": "descoberta", "utility": "Mapa comentado da catedral, do rio l’Ill e da Gare." } }, "reply": [{ "who": "theo", "de": "Profitez bien de la ville — la gare est tout près si vous rentrez à Fribourg.", "pt": "Aproveite bem a cidade — a Gare é bem perto se voltar a Freiburg." }] },
+          { "de": "Quel bâtiment mérite un détour sur la place ?", "pt": "Qual prédio merece uma parada na praça?", "ok": true, "info": true, "reply": [{ "who": "theo", "de": "La Maison Kammerzell, juste où travaille Monsieur Henri.", "pt": "A Maison Kammerzell, bem onde trabalha o Monsieur Henri." }] },
+          { "de": "Pouvez-vous me vendre une gravure ?", "pt": "Você pode me vender uma gravura?", "ok": false, "reply": [{ "who": "theo", "de": "Moi je fais le guide ! Les gravures sont à l’atelier de Camille.", "pt": "Eu faço o papel de guia! As gravuras estão no ateliê da Camille." }] }
+        ]
+      }
+    }
+  }
+}

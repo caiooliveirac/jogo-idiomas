@@ -1,7 +1,19 @@
 // Esboço da 2ª cidade (prova de reaproveitamento): mesma engine, outro idioma, outro mapa.
 // Conteúdo provisório (P-25): uma conversa curta na banca da Madame Roux.
-import type { CityContent, Dialog } from '../core/types.ts'
+import type { CityContent, Dialog, NpcDef, Speaker, Word } from '../core/types.ts'
+import type { ChallengeDef } from '../core/pedagogia.ts'
+import type { StoryletDef } from '../core/storylets.ts'
 import { DESAFIO_ROUX } from './desafios.ts'
+import strasbourgPackRaw from './data/strasbourg-storylets.json' with { type: 'json' }
+
+const strasbourgPack = strasbourgPackRaw as {
+  speakers: Partial<Record<Speaker, string>>
+  npcs: NpcDef[]
+  lexicon: Word[]
+  storylets: StoryletDef[]
+  challenges: ChallengeDef[]
+  dialog: { A1: Dialog; A2: Dialog; B1: Dialog }
+}
 
 const A1: Dialog = {
   roux_oi: {
@@ -49,11 +61,19 @@ export const strasbourg: CityContent = {
   id: 'strasbourg',
   name: 'Strasbourg · Place de la Cathédrale',
   lang: 'fr',
-  challenges: [DESAFIO_ROUX],
-  intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral.',
-  npcs: [{ id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true }],
-  speakers: { roux: 'Madame Roux' },
-  dialog: { A1, A2, B1 },
+  challenges: [DESAFIO_ROUX, ...strasbourgPack.challenges],
+  storylets: strasbourgPack.storylets,
+  intro: 'Strasbourg! Escolha livre na Place de la Cathédrale: Madame Roux, Monsieur Henri, Camille ou Théo.',
+  npcs: [
+    { id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true },
+    ...strasbourgPack.npcs,
+  ],
+  speakers: { roux: 'Madame Roux', ...strasbourgPack.speakers },
+  dialog: {
+    A1: { ...A1, ...strasbourgPack.dialog.A1 },
+    A2: { ...A2, ...strasbourgPack.dialog.A2 },
+    B1: { ...B1, ...strasbourgPack.dialog.B1 },
+  },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -66,6 +86,7 @@ export const strasbourg: CityContent = {
     { de: 'merci', pt: 'obrigado', re: 'merci' },
     { de: 's’il vous plaît', pt: 'por favor', re: 's.il vous pla' },
     { de: 'la gare', pt: 'a estação', re: '\\bgare\\b' },
+    ...strasbourgPack.lexicon,
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }

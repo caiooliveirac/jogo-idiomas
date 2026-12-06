@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "intents": [
+    {
+      "id": "baechle_lenda",
+      "city": "freiburg",
+      "category": "cidade",
+      "question": "O que é o Bächle e qual é a lenda de Freiburg?",
+      "targetPhrase": "Was ist das Bächle?",
+      "keywords": ["baechle", "bachle", "lenda", "legende", "canal", "canaleta", "agua", "wasser", "casar", "heiraten", "pisar"],
+      "guideAnswer": "O Bächle são os pequenos canais de água que correm pelas ruas de Freiburg desde a Idade Média. A lenda diz que quem pisa no Bächle sem querer acaba se casando com alguém da cidade.",
+      "ownerNpcId": "lukas",
+      "diaryClue": {
+        "id": "clue:baechle-lenda",
+        "kind": "pista",
+        "city": "freiburg",
+        "title": "A lenda do Bächle",
+        "summary": "Lukas e os moradores explicam que o Bächle cruza a Münsterplatz desde a Idade Média; pisar nele rende o colecionável da lenda.",
+        "npcId": "lukas"
+      }
+    },
+    {
+      "id": "barco_lena",
+      "city": "freiburg",
+      "category": "npcs",
+      "question": "Onde fica a Lena e como reconhecer o barquinho dela?",
+      "targetPhrase": "Welches Boot gehört Lena?",
+      "keywords": ["lena", "barco", "barquinho", "boot", "schiffle", "vermelho", "rot", "vela", "segel", "grade", "gitter", "jonas"],
+      "guideAnswer": "Lena brinca perto da Fischbrunnen. O barquinho dela é o vermelho com vela branca, construído pelo Opa Heinrich; o barco azul pertence ao Jonas.",
+      "ownerNpcId": "lena",
+      "diaryClue": {
+        "id": "clue:barco-lena",
+        "kind": "pista",
+        "city": "freiburg",
+        "title": "Barquinho vermelho da Lena",
+        "summary": "O Schiffle da Lena é vermelho com vela branca e segue pelo braço esquerdo rumo ao Martinstor.",
+        "npcId": "lena"
+      }
+    },
+    {
+      "id": "padaria_hug",
+      "city": "freiburg",
+      "category": "npcs",
+      "question": "O que vende a padaria da Frau Hug?",
+      "targetPhrase": "Was gibt es bei Frau Hug?",
+      "keywords": ["padaria", "baeckerei", "backerei", "hug", "brezel", "pretzel", "pao", "brot", "laugenstange", "nusszopf", "tuete", "tute", "saquinho", "comida"],
+      "guideAnswer": "A Bäckerei Hug fica no lado sul da Münsterplatz. Ela vende Brezeln, Laugenstangen e Nusszopf — e quem ajuda a neta Lena ganha o lanche por conta da casa.",
+      "ownerNpcId": "hug",
+      "diaryClue": {
+        "id": "clue:padaria-hug",
+        "kind": "pista",
+        "city": "freiburg",
+        "title": "Bäckerei Hug no lado sul",
+        "summary": "Frau Hug é avó da Lena e atende no lado sul da praça com Brezeln, Laugenstangen e Nusszopf.",
+        "npcId": "hug"
+      }
+    },
+    {
+      "id": "oficina_opa",
+      "city": "freiburg",
+      "category": "npcs",
+      "question": "Onde fica a oficina do Opa Heinrich?",
+      "targetPhrase": "Wo ist Opas Werkstatt?",
+      "keywords": ["opa", "heinrich", "avo", "oficina", "werkstatt", "marceneiro", "schreiner", "madeira", "holz", "carimbo", "stempel", "artesanato"],
+      "guideAnswer": "Opa Heinrich, avô da Lena e marceneiro dos barquinhos, trabalha na oficina atrás do Münster (lado nordeste da praça).",
+      "ownerNpcId": "opa",
+      "diaryClue": {
+        "id": "clue:oficina-opa",
+        "kind": "pista",
+        "city": "freiburg",
+        "title": "Oficina do Opa Heinrich",
+        "summary": "Atrás do Münster fica a marcenaria do Opa Heinrich, onde ele fabrica Schiffle e carimbos de madeira.",
+        "npcId": "opa"
+      }
+    },
+    {
+      "id": "mercado_klara",
+      "city": "freiburg",
+      "category": "npcs",
+      "question": "Onde comprar frutas e negociar preços na feira?",
+      "targetPhrase": "Wo ist der Markt?",
+      "keywords": ["klara", "feira", "markt", "muenstermarkt", "maca", "apfel", "aepfel", "fruta", "preco", "preis", "pechinchar", "desconto", "mercador"],
+      "guideAnswer": "Klara atende nas barracas centrais da Münstermarkt com maçãs da Floresta Negra (2,00 €). Mercadores podem avaliar o preço justo e negociar descontos.",
+      "ownerNpcId": "klara",
+      "diaryClue": {
+        "id": "clue:mercado-klara",
+        "kind": "pista",
+        "city": "freiburg",
+        "title": "Barraca da Klara na Münstermarkt",
+        "summary": "Klara vende frutas da Floresta Negra no centro da praça e aceita negociação de Mercadores.",
+        "npcId": "klara"
+      }
+    },
+    {
+      "id": "historia_kaufhaus",
+      "city": "freiburg",
+      "category": "cidade",
+      "question": "Quem conhece as histórias do Kaufhaus e do Kornhaus?",
+      "targetPhrase": "Wer kennt die Stadtgeschichte?",
+      "keywords": ["lukas", "historia", "geschichte", "kaufhaus", "kornhaus", "cronica", "catedral", "muenster", "munster", "torre"],
+      "guideAnswer": "Lukas anota crônicas históricas perto do lado oeste do Kornhaus e conhece a ligação entre o Kaufhaus, o Bächle e a região da Alsácia.",
+      "ownerNpcId": "lukas"
+    },
+    {
+      "id": "encomenda_weber",
+      "city": "freiburg",
+      "category": "viagem",
+      "question": "Por que viajar de trem para Strasbourg?",
+      "targetPhrase": "Warum nach Strasbourg fahren?",
+      "keywords": ["weber", "livro", "buch", "carta", "brief", "encomenda", "strasbourg", "franca", "motivo", "viagem", "alsacia", "elsass", "henri"],
+      "guideAnswer": "Herr Weber, livreiro diante do Kornhaus, procura uma crônica alsaciana enviada por engano para Monsieur Henri em Strasbourg. Falar com ele registra essa pista para a viagem de trem.",
+      "ownerNpcId": "weber",
+      "suggestedTargetCity": "strasbourg",
+      "diaryClue": {
+        "id": "clue:viagem-weber",
+        "kind": "viagem",
+        "city": "freiburg",
+        "title": "Pista do Herr Weber rumo a Strasbourg",
+        "summary": "Herr Weber precisa recuperar um livro raro guardado por Monsieur Henri perto da Maison Kammerzell em Strasbourg.",
+        "npcId": "weber",
+        "travelTo": "strasbourg"
+      }
+    },
+    {
+      "id": "trem_estacao",
+      "city": "global",
+      "category": "viagem",
+      "question": "Onde fica a estação de trem e quanto custa o bilhete?",
+      "targetPhrase": "Wo ist der Bahnhof? / Où est la gare ?",
+      "keywords": ["trem", "zug", "train", "estacao", "bahnhof", "hauptbahnhof", "gare", "bilhete", "ticket", "passagem", "viajar"],
+      "guideAnswer": "A estação fica no lado oeste da praça (Hauptbahnhof em Freiburg; Gare em Strasbourg). A travessia direta leva 80 minutos e custa 19,90 €, levando seu herói, inventário e diário juntos.",
+      "ownerNpcId": "weber",
+      "suggestedTargetCity": "strasbourg"
+    },
+    {
+      "id": "profissoes_acoes",
+      "city": "global",
+      "category": "mecanica",
+      "question": "Como funcionam as profissões e ações reais do personagem?",
+      "keywords": ["profissao", "profissoes", "job", "skill", "habilidade", "gastronomo", "mercador", "investigador", "viajante", "fabricar", "avaliar", "investigar"],
+      "guideAnswer": "Você pode trocar de profissão na Ficha a qualquer momento. Viajante traça rotas e entalha lembranças; Mercador avalia preço justo e pechincha; Gastrônomo investiga ingredientes e monta lanches; Investigador cruza versões e detecta contradições.",
+      "ownerNpcId": "opa"
+    },
+    {
+      "id": "como_aprender",
+      "city": "global",
+      "category": "idioma",
+      "question": "Qual a diferença entre XP do personagem e proficiência no idioma?",
+      "keywords": ["xp", "nivel", "cefr", "evidencia", "proficiencia", "idioma", "alemao", "frances", "vocabulario", "revisao", "a1", "a2", "b1"],
+      "guideAnswer": "XP sobe seu personagem de RPG. Já o perfil do idioma ('Seu alemão' / 'Seu francês') só cresce com evidência real sem ajuda na 1ª tentativa. Nenhuma missão fica trancada pelo nível CEFR.",
+      "ownerNpcId": "lukas"
+    },
+    {
+      "id": "diario_pistas",
+      "city": "global",
+      "category": "mecanica",
+      "question": "Para que serve o Diário e como não ficar perdido?",
+      "keywords": ["diario", "pista", "pistas", "perdido", "preso", "ajuda", "mapa", "quadro", "objetivo", "encaminhamento"],
+      "guideAnswer": "O Diário guarda pistas, encaminhamentos entre NPCs e motivos de viagem automaticamente. Combine o Diário com o Quadro da Cidade para ir direto até qualquer morador sem ordem fixa.",
+      "ownerNpcId": "lukas"
+    },
+    {
+      "id": "boulangerie_roux",
+      "city": "strasbourg",
+      "category": "npcs",
+      "question": "Onde fica a padaria da Madame Roux em Strasbourg?",
+      "targetPhrase": "Où est la boulangerie de Madame Roux ?",
+      "keywords": ["roux", "madame", "boulangerie", "croissant", "pain", "chocolat", "bonjour", "padaria", "frances"],
+      "guideAnswer": "Madame Roux atende na Boulangerie Roux, no lado sul da Place de la Cathédrale, vendendo croissants frescos por 1,20 €.",
+      "ownerNpcId": "roux",
+      "diaryClue": {
+        "id": "clue:roux-strasbourg",
+        "kind": "pista",
+        "city": "strasbourg",
+        "title": "Boulangerie da Madame Roux",
+        "summary": "No lado sul da praça de Strasbourg, Madame Roux vende croissants frescos e pratica pedidos em francês.",
+        "npcId": "roux"
+      }
+    },
+    {
+      "id": "livraria_henri",
+      "city": "strasbourg",
+      "category": "viagem",
+      "question": "Onde encontrar Monsieur Henri e o livro do Herr Weber?",
+      "targetPhrase": "Où est Monsieur Henri ?",
+      "keywords": ["henri", "kammerzell", "livraria", "librairie", "livre", "livro", "cahier", "alsace", "fribourg", "voltar"],
+      "guideAnswer": "Monsieur Henri trabalha junto à Maison Kammerzell, no lado sudoeste da praça da catedral. Ele guarda o caderno alsaciano pedido por Herr Weber de Freiburg.",
+      "ownerNpcId": "henri",
+      "suggestedTargetCity": "freiburg",
+      "diaryClue": {
+        "id": "clue:henri-strasbourg",
+        "kind": "viagem",
+        "city": "strasbourg",
+        "title": "Monsieur Henri na Maison Kammerzell",
+        "summary": "Monsieur Henri guarda o Cahier d’Alsace e envia notícias de volta ao Herr Weber em Freiburg.",
+        "npcId": "henri",
+        "travelTo": "freiburg"
+      }
+    },
+    {
+      "id": "artesanato_camille",
+      "city": "strasbourg",
+      "category": "npcs",
+      "question": "O que faz Camille no ateliê de Strasbourg?",
+      "targetPhrase": "Que fait Camille dans son atelier ?",
+      "keywords": ["camille", "atelie", "atelier", "gravura", "carte", "cartao", "arte", "lembranca"],
+      "guideAnswer": "Camille imprime cartões gravados à mão da catedral no lado leste da praça (2,00 €) e troca referências com artesãos de Freiburg como Opa Heinrich.",
+      "ownerNpcId": "camille",
+      "diaryClue": {
+        "id": "clue:camille-atelie",
+        "kind": "pista",
+        "city": "strasbourg",
+        "title": "Ateliê de gravuras da Camille",
+        "summary": "Camille produz cartões gravados à mão na Place de la Cathédrale e conhece o trabalho de Opa Heinrich.",
+        "npcId": "camille"
+      }
+    },
+    {
+      "id": "catedral_theo",
+      "city": "strasbourg",
+      "category": "cidade",
+      "question": "Quem guia pela Cathédrale e pelo rio l’Ill?",
+      "targetPhrase": "Qui présente la cathédrale ?",
+      "keywords": ["theo", "catedral", "cathedrale", "ill", "rio", "riviere", "arquitetura", "plan", "mapa"],
+      "guideAnswer": "Théo fica diante da Cathédrale de Strasbourg e entrega um mapa comentado destacando o arenito rosa, o rio l’Ill ao sul e a Gare ao oeste.",
+      "ownerNpcId": "theo",
+      "diaryClue": {
+        "id": "clue:theo-catedral",
+        "kind": "pista",
+        "city": "strasbourg",
+        "title": "Roteiro da Cathédrale com Théo",
+        "summary": "Théo apresenta a catedral de arenito rosa, o rio l’Ill e o trajeto direto de volta a Freiburg.",
+        "npcId": "theo"
+      }
+    }
+  ],
+  "npcKnowledge": {
+    "lena": {
+      "name": "Lena",
+      "city": "freiburg",
+      "knows": ["barco_lena", "baechle_lenda"],
+      "replies": {
+        "barco_lena": { "target": "Mein Schiffle ist rot mit weißem Segel — Opa hat es gebaut!", "pt": "Meu Schiffle é vermelho com vela branca — o vovô construiu!" },
+        "baechle_lenda": { "target": "Im Bächle spielen wir jeden Tag! Aber pass auf deine Schuhe auf!", "pt": "A gente brinca no Bächle todo dia! Mas cuidado com seus sapatos!" }
+      },
+      "refers": {
+        "oficina_opa": { "toNpcId": "opa", "target": "Frag meinen Opa in seiner Werkstatt hinter dem Münster!", "pt": "Pergunta para o meu avô na oficina dele atrás do Münster!" },
+        "padaria_hug": { "toNpcId": "hug", "target": "Meine Oma Frau Hug kennt alle Brote in ihrer Bäckerei!", "pt": "Minha avó Frau Hug conhece todos os pães na padaria dela!" },
+        "encomenda_weber": { "toNpcId": "weber", "target": "Bücher und Züge? Da kennt sich Herr Weber am Kornhaus aus!", "pt": "Livros e trens? Quem entende disso é o Herr Weber no Kornhaus!" },
+        "trem_estacao": { "toNpcId": "weber", "target": "Herr Weber weiß alles über den Zug nach Strasbourg!", "pt": "O Herr Weber sabe tudo sobre o trem para Strasbourg!" }
+      },
+      "unknownReply": { "target": "Hm, das weiß ich leider nicht genau. Vielleicht weiß jemand auf dem Platz mehr!", "pt": "Hum, isso eu infelizmente não sei direito. Talvez alguém na praça saiba mais!" },
+      "suggestedQuestions": [
+        "Qual é o barquinho da Lena?",
+        "Onde fica a oficina do Opa Heinrich?",
+        "Por que viajar de trem para Strasbourg?"
+      ]
+    },
+    "hug": {
+      "name": "Frau Hug",
+      "city": "freiburg",
+      "knows": ["padaria_hug", "barco_lena"],
+      "replies": {
+        "padaria_hug": { "target": "Bei mir gibt es frische Brezeln, Laugenstangen und Nusszopf — alles aus dem Ofen!", "pt": "Aqui comigo há Brezeln frescas, Laugenstangen e Nusszopf — tudo saído do forno!" },
+        "barco_lena": { "target": "Lena spielt oft am Fischbrunnen mit dem roten Schiffle von meinem Mann.", "pt": "A Lena brinca muito na Fischbrunnen com o barquinho vermelho do meu marido." }
+      },
+      "refers": {
+        "oficina_opa": { "toNpcId": "opa", "target": "Mein Mann Heinrich arbeitet in seiner Werkstatt hinter dem Münster.", "pt": "Meu marido Heinrich trabalha na oficina dele atrás do Münster." },
+        "mercado_klara": { "toNpcId": "klara", "target": "Für frische Äpfel gehst du am besten zu Klara auf dem Münstermarkt!", "pt": "Para maçãs frescas, o melhor é ir até a Klara na Münstermarkt!" },
+        "encomenda_weber": { "toNpcId": "weber", "target": "Wenn du nach Strasbourg willst, sprich mit Herr Weber vor dem Kornhaus!", "pt": "Se quiser ir a Strasbourg, fale com o Herr Weber diante do Kornhaus!" },
+        "trem_estacao": { "toNpcId": "weber", "target": "Herr Weber am Kornhaus kennt den Zug nach Strasbourg genau.", "pt": "O Herr Weber no Kornhaus conhece bem o trem para Strasbourg." }
+      },
+      "unknownReply": { "target": "Tut mir leid, damit kenne ich mich nicht aus — ich bleibe lieber bei Mehl und Ofen.", "pt": "Desculpe, disso eu não entendo — prefiro ficar com farinha e forno." },
+      "suggestedQuestions": [
+        "O que vende a padaria da Frau Hug?",
+        "Onde comprar frutas na feira?",
+        "Onde fica a oficina do Opa Heinrich?"
+      ]
+    },
+    "opa": {
+      "name": "Opa Heinrich",
+      "city": "freiburg",
+      "knows": ["oficina_opa", "barco_lena", "profissoes_acoes"],
+      "replies": {
+        "oficina_opa": { "target": "Hier hinter dem Münster baue ich Schiffle und Holzstempel aus Schwarzwald-Tanne.", "pt": "Aqui atrás do Münster eu construo Schiffle e carimbos de abeto da Floresta Negra." },
+        "barco_lena": { "target": "Ich habe Lenas rotes Boot gebaut — mit weißem Segel, damit man es gut sieht.", "pt": "Eu construí o barco vermelho da Lena — com vela branca para enxergar bem." },
+        "profissoes_acoes": { "target": "Jedes Handwerk öffnet eigene Wege: schätzen, handeln, forschen oder selbst bauen.", "pt": "Cada ofício abre caminhos próprios: avaliar, negociar, investigar ou fabricar." }
+      },
+      "refers": {
+        "padaria_hug": { "toNpcId": "hug", "target": "Brot und Brezeln macht meine Frau in der Bäckerei Hug auf der Südseite!", "pt": "Pão e Brezeln quem faz é minha esposa na Bäckerei Hug no lado sul!" },
+        "encomenda_weber": { "toNpcId": "weber", "target": "Für das Buch in Strasbourg frag am besten Herr Weber am Kornhaus.", "pt": "Sobre o livro em Strasbourg, pergunte ao Herr Weber no Kornhaus." },
+        "historia_kaufhaus": { "toNpcId": "lukas", "target": "Lukas schreibt alles über das Kaufhaus und die Stadtgeschichte auf.", "pt": "O Lukas anota tudo sobre o Kaufhaus e a história da cidade." }
+      },
+      "unknownReply": { "target": "Da muss ich passen, mein Freund — ich kenne mich nur mit Holz und der Werkstatt aus.", "pt": "Nessa fico devendo, meu amigo — só entendo mesmo de madeira e da oficina." },
+      "suggestedQuestions": [
+        "Onde fica a oficina do Opa Heinrich?",
+        "Como funcionam as profissões?",
+        "Por que viajar de trem para Strasbourg?"
+      ]
+    },
+    "klara": {
+      "name": "Klara",
+      "city": "freiburg",
+      "knows": ["mercado_klara", "profissoes_acoes"],
+      "replies": {
+        "mercado_klara": { "target": "Auf dem Münstermarkt verkaufe ich frische Schwarzwald-Äpfel für zwei Euro.", "pt": "Na Münstermarkt vendo maçãs frescas da Floresta Negra por dois euros." },
+        "profissoes_acoes": { "target": "Als Händler kannst du Preise schätzen und feilschen; als Gastronom lernst du Zutaten.", "pt": "Como Mercador você avalia preços e pechincha; como Gastrônomo aprende ingredientes." }
+      },
+      "refers": {
+        "padaria_hug": { "toNpcId": "hug", "target": "Brezeln und Gebäck gibt es nebenan bei Frau Hug!", "pt": "Brezeln e pães ficam ali perto na Frau Hug!" },
+        "encomenda_weber": { "toNpcId": "weber", "target": "Reise nach Strasbourg? Sprich mal mit Herr Weber vor dem Kornhaus!", "pt": "Viagem para Strasbourg? Fale com o Herr Weber diante do Kornhaus!" },
+        "baechle_lenda": { "toNpcId": "lukas", "target": "Lukas kennt jede Legende über das Bächle!", "pt": "O Lukas conhece cada lenda sobre o Bächle!" }
+      },
+      "unknownReply": { "target": "Das weiß ich leider nicht — ich kenne vor allem den Markt und unsere Obsthöfe.", "pt": "Isso eu infelizmente não sei — conheço sobretudo a feira e nossos pomares." },
+      "suggestedQuestions": [
+        "Onde comprar frutas e negociar preços na feira?",
+        "O que é o Bächle e qual é a lenda?",
+        "Por que viajar de trem para Strasbourg?"
+      ]
+    },
+    "lukas": {
+      "name": "Lukas",
+      "city": "freiburg",
+      "knows": ["baechle_lenda", "historia_kaufhaus", "como_aprender", "diario_pistas"],
+      "replies": {
+        "baechle_lenda": { "target": "Wer ins Bächle tritt, heiratet laut Legende jemanden aus Freiburg!", "pt": "Quem pisa no Bächle, segundo a lenda, casa com alguém de Freiburg!" },
+        "historia_kaufhaus": { "target": "Das rote Kaufhaus und das Kornhaus prägen den Münsterplatz seit Jahrhunderten.", "pt": "O Kaufhaus vermelho e o Kornhaus marcam a Münsterplatz há séculos." },
+        "como_aprender": { "target": "Notiere neue Wörter und probiere eigene Sätze — Übung ohne Hilfe zählt am meisten.", "pt": "Anote palavras novas e teste frases próprias — prática sem ajuda é o que conta mais." },
+        "diario_pistas": { "target": "Im Tagebuch sammelst du alle Hinweise von uns, damit du nie stecken bleibst.", "pt": "No Diário você junta todas as pistas nossas para nunca ficar preso." }
+      },
+      "refers": {
+        "encomenda_weber": { "toNpcId": "weber", "target": "Herr Weber gleich am Kornhaus hat eine echte Spur nach Strasbourg!", "pt": "O Herr Weber logo no Kornhaus tem uma pista real para Strasbourg!" },
+        "oficina_opa": { "toNpcId": "opa", "target": "Die Werkstatt von Opa Heinrich findest du hinter dem Münster.", "pt": "A oficina do Opa Heinrich fica atrás do Münster." },
+        "barco_lena": { "toNpcId": "jonas", "target": "Frag auch Jonas am Brunnen — er hat gesehen, wie der Wind das Boot erfasst hat.", "pt": "Pergunte também ao Jonas perto da fonte — ele viu como o vento pegou o barco." }
+      },
+      "unknownReply": { "target": "Dazu steht nichts in meinen Chroniken — ich möchte lieber nichts erfinden.", "pt": "Não há nada sobre isso nas minhas crônicas — prefiro não inventar." },
+      "suggestedQuestions": [
+        "O que é o Bächle e qual é a lenda?",
+        "Por que viajar de trem para Strasbourg?",
+        "Para que serve o Diário?"
+      ]
+    },
+    "weber": {
+      "name": "Herr Weber",
+      "city": "freiburg",
+      "knows": ["encomenda_weber", "trem_estacao"],
+      "replies": {
+        "encomenda_weber": { "target": "Mein elsässisches Buch liegt bei Monsieur Henri an der Maison Kammerzell in Strasbourg.", "pt": "Meu livro alsaciano está com o Monsieur Henri na Maison Kammerzell em Strasbourg." },
+        "trem_estacao": { "target": "Der Hauptbahnhof liegt im Westen des Platzes — 80 Minuten bis Strasbourg, 19,90 €.", "pt": "O Hauptbahnhof fica a oeste da praça — 80 minutos até Strasbourg, 19,90 €." }
+      },
+      "refers": {
+        "historia_kaufhaus": { "toNpcId": "lukas", "target": "Für lokale Chroniken von Freiburg sprich am besten mit Lukas!", "pt": "Para crônicas locais de Freiburg, fale com o Lukas!" },
+        "mercado_klara": { "toNpcId": "klara", "target": "Proviant für die Zugfahrt bekommst du bei Klara auf dem Markt.", "pt": "Lanche para a viagem de trem você consegue com a Klara na feira." },
+        "oficina_opa": { "toNpcId": "opa", "target": "Opa Heinrich hinter dem Münster baut wunderbare Holzarbeiten.", "pt": "Opa Heinrich atrás do Münster faz trabalhos maravilhosos em madeira." }
+      },
+      "unknownReply": { "target": "Darüber habe ich leider keine verlässliche Auskunft in meinen Unterlagen.", "pt": "Sobre isso infelizmente não tenho informação confiável nos meus registros." },
+      "suggestedQuestions": [
+        "Por que viajar de trem para Strasbourg?",
+        "Onde fica a estação de trem?",
+        "Quem conhece as histórias do Kornhaus?"
+      ]
+    },
+    "jonas": {
+      "name": "Jonas",
+      "city": "freiburg",
+      "knows": ["barco_lena", "baechle_lenda"],
+      "replies": {
+        "barco_lena": { "target": "Lenas Boot ist rot mit weißem Segel, meins ist blau — und echt, der Wind war’s!", "pt": "O barco da Lena é vermelho com vela branca, o meu é azul — e sério, foi o vento!" },
+        "baechle_lenda": { "target": "Wenn du ins Bächle trittst, lachen alle über die Hochzeitslegende!", "pt": "Se você pisar no Bächle, todo mundo ri da lenda do casamento!" }
+      },
+      "refers": {
+        "historia_kaufhaus": { "toNpcId": "lukas", "target": "Lukas stand daneben und schreibt alles auf!", "pt": "O Lukas estava ao lado e anota tudo!" },
+        "oficina_opa": { "toNpcId": "opa", "target": "Lenas Opa baut die besten Boote hinter dem Münster!", "pt": "O avô da Lena faz os melhores barcos atrás do Münster!" }
+      },
+      "unknownReply": { "target": "Keine Ahnung! Ich bin nur zum Bootespielen hier.", "pt": "Nem ideia! Eu só vim brincar com os barquinhos aqui." },
+      "suggestedQuestions": [
+        "Qual é o barquinho da Lena?",
+        "Onde fica a oficina do Opa Heinrich?",
+        "Quem conhece as histórias do Kaufhaus?"
+      ]
+    },
+    "passant": {
+      "name": "Passante",
+      "city": "freiburg",
+      "knows": ["baechle_lenda", "trem_estacao"],
+      "replies": {
+        "baechle_lenda": { "target": "Vorsicht am Bächle — wer hineintritt, heiratet in Freiburg!", "pt": "Cuidado no Bächle — quem pisa nele casa em Freiburg!" },
+        "trem_estacao": { "target": "Der Hauptbahnhof liegt gleich westlich vom Platz.", "pt": "O Hauptbahnhof fica logo a oeste da praça." }
+      },
+      "refers": {
+        "encomenda_weber": { "toNpcId": "weber", "target": "Fragen Sie Herr Weber vor dem Kornhaus!", "pt": "Pergunte ao Herr Weber diante do Kornhaus!" }
+      },
+      "unknownReply": { "target": "Entschuldigung, das weiß ich leider nicht.", "pt": "Desculpe, isso infelizmente não sei." },
+      "suggestedQuestions": [
+        "O que é o Bächle?",
+        "Onde fica a estação de trem?"
+      ]
+    },
+    "roux": {
+      "name": "Madame Roux",
+      "city": "strasbourg",
+      "knows": ["boulangerie_roux", "trem_estacao"],
+      "replies": {
+        "boulangerie_roux": { "target": "Mes croissants sortent du four toute la matinée pour un euro vingt !", "pt": "Meus croissants saem do forno a manhã inteira por um euro e vinte!" },
+        "trem_estacao": { "target": "La gare est juste à l’ouest de la place, avec le train direct vers Fribourg.", "pt": "A Gare fica logo a oeste da praça, com o trem direto para Freiburg." }
+      },
+      "refers": {
+        "livraria_henri": { "toNpcId": "henri", "target": "Pour les livres venus de Fribourg, voyez Monsieur Henri près de la Maison Kammerzell !", "pt": "Para livros vindos de Freiburg, fale com o Monsieur Henri perto da Maison Kammerzell!" },
+        "artesanato_camille": { "toNpcId": "camille", "target": "Camille expose ses cartes gravées à l’est de la place.", "pt": "A Camille expõe seus cartões gravados a leste da praça." },
+        "catedral_theo": { "toNpcId": "theo", "target": "Théo devant la cathédrale connaît toute l’histoire du quartier.", "pt": "O Théo diante da catedral conhece toda a história do bairro." }
+      },
+      "unknownReply": { "target": "Désolée, je ne sais pas répondre à cela — demandez peut-être à mes voisins sur la place.", "pt": "Desculpe, não sei responder a isso — talvez pergunte aos meus vizinhos na praça." },
+      "suggestedQuestions": [
+        "Onde fica a padaria da Madame Roux?",
+        "Onde encontrar Monsieur Henri?",
+        "Quem guia pela Cathédrale?"
+      ]
+    },
+    "henri": {
+      "name": "Monsieur Henri",
+      "city": "strasbourg",
+      "knows": ["livraria_henri", "encomenda_weber", "trem_estacao"],
+      "replies": {
+        "livraria_henri": { "target": "Je garde le Cahier d’Alsace près de la Maison Kammerzell pour mon ami Herr Weber.", "pt": "Guardo o Cahier d’Alsace junto à Maison Kammerzell para meu amigo Herr Weber." },
+        "encomenda_weber": { "target": "Le colis de Herr Weber est bien arrivé ici par erreur ; merci de faire le lien entre nos deux villes !", "pt": "O pacote do Herr Weber chegou mesmo aqui por engano; obrigado por fazer a ponte entre nossas duas cidades!" },
+        "trem_estacao": { "target": "La gare relie Strasbourg et Fribourg en 80 minutes pour 19,90 €.", "pt": "A Gare liga Strasbourg e Freiburg em 80 minutos por 19,90 €." }
+      },
+      "refers": {
+        "artesanato_camille": { "toNpcId": "camille", "target": "Allez voir Camille à l’est de la place, elle grave de superbes cartes.", "pt": "Vá ver a Camille a leste da praça, ela grava cartões incríveis." },
+        "catedral_theo": { "toNpcId": "theo", "target": "Théo devant la cathédrale donne un excellent plan de la ville.", "pt": "O Théo diante da catedral entrega um excelente mapa da cidade." },
+        "boulangerie_roux": { "toNpcId": "roux", "target": "Pour un croissant chaud, traversez vers Madame Roux.", "pt": "Para um croissant quente, atravesse até a Madame Roux." }
+      },
+      "unknownReply": { "target": "Je préfère ne rien inventer : je n’ai pas cette information dans ma librairie.", "pt": "Prefiro não inventar nada: não tenho essa informação na minha livraria." },
+      "suggestedQuestions": [
+        "Onde encontrar Monsieur Henri e o livro do Herr Weber?",
+        "Onde fica a estação de trem?",
+        "O que faz Camille no ateliê?"
+      ]
+    },
+    "camille": {
+      "name": "Camille",
+      "city": "strasbourg",
+      "knows": ["artesanato_camille", "profissoes_acoes"],
+      "replies": {
+        "artesanato_camille": { "target": "Je grave à la main des cartes de la cathédrale dans mon atelier pour deux euros.", "pt": "Gravo à mão cartões da catedral no meu ateliê por dois euros." },
+        "profissoes_acoes": { "target": "Les voyageurs et marchands adorent comparer nos techniques entre Strasbourg et Fribourg.", "pt": "Viajantes e mercadores adoram comparar nossas técnicas entre Strasbourg e Freiburg." }
+      },
+      "refers": {
+        "livraria_henri": { "toNpcId": "henri", "target": "Monsieur Henri près de la Maison Kammerzell s’occupe des livres anciens.", "pt": "O Monsieur Henri junto à Maison Kammerzell cuida dos livros antigos." },
+        "catedral_theo": { "toNpcId": "theo", "target": "Théo devant la cathédrale explique très bien l’architecture.", "pt": "O Théo diante da catedral explica muito bem a arquitetura." },
+        "boulangerie_roux": { "toNpcId": "roux", "target": "Pour un croissant, passez chez Madame Roux au sud de la place.", "pt": "Para um croissant, passe na Madame Roux ao sul da praça." }
+      },
+      "unknownReply": { "target": "Je ne sais pas exactement, mais demandez à Théo ou à Monsieur Henri !", "pt": "Não sei exatamente, mas pergunte ao Théo ou ao Monsieur Henri!" },
+      "suggestedQuestions": [
+        "O que faz Camille no ateliê de Strasbourg?",
+        "Onde encontrar Monsieur Henri?",
+        "Como funcionam as profissões?"
+      ]
+    },
+    "theo": {
+      "name": "Théo",
+      "city": "strasbourg",
+      "knows": ["catedral_theo", "trem_estacao", "diario_pistas"],
+      "replies": {
+        "catedral_theo": { "target": "La cathédrale est bâtie en grès rose, et la rivière l’Ill coule juste au sud.", "pt": "A catedral foi construída em arenito rosa, e o rio l’Ill corre logo ao sul." },
+        "trem_estacao": { "target": "La gare est à l’ouest : un train direct vous ramène à Fribourg en 80 minutes.", "pt": "A Gare fica a oeste: um trem direto leva você de volta a Freiburg em 80 minutos." },
+        "diario_pistas": { "target": "Gardez vos notes dans le journal : chaque rencontre relie un lieu à un autre.", "pt": "Guarde suas notas no Diário: cada encontro liga um lugar a outro." }
+      },
+      "refers": {
+        "livraria_henri": { "toNpcId": "henri", "target": "Monsieur Henri à la Maison Kammerzell vous renseignera sur les livres de Fribourg.", "pt": "O Monsieur Henri na Maison Kammerzell informa sobre os livros de Freiburg." },
+        "artesanato_camille": { "toNpcId": "camille", "target": "Pour des souvenirs gravés à la main, allez voir Camille !", "pt": "Para lembranças gravadas à mão, vá ver a Camille!" },
+        "boulangerie_roux": { "toNpcId": "roux", "target": "Madame Roux tient la boulangerie juste au sud de la place.", "pt": "A Madame Roux cuida da padaria logo ao sul da praça." }
+      },
+      "unknownReply": { "target": "Je n’ai pas cette information sur mon plan — mieux vaut ne pas deviner.", "pt": "Não tenho essa informação no meu mapa — melhor não chutar." },
+      "suggestedQuestions": [
+        "Quem guia pela Cathédrale e pelo rio l’Ill?",
+        "Onde fica a estação de trem?",
+        "Onde encontrar Monsieur Henri?"
+      ]
+    }
+  }
+}

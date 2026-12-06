@@ -8,6 +8,8 @@ import {
   cloneVocabStore, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
   normalizeVocabStore, normalizeTerm, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
 } from './vocab.ts'
+import { cloneDiary, emptyDiary, normalizeDiary, type DiaryStore } from './diario.ts'
+import { cloneWorldProgress, emptyWorldProgress, normalizeWorldProgress, type WorldProgress } from './storylets.ts'
 
 export const CHALLENGE_SCHEMA = 1 as const
 export const SAVE_VERSION = 2 as const
@@ -222,6 +224,8 @@ export interface SavedState {
   profile: ProfileByLang
   vocab: VocabStore
   interesses: string[]
+  diary: DiaryStore
+  world: WorldProgress
 }
 
 export interface SaveInput {
@@ -232,6 +236,8 @@ export interface SaveInput {
   profile?: ProfileByLang
   vocab?: VocabStore
   interesses?: string[]
+  diary?: DiaryStore
+  world?: WorldProgress
 }
 
 export interface MigrateOptions {
@@ -582,6 +588,8 @@ export function saveV(input: SaveInput): string {
     profile,
     vocab,
     interesses: [...new Set((input.interesses ?? []).map(i => i.trim().toLowerCase()).filter(Boolean))],
+    diary: cloneDiary(normalizeDiary(input.diary)),
+    world: cloneWorldProgress(normalizeWorldProgress(input.world)),
   }
   return JSON.stringify(payload)
 }
@@ -601,6 +609,8 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     profile: {},
     vocab: emptyVocabStore(),
     interesses: [],
+    diary: emptyDiary(),
+    world: emptyWorldProgress(),
   }
 
   let parsed: unknown = raw
@@ -678,7 +688,12 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active])] }
+    return {
+      v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab,
+      interesses: [...new Set([...interesses, ...active])],
+      diary: normalizeDiary(obj.diary),
+      world: normalizeWorldProgress(obj.world),
+    }
   }
 
   const vocab = obj.vocab
@@ -686,6 +701,8 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     : lexToVocab(rawLex, defaultLang, opts.lexicon, opts.now ?? 0)
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab, defaultLang)
+  const diary = normalizeDiary(obj.diary)
+  const world = normalizeWorldProgress(obj.world)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses, diary, world }
 }
