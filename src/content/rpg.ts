@@ -18,15 +18,85 @@ export const rpg: RpgCatalog = {
     { id: 'contradicao', job: 'investigador', level: 2, name: 'Widerspruch', pt: 'Perceber contradição' },
   ],
   items: [
-    { id: 'brezel', name: 'Brezel', pt: 'pretzel', kind: 'comida' },
-    { id: 'laugenstange', name: 'Laugenstange', pt: 'palito de pretzel', kind: 'comida' },
-    { id: 'nusszopf', name: 'Nusszopf', pt: 'trança de nozes', kind: 'comida' },
-    { id: 'tuete', name: 'Papiertüte', pt: 'saquinho de papel', kind: 'ferramenta' },
-    { id: 'schiffle', name: 'Opas Schiffle', pt: 'o barquinho do avô da Lena', kind: 'lembranca' },
-    { id: 'lenda-baechle', name: 'Die Bächle-Legende', pt: 'a lenda do Bächle', kind: 'lembranca' },
-    { id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida' },
-    { id: 'honig', name: 'Schwarzwaldhonig', pt: 'mel da Floresta Negra', kind: 'comida' },
-    { id: 'apfel', name: 'Marktapfel', pt: 'maçã da feira', kind: 'comida' },
-    { id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete' },
+    {
+      id: 'brezel', name: 'Brezel', pt: 'pretzel', kind: 'comida',
+      utility: 'Lanche tradicional de Freiburg; pode ser combinado com mel da Floresta Negra na receita de pão temperado.',
+      routes: ['Pedido na Bäckerei Hug', 'Cortesia da Frau Hug após ajudar a Lena'],
+    },
+    {
+      id: 'laugenstange', name: 'Laugenstange', pt: 'palito de pretzel', kind: 'comida',
+      utility: 'Pãozinho de soda servido na padaria; também serve de base para fabricar pão temperado com mel.',
+      routes: ['Pedido na Bäckerei Hug (B1)', 'Cortesia da Frau Hug após ajudar a Lena'],
+    },
+    {
+      id: 'nusszopf', name: 'Nusszopf', pt: 'trança de nozes', kind: 'comida',
+      utility: 'Doce artesanal da padaria da Frau Hug para viagens e conversas na praça.',
+      routes: ['Pedido de opção doce na Bäckerei Hug (B1)'],
+    },
+    {
+      id: 'tuete', name: 'Papiertüte', pt: 'saquinho de papel', kind: 'ferramenta',
+      utility: 'Embalagem prática para carregar pães e especiarias da feira.',
+      routes: ['Aceitar embalagem na Bäckerei Hug'],
+    },
+    {
+      id: 'schiffle', name: 'Opas Schiffle', pt: 'o barquinho do avô da Lena', kind: 'lembranca',
+      utility: 'Barquinho artesanal feito pelo Opa Schreiner; pode receber vela reserva na oficina atrás do Münster.',
+      routes: ['Reencontro e corrida no Bächle com a Lena'],
+    },
+    {
+      id: 'lenda-baechle', name: 'Die Bächle-Legende', pt: 'a lenda do Bächle', kind: 'lembranca',
+      utility: 'Registro cultural da Münsterplatz lembrado pelos moradores.',
+      routes: ['Pisar acidentalmente no Bächle', 'Conversar com Klara ou moradores sobre o Bächle'],
+    },
+    {
+      id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida',
+      utility: 'Pão clássico da Boulangerie Roux em Strasbourg.',
+      routes: ['Pedido em francês na Boulangerie Roux'],
+    },
+    {
+      id: 'honig', name: 'Schwarzwaldhonig', pt: 'mel da Floresta Negra', kind: 'comida',
+      utility: 'Mel regional da barraca da Hanna; serve para fabricar pão temperado com mel.',
+      routes: ['Compra na barraca da Hanna na Münsterplatz', 'Compra com desconto após cortesia ou negociação'],
+    },
+    {
+      id: 'apfel', name: 'Marktapfel', pt: 'maçã da feira', kind: 'comida',
+      utility: 'Fruta fresca da feira da Münsterplatz.',
+      routes: ['Compra na barraca da Hanna na Münsterplatz'],
+    },
+    {
+      id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete',
+      utility: 'Passagem ferroviária entre Freiburg (Hauptbahnhof) e Strasbourg (Gare), sem bloqueio por nível.',
+      routes: ['Compra na estação Hauptbahnhof em Freiburg', 'Compra na estação Gare em Strasbourg'],
+    },
+    {
+      id: 'carta-weber', name: 'Empfehlungsschreiben von Weber', pt: 'carta de recomendação do Herr Weber', kind: 'bilhete',
+      utility: 'Abre diálogo direto, contexto literário e acolhida especial com o livreiro Henri na Maison Kammerzell em Strasbourg.',
+      routes: ['Encomenda na Buchhandlung Weber na lateral leste da praça', 'Investigação com Herr Weber após pista da Klara'],
+    },
+    {
+      id: 'mel-floresta', name: 'Kornhaus-Waldhonig', pt: 'mel silvestre do Kornhaus', kind: 'comida',
+      utility: 'Mel silvestre selecionado no Kornhaus; ingrediente nobre para fabricar pão temperado e negociar na feira.',
+      routes: ['Compra direta na banca do Lukas no Kornhaus', 'Avaliação e negociação de mercador com Lukas'],
+    },
+    {
+      id: 'vela-madeira', name: 'Ersatzsegel aus Holz', pt: 'vela reserva artesanal de madeira', kind: 'ferramenta',
+      utility: 'Peça artesanal para reparar e reforçar o barquinho Schiffle da Lena no Bächle.',
+      routes: ['Encomenda em alemão na oficina do Opa Schreiner', 'Fabricação na bancada com habilidade de receita/oficina'],
+    },
+    {
+      id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca',
+      utility: 'Exemplar raro procurado por Herr Weber; conecta a rede de livreiros entre Freiburg e Strasbourg.',
+      routes: ['Encomenda de Herr Weber concluída com recado de Henri em Strasbourg', 'Pesquisa literária no eixo Freiburg–Strasbourg'],
+    },
+    {
+      id: 'mapa-praca', name: 'Platzkarte Münsterplatz', pt: 'mapa comentado da Münsterplatz', kind: 'ferramenta',
+      utility: 'Reúne placas históricas do Kaufhaus e rotas diretas para Kornhaus, Werkstatt e Buchhandlung Weber.',
+      routes: ['Leitura da placa histórica com Klara no Historisches Kaufhaus', 'Orientação cultural na Münsterplatz'],
+    },
+    {
+      id: 'pao-mel', name: 'Honigbrot', pt: 'pão temperado com mel da Floresta Negra', kind: 'comida',
+      utility: 'Receita artesanal que combina pão da padaria com mel da região; útil em viagens e para ganhar afinidade.',
+      routes: ['Fabricar como Gastrônomo ou Viajante combinando pão (Brezel/Laugenstange) e mel (Honig/Waldhonig)'],
+    },
   ],
 }
