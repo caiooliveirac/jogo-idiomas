@@ -12,14 +12,6 @@
   #cena { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
   button { font: inherit; color: inherit; cursor: pointer; }
   [hidden] { display: none !important; }
-  #topo { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
-  #nivel { background: var(--acento); color: #fff; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
-  #objetivo { background: rgba(251,245,234,.92); border: 1px solid var(--borda); padding: 6px 11px; border-radius: 10px; flex: 1; max-width: 460px; }
-  #fichaBtn, #missaoBtn, #encomendasBtn { pointer-events: auto; background: var(--tinta); color: #fff; border: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; }
-  #missaoBtn { background: var(--acento); }
-  #encomendasBtn { background: #4b3f72; }
-  #som { pointer-events: auto; background: rgba(251,245,234,.92); border: 1px solid var(--borda); border-radius: 10px; padding: 6px 10px; }
-  #som.mudo { background: #fbe1db; border-color: var(--acento); }
   #rotulos { position: fixed; inset: 0; pointer-events: none; }
   .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
   .rotulo.npc { background: rgba(251,245,234,.95); color: var(--tinta); border: 1px solid var(--borda); font-weight: 600; }
@@ -94,7 +86,6 @@
   .jobs { display: flex; gap: 6px; flex-wrap: wrap; } .job { background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 6px 10px; } .job small { display: block; color: #7a6a5a; font-size: 11px; } .job.on { border-color: var(--acento); }
   .skills { list-style: none; padding: 0; font-size: 14px; } .skills li { color: #9a8a7a; } .skills li.tem { color: var(--tinta); } .skills small { color: #9a8a7a; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .cols small { color: #8a7a6a; }
-  #minimapa { position: fixed; left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--papel); box-shadow: 0 3px 12px rgba(60,40,20,.3); background: #e8d9c0; touch-action: none; }
   body[data-fase='dialogo'] #minimapa { display: none; }
   #estacao { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(420px, calc(100% - 150px)); background: var(--papel); border: 2px solid var(--borda); border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(60,40,20,.25); }
   #estacao small { color: #7a6a5a; } .destinos { display: grid; gap: 6px; margin-top: 6px; } .destinos button { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 10px; } .destinos button.com-pista { border-color: #4b3f72; background: #faf6ff; } .destinos small { display: block; } .estacao-pista { display: block; margin-top: 5px; padding: 5px 8px; border-radius: 8px; background: #efe9fa; color: #3a2f5c; font-size: 12px; } .viagem { font-size: 18px; text-align: center; margin: 8px 0; } .erro { color: var(--acento); margin: 6px 0 0; }
@@ -263,15 +254,44 @@
 <body>
 <canvas id="cena"></canvas>
 <div id="rotulos"></div>
-<div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="encomendasBtn" class="alvo-toque" hidden aria-label="encomendas">Encomendas</button><button id="missaoBtn" class="alvo-toque" hidden aria-label="previsão das missões">Missões</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
+<div id="topo">
+  <button id="quadro" class="alvo-toque" hidden aria-label="Caderno de viagem e menu (Tab)">
+    <span class="quadro-anel"><b id="nivelHeroi">Nv 1</b></span>
+    <span class="quadro-barras">
+      <i class="barra b-carimbos" title="carimbos"><u></u></i>
+      <i class="barra b-palavras" title="palavras ouvidas e ditas"><u class="ouv"></u><u class="dit"></u></i>
+      <small><span id="nivel">—</span> · <span id="dinheiro"></span></small>
+    </span>
+    <i class="pip" hidden></i>
+  </button>
+  <span id="objetivo">Freiburg · Münsterplatz</span>
+  <button id="relogio" class="alvo-toque" hidden aria-label="Dia e hora na cidade"><i class="astro"></i><b id="relogioDia"></b><span id="relogioHora"></span><i class="feira" title="feira aberta"></i></button>
+</div>
 <div id="avisos"></div>
 <canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
+<button id="mapaMini" class="alvo-toque" aria-label="Abrir o mapa (M)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div id="menu" class="tela" hidden><div class="card wanderbuch">
+  <button type="button" class="fechar alvo-toque" aria-label="Fechar caderno">✕</button>
+  <nav id="menuAtalhos" aria-label="menu">
+    <button id="mapaBtn" class="alvo-toque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa<kbd>M</kbd></button>
+    <button id="missaoBtn" class="alvo-toque" hidden aria-label="previsão das missões"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4zM9.5 9l2 2 3.5-4"/></svg>Missões<kbd>J</kbd></button>
+    <button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Personagem<kbd>C</kbd></button>
+    <button id="encomendasBtn" class="alvo-toque" hidden aria-label="encomendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9"/></svg>Encomendas<kbd>L</kbd></button>
+    <button id="atalhosBtn" class="alvo-toque"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/></svg>Atalhos<kbd>H</kbd></button>
+    <button id="som" class="alvo-toque" aria-label="som">🔊</button>
+  </nav>
+  <div id="cadernoPagina"></div>
+</div></div>
+<div id="mapaGrande" class="tela" hidden><div class="card mapa"><button type="button" class="fechar alvo-toque" aria-label="Fechar mapa">✕</button><canvas aria-label="mapa da cidade: toque para ir"></canvas></div></div>
+<div id="atalhos" class="tela" hidden></div>
+<div id="carimboVoa" hidden></div>
 <div id="ficha" class="tela" hidden></div>
 <div id="missao" class="tela" hidden></div>
 <div id="encomenda" class="tela" hidden></div>
 <div id="vocab-painel" hidden></div>
 <div id="estacao" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>
+<div id="chamados" aria-label="conversas abertas"></div>
 <div id="balao" hidden></div>
 <div id="dialogo" hidden></div>
 <button id="acao" class="alvo-toque" hidden>Pegar</button>

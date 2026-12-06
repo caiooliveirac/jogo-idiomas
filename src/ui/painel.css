@@ -1,0 +1,123 @@
+/* Painel do herói (src/ui/painel.ts): papel, tinta e carimbo, como o caderno de viagem. */
+:root { --ouro: #c8961e; --verde: #3f7d49; --sombra: 0 3px 10px rgba(60,40,20,.28); --topo: max(10px, env(safe-area-inset-top)); }
+
+#topo { position: fixed; top: var(--topo); left: 10px; right: 10px; display: flex; gap: 8px; align-items: flex-start; pointer-events: none; z-index: 3; }
+#topo > * { pointer-events: auto; }
+
+/* quadro do herói: anel de XP com o nível, duas barras e o dinheiro */
+#quadro { display: flex; align-items: center; gap: 7px; padding: 3px 12px 3px 3px; min-height: 52px; border: 2px solid var(--tinta); border-radius: 30px 14px 14px 30px; background: var(--papel); box-shadow: var(--sombra); position: relative; flex: none; }
+.quadro-anel { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(closest-side, var(--papel) 76%, transparent 78%), conic-gradient(var(--acento) var(--xp, 0%), #e3d3b6 0); border: 1.5px solid var(--tinta); }
+.quadro-anel b { font: 700 12px/1 Georgia, serif; }
+.quadro-barras { display: grid; gap: 4px; width: 74px; }
+.barra { display: block; position: relative; height: 7px; border-radius: 4px; background: #e9dcc3; border: 1px solid rgba(43,36,32,.55); overflow: hidden; }
+.barra u { position: absolute; left: 0; top: 0; bottom: 0; text-decoration: none; transition: width .6s ease; }
+.b-carimbos u { width: var(--carimbos, 0%); background: var(--ouro); }
+.b-palavras .ouv { width: var(--ouvidas, 0%); background: #9cc7a2; }
+.b-palavras .dit { width: var(--ditas, 0%); background: var(--verde); }
+.quadro-barras small { font-size: 11px; line-height: 1; color: #5c4d40; white-space: nowrap; text-align: left; }
+#nivel { font-weight: 700; color: var(--acento); }
+#quadro .pip { position: absolute; left: 38px; top: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--acento); border: 2px solid var(--papel); animation: pisca 1.6s ease-in-out infinite; }
+@keyframes pisca { 50% { transform: scale(1.25); } }
+
+#objetivo { flex: 0 1 auto; min-width: 0; margin: 9px auto 0; max-width: min(460px, 100%); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--borda); background: rgba(251,245,234,.92); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+
+/* relógio da cidade: dia no idioma, hora, sol ou lua, toldo quando a feira está aberta */
+#relogio { display: flex; align-items: center; gap: 5px; flex: none; margin-top: 4px; padding: 0 10px; min-height: 44px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--papel); box-shadow: var(--sombra); font-variant-numeric: tabular-nums; font-size: 13px; }
+#relogio b { font: 700 14px/1 Georgia, serif; color: var(--acento); }
+#relogio .astro { width: 13px; height: 13px; border-radius: 50%; background: #e9a821; box-shadow: 0 0 0 2px rgba(233,168,33,.3); }
+#relogio[data-noite='true'] .astro { background: transparent; box-shadow: inset -4px -1px 0 0 #4b3f72; }
+#relogio .feira { display: none; width: 14px; height: 9px; border-radius: 2px 2px 5px 5px; background: repeating-linear-gradient(90deg, var(--acento) 0 3.5px, #fff 3.5px 7px); border: 1px solid var(--tinta); }
+#relogio[data-feira='true'] .feira { display: block; }
+
+/* fios abertos: etiquetas coladas na margem */
+#chamados { position: fixed; left: 10px; top: calc(var(--topo) + 64px); display: grid; gap: 5px; justify-items: start; z-index: 2; }
+#corrida:not([hidden]) ~ #chamados { top: calc(var(--topo) + 84px); }
+body #corrida { top: calc(var(--topo) + 62px); }
+body:not([data-fase='explorar']) #chamados { display: none; }
+.chamado { display: flex; align-items: center; gap: 6px; padding: 2px 9px 2px 6px; min-height: 30px; border: 1.5px solid var(--tinta); border-radius: 4px 12px 12px 4px; background: rgba(251,245,234,.94); box-shadow: 0 2px 5px rgba(60,40,20,.2); font-size: 13px; }
+.chamado:nth-child(odd) { transform: rotate(-.7deg); } .chamado:nth-child(even) { transform: rotate(.5deg); }
+.chamado i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--papel); box-shadow: 0 0 0 1.5px var(--tinta); flex: none; }
+.chamado b { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.chamado.novo b { font-family: Georgia, serif; }
+.chamado-dist { color: #6a5a4a; font-variant-numeric: tabular-nums; }
+.chamado-seta { color: var(--acento); flex: none; }
+
+/* minimapa: moldura de tinta e botão de abrir o mapa */
+#minimapa { position: fixed; left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); width: 132px; height: 132px; border-radius: 50%; border: 3px solid var(--papel); outline: 2px solid var(--tinta); box-shadow: 0 4px 14px rgba(60,40,20,.35); background: #d9c9a8; touch-action: none; }
+#mapaMini { position: fixed; left: 108px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 100px); width: 34px; height: 34px; min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--tinta); background: var(--papel); box-shadow: var(--sombra); }
+#mapaMini::before { content: ''; position: absolute; inset: -6px; }
+body:not([data-fase]) #mapaMini, body:not([data-fase]) #minimapa, body[data-fase='dialogo'] #mapaMini, body[data-fase='fim'] #mapaMini { display: none; }
+
+/* menu: o caderno aberto */
+#menu, #mapaGrande, #atalhos { z-index: 9; }
+.card.wanderbuch, .card.atalhos, .card.mapa { position: relative; max-height: 92vh; overflow: auto; border: 2px solid var(--tinta); }
+.card.wanderbuch { width: min(600px, 100%); background: linear-gradient(90deg, transparent 27px, rgba(184,67,47,.28) 27px 28.5px, transparent 28.5px), repeating-linear-gradient(var(--papel) 0 27px, #e6d8bd 27px 28px); padding-left: 40px; }
+.card .fechar { position: absolute; right: 8px; top: 8px; background: none; border: none; min-width: 44px; min-height: 44px; font-size: 18px; z-index: 1; }
+#menuAtalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; margin: 0 40px 6px 0; }
+#menuAtalhos button { position: relative; display: grid; justify-items: center; gap: 2px; min-height: 64px; padding: 8px 4px 6px; border: 1.5px solid var(--tinta); border-radius: 12px; background: #fff; font-size: 12px; font-weight: 600; box-shadow: 0 2px 0 rgba(43,36,32,.25); }
+#menuAtalhos button:active { transform: translateY(2px); box-shadow: none; }
+#menuAtalhos svg { width: 26px; height: 26px; fill: none; stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#menuAtalhos kbd { position: absolute; right: 5px; top: 4px; }
+#som { font-size: 24px !important; }
+#som.mudo { background: #fbe1db !important; }
+kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px solid var(--tinta); border-bottom-width: 2.5px; border-radius: 5px; background: #fff; font: 600 11px/1.4 system-ui, sans-serif; text-align: center; }
+@media (pointer: coarse) { #menuAtalhos kbd { display: none; } }
+
+.wanderbuch h2 { font: 700 22px/1.2 Georgia, serif; margin: 10px 0 4px; } .wanderbuch h2 small { font-weight: 400; font-style: italic; color: #7a6a5a; font-size: 15px; }
+.wanderbuch > div > h3, .atalhos h3 { margin: 14px 0 6px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
+.wanderbuch > div > h3 small { letter-spacing: 0; text-transform: none; font-weight: 400; color: #7a6a5a; }
+.carimbos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px 6px; }
+.morador { display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 12px; }
+.morador b { font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.morador.aberto b::after { content: ' •'; color: var(--ouro); }
+.selo { display: block; } .selo.vazio { color: #b9a88c; }
+.pingos { display: flex; gap: 3px; } .pingos i { width: 7px; height: 7px; border-radius: 50%; border: 1.2px solid var(--tinta); } .pingos i.on { background: var(--ouro); }
+.semana { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.semana li { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 44px; padding: 5px 0; border: 1px dashed #b9a88c; border-radius: 8px; }
+.semana li.hoje { border: 2px solid var(--acento); background: #fff7f4; }
+.semana b { font: 700 13px/1 Georgia, serif; }
+.semana i { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1.2px var(--tinta); }
+.reveres { display: flex; flex-wrap: wrap; gap: 6px; }
+.rever { padding: 6px 12px; border: 1.5px solid var(--tinta); border-radius: 18px; background: #fff; font-size: 15px; }
+.rever.virada { background: #eef6ee; border-style: dashed; }
+.caderno-pe { margin: 14px 0 0; font-size: 12px; color: #6a5a4a; }
+
+.card.mapa { width: min(900px, 100%); padding: 8px; }
+.card.mapa canvas { display: block; width: 100%; height: min(78vh, 720px); border-radius: 12px; touch-action: none; }
+.card.atalhos { width: min(520px, 100%); }
+.teclas { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.teclas li { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 8px; font-size: 14px; }
+.teclas .caps { display: flex; gap: 3px; flex-wrap: wrap; } .teclas small { color: #7a6a5a; font-size: 12px; text-align: right; }
+
+/* dica de tecla nos botões de ação: só com mouse */
+@media (hover: hover) and (pointer: fine) {
+  #acoesHeroi button { position: relative; }
+  #acoesHeroi button[data-tecla]::after { content: attr(data-tecla); position: absolute; left: -9px; bottom: -4px; min-width: 18px; padding: 0 4px; border: 1px solid var(--tinta); border-bottom-width: 2px; border-radius: 5px; background: #fff; color: var(--tinta); font: 600 10px/1.5 system-ui, sans-serif; }
+}
+
+/* carimbo novo: cai, bate no papel e some na direção do caderno */
+#carimboVoa { position: fixed; left: 50%; top: 30%; margin: -60px 0 0 -60px; pointer-events: none; z-index: 6; }
+#carimboVoa.bate { animation: bate 2.2s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes bate {
+  0% { transform: scale(2.6) rotate(-18deg); opacity: 0; }
+  14% { transform: scale(.92) rotate(0deg); opacity: 1; }
+  20%, 62% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(calc(-50vw + 90px), calc(-30vh + 80px)) scale(.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { #carimboVoa.bate { animation-duration: .01s; } #quadro .pip { animation: none; } }
+
+@media (max-width: 560px) {
+  #topo { flex-wrap: wrap; row-gap: 6px; }
+  #objetivo { order: 3; flex: 1 1 100%; margin: 0; font-size: 13px; padding: 4px 10px; }
+  #relogio { margin-left: auto; }
+  #chamados { top: calc(var(--topo) + 94px); }
+  #corrida:not([hidden]) ~ #chamados { top: calc(var(--topo) + 114px); }
+  body #corrida { top: calc(var(--topo) + 92px); }
+  #avisos { top: calc(var(--topo) + 96px) !important; }
+  .chamado:nth-child(n+3) { display: none; }
+  #minimapa { width: 112px; height: 112px; }
+  #mapaMini { left: 90px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 82px); }
+  .card.wanderbuch { padding: 14px 12px 16px 36px; }
+  #menuAtalhos { grid-template-columns: repeat(3, 1fr); }
+  .teclas li { grid-template-columns: 96px 1fr; } .teclas small { display: none; }
+}
