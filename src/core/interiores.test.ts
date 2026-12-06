@@ -48,10 +48,10 @@ import { migrate, SAVE_VERSION, saveV } from './pedagogia.ts'
 import { findPaidApiReferences, validateContentPurity, validateWorldContent } from './validar-conteudo.ts'
 
 describe('validação estrutural dos interiores de Freiburg', () => {
-  it('registra exatamente 2 interiores em Freiburg e 0 em Strasbourg, preservando o casario pintado', () => {
+  it('registra os 6 interiores de Freiburg (padaria, antiquário, Weinstube, oficina, arquivo, quarto) e 0 em Strasbourg, preservando o casario pintado', () => {
     expect(freiburgMapa.escala).toBe(1.5)
     expect(freiburgMapa.interiors).toBe(freiburgInteriors)
-    expect(freiburgInteriors.map(i => i.id)).toEqual(['padaria-hug', 'antiquario-weber'])
+    expect(freiburgInteriors.map(i => i.id)).toEqual(['padaria-hug', 'antiquario-weber', 'weinstube-seidel', 'werkstatt-sommer', 'stadtarchiv', 'quarto-heroi'])
     expect(strasbourgMapa.interiors).toBeUndefined()
 
     // Bäckerei Hug (escala ×1,5) mantém o portal dentro do vestíbulo norte e returnAt livre diante da fachada
@@ -81,7 +81,7 @@ describe('validação estrutural dos interiores de Freiburg', () => {
     expect(dist(antiquarioWeberInterior.portal.at, weberOrder.cluePoint.at)).toBeGreaterThan(2.6)
   })
 
-  it('aprova padaria-hug e antiquario-weber em escala, porta, balcão, corredores, spawn, retorno e alcançabilidade', () => {
+  it('aprova todos os interiores em escala, porta, balcão, corredores, spawn, retorno e alcançabilidade', () => {
     for (const def of freiburgInteriors) {
       const res = validateInteriorDef(def, freiburgMapa, freiburg)
       expect(res.errors, def.id).toEqual([])
@@ -102,7 +102,8 @@ describe('validação estrutural dos interiores de Freiburg', () => {
 
       // Balcões em escala.limites.balcaoM e teto sólido nos sólidos de parede/câmera (mas fora dos sólidos de caminhada)
       const counters = def.fixtures.filter(f => f.kind === 'balcao')
-      expect(counters.length).toBeGreaterThanOrEqual(1)
+      // loja com atendente tem balcão; o quarto do herói não
+      if (def.npcs.length) expect(counters.length).toBeGreaterThanOrEqual(1)
       for (const c of counters) {
         expect(c.top).toBeGreaterThanOrEqual(escala.limites.balcaoM[0])
         expect(c.top).toBeLessThanOrEqual(escala.limites.balcaoM[1])
