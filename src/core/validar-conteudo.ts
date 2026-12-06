@@ -4,7 +4,7 @@ import { clipId } from './clip.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
-import { LEVELS, type Choice, type CityContent, type Effect, type Level, type Line, type Vec } from './types.ts'
+import { LEVELS, type Choice, type CityContent, type Dialog, type Effect, type Level, type Line, type Vec } from './types.ts'
 import type { WorldDef } from './world.ts'
 
 export interface ValidationIssue {
@@ -115,32 +115,30 @@ const FORBIDDEN_CONTENT_GLOBALS_RE = new RegExp(
   'g',
 )
 
-const IMPURE_IMPORT_RE = new RegExp(
-  `from\\s+['"](?:\\.\\.\\/(?:audio|ui|render)\\/|${['th', 'ree'].join('')})`,
-)
-
-/** Verifica se um arquivo em `src/content/` importa apenas tipos/constantes puras e não acessa DOM/rede. */
+/** Auditoria estática de módulos de dados; não substitui revisão de código. */
 export function validateContentPurity(fileName: string, source: string): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   const scope = `content:${fileName}`
-  const lines = source.split('\n')
-  for (const raw of lines) {
-    const line = raw.trim()
-    if (!line.startsWith('import')) continue
-    if (IMPURE_IMPORT_RE.test(line)) {
-      issues.push({ scope, code: 'content-impure-import', message: `importação impura proibida em conteúdo: ${line}` })
-    } else if (line.includes('../core/') && !/^import\s+(?:type\s+|\{\s*CHALLENGE_SCHEMA\s*,\s*type\s+)/.test(line)) {
-      issues.push({ scope, code: 'content-core-runtime-import', message: `conteúdo deve importar apenas tipos/CHALLENGE_SCHEMA de core: ${line}` })
+  const stripped = source.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g,
+    (match, literal) => literal ? match : ' ')
+  const modules = /\b(?:import|export)\s*(?:(type)\s+)?([^;'"`]*?\bfrom\s*|\s*)(['"])([^'"]+)\3/g
+  for (const match of stripped.matchAll(modules)) {
+    const [, typeOnly, clause, , target] = match
+    const local = /^\.\/(?!\.\.)[\w/-]+\.ts$/.test(target) && !target.includes('/../')
+    const core = /^\.\.\/core\/[\w-]+\.ts$/.test(target)
+    const schema = target === '../core/pedagogia.ts' &&
+      /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
+    if (!local && !(core && (typeOnly || schema))) {
+      issues.push({ scope, code: core ? 'content-core-runtime-import' : 'content-impure-import', message: `importação proibida: ${target}` })
     }
   }
-  const stripped = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '')
-  const forbiddenGlobals = stripped.match(FORBIDDEN_CONTENT_GLOBALS_RE)
+  const code = stripped.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ')
+  if (/\b(?:import\s*\(|require\s*\()/.test(code)) {
+    issues.push({ scope, code: 'content-impure-import', message: 'importação dinâmica/require proibida em conteúdo' })
+  }
+  const forbiddenGlobals = code.match(FORBIDDEN_CONTENT_GLOBALS_RE)
   if (forbiddenGlobals?.length) {
-    issues.push({
-      scope,
-      code: 'content-dom-or-net',
-      message: `uso proibido de API de navegador/rede em src/content/: ${[...new Set(forbiddenGlobals)].join(', ')}`,
-    })
+    issues.push({ scope, code: 'content-dom-or-net', message: `API proibida: ${[...new Set(forbiddenGlobals)].join(', ')}` })
   }
   const paid = findPaidApiReferences(source)
   for (const host of paid) {
@@ -189,8 +187,8 @@ function hasWalkableApproach(map: MapData, p: Vec): boolean {
   return false
 }
 
-function hasReachableExit(choices: Choice[]): boolean {
-  const exits = choices.filter(c => c.ok && !c.info && !c.skill)
+function hasReachableExit(choices: Choice[], safe: Set<string>): boolean {
+  const exits = choices.filter(c => c.ok && !c.info && !c.skill && (!c.next || safe.has(c.next)))
   if (exits.length === 0) return false
   if (exits.some(c => !c.if)) return true
   const pos = new Set<string>()
@@ -204,6 +202,22 @@ function hasReachableExit(choices: Choice[]): boolean {
     if (neg.has(f)) return true
   }
   return false
+}
+
+// Ponto fixo conservador: uma transição só conta se levar a uma saída comprovada.
+function safeDialogNodes(dialog: Dialog): Set<string> {
+  const safe = new Set<string>()
+  let changed = true
+  while (changed) {
+    changed = false
+    for (const [id, node] of Object.entries(dialog)) {
+      if (!safe.has(id) && hasReachableExit(node.choices, safe)) {
+        safe.add(id)
+        changed = true
+      }
+    }
+  }
+  return safe
 }
 
 function collectCityAudioLines(city: CityContent): Map<string, Line> {
@@ -239,19 +253,34 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
   if (city.lostItem) {
     for (const f of LOST_ITEM_ENGINE_FLAGS) produced.add(f)
   }
-  for (const level of LEVELS) {
-    const dialog = city.dialog[level] ?? {}
-    for (const node of Object.values(dialog)) {
-      for (const c of node.choices) {
-        for (const f of c.set ?? []) produced.add(f)
-        if (c.effect) {
-          for (const f of EFFECT_FLAGS[c.effect] ?? []) produced.add(f)
+  // Aproximação monotônica: não aceita produtores atrás da própria flag ou
+  // em nós sem entrada. Negação e skills opcionais podem ser satisfeitas;
+  // a prova de saída acima não depende de nenhuma delas.
+  const possible = (condition?: string) => !condition || condition.startsWith('!') || produced.has(condition)
+  let changed = true
+  while (changed) {
+    const before = produced.size
+    for (const level of LEVELS) {
+      const dialog = city.dialog[level] ?? {}
+      const entries = city.npcs.filter(n => n.node && possible(n.if)).map(n => ({ node: n.node!, done: n.done }))
+      if (city.lostItem) for (const node of ['lena_oi', 'lena_volta', 'lena_rennen', 'lena_ende']) entries.push({ node, done: undefined })
+      for (const entry of entries) {
+        const reachable = new Set([entry.node])
+        for (const id of reachable) {
+          for (const c of dialog[id]?.choices ?? []) {
+            if (!possible(c.if)) continue
+            for (const f of c.set ?? []) produced.add(f)
+            if (!c.ok || c.info) continue
+            if (c.next) reachable.add(c.next)
+            else if (c.effect) {
+              for (const f of EFFECT_FLAGS[c.effect] ?? []) produced.add(f)
+              if (entry.done) produced.add(entry.done)
+            }
+          }
         }
       }
     }
-  }
-  for (const npc of city.npcs) {
-    if (npc.done && npc.node) produced.add(npc.done)
+    changed = produced.size !== before
   }
   return produced
 }
@@ -322,7 +351,7 @@ function validateChallengeAgainstCity(
   }
 
   // Honestidade de modalidade: escuta exige .mp3 real para todas as linhas/pistas dos nós do desafio
-  const requiresAudio = ch.skill === 'escuta' || ch.modalidade === 'escuta-identificar'
+  const requiresAudio = ch.skill === 'escuta' || ch.modalidade === 'escuta-identificar' || ch.skillsSecundarias?.includes('escuta') || (ch.oportunidades?.escuta ?? 0) > 0
   if (requiresAudio) {
     const missingClips: string[] = []
     let checkedLines = 0
@@ -332,6 +361,7 @@ function validateChallengeAgainstCity(
         const node = dialog[nid]
         if (!node) continue
         const lines: Line[] = [...node.lines]
+        if (!node.lines.length) missingClips.push(`${level}/${nid}:sem fala inicial`)
         for (const c of node.choices) {
           for (const r of c.reply ?? []) {
             if (r.pista) lines.push(r)
@@ -366,7 +396,7 @@ function validateChallengeAgainstCity(
       for (const nid of uniqueNodeIds) {
         const node = dialog[nid]
         if (!node) continue
-        if (node.choices.some(c => Array.isArray(c.producoes) && c.producoes.some(p => p.trim().length > 0))) {
+        if (node.choices.some(c => c.ok && !c.info && !c.skill && Array.isArray(c.producoes) && c.producoes.some(p => p.trim().length > 0))) {
           hasProducao = true
           break
         }
@@ -519,20 +549,21 @@ function validateCity(
   // Validação de todos os nós, linhas e escolhas
   for (const level of LEVELS) {
     const dialog = city.dialog[level] ?? {}
+    const safe = safeDialogNodes(dialog)
     for (const [nodeId, node] of Object.entries(dialog)) {
       const nScope = `${scope}/${level}/${nodeId}`
 
       // Saída alcançável (anti-travamento)
-      if (!hasReachableExit(node.choices)) {
+      if (!safe.has(nodeId)) {
         errors.push({
           scope: nScope,
           code: 'node-no-reachable-exit',
-          message: 'nó sem saída alcançável (exige escolha `ok && !info && !skill` incondicional ou par complementar `flag` + `!flag`)',
+          message: 'nó sem encerramento alcançável (ciclo fechado ou falta escolha `ok && !info && !skill` incondicional ou par complementar `flag` + `!flag`)',
         })
       }
 
       // Flags em linhas
-      for (const line of node.lines) {
+      for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
         if (line.if && !producedFlags.has(stripNot(line.if))) {
           errors.push({
             scope: nScope,
@@ -621,6 +652,9 @@ function validateCity(
     }
     seenChallengeIds.add(ch.id)
     validateChallengeAgainstCity(ch, city, availableAudio, errors, `${scope}:challenge`)
+    for (const flag of ch.contexto?.fimFlags ?? []) {
+      if (!producedFlags.has(flag)) errors.push({ scope, code: 'orphan-flag', message: `desafio ${ch.id} termina com flag sem produtor: ${flag}` })
+    }
   }
 
   // Telemetria informativa (sem erro no MVP atual)
@@ -696,7 +730,7 @@ export function validateWorldContent(
     }
     seenQuests.add(q.id)
 
-    if ((q.bloqueadaPorNivel as boolean) !== false) {
+    if (q.bloqueadaPorNivel !== false) {
       errors.push({
         scope: qScope,
         code: 'cefr-lock-forbidden',
@@ -719,7 +753,16 @@ export function validateWorldContent(
     if (!q.desafios?.length) {
       errors.push({ scope: qScope, code: 'quest-no-challenges', message: 'quest sem nenhum desafio declarado' })
     }
+    const ids = new Set<string>()
     for (const ch of q.desafios ?? []) {
+      if (ids.has(ch.id)) errors.push({ scope: qScope, code: 'duplicate-challenge-id', message: `desafio duplicado na quest: ${ch.id}` })
+      ids.add(ch.id)
+      const registered = cityEntry.content.challenges?.find(c => c.id === ch.id)
+      if (!registered || registered.skill !== ch.skill || registered.modalidade !== ch.modalidade ||
+          registered.lang !== ch.lang || registered.contexto.no !== ch.contexto.no ||
+          registered.contexto.quest !== q.id) {
+        errors.push({ scope: qScope, code: 'quest-challenge-mismatch', message: `desafio ${ch.id} não corresponde ao catálogo executado na cidade` })
+      }
       validateChallengeAgainstCity(ch, cityEntry.content, availableAudio, errors, qScope)
     }
   }

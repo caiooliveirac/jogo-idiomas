@@ -5,7 +5,7 @@ Princípios **#4, #6 e #7** (raiz: [`docs/constituicao.md`](../constituicao.md))
 ## 1. Profissões como ações reais e viagem motivada (Princípio #4)
 - Profissões, ferramentas, relações, conhecimento e bens abrem **ações concretas** no mundo: avaliar, fabricar, trocar, negociar, investigar e transportar — nunca apenas rótulos cosméticos ou uma linha de texto extra.
 - **Viagem com motivo narrativo:** o jogador pega o trem porque surgiu uma pista, encomenda ou fornecedor em outra cidade, adaptando o idioma em cada etapa.
-- **Jamais bloquear cidade ou país por nível CEFR** (`bloqueadaPorNivel: false`).
+- CEFR: ver [pedagogia](../pedagogia.md).
 
 ## 2. Agenda viva e retenção por curiosidade (Princípio #6)
 - **Cadência inicial (P-30):** 3 novidades diárias distintas (**encontro**, **oportunidade profissional** e **surpresa urbana**), **arco semanal** e **eventos culturais/sazonais**.

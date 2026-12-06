@@ -1,0 +1,27 @@
+Base da revisão: 2c38799 (PR #17)
+9acd110 Corrigir fixture de oportunidades opcionais no TypeScript
+a0d1be2 Endurecer gates de conteúdo, orçamento e referências da missão 14
+2c38799 Implementar validador executável de quests/cidades e consolidar constituição e skills (#17)
+main local remoto:
+4c204dc80e2bea308530f5aa289edb893b83c78b
+d31fd87 Núcleo pedagógico do RPG: escolha de aventuras por interesse ou habilidade a desenvolver (#12)
+Diferenças da t2:
+ .claude/skills/jogo-cena/SKILL.md      |   6 +-
+ .claude/skills/jogo-publicar/SKILL.md  |   2 +
+ .claude/skills/jogo-verificar/SKILL.md |   4 +-
+ docs/constituicao.md                   |  10 +--
+ docs/contratos/agenda-recompensas.md   |   2 +-
+ docs/contratos/narrativa-estado.md     |   4 +-
+ docs/contratos/pipeline-conteudo.md    |   6 +-
+ docs/pedagogia.md                      |  10 +--
+ docs/vault-patch.md                    |   6 +-
+ scripts/peso.mjs                       | 134 +++++++++++++++++----------------
+ scripts/validar-entrega.mjs            |  75 +++++++-----------
+ src/core/validar-conteudo.test.ts      |  47 ++++++++++++
+ src/core/validar-conteudo.ts           | 125 ++++++++++++++++++++----------
+ src/core/validar-entrega.test.ts       |  54 +++++++++++++
+ 14 files changed, 310 insertions(+), 175 deletions(-)
+Fronteira MVP (saída vazia):
+Vault:
+ausente
+git diff --check:

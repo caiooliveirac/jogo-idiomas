@@ -11,11 +11,11 @@ Princípios **#8, #10 e #11** (raiz: [`docs/constituicao.md`](../constituicao.md
 - Preservar MVP aprovado e acervo antigo. **Antes de gastar novamente**, inventariar áudios ElevenLabs e narrativas Fable já pagos no legado `idiomas` (Mac/magalu).
 - Transformar diálogo estático em atividade; nunca transplantar o motor antigo.
 - **Zero chamada paga em runtime:** `src/` não pode conter chamadas/URLs de APIs pagas; credenciais ficam só no servidor; nenhuma geração paga sem autorização.
-- Criar conteúdo em lotes (catálogo + fixtures + `npm run validar`); usar modelos proporcionais, testes determinísticos baratos e registrar tempo/custo por entrega quando disponível.
+- Criar conteúdo em lotes (catálogo + fixtures + `npm run validar`); modelos de fronteira para criação difícil, proporcionais no resto; testes baratos, sem trabalho redundante; registrar tempo/custo quando disponível.
 
 ## 3. Qualidade, revisão e autonomia (Princípio #11)
-- **Testes automatizados por padrão:** alcançabilidade, persistência, alternativas, evidências pedagógicas, pureza e orçamento (`npm run check && npm run build`).
-- **Julgamento humano nos marcos:** vídeo/capturas só em marcos visuais humanos (nunca em todo PR); sem abrir navegador no servidor para "olhar tela". O dono julga diversão, arte e ergonomia no preview.
+- **Testes automatizados por padrão:** alcançabilidade, persistência, alternativas, evidências pedagógicas, desempenho, pureza e orçamento (`npm run check && npm run build`).
+- **Julgamento humano nos marcos:** vídeo/capturas só em marcos visuais humanos (nunca em todo PR); sem abrir navegador no servidor para "olhar tela". O dono julga diversão, arte e ergonomia no preview; longe da tela, avançar sistemas e conteúdo testáveis.
 - **Entrega real:** doc, contrato ou teste isolado **não** é entrega jogável — exigir integração e efeito observável.
 - **Governança:** respeitar `sem-merge` e publicação deliberada (`jogo-publicar` só após aprovação); registrar decisões no Obsidian (ou [`docs/vault-patch.md`](../vault-patch.md)) e Claude Mem.
 

@@ -2,9 +2,7 @@
 // Read-only: nunca chama APIs pagas, nunca muta public/voz/manifest.json nem grava arquivos.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
-import { QUESTS } from '../src/content/desafios.ts'
-import { rpg } from '../src/content/rpg.ts'
-import { world } from '../src/content/world.ts'
+import { spawnSync } from 'node:child_process'
 import {
   findPaidApiReferences,
   validateContentPurity,
@@ -19,14 +17,14 @@ function listCodeFiles(dir) {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name)
     if (statSync(full).isDirectory()) out.push(...listCodeFiles(full))
-    else if (/\.(ts|mjs|js)$/.test(name)) out.push(full)
+    else if (/\.(ts|tsx|mts|cts|mjs|cjs|js|jsx)$/.test(name)) out.push(full)
   }
   return out
 }
 
 // 1. Auditoria read-only de public/voz/
 const voiceDir = join(root, 'public/voz')
-const mp3Files = existsSync(voiceDir) ? readdirSync(voiceDir).filter(f => f.endsWith('.mp3')).sort() : []
+const mp3Files = existsSync(voiceDir) ? readdirSync(voiceDir, { withFileTypes: true }).filter(f => f.isFile() && f.name.endsWith('.mp3') && statSync(join(voiceDir, f.name)).size > 0).map(f => f.name).sort() : []
 const manifestPath = join(voiceDir, 'manifest.json')
 let manifestClips = 0
 let manifestWithBytes = 0
@@ -42,16 +40,10 @@ if (existsSync(manifestPath)) {
   }
 }
 
-// 2. Validação determinística de cidades, quests, modalidades, escolhas, áudio e catálogo RPG
-const result = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: mp3Files })
-for (const err of result.errors) {
-  failures.push(`[${err.code}] ${err.scope}: ${err.message}`)
-}
-
 // 3. Pureza de src/content/ e ausência de chamadas/URLs a APIs pagas em src/
 const contentDir = join(root, 'src/content')
-for (const file of readdirSync(contentDir).filter(f => f.endsWith('.ts')).sort()) {
-  const src = readFileSync(join(contentDir, file), 'utf8')
+for (const file of listCodeFiles(contentDir).sort()) {
+  const src = readFileSync(file, 'utf8')
   for (const issue of validateContentPurity(file, src)) {
     failures.push(`[${issue.code}] ${issue.scope}: ${issue.message}`)
   }
@@ -68,8 +60,24 @@ for (const file of srcFiles) {
   }
 }
 
+// Não avaliar módulos de conteúdo que já violaram a fronteira estática.
+if (failures.length) {
+  console.log('=== VALIDAÇÃO DE ENTREGA: FAIL (pré-auditoria) ===')
+  for (const failure of failures) console.log(failure)
+  process.exit(1)
+}
+const { QUESTS } = await import('../src/content/desafios.ts')
+const { rpg } = await import('../src/content/rpg.ts')
+const { world } = await import('../src/content/world.ts')
+
+// 2. Validação determinística de cidades, quests, modalidades, escolhas, áudio e catálogo RPG
+const result = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: mp3Files })
+for (const err of result.errors) {
+  failures.push(`[${err.code}] ${err.scope}: ${err.message}`)
+}
+
 // 4. Integridade dos links relativos da constituição e contratos
-const constitutionDocs = ['docs/constituicao.md', 'docs/pedagogia.md']
+const constitutionDocs = ['docs/constituicao.md', 'docs/pedagogia.md', 'docs/direcao.md', 'docs/vault-patch.md', 'README.md']
 const contractsDir = join(root, 'docs/contratos')
 if (existsSync(contractsDir)) {
   for (const f of readdirSync(contractsDir).filter(x => x.endsWith('.md')).sort()) {
@@ -101,40 +109,17 @@ for (const relDoc of constitutionDocs) {
   }
 }
 
-// 5. Telemetria de orçamento de contexto
-const budgetItems = [
-  ['CLAUDE.md', 1024],
-  ['docs/constituicao.md', 6 * 1024],
-  ['docs/pedagogia.md', 4.5 * 1024],
-  ['docs/vault-patch.md', 4 * 1024],
-]
-if (existsSync(contractsDir)) {
-  for (const f of readdirSync(contractsDir).filter(x => x.endsWith('.md')).sort()) {
-    budgetItems.push([join('docs/contratos', f), 2.5 * 1024])
-  }
-}
-const skillsDir = join(root, '.claude/skills')
-if (existsSync(skillsDir)) {
-  for (const d of readdirSync(skillsDir).sort()) {
-    budgetItems.push([`.claude/skills/${d}/SKILL.md`, 2.5 * 1024])
-  }
-}
-
-const budgetSummary = []
-for (const [rel, max] of budgetItems) {
-  const abs = join(root, rel)
-  if (!existsSync(abs)) continue
-  const bytes = Buffer.byteLength(readFileSync(abs, 'utf8'))
-  budgetSummary.push({ rel, bytes, max, ok: bytes <= max })
-  if (bytes > max) failures.push(`[budget] ${rel}: ${bytes} B > ${max} B`)
-}
+// 5. Mesmo gate de orçamento e referências de npm run peso (sem tetos duplicados).
+const budget = spawnSync(process.execPath, [join(root, 'scripts/peso.mjs')], { encoding: 'utf8' })
+console.log(budget.stdout ?? '')
+if (budget.status !== 0) failures.push(`[budget/spec] peso falhou: ${budget.stderr || budget.error || budget.status}`)
 
 // Relatório objetivo
 const status = failures.length === 0 ? 'PASS' : 'FAIL'
 console.log(`=== VALIDAÇÃO DE ENTREGA: ${status} ===`)
 console.log(`Cidades validadas: ${result.totals.cities} · Quests: ${result.totals.quests} · Desafios: ${result.totals.challenges}`)
 for (const c of result.cities) {
-  const cityFailed = result.errors.some(e => e.scope.startsWith(`city:${c.cityId}`))
+  const cityFailed = result.errors.some(e => e.scope === `city:${c.cityId}` || e.scope.startsWith(`city:${c.cityId}/`) || e.scope.startsWith(`city:${c.cityId}:`) || QUESTS.some(q => q.city === c.cityId && (e.scope === `quest:${q.id}` || e.scope.startsWith(`quest:${q.id}:`))))
   console.log(
     `  [${cityFailed ? 'FAIL' : 'PASS'}] ${c.cityId} (${c.lang}) — ` +
     `densidade: ${c.npcsUteis} NPCs úteis (meta ${c.metaDensidade.npcsUteis}), ` +
@@ -150,10 +135,7 @@ console.log(
 )
 console.log(`Custos / fronteira: ${paidHits} referências a APIs pagas em src/ (${srcFiles.length} arquivos)`)
 console.log(`Constituição: ${checkedLinks} links relativos verificados (${brokenLinks} quebrados)`)
-console.log(
-  `Orçamento de contexto: ${budgetSummary.filter(b => b.ok).length}/${budgetSummary.length} arquivos dentro do teto ` +
-  `(maior contrato: ${Math.max(0, ...budgetSummary.filter(b => b.rel.startsWith('docs/contratos/')).map(b => b.bytes))} B / 2560 B)`,
-)
+
 
 if (failures.length > 0) {
   console.log('\nFalhas encontradas:')
@@ -164,6 +146,7 @@ console.log('\nChecklist de prova no jogo (regras não automatizáveis estaticam
 console.log('  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?')
 console.log('  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.')
 console.log('  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).')
+console.log('  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.')
 console.log('  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.')
 console.log('  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.')
 

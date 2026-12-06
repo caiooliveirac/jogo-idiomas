@@ -241,3 +241,50 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     }
   })
 })
+
+describe('regressões da revisão #20', () => {
+  it('rejeita ciclo fechado mesmo com escolhas corretas incondicionais', () => {
+    const w = cloneWorld()
+    const d = w.cities.strasbourg.content.dialog.A1
+    d.roux_pago.choices[0].next = 'roux_oi'
+    const res = validateWorldContent(w, QUESTS, rpg)
+    expect(res.errors.some(e => e.code === 'node-no-reachable-exit' && e.scope.endsWith('/roux_pago'))).toBe(true)
+  })
+
+  it('rejeita referências impuras multilinha, side-effect, reexport e import dinâmico', () => {
+    for (const src of [
+      "import {\n renderer\n} from '../render/scene.ts'",
+      "import '../ui/hud.ts'",
+      "export { thing } from 'node:fs'",
+      "const x = import('../core/game.ts')",
+      "import { CHALLENGE_SCHEMA, type QuestDef, makeGame } from '../core/pedagogia.ts'",
+    ]) expect(validateContentPurity('fixture.ts', src), src).not.toEqual([])
+    expect(validateContentPurity('fixture.ts', "import type { MapData } from '../core/map.ts'\nconst text = 'window fetch document'")).toEqual([])
+  })
+
+  it('rejeita bloqueio CEFR ausente (não só true)', () => {
+    const q = cloneQuests()
+    Reflect.deleteProperty(q[0], 'bloqueadaPorNivel')
+    expect(validateWorldContent(world, q, rpg).errors.some(e => e.code === 'cefr-lock-forbidden')).toBe(true)
+  })
+})
+
+it('rejeita produtor circular de flag mesmo em escolha opcional', () => {
+  const w = cloneWorld()
+  w.cities.strasbourg.content.dialog.A1.roux_oi.choices.push({
+    de: 'Secret', pt: 'Segredo', ok: true, info: true, if: 'secret', set: ['secret'],
+  })
+  expect(validateWorldContent(w, QUESTS, rpg).errors.some(e => e.code === 'orphan-flag' && e.message.includes('secret'))).toBe(true)
+})
+
+it('não aceita previsão de desafio ausente do catálogo executado', () => {
+  const quests = cloneQuests()
+  quests[0].desafios[0].id = 'desafio-sem-runtime'
+  expect(validateWorldContent(world, quests, rpg).errors.some(e => e.code === 'quest-challenge-mismatch')).toBe(true)
+})
+
+it('não aceita escuta anunciada apenas nas oportunidades sem áudio', () => {
+  const w = cloneWorld()
+  w.cities.strasbourg.content.challenges![0].oportunidades = { escuta: 1 }
+  expect(validateWorldContent(w, QUESTS, rpg).errors.some(e => e.code === 'listening-without-audio')).toBe(true)
+})
