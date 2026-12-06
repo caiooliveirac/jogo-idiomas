@@ -305,6 +305,7 @@
             "ok": true,
             "producoes": ["Je préfère une valse alsacienne.", "Joue une mélodie douce."],
             "set": ["theo:estilo-valsa"],
+            "consequences": { "unsetFlags": ["theo:estilo-alegre"] },
             "next": "theo_bis"
           },
           {
@@ -313,6 +314,7 @@
             "ok": true,
             "producoes": ["Je voudrais un air entraînant.", "Joue quelque chose de vif."],
             "set": ["theo:estilo-alegre"],
+            "consequences": { "unsetFlags": ["theo:estilo-valsa"] },
             "next": "theo_bis"
           },
           {
@@ -701,6 +703,7 @@
             "ok": true,
             "producoes": ["Je voudrais une chanson douce.", "Jouez une mélodie tranquille, s’il vous plaît."],
             "set": ["theo:estilo-valsa"],
+            "consequences": { "unsetFlags": ["theo:estilo-alegre"] },
             "next": "theo_bis"
           },
           {
@@ -709,6 +712,7 @@
             "ok": true,
             "producoes": ["Je préfère une chanson rythmée.", "Jouez quelque chose de gai."],
             "set": ["theo:estilo-alegre"],
+            "consequences": { "unsetFlags": ["theo:estilo-valsa"] },
             "next": "theo_bis"
           },
           {
@@ -1097,6 +1101,7 @@
             "ok": true,
             "producoes": ["Je préférerais une mélodie douce.", "Une valse calme me plairait beaucoup."],
             "set": ["theo:estilo-valsa"],
+            "consequences": { "unsetFlags": ["theo:estilo-alegre"] },
             "next": "theo_bis"
           },
           {
@@ -1105,6 +1110,7 @@
             "ok": true,
             "producoes": ["J’aimerais un air rythmé et joyeux.", "Jouez une chanson entraînante."],
             "set": ["theo:estilo-alegre"],
+            "consequences": { "unsetFlags": ["theo:estilo-valsa"] },
             "next": "theo_bis"
           },
           {

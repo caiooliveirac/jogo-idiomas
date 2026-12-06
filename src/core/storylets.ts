@@ -190,7 +190,7 @@ export function normalizeWorldProgress(raw: unknown): Record<string, CityProgres
   const out: Record<string, CityProgress> = {}
   if (!raw || typeof raw !== 'object') return out
   for (const [cityId, prog] of Object.entries(raw as Record<string, unknown>)) {
-    const key = cityId.trim()
+    const key = cityId.trim().toLowerCase()
     if (!key) continue
     out[key] = normalizeCityProgress(prog)
   }

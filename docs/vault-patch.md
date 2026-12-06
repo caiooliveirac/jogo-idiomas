@@ -43,10 +43,11 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-2-merge-main.md` (≤ 1 KB)
+## `handoffs/2026-12-06-3-revisao-merge.md` (≤ 1 KB)
 ```markdown
-- #21/#75: mission/21 mesclada com main (câmera 3ª pessoa, escala 1,45 m/s, turista #60, encomendas #71).
-- Preservados: 8/4 opções livres, Guia/FAQ, Diário, profissões, procedência, save v3 (#47/#48), `?calibracao=1`.
-- Provas: `npm run check`, `npm run turista`, `npm run escala`, `npm run build` e `docs/evidencias/issue-47/verificacao.md`.
-- Pendências: vault no Mac, legado #19, validar câmera/1,45 m/s, encomendas e fluência no preview (P-26..35).
+- #83: main c59713a já incorporada no squash t7; ancestralidade reconciliada.
+- Robô: 36 percursos; turista: 48 execuções, zero regressão; escala e build verdes.
+- Save v3: guardas de encomenda restaurados antes de carregar cidade; Théo com estilo único e bis preservado.
+- Minimap completo e stats de meshes articulados/instanciados corrigidos; provas em docs/evidencias/issue-83/.
+- Pendente: vault real não sincronizado; playtest humano no preview #46, ergonomia, FPS e fluência.
 ```

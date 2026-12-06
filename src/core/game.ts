@@ -694,7 +694,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? matchChoice(text, cs)
+  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? cs.find(c => answerKey(c.de) === answerKey(text)) ?? matchChoice(text, cs)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)

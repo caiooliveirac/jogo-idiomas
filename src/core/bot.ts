@@ -30,7 +30,7 @@ export function botTick(g: Game, opt: BotOptions = {}) {
     const ok = cs.find(c => c.ok && !c.info && c.effect !== 'ignorar' && c.effect !== 'fechar' && !c.set?.includes('rennen:nein'))
       ?? cs.find(c => c.ok && !c.info && c.effect !== 'ignorar' && !c.set?.includes('rennen:nein'))
     if (!ok) return
-    if (opt.textoLivre) { if (!sayFree(g, ok.de.replace(/[!?.,]/g, '').toLowerCase())) choose(g, ok); return }
+    if (opt.textoLivre) { if (!sayFree(g, ok.producoes?.[0] ?? ok.de)) choose(g, ok); return }
     return choose(g, ok)
   }
   if (s.phase === 'regata') {

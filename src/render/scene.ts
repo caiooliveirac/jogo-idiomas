@@ -32,7 +32,7 @@ export interface View {
 }
 
 /** Estimativa determinística de entidades/meshes da cena (sem abrir navegador nem WebGL). */
-export function estimateSceneStats(map: MapData, city: CityContent): SceneStats {
+export function estimateSceneStats(map: MapData, city: CityContent, orderProps: readonly OrderSceneProp[] = []): SceneStats {
   let meshCount = 1 // ground
   if (map.street) meshCount += 1
   for (const o of map.boxes) {
@@ -41,9 +41,7 @@ export function estimateSceneStats(map: MapData, city: CityContent): SceneStats 
     } else {
       meshCount += buildingSolids(o).length + 1 // walls + roof/spire
       if (o.kind === 'casa') {
-        const floors = o.floors ?? Math.max(1, Math.floor((wallHeight(o) - 1.5) / 2.6))
-        const n = Math.max(1, Math.floor(o.w / 2.4))
-        meshCount += 2 * floors * n * 2 // fachada (janelas/molduras)
+        meshCount += 1 // facade: um InstancedMesh, independentemente dos pavimentos
       }
       if (o.name === 'Bäckerei Hug') meshCount += 1 + 6 + 1 + 2 + 4 + 8 + 1 + 4 + 1
       if (o.name === 'Historisches Kaufhaus') meshCount += 4
@@ -58,13 +56,17 @@ export function estimateSceneStats(map: MapData, city: CityContent): SceneStats 
   for (const path of [map.water, map.branchOk, map.branchWrong]) {
     meshCount += Math.max(0, path.length - 1) * 2
   }
-  meshCount += 3 // player
+  meshCount += 22 // person: 10 partes do tronco/cabeça e 12 dos membros
   for (const n of city.npcs) {
-    meshCount += 3 + (n.apron ? 1 : 0) + (n.work ? 1 : 0)
+    meshCount += 22 + (n.apron ? 1 : 0) + (n.work ? 1 : 0)
   }
   if (city.lostItem) {
     meshCount += map.anchors.clumps.length * 4
-    meshCount += 3 // Lena
+    meshCount += 22 // Lena
+  }
+  for (const prop of orderProps) {
+    meshCount += (prop.propKind === 'estante' || prop.propKind === 'balcao' ? 4 : 2)
+      + (prop.sign && !prop.hasNpc ? 1 : 0)
   }
   meshCount += 2 // ring + marker (carried boat começa oculto)
   const npcCount = city.npcs.length + (city.lostItem ? 1 : 0)
@@ -462,8 +464,8 @@ export function createView(
     },
     stats() {
       let meshCount = 0
-      scene.traverse(obj => {
-        if ((obj as THREE.Mesh).isMesh && obj.visible) meshCount++
+      scene.traverseVisible(obj => {
+        if ((obj as THREE.Mesh).isMesh) meshCount++
       })
       const npcCount = npcs.length + (city.lostItem ? 1 : 0)
       return {
