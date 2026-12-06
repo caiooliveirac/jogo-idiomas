@@ -5,6 +5,7 @@ import { DESAFIO_BARCO, DESAFIO_PADARIA } from '../content/desafios.ts'
 import { freiburg } from '../content/freiburg.ts'
 import {
   challengeForecast,
+  cityNpcStatuses,
   questEvidence,
   challengeById,
   cityChallenges,
@@ -110,4 +111,32 @@ it('o cartão usa o mesmo contrato do núcleo e não promete iniciar corrida ant
   expect(html).not.toContain('data-missao-action="start"')
   expect(renderForecastCard({ challenge: corrida, level: 'B1', lexicon: freiburg.lexicon, reason: 'interesse', highlighted: false, doneFlags: ['devolvido', 'padaria', 'reencontro'] })).toContain('data-missao-action="start"')
   expect(cityChallenges('freiburg')).toBe(freiburg.challenges)
+})
+
+it('quadro de escolha livre lista todos os NPCs simultâneos com status, afinidade e botão de foco', () => {
+  const g = newGame(freiburg, freiburgMapa, 'A2')
+  g.state.flags.push('hanna:feito', 'hanna:desconto')
+  g.state.completedStorylets.push('hanna-feira')
+  g.state.npcMemory.hanna = { affinity: 2, tags: ['cortes'], priceDelta: -50, clues: [], completed: ['hanna-feira'], interactions: 2 }
+  g.state.activeNpcFocus = 'jonas'
+
+  const statuses = cityNpcStatuses(g)
+  expect(statuses.map(s => s.npcId)).toEqual(['lena', 'hug', 'jonas', 'hanna'])
+  const html = renderForecastCard({
+    challenge: challengeById('freiburg-jonas-versao')!,
+    level: 'A2',
+    lexicon: freiburg.lexicon,
+    reason: 'interesse',
+    highlighted: false,
+    allChallenges: cityChallenges('freiburg'),
+    doneFlags: g.state.flags,
+    npcStatuses: statuses,
+    activeNpcFocus: g.state.activeNpcFocus,
+  })
+  expect(html).toContain('Moradores disponíveis agora')
+  expect(html).toContain('data-missao-action="focus-npc" data-npc="jonas"')
+  expect(html).toContain('data-missao-action="focus-npc" data-npc="hanna"')
+  expect(html).toContain('Seguindo até Jonas')
+  expect(html).toContain('Concluído · ♥2 · desconto ativo')
+  expect(html).not.toContain('disabled')
 })
