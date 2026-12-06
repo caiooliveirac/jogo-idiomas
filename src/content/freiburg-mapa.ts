@@ -36,6 +36,10 @@ export const freiburgMapa: MapData = {
     { x: -20, z: 24.5, w: 12, d: 7, floors: 3, color: CREME, roof: TELHA, kind: 'casa' },
     { x: -4, z: 24.5, w: 10, d: 7, floors: 4, color: AZUL, roof: TELHA, kind: 'casa' },
     { x: 8, z: 24.5, w: 13, d: 7, floors: 3, color: OCRE, roof: TELHA, kind: 'casa' },
+    // Münstermarkt: o carrinho de mel e presunto da Floresta Negra fecha a fileira de barracas
+    { x: -8, z: 2.5, w: 2.4, d: 1.6, h: 1.4, color: '#8b6a4a', kind: 'barraca', modelo: { nome: 'mercado6', giro: -Math.PI / 2 } },
+    // Schwabentor a leste, de onde vem o Bächle (fora dos limites caminháveis, horizonte)
+    { x: 38.5, z: 11, w: 5, d: 5, h: 18, color: CREME, roof: '#6b4a3a', name: 'Schwabentor', kind: 'casa', modelo: { nome: 'schwabentor', giro: Math.PI } },
     // Martinstor ao fundo da Gasse (fora dos limites caminháveis: é o horizonte do braço certo do Bächle)
     { x: -11.5, z: 31.5, w: 5, d: 5, h: 18, color: CREME, roof: '#5f8f7a', name: 'Martinstor', kind: 'casa', modelo: { nome: 'martinstor', giro: Math.PI / 2 } },
     // Lado norte: Kornhaus e vizinhos
@@ -47,11 +51,11 @@ export const freiburgMapa: MapData = {
     { x: 31, z: -4, w: 6, d: 12, floors: 3, color: AZUL, roof: TELHA, kind: 'casa' },
     { x: -31, z: -6, w: 6, d: 14, floors: 3, color: OCRE, roof: TELHA, kind: 'casa' },
     // Barracas do mercado (fora da faixa do Bächle)
-    { x: -20, z: 0, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca' },
-    { x: -14, z: 2, w: 3, d: 2.4, h: 2.4, color: '#3d7fc9', kind: 'barraca' },
-    { x: 6, z: 3, w: 3, d: 2.4, h: 2.4, color: '#e0b030', kind: 'barraca' },
-    { x: 11, z: 3, w: 3, d: 2.4, h: 2.4, color: '#5aa05a', kind: 'barraca' },
-    { x: 24, z: -14, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca' },
+    { x: -20, z: 0, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca', modelo: { nome: 'mercado1', giro: -Math.PI / 2 } },
+    { x: -14, z: 2, w: 3, d: 2.4, h: 2.4, color: '#3d7fc9', kind: 'barraca', modelo: { nome: 'mercado2', giro: -Math.PI / 2 } },
+    { x: 6, z: 3, w: 3, d: 2.4, h: 2.4, color: '#e0b030', kind: 'barraca', modelo: { nome: 'mercado3', giro: -Math.PI / 2 } },
+    { x: 11, z: 3, w: 3, d: 2.4, h: 2.4, color: '#5aa05a', kind: 'barraca', modelo: { nome: 'mercado4', giro: -Math.PI / 2 } },
+    { x: 24, z: -14, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca', modelo: { nome: 'mercado5', giro: -Math.PI / 2 } },
   ],
   props: [
     { x: 18, z: 4, kind: 'fonte', r: 1.2, modelo: { nome: 'fischbrunnen', giro: Math.PI / 2 } },
