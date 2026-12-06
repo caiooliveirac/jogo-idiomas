@@ -21,7 +21,7 @@ export function casasComuns(m: MapData): Box[] {
 }
 
 /** Fileira de vagas por casa comum. `larguraTipica` = fachada típica de uma casa do kit (m). */
-export function casario(m: MapData, larguraTipica = 4.6): Vaga[] {
+export function casario(m: MapData, larguraTipica = 5.4 * (m.escala ?? 1)): Vaga[] {
   const vagas: Vaga[] = []
   casasComuns(m).forEach((b, bi) => {
     const kit = b.kit ?? m.kitCasas ?? []
@@ -29,7 +29,7 @@ export function casario(m: MapData, larguraTipica = 4.6): Vaga[] {
     const frente = b.frente ?? frenteDa(b)
     const aoLongoX = frente === '+z' || frente === '-z'
     const comprimento = aoLongoX ? b.w : b.d, profundidade = aoLongoX ? b.d : b.w
-    const n = Math.max(1, Math.round(comprimento / larguraTipica))
+    const n = Math.max(1, Math.floor(comprimento / larguraTipica))
     const largura = comprimento / n
     for (let i = 0; i < n; i++) {
       // vizinhos nunca repetem o mesmo modelo; a escolha é estável entre recargas
