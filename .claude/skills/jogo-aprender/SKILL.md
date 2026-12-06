@@ -20,6 +20,6 @@ Por quê e fontes: vault `specs/aquisicao.md`. Nada aqui mede o jogador nem vira
 
 **Conferir:** `npm run lexico -- <nó>` mostra a regra quebrada e o que fazer; `npm run check` reprova nó novo fora da régua (itens 1 a 4). Itens 5 a 8 vão no PR em uma linha cada.
 
-**Cena que conta para o elo** (clique nunca conta; no A1 a tradução à vista é ajuda): nó com `semGlosa: true`, aberto por escolha do jogador, pergunta que não diz a palavra-alvo e resposta na tela com lacuna (`'Eine …, bitte.'` + `producoes`). Modelo: `hug_ohne`. Não ancore `ChallengeDef` em cena que se repete: a ajuda usada gruda no desafio.
+**Cena que conta para o elo** (clique nunca conta; no A1 a tradução à vista é ajuda): nó com `semGlosa: true`, aberto por escolha do jogador, pergunta que não diz a palavra-alvo e resposta na tela com lacuna (`'Eine …, bitte.'` + `producoes`). Modelo: `hug_ohne`. Não ancore `ChallengeDef` em cena repetível: a ajuda usada gruda nele.
 
 **Fugir de uma regra:** linha em `regua-base.json › excecoes` com motivo. **Idioma novo:** `scripts/dados/FONTES.md`.
