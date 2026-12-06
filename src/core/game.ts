@@ -1265,6 +1265,12 @@ function raceStep(g: Game, dt: number) {
   }
 }
 
+/** No roteiro do robô, revisitas de storylets já concluídos não substituem o próximo objetivo.
+ * Um capítulo novo de morador, por outro lado, volta a ser um objetivo legítimo. */
+const pendingNpcObjective = (g: Game, n: Game['city']['npcs'][number]) =>
+  (Boolean(n.capitulos?.length) || !(n.done && g.state.flags.includes(n.done))) &&
+  resolveNpcNode(g.state, g.city, n.id) !== null
+
 /** Onde está o que importa agora (seta de A1, câmera do robô, foco do quadro de escolhas). */
 export function objectivePos(g: Game): Vec | null {
   const s = g.state, m = g.map
@@ -1277,7 +1283,7 @@ export function objectivePos(g: Game): Vec | null {
   }
   if (s.freeExplore) return null
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => resolveNpcNode(s, g.city, n.id) !== null)?.at
+    return g.city.npcs.find(n => pendingNpcObjective(g, n))?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
@@ -1315,7 +1321,7 @@ export function hint(g: Game): string {
     return 'Explore livremente: escolha um morador em Missões ou consulte o Guia.'
   }
   if (!g.city.lostItem) {
-    const pendingNpc = g.city.npcs.some(n => resolveNpcNode(s, g.city, n.id) !== null)
+    const pendingNpc = g.city.npcs.some(n => pendingNpcObjective(g, n))
     if (pendingNpc) return g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`

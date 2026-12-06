@@ -73,6 +73,8 @@ Pacotes de animação (Meshy, 3 cr/movimento, 114 no total), mesma montagem e co
 | anim/mulher.glb | player_f (rig 01a246d7-a6db-7323-9efa-1e13b6e5e9a5) | 01a24c2e-8437-76e2-ad87-c96925d7b5bf, 01a24c2e-8736-722c-acb0-2f1551cbfd8d, 01a24c2e-897e-7122-8751-3d62e043aea4, 01a24c42-7a1e-7723-afb7-22eaee7e4ef5 | 1d41286f7ddef1b98491fcac5d8152089a3b224e547d1034eaf9fe9ab3dc2f80 |
 | anim/homem.glb | player_m (rig 01a246d9-21fc-70e5-b7a2-977b20e282c2) | 01a24c2e-8cdf-7519-900a-e7a44d727e8c, 01a24c2e-8fb6-71c8-ad6c-68a7e3004ee1 | 4f50d1b49b3966dc13c1a116eba2d49314d4762de6e113f6a1360c80a7abe01a |
 | anim/crianca.glb | kid_girl (rig 01a2434c-c601-725d-afd3-d91066b06908) | 01a24c2e-91f9-7637-b4db-bc92d6185727 | cbe46d41a0c6739923f13062beeab363437e0cdad568884253a528428851ec82 |
+| anim/acoes.glb | player_m (rig 01a246d9-21fc-70e5-b7a2-977b20e282c2) | 01a24c4c-0c46-7396-9227-8c46752138be, 01a24c4c-0eb4-70d7-8429-b2149108a327 | ec04d83c064283cd4dd03e1b47b163dc9c292d7cdb14328bbb11c3f15e1aa322 |
+| anim/variacoes.glb | player_m (rig 01a246d9-21fc-70e5-b7a2-977b20e282c2) | 01a24c70-0782-7478-abfa-08ff7e852ca7, 01a24c70-09fb-7024-a790-093df326fe34 | d5a82c006005eeab3b79eb9fcbb6729464f3ff4affe64703a6392b4a3a751c19 |
 
 Modelos provisórios dos moradores (acervo do jogo antigo, `/dados/world/hd/people/`): usados de 06/12 até o PR #125 trazer os
 definitivos e removidos em seguida. Ficam aqui só como procedência. `mia.glb` e `yilmaz.glb` (acervo) passaram por

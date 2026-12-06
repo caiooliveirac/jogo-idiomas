@@ -65,7 +65,7 @@ export function worldProducedFlags(
           }
         } else if (possible(known, npc.if)) {
           if (npc.node) entries.push({ node: npc.node, done: npc.done })
-          for (const cap of npc.capitulos ?? []) if (possible(known, cap.if)) entries.push({ node: cap.node, done: cap.done })
+          for (const cap of npc.capitulos ?? []) if ((!npc.done || known.has(npc.done)) && possible(known, cap.if)) entries.push({ node: cap.node, done: cap.done })
         }
       }
       for (const sp of content.spots ?? []) {
@@ -271,6 +271,10 @@ export function validateStoryletWorld(
       for (const n of c.npcs) {
         if (n.node) check(d[n.node], scope, 'npc-node-missing', n.node)
         checkFlags([...flagList(n.if), ...(n.done ? [n.done] : [])], id, level, scope)
+        for (const cap of n.capitulos ?? []) {
+          check(d[cap.node], scope, 'npc-node-missing', cap.node)
+          checkFlags([...flagList(cap.if), cap.done], id, level, `${scope}:capitulo:${cap.node}`)
+        }
       }
       for (const sp of c.spots ?? []) {
         for (const entry of sp.entries) {

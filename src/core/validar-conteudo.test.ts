@@ -303,3 +303,16 @@ it('reconhece flags de motor/migração v2→v3 só em cidade com lostItem e rej
   expect(badFreiburg.errors.some(e => e.code === 'orphan-flag' && e.message.includes('fim_fantasma'))).toBe(true)
   expect(badFreiburg.errors.some(e => e.code === 'orphan-flag' && e.message.includes('resgate_recompensado'))).toBe(false)
 })
+
+it('valida nó, condição e flag de conclusão dos capítulos em cada nível sem perder produtores dos storylets', () => {
+  const valid = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+  expect(valid.errors).toEqual([])
+  const w = cloneWorld()
+  const joris = w.cities.freiburg.content.npcs.find(n => n.id === 'joris')!
+  joris.capitulos!.push({ node: 'capitulo_inexistente', if: 'capitulo:sem-origem', done: 'capitulo:sem-fim' })
+  const invalid = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+  expect(invalid.errors.some(e => e.code === 'npc-node-missing' && e.message.includes('capitulo_inexistente'))).toBe(true)
+  for (const f of ['capitulo:sem-origem', 'capitulo:sem-fim']) {
+    expect(invalid.errors.some(e => e.code === 'orphan-flag' && e.message.includes(f))).toBe(true)
+  }
+})
