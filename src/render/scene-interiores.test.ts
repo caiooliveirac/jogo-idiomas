@@ -38,6 +38,17 @@ vi.mock('./bicicleta.ts', async importOriginal => {
   const mod = await importOriginal<typeof import('./bicicleta.ts')>()
   return { ...mod, medidas: () => ({ perna: 0.82, braco: 0.55 }), ciclista: () => ({ posar() {} }) }
 })
+// Céu/AO/água reais precisam de WebGL (PMREM, EffectComposer): aqui um dublê que só desenha a cena.
+vi.mock('./ambiente.ts', async () => {
+  const three = await vi.importActual<typeof THREE>('three')
+  return {
+    montarAmbiente: (renderer: { render: (s: THREE.Scene, c: THREE.Camera) => void }, scene: THREE.Scene, _rua: THREE.Object3D, camera: THREE.Camera) =>
+      ({ seguirSol() {}, resize() {}, render() { renderer.render(scene, camera) } }),
+    texturaChao: () => new three.Texture(),
+    materialAgua: () => new three.MeshPhysicalMaterial({ normalMap: new three.Texture(), clearcoatNormalMap: new three.Texture() }),
+    correnteza() {},
+  }
+})
 vi.mock('./modelo.ts', () => ({
   ator: (name: string) => new Promise<Ator>(resolve => { loads.actors.push({ name, resolve }) }),
   objeto: async (name: string) => { loads.objects.push(name); return null },
