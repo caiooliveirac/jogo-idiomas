@@ -1,0 +1,55 @@
+$ npx vitest run src/ui/descobertas-revisao.test.ts --reporter=verbose
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > leitura limpa em A2: apenas leitura; UI nunca conta escuta 34ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > leitura limpa em B1: apenas leitura; UI nunca conta escuta 10ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > glosa não produz evidência autônoma 9ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > dica não produz evidência autônoma 8ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > painel não produz evidência autônoma 10ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > cego não produz evidência autônoma 5ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > A1→B1 não produz evidência autônoma 11ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > frase sem fonte não produz evidência autônoma 6ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > escrita autoral pelo formulário e fala autoral pelo microfone são exclusivas 12ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > cópia de opção e de pista, erro e recuperação: apenas exposição 7ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > escuta zero sem clipe da fonte (mudo=false), mesmo com MP3 alheio real 6ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > escuta zero sem clipe da fonte (mudo=true), mesmo com MP3 alheio real 5ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > resultado de microfone tardio não altera painel reaberto; falha do dispositivo é recuperável 14ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > 3 variantes caminham e recuperam, rótulos/minimapa/estação refletem estado; replay e reload não pagam de novo 107ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: klara-mapa-kaufhaus (de) > save parcial e legado do PR #46 conservam ajuda, flags, inventário e recompensa única 51ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > leitura limpa em A2: apenas leitura; UI nunca conta escuta 8ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > leitura limpa em B1: apenas leitura; UI nunca conta escuta 4ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > glosa não produz evidência autônoma 5ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > dica não produz evidência autônoma 4ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > painel não produz evidência autônoma 5ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > cego não produz evidência autônoma 2ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > A1→B1 não produz evidência autônoma 6ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > frase sem fonte não produz evidência autônoma 3ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > escrita autoral pelo formulário e fala autoral pelo microfone são exclusivas 6ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > cópia de opção e de pista, erro e recuperação: apenas exposição 5ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > escuta zero sem clipe da fonte (mudo=false), mesmo com MP3 alheio real 3ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > escuta zero sem clipe da fonte (mudo=true), mesmo com MP3 alheio real 3ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > resultado de microfone tardio não altera painel reaberto; falha do dispositivo é recuperável 6ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > 3 variantes caminham e recuperam, rótulos/minimapa/estação refletem estado; replay e reload não pagam de novo 64ms
+ ✓ src/ui/descobertas-revisao.test.ts > QA real: camille-orientacao-gare (fr) > save parcial e legado do PR #46 conservam ajuda, flags, inventário e recompensa única 18ms
+ ✓ src/ui/descobertas-revisao.test.ts > dois idiomas, um #vocab-painel/VocabStore e o mesmo save de ida e volta 79ms
+ ✓ src/ui/descobertas-revisao.test.ts > motor/UI genéricos não acoplam IDs de caso; áudio real é apenas o arquivo legado 2ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  13:04:32
+   Duration  793ms (tests 79%, import 11%, transform 9%, worker 1%)
+
+QA_UI_EXIT=0
+--- Mutações CLI reais em cópia descartável da base atual (restauradas no finally) ---
+Todos os destinos corretos fixados na posição 0 EXIT=1
+=== VALIDAÇÃO DE ENTREGA: FAIL ===
+  - [discovery] klara-mapa-kaufhaus: variants deve cobrir correctTargetId em pelo menos 2 posições distintas de targets (anti-1º-botão)
+ID pedagógico duplicado entre casos EXIT=1
+=== VALIDAÇÃO DE ENTREGA: FAIL ===
+  - [discovery] challengeId em uso: strasbourg-camille-orientacao
+Catálogo restaurado EXIT=0
+=== VALIDAÇÃO DE ENTREGA: PASS ===
