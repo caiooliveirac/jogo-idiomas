@@ -1,0 +1,18 @@
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+ ✓ src/core/validar-conteudo.test.ts (20 tests) 387ms
+ ✓ src/core/validar-entrega.test.ts (1 test) 2713ms
+ Test Files  61 passed (61)
+      Tests  626 passed (626)
+   Duration  71.92s (tests 85%, import 13%, transform 2%)
+OK  docs/vault-patch.md: 3935 B / 4096 B
+OK  patch/specs/elos-e-conquistas.md: 217 B / 1638 B
+peso fixo por sessão: 6389 B ≈ 1825 tokens (sem contrato sob demanda)
+OK  docs/vault-patch.md: 3935 B / 4096 B
+OK  patch/specs/elos-e-conquistas.md: 217 B / 1638 B
+peso fixo por sessão: 6389 B ≈ 1825 tokens (sem contrato sob demanda)
+dist/assets/main-BNVBHwrf.css             13.58 kB │ gzip:   3.84 kB
+dist/assets/calibracao-ui-CM8sEwlu.js      2.54 kB │ gzip:   1.44 kB
+dist/assets/index-hZTevRdK.js              2.77 kB │ gzip:   1.34 kB
+dist/assets/main-BG-jyEdT.js             427.79 kB │ gzip: 122.90 kB
+dist/assets/input-BywTCO77.js          1,295.74 kB │ gzip: 426.55 kB
+✓ built in 554ms

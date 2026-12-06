@@ -231,17 +231,192 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     const cru: { elo?: EloHero } = { elo: { pontos: { de: 4 }, dia: '2026-12-07', cenas: ['de:hug_dia'] } }
     expect(somarAoElo(cru, 'de', 'hug_dia', 1, '2026-12-07', 0)).toBe(false)
     expect(cru.elo).toEqual({ pontos: { de: 4 }, historico: { 'de:hug_dia': { dia: '2026-12-07', vezes: 1 } } })
-    // Novo: histórico e palavras sobrevivem ao save, clonados (sem referência compartilhada).
-    const novo: EloHero = { pontos: { de: 20 }, historico: { 'de:hug_dia': { dia: '2026-12-01', vezes: 3 } }, palavras: ['de:brezel'] }
+    // Novo: histórico (inclusive `ultimo`) e palavras sobrevivem ao save, clonados profundamente (sem referência compartilhada).
+    const novo: EloHero = {
+      pontos: { de: 20 },
+      historico: { 'de:hug_dia': { dia: '2026-12-01', vezes: 3, ultimo: '2026-12-03' } },
+      palavras: ['de:brezel'],
+    }
     const hn = migrate(JSON.parse(saveV({ level: 'A2', flags: [], profile, hero: { ...normalizeHero(undefined), elo: novo } } as never))).hero!
     expect(hn.elo).toEqual(novo)
     const clone = normalizeHero({ elo: novo })
     expect(clone.elo).toEqual(novo)
     expect(clone.elo).not.toBe(novo)
+    expect(clone.elo!.pontos).not.toBe(novo.pontos)
     expect(clone.elo!.historico).not.toBe(novo.historico)
-    // Lixo no save não quebra nada.
-    expect(normalizeEloHero({ pontos: { de: 'x', fr: 3 }, historico: { a: null, b: { dia: 'ontem' } }, palavras: [1, 'de:tüte'] }))
-      .toEqual({ pontos: { fr: 3 }, historico: {}, palavras: ['de:tüte'] })
+    expect(clone.elo!.historico!['de:hug_dia']).not.toBe(novo.historico!['de:hug_dia'])
+    expect(clone.elo!.palavras).not.toBe(novo.palavras)
+    novo.pontos.de = 0
+    novo.historico!['de:hug_dia'].vezes = 99
+    novo.palavras!.push('de:käse')
+    expect(clone.elo!.pontos.de).toBe(20)
+    expect(clone.elo!.historico!['de:hug_dia'].vezes).toBe(3)
+    expect(clone.elo!.palavras).toEqual(['de:brezel'])
+    // Lixo e entradas corrompidas/parciais no save são descartados sem erro nem rebaixamento.
+    expect(normalizeEloHero({
+      pontos: { de: 'x', fr: 3, en: -5, es: NaN, it: Infinity, '': 9 },
+      historico: {
+        a: null,
+        b: { dia: 'ontem' },
+        c: { dia: '2026-02-30', vezes: 2 },
+        d: { dia: '2026-12-07', vezes: 0, ultimo: '2026-12-05' },
+        e: { dia: '2026-12-07', vezes: 2.8, ultimo: '2026-12-09' },
+      },
+      palavras: [1, ':', 'de:', ':brezel', 'DE:der Nusszopf', 'de:nusszopf', 'de:tüte'],
+    })).toEqual({
+      pontos: { fr: 3 },
+      historico: {
+        d: { dia: '2026-12-07', vezes: 1 },
+        e: { dia: '2026-12-07', vezes: 2, ultimo: '2026-12-09' },
+      },
+      palavras: ['de:nusszopf', 'de:tüte'],
+    })
     expect(normalizeEloHero(null)).toBeUndefined()
+    expect(normalizeEloHero([])).toBeUndefined()
+    // Pontos ausentes após descartar lixo caem no fallback do perfil (nunca rebaixa).
+    const corrompido = migrate(JSON.parse(saveV({
+      level: 'A2', flags: [], profile,
+      hero: { ...normalizeHero(undefined), elo: { pontos: { de: -10 } } },
+    } as never)))
+    expect(eloDe(pontosDoElo({ profile: corrompido.profile, hero: corrompido.hero }, 'de'))).toBe('prata')
+  })
+
+  it('mesmo dia real e relógio atrasado nunca somam na mesma cena, mesmo com palavra-alvo nova', () => {
+    const hero: { elo?: EloHero } = {}
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-07', 0, ['die Brezel'])).toBe(true)
+    // Mesmo dia com palavra-alvo nova: bloqueado (máx. 1×/dia por cena) e não consome a palavra nova.
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-07', 1, ['der Nusszopf'])).toBe(false)
+    expect(hero.elo!.palavras).toEqual(['de:brezel'])
+    // Dia seguinte (+1): intervalo cumprido.
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-08', 1, ['brezel'])).toBe(true)
+    // Dia 2 (cooldown de 3 dias): palavra nova conta 1 vez (variações de artigo/caixa normalizam).
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 2, ['der Nusszopf'])).toBe(true)
+    // Mesmo dia 2: repetir a palavra (com outra caixa/artigo) ou tentar OUTRA palavra nova na mesma cena não conta.
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 3, ['Nusszopf'])).toBe(false)
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 3, ['de:nusszopf'])).toBe(false)
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-09', 3, ['die Tüte'])).toBe(false)
+    expect(hero.elo!.palavras).not.toContain('de:tüte')
+    // Relógio atrasado (anterior ao último dia ou à base do intervalo) nunca soma, mesmo com palavra nova.
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-08', 3, ['die Laugenstange'])).toBe(false)
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-05', 3, ['die Laugenstange'])).toBe(false)
+    expect(hero.elo!.palavras).not.toContain('de:laugenstange')
+    // Dia 3 (ainda em cooldown de 3 dias): a palavra preservada ('die Tüte') conta 1 vez em outro dia.
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-10', 3, ['die Tüte'])).toBe(true)
+    // Dia 4 (+3 dias de 2026-12-08): intervalo cumprido normalmente, limpa `ultimo`.
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-11', 4, ['de:brezel'])).toBe(true)
+    expect(hero.elo!.historico!['de:hug_dia']).toEqual({ dia: '2026-12-11', vezes: 3 })
+    expect(pontosDoElo({ hero }, 'de')).toBe(5)
+  })
+
+  it('datas inválidas, ano bissexto, DST, valores não finitos e isolamento entre idiomas (de vs fr)', () => {
+    // Datas impossíveis nunca sofrem overflow silencioso em Date.UTC.
+    for (const ruim of ['2026-02-29', '2026-02-30', '2026-04-31', '2026-13-01', '2026-00-10', 'ontem', '']) {
+      expect(diasEntre('2026-02-28', ruim)).toBeNaN()
+      expect(diasEntre(ruim, '2026-03-02')).toBeNaN()
+    }
+    // Bissexto, virada de mês/ano e horário de verão (Europa e Américas).
+    expect(diasEntre('2024-02-28', '2024-02-29')).toBe(1)
+    expect(diasEntre('2024-02-29', '2024-03-01')).toBe(1)
+    expect(diasEntre('2026-01-31', '2026-02-01')).toBe(1)
+    expect(diasEntre('2026-12-31', '2027-01-01')).toBe(1)
+    expect(diasEntre('2026-03-07', '2026-03-09')).toBe(2)
+    expect(diasEntre('2026-10-25', '2026-10-26')).toBe(1)
+    // somarAoElo rejeita datas inválidas e deltas não finitos sem criar nem corromper o elo.
+    const limpo: { elo?: EloHero } = {}
+    expect(somarAoElo(limpo, 'de', 'hug_dia', 1, '2026-02-30', 0, ['der Nusszopf'])).toBe(false)
+    expect(somarAoElo(limpo, 'de', 'hug_dia', 1, 'invalido', 0, ['der Nusszopf'])).toBe(false)
+    expect(somarAoElo(limpo, 'de', 'hug_dia', Infinity, '2026-12-07', 0)).toBe(false)
+    expect(somarAoElo(limpo, 'de', 'hug_dia', NaN, '2026-12-07', 0)).toBe(false)
+    expect(somarAoElo(limpo, '', 'hug_dia', 1, '2026-12-07', 0)).toBe(false)
+    expect(limpo.elo).toBeUndefined()
+    // Cena existente também bloqueia data inválida mesmo com palavra-alvo nova.
+    expect(somarAoElo(limpo, 'de', 'hug_dia', 1, '2026-12-07', 0, ['die Brezel'])).toBe(true)
+    expect(somarAoElo(limpo, 'de', 'hug_dia', 1, '2026-02-30', 1, ['der Nusszopf'])).toBe(false)
+    expect(pontosDoElo({ hero: limpo }, 'de')).toBe(1)
+    // Isolamento total entre idiomas (`de` vs `fr`): mesma cena e mesma palavra não interferem.
+    const multi: { elo?: EloHero } = {}
+    expect(somarAoElo(multi, 'de', 'ritual_dia', 1, '2026-12-07', 0, ['das Café'])).toBe(true)
+    expect(somarAoElo(multi, 'fr', 'ritual_dia', 1, '2026-12-07', 0, ['le café'])).toBe(true)
+    expect(somarAoElo(multi, 'de', 'ritual_dia', 1, '2026-12-08', 1, ['das Café'])).toBe(true)
+    expect(somarAoElo(multi, 'de', 'ritual_dia', 1, '2026-12-09', 2, ['das Café'])).toBe(false) // de em cooldown
+    expect(somarAoElo(multi, 'fr', 'ritual_dia', 1, '2026-12-08', 1, ['le café'])).toBe(true) // fr segue seu próprio ciclo
+    expect(somarAoElo(multi, 'fr', 'ritual_dia', 1, '2026-12-09', 2, ['le croissant'])).toBe(true) // palavra nova só em fr
+    expect(somarAoElo(multi, 'de', 'ritual_dia', 1, '2026-12-09', 2, ['das Croissant'])).toBe(true) // ainda nova em de
+    expect(pontosDoElo({ hero: multi }, 'de')).toBe(3)
+    expect(pontosDoElo({ hero: multi }, 'fr')).toBe(3)
+    expect(chavePalavra('', 'Brezel')).toBe('')
+    expect(chavePalavra('de', '  DE:der Nusszopf! ')).toBe('de:nusszopf')
+  })
+
+  it('percurso real: rituais com dois cardápios (yilmaz_dia e selin_dia) alternando palavras conhecidas não furam o intervalo', () => {
+    // yilmaz_dia (A2): alterna Äpfel (seg/qua/sex/dom) e Birnen (ter/qui/sab) já conhecidos em 8 dias seguidos.
+    // Todos os 8 dias geram evidência no perfil (8 = Prata), mas alternar palavras conhecidas não fura o intervalo.
+    const gYilmaz = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 7, 10, 0).getTime() }, rpg)
+    gYilmaz.state.hero.elo = { pontos: { de: 0 }, palavras: ['de:apfel', 'de:birne'] }
+    const somouYilmaz: boolean[] = []
+    for (let n = 0; n < 8; n++) {
+      const agora = new Date(2026, 11, 7 + n, 10, 0).getTime()
+      gYilmaz.state.clockBase = agora - Math.round(gYilmaz.state.t * 1000)
+      gYilmaz.state.jogoBase = agora
+      gYilmaz.state.rev = undefined
+      expect(openDialogNode(gYilmaz, 'yilmaz_dia', 'yilmaz')).toBe(true)
+      const e0 = pontosDoElo(gYilmaz.state, 'de')
+      const frase = (n === 1 || n === 3 || n === 5) ? 'Zwei Birnen, bitte.' : 'Zwei Äpfel, bitte.'
+      expect(sayFree(gYilmaz, frase, 'escrita')).not.toBeNull()
+      somouYilmaz.push(pontosDoElo(gYilmaz.state, 'de') > e0)
+    }
+    expect(pontosDemonstrados(gYilmaz.state.profile, 'de')).toBe(8)
+    expect(somouYilmaz).toEqual([true, true, false, false, true, false, false, false])
+    expect(pontosDoElo(gYilmaz.state, 'de')).toBe(3)
+    expect(eloDe(pontosDoElo(gYilmaz.state, 'de'))).toBe('bronze')
+
+    // selin_dia (A2): alterna Kuchen e Tee+Milch+Brezel já conhecidos em 8 dias seguidos sem furar o intervalo.
+    const gSelin = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 7, 10, 0).getTime() }, rpg)
+    gSelin.state.hero.elo = { pontos: { de: 0 }, palavras: ['de:kuchen', 'de:tee', 'de:milch', 'de:brezel'] }
+    const somouSelin: boolean[] = []
+    for (let n = 0; n < 8; n++) {
+      const agora = new Date(2026, 11, 7 + n, 10, 0).getTime()
+      gSelin.state.clockBase = agora - Math.round(gSelin.state.t * 1000)
+      gSelin.state.jogoBase = agora
+      gSelin.state.rev = undefined
+      expect(openDialogNode(gSelin, 'selin_dia', 'selin')).toBe(true)
+      const e0 = pontosDoElo(gSelin.state, 'de')
+      const frase = (n === 1 || n === 3 || n === 5)
+        ? 'Tee mit Milch und eine Brezel.'
+        : 'Zwei Kaffee und ein Stück Kuchen.'
+      expect(sayFree(gSelin, frase, 'escrita')).not.toBeNull()
+      somouSelin.push(pontosDoElo(gSelin.state, 'de') > e0)
+    }
+    expect(somouSelin).toEqual([true, false, true, false, false, false, true, false])
+    expect(pontosDoElo(gSelin.state, 'de')).toBe(3)
+    expect(eloDe(pontosDoElo(gSelin.state, 'de'))).toBe('bronze')
+  })
+
+  it('percurso real: hug_ohne em 8 dias seguidos respeita o intervalo, fica abaixo de Prata e não dispara falso aviso de promoção', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: new Date(2026, 11, 7, 10, 0).getTime() }, rpg)
+    const ganhos: number[] = []
+    for (let n = 0; n < 8; n++) {
+      const dia = `2026-12-${String(7 + n).padStart(2, '0')}`
+      g.state.clockBase = new Date(2026, 11, 7 + n, 10, 0).getTime() - Math.round(g.state.t * 1000)
+      g.state.rev = { dia, flags: [] }
+      expect(openDialogNode(g, 'hug_dia', 'hug')).toBe(true)
+      choose(g, visibleChoices(g).find(c => c.next === 'hug_ohne')!)
+      expect(g.state.node).toBe('hug_ohne')
+      const e0 = pontosDoElo(g.state, 'de')
+      sayFree(g, 'Eine Tüte, bitte.', 'fala')
+      ganhos.push(pontosDoElo(g.state, 'de') - e0)
+    }
+    expect(ganhos).toEqual([2, 2, 0, 0, 2, 0, 0, 0])
+    expect(pontosDoElo(g.state, 'de')).toBe(6)
+    expect(pontosDemonstrados(g.state.profile, 'de')).toBe(16) // perfil segue registrando normalmente
+    expect(eloDe(pontosDoElo(g.state, 'de'))).toBe('bronze')
+    // Não dispara falso aviso de Prata mesmo com o perfil em 16 pontos (Ouro).
+    expect(g.state.events.some(e => e.kind === 'level' && e.text.includes('Prata'))).toBe(false)
+    // Após confirmar Bronze, não há prova pendente de Prata nem no estado nem no caderno.
+    g.state.hero.collection.push('elo-de-bronze')
+    expect(has(g.state, 'elo:de:pronto')).toBe(false)
+    const html = renderCadernoHtml(g)
+    expect(html).toContain('6,0 de evidência sem ajuda')
+    expect(html).not.toContain('prova para Prata')
   })
 })
