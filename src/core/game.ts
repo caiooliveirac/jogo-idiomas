@@ -4,7 +4,7 @@ import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
 import { ehContagem, flagDeContagem } from './contagem.ts'
-import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, provaPendente, trofeu } from './elos.ts'
+import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, pontosDoElo, provaPendente, somarAoElo, trofeu } from './elos.ts'
 import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, LevelTuning, Line, MotifCue, Vec, Word } from './types.ts'
@@ -607,8 +607,13 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     return
   }
   s.purchaseError = null
-  const eloAntes = eloDe(pontosDemonstrados(s.profile, g.city.lang))
-  try { escolher(g, choice, ownWords, input) } finally { conferirElosEMedalhas(g, eloAntes) }
+  const eloAntes = eloDe(pontosDoElo(s, g.city.lang))
+  const perfilAntes = pontosDemonstrados(s.profile, g.city.lang)
+  const cena = s.node ?? '?'
+  try { escolher(g, choice, ownWords, input) } finally {
+    somarAoElo(s.hero, g.city.lang, cena, pontosDemonstrados(s.profile, g.city.lang) - perfilAntes, diaDe(clock(s)), perfilAntes)
+    conferirElosEMedalhas(g, eloAntes)
+  }
 }
 
 /** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */
@@ -626,7 +631,7 @@ function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
     }
   }
   // A evidência passou do confirmado: avisa onde está a prova (uma vez por tier alcançado).
-  const eloAgora = eloDe(pontosDemonstrados(s.profile, lang))
+  const eloAgora = eloDe(pontosDoElo(s, lang))
   if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
     const quem = g.city.provaElo
     push(g, [{ kind: 'level', text: `Seu ${idioma} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])

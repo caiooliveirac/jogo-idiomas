@@ -1,4 +1,4 @@
-import type { Medalha } from './elos.ts'
+import type { EloHero, Medalha } from './elos.ts'
 // Núcleo RPG reaproveitável (sem DOM): herói, nível, atributos de jogo,
 // dinheiro, inventário, coleções, amizades, profissões (jobs) e skills. Vale para todas as cidades.
 // Atenção: nível/XP/stats aqui são progressão de RPG e NÃO proficiência linguística demonstrada
@@ -51,6 +51,8 @@ export interface Hero {
   collection: string[]
   friends: Record<string, number>
   city: string
+  /** Pontos do elo por idioma (uma demonstração por cena por dia real); ver core/elos.ts. */
+  elo?: EloHero
 }
 
 export interface Reward {
