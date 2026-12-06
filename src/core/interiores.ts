@@ -8,6 +8,7 @@ import { dist, isBlocked, walkingRoute, type MapData } from './map.ts'
 import { ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { ehFlagDeElo, flagDeElo } from './elos.ts'
+import { ehContagem, flagDeContagem } from './contagem.ts'
 import { rotina, trabalho } from './trabalho.ts'
 import { LEVELS, type CityContent, type FlagCond, type Speaker, type Vec, type Word } from './types.ts'
 
@@ -261,6 +262,7 @@ type FlagState = Pick<State, 'flags'> & Partial<Pick<State, 'clockBase' | 'jogoB
 const hasOneFlag = (state: FlagState, f: string) => {
   if (state.flags.includes(f)) return true
   if (ehFlagDeElo(f)) return Boolean(flagDeElo(state, f))
+  if (ehContagem(f)) return Boolean(flagDeContagem(state.flags, state.hero, agoraJogo(state), f))
   if (typeof state.clockBase === 'number' && ehRelogio(f)) {
     return relogio(agoraJogo(state)).includes(f)
   }

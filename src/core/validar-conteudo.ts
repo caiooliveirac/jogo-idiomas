@@ -1,5 +1,6 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
+import { ehContagem } from './contagem.ts'
 import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
 import { revEscritas, revSemPalavra } from './rev.ts'
@@ -287,7 +288,7 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
   // Aproximação monotônica: não aceita produtores atrás da própria flag ou
   // em nós sem entrada. Negação e skills opcionais podem ser satisfeitas;
   // a prova de saída acima não depende de nenhuma delas.
-  const possible = (condition?: FlagCond) => flagList(condition).every(f => f.startsWith('!') || produced.has(f))
+  const possible = (condition?: FlagCond) => flagList(condition).every(f => f.startsWith('!') || produced.has(f) || ehContagem(f))
   let changed = true
   while (changed) {
     const before = produced.size

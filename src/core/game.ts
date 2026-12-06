@@ -3,6 +3,7 @@
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
+import { ehContagem, flagDeContagem } from './contagem.ts'
 import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, provaPendente, trofeu } from './elos.ts'
 import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
@@ -204,7 +205,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
 }
 
-const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(mundo(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f)))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(mundo(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f))) || (ehContagem(f) && Boolean(flagDeContagem(s.flags, s.hero, mundo(s), f)))
 const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
@@ -524,6 +525,11 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     return
   }
   if (choice.cost) award(g, { money: -choice.cost })
+  // Entrega de um item do herói (presente lembrado): sai do inventário.
+  if (choice.entrega && (s.hero.items[choice.entrega] ?? 0) > 0) {
+    s.hero.items[choice.entrega] -= 1
+    push(g, [{ kind: 'item', text: `Entregou: ${g.rpg.items.find(i => i.id === choice.entrega)?.name ?? choice.entrega}` }])
+  }
   if (choice.reward && !alreadyRewarded) {
     award(g, choice.reward)
     if (choice.rewardOnce) flag(s, choice.rewardOnce)

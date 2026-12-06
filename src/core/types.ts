@@ -25,6 +25,8 @@ export interface Choice {
   ok: boolean
   /** Variantes autorais não exibidas, validadas para produção própria; o fuzzy match é só jogabilidade. */
   producoes?: string[]
+  /** Item do herói entregue ao escolher (presente, encomenda); use junto com `if: 'tem:<item>'`. */
+  entrega?: string
   /** Pergunta por curiosidade: responde e some da lista, sem contar erro. */
   info?: boolean
   reply?: Line[]
