@@ -2,6 +2,8 @@
 // Não mede proficiência de ninguém (T-15): olha só o conteúdo escrito. Regras e fontes: vault `specs/aquisicao.md`.
 import type { CityContent, Level, Line } from './types.ts'
 import { LEVELS } from './types.ts'
+import { REV, revEscritas } from './rev.ts'
+import { vocabKey } from './vocab.ts'
 
 /** forma (minúscula) → posto do lema na lista de frequência do idioma (1 = mais comum). */
 export type Freq = Map<string, number>
@@ -185,6 +187,8 @@ export interface PalavraMapa {
   dita: boolean
   /** Aparece numa variante de `producoes` (fala própria). */
   pedida: boolean
+  /** Algum morador tem fala escrita com `rev:` para trazer esta palavra de volta. */
+  volta: boolean
   dose: Dose
 }
 
@@ -211,6 +215,7 @@ export function parecida(termo: string, pt: string): boolean {
 export function mapa(c: CityContent, nivel: Level, freq: Freq): PalavraMapa[] {
   const cs = cenas(c, nivel), extra = avisos(c, nivel), todas = [...cs, extra]
   const producoes = Object.values(c.dialog[nivel] ?? {}).flatMap(n => n.choices.flatMap(ch => ch.producoes ?? []))
+  const voltam = new Set(revEscritas(c).map(f => vocabKey(c.lang, f.slice(REV.length))))
   return alvoRe(c).map(({ w, re }): PalavraMapa => {
     const falas = todas.flatMap(cena => cena.falas.filter(l => tem(re, l.de)))
     const principal = palavras(w.de.split('/')[0].replace(ARTIGO, ''))
@@ -224,6 +229,7 @@ export function mapa(c: CityContent, nivel: Level, freq: Freq): PalavraMapa[] {
       vozes: new Set(falas.map(l => l.who)).size,
       dita: todas.some(cena => cena.ditas.some(d => tem(re, d))),
       pedida: producoes.some(p => tem(re, p)),
+      volta: w.de.split('/').some(t => voltam.has(vocabKey(c.lang, t))),
       dose: doseDe(falas.length),
     }
   }).filter(p => p.encontros > 0 || p.dita).sort((a, b) => a.encontros - b.encontros || a.palavra.localeCompare(b.palavra))

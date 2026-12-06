@@ -8,6 +8,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
 import { DOSE_BROTO, DOSE_FIRME, PORQUE, duplicadas, lacunas, lerFreq, lerLemas, mapa, regua, resumo } from '../src/core/lexico.ts'
+import { revSemPalavra } from '../src/core/rev.ts'
 import { LEVELS } from '../src/core/types.ts'
 
 const dados = new URL('./dados/', import.meta.url)
@@ -46,10 +47,11 @@ if (args.includes('--mapa')) {
     console.log(`Reusar na próxima cena (1 encontro só): ${lista(m.filter(p => p.encontros <= 1).map(p => p.palavra))}`)
     console.log(`Prontas para pedir ao jogador (${DOSE_BROTO - 1}+ encontros, nunca ditas): ${lista(m.filter(p => p.encontros >= DOSE_BROTO - 1 && !p.dita).map(p => p.palavra))}`)
     console.log(`Uma voz só (2+ encontros): ${lista(m.filter(p => p.encontros >= 2 && p.vozes === 1).map(p => p.palavra))}`)
+    console.log(`Voltam sozinhas na boca de um morador (fala com rev:): ${lista(m.filter(p => p.volta).map(p => p.palavra))}`)
     console.log(`Parecidas com o português (mais leves): ${lista(m.filter(p => p.parecida).map(p => p.palavra))}`)
     console.log(`Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): ${lista(m.filter(p => !p.expressao && p.posto === undefined).map(p => p.palavra))}`)
     if (l) console.log(`Núcleo de frequência que ainda não aparece: ${lista(l.faltam, 30)}`)
-    if (tudo) for (const p of m) console.log(`  ${p.palavra} · ${p.encontros} encontro(s) em ${p.cenas.length} cena(s), ${p.vozes} voz(es)${p.dita ? ', dita' : ''}${p.pedida ? ', pedida' : ''}${p.posto ? ` · posto ${p.posto}` : ''}`)
+    if (tudo) for (const p of m) console.log(`  ${p.palavra} · ${p.encontros} encontro(s) em ${p.cenas.length} cena(s), ${p.vozes} voz(es)${p.dita ? ', dita' : ''}${p.pedida ? ', pedida' : ''}${p.volta ? ', volta' : ''}${p.posto ? ` · posto ${p.posto}` : ''}`)
     console.log('')
   }
   process.exit(0)
@@ -73,9 +75,11 @@ for (const c of cidades) if (freqs[c.lang]) for (const n of LEVELS) {
 }
 const repetidas = cidades.flatMap(c => duplicadas(c).map(d => `${c.id}: ${d}`))
 if (repetidas.length) { console.log(`\nLexicon com entradas repetidas (junte numa só):`); for (const r of repetidas) console.log(`  ${r}`) }
+const orfas = cidades.flatMap(c => revSemPalavra(c).map(f => `${c.id}: ${f}`))
+if (orfas.length) { console.log(`\nFlag rev: sem palavra no lexicon (confira a grafia ou crie a entrada):`); for (const r of orfas) console.log(`  ${r}`) }
 const novos = regua(cidades, freqs, base, !tudo)
 console.log(novos.length ? `\n${tudo ? 'Achados (antigos e novos)' : 'Nós novos fora da régua'}: ${novos.length}` : '\nNós novos: dentro da régua.')
 mostra(novos)
 if (novos.length && !tudo) console.log('Exceção consciente: uma linha em scripts/dados/regua-base.json › excecoes, com motivo.')
 console.log('Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).')
-process.exitCode = (novos.length && !tudo) || repetidas.length ? 1 : 0
+process.exitCode = (novos.length && !tudo) || repetidas.length || orfas.length ? 1 : 0

@@ -1014,6 +1014,22 @@
       "pt": "O que vai ser hoje?"
     },
     {
+      "id": "hug-1r2xaf0",
+      "file": "hug-1r2xaf0.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Heute mit Tüte?",
+      "pt": "Hoje com saquinho?"
+    },
+    {
+      "id": "hug-q6k092",
+      "file": "hug-q6k092.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Das Brot ist noch warm!",
+      "pt": "O pão ainda está quentinho!"
+    },
+    {
       "id": "hug-i3nqho",
       "file": "hug-i3nqho.mp3",
       "voice": "hug",
@@ -1100,6 +1116,14 @@
       "scene": "A1 hug_dia",
       "de": "Käse? Den hat Herr Meier!",
       "pt": "Queijo é com o Herr Meier, na feira."
+    },
+    {
+      "id": "hug-pns9ah",
+      "file": "hug-pns9ah.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Gern! Hier ist die Tüte.",
+      "pt": "Claro! Aqui está o saquinho."
     },
     {
       "id": "hug-1q8wm31",
@@ -2580,6 +2604,22 @@
       "scene": "A2 hug_dia",
       "de": "Was darf es heute sein?",
       "pt": "O que vai ser hoje?"
+    },
+    {
+      "id": "hug-1uuaexn",
+      "file": "hug-1uuaexn.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Möchten Sie heute eine Tüte dazu?",
+      "pt": "Hoje com saquinho?"
+    },
+    {
+      "id": "hug-ijrnfa",
+      "file": "hug-ijrnfa.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Das Brot ist heute noch ganz warm.",
+      "pt": "O pão ainda está quentinho!"
     },
     {
       "id": "hug-v009ya",

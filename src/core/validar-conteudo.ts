@@ -1,6 +1,7 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
 import { RELOGIO_FLAGS } from './relogio.ts'
+import { revEscritas, revSemPalavra } from './rev.ts'
 import { clipId } from './clip.ts'
 import type { OrderDef } from './encomendas.ts'
 import { validateInteriorDef } from './interiores.ts'
@@ -275,6 +276,9 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
     for (const f of extraKnownFlags) produced.add(f)
   }
   for (const f of RELOGIO_FLAGS) produced.add(f)
+  // `rev:<palavra>` é ligada pelo motor quando a palavra do lexicon está para voltar; fora do lexicon continua órfã.
+  const orfas = new Set(revSemPalavra(city))
+  for (const f of revEscritas(city)) if (!orfas.has(f)) produced.add(f)
   if (map.water.length > 1) produced.add('lenda')
   if (city.lostItem) {
     for (const f of LOST_ITEM_ENGINE_FLAGS) produced.add(f)
