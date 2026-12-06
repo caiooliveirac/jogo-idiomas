@@ -2,7 +2,7 @@
 // do jogo e clipes do Meshy transferidos sem torcer (comparados ao clipe no esqueleto original).
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { elenco, gestosLongos, estilosAndar } from '../content/elenco.ts'
+import { elenco, gestosLongos, estilosAndar, corposFigurantes } from '../content/elenco.ts'
 import { acoes } from '../core/acao.ts'
 // @ts-expect-error script .mjs sem tipos
 import { jeitoDeAndar } from '../../scripts/andar.mjs'
@@ -29,6 +29,16 @@ describe('elenco: escala, passo e gestos', () => {
     expect(novo.tronco).toBeLessThanOrEqual(antigo.tronco / 2)
     expect(novo.passoLargura).toBeGreaterThan(antigo.passoLargura)
   }, 60_000)
+
+  it('multidão: todo corpo tem os clipes citados, fica em pé no parado e anda sem patinar a 0,9–1,5 m/s', async () => {
+    for (const [corpo, def] of Object.entries(corposFigurantes)) for (const modelo of def.modelos) {
+      const x = await montar({ modelo, altura: def.altura, clipes: [...def.clipes] })
+      for (const [g, lista] of Object.entries(def.gestos)) for (const c of lista as readonly string[]) expect(x.clipes.has(c), `${corpo} ${modelo} ${g} ${c}`).toBe(true)
+      for (const c of def.gestos.ocioso) expect(alturaNoClipe(x, x.clipes.get(c))[0] / def.altura, `${modelo} ${c}`).toBeGreaterThanOrEqual(0.955)
+      const vs = (def.gestos.andar as readonly string[]).map(c => passo(x, x.clipes.get(c)))
+      for (const v of corpo === 'crianca' ? [1.0, 1.3] : [0.9, 1.45]) expect(vs.some(n => v / n >= 0.6 && v / n <= 1.6), `${modelo} ${v} m/s: ${vs.map(n => n.toFixed(2))}`).toBe(true)
+    }
+  }, 120_000)
 
   it('todo clipe citado no elenco existe no modelo ou nos pacotes dele', async () => {
     for (const id of ids) {

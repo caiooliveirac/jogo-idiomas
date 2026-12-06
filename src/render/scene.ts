@@ -14,6 +14,8 @@ import { person, updatePlayer } from './person.ts'
 import { animador, type Animar } from './animador.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { novaAcao, type EstadoAcao } from '../core/acao.ts'
+import { cenaMultidao } from './multidao.ts'
+import { multidaoFreiburg } from '../content/multidao-freiburg.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
@@ -52,6 +54,10 @@ export interface View {
   frente(): Vec
   /** duração do clipe que toca um gesto do herói (s), para a ação durar o mesmo que a animação */
   duracaoGesto(g: Gesto): number | undefined
+  /** quantos figurantes estão animando agora */
+  multidao(): number
+  /** onde cada morador com fala está desenhado agora (para minimapa e HUD) */
+  moradores(): { id: string; pos: Vec }[]
   /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
   acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number } }
 }
@@ -815,6 +821,8 @@ export function createView(
   const mente = comportamento('heroi', elenco.heroi.perfil)
   const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 } }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null
+  // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
+  const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(scene, map, multidaoFreiburg) : null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
     avatar = a; scene.add(a.root)
@@ -915,8 +923,11 @@ export function createView(
     initialReturnHeading: initialHeading,
   })
 
+  const semMultidao = typeof location !== 'undefined' && new URLSearchParams(location.search).get('multidao') === '0'
   const view: View = {
     renderer,
+    multidao: () => multidaoCidade?.animados ?? 0,
+    moradores: () => npcs.map(n => ({ id: n.def.id, pos: { x: n.mesh.position.x, z: n.mesh.position.z } })),
     acaoHeroi,
     frente: () => ({ x: Math.sin(player.rotation.y), z: Math.cos(player.rotation.y) }),
     duracaoGesto(g) {
@@ -1034,6 +1045,8 @@ export function createView(
 
       const tune = g.city.tuning[s.level]
       for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
+      // ?multidao=0 desliga (medir FPS no celular com e sem)
+      if (multidaoCidade && !semMultidao) multidaoCidade.update(s.clockBase + s.t * 1000, s.t, dt, s.player)
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()
       lena.position.set(s.lena.x, 0, s.lena.z)

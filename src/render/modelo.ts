@@ -98,7 +98,10 @@ export function medirPasso(o: THREE.Object3D, mixer: THREE.AnimationMixer, acao:
  * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
  * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
  */
-export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = []): Promise<Ator | null> {
+/** Clipes já transferidos, por modelo/altura/fonte/clipe: clones do mesmo modelo reusam (figurantes). */
+const clipesProntos = new Map<string, THREE.AnimationClip>()
+
+export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[]): Promise<Ator | null> {
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
   const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
   if (!g) return null
@@ -135,12 +138,16 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   const mixer = new THREE.AnimationMixer(o)
   const acoes = new Map<string, THREE.AnimationAction>()
   const passos = new Map<string, number | undefined>()
-  const origens: [THREE.AnimationClip[], THREE.Object3D][] = [[g.animations, SkeletonUtils.clone(g.scene)]]
-  for (const f of outras) if (f) origens.push([f.animations, f.scene])
-  for (const [clips, origem] of origens) for (const clip of clips) {
+  const origens: [THREE.AnimationClip[], THREE.Object3D, string][] = [[g.animations, SkeletonUtils.clone(g.scene), nome]]
+  outras.forEach((f, i) => { if (f) origens.push([f.animations, f.scene, fontes[i]]) })
+  for (const [clips, origem, fonte] of origens) for (const clip of clips) {
     if (clip.duration < 0.05) continue
     const nomeClip = clip.name.split('|').pop()!
-    const a = mixer.clipAction(retargetar(clip, origem, o))
+    if (so && !so.includes(nomeClip)) continue
+    const chave = `${nome}|${altura}|${fonte}|${clip.name}`
+    let pronto = clipesProntos.get(chave)
+    if (!pronto) { pronto = retargetar(clip, origem, o); clipesProntos.set(chave, pronto) }
+    const a = mixer.clipAction(pronto)
     if (nomeClip === 'Wave') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
     acoes.get(nomeClip)?.stop()
     acoes.set(nomeClip, a)
