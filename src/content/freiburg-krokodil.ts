@@ -87,7 +87,7 @@ function cenas(n: Level): Dialog {
       {
         de: por('Es ist aus Stein!', 'Das Krokodil ist aus Stein!', 'Moment mal, das Krokodil ist ja aus Stein!'),
         pt: por('É de pedra!', 'O crocodilo é de pedra!', 'Espera aí, o crocodilo é de pedra!'), ok: true,
-        producoes: ['Es ist aus Stein.', 'Das ist ein Stein.', 'Das Krokodil ist nicht echt.', 'Es ist nicht echt!'],
+        producoes: ['Es ist aus Stein.', 'Das ist ein Stein.', 'Das Krokodil ist nicht echt.', 'Es ist nicht echt!', 'Es ist aus Stein, nicht füttern!', 'Man darf es nicht füttern!'],
         set: ['kroko:gesehen'], effect: 'fechar', reward: { xp: 15, stat: { cultura: 1 } }, rewardOnce: 'kroko:gesehen:xp',
         reply: [diz('kind', {
           A1: ['Stimmt! Aber nicht füttern, okay?', 'É verdade! Mas não dá comida, tá?'],
@@ -125,7 +125,7 @@ function cenas(n: Level): Dialog {
       {
         de: por('Durch das Martinstor, dann am Kanal.', 'Gehen Sie durch das Martinstor, dann zum Kanal.', 'Gehen Sie durch das Martinstor und dann am Kanal entlang, bis zum Schild.'),
         pt: por('Pelo Martinstor, depois no canal.', 'Passe pelo Martinstor, depois vá até o canal.', 'Passe pelo Martinstor e depois siga o canal até a placa.'), ok: true,
-        producoes: ['Durch das Martinstor.', 'Hinter dem Martinstor, im Kanal.', 'Gehen Sie zum Martinstor, dann zum Kanal.', 'Am Kanal, hinter dem Martinstor.'],
+        producoes: ['Durch das Martinstor.', 'Hinter dem Martinstor, im Kanal.', 'Gehen Sie zum Martinstor, dann zum Kanal.', 'Am Kanal, hinter dem Martinstor.', 'Hinter dem Martinstor, aber nicht füttern!', 'Am Kanal, bitte nicht füttern!'],
         set: ['kroko:weg'], effect: 'fechar', reward: { xp: 15, stat: { fala: 1 } }, rewardOnce: 'kroko:weg:xp',
         reply: [diz('passant', {
           A1: ['Danke! Ich suche das Schild. Und nicht füttern, ja?', 'Obrigado! Vou procurar a placa. E não dar comida, né?'],
@@ -167,6 +167,25 @@ function cenas(n: Level): Dialog {
         de: por('Du hattest recht! Aber es ist aus Stein.', 'Du hattest recht! Aber es ist aus Stein.', 'Du hattest recht, es gibt ein Krokodil! Aber es ist aus Stein.'),
         pt: por('Você tinha razão! Mas é de pedra.', 'Você tinha razão! Mas é de pedra.', 'Você tinha razão, existe um crocodilo! Mas é de pedra.'), ok: true,
         producoes: ['Du hattest recht.', 'Es ist aus Stein.', 'Das Krokodil ist aus Stein.', 'Ja, aber aus Stein!'],
+        effect: 'fechar', reward: { xp: 10, friend: 'Jonas', item: 'foto-krokodil', provenance: postal }, rewardOnce: 'kroko:foto',
+        reply: [diz('kind', {
+          A1: ['Hier, ein Foto vom Stein-Krokodil! Für dein Wanderbuch.', 'Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch.'],
+          A2: ['Hier, ein Foto vom Krokodil, für dein Wanderbuch!', 'Toma, uma foto do crocodilo, para o seu Wanderbuch!'],
+          B1: ['Weißt du was? Hier, mein Foto vom Krokodil. Das kommt in dein Wanderbuch!', 'Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!'],
+        })],
+      },
+      {
+        de: 'Wer hat das Krokodil gemacht?', pt: 'Quem fez o crocodilo?', ok: true, info: true,
+        reply: [diz('kind', {
+          A1: ['Ein Mann. Er macht Bilder aus Stein!', 'Um homem. Ele faz figuras de pedra!'],
+          A2: ['Ein Künstler hat es aus Stein gemacht, vor vielen Jahren.', 'Um artista fez de pedra, faz muitos anos.'],
+          B1: ['Ein Künstler hat es vor über zwanzig Jahren aus einem großen Stein gemacht. Cool, oder?', 'Um artista fez de uma pedra grande, há mais de vinte anos. Legal, né?'],
+        })],
+      },
+      {
+        de: por('Gut! Ich füttere es nicht.', 'Okay, ich füttere es nicht. Versprochen!', 'Keine Sorge, ich füttere es nicht. Versprochen!'),
+        pt: por('Tá bom! Eu não dou comida.', 'Tá, não dou comida para ele. Prometo!', 'Fica tranquilo, não dou comida para ele. Prometo!'), ok: true,
+        producoes: ['Ich füttere es nicht.', 'Versprochen!', 'Nicht füttern, okay.', 'Ich gebe ihm kein Brot.'],
         effect: 'fechar', reward: { xp: 10, friend: 'Jonas', item: 'foto-krokodil', provenance: postal }, rewardOnce: 'kroko:foto',
         reply: [diz('kind', {
           A1: ['Hier, ein Foto vom Stein-Krokodil! Für dein Wanderbuch.', 'Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch.'],

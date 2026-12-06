@@ -170,7 +170,7 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 .escolhas { counter-reset: resp; }
 .escolha[data-c] { counter-increment: resp; position: relative; }
 @media (hover: hover) and (pointer: fine) {
-  .escolha[data-c] { padding-left: 40px; }
+  .escolha[data-c] { padding-left: 48px !important; }
   .escolha[data-c]::before { content: counter(resp); position: absolute; left: 10px; top: 10px; min-width: 20px; padding: 0 4px; border: 1px solid var(--tinta); border-bottom-width: 2.5px; border-radius: 5px; background: #fff; font: 600 12px/1.5 system-ui, sans-serif; text-align: center; }
   .escolha[data-c]:nth-child(n+10)::before { content: none; }
   .apoio button[data-h='repeat']::after { content: ' R'; font: 600 10px system-ui; opacity: .6; }
@@ -181,3 +181,18 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 .missao-mais { margin-top: 10px; border-top: 1px dashed var(--borda); padding-top: 6px; }
 .missao-mais summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: #6e4e2d; }
 .livro details.priorizar > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; } .livro details.priorizar > summary h3 { margin: 0; display: inline; }
+
+/* conversa: dá para sair sempre, e ela ocupa menos a tela */
+#dialogo { padding-top: 10px; }
+.dialogo-fechar { position: sticky; top: 0; float: right; margin: -4px -6px 0 8px; width: 40px; height: 40px; border: 1.5px solid var(--tinta); border-radius: 50%; background: var(--papel); font-size: 16px; z-index: 1; }
+.dialogo-quem { margin: 0 0 4px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
+.escolha.despedida { background: #f4ecdc; border-style: dashed; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.escolha.despedida small { margin-left: auto; }
+#acao.falar { background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); box-shadow: 0 5px 0 rgba(43,36,32,.35); animation: convida 1.8s ease-in-out infinite; }
+@keyframes convida { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { #acao.falar { animation: none; } }
+@media (hover: hover) and (pointer: fine) {
+  #acao.falar::after { content: 'E'; margin-left: 8px; padding: 0 5px; border: 1px solid var(--tinta); border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 11px/1.5 system-ui, sans-serif; }
+  .dialogo-fechar::after { content: 'Esc'; position: absolute; top: 42px; right: -2px; font: 600 9px system-ui; color: #7a6a5a; }
+}
+@media (max-width: 560px) { #dialogo { max-height: 52vh; } }
