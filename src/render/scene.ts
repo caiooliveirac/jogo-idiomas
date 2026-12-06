@@ -120,6 +120,80 @@ function boat(sail: string, hull: string) {
   return g
 }
 
+function accordionCase(x: number, z: number) {
+  const g = new THREE.Group()
+  const leather = new THREE.MeshStandardMaterial({ color: '#3f2417', roughness: 0.78 })
+  const lidLeather = new THREE.MeshStandardMaterial({ color: '#4d2d1d', roughness: 0.75 })
+  const lining = new THREE.MeshStandardMaterial({ color: '#a6333a', roughness: 0.9 })
+  const cream = new THREE.MeshStandardMaterial({ color: '#f6ecd7', roughness: 0.85 })
+  const brass = new THREE.MeshStandardMaterial({ color: '#d8b048', metalness: 0.65, roughness: 0.3 })
+  const darkWood = new THREE.MeshStandardMaterial({ color: '#2c1e16', roughness: 0.8 })
+
+  // Base do estojo de couro/madeira escura
+  const base = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.36, 0.74), leather)
+  base.position.y = 0.18; base.castShadow = base.receiveShadow = true; g.add(base)
+
+  // Forro avermelhado visível na abertura + caderno de partitura claro apoiado dentro
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.06, 0.6), lining)
+  inner.position.y = 0.35; g.add(inner)
+  const booklet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.32), cream)
+  booklet.position.set(-0.18, 0.395, 0.02); booklet.rotation.y = 0.16; g.add(booklet)
+  // Sugestão do teclado/fole do acordeão ao lado do forro
+  const keys = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.08, 0.14), cream)
+  keys.position.set(0.24, 0.41, -0.1); g.add(keys)
+  const bellows = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.11, 0.22), darkWood)
+  bellows.position.set(0.24, 0.42, 0.1); g.add(bellows)
+
+  // Tampa aberta inclinada para trás expondo o forro avermelhado e a moldura clara para a câmera
+  const lidPivot = new THREE.Group()
+  lidPivot.position.set(0, 0.36, 0.35)
+  lidPivot.rotation.x = 0.3
+  const lidShell = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.7, 0.08), lidLeather)
+  lidShell.position.set(0, 0.35, 0.04); lidShell.castShadow = true; lidPivot.add(lidShell)
+  const lidTrim = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.6, 0.03), cream)
+  lidTrim.position.set(0, 0.35, -0.005); lidPivot.add(lidTrim)
+  const lidLining = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.52, 0.03), lining)
+  lidLining.position.set(0, 0.35, -0.015); lidPivot.add(lidLining)
+  g.add(lidPivot)
+
+  // Fechos dourados e alça frontal (lado -z voltado para a câmera isométrica)
+  for (const sx of [-0.36, 0.36]) {
+    const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 0.05), brass)
+    clasp.position.set(sx, 0.27, -0.38); g.add(clasp)
+  }
+  for (const sx of [-0.57, 0.57]) {
+    const corner = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), brass)
+    corner.position.set(sx, 0.34, -0.35); g.add(corner)
+  }
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.07, 0.06), darkWood)
+  handle.position.set(0, 0.19, -0.39); g.add(handle)
+
+  // Pequeno apoio musical (estante de partitura) ao lado do estojo
+  const stand = new THREE.Group()
+  stand.position.set(0.95, 0, 0.1)
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.06, 6), darkWood)
+  foot.position.y = 0.03; foot.castShadow = true; stand.add(foot)
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.042, 1.05, 8), darkWood)
+  pole.position.y = 0.54; pole.castShadow = true; stand.add(pole)
+  const desk = new THREE.Group()
+  desk.position.set(0, 1.06, 0)
+  desk.rotation.x = -0.52
+  const board = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.44, 0.04), darkWood)
+  board.castShadow = true; desk.add(board)
+  const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.36, 0.02), cream)
+  sheet.position.z = -0.025; desk.add(sheet)
+  for (const sy of [0.08, -0.04]) {
+    const stave = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.02, 0.01), darkWood)
+    stave.position.set(0, sy, -0.038); desk.add(stave)
+  }
+  stand.add(desk)
+  g.add(stand)
+
+  g.position.set(x, 0, z)
+  g.rotation.y = -Math.PI / 4
+  return g
+}
+
 function waterStrip(pts: Vec[], tex: THREE.Texture, scene: THREE.Scene) {
   const mats: THREE.MeshStandardMaterial[] = []
   for (let i = 1; i < pts.length; i++) {
@@ -240,6 +314,7 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
     scene.add(g)
   }
 
+  const renderedCases: Vec[] = []
   for (const p of map.props) {
     if (p.kind === 'arvore') {
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 2), new THREE.MeshStandardMaterial({ color: '#6b4a2f' }))
@@ -254,7 +329,16 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
     } else if (p.kind === 'grade') {
       const gr = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.8), new THREE.MeshStandardMaterial({ color: '#333333', metalness: 0.6 }))
       gr.position.set(p.x, 0.08, p.z); scene.add(gr)
+    } else if (p.kind === 'estojo') {
+      scene.add(accordionCase(p.x, p.z))
+      renderedCases.push({ x: p.x, z: p.z })
     }
+  }
+  for (const sp of city.spots ?? []) {
+    if (sp.kind !== 'estojo-acordeao') continue
+    if (renderedCases.some(c => Math.hypot(c.x - sp.at.x, c.z - sp.at.z) < 0.6)) continue
+    scene.add(accordionCase(sp.at.x, sp.at.z))
+    renderedCases.push({ x: sp.at.x, z: sp.at.z })
   }
 
   for (const st of map.stations ?? []) {
@@ -393,6 +477,7 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
       // prédios entre a câmera e o jogador (ou quem fala) ficam translúcidos
       const focus = [new THREE.Vector3(s.player.x, 1, s.player.z), new THREE.Vector3(s.lena.x, 0.8, s.lena.z)]
       for (const n of city.npcs) if (n.node && (s.talking === n.id || dist2(s.player, n.at) < 100)) focus.push(new THREE.Vector3(n.at.x, 1, n.at.z))
+      for (const sp of city.spots ?? []) if (s.talking === sp.id || dist2(s.player, sp.at) < 100) focus.push(new THREE.Vector3(sp.at.x, 0.9, sp.at.z))
       const hit = new Set<THREE.Object3D>()
       for (const f of focus) {
         ray.set(f.clone().addScaledVector(ISO, CAM_DIST), ISO.clone().negate())

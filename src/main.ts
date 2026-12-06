@@ -14,6 +14,7 @@ import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
+import { stopMotif } from './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityProgressSummary,
   highlightedChallengeIds, nextPendingChallenge,
@@ -213,9 +214,15 @@ const hud = createHud(ref, persist, {
 const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => overlayOpen() ? null : ref.current)
 const keys = new Set<string>()
 const overlayOpen = () => vocabCtrl.isOpen() || ['#missao', '#ficha', '#fim'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
-addEventListener('pagehide', () => saveState(ref.current))
+addEventListener('pagehide', () => {
+  stopMotif()
+  saveState(ref.current)
+})
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') saveState(ref.current)
+  if (document.visibilityState === 'hidden') {
+    stopMotif()
+    saveState(ref.current)
+  }
 })
 let dialogSince = 0
 
@@ -241,6 +248,7 @@ window.__fb = {
 }
 
 function startNewVisit(level: Level) {
+  stopMotif()
   if (!bot) {
     saved = resetCityVisit(saved, cityId)
     saved.level = level
@@ -322,6 +330,7 @@ canvas.addEventListener('pointerdown', e => {
 })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    stopMotif()
     vocabCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
@@ -347,7 +356,17 @@ addEventListener('resize', () => view.resize())
   }
 }
 const som = document.querySelector('#som') as HTMLButtonElement
-som.onclick = () => { setMuted(!muted); som.textContent = muted ? '🔇' : '🔊' }
+const syncMuteButton = () => {
+  som.textContent = muted ? '🔇' : '🔊'
+  som.setAttribute('aria-pressed', String(muted))
+  som.setAttribute('aria-label', muted ? 'Som desligado (modo mudo)' : 'Som ligado')
+  som.classList.toggle('mudo', muted)
+}
+syncMuteButton()
+som.onclick = () => {
+  setMuted(!muted)
+  syncMuteButton()
+}
 
 let last = performance.now()
 function frame(now: number) {
@@ -378,7 +397,7 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, Math.min(0.05, frameDt))
     hud.update(g, view)
-    stationPanel(g, world, to => { saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() })
+    stationPanel(g, world, to => { stopMotif(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() })
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
