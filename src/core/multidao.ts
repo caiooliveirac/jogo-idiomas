@@ -176,3 +176,39 @@ export function ondeEsta(f: Figurante, t: number): { pos: Vec; dir: Vec; v: numb
 }
 
 export const nomeDia = (ms: number) => DIAS[quando(ms).dia]
+
+export interface Heroi { pos: Vec; bicicleta: boolean; v: number; rumo: number; campainhaEm: number }
+export interface Reacao { gesto: Gesto | null; olhar: boolean; desvio: Vec }
+
+/**
+ * Como um figurante reage ao herói neste instante: olha quando ele chega perto, acena de vez em quando,
+ * sai da frente da bicicleta e se vira (ou acena, se for criança) ao ouvir a campainha.
+ * `ultimoAceno` é do próprio figurante (s); devolve o novo valor em `acenou`.
+ */
+export function reagir(f: { corpo: Corpo; pos: Vec; ultimoAceno: number }, h: Heroi, t: number): Reacao & { acenou: number } {
+  const dx = f.pos.x - h.pos.x, dz = f.pos.z - h.pos.z, d = Math.hypot(dx, dz)
+  const out: Reacao & { acenou: number } = { gesto: null, olhar: false, desvio: { x: 0, z: 0 }, acenou: f.ultimoAceno }
+  // bicicleta vindo: se está no corredor à frente dela, dá um passo para o lado (o lado em que já está)
+  if (h.bicicleta && h.v > 1.2) {
+    const fx = Math.sin(h.rumo), fz = Math.cos(h.rumo)
+    const frente = dx * fx + dz * fz, lado = dx * fz - dz * fx
+    const corredor = 1.3, alcance = 2 + h.v * 1.2
+    if (frente > 0 && frente < alcance && Math.abs(lado) < corredor) {
+      const s = lado >= 0 ? 1 : -1, quanto = (corredor - Math.abs(lado)) * (1 - frente / alcance)
+      out.desvio = { x: fz * s * quanto, z: -fx * s * quanto }
+      out.olhar = true
+    }
+  }
+  // campainha: quem está até 9 m se vira; criança acena
+  if (t - h.campainhaEm < 2.2 && d < 9) {
+    out.olhar = true
+    if (f.corpo === 'crianca') out.gesto = 'acenar'
+  }
+  // a pé, chegando perto de alguém parado: olha; acena no máximo a cada 30 s
+  if (!h.bicicleta && d < 2.4) {
+    out.olhar = true
+    if (t - f.ultimoAceno > 30) { out.gesto = 'acenar'; out.acenou = t }
+    else if (t - f.ultimoAceno < 2.2) out.gesto = 'acenar'
+  }
+  return out
+}

@@ -5,11 +5,11 @@ import * as THREE from 'three'
 import { ator, type Ator } from './modelo.ts'
 import { animador, type Animar } from './animador.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
-import { multidao, ondeEsta, type ConteudoMultidao, type Figurante } from '../core/multidao.ts'
+import { multidao, ondeEsta, reagir, type ConteudoMultidao, type Figurante, type Heroi } from '../core/multidao.ts'
 import { novoPedal, passoPedal, rumoAte, type EstadoPedal } from '../core/pedal.ts'
 import { sementeDe, type Gesto } from '../core/comportamento.ts'
 import { corposFigurantes } from '../content/elenco.ts'
-import type { MapData } from '../core/map.ts'
+import { isBlocked, type MapData } from '../core/map.ts'
 import type { Vec } from '../core/types.ts'
 
 /** Distâncias (m) do jogador: anima até `animar`, mostra até `mostrar`. */
@@ -20,6 +20,9 @@ interface Vivo {
   ator: Ator | null
   animar: Animar | null
   bike?: { b: Bicicleta; rider: Ciclista | null; pedal: EstadoPedal; alvo: number; pos: Vec }
+  /** reação ao herói: último aceno e passo para o lado em curso (suavizado) */
+  aceno: number
+  desvio: Vec
 }
 
 const tingir = (o: THREE.Object3D, matiz: number) => {
@@ -47,7 +50,7 @@ export function cenaMultidao(scene: THREE.Scene, mapa: MapData, conteudo: Conteu
     const modelo = corpo.modelos[Math.floor(f.matiz * 997) % corpo.modelos.length]
     const so = [...new Set(Object.values(corpo.gestos).flat())] as string[]
     const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so)
-    const v: Vivo = { f, ator: a, animar: null }
+    const v: Vivo = { f, ator: a, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }
     if (!a) return v
     a.root.scale.setScalar(0.96 + f.matiz * 0.08)
     tingir(a.root, f.matiz)
@@ -69,7 +72,7 @@ export function cenaMultidao(scene: THREE.Scene, mapa: MapData, conteudo: Conteu
   function trocarHora(ms: number) {
     for (const v of vivos) { if (v.ator) scene.remove(v.ator.root); if (v.bike) scene.remove(v.bike.b.grupo) }
     const fs = multidao(conteudo, mapa, ms)
-    vivos = fs.map(f => ({ f, ator: null, animar: null }))
+    vivos = fs.map(f => ({ f, ator: null, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }))
     // carrega um por vez para não travar o quadro
     const folga = () => new Promise(ok => setTimeout(ok, 350))
     void fs.reduce((p, f, i) => p.then(async () => {
@@ -82,7 +85,8 @@ export function cenaMultidao(scene: THREE.Scene, mapa: MapData, conteudo: Conteu
   return {
     /** quantos estão animando agora (para medir o custo no celular) */
     animados: 0,
-    update(ms: number, t: number, dt: number, jogador: Vec) {
+    update(ms: number, t: number, dt: number, heroi: Heroi) {
+      const jogador = heroi.pos
       const hora = Math.floor(ms / 3_600_000)
       if (hora !== horaAtual) { horaAtual = hora; trocarHora(ms) }
       let n = 0
@@ -121,11 +125,20 @@ export function cenaMultidao(scene: THREE.Scene, mapa: MapData, conteudo: Conteu
         const longe = Math.hypot(e.pos.x - jogador.x, e.pos.z - jogador.z)
         a.root.visible = longe < alcance.mostrar
         if (!a.root.visible) continue
-        a.root.position.set(e.pos.x, 0, e.pos.z)
-        if (e.v > 0) a.root.rotation.y = Math.atan2(e.dir.x, e.dir.z)
+        // reação ao herói (src/core/multidao.ts › reagir): desvia da bicicleta, olha, acena, ouve a campainha
+        const r = longe < 12 ? reagir({ corpo: v.f.corpo, pos: e.pos, ultimoAceno: v.aceno }, heroi, t) : null
+        if (r) v.aceno = r.acenou
+        let alvo = r?.desvio ?? { x: 0, z: 0 }
+        // nunca desvia para dentro de prédio, barraca ou água
+        if (isBlocked(mapa, { x: e.pos.x + alvo.x, z: e.pos.z + alvo.z })) alvo = { x: 0, z: 0 }
+        const k = Math.min(1, dt * 6)
+        v.desvio.x += (alvo.x - v.desvio.x) * k; v.desvio.z += (alvo.z - v.desvio.z) * k
+        a.root.position.set(e.pos.x + v.desvio.x, 0, e.pos.z + v.desvio.z)
+        if (r?.olhar && e.v === 0) a.root.rotation.y = Math.atan2(jogador.x - e.pos.x, jogador.z - e.pos.z)
+        else if (e.v > 0) a.root.rotation.y = Math.atan2(e.dir.x, e.dir.z)
         if (longe < alcance.animar) {
           n++
-          v.animar(e.v > 0 ? 'andar' : (e.gesto ?? 'ocioso'), e.v)
+          v.animar(e.v > 0 ? 'andar' : (r?.gesto ?? e.gesto ?? 'ocioso'), e.v)
           a.update(dt)
         }
       }
