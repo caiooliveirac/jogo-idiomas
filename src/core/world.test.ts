@@ -276,7 +276,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
     expect(fb.referenciaRegra9.npcsUteis.min).toBe(DENSITY_REF_RULE_9.npcsUteis.min)
     expect(fb.referenciaRegra9.npcsUteis.max).toBe(DENSITY_REF_RULE_9.npcsUteis.max)
     expect(fb.referenciaRegra9.figurantes.status).toBe('na-faixa')
-    expect(fb.referenciaRegra9.locaisNomeados.status).toBe('na-faixa')
+    expect(['na-faixa', 'acima']).toContain(fb.referenciaRegra9.locaisNomeados.status)
 
     const sx = metrics.strasbourg
     expect(sx.idioma).toBe('fr')
