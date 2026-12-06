@@ -79,6 +79,11 @@ export interface State {
   flags: string[]
   /** Diálogo fechado perto deste NPC: não reabre até o jogador se afastar. */
   closedNear: string | null
+  /** Morador ou ponto perto, com conversa disponível, esperando o jogador aceitar (modo convite). */
+  convite?: Convite | null
+  modoConvite?: boolean
+  /** Flags marcadas ao aceitar o convite; desfeitas se o jogador sair sem responder nada. */
+  conviteFlags?: string[]
   /** Com quem é o diálogo aberto. */
   talking: string | null
   /** Multiplicador da caminhada vindo das ações do herói (correr, bicicleta: src/core/acao.ts); ausente = 1. */
@@ -144,9 +149,14 @@ export interface State {
   rev?: { dia: string; flags: string[] }
 }
 
+/** Conversa oferecida: o jogador aceita (E, botão, tocar) ou segue andando. */
+export interface Convite { quem: string; node: string; flags: string[] }
+
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
 
 export interface Memory {
+  /** true = chegar perto só convida; a conversa abre quando o jogador aceita (jogo real). Sem isso, abre sozinha (testes e robô). */
+  convite?: boolean
   lenaAmiga?: boolean
   hero?: Hero
   /** Perfil pedagógico por idioma salvo entre sessões. */
@@ -292,7 +302,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       level, phase: 'explorar', t: 0,
       player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
-      boats: [], carrying: boatCaught, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
+      boats: [], carrying: boatCaught, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
       evidence, profile, vocab, nodeAssists: [], challengeAssists, clockBase,
@@ -552,6 +562,7 @@ function closeDialog(g: Game, near: string) {
   s.shown = []
   s.nodeAssists = []
   s.phase = 'explorar'
+  s.conviteFlags = undefined
   if (s.interior) s.interiorClosedNear = near
   else s.closedNear = near
   s.talking = null
@@ -593,6 +604,53 @@ export function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string 
 function rememberAttempt(s: State) {
   const key = `${s.level}:${s.node}`
   if (s.node && !s.attemptedNodes.includes(key)) s.attemptedNodes.push(key)
+}
+
+/**
+ * Chegou perto de quem tem conversa: abre direto se o jogador ia até ele (toque, rota) ou se o modo
+ * convite está desligado (testes, robô); senão só convida, e quem decide é o jogador. true = abriu.
+ */
+function conversar(g: Game, node: string, quem: string, flags: string[] = []): boolean {
+  const s = g.state
+  const destino = s.route.at(-1) ?? s.target // destino final da rota, não o próximo ponto do caminho
+  const indo = Boolean(destino) && dist(destino!, npcPos(g, quem)) < TALK_RADIUS
+  if (destino && !indo) return false // passando a caminho de outro lugar: não para ninguém
+  if (!s.modoConvite || indo) {
+    for (const f of flags) flag(s, f)
+    openNode(g, node, [], quem)
+    s.conviteFlags = s.modoConvite ? flags : undefined
+    return true
+  }
+  s.convite ??= { quem, node, flags }
+  return false
+}
+
+/** O jogador aceitou a conversa oferecida (E, Espaço, botão "Falar"). */
+export function aceitarConvite(g: Game): boolean {
+  const s = g.state, c = s.convite
+  if (!c || s.phase !== 'explorar') return false
+  for (const f of c.flags) flag(s, f)
+  s.convite = null
+  openNode(g, c.node, [], c.quem)
+  s.conviteFlags = c.flags
+  return true
+}
+
+/**
+ * Sair da conversa a qualquer momento (✕, Esc, despedida, andar ou tocar no chão). O capítulo fica
+ * aberto para outra hora; o que só marcava "já conversou" é desfeito, para o convite voltar.
+ * O morador se despede no idioma da cidade (`helpers.bye`). true = havia conversa.
+ */
+export function encerrarConversa(g: Game): boolean {
+  const s = g.state
+  if (s.phase !== 'dialogo') return false
+  const quem = s.talking ?? ''
+  const desfazer = s.conviteFlags ?? []
+  if (desfazer.length) { s.flags = s.flags.filter(f => !desfazer.includes(f)); s.memoryRevision++ }
+  closeDialog(g, quem)
+  const bye = g.city.helpers.bye
+  if (bye && quem) s.bubble = { line: { who: quem, de: bye, pt: g.city.helpers.byePt ?? '' }, until: s.t + 3, at: { ...npcPos(g, quem) } }
+  return true
 }
 
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
@@ -1299,31 +1357,37 @@ function exploreStep(g: Game, dt: number) {
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
   ambientStep(g)
+  s.convite = null
   if (g.city.lostItem && lostItemStep(g, dt)) return
-  // Moradores genéricos (storylets declarativos ou `node`/`done` legados).
+  // Moradores genéricos (storylets declarativos ou `node`/`done` legados): chegar perto oferece a
+  // conversa (convite); quem só passa a caminho de outro lugar não é parado.
   for (const n of g.city.npcs) {
-    if (s.closedNear === n.id || !wantsToTalk(s, n.at, n.id)) continue
+    if (s.convite) break
+    if (s.closedNear === n.id || !near(n.at)) continue
+    if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
+    // Perseguindo ou devolvendo o barquinho da Lena: ninguém mais interrompe (só quem o jogador escolheu).
+    if (s.activeNpcFocus !== n.id && (s.carrying || (s.boat === 'fugindo' && s.flags.includes('ajudando')))) continue
     const nodeId = resolveNpcNode(s, g.city, n.id)
     if (nodeId) {
       // Quem também mora num interior (ex.: Frau Hug na padaria) vive os capítulos seguintes lá dentro.
       if (n.capitulos?.length && nodeId !== n.node && g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))) continue
-      openNode(g, nodeId, [], n.id)
-      return
+      if (conversar(g, nodeId, n.id)) return
+      break
     }
-    // Conversa sem missão só quando solicitada explicitamente, para não
-    // interceptar uma caminhada de exploração nem alterar o percurso do bot.
-    if (s.freeExplore && (s.activeNpcFocus === n.id || (!s.target && !s.atStation)) && npcHasKnowledge(g, n.id)) {
+    // Conversa sem missão (base de conhecimento) só quando o jogador escolheu ir até o morador.
+    if (s.freeExplore && s.activeNpcFocus === n.id && npcHasKnowledge(g, n.id)) {
       openKnowledgeConversation(g, n.id)
       return
     }
   }
   // Pontos de exploração interativos: abre o primeiro nó elegível segundo as flags.
   for (const sp of g.city.spots ?? []) {
-    if (s.closedNear === sp.id || !wantsToTalk(s, sp.at, sp.id)) continue
+    if (s.convite) break
+    if (s.closedNear === sp.id || !near(sp.at)) continue
     const entry = sp.entries.find(e => has(s, e.if))
     if (!entry) continue
-    openNode(g, entry.node, [], sp.id)
-    return
+    if (conversar(g, entry.node, sp.id)) return
+    break
   }
   if (g.city.lostItem) {
     reunionStep(g, dt)
@@ -1376,13 +1440,11 @@ function lostItemStep(g: Game, dt: number): boolean {
         })
       }
     }
-    const talkable = !s.flags.includes('ajudando')
-    if (s.closedNear !== 'lena' && talkable && wantsToTalk(s, s.lena, 'lena')) {
-      if (s.flags.includes('ignorou')) flag(s, 'reabriu')
-      flag(s, 'falou_lena')
-      openNode(g, 'lena_oi', [], 'lena')
-      return true
-    }
+    const talkable = !s.flags.includes('ajudando') || s.flags.includes('ignorou')
+    if (near(s.lena) && s.closedNear !== 'lena' && talkable && !s.flags.includes('falou_lena')) { if (conversar(g, 'lena_oi', 'lena', ['falou_lena'])) return true }
+    else if (near(s.lena) && s.closedNear !== 'lena' && s.flags.includes('ignorou') && !s.flags.includes('reabriu')) { if (conversar(g, 'lena_oi', 'lena', ['reabriu'])) return true }
+    // Mundo não linear (#21/#18): quem escolheu "Ir até Lena" no quadro reabre a conversa enquanto não ajuda.
+    else if (s.activeNpcFocus === 'lena' && near(s.lena) && s.closedNear !== 'lena' && !s.flags.includes('ajudando')) { openNode(g, 'lena_oi', [], 'lena'); return true }
   }
 
   if (s.boat === 'pego' && s.carrying && near(s.lena) && (!s.activeNpcFocus || s.activeNpcFocus === 'lena') && s.closedNear !== 'lena') {
@@ -1398,7 +1460,6 @@ function lostItemStep(g: Game, dt: number): boolean {
 function reunionStep(g: Game, dt: number) {
   const s = g.state, m = g.map
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
-
   if (!isRaceDone(s)) {
     // Reencontro: os dois feitos, e o jogador longe da Fischbrunnen → Lena volta lá com dois barcos.
     if (s.boat === 'devolvido' && s.flags.includes('padaria') && !s.flags.includes('reencontro') && dist(s.player, m.anchors.lena) > REUNION_AWAY) {
@@ -1407,15 +1468,14 @@ function reunionStep(g: Game, dt: number) {
     }
     if (s.flags.includes('reencontro')) {
       s.lena = moveToward(m, s.lena, m.anchors.lena, 3.2 * dt)
-      if (near(s.lena) && dist(s.lena, m.anchors.lena) < 1 && s.closedNear !== 'lena' &&
-        (!s.activeNpcFocus || s.activeNpcFocus === 'lena') && (!s.freeExplore || wantsToTalk(s, s.lena, 'lena'))) {
-        flag(s, 'rennen_aberto')
-        openNode(g, 'lena_rennen', [], 'lena')
-        return
+      if (near(s.lena) && dist(s.lena, m.anchors.lena) < 1 && !s.flags.includes('rennen_aberto') && !s.convite &&
+        (!s.activeNpcFocus || s.activeNpcFocus === 'lena')) {
+        if (conversar(g, 'lena_rennen', 'lena', ['rennen_aberto'])) return
       }
     }
   }
-  if (s.freeExplore && s.activeNpcFocus === 'lena' && s.closedNear !== 'lena' && near(s.lena) && s.boat === 'devolvido') {
+  // Mundo não linear (#21): quem escolheu "Ir até Lena" no quadro conversa com ela fora de missão.
+  if (s.freeExplore && s.activeNpcFocus === 'lena' && s.closedNear !== 'lena' && near(s.lena) && s.boat === 'devolvido' && s.phase === 'explorar') {
     openKnowledgeConversation(g, 'lena')
   }
 }

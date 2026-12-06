@@ -574,7 +574,7 @@ describe('Ciclo de vida do HUD reconciliado — callbacks reais em DOM mínimo d
       hidden: true, style: {}, dataset: {}, textContent: '', appendChild() {},
       querySelector: (sel: string) => sel === 'form.livre' ? form : sel === 'form[data-npc-ask-form]' ? askForm : null,
       querySelectorAll: (sel: string) => sel === '.escolha[data-c]' ? [choice]
-        : sel === '[data-dialog-leave]' ? [leave]
+        : sel === '[data-sair]' ? [leave]
         : sel === '[data-prof-action]' ? [prof]
         : sel === '[data-npc-suggest]' ? [suggest] : [],
     })

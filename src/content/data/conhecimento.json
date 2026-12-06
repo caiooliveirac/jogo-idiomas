@@ -1109,7 +1109,9 @@
         "id": "fact:freiburg:vocabulario-ajuda",
         "data": {
           "repeat": "Noch einmal, bitte.",
-          "slow": "Langsamer, bitte."
+          "slow": "Langsamer, bitte.",
+          "bye": "Tschüss, bis später!",
+          "byePt": "Tchau, até mais!"
         },
         "text": {
           "A1": {
@@ -1742,7 +1744,9 @@
         "id": "fact:strasbourg:vocabulario-ajuda",
         "data": {
           "repeat": "Encore une fois, s’il vous plaît.",
-          "slow": "Plus lentement, s’il vous plaît."
+          "slow": "Plus lentement, s’il vous plaît.",
+          "bye": "Au revoir, à plus tard !",
+          "byePt": "Tchau, até mais!"
         },
         "text": {
           "A1": {

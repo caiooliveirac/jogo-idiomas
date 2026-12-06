@@ -5,6 +5,47 @@ import type { Dialog, Level } from '../core/types.ts'
 
 const sommer = { city: 'freiburg', npc: 'Frau Sommer', story: 'Carimbo da Frau Sommer, relojoeira, depois da primeira lição na oficina que foi do Opa Vogt.' }
 const lenz = { city: 'freiburg', npc: 'Dr. Lenz', story: 'Anotação do Dr. Lenz: a Brezel da Frau Hug medida contra a marca de pão gravada no Münster.' }
+const p = (n: Level, a1: string, a2: string, b1: string) => (n === 'A1' ? a1 : n === 'A2' ? a2 : b1)
+
+// Cenas curtas sem tradução (`semGlosa: true`) abertas por escolha do jogador a partir de `joris_c2` e `mia_c2`.
+// Mantêm o mesmo `set`, `reward` e `rewardOnce` do capítulo pai para nunca travar o enredo.
+const jorisOhne = (n: Level): Dialog[string] => ({
+  semGlosa: true,
+  lines: [
+    { who: 'joris', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
+    { who: 'joris', de: p(n, 'Ich mache Sachen aus Holz. Was bin ich?', 'Ich arbeite mit Holz auf der Walz. Was ist mein Beruf?', 'Bei Frau Sommer arbeite ich wieder mit Holz. Wie heißt mein Beruf?'), pt: 'Eu trabalho com madeira na Walz. Qual é a minha profissão?' },
+  ],
+  choices: [
+    { de: 'Du bist Bäcker.', pt: 'Você é padeiro.', ok: false,
+      reply: [{ who: 'joris', de: p(n, 'Bäcker? Nein! Ich arbeite mit Holz!', 'Ein Bäcker macht Brot. Ich arbeite mit Holz!', 'Ein Bäcker macht Brot, wie Frau Hug. Ich arbeite mit Holz!'), pt: 'Padeiro faz pão. Eu trabalho com madeira!' }] },
+    { de: 'Du bist ein …!', pt: 'Você é um …!', ok: true,
+      producoes: ['Du bist ein Zimmermann.', 'Du bist Zimmermann.', 'Ein Zimmermann.', 'Der Zimmermann.', 'Frau Sommer hat Platz für den Zimmermann.', 'Du bist ein Zimmermann auf der Walz.'],
+      set: ['joris:werkstatt', 'pista:strassburg', 'joris:ohne'], effect: 'fechar', reward: { xp: 15 }, rewardOnce: 'joris:werkstatt:xp',
+      reply: [{ who: 'joris', de: p(n, 'Richtig, ein Zimmermann! Und Frau Sommer hat Platz!', 'Richtig, ein Zimmermann! Super, dann gehe ich zu Frau Sommer!', 'Genau, ein Zimmermann! Super, dann gehe ich zu Frau Sommer und nach Straßburg!'), pt: 'Isso, um carpinteiro! Ótimo, então vou para a oficina da Frau Sommer!' }] },
+    { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true,
+      set: ['joris:werkstatt', 'pista:strassburg'], effect: 'fechar', reward: { xp: 15 }, rewardOnce: 'joris:werkstatt:xp',
+      reply: [{ who: 'joris', de: p(n, 'Kein Problem: ein Zimmermann! Danke für die Werkstatt!', 'Kein Problem: ich bin Zimmermann! Und danke für die Werkstatt!', 'Kein Problem: ich bin Zimmermann! Und danke für den Platz bei Frau Sommer!'), pt: 'Sem problema: sou carpinteiro! E obrigado pela oficina!' }] },
+  ],
+})
+
+const miaOhne = (n: Level): Dialog[string] => ({
+  semGlosa: true,
+  lines: [
+    { who: 'mia', de: p(n, 'Super, ohne Hilfe!', 'Super, heute ohne Hilfe!', 'Super, heute ohne Hilfe!'), pt: 'Demais, hoje sem ajuda!' },
+    { who: 'mia', de: p(n, 'Am Samstag ist das Rennen! Was will Freitag?', 'Am Samstag ist das Rennen im Bächle. Was will mein Boot schaffen?', 'Am Samstag ist das Rennen im Bächle. Was soll Freitag am Ende machen?'), pt: 'No sábado é a corrida no Bächle. O que o meu barco quer conseguir?' },
+  ],
+  choices: [
+    { de: 'Er will schlafen.', pt: 'Ele quer dormir.', ok: false,
+      reply: [{ who: 'mia', de: p(n, 'Schlafen? Nein! Erster Platz im Rennen!', 'Schlafen? Nein! Freitag will auf den ersten Platz!', 'Schlafen doch nicht! Freitag will auf den ersten Platz im Rennen!'), pt: 'Dormir? Não! O Sexta-feira quer o primeiro lugar na corrida!' }] },
+    { de: 'Er will …!', pt: 'Ele quer …!', ok: true,
+      producoes: ['Er will gewinnen!', 'Freitag will gewinnen!', 'Du willst gewinnen!', 'Du kannst gewinnen!', 'Wir wollen gewinnen!', 'Ihr könnt gewinnen!', 'Gewinnen!'],
+      set: ['rennen:zusage', 'mia:ohne'], effect: 'fechar', reward: { friend: 'Mia' },
+      reply: [{ who: 'mia', de: p(n, 'Richtig, gewinnen! Bis Samstag!', 'Richtig, gewinnen! Am Samstag kommst du, oder?', 'Genau, gewinnen! Versprochen, dass du am Samstag kommst?'), pt: 'Isso, ganhar! Até sábado!' }] },
+    { de: 'Ich weiß es nicht mehr.', pt: 'Não lembro mais.', ok: true,
+      set: ['rennen:zusage'], effect: 'fechar', reward: { friend: 'Mia' },
+      reply: [{ who: 'mia', de: p(n, 'Kein Problem: gewinnen! Bis Samstag!', 'Kein Problem: Freitag will gewinnen! Bis Samstag!', 'Kein Problem: Freitag will natürlich gewinnen! Bis Samstag!'), pt: 'Sem problema: o Sexta-feira quer ganhar! Até sábado!' }] },
+  ],
+})
 
 const A1: Dialog = {
   sommer_oi: {
@@ -16,7 +57,7 @@ const A1: Dialog = {
       { de: 'Haben Sie Käse?', pt: 'A senhora tem queijo?', ok: false, reply: [{ who: 'sommer', de: 'Käse? Nein. Hier sind Uhren und Holz.', pt: 'Queijo? Não. Aqui tem relógios e madeira.' }] },
       { de: 'Wem gehört die Werkstatt?', pt: 'De quem é a oficina?', ok: true, info: true, set: ['segredo:vogt'],
         reply: [{ who: 'sommer', de: 'Früher Herrn Vogt. der Opa von Lena!', pt: 'Antes era do Herr Vogt. O avô da Lena!' }] },
-      { de: 'Joris sucht eine Werkstatt.', pt: 'O Joris procura uma oficina.', if: 'joris:sucht', ok: true, producoes: ['Joris braucht eine Werkstatt.', 'Hat Joris hier Platz?'],
+      { de: 'Joris sucht eine Werkstatt.', pt: 'O Joris procura uma oficina.', if: 'joris:sucht', ok: true, producoes: ['Joris braucht eine Werkstatt.', 'Hat Joris hier Platz?', 'Der Zimmermann sucht eine Werkstatt.', 'Joris ist Zimmermann.', 'Joris kann hier arbeiten.'],
         set: ['sommer:platz'], effect: 'fechar', reward: { xp: 15, friend: 'Frau Sommer' }, rewardOnce: 'sommer:platz:xp',
         reply: [{ who: 'sommer', de: 'Ein Zimmermann? Ja, er hat Platz.', pt: 'Um carpinteiro? Sim, tem lugar.' },
           { who: 'sommer', de: 'Sagen Sie es ihm!', pt: 'Diga a ele!' }] },
@@ -35,7 +76,7 @@ const A1: Dialog = {
     choices: [
       { de: 'Ist das eine Uhr?', pt: 'Isso é um relógio?', ok: false, reply: [{ who: 'lenz', de: 'Nein, keine Uhr. Ein Maß. Damit misst man Brot.', pt: 'Não, relógio não. Uma medida. Com ela se mede pão.' }] },
       { de: 'Wie alt ist das?', pt: 'Quantos anos tem isso?', ok: true, info: true, reply: [{ who: 'lenz', de: 'Sehr alt. Über 700 Jahre.', pt: 'Muito antigo. Mais de setecentos anos.' }] },
-      { de: 'Messen wir eine Brezel?', pt: 'Vamos medir uma Brezel?', if: 'pao:boato', ok: true, producoes: ['Können wir die Brezel messen?', 'Wir messen die Brezel!'],
+      { de: 'Messen wir eine Brezel?', pt: 'Vamos medir uma Brezel?', if: 'pao:boato', ok: true, producoes: ['Können wir die Brezel messen?', 'Wir messen die Brezel!', 'Messen wir die Brezel mit dem Maß?', 'Passt die Brezel zum Maß?'],
         set: ['pao:gemessen'], effect: 'fechar', reward: { xp: 20, friend: 'Dr. Lenz', item: 'notiz-lenz', provenance: lenz }, rewardOnce: 'pao:gemessen:xp',
         reply: [
           { who: 'lenz', de: 'Gute Idee! … So.', pt: 'Boa ideia! … Pronto.' },
@@ -72,14 +113,16 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Ich habe Käse.', pt: 'Tenho queijo.', ok: false, reply: [{ who: 'joris', de: 'Käse? Nein, ich meine eine Werkstatt. Für Holz!', pt: 'Queijo? Não, digo uma oficina. Para madeira!' }] },
-      { de: 'Frau Sommer hat Platz.', pt: 'A Frau Sommer tem lugar.', ok: true, producoes: ['Bei Frau Sommer ist Platz.', 'Frau Sommer hat eine Werkstatt.'],
+      { de: 'Frau Sommer hat Platz.', pt: 'A Frau Sommer tem lugar.', ok: true, producoes: ['Bei Frau Sommer ist Platz.', 'Frau Sommer hat eine Werkstatt.', 'Du kannst bei Frau Sommer arbeiten.'],
         set: ['joris:werkstatt', 'pista:strassburg'], effect: 'fechar', reward: { xp: 15 }, rewardOnce: 'joris:werkstatt:xp',
         reply: [
           { who: 'joris', de: 'Super! Dann mache ich Holz für Mia.', pt: 'Ótimo! Então faço a madeira para o barco da Mia.' },
           { who: 'joris', de: 'Am Samstag gehe ich weiter. Nach Straßburg.', pt: 'No sábado sigo viagem. Para Estrasburgo.' },
         ] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'joris_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     ],
   },
+  joris_ohne: jorisOhne('A1'),
   mia_c2: {
     lines: [
       { who: 'mia', de: 'Joris macht Holz für mein Boot!', pt: 'O Joris está fazendo madeira para o meu barco!' },
@@ -89,15 +132,17 @@ const A1: Dialog = {
       { de: 'Ist das Rennen heute?', pt: 'A corrida é hoje?', if: '!dia:sab', ok: false, reply: [{ who: 'mia', de: 'Nein! Am Samstag. Samstag!', pt: 'Não! No sábado. Sá-ba-do!' }] },
       { de: 'Ich komme am Samstag!', pt: 'Eu venho no sábado!', ok: true, producoes: ['Am Samstag bin ich da.', 'Bis Samstag!'], set: ['rennen:zusage'], effect: 'fechar',
         reward: { friend: 'Mia' }, reply: [{ who: 'mia', de: 'Versprochen? Toll!', pt: 'Promete? Oba!' }] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'mia_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     ],
   },
+  mia_ohne: miaOhne('A1'),
   hoffmann_c2: {
     lines: [
       { who: 'hoffmann', de: 'Der Doktor hat die Brezel gemessen? Und?', pt: 'O doutor mediu a Brezel? E aí?' },
     ],
     choices: [
       { de: 'Die Brezel ist kleiner.', pt: 'A Brezel está menor.', ok: false, reply: [{ who: 'hoffmann', de: 'Kleiner? Nein, der Doktor sagt: Die Brezel ist richtig!', pt: 'Menor? Não, o doutor disse: a Brezel está certa!' }] },
-      { de: 'Die Brezel von Frau Hug ist richtig.', pt: 'A Brezel da Frau Hug está certa.', ok: true, producoes: ['Sie ist nicht kleiner.', 'Die Brezel ist richtig.'],
+      { de: 'Die Brezel von Frau Hug ist richtig.', pt: 'A Brezel da Frau Hug está certa.', ok: true, producoes: ['Sie ist nicht kleiner.', 'Die Brezel ist richtig.', 'Der Doktor sagt, sie ist richtig.'],
         set: ['pao:aufgeklaert'], effect: 'fechar', reward: { xp: 15 }, rewardOnce: 'pao:aufgeklaert:xp',
         reply: [
           { who: 'hoffmann', de: 'Oh. Dann war es meine kleine Brezel!', pt: 'Ah. Então foi a minha Brezel pequena!' },
@@ -114,7 +159,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Zwei Käse, bitte.', pt: 'Dois queijos, por favor.', ok: false, reply: [{ who: 'yilmaz', de: 'Käse hat Herr Meier, nebenan! Ich habe Äpfel.', pt: 'Queijo é com o Herr Meier, ao lado! Eu tenho maçãs.' }] },
-      { de: 'Sagen Sie es Herrn Meier!', pt: 'Conte ao Herr Meier!', ok: true, producoes: ['Herr Meier muss das hören.'], set: ['pao:yilmaz'], effect: 'fechar',
+      { de: 'Sagen Sie es Herrn Meier!', pt: 'Conte ao Herr Meier!', ok: true, producoes: ['Herr Meier muss das hören.', 'Sagen Sie es Herrn Meier nebenan!'], set: ['pao:yilmaz'], effect: 'fechar',
         reward: { friend: 'Frau Yilmaz' }, reply: [{ who: 'yilmaz', de: 'Oh ja! Herr Meier! Kommen Sie mal!', pt: 'Ah, sim! Herr Meier! Venha cá!' }] },
     ],
   },
@@ -125,7 +170,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Sie sind kleiner!', pt: 'Eles estão menores!', ok: false, reply: [{ who: 'meier', de: 'Nein, nein. Der Doktor hat gemessen. Sie sind richtig.', pt: 'Não, não. O doutor mediu. Estão certos.' }] },
-      { de: 'Erzählen Sie es am Stammtisch.', pt: 'Conte no Stammtisch.', ok: true, producoes: ['Sagen Sie es allen am Donnerstag.'], set: ['pao:meier:korrigiert'], effect: 'fechar',
+      { de: 'Erzählen Sie es am Stammtisch.', pt: 'Conte no Stammtisch.', ok: true, producoes: ['Sagen Sie es allen am Donnerstag.', 'Der Doktor hat gemessen, sie ist richtig.'], set: ['pao:meier:korrigiert'], effect: 'fechar',
         reward: { xp: 10 }, rewardOnce: 'pao:meier:xp',
         reply: [{ who: 'meier', de: 'Mache ich. Am Donnerstag sage ich es allen. Versprochen!', pt: 'Pode deixar. Na quinta conto para todos. Prometo!' }] },
     ],
@@ -142,7 +187,7 @@ const A2: Dialog = {
       { de: 'Verkaufen Sie auch Käse?', pt: 'A senhora vende queijo também?', ok: false, reply: [{ who: 'sommer', de: 'Käse? Nein, hier gibt es nur Uhren und Holz.', pt: 'Queijo? Não, aqui só tem relógios e madeira.' }] },
       { de: 'Wem hat die Werkstatt früher gehört?', pt: 'De quem a oficina era antes?', ok: true, info: true, set: ['segredo:vogt'],
         reply: [{ who: 'sommer', de: 'Herrn Vogt, dem Opa von Lena. Er hat hier auch das kleine Boot gebaut.', pt: 'Do Herr Vogt, avô da Lena. Ele também fez o barquinho aqui.' }] },
-      { de: 'Joris, der Zimmermann, sucht eine Werkstatt.', pt: 'O Joris, o carpinteiro, procura uma oficina.', if: 'joris:sucht', ok: true, producoes: ['Joris braucht eine Werkstatt.', 'Hat Joris bei Ihnen Platz?'],
+      { de: 'Joris, der Zimmermann, sucht eine Werkstatt.', pt: 'O Joris, o carpinteiro, procura uma oficina.', if: 'joris:sucht', ok: true, producoes: ['Joris braucht eine Werkstatt.', 'Hat Joris bei Ihnen Platz?', 'Der Zimmermann sucht eine Werkstatt.', 'Joris kann hier arbeiten.'],
         set: ['sommer:platz'], effect: 'fechar', reward: { xp: 15, friend: 'Frau Sommer' }, rewardOnce: 'sommer:platz:xp',
         reply: [{ who: 'sommer', de: 'Ein Zimmermann auf der Walz? Er kann hier arbeiten.', pt: 'Um carpinteiro na Walz? Ele pode trabalhar aqui.' },
           { who: 'sommer', de: 'Sagen Sie es ihm!', pt: 'Diga a ele!' }] },
@@ -161,7 +206,7 @@ const A2: Dialog = {
     choices: [
       { de: 'Ist das eine alte Uhr?', pt: 'Isso é um relógio antigo?', ok: false, reply: [{ who: 'lenz', de: 'Eine Uhr? Nein, ein Maß. Damit hat man früher Brot gemessen.', pt: 'Um relógio? Não, uma medida. Com ela se media pão antigamente.' }] },
       { de: 'Wie alt sind die Zeichen?', pt: 'Quantos anos têm os sinais?', ok: true, info: true, reply: [{ who: 'lenz', de: 'Über 700 Jahre. Das ist sicher, alles andere ist Legende.', pt: 'Mais de setecentos anos. Isso é comprovado, o resto é lenda.' }] },
-      { de: 'Können wir eine Brezel messen?', pt: 'Podemos medir uma Brezel?', if: 'pao:boato', ok: true, producoes: ['Messen wir die Brezel von Frau Hug!', 'Ich möchte eine Brezel messen.'],
+      { de: 'Können wir eine Brezel messen?', pt: 'Podemos medir uma Brezel?', if: 'pao:boato', ok: true, producoes: ['Messen wir die Brezel von Frau Hug!', 'Ich möchte eine Brezel messen.', 'Passt die Brezel zum Maß?', 'Messen wir die Brezel mit dem Maß!'],
         set: ['pao:gemessen'], effect: 'fechar', reward: { xp: 20, friend: 'Dr. Lenz', item: 'notiz-lenz', provenance: lenz }, rewardOnce: 'pao:gemessen:xp',
         reply: [
           { who: 'lenz', de: 'Eine gute Frage! … So. Die Brezel von Frau Hug ist genau richtig.', pt: 'Boa pergunta! … Pronto. A Brezel da Frau Hug está exatamente certa.' },
@@ -202,8 +247,10 @@ const A2: Dialog = {
           { who: 'joris', de: 'Super, danke! Dann mache ich auch das Holz für das Boot von Mia.', pt: 'Ótimo, obrigado! Então faço também a madeira do barco da Mia.' },
           { who: 'joris', de: 'Am Samstag nach dem Rennen gehe ich weiter, nach Straßburg.', pt: 'No sábado, depois da corrida, sigo viagem, para Estrasburgo.' },
         ] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'joris_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     ],
   },
+  joris_ohne: jorisOhne('A2'),
   mia_c2: {
     lines: [
       { who: 'mia', de: 'Joris macht das Holz für mein Boot!', pt: 'O Joris está fazendo a madeira do meu barco!' },
@@ -213,8 +260,10 @@ const A2: Dialog = {
       { de: 'Ist das Rennen heute?', pt: 'A corrida é hoje?', if: '!dia:sab', ok: false, reply: [{ who: 'mia', de: 'Nein, nicht heute! Am Samstag!', pt: 'Não, hoje não! No sábado!' }] },
       { de: 'Ich komme am Samstag zum Rennen!', pt: 'Venho à corrida no sábado!', ok: true, producoes: ['Am Samstag bin ich da.', 'Bis Samstag, Mia!'], set: ['rennen:zusage'], effect: 'fechar',
         reward: { friend: 'Mia' }, reply: [{ who: 'mia', de: 'Versprochen? Toll, dann bist du mein Fan!', pt: 'Promete? Oba, então você é meu fã!' }] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'mia_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     ],
   },
+  mia_ohne: miaOhne('A2'),
   hoffmann_c2: {
     lines: [
       { who: 'hoffmann', de: 'Der Doktor hat die Brezel gemessen? Was hat er gesagt?', pt: 'O doutor mediu a Brezel? O que ele disse?' },
@@ -236,7 +285,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Haben Sie Käse?', pt: 'A senhora tem queijo?', ok: false, reply: [{ who: 'yilmaz', de: 'Nein, Käse hat Herr Meier, nebenan. Bei mir gibt es Äpfel.', pt: 'Não, queijo é com o Herr Meier, ao lado. Comigo tem maçãs.' }] },
-      { de: 'Sagen Sie es Herrn Meier!', pt: 'Conte ao Herr Meier!', ok: true, producoes: ['Herr Meier muss das wissen.'], set: ['pao:yilmaz'], effect: 'fechar',
+      { de: 'Sagen Sie es Herrn Meier!', pt: 'Conte ao Herr Meier!', ok: true, producoes: ['Herr Meier muss das wissen.', 'Sagen Sie es Herrn Meier nebenan!'], set: ['pao:yilmaz'], effect: 'fechar',
         reward: { friend: 'Frau Yilmaz' }, reply: [{ who: 'yilmaz', de: 'Sehr gern! Herr Meier, kommen Sie mal!', pt: 'Com prazer! Herr Meier, venha cá!' }] },
     ],
   },
@@ -247,7 +296,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Die Brezeln sind doch kleiner!', pt: 'Os pretzels estão menores, sim!', ok: false, reply: [{ who: 'meier', de: 'Nein, der Doktor hat sie gemessen. Sie sind richtig.', pt: 'Não, o doutor mediu. Estão certos.' }] },
-      { de: 'Erzählen Sie es am Stammtisch.', pt: 'Conte no Stammtisch.', ok: true, producoes: ['Sagen Sie es am Donnerstag allen.'], set: ['pao:meier:korrigiert'], effect: 'fechar',
+      { de: 'Erzählen Sie es am Stammtisch.', pt: 'Conte no Stammtisch.', ok: true, producoes: ['Sagen Sie es am Donnerstag allen.', 'Der Doktor hat gemessen, sie ist richtig.'], set: ['pao:meier:korrigiert'], effect: 'fechar',
         reward: { xp: 10 }, rewardOnce: 'pao:meier:xp',
         reply: [{ who: 'meier', de: 'Mache ich. Am Donnerstag erzähle ich es allen. Versprochen!', pt: 'Pode deixar. Na quinta conto para todos. Prometo!' }] },
     ],
@@ -265,7 +314,7 @@ const B1: Dialog = {
       { de: 'Wem hat die Werkstatt früher gehört?', pt: 'De quem era a oficina antes?', ok: true, info: true, set: ['segredo:vogt'],
         reply: [{ who: 'sommer', de: 'Herrn Vogt, dem Opa von Lena. Er war Schreiner und hat hier auch ihr kleines Boot gebaut.', pt: 'Do Herr Vogt, avô da Lena. Ele era marceneiro e fez aqui também o barquinho dela.' }] },
       { de: 'Ein Zimmermann auf der Walz sucht eine Werkstatt. Hätten Sie Platz?', pt: 'Um carpinteiro na Walz procura oficina. A senhora teria lugar?', if: 'joris:sucht', ok: true,
-        producoes: ['Joris braucht eine Werkstatt.', 'Könnte Joris bei Ihnen arbeiten?'],
+        producoes: ['Joris braucht eine Werkstatt.', 'Könnte Joris bei Ihnen arbeiten?', 'Der Zimmermann sucht eine Werkstatt.', 'Ein Zimmermann braucht eine Werkstatt.'],
         set: ['sommer:platz'], effect: 'fechar', reward: { xp: 15, friend: 'Frau Sommer' }, rewardOnce: 'sommer:platz:xp',
         reply: [{ who: 'sommer', de: 'Auf der Walz? Wie Herr Vogt früher! Er kann hier am alten Tisch arbeiten. Sagen Sie es ihm.', pt: 'Na Walz? Como o Herr Vogt antigamente! Ele pode trabalhar aqui na mesa antiga. Diga a ele.' }] },
       { de: 'Könnten Sie mir zeigen, wie Sie arbeiten?', pt: 'A senhora poderia me mostrar como trabalha?', ok: true, producoes: ['Was ist hier die wichtigste Regel?', 'Zeigen Sie mir bitte etwas.'],
@@ -284,7 +333,7 @@ const B1: Dialog = {
       { de: 'Ist das eine Sonnenuhr?', pt: 'Isso é um relógio de sol?', ok: false, reply: [{ who: 'lenz', de: 'Keine Uhr, sondern ein Maß. Früher musste man das Brot hier messen.', pt: 'Não é relógio, é uma medida. Antigamente o pão tinha de ser medido aqui.' }] },
       { de: 'Seit wann gibt es diese Zeichen?', pt: 'Desde quando existem esses sinais?', ok: true, info: true, reply: [{ who: 'lenz', de: 'Seit über 700 Jahren. Das ist sicher, alles andere ist eine schöne Legende.', pt: 'Há mais de setecentos anos. Isso é comprovado, o resto é uma bela lenda.' }] },
       { de: 'Könnten wir damit die Brezel von Frau Hug messen?', pt: 'Poderíamos medir com isso a Brezel da Frau Hug?', if: 'pao:boato', ok: true,
-        producoes: ['Messen wir die Brezel von Frau Hug!', 'Ich möchte wissen, ob die Brezel kleiner ist.'],
+        producoes: ['Messen wir die Brezel von Frau Hug!', 'Ich möchte wissen, ob die Brezel kleiner ist.', 'Passt die Brezel zum Maß?', 'Messen wir die Brezel mit dem Maß!'],
         set: ['pao:gemessen'], effect: 'fechar', reward: { xp: 20, friend: 'Dr. Lenz', item: 'notiz-lenz', provenance: lenz }, rewardOnce: 'pao:gemessen:xp',
         reply: [
           { who: 'lenz', de: 'Eine sehr gute Frage! … So. Die Brezel von Frau Hug passt genau zum Maß.', pt: 'Uma pergunta excelente! … Pronto. A Brezel da Frau Hug corresponde exatamente à medida.' },
@@ -325,8 +374,10 @@ const B1: Dialog = {
           { who: 'joris', de: 'Wunderbar, danke! Dann mache ich dort auch das Holz für das Boot von Mia.', pt: 'Maravilha, obrigado! Então faço lá também a madeira do barco da Mia.' },
           { who: 'joris', de: 'Am Samstag nach dem Rennen gehe ich weiter, nach Straßburg. Vielleicht sehen wir uns dort.', pt: 'No sábado, depois da corrida, sigo para Estrasburgo. Talvez a gente se veja lá.' },
         ] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'joris_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     ],
   },
+  joris_ohne: jorisOhne('B1'),
   mia_c2: {
     lines: [
       { who: 'mia', de: 'Joris macht das Holz für mein Boot! Jetzt kann Freitag gewinnen!', pt: 'O Joris está fazendo a madeira do meu barco! Agora o Sexta-feira pode ganhar!' },
@@ -336,8 +387,10 @@ const B1: Dialog = {
       { de: 'Ist das Rennen nicht heute?', pt: 'A corrida não é hoje?', if: '!dia:sab', ok: false, reply: [{ who: 'mia', de: 'Nein, erst am Samstag! Das musst du dir merken!', pt: 'Não, só no sábado! Você tem que lembrar!' }] },
       { de: 'Am Samstag bin ich beim Rennen dabei!', pt: 'No sábado estarei na corrida!', ok: true, producoes: ['Ich komme am Samstag.', 'Bis Samstag, Mia!'], set: ['rennen:zusage'], effect: 'fechar',
         reward: { friend: 'Mia' }, reply: [{ who: 'mia', de: 'Versprochen? Toll, dann habe ich einen Fan!', pt: 'Promete? Oba, então tenho um fã!' }] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'mia_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     ],
   },
+  mia_ohne: miaOhne('B1'),
   hoffmann_c2: {
     lines: [
       { who: 'hoffmann', de: 'Der Doktor hat die Brezel gemessen, habe ich gehört. Was hat er gesagt?', pt: 'Ouvi dizer que o doutor mediu a Brezel. Qual foi o resultado?' },
@@ -359,7 +412,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Könnte ich bei Ihnen Käse kaufen?', pt: 'Eu poderia comprar queijo com a senhora?', ok: false, reply: [{ who: 'yilmaz', de: 'Käse bekommen Sie bei Herrn Meier, nebenan. Bei mir gibt es Äpfel und Birnen.', pt: 'Queijo você encontra com o Herr Meier, ao lado. Comigo tem maçãs e peras.' }] },
-      { de: 'Das sollte Herr Meier auch hören!', pt: 'O Herr Meier também devia ouvir isso!', ok: true, producoes: ['Sagen Sie es Herrn Meier!'], set: ['pao:yilmaz'], effect: 'fechar',
+      { de: 'Das sollte Herr Meier auch hören!', pt: 'O Herr Meier também devia ouvir isso!', ok: true, producoes: ['Sagen Sie es Herrn Meier!', 'Sagen Sie es Herrn Meier nebenan!'], set: ['pao:yilmaz'], effect: 'fechar',
         reward: { friend: 'Frau Yilmaz' }, reply: [{ who: 'yilmaz', de: 'Unbedingt! Herr Meier, kommen Sie mal, das müssen Sie hören!', pt: 'Com certeza! Herr Meier, venha cá, você precisa ouvir isso!' }] },
     ],
   },
@@ -370,7 +423,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Ich finde, sie sind doch kleiner.', pt: 'Eu acho que estão menores, sim.', ok: false, reply: [{ who: 'meier', de: 'Nein, der Doktor hat sie am Münster gemessen. Sie sind genau richtig.', pt: 'Não, o doutor mediu no Münster. Estão exatamente certos.' }] },
-      { de: 'Am besten erzählen Sie es am Stammtisch.', pt: 'O melhor é contar no Stammtisch.', ok: true, producoes: ['Sagen Sie es am Donnerstag allen.'], set: ['pao:meier:korrigiert'], effect: 'fechar',
+      { de: 'Am besten erzählen Sie es am Stammtisch.', pt: 'O melhor é contar no Stammtisch.', ok: true, producoes: ['Sagen Sie es am Donnerstag allen.', 'Der Doktor hat sie gemessen, sie ist richtig.'], set: ['pao:meier:korrigiert'], effect: 'fechar',
         reward: { xp: 10 }, rewardOnce: 'pao:meier:xp',
         reply: [{ who: 'meier', de: 'Mache ich. Am Donnerstag erzähle ich es allen, und die erste Runde zahle ich.', pt: 'Pode deixar. Na quinta conto para todos, e a primeira rodada é por minha conta.' }] },
     ],

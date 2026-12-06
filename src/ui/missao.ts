@@ -422,7 +422,6 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
     <h2>${done ? '✓ ' : ''}${esc(challenge.titulo)}</h2>
     <p class="missao-previsao" aria-label="${esc(dots.aria)}"><strong>Oportunidades:</strong> ${esc(dots.text)}</p>
     <p class="missao-texto">${narrativeHtml}</p>
-    <p class="missao-mecanismo"><small>${esc(challenge.mecanismo)} ${esc(challenge.porNivel[level].suporte + " " + challenge.porNivel[level].complexidade)}</small></p>
     <div class="missao-motivos" role="group" aria-label="Motivo de escolha da missão">
       <button type="button" class="motivo-btn alvo-toque${reason === 'interesse' ? ' on' : ''}" data-missao-action="reason" data-reason="interesse" aria-pressed="${reason === 'interesse'}">
         <b>Escolher por interesse</b>
@@ -433,11 +432,14 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
         <small>${esc(fc.principais.map(s => SKILL_SHORT[s]).join(", "))}</small>
       </button>
     </div>
-    <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
     <div class="missao-acoes">${actionsHtml}</div>
     ${npcBoard}
+    <details class="missao-mais"><summary>Como conta e encomendas</summary>
+    <p class="missao-mecanismo"><small>${esc(challenge.mecanismo)} ${esc(challenge.porNivel[level].suporte + " " + challenge.porNivel[level].complexidade)}</small></p>
+    <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
     ${ordersHtml}
     <p class="hint">Todas as missões continuam abertas — nenhuma aventura fica trancada pelo nível.</p>
+    </details>
   </div>`
 }
 

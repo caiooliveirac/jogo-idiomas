@@ -6,7 +6,8 @@ import { rpg } from '../content/rpg.ts'
 import { newGame } from '../core/game.ts'
 import { chamados } from '../core/painel.ts'
 import { atalhos } from '../content/atalhos.ts'
-import { ATALHOS_PAINEL, diaNoIdioma, renderAtalhosHtml, renderWanderbuchHtml, renderChamadosHtml, seloSvg } from './painel.ts'
+import { fichaAbas } from './ficha.ts'
+import { ABAS, ATALHOS_DIALOGO, ATALHOS_PAINEL, diaNoIdioma, renderAbaCadernoHtml, renderAbaCarimbosHtml, renderAtalhosHtml, renderWanderbuchHtml, renderChamadosHtml, seloSvg } from './painel.ts'
 import { paraMundo, paraTela, prenderNaBorda, transformacaoInteira, transformacaoMini, RAIO_MINIMAPA } from './minimapa.ts'
 
 const agora = new Date(2026, 11, 10, 10).getTime() // quinta
@@ -74,13 +75,39 @@ describe('painel do herói', () => {
     for (const a of atalhos.filter(x => !/^[1-9]$/.test(x.tecla))) expect(html).toContain(a.acao.replace(/&/g, '&amp;'))
   })
 
-  it('página: o menu guarda os botões que o jogo já usava e todo botão novo é alvo de toque', () => {
+  it('página: o caderno é um livro de 5 guias com ícone e um rodapé de ações, todos tocáveis', () => {
     const html = readFileSync('index.html', 'utf8')
     for (const id of ['quadro', 'relogio', 'chamados', 'menu', 'mapaGrande', 'atalhos', 'mapaMini', 'missaoBtn', 'fichaBtn', 'encomendasBtn', 'som', 'nivel', 'objetivo', 'nivelHeroi']) {
       expect(html.match(new RegExp(`id="${id}"`, 'g')), id).toHaveLength(1)
     }
-    const menu = html.slice(html.indexOf('id="menuAtalhos"'), html.indexOf('id="cadernoPagina"'))
-    for (const id of ['mapaBtn', 'missaoBtn', 'fichaBtn', 'encomendasBtn', 'atalhosBtn', 'som']) expect(menu).toContain(`id="${id}" class="alvo-toque"`)
+    const guias = html.slice(html.indexOf('id="menuGuias"'), html.indexOf('id="cadernoPagina"'))
+    expect([...guias.matchAll(/data-aba="(\w+)"/g)].map(m => m[1])).toEqual(ABAS.map(a => a.id))
+    expect(guias.match(/<svg/g)).toHaveLength(5)
+    for (const a of ABAS) expect(guias).toContain(`<kbd>${a.tecla.toUpperCase()}</kbd>`)
+    const rodape = html.slice(html.indexOf('id="menuAtalhos"'))
+    for (const id of ['mapaBtn', 'missaoBtn', 'encomendasBtn', 'atalhosBtn', 'som']) expect(rodape).toContain(`id="${id}" class="alvo-toque"`)
+  })
+
+  it('guias: cada uma mostra uma coisa só (o caderno inteiro não vai mais numa página)', () => {
+    const g = jogo()
+    g.state.flags.push('sommer:c1')
+    const cad = renderAbaCadernoHtml(g, agora), car = renderAbaCarimbosHtml(g)
+    expect(cad).toContain('class="semana"'); expect(cad).not.toContain('class="carimbos"')
+    expect(car).toContain('class="carimbos"'); expect(car).not.toContain('class="semana"')
+    const ficha = fichaAbas(g, { activePriorities: [], now: agora })
+    expect(ficha.heroi).toContain('class="stats"'); expect(ficha.heroi).not.toContain('idioma-skills')
+    expect(ficha.idioma).toContain('idioma-skills'); expect(ficha.idioma).not.toContain('Inventário')
+    expect(ficha.bolsa).toContain('Inventário'); expect(ficha.bolsa).not.toContain('class="stats"')
+  })
+
+  it('teclas das guias e da conversa: nenhuma colide com as do herói a pé', () => {
+    const doMovimento = new Set(atalhos.flatMap(a => a.tecla.toLowerCase().split(/\s*\/\s*|\s+/)))
+    for (const a of ABAS) expect(doMovimento.has(a.tecla), a.tecla).toBe(false)
+    expect(doMovimento.has('q')).toBe(false)
+    expect(ATALHOS_DIALOGO.map(a => a.tecla)).toEqual(['1 – 9', 'Enter', 'R', 'V', 'T', 'Esc'])
+    const html = renderAtalhosHtml()
+    expect(html.match(/class="teclas"/g)).toHaveLength(4)
+    expect(html.match(/ hidden data-grupo/g)).toHaveLength(3)
   })
 })
 

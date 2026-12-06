@@ -1,6 +1,7 @@
 // Conteúdo da 2ª cidade (Strasbourg): mesma engine, idioma francês, mapa próprio.
 // Mantém apenas Madame Roux em `npcs` e usa o estojo de acordeão em `spots` para não duplicar Théo com o PR #46.
 import { HENRI } from './strasbourg-henri.ts'
+import { comOpcoesExtras, EXTRAS_STRASBOURG } from './opcoes-extras.ts'
 import { PROVA_HENRI } from './provas-elo.ts'
 import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue, NpcDef } from '../core/types.ts'
 import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
@@ -848,7 +849,7 @@ const strasbourgBase: CityContent = {
       { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
     ] },
   ],
-  dialog: { A1: { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, A2: { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, B1: { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 } },
+  dialog: { A1: comOpcoesExtras({ ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras({ ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras({ ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 }, 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -890,7 +891,7 @@ const strasbourgBase: CityContent = {
     { de: 'le charpentier', pt: 'o carpinteiro', re: '\\bcharpentier\\b' },
     { de: 'le bouquiniste', pt: 'o livreiro de livros antigos', re: '\\bbouquiniste\\b' },
   ],
-  helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
+  helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
 }
 
 const rawStrasbourgPack = strasbourgPack as unknown as StoryletPackJson

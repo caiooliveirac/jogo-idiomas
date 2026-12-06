@@ -103,11 +103,11 @@ export function renderCadernoHtml(g: Game): string {
 }
 
 /**
- * Função pura: devolve o HTML da ficha (testável sem navegador).
- * Inclui perfil por idioma separado do RPG, memória por NPC da cidade,
- * inventário com procedência e utilidade, profissões com ações reais e resumo do Diário.
+ * Função pura: o conteúdo de cada guia da ficha (Idioma, Herói, Bolsa), testável sem navegador.
+ * Perfil por idioma separado dos atributos de RPG; "Priorizar" destaca sem trancar missões.
+ * A guia Herói inclui memória por NPC da cidade e resumo do Diário (mundo não linear, #21).
  */
-export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
+export function fichaAbas(g: Game, ped?: SheetPedagogyState): Record<AbaFicha, string> {
   const h = g.state.hero
   const cat = g.rpg
   const profile = g.state.profile
@@ -238,55 +238,77 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
     ? diaryEntries.slice(-3).reverse().map(e => `<li><strong>${esc(e.title)}</strong> <small>${esc(e.detail)}</small></li>`).join('')
     : '<li class="ev-vazio">Nenhuma pista registrada ainda. Pergunte fora de missão ou use ações de profissão.</li>'
 
-  return `<div class="card">
-    <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
-    <h2>Personagem · Nível ${esc(String(h.level))} <small>${esc(String(h.xp))}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
-    <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
-
-    ${renderCadernoHtml(g)}
-
-    <section class="idioma-perfil" aria-label="${esc(heading)}">
-      <h3>${esc(heading)} <small>demonstrado sem ajuda × exposição · separado do XP</small></h3>
+  const abas: Record<AbaFicha, string> = {
+    idioma: `<section class="idioma-perfil" aria-label="${esc(heading)}">
+      <h3>${esc(heading)} <small>sem ajuda × exposição</small></h3>
       <ul class="idioma-skills">${langRows}</ul>
-      <p class="hint">Vocabulário salvo em ${esc(langName)}: <b>${saved.length}</b> · revisões pendentes: <b>${due.length}</b>.</p>
+      <p class="hint">Salvas: <b>${saved.length}</b> · para rever: <b>${due.length}</b></p>
     </section>
-
-    <section class="priorizar" aria-label="Priorizar">
-      <h3>Priorizar <small>destaca missões ou desafios sem trancar nenhum</small></h3>
+    <details class="priorizar" aria-label="Priorizar"${prioItems.some(p => p.active) ? ' open' : ''}>
+      <summary><h3>Priorizar <small>destaca, nunca tranca</small></h3></summary>
       <div class="prio-lista">${prioHtml}</div>
       ${challenges.length ? `<div class="ficha-missoes" aria-label="Missões desta cidade">${questChips}</div>` : ''}
+    </details>`,
+    heroi: `<section class="ficha-rpg-bloco" aria-label="Progresso do personagem e do mundo"><h2 class="ficha-titulo">Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
+    <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
+    <h3>Atributos do personagem <small>não mede CEFR</small></h3>
+    <ul class="stats">${stats}</ul>
+    <h3>Profissão</h3><div class="jobs">${jobs}</div>
+    <h3>Skills</h3><ul class="skills">${skills}</ul>
+    <h3>Amizades</h3><ul class="amizades">${friends}</ul>
+    <section class="ficha-npcs" aria-label="Progresso e memória por morador">
+      <h3>Moradores em ${esc(cityShort)} <small>progresso e memória por NPC</small></h3>
+      <ul class="ficha-npc-lista">${npcRows || '<li>—</li>'}</ul>
     </section>
-
-    <section class="ficha-rpg-bloco" aria-label="Progresso do personagem e do mundo">
-      <h3>Atributos do personagem <small>progressão de RPG — não mede CEFR</small></h3>
-      <ul class="stats">${stats}</ul>
-
-      <h3>Profissão do personagem <small>abre ações reais nos diálogos</small></h3>
-      <div class="jobs">${jobs}</div>
-
-      <h3>Skills do personagem</h3>
-      <ul class="skills">${skills}</ul>
-
-      <section class="ficha-npcs" aria-label="Progresso e memória por morador">
-        <h3>Moradores em ${esc(cityShort)} <small>progresso e memória por NPC</small></h3>
-        <ul class="ficha-npc-lista">${npcRows || '<li>—</li>'}</ul>
-      </section>
-
-      <section class="ficha-diario" aria-label="Resumo do Diário de pistas">
-        <div class="ficha-diario-topo">
-          <h3>Diário de pistas <small>(${diaryEntries.length})</small></h3>
-          <button type="button" class="missao-sec alvo-toque" data-open-diary="1">Abrir Diário</button>
-        </div>
-        <ul class="ficha-diario-lista">${diaryPreview}</ul>
-      </section>
-
-      <div class="cols">
-        <div><h3>Inventário <small>procedência e utilidade</small></h3><ul class="ficha-inventario">${items}</ul></div>
-        <div><h3>Coleção</h3><ul>${coll}</ul></div>
-        <div><h3>Amizades</h3><ul>${friends}</ul></div>
+    <section class="ficha-diario" aria-label="Resumo do Diário de pistas">
+      <div class="ficha-diario-topo">
+        <h3>Diário de pistas <small>(${diaryEntries.length})</small></h3>
+        <button type="button" class="missao-sec alvo-toque" data-open-diary="1">Abrir Diário</button>
       </div>
-    </section>
+      <ul class="ficha-diario-lista">${diaryPreview}</ul>
+    </section></section>`,
+    bolsa: `<div class="cols"><div><h3>Inventário</h3><ul>${items}</ul></div><div><h3>Coleção</h3><ul>${coll}</ul></div></div>`,
+  }
+  return abas
+}
+
+export type AbaFicha = 'idioma' | 'heroi' | 'bolsa'
+
+/** Ficha completa (cartão próprio, para quem ainda abre #ficha): as mesmas guias do livro do menu. */
+export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
+  const abas = fichaAbas(g, ped)
+  return `<div class="card livro">
+    <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
+    <h2>Personagem · Nível ${g.state.hero.level}</h2>
+    <section class="aba" data-aba="caderno">${renderCadernoHtml(g)}</section>
+    ${(Object.keys(abas) as AbaFicha[]).map(k => `<section class="aba" data-aba="${k}">${abas[k]}</section>`).join('')}
   </div>`
+}
+
+/** Liga os botões da ficha (profissão, prioridade, missão) dentro de `el`; `redesenhar` refaz o conteúdo. */
+export function ligarFicha(
+  el: HTMLElement,
+  g: Game,
+  onChange: () => void,
+  redesenhar: () => void,
+  ped?: SheetPedagogyState,
+  onOpenChallenge?: (challengeId: string) => void,
+) {
+  el.querySelectorAll<HTMLButtonElement>('.job').forEach(b => b.onclick = () => {
+    for (const e of setJob(g.state.hero, b.dataset.j!, g.rpg)) g.state.events.push({ ...e, t: g.state.t })
+    onChange()
+    redesenhar()
+  })
+  if (ped) {
+    el.querySelectorAll<HTMLButtonElement>('.prio-btn').forEach(b => b.onclick = () => {
+      togglePriority(ped.activePriorities, b.dataset.prio!)
+      onChange()
+      redesenhar()
+    })
+  }
+  if (onOpenChallenge) {
+    el.querySelectorAll<HTMLButtonElement>('[data-open-mission]').forEach(b => b.onclick = () => onOpenChallenge(b.dataset.openMission!))
+  }
 }
 
 export function renderSheet(
@@ -302,24 +324,8 @@ export function renderSheet(
   el.innerHTML = renderSheetHtml(g, ped)
   el.hidden = false
   el.querySelector<HTMLButtonElement>('.fechar')!.onclick = () => { el.hidden = true }
-  el.querySelectorAll<HTMLButtonElement>('.job').forEach(b => b.onclick = () => {
-    for (const e of setJob(g.state.hero, b.dataset.j!, g.rpg)) g.state.events.push({ ...e, t: g.state.t })
-    onChange()
-    renderSheet(g, onChange, ped, cb)
-  })
-  if (ped) {
-    el.querySelectorAll<HTMLButtonElement>('.prio-btn').forEach(b => b.onclick = () => {
-      togglePriority(ped.activePriorities, b.dataset.prio!)
-      onChange()
-      renderSheet(g, onChange, ped, cb)
-    })
-  }
-  if (cb.onOpenChallenge) {
-    el.querySelectorAll<HTMLButtonElement>('[data-open-mission]').forEach(b => b.onclick = () => {
-      el.hidden = true
-      cb.onOpenChallenge!(b.dataset.openMission!)
-    })
-  }
+  ligarFicha(el, g, onChange, () => renderSheet(g, onChange, ped, cb), ped,
+    cb.onOpenChallenge && (id => { el.hidden = true; cb.onOpenChallenge!(id) }))
   if (cb.onOpenDiary) {
     el.querySelector<HTMLButtonElement>('[data-open-diary]')?.addEventListener('click', () => {
       el.hidden = true

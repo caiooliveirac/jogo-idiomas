@@ -22,6 +22,8 @@ import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambiente.ts'
+import { montarHorizonte } from './horizonte.ts'
+import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
@@ -568,6 +570,9 @@ export function createView(
   const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg)
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
+  // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
+  const horizonte = montarHorizonte(map, streetRoot, city.id === 'freiburg')
+  amb.aoMudarLuz(l => horizonte.aplicar(l.corNevoa, l.noite))
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
@@ -810,6 +815,9 @@ export function createView(
 
   const wtex = waterTexture()
   const waterMats = [...waterStrip(map.water, wtex, streetRoot), ...waterStrip(map.branchOk, wtex, streetRoot), ...waterStrip(map.branchWrong, wtex, streetRoot)]
+  // espuma fina onde a água encosta na pedra (uma malha só para todas as bordas)
+  const espuma = espumaBordas(bordasDaAgua([map.water, map.branchOk, map.branchWrong], map.canais ?? []))
+  streetRoot.add(espuma.malha)
 
   // Herói e anel de toque ficam direto na `scene`, compartilhados entre rua e interiores (zero recarregamento).
   const hero = person('#386d88')
@@ -1020,11 +1028,12 @@ export function createView(
       const { switched, entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
       const activeRig = bridge.activeRig()
       const tuneAgua = g.city.tuning[s.level]
-      correnteza(waterMats, dt * (0.6 + tuneAgua.boatSpeed * 0.4)); correnteza(aguasCanal, dt)
+      correnteza(waterMats, dt * (0.6 + tuneAgua.boatSpeed * 0.4)); correnteza(aguasCanal, dt); espuma.correr(dt)
       amb.seguirSol(player.position)
       if (!lampioesRegistrados) { lampioesRegistrados = true; streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) }) }
       amb.tempo(agoraJogo(s))
       amb.animar(dt, player.position, rig.camera)
+      horizonte.seguir(rig.camera)
 
       // jogador (compartilhado entre rua e interior; evita salto de velocidade no quadro da troca)
       const antes = player.position.clone()

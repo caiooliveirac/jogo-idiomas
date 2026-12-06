@@ -1,8 +1,8 @@
 // Interface HTML por cima do canvas (T-03 + issues #3, #4, #7, #25 e #28). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
 import {
-  CANONICAL_KNOWLEDGE, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, glossAgora, grab, hint,
-  leaveConversation, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
+  CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose,
+  glossAgora, grab, hint, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
   useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
@@ -31,6 +31,8 @@ import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento }
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
+/** Distância (m) em que o nome da pessoa mais próxima aparece; além disso, nenhum nome flutua. */
+export const ROTULO_PESSOA_M = 4
 
 const LEVEL_HINT: Record<Level, string> = {
   A1: 'Gestos, duas palavras e tradução sempre visível.',
@@ -319,6 +321,10 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
     const sk = g.rpg.skills.find(k => k.id === c.skill)
     return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '')}</small></button>`
   }).join('')
+  const bye = g.city.helpers.bye
+  const sair = bye
+    ? `<button type="button" class="escolha despedida" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}">${esc(bye)}</span><small>sair da conversa</small></button>`
+    : ''
 
   // (b) Ações reais de profissão disponíveis para este NPC (#4)
   const profActions = npcId ? availableProfessionActions(s.hero, npcId, s.flags) : []
@@ -389,13 +395,13 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
     </details>`
   })()
 
-  return `<div class="falas">${lines}</div>
+  return `<button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
+    <div class="falas">${lines}</div>
     ${motifsHtml}
-    ${s.freeExplore ? '<button type="button" data-dialog-leave class="alvo-toque">Encerrar conversa</button>' : ''}
     ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
     ${s.node ? `<div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
-    <div class="escolhas">${choices}${locked}</div>
+    <div class="escolhas">${choices}${locked}${sair}</div>
     ${choiceVocab}
     <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>
     ` : ''}
@@ -414,6 +420,8 @@ export interface HudPedagogyHooks {
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
   onOpenOrder?: (match: NearbyOrderMatch) => void
+  /** jogador saiu da conversa (✕, despedida) */
+  onSairConversa?: () => void
   onEnterInterior?: (portal: NearbyPortalMatch) => void
   onInteriorAction?: (action: NearbyInteriorAction) => void
   onExitInterior?: () => void
@@ -421,6 +429,8 @@ export interface HudPedagogyHooks {
 
 export interface Hud {
   update(g: Game, view: View): void
+  /** tecla durante a conversa (1–9 resposta, R repetir, V devagar, T tradução, Enter escrever): true se usou */
+  teclaDialogo(key: string): boolean
   syncInitialChallenges(g: Game): void
 }
 
@@ -454,6 +464,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     if (catchable(ref.current)) { grab(ref.current); return }
     const g = ref.current
     if (g.state.phase !== 'explorar') return
+    if (aceitarConvite(g)) return
     if (activeInterior(g)) {
       if (activeInteriorAct) ped?.onInteriorAction?.(activeInteriorAct)
       return
@@ -478,9 +489,6 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const turn = s.shown
     const revision = ++dialogRevision
     const currentTurn = () => revision === dialogRevision && ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
-    box.querySelectorAll<HTMLButtonElement>('[data-dialog-leave]').forEach(b => b.onclick = () => {
-      if (currentTurn()) { stopAudio(); leaveConversation(g) }
-    })
 
     const motifButtons = box.querySelectorAll<HTMLButtonElement>('[data-motif]')
     if (motifButtons.length > 0) {
@@ -546,6 +554,13 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       b.hidden = true
       ;(b.nextElementSibling as HTMLElement).hidden = false
       useGloss(g)
+    })
+
+    box.querySelectorAll<HTMLButtonElement>('[data-sair]').forEach(b => b.onclick = () => {
+      if (ref.current !== g || s.phase !== 'dialogo') return
+      stopAudio()
+      encerrarConversa(g)
+      ped?.onSairConversa?.()
     })
 
     box.querySelectorAll<HTMLButtonElement>('.escolha[data-c]').forEach(b => b.onclick = () => {
@@ -704,6 +719,23 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   return {
+    teclaDialogo(key) {
+      const box = $('#dialogo')
+      if (box.hidden) return false
+      const k = key.toLowerCase()
+      const clicar = (sel: string) => { const b = box.querySelector<HTMLButtonElement>(sel); if (!b || b.disabled) return false; b.click(); return true }
+      if (/^[1-9]$/.test(k)) return clicar(`.escolha[data-c="${Number(k) - 1}"]`)
+      if (k === 'r') return clicar('[data-h="repeat"]')
+      if (k === 'v') return clicar('[data-h="slow"]')
+      if (k === 't') {
+        const gl = [...box.querySelectorAll<HTMLButtonElement>('.glosa')].filter(b => !b.hidden)
+        gl.forEach(b => b.click())
+        return gl.length > 0
+      }
+      if (k === 'escape' || k === '0') return clicar('.dialogo-fechar')
+      if (k === 'enter') { const i = box.querySelector<HTMLInputElement>('.livre input'); i?.focus(); return Boolean(i) }
+      return false
+    },
     syncInitialChallenges(g) {
       initializedChallenges = true
       dialogRevision++
@@ -741,8 +773,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       activeNearbyPortal = nearPortal
       activeNearbyOrder = nearOrder
       const btn = $('#acao')
-      btn.hidden = !c && !nearAct && !nearPortal && !nearOrder
+      const convite = !c && s.phase === 'explorar' ? s.convite : null
+      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder
+      btn.classList?.toggle('falar', Boolean(convite))
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
+      else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
       else if (nearAct) btn.textContent = nearAct.label
       else if (nearPortal) btn.textContent = nearPortal.label
       else if (nearOrder) btn.textContent = nearOrder.actionLabel
@@ -807,20 +842,24 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         }
       } else {
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-        for (const l of g.map.labels) tags.push([`lbl:${l.text}`, l.text, l.at, 0.3, false])
-        for (const n of g.city.npcs.filter(x => npcIsInteractive(g.city, x) || npcHasKnowledge(g, x.id))) {
-          const baseName = g.city.speakers[n.who] ?? n.id
-          const aff = s.npcMemory[n.id]?.affinity ?? 0
-          const text = aff > 0 ? `${baseName} ♥` : baseName
-          tags.push([`npc:${n.id}`, text, n.at, 2.3, true])
-        }
-        for (const sp of g.city.spots ?? []) tags.push([`spot:${sp.id}`, sp.label, sp.at, 1.6, true])
-        for (const p of orderProps) tags.push([p.key, `📜 ${p.label}`, p.renderAt, 2.1, true])
-        for (const st of g.map.stations ?? []) tags.push([`st:${st.id}`, `🚉 ${st.label}`, st.at, 0.3, false])
+        for (const l of g.map.labels) tags.push([l.text, l.text, l.at, 0.3, false])
+        // Nome de pessoa não flutua no mundo: só o da mais próxima, quando dá para falar com ela
+        // (até 4 m) e fora de diálogo. Placas e lugares continuam como antes.
+        const pessoas: [string, string, { x: number; z: number }, number][] = g.city.npcs.filter(x => x.node)
+          .map(n => {
+            const t = g.city.speakers[n.who] ?? n.id
+            return [t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, n.at, 2.3]
+          })
         if (g.city.lostItem) {
           const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
-          tags.push(['npc:lena', lenaText, s.lena, 1.6, true])
+          pessoas.push(['Lena', lenaText, s.lena, 1.6])
         }
+        const longe = (a: { x: number; z: number }) => Math.hypot(a.x - s.player.x, a.z - s.player.z)
+        const perto = s.node ? undefined : pessoas.filter(p => longe(p[2]) <= ROTULO_PESSOA_M).sort((a, b) => longe(a[2]) - longe(b[2]))[0]
+        if (perto) tags.push([perto[0], perto[1], perto[2], perto[3], true])
+        for (const sp of g.city.spots ?? []) tags.push([sp.label, sp.label, sp.at, 1.6, true])
+        for (const p of orderProps) tags.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
+        for (const st of g.map.stations ?? []) tags.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
       }
       const activeKeys = new Set<string>()
       for (const [key, text, at, y, isNpc] of tags) {
