@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
-import { newGame } from '../core/game.ts'
+import { newGame, askNpcOutOfQuest } from '../core/game.ts'
 import { LEVELS } from '../core/types.ts'
 import { travelMotives, type TravelMotiveView } from '../core/world.ts'
 import { renderStationHtml, requestStationTravel } from './trem.ts'
@@ -95,5 +95,17 @@ describe('painel da estação (renderStationHtml e requestStationTravel)', () =>
     expect(g.state.hero.city).toBe('strasbourg')
     expect(g.state.hero.money).toBe(3000 - 1990)
     expect(g.state.events.some(e => e.kind === 'money')).toBe(true)
+  })
+
+  it('destaca viagem motivada usando diretamente o DiaryStore (g.state.diary)', () => {
+    const { content, map } = world.cities.freiburg
+    const g = newGame(content, map, 'A2', {}, rpg)
+    askNpcOutOfQuest(g, 'weber', 'Qual livro o Herr Weber procura em Strasbourg?')
+
+    const motives = travelMotives(world, g.city.id, [], g.state.diary)
+    expect(motives[0].temPista).toBe(true)
+    const html = renderStationHtml(g, world, motives)
+    expect(html).toContain('Pista ativa')
+    expect(html).toContain('Strasbourg')
   })
 })

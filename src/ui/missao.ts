@@ -1,15 +1,18 @@
-// Cartões de missão (issue #3): previsão de oportunidades antes da quest e resumo de evidências
-// reais depois (separando claramente XP do personagem e evidências do idioma).
+// Quadro Não Linear da Cidade + Cartões de Missão (issues #3, #25 e #28).
+// Permite escolher livremente entre todas as opções simultâneas da cidade (por interesse, habilidade ou NPC),
+// mantendo previsão antes da quest e evidência real depois (XP do personagem ≠ proficiência do idioma).
+import type { Game } from '../core/game.ts'
 import type { Level, Word } from '../core/types.ts'
+import { npcProgress } from '../core/storylets.ts'
 import {
   LANG_SKILLS,
   SKILL_SHORT,
+  cityNpcStatuses,
   computePedagogicalReward,
   evidenceGroups,
   challengeForecast,
   isChallengeDone,
   langDisplayName,
-
   type ChallengeDef,
   type ChoiceReason,
   type LangSkill,
@@ -22,6 +25,216 @@ import { esc, renderVocabText } from './vocab.ts'
 const ASSIST_LABEL: Record<Assist, string> = {
   nenhuma: '', glosa: 'tradução aberta', devagar: 'áudio mais devagar', repetir: 'pedido de repetição',
   painel: 'consulta no painel', seta: 'seta', 'escolha-guiada': 'escolha guiada',
+}
+
+const INTEREST_PT: Record<string, string> = {
+  historia: 'História',
+  'historia-baechle': 'História do Bächle',
+  amizade: 'Amizade',
+  cidade: 'Cidade',
+  gastronomia: 'Gastronomia',
+  'gastronomia-local': 'Gastronomia',
+  cotidiano: 'Cotidiano',
+  artesanato: 'Artesanato',
+  oficina: 'Oficina',
+  arquitetura: 'Arquitetura',
+  comercio: 'Comércio',
+  feira: 'Feira',
+  investigacao: 'Investigação',
+  viagem: 'Viagem',
+  livros: 'Livros',
+  cultura: 'Cultura',
+  musica: 'Música',
+  orientacao: 'Orientação',
+}
+
+export type CityBoardFilterMode = 'todos' | 'interesse' | 'habilidade' | 'npc'
+
+export interface CityBoardOpts {
+  game: Game
+  filterMode?: CityBoardFilterMode
+  filterValue?: string
+  highlightedChallengeIds?: ReadonlySet<string>
+}
+
+interface BoardOption {
+  npcId: string
+  npcName: string
+  role?: string
+  title: string
+  summary: string
+  challenge?: ChallengeDef
+  interests: string[]
+  interestLabels: Record<string, string>
+  skills: LangSkill[]
+  forecast: Partial<Record<LangSkill, number>>
+  status: 'disponivel' | 'em-andamento' | 'concluido'
+  ready: boolean
+  affinity: number
+  priceDelta: number
+  tags: string[]
+  clues: string[]
+  focused: boolean
+}
+
+const BOARD_STATUS_LABEL: Record<BoardOption['status'], string> = {
+  disponivel: 'Disponível',
+  'em-andamento': 'Em andamento',
+  concluido: 'Concluído',
+}
+
+function buildCityBoardOptions(g: Game): BoardOption[] {
+  const s = g.state
+  const statuses = cityNpcStatuses(g)
+  const challenges = g.city.challenges ?? []
+  const storylets = g.city.storylets ?? []
+
+  return statuses.map(st => {
+    const npcStories = storylets.filter(x => x.npcId === st.npcId)
+    const prog = npcProgress(s, g.city, st.npcId)
+    const primaryStory = prog.activeStorylet ?? npcStories[0]
+    const ch = (st.challengeId ? challenges.find(c => c.id === st.challengeId) : undefined)
+      ?? challenges.find(c => c.contexto.npc === st.npcId)
+
+    const interestLabels: Record<string, string> = {}
+    const interests: string[] = []
+    const addInterest = (id: string, label?: string) => {
+      const clean = id.replace(/^interesse:/, '').trim().toLowerCase()
+      if (!clean) return
+      if (!interests.includes(clean)) interests.push(clean)
+      if (label && !interestLabels[clean]) interestLabels[clean] = label
+    }
+    for (const raw of primaryStory?.interests ?? []) addInterest(raw, INTEREST_PT[raw])
+    if (ch?.interesse) addInterest(ch.interesse.id, ch.interesse.titulo)
+    if (!interests.length) addInterest('cidade', 'Exploração')
+
+    const fc: Partial<Record<LangSkill, number>> = ch ? challengeForecast(ch, s.level).porSkill : {}
+    const skillSet = new Set<LangSkill>()
+    for (const sk of primaryStory?.skills ?? []) skillSet.add(sk)
+    for (const sk of LANG_SKILLS) if ((fc[sk] ?? 0) > 0) skillSet.add(sk)
+    if (!skillSet.size) skillSet.add('leitura')
+    const skills = LANG_SKILLS.filter(sk => skillSet.has(sk))
+    const forecast: Partial<Record<LangSkill, number>> = Object.keys(fc).length
+      ? fc
+      : Object.fromEntries(skills.map(sk => [sk, 1]))
+
+    const mem = s.npcMemory[st.npcId]
+    const hasProgress = Boolean(
+      (mem && (mem.interactions > 0 || mem.affinity > 0 || mem.tags.length > 0 || mem.clues.length > 0)) ||
+      (st.npcId === 'lena' && (s.boat === 'fugindo' || s.boat === 'pego')),
+    )
+    const status: BoardOption['status'] = st.done ? 'concluido' : hasProgress ? 'em-andamento' : 'disponivel'
+
+    return {
+      npcId: st.npcId,
+      npcName: st.name,
+      role: st.role ?? ch?.interesse?.titulo,
+      title: primaryStory?.title ?? ch?.titulo ?? st.name,
+      summary: primaryStory?.summary ?? st.summary ?? ch?.mecanismo ?? '',
+      challenge: ch,
+      interests,
+      interestLabels,
+      skills,
+      forecast,
+      status,
+      ready: !st.done && st.available,
+      affinity: st.affinity,
+      priceDelta: st.priceDelta,
+      tags: prog.tags,
+      clues: prog.clues,
+      focused: st.focused,
+    }
+  })
+}
+
+function matchesBoardFilter(item: BoardOption, mode: CityBoardFilterMode, value?: string): boolean {
+  if (mode === 'todos' || !value) return true
+  if (mode === 'interesse') return item.interests.includes(value)
+  if (mode === 'habilidade') return item.skills.includes(value as LangSkill)
+  if (mode === 'npc') return item.npcId === value
+  return true
+}
+
+/**
+ * Função pura: renderiza o Quadro Não Linear da Cidade com filtros rápidos
+ * (Todos, Por interesse, Por habilidade, Por NPC), progresso/memória por morador,
+ * oportunidades por habilidade e botão "Ir até <NPC>" sem trancar nada por CEFR.
+ */
+export function renderCityBoardHtml(opts: CityBoardOpts): string {
+  const { game: g, filterMode = 'todos', filterValue = '', highlightedChallengeIds = new Set<string>() } = opts
+  const all = buildCityBoardOptions(g)
+  const openNow = all.filter(x => x.ready).length
+  const langName = langDisplayName(g.city.lang)
+  const labelMap: Record<string, string> = { ...INTEREST_PT }
+  for (const item of all) Object.assign(labelMap, item.interestLabels)
+
+  const subFilterChips = (() => {
+    if (filterMode === 'interesse') {
+      const interests = [...new Set(all.flatMap(x => x.interests))]
+      return `<div class="quadro-subfiltros" role="group" aria-label="Filtrar por interesse">${interests.map(id =>
+        `<button type="button" class="quadro-chip alvo-toque${filterValue === id ? ' on' : ''}" data-board-value="${esc(id)}" aria-pressed="${filterValue === id}">${esc(labelMap[id] ?? id)}</button>`).join('')}</div>`
+    }
+    if (filterMode === 'habilidade') {
+      const skills = LANG_SKILLS.filter(sk => all.some(x => x.skills.includes(sk)))
+      return `<div class="quadro-subfiltros" role="group" aria-label="Filtrar por habilidade">${skills.map(sk =>
+        `<button type="button" class="quadro-chip alvo-toque${filterValue === sk ? ' on' : ''}" data-board-value="${esc(sk)}" aria-pressed="${filterValue === sk}">${esc(SKILL_SHORT[sk])}</button>`).join('')}</div>`
+    }
+    if (filterMode === 'npc') {
+      return `<div class="quadro-subfiltros" role="group" aria-label="Filtrar por morador">${all.map(item =>
+        `<button type="button" class="quadro-chip alvo-toque${filterValue === item.npcId ? ' on' : ''}" data-board-value="${esc(item.npcId)}" aria-pressed="${filterValue === item.npcId}">${esc(item.npcName)}</button>`).join('')}</div>`
+    }
+    return ''
+  })()
+
+  const filtered = all.filter(item => matchesBoardFilter(item, filterMode, filterValue))
+  const cards = filtered.map(item => {
+    const highlighted = Boolean(item.challenge && highlightedChallengeIds.has(item.challenge.id))
+    const dots = formatForecastDots(item.forecast)
+    const affTxt = item.affinity > 0 ? ` · ♥${item.affinity}` : ''
+    const discTxt = item.priceDelta < 0 ? ' · desconto ativo' : ''
+    const statusText = `${BOARD_STATUS_LABEL[item.status]}${affTxt}${discTxt}`
+    const memoryMeta = item.tags.length || item.clues.length
+      ? `<p class="quadro-progresso"><small>${esc([
+        ...item.tags.map(t => `memória: ${t}`),
+        ...item.clues.map(c => `pista: ${c}`),
+      ].join(' · '))}</small></p>`
+      : ''
+
+    return `<article class="quadro-opcao status-${esc(item.status)}${highlighted ? ' destaque' : ''}${item.focused ? ' foco' : ''}" data-npc="${esc(item.npcId)}">
+      <div class="quadro-opcao-topo">
+        <div>
+          <h3>${esc(item.title)}</h3>
+          <p class="quadro-npc-meta"><strong>${esc(item.npcName)}</strong>${item.role ? ` · ${esc(item.role)}` : ''}</p>
+        </div>
+        <span class="quadro-status ${esc(item.status)}">${esc(statusText)}</span>
+      </div>
+      <p class="quadro-resumo">${esc(item.summary)}</p>
+      <p class="quadro-oportunidades" aria-label="${esc(dots.aria)}"><small><strong>Habilidades:</strong> ${esc(dots.text)}</small></p>
+      ${memoryMeta}
+      <div class="quadro-acoes">
+        <button type="button" class="missao-ir alvo-toque" data-board-goto="${esc(item.npcId)}" data-missao-action="focus-npc" data-npc="${esc(item.npcId)}">${item.focused ? 'Seguindo até ' : 'Ir até '}${esc(item.npcName)}</button>
+        ${item.challenge ? `<button type="button" class="missao-sec alvo-toque" data-board-preview="${esc(item.challenge.id)}">Ver previsão</button>` : ''}
+      </div>
+    </article>`
+  }).join('')
+
+  return `<div class="card quadro-card" role="dialog" aria-modal="false" aria-label="${esc(`Quadro da Cidade: ${g.city.name}`)}">
+    <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar quadro da cidade">✕</button>
+    <p class="missao-kicker">Quadro da Cidade · escolha livre em ${esc(langName)} (${esc(g.state.level)})</p>
+    <h2>${esc(g.city.name)} <small>(${openNow} ${openNow === 1 ? 'opção aberta agora' : 'opções abertas agora'})</small></h2>
+    <p class="missao-separacao"><strong>Sem história linear:</strong> escolha qualquer morador por interesse ou habilidade — nada fica trancado pelo nível.</p>
+    <div class="quadro-filtros" role="tablist" aria-label="Filtros do quadro da cidade">
+      <button type="button" class="quadro-chip alvo-toque${filterMode === 'todos' ? ' on' : ''}" data-board-mode="todos" aria-selected="${filterMode === 'todos'}">Todos (${all.length})</button>
+      <button type="button" class="quadro-chip alvo-toque${filterMode === 'interesse' ? ' on' : ''}" data-board-mode="interesse" aria-selected="${filterMode === 'interesse'}">Por interesse</button>
+      <button type="button" class="quadro-chip alvo-toque${filterMode === 'habilidade' ? ' on' : ''}" data-board-mode="habilidade" aria-selected="${filterMode === 'habilidade'}">Por habilidade</button>
+      <button type="button" class="quadro-chip alvo-toque${filterMode === 'npc' ? ' on' : ''}" data-board-mode="npc" aria-selected="${filterMode === 'npc'}">Por NPC</button>
+    </div>
+    ${subFilterChips}
+    <div class="quadro-grid">${cards || '<p class="hint">Nenhuma opção corresponde a este filtro. Toque em "Todos" para ver a praça inteira.</p>'}</div>
+    <div class="missao-acoes">
+      <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
+    </div>
+  </div>`
 }
 
 /** Formata a previsão em bolinhas fáceis de ler em uma olhada (ex.: "Escuta ●●○ · Leitura ●○○"). */

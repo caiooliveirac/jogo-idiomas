@@ -2,7 +2,7 @@
 // Viajar recarrega a página na cidade nova com o mesmo herói.
 import type { Game } from '../core/game.ts'
 import { fmtMoney } from '../core/rpg.ts'
-import { travel, travelMotives, type DiaryClueRef, type TravelMotiveView, type WorldDef } from '../core/world.ts'
+import { travel, travelMotives, type TravelMotiveView, type WorldDef } from '../core/world.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 let shownFor = ''
@@ -34,7 +34,7 @@ export function renderStationHtml(
   motives?: TravelMotiveView[],
   errorMsg?: string,
 ): string {
-  const list = motives ?? travelMotives(world, g.state.hero.city, g.state.flags)
+  const list = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
   const opts = list.map(m => {
     const city = world.cities[m.to]
     const cityName = city?.content.name ?? m.cityName
@@ -73,16 +73,20 @@ export function requestStationTravel(
   return { ok: true, to, cityName: world.cities[to].content.name }
 }
 
-export function stationPanel(g: Game, world: WorldDef, onTravel: (to: string) => void) {
+export function stationPanel(
+  g: Game,
+  world: WorldDef,
+  onTravel: (to: string) => void,
+  motives?: TravelMotiveView[],
+) {
   const el = $('#estacao')
   const st = g.state.atStation
   if (!st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
-  const diaryClues = (g.state as { diaryClues?: readonly DiaryClueRef[] }).diaryClues ?? []
-  const motives = travelMotives(world, g.state.hero.city, g.state.flags, diaryClues)
-  const key = `${st}|${g.state.hero.money}|${g.state.level}|${motives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
+  const resolvedMotives = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
+  const key = `${st}|${g.state.hero.money}|${g.state.level}|${g.state.diary.entries.length}|${resolvedMotives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
   if (shownFor === key) { el.hidden = false; return }
   shownFor = key
-  el.innerHTML = renderStationHtml(g, world, motives)
+  el.innerHTML = renderStationHtml(g, world, resolvedMotives)
   el.hidden = false
   el.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach(b => b.onclick = () => {
     const res = requestStationTravel(g, world, b.dataset.to!)

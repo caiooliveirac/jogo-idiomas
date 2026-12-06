@@ -7,7 +7,7 @@ export type StatId = 'escuta' | 'fala' | 'leitura' | 'cultura' | 'folego'
 export const STATS: StatId[] = ['escuta', 'fala', 'leitura', 'cultura', 'folego']
 
 export interface SkillDef { id: string; job: string; level: number; name: string; pt: string }
-export interface JobDef { id: string; name: string; pt: string }
+export interface JobDef { id: string; name: string; pt: string; resumo?: string }
 export interface ItemDef {
   id: string
   name: string

@@ -4,7 +4,8 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { newGame, step, sayFree, consultWord, saveWordInGame } from '../core/game.ts'
+import { newGame, step, sayFree, consultWord, saveWordInGame, askNpcOutOfQuest, triggerProfessionAction } from '../core/game.ts'
+import { setJob } from '../core/rpg.ts'
 import {
   cityChallenges,
   priorities,
@@ -78,4 +79,32 @@ it('interesse não vira motivo de habilidade e uma revisão destaca desafios com
   expect(review.matchingChallengeIds).toEqual(['freiburg-padaria-pedido'])
   expect(suggestedReason([interest], 'freiburg-padaria-pedido')).toBe('interesse')
   expect(suggestedReason([interest, review], 'freiburg-padaria-pedido')).toBe('habilidade')
+})
+
+it('mostra procedência e utilidade de itens, memória por NPC, ações das profissões e resumo do Diário separados do idioma', () => {
+  const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 5000 }, rpg)
+  setJob(g.state.hero, 'gastronomo', rpg)
+  const res = triggerProfessionAction(g, 'opa-fabricar-vela', 'opa')
+  expect(res.ok).toBe(true)
+  askNpcOutOfQuest(g, 'hug', 'Qual livro o Herr Weber procura em Strasbourg?')
+
+  const html = renderSheetHtml(g, { activePriorities: [], now: 6000 })
+  // Separação visual explícita entre perfil do idioma e bloco RPG
+  expect(html.indexOf('class="idioma-perfil"')).toBeLessThan(html.indexOf('class="ficha-rpg-bloco"'))
+  expect(html).toContain('Seu alemão')
+  // Procedência e utilidade do item fabricado
+  expect(html).toContain('Ersatzsegel aus Holz')
+  expect(html).toContain('Origem: Fabricada na bancada da oficina do Opa Schreiner atrás do Münster')
+  expect(html).toContain('Utilidade: Peça artesanal para reparar e reforçar o barquinho Schiffle da Lena')
+  // Memória por NPC da cidade atual
+  expect(html).toContain('Moradores em Freiburg')
+  expect(html).toContain('Opa Schreiner')
+  expect(html).toContain('lembra: artesao')
+  // Profissões descrevendo ações reais
+  expect(html).toContain('Avalia o preço justo')
+  expect(html).toContain('Cruza versões entre moradores')
+  // Resumo rápido do Diário
+  expect(html).toContain('Diário de pistas <small>(1)</small>')
+  expect(html).toContain('Herr Weber')
+  expect(html).toContain('data-open-diary="1"')
 })

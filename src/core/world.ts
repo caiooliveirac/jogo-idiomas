@@ -4,6 +4,8 @@ import type { Hero, RpgEvent } from './rpg.ts'
 import { addItem, fmtMoney } from './rpg.ts'
 import type { MapData } from './map.ts'
 import type { CityContent } from './types.ts'
+import type { DiaryEntry, DiaryStore } from './diario.ts'
+import { npcIsInteractive } from './storylets.ts'
 
 export interface TravelRouteMotive {
   id: string
@@ -36,7 +38,8 @@ export interface WorldDef {
   rails: Rail[]
 }
 
-export type DiaryClueRef = string | { id?: string; flag?: string }
+export type DiaryClueRef = string | { id?: string; flag?: string; city?: string; targetCity?: string; resolved?: boolean }
+export type DiaryCluesInput = DiaryStore | readonly DiaryClueRef[]
 
 export interface TravelMotiveView {
   to: string
@@ -106,31 +109,47 @@ export function travel(h: Hero, w: WorldDef, to: string): { ok: boolean; events:
   return { ok: true, events: [{ kind: 'money', text: `−${fmtMoney(d.price)} (bilhete)` }] }
 }
 
-function collectClues(flags: readonly string[], diaryClues: readonly DiaryClueRef[] = []): Set<string> {
-  const out = new Set<string>()
-  for (const f of flags) if (f.trim()) out.add(f.trim())
-  for (const item of diaryClues) {
-    if (typeof item === 'string') {
-      if (item.trim()) out.add(item.trim())
-    } else if (item) {
-      if (item.id?.trim()) out.add(item.id.trim())
-      if (item.flag?.trim()) out.add(item.flag.trim())
+function isDiaryStore(v: DiaryCluesInput | undefined): v is DiaryStore {
+  return Boolean(v && !Array.isArray(v) && typeof v === 'object' && Array.isArray((v as DiaryStore).entries))
+}
+
+function collectClues(flags: readonly string[], diaryOrClues: DiaryCluesInput = []): {
+  ids: Set<string>
+  diaryEntries: DiaryEntry[]
+} {
+  const ids = new Set<string>()
+  for (const f of flags) if (f.trim()) ids.add(f.trim())
+  const diaryEntries: DiaryEntry[] = []
+
+  if (isDiaryStore(diaryOrClues)) {
+    for (const entry of diaryOrClues.entries) {
+      if (entry.id?.trim()) ids.add(entry.id.trim())
+      diaryEntries.push(entry)
+    }
+  } else {
+    for (const item of diaryOrClues) {
+      if (typeof item === 'string') {
+        if (item.trim()) ids.add(item.trim())
+      } else if (item) {
+        if (item.id?.trim()) ids.add(item.id.trim())
+        if (item.flag?.trim()) ids.add(item.flag.trim())
+      }
     }
   }
-  return out
+  return { ids, diaryEntries }
 }
 
 /**
  * Devolve os destinos de trem a partir de `fromCity` com motivo narrativo ativo (quando há pista
- * em `flags` ou `diaryClues`) ou convite de exploração livre — nunca bloqueando por CEFR.
+ * em `flags`, em `diaryClues` ou no `DiaryStore`) ou convite de exploração livre — nunca bloqueando por CEFR.
  */
 export function travelMotives(
   w: WorldDef,
   fromCity: string,
   flags: readonly string[] = [],
-  diaryClues: readonly DiaryClueRef[] = [],
+  diaryOrClues: DiaryCluesInput = [],
 ): TravelMotiveView[] {
-  const active = collectClues(flags, diaryClues)
+  const { ids: active, diaryEntries } = collectClues(flags, diaryOrClues)
   const out: TravelMotiveView[] = []
 
   for (const r of w.rails) {
@@ -141,10 +160,14 @@ export function travelMotives(
 
     const routeMotives = (r.motives ?? []).filter(m => m.from === fromCity && m.to === to)
     const matched = routeMotives.filter(m => m.clueFlags.some(c => active.has(c)))
+    const diaryLeads = diaryEntries.filter(e => !e.resolved && e.city === fromCity && e.targetCity === to)
 
     if (matched.length > 0) {
       const primary = matched[0]
-      const pistasAtivas = [...new Set(matched.flatMap(m => m.clueFlags.filter(c => active.has(c))))]
+      const pistasAtivas = [...new Set([
+        ...matched.flatMap(m => m.clueFlags.filter(c => active.has(c))),
+        ...diaryLeads.map(e => e.id),
+      ])]
       out.push({
         to,
         cityName: target.content.name,
@@ -157,6 +180,24 @@ export function travelMotives(
         titulo: primary.titulo,
         motivo: primary.motivo,
         ...(primary.destinoLocal ? { destinoLocal: primary.destinoLocal } : {}),
+        bloqueadaPorNivel: false,
+        avisoNivel: FREE_TRAVEL_NOTICE,
+      })
+    } else if (diaryLeads.length > 0) {
+      const lead = diaryLeads[0]
+      const fallback = routeMotives[0]
+      out.push({
+        to,
+        cityName: target.content.name,
+        country: target.country,
+        lang: target.content.lang,
+        minutes: r.minutes,
+        price: r.price,
+        temPista: true,
+        pistasAtivas: diaryLeads.map(e => e.id),
+        titulo: lead.title,
+        motivo: lead.detail,
+        ...(lead.place ? { destinoLocal: lead.place } : fallback?.destinoLocal ? { destinoLocal: fallback.destinoLocal } : {}),
         bloqueadaPorNivel: false,
         avisoNivel: FREE_TRAVEL_NOTICE,
       })
@@ -212,12 +253,12 @@ export function cityDensityMetrics(w: WorldDef): Record<string, CityDensityMetri
     const { content, map, country } = entry
     const hasLenaInNpcs = content.npcs.some(n => n.id === 'lena')
     const extraLostItemNpc = content.lostItem && !hasLenaInNpcs ? 1 : 0
-    const npcsUteis = content.npcs.filter(n => Boolean(n.node)).length + extraLostItemNpc
-    const figurantes = content.npcs.filter(n => !n.node).length
+    const npcsUteis = content.npcs.filter(n => npcIsInteractive(content, n)).length + extraLostItemNpc
+    const figurantes = content.npcs.filter(n => !npcIsInteractive(content, n)).length
     const locaisNomeados = countNamedPlaces(map)
     const desafios = (content.challenges ?? []).length
     const opcoesSimultaneas =
-      content.npcs.filter(n => Boolean(n.node) && (!n.if || n.if.startsWith('!'))).length + extraLostItemNpc
+      content.npcs.filter(n => npcIsInteractive(content, n) && (!n.if || n.if.startsWith('!'))).length + extraLostItemNpc
 
     out[cityId] = {
       cityId,

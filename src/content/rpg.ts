@@ -3,10 +3,10 @@ import type { RpgCatalog } from '../core/rpg.ts'
 
 export const rpg: RpgCatalog = {
   jobs: [
-    { id: 'viajante', name: 'Reisende', pt: 'Viajante' },
-    { id: 'gastronomo', name: 'Gastronom', pt: 'Gastrônomo' },
-    { id: 'mercador', name: 'Händler', pt: 'Mercador' },
-    { id: 'investigador', name: 'Ermittler', pt: 'Investigador' },
+    { id: 'viajante', name: 'Reisende', pt: 'Viajante', resumo: 'Orienta o mapa e fabrica vela reserva na oficina do Opa ou Honigbrot (pão com mel).' },
+    { id: 'gastronomo', name: 'Gastronom', pt: 'Gastrônomo', resumo: 'Investiga ingredientes locais e fabrica vela reserva artesanal ou Honigbrot (pão com mel).' },
+    { id: 'mercador', name: 'Händler', pt: 'Mercador', resumo: 'Avalia o preço justo do mel no Kornhaus e negocia descontos reais persistentes na feira.' },
+    { id: 'investigador', name: 'Ermittler', pt: 'Investigador', resumo: 'Cruza versões de Lena/Jonas e pistas do Herr Weber para verificar segredos no Diário.' },
   ],
   skills: [
     { id: 'orientacao', job: 'viajante', level: 2, name: 'Orientierung', pt: 'Orientação (moradores no minimapa)' },
@@ -52,6 +52,11 @@ export const rpg: RpgCatalog = {
       id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida',
       utility: 'Pão clássico da Boulangerie Roux em Strasbourg.',
       routes: ['Pedido em francês na Boulangerie Roux'],
+    },
+    {
+      id: 'cancao-alsacia', name: 'Chanson d’Alsace', pt: 'canção alsaciana do Théo', kind: 'lembranca',
+      utility: 'Lembrança musical compartilhada por Théo junto ao rio l’Ill em Strasbourg.',
+      routes: ['Conversar com Théo no Quai de l’Ill em Strasbourg'],
     },
     {
       id: 'honig', name: 'Schwarzwaldhonig', pt: 'mel da Floresta Negra', kind: 'comida',

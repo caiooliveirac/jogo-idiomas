@@ -2,6 +2,7 @@
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { world } from '../content/world.ts'
 import type { Game } from '../core/game.ts'
+import { normalizeDiary } from '../core/diario.ts'
 import { migrate, saveV, type SavedState, forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill } from '../core/pedagogia.ts'
 import { cloneNpcMemoryMap, npcIsInteractive, npcProgress } from '../core/storylets.ts'
@@ -199,6 +200,8 @@ export function captureMemory(mem: SavedState, g: Game, end = false) {
   mem.profile = g.state.profile
   mem.vocab = g.state.vocab
   mem.lex = vocabToLex(mem.vocab)
+  const diary = normalizeDiary(g.state.diary)
+  if (diary.entries.length > 0 || mem.diary) mem.diary = diary
   mem.lenaAmiga ||= g.state.flags.includes('devolvido')
   const hasCityProgress =
     g.state.flags.length > 0 ||

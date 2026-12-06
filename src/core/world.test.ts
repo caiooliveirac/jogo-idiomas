@@ -268,11 +268,11 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
     const fb = metrics.freiburg
     expect(fb.idioma).toBe('de')
-    expect(fb.npcsUteis).toBeGreaterThanOrEqual(2)
+    expect(fb.npcsUteis).toBeGreaterThanOrEqual(7)
     expect(fb.figurantes).toBe(2)
     expect(fb.locaisNomeados).toBeGreaterThanOrEqual(6)
-    expect(fb.desafios).toBeGreaterThanOrEqual(3)
-    expect(fb.opcoesSimultaneas).toBeGreaterThanOrEqual(2)
+    expect(fb.desafios).toBeGreaterThanOrEqual(7)
+    expect(fb.opcoesSimultaneas).toBeGreaterThanOrEqual(7)
     expect(fb.referenciaRegra9.npcsUteis.min).toBe(DENSITY_REF_RULE_9.npcsUteis.min)
     expect(fb.referenciaRegra9.npcsUteis.max).toBe(DENSITY_REF_RULE_9.npcsUteis.max)
     expect(fb.referenciaRegra9.figurantes.status).toBe('na-faixa')

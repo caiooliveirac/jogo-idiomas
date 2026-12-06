@@ -640,3 +640,23 @@ export function executeProfessionAction(actionId: string, ctx: ProfessionActionC
     events,
   }
 }
+
+/** Resumo curto das ações concretas que cada profissão abre nos diálogos (usado na Ficha). */
+export const PROFESSION_GUIDE: Record<string, { label: string; actionsSummary: string }> = {
+  viajante: {
+    label: 'Viajante',
+    actionsSummary: 'Orienta o mapa e fabrica vela reserva na oficina do Opa ou Honigbrot (pão com mel).',
+  },
+  gastronomo: {
+    label: 'Gastrônomo',
+    actionsSummary: 'Investiga ingredientes locais e fabrica vela reserva artesanal ou Honigbrot com procedência.',
+  },
+  mercador: {
+    label: 'Mercador',
+    actionsSummary: 'Avalia o preço justo do mel no Kornhaus e negocia descontos reais persistentes na feira.',
+  },
+  investigador: {
+    label: 'Investigador',
+    actionsSummary: 'Cruza versões entre moradores (Lena/Jonas e Klara/Weber) para verificar pistas no Diário.',
+  },
+}
