@@ -4,14 +4,17 @@ import type { Game } from '../core/game.ts'
 import { objectivePos, setTarget } from '../core/game.ts'
 import type { Vec } from '../core/types.ts'
 
-const S = Math.SQRT1_2
-// eixos da tela no mundo (câmera ao nordeste): direita = (-1,-1), cima = (-1,+1)
-const toScreen = (p: Vec) => ({ x: (-p.x - p.z) * S, y: -(-p.x + p.z) * S })
-const toWorld = (x: number, y: number): Vec => ({ x: (-x + y) * S, z: (-x - y) * S })
-
-export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null) {
+export function createMinimap(
+  canvas: HTMLCanvasElement,
+  getGame: () => Game | null,
+  forward: () => Vec,
+  orderPoints: readonly Vec[] = [],
+) {
   const ctx = canvas.getContext('2d')!
   let scale = 1, cx = 0, cy = 0
+  let f = forward()
+  const toScreen = (p: Vec) => ({ x: -p.x * f.z + p.z * f.x, y: -p.x * f.x - p.z * f.z })
+  const toWorld = (x: number, y: number) => ({ x: -x * f.z - y * f.x, z: x * f.x - y * f.z })
 
   canvas.addEventListener('pointerdown', e => {
     const g = getGame()
@@ -23,6 +26,7 @@ export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | n
   })
 
   return function draw(g: Game) {
+    f = forward()
     const { map: m, state: s } = g
     const W = canvas.width, H = canvas.height
     const b = m.bounds
@@ -62,6 +66,7 @@ export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | n
       ctx.fill()
       ctx.stroke()
     }
+    for (const pt of orderPoints) dot(pt, '#5d478b', 3.4)
     for (const st of m.stations ?? []) { const [x, y] = P(st.at); ctx.fillStyle = '#222'; ctx.font = '11px system-ui'; ctx.fillText('🚉', x - 6, y + 4) }
     const op = objectivePos(g)
     if (op && g.city.tuning[s.level].marker) { const [x, y] = P(op); ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke() }

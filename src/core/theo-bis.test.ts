@@ -5,18 +5,24 @@
 import { describe, expect, it } from 'vitest'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { freiburg } from '../content/freiburg.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { ORDERS } from '../content/encomendas/index.ts'
 import { rpg } from '../content/rpg.ts'
+import { chooseOption, inspectOption, startOrder } from './encomendas.ts'
 import {
   choose,
   hint,
   newGame,
   npcPos,
   objectivePos,
+  PLAYER_SPEED,
   sayFree,
   setTarget,
   step,
   visibleChoices,
   visibleMotifs,
+  walkTo,
   type Game,
 } from './game.ts'
 import { dist, isBlocked } from './map.ts'
@@ -43,6 +49,8 @@ function openFromMem(mem: SavedState, level: Level, now = 10_000): Game {
       profile: mem.profile,
       vocab: mem.vocab,
       progress: mem.progresso.strasbourg,
+      progresso: mem.progresso,
+      orders: mem.orders,
       now,
     },
     rpg,
@@ -97,16 +105,43 @@ describe('O bis à beira do Ill — invariantes estruturais e caminhabilidade', 
     expect(isBlocked(strasbourgMapa, SPOT.at)).toBe(false)
   })
 
-  it('caminhabilidade: anda de anchors.start até o estojo sem ficar preso e abre theo_estreia', () => {
+  it('caminhabilidade: anda de anchors.start até o estojo sem ficar preso (escala humana 1,45 m/s e entry north) e abre theo_estreia', () => {
+    const rouxBox = strasbourgMapa.boxes.find(b => b.name === 'Boulangerie Roux')
+    expect(PLAYER_SPEED).toBe(1.45)
+    expect(rouxBox?.entry).toBe('north')
+    expect(rouxBox?.floors).toBe(3)
+
+    // Sem colisão entre o estojo à beira do Ill (12.5, 19.6) e o balcão de Henri (-14, 11.5)
+    const weber = ORDERS.find(o => o.id === 'weber-alsacia')!
+    expect(dist(SPOT.at, weber.counterPoint.at)).toBeGreaterThan(20)
+    expect(isBlocked(strasbourgMapa, SPOT.at)).toBe(false)
+    expect(isBlocked(strasbourgMapa, weber.counterPoint.at)).toBe(false)
+
+    // Caminhada direta por toque (setTarget) a 1,45 m/s saindo de anchors.start sem travar no vestíbulo norte da Boulangerie Roux
     const g = newGame(strasbourg, strasbourgMapa, 'A1', {}, rpg)
     expect(npcPos(g, 'estojo-ill')).toEqual(SPOT.at)
     setTarget(g, SPOT.at)
-    for (let i = 0; i < 900 && g.state.phase === 'explorar'; i++) {
+    let steps = 0
+    for (; steps < 2400 && g.state.phase === 'explorar'; steps++) {
       step(g, 1 / 30)
     }
     expect(g.state.phase).toBe('dialogo')
     expect(g.state.node).toBe('theo_estreia')
     expect(g.state.talking).toBe('estojo-ill')
+    expect(steps).toBeLessThan(2400)
+
+    // Rota pedestre (walkTo, motor da #47) saindo de anchors.start após concluir Roux também chega ao estojo
+    const gRoute = newGame(strasbourg, strasbourgMapa, 'A1', {}, rpg)
+    gRoute.state.flags.push('roux')
+    walkTo(gRoute, SPOT.at)
+    let routeSteps = 0
+    for (; routeSteps < 1200 && gRoute.state.phase === 'explorar'; routeSteps++) {
+      step(gRoute, 1 / 30)
+    }
+    expect(gRoute.state.phase).toBe('dialogo')
+    expect(gRoute.state.node).toBe('theo_estreia')
+    expect(gRoute.state.talking).toBe('estojo-ill')
+    expect(routeSteps).toBeLessThan(1200)
   })
 
   it('objectivePos e hint priorizam Madame Roux, depois estojo de Théo e por fim a estação Gare', () => {
@@ -690,5 +725,140 @@ describe('Auditoria #65 — interrupções, recompensas e round-trip', () => {
     expect(roundTrip.world?.strasbourg?.challengeAssists).toEqual(worldCity.challengeAssists)
     expect(roundTrip.world?.strasbourg?.flags.filter(f => f.startsWith('theo:estilo-'))).toEqual(['theo:estilo-valsa'])
     assertNoListeningEvidence(g)
+  })
+})
+
+describe('Coexistência #48 + #47 + #46 — save v3 unificado (Théo, encomendas e world/diary)', () => {
+  it('faz round-trip completo preservando progresso de Théo, world/diary (#46) e orders/pista:* (#47) sem duplicar NPC nem recompensas e com escuta fr = 0', () => {
+    const weber = ORDERS.find(o => o.id === 'weber-alsacia')!
+    const hug = ORDERS.find(o => o.id === 'hug-padaria')!
+    const diary = {
+      v: 1 as const,
+      entries: [
+        {
+          id: 'pista:strasbourg-theo-bis',
+          city: 'strasbourg',
+          kind: 'pista',
+          title: 'Quai de l’Ill',
+          detail: 'Théo lembra a peça pedida na primeira visita',
+          npcId: 'theo',
+          targetCity: 'strasbourg',
+          t: 456,
+        },
+      ],
+    }
+    const worldStrasbourg = {
+      flags: ['theo:estilo-valsa', 'theo', 'theo:ouviu', 'theo:estreia-recompensada'],
+      completedStorylets: ['theo-encontro'],
+      npcMemory: { theo: { affinity: 1, tags: ['musica'], priceDelta: 0, clues: ['ill'], completed: ['theo-encontro'], interactions: 1 } },
+      attemptedNodes: ['A2:theo_estreia'],
+      challengeAssists: { 'strasbourg-theo-musica': ['glosa' as const] },
+    }
+
+    // 1) Carrega save v3 já com metadados PR #46 (world + diary) e inicia encomendas em Freiburg (#47)
+    let mem = loadSavedMemory(JSON.stringify({
+      v: 3,
+      diary,
+      world: { strasbourg: worldStrasbourg },
+      progresso: {
+        strasbourg: {
+          flags: ['theo:estilo-valsa', 'theo', 'theo:ouviu', 'theo:estreia-recompensada'],
+          boat: 'antes',
+          evidence: [],
+          savedByChallenge: {},
+          choiceReasons: {},
+        },
+      },
+    }), 10_000)
+
+    const gFreiburg = newGame(
+      freiburg,
+      freiburgMapa,
+      'A2',
+      {
+        hero: mem.hero,
+        profile: mem.profile,
+        vocab: mem.vocab,
+        progress: mem.progresso.freiburg,
+        progresso: mem.progresso,
+        orders: mem.orders,
+        now: 11_000,
+      },
+      rpg,
+    )
+    const startedWeber = startOrder(gFreiburg, weber)
+    expect(startedWeber.newlyStarted).toBe(true)
+    expect(gFreiburg.state.flags).toContain('pista:strasbourg-livro')
+    startOrder(gFreiburg, hug)
+    captureMemory(mem, gFreiburg)
+    mem = loadSavedMemory(serializeSavedMemory(mem), 12_000)
+
+    expect(mem.progresso.freiburg?.flags).toContain('pista:strasbourg-livro')
+    expect(mem.orders?.['weber-alsacia']?.stage).toBe('pista-lida')
+    expect(mem.orders?.['hug-padaria']?.stage).toBe('pista-lida')
+    expect(mem.diary).toEqual(diary)
+    expect(mem.world?.strasbourg?.completedStorylets).toEqual(['theo-encontro'])
+
+    // 2) Viaja para Strasbourg: recebe pista:* de Freiburg, conclui o bis de Théo com dedicatória e avança encomenda no Henri
+    let g = openFromMem(mem, 'A2', 15_000)
+    expect(strasbourg.npcs.map(n => n.id)).toEqual(['roux'])
+    expect(g.state.flags).toContain('pista:strasbourg-livro')
+    expect(g.state.flags).toContain('theo:estilo-valsa')
+    expect(g.state.orders['weber-alsacia']?.stage).toBe('pista-lida')
+
+    approachSpot(g)
+    expect(g.state.node).toBe('theo_bis_retorno')
+    pickByFlag(g, 'theo:bis-repetir')
+    expect(g.state.node).toBe('theo_bis_tocar')
+    pickByFlag(g, 'theo:dedicatoria:roux')
+    expect(g.state.flags).toContain('theo:bis-concluido')
+    expect(g.state.hero.items['dedicatoria-ill']).toBe(1)
+    expect(getItemProvenance(g.state.hero, 'dedicatoria-ill')).toHaveLength(1)
+
+    // Interage no balcão do Henri em Strasbourg sem interferir em Théo nem gerar escuta sem áudio
+    const variantId = g.state.orders['weber-alsacia']!.variantId
+    const correctId = weber.variants.find(v => v.id === variantId)!.correctOptionId
+    inspectOption(g, weber, correctId)
+    const chosen = chooseOption(g, weber, correctId, { audio: { muted: true, availableAudioIds: new Set(), audioOnly: false } })
+    expect(chosen.ok).toBe(true)
+    expect(g.state.orders['weber-alsacia']?.stage).toBe('entregue')
+    expect(g.state.flags).toContain('pista:freiburg-recado-henri')
+    expect(g.state.hero.items['carta-weber']).toBe(1)
+    expect(g.state.hero.collection).toContain('recado-henri')
+
+    // 3) Round-trip de persistência completa
+    captureMemory(mem, g)
+    const reloaded = loadSavedMemory(serializeSavedMemory(mem), 25_000)
+    expect(reloaded.v).toBe(3)
+    expect(reloaded.diary).toEqual(diary)
+    expect(reloaded.world?.strasbourg?.completedStorylets).toEqual(['theo-encontro'])
+    expect(reloaded.world?.strasbourg?.npcMemory).toEqual(worldStrasbourg.npcMemory)
+    expect(reloaded.world?.strasbourg?.attemptedNodes).toEqual(['A2:theo_estreia'])
+    expect(reloaded.world?.strasbourg?.flags).toEqual(expect.arrayContaining(['theo:estilo-valsa', 'theo:bis-concluido', 'theo:dedicatoria:roux']))
+    expect(reloaded.progresso.strasbourg?.flags).toEqual(expect.arrayContaining(['theo:estilo-valsa', 'theo:bis-concluido', 'pista:strasbourg-livro', 'pista:freiburg-recado-henri']))
+    expect(reloaded.progresso.freiburg?.flags).toContain('pista:strasbourg-livro')
+    expect(reloaded.orders?.['weber-alsacia']?.stage).toBe('entregue')
+    expect(reloaded.orders?.['hug-padaria']?.stage).toBe('pista-lida')
+    expect(reloaded.hero?.items['dedicatoria-ill']).toBe(1)
+    expect(getItemProvenance(reloaded.hero!, 'dedicatoria-ill')).toHaveLength(1)
+
+    // 4) Nova visita em Strasbourg preserva bis irrepetível, diary, orders e pista:* de Freiburg, sem multiplicar recompensas
+    const heroBeforeReset = structuredClone(reloaded.hero!)
+    const afterReset = resetCityVisit(reloaded, 'strasbourg')
+    expect(afterReset.diary).toEqual(diary)
+    expect(afterReset.orders?.['weber-alsacia']?.stage).toBe('entregue')
+    expect(afterReset.orders?.['hug-padaria']?.stage).toBe('pista-lida')
+    expect(afterReset.progresso.freiburg?.flags).toContain('pista:strasbourg-livro')
+    expect(afterReset.progresso.strasbourg?.flags).toEqual(expect.arrayContaining(['theo:estilo-valsa', 'theo:bis-concluido']))
+    expect(afterReset.world?.strasbourg?.flags).toEqual(expect.arrayContaining(['theo:estilo-valsa', 'theo:bis-concluido']))
+
+    const gAfter = openFromMem(loadSavedMemory(serializeSavedMemory(afterReset), 30_000), 'A2', 30_000)
+    expect(gAfter.state.flags).toContain('pista:strasbourg-livro')
+    expect(gAfter.state.orders['weber-alsacia']?.stage).toBe('entregue')
+    approachSpot(gAfter)
+    expect(gAfter.state.node).toBe('theo_pos_bis')
+    choose(gAfter, visibleChoices(gAfter).find(c => c.effect === 'fechar')!)
+    expect(gAfter.state.hero).toEqual(heroBeforeReset)
+    assertNoListeningEvidence(gAfter)
   })
 })

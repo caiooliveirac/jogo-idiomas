@@ -1,0 +1,586 @@
+{
+  "id": "hug-padaria",
+  "title": "Encomenda na Bäckerei Hug",
+  "summary": "Ler o bilhete da encomenda no balcão da Bäckerei Hug em Freiburg, distinguir dois embrulhos quase iguais (para levar vs. para servir ali) em alemão e concluir a entrega com Frau Hug.",
+  "clueLang": "de",
+  "counterLang": "de",
+  "challengeIds": {
+    "clue": "freiburg-hug-encomenda",
+    "counter": "freiburg-hug-encomenda",
+    "return": "freiburg-hug-encomenda"
+  },
+  "pedagogy": {
+    "clueTitle": "Comanda da Bäckerei Hug (alemão)",
+    "counterTitle": "Balcão da Bäckerei Hug (alemão)",
+    "interest": {
+      "id": "interesse:gastronomia-local",
+      "titulo": "Encomenda no balcão da Bäckerei Hug",
+      "detalhe": "Ler a comanda da padaria em alemão e diferenciar um embrulho para levar de um pedido para servir ali."
+    }
+  },
+  "cluePoint": {
+    "cityId": "freiburg",
+    "at": { "x": -8.2, "z": 13.4 },
+    "label": "Bäckerei Hug · Encomenda",
+    "propKind": "vitrine",
+    "actionLabel": "Ver bilhete da encomenda (Bäckerei Hug)",
+    "color": "#a97142",
+    "sign": "Bäckerei Hug · Abholung"
+  },
+  "counterPoint": {
+    "cityId": "freiburg",
+    "at": { "x": -8.2, "z": 13.4 },
+    "label": "Bäckerei Hug · Encomenda",
+    "propKind": "vitrine",
+    "actionLabel": "Escolher embrulho na Bäckerei Hug",
+    "color": "#a97142",
+    "sign": "Bäckerei Hug · Abholung"
+  },
+  "returnPoint": {
+    "cityId": "freiburg",
+    "at": { "x": -8.2, "z": 13.4 },
+    "label": "Bäckerei Hug · Encomenda",
+    "propKind": "vitrine",
+    "actionLabel": "Entregar embrulho com Frau Hug",
+    "color": "#a97142",
+    "sign": "Bäckerei Hug · Abholung"
+  },
+  "options": [
+    {
+      "id": "embrulho-levar",
+      "title": "Bestellung · Bäckerei Hug",
+      "subtitle": "Frisch aus der Backstube",
+      "featureLabel": "embrulho para levar (zum Mitnehmen)",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Embrulho para levar: saquinho de papel pardo dobrado no topo e lacrado com selo vermelho, pronto para viagem",
+        "background": "#f7efe0",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f7efe0", "stroke": "#8b6343", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 14, "y": 92, "width": 152, "height": 16, "rx": 3, "fill": "#dcc6a4" } },
+          { "kind": "polygon", "attrs": { "points": "56,34 124,34 132,96 48,96", "fill": "#cfa26e", "stroke": "#6d4827", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 54, "y": 24, "width": 72, "height": 14, "rx": 2, "fill": "#b98752", "stroke": "#6d4827", "stroke-width": 2 } },
+          { "kind": "line", "attrs": { "x1": 56, "y1": 31, "x2": 124, "y2": 31, "stroke": "#6d4827", "stroke-width": 1.6 } },
+          { "kind": "circle", "attrs": { "cx": 90, "cy": 38, "r": 8, "fill": "#b8432f", "stroke": "#6d2418", "stroke-width": 1.8 } },
+          { "kind": "rect", "attrs": { "x": 66, "y": 54, "width": 48, "height": 22, "rx": 3, "fill": "#fbf5ea", "stroke": "#8b6343", "stroke-width": 1.5 } },
+          { "kind": "line", "attrs": { "x1": 74, "y1": 62, "x2": 106, "y2": 62, "stroke": "#6d4827", "stroke-width": 2 } },
+          { "kind": "line", "attrs": { "x1": 74, "y1": 69, "x2": 98, "y2": 69, "stroke": "#b8432f", "stroke-width": 2 } },
+          { "kind": "path", "attrs": { "d": "M142 42 L156 42 L152 36 M156 42 L152 48", "fill": "none", "stroke": "#6d4827", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" } }
+        ]
+      },
+      "caption": {
+        "text": "Etikett: zum Mitnehmen — zugeklebte Papiertüte.",
+        "pt": "Etiqueta: para levar — saquinho de papel dobrado e lacrado."
+      },
+      "description": {
+        "text": "Der braune Papierumschlag ist oben zweimal sauber umgefaltet und mit einem roten Siegel verschlossen, damit das Gebäck unterwegs warm bleibt.",
+        "pt": "O embrulho de papel pardo está dobrado com capricho duas vezes no topo e fechado com um selo vermelho, para manter os pães quentes no caminho."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Schau mal: eine zugeklebte Papiertüte — zum Mitnehmen!",
+          "pt": "Olhe: um saquinho de papel lacrado — para levar!"
+        },
+        "A2": {
+          "text": "Sehen Sie den oberen Rand? Die Papiertüte ist umgefaltet und zugeklebt — das ist das Paket zum Mitnehmen.",
+          "pt": "Vê a borda de cima? O saquinho de papel está dobrado e lacrado — este é o embrulho para levar."
+        },
+        "B1": {
+          "text": "Fühlen Sie ruhig nach: Hier liegt kein Porzellan darunter, sondern die fest verschlossene Papiertüte mit dem roten Siegel für unterwegs.",
+          "pt": "Pode conferir: aqui não há porcelana embaixo, mas sim o saquinho de papel bem fechado com o selo vermelho para levar no caminho."
+        }
+      }
+    },
+    {
+      "id": "embrulho-servir",
+      "title": "Bestellung · Bäckerei Hug",
+      "subtitle": "Frisch aus der Backstube",
+      "featureLabel": "embrulho para servir ali (zum Hieressen)",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Embrulho para servir ali: pratinho de porcelana branco com guardanapo dobrado sob o papel manteiga aberto na mesa",
+        "background": "#f7efe0",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f7efe0", "stroke": "#8b6343", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 14, "y": 92, "width": 152, "height": 16, "rx": 3, "fill": "#dcc6a4" } },
+          { "kind": "ellipse", "attrs": { "cx": 90, "cy": 84, "rx": 58, "ry": 15, "fill": "#ffffff", "stroke": "#4b6b8a", "stroke-width": 2.4 } },
+          { "kind": "ellipse", "attrs": { "cx": 90, "cy": 83, "rx": 42, "ry": 9, "fill": "#f1f6fa", "stroke": "#8aa5be", "stroke-width": 1.4 } },
+          { "kind": "polygon", "attrs": { "points": "116,74 146,84 124,95 104,84", "fill": "#d8e6f2", "stroke": "#4b6b8a", "stroke-width": 1.6 } },
+          { "kind": "polygon", "attrs": { "points": "52,78 64,54 116,54 128,78", "fill": "#efe3cc", "stroke": "#8b6343", "stroke-width": 1.8 } },
+          { "kind": "ellipse", "attrs": { "cx": 90, "cy": 60, "rx": 24, "ry": 13, "fill": "#c57d38", "stroke": "#6d4119", "stroke-width": 2 } },
+          { "kind": "path", "attrs": { "d": "M76 58 Q90 48 104 58", "fill": "none", "stroke": "#f5deb3", "stroke-width": 2.2 } },
+          { "kind": "path", "attrs": { "d": "M82 36 Q78 29 82 22 M96 34 Q92 27 96 20", "fill": "none", "stroke": "#9c7c5c", "stroke-width": 1.8, "stroke-linecap": "round" } }
+        ]
+      },
+      "caption": {
+        "text": "Etikett: zum Hieressen — auf dem Teller mit Serviette.",
+        "pt": "Etiqueta: para servir aqui — no pratinho com guardanapo."
+      },
+      "description": {
+        "text": "Das helle Backpapier ist oben locker aufgeklappt und ruht direkt auf einem weißen Porzellanteller mit gefalteter Serviette für den Tisch.",
+        "pt": "O papel manteiga claro está aberto de leve em cima e apoia-se diretamente num pratinho de porcelana branco com guardanapo dobrado para a mesa."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Schau mal: ein weißer Teller mit Serviette — zum Hieressen!",
+          "pt": "Olhe: um pratinho branco com guardanapo — para comer aqui!"
+        },
+        "A2": {
+          "text": "Sehen Sie unter dem Papier? Das Gebäck liegt auf einem Teller mit Serviette — das ist zum Hieressen.",
+          "pt": "Vê sob o papel? Os pães estão num pratinho com guardanapo — este é para comer aqui."
+        },
+        "B1": {
+          "text": "Wenn man das Papier leicht anhebt, spürt man sofort den Porzellanteller und die gefaltete Serviette darunter — gedacht zum direkten Servieren hier.",
+          "pt": "Levantando de leve o papel, percebe-se logo o prato de porcelana e o guardanapo dobrado embaixo — preparado para servir diretamente aqui."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "pedido-levar",
+      "correctOptionId": "embrulho-levar",
+      "summary": "Encomenda para levar (zum Mitnehmen) no saquinho dobrado e lacrado.",
+      "clue": {
+        "A1": {
+          "speaker": "Frau Hug",
+          "heading": "Bestellzettel · Bäckerei Hug",
+          "lines": [
+            {
+              "text": "Hallo! Hier ist der Bestellzettel für den nächsten Kunden.",
+              "pt": "Olá! Aqui está a comanda para o próximo cliente."
+            },
+            {
+              "text": "Er hat es eilig: Die Bestellung ist zum Mitnehmen, in der zugeklebten Papiertüte.",
+              "pt": "Ele está com pressa: o pedido é para levar, no saquinho de papel lacrado."
+            },
+            {
+              "text": "Nicht auf dem Teller — bitte das Paket zum Mitnehmen!",
+              "pt": "Não no pratinho — por favor, o embrulho para levar!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Frau Hug",
+          "heading": "Bestellzettel an der Theke",
+          "lines": [
+            {
+              "text": "Guten Morgen! Auf der Theke liegen zwei fast gleiche Pakete aus der Backstube.",
+              "pt": "Bom dia! No balcão há dois embrulhos quase iguais que saíram do forno."
+            },
+            {
+              "text": "Auf diesem Bestellzettel steht: zum Mitnehmen — der Gast läuft gleich zum Bahnhof und braucht die zugeklebte Papiertüte.",
+              "pt": "Nesta comanda está escrito: para levar — o cliente vai logo para a estação e precisa do saquinho de papel lacrado."
+            },
+            {
+              "text": "Prüfen Sie kurz die Pakete, damit nichts auf dem Teller landet.",
+              "pt": "Confira rapidamente os embrulhos para nada ir no pratinho."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Frau Hug",
+          "heading": "Bestellzettel · Bäckerei Hug",
+          "lines": [
+            {
+              "text": "Auf unserer Theke stehen zwei fast identische Pakete mit demselben Schild, doch sie sind für ganz unterschiedliche Gäste gedacht.",
+              "pt": "No nosso balcão há dois embrulhos quase idênticos com a mesma etiqueta externa, mas foram pensados para clientes bem diferentes."
+            },
+            {
+              "text": "Laut diesem Bestellzettel möchte der Kunde das Gebäck ausdrücklich zum Mitnehmen — fest verschlossen für den Weg zum Bahnhof, nicht zum Servieren am Tisch.",
+              "pt": "Segundo esta comanda, o cliente quer os pães expressamente para levar — bem fechados para o caminho até a estação, não para servir na mesa."
+            },
+            {
+              "text": "Schauen Sie sich die beiden Pakete vor der Übergabe kurz genauer an, damit es keine Verwechslung gibt.",
+              "pt": "Olhe os dois embrulhos mais de perto antes de entregar para não haver engano."
+            }
+          ]
+        }
+      },
+      "counterIntro": {
+        "A1": {
+          "speaker": "Frau Hug",
+          "lines": [
+            {
+              "text": "Hier stehen zwei Pakete: Bestellung · Bäckerei Hug.",
+              "pt": "Aqui estão dois embrulhos: Encomenda · Bäckerei Hug."
+            },
+            {
+              "text": "Sie sehen fast gleich aus. Welches Paket nehmen wir?",
+              "pt": "Eles parecem quase iguais. Qual embrulho vamos entregar?"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Frau Hug",
+          "lines": [
+            {
+              "text": "Beide Pakete tragen außen das gleiche Schild: Bestellung · Bäckerei Hug.",
+              "pt": "Ambos os embrulhos trazem por fora o mesmo rótulo: Encomenda · Bäckerei Hug."
+            },
+            {
+              "text": "Möchten Sie die Pakete näher ansehen oder direkt entscheiden?",
+              "pt": "Quer olhar os embrulhos de perto ou decidir diretamente?"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Frau Hug",
+          "lines": [
+            {
+              "text": "Von oben sehen beide Pakete zum Verwechseln ähnlich aus, weil dasselbe Schild darauf klebt.",
+              "pt": "De cima, os dois embrulhos são fáceis de confundir porque trazem o mesmo rótulo colado."
+            },
+            {
+              "text": "Sie können jedes Paket kurz von nahem prüfen, noch einmal auf den Bestellzettel schauen oder sofort eines übergeben.",
+              "pt": "Você pode examinar cada embrulho de perto, dar mais uma olhada na comanda ou entregar um deles agora mesmo."
+            }
+          ]
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Moment! Unter diesem Papier ist ein Teller mit Serviette — das ist zum Hieressen, nicht zum Mitnehmen! Wollen wir tauschen?",
+          "pt": "Um momento! Embaixo deste papel há um pratinho com guardanapo — este é para comer aqui, não para levar! Vamos trocar?"
+        },
+        "A2": {
+          "text": "Halt, spüren Sie den Teller und die Serviette unter dem Papier? Dieses Paket ist zum Hieressen, aber der Bestellzettel sagt zum Mitnehmen. Nehmen wir das andere!",
+          "pt": "Espere, sente o pratinho e o guardanapo embaixo do papel? Este embrulho é para comer aqui, mas a comanda diz para levar. Vamos pegar o outro!"
+        },
+        "B1": {
+          "text": "Einen Augenblick — unter dem offenen Backpapier liegt ein Porzellanteller mit Serviette zum Hieressen, während der Bestellzettel ausdrücklich das verschlossene Paket zum Mitnehmen verlangt. Tauschen wir schnell!",
+          "pt": "Um instante — embaixo do papel manteiga aberto há um prato de porcelana com guardanapo para servir aqui, enquanto a comanda pede expressamente o embrulho fechado para levar. Vamos trocar depressa!"
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Genau! Das ist die zugeklebte Papiertüte zum Mitnehmen!",
+          "pt": "Exato! Esse é o saquinho de papel lacrado para levar!"
+        },
+        "A2": {
+          "text": "Perfekt erkannt: die umgefaltete, zugeklebte Papiertüte zum Mitnehmen! Der Gast erreicht seinen Zug pünktlich.",
+          "pt": "Perfeitamente reconhecido: o saquinho de papel dobrado e lacrado para levar! O cliente pega o trem na hora."
+        },
+        "B1": {
+          "text": "Ganz genau: die doppelt umgefaltete Papiertüte mit dem roten Siegel zum Mitnehmen! So bleibt das Gebäck bis zum Bahnhof warm.",
+          "pt": "Exatamente: o saquinho dobrado duas vezes com o selo vermelho para levar! Assim os pães chegam quentinhos à estação."
+        }
+      },
+      "returnScene": {
+        "A1": {
+          "speaker": "Frau Hug",
+          "firstTry": [
+            {
+              "text": "Super! Sofort das richtige Paket zum Mitnehmen gewählt!",
+              "pt": "Ótimo! Escolheu de primeira o embrulho certo para levar!"
+            },
+            {
+              "text": "Danke für die Hilfe! Hier ist eine Stempelkarte der Bäckerei Hug für Sie.",
+              "pt": "Obrigada pela ajuda! Aqui está um cartão-fidelidade da Bäckerei Hug para você."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Gut gemacht! Erst war es der Teller, aber Sie haben rechtzeitig getauscht.",
+              "pt": "Muito bem! Primeiro era o pratinho, mas você trocou a tempo."
+            },
+            {
+              "text": "Jetzt hat der Kunde seine Papiertüte zum Mitnehmen! Danke!",
+              "pt": "Agora o cliente está com o saquinho para levar! Obrigada!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Frau Hug",
+          "firstTry": [
+            {
+              "text": "Wunderbar! Sie haben den Bestellzettel genau gelesen und gleich die zugeklebte Papiertüte zum Mitnehmen gegriffen.",
+              "pt": "Maravilha! Você leu a comanda direitinho e pegou logo o saquinho de papel lacrado para levar."
+            },
+            {
+              "text": "Als Dankeschön bekommen Sie unsere kleine Stempelkarte der Bäckerei Hug.",
+              "pt": "Como agradecimento, você ganha nosso cartão-fidelidade da Bäckerei Hug."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Gut, dass wir den Teller noch bemerkt und getauscht haben — am Bahnhof wäre Porzellan unpraktisch gewesen!",
+              "pt": "Que bom que notamos o pratinho e trocamos a tempo — na estação um prato de porcelana seria bem pouco prático!"
+            },
+            {
+              "text": "Mit der Papiertüte zum Mitnehmen ist alles bestens. Vielen Dank!",
+              "pt": "Com o saquinho para levar ficou tudo ótimo. Muito obrigada!"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Frau Hug",
+          "firstTry": [
+            {
+              "text": "Ausgezeichnet! Schon beim ersten Griff haben Sie das versiegelte Paket zum Mitnehmen vom Tellerpaket unterschieden — der Gast ist zufrieden zum Bahnhof geeilt.",
+              "pt": "Excelente! Já na primeira tentativa você diferenciou o embrulho lacrado para levar do pedido no prato — o cliente seguiu satisfeito para a estação."
+            },
+            {
+              "text": "Nehmen Sie gern unsere Stempelkarte der Bäckerei Hug als kleines Dankeschön mit.",
+              "pt": "Leve com carinho nosso cartão-fidelidade da Bäckerei Hug como pequeno agradecimento."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Beim ersten Versuch hatten Sie zwar das Tellerpaket erwischt, aber durch das genaue Prüfen und den Tausch ging doch noch die verschlossene Papiertüte raus.",
+              "pt": "Na primeira tentativa você pegou o embrulho do prato, mas conferindo o detalhe e trocando a tempo acabou saindo o saquinho fechado certo."
+            },
+            {
+              "text": "Vielen Dank für Ihre Hilfe an der Theke!",
+              "pt": "Muito obrigada pela sua ajuda no balcão!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pedido-servir",
+      "correctOptionId": "embrulho-servir",
+      "summary": "Encomenda para servir ali (zum Hieressen) no pratinho com guardanapo.",
+      "clue": {
+        "A1": {
+          "speaker": "Frau Hug",
+          "heading": "Bestellzettel · Bäckerei Hug",
+          "lines": [
+            {
+              "text": "Hallo! Hier ist der Bestellzettel für unsere Stammkundin am Tisch.",
+              "pt": "Olá! Aqui está a comanda para nossa cliente frequente na mesa."
+            },
+            {
+              "text": "Sie bleibt heute hier: Die Bestellung ist zum Hieressen, auf dem Teller mit Serviette.",
+              "pt": "Ela vai ficar aqui hoje: o pedido é para comer aqui, no pratinho com guardanapo."
+            },
+            {
+              "text": "Nicht in der Papiertüte — bitte das Paket zum Hieressen!",
+              "pt": "Não no saquinho de papel — por favor, o embrulho para servir aqui!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Frau Hug",
+          "heading": "Bestellzettel an der Theke",
+          "lines": [
+            {
+              "text": "Guten Morgen! Auf der Theke warten zwei fast gleiche Pakete aus der Backstube.",
+              "pt": "Bom dia! No balcão aguardam dois embrulhos quase iguais que saíram do forno."
+            },
+            {
+              "text": "Diesmal steht auf dem Bestellzettel: zum Hieressen — die Kundin trinkt ihren Kaffee am Tisch und bekommt den Teller mit Serviette.",
+              "pt": "Desta vez está escrito na comanda: para comer aqui — a cliente toma seu café na mesa e recebe o pratinho com guardanapo."
+            },
+            {
+              "text": "Schauen Sie kurz nach, damit sie nicht die zugeklebte Papiertüte bekommt.",
+              "pt": "Dê uma olhada rápida para ela não receber o saquinho de papel lacrado."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Frau Hug",
+          "heading": "Bestellzettel · Bäckerei Hug",
+          "lines": [
+            {
+              "text": "Auf der Theke liegen wieder zwei äußerlich kaum unterscheidbare Pakete mit demselben Schild der Bäckerei.",
+              "pt": "No balcão há novamente dois embrulhos quase indistinguíveis por fora com o mesmo rótulo da padaria."
+            },
+            {
+              "text": "Auf diesem Bestellzettel ist diesmal eindeutig zum Hieressen vermerkt — unsere Nachbarin möchte das Gebäck direkt am Tisch genießen, nicht in einer zugeklebten Tüte für unterwegs.",
+              "pt": "Nesta comanda está anotado claramente desta vez para servir aqui — nossa vizinha quer saborear os pães diretamente na mesa, não num saquinho lacrado para viagem."
+            },
+            {
+              "text": "Prüfen Sie am besten kurz die beiden Pakete, bevor Sie eines an den Tisch bringen.",
+              "pt": "O melhor é conferir rapidamente os dois embrulhos antes de levar um deles à mesa."
+            }
+          ]
+        }
+      },
+      "counterIntro": {
+        "A1": {
+          "speaker": "Frau Hug",
+          "lines": [
+            {
+              "text": "Hier stehen zwei Pakete: Bestellung · Bäckerei Hug.",
+              "pt": "Aqui estão dois embrulhos: Encomenda · Bäckerei Hug."
+            },
+            {
+              "text": "Sie sehen fast gleich aus. Welches Paket nehmen wir?",
+              "pt": "Eles parecem quase iguais. Qual embrulho vamos entregar?"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Frau Hug",
+          "lines": [
+            {
+              "text": "Beide Pakete tragen außen das gleiche Schild: Bestellung · Bäckerei Hug.",
+              "pt": "Ambos os embrulhos trazem por fora o mesmo rótulo: Encomenda · Bäckerei Hug."
+            },
+            {
+              "text": "Möchten Sie die Pakete näher ansehen oder direkt entscheiden?",
+              "pt": "Quer olhar os embrulhos de perto ou decidir diretamente?"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Frau Hug",
+          "lines": [
+            {
+              "text": "Von oben sehen beide Pakete zum Verwechseln ähnlich aus, weil dasselbe Schild darauf klebt.",
+              "pt": "De cima, os dois embrulhos são fáceis de confundir porque trazem o mesmo rótulo colado."
+            },
+            {
+              "text": "Sie können jedes Paket kurz von nahem prüfen, noch einmal auf den Bestellzettel schauen oder sofort eines übergeben.",
+              "pt": "Você pode examinar cada embrulho de perto, dar mais uma olhada na comanda ou entregar um deles agora mesmo."
+            }
+          ]
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Moment! Das ist die zugeklebte Papiertüte zum Mitnehmen, nicht der Teller mit Serviette zum Hieressen! Wollen wir tauschen?",
+          "pt": "Um momento! Esse é o saquinho de papel lacrado para levar, não o pratinho com guardanapo para comer aqui! Vamos trocar?"
+        },
+        "A2": {
+          "text": "Halt, schauen Sie auf das rote Siegel oben: Das ist die zugeklebte Papiertüte zum Mitnehmen, aber auf dem Bestellzettel steht zum Hieressen. Tauschen wir!",
+          "pt": "Espere, olhe o selo vermelho em cima: esse é o saquinho de papel lacrado para levar, mas na comanda está escrito para comer aqui. Vamos trocar!"
+        },
+        "B1": {
+          "text": "Einen Augenblick — das ist die doppelt umgefaltete Papiertüte mit dem roten Siegel zum Mitnehmen, obwohl die Kundin am Tisch ausdrücklich zum Hieressen auf dem Porzellanteller bestellt hat. Tauschen wir schnell!",
+          "pt": "Um instante — esse é o saquinho dobrado duas vezes com o selo vermelho para levar, embora a cliente na mesa tenha pedido expressamente para servir aqui no prato de porcelana. Vamos trocar depressa!"
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Genau! Das ist der weiße Teller mit Serviette zum Hieressen!",
+          "pt": "Exato! Esse é o pratinho branco com guardanapo para servir aqui!"
+        },
+        "A2": {
+          "text": "Sehr gut erkannt: das offene Backpapier auf dem Teller mit Serviette zum Hieressen! Das servieren wir sofort am Tisch.",
+          "pt": "Muito bem reconhecido: o papel manteiga aberto no pratinho com guardanapo para comer aqui! Vamos servir já na mesa."
+        },
+        "B1": {
+          "text": "Volltreffer: der weiße Porzellanteller mit gefalteter Serviette unter dem lockeren Backpapier — perfekt zum Hieressen am Tisch!",
+          "pt": "Na mosca: o prato de porcelana branco com guardanapo dobrado sob o papel manteiga solto — perfeito para servir aqui na mesa!"
+        }
+      },
+      "returnScene": {
+        "A1": {
+          "speaker": "Frau Hug",
+          "firstTry": [
+            {
+              "text": "Super! Sofort den Teller zum Hieressen gebracht!",
+              "pt": "Ótimo! Trouxe de primeira o pratinho para comer aqui!"
+            },
+            {
+              "text": "Danke für die Hilfe! Hier ist eine Stempelkarte der Bäckerei Hug für Sie.",
+              "pt": "Obrigada pela ajuda! Aqui está um cartão-fidelidade da Bäckerei Hug para você."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Gut gemacht! Erst war es die Papiertüte, aber Sie haben rechtzeitig getauscht.",
+              "pt": "Muito bem! Primeiro era o saquinho de papel, mas você trocou a tempo."
+            },
+            {
+              "text": "Jetzt steht der Teller mit Serviette auf dem Tisch! Danke!",
+              "pt": "Agora o pratinho com guardanapo está na mesa! Obrigada!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Frau Hug",
+          "firstTry": [
+            {
+              "text": "Wunderbar! Sie haben den Bestellzettel genau verstanden und sofort das Paket auf dem Teller zum Hieressen gebracht.",
+              "pt": "Maravilha! Você entendeu a comanda direitinho e trouxe logo o embrulho no pratinho para comer aqui."
+            },
+            {
+              "text": "Hier ist unsere Stempelkarte der Bäckerei Hug als Dankeschön!",
+              "pt": "Aqui está nosso cartão-fidelidade da Bäckerei Hug como agradecimento!"
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Zum Glück haben wir die zugeklebte Papiertüte noch rechtzeitig gegen den Teller mit Serviette getauscht!",
+              "pt": "Ainda bem que trocamos a tempo o saquinho lacrado pelo pratinho com guardanapo!"
+            },
+            {
+              "text": "Unsere Kundin genießt ihr Frühstück am Tisch. Vielen Dank!",
+              "pt": "Nossa cliente está aproveitando o café da manhã na mesa. Muito obrigada!"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Frau Hug",
+          "firstTry": [
+            {
+              "text": "Hervorragend! Ohne Umweg haben Sie das Tellerpaket mit Serviette zum Hieressen erkannt — unsere Stammkundin hat sich sehr gefreut.",
+              "pt": "Excelente! Sem rodeios você reconheceu o embrulho no prato com guardanapo para servir aqui — nossa cliente frequente ficou muito feliz."
+            },
+            {
+              "text": "Nehmen Sie unsere Stempelkarte der Bäckerei Hug als herzliches Dankeschön mit.",
+              "pt": "Leve nosso cartão-fidelidade da Bäckerei Hug como sincero agradecimento."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Zuerst hatten Sie nach der versiegelten Papiertüte gegriffen, doch durch das Nachprüfen und Tauschen landete der richtige Porzellanteller auf dem Tisch.",
+              "pt": "Primeiro você pegou o saquinho de papel lacrado, mas conferindo o detalhe e trocando acabou chegando o prato de porcelana certo à mesa."
+            },
+            {
+              "text": "Herzlichen Dank für Ihre Aufmerksamkeit an der Theke!",
+              "pt": "Muito obrigada pela sua atenção no balcão!"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "lexicon": {
+    "de": [
+      { "de": "die Bestellung", "pt": "a encomenda / o pedido", "re": "Bestellung|Bestellungen" },
+      { "de": "der Bestellzettel", "pt": "a comanda / o bilhete do pedido", "re": "Bestellzettel|Zettel" },
+      { "de": "das Paket", "pt": "o embrulho / o pacote", "re": "Pakete?|Tellerpaket|Umschlag" },
+      { "de": "zum Mitnehmen", "pt": "para levar", "re": "zum Mitnehmen" },
+      { "de": "zum Hieressen", "pt": "para comer aqui / para servir ali", "re": "zum Hieressen" },
+      { "de": "die Papiertüte", "pt": "o saquinho de papel", "re": "Papiertüte|Tüte" },
+      { "de": "der Teller", "pt": "o prato / o pratinho", "re": "Porzellanteller|Teller" },
+      { "de": "die Serviette", "pt": "o guardanapo", "re": "Serviette" },
+      { "de": "das Siegel", "pt": "o selo / lacre", "re": "Siegel|versiegelte|zugeklebte?|verschlossene?" },
+      { "de": "das Gebäck", "pt": "os pães / assados", "re": "Gebäck" },
+      { "de": "die Theke", "pt": "o balcão", "re": "Theke" },
+      { "de": "tauschen", "pt": "trocar", "re": "tauschen|getauscht|Tauschen|Tausch" }
+    ]
+  },
+  "actions": {
+    "inspectPrompt": {
+      "A1": { "text": "Darf ich das Paket näher sehen?", "pt": "Posso ver o embrulho de perto?" },
+      "A2": { "text": "Kann ich das Paket kurz genauer ansehen?", "pt": "Posso olhar o embrulho mais de perto?" },
+      "B1": { "text": "Würden Sie mir das Paket kurz von nahem zeigen?", "pt": "A senhora poderia me mostrar o embrulho de perto?" }
+    },
+    "consultClueLabel": "Consultar o bilhete da encomenda",
+    "guessChooseLabel": "Entregar este embrulho",
+    "confirmChooseLabel": "Confirmar este embrulho",
+    "swapHint": "Você pode pedir para ver cada embrulho de perto ou consultar o bilhete antes de trocar.",
+    "returnActionLabel": "Concluir a entrega com Frau Hug"
+  },
+  "clueReward": {
+    "reward": { "xp": 10, "item": "bestellzettel-hug" },
+    "flags": ["hug-encomenda:pista"],
+    "alreadyRewardedIfFlag": "hug-encomenda:pista"
+  },
+  "counterReward": {
+    "reward": { "xp": 15, "stat": { "cultura": 1 } },
+    "flags": ["hug-encomenda:entregue"],
+    "alreadyRewardedIfFlag": "hug-encomenda:entregue"
+  },
+  "returnReward": {
+    "reward": { "xp": 25, "item": "stempelkarte-hug", "friend": "Frau Hug" },
+    "flags": ["hug-encomenda:concluida"],
+    "alreadyRewardedIfFlag": "hug-encomenda:concluida"
+  }
+}
