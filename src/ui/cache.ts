@@ -1,4 +1,4 @@
-// A raiz pertence ao app antigo: somente escopos do jogo podem ser desregistrados.
+// O escopo da raiz era do app antigo (hoje em /antigo; ver deploy/raiz-sw.js): somente escopos do jogo podem ser desregistrados.
 export function isGameWorkerScope(scope: string): boolean {
   try {
     const path = new URL(scope).pathname

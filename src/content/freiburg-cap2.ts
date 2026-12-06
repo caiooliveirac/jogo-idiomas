@@ -57,13 +57,13 @@ const A1: Dialog = {
       { de: 'Wer sitzt am Stammtisch?', pt: 'Quem senta no Stammtisch?', ok: true, info: true, set: ['segredo:vogt'],
         reply: [{ who: 'seidel', de: 'Herr Meier, Herr Brandt und Herr Vogt, Lenas Opa.', pt: 'O Herr Meier, o Herr Brandt e o Herr Vogt, avô da Lena.' }] },
       { de: 'Ich komme zum Stammtisch.', pt: 'Venho para o Stammtisch.', if: ['stammtisch:convite', 'dia:qui'], ok: true, producoes: ['Herr Meier hat mich eingeladen.', 'Ist hier noch frei?'],
-        set: ['stammtisch:dabei'], effect: 'fechar', reward: { xp: 20, friend: 'Martina Seidel' }, rewardOnce: 'stammtisch:xp',
+        set: ['stammtisch:dabei', 'segredo:vogt'], effect: 'fechar', reward: { xp: 20, friend: 'Martina Seidel' }, rewardOnce: 'stammtisch:xp',
         reply: [
           { who: 'meier', de: 'Da sind Sie ja! Setzen Sie sich!', pt: 'Aí está você! Sente-se!' },
           { who: 'seidel', de: 'Herr Vogt erzählt wieder von der Walz.', pt: 'O Herr Vogt está contando de novo da Walz.' },
         ] },
       { de: 'Einen Saft, bitte.', pt: 'Um suco, por favor.', ok: true, cost: 200, producoes: ['Ich hätte gern einen Saft.'], effect: 'fechar',
-        reply: [{ who: 'seidel', de: 'Zwei Euro. Bitte schön!', pt: 'Dois euros. Aqui está!' }] },
+        reply: [{ who: 'seidel', de: 'Zwei Euro. Prost!', pt: 'Dois euros. Aqui está!' }] },
     ],
   },
   joris_c2: {
@@ -181,13 +181,13 @@ const A2: Dialog = {
       { de: 'Wer sitzt am Stammtisch?', pt: 'Quem senta no Stammtisch?', ok: true, info: true, set: ['segredo:vogt'],
         reply: [{ who: 'seidel', de: 'Herr Meier, Herr Brandt und Herr Vogt, der Opa von Lena.', pt: 'O Herr Meier, o Herr Brandt e o Herr Vogt, avô da Lena.' }] },
       { de: 'Herr Meier hat mich eingeladen.', pt: 'O Herr Meier me convidou.', if: ['stammtisch:convite', 'dia:qui'], ok: true, producoes: ['Ich komme zum Stammtisch.', 'Ist hier noch frei?'],
-        set: ['stammtisch:dabei'], effect: 'fechar', reward: { xp: 20, friend: 'Martina Seidel' }, rewardOnce: 'stammtisch:xp',
+        set: ['stammtisch:dabei', 'segredo:vogt'], effect: 'fechar', reward: { xp: 20, friend: 'Martina Seidel' }, rewardOnce: 'stammtisch:xp',
         reply: [
           { who: 'meier', de: 'Da sind Sie ja! Setzen Sie sich zu uns!', pt: 'Aí está você! Sente-se conosco!' },
           { who: 'seidel', de: 'Herr Vogt erzählt gerade wieder von seiner Walz.', pt: 'O Herr Vogt está contando de novo da Walz dele.' },
         ] },
       { de: 'Ich hätte gern einen Saft.', pt: 'Eu queria um suco.', ok: true, cost: 200, producoes: ['Einen Saft, bitte.'], effect: 'fechar',
-        reply: [{ who: 'seidel', de: 'Gern. Zwei Euro, bitte. Bitte schön!', pt: 'Claro. Dois euros, por favor. Aqui está!' }] },
+        reply: [{ who: 'seidel', de: 'Gern. Zwei Euro, bitte. Prost!', pt: 'Claro. Dois euros, por favor. Aqui está!' }] },
     ],
   },
   joris_c2: {
@@ -304,13 +304,13 @@ const B1: Dialog = {
       { de: 'Wer sitzt eigentlich am Stammtisch?', pt: 'Quem senta no Stammtisch, afinal?', ok: true, info: true, set: ['segredo:vogt'],
         reply: [{ who: 'seidel', de: 'Herr Meier, Herr Brandt und Herr Vogt, der Opa von Lena.', pt: 'O Herr Meier, o Herr Brandt do antiquário e o Herr Vogt, avô da Lena.' }] },
       { de: 'Herr Meier hat mich zum Stammtisch eingeladen.', pt: 'O Herr Meier me convidou para o Stammtisch.', if: ['stammtisch:convite', 'dia:qui'], ok: true, producoes: ['Ist hier noch frei?', 'Darf ich mich dazusetzen?'],
-        set: ['stammtisch:dabei'], effect: 'fechar', reward: { xp: 20, friend: 'Martina Seidel' }, rewardOnce: 'stammtisch:xp',
+        set: ['stammtisch:dabei', 'segredo:vogt'], effect: 'fechar', reward: { xp: 20, friend: 'Martina Seidel' }, rewardOnce: 'stammtisch:xp',
         reply: [
           { who: 'meier', de: 'Da sind Sie ja! Setzen Sie sich, wir haben einen Platz frei.', pt: 'Aí está você! Sente-se, temos um lugar livre.' },
           { who: 'seidel', de: 'Herr Vogt erzählt gerade, wie er mit dem Opa von Herrn Meier auf der Walz war.', pt: 'O Herr Vogt está contando como fez a Walz com o avô do Herr Meier.' },
         ] },
       { de: 'Ich hätte gern einen Saft.', pt: 'Eu queria um suco.', ok: true, cost: 200, producoes: ['Einen Saft, bitte.'], effect: 'fechar',
-        reply: [{ who: 'seidel', de: 'Kommt sofort. Zwei Euro, bitte. Bitte schön!', pt: 'Já vem. Dois euros, por favor. Aqui está!' }] },
+        reply: [{ who: 'seidel', de: 'Kommt sofort. Zwei Euro, bitte. Prost!', pt: 'Já vem. Dois euros, por favor. Aqui está!' }] },
     ],
   },
   joris_c2: {

@@ -4,6 +4,7 @@
 import { LEVELS, type Level, type Word } from './types.ts'
 import { normalizeHero, type Hero } from './rpg.ts'
 import type { Lex } from './lexicon.ts'
+import { normalizeInteriorsMap, type SavedCityInteriors } from './interiores.ts'
 import {
   cloneVocabStore, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
   normalizeVocabStore, normalizeTerm, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
@@ -310,6 +311,12 @@ export interface SavedState {
   orders?: Record<string, OrderProgress>
   /** Progresso de desafios declarativos de descoberta de informação (save v3). */
   discoveries?: Record<string, DiscoveryProgress>
+  /** Estado persistido de interiores por cidade (sessão ativa, visitados e fixtures inspecionadas). */
+  interiors?: Record<string, SavedCityInteriors>
+  /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
+  relogio?: number
+  /** Instante real em que a última sessão foi salva (boas-vindas depois de sumir). */
+  ultimaSessao?: number
 }
 
 export interface SaveInput {
@@ -327,6 +334,11 @@ export interface SaveInput {
   diary?: { v: 1; entries: unknown[] }
   orders?: Record<string, OrderProgress>
   discoveries?: Record<string, DiscoveryProgress>
+  interiors?: Record<string, SavedCityInteriors>
+  /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
+  relogio?: number
+  /** Instante real em que a última sessão foi salva (boas-vindas depois de sumir). */
+  ultimaSessao?: number
 }
 
 export interface MigrateOptions {
@@ -1102,8 +1114,21 @@ export function saveV(input: SaveInput): string {
     ...diaryField(input.diary),
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
     ...(Object.keys(discoveries).length > 0 ? { discoveries } : {}),
+    ...interiorsField(input.interiors),
+    ...relogioField(input.relogio),
+    ...(Number.isFinite(Number(input.ultimaSessao)) && Number(input.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(input.ultimaSessao)) } : {}),
   }
   return JSON.stringify(payload)
+}
+
+function relogioField(raw: unknown): Pick<SavedState, 'relogio'> {
+  const n = Number(raw)
+  return raw !== undefined && Number.isFinite(n) && n > 0 ? { relogio: Math.round(n) } : {}
+}
+
+function interiorsField(raw: unknown): Pick<SavedState, 'interiors'> {
+  const interiors = normalizeInteriorsMap(raw)
+  return Object.keys(interiors).length > 0 ? { interiors } : {}
 }
 
 function diaryField(raw: unknown): Pick<SavedState, 'diary'> {
@@ -1177,6 +1202,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
   const discoveries = normalizeDiscoveriesMap(obj.discoveries)
   const discoveriesField = Object.keys(discoveries).length > 0 ? { discoveries } : {}
+  const persistedInteriorsField = { ...interiorsField(obj.interiors), ...relogioField(obj.relogio), ...(Number.isFinite(Number(obj.ultimaSessao)) && Number(obj.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(obj.ultimaSessao)) } : {}) }
 
   if (version < 2) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos
@@ -1235,7 +1261,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField, ...discoveriesField }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField, ...discoveriesField, ...persistedInteriorsField }
   }
 
   const vocab = obj.vocab
@@ -1244,5 +1270,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField, ...discoveriesField }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField, ...discoveriesField, ...persistedInteriorsField }
 }

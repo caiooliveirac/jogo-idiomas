@@ -23,6 +23,8 @@ export interface EstadoAcao {
   pedal: EstadoPedal | null
   /** onde a bicicleta ficou estacionada (ela não some: fica no descanso até o herói voltar) */
   estacionada: { pos: Vec; rumo: number } | null
+  /** sentado num banco (src/core/assentos.ts): onde, para onde olha e onde fica de pé ao levantar */
+  sentado: { pos: Vec; altura: number; rumo: number; pes: Vec; levantar: Vec } | null
 }
 
 export const acoes = {
@@ -36,12 +38,13 @@ export const acoes = {
 } as const
 
 export function novaAcao(): EstadoAcao {
-  return { atual: null, desde: 0, correndo: false, bicicleta: false, estiloAndar: 0, livreEm: 0, dur: 0, pedal: null, estacionada: null }
+  return { atual: null, desde: 0, correndo: false, bicicleta: false, estiloAndar: 0, livreEm: 0, dur: 0, pedal: null, estacionada: null, sentado: null }
 }
 
 /** Tenta começar uma ação; devolve false se outra estiver em curso ou se não cabe (ex.: rolar de bicicleta). */
 export function iniciarAcao(e: EstadoAcao, acao: Acao, t: number, gesto?: string, dur?: number): boolean {
   if (e.atual && e.atual !== 'gesto') return false
+  if (e.sentado && acao !== 'gesto') return false
   if (t < e.livreEm) return false
   if (e.bicicleta && acao !== 'gesto') return false
   if (acao === 'gesto' && e.bicicleta) return false
@@ -50,9 +53,18 @@ export function iniciarAcao(e: EstadoAcao, acao: Acao, t: number, gesto?: string
   return true
 }
 
-/** Andar interrompe gesto (o jogador quer sair); pulo e rolagem vão até o fim. */
-export function moveu(e: EstadoAcao) {
+/** Andar interrompe gesto (o jogador quer sair); pulo e rolagem vão até o fim. Sentado, levanta (devolve onde ficar). */
+export function moveu(e: EstadoAcao): Vec | null {
   if (e.atual === 'gesto') { e.atual = null; e.gesto = undefined }
+  if (e.sentado) { const p = e.sentado.levantar; e.sentado = null; return p }
+  return null
+}
+
+/** Sentar: só a pé e sem outra ação. */
+export function sentar(e: EstadoAcao, lugar: NonNullable<EstadoAcao['sentado']>): boolean {
+  if (e.bicicleta || e.atual || e.sentado) return false
+  e.sentado = lugar
+  return true
 }
 
 /** Distância (m) até onde dá para montar na bicicleta estacionada. */

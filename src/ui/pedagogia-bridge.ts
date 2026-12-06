@@ -1,11 +1,13 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { DISCOVERIES } from '../content/descobertas/index.ts'
+import { agoraJogo } from '../core/tempo.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { discoveryChallengeId, discoveryRewardFlags, restoreDiscoveries, type DiscoveryDef } from '../core/descobertas.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
+import { captureCityInteriors, clearActiveCityInteriors, type SavedCityInteriors } from '../core/interiores.ts'
 import { destinations } from '../core/world.ts'
 import {
   migrate, saveV, sanitizeCityProgress, hasCityProgressData, normalizeDiscoveriesMap, normalizeOrdersMap,
@@ -17,6 +19,7 @@ import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
 export type { ChallengeDef, ChoiceReason, CityProgress, DiscoveryProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
+export type { SavedCityInteriors }
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -261,6 +264,16 @@ export function captureMemory(
   const discoveries = normalizeDiscoveriesMap(g.state.discoveries)
   if (Object.keys(discoveries).length > 0) mem.discoveries = discoveries
   else delete mem.discoveries
+  mem.relogio = agoraJogo(g.state)
+  mem.ultimaSessao = g.state.clockBase + Math.round(g.state.t * 1000)
+  const cityInteriors = captureCityInteriors(g)
+  if (cityInteriors) {
+    mem.interiors ??= {}
+    mem.interiors[cityKey] = cityInteriors
+  } else if (mem.interiors) {
+    delete mem.interiors[cityKey]
+    if (Object.keys(mem.interiors).length === 0) delete mem.interiors
+  }
 }
 
 /**
@@ -275,8 +288,9 @@ export function resetCityVisit(
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
   const previous = next.progresso[key]
+  const memoria = Object.values(world.cities).find(c => c.content.id === key)?.content.memoria ?? []
   const kept = [...new Set([
-    ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:')) ?? []),
+    ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:') || memoria.some(p => f.startsWith(p))) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
     ...discoveryRewardFlags(discoveriesCatalog, next.discoveries, key, previous?.flags),
   ])]
@@ -298,6 +312,12 @@ export function resetCityVisit(
     if (kept.length && next.world[key]) next.world[key].flags = kept
     else delete next.world[key]
     if (Object.keys(next.world).length === 0) delete next.world
+  }
+  if (next.interiors?.[key]) {
+    const keptInterior = clearActiveCityInteriors(next.interiors[key])
+    if (keptInterior) next.interiors[key] = keptInterior
+    else delete next.interiors[key]
+    if (Object.keys(next.interiors).length === 0) delete next.interiors
   }
   return next
 }

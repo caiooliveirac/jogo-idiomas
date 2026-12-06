@@ -13,6 +13,7 @@ description: Regras de dinâmica e motricidade de todo personagem do jogo de idi
 4. Ninguém fica parado sempre igual (`comportamento.test`); gesto nunca repete em seguida.
 5. Ação não empilha; andar corta gesto, não corta pulo; de bicicleta só pedala (`acao.test`).
 6. Pose por IK fecha: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão (`bicicleta.test`).
+8. Vida aditiva (`render/vivacidade.ts`: olhar, respiração, postura por `jeito`) volta à base se o mixer não reescreveu o osso (senão acumula); teste em `vivacidade.test`.
 7. "Rebolado" é número: `node scripts/andar.mjs <modelo> <pacotes> <clipes>` (bacia, giro de tronco, largura do passo). Andar padrão masculino tem tronco ≤ metade do Quick_Walk.
 
 **Teclas:** Shift correr · Espaço pular (se não há o que pegar) · R rolar · B bicicleta · T jeito de andar · 1–6 gestos. No toque: coluna de botões à direita.

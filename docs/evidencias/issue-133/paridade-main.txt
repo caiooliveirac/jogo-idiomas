@@ -1,0 +1,45 @@
+Nota: espaços finais nas linhas do diff são representados por ␠ (e tabs por ⇥).
+Modelos e pacotes conciliados:
+dae7350771c1b25c108ed72c79569797d6d7105caced58dc620d1864a426ea63  public/modelos/mia.glb
+d2e9e7c4e49232cc51243698e3586339b9f2d51261eb40a5892b177f48442269  public/modelos/yilmaz.glb
+6195983993c3e67a1fd9a56c87f9e0e1e9f10a3d9e33a577fc7f4d80fff7c8f0  public/modelos/lena.glb
+8a19d11c0b6e8b233da39e54af894511542d995318c952285ed8df383eaa314e  public/modelos/jonas_hoffmann.glb
+0167ad3f8d9385d2b94c012bec0d377b7c84c773cd164b767203a53e58832656  public/modelos/meier.glb
+3b47c0b24ffb0b1255766e83a594b85f50b4962da9c8dd6713195a551adf50d0  public/modelos/joris.glb
+1d41286f7ddef1b98491fcac5d8152089a3b224e547d1034eaf9fe9ab3dc2f80  public/modelos/anim/mulher.glb
+adea23c9afe48d31e5f726c5e0cd0b91637c37aab75e9c12de303f2efb406186  public/modelos/anim/hug.glb
+Diferenças de assets e testes de escala/elenco contra origin/main:
+parity exit=0
+Mudanças originais do mapa de Freiburg vs main:
+diff --git a/src/content/freiburg-mapa.ts b/src/content/freiburg-mapa.ts
+index 11cef2c..974d14e 100644
+--- a/src/content/freiburg-mapa.ts
++++ b/src/content/freiburg-mapa.ts
+@@ -2,6 +2,7 @@
+ // Inspiração: docs/research/freiburg-viva/01-cidade-osm-desempenho.md (catedral no meio,
+ // Kaufhaus vermelho ao sul, Kornhaus ao norte, Bächle rente às casas).
+ import type { MapData } from '../core/map.ts'
++import { freiburgInteriors } from './interiores.ts'
+␠
+ const ARENITO = '#b0563f', OCRE = '#d9a85b', CREME = '#e9dcc0', ROSA = '#d99a8a', VERDE = '#9fb48a', AZUL = '#9db3c8'
+ const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
+@@ -111,4 +112,5 @@ export const freiburgMapa: MapData = {
+     { text: '← Rathaus', at: { x: -45, z: 13.5 } },
+   ],
+   stations: [{ id: 'freiburg', at: { x: -47.25, z: 7.5 }, label: 'Hauptbahnhof' }],
++  interiors: freiburgInteriors,
+ }
+Histórico origin/main para #93/#119 (nenhum se ausente):
+nenhum módulo de descobertas na main
+Referência da missão 93 (somente inspeção, sem merge desse branch):
+daacdc913d9231ab43e8e86540f54e886e4c0efa
+ancestor mission/93 -> main=1
+Paridade na main definitiva (#137):
+f64b5150cedc4564155c4664994ddbbd827fd555
+parity final=0
+ec04d83c064283cd4dd03e1b47b163dc9c292d7cdb14328bbb11c3f15e1aa322  public/modelos/anim/acoes.glb
+docs/evidencias/issue-99/verificacao.md:3: trailing whitespace.
++Data: 2026-12-06␠␠
+docs/evidencias/issue-99/verificacao.md:4: trailing whitespace.
++Branch: `agente/99-integrar-ui-de-entrada-saida-fixtures-mi`␠␠
+diff-check=2

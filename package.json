@@ -17,7 +17,8 @@
     "inventario": "node scripts/inventario-legado.mjs",
     "consequencias": "node scripts/consequencias.mjs",
     "fatia": "node scripts/fatia.mjs",
-    "lexico": "node scripts/lexico.mjs"
+    "lexico": "node scripts/lexico.mjs",
+    "nitidez": "node scripts/nitidez.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
@@ -28,6 +29,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "n8ao": "^2.1.1",
     "three": "^0.187.0"
   }
 }

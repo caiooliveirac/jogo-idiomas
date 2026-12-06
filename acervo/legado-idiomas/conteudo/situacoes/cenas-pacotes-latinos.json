@@ -1,0 +1,2450 @@
+{
+ "LATIN_PACKS": [
+  {
+   "lang": "en",
+   "scene": "cozinha",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "window",
+     "lemma": "window"
+    },
+    "fridge": {
+     "w": "fridge",
+     "lemma": "fridge",
+     "forms": [
+      "refrigerator"
+     ]
+    },
+    "chair": {
+     "w": "chair",
+     "lemma": "chair"
+    },
+    "table": {
+     "w": "table",
+     "lemma": "table"
+    },
+    "lamp": {
+     "w": "lamp",
+     "lemma": "lamp"
+    },
+    "plate": {
+     "w": "plate",
+     "lemma": "plate"
+    },
+    "cup": {
+     "w": "cup",
+     "lemma": "cup"
+    },
+    "apple": {
+     "w": "apple",
+     "lemma": "apple"
+    },
+    "cat": {
+     "w": "cat",
+     "lemma": "cat"
+    }
+   },
+   "rel": [
+    "The plate is on the table.",
+    "The cup is next to the plate.",
+    "The lamp hangs above the table.",
+    "The cat is under the table.",
+    "The chair is to the left of the table.",
+    "The apple is to the right of the cup."
+   ],
+   "ins": [
+    {
+     "t": "Tap the thing that hangs above the table.",
+     "a": "lamp"
+    },
+    {
+     "t": "Tap the animal.",
+     "a": "cat"
+    },
+    {
+     "t": "Where does the milk stay cold? Tap it.",
+     "a": "fridge"
+    }
+   ],
+   "act": [
+    {
+     "t": "The cat is sleeping under the table.",
+     "a": "cat"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "en",
+   "scene": "sala",
+   "v": 1,
+   "items": {
+    "sofa": {
+     "w": "sofa",
+     "lemma": "sofa"
+    },
+    "cushion": {
+     "w": "cushion",
+     "lemma": "cushion"
+    },
+    "clock": {
+     "w": "clock",
+     "lemma": "clock"
+    },
+    "tv": {
+     "w": "TV",
+     "lemma": "TV",
+     "forms": [
+      "television",
+      "telly"
+     ]
+    },
+    "rug": {
+     "w": "rug",
+     "lemma": "rug"
+    },
+    "coffee_table": {
+     "w": "coffee table",
+     "lemma": "coffee table"
+    },
+    "book": {
+     "w": "book",
+     "lemma": "book"
+    },
+    "plant": {
+     "w": "plant",
+     "lemma": "plant"
+    },
+    "dog": {
+     "w": "dog",
+     "lemma": "dog"
+    }
+   },
+   "rel": [
+    "The cushion is on the sofa.",
+    "The book is on the coffee table.",
+    "The rug is under the coffee table.",
+    "The clock hangs above the sofa.",
+    "The TV hangs above the coffee table.",
+    "The plant is to the right of the coffee table.",
+    "The dog is to the right of the sofa."
+   ],
+   "ins": [
+    {
+     "t": "Tap the thing you read.",
+     "a": "book"
+    },
+    {
+     "t": "Tap the thing that shows the time.",
+     "a": "clock"
+    }
+   ],
+   "act": [
+    {
+     "t": "The dog is resting next to the sofa.",
+     "a": "dog"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "en",
+   "scene": "estacao",
+   "v": 1,
+   "items": {
+    "train": {
+     "w": "train",
+     "lemma": "train"
+    },
+    "clock": {
+     "w": "clock",
+     "lemma": "clock"
+    },
+    "board": {
+     "w": "departure board",
+     "lemma": "departure board",
+     "forms": [
+      "board"
+     ]
+    },
+    "bench": {
+     "w": "bench",
+     "lemma": "bench"
+    },
+    "suitcase": {
+     "w": "suitcase",
+     "lemma": "suitcase"
+    },
+    "woman": {
+     "w": "woman",
+     "lemma": "woman",
+     "forms": [
+      "women"
+     ]
+    },
+    "ticket_machine": {
+     "w": "ticket machine",
+     "lemma": "ticket machine",
+     "forms": [
+      "machine"
+     ]
+    },
+    "bin": {
+     "w": "bin",
+     "lemma": "bin"
+    },
+    "pigeon": {
+     "w": "pigeon",
+     "lemma": "pigeon"
+    }
+   },
+   "rel": [
+    "The clock is above the departure board.",
+    "The suitcase is under the bench.",
+    "The woman is standing next to the bench.",
+    "The ticket machine is to the left of the bench.",
+    "The pigeon is to the left of the ticket machine.",
+    "The departure board is to the right of the train."
+   ],
+   "ins": [
+    {
+     "t": "Tap the place where you buy a ticket.",
+     "a": "ticket_machine"
+    },
+    {
+     "t": "Tap the bird.",
+     "a": "pigeon"
+    },
+    {
+     "t": "Where do you throw your rubbish? Tap it.",
+     "a": "bin"
+    }
+   ],
+   "act": [
+    {
+     "t": "The woman is waiting for the train.",
+     "a": "woman"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "en",
+   "scene": "rua",
+   "v": 1,
+   "items": {
+    "sun": {
+     "w": "sun",
+     "lemma": "sun"
+    },
+    "cloud": {
+     "w": "cloud",
+     "lemma": "cloud"
+    },
+    "house": {
+     "w": "house",
+     "lemma": "house"
+    },
+    "tree": {
+     "w": "tree",
+     "lemma": "tree"
+    },
+    "bicycle": {
+     "w": "bicycle",
+     "lemma": "bicycle"
+    },
+    "bus_stop": {
+     "w": "bus stop",
+     "lemma": "bus stop"
+    },
+    "man": {
+     "w": "man",
+     "lemma": "man",
+     "forms": [
+      "men"
+     ]
+    },
+    "car": {
+     "w": "car",
+     "lemma": "car"
+    },
+    "traffic_light": {
+     "w": "traffic light",
+     "lemma": "traffic light"
+    }
+   },
+   "rel": [
+    "The sun is to the left of the cloud.",
+    "The tree is next to the house.",
+    "The bicycle is next to the tree.",
+    "The man is standing next to the bus stop.",
+    "The traffic light is to the left of the car.",
+    "The house is to the right of the bus stop."
+   ],
+   "ins": [
+    {
+     "t": "Tap the thing that shines red, yellow and green.",
+     "a": "traffic_light"
+    },
+    {
+     "t": "Tap the thing that shines in the sky.",
+     "a": "sun"
+    }
+   ],
+   "act": [
+    {
+     "t": "The man is waiting at the bus stop.",
+     "a": "man"
+    },
+    {
+     "t": "The car is driving down the street.",
+     "a": "car"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "en",
+   "scene": "feira",
+   "v": 1,
+   "items": {
+    "awning": {
+     "w": "awning",
+     "lemma": "awning"
+    },
+    "seller": {
+     "w": "vendor",
+     "lemma": "vendor"
+    },
+    "stall": {
+     "w": "stall",
+     "lemma": "stall"
+    },
+    "tomatoes": {
+     "w": "tomatoes",
+     "lemma": "tomatoes"
+    },
+    "bananas": {
+     "w": "bananas",
+     "lemma": "bananas"
+    },
+    "sign": {
+     "w": "price tag",
+     "lemma": "price tag"
+    },
+    "bread": {
+     "w": "bread",
+     "lemma": "bread"
+    },
+    "scale": {
+     "w": "scale",
+     "lemma": "scale"
+    },
+    "basket": {
+     "w": "basket",
+     "lemma": "basket"
+    }
+   },
+   "rel": [
+    "The awning is above the stall.",
+    "The tomatoes are on the stall.",
+    "The bananas are next to the tomatoes.",
+    "The bread is on the stall.",
+    "The scale is to the right of the bread.",
+    "The basket is to the left of the stall.",
+    "The price tag is above the bananas."
+   ],
+   "ins": [
+    {
+     "t": "Tap the thing you weigh fruit with.",
+     "a": "scale"
+    },
+    {
+     "t": "Tap the red vegetables.",
+     "a": "tomatoes"
+    }
+   ],
+   "act": [
+    {
+     "t": "The vendor is selling fruit and bread.",
+     "a": "seller"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "en",
+   "scene": "aeroporto",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "window",
+     "lemma": "window"
+    },
+    "airplane": {
+     "w": "plane",
+     "lemma": "plane",
+     "forms": [
+      "airplane",
+      "aeroplane"
+     ]
+    },
+    "sign": {
+     "w": "sign",
+     "lemma": "sign"
+    },
+    "clerk": {
+     "w": "check-in agent",
+     "lemma": "check-in agent"
+    },
+    "counter": {
+     "w": "check-in desk",
+     "lemma": "check-in desk",
+     "forms": [
+      "desk",
+      "counter"
+     ]
+    },
+    "passport": {
+     "w": "passport",
+     "lemma": "passport"
+    },
+    "passenger": {
+     "w": "passenger",
+     "lemma": "passenger"
+    },
+    "suitcase": {
+     "w": "suitcase",
+     "lemma": "suitcase"
+    }
+   },
+   "rel": [
+    "You can see the plane through the window.",
+    "The sign hangs above the check-in desk.",
+    "The passport is on the desk.",
+    "The suitcase is next to the passenger.",
+    "The passenger is to the left of the desk.",
+    "The window is to the left of the sign."
+   ],
+   "ins": [
+    {
+     "t": "Tap the document you show at the border.",
+     "a": "passport"
+    },
+    {
+     "t": "Tap the thing that flies.",
+     "a": "airplane"
+    },
+    {
+     "t": "Tap the person who works at the desk.",
+     "a": "clerk"
+    }
+   ],
+   "act": [
+    {
+     "t": "The agent is checking the passport.",
+     "a": "clerk"
+    },
+    {
+     "t": "The passenger is waiting in line.",
+     "a": "passenger"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "en",
+   "scene": "hotel",
+   "v": 1,
+   "items": {
+    "wardrobe": {
+     "w": "wardrobe",
+     "lemma": "wardrobe"
+    },
+    "picture": {
+     "w": "picture",
+     "lemma": "picture"
+    },
+    "bed": {
+     "w": "bed",
+     "lemma": "bed"
+    },
+    "pillow": {
+     "w": "pillow",
+     "lemma": "pillow"
+    },
+    "towel": {
+     "w": "towel",
+     "lemma": "towel"
+    },
+    "nightstand": {
+     "w": "bedside table",
+     "lemma": "bedside table",
+     "forms": [
+      "nightstand"
+     ]
+    },
+    "lamp": {
+     "w": "lamp",
+     "lemma": "lamp"
+    },
+    "key": {
+     "w": "key",
+     "lemma": "key"
+    }
+   },
+   "rel": [
+    "The pillow is on the bed.",
+    "The towel is on the bed.",
+    "The lamp is on the bedside table.",
+    "The key is next to the lamp.",
+    "The bedside table is to the right of the bed.",
+    "The picture hangs above the bed.",
+    "The wardrobe is to the left of the bed."
+   ],
+   "ins": [
+    {
+     "t": "Tap the thing that opens the door.",
+     "a": "key"
+    },
+    {
+     "t": "Tap the place where you hang your clothes.",
+     "a": "wardrobe"
+    },
+    {
+     "t": "Tap the thing you dry yourself with.",
+     "a": "towel"
+    }
+   ],
+   "act": [],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "en",
+   "scene": "restaurante",
+   "v": 1,
+   "items": {
+    "chair": {
+     "w": "chair",
+     "lemma": "chair"
+    },
+    "customer": {
+     "w": "customer",
+     "lemma": "customer"
+    },
+    "table": {
+     "w": "table",
+     "lemma": "table"
+    },
+    "menu": {
+     "w": "menu",
+     "lemma": "menu"
+    },
+    "glass": {
+     "w": "glass",
+     "lemma": "glass"
+    },
+    "bottle": {
+     "w": "bottle",
+     "lemma": "bottle"
+    },
+    "bill": {
+     "w": "bill",
+     "lemma": "bill"
+    },
+    "waiter": {
+     "w": "waiter",
+     "lemma": "waiter"
+    }
+   },
+   "rel": [
+    "The menu is on the table.",
+    "The glass is on the table.",
+    "The bottle is next to the glass.",
+    "The bill is on the table.",
+    "The chair is to the left of the table.",
+    "The waiter is to the right of the table."
+   ],
+   "ins": [
+    {
+     "t": "Tap the thing you pay at the end.",
+     "a": "bill"
+    },
+    {
+     "t": "Tap the person who brings the food.",
+     "a": "waiter"
+    },
+    {
+     "t": "Tap the thing you drink from.",
+     "a": "glass"
+    }
+   ],
+   "act": [
+    {
+     "t": "The customer is reading the menu.",
+     "a": "customer"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "cozinha",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "la ventana",
+     "lemma": "ventana"
+    },
+    "fridge": {
+     "w": "la nevera",
+     "lemma": "nevera",
+     "forms": [
+      "frigorífico",
+      "heladera",
+      "refrigerador"
+     ]
+    },
+    "chair": {
+     "w": "la silla",
+     "lemma": "silla"
+    },
+    "table": {
+     "w": "la mesa",
+     "lemma": "mesa"
+    },
+    "lamp": {
+     "w": "la lámpara",
+     "lemma": "lámpara"
+    },
+    "plate": {
+     "w": "el plato",
+     "lemma": "plato"
+    },
+    "cup": {
+     "w": "la taza",
+     "lemma": "taza"
+    },
+    "apple": {
+     "w": "la manzana",
+     "lemma": "manzana"
+    },
+    "cat": {
+     "w": "el gato",
+     "lemma": "gato"
+    }
+   },
+   "rel": [
+    "El plato está sobre la mesa.",
+    "La taza está al lado del plato.",
+    "La lámpara cuelga encima de la mesa.",
+    "El gato está debajo de la mesa.",
+    "La silla está a la izquierda de la mesa.",
+    "La manzana está a la derecha de la taza."
+   ],
+   "ins": [
+    {
+     "t": "Toca lo que cuelga encima de la mesa.",
+     "a": "lamp"
+    },
+    {
+     "t": "Toca el animal.",
+     "a": "cat"
+    },
+    {
+     "t": "¿Dónde se mantiene fría la leche? Tócalo.",
+     "a": "fridge"
+    }
+   ],
+   "act": [
+    {
+     "t": "El gato duerme debajo de la mesa.",
+     "a": "cat"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "sala",
+   "v": 1,
+   "items": {
+    "sofa": {
+     "w": "el sofá",
+     "lemma": "sofá"
+    },
+    "cushion": {
+     "w": "el cojín",
+     "lemma": "cojín"
+    },
+    "clock": {
+     "w": "el reloj",
+     "lemma": "reloj"
+    },
+    "tv": {
+     "w": "la televisión",
+     "lemma": "televisión"
+    },
+    "rug": {
+     "w": "la alfombra",
+     "lemma": "alfombra"
+    },
+    "coffee_table": {
+     "w": "la mesa de centro",
+     "lemma": "mesa de centro"
+    },
+    "book": {
+     "w": "el libro",
+     "lemma": "libro"
+    },
+    "plant": {
+     "w": "la planta",
+     "lemma": "planta"
+    },
+    "dog": {
+     "w": "el perro",
+     "lemma": "perro"
+    }
+   },
+   "rel": [
+    "El cojín está sobre el sofá.",
+    "El libro está sobre la mesa de centro.",
+    "La alfombra está debajo de la mesa de centro.",
+    "El reloj cuelga encima del sofá.",
+    "La televisión está encima de la mesa de centro.",
+    "La planta está a la derecha de la mesa de centro.",
+    "El perro está a la derecha del sofá."
+   ],
+   "ins": [
+    {
+     "t": "Toca lo que se lee.",
+     "a": "book"
+    },
+    {
+     "t": "Toca lo que marca la hora.",
+     "a": "clock"
+    }
+   ],
+   "act": [
+    {
+     "t": "El perro descansa al lado del sofá.",
+     "a": "dog"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "estacao",
+   "v": 1,
+   "items": {
+    "train": {
+     "w": "el tren",
+     "lemma": "tren"
+    },
+    "clock": {
+     "w": "el reloj",
+     "lemma": "reloj"
+    },
+    "board": {
+     "w": "el panel de salidas",
+     "lemma": "panel de salidas",
+     "forms": [
+      "panel"
+     ]
+    },
+    "bench": {
+     "w": "el banco",
+     "lemma": "banco"
+    },
+    "suitcase": {
+     "w": "la maleta",
+     "lemma": "maleta"
+    },
+    "woman": {
+     "w": "la mujer",
+     "lemma": "mujer"
+    },
+    "ticket_machine": {
+     "w": "la máquina de billetes",
+     "lemma": "máquina de billetes",
+     "forms": [
+      "máquina"
+     ]
+    },
+    "bin": {
+     "w": "la papelera",
+     "lemma": "papelera"
+    },
+    "pigeon": {
+     "w": "la paloma",
+     "lemma": "paloma"
+    }
+   },
+   "rel": [
+    "El reloj está encima del panel de salidas.",
+    "La maleta está debajo del banco.",
+    "La mujer está de pie al lado del banco.",
+    "La máquina de billetes está a la izquierda del banco.",
+    "La paloma está a la izquierda de la máquina de billetes.",
+    "El panel de salidas está a la derecha del tren."
+   ],
+   "ins": [
+    {
+     "t": "Toca el lugar donde se compra un billete.",
+     "a": "ticket_machine"
+    },
+    {
+     "t": "Toca el pájaro.",
+     "a": "pigeon"
+    },
+    {
+     "t": "¿Dónde se tira la basura? Tócalo.",
+     "a": "bin"
+    }
+   ],
+   "act": [
+    {
+     "t": "La mujer espera el tren.",
+     "a": "woman"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "rua",
+   "v": 1,
+   "items": {
+    "sun": {
+     "w": "el sol",
+     "lemma": "sol"
+    },
+    "cloud": {
+     "w": "la nube",
+     "lemma": "nube"
+    },
+    "house": {
+     "w": "la casa",
+     "lemma": "casa"
+    },
+    "tree": {
+     "w": "el árbol",
+     "lemma": "árbol"
+    },
+    "bicycle": {
+     "w": "la bicicleta",
+     "lemma": "bicicleta"
+    },
+    "bus_stop": {
+     "w": "la parada de autobús",
+     "lemma": "parada de autobús",
+     "forms": [
+      "parada"
+     ]
+    },
+    "man": {
+     "w": "el hombre",
+     "lemma": "hombre"
+    },
+    "car": {
+     "w": "el coche",
+     "lemma": "coche",
+     "forms": [
+      "carro",
+      "auto"
+     ]
+    },
+    "traffic_light": {
+     "w": "el semáforo",
+     "lemma": "semáforo"
+    }
+   },
+   "rel": [
+    "El sol está a la izquierda de la nube.",
+    "El árbol está al lado de la casa.",
+    "La bicicleta está al lado del árbol.",
+    "El hombre está de pie al lado de la parada de autobús.",
+    "El semáforo está a la izquierda del coche.",
+    "La casa está a la derecha de la parada de autobús."
+   ],
+   "ins": [
+    {
+     "t": "Toca lo que se enciende en rojo, amarillo y verde.",
+     "a": "traffic_light"
+    },
+    {
+     "t": "Toca lo que brilla en el cielo.",
+     "a": "sun"
+    }
+   ],
+   "act": [
+    {
+     "t": "El hombre espera en la parada de autobús.",
+     "a": "man"
+    },
+    {
+     "t": "El coche circula por la calle.",
+     "a": "car"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "feira",
+   "v": 1,
+   "items": {
+    "awning": {
+     "w": "el toldo",
+     "lemma": "toldo"
+    },
+    "seller": {
+     "w": "la vendedora",
+     "lemma": "vendedora"
+    },
+    "stall": {
+     "w": "el puesto",
+     "lemma": "puesto"
+    },
+    "tomatoes": {
+     "w": "los tomates",
+     "lemma": "tomates"
+    },
+    "bananas": {
+     "w": "los plátanos",
+     "lemma": "plátanos",
+     "forms": [
+      "plátano",
+      "banana",
+      "bananas"
+     ]
+    },
+    "sign": {
+     "w": "la etiqueta del precio",
+     "lemma": "etiqueta del precio",
+     "forms": [
+      "etiqueta"
+     ]
+    },
+    "bread": {
+     "w": "el pan",
+     "lemma": "pan"
+    },
+    "scale": {
+     "w": "la balanza",
+     "lemma": "balanza"
+    },
+    "basket": {
+     "w": "la cesta",
+     "lemma": "cesta"
+    }
+   },
+   "rel": [
+    "El toldo está encima del puesto.",
+    "Los tomates están sobre el puesto.",
+    "Los plátanos están al lado de los tomates.",
+    "El pan está sobre el puesto.",
+    "La balanza está a la derecha del pan.",
+    "La cesta está a la izquierda del puesto.",
+    "La etiqueta del precio está encima de los plátanos."
+   ],
+   "ins": [
+    {
+     "t": "Toca lo que sirve para pesar la fruta.",
+     "a": "scale"
+    },
+    {
+     "t": "Toca las verduras rojas.",
+     "a": "tomatoes"
+    }
+   ],
+   "act": [
+    {
+     "t": "La vendedora vende fruta y pan.",
+     "a": "seller"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "aeroporto",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "la ventana",
+     "lemma": "ventana"
+    },
+    "airplane": {
+     "w": "el avión",
+     "lemma": "avión"
+    },
+    "sign": {
+     "w": "el cartel",
+     "lemma": "cartel"
+    },
+    "clerk": {
+     "w": "la empleada",
+     "lemma": "empleada"
+    },
+    "counter": {
+     "w": "el mostrador de facturación",
+     "lemma": "mostrador de facturación",
+     "forms": [
+      "mostrador"
+     ]
+    },
+    "passport": {
+     "w": "el pasaporte",
+     "lemma": "pasaporte"
+    },
+    "passenger": {
+     "w": "el pasajero",
+     "lemma": "pasajero"
+    },
+    "suitcase": {
+     "w": "la maleta",
+     "lemma": "maleta"
+    }
+   },
+   "rel": [
+    "El avión se ve por la ventana.",
+    "El cartel cuelga encima del mostrador de facturación.",
+    "El pasaporte está sobre el mostrador.",
+    "La maleta está al lado del pasajero.",
+    "El pasajero está a la izquierda del mostrador.",
+    "La ventana está a la izquierda del cartel."
+   ],
+   "ins": [
+    {
+     "t": "Toca el documento que enseñas en la frontera.",
+     "a": "passport"
+    },
+    {
+     "t": "Toca lo que vuela.",
+     "a": "airplane"
+    },
+    {
+     "t": "Toca a la persona que trabaja en el mostrador.",
+     "a": "clerk"
+    }
+   ],
+   "act": [
+    {
+     "t": "La empleada revisa el pasaporte.",
+     "a": "clerk"
+    },
+    {
+     "t": "El pasajero espera en la cola.",
+     "a": "passenger"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "hotel",
+   "v": 1,
+   "items": {
+    "wardrobe": {
+     "w": "el armario",
+     "lemma": "armario"
+    },
+    "picture": {
+     "w": "el cuadro",
+     "lemma": "cuadro"
+    },
+    "bed": {
+     "w": "la cama",
+     "lemma": "cama"
+    },
+    "pillow": {
+     "w": "la almohada",
+     "lemma": "almohada"
+    },
+    "towel": {
+     "w": "la toalla",
+     "lemma": "toalla"
+    },
+    "nightstand": {
+     "w": "la mesita de noche",
+     "lemma": "mesita de noche",
+     "forms": [
+      "mesita"
+     ]
+    },
+    "lamp": {
+     "w": "la lámpara",
+     "lemma": "lámpara"
+    },
+    "key": {
+     "w": "la llave",
+     "lemma": "llave"
+    }
+   },
+   "rel": [
+    "La almohada está sobre la cama.",
+    "La toalla está sobre la cama.",
+    "La lámpara está sobre la mesita de noche.",
+    "La llave está al lado de la lámpara.",
+    "La mesita de noche está a la derecha de la cama.",
+    "El cuadro cuelga encima de la cama.",
+    "El armario está a la izquierda de la cama."
+   ],
+   "ins": [
+    {
+     "t": "Toca lo que abre la puerta.",
+     "a": "key"
+    },
+    {
+     "t": "Toca el lugar donde se cuelga la ropa.",
+     "a": "wardrobe"
+    },
+    {
+     "t": "Toca lo que usas para secarte.",
+     "a": "towel"
+    }
+   ],
+   "act": [],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "es",
+   "scene": "restaurante",
+   "v": 1,
+   "items": {
+    "chair": {
+     "w": "la silla",
+     "lemma": "silla"
+    },
+    "customer": {
+     "w": "el cliente",
+     "lemma": "cliente"
+    },
+    "table": {
+     "w": "la mesa",
+     "lemma": "mesa"
+    },
+    "menu": {
+     "w": "la carta",
+     "lemma": "carta"
+    },
+    "glass": {
+     "w": "el vaso",
+     "lemma": "vaso"
+    },
+    "bottle": {
+     "w": "la botella",
+     "lemma": "botella"
+    },
+    "bill": {
+     "w": "la cuenta",
+     "lemma": "cuenta"
+    },
+    "waiter": {
+     "w": "el camarero",
+     "lemma": "camarero"
+    }
+   },
+   "rel": [
+    "La carta está sobre la mesa.",
+    "El vaso está sobre la mesa.",
+    "La botella está al lado del vaso.",
+    "La cuenta está sobre la mesa.",
+    "La silla está a la izquierda de la mesa.",
+    "El camarero está a la derecha de la mesa."
+   ],
+   "ins": [
+    {
+     "t": "Toca lo que pagas al final.",
+     "a": "bill"
+    },
+    {
+     "t": "Toca a la persona que trae la comida.",
+     "a": "waiter"
+    },
+    {
+     "t": "Toca lo que usas para beber.",
+     "a": "glass"
+    }
+   ],
+   "act": [
+    {
+     "t": "El cliente lee la carta.",
+     "a": "customer"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "cozinha",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "la fenêtre",
+     "lemma": "fenêtre"
+    },
+    "fridge": {
+     "w": "le réfrigérateur",
+     "lemma": "réfrigérateur",
+     "forms": [
+      "frigo"
+     ]
+    },
+    "chair": {
+     "w": "la chaise",
+     "lemma": "chaise"
+    },
+    "table": {
+     "w": "la table",
+     "lemma": "table"
+    },
+    "lamp": {
+     "w": "la lampe",
+     "lemma": "lampe"
+    },
+    "plate": {
+     "w": "une assiette",
+     "lemma": "assiette"
+    },
+    "cup": {
+     "w": "la tasse",
+     "lemma": "tasse"
+    },
+    "apple": {
+     "w": "la pomme",
+     "lemma": "pomme"
+    },
+    "cat": {
+     "w": "le chat",
+     "lemma": "chat"
+    }
+   },
+   "rel": [
+    "L'assiette est sur la table.",
+    "La tasse est à côté de l'assiette.",
+    "La lampe est suspendue au-dessus de la table.",
+    "Le chat est sous la table.",
+    "La chaise est à gauche de la table.",
+    "La pomme est à droite de la tasse."
+   ],
+   "ins": [
+    {
+     "t": "Touche ce qui est suspendu au-dessus de la table.",
+     "a": "lamp"
+    },
+    {
+     "t": "Touche l'animal.",
+     "a": "cat"
+    },
+    {
+     "t": "Où le lait reste-t-il froid ? Touche-le.",
+     "a": "fridge"
+    }
+   ],
+   "act": [
+    {
+     "t": "Le chat dort sous la table.",
+     "a": "cat"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "sala",
+   "v": 1,
+   "items": {
+    "sofa": {
+     "w": "le canapé",
+     "lemma": "canapé"
+    },
+    "cushion": {
+     "w": "le coussin",
+     "lemma": "coussin"
+    },
+    "clock": {
+     "w": "une horloge",
+     "lemma": "horloge"
+    },
+    "tv": {
+     "w": "la télévision",
+     "lemma": "télévision",
+     "forms": [
+      "télé"
+     ]
+    },
+    "rug": {
+     "w": "le tapis",
+     "lemma": "tapis"
+    },
+    "coffee_table": {
+     "w": "la table basse",
+     "lemma": "table basse"
+    },
+    "book": {
+     "w": "le livre",
+     "lemma": "livre"
+    },
+    "plant": {
+     "w": "la plante",
+     "lemma": "plante"
+    },
+    "dog": {
+     "w": "le chien",
+     "lemma": "chien"
+    }
+   },
+   "rel": [
+    "Le coussin est sur le canapé.",
+    "Le livre est sur la table basse.",
+    "Le tapis est sous la table basse.",
+    "L'horloge est accrochée au-dessus du canapé.",
+    "La télévision est au-dessus de la table basse.",
+    "La plante est à droite de la table basse.",
+    "Le chien est à droite du canapé."
+   ],
+   "ins": [
+    {
+     "t": "Touche ce qu'on lit.",
+     "a": "book"
+    },
+    {
+     "t": "Touche ce qui donne l'heure.",
+     "a": "clock"
+    }
+   ],
+   "act": [
+    {
+     "t": "Le chien se repose à côté du canapé.",
+     "a": "dog"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "estacao",
+   "v": 1,
+   "items": {
+    "train": {
+     "w": "le train",
+     "lemma": "train"
+    },
+    "clock": {
+     "w": "une horloge",
+     "lemma": "horloge"
+    },
+    "board": {
+     "w": "le tableau des départs",
+     "lemma": "tableau des départs",
+     "forms": [
+      "tableau"
+     ]
+    },
+    "bench": {
+     "w": "le banc",
+     "lemma": "banc"
+    },
+    "suitcase": {
+     "w": "la valise",
+     "lemma": "valise"
+    },
+    "woman": {
+     "w": "la femme",
+     "lemma": "femme"
+    },
+    "ticket_machine": {
+     "w": "le distributeur de billets",
+     "lemma": "distributeur de billets",
+     "forms": [
+      "distributeur"
+     ]
+    },
+    "bin": {
+     "w": "la poubelle",
+     "lemma": "poubelle"
+    },
+    "pigeon": {
+     "w": "le pigeon",
+     "lemma": "pigeon"
+    }
+   },
+   "rel": [
+    "L'horloge est au-dessus du tableau des départs.",
+    "La valise est sous le banc.",
+    "La femme est debout à côté du banc.",
+    "Le distributeur de billets est à gauche du banc.",
+    "Le pigeon est à gauche du distributeur de billets.",
+    "Le tableau des départs est à droite du train."
+   ],
+   "ins": [
+    {
+     "t": "Touche l'endroit où on achète un billet.",
+     "a": "ticket_machine"
+    },
+    {
+     "t": "Touche l'oiseau.",
+     "a": "pigeon"
+    },
+    {
+     "t": "Où jette-t-on les déchets ? Touche-le.",
+     "a": "bin"
+    }
+   ],
+   "act": [
+    {
+     "t": "La femme attend le train.",
+     "a": "woman"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "rua",
+   "v": 1,
+   "items": {
+    "sun": {
+     "w": "le soleil",
+     "lemma": "soleil"
+    },
+    "cloud": {
+     "w": "le nuage",
+     "lemma": "nuage"
+    },
+    "house": {
+     "w": "la maison",
+     "lemma": "maison"
+    },
+    "tree": {
+     "w": "un arbre",
+     "lemma": "arbre"
+    },
+    "bicycle": {
+     "w": "le vélo",
+     "lemma": "vélo"
+    },
+    "bus_stop": {
+     "w": "un arrêt de bus",
+     "lemma": "arrêt de bus",
+     "forms": [
+      "arrêt"
+     ]
+    },
+    "man": {
+     "w": "un homme",
+     "lemma": "homme"
+    },
+    "car": {
+     "w": "la voiture",
+     "lemma": "voiture"
+    },
+    "traffic_light": {
+     "w": "le feu tricolore",
+     "lemma": "feu tricolore",
+     "forms": [
+      "feu",
+      "feux"
+     ]
+    }
+   },
+   "rel": [
+    "Le soleil est à gauche du nuage.",
+    "L'arbre est à côté de la maison.",
+    "Le vélo est à côté de l'arbre.",
+    "L'homme est debout à côté de l'arrêt de bus.",
+    "Le feu tricolore est à gauche de la voiture.",
+    "La maison est à droite de l'arrêt de bus."
+   ],
+   "ins": [
+    {
+     "t": "Touche ce qui s'allume en rouge, orange et vert.",
+     "a": "traffic_light"
+    },
+    {
+     "t": "Touche ce qui brille dans le ciel.",
+     "a": "sun"
+    }
+   ],
+   "act": [
+    {
+     "t": "L'homme attend à l'arrêt de bus.",
+     "a": "man"
+    },
+    {
+     "t": "La voiture roule dans la rue.",
+     "a": "car"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "feira",
+   "v": 1,
+   "items": {
+    "awning": {
+     "w": "un auvent",
+     "lemma": "auvent"
+    },
+    "seller": {
+     "w": "la vendeuse",
+     "lemma": "vendeuse"
+    },
+    "stall": {
+     "w": "un étal",
+     "lemma": "étal"
+    },
+    "tomatoes": {
+     "w": "les tomates",
+     "lemma": "tomates"
+    },
+    "bananas": {
+     "w": "les bananes",
+     "lemma": "bananes"
+    },
+    "sign": {
+     "w": "une étiquette de prix",
+     "lemma": "étiquette de prix",
+     "forms": [
+      "étiquette"
+     ]
+    },
+    "bread": {
+     "w": "le pain",
+     "lemma": "pain"
+    },
+    "scale": {
+     "w": "la balance",
+     "lemma": "balance"
+    },
+    "basket": {
+     "w": "le panier",
+     "lemma": "panier"
+    }
+   },
+   "rel": [
+    "L'auvent est au-dessus de l'étal.",
+    "Les tomates sont sur l'étal.",
+    "Les bananes sont à côté des tomates.",
+    "Le pain est sur l'étal.",
+    "La balance est à droite du pain.",
+    "Le panier est à gauche de l'étal.",
+    "L'étiquette de prix est au-dessus des bananes."
+   ],
+   "ins": [
+    {
+     "t": "Touche ce qui sert à peser les fruits.",
+     "a": "scale"
+    },
+    {
+     "t": "Touche les légumes rouges.",
+     "a": "tomatoes"
+    }
+   ],
+   "act": [
+    {
+     "t": "La vendeuse vend des fruits et du pain.",
+     "a": "seller"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "aeroporto",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "la fenêtre",
+     "lemma": "fenêtre"
+    },
+    "airplane": {
+     "w": "un avion",
+     "lemma": "avion"
+    },
+    "sign": {
+     "w": "le panneau",
+     "lemma": "panneau"
+    },
+    "clerk": {
+     "w": "une agente",
+     "lemma": "agente"
+    },
+    "counter": {
+     "w": "le comptoir d'enregistrement",
+     "lemma": "comptoir d'enregistrement",
+     "forms": [
+      "comptoir"
+     ]
+    },
+    "passport": {
+     "w": "le passeport",
+     "lemma": "passeport"
+    },
+    "passenger": {
+     "w": "le passager",
+     "lemma": "passager"
+    },
+    "suitcase": {
+     "w": "la valise",
+     "lemma": "valise"
+    }
+   },
+   "rel": [
+    "On voit l'avion par la fenêtre.",
+    "Le panneau est suspendu au-dessus du comptoir d'enregistrement.",
+    "Le passeport est sur le comptoir.",
+    "La valise est à côté du passager.",
+    "Le passager est à gauche du comptoir.",
+    "La fenêtre est à gauche du panneau."
+   ],
+   "ins": [
+    {
+     "t": "Touche le document qu'on montre à la frontière.",
+     "a": "passport"
+    },
+    {
+     "t": "Touche ce qui vole.",
+     "a": "airplane"
+    },
+    {
+     "t": "Touche la personne qui travaille au comptoir.",
+     "a": "clerk"
+    }
+   ],
+   "act": [
+    {
+     "t": "L'agente vérifie le passeport.",
+     "a": "clerk"
+    },
+    {
+     "t": "Le passager fait la queue.",
+     "a": "passenger"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "hotel",
+   "v": 1,
+   "items": {
+    "wardrobe": {
+     "w": "une armoire",
+     "lemma": "armoire"
+    },
+    "picture": {
+     "w": "le tableau",
+     "lemma": "tableau"
+    },
+    "bed": {
+     "w": "le lit",
+     "lemma": "lit"
+    },
+    "pillow": {
+     "w": "un oreiller",
+     "lemma": "oreiller"
+    },
+    "towel": {
+     "w": "la serviette",
+     "lemma": "serviette"
+    },
+    "nightstand": {
+     "w": "la table de nuit",
+     "lemma": "table de nuit",
+     "forms": [
+      "table"
+     ]
+    },
+    "lamp": {
+     "w": "la lampe",
+     "lemma": "lampe"
+    },
+    "key": {
+     "w": "la clé",
+     "lemma": "clé"
+    }
+   },
+   "rel": [
+    "L'oreiller est sur le lit.",
+    "La serviette est sur le lit.",
+    "La lampe est sur la table de nuit.",
+    "La clé est à côté de la lampe.",
+    "La table de nuit est à droite du lit.",
+    "Le tableau est accroché au-dessus du lit.",
+    "L'armoire est à gauche du lit."
+   ],
+   "ins": [
+    {
+     "t": "Touche ce qui ouvre la porte.",
+     "a": "key"
+    },
+    {
+     "t": "Touche le meuble où on range les vêtements.",
+     "a": "wardrobe"
+    },
+    {
+     "t": "Touche ce qui sert à se sécher.",
+     "a": "towel"
+    }
+   ],
+   "act": [],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "fr",
+   "scene": "restaurante",
+   "v": 1,
+   "items": {
+    "chair": {
+     "w": "la chaise",
+     "lemma": "chaise"
+    },
+    "customer": {
+     "w": "le client",
+     "lemma": "client"
+    },
+    "table": {
+     "w": "la table",
+     "lemma": "table"
+    },
+    "menu": {
+     "w": "la carte",
+     "lemma": "carte",
+     "forms": [
+      "menu"
+     ]
+    },
+    "glass": {
+     "w": "le verre",
+     "lemma": "verre"
+    },
+    "bottle": {
+     "w": "la bouteille",
+     "lemma": "bouteille"
+    },
+    "bill": {
+     "w": "une addition",
+     "lemma": "addition"
+    },
+    "waiter": {
+     "w": "le serveur",
+     "lemma": "serveur"
+    }
+   },
+   "rel": [
+    "La carte est sur la table.",
+    "Le verre est sur la table.",
+    "La bouteille est à côté du verre.",
+    "L'addition est sur la table.",
+    "La chaise est à gauche de la table.",
+    "Le serveur est à droite de la table."
+   ],
+   "ins": [
+    {
+     "t": "Touche ce qu'on paie à la fin.",
+     "a": "bill"
+    },
+    {
+     "t": "Touche la personne qui apporte les plats.",
+     "a": "waiter"
+    },
+    {
+     "t": "Touche ce qui sert à boire.",
+     "a": "glass"
+    }
+   ],
+   "act": [
+    {
+     "t": "Le client lit la carte.",
+     "a": "customer"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "cozinha",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "la finestra",
+     "lemma": "finestra"
+    },
+    "fridge": {
+     "w": "il frigorifero",
+     "lemma": "frigorifero",
+     "forms": [
+      "frigo"
+     ]
+    },
+    "chair": {
+     "w": "la sedia",
+     "lemma": "sedia"
+    },
+    "table": {
+     "w": "il tavolo",
+     "lemma": "tavolo"
+    },
+    "lamp": {
+     "w": "la lampada",
+     "lemma": "lampada"
+    },
+    "plate": {
+     "w": "il piatto",
+     "lemma": "piatto"
+    },
+    "cup": {
+     "w": "la tazza",
+     "lemma": "tazza"
+    },
+    "apple": {
+     "w": "la mela",
+     "lemma": "mela"
+    },
+    "cat": {
+     "w": "il gatto",
+     "lemma": "gatto"
+    }
+   },
+   "rel": [
+    "Il piatto è sul tavolo.",
+    "La tazza è accanto al piatto.",
+    "La lampada è appesa sopra il tavolo.",
+    "Il gatto è sotto il tavolo.",
+    "La sedia è a sinistra del tavolo.",
+    "La mela è a destra della tazza."
+   ],
+   "ins": [
+    {
+     "t": "Tocca la cosa appesa sopra il tavolo.",
+     "a": "lamp"
+    },
+    {
+     "t": "Tocca l'animale.",
+     "a": "cat"
+    },
+    {
+     "t": "Dove resta freddo il latte? Toccalo.",
+     "a": "fridge"
+    }
+   ],
+   "act": [
+    {
+     "t": "Il gatto dorme sotto il tavolo.",
+     "a": "cat"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "sala",
+   "v": 1,
+   "items": {
+    "sofa": {
+     "w": "il divano",
+     "lemma": "divano"
+    },
+    "cushion": {
+     "w": "il cuscino",
+     "lemma": "cuscino"
+    },
+    "clock": {
+     "w": "un orologio",
+     "lemma": "orologio"
+    },
+    "tv": {
+     "w": "la televisione",
+     "lemma": "televisione",
+     "forms": [
+      "tv",
+      "tivù"
+     ]
+    },
+    "rug": {
+     "w": "il tappeto",
+     "lemma": "tappeto"
+    },
+    "coffee_table": {
+     "w": "il tavolino",
+     "lemma": "tavolino"
+    },
+    "book": {
+     "w": "il libro",
+     "lemma": "libro"
+    },
+    "plant": {
+     "w": "la pianta",
+     "lemma": "pianta"
+    },
+    "dog": {
+     "w": "il cane",
+     "lemma": "cane"
+    }
+   },
+   "rel": [
+    "Il cuscino è sul divano.",
+    "Il libro è sul tavolino.",
+    "Il tappeto è sotto il tavolino.",
+    "L'orologio è appeso sopra il divano.",
+    "La televisione è sopra il tavolino.",
+    "La pianta è a destra del tavolino.",
+    "Il cane è a destra del divano."
+   ],
+   "ins": [
+    {
+     "t": "Tocca la cosa che si legge.",
+     "a": "book"
+    },
+    {
+     "t": "Tocca la cosa che segna l'ora.",
+     "a": "clock"
+    }
+   ],
+   "act": [
+    {
+     "t": "Il cane si riposa accanto al divano.",
+     "a": "dog"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "estacao",
+   "v": 1,
+   "items": {
+    "train": {
+     "w": "il treno",
+     "lemma": "treno"
+    },
+    "clock": {
+     "w": "un orologio",
+     "lemma": "orologio"
+    },
+    "board": {
+     "w": "il tabellone delle partenze",
+     "lemma": "tabellone delle partenze",
+     "forms": [
+      "tabellone"
+     ]
+    },
+    "bench": {
+     "w": "la panchina",
+     "lemma": "panchina"
+    },
+    "suitcase": {
+     "w": "la valigia",
+     "lemma": "valigia"
+    },
+    "woman": {
+     "w": "la donna",
+     "lemma": "donna"
+    },
+    "ticket_machine": {
+     "w": "la biglietteria automatica",
+     "lemma": "biglietteria automatica",
+     "forms": [
+      "biglietteria"
+     ]
+    },
+    "bin": {
+     "w": "il cestino",
+     "lemma": "cestino"
+    },
+    "pigeon": {
+     "w": "il piccione",
+     "lemma": "piccione"
+    }
+   },
+   "rel": [
+    "L'orologio è sopra il tabellone delle partenze.",
+    "La valigia è sotto la panchina.",
+    "La donna è in piedi accanto alla panchina.",
+    "La biglietteria automatica è a sinistra della panchina.",
+    "Il piccione è a sinistra della biglietteria automatica.",
+    "Il tabellone delle partenze è a destra del treno."
+   ],
+   "ins": [
+    {
+     "t": "Tocca il posto dove si compra il biglietto.",
+     "a": "ticket_machine"
+    },
+    {
+     "t": "Tocca l'uccello.",
+     "a": "pigeon"
+    },
+    {
+     "t": "Dove si butta la spazzatura? Toccalo.",
+     "a": "bin"
+    }
+   ],
+   "act": [
+    {
+     "t": "La donna aspetta il treno.",
+     "a": "woman"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "rua",
+   "v": 1,
+   "items": {
+    "sun": {
+     "w": "il sole",
+     "lemma": "sole"
+    },
+    "cloud": {
+     "w": "la nuvola",
+     "lemma": "nuvola"
+    },
+    "house": {
+     "w": "la casa",
+     "lemma": "casa"
+    },
+    "tree": {
+     "w": "un albero",
+     "lemma": "albero"
+    },
+    "bicycle": {
+     "w": "la bicicletta",
+     "lemma": "bicicletta"
+    },
+    "bus_stop": {
+     "w": "la fermata dell'autobus",
+     "lemma": "fermata dell'autobus",
+     "forms": [
+      "fermata"
+     ]
+    },
+    "man": {
+     "w": "un uomo",
+     "lemma": "uomo",
+     "forms": [
+      "uomini"
+     ]
+    },
+    "car": {
+     "w": "la macchina",
+     "lemma": "macchina"
+    },
+    "traffic_light": {
+     "w": "il semaforo",
+     "lemma": "semaforo"
+    }
+   },
+   "rel": [
+    "Il sole è a sinistra della nuvola.",
+    "L'albero è accanto alla casa.",
+    "La bicicletta è accanto all'albero.",
+    "L'uomo è in piedi accanto alla fermata dell'autobus.",
+    "Il semaforo è a sinistra della macchina.",
+    "La casa è a destra della fermata dell'autobus."
+   ],
+   "ins": [
+    {
+     "t": "Tocca la cosa che si accende di rosso, giallo e verde.",
+     "a": "traffic_light"
+    },
+    {
+     "t": "Tocca la cosa che brilla nel cielo.",
+     "a": "sun"
+    }
+   ],
+   "act": [
+    {
+     "t": "L'uomo aspetta alla fermata dell'autobus.",
+     "a": "man"
+    },
+    {
+     "t": "La macchina va per la strada.",
+     "a": "car"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "feira",
+   "v": 1,
+   "items": {
+    "awning": {
+     "w": "il tendone",
+     "lemma": "tendone"
+    },
+    "seller": {
+     "w": "la venditrice",
+     "lemma": "venditrice"
+    },
+    "stall": {
+     "w": "la bancarella",
+     "lemma": "bancarella"
+    },
+    "tomatoes": {
+     "w": "i pomodori",
+     "lemma": "pomodori"
+    },
+    "bananas": {
+     "w": "le banane",
+     "lemma": "banane"
+    },
+    "sign": {
+     "w": "il cartellino del prezzo",
+     "lemma": "cartellino del prezzo",
+     "forms": [
+      "cartellino"
+     ]
+    },
+    "bread": {
+     "w": "il pane",
+     "lemma": "pane"
+    },
+    "scale": {
+     "w": "la bilancia",
+     "lemma": "bilancia"
+    },
+    "basket": {
+     "w": "il cesto",
+     "lemma": "cesto"
+    }
+   },
+   "rel": [
+    "Il tendone è sopra la bancarella.",
+    "I pomodori sono sulla bancarella.",
+    "Le banane sono accanto ai pomodori.",
+    "Il pane è sulla bancarella.",
+    "La bilancia è a destra del pane.",
+    "Il cesto è a sinistra della bancarella.",
+    "Il cartellino del prezzo è sopra le banane."
+   ],
+   "ins": [
+    {
+     "t": "Tocca la cosa che serve a pesare la frutta.",
+     "a": "scale"
+    },
+    {
+     "t": "Tocca le verdure rosse.",
+     "a": "tomatoes"
+    }
+   ],
+   "act": [
+    {
+     "t": "La venditrice vende frutta e pane.",
+     "a": "seller"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "aeroporto",
+   "v": 1,
+   "items": {
+    "window": {
+     "w": "la finestra",
+     "lemma": "finestra"
+    },
+    "airplane": {
+     "w": "un aereo",
+     "lemma": "aereo"
+    },
+    "sign": {
+     "w": "il cartello",
+     "lemma": "cartello"
+    },
+    "clerk": {
+     "w": "un'impiegata",
+     "lemma": "impiegata"
+    },
+    "counter": {
+     "w": "il banco del check-in",
+     "lemma": "banco del check-in",
+     "forms": [
+      "banco"
+     ]
+    },
+    "passport": {
+     "w": "il passaporto",
+     "lemma": "passaporto"
+    },
+    "passenger": {
+     "w": "il passeggero",
+     "lemma": "passeggero"
+    },
+    "suitcase": {
+     "w": "la valigia",
+     "lemma": "valigia"
+    }
+   },
+   "rel": [
+    "Dalla finestra si vede l'aereo.",
+    "Il cartello è appeso sopra il banco del check-in.",
+    "Il passaporto è sul banco.",
+    "La valigia è accanto al passeggero.",
+    "Il passeggero è a sinistra del banco.",
+    "La finestra è a sinistra del cartello."
+   ],
+   "ins": [
+    {
+     "t": "Tocca il documento che mostri alla frontiera.",
+     "a": "passport"
+    },
+    {
+     "t": "Tocca la cosa che vola.",
+     "a": "airplane"
+    },
+    {
+     "t": "Tocca la persona che lavora al banco.",
+     "a": "clerk"
+    }
+   ],
+   "act": [
+    {
+     "t": "L'impiegata controlla il passaporto.",
+     "a": "clerk"
+    },
+    {
+     "t": "Il passeggero aspetta in fila.",
+     "a": "passenger"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "hotel",
+   "v": 1,
+   "items": {
+    "wardrobe": {
+     "w": "un armadio",
+     "lemma": "armadio"
+    },
+    "picture": {
+     "w": "il quadro",
+     "lemma": "quadro"
+    },
+    "bed": {
+     "w": "il letto",
+     "lemma": "letto"
+    },
+    "pillow": {
+     "w": "il cuscino",
+     "lemma": "cuscino"
+    },
+    "towel": {
+     "w": "un asciugamano",
+     "lemma": "asciugamano"
+    },
+    "nightstand": {
+     "w": "il comodino",
+     "lemma": "comodino"
+    },
+    "lamp": {
+     "w": "la lampada",
+     "lemma": "lampada"
+    },
+    "key": {
+     "w": "la chiave",
+     "lemma": "chiave"
+    }
+   },
+   "rel": [
+    "Il cuscino è sul letto.",
+    "L'asciugamano è sul letto.",
+    "La lampada è sul comodino.",
+    "La chiave è accanto alla lampada.",
+    "Il comodino è a destra del letto.",
+    "Il quadro è appeso sopra il letto.",
+    "L'armadio è a sinistra del letto."
+   ],
+   "ins": [
+    {
+     "t": "Tocca la cosa che apre la porta.",
+     "a": "key"
+    },
+    {
+     "t": "Tocca il mobile dove si mettono i vestiti.",
+     "a": "wardrobe"
+    },
+    {
+     "t": "Tocca la cosa che serve ad asciugarsi.",
+     "a": "towel"
+    }
+   ],
+   "act": [],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "lang": "it",
+   "scene": "restaurante",
+   "v": 1,
+   "items": {
+    "chair": {
+     "w": "la sedia",
+     "lemma": "sedia"
+    },
+    "customer": {
+     "w": "il cliente",
+     "lemma": "cliente"
+    },
+    "table": {
+     "w": "il tavolo",
+     "lemma": "tavolo"
+    },
+    "menu": {
+     "w": "il menù",
+     "lemma": "menù"
+    },
+    "glass": {
+     "w": "il bicchiere",
+     "lemma": "bicchiere"
+    },
+    "bottle": {
+     "w": "la bottiglia",
+     "lemma": "bottiglia"
+    },
+    "bill": {
+     "w": "il conto",
+     "lemma": "conto"
+    },
+    "waiter": {
+     "w": "il cameriere",
+     "lemma": "cameriere"
+    }
+   },
+   "rel": [
+    "Il menù è sul tavolo.",
+    "Il bicchiere è sul tavolo.",
+    "La bottiglia è accanto al bicchiere.",
+    "Il conto è sul tavolo.",
+    "La sedia è a sinistra del tavolo.",
+    "Il cameriere è a destra del tavolo."
+   ],
+   "ins": [
+    {
+     "t": "Tocca la cosa che paghi alla fine.",
+     "a": "bill"
+    },
+    {
+     "t": "Tocca la persona che porta il cibo.",
+     "a": "waiter"
+    },
+    {
+     "t": "Tocca la cosa da cui si beve.",
+     "a": "glass"
+    }
+   ],
+   "act": [
+    {
+     "t": "Il cliente legge il menù.",
+     "a": "customer"
+    }
+   ],
+   "prov": {
+    "by": "claude-autor",
+    "date": "2026-12-03"
+   }
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "WORLD_EVENTS": [
+  {
+   "id": "weihnachtsmarkt",
+   "nome": "Mercado de Natal",
+   "de": "Weihnachtsmarkt",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "fixa",
+    "de": "11-20",
+    "ate": "12-23"
+   },
+   "horas": {
+    "0": [
+     "11:30",
+     "19:30"
+    ],
+    "1": [
+     "10:00",
+     "20:30"
+    ],
+    "2": [
+     "10:00",
+     "20:30"
+    ],
+    "3": [
+     "10:00",
+     "20:30"
+    ],
+    "4": [
+     "10:00",
+     "20:30"
+    ],
+    "5": [
+     "10:00",
+     "20:30"
+    ],
+    "6": [
+     "10:00",
+     "20:30"
+    ]
+   },
+   "lugar": "Rathausplatz e Kartoffelmarkt",
+   "fonte": "https://weihnachtsmarkt.freiburg.de/",
+   "muda": [
+    "banca do entalhador visitante Toni Wehrle",
+    "caneca de Kinderpunsch como lembrança (Pfand)",
+    "exposição de relógios no Kaufhaus"
+   ],
+   "reprise": true
+  },
+  {
+   "id": "nikolaus",
+   "nome": "Visita do Nikolaus",
+   "de": "Nikolaus auf dem Rathausplatz",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "fixa",
+    "de": "12-06",
+    "ate": "12-06"
+   },
+   "horas": {
+    "0": [
+     "16:30",
+     "18:30"
+    ],
+    "1": [
+     "16:30",
+     "18:30"
+    ],
+    "2": [
+     "16:30",
+     "18:30"
+    ],
+    "3": [
+     "16:30",
+     "18:30"
+    ],
+    "4": [
+     "16:30",
+     "18:30"
+    ],
+    "5": [
+     "16:30",
+     "18:30"
+    ],
+    "6": [
+     "16:30",
+     "18:30"
+    ]
+   },
+   "lugar": "Rathausplatz",
+   "fonte": "https://weihnachtsmarkt.freiburg.de/highlights",
+   "muda": [
+    "o Nikolaus chega às 17h e as crianças recitam um verso em troca de um doce"
+   ],
+   "reprise": true
+  },
+  {
+   "id": "muenstermarkt",
+   "nome": "Feira da Catedral",
+   "de": "Münstermarkt",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "semanal",
+    "dias": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "fechaFeriado": true,
+    "fecha": [
+     "08-15"
+    ]
+   },
+   "horas": {
+    "1": [
+     "07:30",
+     "13:30"
+    ],
+    "2": [
+     "07:30",
+     "13:30"
+    ],
+    "3": [
+     "07:30",
+     "13:30"
+    ],
+    "4": [
+     "07:30",
+     "13:30"
+    ],
+    "5": [
+     "07:30",
+     "13:30"
+    ],
+    "6": [
+     "07:30",
+     "14:00"
+    ]
+   },
+   "lugar": "Münsterplatz",
+   "fonte": "https://muenstermarkt.freiburg.de/service/allgemeine-informationen",
+   "muda": [
+    "lado norte com produtores da região, lado sul com comerciantes",
+    "Lange Rote nas barracas do lado norte",
+    "quem procura alguém pergunta aos feirantes"
+   ],
+   "reprise": false,
+   "rotina": true
+  },
+  {
+   "id": "fasnet",
+   "nome": "Carnaval alemânico",
+   "de": "Fasnet",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "pascoa",
+    "de": -52,
+    "ate": -47
+   },
+   "lugar": "Altstadt (Turmstraße, Rathausplatz, Kartoffelmarkt)",
+   "fonte": "https://www.breisgauer-narrenzunft.de/friburger-fasnet-2027/",
+   "muda": [
+    "as guildas tomam a prefeitura (Rathaussturm) na quinta",
+    "máscaras de madeira (Holzlarven) e o grito \"Narri – Narro!\"",
+    "Fasnetsküchli e Scherben nas padarias",
+    "desfile grande na segunda (Fasnetmendig)"
+   ],
+   "reprise": true
+  },
+  {
+   "id": "narrenbier",
+   "nome": "Abertura da Fasnet",
+   "de": "Narrenbier am 11.11.",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "fixa",
+    "de": "11-11",
+    "ate": "11-11"
+   },
+   "lugar": "Altstadt",
+   "fonte": "https://visit.freiburg.de/en/freiburg-fasnet",
+   "muda": [
+    "as guildas abrem a temporada sem máscara, de roupa comum",
+    "no mesmo dia, crianças fazem o desfile de lanternas de São Martinho"
+   ],
+   "reprise": true
+  },
+  {
+   "id": "fruehjahrsmess",
+   "nome": "Feira de primavera",
+   "de": "Frühjahrsmess'",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "fixa",
+    "de": "05-14",
+    "ate": "05-24"
+   },
+   "lugar": "recinto da Messe",
+   "fonte": "https://freiburgermess.freiburg.de/",
+   "muda": [
+    "roda-gigante, barracas e brinquedos",
+    "feirantes visitantes de toda a região"
+   ],
+   "reprise": true
+  },
+  {
+   "id": "weinfest",
+   "nome": "Festa do Vinho",
+   "de": "Freiburger Weinfest",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "semana-do-mes",
+    "mes": 7,
+    "diaSemana": 4,
+    "ordem": 1,
+    "dias": 6
+   },
+   "horas": {
+    "0": [
+     "17:00",
+     "24:00"
+    ],
+    "1": [
+     "17:00",
+     "24:00"
+    ],
+    "2": [
+     "17:00",
+     "24:00"
+    ],
+    "3": [
+     "17:00",
+     "24:00"
+    ],
+    "4": [
+     "17:00",
+     "24:00"
+    ],
+    "5": [
+     "17:00",
+     "24:00"
+    ],
+    "6": [
+     "17:00",
+     "24:00"
+    ]
+   },
+   "lugar": "Münsterplatz",
+   "fonte": "https://weinfest.freiburg.de/",
+   "muda": [
+    "vinicultores de Baden na praça da catedral à noite, com opção sem álcool em toda banca",
+    "taça oficial que ajuda a conservar o Münster"
+   ],
+   "reprise": true
+  },
+  {
+   "id": "herbstmess",
+   "nome": "Feira de outono",
+   "de": "Herbstmess'",
+   "regiao": "de-altstadt",
+   "regra": {
+    "tipo": "fixa",
+    "de": "10-16",
+    "ate": "10-26"
+   },
+   "lugar": "recinto da Messe",
+   "fonte": "https://freiburgermess.freiburg.de/",
+   "muda": [
+    "roda-gigante, barracas e brinquedos",
+    "feirantes visitantes de toda a região"
+   ],
+   "reprise": true
+  }
+ ]
+}

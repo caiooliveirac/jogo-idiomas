@@ -1,7 +1,12 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
+import { ehContagem } from './contagem.ts'
+import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
+import { revEscritas, revSemPalavra } from './rev.ts'
 import { clipId } from './clip.ts'
+import type { OrderDef } from './encomendas.ts'
+import { validateInteriorDef } from './interiores.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
@@ -50,6 +55,8 @@ export interface ValidateContentOptions {
   availableAudioFiles?: Iterable<string>
   /** Flags extras fornecidas por estado/memória externa além das conhecidas do motor. */
   extraKnownFlags?: Iterable<string>
+  /** Catálogo opcional para validar vínculos de interiores sem importar conteúdo no núcleo. */
+  orders?: readonly OrderDef[]
 }
 
 export const DENSITY_REFERENCE = {
@@ -271,6 +278,9 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
     for (const f of extraKnownFlags) produced.add(f)
   }
   for (const f of RELOGIO_FLAGS) produced.add(f)
+  // `rev:<palavra>` é ligada pelo motor quando a palavra do lexicon está para voltar; fora do lexicon continua órfã.
+  const orfas = new Set(revSemPalavra(city))
+  for (const f of revEscritas(city)) if (!orfas.has(f)) produced.add(f)
   if (map.water.length > 1) produced.add('lenda')
   if (city.lostItem) {
     for (const f of LOST_ITEM_ENGINE_FLAGS) produced.add(f)
@@ -278,7 +288,7 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
   // Aproximação monotônica: não aceita produtores atrás da própria flag ou
   // em nós sem entrada. Negação e skills opcionais podem ser satisfeitas;
   // a prova de saída acima não depende de nenhuma delas.
-  const possible = (condition?: FlagCond) => flagList(condition).every(f => f.startsWith('!') || produced.has(f))
+  const possible = (condition?: FlagCond) => flagList(condition).every(f => f.startsWith('!') || produced.has(f) || ehContagem(f))
   let changed = true
   while (changed) {
     const before = produced.size
@@ -525,6 +535,18 @@ function validateCity(
       errors.push({ scope, code: 'spot-unreachable', message: `Ponto "${spot.id}" não possui ponto caminhável ao alcance de interação` })
     }
   }
+  const seenInteriors = new Set<string>()
+  for (const interior of map.interiors ?? []) {
+    const iScope = `${scope}:interior:${interior.id || 'sem-id'}`
+    if (interior.id && seenInteriors.has(interior.id)) {
+      errors.push({ scope: iScope, code: 'interior-duplicate', message: `interior duplicado em ${cityId}: "${interior.id}"` })
+    }
+    if (interior.id) seenInteriors.add(interior.id)
+    const iRes = validateInteriorDef(interior, map, city)
+    for (const issue of iRes.errors) {
+      errors.push({ scope: iScope, code: issue.code, message: issue.message })
+    }
+  }
 
   // Mesmos IDs de nós em A1/A2/B1
   const nodeSets = LEVELS.map(l => new Set(Object.keys(city.dialog[l] ?? {})))
@@ -589,9 +611,11 @@ function validateCity(
 
   // Flags produzidas na cidade
   const producedFlags = collectProducedFlags(city, map, extraKnownFlags)
+  // Contagens, ausência e itens do herói (core/contagem.ts) são flags virtuais: sempre conhecidas.
+  const conhecida = (f: string) => producedFlags.has(f) || ehContagem(f)
   for (const npc of city.npcs) {
     for (const rawFlag of [...flagList(npc.if), ...(npc.capitulos ?? []).flatMap(c => flagList(c.if))]) {
-      if (!producedFlags.has(stripNot(rawFlag))) {
+      if (!conhecida(stripNot(rawFlag))) {
         errors.push({
           scope,
           code: 'orphan-flag',
@@ -603,7 +627,7 @@ function validateCity(
   for (const spot of city.spots ?? []) {
     for (const entry of spot.entries) {
       for (const rawFlag of flagList(entry.if)) {
-        if (!producedFlags.has(stripNot(rawFlag))) {
+        if (!conhecida(stripNot(rawFlag))) {
           errors.push({
             scope,
             code: 'orphan-flag',
@@ -640,7 +664,7 @@ function validateCity(
       // Flags em linhas e motivos musicais
       for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
         for (const rawFlag of flagList(line.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -651,7 +675,7 @@ function validateCity(
       }
       for (const motif of node.motifs ?? []) {
         for (const rawFlag of flagList(motif.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -702,7 +726,7 @@ function validateCity(
           })
         }
         for (const rawFlag of flagList(c.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -743,7 +767,7 @@ function validateCity(
     seenChallengeIds.add(ch.id)
     validateChallengeAgainstCity(ch, city, availableAudio, errors, `${scope}:challenge`)
     for (const flag of ch.contexto?.fimFlags ?? []) {
-      if (!producedFlags.has(flag)) errors.push({ scope, code: 'orphan-flag', message: `desafio ${ch.id} termina com flag sem produtor: ${flag}` })
+      if (!conhecida(flag)) errors.push({ scope, code: 'orphan-flag', message: `desafio ${ch.id} termina com flag sem produtor: ${flag}` })
     }
   }
 
@@ -805,10 +829,36 @@ export function validateWorldContent(
     }
   }
 
+  // Pistas (`pista:*`) viajam entre cidades com o herói (newGame as copia): valem como produzidas em todas.
+  const pistas = new Set<string>()
+  for (const [, entry] of cityEntries) for (const level of LEVELS) for (const node of Object.values(entry.content.dialog[level] ?? {})) {
+    for (const c of node.choices) for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
+  }
+  // Elos e medalhas (core/elos.ts) são flags virtuais: valem como conhecidas para o idioma de cada cidade.
+  const elos = cityEntries.flatMap(([, e]) => [...ELOS, 'pronto'].map(t => `elo:${e.content.lang}:${t}`))
+  const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
+  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas, ...elos, ...medalhas]
+
   let totalChallenges = 0
   for (const [cityId, entry] of cityEntries) {
     totalChallenges += entry.content.challenges?.length ?? 0
-    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, options.extraKnownFlags))
+    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, conhecidas))
+    if (options.orders) {
+      for (const interior of entry.map.interiors ?? []) {
+        for (const target of [...interior.fixtures, ...interior.npcs]) {
+          if (target.interaction?.kind !== 'order') continue
+          const orderId = target.interaction.orderId
+          const order = options.orders.find(o => o.id === orderId)
+          if (!order || ![order.cluePoint, order.counterPoint, order.returnPoint].some(p => p.cityId === cityId)) {
+            errors.push({
+              scope: `city:${cityId}:interior:${interior.id}`,
+              code: 'interior-order-link',
+              message: `alvo "${target.id}" aponta para encomenda inexistente nesta cidade: "${orderId}"`,
+            })
+          }
+        }
+      }
+    }
   }
 
   // Validação das Quests

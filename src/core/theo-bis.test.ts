@@ -96,7 +96,7 @@ function assertNoListeningEvidence(g: Game) {
 describe('O bis à beira do Ill — invariantes estruturais e caminhabilidade', () => {
   it('não duplica Théo em strasbourg.npcs e usa o estojo de acordeão como ponto de exploração', () => {
     expect(strasbourg.npcs.some(n => n.id === 'theo' || n.who === 'theo')).toBe(false)
-    expect(strasbourg.npcs.map(n => n.id)).toEqual(['roux'])
+    expect(strasbourg.npcs[0].id).toBe('roux') // moradores do enredo (Henri, Joris) entram depois da Madame Roux
     expect(SPOT).toBeDefined()
     expect(SPOT.kind).toBe('estojo-acordeao')
     expect(SPOT.doneFlag).toBe('theo:bis-concluido')
@@ -801,7 +801,7 @@ describe('Coexistência #48 + #47 + #46 — save v3 unificado (Théo, encomendas
 
     // 2) Viaja para Strasbourg: recebe pista:* de Freiburg, conclui o bis de Théo com dedicatória e avança encomenda no Henri
     let g = openFromMem(mem, 'A2', 15_000)
-    expect(strasbourg.npcs.map(n => n.id)).toEqual(['roux'])
+    expect(strasbourg.npcs.filter(n => n.who === 'theo')).toEqual([]) // Théo segue como estojo, não morador
     expect(g.state.flags).toContain('pista:strasbourg-livro')
     expect(g.state.flags).toContain('theo:estilo-valsa')
     expect(g.state.orders['weber-alsacia']?.stage).toBe('pista-lida')

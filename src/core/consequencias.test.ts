@@ -19,9 +19,21 @@ describe('mapa de consequências', () => {
     expect(quem('pista:schieber').has('mia')).toBe(true)
     expect(quem('mia:holz').has('joris')).toBe(true)
   })
-  it('acha a dedicatória a Roux que só o Théo relê', () => {
-    const f = soQuemGravou(mapaConsequencias(cidades)).find(x => x.flag === 'theo:dedicatoria:roux')
-    expect(f?.reage.every(u => u.quem === 'theo')).toBe(true)
+  it('a dedicatória a Roux chega a ela: a Roux reage, e o que ela decide volta ao Théo', () => {
+    const mapa = mapaConsequencias(cidades)
+    const quem = (flag: string) => new Set(mapa.find(f => f.flag === flag)?.reage.map(u => u.quem).filter(Boolean))
+    expect(soQuemGravou(mapa).map(f => f.flag)).not.toContain('theo:dedicatoria:roux')
+    expect(quem('theo:dedicatoria:roux').has('roux')).toBe(true)
+    // ponto de exploração conta como reação de quem fala ali (o estojo do Théo)
+    expect(quem('theo:roux:mot').has('theo')).toBe(true)
+    expect(quem('theo:roux:surprise').has('theo')).toBe(true)
+    expect(quem('theo:roux:mot-lu').has('roux')).toBe(true)
+  })
+  it('fim de conversa (`done`) vale como origem para quem o lê, sem virar escolha órfã', () => {
+    const mapa = mapaConsequencias(cidades)
+    expect(semOrigem(mapa).map(f => f.flag)).not.toContain('theo:roux:recu')
+    expect(mapa.find(f => f.flag === 'theo:roux:recu')?.fim).toBe(true)
+    expect(semConsequencia(mapa).some(f => f.fim)).toBe(false)
   })
   it('flag do motor não conta como órfã', () => {
     const mapa = mapaConsequencias(cidades, new Set(['pista:jonas', 'devolvido']))

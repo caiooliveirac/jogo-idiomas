@@ -1,0 +1,3374 @@
+{
+ "ALTSTADT": {
+  "id": "de-altstadt",
+  "lang": "de",
+  "culture": "Praça, casas em enxaimel e campos de uma cidade histórica alemã.",
+  "name": "Altstadt am Markt",
+  "size": {
+   "width": 76,
+   "depth": 62
+  },
+  "palette": {
+   "sky": "#a9cad6",
+   "fog": "#c3d8ce",
+   "sun": "#ffedc8",
+   "vegetation": "#78874a"
+  },
+  "terrain": {
+   "ground": {
+    "light": "ground/painted-plaza",
+    "hd": "altstadt/plaster-normal"
+   },
+   "paths": [
+    {
+     "points": [
+      {
+       "x": -14,
+       "z": 2.8
+      },
+      {
+       "x": -24,
+       "z": 2.8
+      },
+      {
+       "x": -29,
+       "z": 1.3
+      },
+      {
+       "x": -33,
+       "z": -1.5
+      },
+      {
+       "x": -38,
+       "z": -3.9
+      }
+     ],
+     "width": 4.25,
+     "surface": {
+      "light": "ground/road"
+     }
+    }
+   ],
+   "obstacles": [
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": -22.2,
+       "z": -2
+      },
+      "width": 2.5,
+      "depth": 3.2,
+      "yaw": 0
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 26.3,
+       "z": 13
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 1.5707963267948966
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 26.04059953636431,
+       "z": 14.637790070187222
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 1.2566370614359172
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 25.28779007018722,
+       "z": 16.115261837150108
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0.9424777960769379
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 24.115261837150108,
+       "z": 17.28779007018722
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0.6283185307179586
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 22.637790070187222,
+       "z": 18.04059953636431
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0.3141592653589793
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 21,
+       "z": 18.3
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": 0
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 19.362209929812778,
+       "z": 18.040599536364315
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -0.3141592653589793
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 17.884738162849892,
+       "z": 17.28779007018722
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -0.6283185307179586
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 16.71220992981278,
+       "z": 16.115261837150108
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -0.9424777960769379
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 16.71220992981278,
+       "z": 9.884738162849892
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -2.199114857512855
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 17.884738162849892,
+       "z": 8.71220992981278
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -2.5132741228718345
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 19.362209929812778,
+       "z": 7.959400463635687
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -2.827433388230814
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 21,
+       "z": 7.7
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -3.141592653589793
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 22.637790070187222,
+       "z": 7.959400463635686
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -3.4557519189487724
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 24.115261837150108,
+       "z": 8.71220992981278
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -3.7699111843077517
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 25.28779007018722,
+       "z": 9.884738162849892
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -4.084070449666731
+     }
+    },
+    {
+     "shape": "box",
+     "bounds": {
+      "center": {
+       "x": 26.04059953636431,
+       "z": 11.362209929812778
+      },
+      "width": 1.5,
+      "depth": 0.6,
+      "yaw": -4.39822971502571
+     }
+    },
+    {
+     "shape": "circle",
+     "center": {
+      "x": -33,
+      "z": -3.78
+     },
+     "radius": 0.4
+    },
+    {
+     "shape": "circle",
+     "center": {
+      "x": -33,
+      "z": 0.7799999999999998
+     },
+     "radius": 0.4
+    }
+   ],
+   "splat": {
+    "light": "ground/market-fields",
+    "hd": "altstadt/plaster-grain"
+   },
+   "heights": {
+    "columns": 39,
+    "rows": 32,
+    "meters": [
+     1.78,
+     1.58,
+     1.39,
+     1.21,
+     1.06,
+     0.96,
+     0.91,
+     0.92,
+     0.98,
+     1.1,
+     1.25,
+     1.43,
+     1.63,
+     1.83,
+     2.01,
+     2.17,
+     2.28,
+     2.34,
+     2.35,
+     2.3,
+     2.19,
+     2.05,
+     1.87,
+     1.67,
+     1.47,
+     1.28,
+     1.12,
+     1,
+     0.93,
+     0.91,
+     0.95,
+     1.04,
+     1.18,
+     1.35,
+     1.54,
+     1.75,
+     1.94,
+     2.11,
+     2.24,
+     1.51,
+     0.94,
+     0.77,
+     0.68,
+     0.63,
+     0.61,
+     0.63,
+     0.68,
+     0.77,
+     0.88,
+     1.01,
+     1.14,
+     1.27,
+     1.39,
+     1.48,
+     1.54,
+     1.57,
+     1.56,
+     1.52,
+     1.44,
+     1.33,
+     1.2,
+     1.07,
+     0.94,
+     0.82,
+     0.72,
+     0.65,
+     0.61,
+     0.61,
+     0.65,
+     0.73,
+     0.83,
+     0.95,
+     1.08,
+     1.22,
+     1.34,
+     1.44,
+     1.63,
+     2.34,
+     1.26,
+     0.79,
+     0.47,
+     0.37,
+     0.37,
+     0.39,
+     0.43,
+     0.49,
+     0.56,
+     0.64,
+     0.72,
+     0.8,
+     0.86,
+     0.91,
+     0.94,
+     0.95,
+     0.94,
+     0.9,
+     0.85,
+     0.78,
+     0.7,
+     0.62,
+     0.54,
+     0.47,
+     0.42,
+     0.38,
+     0.37,
+     0.38,
+     0.41,
+     0.46,
+     0.53,
+     0.6,
+     0.68,
+     0.76,
+     0.83,
+     0.89,
+     1.1,
+     1.68,
+     2.34,
+     1.05,
+     0.69,
+     0.44,
+     0.27,
+     0.2,
+     0.23,
+     0.26,
+     0.3,
+     0.34,
+     0.38,
+     0.42,
+     0.45,
+     0.47,
+     0.48,
+     0.48,
+     0.47,
+     0.45,
+     0.42,
+     0.38,
+     0.34,
+     0.3,
+     0.26,
+     0.23,
+     0.21,
+     0.19,
+     0.19,
+     0.2,
+     0.22,
+     0.25,
+     0.28,
+     0.32,
+     0.36,
+     0.4,
+     0.44,
+     0.46,
+     0.67,
+     1.13,
+     1.66,
+     2.24,
+     0.94,
+     0.65,
+     0.45,
+     0.3,
+     0.17,
+     0.1,
+     0.11,
+     0.13,
+     0.14,
+     0.16,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.16,
+     0.15,
+     0.13,
+     0.12,
+     0.1,
+     0.09,
+     0.08,
+     0.07,
+     0.07,
+     0.07,
+     0.07,
+     0.08,
+     0.09,
+     0.11,
+     0.12,
+     0.14,
+     0.15,
+     0.16,
+     0.17,
+     0.35,
+     0.68,
+     1.1,
+     1.57,
+     2.05,
+     0.91,
+     0.69,
+     0.51,
+     0.35,
+     0.21,
+     0.08,
+     0.01,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.13,
+     0.35,
+     0.66,
+     1.03,
+     1.42,
+     1.8,
+     1,
+     0.8,
+     0.61,
+     0.42,
+     0.25,
+     0.1,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.12,
+     0.33,
+     0.61,
+     0.92,
+     1.24,
+     1.53,
+     1.17,
+     0.96,
+     0.73,
+     0.5,
+     0.28,
+     0.11,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.12,
+     0.3,
+     0.54,
+     0.8,
+     1.04,
+     1.27,
+     1.41,
+     1.15,
+     0.86,
+     0.58,
+     0.32,
+     0.12,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.11,
+     0.26,
+     0.46,
+     0.67,
+     0.87,
+     1.07,
+     1.68,
+     1.34,
+     0.98,
+     0.64,
+     0.34,
+     0.12,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.09,
+     0.22,
+     0.38,
+     0.55,
+     0.73,
+     0.94,
+     1.83,
+     1.51,
+     1.07,
+     0.67,
+     0.35,
+     0.12,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.08,
+     0.19,
+     0.32,
+     0.47,
+     0.66,
+     0.91,
+     1.63,
+     1.35,
+     1.02,
+     0.68,
+     0.34,
+     0.12,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.06,
+     0.16,
+     0.28,
+     0.44,
+     0.66,
+     0.99,
+     1.28,
+     1.07,
+     0.81,
+     0.53,
+     0.28,
+     0.1,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.05,
+     0.14,
+     0.26,
+     0.45,
+     0.73,
+     1.15,
+     0.85,
+     0.74,
+     0.57,
+     0.38,
+     0.2,
+     0.07,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.05,
+     0.13,
+     0.28,
+     0.5,
+     0.85,
+     1.37,
+     0.69,
+     0.42,
+     0.36,
+     0.25,
+     0.14,
+     0.05,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.04,
+     0.13,
+     0.28,
+     0.51,
+     0.86,
+     1.35,
+     1.08,
+     0.62,
+     0.33,
+     0.16,
+     0.09,
+     0.04,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.04,
+     0.12,
+     0.27,
+     0.49,
+     0.79,
+     1.2,
+     1.35,
+     0.79,
+     0.44,
+     0.22,
+     0.1,
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.04,
+     0.11,
+     0.23,
+     0.4,
+     0.63,
+     0.91,
+     1.47,
+     0.86,
+     0.48,
+     0.24,
+     0.11,
+     0.04,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.03,
+     0.09,
+     0.17,
+     0.28,
+     0.42,
+     0.59,
+     1.39,
+     0.85,
+     0.48,
+     0.25,
+     0.12,
+     0.04,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.05,
+     0.14,
+     0.28,
+     0.49,
+     0.74,
+     1.04,
+     1.15,
+     0.73,
+     0.45,
+     0.26,
+     0.13,
+     0.05,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.07,
+     0.21,
+     0.42,
+     0.71,
+     1.07,
+     1.47,
+     0.99,
+     0.66,
+     0.44,
+     0.28,
+     0.16,
+     0.06,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.1,
+     0.28,
+     0.56,
+     0.93,
+     1.35,
+     1.8,
+     0.91,
+     0.66,
+     0.47,
+     0.32,
+     0.19,
+     0.08,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.12,
+     0.35,
+     0.67,
+     1.07,
+     1.51,
+     1.94,
+     0.94,
+     0.73,
+     0.55,
+     0.38,
+     0.22,
+     0.09,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.12,
+     0.34,
+     0.64,
+     0.98,
+     1.34,
+     1.68,
+     1.07,
+     0.87,
+     0.67,
+     0.46,
+     0.26,
+     0.11,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.12,
+     0.32,
+     0.58,
+     0.86,
+     1.15,
+     1.41,
+     1.27,
+     1.04,
+     0.8,
+     0.54,
+     0.3,
+     0.12,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.11,
+     0.28,
+     0.5,
+     0.73,
+     0.96,
+     1.17,
+     1.53,
+     1.24,
+     0.92,
+     0.61,
+     0.33,
+     0.12,
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.01,
+     0.1,
+     0.25,
+     0.42,
+     0.61,
+     0.8,
+     1,
+     1.8,
+     1.42,
+     1.03,
+     0.66,
+     0.35,
+     0.13,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.01,
+     0.08,
+     0.21,
+     0.35,
+     0.51,
+     0.69,
+     0.91,
+     2.05,
+     1.57,
+     1.1,
+     0.68,
+     0.35,
+     0.17,
+     0.16,
+     0.15,
+     0.14,
+     0.12,
+     0.11,
+     0.09,
+     0.08,
+     0.07,
+     0.07,
+     0.07,
+     0.07,
+     0.08,
+     0.09,
+     0.1,
+     0.12,
+     0.13,
+     0.15,
+     0.16,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.16,
+     0.14,
+     0.13,
+     0.11,
+     0.1,
+     0.17,
+     0.3,
+     0.45,
+     0.65,
+     0.94,
+     2.24,
+     1.66,
+     1.13,
+     0.67,
+     0.46,
+     0.44,
+     0.4,
+     0.36,
+     0.32,
+     0.28,
+     0.25,
+     0.22,
+     0.2,
+     0.19,
+     0.19,
+     0.21,
+     0.23,
+     0.26,
+     0.3,
+     0.34,
+     0.38,
+     0.42,
+     0.45,
+     0.47,
+     0.48,
+     0.48,
+     0.47,
+     0.45,
+     0.42,
+     0.38,
+     0.34,
+     0.3,
+     0.26,
+     0.23,
+     0.2,
+     0.27,
+     0.44,
+     0.69,
+     1.05,
+     2.34,
+     1.68,
+     1.1,
+     0.89,
+     0.83,
+     0.76,
+     0.68,
+     0.6,
+     0.53,
+     0.46,
+     0.41,
+     0.38,
+     0.37,
+     0.38,
+     0.42,
+     0.47,
+     0.54,
+     0.62,
+     0.7,
+     0.78,
+     0.85,
+     0.9,
+     0.94,
+     0.95,
+     0.94,
+     0.91,
+     0.86,
+     0.8,
+     0.72,
+     0.64,
+     0.56,
+     0.49,
+     0.43,
+     0.39,
+     0.37,
+     0.37,
+     0.47,
+     0.79,
+     1.26,
+     2.34,
+     1.63,
+     1.44,
+     1.34,
+     1.22,
+     1.08,
+     0.95,
+     0.83,
+     0.73,
+     0.65,
+     0.61,
+     0.61,
+     0.65,
+     0.72,
+     0.82,
+     0.94,
+     1.07,
+     1.2,
+     1.33,
+     1.44,
+     1.52,
+     1.56,
+     1.57,
+     1.54,
+     1.48,
+     1.39,
+     1.27,
+     1.14,
+     1.01,
+     0.88,
+     0.77,
+     0.68,
+     0.63,
+     0.61,
+     0.63,
+     0.68,
+     0.77,
+     0.94,
+     1.51,
+     2.24,
+     2.11,
+     1.94,
+     1.75,
+     1.54,
+     1.35,
+     1.18,
+     1.04,
+     0.95,
+     0.91,
+     0.93,
+     1,
+     1.12,
+     1.28,
+     1.47,
+     1.67,
+     1.87,
+     2.05,
+     2.19,
+     2.3,
+     2.35,
+     2.34,
+     2.28,
+     2.17,
+     2.01,
+     1.83,
+     1.63,
+     1.43,
+     1.25,
+     1.1,
+     0.98,
+     0.92,
+     0.91,
+     0.96,
+     1.06,
+     1.21,
+     1.39,
+     1.58,
+     1.78
+    ]
+   }
+  },
+  "spawns": {
+   "home": {
+    "x": 0,
+    "z": -3.6
+   },
+   "estrada": {
+    "x": -20.5,
+    "z": 2.8
+   }
+  },
+  "lots": [
+   {
+    "id": "arquivo",
+    "bounds": {
+     "center": {
+      "x": -19,
+      "z": -15
+     },
+     "width": 8,
+     "depth": 7,
+     "yaw": 0
+    },
+    "floors": 3,
+    "appearance": {
+     "light": "lot/altstadt-arquivo"
+    },
+    "station": "arquivo",
+    "door": {
+     "x": -19,
+     "z": -10.1
+    },
+    "sign": "Stadtarchiv"
+   },
+   {
+    "id": "biblioteca",
+    "bounds": {
+     "center": {
+      "x": -9,
+      "z": -15.5
+     },
+     "width": 9,
+     "depth": 8,
+     "yaw": 0
+    },
+    "floors": 3,
+    "appearance": {
+     "light": "lot/altstadt-biblioteca"
+    },
+    "station": "biblioteca",
+    "door": {
+     "x": -9,
+     "z": -10.1
+    },
+    "sign": "Stadtbibliothek"
+   },
+   {
+    "id": "apotheke",
+    "bounds": {
+     "center": {
+      "x": 0,
+      "z": -15
+     },
+     "width": 6,
+     "depth": 7,
+     "yaw": 0
+    },
+    "floors": 3,
+    "appearance": {
+     "light": "lot/altstadt-apotheke"
+    },
+    "door": {
+     "x": 0,
+     "z": -10.1
+    },
+    "sign": "Apotheke"
+   },
+   {
+    "id": "baeckerei",
+    "bounds": {
+     "center": {
+      "x": 7.5,
+      "z": -15
+     },
+     "width": 6,
+     "depth": 7,
+     "yaw": 0
+    },
+    "floors": 2,
+    "appearance": {
+     "light": "lot/altstadt-baeckerei"
+    },
+    "door": {
+     "x": 7.5,
+     "z": -10.1
+    },
+    "sign": "Bäckerei Schmidt"
+   },
+   {
+    "id": "radio",
+    "bounds": {
+     "center": {
+      "x": 17,
+      "z": -15
+     },
+     "width": 8,
+     "depth": 7,
+     "yaw": 0
+    },
+    "floors": 3,
+    "appearance": {
+     "light": "lot/altstadt-radio"
+    },
+    "station": "radio",
+    "door": {
+     "x": 17,
+     "z": -10.1
+    },
+    "sign": "Funkhaus"
+   },
+   {
+    "id": "klinikum",
+    "bounds": {
+     "center": {
+      "x": -16,
+      "z": 15.5
+     },
+     "width": 13,
+     "depth": 8,
+     "yaw": 3.141592653589793
+    },
+    "floors": 3,
+    "appearance": {
+     "light": "lot/altstadt-klinikum"
+    },
+    "door": {
+     "x": -16,
+     "z": 10.1
+    },
+    "sign": "Klinikum · Notaufnahme"
+   },
+   {
+    "id": "gruender",
+    "bounds": {
+     "center": {
+      "x": -2,
+      "z": 15.5
+     },
+     "width": 8,
+     "depth": 7,
+     "yaw": 3.141592653589793
+    },
+    "floors": 4,
+    "appearance": {
+     "light": "lot/altstadt-gruender"
+    },
+    "door": {
+     "x": -2,
+     "z": 10.6
+    },
+    "sign": "Gründerzentrum"
+   },
+   {
+    "id": "ginasio",
+    "bounds": {
+     "center": {
+      "x": 9.5,
+      "z": 15.5
+     },
+     "width": 10,
+     "depth": 7,
+     "yaw": 3.141592653589793
+    },
+    "floors": 2,
+    "appearance": {
+     "light": "lot/altstadt-ginasio"
+    },
+    "station": "ginasio",
+    "door": {
+     "x": 9.5,
+     "z": 10.6
+    },
+    "sign": "Turnhalle"
+   }
+  ],
+  "props": [
+   {
+    "id": "fountain-0",
+    "at": {
+     "x": 0,
+     "z": 0
+    },
+    "scale": 4.2,
+    "appearance": {
+     "light": "prop/fountain"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 0,
+      "z": 0
+     },
+     "radius": 2.3
+    }
+   },
+   {
+    "id": "litfass-1",
+    "at": {
+     "x": 6.5,
+     "z": -4.5
+    },
+    "appearance": {
+     "light": "prop/litfass"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 6.5,
+      "z": -4.5
+     },
+     "radius": 0.75
+    },
+    "sign": "Heute Abend: Konzert im Dom"
+   },
+   {
+    "id": "stage-2",
+    "at": {
+     "x": -9,
+     "z": 2
+    },
+    "appearance": {
+     "light": "prop/stage"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -9,
+      "z": 2
+     },
+     "radius": 2.2
+    },
+    "station": "praca",
+    "access": {
+     "x": -11.9,
+     "z": 2
+    },
+    "sign": "Bühne"
+   },
+   {
+    "id": "stall-3",
+    "at": {
+     "x": 9,
+     "z": 3.5
+    },
+    "yaw": -0.3,
+    "appearance": {
+     "light": "prop/stall"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 9,
+      "z": 3.5
+     },
+     "radius": 1.3
+    },
+    "sign": "Wochenmarkt"
+   },
+   {
+    "id": "arena-4",
+    "at": {
+     "x": 21,
+     "z": 13
+    },
+    "appearance": {
+     "light": "prop/arena"
+    },
+    "station": "arena",
+    "access": {
+     "x": 15.3,
+     "z": 13
+    },
+    "sign": "Arena"
+   },
+   {
+    "id": "ubahn-5",
+    "at": {
+     "x": -24,
+     "z": -2
+    },
+    "appearance": {
+     "light": "prop/ubahn"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -24,
+      "z": -2
+     },
+     "radius": 0.3
+    },
+    "sign": "U"
+   },
+   {
+    "id": "ambulance-6",
+    "at": {
+     "x": -20,
+     "z": 9.5
+    },
+    "yaw": 1.5707963267948966,
+    "appearance": {
+     "light": "prop/ambulance"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -20,
+      "z": 9.5
+     },
+     "radius": 1.6
+    }
+   },
+   {
+    "id": "tree-7",
+    "at": {
+     "x": -24,
+     "z": -8
+    },
+    "scale": 1.25,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -24,
+      "z": -8
+     },
+     "radius": 0.45
+    }
+   },
+   {
+    "id": "tree-8",
+    "at": {
+     "x": -14,
+     "z": -8
+    },
+    "scale": 1.25,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -14,
+      "z": -8
+     },
+     "radius": 0.45
+    }
+   },
+   {
+    "id": "tree-9",
+    "at": {
+     "x": 12,
+     "z": -8
+    },
+    "scale": 1.25,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 12,
+      "z": -8
+     },
+     "radius": 0.45
+    }
+   },
+   {
+    "id": "tree-10",
+    "at": {
+     "x": 24,
+     "z": -8
+    },
+    "scale": 1.4,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 24,
+      "z": -8
+     },
+     "radius": 0.45
+    }
+   },
+   {
+    "id": "tree-11",
+    "at": {
+     "x": -25,
+     "z": 8
+    },
+    "scale": 1.25,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -25,
+      "z": 8
+     },
+     "radius": 0.45
+    }
+   },
+   {
+    "id": "tree-12",
+    "at": {
+     "x": -6,
+     "z": 10.5
+    },
+    "scale": 1.1,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -6,
+      "z": 10.5
+     },
+     "radius": 0.45
+    }
+   },
+   {
+    "id": "tree-13",
+    "at": {
+     "x": 15,
+     "z": 9.5
+    },
+    "scale": 1.25,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 15,
+      "z": 9.5
+     },
+     "radius": 0.45
+    }
+   },
+   {
+    "id": "pine-14",
+    "at": {
+     "x": 26,
+     "z": 3
+    },
+    "scale": 1.3,
+    "appearance": {
+     "light": "prop/pine"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 26,
+      "z": 3
+     },
+     "radius": 0.4
+    }
+   },
+   {
+    "id": "pine-15",
+    "at": {
+     "x": -26,
+     "z": 14
+    },
+    "scale": 1.4,
+    "appearance": {
+     "light": "prop/pine"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -26,
+      "z": 14
+     },
+     "radius": 0.4
+    }
+   },
+   {
+    "id": "pine-16",
+    "at": {
+     "x": 26,
+     "z": -18
+    },
+    "scale": 1.2,
+    "appearance": {
+     "light": "prop/pine"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 26,
+      "z": -18
+     },
+     "radius": 0.4
+    }
+   },
+   {
+    "id": "bench-17",
+    "at": {
+     "x": -4,
+     "z": 5.5
+    },
+    "yaw": 0,
+    "appearance": {
+     "light": "prop/bench"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -4,
+      "z": 5.5
+     },
+     "radius": 0.8
+    }
+   },
+   {
+    "id": "bench-18",
+    "at": {
+     "x": 4,
+     "z": -5.5
+    },
+    "yaw": 3.141592653589793,
+    "appearance": {
+     "light": "prop/bench"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 4,
+      "z": -5.5
+     },
+     "radius": 0.8
+    }
+   },
+   {
+    "id": "bench-19",
+    "at": {
+     "x": 16,
+     "z": -7.5
+    },
+    "yaw": 0,
+    "appearance": {
+     "light": "prop/bench"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 16,
+      "z": -7.5
+     },
+     "radius": 0.8
+    }
+   },
+   {
+    "id": "lamp-20",
+    "at": {
+     "x": -6,
+     "z": -7
+    },
+    "appearance": {
+     "light": "prop/lamp"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -6,
+      "z": -7
+     },
+     "radius": 0.15
+    }
+   },
+   {
+    "id": "lamp-21",
+    "at": {
+     "x": 6,
+     "z": 7
+    },
+    "appearance": {
+     "light": "prop/lamp"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 6,
+      "z": 7
+     },
+     "radius": 0.15
+    }
+   },
+   {
+    "id": "lamp-22",
+    "at": {
+     "x": -15,
+     "z": 6
+    },
+    "appearance": {
+     "light": "prop/lamp"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -15,
+      "z": 6
+     },
+     "radius": 0.15
+    }
+   },
+   {
+    "id": "lamp-23",
+    "at": {
+     "x": 15,
+     "z": 4
+    },
+    "appearance": {
+     "light": "prop/lamp"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 15,
+      "z": 4
+     },
+     "radius": 0.15
+    }
+   },
+   {
+    "id": "lamp-24",
+    "at": {
+     "x": -22,
+     "z": -10
+    },
+    "appearance": {
+     "light": "prop/lamp"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -22,
+      "z": -10
+     },
+     "radius": 0.15
+    }
+   },
+   {
+    "id": "bush-25",
+    "at": {
+     "x": -12,
+     "z": 9
+    },
+    "scale": 2,
+    "appearance": {
+     "light": "prop/bush"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -12,
+      "z": 9
+     },
+     "radius": 0.3
+    }
+   },
+   {
+    "id": "bush-26",
+    "at": {
+     "x": 3,
+     "z": 10
+    },
+    "scale": 2,
+    "appearance": {
+     "light": "prop/bush"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 3,
+      "z": 10
+     },
+     "radius": 0.3
+    }
+   },
+   {
+    "id": "flower-27",
+    "at": {
+     "x": -11,
+     "z": 9.5
+    },
+    "scale": 2.5,
+    "appearance": {
+     "light": "prop/flower"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -11,
+      "z": 9.5
+     },
+     "radius": 0.3
+    }
+   },
+   {
+    "id": "flower-28",
+    "at": {
+     "x": 2,
+     "z": 10.5
+    },
+    "scale": 2.5,
+    "appearance": {
+     "light": "prop/flower"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 2,
+      "z": 10.5
+     },
+     "radius": 0.3
+    }
+   },
+   {
+    "id": "linde-1",
+    "at": {
+     "x": -34,
+     "z": -19
+    },
+    "scale": 1.05,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -34,
+      "z": -19
+     },
+     "radius": 0.4515
+    }
+   },
+   {
+    "id": "linde-2",
+    "at": {
+     "x": -34,
+     "z": -11
+    },
+    "scale": 0.82,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -34,
+      "z": -11
+     },
+     "radius": 0.35259999999999997
+    }
+   },
+   {
+    "id": "linde-3",
+    "at": {
+     "x": -29,
+     "z": -14
+    },
+    "scale": 0.85,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -29,
+      "z": -14
+     },
+     "radius": 0.3655
+    }
+   },
+   {
+    "id": "linde-4",
+    "at": {
+     "x": -30,
+     "z": -22
+    },
+    "scale": 1.02,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -30,
+      "z": -22
+     },
+     "radius": 0.4386
+    }
+   },
+   {
+    "id": "linde-5",
+    "at": {
+     "x": -33,
+     "z": 11
+    },
+    "scale": 0.95,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -33,
+      "z": 11
+     },
+     "radius": 0.4085
+    }
+   },
+   {
+    "id": "linde-6",
+    "at": {
+     "x": -30,
+     "z": 19
+    },
+    "scale": 1.1,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -30,
+      "z": 19
+     },
+     "radius": 0.47300000000000003
+    }
+   },
+   {
+    "id": "linde-7",
+    "at": {
+     "x": -33,
+     "z": 23
+    },
+    "scale": 0.81,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -33,
+      "z": 23
+     },
+     "radius": 0.3483
+    }
+   },
+   {
+    "id": "linde-8",
+    "at": {
+     "x": -29,
+     "z": 27
+    },
+    "scale": 0.92,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -29,
+      "z": 27
+     },
+     "radius": 0.3956
+    }
+   },
+   {
+    "id": "linde-9",
+    "at": {
+     "x": -22,
+     "z": -25
+    },
+    "scale": 0.85,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -22,
+      "z": -25
+     },
+     "radius": 0.3655
+    }
+   },
+   {
+    "id": "linde-10",
+    "at": {
+     "x": -13,
+     "z": -26
+    },
+    "scale": 1.02,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -13,
+      "z": -26
+     },
+     "radius": 0.4386
+    }
+   },
+   {
+    "id": "linde-11",
+    "at": {
+     "x": 4,
+     "z": -26
+    },
+    "scale": 0.95,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 4,
+      "z": -26
+     },
+     "radius": 0.4085
+    }
+   },
+   {
+    "id": "linde-12",
+    "at": {
+     "x": 26,
+     "z": -24
+    },
+    "scale": 1.05,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 26,
+      "z": -24
+     },
+     "radius": 0.4515
+    }
+   },
+   {
+    "id": "linde-13",
+    "at": {
+     "x": 33,
+     "z": -13
+    },
+    "scale": 1.3,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 33,
+      "z": -13
+     },
+     "radius": 0.559
+    }
+   },
+   {
+    "id": "linde-14",
+    "at": {
+     "x": 34,
+     "z": 1
+    },
+    "scale": 0.9,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 34,
+      "z": 1
+     },
+     "radius": 0.387
+    }
+   },
+   {
+    "id": "linde-15",
+    "at": {
+     "x": 30,
+     "z": 14
+    },
+    "scale": 1.05,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 30,
+      "z": 14
+     },
+     "radius": 0.4515
+    }
+   },
+   {
+    "id": "linde-16",
+    "at": {
+     "x": 34,
+     "z": 23
+    },
+    "scale": 1.05,
+    "appearance": {
+     "light": "prop/tree"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 34,
+      "z": 23
+     },
+     "radius": 0.4515
+    }
+   },
+   {
+    "id": "feira-ervas",
+    "at": {
+     "x": 13.5,
+     "z": 1.3
+    },
+    "yaw": -0.22,
+    "scale": 0.85,
+    "appearance": {
+     "light": "prop/herb-stall"
+    },
+    "sign": "Kräuter",
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 13.5,
+      "z": 1.3
+     },
+     "radius": 1.4
+    }
+   },
+   {
+    "id": "cafe-oeste",
+    "at": {
+     "x": 4.6,
+     "z": -10.1
+    },
+    "yaw": 0.48,
+    "appearance": {
+     "light": "prop/cafe"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 4.6,
+      "z": -10.1
+     },
+     "radius": 0.67
+    }
+   },
+   {
+    "id": "cafe-leste",
+    "at": {
+     "x": 10,
+     "z": -10.1
+    },
+    "yaw": -0.39,
+    "appearance": {
+     "light": "prop/cafe"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 10,
+      "z": -10.1
+     },
+     "radius": 0.67
+    }
+   },
+   {
+    "id": "jardineira-arquivo",
+    "at": {
+     "x": -21.8,
+     "z": -10.7
+    },
+    "appearance": {
+     "light": "prop/planter"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -21.8,
+      "z": -10.7
+     },
+     "radius": 0.67
+    }
+   },
+   {
+    "id": "jardineira-biblioteca",
+    "at": {
+     "x": -6,
+     "z": -10.7
+    },
+    "appearance": {
+     "light": "prop/planter"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -6,
+      "z": -10.7
+     },
+     "radius": 0.67
+    }
+   },
+   {
+    "id": "jardineira-hospital",
+    "at": {
+     "x": -11.7,
+     "z": 10.8
+    },
+    "appearance": {
+     "light": "prop/planter"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": -11.7,
+      "z": 10.8
+     },
+     "radius": 0.67
+    }
+   },
+   {
+    "id": "jardineira-feira",
+    "at": {
+     "x": 10.4,
+     "z": 1.1
+    },
+    "yaw": 0.46,
+    "appearance": {
+     "light": "prop/planter"
+    },
+    "obstacle": {
+     "shape": "circle",
+     "center": {
+      "x": 10.4,
+      "z": 1.1
+     },
+     "radius": 0.67
+    }
+   }
+  ],
+  "residents": [
+   {
+    "id": "consulta",
+    "at": {
+     "x": -14,
+     "z": 10.4
+    },
+    "name": "Dr. Weber · Notaufnahme",
+    "greeting": "Notaufnahme, Dr. Weber. Wir sind heute unterbesetzt. Kannst du den Patienten in Kabine drei übernehmen? Danach brauche ich eine kurze Übergabe.",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "missionId": "consulta"
+   },
+   {
+    "id": "pitch",
+    "at": {
+     "x": 0.5,
+     "z": 10.8
+    },
+    "name": "Lena · Gründerzentrum",
+    "greeting": "Morgen ist Demo Day, und uns fehlt noch ein Pitch. Hast du zwei Minuten, um mir deine Idee zu verkaufen?",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "missionId": "pitch"
+   },
+   {
+    "id": "mercado",
+    "at": {
+     "x": 11,
+     "z": 5.6
+    },
+    "name": "Frau Yilmaz · Marktstand",
+    "greeting": "Frisches Obst, frisches Gemüse! Was darf’s denn sein? Heute gibt es Erdbeeren aus der Pfalz.",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "missionId": "mercado"
+   },
+   {
+    "id": "hug",
+    "at": {
+     "x": 7.5,
+     "z": -10.4
+    },
+    "name": "Frau Hug · Bäckerei",
+    "greeting": "Guten Morgen! Die Brezeln sind noch warm. Möchten Sie eine?",
+    "appearance": {
+     "light": "resident/worker"
+    }
+   },
+   {
+    "id": "keller",
+    "at": {
+     "x": 24.5,
+     "z": 3.5
+    },
+    "name": "Frau Keller · Nachbarin",
+    "greeting": "Hallo! Ich bin Frau Keller, Ihre Nachbarin. Und das hier ist Luna.",
+    "appearance": {
+     "light": "resident/worker"
+    }
+   },
+   {
+    "id": "morador-0",
+    "at": {
+     "x": -17.4,
+     "z": -10.1
+    },
+    "name": "Frau Albers · Archiv",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Arquivista"
+   },
+   {
+    "id": "morador-1",
+    "at": {
+     "x": -7.4,
+     "z": -10.1
+    },
+    "name": "Frau Lindner · Bibliothek",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Bibliotecária"
+   },
+   {
+    "id": "morador-2",
+    "at": {
+     "x": 18.6,
+     "z": -10.1
+    },
+    "name": "Jonas · Radio Altstadt",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Radialista"
+   },
+   {
+    "id": "morador-3",
+    "at": {
+     "x": -6.4,
+     "z": 3.2
+    },
+    "name": "Der Ausrufer",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Pregoeiro"
+   },
+   {
+    "id": "morador-4",
+    "at": {
+     "x": -4.2,
+     "z": 3.2
+    },
+    "name": "Frau Kranz · Schreibstube",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Escrivã"
+   },
+   {
+    "id": "morador-5",
+    "at": {
+     "x": 2.6,
+     "z": 1.2
+    },
+    "name": "Trainer Okafor",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Mestre de Combos"
+   },
+   {
+    "id": "morador-6",
+    "at": {
+     "x": -15.2,
+     "z": -10.1
+    },
+    "name": "Die Dompteurin",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Domadora"
+   },
+   {
+    "id": "morador-7",
+    "at": {
+     "x": 23.6,
+     "z": 14.2
+    },
+    "name": "Arenawache",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Guarda da Arena"
+   },
+   {
+    "id": "morador-8",
+    "at": {
+     "x": -22.2,
+     "z": -4.2
+    },
+    "name": "Reisende",
+    "greeting": "Hallo!",
+    "appearance": {
+     "light": "resident/worker"
+    },
+    "role": "Viajante"
+   }
+  ],
+  "exits": [
+   {
+    "id": "estrada",
+    "kind": "road",
+    "at": {
+     "x": -33,
+     "z": -1.5
+    },
+    "radius": 1.55,
+    "preloadRadius": 14,
+    "toRegion": "de-landstrasse",
+    "toSpawn": "home",
+    "labelPt": "Estrada",
+    "sign": "Nach Frankreich"
+   }
+  ],
+  "assets": {
+   "light": [
+    "adventurer",
+    "resident/worker",
+    "worker",
+    "prop/fountain",
+    "prop/litfass",
+    "prop/stage",
+    "prop/stall",
+    "prop/arena",
+    "prop/ubahn",
+    "prop/ambulance",
+    "prop/tree",
+    "prop/pine",
+    "prop/bench",
+    "prop/lamp",
+    "prop/bush",
+    "prop/flower",
+    "ground/painted-plaza",
+    "ground/market-fields",
+    "ground/road",
+    "prop/herb-stall",
+    "prop/cafe",
+    "prop/planter",
+    "lot/altstadt-arquivo",
+    "lot/altstadt-biblioteca",
+    "lot/altstadt-apotheke",
+    "lot/altstadt-baeckerei",
+    "lot/altstadt-radio",
+    "lot/altstadt-klinikum",
+    "lot/altstadt-gruender",
+    "lot/altstadt-ginasio"
+   ],
+   "hd": [
+    "altstadt/plaster-grain",
+    "altstadt/plaster-normal",
+    "altstadt/linden",
+    "altstadt/basis-js",
+    "altstadt/basis-wasm",
+    "altstadt/basis-license"
+   ]
+  },
+  "budget": {
+   "siteLightBytes": 2100000,
+   "siteHighBytes": 2600000,
+   "artifactAddedBytes": 0
+  },
+  "view": {
+   "yaw": 0.1,
+   "pitch": 0.4,
+   "distance": 15.8,
+   "targetHeight": 2.8
+  }
+ },
+ "ALTSTADT_ASSETS": {
+  "adventurer": {
+   "bytes": 621164,
+   "offline": true
+  },
+  "hooded-adventurer": {
+   "bytes": 569028,
+   "offline": true
+  },
+  "worker": {
+   "bytes": 188768,
+   "offline": true
+  },
+  "dragon-whelp": {
+   "bytes": 96084,
+   "offline": true
+  },
+  "ambulance": {
+   "bytes": 39344,
+   "offline": true
+  },
+  "sedan": {
+   "bytes": 32048,
+   "offline": true
+  },
+  "tree-oak": {
+   "bytes": 5812,
+   "offline": true
+  },
+  "tree-pine": {
+   "bytes": 6140,
+   "offline": true
+  },
+  "fountain": {
+   "bytes": 24208,
+   "offline": true
+  },
+  "man": {
+   "bytes": 274588,
+   "offline": true
+  },
+  "suit": {
+   "bytes": 290112,
+   "offline": true
+  },
+  "shirt": {
+   "bytes": 276704,
+   "offline": true
+  },
+  "woman": {
+   "bytes": 271292,
+   "offline": true
+  },
+  "dress": {
+   "bytes": 273204,
+   "offline": true
+  },
+  "alt": {
+   "bytes": 273436,
+   "offline": true
+  },
+  "tex-cobble-c": {
+   "bytes": 54916,
+   "offline": true
+  },
+  "tex-cobble-n": {
+   "bytes": 60375,
+   "offline": true
+  },
+  "tex-cobble-r": {
+   "bytes": 42953,
+   "offline": true
+  },
+  "tex-roof-c": {
+   "bytes": 58023,
+   "offline": true
+  },
+  "tex-roof-n": {
+   "bytes": 63941,
+   "offline": true
+  },
+  "tex-roof-r": {
+   "bytes": 35787,
+   "offline": true
+  },
+  "tex-brick-c": {
+   "bytes": 40234,
+   "offline": true
+  },
+  "tex-brick-n": {
+   "bytes": 52355,
+   "offline": true
+  },
+  "tex-brick-r": {
+   "bytes": 29069,
+   "offline": true
+  },
+  "tex-grass-c": {
+   "bytes": 70627,
+   "offline": true
+  },
+  "tex-grass-n": {
+   "bytes": 83698,
+   "offline": true
+  },
+  "tex-grass-r": {
+   "bytes": 44905,
+   "offline": true
+  },
+  "tex-plaster-n": {
+   "bytes": 17071,
+   "offline": true
+  },
+  "tex-plaster-r": {
+   "bytes": 53400,
+   "offline": true
+  },
+  "sky": {
+   "bytes": 27215,
+   "offline": true
+  },
+  "sky-env": {
+   "bytes": 131121,
+   "offline": true
+  },
+  "stadtarchiv": {
+   "bytes": 71476,
+   "offline": true
+  },
+  "lot/fachwerk": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/klinik": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/glass": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/brick": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/funk": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/plain": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/fountain": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/litfass": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/tree": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/pine": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/bush": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/flower": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/bench": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/lamp": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/ubahn": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/stall": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/ambulance": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/car": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/stage": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "prop/arena": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": []
+  },
+  "lot/stadtarchiv": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": [
+    "stadtarchiv"
+   ]
+  },
+  "ground/plaza": {
+   "bytes": 0,
+   "offline": true
+  },
+  "ground/meadow": {
+   "bytes": 0,
+   "offline": true
+  },
+  "ground/road": {
+   "bytes": 0,
+   "offline": true
+  },
+  "resident/worker": {
+   "bytes": 0,
+   "offline": true,
+   "dependencies": [
+    "worker"
+   ]
+  },
+  "prop/herb-stall": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/cafe": {
+   "bytes": 0,
+   "offline": true
+  },
+  "prop/planter": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-arquivo": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-biblioteca": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-apotheke": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-baeckerei": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-radio": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-klinikum": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-gruender": {
+   "bytes": 0,
+   "offline": true
+  },
+  "lot/altstadt-ginasio": {
+   "bytes": 0,
+   "offline": true
+  },
+  "ground/painted-plaza": {
+   "bytes": 0,
+   "offline": true
+  },
+  "ground/market-fields": {
+   "bytes": 0,
+   "offline": true
+  },
+  "altstadt/plaster-grain": {
+   "bytes": 40000,
+   "dependencies": [
+    "altstadt/basis-js",
+    "altstadt/basis-wasm"
+   ]
+  },
+  "altstadt/plaster-normal": {
+   "bytes": 300000,
+   "dependencies": [
+    "altstadt/basis-js",
+    "altstadt/basis-wasm"
+   ]
+  },
+  "altstadt/linden": {
+   "bytes": 100000
+  },
+  "altstadt/basis-js": {
+   "bytes": 100000,
+   "dependencies": [
+    "altstadt/basis-license"
+   ]
+  },
+  "altstadt/basis-wasm": {
+   "bytes": 650000,
+   "dependencies": [
+    "altstadt/basis-license"
+   ]
+  },
+  "altstadt/basis-license": {
+   "bytes": 12000
+  }
+ },
+ "LANDSTRASSE": {
+  "id": "de-landstrasse",
+  "lang": "de",
+  "culture": "Trecho de estrada que liga a praça ao campo.",
+  "name": "Landstraße",
+  "size": {
+   "width": 30,
+   "depth": 18
+  },
+  "palette": {
+   "sky": "#a9cad6",
+   "fog": "#c3d8ce",
+   "sun": "#ffedc8",
+   "vegetation": "#78874a"
+  },
+  "terrain": {
+   "ground": {
+    "light": "ground/meadow"
+   },
+   "obstacles": [],
+   "paths": [
+    {
+     "points": [
+      {
+       "x": -15,
+       "z": 0
+      },
+      {
+       "x": 15,
+       "z": 0
+      }
+     ],
+     "width": 4,
+     "surface": {
+      "light": "ground/road"
+     }
+    }
+   ]
+  },
+  "spawns": {
+   "home": {
+    "x": 6.5,
+    "z": 0
+   }
+  },
+  "lots": [],
+  "props": [],
+  "residents": [],
+  "exits": [
+   {
+    "id": "altstadt",
+    "kind": "road",
+    "at": {
+     "x": 12.5,
+     "z": 0
+    },
+    "radius": 1.55,
+    "preloadRadius": 14,
+    "toRegion": "de-altstadt",
+    "toSpawn": "estrada",
+    "labelPt": "Voltar à Altstadt"
+   }
+  ],
+  "assets": {
+   "light": [
+    "ground/meadow",
+    "ground/road",
+    "adventurer"
+   ],
+   "hd": []
+  },
+  "budget": {
+   "siteLightBytes": 621164,
+   "siteHighBytes": 621164,
+   "artifactAddedBytes": 0
+  }
+ }
+}
