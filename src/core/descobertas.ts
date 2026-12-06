@@ -343,6 +343,9 @@ export const PROPRIEDADES_GABARITO_DESCOBERTA = [
   'wrongTargetFeedback',
   'rightFeedback',
   'arrivalConfirm',
+  // IDs editoriais podem conter o destino (e não aparecem na cena).
+  'variantId',
+  'varianteId',
 ] as const
 
 const GABARITO_DESCOBERTA_SET = new Set<string>(PROPRIEDADES_GABARITO_DESCOBERTA)
@@ -367,7 +370,6 @@ export interface AlvoDescobertaVisivel {
 /** Snapshot imutável e sem gabarito com apenas o que o jogador vê na descoberta. */
 export interface VisaoDescoberta {
   readonly descobertaId: string
-  readonly varianteId: string
   readonly cidade: string
   readonly idioma: string
   readonly nivel: Level
@@ -779,7 +781,7 @@ export function validateDiscoveryDef(
       req(Boolean(target.featureLabel?.trim()), `targets[${idx}].featureLabel ausente`)
       req(Number.isFinite(target.at?.x) && Number.isFinite(target.at?.z), `targets[${idx}].at inválido`)
       if (target.mapAnchor) {
-        req(Boolean(target.mapAnchor.label?.trim()) && Number.isFinite(target.mapAnchor.offset?.x) &&
+        req(typeof target.mapAnchor.label === 'string' && Boolean(target.mapAnchor.label.trim()) && Number.isFinite(target.mapAnchor.offset?.x) &&
           Number.isFinite(target.mapAnchor.offset?.z), `targets[${idx}].mapAnchor inválido`)
       }
       req(isValidLocalizedText(target.caption), `targets[${idx}].caption incompleta`)
@@ -787,13 +789,14 @@ export function validateDiscoveryDef(
 
       // Posição caminhável e não sobreposta a outro target na mesma cidade
       const tCityId = targetCityOf(def, target)
+      const map = opts.world?.cities[tCityId]?.map
       for (let j = 0; j < idx; j++) {
         const prev = def.targets[j]
         if (
           targetCityOf(def, prev) === tCityId &&
           Number.isFinite(prev.at?.x) && Number.isFinite(prev.at?.z) &&
           Number.isFinite(target.at?.x) && Number.isFinite(target.at?.z) &&
-          sameCoords(prev.at, target.at)
+          sameCoords(map ? discoveryTargetPosition(prev, map) : prev.at, map ? discoveryTargetPosition(target, map) : target.at)
         ) {
           errors.push(`targets[${idx}] sobrepõe posição fixa de targets[${j}] em ${tCityId}`)
         }
@@ -1705,6 +1708,7 @@ export function submitDiscoveryChoice(
 
   prog.stage = 'destino-descoberto'
   prog.chosenTargetId = chosenTarget.id
+  prog.assists = assists
   prog.resolvedFirstTry = firstTry
   prog.resolvedMode = skill
   delete prog.lastWrongTargetId
@@ -1864,6 +1868,7 @@ export function submitDiscoveryProduction(
 
   prog.stage = 'destino-descoberto'
   prog.chosenTargetId = target.id
+  prog.assists = assists
   prog.resolvedFirstTry = firstTry
   prog.resolvedMode = input
   delete prog.lastWrongTargetId
@@ -2122,14 +2127,17 @@ export function construirVisaoDescoberta(
   prog: DiscoveryProgress,
   level: Level,
   comTraducao: boolean,
+  world?: WorldDef,
 ): VisaoDescoberta {
   const src = variant.source[level]
-  const falasFonte: FalaDescobertaVisivel[] = src.lines.map(l => (
+  const sourceVisible = prog.inspectedSource || level === 'A1' || comTraducao
+  const falasFonte: FalaDescobertaVisivel[] = (sourceVisible ? src.lines : []).map(l => (
     comTraducao ? { texto: l.text, traducao: l.pt } : { texto: l.text }
   ))
   const inspected = new Set(prog.inspectedTargets)
   const alvos: AlvoDescobertaVisivel[] = def.targets.map((t, indice) => {
     const isInspected = inspected.has(t.id)
+    const map = world?.cities[targetCityOf(def, t)]?.map
     return {
       indice,
       id: t.id,
@@ -2139,13 +2147,12 @@ export function construirVisaoDescoberta(
       ...(level === 'B1' && isInspected ? { descricao: t.description.text } : {}),
       ...(isInspected ? { inspecao: t.inspect[level].text } : {}),
       ...(level === 'A1' ? { arteAlt: t.artwork.alt } : {}),
-      posicao: { x: t.at.x, z: t.at.z },
+      posicao: map ? discoveryTargetPosition(t, map) : { ...t.at },
     }
   })
 
   return deepFreeze({
     descobertaId: def.id,
-    varianteId: variant.id,
     cidade: def.sourcePoint.cityId,
     idioma: def.lang.trim().toLowerCase(),
     nivel: level,
@@ -2430,7 +2437,7 @@ export function auditDiscoveriesFirstButton(
 
           const prog = g.state.discoveries[def.id]
           const comTraducao = sourceCity.content.tuning[level].gloss === 'sempre'
-          const visao = construirVisaoDescoberta(def, variant, prog, level, comTraducao)
+          const visao = construirVisaoDescoberta(def, variant, prog, level, comTraducao, world)
           const violacoes = auditarIsolamentoVisaoDescoberta(visao)
           opts.aoObservarVisao?.(visao)
 

@@ -216,7 +216,7 @@ function showForecast(challengeId?: string) {
   const g = ref.current
   if (!g) return
   const all = cityChallenges(g.city.id)
-  if (!all.length) return
+  if (!all.length) { discoveryCtrl.openList(); return }
   const next = nextPendingChallenge(g.city.id, g.state.flags)
   const ch = (challengeId ? all.find(c => c.id === challengeId) : undefined)
     ?? next

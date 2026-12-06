@@ -7,7 +7,7 @@ import { ORDERS } from '../content/encomendas/index.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import {
-  activeDiscoveryDestination, confirmDiscoveryArrival, discoveryChallengeId,
+  activeDiscoveryDestination, construirVisaoDescoberta, confirmDiscoveryArrival, discoveryChallengeId,
   discoveryPointPosition, discoveryRewardFlags, discoveryTargetPosition,
   nearbyDiscoveryArrival, nearbyDiscoveryPoint, recordDiscoveryAudioPlayed,
   type DiscoveryDef,
@@ -327,7 +327,17 @@ describe.each(scenarios)('QA real: $def.id ($def.lang)', ({ def, ids, cues, deta
     const h = harness(def, level, null, false, [hugId])
     h.openAtSource()
     expect(h.panel.innerHTML).not.toContain('<svg')
+    expect(h.panel.innerHTML).not.toContain(def.variants[0].id)
+    expect(h.panel.innerHTML).toContain('Sem áudio nesta atividade')
+    const before = construirVisaoDescoberta(def, def.variants[0], h.progress(), level, false, world)
+    expect(before.falasFonte).toEqual([])
+    expect(before).not.toHaveProperty('varianteId')
     h.inspect()
+    expect(h.panel.innerHTML).not.toContain(def.variants[0].id)
+    const after = construirVisaoDescoberta(def, def.variants[0], h.progress(), level, false, world)
+    expect(after.falasFonte).toHaveLength(def.variants[0].source[level].lines.length)
+    expect(Object.isFrozen(after)).toBe(true)
+    expect(Object.isFrozen(after.alvos[0])).toBe(true)
     h.select(ids[0])
     expect(h.progress().resolvedMode).toBe('leitura')
     expectOnly(h, def.lang, 'leitura', 1)
@@ -543,12 +553,18 @@ describe.each(scenarios)('QA real: $def.id ($def.lang)', ({ def, ids, cues, deta
     // Flags do save v3 do storylet anterior à fábrica (PR #46).
     const cityId = def.sourcePoint.cityId
     const legacy = harness(def, 'B1', JSON.stringify({
-      v: 3, hero: { city: cityId, xp: 7, items: def.lang === 'de' ? { [item]: 1 } : {}, friends: { [def.sourcePoint.npcId!]: 1 } },
-      world: { [cityId]: { flags: legacyFlags, completedStorylets: [legacyStory], npcMemory: {} } },
+      v: 3, hero: { city: cityId, xp: 7, items: def.lang === 'de' ? { [item]: 1 } : {}, friends: { [def.discoverReward!.reward!.friend!]: 1 },
+        ...(def.lang === 'de' ? { itemProvenance: { [item]: [{ city: cityId, npc: 'klara', story: 'Leitura da placa histórica do Historisches Kaufhaus com Klara' }] } } : {}) },
+      world: { [cityId]: { flags: legacyFlags, completedStorylets: [legacyStory], npcMemory: { [def.sourcePoint.npcId!]: { affinity: 1 } } } },
+      diary: { v: 1, entries: [{ city: cityId, storylet: legacyStory }] },
+      orders: { 'hug-padaria': { variantId: 'pedido-legado', stage: 'pista-lida' } },
     }))
     legacy.reload(cityId, 'B1', true)
     expect(legacy.ref.current.state.flags).toContain(legacyFlag)
     expect(legacy.memory().world?.[cityId]?.completedStorylets).toContain(legacyStory)
+    expect(legacy.memory().world?.[cityId]?.npcMemory).toEqual({ [def.sourcePoint.npcId!]: { affinity: 1 } })
+    expect(legacy.memory().diary).toEqual({ v: 1, entries: [{ city: cityId, storylet: legacyStory }] })
+    expect(legacy.memory().orders?.['hug-padaria']).toBeDefined()
     legacy.openAtSource(); legacy.inspect()
     const before = structuredClone(legacy.ref.current.state.hero)
     legacy.select(ids[0])
@@ -565,6 +581,10 @@ it('dois idiomas, um #vocab-painel/VocabStore e o mesmo save de ida e volta', ()
   const h = harness(de.def)
   h.openAtSource(); h.inspect(); h.saveWord(de.word)
   h.select(de.ids[0]); h.finish(de.def, de.ids[0])
+  h.reload('freiburg', 'B1', true)
+  h.openAtSource()
+  expect(h.panel.innerHTML).toContain('Resumo de evidências')
+  expect(h.panel.innerHTML).toContain('Palavras salvas <small>(1)</small>')
   // Já consultou painel; demonstra só em variante inédita.
   h.action('next-variant'); h.openAtSource(); h.inspect(); h.select(de.ids[1]); h.finish(de.def, de.ids[1])
   const deProfile = structuredClone(h.totals('de'))

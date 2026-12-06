@@ -91,11 +91,20 @@ console.log(`Encomendas validadas: ${ORDERS.length} · variantes: ${ORDERS.reduc
 
 // Descobertas de informação também entram no gate de entrega.
 const { DISCOVERIES } = await import('../src/content/descobertas/index.ts')
-const { validateDiscoveryDef } = await import('../src/core/descobertas.ts')
+const { discoveryChallengeId, validateDiscoveryDef } = await import('../src/core/descobertas.ts')
 const discoveryIds = new Set()
+// Uma descoberta não pode confundir histórico/evidências/vocabulário de outra
+// aventura. As modalidades usam o mesmo ID somente dentro da própria definição.
+const usedChallengeIds = new Set([
+  ...Object.values(world.cities).flatMap(c => (c.content.challenges ?? []).map(ch => ch.id)),
+  ...ORDERS.flatMap(o => Object.values(o.challengeIds ?? {})),
+])
 for (const discovery of DISCOVERIES) {
   if (discoveryIds.has(discovery.id)) failures.push(`[discovery] id duplicado: ${discovery.id}`)
   discoveryIds.add(discovery.id)
+  const challengeId = discoveryChallengeId(discovery)
+  if (usedChallengeIds.has(challengeId)) failures.push(`[discovery] challengeId em uso: ${challengeId}`)
+  usedChallengeIds.add(challengeId)
   for (const error of validateDiscoveryDef(discovery, { world, rpg }).errors) {
     failures.push(`[discovery] ${discovery.id}: ${error}`)
   }

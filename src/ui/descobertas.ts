@@ -213,7 +213,7 @@ export function renderDiscoveryPanelHtml(opts: RenderDiscoveryPanelOpts): string
     const speaker = resolveSpeaker(discovery.sourcePoint.npcId, src.speaker)
     const sourceExamined = Boolean(progress?.inspectedSource || isA1)
     const sourceLinesHtml = src.lines
-      .map((l, i) => renderLocalizedLine(l, discovery.lang, lexicon, gloss, `src:${variant.id}:${i}`, revealedGlossIds, `discovery:${discovery.id}:source`))
+      .map((l, i) => renderLocalizedLine(l, discovery.lang, lexicon, gloss, `src:${i}`, revealedGlossIds, `discovery:${discovery.id}:source`))
       .join('')
 
     const sourceBodyHtml = sourceExamined
@@ -227,7 +227,7 @@ export function renderDiscoveryPanelHtml(opts: RenderDiscoveryPanelOpts): string
     const hintHtml = hintVisible
       ? `<div class="descoberta-dica" role="note">
           <strong>Dica graduada (conta como apoio):</strong>
-          ${renderLocalizedLine(variant.hint[level], discovery.lang, lexicon, gloss, `hint:${variant.id}`, revealedGlossIds, `discovery:${discovery.id}:hint`)}
+          ${renderLocalizedLine(variant.hint[level], discovery.lang, lexicon, gloss, 'hint', revealedGlossIds, `discovery:${discovery.id}:hint`)}
         </div>`
       : ''
 
@@ -237,7 +237,7 @@ export function renderDiscoveryPanelHtml(opts: RenderDiscoveryPanelOpts): string
     const wrongHtml = wrongFb
       ? `<div class="descoberta-erro" role="alert">
           <strong>Ainda não é este destino — tente novamente!</strong>
-          ${renderLocalizedLine(wrongFb, discovery.lang, lexicon, gloss, `wrong:${variant.id}:${progress?.wrongAttempts ?? 0}`, revealedGlossIds, `discovery:${discovery.id}:wrong`)}
+          ${renderLocalizedLine(wrongFb, discovery.lang, lexicon, gloss, `wrong:${progress?.wrongAttempts ?? 0}`, revealedGlossIds, `discovery:${discovery.id}:wrong`)}
           <p class="hint">${esc(discovery.actions.retryHint)}</p>
         </div>`
       : ''
@@ -311,6 +311,7 @@ export function renderDiscoveryPanelHtml(opts: RenderDiscoveryPanelOpts): string
 
     bodyHtml = `<section class="descoberta-fonte" aria-label="${esc(src.heading)}">
       <p class="descoberta-falante"><strong>${esc(speaker)}</strong> · <span>${esc(src.heading)}</span></p>
+      <p class="hint">Leitura em ${esc(langName)} · produção própria opcional (${speechSupported ? 'escrita ou fala' : 'escrita'}). Sem áudio nesta atividade; ajuda e repetição contam só como exposição.</p>
       ${sourceBodyHtml}
     </section>
     <div class="descoberta-barra-apoio">
@@ -328,7 +329,7 @@ export function renderDiscoveryPanelHtml(opts: RenderDiscoveryPanelOpts): string
     const chosen = dest?.target ?? discovery.targets.find(t => t.id === progress?.chosenTargetId)
     const destCityId = dest?.cityId ?? targetCityIdOf(discovery, chosen)
     const inOtherCity = destCityId !== currentCityId
-    const rightLine = renderLocalizedLine(variant.rightFeedback[level], discovery.lang, lexicon, gloss, `right:${variant.id}`, revealedGlossIds, `discovery:${discovery.id}:right`)
+    const rightLine = renderLocalizedLine(variant.rightFeedback[level], discovery.lang, lexicon, gloss, 'right', revealedGlossIds, `discovery:${discovery.id}:right`)
 
     bodyHtml = `<section class="descoberta-bloco descoberta-sucesso">
       <p class="descoberta-falante"><strong>${esc(resolveSpeaker(discovery.sourcePoint.npcId, variant.source[level].speaker))}</strong></p>
@@ -398,7 +399,7 @@ export function renderDiscoveryPanelHtml(opts: RenderDiscoveryPanelOpts): string
     const firstTry = Boolean(progress?.resolvedFirstTry && (progress?.wrongArrivals ?? 0) === 0)
     const lines = firstTry ? confirmScene.firstTry : confirmScene.afterRecovery
     const linesHtml = lines
-      .map((l, i) => renderLocalizedLine(l, discovery.lang, lexicon, gloss, `done:${variant.id}:${i}`, revealedGlossIds, `discovery:${discovery.id}:done`))
+      .map((l, i) => renderLocalizedLine(l, discovery.lang, lexicon, gloss, `done:${i}`, revealedGlossIds, `discovery:${discovery.id}:done`))
       .join('')
     const badge = firstTry
       ? '<span class="ev-tag ok">Descoberto e confirmado de primeira</span>'
@@ -515,6 +516,7 @@ export function renderDiscoveriesListHtml(opts: RenderDiscoveriesListOpts): stri
         <span class="ev-tag ${stage === 'concluida' ? 'ok' : 'ajuda'}">${esc(DISCOVERY_STAGE_BADGE[stage])}</span>
       </div>
       <p class="hint">${esc(def.summary)}</p>
+      <p class="hint">Prática em ${esc(langDisplayName(def.lang))}: leitura + ação; produção própria opcional. Sem escuta nesta atividade.</p>
       <div class="descoberta-acoes">${actions}</div>
     </li>`
   }).join('')
