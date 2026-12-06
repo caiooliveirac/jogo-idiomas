@@ -32,9 +32,13 @@ if (alvo) {
 }
 for (const c of cidades) if (freqs[c.lang]) for (const n of LEVELS) {
   const r = resumo(c, n, freqs[c.lang], base.nomes[c.lang])
-  const uma = r.alvos.filter(a => a.cenas <= 1).map(a => a.palavra), muda = r.alvos.filter(a => !a.dita).length
-  console.log(`${c.id} ${n}: ${r.cenas} cenas, ${r.falas} falas, ${r.mediaPorFala} palavras/fala, ${r.cobertura}% na faixa do nível · palavras-alvo: ${r.alvos.length}, em uma cena só ${uma.length}, nunca ditas pelo jogador ${muda}`)
-  if (tudo && uma.length) console.log(`  uma cena só: ${uma.join(', ')}`)
+  const usadas = r.alvos.filter(a => a.cenas > 0)
+  const uma = usadas.filter(a => a.cenas === 1).map(a => a.palavra), mudas = usadas.filter(a => !a.dita).map(a => a.palavra)
+  const umaVoz = usadas.filter(a => a.cenas > 1 && a.vozes === 1).map(a => a.palavra)
+  console.log(`${c.id} ${n}: ${r.cenas} cenas, ${r.falas} falas, ${r.mediaPorFala} palavras/fala, ${r.cobertura}% na faixa do nível · palavras-alvo em uso: ${usadas.length}, em um lugar só ${uma.length}, nunca ditas pelo jogador ${mudas.length}`)
+  if (tudo && uma.length) console.log(`  um lugar só: ${uma.join(', ')}`)
+  if (tudo && mudas.length) console.log(`  nunca ditas: ${mudas.join(', ')}`)
+  if (tudo && umaVoz.length) console.log(`  uma voz só: ${umaVoz.join(', ')}`)
 }
 const novos = regua(cidades, freqs, base, !tudo)
 console.log(novos.length ? `\n${tudo ? 'Achados (antigos e novos)' : 'Nós novos fora da régua'}: ${novos.length}` : '\nNós novos: dentro da régua.')

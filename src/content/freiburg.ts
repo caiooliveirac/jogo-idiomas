@@ -13,7 +13,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Das rote?', pt: 'O vermelho?', ok: true, info: true, reply: [{ who: 'lena', de: 'Ja! Das rote! Da, im Wasser!', pt: 'Sim! O vermelho! Ali, na água!' }] },
-      { de: 'Ich hole es!', pt: 'Eu pego!', ok: true, effect: 'ajudar' },
+      { de: 'Ich hole es!', pt: 'Eu pego!', ok: true, producoes: ['Ich helfe dir!', 'Ich hole das Boot!'], effect: 'ajudar' },
       { de: 'Brot?', pt: 'Pão?', ok: false, reply: [{ who: 'lena', de: 'Nein! Mein Boot! Da!', pt: 'Não! Meu barco! Ali!' }] },
       { de: 'Tschüss!', pt: 'Tchau!', ok: true, effect: 'ignorar', reply: [{ who: 'lena', de: 'Oh … Tschüss.', pt: 'Ah… tchau.' }] },
     ],
@@ -25,7 +25,7 @@ const A1: Dialog = {
       { who: 'lena', de: 'Ich bin Lena!', pt: 'Eu sou a Lena!' },
     ],
     choices: [
-      { de: 'Hallo, Lena!', pt: 'Oi, Lena!', ok: true, effect: 'devolvido' },
+      { de: 'Hallo, Lena!', pt: 'Oi, Lena!', ok: true, producoes: ['Hier ist dein Boot!', 'Hallo! Ich bin neu hier.'], effect: 'devolvido' },
       { de: 'Wer? Jonas?', pt: 'Quem? O Jonas?', ok: true, info: true, skill: 'versoes', set: ['pista:jonas'], reward: { jobXp: 10 }, reply: [{ who: 'lena', de: 'Ja! Jonas! … Oder der Wind?', pt: 'Sim! O Jonas! … Ou o vento?' }] },
       { de: 'Wer bist du?', pt: 'Quem é você?', ok: true, info: true, reply: [{ who: 'lena', de: 'Lena! Oma hat die Bäckerei. Da!', pt: 'Lena! A vovó tem a padaria. Ali!' }] },
     ],
@@ -36,7 +36,7 @@ const A1: Dialog = {
       { who: 'hug', de: 'Hallo! Ich bin Frau Hug. Eine Brezel?', pt: 'Olá! Eu sou a Frau Hug. Um pretzel?' },
     ],
     choices: [
-      { de: 'Ja, bitte!', pt: 'Sim, por favor!', ok: true, producoes: ['Ich möchte eine Brezel.'], next: 'hug_tuete', set: ['item:Brezel'] },
+      { de: 'Ja, bitte!', pt: 'Sim, por favor!', ok: true, producoes: ['Ich möchte eine Brezel.', 'Eine Brezel, bitte.'], next: 'hug_tuete', set: ['item:Brezel'] },
       { de: 'Was ist da drin?', pt: 'O que tem dentro?', ok: true, info: true, skill: 'ingredientes', reward: { jobXp: 10 }, reply: [{ who: 'hug', de: 'Mehl, Wasser, Salz!', pt: 'Farinha, água, sal!' }] },
       { de: 'Ein Boot, bitte.', pt: 'Um barco, por favor.', ok: false, reply: [{ who: 'hug', de: 'Ein Boot? Haha, nein! Hier gibt es Brot.', pt: 'Um barco? Haha, não! Aqui tem pão.' }] },
     ],
@@ -49,10 +49,10 @@ const A1: Dialog = {
       { who: 'hug', de: 'Meine Enkelin Lena spielt am Bächle.', pt: 'Minha neta Lena brinca no Bächle.', if: '!devolvido' },
     ],
     choices: [
-      { de: 'Hier, ein Euro.', pt: 'Aqui, um euro.', ok: true, producoes: ['Das ist ein Euro.'], effect: 'padaria', if: '!devolvido' },
+      { de: 'Hier, ein Euro.', pt: 'Aqui, um euro.', ok: true, producoes: ['Das ist ein Euro.', 'Ein Euro für die Brezel.'], effect: 'padaria', if: '!devolvido' },
       { de: 'Billiger, bitte?', pt: 'Mais barato, por favor?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 10, jobXp: 10 }, reply: [{ who: 'hug', de: 'Haha! Okay, neunzig Cent.', pt: 'Haha! Tá, noventa centavos.' }] },
       { de: 'Hier, zehn Euro.', pt: 'Aqui, dez euros.', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Zehn? Nein! Ein Euro!', pt: 'Dez? Não! Um euro!' }] },
-      { de: 'Danke schön!', pt: 'Muito obrigado!', ok: true, producoes: ['Vielen Dank!'], effect: 'padaria', if: 'devolvido' },
+      { de: 'Danke schön!', pt: 'Muito obrigado!', ok: true, producoes: ['Vielen Dank!', 'Danke für die Tüte!', 'Danke! Die Bäckerei ist super!'], effect: 'padaria', if: 'devolvido' },
     ],
   },
   lena_rennen: {
@@ -61,8 +61,8 @@ const A1: Dialog = {
       { who: 'lena', de: 'Zwei Boote! Ein Rennen?', pt: 'Dois barcos! Uma corrida?' },
     ],
     choices: [
-      { de: 'Das grüne?', pt: 'O verde?', ok: true, info: true, reply: [{ who: 'lena', de: 'Ja! Das grüne ist für dich. Das rote ist meins.', pt: 'Sim! O verde é seu. O vermelho é meu.' }] },
-      { de: 'Ja! Los!', pt: 'Sim! Vamos!', ok: true, effect: 'regata' },
+      { de: 'Das grüne?', pt: 'O verde?', ok: true, info: true, reply: [{ who: 'lena', de: 'Ja! Das grüne ist deins. Das rote ist meins.', pt: 'Sim! O verde é seu. O vermelho é meu.' }] },
+      { de: 'Ja! Los!', pt: 'Sim! Vamos!', ok: true, producoes: ['Ja, ein Rennen!', 'Los, ein Rennen!'], effect: 'regata' },
       { de: 'Nein, danke.', pt: 'Não, obrigado.', ok: true, effect: 'fim', set: ['rennen:nein'], reply: [{ who: 'lena', de: 'Schade! Morgen?', pt: 'Que pena! Amanhã?' }] },
     ],
   },
@@ -72,7 +72,7 @@ const A1: Dialog = {
       { who: 'lena', de: 'Ich bin schneller! Haha!', pt: 'Eu sou mais rápida! Haha!', if: 'perdeu' },
       { who: 'lena', de: 'Morgen wieder?', pt: 'Amanhã de novo?' },
     ],
-    choices: [{ de: 'Ja! Bis morgen!', pt: 'Sim! Até amanhã!', ok: true, effect: 'fim' }],
+    choices: [{ de: 'Ja! Bis morgen!', pt: 'Sim! Até amanhã!', ok: true, producoes: ['Bis morgen, Lena!', 'Morgen wieder ein Rennen!'], effect: 'fim' }],
   },
 }
 
@@ -84,7 +84,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Welches Boot? Das rote?', pt: 'Qual barco? O vermelho?', ok: true, info: true, reply: [{ who: 'lena', de: 'Ja, das rote mit dem weißen Segel!', pista: true, pt: 'Sim, o vermelho com a vela branca!' }] },
-      { de: 'Keine Sorge, ich hole es!', pt: 'Não se preocupe, eu pego!', ok: true, effect: 'ajudar' },
+      { de: 'Keine Sorge, ich hole es!', pt: 'Não se preocupe, eu pego!', ok: true, producoes: ['Ich helfe dir!', 'Ich hole dein Boot!'], effect: 'ajudar' },
       { de: 'Schönes Wetter heute!', pt: 'Que tempo bonito hoje!', ok: false, reply: [{ who: 'lena', de: 'Was? Mein Boot! Es schwimmt weg!', pt: 'O quê? Meu barco! Está indo embora!' }] },
       { de: 'Tut mir leid, ich habe keine Zeit.', pt: 'Desculpe, não tenho tempo.', ok: true, effect: 'ignorar', reply: [{ who: 'lena', de: 'Oh … okay.', pt: 'Ah… tá.' }] },
     ],
@@ -96,7 +96,7 @@ const A2: Dialog = {
       { who: 'lena', de: 'Ich heiße Lena. Und du?', pt: 'Eu me chamo Lena. E você?' },
     ],
     choices: [
-      { de: 'Freut mich, Lena! Ich bin neu in Freiburg.', pt: 'Prazer, Lena! Sou novo em Freiburg.', ok: true, effect: 'devolvido' },
+      { de: 'Freut mich, Lena! Ich bin neu in Freiburg.', pt: 'Prazer, Lena! Sou novo em Freiburg.', ok: true, producoes: ['Hier ist dein Boot mit dem Segel.', 'Ich bin neu hier.'], effect: 'devolvido' },
       { de: 'Wie ist das passiert?', pt: 'Como isso aconteceu?', ok: true, info: true, skill: 'versoes', set: ['pista:jonas'], reward: { jobXp: 10 }, reply: [{ who: 'lena', de: 'Jonas hat geschubst! Oder … vielleicht war es der Wind.', pt: 'O Jonas empurrou! Ou… talvez tenha sido o vento.' }] },
       { de: 'Ich habe Hunger.', pt: 'Estou com fome.', ok: true, info: true, reply: [{ who: 'lena', de: 'Haha! Meine Oma hat eine Bäckerei, gleich da drüben!', pt: 'Haha! Minha avó tem uma padaria, logo ali!' }] },
     ],
@@ -121,7 +121,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Ja, gern. Danke!', pt: 'Sim, por favor. Obrigado!', ok: true, producoes: ['Ja, eine Tüte bitte.', 'Ich möchte eine Tüte.'], effect: 'padaria', set: ['tuete:ja'] },
-      { de: 'Nein danke, ich esse sie gleich.', pt: 'Não, obrigado, vou comer já.', ok: true, producoes: ['Nein, ich brauche keine Tüte.'], effect: 'padaria' },
+      { de: 'Nein danke, ich esse sie gleich.', pt: 'Não, obrigado, vou comer já.', ok: true, producoes: ['Nein, ich brauche keine Tüte.', 'Nein danke, ich esse die Brezel gleich.'], effect: 'padaria' },
       { de: 'Geht es ein bisschen billiger?', pt: 'Dá para fazer um pouco mais barato?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 20, jobXp: 10 }, reply: [{ who: 'hug', de: 'Na gut, für Sie einen Euro.', pt: 'Tá bom, para o senhor um euro.' }] },
       { de: 'Zwölf Euro?', pt: 'Doze euros?', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Nein, nein: ein Euro zwanzig. Eins, zwei, null.', pt: 'Não, não: um euro e vinte. Um, dois, zero.' }] },
     ],
@@ -133,7 +133,7 @@ const A2: Dialog = {
     ],
     choices: [
       { de: 'Gern! Welches Boot ist meins?', pt: 'Claro! Qual barco é o meu?', ok: true, info: true, reply: [{ who: 'lena', de: 'Das grüne! Opa hat es gebaut.', pt: 'O verde! O vovô que fez.' }] },
-      { de: 'Ja, los geht’s!', pt: 'Sim, vamos lá!', ok: true, effect: 'regata' },
+      { de: 'Ja, los geht’s!', pt: 'Sim, vamos lá!', ok: true, producoes: ['Ja, machen wir ein Rennen!', 'Ich will gewinnen!'], effect: 'regata' },
       { de: 'Heute nicht, vielleicht morgen.', pt: 'Hoje não, talvez amanhã.', ok: true, effect: 'fim', set: ['rennen:nein'], reply: [{ who: 'lena', de: 'Okay! Dann morgen!', pt: 'Tá! Então amanhã!' }] },
     ],
   },
@@ -144,7 +144,7 @@ const A2: Dialog = {
       { who: 'lena', de: 'Kommst du morgen wieder?', pt: 'Você volta amanhã?' },
     ],
     choices: [
-      { de: 'Klar, bis morgen, Lena!', pt: 'Claro, até amanhã, Lena!', ok: true, effect: 'fim' },
+      { de: 'Klar, bis morgen, Lena!', pt: 'Claro, até amanhã, Lena!', ok: true, producoes: ['Ja, morgen machen wir wieder ein Rennen!', 'Bis morgen!'], effect: 'fim' },
       { de: 'Vielleicht, mal sehen.', pt: 'Talvez, vamos ver.', ok: true, effect: 'fim' },
     ],
   },
@@ -160,7 +160,7 @@ const B1: Dialog = {
     choices: [
       { de: 'Wo bleibt es denn hängen?', pt: 'E onde ele fica preso?', ok: true, info: true, reply: [{ who: 'lena', de: 'Unten am Gitter vor dem Martinstor. Da bleibt alles hängen, und dann geht es kaputt!', pt: 'Lá embaixo, na grade antes do Martinstor. Tudo fica preso ali, e aí quebra!' }] },
       { de: 'Wer hat es gebaut?', pt: 'Quem construiu?', ok: true, info: true, reply: [{ who: 'lena', de: 'Mein Opa. Er ist Schreiner, seine Werkstatt ist gleich hinter dem Münster.', pt: 'Meu avô. Ele é marceneiro, a oficina dele fica logo atrás do Münster.' }] },
-      { de: 'Bleib hier, ich laufe hinterher!', pt: 'Fique aqui, vou correr atrás!', ok: true, effect: 'ajudar' },
+      { de: 'Bleib hier, ich laufe hinterher!', pt: 'Fique aqui, vou correr atrás!', ok: true, producoes: ['Ich helfe dir, bleib hier!', 'Ich hole dein rotes Schiffle!'], effect: 'ajudar' },
       { de: 'Dann bau dir doch ein neues.', pt: 'Então construa um novo.', ok: false, reply: [{ who: 'lena', de: 'Nein! Das hat Opa gebaut! Bitte hilf mir!', pt: 'Não! Foi o vovô que construiu! Por favor, me ajude!' }] },
       { de: 'Viel Glück, ich muss weiter.', pt: 'Boa sorte, preciso seguir.', ok: true, effect: 'ignorar', reply: [{ who: 'lena', de: 'Na toll …', pt: 'Que ótimo…' }] },
     ],
@@ -174,7 +174,7 @@ const B1: Dialog = {
     choices: [
       { de: 'Wie ist es eigentlich losgekommen?', pt: 'E como ele se soltou, afinal?', ok: true, info: true, skill: 'versoes', set: ['pista:jonas'], reward: { jobXp: 10 }, reply: [{ who: 'lena', de: 'Jonas hat es geschubst! … Na ja, vielleicht war es auch nur der Wind.', pt: 'O Jonas empurrou! … Bom, talvez tenha sido só o vento.' }] },
       { de: 'Was macht dein Opa genau?', pt: 'O que seu avô faz exatamente?', ok: true, info: true, reply: [{ who: 'lena', de: 'Er baut Möbel, Spielzeug, einfach alles aus Holz. Frag ihn mal!', pt: 'Ele faz móveis, brinquedos, tudo de madeira. Pergunta pra ele!' }] },
-      { de: 'Ja, ich bin gerade angekommen und schaue mir die Stadt an.', pt: 'Sim, acabei de chegar e estou conhecendo a cidade.', ok: true, effect: 'devolvido' },
+      { de: 'Ja, ich bin gerade angekommen und schaue mir die Stadt an.', pt: 'Sim, acabei de chegar e estou conhecendo a cidade.', ok: true, producoes: ['Ja, ich bin neu in Freiburg.', 'Ja, ich bin erst seit heute hier.'], effect: 'devolvido' },
     ],
   },
   hug_oi: {
@@ -212,7 +212,7 @@ const B1: Dialog = {
     ],
     choices: [
       { de: 'Was passiert, wenn mein Boot hängen bleibt?', pt: 'O que acontece se meu barco prender?', ok: true, info: true, reply: [{ who: 'lena', de: 'Dann läufst du hin und gibst ihm einen Schubs. Aber nicht ins Bächle treten!', pt: 'Aí você corre até lá e dá um empurrão. Mas não pise no Bächle!' }] },
-      { de: 'Abgemacht! Ich lasse dich aber nicht gewinnen.', pt: 'Combinado! Mas não vou te deixar ganhar.', ok: true, effect: 'regata' },
+      { de: 'Abgemacht! Ich lasse dich aber nicht gewinnen.', pt: 'Combinado! Mas não vou te deixar ganhar.', ok: true, producoes: ['Ja, machen wir ein Rennen!', 'Abgemacht, aber ich will gewinnen!'], effect: 'regata' },
       { de: 'Ein andermal, ich bin heute müde.', pt: 'Outro dia, hoje estou cansado.', ok: true, effect: 'fim', set: ['rennen:nein'], reply: [{ who: 'lena', de: 'Schade. Aber morgen ist Markt, da bin ich auch hier!', pt: 'Que pena. Mas amanhã tem feira, e eu vou estar aqui!' }] },
     ],
   },
@@ -223,7 +223,7 @@ const B1: Dialog = {
       { who: 'lena', de: 'Morgen ist Markt, da sind ganz viele Leute. Kommst du wieder?', pt: 'Amanhã tem feira, vai ter muita gente. Você volta?' },
     ],
     choices: [
-      { de: 'Auf jeden Fall, dann kaufe ich auf dem Markt ein.', pt: 'Com certeza, aí eu faço compras na feira.', ok: true, effect: 'fim' },
+      { de: 'Auf jeden Fall, dann kaufe ich auf dem Markt ein.', pt: 'Com certeza, aí eu faço compras na feira.', ok: true, producoes: ['Ja, morgen komme ich zum Markt.', 'Klar, wir sehen uns morgen beim Rennen!'], effect: 'fim' },
       { de: 'Mal sehen, ich weiß es noch nicht.', pt: 'Vamos ver, ainda não sei.', ok: true, effect: 'fim' },
     ],
   },
@@ -316,6 +316,19 @@ export const freiburg: CityContent = {
     { de: 'der Nusszopf', pt: 'a trança doce de nozes', re: 'Nusszopf' },
     { de: 'der Beutel', pt: 'a sacola', re: 'Beutel' },
     { de: 'die Bäckerei', pt: 'a padaria', re: 'Bäckerei' },
+    // Palavras fora da faixa de frequência do nível que as falas já usavam: ganham glosa e entram na revisão (régua de aquisição).
+    { de: 'tschüss', pt: 'tchau', re: '[Tt]schüss' },
+    { de: 'die Oma', pt: 'a vovó', re: '\\bOma\\b' },
+    { de: 'der Opa', pt: 'o vovô', re: '\\bOpa\\b' },
+    { de: 'das Brot', pt: 'o pão', re: '\\bBrot\\b' },
+    { de: 'nass', pt: 'molhado', re: '\\b[Nn]ass\\b' },
+    { de: 'meins / deins', pt: 'o meu / o seu', re: '\\b[MmDd]eins\\b' },
+    { de: 'weiß', pt: 'branco', re: '\\bweiße[nrs]?\\b' },
+    { de: 'heißen', pt: 'chamar-se', re: '\\bheiß(e|t)\\b' },
+    { de: 'schubsen', pt: 'empurrar', re: '(ge|an)?[Ss]chubs\\w*' },
+    { de: 'drüben', pt: 'ali do outro lado', re: 'drüben' },
+    { de: 'geradeaus', pt: 'em frente', re: 'geradeaus' },
+    { de: 'der Schreiner', pt: 'o marceneiro', re: 'Schreiner' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
   shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
