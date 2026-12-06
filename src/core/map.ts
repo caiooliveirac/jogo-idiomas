@@ -29,6 +29,8 @@ export interface MapData {
   stations?: { id: string; at: Vec; label: string }[]
   /** Kit de casas pintadas (public/modelos/<nome>.glb) que enche as casas comuns, em fileira geminada. */
   kitCasas?: string[]
+  /** Fator de escala aplicado ao desenho base (escalarMapa); 1 se ausente. */
+  escala?: number
   /** Mosaicos de seixos do Reno na calçada diante das lojas (public/texturas/mosaico_<tipo>.jpg). */
   mosaicos?: { at: Vec; tipo: string; lado?: number }[]
   /** Canais rasos (Fischerau/Gerberau): retângulos de água com meio-fio baixo; não se anda dentro. */
