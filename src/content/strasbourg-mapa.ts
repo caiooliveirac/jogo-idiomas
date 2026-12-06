@@ -15,7 +15,11 @@ export const strasbourgMapa: MapData = {
     { x: 24, z: -6, w: 6, d: 14, h: 8, color: ENXAIMEL, roof: TELHA, kind: 'casa' },
     { x: -26, z: -6, w: 6, d: 14, h: 8, color: '#b9c6a8', roof: TELHA, kind: 'casa' },
   ],
-  props: [{ x: 14, z: 4, kind: 'arvore', r: 0.8 }, { x: -20, z: 6, kind: 'arvore', r: 0.8 }],
+  props: [
+    { x: 14, z: 4, kind: 'arvore', r: 0.8 },
+    { x: -20, z: 6, kind: 'arvore', r: 0.8 },
+    { x: 12.5, z: 19.6, kind: 'estojo' },
+  ],
   water: [{ x: 29, z: 21 }, { x: -29, z: 21 }],
   branchOk: [],
   branchWrong: [],
@@ -24,7 +28,7 @@ export const strasbourgMapa: MapData = {
     { text: 'Cathédrale', at: { x: 0, z: -8 } },
     { text: 'Maison Kammerzell', at: { x: -14, z: 13.5 } },
     { text: 'Boulangerie Roux', at: { x: 4, z: 13.5 } },
-    { text: '~ l’Ill ~', at: { x: 10, z: 22.5 } },
+    { text: 'Quai de l’Ill · ~ l’Ill ~', at: { x: 10, z: 22.5 } },
   ],
   stations: [{ id: 'strasbourg', at: { x: -27, z: 10 }, label: 'Gare' }],
 }
