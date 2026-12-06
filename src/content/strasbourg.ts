@@ -8,6 +8,8 @@ import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
 import { APRENDIZ, ECOS_APRENDIZ, FIOS_APRENDIZ, VOLTAM } from './strasbourg-aprendiz.ts'
 import { FIOS_ROUX, ROUX_CAPS } from './strasbourg-roux.ts'
 import { ECOS_ROUX_THEO, ESCOLHAS_THEO_POS_BIS, THEO_CAPS } from './strasbourg-theo.ts'
+import { FIOS_HENRI, HENRI_CAPS, ecosHenri } from './strasbourg-henri-caps.ts'
+import { FIOS_JORIS, JORIS_CAPS } from './strasbourg-joris.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -735,11 +737,11 @@ const B1: Dialog = {
 
 /** Junta a missão da dedicatória, capítulos de Roux/Théo e ecos no estojo depois do bis. */
 const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
-  ...d, ...DEDICACE[n], ...APRENDIZ[n], ...ROUX_CAPS[n], ...THEO_CAPS[n],
-  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_APRENDIZ[n].roux, ...VOLTAM.roux] },
+  ...d, ...DEDICACE[n], ...APRENDIZ[n], ...ROUX_CAPS[n], ...THEO_CAPS[n], ...HENRI_CAPS[n], ...JORIS_CAPS[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_APRENDIZ[n].roux, ...VOLTAM.roux, ...ecosHenri(n).roux] },
   theo_pos_bis: {
     ...d.theo_pos_bis,
-    lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo, ...ECOS_ROUX_THEO[n]],
+    lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo, ...ECOS_ROUX_THEO[n], ...ecosHenri(n).theo],
     choices: [...d.theo_pos_bis.choices.slice(0, -1), ...ESCOLHAS_THEO_POS_BIS(n), d.theo_pos_bis.choices[d.theo_pos_bis.choices.length - 1]],
   },
 })
@@ -761,6 +763,8 @@ export const strasbourg: CityContent = {
       { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:conte'], done: 'theo:roux:apres', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
+      // Encomenda do Henri (strasbourg-henri-caps.ts): o livro de pão da mãe passa na frente do croissant.
+      { node: 'roux_colis_henri', if: 'henri:colis-roux', done: 'roux:colis-henri', antes: true },
       // Capítulos cotidianos e ritual diário (strasbourg-roux.ts): só abrem de dia e depois do primeiro croissant (`roux`).
       { node: 'roux_four', if: ['roux', '!periodo:noite'], done: 'roux:four', outroDia: true },
       { node: 'roux_quartier', if: ['roux:four', '!periodo:noite'], done: 'roux:quartier', outroDia: true },
@@ -772,8 +776,19 @@ export const strasbourg: CityContent = {
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
   { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true }, { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
     // strasbourg-aprendiz.ts: depois do recado, o Henri propõe o ofício ("agora não" deixa a proposta de pé)
-    { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
-  { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
+    { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' },
+    // strasbourg-henri-caps.ts: um passo do ofício por dia (nunca no dia da dedicatória) e depois o ritual do aprendiz
+    { node: 'henri_caisse', if: 'henri:apprenti', done: 'henri:caisse', outroDia: true },
+    { node: 'henri_gutenberg', if: 'henri:caisse', done: 'henri:gutenberg', outroDia: true },
+    { node: 'henri_cadeau', if: 'henri:gutenberg', done: 'henri:cadeau', outroDia: true },
+    { node: 'henri_colis', if: 'henri:cadeau', done: 'henri:colis', outroDia: true },
+    { node: 'henri_dia', if: 'henri:apprenti', done: 'henri:dia', diario: true }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
+  // strasbourg-joris.ts: o telhado de perto no mesmo sábado, o aprendiz do Henri e a estrada para Colmar noutro sábado.
+  { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], capitulos: [
+    { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },
+    { node: 'joris_apprenti', if: ['joris:bois', 'henri:apprenti'], done: 'joris:apprenti' },
+    { node: 'joris_route', if: ['joris:bois', 'pista:colmar'], done: 'joris:depart', outroDia: true },
+  ], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
   ],
   spots: [
     {
@@ -802,6 +817,8 @@ export const strasbourg: CityContent = {
   fios: [
     ...FIOS_APRENDIZ,
     ...FIOS_ROUX,
+    ...FIOS_HENRI,
+    ...FIOS_JORIS,
     { id: 'lettre', titulo: 'A carta do Joris', abre: 'pista:strassburg', etapas: [
       { feito: 'henri:lettre', objetivo: 'Entregue a carta ao Henri, o bouquiniste', onde: 'perto da estação, junto ao balcão das encomendas' },
       { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
@@ -857,6 +874,14 @@ export const strasbourg: CityContent = {
     { de: 'le soleil', pt: 'o sol', re: '\\bsoleil\\b' },
     { de: 'la pluie', pt: 'a chuva', re: '\\bpluie\\b' },
     { de: 'le pont', pt: 'a ponte', re: '\\bponts?\\b' },
+    { de: 'la page', pt: 'a página', re: '\\bpages?\\b' },
+    { de: 'le cadeau', pt: 'o presente', re: '\\bcadeaux?\\b' },
+    { de: 'l’imprimerie', pt: 'a imprensa (de livros)', re: '\\bimprimerie\\b' },
+    { de: 'le client', pt: 'o freguês', re: '\\bclient(?:e|s|es)?\\b' },
+    { de: 'le bois', pt: 'a madeira', re: '\\bbois\\b' },
+    { de: 'l’outil', pt: 'a ferramenta', re: '\\boutils?\\b' },
+    { de: 'l’équipe', pt: 'a equipe', re: '(?<![\\p{L}])équipes?(?![\\p{L}])' },
+    { de: 'la route', pt: 'a estrada', re: '\\broutes?\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }
