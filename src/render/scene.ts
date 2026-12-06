@@ -17,6 +17,7 @@ import { novaAcao, type EstadoAcao } from '../core/acao.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
+import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambiente.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
@@ -225,7 +226,8 @@ export function accordionCase(x: number, z: number) {
 function waterStrip(pts: Vec[], tex: THREE.Texture, parent: THREE.Object3D) {
   // Bächle como é em Freiburg: canaleta de ~50 cm rente à rua, entre lajes de arenito/granito
   // um pouco mais altas, leito de seixos escuro e lâmina d'água correndo logo abaixo da borda.
-  const mats: THREE.MeshStandardMaterial[] = []
+  const mats: THREE.MeshPhysicalMaterial[] = []
+  void tex
   const laje = new THREE.MeshStandardMaterial({ color: '#b9ab94', roughness: 0.95 })
   const leito = new THREE.MeshStandardMaterial({ color: '#5d5a50', roughness: 1 })
   for (let i = 1; i < pts.length; i++) {
@@ -236,8 +238,8 @@ function waterStrip(pts: Vec[], tex: THREE.Texture, parent: THREE.Object3D) {
     g.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x)
     const fundo = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.02, 0.5), leito)
     fundo.position.y = 0.005; g.add(fundo)
-    const t = tex.clone(); t.needsUpdate = true; t.repeat.set(len / 1.2, 1)
-    const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.82 })
+    const m = materialAgua(true)
+    m.normalMap!.repeat.set((len + 0.5) / 1.4, 0.35); m.clearcoatNormalMap!.repeat.set((len + 0.5) / 2.2, 0.3)
     mats.push(m)
     const agua = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.01, 0.46), m)
     agua.position.y = 0.045; agua.receiveShadow = true; g.add(agua)
@@ -539,13 +541,11 @@ export function createView(
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFShadowMap
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.05
 
   const scene = new THREE.Scene()
   const streetBg = new THREE.Color('#b8d4dc')
-  const streetFog = new THREE.Fog('#cdd9d4', 70, 130)
+  // névoa quente só ao longe, para recortar o Münster (Art Bible §4); o céu do ambiente.ts cobre o fundo
+  const streetFog = new THREE.Fog('#e6d6bd', 70, 190)
   scene.background = streetBg
   scene.fog = streetFog
   const rig = streetCamera(map)
@@ -555,20 +555,12 @@ export function createView(
   streetRoot.name = 'street-root'
   scene.add(streetRoot)
 
-  streetRoot.add(new THREE.HemisphereLight('#fff4e0', '#8a7560', 1.4))
-  const sun = new THREE.DirectionalLight('#ffe2b8', 2.2)
-  sun.position.set(-30, 50, 20)
-  sun.castShadow = true
-  sun.shadow.mapSize.set(2048, 2048)
-  Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 140 })
-  sun.shadow.bias = -0.0005
-  streetRoot.add(sun)
-  streetRoot.add(sun.target)
+  // céu, sol e sombra macia que segue o jogador e oclusão de ambiente (ambiente.ts), só na rua
+  const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera)
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
-  const tex = cobbleTexture(map.ground); tex.repeat.set(gw / 3.4, gd / 3.4)
-  tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
+  const tex = texturaChao(renderer, gw, gd)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(gw, gd), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }))
   ground.rotation.x = -Math.PI / 2
   ground.position.set((b.minX + b.maxX) / 2, 0, (b.minZ + b.maxZ) / 2)
@@ -706,6 +698,7 @@ export function createView(
     streetRoot.add(placa)
   }
 
+  const aguasCanal: THREE.MeshPhysicalMaterial[] = []
   // Canais rasos (Fischerau): leito de seixos, lâmina d'água fina e meio-fio baixo de arenito
   for (const c of map.canais ?? []) {
     const leito = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#8a8470', roughness: 1 }))
@@ -714,7 +707,10 @@ export function createView(
       const seixo = new THREE.Mesh(new THREE.SphereGeometry(0.05 + (i % 3) * 0.02, 6, 4), new THREE.MeshStandardMaterial({ color: ['#a39e8c', '#7d786a', '#b8b1a0'][i % 3], roughness: 1 }))
       seixo.scale.y = 0.4; seixo.position.set(c.x + (((i * 37) % 100) / 100 - 0.5) * c.w * 0.8, 0.03, c.z + (((i * 61) % 100) / 100 - 0.5) * c.d * 0.95); streetRoot.add(seixo)
     }
-    const agua = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#6fa8c0', transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1 }))
+    const aguaCanal = materialAgua(false)
+    aguaCanal.normalMap!.repeat.set(c.w / 1.6, c.d / 1.6); aguaCanal.clearcoatNormalMap!.repeat.set(c.w / 2.4, c.d / 2.4)
+    aguasCanal.push(aguaCanal)
+    const agua = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), aguaCanal)
     agua.rotation.x = -Math.PI / 2; agua.position.set(c.x, 0.12, c.z); streetRoot.add(agua)
     // Canal da Fischerau: muretas de arenito de ~45 cm, água rasa bem abaixo da borda e
     // gradil de ferro do lado da viela (do outro, as casas saem direto da água)
@@ -943,6 +939,7 @@ export function createView(
       const w = canvas.clientWidth, h = canvas.clientHeight
       renderer.setSize(w, h, false)
       bridge.resize(h > 0 ? w / h : 1)
+      amb.resize(w, h)
     },
     pick(cx, cy) {
       const r = canvas.getBoundingClientRect()
@@ -960,6 +957,9 @@ export function createView(
       const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
       const { switched, entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
       const activeRig = bridge.activeRig()
+      const tuneAgua = g.city.tuning[s.level]
+      correnteza(waterMats, dt * (0.6 + tuneAgua.boatSpeed * 0.4)); correnteza(aguasCanal, dt)
+      amb.seguirSol(player.position)
 
       // jogador (compartilhado entre rua e interior; evita salto de velocidade no quadro da troca)
       const antes = player.position.clone()
@@ -1114,7 +1114,7 @@ export function createView(
       const showMarker = !!op && (!onBoat || tune.marker) && s.phase !== 'dialogo' && s.phase !== 'fim'
       marker.visible = showMarker
       if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
-      renderer.render(scene, rig.camera)
+      amb.render()
     },
   }
   view.resize()
