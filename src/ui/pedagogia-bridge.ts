@@ -1,7 +1,7 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
 import { ORDERS } from '../content/encomendas/index.ts'
-import { restoreOrders } from '../core/encomendas.ts'
+import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
 import { destinations } from '../core/world.ts'
@@ -259,16 +259,19 @@ export function captureMemory(
 export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
-  const kept = next.progresso[key]?.flags.filter(f => f === 'theo' || f.startsWith('theo:')) ?? []
+  const previous = next.progresso[key]
+  const kept = [...new Set([
+    ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:')) ?? []),
+    ...orderRewardFlags(ORDERS, next.orders, key),
+  ])]
   if (kept.length) {
-    const previous = next.progresso[key]
     const challengeId = 'strasbourg-theo-bis'
     next.progresso[key] = sanitizeCityProgress({
       flags: kept,
-      evidence: previous.evidence.filter(e => e.challengeId === challengeId),
-      challengeAssists: { [challengeId]: previous.challengeAssists?.[challengeId] ?? [] },
-      savedByChallenge: { [challengeId]: previous.savedByChallenge[challengeId] ?? [] },
-      choiceReasons: { [challengeId]: previous.choiceReasons[challengeId] },
+      evidence: (previous?.evidence ?? []).filter(e => e.challengeId === challengeId),
+      challengeAssists: { [challengeId]: previous?.challengeAssists?.[challengeId] ?? [] },
+      savedByChallenge: { [challengeId]: previous?.savedByChallenge[challengeId] ?? [] },
+      choiceReasons: { [challengeId]: previous?.choiceReasons[challengeId] },
     })
   }
   else delete next.progresso[key]

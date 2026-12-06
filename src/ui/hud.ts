@@ -6,7 +6,7 @@ import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
 import { pathLength } from '../core/map.ts'
-import { hasAudio, muted as audioMuted, onAudioMute, speak } from '../audio.ts'
+import { hasAudio, muted as audioMuted, onAudioMute, speak, stop as stopAudio } from '../audio.ts'
 import { currentMotifState, getMotif, onMotifChange, playMotif, stopMotif, type MotifId, type MotifPlaybackState } from '../audio-motivos.ts'
 import type { View } from '../render/scene.ts'
 import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedWords, type ChallengeDef, type ChoiceReason } from './pedagogia-bridge.ts'
@@ -350,7 +350,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     box.querySelectorAll<HTMLButtonElement>('.escolha[data-c]').forEach(b => b.onclick = () => {
       const choice = cs[Number(b.dataset.c)]
       if (!choice || !currentTurn()) return
-      stopMotif()
+      stopAudio()
       choose(g, choice)
     })
 
@@ -369,7 +369,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       if (!currentTurn()) return
       const t = input.value.trim()
       if (t) {
-        stopMotif()
+        stopAudio()
         sayFree(g, t, 'escrita')
       }
       input.value = ''
@@ -380,13 +380,14 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     if (!Rec) mic.hidden = true
     else mic.onclick = () => {
       if (!currentTurn()) return
+      stopAudio()
       const r = new Rec(); r.lang = g.city.lang === 'fr' ? 'fr-FR' : 'de-DE'; r.interimResults = false
       mic.classList.add('on')
       r.onresult = e => {
         if (!currentTurn()) return
         const t = e.results[0][0].transcript
         input.value = t
-        stopMotif()
+        stopAudio()
         sayFree(g, t, 'fala')
       }
       r.onend = () => mic.classList.remove('on')
@@ -466,10 +467,10 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const box = $('#dialogo')
       box.inert = Boolean(ped?.isBlocked())
       if (s.phase === 'dialogo') {
-        if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; renderDialog(g); speak(s.shown) }
+        if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; renderDialog(g); if (!ped?.isBlocked()) speak(s.shown) }
         box.hidden = false
       } else {
-        if (lastShown !== null || unsubMotif || unsubMute) { stopMotif(); cleanupMotifUi() }
+        if (lastShown !== null || unsubMotif || unsubMute) { stopAudio(); cleanupMotifUi() }
         box.hidden = true
         lastShown = null
       }
@@ -512,7 +513,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
             if (word && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
               line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id })
           })
-          speak([line])
+          if (!ped?.isBlocked()) speak([line])
         }
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
