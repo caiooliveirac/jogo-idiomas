@@ -246,6 +246,8 @@ export interface SavedState {
   progresso: Record<string, CityProgress>
   /** Progresso de storylets e memória por NPC vindo do PR #46 (preservado sem duplicar memória). */
   world?: Record<string, SavedWorldCity>
+  /** Diário do PR #46: preservado integralmente enquanto esta versão não o edita. */
+  diary?: { v: 1; entries: unknown[] }
 }
 
 export interface SaveInput {
@@ -259,6 +261,8 @@ export interface SaveInput {
   interesses?: string[]
   progresso?: Record<string, CityProgress>
   world?: Record<string, SavedWorldCity>
+  /** Diário do PR #46: preservado integralmente enquanto esta versão não o edita. */
+  diary?: { v: 1; entries: unknown[] }
 }
 
 export interface MigrateOptions {
@@ -663,6 +667,7 @@ export function sanitizeCityProgress(raw: unknown): CityProgress {
     if ((!hasRaceDone || !hasDevolvido || !hasPadaria) && f === 'rennen_aberto') continue
     if ((!hasDevolvido || !hasPadaria) && f === 'reencontro') continue
     if (!hasTheoBisConcluido && (TRANSIENT_THEO_BIS_FLAGS.has(f) || f.startsWith('theo:dedicatoria:'))) continue
+    if (f === 'theo:estilo-alegre' && rawFlags.includes('theo:estilo-valsa')) continue
     flags.push(f)
   }
   if (hasDevolvido && !flags.includes('devolvido')) flags.unshift('devolvido')
@@ -838,8 +843,16 @@ export function saveV(input: SaveInput): string {
     interesses: [...new Set((input.interesses ?? []).map(i => i.trim().toLowerCase()).filter(Boolean))],
     progresso,
     ...(Object.keys(world).length > 0 ? { world } : {}),
+    ...diaryField(input.diary),
   }
   return JSON.stringify(payload)
+}
+
+function diaryField(raw: unknown): Pick<SavedState, 'diary'> {
+  if (!raw || typeof raw !== 'object') return {}
+  const d = raw as { v?: unknown; entries?: unknown }
+  return d.v === 1 && Array.isArray(d.entries)
+    ? { diary: { v: 1, entries: structuredClone(d.entries) } } : {}
 }
 
 /**
@@ -879,20 +892,28 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     ? [...new Set(obj.interesses.filter((x): x is string => typeof x === 'string').map(x => x.trim().toLowerCase()).filter(Boolean))]
     : []
   const world = normalizeSavedWorldMap(obj.world)
-  const worldField = Object.keys(world).length > 0 ? { world } : {}
+  const worldField = { ...(Object.keys(world).length > 0 ? { world } : {}), ...diaryField(obj.diary) }
   const progresso = obj.progresso && typeof obj.progresso === 'object'
     ? normalizeProgressMap(obj.progresso)
     : version < 3
       ? inferLegacyProgress(lenaAmiga, hero)
       : {}
   for (const [cityKey, wCity] of Object.entries(world)) {
-    if (!wCity.flags.length) continue
     const existing = progresso[cityKey] ?? emptyCityProgress()
     const merged = sanitizeCityProgress({
       ...existing,
       flags: [...existing.flags, ...wCity.flags],
+      challengeAssists: Object.fromEntries([...new Set([
+        ...Object.keys(existing.challengeAssists ?? {}), ...Object.keys(wCity.challengeAssists ?? {}),
+      ])].map(id => [id, [...(existing.challengeAssists?.[id] ?? []), ...(wCity.challengeAssists?.[id] ?? [])]])),
     })
     if (hasCityProgressData(merged)) progresso[cityKey] = merged
+    // A preferência tem a mesma representação nos dois schemas; não ressuscitar
+    // uma escolha descartada nem flags transitórias de um bis interrompido.
+    wCity.flags = wCity.flags.filter(f => !f.startsWith('theo:') || merged.flags.includes(f))
+    for (const f of merged.flags.filter(f => f.startsWith('theo:'))) {
+      if (!wCity.flags.includes(f)) wCity.flags.push(f)
+    }
   }
 
   if (version < 2) {

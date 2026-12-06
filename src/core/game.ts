@@ -317,7 +317,7 @@ function show(g: Game, lines: Line[]) {
   const ch = challengeForNode(g, g.state.node)
   recordWordsFromLines(g, lines, ch ? 'desafio' : 'dialogo', `${g.state.level} ${g.state.node ?? 'dialogo'}`)
   if (ch?.contexto.evento === 'barco_pego' && lines.some(l => l.pista)) g.state.boatCue = true
-  if (lines.length) stat(g, 'escuta', 1)
+  if (lines.length && !currentNode(g)?.rewardOnly) stat(g, 'escuta', 1)
 }
 
 function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
@@ -382,9 +382,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     detalhe: ownWords ? `Resposta: "${ownWords}"` : `Escolheu "${choice.de}"`,
   }
 
+  const rewardOnly = currentNode(g)?.rewardOnly === true
   const alreadyRewarded = Boolean(choice.rewardOnce && s.flags.includes(choice.rewardOnce))
   noteSaid(s.lex, g.city.lexicon, ownWords ?? choice.de, s.t)
-  stat(g, 'fala', ownWords ? 3 : 1)
+  if (!rewardOnly && !alreadyRewarded) stat(g, 'fala', ownWords ? 3 : 1)
   for (const f of choice.set ?? []) flag(s, f)
   if (!choice.ok) {
     s.stats.mistakes++
@@ -401,7 +402,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     if (choice.rewardOnce) flag(s, choice.rewardOnce)
   }
   if (choice.info) {
-    stat(g, 'cultura', 1)
+    if (!rewardOnly) stat(g, 'cultura', 1)
     s.stats.info++
     s.usedInfo.push(choice.de)
     recordWordsFromText(g, ownWords ?? choice.de, false, true, ch)
@@ -426,7 +427,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
       if (entry) entry.understood++
     }
   }
-  if (!nonEvidenceExit && !alreadyRewarded && s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
+  if (!rewardOnly && !nonEvidenceExit && !alreadyRewarded && s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
   if (choice.set?.includes('item:Nusszopf')) logOnce(s, 'Entendeu que a Brezel tinha acabado e pediu algo doce: levou Nusszopf.')
   if (choice.set?.includes('item:Laugenstange')) logOnce(s, 'Entendeu que a Brezel tinha acabado e levou Laugenstange.')
   if (choice.next) return openNode(g, choice.next, choice.reply ?? [])

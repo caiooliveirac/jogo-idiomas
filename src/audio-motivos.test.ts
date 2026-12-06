@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { isSpeaking, loadVoices, setMuted, speak, stop as stopAudio } from './audio.ts'
+import { bindAudioLifecycle, isSpeaking, loadVoices, setMuted, speak, stop as stopAudio } from './audio.ts'
 import { clipId } from './core/clip.ts'
 import {
   MOTIFS,
@@ -570,5 +570,52 @@ describe('audio-motivos: motivos musicais locais e pista visual', () => {
     const ok = playMotif('invalido' as MotifId)
     expect(ok).toBe(false)
     expect(isMotifPlaying()).toBe(false)
+  })
+})
+
+describe('Auditoria #65 — saídas reais de página', () => {
+  it('pagehide e visibilitychange hidden interrompem áudio e timers antes do save', () => {
+    vi.useFakeTimers()
+    setMuted(false)
+    const page = new EventTarget()
+    const visibility = Object.assign(new EventTarget(), { visibilityState: 'visible' })
+    const persist = vi.fn(() => {
+      expect(isMotifPlaying()).toBe(false)
+      expect(vi.getTimerCount()).toBe(0)
+    })
+    const unbind = bindAudioLifecycle(page, visibility, persist)
+    try {
+      for (const event of ['pagehide', 'visibilitychange']) {
+        const ctx = createMockAudioContext('running')
+        playMotif('valsa', { audioContextFactory: () => ctx })
+        visibility.dispatchEvent(new Event('visibilitychange'))
+        expect(isMotifPlaying()).toBe(true)
+        if (event === 'pagehide') page.dispatchEvent(new Event(event))
+        else {
+          visibility.visibilityState = 'hidden'
+          visibility.dispatchEvent(new Event(event))
+        }
+        expect(ctx.oscillators.every(o => o.disconnected && o.stoppedAt.includes(undefined))).toBe(true)
+        expect(vi.getTimerCount()).toBe(0)
+        expect(isMotifPlaying()).toBe(false)
+      }
+      expect(persist).toHaveBeenCalledTimes(2)
+    } finally {
+      unbind()
+      stopMotif()
+      vi.useRealTimers()
+    }
+  })
+
+  it('parar de dentro do callback de atualização não agenda timer residual', () => {
+    vi.useFakeTimers()
+    try {
+      playMotif('alegre', { audioContextFactory: () => null, onUpdate: s => { if (s.playing) stopMotif() } })
+      expect(isMotifPlaying()).toBe(false)
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      stopMotif()
+      vi.useRealTimers()
+    }
   })
 })
