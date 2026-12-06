@@ -1,0 +1,1068 @@
+{
+  "schema": "inventario-legado/1",
+  "fonte": {
+    "repo": "caiooliveirac/idiomas",
+    "branch": "main",
+    "commit": "789aaafc2720548a443c47624ec9361e149308ed",
+    "commitCurto": "789aaaf",
+    "dataCommit": "2026-12-05T22:36:37-03:00",
+    "mensagemCommit": "Achar o café no jogo: novidades no topo do Diário e link ?historia= (#505)",
+    "totalArquivosRepo": 2080,
+    "totalBytesRepo": 168508668
+  },
+  "resumo": {
+    "totalItens": 22,
+    "porClassificacao": {
+      "aproveitar": 9,
+      "converter": 7,
+      "largar": 6
+    },
+    "porEsforco": {
+      "pequeno": 7,
+      "medio": 7,
+      "grande": 2,
+      "nenhum": 6
+    },
+    "totaisVerificados": {
+      "audiosMp3ElevenLabs": 104,
+      "audiosMp3Humanos": 50,
+      "modelos3dGlb": 16,
+      "idiomasVocabulario": 25,
+      "historiasJson": 5,
+      "arcosJson": 1,
+      "nosHistoriasJson": 24,
+      "saidasHistoriasJson": 78,
+      "falasHistoriasJson": 67,
+      "reencontrosPerfisJson": 8,
+      "falasRevisaoJson": 17,
+      "pacotesHistoriasTsPorMigrar": 38,
+      "moradoresFreiburg": 24,
+      "fichasCultura": 56,
+      "entradasBibliotecaNarrativa": 48,
+      "skillsPipeline": 4,
+      "migrationsBanco": 3,
+      "arquivosLargar": 1405,
+      "bytesLargar": 121859757
+    }
+  },
+  "limitesAuditoria": [
+    {
+      "id": "magalu-media-tts-cache",
+      "onde": "magalu: $IDIOMAS_MEDIA_DIR (ex.: /dados/media)",
+      "motivo": "Cache de MP3 gerados ao vivo por /api/tts (ElevenLabs D-90) e áudios do Corpus Engine ficam fora do git no servidor de produção."
+    },
+    {
+      "id": "magalu-world-hd",
+      "onde": "magalu: $IDIOMAS_WORLD_DIR (ex.: /dados/world/hd e /dados/world/regions)",
+      "motivo": "Pacote 3D HD (casas Objaverse CC BY 4.0, peças MakeHuman CC0, NPCs Meshy Pro e texturas KTX2) é servido fora do git."
+    },
+    {
+      "id": "magalu-postgres-progresso",
+      "onde": "magalu: PostgreSQL ($DATABASE_URL — sync_doc, bridge_card, bridge_event, corpus_*)",
+      "motivo": "Progresso real do Caio, cartões FSRS salvos, eventos e corpus importado vivem apenas no banco de produção."
+    },
+    {
+      "id": "magalu-nginx-pm2-env",
+      "onde": "magalu: /etc/nginx/sites-available/idiomas.mnrs.com.br.conf, /etc/nginx/snippets/jogo-idiomas.conf, /home/ubuntu/idiomas/.env e pm2/labctl",
+      "motivo": "Configuração ativa de vhost, snippet de /jogo/, segredos (.env) e processos em execução exigem conferência via SSH antes de alterar a URL."
+    },
+    {
+      "id": "vault-obsidian-mac",
+      "onde": "Mac do Caio: ~/Idiomas/Idiomas",
+      "motivo": "Wiki única de decisões travadas e pendências (00-decisoes.md, 01-pendentes.md) vive localmente fora dos repositórios git."
+    }
+  ],
+  "itens": [
+    {
+      "id": "skills-pipeline-conteudo",
+      "nome": "Skills de autoria de conteúdo e guia do pipeline (PRs 500–505)",
+      "tipo": "ferramenta_autoria",
+      "quantidade": 4,
+      "unidade": "skills",
+      "detalhes": {
+        "skills": [
+          "criar-historia",
+          "criar-reencontro",
+          "escrever-falas",
+          "migrar-historia"
+        ],
+        "docsConteudo": [
+          "docs/conteudo/DECISOES.md",
+          "docs/conteudo/PASSAGEM.md",
+          "docs/conteudo/falas-e-audio.md"
+        ],
+        "totalArquivos": 7,
+        "totalBytes": 17128
+      },
+      "origem": [
+        ".claude/skills/criar-historia/SKILL.md",
+        ".claude/skills/criar-reencontro/SKILL.md",
+        ".claude/skills/escrever-falas/SKILL.md",
+        ".claude/skills/migrar-historia/SKILL.md",
+        "docs/conteudo/"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "pequeno",
+      "destino": ".claude/skills/ e docs/conteudo/",
+      "caminho": "Copiar as 4 skills curtas e a documentação do contrato historia/1 para o jogo-idiomas (mantendo cada SKILL.md abaixo do teto de 2,5 KB em scripts/peso.mjs) apontando os caminhos para src/content/historias/.",
+      "fatia": 1,
+      "observacoes": "Evita perder o fluxo validado de criar histórias, reencontros, falas e migrar pacotes TS para JSON com custo zero e sem navegador. Conferir scripts/peso.mjs ao adicionar skills."
+    },
+    {
+      "id": "textos-dialogo-historias-json",
+      "nome": "Histórias e falas em JSON (historia/1 — PRs 500–505, incl. Ajudante no café)",
+      "tipo": "conteudo_dados",
+      "quantidade": 67,
+      "unidade": "falas",
+      "detalhes": {
+        "pacotesJson": 3,
+        "historias": 5,
+        "arcos": 1,
+        "nos": 24,
+        "saidasEscolhas": 78,
+        "falasEstruturadas": 24,
+        "falasPorFaixa": 48,
+        "falasMemoria": 19,
+        "totalFalas": 67,
+        "npcsProprios": 6,
+        "itensProprios": 12,
+        "personas": 6,
+        "totalBytes": 255043,
+        "porPacote": {
+          "cafe-carreira": {
+            "arquivo": "src/data/rpg/historias/cafe-carreira.json",
+            "formato": "historia/1",
+            "lingua": "de",
+            "historias": 1,
+            "arcos": 0,
+            "nos": 5,
+            "saidas": 17,
+            "falasEstruturadas": 4,
+            "falasPorFaixa": 8,
+            "falasMemoria": 4,
+            "totalFalas": 12,
+            "npcsProprios": 1,
+            "itensProprios": 2,
+            "titulos": [
+              "Um turno de ajudante no café"
+            ],
+            "bytes": 22653
+          },
+          "misterio-pao": {
+            "arquivo": "src/data/rpg/historias/misterio-pao.json",
+            "formato": "historia/1",
+            "lingua": "de",
+            "historias": 3,
+            "arcos": 1,
+            "nos": 15,
+            "saidas": 44,
+            "falasEstruturadas": 15,
+            "falasPorFaixa": 30,
+            "falasMemoria": 10,
+            "totalFalas": 40,
+            "npcsProprios": 4,
+            "itensProprios": 6,
+            "titulos": [
+              "O pão que encolheu · A acusação",
+              "O pão que encolheu · O saco da Gerberau",
+              "O pão que encolheu · A forma de 1317"
+            ],
+            "bytes": 73527
+          },
+          "padaria": {
+            "arquivo": "src/data/rpg/historias/padaria.json",
+            "formato": "historia/1",
+            "lingua": "de",
+            "historias": 1,
+            "arcos": 0,
+            "nos": 4,
+            "saidas": 17,
+            "falasEstruturadas": 5,
+            "falasPorFaixa": 10,
+            "falasMemoria": 5,
+            "totalFalas": 15,
+            "npcsProprios": 1,
+            "itensProprios": 4,
+            "titulos": [
+              "Uma madrugada na padaria"
+            ],
+            "bytes": 25287
+          }
+        }
+      },
+      "origem": [
+        "src/data/personas.json",
+        "src/data/rpg/historias/cafe-carreira.json",
+        "src/data/rpg/historias/misterio-pao.json",
+        "src/data/rpg/historias/padaria.json"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "pequeno",
+      "destino": "src/content/historias/",
+      "caminho": "Copiar integralmente os 3 arquivos historia/1 (padaria.json, misterio-pao.json e cafe-carreira.json \"Ajudante no café\") sem alterar nenhuma fala, preservando o casamento exato dos MP3 já pagos.",
+      "fatia": 1,
+      "observacoes": "Trabalho mais recente do legado (PRs 500–505): 5 histórias/capítulos, 1 arco(s), 24 nós, 78 saídas e 67 falas (48 por faixa + 19 de memória). Entra inteiro sem desperdício."
+    },
+    {
+      "id": "audios-elevenlabs-pagos",
+      "nome": "Áudios ElevenLabs já pagos (alemão e francês) + catálogo de vozes",
+      "tipo": "audio",
+      "quantidade": 104,
+      "unidade": "arquivos_mp3",
+      "detalhes": {
+        "totalMp3": 104,
+        "totalBytes": 10970739,
+        "porIdioma": {
+          "de": 100,
+          "fr": 4
+        },
+        "porPasta": {
+          "audio/de/eleven": {
+            "mp3": 9,
+            "bytes": 699952,
+            "clipesManifesto": 9,
+            "creditosManifesto": 545,
+            "modelo": "eleven_v4"
+          },
+          "audio/de/npc": {
+            "mp3": 91,
+            "bytes": 10068325,
+            "clipesRoteirizados": 169,
+            "clipesComMp3NoDisco": 91,
+            "clipesSemMp3NoDisco": 78,
+            "modelo": "eleven_v4"
+          },
+          "audio/fr/npc": {
+            "mp3": 4,
+            "bytes": 202462,
+            "clipesRoteirizados": 9,
+            "clipesComMp3NoDisco": 4,
+            "clipesSemMp3NoDisco": 5,
+            "modelo": "eleven_v4"
+          }
+        },
+        "idiomasVozesCatalogadas": 25,
+        "vozesCatalogadas": 76
+      },
+      "origem": [
+        "audio/de/eleven/",
+        "audio/de/manifest.json",
+        "audio/de/npc/",
+        "audio/de/npc/script.json",
+        "audio/fr/npc/",
+        "audio/fr/npc/script.json",
+        "src/data/voices.json"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "pequeno",
+      "destino": "public/voz/ e scripts/vozes.mjs",
+      "caminho": "Copiar os MP3 já pagos que casam por texto exato com as falas migradas para public/voz/, registrar no manifesto com hash de src/core/clip.ts e importar os IDs de elenco de src/data/voices.json sem gerar áudio novo.",
+      "fatia": 2,
+      "observacoes": "Economia imediata (regra 10): o jogo novo hoje tem apenas 1/105 MP3 gravado (hug-zjgggl.mp3); no legado foram auditados 104 MP3 ElevenLabs prontos no git (100 em alemão e 4 em francês). Atenção: script.json lista clipes extras ainda sem MP3 no disco."
+    },
+    {
+      "id": "audios-humanos-tatoeba",
+      "nome": "Áudios humanos gravados (Tatoeba, alemão)",
+      "tipo": "audio",
+      "quantidade": 50,
+      "unidade": "arquivos_mp3",
+      "detalhes": {
+        "totalMp3": 50,
+        "totalBytes": 566501,
+        "registrosManifesto": 50,
+        "fonte": "tatoeba",
+        "licencas": {
+          "CC BY 4.0": 9,
+          "CC BY-NC 4.0": 41
+        }
+      },
+      "origem": [
+        "audio/de/human.json",
+        "audio/de/human/"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "pequeno",
+      "destino": "public/voz/human/ e src/core/vocab.ts",
+      "caminho": "Copiar os 50 MP3 humanos e o índice audio/de/human.json preservando autor e licença (9 CC BY 4.0, 41 CC BY-NC 4.0), filtrando por licença compatível caso o projeto adote uso comercial.",
+      "fatia": 2,
+      "observacoes": "Custo zero e voz humana real (9 CC BY 4.0, 41 CC BY-NC 4.0); exige manter atribuição de autor registrada em human.json e respeitar restrição NC nos clipes CC BY-NC 4.0."
+    },
+    {
+      "id": "vocabulario-lexico-packs",
+      "nome": "Léxico multilíngue, packs de frequência/exemplos e X_Lex",
+      "tipo": "dados_linguagem",
+      "quantidade": 25,
+      "unidade": "idiomas",
+      "detalhes": {
+        "idiomasTotal": 25,
+        "idiomasLex": 25,
+        "idiomasPacks": 25,
+        "idiomas": [
+          "ar",
+          "cs",
+          "da",
+          "de",
+          "el",
+          "en",
+          "es",
+          "fi",
+          "fr",
+          "he",
+          "hu",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "no",
+          "pl",
+          "ru",
+          "sr",
+          "sv",
+          "th",
+          "tr",
+          "vi",
+          "zh"
+        ],
+        "totalSentidosSn": 81302,
+        "totalColocacoesCo": 21502,
+        "totalFormas": 485441,
+        "totalLemas": 329210,
+        "totalExemplos": 19888,
+        "totalTraducoes": 46268,
+        "totalBytes": 26398884,
+        "destaqueLex": {
+          "de": {
+            "sentidosSn": 3840,
+            "colocacoesCo": 784,
+            "bytes": 258240
+          },
+          "fr": {
+            "sentidosSn": 3690,
+            "colocacoesCo": 1619,
+            "bytes": 396735
+          }
+        },
+        "destaquePacks": {
+          "de": {
+            "formas": 20000,
+            "lemas": 13825,
+            "exemplos": 990,
+            "traducoes": 2000,
+            "bytes": 909551
+          },
+          "fr": {
+            "formas": 20000,
+            "lemas": 13151,
+            "exemplos": 1500,
+            "traducoes": 2000,
+            "bytes": 903021
+          }
+        },
+        "temVocabTest": true
+      },
+      "origem": [
+        "src/data/lang/lex.ts",
+        "src/data/lang/lex/",
+        "src/data/lang/pack.ts",
+        "src/data/lang/packs/",
+        "src/data/lang/vocabtest.ts"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "pequeno",
+      "destino": "public/lang/, src/core/vocab.ts e src/core/lexicon.ts",
+      "caminho": "Servir sob demanda os JSONs dos idiomas ativos (começando por de e fr, sem inflar o bundle inicial) e integrar lemas, sentidos, exemplos e o teste X_Lex (vocabtest.ts) no serviço único src/core/vocab.ts.",
+      "fatia": 2,
+      "observacoes": "Patrimônio já curado para 25 idiomas (485441 formas, 329210 lemas, 81302 sentidos, 19888 exemplos). Em jogo-idiomas, entra alimentando a fila única de vocab.ts sem duplicar dicionário."
+    },
+    {
+      "id": "flashcards-fsrs-pedagogia",
+      "nome": "Motor FSRS-6, agenda de revisão, mastery, mining e CEFR",
+      "tipo": "motor_pedagogico",
+      "quantidade": 37,
+      "unidade": "modulos_ts",
+      "detalhes": {
+        "modulosProducao": 37,
+        "arquivosTeste": 25,
+        "totalBytes": 362814,
+        "porDominio": {
+          "cefr": {
+            "modulosProducao": 7,
+            "arquivosTeste": 4,
+            "totalArquivos": 11,
+            "bytes": 58686
+          },
+          "fsrs": {
+            "modulosProducao": 1,
+            "arquivosTeste": 1,
+            "totalArquivos": 2,
+            "bytes": 16592
+          },
+          "lexicon": {
+            "modulosProducao": 3,
+            "arquivosTeste": 3,
+            "totalArquivos": 6,
+            "bytes": 36598
+          },
+          "mastery": {
+            "modulosProducao": 10,
+            "arquivosTeste": 7,
+            "totalArquivos": 19,
+            "bytes": 68104
+          },
+          "mining": {
+            "modulosProducao": 8,
+            "arquivosTeste": 4,
+            "totalArquivos": 13,
+            "bytes": 91355
+          },
+          "schedule": {
+            "modulosProducao": 8,
+            "arquivosTeste": 6,
+            "totalArquivos": 15,
+            "bytes": 91479
+          }
+        }
+      },
+      "origem": [
+        "src/lib/cefr/",
+        "src/lib/fsrs.ts",
+        "src/lib/lexicon/",
+        "src/lib/mastery/",
+        "src/lib/mining/",
+        "src/lib/schedule/"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "medio",
+      "destino": "src/core/vocab.ts e src/core/pedagogia.ts",
+      "caminho": "Substituir o SM-2 reduzido em src/core/vocab.ts pelo porte puro de FSRS-6 (src/lib/fsrs.ts) e portar seletivamente funções puras de mastery/cefr/mining para reforçar o contrato de evidência de src/core/pedagogia.ts sem criar SRS paralelo.",
+      "fatia": 3,
+      "observacoes": "Fecha a pendência P-27 de docs/vault-patch.md (\"auditar FSRS do app antigo\"). Manter src/core/ 100% puro sem DOM nem rede e respeitar regra 3 (exposição não prova recuperação)."
+    },
+    {
+      "id": "revisao-espacada-enredo",
+      "nome": "Revisão espaçada no enredo (formato revisao/1 e reencontros)",
+      "tipo": "conteudo_dados",
+      "quantidade": 8,
+      "unidade": "perfis_reencontro",
+      "detalhes": {
+        "arquivosJson": 1,
+        "perfisReencontro": 8,
+        "modelosPedido": 6,
+        "falasModelos": 12,
+        "falasEvocacao": 5,
+        "totalFalas": 17,
+        "dicasTermos": 35,
+        "gruposSemanticos": 5,
+        "agendasNpc": 3,
+        "modulosRuntimeTs": 6,
+        "totalBytes": 139036,
+        "porIdioma": {
+          "de": {
+            "arquivo": "src/data/rpg/revisao/de.json",
+            "formato": "revisao/1",
+            "perfis": 8,
+            "modelos": 6,
+            "falasModelos": 12,
+            "falasEvocacao": 5,
+            "totalFalas": 17,
+            "dicasTermos": 35,
+            "gruposSemanticos": 5,
+            "agendasNpc": 3,
+            "bytes": 21820
+          }
+        }
+      },
+      "origem": [
+        "src/data/rpg/revisao/",
+        "src/lib/rpg/revisao/"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "pequeno",
+      "destino": "src/content/revisao/ e src/core/vocab.ts",
+      "caminho": "Importar src/data/rpg/revisao/*.json intacto e ligar o adaptador/validador de src/lib/rpg/revisao/ à fila única de vencimento do src/core/vocab.ts (FSRS), mantendo zero cálculo paralelo de revisão.",
+      "fatia": 3,
+      "observacoes": "Entregue nos PRs 500–505 (decisão CT-10): já separa dados de motor (8 perfis de NPC, 6 modelos, 17 falas e 35 termos com pistas de sentido) e evita fila paralela."
+    },
+    {
+      "id": "modelos-3d-kit-cc0",
+      "nome": "Modelos 3D (.glb), texturas PBR e skybox CC0",
+      "tipo": "ativos_3d",
+      "quantidade": 16,
+      "unidade": "modelos_glb",
+      "detalhes": {
+        "modelosGlb": 16,
+        "bytesGlb": 3313408,
+        "texturasJpg": 15,
+        "hdrEnv": 1,
+        "totalArquivos": 33,
+        "totalBytes": 4192795,
+        "porExtensao": {
+          ".glb": {
+            "arquivos": 16,
+            "bytes": 3313408
+          },
+          ".hdr": {
+            "arquivos": 1,
+            "bytes": 131121
+          },
+          ".jpg": {
+            "arquivos": 15,
+            "bytes": 734569
+          },
+          ".md": {
+            "arquivos": 1,
+            "bytes": 13697
+          }
+        },
+        "arquivosGlb": [
+          "public/world/kit/adventurer.glb",
+          "public/world/kit/alt.glb",
+          "public/world/kit/ambulance.glb",
+          "public/world/kit/dragon-whelp.glb",
+          "public/world/kit/dress.glb",
+          "public/world/kit/fountain.glb",
+          "public/world/kit/hooded-adventurer.glb",
+          "public/world/kit/man.glb",
+          "public/world/kit/sedan.glb",
+          "public/world/kit/shirt.glb",
+          "public/world/kit/stadtarchiv.glb",
+          "public/world/kit/suit.glb",
+          "public/world/kit/tree-oak.glb",
+          "public/world/kit/tree-pine.glb",
+          "public/world/kit/woman.glb",
+          "public/world/kit/worker.glb"
+        ]
+      },
+      "origem": [
+        "public/world/CREDITS.md",
+        "public/world/env/",
+        "public/world/kit/",
+        "public/world/tex/",
+        "src/lib/world/kit.json"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "medio",
+      "destino": "public/world/ e src/render/scene.ts",
+      "caminho": "Copiar os ativos CC0 de public/world/ com CREDITS.md e kit.json (conferindo sha256) e carregar seletivamente via GLTFLoader em src/render/scene.ts somente após validar o orçamento de render no celular.",
+      "fatia": 5,
+      "observacoes": "Todos os 16 arquivos .glb do git são CC0 1.0 (Quaternius, Kenney e stadtarchiv.glb autoral); respeitar política \"mecânica antes do visual\" e piso de FPS da regra 9."
+    },
+    {
+      "id": "sincronizacao-progresso-auth",
+      "nome": "Sincronização multi-dispositivo de progresso e esquema Postgres",
+      "tipo": "persistencia_sync",
+      "quantidade": 3,
+      "unidade": "migrations_sql",
+      "detalhes": {
+        "migrationsSql": [
+          "db/migrations/001_bridge.sql",
+          "db/migrations/002_sync.sql",
+          "db/migrations/003_corpus.sql"
+        ],
+        "modulosSync": [
+          "server/sync.mjs",
+          "server/syncMerge.mjs",
+          "src/lib/sync.ts",
+          "src/lib/sync.test.ts",
+          "src/lib/syncMerge.test.ts"
+        ],
+        "totalArquivos": 8,
+        "totalBytes": 50164,
+        "autenticacao": "token_unico_bearer (IDIOMAS_TOKEN, sem login multiusuario)"
+      },
+      "origem": [
+        "db/migrations/001_bridge.sql",
+        "db/migrations/002_sync.sql",
+        "db/migrations/003_corpus.sql",
+        "server/sync.mjs",
+        "server/syncMerge.mjs",
+        "src/lib/sync.ts"
+      ],
+      "classificacao": "aproveitar",
+      "esforco": "medio",
+      "destino": "server/sync/ (opcional), db/migrations/ e src/core/save.ts",
+      "caminho": "Reaproveitar o protocolo de cursor rev + fusão determinística (sync.mjs, syncMerge.mjs e 002_sync.sql) quando o jogo novo precisar de backup/sync entre Mac e celular, mantendo o jogo 100% jogável offline com localStorage.",
+      "fatia": 6,
+      "observacoes": "Nota honesta: o legado não possui login multiusuário/OAuth, apenas autenticação por token único (Bearer IDIOMAS_TOKEN) para sincronizar o progresso do dono na tabela sync_doc."
+    },
+    {
+      "id": "compilador-pipeline-historia",
+      "nome": "Compilador, validador e relatório de falas do formato historia/1",
+      "tipo": "motor_conteudo",
+      "quantidade": 6,
+      "unidade": "modulos_ts",
+      "detalhes": {
+        "modulosProducao": [
+          "src/lib/rpg/conteudo/compilar.ts",
+          "src/lib/rpg/conteudo/exportar.ts",
+          "src/lib/rpg/conteudo/falas.ts",
+          "src/lib/rpg/conteudo/formato.ts",
+          "src/lib/rpg/conteudo/registro.ts",
+          "src/lib/rpg/conteudo/validar.ts"
+        ],
+        "arquivosTeste": 3,
+        "fixturesJson": 2,
+        "totalArquivos": 11,
+        "totalBytes": 125691
+      },
+      "origem": [
+        "src/lib/rpg/conteudo/"
+      ],
+      "classificacao": "converter",
+      "esforco": "medio",
+      "destino": "src/core/storylets.ts e scripts/conteudo.mjs",
+      "caminho": "Adaptar formato.ts, compilar.ts, validar.ts, exportar.ts e falas.ts para emitir o contrato do motor de situações/storylets do jogo-idiomas (regra 2), ligando desafios ao contrato de evidência de src/core/pedagogia.ts e mantendo o portão anti-softlock + áudio.",
+      "fatia": 1,
+      "observacoes": "Peça-chave da Fatia 1: transforma o motor do jogo-idiomas em orientado a dados (tirando Lena/Hug/regata hardcoded de src/core/game.ts) e faz cafe-carreira.json, padaria.json e misterio-pao.json rodarem inteiros no jogo novo."
+    },
+    {
+      "id": "cultura-biblioteca-narrativa",
+      "nome": "Fichas culturais de Freiburg e biblioteca narrativa em JSON",
+      "tipo": "conteudo_dados",
+      "quantidade": 104,
+      "unidade": "verbetes",
+      "detalhes": {
+        "arquivosCulturaJson": 1,
+        "fichasCultura": 56,
+        "arquivosBibliotecaJson": 13,
+        "entradasBiblioteca": 48,
+        "totalBytes": 304474
+      },
+      "origem": [
+        "src/data/rpg/biblioteca/",
+        "src/data/rpg/cultura/",
+        "src/lib/rpg/biblioteca/",
+        "src/lib/rpg/cultura/"
+      ],
+      "classificacao": "converter",
+      "esforco": "pequeno",
+      "destino": "src/content/cultura/ e src/core/conhecimento.ts",
+      "caminho": "Normalizar os 56 verbetes culturais e as 48 referências da biblioteca narrativa para o formato de base de conhecimento dos NPCs e diário/almanaque do jogo-idiomas (regras 5 e 12).",
+      "fatia": 4,
+      "observacoes": "Já estão em JSON estruturado e revisado; a conversão é apenas de schema para indexar quem sabe responder o quê sem IA paga em runtime."
+    },
+    {
+      "id": "moradores-elenco-memoria",
+      "nome": "Moradores de Freiburg, encontros de rua e memória de NPCs",
+      "tipo": "conteudo_codigo",
+      "quantidade": 24,
+      "unidade": "moradores",
+      "detalhes": {
+        "moradoresFreiburg": 24,
+        "npcsComEncontros": 16,
+        "assuntosEncontros": 50,
+        "arquivosDadosNpcs": 2,
+        "modulosMotorNpcTs": 8,
+        "totalBytes": 154617
+      },
+      "origem": [
+        "src/data/rpg/npcs/de-encontros.ts",
+        "src/data/rpg/npcs/de-freiburg.ts",
+        "src/lib/rpg/npc/"
+      ],
+      "classificacao": "converter",
+      "esforco": "medio",
+      "destino": "src/content/freiburg-npcs.json e src/core/npc-memoria.ts",
+      "caminho": "Converter os 24 moradores e 50 assuntos/favores de Freiburg para dados JSON tipados e adaptar o registro de memória/elenco de src/lib/rpg/npc/ para o contrato de NPCs úteis fora de missão (regra 5).",
+      "fatia": 4,
+      "observacoes": "Elimina a duplicidade de personagens em Freiburg e fornece elenco consistente com IDs canônicos (frau-hug, cidade-res-selin, cidade-res-vogt, herr-kuhn etc.) já usados em cafe-carreira.json e misterio-pao.json."
+    },
+    {
+      "id": "pacotes-historias-rpg-ts",
+      "nome": "Pacotes de histórias e missões RPG ainda em TypeScript",
+      "tipo": "conteudo_codigo",
+      "quantidade": 38,
+      "unidade": "modulos_ts",
+      "detalhes": {
+        "pacotesHistoriaPorMigrar": 27,
+        "missoesRpgPorMigrar": 11,
+        "wrappersJaEmJson": [
+          "src/lib/rpg/packs/misterio-pao.ts",
+          "src/lib/rpg/packs/padaria.ts"
+        ],
+        "totalPorMigrar": 38,
+        "totalArquivosPasta": 57,
+        "totalBytes": 850723,
+        "listaPacotesPorMigrar": [
+          "astronomo.ts",
+          "casa-kleingarten.ts",
+          "casa-laden.ts",
+          "casa-untermiete.ts",
+          "casa-wohnung.ts",
+          "cidade-minka.ts",
+          "familia-cartas.ts",
+          "familia-hoffmann.ts",
+          "festival-fasnet.ts",
+          "festival-nikolaus.ts",
+          "festival-wichteln.ts",
+          "guia.ts",
+          "historia-1845-oficio.ts",
+          "historia-1845.ts",
+          "historia-trem.ts",
+          "lanterna.ts",
+          "lanternaVida.ts",
+          "loot-berthier.ts",
+          "loot-herbario.ts",
+          "loot-stempel.ts",
+          "loot-troedel.ts",
+          "loot.ts",
+          "objetos-freiburg.ts",
+          "skills-bancada.ts",
+          "solar.ts",
+          "vizinhos-nico.ts",
+          "vizinhos-tango.ts"
+        ],
+        "listaMissoesRpg": [
+          "caminhos.ts",
+          "emprego.ts",
+          "encomenda.ts",
+          "entrega.ts",
+          "festa.ts",
+          "investigacao.ts",
+          "malentendido.ts",
+          "perdido.ts",
+          "segredo.ts",
+          "troca.ts",
+          "vizinho.ts"
+        ]
+      },
+      "origem": [
+        "src/lib/rpg/packs/",
+        "src/lib/rpg/packs/missoes/"
+      ],
+      "classificacao": "converter",
+      "esforco": "grande",
+      "destino": "src/content/historias/*.json",
+      "caminho": "Migrar em lotes pequenos para historia/1 usando a skill migrar-historia com prova de identidade e trava de fala inalterada, priorizando os pacotes que já possuem MP3 ElevenLabs pagos (familia-hoffmann, luna, historia-trem, familia-cartas, relogio, casa, cidade-minka, astronomo, casa-untermiete).",
+      "fatia": 4,
+      "observacoes": "2 wrapper(s) já migrado(s) para JSON foram excluídos desta contagem (38 módulos TS restantes). A conversão em lotes aproveita dezenas de MP3 ElevenLabs já pagos no git."
+    },
+    {
+      "id": "cidades-regioes-mundo",
+      "nome": "Definições de regiões (Altstadt e Saint-Claire) e catálogo de mundo",
+      "tipo": "conteudo_mundo",
+      "quantidade": 2,
+      "unidade": "regioes",
+      "detalhes": {
+        "regioesDefinidas": [
+          "de-altstadt",
+          "fr-saint-claire"
+        ],
+        "modulosWorldTs": 17,
+        "catalogosJson": [
+          "src/lib/world/hd-buildings.json",
+          "src/lib/world/kit.json",
+          "src/lib/world/meshy-npcs.json",
+          "src/lib/world/people-parts.json"
+        ],
+        "totalArquivos": 30,
+        "totalBytes": 230468
+      },
+      "origem": [
+        "src/lib/world/"
+      ],
+      "classificacao": "converter",
+      "esforco": "medio",
+      "destino": "src/content/world.ts, src/content/freiburg*.ts e src/content/strasbourg*.ts",
+      "caminho": "Converter os metadados úteis de de-altstadt.ts e fr-saint-claire.ts para o contrato portável de pacote de cidade do jogo-idiomas (regra 9: Freiburg ↔ Strasbourg), descartando o código de renderização legado.",
+      "fatia": 5,
+      "observacoes": "Strasbourg já existe em esboço no jogo-idiomas (src/content/strasbourg.ts); o legado fornece referências de bairros, lugares e MP3s franceses prontos."
+    },
+    {
+      "id": "diretor-agenda-inventario-rpg",
+      "nome": "Diretor de acontecimentos e inventário com procedência",
+      "tipo": "motor_conteudo",
+      "quantidade": 41,
+      "unidade": "modulos_ts",
+      "detalhes": {
+        "familiasAcontecimentos": 15,
+        "modulosDiretorTs": 33,
+        "modulosInventarioTs": 8,
+        "totalArquivos": 51,
+        "totalBytes": 557946
+      },
+      "origem": [
+        "src/lib/rpg/diretor/",
+        "src/lib/rpg/inventario/"
+      ],
+      "classificacao": "converter",
+      "esforco": "grande",
+      "destino": "src/core/agenda.ts e src/core/rpg.ts",
+      "caminho": "Extrair o seletor determinístico de novidades (15 famílias) sem punir ausência e o modelo de procedência de itens para cumprir as regras 6 (agenda viva) e 7 (inventário autobiográfico) no núcleo puro do jogo-idiomas.",
+      "fatia": 5,
+      "observacoes": "A lógica pura de seleção determinística e procedência é valiosa; evitar importar acoplamentos com views React ou estado global antigo."
+    },
+    {
+      "id": "missoes-cenas-legadas",
+      "nome": "Missões agnósticas de idioma e cenas vetoriais antigas",
+      "tipo": "conteudo_codigo",
+      "quantidade": 18,
+      "unidade": "missoes_e_cenas",
+      "detalhes": {
+        "missoesAgnosticas": 10,
+        "listaMissoes": [
+          "aeroporto",
+          "aluguel",
+          "congresso",
+          "consulta",
+          "detetive",
+          "entrevista",
+          "escape",
+          "mercado",
+          "negociacao",
+          "pitch"
+        ],
+        "cenasVetoriais": 8,
+        "arquivosMissoes": 12,
+        "arquivosCenas": 4,
+        "totalBytes": 110321
+      },
+      "origem": [
+        "src/data/missions/",
+        "src/data/scenes/"
+      ],
+      "classificacao": "converter",
+      "esforco": "medio",
+      "destino": "src/content/historias/ (temas selecionados)",
+      "caminho": "Aproveitar apenas os roteiros situacionais úteis (consulta, aluguel, aeroporto, mercado, entrevista etc.) reescrevendo-os seletivamente como pacotes historia/1 com falas concretas, sem trazer o formato vetorial 2D antigo.",
+      "fatia": 6,
+      "observacoes": "No legado, essas missões dependiam de geração/roteiro no idioma da sessão e cenas em primitivas 2D; só entram se convertidas em dados estáticos sem custo de runtime."
+    },
+    {
+      "id": "assets-pwa-legado",
+      "nome": "Assets PWA antigos (splash screens, ícones e atalhos)",
+      "tipo": "assets_legados",
+      "quantidade": 34,
+      "unidade": "arquivos",
+      "detalhes": {
+        "totalArquivos": 34,
+        "totalBytes": 1352913
+      },
+      "origem": [
+        "public/apple-touch-icon.png",
+        "public/atalhos/",
+        "public/icone-192.png",
+        "public/icone-32.png",
+        "public/icone-512.png",
+        "public/icone-maskable-512.png",
+        "public/manifest.webmanifest",
+        "public/splash/"
+      ],
+      "classificacao": "largar",
+      "esforco": "nenhum",
+      "destino": "nenhum",
+      "caminho": "Não migrar: caso o jogo novo adote PWA no futuro, gerar manifesto e ícones limpos próprios.",
+      "fatia": null,
+      "observacoes": "Acoplados às rotas antigas do app (estudar, campanha, mundo) e ao manifesto antigo."
+    },
+    {
+      "id": "camadas-sobrepostas-lib-sw",
+      "nome": "Camadas sobrepostas de engines/protótipos em src/lib/ e Service Worker antigo",
+      "tipo": "codigo_sobreposto",
+      "quantidade": 102,
+      "unidade": "arquivos",
+      "detalhes": {
+        "totalArquivos": 102,
+        "totalBytes": 539550
+      },
+      "origem": [
+        "src/lib/agents/",
+        "src/lib/corpus/",
+        "src/lib/formats/",
+        "src/lib/game/",
+        "src/lib/scenario/",
+        "src/lib/speech/",
+        "src/lib/visual/",
+        "src/sw/"
+      ],
+      "classificacao": "largar",
+      "esforco": "nenhum",
+      "destino": "nenhum",
+      "caminho": "Não migrar: substituído pelo núcleo puro em src/core/ sem dependência de runtime pago ou caches legados.",
+      "fatia": null,
+      "observacoes": "Inclui protótipos antigos de agentes, drills visuais 2D, formatos de cartão paralelos e o service worker acoplado ao domínio antigo."
+    },
+    {
+      "id": "planos-docs-evidencias-scripts",
+      "nome": "Docs históricos, planos, evidências, capturas, arte pesada e scripts legados",
+      "tipo": "documentacao_legada",
+      "quantidade": 1099,
+      "unidade": "arquivos",
+      "detalhes": {
+        "arquivosDocsExcetoConteudo": 1004,
+        "bytesDocsExcetoConteudo": 117092688,
+        "arquivosPlanosRaiz": [
+          "DECISIONS.md",
+          "FINDINGS.md",
+          "ROADMAP.md"
+        ],
+        "bytesPlanosRaiz": 215757,
+        "arquivosScriptsLegados": 92,
+        "bytesScriptsLegados": 830293,
+        "totalArquivos": 1099,
+        "totalBytes": 118138738,
+        "porSubpastaDocs": {
+          "docs/(raiz)": {
+            "arquivos": 13,
+            "bytes": 256912
+          },
+          "docs/arte": {
+            "arquivos": 18,
+            "bytes": 25163412
+          },
+          "docs/auditoria": {
+            "arquivos": 1,
+            "bytes": 11474
+          },
+          "docs/capturas": {
+            "arquivos": 45,
+            "bytes": 15208751
+          },
+          "docs/data": {
+            "arquivos": 3,
+            "bytes": 18711
+          },
+          "docs/evidencias": {
+            "arquivos": 782,
+            "bytes": 72540236
+          },
+          "docs/experiments": {
+            "arquivos": 3,
+            "bytes": 13910
+          },
+          "docs/fila": {
+            "arquivos": 2,
+            "bytes": 15191
+          },
+          "docs/fronteira": {
+            "arquivos": 14,
+            "bytes": 1272563
+          },
+          "docs/missoes": {
+            "arquivos": 8,
+            "bytes": 54110
+          },
+          "docs/pesquisa": {
+            "arquivos": 3,
+            "bytes": 129212
+          },
+          "docs/regras": {
+            "arquivos": 1,
+            "bytes": 2438
+          },
+          "docs/research": {
+            "arquivos": 3,
+            "bytes": 168019
+          },
+          "docs/reviews": {
+            "arquivos": 4,
+            "bytes": 75672
+          },
+          "docs/specs": {
+            "arquivos": 104,
+            "bytes": 2162077
+          }
+        }
+      },
+      "origem": [
+        "DECISIONS.md",
+        "FINDINGS.md",
+        "ROADMAP.md",
+        "docs/",
+        "scripts/"
+      ],
+      "classificacao": "largar",
+      "esforco": "nenhum",
+      "destino": "nenhum",
+      "caminho": "Não migrar: manter como arquivo histórico somente leitura no repo idiomas (docs/conteudo/ foi preservado à parte).",
+      "fatia": null,
+      "observacoes": "Responde pela maior parte do peso do repo antigo (~113 MB em evidências, arte, capturas, specs e 92 scripts). Trazer isso violaria a disciplina enxuta do jogo-idiomas."
+    },
+    {
+      "id": "prototipo-monolitico-legacy",
+      "nome": "Protótipo HTML monolítico antigo (deutschwerk.html)",
+      "tipo": "prototipo_obsoleto",
+      "quantidade": 1,
+      "unidade": "arquivos",
+      "detalhes": {
+        "totalArquivos": 1,
+        "totalBytes": 69379,
+        "arquivos": [
+          "legacy/deutschwerk.html"
+        ]
+      },
+      "origem": [
+        "legacy/deutschwerk.html"
+      ],
+      "classificacao": "largar",
+      "esforco": "nenhum",
+      "destino": "nenhum",
+      "caminho": "Não migrar: permanece congelado apenas no histórico do repositório legado.",
+      "fatia": null,
+      "observacoes": "Superado tanto pelas ondas posteriores do legado quanto pela arquitetura modular do jogo-idiomas."
+    },
+    {
+      "id": "rotas-backend-legado",
+      "nome": "Rotas de backend com API paga em runtime e servidor estático legado",
+      "tipo": "backend_legado",
+      "quantidade": 10,
+      "unidade": "modulos_mjs",
+      "detalhes": {
+        "modulosServidorMjs": [
+          "server/audioPath.mjs",
+          "server/convai.mjs",
+          "server/convaiQuality.mjs",
+          "server/corpus.mjs",
+          "server/mcp.mjs",
+          "server/speak.mjs",
+          "server/speakLang.mjs",
+          "server/static.mjs",
+          "server/tts.mjs",
+          "server/worldPath.mjs"
+        ],
+        "arquivosTeste": 6,
+        "totalArquivos": 16,
+        "totalBytes": 146171
+      },
+      "origem": [
+        "server/audioPath.mjs",
+        "server/convai.mjs",
+        "server/convaiQuality.mjs",
+        "server/corpus.mjs",
+        "server/mcp.mjs",
+        "server/speak.mjs",
+        "server/speakLang.mjs",
+        "server/static.mjs",
+        "server/tts.mjs",
+        "server/worldPath.mjs"
+      ],
+      "classificacao": "largar",
+      "esforco": "nenhum",
+      "destino": "nenhum",
+      "caminho": "Não migrar: o jogo-idiomas é publicado estaticamente via nginx sem processo Node nem chamadas pagas em runtime.",
+      "fatia": null,
+      "observacoes": "Regra 10 proíbe runtime pago (ElevenLabs ao vivo, ConvAI, Forvo). O protocolo de sync (sync.mjs/syncMerge.mjs) foi isolado em item próprio."
+    },
+    {
+      "id": "views-ui-legadas",
+      "nome": "Interface React e vistas concorrentes (src/views/)",
+      "tipo": "ui_legada",
+      "quantidade": 153,
+      "unidade": "arquivos",
+      "detalhes": {
+        "totalArquivos": 153,
+        "totalBytes": 1613006
+      },
+      "origem": [
+        "src/views/"
+      ],
+      "classificacao": "largar",
+      "esforco": "nenhum",
+      "destino": "nenhum",
+      "caminho": "Não migrar: o jogo-idiomas usa HTML/CSS leve em src/ui/ e cena Three.js enxuta em src/render/scene.ts.",
+      "fatia": null,
+      "observacoes": "Concentra dezenas de telas sobrepostas (Today, Lab, World3D, worldConnected, Campaign, Studio, Drills etc.) que geravam sensação de dois jogos misturados."
+    }
+  ]
+}
