@@ -12,6 +12,14 @@ import { buildingSolids, type Solid } from '../core/entrada.ts'
 import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
 import { streetCamera } from './camera.ts'
+import { ator, objeto, type Ator } from './modelo.ts'
+import { trabalho } from '../core/trabalho.ts'
+
+/** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
+function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
+  const d = Math.atan2(Math.sin(alvo - o.rotation.y), Math.cos(alvo - o.rotation.y))
+  o.rotation.y += d * (1 - Math.exp(-taxa * dt))
+}
 
 export interface View {
   renderer: THREE.WebGLRenderer
@@ -349,20 +357,43 @@ export function createView(
           g.add(solidMesh({ x: o.x + bay, z: front - 0.19, w: 3.46, d: 0.64, bottom: y - 0.055, top: y + 0.024 }, shelfFinish))
         }
         const breadMat = new THREE.MeshStandardMaterial({ color: '#b5702f', roughness: 0.7 })
+        // Formas simples só até os modelos pintados chegarem (ou se falharem).
+        const provisorio: THREE.Object3D[] = []
+        const vitrine: { x: number; y: number }[] = []
         for (let i = 0; i < 8; i++) {
           const loaf = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), breadMat)
           loaf.scale.set(1.5, 0.8, 1)
           loaf.position.set(o.x + (i < 4 ? -3.8 : 1.4) + (i % 4) * 0.8, 1.05 + (i % 2) * 0.55, front - 0.15)
-          g.add(loaf)
+          g.add(loaf); provisorio.push(loaf)
         }
+        for (const bay of [-2.6, 2.6]) for (const y of [0.85, 1.40]) for (let i = 0; i < 4; i++) vitrine.push({ x: o.x + bay - 1.2 + i * 0.8, y: y + 0.024 })
         const counter = solidMesh(shopCounter(o), new THREE.MeshStandardMaterial({ color: '#d8b98a' }))
         g.add(counter)
+        const balcao = shopCounter(o)
         for (let i = 0; i < 4; i++) {
           const b = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.06, 6, 12), breadMat)
-          b.rotation.x = -Math.PI / 2; b.position.set(o.x + 1.5 + i * 0.7, 1.05, front - 1.25); g.add(b)
+          b.rotation.x = -Math.PI / 2; b.position.set(o.x + 1.5 + i * 0.7, 1.05, front - 1.25); g.add(b); provisorio.push(b)
         }
         const pretzel = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.12, 8, 20), new THREE.MeshStandardMaterial({ color: '#c08a2a', metalness: 0.4 }))
         pretzel.position.set(o.x + o.w / 2 - 0.3, 3.9, front - 0.6); pretzel.rotation.y = Math.PI / 2; g.add(pretzel)
+        void Promise.all([objeto('hug_brezel', 0.3), objeto('baker_basket', 0.6), objeto('hug_brezel', 0.95)]).then(([brezel, cesto, emblema]) => {
+          if (!brezel || !cesto || !emblema) return
+          for (const p of provisorio) p.visible = false
+          pretzel.visible = false
+          // Brezeln de pé nas prateleiras da vitrine, de frente para a rua, cada uma um pouco girada
+          vitrine.forEach((v, i) => {
+            const b = brezel.clone(); b.rotation.set(-0.12, Math.PI + (i % 3 - 1) * 0.25, 0)
+            b.position.set(v.x, v.y, front - 0.19); g.add(b)
+          })
+          // cesto de pães e Brezeln de pé no balcão, viradas para quem compra
+          cesto.position.set(balcao.x + 0.9, balcao.top, balcao.z); cesto.rotation.y = 0.4; g.add(cesto)
+          for (let i = 0; i < 3; i++) {
+            const b = brezel.clone(); b.rotation.set(0, Math.PI + (i - 1) * 0.15, 0)
+            b.position.set(balcao.x - 1.1 + i * 0.4, balcao.top, balcao.z - 0.1); g.add(b)
+          }
+          // Brezel dourada pendurada como emblema da padaria
+          emblema.position.set(o.x + o.w / 2 - 0.3, 3.45, front - 0.6); emblema.rotation.y = Math.PI / 2; g.add(emblema)
+        })
       }
       if (o.name === 'Historisches Kaufhaus') {
         for (let i = 0; i < 4; i++) {
@@ -433,7 +464,19 @@ export function createView(
       bread.scale.set(1.6, 0.8, 1); bread.position.set(0.3, 1.05, 0.35); p.add(bread)
     }
     scene.add(p)
-    return { def: n, mesh: p, bread, stride: actor.stride }
+    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; conversa: number } =
+      { def: n, mesh: p, bread, stride: actor.stride, ator: null, conversa: 0 }
+    if (n.modelo) {
+      // Frau Hug pintada (Meshy) com a Brezel na mão direita; o boneco simples sai quando ela chega
+      const mao = n.modelo === 'frau_hug' ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] } : undefined
+      void ator(n.modelo, 1.62 * (n.scale ?? 1), mao).then(a => {
+        if (!a) return
+        a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
+        scene.remove(p); scene.add(a.root)
+        entry.mesh = a.root; entry.ator = a
+      })
+    }
+    return entry
   })
   if (city.lostItem) {
     const clumpMat = new THREE.MeshStandardMaterial({ color: '#7b8f3a', flatShading: true })
@@ -518,16 +561,30 @@ export function createView(
         lArm.rotation.x = Math.sin(s.t * 10) * (lm.lengthSq() > 1e-6 ? 0.6 : 0)
       }
 
-      // Frau Hug continua arrumando os pães, inclusive durante a conversa
+      // Frau Hug: para numa ponta do balcão, anda de frente até a outra, para de novo.
+      // O relógio de trabalho não corre no diálogo, então ela conversa onde está, sem saltar.
       for (const n of npcs) {
         if (!n.def.work) continue
         const talking = s.phase === 'dialogo' && s.talking === n.def.id
-        const work = talking ? Math.sin(s.t * 0.9) * 0.6 : Math.sin(s.hugWork * 0.8) * 1.8
-        const delta = n.def.at.x + work - n.mesh.position.x
-        n.mesh.position.set(n.def.at.x + work, 0, n.def.at.z)
-        n.stride(Math.abs(delta), dt)
-        n.mesh.getObjectByName('arm')!.rotation.x = -0.9 + Math.sin(s.t * 3) * 0.4
-        if (n.bread) n.bread.visible = Math.cos(s.hugWork * 0.8) > 0
+        const w = trabalho(n.def.at, s.hugWork)
+        const delta = Math.hypot(w.pos.x - n.mesh.position.x, w.pos.z - n.mesh.position.z)
+        n.mesh.position.set(w.pos.x, 0, w.pos.z)
+        n.conversa = talking ? n.conversa + dt : 0
+        const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
+        // de frente para quem fala com ela; andando, para onde vai; parada, para a rua
+        const alvo = talking ? Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z)
+          : andando ? Math.atan2(w.sentido, 0) : Math.PI
+        virar(n.mesh, alvo, dt, talking ? 6 : 9)
+        if (n.ator) {
+          if (talking) n.ator.gesto(n.conversa < 1.6 ? 'Wave' : 'Interact')
+          else if (andando) n.ator.gesto('Walk', THREE.MathUtils.clamp(w.velocidade / 1.0, 0.7, 1.4))
+          else n.ator.gesto('Idle')
+          n.ator.update(dt)
+        } else {
+          n.stride(andando ? delta : 0, dt)
+          n.mesh.getObjectByName('arm')!.rotation.x = -0.9 + Math.sin(s.t * 3) * 0.4
+          if (n.bread) n.bread.visible = w.sentido === 0
+        }
       }
       // carregando o barco
       carried.visible = s.carrying
