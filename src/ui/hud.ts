@@ -1,6 +1,7 @@
 // Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
 import { activeChallenge, askHelp, catchable, choose, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices } from '../core/game.ts'
+import { npcIsInteractive } from '../core/storylets.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
@@ -77,6 +78,7 @@ type SR = { lang: string; interimResults: boolean; onresult: (e: { results: Arra
 export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex, ped?: HudPedagogyHooks): Hud {
   let lastShown: Line[] | null = null
   let lastPhase = ''
+  let lastGame: Game | null = null
   let bubbleKey = ''
   const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
@@ -163,11 +165,21 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
   function syncWorldEvidences(g: Game) {
     if (!ped) return
+    if (g !== lastGame) {
+      lastGame = g
+      seenChallenges.clear()
+      // Desafios já concluídos em saves anteriores não devem reabrir cartão ao carregar o jogo.
+      for (const ch of cityChallenges(g.city.id)) {
+        if (isChallengeDone(ch, g.state.flags)) seenChallenges.add(ch.id)
+      }
+      return
+    }
     for (const ch of cityChallenges(g.city.id)) {
       if (seenChallenges.has(ch.id) || !isChallengeDone(ch, g.state.flags)) continue
       seenChallenges.add(ch.id)
       ped.onPersist()
-      if (!ped.bot && g.state.phase !== 'fim' && ch.contexto.evento) ped.onShowEvidence(ch.id)
+      const isStoryletChallenge = Boolean(g.city.storylets?.some(st => st.challengeId === ch.id))
+      if (!ped.bot && g.state.phase !== 'fim' && (ch.contexto.evento || isStoryletChallenge)) ped.onShowEvidence(ch.id)
     }
   }
 
@@ -269,14 +281,18 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         bub.hidden = false
       } else { bub.hidden = true; bubbleKey = '' }
 
-      const tags: [string, { x: number; z: number }, number][] = [
-        ...g.map.labels.map(l => [l.text, l.at, 0.3] as [string, { x: number; z: number }, number]),
-        ...g.city.npcs.filter(n => n.node).map(n => [g.city.speakers[n.who] ?? n.id, n.at, 2.3] as [string, { x: number; z: number }, number]),
-        ...(g.map.stations ?? []).map(st => [`🚉 ${st.label}`, st.at, 0.3] as [string, { x: number; z: number }, number]),
+      const tags: [string, string, { x: number; z: number }, number][] = [
+        ...g.map.labels.map(l => [`lbl:${l.text}`, l.text, l.at, 0.3] as [string, string, { x: number; z: number }, number]),
+        ...g.city.npcs.filter(n => npcIsInteractive(g.city, n)).map(n => {
+          const baseName = g.city.speakers[n.who] ?? n.id
+          const aff = s.npcMemory[n.id]?.affinity ?? 0
+          const text = aff > 0 ? `${baseName} ♥` : baseName
+          return [`npc:${n.id}`, text, n.at, 2.3] as [string, string, { x: number; z: number }, number]
+        }),
+        ...(g.map.stations ?? []).map(st => [`st:${st.id}`, `🚉 ${st.label}`, st.at, 0.3] as [string, string, { x: number; z: number }, number]),
       ]
-      if (g.city.lostItem) tags.push([s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])
-      for (const [text, at, y] of tags) {
-        const key = text.startsWith('Lena') ? 'Lena' : text
+      if (g.city.lostItem) tags.push(['npc:lena', s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])
+      for (const [key, text, at, y] of tags) {
         let el = labels.get(key)
         if (!el) { el = document.createElement('div'); el.className = 'rotulo' + (y > 1 ? ' npc' : ''); $('#rotulos').appendChild(el); labels.set(key, el) }
         el.textContent = text

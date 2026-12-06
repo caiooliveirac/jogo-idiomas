@@ -4,6 +4,7 @@
 import { LEVELS, type Level, type Word } from './types.ts'
 import { normalizeHero, type Hero } from './rpg.ts'
 import type { Lex } from './lexicon.ts'
+import { normalizeWorldProgress, type CityProgress } from './storylets.ts'
 import {
   cloneVocabStore, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
   normalizeVocabStore, normalizeTerm, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
@@ -222,6 +223,8 @@ export interface SavedState {
   profile: ProfileByLang
   vocab: VocabStore
   interesses: string[]
+  /** Progresso persistido por cidade (flags, storylets concluídos e memória por NPC). */
+  world?: Record<string, CityProgress>
 }
 
 export interface SaveInput {
@@ -232,6 +235,7 @@ export interface SaveInput {
   profile?: ProfileByLang
   vocab?: VocabStore
   interesses?: string[]
+  world?: Record<string, CityProgress>
 }
 
 export interface MigrateOptions {
@@ -573,6 +577,7 @@ export function saveV(input: SaveInput): string {
   const vocab = input.vocab ? normalizeVocabStore(input.vocab) : lexToVocab(input.lex ?? {}, 'de')
   const profile = normalizeProfiles(input.profile)
   const lex = input.lex ? { ...input.lex } : vocabToLex(vocab)
+  const world = input.world ? normalizeWorldProgress(input.world) : {}
   const payload: SavedState = {
     v: SAVE_VERSION,
     visitas: Math.max(0, Math.floor(Number(input.visitas) || 0)),
@@ -582,6 +587,7 @@ export function saveV(input: SaveInput): string {
     profile,
     vocab,
     interesses: [...new Set((input.interesses ?? []).map(i => i.trim().toLowerCase()).filter(Boolean))],
+    ...(Object.keys(world).length > 0 ? { world } : {}),
   }
   return JSON.stringify(payload)
 }
@@ -620,6 +626,8 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const interesses = Array.isArray(obj.interesses)
     ? [...new Set(obj.interesses.filter((x): x is string => typeof x === 'string').map(x => x.trim().toLowerCase()).filter(Boolean))]
     : []
+  const world = normalizeWorldProgress(obj.world)
+  const worldField = Object.keys(world).length > 0 ? { world } : {}
 
   if (version < SAVE_VERSION) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos
@@ -678,7 +686,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active])] }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active])], ...worldField }
   }
 
   const vocab = obj.vocab
@@ -687,5 +695,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab, defaultLang)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), profile, vocab, interesses, ...worldField }
 }

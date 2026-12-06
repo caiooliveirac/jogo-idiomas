@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import type { Game } from '../core/game.ts'
 import { boatVisible, objectivePos } from '../core/game.ts'
+import { npcIsInteractive } from '../core/storylets.ts'
 import type { Box, MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
@@ -392,7 +393,7 @@ export function createView(canvas: HTMLCanvasElement, map: MapData, city: CityCo
       if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
       // prédios entre a câmera e o jogador (ou quem fala) ficam translúcidos
       const focus = [new THREE.Vector3(s.player.x, 1, s.player.z), new THREE.Vector3(s.lena.x, 0.8, s.lena.z)]
-      for (const n of city.npcs) if (n.node && (s.talking === n.id || dist2(s.player, n.at) < 100)) focus.push(new THREE.Vector3(n.at.x, 1, n.at.z))
+      for (const n of city.npcs) if (npcIsInteractive(city, n) && (s.talking === n.id || dist2(s.player, n.at) < 100)) focus.push(new THREE.Vector3(n.at.x, 1, n.at.z))
       const hit = new Set<THREE.Object3D>()
       for (const f of focus) {
         ray.set(f.clone().addScaledVector(ISO, CAM_DIST), ISO.clone().negate())

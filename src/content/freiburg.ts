@@ -2,7 +2,9 @@
 // Mesmos nós nos três níveis; o que muda é o que o jogador precisa entender para agir (T-09).
 // Ao mudar uma fala, rode `node scripts/vozes.mjs` para atualizar o manifesto de áudio.
 import type { Barks, CityContent, Dialog } from '../core/types.ts'
+import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
+import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 
 const A1: Dialog = {
   lena_oi: {
@@ -231,14 +233,18 @@ const B1: Dialog = {
 
 const barks = (b: Barks) => b
 
-export const freiburg: CityContent = {
+const freiburgBase: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
   lang: 'de',
   lostItem: true,
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
-    { id: 'hug', who: 'hug', at: { x: -4, z: 14.7 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true },
+    {
+      id: 'hug', who: 'hug', at: { x: -4, z: 14.7 }, node: 'hug_oi', done: 'padaria',
+      color: '#7a4e7e', apron: '#ffffff', work: true,
+      role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
+    },
     { id: 'jonas', who: 'kind', at: { x: 9, z: 9.4 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -27, z: 9 }, color: '#5a7a5a' },
   ],
@@ -318,3 +324,5 @@ export const freiburg: CityContent = {
   },
   challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA],
 }
+
+export const freiburg: CityContent = loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson)

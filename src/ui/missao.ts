@@ -13,6 +13,7 @@ import {
   type ChallengeDef,
   type ChoiceReason,
   type LangSkill,
+  type NpcChoiceStatus,
   type QuestEvidence,
 } from './pedagogia-bridge.ts'
 import type { Assist } from '../core/pedagogia.ts'
@@ -50,14 +51,21 @@ export interface ForecastCardOpts {
   priorityLabels?: readonly string[]
   allChallenges?: readonly ChallengeDef[]
   doneFlags?: readonly string[]
+  /** Progresso simultâneo por NPC na cidade atual (escolha livre, sem história linear). */
+  npcStatuses?: readonly NpcChoiceStatus[]
+  activeNpcFocus?: string | null
 }
 
 /**
  * Função pura: devolve o HTML do cartão exibido ANTES da quest com previsão por habilidade,
- * motivo de escolha (interesse ou habilidade a fortalecer) e palavras tocáveis no texto.
+ * motivo de escolha (interesse ou habilidade a fortalecer), progresso por NPC e palavras tocáveis.
  */
 export function renderForecastCard(opts: ForecastCardOpts): string {
-  const { challenge, level, lexicon, reason, highlighted, priorityLabels = [], allChallenges = [], doneFlags = [] } = opts
+  const {
+    challenge, level, lexicon, reason, highlighted,
+    priorityLabels = [], allChallenges = [], doneFlags = [],
+    npcStatuses = [], activeNpcFocus = null,
+  } = opts
   const fc = challengeForecast(challenge, level)
   const dots = formatForecastDots(fc.porSkill)
   const modalityLabel = challenge.modalidade === 'leitura-identificar' ? 'Leitura + ação'
@@ -65,6 +73,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
   const done = isChallengeDone(challenge, doneFlags)
   const corridaAguardando = challenge.id === 'corrida-baechle' && !doneFlags.includes('reencontro')
   const langName = langDisplayName(challenge.lang)
+  const currentNpc = npcStatuses.find(n => n.npcId === challenge.contexto.npc)
 
   const narrativeHtml = renderVocabText((challenge.contexto.cena ?? ''), lexicon, {
     context: (challenge.contexto.cena ?? ''),
@@ -73,10 +82,34 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
 
   const switcher = allChallenges.length > 1
     ? `<div class="missao-lista" role="tablist" aria-label="Missões disponíveis nesta cidade">${allChallenges.map(c => {
-      const done = isChallengeDone(c, doneFlags)
+      const chDone = isChallengeDone(c, doneFlags)
       const active = c.id === challenge.id
-      return `<button type="button" class="missao-tab alvo-toque${active ? ' on' : ''}${done ? ' feita' : ''}" data-missao-action="select" data-challenge="${esc(c.id)}" aria-pressed="${active}">${done ? '✓ ' : ''}${esc(c.titulo)}</button>`
+      const npcInfo = npcStatuses.find(n => n.npcId === c.contexto.npc)
+      const aff = npcInfo && npcInfo.affinity > 0 ? ` ♥${npcInfo.affinity}` : ''
+      return `<button type="button" class="missao-tab alvo-toque${active ? ' on' : ''}${chDone ? ' feita' : ''}" data-missao-action="select" data-challenge="${esc(c.id)}" aria-pressed="${active}">${chDone ? '✓ ' : ''}${esc(c.titulo)}${esc(aff)}</button>`
     }).join('')}</div>`
+    : ''
+
+  const npcBoard = npcStatuses.length
+    ? `<section class="missao-npcs" aria-label="Escolha livre por morador">
+        <h3>Moradores disponíveis agora <small>escolha em qualquer ordem</small></h3>
+        <div class="npc-grade">${npcStatuses.map(n => {
+          const isFocus = n.focused || activeNpcFocus === n.npcId
+          const statusTxt = n.done ? 'Concluído' : 'Em aberto'
+          const affTxt = n.affinity > 0 ? ` · ♥${n.affinity}` : ''
+          const discTxt = n.priceDelta < 0 ? ' · desconto ativo' : ''
+          const meta = `${statusTxt}${affTxt}${discTxt}`
+          return `<div class="npc-card${n.done ? ' feita' : ''}${isFocus ? ' foco' : ''}">
+            <div class="npc-topo">
+              <strong>${esc(n.name)}</strong>
+              <span class="npc-status">${esc(meta)}</span>
+            </div>
+            ${n.role ? `<small class="npc-papel">${esc(n.role)}</small>` : ''}
+            ${n.summary ? `<p class="npc-resumo">${esc(n.summary)}</p>` : ''}
+            <button type="button" class="npc-ir alvo-toque" data-missao-action="focus-npc" data-npc="${esc(n.npcId)}"${n.challengeId ? ` data-challenge="${esc(n.challengeId)}"` : ''}>${isFocus ? 'Seguindo até ' : 'Ir até '}${esc(n.name)}</button>
+          </div>`
+        }).join('')}</div>
+      </section>`
     : ''
 
   const highlightHtml = highlighted
@@ -85,7 +118,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
 
   return `<div class="card missao-card" role="dialog" aria-modal="false" aria-label="${esc(`Previsão da missão: ${challenge.titulo}`)}">
     <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar cartão da missão">✕</button>
-    <p class="missao-kicker">Antes da missão · ${esc(modalityLabel)}</p>
+    <p class="missao-kicker">Escolha livre · ${esc(modalityLabel)}</p>
     ${switcher}
     ${highlightHtml}
     <h2>${esc(challenge.titulo)}</h2>
@@ -104,11 +137,16 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
     </div>
     <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
     <div class="missao-acoes">
-      ${done ? '<p class="hint">Missão concluída nesta visita. Uma nova visita permite jogar novamente.</p>' : corridaAguardando
-        ? '<p class="hint">A corrida acontece no reencontro, depois do barco e da padaria. Passeie para longe da fonte e volte quando a Lena chamar.</p>'
-        : `<button type="button" class="missao-ir alvo-toque" data-missao-action="start" data-challenge="${esc(challenge.id)}">Ir para esta missão</button>`}
+      ${done
+        ? (currentNpc?.available
+          ? `<button type="button" class="missao-ir alvo-toque" data-missao-action="focus-npc" data-npc="${esc(currentNpc.npcId)}" data-challenge="${esc(challenge.id)}">Conversar novamente com ${esc(currentNpc.name)}</button>`
+          : '<p class="hint">Missão concluída. Escolha outro morador abaixo ou explore livremente.</p>')
+        : corridaAguardando
+          ? '<p class="hint">A corrida acontece no reencontro, depois do barco e da padaria. Passeie para longe da fonte e volte quando a Lena chamar.</p>'
+          : `<button type="button" class="missao-ir alvo-toque" data-missao-action="start" data-challenge="${esc(challenge.id)}"${challenge.contexto.npc ? ` data-npc="${esc(challenge.contexto.npc)}"` : ''}>Ir para esta missão</button>`}
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
     </div>
+    ${npcBoard}
     <p class="hint">Todas as missões continuam abertas — nenhuma aventura fica trancada pelo nível.</p>
   </div>`
 }
