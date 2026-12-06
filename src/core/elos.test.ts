@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ELO_PISO, eloDe, flagDeElo, proximoElo } from './elos.ts'
-import { choose, has, newGame, sayFree, step, visibleChoices } from './game.ts'
+import { choose, has, newGame, openDialogNode, sayFree, step, visibleChoices } from './game.ts'
+import { activeInterior, enterInterior, executeInteriorAction, interiorNpcPosition, nearbyInteriorAction } from './interiores.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
@@ -18,10 +19,12 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
 
   it('flags virtuais: elo acumulado por idioma e medalha na coleção', () => {
     const profile = { de: { ...emptyLangProfile(), leitura: { demonstrado: 5, exposicao: 9, ultimo: 0 }, fala: { demonstrado: 4, exposicao: 4, ultimo: 0 } } }
-    const hero = { collection: ['medalha-du'] }
+    const hero = { collection: ['medalha-du', 'elo-de-bronze'] }
+    // Confirmado (troféu) manda nas flags de tier; a evidência a mais vira `pronto` (há prova esperando).
     expect(flagDeElo({ profile, hero }, 'elo:de:bronze')).toBe(true)
-    expect(flagDeElo({ profile, hero }, 'elo:de:prata')).toBe(true)
-    expect(flagDeElo({ profile, hero }, 'elo:de:ouro')).toBe(false)
+    expect(flagDeElo({ profile, hero }, 'elo:de:prata')).toBe(false)
+    expect(flagDeElo({ profile, hero }, 'elo:de:pronto')).toBe(true)
+    expect(flagDeElo({ profile, hero: { collection: ['elo-de-bronze', 'elo-de-prata'] } }, 'elo:de:pronto')).toBe(false)
     expect(flagDeElo({ profile, hero }, 'elo:fr:bronze')).toBe(false)
     expect(flagDeElo({ profile, hero }, 'medalha:du')).toBe(true)
     expect(flagDeElo({ profile, hero }, 'medalha:rhein')).toBe(false)
@@ -57,13 +60,37 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     const depois = eloDe(Object.values(g.state.profile.de).reduce((a, s) => a + s.demonstrado, 0))
     expect(antes).toBe('ferro')
     expect(depois).toBe('bronze') // dizer o pedido com as próprias palavras, sem ajuda, é evidência demonstrada
-    expect(g.state.events.some(e => e.kind === 'level' && e.text === 'Elo de alemão: Bronze!')).toBe(true)
+    // A evidência chegou a Bronze; a confirmação é uma cena com a Frau Hug.
+    expect(g.state.events.some(e => e.kind === 'level' && e.text === 'Seu alemão chegou a Bronze: prova com Frau Hug, no balcão da padaria.')).toBe(true)
+    expect(has(g.state, 'elo:de:bronze')).toBe(false)
+    expect(has(g.state, 'elo:de:pronto')).toBe(true)
   })
 
   it('elogio dos moradores acompanha o elo: a Hug fala de acordo com o elo atual', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 9, 9, 0).getTime() }, rpg)
     g.state.profile.de = { ...emptyLangProfile(), leitura: { demonstrado: 9, exposicao: 9, ultimo: 0 } }
+    g.state.hero.collection.push('elo-de-bronze', 'elo-de-prata')
     const falas = freiburg.dialog.A2.hug_dia.lines.filter(l => l.if && has(g.state, l.if) && String(l.if).includes('elo:'))
     expect(falas.map(l => l.de)).toEqual(['Sie sprechen schon richtig gut Deutsch!'])
+  })
+
+  it('prova de elo no balcão: errar dá pista e não rebaixa; acertar confirma um tier com troféu', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 9, 9, 0).getTime() }, rpg)
+    g.state.flags.push('padaria')
+    g.state.profile.de = { ...emptyLangProfile(), fala: { demonstrado: 9, exposicao: 9, ultimo: 0 } } // evidência de Prata
+    enterInterior(g, 'padaria-hug')
+    const hug = activeInterior(g)!.npcs.find(n => n.id === 'hug')!
+    const p = interiorNpcPosition(hug, g.state.hugWork).pos
+    g.state.player = { x: p.x, z: p.z + 0.8 }
+    executeInteriorAction(g, nearbyInteriorAction(g)!, { openDialog: r => { openDialogNode(g, r.node, r.speakerId) }, openOrder: () => {}, openInspect: () => {}, exit: () => {} })
+    expect(g.state.node).toBe('hug_prova')
+    choose(g, visibleChoices(g).find(c => c.de === 'Zwei Euro.')!)
+    expect(g.state.node).toBe('hug_prova') // errou: pista, nada perdido
+    expect(g.state.hero.collection).not.toContain('elo-de-bronze')
+    choose(g, visibleChoices(g).find(c => c.de === 'Ein Euro zehn.')!)
+    expect(g.state.hero.collection).toContain('elo-de-bronze')
+    expect(g.state.events.some(e => e.text === 'Elo de alemão: Bronze!')).toBe(true)
+    expect(has(g.state, 'elo:de:pronto')).toBe(true) // Prata ainda espera: outra prova, outro dia
+    expect(renderCadernoHtml(g)).toContain('prova para Prata')
   })
 })

@@ -2011,6 +2011,102 @@
       "pt": "Valeu! O primeiro café é seu!"
     },
     {
+      "id": "hug-bb0y51",
+      "file": "hug-bb0y51.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Ihr Deutsch ist besser. Eine Frage?",
+      "pt": "Seu alemão melhorou. Uma perguntinha?"
+    },
+    {
+      "id": "hug-uyouje",
+      "file": "hug-uyouje.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Was kostet eine Brezel?",
+      "pt": "Quanto custa um pretzel aqui?"
+    },
+    {
+      "id": "hug-s95wua",
+      "file": "hug-s95wua.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Wann ist der Stammtisch?",
+      "pt": "Quando é o Stammtisch na Weinstube?"
+    },
+    {
+      "id": "hug-140uodc",
+      "file": "hug-140uodc.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Wer hat meine alte Form gemacht?",
+      "pt": "Quem fez a minha forma antiga de pão?"
+    },
+    {
+      "id": "hug-z6t3gs",
+      "file": "hug-z6t3gs.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Was passiert im Bächle?",
+      "pt": "O que acontece quando se pisa no Bächle?"
+    },
+    {
+      "id": "hug-17e0tgz",
+      "file": "hug-17e0tgz.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein, weniger!",
+      "pt": "Não, menos! Olhe a placa."
+    },
+    {
+      "id": "hug-zyjskn",
+      "file": "hug-zyjskn.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein! Fragen Sie Herrn Meier.",
+      "pt": "Não. Pergunte ao Herr Meier."
+    },
+    {
+      "id": "hug-13fo3ed",
+      "file": "hug-13fo3ed.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein! Fragen Sie Dr. Lenz.",
+      "pt": "O Meier faz queijo! Pergunte ao Dr. Lenz."
+    },
+    {
+      "id": "hug-jq3c10",
+      "file": "hug-jq3c10.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Nein! Das ist eine alte Geschichte.",
+      "pt": "Não! É uma lenda bonita."
+    },
+    {
+      "id": "hug-1vzou0d",
+      "file": "hug-1vzou0d.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Richtig! Sehr gut!",
+      "pt": "Certo! Parabéns!"
+    },
+    {
+      "id": "hug-16q3ff9",
+      "file": "hug-16q3ff9.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Das ist ein neuer Stempel für Sie.",
+      "pt": "É um carimbo novo para você."
+    },
+    {
+      "id": "hug-zb4x9y",
+      "file": "hug-zb4x9y.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_prova",
+      "de": "Kein Problem. Morgen wieder!",
+      "pt": "Sem problema. Amanhã de novo!"
+    },
+    {
       "id": "lena-12q9bsr",
       "file": "lena-12q9bsr.mp3",
       "voice": "lena",
@@ -3811,6 +3907,86 @@
       "pt": "Valeu! O primeiro café é seu!"
     },
     {
+      "id": "hug-1hnk4lk",
+      "file": "hug-1hnk4lk.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Ihr Deutsch ist besser geworden. Eine kleine Frage?",
+      "pt": "Seu alemão melhorou. Uma perguntinha?"
+    },
+    {
+      "id": "hug-q86kai",
+      "file": "hug-q86kai.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Was kostet eine Brezel bei mir?",
+      "pt": "Quanto custa um pretzel aqui?"
+    },
+    {
+      "id": "hug-g2ucfq",
+      "file": "hug-g2ucfq.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Wann ist der Stammtisch in der Weinstube?",
+      "pt": "Quando é o Stammtisch na Weinstube?"
+    },
+    {
+      "id": "hug-1al3q99",
+      "file": "hug-1al3q99.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Wer hat meine alte Form für Brot gemacht?",
+      "pt": "Quem fez a minha forma antiga de pão?"
+    },
+    {
+      "id": "hug-1e41zhj",
+      "file": "hug-1e41zhj.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Was passiert, wenn man ins Bächle tritt?",
+      "pt": "O que acontece quando se pisa no Bächle?"
+    },
+    {
+      "id": "hug-roqcy6",
+      "file": "hug-roqcy6.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Nein, weniger! Schauen Sie auf das Schild.",
+      "pt": "Não, menos! Olhe a placa."
+    },
+    {
+      "id": "hug-1acuv8b",
+      "file": "hug-1acuv8b.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Sonntag? Nein. Fragen Sie Herrn Meier.",
+      "pt": "Não. Pergunte ao Herr Meier."
+    },
+    {
+      "id": "hug-mxj7u0",
+      "file": "hug-mxj7u0.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Herr Meier macht Käse! Fragen Sie Dr. Lenz.",
+      "pt": "O Meier faz queijo! Pergunte ao Dr. Lenz."
+    },
+    {
+      "id": "hug-12crtqc",
+      "file": "hug-12crtqc.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Krank? Nein, es ist eine schöne Legende!",
+      "pt": "Não! É uma lenda bonita."
+    },
+    {
+      "id": "hug-zwp9i2",
+      "file": "hug-zwp9i2.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_prova",
+      "de": "Richtig! Herzlichen Glückwunsch!",
+      "pt": "Certo! Parabéns!"
+    },
+    {
       "id": "lena-pg5o5e",
       "file": "lena-pg5o5e.mp3",
       "voice": "lena",
@@ -5417,6 +5593,86 @@
       "scene": "B1 nico_c4",
       "de": "Danke! Der erste Kaffee ist natürlich für dich, ohne dich gäbe es das nicht!",
       "pt": "Valeu! O primeiro café é seu!"
+    },
+    {
+      "id": "hug-1u18ufw",
+      "file": "hug-1u18ufw.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Ihr Deutsch ist richtig besser geworden. Darf ich Ihnen eine kleine Frage stellen?",
+      "pt": "Seu alemão melhorou. Uma perguntinha?"
+    },
+    {
+      "id": "hug-phplj3",
+      "file": "hug-phplj3.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Sagen Sie mal: Was kostet bei mir eine Brezel?",
+      "pt": "Quanto custa um pretzel aqui?"
+    },
+    {
+      "id": "hug-1ketmx3",
+      "file": "hug-1ketmx3.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Wissen Sie, wann in der Weinstube Stammtisch ist?",
+      "pt": "Quando é o Stammtisch na Weinstube?"
+    },
+    {
+      "id": "hug-4ag0w5",
+      "file": "hug-4ag0w5.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Wer hat eigentlich meine alte Form für Brot gemacht?",
+      "pt": "Quem fez a minha forma antiga de pão?"
+    },
+    {
+      "id": "hug-1omybfw",
+      "file": "hug-1omybfw.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Und was passiert, wenn man ins Bächle tritt?",
+      "pt": "O que acontece quando se pisa no Bächle?"
+    },
+    {
+      "id": "hug-ru6mkv",
+      "file": "hug-ru6mkv.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Nein, so teuer bin ich nicht! Schauen Sie auf das Schild.",
+      "pt": "Não, menos! Olhe a placa."
+    },
+    {
+      "id": "hug-qvtzeg",
+      "file": "hug-qvtzeg.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Am Sonntag ist hier alles zu. Fragen Sie doch Herrn Meier.",
+      "pt": "Não. Pergunte ao Herr Meier."
+    },
+    {
+      "id": "hug-6w4v7v",
+      "file": "hug-6w4v7v.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Herr Meier macht Käse, keine Formen. Fragen Sie Dr. Lenz im Archiv.",
+      "pt": "O Meier faz queijo! Pergunte ao Dr. Lenz."
+    },
+    {
+      "id": "hug-17jxomg",
+      "file": "hug-17jxomg.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Krank? Aber nein, das ist eine schöne alte Legende!",
+      "pt": "Não! É uma lenda bonita."
+    },
+    {
+      "id": "hug-2mn9u8",
+      "file": "hug-2mn9u8.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_prova",
+      "de": "Ganz richtig! Herzlichen Glückwunsch!",
+      "pt": "Certo! Parabéns!"
     },
     {
       "id": "lena-1ge8mf3",

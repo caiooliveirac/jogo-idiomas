@@ -1,6 +1,7 @@
 // Conteúdo da 2ª cidade (Strasbourg): mesma engine, idioma francês, mapa próprio.
 // Mantém apenas Madame Roux em `npcs` e usa o estojo de acordeão em `spots` para não duplicar Théo com o PR #46.
 import { HENRI } from './strasbourg-henri.ts'
+import { PROVA_HENRI } from './provas-elo.ts'
 import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } from '../core/types.ts'
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
 import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
@@ -757,7 +758,7 @@ export const strasbourg: CityContent = {
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
-  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
+  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true }, { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
     // strasbourg-aprendiz.ts: depois do recado, o Henri propõe o ofício ("agora não" deixa a proposta de pé)
     { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
   { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
@@ -784,6 +785,7 @@ export const strasbourg: CityContent = {
   ],
   speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris' },
   memoria: ['henri:', 'joris:'],
+  provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
     { id: 'lettre', titulo: 'A carta do Joris', abre: 'pista:strassburg', etapas: [
@@ -792,7 +794,7 @@ export const strasbourg: CityContent = {
       { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
     ] },
   ],
-  dialog: { A1: { ...comDedicatoria('A1', A1), ...HENRI.A1 }, A2: { ...comDedicatoria('A2', A2), ...HENRI.A2 }, B1: { ...comDedicatoria('B1', B1), ...HENRI.B1 } },
+  dialog: { A1: { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, A2: { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, B1: { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 } },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
