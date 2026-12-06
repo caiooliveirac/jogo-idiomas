@@ -423,6 +423,17 @@ export function createView(
     })
   }
 
+  // Mosaicos de seixos no chão diante das lojas (textura plana, sem custo de modelo)
+  const carregaTex = new THREE.TextureLoader()
+  for (const m of map.mosaicos ?? []) {
+    const tex = carregaTex.load(`${import.meta.env.BASE_URL}texturas/mosaico_${m.tipo}.jpg`)
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
+    const lado = m.lado ?? 1.2
+    const placa = new THREE.Mesh(new THREE.PlaneGeometry(lado, lado), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
+    placa.rotation.x = -Math.PI / 2; placa.position.set(m.at.x, 0.012, m.at.z); placa.receiveShadow = true
+    scene.add(placa)
+  }
+
   // Casario do kit: a caixa simples só some quando TODAS as casas da fileira chegaram
   const porCaixa = new Map<object, ReturnType<typeof casario>>()
   for (const v of casario(map)) porCaixa.set(v.box, [...(porCaixa.get(v.box) ?? []), v])
