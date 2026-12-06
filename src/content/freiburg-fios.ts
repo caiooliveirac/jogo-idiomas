@@ -52,6 +52,27 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    id: 'temporada', titulo: 'De turista a anfitrião', abre: 'joris:abschied',
+    etapas: [
+      { feito: 'ana:weg', objetivo: 'Ajude a recém-chegada perdida perto do Bächle', onde: 'oeste, onde o Bächle começa' },
+      { feito: 'temporada:anfitriao', objetivo: 'Conte à Ana a lenda do Bächle', onde: 'oeste, junto ao Bächle' },
+      { feito: 'hug:du', objetivo: 'Volte à padaria: a Frau Hug quer falar com você', onde: 'Bäckerei Hug, lado sul da praça' },
+    ],
+  },
+  {
+    id: 'bicicleta', titulo: 'O entregador de bicicleta', abre: 'nico:c1',
+    etapas: [
+      { feito: 'nico:weg', objetivo: 'Ensine ao Nico o caminho da Weinstube', onde: 'centro da praça, junto ao Bächle' },
+      { feito: 'nico:sommer', objetivo: 'A bicicleta do Nico quebrou: diga a ele quem pode consertar', onde: 'centro da praça' },
+    ],
+  },
+  {
+    id: 'cafe', titulo: 'Turno no café', abre: 'selin:turno',
+    etapas: [
+      { feito: 'selin:sempre-aberto', objetivo: 'Ajude a Selin: ouça o pedido do cliente (paga 4 €, volta todo dia)', onde: 'café ao norte do Münster', quando: '!periodo:noite' },
+    ],
+  },
+  {
     id: 'carimbos', titulo: 'Carimbos do caderno', abre: 'wanderbuch', paralelo: true,
     etapas: [
       { feito: 'wanderbuch:ganho', objetivo: 'Joris, o carpinteiro em andança' },
@@ -73,6 +94,8 @@ export const FIOS_FREIBURG: Fio[] = [
       { feito: 'sommer:c1', objetivo: 'Visite a oficina da Frau Sommer', onde: 'a leste do Münster' },
       { feito: 'lenz:c1', objetivo: 'Fale com o Dr. Lenz', onde: 'lado noroeste do Münster' },
       { feito: 'seidel:c1', objetivo: 'Entre na Weinstube da Martina Seidel', onde: 'sul, rumo ao Martinstor' },
+      { feito: 'nico:c1', objetivo: 'Pare o rapaz da bicicleta', onde: 'centro da praça, junto ao Bächle' },
+      { feito: 'selin:c1', objetivo: 'Conheça a Selin no café', onde: 'norte do Münster' },
     ],
   },
 ]

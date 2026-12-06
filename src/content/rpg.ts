@@ -41,6 +41,7 @@ export const rpg: RpgCatalog = {
     { id: 'wanderbuch-stempel-vogt', name: 'Widmung · Herr Vogt', pt: 'dedicatória do Opa Vogt no caderno', kind: 'lembranca' },
     { id: 'wanderbuch-stempel-lenz', name: 'Stempel · Stadtarchiv', pt: 'carimbo do Dr. Lenz no caderno', kind: 'lembranca' },
     { id: 'brief-joris', name: 'Brief an Henri', pt: 'carta do Joris para um mestre em Estrasburgo', kind: 'bilhete' },
+    { id: 'karte-ana', name: 'Karte von Ana', pt: 'cartão da Ana, a recém-chegada que você recebeu', kind: 'lembranca' },
     { id: 'apfel', name: 'Apfel', pt: 'maçã', kind: 'comida' },
     { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
     { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
