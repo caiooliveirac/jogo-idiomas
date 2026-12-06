@@ -147,7 +147,7 @@ console.log('  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma 
 console.log('  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.')
 console.log('  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).')
 console.log('  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.')
-console.log('  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.')
+if (/^## `/m.test(readFileSync(join(root, 'docs/vault-patch.md'), 'utf8'))) console.log('  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.')
 console.log('  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.')
 
 process.exit(failures.length ? 1 : 0)
