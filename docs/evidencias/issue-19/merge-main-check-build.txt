@@ -1,0 +1,308 @@
+# Verificação pós-merge de main em mission/19 (mission/19 01e11b3 + missao/base c59713a -> merge 4039c92)
+Data: 2026-12-06T10:13:25-03:00
+Branch: mission/19 (4039c92)
+Observação: base fixada origin/main / missao/base (c59713a) inclui PR #60 (turista), escala/calibração (9cbbfb6, 3215178) e PR #71 (missão #47, c59713a).
+
+$ git merge-base --is-ancestor origin/main HEAD && echo EXIT_0
+EXIT_0
+
+$ git diff --check && echo EXIT_0
+EXIT_0
+
+$ git diff --stat origin/main...HEAD
+ .../evidencias/issue-19/merge-main-check-build.txt |  308 ++++
+ docs/evidencias/issue-29/verificacao.md            |   66 +
+ docs/evidencias/issue-38/verificacao.md            |  166 ++
+ docs/inventario/README.md                          |  129 ++
+ docs/inventario/jogo-antigo.json                   | 1343 ++++++++++++++
+ package.json                                       |    3 +-
+ scripts/inventario-legado.mjs                      | 1915 ++++++++++++++++++++
+ scripts/inventario-legado.test.ts                  |  689 +++++++
+ 8 files changed, 4618 insertions(+), 1 deletion(-)
+
+$ git diff origin/main...HEAD -- package.json
+diff --git a/package.json b/package.json
+index acb6dd2..2995364 100644
+--- a/package.json
++++ b/package.json
+@@ -13,7 +13,8 @@
+     "video": "node scripts/smoke.mjs --video",
+     "peso": "node scripts/peso.mjs",
+     "turista": "node scripts/turista.mjs",
+-    "escala": "node scripts/escala.mjs"
++    "escala": "node scripts/escala.mjs",
++    "inventario": "node scripts/inventario-legado.mjs"
+   },
+   "devDependencies": {
+     "@types/node": "^26.6.11",
+
+$ npm run check
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ scripts/inventario-legado.test.ts (10 tests) 1257ms
+   ✓ regressões da auditoria independente (6)
+     ✓ clone de repo local (file://) limpa TMPDIR em sucesso, divergência, falha de clone e erro após clone 667ms
+ ✓ src/core/pedagogia.test.ts (31 tests) 136ms
+ ✓ src/core/encomendas.test.ts (13 tests) 32ms
+ ✓ src/core/encomendas-hug.test.ts (11 tests) 63ms
+ ✓ src/core/turista.test.ts (19 tests) 926ms
+   ✓ pureza e formato do relatório (3)
+     ✓ CLI scripts/turista.mjs executa com --json (exit 0) e retorna exit 1 em regressão 602ms
+ ✓ src/ui/encomendas-revisao.test.ts (25 tests) 163ms
+ ✓ src/ui/hud.test.ts (15 tests) 81ms
+ ✓ src/core/validar-conteudo.test.ts (20 tests) 62ms
+ ✓ src/ui/memoria.test.ts (20 tests) 315ms
+ ✓ src/core/vocab.test.ts (13 tests) 21ms
+ ✓ src/ui/encomendas.test.ts (6 tests) 19ms
+ ✓ src/core/game.test.ts (27 tests) 406ms
+ ✓ src/ui/encomendas-hug.test.ts (4 tests) 19ms
+ ✓ src/ui/vocab.test.ts (8 tests) 17ms
+ ✓ src/ui/missao.test.ts (9 tests) 22ms
+ ✓ src/ui/ficha.test.ts (5 tests) 18ms
+ ✓ src/core/validar-entrega.test.ts (1 test) 1787ms
+   ✓ CLI aceita repo válido e rejeita mutações reais com status não zero 1786ms
+ ✓ src/core/rpg.test.ts (6 tests) 49ms
+ ✓ src/core/world.test.ts (7 tests) 21ms
+
+ Test Files  19 passed (19)
+      Tests  250 passed (250)
+   Start at  10:13:26
+   Duration  9.45s (tests 77%, import 11%, transform 10%, worker 1%)
+
+    Isolate  19 workers spawned · ~117ms startup each (spawn + environment, per file)
+             at least ~2.11s faster with isolate: false — reuses workers across files instead of one per file
+
+OK  CLAUDE.md: 965 B / 1024 B
+OK  docs/constituicao.md: 5984 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4459 B / 4608 B
+OK  docs/vault-patch.md: 3926 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2199 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2435 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1260 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2064 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 1846 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1105 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 362 B / 2048 B
+OK  patch/01-pendentes.md: 1223 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 483 B / 1024 B
+OK  patch/handoffs/2026-12-06-escala.md: 104 B / 1024 B
+peso fixo por sessão: 3732 B ≈ 1066 tokens (sem contrato sob demanda)
+Encomendas validadas: 2 · variantes: 4
+OK  CLAUDE.md: 965 B / 1024 B
+OK  docs/constituicao.md: 5984 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4459 B / 4608 B
+OK  docs/vault-patch.md: 3926 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2199 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2435 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1260 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2064 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 1846 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1105 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 362 B / 2048 B
+OK  patch/01-pendentes.md: 1223 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 483 B / 1024 B
+OK  patch/handoffs/2026-12-06-escala.md: 104 B / 1024 B
+peso fixo por sessão: 3732 B ≈ 1066 tokens (sem contrato sob demanda)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 2 · Quests: 1 · Desafios: 4
+  [PASS] freiburg (de) — densidade: 2 NPCs úteis (meta 12–16), 2 figurantes (meta 2–3), 5 locais nomeados / 7 placas (meta 6–8) · áudio: 1/114 MP3 (0.9%), 4713 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 1 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 4 placas (meta 6–8) · áudio: 0/10 MP3 (0%), 406 chars pendentes
+Áudio (read-only public/voz/): 1 MP3 em disco · manifest.json: 1/105 marcados com bytes · total mundo: 1/124 MP3, 5119 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (65 arquivos)
+Constituição: 46 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+Oclusão geométrica testa três pontos do corpo contra volumes sólidos a 30 Hz. A copa é aproximada por um volume.
+Tamanho e espaço livre são projeções de câmera. Contraste, beleza, compreensão e FPS em aparelho físico exigem avaliação visual.
+OK    janelaAlturaM (vidro da fachada) 1.4200 [1.05, 1.65]
+OK    peitorilM (base do vidro) 0.8600 [0.75, 1.05]
+OK    calcadaM (malha da calçada) 1.6500 [1.2, 2.5]
+OK    andarM (térreo até primeiro pavimento) 3.4000 [2.8, 3.6]
+OK    andarM (primeiro até segundo pavimento) 3.0500 [2.8, 3.6]
+OK    macanetaM (centro da maçaneta) 1.0300 [0.85, 1.15]
+OK    bancoM (superfície do assento) 0.4600 [0.4, 0.52]
+OK    balcaoM (superfície do balcão) 0.9500 [0.85, 1.1]
+OK    ruaM (seção transversal da rua) 6.0000 [4, 9]
+OK    portaAlturaM (verga) 2.1200 [2, 2.3]
+OK    portaLarguraM (batentes) 1.0400 [0.9, 1.2]
+OK    corredorLivreM (centro caminhável no vão) 0.3200 [0.2, 0.6]
+OK    obstaculoBloqueia (avanço contra obstáculo) 1.0000 [1, 1]
+OK    batentesBloqueiam (dois lados do vão) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    alturaM (ator em repouso) 1.7400 [1.69, 1.8]
+OK    larguraM (ator em repouso) 0.5752 [0.4, 0.66]
+OK    atorCabeNoVao (corpo e arquitetura) 1.0000 [1, 1]
+OK    velocidadeMps (teclado, reta de 10 m) 1.4500 [1.4, 1.5]
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+
+$ npm run build
+
+> build
+> vite build && node scripts/escala.mjs --json > dist/escala.json
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 52 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         20.23 kB │ gzip:   5.05 kB
+dist/assets/calibracao-ui-Bilme4Vx.js    2.53 kB │ gzip:   1.44 kB
+dist/assets/index-8Ub_1KxN.js            2.73 kB │ gzip:   1.32 kB
+dist/assets/main-KSsDb4Eg.js           160.64 kB │ gzip:  48.66 kB
+dist/assets/input-BxbGocjJ.js          651.73 kB │ gzip: 172.37 kB
+
+✓ built in 320ms
+
+$ ls -lh dist/escala.json
+-rw-r--r-- 1 agente agente 13K Dec  6 10:13 dist/escala.json
+
+$ npm run turista
+
+> turista
+> node scripts/turista.mjs
+
+Turista do primeiro botão — diagnóstico determinístico (main + cenários curados + prova por dados)
+Mede: o que acontece ao clicar sempre no 1º botão visível vs seguir pistas sem gabarito, e qual evidência pedagógica é concedida (regra 3).
+
+cidade | nivel | npc | estrategia | resultado | evidencia | erros | classificacao
+freiburg | A1 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A1 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A2 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | B1 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | ok
+freiburg | B1 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | observacao-editorial
+strasbourg | A1 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A2 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | B1 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A1 | lena | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | ok
+freiburg | A2 | lena | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | B1 | lena | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | A1 | hug | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A2 | hug | segue-pista | cumpriu-objetivo | demonstrada (escrita:2) | 0 | ok
+freiburg | B1 | hug | segue-pista | cumpriu-objetivo | demonstrada (escrita:2) | 0 | ok
+prova-dados | B1 | kiosk_maca | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+prova-dados | B1 | kiosk_maca | segue-pista | cumpriu-objetivo | demonstrada (escrita:1) | 0 | ok
+prova-dados | B1 | kiosk_laranja | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+prova-dados | B1 | kiosk_laranja | segue-pista | cumpriu-objetivo | demonstrada (escrita:1) | 0 | ok
+prova-dados | B1 | vizinho_cortesia | primeiro-botao | terminou-conversa | nenhuma (0 dem) | 0 | ok
+prova-dados | B1 | vizinho_cortesia | segue-pista | terminou-conversa | nenhuma (0 dem) | 0 | ok
+
+Resumo: 21 execuções · 15 ok · 6 observacao-editorial · 0 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.
+
+$ npm run inventario -- --help
+
+> inventario
+> node scripts/inventario-legado.mjs --help
+
+Uso: node scripts/inventario-legado.mjs [opções]
+
+Opções:
+  --origem <dir>   Lê checkout local do repo idiomas (ou env IDIOMAS_REPO_DIR)
+  --clone [url]    Clona raso (--depth 1) em diretório temporário fora do repo e limpa ao final
+                   (padrão: https://github.com/caiooliveirac/idiomas.git)
+  --out <arquivo>  Caminho do manifesto JSON de saída (padrão: docs/inventario/jogo-antigo.json)
+  --check          Compara saída gerada em memória com o arquivo --out (exit 0 = idêntico, 1 = divergente)
+  --help, -h       Mostra esta ajuda
+
+$ npx --no-install vitest run scripts/inventario-legado.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ scripts/inventario-legado.test.ts (10 tests) 1226ms
+   ✓ regressões da auditoria independente (6)
+     ✓ clone de repo local (file://) limpa TMPDIR em sucesso, divergência, falha de clone e erro após clone 652ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  10:13:39
+   Duration  1.40s (tests 97%, import 2%, transform 1%)
+
+
+$ npm run inventario -- --clone --check
+
+> inventario
+> node scripts/inventario-legado.mjs --clone --check
+
+OK: docs/inventario/jogo-antigo.json idêntico (23 itens, commit 789aaaf).

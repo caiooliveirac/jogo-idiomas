@@ -13,7 +13,8 @@
     "video": "node scripts/smoke.mjs --video",
     "peso": "node scripts/peso.mjs",
     "turista": "node scripts/turista.mjs",
-    "escala": "node scripts/escala.mjs"
+    "escala": "node scripts/escala.mjs",
+    "inventario": "node scripts/inventario-legado.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
