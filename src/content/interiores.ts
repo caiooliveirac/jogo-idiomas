@@ -219,8 +219,8 @@ export const padariaHugInterior: InteriorDef = {
             },
             {
               if: 'hug:stammkunde',
-              textDe: 'Tagespreis für Stammkunden: Brot 3,20 €, Laugenstange 1,20 €, süßer Nusszopf 2,20 € — bitte Beutel mitbringen oder eine Tüte nehmen. Tschüss und bis morgen.',
-              textPt: 'Preço do dia para clientes fiéis: pão 3,20 €, Laugenstange 1,20 €, Nusszopf doce 2,20 € — traga sua sacola ou leve um saquinho. Tchau e até amanhã.',
+              textDe: 'Tagespreis für Stammkunden: Brot 3,20 €, Laugenstange 1,20 €, süßer Nusszopf 2,20 € — bitte Beutel mitbringen oder eine Tüte nehmen. Danke, tschüss!',
+              textPt: 'Preço do dia para clientes fiéis: pão 3,20 €, Laugenstange 1,20 €, Nusszopf doce 2,20 € — traga sua sacola ou leve um saquinho. Obrigada, tchau!',
               notePt: 'Na lousa, Frau Hug marcou com giz o lembrete de trazer sacola reutilizável.',
             },
             {
@@ -628,8 +628,8 @@ export const weinstubeInterior: InteriorDef = {
             },
             {
               if: 'semana:3',
-              textDe: 'Notiz von Herr Meier am Stammtisch: „Oben am Berg hat es geschneit! Kalt draußen, aber hier schmecken Käse, Kuchen und süßer Saft doppelt so gut.“',
-              textPt: 'Nota de Herr Meier no Stammtisch: "Lá em cima na montanha nevou! Frio lá fora, mas aqui queijo, bolo e suco doce têm o dobro de sabor."',
+              textDe: 'Notiz von Herrn Meier am Stammtisch: „Auf dem Schauinsland liegt schon Schnee! Kalt draußen, aber hier schmecken Käse, Kuchen und süßer Saft doppelt so gut.“',
+              textPt: 'Nota de Herr Meier no Stammtisch: "No Schauinsland já tem neve! Frio lá fora, mas aqui queijo, bolo e suco doce têm o dobro de sabor."',
               notePt: 'Na semana de neve, Herr Meier traz sempre queijo curado para dividir à mesa.',
             },
             {
@@ -674,8 +674,8 @@ export const weinstubeInterior: InteriorDef = {
             },
             {
               if: 'semana:3',
-              textDe: 'Wintertafel: Am Berg hat es geschneit! Heute warm in der Weinstube: Tee mit Honig, Kakao mit Milch, süßer Kuchen und Bergkäse vom Markt.',
-              textPt: 'Lousa de inverno: na montanha nevou! Hoje quentinho na Weinstube: chá com mel, chocolate quente com leite, bolo doce e queijo da montanha da feira.',
+              textDe: 'Wintertafel: Draußen schneit es vielleicht bald! Heute warm in der Weinstube: Tee mit Honig, Kakao mit Milch, süßer Kuchen und Bergkäse vom Markt.',
+              textPt: 'Lousa de inverno: lá fora talvez neve logo! Hoje quentinho na Weinstube: chá com mel, chocolate quente com leite, bolo doce e queijo da montanha da feira.',
               notePt: 'Quando cai neve no Schlossberg e na Floresta Negra, o Kachelofen aquece a sala inteira.',
             },
             {
@@ -1165,8 +1165,8 @@ export const quartoHeroiInterior: InteriorDef = {
             },
             {
               if: 'lenz:stempel',
-              textDe: 'Im Archiv fand ich die alte Form von 1317: Das Maß am Stein stimmt genau. Quellen zuerst, Gerüchte später — kommen Sie sonntags ruhig noch einmal vorbei! — Doktor Lenz',
-              textPt: 'No arquivo encontrei a forma antiga de 1317: a medida na pedra bate certinho. Fontes primeiro, boatos depois — passe de novo num domingo sem pressa! — Doutor Lenz',
+              textDe: 'Im Archiv fand ich die alte Form von 1317: Das Maß am Stein stimmt genau. Ein Dokument ist besser als jedes Gerücht — kommen Sie sonntags ruhig noch einmal vorbei! — Doktor Lenz',
+              textPt: 'No arquivo encontrei a forma antiga de 1317: a medida na pedra bate certinho. Um documento vale mais que qualquer boato — passe de novo num domingo sem pressa! — Doutor Lenz',
               notePt: 'Cartão timbrado do Stadtarchiv, escrito com caneta-tinteiro por Dr. Lenz.',
             },
             {

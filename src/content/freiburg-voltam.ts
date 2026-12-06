@@ -1157,12 +1157,12 @@ function montar(n: Level): Record<string, Acrescimo> {
         A2: ['Am Sonntag am Abend können Sie den schönsten Platz wählen.', 'No domingo à noite você pode escolher o lugar mais bonito.'],
         B1: ['Am Sonntag ist es ruhig am Platz, da sitzen wir gern noch lange zusammen.', 'No domingo a praça fica calma, e gostamos de ficar sentados juntos até tarde.'],
       }),
-      ...L('seidel', ['boot:fertig', 'semana:par'], {
+      ...L('seidel', ['boot:fertig', 'semana:0'], {
         A1: ['Sie haben ein Boot gemalt! Super!', 'Você pintou um barco! Demais!'],
         A2: ['Mia sagt, Sie haben Ihr Boot richtig schön gemalt!', 'A Mia disse que você pintou o seu barco muito bonito!'],
         B1: ['Mia hat mir stolz erzählt, dass Sie Ihr eigenes Boot gebaut und gemalt haben.', 'A Mia me contou toda orgulhosa que você construiu e pintou o seu próprio barco.'],
       }),
-      ...L('seidel', ['lena:verdade', 'semana:par'], {
+      ...L('seidel', ['lena:verdade', 'semana:2'], {
         A2: ['Gut, dass niemand mehr Jonas ohne Grund beschuldigt!', 'Que bom que ninguém mais acusa o Jonas sem motivo!'],
         B1: ['Alle sind froh, dass niemand mehr den armen Jonas für das Boot beschuldigt.', 'Todos estão felizes que ninguém mais acusa o pobre Jonas pelo barco.'],
       }),

@@ -379,12 +379,12 @@ function cenas(n: Level): Dialog {
         B1: ['Am Sonntag setze ich mich gern eine Stunde an den Platz und schaue einfach den Leuten zu.', 'No domingo gosto de sentar uma hora na praça e simplesmente observar as pessoas.'],
       }, ['dia:dom', 'semana:par']),
       ...L('passant', {
-        A1: ['Welches Boot ist meins? Das kleine rote!', 'Qual barco é meu? O pequeno vermelho!'],
+        A1: ['Die Kinder rufen: Meins ist schneller!', 'As crianças gritam: o meu é mais rápido!'],
         A2: ['Die Kinder rufen immer lustig am Wasser: Meins ist schneller als deins!', 'As crianças sempre gritam engraçado na água: o meu é mais rápido que o seu!'],
         B1: ['Gestern riefen zwei Kinder am Bächle die ganze Zeit lachend: Meins ist vorn, nicht deins!', 'Ontem duas crianças gritaram o tempo todo rindo no Bächle: o meu está na frente, não o seu!'],
       }, ['dia:dom', 'semana:impar']),
       ...L('passant', {
-        A1: ['Das Schild am Kanal ist lustig!', 'A placa no canal é engraçada!'],
+        A1: ['Danke! Ich habe das Schild am Kanal gefunden!', 'Obrigado! Achei a placa no canal!'],
         A2: ['Ich habe das Schild am Kanal wirklich gefunden — danke noch mal!', 'Eu realmente achei a placa no canal — obrigado mais uma vez!'],
         B1: ['Das kleine Schild am Kanal mit dem Krokodil ist mein bestes Foto aus Freiburg geworden!', 'A plaquinha no canal com o crocodilo virou a minha melhor foto de Freiburg!'],
       }, ['kroko:gesehen', 'semana:par']),
