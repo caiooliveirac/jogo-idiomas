@@ -1,39 +1,50 @@
 # Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
 
-O vault não está no GitHub nem no magalu: nada abaixo foi escrito nele. No Mac, aplicar os blocos, rodar `npm run peso` no repo e apagar daqui o que entrou.
+> **IMPORTANTE:** O vault Obsidian real (`~/Idiomas/Idiomas`, no Mac do Caio) **não está acessível neste ambiente e não foi sincronizado**. No Mac, copie os blocos abaixo para as respectivas notas, rode `npm run peso` no repo e remova daqui o que já entrou.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
-- Núcleo pedagógico (#1): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa pedagógica só por evidência; sem bloqueio por CEFR → `docs/pedagogia.md`.
-- Direção do jogo (05/12, #14): 12 regras com status em `docs/direcao.md` (motor de situações, NPCs com conhecimento, agenda viva, cidade = pacote, nada pago em runtime).
+- Núcleo pedagógico (#1, PR #12): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa só por evidência; sem bloqueio CEFR → `docs/pedagogia.md`.
+- Constituição e validador (05/12, #14/#16): fonte única raiz em `docs/constituicao.md` → 6 contratos curtos (`docs/pedagogia.md` + `docs/contratos/*.md`), validador executável `npm run validar` no `npm run check`, `sem-merge` e publicação só após aprovação deliberada.
+```
+
+## `inicio.md` (≤ 2 KB)
+```markdown
+- Constituição raiz, 12 princípios, matriz `#1/#4/#7/#8/#12` e próximas entregas → `docs/constituicao.md`
+- Contratos temáticos (carregar só o da tarefa) → `docs/pedagogia.md` · `docs/contratos/{narrativa-estado,npc-knowledge,mundo-cidade,agenda-recompensas,pipeline-conteudo}.md`
+- Núcleo pedagógico → `specs/pedagogia.md` · `docs/pedagogia.md`
 ```
 
 ## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando
 ```markdown
 - P-26 Evidência: 1 demonstrado só na 1ª tentativa sem ajuda; ajuda/nova tentativa = exposição; digitado ≠ fala. Rigor ok no preview?
-- P-27 Revisão: fila única em `vocab.ts`, SM-2 reduzido até auditar o FSRS do app antigo. Curva e teto diário?
-- P-28 Ficha: "Personagem (nível, XP, profissão)" separado de "Idioma (escuta, leitura, fala, escrita, gramática, vocabulário)" + chips de previsão. Nomes e ordem?
-- P-29 Liberdade: 6–7 opções simultâneas é a meta certa? Quantas no MVP de Freiburg?
+- P-27 Revisão: fila única em `vocab.ts`, SM-2 reduzido até auditar FSRS do legado `idiomas`. Curva e teto diário?
+- P-28 Ficha: "Personagem (nível, XP, profissão)" separado de "Idioma (6 skills)" + chips de previsão. Nomes e ordem?
+- P-29 Liberdade: meta de 6–7 opções simultâneas está boa? Quantas no primeiro pacote de Freiburg?
 - P-30 Agenda: 3 novidades/dia (encontro, oportunidade, surpresa) + arco semanal; tamanho do bônus de assiduidade?
-- P-31 Densidade por recorte: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; render 6–8 NPCs próximos, piso 30 FPS no celular. Confirmar após medir 4/8/12.
+- P-31 Densidade: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; piso 30 FPS mobile. Confirmar após medir 4/8/12 animados.
 - P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
-- P-33 Pesquisa de design: agente com web (Grok?) e revisão independente por ideia nova?
-- P-34 Japão/China: escolher as cidades concretas só depois de Strasbourg provar o pacote.
+- P-33 Pesquisa de design: agente com web e revisão independente por ideia nova?
+- P-34 Japão/China: escolher cidades concretas só depois de Strasbourg provar o pacote (#8).
 ```
 
 ## `specs/pedagogia.md` (≤ 1,6 KB)
 ```markdown
-# Spec — Núcleo pedagógico
-Objetivo: escolher missão por interesse ou habilidade em atraso; XP de RPG separado da proficiência por idioma; vocabulário único; sem bloqueio por CEFR. Contrato: `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/content/desafios.ts`, `src/core/vocab.ts`.
-Regras: previsão antes e evidência depois; ajuda/nova tentativa/conclusão não dão crédito (P-26); A1/A2/B1 mudam suporte, não a cena; perfil por idioma (P-28); sem SRS paralelo nem API paga.
+# Spec — Núcleo pedagógico e validador
+Objetivo: escolher missão por interesse ou habilidade; RPG ≠ proficiência por idioma; vocabulário único; sem bloqueio CEFR; validação executável de conteúdo/custos. Contrato: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
+Regras: previsão antes e evidência depois; ajuda/nova tentativa/conclusão = exposição (P-26); leitura ≠ escuta; escrita ≠ fala; A1/A2/B1 mudam suporte, não a cena; zero API paga em `src/`.
 Aceite:
 - `pedagogia.test.ts › percurso: dois desafios, previsão antes, evidência depois, vocabulário salvo`
 - `game.test.ts › registra separado o que ouviu, entendeu e disse`
 - `rpg.test.ts › a aventura em A2 dá XP, paga a Brezel, guarda o Schiffle e a amizade da Lena`
+- `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `inicio.md` (≤ 2 KB)
+## `handoffs/2026-12-05-1-constituicao-validador.md` (≤ 1 KB)
 ```markdown
-- Regras de produto e próximas entregas → `docs/direcao.md`
-- Núcleo pedagógico → `specs/pedagogia.md` · `docs/pedagogia.md`
+- Estado: verde (`npm run check && npm run build`), PR `sem-merge` na `mission/14`.
+- Mudou: `validar-conteudo.ts` + CLI `npm run validar` no `check`; `docs/constituicao.md` + 5 contratos em `docs/contratos/`; `pedagogia.md`, `peso.mjs`, `CLAUDE.md` e skills atualizados.
+- Verificado: testes negativos (CEFR, escuta sem mp3, travamento, flags, RPG, APIs pagas), orçamento de bytes e links relativos.
+- Próximo passo: motor de storylets/consequências (Princípios 1–2) tirando `lostItemStep`/`reunionStep` hardcoded de `game.ts`.
+- Pendências: sincronizar este patch no Mac; auditar legado `idiomas` (ElevenLabs/Fable/FSRS/gramática); P-26..P-34 abertas.
 ```
