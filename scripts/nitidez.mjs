@@ -32,6 +32,9 @@ await browser.close()
 const esperado = Math.round(com.css * Math.min(com.dpr, 1.5))
 const falhas = []
 if (com.px < esperado - 1) falhas.push(`canvas ${com.px}px < ${esperado}px`)
+// orçamento do quadro inteiro (sombra + oclusão + passes), medido em 06/12; acima disso o celular sofre
+if (com.info?.desenhos > 2500) falhas.push(`${com.info.desenhos} desenhos por quadro > 2500`)
+if (com.info?.triangulos > 6e6) falhas.push(`${(com.info.triangulos / 1e6).toFixed(1)} M triângulos por quadro > 6 M`)
 if (com.info && com.info.largura < esperado - 1) falhas.push(`alvo do pós ${com.info.largura}px < ${esperado}px`)
 // cena escura quase sem borda: abaixo de 0,2% de degraus a razão vira ruído
 if (com.degraus > 0.002 && com.degraus > msaa.degraus * 1.15 + 1e-4) falhas.push(`serrilhado ${com.degraus.toFixed(4)} > 1,15 × MSAA ${msaa.degraus.toFixed(4)}`)

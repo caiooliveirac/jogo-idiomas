@@ -30,6 +30,7 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   renderer.shadowMap.type = THREE.PCFShadowMap // PCF com raio (o PCFSoft saiu do three r18x)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 0.88
+  renderer.info.autoReset = false // contamos o quadro inteiro (sombra + AO + passes) para a trava de desempenho
 
   // céu físico quente de fim de tarde
   const sky = new Sky()
@@ -81,6 +82,10 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     if (nevoa) { nevoa.color.set(l.corNevoa); nevoa.density = l.densidadeNevoa }
     for (const m of lampioes) m.emissiveIntensity = 0.6 + 3.4 * l.noite
     bloom.strength = 0.12 + 0.55 * l.noite
+    // nuvens tomam a cor da hora (dourada no fim da tarde, azul-acinzentada à noite); poeira só com sol
+    matNuvem.color.set(l.noite > 0.6 ? '#4a5878' : l.corSol).lerp(new THREE.Color('#ffffff'), 0.55 * (1 - l.noite))
+    matNuvem.opacity = 0.55 + 0.35 * (1 - l.noite)
+    poeira.visible = l.elevacao > 2
     scene.environmentIntensity = 0.3 * (1 - 0.7 * l.noite)
     // luz ambiente refeita só quando o sol anda o bastante (PMREM custa)
     if (Math.abs(l.elevacao - ultimaElevacaoIBL) > 2) {
@@ -91,6 +96,25 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       envAtual?.dispose(); envAtual = novo
     }
   }
+  // ── nuvens pintadas passando (anel alto e distante, sem névoa) e poeira no sol perto do jogador ──
+  const nuvens = new THREE.Group(); nuvens.name = 'nuvens'; rua.add(nuvens)
+  const texNuvem = texturaNuvem()
+  const matNuvem = new THREE.MeshBasicMaterial({ map: texNuvem, transparent: true, depthWrite: false, fog: false, opacity: 0.9 })
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2 + (i % 3) * 0.2, r = 230 + (i * 37) % 90, tam = 70 + (i * 29) % 60
+    const n = new THREE.Mesh(new THREE.PlaneGeometry(tam, tam * 0.45), matNuvem)
+    n.position.set(Math.cos(a) * r, 70 + (i * 13) % 45, Math.sin(a) * r)
+    n.userData.angulo = a; n.userData.raio = r
+    nuvens.add(n)
+  }
+  const poeira = (() => {
+    const N = 160, pos = new Float32Array(N * 3)
+    for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 16; pos[i * 3 + 1] = Math.random() * 4 + 0.3; pos[i * 3 + 2] = (Math.random() - 0.5) * 16 }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#fff0cf', size: 0.035, transparent: true, opacity: 0.55, depthWrite: false }))
+    pts.name = 'poeira-no-sol'; pts.frustumCulled = false; rua.add(pts)
+    return pts
+  })()
   let relogioHora = -1
   const busca = typeof location !== 'undefined' ? location.search : ''
 
@@ -120,9 +144,26 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     // derrubava a oclusão e a imagem inteira para a resolução CSS (o borrão/serrilhado de 06/12).
     resize(w: number, h: number) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h) },
     /** Para a medição: tamanho real do alvo e passes em uso. */
-    info() { return { largura: composer.readBuffer.width, altura: composer.readBuffer.height, passes: composer.passes.map(p => p.constructor.name) } },
+    info() { return { largura: composer.readBuffer.width, altura: composer.readBuffer.height, passes: composer.passes.map(p => p.constructor.name), desenhos: renderer.info.render.calls, triangulos: renderer.info.render.triangles } },
     // ?semao desliga a oclusão (aparelho fraco ou comparação)
-    render() { if (semAO) renderer.render(scene, camera); else composer.render() },
+    render() { renderer.info.reset(); if (semAO) renderer.render(scene, camera); else composer.render() },
+    /** Nuvens e poeira: chamado a cada quadro com o jogador. */
+    animar(dt: number, alvo: THREE.Vector3, cam: THREE.Camera) {
+      for (const n of nuvens.children) {
+        n.userData.angulo += dt * 0.004
+        n.position.x = alvo.x + Math.cos(n.userData.angulo) * n.userData.raio
+        n.position.z = alvo.z + Math.sin(n.userData.angulo) * n.userData.raio
+        n.lookAt(cam.position.x, n.position.y, cam.position.z)
+      }
+      poeira.position.set(alvo.x, 0, alvo.z)
+      const p = poeira.geometry.attributes.position as THREE.BufferAttribute
+      for (let i = 0; i < p.count; i++) {
+        let y = p.getY(i) + dt * 0.08
+        if (y > 4.3) y = 0.3
+        p.setXYZ(i, p.getX(i) + Math.sin(y * 3 + i) * dt * 0.05, y, p.getZ(i))
+      }
+      p.needsUpdate = true
+    },
     /** Lampiões e luzes que acendem à noite (material emissivo). */
     registrarLampiao(m: THREE.MeshStandardMaterial) { if (!lampioes.includes(m)) lampioes.push(m) },
     /** Chamado a cada quadro; a luz só muda quando o minuto do relógio muda. */
@@ -165,4 +206,21 @@ export function correnteza(materiais: THREE.MeshPhysicalMaterial[], dt: number) 
     if (m.normalMap) { m.normalMap.offset.x -= v * 0.5; m.normalMap.offset.y += v * 0.07 }
     if (m.clearcoatNormalMap) { m.clearcoatNormalMap.offset.x -= v * 0.33; m.clearcoatNormalMap.offset.y -= v * 0.05 }
   }
+}
+
+/** Nuvem pintada: bolhas macias num canvas (sem foto), branca com base levemente sombreada. */
+function texturaNuvem() {
+  if (typeof document === 'undefined') return new THREE.Texture()
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128
+  const g = c.getContext('2d')!
+  let seed = 11
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  for (let i = 0; i < 22; i++) {
+    const x = 40 + rnd() * 176, y = 50 + rnd() * 40, r = 18 + rnd() * 34
+    const grad = g.createRadialGradient(x, y - r * 0.2, r * 0.1, x, y, r)
+    grad.addColorStop(0, 'rgba(255,255,255,0.95)'); grad.addColorStop(0.6, 'rgba(236,236,244,0.6)'); grad.addColorStop(1, 'rgba(220,222,235,0)')
+    g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill()
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace
+  return t
 }
