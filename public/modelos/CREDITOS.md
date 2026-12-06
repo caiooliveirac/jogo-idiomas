@@ -125,3 +125,5 @@ Variações em anim/variacoes.glb (Meshy, rig player_m; tarefas 01a24c70-0782-74
 | archiv.glb | Tripo Studio (conta do Caio, 06/12/2026): fachada de morador do capítulo 2, imagem única HD v3.1, textura 2K, conceito jogo-idiomas-vault/arte/fachadas/archiv.png | task 01a24c8b-4970-77e9-b9f0-648770ca9cc6 → modelo 01a24c8d-00f0-7534-97d3-16a1e1a8b914 | 5a561496ffda9c876070c4955c0642debc0f1cec2df36ebb2c0b4cef57467217 |
 
 Corpos da multidão (06/12/2026): base_m, base_old, base_young, player_m, player_f e kid_boy, do acervo Meshy do jogo antigo (`/dados/world/hd/people/`, conta do Caio), com textura 1024 px WebP por `scripts/leve.mjs`. Sem crédito novo; trocáveis por modelos do visual em `corposFigurantes` (`src/content/elenco.ts`).
+
+Moradores do capítulo 3–4 com corpo do acervo Meshy pintado (06/12/2026): Opa Vogt = base_old, Nico = player_m, Selin = player_f, Ana = base_young; a multidão passa a usar só base_m e keller (keller.glb de volta, textura 1024 WebP), para não repetir rosto de morador.

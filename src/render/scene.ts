@@ -824,7 +824,7 @@ export function createView(
   const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
-  const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(scene, map, multidaoFreiburg) : null
+  const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(streetRoot, map, multidaoFreiburg) : null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
     avatar = a; scene.add(a.root)
@@ -837,7 +837,10 @@ export function createView(
     if (!n.ator || !n.animar || !n.mente || !estadoAtual) return
     const s = estadoAtual
     const talking = s.phase === 'dialogo' && s.talking === n.def.id
-    const r = n.def.ronda && !talking ? ronda(n.def.ronda, s.t + sementeDe(n.def.id) % 97) : null
+    // relógio da ronda = relógio do jogo menos o tempo conversando: ninguém salta de lugar ao fim da conversa
+    if (talking) n.pausado += dt
+    const r = n.def.ronda ? ronda(n.def.ronda, s.t - n.pausado + sementeDe(n.def.id) % 97) : null
+    if (r && talking) r.velocidade = 0
     const pos = r ? r.pos : n.def.at
     n.mesh.position.set(pos.x, 0, pos.z)
     const dist = Math.hypot(s.player.x - pos.x, s.player.z - pos.z)
@@ -845,6 +848,36 @@ export function createView(
     const andando = (r?.velocidade ?? 0) > 0.2
     if (andando) virar(n.mesh, Math.atan2(r!.dir.x, r!.dir.z), dt, 8)
     else if (d.olharJogador) virar(n.mesh, Math.atan2(s.player.x - pos.x, s.player.z - pos.z), dt, 4)
+    // de bicicleta (o entregador): pedala nos trechos, desce e deixa a bicicleta ao lado nas paradas
+    if (n.def.bicicleta) {
+      const a = n.ator
+      if (!n.bike) { n.bike = { b: bicicleta(medidas(a.root)), rider: ciclista(a.root), rodado: 0, rumo: 0, incl: 0 }; streetRoot.add(n.bike.b.grupo) }
+      const k = n.bike, pedalando = andando && !talking
+      const rumoAlvo = r ? Math.atan2(r.dir.x, r.dir.z) : k.rumo
+      let dr = Math.atan2(Math.sin(rumoAlvo - k.rumo), Math.cos(rumoAlvo - k.rumo))
+      const giro = Math.max(-2.5 * dt, Math.min(2.5 * dt, dr))
+      k.rumo += giro
+      const v = r?.velocidade ?? 0
+      k.incl += (Math.max(-0.4, Math.min(0.4, Math.atan((v * -giro / Math.max(dt, 1e-3)) / 9.81))) - k.incl) * Math.min(1, dt * 5)
+      k.rodado += v * dt
+      if (pedalando) {
+        k.b.estacionar(false)
+        k.b.grupo.position.set(pos.x, 0, pos.z); k.b.grupo.rotation.set(0, k.rumo, 0)
+        k.b.atualizar({ rodado: k.rodado, pedalando: 1, guidao: Math.max(-0.5, Math.min(0.5, dr)), inclinacao: k.incl })
+        n.animar('ocioso', 0); n.ator.update(dt)
+        a.root.position.set(pos.x, 0, pos.z); a.root.rotation.set(0, k.rumo, k.incl, 'YXZ')
+        k.b.grupo.updateMatrixWorld(true)
+        const L = (q: THREE.Vector3) => k.b.grupo.localToWorld(q.clone())
+        const [pE, pD] = k.b.pedais().map(L), [gE, gD] = k.b.punhos().map(L)
+        k.rider?.posar({ selim: L(k.b.selim()), pedais: [pE, pD], punhos: [gE, gD], frente: new THREE.Vector3(Math.sin(k.rumo), 0, Math.cos(k.rumo)) })
+        return
+      }
+      // parado: bicicleta no descanso ao lado dele
+      const lado = { x: Math.cos(k.rumo), z: -Math.sin(k.rumo) }
+      k.b.grupo.position.set(pos.x + lado.x * 0.9, 0, pos.z + lado.z * 0.9); k.b.grupo.rotation.set(0, k.rumo, 0)
+      k.b.atualizar({ rodado: k.rodado, pedalando: 0, guidao: 0.3, inclinacao: 0 }); k.b.estacionar(true)
+      a.root.rotation.set(0, n.mesh.rotation.y, 0)
+    }
     n.animar(d.gesto, r?.velocidade ?? 0)
     n.ator.update(dt)
   }
@@ -861,8 +894,9 @@ export function createView(
     }
     streetRoot.add(p)
     const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
-    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null } =
-      { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null }
+    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null;
+      pausado: number; bike?: { b: Bicicleta; rider: Ciclista | null; rodado: number; rumo: number; incl: number } } =
+      { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null, pausado: 0 }
     if (n.modelo) {
       // Frau Hug pintada (Meshy) com a Brezel na mão direita; o boneco simples sai quando ela chega
       const mao = n.modelo === 'frau_hug' ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] } : undefined
