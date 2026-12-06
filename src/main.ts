@@ -10,6 +10,7 @@ import {
   activeDiscoveryDestination, activeDiscoveryPointInCity, discoveryPointPosition, discoveryTargetPosition,
   discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint,
   type DiscoveryDef,
+  walkToDiscovery,
 } from './core/descobertas.ts'
 import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
@@ -190,7 +191,7 @@ const discoveryCtrl = createDiscoveryController({
   onPersist: () => saveState(ref.current),
   onWalkTo: point => {
     const g = ref.current
-    if (g && g.state.phase === 'explorar') walkTo(g, point)
+    if (g && g.state.phase === 'explorar') walkToDiscovery(g, point)
   },
   onWalkToStation: () => {
     const g = ref.current
@@ -272,7 +273,7 @@ function showForecast(challengeId?: string) {
       const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
       el.hidden = true
       if (pt && g.state.phase === 'explorar') {
-        walkTo(g, pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map))
+        walkToDiscovery(g, pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map))
       }
     }
   })

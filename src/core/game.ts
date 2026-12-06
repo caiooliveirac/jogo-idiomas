@@ -665,9 +665,9 @@ export function setTarget(g: Game, p: Vec | null) {
 }
 
 /** Caminhada até um destino indicado por um painel, contornando obstáculos. */
-export function walkTo(g: Game, target: Vec) {
+export function walkTo(g: Game, target: Vec, avoid?: (p: Vec) => boolean) {
   if (g.state.phase !== 'explorar') return
-  const route = walkingRoute(g.map, g.state.player, target)
+  const route = walkingRoute(g.map, g.state.player, target, avoid)
   g.state.target = route.shift() ?? null
   g.state.route = route
 }

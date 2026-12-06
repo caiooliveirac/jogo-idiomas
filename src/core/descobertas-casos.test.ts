@@ -196,7 +196,9 @@ describe('caminhabilidade real, distâncias seguras e rotas pedestres em Freibur
             distToRondaLoop(pt.at, npc.ronda.pontos),
             `${pt.id} invade trajetória fechada da ronda de ${npc.id}`,
           ).toBeGreaterThan(safeDist)
-          for (let t = 0; t <= 200; t += 1) {
+          const period = npc.ronda.pontos.reduce((sum, p, i, points) =>
+            sum + npc.ronda!.parada + dist(p, points[(i + 1) % points.length]) / npc.ronda!.velocidade, 0)
+          for (let t = 0; t <= period; t += 1) {
             expect(
               dist(pt.at, ronda(npc.ronda, t).pos),
               `${pt.id} colide com ronda de ${npc.id} em t=${t}s`,

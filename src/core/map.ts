@@ -117,12 +117,12 @@ export function isBlocked(m: MapData, p: Vec) { return blocked(m, p) }
  * ligações verificadas contra os mesmos obstáculos do movimento; não simula
  * teleporte nem depende da geometria do renderizador.
  */
-export function walkingRoute(m: MapData, from: Vec, to: Vec): Vec[] {
+export function walkingRoute(m: MapData, from: Vec, to: Vec, avoid?: (p: Vec) => boolean): Vec[] {
   const clear = (a: Vec, b: Vec) => {
     const n = Math.max(1, Math.ceil(dist(a, b) / 0.2))
     for (let i = 1; i <= n; i++) {
       const p = { x: a.x + (b.x - a.x) * i / n, z: a.z + (b.z - a.z) * i / n }
-      if (isBlocked(m, p)) return false
+      if (isBlocked(m, p) || avoid?.(p)) return false
     }
     return true
   }

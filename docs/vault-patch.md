@@ -54,11 +54,11 @@ Aceite:
 - Prova: `docs/evidencias/issue-47/verificacao.md`; escala no check.
 ```
 
-## `handoffs/2026-12-06-gemini-merge-descobertas.md` (≤ 1 KB)
+## `handoffs/2026-12-06-codex-revisao-descobertas.md` (≤ 1 KB)
 ```markdown
-- Estado: #93/r2t5 (#130), merge real `origin/main` em `mission/93`; sem push/deploy.
-- Mudou: `mapAnchor` em `DiscoveryPoint`, Klara ancorada em Freiburg ×1,5, testes de ronda/moradores.
-- Verificado: check, build e turista (`docs/evidencias/issue-130/`).
-- Próximo: revisão r2t6 e preview de Freiburg ×1,5 para o dono.
-- Pendências: MP3 Fatia 2, Web Speech sem nota de pronúncia, NPCs #46, FSRS-6 (P-27).
+- Estado: #93/r2t6 (#136), main f64b515 incorporada por merge real; revisão local.
+- Mudou: atalhos conciliados, rotas guiadas evitam moradores e a ronda inteira; gate de âncora reforçado.
+- Verificado: check/build/turista e provas em docs/evidencias/issue-136/.
+- Próximo: orquestrador integra em mission/93; dono confere preview do PR #119.
+- Pendências: vault inacessível, julgamento visual/áudio real, NPCs #46 e FSRS-6.
 ```

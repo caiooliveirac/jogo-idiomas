@@ -772,6 +772,7 @@ describe('validador declarativo validateDiscoveryDef e contrato de desafio', () 
     // Placa inexistente é rejeitada
     const missingLabel = makeGermanDiscovery()
     missingLabel.sourcePoint.mapAnchor = { label: 'Placa Inexistente', offset: { x: 1, z: 1 } }
+    expect(discoveryPointPosition(missingLabel.sourcePoint, city.content, city.map)).toEqual(missingLabel.sourcePoint.at)
     const resMissing = validateDiscoveryDef(missingLabel, { world: TEST_WORLD, rpg: TEST_RPG })
     expect(resMissing.ok).toBe(false)
     expect(resMissing.errors.some(e => e.includes('sourcePoint.mapAnchor: placa inexistente'))).toBe(true)
@@ -788,6 +789,11 @@ describe('validador declarativo validateDiscoveryDef e contrato de desafio', () 
     const resBlocked = validateDiscoveryDef(blockedAnchor, { world: TEST_WORLD, rpg: TEST_RPG })
     expect(resBlocked.ok).toBe(false)
     expect(resBlocked.errors.some(e => e.includes('sourcePoint não é caminhável'))).toBe(true)
+
+    const blockedWithNpc = makeGermanDiscovery()
+    blockedWithNpc.sourcePoint.npcId = 'guia'
+    blockedWithNpc.sourcePoint.mapAnchor = blockedAnchor.sourcePoint.mapAnchor
+    expect(validateDiscoveryDef(blockedWithNpc, { world: TEST_WORLD, rpg: TEST_RPG }).errors.some(e => e.includes('sourcePoint não é caminhável'))).toBe(true)
 
     const nearNpc = makeGermanDiscovery()
     nearNpc.sourcePoint.mapAnchor = { label: 'Markt', offset: { x: -13.5, z: -14 } } // 0,5 m do guia sem npcId
