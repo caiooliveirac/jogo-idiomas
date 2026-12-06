@@ -11,11 +11,11 @@ export const freiburgMapa: MapData = {
   ground: '#cdbb9c',
   boxes: [
     // Münster: nave, torre oeste, coro
-    { x: 2, z: -8, w: 26, d: 11, h: 13, color: ARENITO, roof: ARDOSIA, name: 'Münster', kind: 'muenster' },
-    { x: -14, z: -8, w: 6, d: 6, h: 22, color: ARENITO, roof: ARENITO, kind: 'muenster' },
-    { x: 18, z: -8, w: 6, d: 8, h: 11, color: ARENITO, roof: ARDOSIA, kind: 'muenster' },
+    { x: 2, z: -8, w: 26, d: 11, h: 13, color: ARENITO, roof: ARDOSIA, name: 'Münster', kind: 'muenster', modelo: { nome: 'muenster', giro: Math.PI, area: { x: 2, z: -8, w: 38, d: 13 } } },
+    { x: -14, z: -8, w: 6, d: 6, h: 22, color: ARENITO, roof: ARENITO, kind: 'muenster', parteDe: 'Münster' },
+    { x: 18, z: -8, w: 6, d: 8, h: 11, color: ARENITO, roof: ARDOSIA, kind: 'muenster', parteDe: 'Münster' },
     // Lado sul: Kaufhaus, padaria, casas
-    { x: -20, z: 17, w: 12, d: 6, floors: 4, color: '#b8432f', roof: TELHA, name: 'Historisches Kaufhaus', kind: 'casa' },
+    { x: -20, z: 17, w: 12, d: 6, floors: 4, color: '#b8432f', roof: TELHA, name: 'Historisches Kaufhaus', kind: 'casa', modelo: { nome: 'kaufhaus', giro: Math.PI / 2 } },
     { x: -4, z: 18, w: 10, d: 6, floors: 3, color: OCRE, roof: TELHA, name: 'Bäckerei Hug', entry: 'north', kind: 'casa' },
     { x: 8, z: 18, w: 13, d: 6, floors: 3, color: CREME, roof: TELHA, kind: 'casa' },
     { x: 22, z: 18, w: 12, d: 6, floors: 3, color: ROSA, roof: TELHA, kind: 'casa' },
@@ -24,9 +24,11 @@ export const freiburgMapa: MapData = {
     { x: -20, z: 24.5, w: 12, d: 7, floors: 3, color: CREME, roof: TELHA, kind: 'casa' },
     { x: -4, z: 24.5, w: 10, d: 7, floors: 4, color: AZUL, roof: TELHA, kind: 'casa' },
     { x: 8, z: 24.5, w: 13, d: 7, floors: 3, color: OCRE, roof: TELHA, kind: 'casa' },
+    // Martinstor ao fundo da Gasse (fora dos limites caminháveis: é o horizonte do braço certo do Bächle)
+    { x: -11.5, z: 31.5, w: 5, d: 5, h: 18, color: CREME, roof: '#5f8f7a', name: 'Martinstor', kind: 'casa', modelo: { nome: 'martinstor', giro: Math.PI / 2 } },
     // Lado norte: Kornhaus e vizinhos
     { x: -24, z: -22, w: 12, d: 6, floors: 3, color: CREME, roof: TELHA, kind: 'casa' },
-    { x: -8, z: -23, w: 14, d: 6, floors: 4, color: '#c9b79a', roof: TELHA, name: 'Kornhaus', kind: 'casa' },
+    { x: -8, z: -23, w: 14, d: 6, floors: 4, color: '#c9b79a', roof: TELHA, name: 'Kornhaus', kind: 'casa', modelo: { nome: 'kornhaus', giro: -Math.PI / 2, area: { x: -8, z: -28, w: 10, d: 16 } } },
     { x: 10, z: -23, w: 12, d: 6, floors: 3, color: ROSA, roof: TELHA, kind: 'casa' },
     { x: 26, z: -22, w: 10, d: 6, floors: 4, color: OCRE, roof: TELHA, kind: 'casa' },
     // Leste e oeste
@@ -40,7 +42,7 @@ export const freiburgMapa: MapData = {
     { x: 24, z: -14, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca' },
   ],
   props: [
-    { x: 18, z: 4, kind: 'fonte', r: 1.2 },
+    { x: 18, z: 4, kind: 'fonte', r: 1.2, modelo: { nome: 'fischbrunnen', giro: Math.PI / 2 } },
     { x: -28, z: -17, kind: 'arvore', r: 0.8 },
     { x: 29, z: -15, kind: 'arvore', r: 0.8 },
     { x: 30, z: 6, kind: 'arvore', r: 0.8 },

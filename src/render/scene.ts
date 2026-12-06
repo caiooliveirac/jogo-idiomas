@@ -13,7 +13,7 @@ import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
 import { carregarLena } from './lena.ts'
 import { streetCamera } from './camera.ts'
-import { ator, objeto, ritmoNatural, type Ator } from './modelo.ts'
+import { ator, marco, objeto, ritmoNatural, type Ator } from './modelo.ts'
 import { trabalho } from '../core/trabalho.ts'
 
 /** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
@@ -312,9 +312,13 @@ export function createView(
     scene.add(paving)
   }
   const buildings: THREE.Mesh[] = []
+  // grupos desenhados por prédio, para o modelo pintado esconder o desenho simples quando chegar
+  const desenhoPorNome = new Map<string, THREE.Group[]>()
   for (const o of map.boxes) {
     const height = wallHeight(o)
     const g = new THREE.Group()
+    const dono = o.parteDe ?? o.name
+    if (dono) desenhoPorNome.set(dono, [...(desenhoPorNome.get(dono) ?? []), g])
     if (o.kind === 'barraca') {
       const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
@@ -405,6 +409,16 @@ export function createView(
     }
     scene.add(g)
   }
+  // Marcos pintados (Tripo): a caixa continua dando colisão e toque; só o desenho some
+  for (const o of map.boxes) {
+    if (!o.modelo || !o.name) continue
+    const a = o.modelo.area ?? o
+    void marco(o.modelo.nome, a.x, a.z, a.w, a.d, o.modelo.giro).then(m => {
+      if (!m) return
+      for (const grupo of desenhoPorNome.get(o.name!) ?? []) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+      scene.add(m)
+    })
+  }
 
   for (const p of map.props) {
     if (p.kind === 'arvore') {
@@ -417,6 +431,10 @@ export function createView(
       basin.position.set(p.x, 0.35, p.z); basin.castShadow = true; scene.add(basin)
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 2.6, 8), new THREE.MeshStandardMaterial({ color: '#a89676' }))
       col.position.set(p.x, 1.3, p.z); col.castShadow = true; scene.add(col)
+      if (p.modelo) {
+        const r = (p.r ?? 1) + 0.6
+        void marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro).then(m => { if (m) { basin.visible = col.visible = false; scene.add(m) } })
+      }
     } else if (p.kind === 'banco') {
       const wood = new THREE.MeshStandardMaterial({ color: '#84603e' })
       const seat = solidMesh(benchSeat(p), wood)
