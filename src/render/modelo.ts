@@ -54,6 +54,8 @@ export interface Ator {
   atual(): string
   tem(clipe: string): boolean
   clipes(): string[]
+  /** duração do clipe em segundos */
+  duracao(clipe: string): number | undefined
   /** Velocidade (m/s) em que o pé de apoio não patina no clipe de locomoção, medida no próprio modelo. */
   passo(clipe: string): number | undefined
   update(dt: number): void
@@ -151,6 +153,7 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     atual: () => cur,
     tem: c => acoes.has(c),
     clipes: () => [...acoes.keys()],
+    duracao: c => acoes.get(c)?.getClip().duration,
     passo(c) {
       if (!LOCOMOCAO.test(c) || !acoes.has(c)) return undefined
       if (!passos.has(c)) {

@@ -12,6 +12,7 @@ const RESERVA: Partial<Record<Gesto, Gesto>> = {
   arrumar: 'pegar', pegar: 'ocioso', cobrar: 'falar', virarEsq: 'ocioso', virarDir: 'ocioso', acenar: 'ocioso',
   telefone: 'falar', beber: 'ocioso', brindar: 'comemorar', inspecionar: 'olhar', apregoar: 'falar', carregar: 'andar',
   cansado: 'ocioso', sentarChao: 'ocioso', pularCorda: 'brincar', chutar: 'brincar', agachar: 'pegar',
+  pularCorrendo: 'pular', rolar: 'pular', reverencia: 'concordar', dancar: 'comemorar', joinha: 'concordar',
 }
 
 export type Animar = (g: Gesto, velocidade: number) => string | undefined

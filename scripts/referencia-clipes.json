@@ -811,5 +811,133 @@
     0.007
    ]
   }
+ },
+ "acoes": {
+  "walking_2": {
+   "rostoGraus": 23.1,
+   "pesGraus": 43.7,
+   "separacaoPernas": 0.071,
+   "peMaisBaixoM": [
+    -0.008,
+    0.006
+   ]
+  },
+  "Excited_Walk_M": {
+   "rostoGraus": 70.9,
+   "pesGraus": 112.4,
+   "separacaoPernas": 0.074,
+   "peMaisBaixoM": [
+    -0.002,
+    0.043
+   ]
+  },
+  "Proud_Strut": {
+   "rostoGraus": 22.7,
+   "pesGraus": 67.9,
+   "separacaoPernas": 0.097,
+   "peMaisBaixoM": [
+    -0.003,
+    0.009
+   ]
+  },
+  "Stylish_Walk": {
+   "rostoGraus": 25.5,
+   "pesGraus": 79.2,
+   "separacaoPernas": 0.06,
+   "peMaisBaixoM": [
+    0,
+    0.01
+   ]
+  },
+  "RunFast": {
+   "rostoGraus": 28.7,
+   "pesGraus": 31.8,
+   "separacaoPernas": 0.094,
+   "peMaisBaixoM": [
+    -0.005,
+    0.109
+   ]
+  },
+  "Regular_Jump": {
+   "rostoGraus": 16.2,
+   "pesGraus": 69.4,
+   "separacaoPernas": 0.173,
+   "peMaisBaixoM": [
+    -0.001,
+    0.431
+   ]
+  },
+  "happy_jump_m": {
+   "rostoGraus": 49.3,
+   "pesGraus": 64.1,
+   "separacaoPernas": 0.121,
+   "peMaisBaixoM": [
+    0.001,
+    0.016
+   ]
+  },
+  "Run_and_Jump": {
+   "rostoGraus": 118.9,
+   "pesGraus": 47,
+   "separacaoPernas": 0.094,
+   "peMaisBaixoM": [
+    0.001,
+    0.961
+   ]
+  },
+  "Roll_Dodge": {
+   "rostoGraus": 177.9,
+   "pesGraus": 88.5,
+   "separacaoPernas": 0.03,
+   "peMaisBaixoM": [
+    -0.02,
+    0.42
+   ]
+  },
+  "Run_Jump_and_Roll": {
+   "rostoGraus": 175.5,
+   "pesGraus": 36.8,
+   "separacaoPernas": 0.076,
+   "peMaisBaixoM": [
+    0.002,
+    0.893
+   ]
+  },
+  "Gentlemans_Bow": {
+   "rostoGraus": 102.4,
+   "pesGraus": 35.8,
+   "separacaoPernas": 0.097,
+   "peMaisBaixoM": [
+    0,
+    0.005
+   ]
+  },
+  "Joyful_Dance_with_Hand_Sway": {
+   "rostoGraus": 47.4,
+   "pesGraus": 46.5,
+   "separacaoPernas": 0.118,
+   "peMaisBaixoM": [
+    0,
+    0.001
+   ]
+  },
+  "Hip_Hop_Dance": {
+   "rostoGraus": 28.9,
+   "pesGraus": 45.6,
+   "separacaoPernas": 0.171,
+   "peMaisBaixoM": [
+    -0.002,
+    0.007
+   ]
+  },
+  "Half_Squat_with_Thumb_Up": {
+   "rostoGraus": 86.7,
+   "pesGraus": 44.8,
+   "separacaoPernas": 0.111,
+   "peMaisBaixoM": [
+    -0.006,
+    0.012
+   ]
+  }
  }
 }
