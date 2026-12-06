@@ -825,10 +825,17 @@ export function validateWorldContent(
     }
   }
 
+  // Pistas (`pista:*`) viajam entre cidades com o herói (newGame as copia): valem como produzidas em todas.
+  const pistas = new Set<string>()
+  for (const [, entry] of cityEntries) for (const level of LEVELS) for (const node of Object.values(entry.content.dialog[level] ?? {})) {
+    for (const c of node.choices) for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
+  }
+  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas]
+
   let totalChallenges = 0
   for (const [cityId, entry] of cityEntries) {
     totalChallenges += entry.content.challenges?.length ?? 0
-    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, options.extraKnownFlags))
+    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, conhecidas))
     if (options.orders) {
       for (const interior of entry.map.interiors ?? []) {
         for (const target of [...interior.fixtures, ...interior.npcs]) {

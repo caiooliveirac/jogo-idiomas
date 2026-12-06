@@ -1027,6 +1027,22 @@
       "pt": "Hoje com saquinho?"
     },
     {
+      "id": "hug-4oytv4",
+      "file": "hug-4oytv4.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Nico war mit dem Fahrrad hier.",
+      "pt": "O Nico já passou aqui de bicicleta hoje."
+    },
+    {
+      "id": "hug-4kdkku",
+      "file": "hug-4kdkku.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Kuchen? Den hat Selin im Café.",
+      "pt": "Bolo eu não faço, tem no café da Selin."
+    },
+    {
       "id": "hug-q6k092",
       "file": "hug-q6k092.mp3",
       "voice": "hug",
@@ -1513,6 +1529,14 @@
       "scene": "A1 selin_dia",
       "de": "Was möchte der Gast?",
       "pt": "O que o cliente pediu?"
+    },
+    {
+      "id": "selin-wssgbk",
+      "file": "selin-wssgbk.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_dia",
+      "de": "Heute wollen alle Milch!",
+      "pt": "Hoje todo mundo quer leite (no café)."
     },
     {
       "id": "selin-wmzwzz",
@@ -2619,6 +2643,22 @@
       "pt": "Hoje com saquinho?"
     },
     {
+      "id": "hug-wo2o8r",
+      "file": "hug-wo2o8r.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Der Nico war heute schon mit dem Fahrrad hier.",
+      "pt": "O Nico já passou aqui de bicicleta hoje."
+    },
+    {
+      "id": "hug-s3chuk",
+      "file": "hug-s3chuk.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Kuchen backe ich nicht, den gibt es bei Selin im Café.",
+      "pt": "Bolo eu não faço, tem no café da Selin."
+    },
+    {
       "id": "hug-ijrnfa",
       "file": "hug-ijrnfa.mp3",
       "voice": "hug",
@@ -3025,6 +3065,14 @@
       "scene": "A2 selin_dia",
       "de": "Was hat der Gast bestellt?",
       "pt": "O que o cliente pediu?"
+    },
+    {
+      "id": "selin-1c4d4ac",
+      "file": "selin-1c4d4ac.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_dia",
+      "de": "Heute wollen alle Gäste Milch im Kaffee.",
+      "pt": "Hoje todo mundo quer leite (no café)."
     },
     {
       "id": "selin-d2qn95",

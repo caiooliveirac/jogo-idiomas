@@ -269,6 +269,9 @@ export const freiburg: CityContent = {
   ],
   speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
   fios: FIOS_FREIBURG,
+  // O que os moradores lembram entre visitas: o enredo (capítulos, fios, carimbos e prêmios já dados) não volta a zero.
+  memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
+    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:'],
   dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1 } },
   barks: {
     A1: barks({

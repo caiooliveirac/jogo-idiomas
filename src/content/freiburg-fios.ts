@@ -52,6 +52,12 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    id: 'estrada', titulo: 'A carta do Joris', abre: 'joris:abschied',
+    etapas: [
+      { feito: 'pista:henri', objetivo: 'Leve a carta ao Henri, em Estrasburgo', onde: 'pegue o trem na estação, a oeste' },
+    ],
+  },
+  {
     id: 'temporada', titulo: 'De turista a anfitrião', abre: 'joris:abschied',
     etapas: [
       { feito: 'ana:weg', objetivo: 'Ajude a recém-chegada perdida perto do Bächle', onde: 'oeste, onde o Bächle começa' },

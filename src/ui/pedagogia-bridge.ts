@@ -270,8 +270,9 @@ export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
   const previous = next.progresso[key]
+  const memoria = Object.values(world.cities).find(c => c.content.id === key)?.content.memoria ?? []
   const kept = [...new Set([
-    ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:')) ?? []),
+    ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:') || memoria.some(p => f.startsWith(p))) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
   ])]
   if (kept.length) {
