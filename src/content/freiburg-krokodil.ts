@@ -174,6 +174,25 @@ function cenas(n: Level): Dialog {
           B1: ['Weißt du was? Hier, mein Foto vom Krokodil. Das kommt in dein Wanderbuch!', 'Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!'],
         })],
       },
+      {
+        de: 'Wer hat das Krokodil gemacht?', pt: 'Quem fez o crocodilo?', ok: true, info: true,
+        reply: [diz('kind', {
+          A1: ['Ein Mann. Er macht Bilder aus Stein!', 'Um homem. Ele faz figuras de pedra!'],
+          A2: ['Ein Künstler hat es aus Stein gemacht, vor vielen Jahren.', 'Um artista fez de pedra, faz muitos anos.'],
+          B1: ['Ein Künstler hat es vor über zwanzig Jahren aus einem großen Stein gemacht. Cool, oder?', 'Um artista fez de uma pedra grande, há mais de vinte anos. Legal, né?'],
+        })],
+      },
+      {
+        de: por('Gut! Ich füttere es nicht.', 'Okay, ich füttere es nicht. Versprochen!', 'Keine Sorge, ich füttere es nicht. Versprochen!'),
+        pt: por('Tá bom! Eu não dou comida.', 'Tá, não dou comida para ele. Prometo!', 'Fica tranquilo, não dou comida para ele. Prometo!'), ok: true,
+        producoes: ['Ich füttere es nicht.', 'Versprochen!', 'Nicht füttern, okay.', 'Ich gebe ihm kein Brot.'],
+        effect: 'fechar', reward: { xp: 10, friend: 'Jonas', item: 'foto-krokodil', provenance: postal }, rewardOnce: 'kroko:foto',
+        reply: [diz('kind', {
+          A1: ['Hier, ein Foto vom Stein-Krokodil! Für dein Wanderbuch.', 'Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch.'],
+          A2: ['Hier, ein Foto vom Krokodil, für dein Wanderbuch!', 'Toma, uma foto do crocodilo, para o seu Wanderbuch!'],
+          B1: ['Weißt du was? Hier, mein Foto vom Krokodil. Das kommt in dein Wanderbuch!', 'Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!'],
+        })],
+      },
     ],
   }
 
