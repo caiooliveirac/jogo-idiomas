@@ -1,0 +1,613 @@
+{
+  "id": "weber-alsacia",
+  "title": "A edição errada",
+  "summary": "Decifrar a carta de Herr Weber em alemão em Freiburg, distinguir duas capas idênticas da Crônica da Alsácia no balcão do Henri em francês em Strasbourg e entregar o exemplar certo no retorno.",
+  "clueLang": "de",
+  "counterLang": "fr",
+  "challengeIds": {
+    "clue": "freiburg-weber-livro",
+    "counter": "strasbourg-henri-livro",
+    "return": "freiburg-weber-livro"
+  },
+  "pedagogy": {
+    "clueTitle": "Carta de Herr Weber (alemão)",
+    "counterTitle": "Balcão do Henri (francês)",
+    "interest": {
+      "id": "interesse:livros-alsacia",
+      "titulo": "Encomenda rara entre Freiburg e Strasbourg",
+      "detalhe": "Decifrar o pedido de um livro antigo em alemão e escolher a edição certa em francês."
+    }
+  },
+  "cluePoint": {
+    "cityId": "freiburg",
+    "at": { "x": 24, "z": -4 },
+    "label": "Buchhandlung Weber · Carta",
+    "propKind": "estante",
+    "npcId": "weber",
+    "actionLabel": "Ler carta de Herr Weber",
+    "color": "#4b3f72",
+    "sign": "Buchhandlung Weber"
+  },
+  "counterPoint": {
+    "cityId": "strasbourg",
+    "at": { "x": -14, "z": 11.5 },
+    "label": "Bouquiniste Henri · Balcão",
+    "propKind": "balcao",
+    "npcId": "henri",
+    "actionLabel": "Ver livros no balcão do Henri",
+    "color": "#7b4b3a",
+    "sign": "Bouquiniste Henri"
+  },
+  "returnPoint": {
+    "cityId": "freiburg",
+    "at": { "x": 24, "z": -4 },
+    "label": "Buchhandlung Weber · Retorno",
+    "propKind": "estante",
+    "npcId": "weber",
+    "actionLabel": "Entregar edição a Herr Weber",
+    "color": "#4b3f72",
+    "sign": "Buchhandlung Weber"
+  },
+  "options": [
+    {
+      "id": "edicao-ponte",
+      "title": "Chronique d’Alsace",
+      "subtitle": "Chronik des Elsass",
+      "featureLabel": "gravura da ponte sobre o Reno",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Gravura antiga de uma ponte de pedra com três arcos sobre o rio Reno",
+        "background": "#f6ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f6ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "path", "attrs": { "d": "M12 66 Q50 42 96 58 T168 54 L168 78 L12 78 Z", "fill": "#c9d4ba", "opacity": 0.8 } },
+          { "kind": "rect", "attrs": { "x": 12, "y": 76, "width": 156, "height": 32, "fill": "#7baac4" } },
+          { "kind": "path", "attrs": { "d": "M18 90 Q34 84 50 90 T82 90 T114 90 T146 90 T164 90", "fill": "none", "stroke": "#eef7fb", "stroke-width": 2 } },
+          { "kind": "path", "attrs": { "d": "M22 100 Q40 94 58 100 T94 100 T130 100 T160 100", "fill": "none", "stroke": "#eef7fb", "stroke-width": 1.6, "opacity": 0.8 } },
+          { "kind": "path", "attrs": { "d": "M12 64 L168 64 L168 82 L152 82 A18 16 0 0 0 116 82 L108 82 A18 16 0 0 0 72 82 L64 82 A18 16 0 0 0 28 82 L12 82 Z", "fill": "#9c7450", "stroke": "#4b3624", "stroke-width": 2 } },
+          { "kind": "line", "attrs": { "x1": 12, "y1": 59, "x2": 168, "y2": 59, "stroke": "#4b3624", "stroke-width": 2.5 } },
+          { "kind": "circle", "attrs": { "cx": 145, "cy": 28, "r": 10, "fill": "#e8c068", "opacity": 0.9 } }
+        ]
+      },
+      "caption": {
+        "text": "Gravure : le pont sur le Rhin.",
+        "pt": "Gravura: a ponte sobre o Reno."
+      },
+      "description": {
+        "text": "Sur la page de garde, la gravure montre trois arches de pierre qui traversent le fleuve entre les deux rives du Rhin.",
+        "pt": "Na folha de rosto, a gravura mostra três arcos de pedra que atravessam o rio entre as duas margens do Reno."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Regardez ici : un pont sur le Rhin !",
+          "pt": "Olhe aqui: uma ponte sobre o Reno!"
+        },
+        "A2": {
+          "text": "Regardez la gravure : on voit le vieux pont en pierre sur le Rhin et l’eau dessous.",
+          "pt": "Olhe a gravura: vê-se a velha ponte de pedra sobre o Reno e a água embaixo."
+        },
+        "B1": {
+          "text": "Ouvrons la couverture : cette édition s’ouvre sur la gravure du pont à trois arches qui enjambe le Rhin, sans aucune tour à l’horizon.",
+          "pt": "Vamos abrir a capa: esta edição abre com a gravura da ponte de três arcos que atravessa o Reno, sem nenhuma torre no horizonte."
+        }
+      }
+    },
+    {
+      "id": "edicao-catedral",
+      "title": "Chronique d’Alsace",
+      "subtitle": "Chronik des Elsass",
+      "featureLabel": "gravura da catedral",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Gravura antiga de uma catedral gótica com torre pontuda alta e rosácea central",
+        "background": "#f6ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f6ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 12, "y": 98, "width": 156, "height": 10, "fill": "#d8c7a8" } },
+          { "kind": "rect", "attrs": { "x": 54, "y": 54, "width": 72, "height": 46, "fill": "#b86b54", "stroke": "#4b2c22", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 60, "y": 32, "width": 22, "height": 68, "fill": "#c4775f", "stroke": "#4b2c22", "stroke-width": 2 } },
+          { "kind": "polygon", "attrs": { "points": "58,32 71,10 84,32", "fill": "#9e4d39", "stroke": "#4b2c22", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 100, "y": 44, "width": 20, "height": 56, "fill": "#b86b54", "stroke": "#4b2c22", "stroke-width": 2 } },
+          { "kind": "circle", "attrs": { "cx": 90, "cy": 68, "r": 9, "fill": "#f3dfb6", "stroke": "#4b2c22", "stroke-width": 2 } },
+          { "kind": "circle", "attrs": { "cx": 90, "cy": 68, "r": 4, "fill": "#d9a24c" } },
+          { "kind": "path", "attrs": { "d": "M82 100 L82 87 Q90 79 98 87 L98 100 Z", "fill": "#4b2c22" } }
+        ]
+      },
+      "caption": {
+        "text": "Gravure : la cathédrale et sa flèche.",
+        "pt": "Gravura: a catedral e sua torre pontuda."
+      },
+      "description": {
+        "text": "En première page, une gravure fine représente la haute flèche de la cathédrale, sa rosace centrale et le portail gothique.",
+        "pt": "Na primeira página, uma gravura fina representa a alta torre pontuda da catedral, sua rosácea central e o portal gótico."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Regardez ici : la grande cathédrale !",
+          "pt": "Olhe aqui: a grande catedral!"
+        },
+        "A2": {
+          "text": "Regardez la gravure : c’est la cathédrale, avec sa haute tour et la rosace.",
+          "pt": "Olhe a gravura: é a catedral, com sua torre alta e a rosácea."
+        },
+        "B1": {
+          "text": "Voyez vous-même : cette édition porte la gravure de la cathédrale de Strasbourg, reconnaissable à sa flèche élancée et à sa rosace.",
+          "pt": "Veja você mesmo: esta edição traz a gravura da catedral de Strasbourg, reconhecível pela torre esguia e pela rosácea."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "pedido-ponte",
+      "correctOptionId": "edicao-ponte",
+      "summary": "Edição da Crônica da Alsácia com a gravura da ponte sobre o Reno.",
+      "clue": {
+        "A1": {
+          "speaker": "Herr Weber",
+          "heading": "Brief von Herr Weber",
+          "lines": [
+            {
+              "text": "Hallo! Ich brauche ein Buch von Henri in Strasbourg: Chronik des Elsass.",
+              "pt": "Olá! Preciso de um livro do Henri em Strasbourg: Crônica da Alsácia."
+            },
+            {
+              "text": "Es gibt zwei Bücher mit dem gleichen Titel. Ich brauche das Buch mit der Rheinbrücke.",
+              "pt": "Há dois livros com o mesmo título. Eu preciso do livro com a ponte sobre o Reno."
+            },
+            {
+              "text": "Nicht das Münster — bitte die Brücke über den Rhein!",
+              "pt": "Não a catedral — por favor, a ponte sobre o Reno!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Herr Weber",
+          "heading": "Empfehlungsschreiben von Herr Weber",
+          "lines": [
+            {
+              "text": "Guten Tag! Bei meinem Freund Henri vor der Maison Kammerzell in Strasbourg liegen zwei Ausgaben der Chronik des Elsass.",
+              "pt": "Bom dia! Com meu amigo Henri em frente à Maison Kammerzell em Strasbourg há duas edições da Crônica da Alsácia."
+            },
+            {
+              "text": "Beide haben denselben Titel, aber der Stich vorne ist anders. Ich suche die Ausgabe mit der Rheinbrücke.",
+              "pt": "Ambas têm o mesmo título, mas a gravura na frente é diferente. Procuro a edição com a ponte sobre o Reno."
+            },
+            {
+              "text": "Bitten Sie Henri, die Gravur im Buch zu zeigen, bevor Sie es mitnehmen.",
+              "pt": "Peça ao Henri para mostrar a gravura no livro antes de levá-lo."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Herr Weber",
+          "heading": "Empfehlungsschreiben · Buchhandlung Weber",
+          "lines": [
+            {
+              "text": "Lieber Gast, in Strasbourg bewahrt mein Kollege Henri an der Maison Kammerzell zwei alte Drucke der Chronik des Elsass auf, deren Einbände denselben Titel tragen.",
+              "pt": "Caro visitante, em Strasbourg meu colega Henri guarda junto à Maison Kammerzell duas impressões antigas da Crônica da Alsácia cujas capas trazem o mesmo título."
+            },
+            {
+              "text": "Für einen Sammler in Freiburg benötige ich ausdrücklich den Band mit dem Stich der alten Rheinbrücke — die Ausgabe mit dem Münster habe ich bereits im Regal.",
+              "pt": "Para um colecionador em Freiburg, preciso expressamente do volume com a gravura da velha ponte sobre o Reno — a edição com a catedral eu já tenho na estante."
+            },
+            {
+              "text": "Lassen Sie sich die Gravur am Stand kurz zeigen, damit keine Verwechslung passiert.",
+              "pt": "Peça para ver rapidamente a gravura no balcão para não haver engano."
+            }
+          ]
+        }
+      },
+      "counterIntro": {
+        "A1": {
+          "speaker": "Henri",
+          "lines": [
+            {
+              "text": "Bonjour ! Vous venez pour Herr Weber ? Voici deux livres : Chronique d’Alsace.",
+              "pt": "Bom dia! Você vem pelo Herr Weber? Aqui estão dois livros: Crônica da Alsácia."
+            },
+            {
+              "text": "Ils ont le même titre. Vous voulez voir la gravure ?",
+              "pt": "Eles têm o mesmo título. Você quer ver a gravura?"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Henri",
+          "lines": [
+            {
+              "text": "Bonjour ! Ah, la lettre de mon ami Weber ! J’ai deux éditions de la Chronique d’Alsace sur le comptoir.",
+              "pt": "Bom dia! Ah, a carta do meu amigo Weber! Tenho duas edições da Crônica da Alsácia no balcão."
+            },
+            {
+              "text": "Les couvertures portent le même titre, mais la gravure à l’intérieur change. Laquelle prenez-vous ?",
+              "pt": "As capas trazem o mesmo título, mas a gravura por dentro muda. Qual você leva?"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Henri",
+          "lines": [
+            {
+              "text": "Bonjour ! Vous m’apportez le mot de Weber ? Justement, j’ai mis de côté les deux tirages de la Chronique d’Alsace.",
+              "pt": "Bom dia! Você traz o recado de Weber? Pois bem, separei as duas tiragens da Crônica da Alsácia."
+            },
+            {
+              "text": "De l’extérieur, rien ne les distingue. Vous pouvez me demander d’ouvrir chaque exemplaire ou choisir tout de suite.",
+              "pt": "Por fora, nada as distingue. Você pode me pedir para abrir cada exemplar ou escolher agora mesmo."
+            }
+          ]
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Attendez ! Sur ce livre, il y a la cathédrale, pas le pont sur le Rhin. On échange ?",
+          "pt": "Espere! Neste livro está a catedral, não a ponte sobre o Reno. Vamos trocar?"
+        },
+        "A2": {
+          "text": "Attention, regardez la lettre de Weber : cet exemplaire montre la cathédrale avec sa tour, alors qu’il cherche le pont sur le Rhin. Voulez-vous prendre l’autre ?",
+          "pt": "Atenção, olhe a carta de Weber: este exemplar mostra a catedral com sua torre, enquanto ele procura a ponte sobre o Reno. Quer levar o outro?"
+        },
+        "B1": {
+          "text": "Un instant — j’ai jeté un œil au billet de Weber : vous avez choisi le tirage de la cathédrale, or il réclame le pont sur le Rhin. Heureusement, nous pouvons échanger les volumes.",
+          "pt": "Um instante — dei uma olhada no bilhete de Weber: você escolheu a tiragem da catedral, mas ele pede a ponte sobre o Reno. Felizmente podemos trocar os volumes."
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Parfait ! C’est le livre avec le pont sur le Rhin. Voici mon billet et 19,90 € pour le train de retour !",
+          "pt": "Perfeito! É o livro com a ponte sobre o Reno. Aqui está meu recado e 19,90 € para o trem de volta!"
+        },
+        "A2": {
+          "text": "Exactement celui-là : la gravure du pont sur le Rhin ! Prenez mon billet pour Weber et 19,90 € pour le train vers Fribourg.",
+          "pt": "Exatamente esse: a gravura da ponte sobre o Reno! Leve meu recado para o Weber e 19,90 € para o trem até Freiburg."
+        },
+        "B1": {
+          "text": "Bravo, vous avez reconnu la bonne gravure du pont sur le Rhin ! Je glisse mon billet pour Weber ainsi que le prix du retour en train vers Fribourg.",
+          "pt": "Parabéns, você reconheceu a gravura certa da ponte sobre o Reno! Coloco junto meu recado para o Weber e o valor da volta de trem para Freiburg."
+        }
+      },
+      "returnScene": {
+        "A1": {
+          "speaker": "Herr Weber",
+          "firstTry": [
+            {
+              "text": "Wunderbar! Das ist genau das Buch mit der Rheinbrücke — sofort richtig!",
+              "pt": "Maravilha! Esse é exatamente o livro com a ponte sobre o Reno — certo de primeira!"
+            },
+            {
+              "text": "Danke! Hier ist eine Ausgabe der Chronik des Elsass für Sie.",
+              "pt": "Obrigado! Aqui está um exemplar da Crônica da Alsácia para você."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Gut gemacht! Erst war es die falsche Ausgabe, aber Sie haben sie bei Henri getauscht.",
+              "pt": "Muito bem! Primeiro era a edição errada, mas você trocou com o Henri."
+            },
+            {
+              "text": "Jetzt habe ich das richtige Buch mit der Rheinbrücke! Danke!",
+              "pt": "Agora eu tenho o livro certo com a ponte sobre o Reno! Obrigado!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Herr Weber",
+          "firstTry": [
+            {
+              "text": "Ausgezeichnet! Sie haben die Ausgabe mit der Rheinbrücke gleich erkannt und Henris Zettel mitgebracht.",
+              "pt": "Excelente! Você reconheceu de imediato a edição com a ponte sobre o Reno e trouxe o recado do Henri."
+            },
+            {
+              "text": "Vielen Dank für die sorgfältige Reise nach Strasbourg!",
+              "pt": "Muito obrigado pela viagem cuidadosa até Strasbourg!"
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Haha, Henri hat mir geschrieben, dass Sie erst die Kathedrale gewählt haben — zum Glück haben Sie noch getauscht!",
+              "pt": "Haha, o Henri me escreveu que primeiro você escolheu a catedral — ainda bem que trocou a tempo!"
+            },
+            {
+              "text": "Mit der Rheinbrücke ist die Bestellung perfekt. Danke!",
+              "pt": "Com a ponte sobre o Reno a encomenda está perfeita. Obrigado!"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Herr Weber",
+          "firstTry": [
+            {
+              "text": "Hervorragend! Ohne Umweg und beim ersten Griff haben Sie den Stich der alten Rheinbrücke erkannt — mein Sammler wird begeistert sein.",
+              "pt": "Excelente! Sem rodeios e logo na primeira tentativa você reconheceu a gravura da velha ponte sobre o Reno — meu colecionador vai ficar encantado."
+            },
+            {
+              "text": "Nehmen Sie diesen Gedenkdruck der Chronik des Elsass und meinen herzlichen Dank mit.",
+              "pt": "Leve esta edição comemorativa da Crônica da Alsácia e meu sincero agradecimento."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Henris Notiz verrät mir, dass Sie zuerst nach dem Münster-Band gegriffen haben — doch gerade das genaue Nachprüfen beim Tausch zeichnet gute Buchhändler aus.",
+              "pt": "O bilhete do Henri me conta que você pegou primeiro o volume da catedral — mas justamente conferir com cuidado na troca distingue bons livreiros."
+            },
+            {
+              "text": "Am Ende liegt der richtige Stich der Rheinbrücke vor mir. Herzlichen Dank!",
+              "pt": "No fim, a gravura certa da ponte sobre o Reno está diante de mim. Muito obrigado!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pedido-catedral",
+      "correctOptionId": "edicao-catedral",
+      "summary": "Edição da Crônica da Alsácia com a gravura da catedral.",
+      "clue": {
+        "A1": {
+          "speaker": "Herr Weber",
+          "heading": "Brief von Herr Weber",
+          "lines": [
+            {
+              "text": "Hallo! Ich brauche ein Buch von Henri in Strasbourg: Chronik des Elsass.",
+              "pt": "Olá! Preciso de um livro do Henri em Strasbourg: Crônica da Alsácia."
+            },
+            {
+              "text": "Es gibt zwei Bücher mit dem gleichen Titel. Ich brauche das Buch mit dem Münster.",
+              "pt": "Há dois livros com o mesmo título. Eu preciso do livro com a catedral."
+            },
+            {
+              "text": "Nicht die Rheinbrücke — bitte die große Kathedrale!",
+              "pt": "Não a ponte sobre o Reno — por favor, a grande catedral!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Herr Weber",
+          "heading": "Empfehlungsschreiben von Herr Weber",
+          "lines": [
+            {
+              "text": "Guten Tag! Bei Henri vor der Maison Kammerzell in Strasbourg gibt es zwei Ausgaben der Chronik des Elsass.",
+              "pt": "Bom dia! Com o Henri em frente à Maison Kammerzell em Strasbourg existem duas edições da Crônica da Alsácia."
+            },
+            {
+              "text": "Beide tragen denselben Titel, aber der Stich ist verschieden. Diesmal brauche ich die Ausgabe mit dem Münster.",
+              "pt": "Ambas trazem o mesmo título, mas a gravura é diferente. Desta vez preciso da edição com a catedral."
+            },
+            {
+              "text": "Schauen Sie sich bei Henri den Stich an, damit es nicht die Rheinbrücke ist.",
+              "pt": "Olhe a gravura com o Henri para não ser a ponte sobre o Reno."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Herr Weber",
+          "heading": "Empfehlungsschreiben · Buchhandlung Weber",
+          "lines": [
+            {
+              "text": "Lieber Gast, in Strasbourg hält mein Kollege Henri an der Maison Kammerzell zwei alte Drucke der Chronik des Elsass bereit, die außen völlig gleich betitelt sind.",
+              "pt": "Caro visitante, em Strasbourg meu colega Henri mantém junto à Maison Kammerzell duas impressões antigas da Crônica da Alsácia com títulos externos idênticos."
+            },
+            {
+              "text": "Für unsere Ausstellung in Freiburg suche ich diesmal den Band mit dem Stich des Münsters und seines hohen Turms — der Druck mit der Rheinbrücke hilft mir heute nicht.",
+              "pt": "Para nossa exposição em Freiburg, procuro desta vez o volume com a gravura da catedral e sua torre alta — a impressão com a ponte sobre o Reno não me serve hoje."
+            },
+            {
+              "text": "Bitten Sie Henri ruhig darum, die Gravur vor der Wahl aufzuschlagen.",
+              "pt": "Peça tranquilamente ao Henri para abrir a gravura antes de escolher."
+            }
+          ]
+        }
+      },
+      "counterIntro": {
+        "A1": {
+          "speaker": "Henri",
+          "lines": [
+            {
+              "text": "Bonjour ! Vous venez pour Herr Weber ? Voici deux livres : Chronique d’Alsace.",
+              "pt": "Bom dia! Você vem pelo Herr Weber? Aqui estão dois livros: Crônica da Alsácia."
+            },
+            {
+              "text": "Ils ont le même titre. Vous voulez voir la gravure ?",
+              "pt": "Eles têm o mesmo título. Você quer ver a gravura?"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Henri",
+          "lines": [
+            {
+              "text": "Bonjour ! Ah, la lettre de mon ami Weber ! J’ai deux éditions de la Chronique d’Alsace sur le comptoir.",
+              "pt": "Bom dia! Ah, a carta do meu amigo Weber! Tenho duas edições da Crônica da Alsácia no balcão."
+            },
+            {
+              "text": "Les couvertures portent le même titre, mais la gravure à l’intérieur change. Laquelle prenez-vous ?",
+              "pt": "As capas trazem o mesmo título, mas a gravura por dentro muda. Qual você leva?"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Henri",
+          "lines": [
+            {
+              "text": "Bonjour ! Vous m’apportez le mot de Weber ? Justement, j’ai mis de côté les deux tirages de la Chronique d’Alsace.",
+              "pt": "Bom dia! Você traz o recado de Weber? Pois bem, separei as duas tiragens da Crônica da Alsácia."
+            },
+            {
+              "text": "De l’extérieur, rien ne les distingue. Vous pouvez me demander d’ouvrir chaque exemplaire ou choisir tout de suite.",
+              "pt": "Por fora, nada as distingue. Você pode me pedir para abrir cada exemplar ou escolher agora mesmo."
+            }
+          ]
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Attendez ! Sur ce livre, il y a le pont sur le Rhin, pas la cathédrale. On échange ?",
+          "pt": "Espere! Neste livro está a ponte sobre o Reno, não a catedral. Vamos trocar?"
+        },
+        "A2": {
+          "text": "Attention, regardez la lettre de Weber : ici on voit le pont sur le Rhin, alors qu’il demande la cathédrale. Voulez-vous échanger avec l’autre livre ?",
+          "pt": "Atenção, olhe a carta de Weber: aqui se vê a ponte sobre o Reno, enquanto ele pede a catedral. Quer trocar pelo outro livro?"
+        },
+        "B1": {
+          "text": "Un instant — d’après la lettre de Weber, vous avez choisi l’exemplaire du pont sur le Rhin, alors qu’il attend celui de la cathédrale et de sa flèche. Échangeons-le avant votre train !",
+          "pt": "Um instante — segundo a carta de Weber, você escolheu o exemplar da ponte sobre o Reno, quando ele espera o da catedral e sua torre pontuda. Vamos trocá-lo antes do seu trem!"
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Parfait ! C’est bien le livre avec la cathédrale. Voici mon billet et 19,90 € pour le train de retour !",
+          "pt": "Perfeito! É mesmo o livro com a catedral. Aqui está meu recado e 19,90 € para o trem de volta!"
+        },
+        "A2": {
+          "text": "Très bien vu : la gravure de la cathédrale ! Voici mon billet pour Weber et 19,90 € pour rentrer à Fribourg.",
+          "pt": "Muito bem observado: a gravura da catedral! Aqui está meu recado para o Weber e 19,90 € para voltar a Freiburg."
+        },
+        "B1": {
+          "text": "Parfait, c’est exactement le tirage de la cathédrale que Weber réclame ! Voici mon billet pour lui et le prix de votre retour en train vers Fribourg.",
+          "pt": "Perfeito, é exatamente a tiragem da catedral que o Weber pede! Aqui está meu recado para ele e o valor da sua volta de trem para Freiburg."
+        }
+      },
+      "returnScene": {
+        "A1": {
+          "speaker": "Herr Weber",
+          "firstTry": [
+            {
+              "text": "Wunderbar! Das ist genau das Buch mit dem Münster — sofort richtig!",
+              "pt": "Maravilha! Esse é exatamente o livro com a catedral — certo de primeira!"
+            },
+            {
+              "text": "Danke! Hier ist eine Ausgabe der Chronik des Elsass für Sie.",
+              "pt": "Obrigado! Aqui está um exemplar da Crônica da Alsácia para você."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Gut gemacht! Erst war es die Rheinbrücke, aber Sie haben das Buch bei Henri getauscht.",
+              "pt": "Muito bem! Primeiro era a ponte sobre o Reno, mas você trocou o livro com o Henri."
+            },
+            {
+              "text": "Jetzt habe ich das richtige Buch mit dem Münster! Danke!",
+              "pt": "Agora eu tenho o livro certo com a catedral! Obrigado!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Herr Weber",
+          "firstTry": [
+            {
+              "text": "Ausgezeichnet! Sie haben die Ausgabe mit dem Münster sofort gefunden und Henris Zettel mitgebracht.",
+              "pt": "Excelente! Você encontrou de imediato a edição com a catedral e trouxe o recado do Henri."
+            },
+            {
+              "text": "Unsere Ausstellung kann beginnen — vielen Dank!",
+              "pt": "Nossa exposição pode começar — muito obrigado!"
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Haha, Henri schreibt, dass Sie zuerst die Rheinbrücke gewählt haben — gut, dass Sie den Stich noch getauscht haben!",
+              "pt": "Haha, o Henri escreve que você escolheu primeiro a ponte sobre o Reno — que bom que trocou a gravura a tempo!"
+            },
+            {
+              "text": "Mit dem Münster ist die Bestellung gerettet. Danke!",
+              "pt": "Com a catedral a encomenda foi salva. Obrigado!"
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Herr Weber",
+          "firstTry": [
+            {
+              "text": "Hervorragend! Schon beim ersten Griff haben Sie den Stich des Münsters erkannt — für unsere Freiburger Ausstellung genau der richtige Druck.",
+              "pt": "Excelente! Logo na primeira tentativa você reconheceu a gravura da catedral — para nossa exposição em Freiburg é exatamente a impressão certa."
+            },
+            {
+              "text": "Nehmen Sie diesen Gedenkdruck der Chronik des Elsass als Dankeschön mit.",
+              "pt": "Leve esta edição comemorativa da Crônica da Alsácia como agradecimento."
+            }
+          ],
+          "afterSwap": [
+            {
+              "text": "Henris Notiz zeigt, dass Sie zunächst die Rheinbrücke in Händen hielten — doch durch den rechtzeitigen Tausch ist der Münster-Band sicher in Freiburg gelandet.",
+              "pt": "O bilhete do Henri mostra que primeiro você segurou a ponte sobre o Reno — mas com a troca a tempo, o volume da catedral chegou salvo a Freiburg."
+            },
+            {
+              "text": "Herzlichen Dank für Ihre Umsicht!",
+              "pt": "Muito obrigado pela sua atenção!"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "lexicon": {
+    "de": [
+      { "de": "der Brief", "pt": "a carta", "re": "Brief|Empfehlungsschreiben" },
+      { "de": "das Buch", "pt": "o livro", "re": "Buch|Bücher|Band" },
+      { "de": "die Ausgabe", "pt": "a edição", "re": "Ausgabe|Ausgaben|Druck|Drucke" },
+      { "de": "der Titel", "pt": "o título", "re": "Titel" },
+      { "de": "der Stich", "pt": "a gravura", "re": "Stich|Gravur" },
+      { "de": "die Rheinbrücke", "pt": "a ponte sobre o Reno", "re": "Rheinbrücke|Brücke" },
+      { "de": "das Münster", "pt": "a catedral", "re": "Münster|Kathedrale" },
+      { "de": "tauschen", "pt": "trocar", "re": "tauschen|getauscht|Tausch" },
+      { "de": "das Elsass", "pt": "a Alsácia", "re": "Elsass" }
+    ],
+    "fr": [
+      { "de": "la lettre", "pt": "a carta", "re": "lettre|billet|mot" },
+      { "de": "le livre", "pt": "o livro", "re": "livre|livres|exemplaire|volumes?" },
+      { "de": "le titre", "pt": "o título", "re": "titre" },
+      { "de": "la gravure", "pt": "a gravura", "re": "gravure" },
+      { "de": "le pont", "pt": "a ponte", "re": "pont" },
+      { "de": "le Rhin", "pt": "o rio Reno", "re": "Rhin|fleuve" },
+      { "de": "la cathédrale", "pt": "a catedral", "re": "cathédrale" },
+      { "de": "la flèche", "pt": "a torre pontuda (pináculo)", "re": "flèche|tour" },
+      { "de": "la rosace", "pt": "a rosácea", "re": "rosace" },
+      { "de": "échanger", "pt": "trocar", "re": "échange|échanger|Échangeons" }
+    ]
+  },
+  "actions": {
+    "inspectPrompt": {
+      "A1": { "text": "Je peux voir la gravure ?", "pt": "Posso ver a gravura?" },
+      "A2": { "text": "Puis-je voir la gravure à l’intérieur ?", "pt": "Posso ver a gravura por dentro?" },
+      "B1": { "text": "Pourriez-vous ouvrir la page de garde pour vérifier la gravure ?", "pt": "Poderia abrir a folha de rosto para verificar a gravura?" }
+    },
+    "consultClueLabel": "Consultar a carta de Herr Weber",
+    "guessChooseLabel": "Levar este exemplar",
+    "confirmChooseLabel": "Confirmar este exemplar",
+    "swapHint": "Você pode pedir para ver a gravura ou consultar a carta antes de trocar.",
+    "returnActionLabel": "Entregar o livro a Herr Weber"
+  },
+  "clueReward": {
+    "reward": { "xp": 25, "item": "carta-weber", "friend": "Herr Weber" },
+    "flags": ["weber:feito", "pista:strasbourg-livro"],
+    "alreadyRewardedIfFlag": "weber:feito"
+  },
+  "counterReward": {
+    "reward": { "xp": 15, "collect": "recado-henri", "friend": "Henri", "stat": { "cultura": 2 }, "money": 1990 },
+    "flags": ["pista:freiburg-recado-henri", "henri"],
+    "alreadyRewardedIfFlag": "pista:freiburg-recado-henri"
+  },
+  "returnReward": {
+    "reward": { "xp": 30, "item": "livro-alsacia", "friend": "Herr Weber" },
+    "flags": ["weber:entregue", "pista:weber-entregue"],
+    "alreadyRewardedIfFlag": "weber:entregue"
+  },
+  "travelPrompts": [
+    {
+      "fromCity": "freiburg",
+      "toCity": "strasbourg",
+      "when": "to-counter",
+      "replayFareIfBroke": true,
+      "title": "Encomenda literária de Herr Weber",
+      "summary": "Leve a carta de Herr Weber ao balcão do livreiro Henri, em frente à Maison Kammerzell em Strasbourg."
+    },
+    {
+      "fromCity": "strasbourg",
+      "toCity": "freiburg",
+      "when": "to-return",
+      "title": "Retorno para a Buchhandlung Weber",
+      "summary": "Entregue o exemplar da Crônica da Alsácia e o recado de Henri na estante de Herr Weber em Freiburg."
+    }
+  ]
+}

@@ -1,12 +1,16 @@
 // Geometria do mapa e utilidades de caminho, sem render (T-03).
+import { furnishings } from './ambiente.ts'
+import { buildingSolids, type Side, type Solid } from './entrada.ts'
+import { escala } from './escala.ts'
 import type { Vec } from './types.ts'
 
-export interface Box { x: number; z: number; w: number; d: number; h: number; color: string; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' }
+export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' }
 export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco'; r?: number }
 
 export interface MapData {
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number }
   ground: string
+  street?: { x: number; z: number; w: number; d: number }
   boxes: Box[]
   props: Prop[]
   /** Canaleta principal até a bifurcação. */
@@ -56,12 +60,21 @@ export function distToPath(p: Vec, pts: Vec[]) {
   return best
 }
 
-const R = 0.4 // raio do personagem
+const R = escala.adulto.raioColisao
+const walls = new WeakMap<MapData, Solid[]>()
+function walkBarriers(m: MapData) {
+  let solids = walls.get(m)
+  if (!solids) {
+    solids = [...m.boxes.flatMap(buildingSolids), ...furnishings(m)].filter(s => s.bottom < escala.adulto.altura && s.top > 0)
+    walls.set(m, solids)
+  }
+  return solids
+}
 
 function blocked(m: MapData, p: Vec) {
   const b = m.bounds
   if (p.x < b.minX + R || p.x > b.maxX - R || p.z < b.minZ + R || p.z > b.maxZ - R) return true
-  for (const o of m.boxes) {
+  for (const o of walkBarriers(m)) {
     if (Math.abs(p.x - o.x) < o.w / 2 + R && Math.abs(p.z - o.z) < o.d / 2 + R) return true
   }
   for (const o of m.props) {
@@ -83,3 +96,58 @@ export function moveToward(m: MapData, from: Vec, to: Vec, step: number): Vec {
 }
 
 export function isBlocked(m: MapData, p: Vec) { return blocked(m, p) }
+
+/**
+ * Rota pedestre para destinos explícitos (quadro/diário). Grade de 1 m, com
+ * ligações verificadas contra os mesmos obstáculos do movimento; não simula
+ * teleporte nem depende da geometria do renderizador.
+ */
+export function walkingRoute(m: MapData, from: Vec, to: Vec): Vec[] {
+  const clear = (a: Vec, b: Vec) => {
+    const n = Math.max(1, Math.ceil(dist(a, b) / 0.2))
+    for (let i = 1; i <= n; i++) {
+      const p = { x: a.x + (b.x - a.x) * i / n, z: a.z + (b.z - a.z) * i / n }
+      if (isBlocked(m, p)) return false
+    }
+    return true
+  }
+  if (clear(from, to)) return [to]
+  const key = (p: Vec) => `${p.x},${p.z}`
+  const grid = (p: Vec) => ({ x: Math.round(p.x), z: Math.round(p.z) })
+  const start = grid(from)
+  const queue: Vec[] = []
+  const previous = new Map<string, Vec>()
+  // A posição real pode estar junto à borda de um obstáculo; só conecta
+  // a pontos da grade alcançáveis por um trecho caminhável.
+  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+    const p = { x: start.x + dx, z: start.z + dz }
+    if (!clear(from, p)) continue
+    queue.push(p)
+    previous.set(key(p), from)
+  }
+  let best = from
+  for (let i = 0; i < queue.length; i++) {
+    const p = queue[i]
+    if (dist(p, to) < dist(best, to)) best = p
+    if (dist(p, to) <= 2 && clear(p, to)) { best = p; break }
+    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const next = { x: p.x + dx, z: p.z + dz }
+      if (previous.has(key(next)) || !clear(p, next)) continue
+      previous.set(key(next), p)
+      queue.push(next)
+    }
+  }
+  const path = clear(best, to) ? [to] : []
+  for (let p = best; p !== from; p = previous.get(key(p))!) path.unshift(p)
+  // Retira degraus da grade quando há linha de visão caminhável.
+  const result: Vec[] = []
+  let at = from
+  for (let i = 0; i < path.length;) {
+    let j = i
+    while (j + 1 < path.length && clear(at, path[j + 1])) j++
+    result.push(path[j])
+    at = path[j]
+    i = j + 1
+  }
+  return result
+}

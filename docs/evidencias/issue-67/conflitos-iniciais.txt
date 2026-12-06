@@ -1,0 +1,13 @@
+Ensaio inicial (merge --no-commit --no-ff; clone local, sem acesso GitHub)
+96f564685c2f230ae99d13f4f2b18b04fe2ce6f7
+ddaa08ab630bbc43c71449a69b0e84d4334ba0c4
+index.html
+src/content/rpg.ts
+src/core/game.ts
+src/core/pedagogia.ts
+src/core/validar-conteudo.ts
+src/main.ts
+src/ui/hud.ts
+src/ui/minimapa.ts
+src/ui/missao.ts
+src/ui/trem.ts

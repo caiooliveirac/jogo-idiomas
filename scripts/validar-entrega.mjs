@@ -76,6 +76,19 @@ for (const err of result.errors) {
   failures.push(`[${err.code}] ${err.scope}: ${err.message}`)
 }
 
+// Encomendas são parte do mesmo gate, inclusive quando uma nova cena entra só por JSON.
+const { ORDERS } = await import('../src/content/encomendas/index.ts')
+const { validateOrderDef } = await import('../src/core/encomendas.ts')
+const orderIds = new Set()
+for (const order of ORDERS) {
+  if (orderIds.has(order.id)) failures.push(`[order] id duplicado: ${order.id}`)
+  orderIds.add(order.id)
+  for (const error of validateOrderDef(order, { world, rpg }).errors) {
+    failures.push(`[order] ${order.id}: ${error}`)
+  }
+}
+console.log(`Encomendas validadas: ${ORDERS.length} · variantes: ${ORDERS.reduce((n, o) => n + o.variants.length, 0)}`)
+
 // 4. Integridade dos links relativos da constituição e contratos
 const constitutionDocs = ['docs/constituicao.md', 'docs/pedagogia.md', 'docs/direcao.md', 'docs/vault-patch.md', 'README.md']
 const contractsDir = join(root, 'docs/contratos')

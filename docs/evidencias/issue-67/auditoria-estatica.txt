@@ -1,0 +1,44 @@
+=== Inventário por Git (t1 e t2) ===
+110	0	docs/evidencias/issue-54/verificacao.txt
+43	3	index.html
+12	0	src/content/encomendas/index.ts
+612	0	src/content/encomendas/weber-alsacia.json
+3	0	src/content/rpg.ts
+531	0	src/core/encomendas.test.ts
+1304	0	src/core/encomendas.ts
+8	3	src/core/game.ts
+97	2	src/core/pedagogia.ts
+3	3	src/core/validar-conteudo.ts
+122	9	src/main.ts
+62	1	src/render/scene.ts
+267	0	src/ui/encomendas.test.ts
+698	0	src/ui/encomendas.ts
+18	2	src/ui/hud.ts
+6	1	src/ui/minimapa.ts
+3	1	src/ui/missao.ts
+6	3	src/ui/pedagogia-bridge.ts
+38	10	src/ui/trem.ts
+1	1	tsconfig.json
+--- t2 ---
+142	0	docs/evidencias/issue-63/verificacao.txt
+586	0	src/content/encomendas/hug-padaria.json
+3	1	src/content/encomendas/index.ts
+2	0	src/content/rpg.ts
+472	0	src/core/encomendas-hug.test.ts
+194	0	src/ui/encomendas-hug.test.ts
+--- t3 código/testes/handoff ---
+ 19 files changed, 786 insertions(+), 145 deletions(-)
+=== Pesquisa de IDs no mecanismo, UI, render e loop (sem testes/dados) ===
+git grep status=1 (1 = nenhuma ocorrência)
+=== Geometria e rota (núcleo, sem render) ===
+freiburg props 2 NPCs 3
+weber-alsacia posição {"x":24,"z":-4} caminhável true distância mínima NPC 20.11
+hug-padaria posição {"x":-8.2,"z":13.4} caminhável true distância mínima NPC 4.40
+strasbourg props 1 NPCs 1
+weber-alsacia posição {"x":-14,"z":11.5} caminhável true distância mínima NPC 20.09
+weber-alsacia destino {"x":24,"z":-4} simulação 11.80 s erro final 0.000 m fase explorar
+weber-alsacia destino {"x":-31.5,"z":5} simulação 13.50 s erro final 0.008 m fase explorar
+hug-padaria destino {"x":-8.2,"z":13.4} simulação 4.40 s erro final 0.000 m fase explorar
+hug-padaria destino {"x":-31.5,"z":5} simulação 5.50 s erro final 0.018 m fase explorar
+=== Limpeza ===
+Cópia temporária inexistente.
