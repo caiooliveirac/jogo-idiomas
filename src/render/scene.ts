@@ -12,7 +12,7 @@ import { buildingSolids, type Solid } from '../core/entrada.ts'
 import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
 import { streetCamera } from './camera.ts'
-import { ator, objeto, type Ator } from './modelo.ts'
+import { ator, objeto, ritmoNatural, type Ator } from './modelo.ts'
 import { trabalho } from '../core/trabalho.ts'
 
 /** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
@@ -452,6 +452,14 @@ export function createView(
   player.position.set(map.anchors.start.x, 0, map.anchors.start.z)
   player.rotation.y = Math.atan2(map.anchors.hug.x - player.position.x, map.anchors.hug.z - player.position.z)
   scene.add(player)
+  // Avatar do Caio (Tripo, esqueleto Mixamo) com os clipes da Frau Hug; o boneco segue por baixo
+  // ditando posição, câmera e medidas, só fica invisível quando o modelo chega.
+  let avatar: Ator | null = null
+  void ator('heroi_ele', escala.adulto.altura, undefined, 'frau_hug').then(a => {
+    if (!a) return
+    avatar = a; scene.add(a.root)
+    player.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+  })
   // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
   const npcs = city.npcs.map(n => {
     const actor = person(n.color, n.scale ?? 1, n.apron)
@@ -542,7 +550,17 @@ export function createView(
       const tune = g.city.tuning[s.level]
       for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
       // jogador
+      const antes = player.position.clone()
       updatePlayer(hero, rig, s.player, !!s.target, dt)
+      if (avatar) {
+        const v = player.position.distanceTo(antes) / Math.max(dt, 1e-3)
+        avatar.root.position.copy(player.position); avatar.root.rotation.y = player.rotation.y
+        avatar.root.visible = player.visible
+        if (v > 2.7) avatar.gesto('Run', THREE.MathUtils.clamp(v / ritmoNatural.Run, 0.8, 1.6))
+        else if (v > 0.2) avatar.gesto('Walk', THREE.MathUtils.clamp(v / ritmoNatural.Walk, 0.6, 1.5))
+        else avatar.gesto('Idle')
+        avatar.update(dt)
+      }
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()
       lena.position.set(s.lena.x, 0, s.lena.z)
@@ -577,7 +595,7 @@ export function createView(
         virar(n.mesh, alvo, dt, talking ? 6 : 9)
         if (n.ator) {
           if (talking) n.ator.gesto(n.conversa < 1.6 ? 'Wave' : 'Interact')
-          else if (andando) n.ator.gesto('Walk', THREE.MathUtils.clamp(w.velocidade / 1.0, 0.7, 1.4))
+          else if (andando) n.ator.gesto('Walk', THREE.MathUtils.clamp(w.velocidade / ritmoNatural.Walk, 0.6, 1.4))
           else n.ator.gesto('Idle')
           n.ator.update(dt)
         } else {

@@ -43,7 +43,10 @@ export async function objeto(nome: string, tamanho: number): Promise<THREE.Group
   return wrap
 }
 
-export type Gesto = 'Idle' | 'Walk' | 'Wave' | 'Interact'
+export type Gesto = 'Idle' | 'Walk' | 'Run' | 'Wave' | 'Interact'
+
+/** Velocidade (m/s) em que cada clipe do Meshy assenta o pé sem patinar, medida no modelo de 1,6–1,7 m. */
+export const ritmoNatural = { Walk: 1.3, Run: 3.0 }
 
 export interface Ator {
   root: THREE.Group
@@ -54,9 +57,11 @@ export interface Ator {
 }
 
 /** Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz. */
-export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }): Promise<Ator | null> {
-  const g = await carregar(nome)
+export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe?: string): Promise<Ator | null> {
+  // Esqueletos Mixamo (Meshy, Tripo) aceitam os mesmos clipes: um modelo sem animação pega os de outro.
+  const [g, fonte] = await Promise.all([carregar(nome), clipsDe ? carregar(clipsDe) : null])
   if (!g) return null
+  const clips = fonte?.animations ?? g.animations
   const o = SkeletonUtils.clone(g.scene)
   prepara(o)
   o.updateMatrixWorld(true)
@@ -85,16 +90,22 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     }
   }
 
+  let hips: THREE.Bone | undefined
+  o.traverse(x => { if (!hips && (x as THREE.Bone).isBone && /Hips$/.test(x.name)) hips = x as THREE.Bone })
   const mixer = new THREE.AnimationMixer(o)
   const acoes = new Map<string, THREE.AnimationAction>()
-  for (const clip of g.animations) {
+  for (const clip of clips) {
     const nomeClip = clip.name.split('|').pop()!
     // sem deslocamento da raiz: quem anda é o jogo, o clipe só mexe o corpo (sem patinar nem escapar)
     const c = clip.clone()
     c.tracks = c.tracks.map(t => {
       if (!/Hips\.position$/.test(t.name)) return t
-      const v = t.values.slice()
-      for (let i = 0; i < v.length; i += 3) v[i + 2] = v[2]
+      // O clipe pode vir de outro modelo (outra escala de esqueleto): o quadril parte da pose de
+      // repouso deste e só herda a oscilação, na proporção da altura do quadril. Frente travada.
+      const v = t.values.slice(), x0 = v[0], y0 = v[1]
+      const rest = hips?.position ?? new THREE.Vector3(x0, y0, v[2])
+      const k = y0 ? rest.y / y0 : 1
+      for (let i = 0; i < v.length; i += 3) { v[i] = rest.x + (v[i] - x0) * k; v[i + 1] = rest.y + (v[i + 1] - y0) * k; v[i + 2] = rest.z }
       return new THREE.VectorKeyframeTrack(t.name, Array.from(t.times), Array.from(v))
     })
     const a = mixer.clipAction(c)
