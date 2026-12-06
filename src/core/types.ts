@@ -71,6 +71,8 @@ export interface NpcDef {
   scale?: number
   /** Anda de um lado para o outro trabalhando (ex.: arrumando pães). */
   work?: boolean
+  /** Modelo pintado em public/modelos/<modelo>.glb; sem ele (ou até carregar) fica o boneco simples. */
+  modelo?: string
 }
 
 export interface LevelTuning {
