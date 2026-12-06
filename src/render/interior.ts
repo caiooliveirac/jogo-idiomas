@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { comportamento, sementeDe, type Comportamento, type Gesto } from '../core/comportamento.ts'
 import { sideAngle, type Side, type Solid } from '../core/entrada.ts'
 import { escala } from '../core/escala.ts'
-import { trabalho } from '../core/trabalho.ts'
+import { rotina, trabalho } from '../core/trabalho.ts'
 import type { NpcDef, Vec } from '../core/types.ts'
 import { elenco, type Papel } from '../content/elenco.ts'
 import { animador, type Animar } from './animador.ts'
@@ -61,7 +61,16 @@ export interface InteriorFixture {
   collides?: boolean
 }
 
-export interface InteriorNpcDef extends NpcDef {
+export interface InteriorNpcWorkConfig {
+  axis: 'x' | 'z'
+  span?: number
+  places?: { negative: string; positive: string }
+  facingNegative?: number
+  facingPositive?: number
+}
+
+export interface InteriorNpcDef extends Omit<NpcDef, 'work'> {
+  work?: boolean | InteriorNpcWorkConfig
   facing?: number
 }
 
@@ -278,7 +287,7 @@ export function resolveInteriorTheme(def: InteriorDef): InteriorTheme {
         : 'padaria'
   const base = INTERIOR_THEMES[presetKey]
   if (!rec) return { ...base }
-  const floorPatternRaw = asString(rec.floorPattern) ?? asString(rec.piso) ?? asString(rec.floor)
+  const floorPatternRaw = asString(rec.floorPattern) ?? asString(rec.floorStyle) ?? asString(rec.piso) ?? asString(rec.floor)
   const floorPattern: FloorPattern =
     floorPatternRaw === 'madeira' || floorPatternRaw === 'ladrilho' ? floorPatternRaw : base.floorPattern
   return {
@@ -290,10 +299,16 @@ export function resolveInteriorTheme(def: InteriorDef): InteriorTheme {
     wallColor: asString(rec.wallColor) ?? asString(rec.parede) ?? asString(rec.wall) ?? base.wallColor,
     ceilingColor: asString(rec.ceilingColor) ?? asString(rec.teto) ?? asString(rec.ceiling) ?? base.ceilingColor,
     woodColor: asString(rec.woodColor) ?? asString(rec.madeira) ?? asString(rec.wood) ?? base.woodColor,
-    background: asString(rec.background) ?? asString(rec.fundo) ?? base.background,
-    fogColor: asString(rec.fogColor) ?? asString(rec.neblina) ?? asString(rec.fog) ?? base.fogColor,
+    background: asString(rec.background) ?? asString(rec.backdropHex) ?? asString(rec.fundo) ?? base.background,
+    fogColor: asString(rec.fogColor) ?? asString(rec.backdropHex) ?? asString(rec.neblina) ?? asString(rec.fog) ?? base.fogColor,
+    ambientSky: asString(rec.ambientSky) ?? asString(rec.ambientHex) ?? base.ambientSky,
+    lampColor: asString(rec.lampColor) ?? asString(rec.keyHex) ?? base.lampColor,
     cameraDistance: asNumber(rec.cameraDistance) ?? asNumber(rec.distancia) ?? base.cameraDistance,
-    cameraPortraitDistance: asNumber(rec.cameraPortraitDistance) ?? asNumber(rec.distanciaRetrato) ?? base.cameraPortraitDistance,
+    cameraPortraitDistance:
+      asNumber(rec.cameraPortraitDistance)
+      ?? asNumber(rec.cameraDistancePortrait)
+      ?? asNumber(rec.distanciaRetrato)
+      ?? base.cameraPortraitDistance,
   }
 }
 
@@ -1270,30 +1285,47 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
       const n = runtime.def
       const talking = ctx.phase === 'dialogo' && ctx.talking === n.id
       if (n.work) {
+        const workCfg = typeof n.work === 'object' ? n.work : null
         const w = trabalho(n.at, ctx.hugWork)
-        const delta = Math.hypot(w.pos.x - runtime.group.position.x, w.pos.z - runtime.group.position.z)
-        runtime.group.position.set(w.pos.x, 0, w.pos.z)
-        const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
-        const atShelf = shelfLeft ? w.pos.x < n.at.x : w.pos.x > n.at.x
-        const lugar = atShelf ? 'estante' : 'balcao'
+        const scale = workCfg?.span && Number.isFinite(workCfg.span) && workCfg.span > 0
+          ? workCfg.span / rotina.meiaVolta
+          : 1
+        const offset = (w.pos.x - n.at.x) * scale
+        const wx = workCfg?.axis === 'z' ? n.at.x : n.at.x + offset
+        const wz = workCfg?.axis === 'z' ? n.at.z + offset : n.at.z
+        const velocidade = w.velocidade * scale
+        const delta = Math.hypot(wx - runtime.group.position.x, wz - runtime.group.position.z)
+        runtime.group.position.set(wx, 0, wz)
+        const andando = !talking && w.sentido !== 0 && velocidade > 0.12
+        const atNegative = offset < 0
+        const atShelf = workCfg?.places
+          ? (atNegative ? workCfg.places.negative === 'estante' : workCfg.places.positive === 'estante')
+          : (shelfLeft ? offset < 0 : offset > 0)
+        const lugar = workCfg?.places
+          ? (atNegative ? workCfg.places.negative : workCfg.places.positive)
+          : (atShelf ? 'estante' : 'balcao')
         let alvo: number
         if (talking) {
-          alvo = Math.atan2(ctx.player.x - w.pos.x, ctx.player.z - w.pos.z)
+          alvo = Math.atan2(ctx.player.x - wx, ctx.player.z - wz)
         } else if (andando) {
-          alvo = Math.atan2(w.sentido, 0)
+          alvo = workCfg?.axis === 'z' ? Math.atan2(0, w.sentido) : Math.atan2(w.sentido, 0)
+        } else if (workCfg && atNegative && workCfg.facingNegative !== undefined) {
+          alvo = workCfg.facingNegative
+        } else if (workCfg && !atNegative && workCfg.facingPositive !== undefined) {
+          alvo = workCfg.facingPositive
         } else if (atShelf && shelfFixture) {
-          alvo = Math.atan2(shelfFixture.solid.x - w.pos.x, shelfFixture.solid.z - w.pos.z)
+          alvo = Math.atan2(shelfFixture.solid.x - wx, shelfFixture.solid.z - wz)
         } else if (counterFixture) {
-          alvo = Math.atan2(counterFixture.solid.x - w.pos.x, counterFixture.solid.z - w.pos.z)
+          alvo = Math.atan2(counterFixture.solid.x - wx, counterFixture.solid.z - wz)
         } else {
           alvo = defaultFacing
         }
         virar(runtime.group, alvo, dt, talking ? 6 : 9)
-        const distPlayer = Math.hypot(ctx.player.x - w.pos.x, ctx.player.z - w.pos.z)
+        const distPlayer = Math.hypot(ctx.player.x - wx, ctx.player.z - wz)
         if (runtime.mente) {
           const dec = runtime.mente.decidir({
             t: ctx.t,
-            velocidade: andando ? w.velocidade : 0,
+            velocidade: andando ? velocidade : 0,
             conversando: talking,
             distJogador: distPlayer,
             lugar,
@@ -1301,10 +1333,10 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
           runtime.lastGesto = dec.gesto
           runtime.lastLugar = lugar
           if (!talking && !andando && dec.gesto === 'acenar') {
-            virar(runtime.group, Math.atan2(ctx.player.x - w.pos.x, ctx.player.z - w.pos.z), dt, 6)
+            virar(runtime.group, Math.atan2(ctx.player.x - wx, ctx.player.z - wz), dt, 6)
           }
           if (runtime.ator && runtime.animar) {
-            runtime.animar(dec.gesto, w.velocidade)
+            runtime.animar(dec.gesto, velocidade)
             runtime.ator.update(dt)
           }
         }
@@ -1525,12 +1557,27 @@ function normalizeFixture(raw: unknown, idx: number): InteriorFixture | null {
     kind,
     label: asString(raw.label) ?? asString(raw.title),
     solid,
-    facing: asNumber(raw.facing) ?? asSide(raw.facing),
+    facing: asNumber(raw.facing) ?? asSide(raw.facing) ?? asNumber(raw.rotationY),
     stock,
     vitrine: typeof raw.vitrine === 'boolean' ? raw.vitrine : typeof raw.glass === 'boolean' ? raw.glass : undefined,
-    text: asString(raw.text) ?? asString(raw.caption) ?? asString(raw.label),
+    text: asString(raw.text) ?? asString(raw.caption) ?? asString(raw.sign) ?? asString(raw.label),
     color: asString(raw.color),
-    collides: typeof raw.collides === 'boolean' ? raw.collides : undefined,
+    collides: typeof raw.collides === 'boolean' ? raw.collides : typeof raw.solid === 'boolean' ? raw.solid : undefined,
+  }
+}
+
+function normalizeNpcWork(raw: unknown): boolean | InteriorNpcWorkConfig | undefined {
+  if (typeof raw === 'boolean') return raw
+  if (!isRecord(raw)) return undefined
+  const placesRaw = isRecord(raw.places) ? raw.places : undefined
+  const neg = asString(placesRaw?.negative)
+  const pos = asString(placesRaw?.positive)
+  return {
+    axis: raw.axis === 'z' ? 'z' : 'x',
+    span: asNumber(raw.span),
+    places: neg && pos ? { negative: neg, positive: pos } : undefined,
+    facingNegative: asNumber(raw.facingNegative),
+    facingPositive: asNumber(raw.facingPositive),
   }
 }
 
@@ -1547,7 +1594,7 @@ function normalizeNpc(raw: unknown, idx: number): InteriorNpcDef | null {
     color: asString(raw.color) ?? '#6b5a4e',
     apron: asString(raw.apron),
     scale: asNumber(raw.scale),
-    work: typeof raw.work === 'boolean' ? raw.work : undefined,
+    work: normalizeNpcWork(raw.work),
     modelo: asString(raw.modelo),
     facing: asNumber(raw.facing),
   }
@@ -1568,7 +1615,7 @@ export function normalizeInteriorDef(raw: unknown): InteriorDef | null {
   const d = asNumber(raw.d) ?? asNumber(raw.depth) ?? asNumber(size?.d) ?? asNumber(size?.depth)
   const h = asNumber(raw.h) ?? asNumber(raw.height) ?? asNumber(raw.ceilingY) ?? asNumber(raw.ceiling) ?? asNumber(size?.h) ?? asNumber(size?.height) ?? asNumber(size?.ceiling)
   const exitRaw = isRecord(raw.exit) ? raw.exit : isRecord(raw.door) ? raw.door : undefined
-  const exitSide = asSide(exitRaw?.side) ?? asSide(raw.exitSide) ?? 'south'
+  const exitSide = asSide(exitRaw?.side) ?? asSide(exitRaw?.facing) ?? asSide(raw.exitSide) ?? 'south'
   const bMinX = bounds ? bounds.minX : -(w ?? 6.8) / 2
   const bMaxX = bounds ? bounds.maxX : (w ?? 6.8) / 2
   const bMinZ = bounds ? bounds.minZ : -(d ?? 5.6) / 2
@@ -1584,17 +1631,17 @@ export function normalizeInteriorDef(raw: unknown): InteriorDef | null {
   const entrance: InteriorEntrance | undefined = entranceAt
     ? {
         at: entranceAt,
-        side: asSide(entranceRaw?.side) ?? asSide(raw.entranceSide),
+        side: asSide(entranceRaw?.side) ?? asSide(entranceRaw?.facing) ?? asSide(raw.entranceSide),
         label: asString(entranceRaw?.label) ?? asString(raw.name) ?? asString(raw.label),
-        sign: asString(entranceRaw?.sign) ?? asString(raw.sign) ?? asString(raw.name),
+        sign: asString(entranceRaw?.sign) ?? asString(entranceRaw?.plaque) ?? asString(raw.sign) ?? asString(raw.name),
         returnAt: asVec(entranceRaw?.returnAt) ?? asVec(raw.returnAt) ?? entranceAt,
         returnHeading: asNumber(entranceRaw?.returnHeading) ?? asNumber(raw.returnHeading),
         buildingName: asString(entranceRaw?.buildingName) ?? asString(raw.buildingName) ?? asString(raw.building),
       }
     : undefined
 
-  const spawn = asVec(raw.spawn) ?? asVec(raw.spawnPos) ?? {
-    x: (bMinX + bMaxX) / 2,
+  const spawn = asVec(raw.spawn) ?? asVec(raw.spawnPos) ?? asVec(exitRaw?.spawnAt) ?? asVec(exitRaw?.spawn) ?? {
+    x: exitSide === 'west' ? bMinX + 1.25 : exitSide === 'east' ? bMaxX - 1.25 : (bMinX + bMaxX) / 2,
     z: exitSide === 'south' ? bMaxZ - 1.25 : exitSide === 'north' ? bMinZ + 1.25 : (bMinZ + bMaxZ) / 2,
   }
   const fixturesRaw = Array.isArray(raw.fixtures) ? raw.fixtures : Array.isArray(raw.furniture) ? raw.furniture : []
@@ -1610,7 +1657,7 @@ export function normalizeInteriorDef(raw: unknown): InteriorDef | null {
     wallThickness: asNumber(raw.wallThickness),
     theme: typeof raw.theme === 'string' || isRecord(raw.theme) ? (raw.theme as InteriorDef['theme']) : undefined,
     spawn,
-    spawnHeading: asNumber(raw.spawnHeading) ?? inwardAngle(exitSide),
+    spawnHeading: asNumber(raw.spawnHeading) ?? asNumber(exitRaw?.spawnHeading) ?? inwardAngle(exitSide),
     exit: {
       at: exitAt,
       side: exitSide,

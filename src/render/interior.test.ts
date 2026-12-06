@@ -1,10 +1,17 @@
 // Testes sem navegador (Node/Vitest) do kit 3D reutilizável de interiores,
 // câmera interna, isolamento rua ↔ interior, carregamento sob demanda e gestos de NPCs.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
 import { elenco } from '../content/elenco.ts'
+import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { antiquarioWeberInterior, padariaHugInterior } from '../content/interiores.ts'
+import { rpg } from '../content/rpg.ts'
 import { escala } from '../core/escala.ts'
+import { newGame } from '../core/game.ts'
+import { enterInterior, exitApproachPoint, exitInterior, interiorNpcPosition } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
 import { streetCamera } from './camera.ts'
 import {
@@ -742,5 +749,181 @@ describe('escala, câmera interna, teto, colisões e orçamento enxuto (desktop 
     expect(vaoSize.z).toBeCloseTo(escala.porta.largura, 2)
     expect(vaoSize.y).toBeCloseTo(escala.porta.altura, 2)
     sc.dispose()
+  })
+})
+
+describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena', () => {
+  it('extrai padaria-hug e antiquario-weber reais de freiburgMapa com portas, spawns, temas e rotina da Frau Hug sincronizados', async () => {
+    const defs = extractMapInteriors(freiburgMapa)
+    expect(defs.map(d => d.id)).toEqual(['padaria-hug', 'antiquario-weber'])
+
+    const [padariaDef, weberDef] = defs
+
+    // 1. Alinhamento fiel de porta, spawn, heading, tema e entrada na rua
+    expect(padariaDef.exit.side).toBe('north')
+    expect(padariaDef.exit.at).toEqual(padariaHugInterior.exit.at)
+    expect(padariaDef.spawn).toEqual(padariaHugInterior.exit.spawnAt)
+    expect(padariaDef.spawnHeading).toBeCloseTo(padariaHugInterior.exit.spawnHeading, 5)
+    expect(padariaDef.entrance?.side).toBe('north')
+    expect(padariaDef.entrance?.at).toEqual(padariaHugInterior.portal.at)
+    expect(padariaDef.fixtures.find(f => f.id === 'quadro-dia')?.collides).toBe(false)
+    expect(padariaDef.npcs[0].work).toBeTruthy()
+
+    expect(weberDef.exit.side).toBe('west')
+    expect(weberDef.exit.at).toEqual(antiquarioWeberInterior.exit.at)
+    expect(weberDef.spawn).toEqual(antiquarioWeberInterior.exit.spawnAt)
+    expect(weberDef.spawnHeading).toBeCloseTo(antiquarioWeberInterior.exit.spawnHeading, 5)
+    expect(weberDef.entrance?.side).toBe('west')
+    expect(weberDef.entrance?.sign).toBe('Antiquariat Weber')
+    expect(weberDef.entrance?.at).toEqual(antiquarioWeberInterior.portal.at)
+    expect(weberDef.npcs[0].work).toBeUndefined()
+
+    // 2. Marcadores de entrada reais na praça (vestíbulo na padaria; placa voltada a oeste no antiquário)
+    const hugMarker = interiorEntranceMarker(padariaDef, freiburgMapa)!
+    const weberMarker = interiorEntranceMarker(weberDef, freiburgMapa)!
+    expect(hugMarker.getObjectByName('entrance-sign')).toBeUndefined()
+    expect(weberMarker.getObjectByName('entrance-sign')).toBeDefined()
+    expect(weberMarker.rotation.y).toBeCloseTo(-Math.PI / 2, 5)
+
+    // 3. Construção 3D real: portas, balcões, paletas e sincronia da rotina da Frau Hug com o núcleo
+    const deps = makeFakeDeps()
+    const padaria = buildInteriorScene(padariaDef, { loadModel: deps.loadModel, loadActor: deps.loadActor })
+    const weber = buildInteriorScene(weberDef, { loadModel: deps.loadModel, loadActor: deps.loadActor })
+    await Promise.all([padaria.ready(), weber.ready()])
+
+    expect(padaria.theme.floorPattern).toBe('ladrilho')
+    expect(padaria.theme.background).toBe(padariaHugInterior.theme.backdropHex)
+    expect(padaria.theme.cameraDistance).toBeCloseTo(padariaHugInterior.theme.cameraDistance, 4)
+    expect(padaria.theme.cameraPortraitDistance).toBeCloseTo(padariaHugInterior.theme.cameraDistancePortrait, 4)
+
+    expect(weber.theme.floorPattern).toBe('madeira')
+    expect(weber.theme.background).toBe(antiquarioWeberInterior.theme.backdropHex)
+    expect(weber.theme.cameraDistance).toBeCloseTo(antiquarioWeberInterior.theme.cameraDistance, 4)
+    expect(weber.theme.cameraPortraitDistance).toBeCloseTo(antiquarioWeberInterior.theme.cameraDistancePortrait, 4)
+
+    // Dimensões reais dos vãos das portas (parede norte na padaria, parede oeste no antiquário)
+    const padariaVao = padaria.references.portaVao.getSize(new THREE.Vector3())
+    expect(padariaVao.x).toBeCloseTo(escala.porta.largura, 2)
+    expect(padariaVao.y).toBeCloseTo(escala.porta.altura, 2)
+    expect(padaria.references.balcao.max.y).toBeCloseTo(escala.mobiliario.balcao, 2)
+
+    const weberVao = weber.references.portaVao.getSize(new THREE.Vector3())
+    expect(weberVao.z).toBeCloseTo(escala.porta.largura, 2)
+    expect(weberVao.y).toBeCloseTo(escala.porta.altura, 2)
+    expect(weber.references.balcao.max.y).toBeCloseTo(escala.mobiliario.balcao, 2)
+
+    // Posição 3D e gestos da Frau Hug sincronizados com `interiorNpcPosition` do núcleo
+    const hugCore = padariaHugInterior.npcs[0]
+    const hugRender = padaria.npcs[0]
+    expect(hugRender.ator).not.toBeNull()
+    const lugares = new Set<string>()
+    const gestosEstante = new Set<string>()
+    const gestosBalcao = new Set<string>()
+    for (let i = 0; i < 600; i++) {
+      const t = i / 10
+      padaria.update({ t, hugWork: t, player: { x: 0, z: -2.8 }, phase: 'explorar', talking: null }, 0.1)
+      const expected = interiorNpcPosition(hugCore, t)
+      expect(hugRender.group.position.x).toBeCloseTo(expected.pos.x, 4)
+      expect(hugRender.group.position.z).toBeCloseTo(expected.pos.z, 4)
+      if (hugRender.lastLugar) lugares.add(hugRender.lastLugar)
+      if (hugRender.lastLugar === 'estante' && hugRender.lastGesto) gestosEstante.add(hugRender.lastGesto)
+      if (hugRender.lastLugar === 'balcao' && hugRender.lastGesto) gestosBalcao.add(hugRender.lastGesto)
+    }
+    expect(lugares.has('estante')).toBe(true)
+    expect(lugares.has('balcao')).toBe(true)
+    expect(gestosEstante.has('arrumar')).toBe(true)
+    expect([...gestosBalcao].some(g => g === 'cobrar' || g === 'ocioso' || g === 'cintura')).toBe(true)
+
+    padaria.dispose()
+    weber.dispose()
+  })
+
+  it('circuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg', () => {
+    const defs = extractMapInteriors(freiburgMapa)
+    const [padariaDef, weberDef] = defs
+
+    const padariaRoute: Vec[] = [
+      padariaHugInterior.exit.spawnAt,
+      padariaHugInterior.fixtures.find(f => f.id === 'vitrine-encomendas')!.interactAt!,
+      { x: 0.2, z: -0.65 }, // frente ao balcão da Frau Hug
+      padariaHugInterior.fixtures.find(f => f.id === 'quadro-dia')!.interactAt!,
+      { x: 2.8, z: 0.2 }, // corredor leste contornando o balcão até o forno
+      padariaHugInterior.fixtures.find(f => f.id === 'forno-padaria')!.interactAt!,
+      { x: 2.8, z: -0.9 },
+      exitApproachPoint(padariaHugInterior),
+    ]
+    const weberRoute: Vec[] = [
+      antiquarioWeberInterior.exit.spawnAt,
+      antiquarioWeberInterior.fixtures.find(f => f.id === 'vitrine-gravuras')!.interactAt!,
+      antiquarioWeberInterior.fixtures.find(f => f.id === 'balcao-weber')!.interactAt!,
+      antiquarioWeberInterior.fixtures.find(f => f.id === 'livro-registros')!.interactAt!,
+      exitApproachPoint(antiquarioWeberInterior),
+    ]
+
+    for (const [def, route] of [[padariaDef, padariaRoute], [weberDef, weberRoute]] as const) {
+      for (const [w, h] of [[1280, 720], [390, 844]] as const) {
+        const res = simulateInteriorCircuit(def, route, w, h)
+        expect(res.outOfBounds, `real ${def.id} ${w}×${h} outOfBounds`).toBe(false)
+        expect(res.hitCeiling, `real ${def.id} ${w}×${h} hitCeiling`).toBe(false)
+        expect(res.blocked, `real ${def.id} ${w}×${h} blocked`).toBe(false)
+        expect(res.maxHidden, `real ${def.id} ${w}×${h} maxHidden`).toBeLessThanOrEqual(escala.limites.invisivelS[1])
+        expect(res.maxCamStep, `real ${def.id} ${w}×${h} maxCamStep`).toBeLessThanOrEqual(escala.limites.passoCameraM[1])
+        expect(res.maxCamTurn, `real ${def.id} ${w}×${h} maxCamTurn`).toBeLessThanOrEqual(escala.limites.giroCameraRad[1])
+      }
+    }
+
+    // Integração ponta a ponta com `Game` real (`enterInterior` / `exitInterior`)
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+    const scene = new THREE.Scene()
+    const streetRoot = new THREE.Group()
+    scene.add(streetRoot)
+    const streetBg = new THREE.Color('#b8d4dc')
+    const streetFog = new THREE.Fog('#cdd9d4', 70, 130)
+    const player = person('#386d88').mesh
+    scene.add(player)
+    const bridge = createSpaceBridge({
+      scene,
+      streetRoot,
+      streetRig: streetCamera(freiburgMapa),
+      streetBg,
+      streetFog,
+      streetBuildings: [],
+      streetBounds: freiburgMapa.bounds,
+      interiorDefs: defs,
+      initialReturnHeading: 0,
+      deps: { loadModel: async () => null, loadActor: async () => null },
+    })
+
+    expect(enterInterior(g, 'padaria-hug')).not.toBeNull()
+    const inHug = bridge.sync(g.state, g.state.player, 16 / 9, player)
+    expect(inHug.switched).toBe(true)
+    expect(inHug.entry?.id).toBe('padaria-hug')
+    expect(streetRoot.visible).toBe(false)
+    expect(player.rotation.y).toBeCloseTo(padariaHugInterior.exit.spawnHeading, 5)
+    expect(exitInterior(g)).not.toBeNull()
+    const backFromHug = bridge.sync(g.state, g.state.player, 16 / 9, player)
+    expect(backFromHug.switched).toBe(true)
+    expect(backFromHug.entry).toBeNull()
+    expect(streetRoot.visible).toBe(true)
+    expect(player.rotation.y).toBeCloseTo(padariaHugInterior.portal.returnHeading, 5)
+
+    expect(enterInterior(g, 'antiquario-weber')).not.toBeNull()
+    const inWeber = bridge.sync(g.state, g.state.player, 16 / 9, player)
+    expect(inWeber.switched).toBe(true)
+    expect(inWeber.entry?.id).toBe('antiquario-weber')
+    expect(player.rotation.y).toBeCloseTo(antiquarioWeberInterior.exit.spawnHeading, 5)
+    expect(exitInterior(g)).not.toBeNull()
+    const backFromWeber = bridge.sync(g.state, g.state.player, 16 / 9, player)
+    expect(backFromWeber.entry).toBeNull()
+    expect(streetRoot.visible).toBe(true)
+    expect(player.rotation.y).toBeCloseTo(antiquarioWeberInterior.portal.returnHeading, 5)
+
+    bridge.dispose()
+  })
+
+  it('mantém todos os elementos da rua (incluindo Bächle, canais, barracas e enfeites) isolados dentro de streetRoot', () => {
+    const sceneSrc = readFileSync(join(process.cwd(), 'src/render/scene.ts'), 'utf8')
+    const directAdds = [...sceneSrc.matchAll(/\bscene\.add\(([^)]+)\)/g)].map(m => m[1].trim())
+    expect(directAdds.sort()).toEqual(['a.root', 'player', 'ring', 'streetRoot'])
   })
 })
