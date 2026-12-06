@@ -87,7 +87,7 @@ function cenas(n: Level): Dialog {
       {
         de: por('Es ist aus Stein!', 'Das Krokodil ist aus Stein!', 'Moment mal, das Krokodil ist ja aus Stein!'),
         pt: por('É de pedra!', 'O crocodilo é de pedra!', 'Espera aí, o crocodilo é de pedra!'), ok: true,
-        producoes: ['Es ist aus Stein.', 'Das ist ein Stein.', 'Das Krokodil ist nicht echt.', 'Es ist nicht echt!'],
+        producoes: ['Es ist aus Stein.', 'Das ist ein Stein.', 'Das Krokodil ist nicht echt.', 'Es ist nicht echt!', 'Es ist aus Stein, nicht füttern!', 'Man darf es nicht füttern!'],
         set: ['kroko:gesehen'], effect: 'fechar', reward: { xp: 15, stat: { cultura: 1 } }, rewardOnce: 'kroko:gesehen:xp',
         reply: [diz('kind', {
           A1: ['Stimmt! Aber nicht füttern, okay?', 'É verdade! Mas não dá comida, tá?'],
@@ -125,7 +125,7 @@ function cenas(n: Level): Dialog {
       {
         de: por('Durch das Martinstor, dann am Kanal.', 'Gehen Sie durch das Martinstor, dann zum Kanal.', 'Gehen Sie durch das Martinstor und dann am Kanal entlang, bis zum Schild.'),
         pt: por('Pelo Martinstor, depois no canal.', 'Passe pelo Martinstor, depois vá até o canal.', 'Passe pelo Martinstor e depois siga o canal até a placa.'), ok: true,
-        producoes: ['Durch das Martinstor.', 'Hinter dem Martinstor, im Kanal.', 'Gehen Sie zum Martinstor, dann zum Kanal.', 'Am Kanal, hinter dem Martinstor.'],
+        producoes: ['Durch das Martinstor.', 'Hinter dem Martinstor, im Kanal.', 'Gehen Sie zum Martinstor, dann zum Kanal.', 'Am Kanal, hinter dem Martinstor.', 'Hinter dem Martinstor, aber nicht füttern!', 'Am Kanal, bitte nicht füttern!'],
         set: ['kroko:weg'], effect: 'fechar', reward: { xp: 15, stat: { fala: 1 } }, rewardOnce: 'kroko:weg:xp',
         reply: [diz('passant', {
           A1: ['Danke! Ich suche das Schild. Und nicht füttern, ja?', 'Obrigado! Vou procurar a placa. E não dar comida, né?'],
