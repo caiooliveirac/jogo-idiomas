@@ -17,7 +17,7 @@ Carregue no início da sessão **só** o(s) contrato(s) pertinente(s):
 | [`docs/contratos/npc-knowledge.md`](contratos/npc-knowledge.md) | #5 (`#7`) | Base canônica multilíngue, NPCs fora de missão, FAQ flutuante, encaminhamentos |
 | [`docs/contratos/mundo-cidade.md`](contratos/mundo-cidade.md) | #9 (`#8`) | Cidade = pacote, Freiburg → Strasbourg → Japão/China, 25 idiomas, densidade e FPS |
 | [`docs/contratos/agenda-recompensas.md`](contratos/agenda-recompensas.md) | #4, #6, #7 | Profissões reais, viagem por pista, agenda viva sem punir ausência, inventário funcional |
-| [`docs/contratos/pipeline-conteudo.md`](contratos/pipeline-conteudo.md) | #8, #10, #11 | Pesquisa + teste "fluente jogaria?", IA offline, zero API paga, `sem-merge` e aprovação |
+| [`docs/contratos/pipeline-conteudo.md`](contratos/pipeline-conteudo.md) | #8, #10, #11 | Pesquisa + teste "fluente jogaria?", IA offline, zero API paga, check verde → produção automática |
 
 ## 3. Matriz de reconciliação (`#1`, `#4`, `#7`, `#8`, PR `#12`, `main`)
 Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14` (com adendos pós-fechamento da `#4`) e testes do repo. Comentários externos do GitHub, vault `~/Idiomas/Idiomas` e legado `idiomas` são inacessíveis neste servidor.
@@ -44,4 +44,4 @@ Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14`
 ## 5. Prestação de contas dos agentes
 - Todo PR/entrega cita **qual princípio/contrato aplicou + evidência observável** (comando, teste, número ou percurso — nunca só "li o texto").
 - **Prova no jogo:** listar no resumo o que exige validação humana no preview (teste "fluente jogaria?", FPS 4/8/12 no celular, diversão, ergonomia e arte).
-- PRs respeitam `sem-merge`; `jogo-publicar` só após aprovação deliberada. Sem vault local, atualizar [`docs/vault-patch.md`](vault-patch.md) sem alegar sincronizado.
+- Check verde → merge na `main` → produção automática (decisão do Caio, 06/12/2026; `AGENTS.md`). Sem vault local, atualizar [`docs/vault-patch.md`](vault-patch.md) sem alegar sincronizado.

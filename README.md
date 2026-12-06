@@ -16,7 +16,7 @@ npm run validar   # valida quests, cidades, modalidades, áudio/custos, links e 
 npm run build
 npm run smoke     # Chromium headless, desktop + celular, robô até o fim
 npm run video     # grava videos/desktop.webm e videos/celular.webm (só marcos visuais)
-deploy/publish.sh # publica origin/main em idiomas.mnrs.com.br/jogo/ (só após aprovação)
+deploy/auto-publicar.sh # magalu publica a main sozinho a cada 2 min (AGENTS.md)
 ```
 
 Estrutura: `src/core` (lógica pura), `src/render` (Three.js em terceira pessoa), `src/ui` (HTML), `src/content/<cidade>*.ts` (só dados), `public/voz` (mp3 pré-gravados + manifesto).
