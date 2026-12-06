@@ -138,7 +138,7 @@ export const elenco = {
   },
   mia: {
     // Mia Hoffmann, 8 anos, do barquinho no Bächle (T-17).
-    modelo: 'mia',
+    modelo: 'mia_diorama',
     jeito: 'crianca',
     altura: 1.28,
     clipes: ['anim/lena', 'anim/crianca'],
@@ -148,8 +148,6 @@ export const elenco = {
       cocar: ['Confused_Scratch'],
       brincar: ['Indoor_Play', 'Hop_with_Arms_Raised'],
       pularCorda: ['Jump_Rope'],
-      chutar: ['Kick_a_Soccer_Ball'],
-      agachar: ['Female_Crouch_Pick_Up_Place_Side'],
       pular: ['Happy_jump_f'],
       andar: ['Skip_Forward'],
       saltitar: ['Skip_Forward'],
@@ -162,9 +160,7 @@ export const elenco = {
       // curiosa, falante, imaginativa: brinca, põe o barquinho na água, olha as estrelas
       ocioso: [
         { gesto: 'pularCorda', dur: [4, 6], peso: 3 },
-        { gesto: 'agachar', dur: [3, 4], peso: 2 },
         { gesto: 'brincar', dur: [3, 5], peso: 2 },
-        { gesto: 'chutar', dur: [2, 3], peso: 1 },
         { gesto: 'cocar', dur: [2, 3], peso: 1 },
       ],
       conversa: ['falar', 'comemorar', 'falar', 'pular'],
@@ -172,7 +168,9 @@ export const elenco = {
       andar: ['saltitar'],
       raioNotar: 5,
       intervaloCumprimento: 20,
-      correrAcima: 1.6,
+      // corpo diorama: cabeça grande, perna curta; saltitar cobre até ~1,3 m/s, correr a partir de ~1,7
+      // (chutar e agachar saíram: o rosto girava 23° e 73° a mais que no original nesse esqueleto)
+      correrAcima: 1.5,
     },
   },
   hoffmann: {
