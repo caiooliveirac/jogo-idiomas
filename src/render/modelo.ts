@@ -212,9 +212,9 @@ export async function casaNaVaga(v: { modelo: string; x: number; z: number; larg
   const s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3())
   const aoLongoX = v.frente === '+z' || v.frente === '-z'
   const ao = aoLongoX ? s.x : s.z, fundo = aoLongoX ? s.z : s.x
-  // 10% acima do que cabe na vaga (pedido do Caio: casas um pouco maiores perto de gente de 1,65–1,74 m);
-  // a fachada continua na frente da caixa, o excesso vai para trás e para os vizinhos geminados
-  const k = Math.min(v.largura / (ao || 1), v.profundidade / (fundo || 1)) * 1.1
+  // 15% acima do que cabe na vaga (pedido do Caio: casas um pouco maiores perto de gente de 1,65–1,74 m);
+  // a fachada continua na frente da caixa; casa funda pode passar até 40% para trás (fica escondida)
+  const k = Math.min(v.largura / (ao || 1), v.profundidade * 1.4 / (fundo || 1)) * 1.15
   o.position.set(-c.x, -box.min.y, -c.z)
   const inner = new THREE.Group(); inner.add(o)
   inner.scale.setScalar(k)

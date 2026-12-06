@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { describe, expect, it } from 'vitest'
-import { ORDERS } from '../content/encomendas/index.ts'
+import { ORDERS, orderById } from '../content/encomendas/index.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { freiburgInteriors } from '../content/interiores.ts'
@@ -552,12 +552,12 @@ describe('prioridade de ações, isolamento de rua e minimapa interno (sem naveg
     const weberDef = findInterior(freiburgMapa, 'antiquario-weber')!
 
     // No ponto externo da encomenda da padaria, o portal não rouba a ação
-    g.state.player = { x: -8.2, z: 13.4 }
+    g.state.player = { ...orderById('hug-padaria')!.cluePoint.at }
     expect(nearbyPortal(g)).toBeNull()
     expect(nearbyOrderPoint(g, ORDERS)?.order.id).toBe('hug-padaria')
 
     // No ponto externo da encomenda de Weber, o portal não rouba a ação
-    g.state.player = { x: 24, z: -4 }
+    g.state.player = { ...orderById('weber-alsacia')!.cluePoint.at }
     expect(nearbyPortal(g)).toBeNull()
     expect(nearbyOrderPoint(g, ORDERS)?.order.id).toBe('weber-alsacia')
 

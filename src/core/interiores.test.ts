@@ -52,8 +52,18 @@ describe('validação estrutural dos interiores de Freiburg', () => {
     expect(freiburgInteriors.map(i => i.id)).toEqual(['padaria-hug', 'antiquario-weber'])
     expect(strasbourgMapa.interiors).toBeUndefined()
 
-    // Prédio leste { x: 35, z: -4 } permanece intacto no casario pintado e o portal encosta na sua fachada oeste (x = 32)
-    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 35 && b.z === -4)
+    // Bäckerei Hug (escala ×1,5) mantém o portal dentro do vestíbulo norte e returnAt livre diante da fachada
+    const bakery = freiburgMapa.boxes.find(b => b.name === 'Bäckerei Hug')!
+    const bakeryFront = bakery.z - bakery.d / 2
+    expect(padariaHugInterior.portal.at.x).toBeCloseTo(bakery.x, 2)
+    expect(padariaHugInterior.portal.at.z).toBeGreaterThan(bakeryFront)
+    expect(padariaHugInterior.portal.at.z).toBeLessThan(bakeryFront + escala.porta.vestibulo)
+    expect(padariaHugInterior.portal.returnAt.z).toBeLessThan(bakeryFront)
+    const hugOrder = orderById('hug-padaria')!
+    expect(dist(padariaHugInterior.portal.at, hugOrder.cluePoint.at)).toBeGreaterThan(3.5)
+
+    // Prédio leste { x: 52.5, z: -6 } (escala ×1,5) permanece intacto no casario pintado e o portal encosta na sua fachada oeste (x = 48)
+    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 52.5 && b.z === -6)
     expect(eastHouse).toBeDefined()
     expect(antiquarioWeberInterior.portal.at.x).toBeCloseTo(eastHouse!.x - eastHouse!.w / 2 - 0.8, 2)
 
@@ -135,7 +145,7 @@ describe('validação estrutural dos interiores de Freiburg', () => {
 
   it('rejeita interior inválido (portal bloqueado, corredor estreito, balcão fora de escala, trabalho em colisão, fixture inalcançável)', () => {
     const broken: InteriorDef = structuredClone(padariaHugInterior)
-    broken.portal.at = { x: 2, z: -8 } // dentro do Münster
+    broken.portal.at = { x: 3, z: -12 } // dentro do Münster
     broken.fixtures.find(f => f.id === 'balcao-paes')!.top = 1.45 // acima de balcaoM
     // Fresta estreita (< MIN_INTERIOR_CORRIDOR) entre um obstáculo extra e a parede leste
     broken.fixtures.push({
@@ -279,13 +289,13 @@ describe('entrada, navegação interna, colisões, isolamento da rua e saída se
     expect(g.state.node).toBeNull()
 
     // Afastar-se da Frau Hug limpa closedNear normalmente
-    setTarget(g, { x: -4, z: 8 })
+    setTarget(g, { x: -6, z: 12 })
     for (let i = 0; i < 120 && g.state.target; i++) step(g, 0.1)
     expect(g.state.closedNear).toBeNull()
 
     // Fallback seguro caso session.returnAt tenha sido corrompido para ponto bloqueado
     enterInterior(g, 'antiquario-weber')
-    g.state.interior!.returnAt = { x: 2, z: -8 } // dentro do Münster
+    g.state.interior!.returnAt = { x: 3, z: -12 } // dentro do Münster
     const exitedWeber = exitInterior(g)
     expect(exitedWeber?.returnAt).toEqual(antiquarioWeberInterior.portal.returnAt)
     expect(isBlocked(freiburgMapa, g.state.player)).toBe(false)
@@ -360,7 +370,7 @@ describe('persistência no save v3 e retrocompatibilidade v1/v2/v3', () => {
   it('aplica fallbacks seguros se ID do interior não existe ou se posição/retorno salvos estiverem bloqueados', () => {
     // 1. ID inexistente volta para a rua preservando visited e inspected
     const missing = restoreInteriorSession(freiburgMapa, {
-      active: { id: 'loja-removida', player: { x: 0, z: 0 }, returnAt: { x: -4, z: 14.3 }, returnHeading: 0 },
+      active: { id: 'loja-removida', player: { x: 0, z: 0 }, returnAt: { ...padariaHugInterior.portal.returnAt }, returnHeading: 0 },
       visited: ['padaria-hug'],
       inspected: ['padaria-hug:forno-padaria'],
     })
@@ -370,7 +380,7 @@ describe('persistência no save v3 e retrocompatibilidade v1/v2/v3', () => {
 
     const gMissing = newGame(freiburg, freiburgMapa, 'A1', {
       interiors: {
-        active: { id: 'loja-removida', player: { x: 0, z: 0 }, returnAt: { x: -4, z: 14.3 }, returnHeading: 0 },
+        active: { id: 'loja-removida', player: { x: 0, z: 0 }, returnAt: { ...padariaHugInterior.portal.returnAt }, returnHeading: 0 },
         visited: ['padaria-hug'],
         inspected: ['padaria-hug:forno-padaria'],
       },
@@ -384,7 +394,7 @@ describe('persistência no save v3 e retrocompatibilidade v1/v2/v3', () => {
       active: {
         id: 'padaria-hug',
         player: { x: 0.2, z: 0.35 }, // dentro do balcao-paes
-        returnAt: { x: 2, z: -8 }, // dentro do Münster
+        returnAt: { x: 3, z: -12 }, // dentro do Münster
         returnHeading: 1.23,
       },
       visited: [],
