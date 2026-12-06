@@ -1,0 +1,37 @@
+cidade | nivel | npc | resultado | erros | demonstrado | storylets | flags persistidas
+freiburg | A1 | lena | iniciou-objetivo | 0 | 0 |  | 
+freiburg | A1 | hug | cumpriu-objetivo | 0 | 0 | hug-padaria | lenda,item:Brezel,padaria
+freiburg | A1 | jonas | cumpriu-objetivo | 0 | 0 | jonas-versao | jonas:gentil,pista:vento_baechle,jonas:feito
+freiburg | A1 | hanna | cumpriu-objetivo | 0 | 0 | hanna-feira | hanna:desconto,hanna:feito
+freiburg | A1 | opa | cumpriu-objetivo | 0 | 0 | opa-oficina | opa:feito
+freiburg | A1 | klara | cumpriu-objetivo | 0 | 0 | klara-kaufhaus | lenda,klara:feito,pista:klara-weber,pista:kornhaus-lukas
+freiburg | A1 | lukas | cumpriu-objetivo | 0 | 0 | lukas-comercio | lukas:desconto,lukas:feito
+freiburg | A1 | weber | cumpriu-objetivo | 0 | 0 | weber-encomenda | weber:feito,pista:strasbourg-livro
+freiburg | A2 | lena | iniciou-objetivo | 0 | 0 |  | 
+freiburg | A2 | hug | cumpriu-objetivo | 0 | 0 | hug-padaria | lenda,item:Brezel,tuete:ja,padaria
+freiburg | A2 | jonas | cumpriu-objetivo | 0 | 0 | jonas-versao | jonas:gentil,pista:vento_baechle,jonas:feito
+freiburg | A2 | hanna | cumpriu-objetivo | 0 | 0 | hanna-feira | hanna:desconto,hanna:feito
+freiburg | A2 | opa | cumpriu-objetivo | 0 | 0 | opa-oficina | opa:feito
+freiburg | A2 | klara | cumpriu-objetivo | 0 | 0 | klara-kaufhaus | lenda,klara:feito,pista:klara-weber,pista:kornhaus-lukas
+freiburg | A2 | lukas | cumpriu-objetivo | 0 | 0 | lukas-comercio | lukas:desconto,lukas:feito
+freiburg | A2 | weber | cumpriu-objetivo | 0 | 0 | weber-encomenda | weber:feito,pista:strasbourg-livro
+freiburg | B1 | lena | iniciou-objetivo | 0 | 0 |  | 
+freiburg | B1 | hug | cumpriu-objetivo | 0 | 0 | hug-padaria | lenda,item:Laugenstange,tuete:ja,padaria
+freiburg | B1 | jonas | cumpriu-objetivo | 0 | 0 | jonas-versao | jonas:gentil,pista:vento_baechle,jonas:feito
+freiburg | B1 | hanna | cumpriu-objetivo | 0 | 0 | hanna-feira | hanna:desconto,hanna:feito
+freiburg | B1 | opa | cumpriu-objetivo | 0 | 0 | opa-oficina | opa:feito
+freiburg | B1 | klara | cumpriu-objetivo | 0 | 0 | klara-kaufhaus | lenda,klara:feito,pista:klara-weber,pista:kornhaus-lukas
+freiburg | B1 | lukas | cumpriu-objetivo | 0 | 0 | lukas-comercio | lukas:desconto,lukas:feito
+freiburg | B1 | weber | cumpriu-objetivo | 0 | 0 | weber-encomenda | weber:feito,pista:strasbourg-livro
+strasbourg | A1 | roux | cumpriu-objetivo | 0 | 0 | roux-encontro | roux
+strasbourg | A1 | henri | cumpriu-objetivo | 0 | 0 | henri-encontro | henri:cortes,henri:conhecido,pista:freiburg-recado-henri,henri
+strasbourg | A1 | camille | cumpriu-objetivo | 0 | 0 | camille-encontro | camille:mapa-lido,pista:freiburg-trem-camille,camille:orientou,camille
+strasbourg | A1 | theo | cumpriu-objetivo | 0 | 0 | theo-encontro | theo:estilo-valsa,theo:ouviu,pista:freiburg-musica-alsacia,theo
+strasbourg | A2 | roux | cumpriu-objetivo | 0 | 0 | roux-encontro | roux
+strasbourg | A2 | henri | cumpriu-objetivo | 0 | 0 | henri-encontro | henri:cortes,henri:conhecido,pista:freiburg-recado-henri,henri
+strasbourg | A2 | camille | cumpriu-objetivo | 0 | 0 | camille-encontro | camille:mapa-lido,pista:freiburg-trem-camille,camille:orientou,camille
+strasbourg | A2 | theo | cumpriu-objetivo | 0 | 0 | theo-encontro | theo:estilo-valsa,theo:ouviu,pista:freiburg-musica-alsacia,theo
+strasbourg | B1 | roux | cumpriu-objetivo | 0 | 0 | roux-encontro | roux
+strasbourg | B1 | henri | cumpriu-objetivo | 0 | 0 | henri-encontro | henri:cortes,henri:conhecido,pista:freiburg-recado-henri,henri
+strasbourg | B1 | camille | cumpriu-objetivo | 0 | 0 | camille-encontro | camille:mapa-lido,pista:freiburg-trem-camille,camille:orientou,camille
+strasbourg | B1 | theo | cumpriu-objetivo | 0 | 0 | theo-encontro | theo:estilo-valsa,theo:ouviu,pista:freiburg-musica-alsacia,theo

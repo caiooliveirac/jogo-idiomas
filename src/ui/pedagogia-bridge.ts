@@ -1,18 +1,20 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
+import { ORDERS } from '../content/encomendas/index.ts'
+import { restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
 import { destinations } from '../core/world.ts'
 import {
-  migrate, saveV, sanitizeCityProgress, hasCityProgressData,
-  type Assist, type ChoiceReason, type CityProgress, type SavedState,
+  migrate, saveV, sanitizeCityProgress, hasCityProgressData, normalizeOrdersMap,
+  type Assist, type ChoiceReason, type CityProgress, type OrderProgress, type SavedState,
   forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill,
 } from '../core/pedagogia.ts'
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
-export type { ChallengeDef, ChoiceReason, CityProgress, SavedState } from '../core/pedagogia.ts'
+export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState } from '../core/pedagogia.ts'
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -191,7 +193,10 @@ export function cityProgressSummary(cityId: string, progress?: CityProgress): Ci
 
 export function loadSavedMemory(raw: string | null, now = Date.now()): SavedState {
   const legacyLexicons = Object.fromEntries(Object.values(world.cities).map(c => [c.content.lang, c.content.lexicon]))
-  return migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  const mem = migrate(raw, { defaultLang: 'de', legacyLexicons, now })
+  const orders = restoreOrders(mem.orders, ORDERS)
+  if (Object.keys(orders).length) mem.orders = orders
+  return mem
 }
 
 export function captureMemory(
@@ -232,6 +237,9 @@ export function captureMemory(
   })
   if (hasCityProgressData(clean)) mem.progresso[cityKey] = clean
   else delete mem.progresso[cityKey]
+  const orders = normalizeOrdersMap(g.state.orders)
+  if (Object.keys(orders).length > 0) mem.orders = orders
+  else delete mem.orders
 }
 
 /**

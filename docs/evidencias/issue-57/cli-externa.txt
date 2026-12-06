@@ -1,0 +1,52 @@
+Encomenda inédita: biblioteca, dois armários (azul/verde), mesma ordem, roteiro comum.
+npm run turista -- --dados <temporário.json>
+
+> turista
+> node scripts/turista.mjs --dados /tmp/tmp.oTNCoS9Fw9/encomenda.json
+
+Turista do primeiro botão — encomenda por dados (/tmp/tmp.oTNCoS9Fw9/encomenda.json)
+Mede: o que acontece ao clicar sempre no 1º botão visível vs seguir pistas sem gabarito, e qual evidência pedagógica é concedida (regra 3).
+
+cidade | nivel | npc | estrategia | resultado | evidencia | erros | classificacao
+bibliotheque | A2 | bibliothecaire | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+bibliotheque | A2 | bibliothecaire | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+bibliotheque | A2 | bibliothecaire | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+bibliotheque | A2 | bibliothecaire | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+
+Resumo: 4 execuções · 4 ok · 0 observacao-editorial · 0 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.
+exit 0
+Mutação: opção correta em primeiro nas duas variantes.
+
+> turista
+> node scripts/turista.mjs --dados /tmp/tmp.oTNCoS9Fw9/encomenda.json
+
+Turista do primeiro botão — encomenda por dados (/tmp/tmp.oTNCoS9Fw9/encomenda.json)
+Mede: o que acontece ao clicar sempre no 1º botão visível vs seguir pistas sem gabarito, e qual evidência pedagógica é concedida (regra 3).
+
+cidade | nivel | npc | estrategia | resultado | evidencia | erros | classificacao
+bibliotheque | A2 | bibliothecaire | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | regressao
+bibliotheque | A2 | bibliothecaire | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | regressao
+bibliotheque | A2 | bibliothecaire | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | regressao
+bibliotheque | A2 | bibliothecaire | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | regressao
+
+Resumo: 4 execuções · 0 ok · 0 observacao-editorial · 4 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.
+exit 1
+Mutação: primeiro botão volta a errar na variante verde; roteiro também erra.
+
+> turista
+> node scripts/turista.mjs --dados /tmp/tmp.oTNCoS9Fw9/encomenda.json
+
+Turista do primeiro botão — encomenda por dados (/tmp/tmp.oTNCoS9Fw9/encomenda.json)
+Mede: o que acontece ao clicar sempre no 1º botão visível vs seguir pistas sem gabarito, e qual evidência pedagógica é concedida (regra 3).
+
+cidade | nivel | npc | estrategia | resultado | evidencia | erros | classificacao
+bibliotheque | A2 | bibliothecaire | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | regressao
+bibliotheque | A2 | bibliothecaire | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | regressao
+bibliotheque | A2 | bibliothecaire | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | regressao
+bibliotheque | A2 | bibliothecaire | segue-pista | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | regressao
+
+Resumo: 4 execuções · 0 ok · 0 observacao-editorial · 4 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.
+exit 1
