@@ -1,6 +1,9 @@
-// Ações do herói fora do caminhar: correr, pular, rolar, gesto e bicicleta.
+// Ações do herói fora do caminhar: correr, pular, rolar, gesto e bicicleta (física em pedal.ts).
 // Puro e determinístico (sem three.js nem DOM): a cena só lê `passoAcao` para pose e altura,
 // e o núcleo só lê `ritmoAcao` para a velocidade. Regras na skill `jogo-movimento`.
+
+import { novoPedal, type EstadoPedal } from './pedal.ts'
+import type { Vec } from './types.ts'
 
 export type Acao = 'pular' | 'rolar' | 'gesto'
 
@@ -16,6 +19,10 @@ export interface EstadoAcao {
   livreEm: number
   /** duração da ação em curso (a do clipe, quando houver) */
   dur: number
+  /** física da bicicleta enquanto pedala */
+  pedal: EstadoPedal | null
+  /** onde a bicicleta ficou estacionada (ela não some: fica no descanso até o herói voltar) */
+  estacionada: { pos: Vec; rumo: number } | null
 }
 
 export const acoes = {
@@ -29,7 +36,7 @@ export const acoes = {
 } as const
 
 export function novaAcao(): EstadoAcao {
-  return { atual: null, desde: 0, correndo: false, bicicleta: false, estiloAndar: 0, livreEm: 0, dur: 0 }
+  return { atual: null, desde: 0, correndo: false, bicicleta: false, estiloAndar: 0, livreEm: 0, dur: 0, pedal: null, estacionada: null }
 }
 
 /** Tenta começar uma ação; devolve false se outra estiver em curso ou se não cabe (ex.: rolar de bicicleta). */
@@ -48,11 +55,27 @@ export function moveu(e: EstadoAcao) {
   if (e.atual === 'gesto') { e.atual = null; e.gesto = undefined }
 }
 
-export function alternarBicicleta(e: EstadoAcao): boolean {
-  if (e.atual) return e.bicicleta
-  e.bicicleta = !e.bicicleta
-  if (e.bicicleta) e.correndo = false
-  return e.bicicleta
+/** Distância (m) até onde dá para montar na bicicleta estacionada. */
+export const ALCANCE_BICICLETA = 2.2
+
+/**
+ * Tecla B: montado e devagar, desce e estaciona ali; a pé perto da bicicleta (ou sem nenhuma ainda),
+ * monta; longe dela, devolve 'longe' para o jogo levar o herói até lá. Rápido demais não desce.
+ */
+export function alternarBicicleta(e: EstadoAcao, onde: Vec, rumo: number): 'montou' | 'desceu' | 'longe' | 'rapido' | 'ocupado' {
+  if (e.atual) return 'ocupado'
+  if (e.bicicleta) {
+    if ((e.pedal?.v ?? 0) > 2) return 'rapido'
+    e.estacionada = { pos: { ...onde }, rumo: e.pedal?.rumo ?? rumo }
+    e.bicicleta = false; e.pedal = null
+    return 'desceu'
+  }
+  const b = e.estacionada
+  if (b && Math.hypot(b.pos.x - onde.x, b.pos.z - onde.z) > ALCANCE_BICICLETA) return 'longe'
+  e.bicicleta = true; e.correndo = false
+  e.pedal = novoPedal(b ? b.rumo : rumo)
+  e.estacionada = null
+  return 'montou'
 }
 
 /**

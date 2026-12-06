@@ -1,7 +1,8 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { ehRelogio, relogio } from './relogio.ts'
 import { escala } from './escala.ts'
-import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, Vec, Word } from './types.ts'
+import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, gainStat, gainXp, normalizeHero, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
@@ -15,7 +16,7 @@ import {
   type Assist, type ChallengeDef, type CityProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
-  activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, matchesFlag, restoreInteriorSession,
+  activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, restoreInteriorSession,
   type InteriorHistory, type InteriorSession, type SavedCityInteriors,
 } from './interiores.ts'
 
@@ -190,8 +191,17 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
 }
 
-export const has = (s: State, f?: FlagCond): boolean => matchesFlag(s, f)
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f))
+const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
+export const has = (s: State, f?: FlagCond): boolean =>
+  !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
 const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push(f); s.memoryRevision++ } }
+/** Conversa que o morador tem agora: o 1º capítulo (`node`/`done`) e depois os `capitulos` cuja condição vale. */
+export function capituloAtual(s: State, n: NpcDef): { node: string; done?: string } | null {
+  if (!has(s, n.if)) return null
+  if (n.node && !(n.done && s.flags.includes(n.done))) return { node: n.node, done: n.done }
+  return n.capitulos?.find(c => has(s, c.if) && !s.flags.includes(c.done)) ?? null
+}
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
 const logOnce = (s: State, msg: string) => { if (!s.log.includes(msg)) s.log.push(msg) }
@@ -514,7 +524,8 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     case 'fechar': break
   }
   const npc = !s.interior ? g.city.npcs.find(n => n.id === near) : undefined
-  if (npc?.done && choice.effect) flag(s, npc.done)
+  const cap = npc && choice.effect ? capituloAtual(s, npc) : null
+  if (cap?.done) flag(s, cap.done)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
   if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
     flag(s, inpc.interaction.doneFlag)
@@ -791,9 +802,12 @@ function exploreStep(g: Game, dt: number) {
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
   if (g.city.lostItem && lostItemStep(g, dt)) return
   // Moradores genéricos: chegar perto abre a conversa até a flag `done` existir.
+  // Quem só passa a caminho de outro lugar não é parado: abre se o jogador parou ou vai até o morador.
+  const indo = (p: Vec) => !s.target || dist(s.target, p) < TALK_RADIUS
   for (const n of g.city.npcs) {
-    if (!n.node || (n.done && s.flags.includes(n.done)) || !has(s, n.if) || s.closedNear === n.id || !near(n.at)) continue
-    openNode(g, n.node, [], n.id)
+    const cap = capituloAtual(s, n)
+    if (!cap || s.closedNear === n.id || !near(n.at) || !indo(n.at)) continue
+    openNode(g, cap.node, [], n.id)
     return
   }
   // Pontos de exploração interativos: abre o primeiro nó elegível segundo as flags.
@@ -915,7 +929,7 @@ export function objectivePos(g: Game): Vec | null {
     return { ...interior.exit.at }
   }
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => n.node && has(s, n.if) && !(n.done && s.flags.includes(n.done)))?.at
+    return g.city.npcs.find(n => capituloAtual(s, n))?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
@@ -944,7 +958,7 @@ export function hint(g: Game): string {
   if (s.atStation) return 'Estação de trem: escolha o destino'
   if (!g.city.lostItem) {
     if (s.phase === 'fim') return 'Fim por hoje'
-    const pendingNpc = g.city.npcs.some(n => n.node && has(s, n.if) && !(n.done && s.flags.includes(n.done)))
+    const pendingNpc = g.city.npcs.some(n => capituloAtual(s, n))
     if (pendingNpc) return g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`

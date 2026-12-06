@@ -510,21 +510,25 @@ addEventListener('keydown', e => {
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
     if (e.repeat) return
     const g = ref.current
-    if (!grab(g) && g.state.phase === 'explorar') {
-      if (activeInterior(g)) {
-        const act = nearbyInteriorAction(g)
-        if (act) executeInteriorAction(g, act, interiorHost)
-      } else {
-        const portal = nearbyPortal(g)
-        if (portal) {
-          if (enterInterior(g, portal.interior.id)) {
-            stopAudio()
-            saveState(g)
-          }
+    if (!grab(g)) {
+      if (e.key === ' ' && !activeInterior(g) && acoesH.pilotando()) {
+        acoesH.tecla(' ', g)
+      } else if (g.state.phase === 'explorar') {
+        if (activeInterior(g)) {
+          const act = nearbyInteriorAction(g)
+          if (act) executeInteriorAction(g, act, interiorHost)
         } else {
-          const match = nearbyOrderPoint(g, ORDERS)
-          if (match) orderCtrl.openOrder(match.order, match.point, match.mode)
-          else if (e.key === ' ') acoesH.tecla(' ', g)
+          const portal = nearbyPortal(g)
+          if (portal) {
+            if (enterInterior(g, portal.interior.id)) {
+              stopAudio()
+              saveState(g)
+            }
+          } else {
+            const match = nearbyOrderPoint(g, ORDERS)
+            if (match) orderCtrl.openOrder(match.order, match.point, match.mode)
+            else if (e.key === ' ') acoesH.tecla(' ', g)
+          }
         }
       }
     }
@@ -573,7 +577,7 @@ function frame(now: number) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
-      if (dx || dz) nudge(g, view.movement(dx, -dz), dt)
+      if ((dx || dz) && !acoesH.pilotando()) nudge(g, view.movement(dx, -dz), dt)
       acoesH.passo(g, dt)
       if (bot && !vocabCtrl.isOpen()) {
         // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
