@@ -30,13 +30,12 @@ export function mapaConsequencias(cidades: CityContent[], flagsDoMotor: Set<stri
         for (const mo of node.motifs ?? []) for (const f of conds(mo.if)) pega(f).reage.push({ cidade: c.id, nivel, no })
       }
     }
+    // `done` (fim de conversa) é do motor: não conta como reação de morador.
     for (const n of c.npcs) {
       for (const f of conds(n.if)) pega(f).reage.push({ cidade: c.id, nivel: 'A1', no: `npc:${n.id}`, quem: n.who })
-      if (n.done) pega(n.done).reage.push({ cidade: c.id, nivel: 'A1', no: `npc:${n.id}`, quem: n.who })
     }
     for (const s of c.spots ?? []) {
       for (const e of s.entries) for (const f of conds(e.if)) pega(f).reage.push({ cidade: c.id, nivel: 'A1', no: `spot:${s.id}` })
-      if (s.doneFlag) pega(s.doneFlag).reage.push({ cidade: c.id, nivel: 'A1', no: `spot:${s.id}` })
     }
   }
   return [...m.values()].sort((a, b) => a.flag.localeCompare(b.flag))

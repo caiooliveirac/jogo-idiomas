@@ -32,6 +32,9 @@ export const rpg: RpgCatalog = {
     { id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca' },
     { id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca' },
     { id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete' },
+    { id: 'wanderbuch', name: 'Wanderbuch', pt: 'caderno de viagem (carimbos dos mestres)', kind: 'lembranca' },
+    { id: 'apfel', name: 'Apfel', pt: 'maçã', kind: 'comida' },
+    { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
     { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
   ],
 }

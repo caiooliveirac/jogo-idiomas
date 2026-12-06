@@ -3,6 +3,7 @@
 // Ao mudar uma fala, rode `node scripts/vozes.mjs` para atualizar o manifesto de áudio.
 import type { Barks, CityContent, Dialog } from '../core/types.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
+import { MORADORES } from './freiburg-moradores.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -241,18 +242,17 @@ export const freiburg: CityContent = {
     { id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
     { id: 'jonas', who: 'kind', at: { x: 13.5, z: 14.1 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
-    // Moradores da fila do roteiro (vault roteiro/inicio.md): por ora só presença e gestos (src/content/elenco.ts);
-    // falas e capítulos de vínculo vêm com a skill jogo-morador.
+    // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
-    { id: 'mia', who: 'mia', at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
-    { id: 'hoffmann', who: 'hoffmann', at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
-    { id: 'yilmaz', who: 'yilmaz', at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
-    { id: 'meier', who: 'meier', at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
-    { id: 'joris', who: 'joris', at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
+    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
+    { id: 'hoffmann', who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
+    { id: 'yilmaz', who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
+    { id: 'meier', who: 'meier', node: 'meier_oi', done: 'meier:c1', at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
+    { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
   ],
-  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas' },
-  dialog: { A1, A2, B1 },
+  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris' },
+  dialog: { A1: { ...A1, ...MORADORES.A1 }, A2: { ...A2, ...MORADORES.A2 }, B1: { ...B1, ...MORADORES.B1 } },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
@@ -299,6 +299,24 @@ export const freiburg: CityContent = {
     { de: 'rot', pt: 'vermelho', re: '\\brot(e|en|es)?\\b' },
     { de: 'Hilfe', pt: 'socorro / ajuda', re: 'Hilfe|helfe|hilf' },
     { de: 'die Brezel', pt: 'o pretzel', re: 'Brezel' },
+    { de: 'das Wanderbuch', pt: 'o caderno de viagem', re: 'Wanderbuch' },
+    { de: 'die Werkstatt', pt: 'a oficina', re: 'Werkstatt' },
+    { de: 'der Zimmermann', pt: 'o carpinteiro', re: 'Zimmermann' },
+    { de: 'der Stempel', pt: 'o carimbo', re: 'Stempel' },
+    { de: 'der Apfel', pt: 'a maçã', re: 'Apfel|Äpfel' },
+    { de: 'der Käse', pt: 'o queijo', re: 'Käse' },
+    { de: 'nebenan', pt: 'ao lado', re: 'nebenan' },
+    { de: 'das Holz', pt: 'a madeira', re: 'Holz' },
+    { de: 'der Schieber', pt: 'a comporta (do Bächle)', re: 'Schieber' },
+    { de: 'die Weinstube', pt: 'a taberna de vinho', re: 'Weinstube' },
+    { de: 'putzen', pt: 'limpar', re: '\\w*[Pp]utz\\w*' },
+    { de: 'aufmachen', pt: 'abrir', re: 'aufgemacht|aufmachen|mach.{0,20}auf' },
+    { de: 'schubsen', pt: 'empurrar', re: '\\w*schubs\\w*' },
+    { de: 'die Birne', pt: 'a pera', re: 'Birne' },
+    { de: 'heißen', pt: 'chamar-se', re: 'hei(ß|ss)(e|t|en)\\b' },
+    { de: 'der Papa / der Opa', pt: 'o papai / o vovô', re: '\\b(Papa|Opa)\\b' },
+    { de: 'das Brot', pt: 'o pão', re: '\\bBrot\\b' },
+    { de: 'zwanzig', pt: 'vinte', re: 'zwanzig' },
     { de: 'die Tüte', pt: 'o saquinho', re: 'Tüte' },
     { de: 'danke', pt: 'obrigado', re: 'danke' },
     { de: 'das Gitter', pt: 'a grade', re: 'Gitter' },
