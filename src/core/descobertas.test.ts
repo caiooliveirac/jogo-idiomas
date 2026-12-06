@@ -679,8 +679,9 @@ describe('pureza, fronteiras e ausência de hardcoding da fábrica de descoberta
     expect(findPaidApiReferences(src)).toEqual([])
   })
 
-  it('src/content/descobertas/index.ts é stub puro aprovado por validateContentPurity', () => {
-    expect(DISCOVERIES).toEqual([])
+  it('src/content/descobertas/index.ts é catálogo puro aprovado por validateContentPurity', () => {
+    expect(Array.isArray(DISCOVERIES)).toBe(true)
+    for (const d of DISCOVERIES) expect(discoveryById(d.id)).toBe(d)
     expect(discoveryById('inexistente')).toBeUndefined()
     const indexSrc = readFileSync(join(process.cwd(), 'src/content/descobertas/index.ts'), 'utf8')
     expect(validateContentPurity('descobertas/index.ts', indexSrc)).toEqual([])
