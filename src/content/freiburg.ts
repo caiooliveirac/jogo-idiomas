@@ -248,13 +248,13 @@ const freiburgBase: CityContent = {
     },
     { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
     // Moradores da fila do roteiro (vault roteiro/inicio.md): por ora só presença e gestos (src/content/elenco.ts);
-    // falas e capítulos de vínculo vêm com a skill jogo-morador. Modelos provisórios do acervo até o visual entregar.
+    // falas e capítulos de vínculo vêm com a skill jogo-morador.
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
-    { id: 'mia', who: 'mia', at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'kid_girl' },
-    { id: 'hoffmann', who: 'hoffmann', at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'base_m' },
-    { id: 'yilmaz', who: 'yilmaz', at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'base_young' },
-    { id: 'meier', who: 'meier', at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'base_old' },
-    { id: 'joris', who: 'joris', at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'player_m',
+    { id: 'mia', who: 'mia', at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
+    { id: 'hoffmann', who: 'hoffmann', at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
+    { id: 'yilmaz', who: 'yilmaz', at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
+    { id: 'meier', who: 'meier', at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
+    { id: 'joris', who: 'joris', at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
   ],
   speakers: {

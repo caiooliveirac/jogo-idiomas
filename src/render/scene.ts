@@ -673,7 +673,7 @@ export function createView(
     if (n.modelo) {
       // Frau Hug pintada (Meshy) com a Brezel na mão direita; o boneco simples sai quando ela chega
       const mao = n.modelo === 'frau_hug' ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] } : undefined
-      void ator(n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? []).then(a => {
+      void ator(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? []).then(a => {
         if (!a) return
         a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
         scene.remove(p); scene.add(a.root)

@@ -91,7 +91,7 @@ export const elenco = {
     clipes: ['anim/lena', 'anim/mulher'],
     gestos: {
       // Idle_5 abre as pernas e baixa a cabeça 6 cm: fica de fora do ocioso
-      ocioso: ['Happy_Sway_Standing'],
+      ocioso: ['Idle_6', 'Happy_Sway_Standing'],
       olhar: ['Long_Breathe_and_Look_Around'],
       telefone: ['Phone_Conversation'],
       andar: ['Walking_Woman', 'Quick_Walk'],
@@ -119,8 +119,8 @@ export const elenco = {
     },
   },
   mia: {
-    // Mia Hoffmann, 8 anos, do barquinho no Bächle (T-17). Modelo provisório do acervo: kid_girl.
-    modelo: 'kid_girl',
+    // Mia Hoffmann, 8 anos, do barquinho no Bächle (T-17).
+    modelo: 'mia',
     altura: 1.28,
     clipes: ['anim/lena', 'anim/crianca'],
     gestos: {
@@ -157,8 +157,8 @@ export const elenco = {
     },
   },
   hoffmann: {
-    // Jonas Hoffmann, pai da Mia (nome colide com o legado: ver roteiro). Provisório: base_m.
-    modelo: 'base_m',
+    // Jonas Hoffmann, pai da Mia (nome colide com o legado: ver roteiro).
+    modelo: 'jonas_hoffmann',
     altura: 1.78,
     clipes: ['anim/heroi', 'anim/homem'],
     gestos: {
@@ -190,12 +190,12 @@ export const elenco = {
     },
   },
   yilmaz: {
-    // Frau Yilmaz, banca de frutas do Münstermarkt: calorosa, prática, enérgica. Provisório: base_young.
-    modelo: 'base_young',
+    // Frau Yilmaz, banca de frutas do Münstermarkt: calorosa, prática, enérgica.
+    modelo: 'yilmaz',
     altura: 1.66,
     clipes: ['anim/mulher'],
     gestos: {
-      ocioso: ['Idle'],
+      ocioso: ['Idle', 'Idle_6'],
       arrumar: ['Female_Stand_Pick_Fruit_Basket', 'Female_Crouch_Pick_Fruit_Basket_Stand'],
       apregoar: ['Talk_Passionately'],
       cobrar: ['Checkout_Gesture'],
@@ -221,8 +221,8 @@ export const elenco = {
     },
   },
   meier: {
-    // Herr Meier, queijos do Münstermarkt: tranquilo, irônico, leal. Provisório: base_old.
-    modelo: 'base_old',
+    // Herr Meier, queijos do Münstermarkt: tranquilo, irônico, leal.
+    modelo: 'meier',
     altura: 1.76,
     clipes: ['anim/heroi', 'anim/homem'],
     gestos: {
@@ -255,8 +255,8 @@ export const elenco = {
     },
   },
   joris: {
-    // Joris Beck, oficial em andança (espelho do herói): passa pela praça carregando a trouxa. Provisório: player_m.
-    modelo: 'player_m',
+    // Joris Beck, oficial em andança (espelho do herói): passa pela praça carregando a trouxa.
+    modelo: 'joris',
     altura: 1.78,
     clipes: ['anim/heroi', 'anim/homem'],
     gestos: {
@@ -291,12 +291,12 @@ export const elenco = {
     },
   },
   sommer: {
-    // Frau Sommer, relojoeira (1ª mestre; oficina ainda não existe). Provisório: keller.
-    modelo: 'keller',
+    // Frau Sommer, relojoeira (1ª mestre; oficina ainda não existe).
+    modelo: 'sommer',
     altura: 1.62,
     clipes: ['anim/mulher'],
     gestos: {
-      ocioso: ['Idle'],
+      ocioso: ['Idle_6', 'Idle_02'],
       inspecionar: ['Female_Bend_Over_Pick_Up_Inspect'],
       cocar: ['Confused_Scratch'],
       andar: ['Walking_Woman'],
@@ -320,12 +320,12 @@ export const elenco = {
     },
   },
   lenz: {
-    // Dr. Lenz, arquivista (mistério do pão; arquivo ainda não existe). Provisório: player_f.
-    modelo: 'player_f',
+    // Dr. Lenz, arquivista (mistério do pão; arquivo ainda não existe).
+    modelo: 'lenz',
     altura: 1.68,
     clipes: ['anim/mulher'],
     gestos: {
-      ocioso: ['Idle'],
+      ocioso: ['Idle_6', 'Idle_02'],
       inspecionar: ['Female_Bend_Over_Pick_Up_Inspect'],
       cocar: ['Headache_Relief', 'Confused_Scratch'],
       olhar: ['Long_Breathe_and_Look_Around'],
@@ -352,12 +352,12 @@ export const elenco = {
     },
   },
   seidel: {
-    // Martina Seidel, dona da Weinstube am Bächle (interior ainda não existe). Provisório: base_young.
-    modelo: 'base_young',
+    // Martina Seidel, dona da Weinstube am Bächle (interior ainda não existe).
+    modelo: 'seidel',
     altura: 1.70,
     clipes: ['anim/mulher'],
     gestos: {
-      ocioso: ['Idle'],
+      ocioso: ['Idle_6', 'Idle_02'],
       cobrar: ['Checkout_Gesture'],
       beber: ['Stand_and_Drink'],
       brindar: ['Cheer_with_One_Hand_Up'],
