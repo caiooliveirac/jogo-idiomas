@@ -1,0 +1,69 @@
+Issue #80 — revisão adversarial da reconciliação #74 (sem navegador)
+Bases locais: t4 #65 991f515; t5 #74 2317fbe; origin/main c59713a;
+escala 3215178; turista 28e5285; origin/mission/21 PR #46 ddaa08a.
+Código revisado: 0a554c9.
+
+Método: git diff 991f515 HEAD e git diff origin/main HEAD; ambas as versões
+de cada arquivo conciliado e arquivos auto-mesclados. PR #71 já está na
+main local, sem necessidade de clone descartável. PR #46 confrontado por
+git show origin/mission/21:<arquivo>:
+- src/core/pedagogia.ts: v3, world e diary opcionais;
+- src/core/storylets.ts: flags, completedStorylets, npcMemory (affinity,
+  tags, priceDelta, clues, completed, interactions), attemptedNodes,
+  challengeAssists;
+- src/core/diario.ts: v1, entries (id, city, kind, title, detail, t,
+  npcId/place/targetCity/resolved opcionais);
+- src/content/data/strasbourg-storylets.json: theo:estilo-valsa/alegre,
+  theo:ouviu, pista:freiburg-musica-alsacia, cancao-alsacia e theo-encontro;
+- src/ui/pedagogia-bridge.ts: reset da cidade ativa, diário preservado.
+Compatibilidade de dados testada, não integração do motor de storylets.
+
+Matriz de conciliação:
+- game.ts/types.ts: rewardOnly, rewardOnce, FlagCond, visibleMotifs,
+  spots, releitura sem ganho de herói, produção própria sem escuta;
+  velocidade 1,45 m/s, corrida 4,5, route/walkTo e orders mantidos.
+- pedagogia.ts/pedagogia-bridge.ts: v3, preferência única (valsa vence
+  conflito), flags incompletas limpas; world+diary+orders coexistem.
+  Corrigido descarte de pistas da cidade reiniciada e flags de etapas
+  pagas diretamente no reset puro. Evidência do bis preservada. Teste
+  round-trip e reset #46/#47/#48.
+- main.ts/hud.ts/encomendas.ts: overlayOpen engloba encomendas; onOpen
+  lista/detalhe para voz e motivo; guarda de jogo/turno; Escape, pagehide,
+  visibilitychange, nova visita e trem param globalmente. Corrigido
+  stopMotif-only nas respostas (voz podia continuar até frame seguinte),
+  captura de microfone com música ativa e autoplay quando HUD bloqueado.
+  Testes chamam handlers reais em DOM mínimo Node e áudio/timers simulados.
+- index.html: encomendasBtn, encomenda, entry.ts, calibração, motivos,
+  pista visual, mudo, alvo-toque e procedência coexistem.
+- map.ts/strasbourg-mapa.ts: Box com floors/entry north, barreiras e
+  furnishings, estojo como prop de interação não bloqueante (contrato
+  precedente), dois percursos caminháveis testados.
+- scene.ts: streetCamera/person/facade/orderProps; sem ISO,
+  OrthographicCamera/occluders. Corrigida deduplicação entre props repetidos
+  (antes só entre prop e spot). Teste Three.js sem renderer: Box3 do
+  estojo/estante não cruza edifícios, borda do Ill ou balcão Henri.
+  Uma instância em (12.5,19.6). Não avalia clipping percebido no preview.
+- minimapa.ts/ficha.ts: orientação dinâmica, marcadores de spot e encomendas,
+  procedência escapada. Catálogo de itens dos dois ramos.
+- docs/vault-patch.md: 3997 -> 3655 B, teto 4096 B, folga 441 B.
+
+Verificações estáticas:
+
+$ git diff --check 2317fbe HEAD
+exit: 0
+
+$ git grep -nE marcadores-de-conflito HEAD --
+exit: 1 (1 = sem ocorrências)
+
+$ git diff --exit-code origin/main HEAD -- [arquivos de escala, robô e encomendas]
+exit: 0
+
+$ git diff --exit-code 991f515 HEAD -- src/audio.ts src/audio-motivos.ts src/content/strasbourg.ts src/core/types.ts src/ui/ficha.ts
+exit: 0
+
+$ grep -nE localStorage/streetCamera/ISO/occluders/OrthographicCamera src/main.ts src/render/scene.ts
+src/main.ts:48:const storage = memoryStorage(bot, () => localStorage)
+src/render/scene.ts:14:import { streetCamera } from './camera.ts'
+src/render/scene.ts:275:  const rig = streetCamera(map)
+
+Log integral dos gates: docs/evidencias/issue-48/revisao-pos-merge.txt (EXIT FINAL: 0).

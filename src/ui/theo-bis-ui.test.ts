@@ -5,7 +5,9 @@ import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { choose, newGame, step, visibleChoices, type Game } from '../core/game.ts'
 import { LEVELS, type Level } from '../core/types.ts'
-import { setMuted, stop as stopAudio } from '../audio.ts'
+import { isSpeaking, loadVoices, setMuted, speak, stop as stopAudio } from '../audio.ts'
+import { clipId } from '../core/clip.ts'
+import type { View } from '../render/scene.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { createOrderController } from './encomendas.ts'
 import {
@@ -20,7 +22,7 @@ import {
   type MotifPlaybackState,
   type OscillatorNodeLike,
 } from '../audio-motivos.ts'
-import { renderDialogHtml } from './hud.ts'
+import { createHud, renderDialogHtml, type HudPedagogyHooks } from './hud.ts'
 import { renderSheetHtml } from './ficha.ts'
 import { captureMemory, loadSavedMemory, serializeSavedMemory, type SavedState } from './pedagogia-bridge.ts'
 
@@ -410,7 +412,7 @@ describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', ()
     expect(hud).toContain('cityOrderProps')
 
     expect(scene).toContain("p.kind === 'estojo'")
-    expect(scene).toContain("sp.kind !== 'estojo-acordeao'")
+    expect(scene).toContain("sp.kind === 'estojo-acordeao'")
     expect(scene).toContain('streetCamera')
     expect(scene).toContain('orderPropMesh')
     expect(scene).not.toContain('occluders')
@@ -510,4 +512,98 @@ describe('Auditoria #65 — dois percursos no mudo em todos os níveis', () => {
       })
     }
   }
+})
+
+describe('Ciclo de vida do HUD reconciliado — callbacks reais em DOM mínimo de Node', () => {
+  function hudFixture(g: Game, blocked = () => false) {
+    const choice = { dataset: { c: '0' }, onclick: () => {} }
+    const input = { value: '' }
+    const mic = { onclick: () => {}, classList: { add() {}, remove() {} } }
+    const form = {
+      onsubmit: (_e: { preventDefault(): void }) => {},
+      querySelector: (sel: string) => sel === 'input' ? input : mic,
+    }
+    const elem = () => ({
+      hidden: true, style: {}, dataset: {}, textContent: '', appendChild() {},
+      querySelector: () => form,
+      querySelectorAll: (sel: string) => sel === '.escolha[data-c]' ? [choice] : [],
+    })
+    const elements = new Map<string, ReturnType<typeof elem>>()
+    vi.stubGlobal('document', {
+      querySelector: (sel: string) => {
+        if (!elements.has(sel)) elements.set(sel, elem())
+        return elements.get(sel)
+      },
+      createElement: elem,
+    })
+    let result: ((e: { results: { transcript: string }[][] }) => void) | undefined
+    vi.stubGlobal('window', { SpeechRecognition: class {
+      onresult?: typeof result
+      start() { result = this.onresult }
+    } })
+    const hooks: HudPedagogyHooks = {
+      choiceReasons: new Map(), bot: true, isBlocked: blocked,
+      onPersist() {}, onOpenVocab() {}, onShowEvidence() {},
+    }
+    const hud = createHud({ current: g }, () => ({}), hooks)
+    const view = { project: () => ({ x: 0, y: 0, visible: true }) } as unknown as View
+    return {
+      update: () => hud.update(g, view),
+      click: () => choice.onclick(),
+      text: () => { input.value = 'une valse'; form.onsubmit({ preventDefault() {} }) },
+      mic: () => mic.onclick(),
+      voice: () => result?.({ results: [[{ transcript: 'une valse' }]] }),
+    }
+  }
+
+  async function voiceFixture(g: Game) {
+    const line = g.state.shown[0]
+    const pause = vi.fn()
+    const play = vi.fn(async () => {})
+    vi.stubGlobal('fetch', async () => ({
+      ok: true, json: async () => ({ clips: [{ id: clipId(line), bytes: 1, sha256: 'mock' }] }),
+    }))
+    vi.stubGlobal('Audio', class { pause = pause; play = play })
+    await loadVoices()
+    return { line, pause, play }
+  }
+
+  for (const action of ['click', 'text', 'mic', 'voice'] as const) {
+    it(`para voz e motivo antes do próximo frame na ação ${action}`, async () => {
+      vi.useFakeTimers()
+      const g = approachEstojo(openGame())
+      const audio = await voiceFixture(g)
+      const fixture = hudFixture(g)
+      try {
+        fixture.update()
+        if (action === 'voice') fixture.mic()
+        speak([audio.line])
+        expect(isSpeaking()).toBe(true)
+        fixture[action]()
+        expect(isSpeaking()).toBe(false)
+        expect(audio.pause).toHaveBeenCalled()
+        // Reconstroi outro turno para testar o motivo independentemente da voz.
+        const next = hudFixture(approachEstojo(openGame()))
+        next.update()
+        if (action === 'voice') next.mic()
+        const fake = makeFakeAudioContext()
+        playMotif('valsa', { audioContextFactory: () => fake.ctx })
+        next[action]()
+        expect(currentMotifState().playing).toBe(false)
+        expect(fake.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
+        expect(vi.getTimerCount()).toBe(0)
+      } finally { stopAudio(); vi.unstubAllGlobals() }
+    })
+  }
+
+  it('não reinicia voz em turno pendente quando encomenda já bloqueia HUD', async () => {
+    const g = approachEstojo(openGame())
+    const audio = await voiceFixture(g)
+    const fixture = hudFixture(g, () => true)
+    try {
+      fixture.update()
+      expect(audio.play).not.toHaveBeenCalled()
+      expect(isSpeaking()).toBe(false)
+    } finally { stopAudio(); vi.unstubAllGlobals() }
+  })
 })

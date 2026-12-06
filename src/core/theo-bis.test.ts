@@ -850,7 +850,14 @@ describe('Coexistência #48 + #47 + #46 — save v3 unificado (Théo, encomendas
     expect(afterReset.orders?.['hug-padaria']?.stage).toBe('pista-lida')
     expect(afterReset.progresso.freiburg?.flags).toContain('pista:strasbourg-livro')
     expect(afterReset.progresso.strasbourg?.flags).toEqual(expect.arrayContaining(['theo:estilo-valsa', 'theo:bis-concluido']))
-    expect(afterReset.world?.strasbourg?.flags).toEqual(expect.arrayContaining(['theo:estilo-valsa', 'theo:bis-concluido']))
+    expect(afterReset.world?.strasbourg?.flags).toEqual(expect.arrayContaining(['theo:estilo-valsa', 'theo:bis-concluido', 'pista:freiburg-recado-henri']))
+    // Reiniciar a cidade de origem antes de viajar não pode apagar uma pista
+    // durável nem depender de main.start() para restaurar o recibo pago.
+    expect(afterReset.progresso.strasbourg.flags).toContain('pista:freiburg-recado-henri')
+    const resetOrigin = resetCityVisit(afterReset, 'freiburg')
+    expect(resetOrigin.progresso.freiburg.flags).toContain('pista:strasbourg-livro')
+    expect(resetOrigin.orders).toEqual(afterReset.orders)
+    expect(resetOrigin.diary).toEqual(diary)
 
     const gAfter = openFromMem(loadSavedMemory(serializeSavedMemory(afterReset), 30_000), 'A2', 30_000)
     expect(gAfter.state.flags).toContain('pista:strasbourg-livro')

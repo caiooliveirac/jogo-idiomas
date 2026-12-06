@@ -102,7 +102,18 @@ function boat(sail: string, hull: string) {
   return g
 }
 
-function accordionCase(x: number, z: number) {
+// Um mesmo objeto pode ser declarado no mapa, no spot ou em ambos.
+export function accordionCasePositions(map: MapData, city: CityContent): Vec[] {
+  const positions: Vec[] = []
+  const add = (p: Vec) => {
+    if (!positions.some(c => Math.hypot(c.x - p.x, c.z - p.z) < 0.6)) positions.push({ x: p.x, z: p.z })
+  }
+  for (const p of map.props) if (p.kind === 'estojo') add(p)
+  for (const sp of city.spots ?? []) if (sp.kind === 'estojo-acordeao') add(sp.at)
+  return positions
+}
+
+export function accordionCase(x: number, z: number) {
   const g = new THREE.Group()
   const leather = new THREE.MeshStandardMaterial({ color: '#3f2417', roughness: 0.78 })
   const lidLeather = new THREE.MeshStandardMaterial({ color: '#4d2d1d', roughness: 0.75 })
@@ -363,7 +374,6 @@ export function createView(
     scene.add(g)
   }
 
-  const renderedCases: Vec[] = []
   for (const p of map.props) {
     if (p.kind === 'arvore') {
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 2), new THREE.MeshStandardMaterial({ color: '#6b4a2f' }))
@@ -386,17 +396,9 @@ export function createView(
     } else if (p.kind === 'grade') {
       const gr = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.8), new THREE.MeshStandardMaterial({ color: '#333333', metalness: 0.6 }))
       gr.position.set(p.x, 0.08, p.z); scene.add(gr)
-    } else if (p.kind === 'estojo') {
-      scene.add(accordionCase(p.x, p.z))
-      renderedCases.push({ x: p.x, z: p.z })
     }
   }
-  for (const sp of city.spots ?? []) {
-    if (sp.kind !== 'estojo-acordeao') continue
-    if (renderedCases.some(c => Math.hypot(c.x - sp.at.x, c.z - sp.at.z) < 0.6)) continue
-    scene.add(accordionCase(sp.at.x, sp.at.z))
-    renderedCases.push({ x: sp.at.x, z: sp.at.z })
-  }
+  for (const p of accordionCasePositions(map, city)) scene.add(accordionCase(p.x, p.z))
 
   for (const st of map.stations ?? []) {
     const booth = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.4, 1.6), new THREE.MeshStandardMaterial({ color: '#2f5d8a' }))
