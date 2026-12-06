@@ -1,0 +1,4606 @@
+{
+  "schema": "acervo-legado/1",
+  "gerado": "2026-12-06",
+  "fonte": {
+    "repo": "caiooliveirac/idiomas",
+    "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+  },
+  "resumo": {
+    "por_tipo": {
+      "audio": 104,
+      "falas": 2,
+      "catalogo-vozes": 1,
+      "modelo3d": 31,
+      "textura": 16,
+      "imagem-conceito": 13,
+      "prompts-3d": 1,
+      "vocabulario": 4,
+      "historia": 43,
+      "revisao": 2,
+      "moradores": 7,
+      "cultura": 1,
+      "biblioteca-narrativa": 13,
+      "mundo": 6,
+      "missao": 11,
+      "itens": 1,
+      "curriculo": 1,
+      "situacao": 4
+    },
+    "pagos": 132,
+    "pendentes_fora_do_git": 0,
+    "bytes": 131600877
+  },
+  "itens": [
+    {
+      "id": "voz-de-01-wohnung",
+      "tipo": "audio",
+      "arquivo": "voz/de/01-wohnung.mp3",
+      "idioma": "de",
+      "texto": "Ich wohne in einer kleinen Wohnung in der Nähe vom Bahnhof.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "Seca2SXp7hIZ3wdrjhWc",
+        "voz": "Alexander Stein – Prime E-Learning Voice",
+        "generation_id": "Eg2S8ELtWxxR8Cm0cIgM",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/01-wohnung.mp3"
+      },
+      "pago": true,
+      "bytes": 71921,
+      "sha256": "ca6616701994bd4723590c614fa477f9f6f6cf0af75ba22804a7ca3bc30844a6",
+      "traducao_pt": "Moro num apartamento pequeno perto da estação.",
+      "cena": "Perto de casa",
+      "falante": "alexander"
+    },
+    {
+      "id": "voz-de-02-strasse",
+      "tipo": "audio",
+      "arquivo": "voz/de/02-strasse.mp3",
+      "idioma": "de",
+      "texto": "Die Straße ist nass, und der Fluss führt viel mehr Wasser als gestern.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "Seca2SXp7hIZ3wdrjhWc",
+        "voz": "Alexander Stein – Prime E-Learning Voice",
+        "generation_id": "4LZELUFhw5HaIxo8Gsof",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/02-strasse.mp3"
+      },
+      "pago": true,
+      "bytes": 88640,
+      "sha256": "65fa2d38e27a09129f12627c1c1cfdb78a2d78796e7c7902873571b4f25f616b",
+      "traducao_pt": "A rua está molhada, e o rio está com bem mais água do que ontem.",
+      "cena": "Perto de casa",
+      "falante": "alexander"
+    },
+    {
+      "id": "voz-de-03-krankenhaus",
+      "tipo": "audio",
+      "arquivo": "voz/de/03-krankenhaus.mp3",
+      "idioma": "de",
+      "texto": "Das Krankenhaus liegt hinter dem Bahnhof, neben der alten Apotheke.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "Seca2SXp7hIZ3wdrjhWc",
+        "voz": "Alexander Stein – Prime E-Learning Voice",
+        "generation_id": "BULfiXTPta5k3rMxVJtg",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/03-krankenhaus.mp3"
+      },
+      "pago": true,
+      "bytes": 82370,
+      "sha256": "e3f99269e12d6b1ba2ecc7bbcea92be9bd9b351c244366f2da18e561f7ba62d0",
+      "traducao_pt": "O hospital fica atrás da estação, ao lado da farmácia antiga.",
+      "cena": "Perto de casa",
+      "falante": "alexander"
+    },
+    {
+      "id": "voz-de-04-patient",
+      "tipo": "audio",
+      "arquivo": "voz/de/04-patient.mp3",
+      "idioma": "de",
+      "texto": "Der Patient hat seit zwei Tagen Fieber und Schmerzen in der Brust.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "Seca2SXp7hIZ3wdrjhWc",
+        "voz": "Alexander Stein – Prime E-Learning Voice",
+        "generation_id": "1vndujYniGMJrQYIssC4",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/04-patient.mp3"
+      },
+      "pago": true,
+      "bytes": 82370,
+      "sha256": "97dd691f966170383dc71c268ebee783d0dac83aa80f47913c063b5896eaf25a",
+      "traducao_pt": "O paciente está com febre e dores no peito há dois dias.",
+      "cena": "O prontuário",
+      "falante": "alexander"
+    },
+    {
+      "id": "voz-de-05-update",
+      "tipo": "audio",
+      "arquivo": "voz/de/05-update.mp3",
+      "idioma": "de",
+      "texto": "Das Update dauert ein paar Minuten. Bitte schließ das Fenster nicht.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "Seca2SXp7hIZ3wdrjhWc",
+        "voz": "Alexander Stein – Prime E-Learning Voice",
+        "generation_id": "SUnNQm6Ir09A7ArR3FT5",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/05-update.mp3"
+      },
+      "pago": true,
+      "bytes": 79444,
+      "sha256": "265419c0ac84cb62673ac2f44697b2b8ef94626b1ee2f01ac58b057c2c698e65",
+      "traducao_pt": "A atualização leva alguns minutos. Por favor, não feche a janela. (du, informal)",
+      "cena": "A tela",
+      "falante": "alexander"
+    },
+    {
+      "id": "voz-de-06-morgen",
+      "tipo": "audio",
+      "arquivo": "voz/de/06-morgen.mp3",
+      "idioma": "de",
+      "texto": "Guten Morgen. Was fehlt Ihnen heute?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "Seca2SXp7hIZ3wdrjhWc",
+        "voz": "Alexander Stein – Prime E-Learning Voice",
+        "generation_id": "JntODritNvB7qtQ1zPal",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/06-morgen.mp3"
+      },
+      "pago": true,
+      "bytes": 58964,
+      "sha256": "f08483103072a2d0afd5b382fb283426308fab1104b297eb5673d8588635fa4c",
+      "traducao_pt": "Bom dia. O que o senhor está sentindo hoje? (Sie)",
+      "cena": "No consultório",
+      "falante": "alexander"
+    },
+    {
+      "id": "voz-de-07-schwindlig",
+      "tipo": "audio",
+      "arquivo": "voz/de/07-schwindlig.mp3",
+      "idioma": "de",
+      "texto": "Mir ist seit gestern schwindlig, und ich habe schlecht geschlafen.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "uvysWDLbKpA4XvpD3GI6",
+        "voz": "Leonie",
+        "generation_id": "443QzCYtnDNyw7ULpxjh",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/07-schwindlig.mp3"
+      },
+      "pago": true,
+      "bytes": 79444,
+      "sha256": "642cdb5cdc8e2008ebe63704b36be1ab5c76ad784eaba5fba894bec2dc1d5472",
+      "traducao_pt": "Estou com tontura desde ontem e dormi mal.",
+      "cena": "No consultório",
+      "falante": "leonie"
+    },
+    {
+      "id": "voz-de-08-kopf",
+      "tipo": "audio",
+      "arquivo": "voz/de/08-kopf.mp3",
+      "idioma": "de",
+      "texto": "Haben Sie auch Kopfschmerzen oder nur Schwindel?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "Seca2SXp7hIZ3wdrjhWc",
+        "voz": "Alexander Stein – Prime E-Learning Voice",
+        "generation_id": "q4pjM2DTQ0ajTz9lUfQ3",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/08-kopf.mp3"
+      },
+      "pago": true,
+      "bytes": 66906,
+      "sha256": "8cea70e8045a28c1cef62c1052930e64bc08144f3a783b06b2b0ff11c5980a61",
+      "traducao_pt": "O senhor também tem dor de cabeça, ou só tontura?",
+      "cena": "No consultório",
+      "falante": "alexander"
+    },
+    {
+      "id": "voz-de-09-beides",
+      "tipo": "audio",
+      "arquivo": "voz/de/09-beides.mp3",
+      "idioma": "de",
+      "texto": "Beides. Die Kopfschmerzen sind leicht, der Schwindel ist stärker.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "uvysWDLbKpA4XvpD3GI6",
+        "voz": "Leonie",
+        "generation_id": "8kL6yn4ntheFWIEAHDLN",
+        "gerado": "2026-12-03",
+        "legado": "audio/de/eleven/09-beides.mp3"
+      },
+      "pago": true,
+      "bytes": 89893,
+      "sha256": "cd58f128fc39c4e3c87ea62565a59d1caf4234301492a00e73fddff4639796d1",
+      "traducao_pt": "Os dois. A dor de cabeça é leve; a tontura é mais forte.",
+      "cena": "No consultório",
+      "falante": "leonie"
+    },
+    {
+      "id": "voz-de-albers-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/albers-hallo.mp3",
+      "idioma": "de",
+      "texto": "Guten Tag! Im Archiv stapeln sich die Karteikarten. Gehen wir sie zusammen durch, bevor sie verstauben?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Guten Tag! [short pause] Im Archiv stapeln sich die Karteikarten. [softly] Gehen wir sie zusammen durch, bevor sie verstauben?",
+        "legado": "audio/de/npc/albers-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 122505,
+      "sha256": "e88be2286d2ad712665d194c4121418ee11a6f7f92a1a3386e22257dcaf717f7",
+      "traducao_pt": "Boa tarde! No arquivo as fichas estão se empilhando. Vamos passar por elas juntos antes que peguem poeira?",
+      "falante": "Arquivista",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-albers-rettung",
+      "tipo": "audio",
+      "arquivo": "voz/de/albers-rettung.mp3",
+      "idioma": "de",
+      "texto": "Ein paar Karten sind dir neulich entwischt. Holen wir sie zurück, solange du sie noch fast weißt?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[cautiously] Ein paar Karten sind dir neulich entwischt. [warmly] Holen wir sie zurück, solange du sie noch fast weißt?",
+        "legado": "audio/de/npc/albers-rettung.mp3"
+      },
+      "pago": true,
+      "bytes": 97009,
+      "sha256": "0398c4d1ac3bacdc3f6d6407d27a2da647fb752320be316b57a9d0a846622526",
+      "traducao_pt": "Algumas fichas te escaparam esses dias. Vamos recuperá-las enquanto você ainda quase as sabe?",
+      "falante": "Arquivista",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-albers-fertig",
+      "tipo": "audio",
+      "arquivo": "voz/de/albers-fertig.mp3",
+      "idioma": "de",
+      "texto": "Alles abgelegt. So ordentlich war das Archiv lange nicht!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[happy] Alles abgelegt. [laughs softly] So ordentlich war das Archiv lange nicht!",
+        "legado": "audio/de/npc/albers-fertig.mp3"
+      },
+      "pago": true,
+      "bytes": 76529,
+      "sha256": "bb5985f4d69b65c98362b1f298793d8fb1d72b5b5754602e29bb8d2783bd9ece",
+      "traducao_pt": "Tudo arquivado. Fazia tempo que o arquivo não ficava tão arrumado!",
+      "falante": "Arquivista",
+      "situacao": "done"
+    },
+    {
+      "id": "voz-de-lindner-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/lindner-hallo.mp3",
+      "idioma": "de",
+      "texto": "Willkommen in der Stadtbibliothek. Für heute habe ich einen Text zurückgelegt, der genau zu deinem Niveau passt.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "NkMe1eztMQReztnhYfeX",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[softly] Willkommen in der Stadtbibliothek. [whispers] Für heute habe ich einen Text zurückgelegt, der genau zu deinem Niveau passt.",
+        "legado": "audio/de/npc/lindner-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 107458,
+      "sha256": "6b2cbcc0efc4b938c7976132f2acbd864cace85340d0074659497bc805f8206f",
+      "traducao_pt": "Bem-vindo à biblioteca municipal. Separei para hoje um texto bem no seu nível.",
+      "falante": "Bibliotecária",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-lindner-fertig",
+      "tipo": "audio",
+      "arquivo": "voz/de/lindner-fertig.mp3",
+      "idioma": "de",
+      "texto": "Du hast den Text geschafft. Morgen lege ich dir den nächsten zurück.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "NkMe1eztMQReztnhYfeX",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Du hast den Text geschafft. [softly] Morgen lege ich dir den nächsten zurück.",
+        "legado": "audio/de/npc/lindner-fertig.mp3"
+      },
+      "pago": true,
+      "bytes": 71514,
+      "sha256": "d3cc1756a5cccfec3a3f66c492fe993507908d5c2c0e4c351d6766096a3ce7b8",
+      "traducao_pt": "Você venceu o texto. Amanhã separo o próximo.",
+      "falante": "Bibliotecária",
+      "situacao": "done"
+    },
+    {
+      "id": "voz-de-jonas-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/jonas-hallo.mp3",
+      "idioma": "de",
+      "texto": "Hier ist Radio Altstadt! Hör dir die Sendung an und erzähl mir danach, was du verstanden hast.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[excited] Hier ist Radio Altstadt! [laughs] Hör dir die Sendung an und erzähl mir danach, was du verstanden hast.",
+        "legado": "audio/de/npc/jonas-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 90740,
+      "sha256": "9c1d9df374bd64b812ef79a0d99f9c94c09c9a45b9e83bc8cdf6320260c8424a",
+      "traducao_pt": "Aqui é a Rádio Altstadt! Ouça o programa e depois me conte o que entendeu.",
+      "falante": "Radialista",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-jonas-fertig",
+      "tipo": "audio",
+      "arquivo": "voz/de/jonas-fertig.mp3",
+      "idioma": "de",
+      "texto": "Danke fürs Zuhören! Die nächste Sendung läuft morgen früh.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[cheerful] Danke fürs Zuhören! [short pause] Die nächste Sendung läuft morgen früh.",
+        "legado": "audio/de/npc/jonas-fertig.mp3"
+      },
+      "pago": true,
+      "bytes": 62318,
+      "sha256": "d96aeaf843e0bfef0c587d1940edaaa4212e1b93638e4dc0185244dca13f4d53",
+      "traducao_pt": "Obrigado por ouvir! O próximo programa vai ao ar amanhã cedo.",
+      "falante": "Radialista",
+      "situacao": "done"
+    },
+    {
+      "id": "voz-de-ausrufer-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/ausrufer-hallo.mp3",
+      "idioma": "de",
+      "texto": "Hört, hört! Auf dem Marktplatz wird heute gesprochen, nicht nur zugehört. Trau dich!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "TUKJhQmz3RPYBNAgC5A1",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[shouting] Hört, hört! [dramatically] Auf dem Marktplatz wird heute gesprochen, nicht nur zugehört. [laughs] Trau dich!",
+        "legado": "audio/de/npc/ausrufer-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 122505,
+      "sha256": "fcf6bbb699b523f30d954fe38cee0c0a77f8ba3bbfca5b7de66adc33b4a465c4",
+      "traducao_pt": "Ouçam, ouçam! Hoje na praça se fala, não só se escuta. Coragem!",
+      "falante": "Pregoeiro",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-ausrufer-fertig",
+      "tipo": "audio",
+      "arquivo": "voz/de/ausrufer-fertig.mp3",
+      "idioma": "de",
+      "texto": "Gut gesprochen! Der ganze Platz hat zugehört.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "TUKJhQmz3RPYBNAgC5A1",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[proudly] Gut gesprochen! [shouting] Der ganze Platz hat zugehört.",
+        "legado": "audio/de/npc/ausrufer-fertig.mp3"
+      },
+      "pago": true,
+      "bytes": 62318,
+      "sha256": "f1038c48f10020684050800c0c33be569b116878a6d5b9a8dfbe1840c198413f",
+      "traducao_pt": "Bem falado! A praça inteira ouviu.",
+      "falante": "Pregoeiro",
+      "situacao": "done"
+    },
+    {
+      "id": "voz-de-kranz-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/kranz-hallo.mp3",
+      "idioma": "de",
+      "texto": "Ich brauche ein paar Zeilen von dir. Schreib sie, und ich zeige dir, wie ein Muttersprachler es sagen würde.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "zKHQdbB8oaQ7roNTiDTK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[calm] Ich brauche ein paar Zeilen von dir. [warmly] Schreib sie, und ich zeige dir, wie ein Muttersprachler es sagen würde.",
+        "legado": "audio/de/npc/kranz-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 97009,
+      "sha256": "48f7a0e7c3e850f4682c8b2100454154420e132a8624a2d9b6d977602b71b3d4",
+      "traducao_pt": "Preciso de algumas linhas suas. Escreva, e eu te mostro como um nativo diria.",
+      "falante": "Escrivã",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-kranz-fertig",
+      "tipo": "audio",
+      "arquivo": "voz/de/kranz-fertig.mp3",
+      "idioma": "de",
+      "texto": "Dein Text liegt bei mir. Die Korrekturen findest du im Archiv.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "zKHQdbB8oaQ7roNTiDTK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[pleased] Dein Text liegt bei mir. [softly] Die Korrekturen findest du im Archiv.",
+        "legado": "audio/de/npc/kranz-fertig.mp3"
+      },
+      "pago": true,
+      "bytes": 67752,
+      "sha256": "34882f7709176b7328e6d48a8f959cef425f151a449b5fb985b455eba5401e47",
+      "traducao_pt": "Seu texto está comigo. As correções você encontra no arquivo.",
+      "falante": "Escrivã",
+      "situacao": "done"
+    },
+    {
+      "id": "voz-de-okafor-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/okafor-hallo.mp3",
+      "idioma": "de",
+      "texto": "Drei Sachen in einer Woche, und die Kombination sitzt. Fang mit der leichtesten an.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "vmVmHDKBkkCgbLVIOJRb",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[energetic] Drei Sachen in einer Woche, und die Kombination sitzt. [chuckles] Fang mit der leichtesten an.",
+        "legado": "audio/de/npc/okafor-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 93247,
+      "sha256": "139a9e9aa845f320e884488ff69849b0196b3692a6ed09bfe948876295a8c6a8",
+      "traducao_pt": "Três coisas numa semana e o combo fica firme. Comece pela mais fácil.",
+      "falante": "Mestre de Combos",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-wache-leer",
+      "tipo": "audio",
+      "arquivo": "voz/de/wache-leer.mp3",
+      "idioma": "de",
+      "texto": "Halt! Die Arena ist diese Woche noch leer.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "J5U94vRbS9drxnawJcoc",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[serious] Halt! [short pause] [sighs] Die Arena ist diese Woche noch leer.",
+        "legado": "audio/de/npc/wache-leer.mp3"
+      },
+      "pago": true,
+      "bytes": 72767,
+      "sha256": "5f8cb14453e425098952b85f55e551e7d07e6146e3fbf1853f4c7625edc50399",
+      "traducao_pt": "Alto! A arena ainda está vazia esta semana.",
+      "falante": "Guarda da Arena",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-reisende-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/reisende-hallo.mp3",
+      "idioma": "de",
+      "texto": "Hallo! Ich bin auch neu in der Stadt. Weißt du, wo es hier weitergeht?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "KXxZd16DiBqt82nbarJx",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[curious] Hallo! Ich bin auch neu in der Stadt. [nervous] Weißt du, wo es hier weitergeht?",
+        "legado": "audio/de/npc/reisende-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 79037,
+      "sha256": "bc32da24dc6c916e1633ec85207cd80a9327182712d9b391ef2243825caca385",
+      "traducao_pt": "Oi! Também sou nova na cidade. Sabe para onde se vai daqui?",
+      "falante": "Viajante",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-allgemein-fertig",
+      "tipo": "audio",
+      "arquivo": "voz/de/allgemein-fertig.mp3",
+      "idioma": "de",
+      "texto": "Erledigt. Gute Arbeit!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "KXxZd16DiBqt82nbarJx",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[happy] Erledigt. Gute Arbeit!",
+        "legado": "audio/de/npc/allgemein-fertig.mp3"
+      },
+      "pago": true,
+      "bytes": 36823,
+      "sha256": "07072d325252005d897d4332e57d6894e354d306d627a543dfd06b3521f297cc",
+      "traducao_pt": "Feito. Bom trabalho!",
+      "falante": "Viajante",
+      "situacao": "done"
+    },
+    {
+      "id": "voz-de-weber-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/weber-hallo.mp3",
+      "idioma": "de",
+      "texto": "Notaufnahme, Dr. Weber. Wir sind heute unterbesetzt. Kannst du den Patienten in Kabine drei übernehmen? Danach brauche ich eine kurze Übergabe.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[hurried] [breathless] Notaufnahme, Dr. Weber. [sighs] Wir sind heute unterbesetzt. [urgent] Kannst du den Patienten in Kabine drei übernehmen? [short pause] Danach brauche ich eine kurze Übergabe.",
+        "legado": "audio/de/npc/weber-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 140477,
+      "sha256": "09818095e5433e2933b02741dc438610a6a6fedee70b5444c3dce6996e47e1cc",
+      "traducao_pt": "Pronto-socorro, Dr. Weber. Hoje estamos com equipe reduzida. Você pode assumir o paciente da cabine três? Depois preciso de uma passagem de plantão curta.",
+      "falante": "consulta",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-lena-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/lena-hallo.mp3",
+      "idioma": "de",
+      "texto": "Morgen ist Demo Day, und uns fehlt noch ein Pitch. Hast du zwei Minuten, um mir deine Idee zu verkaufen?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[nervous] Morgen ist Demo Day, [laughs nervously] und uns fehlt noch ein Pitch. [hopeful] Hast du zwei Minuten, um mir deine Idee zu verkaufen?",
+        "legado": "audio/de/npc/lena-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 125430,
+      "sha256": "f874f4d50d278eb6ca794657e0602fa1ebc66b1d36f0123ba12a5b54e3d7bf35",
+      "traducao_pt": "Amanhã é o Demo Day e ainda falta um pitch. Você tem dois minutos para me vender sua ideia?",
+      "falante": "pitch",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-yilmaz-hallo",
+      "tipo": "audio",
+      "arquivo": "voz/de/yilmaz-hallo.mp3",
+      "idioma": "de",
+      "texto": "Frisches Obst, frisches Gemüse! Was darf’s denn sein? Heute gibt es Erdbeeren aus der Pfalz.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[shouting] [cheerful] Frisches Obst, frisches Gemüse! [warmly] Was darf’s denn sein? [excited] Heute gibt es Erdbeeren aus der Pfalz.",
+        "legado": "audio/de/npc/yilmaz-hallo.mp3"
+      },
+      "pago": true,
+      "bytes": 103278,
+      "sha256": "4d58c6077f5893ccaca80b26f473a05bd0ff35d576988d44093a8a3e1d80f8f3",
+      "traducao_pt": "Fruta fresca, verdura fresca! O que vai ser? Hoje tem morango do Palatinado.",
+      "falante": "mercado",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-weber-richtig",
+      "tipo": "audio",
+      "arquivo": "voz/de/weber-richtig.mp3",
+      "idioma": "de",
+      "texto": "Sehr gut. Genau so machen wir das.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[relieved] Sehr gut. [short pause] Genau so machen wir das.",
+        "legado": "audio/de/npc/weber-richtig.mp3"
+      },
+      "pago": true,
+      "bytes": 51034,
+      "sha256": "445239939ef40a47c315a95446e4cf55b98820fe00d7e02bae2b3db78b9a45c6",
+      "traducao_pt": "Muito bem. É exatamente assim que fazemos.",
+      "falante": "consulta",
+      "situacao": "richtig"
+    },
+    {
+      "id": "voz-de-weber-falsch",
+      "tipo": "audio",
+      "arquivo": "voz/de/weber-falsch.mp3",
+      "idioma": "de",
+      "texto": "Moment. Schau noch mal auf die Vitalzeichen, bevor du entscheidest.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[calm] Moment. [short pause] Schau noch mal auf die Vitalzeichen, bevor du entscheidest.",
+        "legado": "audio/de/npc/weber-falsch.mp3"
+      },
+      "pago": true,
+      "bytes": 72767,
+      "sha256": "bbc2ed0ae4ac173e45c75e4842e946e3a5300f726f693d156194d1ca1fcc61ba",
+      "traducao_pt": "Espera. Olhe de novo os sinais vitais antes de decidir.",
+      "falante": "consulta",
+      "situacao": "falsch"
+    },
+    {
+      "id": "voz-de-weber-notfall",
+      "tipo": "audio",
+      "arquivo": "voz/de/weber-notfall.mp3",
+      "idioma": "de",
+      "texto": "Reanimationsraum, sofort! Der Patient wird instabil!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[urgent] [shouting] Reanimationsraum, sofort! [breathless] Der Patient wird instabil!",
+        "legado": "audio/de/npc/weber-notfall.mp3"
+      },
+      "pago": true,
+      "bytes": 61065,
+      "sha256": "4a09441c9664076c441e96a886961e40fe1079db89a0ef85f3ca735b35423b1e",
+      "traducao_pt": "Sala de reanimação, já! O paciente está ficando instável!",
+      "falante": "consulta",
+      "situacao": "notfall"
+    },
+    {
+      "id": "voz-de-weber-tschuess",
+      "tipo": "audio",
+      "arquivo": "voz/de/weber-tschuess.mp3",
+      "idioma": "de",
+      "texto": "Danke für die Hilfe. Was für eine Schicht.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[tired] [warmly] Danke für die Hilfe. [sighs] Was für eine Schicht.",
+        "legado": "audio/de/npc/weber-tschuess.mp3"
+      },
+      "pago": true,
+      "bytes": 61065,
+      "sha256": "176904cf8076854667f821dbeaf41b408d79925a0cb7e806fff6e46fd1906636",
+      "traducao_pt": "Obrigado pela ajuda. Que plantão.",
+      "falante": "consulta",
+      "situacao": "tschuess"
+    },
+    {
+      "id": "voz-de-lena-richtig",
+      "tipo": "audio",
+      "arquivo": "voz/de/lena-richtig.mp3",
+      "idioma": "de",
+      "texto": "Ja! Das ist es! Genau so musst du es morgen sagen.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[excited] Ja! [laughs] Das ist es! Genau so musst du es morgen sagen.",
+        "legado": "audio/de/npc/lena-richtig.mp3"
+      },
+      "pago": true,
+      "bytes": 80291,
+      "sha256": "cb0771ec35193fdf00f6d8b13f2e52a3c046b674d720d3b175f73072e943a725",
+      "traducao_pt": "Isso! É isso! É exatamente assim que você tem que dizer amanhã.",
+      "falante": "pitch",
+      "situacao": "richtig"
+    },
+    {
+      "id": "voz-de-lena-falsch",
+      "tipo": "audio",
+      "arquivo": "voz/de/lena-falsch.mp3",
+      "idioma": "de",
+      "texto": "Hm… das verstehe ich noch nicht ganz. Erklär es mir einfacher.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[hesitant] Hm… [short pause] das verstehe ich noch nicht ganz. Erklär es mir einfacher.",
+        "legado": "audio/de/npc/lena-falsch.mp3"
+      },
+      "pago": true,
+      "bytes": 86978,
+      "sha256": "aaa23cd854048357bb7dc5c8eda7daa9064369d56acb673070f91b23cd6ae45b",
+      "traducao_pt": "Hum… ainda não entendi bem. Me explica mais simples.",
+      "falante": "pitch",
+      "situacao": "falsch"
+    },
+    {
+      "id": "voz-de-lena-tschuess",
+      "tipo": "audio",
+      "arquivo": "voz/de/lena-tschuess.mp3",
+      "idioma": "de",
+      "texto": "Danke dir! Drück mir morgen die Daumen.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Danke dir! [whispers] Drück mir morgen die Daumen.",
+        "legado": "audio/de/npc/lena-tschuess.mp3"
+      },
+      "pago": true,
+      "bytes": 49780,
+      "sha256": "7a6f8afc7f837c53125204d09b9560997fb4a91d81e1281ab9a8e3a151117837",
+      "traducao_pt": "Valeu! Torce por mim amanhã.",
+      "falante": "pitch",
+      "situacao": "tschuess"
+    },
+    {
+      "id": "voz-de-yilmaz-richtig",
+      "tipo": "audio",
+      "arquivo": "voz/de/yilmaz-richtig.mp3",
+      "idioma": "de",
+      "texto": "Na also, du sprichst ja schon richtig gut Deutsch! Das macht drei Euro fünfzig.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[laughs] Na also, du sprichst ja schon richtig gut Deutsch! [warmly] Das macht drei Euro fünfzig.",
+        "legado": "audio/de/npc/yilmaz-richtig.mp3"
+      },
+      "pago": true,
+      "bytes": 95755,
+      "sha256": "8a09f9e548b1b7af4d80b28e11b9b644f306c4944aaef597eced3148d54f0ff5",
+      "traducao_pt": "Olha só, você já fala alemão muito bem! Dá três euros e cinquenta.",
+      "falante": "mercado",
+      "situacao": "richtig"
+    },
+    {
+      "id": "voz-de-yilmaz-falsch",
+      "tipo": "audio",
+      "arquivo": "voz/de/yilmaz-falsch.mp3",
+      "idioma": "de",
+      "texto": "Wie bitte? Noch mal, ganz langsam. Ich habe Zeit.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[chuckles] Wie bitte? [slowly] Noch mal, ganz langsam. Ich habe Zeit.",
+        "legado": "audio/de/npc/yilmaz-falsch.mp3"
+      },
+      "pago": true,
+      "bytes": 94501,
+      "sha256": "650abc569ee0ff2b3b1d8b9056a2e74da17a0345f675538877053a21931f6c5a",
+      "traducao_pt": "Como? De novo, bem devagar. Eu tenho tempo.",
+      "falante": "mercado",
+      "situacao": "falsch"
+    },
+    {
+      "id": "voz-de-yilmaz-feilschen",
+      "tipo": "audio",
+      "arquivo": "voz/de/yilmaz-feilschen.mp3",
+      "idioma": "de",
+      "texto": "Zwei Euro? Für Erdbeeren aus der Pfalz? Na gut… weil du es bist.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[sarcastic] Zwei Euro? [laughs] Für Erdbeeren aus der Pfalz? Na gut… [sighs] weil du es bist.",
+        "legado": "audio/de/npc/yilmaz-feilschen.mp3"
+      },
+      "pago": true,
+      "bytes": 126684,
+      "sha256": "3cfdd2cfa71445262caee719e76dec90460339eaa473cf94972c7718ce57e373",
+      "traducao_pt": "Dois euros? Por morangos do Palatinado? Tá bom… porque é você.",
+      "falante": "mercado",
+      "situacao": "feilschen"
+    },
+    {
+      "id": "voz-de-yilmaz-tschuess",
+      "tipo": "audio",
+      "arquivo": "voz/de/yilmaz-tschuess.mp3",
+      "idioma": "de",
+      "texto": "Schönen Tag noch! Und bis Samstag!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[cheerful] Schönen Tag noch! [shouting] Und bis Samstag!",
+        "legado": "audio/de/npc/yilmaz-tschuess.mp3"
+      },
+      "pago": true,
+      "bytes": 48526,
+      "sha256": "806c5fd0f53eb731d671a18849d6b20e9fa324abe6db1730945e07310c246ffd",
+      "traducao_pt": "Bom dia pra você! E até sábado!",
+      "falante": "mercado",
+      "situacao": "tschuess"
+    },
+    {
+      "id": "voz-de-albers-richtig",
+      "tipo": "audio",
+      "arquivo": "voz/de/albers-richtig.mp3",
+      "idioma": "de",
+      "texto": "Richtig. Diese Karte kommt ins hintere Fach.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[pleased] Richtig. [softly] Diese Karte kommt ins hintere Fach.",
+        "legado": "audio/de/npc/albers-richtig.mp3"
+      },
+      "pago": true,
+      "bytes": 61065,
+      "sha256": "ffdc79312f6470a6916c49cab97815cf732c6d6a6b4f6d7f3a17a087d4a001fd",
+      "traducao_pt": "Certo. Esta ficha vai para a gaveta do fundo.",
+      "falante": "Arquivista",
+      "situacao": "richtig"
+    },
+    {
+      "id": "voz-de-albers-falsch",
+      "tipo": "audio",
+      "arquivo": "voz/de/albers-falsch.mp3",
+      "idioma": "de",
+      "texto": "Nicht ganz. Keine Sorge, die sehen wir morgen wieder.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[gently] Nicht ganz. [short pause] Keine Sorge, die sehen wir morgen wieder.",
+        "legado": "audio/de/npc/albers-falsch.mp3"
+      },
+      "pago": true,
+      "bytes": 72767,
+      "sha256": "913cb2a51e82159bef34f43c5a1f75be89f76f7715ae82f093626f39c16c4051",
+      "traducao_pt": "Não exatamente. Não se preocupe, a gente vê de novo amanhã.",
+      "falante": "Arquivista",
+      "situacao": "falsch"
+    },
+    {
+      "id": "voz-de-jonas-richtig",
+      "tipo": "audio",
+      "arquivo": "voz/de/jonas-richtig.mp3",
+      "idioma": "de",
+      "texto": "Volltreffer! Du hast besser zugehört als mein Chef.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[excited] Volltreffer! [laughs] Du hast besser zugehört als mein Chef.",
+        "legado": "audio/de/npc/jonas-richtig.mp3"
+      },
+      "pago": true,
+      "bytes": 61065,
+      "sha256": "614f594e8fac43e03aee891a87b27ba58b2540de897eba323455d13c66253f79",
+      "traducao_pt": "Na mosca! Você ouviu melhor que meu chefe.",
+      "falante": "Radialista",
+      "situacao": "richtig"
+    },
+    {
+      "id": "voz-de-jonas-falsch",
+      "tipo": "audio",
+      "arquivo": "voz/de/jonas-falsch.mp3",
+      "idioma": "de",
+      "texto": "Fast! Spul noch mal zurück, die Stelle ist schnell.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[chuckles] Fast! [short pause] Spul noch mal zurück, die Stelle ist schnell.",
+        "legado": "audio/de/npc/jonas-falsch.mp3"
+      },
+      "pago": true,
+      "bytes": 74021,
+      "sha256": "c8db241efcfa2044c68023a33049b0bf2637fac22d69b2ee76a88660a76d44fa",
+      "traducao_pt": "Quase! Volta de novo, esse trecho é rápido.",
+      "falante": "Radialista",
+      "situacao": "falsch"
+    },
+    {
+      "id": "voz-de-wache-kampf",
+      "tipo": "audio",
+      "arquivo": "voz/de/wache-kampf.mp3",
+      "idioma": "de",
+      "texto": "Das Tor ist offen. Viel Glück da drin.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "J5U94vRbS9drxnawJcoc",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[deep voice] [dramatically] Das Tor ist offen. [whispers] Viel Glück da drin.",
+        "legado": "audio/de/npc/wache-kampf.mp3"
+      },
+      "pago": true,
+      "bytes": 56049,
+      "sha256": "8466bdfbd0eac2d3d99efbf20399114a884805070e39b2b509772b1c0cf7e8b0",
+      "traducao_pt": "O portão está aberto. Boa sorte lá dentro.",
+      "falante": "Guarda da Arena",
+      "situacao": "kampf"
+    },
+    {
+      "id": "voz-de-wache-sieg",
+      "tipo": "audio",
+      "arquivo": "voz/de/wache-sieg.mp3",
+      "idioma": "de",
+      "texto": "Die Bestie ist gefallen! So etwas habe ich lange nicht gesehen!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "J5U94vRbS9drxnawJcoc",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[shouting] [excited] Die Bestie ist gefallen! [laughs] So etwas habe ich lange nicht gesehen!",
+        "legado": "audio/de/npc/wache-sieg.mp3"
+      },
+      "pago": true,
+      "bytes": 80291,
+      "sha256": "a0dc3faa6da62894915b08661633e1598721b6f2af2f7e0a9c188580973b407c",
+      "traducao_pt": "A fera caiu! Fazia tempo que eu não via algo assim!",
+      "falante": "Guarda da Arena",
+      "situacao": "sieg"
+    },
+    {
+      "id": "voz-de-okafor-richtig",
+      "tipo": "audio",
+      "arquivo": "voz/de/okafor-richtig.mp3",
+      "idioma": "de",
+      "texto": "Kombo! Weiter so, noch zwei!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "vmVmHDKBkkCgbLVIOJRb",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[excited] Kombo! [laughs] Weiter so, noch zwei!",
+        "legado": "audio/de/npc/okafor-richtig.mp3"
+      },
+      "pago": true,
+      "bytes": 54795,
+      "sha256": "45ed4843148b4b4398d27c2ea102a60838e1a829218f301187d491de10b1a368",
+      "traducao_pt": "Combo! Continue assim, faltam duas!",
+      "falante": "Mestre de Combos",
+      "situacao": "richtig"
+    },
+    {
+      "id": "voz-de-lindner-falsch",
+      "tipo": "audio",
+      "arquivo": "voz/de/lindner-falsch.mp3",
+      "idioma": "de",
+      "texto": "Psst… lies den Absatz noch einmal, ganz in Ruhe.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "NkMe1eztMQReztnhYfeX",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[whispers] Psst… [softly] lies den Absatz noch einmal, ganz in Ruhe.",
+        "legado": "audio/de/npc/lindner-falsch.mp3"
+      },
+      "pago": true,
+      "bytes": 62318,
+      "sha256": "52dd8a602802f0ee7d95258a93f65f85f1dcd1daf3bba55a85450b1ac510d69f",
+      "traducao_pt": "Psiu… leia o parágrafo de novo, com calma.",
+      "falante": "Bibliotecária",
+      "situacao": "falsch"
+    },
+    {
+      "id": "voz-de-piloto-ouvir-pedido-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-ouvir-pedido-a0.mp3",
+      "idioma": "de",
+      "texto": "Hallo! Bitte, helfen Sie mir? Meine Karte … ein Stück fehlt.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[relieved] [slowly] Hallo! [nervous] Bitte, helfen Sie mir? Meine Karte … [sighs] ein Stück fehlt.",
+        "legado": "audio/de/npc/piloto-ouvir-pedido-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 106204,
+      "sha256": "80d66861c6313ffa704b6b3a0a6506bb29831b983b59f0fc2aa70fc678a6cbb4",
+      "traducao_pt": "Olá! Por favor, você me ajuda? Meu mapa… falta um pedaço.",
+      "falante": "frau-yilmaz",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-ouvir-pedido-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-ouvir-pedido-b1.mp3",
+      "idioma": "de",
+      "texto": "Ach, gut, dass Sie da sind! Mir fehlt ein Stück von meiner alten Karte – mein Großvater hat sie gezeichnet. Ein Stück hat Herr Brandt im Antiquariat, das letzte ist bei meiner Freundin in Frankreich.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[relieved] Ach, gut, dass Sie da sind! [worried] Mir fehlt ein Stück von meiner alten Karte – [softly] mein Großvater hat sie gezeichnet. [hopeful] Ein Stück hat Herr Brandt im Antiquariat, das letzte ist bei meiner Freundin in Frankreich.",
+        "legado": "audio/de/npc/piloto-ouvir-pedido-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 178929,
+      "sha256": "9397b4cdd93f35ae8c4f8678dc72c3ec387912ea3589de7eee595ef67ac16368",
+      "traducao_pt": "Ah, que bom que você está aqui! Falta um pedaço do meu mapa antigo, que meu avô desenhou. Um pedaço está com o Herr Brandt no antiquário, o último com uma amiga minha na França.",
+      "falante": "frau-yilmaz",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-vizinho-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-vizinho-a0.mp3",
+      "idioma": "de",
+      "texto": "Frau Yilmaz ist nicht da. Hier, bitte – ein Brief für Sie.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "MMwckqU477oQxnAk1SgA",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[friendly] [slowly] Frau Yilmaz ist nicht da. [warmly] Hier, bitte – ein Brief für Sie.",
+        "legado": "audio/de/npc/piloto-vizinho-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 72767,
+      "sha256": "4f7bf10d0c77d9a05aa9655ab63baedbefe490d851af86a0b530bae04207f727",
+      "traducao_pt": "A Frau Yilmaz não está. Aqui, por favor, uma carta para você.",
+      "falante": "herr-meier",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-vizinho-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-vizinho-b1.mp3",
+      "idioma": "de",
+      "texto": "Frau Yilmaz? Die ist kurz zum Großmarkt gefahren. Sie hat mir einen Umschlag für Sie dagelassen, mit einem Kartenstück und einem Zettel auf Französisch.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "MMwckqU477oQxnAk1SgA",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[hurried] Frau Yilmaz? Die ist kurz zum Großmarkt gefahren. [friendly] Sie hat mir einen Umschlag für Sie dagelassen, mit einem Kartenstück und einem Zettel auf Französisch.",
+        "legado": "audio/de/npc/piloto-vizinho-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 126684,
+      "sha256": "12f962296c8cefefa6cbd819158493df7379eeafa07eb743513441e2657dc9af",
+      "traducao_pt": "A Frau Yilmaz? Ela foi rapidinho ao atacadão. Deixou comigo um envelope para você, com um pedaço de mapa e um bilhete em francês.",
+      "falante": "herr-meier",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-banca-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-banca-a0.mp3",
+      "idioma": "de",
+      "texto": "Die Kisten hier, bitte. Danke! Acht Euro für Sie.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[cheerful] [slowly] Die Kisten hier, bitte. Danke! [warmly] Acht Euro für Sie.",
+        "legado": "audio/de/npc/piloto-banca-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 58557,
+      "sha256": "aa76b5fd203256c9940ef80dabc2d0b071e676727b53f0ae0f793bf855fce27d",
+      "traducao_pt": "As caixas aqui, por favor. Obrigada! Oito euros para você.",
+      "falante": "frau-yilmaz",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-banca-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-banca-b1.mp3",
+      "idioma": "de",
+      "texto": "Die Kisten kommen hinten in den Wagen, die Waage bitte vorsichtig in die rote Tasche. Danach bekommen Sie acht Euro.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "otF9rqKzRHFgfwf6serQ",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[practical] Die Kisten kommen hinten in den Wagen, [cautiously] die Waage bitte vorsichtig in die rote Tasche. [cheerful] Danach bekommen Sie acht Euro.",
+        "legado": "audio/de/npc/piloto-banca-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 111220,
+      "sha256": "590c837f8720e13e59bebea260bf484d0044942c108baf7d590062962b3f1e19",
+      "traducao_pt": "As caixas vão lá atrás, na van; a balança, com cuidado, na bolsa vermelha. Depois você recebe oito euros.",
+      "falante": "frau-yilmaz",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-troca-sued-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-troca-sued-a0.mp3",
+      "idioma": "de",
+      "texto": "Guten Tag! Was suchen Sie?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] [slowly] Guten Tag! [curious] Was suchen Sie?",
+        "legado": "audio/de/npc/piloto-troca-sued-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 41838,
+      "sha256": "134aabab920217b57c4670f63b006747eeb6984c7824d8374843306e5f4f6466",
+      "traducao_pt": "Bom dia! O que o senhor procura?",
+      "falante": "herr-brandt",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-troca-sued-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-troca-sued-b1.mp3",
+      "idioma": "de",
+      "texto": "Guten Tag! Kann ich Ihnen helfen?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Guten Tag! [curious] Kann ich Ihnen helfen?",
+        "legado": "audio/de/npc/piloto-troca-sued-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 41838,
+      "sha256": "f9c6f7f8e251f2f0bfd65a883e8724eeeac82544c7be5d1a9610b07b3e341f30",
+      "traducao_pt": "Bom dia! Posso ajudar?",
+      "falante": "herr-brandt",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-compra-sued-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-compra-sued-a0.mp3",
+      "idioma": "de",
+      "texto": "Das Kartenstück? Sechs Euro.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[curious] [slowly] Das Kartenstück? [chuckles] Sechs Euro.",
+        "legado": "audio/de/npc/piloto-compra-sued-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 65244,
+      "sha256": "3682a59e5caee0d48601b8623d0a3e4f79cd21d5b3f70746b213a4ed8b4f702d",
+      "traducao_pt": "O pedaço do mapa? Seis euros.",
+      "falante": "herr-brandt",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-piloto-compra-sued-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/piloto-compra-sued-b1.mp3",
+      "idioma": "de",
+      "texto": "Das Kartenstück? Das ist alt und selten … sagen wir sechs Euro.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[thoughtfully] Das Kartenstück? [proudly] Das ist alt und selten … [chuckles] sagen wir sechs Euro.",
+        "legado": "audio/de/npc/piloto-compra-sued-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 95755,
+      "sha256": "7fc0b25f117854eb4c5772e4471564e7ec48a7c4706aa364ca758b558ffb327f",
+      "traducao_pt": "O pedaço do mapa? É antigo e raro… digamos seis euros.",
+      "falante": "herr-brandt",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-de-luna-keller-bitte-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-bitte-a0.mp3",
+      "idioma": "de",
+      "texto": "Hallo! Das ist Luna. Mein Knie tut heute weh. Gehen Sie mit Luna in den Park? Bitte!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Hallo! Das ist Luna. [sighs] Mein Knie tut heute weh. [hopeful] Gehen Sie mit Luna in den Park? Bitte!",
+        "legado": "audio/de/npc/luna-keller-bitte-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 117489,
+      "sha256": "97b9a1a9f29a69312d6f8a360e2e290c40728a801846e7ed7b6d10c2fc5f92a8",
+      "traducao_pt": "Olá! Esta é a Luna. Meu joelho está doendo hoje. Você vai com a Luna ao parque? Por favor!",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-keller-bitte-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-bitte-b1.mp3",
+      "idioma": "de",
+      "texto": "Ach, wie schön, dass Sie vorbeikommen! Mein Knie macht heute wieder Ärger, und Luna wartet schon seit dem Frühstück auf ihren Spaziergang. Hätten Sie Lust, mit ihr eine Runde durch den Stadtgarten zu drehen? Die Leine hängt an der Tür.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Ach, wie schön, dass Sie vorbeikommen! [sighs] Mein Knie macht heute wieder Ärger, und Luna wartet schon seit dem Frühstück auf ihren Spaziergang. [hopeful] Hätten Sie Lust, mit ihr eine Runde durch den Stadtgarten zu drehen? Die Leine hängt an der Tür.",
+        "legado": "audio/de/npc/luna-keller-bitte-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 217381,
+      "sha256": "823815aace2e063992aaacf2cadef589ebe4a959b358f9f77608d8e60a95877f",
+      "traducao_pt": "Ah, que bom que você passou! Meu joelho está incomodando de novo, e a Luna espera o passeio desde o café da manhã. Teria vontade de dar uma volta com ela pelo Stadtgarten? A guia está pendurada na porta.",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-keller-dank-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-dank-a0.mp3",
+      "idioma": "de",
+      "texto": "Danke schön! Luna ist so froh. Kommen Sie morgen wieder mit?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[happy] Danke schön! Luna ist so froh. [warmly] Kommen Sie morgen wieder mit?",
+        "legado": "audio/de/npc/luna-keller-dank-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 75275,
+      "sha256": "915dec37515f119d13154eb3bc6c02088acd377021ff342e04f5deb5bf8e6b24",
+      "traducao_pt": "Muito obrigada! A Luna está tão feliz. Você vem junto de novo amanhã?",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-keller-dank-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-dank-b1.mp3",
+      "idioma": "de",
+      "texto": "Danke Ihnen! So müde und zufrieden habe ich Luna lange nicht gesehen. Irgendwann zeige ich Ihnen ihren Lieblingsweg am Schlossberg – aber nur, wenn Sie Lust haben!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[happy] Danke Ihnen! [laughs softly] So müde und zufrieden habe ich Luna lange nicht gesehen. [warmly] Irgendwann zeige ich Ihnen ihren Lieblingsweg am Schlossberg – aber nur, wenn Sie Lust haben!",
+        "legado": "audio/de/npc/luna-keller-dank-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 168898,
+      "sha256": "89fefbefe71a66ed0c229788a6fd34417489b07d1e3037b6b5f3ad2b9585d5a8",
+      "traducao_pt": "Obrigada! Fazia tempo que eu não via a Luna tão cansada e contente. Um dia eu te mostro o caminho preferido dela no Schlossberg, mas só se você tiver vontade!",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-keller-sorge-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-sorge-a0.mp3",
+      "idioma": "de",
+      "texto": "Hilfe! Luna ist verletzt, die Pfote! Bitte, zur Tierärztin, sofort!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[panicked] Hilfe! Luna ist verletzt, die Pfote! [urgent] Bitte, zur Tierärztin, sofort!",
+        "legado": "audio/de/npc/luna-keller-sorge-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 81545,
+      "sha256": "ea8a2768c681e2183c88eb38727f6ba49364dc3c021ddea7e253d7e6d1fb0b68",
+      "traducao_pt": "Socorro! A Luna se machucou, a pata! Por favor, para a veterinária, já!",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-keller-sorge-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-sorge-b1.mp3",
+      "idioma": "de",
+      "texto": "Gut, dass Sie da sind! Luna ist an der Dreisam in eine Glasscherbe getreten, die Pfote blutet. Die Praxis von Dr. Aydin ist gleich um die Ecke. Kommen Sie mit? Ich bin ganz durcheinander.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[relieved] Gut, dass Sie da sind! [worried] Luna ist an der Dreisam in eine Glasscherbe getreten, die Pfote blutet. Die Praxis von Dr. Aydin ist gleich um die Ecke. Kommen Sie mit? [shaky] Ich bin ganz durcheinander.",
+        "legado": "audio/de/npc/luna-keller-sorge-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 178929,
+      "sha256": "d30c2df67f51288f68239a23c92c9d121e9b549fe1998cc040c309855cd4c827",
+      "traducao_pt": "Que bom que você está aqui! A Luna pisou num caco de vidro na beira do Dreisam, a pata está sangrando. A clínica da Dr. Aydin é logo ali na esquina. Você vem junto? Estou muito nervosa.",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-tieraerztin-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-tieraerztin-a0.mp3",
+      "idioma": "de",
+      "texto": "Die Pfote ist okay. Luna braucht Ruhe. Die Pfote nicht nass machen! Und in drei Tagen wieder hier, bitte.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "coPfQIqaxowKv5u2s2bV",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[calmly] Die Pfote ist okay. Luna braucht Ruhe. [firmly] Die Pfote nicht nass machen! [reassuring] Und in drei Tagen wieder hier, bitte.",
+        "legado": "audio/de/npc/luna-tieraerztin-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 111220,
+      "sha256": "31b3f58797f477794dc4946f86e29b737a3768894c2055d72d99d44bdcf50db4",
+      "traducao_pt": "A pata está bem. A Luna precisa de descanso. Não molhe a pata! E volte aqui daqui a três dias, por favor.",
+      "falante": "dr-aydin",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-tieraerztin-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-tieraerztin-b1.mp3",
+      "idioma": "de",
+      "texto": "Zum Glück nichts Schlimmes. Der Verband sollte trocken bleiben, also bei Regen lieber nur kurz raus. Toben darf sie ein paar Tage nicht. Kommen Sie bitte in drei Tagen zur Kontrolle.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "coPfQIqaxowKv5u2s2bV",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[reassuring] Zum Glück nichts Schlimmes. [calmly] Der Verband sollte trocken bleiben, also bei Regen lieber nur kurz raus. Toben darf sie ein paar Tage nicht. Kommen Sie bitte in drei Tagen zur Kontrolle.",
+        "legado": "audio/de/npc/luna-tieraerztin-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 162211,
+      "sha256": "e9ac7b6d2e3dfb87f834c8d8a6ee58bbf61d97d3991d0fb3e6041ae408bfbd14",
+      "traducao_pt": "Por sorte, nada grave. O curativo deveria ficar seco, então na chuva é melhor sair só um pouquinho. Correr e brincar ela não pode por uns dias. Voltem daqui a três dias para revisão, por favor.",
+      "falante": "dr-aydin",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-keller-tierheim-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-tierheim-a0.mp3",
+      "idioma": "de",
+      "texto": "Luna kommt aus dem Tierheim. Sie war klein und hatte Angst. Jetzt ist sie meine Familie.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[softly] Luna kommt aus dem Tierheim. Sie war klein und hatte Angst. [warmly] Jetzt ist sie meine Familie.",
+        "legado": "audio/de/npc/luna-keller-tierheim-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 103278,
+      "sha256": "5feee670edea6443c5185d57aee8be5ad12c09d7146ef71fe64473b931fdf342",
+      "traducao_pt": "A Luna veio do abrigo de animais. Ela era pequena e tinha medo. Agora ela é minha família.",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-keller-tierheim-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-keller-tierheim-b1.mp3",
+      "idioma": "de",
+      "texto": "Wissen Sie, als meine Tochter nach Hamburg gezogen ist, war die Wohnung plötzlich so still. Da habe ich Luna aus dem Tierheim geholt. Sie hatte vor allem Angst, sogar vor der Straßenbahn. Seitdem gehen wir jeden Tag hier hoch.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[nostalgic] Wissen Sie, als meine Tochter nach Hamburg gezogen ist, war die Wohnung plötzlich so still. [softly] Da habe ich Luna aus dem Tierheim geholt. Sie hatte vor allem Angst, sogar vor der Straßenbahn. [warmly] Seitdem gehen wir jeden Tag hier hoch.",
+        "legado": "audio/de/npc/luna-keller-tierheim-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 218635,
+      "sha256": "ebcf802dfc8e7837c9635ca07a91aed21986d5bf6ae530e04723ba191ba3502f",
+      "traducao_pt": "Sabe, quando minha filha se mudou para Hamburgo, o apartamento de repente ficou tão quieto. Aí eu fui buscar a Luna no abrigo. Ela tinha medo de tudo, até do bonde. Desde então, a gente sobe aqui todo dia.",
+      "falante": "frau-keller",
+      "situacao": "luna"
+    },
+    {
+      "id": "voz-de-luna-greet-primeira",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-greet-primeira.mp3",
+      "idioma": "de",
+      "texto": "Hallo! Ich bin Frau Keller, Ihre Nachbarin. Und das hier ist Luna.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Hallo! Ich bin Frau Keller, Ihre Nachbarin. [laughs softly] Und das hier ist Luna.",
+        "legado": "audio/de/npc/luna-greet-primeira.mp3"
+      },
+      "pago": true,
+      "bytes": 86978,
+      "sha256": "9155902387088b8bd8d4c9701fee68c253edbdea4456751455477e9e82999b1c",
+      "traducao_pt": "Olá! Eu sou a Frau Keller, sua vizinha. E esta aqui é a Luna.",
+      "falante": "frau-keller",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-luna-greet-reencontro",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-greet-reencontro.mp3",
+      "idioma": "de",
+      "texto": "Ach, schön, Sie wiederzusehen! Luna hat Sie sofort erkannt.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[delighted] Ach, schön, Sie wiederzusehen! [laughs] Luna hat Sie sofort erkannt.",
+        "legado": "audio/de/npc/luna-greet-reencontro.mp3"
+      },
+      "pago": true,
+      "bytes": 74021,
+      "sha256": "7e9641810f52602fdb2f893f7f58fcea54f2c0e2bc6694ca6d9e6f18882bf544",
+      "traducao_pt": "Ah, que bom te ver de novo! A Luna te reconheceu na hora.",
+      "falante": "frau-keller",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-luna-greet-depois-recusa",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-greet-depois-recusa.mp3",
+      "idioma": "de",
+      "texto": "Kein Problem! Ein andermal vielleicht.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[kindly] Kein Problem! Ein andermal vielleicht.",
+        "legado": "audio/de/npc/luna-greet-depois-recusa.mp3"
+      },
+      "pago": true,
+      "bytes": 41838,
+      "sha256": "a709cf67ac10cfe31bac0022be1b6164fdb421713e08ba3d292ce542ea59526e",
+      "traducao_pt": "Sem problema! Quem sabe outra hora.",
+      "falante": "frau-keller",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-luna-greet-depois-capitulo",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-greet-depois-capitulo.mp3",
+      "idioma": "de",
+      "texto": "Danke noch mal für heute! Luna schläft schon.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] Danke noch mal für heute! [whispers] Luna schläft schon.",
+        "legado": "audio/de/npc/luna-greet-depois-capitulo.mp3"
+      },
+      "pago": true,
+      "bytes": 52287,
+      "sha256": "a7ded99ca194fbbc7e40aef01755281f65d8d2f3fc9d05ad69a0e3528bb15162",
+      "traducao_pt": "Obrigada de novo por hoje! A Luna já está dormindo.",
+      "falante": "frau-keller",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-luna-greet-rotina",
+      "tipo": "audio",
+      "arquivo": "voz/de/luna-greet-rotina.mp3",
+      "idioma": "de",
+      "texto": "Hallo! Luna freut sich, Sie zu sehen.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[cheerful] Hallo! Luna freut sich, Sie zu sehen.",
+        "legado": "audio/de/npc/luna-greet-rotina.mp3"
+      },
+      "pago": true,
+      "bytes": 46018,
+      "sha256": "0643bb2358677e4e4a36d129c8f2087ae8a62f296ca2fc51bc5cad45f353878e",
+      "traducao_pt": "Olá! A Luna fica feliz em te ver.",
+      "falante": "frau-keller",
+      "situacao": "greet"
+    },
+    {
+      "id": "voz-de-feira-brandt-uhr-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/feira-brandt-uhr-a0.mp3",
+      "idioma": "de",
+      "texto": "Schauen Sie! Eine Kuckucksuhr, sehr alt. Aber der Kuckuck fehlt. Sie ist für die Ausstellung.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[excited] Schauen Sie! Eine Kuckucksuhr, sehr alt. [sighs] Aber der Kuckuck fehlt. [proudly] Sie ist für die Ausstellung.",
+        "legado": "audio/de/npc/feira-brandt-uhr-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 117489,
+      "sha256": "d48a90e255a7478c7cd6b88293ba84cb98cdd88f79ff90858a8ce129ce285c42",
+      "traducao_pt": "Olhe! Um relógio cuco, muito antigo. Mas falta o cuco. É para a exposição.",
+      "falante": "herr-brandt",
+      "situacao": "feira"
+    },
+    {
+      "id": "voz-de-feira-brandt-uhr-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/feira-brandt-uhr-b1.mp3",
+      "idioma": "de",
+      "texto": "Die hier habe ich letzte Woche auf einem Dachboden in Herdern gefunden. Schwarzwald, schätze ich, über hundert Jahre alt. Leider fehlt der Kuckuck, und das Etikett ist kaum lesbar. Wenn Sie sie bis zur Ausstellung im Kaufhaus zum Laufen bringen, gehört sie Ihnen.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[excited] Die hier habe ich letzte Woche auf einem Dachboden in Herdern gefunden. [thoughtfully] Schwarzwald, schätze ich, über hundert Jahre alt. [sighs] Leider fehlt der Kuckuck, und das Etikett ist kaum lesbar. [conspiratorially] Wenn Sie sie bis zur Ausstellung im Kaufhaus zum Laufen bringen, gehört sie Ihnen.",
+        "legado": "audio/de/npc/feira-brandt-uhr-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 272552,
+      "sha256": "99e5b88b1077ddc2cf148a21ab935971d61e7755cfd955564d97d7606154fd8d",
+      "traducao_pt": "Este aqui eu achei semana passada num sótão em Herdern. Floresta Negra, eu acho, mais de cem anos. Infelizmente falta o cuco, e a etiqueta mal dá para ler. Se você fizer ele funcionar até a exposição no Kaufhaus, ele é seu.",
+      "falante": "herr-brandt",
+      "situacao": "feira"
+    },
+    {
+      "id": "voz-de-feira-lenz-brief-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/feira-lenz-brief-a0.mp3",
+      "idioma": "de",
+      "texto": "Der Brief ist von 1890. Johann Wehrle schreibt: Der Kuckuck ist aus Nussbaum. Die Werkstatt bekommt sein Sohn Anton.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[slowly] Der Brief ist von 1890. [reading] Johann Wehrle schreibt: Der Kuckuck ist aus Nussbaum. Die Werkstatt bekommt sein Sohn Anton.",
+        "legado": "audio/de/npc/feira-lenz-brief-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 163465,
+      "sha256": "22446706f3daee679b770d2f73d1a9e0a09f38cd8bcad5da86adb7439182e1c0",
+      "traducao_pt": "A carta é de 1890. Johann Wehrle escreve: o cuco é de nogueira. A oficina fica com o filho dele, Anton.",
+      "falante": "dr-lenz",
+      "situacao": "feira"
+    },
+    {
+      "id": "voz-de-feira-lenz-brief-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/feira-lenz-brief-b1.mp3",
+      "idioma": "de",
+      "texto": "Das ist Kurrentschrift, die kann heute kaum noch jemand lesen. Johann Wehrle schreibt 1890 an einen Kunden in Freiburg: Den Kuckuck schnitze er immer selbst, aus Nussbaum, mit roten Flügelspitzen. Und die Werkstatt übernimmt bald sein Sohn Anton.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[thoughtfully] Das ist Kurrentschrift, die kann heute kaum noch jemand lesen. [slowly] Johann Wehrle schreibt 1890 an einen Kunden in Freiburg: Den Kuckuck schnitze er immer selbst, aus Nussbaum, mit roten Flügelspitzen. [softly] Und die Werkstatt übernimmt bald sein Sohn Anton.",
+        "legado": "audio/de/npc/feira-lenz-brief-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 289270,
+      "sha256": "1f8550fe35f8e6dae01d736eaba47eee899ef5b7f3c18e41c925d8197f2a3aeb",
+      "traducao_pt": "Isto é letra Kurrent, quase ninguém sabe ler hoje. Johann Wehrle escreve em 1890 a um cliente em Freiburg: o cuco ele sempre entalha pessoalmente, em nogueira, com as pontas das asas vermelhas. E logo o filho, Anton, vai assumir a oficina.",
+      "falante": "dr-lenz",
+      "situacao": "feira"
+    },
+    {
+      "id": "voz-de-feira-sommer-anleitung-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/feira-sommer-anleitung-a0.mp3",
+      "idioma": "de",
+      "texto": "Erst putzen, dann ölen. Dann den Kuckuck einsetzen. Vorsichtig, bitte!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "zKHQdbB8oaQ7roNTiDTK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[matter-of-fact] Erst putzen, dann ölen. Dann den Kuckuck einsetzen. [firmly] Vorsichtig, bitte!",
+        "legado": "audio/de/npc/feira-sommer-anleitung-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 80291,
+      "sha256": "3e0531a61d6e93208f674f279186239787bd2ed8f4d1c1b834042a60f457853c",
+      "traducao_pt": "Primeiro limpar, depois lubrificar. Depois colocar o cuco. Com cuidado, por favor!",
+      "falante": "frau-sommer",
+      "situacao": "feira"
+    },
+    {
+      "id": "voz-de-feira-sommer-anleitung-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/feira-sommer-anleitung-b1.mp3",
+      "idioma": "de",
+      "texto": "Zuerst reinigen wir das Werk, aber ohne Wasser. Dann kommt ein Tropfen Öl an jede Achse, wirklich nur einer. Erst wenn das Pendel gleichmäßig schwingt, setzen Sie den Kuckuck ein, sonst verbiegt sich der Draht.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "zKHQdbB8oaQ7roNTiDTK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[matter-of-fact] Zuerst reinigen wir das Werk, aber ohne Wasser. Dann kommt ein Tropfen Öl an jede Achse, [firmly] wirklich nur einer. Erst wenn das Pendel gleichmäßig schwingt, setzen Sie den Kuckuck ein, sonst verbiegt sich der Draht.",
+        "legado": "audio/de/npc/feira-sommer-anleitung-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 208604,
+      "sha256": "90b763acdce062f9b9e53840401b63f0e99c0a7a53132ccccfe7d4ded76692cb",
+      "traducao_pt": "Primeiro limpamos o mecanismo, mas sem água. Depois vai uma gota de óleo em cada eixo, só uma mesmo. Só quando o pêndulo balançar regular, você coloca o cuco; senão o arame entorta.",
+      "falante": "frau-sommer",
+      "situacao": "feira"
+    },
+    {
+      "id": "voz-de-memoria-herr-brandt-vendeu-original",
+      "tipo": "audio",
+      "arquivo": "voz/de/memoria-herr-brandt-vendeu-original.mp3",
+      "idioma": "de",
+      "texto": "Ihre Uhr hat einen Sammler aus Basel glücklich gemacht. Er fragt, ob Sie noch mehr finden.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[pleased] Ihre Uhr hat einen Sammler aus Basel glücklich gemacht. [curious] Er fragt, ob Sie noch mehr finden.",
+        "legado": "audio/de/npc/memoria-herr-brandt-vendeu-original.mp3"
+      },
+      "pago": true,
+      "bytes": 85724,
+      "sha256": "38e3d516c049934f7dc5f1d675022212a2ef45bfe3c294070b7b06dcc842fcae",
+      "traducao_pt": "O seu relógio deixou feliz um colecionador de Basileia. Ele pergunta se você acha mais.",
+      "falante": "herr-brandt",
+      "situacao": "memoria"
+    },
+    {
+      "id": "voz-de-memoria-herr-brandt-vendeu",
+      "tipo": "audio",
+      "arquivo": "voz/de/memoria-herr-brandt-vendeu.mp3",
+      "idioma": "de",
+      "texto": "Die Uhr ist schon weg, ein Tourist hat sie gekauft. Danke für die Arbeit!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[matter-of-fact] Die Uhr ist schon weg, ein Tourist hat sie gekauft. [warmly] Danke für die Arbeit!",
+        "legado": "audio/de/npc/memoria-herr-brandt-vendeu.mp3"
+      },
+      "pago": true,
+      "bytes": 72767,
+      "sha256": "de31d1bbe59feecfbb25115a2b02de0fe2448842fff26d8aa3a706c79302cb7f",
+      "traducao_pt": "O relógio já foi, um turista comprou. Obrigado pelo trabalho!",
+      "falante": "herr-brandt",
+      "situacao": "memoria"
+    },
+    {
+      "id": "voz-de-memoria-herr-brandt-emprestou",
+      "tipo": "audio",
+      "arquivo": "voz/de/memoria-herr-brandt-emprestou.mp3",
+      "idioma": "de",
+      "texto": "Alle bleiben vor Ihrer Uhr stehen! Und um zwölf ruft der Kuckuck. Die Kinder lieben das.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[delighted] Alle bleiben vor Ihrer Uhr stehen! Und um zwölf ruft der Kuckuck. [laughs] Die Kinder lieben das.",
+        "legado": "audio/de/npc/memoria-herr-brandt-emprestou.mp3"
+      },
+      "pago": true,
+      "bytes": 107458,
+      "sha256": "e6eb511a6f915344d677545aca7a80fdf3e105efac55186c6353a3f6bb3626ae",
+      "traducao_pt": "Todo mundo para na frente do seu relógio! E ao meio-dia o cuco canta. As crianças adoram.",
+      "falante": "herr-brandt",
+      "situacao": "memoria"
+    },
+    {
+      "id": "voz-de-memoria-herr-brandt-guardou",
+      "tipo": "audio",
+      "arquivo": "voz/de/memoria-herr-brandt-guardou.mp3",
+      "idioma": "de",
+      "texto": "Und? Ruft der Kuckuck noch pünktlich? Schade für die Ausstellung, aber bei Ihnen ist sie gut aufgehoben.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "kaGxVtjLwllv1bi2GFag",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[curious] Und? Ruft der Kuckuck noch pünktlich? [sighs] Schade für die Ausstellung, [warmly] aber bei Ihnen ist sie gut aufgehoben.",
+        "legado": "audio/de/npc/memoria-herr-brandt-guardou.mp3"
+      },
+      "pago": true,
+      "bytes": 130446,
+      "sha256": "e6814d1b6fa17789c0d7e64b0b1986fead15ff9a187f65acfcca7792f5e22dc1",
+      "traducao_pt": "E aí? O cuco ainda canta na hora certa? Pena para a exposição, mas com você ele está em boas mãos.",
+      "falante": "herr-brandt",
+      "situacao": "memoria"
+    },
+    {
+      "id": "voz-de-memoria-toni-wehrle-bisneto",
+      "tipo": "audio",
+      "arquivo": "voz/de/memoria-toni-wehrle-bisneto.mp3",
+      "idioma": "de",
+      "texto": "Ich habe meiner Mutter von der Uhr erzählt. Sie hat geweint. Nächstes Jahr bringe ich alte Fotos mit.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "vmVmHDKBkkCgbLVIOJRb",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[moved] Ich habe meiner Mutter von der Uhr erzählt. [softly] Sie hat geweint. [warmly] Nächstes Jahr bringe ich alte Fotos mit.",
+        "legado": "audio/de/npc/memoria-toni-wehrle-bisneto.mp3"
+      },
+      "pago": true,
+      "bytes": 106204,
+      "sha256": "df35361f806c56ef6b184eb5eb646aa202057a9db67fe3ea9278373f13926d5a",
+      "traducao_pt": "Contei à minha mãe sobre o relógio. Ela chorou. Ano que vem eu trago fotos antigas.",
+      "falante": "toni-wehrle",
+      "situacao": "memoria"
+    },
+    {
+      "id": "voz-de-memoria-frau-sommer-restaurou",
+      "tipo": "audio",
+      "arquivo": "voz/de/memoria-frau-sommer-restaurou.mp3",
+      "idioma": "de",
+      "texto": "Die Wehrle-Uhr? So ein schönes Werk hatte ich lange nicht auf dem Tisch.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "zKHQdbB8oaQ7roNTiDTK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[appreciative] Die Wehrle-Uhr? So ein schönes Werk hatte ich lange nicht auf dem Tisch.",
+        "legado": "audio/de/npc/memoria-frau-sommer-restaurou.mp3"
+      },
+      "pago": true,
+      "bytes": 80291,
+      "sha256": "26d327d178568084caee049caa89c9993ae9be655c1dcc2d8514d8c79be1a6c3",
+      "traducao_pt": "O relógio do Wehrle? Fazia tempo que não tinha um mecanismo tão bonito na bancada.",
+      "falante": "frau-sommer",
+      "situacao": "memoria"
+    },
+    {
+      "id": "voz-de-pao-gruber-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-gruber-a0.mp3",
+      "idioma": "de",
+      "texto": "Das Brot ist zu klein! Fünfhundert Gramm? Nein, das ist zu leicht!",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "TUKJhQmz3RPYBNAgC5A1",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[annoyed] Das Brot ist zu klein! [indignant] Fünfhundert Gramm? Nein, das ist zu leicht!",
+        "legado": "audio/de/npc/pao-gruber-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 90740,
+      "sha256": "3a96d13c8a8f16fd26033333a64783d1c690837dbfd567838efcb262facd8a16",
+      "traducao_pt": "O pão está pequeno demais! Quinhentos gramas? Não, isto está leve demais!",
+      "falante": "herr-gruber",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-gruber-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-gruber-b1.mp3",
+      "idioma": "de",
+      "texto": "Seit zwanzig Jahren kaufe ich hier jeden Morgen mein Bauernbrot. Fünfhundert Gramm, steht auf dem Schild. Das stimmt nicht: Zu Hause auf der Waage waren es nur vierhundertdreißig! Der Marktmeister soll sich das ansehen.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "TUKJhQmz3RPYBNAgC5A1",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[grumbling] Seit zwanzig Jahren kaufe ich hier jeden Morgen mein Bauernbrot. Fünfhundert Gramm, steht auf dem Schild. [indignant] Das stimmt nicht: Zu Hause auf der Waage waren es nur vierhundertdreißig! [firmly] Der Marktmeister soll sich das ansehen.",
+        "legado": "audio/de/npc/pao-gruber-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 213620,
+      "sha256": "a43787a07d6d83e010d20fd236dd9407f7002b9a0f18f511dd97b51ae1473722",
+      "traducao_pt": "Há vinte anos compro aqui meu pão toda manhã. Quinhentos gramas, diz a placa. Não é verdade: em casa, na balança, deu só quatrocentos e trinta! O Marktmeister tem que ver isso.",
+      "falante": "herr-gruber",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-hug-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-hug-a0.mp3",
+      "idioma": "de",
+      "texto": "Mein Brot wiegt immer 500 Gramm. Und die Tüte? Die ist alt! Meine Bäckerei in der Gerberau ist seit zehn Jahren zu.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "uvysWDLbKpA4XvpD3GI6",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[calmly] Mein Brot wiegt immer 500 Gramm. [surprised] Und die Tüte? Die ist alt! [sighs] Meine Bäckerei in der Gerberau ist seit zehn Jahren zu.",
+        "legado": "audio/de/npc/pao-hug-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 152180,
+      "sha256": "d8322294a5681e3cf73cbb835f0fa5dee7a8f67c19d0aac8b2f73448e0b74089",
+      "traducao_pt": "Meu pão sempre pesa 500 gramas. E o saco? É velho! Minha padaria na Gerberau está fechada há dez anos.",
+      "falante": "frau-hug",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-hug-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-hug-b1.mp3",
+      "idioma": "de",
+      "texto": "Mein Bauernbrot wiegt immer etwas mehr als 500 Gramm, das können Sie gern nachwiegen. Aber diese Tüte … die habe ich nicht mehr, seit die Bäckerei vor zehn Jahren aus der Gerberau auf den Markt gezogen ist. Wer hat die denn noch?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "uvysWDLbKpA4XvpD3GI6",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[offended] Mein Bauernbrot wiegt immer etwas mehr als 500 Gramm, das können Sie gern nachwiegen. [puzzled] Aber diese Tüte … die habe ich nicht mehr, seit die Bäckerei vor zehn Jahren aus der Gerberau auf den Markt gezogen ist. [curious] Wer hat die denn noch?",
+        "legado": "audio/de/npc/pao-hug-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 214874,
+      "sha256": "ca8a46e3814e45293542c06f17ff2e5f8fe405f82f2f4769f20f85e962d31882",
+      "traducao_pt": "Meu pão camponês sempre pesa um pouco mais de 500 gramas, pode pesar de novo. Mas este saco… eu não tenho mais, desde que a padaria se mudou da Gerberau para a feira, há dez anos. Quem ainda tem isso?",
+      "falante": "frau-hug",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-lenz-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-lenz-a0.mp3",
+      "idioma": "de",
+      "texto": "Schauen Sie hier, am Turm: Brote aus Stein! 1270, 1317, 1320. Früher war ein Brot zu klein? Dann gab es Ärger.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[enthusiastic] Schauen Sie hier, am Turm: Brote aus Stein! [slowly] 1270, 1317, 1320. [amused] Früher war ein Brot zu klein? Dann gab es Ärger.",
+        "legado": "audio/de/npc/pao-lenz-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 241623,
+      "sha256": "385cf9c6605ae09ff5204726104b2ce2726d42eb28376d06957c0f17ead18687",
+      "traducao_pt": "Olhem aqui, na torre: pães de pedra! 1270, 1317, 1320. Antigamente, o pão estava pequeno demais? Aí dava problema.",
+      "falante": "dr-lenz",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-lenz-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-lenz-b1.mp3",
+      "idioma": "de",
+      "texto": "Hier am Turm sehen Sie die alten Brotmaße: 1270, 1317, 1320. Im Mittelalter mussten die Bäcker ihr Brot mindestens so groß backen wie diese Formen. Wenn das Getreide teuer war, blieb der Preis gleich, und das Brot wurde kleiner. Die Formen zeigten allen, wie groß ein Brot sein musste.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[thoughtfully] Hier am Turm sehen Sie die alten Brotmaße: 1270, 1317, 1320. Im Mittelalter mussten die Bäcker ihr Brot mindestens so groß backen wie diese Formen. [knowingly] Wenn das Getreide teuer war, blieb der Preis gleich, und das Brot wurde kleiner. [warmly] Die Formen zeigten allen, wie groß ein Brot sein musste.",
+        "legado": "audio/de/npc/pao-lenz-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 374952,
+      "sha256": "482caa5e25150bb10b6f4c4dadc07468971cfa009dc060dc0556d04dc46b4021",
+      "traducao_pt": "Aqui na torre vocês veem as antigas medidas de pão: 1270, 1317, 1320. Na Idade Média, os padeiros tinham que assar o pão pelo menos do tamanho destas formas. Quando o grão estava caro, o preço continuava igual e o pão ficava menor. As formas mostravam a todos o tamanho que um pão tinha que ter.",
+      "falante": "dr-lenz",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-gruber-wo-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-gruber-wo-a0.mp3",
+      "idioma": "de",
+      "texto": "Oh … Das Brot ist nicht von Frau Hug. Es ist von einem Stand neben der Tür vom Münster. Ein junger Mann.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "TUKJhQmz3RPYBNAgC5A1",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[embarrassed] Oh … Das Brot ist nicht von Frau Hug. [hesitant] Es ist von einem Stand neben der Tür vom Münster. Ein junger Mann.",
+        "legado": "audio/de/npc/pao-gruber-wo-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 125430,
+      "sha256": "40d1eee5e2c7758f6887b19f3ed3702e067470aebbfb7223aabc7341b4c5112b",
+      "traducao_pt": "Ah… O pão não é da Frau Hug. É de uma banca ao lado da porta do Münster. Um rapaz.",
+      "falante": "herr-gruber",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-gruber-wo-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-gruber-wo-b1.mp3",
+      "idioma": "de",
+      "texto": "Ach, wie peinlich. An dem Morgen war bei Frau Hug so eine lange Schlange, da bin ich zum neuen Stand an der Nordseite gegangen, neben der Tür vom Münster. Ein junger Mann, Sauerteigbrot. Die Tüte sah aus wie immer, deshalb habe ich gar nicht nachgedacht.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "TUKJhQmz3RPYBNAgC5A1",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[embarrassed] Ach, wie peinlich. An dem Morgen war bei Frau Hug so eine lange Schlange, da bin ich zum neuen Stand an der Nordseite gegangen, neben der Tür vom Münster. [hesitant] Ein junger Mann, Sauerteigbrot. [sheepishly] Die Tüte sah aus wie immer, deshalb habe ich gar nicht nachgedacht.",
+        "legado": "audio/de/npc/pao-gruber-wo-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 262103,
+      "sha256": "387ab55b91f0e41ea7f80032bb94ef9adb441e7102adab55666aa51089a6dd4b",
+      "traducao_pt": "Ai, que vergonha. Naquela manhã a fila na Frau Hug estava enorme, aí fui à banca nova do lado norte, ao lado da porta do Münster. Um rapaz, pão de fermentação natural. O saco parecia o de sempre, por isso nem pensei.",
+      "falante": "herr-gruber",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-kern-hoeren-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-kern-hoeren-a0.mp3",
+      "idioma": "de",
+      "texto": "Mein Teig wiegt genau 500 Gramm. Erst wiege ich den Teig, dann backe ich das Brot. Eine Stunde.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[proudly] Mein Teig wiegt genau 500 Gramm. Erst wiege ich den Teig, dann backe ich das Brot. [cheerfully] Eine Stunde.",
+        "legado": "audio/de/npc/pao-kern-hoeren-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 111220,
+      "sha256": "192ef0e8c95548cda7a3e342f88f24a8c8d5523ff99b69b203b946f5e292c26f",
+      "traducao_pt": "Minha massa pesa exatamente 500 gramas. Primeiro peso a massa, depois asso o pão. Uma hora.",
+      "falante": "jonas-kern",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-kern-hoeren-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-kern-hoeren-b1.mp3",
+      "idioma": "de",
+      "texto": "Ich mache alles genau so, wie es im Rezept steht: Erst wiege ich jeden Teig ab, exakt 500 Gramm, dann kommt er eine Stunde in den Ofen. Ich verstehe einfach nicht, warum die Kunden sagen, das Brot sei zu leicht.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[proudly] Ich mache alles genau so, wie es im Rezept steht: Erst wiege ich jeden Teig ab, exakt 500 Gramm, dann kommt er eine Stunde in den Ofen. [frustrated] Ich verstehe einfach nicht, warum die Kunden sagen, das Brot sei zu leicht.",
+        "legado": "audio/de/npc/pao-kern-hoeren-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 208604,
+      "sha256": "d245adeacf5027198308b0e9d758e501c2ace395682ef12080ffc7f30a8dc926",
+      "traducao_pt": "Faço tudo exatamente como está na receita: primeiro peso cada massa, 500 gramas certinho, depois ela vai uma hora ao forno. Simplesmente não entendo por que os fregueses dizem que o pão está leve demais.",
+      "falante": "jonas-kern",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-lenz3-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-lenz3-a0.mp3",
+      "idioma": "de",
+      "texto": "Ja, das passt! Das runde Brot von 1317. Früher war das die Regel für alle Bäcker hier am Markt.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[excited] Ja, das passt! Das runde Brot von 1317. [warmly] Früher war das die Regel für alle Bäcker hier am Markt.",
+        "legado": "audio/de/npc/pao-lenz3-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 116235,
+      "sha256": "61be94ace55582a81123ce5b4f011715ff31dd9a62778d0dbb062c8abdf544a8",
+      "traducao_pt": "Sim, encaixa! O pão redondo de 1317. Antigamente, essa era a regra para todos os padeiros aqui da feira.",
+      "falante": "dr-lenz",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-lenz3-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-lenz3-b1.mp3",
+      "idioma": "de",
+      "texto": "Unglaublich, das passt genau! Damals hat die Stadt die Maße am Münster angebracht, damit jeder auf dem Markt nachprüfen konnte. Und Ihr Karl Hug hat das 1911 kopiert, damit niemand sagen kann, er backe zu kleine Brote.",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[amazed] Unglaublich, das passt genau! [thoughtfully] Damals hat die Stadt die Maße am Münster angebracht, damit jeder auf dem Markt nachprüfen konnte. [warmly] Und Ihr Karl Hug hat das 1911 kopiert, damit niemand sagen kann, er backe zu kleine Brote.",
+        "legado": "audio/de/npc/pao-lenz3-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 236607,
+      "sha256": "0a3c605468d896793e92f613de8380df3b1f0b38e64d55f58d14cf9fb245659d",
+      "traducao_pt": "Incrível, encaixa direitinho! Naquela época a cidade colocou as medidas no Münster para que qualquer um na feira pudesse conferir. E o seu Karl Hug copiou isso em 1911, para que ninguém pudesse dizer que ele assava pães pequenos demais.",
+      "falante": "dr-lenz",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-defender-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-defender-a0.mp3",
+      "idioma": "de",
+      "texto": "Herr Albiez: „Das Brot ist zu leicht. Frau Hug bekommt eine Abmahnung.“",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[sternly] Das Brot ist zu leicht. Frau Hug bekommt eine Abmahnung.",
+        "legado": "audio/de/npc/pao-defender-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 63990,
+      "sha256": "8befcdb904feccba84f0c76df6d8275280804e1cde6c8bd6a4cf797cc9c86e49",
+      "traducao_pt": "Herr Albiez: \"O pão está leve demais. A Frau Hug leva uma advertência.\"",
+      "falante": "herr-albiez",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-defender-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-defender-b1.mp3",
+      "idioma": "de",
+      "texto": "Herr Albiez: „Vierhundertdreißig Gramm. Da ist nichts zu machen, Frau Hug bekommt eine Abmahnung.“",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[sternly] Vierhundertdreißig Gramm. [firmly] Da ist nichts zu machen, Frau Hug bekommt eine Abmahnung.",
+        "legado": "audio/de/npc/pao-defender-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 85724,
+      "sha256": "a12e8e59cbea626b39356d82fb84bc8bed0ac7b3c30bba0f59c4336fe9e85429",
+      "traducao_pt": "Herr Albiez: \"Quatrocentos e trinta gramas. Não tem jeito, a Frau Hug leva uma advertência.\"",
+      "falante": "herr-albiez",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-erklaeren-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-erklaeren-a0.mp3",
+      "idioma": "de",
+      "texto": "Jonas: „500 Gramm Teig … und das Brot ist zu leicht? Warum?“",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[worried] 500 Gramm Teig … und das Brot ist zu leicht? [confused] Warum?",
+        "legado": "audio/de/npc/pao-erklaeren-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 79037,
+      "sha256": "230a843096a07368cf2fd427e3c182822f5177019d95d09416da706819e83f6d",
+      "traducao_pt": "Jonas: \"500 gramas de massa… e o pão está leve demais? Por quê?\"",
+      "falante": "jonas-kern",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-erklaeren-b1",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-erklaeren-b1.mp3",
+      "idioma": "de",
+      "texto": "Jonas: „Ich wiege doch jeden Teig ganz genau ab, so wie es im Rezept steht! Was mache ich falsch?“",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "aTTiK3YzK3dXETpuDE2h",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[anxious] Ich wiege doch jeden Teig ganz genau ab, so wie es im Rezept steht! [helpless] Was mache ich falsch?",
+        "legado": "audio/de/npc/pao-erklaeren-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 93247,
+      "sha256": "d7325c0d88446cda06e20bb736c38f02100fd104837f26dddeb1a6372b9a05c2",
+      "traducao_pt": "Jonas: \"Mas eu peso cada massa certinho, como está na receita! O que estou fazendo de errado?\"",
+      "falante": "jonas-kern",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-de-pao-museum-a0",
+      "tipo": "audio",
+      "arquivo": "voz/de/pao-museum-a0.mp3",
+      "idioma": "de",
+      "texto": "Dr. Lenz: „Das Augustinermuseum möchte die Form gern zeigen. Und Sie?“",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "lzvBSKYbNWDD0a6BaJSK",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[hopeful] Das Augustinermuseum möchte die Form gern zeigen. [gently] Und Sie?",
+        "legado": "audio/de/npc/pao-museum-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 69006,
+      "sha256": "7867e364f4448e6bb5f71d6b7d2560ad306aa9c97f8105723da5fc56534bb9b8",
+      "traducao_pt": "Dr. Lenz: \"O Augustinermuseum gostaria de expor a forma. E você?\"",
+      "falante": "dr-lenz",
+      "situacao": "misterio"
+    },
+    {
+      "id": "voz-fr-piloto-laurent-a0",
+      "tipo": "audio",
+      "arquivo": "voz/fr/piloto-laurent-a0.mp3",
+      "idioma": "fr",
+      "texto": "Bonjour ! Vous désirez ?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "5OnMHwgTFgvPVwE8jP6B",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[warmly] [slowly] Bonjour ! Vous désirez ?",
+        "legado": "audio/fr/npc/piloto-laurent-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 39331,
+      "sha256": "f2802defa36ae2b1edfe2d4d98a49e0f98cc7dc0b18fce9b9432e617ccf70009",
+      "traducao_pt": "Bom dia! O que deseja?",
+      "falante": "mme-laurent",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-fr-piloto-laurent-b1",
+      "tipo": "audio",
+      "arquivo": "voz/fr/piloto-laurent-b1.mp3",
+      "idioma": "fr",
+      "texto": "Bonjour ! Qu’est-ce que je vous sers ?",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "5OnMHwgTFgvPVwE8jP6B",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[cheerful] [busy] Bonjour ! Qu’est-ce que je vous sers ?",
+        "legado": "audio/fr/npc/piloto-laurent-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 31807,
+      "sha256": "c1f62e0618e4b7a27ad623e854dbfd1002c7ed19426a007dba37d2d13ca30fdf",
+      "traducao_pt": "Bom dia! O que vai ser?",
+      "falante": "mme-laurent",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-fr-piloto-theo-a0",
+      "tipo": "audio",
+      "arquivo": "voz/fr/piloto-theo-a0.mp3",
+      "idioma": "fr",
+      "texto": "Maman est au marché. Voilà la carte !",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "nbiTBaMRdSobTQJDzIWm",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[friendly] [slowly] Maman est au marché. [excited] Voilà la carte !",
+        "legado": "audio/fr/npc/piloto-theo-a0.mp3"
+      },
+      "pago": true,
+      "bytes": 53541,
+      "sha256": "c8495c1e9559150bd809ec0e9268b591c590571f43c6ea37b4136ceb7e735aeb",
+      "traducao_pt": "A mamãe está na feira. Aqui está o mapa!",
+      "falante": "theo-laurent",
+      "situacao": "piloto"
+    },
+    {
+      "id": "voz-fr-piloto-theo-b1",
+      "tipo": "audio",
+      "arquivo": "voz/fr/piloto-theo-b1.mp3",
+      "idioma": "fr",
+      "texto": "Ma mère est au marché jusqu’à midi, mais elle m’a laissé le morceau de carte pour vous. Le voilà !",
+      "origem": {
+        "fonte": "ElevenLabs",
+        "modelo": "eleven_v4",
+        "voice_id": "nbiTBaMRdSobTQJDzIWm",
+        "gerado": "2026-12-04",
+        "prompt_v4": "[casual] [quickly] Ma mère est au marché jusqu’à midi, mais elle m’a laissé le morceau de carte pour vous. [cheerful] Le voilà !",
+        "legado": "audio/fr/npc/piloto-theo-b1.mp3"
+      },
+      "pago": true,
+      "bytes": 77783,
+      "sha256": "71a32163a439fa793ae683b10b635d00298ec7e51ea756dee1edc0d0e0226307",
+      "traducao_pt": "Minha mãe está na feira até o meio-dia, mas deixou comigo o pedaço do mapa para você. Aqui está!",
+      "falante": "theo-laurent",
+      "situacao": "piloto"
+    },
+    {
+      "id": "roteiro-voz-de",
+      "tipo": "falas",
+      "arquivo": "conteudo/falas/roteiro-voz-de.json",
+      "idioma": "de",
+      "descricao": "Roteiro de voz dos moradores (169 falas com tags de direção do eleven_v4 e tradução PT; 78 ainda sem mp3 gerado).",
+      "origem": {
+        "fonte": "autoral (agentes do jogo antigo)",
+        "legado": "audio/de/npc/script.json"
+      },
+      "pago": false,
+      "bytes": 106433,
+      "sha256": "03fa7ea7fbab8931f22c74adc29f148dcf5e89464c658aa75020622011411219"
+    },
+    {
+      "id": "roteiro-voz-fr",
+      "tipo": "falas",
+      "arquivo": "conteudo/falas/roteiro-voz-fr.json",
+      "idioma": "fr",
+      "descricao": "Roteiro de voz dos moradores (9 falas com tags de direção do eleven_v4 e tradução PT; 5 ainda sem mp3 gerado).",
+      "origem": {
+        "fonte": "autoral (agentes do jogo antigo)",
+        "legado": "audio/fr/npc/script.json"
+      },
+      "pago": false,
+      "bytes": 5642,
+      "sha256": "a70821fe2dbc558d6a954cfa1119502819330f0e0f6b4d46d3d0a961f1261bc9"
+    },
+    {
+      "id": "vozes-candidatas",
+      "tipo": "catalogo-vozes",
+      "arquivo": "voz/vozes-candidatas.json",
+      "idioma": null,
+      "descricao": "Catálogo de vozes ElevenLabs escolhidas por idioma (ids, descrição, prévia). Serve para gerar falas novas com as mesmas vozes.",
+      "origem": {
+        "fonte": "ElevenLabs (catálogo)",
+        "legado": "src/data/voices.json"
+      },
+      "pago": false,
+      "bytes": 44125,
+      "sha256": "2364880829fdde5c35f6530d9b198bf342aa854c52d04ca8f059239dea372ccd"
+    },
+    {
+      "id": "modelo-adventurer",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/adventurer.glb",
+      "idioma": null,
+      "descricao": "Modelo adventurer (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/adventurer.glb"
+      },
+      "pago": false,
+      "bytes": 621164,
+      "sha256": "05a9210725e5e6c154b4c0bcba6ac1ae8d185501e85a196c69f3b8a92ba3194d"
+    },
+    {
+      "id": "modelo-alt",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/alt.glb",
+      "idioma": null,
+      "descricao": "Modelo alt (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/alt.glb"
+      },
+      "pago": false,
+      "bytes": 273436,
+      "sha256": "b7be138ff44e3aa714dcc3618f58f891ffc0b669b3cbf872e5c203e5a8a925dc"
+    },
+    {
+      "id": "modelo-ambulance",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/ambulance.glb",
+      "idioma": null,
+      "descricao": "Modelo ambulance (glb otimizado).",
+      "origem": {
+        "fonte": "Kenney",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/ambulance.glb"
+      },
+      "pago": false,
+      "bytes": 39344,
+      "sha256": "faa6771e6b196d659a9f9c0ba6641beca2214ecb9db18ff22c95bbbf9504e988"
+    },
+    {
+      "id": "modelo-dragon-whelp",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/dragon-whelp.glb",
+      "idioma": null,
+      "descricao": "Modelo dragon-whelp (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/dragon-whelp.glb"
+      },
+      "pago": false,
+      "bytes": 96084,
+      "sha256": "fd7eaf15d621873ad1525a1d41de82b90f5c2e7a51d280a43310e4bda4399546"
+    },
+    {
+      "id": "modelo-dress",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/dress.glb",
+      "idioma": null,
+      "descricao": "Modelo dress (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/dress.glb"
+      },
+      "pago": false,
+      "bytes": 273204,
+      "sha256": "63dbfc1926e7122bb4d9c57bdcc57e7b38803e6fb6eaf7f44fa99e9b523a1c76"
+    },
+    {
+      "id": "modelo-fountain",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/fountain.glb",
+      "idioma": null,
+      "descricao": "Modelo fountain (glb otimizado).",
+      "origem": {
+        "fonte": "Kenney",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/fountain.glb"
+      },
+      "pago": false,
+      "bytes": 24208,
+      "sha256": "02338f8d99916bf5b91f94b5487219420219815cd41f347f1b60bd9781ae7746"
+    },
+    {
+      "id": "modelo-hooded-adventurer",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/hooded-adventurer.glb",
+      "idioma": null,
+      "descricao": "Modelo hooded-adventurer (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/hooded-adventurer.glb"
+      },
+      "pago": false,
+      "bytes": 569028,
+      "sha256": "d57645bdecd71a4dbd9a6113835711cd79ada3a4b73f81a5c86bbe14e86cc4cf"
+    },
+    {
+      "id": "modelo-man",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/man.glb",
+      "idioma": null,
+      "descricao": "Modelo man (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/man.glb"
+      },
+      "pago": false,
+      "bytes": 274588,
+      "sha256": "a9ef989ffad71263e09e5382eb7302693d996b5f05440fe39da89880d8b8c9b8"
+    },
+    {
+      "id": "modelo-sedan",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/sedan.glb",
+      "idioma": null,
+      "descricao": "Modelo sedan (glb otimizado).",
+      "origem": {
+        "fonte": "Kenney",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/sedan.glb"
+      },
+      "pago": false,
+      "bytes": 32048,
+      "sha256": "68276daf41b3a8d32e5417aac8095c1abbfea1d3857b69e6863a6c5210fb5783"
+    },
+    {
+      "id": "modelo-shirt",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/shirt.glb",
+      "idioma": null,
+      "descricao": "Modelo shirt (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/shirt.glb"
+      },
+      "pago": false,
+      "bytes": 276704,
+      "sha256": "b15333855f7e63e85fdf676505b4ad46f8c16dd328c15b987d0621b1071dea8b"
+    },
+    {
+      "id": "modelo-stadtarchiv",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/stadtarchiv.glb",
+      "idioma": null,
+      "descricao": "Modelo stadtarchiv (glb otimizado).",
+      "origem": {
+        "fonte": "Projeto Idiomas (Blender, scripts/world/stadtarchiv.py)",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/stadtarchiv.glb"
+      },
+      "pago": false,
+      "bytes": 71476,
+      "sha256": "6f887e2f093c23187cf4ec8cc0ed4d5319d06c626bf6df336c20160927a90f61"
+    },
+    {
+      "id": "modelo-suit",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/suit.glb",
+      "idioma": null,
+      "descricao": "Modelo suit (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/suit.glb"
+      },
+      "pago": false,
+      "bytes": 290112,
+      "sha256": "be388ee5de20033528c573c434d4c2968cb907ebb37a70eadca5b1ab1a5bc93c"
+    },
+    {
+      "id": "modelo-tree-oak",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/tree-oak.glb",
+      "idioma": null,
+      "descricao": "Modelo tree-oak (glb otimizado).",
+      "origem": {
+        "fonte": "Kenney",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/tree-oak.glb"
+      },
+      "pago": false,
+      "bytes": 5812,
+      "sha256": "874b530b24d92f9cb8ee04ac0883d52bc6269582b14f268b8324296cb54c53d5"
+    },
+    {
+      "id": "modelo-tree-pine",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/tree-pine.glb",
+      "idioma": null,
+      "descricao": "Modelo tree-pine (glb otimizado).",
+      "origem": {
+        "fonte": "Kenney",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/tree-pine.glb"
+      },
+      "pago": false,
+      "bytes": 6140,
+      "sha256": "29abd5450f000b0e7b2580f9b3a32d8ab2f74dc1b2c8ec2d2fcaa5942d61e19a"
+    },
+    {
+      "id": "modelo-woman",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/woman.glb",
+      "idioma": null,
+      "descricao": "Modelo woman (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/woman.glb"
+      },
+      "pago": false,
+      "bytes": 271292,
+      "sha256": "ee2608653d512787b593aeebbb354b7bb5b8c0be35b823afe9164d36265372d2"
+    },
+    {
+      "id": "modelo-worker",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/kit/worker.glb",
+      "idioma": null,
+      "descricao": "Modelo worker (glb otimizado).",
+      "origem": {
+        "fonte": "Quaternius",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/kit/worker.glb"
+      },
+      "pago": false,
+      "bytes": 188768,
+      "sha256": "ba034a087e5f26c43da0f8213dd3cb5cbcee057bf195fde4f66f5aa2951b7727"
+    },
+    {
+      "id": "textura-brick-c",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/brick-c.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/brick-c.jpg"
+      },
+      "pago": false,
+      "bytes": 40234,
+      "sha256": "6c03caba3a02e1a924fe04320ddf50e28dfa2cf990d85461b1ad17bcf86735c3"
+    },
+    {
+      "id": "textura-brick-n",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/brick-n.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/brick-n.jpg"
+      },
+      "pago": false,
+      "bytes": 52355,
+      "sha256": "06c7ba0fac137e517a93034270b2fb784fb9323de7149b355855a8e33bb24abd"
+    },
+    {
+      "id": "textura-brick-r",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/brick-r.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/brick-r.jpg"
+      },
+      "pago": false,
+      "bytes": 29069,
+      "sha256": "b11b9fa31586129b5dd01525565ea9eac1a1d27ab4e08e953c888d39cf84eab5"
+    },
+    {
+      "id": "textura-cobble-c",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/cobble-c.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/cobble-c.jpg"
+      },
+      "pago": false,
+      "bytes": 54916,
+      "sha256": "42aadaff17cf8bdcb4ada9670bda940637750bd4945ac0abb2942b7f6e3ba9e0"
+    },
+    {
+      "id": "textura-cobble-n",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/cobble-n.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/cobble-n.jpg"
+      },
+      "pago": false,
+      "bytes": 60375,
+      "sha256": "6bc26b44f3a83397c6d62acc4573284b4b7e69e102dcb87c7a2f209bf7aa81aa"
+    },
+    {
+      "id": "textura-cobble-r",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/cobble-r.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/cobble-r.jpg"
+      },
+      "pago": false,
+      "bytes": 42953,
+      "sha256": "c65df016c257f97c47a4b7f4e428854f727748e5ca2f419ec4000ab0c373bef8"
+    },
+    {
+      "id": "textura-grass-c",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/grass-c.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/grass-c.jpg"
+      },
+      "pago": false,
+      "bytes": 70627,
+      "sha256": "c14850d3ffc2d74f2c8491a3ca51bcfd21552ee1305b31e9c1999867be7890ca"
+    },
+    {
+      "id": "textura-grass-n",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/grass-n.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/grass-n.jpg"
+      },
+      "pago": false,
+      "bytes": 83698,
+      "sha256": "3b29cf5814ded907ff82dcc9e794e00887df8348efa7b26b59b91f4bf766cda8"
+    },
+    {
+      "id": "textura-grass-r",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/grass-r.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/grass-r.jpg"
+      },
+      "pago": false,
+      "bytes": 44905,
+      "sha256": "f35372bbcde675b3048b0b0020aff044c2e3eee7357f45c570d6064bf5e1c478"
+    },
+    {
+      "id": "textura-plaster-n",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/plaster-n.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/plaster-n.jpg"
+      },
+      "pago": false,
+      "bytes": 17071,
+      "sha256": "da5714c5be2b6c757f168565b4af9c5bc706d2239d0e4be423086dbab1e4b062"
+    },
+    {
+      "id": "textura-plaster-r",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/plaster-r.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/plaster-r.jpg"
+      },
+      "pago": false,
+      "bytes": 53400,
+      "sha256": "5b48d2ab7fc86f757ca70e9a007a1249b7db7b9df88322ce3296cac71fb68fb9"
+    },
+    {
+      "id": "textura-roof-c",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/roof-c.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/roof-c.jpg"
+      },
+      "pago": false,
+      "bytes": 58023,
+      "sha256": "9f82f680895faaeb57ea062a9ec26f611f4b172f30f5b1da488705e90ca205a7"
+    },
+    {
+      "id": "textura-roof-n",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/roof-n.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/roof-n.jpg"
+      },
+      "pago": false,
+      "bytes": 63941,
+      "sha256": "b7a631adb1cc5d3ea3ee1bd5222808077bc5cf2f86c2f0916503e34a8081e8af"
+    },
+    {
+      "id": "textura-roof-r",
+      "tipo": "textura",
+      "arquivo": "modelos/texturas/roof-r.jpg",
+      "idioma": null,
+      "descricao": "Textura PBR 512px (c=cor, n=normal, r=AO/rugosidade/metal).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/tex/roof-r.jpg"
+      },
+      "pago": false,
+      "bytes": 35787,
+      "sha256": "33c00eceb74b47db3a101f793e4f54b4070191e6974bce738f155858ce387dbc"
+    },
+    {
+      "id": "textura-sky-env",
+      "tipo": "textura",
+      "arquivo": "modelos/ceu/sky-env.hdr",
+      "idioma": null,
+      "descricao": "Céu HDRI Kloppenheim 06 (fundo jpg e luz RGBE).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/env/sky-env.hdr"
+      },
+      "pago": false,
+      "bytes": 131121,
+      "sha256": "3821745bbb463e7997b0dc9f71e6b6932cdd0286266df664737654698b8d31bc"
+    },
+    {
+      "id": "textura-sky",
+      "tipo": "textura",
+      "arquivo": "modelos/ceu/sky.jpg",
+      "idioma": null,
+      "descricao": "Céu HDRI Kloppenheim 06 (fundo jpg e luz RGBE).",
+      "origem": {
+        "fonte": "Poly Haven",
+        "licenca": "CC0 1.0",
+        "legado": "public/world/env/sky.jpg"
+      },
+      "pago": false,
+      "bytes": 27215,
+      "sha256": "170e8e3881edcca4073f035cd02d14ae5311334e8adba238b1d65c0318395417"
+    },
+    {
+      "id": "conceito-baker",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/baker.png",
+      "idioma": null,
+      "descricao": "Frau Yilmaz (Marktstand) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/baker.png"
+      },
+      "pago": true,
+      "bytes": 1637869,
+      "sha256": "b4ba926cde85f37935c52c9927fc5b81a08f74aac42b8c16162092085cac91a3"
+    },
+    {
+      "id": "conceito-base_m",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/base_m.png",
+      "idioma": null,
+      "descricao": "Figurante base: homem adulto — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/base_m.png"
+      },
+      "pago": true,
+      "bytes": 1768905,
+      "sha256": "e4d8567b3ba7cb6eab8ddc01cddfea648de591efccae771cddeffdb50ad08bed"
+    },
+    {
+      "id": "conceito-base_old",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/base_old.png",
+      "idioma": null,
+      "descricao": "Figurante base: senhor idoso — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/base_old.png"
+      },
+      "pago": true,
+      "bytes": 1823325,
+      "sha256": "4db9a9daa295e9a8673c879244cfb7b713ef51a3b21ddf78cee78917de1014e6"
+    },
+    {
+      "id": "conceito-base_young",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/base_young.png",
+      "idioma": null,
+      "descricao": "Figurante base: jovem estudante — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/base_young.png"
+      },
+      "pago": true,
+      "bytes": 1796136,
+      "sha256": "e4c825d27fd8aed40c19bb2620e5163edfc20451e06c7c0077d74b63f8d8beb6"
+    },
+    {
+      "id": "conceito-dog",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/dog.png",
+      "idioma": null,
+      "descricao": "Hund: Mischling (karamell) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/dog.png"
+      },
+      "pago": true,
+      "bytes": 1887801,
+      "sha256": "01b700d07150758103312096ebd5baa2be51751071523ea5e451d815269949ec"
+    },
+    {
+      "id": "conceito-frau_hug",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/frau_hug.png",
+      "idioma": null,
+      "descricao": "Frau Hug (Bäckerei Hug) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/frau_hug.png"
+      },
+      "pago": true,
+      "bytes": 1720605,
+      "sha256": "2734ed123c0dcfdccb432ccaf98ccb05112430b147795010d82a095c6f8e3c2a"
+    },
+    {
+      "id": "conceito-keller",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/keller.png",
+      "idioma": null,
+      "descricao": "Frau Keller (Nachbarin, RPG-23) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/keller.png"
+      },
+      "pago": true,
+      "bytes": 1801986,
+      "sha256": "9c5426dae3a38888fb1062122e04b2b6a1db89b145b753383ee90c4b4bf729d6"
+    },
+    {
+      "id": "conceito-kid_boy",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/kid_boy.png",
+      "idioma": null,
+      "descricao": "Kind: Junge (11 Jahre) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/kid_boy.png"
+      },
+      "pago": true,
+      "bytes": 1784836,
+      "sha256": "2a6cbf8b9ca92309b14fc6804aea8a46bc3f49af6d6bfb8c35a72f81e8e4ed6f"
+    },
+    {
+      "id": "conceito-kid_girl",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/kid_girl.png",
+      "idioma": null,
+      "descricao": "Kind: Mädchen (8 Jahre) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/kid_girl.png"
+      },
+      "pago": true,
+      "bytes": 1779907,
+      "sha256": "2ec33bccbab2edce677c3e72a7577fca3395472186bf34f37b6174a4cc2f382d"
+    },
+    {
+      "id": "conceito-lena",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/lena.png",
+      "idioma": null,
+      "descricao": "Lena (Gründerzentrum) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/lena.png"
+      },
+      "pago": true,
+      "bytes": 1818471,
+      "sha256": "3783e127ab7fe406dd6101e479640ccf2f6f584a20b157caf2ce27ff1f385393"
+    },
+    {
+      "id": "conceito-player_f",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/player_f.png",
+      "idioma": null,
+      "descricao": "Jogadora (Ela): brasileira recém-chegada — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/player_f.png"
+      },
+      "pago": true,
+      "bytes": 1826422,
+      "sha256": "6090f005f09aebebf680d75ed2d0b2ae49e30ba3fd63bfca1f2579835e3ca937"
+    },
+    {
+      "id": "conceito-player_m",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/player_m.png",
+      "idioma": null,
+      "descricao": "Jogador (Ele): brasileiro recém-chegado — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/player_m.png"
+      },
+      "pago": true,
+      "bytes": 1730276,
+      "sha256": "2c1e29119b85b34c43866dccb6c643d58e4df729f601100716cfc8ba2539e60e"
+    },
+    {
+      "id": "conceito-weber",
+      "tipo": "imagem-conceito",
+      "arquivo": "conceitos/personagens/weber.png",
+      "idioma": null,
+      "descricao": "Dr. Weber (Notaufnahme) — conceito pintado de corpo inteiro (A-pose) usado como entrada do Meshy image-to-3D.",
+      "origem": {
+        "fonte": "gerado por IA de imagem (codex exec / OpenAI), estilo do baker.png",
+        "legado": "docs/arte/personagens/weber.png"
+      },
+      "pago": true,
+      "bytes": 1774818,
+      "sha256": "856089b493742a70b5ce25aae37a08831f4e0cb69785a391a5a00ced9f9035c5"
+    },
+    {
+      "id": "meshy-npcs-prompts",
+      "tipo": "prompts-3d",
+      "arquivo": "modelos/meshy-npcs-prompts.json",
+      "idioma": null,
+      "descricao": "Prompts, altura, polycount, animações e objetos de mão dos 13 personagens gerados no Meshy (para regerar ou casar com os .glb do servidor).",
+      "origem": {
+        "fonte": "Meshy (prompts autorais)",
+        "legado": "src/lib/world/meshy-npcs.json"
+      },
+      "pago": false,
+      "bytes": 13481,
+      "sha256": "494a971055bd5ab9e54d15a9cd2b95dc73e66db3433f8f33a5da8c65273ef746"
+    },
+    {
+      "id": "meshy-baker",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/baker.glb",
+      "idioma": null,
+      "descricao": "Frau Yilmaz (Marktstand) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/baker.glb (ou hd/.tmp/meshy/baker/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/baker.glb em 2026-12-06 (original intacto)",
+      "bytes": 3495024,
+      "sha256": "1b179279d903195ac54663f86cd41925b2d308013031f28f78e7d4d4f0e2d35e"
+    },
+    {
+      "id": "meshy-baker_basket",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/baker_basket.glb",
+      "idioma": null,
+      "descricao": "Objeto de mão de Frau Yilmaz (Marktstand). Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/props/baker_basket.glb"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/props/baker_basket.glb em 2026-12-06 (original intacto)",
+      "bytes": 2590192,
+      "sha256": "71494745a3c8f1daeb3f446db64f3b7a58efe46a2d420acd8d1bb72ec4daf791"
+    },
+    {
+      "id": "meshy-base_m",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/base_m.glb",
+      "idioma": null,
+      "descricao": "Figurante base: homem adulto — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/base_m.glb (ou hd/.tmp/meshy/base_m/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/base_m.glb em 2026-12-06 (original intacto)",
+      "bytes": 3397788,
+      "sha256": "be2544cc5a372753178812b42adc5b514b75dd19a7cd2e3ecac58d557ac944ed"
+    },
+    {
+      "id": "meshy-base_old",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/base_old.glb",
+      "idioma": null,
+      "descricao": "Figurante base: senhor idoso — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/base_old.glb (ou hd/.tmp/meshy/base_old/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/base_old.glb em 2026-12-06 (original intacto)",
+      "bytes": 3649376,
+      "sha256": "71dbe82b601846893347f45840119dc1d8c910592712ca661fa26cc54bf0392e"
+    },
+    {
+      "id": "meshy-base_young",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/base_young.glb",
+      "idioma": null,
+      "descricao": "Figurante base: jovem estudante — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/base_young.glb (ou hd/.tmp/meshy/base_young/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/base_young.glb em 2026-12-06 (original intacto)",
+      "bytes": 3406260,
+      "sha256": "6eebe004c4e849e2d1b09d799284e77e78d299bd6f74f7bb31c79275f3c5acfe"
+    },
+    {
+      "id": "meshy-dog",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/dog.glb",
+      "idioma": null,
+      "descricao": "Hund: Mischling (karamell) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/dog.glb (ou hd/.tmp/meshy/dog/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/animals/dog.glb em 2026-12-06 (no servidor fica em animals/, não people/; original intacto)",
+      "bytes": 10595904,
+      "sha256": "64ae22d6ec787b41d02b6eb3cb1bcfd2f126c4d24573a64f74b95682923f3e3b"
+    },
+    {
+      "id": "meshy-kid_girl",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/kid_girl.glb",
+      "idioma": null,
+      "descricao": "Kind: Mädchen (8 Jahre) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/kid_girl.glb (ou hd/.tmp/meshy/kid_girl/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/kid_girl.glb em 2026-12-06 (original intacto)",
+      "bytes": 12083920,
+      "sha256": "6b998ea9b466dd561e228ecdd86b45e47382cb50f3706527df4f86e8ac6303be"
+    },
+    {
+      "id": "meshy-kid_boy",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/kid_boy.glb",
+      "idioma": null,
+      "descricao": "Kind: Junge (11 Jahre) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/kid_boy.glb (ou hd/.tmp/meshy/kid_boy/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/kid_boy.glb em 2026-12-06 (original intacto)",
+      "bytes": 10810888,
+      "sha256": "38e20462b66c982a8820e68429b0635323fdde1317ad9249bc7207a7bbd2dbde"
+    },
+    {
+      "id": "meshy-keller",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/keller.glb",
+      "idioma": null,
+      "descricao": "Frau Keller (Nachbarin, RPG-23) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/keller.glb (ou hd/.tmp/meshy/keller/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/keller.glb em 2026-12-06 (original intacto)",
+      "bytes": 3317648,
+      "sha256": "f58ee8e434262ebb9d89a26cb64dc7ee83b8bd8af60818e2937010a90dd098c3"
+    },
+    {
+      "id": "meshy-player_f",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/player_f.glb",
+      "idioma": null,
+      "descricao": "Jogadora (Ela): brasileira recém-chegada — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/player_f.glb (ou hd/.tmp/meshy/player_f/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/player_f.glb em 2026-12-06 (original intacto)",
+      "bytes": 11719792,
+      "sha256": "8d58a03c49a213b95604c43caa99ca42726d2dd5a2379b78af39f489d4a8c516"
+    },
+    {
+      "id": "meshy-player_m",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/player_m.glb",
+      "idioma": null,
+      "descricao": "Jogador (Ele): brasileiro recém-chegado — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/player_m.glb (ou hd/.tmp/meshy/player_m/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/player_m.glb em 2026-12-06 (original intacto)",
+      "bytes": 10987100,
+      "sha256": "c9322bc710a339f3c268d7abe9f546c821b80506160da49604dde4b9893db9de"
+    },
+    {
+      "id": "meshy-weber",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/weber.glb",
+      "idioma": null,
+      "descricao": "Dr. Weber (Notaufnahme) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/weber.glb (ou hd/.tmp/meshy/weber/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/weber.glb em 2026-12-06 (original intacto)",
+      "bytes": 3293116,
+      "sha256": "c78fa1c6ee9e785c973ec4678cbfe54142ac4f380dbeeb35e68e9ef3a4323d96"
+    },
+    {
+      "id": "meshy-lena",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/lena.glb",
+      "idioma": null,
+      "descricao": "Lena (Gründerzentrum) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/lena.glb (ou hd/.tmp/meshy/lena/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/lena.glb em 2026-12-06 (original intacto)",
+      "bytes": 3507752,
+      "sha256": "aa77a2fbed67c786f87cb040370e35de64a7b8365cb2110581e1cd66ce3e6c79"
+    },
+    {
+      "id": "meshy-frau_hug",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/frau_hug.glb",
+      "idioma": null,
+      "descricao": "Frau Hug (Bäckerei Hug) — personagem Meshy riggado. Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/people/frau_hug.glb (ou hd/.tmp/meshy/frau_hug/merged.glb)"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/people/frau_hug.glb em 2026-12-06 (original intacto)",
+      "bytes": 3580712,
+      "sha256": "1fc1e4b7176100a2066c5ebf50bc9edb494c7a627c4b79843cc194bc28ddb59d"
+    },
+    {
+      "id": "meshy-hug_brezel",
+      "tipo": "modelo3d",
+      "arquivo": "modelos/meshy/hug_brezel.glb",
+      "idioma": null,
+      "descricao": "Objeto de mão de Frau Hug (Bäckerei Hug). Fica só no servidor.",
+      "origem": {
+        "fonte": "Meshy Pro (conta do Caio)",
+        "servidor": "magalu:/dados/world/hd/props/hug_brezel.glb"
+      },
+      "pago": true,
+      "situacao_copia": "copiado de magalu:/dados/world/hd/props/hug_brezel.glb em 2026-12-06 (original intacto)",
+      "bytes": 2291440,
+      "sha256": "c26a423b75ab9f51913f19517c8793c836676f4b8e3b08b4774e9f1393af5410"
+    },
+    {
+      "id": "vocab-de-pacote",
+      "tipo": "vocabulario",
+      "arquivo": "vocabulario/de/pacote.json",
+      "idioma": "de",
+      "descricao": "Pacote de vocabulário: 20000 formas, 13825 lemas com frequência, classe, gênero, plural, IPA, nível CEFR e frases-exemplo com tradução.",
+      "origem": {
+        "fonte": "pipeline próprio sobre dados abertos",
+        "fontes": [
+          "wordfreq 3.1.1 (Robyn Speer; Wikipedia, legendas OPUS/SUBTLEX, notícias, livros, web)",
+          "Universal Dependencies German-GSD",
+          "UniMorph deu",
+          "Kaikki.org / Wiktextract (English Wiktionary)",
+          "Tatoeba"
+        ],
+        "licencas": [
+          "CC BY 2.0 FR (algumas CC0); autor de cada frase em tatoeba.org/sentences/show/<id>",
+          "CC BY-SA 3.0",
+          "CC BY-SA 4.0",
+          "CC BY-SA 4.0 (dados) / Apache-2.0 (código)",
+          "CC BY-SA 4.0 / GFDL (Wiktionary)"
+        ],
+        "legado": "src/data/lang/packs/de.json"
+      },
+      "pago": false,
+      "bytes": 909551,
+      "sha256": "562290f56dca9e461ed4b2aae0994b556b81a1d0b79cb3a8988e771fafe4d01b"
+    },
+    {
+      "id": "vocab-de-lexico",
+      "tipo": "vocabulario",
+      "arquivo": "vocabulario/de/lexico.json",
+      "idioma": "de",
+      "descricao": "Léxico por lema: sentidos com glosa PT, colocações e registro (3840 lemas).",
+      "origem": {
+        "fonte": "pipeline próprio sobre dados abertos",
+        "fontes": [
+          "Open Multilingual Wordnet 1.4 (omw-data)",
+          "Universal Dependencies (mesmo treebank do pacote)"
+        ],
+        "licencas": [
+          "a do treebank (ver o pacote)",
+          "licença de cada wordnet, todas permitem redistribuição (CC BY / CC BY-SA / WordNet)"
+        ],
+        "legado": "src/data/lang/lex/de.json"
+      },
+      "pago": false,
+      "bytes": 258240,
+      "sha256": "2a500e277bc5ddb8eb534382f5f571cdc65341b6ed82e8c371e188d977b9f420"
+    },
+    {
+      "id": "vocab-fr-pacote",
+      "tipo": "vocabulario",
+      "arquivo": "vocabulario/fr/pacote.json",
+      "idioma": "fr",
+      "descricao": "Pacote de vocabulário: 20000 formas, 13151 lemas com frequência, classe, gênero, plural, IPA, nível CEFR e frases-exemplo com tradução.",
+      "origem": {
+        "fonte": "pipeline próprio sobre dados abertos",
+        "fontes": [
+          "wordfreq 3.1.1 (Robyn Speer; Wikipedia, legendas OPUS/SUBTLEX, notícias, livros, web)",
+          "Universal Dependencies French-GSD",
+          "UniMorph fra",
+          "Kaikki.org / Wiktextract (English Wiktionary)",
+          "Tatoeba"
+        ],
+        "licencas": [
+          "CC BY 2.0 FR (algumas CC0); autor de cada frase em tatoeba.org/sentences/show/<id>",
+          "CC BY-SA 3.0",
+          "CC BY-SA 4.0",
+          "CC BY-SA 4.0 (dados) / Apache-2.0 (código)",
+          "CC BY-SA 4.0 / GFDL (Wiktionary)"
+        ],
+        "legado": "src/data/lang/packs/fr.json"
+      },
+      "pago": false,
+      "bytes": 903021,
+      "sha256": "90663c3fa6ae98fde146d556d1f24b6325f38b5b45b7f5dae2fee28bf87ab337"
+    },
+    {
+      "id": "vocab-fr-lexico",
+      "tipo": "vocabulario",
+      "arquivo": "vocabulario/fr/lexico.json",
+      "idioma": "fr",
+      "descricao": "Léxico por lema: sentidos com glosa PT, colocações e registro (3690 lemas).",
+      "origem": {
+        "fonte": "pipeline próprio sobre dados abertos",
+        "fontes": [
+          "Open Multilingual Wordnet 1.4 (omw-data)",
+          "Universal Dependencies (mesmo treebank do pacote)"
+        ],
+        "licencas": [
+          "a do treebank (ver o pacote)",
+          "licença de cada wordnet, todas permitem redistribuição (CC BY / CC BY-SA / WordNet)"
+        ],
+        "legado": "src/data/lang/lex/fr.json"
+      },
+      "pago": false,
+      "bytes": 396735,
+      "sha256": "530b92f8c18d167ff9b95f96fa430a45d27da76e8aa4e54ec49720ce4be2189c"
+    },
+    {
+      "id": "historia-cafe-carreira",
+      "tipo": "historia",
+      "arquivo": "conteudo/historias/cafe-carreira.json",
+      "idioma": "de",
+      "descricao": "História no formato historia/1 (nós, falas e saídas), já em JSON: cafe-carreira. Textos casam com os mp3 de voz.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/historias/cafe-carreira.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 22653,
+      "sha256": "88433d2c94557eff487d1b69478d45e1d0657361d5490af0cc2af0b4051a72ed"
+    },
+    {
+      "id": "historia-misterio-pao",
+      "tipo": "historia",
+      "arquivo": "conteudo/historias/misterio-pao.json",
+      "idioma": "de",
+      "descricao": "História no formato historia/1 (nós, falas e saídas), já em JSON: misterio-pao. Textos casam com os mp3 de voz.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/historias/misterio-pao.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 73527,
+      "sha256": "d5f8cf815bc66f441b672d9e8a3c7cc6b4457ad4accb67faec778983d11b154f"
+    },
+    {
+      "id": "historia-padaria",
+      "tipo": "historia",
+      "arquivo": "conteudo/historias/padaria.json",
+      "idioma": "de",
+      "descricao": "História no formato historia/1 (nós, falas e saídas), já em JSON: padaria. Textos casam com os mp3 de voz.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/historias/padaria.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 25287,
+      "sha256": "bd3adfe5cbf40d661d8d4f334330dc9d868fb2d0ffc152ae6aa2f4025a793e9b"
+    },
+    {
+      "id": "revisao-de",
+      "tipo": "revisao",
+      "arquivo": "conteudo/revisao/de.json",
+      "idioma": "de",
+      "descricao": "Revisão espaçada dentro do enredo: perfis de NPC, falas e pistas por termo.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/revisao/de.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 21820,
+      "sha256": "e4ac5911bcb77dc4a186856fa37bed24475d0bba702ef47e73604d0de4b194fa"
+    },
+    {
+      "id": "personas",
+      "tipo": "moradores",
+      "arquivo": "conteudo/moradores/personas.json",
+      "idioma": null,
+      "descricao": "Personas dos NPCs âncora para conversa por voz (fatos com fonte, o que é ficção marcado).",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/personas.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 133576,
+      "sha256": "713ef7e372f5fd4b7041e954507580bd4477a7f98148599fa892353dcd3d4fc7"
+    },
+    {
+      "id": "elenco-freiburg",
+      "tipo": "moradores",
+      "arquivo": "conteudo/moradores/elenco-freiburg.json",
+      "idioma": "de",
+      "descricao": "24 moradores de Freiburg com profissão, tratamento, personalidade, objetivos, relações, rotina semanal por horário e falas DE/PT.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/npc/elenco.ts (resolvido)",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 61601,
+      "sha256": "1d51f0f7f23a946336684ecadc4c5e0a84aa5ff1b9df483dccc370650a5044d0"
+    },
+    {
+      "id": "cultura-freiburg",
+      "tipo": "cultura",
+      "arquivo": "conteudo/cultura/de-freiburg.json",
+      "idioma": "de",
+      "descricao": "Fichas culturais de Freiburg (fato/hipótese, texto DE/PT, nível, período, lugares).",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/cultura/de-freiburg.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 86897,
+      "sha256": "3f0ec9e7277ad446e1d41be501fe799426ea36f598b47e8226bb5e8c2694a60a"
+    },
+    {
+      "id": "biblioteca-01-cidade-oficios",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/01-cidade-oficios.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: cidade-oficios.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/01-cidade-oficios.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 14474,
+      "sha256": "f53163a7e7ad0446f2faae69a3c18853fd6114db37ea177da8ef2c1c126f2e76"
+    },
+    {
+      "id": "biblioteca-02-personagens",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/02-personagens.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: personagens.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/02-personagens.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 15350,
+      "sha256": "a14cdd0caa87a911dfd3458a5b09c3a345d52365782776e0f87a38ccaedad38d"
+    },
+    {
+      "id": "biblioteca-03-encontros",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/03-encontros.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: encontros.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/03-encontros.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 15280,
+      "sha256": "ca62406321bac8e5c0933e30d8352196017712ee86ef15ef7ad775d571a20b6b"
+    },
+    {
+      "id": "biblioteca-04-retornos",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/04-retornos.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: retornos.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/04-retornos.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 11334,
+      "sha256": "6665978411d78c259a764f2047ceeb2b0cae66887d31a2a375d0eb7a0d913ec4"
+    },
+    {
+      "id": "biblioteca-05-linguagem",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/05-linguagem.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: linguagem.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/05-linguagem.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 10807,
+      "sha256": "e4cfed5e9b379a3dc33f973374a73b3e23299844d271d2e2eab30d8f4db89349"
+    },
+    {
+      "id": "biblioteca-06-calendario",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/06-calendario.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: calendario.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/06-calendario.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 20538,
+      "sha256": "981e01819fc00d7521970f02e68482d49a43f9fb10069caece681753ad297d1b"
+    },
+    {
+      "id": "biblioteca-07-historia",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/07-historia.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: historia.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/07-historia.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 18884,
+      "sha256": "62ba8277b4830ea10b234bdf6e1aacfac50250d0c2540d39cfc1644d894ca360"
+    },
+    {
+      "id": "biblioteca-08-escolhas",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/08-escolhas.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: escolhas.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/08-escolhas.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 10749,
+      "sha256": "2a69d99c9c61de0a62507bdbda5b71e5e4a941a0d78267e90a416e2e00dd29b4"
+    },
+    {
+      "id": "biblioteca-09-curiosidade",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/09-curiosidade.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: curiosidade.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/09-curiosidade.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 17831,
+      "sha256": "729c0f01c0946cd31f5dcf272787990adca4532aaff21115cb4937b57ce51a94"
+    },
+    {
+      "id": "biblioteca-10-outras-tradicoes",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/10-outras-tradicoes.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: outras-tradicoes.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/10-outras-tradicoes.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13371,
+      "sha256": "50f0740e3872ef442ab14243a56c516726c980bc850cf1f9f3e9c1ced151ddd9"
+    },
+    {
+      "id": "biblioteca-11-dominio-publico",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/11-dominio-publico.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: dominio-publico.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/11-dominio-publico.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13047,
+      "sha256": "a40c68bb17a0b49e1c08cb5f00f14fe41176631f7666b4c4d39cf92e900bdeed"
+    },
+    {
+      "id": "biblioteca-12-mitos-e-jrpg",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/12-mitos-e-jrpg.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: mitos-e-jrpg.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/12-mitos-e-jrpg.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 7165,
+      "sha256": "91a18d4db374ee4fe3025fd4a6fa0e876e25b78274412d9292f8636db73fa3a4"
+    },
+    {
+      "id": "biblioteca-13-lendas-locais",
+      "tipo": "biblioteca-narrativa",
+      "arquivo": "conteudo/biblioteca-narrativa/13-lendas-locais.json",
+      "idioma": null,
+      "descricao": "Biblioteca de padrões narrativos: lendas-locais.",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/biblioteca/13-lendas-locais.json",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 3684,
+      "sha256": "cfbca7a31eec06c41c50a110b9fd74d956b1055bcfa1fe332bbcd9e6be8e011c"
+    },
+    {
+      "id": "conteudo-moradores-fichas-freiburg",
+      "tipo": "moradores",
+      "arquivo": "conteudo/moradores/fichas-freiburg.json",
+      "idioma": "de",
+      "descricao": "Fichas autorais dos moradores (âncoras, residentes, novos): objetivos, relações, falas. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/npcs/de-freiburg.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 43960,
+      "sha256": "b33d0dfd19e9160a7aa2a26a073aa32810c5246388a75617c0bff6b3a2b42e0b"
+    },
+    {
+      "id": "conteudo-moradores-encontros-freiburg",
+      "tipo": "moradores",
+      "arquivo": "conteudo/moradores/encontros-freiburg.json",
+      "idioma": "de",
+      "descricao": "Encontros, assuntos e favores por morador. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/rpg/npcs/de-encontros.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 32794,
+      "sha256": "cb51d930345ee735a2e059461c161889d9df78016304bda312b0e9f6243e14aa"
+    },
+    {
+      "id": "conteudo-moradores-rotinas",
+      "tipo": "moradores",
+      "arquivo": "conteudo/moradores/rotinas.json",
+      "idioma": "de",
+      "descricao": "Lugares e rotinas por horário dos moradores âncora. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/routines.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 9858,
+      "sha256": "464df8421ec1bd6d90997b4d1c2964f74fdabd3fa67d8af1ba4abea62fd0cec9"
+    },
+    {
+      "id": "conteudo-moradores-residentes",
+      "tipo": "moradores",
+      "arquivo": "conteudo/moradores/residentes.json",
+      "idioma": "de",
+      "descricao": "Residentes da cidade. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/residentes.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 7470,
+      "sha256": "fdbc643a59989c42c538b56ed7bffaf9407732f5d640aa1f89b41abfacad4850"
+    },
+    {
+      "id": "conteudo-moradores-rotinas-cidade",
+      "tipo": "moradores",
+      "arquivo": "conteudo/moradores/rotinas-cidade.json",
+      "idioma": "de",
+      "descricao": "Rotinas da cidade e de moradores recorrentes. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/diretor/rotinas.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 15491,
+      "sha256": "41a384355bdfca0cc7c9afa3ab32c965899520a40cbe0bb06f3c2d76b3fa4bea"
+    },
+    {
+      "id": "conteudo-historias-arcos-e-npcs-mundo",
+      "tipo": "historia",
+      "arquivo": "conteudo/historias/arcos-e-npcs-mundo.json",
+      "idioma": "de",
+      "descricao": "Arcos, vínculos, fatos e memória do mundo, saudações e NPCs do mundo. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/stories.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 85662,
+      "sha256": "99408e034c5c2f7a90b17f3cdfa68026f277655c548c66ce1eaba6ac52e229a4"
+    },
+    {
+      "id": "conteudo-mundo-freiburg-altstadt",
+      "tipo": "mundo",
+      "arquivo": "conteudo/mundo/freiburg-altstadt.json",
+      "idioma": "de",
+      "descricao": "Região Freiburg Altstadt: lugares, ruas e Landstraße (sem o render antigo). (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/world/regions/de-altstadt.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 45715,
+      "sha256": "8f1417cab15c01b07906c72c1656a3408007583b675f8cb475be388ac0ce9f48"
+    },
+    {
+      "id": "conteudo-mundo-saint-claire",
+      "tipo": "mundo",
+      "arquivo": "conteudo/mundo/saint-claire.json",
+      "idioma": "fr",
+      "descricao": "Região Saint-Claire (França): lugares e assets. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/world/regions/fr-saint-claire.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 33665,
+      "sha256": "9d8bb55249a6286367efdd91d6b33972446b369d0bd9e3f6fa4a5fcfbe5f044f"
+    },
+    {
+      "id": "conteudo-mundo-presenca",
+      "tipo": "mundo",
+      "arquivo": "conteudo/mundo/presenca.json",
+      "idioma": "de",
+      "descricao": "Tabelas de presença de moradores por lugar e hora. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/world/presence.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 3837,
+      "sha256": "151f267f1a94ead63b20fb0a7d0873c5ad1eeb5e01b7a72bbaac5b819d960d58"
+    },
+    {
+      "id": "conteudo-mundo-atlas",
+      "tipo": "mundo",
+      "arquivo": "conteudo/mundo/atlas.json",
+      "idioma": null,
+      "descricao": "Nós do atlas entre cidades. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/world/atlas.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 1357,
+      "sha256": "7336a1b5a70ada66352232cf0ce708757f46d150e268940c129f1190e7032245"
+    },
+    {
+      "id": "conteudo-mundo-calendario-eventos",
+      "tipo": "mundo",
+      "arquivo": "conteudo/mundo/calendario-eventos.json",
+      "idioma": "de",
+      "descricao": "Eventos do calendário (feiras, festas). (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/calendar.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 5213,
+      "sha256": "7410669e0934a8c767c968db441707d72b529b6120201d625b559139c7344b5d"
+    },
+    {
+      "id": "conteudo-mundo-avisos",
+      "tipo": "mundo",
+      "arquivo": "conteudo/mundo/avisos.json",
+      "idioma": "de",
+      "descricao": "Avisos e acontecimentos da cidade. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/acontecimentos.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 5321,
+      "sha256": "4059b70c0d4c0d7855c41cdb3f10ba3c6fbb7657949f7f8e573a191a2bcca0e3"
+    },
+    {
+      "id": "conteudo-missoes-index",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/index.json",
+      "idioma": "de",
+      "descricao": "Índice das missões RPG. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/index.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 8382,
+      "sha256": "66711106297a2a2b86d78a7f49318ea2c3818125899f5d25094f77874f32b9cf"
+    },
+    {
+      "id": "conteudo-itens-colecoes",
+      "tipo": "itens",
+      "arquivo": "conteudo/itens/colecoes.json",
+      "idioma": "de",
+      "descricao": "Coleções de itens. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/inventario/fichas.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 4230,
+      "sha256": "d3b7315ecd0f70b4b8c13010b9294295392e26a2d8f7a79084d45f6cd99b3db7"
+    },
+    {
+      "id": "conteudo-revisao-perfis",
+      "tipo": "revisao",
+      "arquivo": "conteudo/revisao/perfis.json",
+      "idioma": "de",
+      "descricao": "Perfis de revisão por NPC. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/revisao/perfis.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 5821,
+      "sha256": "8c9edbe02e98a285842fcef44cc4261d8e3c22203415ec46bfc461c42311a5ba"
+    },
+    {
+      "id": "conteudo-curriculo-unidades",
+      "tipo": "curriculo",
+      "arquivo": "conteudo/curriculo/unidades.json",
+      "idioma": "de",
+      "descricao": "Unidades do currículo (temas e metas por nível). (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/curriculum.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 43766,
+      "sha256": "7fc3ed4282e18a05fbccbee6fb957bee4615c2eac41a6bb471c1f2173c3f3d4e"
+    },
+    {
+      "id": "conteudo-situacoes-missoes-situacionais",
+      "tipo": "situacao",
+      "arquivo": "conteudo/situacoes/missoes-situacionais.json",
+      "idioma": null,
+      "descricao": "Missões situacionais (aeroporto, aluguel, consulta, entrevista, mercado...). (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/missions/index.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 62856,
+      "sha256": "e2292957ebd2e12ac343a2c23c803986fc8197986201cb0614f28f83e94bea5d"
+    },
+    {
+      "id": "conteudo-situacoes-cenas-pacotes",
+      "tipo": "situacao",
+      "arquivo": "conteudo/situacoes/cenas-pacotes.json",
+      "idioma": null,
+      "descricao": "Pacotes de cenas por idioma (texto). (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/scenes/packs.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 88910,
+      "sha256": "84b5a4a5ce8a8913ee9cb801dc5424de89205498abd7a30fa5690438b71db2a3"
+    },
+    {
+      "id": "conteudo-situacoes-cenas-pacotes-latinos",
+      "tipo": "situacao",
+      "arquivo": "conteudo/situacoes/cenas-pacotes-latinos.json",
+      "idioma": null,
+      "descricao": "Pacotes de cenas, idiomas latinos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/scenes/packs-latin.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 45968,
+      "sha256": "9c3b348e437e27df3064fcc627c375415442f9089992249a3e43ea77603db11a"
+    },
+    {
+      "id": "conteudo-situacoes-cenas",
+      "tipo": "situacao",
+      "arquivo": "conteudo/situacoes/cenas.json",
+      "idioma": null,
+      "descricao": "Cenas situacionais. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/data/scenes/index.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 37485,
+      "sha256": "5645cc18d7c8435109281a258ac01397a264c79738fe8956156db53182c20c29"
+    },
+    {
+      "id": "conteudo-missoes-emprego",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/emprego.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: emprego. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/emprego.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13126,
+      "sha256": "4281bb9f78e7748c581f916f310cb39b3c6716c1fd74ed6c3d2937a38e0aeadd"
+    },
+    {
+      "id": "conteudo-missoes-encomenda",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/encomenda.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: encomenda. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/encomenda.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 25613,
+      "sha256": "e560e17baa4bb93621dd9e9e833105a3a12fcf53500e844dd015017b24a78c9f"
+    },
+    {
+      "id": "conteudo-missoes-entrega",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/entrega.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: entrega. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/entrega.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13305,
+      "sha256": "a6d5a52e3fe23ef26f0f68ecac82615c45a83bbb9dcde534b9730779a7ffc3a8"
+    },
+    {
+      "id": "conteudo-missoes-festa",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/festa.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: festa. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/festa.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 14348,
+      "sha256": "87dee6398877fb824ae23e0a05fca40b5827478030f93373f3029d1bc6f7ba44"
+    },
+    {
+      "id": "conteudo-missoes-investigacao",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/investigacao.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: investigacao. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/investigacao.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 16172,
+      "sha256": "8ae3c0af2e47b67dd1d709f67b90a4f0c9c7cffc3f43511fa68ffa9745fc22a6"
+    },
+    {
+      "id": "conteudo-missoes-malentendido",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/malentendido.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: malentendido. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/malentendido.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13451,
+      "sha256": "b106dbeef7358ba65483f8743916b22771987ee338d108ced3c079b127058e2b"
+    },
+    {
+      "id": "conteudo-missoes-perdido",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/perdido.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: perdido. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/perdido.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13806,
+      "sha256": "e7703f70b3f203c121d420c89b79d9f6b2e2efd61e9a4afe3bf873ffb5c16299"
+    },
+    {
+      "id": "conteudo-missoes-segredo",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/segredo.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: segredo. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/segredo.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 16696,
+      "sha256": "114aa80d248cca0bfca5ff79a358ec5ff1db39ce02d494a340fad8bfb336f08e"
+    },
+    {
+      "id": "conteudo-missoes-troca",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/troca.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: troca. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/troca.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 20830,
+      "sha256": "9eef514ede3f6d9bf7c3998d7e9bfe8629e76ed3c97382e72ee4062184d4fc49"
+    },
+    {
+      "id": "conteudo-missoes-vizinho",
+      "tipo": "missao",
+      "arquivo": "conteudo/missoes/vizinho.json",
+      "idioma": "de",
+      "descricao": "Missão RPG: vizinho. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/missoes/vizinho.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 18207,
+      "sha256": "4ba29c2e2dcacd6738c9a48b1137d1e58ba8ad12fe4c7dbb3828435701f91d18"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-astronomo",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/astronomo.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: astronomo. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/astronomo.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 15137,
+      "sha256": "3041b800b207cab98cc0887d51eb4524712503dea6e6a74d71666935526cf2eb"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-casa-kleingarten",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/casa-kleingarten.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: casa-kleingarten. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/casa-kleingarten.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 22314,
+      "sha256": "52c538d4e30ecfd34b65ee46131a5401a62ea1607868f6a76354f4f8fb0ee097"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-casa-laden",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/casa-laden.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: casa-laden. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/casa-laden.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13540,
+      "sha256": "95fd68f13d7d9c7fbb405d46516ec664a45f0e8bb104b4a0017cd483a8bf8a33"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-casa-untermiete",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/casa-untermiete.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: casa-untermiete. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/casa-untermiete.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 14538,
+      "sha256": "5e73acbf57b048b71b5250d76c99f838b7d5208667fa7e5b3000e72458379328"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-casa-wohnung",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/casa-wohnung.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: casa-wohnung. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/casa-wohnung.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 22335,
+      "sha256": "e6df4d6ad1bc3c737de3a3bae2dbf954405c3c225fedd54775970115d4fd4e91"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-cidade-minka",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/cidade-minka.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: cidade-minka. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/cidade-minka.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 15681,
+      "sha256": "02333feae2c5f01389fc2cfa262fe42fd21a512bf90be059b9af039519328940"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-familia-cartas",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/familia-cartas.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: familia-cartas. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/familia-cartas.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 27842,
+      "sha256": "c03b1a1e3d471372c77927cfa6b1b8e8a68203528b96182d8b3182a7302903dc"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-familia-hoffmann",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/familia-hoffmann.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: familia-hoffmann. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/familia-hoffmann.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 36971,
+      "sha256": "fd7079bcc602eae8610873d58b0764f130e7be2ebee1a9c32ffa6df00c97c77b"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-festival-fasnet",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/festival-fasnet.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: festival-fasnet. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/festival-fasnet.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 8764,
+      "sha256": "6c7c9f8ad6a144a8323bb40e3137bdf677a50e22b01a0b7edc76a11a7e46c6fc"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-festival-nikolaus",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/festival-nikolaus.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: festival-nikolaus. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/festival-nikolaus.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 11343,
+      "sha256": "cacea2d7bb06f51989a4c286a7d5b37b4f87f9d03cd47926e3979abebe922679"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-festival-wichteln",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/festival-wichteln.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: festival-wichteln. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/festival-wichteln.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 17799,
+      "sha256": "374aa1b0396cd09c48f04efdee1ed4fdfee67de097b66d37a5fa0b592b74eab0"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-guia",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/guia.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: guia. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/guia.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 12306,
+      "sha256": "5effecbeaed84c58623f59d5bbdf56fbe4e18a4355d84ca889c109285000547a"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-historia-1845-oficio",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/historia-1845-oficio.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: historia-1845-oficio. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/historia-1845-oficio.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 7423,
+      "sha256": "e2508416be30c4fc30bf8e63283df88db42bc44f53843eaf0b52cd4da89abd97"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-historia-1845",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/historia-1845.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: historia-1845. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/historia-1845.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 4841,
+      "sha256": "77958f6c6f98b10e8a8626dd666896d7b025f43f97444a5ddace9280d0378bb3"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-historia-trem",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/historia-trem.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: historia-trem. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/historia-trem.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 15003,
+      "sha256": "09345b23bdc4452f2183434d2ce6907a892491fb54c073d837c0dd21e71787f5"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-lanterna",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/lanterna.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: lanterna. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/lanterna.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 34064,
+      "sha256": "889286d0577548a244997412f7873da6019025067ecca8bc4b6457a9bbd187e0"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-loot-berthier",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/loot-berthier.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: loot-berthier. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/loot-berthier.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 3073,
+      "sha256": "9f236adf51b13dafae96b85ff3e638f9bf21a53aa187ea0c96ec19e127219f31"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-loot-herbario",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/loot-herbario.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: loot-herbario. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/loot-herbario.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 11986,
+      "sha256": "c7dc7fafe46667d25d140625b56fd865b9c720ee6c196beade7fe1520a6a6abe"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-loot-stempel",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/loot-stempel.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: loot-stempel. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/loot-stempel.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 3857,
+      "sha256": "e05ffb52b034979da7e4f5938b09bf344165cca57a239c08cb72aefaf2c14c87"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-loot-troedel",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/loot-troedel.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: loot-troedel. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/loot-troedel.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 11151,
+      "sha256": "3b2076ec79f2d37e88412f2dea9f0aeed522f9f1f3d32db074cc01298c204018"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-loot",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/loot.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: loot. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/loot.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 28137,
+      "sha256": "5d4722483999d790a99ff23411b9ca76781a37a2e92a34408c926f8bbaba2031"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-misterio-pao",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/misterio-pao.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: misterio-pao. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/misterio-pao.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 37326,
+      "sha256": "0201b9ac1c8542933659264bb05ddbc0f09014d1874673b5a6088bff6fa0cc1f"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-objetos-freiburg",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/objetos-freiburg.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: objetos-freiburg. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/objetos-freiburg.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 18683,
+      "sha256": "30314721d475b05a4444c10fa72c12ca87edbdb630f3e39df7ef97d88fbe6c09"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-padaria",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/padaria.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: padaria. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/padaria.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 12287,
+      "sha256": "797e988617d51a57e8dcdc96efb1bb15801d5c4a3539019a419f81bf09824518"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-solar",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/solar.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: solar. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/solar.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 13998,
+      "sha256": "c0e8cd6968e83973e7024d01011ec694a2494e55d694b3124d362b1c26e5f36e"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-vizinhos-nico",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/vizinhos-nico.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: vizinhos-nico. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/vizinhos-nico.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 31096,
+      "sha256": "60c51d4f409201a2920a5232e0f6697ce2bff210bfd9ce728d048c63e84ea4cb"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-vizinhos-tango",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/vizinhos-tango.json",
+      "idioma": "de",
+      "descricao": "Pacote de história/itens/falas: vizinhos-tango. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/packs/vizinhos-tango.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 20019,
+      "sha256": "89996ed1c99716aba1d603fe8237f2bb6d5931dcac241d1f4c5dd9a9aea2578a"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-luna",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/luna.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema luna: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/luna.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 26442,
+      "sha256": "0e30703302d8f57ebeeca0a269a6c4101f562d7572a72aeafb6594480d8c55cf"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-relogio",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/relogio.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema relogio: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/relogio.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 24816,
+      "sha256": "9c8aecda6b0bba89437342df8ce4c081a9207ad544530cd8a99da0992f2f90f7"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-banca",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/banca.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema banca: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/banca.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 5539,
+      "sha256": "b8c5c7f2423e21a9ac084c2655b21e13a239d5c13e6a38de6070a54e2585bd4e"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-casa",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/casa.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema casa: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/casa.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 4849,
+      "sha256": "994ca55b70a9e5c8b2c4d2cc55e1f9dc06b97c07ab69ec9e4d2084d636cd3dcf"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-pilot",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/pilot.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema pilot: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/pilot.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 2719,
+      "sha256": "7e1b7babaea2bc82fa7f84227c8e4db28bcf4f9be87bd0b58d959d7d3cb9c8e1"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-pilotLines",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/pilotLines.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema pilotLines: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/pilotLines.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 18942,
+      "sha256": "81b8e8ba062662136f547ca5bbbd11c31a9f7419ad7597bb249a18b5cce470b4"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-bancadaCasos",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/bancadaCasos.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema bancadaCasos: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/bancadaCasos.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 12357,
+      "sha256": "ea39042a44d2d2c6dcb9b5835993433abfdf4600946abe84ee5bb8d3cc407a52"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-oficinaCasos",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/oficinaCasos.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema oficinaCasos: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/oficinaCasos.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 8880,
+      "sha256": "972e74f8bcb161a66273bccf5b42d9760da4024d3acfa1beed2ea19353180454"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-melhorias",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/melhorias.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema melhorias: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/melhorias.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 2065,
+      "sha256": "ac7787355cd44c3f37e39bba0e80826ce455905e49814571e0b476d99b1a8423"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-imoveis",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/imoveis.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema imoveis: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/imoveis.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 2585,
+      "sha256": "e9f6808dacb57780dee062ca93185cec0960d54e25733a4b4e65356cc56a4427"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-moradores",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/moradores.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema moradores: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/moradores.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 2123,
+      "sha256": "0c4150d0ba3349403b3c1b69a353995eb86d7f8c9012438b5513c8d52e24426c"
+    },
+    {
+      "id": "conteudo-pacotes-rpg-domino",
+      "tipo": "historia",
+      "arquivo": "conteudo/pacotes-rpg/domino.json",
+      "idioma": "de",
+      "descricao": "Conteúdo do sistema domino: falas, itens, casos. (convertido de TypeScript para JSON; cada chave é uma constante do módulo antigo)",
+      "origem": {
+        "fonte": "autoral (jogo antigo)",
+        "legado": "src/lib/rpg/domino.ts",
+        "commit": "789aaafc2720548a443c47624ec9361e149308ed"
+      },
+      "pago": false,
+      "bytes": 1522,
+      "sha256": "6bcd49bc300c8d96c141bb4f58a571cb3215da620b1fd3f61dcc37d6e52beb80"
+    }
+  ]
+}

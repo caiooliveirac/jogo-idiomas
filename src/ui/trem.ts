@@ -63,7 +63,7 @@ export function stationPanel(
 ) {
   const el = $('#estacao')
   const st = g.state.atStation
-  if (blocked || !st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
+  if (blocked || g.state.interior || !st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
   const ordersSig = Object.values(g.state.orders).map(o => `${o.orderId}:${o.stage}`).sort().join('|')
   const discoveriesSig = Object.values(g.state.discoveries).map(d => `${d.discoveryId}:${d.stage}`).sort().join('|')
   const key = `${st}:${g.state.hero.money}:${ordersSig}:${discoveriesSig}`
@@ -72,6 +72,7 @@ export function stationPanel(
   el.innerHTML = renderStationHtml(g, world, orders, discoveries)
   el.hidden = false
   el.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach(b => b.onclick = () => {
+    if (g.state.interior || g.state.atStation !== st || g.state.phase === 'dialogo') return
     const r = travel(g.state.hero, world, b.dataset.to!, hasPracticeFare(g, orders, b.dataset.to!, discoveries))
     if (!r.ok) { const e = el.querySelector<HTMLElement>('.erro')!; e.hidden = false; e.textContent = `Não dá: ${r.why}.`; return }
     for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })

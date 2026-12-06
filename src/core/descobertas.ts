@@ -1,8 +1,9 @@
 // Motor declarativo de desafios de descoberta de informação (sem DOM, three.js, áudio ou rede).
 // Regras 2, 3, 4, 9, 10 e 12: zero hardcoding de personagem, cidade ou ID de descoberta.
 // Modalidades não intercambiáveis, ajuda graduada = exposição, efeito físico no mundo e auditoria sem gabarito.
-import { award, newGame, walkTo, TALK_RADIUS, type Game } from './game.ts'
+import { award, lostItemPersonZone, newGame, walkTo, TALK_RADIUS, type Game } from './game.ts'
 import { dist, distToPath, isBlocked, moveToward, walkingRoute, type MapData } from './map.ts'
+import { ronda } from './ronda.ts'
 import {
   applyEvidenceByLang,
   CHALLENGE_SCHEMA,
@@ -681,15 +682,59 @@ export function discoveryPointPosition(
   return base
 }
 
-/** Caminhada guiada da descoberta: mantém folga da ronda inteira (independe
- * da fase do relógio) e de moradores, sem alterar a colisão ou rotas da cidade. */
+/** Caminhada guiada da descoberta: evita moradores e rondas inteiras quando há
+ * caminho livre; se um circuito fechado cercar o destino (ex.: ciclista ao redor
+ * da praça), recua para evitar moradores estáticos e a posição viva daquela ronda. */
 export function walkToDiscovery(g: Game, dest: Vec): void {
   if (g.state.phase !== 'explorar') return
-  const avoid = (p: Vec) => g.city.npcs.some(n => {
-    const clearance = n.node ? TALK_RADIUS + 0.4 : 1.2
-    return dist(p, n.at) < clearance || (n.ronda && distToPath(p, [...n.ronda.pontos, n.ronda.pontos[0]]) < clearance)
-  })
-  walkTo(g, dest, avoid)
+  const clearanceOf = (n: CityContent['npcs'][number]) => (n.node ? TALK_RADIUS + 0.4 : 1.2)
+  const reachesDest = () => {
+    const end = g.state.route.at(-1) ?? g.state.target ?? g.state.player
+    return dist(end, dest) <= 0.2
+  }
+  const personZone = lostItemPersonZone(g)
+  const personClearance = TALK_RADIUS + 0.6
+  const avoidStatic = (p: Vec) => {
+    if (g.city.npcs.some(n => dist(p, n.at) < clearanceOf(n))) return true
+    if (g.city.spots?.some(sp => dist(g.state.player, sp.at) >= personClearance && dist(dest, sp.at) >= personClearance && dist(p, sp.at) < personClearance)) {
+      return true
+    }
+    if (personZone && dist(g.state.player, personZone.pos) >= personClearance && dist(dest, personZone.pos) >= personClearance) {
+      if (dist(p, personZone.pos) < personClearance) return true
+      if (personZone.band
+        && distToPath(g.state.player, personZone.band) >= personClearance
+        && distToPath(dest, personZone.band) >= personClearance
+        && distToPath(p, personZone.band) < personClearance) {
+        return true
+      }
+    }
+    return false
+  }
+  const patrolNpcs = g.city.npcs.filter(n => Boolean(n.ronda))
+  const hitsCycle = (n: CityContent['npcs'][number], p: Vec) =>
+    Boolean(n.ronda && distToPath(p, [...n.ronda.pontos, n.ronda.pontos[0]]) < clearanceOf(n))
+  const hitsLive = (n: CityContent['npcs'][number], p: Vec) =>
+    Boolean(n.ronda && dist(p, ronda(n.ronda, g.state.t).pos) < clearanceOf(n))
+
+  // 1. Tenta evitar moradores estáticos + todos os circuitos inteiros de ronda.
+  walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n => hitsCycle(n, p)))
+  if (reachesDest()) return
+
+  // 2. Se um circuito fechado cerca o destino/origem, relaxa apenas essa ronda
+  //    para a posição viva atual, preservando o circuito inteiro das demais.
+  for (const cand of patrolNpcs) {
+    walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n =>
+      n.id === cand.id ? hitsLive(n, p) : hitsCycle(n, p)))
+    if (reachesDest()) return
+  }
+
+  // 3. Recuo geral: evita moradores estáticos + posição viva de todas as rondas.
+  walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n => hitsLive(n, p)))
+  if (reachesDest()) return
+
+  // 4. Último recuo: evita apenas moradores estáticos (ou rota livre).
+  walkTo(g, dest, avoidStatic)
+  if (!reachesDest()) walkTo(g, dest)
 }
 
 /** Uma única posição física para caminhada, confirmação, HUD, minimapa e gate. */

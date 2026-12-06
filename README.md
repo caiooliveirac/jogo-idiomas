@@ -2,7 +2,7 @@
 
 RPG single-player de exploração e aprendizado de idiomas. Primeira cidade: Freiburg (Münsterplatz, padaria da Frau Hug, Bächle).
 
-- **Jogar:** https://idiomas.mnrs.com.br/jogo/ (celular e desktop)
+- **Jogar:** https://idiomas.mnrs.com.br/ (a raiz leva a `/jogo/`; celular e desktop). O app antigo segue em `/antigo`.
 - **Wiki/decisões:** vault Obsidian `~/Idiomas/Idiomas` (no Mac do Caio) — `00 Decisões travadas`, `01 Pendentes do Caio`, `handoffs/`.
 - **Constituição raiz:** [`docs/constituicao.md`](docs/constituicao.md) — direção do produto, 12 princípios roteados para 6 contratos curtos (`docs/pedagogia.md` + `docs/contratos/*.md`), matriz `#1/#4/#7/#8/#12` e ordem das próximas entregas.
 - **Pedagogia:** [`docs/pedagogia.md`](docs/pedagogia.md) — contrato de desafios, previsão/evidência, honestidade de modalidade e vocabulário único.

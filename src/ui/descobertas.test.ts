@@ -37,7 +37,7 @@ import {
   renderDiscoveryPanelHtml,
   type DiscoverySpeechRecognition,
 } from './descobertas.ts'
-import { createMinimap } from './minimapa.ts'
+import { createMinimap, desenharMapaGrande } from './minimapa.ts'
 import { renderForecastCard } from './missao.ts'
 import {
   captureMemory,
@@ -1028,8 +1028,18 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
       set fillStyle(v: string) { fillStyles.push(v) },
       set strokeStyle(v: string) { strokeStyles.push(v) },
       lineWidth: 1,
+      lineCap: '',
+      lineJoin: '',
       font: '',
+      textAlign: '',
+      textBaseline: '',
+      save: () => {},
+      restore: () => {},
+      clip: () => {},
+      translate: () => {},
+      rotate: () => {},
       clearRect: () => {},
+      fillRect: () => {},
       beginPath: () => {},
       moveTo: () => {},
       lineTo: () => {},
@@ -1038,6 +1048,7 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
       stroke: () => {},
       arc: () => {},
       fillText: () => {},
+      strokeText: () => {},
     }
     const fakeCanvas = {
       width: 300,
@@ -1047,15 +1058,20 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
       getBoundingClientRect: () => ({ left: 0, top: 0, width: 120, height: 120 }),
     }
     const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 }, rpg)
+    g.state.player = { ...fixtureDe.sourcePoint.at }
     const draw = createMinimap(
       fakeCanvas as unknown as HTMLCanvasElement,
       () => g,
       () => ({ x: 0, z: 1 }),
       [],
-      [fixtureDe.sourcePoint.at],
       game => {
         const d = activeDiscoveryDestination(fixtureDe, game.state.discoveries[fixtureDe.id])
-        return d && d.cityId === game.city.id ? [d.target.at] : []
+        return {
+          rumo: { x: 0, z: 1 },
+          bicicleta: null,
+          pontosDescoberta: [fixtureDe.sourcePoint.at],
+          destinosDescoberta: d && d.cityId === game.city.id ? [d.target.at] : [],
+        }
       },
     )
 
@@ -1071,6 +1087,26 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
     inspectDiscoverySource(g, fixtureDe)
     submitDiscoveryChoice(g, fixtureDe, 'alvo-fonte')
     draw(g)
+    expect(fillStyles).toContain('#1f9d6c')
+    expect(strokeStyles).toContain('#ffd447')
+
+    // Mesmo fora do raio do minimapa, o destino ativo segue preso na borda; mapa grande exibe ambos
+    g.state.player = { x: -37.5, z: 4.5 }
+    fillStyles.length = 0
+    strokeStyles.length = 0
+    draw(g)
+    expect(strokeStyles).toContain('#ffd447')
+
+    fillStyles.length = 0
+    strokeStyles.length = 0
+    desenharMapaGrande(fakeCanvas as unknown as HTMLCanvasElement, g, { x: 0, z: 1 }, {
+      rumo: { x: 0, z: 1 },
+      bicicleta: null,
+      pontosEncomenda: [],
+      pontosDescoberta: [fixtureDe.sourcePoint.at],
+      destinosDescoberta: [fixtureDe.targets[0].at],
+    })
+    expect(fillStyles).toContain('#1f7a6e')
     expect(fillStyles).toContain('#1f9d6c')
     expect(strokeStyles).toContain('#ffd447')
   })

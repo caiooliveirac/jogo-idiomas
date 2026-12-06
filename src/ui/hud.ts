@@ -12,6 +12,11 @@ import {
   type NearbyDiscoveryArrivalMatch,
   type NearbyDiscoveryPointMatch,
 } from '../core/descobertas.ts'
+import {
+  activeInterior, interiorLabels, nearbyInteriorAction, nearbyPortal,
+  type NearbyInteriorAction, type NearbyPortalMatch,
+} from '../core/interiores.ts'
+import { renderInteriorBannerHtml } from './interior.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
@@ -250,6 +255,9 @@ export interface HudPedagogyHooks {
   onOpenOrder?: (match: NearbyOrderMatch) => void
   discoveries?: readonly DiscoveryDef[]
   onOpenDiscovery?: (match: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch) => void
+  onEnterInterior?: (portal: NearbyPortalMatch) => void
+  onInteriorAction?: (action: NearbyInteriorAction) => void
+  onExitInterior?: () => void
 }
 
 export interface Hud {
@@ -277,12 +285,41 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
   let activeNearbyOrder: NearbyOrderMatch | null = null
   let activeNearbyDiscovery: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch | null = null
+  let activeNearbyPortal: NearbyPortalMatch | null = null
+  let activeInteriorAct: NearbyInteriorAction | null = null
+  let lastBannerInteriorId = ''
 
   $('#acao').onclick = () => {
     if (!ref.current || ped?.isBlocked()) return
     if (catchable(ref.current)) { grab(ref.current); return }
-    if (activeNearbyOrder && ped?.onOpenOrder) { ped.onOpenOrder(activeNearbyOrder); return }
-    if (activeNearbyDiscovery && ped?.onOpenDiscovery) ped.onOpenDiscovery(activeNearbyDiscovery)
+    const g = ref.current
+    if (g.state.phase !== 'explorar') return
+    if (activeInterior(g)) {
+      if (activeInteriorAct) ped?.onInteriorAction?.(activeInteriorAct)
+      return
+    }
+    const portal = nearbyPortal(g)
+    if (portal) {
+      if (activeNearbyPortal?.interior.id === portal.interior.id) ped?.onEnterInterior?.(portal)
+      return
+    }
+    const order = ped?.orders?.length ? nearbyOrderPoint(g, ped.orders) : null
+    if (order) {
+      if (activeNearbyOrder?.order.id === order.order.id) ped?.onOpenOrder?.(order)
+      return
+    }
+    const discovery = ped?.discoveries?.length
+      ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
+      : null
+    if (
+      discovery
+      && activeNearbyDiscovery?.discovery.id === discovery.discovery.id
+      && ('target' in discovery
+        ? 'target' in activeNearbyDiscovery && activeNearbyDiscovery.target.id === discovery.target.id
+        : !('target' in activeNearbyDiscovery))
+    ) {
+      ped?.onOpenDiscovery?.(discovery)
+    }
   }
 
   function renderDialog(g: Game) {
@@ -489,23 +526,50 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         lastShown = null
       }
 
+      const inside = activeInterior(g)
       const c = catchable(g)
-      const nearOrder = !c && s.phase === 'explorar' && ped?.orders?.length
+      const nearAct = inside && s.phase === 'explorar' ? nearbyInteriorAction(g) : null
+      const nearPortal = !inside && !c && s.phase === 'explorar' ? nearbyPortal(g) : null
+      const nearOrder = !inside && !c && !nearPortal && s.phase === 'explorar' && ped?.orders?.length
         ? nearbyOrderPoint(g, ped.orders)
         : null
-      const nearDiscovery = !c && !nearOrder && s.phase === 'explorar' && ped?.discoveries?.length
+      const nearDiscovery = !inside && !c && !nearPortal && !nearOrder && s.phase === 'explorar' && ped?.discoveries?.length
         ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
         : null
+      activeInteriorAct = nearAct
+      activeNearbyPortal = nearPortal
       activeNearbyOrder = nearOrder
       activeNearbyDiscovery = nearDiscovery
       const btn = $('#acao')
-      btn.hidden = !c && !nearOrder && !nearDiscovery
+      btn.hidden = !c && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
+      else if (nearAct) btn.textContent = nearAct.label
+      else if (nearPortal) btn.textContent = nearPortal.label
       else if (nearOrder) btn.textContent = nearOrder.actionLabel
       else if (nearDiscovery) btn.textContent = nearDiscovery.actionLabel
 
+      const banner = document.querySelector<HTMLElement>('#interior-banner')
+      if (banner) {
+        if (inside && s.phase !== 'dialogo') {
+          if (lastBannerInteriorId !== inside.id) {
+            lastBannerInteriorId = inside.id
+            banner.innerHTML = renderInteriorBannerHtml(inside)
+            banner.querySelector<HTMLButtonElement>('[data-interior-action="exit"]')?.addEventListener('click', () => {
+              if (!ref.current || ped?.isBlocked()) return
+              ped?.onExitInterior?.()
+            })
+          }
+          banner.hidden = false
+        } else {
+          banner.hidden = true
+          if (!inside) lastBannerInteriorId = ''
+        }
+      }
+
       const bar = $('#corrida')
-      const real = s.phase === 'regata' ? s.race?.mine : s.boat === 'fugindo' && s.flags.includes('ajudando') ? s.boats.find(b => !b.decoy) : undefined
+      const real = inside
+        ? undefined
+        : s.phase === 'regata' ? s.race?.mine : s.boat === 'fugindo' && s.flags.includes('ajudando') ? s.boats.find(b => !b.decoy) : undefined
       bar.hidden = !real
       if (real) {
         const path = s.phase === 'regata' ? g.racePath : g.path
@@ -537,51 +601,55 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
 
-      const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-      const discoveryTags: [string, { x: number; z: number }, number, string, string][] = []
-      for (const def of ped?.discoveries ?? []) {
-        if (def.sourcePoint.cityId === g.city.id) {
-          discoveryTags.push([
-            `🗺️ ${def.sourcePoint.label}`,
-            discoveryPointPosition(def.sourcePoint, g.city, g.map),
-            2.1,
-            `disc:src:${def.id}`,
-            'rotulo npc descoberta-ponto',
-          ])
+      const tags: [string, string, { x: number; z: number }, number, boolean, string?][] = []
+      if (inside) {
+        for (const lbl of interiorLabels(inside, s.hugWork)) {
+          tags.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
         }
-        const dest = activeDiscoveryDestination(def, s.discoveries[def.id])
-        if (dest && dest.cityId === g.city.id) {
-          discoveryTags.push([
-            `★ ${dest.target.title}`,
-            discoveryTargetPosition(dest.target, g.map),
-            2.3,
-            `disc:dest:${def.id}`,
-            'rotulo npc descoberta-destino',
-          ])
+      } else {
+        const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
+        for (const l of g.map.labels) tags.push([l.text, l.text, l.at, 0.3, false])
+        for (const n of g.city.npcs.filter(x => x.node)) {
+          const text = g.city.speakers[n.who] ?? n.id
+          tags.push([text, text, n.at, 2.3, true])
+        }
+        for (const sp of g.city.spots ?? []) tags.push([sp.label, sp.label, sp.at, 1.6, true])
+        for (const p of orderProps) tags.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
+        for (const def of ped?.discoveries ?? []) {
+          if (def.sourcePoint.cityId === g.city.id) {
+            tags.push([
+              `disc:src:${def.id}`,
+              `🗺️ ${def.sourcePoint.label}`,
+              discoveryPointPosition(def.sourcePoint, g.city, g.map),
+              2.1,
+              true,
+              'rotulo npc descoberta-ponto',
+            ])
+          }
+          const dest = activeDiscoveryDestination(def, s.discoveries[def.id])
+          if (dest && dest.cityId === g.city.id) {
+            tags.push([
+              `disc:dest:${def.id}`,
+              `★ ${dest.target.title}`,
+              discoveryTargetPosition(dest.target, g.map),
+              2.3,
+              true,
+              'rotulo npc descoberta-destino',
+            ])
+          }
+        }
+        for (const st of g.map.stations ?? []) tags.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
+        if (g.city.lostItem) {
+          const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
+          tags.push(['Lena', lenaText, s.lena, 1.6, true])
         }
       }
-      const tags: [string, { x: number; z: number }, number, string?, string?][] = [
-        ...g.map.labels.map(l => [l.text, l.at, 0.3] as [string, { x: number; z: number }, number]),
-        ...g.city.npcs.filter(n => n.node).map(n => [g.city.speakers[n.who] ?? n.id, n.at, 2.3] as [string, { x: number; z: number }, number]),
-        ...(g.city.spots ?? []).map(sp => [sp.label, sp.at, 1.6] as [string, { x: number; z: number }, number]),
-        ...orderProps.map(p => [`📜 ${p.label}`, p.renderAt, 2.1] as [string, { x: number; z: number }, number]),
-        ...discoveryTags,
-        ...(g.map.stations ?? []).map(st => [`🚉 ${st.label}`, st.at, 0.3] as [string, { x: number; z: number }, number]),
-      ]
-      if (g.city.lostItem) tags.push([s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena', s.lena, 1.6])
       const activeKeys = new Set<string>()
-      for (const [text, at, y, explicitKey, explicitClass] of tags) {
-        const key = explicitKey ?? (text.startsWith('Lena') ? 'Lena' : text)
+      for (const [key, text, at, y, isNpc, explicitClass] of tags) {
         activeKeys.add(key)
         let el = labels.get(key)
-        if (!el) {
-          el = document.createElement('div')
-          el.className = explicitClass ?? ('rotulo' + (y > 1 ? ' npc' : ''))
-          $('#rotulos').appendChild(el)
-          labels.set(key, el)
-        } else if (explicitClass) {
-          el.className = explicitClass
-        }
+        if (!el) { el = document.createElement('div'); $('#rotulos').appendChild(el); labels.set(key, el) }
+        el.className = explicitClass ?? ('rotulo' + (isNpc ? ' npc' : ''))
         el.textContent = text
         const p = view.project(at, y)
         el.hidden = !p.visible

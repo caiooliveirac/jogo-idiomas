@@ -1,0 +1,139 @@
+{
+ "MAP_COLLECTION": {
+  "id": "mapa-breisgau",
+  "nome": "Mapa ilustrado",
+  "pecas": [
+   {
+    "item": "karte-nord",
+    "pista": "a feirante da praça guarda uma peça"
+   },
+   {
+    "item": "karte-sued",
+    "pista": "o antiquário da rua do mercado tem papéis antigos"
+   },
+   {
+    "item": "carte-ouest",
+    "pista": "um bilhete em francês fala de uma padaria do outro lado da fronteira"
+   }
+  ],
+  "produto": "karte-breisgau",
+  "desbloqueia": [
+   "casa:exposicao-mapa",
+   "pista:proxima-rota"
+  ]
+ },
+ "PILOT_ITEMS": [
+  {
+   "id": "karte-nord",
+   "kind": "fragmento",
+   "nome": "Kartenstück (Nord)",
+   "glosa": "pedaço norte do mapa",
+   "origem": "frau-yilmaz",
+   "usos": [
+    "mapa-breisgau"
+   ],
+   "raridade": "incomum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "karte-sued",
+   "kind": "fragmento",
+   "nome": "Kartenstück (Süd)",
+   "glosa": "pedaço sul do mapa",
+   "origem": "herr-brandt",
+   "usos": [
+    "mapa-breisgau"
+   ],
+   "raridade": "incomum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "carte-ouest",
+   "kind": "fragmento",
+   "nome": "Fragment de carte (ouest)",
+   "glosa": "pedaço oeste do mapa",
+   "origem": "mme-laurent",
+   "usos": [
+    "mapa-breisgau"
+   ],
+   "raridade": "raro",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "notiz-fr",
+   "kind": "documento",
+   "nome": "Petit mot de Madame Laurent",
+   "glosa": "bilhete em francês",
+   "origem": "frau-yilmaz",
+   "usos": [
+    "piloto-mapa"
+   ],
+   "raridade": "comum",
+   "protegido": true,
+   "unico": true
+  },
+  {
+   "id": "erdbeeren",
+   "kind": "materia",
+   "nome": "Erdbeeren",
+   "glosa": "morangos",
+   "origem": "frau-yilmaz",
+   "usos": [
+    "piloto-mapa"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "euro",
+   "kind": "materia",
+   "nome": "Euro",
+   "glosa": "euro",
+   "origem": "trabalho",
+   "usos": [
+    "compra"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "karte-breisgau",
+   "kind": "lembranca",
+   "nome": "Illustrierte Karte des Breisgaus",
+   "glosa": "mapa ilustrado da região, inteiro",
+   "origem": "mapa-breisgau",
+   "usos": [],
+   "raridade": "raro",
+   "protegido": true,
+   "unico": true
+  }
+ ],
+ "PILOT_NPCS": {
+  "frau-yilmaz": {
+   "nome": "Frau Yilmaz",
+   "papel": "feirante da banca de frutas",
+   "lingua": "de"
+  },
+  "herr-meier": {
+   "nome": "Herr Meier",
+   "papel": "dono da banca vizinha",
+   "lingua": "de"
+  },
+  "herr-brandt": {
+   "nome": "Herr Brandt",
+   "papel": "antiquário",
+   "lingua": "de"
+  },
+  "mme-laurent": {
+   "nome": "Madame Laurent",
+   "papel": "padeira",
+   "lingua": "fr"
+  },
+  "theo-laurent": {
+   "nome": "Théo",
+   "papel": "filho dela, no café",
+   "lingua": "fr"
+  }
+ }
+}

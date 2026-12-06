@@ -6,7 +6,7 @@ import { rpg } from '../content/rpg.ts'
 import { discoveryPointPosition, discoveryTargetPosition, walkToDiscovery } from './descobertas.ts'
 import { orderPointPosition } from './encomendas.ts'
 import { newGame, step, TALK_RADIUS } from './game.ts'
-import { dist, isBlocked, walkingRoute } from './map.ts'
+import { dist, distToPath, isBlocked, walkingRoute } from './map.ts'
 import { ronda } from './ronda.ts'
 import type { Vec } from './types.ts'
 
@@ -21,11 +21,11 @@ describe('convivência de descobertas após merge', () => {
       const period = r.pontos.reduce((sum, p, i) => sum + r.parada + dist(p, r.pontos[(i+1)%r.pontos.length])/r.velocidade, 0)
       const samples = Math.ceil(period / 0.05)
       const positions = Array.from({length: samples+1}, (_, i) => ronda(r, i*period/samples).pos)
-      return [{ id: n.id, period, positions }]
+      return [{ id: n.id, ronda: r, cycle: [...r.pontos, r.pontos[0]], clearance: n.node ? TALK_RADIUS + 0.4 : 1.2, period, positions }]
     })
     if (content.id === 'freiburg') {
-      expect(content.npcs.map(n => n.id)).toEqual(expect.arrayContaining(['mia','hoffmann','yilmaz','meier','joris']))
-      expect(patrols.map(p => p.id)).toContain('joris')
+      expect(content.npcs.map(n => n.id)).toEqual(expect.arrayContaining(['mia','hoffmann','yilmaz','meier','joris','nico','selin','ana','vogt']))
+      expect(patrols.map(p => p.id)).toEqual(expect.arrayContaining(['joris', 'nico', 'ana']))
     }
     // Distância da placa/estação de referência (não só coordenadas absolutas).
     const landmarks = content.id === 'freiburg'
@@ -51,8 +51,17 @@ describe('convivência de descobertas após merge', () => {
     for (const target of targets) {
       const g = newGame(content,map,'B1',{now:1000},rpg)
       for (const at of [source, target, ...targets.filter(t => t !== target), source]) {
-        const route = walkingRoute(map,g.state.player,at)
+        const from = { ...g.state.player }
+        const route = walkingRoute(map, from, at)
         expect(route.at(-1)).toEqual(at)
+        const nonEnclosingPatrols = patrols.filter(patrol => {
+          const r = walkingRoute(map, from, at, p => distToPath(p, patrol.cycle) < patrol.clearance)
+          const end = r.at(-1) ?? from
+          return dist(end, at) <= 0.2
+        })
+        if (content.id === 'freiburg') {
+          expect(nonEnclosingPatrols.map(p => p.id)).toContain('joris')
+        }
         walkToDiscovery(g,at)
         const minima: Record<string,number> = {}
         let steps=0
@@ -63,7 +72,12 @@ describe('convivência de descobertas após merge', () => {
           expect(isBlocked(map,g.state.player)).toBe(false)
           expect(dist(before,g.state.player)).toBeLessThanOrEqual(4.5*0.05+1e-8)
           for (const n of content.npcs) minima[n.id] = Math.min(minima[n.id]??Infinity,dist(g.state.player,n.at))
-          for (const patrol of patrols) minima[patrol.id+'-ciclo'] = Math.min(minima[patrol.id+'-ciclo']??Infinity,...patrol.positions.map(p=>dist(g.state.player,p)))
+          for (const patrol of nonEnclosingPatrols) {
+            minima[patrol.id+'-ciclo'] = Math.min(minima[patrol.id+'-ciclo']??Infinity,...patrol.positions.map(p=>dist(g.state.player,p)))
+          }
+          for (const patrol of patrols) {
+            minima[patrol.id+'-vivo'] = Math.min(minima[patrol.id+'-vivo']??Infinity, dist(g.state.player, ronda(patrol.ronda, g.state.t).pos))
+          }
         }
         expect(steps).toBeLessThan(3000)
         expect(dist(g.state.player,at)).toBeLessThan(0.2)

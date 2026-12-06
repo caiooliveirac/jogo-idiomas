@@ -24,7 +24,7 @@ import {
 } from './descobertas.ts'
 import { createHud } from './hud.ts'
 import { memoryStorage } from './memoria.ts'
-import { createMinimap } from './minimapa.ts'
+import { createMinimap, paraTela, prenderNaBorda, transformacaoMini } from './minimapa.ts'
 import { captureMemory, resetCityVisit, savedWords } from './pedagogia-bridge.ts'
 import { renderStationHtml, stationPanel } from './trem.ts'
 import { createVocabController, type OpenVocabRequest } from './vocab.ts'
@@ -290,24 +290,39 @@ function harness(def: DiscoveryDef, level: Level = 'B1', initialRaw: string | nu
   const fills: string[] = []
   let lastArc: number[] = []
   const ctx = {
-    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '',
-    clearRect() {}, beginPath() { lastArc = [] }, moveTo() {}, lineTo() {}, closePath() {},
+    fillStyle: '', strokeStyle: '', lineWidth: 1, lineCap: '', lineJoin: '', font: '', textAlign: '', textBaseline: '',
+    save() {}, restore() {}, clip() {}, translate() {}, rotate() {},
+    clearRect() {}, fillRect() {}, beginPath() { lastArc = [] }, moveTo() {}, lineTo() {}, closePath() {},
     arc(x: number, y: number) { lastArc = [x, y] },
     fill() { fills.push(this.fillStyle) }, stroke() { strokes.push({ color: this.strokeStyle, at: lastArc }) },
-    fillText() {},
+    fillText() {}, strokeText() {},
   }
   const minimap = () => {
     fills.length = strokes.length = 0
     const g = ref.current
     const points = DISCOVERIES.filter(d => d.sourcePoint.cityId === g.city.id).map(d => discoveryPointPosition(d.sourcePoint, g.city, g.map))
-    const draw = createMinimap({
-      width: 160, height: 160, getContext: () => ctx, addEventListener() {},
-    } as unknown as HTMLCanvasElement, () => ref.current, () => ({ x: 0, z: 1 }), [], points, game => DISCOVERIES.flatMap(d => {
-      const dest = activeDiscoveryDestination(d, game.state.discoveries[d.id])
-      return dest?.cityId === game.city.id ? [discoveryTargetPosition(dest.target, game.map)] : []
-    }))
+    const draw = createMinimap(
+      { width: 160, height: 160, getContext: () => ctx, addEventListener() {} } as unknown as HTMLCanvasElement,
+      () => ref.current,
+      () => ({ x: 0, z: 1 }),
+      [],
+      game => ({
+        rumo: { x: 0, z: 1 },
+        bicicleta: null,
+        pontosDescoberta: points,
+        destinosDescoberta: DISCOVERIES.flatMap(d => {
+          const dest = activeDiscoveryDestination(d, game.state.discoveries[d.id])
+          return dest && dest.cityId === game.city.id ? [discoveryTargetPosition(dest.target, game.map)] : []
+        }),
+      }),
+    )
     draw(g)
-    expect(fills).toContain('#1f7a6e')
+    const t = transformacaoMini({ x: 0, z: 1 }, g.state.player, 160)
+    const visiblePoint = points.some(pt => {
+      const q = paraTela(t, pt)
+      return !prenderNaBorda(q.x, q.y, 80, 80 - 9 * (160 / 120)).fora
+    })
+    if (visiblePoint) expect(fills).toContain('#1f7a6e')
     return strokes.filter(s => s.color === '#ffd447')
   }
   return {
@@ -476,10 +491,11 @@ describe.each(scenarios)('QA real: $def.id ($def.lang)', ({ def, ids, cues, deta
       const rings = h.minimap()
       expect(rings).toHaveLength(1)
       const at = discoveryTargetPosition(target, h.ref.current.map)
-      const { minX, maxX, minZ, maxZ } = h.ref.current.map.bounds
-      const scale = 160 / Math.max(maxX - minX, maxZ - minZ) * 0.96
-      expect(rings[0].at[0]).toBeCloseTo(80 + ((minX + maxX) / 2 - at.x) * scale)
-      expect(rings[0].at[1]).toBeCloseTo(80 + ((minZ + maxZ) / 2 - at.z) * scale)
+      const t = transformacaoMini({ x: 0, z: 1 }, h.ref.current.state.player, 160)
+      const raw = paraTela(t, at)
+      const expected = prenderNaBorda(raw.x, raw.y, 80, 80 - 9 * (160 / 120))
+      expect(rings[0].at[0]).toBeCloseTo(expected.x)
+      expect(rings[0].at[1]).toBeCloseTo(expected.y)
       h.updateHud()
       const label = h.el('#rotulos').children.find(el => el.textContent === '★ ' + target.title)!
       expect(label.hidden).toBe(false)

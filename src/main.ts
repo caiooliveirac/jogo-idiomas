@@ -1,5 +1,6 @@
 // Entrada da página: liga núcleo, render, interface, pedagogia e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
+import { baseDoRelogio } from './core/tempo.ts'
 import { world } from './content/world.ts'
 import { DISCOVERIES } from './content/descobertas/index.ts'
 import { ORDERS } from './content/encomendas/index.ts'
@@ -16,6 +17,10 @@ import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
   revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
 } from './core/encomendas.ts'
+import {
+  activeInterior, enterInterior, executeInteriorAction, exitInterior,
+  nearbyInteriorAction, nearbyPortal, type InteriorSession,
+} from './core/interiores.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
@@ -28,6 +33,8 @@ import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
+import { createPainel } from './ui/painel.ts'
+import './ui/painel.css'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
 import {
@@ -39,6 +46,7 @@ import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
+import { createInteriorController, createInteriorHost } from './ui/interior.ts'
 import { memoryStorage } from './ui/memoria.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
 
@@ -114,8 +122,8 @@ const vocabCtrl = createVocabController({
     const g = ref.current!
     if (activeDiscoveryVocab) return activeDiscoveryVocab.onLookup(req)
     const e = activeOrderVocab
-        ? consultOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
-        : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo)
+      ? consultOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
+      : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo, req.word.pt)
     saveState(g)
     return e
   },
@@ -128,7 +136,7 @@ const vocabCtrl = createVocabController({
       return res
     }
     const duplicate = Boolean(g.state.vocab.entries[vocabKey(req.lang, req.word.de)]?.saved)
-    const entry = saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId)
+    const entry = saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId, req.word.pt)
     saveState(g)
     return { entry, duplicate }
   },
@@ -142,7 +150,9 @@ function openVocab(req: OpenVocabRequest & { order?: OrderDef; orderStage?: 'clu
   // Se a fala atual não foi gravada, procura somente entre clipes reais existentes.
   const audio = req.line && hasAudio(req.line) ? req.line
     : (!req.order && !req.discovery ? lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line : undefined)
-  vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)) })
+  // Palpite antes da tradução (P-41): só com palavras da própria cidade; encomendas e descobertas seguem como antes.
+  const palpiteEntre = !req.order && !req.discovery && req.lang === g.city.lang ? g.city.lexicon : undefined
+  vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)), palpiteEntre })
 }
 
 function collectAllEvidences() {
@@ -158,6 +168,34 @@ function collectAllEvidences() {
   return out
 }
 
+function routeToStreetPoint(g: Game | null, point: { x: number; z: number }, direct = false) {
+  if (!g || g.state.phase !== 'explorar') return
+  if (activeInterior(g)) {
+    interiorCtrl.close()
+    if (exitInterior(g)) saveState(g)
+  }
+  if (direct) setTarget(g, point)
+  else walkTo(g, point)
+}
+
+function routeToDiscoveryPoint(g: Game | null, point: { x: number; z: number }) {
+  if (!g || g.state.phase !== 'explorar') return
+  if (activeInterior(g)) {
+    interiorCtrl.close()
+    if (exitInterior(g)) saveState(g)
+  }
+  walkToDiscovery(g, point)
+}
+
+const interiorCtrl = createInteriorController({
+  container: document.querySelector('#interior-painel') as HTMLElement,
+  onOpenVocab: openVocab,
+  onPersist: () => saveState(ref.current),
+  onRevealGloss: () => {
+    const g = ref.current
+    if (g) useGloss(g, undefined, g.city.tuning[g.state.level].gloss === 'ajuda')
+  },
+})
 const orderCtrl = createOrderController({
   container: document.querySelector('#encomenda') as HTMLElement,
   orders: ORDERS,
@@ -167,14 +205,11 @@ const orderCtrl = createOrderController({
   availableAudioIds: availableVoiceIds,
   getAllEvidences: collectAllEvidences,
   onPersist: () => saveState(ref.current),
-  onWalkTo: point => {
-    const g = ref.current
-    if (g && g.state.phase === 'explorar') walkTo(g, point)
-  },
+  onWalkTo: point => routeToStreetPoint(ref.current, point),
   onWalkToStation: () => {
     const g = ref.current
     const st = g?.map.stations?.[0]
-    if (g && st && g.state.phase === 'explorar') walkTo(g, st.at)
+    if (st) routeToStreetPoint(g, st.at)
   },
   onOpenVocab: openVocab,
   onOpen: () => stopAudio(),
@@ -189,17 +224,23 @@ const discoveryCtrl = createDiscoveryController({
   availableAudioIds: availableVoiceIds,
   getAllEvidences: collectAllEvidences,
   onPersist: () => saveState(ref.current),
-  onWalkTo: point => {
-    const g = ref.current
-    if (g && g.state.phase === 'explorar') walkToDiscovery(g, point)
-  },
+  onWalkTo: point => routeToDiscoveryPoint(ref.current, point),
   onWalkToStation: () => {
     const g = ref.current
     const st = g?.map.stations?.[0]
-    if (g && st && g.state.phase === 'explorar') walkTo(g, st.at)
+    if (st) routeToStreetPoint(g, st.at)
   },
   onOpenVocab: openVocab,
   onOpen: () => stopAudio(),
+})
+
+const interiorHost = createInteriorHost({
+  getGame: () => ref.current,
+  orders: ORDERS,
+  interiorCtrl,
+  openOrder: (order, point, mode) => orderCtrl.openOrder(order, point, mode),
+  onPersist: () => saveState(ref.current),
+  onBeforeOpen: () => stopAudio(),
 })
 
 function wireVocabTargetsIn(container: HTMLElement, g: Game, challengeId: string, retrospectivo = false) {
@@ -263,7 +304,7 @@ function showForecast(challengeId?: string) {
     b.onclick = () => {
       el.hidden = true
       const st = g.map.stations?.[0]
-      if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+      if (st) routeToStreetPoint(g, st.at)
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-discovery-list-action="walk"]').forEach(b => {
@@ -272,8 +313,8 @@ function showForecast(challengeId?: string) {
       if (!def) return
       const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
       el.hidden = true
-      if (pt && g.state.phase === 'explorar') {
-        walkToDiscovery(g, pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map))
+      if (pt) {
+        routeToDiscoveryPoint(g, pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map))
       }
     }
   })
@@ -284,7 +325,7 @@ function showForecast(challengeId?: string) {
       const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
       el.hidden = true
       if (pt?.mode === 'arrival' && pt.target) {
-        if (dist(g.state.player, discoveryTargetPosition(pt.target, g.map)) <= TALK_RADIUS) discoveryCtrl.openArrival(def, pt.target)
+        if (!activeInterior(g) && dist(g.state.player, discoveryTargetPosition(pt.target, g.map)) <= TALK_RADIUS) discoveryCtrl.openArrival(def, pt.target)
         else discoveryCtrl.openDiscovery(def, def.sourcePoint, 'discovered-wait-arrival')
       } else {
         discoveryCtrl.openDiscovery(def, pt?.point, pt?.mode)
@@ -295,7 +336,7 @@ function showForecast(challengeId?: string) {
     b.onclick = () => {
       el.hidden = true
       const st = g.map.stations?.[0]
-      if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+      if (st) routeToStreetPoint(g, st.at)
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="walk"]').forEach(b => {
@@ -304,7 +345,7 @@ function showForecast(challengeId?: string) {
       if (!order) return
       const pt = activeOrderPointInCity(order, g.state.orders[order.id], g.city.id)
       el.hidden = true
-      if (pt && g.state.phase === 'explorar') walkTo(g, orderPointPosition(pt.point, g.city, g.map))
+      if (pt) routeToStreetPoint(g, orderPointPosition(pt.point, g.city, g.map))
     }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="open"]').forEach(b => {
@@ -338,7 +379,13 @@ function showForecast(challengeId?: string) {
     choiceReasons.set(ch.id, reason)
     saveState(g)
     el.hidden = true
-    if (g.state.phase === 'explorar') setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+    if (g.state.phase === 'explorar') {
+      if (activeInterior(g)) {
+        interiorCtrl.close()
+        if (exitInterior(g)) saveState(g)
+      }
+      setTarget(g, npcPos(g, ch.contexto.npc ?? ''))
+    }
   })
   el.querySelector<HTMLButtonElement>('[data-missao-action="evidence"]')?.addEventListener('click', b => {
     const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge || ch.id
@@ -347,7 +394,7 @@ function showForecast(challengeId?: string) {
   el.querySelector<HTMLButtonElement>('[data-missao-action="station"]')?.addEventListener('click', () => {
     el.hidden = true
     const st = g.map.stations?.[0]
-    if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+    if (st) routeToStreetPoint(g, st.at)
   })
   el.querySelector<HTMLButtonElement>('[data-missao-action="new-visit"]')?.addEventListener('click', () => {
     startNewVisit(g.state.level)
@@ -395,25 +442,58 @@ const hud = createHud(ref, persist, {
     if ('target' in match) discoveryCtrl.openArrival(match.discovery, match.target)
     else discoveryCtrl.openDiscovery(match.discovery, match.point, match.mode)
   },
+  onEnterInterior: portal => {
+    const g = ref.current
+    if (!g) return
+    if (enterInterior(g, portal.interior.id)) {
+      stopAudio()
+      saveState(g)
+    }
+  },
+  onInteriorAction: action => {
+    if (ref.current) executeInteriorAction(ref.current, action, interiorHost)
+  },
+  onExitInterior: () => {
+    const g = ref.current
+    const inside = g ? activeInterior(g) : null
+    if (inside) interiorHost.exit({ interior: inside })
+  },
 })
 
 const currentDiscoveryPoints = DISCOVERIES
   .filter(d => d.sourcePoint.cityId === cityId)
   .map(d => discoveryPointPosition(d.sourcePoint, city, cityMap))
 
+const extraMapa = (g: Game | null = ref.current) => {
+  const vivos = view.moradores()
+  return {
+    rumo: view.frente(),
+    bicicleta: view.acaoHeroi.estado.estacionada?.pos ?? null,
+    onde: (id: string) => vivos.find(m => m.id === id)?.pos,
+    pontosDescoberta: currentDiscoveryPoints,
+    destinosDescoberta: g
+      ? DISCOVERIES.flatMap(d => {
+          const dest = activeDiscoveryDestination(d, g.state.discoveries[d.id])
+          return dest && dest.cityId === g.city.id ? [discoveryTargetPosition(dest.target, g.map)] : []
+        })
+      : [],
+  }
+}
+
 const minimap = createMinimap(
   document.querySelector('#minimapa') as HTMLCanvasElement,
   () => overlayOpen() ? null : ref.current,
   () => view.movement(0, 1),
   currentOrderProps.map(p => p.renderAt),
-  currentDiscoveryPoints,
-  g => DISCOVERIES.flatMap(d => {
-    const dest = activeDiscoveryDestination(d, g.state.discoveries[d.id])
-    return dest && dest.cityId === g.city.id ? [discoveryTargetPosition(dest.target, g.map)] : []
-  }),
+  g => extraMapa(g),
 )
 const keys = new Set<string>()
-const overlayOpen = () => vocabCtrl.isOpen() || orderCtrl.isOpen() || discoveryCtrl.isOpen() || ['#missao', '#ficha', '#fim', '#encomenda', '#descoberta'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+const outroAberto = () => vocabCtrl.isOpen()
+  || orderCtrl.isOpen()
+  || discoveryCtrl.isOpen()
+  || interiorCtrl.isOpen()
+  || ['#missao', '#ficha', '#fim', '#encomenda', '#descoberta', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+const overlayOpen = () => outroAberto() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
 
@@ -421,6 +501,7 @@ declare global {
   interface Window {
     __fb: {
       game: () => Game | null
+      interior: () => InteriorSession | null
       frames: number
       vocab: () => VocabStore
       profile: () => ProfileByLang
@@ -431,6 +512,7 @@ declare global {
 }
 window.__fb = {
   game: () => ref.current,
+  interior: () => ref.current?.state.interior ?? null,
   frames: 0,
   vocab: () => ref.current?.state.vocab ?? saved.vocab,
   profile: () => ref.current?.state.profile ?? saved.profile,
@@ -450,6 +532,7 @@ function startNewVisit(level: Level) {
   vocabCtrl.close()
   orderCtrl.close()
   discoveryCtrl.close()
+  interiorCtrl.close()
   keys.clear()
   ;(document.querySelector('#missao') as HTMLElement).hidden = true
   ;(document.querySelector('#fim') as HTMLElement).hidden = true
@@ -480,6 +563,9 @@ function start(level: Level) {
       progresso: bot ? undefined : saved.progresso,
       orders: bot ? undefined : saved.orders,
       discoveries: bot ? undefined : saved.discoveries,
+      interiors: bot ? undefined : saved.interiors?.[cityId],
+      relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
+      ultimaSessao: bot ? undefined : saved.ultimaSessao,
       now: Date.now(),
     },
     rpg,
@@ -529,41 +615,74 @@ else {
 
 bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
 const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
+const painel = createPainel({
+  getGame: () => ref.current,
+  frente: () => view.movement(0, 1),
+  extraMapa,
+  andarAte: p => routeToStreetPoint(ref.current, p),
+  pontosEncomenda: currentOrderProps.map(p => p.renderAt),
+  outroAberto,
+  bot,
+})
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    // Esc fecha o que estiver aberto; sem nada aberto, abre o caderno (menu)
+    const havia = overlayOpen()
+    painel.fechar()
+    if (!havia && ref.current && ref.current.state.phase === 'explorar') painel.abrirMenu()
     stopAudio()
     vocabCtrl.close()
     orderCtrl.close()
     discoveryCtrl.close()
+    interiorCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
     keys.clear()
     return
   }
-  if (overlayOpen() || (e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]'))) return
+  const digitando = e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')
+  if (!digitando && ref.current?.state.phase === 'explorar' && painel.tecla(e)) { keys.clear(); return }
+  if (overlayOpen() || digitando) return
   if (e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button')) return
   if (e.key.startsWith('Arrow')) e.preventDefault()
   keys.add(e.key.toLowerCase())
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
-    const g0 = ref.current
-    if (!grab(g0) && g0.state.phase === 'explorar') {
-      const match = nearbyOrderPoint(g0, ORDERS)
-      if (match) {
-        orderCtrl.openOrder(match.order, match.point, match.mode)
-      } else {
-        const arrival = nearbyDiscoveryArrival(g0, DISCOVERIES)
-        if (arrival) {
-          discoveryCtrl.openArrival(arrival.discovery, arrival.target)
+    if (e.repeat) return
+    const g = ref.current
+    if (!grab(g)) {
+      if (e.key === ' ' && !activeInterior(g) && acoesH.pilotando()) {
+        acoesH.tecla(' ', g)
+      } else if (g.state.phase === 'explorar') {
+        if (activeInterior(g)) {
+          const act = nearbyInteriorAction(g)
+          if (act) executeInteriorAction(g, act, interiorHost)
         } else {
-          const disc = nearbyDiscoveryPoint(g0, DISCOVERIES)
-          if (disc) discoveryCtrl.openDiscovery(disc.discovery, disc.point, disc.mode)
-          // Espaço sem nada para pegar, encomenda ou descoberta por perto: pula
-          else if (e.key === ' ') acoesH.tecla(' ', g0)
+          const portal = nearbyPortal(g)
+          if (portal) {
+            if (enterInterior(g, portal.interior.id)) {
+              stopAudio()
+              saveState(g)
+            }
+          } else {
+            const match = nearbyOrderPoint(g, ORDERS)
+            if (match) {
+              orderCtrl.openOrder(match.order, match.point, match.mode)
+            } else {
+              const arrival = nearbyDiscoveryArrival(g, DISCOVERIES)
+              if (arrival) {
+                discoveryCtrl.openArrival(arrival.discovery, arrival.target)
+              } else {
+                const disc = nearbyDiscoveryPoint(g, DISCOVERIES)
+                if (disc) discoveryCtrl.openDiscovery(disc.discovery, disc.point, disc.mode)
+                else if (e.key === ' ') acoesH.tecla(' ', g)
+              }
+            }
+          }
         }
       }
     }
-  } else if (ref.current) acoesH.tecla(e.key, ref.current)
+  } else if (!e.repeat && ref.current) acoesH.tecla(e.key, ref.current)
 })
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
 addEventListener('resize', () => view.resize())
@@ -623,10 +742,11 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)
-    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen(), DISCOVERIES)
+    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen() || Boolean(g.state.interior), DISCOVERIES)
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
+    painel.update(g, window.__fb.frames)
     if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
   } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++

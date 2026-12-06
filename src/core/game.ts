@@ -1,6 +1,11 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
-import { ehRelogio, relogio } from './relogio.ts'
+import { diaDe, ehRelogio, relogio } from './relogio.ts'
+import { agoraJogo } from './tempo.ts'
+import { proximoObjetivo } from './caderno.ts'
+import { ehContagem, flagDeContagem } from './contagem.ts'
+import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, provaPendente, trofeu } from './elos.ts'
+import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, NpcDef, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
@@ -15,6 +20,10 @@ import {
   applyEvidenceByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
   type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
+import {
+  activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, restoreInteriorSession,
+  type InteriorHistory, type InteriorSession, type SavedCityInteriors,
+} from './interiores.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
 export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
@@ -22,6 +31,9 @@ export type BoatEvent = 'antes' | 'fugindo' | 'pego' | 'devolvido'
 export const PLAYER_SPEED = escala.movimento.caminhada
 const RUN_SPEED = escala.movimento.corrida
 export const TALK_RADIUS = 2.6
+/** Falas soltas (`aoPassar`): raio em que se ouve e intervalo mínimo entre duas. */
+export const AMBIENT_RADIUS = 7
+export const AMBIENT_GAP = 35
 export const CATCH_RADIUS = 2.0
 const ESCAPE_RADIUS = 13
 const REUNION_AWAY = 14
@@ -81,6 +93,10 @@ export interface State {
   challengeAssists: Record<string, Assist[]>
   /** Relógio base (ms) para timestamps determinísticos de evidência e vocabulário. */
   clockBase: number
+  /** Instante do mundo no início da sessão (ms de calendário); o mundo anda 12× (core/tempo.ts). */
+  jogoBase: number
+  /** Dias reais desde a sessão anterior (boas-vindas `ausente:N`); 0 na primeira. */
+  ausenciaDias: number
   /** Pista de identificação efetivamente apresentada, não só a conclusão do resgate. */
   boatCue: boolean
   /** Mudanças persistíveis, inclusive quando não há eventos de XP. */
@@ -91,6 +107,14 @@ export interface State {
   orders: Record<string, OrderProgress>
   /** Progresso persistível das descobertas de informação orientadas a dados. */
   discoveries: Record<string, DiscoveryProgress>
+  /** Sessão ativa de interior (null quando o jogador está na rua). */
+  interior: InteriorSession | null
+  /** Histórico persistível de interiores visitados e fixtures inspecionadas nesta cidade. */
+  interiorHistory: InteriorHistory
+  /** Diálogo fechado perto deste alvo interno: não reabre até o jogador se afastar. */
+  interiorClosedNear: string | null
+  /** Palavras que voltam hoje na boca dos moradores (`rev:<palavra>`); sorteadas na 1ª conversa do dia, não vão ao save. */
+  rev?: { dia: string; flags: string[] }
 }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
@@ -112,8 +136,14 @@ export interface Memory {
   orders?: Record<string, OrderProgress>
   /** Progresso persistido das descobertas de informação entre sessões. */
   discoveries?: Record<string, DiscoveryProgress>
+  /** Estado persistido de interiores desta cidade ou mapa por cidade (compatível com `{ ...saved }`). */
+  interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
+  /** Relógio do mundo salvo (ms de calendário do jogo); sem ele, começa em `now`. */
+  relogio?: number
+  /** Instante real da sessão anterior (para as boas-vindas de quem sumiu). */
+  ultimaSessao?: number
 }
 
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
@@ -159,6 +189,13 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     : {}
   const orders = normalizeOrdersMap(memory.orders)
   const discoveries = normalizeDiscoveriesMap(memory.discoveries)
+  const rawCityInteriors = memory.interiors && typeof memory.interiors === 'object'
+    ? ('visited' in memory.interiors || 'inspected' in memory.interiors || 'active' in memory.interiors)
+      ? memory.interiors as SavedCityInteriors
+      : (memory.interiors as Record<string, SavedCityInteriors>)[city.id]
+        ?? (memory.interiors as Record<string, SavedCityInteriors>)[city.id.trim().toLowerCase()]
+    : undefined
+  const restoredInterior = restoreInteriorSession(map, rawCityInteriors)
 
   return {
     city, map, rpg,
@@ -166,17 +203,18 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     racePath: channel ? [{ x: map.anchors.lena.x + 4, z: channel.z }, ...map.water.slice(1)] : [],
     state: {
       level, phase: 'explorar', t: 0,
-      player: { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
+      player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
       boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders, discoveries,
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, jogoBase: memory.relogio ?? clockBase, ausenciaDias: memory.ultimaSessao && clockBase > memory.ultimaSessao ? Math.floor((clockBase - memory.ultimaSessao) / 86_400_000) : 0, boatCue: false, memoryRevision: 0, savedByChallenge, orders, discoveries,
+      interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
     },
   }
 }
 
-const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(mundo(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f))) || (ehContagem(f) && Boolean(flagDeContagem(s.flags, s.hero, s.ausenciaDias, f)))
 const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
@@ -184,8 +222,24 @@ const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push
 /** Conversa que o morador tem agora: o 1º capítulo (`node`/`done`) e depois os `capitulos` cuja condição vale. */
 export function capituloAtual(s: State, n: NpcDef): { node: string; done?: string } | null {
   if (!has(s, n.if)) return null
+  const antes = n.capitulos?.find(c => c.antes && has(s, c.if) && !s.flags.includes(c.done))
+  if (antes) return antes
   if (n.node && !(n.done && s.flags.includes(n.done))) return { node: n.node, done: n.done }
-  return n.capitulos?.find(c => has(s, c.if) && !s.flags.includes(c.done)) ?? null
+  const hoje = diaDe(mundo(s))
+  for (const c of n.capitulos ?? []) {
+    // Ritual diário espera o dia seguinte se hoje já houve outra conversa encerrada com o morador.
+    if ((c.diario || c.outroDia) && s.flags.includes(`${n.id}:visto@${hoje}`)) continue
+    const done = c.diario ? `${c.done}@${hoje}` : c.done
+    if (has(s, c.if) && !s.flags.includes(done)) return { node: c.node, done }
+  }
+  return null
+}
+/** Marca que hoje já houve conversa encerrada com o morador (guarda só o dia mais recente). */
+function marcarVisto(s: State, id: string) {
+  const chave = `${id}:visto@${diaDe(mundo(s))}`
+  if (s.flags.includes(chave)) return
+  s.flags = s.flags.filter(f => !f.startsWith(`${id}:visto@`))
+  flag(s, chave)
 }
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
@@ -194,6 +248,8 @@ const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.p
 export function award(g: Game, r?: Reward) { if (r) { push(g, applyReward(g.state.hero, r, g.rpg)); g.state.memoryRevision++ } }
 const stat = (g: Game, id: StatId, n: number) => push(g, gainStat(g.state.hero, id, n))
 const clock = (s: State) => s.clockBase + Math.round(s.t * 1000)
+/** Relógio do mundo (12× o real, só jogando): cidade, capítulos diários, luz e multidão. */
+const mundo = (s: State) => agoraJogo(s)
 
 const wordRxCache = new Map<string, RegExp>()
 const wordRe = (w: Word) => { let r = wordRxCache.get(w.re); if (!r) { r = new RegExp(w.re, 'i'); wordRxCache.set(w.re, r) } return r }
@@ -214,7 +270,7 @@ function challengeForEvent(g: Game, event: string): ChallengeDef | undefined {
 /** Desafio da interação em curso, inclusive a exploração entre conversa e captura. */
 export function activeChallenge(g: Game): ChallengeDef | undefined {
   return challengeForNode(g, g.state.node)
-    ?? (g.state.boat === 'fugindo' ? challengeForEvent(g, 'barco_pego') : undefined)
+    ?? (!g.state.interior && g.state.boat === 'fugindo' ? challengeForEvent(g, 'barco_pego') : undefined)
 }
 
 function recordAssist(g: Game, assist: Assist, challengeId = activeChallenge(g)?.id) {
@@ -269,11 +325,11 @@ function recordWordsFromText(g: Game, text: string, autonomous: boolean, ok: boo
 }
 
 /** Salvar no painel é explícito; exibição/consulta da palavra não coloca na fila. */
-export function saveWordInGame(g: Game, termo: string, fonte: VocabSource = 'dialogo', contexto?: string, challengeId = activeChallenge(g)?.id) {
+export function saveWordInGame(g: Game, termo: string, fonte: VocabSource = 'dialogo', contexto?: string, challengeId = activeChallenge(g)?.id, ptFallback?: string) {
   const s = g.state
   const info = lookup(g.city, termo, { level: s.level })
   const e = saveWord(s.vocab, {
-    lang: g.city.lang, termo: info.termo || termo, pt: info.pt ?? '',
+    lang: g.city.lang, termo: info.termo || termo, pt: info.pt || ptFallback || '',
     contexto: contexto ?? info.contexto ?? `${s.level} ${s.node ?? s.phase}`,
     fonte, audio: info.audio, now: clock(s), heard: false,
   })
@@ -286,11 +342,11 @@ export function saveWordInGame(g: Game, termo: string, fonte: VocabSource = 'dia
 }
 
 /** Um único gancho para qualquer abertura do painel (incluindo B1 antes de traduzir). */
-export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto: string, challengeId = activeChallenge(g)?.id, apoio = true) {
+export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto: string, challengeId = activeChallenge(g)?.id, apoio = true, ptFallback?: string) {
   const s = g.state
   const info = lookup(g.city, termo, { level: s.level })
   const e = saveWord(s.vocab, {
-    lang: g.city.lang, termo: info.termo || termo, pt: info.pt ?? '', contexto,
+    lang: g.city.lang, termo: info.termo || termo, pt: info.pt || ptFallback || '', contexto,
     fonte, audio: info.audio, now: clock(s), saved: false, heard: false,
   })
   review(s.vocab, e.key, 'reconheceu-assistido', { now: clock(s) })
@@ -305,8 +361,16 @@ export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto
   return e
 }
 
-/** Onde está um morador ou ponto de exploração agora (Lena anda; os outros ficam na âncora). */
+/** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, Lena/âncoras). */
 export function npcPos(g: Game, id: string): Vec {
+  const interior = activeInterior(g)
+  if (interior) {
+    const inpc = interior.npcs.find(n => n.id === id)
+    if (inpc) return interiorNpcPosition(inpc, g.state.hugWork).pos
+    const fix = interior.fixtures.find(f => f.id === id)
+    if (fix) return fix.interactAt ?? { x: fix.x, z: fix.z }
+    return g.state.player
+  }
   if (id === 'lena') return g.state.lena
   return g.city.npcs.find(n => n.id === id)?.at
     ?? g.city.spots?.find(sp => sp.id === id)?.at
@@ -364,7 +428,18 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   }
   s.target = null
   s.route = []
+  // Fica igual o dia inteiro: a fala que traz a palavra e a resposta que a pede valem juntas.
+  const hoje = diaDe(clock(s))
+  if (s.rev?.dia !== hoje) s.rev = { dia: hoje, flags: sortearRev(s.vocab, g.city, clock(s)) }
   show(g, [...prefix, ...node.lines.filter(l => has(s, l.if))])
+}
+
+/** Abre um nó de diálogo explicitamente por interface (ex.: NPC dentro de um interior). */
+export function openDialogNode(g: Game, nodeId: string, speakerId?: string): boolean {
+  if (g.state.phase !== 'explorar') return false
+  if (!g.city.dialog[g.state.level]?.[nodeId]) return false
+  openNode(g, nodeId, [], speakerId)
+  return true
 }
 
 function bark(g: Game, key: BarkKey, at: Vec, seconds = 5) {
@@ -382,12 +457,45 @@ function closeDialog(g: Game, near: string) {
   s.shown = []
   s.nodeAssists = []
   s.phase = 'explorar'
-  s.closedNear = near
+  if (s.interior) s.interiorClosedNear = near
+  else s.closedNear = near
 }
 
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
+  const eloAntes = eloDe(pontosDemonstrados(s.profile, g.city.lang))
+  try { escolher(g, choice, ownWords, input) } finally { conferirElosEMedalhas(g, eloAntes) }
+}
+
+/** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */
+function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
+  const s = g.state
+  const lang = g.city.lang
+  const idioma = lang === 'fr' ? 'francês' : lang === 'de' ? 'alemão' : lang
+  // Prova passou: confirma um tier por vez (troféu na coleção do herói).
+  if (s.flags.includes('elo:prova-ok')) {
+    s.flags = s.flags.filter(f => f !== 'elo:prova-ok')
+    const prox = provaPendente(s, lang)
+    if (prox) {
+      s.hero.collection.push(trofeu(lang, prox))
+      push(g, [{ kind: 'level', text: `Elo de ${idioma}: ${ELO_NOME[prox]}!` }])
+    }
+  }
+  // A evidência passou do confirmado: avisa onde está a prova (uma vez por tier alcançado).
+  const eloAgora = eloDe(pontosDemonstrados(s.profile, lang))
+  if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
+    const quem = g.city.provaElo
+    push(g, [{ kind: 'level', text: `Seu ${idioma} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])
+  }
+  for (const m of g.rpg.medalhas ?? []) {
+    const item = `medalha-${m.id}`
+    if (!s.hero.collection.includes(item) && has(s, m.quando)) award(g, { collect: item })
+  }
+}
+
+function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
+  const s = g.state
   s.memoryRevision++
   s.nodeText.push(...visibleChoices(g).map(c => c.de))
   const nodeId = s.node
@@ -426,6 +534,11 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     return
   }
   if (choice.cost) award(g, { money: -choice.cost })
+  // Entrega de um item do herói (presente lembrado): sai do inventário.
+  if (choice.entrega && (s.hero.items[choice.entrega] ?? 0) > 0) {
+    s.hero.items[choice.entrega] -= 1
+    push(g, [{ kind: 'item', text: `Entregou: ${g.rpg.items.find(i => i.id === choice.entrega)?.name ?? choice.entrega}` }])
+  }
   if (choice.reward && !alreadyRewarded) {
     award(g, choice.reward)
     if (choice.rewardOnce) flag(s, choice.rewardOnce)
@@ -491,9 +604,17 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     case 'fim': s.phase = 'fim'; break
     case 'fechar': break
   }
-  const npc = g.city.npcs.find(n => n.id === near)
+  const morador = g.city.npcs.find(n => n.id === near)
+  // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
+  const npc = !s.interior || (morador && morador.node !== nodeId && capituloAtual(s, morador)?.node === nodeId) ? morador : undefined
   const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
+  if (cap && npc?.capitulos?.length) marcarVisto(s, npc.id)
+  const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
+  if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
+    flag(s, inpc.interaction.doneFlag)
+    if (morador?.capitulos?.length) marcarVisto(s, morador.id)
+  }
 }
 
 /** Resposta com as próprias palavras: casa com a escolha mais parecida (sem IA, custo zero). */
@@ -589,6 +710,7 @@ function startRace(g: Game) {
 
 export function catchable(g: Game): Boat | null {
   const s = g.state
+  if (s.interior) return null
   if (s.phase === 'regata') return s.race?.stuck && dist(s.player, s.race.mine.pos) <= CATCH_RADIUS ? s.race.mine : null
   if (s.phase !== 'explorar' || s.boat !== 'fugindo' || s.carrying) return null
   let best: Boat | null = null
@@ -670,20 +792,42 @@ export function grab(g: Game) {
 
 export function setTarget(g: Game, p: Vec | null) {
   const s = g.state
-  if (s.phase === 'explorar' || s.phase === 'regata') { s.target = p; s.route = [] }
+  if (s.phase !== 'explorar' && s.phase !== 'regata') return
+  const interior = activeInterior(g)
+  if (interior && p) {
+    walkTo(g, interiorNavigationTarget(interior, p))
+    return
+  }
+  s.target = p
+  s.route = []
+}
+
+function activeCollisionMap(g: Game): MapData {
+  const interior = activeInterior(g)
+  return interior ? interiorMapData(interior) : g.map
 }
 
 /** Caminhada até um destino indicado por um painel, contornando obstáculos. */
 export function walkTo(g: Game, target: Vec, avoid?: (p: Vec) => boolean) {
   if (g.state.phase !== 'explorar') return
-  const route = walkingRoute(g.map, g.state.player, target, avoid)
+  const route = walkingRoute(activeCollisionMap(g), g.state.player, target, avoid)
   g.state.target = route.shift() ?? null
   g.state.route = route
+}
+
+/** Posição (e faixa de movimento inicial) do personagem de `lostItem`, para rotas guiadas não abrirem diálogo no caminho. */
+export function lostItemPersonZone(g: Game): { pos: Vec; band?: [Vec, Vec] } | null {
+  if (!g.city.lostItem) return null
+  const a = g.map.anchors.lena
+  return g.state.boat === 'antes'
+    ? { pos: g.state.lena, band: [{ x: a.x - 4, z: a.z }, { x: a.x + 4, z: a.z }] }
+    : { pos: g.state.lena }
 }
 
 // A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.
 function travelSpeed(g: Game) {
   const s = g.state
+  if (s.interior) return PLAYER_SPEED
   const base = s.phase === 'regata' || s.boat === 'fugindo' ? RUN_SPEED : PLAYER_SPEED
   return Math.max(base, PLAYER_SPEED * (s.ritmo ?? 1))
 }
@@ -695,7 +839,7 @@ export function nudge(g: Game, dir: Vec, dt: number) {
   if (!L) return
   s.target = null
   s.route = []
-  s.player = moveToward(g.map, s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, travelSpeed(g) * dt)
+  s.player = moveToward(activeCollisionMap(g), s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, travelSpeed(g) * dt)
 }
 
 export function useGloss(g: Game, challengeId = activeChallenge(g)?.id, apoio = true) {
@@ -715,12 +859,23 @@ function stepBoat(path: Vec[], b: Boat, ds: number) {
 
 export function step(g: Game, dt: number) {
   const s = g.state, m = g.map, t = tune(g)
+  const interior = activeInterior(g)
+  const navMap = interior ? interiorMapData(interior) : m
   s.t += dt
   if (s.phase !== 'dialogo') s.hugWork += dt
   if (s.bubble && s.t > s.bubble.until) s.bubble = null
   if (s.target && s.phase !== 'dialogo' && s.phase !== 'fim') {
-    s.player = moveToward(m, s.player, s.target, travelSpeed(g) * dt)
+    s.player = moveToward(navMap, s.player, s.target, travelSpeed(g) * dt)
     if (dist(s.player, s.target) < 0.15) s.target = s.route.shift() ?? null
+  }
+  if (interior) {
+    // Espaço interno isolado da rua: sem Bächle, Lena, NPCs da rua, estações nem regata.
+    s.atStation = null
+    if (s.interiorClosedNear && dist(s.player, npcPos(g, s.interiorClosedNear)) > TALK_RADIUS + 1.0) {
+      s.interiorClosedNear = null
+    }
+    void t
+    return
   }
   if (s.closedNear && dist(s.player, npcPos(g, s.closedNear)) > TALK_RADIUS + 1.5) s.closedNear = null
   if (!s.flags.includes('lenda') && s.phase === 'explorar' &&
@@ -735,10 +890,33 @@ export function step(g: Game, dt: number) {
   void t
 }
 
+// Estado só de sessão das falas soltas (não vai para o save): próxima hora liberada e quantas já tocaram.
+const ambient = new WeakMap<Game, { next: number; count: number }>()
+
+/** Ouve-se de passagem uma fala de `aoPassar` de quem está perto (sem abrir diálogo). true = falou. */
+export function ambientStep(g: Game): boolean {
+  const s = g.state
+  const lines = g.city.aoPassar
+  if (!lines?.length || s.bubble || s.phase !== 'explorar') return false
+  const a = ambient.get(g) ?? { next: 0, count: 0 }
+  ambient.set(g, a)
+  if (s.t < a.next) return false
+  const perto = lines.filter(l => has(s, l.if) && dist(s.player, npcPos(g, l.npc)) < AMBIENT_RADIUS && dist(s.player, npcPos(g, l.npc)) >= TALK_RADIUS)
+  if (!perto.length) return false
+  const line = perto[a.count % perto.length]
+  a.count++
+  a.next = s.t + AMBIENT_GAP
+  s.bubble = { line, until: s.t + 5, at: { ...npcPos(g, line.npc) } }
+  noteHeard(s.lex, g.city.lexicon, [line], s.t)
+  recordWordsFromLines(g, [line], 'dialogo', `aoPassar ${line.npc}`)
+  return true
+}
+
 function exploreStep(g: Game, dt: number) {
   const s = g.state, m = g.map
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
+  ambientStep(g)
   if (g.city.lostItem && lostItemStep(g, dt)) return
   // Moradores genéricos: chegar perto abre a conversa até a flag `done` existir.
   // Quem só passa a caminho de outro lugar não é parado: abre se o jogador parou ou vai até o morador.
@@ -746,6 +924,8 @@ function exploreStep(g: Game, dt: number) {
   for (const n of g.city.npcs) {
     const cap = capituloAtual(s, n)
     if (!cap || s.closedNear === n.id || !near(n.at) || !indo(n.at)) continue
+    // Quem também mora num interior (ex.: Frau Hug na padaria) vive os capítulos seguintes lá dentro.
+    if (cap.node !== n.node && g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))) continue
     openNode(g, cap.node, [], n.id)
     return
   }
@@ -859,6 +1039,14 @@ function raceStep(g: Game, dt: number) {
 /** Onde está o que importa agora (seta de A1, câmera do robô). */
 export function objectivePos(g: Game): Vec | null {
   const s = g.state, m = g.map
+  const interior = activeInterior(g)
+  if (interior) {
+    const pendingNpc = interior.npcs.find(n =>
+      n.interaction?.kind === 'dialog' && !(n.interaction.doneFlag && has(s, n.interaction.doneFlag)),
+    )
+    if (pendingNpc) return interiorNpcPosition(pendingNpc, s.hugWork).pos
+    return { ...interior.exit.at }
+  }
   if (!g.city.lostItem) {
     return g.city.npcs.find(n => capituloAtual(s, n))?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
@@ -877,11 +1065,20 @@ export function objectivePos(g: Game): Vec | null {
 /** Dica de objetivo em português (UI). */
 export function hint(g: Game): string {
   const s = g.state
+  const interior = activeInterior(g)
+  if (interior) {
+    if (s.phase === 'fim') return 'Fim por hoje'
+    const pendingNpc = interior.npcs.find(n =>
+      n.interaction?.kind === 'dialog' && !(n.interaction.doneFlag && has(s, n.interaction.doneFlag)),
+    )
+    if (pendingNpc) return `Você está em ${interior.name}. Converse com ${pendingNpc.name} ou explore o local.`
+    return `Você está em ${interior.name}. Explore o interior ou vá até a porta para sair.`
+  }
   if (s.atStation) return 'Estação de trem: escolha o destino'
   if (!g.city.lostItem) {
     if (s.phase === 'fim') return 'Fim por hoje'
     const pendingNpc = g.city.npcs.some(n => capituloAtual(s, n))
-    if (pendingNpc) return g.city.intro
+    if (pendingNpc) return objetivo(g) ?? g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`
     if (g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
@@ -889,7 +1086,7 @@ export function hint(g: Game): string {
   }
   if (s.phase === 'regata') return s.race?.stuck ? 'Seu barco (verde) prendeu nas folhas: corra e empurre!' : 'Corrida de barquinhos até o Kaufhaus!'
   if (s.phase === 'fim') return 'Fim da aventura de hoje'
-  if (s.boat === 'antes') return s.flags.includes('padaria') ? 'Passeie pelo Bächle' : 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.'
+  if (s.boat === 'antes') return s.flags.includes('padaria') ? objetivo(g) ?? 'Passeie pelo Bächle' : 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.'
   if (s.boat === 'fugindo') {
     if (s.boats.find(b => !b.decoy && !b.moving)) return 'O barquinho parou na grade. Ainda dá para buscar.'
     if (s.flags.includes('ignorou')) return 'Continue o passeio, ou volte e ajude a Lena'
@@ -899,6 +1096,11 @@ export function hint(g: Game): string {
   if (s.boat === 'pego') return 'Leve o barquinho de volta para a Lena'
   if (!s.flags.includes('padaria')) return 'A padaria da Frau Hug fica no lado sul da praça'
   if (!isRaceDone(s) && s.flags.includes('reencontro')) return 'A Lena voltou para a Fischbrunnen'
-  if (isRaceDone(s)) return g.map.stations?.length ? 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.' : 'Passeie pela praça'
-  return 'Passeie pela praça'
+  if (isRaceDone(s)) return objetivo(g) ?? (g.map.stations?.length ? 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.' : 'Passeie pela praça')
+  return objetivo(g) ?? 'Passeie pela praça'
+}
+
+/** Próximo passo do caderno de viagem (fios do enredo), ou null se não houver fio aberto. */
+export function objetivo(g: Game): string | null {
+  return g.city.fios ? proximoObjetivo(g.city.fios, c => has(g.state, c)) : null
 }

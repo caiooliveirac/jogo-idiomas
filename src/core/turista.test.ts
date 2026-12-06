@@ -33,11 +33,11 @@ describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    expect(resultados).toHaveLength(33) // + Mia, Hoffmann, Yilmaz, Meier, Joris, Sommer, Lenz e Seidel
+    expect(resultados).toHaveLength(51) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5)
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel'].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }
@@ -142,7 +142,7 @@ describe('cenários curados (segue-pista) e isolamento de gabarito', () => {
       expect(hug.evidencia.categoria).toBe('demonstrada')
       expect(hug.evidencia.demonstradoPorSkill.escrita).toBeGreaterThanOrEqual(2)
     }
-  })
+  }, 30_000) // simula o percurso inteiro (~4 s sozinho; com a VPS carregada passava de 5 s)
 
   it('auditarIsolamentoVisao detecta vazamento caso alguma propriedade de gabarito seja injetada', () => {
     const contaminado = {

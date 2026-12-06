@@ -69,15 +69,15 @@ if (failures.length) {
 const { QUESTS } = await import('../src/content/desafios.ts')
 const { rpg } = await import('../src/content/rpg.ts')
 const { world } = await import('../src/content/world.ts')
+const { ORDERS } = await import('../src/content/encomendas/index.ts')
 
 // 2. Validação determinística de cidades, quests, modalidades, escolhas, áudio e catálogo RPG
-const result = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: mp3Files })
+const result = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: mp3Files, orders: ORDERS })
 for (const err of result.errors) {
   failures.push(`[${err.code}] ${err.scope}: ${err.message}`)
 }
 
 // Encomendas são parte do mesmo gate, inclusive quando uma nova cena entra só por JSON.
-const { ORDERS } = await import('../src/content/encomendas/index.ts')
 const { validateOrderDef } = await import('../src/core/encomendas.ts')
 const orderIds = new Set()
 for (const order of ORDERS) {

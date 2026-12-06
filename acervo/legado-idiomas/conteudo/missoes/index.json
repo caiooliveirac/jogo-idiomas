@@ -1,0 +1,240 @@
+{
+ "MISSOES": [
+  {
+   "id": "ms-entrega",
+   "nome": "Os programas do coreto",
+   "tipo": "Entrega",
+   "grupo": "Afazeres e ofícios",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Confirmar com Hannes e entregar em mãos",
+    "Ler a etiqueta e usar a caixa azul"
+   ],
+   "recompensas": "Broche da banda ou programa ilustrado, além do agradecimento dos moradores.",
+   "finais": {
+    "ms-entrega-maos": "Confirmar com Hannes e entregar em mãos",
+    "ms-entrega-caixa-fim": "Ler a etiqueta e usar a caixa azul"
+   },
+   "falhas": {
+    "ms-entrega-falha": {
+     "aconteceu": "O café não encomendou os programas. O pacote voltou intacto.",
+     "reparo": "Recolha o pacote e volte ao pavilhão. Confirme o destino com Hannes ou pela etiqueta."
+    }
+   }
+  },
+  {
+   "id": "ms-investigacao",
+   "nome": "A placa das aves",
+   "tipo": "Investigação",
+   "grupo": "Afazeres e ofícios",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Entrevistar o jardineiro",
+    "Cruzar o número da placa com o registro"
+   ],
+   "recompensas": "Caderninho de aves ou desenho da placa, além da gratidão de Gerd ou Ilka.",
+   "finais": {
+    "ms-investigacao-fim-testemunha": "Entrevistar o jardineiro",
+    "ms-investigacao-fim-registro": "Cruzar o número da placa com o registro"
+   },
+   "falhas": {
+    "ms-investigacao-falha": {
+     "aconteceu": "A seta antiga levou a um galpão vazio.",
+     "reparo": "Anote que a seta está desatualizada. Volte ao suporte e confira o registro atual ou pergunte a Gerd."
+    }
+   }
+  },
+  {
+   "id": "ms-encomenda",
+   "nome": "Um peso para as folhas",
+   "tipo": "Encomenda",
+   "grupo": "Afazeres e ofícios",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Comprar na feira (4 €)",
+    "Encomendar na oficina de Suse",
+    "Buscar um peso de papel nas doações"
+   ],
+   "recompensas": "Pena de caligrafia, amostra de madeira gravada ou ex-líbris. Você fica com o restante da verba.",
+   "finais": {
+    "ms-encomenda-fim-novo": "Comprar na feira (4 €)",
+    "ms-encomenda-fim-feito": "Encomendar na oficina de Suse",
+    "ms-encomenda-fim-usado": "Buscar um peso de papel nas doações"
+   },
+   "falhas": {
+    "ms-encomenda-falha": {
+     "aconteceu": "O peso de papel da vitrine já está reservado. Você não gastou nada.",
+     "reparo": "Volte à escolha e tente o modelo menor, uma peça sob medida ou um peso usado."
+    }
+   }
+  },
+  {
+   "id": "ms-troca",
+   "nome": "De banca em banca",
+   "tipo": "Troca",
+   "grupo": "Afazeres e ofícios",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Trocar linha por algodão e algodão por gravura",
+    "Negociar um favor em troca de uma prova"
+   ],
+   "recompensas": "Gravura numerada ou prova de impressão anotada, além da gratidão de Benno.",
+   "finais": {
+    "ms-troca-fim-cadeia": "Trocar linha por algodão e algodão por gravura",
+    "ms-troca-fim-acordo": "Negociar um favor em troca de uma prova"
+   },
+   "falhas": {
+    "ms-troca-falha": {
+     "aconteceu": "Benno só troca a gravura numerada por algodão. Ele não aceita a troca sem esse material.",
+     "reparo": "Negocie a organização das provas, leia o acordo escrito ou volte à praça para buscar a bobina."
+    }
+   }
+  },
+  {
+   "id": "ms-emprego",
+   "nome": "O turno dos guarda-chuvas",
+   "tipo": "Emprego de um dia",
+   "grupo": "Afazeres e ofícios",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Conferir fichas e atender os visitantes",
+    "Organizar os guarda-chuvas pela lista"
+   ],
+   "recompensas": "Salário de 8 € pelo turno, mais cartão de agradecimento ou marcador de livro.",
+   "finais": {
+    "ms-emprego-fim-atendimento": "Conferir fichas e atender os visitantes",
+    "ms-emprego-fim-organizacao": "Organizar os guarda-chuvas pela lista"
+   },
+   "falhas": {
+    "ms-emprego-falha": {
+     "aconteceu": "Dois guarda-chuvas ficaram nos lugares trocados, mas ainda não foram retirados.",
+     "reparo": "Separe os dois e confira as fichas com o visitante ou pela lista antes de concluir o turno."
+    }
+   }
+  },
+  {
+   "id": "ms-vizinho",
+   "nome": "Um canto para os vasos",
+   "tipo": "Ajudar vizinho",
+   "grupo": "Gente e conversa",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Ler o recado e levar os vasos",
+    "Dividir o favor com Oskar",
+    "Emprestar o carrinho a Marlene"
+   ],
+   "recompensas": "Muda de hortelã, gratidão de Oskar ou plaquinha de barro, conforme a ajuda.",
+   "finais": {
+    "ms-vizinho-fim-proprio": "Ler o recado e levar os vasos",
+    "ms-vizinho-fim-juntos": "Dividir o favor com Oskar",
+    "ms-vizinho-fim-emprestimo": "Emprestar o carrinho a Marlene"
+   },
+   "falhas": {
+    "ms-vizinho-falha": {
+     "aconteceu": "Os vasos atrapalham a abertura da porta. Nenhum quebrou.",
+     "reparo": "Afaste os vasos e volte ao recado. Há espaço no pátio coberto."
+    }
+   }
+  },
+  {
+   "id": "ms-malentendido",
+   "nome": "Xícara ou bolsa?",
+   "tipo": "Mal-entendido de idioma",
+   "grupo": "Gente e conversa",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Esclarecer as palavras com Lea",
+    "Comparar os cartões e mostrar o objeto certo"
+   ],
+   "recompensas": "Porta-copo da mesa de conversa ou cartão ilustrado; duas palavras para usar fora do jogo.",
+   "finais": {
+    "ms-malentendido-fim-conversa": "Esclarecer as palavras com Lea",
+    "ms-malentendido-fim-objeto": "Comparar os cartões e mostrar o objeto certo"
+   },
+   "falhas": {
+    "ms-malentendido-falha": {
+     "aconteceu": "Lea disse Tasse; você entendeu Tasche. Ela recusou a bolsa, não a sua ajuda.",
+     "reparo": "Confirme a palavra em voz alta ou compare os cartões. Depois passe o objeto certo."
+    }
+   }
+  },
+  {
+   "id": "ms-perdido",
+   "nome": "A torre certa",
+   "tipo": "Perdido na cidade",
+   "grupo": "Gente e conversa",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Pedir o caminho e acompanhar Sana",
+    "Usar o mapa e o Schwabentor como referência"
+   ],
+   "recompensas": "A gratidão de Sana pelo acompanhamento ou seu mapa dobrado, com o trajeto marcado.",
+   "finais": {
+    "ms-perdido-fim-acompanhada": "Pedir o caminho e acompanhar Sana",
+    "ms-perdido-fim-mapa": "Usar o mapa e o Schwabentor como referência"
+   },
+   "falhas": {
+    "ms-perdido-falha": {
+     "aconteceu": "Vocês chegaram à Augustinerplatz, não à Münsterplatz.",
+     "reparo": "Voltem à Gerberau pelo caminho percorrido. Peçam uma indicação ou sigam o mapa pelo Schwabentor."
+    }
+   }
+  },
+  {
+   "id": "ms-festa",
+   "nome": "Um lugar no Hoffest",
+   "tipo": "Festa",
+   "grupo": "Gente e conversa",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Preparar a mesa de bebidas com Dina",
+    "Combinar uma roda de adivinhas com Milo"
+   ],
+   "recompensas": "Copo pintado de Dina ou livrinho de adivinhas de Milo, conforme quem vier à festa.",
+   "finais": {
+    "ms-festa-fim-bebidas": "Preparar a mesa de bebidas com Dina",
+    "ms-festa-fim-adivinhas": "Combinar uma roda de adivinhas com Milo"
+   },
+   "falhas": {
+    "ms-festa-falha": {
+     "aconteceu": "O som chegou às janelas de quem ainda trabalha em casa. Anja pede menos volume.",
+     "reparo": "Baixe a música. A mesa de bebidas e a roda de adivinhas continuam sendo boas opções."
+    }
+   }
+  },
+  {
+   "id": "ms-segredo",
+   "nome": "As raposas de papel",
+   "tipo": "Segredo de família",
+   "grupo": "Gente e conversa",
+   "lingua": "de",
+   "regiao": "de-altstadt",
+   "caminhos": [
+    "Contar só a Ida, com permissão",
+    "Guardar a dobradura e o segredo",
+    "Devolver a caixa e deixar o assunto com Elke"
+   ],
+   "recompensas": "Ida ou Elke lembrará da sua escolha. Ao guardar o segredo, você também leva uma raposinha de papel.",
+   "finais": {
+    "ms-segredo-fim-contar": "Contar só a Ida, com permissão",
+    "ms-segredo-fim-guardar": "Guardar a dobradura e o segredo",
+    "ms-segredo-fim-devolver": "Devolver a caixa e deixar o assunto com Elke"
+   },
+   "falhas": {
+    "ms-segredo-falha": {
+     "aconteceu": "Elke não quer abrir a caixa diante dos vizinhos. O conteúdo continua privado.",
+     "reparo": "Feche a caixa e saia da roda. Você pode pedir permissão, ler o recado reservado ou simplesmente devolver o objeto."
+    }
+   }
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 // Não mede proficiência de ninguém (T-15): olha só o conteúdo escrito. Regras e fontes: vault `specs/aquisicao.md`.
 import type { CityContent, Level, Line } from './types.ts'
 import { LEVELS } from './types.ts'
+import { REV, revEscritas } from './rev.ts'
+import { vocabKey } from './vocab.ts'
 
 /** forma (minúscula) → posto do lema na lista de frequência do idioma (1 = mais comum). */
 export type Freq = Map<string, number>
@@ -15,6 +17,10 @@ export interface Base {
   /** Nomes próprios por idioma (pessoas, ruas, marcas): não contam como palavra rara. */
   nomes: Record<string, string[]>
   excecoes: Excecao[]
+  /** Palavras-alvo que já existiam em 06/12/2026: a regra da estreia só vale para as que vierem depois. */
+  palavrasAntigas?: Record<string, string[]>
+  /** Palavra nova que pode aparecer menos de 3 vezes, com motivo (ex.: nome de doce que só a placa mostra). */
+  sementesAceitas?: { cidade: string; palavra: string; motivo: string }[]
 }
 
 /** Tetos por nível. Régua de autoria calibrada no conteúdo de 06/12, não limiar científico. */
@@ -34,6 +40,9 @@ export const PORQUE: Record<Regra, string> = {
 
 export const palavras = (texto: string): string[] =>
   (texto.normalize('NFC').match(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu) ?? []).map(p => p.toLocaleLowerCase())
+
+/** Posto do lema de uma forma; a lista de frequência grafa ß como ss. */
+export const postoDe = (freq: Freq, forma: string): number | undefined => freq.get(forma) ?? freq.get(forma.replace(/ß/g, 'ss'))
 
 export function lerFreq(txt: string): Freq {
   const f: Freq = new Map()
@@ -106,7 +115,7 @@ function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], propr
   const raras: string[] = []
   let comuns = glosadas
   for (const p of palavras(resto)) {
-    const posto = freq.get(p)
+    const posto = postoDe(freq, p)
     if (proprio.has(p) || p.length < 2 || (posto !== undefined && posto <= TETO[nivel].posto)) comuns++
     else raras.push(p)
   }
@@ -142,6 +151,149 @@ export function regua(cidades: CityContent[], freqs: Record<string, Freq>, base:
         if (cs.length > 1 && cena.falas.length && daqui.length === soDaqui.length) add('sem-reencontro', daqui.length ? `só palavras exclusivas: ${daqui.map(a => a.w.de).join(', ')}` : 'nenhuma palavra do `lexicon` aparece aqui')
         if (cena.temOk && !cena.temProducao) add('sem-fala-propria', 'nenhuma escolha certa com `producoes`')
       }
+    }
+  }
+  return out
+}
+
+// ── Mapa de vocabulário: cada palavra-alvo ao longo do jogo (planejar o que repetir, pedir e introduzir). ──
+// Fontes e limites dos números: vault `specs/vocabulario.md`. Conta falas escritas, não o que cada jogador viu.
+
+/** Lemas do idioma por frequência (índice 0 = mais comum) com a classe: N V A D(advérbio) F(função) P(próprio) X. */
+export interface Lemas { lema: string[]; classe: string }
+
+export function lerLemas(txt: string): Lemas {
+  const lema: string[] = []
+  let classe = ''
+  for (const l of txt.split('\n')) { const i = l.lastIndexOf(' '); if (i > 0) { lema.push(l.slice(0, i)); classe += l.slice(i + 1) } }
+  return { lema, classe }
+}
+
+/** Dose de encontros escritos no nível. Abaixo de 8, estudos de leitura quase não acham retenção meses depois. */
+export type Dose = 'semente' | 'broto' | 'firme'
+export const DOSE_FIRME = 8
+export const DOSE_BROTO = 3
+export const doseDe = (encontros: number): Dose => encontros >= DOSE_FIRME ? 'firme' : encontros >= DOSE_BROTO ? 'broto' : 'semente'
+
+export interface PalavraMapa {
+  palavra: string; pt: string
+  /** Posto do lema na frequência do idioma; ausente = fora dos 6000 mais comuns. */
+  posto?: number
+  /** Parecida com a tradução em português (heurística de grafia): costuma ser mais fácil de aprender e de lembrar. */
+  parecida: boolean
+  /** Mais de uma palavra: bloco pronto, que pede mais encontros que palavra solta. */
+  expressao: boolean
+  /** Falas do nível em que o jogador lê/ouve a palavra (diálogo + balões). */
+  encontros: number
+  /** Respostas visíveis do jogador que trazem a palavra (também são leitura). */
+  escolhas: number
+  cenas: string[]
+  vozes: number
+  /** Aparece numa resposta que o jogador pode escolher. */
+  dita: boolean
+  /** Aparece numa variante de `producoes` (fala própria). */
+  pedida: boolean
+  /** Algum morador tem fala escrita com `rev:` para trazer esta palavra de volta. */
+  volta: boolean
+  dose: Dose
+}
+
+const semAcento = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase()
+const ARTIGO = /^(?:(?:der|die|das|ein|eine|le|la|les|un|une|o|a|os|as|um|uma)\s+|l['’]\s*)/i
+const nucleo = (s: string) => semAcento(s.trim().replace(ARTIGO, '')).replace(/[^a-zß ]/g, '').trim()
+
+function distancia(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)])
+  for (let j = 1; j <= b.length; j++) d[0][j] = j
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+  return d[a.length][b.length]
+}
+
+/** Heurística de cognata: grafia do termo perto de alguma das traduções (sem artigo nem acento). */
+export function parecida(termo: string, pt: string): boolean {
+  const formas = termo.split('/').map(nucleo).filter(t => t.length >= 4)
+  const glosas = pt.split(/[/,(]/).map(nucleo).filter(t => t.length >= 4)
+  return formas.some(t => glosas.some(g => 1 - distancia(t, g) / Math.max(t.length, g.length) >= 0.55))
+}
+
+/** Uma linha por palavra-alvo usada no nível, da menos encontrada para a mais. */
+export function mapa(c: CityContent, nivel: Level, freq: Freq): PalavraMapa[] {
+  const cs = cenas(c, nivel), extra = avisos(c, nivel), todas = [...cs, extra]
+  const producoes = Object.values(c.dialog[nivel] ?? {}).flatMap(n => n.choices.flatMap(ch => ch.producoes ?? []))
+  const voltam = new Set(revEscritas(c).map(f => vocabKey(c.lang, f.slice(REV.length))))
+  return alvoRe(c).map(({ w, re }): PalavraMapa => {
+    const falas = todas.flatMap(cena => cena.falas.filter(l => tem(re, l.de)))
+    const principal = palavras(w.de.split('/')[0].replace(ARTIGO, ''))
+    return {
+      palavra: w.de, pt: w.pt,
+      posto: principal.length === 1 ? postoDe(freq, principal[0]) : undefined,
+      parecida: parecida(w.de, w.pt),
+      expressao: principal.length > 1,
+      encontros: falas.length,
+      escolhas: Object.values(c.dialog[nivel] ?? {}).reduce((n, node) => n + node.choices.filter(ch => tem(re, ch.de)).length, 0),
+      cenas: todas.filter(cena => cena.falas.some(l => tem(re, l.de)) || cena.ditas.some(d => tem(re, d))).map(cena => cena.no),
+      vozes: new Set(falas.map(l => l.who)).size,
+      dita: todas.some(cena => cena.ditas.some(d => tem(re, d))),
+      pedida: producoes.some(p => tem(re, p)),
+      volta: w.de.split('/').some(t => voltam.has(vocabKey(c.lang, t))),
+      dose: doseDe(falas.length),
+    }
+  }).filter(p => p.encontros > 0 || p.dita).sort((a, b) => a.encontros - b.encontros || a.palavra.localeCompare(b.palavra))
+}
+
+export interface Lacunas {
+  /** Lemas diferentes que o jogador lê/ouve no nível (formas do mesmo lema contam uma vez). */
+  distintos: number
+  /** Dos `n` lemas mais comuns do idioma, quantos aparecem. */
+  presentes: number; n: number
+  /** Palavras de conteúdo (N, V, A, D) entre os `n` mais comuns que ainda não aparecem, por frequência. */
+  faltam: string[]
+}
+
+/** O que o nível já cobre do núcleo de frequência do idioma e o que ainda falta. */
+export function lacunas(c: CityContent, nivel: Level, freq: Freq, lemas: Lemas, n = 300): Lacunas {
+  const postos = new Set<number>(), soltas = new Set<string>()
+  const textos = [...cenas(c, nivel), avisos(c, nivel)].flatMap(cena => [...cena.falas.map(l => l.de), ...cena.ditas])
+  for (const t of textos) for (const p of palavras(t)) { const r = postoDe(freq, p); if (r) postos.add(r); else soltas.add(p) }
+  const faltam: string[] = []
+  let presentes = 0
+  for (let i = 0; i < Math.min(n, lemas.lema.length); i++) {
+    if (postos.has(i + 1)) presentes++
+    else if ('NVAD'.includes(lemas.classe[i])) faltam.push(lemas.lema[i])
+  }
+  return { distintos: postos.size + soltas.size, presentes, n, faltam }
+}
+
+/** Entradas do `lexicon` repetidas ou que disputam a mesma palavra: bagunçam a contagem e a revisão. */
+export function duplicadas(c: CityContent): string[] {
+  const out: string[] = []
+  const alvos = alvoRe(c)
+  alvos.forEach((a, i) => alvos.slice(i + 1).forEach(b => {
+    const cabecas = (w: { de: string }) => w.de.split('/').map(s => s.trim())
+    if (a.w.de === b.w.de) out.push(`"${a.w.de}" aparece duas vezes`)
+    else if (cabecas(b.w).some(h => tem(a.re, h)) && cabecas(a.w).some(h => tem(b.re, h))) out.push(`"${a.w.de}" e "${b.w.de}" casam a mesma palavra`)
+  }))
+  return out
+}
+
+/** Mínimo de aparições (falas + respostas visíveis) para uma palavra-alvo nova estrear num nível. */
+export const ESTREIA_MIN = DOSE_BROTO
+export interface Estreia { cidade: string; nivel: Level; palavra: string; aparicoes: number }
+
+/**
+ * Palavras-alvo novas que estreiam com menos de `ESTREIA_MIN` aparições num nível em que são usadas.
+ * Uma aparição só quase não deixa rastro; repetir na estreia é o que o capítulo pode fazer hoje pelo de amanhã.
+ */
+export function estreiasCurtas(cidades: CityContent[], base: Base): Estreia[] {
+  const out: Estreia[] = []
+  for (const c of cidades) {
+    const antigas = base.palavrasAntigas?.[c.id]
+    if (!antigas) continue
+    const livres = new Set([...antigas, ...(base.sementesAceitas ?? []).filter(s => s.cidade === c.id).map(s => s.palavra)])
+    for (const nivel of LEVELS) for (const p of mapa(c, nivel, new Map())) {
+      const aparicoes = p.encontros + p.escolhas
+      if (!livres.has(p.palavra) && aparicoes < ESTREIA_MIN) out.push({ cidade: c.id, nivel, palavra: p.palavra, aparicoes })
     }
   }
   return out
