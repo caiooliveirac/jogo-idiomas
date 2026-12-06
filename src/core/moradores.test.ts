@@ -1,6 +1,6 @@
 // Enredo de Freiburg, capítulo 1 (vault roteiro/enredo-freiburg.md): moradores que se lembram uns dos outros.
 import { describe, expect, it } from 'vitest'
-import { choose, newGame, setTarget, step, visibleChoices, type Game } from './game.ts'
+import { choose, has, newGame, setTarget, step, visibleChoices, type Game } from './game.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
@@ -102,5 +102,58 @@ describe('capítulo 2 e relógio da cidade', () => {
     expect(g.state.flags).toContain('pao:gemessen')
     conversar(g, 'hoffmann', de => de.startsWith('Die Brezel von Frau Hug'))
     expect(g.state.flags).toContain('pao:aufgeklaert')
+  })
+})
+
+describe('capítulo 3, caderno de viagem e ritual da manhã', () => {
+  const sabado10h = new Date(2026, 11, 12, 10, 0).getTime()
+  const seg = new Date(2026, 11, 7, 8, 0).getTime()
+  const ter = new Date(2026, 11, 8, 8, 0).getTime()
+
+  it('caderno: fio em ordem mostra só o passo atual; a dica do HUD aponta o que é hoje', async () => {
+    const { lerCaderno, proximoObjetivo } = await import('./caderno.ts')
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: sabado10h }, rpg)
+    g.state.flags.push('mia:holz', 'joris:werkstatt', 'rennen:zusage', 'pao:boato')
+    const fios = lerCaderno(freiburg.fios!, c => has(g.state, c))
+    const corrida = fios.find(f => f.id === 'corrida')!
+    expect(corrida.etapas.map(e => e.feita)).toEqual([true, true, false]) // a despedida do Joris ainda é surpresa
+    expect(corrida.atual!.hoje).toBe(true)
+    expect(proximoObjetivo(freiburg.fios!, c => has(g.state, c))).toMatch(/^A corrida de sábado: Torça pela Mia/)
+    expect(fios.some(f => f.id === 'quinta')).toBe(false) // sem convite, o fio da quinta nem aparece
+  })
+
+  it('o ritual da manhã volta no dia seguinte e a novidade muda com o dia', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: seg }, rpg)
+    g.state.flags.push('padaria')
+    conversar(g, 'hug', de => de.startsWith('Eine Brezel'))
+    expect(g.state.flags).toContain('hug:stammkunde')
+    chegar(g, 'hug')
+    expect(g.state.node).toBeNull() // hoje já passou na padaria
+
+    const amanha = newGame(freiburg, freiburgMapa, 'A2', { now: ter }, rpg)
+    amanha.state.flags.push(...g.state.flags)
+    chegar(amanha, 'hug')
+    expect(amanha.state.node).toBe('hug_dia')
+    expect(falas(amanha)).toContain('Wie immer?')
+    expect(falas(amanha)).toContain('Herr Meier hat einen neuen Käse')
+  })
+
+  it('a verdade sobre o barco chega à família da Lena antes do ritual', () => {
+    const g = novo()
+    g.state.flags.push('padaria', 'pista:schieber')
+    conversar(g, 'hug', de => de.startsWith('Jonas war es nicht'))
+    expect(g.state.flags).toContain('lena:verdade')
+  })
+
+  it('sábado: com o truque do Opa Vogt a Mia ganha, e o Joris deixa a carta para Estrasburgo', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: sabado10h }, rpg)
+    g.state.flags.push('segredo:vogt', 'rennen:zusage', 'mia:c1', 'mia:c2', 'joris:c1', 'joris:c2')
+    conversar(g, 'vogt', de => de.startsWith('Können Sie Mia'))
+    expect(g.state.flags).toEqual(expect.arrayContaining(['vogt:hilft', 'vogt:conheceu']))
+    conversar(g, 'mia', de => de.startsWith('Los, Freitag'))
+    expect(g.state.flags).toContain('rennen:mia')
+    conversar(g, 'joris', de => de.startsWith('Gute Reise'))
+    expect(g.state.hero.items['brief-joris']).toBe(1)
+    expect(g.state.flags).toContain('pista:strassburg')
   })
 })

@@ -5,6 +5,8 @@ import type { Barks, CityContent, Dialog } from '../core/types.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import { MORADORES } from './freiburg-moradores.ts'
 import { CAPITULO2 } from './freiburg-cap2.ts'
+import { CAPITULO3 } from './freiburg-cap3.ts'
+import { FIOS_FREIBURG } from './freiburg-fios.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -240,24 +242,28 @@ export const freiburg: CityContent = {
   lostItem: true,
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
-    { id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria', color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
+    { id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
+      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_dia', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
     { id: 'jonas', who: 'kind', at: { x: 13.5, z: 14.1 }, color: '#4a7fd0', scale: 0.62 },
     { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
-    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
+    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
     { id: 'hoffmann', who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', capitulos: [{ node: 'hoffmann_c2', if: 'pao:gemessen', done: 'hoffmann:c2' }], at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
     { id: 'yilmaz', who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', capitulos: [{ node: 'yilmaz_c2', if: 'pao:gemessen', done: 'yilmaz:c2' }], at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
     { id: 'meier', who: 'meier', node: 'meier_oi', done: 'meier:c1', capitulos: [{ node: 'meier_c2', if: 'pao:gemessen', done: 'meier:c2' }], at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
-    { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
+    { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }, { node: 'joris_c3', if: 'rennen:mia', done: 'joris:c3' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
     // Capítulo 2 (freiburg-cap2.ts): oficina atrás do Münster, medidas de pão no contraforte, Weinstube no Bächle.
     { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', at: { x: 46.8, z: -10.5 }, color: '#6a5a8a', modelo: 'sommer' },
-    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
+    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
     { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
+    // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
+    { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632' },
   ],
-  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel' },
-  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1 } },
+  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt' },
+  fios: FIOS_FREIBURG,
+  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1 } },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
@@ -327,6 +333,13 @@ export const freiburg: CityContent = {
     { de: 'das Maß', pt: 'a medida', re: 'Maße?|Masse?' },
     { de: 'markieren', pt: 'marcar', re: 'markier\\w*' },
     { de: 'der Doktor', pt: 'o doutor', re: 'Doktor' },
+    { de: 'das Archiv', pt: 'o arquivo', re: 'Archiv' },
+    { de: 'der Trick', pt: 'o truque', re: 'Trick' },
+    { de: 'die Kurve', pt: 'a curva', re: 'Kurve' },
+    { de: 'beschuldigen', pt: 'acusar', re: 'beschuldig\\w*' },
+    { de: 'sich entschuldigen', pt: 'pedir desculpas', re: '[Ee]ntschuldig\\w*' },
+    { de: 'süß', pt: 'doce', re: '[Ss]üß\\w*' },
+    { de: 'der Bäcker', pt: 'o padeiro', re: 'Bäcker\\b' },
     { de: 'heißen', pt: 'chamar-se', re: 'hei(ß|ss)(e|t|en)\\b' },
     { de: 'der Papa / der Opa', pt: 'o papai / o vovô', re: '\\b(Papa|Opa)\\b' },
     { de: 'das Brot', pt: 'o pão', re: '\\bBrot\\b' },
