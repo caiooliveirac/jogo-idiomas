@@ -2859,6 +2859,150 @@
       "pt": "Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch."
     },
     {
+      "id": "kind-1udte8l",
+      "file": "kind-1udte8l.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Spielen wir? „Ich sehe was, was du nicht siehst“!",
+      "pt": "Vamos brincar? \"Eu vejo uma coisa que você não vê\"!"
+    },
+    {
+      "id": "kind-eg7wca",
+      "file": "kind-eg7wca.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Vor der Bäckerei: eine Brezel aus Stein! Such drei!",
+      "pt": "Na frente da padaria: uma Brezel de pedra! Procura três!"
+    },
+    {
+      "id": "kind-qwas5j",
+      "file": "kind-qwas5j.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Ich sehe einen Schlüssel!",
+      "pt": "Eu vejo uma chave!"
+    },
+    {
+      "id": "kind-pjye4v",
+      "file": "kind-pjye4v.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Ich sehe ein Buch!",
+      "pt": "Eu vejo um livro!"
+    },
+    {
+      "id": "kind-bb71ah",
+      "file": "kind-bb71ah.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Ich sehe eine Traube!",
+      "pt": "Eu vejo um cacho de uva!"
+    },
+    {
+      "id": "kind-wp4xas",
+      "file": "kind-wp4xas.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Keine Zeit? Es ist ein Spiel! Nur drei Bilder!",
+      "pt": "Sem tempo? É uma brincadeira! Só três figuras!"
+    },
+    {
+      "id": "kind-e0h17r",
+      "file": "kind-e0h17r.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Vor den Läden! Schau in den Boden.",
+      "pt": "Na frente das lojas! Olha para o chão."
+    },
+    {
+      "id": "kind-1r1iod1",
+      "file": "kind-1r1iod1.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Super! Ich komme mit!",
+      "pt": "Legal! Eu vou junto!"
+    },
+    {
+      "id": "kind-6au9xp",
+      "file": "kind-6au9xp.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Drei Bilder! Du hast gewonnen!",
+      "pt": "Três figuras! Você ganhou!"
+    },
+    {
+      "id": "kind-tmvrjm",
+      "file": "kind-tmvrjm.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Die Steine kommen aus dem Rhein. Echt!",
+      "pt": "As pedras vêm do Reno. É verdade!"
+    },
+    {
+      "id": "kind-1kzoiz8",
+      "file": "kind-1kzoiz8.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Nein! Aus dem Rhein. Der ist groß!",
+      "pt": "Não! Do Reno. Ele é grande!"
+    },
+    {
+      "id": "kind-tvnoyu",
+      "file": "kind-tvnoyu.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Hier, ein Stein aus dem Rhein! Für dich.",
+      "pt": "Toma, uma pedra do Reno! Para você."
+    },
+    {
+      "id": "mosaik-pmvuvs",
+      "file": "mosaik-pmvuvs.mp3",
+      "voice": "mosaik",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Ein Bild aus Steinen: ein Schlüssel.",
+      "pt": "Uma figura de pedrinhas: uma chave."
+    },
+    {
+      "id": "kind-1t4abwk",
+      "file": "kind-1t4abwk.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Und? Was siehst du?",
+      "pt": "E aí? O que você vê?"
+    },
+    {
+      "id": "kind-12bkzsd",
+      "file": "kind-12bkzsd.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Nein! Schau genau!",
+      "pt": "Não! Olha direito!"
+    },
+    {
+      "id": "kind-q44fng",
+      "file": "kind-q44fng.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Ja! Richtig!",
+      "pt": "Isso! Certo!"
+    },
+    {
+      "id": "mosaik-ok4f2v",
+      "file": "mosaik-ok4f2v.mp3",
+      "voice": "mosaik",
+      "scene": "A1 mosaik_buch",
+      "de": "Ein Bild aus Steinen: ein Buch.",
+      "pt": "Uma figura de pedrinhas: um livro."
+    },
+    {
+      "id": "mosaik-7chxib",
+      "file": "mosaik-7chxib.mp3",
+      "voice": "mosaik",
+      "scene": "A1 mosaik_traube",
+      "de": "Ein Bild aus Steinen: eine Traube.",
+      "pt": "Uma figura de pedrinhas: um cacho de uva."
+    },
+    {
       "id": "lena-12q9bsr",
       "file": "lena-12q9bsr.mp3",
       "voice": "lena",
@@ -5395,6 +5539,150 @@
       "pt": "Toma, uma foto do crocodilo, para o seu Wanderbuch!"
     },
     {
+      "id": "kind-10ti4zc",
+      "file": "kind-10ti4zc.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Kennst du das Spiel „Ich sehe was, was du nicht siehst“? Spielen wir!",
+      "pt": "Conhece a brincadeira \"Eu vejo uma coisa que você não vê\"? Vamos brincar!"
+    },
+    {
+      "id": "kind-4mioo1",
+      "file": "kind-4mioo1.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Vor den Läden sind Bilder aus Steinen im Boden. Such drei!",
+      "pt": "Diante das lojas tem figuras de pedrinha no chão. Procura três!"
+    },
+    {
+      "id": "kind-djeeuq",
+      "file": "kind-djeeuq.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Ich sehe was für die Tür. Damit macht man auf!",
+      "pt": "Eu vejo uma coisa para a porta. Com ela se abre!"
+    },
+    {
+      "id": "kind-626s9h",
+      "file": "kind-626s9h.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Ich sehe was zum Lesen. Es hat viele Seiten!",
+      "pt": "Eu vejo uma coisa para ler. Tem muitas páginas!"
+    },
+    {
+      "id": "kind-1hwb7zg",
+      "file": "kind-1hwb7zg.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Ich sehe was zum Essen. Daraus macht man Wein!",
+      "pt": "Eu vejo uma coisa de comer. Com ela se faz vinho!"
+    },
+    {
+      "id": "kind-s9mzon",
+      "file": "kind-s9mzon.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Keine Zeit? Das Spiel ist kurz, nur drei Bilder im Boden!",
+      "pt": "Sem tempo? A brincadeira é curta, só três figuras no chão!"
+    },
+    {
+      "id": "kind-1jgdhpu",
+      "file": "kind-1jgdhpu.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Vor den Läden, direkt vor der Tür. Schau in den Boden!",
+      "pt": "Na frente das lojas, bem diante da porta. Olha para o chão!"
+    },
+    {
+      "id": "kind-12etqgi",
+      "file": "kind-12etqgi.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Super! Ich komme mit und schaue zu!",
+      "pt": "Legal! Eu vou junto e fico olhando!"
+    },
+    {
+      "id": "kind-18cvgxo",
+      "file": "kind-18cvgxo.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Schlüssel, Buch und Traube! Du hast gewonnen!",
+      "pt": "Chave, livro e uva! Você ganhou!"
+    },
+    {
+      "id": "kind-1qpytu1",
+      "file": "kind-1qpytu1.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Weißt du was? Die Steine kommen aus dem Rhein!",
+      "pt": "Sabe de uma coisa? As pedras vêm do Reno!"
+    },
+    {
+      "id": "kind-xa6c9d",
+      "file": "kind-xa6c9d.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Nein, das Bächle ist zu klein! Aus dem Rhein.",
+      "pt": "Não, o Bächle é pequeno demais! Do Reno."
+    },
+    {
+      "id": "kind-15k1hyn",
+      "file": "kind-15k1hyn.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Hier, ein Stein aus dem Rhein, für dein Wanderbuch!",
+      "pt": "Toma, uma pedra do Reno, para o seu Wanderbuch!"
+    },
+    {
+      "id": "mosaik-18q8cvk",
+      "file": "mosaik-18q8cvk.mp3",
+      "voice": "mosaik",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Ein Bild aus kleinen Steinen: lang, mit Zähnen, für die Tür.",
+      "pt": "Uma figura de pedrinhas: comprida, com dentes, para a porta."
+    },
+    {
+      "id": "kind-w6i6kv",
+      "file": "kind-w6i6kv.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Und? Was ist das?",
+      "pt": "E aí? O que é isso?"
+    },
+    {
+      "id": "kind-qavk9b",
+      "file": "kind-qavk9b.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Nein, schau noch einmal genau hin!",
+      "pt": "Não, olha de novo, direito!"
+    },
+    {
+      "id": "kind-1p54sd8",
+      "file": "kind-1p54sd8.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Ja, richtig! Weiter!",
+      "pt": "Isso, certo! Próxima!"
+    },
+    {
+      "id": "mosaik-re5q76",
+      "file": "mosaik-re5q76.mp3",
+      "voice": "mosaik",
+      "scene": "A2 mosaik_buch",
+      "de": "Ein Bild aus kleinen Steinen: offen, mit vielen Seiten.",
+      "pt": "Uma figura de pedrinhas: aberta, com muitas páginas."
+    },
+    {
+      "id": "mosaik-6d3bge",
+      "file": "mosaik-6d3bge.mp3",
+      "voice": "mosaik",
+      "scene": "A2 mosaik_traube",
+      "de": "Ein Bild aus kleinen Steinen: viele kleine, runde Früchte.",
+      "pt": "Uma figura de pedrinhas: muitas frutinhas redondas."
+    },
+    {
       "id": "lena-pg5o5e",
       "file": "lena-pg5o5e.mp3",
       "voice": "lena",
@@ -7705,6 +7993,150 @@
       "scene": "B1 jonas_kroko2",
       "de": "Weißt du was? Hier, mein Foto vom Krokodil. Das kommt in dein Wanderbuch!",
       "pt": "Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!"
+    },
+    {
+      "id": "kind-1i2iizy",
+      "file": "kind-1i2iizy.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Kennst du „Ich sehe was, was du nicht siehst“? Ich spiele es mit den Bildern im Boden!",
+      "pt": "Conhece \"Eu vejo uma coisa que você não vê\"? Eu brinco com as figuras do chão!"
+    },
+    {
+      "id": "kind-oxp8nu",
+      "file": "kind-oxp8nu.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Vor der Bäckerei ist eine Brezel aus Stein im Boden: das Bild zeigt, was man dort kauft. Such noch drei!",
+      "pt": "Na frente da padaria tem uma Brezel de pedra no chão: a figura mostra o que se compra ali. Procura mais três!"
+    },
+    {
+      "id": "kind-q5szo3",
+      "file": "kind-q5szo3.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Ich sehe was, was du nicht siehst: man braucht es, wenn die Tür zu ist.",
+      "pt": "Eu vejo uma coisa que você não vê: a gente precisa dela quando a porta está fechada."
+    },
+    {
+      "id": "kind-1rw8jx5",
+      "file": "kind-1rw8jx5.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Ich sehe was, was du nicht siehst: man liest es, und es hat viele Seiten.",
+      "pt": "Eu vejo uma coisa que você não vê: a gente lê, e tem muitas páginas."
+    },
+    {
+      "id": "kind-1yw6l37",
+      "file": "kind-1yw6l37.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Ich sehe was, was du nicht siehst: daraus macht man Wein, hier im Süden.",
+      "pt": "Eu vejo uma coisa que você não vê: com ela se faz vinho, aqui no sul."
+    },
+    {
+      "id": "kind-4lw40d",
+      "file": "kind-4lw40d.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Keine Zeit? Das dauert nicht lange, nur drei Bilder im Boden. Komm schon!",
+      "pt": "Sem tempo? Não demora, só três figuras no chão. Vamos!"
+    },
+    {
+      "id": "kind-y09aa6",
+      "file": "kind-y09aa6.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Immer direkt vor einer Tür, wo man etwas kauft. Zwei sind hinter dem Münster, eins ist hier im Süden.",
+      "pt": "Sempre bem diante de uma porta onde se compra algo. Duas ficam atrás do Münster, uma aqui no sul."
+    },
+    {
+      "id": "kind-a4bh5f",
+      "file": "kind-a4bh5f.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Super! Ich komme mit, aber ich sage dir nichts!",
+      "pt": "Legal! Eu vou junto, mas não te conto nada!"
+    },
+    {
+      "id": "kind-7wz2bs",
+      "file": "kind-7wz2bs.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Schlüssel, Buch und Traube: du hast gewonnen, und ich habe nichts verraten!",
+      "pt": "Chave, livro e uva: você ganhou, e eu não contei nada!"
+    },
+    {
+      "id": "kind-xnyf4l",
+      "file": "kind-xnyf4l.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Und weißt du, woher die Steine kommen? Aus dem Rhein, das hat mir mein Lehrer erzählt!",
+      "pt": "E sabe de onde vêm as pedras? Do Reno, meu professor me contou!"
+    },
+    {
+      "id": "kind-mbn6vm",
+      "file": "kind-mbn6vm.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Nein, im Bächle gibt es nicht so viele Steine! Aus dem Rhein, der ist viel größer.",
+      "pt": "Não, no Bächle não tem tanta pedra! Do Reno, que é muito maior."
+    },
+    {
+      "id": "kind-19edygu",
+      "file": "kind-19edygu.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Hier, den Stein aus dem Rhein schenke ich dir. Der kommt in dein Wanderbuch!",
+      "pt": "Toma, essa pedra do Reno é presente. Vai para o seu Wanderbuch!"
+    },
+    {
+      "id": "mosaik-1glmt7c",
+      "file": "mosaik-1glmt7c.mp3",
+      "voice": "mosaik",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Im Boden liegt ein Bild aus kleinen Steinen: etwas Langes mit Zähnen, das man in die Tür steckt.",
+      "pt": "No chão há uma figura de pedrinhas: uma coisa comprida com dentes, que se enfia na porta."
+    },
+    {
+      "id": "kind-y939lw",
+      "file": "kind-y939lw.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Und? Was hast du gefunden?",
+      "pt": "E aí? O que você achou?"
+    },
+    {
+      "id": "kind-1966tfs",
+      "file": "kind-1966tfs.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Nein, das stimmt nicht. Schau dir die Steine noch einmal genau an!",
+      "pt": "Não, não é isso. Olha as pedras de novo, com atenção!"
+    },
+    {
+      "id": "kind-zw49id",
+      "file": "kind-zw49id.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Richtig! Und jetzt das nächste Bild!",
+      "pt": "Certo! E agora a próxima figura!"
+    },
+    {
+      "id": "mosaik-aukl3t",
+      "file": "mosaik-aukl3t.mp3",
+      "voice": "mosaik",
+      "scene": "B1 mosaik_buch",
+      "de": "Im Boden liegt ein Bild aus kleinen Steinen: etwas Offenes mit vielen Seiten und Zeilen.",
+      "pt": "No chão há uma figura de pedrinhas: uma coisa aberta, com muitas páginas e linhas."
+    },
+    {
+      "id": "mosaik-1naltv5",
+      "file": "mosaik-1naltv5.mp3",
+      "voice": "mosaik",
+      "scene": "B1 mosaik_traube",
+      "de": "Im Boden liegt ein Bild aus kleinen Steinen: viele kleine, runde Früchte zusammen.",
+      "pt": "No chão há uma figura de pedrinhas: muitas frutinhas redondas juntas."
     },
     {
       "id": "lena-1ge8mf3",
