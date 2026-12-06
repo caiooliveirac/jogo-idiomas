@@ -196,7 +196,7 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     expect(elo()).toBe(e0) // a palavra já não é nova
   })
 
-  it('percurso real: hug_ohne conta no primeiro dia e fica bloqueada no seguinte se nada é novo', () => {
+  it('percurso real: hug_ohne não repete no mesmo dia e, entre dias, só volta a contar no intervalo', () => {
     const g = newGame(freiburg, freiburgMapa, 'A1', { now: new Date(2026, 11, 7, 10, 0).getTime() }, rpg)
     const ganho = (n: number) => {
       g.state.clockBase = new Date(2026, 11, 7 + n, 10, 0).getTime() - Math.round(g.state.t * 1000)
