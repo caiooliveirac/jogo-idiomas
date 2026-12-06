@@ -1,0 +1,147 @@
+{
+ "COLECOES": [
+  {
+   "id": "mapa-breisgau",
+   "nome": "Mapa ilustrado",
+   "pecas": [
+    {
+     "item": "karte-nord",
+     "pista": "a feirante da praça guarda uma peça"
+    },
+    {
+     "item": "karte-sued",
+     "pista": "o antiquário da rua do mercado tem papéis antigos"
+    },
+    {
+     "item": "carte-ouest",
+     "pista": "um bilhete em francês fala de uma padaria do outro lado da fronteira"
+    }
+   ],
+   "produto": "karte-breisgau",
+   "desbloqueia": [
+    "casa:exposicao-mapa",
+    "pista:proxima-rota"
+   ]
+  },
+  {
+   "id": "loot-mosaicos",
+   "nome": "Mosaicos da calçada",
+   "produto": "loot-mosaik-heft",
+   "desbloqueia": [
+    "o mosaico escondido do brasão, no lado sul do Münster"
+   ],
+   "pecas": [
+    {
+     "item": "loot-mosaik-brezel",
+     "pista": "na calçada: Münsterplatz"
+    },
+    {
+     "item": "loot-mosaik-fisch",
+     "pista": "na calçada: Gerberau, junto ao Bächle"
+    },
+    {
+     "item": "loot-mosaik-schluessel",
+     "pista": "na calçada: Schwabentor"
+    },
+    {
+     "item": "loot-mosaik-schere",
+     "pista": "na calçada: Konviktstraße"
+    },
+    {
+     "item": "loot-mosaik-buch",
+     "pista": "na calçada: Augustinerplatz"
+    }
+   ]
+  },
+  {
+   "id": "loot-greta",
+   "nome": "Os postais da Greta (1958)",
+   "produto": "loot-greta-album",
+   "desbloqueia": [
+    "o fim da história da Greta e do Paul"
+   ],
+   "pecas": [
+    {
+     "item": "loot-karte-muenster",
+     "pista": "o Münster: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-schwabentor",
+     "pista": "o Schwabentor: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-martinstor",
+     "pista": "o Martinstor: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-schlossberg",
+     "pista": "o Schlossberg: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    },
+    {
+     "item": "loot-karte-baechle",
+     "pista": "o Bächle: banca da Frau Wössner (muda todo dia), caixas \"Zu verschenken\" ou troca com o Herr Faller"
+    }
+   ]
+  },
+  {
+   "id": "loot-herbario",
+   "nome": "Herbário de inverno (Freiburg e Saint-Claire)",
+   "produto": "loot-herbarium",
+   "desbloqueia": [
+    "o Botanischer Garten quer o seu herbário para a vitrine de inverno"
+   ],
+   "pecas": [
+    {
+     "item": "loot-herbar-efeu",
+     "pista": "hera: muralha do Schwabentor; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-stechpalme",
+     "pista": "azevinho: jardim da frente na Konviktstraße; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-mistel",
+     "pista": "visco: árvores do Augustinerplatz; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-tanne",
+     "pista": "abeto-branco: trilha do Schlossberg; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-kastanie",
+     "pista": "castanheiro (o ouriço): chão do Schlossberg; depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-bruyere",
+     "pista": "urze-de-inverno: colina de Saint-Claire (trem ou correio pelo Herr Faller); depois, prensar por um dia"
+    },
+    {
+     "item": "loot-herbar-fragon",
+     "pista": "gilbardeira: bosque atrás da praça de Saint-Claire (trem ou correio pelo Herr Faller); depois, prensar por um dia"
+    }
+   ]
+  },
+  {
+   "id": "loot-sonderstempel",
+   "nome": "Carimbos especiais de Freiburg (1957–1958)",
+   "produto": "loot-stempel-mappe",
+   "desbloqueia": [
+    "o Herr Faller passa a te chamar de colega"
+   ],
+   "pecas": [
+    {
+     "item": "loot-stempel-uni",
+     "pista": "caixa de envelopes da Frau Wössner (1 €, muda todo dia): ler os carimbos e tirar o certo"
+    },
+    {
+     "item": "loot-stempel-briefmarke",
+     "pista": "caixa de envelopes da Frau Wössner (1 €, muda todo dia): ler os carimbos e tirar o certo"
+    },
+    {
+     "item": "loot-stempel-weihnacht",
+     "pista": "caixa de envelopes da Frau Wössner (1 €, muda todo dia): ler os carimbos e tirar o certo"
+    }
+   ]
+  }
+ ]
+}

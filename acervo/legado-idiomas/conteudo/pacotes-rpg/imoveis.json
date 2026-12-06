@@ -1,0 +1,124 @@
+{
+ "ERNTE_ITEMS": [
+  {
+   "id": "casa-ernte-knoblauch",
+   "kind": "materia",
+   "nome": "Knoblauch aus dem Garten",
+   "glosa": "alho do seu jardim",
+   "origem": "casa-garten",
+   "usos": [
+    "casa-banca"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "casa-ernte-feldsalat",
+   "kind": "materia",
+   "nome": "Feldsalat aus dem Garten",
+   "glosa": "alface-de-cordeiro do seu jardim",
+   "origem": "casa-garten",
+   "usos": [
+    "casa-banca"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "casa-ernte-radieschen",
+   "kind": "materia",
+   "nome": "Radieschen aus dem Garten",
+   "glosa": "rabanetes do seu jardim",
+   "origem": "casa-garten",
+   "usos": [
+    "casa-banca"
+   ],
+   "raridade": "comum"
+  },
+  {
+   "id": "casa-ernte-karotten",
+   "kind": "materia",
+   "nome": "Karotten aus dem Garten",
+   "glosa": "cenouras do seu jardim",
+   "origem": "casa-garten",
+   "usos": [
+    "casa-banca"
+   ],
+   "raridade": "comum"
+  }
+ ],
+ "SAATEN": [
+  {
+   "id": "knoblauch",
+   "nome": "Knoblauch (Steckzehen)",
+   "glosa": "alho (dentes para plantar)",
+   "tuete": "Steckzeit: Oktober bis Dezember. Winterhart. Zehen 5 cm tief stecken.",
+   "tueteGlosa": "Época de plantio: outubro a dezembro. Resiste ao inverno. Enterrar os dentes a 5 cm.",
+   "meses": [
+    10,
+    11,
+    12
+   ],
+   "dias": 3,
+   "preco": 1,
+   "colhe": 3,
+   "ernte": "casa-ernte-knoblauch",
+   "venda": 1
+  },
+  {
+   "id": "feldsalat",
+   "nome": "Feldsalat",
+   "glosa": "alface-de-cordeiro",
+   "tuete": "Aussaat: August bis Oktober. Ernte im Winter. Verträgt leichten Frost.",
+   "tueteGlosa": "Semeadura: agosto a outubro. Colheita no inverno. Aguenta geada leve.",
+   "meses": [
+    8,
+    9,
+    10
+   ],
+   "dias": 3,
+   "preco": 1,
+   "colhe": 2,
+   "ernte": "casa-ernte-feldsalat",
+   "venda": 1.5
+  },
+  {
+   "id": "radieschen",
+   "nome": "Radieschen",
+   "glosa": "rabanete",
+   "tuete": "Aussaat: März bis September. Ernte nach vier Wochen. Nicht frostfest.",
+   "tueteGlosa": "Semeadura: março a setembro. Colheita em quatro semanas. Não aguenta geada.",
+   "meses": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "dias": 2,
+   "preco": 1,
+   "colhe": 2,
+   "ernte": "casa-ernte-radieschen",
+   "venda": 1
+  },
+  {
+   "id": "karotten",
+   "nome": "Karotten",
+   "glosa": "cenoura",
+   "tuete": "Aussaat: März bis Juli. Lockerer, tiefer Boden.",
+   "tueteGlosa": "Semeadura: março a julho. Solo fofo e profundo.",
+   "meses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dias": 4,
+   "preco": 1,
+   "colhe": 2,
+   "ernte": "casa-ernte-karotten",
+   "venda": 1.5
+  }
+ ]
+}
