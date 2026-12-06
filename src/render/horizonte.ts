@@ -33,7 +33,7 @@ export function ocupado(map: MapData): (x: number, z: number, folga: number) => 
   return (x, z, folga) => caixas.some(r => x > r.minX - folga && x < r.maxX + folga && z > r.minZ - folga && z < r.maxZ + folga) || pertoDaLinha(x, z, folga + 1)
 }
 
-const PAREDES = ['#efe3cc', '#e9d2b0', '#dcc6a6', '#f1e6d2', '#d9b99a', '#e3cfb8', '#cfd6c8', '#ead7c2']
+const PAREDES = ['#d9c6a6', '#d4b892', '#c9b08c', '#dccbb0', '#c79f7e', '#cdb398', '#b9bfae', '#d3bca2']
 const TELHAS = ['#9a4a35', '#8e3b2c', '#a8573d', '#7d3a2e', '#94503c', '#6b4a3a']
 
 /** Uma casa: caixa (sem fundo) + telhado de duas águas, com cor por vértice. */
@@ -71,12 +71,12 @@ function casarioDeFundo(map: MapData) {
       if (rnd() < 0.16) { // tufo de árvores entre os telhados
         for (let k = 0; k < 3; k++) {
           const r = 2.2 + rnd() * 1.8
-          const copa = new THREE.IcosahedronGeometry(r, 0).toNonIndexed()
+          const copa = new THREE.IcosahedronGeometry(r, 1)
           copa.scale(1, 1.15, 1)
           copa.translate(px + (rnd() - 0.5) * 4, 3 + r, pz + (rnd() - 0.5) * 4)
-          const c = new THREE.Color(['#5d7a4a', '#4e6b42', '#6b8552'][k % 3])
+          const c = new THREE.Color(['#3f5a3a', '#4a6640', '#566e45'][k % 3])
           const n = copa.attributes.position.count, cor = new Float32Array(n * 3)
-          for (let i = 0; i < n; i++) { const t = 0.85 + 0.15 * ((i / 3) % 2); cor.set([c.r * t, c.g * t, c.b * t], i * 3) }
+          for (let i = 0; i < n; i++) { const t = 0.8 + 0.25 * Math.max(0, copa.attributes.position.getY(i) - 3 - r) / (2 * r); cor.set([c.r * t, c.g * t, c.b * t], i * 3) }
           copa.setAttribute('color', new THREE.BufferAttribute(cor, 3)); copa.deleteAttribute('uv')
           arvores.push(copa)
         }
@@ -94,7 +94,7 @@ function casarioDeFundo(map: MapData) {
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })
   const grupo = new THREE.Group(); grupo.name = 'casario-de-fundo'
   if (casas.length) { const m = new THREE.Mesh(mergeGeometries(casas), mat); m.name = 'telhados-ao-longe'; m.receiveShadow = true; grupo.add(m) }
-  if (arvores.length) { const m = new THREE.Mesh(mergeGeometries(arvores), mat); m.name = 'arvores-ao-longe'; grupo.add(m) }
+  if (arvores.length) { const m = new THREE.Mesh(mergeGeometries(arvores), new THREE.MeshLambertMaterial({ vertexColors: true })); m.name = 'arvores-ao-longe'; grupo.add(m) }
   return { grupo, casas: casas.length / 2, arvores: arvores.length }
 }
 
@@ -107,11 +107,11 @@ export function perfilCrista(angulo: number, camada: number, schlossberg = true)
   const serra = Math.max(0, 0.55 * leste + 0.45 * sul + 0.25)
   const vosges = Math.max(0, -leste) * (camada === 2 ? 0.35 : 0.08)
   const ondas = Math.sin(a * 5 + camada * 1.7) * 0.5 + Math.sin(a * 11 + camada) * 0.3 + Math.sin(a * 23 + camada * 3) * 0.15
-  let h = 4 + (14 + camada * 6) * serra + 10 * vosges + ondas * (2 + 4 * serra)
+  let h = 6 + (22 + camada * 8) * serra + 10 * vosges + ondas * (2 + 4 * serra)
   // Schlossberg: morro colado à cidade, a leste/nordeste (só na crista da frente)
   if (camada === 0 && schlossberg) {
     const dif = Math.atan2(Math.sin(a - 5.95), Math.cos(a - 5.95))
-    h += 30 * Math.exp(-(dif * dif) / (2 * 0.16 * 0.16))
+    h += 38 * Math.exp(-(dif * dif) / (2 * 0.16 * 0.16))
   }
   return Math.max(1.5, h)
 }
@@ -148,7 +148,9 @@ function cristas(schlossberg: boolean) {
   }
   // Torre do Schlossberg (mirante de aço) sobre o morro: um risco fino, como no desenho
   if (!schlossberg) return { grupo, mats }
-  const torre = new THREE.Mesh(new THREE.ConeGeometry(1.1, 9, 4), mats[0])
+  const cone = new THREE.ConeGeometry(1.1, 9, 4)
+  cone.setAttribute('color', new THREE.Float32BufferAttribute(new Array(cone.attributes.position.count * 3).fill(0.7), 3))
+  const torre = new THREE.Mesh(cone, mats[0])
   const ang = 5.95
   torre.position.set(Math.cos(ang) * 195, perfilCrista(ang, 0) + 3.5, Math.sin(ang) * 195)
   torre.name = 'schlossbergturm'
