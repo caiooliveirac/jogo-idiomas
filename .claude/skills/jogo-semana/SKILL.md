@@ -4,7 +4,7 @@ description: Planejar ou escrever um arco, capítulo ou semana jogável do jogo 
 ---
 # Semana jogável
 
-A unidade de entrega é uma semana de jogo, não uma cena solta. Contexto: vault `roteiro/inicio.md` (espinha, elenco, decisões abertas) e `ideias.md`. Por morador, use `npm run fatia`.
+A unidade de entrega é uma semana de jogo, não uma cena solta. Comece pela skill `jogo-premissa` (ano de estrada, Wanderbuch, faíscas). Contexto: vault `roteiro/inicio.md` (espinha, elenco, decisões abertas) e `ideias.md`. Por morador, use `npm run fatia`.
 
 **Ordem de trabalho:** 1) pagar promessas que o jogo já faz (fala que anuncia algo que não existe); 2) portar do legado (`docs/inventario/jogo-antigo.json`; mistério do pão, revisão no enredo, turnos e barquinho da Mia já estão escritos lá); 3) só então ideia nova, pela skill `jogo-ideias`.
 

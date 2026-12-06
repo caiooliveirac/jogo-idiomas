@@ -4,7 +4,7 @@ description: Levar ao Caio as decisões pendentes do jogo de idiomas de um jeito
 ---
 # Decidir
 
-1. **Junte** de `01-pendentes.md` e da seção "Decisões" de `roteiro/inicio.md` (vault) só o que trava trabalho agora. No máximo **cinco** por vez, a que mais destrava primeiro.
+1. **Junte** de `01-pendentes.md` e da linha "Abertos" de `roteiro/inicio.md` (vault) só o que trava trabalho agora. No máximo **cinco** por vez, a que mais destrava primeiro.
 2. **Cada decisão:** uma pergunta de uma linha; duas opções (três só se inevitável), cada uma com o que muda para o jogador; uma recomendação com o porquê em uma frase; o que destrava. Sem jargão de código.
 3. **Mande** como cartão de decisão quando a ferramenta existir, senão como lista numerada que ele responda "1A 2B…".
 4. **Registre a resposta:** linha datada em `00-decisoes.md` (T-xx), remova de `01-pendentes.md`, atualize `roteiro/inicio.md`. Decisão que contradiz outra travada: nova linha datada, nunca apagar a antiga.
