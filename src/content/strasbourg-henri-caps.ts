@@ -79,7 +79,7 @@ function cenas(n: Level): Dialog {
         B1: ['Joris m’a raconté que tu es venu voir son toit samedi : il en parle encore à tout le monde.', 'O Joris me contou que você foi ver o telhado dele no sábado: ele ainda fala disso para todo mundo.'],
       }, ['joris:strasbourg', 'pista:colmar', '!joris:route']),
       fala({
-        A1: ['Joris est parti ? La table semble vide.', 'O Joris partiu? A banca parece vazia.'],
+        A1: ['Joris est parti pour Colmar. La table semble vide.', 'O Joris partiu para Colmar. A banca parece vazia.'],
         A2: ['Joris est sur la route de Colmar, maintenant. La place semble vide sans lui.', 'O Joris está na estrada para Colmar agora. A praça parece vazia sem ele.'],
         B1: ['Joris est sur la route de Colmar, maintenant : la place semble vide sans ses histoires de charpentier.', 'O Joris está na estrada para Colmar agora: a praça parece vazia sem as histórias de carpinteiro dele.'],
       }, 'joris:route'),
