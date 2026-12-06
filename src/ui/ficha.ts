@@ -83,10 +83,10 @@ export function renderCadernoHtml(g: Game): string {
 }
 
 /**
- * Função pura: devolve o HTML da ficha (testável sem navegador).
- * Inclui perfil por idioma da cidade, lista "Priorizar" e atributos RPG rotulados como personagem.
+ * Função pura: o conteúdo de cada guia da ficha (Idioma, Herói, Bolsa), testável sem navegador.
+ * Perfil por idioma separado dos atributos de RPG; "Priorizar" destaca sem trancar missões.
  */
-export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
+export function fichaAbas(g: Game, ped?: SheetPedagogyState): Record<AbaFicha, string> {
   const h = g.state.hero
   const cat = g.rpg
   const profile = g.state.profile
@@ -146,31 +146,66 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
     return `<button type="button" class="ficha-missao alvo-toque${isHi ? ' destaque' : ''}" data-open-mission="${esc(c.id)}" aria-label="${esc(`Abrir previsão de ${c.titulo}`)}">${isHi ? '★ ' : ''}${esc(c.titulo)}</button>`
   }).join('')
 
-  return `<div class="card">
-    <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
-    <h2>Personagem · Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
-    <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
-
-    ${renderCadernoHtml(g)}
-
-    <section class="idioma-perfil" aria-label="${esc(heading)}">
-      <h3>${esc(heading)} <small>demonstrado sem ajuda × exposição · separado do XP</small></h3>
+  const abas: Record<AbaFicha, string> = {
+    idioma: `<section class="idioma-perfil" aria-label="${esc(heading)}">
+      <h3>${esc(heading)} <small>sem ajuda × exposição</small></h3>
       <ul class="idioma-skills">${langRows}</ul>
-      <p class="hint">Vocabulário salvo em ${esc(langName)}: <b>${saved.length}</b> · revisões pendentes: <b>${due.length}</b>.</p>
+      <p class="hint">Salvas: <b>${saved.length}</b> · para rever: <b>${due.length}</b></p>
     </section>
-
-    <section class="priorizar" aria-label="Priorizar">
-      <h3>Priorizar <small>destaca missões ou desafios sem trancar nenhum</small></h3>
+    <details class="priorizar" aria-label="Priorizar"${prioItems.some(p => p.active) ? ' open' : ''}>
+      <summary><h3>Priorizar <small>destaca, nunca tranca</small></h3></summary>
       <div class="prio-lista">${prioHtml}</div>
       ${challenges.length ? `<div class="ficha-missoes" aria-label="Missões desta cidade">${questChips}</div>` : ''}
-    </section>
-
-    <h3>Atributos do personagem <small>progressão de RPG — não mede CEFR</small></h3>
+    </details>`,
+    heroi: `<h2 class="ficha-titulo">Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
+    <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
+    <h3>Atributos do personagem <small>não mede CEFR</small></h3>
     <ul class="stats">${stats}</ul>
-    <h3>Profissão do personagem</h3><div class="jobs">${jobs}</div>
-    <h3>Skills do personagem</h3><ul class="skills">${skills}</ul>
-    <div class="cols"><div><h3>Inventário</h3><ul>${items}</ul></div><div><h3>Coleção</h3><ul>${coll}</ul></div><div><h3>Amizades</h3><ul>${friends}</ul></div></div>
+    <h3>Profissão</h3><div class="jobs">${jobs}</div>
+    <h3>Skills</h3><ul class="skills">${skills}</ul>
+    <h3>Amizades</h3><ul class="amizades">${friends}</ul>`,
+    bolsa: `<div class="cols"><div><h3>Inventário</h3><ul>${items}</ul></div><div><h3>Coleção</h3><ul>${coll}</ul></div></div>`,
+  }
+  return abas
+}
+
+export type AbaFicha = 'idioma' | 'heroi' | 'bolsa'
+
+/** Ficha completa (cartão próprio, para quem ainda abre #ficha): as mesmas guias do livro do menu. */
+export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
+  const abas = fichaAbas(g, ped)
+  return `<div class="card livro">
+    <button type="button" class="fechar alvo-toque" aria-label="Fechar ficha">✕</button>
+    <h2>Personagem · Nível ${g.state.hero.level}</h2>
+    <section class="aba" data-aba="caderno">${renderCadernoHtml(g)}</section>
+    ${(Object.keys(abas) as AbaFicha[]).map(k => `<section class="aba" data-aba="${k}">${abas[k]}</section>`).join('')}
   </div>`
+}
+
+/** Liga os botões da ficha (profissão, prioridade, missão) dentro de `el`; `redesenhar` refaz o conteúdo. */
+export function ligarFicha(
+  el: HTMLElement,
+  g: Game,
+  onChange: () => void,
+  redesenhar: () => void,
+  ped?: SheetPedagogyState,
+  onOpenChallenge?: (challengeId: string) => void,
+) {
+  el.querySelectorAll<HTMLButtonElement>('.job').forEach(b => b.onclick = () => {
+    for (const e of setJob(g.state.hero, b.dataset.j!, g.rpg)) g.state.events.push({ ...e, t: g.state.t })
+    onChange()
+    redesenhar()
+  })
+  if (ped) {
+    el.querySelectorAll<HTMLButtonElement>('.prio-btn').forEach(b => b.onclick = () => {
+      togglePriority(ped.activePriorities, b.dataset.prio!)
+      onChange()
+      redesenhar()
+    })
+  }
+  if (onOpenChallenge) {
+    el.querySelectorAll<HTMLButtonElement>('[data-open-mission]').forEach(b => b.onclick = () => onOpenChallenge(b.dataset.openMission!))
+  }
 }
 
 export function renderSheet(
@@ -183,24 +218,8 @@ export function renderSheet(
   el.innerHTML = renderSheetHtml(g, ped)
   el.hidden = false
   el.querySelector<HTMLButtonElement>('.fechar')!.onclick = () => { el.hidden = true }
-  el.querySelectorAll<HTMLButtonElement>('.job').forEach(b => b.onclick = () => {
-    for (const e of setJob(g.state.hero, b.dataset.j!, g.rpg)) g.state.events.push({ ...e, t: g.state.t })
-    onChange()
-    renderSheet(g, onChange, ped, onOpenChallenge)
-  })
-  if (ped) {
-    el.querySelectorAll<HTMLButtonElement>('.prio-btn').forEach(b => b.onclick = () => {
-      togglePriority(ped.activePriorities, b.dataset.prio!)
-      onChange()
-      renderSheet(g, onChange, ped, onOpenChallenge)
-    })
-  }
-  if (onOpenChallenge) {
-    el.querySelectorAll<HTMLButtonElement>('[data-open-mission]').forEach(b => b.onclick = () => {
-      el.hidden = true
-      onOpenChallenge(b.dataset.openMission!)
-    })
-  }
+  ligarFicha(el, g, onChange, () => renderSheet(g, onChange, ped, onOpenChallenge), ped,
+    onOpenChallenge && (id => { el.hidden = true; onOpenChallenge(id) }))
 }
 
 let seen = 0

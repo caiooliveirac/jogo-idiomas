@@ -23,7 +23,7 @@ import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
-import { renderSheet, toasts } from './ui/ficha.ts'
+import { toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { createPainel } from './ui/painel.ts'
 import './ui/painel.css'
@@ -512,6 +512,11 @@ const painel = createPainel({
   pontosEncomenda: currentOrderProps.map(p => p.renderAt),
   outroAberto,
   bot,
+  ficha: {
+    ped: () => ({ activePriorities: saved.interesses }),
+    onChange: () => { if (ref.current) saveHero(ref.current) },
+    abrirMissao: cid => showForecast(cid),
+  },
 })
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
@@ -531,6 +536,7 @@ addEventListener('keydown', e => {
   }
   const digitando = e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')
   if (!digitando && ref.current?.state.phase === 'explorar' && painel.tecla(e)) { keys.clear(); return }
+  if (!digitando && !overlayOpen() && ref.current?.state.phase === 'dialogo' && !e.ctrlKey && !e.metaKey && !e.altKey && hud.teclaDialogo(e.key)) { e.preventDefault(); return }
   if (overlayOpen() || digitando) return
   if (e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button')) return
   if (e.key.startsWith('Arrow')) e.preventDefault()
@@ -567,16 +573,7 @@ addEventListener('resize', () => view.resize())
 
 ;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => orderCtrl.openList()
 ;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
-;(document.querySelector('#fichaBtn') as HTMLButtonElement).onclick = () => {
-  if (ref.current) {
-    renderSheet(
-      ref.current,
-      () => saveHero(ref.current!),
-      { activePriorities: saved.interesses },
-      cid => showForecast(cid),
-    )
-  }
-}
+// #fichaBtn é a guia Herói do caderno (src/ui/painel.ts liga o clique)
 const som = document.querySelector('#som') as HTMLButtonElement
 const syncMuteButton = () => {
   som.textContent = muted ? '🔇' : '🔊'

@@ -11,7 +11,7 @@ import { dueWords } from '../core/vocab.ts'
 import type { Vec } from '../core/types.ts'
 import { desenharMapaGrande, type MapaExtra } from './minimapa.ts'
 import { esc } from './vocab.ts'
-import { renderCadernoHtml } from './ficha.ts'
+import { fichaAbas, ligarFicha, renderCadernoHtml, type AbaFicha, type SheetPedagogyState } from './ficha.ts'
 import { atalhos, type Atalho } from '../content/atalhos.ts'
 import { activeInterior } from '../core/interiores.ts'
 
@@ -20,13 +20,32 @@ const VISTO = 'jogo-idiomas:carimbosVistos'
 
 /** Teclas do painel (as do herói vêm de src/content/atalhos.ts, lista única da thread de movimento). */
 export const ATALHOS_PAINEL: readonly Atalho[] = [
-  { tecla: 'Tab', acao: 'caderno e menu', toque: 'tocar no retrato' },
+  { tecla: 'Tab', acao: 'abrir o caderno na última guia', toque: 'tocar no retrato' },
+  { tecla: 'K', acao: 'caderno: fios do enredo e semana', toque: 'guia 📖' },
+  { tecla: 'U', acao: 'carimbos dos moradores', toque: 'guia' },
+  { tecla: 'P', acao: 'seu idioma e prioridades', toque: 'guia' },
+  { tecla: 'C', acao: 'herói: atributos, profissão, skills', toque: 'guia' },
+  { tecla: 'I', acao: 'bolsa: inventário e coleção', toque: 'guia' },
+  { tecla: '← →', acao: 'trocar de guia com o caderno aberto', toque: 'tocar na guia' },
+  { tecla: 'J', acao: 'missões', toque: 'rodapé do caderno' },
+  { tecla: 'L', acao: 'encomendas', toque: 'rodapé do caderno' },
   { tecla: 'M', acao: 'mapa da cidade', toque: '⤢ no minimapa' },
-  { tecla: 'J', acao: 'missões', toque: 'menu' },
-  { tecla: 'C', acao: 'personagem', toque: 'menu' },
-  { tecla: 'L', acao: 'encomendas', toque: 'menu' },
-  { tecla: 'H', acao: 'atalhos', toque: 'menu' },
-  { tecla: 'arrastar', acao: 'girar a câmera', toque: 'arrastar' },
+  { tecla: 'Q', acao: 'ir até a conversa aberta mais perto', toque: 'tocar no chamado' },
+  { tecla: 'H', acao: 'esta lista', toque: 'rodapé do caderno' },
+]
+
+/** Teclas da conversa (src/ui/hud.ts aplica). */
+export const ATALHOS_DIALOGO: readonly Atalho[] = [
+  { tecla: '1 – 9', acao: 'escolher a resposta com esse número', toque: 'tocar na resposta' },
+  { tecla: 'Enter', acao: 'escrever a resposta com suas palavras', toque: 'campo de texto' },
+  { tecla: 'R', acao: 'pedir para repetir', toque: '🔁' },
+  { tecla: 'V', acao: 'pedir mais devagar', toque: '🐢' },
+  { tecla: 'T', acao: 'ver a tradução das falas', toque: 'ver tradução' },
+]
+
+export type Aba = 'caderno' | 'carimbos' | AbaFicha
+export const ABAS: readonly { id: Aba; tecla: string }[] = [
+  { id: 'caderno', tecla: 'k' }, { id: 'carimbos', tecla: 'u' }, { id: 'idioma', tecla: 'p' }, { id: 'heroi', tecla: 'c' }, { id: 'bolsa', tecla: 'i' },
 ]
 
 const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h }
@@ -53,12 +72,27 @@ export function diaNoIdioma(dia: string, lang: string): string {
   return txt.replace(/\.$/, '')
 }
 
-/** Página do caderno: carimbos por morador, semana da cidade e palavras para dizer de novo. Função pura. */
-export function renderWanderbuchHtml(g: Game, agora: number): string {
-  const cs = carimbos(g)
-  const b = barras(g)
+/** Guia Caderno: elo, fios do enredo (ui/ficha.ts), semana e palavras a rever. Função pura. */
+export function renderAbaCadernoHtml(g: Game, agora: number): string {
   const hoje = relogioPainel(agora).dia
   const agenda = agendaSemana(g)
+  const semana = [...DIAS.slice(1), DIAS[0]].map(d => {
+    const quem = agenda.find(a => a.dia === d)?.quem ?? []
+    return `<li class="${d === hoje ? 'hoje' : ''}" data-dia="${d}"><b lang="${esc(g.city.lang)}">${esc(diaNoIdioma(d, g.city.lang))}</b>${quem.map(q => `<i style="background:${esc(q.cor)}" title="${esc(q.nome)}"></i>`).join('')}</li>`
+  }).join('')
+  const rever = dueWords(g.state.vocab, { lang: g.city.lang, now: agora, limit: 6 })
+  const palavras = rever.map(e => `<button type="button" class="rever alvo-toque" data-pt="${esc(e.pt ?? '')}" lang="${esc(g.city.lang)}">${esc(e.termo)}</button>`).join('')
+  // listas da praça entram recolhidas (o resumo 4/11 já diz o essencial): a guia cabe numa tela
+  return `${renderCadernoHtml(g).replace(/<details class="fio-lista" open>/g, '<details class="fio-lista">')}
+    <h3>Semana</h3>
+    <ul class="semana">${semana}</ul>
+    ${rever.length ? `<h3>Para dizer de novo <small>toque e confira</small></h3><div class="reveres">${palavras}</div>` : ''}`
+}
+
+/** Guia Carimbos: um selo por morador, com os capítulos vividos. Função pura. */
+export function renderAbaCarimbosHtml(g: Game): string {
+  const cs = carimbos(g)
+  const b = barras(g)
   const selos = cs.map(c => {
     const pingos = Array.from({ length: c.total }, (_, i) => `<i class="${i < c.feitos ? 'on' : ''}"></i>`).join('')
     return `<li class="morador${c.aberto && c.conhecido ? ' aberto' : ''}" data-morador="${esc(c.id)}">
@@ -67,20 +101,14 @@ export function renderWanderbuchHtml(g: Game, agora: number): string {
       <span class="pingos" aria-label="${c.feitos} de ${c.total} capítulos">${pingos}</span>
     </li>`
   }).join('')
-  const semana = [...DIAS.slice(1), DIAS[0]].map(d => {
-    const quem = agenda.find(a => a.dia === d)?.quem ?? []
-    return `<li class="${d === hoje ? 'hoje' : ''}" data-dia="${d}"><b lang="${esc(g.city.lang)}">${esc(diaNoIdioma(d, g.city.lang))}</b>${quem.map(q => `<i style="background:${esc(q.cor)}" title="${esc(q.nome)}"></i>`).join('')}</li>`
-  }).join('')
-  const rever = dueWords(g.state.vocab, { lang: g.city.lang, now: agora, limit: 6 })
-  const palavras = rever.map(e => `<button type="button" class="rever alvo-toque" data-pt="${esc(e.pt ?? '')}" lang="${esc(g.city.lang)}">${esc(e.termo)}</button>`).join('')
-  return `<h2>Caderno de viagem <small>${esc(g.city.name.split('·')[0].trim())}</small></h2>
-    ${renderCadernoHtml(g)}
-    <h3>Carimbos <small>${b.carimbos.feitos}/${b.carimbos.total}</small></h3>
+  return `<h3>Carimbos <small>${b.carimbos.feitos}/${b.carimbos.total}</small></h3>
     <ul class="carimbos">${selos}</ul>
-    <h3>Semana</h3>
-    <ul class="semana">${semana}</ul>
-    ${rever.length ? `<h3>Para dizer de novo <small>toque e confira</small></h3><div class="reveres">${palavras}</div>` : ''}
     <p class="caderno-pe">${fmtMoney(g.state.hero.money)} · ${b.palavras.ditas}/${b.palavras.total} palavras ditas</p>`
+}
+
+/** Caderno inteiro numa página só (resumo para testes e leitura rápida). */
+export function renderWanderbuchHtml(g: Game, agora: number): string {
+  return `<h2>Caderno de viagem <small>${esc(g.city.name.split('·')[0].trim())}</small></h2>${renderAbaCarimbosHtml(g)}${renderAbaCadernoHtml(g, agora)}`
 }
 
 const SETA = '<svg class="chamado-seta" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5 12 12 7 9.4 2 12Z" fill="currentColor"/></svg>'
@@ -92,15 +120,20 @@ export function renderChamadosHtml(fios: readonly Chamado[]): string {
 }
 
 export function renderAtalhosHtml(): string {
-  const caps = (t: string) => t.split(/\s*\/\s*|\s+/).filter(Boolean).map(x => `<kbd>${esc(x)}</kbd>`).join('')
+  const caps = (t: string) => t.split(/\s*\/\s*|\s+/).filter(Boolean).map(x => x === '–' ? '–' : `<kbd>${esc(x)}</kbd>`).join('')
   const linha = (i: Atalho) => `<li><span class="caps">${caps(i.tecla)}</span><b>${esc(i.acao)}</b><small>${esc(i.toque ?? '')}</small></li>`
-  const grupo = (titulo: string, itens: readonly Atalho[]) => itens.length ? `<h3>${esc(titulo)}</h3><ul class="teclas">${itens.map(linha).join('')}</ul>` : ''
-  // os seis gestos viram uma linha só
   const gestos = atalhos.filter(a => /^[1-9]$/.test(a.tecla))
   const pe = atalhos.filter(a => a.quando === 'a pé' && !gestos.includes(a))
-  if (gestos.length) pe.push({ tecla: `${gestos[0].tecla} – ${gestos[gestos.length - 1].tecla}`.replace(/\s/g, '\u00a0'), acao: 'gestos', toque: gestos[0].toque })
+  if (gestos.length) pe.push({ tecla: `${gestos[0].tecla} – ${gestos[gestos.length - 1].tecla}`, acao: 'gestos', toque: gestos[0].toque })
+  const grupos: [string, string, readonly Atalho[]][] = [
+    ['pe', 'A pé', [...pe, ...atalhos.filter(a => !a.quando)]],
+    ['bici', 'Bicicleta', atalhos.filter(a => a.quando === 'de bicicleta')],
+    ['dialogo', 'Conversa', ATALHOS_DIALOGO],
+    ['menus', 'Menus', ATALHOS_PAINEL],
+  ]
   return `<div class="card atalhos"><button type="button" class="fechar alvo-toque" aria-label="Fechar atalhos">✕</button><h2>Atalhos</h2>
-    ${grupo('A pé', pe)}${grupo('De bicicleta', atalhos.filter(a => a.quando === 'de bicicleta'))}${grupo('Sempre', atalhos.filter(a => !a.quando))}${grupo('Caderno e mapa', ATALHOS_PAINEL)}</div>`
+    <nav class="guias-mini" role="tablist">${grupos.map(([id, t], i) => `<button type="button" role="tab" class="guia-mini alvo-toque${i ? '' : ' on'}" data-grupo="${id}" aria-selected="${!i}">${esc(t)}</button>`).join('')}</nav>
+    ${grupos.map(([id, , itens], i) => `<ul class="teclas"${i ? ' hidden' : ''} data-grupo="${id}">${itens.map(linha).join('')}</ul>`).join('')}</div>`
 }
 
 export interface PainelOpts {
@@ -114,6 +147,8 @@ export interface PainelOpts {
   /** outra tela do jogo (ficha, missão, encomenda, vocabulário, fim) está aberta */
   outroAberto(): boolean
   bot: boolean
+  /** guias Idioma, Herói e Bolsa (ficha) */
+  ficha: { ped(): SheetPedagogyState; onChange(): void; abrirMissao(id: string): void }
 }
 
 export interface Painel {
@@ -123,7 +158,7 @@ export interface Painel {
   /** fecha o que for do painel; devolve true se havia algo aberto */
   fechar(): boolean
   aberto(): boolean
-  abrirMenu(): void
+  abrirMenu(aba?: Aba): void
 }
 
 export function createPainel(o: PainelOpts): Painel {
@@ -148,12 +183,21 @@ export function createPainel(o: PainelOpts): Painel {
     menu.hidden = mapa.hidden = atalhos.hidden = true
     return havia
   }
-  function abrirMenu() {
-    const g = o.getGame()
-    if (!g) return
-    fechar()
-    $('#cadernoPagina').innerHTML = renderWanderbuchHtml(g, agora(g))
-    menu.querySelectorAll<HTMLButtonElement>('.rever').forEach(b => b.onclick = () => {
+  let abaAtual: Aba = 'caderno'
+  const pagina = $('#cadernoPagina')
+  const guias = [...menu.querySelectorAll<HTMLButtonElement>('#menuGuias .guia')]
+  function desenharAba(g: Game) {
+    guias.forEach(b => { const on = b.dataset.aba === abaAtual; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)) })
+    menu.dataset.aba = abaAtual
+    if (abaAtual === 'caderno') pagina.innerHTML = renderAbaCadernoHtml(g, agora(g))
+    else if (abaAtual === 'carimbos') pagina.innerHTML = renderAbaCarimbosHtml(g)
+    else {
+      const ped = o.ficha.ped()
+      pagina.innerHTML = fichaAbas(g, ped)[abaAtual]
+      ligarFicha(pagina, g, o.ficha.onChange, () => desenharAba(g), ped, id => { fechar(); o.ficha.abrirMissao(id) })
+    }
+    pagina.scrollTop = 0
+    pagina.querySelectorAll<HTMLButtonElement>('.rever').forEach(b => b.onclick = () => {
       const pt = b.dataset.pt
       if (!pt) return
       const de = b.dataset.de ?? b.textContent ?? ''
@@ -161,10 +205,24 @@ export function createPainel(o: PainelOpts): Painel {
       const virou = b.classList.toggle('virada')
       b.textContent = virou ? pt : de
     })
-    menu.hidden = false
-    marcarVistos(g.city.id, barras(g).carimbos.feitos)
-    pip.hidden = true
+    if (abaAtual === 'carimbos') { marcarVistos(g.city.id, barras(g).carimbos.feitos); pip.hidden = true }
   }
+  function abrirMenu(aba?: Aba) {
+    const g = o.getGame()
+    if (!g) return
+    fechar()
+    // carimbo novo esperando: o caderno abre nele
+    abaAtual = aba ?? (pip.hidden ? abaAtual : 'carimbos')
+    desenharAba(g)
+    menu.hidden = false
+  }
+  for (const b of guias) b.addEventListener('click', e => {
+    e.stopPropagation()
+    const g = o.getGame()
+    if (!g) return
+    abaAtual = b.dataset.aba as Aba
+    if (menu.hidden) abrirMenu(abaAtual); else desenharAba(g)
+  })
   function abrirMapa() {
     const g = o.getGame()
     if (!g || activeInterior(g)) return
@@ -176,19 +234,23 @@ export function createPainel(o: PainelOpts): Painel {
     fechar()
     atalhos.innerHTML = renderAtalhosHtml()
     atalhos.querySelector<HTMLButtonElement>('.fechar')!.onclick = () => { atalhos.hidden = true }
+    atalhos.querySelectorAll<HTMLButtonElement>('.guia-mini').forEach(b => b.onclick = () => {
+      atalhos.querySelectorAll<HTMLElement>('.guia-mini').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)) })
+      atalhos.querySelectorAll<HTMLElement>('ul.teclas').forEach(u => { u.hidden = u.dataset.grupo !== b.dataset.grupo })
+    })
     atalhos.hidden = false
   }
   const alternar = (el: HTMLElement, abrir: () => void) => { if (el.hidden) abrir(); else fechar() }
 
-  quadro.onclick = () => { if (!o.outroAberto()) alternar(menu, abrirMenu) }
-  relogio.onclick = () => { if (!o.outroAberto()) alternar(menu, abrirMenu) }
+  quadro.onclick = () => { if (!o.outroAberto()) alternar(menu, () => abrirMenu()) }
+  relogio.onclick = () => { if (!o.outroAberto()) alternar(menu, () => abrirMenu('caderno')) }
   menu.querySelector<HTMLButtonElement>('.fechar')!.onclick = () => { menu.hidden = true }
   mapa.querySelector<HTMLButtonElement>('.fechar')!.onclick = () => { mapa.hidden = true }
   for (const el of [menu, mapa, atalhos]) el.addEventListener('pointerdown', e => { if (e.target === el) el.hidden = true })
   // os atalhos do menu abrem as telas que já existem: o menu sai da frente antes
   $('#menuAtalhos').addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest('button')
-    if (!b || b.id === 'som') return
+    if (!b || b.id === 'som' || b.classList.contains('fechar')) return
     menu.hidden = true
     if (b.id === 'mapaBtn') abrirMapa()
     else if (b.id === 'atalhosBtn') abrirAtalhos()
@@ -231,10 +293,28 @@ export function createPainel(o: PainelOpts): Painel {
       const k = e.key.toLowerCase()
       const g = o.getGame()
       if (!g || o.outroAberto() || e.ctrlKey || e.metaKey || e.altKey) return false
-      if (k === 'tab') { e.preventDefault(); alternar(menu, abrirMenu); return true }
+      if (k === 'tab') { e.preventDefault(); alternar(menu, () => abrirMenu()); return true }
+      const guia = ABAS.find(x => x.tecla === k)
+      if (guia) {
+        if (!menu.hidden && abaAtual === guia.id) fechar()
+        else abrirMenu(guia.id)
+        return true
+      }
+      if (!menu.hidden && (k === 'arrowleft' || k === 'arrowright')) {
+        e.preventDefault()
+        const i = ABAS.findIndex(x => x.id === abaAtual)
+        abaAtual = ABAS[(i + (k === 'arrowright' ? 1 : ABAS.length - 1)) % ABAS.length].id
+        desenharAba(g)
+        return true
+      }
       if (k === 'm') { alternar(mapa, abrirMapa); return true }
       if (k === 'h') { alternar(atalhos, abrirAtalhos); return true }
-      const outro = ({ j: '#missaoBtn', c: '#fichaBtn', l: '#encomendasBtn' } as Record<string, string>)[k]
+      if (k === 'q' && !aberto()) {
+        const perto = chamados(g, 1, o.extraMapa().onde)[0]
+        if (perto && g.state.phase === 'explorar' && !activeInterior(g)) o.andarAte(perto.at)
+        return true
+      }
+      const outro = ({ j: '#missaoBtn', l: '#encomendasBtn' } as Record<string, string>)[k]
       if (outro) { fechar(); $<HTMLButtonElement>(outro).click(); return true }
       return aberto()
     },
