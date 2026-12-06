@@ -19,3 +19,10 @@ dist/assets/three-zOK7ew-1.js          793.18 kB │ gzip: 224.40 kB
 
 ## src/render/ vs main
 0 arquivos diferentes (zero: render inteiro da main)
+
+## Merge final rápido com origin/main 7b52192 (main andou 2 commits: #225, #226)
+Sem conflitos; manifesto de voz regenerado de novo por `node --experimental-strip-types scripts/vozes.mjs` (sem API paga).
+ Test Files  76 passed (76)
+      Tests  1188 passed (1188)
+   Duration  121.29s (tests 89%, import 11%)
+npm run build: built in 595ms

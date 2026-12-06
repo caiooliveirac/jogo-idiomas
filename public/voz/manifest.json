@@ -1009,6 +1009,56 @@
       "lang": "de"
     },
     {
+      "id": "joris-xrppex",
+      "file": "joris-xrppex.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "joris-158kwzl",
+      "file": "joris-158kwzl.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich mache Sachen aus Holz. Was bin ich?",
+      "pt": "Eu trabalho com madeira na Walz. Qual é a minha profissão?"
+    },
+    {
+      "id": "joris-1svek83",
+      "file": "joris-1svek83.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bäcker? Nein! Ich arbeite mit Holz!",
+      "pt": "Padeiro faz pão. Eu trabalho com madeira!"
+    },
+    {
+      "id": "joris-1mrcm4i",
+      "file": "joris-1mrcm4i.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, ein Zimmermann! Und Frau Sommer hat Platz!",
+      "pt": "Isso, um carpinteiro! Ótimo, então vou para a oficina da Frau Sommer!"
+    },
+    {
+      "id": "joris-156nksk",
+      "file": "joris-156nksk.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: ein Zimmermann! Danke für die Werkstatt!",
+      "pt": "Sem problema: sou carpinteiro! E obrigado pela oficina!"
+    },
+    {
       "id": "mia-jte5yd",
       "file": "mia-jte5yd.mp3",
       "voice": "mia",
@@ -1067,6 +1117,56 @@
       "pt": "Que legal! Adoro maçã!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "mia-1jxd59q",
+      "file": "mia-1jxd59q.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Super, ohne Hilfe!",
+      "pt": "Demais, hoje sem ajuda!"
+    },
+    {
+      "id": "mia-kk1lqv",
+      "file": "mia-kk1lqv.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Samstag ist das Rennen! Was will Freitag?",
+      "pt": "No sábado é a corrida no Bächle. O que o meu barco quer conseguir?"
+    },
+    {
+      "id": "mia-1de88fd",
+      "file": "mia-1de88fd.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schlafen? Nein! Erster Platz im Rennen!",
+      "pt": "Dormir? Não! O Sexta-feira quer o primeiro lugar na corrida!"
+    },
+    {
+      "id": "mia-1qugg3z",
+      "file": "mia-1qugg3z.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, gewinnen! Bis Samstag!",
+      "pt": "Isso, ganhar! Até sábado!"
+    },
+    {
+      "id": "mia-1v8ggvr",
+      "file": "mia-1v8ggvr.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: gewinnen! Bis Samstag!",
+      "pt": "Sem problema: o Sexta-feira quer ganhar! Até sábado!"
     },
     {
       "id": "hoffmann-7e7uf3",
@@ -2339,6 +2439,56 @@
       "lang": "de"
     },
     {
+      "id": "selin-64e1rh",
+      "file": "selin-64e1rh.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "selin-1r5lqb2",
+      "file": "selin-1r5lqb2.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wo gibt es Kaffee und Kuchen?",
+      "pt": "Onde trabalhamos hoje com café e bolo?"
+    },
+    {
+      "id": "selin-bgfzw4",
+      "file": "selin-bgfzw4.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Werkstatt? Nein! Hier gibt es Kaffee!",
+      "pt": "Na oficina? Não! Aqui tem café e bolo."
+    },
+    {
+      "id": "selin-1dx1nry",
+      "file": "selin-1dx1nry.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, im Café! Hier, vier Euro!",
+      "pt": "Isso, no café! Aqui, quatro euros pela ajuda."
+    },
+    {
+      "id": "selin-140h0z3",
+      "file": "selin-140h0z3.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: im Café! Hier, vier Euro.",
+      "pt": "Sem problema: trabalhamos no café. Aqui, quatro euros."
+    },
+    {
       "id": "ana-1770t2p",
       "file": "ana-1770t2p.mp3",
       "voice": "ana",
@@ -2689,6 +2839,16 @@
       "lang": "de"
     },
     {
+      "id": "meier-12jb74j",
+      "file": "meier-12jb74j.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_qui",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja! Oben kalt, unten Sonne. Prost!",
+      "pt": "Sim, lá em cima nevou e embaixo fez sol! Saúde!"
+    },
+    {
       "id": "seidel-15w3s9u",
       "file": "seidel-15w3s9u.mp3",
       "voice": "seidel",
@@ -2777,6 +2937,106 @@
       "pt": "Tá! Até amanhã!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "nico-fd1ojv",
+      "file": "nico-fd1ojv.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Ótimo, hoje sem ajuda!"
+    },
+    {
+      "id": "nico-12ih5r3",
+      "file": "nico-12ih5r3.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was war am Fahrrad kaputt?",
+      "pt": "Você lembra o que quebrou na minha bicicleta?"
+    },
+    {
+      "id": "nico-1r81f0r",
+      "file": "nico-1r81f0r.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Brezel? Nein! Am Fahrrad!",
+      "pt": "O pretzel? Não, algo na bicicleta! A Frau Sommer consertou."
+    },
+    {
+      "id": "nico-1rlcuwd",
+      "file": "nico-1rlcuwd.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, die Kette! Hier, dein Kaffee!",
+      "pt": "Isso, a corrente! Aqui está seu café, até amanhã!"
+    },
+    {
+      "id": "nico-ov2w5k",
+      "file": "nico-ov2w5k.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: die Kette! Hier, dein Kaffee.",
+      "pt": "Sem problema: era a corrente. Aqui está seu café!"
+    },
+    {
+      "id": "vogt-1cl819m",
+      "file": "vogt-1cl819m.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "vogt-8xqp81",
+      "file": "vogt-8xqp81.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Kiste mache ich. Wer ist Lena für mich?",
+      "pt": "Faço a caixa com prazer. Quem é a Lena para mim?"
+    },
+    {
+      "id": "vogt-1r0gt0x",
+      "file": "vogt-1r0gt0x.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Ich bin ihr Opa!",
+      "pt": "Haha, não! Eu sou o avô dela. O que ela é minha?"
+    },
+    {
+      "id": "vogt-11v07zd",
+      "file": "vogt-11v07zd.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, meine Enkelin! Morgen ist die Kiste fertig.",
+      "pt": "Isso, minha neta! Amanhã a caixa fica pronta."
+    },
+    {
+      "id": "vogt-1pcoh43",
+      "file": "vogt-1pcoh43.mp3",
+      "voice": "vogt",
+      "scene": "A1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: meine Enkelin! Die Kiste ist morgen fertig.",
+      "pt": "Sem problema: a Lena é minha neta. Amanhã a caixa fica pronta."
     },
     {
       "id": "sommer-10u228a",
@@ -3399,6 +3659,56 @@
       "lang": "de"
     },
     {
+      "id": "yilmaz-7htxas",
+      "file": "yilmaz-7htxas.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "yilmaz-1aropxi",
+      "file": "yilmaz-1aropxi.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich habe Äpfel. Wo hat Herr Meier Käse?",
+      "pt": "Comigo tem maçãs e peras. Onde fica o Herr Meier com o queijo?"
+    },
+    {
+      "id": "yilmaz-15c98fz",
+      "file": "yilmaz-15c98fz.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Bahnhof? Nein! Ganz nah bei mir!",
+      "pt": "Na estação? Não! Bem pertinho de mim!"
+    },
+    {
+      "id": "yilmaz-8hrd9s",
+      "file": "yilmaz-8hrd9s.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, gleich nebenan! Bis morgen!",
+      "pt": "Isso, logo ao lado! Até amanhã!"
+    },
+    {
+      "id": "yilmaz-1dfi4di",
+      "file": "yilmaz-1dfi4di.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: gleich nebenan! Bis morgen!",
+      "pt": "Sem problema: logo ao lado! Até amanhã!"
+    },
+    {
       "id": "meier-1xdubmq",
       "file": "meier-1xdubmq.mp3",
       "voice": "meier",
@@ -3469,6 +3779,56 @@
       "lang": "de"
     },
     {
+      "id": "meier-1mmqj12",
+      "file": "meier-1mmqj12.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "meier-gviesl",
+      "file": "meier-gviesl.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Im Winter ist es kalt. Was passiert draußen?",
+      "pt": "No inverno faz muito frio no Schauinsland. O que acontece então?"
+    },
+    {
+      "id": "meier-1xels8k",
+      "file": "meier-1xels8k.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Warm? Nein! Im Winter ist es kalt!",
+      "pt": "Quente no inverno? Não! Faz muito frio!"
+    },
+    {
+      "id": "meier-yf029p",
+      "file": "meier-yf029p.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, es schneit! Bis morgen!",
+      "pt": "Isso, está nevando! Até amanhã!"
+    },
+    {
+      "id": "meier-1u6lpgr",
+      "file": "meier-1u6lpgr.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: es schneit! Bis morgen!",
+      "pt": "Sem problema: no inverno neva! Até amanhã!"
+    },
+    {
       "id": "hoffmann-jgolbb",
       "file": "hoffmann-jgolbb.mp3",
       "voice": "hoffmann",
@@ -3527,6 +3887,56 @@
       "pt": "Tá! Até amanhã!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "hoffmann-q2fnvv",
+      "file": "hoffmann-q2fnvv.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "hoffmann-tg95ae",
+      "file": "hoffmann-tg95ae.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wer hat die Brezel am Münster gemessen?",
+      "pt": "Quem mediu o pretzel da Frau Hug no Münster?"
+    },
+    {
+      "id": "hoffmann-1qvraq1",
+      "file": "hoffmann-1qvraq1.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mia? Nein! Ein Mann vom Archiv!",
+      "pt": "A Mia? Não! O homem do arquivo!"
+    },
+    {
+      "id": "hoffmann-d31yq4",
+      "file": "hoffmann-d31yq4.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, der Doktor! Bis morgen!",
+      "pt": "Isso, o doutor! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-prm8uc",
+      "file": "hoffmann-prm8uc.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: der Doktor! Bis morgen!",
+      "pt": "Sem problema: foi o doutor! Até amanhã!"
     },
     {
       "id": "vogt-1ewmoel",
@@ -3669,6 +4079,56 @@
       "lang": "de"
     },
     {
+      "id": "seidel-157ekpu",
+      "file": "seidel-157ekpu.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "seidel-1o3eux4",
+      "file": "seidel-1o3eux4.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Donnerstag sitzen alle hier. Wie heißt das?",
+      "pt": "Toda quinta todos sentam aqui juntos. Como se chama isso?"
+    },
+    {
+      "id": "seidel-y2bdsn",
+      "file": "seidel-y2bdsn.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Markt? Nein! Hier am Abend!",
+      "pt": "A feira é de manhã! Falo da nossa noite de quinta!"
+    },
+    {
+      "id": "seidel-1purruj",
+      "file": "seidel-1purruj.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, der Stammtisch! Prost!",
+      "pt": "Isso, o Stammtisch! Até quinta, saúde!"
+    },
+    {
+      "id": "seidel-18ttuhn",
+      "file": "seidel-18ttuhn.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: der Stammtisch! Bis morgen!",
+      "pt": "Sem problema: é o Stammtisch. Até amanhã!"
+    },
+    {
       "id": "lenz-1jie48",
       "file": "lenz-1jie48.mp3",
       "voice": "lenz",
@@ -3729,6 +4189,56 @@
       "lang": "de"
     },
     {
+      "id": "lenz-1cnyo3n",
+      "file": "lenz-1cnyo3n.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "lenz-1uo2z3g",
+      "file": "lenz-1uo2z3g.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Münster ist ein Stein. Was zeigt er?",
+      "pt": "No Münster há uma pedra para o pão. O que ela mostra?"
+    },
+    {
+      "id": "lenz-15vdae",
+      "file": "lenz-15vdae.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fahrrad? Nein! Es ist für Brot!",
+      "pt": "Uma bicicleta? Não! A pedra mostra o tamanho do pão."
+    },
+    {
+      "id": "lenz-5dk8ac",
+      "file": "lenz-5dk8ac.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, das Maß! Es steht im Archiv!",
+      "pt": "Isso, a medida do pão! Isso também está no arquivo."
+    },
+    {
+      "id": "lenz-1dtul4x",
+      "file": "lenz-1dtul4x.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: das Maß! Bis Sonntag!",
+      "pt": "Sem problema: a medida do pão. Até domingo que vem!"
+    },
+    {
       "id": "sommer-h2niu0",
       "file": "sommer-h2niu0.mp3",
       "voice": "sommer",
@@ -3767,6 +4277,56 @@
       "pt": "Sem problema. Amanhã de novo!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "sommer-tsomur",
+      "file": "sommer-tsomur.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "sommer-14mnf5u",
+      "file": "sommer-14mnf5u.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was mache ich hier jeden Tag?",
+      "pt": "O que eu faço todo dia aqui na oficina?"
+    },
+    {
+      "id": "sommer-eycn89",
+      "file": "sommer-eycn89.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Käse? Nein! In der Werkstatt!",
+      "pt": "Queijo? Não! Estou na oficina. O que eu faço aqui?"
+    },
+    {
+      "id": "sommer-1q5zapb",
+      "file": "sommer-1q5zapb.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, ich arbeite! Hier, drei Euro!",
+      "pt": "Isso, eu trabalho aqui! Aqui, três euros pela ajuda."
+    },
+    {
+      "id": "sommer-tthq5z",
+      "file": "sommer-tthq5z.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Ich arbeite hier! Drei Euro für Sie.",
+      "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
     },
     {
       "id": "kind-fhvu7h",
@@ -5979,6 +6539,56 @@
       "lang": "de"
     },
     {
+      "id": "joris-1si2t9i",
+      "file": "joris-1si2t9i.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "joris-1qvuzfp",
+      "file": "joris-1qvuzfp.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich arbeite mit Holz auf der Walz. Was ist mein Beruf?",
+      "pt": "Eu trabalho com madeira na Walz. Qual é a minha profissão?"
+    },
+    {
+      "id": "joris-1hajolx",
+      "file": "joris-1hajolx.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Bäcker macht Brot. Ich arbeite mit Holz!",
+      "pt": "Padeiro faz pão. Eu trabalho com madeira!"
+    },
+    {
+      "id": "joris-g4d88h",
+      "file": "joris-g4d88h.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, ein Zimmermann! Super, dann gehe ich zu Frau Sommer!",
+      "pt": "Isso, um carpinteiro! Ótimo, então vou para a oficina da Frau Sommer!"
+    },
+    {
+      "id": "joris-j3na9c",
+      "file": "joris-j3na9c.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: ich bin Zimmermann! Und danke für die Werkstatt!",
+      "pt": "Sem problema: sou carpinteiro! E obrigado pela oficina!"
+    },
+    {
       "id": "mia-1fartmt",
       "file": "mia-1fartmt.mp3",
       "voice": "mia",
@@ -6037,6 +6647,56 @@
       "pt": "Que legal! Adoro maçã!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "mia-182su27",
+      "file": "mia-182su27.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Super, heute ohne Hilfe!",
+      "pt": "Demais, hoje sem ajuda!"
+    },
+    {
+      "id": "mia-1nkbphz",
+      "file": "mia-1nkbphz.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Samstag ist das Rennen im Bächle. Was will mein Boot schaffen?",
+      "pt": "No sábado é a corrida no Bächle. O que o meu barco quer conseguir?"
+    },
+    {
+      "id": "mia-1no476k",
+      "file": "mia-1no476k.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schlafen? Nein! Freitag will auf den ersten Platz!",
+      "pt": "Dormir? Não! O Sexta-feira quer o primeiro lugar na corrida!"
+    },
+    {
+      "id": "mia-1hsdss3",
+      "file": "mia-1hsdss3.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, gewinnen! Am Samstag kommst du, oder?",
+      "pt": "Isso, ganhar! Até sábado!"
+    },
+    {
+      "id": "mia-1s09ush",
+      "file": "mia-1s09ush.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Freitag will gewinnen! Bis Samstag!",
+      "pt": "Sem problema: o Sexta-feira quer ganhar! Até sábado!"
     },
     {
       "id": "hoffmann-v29gte",
@@ -7089,6 +7749,56 @@
       "lang": "de"
     },
     {
+      "id": "selin-1im1zca",
+      "file": "selin-1im1zca.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "selin-10bmkof",
+      "file": "selin-10bmkof.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wo arbeiten wir heute mit Kaffee und Kuchen?",
+      "pt": "Onde trabalhamos hoje com café e bolo?"
+    },
+    {
+      "id": "selin-h0kfba",
+      "file": "selin-h0kfba.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "In der Werkstatt? Nein! Hier gibt es Kaffee und Kuchen.",
+      "pt": "Na oficina? Não! Aqui tem café e bolo."
+    },
+    {
+      "id": "selin-x8gfk0",
+      "file": "selin-x8gfk0.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, im Café! Hier sind vier Euro für deine Hilfe.",
+      "pt": "Isso, no café! Aqui, quatro euros pela ajuda."
+    },
+    {
+      "id": "selin-4cv5u0",
+      "file": "selin-4cv5u0.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Wir arbeiten im Café. Hier sind vier Euro.",
+      "pt": "Sem problema: trabalhamos no café. Aqui, quatro euros."
+    },
+    {
       "id": "ana-1axwk1c",
       "file": "ana-1axwk1c.mp3",
       "voice": "ana",
@@ -7389,6 +8099,16 @@
       "lang": "de"
     },
     {
+      "id": "meier-whbffc",
+      "file": "meier-whbffc.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_qui",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja, oben hat es geschneit, unten war Sonne! Prost!",
+      "pt": "Sim, lá em cima nevou e embaixo fez sol! Saúde!"
+    },
+    {
       "id": "seidel-13yagrn",
       "file": "seidel-13yagrn.mp3",
       "voice": "seidel",
@@ -7437,6 +8157,96 @@
       "pt": "Com leite ou sem?",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "nico-tnzs63",
+      "file": "nico-tnzs63.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Super, heute ohne Hilfe!",
+      "pt": "Ótimo, hoje sem ajuda!"
+    },
+    {
+      "id": "nico-dsonqe",
+      "file": "nico-dsonqe.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weißt du noch, was an meinem Fahrrad kaputt war?",
+      "pt": "Você lembra o que quebrou na minha bicicleta?"
+    },
+    {
+      "id": "nico-1f96glo",
+      "file": "nico-1f96glo.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Brezel? Nein, am Fahrrad! Frau Sommer hat es repariert.",
+      "pt": "O pretzel? Não, algo na bicicleta! A Frau Sommer consertou."
+    },
+    {
+      "id": "nico-18zh4nz",
+      "file": "nico-18zh4nz.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, die Kette! Hier ist dein Kaffee, bis morgen!",
+      "pt": "Isso, a corrente! Aqui está seu café, até amanhã!"
+    },
+    {
+      "id": "nico-12m2uz0",
+      "file": "nico-12m2uz0.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Es war die Kette. Hier, dein Kaffee!",
+      "pt": "Sem problema: era a corrente. Aqui está seu café!"
+    },
+    {
+      "id": "vogt-1syi6zr",
+      "file": "vogt-1syi6zr.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "vogt-1ox66b4",
+      "file": "vogt-1ox66b4.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Kiste für Nico mache ich gern. Wer ist Lena für mich?",
+      "pt": "Faço a caixa com prazer. Quem é a Lena para mim?"
+    },
+    {
+      "id": "vogt-1konws",
+      "file": "vogt-1konws.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Ich bin ihr Opa. Was ist sie für mich?",
+      "pt": "Haha, não! Eu sou o avô dela. O que ela é minha?"
+    },
+    {
+      "id": "vogt-19kvx0s",
+      "file": "vogt-19kvx0s.mp3",
+      "voice": "vogt",
+      "scene": "A2 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Lena ist meine Enkelin. Die Kiste ist morgen fertig.",
+      "pt": "Sem problema: a Lena é minha neta. Amanhã a caixa fica pronta."
     },
     {
       "id": "sommer-vr02jh",
@@ -7959,6 +8769,56 @@
       "lang": "de"
     },
     {
+      "id": "yilmaz-12gl85x",
+      "file": "yilmaz-12gl85x.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "yilmaz-1qzi645",
+      "file": "yilmaz-1qzi645.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bei mir gibt es Äpfel und Birnen. Wo hat Herr Meier seinen Käse?",
+      "pt": "Comigo tem maçãs e peras. Onde fica o Herr Meier com o queijo?"
+    },
+    {
+      "id": "yilmaz-1c22jjb",
+      "file": "yilmaz-1c22jjb.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Bahnhof? Nein, nein! Direkt hier bei mir!",
+      "pt": "Na estação? Não! Bem pertinho de mim!"
+    },
+    {
+      "id": "yilmaz-1i6rmye",
+      "file": "yilmaz-1i6rmye.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, gleich nebenan! Sehr gut, bis morgen!",
+      "pt": "Isso, logo ao lado! Até amanhã!"
+    },
+    {
+      "id": "yilmaz-1usd21q",
+      "file": "yilmaz-1usd21q.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Herr Meier ist nebenan. Bis morgen!",
+      "pt": "Sem problema: logo ao lado! Até amanhã!"
+    },
+    {
       "id": "meier-gda7tt",
       "file": "meier-gda7tt.mp3",
       "voice": "meier",
@@ -8019,6 +8879,56 @@
       "lang": "de"
     },
     {
+      "id": "meier-1if3n0j",
+      "file": "meier-1if3n0j.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "meier-1gd6za2",
+      "file": "meier-1gd6za2.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Im Winter ist es kalt am Schauinsland. Was macht das Wetter dann?",
+      "pt": "No inverno faz muito frio no Schauinsland. O que acontece então?"
+    },
+    {
+      "id": "meier-x440i7",
+      "file": "meier-x440i7.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Warm im Winter? Nein! Es ist ganz kalt und weiß!",
+      "pt": "Quente no inverno? Não! Faz muito frio!"
+    },
+    {
+      "id": "meier-1g2sdvz",
+      "file": "meier-1g2sdvz.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, es schneit! Sehr gut, bis morgen!",
+      "pt": "Isso, está nevando! Até amanhã!"
+    },
+    {
+      "id": "meier-ojtud4",
+      "file": "meier-ojtud4.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: im Winter schneit es! Bis morgen!",
+      "pt": "Sem problema: no inverno neva! Até amanhã!"
+    },
+    {
       "id": "hoffmann-t6jvtn",
       "file": "hoffmann-t6jvtn.mp3",
       "voice": "hoffmann",
@@ -8067,6 +8977,56 @@
       "pt": "Aqui está! Até amanhã!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "hoffmann-bjoph0",
+      "file": "hoffmann-bjoph0.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "hoffmann-lp6hd5",
+      "file": "hoffmann-lp6hd5.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wer hat die Brezel von Frau Hug am Münster gemessen?",
+      "pt": "Quem mediu o pretzel da Frau Hug no Münster?"
+    },
+    {
+      "id": "hoffmann-2tctzf",
+      "file": "hoffmann-2tctzf.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mia? Nein! Der Mann aus dem Archiv!",
+      "pt": "A Mia? Não! O homem do arquivo!"
+    },
+    {
+      "id": "hoffmann-149zin5",
+      "file": "hoffmann-149zin5.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, der Doktor! Und jetzt mögen alle meine Brezel!",
+      "pt": "Isso, o doutor! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-1exg3y6",
+      "file": "hoffmann-1exg3y6.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: es war der Doktor! Bis morgen!",
+      "pt": "Sem problema: foi o doutor! Até amanhã!"
     },
     {
       "id": "vogt-1k5nc9e",
@@ -8189,6 +9149,56 @@
       "lang": "de"
     },
     {
+      "id": "seidel-5161n3",
+      "file": "seidel-5161n3.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "seidel-1mm1xhe",
+      "file": "seidel-1mm1xhe.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jeden Donnerstag sitzen alle hier zusammen. Wie heißt das?",
+      "pt": "Toda quinta todos sentam aqui juntos. Como se chama isso?"
+    },
+    {
+      "id": "seidel-1ud43o",
+      "file": "seidel-1ud43o.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Markt ist am Morgen! Hier am Donnerstag!",
+      "pt": "A feira é de manhã! Falo da nossa noite de quinta!"
+    },
+    {
+      "id": "seidel-1ugn9eo",
+      "file": "seidel-1ugn9eo.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, der Stammtisch! Bis Donnerstag, Prost!",
+      "pt": "Isso, o Stammtisch! Até quinta, saúde!"
+    },
+    {
+      "id": "seidel-5nmetm",
+      "file": "seidel-5nmetm.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Das ist der Stammtisch. Bis morgen!",
+      "pt": "Sem problema: é o Stammtisch. Até amanhã!"
+    },
+    {
       "id": "lenz-eb00mx",
       "file": "lenz-eb00mx.mp3",
       "voice": "lenz",
@@ -8239,6 +9249,56 @@
       "lang": "de"
     },
     {
+      "id": "lenz-w7l6gs",
+      "file": "lenz-w7l6gs.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "lenz-124z884",
+      "file": "lenz-124z884.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Münster gibt es einen Stein für Brot. Was zeigt er?",
+      "pt": "No Münster há uma pedra para o pão. O que ela mostra?"
+    },
+    {
+      "id": "lenz-nrqkze",
+      "file": "lenz-nrqkze.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Fahrrad? Nein! Es zeigt, wie groß das Brot ist.",
+      "pt": "Uma bicicleta? Não! A pedra mostra o tamanho do pão."
+    },
+    {
+      "id": "lenz-moneml",
+      "file": "lenz-moneml.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, das Maß für Brot! Das steht auch im Archiv.",
+      "pt": "Isso, a medida do pão! Isso também está no arquivo."
+    },
+    {
+      "id": "lenz-1pytej4",
+      "file": "lenz-1pytej4.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: das Maß für das Brot. Bis nächsten Sonntag!",
+      "pt": "Sem problema: a medida do pão. Até domingo que vem!"
+    },
+    {
       "id": "sommer-1dla7jf",
       "file": "sommer-1dla7jf.mp3",
       "voice": "sommer",
@@ -8267,6 +9327,56 @@
       "pt": "Muito bem, voltou a funcionar! Aqui, três euros.",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "sommer-4nlmdo",
+      "file": "sommer-4nlmdo.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "sommer-87xnbs",
+      "file": "sommer-87xnbs.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was mache ich jeden Tag in meiner Werkstatt?",
+      "pt": "O que eu faço todo dia aqui na oficina?"
+    },
+    {
+      "id": "sommer-1jp928d",
+      "file": "sommer-1jp928d.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Käse? Nein, ich bin hier in der Werkstatt! Was mache ich hier?",
+      "pt": "Queijo? Não! Estou na oficina. O que eu faço aqui?"
+    },
+    {
+      "id": "sommer-sk6dt",
+      "file": "sommer-sk6dt.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, ich arbeite hier! Hier sind drei Euro für Sie.",
+      "pt": "Isso, eu trabalho aqui! Aqui, três euros pela ajuda."
+    },
+    {
+      "id": "sommer-ybawjf",
+      "file": "sommer-ybawjf.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Ich arbeite hier. Hier sind drei Euro.",
+      "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
     },
     {
       "id": "kind-1cyrp7p",
@@ -10479,6 +11589,46 @@
       "lang": "de"
     },
     {
+      "id": "joris-8ez2mw",
+      "file": "joris-8ez2mw.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bei Frau Sommer arbeite ich wieder mit Holz. Wie heißt mein Beruf?",
+      "pt": "Eu trabalho com madeira na Walz. Qual é a minha profissão?"
+    },
+    {
+      "id": "joris-1wr3q5g",
+      "file": "joris-1wr3q5g.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Bäcker macht Brot, wie Frau Hug. Ich arbeite mit Holz!",
+      "pt": "Padeiro faz pão. Eu trabalho com madeira!"
+    },
+    {
+      "id": "joris-1td0k4f",
+      "file": "joris-1td0k4f.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, ein Zimmermann! Super, dann gehe ich zu Frau Sommer und nach Straßburg!",
+      "pt": "Isso, um carpinteiro! Ótimo, então vou para a oficina da Frau Sommer!"
+    },
+    {
+      "id": "joris-frtqee",
+      "file": "joris-frtqee.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: ich bin Zimmermann! Und danke für den Platz bei Frau Sommer!",
+      "pt": "Sem problema: sou carpinteiro! E obrigado pela oficina!"
+    },
+    {
       "id": "mia-hoyorc",
       "file": "mia-hoyorc.mp3",
       "voice": "mia",
@@ -10537,6 +11687,46 @@
       "pt": "Que legal! Adoro maçã!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "mia-141h44a",
+      "file": "mia-141h44a.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Samstag ist das Rennen im Bächle. Was soll Freitag am Ende machen?",
+      "pt": "No sábado é a corrida no Bächle. O que o meu barco quer conseguir?"
+    },
+    {
+      "id": "mia-3l3cqx",
+      "file": "mia-3l3cqx.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schlafen doch nicht! Freitag will auf den ersten Platz im Rennen!",
+      "pt": "Dormir? Não! O Sexta-feira quer o primeiro lugar na corrida!"
+    },
+    {
+      "id": "mia-9zxtjf",
+      "file": "mia-9zxtjf.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, gewinnen! Versprochen, dass du am Samstag kommst?",
+      "pt": "Isso, ganhar! Até sábado!"
+    },
+    {
+      "id": "mia-bjbym",
+      "file": "mia-bjbym.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Freitag will natürlich gewinnen! Bis Samstag!",
+      "pt": "Sem problema: o Sexta-feira quer ganhar! Até sábado!"
     },
     {
       "id": "hoffmann-1xcs1ut",
@@ -11269,6 +12459,16 @@
       "lang": "de"
     },
     {
+      "id": "selin-1es90ry",
+      "file": "selin-1es90ry.mp3",
+      "voice": "selin",
+      "scene": "B1 selin_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wie heißt der Ort, wo wir heute Kaffee, Tee und Kuchen bringen?",
+      "pt": "Onde trabalhamos hoje com café e bolo?"
+    },
+    {
       "id": "ana-hrzqow",
       "file": "ana-hrzqow.mp3",
       "voice": "ana",
@@ -11599,6 +12799,16 @@
       "lang": "de"
     },
     {
+      "id": "meier-8q0tnb",
+      "file": "meier-8q0tnb.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_qui",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja, genau! Oben hat es geschneit und unten war Sonne. Prost!",
+      "pt": "Sim, lá em cima nevou e embaixo fez sol! Saúde!"
+    },
+    {
       "id": "seidel-1own6o5",
       "file": "seidel-1own6o5.mp3",
       "voice": "seidel",
@@ -11647,6 +12857,106 @@
       "pt": "Com leite ou sem?",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "nico-188171f",
+      "file": "nico-188171f.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute versuchen wir es ohne Hilfe!",
+      "pt": "Ótimo, hoje sem ajuda!"
+    },
+    {
+      "id": "nico-1tmg4ju",
+      "file": "nico-1tmg4ju.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weißt du noch, welches Teil an meinem Fahrrad kaputt war?",
+      "pt": "Você lembra o que quebrou na minha bicicleta?"
+    },
+    {
+      "id": "nico-a22wia",
+      "file": "nico-a22wia.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Brezel? Nein! Etwas am Fahrrad, Frau Sommer hat es repariert.",
+      "pt": "O pretzel? Não, algo na bicicleta! A Frau Sommer consertou."
+    },
+    {
+      "id": "nico-1xltw1p",
+      "file": "nico-1xltw1p.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, die Kette! Hier ist dein Kaffee, bis morgen!",
+      "pt": "Isso, a corrente! Aqui está seu café, até amanhã!"
+    },
+    {
+      "id": "nico-1tica4s",
+      "file": "nico-1tica4s.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Es war die Kette. Hier ist dein Kaffee, bis morgen!",
+      "pt": "Sem problema: era a corrente. Aqui está seu café!"
+    },
+    {
+      "id": "vogt-18wjsdq",
+      "file": "vogt-18wjsdq.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, dann sprechen wir heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "vogt-1bfddz6",
+      "file": "vogt-1bfddz6.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Kiste aus Holz mache ich gern. Sagen Sie: Wer ist Lena für mich?",
+      "pt": "Faço a caixa com prazer. Quem é a Lena para mim?"
+    },
+    {
+      "id": "vogt-1xfk3vs",
+      "file": "vogt-1xfk3vs.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Ich bin doch ihr Opa. Was ist sie für mich?",
+      "pt": "Haha, não! Eu sou o avô dela. O que ela é minha?"
+    },
+    {
+      "id": "vogt-fok60x",
+      "file": "vogt-fok60x.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, meine Enkelin! Und morgen ist die Kiste für Nico fertig.",
+      "pt": "Isso, minha neta! Amanhã a caixa fica pronta."
+    },
+    {
+      "id": "vogt-fwreps",
+      "file": "vogt-fwreps.mp3",
+      "voice": "vogt",
+      "scene": "B1 vogt_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Lena ist meine Enkelin. Morgen ist die Kiste fertig.",
+      "pt": "Sem problema: a Lena é minha neta. Amanhã a caixa fica pronta."
     },
     {
       "id": "sommer-1nnn15b",
@@ -12199,6 +13509,56 @@
       "lang": "de"
     },
     {
+      "id": "yilmaz-12pw0wh",
+      "file": "yilmaz-12pw0wh.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute machen wir es ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "yilmaz-14rsrga",
+      "file": "yilmaz-14rsrga.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bei mir gibt es Äpfel und Birnen. Wo genau steht Herr Meier mit dem Käse?",
+      "pt": "Comigo tem maçãs e peras. Onde fica o Herr Meier com o queijo?"
+    },
+    {
+      "id": "yilmaz-l70rse",
+      "file": "yilmaz-l70rse.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Bahnhof doch nicht! Er steht ganz nah, direkt bei meinem Stand.",
+      "pt": "Na estação? Não! Bem pertinho de mim!"
+    },
+    {
+      "id": "yilmaz-1q7xyxb",
+      "file": "yilmaz-1q7xyxb.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, gleich nebenan! Sehr gut, bis morgen auf dem Markt!",
+      "pt": "Isso, logo ao lado! Até amanhã!"
+    },
+    {
+      "id": "yilmaz-1w2dp7i",
+      "file": "yilmaz-1w2dp7i.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Herr Meier steht gleich nebenan. Bis morgen!",
+      "pt": "Sem problema: logo ao lado! Até amanhã!"
+    },
+    {
       "id": "meier-16hez0a",
       "file": "meier-16hez0a.mp3",
       "voice": "meier",
@@ -12269,6 +13629,46 @@
       "lang": "de"
     },
     {
+      "id": "meier-hccvsz",
+      "file": "meier-hccvsz.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Im Winter ist es auf dem Schauinsland sehr kalt und alles wird weiß. Was passiert dann?",
+      "pt": "No inverno faz muito frio no Schauinsland. O que acontece então?"
+    },
+    {
+      "id": "meier-1g5z2e1",
+      "file": "meier-1g5z2e1.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Warm im Winter? Nein, nein! Da ist es sehr kalt und alles wird weiß!",
+      "pt": "Quente no inverno? Não! Faz muito frio!"
+    },
+    {
+      "id": "meier-f5ak1y",
+      "file": "meier-f5ak1y.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, es schneit! Am Schauinsland hat es gestern schon geschneit. Bis morgen!",
+      "pt": "Isso, está nevando! Até amanhã!"
+    },
+    {
+      "id": "meier-1x6tjvs",
+      "file": "meier-1x6tjvs.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: im Winter schneit es dort oft! Bis morgen!",
+      "pt": "Sem problema: no inverno neva! Até amanhã!"
+    },
+    {
       "id": "hoffmann-pfd8v2",
       "file": "hoffmann-pfd8v2.mp3",
       "voice": "hoffmann",
@@ -12317,6 +13717,46 @@
       "pt": "Aqui está! Até amanhã!",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "hoffmann-1b5bvwh",
+      "file": "hoffmann-1b5bvwh.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sie wissen ja noch: Wer hat damals die Brezel am Münster gemessen?",
+      "pt": "Quem mediu o pretzel da Frau Hug no Münster?"
+    },
+    {
+      "id": "hoffmann-ipzk1f",
+      "file": "hoffmann-ipzk1f.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mia doch nicht! Ich meine den Mann aus dem Archiv, beim Münster.",
+      "pt": "A Mia? Não! O homem do arquivo!"
+    },
+    {
+      "id": "hoffmann-146xgf3",
+      "file": "hoffmann-146xgf3.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, der Doktor! Und seitdem wollen alle meine kleine Brezel. Bis morgen!",
+      "pt": "Isso, o doutor! Até amanhã!"
+    },
+    {
+      "id": "hoffmann-1disfwq",
+      "file": "hoffmann-1disfwq.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: es war der Doktor aus dem Archiv! Bis morgen!",
+      "pt": "Sem problema: foi o doutor! Até amanhã!"
     },
     {
       "id": "vogt-r6qf88",
@@ -12449,6 +13889,56 @@
       "lang": "de"
     },
     {
+      "id": "seidel-ukhbt2",
+      "file": "seidel-ukhbt2.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, dann sprechen wir heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "seidel-t57ny4",
+      "file": "seidel-t57ny4.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jeden Donnerstag sitzen wir alle an einem Tisch. Wie heißt das?",
+      "pt": "Toda quinta todos sentam aqui juntos. Como se chama isso?"
+    },
+    {
+      "id": "seidel-1uuelcs",
+      "file": "seidel-1uuelcs.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Markt ist am Morgen auf dem Platz. Ich meine unseren Abend am Donnerstag!",
+      "pt": "A feira é de manhã! Falo da nossa noite de quinta!"
+    },
+    {
+      "id": "seidel-ql8204",
+      "file": "seidel-ql8204.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, der Stammtisch! Dann bis Donnerstag, und Prost!",
+      "pt": "Isso, o Stammtisch! Até quinta, saúde!"
+    },
+    {
+      "id": "seidel-leo27u",
+      "file": "seidel-leo27u.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Am Donnerstag ist Stammtisch. Bis morgen!",
+      "pt": "Sem problema: é o Stammtisch. Até amanhã!"
+    },
+    {
       "id": "lenz-18l4zt7",
       "file": "lenz-18l4zt7.mp3",
       "voice": "lenz",
@@ -12509,6 +13999,56 @@
       "lang": "de"
     },
     {
+      "id": "lenz-753t1n",
+      "file": "lenz-753t1n.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute versuchen wir es ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "lenz-1xubudv",
+      "file": "lenz-1xubudv.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Am Münster ist ein alter Stein für Brot. Was genau zeigt dieser Stein?",
+      "pt": "No Münster há uma pedra para o pão. O que ela mostra?"
+    },
+    {
+      "id": "lenz-wyrte7",
+      "file": "lenz-wyrte7.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Fahrrad? Nein! Der Stein zeigt, wie groß ein Brot sein muss.",
+      "pt": "Uma bicicleta? Não! A pedra mostra o tamanho do pão."
+    },
+    {
+      "id": "lenz-z15770",
+      "file": "lenz-z15770.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, das Maß für das Brot! Im Archiv haben wir die alten Bücher dazu.",
+      "pt": "Isso, a medida do pão! Isso também está no arquivo."
+    },
+    {
+      "id": "lenz-9ws5ah",
+      "file": "lenz-9ws5ah.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Der Stein zeigt das Maß für Brot. Bis nächsten Sonntag!",
+      "pt": "Sem problema: a medida do pão. Até domingo que vem!"
+    },
+    {
       "id": "sommer-lifmht",
       "file": "sommer-lifmht.mp3",
       "voice": "sommer",
@@ -12547,6 +14087,56 @@
       "pt": "Muito bem, voltou a funcionar! Aqui, três euros.",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "sommer-1llu32z",
+      "file": "sommer-1llu32z.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute versuchen wir es ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "sommer-14f4xff",
+      "file": "sommer-14f4xff.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was mache ich hier jeden Tag in der Werkstatt mit Holz und Uhren?",
+      "pt": "O que eu faço todo dia aqui na oficina?"
+    },
+    {
+      "id": "sommer-1tizgf8",
+      "file": "sommer-1tizgf8.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Käse? Nein! Ich bin hier in meiner Werkstatt mit Werkzeug. Was mache ich hier?",
+      "pt": "Queijo? Não! Estou na oficina. O que eu faço aqui?"
+    },
+    {
+      "id": "sommer-pnqx4g",
+      "file": "sommer-pnqx4g.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, ich arbeite hier jeden Tag! Hier, drei Euro für Ihre Hilfe.",
+      "pt": "Isso, eu trabalho aqui! Aqui, três euros pela ajuda."
+    },
+    {
+      "id": "sommer-i8bzsa",
+      "file": "sommer-i8bzsa.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem: Ich arbeite hier in der Werkstatt. Hier, drei Euro.",
+      "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
     },
     {
       "id": "kind-jdh12t",
