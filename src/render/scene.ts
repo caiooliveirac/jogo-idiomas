@@ -416,11 +416,12 @@ export function createView(
   }
   // Marcos pintados (Tripo): a caixa continua dando colisão e toque; só o desenho some
   for (const o of map.boxes) {
-    if (!o.modelo || !o.name) continue
+    if (!o.modelo) continue
     const a = o.modelo.area ?? o
     void marco(o.modelo.nome, a.x, a.z, a.w, a.d, o.modelo.giro).then(m => {
       if (!m) return
-      for (const grupo of desenhoPorNome.get(o.name!) ?? []) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+      const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
+      for (const grupo of grupos) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
       scene.add(m)
     })
   }
