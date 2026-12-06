@@ -24,8 +24,7 @@ const jogo = (level: Level, flags: string[] = []) => {
 }
 function chegar(g: Game, p: { x: number; z: number }, dx = 1.2) {
   g.state.node = null; g.state.phase = 'explorar'
-  g.state.player = { x: p.x + 9, z: p.z - 9 }
-  step(g, 0.1)
+  g.state.closedNear = null // como quem se afastou e voltou
   g.state.player = { x: p.x + dx, z: p.z }
   g.state.target = null
   for (let i = 0; i < 5 && !g.state.node; i++) step(g, 1 / 30)
@@ -85,7 +84,7 @@ describe.each(LEVELS)('Bitte nicht füttern! (%s)', level => {
     dizer(g, 'recht')
     expect(g.state.hero.items['foto-krokodil']).toBe(1)
     expect(getItemProvenance(g.state.hero, 'foto-krokodil')[0]?.npc).toBe('Jonas')
-    expect(capituloAtual(g.state, JONAS)).toBeNull()
+    expect(capituloAtual(g.state, JONAS)?.node).toBe('jonas_mosaik') // a brincadeira seguinte (freiburg-mosaik.ts)
   })
 
   it('quem acredita pergunta se morde, e o Jonas lembra disso, não da dúvida', () => {
@@ -111,7 +110,7 @@ describe.each(LEVELS)('Bitte nicht füttern! (%s)', level => {
     mem = resetCityVisit(loadSavedMemory(serializeSavedMemory(mem), 20_000), 'freiburg')
     const g2 = newGame(freiburg, freiburgMapa, level, { hero: mem.hero!, profile: mem.profile, vocab: mem.vocab, progress: mem.progresso.freiburg, progresso: mem.progresso, now: 30_000 }, rpg)
     expect(g2.state.flags).toEqual(expect.arrayContaining(['kroko:gesehen', 'kroko:c2']))
-    expect(capituloAtual(g2.state, JONAS)).toBeNull()
+    expect(capituloAtual(g2.state, JONAS)?.node).toBe('jonas_mosaik') // o crocodilo não reabre; vem a brincadeira seguinte
     expect(capituloAtual(g2.state, TURISTA)?.node).toBe('passant_kroko') // o turista ainda espera a resposta
     expect(g2.state.hero.items['foto-krokodil']).toBe(1)
   })
