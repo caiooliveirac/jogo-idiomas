@@ -2,7 +2,7 @@
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec, Word } from './types.ts'
-import { dist, distToPath, moveToward, pathLength, pointAt, type MapData } from './map.ts'
+import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, gainStat, gainXp, normalizeHero, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
 import { clipId } from './clip.ts'
@@ -11,8 +11,8 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, emptyLangProfile, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
-  type Assist, type ChallengeDef, type CityProgress, type Evidence, type ProfileByLang,
+  applyEvidenceByLang, emptyLangProfile, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
+  type Assist, type ChallengeDef, type CityProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
@@ -38,6 +38,7 @@ export interface State {
   t: number
   player: Vec
   target: Vec | null
+  route: Vec[]
   lena: Vec
   hugWork: number
   boat: BoatEvent
@@ -83,6 +84,8 @@ export interface State {
   memoryRevision: number
   /** Palavras explicitamente salvas por desafio nesta sessão. */
   savedByChallenge: Record<string, string[]>
+  /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
+  orders: Record<string, OrderProgress>
 }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
@@ -98,6 +101,10 @@ export interface Memory {
   lex?: Lex
   /** Progresso persistido desta cidade (flags duráveis, barco, evidências e palavras salvas). */
   progress?: CityProgress
+  /** Pistas narrativas duráveis trazidas de outras cidades. */
+  progresso?: Record<string, CityProgress>
+  /** Progresso persistido das encomendas entre cidades e sessões. */
+  orders?: Record<string, OrderProgress>
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
 }
@@ -115,9 +122,12 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     : memory.lex
       ? lexToVocab(memory.lex, lang, city.lexicon, clockBase)
       : emptyVocabStore()
-  const progress = memory.progress ? sanitizeCityProgress(memory.progress) : null
+  const progress = memory.progress ? sanitizeCityProgress(memory.progress) : memory.progresso?.[city.id] ? sanitizeCityProgress(memory.progresso[city.id]) : null
   const flags: string[] = progress ? [...progress.flags] : []
   const addFlag = (f: string) => { if (!flags.includes(f)) flags.push(f) }
+  for (const [id, other] of Object.entries(memory.progresso ?? {})) {
+    if (id !== city.id) for (const f of sanitizeCityProgress(other).flags) if (f.startsWith('pista:')) addFlag(f)
+  }
   if (memory.lenaAmiga) addFlag('amiga')
 
   let boat: BoatEvent = 'antes'
@@ -140,6 +150,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   const savedByChallenge: Record<string, string[]> = progress
     ? Object.fromEntries(Object.entries(progress.savedByChallenge).map(([k, v]) => [k, [...v]]))
     : {}
+  const orders = normalizeOrdersMap(memory.orders)
 
   return {
     city, map, rpg,
@@ -147,12 +158,12 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     racePath: channel ? [{ x: map.anchors.lena.x + 4, z: channel.z }, ...map.water.slice(1)] : [],
     state: {
       level, phase: 'explorar', t: 0,
-      player: { ...map.anchors.start }, target: null, lena, hugWork: 0,
+      player: { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
       boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge,
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
     },
   }
 }
@@ -326,6 +337,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
     recordAssist(g, 'glosa')
   }
   s.target = null
+  s.route = []
   show(g, [...prefix, ...node.lines.filter(l => has(s, l.if))])
 }
 
@@ -625,7 +637,15 @@ export function grab(g: Game) {
 
 export function setTarget(g: Game, p: Vec | null) {
   const s = g.state
-  if (s.phase === 'explorar' || s.phase === 'regata') s.target = p
+  if (s.phase === 'explorar' || s.phase === 'regata') { s.target = p; s.route = [] }
+}
+
+/** Caminhada até um destino indicado por um painel, contornando obstáculos. */
+export function walkTo(g: Game, target: Vec) {
+  if (g.state.phase !== 'explorar') return
+  const route = walkingRoute(g.map, g.state.player, target)
+  g.state.target = route.shift() ?? null
+  g.state.route = route
 }
 
 // A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.
@@ -640,6 +660,7 @@ export function nudge(g: Game, dir: Vec, dt: number) {
   const L = Math.hypot(dir.x, dir.z)
   if (!L) return
   s.target = null
+  s.route = []
   s.player = moveToward(g.map, s.player, { x: s.player.x + dir.x / L * 10, z: s.player.z + dir.z / L * 10 }, travelSpeed(g) * dt)
 }
 
@@ -665,7 +686,7 @@ export function step(g: Game, dt: number) {
   if (s.bubble && s.t > s.bubble.until) s.bubble = null
   if (s.target && s.phase !== 'dialogo' && s.phase !== 'fim') {
     s.player = moveToward(m, s.player, s.target, travelSpeed(g) * dt)
-    if (dist(s.player, s.target) < 0.15) s.target = null
+    if (dist(s.player, s.target) < 0.15) s.target = s.route.shift() ?? null
   }
   if (s.closedNear && dist(s.player, npcPos(g, s.closedNear)) > TALK_RADIUS + 1.5) s.closedNear = null
   if (!s.flags.includes('lenda') && s.phase === 'explorar' &&

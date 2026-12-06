@@ -60,6 +60,7 @@ export interface ForecastCardOpts {
   doneFlags?: readonly string[]
   cityName?: string
   destinations?: readonly ForecastDestination[]
+  ordersHtml?: string
 }
 
 /**
@@ -69,7 +70,7 @@ export interface ForecastCardOpts {
 export function renderForecastCard(opts: ForecastCardOpts): string {
   const {
     challenge, level, lexicon, reason, highlighted,
-    priorityLabels = [], allChallenges = [], doneFlags = [], cityName, destinations = [],
+    priorityLabels = [], allChallenges = [], doneFlags = [], cityName, destinations = [], ordersHtml = '',
   } = opts
   const fc = challengeForecast(challenge, level)
   const dots = formatForecastDots(fc.porSkill)
@@ -158,6 +159,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
     </div>
     <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
     <div class="missao-acoes">${actionsHtml}</div>
+    ${ordersHtml}
     <p class="hint">Todas as missões continuam abertas — nenhuma aventura fica trancada pelo nível.</p>
   </div>`
 }
