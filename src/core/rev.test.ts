@@ -18,7 +18,7 @@ describe('palavra que volta (flags rev:)', () => {
   it('sorteia só palavra vista em outro dia, ainda não lembrada, e que tem fala escrita', () => {
     const v = emptyVocabStore()
     ouvir(v, 'die Tüte', t0)
-    ouvir(v, 'das Gitter', t0)
+    ouvir(v, 'der Bahnhof', t0) // palavra sem fala `rev:` em Freiburg (das Gitter passou a ter `rev:gitter`)
     expect(sortearRev(v, freiburg, t0 + 3_600_000)).toEqual([])
     expect(sortearRev(v, freiburg, t0 + DAY_MS)).toEqual(['rev:tüte'])
     review(v, 'die Tüte', 'recuperou', { lang: 'de', now: t0 + DAY_MS })
