@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ELO_PISO, eloDe, flagDeElo, proximoElo } from './elos.ts'
-import { choose, newGame, sayFree, step, visibleChoices } from './game.ts'
+import { choose, has, newGame, sayFree, step, visibleChoices } from './game.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
@@ -58,5 +58,12 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     expect(antes).toBe('ferro')
     expect(depois).toBe('bronze') // dizer o pedido com as próprias palavras, sem ajuda, é evidência demonstrada
     expect(g.state.events.some(e => e.kind === 'level' && e.text === 'Elo de alemão: Bronze!')).toBe(true)
+  })
+
+  it('elogio dos moradores acompanha o elo: a Hug fala de acordo com o elo atual', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 9, 9, 0).getTime() }, rpg)
+    g.state.profile.de = { ...emptyLangProfile(), leitura: { demonstrado: 9, exposicao: 9, ultimo: 0 } }
+    const falas = freiburg.dialog.A2.hug_dia.lines.filter(l => l.if && has(g.state, l.if) && String(l.if).includes('elo:'))
+    expect(falas.map(l => l.de)).toEqual(['Sie sprechen schon richtig gut Deutsch!'])
   })
 })

@@ -34,6 +34,10 @@ const ritual = (nivel: Level): Dialog[string] => ({
     { who: 'hug', if: 'rev:kuchen', de: nivel === 'A1' ? 'Kuchen? Den hat Selin im Café.' : 'Kuchen backe ich nicht, den gibt es bei Selin im Café.', pt: 'Bolo eu não faço, tem no café da Selin.' },
     { who: 'hug', if: 'rev:brot', de: nivel === 'A1' ? 'Das Brot ist noch warm!' : 'Das Brot ist heute noch ganz warm.', pt: 'O pão ainda está quentinho!' },
     ...novidade(nivel),
+    // Elogio quando o elo do alemão sobe (só por evidência; vault specs/elos-e-conquistas.md).
+    { who: 'hug', if: ['elo:de:bronze', '!elo:de:prata'], de: nivel === 'A1' ? 'Ihr Deutsch wird besser!' : 'Ihr Deutsch wird jeden Tag besser!', pt: 'Seu alemão está melhorando a cada dia!' },
+    { who: 'hug', if: ['elo:de:prata', '!elo:de:ouro'], de: nivel === 'A1' ? 'Sie sprechen schon gut!' : 'Sie sprechen schon richtig gut Deutsch!', pt: 'Você já fala alemão muito bem!' },
+    { who: 'hug', if: 'elo:de:ouro', de: nivel === 'A1' ? 'Sie sprechen wie hier!' : 'Man könnte meinen, Sie sind von hier!', pt: 'Até parece que você é daqui!' },
     // O que a padeira ouviu dos outros fios (memória que atravessa a cidade).
     { who: 'hug', if: 'lena:verdade', de: nivel === 'A1' ? 'Lena hat sich bei Jonas entschuldigt.' : 'Lena hat sich bei Jonas entschuldigt. Danke noch mal!', pt: 'A Lena pediu desculpas ao Jonas. Obrigada de novo!' },
     { who: 'hug', if: 'vogt:conheceu', de: nivel === 'A1' ? 'Herr Vogt hat meine alte Form gemacht.' : 'Sie kennen Herrn Vogt? Er hat meine alte Form für Brot gemacht.', pt: 'Você conhece o Herr Vogt? Ele fez minha forma de pão antiga.' },

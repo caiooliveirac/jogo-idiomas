@@ -40,6 +40,7 @@ const A1: Dialog = {
   },
   henri_c2: {
     lines: [
+      { who: 'henri', if: 'elo:fr:bronze', de: 'Ton français est bien!', pt: 'Seu francês está bom!' },
       { who: 'henri', if: 'rev:lettre', de: 'Merci pour la lettre!', pt: 'Obrigado pela carta!' },
       { who: 'henri', de: 'Ah, te voilà! Joris a un message.', pt: 'Ah, aí está você! O Joris tem um recado.' },
       { who: 'henri', de: 'Il travaille sur un toit, près de la cathédrale.', pt: 'Ele trabalha num telhado, perto da catedral.' },
@@ -86,6 +87,7 @@ const A2: Dialog = {
   },
   henri_c2: {
     lines: [
+      { who: 'henri', if: 'elo:fr:bronze', de: 'Ton français est de mieux en mieux!', pt: 'Seu francês está cada vez melhor!' },
       { who: 'henri', if: 'rev:lettre', de: 'Merci encore pour la lettre de Joris!', pt: 'Obrigado de novo pela carta do Joris!' },
       { who: 'henri', de: 'Ah, te voilà! Joris a laissé un message pour toi.', pt: 'Ah, aí está você! O Joris deixou um recado para você.' },
       { who: 'henri', de: 'Il travaille sur un toit, près de la cathédrale.', pt: 'Ele trabalha num telhado, perto da catedral.' },
@@ -132,6 +134,7 @@ const B1: Dialog = {
   },
   henri_c2: {
     lines: [
+      { who: 'henri', if: 'elo:fr:bronze', de: 'Ton français est de mieux en mieux, bravo!', pt: 'Seu francês está cada vez melhor, parabéns!' },
       { who: 'henri', if: 'rev:lettre', de: 'Merci encore pour la lettre de Joris, elle m’a fait très plaisir.', pt: 'Obrigado de novo pela carta do Joris, gostei muito.' },
       { who: 'henri', de: 'Ah, te voilà! Joris est passé ce matin et il a laissé un message pour toi.', pt: 'Ah, aí está você! O Joris passou hoje cedo e deixou um recado para você.' },
       { who: 'henri', de: 'Il travaille sur le toit d’une vieille maison, juste à côté de la cathédrale.', pt: 'Ele trabalha no telhado de uma casa antiga, bem ao lado da catedral.' },

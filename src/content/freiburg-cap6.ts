@@ -39,6 +39,7 @@ const quinta = (n: Level): N => ({
 const cafe = (n: Level): N => ({
   lines: [
     { who: 'nico', de: porNivel(n, 'Hallo! Einen Kaffee?', 'Hallo! Einen Kaffee vom Fahrrad?', 'Hallo! Einen frischen Kaffee vom Fahrrad?'), pt: 'Oi! Um café da bicicleta?' },
+    { who: 'nico', if: 'elo:de:bronze', de: porNivel(n, 'Dein Deutsch ist super!', 'Dein Deutsch ist richtig gut geworden!', 'Wow, dein Deutsch ist richtig gut geworden, seit du hier bist!'), pt: 'Seu alemão ficou muito bom!' },
     { who: 'nico', de: porNivel(n, 'Mit Milch oder ohne?', 'Mit Milch oder ohne Milch?', 'Wie immer? Mit Milch oder lieber ohne?'), pt: 'Com leite ou sem?' },
   ],
   choices: [

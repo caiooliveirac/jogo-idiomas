@@ -1,5 +1,6 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
+import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
 import { revEscritas, revSemPalavra } from './rev.ts'
 import { clipId } from './clip.ts'
@@ -830,7 +831,10 @@ export function validateWorldContent(
   for (const [, entry] of cityEntries) for (const level of LEVELS) for (const node of Object.values(entry.content.dialog[level] ?? {})) {
     for (const c of node.choices) for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
   }
-  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas]
+  // Elos e medalhas (core/elos.ts) são flags virtuais: valem como conhecidas para o idioma de cada cidade.
+  const elos = cityEntries.flatMap(([, e]) => ELOS.map(t => `elo:${e.content.lang}:${t}`))
+  const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
+  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas, ...elos, ...medalhas]
 
   let totalChallenges = 0
   for (const [cityId, entry] of cityEntries) {

@@ -17,6 +17,7 @@ const pedido = (nivel: Level): Dialog[string] => ({
     { who: 'gast', if: 'dia:qui', de: nivel === 'B1' ? 'Hallo, ich hätte gern einen Tee mit Milch und eine Brezel.' : 'Einen Tee mit Milch und eine Brezel, bitte.', pt: 'Um chá com leite e um pretzel, por favor.' },
     { who: 'gast', if: 'dia:sab', de: nivel === 'B1' ? 'Hallo, ich hätte gern einen Tee mit Milch und eine Brezel.' : 'Einen Tee mit Milch und eine Brezel, bitte.', pt: 'Um chá com leite e um pretzel, por favor.' },
     { who: 'selin', de: nivel === 'A1' ? 'Was möchte der Gast?' : 'Was hat der Gast bestellt?', pt: 'O que o cliente pediu?' },
+    { who: 'selin', if: 'elo:de:prata', de: nivel === 'A1' ? 'Du verstehst die Gäste gut!' : 'Du verstehst die Gäste schon besser als ich!', pt: 'Você já entende os clientes melhor do que eu!' },
     { who: 'selin', if: 'rev:milch', de: nivel === 'A1' ? 'Heute wollen alle Milch!' : 'Heute wollen alle Gäste Milch im Kaffee.', pt: 'Hoje todo mundo quer leite (no café).' },
   ],
   choices: [
