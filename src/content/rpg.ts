@@ -29,5 +29,7 @@ export const rpg: RpgCatalog = {
     { id: 'carta-weber', name: 'Empfehlungsschreiben von Weber', pt: 'carta de recomendação do Herr Weber', kind: 'bilhete' },
     { id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca' },
     { id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca' },
+    { id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete' },
+    { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
   ],
 }
