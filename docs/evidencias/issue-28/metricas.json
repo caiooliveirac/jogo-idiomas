@@ -1,19 +1,19 @@
 {
   "issue": 28,
-  "parte": "t5 (integracao pos-merge com t1, t3 e t4)",
+  "parte": "t5 (integracao pos-merge com t1, t2, t3 e t4)",
   "cidades": {
     "freiburg": {
-      "npcsTotais": 9,
+      "npcsTotais": 10,
       "npcsUteis": 8,
-      "figurantes": 1,
+      "figurantes": 2,
       "opcoesSimultaneas": 8,
       "desafios": 9,
-      "storylets": 10,
-      "locaisNomeados": 8,
+      "storylets": 15,
+      "locaisNomeados": 11,
       "cena3D": {
-        "npcCount": 9,
-        "meshCount": 647,
-        "drawScope": "freiburg:9npcs:647meshes"
+        "npcCount": 10,
+        "meshCount": 649,
+        "drawScope": "freiburg:10npcs:649meshes"
       }
     },
     "strasbourg": {
@@ -39,14 +39,14 @@
     "idsQuebrados": []
   },
   "profissoes": {
-    "totalAcoesReais": 8,
-    "totalItensCatalogo": 18,
+    "totalAcoesReais": 7,
+    "totalItensCatalogo": 17,
     "idsNpcQuebrados": []
   },
   "orcamentoDocsBytes": {
-    "direcaoMd": 3192,
+    "direcaoMd": 3212,
     "direcaoLimite": 3584,
-    "vaultPatchMd": 3198,
+    "vaultPatchMd": 3202,
     "vaultPatchLimite": 4096,
     "arquivosProibidosCriados": []
   }

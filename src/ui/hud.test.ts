@@ -10,7 +10,7 @@ import {
   saveWordInGame, sayFree, step, triggerProfessionAction, visibleChoices,
 } from '../core/game.ts'
 import { askGuide } from '../core/conhecimento.ts'
-import { setJob } from '../core/rpg.ts'
+import { getItemProvenance, setJob } from '../core/rpg.ts'
 import { isBlocked } from '../core/map.ts'
 import { applyStoryletConsequences, effectiveChoiceCost } from '../core/storylets.ts'
 import { world } from '../content/world.ts'
@@ -206,28 +206,27 @@ describe('integração jogável: perguntar fora de missão, profissões, explora
   it('ações reais de profissão alteram estado concreto (preço justo, desconto, item com procedência, Diário) e aparecem no diálogo', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 2000 }, rpg)
     setJob(g.state.hero, 'mercador', rpg)
-    const klara = freiburg.npcs.find(n => n.id === 'klara')!
-    g.state.player = { ...klara.at }
+    const lukas = freiburg.npcs.find(n => n.id === 'lukas')!
+    g.state.player = { ...lukas.at }
     step(g, 0.1)
-    expect(g.state.talking).toBe('klara')
+    expect(g.state.talking).toBe('lukas')
 
     const beforeHtml = renderDialogHtml(g)
-    expect(beforeHtml).toContain('data-prof-action="avaliar-preco-justo"')
-    expect(beforeHtml).toContain('data-prof-action="pechinchar-desconto"')
+    expect(beforeHtml).toContain('data-prof-action="lukas-avaliar-mel"')
+    expect(beforeHtml).toContain('data-prof-action="lukas-negociar-mel"')
 
-    const evalRes = triggerProfessionAction(g, 'avaliar-preco-justo', 'klara')
+    const evalRes = triggerProfessionAction(g, 'lukas-avaliar-mel', 'lukas')
     expect(evalRes.ok).toBe(true)
-    expect(evalRes.fairPriceCents).toBe(240)
-    expect(g.state.diary.entries.some(e => e.id === 'prof:preco-justo')).toBe(true)
-    expect(renderDialogHtml(g)).toContain('Preço justo revelado: 2,40 €')
+    expect(evalRes.appraisal?.fairPrice).toBe(260)
+    expect(g.state.diary.entries.some(e => e.id === 'prof:lukas-avaliar-mel')).toBe(true)
+    expect(renderDialogHtml(g)).toContain('Preço justo estimado em 2,60 €')
 
-    const moneyBefore = g.state.hero.money
-    const discRes = triggerProfessionAction(g, 'pechinchar-desconto', 'klara')
+    const discRes = triggerProfessionAction(g, 'lukas-negociar-mel', 'lukas')
     expect(discRes.ok).toBe(true)
-    expect(discRes.discountCents).toBe(30)
-    expect(g.state.hero.money).toBe(moneyBefore + 30)
-    expect(g.state.npcMemory.klara?.priceDelta).toBe(-30)
-    expect(renderDialogHtml(g)).toContain('Desconto aplicado: +0,30 €')
+    expect(discRes.effectivePrice).toBe(240)
+    expect(g.state.npcMemory.lukas?.priceDelta).toBe(-80)
+    expect(renderDialogHtml(g)).toContain('Desconto aplicado: −0,80 €')
+    expect(renderDialogHtml(g)).toContain('preço efetivo: 2,40 €')
   })
 
   it('exploração livre não força #fim após uma única interação e recarregar após devolver o barco não repete a fuga (#18)', () => {
@@ -249,16 +248,17 @@ describe('integração jogável: perguntar fora de missão, profissões, explora
     focusNpc(gf, 'weber')
     gf.state.player = { ...freiburg.npcs.find(n => n.id === 'weber')!.at }
     step(gf, 0.1)
-    choose(gf, visibleChoices(gf).find(c => c.ok && !c.info)!)
+    choose(gf, visibleChoices(gf).find(c => c.ok && !c.info && !c.skill)!)
+    choose(gf, visibleChoices(gf).find(c => c.ok && !c.info && !c.skill)!)
     expect(gf.state.flags).toContain('pista:strasbourg-livro')
-    expect(gf.state.hero.itemProvenance['brief-weber']?.source).toContain('Herr Weber')
+    expect(getItemProvenance(gf.state.hero, 'carta-weber')[0]).toMatchObject({ city: 'freiburg', npc: 'weber' })
     expect(gf.state.diary.entries.some(e => e.targetCity === 'strasbourg')).toBe(true)
 
     captureMemory(mem, gf)
     const reloaded = loadSavedMemory(serializeSavedMemory(mem), 5000)
     expect(reloaded.diary?.entries.some(e => e.targetCity === 'strasbourg')).toBe(true)
     expect(reloaded.world?.freiburg.flags).toContain('devolvido')
-    expect(reloaded.hero?.itemProvenance['brief-weber']?.source).toContain('Herr Weber')
+    expect(getItemProvenance(reloaded.hero!, 'carta-weber')[0]).toMatchObject({ city: 'freiburg', npc: 'weber' })
 
     // Ao recarregar Freiburg, o barco já está devolvido e andar pela praça NÃO repete a fuga
     const gf2 = newGame(freiburg, freiburgMapa, 'A2', {

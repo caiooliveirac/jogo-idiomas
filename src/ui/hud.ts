@@ -31,10 +31,8 @@ const LEVEL_HINT: Record<Level, string> = {
 const PROF_KIND_LABEL: Record<ProfessionActionKind, string> = {
   avaliar: 'Avaliar',
   negociar: 'Negociar',
-  fabricar: 'Fabricar',
   investigar: 'Investigar',
-  trocar: 'Trocar',
-  transportar: 'Rota',
+  fabricar: 'Fabricar',
 }
 
 export function startScreen(onStart: (l: Level) => void, visits: number, friend: boolean, cityName = 'Freiburg · Münsterplatz', lang = 'de') {
@@ -88,33 +86,46 @@ export function renderDialogHtml(g: Game): string {
   }).join('')
 
   // (b) Ações reais de profissão disponíveis para este NPC (#4)
-  const profActions = npcId ? availableProfessionActions(s.hero, npcId, s.flags, g.city.id) : []
+  const profActions = npcId ? availableProfessionActions(s.hero, npcId, s.flags) : []
   const profRes = s.lastProfessionResult && s.lastProfessionResult.npcId === npcId ? s.lastProfessionResult : null
-  const profFeedbackHtml = profRes
-    ? `<div class="prof-feedback ${profRes.ok ? 'ok' : 'erro'}" role="status">
-        <strong>${esc(profRes.feedback)}</strong>
-        ${profRes.fairPriceCents ? `<small>Faixa justa: ${esc(fmtMoney(profRes.fairPriceCents))}</small>` : ''}
-        ${profRes.discountCents ? `<small>Desconto real aplicado: ${esc(fmtMoney(profRes.discountCents))}</small>` : ''}
-      </div>`
-    : ''
-  const profBlock = profActions.length
+  const profFeedbackHtml = (() => {
+    if (!profRes) return ''
+    if (!profRes.ok) {
+      return `<div class="prof-feedback erro" role="status"><strong>${esc(profRes.reason ?? 'Ação de profissão indisponível.')}</strong></div>`
+    }
+    const details: string[] = []
+    if (profRes.appraisal) details.push(profRes.appraisal.verdict)
+    if (typeof profRes.effectivePrice === 'number' && typeof profRes.consequences.priceDelta === 'number') {
+      details.push(`Desconto aplicado: −${fmtMoney(Math.abs(profRes.consequences.priceDelta))} · preço efetivo: ${fmtMoney(profRes.effectivePrice)}`)
+    }
+    if (profRes.verifiedClue) details.push(`Pista no Diário: ${profRes.verifiedClue.finding}`)
+    if (profRes.crafted) {
+      const itemLabel = g.rpg.items.find(i => i.id === profRes.crafted!.itemId)?.name ?? profRes.crafted.itemId
+      details.push(`Item fabricado com procedência: ${itemLabel}`)
+    }
+    return `<div class="prof-feedback ok" role="status">
+      <strong>${esc(profRes.npcReaction)}</strong>
+      ${details.map(d => `<small>${esc(d)}</small>`).join('')}
+    </div>`
+  })()
+  const profBlock = profActions.length || profRes
     ? `<section class="prof-acoes" aria-label="Ações de profissão">
         <p class="prof-acoes-topo"><strong>Ações de profissão</strong> <small>efeitos reais no mundo e no Diário</small></p>
-        <div class="prof-lista">${profActions.map(({ action, unlocked, done, reason }) => {
+        ${profActions.length ? `<div class="prof-lista">${profActions.map(({ action, unlocked, lockedReason }) => {
           const kindLabel = PROF_KIND_LABEL[action.kind]
           if (unlocked) {
-            return `<button type="button" class="prof-btn alvo-toque${done ? ' feita' : ''}" data-prof-action="${esc(action.id)}">
+            return `<button type="button" class="prof-btn alvo-toque" data-prof-action="${esc(action.id)}">
               <span class="prof-tag">${esc(kindLabel)}</span>
-              <b>${done ? '✓ ' : ''}${esc(action.title)}</b>
-              <small>${esc(action.description)}</small>
+              <b>${esc(action.title)}</b>
+              <small>${esc(action.summary)}</small>
             </button>`
           }
           return `<div class="prof-trancada">
             <span class="prof-tag">${esc(kindLabel)}</span>
             <b>🔒 ${esc(action.title)}</b>
-            <small>${esc(reason ?? 'Troque de profissão na Ficha para destravar.')}</small>
+            <small>${esc(lockedReason ?? action.nonBlockingNote)}</small>
           </div>`
-        }).join('')}</div>
+        }).join('')}</div>` : ''}
         ${profFeedbackHtml}
       </section>`
     : ''
@@ -264,6 +275,15 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     box.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc]').forEach(b => b.onclick = () => {
       const targetId = b.dataset.npcGotoNpc
       if (!targetId) return
+      if (s.phase === 'dialogo') {
+        s.phase = 'explorar'
+        s.node = null
+        s.shown = []
+        s.nodeAssists = []
+        s.closedNear = npcId
+        s.lastNpcAsk = null
+        s.lastProfessionResult = null
+      }
       setNpcFocus(g, targetId, true)
       ped?.onGotoNpc?.(targetId)
     })

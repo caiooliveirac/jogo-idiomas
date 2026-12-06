@@ -3,7 +3,7 @@
 // explicitamente separado do perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar".
 import type { Game } from '../core/game.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
-import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ProvenanceMethod } from '../core/rpg.ts'
+import { STATS, fmtMoney, getItemProvenance, jobLevel, setJob, statLevel, xpToNext } from '../core/rpg.ts'
 import { PROFESSION_GUIDE } from '../core/profissoes.ts'
 import { diaryForCity } from '../core/diario.ts'
 import { npcProgress } from '../core/storylets.ts'
@@ -29,13 +29,6 @@ const PRIO_KIND_PT: Record<PriorityKind, string> = {
   fraqueza: 'Fraqueza',
   revisao: 'Revisão pendente',
   interesse: 'Interesse',
-}
-const METHOD_PT: Record<ProvenanceMethod, string> = {
-  compra: 'Compra',
-  recompensa: 'Recompensa',
-  fabricacao: 'Fabricado',
-  troca: 'Troca',
-  descoberta: 'Descoberto',
 }
 const NPC_STATUS_PT = {
   disponivel: 'Disponível',
@@ -77,18 +70,29 @@ export function renderSheetHtml(g: Game, ped?: SheetPedagogyState): string {
   const cityShort = g.city.name.split('·')[0].trim()
 
   const itemDef = (id: string) => cat.items.find(i => i.id === id)
+  const npcLabel = (id?: string) => {
+    if (!id) return ''
+    const npc = g.city.npcs.find(n => n.id === id)
+    return g.city.speakers[npc?.who ?? id] ?? id
+  }
   const items = Object.entries(h.items)
     .filter(([, n]) => n > 0)
     .map(([id, n]) => {
       const def = itemDef(id)
-      const prov = h.itemProvenance?.[id]
-      const utility = prov?.utility ?? def?.utility
+      const provs = getItemProvenance(h, id)
+      const firstCity = provs[0]?.city
+      const provHtml = provs.map(p => {
+        const who = npcLabel(p.npc)
+        const originMeta = [who, p.city].filter(Boolean).join(' · ')
+        return `<small class="inv-origem">Origem: ${esc(p.story)}${originMeta ? ` (${esc(originMeta)})` : ''}</small>${p.note ? `<small class="inv-nota">${esc(p.note)}</small>` : ''}`
+      }).join('')
+      const utility = def?.utility
       return `<li class="inv-item">
         <div class="inv-topo">
           <b>${esc(def?.name ?? id)}</b> <small>${esc(def?.pt ?? '')}${n > 1 ? ` ×${n}` : ''}</small>
-          ${prov ? `<span class="inv-metodo">${esc(METHOD_PT[prov.method])}</span>` : ''}
+          ${firstCity ? `<span class="inv-metodo">${esc(firstCity)}</span>` : ''}
         </div>
-        ${prov ? `<small class="inv-origem">Origem: ${esc(prov.source)}</small>` : ''}
+        ${provHtml}
         ${utility ? `<small class="inv-utilidade">Utilidade: ${esc(utility)}</small>` : ''}
       </li>`
     }).join('') || '<li>—</li>'

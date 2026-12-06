@@ -1,372 +1,662 @@
-// Ações reais de profissão (regra 4, issue #4): sem DOM, áudio ou rede.
-// Profissão e habilidade abrem ações concretas (avaliar, negociar, fabricar, investigar, trocar, transportar)
-// que alteram estado real (preço justo, desconto, item com procedência, pista no diário, memória de NPC).
-import type { DiaryKind } from './diario.ts'
+// Ações concretas de profissão (100% puro: zero DOM, three.js, áudio ou rede).
+// Regras 4 e 7: profissões e skills abrem ações reais (avaliar, negociar, investigar, fabricar)
+// com efeitos persistentes no mundo e procedência autobiográfica — jamais trancando quem não tem a profissão.
 import {
-  applyReward, fmtMoney, jobLevel, recordItemProvenance,
-  type Hero, type ProvenanceMethod, type Reward, type RpgCatalog, type RpgEvent,
+  addItem,
+  applyReward,
+  fmtMoney,
+  type Hero,
+  type ItemProvenance,
+  type Reward,
+  type RpgCatalog,
+  type RpgEvent,
 } from './rpg.ts'
+import {
+  emptyNpcMemory,
+  hasFlag,
+  type NpcMemory,
+  type StoryletConsequence,
+} from './storylets.ts'
 
-export type ProfessionActionKind = 'avaliar' | 'negociar' | 'fabricar' | 'investigar' | 'trocar' | 'transportar'
+export type ProfessionActionKind = 'avaliar' | 'negociar' | 'investigar' | 'fabricar'
+
+export interface ProfessionOfferSpec {
+  /** Preço pedido inicialmente pelo comerciante, em centavos. */
+  askingPrice: number
+  /** Preço justo de mercado de referência, em centavos. */
+  fairPrice: number
+  /** Desconto real aplicado em `npcMemory[npcId].priceDelta` (valor negativo, ex.: -60). */
+  discountCents?: number
+  /** Flag opcional que amplia o desconto (ex.: após `avaliar` o preço justo). */
+  bonusIfFlag?: string
+  /** Desconto adicional em centavos quando `bonusIfFlag` está ativa (valor negativo, ex.: -20). */
+  bonusDiscountCents?: number
+  /** Marca se o item é raro ou edição/lote especial. */
+  rare?: boolean
+  /** Item principal envolvido na oferta. */
+  itemId?: string
+}
+
+export interface ProfessionInvestigationSpec {
+  /** Pistas ou flags relacionadas que o investigador cruza (basta o contexto ativo). */
+  clueFlags: string[]
+  /** Pista verificada gravada em `npcMemory[npcId].clues` e nas `flags` (`pista:...`). */
+  verifiedClue: string
+  /** Flag de acesso a nova fala/ramificação do morador. */
+  unlockFlag: string
+  /** Síntese factual do cruzamento encontrado. */
+  finding: string
+}
+
+export interface CraftInputGroup {
+  /** Rótulo legível do ingrediente/material (ex.: "pão da padaria"). */
+  label: string
+  /** Qualquer um destes itemIds satisfaz o requisito (múltiplas rotas, sem grind). */
+  anyOf: string[]
+  /** Quantidade necessária (padrão 1). */
+  qty?: number
+}
+
+export interface ProfessionCraftSpec {
+  /** Grupos de materiais/ingredientes consumidos (vazio quando a oficina fornece o material). */
+  inputGroups?: CraftInputGroup[]
+  /** Item útil produzido. */
+  outputItem: string
+  /** Quantidade produzida (padrão 1). */
+  outputQty?: number
+  /** Procedência autobiográfica gravada no item produzido. */
+  provenance: ItemProvenance
+}
 
 export interface ProfessionActionDef {
   id: string
-  job: string
-  requiredSkill?: string
-  minJobLevel?: number
   kind: ProfessionActionKind
-  title: string
-  description: string
+  /** NPCs onde esta ação pode ser usada (`'*'` aplica-se a qualquer NPC da cidade). */
   npcIds: string[]
-  cityIds?: string[]
-  doneFlag: string
-  fairPriceCents?: number
-  discountCents?: number
-  craftedItem?: {
-    id: string
-    source: string
-    utility: string
-    method: ProvenanceMethod
-  }
-  reward?: Reward
-  diaryClue?: {
-    id: string
-    kind: DiaryKind
-    title: string
-    detail: string
-    place?: string
-    targetCity?: string
-  }
+  city: string
+  title: string
+  summary: string
+  /** Profissões que habilitam esta ação. */
+  jobs: string[]
+  /** Skills que habilitam esta ação (mesmo que o herói tenha trocado de profissão depois). */
+  skills: string[]
+  /** Flags opcionais exigidas no estado da cidade (suporta negação `!flag`). */
+  ifFlags?: string[]
+  /** Flags que indicam que a ação já foi concluída/aplicada. */
+  notFlags?: string[]
+  /** Explicação da rota alternativa livre (garante que nunca tranca o jogador). */
+  nonBlockingNote: string
+  /** Reação concreta do morador ao executar a ação. */
+  npcReaction: string
+  /** Flag(s) gravadas ao executar a ação. */
   setFlags?: string[]
-  npcNote: string
-  feedback: string
+  /** Tag(s) lembradas em `npcMemory[npcId].tags`. */
+  rememberTags?: string[]
+  /** Delta de afinidade aplicado ao NPC. */
+  affinityDelta?: number
+  /** XP de profissão concedido pela ação. */
+  jobXp?: number
+  /** Recompensa adicional opcional (ex.: item com procedência na investigação). */
+  extraReward?: Reward
+  offer?: ProfessionOfferSpec
+  investigation?: ProfessionInvestigationSpec
+  craft?: ProfessionCraftSpec
+}
+
+export interface ProfessionCatalog {
+  actions: ProfessionActionDef[]
 }
 
 export interface AvailableProfessionAction {
   action: ProfessionActionDef
+  /** Verdadeiro se o herói tem profissão/skill e materiais necessários agora. */
   unlocked: boolean
-  done: boolean
-  reason?: string
+  /** Motivo legível quando indisponível (sem bloquear a conversa normal do NPC). */
+  lockedReason?: string
+  /** Sempre true: ações de profissão são rotas enriquecedoras opcionais. */
+  optional: true
+}
+
+export interface ProfessionActionContext {
+  hero: Hero
+  npcId: string
+  cityId?: string
+  flags: string[]
+  npcMemory: Record<string, NpcMemory>
+  catalog?: ProfessionCatalog
+  rpg?: RpgCatalog
+  /** Se verdadeiro (padrão), aplica efeitos diretamente sobre hero, flags e npcMemory. */
+  apply?: boolean
+}
+
+export interface AppraisalResult {
+  askingPrice: number
+  fairPrice: number
+  marginCents: number
+  hasMargin: boolean
+  rare: boolean
+  verdict: string
 }
 
 export interface ProfessionActionResult {
   ok: boolean
   actionId: string
+  kind: ProfessionActionKind
   npcId: string
-  kind?: ProfessionActionKind
-  alreadyDone?: boolean
-  feedback: string
-  fairPriceCents?: number
-  discountCents?: number
-  craftedItemId?: string
-  diaryClue?: ProfessionActionDef['diaryClue']
-  setFlags: string[]
-  npcNote?: string
+  reason?: string
+  /** Efeitos declarativos compatíveis com `StoryletConsequence`. */
+  consequences: StoryletConsequence
+  /** Recompensa RPG declarada/aplicada. */
+  reward?: Reward
+  /** Entradas de procedência criadas para o inventário autobiográfico. */
+  provenance?: Array<{ itemId: string; entry: ItemProvenance }>
+  appraisal?: AppraisalResult
+  effectivePrice?: number
+  verifiedClue?: { clue: string; unlockFlag: string; finding: string; matchedFlags: string[] }
+  crafted?: { itemId: string; qty: number; consumed: Record<string, number> }
+  npcReaction: string
   events: RpgEvent[]
 }
 
-export const PROFESSION_GUIDE: Record<string, { label: string; actionsSummary: string }> = {
-  viajante: {
-    label: 'Viajante',
-    actionsSummary: 'Mapeia rotas regionais, descobre pistas de trem (Freiburg ↔ Strasbourg) e orienta o mapa da praça.',
-  },
-  gastronomo: {
-    label: 'Gastrônomo',
-    actionsSummary: 'Investiga ingredientes artesanais, anota receitas locais no diário e monta lanches com procedência.',
-  },
-  mercador: {
-    label: 'Mercador',
-    actionsSummary: 'Avalia o preço justo de mercadorias/livros e pechincha descontos reais nas bancas.',
-  },
-  investigador: {
-    label: 'Investigador',
-    actionsSummary: 'Cruza versões entre moradores, detecta contradições e desvenda pistas ocultas no diário.',
-  },
+const EMPTY_RPG: RpgCatalog = {
+  jobs: [
+    { id: 'viajante', name: 'Reisende', pt: 'Viajante' },
+    { id: 'gastronomo', name: 'Gastronom', pt: 'Gastrônomo' },
+    { id: 'mercador', name: 'Händler', pt: 'Mercador' },
+    { id: 'investigador', name: 'Ermittler', pt: 'Investigador' },
+  ],
+  skills: [],
+  items: [],
 }
 
-export const PROFESSION_ACTIONS: ProfessionActionDef[] = [
-  {
-    id: 'mapear-rota-trem',
-    job: 'viajante',
-    minJobLevel: 1,
-    kind: 'transportar',
-    title: 'Traçar rota regional até Strasbourg',
-    description: 'Cruza horários do Hauptbahnhof e anota a conexão Freiburg ↔ Strasbourg no diário.',
-    npcIds: ['weber', 'opa', 'passant', 'camille', 'theo', 'henri'],
-    doneFlag: 'prof:rota-trem',
-    reward: { xp: 10, jobXp: 12 },
-    setFlags: ['pista:strasbourg-livro', 'pista:weber'],
-    diaryClue: {
-      id: 'prof:rota-trem',
-      kind: 'viagem',
-      title: 'Rota regional Freiburg ↔ Strasbourg',
-      detail: 'A linha direta leva 80 min até Strasbourg (Place de la Cathédrale), onde Henri espera notícias na Maison Kammerzell.',
-      place: 'Hauptbahnhof',
-      targetCity: 'strasbourg',
+/** Catálogo declarativo padrão de ações concretas de profissão em Freiburg. */
+export const DEFAULT_PROFESSION_CATALOG: ProfessionCatalog = {
+  actions: [
+    {
+      id: 'lukas-avaliar-mel',
+      kind: 'avaliar',
+      npcIds: ['lukas'],
+      city: 'freiburg',
+      title: 'Avaliar o preço do Waldhonig',
+      summary: 'Compara o lote de mel silvestre do Kornhaus com a referência da praça e revela margem real.',
+      jobs: ['mercador'],
+      skills: ['avaliar'],
+      notFlags: ['lukas:avaliou'],
+      nonBlockingNote: 'Qualquer jogador pode conversar e comprar ou levar amostra grátis com Lukas sem ser Mercador.',
+      npcReaction: 'Lukas reconhece seu olhar atento e admite que o lote silvestre tem margem para negociar.',
+      setFlags: ['lukas:avaliou'],
+      rememberTags: ['avaliou'],
+      affinityDelta: 1,
+      jobXp: 15,
+      offer: {
+        askingPrice: 320,
+        fairPrice: 260,
+        rare: true,
+        itemId: 'mel-floresta',
+      },
     },
-    npcNote: 'Compartilhou detalhes práticos da rota de trem entre Freiburg e Strasbourg.',
-    feedback: 'Rota regional traçada: pista de viagem para Strasbourg gravada no Diário.',
-  },
-  {
-    id: 'avaliar-preco-justo',
-    job: 'mercador',
-    minJobLevel: 1,
-    kind: 'avaliar',
-    title: 'Avaliar preço justo da banca',
-    description: 'Analisa qualidade artesanal e revela a faixa de preço justa do mercado.',
-    npcIds: ['klara', 'hanna', 'hug', 'weber', 'roux', 'camille'],
-    doneFlag: 'prof:avaliar-preco',
-    fairPriceCents: 240,
-    reward: { xp: 10, jobXp: 12 },
-    setFlags: ['pista:preco-justo'],
-    diaryClue: {
-      id: 'prof:preco-justo',
-      kind: 'fato',
-      title: 'Avaliação de preço justo (2,40 €)',
-      detail: 'Na Münstermarkt e nas bancas artesanais, produtos frescos custam em torno de 1,20 € a 2,40 € — acima disso cabe negociar.',
-      place: 'Münstermarkt',
+    {
+      id: 'lukas-negociar-mel',
+      kind: 'negociar',
+      npcIds: ['lukas'],
+      city: 'freiburg',
+      title: 'Negociar preço no Kornhaus',
+      summary: 'Aplica desconto persistente em centavos na banca do Lukas (ainda maior se já tiver avaliado o lote).',
+      jobs: ['mercador'],
+      skills: ['pechinchar'],
+      notFlags: ['lukas:desconto'],
+      nonBlockingNote: 'Também é possível conseguir desconto sendo cortês em alemão ou aceitar a amostra livre sem pagar.',
+      npcReaction: 'Lukas sorri, anota seu nome no caderno do Kornhaus e reduz o preço real do Waldhonig.',
+      setFlags: ['lukas:desconto'],
+      rememberTags: ['negociou'],
+      affinityDelta: 2,
+      jobXp: 15,
+      offer: {
+        askingPrice: 320,
+        fairPrice: 260,
+        discountCents: -60,
+        bonusIfFlag: 'lukas:avaliou',
+        bonusDiscountCents: -20,
+        itemId: 'mel-floresta',
+      },
     },
-    npcNote: 'Percebeu seu olhar atento para qualidade e preço justo.',
-    feedback: 'Preço justo revelado: 2,40 € para itens artesanais da praça (anotado no Diário).',
-  },
-  {
-    id: 'pechinchar-desconto',
-    job: 'mercador',
-    requiredSkill: 'pechinchar',
-    minJobLevel: 1,
-    kind: 'negociar',
-    title: 'Negociar desconto de mercado',
-    description: 'Usa a skill Pechinchar para obter desconto imediato na banca.',
-    npcIds: ['klara', 'hanna', 'hug', 'weber', 'roux', 'camille'],
-    doneFlag: 'prof:pechinchar',
-    discountCents: 30,
-    reward: { money: 30, xp: 8, jobXp: 12 },
-    setFlags: ['desconto:mercado'],
-    npcNote: 'Aceitou dar 0,30 € de desconto após uma negociação educada.',
-    feedback: 'Desconto aplicado: +0,30 € economizados na negociação.',
-  },
-  {
-    id: 'investigar-ingredientes',
-    job: 'gastronomo',
-    requiredSkill: 'ingredientes',
-    minJobLevel: 1,
-    kind: 'avaliar',
-    title: 'Anotar ingredientes e técnica local',
-    description: 'Identifica farinha, fermentação e temperos locais, registrando pista culinária.',
-    npcIds: ['hug', 'klara', 'hanna', 'roux'],
-    doneFlag: 'prof:ingredientes',
-    reward: { xp: 10, jobXp: 12 },
-    diaryClue: {
-      id: 'prof:ingredientes',
-      kind: 'pista',
-      title: 'Caderno de ingredientes da praça',
-      detail: 'Frau Hug usa soda leve (Lauge) nas Brezeln; Klara e Hanna trazem maçãs e mel da Floresta Negra; Madame Roux assa croissants alsacianos.',
-      place: 'Münsterplatz',
+    {
+      id: 'hanna-negociar-feira',
+      kind: 'negociar',
+      npcIds: ['hanna'],
+      city: 'freiburg',
+      title: 'Pechinchar na barraca da Hanna',
+      summary: 'Negocia diretamente na barraca da Münsterplatz e reduz o preço real do Schwarzwaldhonig em 0,50 €.',
+      jobs: ['mercador'],
+      skills: ['pechinchar'],
+      notFlags: ['hanna:desconto'],
+      nonBlockingNote: 'Cumprimentar Hanna com gentileza em alemão também conquista o mesmo desconto sem profissão.',
+      npcReaction: 'Hanna ri do bom humor, abaixa o preço de 2,50 € para 2,00 € e guarda seu desconto de freguês.',
+      setFlags: ['hanna:desconto'],
+      rememberTags: ['negociou'],
+      affinityDelta: 1,
+      jobXp: 10,
+      offer: {
+        askingPrice: 250,
+        fairPrice: 200,
+        discountCents: -50,
+        itemId: 'honig',
+      },
     },
-    npcNote: 'Trocou segredos sobre ingredientes frescos e modo de preparo.',
-    feedback: 'Pista culinária descoberta e anotada no Diário (+12 XP de Gastrônomo).',
-  },
-  {
-    id: 'fabricar-lanche-artesanal',
-    job: 'gastronomo',
-    minJobLevel: 1,
-    kind: 'fabricar',
-    title: 'Montar lanche artesanal da praça',
-    description: 'Combina pão local e frutas da feira em um kit de viagem com procedência.',
-    npcIds: ['hug', 'klara', 'hanna', 'roux'],
-    doneFlag: 'prof:lanche-artesanal',
-    craftedItem: {
-      id: 'lanche-artesanal',
-      source: 'Montado com ingredientes locais (Gastrônomo)',
-      utility: 'Restaura fôlego nas caminhadas e serve de presente para moradores.',
-      method: 'fabricacao',
+    {
+      id: 'jonas-investigar-versoes',
+      kind: 'investigar',
+      npcIds: ['jonas'],
+      city: 'freiburg',
+      title: 'Cruzar versões de Lena e Jonas',
+      summary: 'Compara o relato da Lena com o barco azul do Jonas e verifica a pista real do vento no Bächle.',
+      jobs: ['investigador'],
+      skills: ['versoes', 'contradicao'],
+      notFlags: ['jonas:contradicao-resolvida'],
+      nonBlockingNote: 'Ouvir o Jonas com calma em alemão também libera a pista do vento sem ser Investigador.',
+      npcReaction: 'Jonas fica aliviado ao ver você comparar os detalhes e destrava sua confiança na praça.',
+      setFlags: ['jonas:contradicao-resolvida'],
+      rememberTags: ['investigou'],
+      affinityDelta: 2,
+      jobXp: 15,
+      investigation: {
+        clueFlags: ['pista:jonas', 'devolvido', 'pista:vento_baechle'],
+        verifiedClue: 'pista:vento-confirmado',
+        unlockFlag: 'jonas:contradicao-resolvida',
+        finding: 'O barco do Jonas é azul e estava preso na margem; foi uma rajada de vento que soltou o barco vermelho da Lena.',
+      },
     },
-    reward: { xp: 12, jobXp: 15 },
-    npcNote: 'Ajudou a escolher os ingredientes para montar um lanche artesanal.',
-    feedback: 'Item fabricado: Lanche artesanal adicionado ao inventário com procedência.',
-  },
-  {
-    id: 'fabricar-barco-oficina',
-    job: 'viajante',
-    minJobLevel: 1,
-    kind: 'fabricar',
-    title: 'Entalhar talismã na oficina',
-    description: 'Aproveita aparas de pinho na oficina para fabricar um pequeno talismã de viagem.',
-    npcIds: ['opa', 'camille'],
-    doneFlag: 'prof:talisma-madeira',
-    craftedItem: {
-      id: 'talisma-madeira',
-      source: 'Entalhado na oficina artesanal',
-      utility: 'Lembrança autoral que abre conversas sobre artesanato em outras cidades.',
-      method: 'fabricacao',
+    {
+      id: 'weber-investigar-livro',
+      kind: 'investigar',
+      npcIds: ['weber'],
+      city: 'freiburg',
+      title: 'Cruzar pistas sobre a crônica da Alsácia',
+      summary: 'Conecta as referências do Kaufhaus e do acervo do Herr Weber para confirmar o contato de Henri em Strasbourg.',
+      jobs: ['investigador'],
+      skills: ['versoes', 'contradicao'],
+      notFlags: ['weber:pista-verificada'],
+      nonBlockingNote: 'Conversar normalmente com Herr Weber já entrega a carta e a pista para Strasbourg sem profissão.',
+      npcReaction: 'Herr Weber confirma a procedência do volume e acrescenta uma anotação direta para Henri na Maison Kammerzell.',
+      setFlags: ['weber:pista-verificada', 'weber:detalhes'],
+      rememberTags: ['investigador'],
+      affinityDelta: 2,
+      jobXp: 15,
+      extraReward: {
+        item: 'carta-weber',
+        provenance: {
+          city: 'freiburg',
+          npc: 'weber',
+          story: 'Investigação bibliográfica na Buchhandlung Weber sobre a crônica da Alsácia',
+          note: 'Anotação verificada abre conversa direta com Henri em Strasbourg.',
+        },
+      },
+      investigation: {
+        clueFlags: ['pista:klara-weber', 'pista:strasbourg-livro', 'pista:vento_baechle'],
+        verifiedClue: 'pista:strasbourg-livro',
+        unlockFlag: 'weber:pista-verificada',
+        finding: 'A edição rara sobre a ponte do Reno saiu dos arquivos de Freiburg e está reservada com Henri na Maison Kammerzell em Strasbourg.',
+      },
     },
-    reward: { xp: 12, jobXp: 14 },
-    npcNote: 'Emprestou a bancada e aprovou o acabamento do seu talismã.',
-    feedback: 'Item fabricado: Talismã de madeira adicionado ao inventário com procedência.',
-  },
-  {
-    id: 'cruzar-versoes-moradores',
-    job: 'investigador',
-    requiredSkill: 'versoes',
-    minJobLevel: 1,
-    kind: 'investigar',
-    title: 'Cruzar versões dos moradores',
-    description: 'Compara relatos sobre o Bächle e a encomenda alsaciana para gerar pista no diário.',
-    npcIds: ['lena', 'jonas', 'lukas', 'weber', 'henri', 'theo'],
-    doneFlag: 'prof:versoes',
-    reward: { xp: 12, jobXp: 14 },
-    setFlags: ['pista:versoes-cruzadas'],
-    diaryClue: {
-      id: 'prof:versoes',
-      kind: 'pista',
-      title: 'Versões cruzadas na praça',
-      detail: 'Jonas jura que foi o vento no Bächle; Lukas confirma a correnteza forte; Herr Weber procura um livro enviado por engano a Strasbourg.',
-      place: 'Münsterplatz',
-      targetCity: 'strasbourg',
+    {
+      id: 'opa-fabricar-vela',
+      kind: 'fabricar',
+      npcIds: ['opa'],
+      city: 'freiburg',
+      title: 'Fabricar vela reserva na bancada do Opa',
+      summary: 'Monta uma vela reserva artesanal de madeira usando as ferramentas e sobras de pinho da oficina.',
+      jobs: ['gastronomo', 'viajante'],
+      skills: ['ingredientes', 'receita'],
+      notFlags: ['opa:fabricou'],
+      nonBlockingNote: 'Qualquer jogador pode encomendar a vela reserva em alemão com o Opa sem precisar de profissão.',
+      npcReaction: 'Opa Schreiner aprova o acabamento da peça e entrega a vela reserva pronta para o Bächle.',
+      setFlags: ['opa:fabricou', 'opa:receita'],
+      rememberTags: ['artesao'],
+      affinityDelta: 2,
+      jobXp: 15,
+      craft: {
+        inputGroups: [],
+        outputItem: 'vela-madeira',
+        outputQty: 1,
+        provenance: {
+          city: 'freiburg',
+          npc: 'opa',
+          story: 'Fabricada na bancada da oficina do Opa Schreiner atrás do Münster',
+          note: 'Vela reserva de madeira de pinho para reparar ou reforçar o Schiffle da Lena.',
+        },
+      },
     },
-    npcNote: 'Deu um depoimento detalhado que ajudou a cruzar as versões.',
-    feedback: 'Pista investigativa descoberta e registrada no Diário.',
-  },
-  {
-    id: 'detectar-contradicao-encomenda',
-    job: 'investigador',
-    requiredSkill: 'contradicao',
-    minJobLevel: 2,
-    kind: 'investigar',
-    title: 'Apontar contradição nos recibos',
-    description: 'Usa Percepção de Contradição para confirmar o destino exato do pacote em Strasbourg.',
-    npcIds: ['weber', 'lukas', 'henri'],
-    doneFlag: 'prof:contradicao',
-    craftedItem: {
-      id: 'recibo-anotado',
-      source: 'Investigação de contradição nos registros',
-      utility: 'Comprova o endereço da livraria de Monsieur Henri em Strasbourg.',
-      method: 'descoberta',
+    {
+      id: 'gastronomo-fabricar-pao-mel',
+      kind: 'fabricar',
+      npcIds: ['hug', 'hanna', 'lukas', 'opa'],
+      city: 'freiburg',
+      title: 'Fabricar Honigbrot (pão temperado com mel)',
+      summary: 'Combina um pão da padaria com mel da Floresta Negra em um lanche artesanal com procedência.',
+      jobs: ['gastronomo', 'viajante'],
+      skills: ['ingredientes', 'receita'],
+      nonBlockingNote: 'Receita opcional de ofício; nenhum diálogo ou viagem exige Honigbrot.',
+      npcReaction: 'O aroma do pão quente com mel da Floresta Negra chama atenção pela praça.',
+      setFlags: ['receita:pao-mel'],
+      rememberTags: ['cozinhou'],
+      affinityDelta: 1,
+      jobXp: 15,
+      craft: {
+        inputGroups: [
+          { label: 'pão da padaria (Brezel ou Laugenstange)', anyOf: ['brezel', 'laugenstange'], qty: 1 },
+          { label: 'mel da região (Schwarzwaldhonig ou Waldhonig)', anyOf: ['honig', 'mel-floresta'], qty: 1 },
+        ],
+        outputItem: 'pao-mel',
+        outputQty: 1,
+        provenance: {
+          city: 'freiburg',
+          story: 'Receita artesanal preparada na Münsterplatz com pão local e mel da Floresta Negra',
+          note: 'Produzido sem grind combinando ingredientes obtidos livremente na praça.',
+        },
+      },
     },
-    reward: { xp: 18, jobXp: 16 },
-    setFlags: ['pista:strasbourg-livro', 'pista:weber', 'pista:recibo-henri'],
-    diaryClue: {
-      id: 'prof:contradicao',
-      kind: 'viagem',
-      title: 'Contradição resolvida: livraria em Strasbourg',
-      detail: 'O recibo do frete mostra que a edição rara foi entregue na Maison Kammerzell, para Henri.',
-      place: 'Maison Kammerzell',
-      targetCity: 'strasbourg',
-    },
-    npcNote: 'Ficou impressionado com a leitura minuciosa das contradições.',
-    feedback: 'Contradição resolvida: recibo anotado no inventário e pista de Strasbourg no Diário.',
-  },
-]
+  ],
+}
 
+function hasJobOrSkill(hero: Hero, action: ProfessionActionDef): boolean {
+  if (action.jobs.includes(hero.job)) return true
+  return action.skills.some(skill => hero.skills.includes(skill))
+}
+
+function resolveCraftInputs(
+  hero: Hero,
+  groups: readonly CraftInputGroup[] | undefined,
+): { ok: true; chosen: Record<string, number> } | { ok: false; missing: string[] } {
+  const chosen: Record<string, number> = {}
+  const missing: string[] = []
+  for (const group of groups ?? []) {
+    const need = group.qty ?? 1
+    const match = group.anyOf.find(id => (hero.items[id] ?? 0) - (chosen[id] ?? 0) >= need)
+    if (!match) missing.push(group.label)
+    else chosen[match] = (chosen[match] ?? 0) + need
+  }
+  if (missing.length > 0) return { ok: false, missing }
+  return { ok: true, chosen }
+}
+
+function ensureFlag(flags: string[], f: string) {
+  if (f && !flags.includes(f)) flags.push(f)
+}
+
+function normalizeClueFlag(clue: string): string {
+  return clue.startsWith('pista:') ? clue : `pista:${clue}`
+}
+
+/**
+ * Lista ações concretas de profissão disponíveis junto a `npcId`.
+ * Nunca bloqueia o fluxo normal do NPC (`optional: true` sempre).
+ */
 export function availableProfessionActions(
   hero: Hero,
   npcId: string,
-  flags: readonly string[],
-  cityId?: string,
+  flags: readonly string[] = [],
+  catalog: ProfessionCatalog = DEFAULT_PROFESSION_CATALOG,
 ): AvailableProfessionAction[] {
   const out: AvailableProfessionAction[] = []
-  for (const action of PROFESSION_ACTIONS) {
-    if (!action.npcIds.includes(npcId)) continue
-    if (cityId && action.cityIds && !action.cityIds.includes(cityId)) continue
-    const done = flags.includes(`${action.doneFlag}:${npcId}`) || flags.includes(action.doneFlag)
-    const jobXp = hero.jobs[action.job] ?? 0
-    const hasJob = hero.job === action.job || hero.jobs[action.job] !== undefined
-    const lv = jobLevel(jobXp)
-    const meetsLevel = lv >= (action.minJobLevel ?? 1)
-    const meetsSkill = !action.requiredSkill || hero.skills.includes(action.requiredSkill)
-    const unlocked = hasJob && meetsLevel && meetsSkill
-    const jobLabel = PROFESSION_GUIDE[action.job]?.label ?? action.job
-    let reason: string | undefined
-    if (!hasJob) reason = `Requer profissão ${jobLabel}`
-    else if (!meetsSkill) reason = `Requer skill de ${jobLabel} (${action.requiredSkill})`
-    else if (!meetsLevel) reason = `Requer ${jobLabel} nv. ${action.minJobLevel}`
-    out.push({ action, unlocked, done, reason })
+  for (const action of catalog.actions) {
+    if (!action.npcIds.includes('*') && !action.npcIds.includes(npcId)) continue
+    if (action.notFlags?.some(f => flags.includes(f))) continue
+    if (action.ifFlags?.some(f => !hasFlag(flags, f))) continue
+
+    const jobOk = hasJobOrSkill(hero, action)
+    if (!jobOk) {
+      out.push({
+        action,
+        unlocked: false,
+        lockedReason: `Requer profissão (${action.jobs.join(' / ')}) ou skill (${action.skills.join(' / ')}). ${action.nonBlockingNote}`,
+        optional: true,
+      })
+      continue
+    }
+
+    if (action.kind === 'fabricar' && action.craft?.inputGroups?.length) {
+      const check = resolveCraftInputs(hero, action.craft.inputGroups)
+      if (!check.ok) {
+        out.push({
+          action,
+          unlocked: false,
+          lockedReason: `Faltam materiais: ${check.missing.join('; ')}. ${action.nonBlockingNote}`,
+          optional: true,
+        })
+        continue
+      }
+    }
+
+    out.push({ action, unlocked: true, optional: true })
   }
   return out
 }
 
-export function executeProfessionAction(
-  hero: Hero,
-  catalog: RpgCatalog,
-  actionId: string,
-  npcId: string,
-  flags: string[],
-  opts: { cityId?: string; now?: number } = {},
-): ProfessionActionResult {
-  const def = PROFESSION_ACTIONS.find(a => a.id === actionId)
-  if (!def || !def.npcIds.includes(npcId)) {
-    return { ok: false, actionId, npcId, feedback: 'Ação de profissão indisponível com este morador.', setFlags: [], events: [] }
-  }
-  const avail = availableProfessionActions(hero, npcId, flags, opts.cityId).find(a => a.action.id === actionId)
-  if (!avail?.unlocked) {
-    return { ok: false, actionId, npcId, kind: def.kind, feedback: avail?.reason ?? 'Profissão ou habilidade necessária ainda não destravada.', setFlags: [], events: [] }
-  }
-  const scopedFlag = `${def.doneFlag}:${npcId}`
-  if (avail.done) {
+/**
+ * Executa uma ação concreta de profissão (`avaliar`, `negociar`, `investigar` ou `fabricar`),
+ * retornando consequências declarativas, procedência autobiográfica e aplicando efeitos reais no estado.
+ */
+export function executeProfessionAction(actionId: string, ctx: ProfessionActionContext): ProfessionActionResult {
+  const catalog = ctx.catalog ?? DEFAULT_PROFESSION_CATALOG
+  const action = catalog.actions.find(a => a.id === actionId)
+  if (!action) {
     return {
-      ok: true,
+      ok: false,
       actionId,
-      npcId,
-      kind: def.kind,
-      alreadyDone: true,
-      fairPriceCents: def.fairPriceCents,
-      discountCents: def.discountCents,
-      craftedItemId: def.craftedItem?.id,
-      feedback: `Você já realizou "${def.title}" aqui.${def.fairPriceCents ? ` Preço justo de referência: ${fmtMoney(def.fairPriceCents)}.` : ''}`,
-      setFlags: [],
+      kind: 'avaliar',
+      npcId: ctx.npcId,
+      reason: `Ação de profissão desconhecida: ${actionId}`,
+      consequences: {},
+      npcReaction: '',
       events: [],
     }
   }
 
-  const events: RpgEvent[] = []
-  const setFlags: string[] = [scopedFlag, def.doneFlag, ...(def.setFlags ?? [])]
-  for (const f of setFlags) if (!flags.includes(f)) flags.push(f)
-
-  const cityId = opts.cityId ?? hero.city
-  const now = opts.now ?? 0
-
-  if (def.reward) {
-    const prevJob = hero.job
-    if (hero.jobs[def.job] !== undefined) hero.job = def.job
-    events.push(...applyReward(hero, def.reward, catalog))
-    hero.job = prevJob
+  if (!action.npcIds.includes('*') && !action.npcIds.includes(ctx.npcId)) {
+    return {
+      ok: false,
+      actionId,
+      kind: action.kind,
+      npcId: ctx.npcId,
+      reason: `A ação "${action.title}" não se aplica ao morador ${ctx.npcId}.`,
+      consequences: {},
+      npcReaction: '',
+      events: [],
+    }
   }
 
-  if (def.craftedItem) {
-    events.push(...applyReward(hero, {
-      item: def.craftedItem.id,
-      provenance: {
-        source: def.craftedItem.source,
-        cityId,
-        npcId,
-        method: def.craftedItem.method,
-        utility: def.craftedItem.utility,
-        obtainedAt: now,
-      },
-    }, catalog))
-    recordItemProvenance(hero, {
-      itemId: def.craftedItem.id,
-      source: def.craftedItem.source,
-      cityId,
-      npcId,
-      method: def.craftedItem.method,
-      utility: def.craftedItem.utility,
-      obtainedAt: now,
-    })
+  if (action.notFlags?.some(f => ctx.flags.includes(f))) {
+    return {
+      ok: false,
+      actionId,
+      kind: action.kind,
+      npcId: ctx.npcId,
+      reason: `A ação "${action.title}" já foi realizada.`,
+      consequences: {},
+      npcReaction: '',
+      events: [],
+    }
+  }
+
+  if (action.ifFlags?.some(f => !hasFlag(ctx.flags, f))) {
+    return {
+      ok: false,
+      actionId,
+      kind: action.kind,
+      npcId: ctx.npcId,
+      reason: `Contexto ainda não disponível para "${action.title}".`,
+      consequences: {},
+      npcReaction: '',
+      events: [],
+    }
+  }
+
+  if (!hasJobOrSkill(ctx.hero, action)) {
+    return {
+      ok: false,
+      actionId,
+      kind: action.kind,
+      npcId: ctx.npcId,
+      reason: `Requer profissão (${action.jobs.join(' / ')}) ou skill (${action.skills.join(' / ')}).`,
+      consequences: {},
+      npcReaction: '',
+      events: [],
+    }
+  }
+
+  const shouldApply = ctx.apply !== false
+  const rpgCat = ctx.rpg ?? EMPTY_RPG
+  const setFlags = [...(action.setFlags ?? [])]
+  const rememberTags = [...(action.rememberTags ?? [])]
+  const clues: string[] = []
+  const provenanceEntries: Array<{ itemId: string; entry: ItemProvenance }> = []
+  const events: RpgEvent[] = []
+
+  let priceDelta: number | undefined
+  let appraisal: AppraisalResult | undefined
+  let effectivePrice: number | undefined
+  let verifiedClue: ProfessionActionResult['verifiedClue']
+  let crafted: ProfessionActionResult['crafted']
+  let reward: Reward | undefined = action.jobXp ? { jobXp: action.jobXp } : undefined
+
+  if (action.kind === 'avaliar' && action.offer) {
+    const { askingPrice, fairPrice, rare = false } = action.offer
+    const marginCents = askingPrice - fairPrice
+    const hasMargin = marginCents > 0
+    const verdict = hasMargin
+      ? `Preço justo estimado em ${fmtMoney(fairPrice)} (margem de ${fmtMoney(marginCents)} sobre ${fmtMoney(askingPrice)})${rare ? ' · lote raro' : ''}.`
+      : `Preço de ${fmtMoney(askingPrice)} está dentro do valor justo${rare ? ' para uma peça rara' : ''}.`
+    appraisal = { askingPrice, fairPrice, marginCents, hasMargin, rare, verdict }
+  }
+
+  if (action.kind === 'negociar' && action.offer) {
+    const baseDiscount = action.offer.discountCents ?? -40
+    const hasBonus = Boolean(action.offer.bonusIfFlag && ctx.flags.includes(action.offer.bonusIfFlag))
+    const totalDiscount = baseDiscount + (hasBonus ? (action.offer.bonusDiscountCents ?? 0) : 0)
+    priceDelta = totalDiscount
+    const currentDelta = ctx.npcMemory[ctx.npcId]?.priceDelta ?? 0
+    effectivePrice = Math.max(0, action.offer.askingPrice + currentDelta + totalDiscount)
+  }
+
+  if (action.kind === 'investigar' && action.investigation) {
+    const inv = action.investigation
+    const matchedFlags = inv.clueFlags.filter(f => ctx.flags.includes(f))
+    const clueFlag = normalizeClueFlag(inv.verifiedClue)
+    clues.push(clueFlag)
+    ensureFlag(setFlags, clueFlag)
+    ensureFlag(setFlags, inv.unlockFlag)
+    verifiedClue = {
+      clue: clueFlag,
+      unlockFlag: inv.unlockFlag,
+      finding: inv.finding,
+      matchedFlags,
+    }
+    if (action.extraReward) {
+      const alreadyHas = action.extraReward.item ? (ctx.hero.items[action.extraReward.item] ?? 0) > 0 : false
+      if (!alreadyHas) {
+        reward = { ...reward, ...action.extraReward }
+        if (action.extraReward.item && action.extraReward.provenance) {
+          provenanceEntries.push({ itemId: action.extraReward.item, entry: { ...action.extraReward.provenance } })
+        }
+      }
+    }
+  }
+
+  if (action.kind === 'fabricar' && action.craft) {
+    const craft = action.craft
+    const check = resolveCraftInputs(ctx.hero, craft.inputGroups)
+    if (!check.ok) {
+      return {
+        ok: false,
+        actionId,
+        kind: action.kind,
+        npcId: ctx.npcId,
+        reason: `Faltam materiais para fabricar: ${check.missing.join('; ')}.`,
+        consequences: {},
+        npcReaction: '',
+        events: [],
+      }
+    }
+    const qty = craft.outputQty ?? 1
+    const prov: ItemProvenance = {
+      ...craft.provenance,
+      city: craft.provenance.city || ctx.cityId || ctx.hero.city || 'freiburg',
+      npc: craft.provenance.npc ?? ctx.npcId,
+    }
+    crafted = { itemId: craft.outputItem, qty, consumed: check.chosen }
+    provenanceEntries.push({ itemId: craft.outputItem, entry: prov })
+
+    if (shouldApply) {
+      for (const [id, count] of Object.entries(check.chosen)) {
+        ctx.hero.items[id] = Math.max(0, (ctx.hero.items[id] ?? 0) - count)
+        if (ctx.hero.items[id] === 0) delete ctx.hero.items[id]
+      }
+      addItem(ctx.hero, craft.outputItem, qty, prov)
+      const itemLabel = rpgCat.items.find(i => i.id === craft.outputItem)?.name ?? craft.outputItem
+      events.push({ kind: 'item', text: `Fabricado: ${itemLabel}` })
+    }
+  }
+
+  const consequences: StoryletConsequence = {
+    npcId: ctx.npcId,
+    ...(setFlags.length ? { setFlags } : {}),
+    ...(typeof action.affinityDelta === 'number' ? { affinityDelta: action.affinityDelta } : {}),
+    ...(rememberTags.length ? { rememberTag: rememberTags } : {}),
+    ...(typeof priceDelta === 'number' ? { priceDelta } : {}),
+    ...(clues.length ? { clues } : {}),
+    ...(reward ? { reward } : {}),
+    log: action.npcReaction,
+  }
+
+  if (shouldApply) {
+    for (const f of setFlags) ensureFlag(ctx.flags, f)
+    const mem = (ctx.npcMemory[ctx.npcId] ??= emptyNpcMemory())
+    mem.interactions++
+    if (typeof action.affinityDelta === 'number') mem.affinity += action.affinityDelta
+    for (const tag of rememberTags) if (!mem.tags.includes(tag)) mem.tags.push(tag)
+    if (typeof priceDelta === 'number') mem.priceDelta += priceDelta
+    for (const clue of clues) {
+      if (!mem.clues.includes(clue)) mem.clues.push(clue)
+      ensureFlag(ctx.flags, normalizeClueFlag(clue))
+    }
+    if (reward) {
+      events.push(...applyReward(ctx.hero, reward, rpgCat))
+    }
   }
 
   return {
     ok: true,
-    actionId,
-    npcId,
-    kind: def.kind,
-    feedback: def.feedback,
-    fairPriceCents: def.fairPriceCents,
-    discountCents: def.discountCents,
-    craftedItemId: def.craftedItem?.id,
-    diaryClue: def.diaryClue,
-    setFlags,
-    npcNote: def.npcNote,
+    actionId: action.id,
+    kind: action.kind,
+    npcId: ctx.npcId,
+    consequences,
+    ...(reward ? { reward } : {}),
+    ...(provenanceEntries.length ? { provenance: provenanceEntries } : {}),
+    ...(appraisal ? { appraisal } : {}),
+    ...(typeof effectivePrice === 'number' ? { effectivePrice } : {}),
+    ...(verifiedClue ? { verifiedClue } : {}),
+    ...(crafted ? { crafted } : {}),
+    npcReaction: action.npcReaction,
     events,
   }
+}
+
+/** Resumo curto das ações concretas que cada profissão abre nos diálogos (usado na Ficha). */
+export const PROFESSION_GUIDE: Record<string, { label: string; actionsSummary: string }> = {
+  viajante: {
+    label: 'Viajante',
+    actionsSummary: 'Orienta o mapa e fabrica vela reserva na oficina do Opa ou Honigbrot (pão com mel).',
+  },
+  gastronomo: {
+    label: 'Gastrônomo',
+    actionsSummary: 'Investiga ingredientes locais e fabrica vela reserva artesanal ou Honigbrot com procedência.',
+  },
+  mercador: {
+    label: 'Mercador',
+    actionsSummary: 'Avalia o preço justo do mel no Kornhaus e negocia descontos reais persistentes na feira.',
+  },
+  investigador: {
+    label: 'Investigador',
+    actionsSummary: 'Cruza versões entre moradores (Lena/Jonas e Klara/Weber) para verificar pistas no Diário.',
+  },
 }

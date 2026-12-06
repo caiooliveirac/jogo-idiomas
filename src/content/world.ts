@@ -22,7 +22,7 @@ export const world: WorldDef = {
           id: 'freiburg-strasbourg-livro-weber',
           from: 'freiburg',
           to: 'strasbourg',
-          clueFlags: ['pista:strasbourg-livro', 'pista:weber-strasbourg', 'prof:rota-trem', 'prof:contradicao'],
+          clueFlags: ['pista:strasbourg-livro', 'pista:weber-strasbourg', 'pista:weber'],
           titulo: 'Pista do Herr Weber',
           motivo: 'Pista do Herr Weber: livro raro com Henri na Maison Kammerzell',
           destinoLocal: 'Bouquiniste Henri · Maison Kammerzell',

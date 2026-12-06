@@ -36,6 +36,8 @@ const INTEREST_PT: Record<string, string> = {
   'gastronomia-local': 'Gastronomia',
   cotidiano: 'Cotidiano',
   artesanato: 'Artesanato',
+  oficina: 'Oficina',
+  arquitetura: 'Arquitetura',
   comercio: 'Comércio',
   feira: 'Feira',
   investigacao: 'Investigação',

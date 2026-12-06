@@ -1,6 +1,8 @@
 // Desafios pedagógicos versionados e previsão da aventura de Freiburg (só dados).
 // Mesma cena e mesmos nós em A1/A2/B1: só suporte e complexidade mudam em `porNivel`.
 import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/pedagogia.ts'
+import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
+import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 
 export const DESAFIO_BARCO: ChallengeDef = {
   // ID estável da proposta original; sem mp3 do barco a modalidade entregue é textual.
@@ -148,3 +150,33 @@ export const DESAFIO_ROUX: ChallengeDef = {
   vocabAlvo: ['bonjour', 'le croissant', 'merci', 's’il vous plaît'],
   interesse: { id: 'interesse:viagem-frances', titulo: 'Viagem de trem e padaria francesa', detalhe: 'Estrear o francês na banca da Madame Roux.' },
 }
+
+// Catálogo completo de desafios e opções simultâneas em Freiburg (regras 1 e 2: >= 7 opções sem história linear).
+// `DESAFIOS_FREIBURG` acima permanece intacto (2 desafios base do MVP) para total retrocompatibilidade.
+export const DESAFIOS_FREIBURG_JSON: ChallengeDef[] = [
+  ...(freiburgStorylets.challenges as ChallengeDef[]),
+  ...(freiburgMundo.challenges as ChallengeDef[]),
+]
+
+export const DESAFIOS_FREIBURG_COMPLETO: ChallengeDef[] = [
+  ...DESAFIOS_FREIBURG,
+  DESAFIO_CORRIDA,
+  ...DESAFIOS_FREIBURG_JSON,
+]
+
+export const QUESTS_FREIBURG: QuestDef[] = [
+  QUEST_FREIBURG,
+  ...DESAFIOS_FREIBURG_JSON.map((ch): QuestDef => ({
+    id: ch.contexto.quest,
+    v: CHALLENGE_SCHEMA,
+    city: 'freiburg',
+    lang: ch.lang,
+    titulo: ch.titulo,
+    resumo: ch.interesse?.detalhe ?? ch.mecanismo,
+    interesses: ch.interesse ? [ch.interesse.id] : ['freiburg'],
+    desafios: [ch],
+    oportunidades: {},
+    nivelSugerido: 'A1',
+    bloqueadaPorNivel: false,
+  })),
+]

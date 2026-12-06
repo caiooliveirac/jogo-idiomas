@@ -3,7 +3,7 @@
 import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
-import { applyReward, gainStat, gainXp, normalizeHero, recordItemProvenance, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
+import { applyReward, fmtMoney, gainStat, gainXp, normalizeHero, recordItemProvenance, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
 import { clipId } from './clip.ts'
 import {
   cloneVocabStore, emptyVocabStore, lexToVocab, lookup, normalizeVocabStore, vocabKey,
@@ -19,7 +19,7 @@ import {
 } from './storylets.ts'
 import { addDiaryEntry, normalizeDiary, type DiaryStore } from './diario.ts'
 import { askNpc, parseKnowledgeBase, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
-import { executeProfessionAction, type ProfessionActionResult } from './profissoes.ts'
+import { DEFAULT_PROFESSION_CATALOG, executeProfessionAction, type ProfessionActionResult } from './profissoes.ts'
 import rawKnowledge from '../content/data/conhecimento.json' with { type: 'json' }
 
 export const CANONICAL_KNOWLEDGE: KnowledgeBase = parseKnowledgeBase(rawKnowledge)
@@ -155,10 +155,13 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
   for (const e of diary.entries) {
     if (e.targetCity === city.id && e.id.startsWith('pista:') && !flags.includes(e.id)) flags.push(e.id)
-    if (city.id === 'strasbourg' && (e.id === 'pista:weber-strasbourg' || e.id === 'prof:rota-trem' || e.id === 'prof:contradicao')) {
+    if (city.id === 'strasbourg' && (e.id === 'pista:weber-strasbourg' || e.id === 'pista:strasbourg-livro')) {
       if (!flags.includes('pista:strasbourg-livro')) flags.push('pista:strasbourg-livro')
       if (!flags.includes('pista:weber')) flags.push('pista:weber')
     }
+  }
+  if (city.id === 'strasbourg' && flags.includes('pista:strasbourg-livro') && !flags.includes('pista:weber')) {
+    flags.push('pista:weber')
   }
   if (memory.lenaAmiga && !flags.includes('amiga')) flags.push('amiga')
   const completedStorylets = savedCity ? [...savedCity.completedStorylets] : []
@@ -401,10 +404,30 @@ function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string | null)
         city: g.city.id,
         kind: 'viagem',
         title: 'Pista do Herr Weber: livro raro em Strasbourg',
-        detail: 'Levar a carta do Herr Weber para Henri na Maison Kammerzell em Strasbourg (trem pelo Hauptbahnhof).',
+        detail: 'Levar a carta de recomendação do Herr Weber para o livreiro Henri na Maison Kammerzell em Strasbourg (trem pelo Hauptbahnhof).',
         npcId: npcId ?? 'weber',
         place: 'Maison Kammerzell',
         targetCity: 'strasbourg',
+      }, now)
+    } else if (clueId === 'pista:klara-weber') {
+      s.diary = addDiaryEntry(s.diary, {
+        id: clueId,
+        city: g.city.id,
+        kind: 'pista',
+        title: 'Pista da Klara: crônica rara na Buchhandlung Weber',
+        detail: 'Klara contou que Herr Weber procura uma crônica rara da Alsácia na Buchhandlung Weber.',
+        npcId: 'weber',
+        place: 'Buchhandlung Weber',
+      }, now)
+    } else if (clueId === 'pista:kornhaus-lukas') {
+      s.diary = addDiaryEntry(s.diary, {
+        id: clueId,
+        city: g.city.id,
+        kind: 'pista',
+        title: 'Pista da Klara: mel silvestre no Kornhaus',
+        detail: 'Klara indicou Lukas no Kornhaus para conhecer mel silvestre e especiarias da praça.',
+        npcId: 'lukas',
+        place: 'Kornhaus',
       }, now)
     } else if (clueId === 'pista:freiburg-recado-henri' || clueId === 'pista:freiburg-trem-camille' || clueId === 'pista:freiburg-musica-alsacia') {
       s.diary = addDiaryEntry(s.diary, {
@@ -479,12 +502,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     return {
       ...r,
       provenance: {
-        source: effectiveCost > 0 ? `Compra com ${npcName}` : `Recebido de ${npcName}`,
-        cityId: g.city.id,
-        ...(npcId ? { npcId } : {}),
-        method: effectiveCost > 0 ? 'compra' : 'recompensa',
-        utility: itemDef?.utility ?? 'Item obtido na aventura.',
-        obtainedAt: clock(s),
+        city: g.city.id,
+        ...(npcId ? { npc: npcId } : {}),
+        story: effectiveCost > 0 ? `Compra com ${npcName}` : `Recebido de ${npcName}`,
+        ...(itemDef?.utility ? { note: itemDef.utility } : {}),
       },
     }
   }
@@ -563,12 +584,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
           item: itemId,
           jobXp: 5,
           provenance: {
-            source: free ? 'Presente da Frau Hug por ajudar a Lena' : 'Compra na Bäckerei Hug',
-            cityId: g.city.id,
-            npcId: 'hug',
-            method: free ? 'recompensa' : 'compra',
-            utility: g.rpg.items.find(i => i.id === itemId)?.utility ?? 'Pão fresco da Bäckerei Hug.',
-            obtainedAt: clock(s),
+            city: g.city.id,
+            npc: 'hug',
+            story: free ? 'Cortesia da Frau Hug por ajudar a Lena' : 'Compra na Bäckerei Hug',
+            note: g.rpg.items.find(i => i.id === itemId)?.utility ?? 'Pão fresco da Bäckerei Hug.',
           },
         })
       }
@@ -576,12 +595,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
         award(g, {
           item: 'tuete',
           provenance: {
-            source: 'Pedido de saquinho na Bäckerei Hug',
-            cityId: g.city.id,
-            npcId: 'hug',
-            method: 'recompensa',
-            utility: 'Carrega pães frescos sem amassar durante o passeio.',
-            obtainedAt: clock(s),
+            city: g.city.id,
+            npc: 'hug',
+            story: 'Pedido de saquinho na Bäckerei Hug',
+            note: g.rpg.items.find(i => i.id === 'tuete')?.utility ?? 'Embalagem prática para pães frescos.',
           },
         })
       }
@@ -822,28 +839,39 @@ export function askNpcOutOfQuest(
 export function triggerProfessionAction(g: Game, actionId: string, npcId: string): ProfessionActionResult {
   const s = g.state
   const now = clock(s)
-  const res = executeProfessionAction(s.hero, g.rpg, actionId, npcId, s.flags, {
+  const res = executeProfessionAction(actionId, {
+    hero: s.hero,
+    npcId,
     cityId: g.city.id,
-    now,
+    flags: s.flags,
+    npcMemory: s.npcMemory,
+    rpg: g.rpg,
   })
   if (res.events.length) push(g, res.events)
-  if (res.ok && !res.alreadyDone) {
-    const mem = s.npcMemory[npcId] ??= emptyNpcMemory()
-    mem.interactions++
-    mem.affinity += 1
-    if (res.discountCents) mem.priceDelta -= res.discountCents
-    if (res.kind && !mem.tags.includes(`prof:${res.kind}`)) mem.tags.push(`prof:${res.kind}`)
-    if (res.diaryClue) {
-      if (!mem.clues.includes(res.diaryClue.id)) mem.clues.push(res.diaryClue.id)
+  if (res.ok) {
+    const actionDef = DEFAULT_PROFESSION_CATALOG.actions.find(a => a.id === actionId)
+    if (res.verifiedClue) {
+      const isStrasbourgLead = res.verifiedClue.clue === 'pista:strasbourg-livro'
       s.diary = addDiaryEntry(s.diary, {
-        id: res.diaryClue.id,
+        id: res.verifiedClue.clue,
         city: g.city.id,
-        kind: res.diaryClue.kind,
-        title: res.diaryClue.title,
-        detail: res.diaryClue.detail,
+        kind: isStrasbourgLead ? 'viagem' : 'pista',
+        title: isStrasbourgLead
+          ? 'Pista verificada: crônica da Alsácia em Strasbourg'
+          : (actionDef?.title ?? 'Pista verificada na praça'),
+        detail: res.verifiedClue.finding,
         npcId,
-        ...(res.diaryClue.place ? { place: res.diaryClue.place } : {}),
-        ...(res.diaryClue.targetCity ? { targetCity: res.diaryClue.targetCity } : {}),
+        ...(isStrasbourgLead ? { place: 'Maison Kammerzell', targetCity: 'strasbourg' } : {}),
+      }, now)
+    }
+    if (res.appraisal) {
+      s.diary = addDiaryEntry(s.diary, {
+        id: `prof:${actionId}`,
+        city: g.city.id,
+        kind: 'fato',
+        title: `Avaliação de preço justo (${fmtMoney(res.appraisal.fairPrice)})`,
+        detail: res.appraisal.verdict,
+        npcId,
       }, now)
     }
   }
@@ -1013,14 +1041,11 @@ function raceStep(g: Game, dt: number) {
     const reward = g.city.eventRewards?.[won ? 'regata_venceu' : 'regata_perdeu']
     award(g, reward)
     if (reward?.item === 'schiffle') {
-      recordItemProvenance(s.hero, {
-        itemId: 'schiffle',
-        source: won ? 'Prêmio da corrida no Bächle com a Lena' : 'Lembrança da corrida no Bächle com a Lena',
-        cityId: g.city.id,
-        npcId: 'lena',
-        method: 'recompensa',
-        utility: 'Barquinho de madeira entalhado pelo Opa Heinrich.',
-        obtainedAt: clock(s),
+      recordItemProvenance(s.hero, 'schiffle', {
+        city: g.city.id,
+        npc: 'lena',
+        story: won ? 'Prêmio da corrida no Bächle com a Lena' : 'Lembrança da corrida no Bächle com a Lena',
+        note: g.rpg.items.find(i => i.id === 'schiffle')?.utility ?? 'Barquinho artesanal feito pelo Opa Schreiner.',
       })
     }
     s.stats.raceTime = s.t - r.start

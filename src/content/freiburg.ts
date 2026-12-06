@@ -326,7 +326,5 @@ const freiburgBase: CityContent = {
   challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA],
 }
 
-export const freiburg: CityContent = loadStoryletPack(
-  loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson),
-  freiburgMundo as StoryletPackJson,
-)
+const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStorylets as StoryletPackJson)
+export const freiburg: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)

@@ -8,18 +8,22 @@ export const STATS: StatId[] = ['escuta', 'fala', 'leitura', 'cultura', 'folego'
 
 export interface SkillDef { id: string; job: string; level: number; name: string; pt: string }
 export interface JobDef { id: string; name: string; pt: string; resumo?: string }
-export interface ItemDef { id: string; name: string; pt: string; kind: 'comida' | 'lembranca' | 'ferramenta' | 'bilhete'; utility?: string }
-
-export type ProvenanceMethod = 'compra' | 'recompensa' | 'fabricacao' | 'troca' | 'descoberta'
+export interface ItemDef {
+  id: string
+  name: string
+  pt: string
+  kind: 'comida' | 'lembranca' | 'ferramenta' | 'bilhete'
+  /** Utilidade prática real do item no mundo (abre diálogo, desconto, reparo ou orientação). */
+  utility?: string
+  /** Múltiplas rotas não-lineares para obter o item sem grind. */
+  routes?: string[]
+}
 
 export interface ItemProvenance {
-  itemId: string
-  source: string
-  cityId: string
-  npcId?: string
-  method: ProvenanceMethod
-  utility: string
-  obtainedAt: number
+  city: string
+  npc?: string
+  story: string
+  note?: string
 }
 
 export interface RpgCatalog { jobs: JobDef[]; skills: SkillDef[]; items: ItemDef[] }
@@ -35,8 +39,8 @@ export interface Hero {
   jobs: Record<string, number>
   skills: string[]
   items: Record<string, number>
-  /** Procedência e utilidade real de cada item obtido (autobiografia do inventário, regra 7). */
-  itemProvenance: Record<string, ItemProvenance>
+  /** Procedência autobiográfica por item (cidade, NPC, história e nota). Opcional para retrocompatibilidade. */
+  itemProvenance?: Record<string, ItemProvenance[]>
   collection: string[]
   friends: Record<string, number>
   city: string
@@ -46,11 +50,12 @@ export interface Reward {
   xp?: number
   money?: number
   item?: string
+  /** Procedência autobiográfica registrada quando `item` é entregue. */
+  provenance?: ItemProvenance
   collect?: string
   jobXp?: number
   friend?: string
   stat?: Partial<Record<StatId, number>>
-  provenance?: Omit<ItemProvenance, 'itemId' | 'obtainedAt'> & { obtainedAt?: number }
 }
 
 export interface RpgEvent { kind: 'xp' | 'level' | 'item' | 'collect' | 'money' | 'skill' | 'job' | 'friend' | 'stat'; text: string }
@@ -59,7 +64,7 @@ export function newHero(city = 'freiburg'): Hero {
   return {
     level: 1, xp: 0, money: 3000,
     stats: { escuta: 0, fala: 0, leitura: 0, cultura: 0, folego: 0 },
-    job: 'viajante', jobs: { viajante: 0 }, skills: [], items: {}, itemProvenance: {}, collection: [], friends: {}, city,
+    job: 'viajante', jobs: { viajante: 0 }, skills: [], items: {}, collection: [], friends: {}, city,
   }
 }
 
@@ -68,52 +73,55 @@ export const xpToNext = (level: number) => Math.round(60 * level ** 1.5)
 export const statLevel = (xp: number) => Math.floor(Math.sqrt(xp / 8)) + 1
 export const jobLevel = (xp: number) => Math.floor(Math.sqrt(xp / 15)) + 1
 
-const VALID_PROVENANCE_METHODS = new Set<ProvenanceMethod>(['compra', 'recompensa', 'fabricacao', 'troca', 'descoberta'])
-
-function normalizeItemProvenance(raw: unknown, fallbackCity: string): Record<string, ItemProvenance> {
-  const out: Record<string, ItemProvenance> = {}
-  if (!raw || typeof raw !== 'object') return out
-  for (const [id, v] of Object.entries(raw as Record<string, unknown>)) {
-    if (!id.trim() || !v || typeof v !== 'object') continue
-    const p = v as Partial<ItemProvenance>
-    const source = typeof p.source === 'string' ? p.source.trim() : ''
-    const utility = typeof p.utility === 'string' ? p.utility.trim() : ''
-    if (!source) continue
-    out[id] = {
-      itemId: id,
-      source,
-      cityId: typeof p.cityId === 'string' && p.cityId.trim() ? p.cityId.trim() : fallbackCity,
-      ...(typeof p.npcId === 'string' && p.npcId ? { npcId: p.npcId } : {}),
-      method: p.method && VALID_PROVENANCE_METHODS.has(p.method) ? p.method : 'descoberta',
-      utility: utility || 'Lembrança e registro da jornada.',
-      obtainedAt: Math.max(0, Number(p.obtainedAt) || 0),
-    }
-  }
-  return out
+function normalizeProvenanceEntry(raw: unknown): ItemProvenance | null {
+  if (!raw || typeof raw !== 'object') return null
+  const o = raw as Partial<ItemProvenance>
+  const city = typeof o.city === 'string' ? o.city.trim() : ''
+  const story = typeof o.story === 'string' ? o.story.trim() : ''
+  if (!city || !story) return null
+  const npc = typeof o.npc === 'string' && o.npc.trim() ? o.npc.trim() : undefined
+  const note = typeof o.note === 'string' && o.note.trim() ? o.note.trim() : undefined
+  return { city, ...(npc ? { npc } : {}), story, ...(note ? { note } : {}) }
 }
 
-/** Garante campos novos em heróis salvos por versões antigas. */
+function sameProvenance(a: ItemProvenance, b: ItemProvenance): boolean {
+  return a.city === b.city && a.story === b.story && (a.npc ?? '') === (b.npc ?? '') && (a.note ?? '') === (b.note ?? '')
+}
+
+function normalizeProvenanceMap(raw: unknown): Record<string, ItemProvenance[]> | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const out: Record<string, ItemProvenance[]> = {}
+  for (const [id, list] of Object.entries(raw as Record<string, unknown>)) {
+    const key = id.trim()
+    if (!key || !Array.isArray(list)) continue
+    const entries: ItemProvenance[] = []
+    for (const item of list) {
+      const norm = normalizeProvenanceEntry(item)
+      if (norm && !entries.some(e => sameProvenance(e, norm))) entries.push(norm)
+    }
+    if (entries.length) out[key] = entries
+  }
+  return Object.keys(out).length ? out : undefined
+}
+
+/** Garante campos novos em heróis salvos por versões antigas, preservando procedência quando existir. */
 export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): Hero {
   const base = newHero(city)
   if (!h) return base
-  const resolvedCity = typeof h.city === 'string' && h.city ? h.city : city
-  return {
+  const itemProvenance = normalizeProvenanceMap(h.itemProvenance)
+  const out: Hero = {
     ...base,
     ...h,
-    city: resolvedCity,
     stats: { ...base.stats, ...h.stats },
     jobs: { ...base.jobs, ...h.jobs },
     items: { ...h.items },
-    itemProvenance: normalizeItemProvenance(h.itemProvenance, resolvedCity),
     friends: { ...h.friends },
     skills: [...(h.skills ?? [])],
     collection: [...(h.collection ?? [])],
   }
-}
-
-export function recordItemProvenance(h: Hero, prov: ItemProvenance) {
-  h.itemProvenance ??= {}
-  h.itemProvenance[prov.itemId] = { ...prov }
+  if (itemProvenance) out.itemProvenance = itemProvenance
+  else delete out.itemProvenance
+  return out
 }
 
 export function gainXp(h: Hero, n: number): RpgEvent[] {
@@ -169,26 +177,34 @@ export function setJob(h: Hero, job: string, cat: RpgCatalog): RpgEvent[] {
 
 export function canPay(h: Hero, cents: number) { return h.money >= cents }
 
-export function addItem(h: Hero, id: string, n = 1) { h.items[id] = (h.items[id] ?? 0) + n }
+export function recordItemProvenance(h: Hero, id: string, provenance: ItemProvenance): ItemProvenance | null {
+  const key = id.trim()
+  const entry = normalizeProvenanceEntry(provenance)
+  if (!key || !entry) return null
+  h.itemProvenance ??= {}
+  const list = (h.itemProvenance[key] ??= [])
+  if (!list.some(e => sameProvenance(e, entry))) list.push(entry)
+  return entry
+}
 
-export function applyReward(h: Hero, r: Reward, cat: RpgCatalog): RpgEvent[] {
+export function getItemProvenance(h: Hero, id: string): ItemProvenance[] {
+  return (h.itemProvenance?.[id] ?? []).map(e => ({ ...e }))
+}
+
+export function addItem(h: Hero, id: string, n = 1, provenance?: ItemProvenance) {
+  h.items[id] = (h.items[id] ?? 0) + n
+  if (provenance) recordItemProvenance(h, id, provenance)
+}
+
+export function applyReward(h: Hero, r: Reward, cat: RpgCatalog, fallbackProvenance?: Partial<ItemProvenance>): RpgEvent[] {
   const ev: RpgEvent[] = []
-  const itemDef = (id: string) => cat.items.find(i => i.id === id)
-  const name = (id: string) => itemDef(id)?.name ?? id
+  const name = (id: string) => cat.items.find(i => i.id === id)?.name ?? id
   if (r.money) { h.money += r.money; ev.push({ kind: 'money', text: `${r.money > 0 ? '+' : '−'}${fmtMoney(Math.abs(r.money))}` }) }
   if (r.item) {
-    addItem(h, r.item)
-    if (r.provenance) {
-      recordItemProvenance(h, {
-        itemId: r.item,
-        source: r.provenance.source,
-        cityId: r.provenance.cityId,
-        ...(r.provenance.npcId ? { npcId: r.provenance.npcId } : {}),
-        method: r.provenance.method,
-        utility: r.provenance.utility || itemDef(r.item)?.utility || 'Item obtido na aventura.',
-        obtainedAt: r.provenance.obtainedAt ?? 0,
-      })
-    }
+    const prov = r.provenance
+      ? { ...fallbackProvenance, ...r.provenance }
+      : (fallbackProvenance?.city && fallbackProvenance?.story ? fallbackProvenance as ItemProvenance : undefined)
+    addItem(h, r.item, 1, prov)
     ev.push({ kind: 'item', text: `Inventário: ${name(r.item)}` })
   }
   if (r.collect && !h.collection.includes(r.collect)) { h.collection.push(r.collect); ev.push({ kind: 'collect', text: `Coleção: ${name(r.collect)}` }) }
