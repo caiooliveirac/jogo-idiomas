@@ -41,6 +41,7 @@ export const ATALHOS_DIALOGO: readonly Atalho[] = [
   { tecla: 'R', acao: 'pedir para repetir', toque: '🔁' },
   { tecla: 'V', acao: 'pedir mais devagar', toque: '🐢' },
   { tecla: 'T', acao: 'ver a tradução das falas', toque: 'ver tradução' },
+  { tecla: 'Esc', acao: 'sair da conversa (andar ou tocar no chão também sai)', toque: '✕ ou 👋' },
 ]
 
 export type Aba = 'caderno' | 'carimbos' | AbaFicha

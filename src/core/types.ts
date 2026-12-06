@@ -167,7 +167,8 @@ export interface CityContent {
   /** Palavras acompanhadas (ouvida / entendida / dita), compartilhadas pelos níveis. */
   lexicon: Word[]
   /** Frases de apoio que o jogador pode dizer a qualquer momento no diálogo. */
-  helpers: { repeat: string; slow: string }
+  /** Frases de apoio; `bye`/`byePt` = despedida que encerra qualquer conversa (opcional). */
+  helpers: { repeat: string; slow: string; bye?: string; byePt?: string }
   /** Preço por item na padaria/loja, por nível, em centavos; o item vem da flag `item:X`. */
   shop?: Record<Level, Record<string, number>>
   /** Recompensas de eventos do mundo (não de escolhas). */
