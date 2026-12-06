@@ -1,14 +1,17 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ORDERS, orderById } from '../content/encomendas/index.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { freiburgInteriors } from '../content/interiores.ts'
 import { rpg } from '../content/rpg.ts'
-import { nearbyOrderPoint, type OrderDef, type OrderPoint, type OrderViewMode } from '../core/encomendas.ts'
-import { catchable, hint, newGame, nudge, objectivePos, setTarget, step } from '../core/game.ts'
+import { world } from '../content/world.ts'
+import { strasbourg } from '../content/strasbourg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { chooseOption, confirmReturn, inspectOption, startOrder, orderRewardFlags, nearbyOrderPoint, type OrderDef, type OrderPoint, type OrderViewMode } from '../core/encomendas.ts'
+import { activeChallenge, catchable, consultWord, hint, newGame, nudge, objectivePos, saveWordInGame, setTarget, step, useGloss } from '../core/game.ts'
 import {
   activeInterior,
   enterInterior,
@@ -19,6 +22,7 @@ import {
   interiorBounds,
   interiorLabels,
   isFixtureInspected,
+  markFixtureInspected,
   isInteriorBlocked,
   nearbyInteriorAction,
   nearbyPortal,
@@ -28,8 +32,12 @@ import {
 import { dist, isBlocked } from '../core/map.ts'
 import { SAVE_VERSION } from '../core/pedagogia.ts'
 import { createMinimap } from './minimapa.ts'
+import { createHud } from './hud.ts'
+import { stationPanel } from './trem.ts'
+import type { View } from '../render/scene.ts'
 import {
   createInteriorHost,
+  createInteriorController,
   renderInteriorBannerHtml,
   renderInteriorInspectHtml,
   type OpenInteriorInspectRequest,
@@ -195,6 +203,7 @@ describe('geometria, invariantes de pureza e ausência de hardcoding', () => {
       const src = readFileSync(join(process.cwd(), rel), 'utf8')
       expect(src).not.toContain('hug-padaria')
       expect(src).not.toContain('weber-alsacia')
+      expect(src).not.toMatch(/padaria-hug|antiquario-weber/)
     }
   })
 })
@@ -578,6 +587,8 @@ describe('prioridade de ações, isolamento de rua e minimapa interno (sem naveg
     const g = newGame(freiburg, freiburgMapa, 'A2', { now: 1000 }, rpg)
     const hugDef = findInterior(freiburgMapa, 'padaria-hug')!
     const fills: string[] = []
+    const stationTexts: string[] = []
+    let blockTouch = false
     let pointerHandler: ((e: { stopPropagation(): void; clientX: number; clientY: number }) => void) | null = null
 
     const ctxStub = {
@@ -593,7 +604,7 @@ describe('prioridade de ações, isolamento de rua e minimapa interno (sem naveg
       fill() { fills.push(String(this.fillStyle)) },
       stroke() {},
       arc() {},
-      fillText() {},
+      fillText(text: string) { stationTexts.push(text) },
     }
     const canvasStub = {
       width: 300,
@@ -607,20 +618,33 @@ describe('prioridade de ações, isolamento de rua e minimapa interno (sem naveg
 
     const draw = createMinimap(
       canvasStub as unknown as HTMLCanvasElement,
-      () => g,
+      () => blockTouch ? null : g,
       () => ({ x: 0, z: -1 }),
+      ORDERS.map(o => o.cluePoint.at),
     )
 
     // Na rua: usa cor do chão do mapa e desenha marcadores de portal
     draw(g)
     expect(fills).toContain(freiburgMapa.ground)
     expect(fills).toContain('#b8432f')
+    expect(stationTexts).toContain('🚉')
+    stationTexts.length = 0
 
     // Dentro da Bäckerei Hug: desenha piso do interior, móveis e porta de saída verde
     fills.length = 0
     g.state.player = { ...hugDef.portal.at }
     expect(enterInterior(g, hugDef.id)?.id).toBe('padaria-hug')
+    // Entre dois frames o desenho ainda é a rua: não usar sua transformação dentro da sala.
+    pointerHandler!({ stopPropagation() {}, clientX: 60, clientY: 60 })
+    expect(g.state.target).toBeNull()
     draw(g)
+    expect(stationTexts).toEqual([])
+    expect(fills).not.toContain(freiburgMapa.ground)
+    expect(fills).not.toContain('#b8432f')
+    blockTouch = true
+    pointerHandler!({ stopPropagation() {}, clientX: 60, clientY: 60 })
+    expect(g.state.target).toBeNull()
+    blockTouch = false
     const firstSolid = hugDef.fixtures.find(f => f.solid !== false)!
     expect(fills).toContain(hugDef.theme.floorColor)
     expect(fills).toContain(firstSolid.color ?? hugDef.theme.woodColor)
@@ -635,5 +659,205 @@ describe('prioridade de ações, isolamento de rua e minimapa interno (sem naveg
     expect(g.state.target!.x).toBeLessThanOrEqual(bounds.maxX)
     expect(g.state.target!.z).toBeGreaterThanOrEqual(bounds.minZ)
     expect(g.state.target!.z).toBeLessThanOrEqual(bounds.maxZ)
+  })
+})
+
+describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
+  it('encomendas reais e histórico interior coexistem em v1/v2/v3, viagem e Nova visita sem duplicar recompensa', () => {
+    const mem = loadSavedMemory(null, 1000)
+    const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 }, rpg)
+    const [bakery, antique] = freiburgInteriors
+    const hug = orderById('hug-padaria')!, weber = orderById('weber-alsacia')!
+    const variant = weber.variants[0]
+    enterInterior(g, bakery.id)
+    startOrder(g, hug, { variantId: hug.variants[0].id })
+    inspectOption(g, hug, hug.variants[0].correctOptionId)
+    expect(chooseOption(g, hug, hug.variants[0].correctOptionId, { audio: { muted: true } }).ok).toBe(true)
+    expect(confirmReturn(g, hug).ok).toBe(true)
+    markFixtureInspected(g, bakery.id, 'quadro-dia')
+    exitInterior(g)
+    enterInterior(g, antique.id)
+    startOrder(g, weber, { variantId: variant.id })
+    markFixtureInspected(g, antique.id, 'livro-registros')
+    const desk = antique.fixtures.find(f => f.interaction?.kind === 'order')!
+    g.state.player = { ...desk.interactAt! }
+    saveWordInGame(g, 'die Rheinbrücke', 'dialogo', 'Rhein', undefined, 'a ponte sobre o Reno')
+    captureMemory(mem, g)
+    mem.diary = { v: 1, entries: [{ id: 'registro-anterior' }] }
+
+    const serialized = serializeSavedMemory(mem)
+    for (const v of [1, 2, 3]) {
+      const loaded = loadSavedMemory(JSON.stringify({ ...JSON.parse(serialized), v }), 2000)
+      expect(loaded.v).toBe(3)
+      expect(loaded.orders).toEqual(mem.orders)
+      expect(loaded.interiors).toEqual(mem.interiors)
+      expect(loaded.hero).toEqual(mem.hero)
+      expect(loaded.diary).toEqual(mem.diary)
+      expect(Object.keys(loaded.vocab.entries)).toContain('de:rheinbrücke')
+    }
+
+    // A cidade seguinte conserva a visita de Freiburg e as duas encomendas sem compartilhar coordenadas.
+    const st = newGame(strasbourg, strasbourgMapa, 'B1', { ...mem, hero: { ...mem.hero!, city: 'strasbourg' }, now: 2000 }, rpg)
+    expect(st.state.interior).toBeNull()
+    inspectOption(st, weber, variant.correctOptionId)
+    expect(chooseOption(st, weber, variant.correctOptionId, { audio: { muted: true } }).ok).toBe(true)
+    captureMemory(mem, st)
+    expect(mem.interiors?.freiburg?.active?.id).toBe(antique.id)
+    const resumed = newGame(freiburg, freiburgMapa, 'B1', {
+      ...loadSavedMemory(serializeSavedMemory(mem), 3000), hero: { ...mem.hero!, city: 'freiburg' }, now: 3000,
+    }, rpg)
+    expect(resumed.state.interior?.id).toBe(antique.id)
+    expect(resumed.state.player).toEqual(desk.interactAt)
+    const modes: OrderViewMode[] = []
+    const inspected: OpenInteriorInspectRequest[] = []
+    const host = createInteriorHost({
+      getGame: () => resumed,
+      orders: ORDERS,
+      interiorCtrl: { open(req) { inspected.push(req) }, close() {} },
+      openOrder(order, _point, mode) {
+        expect(order.id).toBe(weber.id)
+        modes.push(mode!)
+        expect(confirmReturn(resumed, order).ok).toBe(true)
+      },
+      onPersist() {},
+    })
+    expect(executeInteriorAction(resumed, nearbyInteriorAction(resumed)!, host)).toBe(true)
+    expect(modes).toEqual(['return'])
+    const registry = antique.fixtures.find(f => f.id === 'livro-registros')!
+    resumed.state.player = { ...registry.interactAt! }
+    executeInteriorAction(resumed, nearbyInteriorAction(resumed)!, host)
+    expect(inspected[0].inspect.matchedVariant?.if).toBe('weber:entregue')
+    expect(inspected[0].alreadyInspected).toBe(true)
+    captureMemory(mem, resumed)
+    const snapshot = structuredClone(resumed.state.hero)
+    const fresh = resetCityVisit(mem, 'freiburg')
+    expect(fresh.orders).toEqual(mem.orders)
+    expect(fresh.hero).toEqual(snapshot)
+    expect(fresh.profile).toEqual(mem.profile)
+    expect(fresh.vocab).toEqual(mem.vocab)
+    expect(fresh.diary).toEqual(mem.diary)
+    expect(fresh.interiors?.freiburg).toEqual({ visited: [bakery.id, antique.id], inspected: ['padaria-hug:quadro-dia', 'antiquario-weber:livro-registros'] })
+    const replay = newGame(freiburg, freiburgMapa, 'B1', { ...fresh, now: 4000 }, rpg)
+    expect(replay.state.interior).toBeNull()
+    expect(replay.state.player).toEqual(freiburgMapa.anchors.start)
+    for (const flag of orderRewardFlags(ORDERS, replay.state.orders, 'freiburg')) expect(replay.state.flags).toContain(flag)
+    expect(confirmReturn(replay, hug).rewardGranted).toBe(false)
+    expect(confirmReturn(replay, weber).rewardGranted).toBe(false)
+    expect(replay.state.hero).toEqual(snapshot)
+  })
+
+  it('inspeção B1 tem glosa explícita e vocabulário único sem registrar auxílio na perseguição pausada da rua', () => {
+    const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 }, rpg)
+    // Começou a perseguição na praça e entrou no antiquário.
+    g.state.boat = 'fugindo'
+    const streetChallenge = activeChallenge(g)!
+    expect(streetChallenge).toBeDefined()
+    enterInterior(g, freiburgInteriors[1].id)
+    expect(activeChallenge(g)).toBeUndefined()
+
+    const fixture = freiburgInteriors[1].fixtures.find(f => f.id === 'vitrine-gravuras')!
+    if (fixture.interaction?.kind !== 'inspect') throw new Error('faltou inspeção')
+    const inspect = resolveInspectPayload(fixture.interaction.payload, g.state)
+    const word = inspect.vocab!.find(w => w.de === 'die Rheinbrücke')!
+    let reveal: () => void = () => {}
+    const vocabBtn = { dataset: { vocab: word.de }, onclick: () => {} }
+    const closeBtn = { focus() {}, onclick: () => {} }
+    const container = {
+      hidden: true, innerHTML: '',
+      querySelectorAll(sel: string) { return sel === '.vocab-alvo' ? [vocabBtn] : [closeBtn] },
+      querySelector(sel: string) {
+        return sel.includes('reveal-gloss') ? { addEventListener(_event: string, cb: () => void) { reveal = cb } } : closeBtn
+      },
+    }
+    const ctrl = createInteriorController({
+      container: container as unknown as HTMLElement,
+      onOpenVocab(req) {
+        consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, true, req.word.pt)
+        saveWordInGame(g, req.word.de, req.fonte, req.context, req.challengeId, req.word.pt)
+      },
+      onRevealGloss() { useGloss(g) },
+      onPersist() {},
+    })
+    ctrl.open({ interiorName: 'Antiquariat Weber', inspect, lang: 'de', gloss: 'ajuda', lexicon: freiburg.lexicon })
+    expect(container.innerHTML).toContain('Ver tradução (apoio)')
+    expect(container.innerHTML).toContain('interior-pt" hidden')
+    vocabBtn.onclick()
+    const entries = Object.values(g.state.vocab.entries).filter(e => e.termo === word.de)
+    expect(entries).toHaveLength(1)
+    expect(entries[0].pt).toBe(word.pt)
+    expect(entries[0].saved).toBe(true)
+    reveal(); reveal()
+    expect(g.state.stats.glossUsed).toBe(1)
+    expect(container.innerHTML).not.toContain('interior-pt" hidden')
+    expect(g.state.challengeAssists[streetChallenge.id]).toBeUndefined()
+    expect(g.state.evidence).toHaveLength(1)
+    expect(g.state.evidence[0].challengeId).toBe('vocab:de:rheinbrücke')
+    expect(g.state.evidence[0].assists).toContain('painel')
+    expect(g.state.profile.de.vocabulario.demonstrado).toBe(0)
+    ctrl.close()
+    expect(ctrl.isOpen()).toBe(false)
+    expect(container.hidden).toBe(true)
+  })
+
+  it('HUD e estação reais não projetam rótulos ou permitem ações da rua dentro dos interiores', () => {
+    class ElementStub {
+      hidden = false
+      textContent = ''
+      innerHTML = ''
+      className = ''
+      style = {}
+      children: ElementStub[] = []
+      dataset: Record<string, string> = {}
+      onclick: (() => void) | null = null
+      appendChild(child: ElementStub) { this.children.push(child) }
+      querySelector() { return null }
+      querySelectorAll() { return [] }
+    }
+    const elements = new Map<string, ElementStub>()
+    const get = (sel: string) => {
+      if (!elements.has(sel)) elements.set(sel, new ElementStub())
+      return elements.get(sel)!
+    }
+    vi.stubGlobal('document', { querySelector: get, createElement: () => new ElementStub() })
+    try {
+      const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+      const openedOrder = vi.fn()
+      const entered = vi.fn()
+      const action = vi.fn()
+      const travel = vi.fn()
+      const hud = createHud({ current: g }, () => ({}), {
+        choiceReasons: new Map(), bot: true, isBlocked: () => false, onPersist() {},
+        onOpenVocab() {}, onShowEvidence() {}, orders: ORDERS, onOpenOrder: openedOrder,
+        onEnterInterior: entered, onInteriorAction: action,
+      })
+      const view = { project: () => ({ x: 0, y: 0, visible: true }) } as unknown as View
+      const visible = () => get('#rotulos').children.filter(e => !e.hidden).map(e => e.textContent)
+      g.state.player = { ...orderById('weber-alsacia')!.cluePoint.at }
+      hud.update(g, view)
+      const streetLabels = visible()
+      expect(streetLabels).toContain('Lena')
+      expect(streetLabels.some(t => t.includes('Hauptbahnhof'))).toBe(true)
+      get('#acao').onclick!()
+      expect(openedOrder).toHaveBeenCalledTimes(1)
+      expect(entered).not.toHaveBeenCalled()
+
+      const def = freiburgInteriors[1]
+      g.state.player = { ...def.portal.at }
+      enterInterior(g, def.id)
+      get('#acao').onclick!() // HUD ainda desenhava a encomenda externa
+      expect(openedOrder).toHaveBeenCalledTimes(1)
+      g.state.atStation = 'freiburg' // até estado antigo de estação deve ser ignorado
+      stationPanel(g, world, travel, ORDERS)
+      expect(get('#estacao').hidden).toBe(true)
+      expect(travel).not.toHaveBeenCalled()
+      hud.update(g, view)
+      expect(visible().sort()).toEqual(interiorLabels(def, g.state.hugWork).map(l => l.text).sort())
+      expect(get('#corrida').hidden).toBe(true)
+      expect(get('#interior-banner').hidden).toBe(false)
+      exitInterior(g)
+      hud.update(g, view)
+      expect(visible().sort()).toEqual(streetLabels.sort())
+      expect(get('#interior-banner').hidden).toBe(true)
+    } finally { vi.unstubAllGlobals() }
   })
 })

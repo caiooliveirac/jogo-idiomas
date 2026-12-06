@@ -15,7 +15,7 @@ import {
   type Assist, type ChallengeDef, type CityProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
-  activeInterior, interiorMapData, interiorNpcPosition, matchesFlag, restoreInteriorSession,
+  activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, matchesFlag, restoreInteriorSession,
   type InteriorHistory, type InteriorSession, type SavedCityInteriors,
 } from './interiores.ts'
 
@@ -217,7 +217,7 @@ function challengeForEvent(g: Game, event: string): ChallengeDef | undefined {
 /** Desafio da interação em curso, inclusive a exploração entre conversa e captura. */
 export function activeChallenge(g: Game): ChallengeDef | undefined {
   return challengeForNode(g, g.state.node)
-    ?? (g.state.boat === 'fugindo' ? challengeForEvent(g, 'barco_pego') : undefined)
+    ?? (!g.state.interior && g.state.boat === 'fugindo' ? challengeForEvent(g, 'barco_pego') : undefined)
 }
 
 function recordAssist(g: Game, assist: Assist, challengeId = activeChallenge(g)?.id) {
@@ -511,7 +511,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     case 'fim': s.phase = 'fim'; break
     case 'fechar': break
   }
-  const npc = g.city.npcs.find(n => n.id === near)
+  const npc = !s.interior ? g.city.npcs.find(n => n.id === near) : undefined
   if (npc?.done && choice.effect) flag(s, npc.done)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
   if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
@@ -694,7 +694,14 @@ export function grab(g: Game) {
 
 export function setTarget(g: Game, p: Vec | null) {
   const s = g.state
-  if (s.phase === 'explorar' || s.phase === 'regata') { s.target = p; s.route = [] }
+  if (s.phase !== 'explorar' && s.phase !== 'regata') return
+  const interior = activeInterior(g)
+  if (interior && p) {
+    walkTo(g, interiorNavigationTarget(interior, p))
+    return
+  }
+  s.target = p
+  s.route = []
 }
 
 function activeCollisionMap(g: Game): MapData {

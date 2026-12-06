@@ -1,0 +1,137 @@
+// Exercita createView real: somente o backend WebGL, Canvas2D e a fronteira de carga
+// de GLTF são substituídos. Sem navegador, sem rasterização e sem rede.
+import { afterEach, expect, it, vi } from 'vitest'
+import * as THREE from 'three'
+import { freiburg } from '../content/freiburg.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { elenco } from '../content/elenco.ts'
+import { freiburgInteriors } from '../content/interiores.ts'
+import { ORDERS } from '../content/encomendas/index.ts'
+import { cityOrderProps } from '../core/encomendas.ts'
+import { newGame } from '../core/game.ts'
+import { enterInterior, exitInterior } from '../core/interiores.ts'
+import { createView } from './scene.ts'
+import type { Ator } from './modelo.ts'
+
+const loads = vi.hoisted(() => ({
+  actors: [] as { name: string; resolve: (actor: Ator) => void }[],
+  objects: [] as string[],
+  scene: null as THREE.Scene | null,
+}))
+vi.mock('three', async importOriginal => {
+  const three = await importOriginal<typeof THREE>()
+  return {
+    ...three,
+    TextureLoader: class { load() { return new three.Texture() } },
+    WebGLRenderer: class {
+      shadowMap = {}
+      capabilities = { getMaxAnisotropy: () => 1 }
+      setPixelRatio() {}
+      setSize() {}
+      render(scene: THREE.Scene) { scene.updateMatrixWorld(true); loads.scene = scene }
+    },
+  }
+})
+vi.mock('./modelo.ts', () => ({
+  ator: (name: string) => new Promise<Ator>(resolve => { loads.actors.push({ name, resolve }) }),
+  objeto: async (name: string) => { loads.objects.push(name); return null },
+  marco: async () => null,
+  casaNaVaga: async () => null,
+}))
+
+afterEach(() => { vi.unstubAllGlobals() })
+
+function fakeActor(name: string): Ator {
+  const root = new THREE.Group()
+  root.name = name
+  return {
+    root, atual: () => 'Idle', tem: () => true, clipes: () => [],
+    passo: () => 1.45, gesto: vi.fn(), update: vi.fn(),
+  }
+}
+
+it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; só monta interiores ao entrar', async () => {
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa))
+  view.draw(g, 1 / 30)
+  const scene = loads.scene!
+  const street = scene.getObjectByName('street-root')!
+  const [bakery, antique] = freiburgInteriors
+  const roots = () => scene.children.filter(o => o.name.startsWith('interior:'))
+  expect(roots()).toEqual([])
+  const residentIds = ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris'] as const
+  const models = residentIds.map(id => elenco[id].modelo)
+  expect(loads.actors.filter(a => models.includes(a.name as typeof models[number])).map(a => a.name).sort()).toEqual([...models].sort())
+  const actorCount = loads.actors.length
+  const objectCount = loads.objects.length
+  const residents = models.map(name => fakeActor(name))
+  for (const req of loads.actors) {
+    if (req.name !== elenco.joris.modelo) req.resolve(residents.find(a => a.root.name === req.name) ?? fakeActor(req.name))
+  }
+  await Promise.resolve()
+  view.draw(g, 1 / 30)
+  for (const r of residents.slice(0, -1)) {
+    expect(r.root.parent).toBe(street)
+    expect(r.update).toHaveBeenCalled()
+  }
+
+  g.state.player = { ...bakery.portal.at }
+  enterInterior(g, bakery.id)
+  view.draw(g, 1 / 30)
+  expect(roots().map(o => o.name)).toEqual([`interior:${bakery.id}`])
+  expect(street.visible).toBe(false)
+  expect(loads.actors.slice(actorCount).map(a => a.name)).toEqual([elenco.hug.modelo])
+  expect(loads.objects.slice(objectCount)).toEqual(['hug_brezel', 'baker_basket'])
+
+  // O carregamento da ronda acaba quando o jogador já está em outro espaço.
+  const joris = residents.at(-1)!
+  loads.actors.find(a => a.name === elenco.joris.modelo)!.resolve(joris)
+  loads.actors.at(-1)!.resolve(fakeActor('hug-interna'))
+  await Promise.resolve()
+  expect(joris.root.parent).toBe(street)
+
+  const before = residents.map(r => ({ pos: r.root.position.clone(), updates: vi.mocked(r.update).mock.calls.length }))
+  for (let i = 0; i < 90; i++) {
+    g.state.t += 1 / 30
+    view.draw(g, 1 / 30)
+  }
+  for (const [i, r] of residents.entries()) {
+    expect(r.root.parent).toBe(street)
+    expect(r.root.position).toEqual(before[i].pos)
+    expect(r.update).toHaveBeenCalledTimes(before[i].updates)
+  }
+  const loadedBakery = roots()[0]
+  const meshesBefore = loadedBakery.children.length
+  exitInterior(g)
+  view.draw(g, 1 / 30)
+  expect(street.visible).toBe(true)
+  expect(joris.update).toHaveBeenCalled()
+  const oldJoris = joris.root.position.clone()
+  g.state.t += 15
+  view.draw(g, 1 / 30)
+  expect(joris.root.position.distanceTo(oldJoris)).toBeGreaterThan(0.1)
+
+  g.state.player = { ...antique.portal.at }
+  enterInterior(g, antique.id)
+  view.draw(g, 1 / 30)
+  expect(roots().map(o => o.name)).toEqual([`interior:${bakery.id}`, `interior:${antique.id}`])
+  expect(loadedBakery.visible).toBe(false)
+  expect(street.visible).toBe(false)
+  expect(loads.actors).toHaveLength(actorCount + 1)
+  expect(loads.objects).toHaveLength(objectCount + 2)
+  for (let i = 0; i < 8; i++) {
+    exitInterior(g); view.draw(g, 1 / 30)
+    g.state.player = { ...bakery.portal.at }
+    enterInterior(g, bakery.id); view.draw(g, 1 / 30)
+  }
+  expect(roots()[0]).toBe(loadedBakery)
+  expect(roots()).toHaveLength(2)
+  expect(loadedBakery.children).toHaveLength(meshesBefore)
+  expect(loads.actors).toHaveLength(actorCount + 1)
+  expect(loads.objects).toHaveLength(objectCount + 2)
+})

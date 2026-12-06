@@ -147,6 +147,10 @@ const interiorCtrl = createInteriorController({
   container: document.querySelector('#interior-painel') as HTMLElement,
   onOpenVocab: openVocab,
   onPersist: () => saveState(ref.current),
+  onRevealGloss: () => {
+    const g = ref.current
+    if (g) useGloss(g, undefined, g.city.tuning[g.state.level].gloss === 'ajuda')
+  },
 })
 
 const orderCtrl = createOrderController({
@@ -501,7 +505,7 @@ addEventListener('keydown', e => {
   if (e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button')) return
   if (e.key.startsWith('Arrow')) e.preventDefault()
   keys.add(e.key.toLowerCase())
-  if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
+  if (!e.repeat && (e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
     if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
       if (activeInterior(ref.current)) {
         const act = nearbyInteriorAction(ref.current)

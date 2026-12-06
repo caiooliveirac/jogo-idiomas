@@ -462,7 +462,13 @@ export function createSpaceBridge(opts: {
     sync,
     pick,
     resize,
-    dispose: () => interiors.dispose(),
+    dispose() {
+      interiors.dispose()
+      currentInteriorId = null
+      streetRoot.visible = true
+      scene.background = streetBg
+      scene.fog = streetFog
+    },
   }
 }
 

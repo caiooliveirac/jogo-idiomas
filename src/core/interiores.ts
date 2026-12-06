@@ -441,6 +441,14 @@ export function exitApproachPoint(def: InteriorDef): Vec {
   }
 }
 
+/** Mapear um toque na porta ou sobre um móvel interativo para sua aproximação caminhável. */
+export function interiorNavigationTarget(def: InteriorDef, p: Vec): Vec {
+  if (dist(p, def.exit.at) <= escala.adulto.raioColisao + 0.25) return exitApproachPoint(def)
+  const fixture = def.fixtures.find(f => f.interaction && f.interactAt &&
+    Math.abs(p.x - f.x) <= f.w / 2 + 1e-6 && Math.abs(p.z - f.z) <= f.d / 2 + 1e-6)
+  return fixture?.interactAt ?? p
+}
+
 export function findInterior(map: MapData, interiorId: string | null | undefined): InteriorDef | null {
   if (!interiorId || !map.interiors?.length) return null
   return map.interiors.find(i => i.id === interiorId) ?? null
@@ -617,7 +625,7 @@ export function nearbyInteriorAction(g: Game): NearbyInteriorAction | null {
 /** Entra num interior declarado em `g.map.interiors`, isolando o espaço interno da rua. */
 export function enterInterior(g: Game, interiorId: string): InteriorDef | null {
   const s = g.state
-  if (s.phase !== 'explorar') return null
+  if (s.interior || s.phase !== 'explorar') return null
   const def = findInterior(g.map, interiorId)
   if (!def) return null
 
@@ -757,7 +765,12 @@ export function executeInteriorAction(
   action: NearbyInteriorAction,
   host: InteriorHost,
 ): boolean {
-  const { interaction, interior, targetId } = action
+  // Um clique pode chegar depois de uma troca de espaço, movimento ou diálogo.
+  // Nunca execute um alvo do HUD antigo (nem aceite a interação guardada nele).
+  const current = nearbyInteriorAction(g)
+  if (!current || current.interior.id !== action.interior.id ||
+      current.targetKind !== action.targetKind || current.targetId !== action.targetId) return false
+  const { interaction, interior, targetId } = current
   switch (interaction.kind) {
     case 'exit':
       host.exit({ interior })
@@ -900,7 +913,7 @@ export function clearActiveCityInteriors(saved: SavedCityInteriors | undefined |
  * Restaura a sessão de interior a partir do save de uma cidade com fallbacks seguros:
  * - ID inexistente no mapa → volta para a rua preservando `visited`/`inspected`.
  * - Posição salva bloqueada no interior → reposiciona em `def.exit.spawnAt`.
- * - `returnAt` bloqueado na rua → usa `def.portal.returnAt`.
+ * - `returnAt` bloqueado ou distante da fachada atual → usa `def.portal.returnAt`.
  */
 export function restoreInteriorSession(
   map: MapData,
@@ -921,12 +934,16 @@ export function restoreInteriorSession(
   const player = !isBlocked(iMap, clean.active.player)
     ? { ...clean.active.player }
     : { ...def.exit.spawnAt }
-  const returnAt = !isBlocked(map, clean.active.returnAt)
+  // Um preview antigo pode ter salvo um ponto caminhável, mas na escala anterior da rua.
+  // A saída precisa continuar junto à fachada atual.
+  const validReturn = !isBlocked(map, clean.active.returnAt) &&
+    dist(clean.active.returnAt, def.portal.returnAt) <= def.portal.radius
+  const returnAt = validReturn
     ? { ...clean.active.returnAt }
     : !isBlocked(map, def.portal.returnAt)
       ? { ...def.portal.returnAt }
       : { ...map.anchors.start }
-  const returnHeading = !isBlocked(map, clean.active.returnAt)
+  const returnHeading = validReturn
     ? clean.active.returnHeading
     : def.portal.returnHeading
 
