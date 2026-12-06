@@ -2,7 +2,7 @@
 // está em cima no mapa). O minimapa acompanha o herói e prende na borda o que está longe; o mapa
 // grande mostra a cidade inteira com os nomes. Tocar em qualquer um manda o herói andar até lá.
 import type { Game } from '../core/game.ts'
-import { setTarget } from '../core/game.ts'
+import { setNpcFocus, setTarget } from '../core/game.ts'
 import { marcasDoMapa, type Marca, type Onde } from '../core/painel.ts'
 import { activeInterior, interiorBounds, interiorNpcPosition } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
@@ -223,6 +223,7 @@ export function createMinimap(
     e.stopPropagation()
     const r = canvas.getBoundingClientRect()
     const x = (e.clientX - r.left) * (canvas.width / r.width), y = (e.clientY - r.top) * (canvas.height / r.height)
+    setNpcFocus(g, null)
     setTarget(g, paraMundo(t, x, y))
   })
 

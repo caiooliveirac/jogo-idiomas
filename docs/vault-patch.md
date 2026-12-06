@@ -5,7 +5,8 @@
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
 - Núcleo pedagógico (#1, PR #12): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa só por evidência; sem bloqueio CEFR → `docs/pedagogia.md`.
-- Constituição e validador (05/12, #14/#16): raiz `docs/constituicao.md` → 6 contratos (`docs/pedagogia.md` + `docs/contratos/*.md`), `npm run validar` no `check`, `sem-merge` e publicação só após aprovação.
+- Constituição e validador (05–06/12, #14/#16/#86): raiz `docs/constituicao.md` → 6 contratos, `AGENTS.md` (protocolo comum), `npm run validar` no `check`, check verde → produção automática.
+- #21 + main (#48/#137/#142–#144): 16/4 opções livres, capítulos por condição, bis do Théo, memória única, diário, ações do herói e bicicleta.
 ```
 
 ## `inicio.md` (≤ 2 KB)
@@ -25,8 +26,8 @@
 - P-31 Densidade: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; piso 30 FPS mobile. Confirmar após medir 4/8/12 animados.
 - P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
 - P-33 Pesquisa de design: agente com web e revisão independente por ideia nova?
-- P-34 Japão/China: escolher cidades concretas só depois de Strasbourg provar o pacote (#8).
-- P-35 Trem: retorno Strasbourg → Freiburg de cortesia só quando faltar saldo, para não prender o jogador (regra 12). Confirmar no preview.
+- P-34 Japão/China: após densidade/FPS de Strasbourg (#8).
+- P-35 Trem: retorno sem travar por saldo (regra 12); reembolso Henri (19,90 € uma vez), conferir equilíbrio no preview.
 ```
 
 ## `specs/pedagogia.md` (≤ 1,6 KB)
@@ -41,15 +42,11 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-2-bis-ill-main.md` (≤ 1 KB)
+## `handoffs/2026-12-06-codex-revisao-115.md` (≤ 1 KB)
 ```markdown
-- #48 (#74/#80): 3ª pessoa, escalas, #60 e #47/PR #71 conciliados. Áudio para antes de responder/abrir encomenda; reset conserva pistas e bis, save v3 mantém world/diary/orders.
-- Provas: `docs/evidencias/issue-48/revisao-pos-merge.txt`.
-- Preview: `?cidade=strasbourg` → estojo Ill, mudo, dedicatória, Henri; Freiburg → Hug.
-```
-
-## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
-```markdown
-- #47 t3: duas encomendas por dados; pista/ajuda/engano persistem; recompensa única; escuta só com clipe em modo só áudio; passagem de prática no replay sem saldo.
-- Provas: `docs/evidencias/issue-47/verificacao.md`; escala/circuito no `check`.
+- Estado: #115 revisa a árvore da #114; main 0a94c9d é ancestral real da branch local (sem push/deploy).
+- Mudou: escala de Lena 1,65 m/coluna, ruas largas, Bächle/Fischerau, protocolo; memória única do Théo, áudio, save v3, robô e rotas.
+- Verificação: matriz 384 percursos, 12 cruzamentos NPC/estojo e gates em `docs/evidencias/issue-115/`; relatório `docs/evidencias/issue-21/revisao-merge-f7639a4.md`.
+- Próximo: orquestrador preservar ancestralidade no candidato #46 e publicar preview para checagem jogável.
+- Pendências: vault sem acesso de escrita; arte/animações, mudo, Guia/Diário, ergonomia e FPS em aparelho real.
 ```

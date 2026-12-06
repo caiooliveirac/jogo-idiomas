@@ -10,8 +10,10 @@ import { validateInteriorDef } from './interiores.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
-import { LEVELS, type Choice, type CityContent, type Dialog, type Effect, type FlagCond, type Level, type Line, type Vec } from './types.ts'
-import type { WorldDef } from './world.ts'
+import { LEVELS, type CityContent, type FlagCond, type Line, type Vec } from './types.ts'
+import { cityDensityMetrics, type CityDensityMetric, type WorldDef } from './world.ts'
+import { safeDialogNodes, validateStoryletWorld, worldProducedFlags } from './validar-storylets.ts'
+import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
 
 export interface ValidationIssue {
   scope: string
@@ -65,96 +67,27 @@ export const DENSITY_REFERENCE = {
   locaisFuncionais: '6–8',
 } as const
 
-/** Flags que efeitos de escolha produzem em `src/core/game.ts`. */
-const EFFECT_FLAGS: Record<Effect, string[]> = {
-  ajudar: ['ajudando'],
-  ignorar: ['ignorou'],
-  devolvido: ['devolvido', 'amiga_nova'],
-  padaria: ['padaria'],
-  regata: ['venceu', 'perdeu'],
-  fim: [],
-  fechar: [],
-}
-
-/** Flags geradas pelo motor de jogo no ciclo de encontro `lostItem` (Freiburg) e migração de save v2→v3. */
-const LOST_ITEM_ENGINE_FLAGS = [
-  'amiga',
-  'saudou',
-  'falou_lena',
-  'reabriu',
-  'pego',
-  'preso',
-  'resgate_recompensado',
-  'reencontro',
-  'rennen_aberto',
-  'venceu',
-  'perdeu',
-  'rennen:concluido',
-]
-
 /** Hosts de APIs pagas proibidos em runtime (`src/`). Montados por segmentos para evitar falso positivo em grep literal. */
 export const PAID_API_HOSTS: readonly string[] = [
-  ['api', 'elevenlabs', 'io'],
-  ['api', 'openai', 'com'],
-  ['api', 'anthropic', 'com'],
-  ['generativelanguage', 'googleapis', 'com'],
+  ['api', ['eleven', 'labs'].join(''), 'io'],
+  ['api', ['open', 'ai'].join(''), 'com'],
+  ['api', ['anthro', 'pic'].join(''), 'com'],
+  [['generative', 'language'].join(''), 'googleapis', 'com'],
 ].map(parts => parts.join('.'))
 
 /** Procura referências a hosts de APIs pagas no código-fonte informado. */
 export function findPaidApiReferences(source: string): string[] {
   const lower = source.toLowerCase()
-  return PAID_API_HOSTS.filter(host => lower.includes(host))
+  return [...PAID_API_HOSTS.filter(host => lower.includes(host)), ...paidReferences(source)]
 }
 
-/** Globais de navegador/rede proibidas em `src/content/` (montadas por segmentos para preservar pureza estática de `src/core/`). */
-const FORBIDDEN_CONTENT_GLOBALS_RE = new RegExp(
-  '\\b(' +
-    [
-      ['docu', 'ment'],
-      ['win', 'dow'],
-      ['local', 'Storage'],
-      ['session', 'Storage'],
-      ['HTMLAudio', 'Element'],
-      ['fet', 'ch'],
-      ['XMLHttp', 'Request'],
-      ['Web', 'Socket'],
-    ]
-      .map(p => p.join(''))
-      .join('|') +
-    ')\\b',
-  'g',
-)
-
-/** Auditoria estática de módulos de dados; não substitui revisão de código. */
+/** Auditoria estática compartilhada: permite JSON e exatamente os loaders puros do core. */
 export function validateContentPurity(fileName: string, source: string): ValidationIssue[] {
-  const issues: ValidationIssue[] = []
-  const scope = `content:${fileName}`
-  const stripped = source.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g,
-    (match, literal) => literal ? match : ' ')
-  const modules = /\b(?:import|export)\s*(?:(type)\s+)?([^;'"`]*?\bfrom\s*|\s*)(['"])([^'"]+)\3/g
-  for (const match of stripped.matchAll(modules)) {
-    const [, typeOnly, clause, , target] = match
-    const local = /^\.\/(?!\.\.)[\w/-]+\.(?:ts|json)$/.test(target) && !target.includes('/../')
-    const core = /^(?:\.\.\/){1,2}core\/[\w-]+\.ts$/.test(target)
-    const schema = (target === '../core/pedagogia.ts' || target === '../../core/pedagogia.ts') &&
-      /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
-    if (!local && !(core && (typeOnly || schema))) {
-      issues.push({ scope, code: core ? 'content-core-runtime-import' : 'content-impure-import', message: `importação proibida: ${target}` })
-    }
-  }
-  const code = stripped.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ')
-  if (/\b(?:import\s*\(|require\s*\()/.test(code)) {
-    issues.push({ scope, code: 'content-impure-import', message: 'importação dinâmica/require proibida em conteúdo' })
-  }
-  const forbiddenGlobals = code.match(FORBIDDEN_CONTENT_GLOBALS_RE)
-  if (forbiddenGlobals?.length) {
-    issues.push({ scope, code: 'content-dom-or-net', message: `API proibida: ${[...new Set(forbiddenGlobals)].join(', ')}` })
-  }
-  const paid = findPaidApiReferences(source)
-  for (const host of paid) {
-    issues.push({ scope, code: 'paid-api-in-content', message: `referência a API paga proibida em conteúdo: ${host}` })
-  }
-  return issues
+  return validateModuleBoundary(fileName, source, 'content').map(i => ({
+    scope: `content:${fileName}`,
+    code: i.code === 'paid-api' ? 'paid-api-in-content' : i.code === 'impure-global' ? 'content-dom-or-net' : 'content-impure-import',
+    message: i.message,
+  }))
 }
 
 function normalizeAudioIds(files: Iterable<string> | undefined): Set<string> {
@@ -202,52 +135,6 @@ function hasWalkableApproach(map: MapData, p: Vec): boolean {
   return false
 }
 
-function hasReachableExit(choices: Choice[], safe: Set<string>): boolean {
-  const exits = choices.filter(c => c.ok && !c.info && !c.skill && (!c.next || safe.has(c.next)))
-  if (exits.length === 0) return false
-  const clauses = exits.map(c => flagList(c.if).map(f => ({ name: stripNot(f), neg: f.startsWith('!') })))
-  if (clauses.some(cl => cl.length === 0)) return true
-  const vars = [...new Set(clauses.flatMap(cl => cl.map(lit => lit.name)))]
-  if (vars.length <= 10) {
-    const total = 1 << vars.length
-    for (let mask = 0; mask < total; mask++) {
-      const covered = clauses.some(cl => cl.every(lit => {
-        const bit = Boolean(mask & (1 << vars.indexOf(lit.name)))
-        return lit.neg ? !bit : bit
-      }))
-      if (!covered) return false
-    }
-    return true
-  }
-  const pos = new Set<string>()
-  const neg = new Set<string>()
-  for (const cl of clauses) {
-    if (cl.length !== 1) continue
-    if (cl[0].neg) neg.add(cl[0].name)
-    else pos.add(cl[0].name)
-  }
-  for (const f of pos) {
-    if (neg.has(f)) return true
-  }
-  return false
-}
-
-// Ponto fixo conservador: uma transição só conta se levar a uma saída comprovada.
-function safeDialogNodes(dialog: Dialog): Set<string> {
-  const safe = new Set<string>()
-  let changed = true
-  while (changed) {
-    changed = false
-    for (const [id, node] of Object.entries(dialog)) {
-      if (!safe.has(id) && hasReachableExit(node.choices, safe)) {
-        safe.add(id)
-        changed = true
-      }
-    }
-  }
-  return safe
-}
-
 function collectCityAudioLines(city: CityContent): Map<string, Line> {
   const seen = new Map<string, Line>()
   const add = (line: Line) => {
@@ -272,57 +159,6 @@ function collectCityAudioLines(city: CityContent): Map<string, Line> {
   return seen
 }
 
-function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?: Iterable<string>): Set<string> {
-  const produced = new Set<string>()
-  if (extraKnownFlags) {
-    for (const f of extraKnownFlags) produced.add(f)
-  }
-  for (const f of RELOGIO_FLAGS) produced.add(f)
-  // `rev:<palavra>` é ligada pelo motor quando a palavra do lexicon está para voltar; fora do lexicon continua órfã.
-  const orfas = new Set(revSemPalavra(city))
-  for (const f of revEscritas(city)) if (!orfas.has(f)) produced.add(f)
-  if (map.water.length > 1) produced.add('lenda')
-  if (city.lostItem) {
-    for (const f of LOST_ITEM_ENGINE_FLAGS) produced.add(f)
-  }
-  // Aproximação monotônica: não aceita produtores atrás da própria flag ou
-  // em nós sem entrada. Negação e skills opcionais podem ser satisfeitas;
-  // a prova de saída acima não depende de nenhuma delas.
-  const possible = (condition?: FlagCond) => flagList(condition).every(f => f.startsWith('!') || produced.has(f) || ehContagem(f))
-  let changed = true
-  while (changed) {
-    const before = produced.size
-    for (const level of LEVELS) {
-      const dialog = city.dialog[level] ?? {}
-      const entries = [
-        ...city.npcs.filter(n => n.node && possible(n.if)).map(n => ({ node: n.node!, done: n.done })),
-        ...city.npcs.filter(n => possible(n.if)).flatMap(n => (n.capitulos ?? []).filter(c => possible(c.if)).map(c => ({ node: c.node, done: c.done as string | undefined }))),
-        ...(city.spots ?? []).flatMap(sp =>
-          sp.entries.filter(e => possible(e.if)).map(e => ({ node: e.node, done: undefined as string | undefined })),
-        ),
-      ]
-      if (city.lostItem) for (const node of ['lena_oi', 'lena_volta', 'lena_rennen', 'lena_ende']) entries.push({ node, done: undefined })
-      for (const entry of entries) {
-        const reachable = new Set([entry.node])
-        for (const id of reachable) {
-          for (const c of dialog[id]?.choices ?? []) {
-            if (!possible(c.if)) continue
-            for (const f of c.set ?? []) produced.add(f)
-            if (c.ok && c.reward && c.rewardOnce) produced.add(c.rewardOnce)
-            if (!c.ok || c.info) continue
-            if (c.next) reachable.add(c.next)
-            else if (c.effect) {
-              for (const f of EFFECT_FLAGS[c.effect] ?? []) produced.add(f)
-              if (entry.done) produced.add(entry.done)
-            }
-          }
-        }
-      }
-    }
-    changed = produced.size !== before
-  }
-  return produced
-}
 
 function validateChallengeAgainstCity(
   ch: ChallengeDef,
@@ -460,7 +296,8 @@ function validateCity(
   rpg: RpgCatalog,
   availableAudio: Set<string>,
   errors: ValidationIssue[],
-  extraKnownFlags?: Iterable<string>,
+  producedFlags: Set<string>,
+  density: CityDensityMetric,
 ): CityTelemetry {
   const scope = `city:${cityId}`
   const itemIds = new Set(rpg.items.map(i => i.id))
@@ -610,9 +447,10 @@ function validateCity(
   }
 
   // Flags produzidas na cidade
-  const producedFlags = collectProducedFlags(city, map, extraKnownFlags)
-  // Contagens, ausência e itens do herói (core/contagem.ts) são flags virtuais: sempre conhecidas.
-  const conhecida = (f: string) => producedFlags.has(f) || ehContagem(f)
+  // Contagens, ausência e itens do herói (core/contagem.ts) e rev:<palavra> válidas são flags virtuais.
+  const revOrfas = new Set(revSemPalavra(city))
+  const revValidas = new Set(revEscritas(city).filter(f => !revOrfas.has(f)))
+  const conhecida = (f: string) => producedFlags.has(f) || revValidas.has(f) || ehContagem(f)
   for (const npc of city.npcs) {
     for (const rawFlag of [...flagList(npc.if), ...(npc.capitulos ?? []).flatMap(c => flagList(c.if))]) {
       if (!conhecida(stripNot(rawFlag))) {
@@ -772,12 +610,7 @@ function validateCity(
   }
 
   // Telemetria informativa (sem erro no MVP atual)
-  const npcsComDialogo = city.npcs.filter(n => Boolean(n.node || n.capitulos?.length)).length
-  const npcsUteis = npcsComDialogo + (city.lostItem ? 1 : 0)
-  const figurantes = city.npcs.length - npcsComDialogo
-  const namedLocations = new Set<string>()
-  for (const b of map.boxes) if (b.name?.trim()) namedLocations.add(b.name.trim())
-  for (const st of map.stations ?? []) if (st.label?.trim()) namedLocations.add(st.label.trim())
+  const { npcsUteis, figurantes, locaisNomeados } = density
 
   const audioLines = collectCityAudioLines(city)
   let clipesComMp3 = 0
@@ -796,7 +629,7 @@ function validateCity(
     lang: city.lang,
     npcsUteis,
     figurantes,
-    locaisNomeados: namedLocations.size,
+    locaisNomeados,
     placasMapa: map.labels.length,
     metaDensidade: { ...DENSITY_REFERENCE },
     clipesTotais,
@@ -814,11 +647,25 @@ export function validateWorldContent(
   rpg: RpgCatalog,
   options: ValidateContentOptions = {},
 ): ContentValidationResult {
-  const errors: ValidationIssue[] = []
   const availableAudio = normalizeAudioIds(options.availableAudioFiles)
+  const audioFiles = [...availableAudio].map(id => `${id}.mp3`)
+  const cityEntries = Object.entries(world.cities)
+  const pistas = new Set<string>()
+  for (const [, entry] of cityEntries) for (const level of LEVELS) for (const node of Object.values(entry.content.dialog[level] ?? {})) {
+    for (const c of node.choices) {
+      for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
+      for (const f of c.consequences?.setFlags ?? []) if (f.startsWith('pista:')) pistas.add(f)
+      for (const cl of c.consequences?.clues ?? []) pistas.add(cl.startsWith('pista:') ? cl : `pista:${cl}`)
+    }
+  }
+  const elos = cityEntries.flatMap(([, e]) => [...ELOS, 'pronto'].map(t => `elo:${e.content.lang}:${t}`))
+  const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
+  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas, ...elos, ...medalhas]
+  const errors: ValidationIssue[] = validateStoryletWorld(world, quests, rpg, audioFiles, undefined, undefined, conhecidas)
+  const density = cityDensityMetrics(world)
+  const flagsByLevel = LEVELS.map(l => worldProducedFlags(world, l, undefined, undefined, conhecidas))
   const cities: CityTelemetry[] = []
 
-  const cityEntries = Object.entries(world.cities)
   if (cityEntries.length === 0) {
     errors.push({ scope: 'world', code: 'world-empty', message: 'mundo não possui nenhuma cidade registrada' })
   }
@@ -829,20 +676,11 @@ export function validateWorldContent(
     }
   }
 
-  // Pistas (`pista:*`) viajam entre cidades com o herói (newGame as copia): valem como produzidas em todas.
-  const pistas = new Set<string>()
-  for (const [, entry] of cityEntries) for (const level of LEVELS) for (const node of Object.values(entry.content.dialog[level] ?? {})) {
-    for (const c of node.choices) for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
-  }
-  // Elos e medalhas (core/elos.ts) são flags virtuais: valem como conhecidas para o idioma de cada cidade.
-  const elos = cityEntries.flatMap(([, e]) => [...ELOS, 'pronto'].map(t => `elo:${e.content.lang}:${t}`))
-  const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
-  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas, ...elos, ...medalhas]
-
   let totalChallenges = 0
   for (const [cityId, entry] of cityEntries) {
     totalChallenges += entry.content.challenges?.length ?? 0
-    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, conhecidas))
+    const known = new Set(flagsByLevel.flatMap(f => [...f[cityId]]))
+    cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, known, density[cityId]))
     if (options.orders) {
       for (const interior of entry.map.interiors ?? []) {
         for (const target of [...interior.fixtures, ...interior.npcs]) {

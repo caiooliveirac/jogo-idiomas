@@ -685,7 +685,7 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
     g.state.player = { ...desk.interactAt! }
     saveWordInGame(g, 'die Rheinbrücke', 'dialogo', 'Rhein', undefined, 'a ponte sobre o Reno')
     captureMemory(mem, g)
-    mem.diary = { v: 1, entries: [{ id: 'registro-anterior' }] }
+    mem.diary = { v: 1, entries: [{ id: 'registro-anterior', city: 'freiburg', kind: 'fato', title: 'Registro anterior', detail: 'Anotação preservada', t: 1000 }] }
 
     const serialized = serializeSavedMemory(mem)
     for (const v of [1, 2, 3]) {

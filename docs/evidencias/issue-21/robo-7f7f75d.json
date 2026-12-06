@@ -1,0 +1,174 @@
+{
+  "comando": "runBot(newGame(content,map,level,{now:1000},rpg),step)",
+  "resultado": "PASS",
+  "percursos": [
+    {
+      "cidade": "freiburg",
+      "nivel": "A1",
+      "fase": "fim",
+      "tempoSimuladoS": 126.4,
+      "erros": 0,
+      "flags": [
+        "barco_iniciado",
+        "falou_lena",
+        "ajudando",
+        "pego",
+        "resgate_recompensado",
+        "devolvido",
+        "amiga_nova",
+        "lenda",
+        "item:Brezel",
+        "padaria",
+        "reencontro",
+        "rennen_aberto",
+        "venceu"
+      ]
+    },
+    {
+      "cidade": "freiburg",
+      "nivel": "A2",
+      "fase": "fim",
+      "tempoSimuladoS": 133.67,
+      "erros": 0,
+      "flags": [
+        "barco_iniciado",
+        "falou_lena",
+        "ajudando",
+        "pego",
+        "resgate_recompensado",
+        "devolvido",
+        "amiga_nova",
+        "lenda",
+        "item:Brezel",
+        "tuete:ja",
+        "padaria",
+        "reencontro",
+        "rennen_aberto",
+        "venceu"
+      ]
+    },
+    {
+      "cidade": "freiburg",
+      "nivel": "B1",
+      "fase": "fim",
+      "tempoSimuladoS": 157.13,
+      "erros": 0,
+      "flags": [
+        "barco_iniciado",
+        "falou_lena",
+        "ajudando",
+        "pego",
+        "resgate_recompensado",
+        "devolvido",
+        "amiga_nova",
+        "lenda",
+        "item:Laugenstange",
+        "tuete:ja",
+        "padaria",
+        "reencontro",
+        "rennen_aberto",
+        "venceu"
+      ]
+    },
+    {
+      "cidade": "strasbourg",
+      "nivel": "A1",
+      "fase": "fim",
+      "tempoSimuladoS": 19,
+      "erros": 0,
+      "flags": [
+        "roux"
+      ]
+    },
+    {
+      "cidade": "strasbourg",
+      "nivel": "A2",
+      "fase": "fim",
+      "tempoSimuladoS": 19,
+      "erros": 0,
+      "flags": [
+        "roux"
+      ]
+    },
+    {
+      "cidade": "strasbourg",
+      "nivel": "B1",
+      "fase": "fim",
+      "tempoSimuladoS": 19,
+      "erros": 0,
+      "flags": [
+        "roux"
+      ]
+    }
+  ],
+  "densidade": {
+    "freiburg": {
+      "cityId": "freiburg",
+      "cityName": "Freiburg · Münsterplatz",
+      "country": "Alemanha",
+      "idioma": "de",
+      "npcsUteis": 17,
+      "figurantes": 1,
+      "locaisNomeados": 13,
+      "desafios": 9,
+      "opcoesSimultaneas": 16,
+      "referenciaRegra9": {
+        "npcsUteis": {
+          "atual": 17,
+          "min": 12,
+          "max": 16,
+          "status": "acima",
+          "faltamParaMinimo": 0
+        },
+        "figurantes": {
+          "atual": 1,
+          "min": 2,
+          "max": 3,
+          "status": "abaixo",
+          "faltamParaMinimo": 1
+        },
+        "locaisNomeados": {
+          "atual": 13,
+          "min": 6,
+          "max": 8,
+          "status": "acima",
+          "faltamParaMinimo": 0
+        }
+      }
+    },
+    "strasbourg": {
+      "cityId": "strasbourg",
+      "cityName": "Strasbourg · Place de la Cathédrale",
+      "country": "França",
+      "idioma": "fr",
+      "npcsUteis": 4,
+      "figurantes": 0,
+      "locaisNomeados": 6,
+      "desafios": 5,
+      "opcoesSimultaneas": 4,
+      "referenciaRegra9": {
+        "npcsUteis": {
+          "atual": 4,
+          "min": 12,
+          "max": 16,
+          "status": "abaixo",
+          "faltamParaMinimo": 8
+        },
+        "figurantes": {
+          "atual": 0,
+          "min": 2,
+          "max": 3,
+          "status": "abaixo",
+          "faltamParaMinimo": 2
+        },
+        "locaisNomeados": {
+          "atual": 6,
+          "min": 6,
+          "max": 8,
+          "status": "na-faixa",
+          "faltamParaMinimo": 0
+        }
+      }
+    }
+  }
+}

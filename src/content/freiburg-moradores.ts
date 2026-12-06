@@ -72,7 +72,7 @@ const A1: Dialog = {
         reply: [{ who: 'hoffmann', de: 'Das Boot? Oh! Ich habe den Schieber aufgemacht.', pt: 'O barco? Ah! Eu abri a comporta.' },
           { who: 'hoffmann', de: 'Zum Putzen. Das tut mir leid!', pt: 'Para limpar. Sinto muito!' }] },
       { de: 'Was machen Sie?', pt: 'O que o senhor faz?', ok: true, info: true, reply: [{ who: 'hoffmann', de: 'Ich mache Brezeln. Um eins hole ich Mia.', pt: 'Faço pretzels. À uma eu busco a Mia.' }] },
-      { de: 'Hallo, Mia!', pt: 'Oi, Mia!', ok: true, producoes: ['Hallo Mia!', 'Guten Tag, Mia!'], effect: 'fechar', reply: [{ who: 'hoffmann', de: 'Sag Hallo, Mia!', pt: 'Diga oi, Mia!' }] },
+      { de: 'Hallo, Mia!', pt: 'Oi, Mia!', ok: true, producoes: ['Guten Tag, Mia!'], effect: 'fechar', reply: [{ who: 'hoffmann', de: 'Sag Hallo, Mia!', pt: 'Diga oi, Mia!' }] },
       { de: 'Ich bin Mia.', pt: 'Eu sou a Mia.', ok: false, reply: [{ who: 'hoffmann', de: 'Nein, nein: sie ist Mia. Und Sie?', pt: 'Não, não: ela é a Mia. E você?' }] },
     ],
   },

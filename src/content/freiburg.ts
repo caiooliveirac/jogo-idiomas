@@ -2,7 +2,10 @@
 // Mesmos nós nos três níveis; o que muda é o que o jogador precisa entender para agir (T-09).
 // Ao mudar uma fala, rode `node scripts/vozes.mjs` para atualizar o manifesto de áudio.
 import type { Barks, CityContent, Dialog } from '../core/types.ts'
+import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
+import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
+import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 import { MORADORES } from './freiburg-moradores.ts'
 import { KROKODIL } from './freiburg-krokodil.ts'
 import { FIOS_JONAS, MOSAIK, SPOTS_MOSAIK } from './freiburg-mosaik.ts'
@@ -64,7 +67,7 @@ const A1: Dialog = {
     ],
     choices: [
       { de: 'Hier, ein Euro.', pt: 'Aqui, um euro.', ok: true, producoes: ['Das ist ein Euro.', 'Ein Euro für die Brezel.'], effect: 'padaria', if: '!devolvido' },
-      { de: 'Billiger, bitte?', pt: 'Mais barato, por favor?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 10, jobXp: 10 }, reply: [{ who: 'hug', de: 'Haha! Okay, neunzig Cent.', pt: 'Haha! Tá, noventa centavos.' }] },
+      { de: 'Billiger, bitte?', pt: 'Mais barato, por favor?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { jobXp: 10 }, consequences: { priceDelta: -10 }, reply: [{ who: 'hug', de: 'Haha! Okay, neunzig Cent.', pt: 'Haha! Tá, noventa centavos.' }] },
       { de: 'Hier, zehn Euro.', pt: 'Aqui, dez euros.', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Zehn? Nein! Ein Euro!', pt: 'Dez? Não! Um euro!' }] },
       { de: 'Danke schön!', pt: 'Muito obrigado!', ok: true, producoes: ['Vielen Dank!', 'Danke für die Tüte!', 'Danke! Die Bäckerei ist super!'], effect: 'padaria', if: 'devolvido' },
     ],
@@ -136,7 +139,7 @@ const A2: Dialog = {
     choices: [
       { de: 'Ja, gern. Danke!', pt: 'Sim, por favor. Obrigado!', ok: true, producoes: ['Ja, eine Tüte bitte.', 'Ich möchte eine Tüte.'], effect: 'padaria', set: ['tuete:ja'] },
       { de: 'Nein danke, ich esse sie gleich.', pt: 'Não, obrigado, vou comer já.', ok: true, producoes: ['Nein, ich brauche keine Tüte.', 'Nein danke, ich esse die Brezel gleich.'], effect: 'padaria' },
-      { de: 'Geht es ein bisschen billiger?', pt: 'Dá para fazer um pouco mais barato?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 20, jobXp: 10 }, reply: [{ who: 'hug', de: 'Na gut, für Sie einen Euro.', pt: 'Tá bom, para o senhor um euro.' }] },
+      { de: 'Geht es ein bisschen billiger?', pt: 'Dá para fazer um pouco mais barato?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { jobXp: 10 }, consequences: { priceDelta: -20 }, reply: [{ who: 'hug', de: 'Na gut, für Sie einen Euro.', pt: 'Tá bom, para o senhor um euro.' }] },
       { de: 'Zwölf Euro?', pt: 'Doze euros?', ok: false, if: '!devolvido', reply: [{ who: 'hug', de: 'Nein, nein: ein Euro zwanzig. Eins, zwei, null.', pt: 'Não, não: um euro e vinte. Um, dois, zero.' }] },
     ],
   },
@@ -206,8 +209,8 @@ const B1: Dialog = {
   hug_tuete: {
     lines: [
       { who: 'hug', de: 'Das geht heute aufs Haus, keine Widerrede.', pt: 'Hoje é por conta da casa, sem discussão.', if: 'devolvido' },
-      { who: 'hug', de: 'Eine Laugenstange, das macht einen Euro vierzig.', pt: 'Uma Laugenstange, dá um euro e quarenta.', if: 'item:Laugenstange' },
-      { who: 'hug', de: 'Ein Stück Nusszopf, das macht zwei Euro dreißig.', pt: 'Um pedaço de Nusszopf, dá dois euros e trinta.', if: 'item:Nusszopf' },
+      { who: 'hug', de: 'Eine Laugenstange kostet normalerweise einen Euro vierzig.', pt: 'Uma Laugenstange normalmente custa um euro e quarenta.', if: 'item:Laugenstange' },
+      { who: 'hug', de: 'Ein Stück Nusszopf kostet normalerweise zwei Euro dreißig.', pt: 'Um pedaço de Nusszopf normalmente custa dois euros e trinta.', if: 'item:Nusszopf' },
       { who: 'hug', de: 'Brauchen Sie eine Tüte, oder haben Sie einen Beutel dabei?', pt: 'O senhor precisa de um saquinho ou trouxe uma sacola?' },
       { who: 'hug', de: 'Und falls Sie meine Enkelin Lena sehen: Die spielt bestimmt wieder am Bächle.', pt: 'E se o senhor vir minha neta Lena: com certeza está brincando no Bächle de novo.', if: '!devolvido' },
     ],
@@ -215,7 +218,7 @@ const B1: Dialog = {
       { de: 'Was kostet die Tüte?', pt: 'Quanto custa o saquinho?', ok: true, info: true, reply: [{ who: 'hug', de: 'Die Papiertüte ist umsonst. Nur für Plastik nehme ich zehn Cent.', pt: 'O saquinho de papel é de graça. Só o de plástico custa dez centavos.' }] },
       { de: 'Eine Tüte wäre nett, danke.', pt: 'Um saquinho seria ótimo, obrigado.', ok: true, producoes: ['Ich hätte gern eine Tüte.', 'Ich brauche eine Tüte.'], effect: 'padaria', set: ['tuete:ja'] },
       { de: 'Nein danke, ich habe einen Beutel dabei.', pt: 'Não, obrigado, trouxe uma sacola.', ok: true, producoes: ['Nein, ich habe schon einen Beutel.'], effect: 'padaria' },
-      { de: 'Ist da noch ein kleiner Rabatt drin?', pt: 'Ainda cabe um descontinho?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { money: 10, jobXp: 10 }, reply: [{ who: 'hug', de: 'Weil Sie so freundlich fragen: zehn Cent weniger.', pt: 'Como o senhor pediu com educação: dez centavos a menos.' }] },
+      { de: 'Ist da noch ein kleiner Rabatt drin?', pt: 'Ainda cabe um descontinho?', ok: true, info: true, skill: 'pechinchar', if: '!devolvido', reward: { jobXp: 10 }, consequences: { priceDelta: -10 }, reply: [{ who: 'hug', de: 'Weil Sie so freundlich fragen: zehn Cent weniger.', pt: 'Como o senhor pediu com educação: dez centavos a menos.' }] },
       { de: 'Ich nehme lieber eine Brezel.', pt: 'Prefiro um pretzel.', ok: false, reply: [{ who: 'hug', de: 'Die sind doch aus! Also: Tüte oder Beutel?', pt: 'Mas eles acabaram! Então: saquinho ou sacola?' }] },
     ],
   },
@@ -245,15 +248,19 @@ const B1: Dialog = {
 
 const barks = (b: Barks) => b
 
-export const freiburg: CityContent = {
+const freiburgBase: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
   lang: 'de',
   lostItem: true,
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
-    { id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
-      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug' },
+    {
+      id: 'hug', who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
+      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }],
+      color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug',
+      role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
+    },
     // Missão "Bitte nicht füttern!" (freiburg-krokodil.ts): o Jonas jura que há um crocodilo no canal; o turista pede o caminho.
     { id: 'jonas', who: 'kind', at: { x: 27, z: 14 }, /* brinca junto ao Fischbrunnen, longe do Nico */ color: '#4a7fd0', scale: 0.62, node: 'jonas_kroko', done: 'kroko:c1',
       capitulos: [{ node: 'jonas_kroko2', if: 'kroko:gesehen', done: 'kroko:c2' },
@@ -352,7 +359,6 @@ export const freiburg: CityContent = {
     { de: 'die Weinstube', pt: 'a taberna de vinho', re: 'Weinstube' },
     { de: 'putzen', pt: 'limpar', re: '\\w*[Pp]utz\\w*' },
     { de: 'aufmachen', pt: 'abrir', re: 'aufgemacht|aufmachen|mach.{0,20}auf' },
-    { de: 'schubsen', pt: 'empurrar', re: '\\w*schubs\\w*' },
     { de: 'die Birne', pt: 'a pera', re: 'Birne' },
     { de: 'messen', pt: 'medir', re: '\\w*(mess|miss|mess)\\w*' },
     { de: 'die Uhr', pt: 'o relógio', re: '\\w*[Uu]hr(en)?\\b' },
@@ -418,6 +424,7 @@ export const freiburg: CityContent = {
     { de: 'nass', pt: 'molhado', re: '\\b[Nn]ass\\b' },
     { de: 'meins / deins', pt: 'o meu / o seu', re: '\\b[MmDd]eins\\b' },
     { de: 'weiß', pt: 'branco', re: '\\bweiße[nrs]?\\b' },
+    { de: 'schubsen', pt: 'empurrar', re: '(ge|an)?[Ss]chubs\\w*' },
     { de: 'drüben', pt: 'ali do outro lado', re: 'drüben' },
     { de: 'geradeaus', pt: 'em frente', re: 'geradeaus' },
     { de: 'der Schreiner', pt: 'o marceneiro', re: 'Schreiner' },
@@ -439,3 +446,16 @@ export const freiburg: CityContent = {
   challenges: [...DESAFIOS_FREIBURG, DESAFIO_CORRIDA],
   aoPassar: aoPassarFreiburg,
 }
+
+const rawFreiburgStorylets = freiburgStorylets as StoryletPackJson
+const freiburgStoryletsPatch: StoryletPackJson = {
+  ...rawFreiburgStorylets,
+  // Preserva `node: 'jonas_kroko'`, `done: 'kroko:c1'` e `capitulos` da main no Jonas, anexando os storylets da #21.
+  npcs: (rawFreiburgStorylets.npcs ?? []).map(n => {
+    if (n.id !== 'jonas') return n
+    const { node: _node, ...rest } = n
+    return rest
+  }),
+}
+const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStoryletsPatch)
+export const freiburg: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)

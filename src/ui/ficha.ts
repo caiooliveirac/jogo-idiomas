@@ -1,15 +1,20 @@
-// Ficha do personagem e perfil por idioma (issue #3).
-// Mantém RPG (nível, XP, atributos do personagem, profissão, skills, inventário) separado do
-// perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar" (sem trancar missões).
+// Ficha do personagem, caderno de viagem e perfil por idioma (issues #3, #28, #152 e #173).
+// Mantém RPG (nível, XP, atributos, profissões com ações reais, inventário com procedência, memória por NPC e Diário)
+// explicitamente separado do perfil linguístico ("Seu alemão" / "Seu francês") e da lista "Priorizar".
 import { has, type Game } from '../core/game.ts'
+import { world } from '../content/world.ts'
 import { lerCaderno, type FioVisto } from '../core/caderno.ts'
 import { ELO_NOME, eloConfirmado, pontosDoElo, provaPendente, proximoElo } from '../core/elos.ts'
 import { getLangProfile } from '../core/pedagogia.ts'
-import { STATS, fmtMoney, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
+import { STATS, fmtMoney, getItemProvenance, jobLevel, setJob, statLevel, xpToNext, type ItemProvenance } from '../core/rpg.ts'
+import { PROFESSION_GUIDE } from '../core/profissoes.ts'
+import { diaryForCity } from '../core/diario.ts'
+import { npcProgress } from '../core/storylets.ts'
 import {
   LANG_SKILLS,
   SKILL_LABEL,
   cityChallenges,
+  cityNpcStatuses,
   dueReviews,
   highlightedChallengeIds,
   langDisplayName,
@@ -28,10 +33,21 @@ const PRIO_KIND_PT: Record<PriorityKind, string> = {
   revisao: 'Revisão pendente',
   interesse: 'Interesse',
 }
+const NPC_STATUS_PT = {
+  disponivel: 'Disponível',
+  'em-andamento': 'Em andamento',
+  concluido: 'Concluído',
+} as const
 
 export interface SheetPedagogyState {
   activePriorities: string[]
   now?: number
+}
+
+export interface SheetCallbacks {
+  onOpenChallenge?: (challengeId: string) => void
+  onOpenDiary?: () => void
+  onGotoNpc?: (npcId: string) => void
 }
 
 function formatCityLabel(city: string): string {
@@ -40,11 +56,15 @@ function formatCityLabel(city: string): string {
   return c[0].toUpperCase() + c.slice(1)
 }
 
-function renderItemProvenance(entries?: readonly ItemProvenance[]): string {
+function renderItemProvenance(
+  entries: readonly ItemProvenance[] | undefined,
+  npcLabel: (id: string, city: string) => string,
+): string {
   if (!entries?.length) return ''
   return entries.map(p => {
-    const origin = [formatCityLabel(p.city), p.npc].filter(Boolean).join(' · ')
-    return `<span class="item-provenance"><b>${esc(p.story)}</b>${p.note ? ` — ${esc(p.note)}` : ''}${origin ? ` <small>(${esc(origin)})</small>` : ''}</span>`
+    const who = p.npc ? npcLabel(p.npc, p.city) : ''
+    const origin = [formatCityLabel(p.city), who].filter(Boolean).join(' · ')
+    return `<span class="item-provenance"><b>Origem: ${esc(p.story)}</b>${p.note ? ` — ${esc(p.note)}` : ''}${origin ? ` <small>(${esc(origin)})</small>` : ''}</span>`
   }).join('')
 }
 
@@ -85,6 +105,7 @@ export function renderCadernoHtml(g: Game): string {
 /**
  * Função pura: o conteúdo de cada guia da ficha (Idioma, Herói, Bolsa), testável sem navegador.
  * Perfil por idioma separado dos atributos de RPG; "Priorizar" destaca sem trancar missões.
+ * A guia Herói inclui memória por NPC da cidade e resumo do Diário (mundo não linear, #21).
  */
 export function fichaAbas(g: Game, ped?: SheetPedagogyState): Record<AbaFicha, string> {
   const h = g.state.hero
@@ -101,17 +122,49 @@ export function fichaAbas(g: Game, ped?: SheetPedagogyState): Record<AbaFicha, s
   const due = dueReviews(vocab, lang, now)
   const heading = langProfileHeading(lang)
   const langName = langDisplayName(lang)
+  const cityShort = g.city.name.split('·')[0].trim()
 
-  const name = (id: string) => cat.items.find(i => i.id === id)
-  const items = Object.entries(h.items).filter(([, n]) => n > 0).map(([id, n]) => `<li>${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small>${n > 1 ? ` ×${n}` : ''}${renderItemProvenance(h.itemProvenance?.[id])}</li>`).join('') || '<li>—</li>'
-  const coll = h.collection.map(id => `<li>✦ ${esc(name(id)?.name ?? id)} <small>${esc(name(id)?.pt ?? '')}</small>${renderItemProvenance(h.itemProvenance?.[id])}</li>`).join('') || '<li>—</li>'
-  const friends = Object.entries(h.friends).map(([n, v]) => `<li>${esc(n)} ${'♥'.repeat(Math.min(v, 5))}</li>`).join('') || '<li>—</li>'
+  const itemDef = (id: string) => cat.items.find(i => i.id === id)
+  const npcLabel = (id: string, cityId: string) => {
+    const city = cityId === g.city.id ? g.city : world.cities[cityId]?.content
+    const npc = city?.npcs.find(n => n.id === id)
+    return city?.speakers[npc?.who ?? id] ?? id
+  }
+  const items = Object.entries(h.items)
+    .filter(([, n]) => n > 0)
+    .map(([id, n]) => {
+      const def = itemDef(id)
+      const provs = getItemProvenance(h, id)
+      const firstCity = provs[0]?.city
+      const provHtml = renderItemProvenance(provs, npcLabel)
+      const utility = def?.utility
+      return `<li class="inv-item">
+        <div class="inv-topo">
+          <b>${esc(def?.name ?? id)}</b> <small>${esc(def?.pt ?? '')}${n > 1 ? ` ×${esc(String(n))}` : ''}</small>
+          ${firstCity ? `<span class="inv-metodo">${esc(firstCity)}</span>` : ''}
+        </div>
+        ${provHtml}
+        ${utility ? `<small class="inv-utilidade">Utilidade: ${esc(utility)}</small>` : ''}
+      </li>`
+    }).join('') || '<li>—</li>'
+
+  const coll = h.collection.map(id => `<li>✦ ${esc(itemDef(id)?.name ?? id)} <small>${esc(itemDef(id)?.pt ?? '')}</small>${renderItemProvenance(getItemProvenance(h, id), npcLabel)}</li>`).join('') || '<li>—</li>'
+  const friends = Object.entries(h.friends).map(([n, v]) => `<li>${esc(n)} ${'♥'.repeat(Math.max(0, Math.min(v, 5)))}</li>`).join('') || '<li>—</li>'
   const stats = STATS.map(s => {
     const lv = statLevel(h.stats[s]), next = 8 * lv * lv, prev = 8 * (lv - 1) * (lv - 1)
     return `<li><b>${STAT_PT[s]}</b> ${lv}<i style="--p:${Math.round((h.stats[s] - prev) / (next - prev) * 100)}%"></i></li>`
   }).join('')
-  const jobs = cat.jobs.map(j => `<button type="button" class="job alvo-toque${h.job === j.id ? ' on' : ''}" data-j="${esc(j.id)}">${esc(j.pt)}<small>nv. ${jobLevel(h.jobs[j.id] ?? 0)}</small></button>`).join('')
-  const skills = cat.skills.map(s => `<li class="${h.skills.includes(s.id) ? 'tem' : ''}">${h.skills.includes(s.id) ? '✓' : '🔒'} ${esc(s.pt)} <small>${esc(cat.jobs.find(j => j.id === s.job)?.pt ?? '')} nv. ${s.level}</small></li>`).join('')
+
+  const jobs = cat.jobs.map(j => {
+    const desc = PROFESSION_GUIDE[j.id]?.actionsSummary ?? j.resumo ?? ''
+    return `<button type="button" class="job alvo-toque${h.job === j.id ? ' on' : ''}" data-j="${esc(j.id)}">
+      <strong>${esc(j.pt)}</strong>
+      <small>nv. ${jobLevel(h.jobs[j.id] ?? 0)}</small>
+      ${desc ? `<span class="job-desc">${esc(desc)}</span>` : ''}
+    </button>`
+  }).join('')
+
+  const skills = cat.skills.map(s => `<li class="${h.skills.includes(s.id) ? 'tem' : ''}">${h.skills.includes(s.id) ? '✓' : '🔒'} ${esc(s.pt)} <small>${esc(cat.jobs.find(j => j.id === s.job)?.pt ?? '')} nv. ${esc(String(s.level))}</small></li>`).join('')
 
   const maxExp = Math.max(4, ...LANG_SKILLS.map(sk => lp[sk].exposicao))
   const langRows = LANG_SKILLS.map(sk => {
@@ -146,6 +199,45 @@ export function fichaAbas(g: Game, ped?: SheetPedagogyState): Record<AbaFicha, s
     return `<button type="button" class="ficha-missao alvo-toque${isHi ? ' destaque' : ''}" data-open-mission="${esc(c.id)}" aria-label="${esc(`Abrir previsão de ${c.titulo}`)}">${isHi ? '★ ' : ''}${esc(c.titulo)}</button>`
   }).join('')
 
+  // (a) Progresso e memória por NPC da cidade atual
+  const npcRows = cityNpcStatuses(g).map(st => {
+    const prog = npcProgress(g.state, g.city, st.npcId)
+    const mem = g.state.npcMemory[st.npcId]
+    const interactions = mem?.interactions ?? (st.done ? 1 : 0)
+    const hearts = Math.max(h.friends[st.name] ?? 0, st.affinity)
+    const statusKey: keyof typeof NPC_STATUS_PT = st.done
+      ? 'concluido'
+      : (interactions > 0 || hearts > 0 || prog.tags.length > 0 || prog.clues.length > 0)
+        ? 'em-andamento'
+        : 'disponivel'
+    const noteParts = [
+      ...prog.tags.map(t => `lembra: ${t}`),
+      ...prog.clues.map(c => `pista: ${c}`),
+      ...(st.priceDelta < 0 ? [`desconto: ${fmtMoney(Math.abs(st.priceDelta))}`] : []),
+    ]
+    const metaParts = [
+      ...(st.role ? [st.role] : []),
+      `${interactions} ${interactions === 1 ? 'interação' : 'interações'}`,
+      ...(hearts > 0 ? ['♥'.repeat(Math.min(5, hearts))] : []),
+    ]
+    return `<li class="ficha-npc-item">
+      <div class="ficha-npc-topo">
+        <strong>${esc(st.name)}</strong>
+        <span class="quadro-status ${esc(statusKey)}">${esc(NPC_STATUS_PT[statusKey])}</span>
+      </div>
+      <small>${esc(metaParts.join(' · '))}</small>
+      ${noteParts.length ? `<p class="ficha-npc-nota">${esc(noteParts.join(' · '))}</p>` : ''}
+      <button type="button" class="ficha-ir-npc alvo-toque" data-sheet-goto-npc="${esc(st.npcId)}">Ir até ${esc(st.name)}</button>
+    </li>`
+  }).join('')
+
+  // (d) Resumo rápido do Diário de pistas
+  const cityDiary = diaryForCity(g.state.diary, g.city.id, { includeIncoming: true })
+  const diaryEntries = cityDiary.length ? cityDiary : g.state.diary.entries
+  const diaryPreview = diaryEntries.length
+    ? diaryEntries.slice(-3).reverse().map(e => `<li><strong>${esc(e.title)}</strong> <small>${esc(e.detail)}</small></li>`).join('')
+    : '<li class="ev-vazio">Nenhuma pista registrada ainda. Pergunte fora de missão ou use ações de profissão.</li>'
+
   const abas: Record<AbaFicha, string> = {
     idioma: `<section class="idioma-perfil" aria-label="${esc(heading)}">
       <h3>${esc(heading)} <small>sem ajuda × exposição</small></h3>
@@ -157,13 +249,24 @@ export function fichaAbas(g: Game, ped?: SheetPedagogyState): Record<AbaFicha, s
       <div class="prio-lista">${prioHtml}</div>
       ${challenges.length ? `<div class="ficha-missoes" aria-label="Missões desta cidade">${questChips}</div>` : ''}
     </details>`,
-    heroi: `<h2 class="ficha-titulo">Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
+    heroi: `<section class="ficha-rpg-bloco" aria-label="Progresso do personagem e do mundo"><h2 class="ficha-titulo">Nível ${h.level} <small>${h.xp}/${xpToNext(h.level)} XP · ${fmtMoney(h.money)}</small></h2>
     <div class="xp"><i style="width:${Math.round(h.xp / xpToNext(h.level) * 100)}%"></i></div>
     <h3>Atributos do personagem <small>não mede CEFR</small></h3>
     <ul class="stats">${stats}</ul>
     <h3>Profissão</h3><div class="jobs">${jobs}</div>
     <h3>Skills</h3><ul class="skills">${skills}</ul>
-    <h3>Amizades</h3><ul class="amizades">${friends}</ul>`,
+    <h3>Amizades</h3><ul class="amizades">${friends}</ul>
+    <section class="ficha-npcs" aria-label="Progresso e memória por morador">
+      <h3>Moradores em ${esc(cityShort)} <small>progresso e memória por NPC</small></h3>
+      <ul class="ficha-npc-lista">${npcRows || '<li>—</li>'}</ul>
+    </section>
+    <section class="ficha-diario" aria-label="Resumo do Diário de pistas">
+      <div class="ficha-diario-topo">
+        <h3>Diário de pistas <small>(${diaryEntries.length})</small></h3>
+        <button type="button" class="missao-sec alvo-toque" data-open-diary="1">Abrir Diário</button>
+      </div>
+      <ul class="ficha-diario-lista">${diaryPreview}</ul>
+    </section></section>`,
     bolsa: `<div class="cols"><div><h3>Inventário</h3><ul>${items}</ul></div><div><h3>Coleção</h3><ul>${coll}</ul></div></div>`,
   }
   return abas
@@ -212,14 +315,29 @@ export function renderSheet(
   g: Game,
   onChange: () => void,
   ped?: SheetPedagogyState,
-  onOpenChallenge?: (challengeId: string) => void,
+  onOpenChallenge?: ((challengeId: string) => void) | SheetCallbacks,
 ) {
+  const cb: SheetCallbacks = typeof onOpenChallenge === 'function'
+    ? { onOpenChallenge }
+    : (onOpenChallenge ?? {})
   const el = $('#ficha')
   el.innerHTML = renderSheetHtml(g, ped)
   el.hidden = false
   el.querySelector<HTMLButtonElement>('.fechar')!.onclick = () => { el.hidden = true }
-  ligarFicha(el, g, onChange, () => renderSheet(g, onChange, ped, onOpenChallenge), ped,
-    onOpenChallenge && (id => { el.hidden = true; onOpenChallenge(id) }))
+  ligarFicha(el, g, onChange, () => renderSheet(g, onChange, ped, cb), ped,
+    cb.onOpenChallenge && (id => { el.hidden = true; cb.onOpenChallenge!(id) }))
+  if (cb.onOpenDiary) {
+    el.querySelector<HTMLButtonElement>('[data-open-diary]')?.addEventListener('click', () => {
+      el.hidden = true
+      cb.onOpenDiary!()
+    })
+  }
+  if (cb.onGotoNpc) {
+    el.querySelectorAll<HTMLButtonElement>('[data-sheet-goto-npc]').forEach(b => b.onclick = () => {
+      el.hidden = true
+      cb.onGotoNpc!(b.dataset.sheetGotoNpc!)
+    })
+  }
 }
 
 let seen = 0

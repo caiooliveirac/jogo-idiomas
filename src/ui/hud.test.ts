@@ -1,11 +1,22 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { strasbourg } from '../content/strasbourg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { newGame, step, sayFree, consultWord, saveWordInGame, objectivePos, hint } from '../core/game.ts'
+import {
+  CANONICAL_KNOWLEDGE, askNpcOutOfQuest, choose, consultWord, focusNpc, hint, newGame,
+  objectivePos, saveWordInGame, sayFree, step, triggerProfessionAction, visibleChoices,
+} from '../core/game.ts'
 import { SAVE_VERSION } from '../core/pedagogia.ts'
 import { DAY_MS, review } from '../core/vocab.ts'
 import { botTick, runBot } from '../core/bot.ts'
+import { askGuide } from '../core/conhecimento.ts'
+import { getItemProvenance, setJob } from '../core/rpg.ts'
+import { isBlocked } from '../core/map.ts'
+import { applyStoryletConsequences, effectiveChoiceCost } from '../core/storylets.ts'
+import { world } from '../content/world.ts'
 import { completedChallengeIds, newlyCompletedChallenges, renderDialogHtml, renderStartScreenHtml } from './hud.ts'
 import { renderForecastCard } from './missao.ts'
 import {
@@ -164,6 +175,177 @@ it('migração da UI intermediária mantém encontros não salvos fora da fila',
   expect(savedWords(mem.vocab, 'de')).toEqual([])
 })
 
+describe('integração jogável: perguntar fora de missão, profissões, exploração livre e #18 (issue #28)', () => {
+  it('pergunta fora de missão no diálogo usa a mesma base canônica do Guia, grava encaminhamento no Diário e não inventa fatos', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 1000 }, rpg)
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    expect(g.state.talking).toBe('hug')
+
+    const q = 'Qual livro o Herr Weber procura em Strasbourg?'
+    const guide = askGuide(CANONICAL_KNOWLEDGE, 'freiburg', q, 'A2')
+    const rev0 = g.state.memoryRevision
+    const ask = askNpcOutOfQuest(g, 'hug', q)
+    expect(ask.matched).toBe(true)
+    expect(ask.known).toBe(false)
+    expect(ask.intentId).toBe(guide.intentId)
+    expect(ask.referral?.npcId).toBe('weber')
+    expect(g.state.memoryRevision).toBeGreaterThan(rev0)
+    expect(g.state.diary.entries.some(e => e.kind === 'encaminhamento' && e.npcId === 'weber')).toBe(true)
+
+    const html = renderDialogHtml(g)
+    expect(html).toContain('Perguntar fora de missão')
+    expect(html).toContain('Encaminhamento')
+    expect(html).toContain('Herr Weber')
+    expect(html).toContain('data-npc-goto-npc="weber"')
+    expect(html).toContain('Encaminhamento salvo no Diário')
+
+    // Quando o morador domina o tema, devolve exatamente o mesmo fato canônico do Guia
+    const guideBrezel = askGuide(CANONICAL_KNOWLEDGE, 'freiburg', 'Quanto custa a Brezel na padaria?', 'A2')
+    const npcBrezel = askNpcOutOfQuest(g, 'hug', 'Quanto custa a Brezel na padaria?')
+    expect(npcBrezel.known).toBe(true)
+    expect(npcBrezel.factId).toBe(guideBrezel.factId)
+
+    // Pergunta fora do escopo não inventa fatos
+    const unk = askNpcOutOfQuest(g, 'hug', 'Qual a distância até Júpiter?')
+    expect(unk.matched).toBe(false)
+    expect(unk.known).toBe(false)
+    expect(renderDialogHtml(g)).toContain('Não entendeu')
+  })
+
+  it('ações reais de profissão alteram estado concreto (preço justo, desconto, item com procedência, Diário) e aparecem no diálogo', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 2000 }, rpg)
+    setJob(g.state.hero, 'mercador', rpg)
+    const lukas = freiburg.npcs.find(n => n.id === 'lukas')!
+    g.state.player = { ...lukas.at }
+    step(g, 0.1)
+    expect(g.state.talking).toBe('lukas')
+
+    const beforeHtml = renderDialogHtml(g)
+    expect(beforeHtml).toContain('data-prof-action="lukas-avaliar-mel"')
+    expect(beforeHtml).toContain('data-prof-action="lukas-negociar-mel"')
+
+    const evalRes = triggerProfessionAction(g, 'lukas-avaliar-mel', 'lukas')
+    expect(evalRes.ok).toBe(true)
+    expect(evalRes.appraisal?.fairPrice).toBe(260)
+    expect(g.state.diary.entries.some(e => e.id === 'prof:lukas-avaliar-mel')).toBe(true)
+    expect(renderDialogHtml(g)).toContain('Preço justo estimado em 2,60 €')
+
+    const discRes = triggerProfessionAction(g, 'lukas-negociar-mel', 'lukas')
+    expect(discRes.ok).toBe(true)
+    expect(discRes.effectivePrice).toBe(240)
+    expect(g.state.npcMemory.lukas?.priceDelta).toBe(-80)
+    expect(renderDialogHtml(g)).toContain('Desconto aplicado: −0,80 €')
+    expect(renderDialogHtml(g)).toContain('preço efetivo: 2,40 €')
+  })
+
+  it('exploração livre não força #fim após uma única interação e recarregar após devolver o barco não repete a fuga (#18)', () => {
+    // Strasbourg: em modo exploração livre, falar com Madame Roux volta a explorar sem encerrar em #fim
+    const gs = newGame(strasbourg, strasbourgMapa, 'A1', { freeExplore: true, now: 3000 }, rpg)
+    gs.state.player = { ...strasbourg.npcs.find(n => n.id === 'roux')!.at }
+    step(gs, 0.1)
+    choose(gs, visibleChoices(gs).find(c => c.ok)!)
+    choose(gs, visibleChoices(gs).find(c => c.ok)!)
+    expect(gs.state.phase).toBe('explorar')
+    expect(gs.state.flags).toContain('roux')
+
+    // Freiburg: persiste devolvido + diary + itemProvenance + world e recarrega sem repetir o barquinho
+    const mem = loadSavedMemory(null, 4000)
+    const gf = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 4000 }, rpg)
+    gf.state.flags.push('devolvido')
+    gf.state.boat = 'devolvido'
+    // Visita Herr Weber fora de ordem para gerar pista de Strasbourg e procedência do item
+    focusNpc(gf, 'weber')
+    gf.state.player = { ...freiburg.npcs.find(n => n.id === 'weber')!.at }
+    step(gf, 0.1)
+    choose(gf, visibleChoices(gf).find(c => c.ok && !c.info && !c.skill)!)
+    choose(gf, visibleChoices(gf).find(c => c.ok && !c.info && !c.skill)!)
+    expect(gf.state.flags).toContain('pista:strasbourg-livro')
+    expect(getItemProvenance(gf.state.hero, 'carta-weber')[0]).toMatchObject({ city: 'freiburg', npc: 'weber' })
+    expect(gf.state.diary.entries.some(e => e.targetCity === 'strasbourg')).toBe(true)
+
+    captureMemory(mem, gf)
+    const reloaded = loadSavedMemory(serializeSavedMemory(mem), 5000)
+    expect(reloaded.diary?.entries.some(e => e.targetCity === 'strasbourg')).toBe(true)
+    expect(reloaded.world?.freiburg.flags).toContain('devolvido')
+    expect(getItemProvenance(reloaded.hero!, 'carta-weber')[0]).toMatchObject({ city: 'freiburg', npc: 'weber' })
+
+    // Ao recarregar Freiburg, o barco já está devolvido e andar pela praça NÃO repete a fuga
+    const gf2 = newGame(freiburg, freiburgMapa, 'A2', {
+      hero: reloaded.hero, lenaAmiga: reloaded.lenaAmiga, diary: reloaded.diary, world: reloaded.world, freeExplore: true, now: 6000,
+    }, rpg)
+    expect(gf2.state.boat).toBe('devolvido')
+    gf2.state.player = { ...freiburgMapa.anchors.lena }
+    for (let i = 0; i < 20; i++) step(gf2, 0.1)
+    expect(gf2.state.boat).toBe('devolvido')
+    expect(gf2.state.boats).toHaveLength(0)
+
+    // Ao viajar para Strasbourg com o save, Henri reconhece a pista do Herr Weber!
+    const gs2 = newGame(strasbourg, strasbourgMapa, 'A2', {
+      hero: reloaded.hero, diary: reloaded.diary, world: reloaded.world, freeExplore: true, now: 7000,
+    }, rpg)
+    gs2.state.player = { ...strasbourg.npcs.find(n => n.id === 'henri')!.at }
+    step(gs2, 0.1)
+    expect(gs2.state.shown.map(l => l.de).join(' ')).toContain('Herr Weber')
+  })
+
+  it('percurso headless completo por todos os NPCs, métricas da cena, base canônica alinhada e zero erros de console/exceção', () => {
+    const errSpy = vi.spyOn(console, 'error')
+    const warnSpy = vi.spyOn(console, 'warn')
+
+    // Regra 2: consequências declarativas alteram memória/desconto sem if por personagem
+    const gRule = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true }, rpg)
+    applyStoryletConsequences(gRule.state, gRule.state.hero, rpg, {
+      de: 'Danke!', pt: 'Obrigado!', ok: true,
+      consequences: { npcId: 'klara', affinityDelta: 1, priceDelta: -50, rememberTag: 'cortes', setFlags: ['desconto:macas'] },
+    }, 'klara')
+    expect(gRule.state.flags).toContain('desconto:macas')
+    expect(effectiveChoiceCost(gRule.state, { cost: 200 }, 'klara')).toBe(150)
+
+    // Conferir que nenhum NPC/encaminhamento da base canônica aponta para ID inexistente nas cidades reais
+    for (const npc of Object.values(CANONICAL_KNOWLEDGE.npcs)) {
+      const city = world.cities[npc.city]?.content
+      expect(city, `cidade ausente: ${npc.city}`).toBeDefined()
+      const exists = city.npcs.some(n => n.id === npc.id) || (city.lostItem && npc.id === 'lena')
+      expect(exists, `NPC ${npc.city}/${npc.id} em conhecimento.json não existe em world`).toBe(true)
+    }
+
+    // Todos os NPCs de Freiburg e Strasbourg são alcançáveis (Frau Hug fica atrás do balcão, acessível pela âncora hug)
+    for (const [city, map] of [[freiburg, freiburgMapa], [strasbourg, strasbourgMapa]] as const) {
+      for (const n of city.npcs) {
+        const approach = n.id === 'hug' ? map.anchors.hug : n.at
+        expect(isBlocked(map, approach), `${city.id}/${n.id} bloqueado`).toBe(false)
+      }
+    }
+
+    // Percorre todos os NPCs interativos fixos de Freiburg em ordem livre sem nenhuma exceção
+    const gf = newGame(freiburg, freiburgMapa, 'B1', { freeExplore: true, now: 1000 }, rpg)
+    for (const npcId of ['weber', 'opa', 'klara', 'lukas', 'jonas', 'hanna', 'hug']) {
+      focusNpc(gf, npcId)
+      gf.state.player = { ...freiburg.npcs.find(n => n.id === npcId)!.at }
+      step(gf, 0.1)
+      expect(gf.state.phase, `esperava diálogo com ${npcId}`).toBe('dialogo')
+      expect(renderDialogHtml(gf)).toContain('Perguntar fora de missão')
+      while (gf.state.phase === 'dialogo') {
+        const ok = visibleChoices(gf).find(c => c.ok && !c.info)!
+        choose(gf, ok)
+      }
+      expect(gf.state.phase).toBe('explorar')
+    }
+
+    // Confere presença do botão flutuante acessível #guiaBtn e overlay #guia no index.html
+    const indexHtml = readFileSync('index.html', 'utf8')
+    expect(indexHtml).toContain('id="guiaBtn"')
+    expect(indexHtml).toContain('min-width: 44px; min-height: 44px')
+    expect(indexHtml).toContain('id="guia"')
+
+    expect(errSpy).not.toHaveBeenCalled()
+    expect(warnSpy).not.toHaveBeenCalled()
+    errSpy.mockRestore()
+    warnSpy.mockRestore()
+  })
+})
+
 describe('regressão issue #22: progresso persiste após barquinho, padaria e fim de Freiburg', () => {
   it('1) concluir o barquinho, serializar, recarregar e reabrir avança para a padaria sem reiniciar lena_oi', () => {
     const mem = loadSavedMemory(null, 1000)
@@ -258,7 +440,7 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
     // Salva palavra e registra recuperação SRS
     const entry = saveWordInGame(g1, 'die Brezel', 'desafio', 'hug_oi', 'freiburg-padaria-pedido')
     review(g1.state.vocab, entry.key, 'recuperou', { now: t0 + 500 })
-    // Roda até concluir todas as missões
+    // Roda até concluir o arco da Lena/padaria/corrida
     runBot(g1, step, { textoLivre: true })
     expect(g1.state.phase).toBe('fim')
     captureMemory(mem, g1, true)
@@ -273,7 +455,8 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
       now: t0 + 5000,
     }, rpg)
     expect(g2.state.boat).toBe('devolvido')
-    expect(nextPendingChallenge('freiburg', g2.state.flags)).toBeUndefined()
+    // Os 3 desafios da Lena/padaria permanecem concluídos e os demais moradores seguem disponíveis (mundo não linear).
+    expect(nextPendingChallenge('freiburg', g2.state.flags)?.id).toBe('freiburg-jonas-versao')
     expect(g2.state.evidence.length).toBeGreaterThan(0)
     expect(questEvidence(g2, cityChallenges('freiburg')[0]).evidences.length).toBeGreaterThan(0)
     expect(g2.state.profile.de).toEqual(g1.state.profile.de)
@@ -284,7 +467,13 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
       due: t0 + 500 + DAY_MS,
     })
 
-    const summary = cityProgressSummary('freiburg', reloaded.progresso.freiburg)
+    // Concluindo também todos os demais moradores da praça, a cidade fica 100% concluída e sugere Strasbourg.
+    const allDoneFlags = [...new Set([
+      ...reloaded.progresso.freiburg.flags,
+      ...cityChallenges('freiburg').flatMap(c => c.contexto.fimFlags?.[0] ? [c.contexto.fimFlags[0]] : []),
+    ])]
+    expect(nextPendingChallenge('freiburg', allDoneFlags)).toBeUndefined()
+    const summary = cityProgressSummary('freiburg', { ...reloaded.progresso.freiburg, flags: allDoneFlags })
     expect(summary.allDone).toBe(true)
     expect(summary.destinations[0]?.to).toBe('strasbourg')
   })
@@ -338,6 +527,7 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
     // Função pura: não mutou mem original
     expect(mem.progresso.freiburg).toBeDefined()
     expect(fresh.progresso.freiburg).toBeUndefined()
+    expect(fresh.world?.freiburg).toBeUndefined()
     expect(fresh.hero).toEqual(beforeHero)
     expect(fresh.profile).toEqual(beforeProfile)
     expect(fresh.vocab).toEqual(beforeVocab)
@@ -354,6 +544,7 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
       profile: reloaded.profile,
       vocab: reloaded.vocab,
       progress: reloaded.progresso.freiburg,
+      world: reloaded.world,
       now: t0 + 1000,
     }, rpg)
     expect(gReplay.state.boat).toBe('antes')

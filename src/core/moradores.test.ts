@@ -129,6 +129,36 @@ describe('capítulo 2 e relógio da cidade', () => {
   })
 })
 
+it('integra capítulos, quadro livre e save durável sem gravar o relógio virtual', async () => {
+  const { captureMemory, cityNpcStatuses, loadSavedMemory, serializeSavedMemory } = await import('../ui/pedagogia-bridge.ts')
+  const g = newGame(freiburg, freiburgMapa, 'A2', { now: 1000, freeExplore: true }, rpg)
+  conversar(g, 'joris', de => de.startsWith('Ja, ich bin hier'))
+  expect(cityNpcStatuses(g).find(n => n.npcId === 'joris')?.available).toBe(false)
+  conversar(g, 'sommer', de => de.startsWith('Joris, der Zimmermann'))
+  expect(cityNpcStatuses(g).find(n => n.npcId === 'joris')?.available).toBe(true)
+  const mem = loadSavedMemory(null, 1000)
+  captureMemory(mem, g)
+  const loaded = loadSavedMemory(serializeSavedMemory(mem), 1000)
+  const resumed = newGame(freiburg, freiburgMapa, 'A2', { ...loaded, now: 1000, freeExplore: true }, rpg)
+  conversar(resumed, 'joris', de => de.startsWith('Frau Sommer hat Platz'))
+  expect(resumed.state.flags).toEqual(expect.arrayContaining(['joris:c1', 'joris:c2', 'sommer:c1']))
+  expect(resumed.state.flags.some(f => f.startsWith('dia:') || f.startsWith('periodo:'))).toBe(false)
+  expect(resumed.state.boat).toBe('antes')
+  expect(cityNpcStatuses(resumed).find(n => n.npcId === 'hanna')?.available).toBe(true)
+})
+
+it('o sub-passo do núcleo não caminha por cima da física da bicicleta nem consome a rota do quadro', () => {
+  const g = novo()
+  g.state.target = { x: g.state.player.x + 10, z: g.state.player.z }
+  g.state.route = [{ x: g.state.player.x + 20, z: g.state.player.z }]
+  const before = { ...g.state.player }
+  g.state.pilotando = true
+  step(g, 0.1)
+  expect(g.state.player).toEqual(before)
+  expect(g.state.route).toHaveLength(1)
+  expect(g.state.target).not.toBeNull()
+})
+
 describe('capítulo 3, caderno de viagem e ritual da manhã', () => {
   const sabado10h = new Date(2026, 11, 12, 10, 0).getTime()
   const seg = new Date(2026, 11, 7, 8, 0).getTime()
