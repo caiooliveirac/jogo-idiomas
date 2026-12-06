@@ -27,6 +27,15 @@ describe('horizonte de Freiburg', () => {
     }
   })
 
+  it('casas de fundo têm fachada pintada sorteada, não parede lisa', () => {
+    const uv = telhados.geometry.attributes.uv
+    expect(uv).toBeDefined()
+    expect((telhados.material as THREE.MeshLambertMaterial).map).toBeTruthy()
+    const fachadas = new Set<number>()
+    for (let i = 0; i < uv.count; i++) if (uv.getY(i) > 0.3) fachadas.add(Math.min(7, Math.floor(uv.getX(i) * 8)))
+    expect(fachadas.size).toBe(8)
+  })
+
   it('Floresta Negra alta a leste, planície do Reno baixa a oeste, Schlossberg o ponto mais alto da frente', () => {
     const leste = perfilCrista(0.3, 0), oeste = perfilCrista(Math.PI, 0)
     expect(leste).toBeGreaterThan(oeste * 2)
