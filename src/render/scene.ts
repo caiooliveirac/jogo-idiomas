@@ -563,6 +563,8 @@ export function createView(
 
   // céu, sol e sombra macia que segue o jogador e oclusão de ambiente (ambiente.ts), só na rua
   const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera)
+  // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
+  ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
