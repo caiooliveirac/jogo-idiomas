@@ -22,11 +22,11 @@ export function casasComuns(m: MapData): Box[] {
 
 /** Fileira de vagas por casa comum. `larguraTipica` = fachada típica de uma casa do kit (m). */
 export function casario(m: MapData, larguraTipica = 4.6): Vaga[] {
-  const kit = m.kitCasas ?? []
-  if (!kit.length) return []
   const vagas: Vaga[] = []
   casasComuns(m).forEach((b, bi) => {
-    const frente = frenteDa(b)
+    const kit = b.kit ?? m.kitCasas ?? []
+    if (!kit.length) return
+    const frente = b.frente ?? frenteDa(b)
     const aoLongoX = frente === '+z' || frente === '-z'
     const comprimento = aoLongoX ? b.w : b.d, profundidade = aoLongoX ? b.d : b.w
     const n = Math.max(1, Math.round(comprimento / larguraTipica))
