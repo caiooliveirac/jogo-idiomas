@@ -4,6 +4,7 @@ import { ORDERS } from '../content/encomendas/index.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
+import { captureCityInteriors, clearActiveCityInteriors, type SavedCityInteriors } from '../core/interiores.ts'
 import { destinations } from '../core/world.ts'
 import {
   migrate, saveV, sanitizeCityProgress, hasCityProgressData, normalizeOrdersMap,
@@ -15,6 +16,7 @@ import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
 export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
+export type { SavedCityInteriors }
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
@@ -250,6 +252,14 @@ export function captureMemory(
   const orders = normalizeOrdersMap(g.state.orders)
   if (Object.keys(orders).length > 0) mem.orders = orders
   else delete mem.orders
+  const cityInteriors = captureCityInteriors(g)
+  if (cityInteriors) {
+    mem.interiors ??= {}
+    mem.interiors[cityKey] = cityInteriors
+  } else if (mem.interiors) {
+    delete mem.interiors[cityKey]
+    if (Object.keys(mem.interiors).length === 0) delete mem.interiors
+  }
 }
 
 /**
@@ -279,6 +289,12 @@ export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
     if (kept.length && next.world[key]) next.world[key].flags = kept
     else delete next.world[key]
     if (Object.keys(next.world).length === 0) delete next.world
+  }
+  if (next.interiors?.[key]) {
+    const keptInterior = clearActiveCityInteriors(next.interiors[key])
+    if (keptInterior) next.interiors[key] = keptInterior
+    else delete next.interiors[key]
+    if (Object.keys(next.interiors).length === 0) delete next.interiors
   }
   return next
 }

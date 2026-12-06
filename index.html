@@ -246,6 +246,26 @@
   .encomenda-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
   .encomenda-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
+  /* Interiores jogáveis: indicador de ambiente, saída acessível e painel de inspeção */
+  #interior-banner { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 48px); left: 10px; z-index: 6; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(251,245,234,.95); border: 2px solid var(--borda); border-radius: 12px; padding: 4px 8px 4px 12px; box-shadow: 0 4px 14px rgba(43,36,32,.16); }
+  .interior-badge-nome { font-weight: 700; font-size: 14px; color: var(--tinta); }
+  .interior-sair { background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; min-height: 44px; font-weight: 700; font-size: 14px; }
+  .interior-sair:hover, .interior-sair:focus-visible { background: #983222; outline: 2px solid var(--tinta); outline-offset: 1px; }
+  #interior-painel { z-index: 20; }
+  #interior-painel .interior-card { position: relative; width: min(560px, 100%); max-height: 88vh; overflow: auto; }
+  .interior-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .interior-kicker { margin: 0 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #7a6a5a; }
+  .interior-subtitulo { margin: 2px 0 0; font-size: 14px; color: #6a5a4a; }
+  .interior-fechar { background: #fff; border: 1px solid var(--borda); border-radius: 10px; min-width: 44px; min-height: 44px; font-size: 18px; flex-shrink: 0; }
+  .interior-texto { margin: 12px 0; padding: 12px 14px; background: #fffdf7; border: 2px solid var(--borda); border-radius: 12px; }
+  .interior-texto .de { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
+  .interior-pt { margin: 6px 0 0; font-size: 14px; color: #5f5042; }
+  .interior-glosa-wrap { margin-top: 6px; }
+  .interior-historia { margin: 10px 0 0; padding: 10px 12px; border-left: 4px solid #b8843b; background: #f6eedf; border-radius: 0 10px 10px 0; font-size: 14px; color: #4e3b28; }
+  .interior-historia b { display: block; margin-bottom: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #6e4a1c; }
+  .interior-historia p { margin: 0; }
+  .interior-acoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
   @media (max-width: 768px), (pointer: coarse) {
     .alvo-toque { min-height: 44px; min-width: 44px; }
     .motivos .motivo-btn.alvo-toque { min-height: 48px; }
@@ -264,11 +284,13 @@
 <canvas id="cena"></canvas>
 <div id="rotulos"></div>
 <div id="topo"><span id="nivel">—</span><span id="objetivo">Freiburg · Münsterplatz</span><button id="encomendasBtn" class="alvo-toque" hidden aria-label="encomendas">Encomendas</button><button id="missaoBtn" class="alvo-toque" hidden aria-label="previsão das missões">Missões</button><button id="fichaBtn" class="alvo-toque" hidden aria-label="ficha do personagem"><span id="nivelHeroi">Nv 1</span> ☰</button><button id="som" class="alvo-toque" aria-label="som">🔊</button></div>
+<div id="interior-banner" hidden aria-live="polite"></div>
 <div id="avisos"></div>
 <canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
 <div id="ficha" class="tela" hidden></div>
 <div id="missao" class="tela" hidden></div>
 <div id="encomenda" class="tela" hidden></div>
+<div id="interior-painel" class="tela" hidden></div>
 <div id="vocab-painel" hidden></div>
 <div id="estacao" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>

@@ -2,6 +2,8 @@
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
 import { RELOGIO_FLAGS } from './relogio.ts'
 import { clipId } from './clip.ts'
+import type { OrderDef } from './encomendas.ts'
+import { validateInteriorDef } from './interiores.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
@@ -50,6 +52,8 @@ export interface ValidateContentOptions {
   availableAudioFiles?: Iterable<string>
   /** Flags extras fornecidas por estado/memória externa além das conhecidas do motor. */
   extraKnownFlags?: Iterable<string>
+  /** Catálogo opcional para validar vínculos de interiores sem importar conteúdo no núcleo. */
+  orders?: readonly OrderDef[]
 }
 
 export const DENSITY_REFERENCE = {
@@ -525,6 +529,18 @@ function validateCity(
       errors.push({ scope, code: 'spot-unreachable', message: `Ponto "${spot.id}" não possui ponto caminhável ao alcance de interação` })
     }
   }
+  const seenInteriors = new Set<string>()
+  for (const interior of map.interiors ?? []) {
+    const iScope = `${scope}:interior:${interior.id || 'sem-id'}`
+    if (interior.id && seenInteriors.has(interior.id)) {
+      errors.push({ scope: iScope, code: 'interior-duplicate', message: `interior duplicado em ${cityId}: "${interior.id}"` })
+    }
+    if (interior.id) seenInteriors.add(interior.id)
+    const iRes = validateInteriorDef(interior, map, city)
+    for (const issue of iRes.errors) {
+      errors.push({ scope: iScope, code: issue.code, message: issue.message })
+    }
+  }
 
   // Mesmos IDs de nós em A1/A2/B1
   const nodeSets = LEVELS.map(l => new Set(Object.keys(city.dialog[l] ?? {})))
@@ -809,6 +825,22 @@ export function validateWorldContent(
   for (const [cityId, entry] of cityEntries) {
     totalChallenges += entry.content.challenges?.length ?? 0
     cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, options.extraKnownFlags))
+    if (options.orders) {
+      for (const interior of entry.map.interiors ?? []) {
+        for (const target of [...interior.fixtures, ...interior.npcs]) {
+          if (target.interaction?.kind !== 'order') continue
+          const orderId = target.interaction.orderId
+          const order = options.orders.find(o => o.id === orderId)
+          if (!order || ![order.cluePoint, order.counterPoint, order.returnPoint].some(p => p.cityId === cityId)) {
+            errors.push({
+              scope: `city:${cityId}:interior:${interior.id}`,
+              code: 'interior-order-link',
+              message: `alvo "${target.id}" aponta para encomenda inexistente nesta cidade: "${orderId}"`,
+            })
+          }
+        }
+      }
+    }
   }
 
   // Validação das Quests

@@ -2,6 +2,7 @@
 // Inspiração: docs/research/freiburg-viva/01-cidade-osm-desempenho.md (catedral no meio,
 // Kaufhaus vermelho ao sul, Kornhaus ao norte, Bächle rente às casas).
 import type { MapData } from '../core/map.ts'
+import { freiburgInteriors } from './interiores.ts'
 
 const ARENITO = '#b0563f', OCRE = '#d9a85b', CREME = '#e9dcc0', ROSA = '#d99a8a', VERDE = '#9fb48a', AZUL = '#9db3c8'
 const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
@@ -120,4 +121,5 @@ export const freiburgMapa: MapData = {
     { text: '← Rathaus', at: { x: -45, z: 13.5 } },
   ],
   stations: [{ id: 'freiburg', at: { x: -47.25, z: 7.5 }, label: 'Hauptbahnhof' }],
+  interiors: freiburgInteriors,
 }
