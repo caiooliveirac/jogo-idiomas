@@ -1,6 +1,6 @@
 # Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
 
-> Vault do Mac inacessível e não sincronizado. Reconcilie os blocos, rode `npm run peso` e remova os já copiados.
+> Vault inacessível/não sincronizado. Reconcilie, rode `npm run peso` e remova os blocos copiados.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
@@ -10,17 +10,16 @@
 
 ## `inicio.md` (≤ 2 KB)
 ```markdown
-- Constituição raiz, 12 princípios, matriz `#1/#4/#7/#8/#12` e próximas entregas → `docs/constituicao.md`
-- Contratos temáticos (carregar só o da tarefa) → `docs/pedagogia.md` · `docs/contratos/{narrativa-estado,npc-knowledge,mundo-cidade,agenda-recompensas,pipeline-conteudo}.md`
+- Constituição, matriz e roteador dos 6 contratos → `docs/constituicao.md` (carregar só o contrato pertinente).
 - Núcleo pedagógico → `specs/pedagogia.md` · `docs/pedagogia.md`
 ```
 
 ## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando
 ```markdown
 - Escala da rua: validar câmera no ombro e caminhada de 1,45 m/s no celular.
-- P-26 Evidência: 1 demonstrado só na 1ª tentativa sem ajuda; ajuda/nova tentativa = exposição; digitado ≠ fala. Rigor ok no preview?
-- P-27 Revisão: fila única em `vocab.ts`, SM-2 reduzido até auditar FSRS do legado `idiomas`. Curva e teto diário?
-- P-28 Ficha: "Personagem (nível, XP, profissão)" separado de "Idioma (6 skills)" + chips de previsão. Nomes e ordem?
+- P-26 Rigor no preview? Demonstração só na 1ª tentativa sem ajuda; ajuda/repetição = exposição; digitado ≠ fala.
+- P-27 Fila única `vocab.ts`, SM-2 até auditar FSRS legado. Curva/teto diário?
+- P-28 Ficha: RPG separado de 6 skills linguísticas + previsão. Nomes/ordem?
 - P-29 Liberdade: meta de 6–7 opções simultâneas está boa? Quantas no primeiro pacote de Freiburg?
 - P-30 Agenda: 3 novidades/dia (encontro, oportunidade, surpresa) + arco semanal; tamanho do bônus de assiduidade?
 - P-31 Densidade: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; piso 30 FPS mobile. Confirmar após medir 4/8/12 animados.
@@ -42,16 +41,15 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
+## `handoffs/2026-12-06-2-bis-ill-main.md` (≤ 1 KB)
 ```markdown
-- #47 t3: revisão das duas encomendas por dados; autonomia de main preservada.
-- Pista/ajuda/engano persistem; recompensa única; escuta exige clipe pertinente e modo só áudio.
-- Roteamento pedestre reaproveitado de #46, passagem de prática no replay sem saldo.
-- Provas e ensaio #46: docs/evidencias/issue-47/verificacao.md; dono valida no preview.
-- Pendências: vault real não sincronizado; validar conforto da passagem de prática, arte, toque e fluência (P-26/P-31/P-35).
+- #48 (#74/#80): 3ª pessoa, escalas, #60 e #47/PR #71 conciliados. Áudio para antes de responder/abrir encomenda; reset conserva pistas e bis, save v3 mantém world/diary/orders.
+- Provas: `docs/evidencias/issue-48/revisao-pos-merge.txt`.
+- Preview: `?cidade=strasbourg` → estojo Ill, mudo, dedicatória, Henri; Freiburg → Hug.
 ```
 
-## `handoffs/2026-12-06-escala.md`
+## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
 ```markdown
-- Freiburg/Strasbourg em metros. Circuito jogável e relatório: `npm run escala` (incluído no check).
+- #47 t3: duas encomendas por dados; pista/ajuda/engano persistem; recompensa única; escuta só com clipe em modo só áudio; passagem de prática no replay sem saldo.
+- Provas: `docs/evidencias/issue-47/verificacao.md`; escala/circuito no `check`.
 ```

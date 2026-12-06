@@ -249,6 +249,14 @@ export interface CityProgress {
   challengeAssists?: Record<string, Assist[]>
 }
 
+export interface SavedWorldCity {
+  flags: string[]
+  completedStorylets?: string[]
+  npcMemory?: Record<string, unknown>
+  attemptedNodes?: string[]
+  challengeAssists?: Record<string, Assist[]>
+}
+
 export interface SavedState {
   v: typeof SAVE_VERSION
   visitas: number
@@ -260,6 +268,10 @@ export interface SavedState {
   vocab: VocabStore
   interesses: string[]
   progresso: Record<string, CityProgress>
+  /** Progresso de storylets e memória por NPC vindo do PR #46 (preservado sem duplicar memória). */
+  world?: Record<string, SavedWorldCity>
+  /** Diário do PR #46: preservado integralmente enquanto esta versão não o edita. */
+  diary?: { v: 1; entries: unknown[] }
   /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
   orders?: Record<string, OrderProgress>
 }
@@ -274,6 +286,9 @@ export interface SaveInput {
   vocab?: VocabStore
   interesses?: string[]
   progresso?: Record<string, CityProgress>
+  world?: Record<string, SavedWorldCity>
+  /** Diário do PR #46: preservado integralmente enquanto esta versão não o edita. */
+  diary?: { v: 1; entries: unknown[] }
   orders?: Record<string, OrderProgress>
 }
 
@@ -612,6 +627,12 @@ export function rankQuests(quests: QuestDef[], prio: Priorities, level: Level): 
 }
 
 const TRANSIENT_BOAT_FLAGS = new Set(['falou_lena', 'reabriu', 'ajudando', 'ignorou', 'saudou'])
+const TRANSIENT_THEO_BIS_FLAGS = new Set([
+  'theo:bis-repetir',
+  'theo:bis-surpreender',
+  'theo:bis-tocou-valsa',
+  'theo:bis-tocou-alegre',
+])
 export const RACE_DONE_FLAGS = ['venceu', 'perdeu', 'rennen:nein', 'rennen:concluido']
 
 export function emptyCityProgress(): CityProgress {
@@ -662,6 +683,7 @@ export function sanitizeCityProgress(raw: unknown): CityProgress {
   const hasDevolvido = rawFlags.includes('devolvido') || obj.boat === 'devolvido'
   const hasPadaria = rawFlags.includes('padaria')
   const hasRaceDone = RACE_DONE_FLAGS.some(f => rawFlags.includes(f))
+  const hasTheoBisConcluido = rawFlags.includes('theo:bis-concluido')
 
   const flags: string[] = []
   for (const f of rawFlags) {
@@ -671,6 +693,8 @@ export function sanitizeCityProgress(raw: unknown): CityProgress {
     if ((!hasDevolvido || !hasPadaria) && RACE_DONE_FLAGS.includes(f)) continue
     if ((!hasRaceDone || !hasDevolvido || !hasPadaria) && f === 'rennen_aberto') continue
     if ((!hasDevolvido || !hasPadaria) && f === 'reencontro') continue
+    if (!hasTheoBisConcluido && (TRANSIENT_THEO_BIS_FLAGS.has(f) || f.startsWith('theo:dedicatoria:'))) continue
+    if (f === 'theo:estilo-alegre' && rawFlags.includes('theo:estilo-valsa')) continue
     flags.push(f)
   }
   if (hasDevolvido && !flags.includes('devolvido')) flags.unshift('devolvido')
@@ -856,6 +880,51 @@ function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, Ci
   return out
 }
 
+function normalizeSavedWorldCity(raw: unknown): SavedWorldCity | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const obj = raw as Record<string, unknown>
+  const flags = cleanStringList(obj.flags)
+  const hasCompleted = Array.isArray(obj.completedStorylets)
+  const completedStorylets = hasCompleted ? cleanStringList(obj.completedStorylets) : undefined
+  const hasNpcMemory = Boolean(obj.npcMemory && typeof obj.npcMemory === 'object' && !Array.isArray(obj.npcMemory))
+  const npcMemory = hasNpcMemory ? structuredClone(obj.npcMemory as Record<string, unknown>) : undefined
+  const attemptedNodes = cleanStringList(obj.attemptedNodes)
+  const challengeAssists: Record<string, Assist[]> = {}
+  if (obj.challengeAssists && typeof obj.challengeAssists === 'object' && !Array.isArray(obj.challengeAssists)) {
+    for (const [id, values] of Object.entries(obj.challengeAssists as Record<string, unknown>)) {
+      const k = id.trim()
+      if (!k || !Array.isArray(values)) continue
+      const assists = [...new Set(values.filter((a): a is Assist => ASSISTS.includes(a as Assist) && a !== 'nenhuma'))]
+      if (assists.length) challengeAssists[k] = assists
+    }
+  }
+  const hasData = flags.length > 0
+    || Boolean(completedStorylets?.length)
+    || Boolean(npcMemory && Object.keys(npcMemory).length > 0)
+    || attemptedNodes.length > 0
+    || Object.keys(challengeAssists).length > 0
+  if (!hasData) return null
+  return {
+    flags,
+    ...(completedStorylets !== undefined ? { completedStorylets } : {}),
+    ...(npcMemory !== undefined ? { npcMemory } : {}),
+    ...(attemptedNodes.length ? { attemptedNodes } : {}),
+    ...(Object.keys(challengeAssists).length ? { challengeAssists } : {}),
+  }
+}
+
+export function normalizeSavedWorldMap(raw: unknown): Record<string, SavedWorldCity> {
+  const out: Record<string, SavedWorldCity> = {}
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  for (const [cityId, entry] of Object.entries(raw as Record<string, unknown>)) {
+    const key = cityId.trim().toLowerCase()
+    if (!key) continue
+    const clean = normalizeSavedWorldCity(entry)
+    if (clean) out[key] = clean
+  }
+  return out
+}
+
 /** Serializa estado versionado (perfil, vocab, progresso das cidades e metadados) para string JSON sem depender de localStorage. */
 export function saveV(input: SaveInput): string {
   const vocab = input.vocab ? normalizeVocabStore(input.vocab) : lexToVocab(input.lex ?? {}, 'de')
@@ -863,6 +932,7 @@ export function saveV(input: SaveInput): string {
   const lex = input.lex ? { ...input.lex } : vocabToLex(vocab)
   const level = typeof input.level === 'string' && LEVELS.includes(input.level) ? input.level : undefined
   const progresso = normalizeProgressMap(input.progresso)
+  const world = input.world ? normalizeSavedWorldMap(input.world) : {}
   const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
   const payload: SavedState = {
     v: SAVE_VERSION,
@@ -875,9 +945,18 @@ export function saveV(input: SaveInput): string {
     vocab,
     interesses: [...new Set((input.interesses ?? []).map(i => i.trim().toLowerCase()).filter(Boolean))],
     progresso,
+    ...(Object.keys(world).length > 0 ? { world } : {}),
+    ...diaryField(input.diary),
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
   }
   return JSON.stringify(payload)
+}
+
+function diaryField(raw: unknown): Pick<SavedState, 'diary'> {
+  if (!raw || typeof raw !== 'object') return {}
+  const d = raw as { v?: unknown; entries?: unknown }
+  return d.v === 1 && Array.isArray(d.entries)
+    ? { diary: { v: 1, entries: structuredClone(d.entries) } } : {}
 }
 
 /**
@@ -916,11 +995,30 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const interesses = Array.isArray(obj.interesses)
     ? [...new Set(obj.interesses.filter((x): x is string => typeof x === 'string').map(x => x.trim().toLowerCase()).filter(Boolean))]
     : []
+  const world = normalizeSavedWorldMap(obj.world)
+  const worldField = { ...(Object.keys(world).length > 0 ? { world } : {}), ...diaryField(obj.diary) }
   const progresso = obj.progresso && typeof obj.progresso === 'object'
     ? normalizeProgressMap(obj.progresso)
     : version < 3
       ? inferLegacyProgress(lenaAmiga, hero)
       : {}
+  for (const [cityKey, wCity] of Object.entries(world)) {
+    const existing = progresso[cityKey] ?? emptyCityProgress()
+    const merged = sanitizeCityProgress({
+      ...existing,
+      flags: [...existing.flags, ...wCity.flags],
+      challengeAssists: Object.fromEntries([...new Set([
+        ...Object.keys(existing.challengeAssists ?? {}), ...Object.keys(wCity.challengeAssists ?? {}),
+      ])].map(id => [id, [...(existing.challengeAssists?.[id] ?? []), ...(wCity.challengeAssists?.[id] ?? [])]])),
+    })
+    if (hasCityProgressData(merged)) progresso[cityKey] = merged
+    // A preferência tem a mesma representação nos dois schemas; não ressuscitar
+    // uma escolha descartada nem flags transitórias de um bis interrompido.
+    wCity.flags = wCity.flags.filter(f => !f.startsWith('theo:') || merged.flags.includes(f))
+    for (const f of merged.flags.filter(f => f.startsWith('theo:'))) {
+      if (!wCity.flags.includes(f)) wCity.flags.push(f)
+    }
+  }
   const orders = normalizeOrdersMap(obj.orders)
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
 
@@ -981,7 +1079,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...ordersField }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField }
   }
 
   const vocab = obj.vocab
@@ -990,5 +1088,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...ordersField }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField }
 }

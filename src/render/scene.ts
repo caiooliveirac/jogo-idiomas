@@ -102,6 +102,91 @@ function boat(sail: string, hull: string) {
   return g
 }
 
+// Um mesmo objeto pode ser declarado no mapa, no spot ou em ambos.
+export function accordionCasePositions(map: MapData, city: CityContent): Vec[] {
+  const positions: Vec[] = []
+  const add = (p: Vec) => {
+    if (!positions.some(c => Math.hypot(c.x - p.x, c.z - p.z) < 0.6)) positions.push({ x: p.x, z: p.z })
+  }
+  for (const p of map.props) if (p.kind === 'estojo') add(p)
+  for (const sp of city.spots ?? []) if (sp.kind === 'estojo-acordeao') add(sp.at)
+  return positions
+}
+
+export function accordionCase(x: number, z: number) {
+  const g = new THREE.Group()
+  const leather = new THREE.MeshStandardMaterial({ color: '#3f2417', roughness: 0.78 })
+  const lidLeather = new THREE.MeshStandardMaterial({ color: '#4d2d1d', roughness: 0.75 })
+  const lining = new THREE.MeshStandardMaterial({ color: '#a6333a', roughness: 0.9 })
+  const cream = new THREE.MeshStandardMaterial({ color: '#f6ecd7', roughness: 0.85 })
+  const brass = new THREE.MeshStandardMaterial({ color: '#d8b048', metalness: 0.65, roughness: 0.3 })
+  const darkWood = new THREE.MeshStandardMaterial({ color: '#2c1e16', roughness: 0.8 })
+
+  // Base do estojo de couro/madeira escura em escala humana (~0,78 × 0,28 × 0,52 m)
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.28, 0.52), leather)
+  base.position.y = 0.14; base.castShadow = base.receiveShadow = true; g.add(base)
+
+  // Forro avermelhado visível na abertura + caderno de partitura claro apoiado dentro
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.05, 0.42), lining)
+  inner.position.y = 0.27; g.add(inner)
+  const booklet = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.025, 0.22), cream)
+  booklet.position.set(-0.12, 0.305, 0.02); booklet.rotation.y = 0.16; g.add(booklet)
+  // Sugestão do teclado/fole do acordeão ao lado do forro
+  const keys = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.06, 0.10), cream)
+  keys.position.set(0.16, 0.315, -0.07); g.add(keys)
+  const bellows = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.16), darkWood)
+  bellows.position.set(0.16, 0.325, 0.07); g.add(bellows)
+
+  // Tampa aberta inclinada para trás expondo o forro avermelhado para quem chega pela praça
+  const lidPivot = new THREE.Group()
+  lidPivot.position.set(0, 0.28, 0.25)
+  lidPivot.rotation.x = 0.28
+  const lidShell = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.50, 0.06), lidLeather)
+  lidShell.position.set(0, 0.25, 0.03); lidShell.castShadow = true; lidPivot.add(lidShell)
+  const lidTrim = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.42, 0.025), cream)
+  lidTrim.position.set(0, 0.25, -0.004); lidPivot.add(lidTrim)
+  const lidLining = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.36, 0.025), lining)
+  lidLining.position.set(0, 0.25, -0.012); lidPivot.add(lidLining)
+  g.add(lidPivot)
+
+  // Fechos dourados e alça frontal (lado -z voltado para quem chega da praça)
+  for (const sx of [-0.24, 0.24]) {
+    const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.10, 0.04), brass)
+    clasp.position.set(sx, 0.21, -0.27); g.add(clasp)
+  }
+  for (const sx of [-0.38, 0.38]) {
+    const corner = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), brass)
+    corner.position.set(sx, 0.26, -0.25); g.add(corner)
+  }
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.055, 0.05), darkWood)
+  handle.position.set(0, 0.145, -0.28); g.add(handle)
+
+  // Pequeno apoio musical (estante de partitura ~1,02 m) ao lado do estojo
+  const stand = new THREE.Group()
+  stand.position.set(0.68, 0, 0.08)
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.05, 6), darkWood)
+  foot.position.y = 0.025; foot.castShadow = true; stand.add(foot)
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.035, 1.0, 8), darkWood)
+  pole.position.y = 0.52; pole.castShadow = true; stand.add(pole)
+  const desk = new THREE.Group()
+  desk.position.set(0, 1.02, 0)
+  desk.rotation.x = -0.52
+  const board = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.32, 0.035), darkWood)
+  board.castShadow = true; desk.add(board)
+  const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.26, 0.02), cream)
+  sheet.position.z = -0.02; desk.add(sheet)
+  for (const sy of [0.06, -0.03]) {
+    const stave = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.015, 0.01), darkWood)
+    stave.position.set(0, sy, -0.032); desk.add(stave)
+  }
+  stand.add(desk)
+  g.add(stand)
+
+  g.position.set(x, 0, z)
+  g.rotation.y = -Math.PI / 8
+  return g
+}
+
 function waterStrip(pts: Vec[], tex: THREE.Texture, scene: THREE.Scene) {
   const mats: THREE.MeshStandardMaterial[] = []
   for (let i = 1; i < pts.length; i++) {
@@ -313,6 +398,7 @@ export function createView(
       gr.position.set(p.x, 0.08, p.z); scene.add(gr)
     }
   }
+  for (const p of accordionCasePositions(map, city)) scene.add(accordionCase(p.x, p.z))
 
   for (const st of map.stations ?? []) {
     const booth = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.4, 1.6), new THREE.MeshStandardMaterial({ color: '#2f5d8a' }))

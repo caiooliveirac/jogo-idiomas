@@ -1,7 +1,7 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { escala } from './escala.ts'
-import type { BarkKey, Choice, CityContent, DialogNode, Level, Line, Vec, Word } from './types.ts'
+import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, Line, MotifCue, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type MapData } from './map.ts'
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, gainStat, gainXp, normalizeHero, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
@@ -168,7 +168,9 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
 }
 
-export const has = (s: State, f?: string) => !f || (f.startsWith('!') ? !s.flags.includes(f.slice(1)) : s.flags.includes(f))
+const hasOne = (s: State, f: string) => (f.startsWith('!') ? !s.flags.includes(f.slice(1)) : s.flags.includes(f))
+export const has = (s: State, f?: FlagCond): boolean =>
+  !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
 const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push(f); s.memoryRevision++ } }
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
@@ -288,15 +290,24 @@ export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto
   return e
 }
 
-/** Onde está um morador agora (Lena anda; os outros ficam na âncora). */
+/** Onde está um morador ou ponto de exploração agora (Lena anda; os outros ficam na âncora). */
 export function npcPos(g: Game, id: string): Vec {
   if (id === 'lena') return g.state.lena
-  return g.city.npcs.find(n => n.id === id)?.at ?? g.state.player
+  return g.city.npcs.find(n => n.id === id)?.at
+    ?? g.city.spots?.find(sp => sp.id === id)?.at
+    ?? g.state.player
 }
 
 export function currentNode(g: Game): DialogNode | null {
   const s = g.state
   return s.node ? g.city.dialog[s.level][s.node] : null
+}
+
+/** Motivos musicais declarados no nó atual filtrados pelas condições de flags. */
+export function visibleMotifs(g: Game): MotifCue[] {
+  const n = currentNode(g)
+  if (!n?.motifs?.length) return []
+  return n.motifs.filter(m => has(g.state, m.if))
 }
 
 export function visibleChoices(g: Game): Choice[] {
@@ -319,7 +330,7 @@ function show(g: Game, lines: Line[]) {
   const ch = challengeForNode(g, g.state.node)
   recordWordsFromLines(g, lines, ch ? 'desafio' : 'dialogo', `${g.state.level} ${g.state.node ?? 'dialogo'}`)
   if (ch?.contexto.evento === 'barco_pego' && lines.some(l => l.pista)) g.state.boatCue = true
-  if (lines.length) stat(g, 'escuta', 1)
+  if (lines.length && !currentNode(g)?.rewardOnly) stat(g, 'escuta', 1)
 }
 
 function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
@@ -385,8 +396,10 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     detalhe: ownWords ? `Resposta: "${ownWords}"` : `Escolheu "${choice.de}"`,
   }
 
+  const rewardOnly = currentNode(g)?.rewardOnly === true
+  const alreadyRewarded = Boolean(choice.rewardOnce && s.flags.includes(choice.rewardOnce))
   noteSaid(s.lex, g.city.lexicon, ownWords ?? choice.de, s.t)
-  stat(g, 'fala', ownWords ? 3 : 1)
+  if (!rewardOnly && !alreadyRewarded) stat(g, 'fala', ownWords ? 3 : 1)
   for (const f of choice.set ?? []) flag(s, f)
   if (!choice.ok) {
     s.stats.mistakes++
@@ -398,9 +411,12 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     return
   }
   if (choice.cost) award(g, { money: -choice.cost })
-  award(g, choice.reward)
+  if (choice.reward && !alreadyRewarded) {
+    award(g, choice.reward)
+    if (choice.rewardOnce) flag(s, choice.rewardOnce)
+  }
   if (choice.info) {
-    stat(g, 'cultura', 1)
+    if (!rewardOnly) stat(g, 'cultura', 1)
     s.stats.info++
     s.usedInfo.push(choice.de)
     recordWordsFromText(g, ownWords ?? choice.de, false, true, ch)
@@ -412,7 +428,8 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     if (s.level === 'A1') logOnce(s, `Esclareceu com uma frase curta: "${choice.de}"`)
     return
   }
-  const nonEvidenceExit = choice.effect === 'ignorar' || choice.effect === 'fechar' || Boolean(choice.set?.includes('rennen:nein'))
+  const meaningfulClose = Boolean(choice.reward || choice.producoes?.length)
+  const nonEvidenceExit = choice.effect === 'ignorar' || (choice.effect === 'fechar' && !meaningfulClose) || Boolean(choice.set?.includes('rennen:nein'))
   if (!nonEvidenceExit) {
     recordWordsFromText(g, ownWords ?? choice.de, scoreEvidence(ev).demonstrado > 0, true, ch)
     recordEvidence(g, ev)
@@ -424,7 +441,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
       if (entry) entry.understood++
     }
   }
-  if (s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
+  if (!rewardOnly && !nonEvidenceExit && !alreadyRewarded && s.nodeMistakes === 0) { noteChoice(s.lex, g.city.lexicon, s.shown, s.t); stat(g, 'escuta', 2); push(g, gainXp(s.hero, 3)) }
   if (choice.set?.includes('item:Nusszopf')) logOnce(s, 'Entendeu que a Brezel tinha acabado e pediu algo doce: levou Nusszopf.')
   if (choice.set?.includes('item:Laugenstange')) logOnce(s, 'Entendeu que a Brezel tinha acabado e levou Laugenstange.')
   if (choice.next) return openNode(g, choice.next, choice.reply ?? [])
@@ -712,6 +729,14 @@ function exploreStep(g: Game, dt: number) {
     openNode(g, n.node, [], n.id)
     return
   }
+  // Pontos de exploração interativos: abre o primeiro nó elegível segundo as flags.
+  for (const sp of g.city.spots ?? []) {
+    if (s.closedNear === sp.id || !near(sp.at)) continue
+    const entry = sp.entries.find(e => has(s, e.if))
+    if (!entry) continue
+    openNode(g, entry.node, [], sp.id)
+    return
+  }
   if (g.city.lostItem) reunionStep(g, dt)
 }
 
@@ -815,7 +840,10 @@ function raceStep(g: Game, dt: number) {
 export function objectivePos(g: Game): Vec | null {
   const s = g.state, m = g.map
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => n.node && !(n.done && s.flags.includes(n.done)))?.at ?? m.stations?.[0]?.at ?? null
+    return g.city.npcs.find(n => n.node && has(s, n.if) && !(n.done && s.flags.includes(n.done)))?.at
+      ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
+      ?? m.stations?.[0]?.at
+      ?? null
   }
   if (s.phase === 'regata') return s.race?.stuck ? s.race.mine.pos : null
   if (s.boat === 'fugindo' && s.flags.includes('ajudando')) return s.boats.find(b => !b.decoy)?.pos ?? null
@@ -832,8 +860,11 @@ export function hint(g: Game): string {
   if (s.atStation) return 'Estação de trem: escolha o destino'
   if (!g.city.lostItem) {
     if (s.phase === 'fim') return 'Fim por hoje'
-    const pendingNpc = g.city.npcs.some(n => n.node && !(n.done && s.flags.includes(n.done)))
-    if (!pendingNpc && g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
+    const pendingNpc = g.city.npcs.some(n => n.node && has(s, n.if) && !(n.done && s.flags.includes(n.done)))
+    if (pendingNpc) return g.city.intro
+    const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
+    if (pendingSpot) return `Explore: ${pendingSpot.label}`
+    if (g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
     return g.city.intro
   }
   if (s.phase === 'regata') return s.race?.stuck ? 'Seu barco (verde) prendeu nas folhas: corra e empurre!' : 'Corrida de barquinhos até o Kaufhaus!'
