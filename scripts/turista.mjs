@@ -29,12 +29,16 @@ for (let i = 0; i < args.length; i++) {
     asJson = true
   } else if (arg === '--dados') {
     dadosPath = args[++i] ?? null
-    if (!dadosPath) {
+    if (!dadosPath || dadosPath.startsWith('--')) {
       console.error('Erro: informe o caminho do arquivo JSON após --dados')
       process.exit(1)
     }
   } else if (arg.startsWith('--dados=')) {
     dadosPath = arg.slice('--dados='.length)
+    if (!dadosPath) {
+      console.error('Erro: informe o caminho do arquivo JSON após --dados=')
+      process.exit(1)
+    }
   } else if (arg === '--help' || arg === '-h') {
     console.log('Uso: node scripts/turista.mjs [--dados <caminho.json>] [--json]')
     process.exit(0)
