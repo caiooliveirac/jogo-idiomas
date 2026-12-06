@@ -170,7 +170,8 @@ describe('UI do Guia/FAQ, Diário e Perguntar fora de missão (src/ui/guia.ts)',
     expect(fakeContainer.innerHTML).toContain('Guia / FAQ')
 
     // Pergunta para NPC que não sabe -> grava encaminhamento no diário automaticamente
-    const npcAns = ctrl.askNpcQuery('jonas', 'Qual livro o Herr Weber procura em Strasbourg?')
+    const npcAns = askNpc(base, 'freiburg', 'jonas', 'Qual livro o Herr Weber procura em Strasbourg?', 'A2')
+    diary = addDiaryEntry(diary, npcAns.diaryEntry!, 5000)
     expect(npcAns.known).toBe(false)
     expect(diary.entries).toHaveLength(1)
     expect(diary.entries[0].kind).toBe('encaminhamento')
@@ -181,7 +182,7 @@ describe('UI do Guia/FAQ, Diário e Perguntar fora de missão (src/ui/guia.ts)',
     expect(guideAns.matched).toBe(true)
     expect(diary.entries).toHaveLength(2)
     expect(diary.entries.some(e => e.id === 'pista:weber-strasbourg')).toBe(true)
-    expect(onAskResult).toHaveBeenCalledTimes(2)
+    expect(onAskResult).toHaveBeenCalledTimes(1)
 
     // Alterna para aba Diário e resolve uma entrada
     ctrl.setTab('diario')

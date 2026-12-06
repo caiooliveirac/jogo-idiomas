@@ -67,6 +67,7 @@ export const freiburgMapa: MapData = {
     { text: 'Werkstatt', at: { x: 2, z: -16.5 } },
     { text: 'Buchhandlung Weber', at: { x: 26, z: -4 } },
     { text: 'Marktstand', at: { x: 6, z: 3 } },
+    { text: 'Bächle', at: { x: 9, z: 11 } },
     { text: 'Fischbrunnen', at: { x: 18, z: 4 } },
     { text: '↓ Martinstor', at: { x: -11.5, z: 27 } },
     { text: '← Rathaus', at: { x: -30, z: 9 } },

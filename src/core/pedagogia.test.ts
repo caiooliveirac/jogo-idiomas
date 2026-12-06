@@ -527,7 +527,7 @@ it('conteúdo permanece dados e catálogo de cada cidade aponta para seus nós r
   for (const file of readdirSync(join(process.cwd(), 'src/content')).filter(x => x.endsWith('.ts'))) {
     const src = readFileSync(join(process.cwd(), 'src/content', file), 'utf8')
     for (const line of src.split('\n').filter(l => l.startsWith('import') && l.includes('../core/'))) {
-      expect(line, file).toMatch(/^import (?:type |\{ (?:CHALLENGE_SCHEMA|loadStoryletPack), type )/)
+      expect(line, file).toMatch(/^import (?:type |\{ (?:CHALLENGE_SCHEMA|loadStoryletPack|loadCityPack), type )/)
     }
     expect(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '')).not.toMatch(/\b(document|window|localStorage|fetch)\b/)
   }

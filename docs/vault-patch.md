@@ -6,7 +6,7 @@ O vault não está no GitHub nem no magalu: nada abaixo foi escrito nele. No Mac
 ```markdown
 - Núcleo pedagógico (#1): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa pedagógica só por evidência; sem bloqueio por CEFR → `docs/pedagogia.md`.
 - Direção do jogo (05/12, #14): 12 regras com status em `docs/direcao.md` (motor de situações, NPCs com conhecimento, agenda viva, cidade = pacote, nada pago em runtime).
-- Mundo não linear integrado (#21/#25/#39/#26/#27/#28, #4, coord. #18): sem história linear; 8 opções simultâneas em Freiburg e 4 em Strasbourg por JSON (`storylets.ts`), base canônica + Guia/FAQ flutuante + Diário (`conhecimento.ts`, `diario.ts`, `guia.ts`), ações reais de profissão (`profissoes.ts`), procedência de itens (`itemProvenance`), viagem motivada (`travelMotives`) e save `world`+`diary` sem repetir o barquinho.
+- Mundo não linear integrado (#21/#25/#39/#26/#27/#28, #4, coord. #18): sem história linear; 8 opções de missão em Freiburg e 4 em Strasbourg por JSON (mais Passante para consulta) (`storylets.ts`), base canônica + Guia/FAQ flutuante + Diário (`conhecimento.ts`, `diario.ts`, `guia.ts`), ações reais de profissão (`profissoes.ts`), procedência de itens (`itemProvenance`), viagem motivada (`travelMotives`) e save `world`+`diary` sem repetir o barquinho mesmo interrompido (#44).
 ```
 
 ## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando
@@ -19,7 +19,8 @@ O vault não está no GitHub nem no magalu: nada abaixo foi escrito nele. No Mac
 - P-31 Densidade por recorte: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; render 6–8 NPCs próximos, piso 30 FPS no celular. Confirmar após medir 4/8/12.
 - P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
 - P-33 Pesquisa de design: agente com web (Grok?) e revisão independente por ideia nova?
-- P-34 Japão/China: escolher as cidades concretas só depois de Strasbourg provar o pacote.
+- P-34 Japão/China: após portabilidade e FPS de Strasbourg.
+- P-35 Volta de trem: Henri reembolsa 19,90 € uma vez pelo recado; conferir equilíbrio. Reparo com vela ainda pendente.
 ```
 
 ## `specs/pedagogia.md` (≤ 1,6 KB)
@@ -37,4 +38,14 @@ Aceite:
 ```markdown
 - Regras de produto e próximas entregas → `docs/direcao.md`
 - Núcleo pedagógico → `specs/pedagogia.md` · `docs/pedagogia.md`
+```
+
+
+## `handoffs/2026-12-06-1-revisao-mundo.md` (≤ 1 KB)
+```markdown
+- Estado: revisão #44 da mission/21, sem publicação.
+- Mudou: rotas caminháveis/retomada da Lena, rede de conhecimento, reencontros em Strasbourg, gate integral JSON e escape de painéis.
+- Verificado: testes headless + peso + build; evidências em docs/evidencias/issue-44/.
+- Próximo: aprovar preview, reconciliar #14 (patch na evidência), agenda viva e medição mobile.
+- Pendências: P-29/31/35, legado #19; copiar este trecho para o vault real.
 ```

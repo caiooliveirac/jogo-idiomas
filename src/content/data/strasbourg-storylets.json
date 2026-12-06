@@ -14,37 +14,65 @@
     {
       "id": "roux",
       "who": "roux",
-      "at": { "x": 6, "z": 9.6 },
+      "at": {
+        "x": 6,
+        "z": 9.6
+      },
       "node": "roux_oi",
       "done": "roux",
       "color": "#3a5f8a",
       "apron": "#f0e6d0",
-      "work": true
+      "work": true,
+      "storyletIds": [
+        "roux-encontro",
+        "roux-retorno"
+      ]
     },
     {
       "id": "henri",
       "who": "henri",
-      "at": { "x": -14, "z": 11.5 },
+      "at": {
+        "x": -14,
+        "z": 11.5
+      },
       "node": "henri_oi",
       "done": "henri",
       "color": "#7b4b3a",
-      "apron": "#d8c7a8"
+      "apron": "#d8c7a8",
+      "storyletIds": [
+        "henri-encontro",
+        "henri-retorno"
+      ]
     },
     {
       "id": "camille",
       "who": "camille",
-      "at": { "x": -21, "z": 4 },
+      "at": {
+        "x": -21,
+        "z": 4
+      },
       "node": "camille_oi",
       "done": "camille",
-      "color": "#2f6b5c"
+      "color": "#2f6b5c",
+      "storyletIds": [
+        "camille-encontro",
+        "camille-retorno"
+      ]
     },
     {
       "id": "theo",
       "who": "theo",
-      "at": { "x": 18, "z": 12 },
+      "at": {
+        "x": 18,
+        "z": 12
+      },
       "node": "theo_oi",
       "done": "theo",
-      "color": "#b06d2e"
+      "color": "#b06d2e",
+      "storyletIds": [
+        "theo-encontro",
+        "theo-retorno"
+      ]
     }
   ],
   "dialog": {
@@ -91,8 +119,15 @@
             "pt": "Obrigado, tchau!",
             "ok": true,
             "cost": 120,
-            "reward": { "item": "croissant", "xp": 10 },
-            "effect": "fim"
+            "reward": {
+              "item": "croissant",
+              "xp": 10
+            },
+            "effect": "fim",
+            "consequences": {
+              "completeStorylet": "roux-encontro",
+              "affinityDelta": 1
+            }
           }
         ]
       },
@@ -150,10 +185,34 @@
             "de": "Merci beaucoup, Henri ! Au revoir !",
             "pt": "Muito obrigado, Henri! Tchau!",
             "ok": true,
-            "producoes": ["Je prends le message, merci.", "Avec plaisir, merci Henri."],
-            "set": ["pista:freiburg-recado-henri"],
-            "reward": { "xp": 15, "friend": "Henri", "collect": "recado-henri", "stat": { "cultura": 2 } },
-            "effect": "fechar"
+            "producoes": [
+              "Je prends le message, merci.",
+              "Avec plaisir, merci Henri."
+            ],
+            "set": [
+              "pista:freiburg-recado-henri"
+            ],
+            "reward": {
+              "xp": 15,
+              "friend": "Henri",
+              "collect": "recado-henri",
+              "stat": {
+                "cultura": 2
+              },
+              "money": 1990
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "henri-encontro",
+              "affinityDelta": 1
+            },
+            "reply": [
+              {
+                "who": "henri",
+                "de": "Voici le prix du billet de retour, dix-neuf euros quatre-vingt-dix.",
+                "pt": "Aqui está o valor da passagem de volta, dezenove euros e noventa."
+              }
+            ]
           },
           {
             "de": "Combien coûte le train ?",
@@ -207,9 +266,22 @@
             "de": "Merci Camille ! Bonne journée !",
             "pt": "Obrigado, Camille! Bom dia!",
             "ok": true,
-            "set": ["pista:freiburg-trem-camille", "camille:orientou"],
-            "reward": { "xp": 12, "friend": "Camille", "stat": { "leitura": 2 } },
-            "effect": "fechar"
+            "set": [
+              "pista:freiburg-trem-camille",
+              "camille:orientou"
+            ],
+            "reward": {
+              "xp": 12,
+              "friend": "Camille",
+              "stat": {
+                "leitura": 2
+              }
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "camille-encontro",
+              "affinityDelta": 1
+            }
           },
           {
             "de": "Le train est dans la rivière ?",
@@ -273,10 +345,27 @@
             "de": "Oui, bravo Théo ! Merci !",
             "pt": "Sim, bravo Théo! Obrigado!",
             "ok": true,
-            "producoes": ["C’est magnifique, merci.", "J’adore cette chanson."],
-            "set": ["theo:ouviu", "pista:freiburg-musica-alsacia"],
-            "reward": { "xp": 15, "friend": "Théo", "collect": "cancao-alsacia", "stat": { "cultura": 2 } },
-            "effect": "fechar"
+            "producoes": [
+              "C’est magnifique, merci.",
+              "J’adore cette chanson."
+            ],
+            "set": [
+              "theo:ouviu",
+              "pista:freiburg-musica-alsacia"
+            ],
+            "reward": {
+              "xp": 15,
+              "friend": "Théo",
+              "collect": "cancao-alsacia",
+              "stat": {
+                "cultura": 2
+              }
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "theo-encontro",
+              "affinityDelta": 1
+            }
           },
           {
             "de": "Où est la boulangerie ?",
@@ -285,6 +374,98 @@
             "reply": [
               { "who": "theo", "de": "À gauche, chez Madame Roux ! Mais dis-moi si tu aimes ma chanson.", "pt": "À esquerda, na Madame Roux! Mas me diga se gostou da minha canção." }
             ]
+          }
+        ]
+      },
+      "roux_retorno": {
+        "lines": [
+          {
+            "who": "roux",
+            "de": "Ah, bonjour ! Encore vous !",
+            "pt": "Ah, bom dia! Você outra vez!"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "henri_retorno": {
+        "lines": [
+          {
+            "who": "henri",
+            "de": "Bonjour ! Le message est avec vous.",
+            "pt": "Bom dia! O recado está com você."
+          },
+          {
+            "who": "henri",
+            "de": "Merci pour votre gentillesse !",
+            "pt": "Obrigado pela sua gentileza!",
+            "if": "henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "Vous allez droit au but !",
+            "pt": "Você vai direto ao assunto!",
+            "if": "henri:direto"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "camille_retorno": {
+        "lines": [
+          {
+            "who": "camille",
+            "de": "Bonjour ! Vous avez le plan.",
+            "pt": "Bom dia! Você tem o mapa."
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "theo_retorno": {
+        "lines": [
+          {
+            "who": "theo",
+            "de": "Salut ! Encore de la musique ?",
+            "pt": "Oi! Mais música?"
+          },
+          {
+            "who": "theo",
+            "de": "Vous aimez la valse !",
+            "pt": "Você gosta da valsa!",
+            "if": "theo:estilo-valsa"
+          },
+          {
+            "who": "theo",
+            "de": "Vous aimez les airs joyeux !",
+            "pt": "Você gosta das músicas alegres!",
+            "if": "theo:estilo-alegre"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
           }
         ]
       }
@@ -332,8 +513,15 @@
             "pt": "Obrigado, bom dia!",
             "ok": true,
             "cost": 120,
-            "reward": { "item": "croissant", "xp": 10 },
-            "effect": "fim"
+            "reward": {
+              "item": "croissant",
+              "xp": 10
+            },
+            "effect": "fim",
+            "consequences": {
+              "completeStorylet": "roux-encontro",
+              "affinityDelta": 1
+            }
           }
         ]
       },
@@ -393,10 +581,34 @@
             "de": "Avec plaisir, je transmets votre message à Fribourg !",
             "pt": "Com prazer, levo seu recado para Freiburg!",
             "ok": true,
-            "producoes": ["Je vais apporter le message à Fribourg.", "Merci beaucoup, je m’en charge."],
-            "set": ["pista:freiburg-recado-henri"],
-            "reward": { "xp": 15, "friend": "Henri", "collect": "recado-henri", "stat": { "cultura": 2 } },
-            "effect": "fechar"
+            "producoes": [
+              "Je vais apporter le message à Fribourg.",
+              "Merci beaucoup, je m’en charge."
+            ],
+            "set": [
+              "pista:freiburg-recado-henri"
+            ],
+            "reward": {
+              "xp": 15,
+              "friend": "Henri",
+              "collect": "recado-henri",
+              "stat": {
+                "cultura": 2
+              },
+              "money": 1990
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "henri-encontro",
+              "affinityDelta": 1
+            },
+            "reply": [
+              {
+                "who": "henri",
+                "de": "Voici le prix du billet de retour, dix-neuf euros quatre-vingt-dix.",
+                "pt": "Aqui está o valor da passagem de volta, dezenove euros e noventa."
+              }
+            ]
           },
           {
             "de": "Combien coûte la cathédrale ?",
@@ -450,9 +662,22 @@
             "de": "C’est très clair, merci beaucoup Camille !",
             "pt": "Está bem claro, muito obrigado Camille!",
             "ok": true,
-            "set": ["pista:freiburg-trem-camille", "camille:orientou"],
-            "reward": { "xp": 12, "friend": "Camille", "stat": { "leitura": 2 } },
-            "effect": "fechar"
+            "set": [
+              "pista:freiburg-trem-camille",
+              "camille:orientou"
+            ],
+            "reward": {
+              "xp": 12,
+              "friend": "Camille",
+              "stat": {
+                "leitura": 2
+              }
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "camille-encontro",
+              "affinityDelta": 1
+            }
           },
           {
             "de": "Il faut un niveau spécial pour prendre le train ?",
@@ -516,10 +741,27 @@
             "de": "C’était superbe, merci pour cette chanson !",
             "pt": "Foi maravilhoso, obrigado por essa canção!",
             "ok": true,
-            "producoes": ["J’ai beaucoup aimé votre musique.", "Bravo, c’est vraiment beau."],
-            "set": ["theo:ouviu", "pista:freiburg-musica-alsacia"],
-            "reward": { "xp": 15, "friend": "Théo", "collect": "cancao-alsacia", "stat": { "cultura": 2 } },
-            "effect": "fechar"
+            "producoes": [
+              "J’ai beaucoup aimé votre musique.",
+              "Bravo, c’est vraiment beau."
+            ],
+            "set": [
+              "theo:ouviu",
+              "pista:freiburg-musica-alsacia"
+            ],
+            "reward": {
+              "xp": 15,
+              "friend": "Théo",
+              "collect": "cancao-alsacia",
+              "stat": {
+                "cultura": 2
+              }
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "theo-encontro",
+              "affinityDelta": 1
+            }
           },
           {
             "de": "Ça fait un euro vingt ?",
@@ -528,6 +770,98 @@
             "reply": [
               { "who": "theo", "de": "Haha, le prix d’un croissant ! Non, ma musique est offerte aux voyageurs curieux.", "pt": "Haha, o preço de um croissant! Não, minha música é presente para viajantes curiosos." }
             ]
+          }
+        ]
+      },
+      "roux_retorno": {
+        "lines": [
+          {
+            "who": "roux",
+            "de": "Bonjour, je me souviens de votre commande !",
+            "pt": "Bom dia, lembro do seu pedido!"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "henri_retorno": {
+        "lines": [
+          {
+            "who": "henri",
+            "de": "Vous avez déjà mon message pour Freiburg.",
+            "pt": "Você já tem meu recado para Freiburg."
+          },
+          {
+            "who": "henri",
+            "de": "Merci pour votre gentillesse !",
+            "pt": "Obrigado pela sua gentileza!",
+            "if": "henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "Vous allez droit au but !",
+            "pt": "Você vai direto ao assunto!",
+            "if": "henri:direto"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "camille_retorno": {
+        "lines": [
+          {
+            "who": "camille",
+            "de": "Vous connaissez déjà le chemin de la gare !",
+            "pt": "Você já conhece o caminho da estação!"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "theo_retorno": {
+        "lines": [
+          {
+            "who": "theo",
+            "de": "Content de vous revoir près de l’Ill !",
+            "pt": "Feliz de vê-lo outra vez perto do Ill!"
+          },
+          {
+            "who": "theo",
+            "de": "Vous aimez la valse !",
+            "pt": "Você gosta da valsa!",
+            "if": "theo:estilo-valsa"
+          },
+          {
+            "who": "theo",
+            "de": "Vous aimez les airs joyeux !",
+            "pt": "Você gosta das músicas alegres!",
+            "if": "theo:estilo-alegre"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
           }
         ]
       }
@@ -575,8 +909,15 @@
             "pt": "Sim, cheguei de Freiburg de trem.",
             "ok": true,
             "cost": 120,
-            "reward": { "item": "croissant", "xp": 10 },
-            "effect": "fim"
+            "reward": {
+              "item": "croissant",
+              "xp": 10
+            },
+            "effect": "fim",
+            "consequences": {
+              "completeStorylet": "roux-encontro",
+              "affinityDelta": 1
+            }
           }
         ]
       },
@@ -636,10 +977,34 @@
             "de": "Je vous promets de transmettre votre message dès mon retour à Fribourg.",
             "pt": "Prometo entregar seu recado assim que eu voltar a Freiburg.",
             "ok": true,
-            "producoes": ["Je remettrai ce message à Herr Weber.", "Merci beaucoup, je m’en occupe avec soin."],
-            "set": ["pista:freiburg-recado-henri"],
-            "reward": { "xp": 15, "friend": "Henri", "collect": "recado-henri", "stat": { "cultura": 2 } },
-            "effect": "fechar"
+            "producoes": [
+              "Je remettrai ce message à Herr Weber.",
+              "Merci beaucoup, je m’en occupe avec soin."
+            ],
+            "set": [
+              "pista:freiburg-recado-henri"
+            ],
+            "reward": {
+              "xp": 15,
+              "friend": "Henri",
+              "collect": "recado-henri",
+              "stat": {
+                "cultura": 2
+              },
+              "money": 1990
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "henri-encontro",
+              "affinityDelta": 1
+            },
+            "reply": [
+              {
+                "who": "henri",
+                "de": "Voici le prix du billet de retour, dix-neuf euros quatre-vingt-dix.",
+                "pt": "Aqui está o valor da passagem de volta, dezenove euros e noventa."
+              }
+            ]
           },
           {
             "de": "Je ne peux pas repartir sans diplôme de français.",
@@ -693,9 +1058,22 @@
             "de": "Merci pour vos indications, Camille, je garde l’itinéraire en tête.",
             "pt": "Obrigado pelas indicações, Camille, vou guardar o trajeto na memória.",
             "ok": true,
-            "set": ["pista:freiburg-trem-camille", "camille:orientou"],
-            "reward": { "xp": 12, "friend": "Camille", "stat": { "leitura": 2 } },
-            "effect": "fechar"
+            "set": [
+              "pista:freiburg-trem-camille",
+              "camille:orientou"
+            ],
+            "reward": {
+              "xp": 12,
+              "friend": "Camille",
+              "stat": {
+                "leitura": 2
+              }
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "camille-encontro",
+              "affinityDelta": 1
+            }
           },
           {
             "de": "Est-ce que la gare ferme si on fait des fautes de français ?",
@@ -759,10 +1137,27 @@
             "de": "Énormément, merci Théo ! Je raconterai ça à Fribourg.",
             "pt": "Muitíssimo, obrigado Théo! Vou contar isso em Freiburg.",
             "ok": true,
-            "producoes": ["Bravo, votre musique est magnifique.", "J’ai vraiment apprécié cette mélodie."],
-            "set": ["theo:ouviu", "pista:freiburg-musica-alsacia"],
-            "reward": { "xp": 15, "friend": "Théo", "collect": "cancao-alsacia", "stat": { "cultura": 2 } },
-            "effect": "fechar"
+            "producoes": [
+              "Bravo, votre musique est magnifique.",
+              "J’ai vraiment apprécié cette mélodie."
+            ],
+            "set": [
+              "theo:ouviu",
+              "pista:freiburg-musica-alsacia"
+            ],
+            "reward": {
+              "xp": 15,
+              "friend": "Théo",
+              "collect": "cancao-alsacia",
+              "stat": {
+                "cultura": 2
+              }
+            },
+            "effect": "fechar",
+            "consequences": {
+              "completeStorylet": "theo-encontro",
+              "affinityDelta": 1
+            }
           },
           {
             "de": "Je dois payer un billet de concert ?",
@@ -771,6 +1166,98 @@
             "reply": [
               { "who": "theo", "de": "Aucun billet ! Un mot gentil en français vaut tous les applaudissements.", "pt": "Nenhum ingresso! Uma palavra gentil em francês vale todos os aplausos." }
             ]
+          }
+        ]
+      },
+      "roux_retorno": {
+        "lines": [
+          {
+            "who": "roux",
+            "de": "Vous revoilà ! J’espère que mon croissant vous a plu.",
+            "pt": "Você voltou! Espero que tenha gostado do meu croissant."
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "henri_retorno": {
+        "lines": [
+          {
+            "who": "henri",
+            "de": "Vous avez mon billet pour Herr Weber. Merci de faire le lien entre nos villes.",
+            "pt": "Você tem meu bilhete para Herr Weber. Obrigado por ligar nossas cidades."
+          },
+          {
+            "who": "henri",
+            "de": "Merci pour votre gentillesse !",
+            "pt": "Obrigado pela sua gentileza!",
+            "if": "henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "Vous allez droit au but !",
+            "pt": "Você vai direto ao assunto!",
+            "if": "henri:direto"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "camille_retorno": {
+        "lines": [
+          {
+            "who": "camille",
+            "de": "Je vois que vous retrouvez votre chemin sans problème.",
+            "pt": "Vejo que você encontra seu caminho sem problema."
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
+          }
+        ]
+      },
+      "theo_retorno": {
+        "lines": [
+          {
+            "who": "theo",
+            "de": "Heureux de vous revoir au bord de l’eau.",
+            "pt": "Feliz de vê-lo de novo à beira da água."
+          },
+          {
+            "who": "theo",
+            "de": "Vous aimez la valse !",
+            "pt": "Você gosta da valsa!",
+            "if": "theo:estilo-valsa"
+          },
+          {
+            "who": "theo",
+            "de": "Vous aimez les airs joyeux !",
+            "pt": "Você gosta das músicas alegres!",
+            "if": "theo:estilo-alegre"
+          }
+        ],
+        "choices": [
+          {
+            "de": "Merci, à bientôt !",
+            "pt": "Obrigado, até logo!",
+            "ok": true,
+            "effect": "fechar"
           }
         ]
       }
@@ -962,6 +1449,207 @@
         "titulo": "Música de rua e cultura alsaciana",
         "detalhe": "Ouvir o acordeão de Théo perto do rio l’Ill."
       }
+    }
+  ],
+  "storylets": [
+    {
+      "id": "roux-encontro",
+      "npcId": "roux",
+      "title": "Banca da Madame Roux",
+      "summary": "Na praça da catedral, diga bonjour e peça le croissant com s’il vous plaît.",
+      "entryNode": "roux_oi",
+      "nodes": [
+        "roux_oi",
+        "roux_pago"
+      ],
+      "priority": 10,
+      "challengeId": "banca-roux",
+      "conditions": {
+        "notFlags": [
+          "roux"
+        ]
+      }
+    },
+    {
+      "id": "roux-retorno",
+      "npcId": "roux",
+      "title": "Reencontro com Madame Roux",
+      "summary": "O morador lembra da conversa anterior e continua disponível para perguntas.",
+      "entryNode": "roux_retorno",
+      "nodes": [
+        "roux_retorno"
+      ],
+      "priority": 5,
+      "conditions": {
+        "ifFlags": [
+          "roux"
+        ],
+        "repeatable": true
+      },
+      "skills": [
+        "leitura"
+      ]
+    },
+    {
+      "id": "henri-encontro",
+      "npcId": "henri",
+      "title": "Sebo do Henri na Maison Kammerzell",
+      "summary": "Em frente à Maison Kammerzell, Henri guarda le livre raro e confia le message para Freiburg.",
+      "entryNode": "henri_oi",
+      "nodes": [
+        "henri_oi",
+        "henri_livro"
+      ],
+      "priority": 10,
+      "challengeId": "strasbourg-henri-livro",
+      "conditions": {
+        "notFlags": [
+          "henri"
+        ]
+      }
+    },
+    {
+      "id": "henri-retorno",
+      "npcId": "henri",
+      "title": "Reencontro com Henri",
+      "summary": "O morador lembra da conversa anterior e continua disponível para perguntas.",
+      "entryNode": "henri_retorno",
+      "nodes": [
+        "henri_retorno"
+      ],
+      "priority": 5,
+      "conditions": {
+        "ifFlags": [
+          "henri"
+        ],
+        "repeatable": true
+      },
+      "skills": [
+        "leitura"
+      ]
+    },
+    {
+      "id": "camille-encontro",
+      "npcId": "camille",
+      "title": "Orientação na Gare com Camille",
+      "summary": "Perto de la gare, Camille explica tout droit, à droite e à gauche até la cathédrale.",
+      "entryNode": "camille_oi",
+      "nodes": [
+        "camille_oi",
+        "camille_plano"
+      ],
+      "priority": 10,
+      "challengeId": "strasbourg-camille-gare",
+      "conditions": {
+        "notFlags": [
+          "camille"
+        ]
+      }
+    },
+    {
+      "id": "camille-retorno",
+      "npcId": "camille",
+      "title": "Reencontro com Camille",
+      "summary": "O morador lembra da conversa anterior e continua disponível para perguntas.",
+      "entryNode": "camille_retorno",
+      "nodes": [
+        "camille_retorno"
+      ],
+      "priority": 5,
+      "conditions": {
+        "ifFlags": [
+          "camille"
+        ],
+        "repeatable": true
+      },
+      "skills": [
+        "leitura"
+      ]
+    },
+    {
+      "id": "theo-encontro",
+      "npcId": "theo",
+      "title": "Música alsaciana com Théo no Quai de l’Ill",
+      "summary": "No Quai de l’Ill, Théo toca l’accordéon e convida a escolher la musique ou la chanson.",
+      "entryNode": "theo_oi",
+      "nodes": [
+        "theo_oi",
+        "theo_bis"
+      ],
+      "priority": 10,
+      "challengeId": "strasbourg-theo-musica",
+      "conditions": {
+        "notFlags": [
+          "theo"
+        ]
+      }
+    },
+    {
+      "id": "theo-retorno",
+      "npcId": "theo",
+      "title": "Reencontro com Théo",
+      "summary": "O morador lembra da conversa anterior e continua disponível para perguntas.",
+      "entryNode": "theo_retorno",
+      "nodes": [
+        "theo_retorno"
+      ],
+      "priority": 5,
+      "conditions": {
+        "ifFlags": [
+          "theo"
+        ],
+        "repeatable": true
+      },
+      "skills": [
+        "leitura"
+      ]
+    }
+  ],
+  "clueAliases": {
+    "pista:weber-strasbourg": [
+      "pista:strasbourg-livro",
+      "pista:weber"
+    ],
+    "pista:strasbourg-livro": [
+      "pista:weber"
+    ],
+    "pista:weber": [
+      "pista:strasbourg-livro"
+    ]
+  },
+  "travelLeads": [
+    {
+      "id": "pista:freiburg-recado-henri",
+      "toCity": "freiburg",
+      "title": "Recado de Henri para Herr Weber",
+      "summary": "Leve o recado de Henri de volta à Buchhandlung Weber em Freiburg.",
+      "npcId": "henri",
+      "targetNpcId": "weber",
+      "targetPlace": "Buchhandlung Weber",
+      "ifFlags": ["pista:freiburg-recado-henri"],
+      "notFlags": ["pista:weber-entregue"]
+    },
+    {
+      "id": "pista:freiburg-trem-camille",
+      "toCity": "freiburg",
+      "title": "Orientações de Camille",
+      "summary": "Volte à Münsterplatz de trem com as orientações de Camille.",
+      "npcId": "camille",
+      "targetPlace": "Münsterplatz",
+      "ifFlags": [
+        "pista:freiburg-trem-camille"
+      ]
+    },
+    {
+      "id": "pista:freiburg-musica-alsacia",
+      "toCity": "freiburg",
+      "title": "Música da Alsácia",
+      "summary": "Leve a lembrança musical de Théo para conhecer os moradores da Münsterplatz.",
+      "npcId": "theo",
+      "targetPlace": "Münsterplatz",
+      "ifFlags": [
+        "pista:freiburg-musica-alsacia"
+      ]
     }
   ]
 }

@@ -3,7 +3,6 @@
 import type { Level } from '../core/types.ts'
 import {
   askGuide,
-  askNpc,
   suggestedQuestions,
   type GuideAnswer,
   type KnowledgeBase,
@@ -114,7 +113,7 @@ function renderDiaryItem(entry: DiaryEntry): string {
 
   const canGo = Boolean(entry.npcId || entry.place || entry.targetCity)
   const gotoBtn = canGo
-    ? `<button type="button" class="diario-ir alvo-toque"${entry.npcId ? ` data-guia-goto-npc="${esc(entry.npcId)}"` : ''}${entry.place ? ` data-guia-goto-place="${esc(entry.place)}"` : ''}${entry.targetCity ? ` data-guia-goto-city="${esc(entry.targetCity)}"` : ''} aria-label="${esc(`Ir para referência de ${entry.title}`)}">→ Ir até lá</button>`
+    ? `<button type="button" class="diario-ir alvo-toque"${entry.npcId ? ` data-guia-goto-npc="${esc(entry.npcId)}"` : ''}${entry.place ? ` data-guia-goto-place="${esc(entry.place)}"` : ''} data-guia-goto-city="${esc(entry.targetCity ?? entry.city)}" aria-label="${esc(`Ir para referência de ${entry.title}`)}">→ Ir até lá</button>`
     : ''
   const resolveBtn = !entry.resolved
     ? `<button type="button" class="diario-resolver alvo-toque" data-diario-resolve="${esc(entry.id)}" aria-label="${esc(`Marcar como resolvida: ${entry.title}`)}">✓ Marcar resolvida</button>`
@@ -139,7 +138,7 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
   const scope: DiaryScope = view.diaryScope ?? 'city'
   const cityEntries = diaryForCity(view.diary, view.cityId)
   const visibleEntries = scope === 'all' ? view.diary.entries : cityEntries
-  const travelClues = travelCluesFromDiary(view.diary, view.cityId)
+  const travelClues = travelCluesFromDiary(view.diary, view.cityId, { onlyUnresolved: true })
   const pendingCount = cityEntries.filter(e => !e.resolved).length
 
   let bodyHtml = ''
@@ -154,8 +153,8 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
         const topicHtml = ans.topic
           ? `<span class="guia-topico">${esc(TOPIC_LABEL[ans.topic])}</span>`
           : ''
-        const clueHtml = ans.clue
-          ? `<p class="guia-diario-aviso" role="status">✓ Anotado no Diário: <strong>${esc(ans.clue.title)}</strong></p>`
+        const clueHtml = ans.diaryEntry
+          ? `<p class="guia-diario-aviso" role="status">✓ Anotado no Diário: <strong>${esc(ans.diaryEntry.title)}</strong></p>`
           : ''
         const refHtml = ans.referral
           ? renderReferralBox(ans.referral, 'guia', 'Onde continuar')
@@ -207,9 +206,10 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
         </section>`
       : ''
 
-    const listHtml = visibleEntries.length
-      ? `<ul class="diario-lista">${visibleEntries.map(renderDiaryItem).join('')}</ul>`
-      : '<p class="diario-vazio">Nenhuma anotação ainda. Pergunte ao Guia ou aos moradores para descobrir pistas e encaminhamentos.</p>'
+    const entries = visibleEntries.filter(e => !travelClues.some(t => t.id === e.id))
+    const listHtml = entries.length
+      ? `<ul class="diario-lista">${entries.map(renderDiaryItem).join('')}</ul>`
+      : travelClues.length ? '<p class="diario-vazio">Sem outras anotações nesta seleção.</p>' : '<p class="diario-vazio">Nenhuma anotação ainda. Pergunte ao Guia ou aos moradores para descobrir pistas e encaminhamentos.</p>'
 
     bodyHtml = `<section class="guia-painel-aba" role="tabpanel" aria-label="Diário">
       <div class="diario-filtros" role="group" aria-label="Filtrar diário">
@@ -250,8 +250,8 @@ export function renderNpcAskHtml(view: NpcAskView): string {
 
   if (ans) {
     if (ans.matched && ans.known) {
-      const clueHtml = ans.clue
-        ? `<p class="npc-diario-aviso" role="status">✓ Pista anotada no Diário: <strong>${esc(ans.clue.title)}</strong></p>`
+      const clueHtml = ans.diaryEntry
+        ? `<p class="npc-diario-aviso" role="status">✓ ${ans.clue ? 'Pista anotada' : 'Anotado'} no Diário: <strong>${esc(ans.diaryEntry.title)}</strong></p>`
         : ''
       answerHtml = `<div class="npc-resposta sabe" aria-live="polite">
         <p class="npc-fala-alvo" lang="${esc(ans.lang)}">${esc(ans.reply.target)}</p>
@@ -321,7 +321,7 @@ export interface GuideControllerOptions {
   getDiary: () => DiaryStore
   onDiaryChange: (next: DiaryStore, added?: DiaryEntryInput) => void
   onNavigate?: (target: NavigateTarget) => void
-  onAskResult?: (result: GuideAnswer | NpcAnswer) => void
+  onAskResult?: (result: GuideAnswer) => void
   now?: () => number
 }
 
@@ -334,9 +334,7 @@ export interface GuideController {
   setTab(tab: GuideTab): void
   setDiaryScope(scope: DiaryScope): void
   askGuideQuery(query: string): GuideAnswer
-  askNpcQuery(npcId: string, query: string): NpcAnswer
   resolveEntry(id: string): void
-  mountNpcAsk(el: HTMLElement, npcId: string): () => void
   render(): void
 }
 
@@ -406,21 +404,6 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
     return ans
   }
 
-  function askNpcQuery(npcId: string, rawQuery: string): NpcAnswer {
-    const ans = askNpc(
-      opts.base,
-      opts.getCityId(),
-      npcId,
-      rawQuery.trim(),
-      opts.getLevel(),
-      opts.getFlags(),
-    )
-    recordIfPresent(ans.diaryEntry)
-    opts.onAskResult?.(ans)
-    if (openState && tab === 'diario') render()
-    return ans
-  }
-
   function resolveEntry(id: string) {
     const next = resolveDiaryEntry(opts.getDiary(), id)
     opts.onDiaryChange(next)
@@ -476,70 +459,6 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
     opts.container.addEventListener('submit', handleContainerSubmit)
   }
 
-  function mountNpcAsk(el: HTMLElement, npcId: string): () => void {
-    let npcQuery = ''
-    let npcAnswer: NpcAnswer | null = null
-
-    const paint = () => {
-      const cityId = opts.getCityId()
-      const cityMeta = opts.base.cities[cityId]
-      const npc = opts.base.npcs[npcId]
-      const view: NpcAskView = {
-        npcId,
-        npcName: npc?.name ?? npcId,
-        npcTone: npc?.tone ?? 'local',
-        lang: cityMeta?.lang ?? 'de',
-        level: opts.getLevel(),
-        query: npcQuery,
-        suggestions: suggestedQuestions(opts.base, cityId, npcId, opts.getFlags(), 4),
-        answer: npcAnswer,
-      }
-      el.innerHTML = renderNpcAskHtml(view)
-    }
-
-    const onClick = (ev: Event) => {
-      const target = ev.target as HTMLElement | null
-      const btn = target?.closest<HTMLElement>('button')
-      if (!btn) return
-      if (btn.dataset.npcSuggest) {
-        npcQuery = btn.dataset.npcSuggest
-        npcAnswer = askNpcQuery(npcId, npcQuery)
-        paint()
-        return
-      }
-      if (btn.dataset.npcGotoNpc || btn.dataset.npcGotoPlace || btn.dataset.npcGotoCity) {
-        opts.onNavigate?.({
-          npcId: btn.dataset.npcGotoNpc,
-          place: btn.dataset.npcGotoPlace,
-          city: btn.dataset.npcGotoCity,
-        })
-      }
-    }
-
-    const onSubmit = (ev: Event) => {
-      const form = ev.target as HTMLFormElement | null
-      if (!form || !form.dataset.npcAskForm) return
-      ev.preventDefault()
-      const input = form.querySelector<HTMLInputElement>('input[name="query"]')
-      npcQuery = input?.value ?? ''
-      npcAnswer = askNpcQuery(npcId, npcQuery)
-      paint()
-    }
-
-    paint()
-    if (typeof el.addEventListener === 'function') {
-      el.addEventListener('click', onClick)
-      el.addEventListener('submit', onSubmit)
-    }
-    return () => {
-      if (typeof el.removeEventListener === 'function') {
-        el.removeEventListener('click', onClick)
-        el.removeEventListener('submit', onSubmit)
-      }
-      el.innerHTML = ''
-    }
-  }
-
   function open(nextTab?: GuideTab) {
     if (nextTab) tab = nextTab
     openState = true
@@ -571,9 +490,7 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
       if (openState) render()
     },
     askGuideQuery,
-    askNpcQuery,
     resolveEntry,
-    mountNpcAsk,
     render,
   }
 }

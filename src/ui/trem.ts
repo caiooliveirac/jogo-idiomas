@@ -1,6 +1,8 @@
 // Painel da estação: destinos, idioma, tempo, preço e motivo narrativo/pista ativa (sem bloqueio por CEFR).
 // Viajar recarrega a página na cidade nova com o mesmo herói.
+import { esc } from './vocab.ts'
 import type { Game } from '../core/game.ts'
+import { addDiaryEntry } from '../core/diario.ts'
 import { fmtMoney } from '../core/rpg.ts'
 import { travel, travelMotives, type TravelMotiveView, type WorldDef } from '../core/world.ts'
 
@@ -14,14 +16,7 @@ const LANG_NAMES: Record<string, string> = {
   es: 'espanhol',
 }
 
-function esc(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
+
 
 function langLabel(lang: string): string {
   return LANG_NAMES[lang.trim().toLowerCase()] ?? lang
@@ -45,7 +40,7 @@ export function renderStationHtml(
       : `<small class="destino-pista livre" data-pista-ativa="false"><span class="ev-tag">Exploração livre</span> ${esc(m.motivo)}</small>`
     return `<button type="button" class="destino${m.temPista ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
       `<strong>🚆 ${esc(cityName)}</strong>` +
-      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${m.minutes} min · ${esc(fmtMoney(m.price))}</small>` +
+      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${esc(String(m.minutes))} min · ${esc(fmtMoney(m.price))}</small>` +
       pistaBadge +
       `<small class="destino-nivel">${esc(m.avisoNivel)}</small>` +
       `</button>`
@@ -67,8 +62,17 @@ export function requestStationTravel(
   world: WorldDef,
   to: string,
 ): { ok: true; to: string; cityName: string } | { ok: false; error: string } {
+  if (g.state.hero.city !== g.city.id) return { ok: false, error: 'Viagem já iniciada.' }
   const r = travel(g.state.hero, world, to)
   if (!r.ok) return { ok: false, error: `Não dá: ${r.why}.` }
+  const from = g.city.id
+  g.state.diary = addDiaryEntry(g.state.diary, {
+    id: `viagem:realizada:${from}:${to}`, city: from, targetCity: to, kind: 'viagem',
+    title: `Viagem para ${world.cities[to].content.name}`,
+    detail: 'Embarque realizado de trem.', resolved: true,
+    place: world.cities[to].map.stations?.[0]?.label,
+  }, g.state.clockBase + Math.round(g.state.t * 1000))
+  g.state.memoryRevision++
   for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
   return { ok: true, to, cityName: world.cities[to].content.name }
 }
@@ -80,8 +84,9 @@ export function stationPanel(
   motives?: TravelMotiveView[],
 ) {
   const el = $('#estacao')
+  if (g.state.hero.city !== g.city.id) return
   const st = g.state.atStation
-  if (!st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
+  if (!st || g.state.phase !== 'explorar') { el.hidden = true; shownFor = ''; return }
   const resolvedMotives = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
   const key = `${st}|${g.state.hero.money}|${g.state.level}|${g.state.diary.entries.length}|${resolvedMotives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
   if (shownFor === key) { el.hidden = false; return }

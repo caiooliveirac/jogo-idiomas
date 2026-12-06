@@ -23,7 +23,7 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 - **A1/A2/B1:** mapa, nós e enredo únicos; variar suporte (`gloss`, seta, visibilidade/velocidade) e complexidade. Errar nunca trava.
 
 ## 4. Inventário (legado e áudio)
-**Verificado:** 105 clipes previstos; só `hug-zjgggl.mp3` gravado. **Inacessível aqui:** repo antigo `idiomas` (`~/idiomas`, `~/Projetos/idiomas`, `/`) e vault `~/Idiomas/Idiomas` ([`vault-patch.md`](vault-patch.md)). \*Legado = `idiomas` (auditar no Mac/magalu).
+**Verificado:** 457 clipes previstos; só `hug-zjgggl.mp3` gravado. **Inacessível aqui:** repo antigo `idiomas` (`~/idiomas`, `~/Projetos/idiomas`, `/`) e vault `~/Idiomas/Idiomas` ([`vault-patch.md`](vault-patch.md)). \*Legado = `idiomas` (auditar no Mac/magalu).
 
 |Item|Origem|Licença|Compat.?|Decisão|
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 |i+1|Krashen + legado\*|Aberta / \*|Sim|Aplicar em A1–B1; auditar \*|
 |FSRS|`ts-fsrs` + legado\*|MIT / \*|Sim|SM-2 reduzido em `vocab.ts`; auditar \*|
 |Recuperação ativa|Literatura + `sayFree`|Aberta / próp.|Sim|Peso pleno na evidência|
-|Cloze|Literatura + legado\*|Aberta / \*|Sim|Tipo no contrato; sem exercício nesta fatia|
+|Cloze|Literatura + legado\*|Aberta / \*|Sim|Lacuna no diálogo; prova isolada pendente|
 |Escuta|`audio.ts` + legado\*|Próp. / \*|Sim|MP3 local; barco textual|
 |Leitura|`freiburg.ts` + legado\*|Próp. / \*|Sim|Diálogos/quests + toque léxico|
 |Escrita|`sayFree` + legado\*|Próp. / \*|Parcial|Texto em `sayFree`|
@@ -41,4 +41,4 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 |Evidências|`game.ts` + legado\*|Próp. / \*|Sim|Formalizar em `pedagogia.ts`|
 |Assistência|`hud.ts` + legado\*|Próp. / \*|Sim|Só exposição com ajuda|
 |Diálogos|`freiburg.ts` + legado\*|Próp. / \*|Sim|Manter MVP; só ler \*|
-|ElevenLabs|`public/voz/` (`eleven_v4`)|11Labs (a confirmar)|Sim|Reusar `hug-zjgggl.mp3` (1/105); zero API|
+|ElevenLabs|`public/voz/` (`eleven_v4`)|11Labs (a confirmar)|Sim|Reusar `hug-zjgggl.mp3` (1/457); zero API|

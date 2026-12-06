@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
-import { loadStoryletPack, type StoryletPackJson } from '../content/data/storylet-pack.ts'
+import { loadCityPack, type CityPackJson } from './storylets.ts'
 import { cityDensityMetrics, DENSITY_REF_RULE_9, destinations, travel, travelMotives } from './world.ts'
 import { isBlocked } from './map.ts'
 import { newHero } from './rpg.ts'
@@ -56,7 +56,7 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
   const { content, map } = world.cities.strasbourg
 
   it('carrega 4 NPCs franceses simultâneos de strasbourg-storylets.json, todos caminháveis e com nós idênticos em A1/A2/B1', () => {
-    const raw = JSON.parse(readFileSync(join(process.cwd(), 'src/content/data/strasbourg-storylets.json'), 'utf8')) as StoryletPackJson
+    const raw = JSON.parse(readFileSync(join(process.cwd(), 'src/content/data/strasbourg-storylets.json'), 'utf8')) as CityPackJson
     expect(raw.id).toBe('strasbourg')
     expect(raw.lang).toBe('fr')
     expect(raw.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'camille', 'theo'])
@@ -72,7 +72,7 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
 
     // Mesmos IDs de nós em A1/A2/B1, saída livre sem skill e reply amigável em ok:false
     const a1Nodes = Object.keys(content.dialog.A1).sort()
-    expect(a1Nodes).toEqual(['camille_oi', 'camille_plano', 'henri_livro', 'henri_oi', 'roux_oi', 'roux_pago', 'theo_bis', 'theo_oi'])
+    expect(a1Nodes).toEqual(['camille_oi', 'camille_plano', 'camille_retorno', 'henri_livro', 'henri_oi', 'henri_retorno', 'roux_oi', 'roux_pago', 'roux_retorno', 'theo_bis', 'theo_oi', 'theo_retorno'])
     for (const level of LEVELS) {
       expect(Object.keys(content.dialog[level]).sort()).toEqual(a1Nodes)
       for (const [nodeId, node] of Object.entries(content.dialog[level])) {
@@ -208,16 +208,16 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
     expect(g.state.hero.collection).toContain('cancao-alsacia')
   })
 
-  it('loadStoryletPack rejeita pacote JSON inválido (speaker inexistente ou nó faltando)', () => {
-    const raw = JSON.parse(readFileSync(join(process.cwd(), 'src/content/data/strasbourg-storylets.json'), 'utf8')) as StoryletPackJson
-    const badSpeaker: StoryletPackJson = { ...raw, npcs: [{ ...raw.npcs[0], who: 'desconhecido' }] }
-    expect(() => loadStoryletPack(badSpeaker)).toThrow(/speaker desconhecido/)
+  it('loadCityPack rejeita pacote JSON inválido (speaker inexistente ou nó faltando)', () => {
+    const raw = JSON.parse(readFileSync(join(process.cwd(), 'src/content/data/strasbourg-storylets.json'), 'utf8')) as CityPackJson
+    const badSpeaker: CityPackJson = { ...raw, npcs: [{ ...raw.npcs[0], who: 'desconhecido' }] }
+    expect(() => loadCityPack(badSpeaker)).toThrow(/speaker desconhecido/)
 
-    const badNodes: StoryletPackJson = {
+    const badNodes: CityPackJson = {
       ...raw,
       dialog: { ...raw.dialog, B1: { roux_oi: raw.dialog.B1.roux_oi } },
     }
-    expect(() => loadStoryletPack(badNodes)).toThrow(/diferem de A1/)
+    expect(() => loadCityPack(badNodes)).toThrow(/diferem de A1/)
   })
 })
 
@@ -268,14 +268,14 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
     const fb = metrics.freiburg
     expect(fb.idioma).toBe('de')
-    expect(fb.npcsUteis).toBeGreaterThanOrEqual(7)
-    expect(fb.figurantes).toBe(2)
+    expect(fb.npcsUteis).toBe(9)
+    expect(fb.figurantes).toBe(1) // Passante responde ao Guia; só Flanierer ambienta.
     expect(fb.locaisNomeados).toBeGreaterThanOrEqual(6)
     expect(fb.desafios).toBeGreaterThanOrEqual(7)
     expect(fb.opcoesSimultaneas).toBeGreaterThanOrEqual(7)
     expect(fb.referenciaRegra9.npcsUteis.min).toBe(DENSITY_REF_RULE_9.npcsUteis.min)
     expect(fb.referenciaRegra9.npcsUteis.max).toBe(DENSITY_REF_RULE_9.npcsUteis.max)
-    expect(fb.referenciaRegra9.figurantes.status).toBe('na-faixa')
+    expect(fb.referenciaRegra9.figurantes.status).toBe('abaixo')
     expect(['na-faixa', 'acima']).toContain(fb.referenciaRegra9.locaisNomeados.status)
 
     const sx = metrics.strasbourg

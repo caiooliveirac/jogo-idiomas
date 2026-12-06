@@ -1,8 +1,8 @@
 // Motor declarativo de situações/storylets e memória por NPC (100% puro: zero DOM/three/áudio/rede).
 // Conteúdo novo entra como pacote JSON mesclado em CityContent, sem `if` por personagem.
-import { LEVELS, type Choice, type CityContent, type Dialog, type Level, type NpcDef, type Word } from './types.ts'
+import { LEVELS, type Choice, type CityContent, type Dialog, type Level, type LevelTuning, type NpcDef, type Word } from './types.ts'
 import { applyReward, type Hero, type Reward, type RpgCatalog, type RpgEvent } from './rpg.ts'
-import type { ChallengeDef, Skill } from './pedagogia.ts'
+import { ASSISTS, type Assist, type ChallengeDef, type Skill } from './pedagogia.ts'
 
 export interface StoryletCondition {
   /** Flags obrigatórias no estado da cidade (aceita negação com `!flag`). */
@@ -40,10 +40,12 @@ export interface StoryletConsequence {
   affinityDelta?: number
   /** Tag(s) lembrada(s) pelo NPC (ex.: 'cortes', 'negociou', 'gentil'). */
   rememberTag?: string | string[]
-  /** Ajuste de preço em centavos para este NPC (negativo = desconto). */
+  /** Desconto-alvo em centavos (negativo); mantém o melhor desconto sem acumular. */
   priceDelta?: number
   /** Pistas gravadas na memória do NPC e expostas como flags `pista:<id>`. */
   clues?: string[]
+  /** Entradas do diário resolvidas pelo encerramento desta atividade. */
+  resolveClues?: string[]
   /** ID(s) de storylets concluídos por esta escolha. */
   completeStorylet?: string | string[]
   /** Recompensa RPG opcional associada à consequência. */
@@ -78,7 +80,7 @@ export interface StoryletDef {
 export interface NpcMemory {
   affinity: number
   tags: string[]
-  /** Ajuste de preço acumulado em centavos (negativo = desconto). */
+  /** Ajuste de preço persistente em centavos (negativo = desconto). */
   priceDelta: number
   clues: string[]
   completed: string[]
@@ -89,6 +91,9 @@ export interface CityProgress {
   flags: string[]
   completedStorylets: string[]
   npcMemory: Record<string, NpcMemory>
+  /** Tentativas e apoios sobrevivem a reabrir uma cena, sem transformar repetição em evidência autônoma. */
+  attemptedNodes?: string[]
+  challengeAssists?: Record<string, Assist[]>
 }
 
 export interface TravelLead {
@@ -96,8 +101,12 @@ export interface TravelLead {
   toCity: string
   title: string
   summary: string
+  /** Morador que oferece a pista na cidade de origem. */
   npcId?: string
   ifFlags?: string[]
+  notFlags?: string[]
+  targetNpcId?: string
+  targetPlace?: string
 }
 
 export interface StoryletPackJson {
@@ -109,6 +118,8 @@ export interface StoryletPackJson {
   challenges?: ChallengeDef[]
   storylets?: StoryletDef[]
   travelLeads?: TravelLead[]
+  clueNotes?: CityContent['clueNotes']
+  clueAliases?: CityContent['clueAliases']
 }
 
 /** Recorte mínimo de estado necessário para avaliar storylets e aplicar consequências. */
@@ -128,16 +139,18 @@ export function emptyNpcMemory(): NpcMemory {
 const dedupStrings = (raw: unknown): string[] =>
   Array.isArray(raw) ? [...new Set(raw.filter((x): x is string => typeof x === 'string' && x.trim().length > 0))] : []
 
+const finiteInt = (v: unknown) => typeof v === 'number' && Number.isFinite(v) ? Math.trunc(v) : 0
+
 export function normalizeNpcMemory(raw: unknown): NpcMemory {
   if (!raw || typeof raw !== 'object') return emptyNpcMemory()
   const obj = raw as Partial<NpcMemory>
   return {
-    affinity: Math.trunc(Number(obj.affinity) || 0),
+    affinity: finiteInt(obj.affinity),
     tags: dedupStrings(obj.tags),
-    priceDelta: Math.trunc(Number(obj.priceDelta) || 0),
+    priceDelta: finiteInt(obj.priceDelta),
     clues: dedupStrings(obj.clues),
     completed: dedupStrings(obj.completed),
-    interactions: Math.max(0, Math.trunc(Number(obj.interactions) || 0)),
+    interactions: Math.max(0, finiteInt(obj.interactions)),
   }
 }
 
@@ -159,10 +172,17 @@ export function emptyCityProgress(): CityProgress {
 export function normalizeCityProgress(raw: unknown): CityProgress {
   if (!raw || typeof raw !== 'object') return emptyCityProgress()
   const obj = raw as Partial<CityProgress>
+  const attemptedNodes = dedupStrings(obj.attemptedNodes)
+  const challengeAssists = Object.fromEntries(Object.entries(obj.challengeAssists ?? {}).flatMap(([id, list]) => {
+    const assists = dedupStrings(list).filter((a): a is Assist => ASSISTS.includes(a as Assist))
+    return id && assists.length ? [[id, assists]] : []
+  }))
   return {
     flags: dedupStrings(obj.flags),
     completedStorylets: dedupStrings(obj.completedStorylets),
     npcMemory: cloneNpcMemoryMap(obj.npcMemory),
+    ...(attemptedNodes.length ? { attemptedNodes } : {}),
+    ...(Object.keys(challengeAssists).length ? { challengeAssists } : {}),
   }
 }
 
@@ -233,9 +253,6 @@ export function loadStoryletPack(baseCity: CityContent, pack: StoryletPackJson):
     A2: { ...baseCity.dialog.A2, ...(pack.dialog?.A2 ?? {}) },
     B1: { ...baseCity.dialog.B1, ...(pack.dialog?.B1 ?? {}) },
   }
-  for (const level of LEVELS) {
-    dialog[level] = { ...baseCity.dialog[level], ...(pack.dialog?.[level] ?? {}) }
-  }
   const challenges = mergeById(baseCity.challenges, pack.challenges)
   const storylets = mergeById(baseCity.storylets, pack.storylets)
   const travelLeads = mergeById(baseCity.travelLeads, pack.travelLeads)
@@ -247,8 +264,53 @@ export function loadStoryletPack(baseCity: CityContent, pack: StoryletPackJson):
     dialog,
     lexicon: mergeLexicon(baseCity.lexicon, pack.lexicon),
     challenges,
+    clueNotes: { ...baseCity.clueNotes, ...pack.clueNotes },
+    clueAliases: { ...baseCity.clueAliases, ...pack.clueAliases },
     ...(storylets.length ? { storylets } : {}),
     ...(travelLeads.length ? { travelLeads } : {}),
+  }
+}
+
+/** Pacote completo: a única adaptação de representação é null → Infinity. */
+export type CityPackJson = Omit<CityContent, 'tuning'> & {
+  v: number
+  tuning: Record<Level, Omit<LevelTuning, 'boatVisible'> & { boatVisible: number | null }>
+}
+
+export function loadCityPack(raw: CityPackJson): CityContent {
+  const { v, tuning, ...city } = structuredClone(raw)
+  if (v !== 1 || !city.id?.trim() || !city.name?.trim() || !city.lang?.trim()) throw new Error('pacote de cidade inválido')
+  const ids = Object.keys(city.dialog.A1 ?? {}).sort()
+  if (!ids.length) throw new Error('dialog.A1 vazio')
+  for (const n of city.npcs) {
+    if (!city.speakers[n.who]) throw new Error(`speaker desconhecido: ${n.who}`)
+    if (n.node && !ids.includes(n.node)) throw new Error(`nó inexistente: ${n.node}`)
+  }
+  const levels = {} as CityContent['tuning']
+  for (const level of LEVELS) {
+    if (Object.keys(city.dialog[level] ?? {}).sort().join('|') !== ids.join('|')) throw new Error(`nós de ${level} diferem de A1`)
+    levels[level] = { ...tuning[level], boatVisible: tuning[level].boatVisible ?? Infinity }
+    for (const [id, node] of Object.entries(city.dialog[level])) {
+      for (const l of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
+        if (!city.speakers[l.who]) throw new Error(`speaker desconhecido: ${l.who}`)
+      }
+      for (const c of node.choices) {
+        if (c.next && !ids.includes(c.next)) throw new Error(`${id}: next inexistente`)
+        if (!c.ok && !c.reply?.length) throw new Error(`${id}: falta reply`)
+      }
+    }
+  }
+  return { ...city, tuning: levels }
+}
+
+/** Expande aliases declarados de pistas (inclusive saves de versões anteriores). */
+export function expandClueAliases(city: CityContent, flags: string[]) {
+  let previous = -1
+  while (previous !== flags.length) {
+    previous = flags.length
+    for (const [source, aliases] of Object.entries(city.clueAliases ?? {})) {
+      if (flags.includes(source)) for (const f of aliases) if (!flags.includes(f)) flags.push(f)
+    }
   }
 }
 
@@ -388,7 +450,7 @@ export function applyStoryletConsequences(
     mem.interactions++
     if (typeof cons.affinityDelta === 'number') mem.affinity += cons.affinityDelta
     for (const tag of tags) if (!mem.tags.includes(tag)) mem.tags.push(tag)
-    if (typeof cons.priceDelta === 'number') mem.priceDelta += cons.priceDelta
+    if (typeof cons.priceDelta === 'number') mem.priceDelta = Math.min(mem.priceDelta, cons.priceDelta)
     for (const clue of clues) if (!mem.clues.includes(clue)) mem.clues.push(clue)
     for (const sid of doneIds) if (!mem.completed.includes(sid)) mem.completed.push(sid)
   }
@@ -440,7 +502,9 @@ export function npcProgress(state: StoryletStateView, city: CityContent, npcId: 
   const activeStorylet = resolveNpcStorylet(state, city, npcId)
   const activeNode = resolveNpcNode(state, city, npcId)
   const legacyDone = Boolean(npc?.done && state.flags.includes(npc.done))
-  const done = nonRepeatable.length > 0 ? completedCount >= nonRepeatable.length : legacyDone
+  const finishedChallenge = city.challenges?.some(ch => ch.contexto.npc === npcId &&
+    ch.contexto.fimFlags?.some(f => state.flags.includes(f)))
+  const done = Boolean(legacyDone || finishedChallenge || (nonRepeatable.length > 0 && completedCount >= nonRepeatable.length))
   const who = npc?.who ?? npcId
   return {
     npcId,

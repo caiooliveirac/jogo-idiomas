@@ -1,11 +1,11 @@
 // Entrada da página: liga núcleo, render, interface, pedagogia, guia/diário, quadro da cidade e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
 import { world } from './content/world.ts'
+import { expandClueAliases } from './core/storylets.ts'
 import { stationPanel } from './ui/trem.ts'
-import { travelMotives } from './core/world.ts'
 import {
-  CANONICAL_KNOWLEDGE, consultWord, grab, newGame, npcPos, nudge, saveWordInGame,
-  setNpcFocus, setTarget, step, useGloss, type Game,
+  CANONICAL_KNOWLEDGE, activeChallenge, consultWord, grab, newGame, leaveConversation, navigateToReference, npcPos, nudge, saveWordInGame,
+  setNpcFocus, setTarget, step, useGloss, walkTo, type Game,
 } from './core/game.ts'
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
@@ -86,48 +86,26 @@ const guideCtrl = createGuideController({
   getLevel: () => ref.current?.state.level ?? 'A1',
   getFlags: () => ref.current?.state.flags ?? [],
   getDiary: () => ref.current?.state.diary ?? saved.diary ?? emptyDiary(),
-  onDiaryChange: next => {
+  onDiaryChange: (next, added) => {
     const g = ref.current
     if (!g) return
     g.state.diary = next
+    if (added?.id.startsWith('pista:') && !g.state.flags.includes(added.id)) g.state.flags.push(added.id)
+    expandClueAliases(g.city, g.state.flags)
     g.state.memoryRevision++
     saveState(g)
     updateGuideBadge()
   },
+  onAskResult: () => {
+    const g = ref.current
+    if (g && activeChallenge(g)) useGloss(g)
+  },
   onNavigate: target => {
     const g = ref.current
-    if (!g) return
+    if (!g || !navigateToReference(g, target)) return
     guideCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
-    if (g.state.phase !== 'explorar') return
-
-    if (target.city && target.city !== g.city.id) {
-      const station = g.map.stations?.[0]
-      if (station) {
-        setNpcFocus(g, null, false)
-        setTarget(g, { ...station.at })
-      }
-      return
-    }
-    if (target.npcId) {
-      setNpcFocus(g, target.npcId, true)
-      return
-    }
-    if (target.place) {
-      const lower = target.place.toLowerCase()
-      const station = g.map.stations?.find(st => lower.includes(st.label.toLowerCase()) || lower.includes('bahnhof') || lower.includes('gare'))
-      if (station) {
-        setNpcFocus(g, null, false)
-        setTarget(g, { ...station.at })
-        return
-      }
-      const lbl = g.map.labels.find(l => l.text.toLowerCase().includes(lower) || lower.includes(l.text.toLowerCase()))
-      if (lbl) {
-        setNpcFocus(g, null, false)
-        setTarget(g, { ...lbl.at })
-      }
-    }
   },
   now: () => {
     const g = ref.current
@@ -191,12 +169,14 @@ function focusAndWalk(g: Game, npcId: string) {
   ;(document.querySelector('#missao') as HTMLElement).hidden = true
   ;(document.querySelector('#ficha') as HTMLElement).hidden = true
   guideCtrl.close()
-  if (g.state.phase === 'explorar') setNpcFocus(g, npcId, true)
+  setNpcFocus(g, npcId, true)
 }
 
 function showBoard() {
   const g = ref.current
   if (!g) return
+  guideCtrl.close()
+  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
   const prioItems = priorities(g, saved.interesses)
   const highlighted = highlightedChallengeIds(prioItems)
   const el = document.querySelector('#missao') as HTMLElement
@@ -223,17 +203,26 @@ function showBoard() {
   })
   el.querySelectorAll<HTMLButtonElement>('[data-board-goto]').forEach(b => b.onclick = () => {
     const npcId = b.dataset.boardGoto
-    if (npcId) focusAndWalk(g, npcId)
+    if (npcId) {
+      const cid = cityNpcStatuses(g).find(st => st.npcId === npcId)?.challengeId
+      if (cid) choiceReasons.set(cid, boardFilterMode === 'habilidade' ? 'habilidade' : 'interesse')
+      focusAndWalk(g, npcId)
+    }
   })
   el.querySelectorAll<HTMLButtonElement>('[data-board-preview]').forEach(b => b.onclick = () => {
     const cid = b.dataset.boardPreview
-    if (cid) showForecast(cid)
+    if (cid) {
+      choiceReasons.set(cid, boardFilterMode === 'habilidade' ? 'habilidade' : 'interesse')
+      showForecast(cid)
+    }
   })
 }
 
 function showForecast(challengeId?: string) {
   const g = ref.current
   if (!g) return
+  guideCtrl.close()
+  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
   const chs = cityChallenges(g.city.id)
   if (!chs.length) { showBoard(); return }
   const ch = (challengeId ? challengeById(challengeId) : undefined)
@@ -274,7 +263,7 @@ function showForecast(challengeId?: string) {
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="start"]').forEach(b => b.onclick = () => {
     el.hidden = true
     const npcId = b.dataset.npc ?? ch.contexto.npc
-    if (npcId && g.state.phase === 'explorar') setNpcFocus(g, npcId, true)
+    if (npcId) setNpcFocus(g, npcId, true)
   })
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="focus-npc"]').forEach(b => b.onclick = () => {
     const npcId = b.dataset.npc
@@ -304,7 +293,7 @@ function showEvidence(challengeId: string) {
 const hud = createHud(ref, persist, {
   choiceReasons,
   bot,
-  isBlocked: () => vocabCtrl.isOpen() || guideCtrl.isOpen(),
+  isBlocked: overlayOpen,
   onPersist: () => saveState(ref.current),
   onOpenVocab: openVocab,
   onShowEvidence: showEvidence,
@@ -312,13 +301,10 @@ const hud = createHud(ref, persist, {
     updateGuideBadge()
     if (guideCtrl.isOpen()) guideCtrl.render()
   },
-  onGotoNpc: npcId => {
-    const g = ref.current
-    if (g && g.state.phase === 'explorar') setNpcFocus(g, npcId, true)
-  },
+
 })
 
-const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => ref.current)
+const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => ref.current, overlayOpen)
 const keys = new Set<string>()
 let dialogSince = 0
 
@@ -354,17 +340,12 @@ window.__fb = {
 function start(level: Level) {
   const hero = bot ? undefined : normalizeHero(saved.hero, cityId)
   if (hero) hero.city = cityId
-  const savedWorld = bot
-    ? undefined
-    : saved.world ?? (saved.lenaAmiga && cityId === 'freiburg'
-      ? { freiburg: { flags: ['amiga', 'devolvido'], completedStorylets: ['lena-barco'], npcMemory: {} } }
-      : undefined)
   ref.current = newGame(city, cityMap, level, {
     lenaAmiga: !bot && saved.lenaAmiga,
     hero,
     profile: bot ? undefined : saved.profile,
     vocab: bot ? undefined : saved.vocab,
-    world: savedWorld,
+    world: bot ? undefined : saved.world,
     diary: bot ? undefined : saved.diary,
     freeExplore: !bot,
     now: Date.now(),
@@ -392,15 +373,18 @@ canvas.addEventListener('pointerdown', e => {
       const fp = npcPos(g, g.state.activeNpcFocus)
       if (Math.hypot(p.x - fp.x, p.z - fp.z) > 3) setNpcFocus(g, null, false)
     }
-    setTarget(g, p)
+    if (g.state.phase === 'explorar') walkTo(g, p)
+    else setTarget(g, p)
   }
 })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    const wasOverlay = overlayOpen()
     guideCtrl.close()
     vocabCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+    if (!wasOverlay && ref.current?.state.freeExplore) leaveConversation(ref.current)
     keys.clear()
     return
   }
@@ -440,7 +424,7 @@ function frame(now: number) {
   if (g) {
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
-    let rem = overlayOpen() ? 0 : frameDt
+    let rem = overlayOpen() || g.state.hero.city !== g.city.id ? 0 : frameDt
     while (rem > 0) {
       const dt = Math.min(0.05, rem)
       rem -= dt
@@ -458,14 +442,13 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, Math.min(0.05, frameDt))
     hud.update(g, view)
-    const motives = travelMotives(world, g.city.id, g.state.flags, g.state.diary)
     stationPanel(g, world, to => {
       saveHero(g)
       const u = new URL(location.href)
       u.searchParams.set('cidade', to)
       u.searchParams.set('nivel', g.state.level)
       location.href = u.toString()
-    }, motives)
+    })
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)

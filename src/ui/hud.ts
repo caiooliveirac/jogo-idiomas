@@ -2,7 +2,7 @@
 import type { Game } from '../core/game.ts'
 import {
   CANONICAL_KNOWLEDGE, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose, grab, hint,
-  lockedChoices, sayFree, setNpcFocus, triggerProfessionAction, useGloss, visibleChoices,
+  leaveConversation, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction, useGloss, visibleChoices,
 } from '../core/game.ts'
 import type { Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
@@ -41,7 +41,7 @@ export function startScreen(onStart: (l: Level) => void, visits: number, friend:
   const langName = langDisplayName(lang)
   el.innerHTML = `<div class="card">
     <h1>${esc(cityMain)}${place ? ` <span>· ${esc(place)}</span>` : ''}</h1>
-    <p class="sub">${visits ? `Visita nº ${visits + 1}.${friend ? ' A praça lembra das suas escolhas.' : ''}` : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'} Escolha o nível do seu ${esc(langName)}:</p>
+    <p class="sub">${visits ? `Visita nº ${esc(String(visits + 1))}.${friend ? ' A praça lembra das suas escolhas.' : ''}` : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'} Escolha o nível do seu ${esc(langName)}:</p>
     <div class="levels">${LEVELS.map(l => `<button data-l="${l}"><b>${l}</b><small>${LEVEL_HINT[l]}</small></button>`).join('')}</div>
     <p class="hint">Toque ou clique no chão para andar. Teclado: WASD ou setas; espaço pega ou empurra.</p>
   </div>`
@@ -74,7 +74,7 @@ export function renderDialogHtml(g: Game): string {
   const cs = visibleChoices(g)
   const choices = cs.map((c, i) => {
     const effCost = effectiveChoiceCost(s, c, npcId)
-    const discountNote = c.cost && effCost < c.cost ? ` (${fmtMoney(effCost)} com desconto)` : ''
+    const discountNote = c.cost ? ` (${fmtMoney(effCost)}${effCost < c.cost ? ' com desconto' : ''})` : ''
     return `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${discountNote ? ` <small>${esc(discountNote)}</small>` : ''}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`
   }).join('')
   const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'i').test(c.de)))
@@ -148,18 +148,21 @@ export function renderDialogHtml(g: Game): string {
       suggestions,
       answer: askRes,
     })
-    return `<details class="ask-livre"${askRes ? ' open' : ''}>
+    return `<details class="ask-livre"${askRes || !s.node ? ' open' : ''}>
       <summary class="alvo-toque">💬 Perguntar fora de missão</summary>
       <div class="ask-corpo">${innerHtml}</div>
     </details>`
   })()
 
   return `<div class="falas">${lines}</div>
-    <div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
+    ${s.freeExplore ? '<button type="button" data-dialog-leave class="alvo-toque">Encerrar conversa</button>' : ''}
+    ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
+    ${s.node ? `<div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
     <div class="escolhas">${choices}${locked}</div>
     ${choiceVocab}
     <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>
+    ` : ''}
     ${profBlock}
     ${askBlock}`
 }
@@ -172,7 +175,6 @@ export interface HudPedagogyHooks {
   onOpenVocab(req: OpenVocabRequest): void
   onShowEvidence(challengeId: string): void
   onDiaryChanged?(): void
-  onGotoNpc?(npcId: string): void
 }
 
 export interface Hud { update(g: Game, view: View): void }
@@ -198,6 +200,9 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     box.innerHTML = renderDialogHtml(g)
     const turn = s.shown
     const currentTurn = () => !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
+    box.querySelector<HTMLButtonElement>('[data-dialog-leave]')?.addEventListener('click', () => {
+      if (currentTurn()) leaveConversation(g)
+    })
 
     box.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
       if (!ped || !currentTurn()) return
@@ -228,6 +233,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const choice = cs[Number(b.dataset.c)]
       if (!choice || !currentTurn()) return
       choose(g, choice)
+      if (s.purchaseError) renderDialog(g)
       ped?.onDiaryChanged?.()
     })
 
@@ -272,23 +278,13 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         renderDialog(g)
       }
     }
-    box.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc]').forEach(b => b.onclick = () => {
-      const targetId = b.dataset.npcGotoNpc
-      if (!targetId) return
-      if (s.phase === 'dialogo') {
-        s.phase = 'explorar'
-        s.node = null
-        s.shown = []
-        s.nodeAssists = []
-        s.closedNear = npcId
-        s.lastNpcAsk = null
-        s.lastProfessionResult = null
-      }
-      setNpcFocus(g, targetId, true)
-      ped?.onGotoNpc?.(targetId)
+    box.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc], [data-npc-goto-place], [data-npc-goto-city]').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
+      navigateToReference(g, { npcId: b.dataset.npcGotoNpc, place: b.dataset.npcGotoPlace, city: b.dataset.npcGotoCity })
     })
 
-    const form = box.querySelector<HTMLFormElement>('form.livre')!
+    const form = box.querySelector<HTMLFormElement>('form.livre')
+    if (!form) return
     const input = form.querySelector<HTMLInputElement>('input')!
     form.onsubmit = e => {
       e.preventDefault()
@@ -297,6 +293,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       if (!t) return
       input.value = ''
       sayFree(g, t, 'escrita')
+      if (s.purchaseError) renderDialog(g)
       ped?.onDiaryChanged?.()
     }
 
@@ -315,6 +312,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         input.value = text
         if (currentTurn()) {
           sayFree(g, text, 'fala')
+          if (s.purchaseError) renderDialog(g)
           ped?.onDiaryChanged?.()
         }
       }
@@ -361,7 +359,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     $('#fim').innerHTML = `<div class="card">
       <h2>Fim da visita · ${esc(s.level)}</h2>
       <p class="sub">${s.flags.includes('venceu') ? 'Você ganhou a corrida de barquinhos!' : s.flags.includes('perdeu') ? 'A Lena chegou antes — mas você ganhou um barquinho de madeira!' : 'A praça ainda tem histórias abertas.'}</p>
-      <p class="hint">Personagem: Nível ${s.hero.level} (${s.hero.xp} XP · progressão de RPG, separada do perfil do idioma).</p>
+      <p class="hint">Personagem: Nível ${esc(String(s.hero.level))} (${esc(String(s.hero.xp))} XP · progressão de RPG, separada do perfil do idioma).</p>
       ${evidenceBlock}
       <ul class="log">${s.log.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Passeio tranquilo pela praça.</li>'}</ul>
       <h3>Vocabulário da sessão <small>atividade histórica · toque numa palavra para salvar ou revisar</small></h3>
@@ -435,7 +433,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
       const tags: [string, string, { x: number; z: number }, number][] = [
         ...g.map.labels.map(l => [`lbl:${l.text}`, l.text, l.at, 0.3] as [string, string, { x: number; z: number }, number]),
-        ...g.city.npcs.filter(n => npcIsInteractive(g.city, n)).map(n => {
+        ...g.city.npcs.filter(n => npcIsInteractive(g.city, n) || npcHasKnowledge(g, n.id)).map(n => {
           const baseName = g.city.speakers[n.who] ?? n.id
           const aff = s.npcMemory[n.id]?.affinity ?? 0
           const text = aff > 0 ? `${baseName} ♥` : baseName

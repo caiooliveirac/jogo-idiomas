@@ -1,7 +1,7 @@
 // Minimapa reaproveitável: desenha qualquer MapData, girado igual à câmera (o que está em cima na tela
 // está em cima no minimapa). Tocar nele manda o herói andar até lá.
 import type { Game } from '../core/game.ts'
-import { objectivePos, setTarget } from '../core/game.ts'
+import { objectivePos, npcHasKnowledge, setNpcFocus, walkTo, setTarget } from '../core/game.ts'
 import { npcIsInteractive } from '../core/storylets.ts'
 import type { Vec } from '../core/types.ts'
 
@@ -10,17 +10,20 @@ const S = Math.SQRT1_2
 const toScreen = (p: Vec) => ({ x: (-p.x - p.z) * S, y: -(-p.x + p.z) * S })
 const toWorld = (x: number, y: number): Vec => ({ x: (-x + y) * S, z: (-x - y) * S })
 
-export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null) {
+export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | null, isBlocked = () => false) {
   const ctx = canvas.getContext('2d')!
   let scale = 1, cx = 0, cy = 0
 
   canvas.addEventListener('pointerdown', e => {
     const g = getGame()
-    if (!g) return
+    if (!g || isBlocked()) return
     e.stopPropagation()
     const r = canvas.getBoundingClientRect()
     const x = (e.clientX - r.left) * (canvas.width / r.width), y = (e.clientY - r.top) * (canvas.height / r.height)
-    setTarget(g, toWorld((x - cx) / scale, (y - cy) / scale))
+    setNpcFocus(g, null)
+    const p = toWorld((x - cx) / scale, (y - cy) / scale)
+    if (g.state.phase === 'explorar') walkTo(g, p)
+    else setTarget(g, p)
   })
 
   return function draw(g: Game) {
@@ -54,7 +57,7 @@ export function createMinimap(canvas: HTMLCanvasElement, getGame: () => Game | n
     const dot = (p: Vec, color: string, r = 3) => { const [x, y] = P(p); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill() }
     const showAll = s.hero.skills.includes('orientacao')
     for (const n of g.city.npcs) {
-      if (!npcIsInteractive(g.city, n) && !showAll) continue
+      if (!(npcIsInteractive(g.city, n) || npcHasKnowledge(g, n.id)) && !showAll) continue
       dot(n.at, n.color, s.activeNpcFocus === n.id ? 4 : 3.2)
     }
     if (g.city.lostItem) dot(s.lena, '#e0a020', s.activeNpcFocus === 'lena' ? 4 : 3.2)

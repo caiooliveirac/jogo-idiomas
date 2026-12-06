@@ -8,67 +8,79 @@
   },
   "npcs": [
     {
-      "id": "jonas",
-      "who": "kind",
-      "at": { "x": 9, "z": 9.4 },
-      "node": "jonas_oi",
-      "color": "#4a7fd0",
-      "scale": 0.62
-    },
-    {
-      "id": "hanna",
-      "who": "hanna",
-      "at": { "x": 6, "z": 5.4 },
-      "node": "hanna_oi",
-      "color": "#c96f3b",
-      "apron": "#f7efe0"
-    },
-    {
       "id": "opa",
       "who": "opa",
-      "at": { "x": 2, "z": -16.5 },
+      "at": {
+        "x": 2,
+        "z": -16.5
+      },
       "node": "opa_oi",
       "color": "#8b5e3c",
       "apron": "#c79b6b",
       "role": "Marceneiro (Werkstatt)",
       "summary": "Oficina de madeira atrás do Münster; lembra da Lena e fabrica vela reserva artesanal.",
-      "storyletIds": ["opa-oficina", "opa-artesao"]
+      "storyletIds": [
+        "opa-oficina",
+        "opa-artesao"
+      ]
     },
     {
       "id": "klara",
       "who": "klara",
-      "at": { "x": -20, "z": 12.8 },
+      "at": {
+        "x": -20,
+        "z": 12.8
+      },
       "node": "klara_oi",
       "color": "#a83c32",
       "role": "Guia cultural (Kaufhaus)",
       "summary": "Explica as placas do Historisches Kaufhaus e conecta pistas sobre Lukas e Herr Weber.",
-      "storyletIds": ["klara-kaufhaus", "klara-guia"]
+      "storyletIds": [
+        "klara-kaufhaus",
+        "klara-guia"
+      ]
     },
     {
       "id": "lukas",
       "who": "lukas",
-      "at": { "x": -8, "z": -17.5 },
+      "at": {
+        "x": -8,
+        "z": -17.5
+      },
       "node": "lukas_oi",
       "color": "#3c6e71",
       "apron": "#e8d8b5",
       "role": "Comerciante (Kornhaus)",
       "summary": "Vende mel silvestre e especiarias junto ao Kornhaus; responde a avaliação e negociação real.",
-      "storyletIds": ["lukas-comercio", "lukas-parceiro", "lukas-retorno"]
+      "storyletIds": [
+        "lukas-comercio",
+        "lukas-parceiro",
+        "lukas-retorno"
+      ]
     },
     {
       "id": "weber",
       "who": "weber",
-      "at": { "x": 24, "z": -4 },
+      "at": {
+        "x": 24,
+        "z": -4
+      },
       "node": "weber_oi",
       "color": "#4b3f72",
       "role": "Livreiro (Buchhandlung Weber)",
       "summary": "Procura uma crônica rara da Alsácia com Henri em Strasbourg e entrega carta de recomendação.",
-      "storyletIds": ["weber-encomenda", "weber-strasbourg"]
+      "storyletIds": [
+        "weber-encomenda",
+        "weber-strasbourg"
+      ]
     },
     {
       "id": "flanierer",
       "who": "passant",
-      "at": { "x": -24, "z": -15 },
+      "at": {
+        "x": -24,
+        "z": -15
+      },
       "color": "#6b7d65"
     }
   ],
@@ -177,9 +189,14 @@
       "interests": ["comercio", "feira"],
       "skills": ["leitura"],
       "conditions": {
-        "ifFlags": ["lukas:feito", "lukas:cheio"],
-        "maxAffinity": 0,
-        "repeatable": true
+        "ifFlags": [
+          "lukas:feito",
+          "lukas:cheio"
+        ],
+        "repeatable": true,
+        "notFlags": [
+          "lukas:desconto"
+        ]
       }
     },
     {
@@ -209,19 +226,29 @@
       "interests": ["livros", "viagem"],
       "skills": ["leitura"],
       "conditions": {
-        "ifFlags": ["weber:feito"],
-        "repeatable": true
+        "ifFlags": [
+          "weber:feito"
+        ],
+        "repeatable": true,
+        "notFlags": [
+          "weber:entregue"
+        ]
       }
     }
   ],
   "travelLeads": [
     {
-      "id": "lead-strasbourg-livro-weber",
+      "id": "pista:strasbourg-livro",
       "toCity": "strasbourg",
       "title": "Encomenda literária do Herr Weber",
       "summary": "Herr Weber entregou uma carta de recomendação para procurar o livreiro Henri na Maison Kammerzell, em Strasbourg.",
       "npcId": "weber",
-      "ifFlags": ["pista:strasbourg-livro"]
+      "ifFlags": [
+        "pista:strasbourg-livro"
+      ],
+      "targetNpcId": "henri",
+      "targetPlace": "Maison Kammerzell",
+      "notFlags": ["pista:weber-entregue"]
     }
   ],
   "lexicon": [
@@ -673,6 +700,7 @@
             "next": "lukas_negocio",
             "consequences": {
               "setFlags": ["lukas:desconto"],
+              "unsetFlags": ["lukas:cheio"],
               "affinityDelta": 1,
               "priceDelta": -40,
               "rememberTag": "cortes"
@@ -703,6 +731,7 @@
             "next": "lukas_negocio",
             "consequences": {
               "setFlags": ["lukas:desconto"],
+              "unsetFlags": ["lukas:cheio"],
               "affinityDelta": 2,
               "priceDelta": -60,
               "rememberTag": "negociou",
@@ -715,10 +744,13 @@
             "ok": true,
             "next": "lukas_negocio",
             "consequences": {
-              "setFlags": ["lukas:cheio"],
+              "setFlags": [
+                "lukas:cheio"
+              ],
               "affinityDelta": 0,
               "rememberTag": "direto"
-            }
+            },
+            "if": "!lukas:desconto"
           },
           {
             "de": "Ich möchte zehn Autos.",
@@ -936,6 +968,7 @@
             "effect": "fechar",
             "consequences": {
               "affinityDelta": 2,
+              "resolveClues": ["pista:strasbourg-livro", "pista:weber-strasbourg", "pista:freiburg-recado-henri", "pista:strasbourg-encomenda-weber", "pista:strasbourg-entrega-pronta"],
               "reward": {
                 "xp": 30,
                 "item": "livro-alsacia",
@@ -948,7 +981,8 @@
                 "friend": "Herr Weber"
               },
               "log": "Entregou o recado de Henri ao Herr Weber e recebeu a crônica da Alsácia."
-            }
+            },
+            "set": ["weber:entregue", "pista:weber-entregue"]
           },
           {
             "de": "Ich fahre bald mit dem Zug nach Strasbourg.",
@@ -1209,6 +1243,7 @@
             "next": "lukas_negocio",
             "consequences": {
               "setFlags": ["lukas:desconto"],
+              "unsetFlags": ["lukas:cheio"],
               "affinityDelta": 1,
               "priceDelta": -40,
               "rememberTag": "cortes"
@@ -1239,6 +1274,7 @@
             "next": "lukas_negocio",
             "consequences": {
               "setFlags": ["lukas:desconto"],
+              "unsetFlags": ["lukas:cheio"],
               "affinityDelta": 2,
               "priceDelta": -60,
               "rememberTag": "negociou",
@@ -1251,10 +1287,13 @@
             "ok": true,
             "next": "lukas_negocio",
             "consequences": {
-              "setFlags": ["lukas:cheio"],
+              "setFlags": [
+                "lukas:cheio"
+              ],
               "affinityDelta": 0,
               "rememberTag": "direto"
-            }
+            },
+            "if": "!lukas:desconto"
           },
           {
             "de": "Ich hätte gern eine Fahrkarte nach Rom.",
@@ -1472,6 +1511,7 @@
             "effect": "fechar",
             "consequences": {
               "affinityDelta": 2,
+              "resolveClues": ["pista:strasbourg-livro", "pista:weber-strasbourg", "pista:freiburg-recado-henri", "pista:strasbourg-encomenda-weber", "pista:strasbourg-entrega-pronta"],
               "reward": {
                 "xp": 30,
                 "item": "livro-alsacia",
@@ -1484,7 +1524,8 @@
                 "friend": "Herr Weber"
               },
               "log": "Entregou o recado de Henri ao Herr Weber e recebeu a crônica da Alsácia."
-            }
+            },
+            "set": ["weber:entregue", "pista:weber-entregue"]
           },
           {
             "de": "Ich mache mich vom Hauptbahnhof aus auf den Weg.",
@@ -1745,6 +1786,7 @@
             "next": "lukas_negocio",
             "consequences": {
               "setFlags": ["lukas:desconto"],
+              "unsetFlags": ["lukas:cheio"],
               "affinityDelta": 1,
               "priceDelta": -40,
               "rememberTag": "cortes"
@@ -1775,6 +1817,7 @@
             "next": "lukas_negocio",
             "consequences": {
               "setFlags": ["lukas:desconto"],
+              "unsetFlags": ["lukas:cheio"],
               "affinityDelta": 2,
               "priceDelta": -60,
               "rememberTag": "negociou",
@@ -1787,10 +1830,13 @@
             "ok": true,
             "next": "lukas_negocio",
             "consequences": {
-              "setFlags": ["lukas:cheio"],
+              "setFlags": [
+                "lukas:cheio"
+              ],
               "affinityDelta": 0,
               "rememberTag": "direto"
-            }
+            },
+            "if": "!lukas:desconto"
           },
           {
             "de": "Ich hätte gern eine Fahrkarte erster Klasse nach Berlin.",
@@ -2008,6 +2054,7 @@
             "effect": "fechar",
             "consequences": {
               "affinityDelta": 2,
+              "resolveClues": ["pista:strasbourg-livro", "pista:weber-strasbourg", "pista:freiburg-recado-henri", "pista:strasbourg-encomenda-weber", "pista:strasbourg-entrega-pronta"],
               "reward": {
                 "xp": 30,
                 "item": "livro-alsacia",
@@ -2020,7 +2067,8 @@
                 "friend": "Herr Weber"
               },
               "log": "Entregou o recado de Henri ao Herr Weber e recebeu a crônica da Alsácia."
-            }
+            },
+            "set": ["weber:entregue", "pista:weber-entregue"]
           },
           {
             "de": "Sobald ich nach Strasbourg fahre, suche ich Henri als Erstes auf.",
@@ -2030,6 +2078,30 @@
           }
         ]
       }
+    }
+  },
+  "clueNotes": {
+    "pista:weber-entregue": {
+      "kind": "fato",
+      "title": "Encomenda literária concluída",
+      "detail": "O recado de Henri chegou ao Herr Weber em Freiburg; a crônica da Alsácia foi entregue.",
+      "npcId": "weber",
+      "place": "Buchhandlung Weber",
+      "resolved": true
+    },
+    "pista:klara-weber": {
+      "kind": "pista",
+      "title": "Pista da Klara: crônica rara na Buchhandlung Weber",
+      "detail": "Klara indicou Herr Weber, que procura uma crônica rara da Alsácia.",
+      "npcId": "weber",
+      "place": "Buchhandlung Weber"
+    },
+    "pista:kornhaus-lukas": {
+      "kind": "pista",
+      "title": "Pista da Klara: mel silvestre no Kornhaus",
+      "detail": "Klara indicou Lukas no Kornhaus para conhecer mel silvestre e especiarias.",
+      "npcId": "lukas",
+      "place": "Kornhaus"
     }
   }
 }

@@ -1,11 +1,12 @@
 // Mundo: cidades ligadas por trem, motivos narrativos de viagem e telemetria de densidade (100% puro, sem DOM).
 // Viajar paga o bilhete, guarda a cidade no herói e devolve os avisos; nunca bloqueia por nível CEFR.
 import type { Hero, RpgEvent } from './rpg.ts'
-import { addItem, fmtMoney } from './rpg.ts'
+import { fmtMoney, newHero, recordItemProvenance } from './rpg.ts'
 import type { MapData } from './map.ts'
+import { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
 import type { CityContent } from './types.ts'
 import type { DiaryEntry, DiaryStore } from './diario.ts'
-import { npcIsInteractive } from './storylets.ts'
+import { hasFlag, npcIsInteractive, resolveNpcNode } from './storylets.ts'
 
 export interface TravelRouteMotive {
   id: string
@@ -13,6 +14,8 @@ export interface TravelRouteMotive {
   to: string
   /** Flags ou pistas (no estado ou no diário) que ativam este motivo narrativo. */
   clueFlags: string[]
+  /** Flags de conclusão que tornam a pista de viagem histórica. */
+  notFlags?: string[]
   /** Título curto quando a pista está ativa. */
   titulo: string
   /** Motivo narrativo exibido ao jogador na estação. */
@@ -103,8 +106,7 @@ export function travel(h: Hero, w: WorldDef, to: string): { ok: boolean; events:
   if (!d || !w.cities[to]) return { ok: false, events: [], why: 'sem linha de trem' }
   if (h.money < d.price) return { ok: false, events: [], why: `faltam ${fmtMoney(d.price - h.money)}` }
   h.money -= d.price
-  addItem(h, 'bilhete-trem')
-  h.items['bilhete-trem']--
+  recordItemProvenance(h, 'bilhete-trem', { city: h.city, story: `Viagem de trem para ${to}` })
   h.city = to
   return { ok: true, events: [{ kind: 'money', text: `−${fmtMoney(d.price)} (bilhete)` }] }
 }
@@ -123,7 +125,10 @@ function collectClues(flags: readonly string[], diaryOrClues: DiaryCluesInput = 
 
   if (isDiaryStore(diaryOrClues)) {
     for (const entry of diaryOrClues.entries) {
-      if (entry.id?.trim()) ids.add(entry.id.trim())
+      if (entry.id?.trim()) {
+        if (entry.resolved) ids.delete(entry.id.trim())
+        else ids.add(entry.id.trim())
+      }
       diaryEntries.push(entry)
     }
   } else {
@@ -131,7 +136,7 @@ function collectClues(flags: readonly string[], diaryOrClues: DiaryCluesInput = 
       if (typeof item === 'string') {
         if (item.trim()) ids.add(item.trim())
       } else if (item) {
-        if (item.id?.trim()) ids.add(item.id.trim())
+        if (item.id?.trim() && !item.resolved) ids.add(item.id.trim())
         if (item.flag?.trim()) ids.add(item.flag.trim())
       }
     }
@@ -159,7 +164,9 @@ export function travelMotives(
     if (!target) continue
 
     const routeMotives = (r.motives ?? []).filter(m => m.from === fromCity && m.to === to)
-    const matched = routeMotives.filter(m => m.clueFlags.some(c => active.has(c)))
+    const matched = routeMotives.filter(m => !m.notFlags?.some(f => flags.includes(f)) && m.clueFlags.some(c => active.has(c)))
+    const localLeads = (w.cities[fromCity]?.content.travelLeads ?? []).filter(l =>
+      l.toCity === to && !l.notFlags?.some(f => flags.includes(f)) && (l.ifFlags ?? []).every(f => hasFlag([...active], f)))
     const diaryLeads = diaryEntries.filter(e => !e.resolved && e.city === fromCity && e.targetCity === to)
 
     if (matched.length > 0) {
@@ -182,6 +189,14 @@ export function travelMotives(
         ...(primary.destinoLocal ? { destinoLocal: primary.destinoLocal } : {}),
         bloqueadaPorNivel: false,
         avisoNivel: FREE_TRAVEL_NOTICE,
+      })
+    } else if (localLeads.length > 0) {
+      const lead = localLeads[0]
+      out.push({
+        to, cityName: target.content.name, country: target.country, lang: target.content.lang,
+        minutes: r.minutes, price: r.price, temPista: true,
+        pistasAtivas: lead.ifFlags ?? [], titulo: lead.title, motivo: lead.summary,
+        destinoLocal: lead.targetPlace, bloqueadaPorNivel: false, avisoNivel: FREE_TRAVEL_NOTICE,
       })
     } else if (diaryLeads.length > 0) {
       const lead = diaryLeads[0]
@@ -253,12 +268,13 @@ export function cityDensityMetrics(w: WorldDef): Record<string, CityDensityMetri
     const { content, map, country } = entry
     const hasLenaInNpcs = content.npcs.some(n => n.id === 'lena')
     const extraLostItemNpc = content.lostItem && !hasLenaInNpcs ? 1 : 0
-    const npcsUteis = content.npcs.filter(n => npcIsInteractive(content, n)).length + extraLostItemNpc
-    const figurantes = content.npcs.filter(n => !npcIsInteractive(content, n)).length
+    const useful = (n: CityContent['npcs'][number]) => npcIsInteractive(content, n) || CANONICAL_KNOWLEDGE.npcs[n.id]?.city === cityId
+    const npcsUteis = content.npcs.filter(useful).length + extraLostItemNpc
+    const figurantes = content.npcs.filter(n => !useful(n)).length
     const locaisNomeados = countNamedPlaces(map)
     const desafios = (content.challenges ?? []).length
-    const opcoesSimultaneas =
-      content.npcs.filter(n => npcIsInteractive(content, n) && (!n.if || n.if.startsWith('!'))).length + extraLostItemNpc
+    const fresh = { level: 'A1' as const, flags: [], completedStorylets: [], npcMemory: {}, hero: newHero(cityId) }
+    const opcoesSimultaneas = content.npcs.filter(n => resolveNpcNode(fresh, content, n.id) !== null).length + extraLostItemNpc
 
     out[cityId] = {
       cityId,
