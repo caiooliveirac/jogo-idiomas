@@ -42,7 +42,7 @@ export interface Hero {
   collection: string[]
   friends: Record<string, number>
   city: string
-  /** Pontos do elo por idioma (cena repetida só volta a contar após 1, 3, 7, 14 dias ou com palavra-alvo nova); ver core/elos.ts. */
+  /** Pontos e memória anti-repetição do elo por idioma (teto diário por par, intervalo crescente 1/3/7/14d e palavra-alvo nova); ver core/elos.ts. */
   elo?: EloHero
 }
 
@@ -109,10 +109,10 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
   const base = newHero(city)
   if (!h) return base
   const itemProvenance = normalizeProvenanceMap(h.itemProvenance)
+  const elo = normalizeEloHero(h.elo)
   const rest = { ...h }
   delete rest.itemProvenance
   delete rest.elo
-  const elo = normalizeEloHero(h.elo)
   return {
     ...base,
     ...rest,

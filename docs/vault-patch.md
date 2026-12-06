@@ -56,5 +56,5 @@ Aceite:
 
 ## `specs/elos-e-conquistas.md` (acrescentar)
 ```markdown
-- Anti-repetição (#203): máx. 1×/dia real por cena; repetir só soma após 1, 3, 7, 14 dias ou (em outro dia) com palavra-alvo nova no idioma; perfil segue; nunca rebaixa; saves antigos válidos (`elos.test.ts`).
+- Anti-repetição (#203): máx. 1×/dia real por par/cena; repetir volta após 1, 3, 7, 14 dias ou (outro dia) palavra-alvo nova; bloqueio = só exposição; nunca rebaixa; saves antigos válidos. `elos.test.ts › intervalo crescente: o ritual em 5 dias seguidos soma no máximo 3 vezes; em 8 dias não chega a Prata`
 ```
