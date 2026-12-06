@@ -545,7 +545,6 @@ addEventListener('keydown', e => {
   if (e.key.startsWith('Arrow')) e.preventDefault()
   keys.add(e.key.toLowerCase())
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
-<<<<<<< HEAD
     if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
       const match = nearbyOrderPoint(ref.current, ORDERS)
       if (match) {
@@ -557,16 +556,9 @@ addEventListener('keydown', e => {
         } else {
           const disc = nearbyDiscoveryPoint(ref.current, DISCOVERIES)
           if (disc) discoveryCtrl.openDiscovery(disc.discovery, disc.point, disc.mode)
+          else if (e.key === ' ') acoesH.tecla(' ', ref.current)
         }
       }
-=======
-    const g0 = ref.current
-    if (!grab(g0) && g0.state.phase === 'explorar') {
-      const match = nearbyOrderPoint(g0, ORDERS)
-      if (match) orderCtrl.openOrder(match.order, match.point, match.mode)
-      // Espaço sem nada para pegar nem encomenda por perto: pula
-      else if (e.key === ' ') acoesH.tecla(' ', g0)
->>>>>>> origin/main
     }
   } else if (ref.current) acoesH.tecla(e.key, ref.current)
 })
