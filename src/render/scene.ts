@@ -1,4 +1,5 @@
 // Render de rua em terceira pessoa (T-02, T-05). Só lê o estado do jogo; não decide nada.
+import { agoraJogo } from '../core/tempo.ts'
 import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game, State as GameState } from '../core/game.ts'
@@ -1022,7 +1023,7 @@ export function createView(
       correnteza(waterMats, dt * (0.6 + tuneAgua.boatSpeed * 0.4)); correnteza(aguasCanal, dt)
       amb.seguirSol(player.position)
       if (!lampioesRegistrados) { lampioesRegistrados = true; streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) }) }
-      amb.tempo()
+      amb.tempo(agoraJogo(s))
       amb.animar(dt, player.position, rig.camera)
 
       // jogador (compartilhado entre rua e interior; evita salto de velocidade no quadro da troca)
@@ -1121,7 +1122,7 @@ export function createView(
       // ?multidao=0 desliga (medir FPS no celular com e sem)
       if (multidaoCidade && !semMultidao) {
         const ac = acaoHeroi.estado
-        multidaoCidade.update(s.clockBase + s.t * 1000, s.t, dt, { pos: s.player, bicicleta: ac.bicicleta, v: ac.pedal?.v ?? 0, rumo: ac.pedal?.rumo ?? 0, campainhaEm: acaoHeroi.campainhaEm })
+        multidaoCidade.update(agoraJogo(s), s.t, dt, { pos: s.player, bicicleta: ac.bicicleta, v: ac.pedal?.v ?? 0, rumo: ac.pedal?.rumo ?? 0, campainhaEm: acaoHeroi.campainhaEm })
       }
       // Lena: brinca, aponta o barco que foge, acena no reencontro
       const lp = lena.position.clone()

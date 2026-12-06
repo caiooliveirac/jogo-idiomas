@@ -6,6 +6,7 @@ import type { Side, Solid } from './entrada.ts'
 import { capituloAtual, type Game, type State } from './game.ts'
 import { dist, isBlocked, walkingRoute, type MapData } from './map.ts'
 import { ehRelogio, relogio } from './relogio.ts'
+import { agoraJogo } from './tempo.ts'
 import { ehFlagDeElo, flagDeElo } from './elos.ts'
 import { rotina, trabalho } from './trabalho.ts'
 import { LEVELS, type CityContent, type FlagCond, type Speaker, type Vec, type Word } from './types.ts'
@@ -255,13 +256,13 @@ export interface InteriorValidationResult {
   errors: InteriorValidationIssue[]
 }
 
-type FlagState = Pick<State, 'flags'> & Partial<Pick<State, 'clockBase' | 't' | 'profile' | 'hero'>>
+type FlagState = Pick<State, 'flags'> & Partial<Pick<State, 'clockBase' | 'jogoBase' | 't' | 'profile' | 'hero'>>
 
 const hasOneFlag = (state: FlagState, f: string) => {
   if (state.flags.includes(f)) return true
   if (ehFlagDeElo(f)) return Boolean(flagDeElo(state, f))
   if (typeof state.clockBase === 'number' && ehRelogio(f)) {
-    return relogio(state.clockBase + Math.round((state.t ?? 0) * 1000)).includes(f)
+    return relogio(agoraJogo(state)).includes(f)
   }
   return false
 }

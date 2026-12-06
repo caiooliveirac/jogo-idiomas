@@ -166,9 +166,9 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     },
     /** Lampiões e luzes que acendem à noite (material emissivo). */
     registrarLampiao(m: THREE.MeshStandardMaterial) { if (!lampioes.includes(m)) lampioes.push(m) },
-    /** Chamado a cada quadro; a luz só muda quando o minuto do relógio muda. */
-    tempo() {
-      const h = horaAtual(Date.now(), busca)
+    /** Chamado a cada quadro com o relógio do mundo (core/tempo.ts); a luz só muda quando o minuto muda. */
+    tempo(agora = Date.now()) {
+      const h = horaAtual(agora, busca)
       if (Math.abs(h - relogioHora) < 1 / 60) return
       relogioHora = h
       aplicarLuz(luzDaHora(h))

@@ -1,6 +1,7 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
+import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
 import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDemonstrados, provaPendente, trofeu } from './elos.ts'
 import { ehRev, sortearRev } from './rev.ts'
@@ -91,6 +92,8 @@ export interface State {
   challengeAssists: Record<string, Assist[]>
   /** Relógio base (ms) para timestamps determinísticos de evidência e vocabulário. */
   clockBase: number
+  /** Instante do mundo no início da sessão (ms de calendário); o mundo anda 12× (core/tempo.ts). */
+  jogoBase: number
   /** Pista de identificação efetivamente apresentada, não só a conclusão do resgate. */
   boatCue: boolean
   /** Mudanças persistíveis, inclusive quando não há eventos de XP. */
@@ -130,6 +133,8 @@ export interface Memory {
   interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
+  /** Relógio do mundo salvo (ms de calendário do jogo); sem ele, começa em `now`. */
+  relogio?: number
 }
 
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
@@ -193,13 +198,13 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, jogoBase: memory.relogio ?? clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
     },
   }
 }
 
-const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(clock(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f)))
+const temFlag = (s: State, f: string) => s.flags.includes(f) || (ehRelogio(f) && relogio(mundo(s)).includes(f)) || (ehRev(f) && Boolean(s.rev?.flags.includes(f))) || (ehFlagDeElo(f) && Boolean(flagDeElo(s, f)))
 const hasOne = (s: State, f: string) => (f.startsWith('!') ? !temFlag(s, f.slice(1)) : temFlag(s, f))
 export const has = (s: State, f?: FlagCond): boolean =>
   !f ? true : typeof f === 'string' ? hasOne(s, f) : f.every(x => hasOne(s, x))
@@ -210,7 +215,7 @@ export function capituloAtual(s: State, n: NpcDef): { node: string; done?: strin
   const antes = n.capitulos?.find(c => c.antes && has(s, c.if) && !s.flags.includes(c.done))
   if (antes) return antes
   if (n.node && !(n.done && s.flags.includes(n.done))) return { node: n.node, done: n.done }
-  const hoje = diaDe(clock(s))
+  const hoje = diaDe(mundo(s))
   for (const c of n.capitulos ?? []) {
     // Ritual diário espera o dia seguinte se hoje já houve outra conversa encerrada com o morador.
     if ((c.diario || c.outroDia) && s.flags.includes(`${n.id}:visto@${hoje}`)) continue
@@ -221,7 +226,7 @@ export function capituloAtual(s: State, n: NpcDef): { node: string; done?: strin
 }
 /** Marca que hoje já houve conversa encerrada com o morador (guarda só o dia mais recente). */
 function marcarVisto(s: State, id: string) {
-  const chave = `${id}:visto@${diaDe(clock(s))}`
+  const chave = `${id}:visto@${diaDe(mundo(s))}`
   if (s.flags.includes(chave)) return
   s.flags = s.flags.filter(f => !f.startsWith(`${id}:visto@`))
   flag(s, chave)
@@ -233,6 +238,8 @@ const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.p
 export function award(g: Game, r?: Reward) { if (r) { push(g, applyReward(g.state.hero, r, g.rpg)); g.state.memoryRevision++ } }
 const stat = (g: Game, id: StatId, n: number) => push(g, gainStat(g.state.hero, id, n))
 const clock = (s: State) => s.clockBase + Math.round(s.t * 1000)
+/** Relógio do mundo (12× o real, só jogando): cidade, capítulos diários, luz e multidão. */
+const mundo = (s: State) => agoraJogo(s)
 
 const wordRxCache = new Map<string, RegExp>()
 const wordRe = (w: Word) => { let r = wordRxCache.get(w.re); if (!r) { r = new RegExp(w.re, 'i'); wordRxCache.set(w.re, r) } return r }
