@@ -4,6 +4,7 @@
 import type { Barks, CityContent, Dialog } from '../core/types.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import { MORADORES } from './freiburg-moradores.ts'
+import { CAPITULO2 } from './freiburg-cap2.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -244,15 +245,19 @@ export const freiburg: CityContent = {
     { id: 'passant', who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a' },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
-    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
-    { id: 'hoffmann', who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
-    { id: 'yilmaz', who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
-    { id: 'meier', who: 'meier', node: 'meier_oi', done: 'meier:c1', at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
-    { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
+    { id: 'mia', who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia' },
+    { id: 'hoffmann', who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', capitulos: [{ node: 'hoffmann_c2', if: 'pao:gemessen', done: 'hoffmann:c2' }], at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
+    { id: 'yilmaz', who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', capitulos: [{ node: 'yilmaz_c2', if: 'pao:gemessen', done: 'yilmaz:c2' }], at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
+    { id: 'meier', who: 'meier', node: 'meier_oi', done: 'meier:c1', capitulos: [{ node: 'meier_c2', if: 'pao:gemessen', done: 'meier:c2' }], at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
+    { id: 'joris', who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
       ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
+    // Capítulo 2 (freiburg-cap2.ts): oficina atrás do Münster, medidas de pão no contraforte, Weinstube no Bächle.
+    { id: 'sommer', who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', at: { x: 25.5, z: -22.5 }, color: '#6a5a8a', modelo: 'sommer' },
+    { id: 'lenz', who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
+    { id: 'seidel', who: 'seidel', node: 'seidel_oi', done: 'seidel:c1', at: { x: -14.5, z: 33 }, color: '#8a3a4a', modelo: 'seidel' },
   ],
-  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris' },
-  dialog: { A1: { ...A1, ...MORADORES.A1 }, A2: { ...A2, ...MORADORES.A2 }, B1: { ...B1, ...MORADORES.B1 } },
+  speakers: { hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel' },
+  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1 } },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
@@ -313,6 +318,15 @@ export const freiburg: CityContent = {
     { de: 'aufmachen', pt: 'abrir', re: 'aufgemacht|aufmachen|mach.{0,20}auf' },
     { de: 'schubsen', pt: 'empurrar', re: '\\w*schubs\\w*' },
     { de: 'die Birne', pt: 'a pera', re: 'Birne' },
+    { de: 'messen', pt: 'medir', re: '\\w*(mess|miss|mess)\\w*' },
+    { de: 'die Uhr', pt: 'o relógio', re: '\\w*[Uu]hr(en)?\\b' },
+    { de: 'der Stammtisch', pt: 'a mesa dos habituais', re: 'Stammtisch' },
+    { de: 'der Saft', pt: 'o suco', re: 'Saft' },
+    { de: 'richtig', pt: 'certo', re: 'richtig' },
+    { de: 'der Platz', pt: 'o lugar', re: '\\bPlatz\\b' },
+    { de: 'das Maß', pt: 'a medida', re: 'Maße?|Masse?' },
+    { de: 'markieren', pt: 'marcar', re: 'markier\\w*' },
+    { de: 'der Doktor', pt: 'o doutor', re: 'Doktor' },
     { de: 'heißen', pt: 'chamar-se', re: 'hei(ß|ss)(e|t|en)\\b' },
     { de: 'der Papa / der Opa', pt: 'o papai / o vovô', re: '\\b(Papa|Opa)\\b' },
     { de: 'das Brot', pt: 'o pão', re: '\\bBrot\\b' },

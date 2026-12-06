@@ -1,5 +1,6 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
+import { RELOGIO_FLAGS } from './relogio.ts'
 import { clipId } from './clip.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
@@ -269,6 +270,7 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
   if (extraKnownFlags) {
     for (const f of extraKnownFlags) produced.add(f)
   }
+  for (const f of RELOGIO_FLAGS) produced.add(f)
   if (map.water.length > 1) produced.add('lenda')
   if (city.lostItem) {
     for (const f of LOST_ITEM_ENGINE_FLAGS) produced.add(f)
@@ -284,6 +286,7 @@ function collectProducedFlags(city: CityContent, map: MapData, extraKnownFlags?:
       const dialog = city.dialog[level] ?? {}
       const entries = [
         ...city.npcs.filter(n => n.node && possible(n.if)).map(n => ({ node: n.node!, done: n.done })),
+        ...city.npcs.filter(n => possible(n.if)).flatMap(n => (n.capitulos ?? []).filter(c => possible(c.if)).map(c => ({ node: c.node, done: c.done as string | undefined }))),
         ...(city.spots ?? []).flatMap(sp =>
           sp.entries.filter(e => possible(e.if)).map(e => ({ node: e.node, done: undefined as string | undefined })),
         ),
@@ -542,14 +545,16 @@ function validateCity(
 
   // NPCs e pontos de exploração apontam para nós existentes
   for (const npc of city.npcs) {
-    if (!npc.node) continue
-    for (const level of LEVELS) {
-      if (!city.dialog[level]?.[npc.node]) {
-        errors.push({
-          scope,
-          code: 'npc-node-missing',
-          message: `NPC "${npc.id}" aponta para nó inexistente "${npc.node}" em ${cityId}/${level}`,
-        })
+    for (const node of [npc.node, ...(npc.capitulos ?? []).map(c => c.node)]) {
+      if (!node) continue
+      for (const level of LEVELS) {
+        if (!city.dialog[level]?.[node]) {
+          errors.push({
+            scope,
+            code: 'npc-node-missing',
+            message: `NPC "${npc.id}" aponta para nó inexistente "${node}" em ${cityId}/${level}`,
+          })
+        }
       }
     }
   }
@@ -585,7 +590,7 @@ function validateCity(
   // Flags produzidas na cidade
   const producedFlags = collectProducedFlags(city, map, extraKnownFlags)
   for (const npc of city.npcs) {
-    for (const rawFlag of flagList(npc.if)) {
+    for (const rawFlag of [...flagList(npc.if), ...(npc.capitulos ?? []).flatMap(c => flagList(c.if))]) {
       if (!producedFlags.has(stripNot(rawFlag))) {
         errors.push({
           scope,
@@ -743,7 +748,7 @@ function validateCity(
   }
 
   // Telemetria informativa (sem erro no MVP atual)
-  const npcsComDialogo = city.npcs.filter(n => Boolean(n.node)).length
+  const npcsComDialogo = city.npcs.filter(n => Boolean(n.node || n.capitulos?.length)).length
   const npcsUteis = npcsComDialogo + (city.lostItem ? 1 : 0)
   const figurantes = city.npcs.length - npcsComDialogo
   const namedLocations = new Set<string>()

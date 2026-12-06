@@ -21,7 +21,7 @@ function chegar(g: Game, id: string) {
 }
 function conversar(g: Game, id: string, escolha: (de: string) => boolean) {
   chegar(g, id)
-  expect(g.state.node).toBe(`${id}_oi`)
+  expect(g.state.node?.startsWith(`${id}_`)).toBe(true)
   choose(g, visibleChoices(g).find(c => escolha(c.de))!)
   for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
 }
@@ -58,5 +58,49 @@ describe('moradores do capítulo 1', () => {
     expect(g.state.node).toBe('hoffmann_oi')
     choose(g, visibleChoices(g).find(c => c.de.includes('geschubst'))!)
     expect(g.state.flags).toContain('pista:schieber')
+  })
+})
+
+describe('capítulo 2 e relógio da cidade', () => {
+  const quinta20h = new Date(2026, 11, 10, 20, 0).getTime() // quinta-feira, 20h (hora do aparelho)
+  const segunda9h = new Date(2026, 11, 7, 9, 0).getTime()
+
+  it('relógio: dia da semana, período e feira viram condições', async () => {
+    const { relogio } = await import('./relogio.ts')
+    expect(relogio(quinta20h)).toEqual(['dia:qui', 'periodo:noite'])
+    expect(relogio(segunda9h)).toEqual(['dia:seg', 'periodo:manha', 'feira'])
+  })
+
+  it('o morador volta a falar: Joris abre o capítulo 2 quando a Frau Sommer tem lugar', () => {
+    const g = novo()
+    conversar(g, 'joris', de => de.startsWith('Ja, ich bin hier'))
+    chegar(g, 'joris')
+    expect(g.state.node).toBeNull() // capítulo 1 encerrado e o 2 ainda sem condição
+    conversar(g, 'sommer', de => de.startsWith('Joris, der Zimmermann'))
+    expect(g.state.flags).toContain('sommer:platz')
+    conversar(g, 'joris', de => de.startsWith('Frau Sommer hat Platz'))
+    expect(g.state.flags).toEqual(expect.arrayContaining(['joris:werkstatt', 'pista:strassburg', 'joris:c2']))
+    chegar(g, 'mia')
+    expect(g.state.node).toBe('mia_oi') // a Mia ainda está no capítulo 1
+  })
+
+  it('o Stammtisch só acontece na quinta; nos outros dias a Seidel diz quando é', () => {
+    for (const [now, abre] of [[quinta20h, true], [segunda9h, false]] as const) {
+      const g = newGame(freiburg, freiburgMapa, 'A2', { now }, rpg)
+      g.state.flags.push('stammtisch:convite')
+      chegar(g, 'seidel')
+      expect(g.state.node).toBe('seidel_oi')
+      expect(visibleChoices(g).some(c => c.set?.includes('stammtisch:dabei'))).toBe(abre)
+      expect(falas(g)).toContain(abre ? 'Heute ist Donnerstag' : 'immer am Donnerstag')
+    }
+  })
+
+  it('o pão medido no Münster destrava a confissão da kleine Brezel no Hoffmann', () => {
+    const g = novo()
+    g.state.flags.push('pao:boato', 'hoffmann:c1')
+    conversar(g, 'lenz', de => de.startsWith('Können wir eine Brezel'))
+    expect(g.state.flags).toContain('pao:gemessen')
+    conversar(g, 'hoffmann', de => de.startsWith('Die Brezel von Frau Hug'))
+    expect(g.state.flags).toContain('pao:aufgeklaert')
   })
 })

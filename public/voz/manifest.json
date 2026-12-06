@@ -542,6 +542,374 @@
       "pt": "Até sábado! Aí tem corrida!"
     },
     {
+      "id": "sommer-g6csdy",
+      "file": "sommer-g6csdy.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Guten Tag. Das ist meine Werkstatt. Bitte ruhig!",
+      "pt": "Boa tarde. Esta é a minha oficina. Silêncio, por favor!"
+    },
+    {
+      "id": "sommer-n2nw1r",
+      "file": "sommer-n2nw1r.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Yilmaz schickt Sie? Gut.",
+      "pt": "A Yilmaz mandou você? Ótimo."
+    },
+    {
+      "id": "sommer-41yfbk",
+      "file": "sommer-41yfbk.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Käse? Nein. Hier sind Uhren und Holz.",
+      "pt": "Queijo? Não. Aqui tem relógios e madeira."
+    },
+    {
+      "id": "sommer-vvkhkj",
+      "file": "sommer-vvkhkj.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Früher Herrn Vogt. der Opa von Lena!",
+      "pt": "Antes era do Herr Vogt. O avô da Lena!"
+    },
+    {
+      "id": "sommer-93t419",
+      "file": "sommer-93t419.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Ein Zimmermann? Ja, er hat Platz.",
+      "pt": "Um carpinteiro? Sim, tem lugar."
+    },
+    {
+      "id": "sommer-roaszc",
+      "file": "sommer-roaszc.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Sagen Sie es ihm!",
+      "pt": "Diga a ele!"
+    },
+    {
+      "id": "sommer-amhmtt",
+      "file": "sommer-amhmtt.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Erst messen, dann markieren. Immer!",
+      "pt": "Primeiro medir, depois marcar. Sempre!"
+    },
+    {
+      "id": "sommer-18oboho",
+      "file": "sommer-18oboho.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_oi",
+      "de": "Gut. Ein Stempel für Ihr Wanderbuch.",
+      "pt": "Bom. Um carimbo para o seu caderno."
+    },
+    {
+      "id": "lenz-dbltc2",
+      "file": "lenz-dbltc2.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_oi",
+      "de": "Sehen Sie hier? Alte Maße für Brot. Am Münster!",
+      "pt": "Vê aqui? Medidas antigas de pão. No Münster!"
+    },
+    {
+      "id": "lenz-1pldylm",
+      "file": "lenz-1pldylm.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_oi",
+      "de": "Nein, keine Uhr. Ein Maß. Damit misst man Brot.",
+      "pt": "Não, relógio não. Uma medida. Com ela se mede pão."
+    },
+    {
+      "id": "lenz-1ejl323",
+      "file": "lenz-1ejl323.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_oi",
+      "de": "Sehr alt. Über 700 Jahre.",
+      "pt": "Muito antigo. Mais de setecentos anos."
+    },
+    {
+      "id": "lenz-12jg315",
+      "file": "lenz-12jg315.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_oi",
+      "de": "Gute Idee! … So.",
+      "pt": "Boa ideia! … Pronto."
+    },
+    {
+      "id": "lenz-1faersn",
+      "file": "lenz-1faersn.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_oi",
+      "de": "Die Brezel von Frau Hug ist richtig.",
+      "pt": "A Brezel da Frau Hug está certa."
+    },
+    {
+      "id": "lenz-wg7hiz",
+      "file": "lenz-wg7hiz.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_oi",
+      "de": "Nicht kleiner. Das schreibe ich auf.",
+      "pt": "Não está menor. Vou anotar."
+    },
+    {
+      "id": "lenz-14tmn5h",
+      "file": "lenz-14tmn5h.mp3",
+      "voice": "lenz",
+      "scene": "A1 lenz_oi",
+      "de": "Gern! Gute Fragen freuen mich.",
+      "pt": "De nada! Boas perguntas me alegram."
+    },
+    {
+      "id": "seidel-y30wzh",
+      "file": "seidel-y30wzh.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Willkommen in der Weinstube!",
+      "pt": "Bem-vindo à Weinstube!"
+    },
+    {
+      "id": "seidel-1vc7f2b",
+      "file": "seidel-1vc7f2b.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Heute ist Stammtisch! Herr Meier ist schon da.",
+      "pt": "Hoje tem Stammtisch! O Herr Meier já chegou."
+    },
+    {
+      "id": "seidel-1sbsmer",
+      "file": "seidel-1sbsmer.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Stammtisch ist am Donnerstag.",
+      "pt": "O Stammtisch é na quinta."
+    },
+    {
+      "id": "seidel-1owdswo",
+      "file": "seidel-1owdswo.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Brot? Das hat Frau Hug.",
+      "pt": "Pão? Isso é com a Frau Hug."
+    },
+    {
+      "id": "seidel-1pqqjip",
+      "file": "seidel-1pqqjip.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Hier gibt es Wein und Saft.",
+      "pt": "Aqui tem vinho e suco."
+    },
+    {
+      "id": "seidel-3aufa1",
+      "file": "seidel-3aufa1.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Herr Meier, Herr Brandt und Herr Vogt, Lenas Opa.",
+      "pt": "O Herr Meier, o Herr Brandt e o Herr Vogt, avô da Lena."
+    },
+    {
+      "id": "meier-rbvq07",
+      "file": "meier-rbvq07.mp3",
+      "voice": "meier",
+      "scene": "A1 seidel_oi",
+      "de": "Da sind Sie ja! Setzen Sie sich!",
+      "pt": "Aí está você! Sente-se!"
+    },
+    {
+      "id": "seidel-9z9iqf",
+      "file": "seidel-9z9iqf.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Herr Vogt erzählt wieder von der Walz.",
+      "pt": "O Herr Vogt está contando de novo da Walz."
+    },
+    {
+      "id": "seidel-1dw1408",
+      "file": "seidel-1dw1408.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_oi",
+      "de": "Zwei Euro. Bitte schön!",
+      "pt": "Dois euros. Aqui está!"
+    },
+    {
+      "id": "joris-15zhi96",
+      "file": "joris-15zhi96.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c2",
+      "de": "Hallo! Hast du eine Werkstatt für mich?",
+      "pt": "Oi! Tem uma oficina para mim?"
+    },
+    {
+      "id": "joris-60b0ca",
+      "file": "joris-60b0ca.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c2",
+      "de": "Käse? Nein, ich meine eine Werkstatt. Für Holz!",
+      "pt": "Queijo? Não, digo uma oficina. Para madeira!"
+    },
+    {
+      "id": "joris-5gvxyt",
+      "file": "joris-5gvxyt.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c2",
+      "de": "Super! Dann mache ich Holz für Mia.",
+      "pt": "Ótimo! Então faço a madeira para o barco da Mia."
+    },
+    {
+      "id": "joris-jjmi22",
+      "file": "joris-jjmi22.mp3",
+      "voice": "joris",
+      "scene": "A1 joris_c2",
+      "de": "Am Samstag gehe ich weiter. Nach Straßburg.",
+      "pt": "No sábado sigo viagem. Para Estrasburgo."
+    },
+    {
+      "id": "mia-jte5yd",
+      "file": "mia-jte5yd.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c2",
+      "de": "Joris macht Holz für mein Boot!",
+      "pt": "O Joris está fazendo madeira para o meu barco!"
+    },
+    {
+      "id": "mia-v2tf0e",
+      "file": "mia-v2tf0e.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c2",
+      "de": "Heute ist Samstag! Heute ist das Rennen!",
+      "pt": "Hoje é sábado! Hoje é a corrida!"
+    },
+    {
+      "id": "mia-168bwya",
+      "file": "mia-168bwya.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c2",
+      "de": "Nein! Am Samstag. Samstag!",
+      "pt": "Não! No sábado. Sá-ba-do!"
+    },
+    {
+      "id": "mia-1ernr6o",
+      "file": "mia-1ernr6o.mp3",
+      "voice": "mia",
+      "scene": "A1 mia_c2",
+      "de": "Versprochen? Toll!",
+      "pt": "Promete? Oba!"
+    },
+    {
+      "id": "hoffmann-7e7uf3",
+      "file": "hoffmann-7e7uf3.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Der Doktor hat die Brezel gemessen? Und?",
+      "pt": "O doutor mediu a Brezel? E aí?"
+    },
+    {
+      "id": "hoffmann-1p2t79",
+      "file": "hoffmann-1p2t79.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Kleiner? Nein, der Doktor sagt: Die Brezel ist richtig!",
+      "pt": "Menor? Não, o doutor disse: a Brezel está certa!"
+    },
+    {
+      "id": "hoffmann-1e07wmb",
+      "file": "hoffmann-1e07wmb.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Oh. Dann war es meine kleine Brezel!",
+      "pt": "Ah. Então foi a minha Brezel pequena!"
+    },
+    {
+      "id": "hoffmann-1mnwuur",
+      "file": "hoffmann-1mnwuur.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Für die Kinder vom Rennen.",
+      "pt": "Para as crianças da corrida."
+    },
+    {
+      "id": "hoffmann-1a4jux5",
+      "file": "hoffmann-1a4jux5.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Herr Gruber hat sie gekauft.",
+      "pt": "O Herr Gruber comprou uma."
+    },
+    {
+      "id": "hoffmann-1t7cl6q",
+      "file": "hoffmann-1t7cl6q.mp3",
+      "voice": "hoffmann",
+      "scene": "A1 hoffmann_c2",
+      "de": "Ich sage es Frau Hug.",
+      "pt": "Vou contar à Frau Hug."
+    },
+    {
+      "id": "yilmaz-prjsnq",
+      "file": "yilmaz-prjsnq.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_c2",
+      "de": "Ich habe es gewusst! Die Brezeln sind richtig.",
+      "pt": "Eu sabia! Os pretzels estão certos."
+    },
+    {
+      "id": "yilmaz-1l9pyue",
+      "file": "yilmaz-1l9pyue.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_c2",
+      "de": "Eine kleine Brezel für Kinder? Wie schön!",
+      "pt": "Uma mini-Brezel para crianças? Que fofo!"
+    },
+    {
+      "id": "yilmaz-xmk41l",
+      "file": "yilmaz-xmk41l.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_c2",
+      "de": "Käse hat Herr Meier, nebenan! Ich habe Äpfel.",
+      "pt": "Queijo é com o Herr Meier, ao lado! Eu tenho maçãs."
+    },
+    {
+      "id": "yilmaz-7y1n13",
+      "file": "yilmaz-7y1n13.mp3",
+      "voice": "yilmaz",
+      "scene": "A1 yilmaz_c2",
+      "de": "Oh ja! Herr Meier! Kommen Sie mal!",
+      "pt": "Ah, sim! Herr Meier! Venha cá!"
+    },
+    {
+      "id": "meier-4km28k",
+      "file": "meier-4km28k.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_c2",
+      "de": "Na ja … die Brezeln sind also nicht kleiner.",
+      "pt": "Pois é… então os pretzels não estão menores."
+    },
+    {
+      "id": "meier-u1gnqv",
+      "file": "meier-u1gnqv.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_c2",
+      "de": "Schön, dass Sie am Donnerstag da waren!",
+      "pt": "Que bom que você veio na quinta!"
+    },
+    {
+      "id": "meier-trpxms",
+      "file": "meier-trpxms.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_c2",
+      "de": "Nein, nein. Der Doktor hat gemessen. Sie sind richtig.",
+      "pt": "Não, não. O doutor mediu. Estão certos."
+    },
+    {
+      "id": "meier-w20rl8",
+      "file": "meier-w20rl8.mp3",
+      "voice": "meier",
+      "scene": "A1 meier_c2",
+      "de": "Mache ich. Am Donnerstag sage ich es allen. Versprochen!",
+      "pt": "Pode deixar. Na quinta conto para todos. Prometo!"
+    },
+    {
       "id": "lena-12q9bsr",
       "file": "lena-12q9bsr.mp3",
       "voice": "lena",
@@ -1116,6 +1484,334 @@
       "scene": "A2 mia_oi",
       "de": "Danke! Kommst du zum Rennen?",
       "pt": "Obrigada! Você vem à corrida?"
+    },
+    {
+      "id": "sommer-q5p1kf",
+      "file": "sommer-q5p1kf.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_oi",
+      "de": "Guten Tag. Willkommen in meiner Werkstatt. Bitte ruhig, die Uhren brauchen Ruhe.",
+      "pt": "Boa tarde. Bem-vindo à minha oficina. Silêncio, por favor: os relógios precisam de calma."
+    },
+    {
+      "id": "sommer-s8yuzd",
+      "file": "sommer-s8yuzd.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_oi",
+      "de": "Frau Yilmaz hat Sie geschickt? Dann sind Sie willkommen.",
+      "pt": "A Frau Yilmaz mandou você? Então é bem-vindo."
+    },
+    {
+      "id": "sommer-keb2ln",
+      "file": "sommer-keb2ln.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_oi",
+      "de": "Käse? Nein, hier gibt es nur Uhren und Holz.",
+      "pt": "Queijo? Não, aqui só tem relógios e madeira."
+    },
+    {
+      "id": "sommer-7547ej",
+      "file": "sommer-7547ej.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_oi",
+      "de": "Herrn Vogt, dem Opa von Lena. Er hat hier auch das kleine Boot gebaut.",
+      "pt": "Do Herr Vogt, avô da Lena. Ele também fez o barquinho aqui."
+    },
+    {
+      "id": "sommer-1cazci5",
+      "file": "sommer-1cazci5.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_oi",
+      "de": "Ein Zimmermann auf der Walz? Er kann hier arbeiten.",
+      "pt": "Um carpinteiro na Walz? Ele pode trabalhar aqui."
+    },
+    {
+      "id": "sommer-1kyplza",
+      "file": "sommer-1kyplza.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_oi",
+      "de": "Die wichtigste Regel: Erst messen, dann markieren.",
+      "pt": "A regra mais importante: primeiro medir, depois marcar."
+    },
+    {
+      "id": "sommer-wgqnt2",
+      "file": "sommer-wgqnt2.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_oi",
+      "de": "Sehr gut. Dafür bekommen Sie meinen Stempel.",
+      "pt": "Muito bem. Por isso você ganha o meu carimbo."
+    },
+    {
+      "id": "lenz-lydcpp",
+      "file": "lenz-lydcpp.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_oi",
+      "de": "Sehen Sie diese Zeichen am Münster? Das sind alte Maße für Brot.",
+      "pt": "Vê esses sinais no Münster? São medidas antigas de pão."
+    },
+    {
+      "id": "lenz-xla92x",
+      "file": "lenz-xla92x.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_oi",
+      "de": "Eine Uhr? Nein, ein Maß. Damit hat man früher Brot gemessen.",
+      "pt": "Um relógio? Não, uma medida. Com ela se media pão antigamente."
+    },
+    {
+      "id": "lenz-uxcxm4",
+      "file": "lenz-uxcxm4.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_oi",
+      "de": "Über 700 Jahre. Das ist sicher, alles andere ist Legende.",
+      "pt": "Mais de setecentos anos. Isso é comprovado, o resto é lenda."
+    },
+    {
+      "id": "lenz-gigro9",
+      "file": "lenz-gigro9.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_oi",
+      "de": "Eine gute Frage! … So. Die Brezel von Frau Hug ist genau richtig.",
+      "pt": "Boa pergunta! … Pronto. A Brezel da Frau Hug está exatamente certa."
+    },
+    {
+      "id": "lenz-w4xlfo",
+      "file": "lenz-w4xlfo.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_oi",
+      "de": "Sie ist nicht kleiner. Ich schreibe es Ihnen auf.",
+      "pt": "Não está menor. Vou anotar para você."
+    },
+    {
+      "id": "lenz-1v3o0lj",
+      "file": "lenz-1v3o0lj.mp3",
+      "voice": "lenz",
+      "scene": "A2 lenz_oi",
+      "de": "Gern! Gute Fragen freuen mich immer.",
+      "pt": "De nada! Boas perguntas sempre me alegram."
+    },
+    {
+      "id": "seidel-q81a65",
+      "file": "seidel-q81a65.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_oi",
+      "de": "Willkommen in der Weinstube am Bächle!",
+      "pt": "Bem-vindo à Weinstube am Bächle!"
+    },
+    {
+      "id": "seidel-gcoxfs",
+      "file": "seidel-gcoxfs.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_oi",
+      "de": "Heute ist Donnerstag, also Stammtisch. Herr Meier sitzt schon da.",
+      "pt": "Hoje é quinta, então tem Stammtisch. O Herr Meier já está sentado."
+    },
+    {
+      "id": "seidel-cmy7im",
+      "file": "seidel-cmy7im.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_oi",
+      "de": "Der Stammtisch ist immer am Donnerstag.",
+      "pt": "O Stammtisch é sempre na quinta à noite."
+    },
+    {
+      "id": "seidel-112c4ui",
+      "file": "seidel-112c4ui.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_oi",
+      "de": "Brot gibt es bei Frau Hug. Hier gibt es Wein und Saft.",
+      "pt": "Pão tem na Frau Hug. Aqui tem vinho e suco."
+    },
+    {
+      "id": "seidel-b4u2nm",
+      "file": "seidel-b4u2nm.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_oi",
+      "de": "Herr Meier, Herr Brandt und Herr Vogt, der Opa von Lena.",
+      "pt": "O Herr Meier, o Herr Brandt e o Herr Vogt, avô da Lena."
+    },
+    {
+      "id": "meier-8gp6c0",
+      "file": "meier-8gp6c0.mp3",
+      "voice": "meier",
+      "scene": "A2 seidel_oi",
+      "de": "Da sind Sie ja! Setzen Sie sich zu uns!",
+      "pt": "Aí está você! Sente-se conosco!"
+    },
+    {
+      "id": "seidel-i8aneo",
+      "file": "seidel-i8aneo.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_oi",
+      "de": "Herr Vogt erzählt gerade wieder von seiner Walz.",
+      "pt": "O Herr Vogt está contando de novo da Walz dele."
+    },
+    {
+      "id": "seidel-jn17gs",
+      "file": "seidel-jn17gs.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_oi",
+      "de": "Gern. Zwei Euro, bitte. Bitte schön!",
+      "pt": "Claro. Dois euros, por favor. Aqui está!"
+    },
+    {
+      "id": "joris-9epz3f",
+      "file": "joris-9epz3f.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c2",
+      "de": "Hallo! Hast du schon eine Werkstatt für mich gefunden?",
+      "pt": "Oi! Já achou uma oficina para mim?"
+    },
+    {
+      "id": "joris-nt1v4c",
+      "file": "joris-nt1v4c.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c2",
+      "de": "Käse ist gut, aber ich brauche eine Werkstatt. Für mein Holz!",
+      "pt": "Queijo é bom, mas preciso de uma oficina. Para a minha madeira!"
+    },
+    {
+      "id": "joris-1agbqv4",
+      "file": "joris-1agbqv4.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c2",
+      "de": "Super, danke! Dann mache ich auch das Holz für das Boot von Mia.",
+      "pt": "Ótimo, obrigado! Então faço também a madeira do barco da Mia."
+    },
+    {
+      "id": "joris-786i0q",
+      "file": "joris-786i0q.mp3",
+      "voice": "joris",
+      "scene": "A2 joris_c2",
+      "de": "Am Samstag nach dem Rennen gehe ich weiter, nach Straßburg.",
+      "pt": "No sábado, depois da corrida, sigo viagem, para Estrasburgo."
+    },
+    {
+      "id": "mia-1fartmt",
+      "file": "mia-1fartmt.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c2",
+      "de": "Joris macht das Holz für mein Boot!",
+      "pt": "O Joris está fazendo a madeira do meu barco!"
+    },
+    {
+      "id": "mia-j1rxf7",
+      "file": "mia-j1rxf7.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c2",
+      "de": "Heute ist Samstag! Heute ist endlich das Rennen!",
+      "pt": "Hoje é sábado! Hoje finalmente é a corrida!"
+    },
+    {
+      "id": "mia-1rhx8qz",
+      "file": "mia-1rhx8qz.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c2",
+      "de": "Nein, nicht heute! Am Samstag!",
+      "pt": "Não, hoje não! No sábado!"
+    },
+    {
+      "id": "mia-13jo07w",
+      "file": "mia-13jo07w.mp3",
+      "voice": "mia",
+      "scene": "A2 mia_c2",
+      "de": "Versprochen? Toll, dann bist du mein Fan!",
+      "pt": "Promete? Oba, então você é meu fã!"
+    },
+    {
+      "id": "hoffmann-v29gte",
+      "file": "hoffmann-v29gte.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_c2",
+      "de": "Der Doktor hat die Brezel gemessen? Was hat er gesagt?",
+      "pt": "O doutor mediu a Brezel? O que ele disse?"
+    },
+    {
+      "id": "hoffmann-9ckz1k",
+      "file": "hoffmann-9ckz1k.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_c2",
+      "de": "Wirklich? Ich habe gehört, sie ist richtig!",
+      "pt": "Mesmo? Eu ouvi que ela está certa!"
+    },
+    {
+      "id": "hoffmann-oeu94c",
+      "file": "hoffmann-oeu94c.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_c2",
+      "de": "Oh nein. Dann war es meine kleine Brezel für die Kinder vom Rennen!",
+      "pt": "Ah, não. Então foi a minha mini-Brezel para as crianças da corrida!"
+    },
+    {
+      "id": "hoffmann-1t39436",
+      "file": "hoffmann-1t39436.mp3",
+      "voice": "hoffmann",
+      "scene": "A2 hoffmann_c2",
+      "de": "Herr Gruber hat eine gekauft. Ich erkläre es Frau Hug.",
+      "pt": "O Herr Gruber comprou uma. Vou explicar à Frau Hug."
+    },
+    {
+      "id": "yilmaz-q6fu5u",
+      "file": "yilmaz-q6fu5u.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_c2",
+      "de": "Ich habe es doch gewusst! Die Brezeln sind richtig.",
+      "pt": "Eu bem que sabia! Os pretzels estão certos."
+    },
+    {
+      "id": "yilmaz-krtt4k",
+      "file": "yilmaz-krtt4k.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_c2",
+      "de": "Eine kleine Brezel für die Kinder? Wie schön!",
+      "pt": "Uma mini-Brezel para as crianças? Que fofo!"
+    },
+    {
+      "id": "yilmaz-1yaftsc",
+      "file": "yilmaz-1yaftsc.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_c2",
+      "de": "Nein, Käse hat Herr Meier, nebenan. Bei mir gibt es Äpfel.",
+      "pt": "Não, queijo é com o Herr Meier, ao lado. Comigo tem maçãs."
+    },
+    {
+      "id": "yilmaz-1dqzo9a",
+      "file": "yilmaz-1dqzo9a.mp3",
+      "voice": "yilmaz",
+      "scene": "A2 yilmaz_c2",
+      "de": "Sehr gern! Herr Meier, kommen Sie mal!",
+      "pt": "Com prazer! Herr Meier, venha cá!"
+    },
+    {
+      "id": "meier-1nk0fi6",
+      "file": "meier-1nk0fi6.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_c2",
+      "de": "Na ja … die Brezeln sind also doch nicht kleiner.",
+      "pt": "Pois é… então os pretzels não estão menores mesmo."
+    },
+    {
+      "id": "meier-1qc0iy0",
+      "file": "meier-1qc0iy0.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_c2",
+      "de": "Schön, dass Sie am Donnerstag beim Stammtisch waren!",
+      "pt": "Que bom que você foi ao Stammtisch na quinta!"
+    },
+    {
+      "id": "meier-jabi73",
+      "file": "meier-jabi73.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_c2",
+      "de": "Nein, der Doktor hat sie gemessen. Sie sind richtig.",
+      "pt": "Não, o doutor mediu. Estão certos."
+    },
+    {
+      "id": "meier-18vhfx4",
+      "file": "meier-18vhfx4.mp3",
+      "voice": "meier",
+      "scene": "A2 meier_c2",
+      "de": "Mache ich. Am Donnerstag erzähle ich es allen. Versprochen!",
+      "pt": "Pode deixar. Na quinta conto para todos. Prometo!"
     },
     {
       "id": "lena-pg5o5e",
@@ -1708,6 +2404,318 @@
       "scene": "B1 mia_oi",
       "de": "Danke! Du kommst doch zum Rennen, oder?",
       "pt": "Obrigada! Você vem à corrida, né?"
+    },
+    {
+      "id": "sommer-e6wxk9",
+      "file": "sommer-e6wxk9.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_oi",
+      "de": "Guten Tag. Willkommen in meiner Werkstatt. Bitte ruhig, eine gute Uhr braucht Ruhe und Geduld.",
+      "pt": "Boa tarde. Bem-vindo à minha oficina. Silêncio, por favor: um bom relógio precisa de calma e paciência."
+    },
+    {
+      "id": "sommer-6ulyqm",
+      "file": "sommer-6ulyqm.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_oi",
+      "de": "Frau Yilmaz hat Sie geschickt? Dann haben Sie schon einen guten Ruf hier.",
+      "pt": "A Frau Yilmaz mandou você? Então você já tem boa fama por aqui."
+    },
+    {
+      "id": "sommer-7wsdel",
+      "file": "sommer-7wsdel.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_oi",
+      "de": "Käse? Nein, bei mir gibt es Uhren, Holz und viel Geduld.",
+      "pt": "Queijo? Não, aqui tem relógios, madeira e muita paciência."
+    },
+    {
+      "id": "sommer-ibawf1",
+      "file": "sommer-ibawf1.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_oi",
+      "de": "Herrn Vogt, dem Opa von Lena. Er war Schreiner und hat hier auch ihr kleines Boot gebaut.",
+      "pt": "Do Herr Vogt, avô da Lena. Ele era marceneiro e fez aqui também o barquinho dela."
+    },
+    {
+      "id": "sommer-1xsc50f",
+      "file": "sommer-1xsc50f.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_oi",
+      "de": "Auf der Walz? Wie Herr Vogt früher! Er kann hier am alten Tisch arbeiten. Sagen Sie es ihm.",
+      "pt": "Na Walz? Como o Herr Vogt antigamente! Ele pode trabalhar aqui na mesa antiga. Diga a ele."
+    },
+    {
+      "id": "sommer-1f6yh3z",
+      "file": "sommer-1f6yh3z.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_oi",
+      "de": "Die wichtigste Regel: Erst messen, dann markieren. Wer zuerst markiert, misst zweimal.",
+      "pt": "A regra mais importante: primeiro medir, depois marcar. Quem marca primeiro mede duas vezes."
+    },
+    {
+      "id": "sommer-1smyexc",
+      "file": "sommer-1smyexc.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_oi",
+      "de": "Sie haben gut zugehört. Dafür bekommen Sie meinen Stempel.",
+      "pt": "Você ouviu bem. Por isso ganha o meu carimbo."
+    },
+    {
+      "id": "lenz-k491pi",
+      "file": "lenz-k491pi.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_oi",
+      "de": "Sehen Sie die Zeichen hier an der Wand vom Münster? Das sind alte Maße für Brot, damit niemand betrügen konnte.",
+      "pt": "Vê esses sinais aqui na parede do Münster? São medidas antigas de pão, para ninguém poder enganar."
+    },
+    {
+      "id": "lenz-1apxamv",
+      "file": "lenz-1apxamv.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_oi",
+      "de": "Keine Uhr, sondern ein Maß. Früher musste man das Brot hier messen.",
+      "pt": "Não é relógio, é uma medida. Antigamente o pão tinha de ser medido aqui."
+    },
+    {
+      "id": "lenz-ka3es9",
+      "file": "lenz-ka3es9.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_oi",
+      "de": "Seit über 700 Jahren. Das ist sicher, alles andere ist eine schöne Legende.",
+      "pt": "Há mais de setecentos anos. Isso é comprovado, o resto é uma bela lenda."
+    },
+    {
+      "id": "lenz-e4xpzn",
+      "file": "lenz-e4xpzn.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_oi",
+      "de": "Eine sehr gute Frage! … So. Die Brezel von Frau Hug passt genau zum Maß.",
+      "pt": "Uma pergunta excelente! … Pronto. A Brezel da Frau Hug corresponde exatamente à medida."
+    },
+    {
+      "id": "lenz-iblmf7",
+      "file": "lenz-iblmf7.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_oi",
+      "de": "Sie ist also nicht kleiner. Ich schreibe Ihnen das auf, dann können Sie es allen zeigen.",
+      "pt": "Ou seja, não está menor. Vou anotar para você mostrar a todos."
+    },
+    {
+      "id": "lenz-1v2qicu",
+      "file": "lenz-1v2qicu.mp3",
+      "voice": "lenz",
+      "scene": "B1 lenz_oi",
+      "de": "Gern! Gute Fragen freuen mich immer. Fragen Sie ruhig weiter.",
+      "pt": "De nada! Boas perguntas sempre me alegram. Pode continuar perguntando."
+    },
+    {
+      "id": "seidel-9anjk0",
+      "file": "seidel-9anjk0.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_oi",
+      "de": "Willkommen in der Weinstube am Bächle! Setzen Sie sich, wo Sie möchten.",
+      "pt": "Bem-vindo à Weinstube am Bächle! Sente-se onde quiser."
+    },
+    {
+      "id": "seidel-kd1csu",
+      "file": "seidel-kd1csu.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_oi",
+      "de": "Heute ist Donnerstag, da ist Stammtisch. Herr Meier ist schon da.",
+      "pt": "Hoje é quinta, dia de Stammtisch. O Herr Meier já está falando de futebol de novo."
+    },
+    {
+      "id": "seidel-1lidrnr",
+      "file": "seidel-1lidrnr.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_oi",
+      "de": "Der Stammtisch ist jeden Donnerstag am Abend. Dann ist hier viel los.",
+      "pt": "O Stammtisch é toda quinta à noite. Aí a casa fica animada."
+    },
+    {
+      "id": "seidel-wgu9cm",
+      "file": "seidel-wgu9cm.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_oi",
+      "de": "Brot bekommen Sie bei Frau Hug. Bei mir gibt es Wein, Saft und Geschichten.",
+      "pt": "Pão você encontra na Frau Hug. Comigo tem vinho, suco e histórias."
+    },
+    {
+      "id": "meier-3bzi4w",
+      "file": "meier-3bzi4w.mp3",
+      "voice": "meier",
+      "scene": "B1 seidel_oi",
+      "de": "Da sind Sie ja! Setzen Sie sich, wir haben einen Platz frei.",
+      "pt": "Aí está você! Sente-se, temos um lugar livre."
+    },
+    {
+      "id": "seidel-u5jy38",
+      "file": "seidel-u5jy38.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_oi",
+      "de": "Herr Vogt erzählt gerade, wie er mit dem Opa von Herrn Meier auf der Walz war.",
+      "pt": "O Herr Vogt está contando como fez a Walz com o avô do Herr Meier."
+    },
+    {
+      "id": "seidel-1kpz80b",
+      "file": "seidel-1kpz80b.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_oi",
+      "de": "Kommt sofort. Zwei Euro, bitte. Bitte schön!",
+      "pt": "Já vem. Dois euros, por favor. Aqui está!"
+    },
+    {
+      "id": "joris-12hdixc",
+      "file": "joris-12hdixc.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c2",
+      "de": "Hallo! Hast du vielleicht schon eine Werkstatt für mich gefunden?",
+      "pt": "Oi! Por acaso já achou uma oficina para mim?"
+    },
+    {
+      "id": "joris-a4wnou",
+      "file": "joris-a4wnou.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c2",
+      "de": "Gut zu wissen, aber ich brauche eine Werkstatt, nicht Käse!",
+      "pt": "Bom saber, mas preciso de uma oficina, não de queijo!"
+    },
+    {
+      "id": "joris-1dmp0gm",
+      "file": "joris-1dmp0gm.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c2",
+      "de": "Wunderbar, danke! Dann mache ich dort auch das Holz für das Boot von Mia.",
+      "pt": "Maravilha, obrigado! Então faço lá também a madeira do barco da Mia."
+    },
+    {
+      "id": "joris-od4hpj",
+      "file": "joris-od4hpj.mp3",
+      "voice": "joris",
+      "scene": "B1 joris_c2",
+      "de": "Am Samstag nach dem Rennen gehe ich weiter, nach Straßburg. Vielleicht sehen wir uns dort.",
+      "pt": "No sábado, depois da corrida, sigo para Estrasburgo. Talvez a gente se veja lá."
+    },
+    {
+      "id": "mia-hoyorc",
+      "file": "mia-hoyorc.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c2",
+      "de": "Joris macht das Holz für mein Boot! Jetzt kann Freitag gewinnen!",
+      "pt": "O Joris está fazendo a madeira do meu barco! Agora o Sexta-feira pode ganhar!"
+    },
+    {
+      "id": "mia-1e2fqm",
+      "file": "mia-1e2fqm.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c2",
+      "de": "Heute ist Samstag! Gleich beginnt das Rennen!",
+      "pt": "Hoje é sábado! Daqui a pouco começa a corrida!"
+    },
+    {
+      "id": "mia-1nd9fua",
+      "file": "mia-1nd9fua.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c2",
+      "de": "Nein, erst am Samstag! Das musst du dir merken!",
+      "pt": "Não, só no sábado! Você tem que lembrar!"
+    },
+    {
+      "id": "mia-mblfad",
+      "file": "mia-mblfad.mp3",
+      "voice": "mia",
+      "scene": "B1 mia_c2",
+      "de": "Versprochen? Toll, dann habe ich einen Fan!",
+      "pt": "Promete? Oba, então tenho um fã!"
+    },
+    {
+      "id": "hoffmann-1xcs1ut",
+      "file": "hoffmann-1xcs1ut.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_c2",
+      "de": "Der Doktor hat die Brezel gemessen, habe ich gehört. Was hat er gesagt?",
+      "pt": "Ouvi dizer que o doutor mediu a Brezel. Qual foi o resultado?"
+    },
+    {
+      "id": "hoffmann-1601rv5",
+      "file": "hoffmann-1601rv5.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_c2",
+      "de": "Wirklich? Man hat mir erzählt, sie ist genau richtig.",
+      "pt": "Mesmo? Me contaram que ela corresponde exatamente à medida."
+    },
+    {
+      "id": "hoffmann-kez0rg",
+      "file": "hoffmann-kez0rg.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_c2",
+      "de": "Oh nein. Dann war es meine kleine Brezel, die ich für die Kinder vom Rennen backe!",
+      "pt": "Ah, não. Então foi a minha mini-Brezel, que faço para as crianças da corrida!"
+    },
+    {
+      "id": "hoffmann-yr2ecp",
+      "file": "hoffmann-yr2ecp.mp3",
+      "voice": "hoffmann",
+      "scene": "B1 hoffmann_c2",
+      "de": "Herr Gruber hat eine gekauft und gedacht, sie sei von Frau Hug. Ich erkläre es ihr.",
+      "pt": "O Herr Gruber comprou uma achando que era da Frau Hug. Vou explicar a ela."
+    },
+    {
+      "id": "yilmaz-1mkinja",
+      "file": "yilmaz-1mkinja.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_c2",
+      "de": "Ich habe es doch gleich gesagt! Die Brezeln von Frau Hug sind richtig.",
+      "pt": "Eu disse desde o começo! Os pretzels da Frau Hug estão certos."
+    },
+    {
+      "id": "yilmaz-103hgpq",
+      "file": "yilmaz-103hgpq.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_c2",
+      "de": "Eine kleine Brezel für die Kinder vom Rennen? Wie schön!",
+      "pt": "Uma mini-Brezel para as crianças da corrida? Que fofo!"
+    },
+    {
+      "id": "yilmaz-5agi3b",
+      "file": "yilmaz-5agi3b.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_c2",
+      "de": "Käse bekommen Sie bei Herrn Meier, nebenan. Bei mir gibt es Äpfel und Birnen.",
+      "pt": "Queijo você encontra com o Herr Meier, ao lado. Comigo tem maçãs e peras."
+    },
+    {
+      "id": "yilmaz-798byq",
+      "file": "yilmaz-798byq.mp3",
+      "voice": "yilmaz",
+      "scene": "B1 yilmaz_c2",
+      "de": "Unbedingt! Herr Meier, kommen Sie mal, das müssen Sie hören!",
+      "pt": "Com certeza! Herr Meier, venha cá, você precisa ouvir isso!"
+    },
+    {
+      "id": "meier-1rzpqpt",
+      "file": "meier-1rzpqpt.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_c2",
+      "de": "Na ja … die Brezeln sind also doch nicht kleiner. Da habe ich wohl zu viel erzählt.",
+      "pt": "Pois é… então os pretzels não estão menores. Acho que falei demais."
+    },
+    {
+      "id": "meier-eeqvwa",
+      "file": "meier-eeqvwa.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_c2",
+      "de": "Nein, der Doktor hat sie am Münster gemessen. Sie sind genau richtig.",
+      "pt": "Não, o doutor mediu no Münster. Estão exatamente certos."
+    },
+    {
+      "id": "meier-1jm3p66",
+      "file": "meier-1jm3p66.mp3",
+      "voice": "meier",
+      "scene": "B1 meier_c2",
+      "de": "Mache ich. Am Donnerstag erzähle ich es allen, und die erste Runde zahle ich.",
+      "pt": "Pode deixar. Na quinta conto para todos, e a primeira rodada é por minha conta."
     },
     {
       "id": "lena-1ge8mf3",
