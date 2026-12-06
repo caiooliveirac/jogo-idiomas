@@ -10,8 +10,8 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, emptyLangProfile, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
-  type Assist, type ChallengeDef, type CityProgress, type Evidence, type ProfileByLang,
+  applyEvidenceByLang, emptyLangProfile, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
+  type Assist, type ChallengeDef, type CityProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 
 export type Phase = 'explorar' | 'dialogo' | 'regata' | 'fim'
@@ -81,6 +81,8 @@ export interface State {
   memoryRevision: number
   /** Palavras explicitamente salvas por desafio nesta sessão. */
   savedByChallenge: Record<string, string[]>
+  /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
+  orders: Record<string, OrderProgress>
 }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
@@ -96,6 +98,8 @@ export interface Memory {
   lex?: Lex
   /** Progresso persistido desta cidade (flags duráveis, barco, evidências e palavras salvas). */
   progress?: CityProgress
+  /** Progresso persistido das encomendas entre cidades e sessões. */
+  orders?: Record<string, OrderProgress>
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
 }
@@ -138,6 +142,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   const savedByChallenge: Record<string, string[]> = progress
     ? Object.fromEntries(Object.entries(progress.savedByChallenge).map(([k, v]) => [k, [...v]]))
     : {}
+  const orders = normalizeOrdersMap(memory.orders)
 
   return {
     city, map, rpg,
@@ -150,7 +155,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge,
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
     },
   }
 }

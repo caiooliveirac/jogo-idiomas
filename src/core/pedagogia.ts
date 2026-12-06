@@ -215,6 +215,28 @@ export interface QuestRecommendation {
 
 export type ChoiceReason = 'interesse' | 'habilidade'
 export type SavedBoatState = 'antes' | 'devolvido'
+export type OrderStage = 'nao-iniciada' | 'pista-lida' | 'entregue' | 'concluida'
+export const ORDER_STAGES: readonly OrderStage[] = ['nao-iniciada', 'pista-lida', 'entregue', 'concluida']
+
+export interface OrderProgress {
+  orderId: string
+  variantId: string
+  stage: OrderStage
+  inspectedOptions: string[]
+  clueConsultCount: number
+  wrongAttempts: number
+  mistakes: number
+  firstTry: boolean
+  deliveredFirstTry: boolean
+  chosenOptionId?: string
+  clueAssists: Assist[]
+  counterAssists: Assist[]
+  audioVerified: { clue?: boolean; counter?: boolean }
+  rewarded: { clue?: boolean; counter?: boolean; return?: boolean }
+  completedVariants: string[]
+  lastWrongOptionId?: string
+  updatedAt: number
+}
 
 export interface CityProgress {
   flags: string[]
@@ -236,6 +258,8 @@ export interface SavedState {
   vocab: VocabStore
   interesses: string[]
   progresso: Record<string, CityProgress>
+  /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
+  orders?: Record<string, OrderProgress>
 }
 
 export interface SaveInput {
@@ -248,6 +272,7 @@ export interface SaveInput {
   vocab?: VocabStore
   interesses?: string[]
   progresso?: Record<string, CityProgress>
+  orders?: Record<string, OrderProgress>
 }
 
 export interface MigrateOptions {
@@ -715,6 +740,72 @@ export function normalizeProgressMap(raw: unknown): Record<string, CityProgress>
   return out
 }
 
+function cleanStringList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  return [...new Set(raw.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map(x => x.trim()))]
+}
+
+function cleanAssistList(raw: unknown): Assist[] {
+  if (!Array.isArray(raw)) return []
+  return [...new Set(raw.filter((a): a is Assist => typeof a === 'string' && ASSISTS.includes(a as Assist) && a !== 'nenhuma'))]
+}
+
+export function normalizeOrderProgress(raw: unknown, fallbackId?: string): OrderProgress | null {
+  if (!raw || typeof raw !== 'object') return null
+  const o = raw as Record<string, unknown>
+  const orderId = (typeof o.orderId === 'string' && o.orderId.trim()) ? o.orderId.trim() : (fallbackId?.trim() ?? '')
+  if (!orderId) return null
+  const stage: OrderStage = typeof o.stage === 'string' && ORDER_STAGES.includes(o.stage as OrderStage)
+    ? o.stage as OrderStage
+    : 'nao-iniciada'
+  const variantId = typeof o.variantId === 'string' ? o.variantId.trim() : ''
+  const rawAudio = o.audioVerified && typeof o.audioVerified === 'object' ? o.audioVerified as Record<string, unknown> : {}
+  const audioVerified: { clue?: boolean; counter?: boolean } = {}
+  if (rawAudio.clue === true) audioVerified.clue = true
+  if (rawAudio.counter === true) audioVerified.counter = true
+  const rawRewarded = o.rewarded && typeof o.rewarded === 'object' ? o.rewarded as Record<string, unknown> : {}
+  const rewarded: { clue?: boolean; counter?: boolean; return?: boolean } = {}
+  if (rawRewarded.clue === true) rewarded.clue = true
+  if (rawRewarded.counter === true) rewarded.counter = true
+  if (rawRewarded.return === true) rewarded.return = true
+  const wrongAttempts = Math.max(0, Math.floor(Number(o.wrongAttempts) || 0))
+  const mistakes = Math.max(wrongAttempts, Math.floor(Number(o.mistakes) || 0))
+  const progress: OrderProgress = {
+    orderId,
+    variantId,
+    stage,
+    inspectedOptions: cleanStringList(o.inspectedOptions),
+    clueConsultCount: Math.max(0, Math.floor(Number(o.clueConsultCount) || 0)),
+    wrongAttempts,
+    mistakes,
+    firstTry: o.firstTry === undefined ? wrongAttempts === 0 : Boolean(o.firstTry) && wrongAttempts === 0,
+    deliveredFirstTry: Boolean(o.deliveredFirstTry),
+    clueAssists: cleanAssistList(o.clueAssists),
+    counterAssists: cleanAssistList(o.counterAssists),
+    audioVerified,
+    rewarded,
+    completedVariants: cleanStringList(o.completedVariants),
+    updatedAt: Math.max(0, Number(o.updatedAt) || 0),
+  }
+  if (typeof o.chosenOptionId === 'string' && o.chosenOptionId.trim()) {
+    progress.chosenOptionId = o.chosenOptionId.trim()
+  }
+  if (typeof o.lastWrongOptionId === 'string' && o.lastWrongOptionId.trim()) {
+    progress.lastWrongOptionId = o.lastWrongOptionId.trim()
+  }
+  return progress
+}
+
+export function normalizeOrdersMap(raw: unknown): Record<string, OrderProgress> {
+  const out: Record<string, OrderProgress> = {}
+  if (!raw || typeof raw !== 'object') return out
+  for (const [id, entry] of Object.entries(raw as Record<string, unknown>)) {
+    const clean = normalizeOrderProgress(entry, id)
+    if (clean) out[clean.orderId] = clean
+  }
+  return out
+}
+
 function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, CityProgress> {
   const out: Record<string, CityProgress> = {}
   const items = hero?.items ?? {}
@@ -756,6 +847,7 @@ export function saveV(input: SaveInput): string {
   const lex = input.lex ? { ...input.lex } : vocabToLex(vocab)
   const level = typeof input.level === 'string' && LEVELS.includes(input.level) ? input.level : undefined
   const progresso = normalizeProgressMap(input.progresso)
+  const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
   const payload: SavedState = {
     v: SAVE_VERSION,
     visitas: Math.max(0, Math.floor(Number(input.visitas) || 0)),
@@ -767,6 +859,7 @@ export function saveV(input: SaveInput): string {
     vocab,
     interesses: [...new Set((input.interesses ?? []).map(i => i.trim().toLowerCase()).filter(Boolean))],
     progresso,
+    ...(Object.keys(orders).length > 0 ? { orders } : {}),
   }
   return JSON.stringify(payload)
 }
@@ -812,6 +905,8 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     : version < 3
       ? inferLegacyProgress(lenaAmiga, hero)
       : {}
+  const orders = normalizeOrdersMap(obj.orders)
+  const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
 
   if (version < 2) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos
@@ -870,7 +965,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...ordersField }
   }
 
   const vocab = obj.vocab
@@ -879,5 +974,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...ordersField }
 }

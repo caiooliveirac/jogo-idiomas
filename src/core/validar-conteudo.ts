@@ -126,9 +126,9 @@ export function validateContentPurity(fileName: string, source: string): Validat
   const modules = /\b(?:import|export)\s*(?:(type)\s+)?([^;'"`]*?\bfrom\s*|\s*)(['"])([^'"]+)\3/g
   for (const match of stripped.matchAll(modules)) {
     const [, typeOnly, clause, , target] = match
-    const local = /^\.\/(?!\.\.)[\w/-]+\.ts$/.test(target) && !target.includes('/../')
-    const core = /^\.\.\/core\/[\w-]+\.ts$/.test(target)
-    const schema = target === '../core/pedagogia.ts' &&
+    const local = /^\.\/(?!\.\.)[\w/-]+\.(?:ts|json)$/.test(target) && !target.includes('/../')
+    const core = /^(?:\.\.\/){1,2}core\/[\w-]+\.ts$/.test(target)
+    const schema = (target === '../core/pedagogia.ts' || target === '../../core/pedagogia.ts') &&
       /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
     if (!local && !(core && (typeOnly || schema))) {
       issues.push({ scope, code: core ? 'content-core-runtime-import' : 'content-impure-import', message: `importação proibida: ${target}` })
