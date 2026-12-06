@@ -11,7 +11,10 @@ function folha(geo: THREE.BufferGeometry, cor: string, pos: [number, number, num
   const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: cor, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -4 }))
   const n = new THREE.Vector3(...normal).normalize()
   m.position.set(...pos).addScaledVector(n, afastar)
-  m.quaternion.setFromUnitVectors(eixoZ, n)
+  // virada para a normal da pele, mas de pé (sem girar no próprio plano, senão a boca fica torta)
+  const x = new THREE.Vector3(0, 1, 0).cross(n).normalize()
+  if (x.lengthSq() < 1e-6) m.quaternion.setFromUnitVectors(eixoZ, n)
+  else m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, n.clone().cross(x), n))
   m.visible = false
   return m
 }
