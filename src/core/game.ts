@@ -67,6 +67,11 @@ export interface State {
   flags: string[]
   /** Diálogo fechado perto deste NPC: não reabre até o jogador se afastar. */
   closedNear: string | null
+  /** Morador ou ponto perto, com conversa disponível, esperando o jogador aceitar (modo convite). */
+  convite?: Convite | null
+  modoConvite?: boolean
+  /** Flags marcadas ao aceitar o convite; desfeitas se o jogador sair sem responder nada. */
+  conviteFlags?: string[]
   /** Com quem é o diálogo aberto. */
   talking: string | null
   /** Multiplicador da caminhada vindo das ações do herói (correr, bicicleta: src/core/acao.ts); ausente = 1. */
@@ -115,9 +120,14 @@ export interface State {
   rev?: { dia: string; flags: string[] }
 }
 
+/** Conversa oferecida: o jogador aceita (E, botão, tocar) ou segue andando. */
+export interface Convite { quem: string; node: string; flags: string[] }
+
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
 
 export interface Memory {
+  /** true = chegar perto só convida; a conversa abre quando o jogador aceita (jogo real). Sem isso, abre sozinha (testes e robô). */
+  convite?: boolean
   lenaAmiga?: boolean
   hero?: Hero
   /** Perfil pedagógico por idioma salvo entre sessões. */
@@ -200,7 +210,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       level, phase: 'explorar', t: 0,
       player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodeText: [],
-      boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
+      boats: [], carrying: false, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
       evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, jogoBase: memory.relogio ?? clockBase, ausenciaDias: memory.ultimaSessao && clockBase > memory.ultimaSessao ? Math.floor((clockBase - memory.ultimaSessao) / 86_400_000) : 0, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
@@ -457,8 +467,55 @@ function closeDialog(g: Game, near: string) {
   s.shown = []
   s.nodeAssists = []
   s.phase = 'explorar'
+  s.conviteFlags = undefined
   if (s.interior) s.interiorClosedNear = near
   else s.closedNear = near
+}
+
+/**
+ * Chegou perto de quem tem conversa: abre direto se o jogador ia até ele (toque, rota) ou se o modo
+ * convite está desligado (testes, robô); senão só convida, e quem decide é o jogador. true = abriu.
+ */
+function conversar(g: Game, node: string, quem: string, flags: string[] = []): boolean {
+  const s = g.state
+  const indo = Boolean(s.target) && dist(s.target!, npcPos(g, quem)) < TALK_RADIUS
+  if (s.target && !indo) return false // passando a caminho de outro lugar: não para ninguém
+  if (!s.modoConvite || indo) {
+    for (const f of flags) flag(s, f)
+    openNode(g, node, [], quem)
+    s.conviteFlags = s.modoConvite ? flags : undefined
+    return true
+  }
+  s.convite ??= { quem, node, flags }
+  return false
+}
+
+/** O jogador aceitou a conversa oferecida (E, Espaço, botão "Falar"). */
+export function aceitarConvite(g: Game): boolean {
+  const s = g.state, c = s.convite
+  if (!c || s.phase !== 'explorar') return false
+  for (const f of c.flags) flag(s, f)
+  s.convite = null
+  openNode(g, c.node, [], c.quem)
+  s.conviteFlags = c.flags
+  return true
+}
+
+/**
+ * Sair da conversa a qualquer momento (✕, Esc, despedida, andar ou tocar no chão). O capítulo fica
+ * aberto para outra hora; o que só marcava "já conversou" é desfeito, para o convite voltar.
+ * O morador se despede no idioma da cidade (`helpers.bye`). true = havia conversa.
+ */
+export function encerrarConversa(g: Game): boolean {
+  const s = g.state
+  if (s.phase !== 'dialogo') return false
+  const quem = s.talking ?? ''
+  const desfazer = s.conviteFlags ?? []
+  if (desfazer.length) { s.flags = s.flags.filter(f => !desfazer.includes(f)); s.memoryRevision++ }
+  closeDialog(g, quem)
+  const bye = g.city.helpers.bye
+  if (bye && quem) s.bubble = { line: { who: quem, de: bye, pt: g.city.helpers.byePt ?? '' }, until: s.t + 3, at: { ...npcPos(g, quem) } }
+  return true
 }
 
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
@@ -928,25 +985,27 @@ function exploreStep(g: Game, dt: number) {
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
   ambientStep(g)
+  s.convite = null
   if (g.city.lostItem && lostItemStep(g, dt)) return
   // Moradores genéricos: chegar perto abre a conversa até a flag `done` existir.
   // Quem só passa a caminho de outro lugar não é parado: abre se o jogador parou ou vai até o morador.
-  const indo = (p: Vec) => !s.target || dist(s.target, p) < TALK_RADIUS
   for (const n of g.city.npcs) {
+    if (s.convite) break
     const cap = capituloAtual(s, n)
-    if (!cap || s.closedNear === n.id || !near(n.at) || !indo(n.at)) continue
+    if (!cap || s.closedNear === n.id || !near(n.at)) continue
     // Quem também mora num interior (ex.: Frau Hug na padaria) vive os capítulos seguintes lá dentro.
     if (cap.node !== n.node && g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))) continue
-    openNode(g, cap.node, [], n.id)
-    return
+    if (conversar(g, cap.node, n.id)) return
+    break
   }
   // Pontos de exploração interativos: abre o primeiro nó elegível segundo as flags.
   for (const sp of g.city.spots ?? []) {
+    if (s.convite) break
     if (s.closedNear === sp.id || !near(sp.at)) continue
     const entry = sp.entries.find(e => has(s, e.if))
     if (!entry) continue
-    openNode(g, entry.node, [], sp.id)
-    return
+    if (conversar(g, entry.node, sp.id)) return
+    break
   }
   if (g.city.lostItem) reunionStep(g, dt)
 }
@@ -991,8 +1050,8 @@ function lostItemStep(g: Game, dt: number): boolean {
       }
     }
     const talkable = !s.flags.includes('ajudando') || s.flags.includes('ignorou')
-    if (near(s.lena) && s.closedNear !== 'lena' && talkable && !s.flags.includes('falou_lena')) { flag(s, 'falou_lena'); openNode(g, 'lena_oi', [], 'lena'); return true }
-    if (near(s.lena) && s.closedNear !== 'lena' && s.flags.includes('ignorou') && !s.flags.includes('reabriu')) { flag(s, 'reabriu'); openNode(g, 'lena_oi', [], 'lena'); return true }
+    if (near(s.lena) && s.closedNear !== 'lena' && talkable && !s.flags.includes('falou_lena')) { if (conversar(g, 'lena_oi', 'lena', ['falou_lena'])) return true }
+    else if (near(s.lena) && s.closedNear !== 'lena' && s.flags.includes('ignorou') && !s.flags.includes('reabriu')) { if (conversar(g, 'lena_oi', 'lena', ['reabriu'])) return true }
   }
 
   if (s.boat === 'pego' && s.carrying && near(s.lena)) { s.carrying = false; openNode(g, 'lena_volta', [], 'lena'); return true }
@@ -1014,7 +1073,7 @@ function reunionStep(g: Game, dt: number) {
   }
   if (s.flags.includes('reencontro')) {
     s.lena = moveToward(m, s.lena, m.anchors.lena, 3.2 * dt)
-    if (near(s.lena) && dist(s.lena, m.anchors.lena) < 1 && !s.flags.includes('rennen_aberto')) { flag(s, 'rennen_aberto'); openNode(g, 'lena_rennen', [], 'lena') }
+    if (near(s.lena) && dist(s.lena, m.anchors.lena) < 1 && !s.flags.includes('rennen_aberto') && !s.convite) conversar(g, 'lena_rennen', 'lena', ['rennen_aberto'])
   }
 }
 

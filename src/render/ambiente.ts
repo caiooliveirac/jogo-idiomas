@@ -68,7 +68,9 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   const lampioes: THREE.MeshStandardMaterial[] = []
   let ultimaElevacaoIBL = Infinity, envAtual: THREE.Texture | null = scene.environment
   const lua = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(55), THREE.MathUtils.degToRad(140))
+  const ouvintesLuz: ((l: Luz) => void)[] = []
   function aplicarLuz(l: Luz) {
+    for (const f of ouvintesLuz) f(l)
     const sol = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - l.elevacao), THREE.MathUtils.degToRad(l.azimute))
     u.sunPosition.value.copy(sol)
     // sol abaixo do horizonte: o Sky físico fica preto; a noite vira um azul pintado com a névoa por cima
@@ -164,6 +166,8 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       }
       p.needsUpdate = true
     },
+    /** Quem mais muda com a hora (horizonte, estrelas); reaplica a luz já no próximo quadro. */
+    aoMudarLuz(f: (l: Luz) => void) { ouvintesLuz.push(f); relogioHora = -1 },
     /** Lampiões e luzes que acendem à noite (material emissivo). */
     registrarLampiao(m: THREE.MeshStandardMaterial) { if (!lampioes.includes(m)) lampioes.push(m) },
     /** Chamado a cada quadro com o relógio do mundo (core/tempo.ts); a luz só muda quando o minuto muda. */
