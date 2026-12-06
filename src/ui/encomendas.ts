@@ -71,7 +71,7 @@ function renderLocalizedLine(
   const showPt = gloss === 'sempre' || revealedGlossIds.has(glossId)
   const textHtml = renderVocabText(line.text, lexicon, {
     context: line.text,
-    contextPt: line.pt,
+    contextPt: showPt ? line.pt : undefined,
     source,
   })
   const ptHtml = showPt

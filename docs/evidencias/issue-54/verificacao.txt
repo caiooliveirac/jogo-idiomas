@@ -8,29 +8,29 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
 
- [32m✓[39m src/core/validar-entrega.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1441[2mms[22m[39m
-   [33m[2m✓[22m[39m CLI aceita repo válido e rejeita mutações reais com status não zero[33m 1439[2mms[22m[39m
- [32m✓[39m src/core/game.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 286[2mms[22m[39m
- [32m✓[39m src/ui/memoria.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 235[2mms[22m[39m
- [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 112[2mms[22m[39m
- [32m✓[39m src/ui/hud.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 69[2mms[22m[39m
- [32m✓[39m src/core/validar-conteudo.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 63[2mms[22m[39m
- [32m✓[39m src/core/rpg.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/core/validar-entrega.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1403[2mms[22m[39m
+   [33m[2m✓[22m[39m CLI aceita repo válido e rejeita mutações reais com status não zero[33m 1401[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 280[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 214[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m src/ui/hud.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m src/core/validar-conteudo.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 37[2mms[22m[39m
  [32m✓[39m src/core/encomendas.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 31[2mms[22m[39m
- [32m✓[39m src/ui/missao.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 23[2mms[22m[39m
- [32m✓[39m src/ui/encomendas.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 22[2mms[22m[39m
- [32m✓[39m src/core/vocab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 20[2mms[22m[39m
- [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/ui/missao.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/ui/encomendas.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 21[2mms[22m[39m
  [32m✓[39m src/ui/ficha.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 17[2mms[22m[39m
  [32m✓[39m src/core/world.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
 [2m      Tests [22m [1m[32m180 passed[39m[22m[90m (180)[39m
-[2m   Start at [22m 08:43:21
-[2m   Duration [22m 4.74s[2m (tests 81%, import 15%, transform 2%, worker 2%)[22m
+[2m   Start at [22m 08:43:43
+[2m   Duration [22m 4.59s[2m (tests 80%, import 15%, transform 3%, worker 2%)[22m
 
-[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~117ms startup each (spawn + environment, per file)[22m
-[2m            [22m [2mat least ~1.53s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~113ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.47s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
 
 OK  CLAUDE.md: 965 B / 1024 B
 OK  docs/constituicao.md: 5984 B / 6144 B
@@ -107,4 +107,4 @@ computing gzip size...
 dist/index.html                 19.65 kB │ gzip:   4.92 kB
 dist/assets/index-Ci6LUlBQ.js  772.39 kB │ gzip: 209.00 kB
 
-[32m✓ built in 266ms[39m
+[32m✓ built in 262ms[39m
