@@ -1,0 +1,50 @@
+Evidência de verificação — issue #97 (missão #94, parte t1)
+Branch: agente/97-criar-nucleo-contrato-de-interacao-persi
+Data: 2026-12-06
+
+1. Verificações executadas (todas com código de saída 0):
+- `npm run check`:
+  - `tsc -p .`: 0 erros
+  - `vitest run`: 30 arquivos de teste · 346 testes aprovados · 0 falhas
+    - `src/core/interiores.test.ts`: 12/12 aprovados (70 ms)
+    - `src/core/game.test.ts`: 27/27 aprovados
+    - `src/core/trabalho.test.ts`: 5/5 aprovados
+    - `src/core/encomendas.test.ts`: 13/13 aprovados
+    - `src/core/encomendas-hug.test.ts`: 11/11 aprovados
+    - `src/ui/hud.test.ts`: 15/15 aprovados
+    - `src/core/pedagogia.test.ts`: 31/31 aprovados
+    - `src/core/validar-conteudo.test.ts`: 20/20 aprovados
+    - `src/core/casario.test.ts`: 3/3 aprovados
+    - `src/render/casario.test.ts`: 3/3 aprovados
+    - `src/render/marcos.test.ts`: 2/2 aprovados
+  - `node scripts/peso.mjs`: OK (peso fixo por sessão: 3578 B ≈ 1022 tokens)
+  - `node scripts/validar-entrega.mjs`: PASS
+    - Pureza de `src/content/interiores.ts` aprovada (`validateContentPurity` = 0 erros)
+    - `validateWorldContent` validou `padaria-hug` e `antiquario-weber` via `validateInteriorDef` = 0 erros
+    - Encomendas validadas: 2 · variantes: 4
+    - Referências a APIs pagas em `src/`: 0 (86 arquivos)
+    - Links relativos da constituição: 47 verificados (0 quebrados)
+  - `node scripts/escala.mjs`: OK (todas as métricas de escala, porta, balcão, câmera e percurso aprovadas)
+- `npm run build`: PASS (`vite build` em 357 ms + `dist/escala.json`)
+- `npm run turista`: PASS — 21 execuções · 15 ok · 6 observacao-editorial · 0 regressão
+
+2. Métricas estruturais dos 2 interiores de Freiburg:
+- `padaria-hug` (Bäckerei Hug):
+  - Dimensões internas: 8,0 m × 6,4 m × 3,40 m (`escala.predio.terreo`)
+  - Portal na rua: (-4.0, 15.6), facing north, radius 1,8 m · retorno: (-4.0, 14.3), heading π
+  - Saída interna: (0.0, -3.2), facing north, radius 1,35 m · spawnAt: (0.0, -1.6), heading 0
+  - Vão da porta: 1,04 m × 2,12 m (`escala.porta.largura × altura`, dentro de `escala.limites`)
+  - Profundidade livre da área de clientes até o balcão: 3,15 m (>= 2,2 m)
+  - Balcão (`balcao-paes`): altura 0,95 m (`escala.mobiliario.balcao`, dentro de `[0.85, 1.10]`)
+  - Corredores livres: todos >= 1,20 m (requisito mínimo: 2 × 0,36 + 0,12 = 0,84 m)
+  - Frau Hug (`modelo: 'frau_hug'`): ciclo completo `trabalho()` (0..30 s, passo 0,05 s) sem colisão, alternando `estante` ↔ `balcao`
+  - Interações por interface: `hug` (`dialog: hug_oi`, `doneFlag: padaria` + `fallbackInspect`), `vitrine-encomendas` (`order: hug-padaria`), `forno-padaria` (`inspect`), `quadro-dia` (`inspect`)
+- `antiquario-weber` (Antiquariat Weber):
+  - Dimensões internas: 6,4 m × 5,6 m × 3,20 m
+  - Portal na rua: (27.2, -4.0), facing west, radius 1,7 m (3,2 m do ponto externo `weber-alsacia` em (24, -4)) · retorno: (26.6, -4.0), heading -π/2
+  - Prédio leste `{ x: 31, z: -4 }` preservado intacto em `casario`
+  - Saída interna: (-3.2, 0.0), facing west, radius 1,35 m · spawnAt: (-1.6, 0.0), heading π/2
+  - Vão da porta: 1,04 m × 2,12 m
+  - Escrivaninha (`balcao-weber`): altura 0,95 m (`escala.mobiliario.balcao`)
+  - Corredores livres: todos >= 0,95 m (>= 0,84 m)
+  - Interações por interface: `balcao-weber` (`order: weber-alsacia`), `vitrine-gravuras` (`inspect`), `livro-registros` (`inspect`), `weber` (`inspect`, sem novo .glb pago)
