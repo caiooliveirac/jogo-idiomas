@@ -24,6 +24,8 @@ import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
 import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
+import { createPainel } from './ui/painel.ts'
+import './ui/painel.css'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
 import {
@@ -371,12 +373,18 @@ const minimap = createMinimap(
   () => overlayOpen() ? null : ref.current,
   () => view.movement(0, 1),
   currentOrderProps.map(p => p.renderAt),
+  () => extraMapa(),
 )
+const extraMapa = () => {
+  const vivos = view.moradores()
+  return { rumo: view.frente(), bicicleta: view.acaoHeroi.estado.estacionada?.pos ?? null, onde: (id: string) => vivos.find(m => m.id === id)?.pos }
+}
 const keys = new Set<string>()
-const overlayOpen = () => vocabCtrl.isOpen()
+const outroAberto = () => vocabCtrl.isOpen()
   || orderCtrl.isOpen()
   || interiorCtrl.isOpen()
   || ['#missao', '#ficha', '#fim', '#encomenda', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+const overlayOpen = () => outroAberto() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
 
@@ -491,9 +499,22 @@ else {
 
 bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
 const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
+const painel = createPainel({
+  getGame: () => ref.current,
+  frente: () => view.movement(0, 1),
+  extraMapa,
+  andarAte: p => routeToStreetPoint(ref.current, p),
+  pontosEncomenda: currentOrderProps.map(p => p.renderAt),
+  outroAberto,
+  bot,
+})
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    // Esc fecha o que estiver aberto; sem nada aberto, abre o caderno (menu)
+    const havia = overlayOpen()
+    painel.fechar()
+    if (!havia && ref.current && ref.current.state.phase === 'explorar') painel.abrirMenu()
     stopAudio()
     vocabCtrl.close()
     orderCtrl.close()
@@ -503,7 +524,9 @@ addEventListener('keydown', e => {
     keys.clear()
     return
   }
-  if (overlayOpen() || (e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]'))) return
+  const digitando = e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')
+  if (!digitando && ref.current?.state.phase === 'explorar' && painel.tecla(e)) { keys.clear(); return }
+  if (overlayOpen() || digitando) return
   if (e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button')) return
   if (e.key.startsWith('Arrow')) e.preventDefault()
   keys.add(e.key.toLowerCase())
@@ -596,6 +619,7 @@ function frame(now: number) {
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
+    painel.update(g, window.__fb.frames)
     if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
   } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++

@@ -598,6 +598,7 @@ describe('prioridade de ações, isolamento de rua e minimapa interno (sem naveg
       lineWidth: 1,
       font: '',
       clearRect() {},
+      save() {}, restore() {}, clip() {}, translate() {}, rotate() {}, fillRect() {}, strokeText() {},
       beginPath() {},
       moveTo() {},
       lineTo() {},
