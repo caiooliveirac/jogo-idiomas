@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { capituloAtual, choose, newGame, step, visibleChoices, visibleMotifs, type Game } from './game.ts'
+import { capituloAtual, choose, has, newGame, step, visibleChoices, visibleMotifs, type Game } from './game.ts'
+import { lerCaderno } from './caderno.ts'
 import { getItemProvenance } from './rpg.ts'
 import { LEVELS, type Level } from './types.ts'
 import { captureMemory, loadSavedMemory, resetCityVisit, serializeSavedMemory, type SavedState } from '../ui/pedagogia-bridge.ts'
@@ -41,6 +42,8 @@ const certa = (g: Game, flag: string) => {
   expect(c, `escolha que grava ${flag} em ${g.state.node}`).toBeDefined()
   choose(g, c!)
 }
+/** Próximo passo do fio da dedicatória no caderno de viagem. */
+const passo = (g: Game) => lerCaderno(strasbourg.fios!, c => has(g.state, c)).find(f => f.id === 'dedicace')?.atual?.objetivo
 const falas = (g: Game) => g.state.shown.map(l => l.de).join(' | ')
 /** Entrega a dedicatória até a pergunta do bilhete. */
 function entregar(g: Game) {
@@ -84,9 +87,11 @@ describe.each(LEVELS)('a dedicatória chega a Roux (%s)', level => {
   it('levar o bilhete: o Théo lê, promete o bis, e a Roux carimba quando o herói volta', () => {
     const g = jogo(level, [...BIS, 'theo:dedicatoria:roux'])
     entregar(g)
+    expect(passo(g)).toMatch(/cartão do Théo à Madame Roux/)
     certa(g, 'theo:roux:mot')
     expect(g.state.node).toBeNull()
     expect(g.state.flags).toEqual(expect.arrayContaining(['theo:roux:mot', 'theo:roux:recu']))
+    expect(passo(g)).toMatch(/estojo do Théo/)
     expect(g.state.hero.items['mot-roux']).toBe(1)
     expect(getItemProvenance(g.state.hero, 'mot-roux')[0]?.npc).toBe('Madame Roux')
     // entregue a dedicatória, a Roux volta a ser a padeira
@@ -112,6 +117,7 @@ describe.each(LEVELS)('a dedicatória chega a Roux (%s)', level => {
     expect(g.state.hero.items['wanderbuch-tampon-roux']).toBe(1)
     expect(getItemProvenance(g.state.hero, 'wanderbuch-tampon-roux')[0]?.story).toMatch(/dedicatória do Théo/)
 
+    expect(passo(g)).toBeUndefined() // o fio fecha no caderno
     // o Théo fica sabendo do fim da história; a Roux não repete o carimbo
     noEstojo(g)
     expect(g.state.node).toBe('theo_pos_bis')

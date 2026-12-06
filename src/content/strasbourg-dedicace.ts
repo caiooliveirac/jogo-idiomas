@@ -203,7 +203,7 @@ function cenas(n: Level): Dialog {
         de: fr({ A1: ['Bravo ! Un bis pour Madame Roux !', ''], A2: ['Bravo ! Elle va aimer ce bis.', ''], B1: ['Bravo ! Je vais lui dire que tu joues un bis pour elle.', ''] }),
         pt: por('Bravo! Um bis para a Madame Roux!', 'Bravo! Ela vai gostar desse bis.', 'Bravo! Vou contar a ela que você toca um bis para ela.'), ok: true,
         producoes: ['Un bis pour Madame Roux !', 'Bravo, Théo !', 'Elle va aimer le bis.', 'Je lui dis : un bis demain.'],
-        set: ['theo:roux:mot-lu'], effect: 'fechar', reward: { xp: 15, friend: 'Théo' }, rewardOnce: 'theo:roux:mot-lu:xp',
+        set: ['theo:roux:mot-lu', 'theo:roux:conte'], effect: 'fechar', reward: { xp: 15, friend: 'Théo' }, rewardOnce: 'theo:roux:mot-lu:xp',
       },
     ],
   }
@@ -234,7 +234,7 @@ function cenas(n: Level): Dialog {
         de: fr({ A1: ['Oui ! Une surprise pour toi.', ''], A2: ['Oui ! C’était une surprise pour toi.', ''], B1: ['Oui, elle voulait te faire une surprise après la dédicace.', ''] }),
         pt: por('Sim! Uma surpresa para você.', 'Sim! Era uma surpresa para você.', 'Sim, ela queria te fazer uma surpresa depois da dedicatória.'), ok: true,
         producoes: ['Oui, c’était une surprise.', 'C’était une surprise !', 'Une surprise de Madame Roux.', 'Oui, c’était mon idée.'],
-        set: ['theo:roux:surprise-vue'], effect: 'fechar', reward: { xp: 15, friend: 'Théo' }, rewardOnce: 'theo:roux:surprise-vue:xp',
+        set: ['theo:roux:surprise-vue', 'theo:roux:conte'], effect: 'fechar', reward: { xp: 15, friend: 'Théo' }, rewardOnce: 'theo:roux:surprise-vue:xp',
         reply: [fala('theo', {
           A1: ['Merci ! Demain, un bis pour vous deux !', 'Obrigado! Amanhã, um bis para vocês dois!'],
           A2: ['Merci, mon ami ! Demain, je joue un bis pour vous deux.', 'Obrigado, meu amigo! Amanhã toco um bis para vocês dois.'],
@@ -250,12 +250,12 @@ function cenas(n: Level): Dialog {
         A1: ['Alors ? Théo a lu mon mot ?', 'E aí? O Théo leu meu bilhete?'],
         A2: ['Alors, vous avez vu Théo ? Il a lu mon mot ?', 'E aí, você viu o Théo? Ele leu meu bilhete?'],
         B1: ['Alors, vous avez vu Théo ? Il a dit quoi, quand il a lu mon mot ?', 'E aí, você viu o Théo? O que ele disse quando leu meu bilhete?'],
-      }, 'theo:roux:mot'),
+      }, 'theo:roux:mot-lu'),
       fala('roux', {
         A1: ['Alors ? Théo a aimé la surprise ?', 'E aí? O Théo gostou da surpresa?'],
         A2: ['J’ai dansé au quai ! Théo a aimé la surprise ?', 'Dancei no cais! O Théo gostou da surpresa?'],
         B1: ['J’ai dansé au quai comme à vingt ans ! Et Théo, il a aimé la surprise ?', 'Dancei no cais como aos vinte anos! E o Théo, gostou da surpresa?'],
-      }, 'theo:roux:surprise'),
+      }, 'theo:roux:surprise-vue'),
     ],
     choices: [
       {
@@ -274,7 +274,7 @@ function cenas(n: Level): Dialog {
         reply: [fala('roux', {
           A1: ['Un bis pour moi ! Voilà un tampon, cadeau !', 'Um bis para mim! Tome um carimbo, de presente!'],
           A2: ['Un bis pour moi ! Voilà le tampon de la boulangerie, cadeau !', 'Um bis para mim! Tome o carimbo da padaria, de presente!'],
-          B1: ['Un bis pour moi ! Donnez votre carnet : voilà le tampon de la boulangerie Roux, vous l’avez mérité.', 'Um bis para mim! Dê aqui seu caderno: o carimbo da padaria Roux, você mereceu.'],
+          B1: ['Un bis pour moi ! Donnez votre cahier : voilà le tampon de la boulangerie Roux, vous l’avez mérité.', 'Um bis para mim! Dê aqui seu caderno: o carimbo da padaria Roux, você mereceu.'],
         })],
       },
     ],
@@ -322,7 +322,7 @@ function cenas(n: Level): Dialog {
         reply: [fala('roux', {
           A1: ['Les voyageurs ! Alors, c’est pour vous aussi.', 'Os viajantes! Então é para você também.'],
           A2: ['Pour les voyageurs ! Alors, la dédicace est pour vous aussi.', 'Para os viajantes! Então a dedicatória é para você também.'],
-          B1: ['Pour les voyageurs ! Alors elle est aussi pour vous : gardez bien cette carte dans votre carnet.', 'Para os viajantes! Então é para você também: guarde bem esse cartão no seu caderno.'],
+          B1: ['Pour les voyageurs ! Alors elle est aussi pour vous : gardez bien cette carte dans votre cahier.', 'Para os viajantes! Então é para você também: guarde bem esse cartão no seu caderno.'],
         })],
       },
     ],
@@ -347,7 +347,7 @@ export const ECOS_THEO: Record<Level, Line[]> = {
   ],
   B1: [
     { who: 'theo', de: 'Madame Roux m’a parlé de ta carte : elle voulait savoir pour qui était la dédicace !', pt: 'A Madame Roux me falou do seu cartão: queria saber para quem era a dedicatória!', if: 'theo:roux:curieuse' },
-    { who: 'theo', de: 'Passe chez Madame Roux quand tu peux : elle garde un tampon pour ton carnet !', pt: 'Passe na Madame Roux quando puder: ela guarda um carimbo para o seu caderno!', if: ['theo:dedicatoria:roux', 'theo:roux:recu', '!theo:roux:apres'] },
+    { who: 'theo', de: 'Passe chez Madame Roux quand tu peux : elle garde un tampon pour ton cahier !', pt: 'Passe na Madame Roux quando puder: ela guarda um carimbo para o seu caderno!', if: ['theo:dedicatoria:roux', 'theo:roux:recu', '!theo:roux:apres'] },
     { who: 'theo', de: 'Depuis ta dédicace, je joue un bis pour Madame Roux presque tous les soirs !', pt: 'Desde a sua dedicatória, toco um bis para a Madame Roux quase todas as noites!', if: 'theo:roux:apres' },
   ],
 }

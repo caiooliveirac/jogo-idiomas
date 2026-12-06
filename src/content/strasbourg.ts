@@ -4,6 +4,7 @@ import { HENRI } from './strasbourg-henri.ts'
 import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } from '../core/types.ts'
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
 import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
+import { APRENDIZ, ECOS_APRENDIZ, FIOS_APRENDIZ, VOLTAM } from './strasbourg-aprendiz.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -731,8 +732,9 @@ const B1: Dialog = {
 
 /** Junta a missão da dedicatória e os ecos do Théo (linhas a mais no estojo depois do bis). */
 const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
-  ...d, ...DEDICACE[n],
-  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n]] },
+  ...d, ...DEDICACE[n], ...APRENDIZ[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_APRENDIZ[n].roux, ...VOLTAM.roux] },
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo] },
 })
 
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
@@ -749,14 +751,15 @@ export const strasbourg: CityContent = {
     // ("fim") e a visita nova só guarda as flags `theo:*` (resetCityVisit), por isso o fio usa `theo:roux:*`.
     capitulos: [
       { node: 'roux_dedicace', if: 'theo:dedicatoria:roux', done: 'theo:roux:recu', antes: true },
-      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:mot-lu'], done: 'theo:roux:apres', antes: true },
-      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:surprise-vue'], done: 'theo:roux:apres', antes: true },
+      { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:conte'], done: 'theo:roux:apres', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
-  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
+  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
+    // strasbourg-aprendiz.ts: depois do recado, o Henri propõe o ofício ("agora não" deixa a proposta de pé)
+    { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
   { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
   ],
   spots: [
@@ -782,6 +785,7 @@ export const strasbourg: CityContent = {
   speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris' },
   memoria: ['henri:', 'joris:'],
   fios: [
+    ...FIOS_APRENDIZ,
     { id: 'lettre', titulo: 'A carta do Joris', abre: 'pista:strassburg', etapas: [
       { feito: 'henri:lettre', objetivo: 'Entregue a carta ao Henri, o bouquiniste', onde: 'perto da estação, junto ao balcão das encomendas' },
       { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
@@ -821,10 +825,14 @@ export const strasbourg: CityContent = {
     { de: 'le quai', pt: 'o cais', re: '\\bquai\\b' },
     { de: 'la carte', pt: 'o cartão', re: '\\bcartes?\\b' },
     { de: 'le voyageur', pt: 'o viajante', re: '\\bvoyageurs?\\b' },
-    { de: 'le tampon', pt: 'o carimbo', re: '\\btampon\\b' },
+    { de: 'le tampon', pt: 'o carimbo', re: '\\btampons?\\b' },
     { de: 'la boulangerie', pt: 'a padaria', re: '\\bboulangerie\\b' },
     { de: 'danser', pt: 'dançar', re: '\\bdans(?:er|é|ent|e)(?![a-zà-ÿ])' },
-    { de: 'le carnet', pt: 'o caderno (de viagem)', re: '\\bcarnet\\b' },
+    { de: 'le livre', pt: 'o livro', re: '\\blivres?\\b' },
+    { de: 'le métier', pt: 'o ofício', re: '\\bmétier\\b' },
+    { de: 'apprendre', pt: 'aprender', re: '\\bappren(?:dre|ez|ds|d)\\b' },
+    { de: 'le charpentier', pt: 'o carpinteiro', re: '\\bcharpentier\\b' },
+    { de: 'le bouquiniste', pt: 'o livreiro de livros antigos', re: '\\bbouquiniste\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }
