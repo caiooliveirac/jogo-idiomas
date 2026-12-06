@@ -1,9 +1,16 @@
 // Entrada da página: liga núcleo, render, interface, pedagogia e áudio.
 // ?nivel=A1|A2|B1 pula a tela inicial; ?bot=1 joga sozinho (vídeo e smoke).
 import { world } from './content/world.ts'
+import { DISCOVERIES } from './content/descobertas/index.ts'
 import { ORDERS } from './content/encomendas/index.ts'
 import { stationPanel } from './ui/trem.ts'
-import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, type Game } from './core/game.ts'
+import { consultWord, useGloss, saveWordInGame, newGame, npcPos, nudge, setTarget, walkTo, step, grab, TALK_RADIUS, type Game } from './core/game.ts'
+import { dist } from './core/map.ts'
+import {
+  activeDiscoveryDestination, activeDiscoveryPointInCity, consultDiscoveryWord, discoveryPointPosition,
+  discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint, revealDiscoveryGloss, saveDiscoveryWord,
+  type DiscoveryDef,
+} from './core/descobertas.ts'
 import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
   revealOrderGloss, saveOrderWord, orderPointPosition, orderRewardFlags, type OrderDef,
@@ -29,6 +36,7 @@ import {
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { renderEvidenceCard, renderForecastCard } from './ui/missao.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
+import { createDiscoveryController, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { memoryStorage } from './ui/memoria.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
 
@@ -83,13 +91,16 @@ const view = createView(canvas, cityMap, city, currentOrderProps)
 const idle = newGame(city, cityMap, 'A1')
 
 let activeOrderVocab: { order: OrderDef; stage: 'clue' | 'counter' } | null = null
+let activeDiscoveryVocab: DiscoveryDef | null = null
 
 const vocabCtrl = createVocabController({
   container: document.querySelector('#vocab-painel') as HTMLElement,
   onPlayAudio: line => { playLine(line) },
   onRevealTranslation: req => {
     const g = ref.current!
-    if (activeOrderVocab && !req.retrospectivo) {
+    if (activeDiscoveryVocab && !req.retrospectivo) {
+      revealDiscoveryGloss(g, activeDiscoveryVocab)
+    } else if (activeOrderVocab && !req.retrospectivo) {
       revealOrderGloss(g, activeOrderVocab.order, activeOrderVocab.stage)
     } else {
       useGloss(g, req.challengeId, !req.retrospectivo)
@@ -98,14 +109,21 @@ const vocabCtrl = createVocabController({
   },
   onLookup: req => {
     const g = ref.current!
-    const e = activeOrderVocab
-      ? consultOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
-      : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo)
+    const e = activeDiscoveryVocab
+      ? consultDiscoveryWord(g, activeDiscoveryVocab, req.word, req.context, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
+      : activeOrderVocab
+        ? consultOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage, req.gloss !== 'ajuda', Boolean(req.retrospectivo))
+        : consultWord(g, req.word.de, req.fonte, req.context, req.challengeId, !req.retrospectivo)
     saveState(g)
     return e
   },
   onSave: req => {
     const g = ref.current!
+    if (activeDiscoveryVocab) {
+      const res = saveDiscoveryWord(g, activeDiscoveryVocab, req.word, req.context)
+      saveState(g)
+      return res
+    }
     if (activeOrderVocab) {
       const res = saveOrderWord(g, activeOrderVocab.order, req.lang, req.word, req.context, activeOrderVocab.stage)
       saveState(g)
@@ -118,14 +136,28 @@ const vocabCtrl = createVocabController({
   },
 })
 
-function openVocab(req: OpenVocabRequest & { order?: OrderDef; orderStage?: 'clue' | 'counter' }) {
+function openVocab(req: OpenVocabRequest & { order?: OrderDef; orderStage?: 'clue' | 'counter'; discovery?: DiscoveryDef }) {
   const g = ref.current
   if (!g) return
   activeOrderVocab = req.order ? { order: req.order, stage: req.orderStage ?? 'clue' } : null
+  activeDiscoveryVocab = req.discovery ?? null
   // Se a fala atual não foi gravada, procura somente entre clipes reais existentes.
   const audio = req.line && hasAudio(req.line) ? req.line
-    : (!req.order ? lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line : undefined)
+    : (!req.order && !req.discovery ? lookup(g.city, req.word.de, { level: g.state.level, manifestIds: availableVoiceIds() }).audio?.line : undefined)
   vocabCtrl.open({ ...req, line: audio, hasAudio: Boolean(audio && hasAudio(audio)) })
+}
+
+function collectAllEvidences() {
+  const g = ref.current
+  const seen = new Set<string>()
+  const out = []
+  for (const ev of [...(g?.state.evidence ?? []), ...Object.values(saved.progresso).flatMap(p => p.evidence)]) {
+    const k = `${ev.challengeId}|${ev.lang}|${ev.skill}|${ev.t}|${ev.detalhe ?? ''}`
+    if (seen.has(k)) continue
+    seen.add(k)
+    out.push(ev)
+  }
+  return out
 }
 
 const orderCtrl = createOrderController({
@@ -135,18 +167,29 @@ const orderCtrl = createOrderController({
   cityNames,
   isMuted: () => muted,
   availableAudioIds: availableVoiceIds,
-  getAllEvidences: () => {
+  getAllEvidences: collectAllEvidences,
+  onPersist: () => saveState(ref.current),
+  onWalkTo: point => {
     const g = ref.current
-    const seen = new Set<string>()
-    const out = []
-    for (const ev of [...(g?.state.evidence ?? []), ...Object.values(saved.progresso).flatMap(p => p.evidence)]) {
-      const k = `${ev.challengeId}|${ev.lang}|${ev.skill}|${ev.t}|${ev.detalhe ?? ''}`
-      if (seen.has(k)) continue
-      seen.add(k)
-      out.push(ev)
-    }
-    return out
+    if (g && g.state.phase === 'explorar') walkTo(g, point)
   },
+  onWalkToStation: () => {
+    const g = ref.current
+    const st = g?.map.stations?.[0]
+    if (g && st && g.state.phase === 'explorar') walkTo(g, st.at)
+  },
+  onOpenVocab: openVocab,
+  onOpen: () => stopAudio(),
+})
+
+const discoveryCtrl = createDiscoveryController({
+  container: document.querySelector('#descoberta') as HTMLElement,
+  discoveries: DISCOVERIES,
+  getGame: () => ref.current,
+  cityNames,
+  isMuted: () => muted,
+  availableAudioIds: availableVoiceIds,
+  getAllEvidences: collectAllEvidences,
   onPersist: () => saveState(ref.current),
   onWalkTo: point => {
     const g = ref.current
@@ -193,6 +236,12 @@ function showForecast(challengeId?: string) {
     currentCityId: g.city.id,
     cityNames,
   })
+  const discoveriesHtml = renderDiscoveriesListHtml({
+    discoveries: DISCOVERIES,
+    progressMap: g.state.discoveries,
+    currentCityId: g.city.id,
+    cityNames,
+  })
 
   const el = document.querySelector('#missao') as HTMLElement
   el.innerHTML = renderForecastCard({
@@ -207,10 +256,43 @@ function showForecast(challengeId?: string) {
     cityName: g.city.name,
     destinations: cityDestinations(g.city.id),
     ordersHtml,
+    discoveriesHtml,
   })
   el.hidden = false
 
   wireVocabTargetsIn(el, g, ch.id, Boolean(ch.contexto.fimFlags?.some(f => g.state.flags.includes(f))))
+  el.querySelectorAll<HTMLButtonElement>('[data-discovery-list-action="station"]').forEach(b => {
+    b.onclick = () => {
+      el.hidden = true
+      const st = g.map.stations?.[0]
+      if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+    }
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-discovery-list-action="walk"]').forEach(b => {
+    b.onclick = () => {
+      const def = DISCOVERIES.find(d => d.id === b.dataset.discovery)
+      if (!def) return
+      const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
+      el.hidden = true
+      if (pt && g.state.phase === 'explorar') {
+        walkTo(g, pt.target ? pt.target.at : discoveryPointPosition(pt.point, g.city, g.map))
+      }
+    }
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-discovery-list-action="open"]').forEach(b => {
+    b.onclick = () => {
+      const def = DISCOVERIES.find(d => d.id === b.dataset.discovery)
+      if (!def) return
+      const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
+      el.hidden = true
+      if (pt?.mode === 'arrival' && pt.target) {
+        if (dist(g.state.player, pt.target.at) <= TALK_RADIUS) discoveryCtrl.openArrival(def, pt.target)
+        else discoveryCtrl.openDiscovery(def, def.sourcePoint, 'discovered-wait-arrival')
+      } else {
+        discoveryCtrl.openDiscovery(def, pt?.point, pt?.mode)
+      }
+    }
+  })
   el.querySelectorAll<HTMLButtonElement>('[data-order-list-action="station"]').forEach(b => {
     b.onclick = () => {
       el.hidden = true
@@ -310,16 +392,30 @@ const hud = createHud(ref, persist, {
   onNewVisit: g => startNewVisit(g.state.level),
   orders: ORDERS,
   onOpenOrder: match => orderCtrl.openOrder(match.order, match.point, match.mode),
+  discoveries: DISCOVERIES,
+  onOpenDiscovery: match => {
+    if ('target' in match) discoveryCtrl.openArrival(match.discovery, match.target)
+    else discoveryCtrl.openDiscovery(match.discovery, match.point, match.mode)
+  },
 })
+
+const currentDiscoveryPoints = DISCOVERIES
+  .filter(d => d.sourcePoint.cityId === cityId)
+  .map(d => discoveryPointPosition(d.sourcePoint, city, cityMap))
 
 const minimap = createMinimap(
   document.querySelector('#minimapa') as HTMLCanvasElement,
   () => overlayOpen() ? null : ref.current,
   () => view.movement(0, 1),
   currentOrderProps.map(p => p.renderAt),
+  currentDiscoveryPoints,
+  g => DISCOVERIES.flatMap(d => {
+    const dest = activeDiscoveryDestination(d, g.state.discoveries[d.id])
+    return dest && dest.cityId === g.city.id ? [dest.target.at] : []
+  }),
 )
 const keys = new Set<string>()
-const overlayOpen = () => vocabCtrl.isOpen() || orderCtrl.isOpen() || ['#missao', '#ficha', '#fim', '#encomenda'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+const overlayOpen = () => vocabCtrl.isOpen() || orderCtrl.isOpen() || discoveryCtrl.isOpen() || ['#missao', '#ficha', '#fim', '#encomenda', '#descoberta'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
 
@@ -355,6 +451,7 @@ function startNewVisit(level: Level) {
   choiceReasons.clear()
   vocabCtrl.close()
   orderCtrl.close()
+  discoveryCtrl.close()
   keys.clear()
   ;(document.querySelector('#missao') as HTMLElement).hidden = true
   ;(document.querySelector('#fim') as HTMLElement).hidden = true
@@ -384,12 +481,16 @@ function start(level: Level) {
       progress,
       progresso: bot ? undefined : saved.progresso,
       orders: bot ? undefined : saved.orders,
+      discoveries: bot ? undefined : saved.discoveries,
       now: Date.now(),
     },
     rpg,
   )
   const flags = ref.current.state.flags
   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
+    if (!flags.includes(flag)) flags.push(flag)
+  }
+  for (const flag of discoveryRewardFlags(DISCOVERIES, ref.current.state.discoveries, cityId)) {
     if (!flags.includes(flag)) flags.push(flag)
   }
   hud.syncInitialChallenges(ref.current)
@@ -435,6 +536,7 @@ addEventListener('keydown', e => {
     stopAudio()
     vocabCtrl.close()
     orderCtrl.close()
+    discoveryCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
     ;(document.querySelector('#ficha') as HTMLElement).hidden = true
     keys.clear()
@@ -447,7 +549,17 @@ addEventListener('keydown', e => {
   if ((e.key === ' ' || e.key.toLowerCase() === 'e') && ref.current) {
     if (!grab(ref.current) && ref.current.state.phase === 'explorar') {
       const match = nearbyOrderPoint(ref.current, ORDERS)
-      if (match) orderCtrl.openOrder(match.order, match.point, match.mode)
+      if (match) {
+        orderCtrl.openOrder(match.order, match.point, match.mode)
+      } else {
+        const arrival = nearbyDiscoveryArrival(ref.current, DISCOVERIES)
+        if (arrival) {
+          discoveryCtrl.openArrival(arrival.discovery, arrival.target)
+        } else {
+          const disc = nearbyDiscoveryPoint(ref.current, DISCOVERIES)
+          if (disc) discoveryCtrl.openDiscovery(disc.discovery, disc.point, disc.mode)
+        }
+      }
     }
   }
 })
@@ -507,7 +619,7 @@ function frame(now: number) {
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)
-    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen())
+    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen(), DISCOVERIES)
     const nEv = g.state.events.length
     toasts(g)
     if (window.__fb.frames % 3 === 0) minimap(g)
