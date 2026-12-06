@@ -294,6 +294,7 @@
         ]
       },
       "theo_oi": {
+        "rewardOnly": true,
         "lines": [
           { "who": "theo", "de": "Salut ! J’aime jouer de l’accordéon près de la rivière l’Ill.", "pt": "Oi! Eu gosto de tocar acordeão perto do rio l’Ill." },
           { "who": "theo", "de": "Tu veux une chanson calme ou une musique joyeuse ?", "pt": "Você quer uma canção calma ou uma música alegre?" }
@@ -337,6 +338,7 @@
         ]
       },
       "theo_bis": {
+        "rewardOnly": true,
         "lines": [
           { "who": "theo", "de": "Voilà une valse douce au bord de la rivière !", "pt": "Aqui vai uma valsa suave à beira do rio!", "if": "theo:estilo-valsa" },
           { "who": "theo", "de": "Et voilà une chanson joyeuse pour danser sur la place !", "pt": "E aqui vai uma canção alegre para dançar na praça!", "if": "theo:estilo-alegre" },
@@ -367,7 +369,8 @@
             "effect": "fechar",
             "consequences": {
               "completeStorylet": "theo-encontro",
-              "affinityDelta": 1
+              "affinityDelta": 1,
+              "clues": ["pista:freiburg-musica-alsacia"]
             }
           },
           {
@@ -444,6 +447,7 @@
         ]
       },
       "theo_retorno": {
+        "rewardOnly": true,
         "lines": [
           {
             "who": "theo",
@@ -693,6 +697,7 @@
         ]
       },
       "theo_oi": {
+        "rewardOnly": true,
         "lines": [
           { "who": "theo", "de": "Bonjour ! Je joue de l’accordéon ici, au bord de la rivière l’Ill.", "pt": "Bom dia! Eu toco acordeão aqui, à beira do rio l’Ill." },
           { "who": "theo", "de": "Vous préférez écouter une valse calme ou un air joyeux d’Alsace ?", "pt": "Você prefere ouvir uma valsa calma ou uma melodia alegre da Alsácia?" }
@@ -736,6 +741,7 @@
         ]
       },
       "theo_bis": {
+        "rewardOnly": true,
         "lines": [
           { "who": "theo", "de": "Cette valse lente rappelle le courant tranquille de l’Ill.", "pt": "Esta valsa lenta lembra a correnteza tranquila do l’Ill.", "if": "theo:estilo-valsa" },
           { "who": "theo", "de": "Cet air joyeux réveille tout le quartier jusqu’à la cathédrale !", "pt": "Essa melodia alegre acorda o bairro inteiro até a catedral!", "if": "theo:estilo-alegre" },
@@ -766,7 +772,8 @@
             "effect": "fechar",
             "consequences": {
               "completeStorylet": "theo-encontro",
-              "affinityDelta": 1
+              "affinityDelta": 1,
+              "clues": ["pista:freiburg-musica-alsacia"]
             }
           },
           {
@@ -843,6 +850,7 @@
         ]
       },
       "theo_retorno": {
+        "rewardOnly": true,
         "lines": [
           {
             "who": "theo",
@@ -1092,6 +1100,7 @@
         ]
       },
       "theo_oi": {
+        "rewardOnly": true,
         "lines": [
           { "who": "theo", "de": "Bonjour ! Je m’installe souvent près du quai de l’Ill avec mon accordéon pour faire vivre les airs d’Alsace.", "pt": "Bom dia! Costumo me instalar perto do cais do l’Ill com meu acordeão para manter vivas as melodias da Alsácia." },
           { "who": "theo", "de": "Si je vous dédie un morceau, vous penchez plutôt pour une valse mélancolique ou pour une chanson populaire pleine d’entrain ?", "pt": "Se eu dedicar uma peça a você, prefere uma valsa melancólica ou uma canção popular cheia de animação?" }
@@ -1135,6 +1144,7 @@
         ]
       },
       "theo_bis": {
+        "rewardOnly": true,
         "lines": [
           { "who": "theo", "de": "Vous voyez comme cette valse ralentit le rythme de toute la place ?", "pt": "Viu como essa valsa desacelera o ritmo de toda a praça?", "if": "theo:estilo-valsa" },
           { "who": "theo", "de": "Avec un tempo pareil, même les passants près de la cathédrale battent la mesure !", "pt": "Com um andamento desses, até os passantes perto da catedral marcam o compasso!", "if": "theo:estilo-alegre" },
@@ -1165,7 +1175,8 @@
             "effect": "fechar",
             "consequences": {
               "completeStorylet": "theo-encontro",
-              "affinityDelta": 1
+              "affinityDelta": 1,
+              "clues": ["pista:freiburg-musica-alsacia"]
             }
           },
           {
@@ -1242,6 +1253,7 @@
         ]
       },
       "theo_retorno": {
+        "rewardOnly": true,
         "lines": [
           {
             "who": "theo",

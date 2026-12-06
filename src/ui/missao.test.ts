@@ -200,6 +200,21 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () 
     expect(html).toContain('Ir até Théo')
     expect(html).not.toContain('disabled')
   })
+
+  it('o bis aparece como ponto de exploração próprio, não como segundo Théo, e tem previsão/rota nos filtros', () => {
+    const g = newGame(strasbourg, strasbourgMapa, 'A2', { freeExplore: true }, rpg)
+    const all = renderCityBoardHtml({ game: g })
+    expect(all.match(/<article[^>]*data-npc="theo"/g)).toHaveLength(1)
+    expect(all.match(/<article[^>]*data-spot="estojo-ill"/g)).toHaveLength(1)
+    expect(all).toContain('data-board-preview="strasbourg-theo-bis"')
+    expect(all).toContain('data-board-goto="estojo-ill"')
+    expect(renderCityBoardHtml({ game: g, filterMode: 'interesse', filterValue: 'musica-ill' })).toContain('data-spot="estojo-ill"')
+    expect(renderCityBoardHtml({ game: g, filterMode: 'npc', filterValue: 'theo' })).toContain('data-spot="estojo-ill"')
+    expect(renderCityBoardHtml({ game: g, filterMode: 'npc', filterValue: 'henri' })).not.toContain('data-spot="estojo-ill"')
+    expect(focusNpc(g, 'estojo-ill')).toEqual(strasbourg.spots![0].at)
+    for (let i = 0; i < 3600 && g.state.phase === 'explorar'; i++) step(g, 1 / 30)
+    expect(g.state.talking).toBe('estojo-ill')
+  })
 })
 
 it('desafio concluído oferece Ver evidências e ir para a próxima missão pendente (sem reempurrar o barco)', () => {

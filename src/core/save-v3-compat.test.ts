@@ -510,3 +510,44 @@ describe('runBot na escala humana (1,45 m/s andar / 4,5 m/s perseguição)', () 
     }
   })
 })
+
+it('saveV já grava a reconciliação de world/progresso e guardas de Théo repartidas, sem depender de nova migração', () => {
+  const mem = loadSavedMemory(null, 1000)
+  const split = {
+    ...mem,
+    progresso: {
+      strasbourg: {
+        flags: ['theo:ouviu', 'theo:bis-recompensado'],
+        boat: 'antes' as const, evidence: [], savedByChallenge: {}, choiceReasons: {},
+      },
+    },
+    world: {
+      ' Freiburg ': {
+        flags: ['devolvido', 'pista:strasbourg-livro'], completedStorylets: ['lena-barco'], npcMemory: {},
+      },
+      ' Strasbourg ': {
+        flags: ['theo:estilo-alegre', 'theo:bis-tocou-alegre', 'theo:bis-repetir', 'theo:dedicatoria:roux'],
+        completedStorylets: ['theo-encontro'], npcMemory: {},
+        challengeAssists: { 'strasbourg-theo-bis': ['painel' as const] },
+      },
+    },
+  }
+  const raw = saveV(split)
+  const disk = JSON.parse(raw)
+  expect(disk.progresso.freiburg).toMatchObject({ boat: 'devolvido', flags: expect.arrayContaining(['devolvido', 'pista:strasbourg-livro']) })
+  expect(disk.progresso.strasbourg.flags).toEqual(expect.arrayContaining([
+    'theo', 'theo:ouviu', 'theo:estreia-recompensada', 'theo:bis-concluido', 'theo:bis-recompensado',
+    'theo:estilo-alegre', 'theo:bis-tocou-alegre', 'theo:bis-repetir', 'theo:dedicatoria:roux',
+  ]))
+  expect(disk.progresso.strasbourg.challengeAssists).toEqual({ 'strasbourg-theo-bis': ['painel'] })
+  expect(disk.progresso.strasbourg.evidence).toEqual([])
+  expect(disk.profile).toEqual({})
+  expect(disk.hero).toBeUndefined()
+  const restored = loadSavedMemory(raw, 1000)
+  expect(restored).toEqual(disk)
+  const { content, map } = world.cities.strasbourg
+  const g = newGame(content, map, 'A1', { ...restored, freeExplore: true }, rpg)
+  expect(resolveNpcNode(g.state, g.city, 'theo')).toBe('theo_retorno')
+  expect(g.state.hero.xp).toBe(0)
+  expect(g.state.evidence).toEqual([])
+})

@@ -19,7 +19,7 @@ Princípios **#1, #2 e #12** (raiz: [`docs/constituicao.md`](../constituicao.md)
   - pelo menos uma saída alcançável sem skill obrigatória (`ok && !info && !skill` incondicional ou par complementar `flag` + `!flag`, levando a encerramento sem ciclo fechado);
   - reformulação amigável (`reply` não vazio) em toda escolha `ok: false`;
   - flags usadas em `if` sempre com produtor potencialmente alcançável (sem condição órfã).
-- Rotas alternativas, dicas graduais, diário ligado a pistas/pessoas/locais (pendente), save versionado e tolerância a rede intermitente.
+- Rotas alternativas, dicas graduais, diário ligado a pistas/pessoas/locais, save versionado e tolerância a rede intermitente.
 
 ## Verificação
 - Executável em `npm run validar`: [`src/core/validar-conteudo.ts`](../../src/core/validar-conteudo.ts).

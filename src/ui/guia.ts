@@ -322,6 +322,7 @@ export interface GuideControllerOptions {
   onDiaryChange: (next: DiaryStore, added?: DiaryEntryInput) => void
   onNavigate?: (target: NavigateTarget) => void
   onAskResult?: (result: GuideAnswer) => void
+  onOpen?: () => void
   now?: () => number
 }
 
@@ -460,6 +461,7 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
   }
 
   function open(nextTab?: GuideTab) {
+    opts.onOpen?.()
     if (nextTab) tab = nextTab
     openState = true
     render()

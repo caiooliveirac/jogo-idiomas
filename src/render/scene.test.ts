@@ -5,9 +5,10 @@ import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { cityOrderProps } from '../core/encomendas.ts'
+import { casario } from '../core/casario.ts'
 import { person } from './person.ts'
 import { facade } from './facade.ts'
-import { accordionCase, accordionCasePositions, estimateSceneStats } from './scene.ts'
+import { accordionCase, accordionCasePositions, estimateSceneStats, visibleMeshCount } from './scene.ts'
 
 it('estimativa conta meshes, não janelas instanciadas; inclui personagens articulados, móveis, mosaicos, canais e estojo', () => {
   const { content, map } = world.cities.freiburg
@@ -34,10 +35,37 @@ it('estimativa conta meshes, não janelas instanciadas; inclui personagens artic
     expect(estimateSceneStats({ ...bare, boxes: [box] }, city).meshCount - base).toBe(2 + count(group))
   }
   expect(estimateSceneStats({ ...bare, mosaicos: map.mosaicos }, city).meshCount - base).toBe(map.mosaicos?.length ?? 0)
+  expect(estimateSceneStats({ ...bare, water: [{ x: 0, z: 0 }, { x: 0, z: 4 }] }, city).meshCount - base).toBe(4)
+  // Canal da Fischerau: leito + 60 seixos + água + duas muretas + corrimão + 11 postes.
+  expect(estimateSceneStats({ ...bare, canais: [{ x: 0, z: 0, w: 2, d: 12 }] }, city).meshCount - base).toBe(76)
   expect(estimateSceneStats({ ...bare, props: [{ x: 12.5, z: 19.6, kind: 'estojo' }] }, city).meshCount - base)
     .toBe(count(accordionCase(12.5, 19.6)))
   const props = cityOrderProps(ORDERS, content, map)
   expect(estimateSceneStats(map, content, props).meshCount).toBeGreaterThan(estimateSceneStats(map, content).meshCount)
+  const planned = estimateSceneStats(map, content, props)
+  expect(planned.meshScope).toBe('fallback')
+  expect(planned.npcCount).toBe(10)
+  expect(planned.environmentModels).toEqual({ marcos: 12, casas: casario(map).length, enfeites: map.enfeites!.length })
+  expect(planned.environmentModels.casas).toBeGreaterThan(18)
+  expect(planned.environmentModels.enfeites).toBeGreaterThan(5)
+  expect(estimateSceneStats(strasbourgMapa, strasbourg).npcCount).toBe(4)
+})
+
+it('stats visíveis excluem grupos substituídos por GLBs e contam uma instância de InstancedMesh', () => {
+  const scene = new THREE.Group()
+  const fallback = new THREE.Group()
+  const geometry = new THREE.BoxGeometry(1, 1, 1), mat = new THREE.MeshBasicMaterial()
+  fallback.add(new THREE.Mesh(geometry, mat), new THREE.Mesh(geometry, mat))
+  scene.add(fallback, new THREE.InstancedMesh(geometry, mat, 18))
+  expect(visibleMeshCount(scene)).toBe(3)
+  fallback.visible = false
+  const loaded = new THREE.Group()
+  loaded.add(new THREE.Mesh(geometry, mat))
+  scene.add(loaded)
+  expect(visibleMeshCount(scene)).toBe(2)
+  loaded.children[0].visible = false
+  expect(visibleMeshCount(scene)).toBe(1)
+  geometry.dispose(); mat.dispose()
 })
 
 it('instancia um único estojo mesmo com prop e spot e não sobrepõe fachadas, Ill ou balcão', () => {

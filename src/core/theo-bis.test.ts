@@ -13,6 +13,9 @@ import { chooseOption, inspectOption, startOrder } from './encomendas.ts'
 import {
   choose,
   hint,
+  leaveConversation,
+  setNpcFocus,
+  triggerProfessionAction,
   newGame,
   npcPos,
   objectivePos,
@@ -51,6 +54,9 @@ function openFromMem(mem: SavedState, level: Level, now = 10_000): Game {
       progress: mem.progresso.strasbourg,
       progresso: mem.progresso,
       orders: mem.orders,
+      world: mem.world,
+      diary: mem.diary,
+      freeExplore: true,
       now,
     },
     rpg,
@@ -722,7 +728,9 @@ describe('Auditoria #65 — interrupções, recompensas e round-trip', () => {
     expect(roundTrip.diary).toEqual(diary)
     expect(roundTrip.world?.strasbourg?.attemptedNodes).toEqual(worldCity.attemptedNodes)
     expect(roundTrip.world?.strasbourg?.npcMemory).toEqual(worldCity.npcMemory)
-    expect(roundTrip.world?.strasbourg?.challengeAssists).toEqual(worldCity.challengeAssists)
+    expect(roundTrip.world?.strasbourg?.challengeAssists).toEqual({
+      ...worldCity.challengeAssists, 'strasbourg-theo-bis': ['escolha-guiada'],
+    })
     expect(roundTrip.world?.strasbourg?.flags.filter(f => f.startsWith('theo:estilo-'))).toEqual(['theo:estilo-valsa'])
     assertNoListeningEvidence(g)
   })
@@ -782,6 +790,9 @@ describe('Coexistência #48 + #47 + #46 — save v3 unificado (Théo, encomendas
         progress: mem.progresso.freiburg,
         progresso: mem.progresso,
         orders: mem.orders,
+        world: mem.world,
+        diary: mem.diary,
+        freeExplore: true,
         now: 11_000,
       },
       rpg,
@@ -915,4 +926,141 @@ describe('Coexistência #48 + #47 + #46 — save v3 unificado (Théo, encomendas
     expect(g2.state.hero.xp).toBe(xpAfterSpotDebut)
     expect(g2.state.hero.collection.filter(id => id === 'cancao-alsacia')).toHaveLength(1)
   })
+})
+
+// Regressão #115: simula a sessão humana (world + progresso + diário + encomendas),
+// inclusive a troca de cidade, caminhadas direcionadas e o mesmo NPC acessado por duas entradas.
+describe('coexistência #21/#47/#48 em sessão humana e save v3', () => {
+  const arrive = (g: Game, id: string) => {
+    setNpcFocus(g, id, true)
+    for (let i = 0; i < 3600 && g.state.phase === 'explorar'; i++) step(g, 1 / 30)
+    expect(g.state.phase, id).toBe('dialogo')
+    expect(g.state.talking).toBe(id)
+  }
+
+  for (const level of LEVELS) for (const style of ['valsa', 'alegre'] as const) for (const first of ['theo', 'estojo-ill'] as const) {
+    it(`${level}: ${first} primeiro / ${style}, save e nova visita preservam memória única, pista, profissão e encomendas`, () => {
+      const mem = loadSavedMemory(null, 1000)
+      // Resgate já concluído em Freiburg e duas encomendas vivas, com dados de profissão.
+      const gf = newGame(freiburg, freiburgMapa, level, { freeExplore: true, now: 1000 }, rpg)
+      gf.state.flags.push('devolvido', 'amiga')
+      gf.state.boat = 'devolvido'
+      gf.state.completedStorylets.push('lena-barco')
+      arrive(gf, 'opa')
+      const craft = triggerProfessionAction(gf, 'opa-fabricar-vela', 'opa')
+      expect(craft.ok).toBe(true)
+      expect(gf.state.hero.items['vela-madeira']).toBe(1)
+      leaveConversation(gf)
+      for (const order of ORDERS) expect(startOrder(gf, order).newlyStarted).toBe(true)
+      captureMemory(mem, gf)
+      let g = openFromMem(loadSavedMemory(serializeSavedMemory(mem), 2000), level, 2000)
+
+      // Não teletransporta a interação: cada ponto é percorrido por setNpcFocus/step.
+      arrive(g, first)
+      expect(g.state.node).toBe(first === 'theo' ? 'theo_oi' : 'theo_estreia')
+      pickByFlag(g, `theo:estilo-${style}`)
+      pickByFlag(g, 'theo:ouviu')
+      const afterDebut = structuredClone(g.state.hero)
+      const memory = structuredClone(g.state.npcMemory.theo)
+      expect(memory).toMatchObject({ affinity: 1, interactions: 1, completed: ['theo-encontro'], clues: ['pista:freiburg-musica-alsacia'] })
+      expect(Object.keys(g.state.npcMemory)).toEqual(['theo'])
+      expect(g.state.completedStorylets).toEqual(['theo-encontro'])
+      expect(g.state.flags).toEqual(expect.arrayContaining(['theo', 'theo:ouviu', 'theo:estreia-recompensada', 'pista:freiburg-musica-alsacia']))
+      expect(g.state.flags.filter(f => f.startsWith('theo:estilo-'))).toEqual([`theo:estilo-${style}`])
+      expect(afterDebut.collection.filter(i => i === 'cancao-alsacia')).toHaveLength(1)
+      expect(afterDebut.friends['Théo']).toBe(1)
+      expect(getItemProvenance(afterDebut, 'cancao-alsacia')).toHaveLength(1)
+      expect(g.state.diary.entries.filter(e => e.id === 'pista:freiburg-musica-alsacia')).toHaveLength(1)
+      assertNoListeningEvidence(g)
+
+      // Alterna entrada depois de salvar: a estreia não é uma segunda aventura.
+      captureMemory(mem, g)
+      let current = loadSavedMemory(serializeSavedMemory(mem), 3000)
+      g = openFromMem(current, level, 3000)
+      if (first === 'estojo-ill') {
+        arrive(g, 'theo')
+        expect(g.state.node).toBe('theo_retorno')
+        expect(shownFrench(g)).toMatch(style === 'valsa' ? /valse/i : /joyeu/i)
+        choose(g, visibleChoices(g).find(c => c.effect === 'fechar')!)
+        expect(g.state.hero).toEqual(afterDebut)
+      }
+      arrive(g, 'estojo-ill')
+      expect(g.state.node).toBe('theo_bis_retorno')
+      expect(visibleMotifs(g)[0].id).toBe(style)
+      expect(g.state.hero).toEqual(afterDebut)
+      expect(g.state.npcMemory.theo).toEqual(memory)
+
+      // Interrupção sem reload: trocar repetição por surpresa não deixa duas músicas/dedicatórias.
+      pickByFlag(g, 'theo:bis-repetir')
+      leaveConversation(g)
+      arrive(g, 'theo')
+      expect(g.state.node).toBe('theo_retorno')
+      choose(g, visibleChoices(g).find(c => c.effect === 'fechar')!)
+      arrive(g, 'estojo-ill')
+      pickByFlag(g, 'theo:bis-surpreender')
+      expect(visibleMotifs(g).map(m => m.id)).toEqual([style === 'valsa' ? 'alegre' : 'valsa'])
+      expect(g.state.flags).not.toContain('theo:bis-repetir')
+      expect(g.state.flags.filter(f => f.startsWith('theo:bis-tocou-'))).toHaveLength(1)
+      pickByFlag(g, 'theo:dedicatoria:roux')
+      expect(g.state.hero.items['dedicatoria-ill']).toBe(1)
+      expect(g.state.hero.collection.filter(i => i === 'cancao-alsacia')).toHaveLength(1)
+      expect(g.state.hero.friends['Théo']).toBe(2)
+      const expectedXp = structuredClone(afterDebut)
+      applyReward(expectedXp, { xp: 15 }, rpg)
+      expect([g.state.hero.level, g.state.hero.xp]).toEqual([expectedXp.level, expectedXp.xp])
+      expect(getItemProvenance(g.state.hero, 'dedicatoria-ill')).toHaveLength(1)
+
+      captureMemory(current, g)
+      current = loadSavedMemory(serializeSavedMemory(current), 4000)
+      const snapshot = structuredClone(current)
+      expect(loadSavedMemory(serializeSavedMemory(current), 4000)).toEqual(snapshot)
+      expect(current.v).toBe(3)
+      expect(current.world!.strasbourg.npcMemory.theo).toEqual(memory)
+      expect(current.progresso.freiburg.flags).toContain('devolvido')
+      expect(current.orders).toEqual(mem.orders)
+      expect(current.hero!.itemProvenance!['vela-madeira']).toEqual(mem.hero!.itemProvenance!['vela-madeira'])
+      expect(current.diary!.entries).toEqual(g.state.diary.entries)
+      const reset = resetCityVisit(current, 'strasbourg')
+      expect(reset.orders).toEqual(current.orders)
+      expect(reset.diary).toEqual(current.diary)
+      expect(reset.world!.strasbourg.npcMemory).toEqual(current.world!.strasbourg.npcMemory)
+      expect(reset.world!.strasbourg.attemptedNodes).toEqual(current.world!.strasbourg.attemptedNodes)
+      expect(reset.progresso.strasbourg.flags.filter(f => f.startsWith('theo:') || f.startsWith('pista:')).sort())
+        .toEqual(current.progresso.strasbourg.flags.filter(f => f.startsWith('theo:') || f.startsWith('pista:')).sort())
+      g = openFromMem(loadSavedMemory(serializeSavedMemory(reset), 5000), level, 5000)
+      arrive(g, 'theo')
+      choose(g, visibleChoices(g).find(c => c.effect === 'fechar')!)
+      arrive(g, 'estojo-ill')
+      expect(g.state.node).toBe('theo_pos_bis')
+      choose(g, visibleChoices(g).find(c => c.effect === 'fechar')!)
+      expect(g.state.hero).toEqual(snapshot.hero)
+      assertNoListeningEvidence(g)
+      // Voltar por viagem/reload, não "nova visita" voluntária, conserva o resgate #18.
+      captureMemory(reset, g)
+      const back = newGame(freiburg, freiburgMapa, level, { ...loadSavedMemory(serializeSavedMemory(reset), 6000), freeExplore: true }, rpg)
+      expect(back.state.boat).toBe('devolvido')
+      expect(back.state.boats).toEqual([])
+      expect(back.state.flags).toContain('pista:freiburg-musica-alsacia')
+    })
+  }
+})
+
+it('interromper a estreia no NPC não remunera a escolha de estilo repetida; o estojo retoma a preferência final', () => {
+  const g = newGame(strasbourg, strasbourgMapa, 'B1', { freeExplore: true }, rpg)
+  const initialHero = structuredClone(g.state.hero)
+  for (const style of ['valsa', 'alegre', 'valsa', 'alegre']) {
+    setNpcFocus(g, 'theo', true)
+    for (let i = 0; i < 3600 && g.state.phase === 'explorar'; i++) step(g, 1 / 30)
+    expect(g.state.node).toBe('theo_oi')
+    pickByFlag(g, `theo:estilo-${style}`)
+    expect(g.state.hero).toEqual(initialHero)
+    leaveConversation(g)
+  }
+  approachSpot(g)
+  expect(g.state.node).toBe('theo_estreia_som')
+  expect(visibleMotifs(g).map(m => m.id)).toEqual(['alegre'])
+  pickByFlag(g, 'theo:ouviu')
+  expect(g.state.hero.xp).toBe(initialHero.xp + 10)
+  expect(g.state.hero.friends['Théo']).toBe(1)
+  assertNoListeningEvidence(g)
 })

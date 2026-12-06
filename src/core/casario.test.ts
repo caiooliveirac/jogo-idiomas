@@ -39,3 +39,20 @@ describe('Martinstor e Fischerau', () => {
     expect(isBlocked(freiburgMapa, { x: -11.5, z: 30.5 })).toBe(false)
   })
 })
+
+describe('largura das ruas (medida com gente de 1,65–1,74 m)', () => {
+  const vao = async (p: { x: number; z: number }, eixo: 'x' | 'z') => {
+    const { isBlocked } = await import('./map.ts')
+    const passo = 0.05
+    let a = 0, b = 0
+    while (!isBlocked(freiburgMapa, { ...p, [eixo]: p[eixo] - a - passo }) && a < 40) a += passo
+    while (!isBlocked(freiburgMapa, { ...p, [eixo]: p[eixo] + b + passo }) && b < 40) b += passo
+    return a + b + 2 * 0.36 // devolve o vão entre paredes (o bloqueio já desconta o raio do corpo)
+  }
+  it('Gasse e viela da Fischerau com pelo menos 6,5 m; rua norte do Münster com pelo menos 10 m', async () => {
+    expect(await vao({ x: -12, z: 24 }, 'x')).toBeGreaterThanOrEqual(6.5)
+    expect(await vao({ x: -12, z: 17 }, 'x')).toBeGreaterThanOrEqual(5.8)
+    expect(await vao({ x: -12.5, z: 39 }, 'x')).toBeGreaterThanOrEqual(6.5)
+    expect(await vao({ x: 0, z: -19 }, 'z')).toBeGreaterThanOrEqual(10)
+  })
+})

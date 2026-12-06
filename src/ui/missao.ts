@@ -170,15 +170,22 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
   const langName = langDisplayName(g.city.lang)
   const labelMap: Record<string, string> = { ...INTEREST_PT }
   for (const item of all) Object.assign(labelMap, item.interestLabels)
+  const spots = (g.city.spots ?? []).map(sp => {
+    const challenge = g.city.challenges?.find(c => c.contexto.npc === sp.id)
+    const interest = challenge?.interesse?.id.replace(/^interesse:/, '')
+    if (interest && challenge?.interesse) labelMap[interest] = challenge.interesse.titulo
+    const skills: Partial<Record<LangSkill, number>> = challenge ? challengeForecast(challenge, g.state.level).porSkill : {}
+    return { sp, challenge, interest, skills }
+  })
 
   const subFilterChips = (() => {
     if (filterMode === 'interesse') {
-      const interests = [...new Set(all.flatMap(x => x.interests))]
+      const interests = [...new Set([...all.flatMap(x => x.interests), ...spots.flatMap(x => x.interest ? [x.interest] : [])])]
       return `<div class="quadro-subfiltros" role="group" aria-label="Filtrar por interesse">${interests.map(id =>
         `<button type="button" class="quadro-chip alvo-toque${filterValue === id ? ' on' : ''}" data-board-value="${esc(id)}" aria-pressed="${filterValue === id}">${esc(labelMap[id] ?? id)}</button>`).join('')}</div>`
     }
     if (filterMode === 'habilidade') {
-      const skills = LANG_SKILLS.filter(sk => all.some(x => x.skills.includes(sk)))
+      const skills = LANG_SKILLS.filter(sk => all.some(x => x.skills.includes(sk)) || spots.some(x => (x.skills[sk] ?? 0) > 0))
       return `<div class="quadro-subfiltros" role="group" aria-label="Filtrar por habilidade">${skills.map(sk =>
         `<button type="button" class="quadro-chip alvo-toque${filterValue === sk ? ' on' : ''}" data-board-value="${esc(sk)}" aria-pressed="${filterValue === sk}">${esc(SKILL_SHORT[sk])}</button>`).join('')}</div>`
     }
@@ -221,6 +228,24 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     </article>`
   }).join('')
 
+  // Uma entrada de exploração, não um segundo morador: permite encontrar o
+  // bis mesmo na exploração livre (sem objetivo dirigido pelo motor).
+  const spotCards = spots.filter(({ sp, interest, skills }) => !filterValue || filterMode === 'todos' ||
+    (filterMode === 'npc' && sp.speaker === filterValue) ||
+    (filterMode === 'interesse' && interest === filterValue) ||
+    (filterMode === 'habilidade' && (skills[filterValue as LangSkill] ?? 0) > 0),
+  ).map(({ sp, challenge }) => {
+    const done = sp.doneFlag && g.state.flags.includes(sp.doneFlag)
+    return `<article class="quadro-opcao" data-spot="${esc(sp.id)}">
+      <h3>${esc(challenge?.titulo ?? sp.label)}</h3>
+      <p class="quadro-npc-meta">Ponto de exploração · ${esc(sp.label)} · ${done ? 'Concluído' : 'Disponível'}</p>
+      <div class="quadro-acoes">
+        <button type="button" class="missao-ir alvo-toque" data-board-goto="${esc(sp.id)}">Ir até ${esc(sp.label)}</button>
+        ${challenge ? `<button type="button" class="missao-sec alvo-toque" data-board-preview="${esc(challenge.id)}">Ver previsão</button>` : ''}
+      </div>
+    </article>`
+  }).join('')
+
   return `<div class="card quadro-card" role="dialog" aria-modal="false" aria-label="${esc(`Quadro da Cidade: ${g.city.name}`)}">
     <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar quadro da cidade">✕</button>
     <p class="missao-kicker">Quadro da Cidade · escolha livre em ${esc(langName)} (${esc(g.state.level)})</p>
@@ -233,7 +258,8 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
       <button type="button" class="quadro-chip alvo-toque${filterMode === 'npc' ? ' on' : ''}" data-board-mode="npc" aria-selected="${filterMode === 'npc'}">Por NPC</button>
     </div>
     ${subFilterChips}
-    <div class="quadro-grid">${cards || '<p class="hint">Nenhuma opção corresponde a este filtro. Toque em "Todos" para ver a praça inteira.</p>'}</div>
+    <div class="quadro-grid">${cards || (spotCards ? '' : '<p class="hint">Nenhuma opção corresponde a este filtro. Toque em "Todos" para ver a praça inteira.</p>')}</div>
+    ${spotCards ? `<h3>Pontos de exploração</h3><div class="quadro-grid">${spotCards}</div>` : ''}
     <div class="missao-acoes">
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
     </div>

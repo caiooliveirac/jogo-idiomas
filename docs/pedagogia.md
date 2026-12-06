@@ -24,7 +24,7 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 - **A1/A2/B1:** mapa, nós e enredo únicos; variar suporte (`gloss`, seta, visibilidade/velocidade) e complexidade. Errar nunca trava.
 
 ## 4. Inventário (legado e áudio)
-**Verificado:** 457 clipes no mundo e no manifesto; só `hug-zjgggl.mp3` gravado. **Inacessível aqui:** repo antigo `idiomas` e vault `~/Idiomas/Idiomas` ([`vault-patch.md`](vault-patch.md)). \*Legado = `idiomas` (auditar no Mac/magalu).
+**Verificado:** 553 clipes no mundo e no manifesto; só `hug-zjgggl.mp3` gravado. **Inacessível aqui:** repo antigo `idiomas` e vault `~/Idiomas/Idiomas` ([`vault-patch.md`](vault-patch.md)). \*Legado = `idiomas` (auditar no Mac/magalu).
 
 |Item|Origem|Licença|Compat.?|Decisão|
 |---|---|---|---|---|

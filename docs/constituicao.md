@@ -36,10 +36,10 @@ Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14`
 | Áudio pré-gravado sem API paga em runtime (`#14`, `jogo-vozes`) | **Parcial** | Zero API paga em `src/`; `public/voz/` tem 1/553 clipes do mundo (manifesto atualizado) (`hug-zjgggl.mp3`); auditar legado `idiomas` |
 
 ## 4. Próximas entregas jogáveis (ordem)
-1. **Revisão humana no preview:** #44 testou escolha livre, diário, ida/volta e save; aprovar #7.
+1. **Revisão humana no preview:** #115 auditou escolha livre, diário, ida/volta, bis musical e save; aprovar #7.
 2. **Agenda viva (#4):** 3 novidades/dia + arco semanal, simulação de 30 dias sem punição.
 3. **Densidade e FPS (#8):** 12–16 úteis por cidade; medir 4/8/12 em aparelho real antes de Japão/China.
-4. **Inventário legado (#19):** auditar antes de qualquer reuso; retirar dívida do barco/corrida hardcoded.
+4. **Inventário legado (#19):** consultar `docs/inventario/` antes de qualquer reuso autorizado; retirar dívida do barco/corrida hardcoded.
 
 ## 5. Prestação de contas dos agentes
 - Todo PR/entrega cita **qual princípio/contrato aplicou + evidência observável** (comando, teste, número ou percurso — nunca só "li o texto").

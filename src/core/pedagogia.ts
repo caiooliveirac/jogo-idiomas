@@ -633,7 +633,20 @@ export const RACE_DONE_FLAGS = ['venceu', 'perdeu', 'rennen:nein', 'rennen:concl
 /** Sanitiza flags da memória única de Théo (#48): descarta flags transitórias de bis sem conclusão e impede estilos duplicados. */
 export function sanitizeTheoFlags(rawFlags: readonly string[]): string[] {
   const unique = [...new Set(rawFlags.filter((f): f is string => typeof f === 'string' && f.trim().length > 0).map(f => f.trim()))]
-  const hasTheoBisConcluido = unique.includes('theo:bis-concluido')
+  // A conclusão e a guarda de pagamento são gravadas na mesma escolha.
+  // Saves legados/repartidos podem ter somente uma delas; restaure a guarda,
+  // nunca XP, amizade ou proficiência a partir de uma flag.
+  const add = (f: string) => { if (!unique.includes(f)) unique.push(f) }
+  const hasTheoBisConcluido = unique.includes('theo:bis-concluido') || unique.includes('theo:bis-recompensado')
+  if (hasTheoBisConcluido) {
+    add('theo:bis-concluido')
+    add('theo:bis-recompensado')
+  }
+  if (hasTheoBisConcluido || unique.includes('theo:ouviu') || unique.includes('theo:estreia-recompensada')) {
+    add('theo')
+    add('theo:ouviu')
+    add('theo:estreia-recompensada')
+  }
   const hasValsa = unique.includes('theo:estilo-valsa')
   return unique.filter(f => {
     if (!hasTheoBisConcluido && (TRANSIENT_THEO_BIS_FLAGS.has(f) || f.startsWith('theo:dedicatoria:'))) return false
@@ -684,13 +697,10 @@ function normalizeEvidence(raw: unknown): Evidence | null {
 export function sanitizeCityProgress(raw: unknown): CityProgress {
   if (!raw || typeof raw !== 'object') return emptyCityProgress()
   const obj = raw as Record<string, unknown>
-  const rawFlags = Array.isArray(obj.flags)
-    ? [...new Set(obj.flags.filter((f): f is string => typeof f === 'string' && f.trim().length > 0).map(f => f.trim()))]
-    : []
+  const rawFlags = sanitizeTheoFlags(Array.isArray(obj.flags) ? obj.flags : [])
   const hasDevolvido = rawFlags.includes('devolvido') || obj.boat === 'devolvido'
   const hasPadaria = rawFlags.includes('padaria')
   const hasRaceDone = RACE_DONE_FLAGS.some(f => rawFlags.includes(f))
-  const hasTheoBisConcluido = rawFlags.includes('theo:bis-concluido')
 
   const flags: string[] = []
   for (const f of rawFlags) {
@@ -700,8 +710,6 @@ export function sanitizeCityProgress(raw: unknown): CityProgress {
     if ((!hasDevolvido || !hasPadaria) && RACE_DONE_FLAGS.includes(f)) continue
     if ((!hasRaceDone || !hasDevolvido || !hasPadaria) && f === 'rennen_aberto') continue
     if ((!hasDevolvido || !hasPadaria) && f === 'reencontro') continue
-    if (!hasTheoBisConcluido && (TRANSIENT_THEO_BIS_FLAGS.has(f) || f.startsWith('theo:dedicatoria:'))) continue
-    if (f === 'theo:estilo-alegre' && rawFlags.includes('theo:estilo-valsa')) continue
     flags.push(f)
   }
   if (hasDevolvido && !flags.includes('devolvido')) flags.unshift('devolvido')
@@ -943,6 +951,7 @@ export function saveV(input: SaveInput): string {
   const level = typeof input.level === 'string' && LEVELS.includes(input.level) ? input.level : undefined
   const progresso = normalizeProgressMap(input.progresso)
   const world = input.world ? normalizeWorldProgress(input.world) : {}
+  syncWorldToProgress(progresso, world)
   reconcileTheoProgress(progresso, world, input.progresso, input.world)
   const diary = input.diary ? normalizeDiary(input.diary) : null
   const orders = input.orders ? normalizeOrdersMap(input.orders) : {}

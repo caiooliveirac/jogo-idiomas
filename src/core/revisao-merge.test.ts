@@ -10,7 +10,11 @@ import { dist, isBlocked, walkingRoute } from './map.ts'
 import { captureMemory, loadSavedMemory, serializeSavedMemory } from '../ui/pedagogia-bridge.ts'
 
 describe('revisão independente do merge', () => {
-  const variants: BotOptions[] = [{}, { ignorar: true }, { padariaPrimeiro: true }, { textoLivre: true }, { erros: 1 }, { bracoErrado: true }]
+  // Todas as combinações dos cinco booleanos e erros 0/1, não só opções isoladas.
+  const variants: BotOptions[] = Array.from({ length: 64 }, (_, mask) => ({
+    ignorar: !!(mask & 1), padariaPrimeiro: !!(mask & 2), textoLivre: !!(mask & 4),
+    erros: mask & 8 ? 1 : 0, bracoErrado: !!(mask & 16), perguntar: !!(mask & 32),
+  }))
   for (const { content, map } of Object.values(world.cities)) {
     for (const level of LEVELS) {
       for (const opt of variants) {
@@ -29,9 +33,10 @@ describe('revisão independente do merge', () => {
       }
     }
     it(`rotas reais e móveis: ${content.id}`, () => {
-      const targets = [...content.npcs.map(n => ({ id: n.id, at: n.id === 'hug' ? map.anchors.hug : n.at })),
+      const targets = [...content.npcs.map(n => ({ id: n.id, at: n.at })),
         ...cityOrderProps(ORDERS, content, map).map(p => ({ id: p.key, at: p.renderAt })),
-        ...(content.lostItem ? [{ id: 'lena', at: map.anchors.lena }, { id: 'lenaWait', at: map.anchors.lenaWait }] : [])]
+        ...(content.spots ?? []).map(sp => ({ id: sp.id, at: sp.at })),
+        ...(content.lostItem ? [{ id: 'lena', at: map.anchors.lena }, { id: 'lenaWait', at: map.anchors.lenaWait }, { id: 'hugApproach', at: map.anchors.hug }] : [])]
       for (const { id, at } of targets) {
         expect(isBlocked(map, at), id).toBe(false)
         const route = walkingRoute(map, map.anchors.start, at)

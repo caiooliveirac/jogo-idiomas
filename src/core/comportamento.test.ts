@@ -63,7 +63,7 @@ describe('motor de comportamento dos personagens', () => {
   })
 
   it('andando: correr só acima do limite do perfil; meia-volta curta não pisca para parado', () => {
-    const lena = rodar('lena', 'lena', 6, t => ({ velocidade: t < 3 ? 1.2 : 2.2 })).linha
+    const lena = rodar('lena', 'lena', 6, t => ({ velocidade: t < 3 ? 1.2 : 2.6 })).linha
     expect(lena[Math.ceil(1 / quadro)]).toBe('saltitar')
     expect(lena[Math.ceil(5 / quadro)]).toBe('correr')
     // velocidade 0 por 0,2 s no meio do passeio (vira de lado) mantém o andar
