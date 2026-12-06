@@ -115,4 +115,13 @@ export const rostos: Record<string, RostoDef> = {
     boca: { centro: [0.0144,0.0595,0.0992], normal: [-0.099,-0.021,0.995], largura: 0.1016, altura: 0.0457 },
     pele: '#e0ab86', labio: '#9a4a3c', cilios: '#3e2a20',
   },
+  mia_diorama: {
+    olhos: [
+      { centro: [0.1438,0.087,0.0087], normal: [0.969,0.238,0.067] },
+      { centro: [0.1268,0.0886,-0.0616], normal: [0.845,0.363,-0.393] },
+    ],
+    raioOlho: [0.0136, 0.0119],
+    boca: { centro: [0.1618,0.046,-0.0325], normal: [0.806,0.59,-0.045], largura: 0.0468, altura: 0.0106 },
+    pele: '#e89846', labio: '#9a4a3c', cilios: '#3e2a20',
+  },
 }

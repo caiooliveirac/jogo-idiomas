@@ -127,6 +127,7 @@ export const rpg: RpgCatalog = {
     { id: 'wanderbuch-dedicace-henri', name: 'Dédicace · Bouquiniste Henri', pt: 'dedicatória do Henri no caderno: primeiro trabalho de aprendiz', kind: 'lembranca' },
     { id: 'wanderbuch-tampon-roux', name: 'Tampon · Boulangerie Roux', pt: 'carimbo da padaria Roux no caderno', kind: 'lembranca' },
     { id: 'wanderbuch', name: 'Wanderbuch', pt: 'caderno de viagem (carimbos dos mestres)', kind: 'lembranca' },
+    { id: 'kiesel-rhein', name: 'Rheinkiesel', pt: 'seixo do Reno, presente do Jonas depois da brincadeira dos mosaicos', kind: 'lembranca' },
     { id: 'foto-krokodil', name: 'Foto · Krokodil', pt: 'foto do crocodilo de pedra do canal, presente do Jonas', kind: 'lembranca' },
     { id: 'wanderbuch-stempel-sommer', name: 'Stempel · Frau Sommer', pt: 'carimbo da Frau Sommer no caderno', kind: 'lembranca' },
     { id: 'notiz-lenz', name: 'Notiz von Dr. Lenz', pt: 'anotação do Dr. Lenz: a Brezel medida no Münster', kind: 'lembranca' },

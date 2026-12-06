@@ -3393,180 +3393,360 @@
       "file": "kind-fhvu7h.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hey! Im Kanal wohnt ein Krokodil!",
-      "pt": "Ei! Mora um crocodilo no canal!"
+      "pt": "Ei! Mora um crocodilo no canal!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-16ijnd7",
       "file": "kind-16ijnd7.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Da ist sogar ein Schild! Ein Schild am Wasser!",
-      "pt": "Tem até uma placa! Uma placa na água!"
+      "pt": "Tem até uma placa! Uma placa na água!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-bdkzrm",
       "file": "kind-bdkzrm.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Eine Brezel? Nein! Ein Krokodil! Im Wasser!",
-      "pt": "Uma Brezel? Não! Um crocodilo! Na água!"
+      "pt": "Uma Brezel? Não! Um crocodilo! Na água!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1qliqiv",
       "file": "kind-1qliqiv.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Doch! Geh gucken! Hinter dem Martinstor.",
-      "pt": "É sim! Vai lá ver! Depois do Martinstor."
+      "pt": "É sim! Vai lá ver! Depois do Martinstor.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "schild-1hjjxiu",
       "file": "schild-1hjjxiu.mp3",
       "voice": "schild",
       "scene": "A1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Bitte nicht füttern!",
-      "pt": "Por favor, não alimente!"
+      "pt": "Por favor, não alimente!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1iwm0mj",
       "file": "kind-1iwm0mj.mp3",
       "voice": "kind",
       "scene": "A1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hallo! Ich bin auch hier! Siehst du es?",
-      "pt": "Oi! Eu também estou aqui! Está vendo?"
+      "pt": "Oi! Eu também estou aqui! Está vendo?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1ng0pqn",
       "file": "kind-1ng0pqn.mp3",
       "voice": "kind",
       "scene": "A1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Haha! Schau genau. Ist es echt?",
-      "pt": "Haha! Olha direito. Ele é de verdade?"
+      "pt": "Haha! Olha direito. Ele é de verdade?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1d4wjir",
       "file": "kind-1d4wjir.mp3",
       "voice": "kind",
       "scene": "A1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "„Bitte nicht füttern!“ Also: kein Brot!",
-      "pt": "\"Por favor, não alimente!\" Ou seja: nada de pão!"
+      "pt": "\"Por favor, não alimente!\" Ou seja: nada de pão!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-jkm85o",
       "file": "kind-jkm85o.mp3",
       "voice": "kind",
       "scene": "A1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Stimmt! Aber nicht füttern, okay?",
-      "pt": "É verdade! Mas não dá comida, tá?"
+      "pt": "É verdade! Mas não dá comida, tá?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1r5rhp6",
       "file": "passant-1r5rhp6.mp3",
       "voice": "passant",
       "scene": "A1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Entschuldigung! Wo ist das Krokodil?",
-      "pt": "Com licença! Onde fica o crocodilo?"
+      "pt": "Com licença! Onde fica o crocodilo?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1nb2n1q",
       "file": "passant-1nb2n1q.mp3",
       "voice": "passant",
       "scene": "A1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Am Bahnhof? Da war ich. Kein Krokodil!",
-      "pt": "Na estação? Estive lá. Nenhum crocodilo!"
+      "pt": "Na estação? Estive lá. Nenhum crocodilo!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-hnrn7g",
       "file": "passant-hnrn7g.mp3",
       "voice": "passant",
       "scene": "A1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Das frage ich Sie!",
-      "pt": "Eu é que pergunto ao senhor!"
+      "pt": "Eu é que pergunto ao senhor!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-18x4yli",
       "file": "passant-18x4yli.mp3",
       "voice": "passant",
       "scene": "A1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Danke! Ich suche das Schild. Und nicht füttern, ja?",
-      "pt": "Obrigado! Vou procurar a placa. E não dar comida, né?"
+      "pt": "Obrigado! Vou procurar a placa. E não dar comida, né?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1ggtshv",
       "file": "kind-1ggtshv.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Du hast gesagt: „Nein!“ Haha!",
-      "pt": "Você disse: \"Não!\" Haha!"
+      "pt": "Você disse: \"Não!\" Haha!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1d81l0v",
       "file": "kind-1d81l0v.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Du hast gefragt: „Beißt es?“ Haha!",
-      "pt": "Você perguntou: \"Ele morde?\" Haha!"
+      "pt": "Você perguntou: \"Ele morde?\" Haha!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-frb1rw",
       "file": "kind-frb1rw.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Ein Mann hat das Krokodil gefunden!",
-      "pt": "Um homem achou o crocodilo!"
+      "pt": "Um homem achou o crocodilo!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-tiv0br",
       "file": "kind-tiv0br.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Nein! Du hast es gesehen. Aus was ist es?",
-      "pt": "Não! Você viu. É feito de quê?"
+      "pt": "Não! Você viu. É feito de quê?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-8yzprc",
       "file": "kind-8yzprc.mp3",
       "voice": "kind",
       "scene": "A1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hier, ein Foto vom Stein-Krokodil! Für dein Wanderbuch.",
-      "pt": "Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch."
+      "pt": "Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1udte8l",
+      "file": "kind-1udte8l.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Spielen wir? „Ich sehe was, was du nicht siehst“!",
+      "pt": "Vamos brincar? \"Eu vejo uma coisa que você não vê\"!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-eg7wca",
+      "file": "kind-eg7wca.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Vor der Bäckerei: eine Brezel aus Stein! Such drei!",
+      "pt": "Na frente da padaria: uma Brezel de pedra! Procura três!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-qwas5j",
+      "file": "kind-qwas5j.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Ich sehe einen Schlüssel!",
+      "pt": "Eu vejo uma chave!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-pjye4v",
+      "file": "kind-pjye4v.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Ich sehe ein Buch!",
+      "pt": "Eu vejo um livro!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-bb71ah",
+      "file": "kind-bb71ah.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Ich sehe eine Traube!",
+      "pt": "Eu vejo um cacho de uva!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-wp4xas",
+      "file": "kind-wp4xas.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Keine Zeit? Es ist ein Spiel! Nur drei Bilder!",
+      "pt": "Sem tempo? É uma brincadeira! Só três figuras!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-e0h17r",
+      "file": "kind-e0h17r.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Vor den Läden! Schau in den Boden.",
+      "pt": "Na frente das lojas! Olha para o chão.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1r1iod1",
+      "file": "kind-1r1iod1.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik",
+      "de": "Super! Ich komme mit!",
+      "pt": "Legal! Eu vou junto!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-6au9xp",
+      "file": "kind-6au9xp.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Drei Bilder! Du hast gewonnen!",
+      "pt": "Três figuras! Você ganhou!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-tmvrjm",
+      "file": "kind-tmvrjm.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Die Steine kommen aus dem Rhein. Echt!",
+      "pt": "As pedras vêm do Reno. É verdade!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1kzoiz8",
+      "file": "kind-1kzoiz8.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Nein! Aus dem Rhein. Der ist groß!",
+      "pt": "Não! Do Reno. Ele é grande!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-tvnoyu",
+      "file": "kind-tvnoyu.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Hier, ein Stein aus dem Rhein! Für dich.",
+      "pt": "Toma, uma pedra do Reno! Para você.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-pmvuvs",
+      "file": "mosaik-pmvuvs.mp3",
+      "voice": "mosaik",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Ein Bild aus Steinen: ein Schlüssel.",
+      "pt": "Uma figura de pedrinhas: uma chave.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1t4abwk",
+      "file": "kind-1t4abwk.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Und? Was siehst du?",
+      "pt": "E aí? O que você vê?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-12bkzsd",
+      "file": "kind-12bkzsd.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Nein! Schau genau!",
+      "pt": "Não! Olha direito!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-q44fng",
+      "file": "kind-q44fng.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Ja! Richtig!",
+      "pt": "Isso! Certo!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-ok4f2v",
+      "file": "mosaik-ok4f2v.mp3",
+      "voice": "mosaik",
+      "scene": "A1 mosaik_buch",
+      "de": "Ein Bild aus Steinen: ein Buch.",
+      "pt": "Uma figura de pedrinhas: um livro.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-7chxib",
+      "file": "mosaik-7chxib.mp3",
+      "voice": "mosaik",
+      "scene": "A1 mosaik_traube",
+      "de": "Ein Bild aus Steinen: eine Traube.",
+      "pt": "Uma figura de pedrinhas: um cacho de uva.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-10qrpeq",
@@ -7343,170 +7523,350 @@
       "file": "kind-1cyrp7p.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hey du! Weißt du was? Im Kanal wohnt ein Krokodil!",
-      "pt": "Ei, você! Sabe de uma coisa? Mora um crocodilo no canal!"
+      "pt": "Ei, você! Sabe de uma coisa? Mora um crocodilo no canal!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-ee7y8",
       "file": "kind-ee7y8.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Da hängt sogar ein Schild am Gitter!",
-      "pt": "Tem até uma placa na grade!"
+      "pt": "Tem até uma placa na grade!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1pvvupn",
       "file": "kind-1pvvupn.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Eine Brezel? Hör doch zu: ein Krokodil, im Wasser!",
-      "pt": "Uma Brezel? Escuta: um crocodilo, na água!"
+      "pt": "Uma Brezel? Escuta: um crocodilo, na água!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1yz883s",
       "file": "kind-1yz883s.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Doch! Geh gucken, hinter dem Martinstor, am Kanal!",
-      "pt": "É sim! Vai lá ver, depois do Martinstor, no canal!"
+      "pt": "É sim! Vai lá ver, depois do Martinstor, no canal!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-x25lb4",
       "file": "kind-x25lb4.mp3",
       "voice": "kind",
       "scene": "A2 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hallo! Ich bin auch da. Siehst du das Krokodil?",
-      "pt": "Oi! Eu também estou aqui. Está vendo o crocodilo?"
+      "pt": "Oi! Eu também estou aqui. Está vendo o crocodilo?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1nmq67i",
       "file": "kind-1nmq67i.mp3",
       "voice": "kind",
       "scene": "A2 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Haha! Schau mal genau hin. Ist das ein echtes Tier?",
-      "pt": "Haha! Olha bem. Isso é um bicho de verdade?"
+      "pt": "Haha! Olha bem. Isso é um bicho de verdade?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-vzo4w",
       "file": "kind-vzo4w.mp3",
       "voice": "kind",
       "scene": "A2 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "„Bitte nicht füttern!“ Also kein Brot und keine Brezel!",
-      "pt": "\"Por favor, não alimente!\" Então nada de pão nem de Brezel!"
+      "pt": "\"Por favor, não alimente!\" Então nada de pão nem de Brezel!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1wamabt",
       "file": "kind-1wamabt.mp3",
       "voice": "kind",
       "scene": "A2 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Stimmt, aus Stein! Aber trotzdem: nicht füttern!",
-      "pt": "É verdade, de pedra! Mas mesmo assim: não alimente!"
+      "pt": "É verdade, de pedra! Mas mesmo assim: não alimente!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1lgfp2s",
       "file": "passant-1lgfp2s.mp3",
       "voice": "passant",
       "scene": "A2 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Entschuldigung, ich suche das Krokodil im Kanal. Wo ist es?",
-      "pt": "Com licença, estou procurando o crocodilo do canal. Onde fica?"
+      "pt": "Com licença, estou procurando o crocodilo do canal. Onde fica?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1bsichi",
       "file": "passant-1bsichi.mp3",
       "voice": "passant",
       "scene": "A2 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Am Bahnhof? Da komme ich gerade her. Kein Krokodil!",
-      "pt": "Na estação? Acabei de vir de lá. Nenhum crocodilo!"
+      "pt": "Na estação? Acabei de vir de lá. Nenhum crocodilo!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-3wzqow",
       "file": "passant-3wzqow.mp3",
       "voice": "passant",
       "scene": "A2 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Das frage ich ja Sie! Ich will nur ein Foto.",
-      "pt": "Eu é que estou perguntando! Só quero uma foto."
+      "pt": "Eu é que estou perguntando! Só quero uma foto.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1g5u9dl",
       "file": "passant-1g5u9dl.mp3",
       "voice": "passant",
       "scene": "A2 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Vielen Dank! Und ich weiß schon: nicht füttern!",
-      "pt": "Muito obrigado! E já sei: não alimentar!"
+      "pt": "Muito obrigado! E já sei: não alimentar!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1iukgnh",
       "file": "kind-1iukgnh.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Du hast gesagt: „Das glaube ich nicht!“ Und jetzt?",
-      "pt": "Você disse: \"Não acredito!\" E agora?"
+      "pt": "Você disse: \"Não acredito!\" E agora?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-80ghre",
       "file": "kind-80ghre.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Du hast mich gefragt, ob es beißt. Haha!",
-      "pt": "Você me perguntou se ele morde. Haha!"
+      "pt": "Você me perguntou se ele morde. Haha!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1chljy1",
       "file": "kind-1chljy1.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Ein Mann sagt, du hast ihm den Weg gezeigt!",
-      "pt": "Um homem disse que você mostrou o caminho para ele!"
+      "pt": "Um homem disse que você mostrou o caminho para ele!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1hjicaj",
       "file": "kind-1hjicaj.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Nein! Du hast es doch gesehen. Aus was ist es?",
-      "pt": "Não! Você viu. É feito de quê?"
+      "pt": "Não! Você viu. É feito de quê?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-y8oy6s",
       "file": "kind-y8oy6s.mp3",
       "voice": "kind",
       "scene": "A2 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hier, ein Foto vom Krokodil, für dein Wanderbuch!",
-      "pt": "Toma, uma foto do crocodilo, para o seu Wanderbuch!"
+      "pt": "Toma, uma foto do crocodilo, para o seu Wanderbuch!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-10ti4zc",
+      "file": "kind-10ti4zc.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Kennst du das Spiel „Ich sehe was, was du nicht siehst“? Spielen wir!",
+      "pt": "Conhece a brincadeira \"Eu vejo uma coisa que você não vê\"? Vamos brincar!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-4mioo1",
+      "file": "kind-4mioo1.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Vor den Läden sind Bilder aus Steinen im Boden. Such drei!",
+      "pt": "Diante das lojas tem figuras de pedrinha no chão. Procura três!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-djeeuq",
+      "file": "kind-djeeuq.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Ich sehe was für die Tür. Damit macht man auf!",
+      "pt": "Eu vejo uma coisa para a porta. Com ela se abre!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-626s9h",
+      "file": "kind-626s9h.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Ich sehe was zum Lesen. Es hat viele Seiten!",
+      "pt": "Eu vejo uma coisa para ler. Tem muitas páginas!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1hwb7zg",
+      "file": "kind-1hwb7zg.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Ich sehe was zum Essen. Daraus macht man Wein!",
+      "pt": "Eu vejo uma coisa de comer. Com ela se faz vinho!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-s9mzon",
+      "file": "kind-s9mzon.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Keine Zeit? Das Spiel ist kurz, nur drei Bilder im Boden!",
+      "pt": "Sem tempo? A brincadeira é curta, só três figuras no chão!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1jgdhpu",
+      "file": "kind-1jgdhpu.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Vor den Läden, direkt vor der Tür. Schau in den Boden!",
+      "pt": "Na frente das lojas, bem diante da porta. Olha para o chão!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-12etqgi",
+      "file": "kind-12etqgi.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik",
+      "de": "Super! Ich komme mit und schaue zu!",
+      "pt": "Legal! Eu vou junto e fico olhando!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-18cvgxo",
+      "file": "kind-18cvgxo.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Schlüssel, Buch und Traube! Du hast gewonnen!",
+      "pt": "Chave, livro e uva! Você ganhou!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1qpytu1",
+      "file": "kind-1qpytu1.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Weißt du was? Die Steine kommen aus dem Rhein!",
+      "pt": "Sabe de uma coisa? As pedras vêm do Reno!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-xa6c9d",
+      "file": "kind-xa6c9d.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Nein, das Bächle ist zu klein! Aus dem Rhein.",
+      "pt": "Não, o Bächle é pequeno demais! Do Reno.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-15k1hyn",
+      "file": "kind-15k1hyn.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Hier, ein Stein aus dem Rhein, für dein Wanderbuch!",
+      "pt": "Toma, uma pedra do Reno, para o seu Wanderbuch!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-18q8cvk",
+      "file": "mosaik-18q8cvk.mp3",
+      "voice": "mosaik",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Ein Bild aus kleinen Steinen: lang, mit Zähnen, für die Tür.",
+      "pt": "Uma figura de pedrinhas: comprida, com dentes, para a porta.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-w6i6kv",
+      "file": "kind-w6i6kv.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Und? Was ist das?",
+      "pt": "E aí? O que é isso?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-qavk9b",
+      "file": "kind-qavk9b.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Nein, schau noch einmal genau hin!",
+      "pt": "Não, olha de novo, direito!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1p54sd8",
+      "file": "kind-1p54sd8.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Ja, richtig! Weiter!",
+      "pt": "Isso, certo! Próxima!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-re5q76",
+      "file": "mosaik-re5q76.mp3",
+      "voice": "mosaik",
+      "scene": "A2 mosaik_buch",
+      "de": "Ein Bild aus kleinen Steinen: offen, mit vielen Seiten.",
+      "pt": "Uma figura de pedrinhas: aberta, com muitas páginas.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-6d3bge",
+      "file": "mosaik-6d3bge.mp3",
+      "voice": "mosaik",
+      "scene": "A2 mosaik_traube",
+      "de": "Ein Bild aus kleinen Steinen: viele kleine, runde Früchte.",
+      "pt": "Uma figura de pedrinhas: muitas frutinhas redondas.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-12tweee",
@@ -11013,170 +11373,350 @@
       "file": "kind-jdh12t.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hey, du! Glaubst du mir? Im Kanal bei der Fischerau wohnt ein echtes Krokodil!",
-      "pt": "Ei, você! Acredita em mim? Mora um crocodilo de verdade no canal da Fischerau!"
+      "pt": "Ei, você! Acredita em mim? Mora um crocodilo de verdade no canal da Fischerau!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1xg3rco",
       "file": "kind-1xg3rco.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Am Gitter hängt sogar ein Schild, das hat bestimmt die Stadt gemacht!",
-      "pt": "Na grade tem até uma placa, com certeza foi a prefeitura que pôs!"
+      "pt": "Na grade tem até uma placa, com certeza foi a prefeitura que pôs!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-12emn1m",
       "file": "kind-12emn1m.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Eine Brezel? Du hörst mir gar nicht zu: ein Krokodil, im Wasser, hier in Freiburg!",
-      "pt": "Uma Brezel? Você nem está me ouvindo: um crocodilo, na água, aqui em Freiburg!"
+      "pt": "Uma Brezel? Você nem está me ouvindo: um crocodilo, na água, aqui em Freiburg!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1qkw5xc",
       "file": "kind-1qkw5xc.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Doch, ganz bestimmt! Geh durch das Martinstor und schau in den Kanal, dann siehst du es.",
-      "pt": "É sim, com certeza! Passa pelo Martinstor e olha dentro do canal, aí você vê."
+      "pt": "É sim, com certeza! Passa pelo Martinstor e olha dentro do canal, aí você vê.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-s9g9cr",
       "file": "kind-s9g9cr.mp3",
       "voice": "kind",
       "scene": "B1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Hallo! Ich bin heimlich auch gekommen. Na, siehst du das Krokodil im Wasser?",
-      "pt": "Oi! Eu também vim, escondido. E aí, está vendo o crocodilo na água?"
+      "pt": "Oi! Eu também vim, escondido. E aí, está vendo o crocodilo na água?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1fb6fi8",
       "file": "kind-1fb6fi8.mp3",
       "voice": "kind",
       "scene": "B1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Haha, du hast Angst! Schau mal ganz genau hin: bewegt es sich überhaupt?",
-      "pt": "Haha, você está com medo! Olha bem direitinho: ele se mexe, por acaso?"
+      "pt": "Haha, você está com medo! Olha bem direitinho: ele se mexe, por acaso?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-a0dgtv",
       "file": "kind-a0dgtv.mp3",
       "voice": "kind",
       "scene": "B1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "„Bitte nicht füttern!“ Man darf ihm also kein Brot geben, auch keine Brezel.",
-      "pt": "\"Por favor, não alimente!\" Então não se pode dar pão a ele, nem Brezel."
+      "pt": "\"Por favor, não alimente!\" Então não se pode dar pão a ele, nem Brezel.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1hjr4o6",
       "file": "kind-1hjr4o6.mp3",
       "voice": "kind",
       "scene": "B1 kroko_schild",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Stimmt, aus Stein! Aber die Regel gilt trotzdem: nicht füttern, sonst wird es dick!",
-      "pt": "É verdade, de pedra! Mas a regra continua valendo: não alimente, senão ele engorda!"
+      "pt": "É verdade, de pedra! Mas a regra continua valendo: não alimente, senão ele engorda!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-v0oq63",
       "file": "passant-v0oq63.mp3",
       "voice": "passant",
       "scene": "B1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Entschuldigen Sie, ein Freund hat mir von einem Krokodil im Kanal erzählt. Wissen Sie, wo das ist?",
-      "pt": "Com licença, um amigo me falou de um crocodilo no canal. O senhor sabe onde fica?"
+      "pt": "Com licença, um amigo me falou de um crocodilo no canal. O senhor sabe onde fica?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1tf6yhl",
       "file": "passant-1tf6yhl.mp3",
       "voice": "passant",
       "scene": "B1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Beim Bahnhof? Da komme ich gerade her, und ein Krokodil habe ich nicht gesehen.",
-      "pt": "Perto da estação? Acabei de vir de lá, e não vi crocodilo nenhum."
+      "pt": "Perto da estação? Acabei de vir de lá, e não vi crocodilo nenhum.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-1e3cfsa",
       "file": "passant-1e3cfsa.mp3",
       "voice": "passant",
       "scene": "B1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Das wollte ich eigentlich Sie fragen! Ich möchte nur ein Foto für meine Kinder.",
-      "pt": "Era isso que eu queria perguntar ao senhor! Só quero uma foto para os meus filhos."
+      "pt": "Era isso que eu queria perguntar ao senhor! Só quero uma foto para os meus filhos.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "passant-p00ur",
       "file": "passant-p00ur.mp3",
       "voice": "passant",
       "scene": "B1 passant_kroko",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Vielen Dank! Und keine Sorge, ich habe schon gehört: bitte nicht füttern!",
-      "pt": "Muito obrigado! E fique tranquilo, já ouvi: por favor, não alimentar!"
+      "pt": "Muito obrigado! E fique tranquilo, já ouvi: por favor, não alimentar!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-uv2xrc",
       "file": "kind-uv2xrc.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Weißt du noch? Du hast gesagt: „Das glaube ich dir nicht!“ Und jetzt?",
-      "pt": "Lembra? Você disse: \"Não acredito em você!\" E agora?"
+      "pt": "Lembra? Você disse: \"Não acredito em você!\" E agora?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1aic94o",
       "file": "kind-1aic94o.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Weißt du noch? Du wolltest wissen, ob es beißt. Du hast mir geglaubt!",
-      "pt": "Lembra? Você queria saber se ele morde. Você acreditou em mim!"
+      "pt": "Lembra? Você queria saber se ele morde. Você acreditou em mim!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1oghe3s",
       "file": "kind-1oghe3s.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Ein Tourist hat mir erzählt, dass du ihm den Weg zum Krokodil gezeigt hast!",
-      "pt": "Um turista me contou que você mostrou a ele o caminho até o crocodilo!"
+      "pt": "Um turista me contou que você mostrou a ele o caminho até o crocodilo!",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-dvhsqe",
       "file": "kind-dvhsqe.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Ach was, du hast es doch selbst gesehen! Aus was ist es denn?",
-      "pt": "Que nada, você mesmo viu! É feito de quê, então?"
+      "pt": "Que nada, você mesmo viu! É feito de quê, então?",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-1xasw19",
       "file": "kind-1xasw19.mp3",
       "voice": "kind",
       "scene": "B1 jonas_kroko2",
-      "city": "freiburg",
-      "lang": "de",
       "de": "Weißt du was? Hier, mein Foto vom Krokodil. Das kommt in dein Wanderbuch!",
-      "pt": "Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!"
+      "pt": "Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1i2iizy",
+      "file": "kind-1i2iizy.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Kennst du „Ich sehe was, was du nicht siehst“? Ich spiele es mit den Bildern im Boden!",
+      "pt": "Conhece \"Eu vejo uma coisa que você não vê\"? Eu brinco com as figuras do chão!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-oxp8nu",
+      "file": "kind-oxp8nu.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Vor der Bäckerei ist eine Brezel aus Stein im Boden: das Bild zeigt, was man dort kauft. Such noch drei!",
+      "pt": "Na frente da padaria tem uma Brezel de pedra no chão: a figura mostra o que se compra ali. Procura mais três!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-q5szo3",
+      "file": "kind-q5szo3.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Ich sehe was, was du nicht siehst: man braucht es, wenn die Tür zu ist.",
+      "pt": "Eu vejo uma coisa que você não vê: a gente precisa dela quando a porta está fechada.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1rw8jx5",
+      "file": "kind-1rw8jx5.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Ich sehe was, was du nicht siehst: man liest es, und es hat viele Seiten.",
+      "pt": "Eu vejo uma coisa que você não vê: a gente lê, e tem muitas páginas.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1yw6l37",
+      "file": "kind-1yw6l37.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Ich sehe was, was du nicht siehst: daraus macht man Wein, hier im Süden.",
+      "pt": "Eu vejo uma coisa que você não vê: com ela se faz vinho, aqui no sul.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-4lw40d",
+      "file": "kind-4lw40d.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Keine Zeit? Das dauert nicht lange, nur drei Bilder im Boden. Komm schon!",
+      "pt": "Sem tempo? Não demora, só três figuras no chão. Vamos!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-y09aa6",
+      "file": "kind-y09aa6.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Immer direkt vor einer Tür, wo man etwas kauft. Zwei sind hinter dem Münster, eins ist hier im Süden.",
+      "pt": "Sempre bem diante de uma porta onde se compra algo. Duas ficam atrás do Münster, uma aqui no sul.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-a4bh5f",
+      "file": "kind-a4bh5f.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik",
+      "de": "Super! Ich komme mit, aber ich sage dir nichts!",
+      "pt": "Legal! Eu vou junto, mas não te conto nada!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-7wz2bs",
+      "file": "kind-7wz2bs.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Schlüssel, Buch und Traube: du hast gewonnen, und ich habe nichts verraten!",
+      "pt": "Chave, livro e uva: você ganhou, e eu não contei nada!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-xnyf4l",
+      "file": "kind-xnyf4l.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Und weißt du, woher die Steine kommen? Aus dem Rhein, das hat mir mein Lehrer erzählt!",
+      "pt": "E sabe de onde vêm as pedras? Do Reno, meu professor me contou!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-mbn6vm",
+      "file": "kind-mbn6vm.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Nein, im Bächle gibt es nicht so viele Steine! Aus dem Rhein, der ist viel größer.",
+      "pt": "Não, no Bächle não tem tanta pedra! Do Reno, que é muito maior.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-19edygu",
+      "file": "kind-19edygu.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Hier, den Stein aus dem Rhein schenke ich dir. Der kommt in dein Wanderbuch!",
+      "pt": "Toma, essa pedra do Reno é presente. Vai para o seu Wanderbuch!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-1glmt7c",
+      "file": "mosaik-1glmt7c.mp3",
+      "voice": "mosaik",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Im Boden liegt ein Bild aus kleinen Steinen: etwas Langes mit Zähnen, das man in die Tür steckt.",
+      "pt": "No chão há uma figura de pedrinhas: uma coisa comprida com dentes, que se enfia na porta.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-y939lw",
+      "file": "kind-y939lw.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Und? Was hast du gefunden?",
+      "pt": "E aí? O que você achou?",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-1966tfs",
+      "file": "kind-1966tfs.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Nein, das stimmt nicht. Schau dir die Steine noch einmal genau an!",
+      "pt": "Não, não é isso. Olha as pedras de novo, com atenção!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "kind-zw49id",
+      "file": "kind-zw49id.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Richtig! Und jetzt das nächste Bild!",
+      "pt": "Certo! E agora a próxima figura!",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-aukl3t",
+      "file": "mosaik-aukl3t.mp3",
+      "voice": "mosaik",
+      "scene": "B1 mosaik_buch",
+      "de": "Im Boden liegt ein Bild aus kleinen Steinen: etwas Offenes mit vielen Seiten und Zeilen.",
+      "pt": "No chão há uma figura de pedrinhas: uma coisa aberta, com muitas páginas e linhas.",
+      "city": "freiburg",
+      "lang": "de"
+    },
+    {
+      "id": "mosaik-1naltv5",
+      "file": "mosaik-1naltv5.mp3",
+      "voice": "mosaik",
+      "scene": "B1 mosaik_traube",
+      "de": "Im Boden liegt ein Bild aus kleinen Steinen: viele kleine, runde Früchte zusammen.",
+      "pt": "No chão há uma figura de pedrinhas: muitas frutinhas redondas juntas.",
+      "city": "freiburg",
+      "lang": "de"
     },
     {
       "id": "kind-9lf5j2",
