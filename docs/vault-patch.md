@@ -1,6 +1,6 @@
 # Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
 
-> **IMPORTANTE:** O vault Obsidian real (`~/Idiomas/Idiomas`, no Mac do Caio) **não está acessível neste ambiente e não foi sincronizado**. No Mac, copie os blocos abaixo para as respectivas notas, rode `npm run peso` no repo e remova daqui o que já entrou.
+> **IMPORTANTE:** O vault Obsidian real (`~/Idiomas/Idiomas`, no Mac do Caio) **não está acessível neste ambiente e não foi sincronizado**. No Mac, reconcilie os blocos com as notas (não sobreponha decisões nem duplique linhas), rode `npm run peso` no repo e remova daqui o que já entrou.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
@@ -42,9 +42,9 @@ Aceite:
 
 ## `handoffs/2026-12-05-1-constituicao-validador.md` (≤ 1 KB)
 ```markdown
-- Estado: verde (`npm run check && npm run build`), PR `sem-merge` na `mission/14`.
+- Estado: revisão #20 da `mission/14`, `sem-merge`.
 - Mudou: `validar-conteudo.ts` + CLI `npm run validar` no `check`; `docs/constituicao.md` + 5 contratos em `docs/contratos/`; `pedagogia.md`, `peso.mjs`, `CLAUDE.md` e skills atualizados.
-- Verificado: testes negativos (CEFR, escuta sem mp3, travamento, flags, RPG, APIs pagas), orçamento de bytes e links relativos.
+- Verificado: ciclos/flags circulares, imports, contratos/patch/testes citados; CLI com casos negativos e telemetria.
 - Próximo passo: motor de storylets/consequências (Princípios 1–2) tirando `lostItemStep`/`reunionStep` hardcoded de `game.ts`.
 - Pendências: sincronizar este patch no Mac; auditar legado `idiomas` (ElevenLabs/Fable/FSRS/gramática); P-26..P-34 abertas.
 ```

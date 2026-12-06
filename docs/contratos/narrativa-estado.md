@@ -16,9 +16,9 @@ Princípios **#1, #2 e #12** (raiz: [`docs/constituicao.md`](../constituicao.md)
 ## 3. Jogador nunca fica preso (Princípio #12)
 - Toda cena/nó nos três níveis (A1/A2/B1) precisa ter:
   - mesmos IDs de nós em A1/A2/B1;
-  - pelo menos uma saída alcançável sem skill obrigatória (`ok && !info && !skill` incondicional ou par complementar `flag` + `!flag`);
+  - pelo menos uma saída alcançável sem skill obrigatória (`ok && !info && !skill` incondicional ou par complementar `flag` + `!flag`, levando a encerramento sem ciclo fechado);
   - reformulação amigável (`reply` não vazio) em toda escolha `ok: false`;
-  - flags usadas em `if` sempre com produtor declarado (sem condição órfã).
+  - flags usadas em `if` sempre com produtor potencialmente alcançável (sem condição órfã).
 - Rotas alternativas, dicas graduais, diário ligado a pistas/pessoas/locais (pendente), save versionado e tolerância a rede intermitente.
 
 ## Verificação

@@ -1,83 +1,87 @@
-// Orçamento de contexto (T-12): o que toda sessão carrega precisa continuar pequeno.
-// Falha se algum arquivo passar do limite ou se algum teste citado não existir. Roda dentro de `npm run check`.
+// Gate único de orçamento e referências (repo obrigatório; vault opcional).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 const vault = join(homedir(), 'Idiomas/Idiomas')
 const KB = 1024
-const contractFiles = existsSync('docs/contratos')
-  ? readdirSync('docs/contratos').filter(f => f.endsWith('.md')).sort().map(f => [`docs/contratos/${f}`, 2.5 * KB])
-  : []
-
+const contracts = ['agenda-recompensas', 'narrativa-estado', 'npc-knowledge', 'mundo-cidade', 'pipeline-conteudo']
+const skills = ['jogo-sessao', 'jogo-cena', 'jogo-verificar', 'jogo-publicar', 'jogo-vozes']
+const list = dir => existsSync(dir) ? readdirSync(dir) : []
+const unique = xs => [...new Set(xs)].sort()
+const contractFiles = unique([...contracts.map(n => n + '.md'), ...list('docs/contratos').filter(f => f.endsWith('.md'))])
 const rules = [
-  ['CLAUDE.md', 1 * KB],
-  ['docs/constituicao.md', 6 * KB],
-  ['docs/direcao.md', 3.5 * KB],
-  ['docs/pedagogia.md', 4.5 * KB],
-  ['docs/vault-patch.md', 4 * KB],
-  ...contractFiles,
-  ...readdirSync('.claude/skills').map(d => [`.claude/skills/${d}/SKILL.md`, 2.5 * KB]),
-  [join(vault, '00-decisoes.md'), 2.6 * KB],
-  [join(vault, '01-pendentes.md'), 3 * KB],
+  ['CLAUDE.md', KB], ['docs/constituicao.md', 6 * KB], ['docs/direcao.md', 3.5 * KB],
+  ['docs/pedagogia.md', 4.5 * KB], ['docs/vault-patch.md', 4 * KB],
+  ...contractFiles.map(f => ['docs/contratos/' + f, 2.5 * KB]),
+  ...unique([...skills, ...list('.claude/skills')]).map(d => [`.claude/skills/${d}/SKILL.md`, 2.5 * KB]),
 ]
-try {
-  const hs = readdirSync(join(vault, 'handoffs')).filter(f => f.endsWith('.md') && !f.startsWith('_')).sort().map(f => join(vault, 'handoffs', f))
-  const last = hs.at(-1)
-  if (last) rules.push([last, 1 * KB])
-  for (const f of readdirSync(join(vault, 'codigo'))) rules.push([join(vault, 'codigo', f), 1.8 * KB])
-  for (const f of readdirSync(join(vault, 'specs'))) rules.push([join(vault, 'specs', f), 1.6 * KB])
-  rules.push([join(vault, 'inicio.md'), 2 * KB], [join(vault, '02-gdd.md'), 1.2 * KB])
-} catch { /* vault ausente (CI): confere só o repo */ }
+const vaultRules = [
+  ['00-decisoes.md', 2.6 * KB], ['01-pendentes.md', 3 * KB], ['inicio.md', 2 * KB], ['02-gdd.md', 1.2 * KB],
+  ...list(join(vault, 'codigo')).filter(f => f.endsWith('.md')).map(f => ['codigo/' + f, 1.8 * KB]),
+  ...list(join(vault, 'specs')).filter(f => f.endsWith('.md')).map(f => ['specs/' + f, 1.6 * KB]),
+]
+const last = list(join(vault, 'handoffs')).filter(f => f.endsWith('.md') && !f.startsWith('_')).sort().at(-1)
+if (last) vaultRules.push(['handoffs/' + last, KB])
 
 let bad = 0, sessionLoad = 0
-for (const [file, max] of rules) {
-  let size
-  try { size = Buffer.byteLength(readFileSync(file, 'utf8')) } catch { continue }
-  const name = file.replace(vault + '/', 'vault/')
-  // skill: só a descrição carrega sempre; o corpo entra quando a skill é usada (jogo-sessao é usada sempre)
-  if (name.includes('.claude/skills/') && !name.includes('-sessao/')) sessionLoad += Buffer.byteLength(readFileSync(file, 'utf8').match(/^description:.*$/m)?.[0] ?? '')
-  else if (!/^vault\/(codigo|specs)|inicio|gdd|^docs\//.test(name)) sessionLoad += size
-  if (size > max) { bad++; console.log(`ACIMA  ${name}: ${size} B (limite ${max})`) }
+function fail(msg) { bad++; console.log(msg) }
+function measure(name, txt, max) {
+  const bytes = Buffer.byteLength(txt)
+  console.log(`${bytes > max ? 'ACIMA' : 'OK'}  ${name}: ${bytes} B / ${Math.floor(max)} B`)
+  if (bytes > max) bad++
+  return bytes
 }
-console.log(`peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): ${(sessionLoad / KB).toFixed(1)} KB ≈ ${Math.round(sessionLoad / 3.5)} tokens`)
-
 function checkTestRefs(label, txt) {
-  for (const m of txt.matchAll(/`([\w-]+\.test\.ts) › ([^`]+?)(?:…)?`/g)) {
-    const file = m[1]
-    const needle = m[2].replace('<nível>: ', '').trim()
-    if (file === 'arquivo.test.ts' || needle === 'nome') continue
-    const candidates = [join('src/core', file), join('src/ui', file)]
-    const foundPath = candidates.find(p => existsSync(p))
-    if (!foundPath) {
-      bad++
-      console.log(`SPEC   ${label}: arquivo de teste não encontrado: ${file}`)
-      continue
-    }
-    const src = readFileSync(foundPath, 'utf8')
-    if (!src.includes(needle)) {
-      bad++
-      console.log(`SPEC   ${label}: teste não encontrado: ${file} › ${needle}`)
+  for (const m of txt.matchAll(/`([\w/.-]+\.test\.ts) › ([^`]+)`/g)) {
+    const [, file, raw] = m
+    const needle = raw.replace('<nível>: ', '').trim()
+    if (file === 'arquivo.test.ts' && needle === 'nome') continue
+    const found = [file, join('src/core', file), join('src/ui', file)].find(p => existsSync(p))
+    if (!found) { fail(`SPEC ${label}: arquivo não encontrado: ${file}`); continue }
+    const src = readFileSync(found, 'utf8')
+    // Só títulos de testes, não comentários ou mensagens de assertions.
+    const titles = [...src.matchAll(/^\s*(?:it|test)\(\s*(['"`])([^\n]*?)\1\s*,/gm)].map(m => m[2])
+    if (!titles.some(title => needle.endsWith('…') ? title.includes(needle.slice(0, -1)) : title === needle || title.endsWith(': ' + needle))) {
+      fail(`SPEC ${label}: teste não encontrado: ${file} › ${needle}`)
     }
   }
 }
-
-// Cada critério de aceite citado em specs do vault, vault-patch ou contratos (`arquivo.test.ts › nome`) precisa existir.
-try {
-  for (const f of readdirSync(join(vault, 'specs'))) {
-    checkTestRefs(`specs/${f}`, readFileSync(join(vault, 'specs', f), 'utf8'))
-  }
-} catch { /* vault ausente (CI) */ }
-
-const repoDocs = [
-  'docs/vault-patch.md',
-  'docs/constituicao.md',
-  'docs/pedagogia.md',
-  ...contractFiles.map(([f]) => f),
-]
-for (const doc of repoDocs) {
-  if (!existsSync(doc)) continue
-  checkTestRefs(doc, readFileSync(doc, 'utf8'))
+for (const [file, max] of rules) {
+  if (!existsSync(file)) { fail(`AUSENTE  ${file}`); continue }
+  const txt = readFileSync(file, 'utf8')
+  const bytes = measure(file, txt, max)
+  if (file.includes('/skills/') && !file.includes('-sessao/')) sessionLoad += Buffer.byteLength(txt.match(/^description:.*$/m)?.[0] ?? '')
+  else if (!file.startsWith('docs/')) sessionLoad += bytes
+  if (file.startsWith('docs/')) checkTestRefs(file, txt)
 }
+if (existsSync(vault)) {
+  for (const [file, max] of vaultRules) {
+    const path = join(vault, file)
+    if (!existsSync(path)) { fail(`AUSENTE vault/${file}`); continue }
+    const txt = readFileSync(path, 'utf8')
+    const bytes = measure('vault/' + file, txt, max)
+    if (/^(00-|01-|handoffs\/)/.test(file)) sessionLoad += bytes
+    if (file.startsWith('specs/')) checkTestRefs(file, txt)
+  }
+} else console.log('Vault real ausente: somente patch auditado (não sincronizado).')
 
-process.exit(bad ? 1 : 0)
+if (existsSync('docs/vault-patch.md')) {
+  const patch = readFileSync('docs/vault-patch.md', 'utf8')
+  const seen = new Set()
+  for (const m of patch.matchAll(/^## `([^`]+)`[^\n]*\n\s*```markdown\n([\s\S]*?)^```\s*$/gm)) {
+    const [, file, block] = m
+    const max = vaultRules.find(([f]) => f === file)?.[1] ??
+      (file.startsWith('specs/') ? 1.6 * KB : file.startsWith('handoffs/') ? KB : undefined)
+    if (!max) { fail(`PATCH sem teto: ${file}`); continue }
+    if (seen.has(file)) fail(`PATCH duplicado: ${file}`)
+    seen.add(file)
+    measure('patch/' + file, block, max)
+  }
+  for (const f of ['00-decisoes.md', 'inicio.md', '01-pendentes.md', 'specs/pedagogia.md']) {
+    if (!seen.has(f)) fail(`PATCH ausente: ${f}`)
+  }
+  if (![...seen].some(f => f.startsWith('handoffs/'))) fail('PATCH ausente: handoff')
+}
+console.log(`peso fixo por sessão: ${sessionLoad} B ≈ ${Math.round(sessionLoad / 3.5)} tokens (sem contrato sob demanda)`)
+process.exitCode = bad ? 1 : 0
