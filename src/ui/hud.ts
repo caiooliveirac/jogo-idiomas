@@ -32,6 +32,8 @@ import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento }
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
+/** Distância (m) em que o nome da pessoa mais próxima aparece; além disso, nenhum nome flutua. */
+export const ROTULO_PESSOA_M = 4
 
 const LEVEL_HINT: Record<Level, string> = {
   A1: 'Gestos, duas palavras e tradução sempre visível.',
@@ -707,10 +709,17 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       } else {
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
         for (const l of g.map.labels) tags.push([l.text, l.text, l.at, 0.3, false])
-        for (const n of g.city.npcs.filter(x => x.node)) {
-          const text = g.city.speakers[n.who] ?? n.id
-          tags.push([text, text, n.at, 2.3, true])
+        // Nome de pessoa não flutua no mundo: só o da mais próxima, quando dá para falar com ela
+        // (até 4 m) e fora de diálogo. Placas e lugares continuam como antes.
+        const pessoas: [string, string, { x: number; z: number }, number][] = g.city.npcs.filter(x => x.node)
+          .map(n => { const t = g.city.speakers[n.who] ?? n.id; return [t, t, n.at, 2.3] })
+        if (g.city.lostItem) {
+          const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
+          pessoas.push(['Lena', lenaText, s.lena, 1.6])
         }
+        const longe = (a: { x: number; z: number }) => Math.hypot(a.x - s.player.x, a.z - s.player.z)
+        const perto = s.node ? undefined : pessoas.filter(p => longe(p[2]) <= ROTULO_PESSOA_M).sort((a, b) => longe(a[2]) - longe(b[2]))[0]
+        if (perto) tags.push([perto[0], perto[1], perto[2], perto[3], true])
         for (const sp of g.city.spots ?? []) tags.push([sp.label, sp.label, sp.at, 1.6, true])
         for (const p of orderProps) tags.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
         for (const def of ped?.discoveries ?? []) {
@@ -737,10 +746,6 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           }
         }
         for (const st of g.map.stations ?? []) tags.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
-        if (g.city.lostItem) {
-          const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
-          tags.push(['Lena', lenaText, s.lena, 1.6, true])
-        }
       }
       const activeKeys = new Set<string>()
       for (const [key, text, at, y, isNpc, explicitClass] of tags) {

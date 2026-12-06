@@ -1,0 +1,13 @@
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 68 cenas, 429 falas, 5.3 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 78, em um lugar só 18, nunca ditas pelo jogador 13
+freiburg A2: 68 cenas, 420 falas, 7.7 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 85, em um lugar só 14, nunca ditas pelo jogador 16
+freiburg B1: 68 cenas, 421 falas, 10.5 palavras/fala, 99.7% na faixa do nível · palavras-alvo em uso: 86, em um lugar só 13, nunca ditas pelo jogador 17
+strasbourg A1: 21 cenas, 131 falas, 7.8 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 32, em um lugar só 5, nunca ditas pelo jogador 8
+strasbourg A2: 21 cenas, 130 falas, 10.8 palavras/fala, 98.4% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 10
+strasbourg B1: 21 cenas, 130 falas, 14.9 palavras/fala, 97.7% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 8
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
