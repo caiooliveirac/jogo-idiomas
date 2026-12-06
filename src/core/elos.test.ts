@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ELO_PISO, eloDe, flagDeElo, proximoElo } from './elos.ts'
+import { ELO_PISO, eloDe, flagDeElo, pontosDoElo, proximoElo, somarAoElo } from './elos.ts'
 import { choose, has, newGame, openDialogNode, sayFree, step, visibleChoices } from './game.ts'
 import { activeInterior, enterInterior, executeInteriorAction, interiorNpcPosition, nearbyInteriorAction } from './interiores.ts'
 import { freiburg } from '../content/freiburg.ts'
@@ -92,5 +92,16 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     expect(g.state.events.some(e => e.text === 'Elo de alemão: Bronze!')).toBe(true)
     expect(has(g.state, 'elo:de:pronto')).toBe(true) // Prata ainda espera: outra prova, outro dia
     expect(renderCadernoHtml(g)).toContain('prova para Prata')
+  })
+
+  it('repetir o ritual no mesmo dia real não infla o elo; outro dia, a mesma cena volta a contar', () => {
+    const hero: { elo?: { pontos: Record<string, number>; dia?: string; cenas?: string[] } } = {}
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-07', 4)).toBe(true)
+    expect(pontosDoElo({ hero }, 'de')).toBe(5) // começa de onde o perfil estava (4) + 1
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-07', 5)).toBe(false) // mesma cena, mesmo dia
+    expect(somarAoElo(hero, 'de', 'selin_dia', 1, '2026-12-07', 5)).toBe(true) // outra cena conta
+    expect(somarAoElo(hero, 'de', 'hug_dia', 1, '2026-12-08', 6)).toBe(true) // dia seguinte
+    expect(pontosDoElo({ hero }, 'de')).toBe(7)
+    expect(pontosDoElo({ hero }, 'fr')).toBe(0)
   })
 })
