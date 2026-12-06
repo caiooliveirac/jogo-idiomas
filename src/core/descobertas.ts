@@ -1,8 +1,8 @@
 // Motor declarativo de desafios de descoberta de informação (sem DOM, three.js, áudio ou rede).
 // Regras 2, 3, 4, 9, 10 e 12: zero hardcoding de personagem, cidade ou ID de descoberta.
 // Modalidades não intercambiáveis, ajuda graduada = exposição, efeito físico no mundo e auditoria sem gabarito.
-import { award, newGame, TALK_RADIUS, type Game } from './game.ts'
-import { dist, isBlocked, moveToward, walkingRoute, type MapData } from './map.ts'
+import { award, newGame, walkTo, TALK_RADIUS, type Game } from './game.ts'
+import { dist, distToPath, isBlocked, moveToward, walkingRoute, type MapData } from './map.ts'
 import {
   applyEvidenceByLang,
   CHALLENGE_SCHEMA,
@@ -681,6 +681,17 @@ export function discoveryPointPosition(
   return base
 }
 
+/** Caminhada guiada da descoberta: mantém folga da ronda inteira (independe
+ * da fase do relógio) e de moradores, sem alterar a colisão ou rotas da cidade. */
+export function walkToDiscovery(g: Game, dest: Vec): void {
+  if (g.state.phase !== 'explorar') return
+  const avoid = (p: Vec) => g.city.npcs.some(n => {
+    const clearance = n.node ? TALK_RADIUS + 0.4 : 1.2
+    return dist(p, n.at) < clearance || (n.ronda && distToPath(p, [...n.ronda.pontos, n.ronda.pontos[0]]) < clearance)
+  })
+  walkTo(g, dest, avoid)
+}
+
 /** Uma única posição física para caminhada, confirmação, HUD, minimapa e gate. */
 export function discoveryTargetPosition(target: DiscoveryTarget, map: MapData): Vec {
   return resolveMapAnchor(target.at, target.mapAnchor, map)
@@ -770,7 +781,8 @@ export function validateDiscoveryDef(
         }
         if (Number.isFinite(sp.at?.x) && Number.isFinite(sp.at?.z)) {
           const resolvedAt = discoveryPointPosition(sp, city.content, city.map)
-          if (isBlocked(city.map, resolvedAt)) {
+          if (isBlocked(city.map, resolvedAt) ||
+              (sp.mapAnchor && isBlocked(city.map, resolveMapAnchor(sp.at, sp.mapAnchor, city.map)))) {
             errors.push(`sourcePoint não é caminhável em ${sp.cityId} (${resolvedAt.x}, ${resolvedAt.z})`)
           }
           req(

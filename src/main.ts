@@ -10,6 +10,7 @@ import {
   activeDiscoveryDestination, activeDiscoveryPointInCity, discoveryPointPosition, discoveryTargetPosition,
   discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint,
   type DiscoveryDef,
+  walkToDiscovery,
 } from './core/descobertas.ts'
 import {
   activeOrderPointInCity, cityOrderProps, consultClue, consultOrderWord, nearbyOrderPoint,
@@ -19,6 +20,7 @@ import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
 import { createView } from './render/scene.ts'
+import { acoesHeroi } from './ui/acoes-heroi.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
@@ -189,7 +191,7 @@ const discoveryCtrl = createDiscoveryController({
   onPersist: () => saveState(ref.current),
   onWalkTo: point => {
     const g = ref.current
-    if (g && g.state.phase === 'explorar') walkTo(g, point)
+    if (g && g.state.phase === 'explorar') walkToDiscovery(g, point)
   },
   onWalkToStation: () => {
     const g = ref.current
@@ -271,7 +273,7 @@ function showForecast(challengeId?: string) {
       const pt = activeDiscoveryPointInCity(def, g.state.discoveries[def.id], g.city.id)
       el.hidden = true
       if (pt && g.state.phase === 'explorar') {
-        walkTo(g, pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map))
+        walkToDiscovery(g, pt.target ? discoveryTargetPosition(pt.target, g.map) : discoveryPointPosition(pt.point, g.city, g.map))
       }
     }
   })
@@ -526,6 +528,7 @@ else {
 }
 
 bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => setTarget(ref.current!, p))
+const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
@@ -554,10 +557,11 @@ addEventListener('keydown', e => {
         } else {
           const disc = nearbyDiscoveryPoint(ref.current, DISCOVERIES)
           if (disc) discoveryCtrl.openDiscovery(disc.discovery, disc.point, disc.mode)
+          else if (e.key === ' ') acoesH.tecla(' ', ref.current)
         }
       }
     }
-  }
+  } else if (ref.current) acoesH.tecla(e.key, ref.current)
 })
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
 addEventListener('resize', () => view.resize())
@@ -596,12 +600,14 @@ function frame(now: number) {
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
     // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
+    acoesH.quadro(g, !!(dx || dz || g.state.target))
     let rem = overlayOpen() ? 0 : frameDt
     while (rem > 0) {
       const dt = Math.min(0.05, rem)
       rem -= dt
       const prevPhase = g.state.phase
       if (dx || dz) nudge(g, view.movement(dx, -dz), dt)
+      acoesH.passo(g, dt)
       if (bot && !vocabCtrl.isOpen()) {
         // no diálogo, o robô espera a fala tocar (ou 2,5 s) para o vídeo ser legível
         if (g.state.phase === 'dialogo') {

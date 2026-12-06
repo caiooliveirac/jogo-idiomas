@@ -1,0 +1,20 @@
+
+> build
+> vite build && node scripts/escala.mjs --json > dist/escala.json
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 74 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         28.14 kB │ gzip:   6.26 kB
+dist/assets/calibracao-ui-aPmVkuPw.js    2.53 kB │ gzip:   1.44 kB
+dist/assets/index-YTXVLXlT.js            2.73 kB │ gzip:   1.32 kB
+dist/assets/main-D6vGrAsA.js           299.40 kB │ gzip:  83.16 kB
+dist/assets/input-BqAnQXru.js          854.41 kB │ gzip: 228.56 kB
+
+✓ built in 422ms
+build exit=0

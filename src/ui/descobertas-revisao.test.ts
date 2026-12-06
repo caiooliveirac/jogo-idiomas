@@ -9,7 +9,7 @@ import { rpg } from '../content/rpg.ts'
 import {
   activeDiscoveryDestination, construirVisaoDescoberta, confirmDiscoveryArrival, discoveryChallengeId,
   discoveryPointPosition, discoveryRewardFlags, discoveryTargetPosition,
-  nearbyDiscoveryArrival, nearbyDiscoveryPoint, recordDiscoveryAudioPlayed,
+  nearbyDiscoveryArrival, nearbyDiscoveryPoint, recordDiscoveryAudioPlayed, walkToDiscovery,
   type DiscoveryDef,
 } from '../core/descobertas.ts'
 import { newGame, step, walkTo, type Game } from '../core/game.ts'
@@ -114,9 +114,10 @@ function documentStub() {
 }
 afterEach(() => vi.unstubAllGlobals())
 
-function walk(g: Game, at: Vec) {
+function walk(g: Game, at: Vec, discovery = true) {
   expect(isBlocked(g.map, at)).toBe(false)
-  walkTo(g, at)
+  if (discovery) walkToDiscovery(g, at)
+  else walkTo(g, at)
   let steps = 0
   for (; steps < 2400 && g.state.target && g.state.phase === 'explorar'; steps++) {
     const before = { ...g.state.player }
@@ -195,7 +196,7 @@ function harness(def: DiscoveryDef, level: Level = 'B1', initialRaw: string | nu
     container: panel as unknown as HTMLElement, discoveries: DISCOVERIES, getGame: () => ref.current,
     cityNames, isMuted: () => muted, availableAudioIds: () => new Set(audioIds),
     onPersist: persist, onWalkTo: at => walk(ref.current, at),
-    onWalkToStation: () => walk(ref.current, ref.current.map.stations![0].at),
+    onWalkToStation: () => walk(ref.current, ref.current.map.stations![0].at, false),
     onOpenVocab: req => {
       expect(req.discovery).toBeDefined()
       callbacks = discoveryVocabCallbacks(ref.current, req.discovery!, persist)
@@ -259,7 +260,7 @@ function harness(def: DiscoveryDef, level: Level = 'B1', initialRaw: string | nu
   }
   const atStation = () => {
     ctrl.close()
-    walk(ref.current, ref.current.map.stations![0].at)
+    walk(ref.current, ref.current.map.stations![0].at, false)
     expect(ref.current.state.atStation).toBeTruthy()
     stationPanel(ref.current, world, to => reload(to), ORDERS, false, DISCOVERIES)
   }
