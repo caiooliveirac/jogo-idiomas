@@ -29,6 +29,8 @@ const ritual = (nivel: Level): Dialog[string] => ({
     { who: 'hug', de: nivel === 'A1' ? 'Was möchten Sie?' : 'Was darf es heute sein?', pt: 'O que vai ser hoje?', if: '!hug:stammkunde' },
     // Palavras que o jogador já encontrou e ainda não lembrou sozinho voltam aqui (flags `rev:`, skill jogo-vocabulario).
     { who: 'hug', if: 'rev:tüte', de: nivel === 'A1' ? 'Heute mit Tüte?' : 'Möchten Sie heute eine Tüte dazu?', pt: 'Hoje com saquinho?' },
+    { who: 'hug', if: 'rev:fahrrad', de: nivel === 'A1' ? 'Nico war mit dem Fahrrad hier.' : 'Der Nico war heute schon mit dem Fahrrad hier.', pt: 'O Nico já passou aqui de bicicleta hoje.' },
+    { who: 'hug', if: 'rev:kuchen', de: nivel === 'A1' ? 'Kuchen? Den hat Selin im Café.' : 'Kuchen backe ich nicht, den gibt es bei Selin im Café.', pt: 'Bolo eu não faço, tem no café da Selin.' },
     { who: 'hug', if: 'rev:brot', de: nivel === 'A1' ? 'Das Brot ist noch warm!' : 'Das Brot ist heute noch ganz warm.', pt: 'O pão ainda está quentinho!' },
     ...novidade(nivel),
     // O que a padeira ouviu dos outros fios (memória que atravessa a cidade).

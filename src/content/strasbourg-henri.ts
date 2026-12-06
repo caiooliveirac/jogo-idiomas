@@ -12,6 +12,7 @@ const A1: Dialog = {
       { who: 'joris', de: 'Ah, te voilà! Oui, oui!', pt: 'Ah, aí está você! Sim, sim!' },
       { who: 'joris', de: 'Je parle un peu français.', pt: 'Falo um pouco de francês.' },
       { who: 'joris', de: 'Regarde! Mon travail est sur ce toit.', pt: 'Olha! Meu trabalho está naquele telhado.' },
+      { who: 'joris', if: 'rev:cahier', de: 'Tu as ton cahier?', pt: 'Você está com seu caderno?' },
     ],
     choices: [
       { de: 'Tu es à Fribourg?', pt: 'Você está em Freiburg?', ok: false, reply: [{ who: 'joris', de: 'Non! Je suis à Strasbourg, maintenant!', pt: 'Não! Agora estou em Estrasburgo!' }] },
@@ -39,6 +40,7 @@ const A1: Dialog = {
   },
   henri_c2: {
     lines: [
+      { who: 'henri', if: 'rev:lettre', de: 'Merci pour la lettre!', pt: 'Obrigado pela carta!' },
       { who: 'henri', de: 'Ah, te voilà! Joris a un message.', pt: 'Ah, aí está você! O Joris tem um recado.' },
       { who: 'henri', de: 'Il travaille sur un toit, près de la cathédrale.', pt: 'Ele trabalha num telhado, perto da catedral.' },
     ],
@@ -56,6 +58,7 @@ const A2: Dialog = {
     lines: [
       { who: 'joris', de: 'Ah, te voilà! Oui! Moi aussi, j’apprends le français.', pt: 'Ah, aí está você! Sim! Eu também estou aprendendo francês.' },
       { who: 'joris', de: 'Regarde ce toit, à côté de la cathédrale: c’est mon travail!', pt: 'Olha aquele telhado, ao lado da catedral: é o meu trabalho!' },
+      { who: 'joris', if: 'rev:cahier', de: 'Tu as ton cahier de voyage? Je veux voir!', pt: 'Está com seu caderno de viagem? Me mostra!' },
     ],
     choices: [
       { de: 'Tu es encore à Fribourg?', pt: 'Você ainda está em Freiburg?', ok: false, reply: [{ who: 'joris', de: 'Non, non! Maintenant, je suis à Strasbourg.', pt: 'Não, não! Agora estou em Estrasburgo.' }] },
@@ -83,6 +86,7 @@ const A2: Dialog = {
   },
   henri_c2: {
     lines: [
+      { who: 'henri', if: 'rev:lettre', de: 'Merci encore pour la lettre de Joris!', pt: 'Obrigado de novo pela carta do Joris!' },
       { who: 'henri', de: 'Ah, te voilà! Joris a laissé un message pour toi.', pt: 'Ah, aí está você! O Joris deixou um recado para você.' },
       { who: 'henri', de: 'Il travaille sur un toit, près de la cathédrale.', pt: 'Ele trabalha num telhado, perto da catedral.' },
     ],
@@ -100,6 +104,7 @@ const B1: Dialog = {
     lines: [
       { who: 'joris', de: 'Ah, te voilà! Oui! Tu vois, moi aussi, j’apprends le français, mot par mot.', pt: 'Ah, aí está você! Sim! Viu, eu também estou aprendendo francês, palavra por palavra.' },
       { who: 'joris', de: 'Regarde le toit de cette vieille maison, juste à côté de la cathédrale: c’est mon travail de la semaine!', pt: 'Olha o telhado daquela casa antiga, bem ao lado da catedral: é o meu trabalho da semana!' },
+      { who: 'joris', if: 'rev:cahier', de: 'Tu as toujours ton cahier de voyage? Je veux voir ton tampon!', pt: 'Ainda está com seu caderno de viagem? Me mostra os carimbos!' },
     ],
     choices: [
       { de: 'Je croyais que tu travaillais encore à Fribourg.', pt: 'Eu achava que você ainda trabalhava em Freiburg.', ok: false, reply: [{ who: 'joris', de: 'Non, non! Sur la route, on ne reste jamais longtemps. Maintenant, c’est Strasbourg.', pt: 'Não, não! Na estrada nunca se fica muito tempo. Agora é Estrasburgo.' }] },
@@ -127,6 +132,7 @@ const B1: Dialog = {
   },
   henri_c2: {
     lines: [
+      { who: 'henri', if: 'rev:lettre', de: 'Merci encore pour la lettre de Joris, elle m’a fait très plaisir.', pt: 'Obrigado de novo pela carta do Joris, gostei muito.' },
       { who: 'henri', de: 'Ah, te voilà! Joris est passé ce matin et il a laissé un message pour toi.', pt: 'Ah, aí está você! O Joris passou hoje cedo e deixou um recado para você.' },
       { who: 'henri', de: 'Il travaille sur le toit d’une vieille maison, juste à côté de la cathédrale.', pt: 'Ele trabalha no telhado de uma casa antiga, bem ao lado da catedral.' },
     ],
