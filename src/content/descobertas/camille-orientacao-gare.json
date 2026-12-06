@@ -1,0 +1,915 @@
+{
+  "id": "camille-orientacao-gare",
+  "title": "Orientação na Gare com Camille",
+  "summary": "Interpretar com Camille o plano e as direções em francês perto da Gare de Strasbourg, localizar o destino certo (Cathédrale, Maison Kammerzell ou Quai de l’Ill) e confirmar a chegada no local.",
+  "lang": "fr",
+  "challengeId": "strasbourg-camille-orientacao",
+  "pedagogy": {
+    "title": "Orientação na Gare de Strasbourg com Camille (francês)",
+    "interest": {
+      "id": "interesse:orientacao-viagem",
+      "titulo": "Orientação urbana em Strasbourg com Camille",
+      "detalhe": "Ler direções e referências espaciais em francês perto da Gare para circular pela Place de la Cathédrale e planejar o retorno de trem."
+    },
+    "vocabAlvo": [
+      "le plan",
+      "la gare",
+      "tout droit",
+      "à droite",
+      "au sud",
+      "la cathédrale",
+      "le quai",
+      "la rivière",
+      "le chemin",
+      "le train"
+    ]
+  },
+  "sourcePoint": {
+    "cityId": "strasbourg",
+    "at": { "x": -21, "z": 4 },
+    "label": "Gare de Strasbourg · Camille",
+    "propKind": "placa",
+    "npcId": "camille",
+    "actionLabel": "Ver o plano da praça com Camille",
+    "color": "#2f6b5c",
+    "sign": "Plan de Strasbourg · Gare"
+  },
+  "targets": [
+    {
+      "id": "cathedrale",
+      "title": "Cathédrale",
+      "subtitle": "Tout droit, côté nord",
+      "at": { "x": 0, "z": 1.5 },
+      "featureLabel": "catedral gótica de arenito rosado em frente ao norte",
+      "arrivalLabel": "Confirmar chegada na Cathédrale",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Cathédrale gothique en grès rose avec haute flèche élancée et rosace centrale au nord",
+        "background": "#f6ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f6ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 14, "y": 96, "width": 152, "height": 12, "rx": 3, "fill": "#d8c7a8" } },
+          { "kind": "rect", "attrs": { "x": 54, "y": 54, "width": 72, "height": 44, "fill": "#c47d67", "stroke": "#563024", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 60, "y": 32, "width": 20, "height": 66, "fill": "#cf8973", "stroke": "#563024", "stroke-width": 2 } },
+          { "kind": "polygon", "attrs": { "points": "58,32 70,10 82,32", "fill": "#9f4d3b", "stroke": "#563024", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 100, "y": 46, "width": 20, "height": 52, "fill": "#c47d67", "stroke": "#563024", "stroke-width": 2 } },
+          { "kind": "circle", "attrs": { "cx": 90, "cy": 68, "r": 9, "fill": "#f6e4bc", "stroke": "#563024", "stroke-width": 2 } },
+          { "kind": "circle", "attrs": { "cx": 90, "cy": 68, "r": 4, "fill": "#d89d42" } },
+          { "kind": "path", "attrs": { "d": "M82 98 L82 85 Q90 77 98 85 L98 98 Z", "fill": "#563024" } }
+        ]
+      },
+      "caption": {
+        "text": "Grande église en grès rose, tout droit au nord.",
+        "pt": "Grande igreja de arenito rosado, em frente ao norte."
+      },
+      "description": {
+        "text": "Tout droit depuis la gare, côté nord de la place, se dresse un sanctuaire gothique en grès rose célèbre pour sa flèche élancée et sa grande rosace vitrée.",
+        "pt": "Seguindo em frente desde a estação, no lado norte da praça, ergue-se um santuário gótico de arenito rosado famoso pela flecha esguia e pela grande rosácea de vitral."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Tout droit au nord : la haute flèche rose et la rosace.",
+          "pt": "Em frente ao norte: a alta torre pontuda rosada e a rosácea."
+        },
+        "A2": {
+          "text": "En marchant tout droit vers le nord de la place, on arrive devant le portail en grès rose et la très haute flèche.",
+          "pt": "Caminhando em frente para o norte da praça, chega-se diante do portal de arenito rosado e da altíssima torre pontuda."
+        },
+        "B1": {
+          "text": "Ce monument gothique en grès rose domine tout le nord de l’esplanade ; son unique flèche élancée et sa rosace vitrée servent de repère depuis la gare.",
+          "pt": "Este monumento gótico de arenito rosado domina todo o norte da esplanada; sua única torre esguia e sua rosácea de vitral servem de referência desde a estação."
+        }
+      },
+      "arrivalScene": {
+        "A1": {
+          "speaker": "Panneau de la place",
+          "lines": [
+            {
+              "text": "Cathédrale Notre-Dame · Tout droit depuis la gare.",
+              "pt": "Cathédrale Notre-Dame · Em frente desde a estação."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Panneau de la place",
+          "lines": [
+            {
+              "text": "Vous voici devant le grand portail en grès rose de la cathédrale de Strasbourg.",
+              "pt": "Eis você diante do grande portal de arenito rosado da catedral de Strasbourg."
+            },
+            {
+              "text": "Sa flèche unique s’élève au-dessus de toute la place.",
+              "pt": "Sua torre pontuda única se ergue acima de toda a praça."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Panneau de la place",
+          "lines": [
+            {
+              "text": "La dentelle de grès rose et la grande rosace confirment la Cathédrale au nord de l’esplanade.",
+              "pt": "O rendilhado de arenito rosado e a grande rosácea confirmam a Cathédrale ao norte da esplanada."
+            },
+            {
+              "text": "De ce parvis, le retour vers la gare à l’ouest et le train pour Fribourg restent faciles à repérer.",
+              "pt": "Deste adro, o retorno para a estação a oeste e o trem para Freiburg continuam fáceis de localizar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "maison-kammerzell",
+      "title": "Maison Kammerzell",
+      "subtitle": "À droite, façade à colombages",
+      "at": { "x": -10, "z": 9 },
+      "featureLabel": "casa histórica de enxaimel e madeira esculpida à direita",
+      "arrivalLabel": "Confirmar chegada na Maison Kammerzell",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Maison alsacienne à colombages sombres, boiseries sculptées et fenêtres serrées à droite",
+        "background": "#f6ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f6ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 14, "y": 96, "width": 152, "height": 12, "rx": 3, "fill": "#d8c7a8" } },
+          { "kind": "rect", "attrs": { "x": 46, "y": 40, "width": 88, "height": 58, "fill": "#efe2c8", "stroke": "#563b28", "stroke-width": 2 } },
+          { "kind": "polygon", "attrs": { "points": "40,40 90,14 140,40", "fill": "#7f3b2c", "stroke": "#4b2219", "stroke-width": 2 } },
+          { "kind": "line", "attrs": { "x1": 46, "y1": 58, "x2": 134, "y2": 58, "stroke": "#563b28", "stroke-width": 2.4 } },
+          { "kind": "line", "attrs": { "x1": 46, "y1": 76, "x2": 134, "y2": 76, "stroke": "#563b28", "stroke-width": 2.4 } },
+          { "kind": "line", "attrs": { "x1": 68, "y1": 40, "x2": 68, "y2": 98, "stroke": "#563b28", "stroke-width": 2 } },
+          { "kind": "line", "attrs": { "x1": 90, "y1": 40, "x2": 90, "y2": 98, "stroke": "#563b28", "stroke-width": 2 } },
+          { "kind": "line", "attrs": { "x1": 112, "y1": 40, "x2": 112, "y2": 98, "stroke": "#563b28", "stroke-width": 2 } },
+          { "kind": "line", "attrs": { "x1": 46, "y1": 40, "x2": 68, "y2": 58, "stroke": "#563b28", "stroke-width": 1.6 } },
+          { "kind": "line", "attrs": { "x1": 134, "y1": 40, "x2": 112, "y2": 58, "stroke": "#563b28", "stroke-width": 1.6 } },
+          { "kind": "rect", "attrs": { "x": 52, "y": 62, "width": 10, "height": 10, "fill": "#8ca6bc", "stroke": "#563b28", "stroke-width": 1.2 } },
+          { "kind": "rect", "attrs": { "x": 74, "y": 62, "width": 10, "height": 10, "fill": "#8ca6bc", "stroke": "#563b28", "stroke-width": 1.2 } },
+          { "kind": "rect", "attrs": { "x": 96, "y": 62, "width": 10, "height": 10, "fill": "#8ca6bc", "stroke": "#563b28", "stroke-width": 1.2 } },
+          { "kind": "rect", "attrs": { "x": 118, "y": 62, "width": 10, "height": 10, "fill": "#8ca6bc", "stroke": "#563b28", "stroke-width": 1.2 } }
+        ]
+      },
+      "caption": {
+        "text": "Vieille maison à colombages en bois, à droite.",
+        "pt": "Antiga casa de enxaimel de madeira, à direita."
+      },
+      "description": {
+        "text": "En tournant à droite en venant de la gare, on découvre une demeure Renaissance célèbre pour ses colombages sombres, ses boiseries sculptées et ses rangées de petites fenêtres.",
+        "pt": "Virando à direita vindo da estação, descobre-se uma residência renascentista famosa pelo enxaimel escuro, pelas madeiras esculpidas e pelas fileiras de janelinhas."
+      },
+      "inspect": {
+        "A1": {
+          "text": "À droite de la gare : la vieille maison en bois à colombages.",
+          "pt": "À direita da estação: a velha casa de madeira em enxaimel."
+        },
+        "A2": {
+          "text": "Juste à droite en quittant la gare, cette bâtisse alsacienne montre des poutres sombres, des colombages et des fenêtres serrées.",
+          "pt": "Logo à direita ao sair da estação, esta construção alsaciana mostra vigas escuras, enxaimel e janelas juntinhas."
+        },
+        "B1": {
+          "text": "Tournée vers la place à droite du chemin de la gare, cette demeure Renaissance marie boiseries sculptées, colombages sombres et multiples fenêtres — tout près de l’étal du bouquiniste Henri.",
+          "pt": "Voltada para a praça à direita do caminho da estação, esta residência renascentista combina madeiras esculpidas, enxaimel escuro e várias janelas — bem perto da banca do livreiro Henri."
+        }
+      },
+      "arrivalScene": {
+        "A1": {
+          "speaker": "Panneau historique",
+          "lines": [
+            {
+              "text": "Maison Kammerzell · Vieille maison à colombages à droite de la gare.",
+              "pt": "Maison Kammerzell · Antiga casa de enxaimel à direita da estação."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Panneau historique",
+          "lines": [
+            {
+              "text": "Vous êtes devant la Maison Kammerzell et ses célèbres colombages en bois.",
+              "pt": "Você está diante da Maison Kammerzell e de seu famoso enxaimel de madeira."
+            },
+            {
+              "text": "Tout près de la façade, le bouquiniste Henri prépare ses livres anciens.",
+              "pt": "Bem perto da fachada, o livreiro Henri organiza seus livros antigos."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Panneau historique",
+          "lines": [
+            {
+              "text": "Les boiseries sculptées et les colombages sombres confirment la Maison Kammerzell sur le côté droit de la place.",
+              "pt": "As madeiras esculpidas e o enxaimel escuro confirmam a Maison Kammerzell no lado direito da praça."
+            },
+            {
+              "text": "C’est aussi le point de repère idéal pour retrouver le comptoir d’Henri ou regagner la gare vers Fribourg.",
+              "pt": "É também o ponto de referência ideal para encontrar o balcão do Henri ou voltar à estação rumo a Freiburg."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "quai-ill",
+      "title": "Quai de l’Ill",
+      "subtitle": "Au sud, au bord de la rivière",
+      "at": { "x": 5, "z": 20 },
+      "featureLabel": "cais de pedra à beira do rio ao sul",
+      "arrivalLabel": "Confirmar chegada no Quai de l’Ill",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Quai pavé au sud au bord de la rivière bleue l’Ill avec parapets et pont en pierre",
+        "background": "#f6ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f6ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 12, "y": 72, "width": 156, "height": 36, "fill": "#6da2be" } },
+          { "kind": "path", "attrs": { "d": "M18 86 Q36 80 54 86 T90 86 T126 86 T162 86", "fill": "none", "stroke": "#eef8fc", "stroke-width": 2, "stroke-linecap": "round" } },
+          { "kind": "path", "attrs": { "d": "M22 98 Q42 92 62 98 T102 98 T142 98", "fill": "none", "stroke": "#eef8fc", "stroke-width": 1.6, "opacity": 0.85, "stroke-linecap": "round" } },
+          { "kind": "rect", "attrs": { "x": 12, "y": 54, "width": 156, "height": 18, "fill": "#cbbba1", "stroke": "#6e5c45", "stroke-width": 1.8 } },
+          { "kind": "line", "attrs": { "x1": 12, "y1": 50, "x2": 168, "y2": 50, "stroke": "#6e5c45", "stroke-width": 2.4 } },
+          { "kind": "path", "attrs": { "d": "M112 54 L164 54 L164 72 L152 72 A14 13 0 0 0 124 72 L112 72 Z", "fill": "#a58867", "stroke": "#5a4631", "stroke-width": 1.8 } },
+          { "kind": "rect", "attrs": { "x": 34, "y": 32, "width": 6, "height": 22, "fill": "#6d4c33" } },
+          { "kind": "circle", "attrs": { "cx": 37, "cy": 28, "r": 13, "fill": "#6d9767", "stroke": "#3f603b", "stroke-width": 1.6 } }
+        ]
+      },
+      "caption": {
+        "text": "Promenade au sud, au bord de la rivière.",
+        "pt": "Passeio ao sul, à beira do rio."
+      },
+      "description": {
+        "text": "Tout au sud, derrière les boulangeries, une promenade pavée longe les berges calmes de la rivière où l’on entend parfois un accordéon près de l’eau.",
+        "pt": "Bem ao sul, atrás das padarias, um passeio de pedra acompanha as margens calmas do rio onde às vezes se ouve um acordeão perto da água."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Au sud : l’eau calme de la rivière et la promenade pavée.",
+          "pt": "Ao sul: a água calma do rio e o passeio de pedra."
+        },
+        "A2": {
+          "text": "En descendant vers le sud derrière les maisons, on rejoint la promenade au bord de l’eau et les berges paisibles.",
+          "pt": "Descendo para o sul atrás das casas, chega-se ao passeio à beira da água e às margens tranquilas."
+        },
+        "B1": {
+          "text": "Au bord sud du quartier, la promenade pavée épouse les berges de la rivière, loin du vacarme des rails et tout près du coin où résonne l’accordéon.",
+          "pt": "Na borda sul do bairro, o passeio de pedra acompanha as margens do rio, longe do barulho dos trilhos e bem perto do canto onde ressoa o acordeão."
+        }
+      },
+      "arrivalScene": {
+        "A1": {
+          "speaker": "Panneau du quai",
+          "lines": [
+            {
+              "text": "Quai de l’Ill · La rivière coule doucement au sud de la place.",
+              "pt": "Quai de l’Ill · O rio corre devagar ao sul da praça."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Panneau du quai",
+          "lines": [
+            {
+              "text": "Vous voilà sur le Quai de l’Ill, tout au sud derrière la boulangerie.",
+              "pt": "Aí está você no Quai de l’Ill, bem ao sul atrás da padaria."
+            },
+            {
+              "text": "Plus loin sur la berge, Théo laisse parfois son étui d’accordéon ouvert.",
+              "pt": "Mais adiante na margem, Théo às vezes deixa seu estojo de acordeão aberto."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Panneau du quai",
+          "lines": [
+            {
+              "text": "Le clapotis de la rivière et la promenade pavée confirment le Quai de l’Ill au bord sud du quartier.",
+              "pt": "O marulhar do rio e o passeio de pedra confirmam o Quai de l’Ill na borda sul do bairro."
+            },
+            {
+              "text": "Quand viendra l’heure du train pour Fribourg, le plan de Camille vous ramènera aisément jusqu’à la gare.",
+              "pt": "Quando chegar a hora do trem para Freiburg, o roteiro de Camille levará você facilmente de volta à estação."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "destino-kammerzell",
+      "correctTargetId": "maison-kammerzell",
+      "summary": "Localizar a Maison Kammerzell à direita pela fachada de enxaimel e madeiras esculpidas",
+      "source": {
+        "A1": {
+          "speaker": "Camille",
+          "heading": "Plan de la Gare · Étape 1",
+          "lines": [
+            {
+              "text": "Bonjour ! Je suis Camille. Voici le plan près de la gare.",
+              "pt": "Bom dia! Eu sou a Camille. Aqui está o mapa perto da estação."
+            },
+            {
+              "text": "Tourne à droite pour voir la vieille maison à colombages en bois — pas tout droit au nord !",
+              "pt": "Vire à direita para ver a velha casa de madeira em enxaimel — não em frente ao norte!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Camille",
+          "heading": "Plan de Strasbourg · À droite",
+          "lines": [
+            {
+              "text": "Bonjour et bienvenue près de la gare ! Sur mon plan, chaque repère a son chemin précis.",
+              "pt": "Bom dia e bem-vindo perto da estação! No meu mapa, cada marco tem seu caminho exato."
+            },
+            {
+              "text": "Prenez juste à droite en quittant la gare jusqu’à la bâtisse alsacienne aux colombages et aux poutres sombres — ni la rivière au sud ni la haute flèche au nord.",
+              "pt": "Pegue logo à direita ao sair da estação até a construção alsaciana com enxaimel e vigas escuras — nem o rio ao sul nem a torre pontuda alta ao norte."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Camille",
+          "heading": "Itinéraire de la Gare · Façade Renaissance",
+          "lines": [
+            {
+              "text": "Bonjour ! Avant de reprendre votre train vers Fribourg, lisons cet itinéraire sur le plan de la gare.",
+              "pt": "Bom dia! Antes de pegar novamente seu trem para Freiburg, leiamos este roteiro no mapa da estação."
+            },
+            {
+              "text": "Votre étape se trouve à droite du chemin : une demeure Renaissance célèbre pour ses colombages sombres, ses boiseries sculptées et ses rangées de petites fenêtres — ne filez ni vers le grès rose ni vers les berges.",
+              "pt": "Sua parada fica à direita do caminho: uma residência renascentista famosa pelo enxaimel escuro, pelas madeiras esculpidas e pelas fileiras de janelinhas — não siga nem para o arenito rosado nem para as margens."
+            }
+          ]
+        }
+      },
+      "hint": {
+        "A1": {
+          "text": "Indice : Regarde à droite la vieille maison en bois à colombages.",
+          "pt": "Dica: Olhe à direita a velha casa de madeira em enxaimel."
+        },
+        "A2": {
+          "text": "Conseil : Tournez à droite depuis la gare vers la bâtisse aux poutres sombres.",
+          "pt": "Dica: Vire à direita desde a estação rumo à construção com vigas escuras."
+        },
+        "B1": {
+          "text": "Repère : Cherchez à droite du chemin les boiseries sculptées et les colombages sombres près d’Henri.",
+          "pt": "Referência: Procure à direita do caminho as madeiras esculpidas e o enxaimel escuro perto do Henri."
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Pas encore ! Sur le plan, la maison à colombages est à droite.",
+          "pt": "Ainda não! No mapa, a casa de enxaimel fica à direita."
+        },
+        "A2": {
+          "text": "Ce n’est pas ce repère : l’itinéraire indique de tourner à droite vers la bâtisse à colombages.",
+          "pt": "Não é essa referência: o roteiro indica virar à direita rumo à construção em enxaimel."
+        },
+        "B1": {
+          "text": "Relisez le plan de la gare : nous visons la demeure Renaissance aux boiseries sculptées sur la droite.",
+          "pt": "Releia o mapa da estação: buscamos a residência renascentista de madeiras esculpidas à direita."
+        }
+      },
+      "wrongTargetFeedback": {
+        "cathedrale": {
+          "A1": {
+            "text": "C’est la grande église en grès rose tout droit ! Nous cherchons la maison à colombages à droite.",
+            "pt": "Essa é a grande igreja de arenito rosado em frente! Procuramos a casa de enxaimel à direita."
+          },
+          "A2": {
+            "text": "La cathédrale se trouve tout droit au nord, mais l’itinéraire tourne à droite vers les colombages.",
+            "pt": "A catedral fica em frente ao norte, mas o roteiro vira à direita rumo ao enxaimel."
+          },
+          "B1": {
+            "text": "Le sanctuaire en grès rose et sa rosace dominent le nord — l’étape attendue est la demeure à colombages sombres sur votre droite.",
+            "pt": "O santuário de arenito rosado e sua rosácea dominam o norte — a parada esperada é a residência de enxaimel escuro à sua direita."
+          }
+        },
+        "quai-ill": {
+          "A1": {
+            "text": "C’est la rivière au sud ! La vieille maison en bois est à droite.",
+            "pt": "Esse é o rio ao sul! A velha casa de madeira fica à direita."
+          },
+          "A2": {
+            "text": "Le quai longe la rivière tout au sud, alors que le plan vous invite à tourner à droite vers les poutres sombres.",
+            "pt": "O cais acompanha o rio bem ao sul, enquanto o mapa convida você a virar à direita rumo às vigas escuras."
+          },
+          "B1": {
+            "text": "Les berges calmes de la rivière s’étendent tout au sud — cherchez plutôt à droite les boiseries sculptées de la demeure Renaissance.",
+            "pt": "As margens calmas do rio estendem-se bem ao sul — procure antes à direita as madeiras esculpidas da residência renascentista."
+          }
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Bravo ! C’est la Maison Kammerzell, à droite ! Garde mon plan pour y aller.",
+          "pt": "Bravo! É a Maison Kammerzell, à direita! Guarde meu mapa para ir até lá."
+        },
+        "A2": {
+          "text": "Très bien lu ! La Maison Kammerzell vous attend à droite. Prenez mon plan annoté, il note aussi le train vers Fribourg.",
+          "pt": "Muito bem lido! A Maison Kammerzell espera você à direita. Leve meu mapa anotado, ele registra também o trem para Freiburg."
+        },
+        "B1": {
+          "text": "Parfaitement repéré : la demeure Renaissance à colombages est bien la Maison Kammerzell. Voici mon plan de Strasbourg — vous y trouverez aussi le chemin retour vers la gare et le train de Fribourg.",
+          "pt": "Perfeitamente localizado: a residência renascentista em enxaimel é mesmo a Maison Kammerzell. Aqui está meu mapa de Strasbourg — nele há também o caminho de volta para a estação e o trem de Freiburg."
+        }
+      },
+      "arrivalConfirm": {
+        "A1": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Super ! Tu as trouvé la Maison Kammerzell du premier coup !",
+              "pt": "Ótimo! Você encontrou a Maison Kammerzell de primeira!"
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Bien joué ! Après un second coup d’œil au plan, te voilà à la Maison Kammerzell.",
+              "pt": "Muito bem! Depois de uma segunda olhada no mapa, eis você na Maison Kammerzell."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Bravo ! Vous avez suivi la direction à droite sans hésiter jusqu’à la Maison Kammerzell.",
+              "pt": "Parabéns! Você seguiu a direção à direita sem hesitar até a Maison Kammerzell."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Très bien ! Après votre correction, vous voici devant les colombages de la Maison Kammerzell.",
+              "pt": "Muito bom! Após sua correção, eis você diante do enxaimel da Maison Kammerzell."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Remarquable : vous avez reconnu d’emblée la demeure Renaissance sur le plan et confirmé votre arrivée.",
+              "pt": "Notável: você reconheceu de imediato a residência renascentista no mapa e confirmou sua chegada."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Arrivée confirmée ! Après vérification, les boiseries sculptées de la Maison Kammerzell correspondent parfaitement.",
+              "pt": "Chegada confirmada! Após a verificação, as madeiras esculpidas da Maison Kammerzell batem perfeitamente."
+            }
+          ]
+        }
+      },
+      "producoes": {
+        "A1": [
+          "Je vais à droite vers la Maison Kammerzell.",
+          "La Maison Kammerzell est à droite."
+        ],
+        "A2": [
+          "Je tourne à droite pour rejoindre la Maison Kammerzell.",
+          "Mon chemin mène à la Maison Kammerzell."
+        ],
+        "B1": [
+          "Cet itinéraire indique la Maison Kammerzell sur la droite.",
+          "Je me dirige à droite vers la Maison Kammerzell."
+        ]
+      }
+    },
+    {
+      "id": "destino-ill",
+      "correctTargetId": "quai-ill",
+      "summary": "Localizar o Quai de l’Ill ao sul pelo passeio pavimentado à beira do rio",
+      "source": {
+        "A1": {
+          "speaker": "Camille",
+          "heading": "Plan de la Gare · Étape 2",
+          "lines": [
+            {
+              "text": "Bonjour ! Je suis Camille. Regarde le second chemin sur le plan de la gare.",
+              "pt": "Bom dia! Eu sou a Camille. Olhe o segundo caminho no mapa da estação."
+            },
+            {
+              "text": "Va au sud jusqu’au bord de la rivière et de la promenade pavée — pas à droite !",
+              "pt": "Vá ao sul até a beira do rio e do passeio de pedra — não à direita!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Camille",
+          "heading": "Plan de Strasbourg · Cap au sud",
+          "lines": [
+            {
+              "text": "Bonjour ! Voici un autre parcours très agréable noté sur le plan de la gare.",
+              "pt": "Bom dia! Aqui está outro percurso bem agradável anotado no mapa da estação."
+            },
+            {
+              "text": "Descendez vers le sud, derrière les maisons, jusqu’à la promenade au bord de l’eau et aux berges paisibles de la rivière — pas la haute flèche au nord ni les colombages à droite.",
+              "pt": "Desça para o sul, atrás das casas, até o passeio à beira da água e às margens tranquilas do rio — nem a alta torre pontuda ao norte nem o enxaimel à direita."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Camille",
+          "heading": "Itinéraire de la Gare · Bord de rivière",
+          "lines": [
+            {
+              "text": "Pour souffler un peu loin des rails, le plan de la gare propose de traverser la place tout au sud.",
+              "pt": "Para descansar um pouco longe dos trilhos, o mapa da estação propõe atravessar a praça bem ao sul."
+            },
+            {
+              "text": "Rejoignez la promenade pavée qui épouse les berges calmes de la rivière où résonne parfois l’accordéon — laissez de côté le sanctuaire en grès rose et les boiseries sculptées.",
+              "pt": "Chegue ao passeio de pedra que acompanha as margens calmas do rio onde às vezes ressoa o acordeão — deixe de lado o santuário de arenito rosado e as madeiras esculpidas."
+            }
+          ]
+        }
+      },
+      "hint": {
+        "A1": {
+          "text": "Indice : Cherche au sud la promenade au bord de la rivière.",
+          "pt": "Dica: Procure ao sul o passeio à beira do rio."
+        },
+        "A2": {
+          "text": "Conseil : Passez derrière les maisons vers le sud pour trouver l’eau calme.",
+          "pt": "Dica: Passe atrás das casas rumo ao sul para encontrar a água calma."
+        },
+        "B1": {
+          "text": "Repère : Au bord sud du quartier, une promenade pavée longe les berges paisibles près de l’accordéon.",
+          "pt": "Referência: Na borda sul do bairro, um passeio de pedra acompanha as margens tranquilas perto do acordeão."
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Non, il n’y a pas d’eau là ! Regarde au sud sur le plan.",
+          "pt": "Não, ali não há água! Olhe ao sul no mapa."
+        },
+        "A2": {
+          "text": "Ce n’est pas encore le bon chemin : l’étape mène tout au sud au bord de la rivière.",
+          "pt": "Ainda não é o caminho certo: a etapa leva bem ao sul à beira do rio."
+        },
+        "B1": {
+          "text": "Vérifiez l’orientation sur le plan : nous cherchons les berges calmes de la rivière au sud.",
+          "pt": "Verifique a orientação no mapa: procuramos as margens calmas do rio ao sul."
+        }
+      },
+      "wrongTargetFeedback": {
+        "cathedrale": {
+          "A1": {
+            "text": "C’est la grande église tout droit au nord ! La rivière est au sud.",
+            "pt": "Essa é a grande igreja em frente ao norte! O rio fica ao sul."
+          },
+          "A2": {
+            "text": "La cathédrale en grès rose se trouve au nord, alors que le parcours descend vers l’eau au sud.",
+            "pt": "A catedral de arenito rosado fica ao norte, enquanto o percurso desce para a água ao sul."
+          },
+          "B1": {
+            "text": "Le monument gothique et sa flèche élancée occupent le nord — ce parcours conduit au contraire vers les berges pavées au sud.",
+            "pt": "O monumento gótico e sua torre esguia ocupam o norte — este percurso leva, ao contrário, às margens de pedra ao sul."
+          }
+        },
+        "maison-kammerzell": {
+          "A1": {
+            "text": "C’est la maison en bois à droite ! Notre chemin continue au sud vers la rivière.",
+            "pt": "Essa é a casa de madeira à direita! Nosso caminho segue ao sul rumo ao rio."
+          },
+          "A2": {
+            "text": "La bâtisse à colombages est à droite de la gare, mais le parcours descend derrière les maisons jusqu’au bord de l’eau.",
+            "pt": "A construção em enxaimel fica à direita da estação, mas o percurso desce atrás das casas até a beira da água."
+          },
+          "B1": {
+            "text": "Les boiseries sculptées se trouvent à droite sur la place — poursuivez plutôt tout au sud jusqu’à la promenade qui longe la rivière.",
+            "pt": "As madeiras esculpidas ficam à direita na praça — siga antes bem ao sul até o passeio que acompanha o rio."
+          }
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Exactement ! Le Quai de l’Ill au sud ! Prends mon plan pour y descendre.",
+          "pt": "Exatamente! O Quai de l’Ill ao sul! Pegue meu mapa para descer até lá."
+        },
+        "A2": {
+          "text": "Bien vu ! Le Quai de l’Ill vous attend tout au sud au bord de l’eau. Gardez mon plan pour revenir facilement à la gare.",
+          "pt": "Bem observado! O Quai de l’Ill espera você bem ao sul à beira da água. Guarde meu mapa para voltar facilmente à estação."
+        },
+        "B1": {
+          "text": "Juste dans le mille : la promenade pavée au bord de la rivière, c’est le Quai de l’Ill. Emportez mon plan annoté, il indique aussi votre train retour pour Fribourg.",
+          "pt": "Na mosca: o passeio de pedra à beira do rio é o Quai de l’Ill. Leve meu mapa anotado, ele indica também seu trem de volta para Freiburg."
+        }
+      },
+      "arrivalConfirm": {
+        "A1": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Bravo ! Tu as atteint le Quai de l’Ill du premier coup !",
+              "pt": "Bravo! Você chegou ao Quai de l’Ill de primeira!"
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Très bien ! Après un second regard au plan, tu es au Quai de l’Ill.",
+              "pt": "Muito bem! Depois de um segundo olhar no mapa, você está no Quai de l’Ill."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Superbe ! Vous avez descendu tout de suite vers le sud jusqu’au Quai de l’Ill.",
+              "pt": "Excelente! Você desceu logo para o sul até o Quai de l’Ill."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Parfait ! Après votre correction, vous profitez maintenant des berges du Quai de l’Ill.",
+              "pt": "Perfeito! Após sua correção, você aproveita agora as margens do Quai de l’Ill."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Impeccable : sans le moindre détour, vous avez rejoint la promenade pavée au bord de la rivière.",
+              "pt": "Impecável: sem o menor desvio, você chegou ao passeio de pedra à beira do rio."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Vous y êtes ! Après avoir revérifié le cap au sud, le Quai de l’Ill confirme votre itinéraire.",
+              "pt": "Chegou! Depois de conferir novamente o rumo ao sul, o Quai de l’Ill confirma seu roteiro."
+            }
+          ]
+        }
+      },
+      "producoes": {
+        "A1": [
+          "Je vais au sud vers le Quai de l’Ill.",
+          "Le Quai de l’Ill est au sud."
+        ],
+        "A2": [
+          "Je descends au sud jusqu’au Quai de l’Ill.",
+          "Mon chemin mène au Quai de l’Ill."
+        ],
+        "B1": [
+          "Ce parcours conduit au Quai de l’Ill au sud.",
+          "Je longe la place vers le Quai de l’Ill."
+        ]
+      }
+    },
+    {
+      "id": "destino-cathedrale",
+      "correctTargetId": "cathedrale",
+      "summary": "Localizar a Cathédrale em frente ao norte pelo arenito rosado, rosácea e flecha gótica",
+      "source": {
+        "A1": {
+          "speaker": "Camille",
+          "heading": "Plan de la Gare · Axe principal",
+          "lines": [
+            {
+              "text": "Bonjour ! Je suis Camille. Regarde le chemin principal sur le plan.",
+              "pt": "Bom dia! Eu sou a Camille. Olhe o caminho principal no mapa."
+            },
+            {
+              "text": "Marche tout droit au nord vers la grande église en grès rose et la haute flèche — pas au sud !",
+              "pt": "Caminhe em frente ao norte rumo à grande igreja de arenito rosado e à torre pontuda alta — não ao sul!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Camille",
+          "heading": "Plan de Strasbourg · Tout droit",
+          "lines": [
+            {
+              "text": "Bonjour ! Sur le plan de la gare, l’axe le plus direct traverse la place vers le nord.",
+              "pt": "Bom dia! No mapa da estação, o eixo mais direto atravessa a praça para o norte."
+            },
+            {
+              "text": "Allez tout droit jusqu’au portail en grès rose, la grande rosace et la très haute flèche — sans tourner à droite vers les colombages ni descendre à la rivière.",
+              "pt": "Vá em frente até o portal de arenito rosado, a grande rosácea e a altíssima torre pontuda — sem virar à direita para o enxaimel nem descer ao rio."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Camille",
+          "heading": "Itinéraire de la Gare · Côté nord",
+          "lines": [
+            {
+              "text": "Sur ce plan de Strasbourg, le repère le plus célèbre se rejoint tout droit depuis la gare, côté nord de l’esplanade.",
+              "pt": "Neste mapa de Strasbourg, o marco mais famoso se alcança em frente desde a estação, no lado norte da esplanada."
+            },
+            {
+              "text": "Poursuivez jusqu’au sanctuaire gothique en grès rose dominé par une unique flèche élancée et une rosace vitrée — laissez de côté les berges au sud et les boiseries sculptées.",
+              "pt": "Prossiga até o santuário gótico de arenito rosado dominado por uma única torre esguia e uma rosácea de vitral — deixe de lado as margens ao sul e as madeiras esculpidas."
+            }
+          ]
+        }
+      },
+      "hint": {
+        "A1": {
+          "text": "Indice : Va tout droit au nord vers la haute flèche rose.",
+          "pt": "Dica: Vá em frente ao norte rumo à alta torre pontuda rosada."
+        },
+        "A2": {
+          "text": "Conseil : Suivez l’axe tout droit vers le nord jusqu’au portail en grès rose.",
+          "pt": "Dica: Siga o eixo em frente para o norte até o portal de arenito rosado."
+        },
+        "B1": {
+          "text": "Repère : La grande rosace vitrée et l’unique flèche gothique s’élèvent côté nord, tout droit depuis la gare.",
+          "pt": "Referência: A grande rosácea de vitral e a única torre gótica erguem-se no lado norte, em frente desde a estação."
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Pas là ! Sur le plan, la grande église rose est tout droit au nord.",
+          "pt": "Não ali! No mapa, a grande igreja rosada fica em frente ao norte."
+        },
+        "A2": {
+          "text": "Ce n’est pas la bonne direction : le plan indique tout droit vers le nord et le grès rose.",
+          "pt": "Não é a direção certa: o mapa indica em frente para o norte e o arenito rosado."
+        },
+        "B1": {
+          "text": "Vérifiez l’axe sur le plan : nous cherchons le sanctuaire gothique à rosace vitrée côté nord.",
+          "pt": "Confira o eixo no mapa: procuramos o santuário gótico com rosácea de vitral no lado norte."
+        }
+      },
+      "wrongTargetFeedback": {
+        "maison-kammerzell": {
+          "A1": {
+            "text": "C’est la maison en bois à droite ! La grande église est tout droit au nord.",
+            "pt": "Essa é a casa de madeira à direita! A grande igreja fica em frente ao norte."
+          },
+          "A2": {
+            "text": "La bâtisse à colombages est à droite, mais l’itinéraire file tout droit vers le portail en grès rose.",
+            "pt": "A construção em enxaimel fica à direita, mas o roteiro segue em frente até o portal de arenito rosado."
+          },
+          "B1": {
+            "text": "Les boiseries sculptées bordent le côté droit — avancez plutôt tout droit au nord vers la flèche élancée en grès rose.",
+            "pt": "As madeiras esculpidas margeiam o lado direito — avance antes em frente ao norte rumo à torre esguia de arenito rosado."
+          }
+        },
+        "quai-ill": {
+          "A1": {
+            "text": "C’est la rivière au sud ! Il faut marcher tout droit au nord.",
+            "pt": "Esse é o rio ao sul! É preciso caminhar em frente ao norte."
+          },
+          "A2": {
+            "text": "Le quai de la rivière est tout au sud, à l’opposé de la haute flèche au nord de la place.",
+            "pt": "O cais do rio fica bem ao sul, no lado oposto à alta torre pontuda ao norte da praça."
+          },
+          "B1": {
+            "text": "Les berges de la rivière bordent le sud du quartier — le sanctuaire gothique et sa rosace se dressent tout droit côté nord.",
+            "pt": "As margens do rio contornam o sul do bairro — o santuário gótico e sua rosácea erguem-se em frente no lado norte."
+          }
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Parfait ! C’est la Cathédrale, tout droit au nord ! Garde mon plan avec toi.",
+          "pt": "Perfeito! É a Cathédrale, em frente ao norte! Guarde meu mapa com você."
+        },
+        "A2": {
+          "text": "Exactement ! La Cathédrale vous attend tout droit au nord. Prenez mon plan annoté, il rappelle aussi le train de retour vers Fribourg.",
+          "pt": "Exatamente! A Cathédrale espera você em frente ao norte. Leve meu mapa anotado, ele lembra também o trem de volta para Freiburg."
+        },
+        "B1": {
+          "text": "Sans faute : le sanctuaire en grès rose et sa flèche élancée, c’est la Cathédrale. Voici mon plan de Strasbourg — lorsque vous voudrez rentrer à Fribourg, la gare reste juste à l’ouest.",
+          "pt": "Sem erro: o santuário de arenito rosado e sua torre esguia é a Cathédrale. Aqui está meu mapa de Strasbourg — quando quiser voltar a Freiburg, a estação continua logo a oeste."
+        }
+      },
+      "arrivalConfirm": {
+        "A1": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Génial ! Tu as trouvé la Cathédrale tout de suite !",
+              "pt": "Genial! Você encontrou a Cathédrale na hora!"
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Bravo ! Après un second coup d’œil au plan, te voici devant la Cathédrale.",
+              "pt": "Bravo! Depois de uma segunda olhada no mapa, eis você diante da Cathédrale."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Formidable ! Vous avez suivi l’axe tout droit au nord du premier coup jusqu’à la Cathédrale.",
+              "pt": "Formidável! Você seguiu o eixo em frente ao norte de primeira até a Cathédrale."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Bien joué ! Après votre correction, vous admirez maintenant la façade rose de la Cathédrale.",
+              "pt": "Muito bem! Após sua correção, você admira agora a fachada rosada da Cathédrale."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Camille · Plan de la Gare",
+          "firstTry": [
+            {
+              "text": "Excellent sens de l’orientation : vous avez identifié le sanctuaire gothique d’emblée et validé l’étape.",
+              "pt": "Excelente senso de orientação: você identificou o santuário gótico de imediato e validou a etapa."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Étape validée ! Après vérification sur le plan, la rosace vitrée confirme votre arrivée devant la Cathédrale.",
+              "pt": "Etapa validada! Após conferir no mapa, a rosácea de vitral confirma sua chegada diante da Cathédrale."
+            }
+          ]
+        }
+      },
+      "producoes": {
+        "A1": [
+          "Je vais tout droit vers la Cathédrale.",
+          "La Cathédrale est tout droit."
+        ],
+        "A2": [
+          "Je marche tout droit jusqu’à la Cathédrale.",
+          "Mon chemin mène à la Cathédrale."
+        ],
+        "B1": [
+          "Cet axe droit depuis la gare mène à la Cathédrale.",
+          "Je traverse l’esplanade vers la Cathédrale."
+        ]
+      }
+    }
+  ],
+  "lexicon": {
+    "fr": [
+      { "de": "le plan", "pt": "o mapa / a planta", "re": "\\bplan\\b" },
+      { "de": "la gare", "pt": "a estação de trem", "re": "\\bgare\\b" },
+      { "de": "tout droit", "pt": "em frente / reto", "re": "tout droit" },
+      { "de": "à droite", "pt": "à direita", "re": "à droite" },
+      { "de": "au sud", "pt": "ao sul", "re": "\\b(?:au|vers le|côté|bord) sud\\b|\\bsud\\b" },
+      { "de": "au nord", "pt": "ao norte", "re": "\\b(?:au|vers le|côté) nord\\b|\\bnord\\b" },
+      { "de": "la cathédrale", "pt": "a catedral", "re": "cathédrale" },
+      { "de": "la flèche", "pt": "a torre pontuda (pináculo)", "re": "flèche" },
+      { "de": "les colombages", "pt": "o enxaimel de madeira", "re": "colombages?" },
+      { "de": "le quai", "pt": "o cais", "re": "\\bquais?\\b" },
+      { "de": "la rivière", "pt": "o rio", "re": "\\brivière\\b" },
+      { "de": "le chemin", "pt": "o caminho", "re": "\\bchemins?\\b" },
+      { "de": "le train", "pt": "o trem", "re": "\\btrains?\\b" },
+      { "de": "le grès rose", "pt": "o arenito rosado", "re": "grès rose" }
+    ]
+  },
+  "actions": {
+    "inspectSourceLabel": "Ver o plano da praça com Camille",
+    "inspectTargetPrompt": {
+      "A1": { "text": "Voir ce lieu sur le plan", "pt": "Ver este lugar no mapa" },
+      "A2": { "text": "Vérifier l’indice du lieu", "pt": "Conferir detalhe do lugar" },
+      "B1": { "text": "Lire la description du repère", "pt": "Ler a descrição do marco" }
+    },
+    "hintLabel": "Pedir dica à Camille",
+    "chooseLabel": "Escolher este destino no plano",
+    "productionPlaceholder": "Escreva o destino em francês (ex.: Je vais…)",
+    "arrivalActionLabel": "Confirmar chegada no destino",
+    "retryHint": "Releia a direção e o detalhe concreto no plano da Camille antes de tentar novamente."
+  },
+  "discoverReward": {
+    "reward": {
+      "xp": 15,
+      "item": "roteiro-camille",
+      "friend": "Camille",
+      "stat": { "leitura": 2 },
+      "provenance": {
+        "city": "strasbourg",
+        "npc": "Camille",
+        "story": "Roteiro de orientação anotado por Camille perto da Gare de Strasbourg",
+        "note": "Direções em francês para Cathédrale, Maison Kammerzell, Quai de l’Ill e retorno de trem"
+      }
+    },
+    "flags": [
+      "camille:mapa-lido",
+      "camille:orientou",
+      "pista:freiburg-trem-camille",
+      "camille"
+    ],
+    "alreadyRewardedIfFlag": "camille:orientou"
+  },
+  "arrivalReward": {
+    "reward": {
+      "xp": 15,
+      "stat": { "cultura": 1 },
+      "jobXp": 10
+    },
+    "flags": [
+      "camille:orientacao-concluida"
+    ],
+    "alreadyRewardedIfFlag": "camille:orientacao-concluida"
+  },
+  "travelPrompts": [
+    {
+      "fromCity": "strasbourg",
+      "toCity": "freiburg",
+      "when": "after-complete",
+      "replayFareIfBroke": true,
+      "title": "Retorno a Freiburg · Orientações de Camille",
+      "summary": "Com o roteiro de Camille em mãos, o trem direto da Gare leva você de volta à Münsterplatz em Freiburg (80 min)."
+    }
+  ]
+}

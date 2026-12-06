@@ -1,6 +1,6 @@
-# Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
+# Patch do vault (`~/Idiomas/Idiomas`)
 
-> Vault inacessível/não sincronizado. Reconcilie, rode `npm run peso` e remova os blocos copiados.
+> Sem vault. Reconcilie no Mac; rode `npm run peso`; remova blocos copiados.
 
 ## `00-decisoes.md` (≤ 2,6 KB)
 ```markdown
@@ -43,13 +43,22 @@ Aceite:
 
 ## `handoffs/2026-12-06-2-bis-ill-main.md` (≤ 1 KB)
 ```markdown
-- #48 (#74/#80): 3ª pessoa, escalas, #60 e #47/PR #71 conciliados. Áudio para antes de responder/abrir encomenda; reset conserva pistas e bis, save v3 mantém world/diary/orders.
-- Provas: `docs/evidencias/issue-48/revisao-pos-merge.txt`.
-- Preview: `?cidade=strasbourg` → estojo Ill, mudo, dedicatória, Henri; Freiburg → Hug.
+- #48 (#74/#80): escala/3ª pessoa, #60 e #47/#71 conciliados; áudio para em resposta/encomenda; save v3 mantém pistas, bis, world/diary/orders.
+- Prova: `docs/evidencias/issue-48/revisao-pos-merge.txt`.
+- Preview: Strasbourg (estojo Ill, mudo, dedicatória, Henri), Freiburg (Hug).
 ```
 
 ## `handoffs/2026-12-06-1-encomendas.md` (≤ 1 KB)
 ```markdown
-- #47 t3: duas encomendas por dados; pista/ajuda/engano persistem; recompensa única; escuta só com clipe em modo só áudio; passagem de prática no replay sem saldo.
-- Provas: `docs/evidencias/issue-47/verificacao.md`; escala/circuito no `check`.
+- #47 t3: 2 encomendas por dados; pista/ajuda/erro persistem; prêmio único; escuta: MP3 em só áudio; passagem de prática no replay sem saldo.
+- Prova: `docs/evidencias/issue-47/verificacao.md`; escala no check.
+```
+
+## `handoffs/2026-12-06-codex-fabrica-descobertas.md` (≤ 1 KB)
+```markdown
+- Estado: #93/t4 (#113), revisado para mission/93; sem merge/deploy.
+- Mudou: presença física, anti-palpite/gabarito, microfone, save v3/flags #46, Kornhaus ancorado à placa.
+- Verificado: check/build/turista, QA UI de/fr, mutações CLI (`docs/evidencias/issue-113/`).
+- Próximo: dono valida o preview; orquestrador integra à missão.
+- Pendências: MP3 Fatia 2 (escuta 0), Web Speech sem nota de pronúncia, NPCs/storylets #46, SM-2→FSRS-6 (P-27).
 ```
