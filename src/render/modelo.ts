@@ -121,3 +121,23 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     update(dt) { mixer.update(dt) },
   }
 }
+
+/** Marco da cidade: gira (`giro`), escala por igual para caber na pegada w × d e assenta no chão, centrado em (x, z). */
+export async function marco(nome: string, x: number, z: number, w: number, d: number, giro = 0): Promise<THREE.Group | null> {
+  const g = await carregar(nome)
+  if (!g) return null
+  const o = g.scene.clone(true)
+  prepara(o)
+  o.rotation.y = giro
+  const wrap = new THREE.Group()
+  wrap.add(o)
+  wrap.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(wrap)
+  const size = box.getSize(new THREE.Vector3())
+  const k = Math.min(w / (size.x || 1), d / (size.z || 1))
+  wrap.scale.setScalar(k)
+  const c = box.getCenter(new THREE.Vector3())
+  o.position.set(-c.x, -box.min.y, -c.z)
+  wrap.position.set(x, 0, z)
+  return wrap
+}
