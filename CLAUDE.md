@@ -1,8 +1,8 @@
 # jogo-idiomas — RPG de idiomas (1ª cidade: Freiburg)
 
-Toda tarefa começa pela skill `jogo-sessao` e termina com `jogo-verificar` + `jogo-publicar`. Cidade/cena nova: `jogo-cena`. Vozes: `jogo-vozes`.
-Wiki única: vault `~/Idiomas/Idiomas`. O repo mora em `~/jogo-idiomas`, fora de `~/Projetos` (não herda regras nem vault do SAMU).
-Regras de produto: `docs/direcao.md` (cite o nº da regra no PR). Pedagogia: `docs/pedagogia.md`. Vault fora do Mac: `docs/vault-patch.md`.
-Decisão que o jogador sente não se trava: vira linha em `01-pendentes.md`.
-`docs/missoes/` e `docs/evidencias/` são registros dos agentes: não ler na sessão.
-`src/core/` sem DOM · `src/render/` three.js · `src/ui/` HTML · `src/content/` só dados.
+Toda tarefa começa por `jogo-sessao` e valida com `jogo-verificar` (`npm run check`). PRs respeitam `sem-merge`; `jogo-publicar` **só** roda após aprovação deliberada. Cidade/cena: `jogo-cena`. Vozes: `jogo-vozes`.
+Constituição raiz: `docs/constituicao.md` (carregar só o contrato pertinente em `docs/pedagogia.md` ou `docs/contratos/*.md`).
+Wiki única: vault `~/Idiomas/Idiomas` (fora do Mac: `docs/vault-patch.md`, sem alegar sincronizado). Repo em `~/jogo-idiomas`, fora de `~/Projetos`.
+Registrar decisões no Obsidian/Claude Mem (memória informal não é fonte de verdade) e provar no PR: **regra aplicada + evidência observável**.
+Decisão sentida pelo jogador não se trava: vira linha em `01-pendentes.md`. `docs/missoes/` e `docs/evidencias/`: não ler na sessão.
+`src/core/` sem DOM · `src/render/` three.js · `src/ui/` HTML · `src/content/` só dados · zero API paga em runtime.
