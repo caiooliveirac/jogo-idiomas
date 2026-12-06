@@ -14,7 +14,7 @@ export function stationPanel(g: Game, world: WorldDef, onTravel: (to: string) =>
   shownFor = st + g.state.hero.money
   const opts = destinations(world, g.state.hero.city).map(d => {
     const c = world.cities[d.to]
-    return `<button data-to="${d.to}">🚆 ${c.content.name}<small>${c.country} · ${d.minutes} min · ${fmtMoney(d.price)}</small></button>`
+    return `<button data-to="${d.to}">🚆 ${c.content.name}<small>${c.country} · ${d.minutes} min · ${d.returnIfBroke && g.state.hero.money < d.price ? 'retorno de cortesia' : fmtMoney(d.price)}</small></button>`
   }).join('')
   el.innerHTML = `<b>Estação</b> <small>você tem ${fmtMoney(g.state.hero.money)}</small><div class="destinos">${opts}</div><p class="erro" hidden></p>`
   el.hidden = false
@@ -23,6 +23,6 @@ export function stationPanel(g: Game, world: WorldDef, onTravel: (to: string) =>
     if (!r.ok) { const e = el.querySelector<HTMLElement>('.erro')!; e.hidden = false; e.textContent = `Não dá: ${r.why}.`; return }
     for (const e of r.events) g.state.events.push({ ...e, t: g.state.t })
     el.innerHTML = `<p class="viagem">🚆 ${world.cities[b.dataset.to!].content.name}…</p>`
-    setTimeout(() => onTravel(b.dataset.to!), 1600)
+    onTravel(b.dataset.to!)
   })
 }

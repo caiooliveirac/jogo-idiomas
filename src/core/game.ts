@@ -10,7 +10,7 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, emptyLangProfile, normalizeProfiles, sanitizeCityProgress, scoreEvidence,
+  applyEvidenceByLang, emptyLangProfile, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
   type Assist, type ChallengeDef, type CityProgress, type Evidence, type ProfileByLang,
 } from './pedagogia.ts'
 
@@ -124,7 +124,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     boat = 'devolvido'
     addFlag('devolvido')
     addFlag('amiga')
-    const raceDone = flags.includes('venceu') || flags.includes('perdeu') || flags.includes('rennen:nein')
+    const raceDone = RACE_DONE_FLAGS.some(f => flags.includes(f))
     if (flags.includes('padaria') && !raceDone) {
       addFlag('reencontro')
       lena = { ...map.anchors.lena }
@@ -150,14 +150,14 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       boats: [], carrying: false, race: null, flags, closedNear: null, talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence, profile, vocab, nodeAssists: [], challengeAssists: {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge,
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, boatCue: false, memoryRevision: 0, savedByChallenge,
     },
   }
 }
 
 export const has = (s: State, f?: string) => !f || (f.startsWith('!') ? !s.flags.includes(f.slice(1)) : s.flags.includes(f))
 const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push(f); s.memoryRevision++ } }
-const isRaceDone = (s: State) => s.flags.includes('venceu') || s.flags.includes('perdeu') || s.flags.includes('rennen:nein')
+const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
 const logOnce = (s: State, msg: string) => { if (!s.log.includes(msg)) s.log.push(msg) }
 const push = (g: Game, ev: RpgEvent[]) => { for (const e of ev) g.state.events.push({ ...e, t: g.state.t }) }
@@ -596,7 +596,11 @@ export function grab(g: Game) {
   }
   flag(s, b.moving ? 'pego' : 'preso')
   stat(g, 'folego', 3)
-  award(g, g.city.eventRewards?.barco_pego)
+  // O resgate pode precisar ser refeito após fechar antes de devolver, mas o prêmio não.
+  if (!s.flags.includes('resgate_recompensado')) {
+    award(g, g.city.eventRewards?.barco_pego)
+    flag(s, 'resgate_recompensado')
+  }
   if (ch) {
     const firstTry = s.stats.wrongBoat === 0 && !s.stats.wrongBranch
     const hasCue = s.boatCue && s.flags.includes('ajudando')
