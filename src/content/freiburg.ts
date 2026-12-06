@@ -14,6 +14,7 @@ import { PROVA_HUG } from './provas-elo.ts'
 import { CAPITULO7 } from './freiburg-cap7.ts'
 import { CAPITULO8 } from './freiburg-cap8.ts'
 import { CAPITULO9 } from './freiburg-cap9.ts'
+import { comOpcoesExtras, EXTRAS_FREIBURG } from './opcoes-extras.ts'
 import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 
@@ -292,7 +293,7 @@ export const freiburg: CityContent = {
     entries: [{ node: 'kroko_schild', if: ['kroko:wette', '!kroko:gesehen'] }] }, ...SPOTS_MOSAIK],
   memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
     'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:', 'kroko:', 'mosaik:'],
-  dialog: { A1: { ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, A2: { ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...KROKODIL.A2, ...MOSAIK.A2 }, B1: { ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...KROKODIL.B1, ...MOSAIK.B1 } },
+  dialog: { A1: comOpcoesExtras({ ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, 'A1', EXTRAS_FREIBURG), A2: comOpcoesExtras({ ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...KROKODIL.A2, ...MOSAIK.A2 }, 'A2', EXTRAS_FREIBURG), B1: comOpcoesExtras({ ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...KROKODIL.B1, ...MOSAIK.B1 }, 'B1', EXTRAS_FREIBURG) },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
