@@ -1,0 +1,911 @@
+{
+  "id": "klara-mapa-kaufhaus",
+  "title": "Mapa histórico da Münsterplatz",
+  "summary": "Interpretar com Klara o mapa histórico diante do Historisches Kaufhaus em alemão, localizar o marco certo na Münsterplatz (Fischbrunnen, Kornhaus ou Martinstor) e confirmar a chegada no local.",
+  "lang": "de",
+  "challengeId": "freiburg-klara-mapa",
+  "pedagogy": {
+    "title": "Mapa histórico da Münsterplatz com Klara (alemão)",
+    "interest": {
+      "id": "interesse:historia-kaufhaus",
+      "titulo": "Mapa histórico no Historisches Kaufhaus",
+      "detalhe": "Ler pistas em alemão no mapa de Klara para distinguir e alcançar marcos reais da Münsterplatz."
+    },
+    "vocabAlvo": [
+      "die Tafel",
+      "die Karte",
+      "der Norden",
+      "der Süden",
+      "der Osten",
+      "der Brunnen",
+      "das Tor",
+      "das Kornhaus",
+      "das Kaufhaus",
+      "der Weg"
+    ]
+  },
+  "sourcePoint": {
+    "cityId": "freiburg",
+    "at": { "x": -20, "z": 12.8 },
+    "label": "Historisches Kaufhaus · Klara",
+    "propKind": "mapa",
+    "npcId": "klara",
+    "actionLabel": "Ler o mapa histórico com Klara",
+    "color": "#a83c32",
+    "sign": "Historisches Kaufhaus · Karte"
+  },
+  "targets": [
+    {
+      "id": "fischbrunnen",
+      "title": "Fischbrunnen",
+      "subtitle": "Am Ostrand des Marktes",
+      "at": { "x": 15.5, "z": 4 },
+      "featureLabel": "fonte octogonal de peixes a leste da feira",
+      "arrivalLabel": "Confirmar chegada na Fischbrunnen",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Achteckiger Steinbrunnen mit blauem Wasser, steinerner Säule und Fischfiguren im Osten",
+        "background": "#f5ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f5ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 14, "y": 90, "width": 152, "height": 18, "rx": 3, "fill": "#d7c5a5" } },
+          { "kind": "polygon", "attrs": { "points": "38,76 54,66 126,66 142,76 134,94 46,94", "fill": "#9f9282", "stroke": "#4f463c", "stroke-width": 2 } },
+          { "kind": "ellipse", "attrs": { "cx": 90, "cy": 73, "rx": 42, "ry": 9, "fill": "#5aa0c4", "stroke": "#336c8a", "stroke-width": 1.6 } },
+          { "kind": "rect", "attrs": { "x": 83, "y": 30, "width": 14, "height": 42, "rx": 2, "fill": "#b5a694", "stroke": "#4f463c", "stroke-width": 2 } },
+          { "kind": "polygon", "attrs": { "points": "79,30 90,16 101,30", "fill": "#8d7c6b", "stroke": "#4f463c", "stroke-width": 1.8 } },
+          { "kind": "path", "attrs": { "d": "M83 46 Q66 52 62 71", "fill": "none", "stroke": "#eef8fc", "stroke-width": 2.4, "stroke-linecap": "round" } },
+          { "kind": "path", "attrs": { "d": "M97 46 Q114 52 118 71", "fill": "none", "stroke": "#eef8fc", "stroke-width": 2.4, "stroke-linecap": "round" } },
+          { "kind": "ellipse", "attrs": { "cx": 68, "cy": 74, "rx": 7, "ry": 3, "fill": "#d9a24c", "stroke": "#6e4e1c", "stroke-width": 1.2 } },
+          { "kind": "ellipse", "attrs": { "cx": 112, "cy": 74, "rx": 7, "ry": 3, "fill": "#d9a24c", "stroke": "#6e4e1c", "stroke-width": 1.2 } }
+        ]
+      },
+      "caption": {
+        "text": "Achteckiger Brunnen mit klarem Wasser im Osten.",
+        "pt": "Fonte octogonal com água clara a leste."
+      },
+      "description": {
+        "text": "Auf der Ostseite der Marktstände sprudelt frisches Wasser aus einer steinernen Säule in ein achteckiges Becken, an dem Händler früher ihre Fische wuschen.",
+        "pt": "No lado leste das barracas da feira, água fresca jorra de uma coluna de pedra para uma bacia octogonal onde comerciantes antigamente lavavam seus peixes."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Hier im Osten steht der Brunnen mit kaltem Wasser und kleinen Fischen.",
+          "pt": "Aqui a leste fica a fonte com água fria e pequenos peixes."
+        },
+        "A2": {
+          "text": "Auf der Ostseite hinter den Marktständen fließt klares Wasser ins Becken — früher trafen sich hier die Fischhändler.",
+          "pt": "No lado leste atrás das barracas da feira corre água clara para a bacia — antigamente os peixeiros se reuniam aqui."
+        },
+        "B1": {
+          "text": "Am östlichen Rand der Stände füllt die steinerne Säule das achteckige Becken, wo das Marktvolk einst Wasser schöpfte und frische Fische wusch.",
+          "pt": "Na borda leste das barracas, a coluna de pedra enche a bacia octogonal onde o povo da feira outrora tirava água e lavava peixes frescos."
+        }
+      },
+      "arrivalScene": {
+        "A1": {
+          "speaker": "Tafel am Brunnen",
+          "lines": [
+            {
+              "text": "Fischbrunnen · Hier sprudelt frisches Wasser am Markt.",
+              "pt": "Fischbrunnen · Aqui jorra água fresca na feira."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Tafel am Brunnen",
+          "lines": [
+            {
+              "text": "Du stehst vor dem Fischbrunnen auf der Ostseite des Münsterplatzes.",
+              "pt": "Você está diante da Fischbrunnen no lado leste da Münsterplatz."
+            },
+            {
+              "text": "Früher spülten die Händler hier ihre Körbe und Fische nach dem Markt.",
+              "pt": "Antigamente os comerciantes lavavam aqui seus cestos e peixes depois da feira."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Tafel am Brunnen",
+          "lines": [
+            {
+              "text": "Das leise Plätschern im achteckigen Becken bestätigt den Fischbrunnen am östlichen Rand der Marktstände.",
+              "pt": "O suave marulhar na bacia octogonal confirma a Fischbrunnen na borda leste das barracas."
+            },
+            {
+              "text": "Von hier blickt man über das bunte Markttreiben bis zur roten Fassade des Kaufhauses.",
+              "pt": "Daqui se avista o movimento colorido da feira até a fachada vermelha do Kaufhaus."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kornhaus",
+      "title": "Kornhaus",
+      "subtitle": "Am Nordrand hinter dem Münster",
+      "at": { "x": -8, "z": -17.5 },
+      "featureLabel": "celeiro histórico com frontão em degraus ao norte",
+      "arrivalLabel": "Confirmar chegada no Kornhaus",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Helles Handelshaus mit Treppengiebel, rotem Ziegeldach und Bogenfenstern im Norden",
+        "background": "#f5ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f5ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 14, "y": 94, "width": 152, "height": 14, "rx": 3, "fill": "#d7c5a5" } },
+          { "kind": "rect", "attrs": { "x": 34, "y": 50, "width": 112, "height": 46, "fill": "#d6c5a7", "stroke": "#5c4a35", "stroke-width": 2 } },
+          { "kind": "polygon", "attrs": { "points": "34,50 48,50 48,40 62,40 62,30 76,30 76,20 104,20 104,30 118,30 118,40 132,40 132,50 146,50", "fill": "#9e4330", "stroke": "#5c2519", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 48, "y": 58, "width": 14, "height": 16, "rx": 2, "fill": "#5d4b3a" } },
+          { "kind": "rect", "attrs": { "x": 72, "y": 58, "width": 14, "height": 16, "rx": 2, "fill": "#5d4b3a" } },
+          { "kind": "rect", "attrs": { "x": 96, "y": 58, "width": 14, "height": 16, "rx": 2, "fill": "#5d4b3a" } },
+          { "kind": "rect", "attrs": { "x": 120, "y": 58, "width": 14, "height": 16, "rx": 2, "fill": "#5d4b3a" } },
+          { "kind": "path", "attrs": { "d": "M76 96 L76 82 Q90 73 104 82 L104 96 Z", "fill": "#6d4827", "stroke": "#3f2814", "stroke-width": 1.8 } },
+          { "kind": "circle", "attrs": { "cx": 90, "cy": 36, "r": 5, "fill": "#efe2c8", "stroke": "#5c2519", "stroke-width": 1.5 } }
+        ]
+      },
+      "caption": {
+        "text": "Altes Handelshaus mit Treppengiebel im Norden.",
+        "pt": "Antiga casa de comércio com frontão em degraus ao norte."
+      },
+      "description": {
+        "text": "Auf der Nordseite hinter der großen Kirche erhebt sich ein langer Speicherbau aus hellem Stein mit gestuftem Giebel und breitem Ziegeldach, in dem einst Getreide und Gewürze lagerten.",
+        "pt": "No lado norte atrás da grande igreja ergue-se um longo armazém de pedra clara com frontão em degraus e amplo telhado de telhas, onde antigamente se guardavam grãos e especiarias."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Im Norden steht das große helle Haus mit Treppengiebel für Getreide.",
+          "pt": "Ao norte fica a grande casa clara com frontão em degraus para grãos."
+        },
+        "A2": {
+          "text": "Auf der Nordseite hinter dem Münster liegt der alte Speicherbau mit vielen Fenstern und hohem Ziegeldach.",
+          "pt": "No lado norte atrás da catedral fica o antigo armazém com muitas janelas e telhado alto de telhas."
+        },
+        "B1": {
+          "text": "Der langgestreckte Speicher am Nordrand trägt einen markanten Treppengiebel und ein steiles Ziegeldach — dort lagerten früher Getreide und Gewürze.",
+          "pt": "O amplo armazém na borda norte traz um marcante frontão em degraus e um telhado íngreme de telhas — ali ficavam outrora grãos e especiarias."
+        }
+      },
+      "arrivalScene": {
+        "A1": {
+          "speaker": "Tafel am Kornhaus",
+          "lines": [
+            {
+              "text": "Kornhaus (1498) · Hier lagerte früher das Getreide der Stadt.",
+              "pt": "Kornhaus (1498) · Aqui ficavam antigamente os grãos da cidade."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Tafel am Kornhaus",
+          "lines": [
+            {
+              "text": "Du stehst vor dem Kornhaus auf der Nordseite hinter dem Münster.",
+              "pt": "Você está diante do Kornhaus no lado norte atrás da catedral."
+            },
+            {
+              "text": "Unter dem hohen Treppengiebel wurden über Jahrhunderte Korn, Honig und Gewürze gehandelt.",
+              "pt": "Sob o alto frontão em degraus negociaram-se por séculos cereais, mel e especiarias."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Tafel am Kornhaus",
+          "lines": [
+            {
+              "text": "Die helle Fassade mit ihrem gestuften Treppengiebel bestätigt das historische Kornhaus von 1498 am Nordrand des Platzes.",
+              "pt": "A fachada clara com seu frontão em degraus confirma o histórico Kornhaus de 1498 na borda norte da praça."
+            },
+            {
+              "text": "Klaras Randnotiz verweist außerdem auf Lukas’ Gewürz- und Honigstand hier an der Nordseite sowie auf Herr Weber im Osten.",
+              "pt": "A anotação de Klara aponta também para a banca de especiarias e mel do Lukas aqui no lado norte e para Herr Weber a leste."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "martinstor",
+      "title": "Martinstor",
+      "subtitle": "Am Ende der südlichen Gasse",
+      "at": { "x": -11.5, "z": 23.5 },
+      "featureLabel": "torre medieval de passagem ao sul no fim da ruela do Bächle",
+      "arrivalLabel": "Confirmar chegada rumo ao Martinstor",
+      "artwork": {
+        "viewBox": "0 0 180 120",
+        "alt": "Hoher mittelalterlicher Torturm mit spitzem grünem Dach, Durchgangsbogen und Bächle im Süden",
+        "background": "#f5ecd8",
+        "layers": [
+          { "kind": "rect", "attrs": { "x": 4, "y": 4, "width": 172, "height": 112, "rx": 6, "fill": "#f5ecd8", "stroke": "#7b5e3b", "stroke-width": 2 } },
+          { "kind": "rect", "attrs": { "x": 14, "y": 92, "width": 152, "height": 16, "rx": 3, "fill": "#d7c5a5" } },
+          { "kind": "rect", "attrs": { "x": 64, "y": 40, "width": 52, "height": 56, "fill": "#e4d7be", "stroke": "#5c4a35", "stroke-width": 2 } },
+          { "kind": "polygon", "attrs": { "points": "58,40 90,12 122,40", "fill": "#5f8f7a", "stroke": "#335446", "stroke-width": 2 } },
+          { "kind": "path", "attrs": { "d": "M76 96 L76 74 Q90 62 104 74 L104 96 Z", "fill": "#4b3b2c", "stroke": "#2d2219", "stroke-width": 2 } },
+          { "kind": "circle", "attrs": { "cx": 90, "cy": 52, "r": 6, "fill": "#f7efe0", "stroke": "#5c4a35", "stroke-width": 1.6 } },
+          { "kind": "line", "attrs": { "x1": 90, "y1": 52, "x2": 90, "y2": 48, "stroke": "#4b3b2c", "stroke-width": 1.4 } },
+          { "kind": "line", "attrs": { "x1": 90, "y1": 52, "x2": 93, "y2": 52, "stroke": "#4b3b2c", "stroke-width": 1.4 } },
+          { "kind": "path", "attrs": { "d": "M30 104 Q62 98 90 96", "fill": "none", "stroke": "#5aa0c4", "stroke-width": 3.2, "stroke-linecap": "round" } },
+          { "kind": "rect", "attrs": { "x": 18, "y": 64, "width": 44, "height": 32, "fill": "#d9b99b", "stroke": "#6d4827", "stroke-width": 1.6 } },
+          { "kind": "rect", "attrs": { "x": 118, "y": 62, "width": 44, "height": 34, "fill": "#c9a87c", "stroke": "#6d4827", "stroke-width": 1.6 } }
+        ]
+      },
+      "caption": {
+        "text": "Hohes Stadttor mit Bogen am Ende der Gasse im Süden.",
+        "pt": "Alto portão da cidade com arco no fim da ruela ao sul."
+      },
+      "description": {
+        "text": "Wo die schmale Gasse südlich vom Platz abzweigt und das Bächle auf das Gitter zuläuft, ragt ein mittelalterlicher Wehrturm mit spitzem grünem Dach und tiefem Durchgangsbogen auf.",
+        "pt": "Onde a ruela estreita sai para o sul da praça e o Bächle corre até a grade, ergue-se uma torre defensiva medieval com telhado pontudo verde e profundo arco de passagem."
+      },
+      "inspect": {
+        "A1": {
+          "text": "Im Süden am Ende der schmalen Gasse steht das hohe Tor mit grünem Dach.",
+          "pt": "Ao sul, no fim da ruela estreita, fica o alto portão com telhado verde."
+        },
+        "A2": {
+          "text": "Wenn man der schmalen Gasse und dem Bächle nach Süden folgt, sieht man den alten Turm mit breitem Durchgang.",
+          "pt": "Seguindo a ruela estreita e o Bächle para o sul, vê-se a torre antiga com larga passagem."
+        },
+        "B1": {
+          "text": "Am südlichen Ausgang der Gasse schließt ein mittelalterlicher Wehrturm mit grünem Spitzdach und tiefem Durchgangsbogen die Straße ab.",
+          "pt": "Na saída sul da ruela, uma torre defensiva medieval com telhado pontudo verde e profundo arco de passagem fecha a rua."
+        }
+      },
+      "arrivalScene": {
+        "A1": {
+          "speaker": "Blick zum Martinstor",
+          "lines": [
+            {
+              "text": "Martinstor · Am Ende der Gasse ragt das alte Stadttor auf.",
+              "pt": "Martinstor · No fim da ruela ergue-se o antigo portão da cidade."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Blick zum Martinstor",
+          "lines": [
+            {
+              "text": "Du stehst in der südlichen Gasse vor dem Gitter des Bächle mit freiem Blick auf das Martinstor.",
+              "pt": "Você está na ruela sul diante da grade do Bächle, com vista livre para o Martinstor."
+            },
+            {
+              "text": "Seit dem Mittelalter führt dieser Durchgang aus der Altstadt nach Süden.",
+              "pt": "Desde a Idade Média esta passagem leva da cidade antiga para o sul."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Blick zum Martinstor",
+          "lines": [
+            {
+              "text": "Direkt vor dem Gitter des Bächle öffnet sich der Blick auf das grüne Spitzdach und den Durchgangsbogen des Martinstors.",
+              "pt": "Bem diante da grade do Bächle abre-se a vista para o telhado pontudo verde e o arco de passagem do Martinstor."
+            },
+            {
+              "text": "Hier endet der südliche Arm der Platzkarte — genau wie Klara es am Kaufhaus beschrieben hat.",
+              "pt": "Aqui termina o braço sul do mapa da praça — exatamente como Klara descreveu no Kaufhaus."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "rota-kornhaus",
+      "correctTargetId": "kornhaus",
+      "summary": "Localizar o Kornhaus ao norte pelo frontão em degraus e função de celeiro histórico",
+      "source": {
+        "A1": {
+          "speaker": "Klara",
+          "heading": "Alte Platzkarte · Kaufhaus",
+          "lines": [
+            {
+              "text": "Hallo! Ich bin Klara. Schau auf die alte Karte vor dem Kaufhaus.",
+              "pt": "Olá! Eu sou a Klara. Olhe o mapa antigo diante do Kaufhaus."
+            },
+            {
+              "text": "Unser Weg geht nach Norden hinter das Münster: zum alten Haus mit Treppengiebel für Getreide — nicht nach Osten ans Wasser!",
+              "pt": "Nosso caminho vai para o norte atrás da catedral: até a casa antiga com frontão em degraus para grãos — não para o leste junto à água!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Klara",
+          "heading": "Tafel und Platzkarte · Historisches Kaufhaus",
+          "lines": [
+            {
+              "text": "Guten Tag! Auf dieser Tafel vor dem Kaufhaus sind drei historische Ziele rund um den Münsterplatz markiert.",
+              "pt": "Bom dia! Nesta placa diante do Kaufhaus estão marcados três destinos históricos ao redor da Münsterplatz."
+            },
+            {
+              "text": "Heute folgen wir der Spur auf die Nordseite hinter dem Münster, zum alten Speicherbau mit vielen Fenstern und hohem Ziegeldach — weder zum Brunnen im Osten noch in die Gasse im Süden.",
+              "pt": "Hoje seguimos a pista para o lado norte atrás da catedral, até o antigo armazém com muitas janelas e telhado alto de telhas — nem para a fonte a leste nem para a ruela ao sul."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Klara",
+          "heading": "Historische Platzkarte · Notiz von 1498",
+          "lines": [
+            {
+              "text": "Willkommen vor dem Historischen Kaufhaus! Auf meiner alten Karte verweist eine Randnotiz von 1498 auf die Nordseite hinter der großen Kirche.",
+              "pt": "Bem-vindo diante do Historisches Kaufhaus! No meu mapa antigo, uma anotação de margem de 1498 remete ao lado norte atrás da grande igreja."
+            },
+            {
+              "text": "Gesucht ist der langgestreckte Speicherbau mit gestuftem Treppengiebel und steilem Ziegeldach, in dem einst Getreide und Gewürze lagerten — kein achteckiges Becken und kein mittelalterlicher Wehrturm.",
+              "pt": "Busca-se o amplo armazém com frontão em degraus e telhado íngreme de telhas onde outrora ficavam grãos e especiarias — nenhuma bacia octogonal e nenhuma torre defensiva medieval."
+            }
+          ]
+        }
+      },
+      "hint": {
+        "A1": {
+          "text": "Tipp: Suche im Norden das große helle Haus mit Treppengiebel.",
+          "pt": "Dica: Procure ao norte a grande casa clara com frontão em degraus."
+        },
+        "A2": {
+          "text": "Hinweis: Das gesuchte Ziel liegt am Nordrand hinter dem Münster, wo Getreide gelagert wurde.",
+          "pt": "Dica: O destino procurado fica na borda norte atrás da catedral, onde se armazenavam grãos."
+        },
+        "B1": {
+          "text": "Spur: Achte auf den gestuften Giebel und das steile Ziegeldach auf der Nordseite hinter der Kirche.",
+          "pt": "Pista: Repare no frontão em degraus e no telhado íngreme de telhas no lado norte atrás da igreja."
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Noch nicht ganz! Schau auf die Richtung: Wir suchen das Haus mit Treppengiebel im Norden.",
+          "pt": "Ainda não! Olhe a direção: procuramos a casa com frontão em degraus ao norte."
+        },
+        "A2": {
+          "text": "Das passt noch nicht zur Tafel: Wir suchen den alten Speicherbau auf der Nordseite hinter dem Münster.",
+          "pt": "Isso ainda não combina com a placa: procuramos o antigo armazém no lado norte atrás da catedral."
+        },
+        "B1": {
+          "text": "Vergleiche noch einmal die Notiz von 1498: Gesucht wird der Getreidespeicher mit Treppengiebel im Norden.",
+          "pt": "Compare de novo a anotação de 1498: busca-se o celeiro de grãos com frontão em degraus ao norte."
+        }
+      },
+      "wrongTargetFeedback": {
+        "fischbrunnen": {
+          "A1": {
+            "text": "Das ist der Brunnen im Osten mit Wasser! Unser Ziel liegt im Norden und hat einen Treppengiebel.",
+            "pt": "Essa é a fonte a leste com água! Nosso destino fica ao norte e tem frontão em degraus."
+          },
+          "A2": {
+            "text": "Der Fischbrunnen steht bei den Marktständen im Osten, aber die Tafel führt auf die Nordseite hinter dem Münster.",
+            "pt": "A Fischbrunnen fica perto das barracas a leste, mas a placa leva ao lado norte atrás da catedral."
+          },
+          "B1": {
+            "text": "An der Ostseite sprudelt das achteckige Becken für den Markt — die Notiz von 1498 meint dagegen den Speicherbau hinter der Kirche im Norden.",
+            "pt": "No lado leste jorra a bacia octogonal da feira — a anotação de 1498 refere-se, porém, ao armazém atrás da igreja ao norte."
+          }
+        },
+        "martinstor": {
+          "A1": {
+            "text": "Das ist das hohe Tor in der Gasse im Süden! Wir suchen das helle Haus im Norden.",
+            "pt": "Esse é o portão alto na ruela ao sul! Procuramos a casa clara ao norte."
+          },
+          "A2": {
+            "text": "Das Martinstor steht am Ende der südlichen Gasse am Bächle, nicht hinter dem Münster im Norden.",
+            "pt": "O Martinstor fica no fim da ruela sul junto ao Bächle, não atrás da catedral ao norte."
+          },
+          "B1": {
+            "text": "Der Wehrturm mit grünem Spitzdach bewacht die südliche Gasse — gesucht ist hingegen der Getreidespeicher mit Treppengiebel im Norden.",
+            "pt": "A torre defensiva com telhado verde pontudo guarda a ruela sul — busca-se, ao contrário, o celeiro de grãos com frontão em degraus ao norte."
+          }
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Genau! Das Kornhaus im Norden! Nimm meine Platzkarte und geh bis dorthin.",
+          "pt": "Exato! O Kornhaus ao norte! Pegue meu mapa da praça e vá até lá."
+        },
+        "A2": {
+          "text": "Richtig gelesen! Das Kornhaus hinter dem Münster ist unser Ziel. Mit meiner Platzkarte findest du den Weg sofort.",
+          "pt": "Lido corretamente! O Kornhaus atrás da catedral é nosso destino. Com meu mapa da praça você encontra o caminho logo."
+        },
+        "B1": {
+          "text": "Hervorragend gedeutet: Der Speicherbau von 1498 ist das Kornhaus im Norden. Ich gebe dir meine kommentierte Platzkarte mit — dort findest du auch Hinweise auf Lukas und Herr Weber.",
+          "pt": "Excelente interpretação: o armazém de 1498 é o Kornhaus ao norte. Dou a você meu mapa comentado da praça — lá há também pistas sobre Lukas e Herr Weber."
+        }
+      },
+      "arrivalConfirm": {
+        "A1": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Super! Du hast das Kornhaus sofort richtig gefunden!",
+              "pt": "Ótimo! Você encontrou o Kornhaus certo de primeira!"
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Gut gemacht! Nach dem zweiten Blick auf die Karte bist du am Kornhaus.",
+              "pt": "Muito bem! Depois do segundo olhar no mapa você chegou ao Kornhaus."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Klasse! Du hast die Tafel am Kaufhaus gleich beim ersten Versuch richtig gelesen und das Kornhaus erreicht.",
+              "pt": "Excelente! Você leu a placa do Kaufhaus corretamente de primeira e chegou ao Kornhaus."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Sehr gut! Mit dem zweiten Blick auf die Karte passt dein Weg zum Kornhaus jetzt genau.",
+              "pt": "Muito bom! Com a segunda conferida no mapa seu caminho até o Kornhaus agora bateu certinho."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Beeindruckend: Ohne Umweg hast du den Speicher von 1498 anhand der Randnotiz erkannt und vor Ort bestätigt.",
+              "pt": "Impressionante: sem desvio você reconheceu o armazém de 1498 pela anotação de margem e confirmou no local."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Angekommen! Nach deiner Korrektur stimmt der Treppengiebel des Kornhauses genau mit Klaras Karte überein.",
+              "pt": "Chegou! Após sua correção, o frontão em degraus do Kornhaus confere exatamente com o mapa de Klara."
+            }
+          ]
+        }
+      },
+      "producoes": {
+        "A1": [
+          "Ich gehe nach Norden zum Kornhaus.",
+          "Das Kornhaus liegt im Norden."
+        ],
+        "A2": [
+          "Der Weg auf der Karte führt mich zum Kornhaus.",
+          "Ich suche das alte Kornhaus im Norden."
+        ],
+        "B1": [
+          "Die Spur auf der Platzkarte meint das Kornhaus am Nordrand.",
+          "Ich mache mich auf den Weg zum historischen Kornhaus."
+        ]
+      }
+    },
+    {
+      "id": "rota-martinstor",
+      "correctTargetId": "martinstor",
+      "summary": "Localizar o Martinstor ao sul pela ruela do Bächle, arco de passagem e telhado pontudo verde",
+      "source": {
+        "A1": {
+          "speaker": "Klara",
+          "heading": "Alte Platzkarte · Südweg",
+          "lines": [
+            {
+              "text": "Hallo! Ich bin Klara. Schau auf den zweiten Weg auf meiner Karte am Kaufhaus.",
+              "pt": "Olá! Eu sou a Klara. Olhe o segundo caminho no meu mapa junto ao Kaufhaus."
+            },
+            {
+              "text": "Geh nach Süden durch die schmale Gasse bis zum hohen Tor mit grünem Dach — nicht nach Norden!",
+              "pt": "Vá para o sul pela ruela estreita até o alto portão com telhado verde — não para o norte!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Klara",
+          "heading": "Tafel und Platzkarte · Weg nach Süden",
+          "lines": [
+            {
+              "text": "Guten Tag! Diese Linie auf unserer Tafel verlässt den Münsterplatz in Richtung Süden.",
+              "pt": "Bom dia! Esta linha na nossa placa sai da Münsterplatz em direção ao sul."
+            },
+            {
+              "text": "Folge der schmalen Gasse und dem Bächle nach Süden bis zum alten Turm mit breitem Durchgang — nicht zum Speicher im Norden und nicht zum Brunnen im Osten.",
+              "pt": "Siga a ruela estreita e o Bächle para o sul até a torre antiga com larga passagem — não para o armazém ao norte e não para a fonte a leste."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Klara",
+          "heading": "Historische Platzkarte · Südlicher Ausgang",
+          "lines": [
+            {
+              "text": "Auf dieser älteren Karte führt eine rote Linie gleich neben dem Kaufhaus aus dem Platz heraus nach Süden.",
+              "pt": "Neste mapa mais antigo, uma linha vermelha sai da praça para o sul bem ao lado do Kaufhaus."
+            },
+            {
+              "text": "Wo die schmale Gasse dem Bächle bis zum Gitter folgt, schließt ein mittelalterlicher Wehrturm mit spitzem grünem Dach und tiefem Durchgangsbogen die Straße ab — weder der Treppengiebel noch das achteckige Becken.",
+              "pt": "Onde a ruela estreita segue o Bächle até a grade, uma torre defensiva medieval com telhado pontudo verde e profundo arco de passagem fecha a rua — nem o frontão em degraus nem a bacia octogonal."
+            }
+          ]
+        }
+      },
+      "hint": {
+        "A1": {
+          "text": "Tipp: Schau nach Süden in die schmale Gasse zum grünen Dach.",
+          "pt": "Dica: Olhe para o sul na ruela estreita rumo ao telhado verde."
+        },
+        "A2": {
+          "text": "Hinweis: Der Weg läuft am Bächle entlang nach Süden bis zum alten Stadttor.",
+          "pt": "Dica: O caminho segue ao longo do Bächle para o sul até o antigo portão da cidade."
+        },
+        "B1": {
+          "text": "Spur: Folge der schmalen südlichen Gasse bis zum Gitter vor dem Wehrturm mit Durchgangsbogen.",
+          "pt": "Pista: Siga a estreita ruela sul até a grade diante da torre defensiva com arco de passagem."
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Nicht ganz! Die Karte zeigt nach Süden in die schmale Gasse bis zum Tor.",
+          "pt": "Não bem! O mapa aponta para o sul na ruela estreita até o portão."
+        },
+        "A2": {
+          "text": "Das stimmt noch nicht mit der Tafel überein: Gesucht ist der alte Turm am Ende der südlichen Gasse.",
+          "pt": "Isso ainda não confere com a placa: busca-se a torre antiga no fim da ruela sul."
+        },
+        "B1": {
+          "text": "Prüfe die südliche Linie noch einmal: Gesucht wird der Wehrturm mit grünem Spitzdach am Gitter des Bächle.",
+          "pt": "Confira de novo a linha sul: busca-se a torre defensiva com telhado pontudo verde junto à grade do Bächle."
+        }
+      },
+      "wrongTargetFeedback": {
+        "fischbrunnen": {
+          "A1": {
+            "text": "Das ist der Brunnen am Markt im Osten! Wir gehen in die Gasse nach Süden zum Tor.",
+            "pt": "Essa é a fonte na feira a leste! Vamos para a ruela ao sul rumo ao portão."
+          },
+          "A2": {
+            "text": "Der Fischbrunnen liegt bei den Marktständen im Osten, aber die Linie führt am Bächle entlang nach Süden.",
+            "pt": "A Fischbrunnen fica junto às barracas a leste, mas a linha segue ao longo do Bächle para o sul."
+          },
+          "B1": {
+            "text": "Am östlichen Rand steht das achteckige Wasserbecken — die rote Linie auf der Karte führt jedoch durch die südliche Gasse zum Wehrturm.",
+            "pt": "Na borda leste fica a bacia octogonal de água — a linha vermelha no mapa leva, porém, pela ruela sul até a torre defensiva."
+          }
+        },
+        "kornhaus": {
+          "A1": {
+            "text": "Das ist das helle Haus im Norden! Unser Ziel ist das hohe Tor im Süden.",
+            "pt": "Essa é a casa clara ao norte! Nosso destino é o portão alto ao sul."
+          },
+          "A2": {
+            "text": "Das Kornhaus liegt auf der Nordseite hinter dem Münster, aber heute folgen wir der Gasse nach Süden.",
+            "pt": "O Kornhaus fica no lado norte atrás da catedral, mas hoje seguimos a ruela para o sul."
+          },
+          "B1": {
+            "text": "Der Getreidespeicher mit Treppengiebel steht im Norden — gesucht wird stattdessen der Wehrturm mit Durchgangsbogen am Ende der südlichen Gasse.",
+            "pt": "O celeiro de grãos com frontão em degraus fica ao norte — busca-se, em vez disso, a torre defensiva com arco de passagem no fim da ruela sul."
+          }
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Genau! Das Martinstor im Süden! Nimm die Karte und lauf durch die Gasse.",
+          "pt": "Exato! O Martinstor ao sul! Pegue o mapa e caminhe pela ruela."
+        },
+        "A2": {
+          "text": "Richtig erkannt! Am Ende der südlichen Gasse wartet das Martinstor. Mit meiner Platzkarte findest du den Weg leicht.",
+          "pt": "Reconhecido certo! No fim da ruela sul espera o Martinstor. Com meu mapa da praça você acha o caminho fácil."
+        },
+        "B1": {
+          "text": "Exakt gedeutet: Der Wehrturm mit grünem Spitzdach ist das Martinstor am südlichen Ausgang. Nimm meine kommentierte Platzkarte mit auf den Weg durch die Gasse.",
+          "pt": "Interpretado com exatidão: a torre defensiva com telhado verde pontudo é o Martinstor na saída sul. Leve meu mapa comentado da praça pelo caminho na ruela."
+        }
+      },
+      "arrivalConfirm": {
+        "A1": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Toll! Du hast den Weg zum Martinstor sofort gefunden!",
+              "pt": "Demais! Você encontrou o caminho até o Martinstor de primeira!"
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Geschafft! Nach dem zweiten Blick auf die Karte stehst du vor dem Martinstor.",
+              "pt": "Conseguiu! Depois do segundo olhar no mapa você está diante do Martinstor."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Stark! Du bist der Gasse nach Süden auf Anhieb richtig gefolgt und siehst das Martinstor.",
+              "pt": "Mandou bem! Você seguiu a ruela para o sul corretamente de primeira e vê o Martinstor."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Wunderbar! Nach der Korrektur stehst du jetzt genau in der Gasse vor dem Martinstor.",
+              "pt": "Maravilha! Após a correção você agora está exatamente na ruela diante do Martinstor."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Vorbildlich: Schon im ersten Anlauf hast du die südliche Linie bis zum Wehrturm am Gitter richtig gelesen.",
+              "pt": "Exemplar: logo na primeira tentativa você leu corretamente a linha sul até a torre defensiva junto à grade."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Endlich am richtigen Ausgang: Das grüne Spitzdach des Martinstors bestätigt deine korrigierte Route.",
+              "pt": "Enfim na saída certa: o telhado pontudo verde do Martinstor confirma sua rota corrigida."
+            }
+          ]
+        }
+      },
+      "producoes": {
+        "A1": [
+          "Ich gehe nach Süden zum Martinstor.",
+          "Das Martinstor steht im Süden."
+        ],
+        "A2": [
+          "Der Weg durch die Gasse führt mich zum Martinstor.",
+          "Ich laufe am Bächle entlang zum Martinstor."
+        ],
+        "B1": [
+          "Die historische Spur verweist auf das Martinstor im Süden.",
+          "Ich folge der südlichen Gasse bis zum Martinstor."
+        ]
+      }
+    },
+    {
+      "id": "rota-fischbrunnen",
+      "correctTargetId": "fischbrunnen",
+      "summary": "Localizar a Fischbrunnen a leste pela bacia octogonal de água e comércio de peixes",
+      "source": {
+        "A1": {
+          "speaker": "Klara",
+          "heading": "Alte Platzkarte · Ostweg",
+          "lines": [
+            {
+              "text": "Hallo! Ich bin Klara. Auf der Karte am Kaufhaus gibt es noch eine Spur nach Osten.",
+              "pt": "Olá! Eu sou a Klara. No mapa junto ao Kaufhaus há mais uma pista para o leste."
+            },
+            {
+              "text": "Geh nach Osten zum Brunnen mit kaltem Wasser und kleinen Fischen — nicht in die Gasse im Süden!",
+              "pt": "Vá para o leste até a fonte com água fria e pequenos peixes — não para a ruela ao sul!"
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Klara",
+          "heading": "Tafel und Platzkarte · Ostseite",
+          "lines": [
+            {
+              "text": "Guten Tag! Ein blauer Punkt auf dieser Tafel markiert einen alten Treffpunkt auf der Ostseite der Marktstände.",
+              "pt": "Bom dia! Um ponto azul nesta placa marca um antigo ponto de encontro no lado leste das barracas da feira."
+            },
+            {
+              "text": "Dort fließt klares Wasser in ein Becken, an dem früher Fischhändler arbeiteten — nicht am Speicher im Norden und nicht am Turm im Süden.",
+              "pt": "Ali corre água clara para uma bacia onde antigamente trabalhavam peixeiros — não no armazém ao norte nem na torre ao sul."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Klara",
+          "heading": "Historische Platzkarte · Marktnotiz",
+          "lines": [
+            {
+              "text": "Eine Randnotiz auf meiner alten Platzkarte erinnert an den östlichen Rand der Marktstände, wo das Marktvolk einst Wasser schöpfte.",
+              "pt": "Uma anotação de margem no meu mapa antigo lembra a borda leste das barracas onde o povo da feira outrora tirava água."
+            },
+            {
+              "text": "Gesucht ist die steinerne Säule über einem achteckigen Becken, an dem Händler frische Fische wuschen — nicht der gestufte Treppengiebel hinter der Kirche und kein Wehrturm.",
+              "pt": "Busca-se a coluna de pedra sobre uma bacia octogonal onde comerciantes lavavam peixes frescos — não o frontão em degraus atrás da igreja e nenhuma torre defensiva."
+            }
+          ]
+        }
+      },
+      "hint": {
+        "A1": {
+          "text": "Tipp: Suche im Osten das blaue Wasser neben den Marktständen.",
+          "pt": "Dica: Procure a leste a água azul ao lado das barracas da feira."
+        },
+        "A2": {
+          "text": "Hinweis: Das gesuchte Ziel liegt am Ostrand des Marktes, wo früher Fischhändler standen.",
+          "pt": "Dica: O destino procurado fica na borda leste da feira, onde antigamente ficavam os peixeiros."
+        },
+        "B1": {
+          "text": "Spur: Orientier dich an den Marktständen im Osten, bis du die steinerne Säule und das achteckige Becken siehst.",
+          "pt": "Pista: Oriente-se pelas barracas da feira a leste até ver a coluna de pedra e a bacia octogonal."
+        }
+      },
+      "wrongFeedback": {
+        "A1": {
+          "text": "Nein, dort gibt es keinen Brunnen! Schau nach Osten zu den Marktständen.",
+          "pt": "Não, ali não há fonte! Olhe para o leste rumo às barracas da feira."
+        },
+        "A2": {
+          "text": "Noch nicht richtig: Der blaue Punkt auf der Tafel liegt auf der Ostseite am Wasser.",
+          "pt": "Ainda não está certo: o ponto azul na placa fica no lado leste junto à água."
+        },
+        "B1": {
+          "text": "Lies die Marktnotiz noch einmal: Gesucht wird das achteckige Becken mit steinerner Säule im Osten.",
+          "pt": "Releia a anotação da feira: busca-se a bacia octogonal com coluna de pedra a leste."
+        }
+      },
+      "wrongTargetFeedback": {
+        "kornhaus": {
+          "A1": {
+            "text": "Das ist das helle Haus im Norden! Wir suchen das kalte Wasser im Osten.",
+            "pt": "Essa é a casa clara ao norte! Procuramos a água fria a leste."
+          },
+          "A2": {
+            "text": "Das Kornhaus liegt im Norden hinter dem Münster, aber der blaue Punkt zeigt nach Osten zu den Marktständen.",
+            "pt": "O Kornhaus fica ao norte atrás da catedral, mas o ponto azul aponta para o leste rumo às barracas."
+          },
+          "B1": {
+            "text": "Am Nordrand erhebt sich der Speicherbau mit Treppengiebel — die Marktnotiz beschreibt dagegen die Brunnensäule auf der Ostseite.",
+            "pt": "Na borda norte ergue-se o armazém com frontão em degraus — a anotação da feira descreve, porém, a coluna da fonte no lado leste."
+          }
+        },
+        "martinstor": {
+          "A1": {
+            "text": "Das ist das Stadttor in der Gasse im Süden! Unser Brunnen liegt im Osten.",
+            "pt": "Esse é o portão da cidade na ruela ao sul! Nossa fonte fica a leste."
+          },
+          "A2": {
+            "text": "Das Martinstor steht am Ende der südlichen Gasse, während die Fischhändler früher im Osten am Markt waren.",
+            "pt": "O Martinstor fica no fim da ruela sul, enquanto os peixeiros ficavam antigamente a leste na feira."
+          },
+          "B1": {
+            "text": "Der südliche Wehrturm bewacht den Ausgang der Gasse — gesucht ist hingegen das achteckige Wasserbecken auf der Ostseite der Stände.",
+            "pt": "A torre defensiva sul guarda a saída da ruela — busca-se, ao contrário, a bacia octogonal de água no lado leste das barracas."
+          }
+        }
+      },
+      "rightFeedback": {
+        "A1": {
+          "text": "Genau! Der Fischbrunnen im Osten! Nimm meine Karte und geh hinüber zum Markt.",
+          "pt": "Exato! A Fischbrunnen a leste! Pegue meu mapa e atravesse até a feira."
+        },
+        "A2": {
+          "text": "Treffer! Der Fischbrunnen auf der Ostseite des Marktes ist das richtige Ziel. Hier ist meine Platzkarte!",
+          "pt": "Na mosca! A Fischbrunnen no lado leste da feira é o destino certo. Aqui está meu mapa da praça!"
+        },
+        "B1": {
+          "text": "Genau richtig erschlossen: Die steinerne Säule im achteckigen Becken ist der Fischbrunnen am Ostrand. Nimm meine Platzkarte mit — gleich in der Nähe findest du übrigens auch Buchhandlung Weber.",
+          "pt": "Deduzido perfeitamente: a coluna de pedra na bacia octogonal é a Fischbrunnen na borda leste. Leve meu mapa da praça — bem ali perto, aliás, fica a Buchhandlung Weber."
+        }
+      },
+      "arrivalConfirm": {
+        "A1": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Super! Du hast den Fischbrunnen gleich beim ersten Mal gefunden!",
+              "pt": "Ótimo! Você encontrou a Fischbrunnen logo na primeira vez!"
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Prima! Nach dem zweiten Blick auf die Karte bist du am Fischbrunnen.",
+              "pt": "Excelente! Depois do segundo olhar no mapa você chegou à Fischbrunnen."
+            }
+          ]
+        },
+        "A2": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Wunderbar! Du hast die Spur nach Osten sofort verstanden und stehst am Fischbrunnen.",
+              "pt": "Maravilha! Você entendeu de imediato a pista para o leste e está diante da Fischbrunnen."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Sehr schön! Nach deiner Korrektur stimmt das Ziel am Ostrand des Marktes genau.",
+              "pt": "Muito bom! Após sua correção, o destino na borda leste da feira bate certinho."
+            }
+          ]
+        },
+        "B1": {
+          "speaker": "Klara · Platzkarte",
+          "firstTry": [
+            {
+              "text": "Ausgezeichnet: Ohne Umweg hast du das achteckige Becken aus der Marktnotiz vor Ort bestätigt.",
+              "pt": "Excelente: sem desvio você confirmou no local a bacia octogonal da anotação da feira."
+            }
+          ],
+          "afterRecovery": [
+            {
+              "text": "Geschafft! Nach dem Nachprüfen bestätigt das sprudelnde Wasser den Fischbrunnen am Ostrand.",
+              "pt": "Conseguiu! Após conferir novamente, a água borbulhante confirma a Fischbrunnen na borda leste."
+            }
+          ]
+        }
+      },
+      "producoes": {
+        "A1": [
+          "Ich gehe nach Osten zum Fischbrunnen.",
+          "Der Fischbrunnen liegt im Osten."
+        ],
+        "A2": [
+          "Der Weg am Markt führt mich zum Fischbrunnen.",
+          "Ich besuche den alten Fischbrunnen im Osten."
+        ],
+        "B1": [
+          "Die Randnotiz auf der Karte meint den Fischbrunnen am Markt.",
+          "Ich schlage den Weg nach Osten zum Fischbrunnen ein."
+        ]
+      }
+    }
+  ],
+  "lexicon": {
+    "de": [
+      { "de": "die Tafel", "pt": "a placa / o painel", "re": "\\bTafel\\b" },
+      { "de": "die Karte", "pt": "o mapa", "re": "Platzkarte|Karte" },
+      { "de": "der Norden", "pt": "o norte", "re": "Norden|Nordseite|Nordrand" },
+      { "de": "der Süden", "pt": "o sul", "re": "Süden|Südweg|südlichen?" },
+      { "de": "der Osten", "pt": "o leste", "re": "Osten|Ostseite|Ostrand|Ostweg|östlichen?" },
+      { "de": "der Brunnen", "pt": "a fonte", "re": "Fischbrunnen|Brunnensäule|Brunnen" },
+      { "de": "das Tor", "pt": "o portão", "re": "Martinstor|Stadttor|\\bTor\\b" },
+      { "de": "das Kornhaus", "pt": "o celeiro histórico (Kornhaus)", "re": "Kornhaus(?:es)?" },
+      { "de": "das Kaufhaus", "pt": "a casa histórica de comércio (Kaufhaus)", "re": "Kaufhaus(?:es)?" },
+      { "de": "der Weg", "pt": "o caminho", "re": "\\bWeg(?:e)?\\b" },
+      { "de": "die Gasse", "pt": "a ruela / o beco", "re": "\\bGasse\\b" },
+      { "de": "der Treppengiebel", "pt": "o frontão em degraus", "re": "Treppengiebel|Giebel" },
+      { "de": "das Becken", "pt": "a bacia da fonte", "re": "Wasserbecken|Becken" },
+      { "de": "der Speicher", "pt": "o armazém / celeiro", "re": "Getreidespeicher|Speicherbau|Speicher" }
+    ]
+  },
+  "actions": {
+    "inspectSourceLabel": "Ler o mapa histórico com Klara",
+    "inspectTargetPrompt": {
+      "A1": { "text": "Ort auf der Karte ansehen", "pt": "Ver o lugar no mapa" },
+      "A2": { "text": "Hinweis zum Ort prüfen", "pt": "Conferir detalhe do lugar" },
+      "B1": { "text": "Ortsbeschreibung lesen", "pt": "Ler a descrição do local" }
+    },
+    "hintLabel": "Pedir dica à Klara",
+    "chooseLabel": "Escolher este marco no mapa",
+    "productionPlaceholder": "Escreva o destino em alemão (ex.: Ich gehe nach…)",
+    "arrivalActionLabel": "Confirmar chegada no marco",
+    "retryHint": "Compare a direção e o detalhe arquitetônico no mapa da Klara antes de tentar novamente."
+  },
+  "discoverReward": {
+    "reward": {
+      "xp": 20,
+      "item": "mapa-praca",
+      "friend": "Klara",
+      "stat": { "cultura": 1, "leitura": 1 },
+      "provenance": {
+        "city": "freiburg",
+        "npc": "Klara",
+        "story": "Mapa histórico da Münsterplatz interpretado diante do Historisches Kaufhaus",
+        "note": "Anotações de Klara sobre Fischbrunnen, Kornhaus (Lukas), Martinstor e Herr Weber"
+      }
+    },
+    "flags": [
+      "klara:feito",
+      "pista:klara-weber",
+      "pista:kornhaus-lukas"
+    ],
+    "alreadyRewardedIfFlag": "klara:feito"
+  },
+  "arrivalReward": {
+    "reward": {
+      "xp": 15,
+      "stat": { "cultura": 1 },
+      "jobXp": 10
+    },
+    "flags": [
+      "klara:mapa-concluido"
+    ],
+    "alreadyRewardedIfFlag": "klara:mapa-concluido"
+  },
+  "travelPrompts": [
+    {
+      "fromCity": "freiburg",
+      "toCity": "strasbourg",
+      "when": "after-complete",
+      "title": "Pista de Klara sobre Herr Weber",
+      "summary": "Com o mapa da Münsterplatz e as anotações de Klara, siga a pista de Herr Weber rumo à rede de livreiros em Strasbourg."
+    }
+  ]
+}
