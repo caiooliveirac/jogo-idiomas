@@ -2,7 +2,7 @@
 
 Simulação determinística, 100% local e sem rede/IA construída sobre o núcleo real de `jogo-idiomas` (`src/core/game.ts`, `src/core/pedagogia.ts`, `src/core/turista.ts`).
 
-**Referências:** `docs/direcao.md` (regras **2**, **3** e **11**), `docs/pedagogia.md` (regra pedagógica **3**: exposição/assistência ≠ proficiência demonstrada), issue **#21** e **PR #46** (`origin/mission/21`, commit `cfc8893`).
+**Referências:** `docs/direcao.md` (regras **2**, **3** e **11**), `docs/pedagogia.md` (seções **1–2**: exposição/assistência ≠ proficiência demonstrada; seção **3**: suporte e vocabulário), issue **#21** e **PR #46** (`origin/mission/21`, commit `cfc8893`).
 
 ---
 
@@ -39,14 +39,14 @@ prova-dados | B1 | kiosk_laranja | segue-pista | cumpriu-objetivo | demonstrada 
 prova-dados | B1 | vizinho_cortesia | primeiro-botao | terminou-conversa | nenhuma (0 dem) | 0 | ok
 ```
 
-- O visitante `segue-pista` decide exclusivamente sobre `VisaoJogador` (falas visíveis, textos/índices de `visibleChoices(g)`, posição, placas do mapa e barcos visíveis sem `decoy`/`owner`), sem jamais acessar `ok`, `effect`, `next`, `set` ou `producoes`.
+- O visitante `segue-pista` decide exclusivamente sobre `VisaoJogador` (falas visíveis, textos/índices de `visibleChoices(g)`, posição, placas do mapa e barcos visíveis sem identidade interna, `decoy`/`owner`), sem jamais acessar `ok`, `effect`, `next`, `set` ou `producoes`.
 - O resultado no mundo é validado também contra o save real (`saveV` + `migrate` + `sanitizeCityProgress`): em Freiburg · Lena com `primeiro-botao`, as flags `ajudando`/`falou_lena` são transitórias e **não** persistem como objetivo concluído (`iniciou-objetivo`, `persistiuNoSave: false`); já `devolvido`, `padaria` e `roux` persistem (`cumpriu-objetivo`, `persistiuNoSave: true`).
 
 ---
 
 ## Comparativo pontual: `main` (`686cae1`) vs PR #46 (`origin/mission/21`, `cfc8893`)
 
-A amostra do PR #46 foi conferida em worktree temporário isolado (`/tmp/turista-pr46`, removido logo após a medição), rodando exatamente a mesma simulação de primeira visita (save novo, caminhada real via `setTarget` + `step` até cada NPC, clicando sempre em `visibleChoices(g)[0]`).
+A amostra do PR #46 foi conferida em worktree temporário isolado, removido logo após a medição. A revisão #57 reproduziu a mesma estratégia de primeira visita (save novo, caminhada real via `setNpcFocus` + `step`, de acordo com a API de foco do PR, e cliques em `visibleChoices(g)[0]`). A conferência usa os storylets e a ponte de save daquele commit, sem portar sua expansão para a main. A main atual (`3646251`) também foi medida em worktree com os arquivos da ferramenta sobrepostos: a saída foi idêntica à amostra acima e ao diagnóstico original. Veja [revisão](revisao.md) e [comparativo reproduzível do PR #46](../issue-57/comparativo-pr46.mjs.txt).
 
 | Base | Cidade | Encontros (por nível) | 1º botão cumpriu com 0 erros | 1º botão só iniciou objetivo | Evidência demonstrada (1º botão) |
 |---|---|---:|---:|---:|---:|

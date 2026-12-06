@@ -1,0 +1,36 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  11 passed (11)
+      Tests  159 passed (159)
+   Start at  08:40:39
+   Duration  3.76s (tests 68%, import 18%, transform 12%, worker 2%)
+
+    Isolate  11 workers spawned · ~115ms startup each (spawn + environment, per file)
+             at least ~1.15s faster with isolate: false — reuses workers across files instead of one per file
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.5 KB ≈ 1014 tokens
+
+> build
+> vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 16.10 kB │ gzip:   4.27 kB
+dist/assets/index-CL46x7bq.js  710.83 kB │ gzip: 191.71 kB
+
+✓ built in 242ms
