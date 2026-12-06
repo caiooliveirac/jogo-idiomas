@@ -14,6 +14,7 @@ import {
   questEvidence,
   challengeById,
   cityChallenges,
+  cityDestinations,
   computePedagogicalReward,
 } from './pedagogia-bridge.ts'
 import {
@@ -199,4 +200,46 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () 
     expect(html).toContain('Ir até Théo')
     expect(html).not.toContain('disabled')
   })
+})
+
+it('desafio concluído oferece Ver evidências e ir para a próxima missão pendente (sem reempurrar o barco)', () => {
+  const html = renderForecastCard({
+    challenge: DESAFIO_BARCO,
+    level: 'A2',
+    lexicon: freiburg.lexicon,
+    reason: 'interesse',
+    highlighted: false,
+    allChallenges: cityChallenges('freiburg'),
+    doneFlags: ['devolvido'],
+    cityName: freiburg.name,
+    destinations: cityDestinations('freiburg'),
+  })
+  expect(html).toContain('✓ O barquinho da Lena')
+  expect(html).toContain('data-missao-action="evidence"')
+  expect(html).toContain('Ver evidências')
+  expect(html).toContain('Próxima: Padaria da Frau Hug')
+  expect(html).not.toContain('data-missao-action="start"')
+})
+
+it('quando todas as missões da cidade terminam, mostra conclusão e oferece estação/Strasbourg, evidências e nova visita', () => {
+  const all = cityChallenges('freiburg')
+  const allDoneFlags = all.flatMap(c => c.contexto.fimFlags?.[0] ? [c.contexto.fimFlags[0]] : [])
+  const html = renderForecastCard({
+    challenge: challengeById('corrida-baechle')!,
+    level: 'A2',
+    lexicon: freiburg.lexicon,
+    reason: 'interesse',
+    highlighted: false,
+    allChallenges: all,
+    doneFlags: allDoneFlags,
+    cityName: freiburg.name,
+    destinations: cityDestinations('freiburg'),
+  })
+  expect(html).toContain('Todas as missões de Freiburg concluídas!')
+  expect(html).toContain('data-missao-action="station"')
+  expect(html).toContain('Strasbourg')
+  expect(html).toContain('data-missao-action="evidence"')
+  expect(html).toContain('data-missao-action="new-visit"')
+  expect(html).toContain('Explorar livremente')
+  expect(html).not.toContain('data-missao-action="start"')
 })

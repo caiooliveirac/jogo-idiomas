@@ -19,8 +19,8 @@ O vault não está no GitHub nem no magalu: nada abaixo foi escrito nele. No Mac
 - P-31 Densidade por recorte: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; render 6–8 NPCs próximos, piso 30 FPS no celular. Confirmar após medir 4/8/12.
 - P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
 - P-33 Pesquisa de design: agente com web (Grok?) e revisão independente por ideia nova?
-- P-34 Japão/China: após portabilidade e FPS de Strasbourg.
-- P-35 Volta de trem: Henri reembolsa 19,90 € uma vez pelo recado; conferir equilíbrio. Reparo com vela ainda pendente.
+- P-34 Japão/China: escolher as cidades concretas só depois de Strasbourg provar o pacote e o FPS.
+- P-35 Volta de trem: retorno Strasbourg → Freiburg de cortesia se faltar saldo (regra 12) + reembolso único de 19,90 € do Henri; conferir no preview. Reparo com vela pendente.
 ```
 
 ## `specs/pedagogia.md` (≤ 1,6 KB)

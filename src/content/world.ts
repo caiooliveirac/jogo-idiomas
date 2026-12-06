@@ -17,6 +17,7 @@ export const world: WorldDef = {
       b: 'strasbourg',
       minutes: 80,
       price: 1990,
+      returnIfBroke: true,
       motives: [
         {
           id: 'freiburg-strasbourg-livro-weber',

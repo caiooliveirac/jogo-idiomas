@@ -20,8 +20,8 @@ import { renderSheet, toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted } from './audio.ts'
 import {
-  captureMemory, challengeById, cityChallenges, cityNpcStatuses, highlightedChallengeIds,
-  loadSavedMemory, nextPendingChallenge, priorities, questEvidence, serializeSavedMemory,
+  captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
+  highlightedChallengeIds, nextPendingChallenge, priorities, questEvidence, resetCityVisit,
   suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
@@ -30,25 +30,39 @@ import {
   renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
   type CityBoardFilterMode,
 } from './ui/missao.ts'
+import { memoryStorage } from './ui/memoria.ts'
+import { isGameWorkerScope } from './ui/cache.ts'
+
+// Guarda contra eventual Service Worker residual sob /jogo/ (nunca toca em SW da raiz /).
+if ('serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrations === 'function') {
+  void navigator.serviceWorker.getRegistrations().then(regs => {
+    for (const reg of regs) {
+      if (isGameWorkerScope(reg.scope)) void reg.unregister().catch(() => {})
+    }
+  }).catch(() => {})
+}
 
 const params = new URLSearchParams(location.search)
 const bot = params.get('bot') === '1'
 const canvas = document.querySelector('#cena') as HTMLCanvasElement
 const ref: { current: Game | null } = { current: null }
-const KEY = 'freiburg-memoria-v1'
+const storage = memoryStorage(bot, () => localStorage)
+let saved = storage.load()
 
-const saved = loadSavedMemory(localStorage.getItem(KEY))
+const choiceReasons = new Map<string, ChoiceReason>()
 
 const saveState = (g?: Game | null) => {
   if (bot) return
-  if (g) captureMemory(saved, g)
-  localStorage.setItem(KEY, serializeSavedMemory(saved))
+  if (g) captureMemory(saved, g, false, choiceReasons)
+  storage.save(saved)
 }
 let finished = false
+let lastEv = 0
+let lastMemoryRevision = -1
 const saveHero = (g: Game) => saveState(g)
 const persist = (g: Game) => {
   if (!bot && !finished) {
-    captureMemory(saved, g, true)
+    captureMemory(saved, g, true, choiceReasons)
     finished = true
   }
   saveState(g)
@@ -67,7 +81,6 @@ document.title = city.name
 const view = createView(canvas, cityMap, city)
 const idle = newGame(city, cityMap, 'A1')
 
-const choiceReasons = new Map<string, ChoiceReason>()
 let boardFilterMode: CityBoardFilterMode = 'todos'
 let boardFilterValue = ''
 
@@ -112,7 +125,6 @@ const guideCtrl = createGuideController({
     return g ? g.state.clockBase + Math.round(g.state.t * 1000) : Date.now()
   },
 })
-
 const vocabCtrl = createVocabController({
   container: document.querySelector('#vocab-painel') as HTMLElement,
   onPlayAudio: line => { playLine(line) },
@@ -225,11 +237,11 @@ function showForecast(challengeId?: string) {
   ;(document.querySelector('#ficha') as HTMLElement).hidden = true
   const chs = cityChallenges(g.city.id)
   if (!chs.length) { showBoard(); return }
-  const ch = (challengeId ? challengeById(challengeId) : undefined)
-    ?? nextPendingChallenge(g.city.id, g.state.flags)
-    ?? chs[0]
+  const next = nextPendingChallenge(g.city.id, g.state.flags)
+  const ch = (challengeId ? chs.find(c => c.id === challengeId) ?? challengeById(challengeId) : undefined)
+    ?? next
+    ?? chs[chs.length - 1]
   if (!ch) { showBoard(); return }
-
   const prioItems = priorities(g, saved.interesses)
   const highlighted = highlightedChallengeIds(prioItems)
   const reason = choiceReasons.get(ch.id) ?? suggestedReason(prioItems, ch.id)
@@ -250,17 +262,23 @@ function showForecast(challengeId?: string) {
     doneFlags: g.state.flags,
     npcStatuses: cityNpcStatuses(g),
     activeNpcFocus: g.state.activeNpcFocus,
+    cityName: g.city.name,
+    destinations: cityDestinations(g.city.id),
   })
   el.hidden = false
 
-  bindCardVocab(el, g, 'quest', ch.id)
+  bindCardVocab(el, g, 'quest', ch.id, Boolean(ch.contexto.fimFlags?.some(f => g.state.flags.includes(f))))
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="select"]').forEach(b => b.onclick = () => showForecast(b.dataset.challenge))
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="reason"]').forEach(b => b.onclick = () => {
-    choiceReasons.set(ch.id, (b.dataset.reason as ChoiceReason) ?? 'interesse')
+    const nextReason = (b.dataset.reason as ChoiceReason) || 'interesse'
+    choiceReasons.set(ch.id, nextReason)
+    saveState(g)
     showForecast(ch.id)
   })
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="start"]').forEach(b => b.onclick = () => {
+    choiceReasons.set(ch.id, reason)
+    saveState(g)
     el.hidden = true
     const npcId = b.dataset.npc ?? ch.contexto.npc
     if (npcId) setNpcFocus(g, npcId, true)
@@ -268,6 +286,18 @@ function showForecast(challengeId?: string) {
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="focus-npc"]').forEach(b => b.onclick = () => {
     const npcId = b.dataset.npc
     if (npcId) focusAndWalk(g, npcId)
+  })
+  el.querySelector<HTMLButtonElement>('[data-missao-action="evidence"]')?.addEventListener('click', b => {
+    const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge || ch.id
+    showEvidence(cid)
+  })
+  el.querySelector<HTMLButtonElement>('[data-missao-action="station"]')?.addEventListener('click', () => {
+    el.hidden = true
+    const st = g.map.stations?.[0]
+    if (st && g.state.phase === 'explorar') walkTo(g, st.at)
+  })
+  el.querySelector<HTMLButtonElement>('[data-missao-action="new-visit"]')?.addEventListener('click', () => {
+    startNewVisit(g.state.level)
   })
 }
 
@@ -301,11 +331,15 @@ const hud = createHud(ref, persist, {
     updateGuideBadge()
     if (guideCtrl.isOpen()) guideCtrl.render()
   },
-
+  onNewVisit: g => startNewVisit(g.state.level),
 })
 
 const minimap = createMinimap(document.querySelector('#minimapa') as HTMLCanvasElement, () => ref.current, overlayOpen)
 const keys = new Set<string>()
+addEventListener('pagehide', () => saveState(ref.current))
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveState(ref.current)
+})
 let dialogSince = 0
 
 declare global {
@@ -337,19 +371,56 @@ window.__fb = {
   openGuide: tab => guideCtrl.open(tab),
 }
 
+function startNewVisit(level: Level) {
+  if (!bot) {
+    saved = resetCityVisit(saved, cityId)
+    saved.level = level
+    storage.save(saved)
+  }
+  choiceReasons.clear()
+  guideCtrl.close()
+  vocabCtrl.close()
+  keys.clear()
+  ;(document.querySelector('#missao') as HTMLElement).hidden = true
+  ;(document.querySelector('#fim') as HTMLElement).hidden = true
+  ;(document.querySelector('#ficha') as HTMLElement).hidden = true
+  ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+  finished = false
+  start(level)
+}
+
 function start(level: Level) {
   const hero = bot ? undefined : normalizeHero(saved.hero, cityId)
   if (hero) hero.city = cityId
-  ref.current = newGame(city, cityMap, level, {
-    lenaAmiga: !bot && saved.lenaAmiga,
-    hero,
-    profile: bot ? undefined : saved.profile,
-    vocab: bot ? undefined : saved.vocab,
-    world: bot ? undefined : saved.world,
-    diary: bot ? undefined : saved.diary,
-    freeExplore: !bot,
-    now: Date.now(),
-  }, rpg)
+  const progress = bot ? undefined : saved.progresso[cityId]
+  choiceReasons.clear()
+  if (progress) {
+    for (const [cid, reason] of Object.entries(progress.choiceReasons)) choiceReasons.set(cid, reason)
+  }
+  ref.current = newGame(
+    city,
+    cityMap,
+    level,
+    {
+      lenaAmiga: !bot && saved.lenaAmiga,
+      hero,
+      profile: bot ? undefined : saved.profile,
+      vocab: bot ? undefined : saved.vocab,
+      progress,
+      world: bot ? undefined : saved.world,
+      diary: bot ? undefined : saved.diary,
+      freeExplore: !bot,
+      now: Date.now(),
+    },
+    rpg,
+  )
+  hud.syncInitialChallenges(ref.current)
+  lastEv = ref.current.state.events.length
+  lastMemoryRevision = ref.current.state.memoryRevision
+  if (!bot) {
+    saved.level = level
+    saveState(ref.current)
+  }
   document.body.dataset.nivel = level
   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
@@ -361,8 +432,26 @@ function start(level: Level) {
 
 void loadVoices()
 const pre = params.get('nivel') as Level | null
-if (pre && LEVELS.includes(pre)) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre) }
-else startScreen(start, saved.visitas, saved.lenaAmiga, city.name, city.lang)
+if (bot || (pre && LEVELS.includes(pre))) {
+  ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+  start(pre && LEVELS.includes(pre) ? pre : 'A1')
+} else {
+  const summary = cityProgressSummary(cityId, saved.progresso[cityId], saved.world?.[cityId])
+  startScreen({
+    cityName: city.name,
+    lang: city.lang,
+    visits: saved.visitas,
+    friend: saved.lenaAmiga,
+    savedLevel: saved.level,
+    completedTitles: summary.completedChallenges.map(c => c.titulo),
+    nextTitle: summary.nextChallenge?.titulo,
+    allDone: summary.allDone,
+    hasProgress: summary.hasProgress,
+    nextDestinationName: summary.destinations[0]?.name.split('·')[0].trim(),
+    onStart: start,
+    onNewVisit: level => startNewVisit(level),
+  })
+}
 
 canvas.addEventListener('pointerdown', e => {
   const g = ref.current
@@ -415,8 +504,6 @@ const som = document.querySelector('#som') as HTMLButtonElement
 som.onclick = () => { setMuted(!muted); som.textContent = muted ? '🔇' : '🔊' }
 
 let last = performance.now()
-let lastEv = 0
-let lastMemoryRevision = -1
 function frame(now: number) {
   const frameDt = Math.min(0.25, Math.max(0, (now - last) / 1000))
   last = now

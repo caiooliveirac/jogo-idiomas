@@ -108,4 +108,16 @@ describe('painel da estação (renderStationHtml e requestStationTravel)', () =>
     expect(html).toContain('Pista ativa')
     expect(html).toContain('Strasbourg')
   })
+
+  it('mostra retorno de cortesia em Strasbourg quando falta saldo para voltar a Freiburg (regra 12)', () => {
+    const { content, map } = world.cities.strasbourg
+    const g = newGame(content, map, 'A2', {}, rpg)
+    g.state.hero.money = 400
+    const html = renderStationHtml(g, world)
+    expect(html).toContain('retorno de cortesia')
+    const ok = requestStationTravel(g, world, 'freiburg')
+    expect(ok).toEqual({ ok: true, to: 'freiburg', cityName: 'Freiburg · Münsterplatz' })
+    expect(g.state.hero.money).toBe(400)
+    expect(g.state.hero.city).toBe('freiburg')
+  })
 })

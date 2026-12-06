@@ -16,8 +16,6 @@ const LANG_NAMES: Record<string, string> = {
   es: 'espanhol',
 }
 
-
-
 function langLabel(lang: string): string {
   return LANG_NAMES[lang.trim().toLowerCase()] ?? lang
 }
@@ -35,12 +33,13 @@ export function renderStationHtml(
     const cityName = city?.content.name ?? m.cityName
     const country = city?.country ?? m.country
     const langText = `${langLabel(m.lang)} (${m.lang})`
+    const priceLabel = m.returnIfBroke && g.state.hero.money < m.price ? 'retorno de cortesia' : fmtMoney(m.price)
     const pistaBadge = m.temPista
       ? `<small class="destino-pista ativa" data-pista-ativa="true"><span class="ev-tag ok">Pista ativa</span> ${esc(m.motivo)}${m.destinoLocal ? ` · ${esc(m.destinoLocal)}` : ''}</small>`
       : `<small class="destino-pista livre" data-pista-ativa="false"><span class="ev-tag">Exploração livre</span> ${esc(m.motivo)}</small>`
     return `<button type="button" class="destino${m.temPista ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
       `<strong>🚆 ${esc(cityName)}</strong>` +
-      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${esc(String(m.minutes))} min · ${esc(fmtMoney(m.price))}</small>` +
+      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${esc(String(m.minutes))} min · ${esc(priceLabel)}</small>` +
       pistaBadge +
       `<small class="destino-nivel">${esc(m.avisoNivel)}</small>` +
       `</button>`
@@ -102,6 +101,6 @@ export function stationPanel(
       return
     }
     el.innerHTML = `<p class="viagem">🚆 ${esc(res.cityName)}…</p>`
-    setTimeout(() => onTravel(res.to), 1600)
+    onTravel(res.to)
   })
 }

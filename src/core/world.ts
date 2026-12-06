@@ -33,6 +33,8 @@ export interface Rail {
   b: string
   minutes: number
   price: number
+  /** Permite retorno de cortesia (`b -> a`) quando faltar saldo para não prender o jogador (regra 12). */
+  returnIfBroke?: boolean
   motives?: TravelRouteMotive[]
 }
 
@@ -51,6 +53,7 @@ export interface TravelMotiveView {
   lang: string
   minutes: number
   price: number
+  returnIfBroke?: boolean
   temPista: boolean
   pistasAtivas: string[]
   titulo: string
@@ -98,17 +101,26 @@ const FREE_TRAVEL_NOTICE = 'Viagem livre em qualquer nível (A1, A2 ou B1).'
 export function destinations(w: WorldDef, from: string) {
   return w.rails
     .filter(r => r.a === from || r.b === from)
-    .map(r => ({ to: r.a === from ? r.b : r.a, minutes: r.minutes, price: r.price }))
+    .map(r => ({
+      to: r.a === from ? r.b : r.a,
+      minutes: r.minutes,
+      price: r.price,
+      returnIfBroke: Boolean(r.returnIfBroke && r.b === from),
+    }))
 }
 
 export function travel(h: Hero, w: WorldDef, to: string): { ok: boolean; events: RpgEvent[]; why?: string } {
   const d = destinations(w, h.city).find(x => x.to === to)
   if (!d || !w.cities[to]) return { ok: false, events: [], why: 'sem linha de trem' }
-  if (h.money < d.price) return { ok: false, events: [], why: `faltam ${fmtMoney(d.price - h.money)}` }
-  h.money -= d.price
-  recordItemProvenance(h, 'bilhete-trem', { city: h.city, story: `Viagem de trem para ${to}` })
+  const courtesy = h.money < d.price && d.returnIfBroke
+  if (h.money < d.price && !courtesy) return { ok: false, events: [], why: `faltam ${fmtMoney(d.price - h.money)}` }
+  if (!courtesy) h.money -= d.price
+  recordItemProvenance(h, 'bilhete-trem', {
+    city: h.city,
+    story: courtesy ? `Retorno de cortesia de trem para ${to}` : `Viagem de trem para ${to}`,
+  })
   h.city = to
-  return { ok: true, events: [{ kind: 'money', text: `−${fmtMoney(d.price)} (bilhete)` }] }
+  return { ok: true, events: [{ kind: 'money', text: courtesy ? 'Retorno de cortesia (sem saldo para o bilhete)' : `−${fmtMoney(d.price)} (bilhete)` }] }
 }
 
 function isDiaryStore(v: DiaryCluesInput | undefined): v is DiaryStore {
@@ -162,6 +174,7 @@ export function travelMotives(
     const to = r.a === fromCity ? r.b : r.a
     const target = w.cities[to]
     if (!target) continue
+    const returnIfBroke = Boolean(r.returnIfBroke && r.b === fromCity)
 
     const routeMotives = (r.motives ?? []).filter(m => m.from === fromCity && m.to === to)
     const matched = routeMotives.filter(m => !m.notFlags?.some(f => flags.includes(f)) && m.clueFlags.some(c => active.has(c)))
@@ -182,6 +195,7 @@ export function travelMotives(
         lang: target.content.lang,
         minutes: r.minutes,
         price: r.price,
+        ...(returnIfBroke ? { returnIfBroke: true } : {}),
         temPista: true,
         pistasAtivas,
         titulo: primary.titulo,
@@ -194,7 +208,7 @@ export function travelMotives(
       const lead = localLeads[0]
       out.push({
         to, cityName: target.content.name, country: target.country, lang: target.content.lang,
-        minutes: r.minutes, price: r.price, temPista: true,
+        minutes: r.minutes, price: r.price, ...(returnIfBroke ? { returnIfBroke: true } : {}), temPista: true,
         pistasAtivas: lead.ifFlags ?? [], titulo: lead.title, motivo: lead.summary,
         destinoLocal: lead.targetPlace, bloqueadaPorNivel: false, avisoNivel: FREE_TRAVEL_NOTICE,
       })
@@ -208,6 +222,7 @@ export function travelMotives(
         lang: target.content.lang,
         minutes: r.minutes,
         price: r.price,
+        ...(returnIfBroke ? { returnIfBroke: true } : {}),
         temPista: true,
         pistasAtivas: diaryLeads.map(e => e.id),
         titulo: lead.title,
@@ -225,6 +240,7 @@ export function travelMotives(
         lang: target.content.lang,
         minutes: r.minutes,
         price: r.price,
+        ...(returnIfBroke ? { returnIfBroke: true } : {}),
         temPista: false,
         pistasAtivas: [],
         titulo: 'Exploração livre',

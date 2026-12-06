@@ -61,7 +61,13 @@
   .levels { display: grid; gap: 8px; }
   .levels button { display: flex; gap: 12px; align-items: center; text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 12px; padding: 12px; }
   .levels button b { font-size: 20px; color: var(--acento); min-width: 34px; }
-  .levels button:hover { border-color: var(--acento); }
+  .levels button:hover, .levels button.on { border-color: var(--acento); }
+  .levels button.on { background: #fff7f4; }
+  .inicio-progresso { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: #eef6ee; border: 1px solid #9bc5a0; font-size: 14px; }
+  .inicio-progresso p { margin: 3px 0; }
+  .inicio-continuar { width: 100%; margin: 6px 0 8px; background: var(--acento); color: #fff; border: none; border-radius: 12px; padding: 12px 16px; min-height: 44px; font-weight: 700; font-size: 16px; }
+  .inicio-novavisita { width: 100%; margin-top: 10px; background: #fff; color: var(--tinta); border: 2px solid var(--borda); border-radius: 12px; padding: 10px 14px; min-height: 44px; font-weight: 600; font-size: 14px; }
+  .inicio-novavisita:hover { border-color: var(--acento); }
   .card ul { margin: 0; padding-left: 18px; } .palavras { columns: 2; }
   #seguir, #denovo { margin-top: 14px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; }
   #avisos { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 70px); right: 12px; display: grid; gap: 6px; justify-items: end; pointer-events: none; z-index: 5; }
@@ -117,6 +123,8 @@
   .missao-tab.on { border-color: var(--acento); background: #fff7f4; font-weight: 700; }
   .missao-tab.feita { color: #2f6b39; }
   .missao-destaque { margin: 4px 0 8px; padding: 6px 10px; border-radius: 10px; background: #fff3d1; border: 1px solid #d9b04c; font-size: 13px; font-weight: 700; color: #6e4f00; }
+  .missao-concluida { margin: 6px 0 10px; padding: 10px 12px; border-radius: 12px; background: #eef6ee; border: 1px solid #9bc5a0; font-size: 14px; }
+  .missao-concluida p { margin: 4px 0 0; font-size: 13px; color: #35583a; }
   .missao-previsao { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--borda); font-size: 15px; }
   .missao-texto { margin: 8px 0; line-height: 1.5; }
   .missao-mecanismo { margin: 4px 0 10px; color: #6a5a4a; }

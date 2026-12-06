@@ -257,6 +257,14 @@ export function formatForecastDots(forecast: Partial<Record<LangSkill, number>>)
   return { text, aria }
 }
 
+export interface ForecastDestination {
+  to: string
+  name: string
+  country?: string
+  minutes?: number
+  price?: number
+}
+
 export interface ForecastCardOpts {
   challenge: ChallengeDef
   level: Level
@@ -269,6 +277,8 @@ export interface ForecastCardOpts {
   /** Progresso simultâneo por NPC na cidade atual (escolha livre, sem história linear). */
   npcStatuses?: readonly NpcChoiceStatus[]
   activeNpcFocus?: string | null
+  cityName?: string
+  destinations?: readonly ForecastDestination[]
 }
 
 /**
@@ -279,16 +289,21 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
   const {
     challenge, level, lexicon, reason, highlighted,
     priorityLabels = [], allChallenges = [], doneFlags = [],
-    npcStatuses = [], activeNpcFocus = null,
+    npcStatuses = [], activeNpcFocus = null, cityName, destinations = [],
   } = opts
   const fc = challengeForecast(challenge, level)
   const dots = formatForecastDots(fc.porSkill)
   const modalityLabel = challenge.modalidade === 'leitura-identificar' ? 'Leitura + ação'
     : challenge.modalidade === 'fala-livre' ? 'Produção livre (texto / voz)' : 'Diálogo guiado'
   const done = isChallengeDone(challenge, doneFlags)
+  const allDone = allChallenges.length > 0 && allChallenges.every(c => isChallengeDone(c, doneFlags))
+  const nextPending = allChallenges.find(c => !isChallengeDone(c, doneFlags))
   const corridaAguardando = challenge.id === 'corrida-baechle' && !doneFlags.includes('reencontro')
   const langName = langDisplayName(challenge.lang)
   const currentNpc = npcStatuses.find(n => n.npcId === challenge.contexto.npc)
+  const shortCityName = cityName ? cityName.split('·')[0].trim() : ''
+  const firstDest = destinations[0]
+  const firstDestShort = firstDest ? firstDest.name.split('·')[0].trim() : ''
 
   const narrativeHtml = renderVocabText((challenge.contexto.cena ?? ''), lexicon, {
     context: (challenge.contexto.cena ?? ''),
@@ -327,16 +342,53 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
       </section>`
     : ''
 
-  const highlightHtml = highlighted
+  const highlightHtml = highlighted && !done
     ? `<p class="missao-destaque">★ Combina com sua prioridade${priorityLabels.length ? `: ${esc(priorityLabels.join(', '))}` : ''}</p>`
     : ''
 
+  const cityDoneHtml = allDone
+    ? `<div class="missao-concluida">
+        <strong>Todas as missões${shortCityName ? ` de ${esc(shortCityName)}` : ' desta cidade'} concluídas!</strong>
+        <p>Escolha qualquer aventura acima para ver evidências, siga para a estação${firstDestShort ? ` (${esc(firstDestShort)})` : ''} ou inicie uma nova visita.</p>
+      </div>`
+    : ''
+
+  const kicker = allDone
+    ? `Cidade concluída · ${modalityLabel}`
+    : done
+      ? `Missão concluída · ${modalityLabel}`
+      : `Escolha livre · ${modalityLabel}`
+
+  let actionsHtml: string
+  if (allDone) {
+    actionsHtml = `
+      ${firstDest ? `<button type="button" class="missao-ir alvo-toque" data-missao-action="station">Seguir para a estação (${esc(firstDestShort)})</button>` : ''}
+      <button type="button" class="${firstDest ? 'missao-sec' : 'missao-ir'} alvo-toque" data-missao-action="evidence" data-challenge="${esc(challenge.id)}">Ver evidências</button>
+      <button type="button" class="missao-sec alvo-toque" data-missao-action="new-visit">Nova visita (rejogar)</button>
+      <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>`
+  } else if (done) {
+    actionsHtml = `
+      <button type="button" class="missao-ir alvo-toque" data-missao-action="evidence" data-challenge="${esc(challenge.id)}">Ver evidências</button>
+      ${currentNpc?.available ? `<button type="button" class="missao-sec alvo-toque" data-missao-action="focus-npc" data-npc="${esc(currentNpc.npcId)}" data-challenge="${esc(challenge.id)}">Conversar novamente com ${esc(currentNpc.name)}</button>` : ''}
+      ${nextPending ? `<button type="button" class="missao-sec alvo-toque" data-missao-action="select" data-challenge="${esc(nextPending.id)}">Próxima: ${esc(nextPending.titulo)}</button>` : ''}
+      <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>`
+  } else if (corridaAguardando) {
+    actionsHtml = `
+      <p class="hint">A corrida acontece no reencontro, depois do barco e da padaria. Passeie para longe da fonte e volte quando a Lena chamar.</p>
+      <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>`
+  } else {
+    actionsHtml = `
+      <button type="button" class="missao-ir alvo-toque" data-missao-action="start" data-challenge="${esc(challenge.id)}"${challenge.contexto.npc ? ` data-npc="${esc(challenge.contexto.npc)}"` : ''}>Ir para esta missão</button>
+      <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>`
+  }
+
   return `<div class="card missao-card" role="dialog" aria-modal="false" aria-label="${esc(`Previsão da missão: ${challenge.titulo}`)}">
     <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar cartão da missão">✕</button>
-    <p class="missao-kicker">Escolha livre · ${esc(modalityLabel)}</p>
+    <p class="missao-kicker">${esc(kicker)}</p>
+    ${cityDoneHtml}
     ${switcher}
     ${highlightHtml}
-    <h2>${esc(challenge.titulo)}</h2>
+    <h2>${done ? '✓ ' : ''}${esc(challenge.titulo)}</h2>
     <p class="missao-previsao" aria-label="${esc(dots.aria)}"><strong>Oportunidades:</strong> ${esc(dots.text)}</p>
     <p class="missao-texto">${narrativeHtml}</p>
     <p class="missao-mecanismo"><small>${esc(challenge.mecanismo)} ${esc(challenge.porNivel[level].suporte + " " + challenge.porNivel[level].complexidade)}</small></p>
@@ -351,16 +403,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
       </button>
     </div>
     <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
-    <div class="missao-acoes">
-      ${done
-        ? (currentNpc?.available
-          ? `<button type="button" class="missao-ir alvo-toque" data-missao-action="focus-npc" data-npc="${esc(currentNpc.npcId)}" data-challenge="${esc(challenge.id)}">Conversar novamente com ${esc(currentNpc.name)}</button>`
-          : '<p class="hint">Missão concluída. Escolha outro morador abaixo ou explore livremente.</p>')
-        : corridaAguardando
-          ? '<p class="hint">A corrida acontece no reencontro, depois do barco e da padaria. Passeie para longe da fonte e volte quando a Lena chamar.</p>'
-          : `<button type="button" class="missao-ir alvo-toque" data-missao-action="start" data-challenge="${esc(challenge.id)}"${challenge.contexto.npc ? ` data-npc="${esc(challenge.contexto.npc)}"` : ''}>Ir para esta missão</button>`}
-      <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
-    </div>
+    <div class="missao-acoes">${actionsHtml}</div>
     ${npcBoard}
     <p class="hint">Todas as missões continuam abertas — nenhuma aventura fica trancada pelo nível.</p>
   </div>`

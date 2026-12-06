@@ -13,7 +13,7 @@ import { DESAFIO_BARCO, DESAFIO_PADARIA, DESAFIOS_FREIBURG, QUEST_FREIBURG, QUES
 import {
   ASSISTS, CHALLENGE_SCHEMA, MODALIDADES, SAVE_VERSION, SKILLS,
   applyEvidence, applyEvidenceByLang, canPlayQuest, emptyLangProfile, forecast,
-  migrate, pedagogicalReward, priorities, rankQuests, saveV, scoreEvidence,
+  migrate, pedagogicalReward, priorities, rankQuests, sanitizeCityProgress, saveV, scoreEvidence,
   validateChallenge, vocabReviewEvidence, type Evidence,
 } from './pedagogia.ts'
 import { DAY_MS, emptyVocabStore, review, saveWord } from './vocab.ts'
@@ -334,6 +334,143 @@ describe('persistência versionada (saveV / migrate) e isolamento por idioma', (
     expect(sFr.profile.fr).toBeDefined()
     expect(sFr.vocab.entries['de:boot']).toBeDefined()
     expect(sFr.vocab.entries['fr:croissant']).toBeDefined()
+  })
+
+  it('saveV v3 e migrate preservam level, progresso por cidade, evidências, choiceReasons e são idempotentes', () => {
+    const evBarco: Evidence = {
+      challengeId: DESAFIO_BARCO.id,
+      lang: 'de',
+      skill: 'leitura',
+      ok: true,
+      firstTry: true,
+      assists: ['nenhuma'],
+      t: 12_345,
+      modalidade: 'leitura-identificar',
+      detalhe: 'Identificou o barco após a pista escrita.',
+    }
+    const raw = saveV({
+      visitas: 2,
+      lenaAmiga: true,
+      level: 'B1',
+      progresso: {
+        freiburg: {
+          flags: ['devolvido', 'pego', 'falou_lena', 'ajudando', 'rennen_aberto'],
+          boat: 'devolvido',
+          evidence: [evBarco],
+          savedByChallenge: { [DESAFIO_BARCO.id]: ['de:boot'] },
+          choiceReasons: { [DESAFIO_BARCO.id]: 'habilidade' },
+        },
+      },
+    })
+    const m1 = migrate(raw)
+    expect(m1.v).toBe(3)
+    expect(m1.level).toBe('B1')
+    expect(m1.progresso.freiburg).toMatchObject({
+      boat: 'devolvido',
+      flags: ['devolvido', 'pego', 'amiga'],
+      savedByChallenge: { [DESAFIO_BARCO.id]: ['de:boot'] },
+      choiceReasons: { [DESAFIO_BARCO.id]: 'habilidade' },
+    })
+    expect(m1.progresso.freiburg.evidence).toEqual([evBarco])
+    // Idempotência: migrate(saveV(x)) === x
+    expect(migrate(saveV(m1))).toEqual(m1)
+  })
+
+  it('migra save v2 (save existente do Caio) inferindo progresso de lenaAmiga e itens sem fabricar proficiência', () => {
+    const hero = newHero('freiburg')
+    gainXp(hero, 150)
+    hero.items = { brezel: 1, croissant: 1 }
+    const v2Save = JSON.stringify({
+      v: 2,
+      visitas: 1,
+      lenaAmiga: true,
+      lex: { 'das Boot': { heard: 4, understood: 2, said: 1, last: 500 } },
+      hero,
+      profile: {},
+      vocab: emptyVocabStore(),
+      interesses: ['padaria'],
+    })
+
+    const m = migrate(v2Save)
+    expect(m.v).toBe(SAVE_VERSION)
+    expect(m.lenaAmiga).toBe(true)
+    expect(m.progresso.freiburg.boat).toBe('devolvido')
+    expect(m.progresso.freiburg.flags).toEqual(expect.arrayContaining(['devolvido', 'amiga', 'padaria', 'item:Brezel']))
+    expect(m.progresso.strasbourg.flags).toContain('roux')
+    // Jamais fabrica proficiência demonstrada nem evidência a partir de flags/XP
+    expect(m.profile).toEqual({})
+    expect(m.progresso.freiburg.evidence).toEqual([])
+    expect(m.progresso.strasbourg.evidence).toEqual([])
+    expect(migrate(saveV(m))).toEqual(m)
+
+    // Save v2 com perfil real + vocabulário SRS existentes preserva ambos intactos durante a migração para v3
+    const vocabSrs = emptyVocabStore()
+    saveWord(vocabSrs, { lang: 'de', termo: 'das Boot', pt: 'o barco', contexto: 'lena_oi', fonte: 'desafio', now: 10_000 })
+    review(vocabSrs, 'das Boot', 'recuperou', { lang: 'de', now: 10_000 })
+    const profReal = applyEvidenceByLang({}, {
+      challengeId: DESAFIO_PADARIA.id, lang: 'de', skill: 'escrita', ok: true, firstTry: true, assists: ['nenhuma'], t: 10_000, producaoPropria: true,
+    })
+    const v2ComDados = JSON.stringify({
+      v: 2,
+      visitas: 2,
+      lenaAmiga: true,
+      lex: {},
+      hero,
+      profile: profReal,
+      vocab: vocabSrs,
+      interesses: ['padaria'],
+    })
+    const m2 = migrate(v2ComDados)
+    expect(m2.v).toBe(SAVE_VERSION)
+    expect(m2.profile).toEqual(profReal)
+    expect(m2.vocab.entries['de:boot']).toMatchObject({ saved: true, recuperacoes: 1, intervaloDias: 1, due: 10_000 + DAY_MS })
+    expect(m2.progresso.freiburg.boat).toBe('devolvido')
+    expect(migrate(saveV(m2))).toEqual(m2)
+  })
+
+  it('save v3 com progresso vazio (nova visita) não reinventa devolvido a partir de lenaAmiga', () => {
+    const raw = saveV({ visitas: 3, lenaAmiga: true, level: 'A2', progresso: {} })
+    const m = migrate(raw)
+    expect(m.v).toBe(3)
+    expect(m.lenaAmiga).toBe(true)
+    expect(m.progresso).toEqual({})
+  })
+
+  it('sanitizeCityProgress evita softlock ao fechar no meio da perseguição, padaria ou corrida', () => {
+    // Fechar durante perseguição ou segurando barco sem devolver
+    const midChase = sanitizeCityProgress({
+      boat: 'fugindo',
+      flags: ['falou_lena', 'reabriu', 'ajudando', 'ignorou', 'saudou', 'pego', 'amiga', 'item:Brezel', 'reencontro', 'rennen_aberto'],
+      evidence: [],
+      savedByChallenge: {},
+      choiceReasons: {},
+    })
+    expect(midChase.boat).toBe('antes')
+    expect(midChase.flags).toEqual([])
+
+    const midCarry = sanitizeCityProgress({
+      boat: 'pego',
+      flags: ['pego', 'ajudando', 'falou_lena'],
+      evidence: [],
+      savedByChallenge: {},
+      choiceReasons: {},
+    })
+    expect(midCarry.boat).toBe('antes')
+    expect(midCarry.flags).toEqual([])
+
+    // Fechar no meio da corrida (rennen_aberto sem venceu/perdeu/rennen:nein)
+    const midRace = sanitizeCityProgress({
+      boat: 'devolvido',
+      flags: ['devolvido', 'padaria', 'reencontro', 'rennen_aberto'],
+      evidence: [],
+      savedByChallenge: {},
+      choiceReasons: {},
+    })
+    expect(midRace.boat).toBe('devolvido')
+    expect(midRace.flags).toContain('devolvido')
+    expect(midRace.flags).toContain('padaria')
+    expect(midRace.flags).toContain('reencontro')
+    expect(midRace.flags).not.toContain('rennen_aberto')
   })
 })
 

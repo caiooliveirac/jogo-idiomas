@@ -118,7 +118,7 @@ export const DESAFIO_CORRIDA: ChallengeDef = {
   skillsSecundarias: ['vocabulario'],
   mecanismo: 'Combinar as regras com a Lena e reagir aos avisos durante a corrida.',
   contexto: { quest: 'corrida-baechle', no: 'lena_rennen', nos: ['lena_ende'], npc: 'lena',
-    fimFlags: ['venceu', 'perdeu', 'rennen:nein'], cena: 'Lena convida para das Rennen até o Kaufhaus.' },
+    fimFlags: ['venceu', 'perdeu', 'rennen:nein', 'rennen:concluido'], cena: 'Lena convida para das Rennen até o Kaufhaus.' },
   porNivel: {
     A1: { suporte: 'Tradução visível.', complexidade: 'Combinados curtos.' },
     A2: { suporte: 'Tradução ao tocar.', complexidade: 'Combinados com destino.' },

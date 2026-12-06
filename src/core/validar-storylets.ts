@@ -15,8 +15,8 @@ const effectFlags: Record<Effect, string[]> = {
   ajudar: ['ajudando'], ignorar: ['ignorou'], devolvido: ['devolvido', 'amiga_nova'],
   padaria: ['padaria'], regata: ['venceu', 'perdeu'], fim: [], fechar: [],
 }
-// Estados que só o fluxo físico legado do barco pode produzir.
-const boatFlags = ['amiga', 'saudou', 'barco_iniciado', 'falou_lena', 'reabriu', 'pego', 'preso', 'reencontro', 'rennen_aberto', 'venceu', 'perdeu']
+// Estados que só o fluxo físico legado do barco (ou migração v2→v3) pode produzir.
+const boatFlags = ['amiga', 'saudou', 'barco_iniciado', 'falou_lena', 'reabriu', 'pego', 'preso', 'resgate_recompensado', 'reencontro', 'rennen_aberto', 'venceu', 'perdeu', 'rennen:concluido']
 const positive = (f: string) => f.replace(/^!/, '')
 const clueFlag = (f: string) => f.startsWith('pista:') ? f : `pista:${f}`
 const possible = (known: Set<string>, f?: string) => !f || f.startsWith('!') || known.has(f)
