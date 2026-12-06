@@ -6,6 +6,8 @@ import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } fro
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
 import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
 import { APRENDIZ, ECOS_APRENDIZ, FIOS_APRENDIZ, VOLTAM } from './strasbourg-aprendiz.ts'
+import { FIOS_ROUX, ROUX_CAPS } from './strasbourg-roux.ts'
+import { ECOS_ROUX_THEO, ESCOLHAS_THEO_POS_BIS, THEO_CAPS } from './strasbourg-theo.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -731,11 +733,15 @@ const B1: Dialog = {
   },
 }
 
-/** Junta a missão da dedicatória e os ecos do Théo (linhas a mais no estojo depois do bis). */
+/** Junta a missão da dedicatória, capítulos de Roux/Théo e ecos no estojo depois do bis. */
 const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
-  ...d, ...DEDICACE[n], ...APRENDIZ[n],
+  ...d, ...DEDICACE[n], ...APRENDIZ[n], ...ROUX_CAPS[n], ...THEO_CAPS[n],
   roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_APRENDIZ[n].roux, ...VOLTAM.roux] },
-  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo] },
+  theo_pos_bis: {
+    ...d.theo_pos_bis,
+    lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo, ...ECOS_ROUX_THEO[n]],
+    choices: [...d.theo_pos_bis.choices.slice(0, -1), ...ESCOLHAS_THEO_POS_BIS(n), d.theo_pos_bis.choices[d.theo_pos_bis.choices.length - 1]],
+  },
 })
 
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
@@ -755,6 +761,12 @@ export const strasbourg: CityContent = {
       { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:conte'], done: 'theo:roux:apres', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
+      // Capítulos cotidianos e ritual diário (strasbourg-roux.ts): só abrem de dia e depois do primeiro croissant (`roux`).
+      { node: 'roux_four', if: ['roux', '!periodo:noite'], done: 'roux:four', outroDia: true },
+      { node: 'roux_quartier', if: ['roux:four', '!periodo:noite'], done: 'roux:quartier', outroDia: true },
+      { node: 'roux_weekend', if: ['roux:quartier', '!periodo:noite'], done: 'roux:weekend', outroDia: true },
+      { node: 'roux_retour_theo', if: ['roux:weekend', 'theo:recado-ok', '!periodo:noite'], done: 'roux:retour-theo' },
+      { node: 'roux_dia', if: '!periodo:noite', done: 'roux:dia', diario: true },
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
@@ -774,6 +786,7 @@ export const strasbourg: CityContent = {
       entries: [
         { node: 'theo_mot', if: ['theo:roux:mot', '!theo:roux:mot-lu'] },
         { node: 'theo_surprise', if: ['theo:roux:surprise', '!theo:roux:surprise-vue'] },
+        { node: 'theo_recado_roux', if: ['roux:recado-theo', '!theo:recado-ok'] },
         { node: 'theo_pos_bis', if: 'theo:bis-concluido' },
         { node: 'theo_bis_retorno', if: ['theo:estilo-valsa', 'theo:ouviu'] },
         { node: 'theo_bis_retorno', if: ['theo:estilo-alegre', 'theo:ouviu'] },
@@ -784,10 +797,11 @@ export const strasbourg: CityContent = {
     },
   ],
   speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris' },
-  memoria: ['henri:', 'joris:'],
+  memoria: ['henri:', 'joris:', 'roux:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
+    ...FIOS_ROUX,
     { id: 'lettre', titulo: 'A carta do Joris', abre: 'pista:strassburg', etapas: [
       { feito: 'henri:lettre', objetivo: 'Entregue a carta ao Henri, o bouquiniste', onde: 'perto da estação, junto ao balcão das encomendas' },
       { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
@@ -806,13 +820,13 @@ export const strasbourg: CityContent = {
     { de: 'le croissant', pt: 'o croissant', re: 'croissant' },
     { de: 'merci', pt: 'obrigado', re: 'merci' },
     { de: 'la lettre', pt: 'a carta', re: 'lettre' },
-    { de: 'le toit', pt: 'o telhado', re: '\\btoit\\b' },
+    { de: 'le toit', pt: 'o telhado', re: '\\btoits?\\b' },
     { de: 'bienvenue', pt: 'bem-vindo', re: '[Bb]ienvenue' },
     { de: 'le cahier', pt: 'o caderno', re: 'cahier' },
     { de: 'la gravure', pt: 'a gravura', re: 'gravures?' },
     { de: 'la cathédrale', pt: 'a catedral', re: 'cathédrale' },
     { de: 'est-ce que', pt: '(marca de pergunta)', re: 'est-ce' },
-    { de: 's’il vous plaît', pt: 'por favor', re: 's.il vous pla' },
+    { de: 's’il vous plaît', pt: 'por favor', re: 's.il vous pla[îi]t' },
     { de: 'la gare', pt: 'a estação', re: '\\bgare\\b' },
     { de: 'la valse', pt: 'a valsa', re: '\\bvalses?\\b' },
     { de: 'l’accordéon', pt: 'o acordeão', re: 'accordéon' },
@@ -835,6 +849,14 @@ export const strasbourg: CityContent = {
     { de: 'apprendre', pt: 'aprender', re: '\\bappren(?:dre|ez|ds|d)\\b' },
     { de: 'le charpentier', pt: 'o carpinteiro', re: '\\bcharpentier\\b' },
     { de: 'le bouquiniste', pt: 'o livreiro de livros antigos', re: '\\bbouquiniste\\b' },
+    { de: 'le pain', pt: 'o pão', re: '\\bpains?\\b' },
+    { de: 'le matin', pt: 'a manhã', re: '\\bmatins?\\b' },
+    { de: 'l’heure', pt: 'a hora', re: '\\bheures?\\b' },
+    { de: 'le prix', pt: 'o preço', re: '\\bprix\\b' },
+    { de: 'le temps', pt: 'o tempo / o clima', re: '\\btemps\\b' },
+    { de: 'le soleil', pt: 'o sol', re: '\\bsoleil\\b' },
+    { de: 'la pluie', pt: 'a chuva', re: '\\bpluie\\b' },
+    { de: 'le pont', pt: 'a ponte', re: '\\bponts?\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.' },
 }
