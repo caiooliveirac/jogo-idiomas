@@ -3163,6 +3163,14 @@
       "pt": "Toma, uma foto do crocodilo de pedra! Para o seu Wanderbuch."
     },
     {
+      "id": "kind-jpmc7u",
+      "file": "kind-jpmc7u.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_kroko2",
+      "de": "Ein Mann. Er macht Bilder aus Stein!",
+      "pt": "Um homem. Ele faz figuras de pedra!"
+    },
+    {
       "id": "kind-1udte8l",
       "file": "kind-1udte8l.mp3",
       "voice": "kind",
@@ -3259,6 +3267,14 @@
       "pt": "Toma, uma pedra do Reno! Para você."
     },
     {
+      "id": "kind-1x6rqon",
+      "file": "kind-1x6rqon.mp3",
+      "voice": "kind",
+      "scene": "A1 jonas_mosaik2",
+      "de": "Leute mit viel Zeit! Stein für Stein.",
+      "pt": "Gente com muito tempo! Pedra por pedra."
+    },
+    {
       "id": "mosaik-pmvuvs",
       "file": "mosaik-pmvuvs.mp3",
       "voice": "mosaik",
@@ -3291,6 +3307,22 @@
       "pt": "Isso! Certo!"
     },
     {
+      "id": "kind-ifrf01",
+      "file": "kind-ifrf01.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Schlüssel! Für die Tür.",
+      "pt": "Chaves! Para a porta."
+    },
+    {
+      "id": "kind-mlqvli",
+      "file": "kind-mlqvli.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_schluessel",
+      "de": "Haha! Nein, ich bin Jonas! Aber richtig!",
+      "pt": "Haha! Não, eu sou o Jonas! Mas acertou!"
+    },
+    {
       "id": "mosaik-ok4f2v",
       "file": "mosaik-ok4f2v.mp3",
       "voice": "mosaik",
@@ -3299,12 +3331,28 @@
       "pt": "Uma figura de pedrinhas: um livro."
     },
     {
+      "id": "kind-10ydjg1",
+      "file": "kind-10ydjg1.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_buch",
+      "de": "Bücher! Viele Bücher.",
+      "pt": "Livros! Muitos livros."
+    },
+    {
       "id": "mosaik-7chxib",
       "file": "mosaik-7chxib.mp3",
       "voice": "mosaik",
       "scene": "A1 mosaik_traube",
       "de": "Ein Bild aus Steinen: eine Traube.",
       "pt": "Uma figura de pedrinhas: um cacho de uva."
+    },
+    {
+      "id": "kind-1mcm9k",
+      "file": "kind-1mcm9k.mp3",
+      "voice": "kind",
+      "scene": "A1 mosaik_traube",
+      "de": "Wein! Für Mama und Papa.",
+      "pt": "Vinho! Para a mamãe e o papai."
     },
     {
       "id": "lena-12q9bsr",
@@ -6091,6 +6139,14 @@
       "pt": "Toma, uma foto do crocodilo, para o seu Wanderbuch!"
     },
     {
+      "id": "kind-9s9k2w",
+      "file": "kind-9s9k2w.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_kroko2",
+      "de": "Ein Künstler hat es aus Stein gemacht, vor vielen Jahren.",
+      "pt": "Um artista fez de pedra, faz muitos anos."
+    },
+    {
       "id": "kind-10ti4zc",
       "file": "kind-10ti4zc.mp3",
       "voice": "kind",
@@ -6187,6 +6243,14 @@
       "pt": "Toma, uma pedra do Reno, para o seu Wanderbuch!"
     },
     {
+      "id": "kind-1hafsdu",
+      "file": "kind-1hafsdu.mp3",
+      "voice": "kind",
+      "scene": "A2 jonas_mosaik2",
+      "de": "Leute aus der Stadt. Sie legen Stein für Stein in den Boden.",
+      "pt": "Gente da cidade. Eles põem pedra por pedra no chão."
+    },
+    {
       "id": "mosaik-18q8cvk",
       "file": "mosaik-18q8cvk.mp3",
       "voice": "mosaik",
@@ -6219,6 +6283,22 @@
       "pt": "Isso, certo! Próxima!"
     },
     {
+      "id": "kind-l537ju",
+      "file": "kind-l537ju.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Hier macht man Schlüssel, für Tür und Fahrrad.",
+      "pt": "Aqui se fazem chaves, para porta e bicicleta."
+    },
+    {
+      "id": "kind-1u2c7g6",
+      "file": "kind-1u2c7g6.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_schluessel",
+      "de": "Haha, nein! Ich bin Jonas. Aber du hast es gefunden!",
+      "pt": "Haha, não! Eu sou o Jonas. Mas você achou!"
+    },
+    {
       "id": "mosaik-re5q76",
       "file": "mosaik-re5q76.mp3",
       "voice": "mosaik",
@@ -6227,12 +6307,28 @@
       "pt": "Uma figura de pedrinhas: aberta, com muitas páginas."
     },
     {
+      "id": "kind-16y5r6r",
+      "file": "kind-16y5r6r.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_buch",
+      "de": "Bücher! Alte und neue, und auch Karten.",
+      "pt": "Livros! Velhos e novos, e também mapas."
+    },
+    {
       "id": "mosaik-6d3bge",
       "file": "mosaik-6d3bge.mp3",
       "voice": "mosaik",
       "scene": "A2 mosaik_traube",
       "de": "Ein Bild aus kleinen Steinen: viele kleine, runde Früchte.",
       "pt": "Uma figura de pedrinhas: muitas frutinhas redondas."
+    },
+    {
+      "id": "kind-1ncqy63",
+      "file": "kind-1ncqy63.mp3",
+      "voice": "kind",
+      "scene": "A2 mosaik_traube",
+      "de": "Wein! Aber nur für Erwachsene.",
+      "pt": "Vinho! Mas só para adultos."
     },
     {
       "id": "lena-pg5o5e",
@@ -8843,6 +8939,14 @@
       "pt": "Sabe de uma coisa? Toma a minha foto do crocodilo. Ela vai para o seu Wanderbuch!"
     },
     {
+      "id": "kind-l3lg0o",
+      "file": "kind-l3lg0o.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_kroko2",
+      "de": "Ein Künstler hat es vor über zwanzig Jahren aus einem großen Stein gemacht. Cool, oder?",
+      "pt": "Um artista fez de uma pedra grande, há mais de vinte anos. Legal, né?"
+    },
+    {
       "id": "kind-1i2iizy",
       "file": "kind-1i2iizy.mp3",
       "voice": "kind",
@@ -8939,6 +9043,14 @@
       "pt": "Toma, essa pedra do Reno é presente. Vai para o seu Wanderbuch!"
     },
     {
+      "id": "kind-lc8yis",
+      "file": "kind-lc8yis.mp3",
+      "voice": "kind",
+      "scene": "B1 jonas_mosaik2",
+      "de": "Handwerker, die legen jeden Stein einzeln in den Boden. Das dauert Tage!",
+      "pt": "Artesãos, que põem cada pedra no chão, uma por uma. Isso leva dias!"
+    },
+    {
       "id": "mosaik-1glmt7c",
       "file": "mosaik-1glmt7c.mp3",
       "voice": "mosaik",
@@ -8971,6 +9083,22 @@
       "pt": "Certo! E agora a próxima figura!"
     },
     {
+      "id": "kind-m4y1pm",
+      "file": "kind-m4y1pm.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Hier macht man neue Schlüssel, wenn man seinen verloren hat.",
+      "pt": "Aqui se fazem chaves novas, quando a gente perde a sua."
+    },
+    {
+      "id": "kind-43yud7",
+      "file": "kind-43yud7.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_schluessel",
+      "de": "Haha, sehr witzig! Ich bin immer noch Jonas. Aber du hast das Bild gefunden!",
+      "pt": "Haha, muito engraçado! Continuo sendo o Jonas. Mas você achou a figura!"
+    },
+    {
       "id": "mosaik-aukl3t",
       "file": "mosaik-aukl3t.mp3",
       "voice": "mosaik",
@@ -8979,12 +9107,28 @@
       "pt": "No chão há uma figura de pedrinhas: uma coisa aberta, com muitas páginas e linhas."
     },
     {
+      "id": "kind-fihq6w",
+      "file": "kind-fihq6w.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_buch",
+      "de": "Bücher, alte und neue. Mein Papa kauft hier immer Bücher über Freiburg.",
+      "pt": "Livros, velhos e novos. Meu pai sempre compra aqui livros sobre Freiburg."
+    },
+    {
       "id": "mosaik-1naltv5",
       "file": "mosaik-1naltv5.mp3",
       "voice": "mosaik",
       "scene": "B1 mosaik_traube",
       "de": "Im Boden liegt ein Bild aus kleinen Steinen: viele kleine, runde Früchte zusammen.",
       "pt": "No chão há uma figura de pedrinhas: muitas frutinhas redondas juntas."
+    },
+    {
+      "id": "kind-d7v1ps",
+      "file": "kind-d7v1ps.mp3",
+      "voice": "kind",
+      "scene": "B1 mosaik_traube",
+      "de": "Wein aus dem Süden. Für Kinder gibt es dort leider nur Traubensaft.",
+      "pt": "Vinho do sul. Para criança só tem suco de uva, infelizmente."
     },
     {
       "id": "lena-1ge8mf3",
