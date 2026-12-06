@@ -157,6 +157,8 @@ export interface CityContent {
   shop?: Record<Level, Record<string, number>>
   /** Recompensas de eventos do mundo (não de escolhas). */
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
+  /** Prefixos de flags que os moradores lembram entre visitas ("nova visita" só refaz o episódio, não apaga o enredo). */
+  memoria?: string[]
   /** Fios do enredo mostrados no caderno de viagem e na dica de objetivo. */
   fios?: Fio[]
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */

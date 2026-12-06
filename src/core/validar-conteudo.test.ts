@@ -53,7 +53,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(fr!.figurantes).toBe(2) // Jonas + Passante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(1) // Madame Roux
+    expect(st!.npcsUteis).toBe(3) // Madame Roux + Henri e Joris (capítulo 5 do enredo)
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
