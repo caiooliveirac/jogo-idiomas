@@ -16,7 +16,8 @@ export function shopShelves(b: Box): Solid[] {
 }
 export function furnishings(map: MapData): Solid[] {
   return [...map.props.filter(p => p.kind === 'banco').map(benchSeat),
-    ...map.boxes.filter(b => b.name === 'Bäckerei Hug').flatMap(b => [shopCounter(b), ...shopShelves(b)])]
+    ...map.boxes.filter(b => b.name === 'Bäckerei Hug').flatMap(b => [shopCounter(b), ...shopShelves(b)]),
+    ...(map.canais ?? []).map(c => ({ ...c, bottom: 0, top: 0.18 }))]
 }
 export function cameraSolids(map: MapData): Solid[] {
   const volumes = [...map.boxes.flatMap(buildingSolids), ...furnishings(map)]

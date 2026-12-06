@@ -52,9 +52,10 @@ describe('validação estrutural dos interiores de Freiburg', () => {
     expect(freiburgInteriors.map(i => i.id)).toEqual(['padaria-hug', 'antiquario-weber'])
     expect(strasbourgMapa.interiors).toBeUndefined()
 
-    // Prédio leste { x: 31, z: -4 } permanece intacto no casario pintado
-    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 31 && b.z === -4)
+    // Prédio leste { x: 35, z: -4 } permanece intacto no casario pintado e o portal encosta na sua fachada oeste (x = 32)
+    const eastHouse = casasComuns(freiburgMapa).find(b => b.x === 35 && b.z === -4)
     expect(eastHouse).toBeDefined()
+    expect(antiquarioWeberInterior.portal.at.x).toBeCloseTo(eastHouse!.x - eastHouse!.w / 2 - 0.8, 2)
 
     // Portal do Antiquariat Weber fica a > 2,6 m do ponto externo da encomenda weber-alsacia
     const weberOrder = orderById('weber-alsacia')!

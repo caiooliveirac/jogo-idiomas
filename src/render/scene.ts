@@ -214,20 +214,29 @@ export function accordionCase(x: number, z: number) {
 }
 
 function waterStrip(pts: Vec[], tex: THREE.Texture, parent: THREE.Object3D) {
+  // Bächle como é em Freiburg: canaleta de ~50 cm rente à rua, entre lajes de arenito/granito
+  // um pouco mais altas, leito de seixos escuro e lâmina d'água correndo logo abaixo da borda.
   const mats: THREE.MeshStandardMaterial[] = []
+  const laje = new THREE.MeshStandardMaterial({ color: '#b9ab94', roughness: 0.95 })
+  const leito = new THREE.MeshStandardMaterial({ color: '#5d5a50', roughness: 1 })
   for (let i = 1; i < pts.length; i++) {
     const a = pts[i - 1], b = pts[i]
     const len = Math.hypot(b.x - a.x, b.z - a.z)
+    const g = new THREE.Group()
+    g.position.set((a.x + b.x) / 2, 0, (a.z + b.z) / 2)
+    g.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x)
+    const fundo = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.02, 0.5), leito)
+    fundo.position.y = 0.005; g.add(fundo)
     const t = tex.clone(); t.needsUpdate = true; t.repeat.set(len / 1.2, 1)
-    const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.1 })
+    const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.82 })
     mats.push(m)
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.06, 0.55), m)
-    mesh.position.set((a.x + b.x) / 2, 0.02, (a.z + b.z) / 2)
-    mesh.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x)
-    mesh.receiveShadow = true
-    parent.add(mesh)
-    const edge = new THREE.Mesh(new THREE.BoxGeometry(len + 0.7, 0.05, 0.75), new THREE.MeshStandardMaterial({ color: '#9d8f7c' }))
-    edge.position.copy(mesh.position); edge.position.y = 0.0; edge.rotation.copy(mesh.rotation); parent.add(edge)
+    const agua = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.01, 0.46), m)
+    agua.position.y = 0.045; agua.receiveShadow = true; g.add(agua)
+    for (const lado of [-1, 1]) {
+      const borda = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.08, 0.32), laje)
+      borda.position.set(0, 0.04, lado * (0.25 + 0.16)); borda.receiveShadow = true; g.add(borda)
+    }
+    parent.add(g)
   }
   return mats
 }
@@ -661,11 +670,12 @@ export function createView(
   }
   // Marcos pintados (Tripo): a caixa continua dando colisão e toque; só o desenho some
   for (const o of map.boxes) {
-    if (!o.modelo || !o.name) continue
+    if (!o.modelo) continue
     const a = o.modelo.area ?? o
     void marco(o.modelo.nome, a.x, a.z, a.w, a.d, o.modelo.giro).then(m => {
       if (!m) return
-      for (const grupo of desenhoPorNome.get(o.name!) ?? []) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+      const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
+      for (const grupo of grupos) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
       streetRoot.add(m)
     })
   }
@@ -679,6 +689,40 @@ export function createView(
     const placa = new THREE.Mesh(new THREE.PlaneGeometry(lado, lado), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
     placa.rotation.x = -Math.PI / 2; placa.position.set(m.at.x, 0.012, m.at.z); placa.receiveShadow = true
     streetRoot.add(placa)
+  }
+
+  // Canais rasos (Fischerau): leito de seixos, lâmina d'água fina e meio-fio baixo de arenito
+  for (const c of map.canais ?? []) {
+    const leito = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#8a8470', roughness: 1 }))
+    leito.rotation.x = -Math.PI / 2; leito.position.set(c.x, 0.015, c.z); streetRoot.add(leito)
+    for (let i = 0; i < 60; i++) {
+      const seixo = new THREE.Mesh(new THREE.SphereGeometry(0.05 + (i % 3) * 0.02, 6, 4), new THREE.MeshStandardMaterial({ color: ['#a39e8c', '#7d786a', '#b8b1a0'][i % 3], roughness: 1 }))
+      seixo.scale.y = 0.4; seixo.position.set(c.x + (((i * 37) % 100) / 100 - 0.5) * c.w * 0.8, 0.03, c.z + (((i * 61) % 100) / 100 - 0.5) * c.d * 0.95); streetRoot.add(seixo)
+    }
+    const agua = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), new THREE.MeshStandardMaterial({ color: '#6fa8c0', transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1 }))
+    agua.rotation.x = -Math.PI / 2; agua.position.set(c.x, 0.12, c.z); streetRoot.add(agua)
+    // Canal da Fischerau: muretas de arenito de ~45 cm, água rasa bem abaixo da borda e
+    // gradil de ferro do lado da viela (do outro, as casas saem direto da água)
+    const arenito = new THREE.MeshStandardMaterial({ color: '#b0563f', roughness: 0.95 })
+    const ferro = new THREE.MeshStandardMaterial({ color: '#2f3a34', roughness: 0.6, metalness: 0.5 })
+    const longoZ = c.d >= c.w
+    for (const lado of [-1, 1]) {
+      const mureta = new THREE.Mesh(new THREE.BoxGeometry(longoZ ? 0.3 : c.w, 0.45, longoZ ? c.d : 0.3), arenito)
+      mureta.position.set(c.x + (longoZ ? lado * (c.w / 2 + 0.15) : 0), 0.225, c.z + (longoZ ? 0 : lado * (c.d / 2 + 0.15))); mureta.receiveShadow = mureta.castShadow = true; streetRoot.add(mureta)
+    }
+    const comp = longoZ ? c.d : c.w, n = Math.max(2, Math.round(comp / 1.2))
+    const bx = longoZ ? c.x - c.w / 2 - 0.15 : c.x, bz = longoZ ? c.z : c.z - c.d / 2 - 0.15
+    const corrimao = new THREE.Mesh(new THREE.BoxGeometry(longoZ ? 0.05 : comp, 0.05, longoZ ? comp : 0.05), ferro)
+    corrimao.position.set(bx, 1.05, bz); streetRoot.add(corrimao)
+    for (let i = 0; i <= n; i++) {
+      const t = -comp / 2 + comp * i / n
+      const poste = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.6, 0.04), ferro)
+      poste.position.set(bx + (longoZ ? 0 : t), 0.75, bz + (longoZ ? t : 0)); streetRoot.add(poste)
+    }
+  }
+  // Enfeites pintados (letreiros, ponte, crocodilo, bonde, cucos, gárgula)
+  for (const e of map.enfeites ?? []) {
+    void marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro).then(m => { if (m) { m.position.y = e.y ?? 0; streetRoot.add(m) } })
   }
 
   // Casario do kit: a caixa simples só some quando TODAS as casas da fileira chegaram
