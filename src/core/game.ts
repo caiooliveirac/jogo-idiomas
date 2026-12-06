@@ -468,9 +468,18 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   const perfilAntes = pontosDemonstrados(s.profile, g.city.lang)
   const cena = s.node ?? '?'
   try { escolher(g, choice, ownWords, input) } finally {
-    somarAoElo(s.hero, g.city.lang, cena, pontosDemonstrados(s.profile, g.city.lang) - perfilAntes, diaDe(clock(s)), perfilAntes)
+    const delta = pontosDemonstrados(s.profile, g.city.lang) - perfilAntes
+    const palavras = delta > 0 ? palavrasAlvo(g, ownWords ?? choice.de) : undefined
+    somarAoElo(s.hero, g.city.lang, cena, delta, diaDe(clock(s)), perfilAntes, palavras)
     conferirElosEMedalhas(g, eloAntes)
   }
+}
+
+/** Palavras do léxico da cidade presentes no texto demonstrado (chaves `vocabKey`), para o elo saber se há novidade. */
+function palavrasAlvo(g: Game, texto: string): string[] {
+  const vistas = new Set<string>()
+  for (const w of g.city.lexicon) if (wordRe(w).test(texto)) vistas.add(vocabKey(g.city.lang, w.de))
+  return [...vistas]
 }
 
 /** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */

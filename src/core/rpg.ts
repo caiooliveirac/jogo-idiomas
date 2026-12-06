@@ -1,4 +1,4 @@
-import type { EloHero, Medalha } from './elos.ts'
+import { normalizeEloHero, type EloHero, type Medalha } from './elos.ts'
 // Núcleo RPG reaproveitável (sem DOM): herói, nível, atributos de jogo,
 // dinheiro, inventário, coleções, amizades, profissões (jobs) e skills. Vale para todas as cidades.
 // Atenção: nível/XP/stats aqui são progressão de RPG e NÃO proficiência linguística demonstrada
@@ -42,7 +42,7 @@ export interface Hero {
   collection: string[]
   friends: Record<string, number>
   city: string
-  /** Pontos do elo por idioma (uma demonstração por cena por dia real); ver core/elos.ts. */
+  /** Pontos do elo por idioma (cena repetida só volta a contar após 1, 3, 7, 14 dias ou com palavra-alvo nova); ver core/elos.ts. */
   elo?: EloHero
 }
 
@@ -111,6 +111,8 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
   const itemProvenance = normalizeProvenanceMap(h.itemProvenance)
   const rest = { ...h }
   delete rest.itemProvenance
+  delete rest.elo
+  const elo = normalizeEloHero(h.elo)
   return {
     ...base,
     ...rest,
@@ -121,6 +123,7 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
     skills: [...(h.skills ?? [])],
     collection: [...(h.collection ?? [])],
     ...(itemProvenance ? { itemProvenance } : {}),
+    ...(elo ? { elo } : {}),
   }
 }
 
