@@ -28,18 +28,27 @@ function conversar(g: Game, id: string, escolha: (de: string) => boolean) {
   for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
 }
 const falas = (g: Game) => g.state.shown.map(l => l.de).join(' | ')
-/** Entra na padaria e fala com a Frau Hug no balcão (os capítulos dela acontecem lá dentro). */
-function noBalcao(g: Game) {
-  enterInterior(g, 'padaria-hug')
-  const hug = activeInterior(g)!.npcs.find(n => n.id === 'hug')!
-  const p = interiorNpcPosition(hug, g.state.hugWork).pos
+/** Entra num interior e fala com o morador de lá (os capítulos seguintes de quem mora num interior acontecem dentro). */
+function dentro(g: Game, interiorId: string, npcId: string) {
+  enterInterior(g, interiorId)
+  const npc = activeInterior(g)!.npcs.find(n => n.id === npcId)!
+  const p = interiorNpcPosition(npc, g.state.hugWork).pos
   g.state.player = { x: p.x, z: p.z + 0.8 }
   const acao = nearbyInteriorAction(g)
-  if (acao?.targetId !== 'hug') return
+  if (acao?.targetId !== npcId) return
   executeInteriorAction(g, acao, {
     openDialog: req => { openDialogNode(g, req.node, req.speakerId) },
     openOrder: () => {}, openInspect: () => {}, exit: () => { exitInterior(g) },
   })
+}
+const noBalcao = (g: Game) => dentro(g, 'padaria-hug', 'hug')
+/** Fala com o morador dentro do interior, escolhe e sai (como `conversar`, mas lá dentro). */
+function conversarDentro(g: Game, interiorId: string, npcId: string, escolha: (de: string) => boolean) {
+  dentro(g, interiorId, npcId)
+  expect(g.state.node?.startsWith(`${npcId}_`)).toBe(true)
+  choose(g, visibleChoices(g).find(c => escolha(c.de))!)
+  for (let i = 0; i < 300 && g.state.node; i++) step(g, 1 / 30)
+  exitInterior(g)
 }
 
 describe('moradores do capítulo 1', () => {
@@ -82,8 +91,8 @@ describe('capítulo 2 e relógio da cidade', () => {
 
   it('relógio: dia da semana, período e feira viram condições', async () => {
     const { relogio } = await import('./relogio.ts')
-    expect(relogio(quinta20h)).toEqual(['dia:qui', 'periodo:noite'])
-    expect(relogio(segunda9h)).toEqual(['dia:seg', 'periodo:manha', 'feira'])
+    expect(relogio(quinta20h)).toEqual(['dia:qui', 'periodo:noite', 'semana:par'])
+    expect(relogio(segunda9h)).toEqual(['dia:seg', 'periodo:manha', 'feira', 'semana:par'])
   })
 
   it('o morador volta a falar: Joris abre o capítulo 2 quando a Frau Sommer tem lugar', () => {
@@ -220,5 +229,61 @@ describe('capítulo 4: gente nova e o fim da temporada', () => {
     expect(g.state.node).toBe('hug_du')
     choose(g, visibleChoices(g).find(c => c.de.startsWith('Ja, sehr gern'))!)
     expect(g.state.flags).toContain('hug:du')
+  })
+})
+
+describe('capítulo 6: o que volta toda semana e o que se constrói em dias', () => {
+  const dia = (d: number, h = 9) => new Date(2026, 11, d, h, 0).getTime()
+  /** Continua a partida num outro momento do aparelho (mesmas flags e herói). */
+  const outroMomento = (g: Game, now: number) => {
+    const h = newGame(freiburg, freiburgMapa, 'A2', { now }, rpg)
+    h.state.flags = [...g.state.flags]
+    h.state.hero = g.state.hero
+    return h
+  }
+
+  it('o seu barco: medir, serrar e pintar, um passo por dia na oficina da Sommer', () => {
+    let g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(7) }, rpg)
+    g.state.flags.push('sommer:c1', 'sommer:lektion')
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Erst messen'))
+    dentro(g, 'werkstatt-sommer', 'sommer')
+    expect(g.state.node).toBeNull() // o próximo passo é amanhã
+    exitInterior(g)
+    g = outroMomento(g, dia(8))
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Ich säge langsam'))
+    g = outroMomento(g, dia(9))
+    conversarDentro(g, 'werkstatt-sommer', 'sommer', de => de.startsWith('Blau'))
+    expect(g.state.flags).toEqual(expect.arrayContaining(['boot:fertig', 'boot:blau']))
+    expect(g.state.hero.items['mein-schiffle']).toBe(1)
+  })
+
+  it('Stammtisch: toda quinta à noite, com assunto que alterna entre as semanas', () => {
+    const q1 = newGame(freiburg, freiburgMapa, 'A2', { now: dia(10, 20) }, rpg) // semana 50 (par)
+    q1.state.flags.push('seidel:c1', 'stammtisch:dabei')
+    dentro(q1, 'weinstube-seidel', 'seidel')
+    expect(q1.state.node).toBe('seidel_qui')
+    expect(falas(q1)).toContain('SC Freiburg')
+    const q2 = newGame(freiburg, freiburgMapa, 'A2', { now: dia(17, 20) }, rpg) // semana 51 (ímpar)
+    q2.state.flags.push('seidel:c1', 'stammtisch:dabei')
+    dentro(q2, 'weinstube-seidel', 'seidel')
+    expect(falas(q2)).toContain('Wien')
+    const sexta = newGame(freiburg, freiburgMapa, 'A2', { now: dia(11, 20) }, rpg)
+    sexta.state.flags.push('seidel:c1', 'stammtisch:dabei')
+    dentro(sexta, 'weinstube-seidel', 'seidel')
+    expect(sexta.state.node).not.toBe('seidel_qui')
+  })
+
+  it('bicicleta de café: Sommer conserta, Vogt faz a caixa, e o Nico vende café todo dia', () => {
+    let g = newGame(freiburg, freiburgMapa, 'A2', { now: dia(7) }, rpg)
+    g.state.flags.push('nico:c1', 'nico:weg', 'nico:c2', 'nico:sommer', 'vogt:c1', 'vogt:conheceu', 'segredo:vogt')
+    conversar(g, 'nico', de => de.startsWith('Herr Vogt macht'))
+    conversar(g, 'vogt', de => de.startsWith('Ja, eine Kiste'))
+    g = outroMomento(g, dia(8))
+    conversar(g, 'nico', de => de.startsWith('Toll'))
+    expect(g.state.flags).toContain('nico:kaffeerad')
+    g = outroMomento(g, dia(9))
+    chegar(g, 'nico')
+    expect(g.state.node).toBe('nico_dia')
+    expect(visibleChoices(g).map(c => c.de)).toEqual(expect.arrayContaining(['Mit Milch, bitte.', 'Ohne Milch, bitte.']))
   })
 })

@@ -212,11 +212,18 @@ export function capituloAtual(s: State, n: NpcDef): { node: string; done?: strin
   const hoje = diaDe(clock(s))
   for (const c of n.capitulos ?? []) {
     // Ritual diário espera o dia seguinte se hoje já houve outra conversa encerrada com o morador.
-    if (c.diario && s.flags.includes(`${n.id}:visto@${hoje}`)) continue
+    if ((c.diario || c.outroDia) && s.flags.includes(`${n.id}:visto@${hoje}`)) continue
     const done = c.diario ? `${c.done}@${hoje}` : c.done
     if (has(s, c.if) && !s.flags.includes(done)) return { node: c.node, done }
   }
   return null
+}
+/** Marca que hoje já houve conversa encerrada com o morador (guarda só o dia mais recente). */
+function marcarVisto(s: State, id: string) {
+  const chave = `${id}:visto@${diaDe(clock(s))}`
+  if (s.flags.includes(chave)) return
+  s.flags = s.flags.filter(f => !f.startsWith(`${id}:visto@`))
+  flag(s, chave)
 }
 const isRaceDone = (s: State) => RACE_DONE_FLAGS.some(f => s.flags.includes(f))
 const tune = (g: Game) => g.city.tuning[g.state.level]
@@ -547,11 +554,11 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   const npc = !s.interior || (morador && morador.node !== nodeId && capituloAtual(s, morador)?.node === nodeId) ? morador : undefined
   const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
-  if (cap && npc?.capitulos?.some(c => c.diario)) flag(s, `${npc.id}:visto@${diaDe(clock(s))}`)
+  if (cap && npc?.capitulos?.length) marcarVisto(s, npc.id)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
   if (inpc?.interaction?.kind === 'dialog' && inpc.interaction.doneFlag && choice.effect) {
     flag(s, inpc.interaction.doneFlag)
-    if (morador?.capitulos?.some(c => c.diario)) flag(s, `${morador.id}:visto@${diaDe(clock(s))}`)
+    if (morador?.capitulos?.length) marcarVisto(s, morador.id)
   }
 }
 

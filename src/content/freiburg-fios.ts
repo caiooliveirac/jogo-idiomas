@@ -79,6 +79,28 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    id: 'meu-barco', titulo: 'O seu próprio barco', abre: 'sommer:lektion',
+    etapas: [
+      { feito: 'boot:gemessen', objetivo: 'Volte à oficina: a Frau Sommer vai te ensinar a fazer um barco (um passo por dia)', onde: 'oficina a leste do Münster' },
+      { feito: 'boot:gesaegt', objetivo: 'Outro dia: serre a madeira com a Frau Sommer', onde: 'oficina a leste do Münster' },
+      { feito: 'boot:fertig', objetivo: 'Outro dia: escolha a cor e termine o barco', onde: 'oficina a leste do Münster' },
+    ],
+  },
+  {
+    id: 'cafe-nico', titulo: 'A bicicleta de café do Nico', abre: 'nico:sommer',
+    etapas: [
+      { feito: 'nico:kiste', objetivo: 'Outro dia: o Nico precisa de uma caixa de madeira', onde: 'centro da praça' },
+      { feito: 'vogt:kiste', objetivo: 'Peça a caixa ao Herr Vogt', onde: 'Weinstube am Bächle' },
+      { feito: 'nico:kaffeerad', objetivo: 'Outro dia: veja a bicicleta pronta do Nico', onde: 'centro da praça' },
+    ],
+  },
+  {
+    id: 'stammtisch-semanal', titulo: 'Toda quinta: Stammtisch', abre: 'stammtisch:dabei',
+    etapas: [
+      { feito: 'stammtisch:sempre-aberto', objetivo: 'Sente-se à mesa da Weinstube: um assunto novo a cada semana', onde: 'Weinstube am Bächle', quando: ['dia:qui', 'periodo:noite'] },
+    ],
+  },
+  {
     id: 'carimbos', titulo: 'Carimbos do caderno', abre: 'wanderbuch', paralelo: true,
     etapas: [
       { feito: 'wanderbuch:ganho', objetivo: 'Joris, o carpinteiro em andança' },
