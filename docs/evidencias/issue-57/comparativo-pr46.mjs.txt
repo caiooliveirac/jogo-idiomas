@@ -1,0 +1,31 @@
+import { world } from './src/content/world.ts'
+import { rpg } from './src/content/rpg.ts'
+import { LEVELS } from './src/core/types.ts'
+import { newGame, setNpcFocus, step, choose, visibleChoices } from './src/core/game.ts'
+import { pedagogicalReward } from './src/core/pedagogia.ts'
+import { captureMemory, loadSavedMemory, serializeSavedMemory, cityNpcStatuses } from './src/ui/pedagogia-bridge.ts'
+console.log('cidade | nivel | npc | resultado | erros | demonstrado | storylets | flags persistidas')
+for (const [id, {content,map}] of Object.entries(world.cities)) for (const level of LEVELS) {
+  const start = () => newGame(content,map,level,{...loadSavedMemory(null,1000),freeExplore:true,now:1000},rpg)
+  for (const {npcId} of cityNpcStatuses(start())) {
+    const g = start()
+    setNpcFocus(g,npcId,true)
+    for(let i=0;i<1800 && g.state.phase!=='dialogo';i++) step(g,0.05)
+    if(g.state.talking!==npcId || g.state.phase!=='dialogo') throw Error('NPC não alcançado '+npcId)
+    for(let i=0;i<30 && g.state.phase==='dialogo';i++) {
+      const c=visibleChoices(g)[0]
+      if(!c) throw Error('sem opção '+npcId)
+      const erros=g.state.stats.mistakes
+      choose(g,c)
+      if(g.state.stats.mistakes>erros) break
+    }
+    if(g.state.phase==='dialogo') throw Error('diálogo não concluído '+npcId)
+    const mem=loadSavedMemory(null,1000)
+    captureMemory(mem,g)
+    const saved=loadSavedMemory(serializeSavedMemory(mem),1000)
+    const progresso=saved.progresso[id]
+    const result=g.state.completedStorylets.length?'cumpriu-objetivo':g.state.flags.includes('ajudando')?'iniciou-objetivo':'terminou-conversa'
+    const dem=Object.values(pedagogicalReward(g.state.evidence,content.lang).demonstradoPorSkill).reduce((a,b)=>a+b,0)
+    console.log([id,level,npcId,result,g.state.stats.mistakes,dem,g.state.completedStorylets.join(','),progresso?.flags.join(',')].join(' | '))
+  }
+}

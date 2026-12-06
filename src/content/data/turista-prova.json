@@ -1,0 +1,173 @@
+{
+  "v": 1,
+  "nome": "prova-espelhada-e-cortesia",
+  "descricao": "Prova por dados (issue #49): duas situações espelhadas com pistas invertidas na mesma ordem fixa de opções, mais uma despedida de cortesia livre.",
+  "cenas": [
+    {
+      "id": "espelho-suco-maca",
+      "cidade": "prova-dados",
+      "idioma": "de",
+      "npc": "kiosk_maca",
+      "nomeNpc": "Quiosque (só maçã)",
+      "niveis": ["B1"],
+      "noInicial": "kiosk_oi",
+      "flagConclusao": "bebida_ok",
+      "dependeDePista": true,
+      "grupoContrastante": "kiosk-suco",
+      "descricao": "Variante A: só há Apfelsaft; Orangensaft acabou. Opções em ordem fixa [Apfelsaft, Orangensaft].",
+      "dialog": {
+        "B1": {
+          "kiosk_oi": {
+            "lines": [
+              {
+                "who": "hug",
+                "de": "Hallo! Heute gibt es nur Apfelsaft. Orangensaft ist leider aus.",
+                "pt": "Olá! Hoje só tem suco de maçã. Suco de laranja infelizmente acabou.",
+                "pista": true
+              }
+            ],
+            "choices": [
+              {
+                "de": "Einen Apfelsaft, bitte.",
+                "pt": "Um suco de maçã, por favor.",
+                "ok": true,
+                "producoes": ["Ich hätte gern einen Apfelsaft."],
+                "effect": "fim",
+                "set": ["bebida_ok"]
+              },
+              {
+                "de": "Einen Orangensaft, bitte.",
+                "pt": "Um suco de laranja, por favor.",
+                "ok": false,
+                "reply": [
+                  {
+                    "who": "hug",
+                    "de": "Orangensaft ist heute leider aus. Nur Apfelsaft!",
+                    "pt": "Suco de laranja acabou hoje. Só de maçã!"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "roteiroHumano": [
+        {
+          "quandoFalaContem": ["nur Apfelsaft"],
+          "dizerTexto": "Ich hätte gern einen Apfelsaft.",
+          "entrada": "escrita"
+        },
+        {
+          "quandoFalaContem": ["nur Orangensaft"],
+          "dizerTexto": "Ich hätte gern einen Orangensaft.",
+          "entrada": "escrita"
+        }
+      ]
+    },
+    {
+      "id": "espelho-suco-laranja",
+      "cidade": "prova-dados",
+      "idioma": "de",
+      "npc": "kiosk_laranja",
+      "nomeNpc": "Quiosque (só laranja)",
+      "niveis": ["B1"],
+      "noInicial": "kiosk_oi",
+      "flagConclusao": "bebida_ok",
+      "dependeDePista": true,
+      "grupoContrastante": "kiosk-suco",
+      "descricao": "Variante B (espelhada): só há Orangensaft; Apfelsaft acabou. Mesmas opções na mesma ordem fixa [Apfelsaft, Orangensaft].",
+      "dialog": {
+        "B1": {
+          "kiosk_oi": {
+            "lines": [
+              {
+                "who": "hug",
+                "de": "Hallo! Heute gibt es nur Orangensaft. Apfelsaft ist leider aus.",
+                "pt": "Olá! Hoje só tem suco de laranja. Suco de maçã infelizmente acabou.",
+                "pista": true
+              }
+            ],
+            "choices": [
+              {
+                "de": "Einen Apfelsaft, bitte.",
+                "pt": "Um suco de maçã, por favor.",
+                "ok": false,
+                "reply": [
+                  {
+                    "who": "hug",
+                    "de": "Apfelsaft ist heute leider aus. Nur Orangensaft!",
+                    "pt": "Suco de maçã acabou hoje. Só de laranja!"
+                  }
+                ]
+              },
+              {
+                "de": "Einen Orangensaft, bitte.",
+                "pt": "Um suco de laranja, por favor.",
+                "ok": true,
+                "producoes": ["Ich hätte gern einen Orangensaft."],
+                "effect": "fim",
+                "set": ["bebida_ok"]
+              }
+            ]
+          }
+        }
+      },
+      "roteiroHumano": [
+        {
+          "quandoFalaContem": ["nur Apfelsaft"],
+          "dizerTexto": "Ich hätte gern einen Apfelsaft.",
+          "entrada": "escrita"
+        },
+        {
+          "quandoFalaContem": ["nur Orangensaft"],
+          "dizerTexto": "Ich hätte gern einen Orangensaft.",
+          "entrada": "escrita"
+        }
+      ]
+    },
+    {
+      "id": "cortesia-despedida",
+      "cidade": "prova-dados",
+      "idioma": "de",
+      "npc": "vizinho_cortesia",
+      "nomeNpc": "Vizinho (despedida livre)",
+      "niveis": ["B1"],
+      "noInicial": "cortesia_oi",
+      "dependeDePista": false,
+      "descricao": "Despedida de cortesia legitimamente livre: clicar no 1º botão encerra educadamente sem regressão.",
+      "dialog": {
+        "B1": {
+          "cortesia_oi": {
+            "lines": [
+              {
+                "who": "hug",
+                "de": "Schönen Tag noch in Freiburg!",
+                "pt": "Tenha um ótimo dia em Freiburg!"
+              }
+            ],
+            "choices": [
+              {
+                "de": "Danke, ebenfalls! Tschüss!",
+                "pt": "Obrigado, igualmente! Tchau!",
+                "ok": true,
+                "effect": "fechar"
+              },
+              {
+                "de": "Auf Wiedersehen!",
+                "pt": "Até logo!",
+                "ok": true,
+                "effect": "fechar"
+              }
+            ]
+          }
+        }
+      },
+      "roteiroHumano": [
+        {
+          "quandoFalaContem": ["Schönen Tag"],
+          "escolherTextoContem": "Auf Wiedersehen"
+        }
+      ]
+    }
+  ]
+}
