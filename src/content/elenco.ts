@@ -14,6 +14,8 @@ export interface Papel {
   /** clipes por gesto abstrato; mais de um = variantes em rodízio */
   gestos: Partial<Record<Gesto, string[]>>
   perfil: Perfil
+  /** postura, respiração e atenção do olhar (src/render/vivacidade.ts › jeitos) */
+  jeito?: 'normal' | 'idoso' | 'ereto' | 'agitado' | 'crianca'
 }
 
 export const elenco = {
@@ -67,6 +69,7 @@ export const elenco = {
   },
   hug: {
     modelo: 'frau_hug',
+    jeito: 'idoso',
     // senhora alemã de ~65 anos; antes 1,62 m (menor que a média)
     altura: 1.64,
     clipes: ['anim/hug'],
@@ -135,7 +138,8 @@ export const elenco = {
   },
   mia: {
     // Mia Hoffmann, 8 anos, do barquinho no Bächle (T-17).
-    modelo: 'mia',
+    modelo: 'mia_diorama',
+    jeito: 'crianca',
     altura: 1.28,
     clipes: ['anim/lena', 'anim/crianca'],
     gestos: {
@@ -144,8 +148,6 @@ export const elenco = {
       cocar: ['Confused_Scratch'],
       brincar: ['Indoor_Play', 'Hop_with_Arms_Raised'],
       pularCorda: ['Jump_Rope'],
-      chutar: ['Kick_a_Soccer_Ball'],
-      agachar: ['Female_Crouch_Pick_Up_Place_Side'],
       pular: ['Happy_jump_f'],
       andar: ['Skip_Forward'],
       saltitar: ['Skip_Forward'],
@@ -158,9 +160,7 @@ export const elenco = {
       // curiosa, falante, imaginativa: brinca, põe o barquinho na água, olha as estrelas
       ocioso: [
         { gesto: 'pularCorda', dur: [4, 6], peso: 3 },
-        { gesto: 'agachar', dur: [3, 4], peso: 2 },
         { gesto: 'brincar', dur: [3, 5], peso: 2 },
-        { gesto: 'chutar', dur: [2, 3], peso: 1 },
         { gesto: 'cocar', dur: [2, 3], peso: 1 },
       ],
       conversa: ['falar', 'comemorar', 'falar', 'pular'],
@@ -168,7 +168,9 @@ export const elenco = {
       andar: ['saltitar'],
       raioNotar: 5,
       intervaloCumprimento: 20,
-      correrAcima: 1.6,
+      // corpo diorama: cabeça grande, perna curta; saltitar cobre até ~1,3 m/s, correr a partir de ~1,7
+      // (chutar e agachar saíram: o rosto girava 23° e 73° a mais que no original nesse esqueleto)
+      correrAcima: 1.5,
     },
   },
   hoffmann: {
@@ -238,6 +240,7 @@ export const elenco = {
   meier: {
     // Herr Meier, queijos do Münstermarkt: tranquilo, irônico, leal.
     modelo: 'meier',
+    jeito: 'idoso',
     altura: 1.76,
     clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
@@ -272,6 +275,7 @@ export const elenco = {
   joris: {
     // Joris Beck, oficial em andança (espelho do herói): passa pela praça carregando a trouxa.
     modelo: 'joris',
+    jeito: 'ereto',
     altura: 1.78,
     clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
     gestos: {
@@ -308,6 +312,7 @@ export const elenco = {
   sommer: {
     // Frau Sommer, relojoeira (1ª mestre; oficina ainda não existe).
     modelo: 'sommer',
+    jeito: 'ereto',
     altura: 1.62,
     clipes: ['anim/mulher'],
     gestos: {
@@ -337,6 +342,7 @@ export const elenco = {
   lenz: {
     // Dr. Lenz, arquivista (mistério do pão; arquivo ainda não existe).
     modelo: 'lenz',
+    jeito: 'ereto',
     altura: 1.68,
     clipes: ['anim/mulher'],
     gestos: {
@@ -397,6 +403,137 @@ export const elenco = {
       intervaloCumprimento: 30,
     },
   },
+  vogt: {
+    // Opa Vogt, avô da Lena, freguês antigo da Weinstube: devagar, copo na mão, olha muito
+    modelo: 'base_old',
+    jeito: 'idoso',
+    altura: 1.72,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_9', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      beber: ['Stand_and_Drink'],
+      cocar: ['Confused_Scratch'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      negar: ['Finger_Wag_No'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'beber', dur: [5, 8], peso: 3 },
+        { gesto: 'ocioso', dur: [6, 10], peso: 3 },
+        { gesto: 'olhar', dur: [4, 6], peso: 2 },
+        { gesto: 'cocar', dur: [2, 3], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'negar', 'falar', 'concordar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 60,
+    },
+  },
+  nico: {
+    // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
+    modelo: 'player_m',
+    jeito: 'agitado',
+    altura: 1.78,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_11'],
+      telefone: ['Phone_Call_Gesture'],
+      cansado: ['Catching_Breath'],
+      pegar: ['Collect_Object'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      andar: ['Quick_Walk'],
+      correr: ['Run_02'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      joinha: ['Half_Squat_with_Thumb_Up'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_Passionately', 'Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'telefone', dur: [3, 5], peso: 3 },
+        { gesto: 'pegar', dur: [2, 3], peso: 2 },
+        { gesto: 'cansado', dur: [2, 4], peso: 2 },
+        { gesto: 'ocioso', dur: [2, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'joinha', 'falar', 'ouvir'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 5,
+      intervaloCumprimento: 20,
+    },
+  },
+  selin: {
+    // Selin, do café: atende, serve, sonha com a própria bicicleta de café
+    modelo: 'player_f',
+    altura: 1.66,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      cobrar: ['Checkout_Gesture'],
+      beber: ['Stand_and_Drink'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_Passionately', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+      ombros: ['Shrug'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cobrar', dur: [4, 6], peso: 3 },
+        { gesto: 'arrumar', dur: [3, 5], peso: 3 },
+        { gesto: 'beber', dur: [3, 4], peso: 1 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'concordar', 'falar', 'ombros'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
+  ana: {
+    // Ana, recém-chegada: devagar, celular na mão, olha os marcos, um pouco perdida
+    modelo: 'base_young',
+    altura: 1.66,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      telefone: ['Phone_Conversation'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cocar: ['Confused_Scratch', 'Headache_Relief'],
+      andar: ['Texting_Walk_inplace', 'Walking_Woman'],
+      apressado: ['Texting_Walk_inplace'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      ombros: ['Shrug'],
+      falar: ['Talk_with_Hands_Open'],
+      ouvir: ['Listening_Gesture'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 5], peso: 3 },
+        { gesto: 'telefone', dur: [3, 5], peso: 3 },
+        { gesto: 'cocar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'ombros', 'falar', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar', 'apressado'],
+      raioNotar: 3.5,
+      intervaloCumprimento: 30,
+    },
+  },
 } satisfies Record<string, Papel>
 
 /**
@@ -427,3 +564,25 @@ export const gestosHeroi = [
 
 /** Clipes que ficam no ar por mais tempo (parado, andando, conversando) precisam olhar para a frente. */
 export const gestosLongos: Gesto[] = ['ocioso', 'andar', 'falar', 'ouvir']
+
+/**
+ * Corpos da multidão (gente sem fala, src/core/multidao.ts): modelos leves do acervo, um ou mais por corpo,
+ * com os pacotes e os clipes de cada gesto. Altura fixa por modelo (os clipes transferidos são
+ * reaproveitados entre clones); a variação de tamanho vem de ±4% na escala.
+ */
+export const corposFigurantes = {
+  // player_m, player_f, base_old e base_young viraram Nico, Selin, Vogt e Ana: a multidão não usa rosto de morador
+  // + 4 corpos do Tripo (06/12): estudante, trabalhador, turista e a senhora da feira
+  homem: { modelos: ['base_m', 'fig_trabalhador', 'fig_estudante'], altura: 1.76, clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: { ocioso: ['Idle_02', 'Idle_3', 'Idle_7', 'Idle_11'], andar: ['walking_2', 'Casual_Walk', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      telefone: ['Phone_Call_Gesture'], beber: ['Stand_and_Drink'], pegar: ['Collect_Object'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'], correr: ['Run_02'] } },
+  mulher: { modelos: ['keller', 'fig_turista'], altura: 1.63, clipes: ['anim/mulher'],
+    gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around'], telefone: ['Phone_Conversation'],
+      beber: ['Stand_and_Drink'], pegar: ['Female_Stand_Pick_Fruit_Basket'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
+  idoso: { modelos: ['fig_senhora', 'keller'], altura: 1.6, clipes: ['anim/mulher'],
+    gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman'], olhar: ['Long_Breathe_and_Look_Around'], pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      beber: ['Stand_and_Drink'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
+  crianca: { modelos: ['kid_boy'], altura: 1.3, clipes: ['anim/lena', 'anim/crianca'],
+    gestos: { ocioso: ['Happy_Sway_Standing'], andar: ['Skip_Forward'], correr: ['Run_02'], brincar: ['Indoor_Play', 'Hop_with_Arms_Raised'], pularCorda: ['Jump_Rope'],
+      chutar: ['Kick_a_Soccer_Ball'], agachar: ['Female_Crouch_Pick_Up_Place_Side'], olhar: ['Look_Around_Dumbfounded'] } },
+} as const satisfies Record<string, { modelos: readonly string[]; altura: number; clipes: readonly string[]; gestos: Partial<Record<Gesto, readonly string[]>> }>

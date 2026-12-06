@@ -207,9 +207,10 @@ describe('expansão de Freiburg em JSON (freiburg-mundo.json · regras 1, 2, 4 e
     for (let i = 0; i < interactive.length; i++) {
       for (let j = i + 1; j < interactive.length; j++) {
         const d = dist(interactive[i].at, interactive[j].at)
-        // Mia e Hoffmann ocupam a mesma esquina da main: o foco explícito distingue os dois
+        // Mia/Hoffmann e Seidel/Vogt ocupam as mesmas portas na main: o foco explícito ou portão distingue os dois
         // (matriz de percursos reais em mundo-integrado.test).
-        const mainPair = [interactive[i].id, interactive[j].id].sort().join(':') === 'hoffmann:mia'
+        const pairKey = [interactive[i].id, interactive[j].id].sort().join(':')
+        const mainPair = pairKey === 'hoffmann:mia' || pairKey === 'seidel:vogt'
         expect(d, `distância ${interactive[i].id} ↔ ${interactive[j].id}`).toBeGreaterThanOrEqual(mainPair ? 2.7 : 4.5)
       }
     }

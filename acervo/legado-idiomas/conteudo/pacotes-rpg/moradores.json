@@ -1,0 +1,54 @@
+{
+ "ESCUTAS": {
+  "baechle": {
+   "rotulo": "Escutar o Bächle na Gerberau",
+   "fala": {
+    "de": "In der Gerberau plätschert das Bächle. Wenn jemand über den Gitterrost läuft, scheppert es kurz.",
+    "pt": "Na Gerberau, a água do Bächle murmura. Quando alguém passa por cima da grade, ela faz um barulho por um instante."
+   }
+  },
+  "stadtgarten": {
+   "rotulo": "Escutar junto ao lago no Stadtgarten",
+   "fala": {
+    "de": "Am Teich im Stadtgarten schnattert eine Ente. Dann raschelt das Schilf im Wind.",
+    "pt": "Perto do lago do Stadtgarten, uma pata grasna. Depois, o junco farfalha com o vento."
+   }
+  }
+ },
+ "PEDIDO": {
+  "de": "Ich mach einen Plan fürs Viertel. Hältst du mir kurz den Rahmen fest, bis die Klammern sitzen?",
+  "pt": "Estou preparando um mapa do bairro. Você segura o quadro um instante, até eu prender as presilhas?"
+ },
+ "PEDIDO_OUTRA_COPIA": {
+  "de": "Einen zweiten Abzug hab ich noch. Hältst du kurz den Rahmen? Dann kann ich ihn auch aufhängen.",
+  "pt": "Ainda tenho uma segunda cópia. Segura o quadro um instante? Aí posso pendurar essa também."
+ },
+ "RESPOSTAS": {
+  "feito": {
+   "de": "So, jetzt hält’s. Danke dir!",
+   "pt": "Pronto, agora ficou firme. Valeu pela ajuda!"
+  },
+  "recusado": {
+   "de": "Alles gut. Ich hol mir nachher eine zweite Klammer.",
+   "pt": "Tudo bem. Daqui a pouco eu pego outra presilha."
+  }
+ },
+ "VISITANTE": {
+  "id": "cidade-silvan-gutjahr",
+  "nome": "Silvan Gutjahr",
+  "lugar": {
+   "id": "cafe",
+   "nome": "café da Augustinerplatz",
+   "de": "Café am Augustinerplatz"
+  },
+  "motivo": "Veio de Emmendingen para montar um caderno com os sons de Freiburg.",
+  "convite": {
+   "de": "Ich sammle Geräusche aus Freiburg. Magst du mir eins aufschreiben? Ein Satz reicht.",
+   "pt": "Estou juntando sons de Freiburg. Quer anotar um para mim? Uma frase basta."
+  },
+  "recado": {
+   "de": "Falls wir uns verpassen: Mein Heft liegt im Café. Schreib mir gern auf, was du gehört hast. Bis bald, Silvan.",
+   "pt": "Se a gente se desencontrar, meu caderno fica no café. Se quiser, anote o que ouviu. Até logo, Silvan."
+  }
+ }
+}

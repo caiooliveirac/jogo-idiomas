@@ -1,6 +1,12 @@
 // Validador puro de conteúdo, quests, cidades, modalidades, escolhas, áudio e fronteiras.
 // Sem DOM, rede ou acesso a disco: importável nos testes (Vitest) e no CLI (scripts/validar-entrega.mjs).
+import { ehContagem } from './contagem.ts'
+import { ELOS } from './elos.ts'
+import { RELOGIO_FLAGS } from './relogio.ts'
+import { revEscritas, revSemPalavra } from './rev.ts'
 import { clipId } from './clip.ts'
+import type { OrderDef } from './encomendas.ts'
+import { validateInteriorDef } from './interiores.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
@@ -51,6 +57,8 @@ export interface ValidateContentOptions {
   availableAudioFiles?: Iterable<string>
   /** Flags extras fornecidas por estado/memória externa além das conhecidas do motor. */
   extraKnownFlags?: Iterable<string>
+  /** Catálogo opcional para validar vínculos de interiores sem importar conteúdo no núcleo. */
+  orders?: readonly OrderDef[]
 }
 
 export const DENSITY_REFERENCE = {
@@ -150,6 +158,7 @@ function collectCityAudioLines(city: CityContent): Map<string, Line> {
   }
   return seen
 }
+
 
 function validateChallengeAgainstCity(
   ch: ChallengeDef,
@@ -363,6 +372,18 @@ function validateCity(
       errors.push({ scope, code: 'spot-unreachable', message: `Ponto "${spot.id}" não possui ponto caminhável ao alcance de interação` })
     }
   }
+  const seenInteriors = new Set<string>()
+  for (const interior of map.interiors ?? []) {
+    const iScope = `${scope}:interior:${interior.id || 'sem-id'}`
+    if (interior.id && seenInteriors.has(interior.id)) {
+      errors.push({ scope: iScope, code: 'interior-duplicate', message: `interior duplicado em ${cityId}: "${interior.id}"` })
+    }
+    if (interior.id) seenInteriors.add(interior.id)
+    const iRes = validateInteriorDef(interior, map, city)
+    for (const issue of iRes.errors) {
+      errors.push({ scope: iScope, code: issue.code, message: issue.message })
+    }
+  }
 
   // Mesmos IDs de nós em A1/A2/B1
   const nodeSets = LEVELS.map(l => new Set(Object.keys(city.dialog[l] ?? {})))
@@ -426,9 +447,13 @@ function validateCity(
   }
 
   // Flags produzidas na cidade
+  // Contagens, ausência e itens do herói (core/contagem.ts) e rev:<palavra> válidas são flags virtuais.
+  const revOrfas = new Set(revSemPalavra(city))
+  const revValidas = new Set(revEscritas(city).filter(f => !revOrfas.has(f)))
+  const conhecida = (f: string) => producedFlags.has(f) || revValidas.has(f) || ehContagem(f)
   for (const npc of city.npcs) {
     for (const rawFlag of [...flagList(npc.if), ...(npc.capitulos ?? []).flatMap(c => flagList(c.if))]) {
-      if (!producedFlags.has(stripNot(rawFlag))) {
+      if (!conhecida(stripNot(rawFlag))) {
         errors.push({
           scope,
           code: 'orphan-flag',
@@ -440,7 +465,7 @@ function validateCity(
   for (const spot of city.spots ?? []) {
     for (const entry of spot.entries) {
       for (const rawFlag of flagList(entry.if)) {
-        if (!producedFlags.has(stripNot(rawFlag))) {
+        if (!conhecida(stripNot(rawFlag))) {
           errors.push({
             scope,
             code: 'orphan-flag',
@@ -477,7 +502,7 @@ function validateCity(
       // Flags em linhas e motivos musicais
       for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
         for (const rawFlag of flagList(line.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -488,7 +513,7 @@ function validateCity(
       }
       for (const motif of node.motifs ?? []) {
         for (const rawFlag of flagList(motif.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -539,7 +564,7 @@ function validateCity(
           })
         }
         for (const rawFlag of flagList(c.if)) {
-          if (!producedFlags.has(stripNot(rawFlag))) {
+          if (!conhecida(stripNot(rawFlag))) {
             errors.push({
               scope: nScope,
               code: 'orphan-flag',
@@ -580,7 +605,7 @@ function validateCity(
     seenChallengeIds.add(ch.id)
     validateChallengeAgainstCity(ch, city, availableAudio, errors, `${scope}:challenge`)
     for (const flag of ch.contexto?.fimFlags ?? []) {
-      if (!producedFlags.has(flag)) errors.push({ scope, code: 'orphan-flag', message: `desafio ${ch.id} termina com flag sem produtor: ${flag}` })
+      if (!conhecida(flag)) errors.push({ scope, code: 'orphan-flag', message: `desafio ${ch.id} termina com flag sem produtor: ${flag}` })
     }
   }
 
@@ -624,13 +649,23 @@ export function validateWorldContent(
 ): ContentValidationResult {
   const availableAudio = normalizeAudioIds(options.availableAudioFiles)
   const audioFiles = [...availableAudio].map(id => `${id}.mp3`)
-  const external = [...(options.extraKnownFlags ?? [])]
-  const errors: ValidationIssue[] = validateStoryletWorld(world, quests, rpg, audioFiles, undefined, undefined, external)
+  const cityEntries = Object.entries(world.cities)
+  const pistas = new Set<string>()
+  for (const [, entry] of cityEntries) for (const level of LEVELS) for (const node of Object.values(entry.content.dialog[level] ?? {})) {
+    for (const c of node.choices) {
+      for (const f of c.set ?? []) if (f.startsWith('pista:')) pistas.add(f)
+      for (const f of c.consequences?.setFlags ?? []) if (f.startsWith('pista:')) pistas.add(f)
+      for (const cl of c.consequences?.clues ?? []) pistas.add(cl.startsWith('pista:') ? cl : `pista:${cl}`)
+    }
+  }
+  const elos = cityEntries.flatMap(([, e]) => [...ELOS, 'pronto'].map(t => `elo:${e.content.lang}:${t}`))
+  const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
+  const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas, ...elos, ...medalhas]
+  const errors: ValidationIssue[] = validateStoryletWorld(world, quests, rpg, audioFiles, undefined, undefined, conhecidas)
   const density = cityDensityMetrics(world)
-  const flagsByLevel = LEVELS.map(l => worldProducedFlags(world, l, undefined, undefined, external))
+  const flagsByLevel = LEVELS.map(l => worldProducedFlags(world, l, undefined, undefined, conhecidas))
   const cities: CityTelemetry[] = []
 
-  const cityEntries = Object.entries(world.cities)
   if (cityEntries.length === 0) {
     errors.push({ scope: 'world', code: 'world-empty', message: 'mundo não possui nenhuma cidade registrada' })
   }
@@ -646,6 +681,22 @@ export function validateWorldContent(
     totalChallenges += entry.content.challenges?.length ?? 0
     const known = new Set(flagsByLevel.flatMap(f => [...f[cityId]]))
     cities.push(validateCity(cityId, entry.content, entry.map, rpg, availableAudio, errors, known, density[cityId]))
+    if (options.orders) {
+      for (const interior of entry.map.interiors ?? []) {
+        for (const target of [...interior.fixtures, ...interior.npcs]) {
+          if (target.interaction?.kind !== 'order') continue
+          const orderId = target.interaction.orderId
+          const order = options.orders.find(o => o.id === orderId)
+          if (!order || ![order.cluePoint, order.counterPoint, order.returnPoint].some(p => p.cityId === cityId)) {
+            errors.push({
+              scope: `city:${cityId}:interior:${interior.id}`,
+              code: 'interior-order-link',
+              message: `alvo "${target.id}" aponta para encomenda inexistente nesta cidade: "${orderId}"`,
+            })
+          }
+        }
+      }
+    }
   }
 
   // Validação das Quests

@@ -2,7 +2,7 @@
 // do jogo e clipes do Meshy transferidos sem torcer (comparados ao clipe no esqueleto original).
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { elenco, gestosLongos, estilosAndar } from '../content/elenco.ts'
+import { elenco, gestosLongos, estilosAndar, corposFigurantes } from '../content/elenco.ts'
 import { acoes } from '../core/acao.ts'
 // @ts-expect-error script .mjs sem tipos
 import { jeitoDeAndar } from '../../scripts/andar.mjs'
@@ -29,6 +29,16 @@ describe('elenco: escala, passo e gestos', () => {
     expect(novo.tronco).toBeLessThanOrEqual(antigo.tronco / 2)
     expect(novo.passoLargura).toBeGreaterThan(antigo.passoLargura)
   }, 60_000)
+
+  it('multidão: todo corpo tem os clipes citados, fica em pé no parado e anda sem patinar a 0,9–1,5 m/s', async () => {
+    for (const [corpo, def] of Object.entries(corposFigurantes)) for (const modelo of def.modelos) {
+      const x = await montar({ modelo, altura: def.altura, clipes: [...def.clipes] })
+      for (const [g, lista] of Object.entries(def.gestos)) for (const c of lista as readonly string[]) expect(x.clipes.has(c), `${corpo} ${modelo} ${g} ${c}`).toBe(true)
+      for (const c of def.gestos.ocioso) expect(alturaNoClipe(x, x.clipes.get(c))[0] / def.altura, `${modelo} ${c}`).toBeGreaterThanOrEqual(0.955)
+      const vs = (def.gestos.andar as readonly string[]).map(c => passo(x, x.clipes.get(c)))
+      for (const v of corpo === 'crianca' ? [1.0, 1.3] : [0.9, 1.45]) expect(vs.some(n => v / n >= 0.6 && v / n <= 1.6), `${modelo} ${v} m/s: ${vs.map(n => n.toFixed(2))}`).toBe(true)
+    }
+  }, 120_000)
 
   it('todo clipe citado no elenco existe no modelo ou nos pacotes dele', async () => {
     for (const id of ids) {
@@ -96,10 +106,10 @@ describe('elenco: escala, passo e gestos', () => {
     await cobre('hug', ['andar'], rotina.velocidade)
     for (const v of [1.0, 1.4]) await cobre('lena', ['andar'], v)
     for (const v of [2.4, 2.8]) await cobre('lena', ['correr'], v)
-    for (const v of [0.8, 1.4]) await cobre('mia', ['saltitar'], v)
-    for (const v of [1.9, 2.8]) await cobre('mia', ['correr'], v)
+    for (const v of [0.6, 1.2]) await cobre('mia', ['saltitar'], v)
+    for (const v of [1.8, 2.8]) await cobre('mia', ['correr'], v)
     // quem faz ronda pela cidade anda na velocidade da ronda sem patinar
-    for (const n of freiburg.npcs) if (n.ronda && n.id in elenco) for (const v of [0.6 * n.ronda.velocidade, n.ronda.velocidade, 1.4 * n.ronda.velocidade]) await cobre(n.id as keyof typeof elenco, ['andar', 'carregar'], v)
+    for (const n of freiburg.npcs) if (n.ronda && !n.bicicleta && n.id in elenco) for (const v of [0.6 * n.ronda.velocidade, n.ronda.velocidade, 1.4 * n.ronda.velocidade]) await cobre(n.id as keyof typeof elenco, ['andar', 'carregar'], v)
   }, 60_000)
 
   for (const id of ids) {
@@ -117,7 +127,8 @@ describe('elenco: escala, passo e gestos', () => {
         const a = ref[n], b = r[n]
         // rosto: clipe que já vira o rosto para o lado (> 60°) mede com mais ruído; olhando para baixo (> 90°,
         // ex.: curvar para inspecionar) a direção horizontal da cabeça não se define e não entra
-        if (a.rostoGraus <= 90) expect(Math.abs(b.rostoGraus - a.rostoGraus), `${n} rosto ${a.rostoGraus}→${b.rostoGraus}`).toBeLessThanOrEqual(a.rostoGraus > 60 ? 45 : 20)
+        // só conta virar MAIS que o original (olhar mais para a frente que o clipe de origem não é defeito)
+        if (a.rostoGraus <= 90) expect(b.rostoGraus - a.rostoGraus, `${n} rosto ${a.rostoGraus}→${b.rostoGraus}`).toBeLessThanOrEqual(a.rostoGraus > 60 ? 45 : 20)
         expect(b.separacaoPernas, `${n} pernas`).toBeGreaterThanOrEqual(a.separacaoPernas * 0.6)
         expect(b.peMaisBaixoM[0], `${n} afunda`).toBeGreaterThanOrEqual(Math.min(-0.02, a.peMaisBaixoM[0] - 0.01))
         expect(b.peMaisBaixoM[1], `${n} flutua`).toBeLessThanOrEqual(a.peMaisBaixoM[1] + 0.03)

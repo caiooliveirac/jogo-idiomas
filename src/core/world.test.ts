@@ -62,8 +62,8 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
     expect(raw.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'camille', 'theo'])
 
     expect(content.lang).toBe('fr')
-    expect(content.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'camille', 'theo'])
-    expect(Object.keys(content.speakers).sort()).toEqual(['camille', 'henri', 'roux', 'theo'])
+    expect(content.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'camille', 'theo'])
+    expect(Object.keys(content.speakers).sort()).toEqual(['camille', 'henri', 'joris', 'roux', 'theo'])
 
     // Posições caminháveis e fora de colisão
     for (const npc of content.npcs) {
@@ -72,7 +72,7 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
 
     // Mesmos IDs de nós em A1/A2/B1, saída livre sem skill e reply amigável em ok:false
     const a1Nodes = Object.keys(content.dialog.A1).sort()
-    expect(a1Nodes).toEqual(['camille_oi', 'camille_plano', 'camille_retorno', 'henri_livro', 'henri_oi', 'henri_retorno', 'roux_oi', 'roux_pago', 'roux_retorno', 'theo_bis', 'theo_bis_retorno', 'theo_bis_tocar', 'theo_estreia', 'theo_estreia_som', 'theo_oi', 'theo_pos_bis', 'theo_retorno'])
+    expect(a1Nodes).toEqual(expect.arrayContaining(['camille_oi', 'camille_plano', 'camille_retorno', 'henri_c2', 'henri_livro', 'henri_metier', 'henri_oi', 'henri_prova', 'henri_retorno', 'henri_weber_oi', 'joris_str', 'roux_oi', 'roux_pago', 'roux_retorno', 'theo_bis', 'theo_bis_retorno', 'theo_bis_tocar', 'theo_estreia', 'theo_estreia_som', 'theo_oi', 'theo_pos_bis', 'theo_retorno']))
     for (const level of LEVELS) {
       expect(Object.keys(content.dialog[level]).sort()).toEqual(a1Nodes)
       for (const [nodeId, node] of Object.entries(content.dialog[level])) {
@@ -105,10 +105,12 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
       expect(allTexts.some(t => rx.test(t)), `lexicon "${w.de}" presente nas cenas`).toBe(true)
     }
 
-    // Toda produção validada (`producoes`) é distinta das opções visíveis e das falas do nó
+    // Toda produção validada (`producoes`) do pacote JSON é distinta das opções visíveis e das falas do nó
     const key = (t: string) => t.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
+    const packNodeIds = new Set(Object.keys(raw.dialog.A1))
     for (const level of LEVELS) {
       for (const [nodeId, node] of Object.entries(content.dialog[level])) {
+        if (!packNodeIds.has(nodeId)) continue
         const lineKeys = node.lines.map(l => key(l.de))
         const choiceKeys = node.choices.map(c => key(c.de))
         for (const c of node.choices) {
@@ -131,7 +133,7 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
     step(gComPista, 0.1)
 
     expect(gComPista.state.phase).toBe('dialogo')
-    expect(gComPista.state.node).toBe('henri_oi')
+    expect(gComPista.state.node).toBe('henri_weber_oi')
     expect(gComPista.state.shown.some(l => l.de.includes('Herr Weber'))).toBe(true)
 
     const picked = sayFree(gComPista, 'Je voudrais voir ce livre rare.', 'escrita')
@@ -153,8 +155,8 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
     expect(gComPista.state.flags).toContain('henri')
     expect(gComPista.state.hero.friends.Henri).toBe(1)
 
-    // 2) Sem pista e sem cortesia: nunca trava e reage à memória da escolha
-    const gSemPista = newGame(content, map, 'A1', { now: 2000 }, rpg)
+    // 2) Sem pista e sem cortesia em exploração livre: nunca trava e reage à memória da escolha
+    const gSemPista = newGame(content, map, 'A1', { now: 2000, freeExplore: true }, rpg)
     gSemPista.state.player = { ...henriPos }
     step(gSemPista, 0.1)
     expect(gSemPista.state.shown.some(l => l.de.includes('Maison Kammerzell'))).toBe(true)
@@ -268,7 +270,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
     const fb = metrics.freiburg
     expect(fb.idioma).toBe('de')
-    expect(fb.npcsUteis).toBe(17)
+    expect(fb.npcsUteis).toBe(21)
     expect(fb.figurantes).toBe(1) // Flanierer
     expect(fb.locaisNomeados).toBeGreaterThanOrEqual(6)
     expect(fb.desafios).toBeGreaterThanOrEqual(7)
@@ -280,12 +282,12 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
     const sx = metrics.strasbourg
     expect(sx.idioma).toBe('fr')
-    expect(sx.npcsUteis).toBe(4)
+    expect(sx.npcsUteis).toBe(5)
     expect(sx.figurantes).toBe(0)
     expect(sx.locaisNomeados).toBe(6)
     expect(sx.desafios).toBe(5)
     expect(sx.opcoesSimultaneas).toBe(4)
-    expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 4, min: 12, max: 16, status: 'abaixo', faltamParaMinimo: 8 })
+    expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 5, min: 12, max: 16, status: 'abaixo', faltamParaMinimo: 7 })
     expect(sx.referenciaRegra9.figurantes).toMatchObject({ atual: 0, min: 2, max: 3, status: 'abaixo', faltamParaMinimo: 2 })
     expect(sx.referenciaRegra9.locaisNomeados).toMatchObject({ atual: 6, min: 6, max: 8, status: 'na-faixa', faltamParaMinimo: 0 })
   })

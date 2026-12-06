@@ -35,7 +35,7 @@
         "x": -14,
         "z": 11.5
       },
-      "node": "henri_oi",
+      "node": "henri_weber_oi",
       "done": "henri",
       "color": "#7b4b3a",
       "apron": "#d8c7a8",
@@ -79,15 +79,26 @@
     "A1": {
       "roux_oi": {
         "lines": [
-          { "who": "roux", "de": "Ah, vous connaissez Henri ! Bonjour !", "pt": "Ah, você conhece o Henri! Bom dia!", "if": "henri:conhecido" },
-          { "who": "roux", "de": "Bonjour ! Un croissant ?", "pt": "Bom dia! Um croissant?" }
+          {
+            "who": "roux",
+            "de": "Ah, vous connaissez Henri ! Bonjour !",
+            "pt": "Ah, você conhece o Henri! Bom dia!",
+            "if": "henri:conhecido"
+          },
+          {
+            "who": "roux",
+            "de": "Bonjour ! Un croissant ?",
+            "pt": "Bom dia! Um croissant?"
+          }
         ],
         "choices": [
           {
             "de": "Oui, s’il vous plaît !",
             "pt": "Sim, por favor!",
             "ok": true,
-            "producoes": ["Je voudrais un croissant."],
+            "producoes": [
+              "Je voudrais un croissant."
+            ],
             "next": "roux_pago"
           },
           {
@@ -96,7 +107,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "roux", "de": "Juste à gauche ! Henri y vend des livres.", "pt": "Logo à esquerda! O Henri vende livros lá." }
+              {
+                "who": "roux",
+                "de": "Juste à gauche ! Henri y vend des livres.",
+                "pt": "Logo à esquerda! O Henri vende livros lá."
+              }
             ]
           },
           {
@@ -104,14 +119,22 @@
             "pt": "Um pretzel?",
             "ok": false,
             "reply": [
-              { "who": "roux", "de": "Ah, l’allemand ! Ici, on parle français. Un croissant ?", "pt": "Ah, alemão! Aqui se fala francês. Um croissant?" }
+              {
+                "who": "roux",
+                "de": "Ah, l’allemand ! Ici, on parle français. Un croissant ?",
+                "pt": "Ah, alemão! Aqui se fala francês. Um croissant?"
+              }
             ]
           }
         ]
       },
       "roux_pago": {
         "lines": [
-          { "who": "roux", "de": "Un euro vingt, merci !", "pt": "Um euro e vinte, obrigada!" }
+          {
+            "who": "roux",
+            "de": "Un euro vingt, merci !",
+            "pt": "Um euro e vinte, obrigada!"
+          }
         ],
         "choices": [
           {
@@ -131,27 +154,52 @@
           }
         ]
       },
-      "henri_oi": {
+      "henri_weber_oi": {
         "lines": [
-          { "who": "henri", "de": "Bonjour ! Vous venez de Fribourg pour le livre de Herr Weber ?", "pt": "Bom dia! Você vem de Freiburg buscar o livro do Herr Weber?", "if": "pista:strasbourg-livro" },
-          { "who": "henri", "de": "Bonjour ! Bienvenue à ma librairie devant la Maison Kammerzell.", "pt": "Bom dia! Bem-vindo à minha livraria em frente à Maison Kammerzell.", "if": "!pista:strasbourg-livro" },
-          { "who": "henri", "de": "Vous cherchez un livre ?", "pt": "Você procura um livro?" }
+          {
+            "who": "henri",
+            "de": "Bonjour ! Vous venez de Fribourg pour le livre de Herr Weber ?",
+            "pt": "Bom dia! Você vem de Freiburg buscar o livro do Herr Weber?",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Bonjour ! Bienvenue à ma librairie devant la Maison Kammerzell.",
+            "pt": "Bom dia! Bem-vindo à minha livraria em frente à Maison Kammerzell.",
+            "if": "!pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Vous cherchez un livre ?",
+            "pt": "Você procura um livro?"
+          }
         ],
         "choices": [
           {
             "de": "Bonjour monsieur, oui, un livre s’il vous plaît.",
             "pt": "Bom dia, senhor, sim, um livro por favor.",
             "ok": true,
-            "producoes": ["Je cherche un livre rare.", "Un livre sur l’Alsace, s’il vous plaît."],
-            "set": ["henri:cortes", "henri:conhecido"],
+            "producoes": [
+              "Je cherche un livre rare.",
+              "Un livre sur l’Alsace, s’il vous plaît."
+            ],
+            "set": [
+              "henri:cortes",
+              "henri:conhecido"
+            ],
             "next": "henri_livro"
           },
           {
             "de": "Oui, le livre !",
             "pt": "Sim, o livro!",
             "ok": true,
-            "producoes": ["Donnez le livre."],
-            "set": ["henri:direto", "henri:conhecido"],
+            "producoes": [
+              "Donnez le livre."
+            ],
+            "set": [
+              "henri:direto",
+              "henri:conhecido"
+            ],
             "next": "henri_livro"
           },
           {
@@ -160,7 +208,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "henri", "de": "La Maison Kammerzell ! Elle est très ancienne, près de la cathédrale.", "pt": "A Maison Kammerzell! Ela é muito antiga, perto da catedral." }
+              {
+                "who": "henri",
+                "de": "La Maison Kammerzell ! Elle est très ancienne, près de la cathédrale.",
+                "pt": "A Maison Kammerzell! Ela é muito antiga, perto da catedral."
+              }
             ]
           },
           {
@@ -168,17 +220,41 @@
             "pt": "Um croissant, obrigado.",
             "ok": false,
             "reply": [
-              { "who": "henri", "de": "Haha ! La boulangerie est à droite. Ici, j’ai des livres !", "pt": "Haha! A padaria fica à direita. Aqui eu tenho livros!" }
+              {
+                "who": "henri",
+                "de": "Haha ! La boulangerie est à droite. Ici, j’ai des livres !",
+                "pt": "Haha! A padaria fica à direita. Aqui eu tenho livros!"
+              }
             ]
           }
         ]
       },
       "henri_livro": {
         "lines": [
-          { "who": "henri", "de": "Vous êtes très poli, merci !", "pt": "Você é muito educado, obrigado!", "if": "henri:cortes" },
-          { "who": "henri", "de": "D’accord ! En français, on aime dire « bonjour » et « s’il vous plaît ».", "pt": "Tudo bem! Em francês, gostamos de dizer «bonjour» e «s’il vous plaît».", "if": "!henri:cortes" },
-          { "who": "henri", "de": "Voici le livre pour Herr Weber et un message pour Fribourg.", "pt": "Aqui está o livro para o Herr Weber e um recado para Freiburg.", "if": "pista:strasbourg-livro" },
-          { "who": "henri", "de": "Prenez ce message pour mon ami libraire à Fribourg !", "pt": "Leve este recado para o meu amigo livreiro em Freiburg!", "if": "!pista:strasbourg-livro" }
+          {
+            "who": "henri",
+            "de": "Vous êtes très poli, merci !",
+            "pt": "Você é muito educado, obrigado!",
+            "if": "henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "D’accord ! En français, on aime dire « bonjour » et « s’il vous plaît ».",
+            "pt": "Tudo bem! Em francês, gostamos de dizer «bonjour» e «s’il vous plaît».",
+            "if": "!henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "Voici le livre pour Herr Weber et un message pour Fribourg.",
+            "pt": "Aqui está o livro para o Herr Weber e um recado para Freiburg.",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Prenez ce message pour mon ami libraire à Fribourg !",
+            "pt": "Leve este recado para o meu amigo livreiro em Freiburg!",
+            "if": "!pista:strasbourg-livro"
+          }
         ],
         "choices": [
           {
@@ -190,7 +266,8 @@
               "Avec plaisir, merci Henri."
             ],
             "set": [
-              "pista:freiburg-recado-henri"
+              "pista:freiburg-recado-henri",
+              "henri"
             ],
             "reward": {
               "xp": 15,
@@ -219,23 +296,43 @@
             "pt": "Quanto custa o trem?",
             "ok": false,
             "reply": [
-              { "who": "henri", "de": "Demandez à Camille près de la gare ! Ici, le message est gratuit.", "pt": "Pergunte para a Camille perto da estação! Aqui o recado é de graça." }
+              {
+                "who": "henri",
+                "de": "Demandez à Camille près de la gare ! Ici, le message est gratuit.",
+                "pt": "Pergunte para a Camille perto da estação! Aqui o recado é de graça."
+              }
             ]
           }
         ]
       },
       "camille_oi": {
         "lines": [
-          { "who": "camille", "de": "Bonjour ! Bienvenue à Strasbourg !", "pt": "Bom dia! Bem-vindo a Strasbourg!" },
-          { "who": "camille", "de": "Vous cherchez Henri ? Il est devant la Maison Kammerzell, à droite.", "pt": "Procurando o Henri? Ele está em frente à Maison Kammerzell, à direita.", "if": "pista:strasbourg-livro" },
-          { "who": "camille", "de": "Regardez le panneau : la cathédrale est tout droit, la gare est à gauche.", "pt": "Olhe a placa: a catedral fica em frente, a estação fica à esquerda.", "pista": true }
+          {
+            "who": "camille",
+            "de": "Bonjour ! Bienvenue à Strasbourg !",
+            "pt": "Bom dia! Bem-vindo a Strasbourg!"
+          },
+          {
+            "who": "camille",
+            "de": "Vous cherchez Henri ? Il est devant la Maison Kammerzell, à droite.",
+            "pt": "Procurando o Henri? Ele está em frente à Maison Kammerzell, à direita.",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "camille",
+            "de": "Regardez le panneau : la cathédrale est tout droit, la gare est à gauche.",
+            "pt": "Olhe a placa: a catedral fica em frente, a estação fica à esquerda.",
+            "pista": true
+          }
         ],
         "choices": [
           {
             "de": "D’accord : la cathédrale est tout droit !",
             "pt": "Entendi: a catedral fica em frente!",
             "ok": true,
-            "set": ["camille:mapa-lido"],
+            "set": [
+              "camille:mapa-lido"
+            ],
             "next": "camille_plano"
           },
           {
@@ -244,7 +341,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "camille", "de": "La rivière l’Ill est au sud. Théo joue de la musique là-bas.", "pt": "O rio l’Ill fica ao sul. O Théo toca música lá." }
+              {
+                "who": "camille",
+                "de": "La rivière l’Ill est au sud. Théo joue de la musique là-bas.",
+                "pt": "O rio l’Ill fica ao sul. O Théo toca música lá."
+              }
             ]
           },
           {
@@ -252,14 +353,22 @@
             "pt": "A catedral fica à esquerda?",
             "ok": false,
             "reply": [
-              { "who": "camille", "de": "Non, à gauche c’est la gare ! La cathédrale est tout droit.", "pt": "Não, à esquerda fica a estação! A catedral fica em frente." }
+              {
+                "who": "camille",
+                "de": "Non, à gauche c’est la gare ! La cathédrale est tout droit.",
+                "pt": "Não, à esquerda fica a estação! A catedral fica em frente."
+              }
             ]
           }
         ]
       },
       "camille_plano": {
         "lines": [
-          { "who": "camille", "de": "Parfait ! Et le train pour Fribourg part toujours de la gare.", "pt": "Perfeito! E o trem para Freiburg sai sempre da estação." }
+          {
+            "who": "camille",
+            "de": "Parfait ! Et le train pour Fribourg part toujours de la gare.",
+            "pt": "Perfeito! E o trem para Freiburg sai sempre da estação."
+          }
         ],
         "choices": [
           {
@@ -288,7 +397,11 @@
             "pt": "O trem fica no rio?",
             "ok": false,
             "reply": [
-              { "who": "camille", "de": "Haha, non ! Le train est à la gare, juste derrière moi.", "pt": "Haha, não! O trem fica na estação, logo atrás de mim." }
+              {
+                "who": "camille",
+                "de": "Haha, non ! Le train est à la gare, juste derrière moi.",
+                "pt": "Haha, não! O trem fica na estação, logo atrás de mim."
+              }
             ]
           }
         ]
@@ -296,26 +409,52 @@
       "theo_oi": {
         "rewardOnly": true,
         "lines": [
-          { "who": "theo", "de": "Salut ! J’aime jouer de l’accordéon près de la rivière l’Ill.", "pt": "Oi! Eu gosto de tocar acordeão perto do rio l’Ill." },
-          { "who": "theo", "de": "Tu veux une chanson calme ou une musique joyeuse ?", "pt": "Você quer uma canção calma ou uma música alegre?" }
+          {
+            "who": "theo",
+            "de": "Salut ! J’aime jouer de l’accordéon près de la rivière l’Ill.",
+            "pt": "Oi! Eu gosto de tocar acordeão perto do rio l’Ill."
+          },
+          {
+            "who": "theo",
+            "de": "Tu veux une chanson calme ou une musique joyeuse ?",
+            "pt": "Você quer uma canção calma ou uma música alegre?"
+          }
         ],
         "choices": [
           {
             "de": "Une chanson calme, s’il te plaît.",
             "pt": "Uma canção calma, por favor.",
             "ok": true,
-            "producoes": ["Je préfère une valse alsacienne.", "Joue une mélodie douce."],
-            "set": ["theo:estilo-valsa"],
-            "consequences": { "unsetFlags": ["theo:estilo-alegre"] },
+            "producoes": [
+              "Je préfère une valse alsacienne.",
+              "Joue une mélodie douce."
+            ],
+            "set": [
+              "theo:estilo-valsa"
+            ],
+            "consequences": {
+              "unsetFlags": [
+                "theo:estilo-alegre"
+              ]
+            },
             "next": "theo_bis"
           },
           {
             "de": "Une musique joyeuse !",
             "pt": "Uma música alegre!",
             "ok": true,
-            "producoes": ["Je voudrais un air entraînant.", "Joue quelque chose de vif."],
-            "set": ["theo:estilo-alegre"],
-            "consequences": { "unsetFlags": ["theo:estilo-valsa"] },
+            "producoes": [
+              "Je voudrais un air entraînant.",
+              "Joue quelque chose de vif."
+            ],
+            "set": [
+              "theo:estilo-alegre"
+            ],
+            "consequences": {
+              "unsetFlags": [
+                "theo:estilo-valsa"
+              ]
+            },
             "next": "theo_bis"
           },
           {
@@ -324,7 +463,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "theo", "de": "Oui ! Une vieille mélodie de Strasbourg.", "pt": "Sim! Uma melodia antiga de Strasbourg." }
+              {
+                "who": "theo",
+                "de": "Oui ! Une vieille mélodie de Strasbourg.",
+                "pt": "Sim! Uma melodia antiga de Strasbourg."
+              }
             ]
           },
           {
@@ -332,7 +475,11 @@
             "pt": "Quero um bilhete de trem.",
             "ok": false,
             "reply": [
-              { "who": "theo", "de": "Je suis musicien, pas chef de gare ! Calme ou joyeuse ?", "pt": "Sou músico, não chefe de estação! Calma ou alegre?" }
+              {
+                "who": "theo",
+                "de": "Je suis musicien, pas chef de gare ! Calme ou joyeuse ?",
+                "pt": "Sou músico, não chefe de estação! Calma ou alegre?"
+              }
             ]
           }
         ]
@@ -340,9 +487,23 @@
       "theo_bis": {
         "rewardOnly": true,
         "lines": [
-          { "who": "theo", "de": "Voilà une valse douce au bord de la rivière !", "pt": "Aqui vai uma valsa suave à beira do rio!", "if": "theo:estilo-valsa" },
-          { "who": "theo", "de": "Et voilà une chanson joyeuse pour danser sur la place !", "pt": "E aqui vai uma canção alegre para dançar na praça!", "if": "theo:estilo-alegre" },
-          { "who": "theo", "de": "Tu aimes la musique ?", "pt": "Você gosta da música?" }
+          {
+            "who": "theo",
+            "de": "Voilà une valse douce au bord de la rivière !",
+            "pt": "Aqui vai uma valsa suave à beira do rio!",
+            "if": "theo:estilo-valsa"
+          },
+          {
+            "who": "theo",
+            "de": "Et voilà une chanson joyeuse pour danser sur la place !",
+            "pt": "E aqui vai uma canção alegre para dançar na praça!",
+            "if": "theo:estilo-alegre"
+          },
+          {
+            "who": "theo",
+            "de": "Tu aimes la musique ?",
+            "pt": "Você gosta da música?"
+          }
         ],
         "choices": [
           {
@@ -370,7 +531,9 @@
             "consequences": {
               "completeStorylet": "theo-encontro",
               "affinityDelta": 1,
-              "clues": ["pista:freiburg-musica-alsacia"]
+              "clues": [
+                "pista:freiburg-musica-alsacia"
+              ]
             }
           },
           {
@@ -378,7 +541,11 @@
             "pt": "Onde fica a padaria?",
             "ok": false,
             "reply": [
-              { "who": "theo", "de": "À gauche, chez Madame Roux ! Mais dis-moi si tu aimes ma chanson.", "pt": "À esquerda, na Madame Roux! Mas me diga se gostou da minha canção." }
+              {
+                "who": "theo",
+                "de": "À gauche, chez Madame Roux ! Mais dis-moi si tu aimes ma chanson.",
+                "pt": "À esquerda, na Madame Roux! Mas me diga se gostou da minha canção."
+              }
             ]
           }
         ]
@@ -480,15 +647,26 @@
     "A2": {
       "roux_oi": {
         "lines": [
-          { "who": "roux", "de": "Henri m’a dit que vous passiez sur la place !", "pt": "O Henri me disse que você estava passando pela praça!", "if": "henri:conhecido" },
-          { "who": "roux", "de": "Bonjour ! Vous désirez ?", "pt": "Bom dia! O que deseja?" }
+          {
+            "who": "roux",
+            "de": "Henri m’a dit que vous passiez sur la place !",
+            "pt": "O Henri me disse que você estava passando pela praça!",
+            "if": "henri:conhecido"
+          },
+          {
+            "who": "roux",
+            "de": "Bonjour ! Vous désirez ?",
+            "pt": "Bom dia! O que deseja?"
+          }
         ],
         "choices": [
           {
             "de": "Un croissant, s’il vous plaît.",
             "pt": "Um croissant, por favor.",
             "ok": true,
-            "producoes": ["Je voudrais un croissant."],
+            "producoes": [
+              "Je voudrais un croissant."
+            ],
             "next": "roux_pago"
           },
           {
@@ -497,7 +675,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "roux", "de": "Bien sûr ! Sa librairie est juste devant la Maison Kammerzell, à gauche.", "pt": "Claro! A livraria dele fica bem em frente à Maison Kammerzell, à esquerda." }
+              {
+                "who": "roux",
+                "de": "Bien sûr ! Sa librairie est juste devant la Maison Kammerzell, à gauche.",
+                "pt": "Claro! A livraria dele fica bem em frente à Maison Kammerzell, à esquerda."
+              }
             ]
           },
           {
@@ -505,14 +687,22 @@
             "pt": "Onde fica a estação?",
             "ok": false,
             "reply": [
-              { "who": "roux", "de": "La gare ? Derrière vous ! Mais ici, c’est une boulangerie.", "pt": "A estação? Atrás do senhor! Mas aqui é uma padaria." }
+              {
+                "who": "roux",
+                "de": "La gare ? Derrière vous ! Mais ici, c’est une boulangerie.",
+                "pt": "A estação? Atrás do senhor! Mas aqui é uma padaria."
+              }
             ]
           }
         ]
       },
       "roux_pago": {
         "lines": [
-          { "who": "roux", "de": "Voilà. Ça fait un euro vingt.", "pt": "Aqui está. Dá um euro e vinte." }
+          {
+            "who": "roux",
+            "de": "Voilà. Ça fait un euro vingt.",
+            "pt": "Aqui está. Dá um euro e vinte."
+          }
         ],
         "choices": [
           {
@@ -532,27 +722,52 @@
           }
         ]
       },
-      "henri_oi": {
+      "henri_weber_oi": {
         "lines": [
-          { "who": "henri", "de": "Bonjour ! Herr Weber de Fribourg m’a écrit au sujet d’un livre ancien. C’est bien vous ?", "pt": "Bom dia! O Herr Weber de Freiburg me escreveu sobre um livro antigo. É você mesmo?", "if": "pista:strasbourg-livro" },
-          { "who": "henri", "de": "Bonjour ! Je suis Henri, bouquiniste devant la Maison Kammerzell.", "pt": "Bom dia! Eu sou Henri, livreiro em frente à Maison Kammerzell.", "if": "!pista:strasbourg-livro" },
-          { "who": "henri", "de": "Qu’est-ce qui vous amène aujourd’hui ?", "pt": "O que traz você aqui hoje?" }
+          {
+            "who": "henri",
+            "de": "Bonjour ! Herr Weber de Fribourg m’a écrit au sujet d’un livre ancien. C’est bien vous ?",
+            "pt": "Bom dia! O Herr Weber de Freiburg me escreveu sobre um livro antigo. É você mesmo?",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Bonjour ! Je suis Henri, bouquiniste devant la Maison Kammerzell.",
+            "pt": "Bom dia! Eu sou Henri, livreiro em frente à Maison Kammerzell.",
+            "if": "!pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Qu’est-ce qui vous amène aujourd’hui ?",
+            "pt": "O que traz você aqui hoje?"
+          }
         ],
         "choices": [
           {
             "de": "Bonjour monsieur Henri, je cherche un livre sur l’Alsace, s’il vous plaît.",
             "pt": "Bom dia senhor Henri, procuro um livro sobre a Alsácia, por favor.",
             "ok": true,
-            "producoes": ["Je voudrais voir ce livre rare.", "Pourriez-vous me montrer le livre ?"],
-            "set": ["henri:cortes", "henri:conhecido"],
+            "producoes": [
+              "Je voudrais voir ce livre rare.",
+              "Pourriez-vous me montrer le livre ?"
+            ],
+            "set": [
+              "henri:cortes",
+              "henri:conhecido"
+            ],
             "next": "henri_livro"
           },
           {
             "de": "Donnez-moi le livre, je suis pressé.",
             "pt": "Me dê o livro, estou com pressa.",
             "ok": true,
-            "producoes": ["Je veux le livre maintenant."],
-            "set": ["henri:direto", "henri:conhecido"],
+            "producoes": [
+              "Je veux le livre maintenant."
+            ],
+            "set": [
+              "henri:direto",
+              "henri:conhecido"
+            ],
             "next": "henri_livro"
           },
           {
@@ -561,9 +776,15 @@
             "ok": true,
             "info": true,
             "skill": "avaliar",
-            "reward": { "jobXp": 10 },
+            "reward": {
+              "jobXp": 10
+            },
             "reply": [
-              { "who": "henri", "de": "Entre dix et quarante euros, selon la reliure et l’année.", "pt": "Entre dez e quarenta euros, conforme a encadernação e o ano." }
+              {
+                "who": "henri",
+                "de": "Entre dix et quarante euros, selon la reliure et l’année.",
+                "pt": "Entre dez e quarenta euros, conforme a encadernação e o ano."
+              }
             ]
           },
           {
@@ -571,17 +792,41 @@
             "pt": "Estou procurando a plataforma do trem.",
             "ok": false,
             "reply": [
-              { "who": "henri", "de": "La gare est à l’ouest ! Ici on parle de livres. Vous cherchez un titre précis ?", "pt": "A estação fica a oeste! Aqui falamos de livros. Você procura algum título específico?" }
+              {
+                "who": "henri",
+                "de": "La gare est à l’ouest ! Ici on parle de livres. Vous cherchez un titre précis ?",
+                "pt": "A estação fica a oeste! Aqui falamos de livros. Você procura algum título específico?"
+              }
             ]
           }
         ]
       },
       "henri_livro": {
         "lines": [
-          { "who": "henri", "de": "Votre politesse fait plaisir à entendre !", "pt": "Sua educação dá gosto de ouvir!", "if": "henri:cortes" },
-          { "who": "henri", "de": "On prend le temps ici à Strasbourg — un « bonjour » ouvre bien des portes.", "pt": "A gente vai com calma aqui em Strasbourg — um «bonjour» abre muitas portas.", "if": "!henri:cortes" },
-          { "who": "henri", "de": "J’ai gardé le livre de Herr Weber et une lettre pour son retour à Fribourg.", "pt": "Guardei o livro do Herr Weber e uma carta para o retorno a Freiburg.", "if": "pista:strasbourg-livro" },
-          { "who": "henri", "de": "Si vous rentrez à Fribourg, pouvez-vous déposer ce message sur la Münsterplatz ?", "pt": "Se você voltar para Freiburg, pode entregar este recado na Münsterplatz?", "if": "!pista:strasbourg-livro" }
+          {
+            "who": "henri",
+            "de": "Votre politesse fait plaisir à entendre !",
+            "pt": "Sua educação dá gosto de ouvir!",
+            "if": "henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "On prend le temps ici à Strasbourg — un « bonjour » ouvre bien des portes.",
+            "pt": "A gente vai com calma aqui em Strasbourg — um «bonjour» abre muitas portas.",
+            "if": "!henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "J’ai gardé le livre de Herr Weber et une lettre pour son retour à Fribourg.",
+            "pt": "Guardei o livro do Herr Weber e uma carta para o retorno a Freiburg.",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Si vous rentrez à Fribourg, pouvez-vous déposer ce message sur la Münsterplatz ?",
+            "pt": "Se você voltar para Freiburg, pode entregar este recado na Münsterplatz?",
+            "if": "!pista:strasbourg-livro"
+          }
         ],
         "choices": [
           {
@@ -593,7 +838,8 @@
               "Merci beaucoup, je m’en charge."
             ],
             "set": [
-              "pista:freiburg-recado-henri"
+              "pista:freiburg-recado-henri",
+              "henri"
             ],
             "reward": {
               "xp": 15,
@@ -622,23 +868,43 @@
             "pt": "Quanto custa a catedral?",
             "ok": false,
             "reply": [
-              { "who": "henri", "de": "La cathédrale n’est pas à vendre ! Mais mon message est prêt pour Fribourg.", "pt": "A catedral não está à venda! Mas meu recado está pronto para Freiburg." }
+              {
+                "who": "henri",
+                "de": "La cathédrale n’est pas à vendre ! Mais mon message est prêt pour Fribourg.",
+                "pt": "A catedral não está à venda! Mas meu recado está pronto para Freiburg."
+              }
             ]
           }
         ]
       },
       "camille_oi": {
         "lines": [
-          { "who": "camille", "de": "Bonjour ! Je suis Camille, guide près de la gare.", "pt": "Bom dia! Sou Camille, guia perto da estação." },
-          { "who": "camille", "de": "Pour le livre de Herr Weber, allez voir Henri à la Maison Kammerzell, sur votre droite.", "pt": "Para o livro do Herr Weber, fale com o Henri na Maison Kammerzell, à sua direita.", "if": "pista:strasbourg-livro" },
-          { "who": "camille", "de": "Sur le plan : la cathédrale est tout droit, la boulangerie Roux est plus loin à droite, et la rivière l’Ill coule au sud.", "pt": "No mapa: a catedral é em frente, a padaria Roux fica mais adiante à direita, e o rio l’Ill corre ao sul.", "pista": true }
+          {
+            "who": "camille",
+            "de": "Bonjour ! Je suis Camille, guide près de la gare.",
+            "pt": "Bom dia! Sou Camille, guia perto da estação."
+          },
+          {
+            "who": "camille",
+            "de": "Pour le livre de Herr Weber, allez voir Henri à la Maison Kammerzell, sur votre droite.",
+            "pt": "Para o livro do Herr Weber, fale com o Henri na Maison Kammerzell, à sua direita.",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "camille",
+            "de": "Sur le plan : la cathédrale est tout droit, la boulangerie Roux est plus loin à droite, et la rivière l’Ill coule au sud.",
+            "pt": "No mapa: a catedral é em frente, a padaria Roux fica mais adiante à direita, e o rio l’Ill corre ao sul.",
+            "pista": true
+          }
         ],
         "choices": [
           {
             "de": "Merci ! Donc la boulangerie est à droite et la rivière au sud.",
             "pt": "Obrigado! Então a padaria fica à direita e o rio ao sul.",
             "ok": true,
-            "set": ["camille:mapa-lido"],
+            "set": [
+              "camille:mapa-lido"
+            ],
             "next": "camille_plano"
           },
           {
@@ -647,7 +913,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "camille", "de": "Environ quatre-vingts minutes, avec des départs toute la journée.", "pt": "Cerca de oitenta minutos, com saídas o dia inteiro." }
+              {
+                "who": "camille",
+                "de": "Environ quatre-vingts minutes, avec des départs toute la journée.",
+                "pt": "Cerca de oitenta minutos, com saídas o dia inteiro."
+              }
             ]
           },
           {
@@ -655,14 +925,22 @@
             "pt": "Então o rio fica atrás da catedral, ao norte?",
             "ok": false,
             "reply": [
-              { "who": "camille", "de": "Regardez bien le panneau : l’Ill passe au sud, derrière les maisons.", "pt": "Olhe bem a placa: o l’Ill passa ao sul, atrás das casas." }
+              {
+                "who": "camille",
+                "de": "Regardez bien le panneau : l’Ill passe au sud, derrière les maisons.",
+                "pt": "Olhe bem a placa: o l’Ill passa ao sul, atrás das casas."
+              }
             ]
           }
         ]
       },
       "camille_plano": {
         "lines": [
-          { "who": "camille", "de": "Exactement ! Quand vous voudrez rentrer à Fribourg, passez simplement par la gare.", "pt": "Exatamente! Quando quiser voltar para Freiburg, passe simplesmente pela estação." }
+          {
+            "who": "camille",
+            "de": "Exactement ! Quand vous voudrez rentrer à Fribourg, passez simplement par la gare.",
+            "pt": "Exatamente! Quando quiser voltar para Freiburg, passe simplesmente pela estação."
+          }
         ],
         "choices": [
           {
@@ -691,7 +969,11 @@
             "pt": "Precisa de um nível especial para pegar o trem?",
             "ok": false,
             "reply": [
-              { "who": "camille", "de": "Pas du tout ! Le train est ouvert à tout le monde, il suffit du billet.", "pt": "De jeito nenhum! O trem é aberto a todos, basta o bilhete." }
+              {
+                "who": "camille",
+                "de": "Pas du tout ! Le train est ouvert à tout le monde, il suffit du billet.",
+                "pt": "De jeito nenhum! O trem é aberto a todos, basta o bilhete."
+              }
             ]
           }
         ]
@@ -699,26 +981,52 @@
       "theo_oi": {
         "rewardOnly": true,
         "lines": [
-          { "who": "theo", "de": "Bonjour ! Je joue de l’accordéon ici, au bord de la rivière l’Ill.", "pt": "Bom dia! Eu toco acordeão aqui, à beira do rio l’Ill." },
-          { "who": "theo", "de": "Vous préférez écouter une valse calme ou un air joyeux d’Alsace ?", "pt": "Você prefere ouvir uma valsa calma ou uma melodia alegre da Alsácia?" }
+          {
+            "who": "theo",
+            "de": "Bonjour ! Je joue de l’accordéon ici, au bord de la rivière l’Ill.",
+            "pt": "Bom dia! Eu toco acordeão aqui, à beira do rio l’Ill."
+          },
+          {
+            "who": "theo",
+            "de": "Vous préférez écouter une valse calme ou un air joyeux d’Alsace ?",
+            "pt": "Você prefere ouvir uma valsa calma ou uma melodia alegre da Alsácia?"
+          }
         ],
         "choices": [
           {
             "de": "Une valse calme me ferait très plaisir.",
             "pt": "Uma valsa calma me deixaria muito feliz.",
             "ok": true,
-            "producoes": ["Je voudrais une chanson douce.", "Jouez une mélodie tranquille, s’il vous plaît."],
-            "set": ["theo:estilo-valsa"],
-            "consequences": { "unsetFlags": ["theo:estilo-alegre"] },
+            "producoes": [
+              "Je voudrais une chanson douce.",
+              "Jouez une mélodie tranquille, s’il vous plaît."
+            ],
+            "set": [
+              "theo:estilo-valsa"
+            ],
+            "consequences": {
+              "unsetFlags": [
+                "theo:estilo-alegre"
+              ]
+            },
             "next": "theo_bis"
           },
           {
             "de": "Un air joyeux, s’il vous plaît !",
             "pt": "Uma melodia alegre, por favor!",
             "ok": true,
-            "producoes": ["Je préfère une chanson rythmée.", "Jouez quelque chose de gai."],
-            "set": ["theo:estilo-alegre"],
-            "consequences": { "unsetFlags": ["theo:estilo-valsa"] },
+            "producoes": [
+              "Je préfère une chanson rythmée.",
+              "Jouez quelque chose de gai."
+            ],
+            "set": [
+              "theo:estilo-alegre"
+            ],
+            "consequences": {
+              "unsetFlags": [
+                "theo:estilo-valsa"
+              ]
+            },
             "next": "theo_bis"
           },
           {
@@ -727,7 +1035,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "theo", "de": "Presque ! Quand le soleil brille sur le quai, la musique porte loin.", "pt": "Quase! Quando o sol brilha no cais, a música vai longe." }
+              {
+                "who": "theo",
+                "de": "Presque ! Quand le soleil brille sur le quai, la musique porte loin.",
+                "pt": "Quase! Quando o sol brilha no cais, a música vai longe."
+              }
             ]
           },
           {
@@ -735,7 +1047,11 @@
             "pt": "Você vende livros raros?",
             "ok": false,
             "reply": [
-              { "who": "theo", "de": "Non, ça c’est Henri devant la Maison Kammerzell ! Moi je joue de la musique : valse ou air joyeux ?", "pt": "Não, isso é o Henri em frente à Maison Kammerzell! Eu toco música: valsa ou melodia alegre?" }
+              {
+                "who": "theo",
+                "de": "Non, ça c’est Henri devant la Maison Kammerzell ! Moi je joue de la musique : valse ou air joyeux ?",
+                "pt": "Não, isso é o Henri em frente à Maison Kammerzell! Eu toco música: valsa ou melodia alegre?"
+              }
             ]
           }
         ]
@@ -743,9 +1059,23 @@
       "theo_bis": {
         "rewardOnly": true,
         "lines": [
-          { "who": "theo", "de": "Cette valse lente rappelle le courant tranquille de l’Ill.", "pt": "Esta valsa lenta lembra a correnteza tranquila do l’Ill.", "if": "theo:estilo-valsa" },
-          { "who": "theo", "de": "Cet air joyeux réveille tout le quartier jusqu’à la cathédrale !", "pt": "Essa melodia alegre acorda o bairro inteiro até a catedral!", "if": "theo:estilo-alegre" },
-          { "who": "theo", "de": "Alors, qu’en pensez-vous ?", "pt": "E então, o que achou?" }
+          {
+            "who": "theo",
+            "de": "Cette valse lente rappelle le courant tranquille de l’Ill.",
+            "pt": "Esta valsa lenta lembra a correnteza tranquila do l’Ill.",
+            "if": "theo:estilo-valsa"
+          },
+          {
+            "who": "theo",
+            "de": "Cet air joyeux réveille tout le quartier jusqu’à la cathédrale !",
+            "pt": "Essa melodia alegre acorda o bairro inteiro até a catedral!",
+            "if": "theo:estilo-alegre"
+          },
+          {
+            "who": "theo",
+            "de": "Alors, qu’en pensez-vous ?",
+            "pt": "E então, o que achou?"
+          }
         ],
         "choices": [
           {
@@ -773,7 +1103,9 @@
             "consequences": {
               "completeStorylet": "theo-encontro",
               "affinityDelta": 1,
-              "clues": ["pista:freiburg-musica-alsacia"]
+              "clues": [
+                "pista:freiburg-musica-alsacia"
+              ]
             }
           },
           {
@@ -781,7 +1113,11 @@
             "pt": "Dá um euro e vinte?",
             "ok": false,
             "reply": [
-              { "who": "theo", "de": "Haha, le prix d’un croissant ! Non, ma musique est offerte aux voyageurs curieux.", "pt": "Haha, o preço de um croissant! Não, minha música é presente para viajantes curiosos." }
+              {
+                "who": "theo",
+                "de": "Haha, le prix d’un croissant ! Non, ma musique est offerte aux voyageurs curieux.",
+                "pt": "Haha, o preço de um croissant! Não, minha música é presente para viajantes curiosos."
+              }
             ]
           }
         ]
@@ -883,15 +1219,26 @@
     "B1": {
       "roux_oi": {
         "lines": [
-          { "who": "roux", "de": "Tiens, Henri m’a parlé d’un visiteur venu de Fribourg !", "pt": "Olha só, o Henri me falou de um visitante vindo de Freiburg!", "if": "henri:conhecido" },
-          { "who": "roux", "de": "Bonjour ! Les croissants sortent du four, mais il ne reste plus de pains au chocolat.", "pt": "Bom dia! Os croissants estão saindo do forno, mas não sobrou pain au chocolat." }
+          {
+            "who": "roux",
+            "de": "Tiens, Henri m’a parlé d’un visiteur venu de Fribourg !",
+            "pt": "Olha só, o Henri me falou de um visitante vindo de Freiburg!",
+            "if": "henri:conhecido"
+          },
+          {
+            "who": "roux",
+            "de": "Bonjour ! Les croissants sortent du four, mais il ne reste plus de pains au chocolat.",
+            "pt": "Bom dia! Os croissants estão saindo do forno, mas não sobrou pain au chocolat."
+          }
         ],
         "choices": [
           {
             "de": "Alors je prends un croissant.",
             "pt": "Então levo um croissant.",
             "ok": true,
-            "producoes": ["Je voudrais un croissant."],
+            "producoes": [
+              "Je voudrais un croissant."
+            ],
             "next": "roux_pago"
           },
           {
@@ -900,7 +1247,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "roux", "de": "Passez chez Henri devant la Maison Kammerzell, puis écoutez Théo au bord de l’Ill.", "pt": "Passe no Henri em frente à Maison Kammerzell e depois ouça o Théo na beira do l’Ill." }
+              {
+                "who": "roux",
+                "de": "Passez chez Henri devant la Maison Kammerzell, puis écoutez Théo au bord de l’Ill.",
+                "pt": "Passe no Henri em frente à Maison Kammerzell e depois ouça o Théo na beira do l’Ill."
+              }
             ]
           },
           {
@@ -908,14 +1259,22 @@
             "pt": "Um pain au chocolat, por favor.",
             "ok": false,
             "reply": [
-              { "who": "roux", "de": "Je viens de vous dire qu’il n’y en a plus !", "pt": "Acabei de dizer que não tem mais!" }
+              {
+                "who": "roux",
+                "de": "Je viens de vous dire qu’il n’y en a plus !",
+                "pt": "Acabei de dizer que não tem mais!"
+              }
             ]
           }
         ]
       },
       "roux_pago": {
         "lines": [
-          { "who": "roux", "de": "Un euro vingt. Vous venez d’arriver ?", "pt": "Um euro e vinte. Acabou de chegar?" }
+          {
+            "who": "roux",
+            "de": "Un euro vingt. Vous venez d’arriver ?",
+            "pt": "Um euro e vinte. Acabou de chegar?"
+          }
         ],
         "choices": [
           {
@@ -935,27 +1294,52 @@
           }
         ]
       },
-      "henri_oi": {
+      "henri_weber_oi": {
         "lines": [
-          { "who": "henri", "de": "Ah ! Vous arrivez de Fribourg avec la commande de Herr Weber ? J’ai mis le volume rare de côté pour vous.", "pt": "Ah! Você chega de Freiburg com a encomenda do Herr Weber? Deixei o volume raro separado para você.", "if": "pista:strasbourg-livro" },
-          { "who": "henri", "de": "Bonjour ! Je tiens cet étal de bouquiniste au pied de la Maison Kammerzell depuis vingt ans.", "pt": "Bom dia! Cuido desta banca de sebo ao pé da Maison Kammerzell há vinte anos.", "if": "!pista:strasbourg-livro" },
-          { "who": "henri", "de": "Dites-moi ce que vous recherchez, et nous verrons ce que mes caisses renferment.", "pt": "Diga-me o que procura e veremos o que minhas caixas guardam." }
+          {
+            "who": "henri",
+            "de": "Ah ! Vous arrivez de Fribourg avec la commande de Herr Weber ? J’ai mis le volume rare de côté pour vous.",
+            "pt": "Ah! Você chega de Freiburg com a encomenda do Herr Weber? Deixei o volume raro separado para você.",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Bonjour ! Je tiens cet étal de bouquiniste au pied de la Maison Kammerzell depuis vingt ans.",
+            "pt": "Bom dia! Cuido desta banca de sebo ao pé da Maison Kammerzell há vinte anos.",
+            "if": "!pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Dites-moi ce que vous recherchez, et nous verrons ce que mes caisses renferment.",
+            "pt": "Diga-me o que procura e veremos o que minhas caixas guardam."
+          }
         ],
         "choices": [
           {
             "de": "Bonjour monsieur Henri, auriez-vous l’ouvrage ancien sur l’Alsace, s’il vous plaît ?",
             "pt": "Bom dia senhor Henri, teria a obra antiga sobre a Alsácia, por favor?",
             "ok": true,
-            "producoes": ["Je cherche le livre ancien dont on m’a parlé.", "Pourrais-je consulter votre édition rare ?"],
-            "set": ["henri:cortes", "henri:conhecido"],
+            "producoes": [
+              "Je cherche le livre ancien dont on m’a parlé.",
+              "Pourrais-je consulter votre édition rare ?"
+            ],
+            "set": [
+              "henri:cortes",
+              "henri:conhecido"
+            ],
             "next": "henri_livro"
           },
           {
             "de": "Montrez-moi tout de suite ce que vous avez de plus rare.",
             "pt": "Mostre-me logo o que o senhor tem de mais raro.",
             "ok": true,
-            "producoes": ["Je veux voir vos livres tout de suite."],
-            "set": ["henri:direto", "henri:conhecido"],
+            "producoes": [
+              "Je veux voir vos livres tout de suite."
+            ],
+            "set": [
+              "henri:direto",
+              "henri:conhecido"
+            ],
             "next": "henri_livro"
           },
           {
@@ -964,9 +1348,15 @@
             "ok": true,
             "info": true,
             "skill": "avaliar",
-            "reward": { "jobXp": 10 },
+            "reward": {
+              "jobXp": 10
+            },
             "reply": [
-              { "who": "henri", "de": "Au grain du papier, à la couture du dos et aux notes manuscrites dans les marges.", "pt": "Pela textura do papel, pela costura da lombada e pelas anotações à mão nas margens." }
+              {
+                "who": "henri",
+                "de": "Au grain du papier, à la couture du dos et aux notes manuscrites dans les marges.",
+                "pt": "Pela textura do papel, pela costura da lombada e pelas anotações à mão nas margens."
+              }
             ]
           },
           {
@@ -974,17 +1364,41 @@
             "pt": "Gostaria de reservar uma mesa no restaurante.",
             "ok": false,
             "reply": [
-              { "who": "henri", "de": "Le restaurant est à l’intérieur de la Maison Kammerzell ; dehors, c’est ma librairie ! Que cherchez-vous à lire ?", "pt": "O restaurante fica dentro da Maison Kammerzell; aqui fora é a minha livraria! O que procura para ler?" }
+              {
+                "who": "henri",
+                "de": "Le restaurant est à l’intérieur de la Maison Kammerzell ; dehors, c’est ma librairie ! Que cherchez-vous à lire ?",
+                "pt": "O restaurante fica dentro da Maison Kammerzell; aqui fora é a minha livraria! O que procura para ler?"
+              }
             ]
           }
         ]
       },
       "henri_livro": {
         "lines": [
-          { "who": "henri", "de": "Quelle courtoisie ! On voit que vous aimez vraiment les livres et les belles rencontres.", "pt": "Quanta cortesia! Dá para ver que você gosta de verdade de livros e de bons encontros.", "if": "henri:cortes" },
-          { "who": "henri", "de": "Vous allez droit au but — un petit mot aimable rend toujours la conversation plus chaleureuse ici.", "pt": "Você vai direto ao ponto — uma palavra gentil sempre deixa a conversa mais acolhedora por aqui.", "if": "!henri:cortes" },
-          { "who": "henri", "de": "Tenez : le livre commandé par Herr Weber, accompagné d’un billet cacheté à lui remettre à Fribourg.", "pt": "Aqui está: o livro encomendado pelo Herr Weber, junto com um bilhete lacrado para entregar a ele em Freiburg.", "if": "pista:strasbourg-livro" },
-          { "who": "henri", "de": "Permettez-moi de vous confier un message pour mon confrère Herr Weber, à Fribourg : il adore les récits du Rhin.", "pt": "Permita-me confiar a você um recado para meu colega Herr Weber, em Freiburg: ele adora histórias do Reno.", "if": "!pista:strasbourg-livro" }
+          {
+            "who": "henri",
+            "de": "Quelle courtoisie ! On voit que vous aimez vraiment les livres et les belles rencontres.",
+            "pt": "Quanta cortesia! Dá para ver que você gosta de verdade de livros e de bons encontros.",
+            "if": "henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "Vous allez droit au but — un petit mot aimable rend toujours la conversation plus chaleureuse ici.",
+            "pt": "Você vai direto ao ponto — uma palavra gentil sempre deixa a conversa mais acolhedora por aqui.",
+            "if": "!henri:cortes"
+          },
+          {
+            "who": "henri",
+            "de": "Tenez : le livre commandé par Herr Weber, accompagné d’un billet cacheté à lui remettre à Fribourg.",
+            "pt": "Aqui está: o livro encomendado pelo Herr Weber, junto com um bilhete lacrado para entregar a ele em Freiburg.",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "henri",
+            "de": "Permettez-moi de vous confier un message pour mon confrère Herr Weber, à Fribourg : il adore les récits du Rhin.",
+            "pt": "Permita-me confiar a você um recado para meu colega Herr Weber, em Freiburg: ele adora histórias do Reno.",
+            "if": "!pista:strasbourg-livro"
+          }
         ],
         "choices": [
           {
@@ -996,7 +1410,8 @@
               "Merci beaucoup, je m’en occupe avec soin."
             ],
             "set": [
-              "pista:freiburg-recado-henri"
+              "pista:freiburg-recado-henri",
+              "henri"
             ],
             "reward": {
               "xp": 15,
@@ -1025,23 +1440,43 @@
             "pt": "Não posso voltar sem diploma de francês.",
             "ok": false,
             "reply": [
-              { "who": "henri", "de": "Mais voyons ! Le train entre Strasbourg et Fribourg n’exige aucun diplôme, juste votre curiosité.", "pt": "Que isso! O trem entre Strasbourg e Freiburg não exige diploma algum, apenas sua curiosidade." }
+              {
+                "who": "henri",
+                "de": "Mais voyons ! Le train entre Strasbourg et Fribourg n’exige aucun diplôme, juste votre curiosité.",
+                "pt": "Que isso! O trem entre Strasbourg e Freiburg não exige diploma algum, apenas sua curiosidade."
+              }
             ]
           }
         ]
       },
       "camille_oi": {
         "lines": [
-          { "who": "camille", "de": "Bonjour ! Je renseigne les voyageurs qui débarquent de la gare.", "pt": "Bom dia! Eu oriento os viajantes que desembarcam na estação." },
-          { "who": "camille", "de": "Si vous venez pour la piste de Herr Weber, Henri vous attend devant la Maison Kammerzell, sur le côté sud de la place.", "pt": "Se você veio pela pista do Herr Weber, o Henri espera você em frente à Maison Kammerzell, no lado sul da praça.", "if": "pista:strasbourg-livro" },
-          { "who": "camille", "de": "Sur le panneau d’orientation : face à vous se dresse la cathédrale ; sur la droite s’alignent la Maison Kammerzell puis la boulangerie Roux ; plus au sud longe le quai de l’Ill.", "pt": "Na placa de orientação: à sua frente ergue-se a catedral; à direita alinham-se a Maison Kammerzell e depois a padaria Roux; mais ao sul estende-se o cais do l’Ill.", "pista": true }
+          {
+            "who": "camille",
+            "de": "Bonjour ! Je renseigne les voyageurs qui débarquent de la gare.",
+            "pt": "Bom dia! Eu oriento os viajantes que desembarcam na estação."
+          },
+          {
+            "who": "camille",
+            "de": "Si vous venez pour la piste de Herr Weber, Henri vous attend devant la Maison Kammerzell, sur le côté sud de la place.",
+            "pt": "Se você veio pela pista do Herr Weber, o Henri espera você em frente à Maison Kammerzell, no lado sul da praça.",
+            "if": "pista:strasbourg-livro"
+          },
+          {
+            "who": "camille",
+            "de": "Sur le panneau d’orientation : face à vous se dresse la cathédrale ; sur la droite s’alignent la Maison Kammerzell puis la boulangerie Roux ; plus au sud longe le quai de l’Ill.",
+            "pt": "Na placa de orientação: à sua frente ergue-se a catedral; à direita alinham-se a Maison Kammerzell e depois a padaria Roux; mais ao sul estende-se o cais do l’Ill.",
+            "pista": true
+          }
         ],
         "choices": [
           {
             "de": "J’ai bien repéré l’itinéraire : la cathédrale en face, puis Kammerzell et le quai au sud.",
             "pt": "Identifiquei bem o trajeto: a catedral em frente, depois Kammerzell e o cais ao sul.",
             "ok": true,
-            "set": ["camille:mapa-lido"],
+            "set": [
+              "camille:mapa-lido"
+            ],
             "next": "camille_plano"
           },
           {
@@ -1050,7 +1485,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "camille", "de": "Oui, le train relie les deux rives du Rhin en quatre-vingts minutes, dans les deux sens.", "pt": "Sim, o trem liga as duas margens do Reno em oitenta minutos, nos dois sentidos." }
+              {
+                "who": "camille",
+                "de": "Oui, le train relie les deux rives du Rhin en quatre-vingts minutes, dans les deux sens.",
+                "pt": "Sim, o trem liga as duas margens do Reno em oitenta minutos, nos dois sentidos."
+              }
             ]
           },
           {
@@ -1058,14 +1497,22 @@
             "pt": "Então a padaria fica a oeste, atrás da estação?",
             "ok": false,
             "reply": [
-              { "who": "camille", "de": "Pas tout à fait : la gare est à l’ouest, tandis que la boulangerie Roux est au sud-est, après la Maison Kammerzell.", "pt": "Não exatamente: a estação fica a oeste, enquanto a padaria Roux fica a sudeste, depois da Maison Kammerzell." }
+              {
+                "who": "camille",
+                "de": "Pas tout à fait : la gare est à l’ouest, tandis que la boulangerie Roux est au sud-est, après la Maison Kammerzell.",
+                "pt": "Não exatamente: a estação fica a oeste, enquanto a padaria Roux fica a sudeste, depois da Maison Kammerzell."
+              }
             ]
           }
         ]
       },
       "camille_plano": {
         "lines": [
-          { "who": "camille", "de": "Vous vous repérez déjà comme un habitué ! N’hésitez pas à revenir à la gare quand vous souhaiterez regagner Fribourg.", "pt": "Você já se orienta como um morador local! Volte à estação quando quiser retornar a Freiburg." }
+          {
+            "who": "camille",
+            "de": "Vous vous repérez déjà comme un habitué ! N’hésitez pas à revenir à la gare quand vous souhaiterez regagner Fribourg.",
+            "pt": "Você já se orienta como um morador local! Volte à estação quando quiser retornar a Freiburg."
+          }
         ],
         "choices": [
           {
@@ -1094,7 +1541,11 @@
             "pt": "A estação fecha se a gente cometer erros de francês?",
             "ok": false,
             "reply": [
-              { "who": "camille", "de": "Jamais de la vie ! On voyage librement quel que soit son niveau.", "pt": "Jamais! A gente viaja livremente em qualquer nível." }
+              {
+                "who": "camille",
+                "de": "Jamais de la vie ! On voyage librement quel que soit son niveau.",
+                "pt": "Jamais! A gente viaja livremente em qualquer nível."
+              }
             ]
           }
         ]
@@ -1102,26 +1553,52 @@
       "theo_oi": {
         "rewardOnly": true,
         "lines": [
-          { "who": "theo", "de": "Bonjour ! Je m’installe souvent près du quai de l’Ill avec mon accordéon pour faire vivre les airs d’Alsace.", "pt": "Bom dia! Costumo me instalar perto do cais do l’Ill com meu acordeão para manter vivas as melodias da Alsácia." },
-          { "who": "theo", "de": "Si je vous dédie un morceau, vous penchez plutôt pour une valse mélancolique ou pour une chanson populaire pleine d’entrain ?", "pt": "Se eu dedicar uma peça a você, prefere uma valsa melancólica ou uma canção popular cheia de animação?" }
+          {
+            "who": "theo",
+            "de": "Bonjour ! Je m’installe souvent près du quai de l’Ill avec mon accordéon pour faire vivre les airs d’Alsace.",
+            "pt": "Bom dia! Costumo me instalar perto do cais do l’Ill com meu acordeão para manter vivas as melodias da Alsácia."
+          },
+          {
+            "who": "theo",
+            "de": "Si je vous dédie un morceau, vous penchez plutôt pour une valse mélancolique ou pour une chanson populaire pleine d’entrain ?",
+            "pt": "Se eu dedicar uma peça a você, prefere uma valsa melancólica ou uma canção popular cheia de animação?"
+          }
         ],
         "choices": [
           {
             "de": "Une valse mélancolique ira très bien avec la rivière.",
             "pt": "Uma valsa melancólica vai combinar muito bem com o rio.",
             "ok": true,
-            "producoes": ["Je préférerais une mélodie douce.", "Une valse calme me plairait beaucoup."],
-            "set": ["theo:estilo-valsa"],
-            "consequences": { "unsetFlags": ["theo:estilo-alegre"] },
+            "producoes": [
+              "Je préférerais une mélodie douce.",
+              "Une valse calme me plairait beaucoup."
+            ],
+            "set": [
+              "theo:estilo-valsa"
+            ],
+            "consequences": {
+              "unsetFlags": [
+                "theo:estilo-alegre"
+              ]
+            },
             "next": "theo_bis"
           },
           {
             "de": "Allons-y pour la chanson populaire pleine d’entrain !",
             "pt": "Vamos de canção popular cheia de animação!",
             "ok": true,
-            "producoes": ["J’aimerais un air rythmé et joyeux.", "Jouez une chanson entraînante."],
-            "set": ["theo:estilo-alegre"],
-            "consequences": { "unsetFlags": ["theo:estilo-valsa"] },
+            "producoes": [
+              "J’aimerais un air rythmé et joyeux.",
+              "Jouez une chanson entraînante."
+            ],
+            "set": [
+              "theo:estilo-alegre"
+            ],
+            "consequences": {
+              "unsetFlags": [
+                "theo:estilo-valsa"
+              ]
+            },
             "next": "theo_bis"
           },
           {
@@ -1130,7 +1607,11 @@
             "ok": true,
             "info": true,
             "reply": [
-              { "who": "theo", "de": "Elles mêlent des danses de village et des chansons de bateliers qui naviguaient entre le Rhin et l’Ill.", "pt": "Elas misturam danças de vilarejo e canções de barqueiros que navegavam entre o Reno e o l’Ill." }
+              {
+                "who": "theo",
+                "de": "Elles mêlent des danses de village et des chansons de bateliers qui naviguaient entre le Rhin et l’Ill.",
+                "pt": "Elas misturam danças de vilarejo e canções de barqueiros que navegavam entre o Reno e o l’Ill."
+              }
             ]
           },
           {
@@ -1138,7 +1619,11 @@
             "pt": "Você conserta barquinhos de madeira?",
             "ok": false,
             "reply": [
-              { "who": "theo", "de": "Ah, ça ressemble plutôt au Bächle de Fribourg ! Ici, je manie l’accordéon : valse douce ou chanson pleine d’entrain ?", "pt": "Ah, isso parece mais o Bächle de Freiburg! Aqui eu toco acordeão: valsa suave ou canção animada?" }
+              {
+                "who": "theo",
+                "de": "Ah, ça ressemble plutôt au Bächle de Fribourg ! Ici, je manie l’accordéon : valse douce ou chanson pleine d’entrain ?",
+                "pt": "Ah, isso parece mais o Bächle de Freiburg! Aqui eu toco acordeão: valsa suave ou canção animada?"
+              }
             ]
           }
         ]
@@ -1146,9 +1631,23 @@
       "theo_bis": {
         "rewardOnly": true,
         "lines": [
-          { "who": "theo", "de": "Vous voyez comme cette valse ralentit le rythme de toute la place ?", "pt": "Viu como essa valsa desacelera o ritmo de toda a praça?", "if": "theo:estilo-valsa" },
-          { "who": "theo", "de": "Avec un tempo pareil, même les passants près de la cathédrale battent la mesure !", "pt": "Com um andamento desses, até os passantes perto da catedral marcam o compasso!", "if": "theo:estilo-alegre" },
-          { "who": "theo", "de": "Ce morceau vous a plu ?", "pt": "Gostou desta peça?" }
+          {
+            "who": "theo",
+            "de": "Vous voyez comme cette valse ralentit le rythme de toute la place ?",
+            "pt": "Viu como essa valsa desacelera o ritmo de toda a praça?",
+            "if": "theo:estilo-valsa"
+          },
+          {
+            "who": "theo",
+            "de": "Avec un tempo pareil, même les passants près de la cathédrale battent la mesure !",
+            "pt": "Com um andamento desses, até os passantes perto da catedral marcam o compasso!",
+            "if": "theo:estilo-alegre"
+          },
+          {
+            "who": "theo",
+            "de": "Ce morceau vous a plu ?",
+            "pt": "Gostou desta peça?"
+          }
         ],
         "choices": [
           {
@@ -1176,7 +1675,9 @@
             "consequences": {
               "completeStorylet": "theo-encontro",
               "affinityDelta": 1,
-              "clues": ["pista:freiburg-musica-alsacia"]
+              "clues": [
+                "pista:freiburg-musica-alsacia"
+              ]
             }
           },
           {
@@ -1184,7 +1685,11 @@
             "pt": "Preciso pagar ingresso de concerto?",
             "ok": false,
             "reply": [
-              { "who": "theo", "de": "Aucun billet ! Un mot gentil en français vaut tous les applaudissements.", "pt": "Nenhum ingresso! Uma palavra gentil em francês vale todos os aplausos." }
+              {
+                "who": "theo",
+                "de": "Aucun billet ! Un mot gentil en français vaut tous les applaudissements.",
+                "pt": "Nenhum ingresso! Uma palavra gentil em francês vale todos os aplausos."
+              }
             ]
           }
         ]
@@ -1286,41 +1791,154 @@
   },
   "barks": {
     "A1": {
-      "wie_bitte": { "who": "roux", "de": "Pardon ? Je n’ai pas compris.", "pt": "Como? Não entendi." }
+      "wie_bitte": {
+        "who": "roux",
+        "de": "Pardon ? Je n’ai pas compris.",
+        "pt": "Como? Não entendi."
+      }
     },
     "A2": {
-      "wie_bitte": { "who": "roux", "de": "Pardon ? Pouvez-vous répéter autrement ?", "pt": "Como? Pode repetir de outro jeito?" }
+      "wie_bitte": {
+        "who": "roux",
+        "de": "Pardon ? Pouvez-vous répéter autrement ?",
+        "pt": "Como? Pode repetir de outro jeito?"
+      }
     },
     "B1": {
-      "wie_bitte": { "who": "roux", "de": "Excusez-moi, je n’ai pas saisi. Pouvez-vous reformuler ?", "pt": "Com licença, não compreendi. Pode reformular?" }
+      "wie_bitte": {
+        "who": "roux",
+        "de": "Excusez-moi, je n’ai pas saisi. Pouvez-vous reformuler ?",
+        "pt": "Com licença, não compreendi. Pode reformular?"
+      }
     }
   },
   "tuning": {
-    "A1": { "boatSpeed": 1.3, "headStart": 3, "boatVisible": null, "marker": true, "lenaWait": 3, "gloss": "sempre" },
-    "A2": { "boatSpeed": 1.7, "headStart": 6, "boatVisible": null, "marker": false, "lenaWait": 2.6, "gloss": "toque" },
-    "B1": { "boatSpeed": 2.3, "headStart": 16, "boatVisible": 7, "marker": false, "lenaWait": 2, "gloss": "ajuda" }
+    "A1": {
+      "boatSpeed": 1.3,
+      "headStart": 3,
+      "boatVisible": null,
+      "marker": true,
+      "lenaWait": 3,
+      "gloss": "sempre"
+    },
+    "A2": {
+      "boatSpeed": 1.7,
+      "headStart": 6,
+      "boatVisible": null,
+      "marker": false,
+      "lenaWait": 2.6,
+      "gloss": "toque"
+    },
+    "B1": {
+      "boatSpeed": 2.3,
+      "headStart": 16,
+      "boatVisible": 7,
+      "marker": false,
+      "lenaWait": 2,
+      "gloss": "ajuda"
+    }
   },
   "lexicon": [
-    { "de": "bonjour", "pt": "bom dia", "re": "bonjour" },
-    { "de": "le croissant", "pt": "o croissant", "re": "croissant" },
-    { "de": "merci", "pt": "obrigado", "re": "merci" },
-    { "de": "s’il vous plaît", "pt": "por favor", "re": "s.il vous pla" },
-    { "de": "la gare", "pt": "a estação", "re": "\\bgare\\b" },
-    { "de": "le livre", "pt": "o livro", "re": "\\blivres?\\b" },
-    { "de": "la cathédrale", "pt": "a catedral", "re": "cathédrale" },
-    { "de": "la musique", "pt": "a música", "re": "musique" },
-    { "de": "le train", "pt": "o trem", "re": "\\btrain\\b" },
-    { "de": "la rivière", "pt": "o rio", "re": "rivière" },
-    { "de": "combien", "pt": "quanto", "re": "combien" },
-    { "de": "à gauche", "pt": "à esquerda", "re": "à gauche" },
-    { "de": "à droite", "pt": "à direita", "re": "à droite" },
-    { "de": "tout droit", "pt": "em frente", "re": "tout droit" },
-    { "de": "la boulangerie", "pt": "a padaria", "re": "boulangerie" },
-    { "de": "la librairie", "pt": "a livraria", "re": "librairie" },
-    { "de": "le message", "pt": "o recado / a mensagem", "re": "message" },
-    { "de": "la chanson", "pt": "a canção", "re": "chansons?" },
-    { "de": "l’accordéon", "pt": "o acordeão", "re": "accordéon" },
-    { "de": "au revoir", "pt": "tchau / até logo", "re": "au revoir" }
+    {
+      "de": "bonjour",
+      "pt": "bom dia",
+      "re": "bonjour"
+    },
+    {
+      "de": "le croissant",
+      "pt": "o croissant",
+      "re": "croissant"
+    },
+    {
+      "de": "merci",
+      "pt": "obrigado",
+      "re": "merci"
+    },
+    {
+      "de": "s’il vous plaît",
+      "pt": "por favor",
+      "re": "s.il vous pla"
+    },
+    {
+      "de": "la gare",
+      "pt": "a estação",
+      "re": "\\bgare\\b"
+    },
+    {
+      "de": "le livre",
+      "pt": "o livro",
+      "re": "\\blivres?\\b"
+    },
+    {
+      "de": "la cathédrale",
+      "pt": "a catedral",
+      "re": "cathédrale"
+    },
+    {
+      "de": "la musique",
+      "pt": "a música",
+      "re": "musique"
+    },
+    {
+      "de": "le train",
+      "pt": "o trem",
+      "re": "\\btrain\\b"
+    },
+    {
+      "de": "la rivière",
+      "pt": "o rio",
+      "re": "rivière"
+    },
+    {
+      "de": "combien",
+      "pt": "quanto",
+      "re": "combien"
+    },
+    {
+      "de": "à gauche",
+      "pt": "à esquerda",
+      "re": "à gauche"
+    },
+    {
+      "de": "à droite",
+      "pt": "à direita",
+      "re": "à droite"
+    },
+    {
+      "de": "tout droit",
+      "pt": "em frente",
+      "re": "tout droit"
+    },
+    {
+      "de": "la boulangerie",
+      "pt": "a padaria",
+      "re": "boulangerie"
+    },
+    {
+      "de": "la librairie",
+      "pt": "a livraria",
+      "re": "librairie"
+    },
+    {
+      "de": "le message",
+      "pt": "o recado / a mensagem",
+      "re": "message"
+    },
+    {
+      "de": "la chanson",
+      "pt": "a canção",
+      "re": "chansons?"
+    },
+    {
+      "de": "l’accordéon",
+      "pt": "o acordeão",
+      "re": "accordéon"
+    },
+    {
+      "de": "au revoir",
+      "pt": "tchau / até logo",
+      "re": "au revoir"
+    }
   ],
   "helpers": {
     "repeat": "Encore une fois, s’il vous plaît.",
@@ -1334,29 +1952,63 @@
       "titulo": "Banca da Madame Roux",
       "modalidade": "fala-livre",
       "skill": "fala",
-      "skillsSecundarias": ["escrita", "leitura", "vocabulario"],
+      "skillsSecundarias": [
+        "escrita",
+        "leitura",
+        "vocabulario"
+      ],
       "mecanismo": "Cumprimentar, entender a oferta e fazer um pedido em francês.",
       "contexto": {
         "quest": "strasbourg-banca",
         "no": "roux_oi",
-        "nos": ["roux_pago"],
+        "nos": [
+          "roux_pago"
+        ],
         "npc": "roux",
-        "fimFlags": ["roux"],
+        "fimFlags": [
+          "roux"
+        ],
         "cena": "Na praça da catedral, diga bonjour e peça le croissant com s’il vous plaît."
       },
       "porNivel": {
-        "A1": { "suporte": "Tradução visível.", "complexidade": "Saudação e pedido simples." },
-        "A2": { "suporte": "Tradução ao tocar.", "complexidade": "Pedido e pagamento." },
-        "B1": { "suporte": "Tradução sob pedido.", "complexidade": "Adaptar pedido ao estoque." }
+        "A1": {
+          "suporte": "Tradução visível.",
+          "complexidade": "Saudação e pedido simples."
+        },
+        "A2": {
+          "suporte": "Tradução ao tocar.",
+          "complexidade": "Pedido e pagamento."
+        },
+        "B1": {
+          "suporte": "Tradução sob pedido.",
+          "complexidade": "Adaptar pedido ao estoque."
+        }
       },
       "evidencia": {
         "demonstrado": "Produção própria validada, distinguindo voz de texto.",
         "exposicao": "Escolhas guiadas e respostas com ajuda.",
         "exigeProducao": true
       },
-      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
-      "oportunidades": { "fala": 2, "escrita": 2, "leitura": 2, "vocabulario": 2 },
-      "vocabAlvo": ["bonjour", "le croissant", "merci", "s’il vous plaît"],
+      "assistPermitida": [
+        "nenhuma",
+        "glosa",
+        "repetir",
+        "devagar",
+        "escolha-guiada",
+        "painel"
+      ],
+      "oportunidades": {
+        "fala": 2,
+        "escrita": 2,
+        "leitura": 2,
+        "vocabulario": 2
+      },
+      "vocabAlvo": [
+        "bonjour",
+        "le croissant",
+        "merci",
+        "s’il vous plaît"
+      ],
       "interesse": {
         "id": "interesse:viagem-frances",
         "titulo": "Viagem de trem e padaria francesa",
@@ -1370,29 +2022,62 @@
       "titulo": "Sebo do Henri na Maison Kammerzell",
       "modalidade": "escrita-curta",
       "skill": "escrita",
-      "skillsSecundarias": ["leitura", "vocabulario"],
+      "skillsSecundarias": [
+        "leitura",
+        "vocabulario"
+      ],
       "mecanismo": "Conversar com o bouquiniste Henri sobre o livro de Herr Weber ou sobre a Alsácia usando cortesia em francês e recolher o recado de retorno para Freiburg.",
       "contexto": {
         "quest": "strasbourg-henri",
-        "no": "henri_oi",
-        "nos": ["henri_livro"],
+        "no": "henri_weber_oi",
+        "nos": [
+          "henri_livro"
+        ],
         "npc": "henri",
-        "fimFlags": ["henri"],
+        "fimFlags": [
+          "henri"
+        ],
         "cena": "Em frente à Maison Kammerzell, Henri guarda le livre raro e confia le message para Freiburg."
       },
       "porNivel": {
-        "A1": { "suporte": "Tradução visível e escolhas curtas.", "complexidade": "Pedir le livre com cortesia e agradecer." },
-        "A2": { "suporte": "Tradução ao tocar e resposta aberta.", "complexidade": "Formular pedido educado na librairie e combinar a entrega do recado." },
-        "B1": { "suporte": "Tradução sob pedido e registro formal.", "complexidade": "Conduzir a encomenda literária com cortesia e registrar o recado para Herr Weber." }
+        "A1": {
+          "suporte": "Tradução visível e escolhas curtas.",
+          "complexidade": "Pedir le livre com cortesia e agradecer."
+        },
+        "A2": {
+          "suporte": "Tradução ao tocar e resposta aberta.",
+          "complexidade": "Formular pedido educado na librairie e combinar a entrega do recado."
+        },
+        "B1": {
+          "suporte": "Tradução sob pedido e registro formal.",
+          "complexidade": "Conduzir a encomenda literária com cortesia e registrar o recado para Herr Weber."
+        }
       },
       "evidencia": {
         "demonstrado": "Produção própria validada no pedido ao bouquiniste ou na confirmação do recado sem ajuda na 1ª tentativa.",
         "exposicao": "Escolhas guiadas ou consulta de tradução durante o diálogo.",
         "exigeProducao": true
       },
-      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
-      "oportunidades": { "escrita": 2, "leitura": 2, "vocabulario": 2 },
-      "vocabAlvo": ["le livre", "la librairie", "le message", "merci", "s’il vous plaît"],
+      "assistPermitida": [
+        "nenhuma",
+        "glosa",
+        "repetir",
+        "devagar",
+        "escolha-guiada",
+        "painel"
+      ],
+      "oportunidades": {
+        "escrita": 2,
+        "leitura": 2,
+        "vocabulario": 2
+      },
+      "vocabAlvo": [
+        "le livre",
+        "la librairie",
+        "le message",
+        "merci",
+        "s’il vous plaît"
+      ],
       "interesse": {
         "id": "interesse:livros-alsacia",
         "titulo": "Livros raros e correspondência entre cidades",
@@ -1406,29 +2091,61 @@
       "titulo": "Orientação na Gare com Camille",
       "modalidade": "leitura-placa",
       "skill": "leitura",
-      "skillsSecundarias": ["vocabulario"],
+      "skillsSecundarias": [
+        "vocabulario"
+      ],
       "mecanismo": "Ler as direções em francês da placa e da guia Camille para localizar a catedral, a Maison Kammerzell, a padaria, o rio l’Ill e o trem de volta.",
       "contexto": {
         "quest": "strasbourg-camille",
         "no": "camille_oi",
-        "nos": ["camille_plano"],
+        "nos": [
+          "camille_plano"
+        ],
         "npc": "camille",
-        "fimFlags": ["camille"],
+        "fimFlags": [
+          "camille"
+        ],
         "cena": "Perto de la gare, Camille explica tout droit, à droite e à gauche até la cathédrale."
       },
       "porNivel": {
-        "A1": { "suporte": "Tradução visível e duas referências diretas.", "complexidade": "Associar tout droit e à gauche aos pontos da praça." },
-        "A2": { "suporte": "Tradução ao tocar.", "complexidade": "Integrar direção de padaria, rio e horário de le train." },
-        "B1": { "suporte": "Tradução sob pedido.", "complexidade": "Interpretar o roteiro completo da praça sem apoio visual." }
+        "A1": {
+          "suporte": "Tradução visível e duas referências diretas.",
+          "complexidade": "Associar tout droit e à gauche aos pontos da praça."
+        },
+        "A2": {
+          "suporte": "Tradução ao tocar.",
+          "complexidade": "Integrar direção de padaria, rio e horário de le train."
+        },
+        "B1": {
+          "suporte": "Tradução sob pedido.",
+          "complexidade": "Interpretar o roteiro completo da praça sem apoio visual."
+        }
       },
       "evidencia": {
         "demonstrado": "Compreender as referências espaciais em francês na primeira tentativa sem ajuda.",
         "exposicao": "Confirmar direções usando tradução ou após correção guiada.",
         "exigeProducao": false
       },
-      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
-      "oportunidades": { "leitura": 3, "vocabulario": 2 },
-      "vocabAlvo": ["la gare", "la cathédrale", "tout droit", "à gauche", "à droite", "le train"],
+      "assistPermitida": [
+        "nenhuma",
+        "glosa",
+        "repetir",
+        "devagar",
+        "escolha-guiada",
+        "painel"
+      ],
+      "oportunidades": {
+        "leitura": 3,
+        "vocabulario": 2
+      },
+      "vocabAlvo": [
+        "la gare",
+        "la cathédrale",
+        "tout droit",
+        "à gauche",
+        "à droite",
+        "le train"
+      ],
       "interesse": {
         "id": "interesse:orientacao-viagem",
         "titulo": "Orientação urbana e viagem de trem",
@@ -1442,29 +2159,62 @@
       "titulo": "Música alsaciana com Théo no Quai de l’Ill",
       "modalidade": "fala-livre",
       "skill": "fala",
-      "skillsSecundarias": ["escrita", "vocabulario"],
+      "skillsSecundarias": [
+        "escrita",
+        "vocabulario"
+      ],
       "mecanismo": "Escolher e comentar um estilo musical em francês junto ao rio l’Ill por fala/escrita livre ou diálogo guiado, gerando reação com memória.",
       "contexto": {
         "quest": "strasbourg-theo",
         "no": "theo_oi",
-        "nos": ["theo_bis"],
+        "nos": [
+          "theo_bis"
+        ],
         "npc": "theo",
-        "fimFlags": ["theo"],
+        "fimFlags": [
+          "theo"
+        ],
         "cena": "No Quai de l’Ill, Théo toca l’accordéon e convida a escolher la musique ou la chanson."
       },
       "porNivel": {
-        "A1": { "suporte": "Tradução visível e escolha entre dois estilos.", "complexidade": "Pedir canção calma ou alegre e agradecer." },
-        "A2": { "suporte": "Tradução ao tocar e campo aberto.", "complexidade": "Expressar preferência musical e reagir à apresentação." },
-        "B1": { "suporte": "Tradução sob pedido e produção livre.", "complexidade": "Escolher o repertório alsaciano com nuances e comentar a música." }
+        "A1": {
+          "suporte": "Tradução visível e escolha entre dois estilos.",
+          "complexidade": "Pedir canção calma ou alegre e agradecer."
+        },
+        "A2": {
+          "suporte": "Tradução ao tocar e campo aberto.",
+          "complexidade": "Expressar preferência musical e reagir à apresentação."
+        },
+        "B1": {
+          "suporte": "Tradução sob pedido e produção livre.",
+          "complexidade": "Escolher o repertório alsaciano com nuances e comentar a música."
+        }
       },
       "evidencia": {
         "demonstrado": "Produção própria validada (fala ou escrita) ao pedir ou elogiar a música sem copiar opções e sem ajuda.",
         "exposicao": "Escolhas guiadas ou pedido com consulta de tradução.",
         "exigeProducao": true
       },
-      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
-      "oportunidades": { "fala": 2, "escrita": 2, "vocabulario": 2 },
-      "vocabAlvo": ["la musique", "la chanson", "la rivière", "l’accordéon", "merci"],
+      "assistPermitida": [
+        "nenhuma",
+        "glosa",
+        "repetir",
+        "devagar",
+        "escolha-guiada",
+        "painel"
+      ],
+      "oportunidades": {
+        "fala": 2,
+        "escrita": 2,
+        "vocabulario": 2
+      },
+      "vocabAlvo": [
+        "la musique",
+        "la chanson",
+        "la rivière",
+        "l’accordéon",
+        "merci"
+      ],
       "interesse": {
         "id": "interesse:musica-cultura",
         "titulo": "Música de rua e cultura alsaciana",
@@ -1516,9 +2266,9 @@
       "npcId": "henri",
       "title": "Sebo do Henri na Maison Kammerzell",
       "summary": "Em frente à Maison Kammerzell, Henri guarda le livre raro e confia le message para Freiburg.",
-      "entryNode": "henri_oi",
+      "entryNode": "henri_weber_oi",
       "nodes": [
-        "henri_oi",
+        "henri_weber_oi",
         "henri_livro"
       ],
       "priority": 10,
@@ -1647,8 +2397,12 @@
       "npcId": "henri",
       "targetNpcId": "weber",
       "targetPlace": "Buchhandlung Weber",
-      "ifFlags": ["pista:freiburg-recado-henri"],
-      "notFlags": ["pista:weber-entregue"]
+      "ifFlags": [
+        "pista:freiburg-recado-henri"
+      ],
+      "notFlags": [
+        "pista:weber-entregue"
+      ]
     },
     {
       "id": "pista:freiburg-trem-camille",

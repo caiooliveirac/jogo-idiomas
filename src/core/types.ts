@@ -16,6 +16,9 @@ export type FlagCond = string | readonly string[]
 /** Uma fala. `if` mostra só com a(s) flag(s); `'!x'` só sem ela. */
 export interface Line { who: Speaker; de: string; pt: string; if?: FlagCond; pista?: boolean }
 
+/** Fala solta que o jogador ouve ao passar perto de `npc` (sem abrir diálogo). Ex.: áudio já pago do acervo. */
+export interface AmbientLine extends Line { npc: string }
+
 export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
 
 export interface Choice {
@@ -25,6 +28,8 @@ export interface Choice {
   ok: boolean
   /** Variantes autorais não exibidas, validadas para produção própria; o fuzzy match é só jogabilidade. */
   producoes?: string[]
+  /** Item do herói entregue ao escolher (presente, encomenda); use junto com `if: 'tem:<item>'`. */
+  entrega?: string
   /** Pergunta por curiosidade: responde e some da lista, sem contar erro. */
   info?: boolean
   reply?: Line[]
@@ -58,6 +63,11 @@ export interface DialogNode {
   motifs?: MotifCue[]
   /** RPG só por recompensas explícitas; prática e curiosidade continuam gerando evidências reais. */
   rewardOnly?: boolean
+  /**
+   * Cena sem tradução à vista também no A1 (vale o regime do A2: tradução só ao tocar, e tocar conta como ajuda).
+   * É onde quem joga no A1 pode demonstrar sem ajuda e fazer o elo andar; o jogador entra nela por escolha.
+   */
+  semGlosa?: boolean
 }
 export type Dialog = Record<string, DialogNode>
 
@@ -66,7 +76,31 @@ export type BarkKey = 'grito' | 'lenda' | 'braco_errado' | 'barco_errado' | 'bar
 export type Barks = Partial<Record<BarkKey, Line>> & { wie_bitte: Line }
 
 /** Capítulo seguinte de um morador: abre `node` quando `if` vale e `done` ainda não existe. */
-export interface Capitulo { node: string; if?: FlagCond; done: string }
+export interface Capitulo {
+  node: string
+  if?: FlagCond
+  done: string
+  /** Ritual diário: volta a abrir a cada dia do aparelho (a flag gravada é `done@AAAA-MM-DD`). */
+  diario?: boolean
+  /** Projeto de vários dias: só abre num dia em que ainda não houve conversa encerrada com este morador. */
+  outroDia?: boolean
+  /** Assunto que passa na frente da conversa de sempre (ex.: entregar a dedicatória antes do croissant). */
+  antes?: boolean
+}
+
+/** Etapa de um fio do enredo no caderno de viagem: termina quando a condição `feito` vale. */
+export interface FioEtapa {
+  feito: FlagCond
+  /** O que fazer, em português curto (aparece na dica e no caderno). */
+  objetivo: string
+  /** Onde fica, em palavras de quem anda pela praça. */
+  onde?: string
+  /** Condição de relógio em que a etapa é "hoje" (ex.: 'dia:qui'). */
+  quando?: FlagCond
+}
+
+/** Fio do enredo: aparece no caderno quando `abre` vale. `paralelo` = lista de tarefas sem ordem. */
+export interface Fio { id: string; titulo: string; abre?: FlagCond; paralelo?: boolean; etapas: FioEtapa[] }
 
 /** Morador genérico: chegar perto abre `node` (se houver). `done` = flag que encerra a conversa. */
 export interface NpcDef {
@@ -93,6 +127,8 @@ export interface NpcDef {
   modelo?: string
   /** Passeia em laço por estes pontos, parando em cada um (ex.: o oficial em andança cruzando a praça). */
   ronda?: { pontos: Vec[]; velocidade: number; parada: number }
+  /** faz a ronda de bicicleta (desce e fica ao lado dela nas paradas) */
+  bicicleta?: boolean
 }
 
 export interface LevelTuning {
@@ -118,7 +154,8 @@ export interface ExploreSpotDef {
   id: string
   at: Vec
   label: string
-  kind: 'estojo-acordeao'
+  /** `placa`: algo para ler no lugar (ex.: a placa do crocodilo); só o estojo tem objeto 3D próprio. */
+  kind: 'estojo-acordeao' | 'placa'
   speaker?: Speaker
   entries: ExploreSpotEntry[]
   doneFlag?: string
@@ -148,6 +185,12 @@ export interface CityContent {
   shop?: Record<Level, Record<string, number>>
   /** Recompensas de eventos do mundo (não de escolhas). */
   eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
+  /** Prefixos de flags que os moradores lembram entre visitas ("nova visita" só refaz o episódio, não apaga o enredo). */
+  memoria?: string[]
+  /** Quem confirma a subida de elo nesta cidade (a cena tem `set: ['elo:prova-ok']` na resposta certa). */
+  provaElo?: { npc: string; onde: string }
+  /** Fios do enredo mostrados no caderno de viagem e na dica de objetivo. */
+  fios?: Fio[]
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
   challenges?: ChallengeDef[]
   /** Situações/storylets declarativos carregados de dados JSON ou catálogo da cidade. */
@@ -158,4 +201,6 @@ export interface CityContent {
   clueNotes?: Record<string, Omit<DiaryEntryInput, 'id' | 'city' | 't'>>
   /** Compatibilidade declarativa entre IDs de pistas narrativas. */
   clueAliases?: Record<string, string[]>
+  /** Falas ouvidas ao passar perto de um morador, em rodízio, no máximo uma a cada AMBIENT_GAP s. */
+  aoPassar?: AmbientLine[]
 }

@@ -1,3 +1,4 @@
+import type { EloHero, Medalha } from './elos.ts'
 // Núcleo RPG reaproveitável (sem DOM): herói, nível, atributos de jogo,
 // dinheiro, inventário, coleções, amizades, profissões (jobs) e skills. Vale para todas as cidades.
 // Atenção: nível/XP/stats aqui são progressão de RPG e NÃO proficiência linguística demonstrada
@@ -26,7 +27,13 @@ export interface ItemProvenance {
   note?: string
 }
 
-export interface RpgCatalog { jobs: JobDef[]; skills: SkillDef[]; items: ItemDef[] }
+export interface RpgCatalog {
+  jobs: JobDef[]
+  skills: SkillDef[]
+  items: ItemDef[]
+  /** Medalhas de surpresa (vault specs/elos-e-conquistas.md): cada uma é um item `medalha-<id>` na coleção. */
+  medalhas?: Medalha[]
+}
 
 export interface Hero {
   level: number
@@ -44,6 +51,8 @@ export interface Hero {
   collection: string[]
   friends: Record<string, number>
   city: string
+  /** Pontos do elo por idioma (uma demonstração por cena por dia real); ver core/elos.ts. */
+  elo?: EloHero
 }
 
 export interface Reward {
@@ -117,6 +126,12 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
   const base = newHero(city)
   if (!h || typeof h !== 'object' || Array.isArray(h)) return base
   const itemProvenance = normalizeProvenanceMap(h.itemProvenance)
+  const rawElo = h.elo && typeof h.elo === 'object' && !Array.isArray(h.elo) ? h.elo : undefined
+  const elo = rawElo ? {
+    pontos: countMap(rawElo.pontos),
+    dia: typeof rawElo.dia === 'string' ? rawElo.dia : '',
+    cenas: stringIds(rawElo.cenas),
+  } : undefined
   return {
     level: Math.max(1, finiteCount(h.level, 1)),
     xp: finiteCount(h.xp),
@@ -130,6 +145,7 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
     collection: stringIds(h.collection),
     city: typeof h.city === 'string' && h.city.trim() ? h.city : city,
     ...(itemProvenance ? { itemProvenance } : {}),
+    ...(elo ? { elo } : {}),
   }
 }
 

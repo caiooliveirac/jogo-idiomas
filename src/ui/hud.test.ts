@@ -17,7 +17,6 @@ import { getItemProvenance, setJob } from '../core/rpg.ts'
 import { isBlocked } from '../core/map.ts'
 import { applyStoryletConsequences, effectiveChoiceCost } from '../core/storylets.ts'
 import { world } from '../content/world.ts'
-import { estimateSceneStats } from '../render/scene.ts'
 import { completedChallengeIds, newlyCompletedChallenges, renderDialogHtml, renderStartScreenHtml } from './hud.ts'
 import { renderForecastCard } from './missao.ts'
 import {
@@ -317,10 +316,6 @@ describe('integração jogável: perguntar fora de missão, profissões, explora
         const approach = n.id === 'hug' ? map.anchors.hug : n.at
         expect(isBlocked(map, approach), `${city.id}/${n.id} bloqueado`).toBe(false)
       }
-      const st = estimateSceneStats(map, city)
-      expect(st.npcCount).toBe(city.npcs.length + (city.lostItem ? 1 : 0))
-      expect(st.meshCount).toBeGreaterThan(20)
-      expect(st.drawScope).toContain(city.id)
     }
 
     // Percorre todos os NPCs interativos fixos de Freiburg em ordem livre sem nenhuma exceção

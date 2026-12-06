@@ -36,6 +36,7 @@ for (const { content: city } of Object.values(world.cities)) {
     }
     for (const [k, l] of Object.entries(city.barks[level])) if (l) add(l, `${level} ${k}`, city)
   }
+  for (const l of city.aoPassar ?? []) add(l, `aoPassar ${l.npc}`, city)
 }
 
 const clips = [...seen.values()]

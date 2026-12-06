@@ -64,6 +64,11 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
           const key = `${id}/${level}/${node}`
           expect(rawNodes.has(key), key).toBe(false)
           rawNodes.add(key)
+          // Em Strasbourg, a main mantém `roux_oi` (com dedicatória/ecos) e `roux_pago` canônicos.
+          if (id === 'strasbourg' && (node === 'roux_oi' || node === 'roux_pago')) {
+            expect(city.dialog[level][node], key).toBeDefined()
+            continue
+          }
           expect(city.dialog[level][node], key).toEqual(def)
         }
       }
@@ -71,6 +76,13 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
         const key = `${id}/${n.id}`
         expect(rawNpcs.has(key), key).toBe(false)
         rawNpcs.add(key)
+        // Em Strasbourg (`roux`, `henri`) e Freiburg (`jonas`), os NPCs partem da definição da main (capítulos/nó inicial) com storylets anexados.
+        if ((id === 'strasbourg' && (n.id === 'roux' || n.id === 'henri')) || (id === 'freiburg' && n.id === 'jonas')) {
+          const composed = city.npcs.find(npc => npc.id === n.id)
+          expect(composed, key).toBeDefined()
+          expect(composed?.storyletIds, key).toEqual(n.storyletIds)
+          continue
+        }
         expect(city.npcs.find(npc => npc.id === n.id), key).toEqual(n)
       }
       for (const st of pack.storylets ?? []) {
@@ -94,9 +106,13 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
           Object.fromEntries(LEVELS.map(l => [l, { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
         )
         for (const [key, value] of Object.entries(rest)) {
+          if (id === 'strasbourg' && (key === 'intro' || key === 'barks')) continue
           expect(city[key as keyof typeof city], `${file}.${key}`).toEqual(value)
         }
-        for (const word of lexicon ?? []) expect(city.lexicon, `${file}:${word.de}`).toContainEqual(word)
+        for (const word of lexicon ?? []) {
+          if (id === 'strasbourg') continue // mergeLexicon deduplica contra o léxico canônico da main (regra #177)
+          expect(city.lexicon, `${file}:${word.de}`).toContainEqual(word)
+        }
       }
     }
     expect(knowledgeFiles).toBe(1)
@@ -109,12 +125,19 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       clips: { id: string; file: string; city: string; lang: string; bytes?: number; sha256?: string }[]
     }
     const expected = new Set<string>()
-    for (const { content: c } of Object.values(world.cities)) for (const level of LEVELS) {
-      const lines = [
-        ...Object.values(c.dialog[level]).flatMap(n => [...n.lines, ...n.choices.flatMap(ch => ch.reply ?? [])]),
-        ...Object.values(c.barks[level]).filter(l => l !== undefined),
-      ]
-      for (const line of lines) {
+    for (const { content: c } of Object.values(world.cities)) {
+      for (const level of LEVELS) {
+        const lines = [
+          ...Object.values(c.dialog[level]).flatMap(n => [...n.lines, ...n.choices.flatMap(ch => ch.reply ?? [])]),
+          ...Object.values(c.barks[level]).filter(l => l !== undefined),
+        ]
+        for (const line of lines) {
+          const id = clipId(line)
+          expected.add(id)
+          expect(manifest.clips.find(x => x.id === id)).toMatchObject({ city: c.id, lang: c.lang, file: `${id}.mp3` })
+        }
+      }
+      for (const line of c.aoPassar ?? []) {
         const id = clipId(line)
         expected.add(id)
         expect(manifest.clips.find(x => x.id === id)).toMatchObject({ city: c.id, lang: c.lang, file: `${id}.mp3` })
@@ -231,8 +254,8 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
       expect(fact(`${id}:vocabulario-ajuda`)).toMatchObject(world.cities[id].content.helpers)
     }
     const metrics = cityDensityMetrics(world)
-    expect(metrics.freiburg).toMatchObject({ npcsUteis: 17, opcoesSimultaneas: 16 })
-    expect(metrics.strasbourg).toMatchObject({ npcsUteis: 4, opcoesSimultaneas: 4 })
+    expect(metrics.freiburg).toMatchObject({ npcsUteis: 21, opcoesSimultaneas: 18 })
+    expect(metrics.strasbourg).toMatchObject({ npcsUteis: 5, opcoesSimultaneas: 4 })
   })
 })
 

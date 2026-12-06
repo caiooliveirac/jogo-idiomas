@@ -17,5 +17,6 @@ papel e lugar · rotina por dia da semana · o que sabe e a quem encaminha quand
 **3. Consequência (a parte que mais falta).** Pegue uma linha de `npm run consequencias` e siga até a pessoa afetada: quem lembra, onde o jogador percebe e que ação nova abre. Lembrar = fala com `if: '<flag>'` em outro morador, nunca só no autor. Recusa deixa marca, não castigo (P-06). Vínculo cresce por capítulo vivido, com o du como marco (T-17); prêmio visível por elo, medalha ou conquista (`specs/elos-e-conquistas.md`).
 
 **4. Regras do motor:** só dado em `src/content/`; nada de `if` de personagem em `src/core/game.ts`; mesmos nós em A1/A2/B1; toda escolha errada reformula; recompensa repetível com `rewardOnce`.
+Tropeços (modelo `strasbourg-dedicace.ts`; detalhe no vault `codigo/dialogo`): `fim` esconde capítulo posterior → `antes: true`; visita nova só guarda `theo:*`/`pista:*`; escolha certa condicionada pede par `flag`/`!flag`; `\\b` falha após acento no `lexicon`.
 
 **5. Provar:** `npm run lexico` (falas dentro da régua: skill `jogo-aprender`), `npm run consequencias` (a flag que você tratou sai da lista), `npm run check`. No PR: quem lembra o quê, e o que só o Caio julga jogando.

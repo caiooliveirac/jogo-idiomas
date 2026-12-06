@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { LEVELS, type Level } from './types.ts'
-import { newGame, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, type Memory } from './game.ts'
+import { newGame, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, objetivo, type Memory } from './game.ts'
 import { runBot, type BotOptions } from './bot.ts'
 import { isBlocked, pathLength } from './map.ts'
 import { toReview } from './lexicon.ts'
@@ -155,9 +155,12 @@ describe('aventura do barquinho', () => {
     expect(objectivePos(g)).toEqual(freiburgMapa.anchors.lena)
     expect(hint(g)).toContain('Fischbrunnen')
 
-    // Chegar perto da Frau Hug não reabre padaria
+    // Chegar perto da Frau Hug não reabre padaria (no máximo o ritual da manhã, que fecha sem comprar)
     g.state.player = { ...freiburgMapa.anchors.hug }
     step(g, 0.1)
+    expect(g.state.node).not.toBe('hug_oi')
+    if (g.state.node) choose(g, visibleChoices(g).find(c => c.de.startsWith('Heute nichts'))!)
+    for (let i = 0; i < 200 && g.state.node; i++) step(g, 0.05)
     expect(g.state.node).toBeNull()
 
     // Chegar perto da Lena abre diretamente a corrida (lena_rennen), sem softlock
@@ -179,7 +182,9 @@ describe('aventura do barquinho', () => {
     })
     expect(g.state.boat).toBe('devolvido')
     expect(objectivePos(g)).toEqual(freiburgMapa.stations![0].at)
-    expect(hint(g)).toContain('estação de trem')
+    // A dica passa a apontar o caderno de viagem (fios do enredo), não mais "missões concluídas".
+    expect(hint(g)).toBe(objetivo(g))
+    expect(hint(g)).toMatch(/^Gente da praça: /)
 
     // Chegar perto da Lena ou da Frau Hug não reabre barco, padaria nem corrida
     g.state.player = { ...freiburgMapa.anchors.lena }
@@ -187,7 +192,7 @@ describe('aventura do barquinho', () => {
     expect(g.state.node).toBeNull()
     g.state.player = { ...freiburgMapa.anchors.hug }
     for (let i = 0; i < 15; i++) step(g, 0.1)
-    expect(g.state.node).toBeNull()
+    expect(['hug_oi', 'lena_oi', 'lena_rennen']).not.toContain(g.state.node) // só o ritual da manhã, se for o caso
   })
 
   it('flag() incrementa memoryRevision imediatamente ao registrar nova flag', () => {

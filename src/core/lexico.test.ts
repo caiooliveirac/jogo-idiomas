@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
-import { lerFreq, palavras, regua, resumo, type Base, type Freq } from './lexico.ts'
+import { duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, type Base, type Freq } from './lexico.ts'
 import type { CityContent, Dialog } from './types.ts'
+import { revSemPalavra } from './rev.ts'
 
 const freq: Freq = new Map([['das', 1], ['boot', 900], ['ist', 2], ['rot', 400], ['danke', 150], ['ja', 30], ['hier', 60], ['ich', 5], ['nehme', 300]])
 const vazio: Base = { antigos: {}, nomes: {}, excecoes: [] }
 const cidade = (dialogo: Dialog): CityContent => ({
-  id: 't', name: 'Teste', lang: 'de', speakers: { ana: 'Ana' }, npcs: [], intro: '',
+  id: 't', name: 'Teste', lang: 'de', speakers: { ana: 'Ana', eva: 'Eva' }, npcs: [], intro: '',
   dialog: { A1: dialogo, A2: {}, B1: {} },
   barks: { A1: { wie_bitte: { who: 'ana', de: 'Wie bitte?', pt: '' } } } as CityContent['barks'], tuning: {} as CityContent['tuning'],
   lexicon: [{ de: 'das Boot', pt: 'o barco', re: 'Boot' }, { de: 'der Zimt', pt: 'a canela', re: 'Zimt' }],
@@ -55,5 +56,51 @@ describe('régua de autoria', () => {
     const achados = regua(cidades, freqs, base).map(a => `${a.cidade} ${a.nivel} ${a.no} · ${a.regra}: ${a.detalhe}`)
     expect(achados, 'rode `npm run lexico` para ver a regra e como resolver').toEqual([])
     for (const e of base.excecoes) expect(e.motivo.length, `exceção sem motivo: ${e.no}`).toBeGreaterThan(10)
+    expect(cidades.flatMap(c => duplicadas(c).map(d => `${c.id}: ${d}`)), 'junte as entradas repetidas do lexicon numa só').toEqual([])
+    expect(cidades.flatMap(c => revSemPalavra(c).map(f => `${c.id}: ${f}`)), 'flag rev: precisa de uma palavra do lexicon').toEqual([])
+    expect(estreiasCurtas(cidades, base).map(e => `${e.cidade} ${e.nivel} · ${e.palavra}: ${e.aparicoes} aparição(ões)`), 'palavra nova estreia com 3 aparições no nível: rode `npm run lexico`').toEqual([])
+    for (const s of base.sementesAceitas ?? []) expect(s.motivo.length, `semente aceita sem motivo: ${s.palavra}`).toBeGreaterThan(10)
+  })
+})
+
+describe('mapa de vocabulário', () => {
+  const tres: Dialog = {
+    ...boa,
+    c: { lines: [{ who: 'eva', de: 'Das Boot! Das Boot ist hier.', pt: '' }, { who: 'eva', de: 'Ja, das Boot.', pt: '' }], choices: [] },
+  }
+  it('conta encontros, vozes e dose por palavra-alvo e sabe se o jogador a diz', () => {
+    const m = mapa(cidade(tres), 'A1', freq)
+    expect(m.map(p => p.palavra)).toEqual(['der Zimt', 'das Boot'])
+    expect(m[1]).toMatchObject({ encontros: 4, vozes: 2, dita: true, pedida: true, volta: false, dose: 'broto', posto: 900, cenas: ['a', 'b', 'c'] })
+    expect(m[0]).toMatchObject({ encontros: 1, escolhas: 0, dita: false, pedida: false, dose: 'semente', posto: undefined })
+  })
+  it('palavra nova precisa estrear com 3 aparições no nível; antiga e exceção com motivo ficam de fora', () => {
+    const c = cidade(tres)
+    expect(estreiasCurtas([c], vazio)).toEqual([])
+    const base: Base = { ...vazio, palavrasAntigas: { t: ['das Boot'] } }
+    expect(estreiasCurtas([c], base)).toEqual([{ cidade: 't', nivel: 'A1', palavra: 'der Zimt', aparicoes: 1 }])
+    expect(estreiasCurtas([c], { ...base, sementesAceitas: [{ cidade: 't', palavra: 'der Zimt', motivo: 'só no cardápio' }] })).toEqual([])
+    expect(estreiasCurtas([c], { ...vazio, palavrasAntigas: { t: ['der Zimt'] } })).toEqual([])
+  })
+  it('reconhece palavra parecida com o português sem confundir artigo com começo de palavra', () => {
+    expect(parecida('la musique', 'a música')).toBe(true)
+    expect(parecida('der Doktor', 'o doutor')).toBe(true)
+    expect(parecida('langsamer', 'mais devagar')).toBe(false)
+    expect(parecida('die Tüte', 'o saquinho')).toBe(false)
+  })
+  it('acha o posto de palavra com ß, que a lista grafa com ss', () => {
+    expect(postoDe(new Map([['heissen', 165]]), 'heißen')).toBe(165)
+  })
+  it('lacunas: conta lemas diferentes e lista só palavras de conteúdo que faltam do núcleo', () => {
+    const lemas = lerLemas('das F\nist F\ngehen V\nboot N\nZeit N\n')
+    const f: Freq = new Map([['das', 1], ['ist', 2], ['gehen', 3], ['geht', 3], ['boot', 4], ['zeit', 5]])
+    const l = lacunas(cidade(boa), 'A1', f, lemas, 5)
+    expect(l).toMatchObject({ presentes: 3, n: 5, faltam: ['gehen', 'Zeit'] })
+    expect(l.distintos).toBeGreaterThan(3)
+  })
+  it('acusa entrada repetida ou que disputa a mesma palavra no lexicon', () => {
+    const c = cidade(boa)
+    c.lexicon = [...c.lexicon, { de: 'das Boot', pt: 'o barco', re: 'Boot' }, { de: 'der Opa', pt: 'o vovô', re: 'Opa' }, { de: 'der Papa / der Opa', pt: '', re: 'Papa|Opa' }]
+    expect(duplicadas(c)).toEqual(['"das Boot" aparece duas vezes', '"der Opa" e "der Papa / der Opa" casam a mesma palavra'])
   })
 })

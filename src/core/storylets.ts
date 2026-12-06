@@ -1,9 +1,13 @@
 // Motor declarativo de situações/storylets e memória por NPC (100% puro: zero DOM/three/áudio/rede).
 // Conteúdo novo entra como pacote JSON mesclado em CityContent, sem `if` por personagem.
-import { relogio } from './relogio.ts'
+import { diaDe, ehRelogio, relogio } from './relogio.ts'
+import { agoraJogo } from './tempo.ts'
+import { ehRev } from './rev.ts'
+import { ehFlagDeElo, flagDeElo } from './elos.ts'
+import { ehContagem, flagDeContagem } from './contagem.ts'
 import { LEVELS, type Choice, type CityContent, type Dialog, type ExploreSpotDef, type FlagCond, type Level, type LevelTuning, type NpcDef, type Word } from './types.ts'
 import { applyReward, type Hero, type Reward, type RpgCatalog, type RpgEvent } from './rpg.ts'
-import { ASSISTS, type Assist, type ChallengeDef, type Skill } from './pedagogia.ts'
+import { ASSISTS, type Assist, type ChallengeDef, type ProfileByLang, type Skill } from './pedagogia.ts'
 
 export interface StoryletCondition {
   /** Flags obrigatórias no estado da cidade (aceita negação com `!flag`). */
@@ -133,7 +137,12 @@ export interface StoryletStateView {
   hero: Hero
   log?: string[]
   clockBase?: number
+  jogoBase?: number
   t?: number
+  ausenciaDias?: number
+  rev?: { dia: string; flags: string[] }
+  profile?: ProfileByLang
+  freeExplore?: boolean
 }
 
 export function emptyNpcMemory(): NpcMemory {
@@ -244,11 +253,21 @@ function mergeNpcs(base: readonly NpcDef[], extra: readonly NpcDef[] | undefined
 function mergeLexicon(base: readonly Word[], extra: readonly Word[] | undefined): Word[] {
   const out = [...base]
   const seen = new Set(out.map(w => w.de.trim().toLowerCase()))
+  const compile = (re: string) => { try { return new RegExp(re, 'i') } catch { return null } }
+  const cabecas = (w: Word) => w.de.split('/').map(s => s.trim())
+  const compiled = out.map(w => ({ w, re: compile(w.re) }))
   for (const w of extra ?? []) {
     const key = w.de.trim().toLowerCase()
     if (seen.has(key)) continue
+    const wRe = compile(w.re)
+    const competes = wRe !== null && compiled.some(a =>
+      a.re !== null && cabecas(w).some(h => a.re!.test(h)) && cabecas(a.w).some(h => wRe.test(h)),
+    )
+    if (competes) continue
     seen.add(key)
-    out.push({ ...w })
+    const copy = { ...w }
+    out.push(copy)
+    compiled.push({ w: copy, re: wRe })
   }
   return out
 }
@@ -326,9 +345,16 @@ export function expandClueAliases(city: CityContent, flags: string[]) {
   }
 }
 
-/** Condições do relógio são efêmeras: nunca entram nas flags persistidas. */
-const flagsAtuais = (state: StoryletStateView) => state.clockBase === undefined
-  ? state.flags : [...state.flags, ...relogio(state.clockBase + Math.round((state.t ?? 0) * 1000))]
+/** Avalia flags reais e virtuais (relógio do mundo, revisão, elos/medalhas, contagens). */
+const temFlagView = (s: StoryletStateView, f: string): boolean =>
+  s.flags.includes(f)
+  || (ehRelogio(f) && (s.jogoBase !== undefined || s.clockBase !== undefined) && relogio(agoraJogo(s)).includes(f))
+  || (ehRev(f) && Boolean(s.rev?.flags.includes(f)))
+  || (ehFlagDeElo(f) && Boolean(flagDeElo({ profile: s.profile, hero: s.hero }, f)))
+  || (ehContagem(f) && Boolean(flagDeContagem(s.flags, s.hero, s.ausenciaDias, f)))
+const hasOneView = (s: StoryletStateView, f: string): boolean => (f.startsWith('!') ? !temFlagView(s, f.slice(1)) : temFlagView(s, f))
+const hasCondView = (s: StoryletStateView, cond?: FlagCond): boolean =>
+  !cond ? true : typeof cond === 'string' ? hasOneView(s, cond) : cond.every(x => hasOneView(s, x))
 
 /** Avalia uma condição declarativa sobre estado, herói e memória do NPC (zero `if` de personagem). */
 export function matchesCondition(
@@ -340,12 +366,11 @@ export function matchesCondition(
   if (!cond?.repeatable && state.completedStorylets.includes(storyletId)) return false
   if (!cond) return true
 
-  const flags = flagsAtuais(state)
   for (const f of cond.ifFlags ?? []) {
-    if (!hasFlag(flags, f)) return false
+    if (!hasOneView(state, f)) return false
   }
   for (const f of cond.notFlags ?? []) {
-    if (flags.includes(f)) return false
+    if (temFlagView(state, f)) return false
   }
 
   const memNpc = cond.affinityNpcId ?? defaultNpcId
@@ -395,23 +420,49 @@ export function resolveNpcStorylet(state: StoryletStateView, city: CityContent, 
   return null
 }
 
-/** Capítulo legado ativo, com o mesmo relógio virtual usado pelas escolhas. */
+/** Conversa que o morador tem agora: `antes`, 1º capítulo (`node`/`done`) e depois os `capitulos` cuja condição vale. */
 export function capituloAtual(state: StoryletStateView, npc: NpcDef): { node: string; done?: string } | null {
-  const flags = flagsAtuais(state)
-  if (!hasFlag(flags, npc.if)) return null
+  if (!hasCondView(state, npc.if)) return null
+  const antes = npc.capitulos?.find(c => c.antes && hasCondView(state, c.if) && !state.flags.includes(c.done))
+  if (antes) return antes
   if (npc.node && !(npc.done && state.flags.includes(npc.done))) return { node: npc.node, done: npc.done }
-  return npc.capitulos?.find(c => hasFlag(flags, c.if) && !state.flags.includes(c.done)) ?? null
+  const hoje = diaDe(agoraJogo(state))
+  for (const c of npc.capitulos ?? []) {
+    // Ritual diário espera o dia seguinte se hoje já houve outra conversa encerrada com o morador.
+    if ((c.diario || c.outroDia) && state.flags.includes(`${npc.id}:visto@${hoje}`)) continue
+    const done = c.diario ? `${c.done}@${hoje}` : c.done
+    if (hasCondView(state, c.if) && !state.flags.includes(done)) return { node: c.node, done }
+  }
+  return null
 }
 
-/** Escolhe o nó de diálogo ativo de um NPC (via storylets declarativos ou fallback legado `node`/`done`). */
+/** Escolhe o nó de diálogo ativo de um NPC (prioriza capítulos ativos da main; senão storylets declarativos). */
 export function resolveNpcNode(state: StoryletStateView, city: CityContent, npcId: string): string | null {
-  const npcStorylets = storyletsForNpc(city, npcId)
-  if (npcStorylets.length > 0) {
-    return resolveNpcStorylet(state, city, npcId)?.entryNode ?? null
-  }
   const npc = city.npcs.find(n => n.id === npcId)
-  const cap = npc && capituloAtual(state, npc)
-  return cap && city.dialog[state.level][cap.node] ? cap.node : null
+  if (!npc) return null
+  const dialog = city.dialog[state.level]
+  const npcStorylets = storyletsForNpc(city, npcId)
+  if (npc.capitulos?.length || npcStorylets.length === 0) {
+    const cap = capituloAtual(state, npc)
+    if (cap && dialog[cap.node]) return cap.node
+  }
+  if (npcStorylets.length > 0) {
+    const st = resolveNpcStorylet(state, city, npcId)
+    if (!st) return null
+    if (npc.if && !hasCondView(state, npc.if) && !state.freeExplore) {
+      const hasPositiveCond = (cond?: FlagCond) => {
+        if (!cond) return false
+        const list = typeof cond === 'string' ? [cond] : cond
+        return list.some(f => !f.startsWith('!')) && hasCondView(state, cond)
+      }
+      const entry = dialog[st.entryNode]
+      const hasEntryLead = Boolean(entry?.lines.some(l => hasPositiveCond(l.if)))
+        || Boolean(st.conditions?.ifFlags?.some(f => !f.startsWith('!') && temFlagView(state, f)))
+      if (!hasEntryLead) return null
+    }
+    return st.entryNode
+  }
+  return null
 }
 
 /** Custo efetivo de uma escolha em centavos, considerando o ajuste de preço salvo na memória do NPC. */

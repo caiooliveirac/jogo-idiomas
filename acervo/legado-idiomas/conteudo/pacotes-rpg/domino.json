@@ -1,0 +1,30 @@
+{
+ "DOMINO_MEMORIA": {
+  "frau-keller": {
+   "domino-jogador-bateu": {
+    "de": "Ich denke noch an unsere Domino-Runde! Beim nächsten Mal passe ich besser auf Ihre Steine auf.",
+    "pt": "Ainda penso na nossa partida de dominó! Da próxima vez vou prestar mais atenção nas suas pedras."
+   },
+   "domino-oponente-bateu": {
+    "de": "Na, Lust auf eine Revanche beim Domino? Die Steine liegen schon bereit.",
+    "pt": "E aí, com vontade de uma revanche no dominó? As pedras já estão prontas."
+   },
+   "domino-bloqueio-jogador": {
+    "de": "Als beim Domino der Tisch zu war, lagen Sie beim Zählen vorn. Gut gespielt!",
+    "pt": "Quando a mesa travou no dominó, você estava na frente na contagem. Bem jogado!"
+   },
+   "domino-bloqueio-oponente": {
+    "de": "In unserer letzten Domino-Runde hat am Ende die Blockade entschieden — beim Zählen lag ich vorn!",
+    "pt": "Na nossa última partida de dominó o bloqueio decidiu no fim — na contagem eu fiquei na frente!"
+   },
+   "domino-bloqueio-empate": {
+    "de": "Unentschieden beim Block-Domino, das passiert mir fast nie! Wir müssen das bald klären.",
+    "pt": "Empate no dominó de bloqueio, isso quase nunca acontece comigo! Temos que desempatar logo."
+   },
+   "domino-saiu": {
+    "de": "Schade, dass wir das Domino abbrechen mussten — sagen Sie einfach Bescheid, wenn Sie wieder Zeit für eine Runde haben.",
+    "pt": "Pena que tivemos que interromper o dominó — é só avisar quando tiver tempo de novo para uma rodada."
+   }
+  }
+ }
+}

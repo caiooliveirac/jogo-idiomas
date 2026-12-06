@@ -497,7 +497,7 @@ describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', ()
     })
     const main = readFileSync('src/main.ts', 'utf8')
     expect(main).toMatch(/const guideCtrl = createGuideController\(\{[\s\S]*?onOpen: \(\) => stopAudio\(\)/)
-    expect(main).toMatch(/if \(e.key === 'Escape'\) \{\s*const wasOverlay = overlayOpen\(\)\s*stopAudio\(\)/)
+    expect(main).toMatch(/if \(e\.key === 'Escape'\) \{[\s\S]*?stopAudio\(\)[\s\S]*?guideCtrl\.close\(\)/)
     for (const open of [() => ctrl.open('diario'), () => ctrl.toggle('guia')]) {
       ctrl.close()
       const fake = makeFakeAudioContext()

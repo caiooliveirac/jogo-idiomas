@@ -5,6 +5,8 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { retargetar } from './clipe.ts'
+import { montarRosto } from './rosto.ts'
+import { rostos } from '../content/rostos.ts'
 
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
@@ -62,6 +64,8 @@ export interface Ator {
 }
 
 const LOCOMOCAO = /walk|run|skip|strut/i
+/** Clipes de conversa: a boca mexe enquanto um deles toca. */
+const FALA = /talk|chat|interact|conversation|explain|argu/i
 
 /**
  * Velocidade do pé de apoio em relação ao quadril num clipe que anda sem sair do lugar:
@@ -98,7 +102,27 @@ export function medirPasso(o: THREE.Object3D, mixer: THREE.AnimationMixer, acao:
  * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
  * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
  */
-export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = []): Promise<Ator | null> {
+/** Clipes já transferidos, por modelo/altura/fonte/clipe: clones do mesmo modelo reusam (figurantes). */
+const clipesProntos = new Map<string, THREE.AnimationClip>()
+
+let sombraMat: THREE.MeshBasicMaterial | null = null
+/** Gradiente radial escuro e transparente, compartilhado por todos os personagens. */
+function materialSombraContato() {
+  if (sombraMat) return sombraMat
+  let tex: THREE.Texture
+  if (typeof document !== 'undefined') {
+    const c = document.createElement('canvas'); c.width = c.height = 64
+    const g = c.getContext('2d')!
+    const r = g.createRadialGradient(32, 32, 2, 32, 32, 31)
+    r.addColorStop(0, 'rgba(0,0,0,0.85)'); r.addColorStop(0.55, 'rgba(0,0,0,0.35)'); r.addColorStop(1, 'rgba(0,0,0,0)')
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64)
+    tex = new THREE.CanvasTexture(c)
+  } else tex = new THREE.Texture()
+  sombraMat = new THREE.MeshBasicMaterial({ map: tex, color: '#2a2030', transparent: true, opacity: 0.55, depthWrite: false })
+  return sombraMat
+}
+
+export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[]): Promise<Ator | null> {
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
   const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
   if (!g) return null
@@ -111,6 +135,10 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   o.scale.multiplyScalar(altura / (box.max.y - box.min.y || 1))
   root.updateMatrixWorld(true)
   o.position.y -= new THREE.Box3().setFromObject(o).min.y
+  // sombra de contato: mancha macia sob os pés (a sombra do sol some à noite e sob toldos)
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(altura * 0.6, altura * 0.6), materialSombraContato())
+  blob.rotation.x = -Math.PI / 2; blob.position.y = 0.012; blob.renderOrder = 1; blob.name = 'sombra-contato'
+  root.add(blob)
 
   if (mao) {
     let bone: THREE.Bone | null = null
@@ -135,19 +163,27 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   const mixer = new THREE.AnimationMixer(o)
   const acoes = new Map<string, THREE.AnimationAction>()
   const passos = new Map<string, number | undefined>()
-  const origens: [THREE.AnimationClip[], THREE.Object3D][] = [[g.animations, SkeletonUtils.clone(g.scene)]]
-  for (const f of outras) if (f) origens.push([f.animations, f.scene])
-  for (const [clips, origem] of origens) for (const clip of clips) {
+  const origens: [THREE.AnimationClip[], THREE.Object3D, string][] = [[g.animations, SkeletonUtils.clone(g.scene), nome]]
+  outras.forEach((f, i) => { if (f) origens.push([f.animations, f.scene, fontes[i]]) })
+  for (const [clips, origem, fonte] of origens) for (const clip of clips) {
     if (clip.duration < 0.05) continue
     const nomeClip = clip.name.split('|').pop()!
-    const a = mixer.clipAction(retargetar(clip, origem, o))
+    if (so && !so.includes(nomeClip)) continue
+    const chave = `${nome}|${altura}|${fonte}|${clip.name}`
+    let pronto = clipesProntos.get(chave)
+    if (!pronto) { pronto = retargetar(clip, origem, o); clipesProntos.set(chave, pronto) }
+    const a = mixer.clipAction(pronto)
     if (nomeClip === 'Wave') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
     acoes.get(nomeClip)?.stop()
     acoes.set(nomeClip, a)
     passos.delete(nomeClip)
   }
+  // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
+  const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
   acoes.get(cur)?.play()
+  // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
+  const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
   return {
     root,
     atual: () => cur,
@@ -169,14 +205,19 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     gesto(clipe, ritmo = 1) {
       const a = acoes.get(clipe)
       if (!a) return
-      a.timeScale = ritmo
+      // ritmo próprio de cada personagem nos gestos (andar fica no ritmo do passo, para o pé não patinar)
+      const anda = LOCOMOCAO.test(clipe)
+      a.timeScale = anda ? ritmo : ritmo * proprio
       if (cur === clipe) return
       const prev = acoes.get(cur)
-      a.reset().fadeIn(0.3).play()
-      prev?.fadeOut(0.3)
+      a.reset()
+      // parado em laço começa em ponto aleatório: dois personagens com o mesmo clipe não ficam em sincronia
+      if (!anda && a.loop === THREE.LoopRepeat) a.time = Math.random() * a.getClip().duration
+      a.fadeIn(transicao).play()
+      prev?.fadeOut(transicao)
       cur = clipe
     },
-    update(dt) { mixer.update(dt) },
+    update(dt) { mixer.update(dt); rosto?.update(dt, FALA.test(cur)) },
   }
 }
 
