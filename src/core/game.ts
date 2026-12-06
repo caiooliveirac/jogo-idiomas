@@ -200,6 +200,8 @@ const flag = (s: State, f: string) => { if (!s.flags.includes(f)) { s.flags.push
 /** Conversa que o morador tem agora: o 1º capítulo (`node`/`done`) e depois os `capitulos` cuja condição vale. */
 export function capituloAtual(s: State, n: NpcDef): { node: string; done?: string } | null {
   if (!has(s, n.if)) return null
+  const antes = n.capitulos?.find(c => c.antes && has(s, c.if) && !s.flags.includes(c.done))
+  if (antes) return antes
   if (n.node && !(n.done && s.flags.includes(n.done))) return { node: n.node, done: n.done }
   const hoje = diaDe(clock(s))
   for (const c of n.capitulos ?? []) {

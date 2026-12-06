@@ -65,6 +65,8 @@ export interface Capitulo {
   done: string
   /** Ritual diário: volta a abrir a cada dia do aparelho (a flag gravada é `done@AAAA-MM-DD`). */
   diario?: boolean
+  /** Assunto que passa na frente da conversa de sempre (ex.: entregar a dedicatória antes do croissant). */
+  antes?: boolean
 }
 
 /** Etapa de um fio do enredo no caderno de viagem: termina quando a condição `feito` vale. */
