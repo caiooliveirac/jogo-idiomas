@@ -1115,6 +1115,30 @@
       "pt": "Hoje é domingo, não tem feira. Bem calmo aqui."
     },
     {
+      "id": "hug-14hbcfz",
+      "file": "hug-14hbcfz.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Ihr Deutsch wird besser!",
+      "pt": "Seu alemão está melhorando a cada dia!"
+    },
+    {
+      "id": "hug-1k370k0",
+      "file": "hug-1k370k0.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Sie sprechen schon gut!",
+      "pt": "Você já fala alemão muito bem!"
+    },
+    {
+      "id": "hug-1q2fxu2",
+      "file": "hug-1q2fxu2.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_dia",
+      "de": "Sie sprechen wie hier!",
+      "pt": "Até parece que você é daqui!"
+    },
+    {
       "id": "hug-g76oec",
       "file": "hug-g76oec.mp3",
       "voice": "hug",
@@ -1547,6 +1571,14 @@
       "pt": "O que o cliente pediu?"
     },
     {
+      "id": "selin-dd45bh",
+      "file": "selin-dd45bh.mp3",
+      "voice": "selin",
+      "scene": "A1 selin_dia",
+      "de": "Du verstehst die Gäste gut!",
+      "pt": "Você já entende os clientes melhor do que eu!"
+    },
+    {
       "id": "selin-wssgbk",
       "file": "selin-wssgbk.mp3",
       "voice": "selin",
@@ -1761,6 +1793,14 @@
       "scene": "A1 nico_dia",
       "de": "Hallo! Einen Kaffee?",
       "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-hzvkfs",
+      "file": "nico-hzvkfs.mp3",
+      "voice": "nico",
+      "scene": "A1 nico_dia",
+      "de": "Dein Deutsch ist super!",
+      "pt": "Seu alemão ficou muito bom!"
     },
     {
       "id": "nico-14n5b2k",
@@ -3043,6 +3083,30 @@
       "pt": "Hoje é domingo, não tem feira. Bem calmo aqui."
     },
     {
+      "id": "hug-1xwfsv",
+      "file": "hug-1xwfsv.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Ihr Deutsch wird jeden Tag besser!",
+      "pt": "Seu alemão está melhorando a cada dia!"
+    },
+    {
+      "id": "hug-15578fi",
+      "file": "hug-15578fi.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Sie sprechen schon richtig gut Deutsch!",
+      "pt": "Você já fala alemão muito bem!"
+    },
+    {
+      "id": "hug-a7eeec",
+      "file": "hug-a7eeec.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_dia",
+      "de": "Man könnte meinen, Sie sind von hier!",
+      "pt": "Até parece que você é daqui!"
+    },
+    {
       "id": "hug-gy54ji",
       "file": "hug-gy54ji.mp3",
       "voice": "hug",
@@ -3387,6 +3451,14 @@
       "pt": "O que o cliente pediu?"
     },
     {
+      "id": "selin-15izgrw",
+      "file": "selin-15izgrw.mp3",
+      "voice": "selin",
+      "scene": "A2 selin_dia",
+      "de": "Du verstehst die Gäste schon besser als ich!",
+      "pt": "Você já entende os clientes melhor do que eu!"
+    },
+    {
       "id": "selin-1c4d4ac",
       "file": "selin-1c4d4ac.mp3",
       "voice": "selin",
@@ -3569,6 +3641,14 @@
       "scene": "A2 nico_dia",
       "de": "Hallo! Einen Kaffee vom Fahrrad?",
       "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-11c7xwa",
+      "file": "nico-11c7xwa.mp3",
+      "voice": "nico",
+      "scene": "A2 nico_dia",
+      "de": "Dein Deutsch ist richtig gut geworden!",
+      "pt": "Seu alemão ficou muito bom!"
     },
     {
       "id": "nico-171vs0f",
@@ -5161,6 +5241,14 @@
       "scene": "B1 nico_dia",
       "de": "Hallo! Einen frischen Kaffee vom Fahrrad?",
       "pt": "Oi! Um café da bicicleta?"
+    },
+    {
+      "id": "nico-klbhu3",
+      "file": "nico-klbhu3.mp3",
+      "voice": "nico",
+      "scene": "B1 nico_dia",
+      "de": "Wow, dein Deutsch ist richtig gut geworden, seit du hier bist!",
+      "pt": "Seu alemão ficou muito bom!"
     },
     {
       "id": "nico-7kevkv",
