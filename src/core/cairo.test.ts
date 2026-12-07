@@ -28,13 +28,13 @@ function abrir(level: Level, id: string) {
 const caixa = (name: string) => cairoMapa.boxes.find(b => b.name === name)!
 
 describe('Cairo: viagem e a mesma engine em árabe egípcio', () => {
-  it('Freiburg ↔ Cairo de trem: paga o bilhete, muda a cidade e volta', () => {
+  it('Freiburg ↔ Cairo de trem: gratuito e instantâneo, muda a cidade e volta sem saldo (#597)', () => {
     expect(world.cities.cairo?.country).toBe('Egito')
     expect(destinations(world, 'freiburg').map(d => d.to)).toContain('cairo')
     expect(destinations(world, 'cairo').map(d => d.to)).toContain('freiburg')
     const rail = world.rails.find(r => (r.a === 'freiburg' && r.b === 'cairo') || (r.a === 'cairo' && r.b === 'freiburg'))!
-    expect(rail.returnIfBroke).toBe(true)
-    const h = newHero(); h.money = rail.price * 2
+    expect(rail).toMatchObject({ price: 0, minutes: 0 })
+    const h = newHero(); h.money = 0
     expect(travel(h, world, 'cairo').ok).toBe(true)
     expect(h.city).toBe('cairo')
     expect(travel(h, world, 'freiburg').ok).toBe(true)

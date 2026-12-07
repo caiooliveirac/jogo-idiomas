@@ -16,7 +16,7 @@ import type { Lex, WordLog } from './lexicon.ts'
 export const VOCAB_SCHEMA = 1 as const
 export const DAY_MS = 86_400_000
 
-export type VocabSource = 'dialogo' | 'quest' | 'desafio' | 'migracao'
+export type VocabSource = 'dialogo' | 'quest' | 'desafio' | 'migracao' | 'estacao'
 export type ReviewOutcome = 'reconheceu-assistido' | 'recuperou' | 'errou'
 
 export interface VocabAudioRef {
@@ -46,7 +46,7 @@ export interface VocabEntry {
   pt: string
   /** Referência opcional ao áudio já existente no manifesto. */
   audio?: VocabAudioRef
-  /** Histórico de encontros (diálogo, quest, desafio, migração). */
+  /** Histórico de encontros (diálogo, quest, desafio, migração, estação). */
   encontros: VocabEncounter[]
   /** Só palavras salvas entram na fila; encontros automáticos ficam no histórico. */
   saved: boolean
@@ -474,7 +474,7 @@ export function normalizeVocabStore(raw: unknown): VocabStore {
           .map(x => ({
             t: Number(x.t) || 0,
             contexto: String(x.contexto ?? ''),
-            fonte: (x.fonte === 'dialogo' || x.fonte === 'quest' || x.fonte === 'desafio' || x.fonte === 'migracao')
+            fonte: (x.fonte === 'dialogo' || x.fonte === 'quest' || x.fonte === 'desafio' || x.fonte === 'migracao' || x.fonte === 'estacao')
               ? x.fonte
               : 'dialogo' as VocabSource,
           }))

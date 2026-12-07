@@ -1,7 +1,9 @@
-// Painel da estação: destinos, idioma, tempo, preço, motivo narrativo/pista ativa (sem bloqueio por CEFR)
+// Painel da estação: destinos, idioma, motivo narrativo/pista ativa (sem bloqueio por CEFR)
 // e pistas de encomendas e descobertas ativas (Regra 4).
+// Viagem gratuita e instantânea, todos-para-todos (issue #597): sem preço, sem cortesia, sem passagem.
 // Viajar recarrega a página na cidade nova com o mesmo herói e o mesmo progresso salvo v3.
 import { esc } from './vocab.ts'
+import { langDisplayName } from './direcao-texto.ts'
 import { activeDiscoveryTravelPrompts, type DiscoveryDef } from '../core/descobertas.ts'
 import { activeOrderTravelPrompts, type OrderDef } from '../core/encomendas.ts'
 import type { Game } from '../core/game.ts'
@@ -12,6 +14,7 @@ import { travel, travelMotives, type TravelMotiveView, type WorldDef } from '../
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 let shownFor = ''
 
+/** Legado (#597): a viagem é gratuita para todos; mantido só para a assinatura pública usada por testes antigos. */
 export function hasPracticeFare(
   g: Game,
   orders: readonly OrderDef[],
@@ -24,17 +27,6 @@ export function hasPracticeFare(
   if (fromOrder) return true
   return activeDiscoveryTravelPrompts(discoveries, g.state.discoveries, fromCity).some(p =>
     p.toCity === to && p.replayFareIfBroke && g.state.discoveries[p.discoveryId]?.completedVariants.length > 0)
-}
-
-const LANG_NAMES: Record<string, string> = {
-  de: 'alemão',
-  fr: 'francês',
-  en: 'inglês',
-  es: 'espanhol',
-}
-
-function langLabel(lang: string): string {
-  return LANG_NAMES[lang.trim().toLowerCase()] ?? lang
 }
 
 /** Renderização pura do painel da estação (testável sem navegador). */
@@ -51,16 +43,14 @@ export function renderStationHtml(
   const list = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
   const prompts = activeOrderTravelPrompts(orders, g.state.orders, g.city.id)
   const discoveryPrompts = activeDiscoveryTravelPrompts(discoveries, g.state.discoveries, g.city.id)
-  const opts = list.map(m => {
+  const rendered = list.map(m => {
     const city = world.cities[m.to]
     const cityName = city?.content.name ?? m.cityName
     const country = city?.country ?? m.country
-    const langText = `${langLabel(m.lang)} (${m.lang})`
-    const priceLabel = g.state.hero.money < m.price
-      ? m.returnIfBroke ? 'retorno de cortesia' : hasPracticeFare(g, orders, m.to, discoveries) ? 'passagem de prática' : fmtMoney(m.price)
-      : fmtMoney(m.price)
+    const langText = `${langDisplayName(m.lang)} (${m.lang})`
     const orderPrompts = prompts.filter(p => p.toCity === m.to)
     const cityDiscoveryPrompts = discoveryPrompts.filter(p => p.toCity === m.to)
+    const comPista = Boolean(m.temPista || orderPrompts.length || cityDiscoveryPrompts.length)
     const orderHtml = [
       ...orderPrompts.map(p => `<small class="destino-pista ativa estacao-pista">📜 <b>${esc(p.title)}:</b> ${esc(p.summary)}</small>`),
       ...cityDiscoveryPrompts.map(p => `<small class="destino-pista ativa estacao-pista descoberta">🗺️ <b>${esc(p.title)}:</b> ${esc(p.summary)}</small>`),
@@ -68,13 +58,16 @@ export function renderStationHtml(
     const pistaBadge = m.temPista
       ? `<small class="destino-pista ativa" data-pista-ativa="true"><span class="ev-tag ok">Pista ativa</span> ${esc(m.motivo)}${m.destinoLocal ? ` · ${esc(m.destinoLocal)}` : ''}</small>`
       : `<small class="destino-pista livre" data-pista-ativa="false"><span class="ev-tag">Exploração livre</span> ${esc(m.motivo)}</small>`
-    return `<button type="button" class="destino${m.temPista || orderPrompts.length || cityDiscoveryPrompts.length ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
+    const html = `<button type="button" class="destino${comPista ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
       `<strong>🚆 ${esc(cityName)}</strong>` +
-      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${esc(String(m.minutes))} min · ${esc(priceLabel)}</small>` +
+      `<small class="destino-meta">${esc(country)} · ${esc(langText)} · grátis · instantâneo</small>` +
       pistaBadge + orderHtml +
       `<small class="destino-nivel">${esc(m.avisoNivel)}</small>` +
       `</button>`
-  }).join('')
+    return { comPista, html }
+  })
+  // Pista ativa (flags/diário, encomenda ou descoberta) sempre primeiro; ordem estável para o resto.
+  const opts = [...rendered].sort((a, b) => Number(b.comPista) - Number(a.comPista)).map(r => r.html).join('')
 
   const emptyNote = list.length === 0 ? '<p class="estacao-vazia"><small>Nenhum trem disponível nesta estação.</small></p>' : ''
   const errHtml = errorMsg
@@ -82,11 +75,11 @@ export function renderStationHtml(
     : '<p class="erro" role="alert" hidden></p>'
 
   return `<b>Estação</b> <small>você tem ${esc(fmtMoney(g.state.hero.money))} · nível ${esc(g.state.level)}</small>` +
-    `<p class="estacao-livre"><small>Viagem livre em qualquer nível (A1, A2 ou B1) — sem bloqueio por CEFR.</small></p>` +
+    `<p class="estacao-livre"><small>Viagem gratuita e instantânea para todas as cidades — sem saldo, sem nível, sem passagem. Viagem livre em qualquer nível (A1, A2 ou B1) — sem bloqueio por CEFR.</small></p>` +
     `<div class="destinos">${opts}</div>${emptyNote}${errHtml}`
 }
 
-/** Tenta embarcar no trem a partir da estação, retornando erro legível quando falta dinheiro. */
+/** Tenta embarcar no trem a partir da estação: gratuito e instantâneo; erro legível só para destino inválido. */
 export function requestStationTravel(
   g: Game,
   world: WorldDef,
