@@ -1,0 +1,55 @@
+#252 Kyoto · lição Irodori A1-02 — saídas medidas em 07/12/2026
+Sem navegador. WebGL do container é software (sem GPU); FPS não foi medido.
+
+## npm run lexico
+exit 0. Nós novos: dentro da régua.
+
+kyoto A1: 8 cenas, 26 falas, 4.6 palavras/fala, 100% na faixa do nível
+kyoto A2: 8 cenas, 26 falas, 6.7 palavras/fala, 100% na faixa do nível
+kyoto B1: 8 cenas, 26 falas, 8.2 palavras/fala, 100% na faixa do nível
+
+Sem fala-longa, rara-sem-glosa, novas-demais, sem-reencontro nem sem-fala-propria nos nós da Sakura.
+
+## npm run curriculo -- ja --ate 300
+exit 0.
+
+  200 ja.can.pedir-para-repetir                    ouve e diz
+  201 ja.can.dizer-que-linguas-fala                ouve e diz
+  202 ja.can.perguntar-como-se-diz                 ouve e diz
+  290 ja.esc.katakana                              ouve e diz
+  300 ja.can.apresentar-se                         ouve e diz
+
+## npm run curriculo
+exit 0. Regenerou docs/curriculo/matriz.md.
+
+Linha da lição:
+ja.licao.irodori-a1-02 | A1 | 4 | 4 | kyoto/sakura_oi, kyoto/morador:sakura, kyoto/sakura_lingua, kyoto/sakura_kana
+
+Edição irodori-a1: ouve e diz 33 → 39, só ouve 16 → 15, falta 103 → 98.
+Edição jogo-kyoto: ouve e diz 4 → 5, só ouve 6 → 5 (ja.lex.ドイツ語 passou a ouve e diz porque a escolha errada da Sakura diz ドイツ語).
+
+## npm run consequencias -- sakura:l02
+exit 0.
+
+sakura:l02
+  grava: kyoto/A1/sakura_oi (sakura)
+  reage: —
+
+## npm run check
+exit 0. Cadeia: tsc -p . && vitest run && peso.mjs && curriculo.mjs --checar && validar-entrega.mjs && escala.mjs
+
+Test Files  74 passed (74)
+Tests       814 passed (814)
+Duration    111.20s
+
+curriculo.mjs --checar: "matriz do currículo em dia"
+validar-entrega.mjs: "Encomendas validadas: 2 · variantes: 4" e "Descobertas validadas: 2 · variantes: 6"
+escala.mjs: OK em 1280×720 e 390×844 (altura, porta, via, corpo, margem, passo, giro, apoio, deslizamento, velocidade, circuito)
+
+Inclui curriculo.test.ts (norte + lexicon), lexico.test.ts, world.test.ts (Kyoto A1/A2/B1 ainda chega ao fim na Tanaka), kyoto-licao-02.test.ts e turista.test.ts (66 → 69 encontros; temRegressao === false).
+
+## npm run build
+exit 0.
+cliente: 160 modules, built in 1.03s (main-Ey0Jyqi4.js 732.01 kB)
+servidor: 366 modules, built in 257ms
+Aviso pré-existente de chunk > 900 kB (input-ChzfLNF4.js 1,341.02 kB) e de configLoader nativo do Vite. Não vem da lição 2.
