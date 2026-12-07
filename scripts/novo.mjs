@@ -100,8 +100,9 @@ const ultimo = imports[imports.length - 1]
 const aposImports = ultimo ? ultimo.index + ultimo[0].length : 0
 src = src.slice(0, aposImports) + (ultimo ? '\n' : '') + `import { ${CONST} } from './${cidade}-${slug}.ts'` + (ultimo ? '' : '\n') + src.slice(aposImports)
 for (const L of ['A1', 'A2', 'B1']) {
-  // 1º padrão (Freiburg, Strasbourg): comOpcoesExtras({ ...XXX.A1 }, 'A1', ...). Senão: dialog: { A1: { ... } } (Xi'an).
-  const re = new RegExp(`(\\.\\.\\.[A-Z_0-9]+\\.${L})(\\s*\\},\\s*'${L}')`)
+  // 1º padrão (Freiburg, Strasbourg): comOpcoesExtras({ ...XXX.A1 }, 'A1', ...), inclusive com wrapper interno
+  // (`comOpcoesExtras(comFiosNovos('A1', { ...XXX.A1 }), 'A1', ...)`, PR #407). Senão: dialog: { A1: { ... } } (Xi'an).
+  const re = new RegExp(`(\\.\\.\\.[A-Z_0-9]+\\.${L})(\\s*\\}\\)*,\\s*'${L}')`)
   if (re.test(src)) { src = src.replace(re, `$1, ...${CONST}.${L}$2`); continue }
   const lit = somarNoLiteral(src, L, `...${CONST}.${L}`)
   if (lit === null) { console.error(`não achei onde somar ${L} em ${cidadeTs}; registre à mão: ...${CONST}.${L}`); process.exit(1) }
