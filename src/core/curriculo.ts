@@ -161,18 +161,29 @@ export interface Cobertura {
 
 /** Tira pontuação e espaços para comparar forma com fala ("はるとさんは、どこですか" contém "さんはどこですか"). */
 export const normalizar = (s: string) => s.normalize('NFC').toLowerCase().replace(/[\s、。，,.！？!?「」『』…«»:;—'’]/gu, '')
-const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).map(normalizar).filter(Boolean)
+
+/** Forma toda em alfabeto latino (fr): casa por palavra inteira. Sem espaço, "en train" acharia "entrain" e "mon ami" acharia "mon amie". */
+export const ehFormaLatina = (f: string) => /\p{Script=Latin}/u.test(f) && /^[\p{Script=Latin}\p{M}\d\s\p{P}\p{S}]+$/u.test(f)
+/** Palavras comparáveis, com acento: "« S’il vous plaît ! »" → " s il vous plaît ". Apóstrofo (’ ou ') e hífen separam palavras dos dois lados. */
+export const normalizarPalavras = (s: string) => ` ${s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\d]+/gu, ' ').trim()} `
+/** Fragmento latino vem cercado de espaços (" en train "); os demais, sem espaço nem pontuação. */
+const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).map(x => ehFormaLatina(x) ? normalizarPalavras(x) : normalizar(x)).filter(f => f.trim())
+const tamanho = (f: string) => [...f.replace(/ /g, '')].length
+/** Texto pronto para `contemFragmento` (as duas réguas de uma vez). */
+export const textoComparavel = (s: string) => ({ junto: normalizar(s), palavras: normalizarPalavras(s) })
+export const contemFragmento = (t: { junto: string; palavras: string }, f: string) => f.startsWith(' ') ? t.palavras.includes(f) : t.junto.includes(f)
 
 /** O que o texto do jogo já oferece de cada item (por forma escrita). Mede o texto, não o jogador (T-15). */
 export function cobertura(c: CurriculoIdioma, trechos: TrechoJogo[]): Cobertura[] {
+  const comparaveis = trechos.map(t => ({ ...t, cmp: textoComparavel(t.texto) }))
   return c.itens.filter(i => !i.obsoleto).map(it => {
     const frags = (it.formas ?? []).flatMap(fragmentos)
     // Objetivo (can) só conta por expressão de 3+ caracteres: pedaço curto de frase-modelo casa com qualquer fala.
-    const longos = frags.filter(f => [...f].length > (it.tipo === 'can' ? 2 : 1))
+    const longos = frags.filter(f => tamanho(f) > (it.tipo === 'can' ? 2 : 1))
     const usar = longos.length ? longos : frags
     const onde = new Set<string>()
     let jogadorDiz = false
-    for (const t of trechos) if (usar.some(f => normalizar(t.texto).includes(f))) {
+    for (const t of comparaveis) if (usar.some(f => contemFragmento(t.cmp, f))) {
       onde.add(t.onde)
       if (t.quem === 'jogador') jogadorDiz = true
     }
@@ -247,7 +258,7 @@ export function progressoLicoes(c: CurriculoIdioma, entrada: Record<string, Evid
 /** Fragmentos que contam como presença de um item numa fala (a mesma regra da cobertura). */
 export function fragmentosDoItem(it: ItemCurriculo): string[] {
   const frags = (it.formas ?? []).flatMap(fragmentos)
-  const longos = frags.filter(f => [...f].length > (it.tipo === 'can' ? 2 : 1))
+  const longos = frags.filter(f => tamanho(f) > (it.tipo === 'can' ? 2 : 1))
   return longos.length ? longos : frags
 }
 
@@ -271,13 +282,15 @@ export function conferirNorte(city: CityContent, c: CurriculoIdioma): string[] {
   for (const no of nos) {
     const ids = new Set(LEVELS.flatMap(n => city.dialog[n]?.[no]?.curriculo ?? []))
     if (!ids.size) { erros.push(`${city.id}/${no}: cena sem \`curriculo\` (o que ela ensina?)`); continue }
-    const texto = normalizar(trechosDaCidade({ ...city, lexicon: [], helpers: { repeat: '', slow: '' },
-      dialog: Object.fromEntries(LEVELS.map(n => [n, city.dialog[n]?.[no] ? { [no]: city.dialog[n][no] } : {}])) as CityContent['dialog'] }).map(t => t.texto).join('|'))
+    const cmps = trechosDaCidade({ ...city, lexicon: [], helpers: { repeat: '', slow: '' },
+      dialog: Object.fromEntries(LEVELS.map(n => [n, city.dialog[n]?.[no] ? { [no]: city.dialog[n][no] } : {}])) as CityContent['dialog'] }).map(t => textoComparavel(t.texto))
+    // Cada fala separada ("\n" não é espaço): forma latina não casa emendando o fim de uma fala com o começo da outra.
+    const texto = { junto: cmps.map(t => t.junto).join('|'), palavras: cmps.map(t => t.palavras).join('\n') }
     for (const id of ids) {
       const it = porId.get(id)
       if (!it) { erros.push(`${city.id}/${no}: item inexistente ${id}`); continue }
       const frags = fragmentosDoItem(it)
-      if (frags.length && !frags.some(f => texto.includes(f))) erros.push(`${city.id}/${no}: declara ${id} mas nenhuma forma dele aparece na cena`)
+      if (frags.length && !frags.some(f => contemFragmento(texto, f))) erros.push(`${city.id}/${no}: declara ${id} mas nenhuma forma dele aparece na cena`)
     }
   }
   for (const npc of city.npcs) for (const id of npc.curriculo ?? []) if (!porId.has(id)) erros.push(`${city.id}/morador:${npc.id}: item inexistente ${id}`)

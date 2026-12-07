@@ -99,7 +99,7 @@ const A1: Dialog = {
     choices: [{ de: 'Merci, au revoir !', pt: 'Obrigado, tchau!', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
   },
   theo_estreia: {
-    curriculo: ['fr.can.musica', 'fr.can.preferencias'],
+    curriculo: ['fr.can.musica', 'fr.can.preferencias', 'fr.can.apresentar-se'],
     rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
     lines: [
@@ -322,7 +322,7 @@ const A2: Dialog = {
     choices: [{ de: 'Merci, bonne journée !', pt: 'Obrigado, bom dia!', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
   },
   theo_estreia: {
-    curriculo: ['fr.can.musica', 'fr.can.preferencias'],
+    curriculo: ['fr.can.musica', 'fr.can.preferencias', 'fr.can.apresentar-se'],
     rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
     lines: [
@@ -545,7 +545,7 @@ const B1: Dialog = {
     choices: [{ de: 'Oui, j’arrive de Fribourg en train.', pt: 'Sim, cheguei de Freiburg de trem.', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
   },
   theo_estreia: {
-    curriculo: ['fr.can.musica', 'fr.can.preferencias'],
+    curriculo: ['fr.can.musica', 'fr.can.preferencias', 'fr.can.apresentar-se'],
     rewardOnly: true,
     motifs: ESTREIA_MOTIFS,
     lines: [
@@ -816,7 +816,7 @@ export const strasbourg: CityContent = {
       { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
     ] },
   ],
-  dialog: { A1: comOpcoesExtras({ ...comDedicatoria('A1', A1), ...HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.comprar-alimentos', 'fr.gram.venir-de'] } }, 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras({ ...comDedicatoria('A2', A2), ...HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.comprar-alimentos', 'fr.gram.venir-de'] } }, 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras({ ...comDedicatoria('B1', B1), ...HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.comprar-alimentos', 'fr.gram.venir-de'] } }, 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras({ ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] } }, 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras({ ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] } }, 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras({ ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] } }, 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
