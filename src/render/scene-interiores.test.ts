@@ -98,6 +98,10 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   expect((scene.background as THREE.Color).getHexString()).toBe('c6d8da')
   const street = scene.getObjectByName('street-root')!
   const [bakery, antique] = freiburgInteriors
+  // ruas nomeadas (MapData.ruas): calçamento da Konviktstraße e da Fischerau mora sob streetRoot
+  const ruas = scene.getObjectByName('ruas')!
+  expect(ruas.parent).toBe(street)
+  expect(ruas.children.map(o => o.userData.nome)).toEqual(['Konviktstraße', 'Fischerau'])
   const roots = () => scene.children.filter(o => o.name.startsWith('interior:'))
   expect(roots()).toEqual([])
   const residentIds = ['mia', 'hoffmann', 'yilmaz', 'meier', 'sommer', 'lenz', 'seidel', 'joris'] as const
@@ -133,6 +137,10 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   view.draw(g, 1 / 30)
   expect(roots().map(o => o.name)).toEqual([`interior:${bakery.id}`])
   expect(street.visible).toBe(false)
+  // a rua some junto com a cidade dentro do estabelecimento
+  let ruaVisivel = true
+  for (let o: THREE.Object3D | null = ruas; o; o = o.parent) ruaVisivel &&= o.visible
+  expect(ruaVisivel).toBe(false)
   expect(bike.visible).toBe(false) // mesmo com input antigo entre dois quadros
   expect(bike.parent).toBe(street)
   expect(hero.root.position.y).toBe(0)
@@ -278,4 +286,60 @@ it("createView monta Xi'an sem nada europeu e só monta o interior paomo-laoma a
   view.draw(g, 1 / 30)
   expect(street.visible).toBe(true)
   expect(roots()[0].visible).toBe(false)
+})
+
+it('createView em cidade sem MapData.ruas não cria o grupo de ruas', () => {
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+  const { ruas: _semRuas, ...mapa } = freiburgMapa
+  void _semRuas
+  const g = newGame(freiburg, mapa, 'A1', { now: 1000 })
+  const view = createView(canvas, mapa, freiburg, cityOrderProps(ORDERS, freiburg, mapa))
+  view.draw(g, 1 / 30)
+  const street = loads.scene!.getObjectByName('street-root')!
+  expect(street).toBeTruthy()
+  expect(loads.scene!.getObjectByName('ruas')).toBeUndefined()
+})
+
+it('createView repassa céu, luz e chão próprios de Strasbourg (fundo do dia distinto de Freiburg e do padrão)', async () => {
+  const { strasbourg } = await import('../content/strasbourg.ts')
+  const { strasbourgMapa } = await import('../content/strasbourg-mapa.ts')
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, strasbourgMapa, strasbourg)
+  view.draw(g, 1 / 30)
+  expect(loads.ambiente).toHaveLength(1)
+  expect(loads.ambiente[0]).toBe(strasbourgMapa.ambiente)
+  expect(loads.chao).toEqual(['chao_strasbourg.jpg'])
+  const fundo = (loads.scene!.background as THREE.Color).getHexString()
+  expect(fundo).toBe(strasbourgMapa.ambiente!.ceu!.fundoDia!.slice(1))
+  expect(fundo).not.toBe('c6d8da') // Freiburg
+  expect(fundo).not.toBe('b8d4dc') // padrão (Xi'an)
+})
+
+it('createView repassa céu, luz e chão próprios de Kyoto (fundo do dia distinto de Freiburg, Strasbourg e do padrão)', async () => {
+  const { kyoto } = await import('../content/kyoto.ts')
+  const { kyotoMapa } = await import('../content/kyoto-mapa.ts')
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(kyoto, kyotoMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, kyotoMapa, kyoto)
+  view.draw(g, 1 / 30)
+  expect(loads.ambiente).toHaveLength(1)
+  expect(loads.ambiente[0]).toBe(kyotoMapa.ambiente)
+  expect(loads.chao).toEqual(['chao_kyoto.jpg'])
+  const fundo = (loads.scene!.background as THREE.Color).getHexString()
+  expect(fundo).toBe(kyotoMapa.ambiente!.ceu!.fundoDia!.slice(1))
+  expect(fundo).not.toBe('c6d8da') // Freiburg
+  expect(fundo).not.toBe('cdd5d9') // Strasbourg
+  expect(fundo).not.toBe('b8d4dc') // padrão (Xi'an)
 })

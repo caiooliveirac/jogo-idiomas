@@ -6,7 +6,7 @@ import type { EvidenciaNivel, ItemCurriculo } from '../curriculo.ts'
 import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
-import { normalizar } from './escrita.ts'
+import { ehLatino, normalizar, normalizarLatino, variantesLatinas } from './escrita.ts'
 import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
 export interface RegistroAprendizado {
@@ -62,8 +62,29 @@ const contemParte = (t: string, p: string) => {
   return false
 }
 
+/** Alfabeto latino (de, fr): cada forma casa por palavra inteira, com ou sem trema/ß/acento.
+ *  "Ein Brot, bitte" não traz "Rot, bitte"; "Morgen spielen" não traz "morgens". */
+function acharItensLatinos(itens: readonly ItemCurriculo[], texto: string): string[] {
+  const t = normalizarLatino(texto)
+  if (!t) return []
+  const achados: string[] = []
+  for (const it of itens) {
+    if (it.obsoleto || !it.formas?.length) continue
+    // Gramática e pedaço de forma com 〜 pedem ≥ 3 letras (o mesmo piso das outras escritas).
+    const ok = it.formas.some(f => {
+      const ps = f.split(/[〜~…]+/).map(x => x.trim()).filter(x => normalizarLatino(x))
+      const letras = ps.join('').replace(/[^\p{L}]/gu, '').length
+      if (!ps.length || letras < (it.tipo === 'gram' || ps.length > 1 ? 3 : 2)) return false
+      return ps.every(p => variantesLatinas(p).some(v => t.includes(v)))
+    })
+    if (ok) achados.push(it.id)
+  }
+  return achados
+}
+
 /** Ids dos itens que ocorrem no texto. */
 export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto: string): string[] {
+  if (ehLatino(lang)) return acharItensLatinos(itens, texto)
   const t = normalizar(lang, texto)
   if (!t) return []
   const lat = ` ${latim(texto)} `

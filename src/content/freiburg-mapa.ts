@@ -36,6 +36,13 @@ export const freiburgMapa: MapData = {
     { at: { x: 39, z: -34.95 }, tipo: 'chave' },
   ],
   ground: '#cdbb9c',
+  // ruas nomeadas (core/ruas.ts): Konviktstraße sai da Münsterplatz, passa diante do Antiquariat Weber e da
+  // Uhrmacherwerkstatt Sommer e segue atrás do coro do Münster rumo ao quarteirão leste
+  // Fischerau: começa na saída sul do arco do Martinstor e margeia o canal até a ponte e o crocodilo
+  ruas: [
+    { nome: 'Konviktstraße', de: { x: 39.5, z: 10 }, ate: { x: 39.5, z: -18 }, largura: 7 },
+    { nome: 'Fischerau', de: { x: -18.25, z: 50.5 }, ate: { x: -18.25, z: 66 }, largura: 6 },
+  ],
   boxes: [
     // Münster: nave, torre oeste, coro
     { x: 3, z: -12, w: 39, d: 16.5, h: 19.5, color: ARENITO, roof: ARDOSIA, name: 'Münster', kind: 'muenster', modelo: { nome: 'muenster', giro: Math.PI, area: { x: 3, z: -12, w: 57, d: 19.5 } } },

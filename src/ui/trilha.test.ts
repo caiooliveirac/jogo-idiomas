@@ -34,5 +34,12 @@ describe('🧭 trilha', () => {
     expect(h).toMatch(/jogo-freiburg-00[\s\S]*?Onde praticar:[^<]*Frau Hug[\s\S]*?Schild/)
     expect(h).not.toContain('Ainda sem cena nesta cidade')
   })
+  it('Freiburg: "Onde praticar" resolve morador (who → nome) quando a cidade declara o que ele puxa', () => {
+    const f = world.cities.freiburg!.content
+    const hug = f.npcs.find(n => n.id === 'hug')!
+    const cidade = { ...f, npcs: f.npcs.map(n => n.id === 'hug' ? { ...n, curriculo: ['de.can.cumprimentar'] } : n) }
+    const h = renderTrilhaHtml(CURRICULOS.de, {}, cidade)
+    expect(h).toMatch(new RegExp(`netzwerk-neu-a1-01[\\s\\S]*?Onde praticar:[^<]*${f.speakers[hug.who] ?? 'Frau Hug'}`))
+  })
   it('cidade sem currículo avisa em vez de quebrar', () => expect(renderTrilhaHtml(undefined, {})).toContain('ainda não tem currículo'))
 })
