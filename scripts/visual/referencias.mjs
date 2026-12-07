@@ -53,9 +53,12 @@ for (const peca of rua.pecas) {
     }
   }
   const max = peca.max ?? 12, saida = []
+  // NN.jpg só é reaproveitado se a rodada anterior gravou o mesmo arquivo do Commons nesse nome
+  const antes = existsSync(join(dir, 'fontes.json')) ? JSON.parse(readFileSync(join(dir, 'fontes.json'), 'utf8')) : []
+  const mesmo = (nome, arq) => antes.some(a => a.img === nome && a.arquivo === arq)
   for (const f of lista.slice(0, max)) {
     const nome = String(saida.length + 1).padStart(2, '0') + '.jpg', destino = join(dir, nome)
-    if (!existsSync(destino)) {
+    if (!existsSync(destino) || !mesmo(nome, f.arquivo)) {
       const r = await pega(f.thumb, f.arquivo).catch(e => (console.warn('falhou', f.arquivo, e.message), null)); if (!r) continue
       writeFileSync(destino, Buffer.from(await r.arrayBuffer()))
     }
