@@ -3,9 +3,12 @@ import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { Game } from '../core/game.ts'
 import {
   CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose,
-  glossAgora, grab, hint, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
+  glossAgora, grab, has, hint, lockedChoices, navigateToReference, npcHasKnowledge, npcPos, sayFree, triggerProfessionAction,
   useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
+import {
+  interacaoAtividade, npcStatusAtividade, participantesAtividade, progressoAtividade, resumoFim, workClock,
+} from './cidade-compat.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeDiscoveryDestination,
@@ -25,7 +28,6 @@ import { renderInteriorBannerHtml } from './interior.ts'
 import type { CityContent, LevelTuning, Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
-import { pathLength } from '../core/map.ts'
 import { fmtMoney } from '../core/rpg.ts'
 import { effectiveChoiceCost, npcIsInteractive } from '../core/storylets.ts'
 import { availableProfessionActions, type ProfessionActionKind } from '../core/profissoes.ts'
@@ -90,7 +92,12 @@ export interface StartScreenOpts {
   cityName: string
   lang: string
   visits: number
-  friend: boolean
+  /** Subtítulo de primeira vindo do pacote da cidade (CityContent.subtituloInicio). */
+  subtituloInicio?: string
+  /** A cidade lembra das escolhas do jogador (memória genérica, não um booleano por personagem). */
+  hasMemory?: boolean
+  /** @deprecated alias de transição de `hasMemory`; será removido na auditoria t5 (#623). */
+  friend?: boolean
   savedLevel?: Level
   completedTitles?: readonly string[]
   nextTitle?: string
@@ -120,16 +127,10 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     progressHtml = `<div class="inicio-progresso" aria-label="Progresso salvo">${doneLine}${nextLine}</div>`
   }
 
+  const hasMemory = opts.hasMemory ?? opts.friend ?? false
   const visitLine = opts.visits
-    ? `Visita nº ${opts.visits + 1}.${opts.friend && opts.lang === 'de' ? ' A praça lembra das suas escolhas.' : ''}`
-    : opts.lang === 'fr'
-      ? 'Uma praça viva com vários moradores disponíveis em francês.'
-      : opts.lang === 'ja'
-      ? 'Uma manhã na rua do templo, em japonês.'
-      : opts.lang === 'arz' ? 'Uma manhã no Cairo, em árabe egípcio.'
-      : opts.lang === 'zh'
-      ? 'Uma manhã perto da Torre do Tambor, em mandarim.'
-      : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'
+    ? `Visita nº ${opts.visits + 1}.${hasMemory ? ' A praça lembra das suas escolhas.' : ''}`
+    : opts.subtituloInicio ?? `Uma praça viva com vários moradores disponíveis em ${langName}.`
 
   const continueLabel = opts.hasProgress
     ? opts.allDone
@@ -247,8 +248,12 @@ function activeDialogNpcId(g: Game): string | null {
     if (spot) return spot.speaker ?? null
     return s.talking
   }
-  if (s.node?.startsWith('lena')) return 'lena'
-  return null
+  if (!s.node) return null
+  // Resolução genérica pelo nó: morador do pacote (node/capítulos) ou desafio ancorado no nó.
+  const n = g.city.npcs.find(x => x.node === s.node || x.capitulos?.some(c => c.node === s.node))
+  if (n) return n.id
+  const ch = (g.city.challenges ?? []).find(c => c.contexto.no === s.node || c.contexto.nos?.includes(s.node!))
+  return ch?.contexto.npc ?? null
 }
 
 function motifMeterLabel(meter: string): string {
@@ -764,7 +769,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
     $('#fim').innerHTML = `<div class="card">
       <h2>Fim da visita · ${esc(s.level)}</h2>
-      <p class="sub">${s.flags.includes('venceu') ? 'Você ganhou a corrida de barquinhos!' : s.flags.includes('perdeu') ? 'A Lena chegou antes — mas você ganhou um barquinho de madeira!' : 'A praça ainda tem histórias abertas.'}</p>
+      <p class="sub">${esc(resumoFim(g))}</p>
       <p class="hint">Personagem: Nível ${esc(String(s.hero.level))} (${esc(String(s.hero.xp))} XP · progressão de RPG, separada do perfil do idioma).</p>
       ${evidenceBlock}
       <ul class="log">${s.log.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Passeio tranquilo pela praça.</li>'}</ul>
@@ -849,7 +854,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const convite = !c && s.phase === 'explorar' ? s.convite : null
       btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
       btn.classList?.toggle('falar', Boolean(convite))
-      if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
+      if (c) btn.textContent = interacaoAtividade(g)?.rotulo ?? 'Pegar'
       else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
       else if (nearAct) btn.textContent = nearAct.label
       else if (nearPortal) btn.textContent = nearPortal.label
@@ -875,18 +880,14 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       }
 
       const bar = $('#corrida')
-      const real = inside
-        ? undefined
-        : s.phase === 'regata' ? s.race?.mine : s.boat === 'fugindo' && s.flags.includes('ajudando') ? s.boats.find(b => !b.decoy) : undefined
-      bar.hidden = !real
-      if (real) {
-        const path = s.phase === 'regata' ? g.racePath : g.path
-        const L = pathLength(path)
-        ;($('#corrida i')).style.width = `${Math.min(100, real.s / L * 100)}%`
+      const prog = inside ? null : progressoAtividade(g)
+      bar.hidden = !prog
+      if (prog) {
+        ;($('#corrida i')).style.width = `${Math.min(100, prog.progresso * 100)}%`
         const her = $('#corrida b')
-        her.hidden = s.phase !== 'regata'
-        if (s.race) her.style.left = `${Math.min(100, s.race.hers.s / L * 100)}%`
-        bar.dataset.fim = s.phase === 'regata' ? 'Kaufhaus' : 'grade'
+        her.hidden = prog.secundario == null
+        if (prog.secundario != null) her.style.left = `${Math.min(100, prog.secundario * 100)}%`
+        bar.dataset.fim = prog.fim
       }
 
       const bub = $('#balao')
@@ -914,18 +915,23 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       // Nomes de rua e setas de direção ficam só no minimapa.
       const candidatos: [string, string, { x: number; z: number }, number, boolean, string?][] = []
       if (inside) {
-        for (const lbl of interiorLabels(inside, s.hugWork)) {
+        for (const lbl of interiorLabels(inside, workClock(g))) {
           candidatos.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
         }
       } else {
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-        for (const n of g.city.npcs.filter(x => x.node)) {
-          const t = g.city.speakers[n.who] ?? n.id
-          candidatos.push([t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, n.at, 2.3, true])
+        const idsPacote = new Set(g.city.npcs.map(n => n.id))
+        const rotuloMorador = (id: string, nome: string, y: number) => {
+          const aff = npcStatusAtividade(g, id)?.affinity ?? s.npcMemory[id]?.affinity ?? 0
+          candidatos.push([nome, aff > 0 ? `${nome} ♥` : nome, npcPos(g, id), y, true])
         }
-        if (g.city.lostItem) {
-          const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
-          candidatos.push(['Lena', lenaText, s.lena, 1.6, true])
+        for (const n of g.city.npcs) {
+          if (n.if && !has(s, n.if)) continue
+          rotuloMorador(n.id, g.city.speakers[n.who] ?? n.id, 2.3)
+        }
+        for (const p of participantesAtividade(g)) {
+          if (idsPacote.has(p.id)) continue
+          rotuloMorador(p.id, g.city.speakers[p.id] ?? p.id, p.rotuloY)
         }
         for (const sp of g.city.spots ?? []) candidatos.push([sp.label, sp.label, sp.at, 1.6, true])
         for (const p of orderProps) candidatos.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
