@@ -1,0 +1,38 @@
+Verificação adversarial dos testes de regressão da revisão #334 (07/12/2026).
+
+Procedimento: `git stash push` apenas dos fontes corrigidos (src/content/xian-paomo.ts,
+src/core/conversa/motor.ts, src/core/conversa/turno.ts, src/render/china.ts), mantendo os
+testes novos na árvore; `npx vitest run src/render/china.test.ts src/core/paomo.test.ts
+src/core/conversa/conversa.test.ts`; `git stash pop`.
+
+Sem as correções, os 4 testes novos REPROVAM (saída transcrita da execução):
+
+     × mandarim: a palavra chinesa segmentada puxa a lembrança certa (o bloco inteiro não casava) 7ms
+     × frente explícita manda na fachada: fileira oeste da Beiyuanmen olha para a rua (+x), não para o vizinho 5ms
+     × casario e bocas da viela em xian-mapa: toda frente explícita tem lanternas desse lado 8ms
+     × pinyin do A1 bate com o hanzi: 二十块 é èrshí kuài (20), nunca èrshíwǔ (二十五, 25) 6ms
+     Test Files  3 failed (3)
+          Tests  4 failed | 35 passed (39)
+
+Com as correções (árvore restaurada), os mesmos arquivos passam:
+     Test Files  5 passed (5)   [china, paomo, conversa/conversa, conversa, beiyuanmen]
+          Tests  49 passed (49)
+
+O teste de preço/prompt (conversa.test.ts: "a venda na conversa cobra o mesmo que a cena")
+também reprova sem a correção: a ficha dizia preco 20 e a cena cost 300, e sistemaEstavel
+de LAO_MA continha "20 ienes".
+
+Segmentação conferida no node 24 do servidor:
+  Intl.Segmenter('zh') de '我要一个羊肉泡馍' → ['我要', '一个', '羊肉', '泡', '馍']
+  Intl.Segmenter('zh') de '羊肉泡馍'         → ['羊肉', '泡', '馍']
+  Intl.Segmenter('zh') de '你好'             → ['你好']
+→ a palavra comum '羊肉' casa entre entrada e lembrança; o bloco inteiro (comportamento
+antigo do motor) nunca casava.
+
+Fronteira PR #307 (revisada antes e depois das correções):
+  git diff origin/main...HEAD -- src/content/strasbourg-mapa.ts 'src/content/kyoto*' scripts/visual
+  → 0 bytes (ver fronteira.txt).
+  public/ sem nenhum arquivo novo no diff da missão (zero GLB/arte nova).
+
+Rumo inicial do herói (scene.ts): atan2(hug − start) = atan2(0, −12) = π → frente (0, −1) = norte.
+Travado em teste (scene-interiores.test.ts) junto com estação 西安站 caminhável (isBlocked false).

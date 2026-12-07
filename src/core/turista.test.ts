@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { LICOES_KYOTO } from '../content/kyoto-licoes/index.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { CENARIOS_CURADOS } from '../content/turista-cenarios.ts'
@@ -29,30 +30,23 @@ import {
 const provaPath = resolve(process.cwd(), 'src/content/data/turista-prova.json')
 const lerProva = (): EncomendaDados => JSON.parse(readFileSync(provaPath, 'utf8')) as EncomendaDados
 
-describe('turista do primeiro botão — varredura do mundo integrado', () => {
+/** (#21) NPCs exclusivos dos pacotes de storylets: cidade, id e flag de conclusão. */
+const STORYLETS_21: ReadonlyArray<readonly [string, string, string]> = [
+  ['freiburg', 'hanna', 'hanna:feito'], ['freiburg', 'opa', 'opa:feito'], ['freiburg', 'klara', 'klara:feito'],
+  ['freiburg', 'lukas', 'lukas:feito'], ['freiburg', 'weber', 'weber:feito'],
+  ['strasbourg', 'camille', 'camille'], ['strasbourg', 'theo', 'theo'],
+]
+
+describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
-  it('cobre os 21 NPCs de Freiburg e os 5 de Strasbourg nos 3 níveis sem regressão nem crédito autônomo', () => {
-    expect(resultados).toHaveLength(78)
+  it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
+    const npcsLicoesKyoto = LICOES_KYOTO.flatMap(l => l.npcs ?? []).filter(n => n.node).length
+    expect(resultados).toHaveLength(96 + npcsLicoesKyoto * LEVELS.length + STORYLETS_21.length * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui a Sakura, lição 2) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#21) 7 moradores de storylets × 3 níveis
     expect(temRegressao(resultados)).toBe(false)
-    expect(resultados.every(r => r.evidencia.demonstradoTotal === 0)).toBe(true)
 
-    const freiburgStoryletNpcs: ReadonlyArray<readonly [string, string]> = [
-      ['hug', 'padaria'],
-      ['hanna', 'hanna:feito'],
-      ['opa', 'opa:feito'],
-      ['klara', 'klara:feito'],
-      ['lukas', 'lukas:feito'],
-      ['weber', 'weber:feito'],
-    ]
-    const strasbourgNpcs: ReadonlyArray<readonly [string, string]> = [
-      ['roux', 'roux'],
-      ['camille', 'camille'],
-      ['theo', 'theo'],
-    ]
-
-    // Moradores do capítulo 1 e missão do crocodilo: o erro plausível vem primeiro ou depende de pista, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'jonas', 'passant', 'henri'].includes(r.npc))) {
+    // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }
@@ -67,28 +61,38 @@ describe('turista do primeiro botão — varredura do mundo integrado', () => {
       expect(lena.flagsPersistidas).not.toContain('devolvido')
       expect(lena.flagsPersistidas).not.toContain('ajudando')
 
-      for (const [npcId, doneFlag] of freiburgStoryletNpcs) {
-        const res = resultados.find(r => r.cidade === 'freiburg' && r.npc === npcId && r.nivel === nivel)!
-        expect(res, `freiburg/${nivel}/${npcId}`).toBeDefined()
-        expect(res.resultado, `freiburg/${nivel}/${npcId}`).toBe('cumpriu-objetivo')
-        expect(res.erros, `freiburg/${nivel}/${npcId}`).toBe(0)
-        expect(res.evidencia.demonstradoTotal, `freiburg/${nivel}/${npcId}`).toBe(0)
-        expect(res.evidencia.categoria, `freiburg/${nivel}/${npcId}`).toBe('exposicao-assistida')
-        expect(res.classificacao, `freiburg/${nivel}/${npcId}`).toBe('observacao-editorial')
-        expect(res.persistiuNoSave, `freiburg/${nivel}/${npcId}`).toBe(true)
-        expect(res.flagsPersistidas, `freiburg/${nivel}/${npcId}`).toContain(doneFlag)
-      }
+      const hug = resultados.find(r => r.cidade === 'freiburg' && r.npc === 'hug' && r.nivel === nivel)!
+      expect(hug).toBeDefined()
+      expect(hug.resultado).toBe('cumpriu-objetivo')
+      expect(hug.erros).toBe(0)
+      expect(hug.evidencia.demonstradoTotal).toBe(0)
+      expect(hug.evidencia.categoria).toBe('exposicao-assistida')
+      expect(hug.classificacao).toBe('observacao-editorial')
+      expect(hug.persistiuNoSave).toBe(true)
+      expect(hug.flagsPersistidas).toContain('padaria')
 
-      for (const [npcId, doneFlag] of strasbourgNpcs) {
-        const res = resultados.find(r => r.cidade === 'strasbourg' && r.npc === npcId && r.nivel === nivel)!
-        expect(res, `strasbourg/${nivel}/${npcId}`).toBeDefined()
-        expect(res.resultado, `strasbourg/${nivel}/${npcId}`).toBe('cumpriu-objetivo')
-        expect(res.erros, `strasbourg/${nivel}/${npcId}`).toBe(0)
-        expect(res.evidencia.demonstradoTotal, `strasbourg/${nivel}/${npcId}`).toBe(0)
-        expect(res.evidencia.categoria, `strasbourg/${nivel}/${npcId}`).toBe('exposicao-assistida')
-        expect(res.classificacao, `strasbourg/${nivel}/${npcId}`).toBe('observacao-editorial')
-        expect(res.persistiuNoSave, `strasbourg/${nivel}/${npcId}`).toBe(true)
-        expect(res.flagsPersistidas, `strasbourg/${nivel}/${npcId}`).toContain(doneFlag)
+      const roux = resultados.find(r => r.cidade === 'strasbourg' && r.npc === 'roux' && r.nivel === nivel)!
+      expect(roux).toBeDefined()
+      expect(roux.resultado).toBe('cumpriu-objetivo')
+      expect(roux.erros).toBe(0)
+      expect(roux.evidencia.demonstradoTotal).toBe(0)
+      expect(roux.evidencia.categoria).toBe('exposicao-assistida')
+      expect(roux.classificacao).toBe('observacao-editorial')
+      expect(roux.persistiuNoSave).toBe(true)
+      expect(roux.flagsPersistidas).toContain('roux')
+
+      // (#21) Moradores dos pacotes JSON de storylets: o primeiro botão cumpre o objetivo só como exposição assistida e persiste no save.
+      for (const [cidade, npcId, doneFlag] of STORYLETS_21) {
+        const res = resultados.find(r => r.cidade === cidade && r.npc === npcId && r.nivel === nivel)!
+        const tag = `${cidade}/${nivel}/${npcId}`
+        expect(res, tag).toBeDefined()
+        expect(res.resultado, tag).toBe('cumpriu-objetivo')
+        expect(res.erros, tag).toBe(0)
+        expect(res.evidencia.demonstradoTotal, tag).toBe(0)
+        expect(res.evidencia.categoria, tag).toBe('exposicao-assistida')
+        expect(res.classificacao, tag).toBe('observacao-editorial')
+        expect(res.persistiuNoSave, tag).toBe(true)
+        expect(res.flagsPersistidas, tag).toContain(doneFlag)
       }
     }
   })

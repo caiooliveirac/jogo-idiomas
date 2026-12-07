@@ -3,17 +3,24 @@ import { furnishings } from './ambiente.ts'
 import { buildingSolids, type Side, type Solid } from './entrada.ts'
 import { escala } from './escala.ts'
 import type { InteriorDef } from './interiores.ts'
+import type { AmbienteLuz } from './luz.ts'
+import type { ConteudoMultidao } from './multidao.ts'
 import type { Vec } from './types.ts'
 
 /** Modelo pintado (public/modelos/<nome>.glb) que substitui o desenho simples; a colisão continua a da caixa.
  * `giro` em radianos sobre y (0 = frente do modelo para +x, a convenção do Tripo, medida nos .glb); `area` ocupa outra pegada (ex.: o Münster inteiro). */
 export interface Marco { nome: string; giro?: number; area?: { x: number; z: number; w: number; d: number } }
-export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca'; modelo?: Marco; parteDe?: string
+export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' | 'machiya' | 'templo' | 'torii' | 'torre-tambor' | 'mesquita' | 'loja-xian' | 'paifang' | 'quiosque'; modelo?: Marco; parteDe?: string
   /** Casario: lado da fachada (senão, o voltado para o centro) e kit próprio (senão, o do mapa). */
   frente?: '+x' | '-x' | '+z' | '-z'; kit?: string[] }
 export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco' | 'estojo'; r?: number; modelo?: Marco }
 
 export interface MapData {
+  /** Arquitetura da cidade: 'europa' (padrão: enxaimel, calcário, casario pintado ao fundo), 'japao' (render/japao.ts)
+   * ou 'china' (render/china.ts). Fora de 'europa', nada de fachada, telhado de duas águas nem casario europeu ao fundo. */
+  estilo?: 'europa' | 'japao' | 'china'
+  /** Gente sem fala da cidade (core/multidao.ts); Freiburg usa content/multidao-freiburg.ts se ausente. */
+  multidao?: ConteudoMultidao
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number }
   ground: string
   street?: { x: number; z: number; w: number; d: number }
@@ -42,6 +49,33 @@ export interface MapData {
   interiors?: InteriorDef[]
   /** Volumes sólidos extras para colisão pedestre (reaproveitados pelos interiores). */
   extraSolids?: Solid[]
+  /** Ruas nomeadas da cidade (nome real, eixo de/até, largura em m): contam na meta de ruas (core/metas.ts). */
+  ruas?: { nome: string; de: Vec; ate: Vec; largura: number }[]
+  /** Céu, luz e chão próprios da cidade (meta de ambiente). Sem isto, a cidade usa o ambiente padrão de render/ambiente.ts. */
+  ambiente?: AmbienteMapa
+}
+
+/** Céu físico (Sky do three.js, também usado no reflexo/IBL) e fundo da cidade. Omitido = padrão. */
+export interface AmbienteCeu {
+  turbidity?: number
+  rayleigh?: number
+  mieCoefficient?: number
+  mieDirectionalG?: number
+  /** Cor de fundo atrás do céu de dia e de noite (hex). */
+  fundoDia?: string
+  fundoNoite?: string
+  /** Base de `scene.environmentIntensity` (luz que vem do céu refletido). */
+  intensidadeAmbiente?: number
+}
+
+export type { AmbienteLuz }
+
+/** Ambiente próprio da cidade: céu, luz (core/luz.ts) e textura do chão em public/texturas/. */
+export interface AmbienteMapa {
+  ceu?: AmbienteCeu
+  luz?: AmbienteLuz
+  /** Arquivo em public/texturas/ (ex.: 'chao_freiburg.jpg'); sem isto, o chão padrão. */
+  chao?: string
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
@@ -123,12 +157,12 @@ export function isBlocked(m: MapData, p: Vec) { return blocked(m, p) }
  * ligações verificadas contra os mesmos obstáculos do movimento; não simula
  * teleporte nem depende da geometria do renderizador.
  */
-export function walkingRoute(m: MapData, from: Vec, to: Vec): Vec[] {
+export function walkingRoute(m: MapData, from: Vec, to: Vec, avoid?: (p: Vec) => boolean): Vec[] {
   const clear = (a: Vec, b: Vec) => {
     const n = Math.max(1, Math.ceil(dist(a, b) / 0.2))
     for (let i = 1; i <= n; i++) {
       const p = { x: a.x + (b.x - a.x) * i / n, z: a.z + (b.z - a.z) * i / n }
-      if (isBlocked(m, p)) return false
+      if (isBlocked(m, p) || avoid?.(p)) return false
     }
     return true
   }

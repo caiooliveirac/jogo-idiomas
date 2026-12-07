@@ -130,6 +130,14 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    id: 'kyoto', titulo: 'Um carpinteiro de Kyoto', abre: 'haruto:c1',
+    etapas: [
+      { feito: 'haruto:vogt', objetivo: 'Diga ao Haruto onde encontrar o Herr Vogt', onde: 'perto do Fischbrunnen' },
+      { feito: 'haruto:sommer', objetivo: 'Outro dia: indique ao Haruto uma oficina com boas ferramentas', onde: 'perto do Fischbrunnen' },
+      { feito: 'pista:kyoto', objetivo: 'Outro dia: despeça-se do Haruto, que volta para Kyoto', onde: 'perto do Fischbrunnen' },
+    ],
+  },
+  {
     id: 'carimbos', titulo: 'Carimbos do caderno', abre: 'wanderbuch', paralelo: true,
     etapas: [
       { feito: 'wanderbuch:ganho', objetivo: 'Joris, o carpinteiro em andança' },

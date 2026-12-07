@@ -9,6 +9,7 @@ const p = (n: Level, a1: string, a2: string, b1: string) => (n === 'A1' ? a1 : n
 
 const capitulo = (n: Level): Dialog => ({
   seidel_abend: {
+    curriculo: ['de.can.pedir-comida-e-bebida', 'de.can.contar-um-evento', 'de.can.puxar-conversa-curta', 'de.gram.perfekt-regulares-e-ieren'],
     lines: [
       { who: 'seidel', de: p(n, 'Guten Abend!', 'Guten Abend! Schön, dass Sie da sind.', 'Guten Abend! Schön, dass Sie wieder hier sind.'), pt: 'Boa noite! Que bom que você veio.' },
       { who: 'seidel', if: 'dia:seg', de: p(n, 'Herr Vogt war heute in der Werkstatt.', 'Herr Vogt war heute wieder in der Werkstatt.', 'Herr Vogt war heute wieder bei Frau Sommer in der Werkstatt.'), pt: 'O Herr Vogt esteve hoje de novo na oficina.' },
@@ -29,6 +30,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   seidel_ohne: {
+    curriculo: ['de.can.falar-de-festas-e-tradicoes', 'de.can.dizer-dias-da-semana', 'de.gram.verbos-posicao-e-direcao', 'de.can.falar-de-aprendizagem-e-duvidas'],
     semGlosa: true,
     lines: [
       { who: 'seidel', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, dann sprechen wir heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -46,6 +48,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   lenz_sonntag: {
+    curriculo: ['de.can.descrever-a-cidade', 'de.can.falar-de-cultura-e-historia', 'de.gram.tempo-am-um-von-bis', 'de.gram.in-com-acusativo'],
     lines: [
       { who: 'lenz', de: p(n, 'Sonntag! Ich gehe auf den Schlossberg.', 'Am Sonntag gehe ich auf den Schlossberg.', 'Am Sonntag gehe ich immer auf den Schlossberg.'), pt: 'Aos domingos eu subo o Schlossberg.' },
       { who: 'lenz', de: p(n, 'Dort sieht man die ganze Stadt.', 'Von dort sieht man die ganze Stadt.', 'Von dort oben sieht man die ganze Stadt und das Münster.'), pt: 'De lá se vê a cidade inteira.' },
@@ -63,6 +66,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   lenz_ohne: {
+    curriculo: ['de.can.descrever-a-cidade', 'de.can.localizar-com-dativo', 'de.can.falar-de-aprendizagem-e-duvidas'],
     semGlosa: true,
     lines: [
       { who: 'lenz', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -80,9 +84,11 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   sommer_auftrag: {
+    curriculo: ['de.can.falar-do-dia-de-trabalho', 'de.can.apresentar-um-tema-curto', 'de.can.falar-de-oficina-e-conserto', 'de.gram.adjetivo-com-sein'],
     lines: [
       { who: 'sommer', de: p(n, 'Ich habe eine Uhr. Sie ist kaputt.', 'Heute habe ich eine kaputte Uhr. Helfen Sie mir?', 'Heute ist eine alte Uhr gekommen, sie steht still. Helfen Sie mir?'), pt: 'Hoje chegou um relógio parado. Me ajuda?' },
       { who: 'sommer', de: p(n, 'Was machen wir zuerst?', 'Was machen wir zuerst?', 'Was ist der erste Schritt?'), pt: 'O que fazemos primeiro?' },
+      { who: 'sommer', if: 'rev:nagel', de: p(n, 'Ohne Nagel, wie Haruto!', 'Heute ohne Nagel, wie bei Haruto!', 'Heute arbeiten wir ohne Nagel, wie Haruto in Kyoto.'), pt: 'Hoje sem prego, como o Haruto!' },
     ],
     choices: [
       { de: p(n, 'Wir werfen sie weg!', 'Wir werfen sie weg!', 'Die werfen wir weg, oder?'), pt: 'Jogamos fora!', ok: false,
@@ -96,6 +102,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   sommer_ohne: {
+    curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.falar-da-rotina-diaria', 'de.can.falar-de-aprendizagem-e-duvidas'],
     semGlosa: true,
     lines: [
       { who: 'sommer', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },

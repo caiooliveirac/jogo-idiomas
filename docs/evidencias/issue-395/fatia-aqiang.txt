@@ -1,0 +1,17 @@
+
+> fatia
+> node scripts/fatia.mjs aqiang
+
+# aqiang · xian · A1 · nome: Ā Qiáng
+npc aqiang em (24, -29) abre aqiang_dagu · encerra com aqiang:dagu · modelo fig_estudante
+
+## aqiang_dagu
+  aqiang: 你好！我是阿强，我会打鼓！
+  aqiang: 老周说，你告诉他几点了！ [se laozhou:gulou]
+  aqiang: 刘师傅说，你坐地铁去大雁塔！ [se liushifu:chuzuche]
+  aqiang: 你呢？你会打鼓吗？
+  > 我不能打鼓。  (erro)
+  > 我不会打鼓。  (ok · efeito fechar · grava aqiang:dagu)
+  > 你们周末几点打鼓？  (ok · info)
+
+flags: aqiang:dagu (grava 1, lembra 1) · laozhou:gulou (grava 1, lembra 3) · liushifu:chuzuche (grava 1, lembra 1)

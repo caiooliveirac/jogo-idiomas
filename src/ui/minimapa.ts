@@ -6,6 +6,7 @@ import { setNpcFocus, setTarget } from '../core/game.ts'
 import { marcasDoMapa, type Marca, type Onde } from '../core/painel.ts'
 import { activeInterior, interiorBounds, interiorNpcPosition } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
+import { cantosRua, geometriaRua } from '../core/ruas.ts'
 
 /** Raio (m) que o minimapa mostra em volta do herói. */
 export const RAIO_MINIMAPA = 46
@@ -16,6 +17,8 @@ export interface MapaExtra {
   /** bicicleta estacionada, se houver */
   bicicleta: Vec | null
   pontosEncomenda: readonly Vec[]
+  pontosDescoberta?: readonly Vec[]
+  destinosDescoberta?: readonly Vec[]
   /** posição viva dos moradores (view.moradores()) */
   onde?: Onde
 }
@@ -57,6 +60,14 @@ export function prenderNaBorda(x: number, y: number, c: number, raio: number) {
 
 const TINTA = '#2b2420'
 
+/** Ângulo de texto ao longo de (dx, dy) na tela, virado para nunca ficar de cabeça para baixo (−90°..90°). */
+export function anguloLegivel(dx: number, dy: number) {
+  let a = Math.atan2(dy, dx)
+  if (a > Math.PI / 2) a -= Math.PI
+  else if (a < -Math.PI / 2) a += Math.PI
+  return a
+}
+
 function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: number, H: number, extra: MapaExtra, opts: { mini: boolean; k: number }) {
   const { map: m, state: s } = g
   const { mini, k } = opts
@@ -72,6 +83,11 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   ctx.fillStyle = m.ground
   poligono([{ x: b.minX, z: b.minZ }, { x: b.maxX, z: b.minZ }, { x: b.maxX, z: b.maxZ }, { x: b.minX, z: b.maxZ }]); ctx.fill()
   if (m.street) { ctx.fillStyle = 'rgba(255,255,255,.18)'; ret(m.street.x, m.street.z, m.street.w, m.street.d); ctx.fill() }
+  // ruas nomeadas: a faixa gira com a câmera; o nome só no mapa grande, ao longo da rua e nunca de cabeça para baixo
+  for (const r of m.ruas ?? []) {
+    ctx.fillStyle = 'rgba(120,110,98,.55)'; ctx.strokeStyle = 'rgba(251,245,234,.7)'; ctx.lineWidth = 1 * k
+    poligono(cantosRua(r)); ctx.fill(); ctx.stroke()
+  }
 
   ctx.fillStyle = '#7fb2cf'
   for (const c of m.canais ?? []) { ret(c.x, c.z, c.w, c.d); ctx.fill() }
@@ -96,11 +112,23 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
 
   if (!mini) {
     ctx.font = `italic ${Math.round(12 * k)}px Georgia, serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3 * k
+    // nome de rua nomeada sai só ao longo da faixa: rótulo solto com o mesmo texto não é desenhado de novo
+    const nomesRuas = new Set((m.ruas ?? []).map(r => r.nome.trim().toLocaleLowerCase()))
     for (const l of m.labels) {
+      if (nomesRuas.has(l.text.trim().toLocaleLowerCase())) continue
       const [x, y] = P(l.at)
       ctx.strokeStyle = 'rgba(251,245,234,.85)'; ctx.strokeText(l.text, x, y)
       ctx.fillStyle = TINTA; ctx.fillText(l.text, x, y)
     }
+    ctx.font = `600 ${Math.round(11 * k)}px Georgia, serif`; ctx.textBaseline = 'middle'
+    for (const r of m.ruas ?? []) {
+      const [x, y] = P(geometriaRua(r).centro), [ax, ay] = P(r.de), [bx, by] = P(r.ate)
+      ctx.save(); ctx.translate(x, y); ctx.rotate(anguloLegivel(bx - ax, by - ay))
+      ctx.strokeStyle = 'rgba(251,245,234,.85)'; ctx.strokeText(r.nome, 0, 0)
+      ctx.fillStyle = TINTA; ctx.fillText(r.nome, 0, 0)
+      ctx.restore()
+    }
+    ctx.textBaseline = 'alphabetic'
   }
 
   const c = W / 2, borda = W / 2 - 9 * k
@@ -115,6 +143,32 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   for (const sp of g.city.spots ?? []) { const q = lugar(sp.at); if (!q.fora) bola(q.x, q.y, 4.2 * k, '#d98a24') }
   const orderPoints = extra.pontosEncomenda
   for (const pt of orderPoints) { const q = lugar(pt); if (!q.fora) bola(q.x, q.y, 3.4 * k, '#5d478b') }
+  for (const pt of extra.pontosDescoberta ?? []) {
+    const q = lugar(pt)
+    if (q.fora) continue
+    const r = 4.8 * k
+    ctx.fillStyle = '#1f7a6e'
+    ctx.strokeStyle = '#fff8e6'
+    ctx.lineWidth = 1.6 * k
+    ctx.beginPath()
+    ctx.moveTo(q.x, q.y - r)
+    ctx.lineTo(q.x + r, q.y)
+    ctx.lineTo(q.x, q.y + r)
+    ctx.lineTo(q.x - r, q.y)
+    ctx.closePath()
+    ctx.fill()
+    ctx.stroke()
+  }
+  for (const pt of extra.destinosDescoberta ?? []) {
+    const q = lugar(pt)
+    ctx.fillStyle = '#1f9d6c'
+    ctx.strokeStyle = '#ffd447'
+    ctx.lineWidth = 2.2 * k
+    ctx.beginPath()
+    ctx.arc(q.x, q.y, 5.4 * k, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.stroke()
+  }
 
   const pulso = 1 + 0.18 * Math.sin(s.t * 4)
   const desenharMarca = (mc: Marca) => {
@@ -211,7 +265,7 @@ export function createMinimap(
   getGame: () => Game | null,
   forward: () => Vec,
   orderPoints: readonly Vec[] = [],
-  extra: () => Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde'> = () => ({ rumo: forward(), bicicleta: null }),
+  extra: (g: Game) => Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta'> = () => ({ rumo: forward(), bicicleta: null }),
 ) {
   const ctx = canvas.getContext('2d')!
   let t: Transformacao = { f: forward(), escala: 1, cx: 0, cy: 0 }
@@ -236,7 +290,7 @@ export function createMinimap(
       return
     }
     t = transformacaoMini(forward(), g.state.player, W)
-    desenhar(ctx, g, t, W, W, { ...extra(), pontosEncomenda: orderPoints }, { mini: true, k: W / 120 })
+    desenhar(ctx, g, t, W, W, { ...extra(g), pontosEncomenda: orderPoints }, { mini: true, k: W / 120 })
   }
 }
 

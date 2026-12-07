@@ -1,0 +1,35 @@
+
+> metas
+> node scripts/metas.mjs xian --eixo npcs --minimo 5
+
+Xi'an · Beiyuanmen · moradores com corpo do elenco: 5 / 5 ✓ bateu, pare aqui
+exit 0
+xian A1: 8 cenas, 48 falas, 6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 12, em um lugar só 2, nunca ditas pelo jogador 1
+xian A2: 8 cenas, 48 falas, 9 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 12, em um lugar só 2, nunca ditas pelo jogador 1
+xian B1: 8 cenas, 48 falas, 13.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 12, em um lugar só 2, nunca ditas pelo jogador 1
+Nós novos: dentro da régua.
+> node scripts/lexico.mjs --mapa xian
+
+# xian A1 · 12 palavras-alvo em uso
+Palavras diferentes nas falas: 123 (ordem de grandeza do nível: ~300 palavras (HSK 1, 3.0)) · dos 300 lemas mais comuns do idioma aparecem 47
+Dose de encontros escritos: semente (1–2) 7 · broto (3–7) 5 · firme (8+) 0
+Reusar na próxima cena (1 encontro só): 不吃肉
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): 打鼓
+Uma voz só (2+ encontros): 打鼓, 爷爷
+Voltam sozinhas na boca de um morador (fala com rev:): —
+Parecidas com o português (mais leves): —
+laoma:paomo
+  grava: xian/A1/laoma_pago (laoma), xian/A2/laoma_pago (laoma), xian/B1/laoma_pago (laoma)
+  reage: xian/A1/laobai_roujiamo (laobai), xian/A1/laozhou_gulou (laozhou), xian/A2/laobai_roujiamo (laobai), xian/A2/laozhou_gulou (laozhou), xian/B1/laobai_roujiamo (laobai), xian/B1/laozhou_gulou (laozhou)
+laobai:roujiamo
+  grava: xian/A1/laobai_dabao (laobai), xian/A2/laobai_dabao (laobai), xian/B1/laobai_dabao (laobai)
+  reage: xian/A1/yangayi_piying (yangayi), xian/A2/yangayi_piying (yangayi), xian/B1/yangayi_piying (yangayi)
+yangayi:piying
+  grava: xian/A1/yangayi_piying (yangayi), xian/A2/yangayi_piying (yangayi), xian/B1/yangayi_piying (yangayi)
+  reage: xian/A1/laozhou_gulou (laozhou), xian/A2/laozhou_gulou (laozhou), xian/B1/laozhou_gulou (laozhou)
+laozhou:gulou
+  grava: xian/A1/laozhou_gulou (laozhou), xian/A2/laozhou_gulou (laozhou), xian/B1/laozhou_gulou (laozhou)
+  reage: xian/A1/laobai_roujiamo (laobai), xian/A2/laobai_roujiamo (laobai), xian/B1/laobai_roujiamo (laobai)
+xiaoyun:beiyuanmen
+  grava: xian/A1/xiaoyun_caminho (xiaoyun), xian/A2/xiaoyun_caminho (xiaoyun), xian/B1/xiaoyun_caminho (xiaoyun)
+  reage: xian/A1/laoma_paomo (laoma), xian/A1/yangayi_piying (yangayi), xian/A2/laoma_paomo (laoma), xian/A2/yangayi_piying (yangayi), xian/B1/laoma_paomo (laoma), xian/B1/yangayi_piying (yangayi)

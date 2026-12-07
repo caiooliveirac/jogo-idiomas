@@ -26,7 +26,7 @@ export function validateModuleBoundary(file: string, source: string, kind: 'core
     const [, typeOnly, clause, , target] = match
     const local = /^\.\/(?!\.\.)[\w/-]+\.(?:ts|json)$/.test(target) && !target.includes('/../')
     const data = /^\.\.\/content\/data\/[\w/-]+\.json$/.test(target) || target === '../content/escala.ts'
-    const core = /^(?:\.\.\/)+core\/[\w-]+\.ts$/.test(target)
+    const core = /^(?:\.\.\/)+core\/(?:[\w-]+\/)?[\w-]+\.ts$/.test(target)
     const name = target.split('/').at(-1)
     const schema = name === 'pedagogia.ts' &&
       /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())

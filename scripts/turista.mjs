@@ -9,7 +9,9 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { world } from '../src/content/world.ts'
 import { rpg } from '../src/content/rpg.ts'
+import { DISCOVERIES } from '../src/content/descobertas/index.ts'
 import { CENARIOS_CURADOS } from '../src/content/turista-cenarios.ts'
+import { auditDiscoveriesFirstButton } from '../src/core/descobertas.ts'
 import {
   classificarResultados,
   executarCenariosCurados,
@@ -65,8 +67,20 @@ try {
     const curados = executarCenariosCurados(world, CENARIOS_CURADOS, undefined, { rpg })
     const provaRaw = JSON.parse(readFileSync(provaPadraoPath, 'utf8'))
     const prova = executarEncomendaDados(provaRaw, { rpg })
-    resultados = classificarResultados([...varreduraMain, ...curados, ...prova])
-    titulo = 'Turista do primeiro botão — diagnóstico determinístico (main + cenários curados + prova por dados)'
+    const descobertas = auditDiscoveriesFirstButton(DISCOVERIES, world, undefined, { rpg })
+    const classificados = classificarResultados([...varreduraMain, ...curados, ...prova, ...descobertas])
+    const regDescoberta = new Map(
+      descobertas
+        .filter(r => r.classificacao === 'regressao')
+        .map(r => [`${r.id}::${r.nivel}::${r.estrategia}`, r.motivoClassificacao]),
+    )
+    resultados = classificados.map(r => {
+      const motivo = regDescoberta.get(`${r.id}::${r.nivel}::${r.estrategia}`)
+      return motivo && r.classificacao !== 'regressao'
+        ? { ...r, classificacao: 'regressao', motivoClassificacao: motivo }
+        : r
+    })
+    titulo = 'Turista do primeiro botão — diagnóstico determinístico (main + cenários curados + prova por dados + descobertas)'
   }
 } catch (err) {
   console.error(`Erro ao executar simulador: ${err instanceof Error ? err.message : String(err)}`)
@@ -92,4 +106,5 @@ if (asJson) {
   console.log(formatarRelatorio(resultados, titulo))
 }
 
-process.exit(falhou ? 1 : 0)
+// exitCode (não process.exit): com stdout em pipe, sair à força corta o JSON acima de 64 KB
+process.exitCode = falhou ? 1 : 0

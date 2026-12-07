@@ -1,0 +1,202 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+stdout | src/core/descobertas-convivencia.test.ts > convivência de descobertas após merge > klara-mapa-kaufhaus: ciclo integral e percursos físicos
+klara-mapa-kaufhaus { x: -30, z: 19.2 } joris periodo 105.77676509655343 amostras 2117 distancia 10.63202708800161
+klara-mapa-kaufhaus { x: 27, z: 3.5 } joris periodo 105.77676509655343 amostras 2117 distancia 6.264982043070834
+klara-mapa-kaufhaus { x: -12, z: -35.25 } joris periodo 105.77676509655343 amostras 2117 distancia 44.64944454299272
+klara-mapa-kaufhaus { x: -17.25, z: 37.5 } joris periodo 105.77676509655343 amostras 2117 distancia 27.591864377948742
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 226 minimas {
+  hug: 23.57647573967506,
+  jonas: 43.83901252231907,
+  passant: 6.762538946074876,
+  mia: 70.66652629668229,
+  hoffmann: 73.15272468244159,
+  yilmaz: 50.89127639333016,
+  meier: 39.638347982704246,
+  joris: 7.3078873287883495,
+  'joris-ciclo': 7.3078873287883495
+}
+klara-mapa-kaufhaus rota { x: 27, z: 3.5 } passos 835 minimas {
+  hug: 14.787553755942644,
+  jonas: 7.840092597085147,
+  passant: 10.928620421915753,
+  mia: 17.798178706599504,
+  hoffmann: 18.90568218472435,
+  yilmaz: 1.6433543653053206,
+  meier: 1.9079587467992591,
+  joris: 1.1178886696388313,
+  'joris-ciclo': 1.1178886696388313
+}
+klara-mapa-kaufhaus rota { x: -12, z: -35.25 } passos 316 minimas {
+  hug: 38.201938389678375,
+  jonas: 17.259883174369154,
+  passant: 56.4695714522432,
+  mia: 17.837542819465856,
+  hoffmann: 18.913905084265025,
+  yilmaz: 8.412340881989866,
+  meier: 20.269638250313168,
+  joris: 46.570799401170035,
+  'joris-ciclo': 6.375604408148441
+}
+klara-mapa-kaufhaus rota { x: -17.25, z: 37.5 } passos 384 minimas {
+  hug: 12.27443981027908,
+  jonas: 33.04143473094698,
+  passant: 12.056100555224692,
+  mia: 59.78632282686131,
+  hoffmann: 62.320272790807664,
+  yilmaz: 39.294615742259786,
+  meier: 27.628292063053525,
+  joris: 1.1481461052985003,
+  'joris-ciclo': 1.1481461052985003
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 116 minimas {
+  hug: 14.46441488725587,
+  jonas: 35.80255797867949,
+  passant: 11.947384651043926,
+  mia: 61.59039164085608,
+  hoffmann: 64.27401863973344,
+  yilmaz: 43.55452331485319,
+  meier: 32.71290696056831,
+  joris: 10.454771594674014,
+  'joris-ciclo': 10.454771594674014
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 226 minimas {
+  hug: 23.57647573967506,
+  jonas: 43.83901252231907,
+  passant: 6.762538946074876,
+  mia: 70.66652629668229,
+  hoffmann: 73.15272468244159,
+  yilmaz: 50.89127639333016,
+  meier: 39.638347982704246,
+  joris: 7.3078873287883495,
+  'joris-ciclo': 7.3078873287883495
+}
+klara-mapa-kaufhaus rota { x: -12, z: -35.25 } passos 851 minimas {
+  hug: 23.57713185378798,
+  jonas: 42.886320380470735,
+  passant: 10.928620421915753,
+  mia: 67.1345879395953,
+  hoffmann: 68.45230296927116,
+  yilmaz: 43.1403548869641,
+  meier: 34.25695716146083,
+  joris: 2.085772012299862,
+  'joris-ciclo': 2.085772012299862
+}
+klara-mapa-kaufhaus rota { x: 27, z: 3.5 } passos 964 minimas {
+  hug: 38.11829411108331,
+  jonas: 17.164842083966697,
+  passant: 56.38217587856353,
+  mia: 17.79928288695038,
+  hoffmann: 18.890504717892185,
+  yilmaz: 8.360435152629721,
+  meier: 20.225109065107233,
+  joris: 46.605768517494994,
+  'joris-ciclo': 6.265665739185782
+}
+klara-mapa-kaufhaus rota { x: -17.25, z: 37.5 } passos 301 minimas {
+  hug: 5.274061712422922,
+  jonas: 2.786540373852719,
+  passant: 26.660461577807474,
+  mia: 15.42793204934715,
+  hoffmann: 17.346254679451402,
+  yilmaz: 6.244482833852642,
+  meier: 7.3583765727790365,
+  joris: 18.22962455571636,
+  'joris-ciclo': 1.1331508680274442
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 116 minimas {
+  hug: 14.46184698129704,
+  jonas: 35.80092603914257,
+  passant: 11.947384651043926,
+  mia: 61.58515016287493,
+  hoffmann: 64.2691042289677,
+  yilmaz: 43.558158930922296,
+  meier: 32.721302290355,
+  joris: 10.463361281351167,
+  'joris-ciclo': 10.463361281351167
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 226 minimas {
+  hug: 23.57647573967506,
+  jonas: 43.83901252231907,
+  passant: 6.762538946074876,
+  mia: 70.66652629668229,
+  hoffmann: 73.15272468244159,
+  yilmaz: 50.89127639333016,
+  meier: 39.638347982704246,
+  joris: 7.3078873287883495,
+  'joris-ciclo': 7.3078873287883495
+}
+klara-mapa-kaufhaus rota { x: -17.25, z: 37.5 } passos 394 minimas {
+  hug: 11.453138905049729,
+  jonas: 32.33591986192616,
+  passant: 11.919013249119862,
+  mia: 58.88922029022587,
+  hoffmann: 61.42793911825877,
+  yilmaz: 40.31857128803186,
+  meier: 29.857829486005905,
+  joris: 10.448031727689173,
+  'joris-ciclo': 10.448031727689173
+}
+klara-mapa-kaufhaus rota { x: 27, z: 3.5 } passos 782 minimas {
+  hug: 3.22447282220383,
+  jonas: 1.4170991404726678,
+  passant: 27.840315389784408,
+  mia: 14.541664278891876,
+  hoffmann: 16.90016641929895,
+  yilmaz: 6.324612108174839,
+  meier: 11.758865173041514,
+  joris: 18.439932834003287,
+  'joris-ciclo': 2.000624902374256
+}
+klara-mapa-kaufhaus rota { x: -12, z: -35.25 } passos 316 minimas {
+  hug: 38.2815897810109,
+  jonas: 17.345081881829028,
+  passant: 56.4695714522432,
+  mia: 17.84592791459204,
+  hoffmann: 18.909927437413106,
+  yilmaz: 8.473303138879588,
+  meier: 20.32531884396035,
+  joris: 46.570799401170035,
+  'joris-ciclo': 6.463499268494205
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 267 minimas {
+  hug: 23.509455765288656,
+  jonas: 42.628173703289576,
+  passant: 11.084605326697341,
+  mia: 69.56478806101464,
+  hoffmann: 71.78832364920824,
+  yilmaz: 46.77371724590638,
+  meier: 34.898862803822134,
+  joris: 1.8105247971637741,
+  'joris-ciclo': 1.8105247971637741
+}
+
+ ✓ src/core/descobertas-convivencia.test.ts > convivência de descobertas após merge > klara-mapa-kaufhaus: ciclo integral e percursos físicos 1650ms
+stdout | src/core/descobertas-convivencia.test.ts > convivência de descobertas após merge > camille-orientacao-gare: ciclo integral e percursos físicos
+camille-orientacao-gare rota { x: -21, z: 4 } passos 67 minimas { roux: 27.63549359519385 }
+camille-orientacao-gare rota { x: 0, z: 1.5 } passos 291 minimas { roux: 10.15449977499673 }
+camille-orientacao-gare rota { x: -10, z: 9 } passos 169 minimas { roux: 10.154820656026828 }
+camille-orientacao-gare rota { x: 5, z: 20 } passos 282 minimas { roux: 10.457569706379372 }
+camille-orientacao-gare rota { x: -21, z: 4 } passos 480 minimas { roux: 10.459456926831663 }
+camille-orientacao-gare rota { x: -21, z: 4 } passos 67 minimas { roux: 27.63549359519385 }
+camille-orientacao-gare rota { x: -10, z: 9 } passos 166 minimas { roux: 16.085177995233657 }
+camille-orientacao-gare rota { x: 0, z: 1.5 } passos 171 minimas { roux: 10.081113638673266 }
+camille-orientacao-gare rota { x: 5, z: 20 } passos 366 minimas { roux: 7.6629686212848505 }
+camille-orientacao-gare rota { x: -21, z: 4 } passos 480 minimas { roux: 10.45849966596639 }
+camille-orientacao-gare rota { x: -21, z: 4 } passos 67 minimas { roux: 27.63549359519385 }
+camille-orientacao-gare rota { x: 5, z: 20 } passos 481 minimas { roux: 9.717482602227438 }
+camille-orientacao-gare rota { x: 0, z: 1.5 } passos 366 minimas { roux: 7.978296106844897 }
+camille-orientacao-gare rota { x: -10, z: 9 } passos 169 minimas { roux: 9.996565137968785 }
+camille-orientacao-gare rota { x: -21, z: 4 } passos 166 minimas { roux: 15.97215085559615 }
+
+ ✓ src/core/descobertas-convivencia.test.ts > convivência de descobertas após merge > camille-orientacao-gare: ciclo integral e percursos físicos 119ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:19:08
+   Duration  2.06s (tests 92%, transform 5%, import 3%)
+

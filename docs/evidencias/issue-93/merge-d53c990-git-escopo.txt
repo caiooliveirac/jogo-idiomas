@@ -1,0 +1,69 @@
+# Verificação de escopo e merge com origin/main (d53c990)
+HEAD: 044fd2e48ce68de147d19d3d11af0635caf8ee51
+Parent 1 (mission/93 anterior): 2534b8e81d237e13a62be922735d52bc6757c51e
+Parent 2 (origin/main): d53c9904bd8461510b1b7450fe769c675c9a8049
+merge-base --is-ancestor d53c990 HEAD: OK (exit 0)
+
+## Arquivos alterados pelo merge commit (HEAD^1..HEAD)
+ public/modelos/CREDITOS.md         |   4 +++
+ public/modelos/fig_estudante.glb   | Bin 0 -> 1048368 bytes
+ public/modelos/fig_senhora.glb     | Bin 0 -> 1009580 bytes
+ public/modelos/fig_trabalhador.glb | Bin 0 -> 1033700 bytes
+ public/modelos/fig_turista.glb     | Bin 0 -> 1018028 bytes
+ src/content/elenco.ts              |   7 +++--
+ src/content/rostos.ts              |  28 ++++++++++++++++++
+ src/render/modelo.ts               |   8 ++++-
+ src/render/rosto.ts                |  58 +++++++++++++++++++++++++++++++++++++
+ 9 files changed, 101 insertions(+), 4 deletions(-)
+
+## Arquivos diferentes entre origin/main (d53c990) e HEAD
+ docs/evidencias/issue-107/check-build.txt          |  209 ++
+ docs/evidencias/issue-107/turista.txt              |   68 +
+ .../issue-113/base-atual-check-build-turista.txt   |  249 ++
+ docs/evidencias/issue-113/check-build-turista.txt  |  245 ++
+ docs/evidencias/issue-113/escopo-e-base.txt        |   95 +
+ docs/evidencias/issue-113/qa-ui-e-cli.txt          |   55 +
+ .../issue-130/merge-main-check-build-turista.txt   |  353 +++
+ docs/evidencias/issue-136/build.txt                |   20 +
+ docs/evidencias/issue-136/check.txt                |  170 ++
+ docs/evidencias/issue-136/convivencia.txt          |  202 ++
+ docs/evidencias/issue-136/git.txt                  |   47 +
+ docs/evidencias/issue-136/handoff.md               |    5 +
+ docs/evidencias/issue-136/turista.txt              |   69 +
+ docs/evidencias/issue-182/check-build.txt          |  776 ++++++
+ docs/evidencias/issue-182/git-escopo.txt           |  103 +
+ docs/evidencias/issue-182/turista-lexico.txt       |  129 +
+ .../issue-93/merge-f64b515-check-build-turista.txt |  585 +++++
+ docs/evidencias/issue-93/r2t6-issue-136.md         |    6 +
+ docs/evidencias/issue-95/check-build.txt           |  208 ++
+ docs/evidencias/issue-96/check-build.txt           |  208 ++
+ docs/vault-patch.md                                |   23 +-
+ index.html                                         |   49 +-
+ scripts/turista.mjs                                |   18 +-
+ scripts/validar-entrega.mjs                        |   22 +
+ .../descobertas/camille-orientacao-gare.json       |  915 +++++++
+ src/content/descobertas/index.ts                   |   14 +
+ src/content/descobertas/klara-mapa-kaufhaus.json   |  915 +++++++
+ src/content/rpg.ts                                 |    2 +
+ src/core/descobertas-casos.test.ts                 |  582 +++++
+ src/core/descobertas-convivencia.test.ts           |   89 +
+ src/core/descobertas.test.ts                       | 1520 ++++++++++++
+ src/core/descobertas.ts                            | 2620 ++++++++++++++++++++
+ src/core/game.ts                                   |   24 +-
+ src/core/map.ts                                    |    4 +-
+ src/core/pedagogia.ts                              |  160 +-
+ src/core/validar-entrega.test.ts                   |   16 +
+ src/main.ts                                        |  178 +-
+ src/ui/descobertas-revisao.test.ts                 |  644 +++++
+ src/ui/descobertas.test.ts                         | 1197 +++++++++
+ src/ui/descobertas.ts                              | 1066 ++++++++
+ src/ui/hud.ts                                      |   66 +-
+ src/ui/minimapa.ts                                 |   32 +-
+ src/ui/missao.ts                                   |    4 +-
+ src/ui/painel.ts                                   |    2 +-
+ src/ui/pedagogia-bridge.ts                         |   43 +-
+ src/ui/trem.ts                                     |   45 +-
+ 46 files changed, 13970 insertions(+), 82 deletions(-)
+
+## Verificação de caminhos proibidos (public/, src/render/, mapas/cidades/elenco/rostos/encomendas/interiores) vs origin/main
+ZERO diferenças em caminhos fora do escopo contra origin/main.

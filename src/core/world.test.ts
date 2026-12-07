@@ -44,6 +44,36 @@ describe('mundo e trem', () => {
     expect(s.hero.money).toBe(3000 - 120)
   })
 
+  for (const level of LEVELS) it(`${level}: Kyoto (japonês) roda na mesma engine com o mesmo herói`, () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('kyoto')
+    const hero = newHero('kyoto'); hero.level = 2
+    const { content, map } = world.cities.kyoto
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.hero.items.dango).toBe(1)
+    expect(s.hero.level).toBe(2)
+  })
+
+  it("Freiburg tem trem para Xi'an e vice-versa; a viagem leva o herói à estação 西安站", () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('xian')
+    expect(destinations(world, 'xian').map(d => d.to)).toContain('freiburg')
+    const h = newHero()
+    expect(travel(h, world, 'xian').ok).toBe(true)
+    expect(h.city).toBe('xian')
+    expect(world.cities.xian.country).toBe('China')
+    expect(world.cities.xian.content.lang).toBe('zh')
+  })
+
+  for (const level of LEVELS) it(`${level}: Xi'an (mandarim) roda na mesma engine: Xiǎo Yún fecha, Lǎo Mǎ lembra e encerra`, () => {
+    const hero = newHero('xian'); hero.level = 2
+    const { content, map } = world.cities.xian
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.flags).toEqual(expect.arrayContaining(['xiaoyun:oi', 'xiaoyun:beiyuanmen', 'laoma:pediu', 'laoma:paomo']))
+    expect(s.hero.items.paomo).toBe(1)
+    expect(s.hero.money).toBe(3000 - 300)
+  })
+
   it('toda cidade tem estação no mapa e moradores com nós existentes', () => {
     for (const { content, map } of Object.values(world.cities)) {
       expect(map.stations?.length).toBeGreaterThan(0)

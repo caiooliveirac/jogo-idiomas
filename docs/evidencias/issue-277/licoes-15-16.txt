@@ -1,0 +1,2 @@
+ja.licao.irodori-a1-15             A1   9 itens · no jogo 7 · irodori-a1 · Lesson 15 · kyoto/sato_loja, kyoto/morador:sato, kyoto/sato_andares, kyoto/sato_kaimono, kyoto/sato_placas
+ja.licao.irodori-a1-16             A1  10 itens · no jogo 10 · irodori-a1 · Lesson 16 · kyoto/kenji_preco, kyoto/kenji_caixa, kyoto/morador:kenji, kyoto/kenji_konbini, kyoto/morador:tanaka, kyoto/kenji_kazu
