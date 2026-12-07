@@ -35,11 +35,11 @@ describe('turista do primeiro botão — varredura da main', () => {
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
     const npcsLicoesKyoto = LICOES_KYOTO.flatMap(l => l.npcs ?? []).filter(n => n.node).length
-    expect(resultados).toHaveLength(114 + npcsLicoesKyoto * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui Sakura, Yūki, Fumiko, Kazuo, Kōsei, Ren, Aoi, Sora, Sato, Kenji, Yamada, Mika) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#453) Mathis (Strasbourg) × 3 níveis + (#309) Ḥasan e ʿAmm Sayyid (Cairo) × 3 níveis + (#483) Salma, Nadia e Karim (Cairo) × 3 níveis
+    expect(resultados).toHaveLength(114 + npcsLicoesKyoto * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui Sakura, Yūki, Fumiko, Kazuo, Kōsei, Ren, Aoi, Sora, Sato, Kenji, Yamada, Mika e, #256, Sota e Naoko) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#453) Mathis (Strasbourg) × 3 níveis + (#309) Ḥasan e ʿAmm Sayyid (Cairo) × 3 níveis + (#483) Salma, Nadia e Karim (Cairo) × 3 níveis
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'kosei', 'ren', 'xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing', 'mathis', 'salma', 'nadia', 'karim'].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'kosei', 'ren', 'xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing', 'mathis', 'sota', 'naoko', 'salma', 'nadia', 'karim'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }

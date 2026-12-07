@@ -1,0 +1,24 @@
+# npm run lexico -- --cidade kyoto (branch merged)
+> node scripts/lexico.mjs --cidade kyoto
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+Achados em kyoto:
+  kyoto A1 daiki_tennai · rara-sem-glosa: 店内, 持ち帰り
+  kyoto A2 daiki_tennai · rara-sem-glosa: 店内, 持ち帰り
+  kyoto B1 daiki_tennai · rara-sem-glosa: 店内, 持ち帰り
+  → rara-sem-glosa: palavra fora da faixa de frequência do nível e fora do `lexicon`: troque por uma comum ou ponha no `lexicon` da cidade (ganha glosa e entra na revisão)
+
+# Os mesmos 3 achados (daiki_tennai, exceção documentada #398) saem na origin/main pura (worktree 1bc9e5e1): nada novo.
+
+# npm run lexico (padrão, o que o check roda)
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+
+# npm run curriculo -- --checar
+
+matriz do currículo em dia
+
+# npm run curriculo -- ja --licoes (L13/L14)
+ja.licao.irodori-a1-13             A1  12 itens · no jogo 12 · irodori-a1 · Lesson 13 · kyoto/kyoto_l13_trem, kyoto/morador:sota, kyoto/kyoto_l13_anuncio, kyoto/kyoto_l13_trajeto, kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/kyoto_l13_placas
+ja.licao.irodori-a1-14             A1   8 itens · no jogo 8 · irodori-a1 · Lesson 14 · kyoto/kyoto_l14_banheiro, kyoto/morador:naoko, kyoto/kyoto_l14_telefone, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja

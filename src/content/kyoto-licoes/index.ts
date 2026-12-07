@@ -11,6 +11,8 @@ import { licao09 } from './licao-09.ts'
 import { licao10 } from './licao-10.ts'
 import { licao11 } from './licao-11.ts'
 import { licao12 } from './licao-12.ts'
+import { licao13 } from './licao-13.ts'
+import { licao14 } from './licao-14.ts'
 import { licao15 } from './licao-15.ts'
 import { licao16 } from './licao-16.ts'
 import { licao17 } from './licao-17.ts'
@@ -36,6 +38,8 @@ export const LICOES_KYOTO: LicaoKyoto[] = [
   licao10,
   licao11,
   licao12,
+  licao13,
+  licao14,
   licao15,
   licao16,
   licao17,

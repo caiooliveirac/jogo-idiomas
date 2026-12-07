@@ -1,0 +1,67 @@
+=== Ancestralidade e grafo pós-merge ===
+3f7d01ac99782426b7ad8150353c6316dfe25179
+15aa5b11f144712ad3686be8c75d89b533fd8c4d
+1bc9e5e1d08ffd23a587d7e0157f83a07b9fb8c4
+1bc9e5e1d08ffd23a587d7e0157f83a07b9fb8c4
+is-ancestor HEAD_in (15aa5b11): true
+is-ancestor missao/base (1bc9e5e1): true
+
+=== Diff exclusivo contra missao/base (1bc9e5e1) ===
+M	docs/curriculo/matriz.md
+A	docs/evidencias/issue-266/check-build.log
+A	docs/evidencias/issue-266/curriculo-lexico-consequencias.txt
+A	docs/evidencias/issue-274/check-build.log
+A	docs/evidencias/issue-274/curriculo-ate-1500-l13-l14.txt
+A	docs/evidencias/issue-274/matriz-regua-consequencias.txt
+A	docs/evidencias/issue-274/testes-novos-contra-t1.txt
+A	docs/evidencias/issue-485/check-build.log
+A	docs/evidencias/issue-485/distancias-naoko-sota.txt
+A	docs/evidencias/issue-485/lexico-curriculo.txt
+A	docs/evidencias/issue-485/merge-resolucao.txt
+M	scripts/dados/regua-base.json
+M	src/content/curriculo/ja.ts
+M	src/content/kyoto-licoes/index.ts
+A	src/content/kyoto-licoes/licao-13.ts
+A	src/content/kyoto-licoes/licao-14.ts
+M	src/core/curriculo.test.ts
+M	src/core/curriculo.ts
+A	src/core/kyoto-licoes-13-14.test.ts
+M	src/core/turista.test.ts
+
+=== Verificação kyoto.ts / kyoto-mapa.ts (devem ser idênticos à base) ===
+0
+
+=== Currículo ja --licoes (L13, L14 e vocabulário) ===
+ja.licao.irodori-a1-13             A1  12 itens · no jogo 12 · irodori-a1 · Lesson 13 · kyoto/kyoto_l13_trem, kyoto/morador:sota, kyoto/kyoto_l13_anuncio, kyoto/kyoto_l13_trajeto, kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/kyoto_l13_placas
+ja.licao.irodori-a1-14             A1   8 itens · no jogo 8 · irodori-a1 · Lesson 14 · kyoto/kyoto_l14_banheiro, kyoto/morador:naoko, kyoto/kyoto_l14_telefone, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja
+ja.licao.jogo-kyoto-13             A1   4 itens · no jogo 4 · jogo-kyoto · lição 13 · vocabulário · kyoto/kyoto_l13_trem, kyoto/kyoto_l13_placas
+ja.licao.jogo-kyoto-14             A1   6 itens · no jogo 6 · jogo-kyoto · lição 14 · vocabulário · kyoto/kyoto_l14_banheiro, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja, kyoto/kyoto_l14_telefone
+
+=== Currículo --checar ===
+matriz do currículo em dia
+
+=== Régua lexical ===
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+freiburg A1: 81 cenas, 782 falas, 5.5 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 83, em um lugar só 0, nunca ditas pelo jogador 0
+freiburg A2: 81 cenas, 784 falas, 8.4 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 0, nunca ditas pelo jogador 0
+freiburg B1: 81 cenas, 786 falas, 11.2 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 0, nunca ditas pelo jogador 0
+strasbourg A1: 34 cenas, 254 falas, 7.1 palavras/fala, 99.4% na faixa do nível · palavras-alvo em uso: 43, em um lugar só 2, nunca ditas pelo jogador 2
+strasbourg A2: 34 cenas, 253 falas, 10.7 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 43, em um lugar só 1, nunca ditas pelo jogador 4
+strasbourg B1: 34 cenas, 253 falas, 15.2 palavras/fala, 98.7% na faixa do nível · palavras-alvo em uso: 43, em um lugar só 1, nunca ditas pelo jogador 2
+kyoto A1: 67 cenas, 424 falas, 5.9 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 29, em um lugar só 9, nunca ditas pelo jogador 6
+kyoto A2: 67 cenas, 427 falas, 8.3 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 30, em um lugar só 9, nunca ditas pelo jogador 7
+kyoto B1: 67 cenas, 428 falas, 10.8 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 30, em um lugar só 8, nunca ditas pelo jogador 7
+cairo A1: 5 cenas, 14 falas, 4.8 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 13, em um lugar só 4, nunca ditas pelo jogador 3
+cairo A2: 5 cenas, 14 falas, 6.1 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 13, em um lugar só 4, nunca ditas pelo jogador 3
+cairo B1: 5 cenas, 14 falas, 8.5 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 13, em um lugar só 4, nunca ditas pelo jogador 3
+xian A1: 13 cenas, 93 falas, 6.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 2, nunca ditas pelo jogador 4
+xian A2: 13 cenas, 93 falas, 9.4 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 1, nunca ditas pelo jogador 4
+xian B1: 13 cenas, 93 falas, 14.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 1, nunca ditas pelo jogador 4
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+
+=== Consequências kyoto:l13-praticada ===
+kyoto:l13-praticada
+  grava: kyoto/A1/kyoto_l13_placas (sota), kyoto/A2/kyoto_l13_placas (sota), kyoto/B1/kyoto_l13_placas (sota)
+  reage: kyoto/A1/kyoto_l14_banheiro (naoko), kyoto/A2/kyoto_l14_banheiro (naoko), kyoto/B1/kyoto_l14_banheiro (naoko)

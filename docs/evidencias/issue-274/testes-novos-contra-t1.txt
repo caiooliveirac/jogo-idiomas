@@ -1,0 +1,12 @@
+     × ja.licao.irodori-a1-13: 12 objetivos declarados e cobertos nos módulos 65ms
+     × ja.licao.irodori-a1-14: 8 objetivos declarados e cobertos nos módulos 41ms
+     × cada resposta certa aceita escrita só em kana (sem kanji) e ao menos uma fala própria que não está na tela 1ms
+     × todo erro reformula a forma certa do item na fala do morador, sem confirmar o erro com "はい" 2ms
+     × A1, A2 e B1 têm os mesmos nós mas texto diferente; romaji Hepburn com mácron só no A1 1ms
+     × a língua decide a ação: saída pela direção dita, loja pela placa lida 1ms
+AssertionError: 番線: expected false to be true // Object.is equality
+AssertionError: もしもし: expected false to be true // Object.is equality
+AssertionError: kyoto_l13_trem: variante em kana: expected false to be true // Object.is equality
+AssertionError: A1 kyoto_l13_anuncio: expected 'はい、ここは嵐山です。' not to match /^(はい|ええ)/
+AssertionError: kyoto_l13_trem A2≠B1: expected 'こんにちは。|電車の練習をしましょう。|電車のことなら、聞いてください。|…' not to be 'こんにちは。|電車の練習をしましょう。|電車のことなら、聞いてください。|…' // Object.is equality
+AssertionError: expected true not to be true // Object.is equality

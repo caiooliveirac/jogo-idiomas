@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS, itemCurriculo } from '../content/curriculo/index.ts'
 import { world } from '../content/world.ts'
-import { cobertura, normalizar, trechosDaCidade, validarCurriculo } from './curriculo.ts'
+import { cobertura, normalizar, normalizarPalavras, trechosDaCidade, validarCurriculo } from './curriculo.ts'
 
 describe('currículo versionado', () => {
   for (const c of Object.values(CURRICULOS)) {
@@ -62,6 +62,25 @@ describe('currículo versionado', () => {
   it('outras escritas seguem comparando sem espaço (japonês sem fronteira de palavra)', () => {
     const cob = cobertura(CURRICULOS.ja, [{ texto: 'こんにちは、はるとさん。', onde: 't', quem: 'jogador' }])
     expect(cob.find(c => c.item === 'ja.can.cumprimentar')!.onde).toEqual(['t'])
+  })
+  it('japonês: forma latina (ATM) casa em texto sem espaços — fronteira latino↔kana/kanji separa palavra (#485)', () => {
+    // japonês não usa espaços: sem a fronteira de script, "ATMは…" virava uma palavra só ("atmは…") e ja.lex.ATM nunca casava
+    expect(normalizarPalavras('ATMは駅の横にあります。')).toBe(' atm は駅の横にあります ')
+    expect(normalizarPalavras('駅の中にATMはありますか？')).toBe(' 駅の中に atm はありますか ')
+    const cob = cobertura(CURRICULOS.ja, [
+      { texto: 'ATMは駅の横にあります。', onde: 't1', quem: 'npc' },
+      { texto: '駅の中にATMはありますか？', onde: 't2', quem: 'jogador' },
+    ])
+    const atm = cob.find(c => c.item === 'ja.lex.ATM')!
+    expect(atm.onde).toEqual(['t1', 't2'])
+    expect(atm.jogadorDiz).toBe(true)
+    // colado a OUTRA palavra latina continua sem casar (a proteção latino↔latino do alemão vale aqui também)
+    const colado = cobertura(CURRICULOS.ja, [{ texto: 'SuperATMは高いです。', onde: 't', quem: 'npc' }])
+    expect(colado.find(c => c.item === 'ja.lex.ATM')!.onde).toEqual([])
+    // e a proteção alemã original segue intacta: "Rot" não casa dentro de "Brot"
+    expect(normalizarPalavras('Ein Brot, bitte.')).toBe(' ein brot bitte ')
+    const de = cobertura(CURRICULOS.de, [{ texto: 'Ein Brot, bitte.', onde: 't', quem: 'npc' }])
+    expect(de.find(c => c.item === 'de.can.nomear-cores')!.onde).toEqual([])
   })
   it('alemão: fontes honestas (Wortliste A2 é de 2016; 2026 é só revisão do PDF) e exame só sem interpretação na estrutura oficial', () => {
     const f = new Map(CURRICULOS.de.fontes.map(x => [x.id, x]))

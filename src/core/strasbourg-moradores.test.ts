@@ -56,7 +56,7 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
 
   it('Roux, Henri e Joris seguem com posição, nó, flags e capítulos de antes; Mathis vem em [3]', () => {
     expect(ROUX).toMatchObject({ at: { x: 6, z: 9.6 }, work: true, node: 'roux_oi', done: 'roux', modelo: 'fig_senhora' })
-    expect(ROUX.capitulos).toHaveLength(7)
+    expect(ROUX.capitulos).toHaveLength(8)
     expect(npc('henri')).toMatchObject({ at: { x: -17, z: 11.5 }, if: 'pista:strassburg', node: 'henri_oi', done: 'henri:c1', modelo: 'base_old' })
     expect(npc('henri').capitulos).toHaveLength(5)
     expect(npc('joris')).toEqual({ id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' })
@@ -288,7 +288,7 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     const g = jogo('A1') // A1 tem seta (marker), então o desconhecido aparece como "?"
     const cm = carimbos(g).find(c => c.id === 'mathis')!
     expect(cm).toBeTruthy()
-    expect(cm.total).toBe(1)
+    expect(cm.total).toBe(3)
     expect(cm.feitos).toBe(0)
     expect(cm.conhecido).toBe(false)
     // perto dele, na 1ª visita, o chamado aparece como novo ("?")
@@ -297,10 +297,11 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(ch).toBeTruthy()
     expect(ch!.novo).toBe(true)
     expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && m.tipo === 'novo')).toBe(true)
-    // depois de conhecido, vira carimbo feito e marca de morador no mapa
+    // depois de conhecido, vira carimbo feito e marca de morador no mapa; com o fio `fournee` (#473) aberto
+    // logo após o prato do dia, a marca é de morador com conversa aberta ('aberto'), não mais 'novo'
     g.state.flags.push('mathis:winstub')
     expect(carimbos(g).find(c => c.id === 'mathis')!.conhecido).toBe(true)
-    expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && m.tipo === 'morador')).toBe(true)
+    expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && (m.tipo === 'morador' || m.tipo === 'aberto'))).toBe(true)
     // mas nunca toma o objetivo da trilha (Roux continua sendo o alvo)
     expect(objectivePos(g)).toEqual(ROUX.at)
   })

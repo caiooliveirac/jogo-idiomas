@@ -166,7 +166,12 @@ export const normalizar = (s: string) => s.normalize('NFC').toLowerCase().replac
  * Sem isso, tirar os espaços faz "Rot, bitte" casar em "Brot, bitte" e "morgens" em "Morgen spielen".
  */
 const LATINO = /\p{Script=Latin}/u
-export const normalizarPalavras = (s: string) => ` ${s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `
+/**
+ * Fronteira latino↔não-latino também separa palavra (#485): japonês não usa espaços, mas "ATMは駅の横…"
+ * precisa oferecer " atm " como palavra inteira. Entre latinos (Brot/Rot) nada muda: a proteção continua.
+ */
+const FRONTEIRA_LATINA = /(?<=\p{Script=Latin})(?=\p{L})(?=\P{Script=Latin})|(?<=\p{L})(?<=\P{Script=Latin})(?=\p{Script=Latin})/gu
+export const normalizarPalavras = (s: string) => ` ${s.normalize('NFC').toLowerCase().replace(FRONTEIRA_LATINA, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `
 /** Fragmento pronto para comparar: latino vira " palavras ", o resto fica compacto. */
 const prepararFragmento = (f: string) => LATINO.test(f) ? normalizarPalavras(f) : normalizar(f)
 const tamanho = (f: string) => [...f.trim()].length
@@ -174,6 +179,8 @@ const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).filter(f => nor
 /** A fala (texto cru ou já preparado por `textoComparavel`) contém o fragmento preparado? */
 export const textoComparavel = (s: string) => ({ compacto: normalizar(s), palavras: normalizarPalavras(s) })
 const contem = (t: { compacto: string; palavras: string }, f: string) => f.startsWith(' ') ? t.palavras.includes(f) : t.compacto.includes(f)
+/** A fala crua contém o fragmento preparado? Mesma regra da cobertura e do norte, para os testes de conteúdo. */
+export const contemFragmento = (texto: string, f: string) => contem(textoComparavel(texto), f)
 
 /** O que o texto do jogo já oferece de cada item (por forma escrita). Mede o texto, não o jogador (T-15). */
 export function cobertura(c: CurriculoIdioma, trechos: TrechoJogo[]): Cobertura[] {
