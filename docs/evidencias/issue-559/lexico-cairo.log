@@ -1,0 +1,6 @@
+
+> lexico
+> node scripts/lexico.mjs cairo
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+Nada a corrigir em cairo.

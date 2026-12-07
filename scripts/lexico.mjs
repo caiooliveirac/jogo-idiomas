@@ -70,7 +70,7 @@ if (alvo) {
   process.exit(0)
 }
 for (const c of cidades) if (freqDe(c.lang)) for (const n of LEVELS) {
-  const r = resumo(c, n, freqDe(c.lang), base.nomes[c.lang])
+  const r = resumo(c, n, freqDe(c.lang), base.nomes[c.lang], base.nucleo?.[c.lang])
   const usadas = r.alvos.filter(a => a.cenas > 0)
   const uma = usadas.filter(a => a.cenas === 1).map(a => a.palavra), mudas = usadas.filter(a => !a.dita).map(a => a.palavra)
   const umaVoz = usadas.filter(a => a.cenas > 1 && a.vozes === 1).map(a => a.palavra)

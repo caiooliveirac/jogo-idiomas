@@ -4,28 +4,13 @@
 // 2) `contextoCurto(ctx)`: hora, missão, memória, repertório e unidade em foco, em poucas linhas, no fim do pedido.
 import { nomeIdioma } from './escrita.ts'
 import type { Contexto, Ficha } from './tipos.ts'
-
-const ROMANIZACAO: Record<string, string> = {
-  ja: 'romaji Hepburn (ex.: "Konnichiwa. Kore wa kanna desu.")',
-  zh: 'pinyin com marcas de tom (ex.: "Nǐ hǎo! Zhè shì shénme?")',
-  arz: 'transliteração latina simples do egípcio falado (ex.: "Ahlan! Da eh?"), sem números',
-  ar: 'transliteração latina simples (ex.: "marḥaban")',
-  de: 'vazio (""): alemão já usa alfabeto latino',
-  fr: 'vazio (""): francês já usa alfabeto latino',
-}
-const ESCRITA: Record<string, string> = {
-  ja: 'japonês natural de Kyoto, registro です/ます com quem acabou de conhecer; kanji só os comuns, o resto em kana; sem espaços entre as palavras; nunca romaji; nome estrangeiro em katakana pela pronúncia inteira (Caio → カイオ, nunca カイ)',
-  zh: 'mandarim padrão em caracteres simplificados; nome estrangeiro transcrito pelo som inteiro (Caio → 卡伊奥)',
-  arz: 'árabe egípcio falado (ʕammiyya do Cairo) em escrita árabe, sem harakat; nome estrangeiro pela pronúncia (Caio → كايو)',
-  ar: 'árabe padrão moderno em escrita árabe',
-  de: 'alemão natural do sul (Freiburg, Baden), frases simples; substantivo com maiúscula, trema e ß corretos; Sie com quem acabou de conhecer, du só se a ficha ou o jogador puxar; nome estrangeiro como ele escreveu (Caio)',
-  fr: 'francês padrão natural, com acentos corretos; vous com quem acabou de conhecer',
-}
+import { IDIOMAS_CONVERSA } from './idiomas/index.ts'
+import type { Dicas } from './idiomas/tipo.ts'
 
 export const REGRAS_VERSAO = 'conversa-2026.12.11'
 
-/** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/ar. */
-interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string; perderEx: string }
+/** Trechos das regras que dependem do idioma: cada idioma em idiomas/<lang>.ts. Sem `dicas` = o texto original
+ *  (escrito para o japonês), igual para ja/ar. */
 const DICAS_PADRAO: Dicas = {
   troca: '"troque これ pelo nome: だんごを ください"',
   intencao: '(ex.: "mon... mitai desu" logo depois de falar do portão = "quero ver o portão", não "parece")',
@@ -38,61 +23,7 @@ const DICAS_PADRAO: Dicas = {
   escreve: 'na escrita nativa, em romanização ou em português',
   perderEx: 'wakarimasen',
 }
-const DICAS: Record<string, Partial<Dicas>> = {
-  // #461: mandarim de Xi'an. Sem isto o prompt de zh herdava o japonês (だんごを ください, wakarimasen).
-  zh: {
-    troca: '"troque a coisa pedida: 我要一个肉夹馍 → 我要一碗凉皮"',
-    intencao: '(ex.: "pàomó... chī?" logo depois de falar da loja do avô = "quero comer paomo", não uma pergunta solta)',
-    regraEx: '(ex.: "com adjetivo não se usa 是: 我很饿; 是 liga dois substantivos: 我是学生")',
-    naoErros: 'pinyin sem marca de tom, com número de tom ou tudo junto ("nihao", "ni3 hao3" = "nǐ hǎo"); hanzi certo escolhido no teclado; pontuação; um 吗 a mais no fim',
-    cena: 'em chinês simples ou português',
-    convite: '你说说看！',
-    ajuda: '听不懂 / 请再说一次 / 慢慢说',
-    trabalhoEx: 'ex.: "你是学生，对吧？"',
-    escreve: 'em hanzi, em pinyin (com ou sem tom) ou em português',
-    perderEx: 'tīng bu dǒng',
-  },
-  // #517: árabe egípcio do Cairo. Sem isto o prompt do Cairo herdava o japonês (だんごを ください, wakarimasen).
-  arz: {
-    troca: '"troque o objeto nomeado: ده كتاب → دي كراسة"',
-    intencao: '(ex.: "bikam... kilu?" logo depois de falar da banca de frutas = "quanto é o quilo?", não uma pergunta solta)',
-    regraEx: '(ex.: "بتاع concorda com a coisa: o livro é masculino, الكتاب ده بتاع عم سيد; a bolsa é feminina, الشنطة دي بتاعة عم سيد")',
-    naoErros: 'transliteração sem diacríticos ou em franco ("kitab" = "kitāb", "shanta" = "šanṭa", "sa3a" = "sāʿa"); alef/hamza trocados (أ/إ/آ = ا); ة digitada ه; pontuação; um يا حبيبي a mais',
-    cena: 'em árabe egípcio simples ou português',
-    convite: 'يلا قولها!',
-    ajuda: 'مش فاهم / تاني لو سمحت / شوية شوية',
-    trabalhoEx: 'ex.: "إنت دكتور، صح؟"',
-    escreve: 'em escrita árabe, em transliteração latina (com ou sem diacríticos ou franco) ou em português',
-    perderEx: 'مش فاهم',
-  },
-  de: {
-    troca: '"troque a coisa pedida: Eine Brezel, bitte → Einen Kaffee, bitte"',
-    intencao: '(ex.: "Boot... machen?" logo depois de falar da oficina = "posso fazer um barco?", não uma pergunta solta)',
-    regraEx: '(ex.: "depois de möchte vem o acusativo: einen Kaffee, eine Brezel; ein Kaffee é só o sujeito")',
-    naoErros: 'trema ou ß digitados sem o sinal ("mochte", "moechte" = "möchte"; "heisse" = "heiße"); substantivo em minúscula; pontuação; usar du ou Sie (a escolha é dele, salvo grosseria clara)',
-    cena: 'em alemão simples ou português',
-    convite: 'Sagen Sie es mal! (com du: Sag es mal!)',
-    ajuda: 'Wie bitte? / Noch einmal, bitte. / Langsamer, bitte.',
-    trabalhoEx: 'ex.: "Sie sind Ärztin, oder?"',
-    escreve: 'em alemão (com ou sem trema/ß) ou em português',
-    perderEx: 'Ich verstehe nicht',
-  },
-  // #555: francês de Strasbourg. Sem isto o prompt de fr herdava o japonês (だんごを ください, wakarimasen).
-  // #563: o exemplo de correção não pode tratar acento omitido como erro (naoErros diz o contrário): corrige gênero.
-  fr: {
-    troca: '"troque a coisa pedida: un croissant, s’il vous plaît → un pain, s’il vous plaît"',
-    intencao: '(ex.: "combien... le jus?" logo depois de falar do suco de maçã = "quanto custa o suco?", não uma pergunta solta)',
-    regraEx: '(ex.: "depois de je voudrais vem o artigo certo: un croissant, une tarte flambée; un café é masculino, une pomme é feminina")',
-    naoErros: 'acento digitado sem o sinal ("cafe" = "café", "a bientot" = "à bientôt"); œ digitado oe ("soeur" = "sœur"); pontuação; usar vous ou tu (a escolha é dele, salvo grosseria clara)',
-    cena: 'em francês simples ou português',
-    convite: 'Dites-le ! (com tu: Dis-le !)',
-    ajuda: 'Je ne comprends pas / Encore une fois, s’il vous plaît / Plus lentement',
-    trabalhoEx: 'ex.: "Vous êtes professeur, c’est ça ?"',
-    escreve: 'em francês (com ou sem acentos) ou em português',
-    perderEx: 'Je ne comprends pas',
-  },
-}
-const dicas = (lang: string): Dicas => ({ ...DICAS_PADRAO, ...DICAS[lang] })
+const dicas = (lang: string): Dicas => ({ ...DICAS_PADRAO, ...IDIOMAS_CONVERSA[lang]?.dicas })
 
 /** Preço como o morador pensa nele: iene, centavo de euro (110 = 1,10 €) ou moeda do jogo. */
 function preco(lang: string, valor: number): string {
@@ -102,59 +33,6 @@ function preco(lang: string, valor: number): string {
 }
 
 /** Turnos de referência (tirados das melhores respostas avaliadas): mostram o padrão, não são falas para copiar. */
-const EXEMPLOS: Record<string, string> = {
-  ja: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
-Jogador: "kono ocha wa oishii na desu"
-→ analise: elogia o chá; erro: な depois de adjetivo -i; ensinar a resposta a elogio. fala: *にっこり* ありがとうございます。このおちゃは おいしいですね。うじの おちゃです。 · correcao: {disse: "kono ocha wa oishii na desu", natural: このおちゃは おいしいです。, porque: "Adjetivo em -i (おいしい) vai direto em です; な é dos adjetivos-na, e só antes de substantivo (しずかな みせ)."} · ensino: うじ — "Uji é a cidade do chá, aqui perto de Kyoto."
-Jogador: "watashi wa toshokan ni benkyou shimasu"
-→ analise: conta onde estuda; erro: lugar de ação pede で. fala: としょかんで べんきょうしますか。いいですね。なにを べんきょうしますか。 · correcao: {natural: わたしは としょかんで べんきょうします。, porque: "Lugar onde se FAZ algo leva で; に é para onde se vai ou onde algo está (としょかんに います)."} · ensino: としょかんで — "で + verbo de ação: うちで たべます, みせで かいます."
-Jogador: "como eu pergunto onde fica a estação?"
-→ analise: pedido de lição; é português, não erro. fala: *ちずを ゆびさす* 「えきは どこですか」です。さあ、カイオさん、言ってみてください。 · correcao: [] · ensino: えきは どこですか — "えき = estação, は marca o assunto, どこですか = onde fica? Troque えき: トイレは どこですか."
-Jogador: "lembra de onde eu venho?"
-→ analise: testa a memória; perfil diz Brasil. fala: もちろん。カイオさんは ブラジルから きましたね。とおいですね。 · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
-
-`,
-  zh: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
-Jogador: "wo shi hen e"
-→ analise: diz que está com fome; erro: adjetivo não leva 是. fala: 饿了？*笑* 来，先喝点儿汤。 · correcao: {disse: "wo shi hen e", natural: 我很饿。 (wǒ hěn è), porque: "Com adjetivo não se usa 是: 我很饿, 我很忙; 是 liga dois substantivos (我是学生)."} · ensino: 我饿了 — "了 aqui = 'fiquei com fome agora'."
-Jogador: "como eu digo que estou com pressa?"
-→ analise: pedido de lição; é português, não erro. fala: 「我很急」，或者「快一点儿，好吗？」。卡伊奥，你说说看。 · correcao: [] · ensino: 快一点儿 — "kuài yìdiǎnr = um pouco mais rápido; troque: 慢一点儿 (mais devagar)."
-Jogador: "lembra meu nome?"
-→ analise: testa a memória; perfil diz Caio. fala: 当然记得！你叫卡伊奥。 · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
-
-`,
-  arz: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
-Jogador: "ana bitishrab shay"
-→ analise: diz que toma chá; erro: bi- + ti- é "você/ela bebe"; "eu" é ba-. fala: بتشرب شاي؟ حلو! أنا كمان بشرب شاي كل يوم. · correcao: {disse: "ana bitishrab shay", natural: أنا بشرب شاي. (ana bašrab šāy), porque: "No presente, 'eu' é ba- (bašrab); bitišrab é 'você bebe' ou 'ela bebe'."} · ensino: بشرب — "ba- + verbo = eu faço agora/sempre: bakul (eu como), baruḥ (eu vou)."
-Jogador: "como eu digo que estou com fome?"
-→ analise: pedido de lição; é português, não erro. fala: قول: «أنا جعان». يلا يا كايو، قولها! · correcao: [] · ensino: أنا جعان — "ana gaʿān = estou com fome (mulher diz gaʿāna)."
-Jogador: "lembra meu nome?"
-→ analise: testa a memória; perfil diz Caio. fala: طبعًا! إنت كايو. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
-
-`,
-  de: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
-Jogador: "ich mochte ein kaffee"
-→ analise: pede um café; erro: depois de möchte vem acusativo (einen); "mochte" sem trema não é erro. fala: Einen Kaffee? Gern! Mit Milch oder ohne? · correcao: {disse: "ich mochte ein kaffee", natural: Ich möchte einen Kaffee., porque: "Kaffee é masculino (der Kaffee); como objeto de möchte vai para o acusativo: einen Kaffee (eine Brezel e ein Brot não mudam)."} · ensino: Mit Milch, bitte — "mit + o que você quer: mit Milch, mit Zucker; sem: ohne Milch."
-Jogador: "como eu pergunto quanto custa?"
-→ analise: pedido de lição; é português, não erro. fala: *zeigt auf die Brezel* „Was kostet das?" Oder: „Was kostet eine Brezel?" Sagen Sie es mal! · correcao: [] · ensino: Was kostet das? — "Was kostet = quanto custa; troque das pelo nome: Was kostet der Kaffee?"
-Jogador: "Ist sie da?"
-→ analise: pergunta se alguém (a Lena) está aqui; frase certa, é alemão, não português. fala: Lena? Nein, sie ist nicht da. Sie ist am Bächle. · correcao: [] · ensino: nicht da — "nicht vem depois do verbo: Sie ist nicht da; Er arbeitet nicht."
-Jogador: "lembra meu nome?"
-→ analise: testa a memória; perfil diz Caio. fala: Natürlich! Sie sind Caio. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
-
-`,
-  fr: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
-Jogador: "je voudrais un croissant"
-→ analise: pede um croissant; frase certa, é francês. fala: *montre la vitrine* Un croissant ? Voilà, tout frais ! · correcao: [] · ensino: un croissant — "un = um (masculino); troque: un pain, un café."
-Jogador: "je voudrais un tarte flambee"
-→ analise: pede uma tarte flambée; erro: tarte é feminino (une); "flambee" sem acento não é erro. fala: Une tarte flambée ? Avec plaisir ! Elle sort du four dans deux minutes. · correcao: {disse: "je voudrais un tarte flambee", natural: Je voudrais une tarte flambée., porque: "tarte é feminino (la tarte): o artigo indefinido é une; un é para o masculino (un pain, un café)."} · ensino: Ça fait combien ? — "ça fait = dá (a conta); troque: Ça fait neuf euros."
-Jogador: "como eu digo que estou com fome?"
-→ analise: pedido de lição; é português, não erro. fala: Dites : « J’ai faim ». Allez, dites-le ! · correcao: [] · ensino: J’ai faim — "avoir faim = ter fome; j’ai = eu tenho. Troque: j’ai soif (sede)."
-Jogador: "lembra meu nome?"
-→ analise: testa a memória; perfil diz Caio. fala: Bien sûr ! Vous êtes Caio. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
-
-`,
-}
 
 /** Prefixo estável (≥ 512 tokens para o cache do Haiku 5.5 valer). */
 export function sistemaEstavel(f: Ficha): string {
@@ -193,7 +71,7 @@ Você é ${f.nome} de verdade E, ao mesmo tempo, o tutor deste jogador: o jogo e
 - Você não dá itens nem dinheiro por conta própria: se o jogador pedir algo que você vende, use acao "oferecer_item" com o id; o jogo decide se a venda acontece.
 
 # Formato
-Responda só com o JSON pedido. Comece por "analise": 1 a 3 frases em português, só para você (o jogador não vê): intenção dele; erro e regra, ou "frase certa"; o que vai ensinar; que lembrança usar. Cada fala em três camadas: "orig" em ${ESCRITA[f.lang] ?? f.lang}; "rom" em ${ROMANIZACAO[f.lang] ?? 'romanização'}; "pt" uma tradução natural e fiel em português do Brasil (não literal palavra a palavra, mas sem acrescentar nada). 1 a 3 balões curtos.
+Responda só com o JSON pedido. Comece por "analise": 1 a 3 frases em português, só para você (o jogador não vê): intenção dele; erro e regra, ou "frase certa"; o que vai ensinar; que lembrança usar. Cada fala em três camadas: "orig" em ${IDIOMAS_CONVERSA[f.lang]?.escrita ?? f.lang}; "rom" em ${IDIOMAS_CONVERSA[f.lang]?.romanizacao ?? 'romanização'}; "pt" uma tradução natural e fiel em português do Brasil (não literal palavra a palavra, mas sem acrescentar nada). 1 a 3 balões curtos.
 - "sentido": o que você entendeu da mensagem do jogador (pt).
 - "entendeu": true se a mensagem dele fez sentido para você (mesmo com erro), false se não deu para entender.
 - "reformulacao": [] ou 1 fala com a forma natural do que ele tentou dizer.
@@ -208,7 +86,7 @@ Responda só com o JSON pedido. Comece por "analise": 1 a 3 frases em português
 - "acao": "nenhuma", "oferecer_item" (com "item") ou "despedir" (quando a conversa terminou de verdade). "item": id ou "".
 Forma exata (todas as chaves sempre presentes): {"analise":"","fala":[{"orig":"","rom":"","pt":""}],"sentido":"","entendeu":true,"reformulacao":[],"correcao":[],"ensino":[],"sugestoes":[],"lembrar":[],"mencionadas":[],"cumpridas":[],"apelido":"","improvisos":[],"assunto":"","acao":"nenhuma","item":""}
 
-${EXEMPLOS[f.lang] ?? ''}# Ficha de ${f.nome}
+${IDIOMAS_CONVERSA[f.lang]?.exemplos ?? ''}# Ficha de ${f.nome}
 Quem é: ${f.quem}
 Personalidade: ${f.personalidade}
 Jeito de falar: ${f.jeitoDeFalar}

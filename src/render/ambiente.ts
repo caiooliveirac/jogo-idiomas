@@ -15,6 +15,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { horaAtual, luzDaHora, type AmbienteLuz, type Luz } from '../core/luz.ts'
 import type { AmbienteMapa } from '../core/map.ts'
 import { N8AOPass } from 'n8ao'
+import { perfilLeve } from './gpu.ts'
 
 const BASE = import.meta.env.BASE_URL + 'texturas/'
 const carregador = new THREE.TextureLoader()
@@ -93,8 +94,9 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   sun.name = 'sun'
   if (fundo) fundo.set(cfg.ceu.fundoDia)
   if (nevoa && perfil) { nevoa.color.set(l15.corNevoa); nevoa.density = l15.densidadeNevoa }
-  sun.castShadow = true
-  const celular = Math.min(window.innerWidth, window.innerHeight) < 700
+  // perfil leve (celular, gpu.ts): sem mapa de sombra; a sombra de contato sob cada personagem continua
+  const celular = perfilLeve()
+  sun.castShadow = !celular
   sun.shadow.mapSize.set(celular ? 2048 : 4096, celular ? 2048 : 4096)
   Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 1, far: 200 })
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3
@@ -161,7 +163,8 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   let relogioHora = -1
   const busca = typeof location !== 'undefined' ? location.search : ''
 
-  const semAO = typeof location !== 'undefined' && new URLSearchParams(location.search).has('semao')
+  // oclusão de ambiente desligada no perfil leve (celular) ou com ?semao
+  const semAO = celular || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('semao'))
   // oclusão de ambiente: cantos, pés de parede, debaixo de toldos e personagens
   const composer = new EffectComposer(renderer)
   const ao = new N8AOPass(scene, camera, 1, 1)
@@ -185,7 +188,7 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     seguirSol,
     // só o composer: ele repassa a cada passe o tamanho × pixel ratio. Chamar ao.setSize(w, h) aqui
     // derrubava a oclusão e a imagem inteira para a resolução CSS (o borrão/serrilhado de 06/12).
-    resize(w: number, h: number) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h) },
+    resize(w: number, h: number) { if (semAO) return; composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h) }, // sem AO: o composer nem é usado, não aloca alvos
     /** Para a medição: tamanho real do alvo e passes em uso. */
     info() { return { largura: composer.readBuffer.width, altura: composer.readBuffer.height, passes: composer.passes.map(p => p.constructor.name), desenhos: renderer.info.render.calls, triangulos: renderer.info.render.triangles } },
     // ?semao desliga a oclusão (aparelho fraco ou comparação)
