@@ -50,7 +50,7 @@ function cenas(n: Level): Dialog {
       { // certa: diz o sintoma; ela dá o remédio, "一天三次" e o conselho de sempre
         de: por('我头疼。', '我头疼，很不舒服。', '我头疼，觉得很不舒服。'),
         pt: por('«Wǒ tóu téng.» Estou com dor de cabeça.', 'Estou com dor de cabeça, me sinto muito mal.', 'Estou com dor de cabeça, estou me sentindo muito mal.'),
-        ok: true, producoes: ['我头疼。', '头疼。', '我头疼，很不舒服。'],
+        ok: true, producoes: ['我头疼。', '头疼。', '我头疼，很不舒服。', '我头很疼。'],
         set: ['hejie:yaodian'], reward: { xp: 10, friend: 'Hé Jiě', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('hejie', {

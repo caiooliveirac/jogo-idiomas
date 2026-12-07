@@ -124,10 +124,12 @@ describe("Xi'an: três moradores novos (#349)", () => {
       expect(reagem('laoma:paomo', n)).toEqual(expect.arrayContaining(['laobai_roujiamo', 'laozhou_gulou']))
       // (#384) os moradores novos também lembram flags destes; aqui só se exige que os de #349 continuem reagindo
       expect(reagem('!laoma:paomo', n)).toContain('laobai_roujiamo')
+      // xiaoyun:beiyuanmen e laozhou:gulou ganharam reatores novos (#384): toContain é necessário
       expect(reagem('xiaoyun:beiyuanmen', n)).toContain('yangayi_piying')
-      expect(reagem('laobai:roujiamo', n)).toContain('yangayi_piying')
-      expect(reagem('yangayi:piying', n)).toContain('laozhou_gulou')
       expect(reagem('laozhou:gulou', n)).toContain('laobai_roujiamo')
+      // (#395) laobai:roujiamo e yangayi:piying NÃO ganharam reatores novos: manter a checagem estrita de #349
+      expect(reagem('laobai:roujiamo', n)).toEqual(['yangayi_piying'])
+      expect(reagem('yangayi:piying', n)).toEqual(['laozhou_gulou'])
     }
   })
 
