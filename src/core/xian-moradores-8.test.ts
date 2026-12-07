@@ -6,13 +6,16 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { elenco } from '../content/elenco.ts'
+import { multidaoXian } from '../content/multidao-xian.ts'
 import { CHUZUCHE } from '../content/xian-chuzuche.ts'
 import { DAGU } from '../content/xian-dagu.ts'
 import { xianMapa } from '../content/xian-mapa.ts'
 import { YAODIAN } from '../content/xian-yaodian.ts'
 import { xian } from '../content/xian.ts'
+import { newGame, sayFree, step, visibleChoices, type Game } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { medir } from './metas.ts'
+import { rpg } from '../content/rpg.ts'
 import { LEVELS, type Dialog, type Level, type Line, type Vec } from './types.ts'
 
 const ANTIGOS = ['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou']
@@ -87,6 +90,33 @@ describe("Xi'an: de 5 para 8 moradores com corpo do elenco (#384)", () => {
     }
   })
 
+  it('produção própria de verdade: em cada nível, ao menos uma producoes listada rende producaoPropria (não é cópia nem substring do que já se viu)', () => {
+    // Regressão (#395): no A2 de yaodian e dagu, todas as producoes eram cópia da escolha exibida ou substring
+    // dela; o motor (game.ts escolher) nega produção nesses casos e o jogador nunca demonstrava a habilidade.
+    const abrir = (g: Game, npcId: string) => {
+      const npc = xian.npcs.find(n => n.id === npcId)!
+      g.state.player = { ...npc.at }
+      g.state.target = null
+      for (let i = 0; i < 10 && g.state.phase !== 'dialogo'; i++) step(g, 0.1)
+    }
+    for (const m of NOVOS) for (const n of LEVELS) {
+      const no = m.cenas[n][m.node]
+      const certa = no.choices.find(c => c.ok && !c.info)!
+      const livres: string[] = []
+      for (const p of certa.producoes ?? []) {
+        const g = newGame(xian, xianMapa, n, {}, rpg)
+        abrir(g, m.id)
+        expect(g.state.node, `${m.id} ${n}`).toBe(m.node)
+        const escolha = sayFree(g, p)
+        expect(escolha, `${m.id} ${n} "${p}"`).not.toBeNull()
+        expect(escolha!.ok, `${m.id} ${n} "${p}"`).toBe(true)
+        const ev = g.state.evidence[g.state.evidence.length - 1]
+        if (ev.producaoPropria) livres.push(p)
+      }
+      expect(livres.length, `${m.id} ${n}: nenhuma producao rende produção própria`).toBeGreaterThan(0)
+    }
+  })
+
   it('posições caminháveis (folga 0,8 m), a pé da estação, fora da reta do runBot, longe dos props e dos outros 7', () => {
     const start = xianMapa.anchors.start
     const [xy, lm] = xian.npcs
@@ -99,6 +129,10 @@ describe("Xi'an: de 5 para 8 moradores com corpo do elenco (#384)", () => {
       expect(distSegmento(p, start, xy.at), m.id).toBeGreaterThan(3.5)
       expect(distSegmento(p, xy.at, lm.at), m.id).toBeGreaterThan(3.5)
       for (const pr of xianMapa.props) expect(dist(p, pr), `${m.id} ${pr.kind}`).toBeGreaterThan(1.5)
+      // (#395) quiosques são boxes (kind 'quiosque'), não props: conferir a folga de 1,5 m também
+      for (const q of xianMapa.boxes.filter(b => b.kind === 'quiosque')) expect(dist(p, { x: q.x, z: q.z }), `${m.id} quiosque`).toBeGreaterThan(1.5)
+      // (#395) sem sobrepor os pontos da multidão (figurantes que andam sem falar com o jogador)
+      for (const pt of multidaoXian.pontos) expect(dist(p, pt.at), `${m.id} multidao ${pt.id}`).toBeGreaterThan(3)
     }
     for (const a of xian.npcs) for (const b of xian.npcs) if (a !== b) expect(dist(a.at, b.at), `${a.id}/${b.id}`).toBeGreaterThan(3)
   })
@@ -138,6 +172,11 @@ describe("Xi'an: de 5 para 8 moradores com corpo do elenco (#384)", () => {
       巴西人: 'bāxī rén', 小云: 'xiǎo yún', 刘师傅: 'liú shīfu', 哈哈: 'hāha',
       阿强: 'ā qiáng', 打鼓: 'dǎ gǔ', 不会: 'bú huì', 不能: 'bù néng', 会打鼓: 'huì dǎ gǔ', 爷爷: 'yéye', 没关系: 'méi guānxi',
       几点: 'jǐ diǎn', 六点: 'liù diǎn', 老周: 'lǎo zhōu', 鼓楼: 'gǔlóu', 告诉: 'gàosu', 教你: 'jiāo nǐ', 你们: 'nǐmen',
+      // (#395) reforço: datas/horas, clima, números, sandhi e termos-alvo que faltavam no dicionário
+      今天: 'jīntiān', 很冷: 'hěn lěng', 你好: 'nǐ hǎo', 这是: 'zhè shì', 哪儿: 'nǎr', 什么: 'shénme',
+      吃这个药: 'chī zhège yào', 很快: 'hěn kuài', 人很多: 'rén hěn duō', 坐地铁: 'zuò dìtiě', 有: 'yǒu',
+      你呢: 'nǐ ne', 我是: 'wǒ shì', 我去: 'wǒ qù', 你说: 'nǐ shuō', 你来听吧: 'nǐ lái tīng ba',
+      也是这样教我的: 'yě shì zhèyàng jiāo wǒ de', 周末来鼓楼: 'zhōumò lái gǔlóu',
     }
     let conferidas = 0
     for (const m of NOVOS) {

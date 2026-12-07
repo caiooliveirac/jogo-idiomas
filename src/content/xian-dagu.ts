@@ -56,7 +56,7 @@ function cenas(n: Level): Dialog {
       { // certa: diz o que não sabe e o que sabe fazer; ele convida para o fim de semana e grava a flag
         de: por('我不会打鼓。', '我不会打鼓，我会说一点儿中文。', '我不会打鼓，不过我会说一点儿中文！'),
         pt: por('«Wǒ bú huì dǎ gǔ.» Eu não sei tocar tambor.', 'Não sei tocar tambor; sei falar um pouco de chinês.', 'Não sei tocar tambor, mas sei falar um pouco de chinês!'),
-        ok: true, producoes: ['我不会打鼓。', '我不会。', '我不会打鼓，我会说一点儿中文。'],
+        ok: true, producoes: ['我不会打鼓。', '我不会。', '我不会打鼓，我会说一点儿中文。', '我不会打鼓，我会说中文。'],
         set: ['aqiang:dagu'], reward: { xp: 10, friend: 'Ā Qiáng', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('aqiang', {
