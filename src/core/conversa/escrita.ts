@@ -112,9 +112,10 @@ export function normalizarAr(texto: string): string {
 export const LATINOS: ReadonlySet<string> = new Set(['de', 'fr', 'en', 'es', 'it'])
 export const ehLatino = (lang: string) => LATINOS.has(lang)
 
-/** Latim comparável por palavra: " ich moechte eine brezel bitte " ('' se não há palavra). ß → ss, sem acentos. */
+/** Latim comparável por palavra: " ich moechte eine brezel bitte " ('' se não há palavra). ß → ss, sem acentos.
+ *  #555: ligaduras francesas œ/æ → oe/ae ("ma sœur" = "ma soeur"); o alemão não usa œ/æ, nada muda para ele. */
 export function normalizarLatino(texto: string): string {
-  const t = texto.normalize('NFKC').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const t = texto.normalize('NFKC').toLowerCase().replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
   return t ? ` ${t} ` : ''
 }
@@ -158,13 +159,50 @@ const PALAVRAS_DE = new Set(('ich du sie er es wir ihr ist bin bist sind seid ha
   // ("massa", "arquivo", "mercado" são outras palavras). "mas" sozinho NÃO entra: é português.
   + 'mass masse archive stammtische').split(' '))
 
+/** #555: palavras inequivocamente francesas (A1/A2) e objetos das fichas de Strasbourg, já normalizadas
+ *  (sem acento, œ → oe). Ficam de fora as que o português compartilha: de, a, ou, se, me, que, mais, cafe,
+ *  para, com, um, tu, as, entre, jamais, mal, pire, triste, contente, grande, creme, menu, euro, metro,
+ *  boutique, poste, classe, livre, cinema, dormir, croissant… — "quero um café" e "quero um croissant" seguem português.
+ *  #563: também fora as que o português escreve igual sem acento: dois, nos (nós), tres (três), ta (tá), ai (aí), va (vá),
+ *  vais, mes (mês), es (és), meme — senão "tá bom, obrigado" e "eu tenho três filhos" deixavam de ser português. */
+const PALAVRAS_FR = new Set(('je moi toi lui eux elle elles nous vous on il ils ce cet cette ces celui celle ceux celles '
+  + 'le les un une des du au aux mon ma ton tes son sa ses notre votre vos leur leurs '
+  + 'suis est sommes etes sont avons avez ont vas allons allez vont fais fait font faisons '
+  + 'veux veut voudrais vouloir peux peut pouvons pouvez pouvoir doit devons devoir faut faud falloir '
+  + 'sais sait savons savoir connais connait connaitre comprendre comprends comprend comprenez '
+  + 'dis dit dites dire demande demandez demander reponds repond repondre vois voit voyons voir '
+  + 'entends entend entendre ecoute ecoutez ecouter regarde regardez regarder attends attendez attendre '
+  + 'cherche chercher trouve trouver donner donne donnez prendre prends prend prenons mettre mets met '
+  + 'partir pars part sortir sors sort entrer reste rester arriver arrive tomber tombe porter porte '
+  + 'ouvrir ouvre fermer ferme commencer commence finir finit choisir choisis choisit jouer joue joues '
+  + 'chanter chante danser danse marcher marche courir cours dors dort lire lis lit ecrire ecris ecrit '
+  + 'manger mange boire bois gouter goutte aimer aime adore adorer preferer prefere acheter achete vendre vends '
+  + 'payer paie couter coute coutera parler parle parlez venir viens vient aller '
+  + 'et ni donc or car aussi alors ainsi puis apres avant pendant depuis jusqu chez vers sous sur dans avec sans pour par contre parmi '
+  + 'ne pas toujours souvent parfois trop peu beaucoup bien mieux plus moins assez tant tellement vraiment surement presque environ seulement '
+  + 'oui non merci pardon bonjour bonsoir salut coucou revoir bientot demain hier aujourd hui maintenant tard tot deja encore enfin '
+  + 'madame monsieur mademoiselle messieurs dames comment quoi quel quelle quels quelles pourquoi quand combien qui '
+  + 'qu est ce cela ceci tout toute tous toutes chaque plusieurs autre autres seul seule personne rien quelque chose choses '
+  + 'bon bonne bons bonnes mauvais mauvaise petit petite petits petites grand grands gros grosse nouveau nouvelle vieux vieille jeune jeunes joli jolie beau belle beaux belles chaud chaude froid froide frais fraiche '
+  + 'pain pains four fours boulangerie patisserie lait eau jus pomme pommes tarte tartes flambee flambees diner diners table tables repas carte cartes prix centime centimes monnaie billet billets '
+  + 'gare train trains tram trams bus autobus voiture voitures velo velos pied pieds rue rues avenue avenues place places pont ponts riviere rivieres fleuve ville villes village villages quartier quartiers '
+  + 'maison maisons appartement appartements chambre chambres porte portes fenetre fenetres mur murs toit toits escalier escaliers etage etages jardin jardins cour eglise eglises cathedrale cathedrales chateau chateaux musee musees '
+  + 'marche marches magasin magasins pharmacie pharmacies banque banques ecole ecoles maitre maitres maitresse maitresses eleve eleves professeur professeurs etudiant etudiants '
+  + 'cahier cahiers page pages lettre lettres mot mots journal journaux musique musiques chanson chansons valse valses accordeon accordeons film films theatre theatres photo photos image images gravure gravures '
+  + 'horloge horloges apotre apotres christ dieu ciel soleil lune etoile etoiles pluie neige vent vents temps saison saisons printemps ete automne hiver '
+  + 'jour jours annee annees mois semaine semaines lundi mardi mercredi jeudi vendredi samedi dimanche matin matins midi minuit soir soirs nuit nuits heure heures minute minutes seconde secondes '
+  + 'faim soif fatigue fatiguee malade content heureux heureuse fache fachee perdu perdue '
+  + 'bresilien bresilienne francais francaise allemand allemande anglais anglaise americain americaine italien italienne espagnol espagnole suisse belge canadien canadienne japonais japonaise chinois '
+  + 'professeure boulangere patissiere cuisinier cuisiniere serveur serveuse vendeur vendeuse medecin docteur avocat avocate ingenieur etudiante elevee').split(' '))
+
 /** Proporção do texto na escrita do idioma (para saber se o jogador escreveu no idioma ou em português).
- *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão: lista acima). */
+ *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão e francês: listas acima). */
 export function fracaoNativa(lang: string, texto: string): number {
   if (ehLatino(lang)) {
-    if (lang !== 'de') return 0
+    if (lang !== 'de' && lang !== 'fr') return 0
     const ps = normalizarLatino(texto).trim().split(' ').filter(Boolean)
-    return ps.length ? ps.filter(p => PALAVRAS_DE.has(p)).length / ps.length : 0
+    const palavras = lang === 'de' ? PALAVRAS_DE : PALAVRAS_FR
+    return ps.length ? ps.filter(p => palavras.has(p)).length / ps.length : 0
   }
   const re = lang === 'ja' ? /[぀-ヿ一-鿿]/ : lang === 'zh' ? /[一-鿿]/ : /[؀-ۿ]/
   const letras = [...texto].filter(c => /\p{L}/u.test(c))
