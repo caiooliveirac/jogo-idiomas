@@ -3,6 +3,16 @@ import type { Game } from '../core/game.ts'
 import { aceitarConvite, encerrarConversa, activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
+  activeDiscoveryDestination,
+  discoveryPointPosition,
+  discoveryTargetPosition,
+  nearbyDiscoveryArrival,
+  nearbyDiscoveryPoint,
+  type DiscoveryDef,
+  type NearbyDiscoveryArrivalMatch,
+  type NearbyDiscoveryPointMatch,
+} from '../core/descobertas.ts'
+import {
   activeInterior, interiorLabels, nearbyInteriorAction, nearbyPortal,
   type NearbyInteriorAction, type NearbyPortalMatch,
 } from '../core/interiores.ts'
@@ -311,6 +321,8 @@ export interface HudPedagogyHooks {
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
   onOpenOrder?: (match: NearbyOrderMatch) => void
+  discoveries?: readonly DiscoveryDef[]
+  onOpenDiscovery?: (match: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch) => void
   /** jogador saiu da conversa (✕, despedida) */
   onSairConversa?: () => void
   onEnterInterior?: (portal: NearbyPortalMatch) => void
@@ -344,6 +356,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   let activeNearbyOrder: NearbyOrderMatch | null = null
+  let activeNearbyDiscovery: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch | null = null
   let activeNearbyPortal: NearbyPortalMatch | null = null
   let activeInteriorAct: NearbyInteriorAction | null = null
   let lastBannerInteriorId = ''
@@ -364,7 +377,22 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       return
     }
     const order = ped?.orders?.length ? nearbyOrderPoint(g, ped.orders) : null
-    if (order && activeNearbyOrder?.order.id === order.order.id) ped?.onOpenOrder?.(order)
+    if (order) {
+      if (activeNearbyOrder?.order.id === order.order.id) ped?.onOpenOrder?.(order)
+      return
+    }
+    const discovery = ped?.discoveries?.length
+      ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
+      : null
+    if (
+      discovery
+      && activeNearbyDiscovery?.discovery.id === discovery.discovery.id
+      && ('target' in discovery
+        ? 'target' in activeNearbyDiscovery && activeNearbyDiscovery.target.id === discovery.target.id
+        : !('target' in activeNearbyDiscovery))
+    ) {
+      ped?.onOpenDiscovery?.(discovery)
+    }
   }
 
   function renderDialog(g: Game) {
@@ -602,18 +630,23 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const nearOrder = !inside && !c && !nearPortal && s.phase === 'explorar' && ped?.orders?.length
         ? nearbyOrderPoint(g, ped.orders)
         : null
+      const nearDiscovery = !inside && !c && !nearPortal && !nearOrder && s.phase === 'explorar' && ped?.discoveries?.length
+        ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
+        : null
       activeInteriorAct = nearAct
       activeNearbyPortal = nearPortal
       activeNearbyOrder = nearOrder
+      activeNearbyDiscovery = nearDiscovery
       const btn = $('#acao')
       const convite = !c && s.phase === 'explorar' ? s.convite : null
-      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder
+      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
       btn.classList?.toggle('falar', Boolean(convite))
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
       else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
       else if (nearAct) btn.textContent = nearAct.label
       else if (nearPortal) btn.textContent = nearPortal.label
       else if (nearOrder) btn.textContent = nearOrder.actionLabel
+      else if (nearDiscovery) btn.textContent = nearDiscovery.actionLabel
 
       const banner = document.querySelector<HTMLElement>('#interior-banner')
       if (banner) {
@@ -668,7 +701,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
 
-      const tags: [string, string, { x: number; z: number }, number, boolean][] = []
+      const tags: [string, string, { x: number; z: number }, number, boolean, string?][] = []
       if (inside) {
         for (const lbl of interiorLabels(inside, s.hugWork)) {
           tags.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
@@ -689,14 +722,37 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (perto) tags.push([perto[0], perto[1], perto[2], perto[3], true])
         for (const sp of g.city.spots ?? []) tags.push([sp.label, sp.label, sp.at, 1.6, true])
         for (const p of orderProps) tags.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
+        for (const def of ped?.discoveries ?? []) {
+          if (def.sourcePoint.cityId === g.city.id) {
+            tags.push([
+              `disc:src:${def.id}`,
+              `🗺️ ${def.sourcePoint.label}`,
+              discoveryPointPosition(def.sourcePoint, g.city, g.map),
+              2.1,
+              true,
+              'rotulo npc descoberta-ponto',
+            ])
+          }
+          const dest = activeDiscoveryDestination(def, s.discoveries[def.id])
+          if (dest && dest.cityId === g.city.id) {
+            tags.push([
+              `disc:dest:${def.id}`,
+              `★ ${dest.target.title}`,
+              discoveryTargetPosition(dest.target, g.map),
+              2.3,
+              true,
+              'rotulo npc descoberta-destino',
+            ])
+          }
+        }
         for (const st of g.map.stations ?? []) tags.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
       }
       const activeKeys = new Set<string>()
-      for (const [key, text, at, y, isNpc] of tags) {
+      for (const [key, text, at, y, isNpc, explicitClass] of tags) {
         activeKeys.add(key)
         let el = labels.get(key)
         if (!el) { el = document.createElement('div'); $('#rotulos').appendChild(el); labels.set(key, el) }
-        el.className = 'rotulo' + (isNpc ? ' npc' : '')
+        el.className = explicitClass ?? ('rotulo' + (isNpc ? ' npc' : ''))
         el.textContent = text
         const p = view.project(at, y)
         el.hidden = !p.visible

@@ -15,6 +15,8 @@
   #rotulos { position: fixed; inset: 0; pointer-events: none; }
   .rotulo { position: absolute; left: 0; top: 0; font-size: 12px; padding: 2px 7px; border-radius: 7px; background: rgba(43,36,32,.55); color: #fff; white-space: nowrap; }
   .rotulo.npc { background: rgba(251,245,234,.95); color: var(--tinta); border: 1px solid var(--borda); font-weight: 600; }
+  .rotulo.descoberta-ponto { background: rgba(235,248,245,.96); color: #164f47; border-color: #6ab0a4; }
+  .rotulo.descoberta-destino { background: #1f7a6e; color: #fff8e6; border: 2px solid #ffd447; font-weight: 700; box-shadow: 0 2px 8px rgba(31,122,110,.35); }
   #balao { position: fixed; left: 0; top: 0; max-width: 260px; background: #fff; border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 11px; pointer-events: none; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
   #balao .vocab-alvo { pointer-events: auto; }
   #balao small, .fala .pt, .escolha small { display: block; color: #7a6a5a; font-size: 13px; }
@@ -95,7 +97,7 @@
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .cols small { color: #8a7a6a; }
   body[data-fase='dialogo'] #minimapa { display: none; }
   #estacao { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(420px, calc(100% - 150px)); background: var(--papel); border: 2px solid var(--borda); border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(60,40,20,.25); }
-  #estacao small { color: #7a6a5a; } .destinos { display: grid; gap: 6px; margin-top: 6px; } .destinos button { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 10px; } .destinos button.com-pista { border-color: #4b3f72; background: #faf6ff; } .destinos small { display: block; } .estacao-pista { display: block; margin-top: 5px; padding: 5px 8px; border-radius: 8px; background: #efe9fa; color: #3a2f5c; font-size: 12px; } .viagem { font-size: 18px; text-align: center; margin: 8px 0; } .erro { color: var(--acento); margin: 6px 0 0; }
+  #estacao small { color: #7a6a5a; } .destinos { display: grid; gap: 6px; margin-top: 6px; } .destinos button { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 10px; } .destinos button.com-pista { border-color: #4b3f72; background: #faf6ff; } .destinos small { display: block; } .estacao-pista { display: block; margin-top: 5px; padding: 5px 8px; border-radius: 8px; background: #efe9fa; color: #3a2f5c; font-size: 12px; } .estacao-pista.descoberta { background: #e5f5f1; color: #164f47; } .viagem { font-size: 18px; text-align: center; margin: 8px 0; } .erro { color: var(--acento); margin: 6px 0 0; }
   #denovo.sec { background: #fff; color: var(--tinta); border: 2px solid var(--borda); }
 
   /* Vocabulário tocável, painel, missão e perfil por idioma (issue #3) */
@@ -265,6 +267,50 @@
   .encomenda-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
   .encomenda-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
+  /* Painel de descobertas orientadas a dados */
+  #descoberta { z-index: 19; }
+  #descoberta .card { position: relative; width: min(700px, 100%); max-height: 90vh; overflow: auto; overflow-x: hidden; }
+  #descoberta .fechar { position: absolute; right: 10px; top: 10px; background: none; border: none; min-width: 44px; min-height: 44px; font-size: 18px; }
+  .descoberta-etapas { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 12px; font-size: 12px; }
+  .descoberta-etapas li { padding: 4px 10px; border-radius: 16px; background: #efe6d6; color: #6a5a4a; border: 1px solid var(--borda); }
+  .descoberta-etapas li.atual { background: #e8f6f3; border-color: #1f7a6e; color: #164f47; font-weight: 700; }
+  .descoberta-etapas li.feita { background: #e4f3e6; border-color: #82b588; color: #245c2d; font-weight: 700; }
+  .descoberta-fonte { background: #fffdf7; border: 2px solid #8eb8ae; border-radius: 14px; padding: 12px 14px; margin: 8px 0; }
+  .descoberta-falante { margin: 0 0 6px; font-size: 14px; color: #36524d; }
+  .descoberta-linha { margin: 6px 0; line-height: 1.45; }
+  .descoberta-linha .pt, .descoberta-legenda .pt { display: block; color: #7a6a5a; font-size: 13px; margin-top: 2px; }
+  .descoberta-dica { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #eef7f5; border: 1px solid #8eb8ae; }
+  .descoberta-dica strong { display: block; color: #164f47; font-size: 13px; margin-bottom: 4px; }
+  .descoberta-destino { margin: 10px 0 4px; padding: 8px 10px; border-radius: 10px; background: #e5f5f1; border: 1px solid #8eb8ae; font-size: 14px; color: #164f47; }
+  .descoberta-aviso { margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: #e8f5e9; border: 1px solid #8bc091; color: #245c2d; font-weight: 600; font-size: 14px; }
+  .descoberta-erro { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: #fff4e0; border: 2px solid #d69833; }
+  .descoberta-erro strong { color: #8a5200; display: block; margin-bottom: 4px; }
+  .descoberta-barra-apoio { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .descoberta-alvos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px; margin: 10px 0; }
+  .descoberta-alvo { background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .descoberta-alvo.inspecionado { border-color: #1f7a6e; background: #f6fcfb; }
+  .descoberta-alvo.errado { border-color: #d69833; }
+  .descoberta-alvo-topo h3 { margin: 2px 0 0; font-size: 17px; }
+  .descoberta-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #7a6a5a; }
+  .descoberta-subtitulo { display: block; color: #7a6a5a; font-size: 12px; }
+  .descoberta-arte { border-radius: 10px; overflow: hidden; background: #f6ecd8; border: 1px solid #d8c6a8; }
+  .descoberta-svg { display: block; width: 100%; height: auto; max-height: 130px; }
+  .descoberta-inspecao { padding: 8px 10px; border-radius: 10px; background: #eef7f5; border: 1px solid #a6cfc6; }
+  .descoberta-inspecao-titulo { margin: 0 0 4px; font-size: 12px; font-weight: 700; color: #164f47; }
+  .descoberta-alvo-acoes { display: grid; gap: 6px; margin-top: auto; }
+  .descoberta-alvo-acoes button small { display: block; font-weight: 400; color: #6a5a4a; font-size: 12px; }
+  .descoberta-producao { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f7efe0; border: 1px solid var(--borda); }
+  .descoberta-producao h3 { margin: 0 0 6px; font-size: 14px; }
+  .descoberta-producao h3 small { font-weight: 400; color: #6a5a4a; display: block; font-size: 12px; }
+  .descoberta-form { flex-wrap: wrap; }
+  .descoberta-form input { min-height: 44px; flex: 1 1 180px; }
+  .descoberta-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .descoberta-evidencias { display: grid; gap: 10px; margin-top: 12px; }
+  .descobertas-secao { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--borda); }
+  .descobertas-lista { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+  .descoberta-item { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
+  .descoberta-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
   /* Interiores jogáveis: indicador de ambiente, saída acessível e painel de inspeção */
   #interior-banner { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 48px); left: 10px; z-index: 6; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(251,245,234,.95); border: 2px solid var(--borda); border-radius: 12px; padding: 4px 8px 4px 12px; box-shadow: 0 4px 14px rgba(43,36,32,.16); }
   .interior-badge-nome { font-weight: 700; font-size: 14px; color: var(--tinta); }
@@ -337,6 +383,7 @@
 <div id="ficha" class="tela" hidden></div>
 <div id="missao" class="tela" hidden></div>
 <div id="encomenda" class="tela" hidden></div>
+<div id="descoberta" class="tela" hidden></div>
 <div id="interior-painel" class="tela" hidden></div>
 <div id="vocab-painel" hidden></div>
 <div id="estacao" hidden></div>

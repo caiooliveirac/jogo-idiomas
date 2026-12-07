@@ -1,22 +1,24 @@
 // Projeções para a UI, sem perfil, evidência, catálogo ou SRS próprios.
 // A fonte de verdade é Game.state + os contratos de src/core e os dados de src/content.
+import { DISCOVERIES } from '../content/descobertas/index.ts'
 import { agoraJogo } from '../core/tempo.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
+import { discoveryChallengeId, discoveryRewardFlags, restoreDiscoveries, type DiscoveryDef } from '../core/descobertas.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
 import { activeChallenge, type Game } from '../core/game.ts'
 import { captureCityInteriors, clearActiveCityInteriors, type SavedCityInteriors } from '../core/interiores.ts'
 import { destinations } from '../core/world.ts'
 import {
-  migrate, saveV, sanitizeCityProgress, hasCityProgressData, normalizeOrdersMap,
-  type Assist, type ChoiceReason, type CityProgress, type OrderProgress, type SavedState,
+  migrate, saveV, sanitizeCityProgress, hasCityProgressData, normalizeDiscoveriesMap, normalizeOrdersMap,
+  type Assist, type ChoiceReason, type CityProgress, type DiscoveryProgress, type OrderProgress, type SavedState,
   forecast, getLangProfile, priorities as corePriorities, pedagogicalReward, scoreEvidence, SKILLS,
   type ChallengeDef, type Evidence, type Skill,
 } from '../core/pedagogia.ts'
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
-export type { ChallengeDef, ChoiceReason, CityProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
+export type { ChallengeDef, ChoiceReason, CityProgress, DiscoveryProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
 export type { SavedCityInteriors }
 export type LangSkill = Skill
 export const LANG_SKILLS = SKILLS
@@ -194,11 +196,17 @@ export function cityProgressSummary(cityId: string, progress?: CityProgress): Ci
 
 // Mesmo caminho de migração/serialização usado em main, testável sem localStorage.
 
-export function loadSavedMemory(raw: string | null, now = Date.now()): SavedState {
+export function loadSavedMemory(
+  raw: string | null,
+  now = Date.now(),
+  discoveriesCatalog: readonly DiscoveryDef[] = DISCOVERIES,
+): SavedState {
   const legacyLexicons = Object.fromEntries(Object.values(world.cities).map(c => [c.content.lang, c.content.lexicon]))
   const mem = migrate(raw, { defaultLang: 'de', legacyLexicons, now })
   const orders = restoreOrders(mem.orders, ORDERS)
   if (Object.keys(orders).length) mem.orders = orders
+  const discoveries = restoreDiscoveries(mem.discoveries, discoveriesCatalog)
+  if (Object.keys(discoveries).length) mem.discoveries = discoveries
   return mem
 }
 
@@ -253,6 +261,9 @@ export function captureMemory(
   const orders = normalizeOrdersMap(g.state.orders)
   if (Object.keys(orders).length > 0) mem.orders = orders
   else delete mem.orders
+  const discoveries = normalizeDiscoveriesMap(g.state.discoveries)
+  if (Object.keys(discoveries).length > 0) mem.discoveries = discoveries
+  else delete mem.discoveries
   mem.relogio = agoraJogo(g.state)
   mem.ultimaSessao = g.state.clockBase + Math.round(g.state.t * 1000)
   const cityInteriors = captureCityInteriors(g)
@@ -267,9 +278,13 @@ export function captureMemory(
 
 /**
  * Função pura: inicia uma nova visita da cidade indicada limpando apenas o progresso daquela cidade,
- * mantendo herói, perfil, vocabulário/SRS, interesses, diário, encomendas e memória do bis irrepetível.
+ * mantendo herói, perfil, vocabulário/SRS, interesses, diário, encomendas, descobertas e memória do bis irrepetível.
  */
-export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
+export function resetCityVisit(
+  mem: SavedState,
+  cityId: string,
+  discoveriesCatalog: readonly DiscoveryDef[] = DISCOVERIES,
+): SavedState {
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
   const previous = next.progresso[key]
@@ -277,16 +292,20 @@ export function resetCityVisit(mem: SavedState, cityId: string): SavedState {
   const kept = [...new Set([
     ...(previous?.flags.filter(f => f === 'theo' || f.startsWith('theo:') || f.startsWith('pista:') || memoria.some(p => f.startsWith(p))) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
+    ...discoveryRewardFlags(discoveriesCatalog, next.discoveries, key, previous?.flags),
   ])]
-  if (kept.length) {
-    const challengeId = 'strasbourg-theo-bis'
+  // O progresso das descobertas sobrevive à visita, logo suas evidências e
+  // referências ao vocabulário também devem sobreviver (inclusive fonte aberta).
+  const preservedChallenges = new Set(['strasbourg-theo-bis', ...discoveriesCatalog.map(discoveryChallengeId)])
+  if (kept.length || previous) {
     next.progresso[key] = sanitizeCityProgress({
       flags: kept,
-      evidence: (previous?.evidence ?? []).filter(e => e.challengeId === challengeId),
-      challengeAssists: { [challengeId]: previous?.challengeAssists?.[challengeId] ?? [] },
-      savedByChallenge: { [challengeId]: previous?.savedByChallenge[challengeId] ?? [] },
-      choiceReasons: { [challengeId]: previous?.choiceReasons[challengeId] },
+      evidence: (previous?.evidence ?? []).filter(e => preservedChallenges.has(e.challengeId)),
+      challengeAssists: Object.fromEntries(Object.entries(previous?.challengeAssists ?? {}).filter(([id]) => preservedChallenges.has(id))),
+      savedByChallenge: Object.fromEntries(Object.entries(previous?.savedByChallenge ?? {}).filter(([id]) => preservedChallenges.has(id))),
+      choiceReasons: Object.fromEntries(Object.entries(previous?.choiceReasons ?? {}).filter(([id]) => preservedChallenges.has(id))),
     })
+    if (!hasCityProgressData(next.progresso[key])) delete next.progresso[key]
   }
   else delete next.progresso[key]
   if (next.world) {

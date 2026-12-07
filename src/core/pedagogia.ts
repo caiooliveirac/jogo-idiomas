@@ -219,6 +219,40 @@ export type SavedBoatState = 'antes' | 'devolvido'
 export type OrderStage = 'nao-iniciada' | 'pista-lida' | 'entregue' | 'concluida'
 export const ORDER_STAGES: readonly OrderStage[] = ['nao-iniciada', 'pista-lida', 'entregue', 'concluida']
 
+export type DiscoveryStage = 'nao-iniciada' | 'fonte-aberta' | 'destino-descoberto' | 'concluida'
+export const DISCOVERY_STAGES: readonly DiscoveryStage[] = [
+  'nao-iniciada',
+  'fonte-aberta',
+  'destino-descoberto',
+  'concluida',
+]
+
+export type DiscoveryResolvedMode = 'leitura' | 'escuta' | 'escrita' | 'fala'
+const DISCOVERY_RESOLVED_MODES: readonly DiscoveryResolvedMode[] = ['leitura', 'escuta', 'escrita', 'fala']
+
+export interface DiscoveryProgress {
+  discoveryId: string
+  variantId: string
+  stage: DiscoveryStage
+  inspectedSource: boolean
+  inspectedTargets: string[]
+  hintUsed: boolean
+  wrongAttempts: number
+  wrongArrivals: number
+  firstTry: boolean
+  resolvedFirstTry: boolean
+  chosenTargetId?: string
+  lastWrongTargetId?: string
+  assists: Assist[]
+  audioVerified?: string
+  /** Texto apresentado antes/depois do clipe invalida a modalidade somente-áudio. */
+  writtenSeen?: boolean
+  resolvedMode?: DiscoveryResolvedMode
+  rewarded: { discover?: boolean; arrival?: boolean }
+  completedVariants: string[]
+  updatedAt: number
+}
+
 export interface OrderProgress {
   orderId: string
   variantId: string
@@ -275,6 +309,8 @@ export interface SavedState {
   diary?: { v: 1; entries: unknown[] }
   /** Progresso cross-cidade de encomendas por dados (compatível com save v3 e PR #46). */
   orders?: Record<string, OrderProgress>
+  /** Progresso de desafios declarativos de descoberta de informação (save v3). */
+  discoveries?: Record<string, DiscoveryProgress>
   /** Estado persistido de interiores por cidade (sessão ativa, visitados e fixtures inspecionadas). */
   interiors?: Record<string, SavedCityInteriors>
   /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
@@ -297,6 +333,7 @@ export interface SaveInput {
   /** Diário do PR #46: preservado integralmente enquanto esta versão não o edita. */
   diary?: { v: 1; entries: unknown[] }
   orders?: Record<string, OrderProgress>
+  discoveries?: Record<string, DiscoveryProgress>
   interiors?: Record<string, SavedCityInteriors>
   /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
   relogio?: number
@@ -880,6 +917,121 @@ export function normalizeOrdersMap(raw: unknown): Record<string, OrderProgress> 
   return out
 }
 
+// Normalização conservadora: save parcial/corrompido nunca converte tentativa incompleta
+// em demonstração autônoma nem repaga recompensa.
+export function normalizeDiscoveryProgress(raw: unknown, fallbackId?: string): DiscoveryProgress | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const o = raw as Record<string, unknown>
+  const discoveryId = fallbackId?.trim() || (typeof o.discoveryId === 'string' ? o.discoveryId.trim() : '')
+  if (!discoveryId || ['__proto__', 'constructor', 'prototype'].includes(discoveryId)) return null
+  const variantId = typeof o.variantId === 'string' ? o.variantId.trim() : ''
+  const chosenTargetId = typeof o.chosenTargetId === 'string' ? o.chosenTargetId.trim() : ''
+  const lastWrongTargetId = typeof o.lastWrongTargetId === 'string' ? o.lastWrongTargetId.trim() : ''
+  const completedVariants = cleanStringList(o.completedVariants)
+  const inspectedTargets = cleanStringList(o.inspectedTargets)
+  const validStage = typeof o.stage === 'string' && DISCOVERY_STAGES.includes(o.stage as DiscoveryStage)
+  const stage: DiscoveryStage = validStage
+    ? o.stage as DiscoveryStage
+    : chosenTargetId
+      ? (variantId && completedVariants.includes(variantId) ? 'concluida' : 'destino-descoberto')
+      : variantId ? 'fonte-aberta' : 'nao-iniciada'
+
+  const count = (v: unknown) => {
+    const n = typeof v === 'number' || typeof v === 'string' ? Number(v) : 0
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0
+  }
+
+  const wrongAttempts = Math.max(count(o.wrongAttempts), lastWrongTargetId ? 1 : 0)
+  const wrongArrivals = count(o.wrongArrivals)
+  const hintUsed = o.hintUsed === true
+  const inspectedSource = o.inspectedSource === true
+
+  const assists = cleanAssistList(o.assists)
+  if (hintUsed && !assists.includes('seta')) assists.push('seta')
+  // Campos ausentes ou de tipo inesperado numa tentativa em andamento não
+  // constituem prova de que nunca houve ajuda/erro. Um reset limpo é o único
+  // estado "não iniciada" elegível a uma nova primeira tentativa.
+  const validCount = (value: unknown) => typeof value === 'number' && Number.isInteger(value) && value >= 0
+  const completeAttempt = validStage &&
+    Boolean(variantId) &&
+    typeof o.inspectedSource === 'boolean' &&
+    Array.isArray(o.inspectedTargets) && o.inspectedTargets.every(t => typeof t === 'string') &&
+    typeof o.hintUsed === 'boolean' &&
+    validCount(o.wrongAttempts) && validCount(o.wrongArrivals) &&
+    typeof o.writtenSeen === 'boolean' &&
+    Array.isArray(o.completedVariants) && o.completedVariants.every(v => typeof v === 'string') &&
+    Boolean(o.rewarded && typeof o.rewarded === 'object' && !Array.isArray(o.rewarded)) &&
+    Array.isArray(o.assists) && o.assists.every(a => ASSISTS.includes(a as Assist))
+  if (
+    (stage === 'fonte-aberta' || stage === 'nao-iniciada') &&
+    (!completeAttempt || Boolean(chosenTargetId) || (stage === 'nao-iniciada' && inspectedSource))
+  ) {
+    if (!assists.includes('escolha-guiada')) assists.push('escolha-guiada')
+  }
+
+  const hasTextHelp = hintUsed || assists.includes('glosa') || assists.includes('painel')
+  let writtenSeen: boolean | undefined
+  if (stage === 'nao-iniciada') {
+    writtenSeen = false
+  } else if (hasTextHelp || inspectedSource || inspectedTargets.length > 0 || o.writtenSeen === true) {
+    writtenSeen = true
+  } else if (o.writtenSeen === false) {
+    writtenSeen = false
+  } else {
+    // Save parcial sem metadado de texto escrito: não presumir escuta pura.
+    writtenSeen = true
+  }
+
+  const rawAudioId = typeof o.audioVerified === 'string' ? o.audioVerified.trim() : ''
+  const audioVerified = stage !== 'nao-iniciada' && !writtenSeen && !hasTextHelp && rawAudioId
+    ? rawAudioId
+    : undefined
+
+  const rawRewarded = o.rewarded && typeof o.rewarded === 'object' ? o.rewarded as Record<string, unknown> : {}
+  const rewarded: DiscoveryProgress['rewarded'] = {}
+  const stageIdx = DISCOVERY_STAGES.indexOf(stage)
+  if (rawRewarded.discover === true || stageIdx >= 2 || chosenTargetId || completedVariants.length > 0) rewarded.discover = true
+  if (rawRewarded.arrival === true || stageIdx >= 3 || completedVariants.length > 0) rewarded.arrival = true
+
+  const resolved = stage === 'destino-descoberto' || stage === 'concluida'
+  const resolvedMode = resolved && typeof o.resolvedMode === 'string' &&
+    DISCOVERY_RESOLVED_MODES.includes(o.resolvedMode as DiscoveryResolvedMode)
+    ? o.resolvedMode as DiscoveryResolvedMode
+    : undefined
+
+  return {
+    discoveryId,
+    variantId,
+    stage,
+    inspectedSource,
+    inspectedTargets,
+    hintUsed,
+    wrongAttempts,
+    wrongArrivals,
+    firstTry: completeAttempt && o.firstTry === true && wrongAttempts === 0,
+    resolvedFirstTry: completeAttempt && resolved && o.resolvedFirstTry === true && wrongAttempts === 0,
+    assists,
+    ...(audioVerified ? { audioVerified } : {}),
+    writtenSeen,
+    ...(resolvedMode ? { resolvedMode } : {}),
+    rewarded,
+    completedVariants,
+    updatedAt: count(o.updatedAt),
+    ...(chosenTargetId && resolved ? { chosenTargetId } : {}),
+    ...(lastWrongTargetId && !resolved ? { lastWrongTargetId } : {}),
+  }
+}
+
+export function normalizeDiscoveriesMap(raw: unknown): Record<string, DiscoveryProgress> {
+  const out: Record<string, DiscoveryProgress> = {}
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  for (const [id, entry] of Object.entries(raw)) {
+    const clean = normalizeDiscoveryProgress(entry, id)
+    if (clean) out[clean.discoveryId] = clean
+  }
+  return out
+}
+
 function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, CityProgress> {
   const out: Record<string, CityProgress> = {}
   const items = hero?.items ?? {}
@@ -968,6 +1120,7 @@ export function saveV(input: SaveInput): string {
   const progresso = normalizeProgressMap(input.progresso)
   const world = input.world ? normalizeSavedWorldMap(input.world) : {}
   const orders = input.orders ? normalizeOrdersMap(input.orders) : {}
+  const discoveries = input.discoveries ? normalizeDiscoveriesMap(input.discoveries) : {}
   const payload: SavedState = {
     v: SAVE_VERSION,
     visitas: Math.max(0, Math.floor(Number(input.visitas) || 0)),
@@ -982,6 +1135,7 @@ export function saveV(input: SaveInput): string {
     ...(Object.keys(world).length > 0 ? { world } : {}),
     ...diaryField(input.diary),
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
+    ...(Object.keys(discoveries).length > 0 ? { discoveries } : {}),
     ...interiorsField(input.interiors),
     ...relogioField(input.relogio),
     ...(Number.isFinite(Number(input.ultimaSessao)) && Number(input.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(input.ultimaSessao)) } : {}),
@@ -1068,6 +1222,8 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   }
   const orders = normalizeOrdersMap(obj.orders)
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
+  const discoveries = normalizeDiscoveriesMap(obj.discoveries)
+  const discoveriesField = Object.keys(discoveries).length > 0 ? { discoveries } : {}
   const persistedInteriorsField = { ...interiorsField(obj.interiors), ...relogioField(obj.relogio), ...(Number.isFinite(Number(obj.ultimaSessao)) && Number(obj.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(obj.ultimaSessao)) } : {}) }
 
   if (version < 2) {
@@ -1127,7 +1283,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
     }
     const active = (Array.isArray(oldPed?.activePriorities) ? oldPed.activePriorities : []).filter((x): x is string => typeof x === 'string')
     const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
-    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField, ...persistedInteriorsField }
+    return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses: [...new Set([...interesses, ...active].map(i => i.trim().toLowerCase()).filter(Boolean))], progresso, ...worldField, ...ordersField, ...discoveriesField, ...persistedInteriorsField }
   }
 
   const vocab = obj.vocab
@@ -1136,5 +1292,5 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const profile = normalizeProfiles(obj.profile)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
-  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField, ...persistedInteriorsField }
+  return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...ordersField, ...discoveriesField, ...persistedInteriorsField }
 }

@@ -17,8 +17,8 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
-  type Assist, type ChallengeDef, type CityProgress, type Evidence, type OrderProgress, type ProfileByLang,
+  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
+  type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
   activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, restoreInteriorSession,
@@ -110,6 +110,8 @@ export interface State {
   savedByChallenge: Record<string, string[]>
   /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
   orders: Record<string, OrderProgress>
+  /** Progresso persistível das descobertas de informação orientadas a dados. */
+  discoveries: Record<string, DiscoveryProgress>
   /** Sessão ativa de interior (null quando o jogador está na rua). */
   interior: InteriorSession | null
   /** Histórico persistível de interiores visitados e fixtures inspecionadas nesta cidade. */
@@ -142,6 +144,8 @@ export interface Memory {
   progresso?: Record<string, CityProgress>
   /** Progresso persistido das encomendas entre cidades e sessões. */
   orders?: Record<string, OrderProgress>
+  /** Progresso persistido das descobertas de informação entre sessões. */
+  discoveries?: Record<string, DiscoveryProgress>
   /** Estado persistido de interiores desta cidade ou mapa por cidade (compatível com `{ ...saved }`). */
   interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
@@ -194,6 +198,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     ? Object.fromEntries(Object.entries(progress.savedByChallenge).map(([k, v]) => [k, [...v]]))
     : {}
   const orders = normalizeOrdersMap(memory.orders)
+  const discoveries = normalizeDiscoveriesMap(memory.discoveries)
   const rawCityInteriors = memory.interiors && typeof memory.interiors === 'object'
     ? ('visited' in memory.interiors || 'inspected' in memory.interiors || 'active' in memory.interiors)
       ? memory.interiors as SavedCityInteriors
@@ -213,7 +218,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       boats: [], carrying: false, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
       lex: {}, log: [], hero: normalizeHero(memory.hero, city.id), events: [],
-      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, jogoBase: memory.relogio ?? clockBase, ausenciaDias: memory.ultimaSessao && clockBase > memory.ultimaSessao ? Math.floor((clockBase - memory.ultimaSessao) / 86_400_000) : 0, boatCue: false, memoryRevision: 0, savedByChallenge, orders,
+      evidence, profile, vocab, nodeAssists: [], challengeAssists: progress?.challengeAssists ?? {}, clockBase, jogoBase: memory.relogio ?? clockBase, ausenciaDias: memory.ultimaSessao && clockBase > memory.ultimaSessao ? Math.floor((clockBase - memory.ultimaSessao) / 86_400_000) : 0, boatCue: false, memoryRevision: 0, savedByChallenge, orders, discoveries,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
     },
   }
@@ -942,11 +947,20 @@ function activeCollisionMap(g: Game): MapData {
 }
 
 /** Caminhada até um destino indicado por um painel, contornando obstáculos. */
-export function walkTo(g: Game, target: Vec) {
+export function walkTo(g: Game, target: Vec, avoid?: (p: Vec) => boolean) {
   if (g.state.phase !== 'explorar') return
-  const route = walkingRoute(activeCollisionMap(g), g.state.player, target)
+  const route = walkingRoute(activeCollisionMap(g), g.state.player, target, avoid)
   g.state.target = route.shift() ?? null
   g.state.route = route
+}
+
+/** Posição (e faixa de movimento inicial) do personagem de `lostItem`, para rotas guiadas não abrirem diálogo no caminho. */
+export function lostItemPersonZone(g: Game): { pos: Vec; band?: [Vec, Vec] } | null {
+  if (!g.city.lostItem) return null
+  const a = g.map.anchors.lena
+  return g.state.boat === 'antes'
+    ? { pos: g.state.lena, band: [{ x: a.x - 4, z: a.z }, { x: a.x + 4, z: a.z }] }
+    : { pos: g.state.lena }
 }
 
 // A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.

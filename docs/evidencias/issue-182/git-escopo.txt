@@ -1,0 +1,103 @@
+=== git merge-base --is-ancestor origin/main HEAD ===
+exit 0 (origin/main é ancestral de HEAD)
+=== git rev-parse HEAD / origin/main ===
+9131dffbdace91d43cef7bb4bcc95d87e36e6dfc
+692002a0695e55b156611b02c6cb7fe11218f39d
+=== git log --oneline --graph -n 6 ===
+*   9131dff Mescla origin/main (692002a) em mission/93 e reconcilia descobertas (#182)
+|\  
+| * 692002a Cartão de carimbos da padaria, boas-vindas de quem sumiu e presente lembrado (#183)
+| * ce03e94 Relógio do jogo: o mundo anda 12× o real só enquanto se joga, salvo no perfil; revisão espaçada segue no calendário real (#179)
+| * d97db21 Nuvens pintadas passando, poeira no sol e sombra de contato sob todo personagem; trava de desempenho (#178)
+| * d9e5d14 Vocabulário: palpite antes da tradução, cor do artigo alemão e estreia com 3 aparições (#177)
+| * a0440bb Subida de elo vira prova com um morador; Stammtisch com quatro assuntos (#176)
+=== git diff --name-only origin/main HEAD ===
+docs/evidencias/issue-107/check-build.txt
+docs/evidencias/issue-107/turista.txt
+docs/evidencias/issue-113/base-atual-check-build-turista.txt
+docs/evidencias/issue-113/check-build-turista.txt
+docs/evidencias/issue-113/escopo-e-base.txt
+docs/evidencias/issue-113/qa-ui-e-cli.txt
+docs/evidencias/issue-130/merge-main-check-build-turista.txt
+docs/evidencias/issue-136/build.txt
+docs/evidencias/issue-136/check.txt
+docs/evidencias/issue-136/convivencia.txt
+docs/evidencias/issue-136/git.txt
+docs/evidencias/issue-136/handoff.md
+docs/evidencias/issue-136/turista.txt
+docs/evidencias/issue-93/merge-f64b515-check-build-turista.txt
+docs/evidencias/issue-93/r2t6-issue-136.md
+docs/evidencias/issue-95/check-build.txt
+docs/evidencias/issue-96/check-build.txt
+docs/vault-patch.md
+index.html
+scripts/turista.mjs
+scripts/validar-entrega.mjs
+src/content/descobertas/camille-orientacao-gare.json
+src/content/descobertas/index.ts
+src/content/descobertas/klara-mapa-kaufhaus.json
+src/content/rpg.ts
+src/core/descobertas-casos.test.ts
+src/core/descobertas-convivencia.test.ts
+src/core/descobertas.test.ts
+src/core/descobertas.ts
+src/core/game.ts
+src/core/map.ts
+src/core/pedagogia.ts
+src/core/validar-entrega.test.ts
+src/main.ts
+src/ui/descobertas-revisao.test.ts
+src/ui/descobertas.test.ts
+src/ui/descobertas.ts
+src/ui/hud.ts
+src/ui/minimapa.ts
+src/ui/missao.ts
+src/ui/painel.ts
+src/ui/pedagogia-bridge.ts
+src/ui/trem.ts
+=== git diff --stat origin/main HEAD ===
+ docs/evidencias/issue-107/check-build.txt          |  209 ++
+ docs/evidencias/issue-107/turista.txt              |   68 +
+ .../issue-113/base-atual-check-build-turista.txt   |  249 ++
+ docs/evidencias/issue-113/check-build-turista.txt  |  245 ++
+ docs/evidencias/issue-113/escopo-e-base.txt        |   95 +
+ docs/evidencias/issue-113/qa-ui-e-cli.txt          |   55 +
+ .../issue-130/merge-main-check-build-turista.txt   |  353 +++
+ docs/evidencias/issue-136/build.txt                |   20 +
+ docs/evidencias/issue-136/check.txt                |  170 ++
+ docs/evidencias/issue-136/convivencia.txt          |  202 ++
+ docs/evidencias/issue-136/git.txt                  |   47 +
+ docs/evidencias/issue-136/handoff.md               |    5 +
+ docs/evidencias/issue-136/turista.txt              |   69 +
+ .../issue-93/merge-f64b515-check-build-turista.txt |  585 +++++
+ docs/evidencias/issue-93/r2t6-issue-136.md         |    6 +
+ docs/evidencias/issue-95/check-build.txt           |  208 ++
+ docs/evidencias/issue-96/check-build.txt           |  208 ++
+ docs/vault-patch.md                                |   23 +-
+ index.html                                         |   49 +-
+ scripts/turista.mjs                                |   18 +-
+ scripts/validar-entrega.mjs                        |   22 +
+ .../descobertas/camille-orientacao-gare.json       |  915 +++++++
+ src/content/descobertas/index.ts                   |   14 +
+ src/content/descobertas/klara-mapa-kaufhaus.json   |  915 +++++++
+ src/content/rpg.ts                                 |    2 +
+ src/core/descobertas-casos.test.ts                 |  582 +++++
+ src/core/descobertas-convivencia.test.ts           |   89 +
+ src/core/descobertas.test.ts                       | 1520 ++++++++++++
+ src/core/descobertas.ts                            | 2620 ++++++++++++++++++++
+ src/core/game.ts                                   |   24 +-
+ src/core/map.ts                                    |    4 +-
+ src/core/pedagogia.ts                              |  160 +-
+ src/core/validar-entrega.test.ts                   |   16 +
+ src/main.ts                                        |  178 +-
+ src/ui/descobertas-revisao.test.ts                 |  644 +++++
+ src/ui/descobertas.test.ts                         | 1197 +++++++++
+ src/ui/descobertas.ts                              | 1066 ++++++++
+ src/ui/hud.ts                                      |   66 +-
+ src/ui/minimapa.ts                                 |   32 +-
+ src/ui/missao.ts                                   |    4 +-
+ src/ui/painel.ts                                   |    2 +-
+ src/ui/pedagogia-bridge.ts                         |   43 +-
+ src/ui/trem.ts                                     |   45 +-
+ 43 files changed, 12962 insertions(+), 82 deletions(-)
+=== Verificação áreas exclusivas da main (esperado: vazio) ===
