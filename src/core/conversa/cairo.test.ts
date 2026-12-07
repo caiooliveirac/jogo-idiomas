@@ -96,9 +96,9 @@ describe('Cairo: fichas canônicas', () => {
   it('Salma e Nadia no feminino (árabe e glosa); nunca "Obrigado"', () => {
     for (const id of ['salma', 'nadia'] as const) {
       const txt = JSON.stringify(F[id])
-      expect(txt, id).toMatch(/شاكرة|مبسوطة/) // particípio feminino
+      expect(txt, id).toMatch(/متشكرة|مبسوطة/) // particípio feminino (#526: متشكرة, egípcio; شاكرة soava fuṣḥā)
       for (const falas of Object.values(F[id].local)) for (const x of falas) expect(x.pt, `${id}: ${x.pt}`).not.toMatch(/\bObrigado\b/)
-      expect(txt, id).toMatch(/grata/)
+      expect(txt, id).toMatch(/Obrigada/)
     }
   })
   it('campos completos; 7 campos de local; 3–4 objetos em árabe + romanização cairotina + português', () => {
