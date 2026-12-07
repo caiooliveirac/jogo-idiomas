@@ -14,6 +14,8 @@ import { CHUZUCHE } from './xian-chuzuche.ts'
 import { DAGU } from './xian-dagu.ts'
 import { SHOUJI } from './xian-shouji.ts'
 import { KUAIDI } from './xian-kuaidi.ts'
+import { FIO_JIAREN, JIAREN } from './xian-jiaren.ts'
+import { FIO_MEITIAN, MEITIAN } from './xian-meitian.ts'
 
 const bark = { wie_bitte: { who: 'laoma' as const, de: '对不起，请再说一次。', pt: 'Desculpe, diga de novo, por favor.' } }
 
@@ -28,27 +30,28 @@ export const xian: CityContent = {
     { id: 'laoma', who: 'laoma', curriculo: ['zh.can.pedir-comida', 'zh.can.comer-comida-de-xian', 'zh.can.pagar-com-celular', 'zh.can.agradecer-e-desculpar'], at: { x: 2.9, z: 6.2 }, node: 'laoma_paomo', done: 'laoma:paomo', color: '#5c3c2d', apron: '#e6dcc8', modelo: 'fig_trabalhador' },
     // (#349) três moradores novos, sempre DEPOIS do Lǎo Mǎ e fora da reta estação → Xiǎo Yún → Lǎo Mǎ (runBot)
     // barraca de 肉夹馍 e 凉皮 do Lǎo Bái, rival e amigo do Lǎo Mǎ, no lado oeste junto à boca da viela 化觉巷
-    { id: 'laobai', who: 'laobai', curriculo: ['zh.can.comer-comida-de-xian', 'zh.can.perguntar-preco', 'zh.can.dizer-restricao-alimentar', 'zh.can.pedir-a-conta'], at: { x: -2.8, z: -2.5 }, node: 'laobai_roujiamo', done: 'laobai:roujiamo', color: '#3f5a6e', apron: '#e6dcc8', modelo: 'base_m' },
+    { id: 'laobai', who: 'laobai', curriculo: ['zh.can.comer-comida-de-xian', 'zh.can.perguntar-preco', 'zh.can.dizer-restricao-alimentar', 'zh.can.pedir-a-conta'], at: { x: -2.8, z: -2.5 }, node: 'laobai_roujiamo', done: 'laobai:roujiamo', capitulos: [{ node: 'laobai_jiaren', if: 'jiaren:recado', done: 'jiaren:laobai' }], color: '#3f5a6e', apron: '#e6dcc8', modelo: 'base_m' },
     // loja de 皮影 da Yáng Āyí (irmã do Lǎo Bái) na viela 化觉巷, junto à parede sul, a caminho da Mesquita
-    { id: 'yangayi', who: 'yangayi', curriculo: ['zh.can.falar-do-trabalho', 'zh.can.localizar-coisas', 'zh.gram.localizadores', 'zh.can.falar-de-gostos'], at: { x: -13, z: -7.4 }, node: 'yangayi_piying', done: 'yangayi:piying', color: '#7a3b5c', modelo: 'fig_senhora' },
+    { id: 'yangayi', who: 'yangayi', curriculo: ['zh.can.falar-do-trabalho', 'zh.can.localizar-coisas', 'zh.gram.localizadores', 'zh.can.falar-de-gostos'], at: { x: -13, z: -7.4 }, node: 'yangayi_piying', done: 'yangayi:piying', capitulos: [{ node: 'yangayi_jiaren', if: 'jiaren:laobai', done: 'jiaren:yangayi' }], color: '#7a3b5c', modelo: 'fig_senhora' },
     // Lǎo Zhōu, aposentado na praça da Torre do Tambor (longe das árvores)
-    { id: 'laozhou', who: 'laozhou', curriculo: ['zh.can.dizer-as-horas', 'zh.gram.ji-quantos', 'zh.can.falar-do-tempo'], at: { x: 2.4, z: -19.5 }, node: 'laozhou_gulou', done: 'laozhou:gulou', color: '#3d4a3a', modelo: 'base_old' },
+    { id: 'laozhou', who: 'laozhou', curriculo: ['zh.can.dizer-as-horas', 'zh.gram.ji-quantos', 'zh.can.falar-do-tempo'], at: { x: 2.4, z: -19.5 }, node: 'laozhou_gulou', done: 'laozhou:gulou', capitulos: [{ node: 'laozhou_meitian', if: 'meitian:aqiang', done: 'meitian:laozhou' }], color: '#3d4a3a', modelo: 'base_old' },
     // (#384) mais três, nas ruas novas a leste e ao sul (fora da reta estação → Xiǎo Yún → Lǎo Mǎ do runBot)
     // farmácia (药店) da Hé Jiě no 大皮院, calçada oeste
-    { id: 'hejie', who: 'hejie', curriculo: ['zh.can.explicar-sintomas', 'zh.can.comprar-remedio', 'zh.gram.zenme-le'], at: { x: 44.5, z: 14 }, node: 'hejie_yaodian', done: 'hejie:yaodian', color: '#2f6b5e', apron: '#eef0ea', modelo: 'keller' },
+    { id: 'hejie', who: 'hejie', curriculo: ['zh.can.explicar-sintomas', 'zh.can.comprar-remedio', 'zh.gram.zenme-le'], at: { x: 44.5, z: 14 }, node: 'hejie_yaodian', done: 'hejie:yaodian', capitulos: [{ node: 'hejie_meitian', if: 'meitian:laozhou', done: 'meitian:hejie' }], color: '#2f6b5e', apron: '#eef0ea', modelo: 'keller' },
     // Liú Shīfu, taxista à espera de passageiro no 站前街, a leste da saída do 西安站
     { id: 'liushifu', who: 'liushifu', curriculo: ['zh.can.pegar-taxi-ou-metro', 'zh.can.dizer-datas'], at: { x: 12, z: 33.5 }, node: 'liushifu_chuzuche', done: 'liushifu:chuzuche', color: '#4a4f6a', modelo: 'player_m' },
     // Ā Qiáng, estudante do grupo de tambores, no 鼓楼东广场 (entre a árvore oeste e o 1º quiosque)
-    { id: 'aqiang', who: 'aqiang', curriculo: ['zh.can.dizer-o-que-sabe-fazer', 'zh.gram.hui-neng', 'zh.can.falar-de-hobbies'], at: { x: 24, z: -29 }, node: 'aqiang_dagu', done: 'aqiang:dagu', color: '#9a3a2a', modelo: 'fig_estudante' },
+    { id: 'aqiang', who: 'aqiang', curriculo: ['zh.can.dizer-o-que-sabe-fazer', 'zh.gram.hui-neng', 'zh.can.falar-de-hobbies'], at: { x: 24, z: -29 }, node: 'aqiang_dagu', done: 'aqiang:dagu', capitulos: [{ node: 'aqiang_meitian', if: 'aqiang:dagu', done: 'meitian:aqiang' }], color: '#9a3a2a', modelo: 'fig_estudante' },
     // (#437) mais duas, nas regiões oeste e norte, que ainda não tinham morador (fora da reta do runBot)
     // banca de conserto de celular da Fāng Lì no 北广济街, entre o 牌坊 e o 光明巷
     { id: 'fangli', who: 'fangli', curriculo: ['zh.can.pedir-conserto', 'zh.can.pedir-servico', 'zh.gram.bang', 'zh.can.telefonar'], at: { x: -45.5, z: 4 }, node: 'fangli_shouji', done: 'fangli:shouji', color: '#3f5f8a', modelo: 'player_f' },
     // Sū Jìng, entregadora de encomendas (快递), no 莲湖路 atrás do largo norte da Torre
-    { id: 'sujing', who: 'sujing', curriculo: ['zh.can.descrever-onde-mora', 'zh.can.telefonar', 'zh.can.deixar-recado'], at: { x: -20, z: -52 }, node: 'sujing_kuaidi', done: 'sujing:kuaidi', color: '#c7682a', modelo: 'base_young' },
+    { id: 'sujing', who: 'sujing', curriculo: ['zh.can.descrever-onde-mora', 'zh.can.telefonar', 'zh.can.deixar-recado'], at: { x: -20, z: -52 }, node: 'sujing_kuaidi', done: 'sujing:kuaidi', capitulos: [{ node: 'sujing_jiaren', if: 'sujing:kuaidi', done: 'jiaren:recado' }], color: '#c7682a', modelo: 'base_young' },
   ],
   speakers: { xiaoyun: 'Xiǎo Yún', laoma: 'Lǎo Mǎ', laobai: 'Lǎo Bái', yangayi: 'Yáng Āyí', laozhou: 'Lǎo Zhōu', hejie: 'Hé Jiě', liushifu: 'Liú Shīfu', aqiang: 'Ā Qiáng', fangli: 'Fāng Lì', sujing: 'Sū Jìng' },
-  memoria: ['laoma:', 'xiaoyun:', 'laobai:', 'yangayi:', 'laozhou:', 'hejie:', 'liushifu:', 'aqiang:', 'fangli:', 'sujing:'],
-  dialog: { A1: { ...BEIYUANMEN.A1, ...PAOMO.A1, ...ROUJIAMO.A1, ...PIYING.A1, ...GULOU.A1, ...YAODIAN.A1, ...CHUZUCHE.A1, ...DAGU.A1, ...SHOUJI.A1, ...KUAIDI.A1 }, A2: { ...BEIYUANMEN.A2, ...PAOMO.A2, ...ROUJIAMO.A2, ...PIYING.A2, ...GULOU.A2, ...YAODIAN.A2, ...CHUZUCHE.A2, ...DAGU.A2, ...SHOUJI.A2, ...KUAIDI.A2 }, B1: { ...BEIYUANMEN.B1, ...PAOMO.B1, ...ROUJIAMO.B1, ...PIYING.B1, ...GULOU.B1, ...YAODIAN.B1, ...CHUZUCHE.B1, ...DAGU.B1, ...SHOUJI.B1, ...KUAIDI.B1 } },
+  memoria: ['meitian:', 'jiaren:', 'laoma:', 'xiaoyun:', 'laobai:', 'yangayi:', 'laozhou:', 'hejie:', 'liushifu:', 'aqiang:', 'fangli:', 'sujing:'],
+  fios: [FIO_JIAREN, FIO_MEITIAN],
+  dialog: { A1: { ...BEIYUANMEN.A1, ...PAOMO.A1, ...ROUJIAMO.A1, ...PIYING.A1, ...GULOU.A1, ...YAODIAN.A1, ...CHUZUCHE.A1, ...DAGU.A1, ...SHOUJI.A1, ...KUAIDI.A1, ...JIAREN.A1, ...MEITIAN.A1 }, A2: { ...BEIYUANMEN.A2, ...PAOMO.A2, ...ROUJIAMO.A2, ...PIYING.A2, ...GULOU.A2, ...YAODIAN.A2, ...CHUZUCHE.A2, ...DAGU.A2, ...SHOUJI.A2, ...KUAIDI.A2, ...JIAREN.A2, ...MEITIAN.A2 }, B1: { ...BEIYUANMEN.B1, ...PAOMO.B1, ...ROUJIAMO.B1, ...PIYING.B1, ...GULOU.B1, ...YAODIAN.B1, ...CHUZUCHE.B1, ...DAGU.B1, ...SHOUJI.B1, ...KUAIDI.B1, ...JIAREN.B1, ...MEITIAN.B1 } },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -78,6 +81,8 @@ export const xian: CityContent = {
     { de: '周末', pt: 'fim de semana (zhōumò)', re: '周末' },
     // (#437) conserto de celular e encomenda: nas duas moradoras novas (Fāng Lì e Sū Jìng)
     { de: '快递', pt: 'encomenda, entrega (kuàidì); 送快递: entregar encomendas', re: '快递' },
+    // (#484) rotina do dia: o tambor de cada dia pede 起床 ao jogador (我七点起床, 每天)
+    { de: '起床', pt: 'levantar-se (qǐchuáng); 我七点起床: eu levanto às sete', re: '起床' },
   ],
   helpers: { repeat: '请再说一次。', slow: '请慢慢说。', bye: '再见！', byePt: 'Tchau!' },
 }
