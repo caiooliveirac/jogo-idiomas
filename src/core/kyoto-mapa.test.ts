@@ -175,7 +175,7 @@ describe('Kyoto · rua do templo: área caminhável (lotes 6880 e 11332)', () =>
     expect(oeste.length).toBeGreaterThan(0)
     for (const b of oeste) expect(b.x + b.w / 2, JSON.stringify(b)).toBeLessThanOrEqual(-29)
     // estação e ponto de partida continuam livres
-    expect(isBlocked(m, m.stations[0].at)).toBe(false)
+    expect(isBlocked(m, m.stations![0].at)).toBe(false)
     expect(isBlocked(m, m.anchors.start)).toBe(false)
   })
 
