@@ -1,0 +1,47 @@
+$ npx vitest run src/core/conversa/strasbourg.test.ts src/core/conversa/strasbourg-revisao.test.ts server/app.test.ts src/ui/conversa-livre.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ server/app.test.ts (31 tests) 1087ms
+ ✓ src/core/conversa/strasbourg.test.ts (36 tests) 431ms
+ ✓ src/core/conversa/strasbourg-revisao.test.ts (21 tests) 190ms
+ ✓ src/ui/conversa-livre.test.ts (5 tests) 7ms
+
+ Test Files  4 passed (4)
+      Tests  93 passed (93)
+   Start at  15:07:47
+   Duration  3.18s (tests 65%, import 24%, transform 10%, worker 1%)
+
+    Isolate  4 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~377ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+$ npx vitest run src/core/conversa server src/core/curriculo.test.ts src/ui/conversa-livre.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ server/app.test.ts (31 tests) 1226ms
+ ✓ src/core/curriculo.test.ts (67 tests) 1105ms
+   ✓ currículo versionado (23)
+     ✓ cobertura acha em Freiburg cumprimento, pedido e preço ditos pelo jogador 376ms
+ ✓ src/core/conversa/freiburg.test.ts (54 tests) 559ms
+ ✓ src/core/conversa/strasbourg.test.ts (36 tests) 414ms
+ ✓ src/core/conversa/kyoto.test.ts (35 tests) 461ms
+ ✓ src/core/conversa/cairo.test.ts (35 tests) 356ms
+ ✓ src/core/conversa/cairo-revisao-541.test.ts (27 tests) 349ms
+ ✓ src/core/conversa/xian.test.ts (41 tests) 309ms
+ ✓ src/core/conversa/xian-revisao-524.test.ts (13 tests) 276ms
+ ✓ src/core/conversa/conversa.test.ts (29 tests) 356ms
+ ✓ src/core/conversa/strasbourg-revisao.test.ts (21 tests) 235ms
+ ✓ src/core/conversa/cairo-revisao.test.ts (18 tests) 121ms
+ ✓ src/core/conversa.test.ts (7 tests) 33ms
+ ✓ src/ui/conversa-livre.test.ts (5 tests) 7ms
+
+ Test Files  14 passed (14)
+      Tests  419 passed (419)
+   Start at  15:07:51
+   Duration  10.72s (tests 67%, import 29%, transform 4%, worker 1%)
+
+    Isolate  14 workers spawned · ~130ms startup each (spawn + environment, per file)
+             at least ~1.69s faster with isolate: false — reuses workers across files instead of one per file
+

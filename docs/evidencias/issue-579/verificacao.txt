@@ -1,0 +1,13 @@
+$ npm run check  → exit 0
+ Test Files  168 passed (168)
+      Tests  3032 passed (3032)
+
+$ npm run build  → exit 0
+dist/index.html                           43.19 kB │ gzip:   9.52 kB
+dist/assets/main-cBYUWLkg.js           1,507.95 kB │ gzip: 432.72 kB
+dist-server/conversa.mjs             1,658.92 kB │ gzip: 369.31 kB
+
+✓ built in 1.10s (client) · ✓ built in 191ms (server)
+
+Sem navegador; sem API paga (modo local + modelo stub nos testes).
+matriz do currículo em dia (curriculo --checar)

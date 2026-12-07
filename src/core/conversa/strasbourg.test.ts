@@ -21,6 +21,7 @@ import { acharItens, aplicarMemoria, boatosDentroDoMundo, dispensarPorNivel, mem
 import { sistemaEstavel } from './prompt.ts'
 import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
+import { aplicarEvidencias, aplicarErros, aplicarVenda, revisarHoje } from './ponte.ts'
 
 const ITENS = curriculoDe('fr')!.itens
 const IDS = new Set(ITENS.map(i => i.id))
@@ -412,5 +413,114 @@ describe('Strasbourg: gatilho não engole a história', () => {
       gn.state.closedNear = id // acabou de fechar: não reabre até se afastar
       expect(moradorParaConversaLivre(gn, temFicha), id).toBeNull()
     }
+  })
+})
+
+describe('#579 · ponte conversa↔jogo em Strasbourg (ponte.ts sobre newGame + turnos reais)', () => {
+  const AGORA = 1_800_000_000_000
+  const novoJogo = (money = 3000) => {
+    const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: AGORA }, rpg)
+    g.state.hero.money = money
+    return g
+  }
+  it('aplicarVenda: Roux (croissant 120, pain 150, café 180) e Lucie (tarte 900, jus 300) descontam, entregam, provêm e geram eventos; Bastien sem venda não mexe', async () => {
+    const casos: [string, string, string, string, number][] = [
+      ['roux', 't-st-ponte-cro', 'Un croissant, s’il vous plaît !', 'croissant', 120],
+      ['roux', 't-st-ponte-pain', 'Un pain, s’il vous plaît !', 'pain', 150],
+      ['roux', 't-st-ponte-cafe', 'Un café, s’il vous plaît !', 'cafe-fr', 180],
+      ['lucie', 't-st-ponte-tarte', 'Une tarte flambée, s’il vous plaît !', 'tarte-flambee', 900],
+      ['lucie', 't-st-ponte-jus', 'Un jus de pomme, s’il vous plaît !', 'jus-pomme', 300],
+    ]
+    for (const [npcId, turno, entrada, item, preco] of casos) {
+      const p = partidaVazia()
+      await processarTurno(p, ped('t-st-ponte-abrir-' + turno, '', { npc: npcId }), deps())
+      const r = await processarTurno(p, ped(turno, entrada, { npc: npcId }), deps())
+      expect(r.venda?.item, entrada).toBe(item)
+      expect(r.venda?.preco, entrada).toBe(preco)
+      const g = novoJogo(3000)
+      const dinheiroAntes = g.state.hero.money
+      const revisaoAntes = g.state.memoryRevision
+      const eventosAntes = g.state.events.length
+      aplicarVenda(g, r, F[npcId].nome)
+      expect(g.state.hero.money, entrada).toBe(dinheiroAntes - preco)
+      expect(g.state.hero.items[item], entrada).toBe(1)
+      expect(g.state.hero.itemProvenance?.[item]).toHaveLength(1)
+      expect(g.state.hero.itemProvenance?.[item]?.[0]).toMatchObject({ city: 'strasbourg', npc: F[npcId].nome })
+      expect(g.state.events.length, entrada).toBeGreaterThan(eventosAntes)
+      expect(g.state.memoryRevision, entrada).toBe(revisaoAntes + 1)
+    }
+    // Bastien não vende nada: bolsa e dinheiro ficam intactos
+    const p = partidaVazia()
+    const r = await processarTurno(p, ped('t-st-ponte-bastien', 'Bonjour !', { npc: 'bastien' }), deps())
+    expect(r.venda).toBeNull()
+    const g = novoJogo(3000)
+    const dinheiroAntes = g.state.hero.money
+    const revisaoAntes = g.state.memoryRevision
+    aplicarVenda(g, r, F.bastien.nome)
+    expect(g.state.hero.money).toBe(dinheiroAntes)
+    expect(Object.keys(g.state.hero.items)).toEqual([])
+    expect(g.state.memoryRevision).toBe(revisaoAntes)
+    expect(g.state.events).toEqual([])
+  })
+  it('aplicarEvidencias: fr.lex autônomo salva em vocab fr e registra evidência no jogo; fr.can é ignorado', async () => {
+    const p = partidaVazia()
+    await processarTurno(p, ped('t-st-ponte-evid-abrir', '', { npc: 'roux' }), deps())
+    const r = await processarTurno(p, ped('t-st-ponte-evid-cro', 'Un croissant, s’il vous plaît !', { npc: 'roux' }), deps())
+    expect(r.evidencias.some(e => e.item === 'fr.lex.croissant' && e.modo === 'autonoma')).toBe(true)
+    expect(r.evidencias.some(e => e.item.startsWith('fr.can.'))).toBe(true)
+    const g = novoJogo(3000)
+    const evsAntes = g.state.evidence.length
+    const revisaoAntes = g.state.memoryRevision
+    aplicarEvidencias(g, r.evidencias, ITENS, AGORA)
+    // fr.lex.croissant vira entrada vocab em francês (mesmo vocab.ts, sem SRS paralelo)
+    const entradas = Object.values(g.state.vocab.entries)
+    expect(entradas.length).toBeGreaterThan(0)
+    const croissant = entradas.find(e => e.lang === 'fr' && e.termo.includes('croissant'))
+    expect(croissant).toBeTruthy()
+    expect(croissant!.lang).toBe('fr')
+    expect(croissant!.recuperacoes).toBeGreaterThanOrEqual(1)
+    expect(croissant!.saved).toBe(false) // exposição de conversa: vista/outro idioma não entra na fila de revisão salva
+    // registro no jogo via recordEvidence (elo pedagógico)
+    expect(g.state.evidence.length).toBeGreaterThan(evsAntes)
+    expect(g.state.evidence.some(ev => ev.challengeId === 'conversa:fr.lex.croissant')).toBe(true)
+    // fr.can.* é ignorado pela ponte (não vira palavra)
+    const debitoCan = ITENS.find(i => i.id === 'fr.can.pedir-comida')!
+    expect(entradas.some(e => e.key === `fr:${debitoCan.formas![0].toLowerCase()}`)).toBe(false)
+    expect(entradas.some(e => e.termo === debitoCan.formas![0])).toBe(false)
+    expect(g.state.evidence.some(ev => ev.challengeId === 'conversa:fr.can.pedir-comida')).toBe(false)
+    expect(g.state.memoryRevision).toBeGreaterThan(revisaoAntes)
+  })
+  it('aplicarErros + revisarHoje: erro em francês volta hoje como palavra salva vencida; acerto avança o intervalo', async () => {
+    const modeloComCorrecao: Modelo = async () => ({
+      r: resp({
+        fala: [{ orig: 'Je m’appelle Caio !', rom: '', pt: 'Eu me chamo Caio!' }],
+        correcao: [{ disse: 'Je me appelle Caio', natural: { orig: 'Je m’appelle Caio', rom: '', pt: 'Eu me chamo Caio' }, porque: 'pronome reflexivo', tipo: 'gramatica' }],
+      }),
+      m: { modelo: 'stub-ponte', latenciaMs: 1, entrada: 1, saida: 1, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' },
+    })
+    const p = partidaVazia()
+    await processarTurno(p, ped('t-st-ponte-erro-abrir', '', { npc: 'roux' }), deps())
+    const r = await processarTurno(p, ped('t-st-ponte-erro1', 'Je me appelle Caio', { npc: 'roux' }), deps(modeloComCorrecao))
+    expect(r.erros.novos).toHaveLength(1)
+    expect(r.erros.novos[0].natural.orig).toBe('Je m’appelle Caio')
+    const g = novoJogo(3000)
+    aplicarErros(g, r, AGORA)
+    const entrada = Object.values(g.state.vocab.entries).find(e => e.lang === 'fr' && e.termo === 'Je m’appelle Caio')
+    expect(entrada).toBeTruthy()
+    expect(entrada!.saved).toBe(true)
+    expect(entrada!.erros).toBeGreaterThanOrEqual(1)
+    expect(entrada!.due).toBeLessThanOrEqual(AGORA)
+    expect(entrada!.intervaloDias).toBe(0)
+    expect(revisarHoje(g, 'fr', AGORA)).toContain('Je m’appelle Caio')
+    // acerto posterior: mesmo termo, agora como acertou → avança intervalo e afasta due
+    const erroAcertado = r.erros.novos[0]
+    const rAcerto = { ...r, erros: { novos: [], acertou: [erroAcertado] } }
+    aplicarErros(g, rAcerto, AGORA)
+    const depois = Object.values(g.state.vocab.entries).find(e => e.key === entrada!.key)!
+    expect(depois.recuperacoes).toBeGreaterThanOrEqual(1)
+    expect(depois.intervaloDias).toBeGreaterThan(0)
+    expect(depois.due).toBeGreaterThan(AGORA)
+    expect(revisarHoje(g, 'fr', AGORA)).not.toContain('Je m’appelle Caio')
+    expect(revisarHoje(g, 'fr', AGORA + 2 * 86_400_000)).toContain('Je m’appelle Caio')
   })
 })
