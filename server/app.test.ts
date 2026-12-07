@@ -1,0 +1,76 @@
+// Servidor da conversa livre: conta por sessão, dois aparelhos, contas separadas, idempotência e queda da API.
+import { createServer, type Server } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { afterEach, describe, expect, it } from 'vitest'
+import { MUNDO } from '../src/content/conversa/index.ts'
+import { criarApp } from './app.ts'
+import { criarArmazem } from './armazem.ts'
+
+let srv: Server | null = null
+afterEach(() => { srv?.close(); srv = null })
+
+async function subir(modelo = async () => null) {
+  let t = Date.UTC(2026, 11, 7, 12)
+  const armazem = criarArmazem('/tmp/nao-usado', { memoria: true, agora: () => t })
+  srv = createServer(criarApp({ armazem, modelo, mundo: MUNDO, agora: () => (t += 1000), info: {}, cookieSeguro: false }))
+  await new Promise<void>(r => srv!.listen(0, '127.0.0.1', r))
+  const base = `http://127.0.0.1:${(srv!.address() as AddressInfo).port}/jogo/api`
+  return function aparelho() {
+    let cookie = ''
+    return async (metodo: string, rota: string, corpo?: unknown) => {
+      const r = await fetch(base + rota, { method: metodo, headers: { 'content-type': 'application/json', cookie }, body: corpo ? JSON.stringify(corpo) : undefined })
+      const sc = r.headers.get('set-cookie'); if (sc) cookie = sc.split(';')[0]
+      return { status: r.status, corpo: await r.json() as Record<string, any> }
+    }
+  }
+}
+
+const turno = (id: string, entrada: string, npc = 'haruto') => ({ turno: id, cidade: 'kyoto', npc, entrada, nivel: 'A1', hora: 10, tJogo: 1, dinheiro: 500 })
+
+describe('servidor da conversa livre', () => {
+  it('sem sessão: 401; com conta: turno local quando a API cai', async () => {
+    const ap = (await subir())()
+    expect((await ap('POST', '/conversa/turno', turno('t-00000001', ''))).status).toBe(401)
+    expect((await ap('POST', '/conta', { aparelho: 'mac' })).status).toBe(200)
+    const r = await ap('POST', '/conversa/turno', turno('t-00000001', ''))
+    expect(r.status).toBe(200)
+    expect(r.corpo.resultado.metricas.origem).toBe('local')
+    expect(r.corpo.resultado.resposta.fala[0].orig).toBeTruthy()
+  })
+
+  it('segundo aparelho vinculado por código vê a mesma relação; outra conta não', async () => {
+    const novo = await subir()
+    const mac = novo(), fone = novo(), outra = novo()
+    await mac('POST', '/conta', { aparelho: 'mac' })
+    await mac('POST', '/conversa/turno', turno('t-00000001', ''))
+    await mac('POST', '/conversa/turno', turno('t-00000002', 'これは何ですか'))
+    const { corpo: { codigo } } = await mac('POST', '/conta/codigo')
+    expect(codigo).toMatch(/^[A-Z0-9]{6}$/)
+    const v = await fone('POST', '/conta/vincular', { codigo, aparelho: 'celular' })
+    expect(v.status).toBe(200)
+    expect((await fone('POST', '/conta/vincular', { codigo })).status).toBe(404) // uso único
+    const p = await fone('GET', '/conta/partida')
+    expect(p.corpo.partida.relacoes['kyoto:haruto'].visitas).toBe(1)
+    await outra('POST', '/conta', { aparelho: 'outro' })
+    expect((await outra('GET', '/conta/partida')).corpo.partida.relacoes['kyoto:haruto']).toBeUndefined()
+  })
+
+  it('o mesmo turno salvo duas vezes vira um registro só', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    await ap('POST', '/conversa/turno', turno('t-00000001', ''))
+    const a = await ap('POST', '/conversa/turno', turno('t-00000002', 'ありがとうございます'))
+    const b = await ap('POST', '/conversa/turno', turno('t-00000002', 'ありがとうございます'))
+    expect(b.corpo.resultado.repetido).toBe(true)
+    expect(b.corpo.resultado.resposta).toEqual(a.corpo.resultado.resposta)
+    const p = (await ap('GET', '/conta/partida')).corpo.partida
+    expect(p.relacoes['kyoto:haruto'].turnos).toBe(2)
+  })
+
+  it('pedido inválido e morador sem ficha', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    expect((await ap('POST', '/conversa/turno', { turno: 'x' })).status).toBe(400)
+    expect((await ap('POST', '/conversa/turno', turno('t-00000009', '', 'ninguem'))).status).toBe(404)
+  })
+})

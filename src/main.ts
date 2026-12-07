@@ -35,6 +35,11 @@ import { toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { createPainel } from './ui/painel.ts'
 import './ui/painel.css'
+import './ui/conversa-livre.css'
+import { FICHAS, ITENS, PERCURSOS } from './content/conversa/index.ts'
+import { criarConversaLivre } from './ui/conversa-livre.ts'
+import { aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
 import {
@@ -487,8 +492,32 @@ const minimap = createMinimap(
   currentOrderProps.map(p => p.renderAt),
   g => extraMapa(g),
 )
+// Conversa livre (07/12): moradores com ficha conversam pelo servidor (Haiku 5.5); o robô segue o roteiro.
+const fichasDaCidade = FICHAS[cityId]
+const langConversa = fichasDaCidade ? Object.values(fichasDaCidade)[0].lang : ''
+const conversa = fichasDaCidade && !bot ? criarConversaLivre({
+  fichas: fichasDaCidade, percurso: PERCURSOS[langConversa], itens: ITENS[langConversa],
+  nivel: () => ref.current?.state.level ?? 'A1',
+  hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
+  tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
+  dinheiro: () => ref.current?.state.hero.money ?? 0,
+  missao: () => '',
+  revisar: lang => ref.current ? revisarHoje(ref.current, lang, Date.now()) : [],
+  aoResultado: (r, ficha) => {
+    const g = ref.current
+    if (!g) return
+    aplicarEvidencias(g, r.evidencias, ITENS[ficha.lang], Date.now())
+    aplicarVenda(g, r, ficha.nome)
+    saveState(g)
+  },
+  aoFechar: () => saveState(ref.current),
+  vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
+  aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } },
+}) : null
+;(window as unknown as { conversaLivre?: typeof conversa }).conversaLivre = conversa
 const keys = new Set<string>()
 const outroAberto = () => vocabCtrl.isOpen()
+  || Boolean(conversa?.aberta())
   || orderCtrl.isOpen()
   || discoveryCtrl.isOpen()
   || interiorCtrl.isOpen()
@@ -743,6 +772,13 @@ function frame(now: number) {
       }
       step(g, dt)
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
+    }
+    if (conversa && g.state.phase === 'dialogo' && g.state.talking && conversa.temFicha(g.state.talking) && !conversa.aberta()) {
+      const quem = g.state.talking
+      encerrarConversa(g)
+      g.state.bubble = null
+      stopAudio()
+      void conversa.abrir(quem)
     }
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
