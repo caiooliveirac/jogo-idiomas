@@ -27,7 +27,9 @@ import {
   normalizeCityProgress, capituloAtual, resolveNpcNode, resolveNpcStorylet, type CityProgress as StoryletCityProgress, type NpcMemory,
 } from './storylets.ts'
 import { addDiaryEntry, normalizeDiary, resolveDiaryEntry, type DiaryStore } from './diario.ts'
-import { askNpc, CANONICAL_KNOWLEDGE, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
+import { askNpc, CANONICAL_KNOWLEDGE, type GuideHighlight, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
+import type { OrderDef } from './encomendas.ts'
+import type { DiscoveryDef } from './descobertas.ts'
 import { executeProfessionAction, type ProfessionActionResult } from './profissoes.ts'
 import {
   activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, restoreInteriorSession,
@@ -149,9 +151,35 @@ export interface State {
   interiorHistory: InteriorHistory
   /** Diálogo fechado perto deste alvo interno: não reabre até o jogador se afastar. */
   interiorClosedNear: string | null
+  /** Destaque pedido pelo Guia (mapa, quest, objeto ou HUD). Transitório: não vai ao save. */
+  guideHighlight: GuideHighlightState | null
   /** Palavras que voltam hoje na boca dos moradores (`rev:<palavra>`); sorteadas na 1ª conversa do dia, não vão ao save. */
   rev?: { dia: string; flags: string[] }
 }
+
+/** Destaque ativo do Guia já resolvido contra o mundo real da cidade. */
+export interface GuideHighlightState {
+  highlight: GuideHighlight
+  /** Posição no mundo (null em destaque de HUD ou alvo noutra cidade sem estação). */
+  at: Vec | null
+  label: string
+  city: string
+  /** Instante (s.t) em que o destaque começou. */
+  since: number
+  /** Morador ou ponto que, ao abrir conversa, cumpre o destaque. */
+  targetId?: string
+}
+
+/** Catálogos opcionais para resolver destaques de encomenda e descoberta (o núcleo não importa conteúdo). */
+export interface HighlightCatalog {
+  orders?: readonly OrderDef[]
+  discoveries?: readonly DiscoveryDef[]
+}
+
+/** Raio (m) em que chegar perto do destaque o cumpre. */
+export const HIGHLIGHT_ARRIVE_RADIUS = 2.5
+/** Destaque de HUD some sozinho depois deste tempo de jogo (s). */
+export const HIGHLIGHT_UI_TTL = 20
 
 /** Conversa oferecida: o jogador aceita (E, botão, tocar) ou segue andando. */
 export interface Convite { quem: string; node: string; flags: string[] }
@@ -319,6 +347,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       npcMemory, completedStorylets, activeNpcFocus: null,
       diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null, discoveries,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
+      guideHighlight: null,
     },
   }
   if (boat === 'fugindo') {
@@ -1228,6 +1257,7 @@ export function setNpcFocus(g: Game, npcId: string | null, walk = true) {
     !g.city.spots?.some(sp => sp.id === npcId)
   ) return
   if (s.phase === 'dialogo' && s.freeExplore && walk) leaveConversation(g)
+  if (npcId && s.guideHighlight && s.guideHighlight.targetId !== npcId) s.guideHighlight = null
   s.activeNpcFocus = npcId
   if (s.phase !== 'explorar') return
   if (!npcId) return setTarget(g, null)
@@ -1254,19 +1284,146 @@ export function navigateToReference(g: Game, target: { npcId?: string; place?: s
     setNpcFocus(g, target.npcId, true)
     return true
   }
-  const norm = (v: string) => v.toLowerCase().replace(/^[↓↑←→~\s]+/, '').trim()
-  const place = norm(target.place ?? '')
-  const station = otherCity ? g.map.stations?.[0] : g.map.stations?.find(st => norm(st.label) === place)
-  const label = place
-    ? g.map.labels.find(l => norm(l.text) === place || l.text.split('·').some(part => norm(part) === place))
-    : undefined
-  const square = place && norm(g.city.name).split('·').some(x => x.trim() === place)
-  const point = station?.at ?? label?.at ?? (square ? g.map.anchors.start : undefined)
+  const point = otherCity ? g.map.stations?.[0]?.at : placePos(g, target.place ?? '')
   if (!point) return false
   leaveConversation(g)
   setNpcFocus(g, null)
   walkTo(g, point)
+  const label = otherCity ? (g.map.stations?.[0]?.label ?? target.place ?? '') : (target.place ?? '')
+  s.guideHighlight = {
+    highlight: { kind: 'mapa', label, ...(target.place ? { place: target.place } : {}), ...(target.city ? { city: target.city } : {}) },
+    at: { ...point }, label, city: g.city.id, since: s.t,
+  }
   return true
+}
+
+const normPlace = (v: string) => v.toLowerCase().replace(/^[↓↑←→~\s]+|[↓↑←→~\s]+$/g, '').trim()
+
+/** Posição real de um lugar nomeado: estação, placa do mapa, prédio nomeado ou a praça da cidade. */
+function placePos(g: Game, raw: string): Vec | undefined {
+  const place = normPlace(raw)
+  if (!place) return undefined
+  const station = g.map.stations?.find(st => normPlace(st.label) === place || st.id === raw)
+  const label = g.map.labels.find(l => normPlace(l.text) === place || l.text.split('·').some(part => normPlace(part) === place))
+  const box = g.map.boxes.find(b => b.name && normPlace(b.name) === place)
+  const square = normPlace(g.city.name).split('·').some(x => x.trim() === place)
+  const at = station?.at ?? label?.at ?? (box ? { x: box.x, z: box.z } : undefined) ?? (square ? g.map.anchors.start : undefined)
+  return at ? { ...at } : undefined
+}
+
+const npcExists = (g: Game, id: string) =>
+  (g.city.lostItem && id === 'lena') || g.city.npcs.some(n => n.id === id) || Boolean(g.city.spots?.some(sp => sp.id === id))
+
+/** Morador ou ponto onde um desafio pedagógico acontece (pelo `contexto.npc` ou pelo nó da cena). */
+function challengeTargetId(g: Game, challengeId: string): string | undefined {
+  const ch = g.city.challenges?.find(c => c.id === challengeId)
+  if (!ch) return undefined
+  if (ch.contexto.npc && npcExists(g, ch.contexto.npc)) return ch.contexto.npc
+  const nodes = new Set([ch.contexto.no, ...(ch.contexto.nos ?? [])])
+  return g.city.npcs.find(n => (n.node && nodes.has(n.node)) || n.capitulos?.some(c => nodes.has(c.node)))?.id
+    ?? g.city.spots?.find(sp => sp.entries.some(e => nodes.has(e.node)))?.id
+}
+
+/**
+ * Coordenadas reais do que o Guia quer destacar nesta cidade (null = sem lugar no mundo: HUD, outra cidade sem
+ * estação, id inexistente). Mapa: morador, lugar (placa, prédio, estação, praça) ou a estação quando o destino é
+ * outra cidade. Quest: morador do desafio. Objeto: spot, portal de interior, estação, barquinho, encomenda, descoberta.
+ */
+export function resolveHighlightPosition(g: Game, highlight: GuideHighlight, extra: HighlightCatalog = {}): Vec | null {
+  const s = g.state
+  const npcAt = (id?: string) => (id && npcExists(g, id) ? { ...npcPos(g, id) } : null)
+  switch (highlight.kind) {
+    case 'mapa': {
+      if (highlight.city && highlight.city !== g.city.id) return g.map.stations?.[0] ? { ...g.map.stations[0].at } : null
+      return npcAt(highlight.npcId) ?? (highlight.place ? placePos(g, highlight.place) ?? null : null)
+    }
+    case 'quest': {
+      const id = highlight.npcId ?? (highlight.challengeId ? challengeTargetId(g, highlight.challengeId) : undefined)
+      return npcAt(id)
+    }
+    case 'objeto': {
+      const id = highlight.objectId
+      const fallback = () => (highlight.place ? placePos(g, highlight.place) ?? null : null)
+      switch (highlight.objectKind) {
+        case 'spot': {
+          const sp = g.city.spots?.find(x => x.id === id)
+          return sp ? { ...sp.at } : fallback()
+        }
+        case 'interior': {
+          const it = g.map.interiors?.find(x => x.id === id)
+          return it ? { ...it.portal.at } : fallback()
+        }
+        case 'station': {
+          const st = g.map.stations?.find(x => x.id === id || normPlace(x.label) === normPlace(id))
+          return st ? { ...st.at } : fallback()
+        }
+        case 'lostItem': {
+          if (!g.city.lostItem) return fallback()
+          const boat = s.boats.find(b => !b.decoy)
+          return { ...(boat && s.boat === 'fugindo' ? boat.pos : s.lena) }
+        }
+        case 'order': {
+          const order = extra.orders?.find(o => o.id === id)
+          if (!order) return fallback()
+          const stage = s.orders[id]?.stage ?? 'nao-iniciada'
+          const pts = stage === 'nao-iniciada' ? [order.cluePoint, order.counterPoint, order.returnPoint]
+            : stage === 'pista-lida' ? [order.counterPoint, order.cluePoint, order.returnPoint]
+              : [order.returnPoint, order.counterPoint, order.cluePoint]
+          const pt = pts.find(p => p.cityId === g.city.id)
+          return pt ? { ...pt.at } : fallback()
+        }
+        case 'discovery': {
+          const d = extra.discoveries?.find(x => x.id === id)
+          // Só a origem: destacar o destino certo entregaria a resposta da descoberta.
+          return d && d.sourcePoint.cityId === g.city.id ? { ...d.sourcePoint.at } : fallback()
+        }
+      }
+      return null
+    }
+    case 'ui':
+      return null
+  }
+}
+
+/**
+ * Liga o destaque do Guia no núcleo: resolve a posição, grava `state.guideHighlight` (que a seta, a dica e o
+ * mapa leem) e, se pedido, caminha até lá. Devolve null quando um destaque do mundo não existe nesta cidade.
+ */
+export function applyGuideHighlight(
+  g: Game,
+  highlight: GuideHighlight,
+  opts: { walk?: boolean } & HighlightCatalog = {},
+): GuideHighlightState | null {
+  const s = g.state
+  const at = resolveHighlightPosition(g, highlight, opts)
+  if (highlight.kind !== 'ui' && !at) return null
+  const targetId = highlight.kind === 'mapa' || highlight.kind === 'quest'
+    ? highlight.npcId ?? (highlight.kind === 'quest' && highlight.challengeId ? challengeTargetId(g, highlight.challengeId) : undefined)
+    : highlight.kind === 'objeto' && highlight.objectKind === 'spot' ? highlight.objectId : undefined
+  const state: GuideHighlightState = {
+    highlight: { ...highlight }, at, label: highlight.label, city: g.city.id, since: s.t,
+    ...(targetId ? { targetId } : {}),
+  }
+  // Foco de outro morador perderia a seta para o destaque: o destaque é a escolha mais recente do jogador.
+  if (s.activeNpcFocus && s.activeNpcFocus !== targetId && at) s.activeNpcFocus = null
+  s.guideHighlight = state
+  if (opts.walk && at && s.phase === 'explorar') walkTo(g, at)
+  return state
+}
+
+/** Desliga o destaque do Guia. */
+export function clearGuideHighlight(g: Game): void {
+  g.state.guideHighlight = null
+}
+
+/** Cumpre o destaque: chegou perto, abriu conversa com o alvo ou o aviso de HUD já ficou tempo suficiente. */
+function stepGuideHighlight(g: Game) {
+  const s = g.state, h = s.guideHighlight
+  if (!h) return
+  if (h.city !== g.city.id) { s.guideHighlight = null; return }
+  if (h.at && !s.interior && dist(s.player, h.at) <= HIGHLIGHT_ARRIVE_RADIUS) { s.guideHighlight = null; return }
+  if (h.targetId && s.phase === 'dialogo' && s.talking === h.targetId) { s.guideHighlight = null; return }
+  if (!h.at && s.t - h.since >= HIGHLIGHT_UI_TTL) s.guideHighlight = null
 }
 
 /** Alias conveniente para focar e caminhar até um NPC, retornando sua posição. */
@@ -1396,6 +1553,7 @@ export function step(g: Game, dt: number) {
     s.player = moveToward(navMap, s.player, s.target, travelSpeed(g) * dt)
     if (dist(s.player, s.target) < 0.15) s.target = s.route.shift() ?? null
   }
+  stepGuideHighlight(g)
   if (interior) {
     // Espaço interno isolado da rua: sem Bächle, Lena, NPCs da rua, estações nem regata.
     s.atStation = null
@@ -1679,6 +1837,7 @@ export function objectivePos(g: Game): Vec | null {
     }
     return npcPos(g, s.activeNpcFocus)
   }
+  if (s.guideHighlight?.at) return { ...s.guideHighlight.at }
   if (s.freeExplore) return null
   if (!g.city.lostItem) {
     return g.city.npcs.find(n => guidedNpcObjective(g, n))?.at
@@ -1722,6 +1881,7 @@ export function hint(g: Game): string {
     const detail = st?.title ?? npc?.summary
     return detail ? `Indo falar com ${name} · ${detail}` : `Indo falar com ${name}`
   }
+  if (s.guideHighlight) return guideHighlightHint(s.guideHighlight)
   if (s.freeExplore) {
     if (s.boat === 'pego') return 'Você está com o barco da Lena. Devolva quando quiser, ou escolha outro morador.'
     if (s.boat === 'fugindo' && s.flags.includes('ajudando')) return 'O barco da Lena espera por você; retome pelo quadro quando quiser.'
@@ -1747,6 +1907,16 @@ export function hint(g: Game): string {
   if (!isRaceDone(s) && s.flags.includes('reencontro')) return 'A Lena voltou para a Fischbrunnen'
   if (isRaceDone(s)) return objetivo(g) ?? (g.map.stations?.length ? 'Missões desta cidade concluídas! Passeie, escolha outro morador ou vá à estação de trem.' : 'Passeie pela praça')
   return objetivo(g) ?? 'Explore a praça livremente ou escolha outro morador em Missões'
+}
+
+/** Dica do destaque do Guia, por tipo (mapa, quest, objeto do mundo ou elemento da HUD). */
+export function guideHighlightHint(h: GuideHighlightState): string {
+  switch (h.highlight.kind) {
+    case 'mapa': return h.highlight.city && h.highlight.city !== h.city ? `Guia: vá à estação para ${h.label}` : `Guia: vá até ${h.label}`
+    case 'quest': return `Guia: missão · ${h.label}`
+    case 'objeto': return `Guia: procure ${h.label}`
+    case 'ui': return `Guia: veja ${h.label}`
+  }
 }
 
 /** Próximo passo do caderno de viagem (fios do enredo), ou null se não houver fio aberto. */

@@ -1,0 +1,128 @@
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A1: todos os moradores podem ser a primeira escolha e o percurso não força Lena 458ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A1: todo par ordenado de moradores é acessível pelo quadro 10451ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A1: atravessa Freiburg visitando os 18 moradores em ordens opostas 573ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A1: recarrega encontro aberto, ajuda, captura e devolução sem fuga automática nem foco forçado 207ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A1: runBot termina os dois recortes sem erro 74ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A2: todos os moradores podem ser a primeira escolha e o percurso não força Lena 347ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A2: todo par ordenado de moradores é acessível pelo quadro 10945ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A2: atravessa Freiburg visitando os 18 moradores em ordens opostas 561ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A2: recarrega encontro aberto, ajuda, captura e devolução sem fuga automática nem foco forçado 211ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A2: runBot termina os dois recortes sem erro 48ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > B1: todos os moradores podem ser a primeira escolha e o percurso não força Lena 307ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > B1: todo par ordenado de moradores é acessível pelo quadro 10586ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > B1: atravessa Freiburg visitando os 18 moradores em ordens opostas 654ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > B1: recarrega encontro aberto, ajuda, captura e devolução sem fuga automática nem foco forçado 214ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > B1: runBot termina os dois recortes sem erro 47ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > save antigo com amizade e herói em Strasbourg não perde a devolução ao voltar a Freiburg 13ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > corrida interrompida pode reabrir por escolha explícita, sem repetir abertura ou prêmio 37ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: portabilidade, diário e moradores fora de missão > A1: carta, trem, Henri e retorno preservam estado e perfis por cidade 174ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: portabilidade, diário e moradores fora de missão > A2: carta, trem, Henri e retorno preservam estado e perfis por cidade 171ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: portabilidade, diário e moradores fora de missão > B1: carta, trem, Henri e retorno preservam estado e perfis por cidade 133ms
+ ✓ src/core/mundo-integrado.test.ts > revisão #44: portabilidade, diário e moradores fora de missão > passante e padeiros já visitados continuam disponíveis para perguntas e encaminhamentos reais 29ms
+ ✓ src/core/mundo-integrado.test.ts > regressões da integração das ações e economia > desconto de profissão + diálogo + retomada não acumula abatimentos indevidos 17ms
+ ✓ src/core/mundo-integrado.test.ts > regressões da integração das ações e economia > avaliar antes de aceitar preço cheio não elimina a oportunidade de reconciliação e desconto 21ms
+ ✓ src/core/mundo-integrado.test.ts > regressões da integração das ações e economia > sem pista ainda, investigação não inventa confirmação; sem dinheiro, compra não concede item e saída continua livre 54ms
+ ✓ src/core/mundo-integrado.test.ts > regressões da integração das ações e economia > Hanna dá uma pista de visita própria, sem depender da linha do Herr Weber 9ms
+ ✓ src/core/mundo-integrado.test.ts > regressões da integração das ações e economia > pergunta factual sem pista também sobrevive ao save e não mede proficiência autônoma 8ms
+ ✓ src/core/mundo-integrado.test.ts > reabrir um nó após erro ou ajuda não converte uma tentativa conhecida em produção autônoma 9ms
+ ✓ src/core/mundo-integrado.test.ts > encerramento substantivo dos storylets JSON conta a produção própria; despedida não dá XP gratuito 25ms
+ ✓ src/core/mundo-integridade.test.ts > gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR > todas as cidades passam a validação integral, sem produtor de flag inventado 115ms
+ ✓ src/core/mundo-integridade.test.ts > gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR > varre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição 27ms
+ ✓ src/core/mundo-integridade.test.ts > gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR > manifesto offline cobre todas as falas das cidades e metadados de MP3 batem com o arquivo real 953ms
+ ✓ src/core/mundo-integridade.test.ts > gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR > todo campo bloqueadaPorNivel declarado no mundo ou JSON é false, inclusive dados futuros 16ms
+ ✓ src/core/mundo-integridade.test.ts > gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR > provas negativas: rejeita nó ausente/ciclo, skill obrigatória, reply vazio, flag circular, áudio fictício e NPC bloqueado 1025ms
+ ✓ src/core/mundo-integridade.test.ts > rede canônica #7: todos os moradores, todas as intenções e os três níveis > cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente 4144ms
+ ✓ src/core/mundo-integridade.test.ts > rede canônica #7: todos os moradores, todas as intenções e os três níveis > preços, duração, idiomas e frases de apoio do Guia correspondem às compras e ao trem reais 10ms
+ ✓ src/core/mundo-integridade.test.ts > pureza e zero API paga em toda a árvore src/ > núcleo sem dependências impuras, conteúdo somente dados/loaders puros; varredura também de JSON e testes para custos 215ms
+ ✓ src/core/mundo-integridade.test.ts > pureza e zero API paga em toda a árvore src/ > guardas rejeitam dependências de UI/render, rede e SDK externo, inclusive imports side-effect/multilinha 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > mantém a saída latina idêntica e preserva japonês, mandarim e árabe 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: "駅はどこですか" → kyoto:eki 8ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: "えきはどこ？" → kyoto:eki 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: "エキ" → kyoto:eki 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: "eki wa doko desu ka" → kyoto:eki 7ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: "お茶を飲みたい" → kyoto:ocha 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: "ocha wa doko" → kyoto:ocha 4ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > xian: "火车站在哪儿？" → xian:chezhan 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > xian: "huǒchē zhàn zài nǎr" → xian:chezhan 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > xian: "huoche zhan" → xian:chezhan 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > xian: "我想吃羊肉泡馍" → xian:paomo 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > cairo: "المحطة فين؟" → cairo:mahatta 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > cairo: "المَحَطَّة فين" → cairo:mahatta 1ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > cairo: "el ma7atta fein" → cairo:mahatta 1ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > cairo: "عايز اشرب شاي" → cairo:ahwa 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > cairo: "onde fica o cafe" → cairo:ahwa 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > freiburg: "Was kostet eine Brezel?" → freiburg:padaria-precos 11ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > freiburg: "quanto custa o pretzel" → freiburg:padaria-precos 7ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > francês e português continuam casando em Strasbourg 31ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > freiburg: pergunta absurda "qual a cor do unicórnio de plutão" não casa nada 8ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > freiburg: pergunta absurda "Wie programmiere ich einen Quantencomputer?" não casa nada 9ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > strasbourg: pergunta absurda "Pourquoi les licornes volent-elles?" não casa nada 5ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: pergunta absurda "ピザの作り方を教えて" não casa nada 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: pergunta absurda "que kilo de banana" não casa nada 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > kyoto: pergunta absurda "xyz" não casa nada 1ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > xian: pergunta absurda "量子计算机是什么" não casa nada 1ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > xian: pergunta absurda "liangzi jisuanji" não casa nada 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > cairo: pergunta absurda "ازاي اطبخ بيتزا بالجبنة" não casa nada 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > cairo: pergunta absurda "qual a cor do unicórnio" não casa nada 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > normalização multi-escrita (#615) > "não entendi" sem metadados da cidade sai no idioma dela, nunca em alemão por engano 4ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > Guia responde a interface com destaque de HUD em freiburg 7ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > Guia responde a interface com destaque de HUD em strasbourg 4ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > Guia responde a interface com destaque de HUD em kyoto 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > Guia responde a interface com destaque de HUD em xian 4ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > Guia responde a interface com destaque de HUD em cairo 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > morador de freiburg recusa a interface dentro do universo, sem vazar HUD nem inventar fato 103ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > morador de strasbourg recusa a interface dentro do universo, sem vazar HUD nem inventar fato 25ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > morador de kyoto recusa a interface dentro do universo, sem vazar HUD nem inventar fato 5ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > morador de xian recusa a interface dentro do universo, sem vazar HUD nem inventar fato 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > morador de cairo recusa a interface dentro do universo, sem vazar HUD nem inventar fato 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > usa a recusa própria da cidade quando existe e expõe profissão e limites do morador 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > pergunta do mundo com palavra parecida continua no mundo (empate fica com o mundo) 8ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > intenção de mundo com destaque declarado devolve esse destaque 1ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > sugestões: moradores nunca recebem interface; o Guia tem atalhos próprios de interface 1ms
+ ✓ src/core/conhecimento-destaques.test.ts > fronteira Guia × morador (#615) > no jogo, perguntar a interface a um morador não grava nada no diário 5ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > sem destaque, seta, dica e mapa ficam idênticos 3ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > mapa: lugar real vira seta, dica e marca "destaque"; some ao chegar perto 46ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > mapa: morador e outra cidade (estação) 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > quest: desafio real aponta para o morador da cena 1ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > objeto: spot, interior, estação, encomenda, descoberta e barquinho 4ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > UI: destaque de HUD não mexe na seta nem no mapa e expira sozinho 2ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > alvo inexistente não liga destaque 0ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > navigateToReference registra o destaque no lugar do encaminhamento 39ms
+ ✓ src/core/conhecimento-destaques.test.ts > destaque do Guia no núcleo (#615) > a resposta do Guia liga o destaque de ponta a ponta 4ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > aceita FAQ de interface e destaques que existem no mundo 87ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: interface fora de global 77ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: interface com dono 69ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: interface com tópico do mundo 155ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: interface apontando morador 63ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: interface sem seletor 35ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: mundo com tópico interface 35ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: spot inexistente 41ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: interior inexistente 39ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: estação inexistente 90ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: encomenda inexistente 115ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: descoberta inexistente 83ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: desafio inexistente 74ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: lugar inexistente 55ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: morador inexistente 63ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: barquinho em cidade sem barquinho 54ms
+ ✓ src/core/conhecimento-destaques.test.ts > validador: interface e destaques contra o mundo real (#615) > reprova: mundo sem encaminhamento 37ms
+ ✓ src/core/conhecimento.test.ts > integridade da base canônica (src/content/data/conhecimento.json) > cobre ao menos 12 intenções em Freiburg, 6 em Strasbourg e todos os NPCs canônicos 3ms
+ ✓ src/core/conhecimento.test.ts > integridade da base canônica (src/content/data/conhecimento.json) > mantém consistência entre owners, knownIntents, referrals e os 3 níveis CEFR 20ms
+ ✓ src/core/conhecimento.test.ts > integridade da base canônica (src/content/data/conhecimento.json) > toda pergunta sugerida casa deterministicamente com a própria intenção canônica 182ms
+ ✓ src/core/conhecimento.test.ts > motor determinístico de conhecimento (src/core/conhecimento.ts) > (a) Guia e NPC que domina o tema retornam exatamente o mesmo fato canônico (zero contradição) 42ms
+ ✓ src/core/conhecimento.test.ts > motor determinístico de conhecimento (src/core/conhecimento.ts) > (b) NPC fora do recorte admite honestamente que não sabe e encaminha para quem sabe + gera entrada no diário 13ms
+ ✓ src/core/conhecimento.test.ts > motor determinístico de conhecimento (src/core/conhecimento.ts) > (c) pergunta desconhecida nunca inventa fato (matched: false) e devolve 3 sugestões da cidade 25ms
+ ✓ src/core/conhecimento.test.ts > motor determinístico de conhecimento (src/core/conhecimento.ts) > (d) normaliza acentos/caixa/pontuação/ß->ss, funciona em pt/de/fr e respeita flags de estado do mundo 26ms
+ ✓ src/core/conhecimento.test.ts > motor determinístico de conhecimento (src/core/conhecimento.ts) > suggestedQuestions prioriza temas que o NPC domina e filtra intenções por flags 1ms
+ ✓ src/core/conhecimento.test.ts > motor determinístico de conhecimento (src/core/conhecimento.ts) > suporta condição ifFlag negada (!flag) e rejeita perguntas fora do escopo em Strasbourg 10ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > carimbos: um por capítulo escrito; começa sem nenhum e ninguém conhecido 6ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > carimbo cai quando o capítulo fecha, e nunca passa do total 4ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > fios abertos: no máximo 3, do mais perto ao mais longe, com distância em metros 2ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > morador desconhecido só aparece onde o nível tem seta (A1); conhecido aparece em todos 3ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > fio fechado some da lista 1ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > agenda: o dia de um morador só aparece depois que o herói o conhece 1ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > barras: XP entre 0 e 1; palavras ditas nunca passam das ouvidas nem do total 1ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > seta do fio: alvo à frente da câmera aponta para cima; à direita, 90° horário 0ms
+ ✓ src/core/painel.test.ts > caderno de viagem (painel do herói) > relógio do painel segue as regras da feira (seg a sáb, 7h às 14h) 1ms
+ Test Files  5 passed (5)
+      Tests  126 passed (126)

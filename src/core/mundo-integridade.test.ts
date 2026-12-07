@@ -192,7 +192,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
     Reflect.deleteProperty(badQuest[0], 'bloqueadaPorNivel')
     expect(validateStoryletWorld(world, badQuest, rpg, audioFiles()).some(e => e.code === 'cefr-lock-forbidden')).toBe(true)
     const badKnowledge = structuredClone(CANONICAL_KNOWLEDGE)
-    badKnowledge.intents[0].referral.npcId = 'morador-inexistente'
+    badKnowledge.intents[0].referral!.npcId = 'morador-inexistente'
     expect(validateStoryletWorld(world, QUESTS, rpg, audioFiles(), badKnowledge).some(e => e.code === 'unknown-npc')).toBe(true)
   })
 })
@@ -202,7 +202,7 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
     let comparisons = 0
     for (const level of LEVELS) {
       const flags = worldProducedFlags(world, level)
-      for (const intent of CANONICAL_KNOWLEDGE.intents) {
+      for (const intent of CANONICAL_KNOWLEDGE.intents.filter(i => i.scope !== 'interface')) {
         // Todos os produtores ativos, mais o estado inicial sem as intenções condicionais.
         const local = [...flags[intent.city]]
         for (const query of [intent.suggestedQuestion.pt, intent.suggestedQuestion.target]) {
@@ -227,7 +227,7 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
               expect(ans.reply.pt).toContain(npc.dontKnowLine[level].pt)
               expect(ans.diaryEntry?.kind).toBe('encaminhamento')
               if (ans.referral?.npcId) expect(worldNpcExists(world, ans.referral.city ?? intent.city, ans.referral.npcId)).toBe(true)
-              expect(ans.referral?.place).toBe(intent.referral.place)
+              expect(ans.referral?.place).toBe(intent.referral?.place)
               expect(ans.clue).toBeUndefined()
             }
           }
