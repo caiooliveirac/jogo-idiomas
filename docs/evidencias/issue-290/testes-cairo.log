@@ -1,0 +1,45 @@
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > Freiburg tem trem para o Cairo 3ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > A1: o robô (?cidade=cairo&bot=1) chega ao fim, com e sem texto livre 40ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > A2: o robô (?cidade=cairo&bot=1) chega ao fim, com e sem texto livre 22ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > B1: o robô (?cidade=cairo&bot=1) chega ao fim, com e sem texto livre 11ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > matchChoice reconhece produção árabe sem harakat, com harakat e com hamza trocada (ا/أ/إ) 1ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > sayFree: produção curta sem hamza ("اسف" por "آسف") é reconhecida pela lista de producoes 1ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > sayFree em árabe avança a cena do Hasan e conta como fala própria 1ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > toda produção autoral das respostas certas, sem hamza nem pontuação, leva a uma resposta certa 25ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > placa do portão: as 6 letras do Alif Baa u02 (ا ب ت ث و ي), lida em voz alta pelo jogador 1ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > transliteração entre «» na glosa do A1 e nunca no A2/B1 2ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > norte: o Módulo 1 do Kallimni Bishweesh (01-01 e 01-02) está inteiro nas cenas do Cairo 1ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > conversa livre: toda ficha do Cairo (ʿAmm Sayyid) é um morador do mapa 0ms
+ ✓ src/core/cairo.test.ts > Cairo: a mesma engine, em árabe egípcio > mapa: estilo egípcio, sem Bächle, sem telhado europeu, com mesquita, arco e casas do Cairo 1ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > ja: ids, fontes e seções válidos 4ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > ja: todo item de exame marca se a associação é nossa 3ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > zh: ids, fontes e seções válidos 0ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > zh: todo item de exame marca se a associação é nossa 1ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > arz: ids, fontes e seções válidos 0ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > arz: todo item de exame marca se a associação é nossa 0ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > ar: ids, fontes e seções válidos 0ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > ar: todo item de exame marca se a associação é nossa 0ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > ids prometidos à conversa livre existem 1ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > Kyoto: o lexicon inteiro está no currículo de japonês 1ms
+ ✓ src/core/curriculo.test.ts > currículo versionado > cobertura acha em Kyoto o cumprimento dito pelo jogador 31ms
+ ✓ src/core/curriculo.test.ts > lições sobre o currículo > japonês: 18 + 18 lições do Irodori na ordem, ids estáveis 2ms
+ ✓ src/core/curriculo.test.ts > lições sobre o currículo > progresso: sem evidência a 1ª lição é a próxima; recuperar 80% a firma e a sugestão avança 4ms
+ ✓ src/core/curriculo.test.ts > lições sobre o currículo > todo idioma tem lições e nenhuma fica vazia 2ms
+ ✓ src/core/curriculo.test.ts > norte: o conteúdo declara o currículo que segue > kyoto: toda cena declara itens reais do currículo e usa as formas deles 1ms
+ ✓ src/core/curriculo.test.ts > norte: o conteúdo declara o currículo que segue > cairo: toda cena declara itens reais do currículo e usa as formas deles 1ms
+ ✓ src/core/curriculo.test.ts > norte: o conteúdo declara o currículo que segue > Kyoto: Tanaka serve o pedido de bebida e o Haruto puxa conversa sobre trabalho 0ms
+ ✓ src/core/curriculo.test.ts > Cairo aceita currículo complementar da mesma cidade e exige a forma escrita 1ms
+ ✓ src/core/world.test.ts > mundo e trem > Freiburg tem trem para Strasbourg e vice-versa 3ms
+ ✓ src/core/world.test.ts > mundo e trem > viajar paga o bilhete e muda a cidade do herói; sem dinheiro, não viaja 1ms
+ ✓ src/core/world.test.ts > mundo e trem > sem dinheiro suficiente, o trem recusa e diz quanto falta 0ms
+ ✓ src/core/world.test.ts > mundo e trem > A1: Strasbourg (esboço) roda na mesma engine com o mesmo herói 23ms
+ ✓ src/core/world.test.ts > mundo e trem > A2: Strasbourg (esboço) roda na mesma engine com o mesmo herói 10ms
+ ✓ src/core/world.test.ts > mundo e trem > B1: Strasbourg (esboço) roda na mesma engine com o mesmo herói 6ms
+ ✓ src/core/world.test.ts > mundo e trem > A1: Kyoto (japonês) roda na mesma engine com o mesmo herói 14ms
+ ✓ src/core/world.test.ts > mundo e trem > A2: Kyoto (japonês) roda na mesma engine com o mesmo herói 4ms
+ ✓ src/core/world.test.ts > mundo e trem > B1: Kyoto (japonês) roda na mesma engine com o mesmo herói 4ms
+ ✓ src/core/world.test.ts > mundo e trem > toda cidade tem estação no mapa e moradores com nós existentes 2ms
+ ✓ src/ui/cairo-rtl.test.ts > Cairo: RTL só no texto-alvo > A1: falas, escolhas, apoio e campo de resposta com dir="rtl"; glosa e romanização fora 11ms
+ ✓ src/ui/cairo-rtl.test.ts > Cairo: RTL só no texto-alvo > A2: tradução escondida continua LTR e fora do RTL 1ms
+ ✓ src/ui/cairo-rtl.test.ts > Cairo: RTL só no texto-alvo > Kyoto (LTR) não ganha dir="rtl" 2ms
+      Tests  44 passed (44)

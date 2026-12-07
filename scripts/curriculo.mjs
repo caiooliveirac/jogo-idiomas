@@ -16,6 +16,11 @@ const SAIDA = new URL('../docs/curriculo/matriz.md', import.meta.url)
 
 const cidadesPorLang = {}
 for (const c of Object.values(world.cities)) (cidadesPorLang[c.content.lang] ??= []).push(c.content)
+// Currículo complementar da mesma cidade (ar no Cairo, cuja fala é arz) também mede o texto dela.
+for (const cur of Object.values(CURRICULOS)) {
+  const c = world.cities[cur.cidade]?.content
+  if (c && c.lang !== cur.lang) (cidadesPorLang[cur.lang] ??= []).push(c)
+}
 
 function analisar(cur) {
   const trechos = (cidadesPorLang[cur.lang] ?? []).flatMap(trechosDaCidade)

@@ -22,7 +22,8 @@
   #balao small, .fala .pt, .escolha small { display: block; color: #7a6a5a; font-size: 13px; }
   [dir="rtl"] { unicode-bidi: isolate; text-align: right; }
   #balao small, .fala .pt, .escolha small, .vocab-pt, .vocab-contexto-pt { direction: ltr; unicode-bidi: isolate; text-align: left; }
-  .escolha > span[dir="rtl"], #balao > span[dir="rtl"] { display: block; }
+  .escolha > span[dir="rtl"], #balao > span[dir="rtl"], .fala > .de[dir="rtl"] { display: block; }
+  .livre input[dir="rtl"]::placeholder { direction: ltr; text-align: right; }
   #dialogo { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); width: min(640px, calc(100% - 20px)); max-height: 62vh; overflow: auto; background: var(--papel); border: 2px solid var(--borda); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 30px rgba(60,40,20,.25); }
   .fala { margin-bottom: 8px; }
   .fala b { color: var(--acento); margin-right: 6px; }

@@ -1,5 +1,5 @@
 // Cairo (árabe egípcio): exemplo de ficha e da primeira unidade para a conversa livre. Ids do currículo arz (src/content/curriculo/arz.ts).
-// Ficha original do jogo; a cidade ainda não tem mapa: molde para quem abrir o Cairo (vault codigo/idioma-novo.md).
+// Ficha original do jogo; o ʿAmm Sayyid é o morador 'sayyid' de src/content/cairo.ts (barraca de kušari perto da estação).
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const AM_SAYYID: Ficha = {

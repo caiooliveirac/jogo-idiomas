@@ -81,7 +81,7 @@ export const curriculoArz: CurriculoIdioma = {
   fontes: [
     { id: 'kallimni-bishweesh', obra: "Kallimni 'Arabi Bishweesh: A Beginners' Course in Spoken Egyptian Arabic 1 (Samia Louis)", edicao: 'ISBN 978-977-416-220-6, fev. 2011 (página da editora)', editora: 'The American University in Cairo Press', ano: 2011, url: 'https://aucpress.com/9789774162206/kallimni-arabi-bishweesh/', papel: 'progressão do egípcio falado: 10 módulos × 2 tópicos; série segue para Kallimni ʿArabi e níveis acima' },
     { id: 'actfl-2024', obra: 'ACTFL Proficiency Guidelines 2024 · Speaking', edicao: '4ª edição, 2024 (pp. 15–18: Novice e Intermediate)', editora: 'ACTFL, Inc.', ano: 2024, url: 'https://www.isbe.net/Documents/ACTFL-Proficiency-Guidelines-2024.pdf', papel: 'referência explícita de proficiência oral (base do OPI)' },
-    { id: 'jogo-cairo', obra: 'Conteúdo original do jogo para o Cairo', edicao: 'planejado (cidade ainda não existe)', editora: 'jogo-idiomas', ano: 2026, papel: 'situações locais que as fontes não cobrem' },
+    { id: 'jogo-cairo', obra: 'Conteúdo original do jogo para o Cairo', edicao: 'rua de Sayyida Zeinab, greybox de 07/12/2026 (src/content/cairo.ts)', editora: 'jogo-idiomas', ano: 2026, papel: 'situações locais que as fontes não cobrem' },
   ],
   itens: [
     ...montar({ lang: 'arz', fonte: 'kallimni-bishweesh', nivel: 'A1', base: 0, rotuloCan: () => 'objetivo do tópico',
