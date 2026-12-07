@@ -40,10 +40,12 @@ describe('proporção da cidade', () => {
       expect(h / heroi, `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`).toBeLessThanOrEqual(12)
     }
   }, 120_000)
-  it('Kyoto: machiyas do kit (inclusive os quarteirões do lote 6880) entre 3 e 6 alturas de gente (2 andares + telhado kawara)', async () => {
+  it('Kyoto: machiyas do kit (inclusive os quarteirões dos lotes 6880 e 11332) entre 3 e 6 alturas de gente (2 andares + telhado kawara)', async () => {
     // mesma conta de casaNaVaga; fachadas de 5,5–6 m dão 5,5–10,2 m de altura, como nas 2 casas comuns antigas
     const vagas = casario(kyotoMapa)
     expect(vagas.length).toBeGreaterThan(4)
+    // cobre todas as vagas, inclusive as do oeste (lote 11332)
+    expect(vagas.filter(v => v.x + v.largura / 2 <= -29).length).toBeGreaterThan(50)
     for (const v of vagas) {
       const s = await tamanho(v.modelo)
       const h = s[1] * Math.min(v.largura / s[2], v.profundidade * 1.4 / s[0]) * 1.15

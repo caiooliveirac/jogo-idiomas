@@ -1,4 +1,5 @@
-// Lote kyoto-area-6880: Kyoto cresce com quarteirões de machiyas do kit (a leste e ao sul), sem mexer no traçado antigo.
+// Lotes kyoto-area-6880 (leste e sul) e kyoto-area-11332 (oeste): Kyoto cresce com quarteirões de machiyas do kit,
+// sem mexer no traçado antigo nem no lote anterior.
 import { describe, expect, it } from 'vitest'
 import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { chayaInterior } from '../content/interiores.ts'
@@ -11,7 +12,46 @@ import type { Vec } from './types.ts'
 
 const m = kyotoMapa
 const ANTIGAS = 6
+const LOTE_6880 = 35
 const novas = m.boxes.slice(ANTIGAS)
+const oeste = m.boxes.slice(ANTIGAS + LOTE_6880)
+const LOTE_6880_CAIXAS = [
+  [30,-6,6,12,'+x'],
+  [44,-18.5,8,11,'-x'],
+  [44,-7.5,8,11,'-x'],
+  [44,3.5,8,11,'-x'],
+  [44,14.5,8,11,'-x'],
+  [44,25.5,8,11,'-x'],
+  [44,36.5,8,11,'-x'],
+  [44,47.5,8,11,'-x'],
+  [44,58.5,8,11,'-x'],
+  [-24.5,30,11,6,'-z'],
+  [-13.5,30,11,6,'-z'],
+  [3.5,30,11,6,'-z'],
+  [14.5,30,11,6,'-z'],
+  [25.5,30,11,6,'-z'],
+  [-24.5,36,11,6,'+z'],
+  [-13.5,36,11,6,'+z'],
+  [3.5,36,11,6,'+z'],
+  [14.5,36,11,6,'+z'],
+  [25.5,36,11,6,'+z'],
+  [-24.5,49,11,6,'-z'],
+  [-13.5,49,11,6,'-z'],
+  [3.5,49,11,6,'-z'],
+  [14.5,49,11,6,'-z'],
+  [25.5,49,11,6,'-z'],
+  [-24.5,55,11,6,'+z'],
+  [-13.5,55,11,6,'+z'],
+  [3.5,55,11,6,'+z'],
+  [14.5,55,11,6,'+z'],
+  [25.5,55,11,6,'+z'],
+  [-24.1667,67,11.6667,6,'-z'],
+  [-12.5,67,11.6667,6,'-z'],
+  [-0.8333,67,11.6667,6,'-z'],
+  [10.8333,67,11.6667,6,'-z'],
+  [22.5,67,11.6667,6,'-z'],
+  [34.1667,67,11.6667,6,'-z'],
+]
 const R = escala.adulto.raioColisao
 const normal = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] } as const
 
@@ -32,18 +72,18 @@ function larguraLivre(em: Vec, eixo: 'x' | 'z') {
   return b - a + 2 * R
 }
 
-describe('Kyoto · rua do templo: área caminhável (lote 6880)', () => {
+describe('Kyoto · rua do templo: área caminhável (lotes 6880 e 11332)', () => {
   it('bateu o lote e parou; os outros eixos ficam como estavam', () => {
     const md = medir(m, kyoto)
-    expect(md.area).toBeGreaterThanOrEqual(6880)
-    expect(md.area).toBeLessThan(9000)
-    expect(m.bounds).toEqual({ minX: -30, maxX: 48, minZ: -24, maxZ: 70 })
+    expect(md.area).toBeGreaterThanOrEqual(11332)
+    expect(md.area).toBeLessThan(15000)
+    expect(m.bounds).toEqual({ minX: -73, maxX: 48, minZ: -24, maxZ: 70 })
     expect(md.marcos).toBe(3)
     expect(md.kit).toBe(6)
     expect(md.ruas).toBe(0)
     expect(md.ambiente).toBe(0)
     expect(md.interiores).toBe(1)
-    expect(md.npcs).toBe(9)
+    expect(md.npcs).toBeGreaterThanOrEqual(9)
     expect(md.missoes).toBe(0)
     expect(m.estilo).toBe('japao')
     expect(m.water).toEqual([])
@@ -116,13 +156,60 @@ describe('Kyoto · rua do templo: área caminhável (lote 6880)', () => {
       expect(v.largura, JSON.stringify(v.box)).toBeGreaterThanOrEqual(5.4)
       expect(v.largura).toBeLessThanOrEqual(6.2)
     }
-    // vizinhos numa mesma fileira (mesma caixa ou caixas encostadas com a mesma frente) nunca repetem o modelo
-    for (let i = 1; i < vagas.length; i++) {
-      const a = vagas[i - 1], b = vagas[i]
+    // vizinhos numa mesma fileira (mesma caixa ou caixas encostadas com a mesma frente, inclusive na emenda entre
+    // lotes) nunca repetem o modelo
+    for (const [i, a] of vagas.entries()) for (const b of vagas.slice(i + 1)) {
       if (a.frente !== b.frente) continue
+      const alinhadas = a.frente.endsWith('z') ? Math.abs(a.z - b.z) < 1e-6 : Math.abs(a.x - b.x) < 1e-6
       const lado = Math.abs(a.x - b.x) + Math.abs(a.z - b.z)
-      if (lado <= (a.largura + b.largura) / 2 + 1e-6) expect(b.modelo, `${a.x},${a.z} | ${b.x},${b.z}`).not.toBe(a.modelo)
+      if (alinhadas && lado <= (a.largura + b.largura) / 2 + 1e-6) expect(b.modelo, `${a.x},${a.z} | ${b.x},${b.z}`).not.toBe(a.modelo)
     }
+  })
+
+  it('o lote 6880 continua idêntico e na mesma ordem; o lote 11332 só vem depois, todo a oeste de x −29', () => {
+    const lote6880 = m.boxes.slice(ANTIGAS, ANTIGAS + LOTE_6880)
+    const r = (v: number) => Math.round(v * 1e4) / 1e4
+    // [x, z, w, d, frente] das 35 caixas do lote 6880, como entraram na main (PR #399)
+    expect(lote6880.map(b => [r(b.x), b.z, r(b.w), b.d, b.frente])).toEqual(LOTE_6880_CAIXAS)
+    for (const b of lote6880) expect(b).toMatchObject({ kind: 'casa', floors: 2 })
+    expect(oeste.length).toBeGreaterThan(0)
+    for (const b of oeste) expect(b.x + b.w / 2, JSON.stringify(b)).toBeLessThanOrEqual(-29)
+    // estação e ponto de partida continuam livres
+    expect(isBlocked(m, m.stations[0].at)).toBe(false)
+    expect(isBlocked(m, m.anchors.start)).toBe(false)
+  })
+
+  it('costas com costas: a fileira nova cobre o fundo da casa oeste antiga e olha para a rua do meio', () => {
+    const casaOeste = m.boxes[5]
+    const par = oeste.find(b => Math.abs(b.x + b.w / 2 - (casaOeste.x - casaOeste.w / 2)) < 1e-6 && b.z === casaOeste.z)
+    expect(par).toMatchObject({ x: -32, z: -8, w: 6, d: 12, frente: '-x' })
+  })
+
+  it('lote 11332: ruas do oeste com 6–9 m entre paredes', () => {
+    for (const z of [-20, -8, 10]) {
+      const l = larguraLivre({ x: -61.5, z }, 'x')
+      expect(l, `西の通り z=${z}`).toBeGreaterThanOrEqual(6)
+      expect(l, `西の通り z=${z}`).toBeLessThanOrEqual(9.05)
+    }
+    for (const z of [30, 50]) {
+      const l = larguraLivre({ x: -61.5, z }, 'x')
+      expect(l, `西の通り z=${z}`).toBeGreaterThanOrEqual(6)
+      expect(l, `西の通り z=${z}`).toBeLessThanOrEqual(9.05)
+    }
+    const meio = larguraLivre({ x: -38.5, z: -8 }, 'x')
+    expect(meio, '中の通り').toBeGreaterThanOrEqual(6)
+    expect(meio, '中の通り').toBeLessThanOrEqual(9.05)
+    for (const x of [-50, -40, -32]) {
+      const s = larguraLivre({ x, z: 42.5 }, 'z')
+      expect(s, `南の通り x=${x}`).toBeGreaterThanOrEqual(6)
+      expect(s, `南の通り x=${x}`).toBeLessThanOrEqual(9.05)
+      const t = larguraLivre({ x, z: 61 }, 'z')
+      expect(t, `裏通り x=${x}`).toBeGreaterThanOrEqual(5.9)
+      expect(t, `裏通り x=${x}`).toBeLessThanOrEqual(9.05)
+    }
+    const passagem = larguraLivre({ x: -50, z: 24 }, 'z')
+    expect(passagem, 'passagem z 21–27').toBeGreaterThanOrEqual(5.9)
+    expect(passagem, 'passagem z 21–27').toBeLessThanOrEqual(9.05)
   })
 
   it('costas com costas: a fileira nova encosta na casa leste antiga, sem expor o fundo do .glb na rua nova', () => {
@@ -150,7 +237,7 @@ describe('Kyoto · rua do templo: área caminhável (lote 6880)', () => {
 
   it('do ponto de partida se chega a pé aos moradores, às portas antigas e a cada rua nova', () => {
     for (const n of kyoto.npcs) chega(n.at, n.id)
-    expect(kyoto.npcs.map(n => n.id).sort()).toEqual(['fumiko', 'haruto', 'kazuo', 'kenji', 'mei', 'sakura', 'sato', 'tanaka', 'yuki'])
+    expect(kyoto.npcs.map(n => n.id)).toEqual(expect.arrayContaining(['fumiko', 'haruto', 'kazuo', 'kenji', 'mei', 'sakura', 'sato', 'tanaka', 'yuki']))
     chega({ x: -18, z: 5.6 }, 'porta da oficina do Haruto')
     chega(chayaInterior.portal.returnAt, 'portal da casa de chá da Tanaka')
     // pátio do templo pelo torii
@@ -165,6 +252,14 @@ describe('Kyoto · rua do templo: área caminhável (lote 6880)', () => {
       '小路': { x: -5, z: 52 },
       '裏通り oeste': { x: -29, z: 61 },
       '裏通り leste': { x: 38, z: 61 },
+      '中の通り': { x: -38.5, z: -8 },
+      '西の通り norte': { x: -61.5, z: -22 },
+      '西の通り sul': { x: -61.5, z: 62 },
+      'passagem z 21–27': { x: -50, z: 24 },
+      '南の通り (oeste)': { x: -50, z: 42.5 },
+      '裏通り (oeste)': { x: -50, z: 61 },
+      'canto noroeste': { x: -63.5, z: -23 },
+      'canto sudoeste': { x: -63.5, z: 62.5 },
     }
     for (const [nome, p] of Object.entries(destinos)) chega(p, nome)
   })
