@@ -62,7 +62,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const xa = res.cities.find(c => c.cityId === 'xian')
     expect(xa).toBeDefined()
     expect(xa!.lang).toBe('zh')
-    expect(xa!.npcsUteis).toBe(8) // (#384) + Hé Jiě, Liú Shīfu, Ā Qiáng
+    expect(xa!.npcsUteis).toBe(10) // (#384) + Hé Jiě, Liú Shīfu, Ā Qiáng; (#437) + Fāng Lì, Sū Jìng
     expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
     expect(xa!.clipesTotais).toBeGreaterThan(0)
     const nomes = world.cities.xian!.map.boxes.flatMap(b => b.name ? [b.name] : [])
