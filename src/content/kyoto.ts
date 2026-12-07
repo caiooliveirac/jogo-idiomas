@@ -2,8 +2,10 @@
 // O Haruto (freiburg-haruto.ts) é o mestre daqui; quem chega com `pista:kyoto` (o Meishi) é reconhecido.
 // Japonês sem espaço entre palavras: a régua e a resposta livre segmentam com Intl.Segmenter (core/segmentar.ts).
 // A1 traz o romaji entre «» na glosa em português; A2/B1 não (romaji é ajuda que some, roteiro/japao).
-import type { CityContent, Dialog, Level } from '../core/types.ts'
+import type { Capitulo, CityContent, Dialog, Level } from '../core/types.ts'
 import { LICOES_KYOTO } from './kyoto-licoes/index.ts'
+import { FIO_KARA, KARA } from './kyoto-kara.ts'
+import { FIO_MATSURI, MATSURI } from './kyoto-matsuri.ts'
 
 type T = Record<Level, string>
 /** Mesmo nó nos três níveis: só o texto muda. */
@@ -65,7 +67,22 @@ function dialogo(n: Level): Dialog {
   }
 }
 
+/** Nós das lições (kyoto-licoes/) num nível, na ordem do índice. */
+const licoes = (n: Level): Dialog => Object.assign({}, ...LICOES_KYOTO.map(l => l.dialog[n]))
+
 const bark = { wie_bitte: { who: 'tanaka' as const, de: 'すみません、もういちどおねがいします。', pt: 'Desculpe, de novo, por favor.' } }
+
+/** Capítulos dos 2 fios (issue #520), somados aos moradores das lições sem alterar os arquivos de kyoto-licoes/.
+ *  Os 6 moradores da conversa livre (haruto, tanaka, mei, fumiko, kazuo, kosei) ficam de nó único: os fios
+ *  passam pela Sakura, Yūki, Sota (kara) e Sora, Daiki, Kenji (matsuri), que não têm ficha. */
+const CAPITULOS_FIOS: Record<string, Capitulo[]> = {
+  sakura: [{ node: 'sakura_kara', if: 'sakura:l02', done: 'kara:sakura' }],
+  yuki: [{ node: 'yuki_kara', if: 'kara:sakura', done: 'kara:yuki' }],
+  sota: [{ node: 'sota_kara', if: 'kara:yuki', done: 'kara:sota' }],
+  sora: [{ node: 'sora_matsuri', if: 'sora:l12', done: 'matsuri:sora' }],
+  daiki: [{ node: 'daiki_matsuri', if: 'matsuri:sora', done: 'matsuri:daiki' }],
+  kenji: [{ node: 'kenji_matsuri', if: 'matsuri:daiki', done: 'matsuri:kenji' }],
+}
 
 export const kyoto: CityContent = {
   id: 'kyoto',
@@ -76,11 +93,18 @@ export const kyoto: CityContent = {
     { id: 'haruto', curriculo: ['ja.can.falar-do-trabalho', 'ja.can.falar-de-hobbies', 'ja.can.contar-viagem'], who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a', modelo: 'fig_trabalhador' },
     { id: 'tanaka', curriculo: ['ja.can.pedir-comida', 'ja.can.perguntar-preco', 'ja.can.falar-de-gostos'], who: 'tanaka', at: { x: 14, z: 6 }, node: 'tanaka_oi', done: 'tanaka', color: '#6a3d4a', apron: '#efe6d6', work: true, modelo: 'fig_senhora' },
     { id: 'mei', curriculo: ['ja.can.perguntar-caminho', 'ja.can.falar-do-dia-de-folga', 'ja.can.ler-placas-da-estacao'], who: 'mei', at: { x: 3, z: 0.5 }, node: 'mei_oi', done: 'mei:oi', color: '#7a6a4a', modelo: 'fig_turista' },
-    ...LICOES_KYOTO.flatMap(l => l.npcs ?? []),
+    ...LICOES_KYOTO.flatMap(l => l.npcs ?? []).map(n => CAPITULOS_FIOS[n.id] ? { ...n, capitulos: [...(n.capitulos ?? []), ...CAPITULOS_FIOS[n.id]] } : n),
   ],
   speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei', ...Object.assign({}, ...LICOES_KYOTO.map(l => l.speakers ?? {})) },
-  memoria: ['haruto:', 'mei:'],
-  dialog: Object.fromEntries((['A1', 'A2', 'B1'] as Level[]).map(n => [n, Object.assign(dialogo(n), ...LICOES_KYOTO.map(l => l.dialog[n]))])) as Record<Level, Dialog>,
+  // 'kara:'/'matsuri:' = flags dos fios; 'sakura:'/'sora:' = gatilhos de abertura (abre); os demais prefixos
+  // guardam o `done` de cada morador participante para o capítulo abrir depois de resetCityVisit.
+  memoria: ['matsuri:', 'kara:', 'haruto:', 'mei:', 'sakura:', 'yuki:', 'sora:', 'daiki:', 'kenji:', 'kyoto:'],
+  fios: [FIO_KARA, FIO_MATSURI],
+  dialog: {
+    A1: { ...dialogo('A1'), ...licoes('A1'), ...KARA.A1, ...MATSURI.A1 },
+    A2: { ...dialogo('A2'), ...licoes('A2'), ...KARA.A2, ...MATSURI.A2 },
+    B1: { ...dialogo('B1'), ...licoes('B1'), ...KARA.B1, ...MATSURI.B1 },
+  },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
