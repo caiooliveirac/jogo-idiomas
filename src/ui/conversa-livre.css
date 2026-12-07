@@ -39,3 +39,5 @@
 
 .cl [dir="rtl"] { unicode-bidi: isolate; text-align: right; }
 .cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left; }
+/* placeholder em português no campo RTL: lê-se da esquerda para a direita, encostado à direita (como no .livre do HUD) */
+.cl-form input[dir="rtl"]::placeholder { direction: ltr; text-align: right; }

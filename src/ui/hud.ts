@@ -694,7 +694,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (inside && s.phase !== 'dialogo') {
           if (lastBannerInteriorId !== inside.id) {
             lastBannerInteriorId = inside.id
-            banner.innerHTML = renderInteriorBannerHtml(inside)
+            banner.innerHTML = renderInteriorBannerHtml(inside, g.city.lang)
             banner.querySelector<HTMLButtonElement>('[data-interior-action="exit"]')?.addEventListener('click', () => {
               if (!ref.current || ped?.isBlocked()) return
               ped?.onExitInterior?.()

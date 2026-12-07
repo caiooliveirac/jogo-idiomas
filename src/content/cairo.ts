@@ -23,7 +23,8 @@ export const cairo: CityContent = {
   intro: "Cairo! Agora a língua é o árabe egípcio, escrito da direita para a esquerda. Você está na Shari' al-Muizz, a rua velha dos sultões: ao norte, o Complexo de Qalawun e o sabil-kuttab de Katkhuda. O Ḥasan está na calçada e o pai dele, o ʿAmm Sayyid, serve chá na porta da ahwa (o café).",
   npcs: [
     // Ordem = ordem do robô: o Ḥasan apresenta; o Sayyid fecha o dia com o chá da ahwa (effect 'fim').
-    { id: 'hasan', curriculo: ['arz.can.dar-numeros', 'arz.can.falar-do-trabalho', 'arz.can.perguntar-onde-fica'], who: 'hasan', at: { x: 2, z: 13 }, node: 'hasan_minen', done: 'hasan:minen', color: '#3f5a6a', modelo: 'fig_estudante' },
+    // Só o que as cenas dele ensinam de fato (a trilha aponta "onde praticar" por esta lista; ele não tem ficha de conversa livre).
+    { id: 'hasan', curriculo: ['arz.can.apresentar-se', 'arz.can.cumprimentar', 'arz.gram.pronomes', 'arz.gram.nisba', 'arz.pron.g-e-hamza-do-cairo'], who: 'hasan', at: { x: 2, z: 13 }, node: 'hasan_minen', done: 'hasan:minen', color: '#3f5a6a', modelo: 'fig_estudante' },
     { id: 'sayyid', curriculo: ['arz.can.pedir-comida', 'arz.can.perguntar-preco', 'arz.can.oferecer-e-aceitar'], who: 'sayyid', at: { x: -3.4, z: 7.4 }, node: 'sayyid_ahwa', done: 'sayyid:ahwa', color: '#5a4a3a', apron: '#efe6d6', modelo: 'fig_trabalhador' },
   ],
   speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan' },

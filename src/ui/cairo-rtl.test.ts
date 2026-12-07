@@ -2,6 +2,7 @@
 // placas/rótulos do mapa da Shari' al-Muizz e cartão de inspeção da ahwa. Glosa/romanização ficam LTR isoladas;
 // Freiburg e Kyoto continuam sem `dir`. Sem navegador.
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { ahwaSayyidInterior } from '../content/cairo-interiores.ts'
@@ -10,7 +11,7 @@ import { newHero } from '../core/rpg.ts'
 import type { InteriorInteraction } from '../core/interiores.ts'
 import type { Level } from '../core/types.ts'
 import { renderBubbleHtml, renderDialogHtml, atualizarRotulo, type RotuloEl } from './hud.ts'
-import { renderInteriorInspectHtml } from './interior.ts'
+import { renderInteriorBannerHtml, renderInteriorInspectHtml } from './interior.ts'
 import { speechLang, langDisplayName, rotuloDir } from './direcao-texto.ts'
 
 const { content: cairo, map: cairoMapa } = world.cities.cairo!
@@ -122,13 +123,38 @@ describe("Cairo: RTL nas placas e rótulos da Shari' al-Muizz", () => {
 describe('Cairo: RTL no cartão de inspeção da ahwa', () => {
   const payload = (id: string) => (ahwaSayyidInterior.fixtures.find(f => f.id === id)!.interaction as Extract<InteriorInteraction, { kind: 'inspect' }>).payload
 
-  it('cardápio: texto árabe RTL com palavras tocáveis; tradução/romanização LTR; um único trecho RTL', () => {
+  it('cardápio: texto, título e kicker em RTL; tradução/romanização LTR isolada', () => {
     const html = renderInteriorInspectHtml({ inspect: payload('ahwa-cardapio'), lang: cairo.lang, gloss: 'sempre', lexicon: cairo.lexicon, interiorName: ahwaSayyidInterior.name })
     expect(html).toContain(`<p class="de" ${RTL}>`)
-    expect(html.match(/dir="rtl"/g)).toHaveLength(1)
+    // regressão #335: o título árabe e o kicker (nome da ahwa) também são texto-alvo e ganham dir
+    expect(html).toContain(`<h2 ${RTL}>المشروبات</h2>`)
+    expect(html).toContain(`<p class="interior-kicker" ${RTL}>`)
+    expect(html.match(/dir="rtl"/g)).toHaveLength(3)
     expect(html).toContain('<p class="interior-pt">«šāy · ʾahwa · yansūn · karkadē» chá · café · anis · hibisco</p>')
+    expect(html).not.toMatch(/class="interior-pt"[^>]*dir=/)
     expect(html).toMatch(/شاي/)
     expect(html).toMatch(/قهوة/)
+  })
+
+  it('título em latim (fallback do Sayyid) e cartão de Freiburg ficam sem dir', () => {
+    const sayyid = ahwaSayyidInterior.npcs[0].interaction as Extract<InteriorInteraction, { kind: 'dialog' }>
+    const html = renderInteriorInspectHtml({ inspect: sayyid.fallbackInspect!, lang: cairo.lang, gloss: 'sempre', lexicon: cairo.lexicon })
+    expect(html).toContain('<h2>ʿAmm Sayyid</h2>')
+    expect(html).not.toMatch(/<h2[^>]*dir=/)
+    expect(html).toContain(`<p class="de" ${RTL}>`) // o texto de fala continua RTL; só o título latino fica sem dir
+    const { content, map } = world.cities.freiburg!
+    const def = map.interiors![0]
+    const f = def.fixtures.find(x => x.interaction?.kind === 'inspect')!
+    const htmlF = renderInteriorInspectHtml({ inspect: (f.interaction as Extract<InteriorInteraction, { kind: 'inspect' }>).payload, lang: content.lang, gloss: 'sempre', lexicon: content.lexicon, interiorName: def.name })
+    expect(htmlF).not.toContain('dir="rtl"')
+  })
+
+  it('banner do interior: nome árabe da ahwa em RTL; padaria de Freiburg sem dir', () => {
+    const b = renderInteriorBannerHtml(ahwaSayyidInterior, cairo.lang)
+    expect(b).toContain(`<span class="interior-badge-nome" ${RTL}>`)
+    expect(b).toContain('data-interior-action="exit"')
+    const { map } = world.cities.freiburg!
+    expect(renderInteriorBannerHtml(map.interiors![0], 'de')).not.toContain('dir="rtl"')
   })
 
   it('A2/B1: a tradução fica escondida atrás do botão "Ver tradução do texto em árabe egípcio"', () => {
@@ -136,5 +162,14 @@ describe('Cairo: RTL no cartão de inspeção da ahwa', () => {
     expect(html).toContain(`<p class="de" ${RTL}>`)
     expect(html).toContain('aria-label="Ver tradução do texto em árabe egípcio"')
     expect(html).toContain('<p class="interior-pt" hidden>')
+  })
+})
+
+describe('Cairo: placeholder em português no campo de resposta RTL', () => {
+  it('regressão #335: HUD e conversa livre isolam o placeholder LTR (a reticência não pula para o outro lado)', () => {
+    const hudCss = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+    const clCss = readFileSync(new URL('./conversa-livre.css', import.meta.url), 'utf8')
+    expect(hudCss).toMatch(/\.livre input\[dir="rtl"\]::placeholder\s*\{[^}]*direction:\s*ltr/)
+    expect(clCss).toMatch(/\.cl-form input\[dir="rtl"\]::placeholder\s*\{[^}]*direction:\s*ltr/)
   })
 })
