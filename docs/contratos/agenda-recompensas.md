@@ -4,7 +4,7 @@ Princípios **#4, #6 e #7** (raiz: [`docs/constituicao.md`](../constituicao.md))
 
 ## 1. Profissões como ações reais e viagem motivada (Princípio #4)
 - Profissões, ferramentas, relações, conhecimento e bens abrem **ações concretas** no mundo: avaliar, fabricar, trocar, negociar, investigar e transportar — nunca apenas rótulos cosméticos ou uma linha de texto extra.
-- **Viagem com motivo narrativo:** o jogador pega o trem porque surgiu uma pista, encomenda ou fornecedor em outra cidade, adaptando o idioma em cada etapa.
+- **Viagem com motivo narrativo:** o jogador pega o trem porque surgiu uma pista, encomenda ou fornecedor em outra cidade, adaptando o idioma em cada etapa. A viagem é grátis e instantânea (#595), sem nível/dinheiro/passagem.
 - CEFR: ver [pedagogia](../pedagogia.md).
 
 ## 2. Agenda viva e retenção por curiosidade (Princípio #6)
@@ -15,7 +15,7 @@ Princípios **#4, #6 e #7** (raiz: [`docs/constituicao.md`](../constituicao.md))
 
 ## 3. Inventário autobiográfico e recompensas funcionais (Princípio #7)
 - Todo item relevante carrega **procedência** (cidade, NPC, história ou evento), **utilidade**, pistas ou valor de coleção — em vez de ser apenas moeda/XP.
-- **Referência Pokémon (topologia e identidade):** cartas abrem investigações, ferramentas liberam ações, bicicleta amplia locomoção, passe de trem habilita viagens, embarcação abre rotas, skins dão identidade e coleções alimentam exposições.
+- **Referência Pokémon (topologia e identidade):** cartas abrem investigações, ferramentas liberam ações, bicicleta amplia locomoção, trem grátis liga as cidades, embarcação abre rotas, skins dão identidade e coleções alimentam exposições.
 - **Sem grind nem loot compulsivo:** todo item essencial precisa ter múltiplas rotas de obtenção e zero bloqueio por idioma.
 
 ## Verificação

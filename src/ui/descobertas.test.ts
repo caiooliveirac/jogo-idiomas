@@ -969,7 +969,7 @@ describe('UI de descobertas — controlador sem navegador, vocabulário, modalid
 })
 
 describe('Integração com estação (#estacao), minimapa e persistência (pedagogia-bridge)', () => {
-  it('renderStationHtml destaca pista narrativa de descoberta ativa e libera passagem de prática', () => {
+  it('renderStationHtml destaca pista narrativa de descoberta ativa; viagem é gratuita para todos (#597)', () => {
     const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 }, rpg)
     // Antes de concluir, sem pista na estação
     const beforeHtml = renderStationHtml(g, world, [], [fixtureDe])
@@ -987,8 +987,9 @@ describe('Integração com estação (#estacao), minimapa e persistência (pedag
     expect(afterHtml).toContain('com-pista')
     expect(afterHtml).toContain('estacao-pista descoberta')
     expect(afterHtml).toContain('Pista do esboço em Strasbourg')
-    expect(hasPracticeFare(g, [], 'strasbourg', [fixtureDe])).toBe(true)
-    expect(afterHtml).toContain('passagem de prática')
+    expect(hasPracticeFare(g, [], 'strasbourg', [fixtureDe])).toBe(true) // legado: não afeta mais o preço
+    expect(afterHtml).not.toContain('passagem de prática')
+    expect(afterHtml).toContain('grátis · instantâneo')
   })
 
   it('round-trip loadSavedMemory / captureMemory e resetCityVisit preservam descobertas e flags irrepetíveis', () => {

@@ -7,8 +7,9 @@ import * as THREE from 'three'
 import { escala, wallHeight } from '../core/escala.ts'
 import { pilaresDoArco, sideAngle, streetSide } from '../core/entrada.ts'
 import type { Box } from '../core/map.ts'
+import { marcarCompartilhado } from './descarte.ts'
 
-const unit = new THREE.BoxGeometry()
+const unit = marcarCompartilhado(new THREE.BoxGeometry())
 export const ARENITO = '#d8b98a', ARENITO_CLARO = '#e6d3ae', OCRE = '#c79a5b', MADEIRA_ESCURA = '#3e2a1c',
   MADEIRA = '#6b4a2e', SOMBRA = '#2a2420', CUPULA = '#cdbb98',
   /** Ablaq mameluco: fiadas alternadas de pedra clara e pedra avermelhada/escura. */

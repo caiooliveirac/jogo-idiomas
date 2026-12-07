@@ -11,7 +11,7 @@ import { validateChallenge, type QuestDef } from './pedagogia.ts'
 import type { Reward, RpgCatalog } from './rpg.ts'
 import { CANONICAL_KNOWLEDGE, type KnowledgeBase } from './conhecimento.ts'
 import { DEFAULT_PROFESSION_CATALOG, type ProfessionCatalog } from './profissoes.ts'
-import type { WorldDef } from './world.ts'
+import { destinations, type WorldDef } from './world.ts'
 
 export interface WorldIssue { scope: string; code: string; message: string }
 
@@ -253,7 +253,7 @@ export function validateStoryletWorld(
     for (const l of c.travelLeads ?? []) {
       ref(id, l.npcId, undefined, l.id)
       ref(l.toCity, l.targetNpcId, l.targetPlace, l.id)
-      check(world.rails.some(r => (r.a === id && r.b === l.toCity) || (r.b === id && r.a === l.toCity)), l.id, 'lead-route-missing', l.toCity)
+      check(destinations(world, id).some(d => d.to === l.toCity), l.id, 'lead-route-missing', l.toCity)
     }
     for (const [key, note] of Object.entries(c.clueNotes ?? {})) {
       ref(note.targetCity ?? id, note.npcId, note.place, key)
@@ -347,6 +347,7 @@ export function validateStoryletWorld(
   }
   for (const rail of world.rails) {
     ref(rail.a, undefined, undefined, 'rail'); ref(rail.b, undefined, undefined, 'rail')
+    check(rail.price === 0 && rail.minutes === 0, `${rail.a}-${rail.b}`, 'rail-not-free-instant', 'viagem deve ser gratuita (price 0) e instantânea (minutes 0)')
     for (const m of rail.motives ?? []) {
       check(m.bloqueadaPorNivel === false, m.id, 'cefr-lock-forbidden', 'bloqueadaPorNivel deve ser false')
       for (const level of LEVELS) checkFlags([...m.clueFlags, ...(m.notFlags ?? [])], m.from, level, m.id)

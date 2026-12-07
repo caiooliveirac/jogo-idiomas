@@ -1,5 +1,6 @@
 // Geometria do mapa e utilidades de caminho, sem render (T-03).
 import { furnishings } from './ambiente.ts'
+import { stationSolids } from './estacoes.ts'
 import { buildingSolids, type Side, type Solid } from './entrada.ts'
 import { escala } from './escala.ts'
 import type { InteriorDef } from './interiores.ts'
@@ -119,7 +120,7 @@ const walls = new WeakMap<MapData, Solid[]>()
 function walkBarriers(m: MapData) {
   let solids = walls.get(m)
   if (!solids) {
-    solids = [...m.boxes.flatMap(buildingSolids), ...furnishings(m), ...(m.extraSolids ?? [])]
+    solids = [...m.boxes.flatMap(buildingSolids), ...furnishings(m), ...stationSolids(m), ...(m.extraSolids ?? [])]
       .filter(s => s.bottom < escala.adulto.altura && s.top > 0)
     walls.set(m, solids)
   }
