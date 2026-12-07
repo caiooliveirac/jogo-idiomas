@@ -192,4 +192,26 @@ export const xianMapa: MapData = {
   stations: [{ id: 'xian', at: { x: -3, z: 33 }, label: '西安站' }],
   interiors: xianInteriors,
   multidao: multidaoXian,
+  // Planície de Guanzhong / Planalto de Loess (~34,3°N): ar continental seco com poeira fina de loess
+  // (céu mais turvo e areia-claro, Mie mais largo), sol alto e quente, rebote ocre do chão e noite
+  // índigo-fumê para as lanternas vermelhas brilharem; o chão são lajes cinza de pedra (青石板).
+  ambiente: {
+    ceu: { turbidity: 8.5, rayleigh: 1.45, mieCoefficient: 0.011, mieDirectionalG: 0.8, fundoDia: '#d8cfb8', fundoNoite: '#1e1d36', intensidadeAmbiente: 0.33 },
+    luz: {
+      corSol: '#ffdcaa', intensidadeSol: 1.12, ceuHemi: '#d6d4c8', chaoHemi: '#a48a64', intensidadeHemi: 0.96,
+      corNevoa: '#e4d5b6', densidadeNevoa: 1.2, exposicao: 1.05, peso: 0.48, corAO: '#3a2c2a', intensidadeAO: 2.0,
+      elevacao: 10, azimute: 12,
+    },
+    chao: 'chao_xian.jpg', // Poly Haven large_grey_tiles (CC0), ver public/texturas/CREDITOS.md
+  },
+  // ruas nomeadas (core/ruas.ts), lote 1 (#439): a 北院门 sai da entrada sul (junto ao 西安站), passa diante do
+  // 老马泡馍馆 (porta na calçada leste, x 3,4) e da boca da 化觉巷 e para 2 m antes da face sul da 鼓楼 (z −23).
+  // Faixa x ∈ [−2, 2]: fachadas em x = ±4,5 (calçadas de 2,5 m), banco (−3,6, 22) a 0,825 m, árvores a 1 m.
+  // Lote 2 (#456): a viela 化觉巷 sai da calçada oeste da 北院门 (boca em z −8, entre as paredes z −10 e −6) e
+  // corre para oeste até 1 m antes do portal leste da Mesquita 省心楼 (x −18). Faixa x ∈ [−17, −3], z ∈ [−9,2; −6,8]:
+  // 0,8 m das paredes, 1 m da borda oeste da Beiyuanmen (x −2, sem sobreposição); a Yáng Āyí (−13, −7,4) fica na borda sul.
+  ruas: [
+    { nome: '北院门 · Beiyuanmen', de: { x: 0, z: 29 }, ate: { x: 0, z: -21 }, largura: 4 },
+    { nome: '化觉巷 · Huajuexiang', de: { x: -3, z: -8 }, ate: { x: -17, z: -8 }, largura: 2.4 },
+  ],
 }

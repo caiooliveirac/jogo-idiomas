@@ -28,16 +28,10 @@ const ITENS_L06 = [
 /** Objetivos de leitura sem forma escrita: servidos pelo morador, mas fora da cobertura por forma. */
 const SEM_FORMA = new Set(['ja.can.ler-cardapio-fast-food', 'ja.can.ler-letreiros-de-restaurante'])
 
-/** Moradores das branches pendentes (lições 9–14 e 17–18), conferidos nas branches `mission/254..258`. */
+/** Moradores das branches ainda pendentes (lições 13–14); Kōsei/Ren/Aoi/Sora/Yamada/Mika já estão na rua e entram na checagem ao vivo. */
 const PENDENTES: Record<string, { x: number; z: number }> = {
-  kosei: { x: -7, z: -2.5 },
-  ren: { x: 20, z: 4 },
-  aoi: { x: -6.5, z: -5.5 },
-  sora: { x: 11.5, z: -4.5 },
   sota: { x: -21, z: -3.5 },
   naoko: { x: 18, z: -4 },
-  'l17': { x: 6, z: -3.5 },
-  'l18': { x: -6, z: -3.5 },
 }
 
 const npc = (id: string) => kyoto.npcs.find(n => n.id === id)!
@@ -66,22 +60,26 @@ const textoDoNo = (lv: Level, no: string) => {
 }
 
 describe('Kyoto · Daiki (lição 6): 10º morador, lugar e corpo do elenco', () => {
-  it('a meta de moradores com corpo do elenco chega a 10: os 9 antigos seguem e Daiki entra', () => {
+  it('a meta de moradores com corpo do elenco chega a pelo menos 10: os 9 antigos seguem e Daiki entra', () => {
     const m = medir(kyotoMapa, kyoto)
-    expect(m.npcs).toBe(10)
-    expect([...(m.nomes.npcs ?? [])].sort()).toEqual([...ANTIGOS, 'daiki'].sort())
+    const comModelo = kyoto.npcs.filter(n => n.modelo).map(n => n.id)
+    expect(m.npcs).toBeGreaterThanOrEqual(10)
+    expect(m.npcs).toBe(comModelo.length)
+    expect([...(m.nomes.npcs ?? [])]).toEqual(expect.arrayContaining([...ANTIGOS, 'daiki']))
   })
 
-  it('tem papel próprio no elenco, adulto, com o corpo declarado no morador e silhueta inédita em Kyoto', () => {
+  it('tem papel próprio no elenco, adulto, com o corpo declarado no morador e silhueta inédita frente aos 9 antigos', () => {
     expect(elenco.daiki.modelo).toBe('fig_estudante')
     expect(npc('daiki').modelo).toBe('fig_estudante')
     expect(elenco.daiki.altura).toBeGreaterThanOrEqual(1.55)
     expect(elenco.daiki.altura).toBeLessThanOrEqual(1.85)
     expect(elenco.daiki.clipes).toEqual(['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'])
     for (const id of ANTIGOS) expect(npc(id).modelo, id).not.toBe('fig_estudante')
-    // nenhum outro papel do elenco usa esse corpo (o elenco liga o papel pelo id do morador)
-    const outros = Object.entries(elenco).filter(([id, p]) => id !== 'daiki' && p.modelo === 'fig_estudante')
-    expect(outros).toEqual([])
+    // nenhum outro papel de Kyoto no elenco usa esse corpo (o elenco liga o papel pelo id do morador;
+    // outras cidades como Xi'an compartilham o acervo de figurantes)
+    const idsKyoto = new Set(kyoto.npcs.map(n => n.id))
+    const outrosEmKyoto = Object.entries(elenco).filter(([id, p]) => id !== 'daiki' && idsKyoto.has(id) && p.modelo === 'fig_estudante')
+    expect(outrosEmKyoto).toEqual([])
   })
 
   it('fica em chão caminhável, a mais de 4 m dos outros moradores, da chegada, da casa de chá e das branches pendentes', () => {
@@ -89,7 +87,7 @@ describe('Kyoto · Daiki (lição 6): 10º morador, lugar e corpo do elenco', ()
     expect(at).toEqual({ x: 4, z: 10 })
     expect(isBlocked(kyotoMapa, at)).toBe(false)
     const outros: [string, { x: number; z: number }][] = [
-      ...ANTIGOS.map(id => [id, npc(id).at] as [string, { x: number; z: number }]),
+      ...kyoto.npcs.filter(n => n.id !== 'daiki').map(n => [n.id, n.at] as [string, { x: number; z: number }]),
       ['start', kyotoMapa.anchors.start],
       ['chaya', chayaInterior.portal.at],
       ...Object.entries(PENDENTES),

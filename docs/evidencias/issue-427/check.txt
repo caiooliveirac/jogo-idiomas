@@ -1,0 +1,9 @@
+ Test Files  106 passed (106)
+      Tests  1308 passed (1308)
+Vault real ausente: somente patch auditado (não sincronizado).
+Vault real ausente: somente patch auditado (não sincronizado).
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+real	2m35.135s
+dist-server/conversa.mjs             1,468.50 kB │ gzip: 315.53 kB
+
+[32m✓ built in 211ms[39m

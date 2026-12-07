@@ -90,4 +90,17 @@ export const strasbourgMapa: MapData = {
     },
     chao: 'chao_strasbourg.jpg', // Poly Haven cobblestone_square (CC0), ver public/texturas/CREDITOS.md
   },
+  // ruas nomeadas (core/ruas.ts): a Rue Mercière sai da boca na Rua do Cais (diante da Boulangerie Roux), sobe entre o
+  // casario (fachadas em x = ±4, 1 m de folga) e para na Place de la Cathédrale, 8 m antes da fachada (#397).
+  // Lote 2 (#432): a Rue du Vieux-Marché-aux-Poissons (real: corre junto ao Ill e recebe a ponta sul da Rue Mercière)
+  // é a Rua do Cais: eixo z = 8,5, x −17 → 34, 4 m (z 6,5–10,5). Vem da Gare (a leste da árvore), passa diante da
+  // Boulangerie Roux (porta a 3,1 m) e cruza a boca da Rue Mercière (1,5 m antes dela); 2,5 m das duas fileiras.
+  ruas: [
+    { nome: 'Rue Mercière', de: { x: 0, z: 5 }, ate: { x: 0, z: -23 }, largura: 6 },
+    { nome: 'Rue du Vieux-Marché-aux-Poissons', de: { x: -17, z: 8.5 }, ate: { x: 34, z: 8.5 }, largura: 4 },
+    // Lote 3 (#447): a Rue des Moulins (real: Petite France, junto aos moinhos do Ill, rumo às Ponts Couverts) desce do
+    // cais, ao lado da Gare, até a placa e a torre das Ponts Couverts: eixo x = −36, z 5 → 20,5, 4 m (x −38..−34).
+    // 2 m das casas (z 3 e x −32), 1,5 m da torre (z 22), 2 m da borda oeste; passa pela Plaque · Ponts Couverts (−35, 19).
+    { nome: 'Rue des Moulins', de: { x: -36, z: 5 }, ate: { x: -36, z: 20.5 }, largura: 4 },
+  ],
 }

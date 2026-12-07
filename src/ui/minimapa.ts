@@ -112,7 +112,12 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
 
   if (!mini) {
     ctx.font = `italic ${Math.round(12 * k)}px Georgia, serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3 * k
+    // nome de rua nomeada sai só ao longo da faixa: rótulo solto do mesmo lugar (mesmo nome antes do '·', ex.
+    // '化觉巷 · viela da Mesquita' para a rua '化觉巷 · Huajuexiang') não é desenhado de novo
+    const chave = (s: string) => s.split('·')[0].trim().toLocaleLowerCase()
+    const nomesRuas = new Set((m.ruas ?? []).map(r => chave(r.nome)))
     for (const l of m.labels) {
+      if (nomesRuas.has(chave(l.text))) continue
       const [x, y] = P(l.at)
       ctx.strokeStyle = 'rgba(251,245,234,.85)'; ctx.strokeText(l.text, x, y)
       ctx.fillStyle = TINTA; ctx.fillText(l.text, x, y)
