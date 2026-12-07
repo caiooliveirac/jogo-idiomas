@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS, itemCurriculo } from '../content/curriculo/index.ts'
 import { world } from '../content/world.ts'
-import { cobertura, trechosDaCidade, validarCurriculo } from './curriculo.ts'
+import { cobertura, normalizar, trechosDaCidade, validarCurriculo } from './curriculo.ts'
 
 describe('currículo versionado', () => {
   for (const c of Object.values(CURRICULOS)) {
@@ -24,6 +24,71 @@ describe('currículo versionado', () => {
     expect(oi.onde.length).toBeGreaterThan(0)
     expect(oi.jogadorDiz).toBe(true)
   })
+  it('alemão: normalização ignora maiúsculas/minúsculas e pontuação alemã', () => {
+    expect(normalizar('Guten Tag!')).toBe(normalizar('guten tag'))
+    expect(normalizar('„Danke schön!“')).toBe(normalizar('danke schön'))
+    expect(normalizar('„Nein!“ — sagte Jonas.')).toBe('neinsagtejonas')
+    const cob = cobertura(CURRICULOS.de, [
+      { texto: 'guten tag! ich hätte gern eine brezel.', onde: 'teste/1', quem: 'jogador' },
+      { texto: '„Was kostet eine Brezel?“', onde: 'teste/2', quem: 'npc' },
+    ])
+    expect(cob.find(c => c.item === 'de.can.cumprimentar')!.onde).toEqual(['teste/1'])
+    expect(cob.find(c => c.item === 'de.can.pedir-comida-e-bebida')!.jogadorDiz).toBe(true)
+    expect(cob.find(c => c.item === 'de.can.fazer-compras-de-alimentos')!.onde).toContain('teste/2')
+  })
+  it('alemão: forma casa só palavra inteira (sem falso positivo dentro de outra palavra)', () => {
+    const achou = (id: string, texto: string) => cobertura(CURRICULOS.de, [{ texto, onde: 't', quem: 'npc' }]).find(c => c.item === id)!.onde.length > 0
+    // tirar espaços fazia "Rot, bitte" casar em "Brot, bitte" e "morgens" em "Morgen spielen"
+    expect(achou('de.can.nomear-cores', 'Ein Brot, bitte.')).toBe(false)
+    expect(achou('de.can.nomear-cores', 'Rot, bitte!')).toBe(true)
+    expect(achou('de.can.falar-da-rotina-diaria', 'Morgen spielen wir wieder.')).toBe(false)
+    expect(achou('de.gram.genitivo-com-nome', 'Er heiratet jemanden aus Freiburg, sagt man!')).toBe(false)
+    expect(achou('de.gram.preposicoes-duplas-dativo', 'Im Süden, beim Bächle.')).toBe(false)
+    expect(achou('de.can.falar-de-trabalho-e-profissao', 'Wo ist die Bäckerei?')).toBe(false)
+    expect(achou('de.can.falar-de-trabalho-e-profissao', 'Ich bin Bäcker.')).toBe(true)
+    // pontuação e quebra de linha entre as palavras continuam não importando
+    expect(achou('de.can.cumprimentar', '„Guten\nTag!“')).toBe(true)
+  })
+  it('alemão: nenhuma forma é pedaço curto que casa com qualquer fala (ich, ein, ist…)', () => {
+    const vazias = new Set(['ich', 'du', 'sie', 'er', 'es', 'wir', 'ein', 'eine', 'der', 'die', 'das', 'ist', 'und', 'oder', 'aber', 'nicht', 'mit', 'am', 'im', 'in', 'ja', 'nein', 'bitte', 'danke'])
+    for (const it of CURRICULOS.de.itens) for (const f of it.formas ?? []) {
+      const palavras = f.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+      expect(palavras.join('').length, `${it.id} «${f}»`).toBeGreaterThan(2)
+      // fórmula fixa de cortesia é o próprio objetivo; o item de conectores ensina justamente und/oder/aber
+      const formula = ['ja bitte', 'nein danke'].includes(palavras.join(' ')) || it.id === 'de.gram.conectores-und-oder-aber'
+      if (it.tipo === 'can' && !formula) expect(palavras.every(p => vazias.has(p)), `${it.id} «${f}» só tem palavra funcional`).toBe(false)
+    }
+  })
+  it('outras escritas seguem comparando sem espaço (japonês sem fronteira de palavra)', () => {
+    const cob = cobertura(CURRICULOS.ja, [{ texto: 'こんにちは、はるとさん。', onde: 't', quem: 'jogador' }])
+    expect(cob.find(c => c.item === 'ja.can.cumprimentar')!.onde).toEqual(['t'])
+  })
+  it('alemão: fontes honestas (Wortliste A2 é de 2016; 2026 é só revisão do PDF) e exame só sem interpretação na estrutura oficial', () => {
+    const f = new Map(CURRICULOS.de.fontes.map(x => [x.id, x]))
+    expect(f.get('goethe-a2-wl')!.ano).toBe(2016)
+    expect(f.get('goethe-a2-wl')!.edicao).toMatch(/não confirmado/)
+    expect(f.get('netzwerk-neu-a1')!.edicao).toMatch(/1183131631.*A1\.2/)
+    for (const i of CURRICULOS.de.itens) for (const e of i.exames ?? []) {
+      // associação a capítulo de livro ou a objetivo nosso é sempre leitura nossa
+      if (i.fontes[0].fonte.startsWith('netzwerk') || i.fontes[0].fonte === 'jogo-freiburg') expect(e.interpretacao, i.id).toBe(true)
+      else expect(i.foraDoChat, i.id).toBe(true)
+    }
+  })
+  it('Freiburg: cena de revisão sem ajuda não carimba ohne + acusativo só pelo "Heute ohne Hilfe!"', () => {
+    const city = world.cities.freiburg!.content
+    for (const no of Object.keys(city.dialog.A1 ?? {}).filter(n => n.endsWith('_ohne'))) {
+      expect(city.dialog.A1[no].curriculo ?? [], no).not.toContain('de.gram.preposicao-ohne-acusativo')
+    }
+    expect(itemCurriculo('de.gram.preposicao-ohne-acusativo')!.formas).not.toContain('ohne Hilfe')
+  })
+  it('cobertura acha em Freiburg cumprimento, pedido e preço ditos pelo jogador', () => {
+    const cob = cobertura(CURRICULOS.de, trechosDaCidade(world.cities.freiburg!.content))
+    for (const id of ['de.can.cumprimentar', 'de.can.pedir-comida-e-bebida', 'de.can.fazer-compras-de-alimentos', 'de.can.perguntar-e-dar-caminho']) {
+      const hit = cob.find(c => c.item === id)!
+      expect(hit.onde.length, id).toBeGreaterThan(0)
+      expect(hit.jogadorDiz, id).toBe(true)
+    }
+  })
 })
 
 import { licoesDe, progressoLicoes } from './curriculo.ts'
@@ -44,6 +109,35 @@ describe('lições sobre o currículo', () => {
     expect(p.licoes[0].estado).toBe('firme')
     expect(p.proxima).toBe(licoesDe(c)[1].id)
   })
+  it('alemão: 12 + 12 lições do Netzwerk neu na ordem, ids estáveis e progresso avança', () => {
+    const ls = licoesDe(CURRICULOS.de).filter(l => l.fonte.startsWith('netzwerk-neu'))
+    expect(ls.length).toBe(24)
+    expect(ls[0].id).toBe('de.licao.netzwerk-neu-a1-01')
+    expect(ls[0].itens).toContain('de.can.cumprimentar')
+    expect(ls[3].itens).toContain('de.can.fazer-compras-de-alimentos')
+    expect(ls[12].id).toBe('de.licao.netzwerk-neu-a2-01')
+    expect(ls[23].id).toBe('de.licao.netzwerk-neu-a2-12')
+    expect(progressoLicoes(CURRICULOS.de, {}).proxima).toBe('de.licao.netzwerk-neu-a1-01')
+    const l1 = ls[0]
+    const p = progressoLicoes(CURRICULOS.de, Object.fromEntries(l1.itens.map(i => [i, 'recuperado' as const])))
+    expect(p.licoes[0].estado).toBe('firme')
+    expect(p.proxima).toBe('de.licao.netzwerk-neu-a1-02')
+  })
+  it('alemão: cada Kapitel vira uma lição só (objetivos e gramática juntos, sem fragmentar) e o resto é bloco local ou prova', () => {
+    const ls = licoesDe(CURRICULOS.de)
+    expect(ls.map(l => l.id)).toEqual([
+      ...Array.from({ length: 12 }, (_, i) => `de.licao.netzwerk-neu-a1-${String(i + 1).padStart(2, '0')}`),
+      ...Array.from({ length: 12 }, (_, i) => `de.licao.netzwerk-neu-a2-${String(i + 1).padStart(2, '0')}`),
+      'de.licao.jogo-freiburg-00', 'de.licao.goethe-a1-db-01', 'de.licao.goethe-a2-db-02', 'de.licao.goethe-a1-wl-01', 'de.licao.goethe-a2-wl-02',
+    ])
+    for (const l of ls.filter(x => x.fonte.startsWith('netzwerk'))) {
+      expect(l.itens.some(i => i.startsWith('de.can.')), l.id).toBe(true)
+      expect(l.itens.some(i => i.startsWith('de.gram.')), l.id).toBe(true)
+      expect(l.secao, l.id).toMatch(/^Kapitel \d+ \(.+\)$/)
+    }
+    // na trilha só aparecem lições medidas pela conversa: as 24 do livro e o bloco local
+    expect(progressoLicoes(CURRICULOS.de, {}).licoes.filter(l => l.medidos > 0).length).toBe(25)
+  })
   it('todo idioma tem lições e nenhuma fica vazia', () => {
     for (const c of Object.values(CURRICULOS)) for (const l of licoesDe(c)) expect(l.itens.length, l.id).toBeGreaterThan(0)
   })
@@ -61,5 +155,32 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
     const s = servidoPor(world.cities.kyoto!.content)
     expect(s.get('ja.can.aceitar-bebida')).toContain('kyoto/tanaka_oi')
     expect(s.get('ja.can.falar-do-trabalho')).toContain('kyoto/morador:haruto')
+  })
+  it('Freiburg: cenas e moradores servem compras, placas, profissões, tratamento du/Sie e prova de elo', () => {
+    expect(NORTE_COBRADO).toContain('freiburg')
+    const s = servidoPor(world.cities.freiburg!.content)
+    expect(s.get('de.can.fazer-compras-de-alimentos')).toEqual(expect.arrayContaining(['freiburg/hug_oi', 'freiburg/hug_tuete', 'freiburg/yilmaz_oi', 'freiburg/hug_prova', 'freiburg/placa_markt', 'freiburg/morador:hug']))
+    expect(s.get('de.can.falar-de-trabalho-e-profissao')).toEqual(expect.arrayContaining(['freiburg/joris_oi', 'freiburg/sommer_oi', 'freiburg/placa_kornhaus', 'freiburg/morador:joris']))
+    expect(s.get('de.can.ler-avisos-e-placas-locais')).toEqual(expect.arrayContaining(['freiburg/kroko_schild', 'freiburg/lenz_oi', 'freiburg/placa_kaufhaus', 'freiburg/morador:jonas']))
+    expect(s.get('de.can.falar-de-cultura-e-historia')).toEqual(expect.arrayContaining(['freiburg/placa_archiv', 'freiburg/morador:lenz']))
+    expect(s.get('de.can.dizer-dias-da-semana')).toEqual(expect.arrayContaining(['freiburg/passant_dia', 'freiburg/placa_markt']))
+    expect(s.get('de.can.tratar-por-du-ou-sie')).toEqual(expect.arrayContaining(['freiburg/hug_du', 'freiburg/morador:hug']))
+    expect(s.get('de.can.falar-do-tempo-e-clima')).toEqual(expect.arrayContaining(['freiburg/meier_dia', 'freiburg/seidel_qui', 'freiburg/morador:meier']))
+    expect(s.get('de.can.falar-de-arte-e-imagens')).toEqual(expect.arrayContaining(['freiburg/jonas_mosaik', 'freiburg/mosaik_schluessel', 'freiburg/mosaik_buch', 'freiburg/mosaik_traube']))
+  })
+  it("Xi'an: norte cobrado, Lições 1, 4 e 7 + comida de Xi'an servidas e ditas pelo jogador", () => {
+    const xian = world.cities.xian!.content
+    expect(NORTE_COBRADO).toContain('xian')
+    expect(conferirNorte(xian, CURRICULOS.zh)).toEqual([])
+    const s = servidoPor(xian)
+    expect(s.get('zh.can.cumprimentar')).toContain('xian/xiaoyun_beiyuanmen')
+    expect(s.get('zh.can.perguntar-caminho')).toContain('xian/xiaoyun_caminho')
+    expect(s.get('zh.can.pedir-comida')).toContain('xian/laoma_paomo')
+    expect(s.get('zh.can.comer-comida-de-xian')).toContain('xian/morador:laoma')
+    expect(s.get('zh.can.pagar-com-celular')).toContain('xian/laoma_pago')
+    const cob = cobertura(CURRICULOS.zh, trechosDaCidade(xian))
+    for (const id of ['zh.can.apresentar-se', 'zh.can.perguntar-caminho', 'zh.can.pedir-comida', 'zh.can.pagar-com-celular']) {
+      expect(cob.find(c => c.item === id)?.jogadorDiz, id).toBe(true)
+    }
   })
 })

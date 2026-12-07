@@ -53,3 +53,45 @@ exit 0.
 cliente: 160 modules, built in 1.03s (main-Ey0Jyqi4.js 732.01 kB)
 servidor: 366 modules, built in 257ms
 Aviso pré-existente de chunk > 900 kB (input-ChzfLNF4.js 1,341.02 kB) e de configLoader nativo do Vite. Não vem da lição 2.
+
+## Merge com a main (e5c44e6) — 07/12/2026
+
+Conflitos em `docs/curriculo/matriz.md`, `src/content/kyoto-licoes/index.ts` e `src/core/turista.test.ts`.
+A lista de lições ficou `licao02, licao04, licao05, licao07, licao15, licao16`.
+A matriz foi regenerada por `npm run curriculo` (não editada à mão).
+A varredura do turista usa a fórmula da main: `81 + npcsComNode * 3` (a Sakura entra porque tem `node`).
+A rota do teste da lição 4 começa em `(-15, -2)`, fora do raio de fala (2,6 m) da Sakura em `(-10, -2)`.
+A meta de moradores com corpo do elenco em Kyoto passou de 8 para 9 (os 6 antigos + Fumiko + Kazuo-san + Sakura).
+
+### npm run lexico
+exit 0. Nós novos: dentro da régua. Kyoto 100% na faixa.
+kyoto A1: 27 cenas, 143 falas, 5.7 palavras/fala
+kyoto A2: 27 cenas, 143 falas, 8.5 palavras/fala
+kyoto B1: 27 cenas, 143 falas, 11.2 palavras/fala
+
+### npm run curriculo -- ja --ate 300
+exit 0.
+  200 ja.can.pedir-para-repetir                    ouve e diz
+  201 ja.can.dizer-que-linguas-fala                ouve e diz
+  202 ja.can.perguntar-como-se-diz                 ouve e diz
+  290 ja.esc.katakana                              ouve e diz
+
+Lição 2: 4 de 4. Cenas `kyoto/sakura_oi`, `kyoto/morador:sakura`, `kyoto/sakura_lingua`, `kyoto/sakura_kana`.
+`irodori-a1`: ouve e diz 86, só ouve 28, falta 38 (na main, antes deste merge: 83 / 29 / 40).
+`jogo-kyoto`: ouve e diz 6, só ouve 6, falta 1 (`ja.lex.ドイツ語` segue ouve e diz pela escolha errada da Sakura).
+
+### npm run consequencias -- sakura:l02
+exit 0.
+sakura:l02
+  grava: kyoto/A1/sakura_oi (sakura)
+  reage: —
+
+### npm run check && npm run build
+exit 0.
+Test Files  88 passed (88)
+Tests       1017 passed (1017)
+Duration    128.14s
+curriculo.mjs --checar: "matriz do currículo em dia"
+validar-entrega: Kyoto 9 NPCs úteis. escala.mjs OK em 1280×720 e 390×844.
+cliente: built in 1.11s (180 modules). servidor: built in 173ms.
+Sem navegador. WebGL do container é software (sem GPU); FPS não foi medido.

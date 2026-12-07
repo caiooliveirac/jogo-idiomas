@@ -41,7 +41,7 @@ import { curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
-import { aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
@@ -511,6 +511,7 @@ const conversa = fichasDaCidade && !bot ? criarConversaLivre({
     if (!g) return
     aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
     aplicarVenda(g, r, ficha.nome)
+    aplicarErros(g, r, Date.now())
     saveState(g)
   },
   aoFechar: () => saveState(ref.current),

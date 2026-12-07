@@ -245,3 +245,20 @@ describe('reencontro pelo mundo', () => {
     expect(paraReencontrar(store, { lang: 'fr', now: t0 + 9 * DAY_MS })).toEqual([])
   })
 })
+
+describe('mandarim (zh) no vocabulário', () => {
+  it('limpa pontuação CJK nas bordas e deduplica a mesma palavra', () => {
+    expect(vocabKey('zh', '谢谢！')).toBe('zh:谢谢')
+    expect(vocabKey('zh', '「谢谢」。')).toBe('zh:谢谢')
+    expect(vocabKey('zh', '《西安》，')).toBe('zh:西安')
+    expect(vocabKey('zh', '、肉夹馍？')).toBe('zh:肉夹馍')
+    expect(vocabKey('zh', '『鼓楼』')).toBe(vocabKey('zh', '鼓楼'))
+    expect(normalizeTerm('你好吗？', 'zh')).toBe('你好吗')
+  })
+  it('pinyin não perde sílaba que parece artigo; de/fr/ja seguem iguais', () => {
+    expect(vocabKey('zh', 'a yi')).toBe('zh:a yi')
+    expect(vocabKey('de', 'die Tüte')).toBe('de:tüte')
+    expect(vocabKey('fr', "l'eau")).toBe('fr:eau')
+    expect(vocabKey('ja', 'ありがとう。')).toBe('ja:ありがとう')
+  })
+})

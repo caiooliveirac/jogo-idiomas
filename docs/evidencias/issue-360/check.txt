@@ -1,0 +1,8 @@
+> npm run check && npm run build (após merge da base 04fed5b, 07/12/2026)
+ Test Files  82 passed (82)
+      Tests  966 passed (966)
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+build: ok (cliente e servidor)
+
+> npm run metas -- strasbourg --eixo area --minimo 12260
+Strasbourg · Place de la Cathédrale · área caminhável (m²): 12390 / 12260 ✓ (exit 0)

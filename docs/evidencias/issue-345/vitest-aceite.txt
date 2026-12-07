@@ -1,0 +1,58 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/turista.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 6992[2mms[22m[39m
+   [32m✓[39m cenários curados (segue-pista) e isolamento de gabarito [2m(2)[22m
+     [33m[2m✓[22m[39m resolve Lena e Frau Hug sem gabarito, com evidência demonstrada onde aplicável e persistência real[33m 4186[2mms[22m[39m
+   [32m✓[39m pureza e formato do relatório [2m(3)[22m
+     [33m[2m✓[22m[39m CLI scripts/turista.mjs executa com --json (exit 0) e retorna exit 1 em regressão[33m 1064[2mms[22m[39m
+   [32m✓[39m revisão adversarial #57 [2m(7)[22m
+     [33m[2m✓[22m[39m a direção B1 da Lena precisa existir no texto efetivamente lido[33m 1671[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-moradores-05-07.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+ [32m✓[39m src/core/curriculo.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 449[2mms[22m[39m
+   [32m✓[39m currículo versionado [2m(20)[22m
+     [33m[2m✓[22m[39m cobertura acha em Freiburg cumprimento, pedido e preço ditos pelo jogador[32m 300[2mms[22m[39m
+ [32m✓[39m src/core/lexico.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 520[2mms[22m[39m
+   [32m✓[39m régua de autoria [2m(9)[22m
+     [33m[2m✓[22m[39m conteúdo real: todo nó novo de toda cidade respeita a régua[33m 369[2mms[22m[39m
+ [32m✓[39m src/render/elenco.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 42694[2mms[22m[39m
+   [32m✓[39m elenco: escala, passo e gestos [2m(32)[22m
+     [33m[2m✓[22m[39m andar padrão do herói rebola menos que o antigo (Quick_Walk): bacia e giro de tronco menores[33m 852[2mms[22m[39m
+     [33m[2m✓[22m[39m multidão: todo corpo tem os clipes citados, fica em pé no parado e anda sem patinar a 0,9–1,5 m/s[33m 4132[2mms[22m[39m
+     [33m[2m✓[22m[39m todo clipe citado no elenco existe no modelo ou nos pacotes dele[33m 9987[2mms[22m[39m
+     [33m[2m✓[22m[39m todo jeito de ficar parado em rodízio é em pé: topo da cabeça a até 4,5% da altura (nada de agachar ou abrir as pernas)[33m 1962[2mms[22m[39m
+     [33m[2m✓[22m[39m altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles[33m 791[2mms[22m[39m
+     [33m[2m✓[22m[39m heroi: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 2372[2mms[22m[39m
+     [33m[2m✓[22m[39m hug: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 652[2mms[22m[39m
+     [33m[2m✓[22m[39m lena: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1135[2mms[22m[39m
+     [33m[2m✓[22m[39m mia: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1089[2mms[22m[39m
+     [33m[2m✓[22m[39m hoffmann: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1102[2mms[22m[39m
+     [33m[2m✓[22m[39m yilmaz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 671[2mms[22m[39m
+     [33m[2m✓[22m[39m meier: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1142[2mms[22m[39m
+     [33m[2m✓[22m[39m joris: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1306[2mms[22m[39m
+     [33m[2m✓[22m[39m sommer: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 697[2mms[22m[39m
+     [33m[2m✓[22m[39m lenz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1163[2mms[22m[39m
+     [33m[2m✓[22m[39m seidel: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 896[2mms[22m[39m
+     [33m[2m✓[22m[39m vogt: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1132[2mms[22m[39m
+     [33m[2m✓[22m[39m haruto: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 688[2mms[22m[39m
+     [33m[2m✓[22m[39m tanaka: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 557[2mms[22m[39m
+     [33m[2m✓[22m[39m mei: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 566[2mms[22m[39m
+     [33m[2m✓[22m[39m laoma: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 672[2mms[22m[39m
+     [33m[2m✓[22m[39m xiaoyun: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 560[2mms[22m[39m
+     [33m[2m✓[22m[39m laobai: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 765[2mms[22m[39m
+     [33m[2m✓[22m[39m yangayi: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 553[2mms[22m[39m
+     [33m[2m✓[22m[39m laozhou: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 978[2mms[22m[39m
+     [33m[2m✓[22m[39m nico: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1705[2mms[22m[39m
+     [33m[2m✓[22m[39m selin: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1562[2mms[22m[39m
+     [33m[2m✓[22m[39m fumiko: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1349[2mms[22m[39m
+     [33m[2m✓[22m[39m kazuo: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 819[2mms[22m[39m
+     [33m[2m✓[22m[39m ana: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 793[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m125 passed[39m[22m[90m (125)[39m
+[2m   Start at [22m 04:20:54
+[2m   Duration [22m 57.38s[2m (tests 90%, import 9%, transform 2%)[22m
+
