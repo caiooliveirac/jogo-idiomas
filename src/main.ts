@@ -31,6 +31,7 @@ import { bindStreetPointer } from './render/input.ts'
 import { createView } from './render/scene.ts'
 import { acoesHeroi } from './ui/acoes-heroi.ts'
 import { createHud, startScreen } from './ui/hud.ts'
+import { memoriaCidade, subtituloDaCidade } from './ui/cidade-compat.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
@@ -749,7 +750,8 @@ else {
     cityName: city.name,
     lang: city.lang,
     visits: saved.visitas,
-    friend: saved.lenaAmiga,
+    subtituloInicio: subtituloDaCidade(city),
+    hasMemory: memoriaCidade(city, saved),
     savedLevel: saved.level,
     completedTitles: summary.completedChallenges.map(c => c.titulo),
     nextTitle: summary.nextChallenge?.titulo,

@@ -22,6 +22,7 @@ import {
 } from '../core/storylets.ts'
 import type { Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
+import { desafioEventoAtividade, npcsAtividade, npcStatusAtividade, preservarEmNovaVisita } from './cidade-compat.ts'
 
 export type { ChallengeDef, ChoiceReason, CityProgress, DiscoveryProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
 export type { SavedCityInteriors }
@@ -256,25 +257,9 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   const s = g.state
   const chs = g.city.challenges ?? []
   const out: NpcChoiceStatus[] = []
-  if (g.city.lostItem) {
-    const done = s.flags.includes('devolvido') || s.completedStorylets.includes('lena-barco')
-    const ch = done && s.flags.includes('reencontro')
-      ? chs.find(c => c.id === 'corrida-baechle' && !isChallengeDone(c, s.flags)) ?? chs.find(c => c.contexto.npc === 'lena')
-      : chs.find(c => c.contexto.npc === 'lena')
-    const aff = s.npcMemory.lena?.affinity ?? (done || s.flags.includes('amiga') ? 1 : 0)
-    out.push({
-      npcId: 'lena',
-      name: g.city.speakers.lena ?? 'Lena',
-      role: 'Criança no Bächle',
-      summary: done ? 'Barquinho devolvido · corrida livre após a padaria' : 'Barquinho no Bächle perto da Fischbrunnen',
-      challengeId: ch?.id,
-      affinity: aff,
-      priceDelta: s.npcMemory.lena?.priceDelta ?? 0,
-      done,
-      available: true,
-      focused: s.activeNpcFocus === 'lena',
-    })
-  }
+  // Participantes de atividade que o pacote ainda não declara como NPC (compatibilidade até t2/#620).
+  const noPacote = new Set(g.city.npcs.map(n => n.id))
+  for (const st of npcsAtividade(g)) if (!noPacote.has(st.npcId)) out.push(st)
   for (const n of g.city.npcs) {
     // t4: morador conduzido por atividade (a Lena) já entrou acima pelo bloco legado.
     if (n.atividade && g.city.lostItem) continue
@@ -282,7 +267,7 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
     const p = npcProgress(s, g.city, n.id)
     if ((n.if || !n.node) && !p.available && !p.done) continue
     const ch = chs.find(c => c.contexto.npc === n.id)
-    out.push({
+    const base: NpcChoiceStatus = {
       npcId: n.id,
       name: p.name,
       role: p.role,
@@ -293,7 +278,9 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
       done: p.done,
       available: p.available || npcHasKnowledge(g, n.id),
       focused: s.activeNpcFocus === n.id,
-    })
+    }
+    const atividade = npcStatusAtividade(g, n.id)
+    out.push(atividade ? { ...base, ...atividade } : base)
   }
   return out
 }
@@ -332,7 +319,7 @@ export function captureMemory(
   for (const ch of g.city.challenges ?? []) {
     if (isChallengeDone(ch, g.state.flags)) continue
     const assists = [...(g.state.challengeAssists[ch.id] ?? [])]
-    if (active?.id === ch.id || ((g.state.boat === 'pego' || g.state.boat === 'fugindo') && ch.contexto.evento === 'barco_pego') ||
+    if (active?.id === ch.id || desafioEventoAtividade(g, ch) ||
         g.state.evidence.some(e => e.challengeId === ch.id && !e.ok)) assists.push('escolha-guiada')
     if (assists.length) challengeAssists[ch.id] = [...new Set(assists)]
   }
@@ -407,13 +394,16 @@ export function resetCityVisit(
   const key = cityId.trim().toLowerCase()
   const previous = next.progresso[key]
   const prevWorld = next.world?.[key]
-  const memoria = Object.values(world.cities).find(c => c.content.id === key)?.content.memoria ?? []
+  const content = Object.values(world.cities).find(c => c.content.id === key)?.content
+  const memoria = content?.memoria ?? []
+  // O que a cidade declara preservar entre visitas (desafios, prefixos de flags e de nós).
+  const preservar = preservarEmNovaVisita(content)
   const keepFlag = (f: string) => f.startsWith('pista:') || memoria.some(p => f.startsWith(p))
   const kept = [...new Set([
     ...sanitizeTheoFlags([
       ...(previous?.flags ?? []),
       ...(prevWorld?.flags ?? []),
-    ]).filter(f => f === 'theo' || f.startsWith('theo:')),
+    ]).filter(f => preservar.flags.some(p => f === p || f.startsWith(p + ':'))),
     ...(previous?.flags.filter(keepFlag) ?? []),
     ...(prevWorld?.flags.filter(keepFlag) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
@@ -421,7 +411,7 @@ export function resetCityVisit(
   ])]
   // O progresso das descobertas sobrevive à visita, logo suas evidências e
   // referências ao vocabulário também devem sobreviver (inclusive fonte aberta).
-  const preservedChallenges = new Set(['strasbourg-theo-bis', 'strasbourg-theo-musica', ...discoveriesCatalog.map(discoveryChallengeId)])
+  const preservedChallenges = new Set([...preservar.desafios, ...discoveriesCatalog.map(discoveryChallengeId)])
   if (kept.length || previous) {
     next.progresso[key] = sanitizeCityProgress({
       flags: kept,
@@ -432,13 +422,13 @@ export function resetCityVisit(
     })
     if (!hasCityProgressData(next.progresso[key])) delete next.progresso[key]
   }
-  const theoChallenges = new Set(['strasbourg-theo-bis', 'strasbourg-theo-musica'])
-  const onlyTheo = <T>(record: Record<string, T> | undefined) =>
-    Object.fromEntries(Object.entries(record ?? {}).filter(([id]) => theoChallenges.has(id)))
+  const desafiosPreservados = new Set(preservar.desafios)
+  const onlyPreservados = <T>(record: Record<string, T> | undefined) =>
+    Object.fromEntries(Object.entries(record ?? {}).filter(([id]) => desafiosPreservados.has(id)))
   if (next.world) {
     if (kept.length && prevWorld) {
-      const attemptedNodes = prevWorld.attemptedNodes?.filter(id => /^[^:]+:theo_/.test(id)) ?? []
-      const assists = onlyTheo(prevWorld.challengeAssists)
+      const attemptedNodes = prevWorld.attemptedNodes?.filter(id => preservar.nos.some(p => id.split(':')[1]?.startsWith(p))) ?? []
+      const assists = onlyPreservados(prevWorld.challengeAssists)
       next.world[key] = {
         flags: kept,
         // main: memória por morador e storylets concluídos atravessam a visita nova (só as flags do dia recomeçam)

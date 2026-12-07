@@ -32,6 +32,7 @@ import {
 import { dist, isBlocked } from '../core/map.ts'
 import { SAVE_VERSION } from '../core/pedagogia.ts'
 import { createMinimap } from './minimapa.ts'
+import { workClock } from './cidade-compat.ts'
 import { createHud, ROTULO_PERTO_M } from './hud.ts'
 import { stationPanel } from './trem.ts'
 import type { View } from '../render/scene.ts'
@@ -873,7 +874,7 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
       expect(travel).not.toHaveBeenCalled()
       hud.update(g, view)
       // dentro também: só o rótulo mais próximo (a até ROTULO_PERTO_M), e nunca um da rua
-      const dentro = interiorLabels(def, g.state.hugWork).map(l => l.text)
+      const dentro = interiorLabels(def, workClock(g)).map(l => l.text)
       expect(visible().length).toBeLessThanOrEqual(1)
       expect(visible().every(t => dentro.includes(t))).toBe(true)
       expect(get('#corrida').hidden).toBe(true)

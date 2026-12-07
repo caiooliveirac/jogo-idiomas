@@ -9,6 +9,7 @@ import { campainha, somBicicleta } from './som-bicicleta.ts'
 import type { View } from '../render/scene.ts'
 import { estilosAndar, gestosHeroi } from '../content/elenco.ts'
 import type { Gesto } from '../core/comportamento.ts'
+import { faseExploravel } from './cidade-compat.ts'
 
 const ESTILO = 'jogo-idiomas:estiloAndar'
 
@@ -28,7 +29,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
   try { ac.estiloAndar = Number(localStorage.getItem(ESTILO)) || 0 } catch { /* sem armazenamento */ }
   let correrToque = false
   let alvo: { x: number; z: number } | null = null, ultimoFreio = 0
-  const pode = (g: Game) => livre() && !g.state.interior && (g.state.phase === 'explorar' || g.state.phase === 'regata')
+  const pode = (g: Game) => livre() && !g.state.interior && faseExploravel(g.state.phase)
   const tentar = (g: Game, a: Acao, gesto?: Gesto) =>
     pode(g) && iniciarAcao(ac, a, g.state.t, gesto, view.duracaoGesto(gesto ?? (a === 'pular' ? 'pular' : 'rolar')))
   const trocarEstilo = () => {
@@ -179,7 +180,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
           if (!c) s.target = s.route.shift() ?? null
         }
         c ??= { acelerar: 0, frear: ac.pedal.v > 0 ? 0.15 : 0, virar: 0 }
-        if (s.phase !== 'explorar' && s.phase !== 'regata') c = { acelerar: 0, frear: 1, virar: 0 }
+        if (!faseExploravel(s.phase)) c = { acelerar: 0, frear: 1, virar: 0 }
         ultimoFreio = c.frear
         passoPedal(ac.pedal, c, dt, (d, dir) => {
           const p = s.player, np = moveToward(g.map, p, { x: p.x + dir.x * 10, z: p.z + dir.z * 10 }, d)
