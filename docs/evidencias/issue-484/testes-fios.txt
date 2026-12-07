@@ -1,0 +1,12 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  2 passed (2)
+      Tests  54 passed (54)
+   Start at  09:31:30
+   Duration  1.32s (import 45%, tests 32%, transform 21%, worker 1%)
+
