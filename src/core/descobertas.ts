@@ -669,7 +669,8 @@ export function discoveryPointPosition(
   map?: MapData,
 ): Vec {
   const base = resolveMapAnchor(point.at, point.mapAnchor, map)
-  if (!point.npcId || !city.npcs.some(n => n.id === point.npcId)) return base
+  // Só afasta o ponto quando o morador está colado nele (#21: o morador fica ao lado do ponto, não em cima).
+  if (!point.npcId || !city.npcs.some(n => n.id === point.npcId && dist(n.at, base) <= TALK_RADIUS + 0.7)) return base
   for (const radius of [3.6, 4.2, 5, 6]) {
     for (let i = 0; i < 8; i++) {
       const at = {

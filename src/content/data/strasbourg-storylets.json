@@ -48,8 +48,8 @@
       "id": "camille",
       "who": "camille",
       "at": {
-        "x": -21,
-        "z": 4
+        "x": -24.5,
+        "z": 5.5
       },
       "node": "camille_oi",
       "done": "camille",

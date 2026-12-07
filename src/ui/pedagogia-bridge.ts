@@ -444,8 +444,9 @@ export function resetCityVisit(
       const assists = onlyTheo(prevWorld.challengeAssists)
       next.world[key] = {
         flags: kept,
-        completedStorylets: prevWorld.completedStorylets.filter(id => id === 'theo-encontro'),
-        npcMemory: prevWorld.npcMemory.theo ? { theo: structuredClone(prevWorld.npcMemory.theo) } : {},
+        // main: memória por morador e storylets concluídos atravessam a visita nova (só as flags do dia recomeçam)
+        completedStorylets: [...prevWorld.completedStorylets],
+        npcMemory: structuredClone(prevWorld.npcMemory),
         ...(attemptedNodes.length ? { attemptedNodes } : {}),
         ...(Object.keys(assists).length ? { challengeAssists: assists } : {}),
       }
