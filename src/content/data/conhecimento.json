@@ -904,21 +904,21 @@
         "data": {
           "place": "Hauptbahnhof",
           "targetCity": "strasbourg",
-          "minutes": 80,
-          "priceCents": 1990
+          "minutes": 0,
+          "priceCents": 0
         },
         "text": {
           "A1": {
-            "target": "Der Hauptbahnhof ist im Westen beim Rathaus. Der Zug nach Strasbourg dauert 80 Minuten und kostet 19,90 Euro.",
-            "pt": "A Hauptbahnhof fica a oeste, perto do Rathaus. O trem para Strasbourg leva 80 minutos e custa 19,90 euros."
+            "target": "Der Hauptbahnhof ist im Westen beim Rathaus. Der Zug ist kostenlos und sofort: Du kannst nach Strasbourg, Kyoto, Kairo und Xi'an reisen.",
+            "pt": "A Hauptbahnhof fica a oeste, perto do Rathaus. O trem é gratuito e instantâneo: você pode ir para Strasbourg, Kyoto, Cairo e Xi'an."
           },
           "A2": {
-            "target": "Geh vom Münsterplatz nach Westen Richtung Rathaus zum Hauptbahnhof. Die Zugfahrt nach Strasbourg dauert 80 Minuten und das Ticket kostet 19,90 Euro.",
-            "pt": "Siga da Münsterplatz para oeste na direção do Rathaus até a Hauptbahnhof. A viagem de trem para Strasbourg dura 80 minutos e o bilhete custa 19,90 euros."
+            "target": "Geh vom Münsterplatz nach Westen Richtung Rathaus zum Hauptbahnhof. Von dort reist du kostenlos und sofort in jede Stadt: Strasbourg, Kyoto, Kairo oder Xi'an. Du brauchst kein Ticket und kein bestimmtes Sprachniveau.",
+            "pt": "Siga da Münsterplatz para oeste na direção do Rathaus até a Hauptbahnhof. De lá você viaja de graça e na hora para qualquer cidade: Strasbourg, Kyoto, Cairo ou Xi'an. Não precisa de bilhete nem de nível de idioma."
           },
           "B1": {
-            "target": "Der Hauptbahnhof liegt westlich des Platzes hinter dem Rathaus. Von dort fährt der Zug in 80 Minuten nach Strasbourg; die einfache Fahrkarte kostet 19,90 Euro.",
-            "pt": "A Hauptbahnhof fica a oeste da praça, depois do Rathaus. De lá o trem segue em 80 minutos até Strasbourg; o bilhete custa 19,90 euros."
+            "target": "Der Hauptbahnhof liegt westlich des Platzes hinter dem Rathaus. Alle Städte sind direkt miteinander verbunden: Die Fahrt ist gratis und dauert im Spiel keine Zeit — ganz ohne Ticket, Geld oder Sprachniveau.",
+            "pt": "A Hauptbahnhof fica a oeste da praça, depois do Rathaus. Todas as cidades estão ligadas diretamente: a viagem é gratuita e instantânea no tempo do jogo — sem bilhete, dinheiro ou nível de idioma."
           }
         }
       },
@@ -932,7 +932,7 @@
         "id": "viagem:freiburg-strasbourg-trem",
         "kind": "viagem",
         "title": "Trem Freiburg → Strasbourg",
-        "detail": "Saída pela Hauptbahnhof (oeste do Rathaus): 80 minutos de viagem, bilhete por € 19,90.",
+        "detail": "Saída pela Hauptbahnhof (oeste do Rathaus): viagem gratuita e instantânea para qualquer cidade — Strasbourg, Kyoto, Cairo ou Xi'an.",
         "place": "Gare",
         "targetCity": "strasbourg"
       }
@@ -1486,21 +1486,21 @@
           "place": "Gare",
           "npcId": "camille",
           "targetCity": "freiburg",
-          "minutes": 80,
-          "priceCents": 1990
+          "minutes": 0,
+          "priceCents": 0
         },
         "text": {
           "A1": {
-            "target": "La Gare est à l’ouest de la place. Camille aide les voyageurs. Le train pour Fribourg dure 80 minutes et coûte 19,90 euros.",
-            "pt": "A Gare fica a oeste da praça. Camille ajuda os viajantes. O trem para Freiburg leva 80 minutos e custa 19,90 euros."
+            "target": "La Gare est à l’ouest de la place. Camille aide les voyageurs. Le train est gratuit et immédiat : tu peux aller à Fribourg, Kyoto, Le Caire et Xi'an.",
+            "pt": "A Gare fica a oeste da praça. Camille ajuda os viajantes. O trem é gratuito e instantâneo: você pode ir a Freiburg, Kyoto, Cairo e Xi'an."
           },
           "A2": {
-            "target": "La Gare se trouve à l’ouest de la Place de la Cathédrale, où travaille Camille. Le train retour vers Fribourg met 80 minutes pour 19,90 euros.",
-            "pt": "A Gare fica a oeste da Place de la Cathédrale, onde trabalha Camille. O trem de volta para Freiburg leva 80 minutos por 19,90 euros."
+            "target": "La Gare se trouve à l’ouest de la Place de la Cathédrale, où travaille Camille. Le train retour vers Fribourg est gratuit et immédiat, comme tous les trajets vers Kyoto, Le Caire et Xi'an. Aucun billet n’est nécessaire.",
+            "pt": "A Gare fica a oeste da Place de la Cathédrale, onde trabalha Camille. O trem de volta para Freiburg é gratuito e instantâneo, como todas as viagens para Kyoto, Cairo e Xi'an. Nenhum bilhete é necessário."
           },
           "B1": {
-            "target": "Pour rentrer à Fribourg, rejoignez la Gare à l’ouest de la place et parlez à Camille : la liaison directe dure 80 minutes et le billet coûte 19,90 euros.",
-            "pt": "Para voltar a Freiburg, siga até a Gare a oeste da praça e fale com Camille: a ligação leva 80 minutos e o bilhete custa 19,90 euros."
+            "target": "Pour rentrer à Fribourg ou partir vers Kyoto, Le Caire ou Xi'an, rejoignez la Gare à l’ouest de la place et parlez à Camille : toutes les villes sont reliées, le voyage est gratuit et instantané, sans billet ni niveau de langue exigé.",
+            "pt": "Para voltar a Freiburg ou seguir para Kyoto, Cairo ou Xi'an, siga até a Gare a oeste da praça e fale com Camille: todas as cidades estão conectadas, a viagem é gratuita e instantânea, sem bilhete nem nível de idioma exigido."
           }
         }
       },
@@ -1514,7 +1514,7 @@
         "id": "viagem:strasbourg-freiburg-trem",
         "kind": "viagem",
         "title": "Trem de volta Strasbourg → Freiburg",
-        "detail": "Camille orienta na Gare (a oeste da praça): 80 minutos de trem de volta a Freiburg, € 19,90.",
+        "detail": "Camille orienta na Gare (a oeste da praça): volta gratuita e instantânea a Freiburg — todas as cidades estão conectadas.",
         "place": "Hauptbahnhof",
         "targetCity": "freiburg"
       }
