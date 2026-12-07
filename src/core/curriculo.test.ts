@@ -468,13 +468,14 @@ describe("mandarim na conversa livre de Xi'an (#461, #519)", () => {
 })
 
 import { FICHAS_CAIRO, PERCURSO_ARZ } from '../content/conversa/cairo.ts'
-describe('árabe egípcio na conversa livre do Cairo (#517)', () => {
-  const NOVOS = ['salma', 'nadia', 'karim']
-  it('versão arz-2026.12.2; objetos das 3 fichas novas viram itens arz.lex (fonte jogo-cairo, ordem 6001+, latim realista)', () => {
-    expect(CURRICULOS.arz.versao).toBe('arz-2026.12.2')
+describe('árabe egípcio na conversa livre do Cairo (#517/#544)', () => {
+  // #544: hasan e tarek ganham ficha; os objetos deles (8 lemas novos) viram itens arz.lex (ordem 6012+).
+  const NOVOS = ['salma', 'nadia', 'karim', 'hasan', 'tarek']
+  it('versão arz-2026.12.3; objetos das fichas viram itens arz.lex (fonte jogo-cairo, ordem 6001+, latim realista)', () => {
+    expect(CURRICULOS.arz.versao).toBe('arz-2026.12.3')
     expect(validarCurriculo(CURRICULOS.arz)).toEqual([])
     const lex = CURRICULOS.arz.itens.filter(i => i.id.startsWith('arz.lex.'))
-    expect(lex.length).toBe(11)
+    expect(lex.length).toBe(19)
     for (const f of NOVOS.map(id => FICHAS_CAIRO[id])) for (const o of f.objetos) {
       const it = itemCurriculo(`arz.lex.${o.orig}`)
       expect(it?.formas, `${f.id}: ${o.orig}`).toEqual([o.orig])
@@ -502,11 +503,12 @@ describe('árabe egípcio na conversa livre do Cairo (#517)', () => {
     const fontes = new Set(CURRICULOS.arz.fontes.map(x => x.id))
     expect(PERCURSO_ARZ.unidades.flatMap(u => u.fontes).filter(x => !fontes.has(x.fonte))).toEqual([])
     expect(PERCURSO_ARZ.unidades[0].id).toBe('arz-a1-01')
-    expect(PERCURSO_ARZ.unidades.length).toBe(7)
+    expect(PERCURSO_ARZ.unidades.length).toBe(11)
     for (const u of PERCURSO_ARZ.unidades.slice(1)) expect(u.alvos.filter(a => a.includes('.gram.')), u.id).toEqual([])
   })
   it('português não casa o léxico árabe novo (sem falso positivo por palavra normalizada)', () => {
-    for (const txt of ['a santa da igreja', 'o banco de dinheiro', 'quero um quilo de bananas', 'o celular quebrou', 'a tâmara é doce'])
+    for (const txt of ['a santa da igreja', 'o banco de dinheiro', 'quero um quilo de bananas', 'o celular quebrou', 'a tâmara é doce',
+      'a estação de trem', 'a rua velha', 'a bola de futebol', 'a mesquita grande', 'a farmácia da esquina', 'o remédio para o resfriado', 'a receita médica', 'a água fresca'])
       expect(acharItens('arz', CURRICULOS.arz.itens, txt).filter(id => id.startsWith('arz.lex.')), txt).toEqual([])
   })
 })

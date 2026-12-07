@@ -24,18 +24,18 @@ const bishweesh: Licao[] = [
   { secao: modulo(4, 1), can: [['perguntar-preco', 'fe', 'Perguntar o preço e falar de dinheiro', ['بكام', 'غالي', 'جنيه'], ['bikām', 'ġāli', 'ginēh'], true]] },
   { secao: modulo(4, 2), can: [['fazer-compras-no-mercado', 'fe', 'Comprar no supermercado (quantidade, embalagem)', ['عايز…', 'كيلو'], ['ʿāyiz…', 'kīlu'], true]],
     gram: [['aayiz', 'عايز / عايزة + nome ou verbo: querer', ['عايز', 'عايزة'], ['ʿāyiz', 'ʿayza']]] },
-  { secao: modulo(5, 1), can: [['perguntar-onde-fica', 'fe', 'Perguntar onde fica uma coisa', ['فين', '… فين'], ['fēn', '… fēn'], true]],
+  { secao: modulo(5, 1), can: [['perguntar-onde-fica', 'fe', 'Perguntar onde fica uma coisa', ['فين', '… فين'], ['fēn', '… fēn', 'fein', 'feen'], true]],
     gram: [['fen', 'فين: onde (no fim da frase)', ['فين'], ['fēn']], ['preposicoes-de-lugar', 'Preposições de lugar (جنب، قدام، ورا، فوق، تحت)', ['جنب', 'قدام', 'ورا', 'فوق', 'تحت'], ['gamb', 'ʾuddām', 'wara', 'fōʾ', 'taḥt']]] },
   { secao: modulo(5, 2), can: [['localizar-na-casa', 'fe', 'Dizer onde estão as coisas em casa ou no escritório', ['على الترابيزة', 'في الأوضة'], ['ʿala-ttarabēza', 'fi-l-ʾōḍa']]] },
-  { secao: modulo(6, 1), can: [['perguntar-caminho', 'fe', 'Perguntar e entender direções', ['أروح … إزاي', 'على طول', 'يمين', 'شمال'], ['arūḥ … izzāy', 'ʿala ṭūl', 'yimīn', 'šimāl'], true]],
+  { secao: modulo(6, 1), can: [['perguntar-caminho', 'fe', 'Perguntar e entender direções', ['أروح … إزاي', 'على طول', 'يمين', 'شمال'], ['arūḥ … izzāy', 'ʿala ṭūl', 'yimīn', 'šimāl', 'aruh izzay', 'ala tul', 'yimin', 'shimal'], true]],
     gram: [['imperativo', 'Imperativo para direções (امشي، خش، لف)', ['امشي', 'لف'], ['imši', 'liff']]] },
-  { secao: modulo(6, 2), can: [['perguntar-por-servicos', 'fe', 'Perguntar por lugares e serviços (banco, farmácia, correio)', ['فيه صيدلية هنا', 'البنك'], ['fī ṣaydaliyya hina', 'il-bank'], true]],
+  { secao: modulo(6, 2), can: [['perguntar-por-servicos', 'fe', 'Perguntar por lugares e serviços (banco, farmácia, correio)', ['فيه صيدلية هنا', 'البنك'], ['fī ṣaydaliyya hina', 'il-bank', 'fi saydaliyya hina', 'il bank'], true]],
     gram: [['fih', 'فيه / مفيش: há, não há', ['فيه', 'مفيش'], ['fī', 'mafīš']]] },
   { secao: modulo(7, 1), can: [['falar-de-habitos', 'fe', 'Falar de hábitos e rotina', ['كل يوم', 'باصحى', 'بشرب'], ['kull yōm', 'baṣḥa', 'bašrab']]],
     gram: [['bi-presente', 'بـ + presente: hábito e ação em curso', ['ب'], ['bi-']]] },
   { secao: modulo(7, 2), can: [['contar-o-dia', 'fe', 'Contar o programa do dia'],],
     gram: [['negacao-ma-sh', 'Negação ما…ش do verbo (مابشربش)', ['ما', 'ش'], ['ma-', '-š']]] },
-  { secao: modulo(8, 1), can: [['falar-do-trabalho', 'fe', 'Perguntar e dizer a profissão', ['بتشتغل إيه', 'أنا دكتور'], ['bitištaġal ʾē', 'ana doktōr']]] },
+  { secao: modulo(8, 1), can: [['falar-do-trabalho', 'fe', 'Perguntar e dizer a profissão', ['بتشتغل إيه', 'أنا دكتور'], ['bitištaġal ʾē', 'ana doktōr', 'bitishtagal eh', 'ana doktor']]] },
   { secao: modulo(8, 2), can: [['visitar-e-convidar', 'fe', 'Fazer e receber visitas e convites', ['اتفضل', 'نورت'], ['itfaḍḍal', 'nawwart']]] },
   { secao: modulo(9, 1), can: [['oferecer-e-aceitar', 'fe', 'Oferecer, convidar, aceitar desculpas e sugerir presente', ['تشرب إيه', 'مفيش مشكلة'], ['tišrab ʾē', 'mafīš muškila']]] },
   { secao: modulo(9, 2), can: [['falar-de-gostos', 'fe', 'Dar presentes e dizer do que gosta ou não', ['بحب…', 'مابحبش…'], ['baḥibb…', 'mabaḥibbiš…']]] },
@@ -91,11 +91,22 @@ const lexCairo: [string, string[], string, number, string][] = [
   ['تليفون', ['tilifōn', 'tilifon'], 'celular', 9, 'conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda'],
   ['ساعة', ['sāʿa', 'saa3a'], 'relógio, hora', 10, 'conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda'],
   ['سبيل', ['sabīl', 'sabil'], 'sabil (fonte pública de água)', 11, 'conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda'],
+  // #544: objetos à vista do Ḥasan (estação, rua, bola, mesquita) e do Dr. Tarek (farmácia, remédio, receita, água).
+  // A transliteração latina realista (mahatta, shari3, kora, game3, saydaliyya, dawa, roshitta, mayya) casa por
+  // palavra inteira; variantes que normalizariam para palavra portuguesa ficam de fora (sem falso positivo).
+  ['محطة', ['maḥaṭṭa', 'mahatta'], 'estação', 12, 'conversa livre · calçada da ahwa com o Ḥasan, perto da estação'],
+  ['شارع', ['šāriʿ', 'shari3', 'shari'], 'rua', 13, 'conversa livre · calçada da ahwa com o Ḥasan, perto da estação'],
+  ['كورة', ['kōra', 'kora', 'koora'], 'bola (futebol)', 14, 'conversa livre · calçada da ahwa com o Ḥasan, perto da estação'],
+  ['جامع', ['gāmiʿ', 'game3', 'gami'], 'mesquita', 15, 'conversa livre · calçada da ahwa com o Ḥasan, perto da estação'],
+  ['صيدلية', ['ṣaydaliyya', 'saydaliyya', 'saydaliya'], 'farmácia', 16, 'conversa livre · farmácia do Dr. Tarek na calçada leste'],
+  ['دوا', ['dawa'], 'remédio', 17, 'conversa livre · farmácia do Dr. Tarek na calçada leste'],
+  ['روشتة', ['rōšitta', 'roshitta', 'roshetta'], 'receita', 18, 'conversa livre · farmácia do Dr. Tarek na calçada leste'],
+  ['مية', ['mayya', 'maiya'], 'água', 19, 'conversa livre · farmácia do Dr. Tarek na calçada leste'],
 ]
 
 export const curriculoArz: CurriculoIdioma = {
   lang: 'arz',
-  versao: 'arz-2026.12.2',
+  versao: 'arz-2026.12.3',
   cidade: 'cairo',
   fontes: [
     { id: 'kallimni-bishweesh', obra: "Kallimni 'Arabi Bishweesh: A Beginners' Course in Spoken Egyptian Arabic 1 (Samia Louis)", edicao: 'ISBN 978-977-416-220-6, fev. 2011 (página da editora)', editora: 'The American University in Cairo Press', ano: 2011, url: 'https://aucpress.com/9789774162206/kallimni-arabi-bishweesh/', papel: 'progressão do egípcio falado: 10 módulos × 2 tópicos; série segue para Kallimni ʿArabi e níveis acima' },
