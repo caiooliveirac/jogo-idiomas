@@ -1,6 +1,6 @@
 // Interface HTML por cima do canvas (T-03 + issues #3, #4, #7, #25 e #28). Português na UI, idioma alvo no conteúdo.
 import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
-import type { Game } from '../core/game.ts'
+import { npcPos, type Game } from '../core/game.ts'
 import {
   CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose,
   glossAgora, grab, hint, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
@@ -921,7 +921,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
         for (const n of g.city.npcs.filter(x => x.node)) {
           const t = g.city.speakers[n.who] ?? n.id
-          candidatos.push([t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, n.at, 2.3, true])
+          candidatos.push([t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, npcPos(g, n.id), 2.3, true])
         }
         if (g.city.lostItem) {
           const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
