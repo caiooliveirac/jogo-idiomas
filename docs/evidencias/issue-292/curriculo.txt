@@ -4,7 +4,7 @@
 
 
 ja ja-2026.12.2: 341 itens
-  irodori-a1            178 itens · ouve e diz 64 · só ouve 31 · falta 57 · sem forma 26
+  irodori-a1            178 itens · ouve e diz 65 · só ouve 30 · falta 57 · sem forma 26
   irodori-a2-1          148 itens · ouve e diz 12 · só ouve 15 · falta 82 · sem forma 39
   jlpt-n5                 2 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 2
   jlpt-2026-2             2 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 2

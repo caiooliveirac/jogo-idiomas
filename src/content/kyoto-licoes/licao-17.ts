@@ -40,7 +40,7 @@ function dialogo(level: Level): Dialog {
     sato_post: {
       curriculo: [curriculo[1], curriculo[2], curriculo[7], curriculo[8], curriculo[9]],
       lines: [
-        l(['わたしの写真を見てください。', 'わたしの写真と話を見てください。', 'わたしが昨日書いた話です。写真も見てください。'], 'Watashi no shashin o mite kudasai.', ['Veja a minha foto.', 'Veja a minha foto e o meu texto.', 'É o texto que escrevi ontem. Veja a foto também.']),
+        l(['わたしの写真を見てください。', 'わたしの写真と話を見てください。', 'わたしが書いた話です。写真も見てください。'], 'Watashi no shashin o mite kudasai.', ['Veja a minha foto.', 'Veja a minha foto e o meu texto.', 'É um texto que eu escrevi. Veja a foto também.']),
         l('お寺とおちゃの写真です。', 'Otera to ocha no shashin desu.', 'Na foto: o templo e um chá.'),
         l('「昨日は休みでした。', 'Kinō wa yasumi deshita.', '“Ontem foi minha folga.'),
         l(['お寺に行きました。', '朝、お寺に行きました。', '朝早く、お寺に行きました。'], 'Otera ni ikimashita.', ['Fui ao templo.', 'De manhã, fui ao templo.', 'Bem cedo, fui ao templo.']),
@@ -48,7 +48,7 @@ function dialogo(level: Level): Dialog {
         l(['雨じゃなかったです。', '雨じゃなかったです。いい天気でした。', '雨じゃなかったです。いい天気でしたよ。'], 'Ame ja nakatta desu.', ['Não choveu.', 'Não choveu. O tempo estava bom.', 'Não choveu. O tempo estava ótimo.']),
         l(['おちゃは高くなかったです。', 'おちゃは高くなかったです。', 'それに、おちゃは高くなかったです。'], 'Ocha wa takaku nakatta desu.', ['O chá não era caro.', 'O chá não era caro.', 'E o chá não era caro.']),
         l(['おちゃはおいしかったです。」', 'おちゃはおいしかったです。」', 'おちゃもおいしかったです。」'], 'Ocha wa oishikatta desu.', ['O chá estava delicioso.”', 'O chá estava delicioso.”', 'O chá também estava delicioso.”']),
-        l(['おちゃはどうでしたか。', 'わたしのおちゃは、どうでしたか。', 'さて、わたしのおちゃはどうでしたか。'], 'Ocha wa dō deshita ka.', ['Como estava o chá?', 'Como estava o meu chá?', 'Então, como estava o meu chá?']),
+        l(['おちゃはどうでしたか。', 'おちゃは、どうでしたか。', 'さて、おちゃはどうでしたか。'], 'Ocha wa dō deshita ka.', ['Como estava o chá?', 'E o chá, como estava?', 'Então, como estava o chá?']),
       ],
       choices: [
         { de: 'おいしかったです。', pt: 'Estava delicioso.', ok: true, producoes: ['おちゃはおいしかったです。', 'おちゃはとてもおいしかったです。', 'おいしかったです。高くなかったです。'], next: 'sato_ame' },
@@ -74,7 +74,7 @@ function dialogo(level: Level): Dialog {
         l(['ここを見てください。', '料金はここです。', '料金はここに書いてあります。'], 'Koko o mite kudasai.', ['Olhe aqui.', 'O preço está aqui.', 'O preço está escrito aqui.']),
         l(['大人：百円。', '料金：大人　百円。', '料金：大人　百円。'], 'Otona: hyaku en.', 'Adulto: 100 ienes.'),
         l('子ども：無料。', 'Kodomo: muryō.', 'Criança: grátis.'),
-        l(['いくらですか。', 'あなたはいくらですか。', 'さて、あなたはいくらでしょう？'], 'Ikura desu ka.', ['Quanto é?', 'Quanto você paga?', 'Então, quanto você paga?']),
+        l(['いくらですか。', 'あなたの料金はいくらですか。', 'さて、あなたの料金はいくらでしょう？'], 'Ikura desu ka.', ['Quanto é?', 'Quanto você paga?', 'Então, quanto você paga?']),
       ],
       choices: [
         { de: '大人は百円ですね。', pt: 'Adulto paga 100 ienes, certo?', ok: true, producoes: ['大人の料金は百円です。', '子どもは無料ですが、大人は百円です。', '百円です。'], next: 'sato_mensagem', reply: [l(['はい、百円です。どうぞ。', 'はい、大人は百円です。どうぞ。', 'そうです、大人は百円です。どうぞ、中へ。'], 'Hai, hyaku en desu. Dōzo.', ['Isso, 100 ienes. Pode entrar.', 'Isso, adulto paga 100 ienes. Pode entrar.', 'Isso, adulto paga 100 ienes. Pode entrar.'])] },

@@ -24,7 +24,7 @@ function dialogo(level: Level): Dialog {
       curriculo: [curriculo[0], curriculo[1], curriculo[4], curriculo[5]],
       lines: [
         l(['こんにちは、ゆきです。', 'こんにちは、ゆきです。', 'あ、こんにちは。ゆきです。'], 'Konnichiwa, Yuki desu.', 'Olá, sou a Yuki.'),
-        l(['お寺の話、ありがとう！', 'お寺のメッセージ、ありがとう！', 'お寺のメッセージ、ありがとう！楽しかったですね。'], 'Otera no hanashi, arigatō!', ['Obrigada pela mensagem do templo!', 'Obrigada pela mensagem do templo!', 'Obrigada pela mensagem do templo! Foi divertido, né?'], 'sato:mensagem'),
+        l(['お寺の話、ありがとう！', 'お寺のメッセージ、ありがとう！', 'お寺のメッセージ、ありがとう！楽しそうでしたね。'], 'Otera no hanashi, arigatō!', ['Obrigada pela mensagem do templo!', 'Obrigada pela mensagem do templo!', 'Obrigada pela mensagem do templo! Parece que foi divertido.'], 'sato:mensagem'),
         l(['お寺は好きですか。', 'お寺は好きですか。わたしは大好きです。', 'お寺、好きですか。わたしは大好きなんです。'], 'Otera wa suki desu ka.', ['Você gosta de templos?', 'Você gosta de templos? Eu adoro.', 'Gosta de templos? Eu adoro.'], '!sato:mensagem'),
         l(['メイさんに会いましたね。', 'メイさんに会いましたね。', 'メイさんにもう会いましたね。'], 'Mei-san ni aimashita ne.', ['Você conheceu a Mei, né?', 'Você conheceu a Mei, né?', 'Você já conheceu a Mei, né?'], 'mei:oi'),
         l(['メイさんはあそこです。', 'メイさんはお寺にいます。', 'メイさんなら、お寺にいますよ。'], 'Mei-san wa asoko desu.', ['A Mei está ali.', 'A Mei está no templo.', 'A Mei? Está no templo.'], '!mei:oi'),
@@ -72,8 +72,8 @@ function dialogo(level: Level): Dialog {
         l(['いっしょに行きますか。', 'いっしょに行きませんか。', 'よかったら、いっしょに行きませんか。'], 'Issho ni ikimasu ka.', ['Vamos juntos?', 'Não quer ir junto?', 'Se quiser, vamos juntos?']),
       ],
       choices: [
-        { de: 'はい、行きたいです！あと、温泉に入りたいです。', pt: 'Sim, quero ir! E também quero entrar na fonte.', ok: true, producoes: ['はい、いっしょに行きたいです。', 'はい、温泉へ行きます。あと、だんごを食べたいです。', '行きたいです。それに、友だちに会いたいです。'], set: ['yuki:onsen'], next: 'yuki_post' },
-        { de: 'すみません、来週は予定があります。でも、どこかへ行きたいです。', pt: 'Desculpe, semana que vem tenho compromisso. Mas quero ir a algum lugar.', ok: true, producoes: ['すみません、来週は予定があります。', '来週はだめです。でも、どこかへ行きたいです。'], next: 'yuki_post' },
+        { de: 'はい、行きたいです！あと、おちゃも飲みたいです。', pt: 'Sim, quero ir! E também quero tomar chá.', ok: true, producoes: ['はい、いっしょに行きたいです。', 'はい、温泉へ行きます。あと、だんごを食べたいです。', '行きたいです。それに、友だちに会いたいです。'], set: ['yuki:onsen'], next: 'yuki_post' },
+        { de: 'すみません、その日は予定があります。でも、どこかへ行きたいです。', pt: 'Desculpe, nesse dia tenho compromisso. Mas quero ir a algum lugar.', ok: true, producoes: ['すみません、その日は予定があります。', 'すみません、来週は予定があります。', '来週はだめです。でも、どこかへ行きたいです。'], next: 'yuki_post' },
         { de: '温泉へ行きました。', pt: 'Fui à fonte termal.', ok: false, reply: [
           l(['今度の話です。', '今度の休みの話ですよ。', 'これは来週の予定ですよ。'], 'Kondo no hanashi desu.', ['É sobre a próxima folga.', 'É sobre a próxima folga.', 'É plano para semana que vem.']),
           l(['温泉へ行きたいですか。', 'いっしょに温泉へ行きたいですか。', 'いっしょに温泉へ行きたいですか。'], 'Onsen e ikitai desu ka.', ['Quer ir à fonte termal?', 'Quer ir comigo à fonte?', 'Quer ir comigo à fonte?']),
