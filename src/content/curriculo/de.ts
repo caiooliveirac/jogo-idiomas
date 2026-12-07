@@ -59,7 +59,7 @@ const a1: Licao[] = [
     ['adjetivo-com-sein', 'Predicado com sein + adjetivo (descrever qualidades)', ['ist richtig', 'ist kaputt', 'ist sehr alt', 'Du bist schnell', 'ist voll', 'ist kalt', 'ist weit', 'ist schlimm', 'ist berühmt']],
   ] },
   { secao: 'Kapitel 4 (Guten Appetit!)', can: [
-    ['fazer-compras-de-alimentos', 'fe', 'Fazer compras na padaria ou no mercado e perguntar o preço', ['Eine Brezel, bitte', 'Einen Nusszopf, bitte', 'Zwei Äpfel, bitte', 'Zwei Birnen, bitte', 'Ein Stück', 'eine Tüte, bitte', 'Was kostet', 'Ein Euro', 'Billiger, bitte'], undefined, true],
+    ['fazer-compras-de-alimentos', 'fe', 'Fazer compras na padaria ou no mercado e perguntar o preço', ['Eine Brezel, bitte', 'kleine Brezel, bitte', 'Einen Nusszopf, bitte', 'Zwei Äpfel, bitte', 'Zwei Birnen, bitte', 'Ein Stück', 'eine Tüte, bitte', 'Was kostet', 'Ein Euro', 'Billiger, bitte'], undefined, true],
     ['pedir-comida-e-bebida', 'fe', 'Pedir comida e bebida em café, padaria ou restaurante', ['Was möchten Sie', 'Ich möchte', 'hätte gern', 'Einen Saft, bitte', 'Einen Kaffee', 'Zwei Kaffee', 'Einen Tee', 'einen Kuchen', 'Mit Milch', 'Ohne Milch'], undefined, true],
     ['falar-de-preferencias-alimentares', 'fe', 'Dizer de que comidas e bebidas gosta ou não gosta', ['Ich liebe Äpfel', 'Ich liebe Bergkäse', 'Ich möchte etwas essen', 'ganz frisch', 'Nur probieren'], undefined, true],
     ['conversar-a-mesa', 'fe', 'Reagir à mesa, oferecer e agradecer por comida ou bebida', ['Guten Appetit', 'Prost', 'Danke schön', 'Ja, bitte', 'Nein, danke'], undefined, true],
@@ -181,7 +181,7 @@ const a2: Licao[] = [
     ['comprar-bilhete-e-tratar-viagem', 'fe', 'Tirar dúvidas sobre passagens, horários e viagens de trem', ['Wann fährt', 'eine Fahrkarte', 'nach Straßburg', 'am Bahnhof'], undefined, true],
     ['falar-de-planos-profissionais', 'few', 'Falar de planos de trabalho, encomendas e atividades profissionais', ['Ich suche eine Werkstatt', 'Ich brauche eine Kiste', 'hat viel Kaffee verkauft']],
   ], gram: [
-    ['adjetivo-apos-artigo-indefinido', 'Declinação do adjetivo após artigo indefinido (eine kleine Brezel, ein eigenes Boot)', ['Eine kleine Brezel für Kinder', 'eine alte Form', 'ein eigenes Boot', 'ein neues']],
+    ['adjetivo-apos-artigo-indefinido', 'Declinação do adjetivo após artigo indefinido (eine kleine Brezel, ein eigenes Boot)', ['Eine kleine Brezel für Kinder', 'eine kleine Brezel', 'eine alte Form', 'meine alte Form', 'ein eigenes Boot', 'ein neues']],
     ['verbo-werden', 'Verbo werden para mudança de estado ou futuro simples', ['alles wird weiß', 'ich werde', 'es wird kalt']],
   ] },
   { secao: 'Kapitel 7 (Ganz schön mobil)', can: [
@@ -230,13 +230,13 @@ const a2: Licao[] = [
 
 export const curriculoDe: CurriculoIdioma = {
   lang: 'de',
-  versao: 'de-2026.12.1',
+  versao: 'de-2026.12.2',
   cidade: 'freiburg',
   fontes: [
     {
       id: 'netzwerk-neu-a1',
       obra: 'Netzwerk neu A1 (Kursbuch; Stefanie Dengler, Paul Rusch, Helen Schmitz, Tanja Sieber)',
-      edicao: '1. Auflage, ISBN 978-3-12-607156-7 (Teilbände A1.1 ISBN 978-3-12-607154-3 e A1.2 ISBN 978-3-12-607155-0); sumário dos 12 capítulos conferido via DNB (d-nb.info/1186401486/04 e d-nb.info/1183131631/04)',
+      edicao: '1. Auflage, ISBN 978-3-12-607156-7 (registro DNB 1186401486: Stuttgart, Ernst Klett Sprachen, [2019]). Sumário: Kapitel 1–6 conferidos em d-nb.info/1186401486/04 (Kursbuch A1, o PDF do DNB só traz até o Kapitel 6) e Kapitel 7–12 em d-nb.info/1183131631/04 (Teilband A1.2, Kurs- und Übungsbuch, ISBN 978-3-12-607155-0). ISBN do Teilband A1.1 (978-3-12-607154-3) não conferido no DNB',
       editora: 'Ernst Klett Sprachen, Stuttgart',
       ano: 2019,
       url: 'https://www.klett-sprachen.de/netzwerk-neu-a1/t-1/9783126071567',
@@ -245,7 +245,7 @@ export const curriculoDe: CurriculoIdioma = {
     {
       id: 'netzwerk-neu-a2',
       obra: 'Netzwerk neu A2 (Kursbuch; Stefanie Dengler, Paul Rusch, Helen Schmitz, Tanja Sieber)',
-      edicao: '1. Auflage, ISBN 978-3-12-607164-2; sumário dos 12 capítulos conferido via DNB (d-nb.info/1207098051/04)',
+      edicao: '1. Auflage, ISBN 978-3-12-607164-2 (registro DNB 1207098051: Stuttgart, Ernst Klett Sprachen, [2020]); sumário dos 12 capítulos conferido em d-nb.info/1207098051/04',
       editora: 'Ernst Klett Sprachen, Stuttgart',
       ano: 2020,
       url: 'https://www.klett-sprachen.de/netzwerk-neu-a2/t-1/9783126071642',
@@ -254,7 +254,7 @@ export const curriculoDe: CurriculoIdioma = {
     {
       id: 'goethe-a1-wl',
       obra: 'Goethe-Zertifikat A1: Start Deutsch 1 (Wortliste; extrato de Prüfungsziele, Testbeschreibung)',
-      edicao: 'VS_02_280312 (extrato da publicação original Goethe-Institut / telc de 2004; ~650 palavras e 13 grupos temáticos)',
+      edicao: 'VS_02_280312 (PDF de 2012; extrato da publicação de 2004 do Goethe-Institut com a WBT, hoje telc GmbH; ~650 palavras e 13 grupos de palavras)',
       editora: 'Goethe-Institut e.V.',
       ano: 2012,
       url: 'https://www.goethe.de/pro/relaunch/prf/sr/A1_SD1_Wortliste_02.pdf',
@@ -271,10 +271,10 @@ export const curriculoDe: CurriculoIdioma = {
     },
     {
       id: 'goethe-a2-wl',
-      obra: 'Goethe-Zertifikat A2 (Wortliste; extrato de Prüfungsziele, Testbeschreibung, Hueber 2015)',
-      edicao: 'A2_Wortliste_04 (München, 05/05/2026; ~1300 unidades lexicais)',
+      obra: 'Goethe-Zertifikat A2 (Wortliste; extrato de Goethe-Zertifikat A2: Prüfungsziele, Testbeschreibung, Ismaning: Hueber, ISBN 978-3-19-051868-5)',
+      edicao: '1. Auflage © 2016 (impressum do PDF); arquivo A2_Wortliste_04_050526, revisão do PDF de 05/05/2026 segundo os metadados; ano da Prüfungsziele pela Hueber não impresso no PDF, não confirmado',
       editora: 'Goethe-Institut e.V.',
-      ano: 2026,
+      ano: 2016,
       url: 'https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf',
       papel: 'referência oficial de vocabulário A2 (~1300 unidades lexicais)',
     },
