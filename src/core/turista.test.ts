@@ -33,7 +33,13 @@ describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    expect(resultados).toHaveLength(66) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + Haruto (Kyoto) + 3 moradores de Kyoto × 3 níveis
+    // As lições de Kyoto registram moradores em paralelo; a varredura deve cobrir todos,
+    // sem exigir atualização concorrente de um número fixo a cada novo morador.
+    const encontros = Object.values(world.cities).flatMap(({ content }) => [
+      ...(content.lostItem ? ['lena'] : []),
+      ...content.npcs.filter(n => n.node).map(n => n.id),
+    ])
+    expect(resultados).toHaveLength(encontros.length * LEVELS.length)
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
