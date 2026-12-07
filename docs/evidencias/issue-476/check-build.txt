@@ -1,0 +1,9 @@
+# npm run check — exit 0
+ Test Files  121 passed (121)
+      Tests  1591 passed (1591)
+matriz do currículo em dia
+
+# npm run build — exit 0
+[32m✓ built in 1.23s[39m
+dist-server/conversa.mjs             1,515.60 kB │ gzip: 328.11 kB
+[32m✓ built in 182ms[39m

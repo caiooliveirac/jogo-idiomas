@@ -223,7 +223,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `de.lex.Buch` livro | A1 | jogo-freiburg · conversa livre · Stadtarchiv do Dr. Lenz | — | freiburg/jonas_mosaik, freiburg/jonas_mosaik2, freiburg/lenz_ohne +5 | — | ouve e diz |
 | `de.lex.Schild` placa | A1 | jogo-freiburg · conversa livre · Stadtarchiv do Dr. Lenz | — | freiburg/hug_prova, freiburg/jonas_kroko, freiburg/joris_oi +12 | — | ouve e diz |
 
-## ja · versão ja-2026.12.2 · cidade: kyoto
+## ja · versão ja-2026.12.3 · cidade: kyoto
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
@@ -231,7 +231,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `irodori-a2-1` | 148 | 24 | 24 | 61 | 39 |
 | `jlpt-n5` | 2 | 0 | 0 | 0 | 2 |
 | `jlpt-2026-2` | 2 | 0 | 0 | 0 | 2 |
-| `jogo-kyoto` | 13 | 8 | 4 | 1 | 0 |
+| `jogo-kyoto` | 24 | 16 | 5 | 3 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -285,7 +285,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.licao.irodori-a2-1-18` irodori-a2-1 · Lesson 18 | A2 | 10 | 2 | — |
 | `ja.licao.jlpt-n5-00` jlpt-n5 · 認定の目安 · 聞く | A1 | 2 | 0 | — |
 | `ja.licao.jlpt-2026-2-05` jlpt-2026-2 · N5 試験科目と時間 | A1 | 1 | 0 | — |
-| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 13 | 12 | kyoto/haruto_oi, kyoto/tanaka_oi, kyoto/haruto_oficina |
+| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 24 | 21 | kyoto/haruto_oi, kyoto/tanaka_oi, kyoto/haruto_oficina |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
@@ -633,6 +633,17 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.曜日` dia da semana | A1 | irodori-a1 · Lesson 9 · escrita | — | kyoto/kosei_neru, kyoto/kosei_oi, kyoto/kosei_quadro +3 | — | ouve e diz |
 | `ja.lex.時` hora, horas | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/aoi_hobby, kyoto/kosei_agenda, kyoto/kosei_neru +9 ≈ | — | ouve e diz |
 | `ja.lex.枚` contador de coisas finas (folhas) | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/lexicon, kyoto/ren_lista ≈ | — | ouve e diz |
+| `ja.lex.さかな` peixe | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/daiki_menu, kyoto/fumiko_asagohan, kyoto/fumiko_gostos | — | ouve e diz |
+| `ja.lex.ごはん` arroz | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/fumiko_asagohan +2 | — | ouve e diz |
+| `ja.lex.わさび` wasabi | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/fumiko_gostos | — | ouve e diz |
+| `ja.lex.朝ご飯` café da manhã | A1 | jogo-kyoto · conversa livre · objetos da Fumiko e do Kōsei | — | kyoto/fumiko_asagohan | — | ouve e diz |
+| `ja.lex.まちや` casa antiga de madeira | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | — | — | falta |
+| `ja.lex.部屋` quarto | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | kyoto/kazuo_heya | — | ouve e diz |
+| `ja.lex.つくえ` escrivaninha | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | kyoto/kazuo_heya | — | ouve e diz |
+| `ja.lex.トイレ` banheiro | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | kyoto/kazuo_heya | — | ouve e diz |
+| `ja.lex.掲示板` quadro de avisos | A1 | jogo-kyoto · conversa livre · objetos do Kōsei | — | — | — | falta |
+| `ja.lex.そうじ` limpeza | A1 | jogo-kyoto · conversa livre · objetos do Kōsei | — | kyoto/haruto_oficina, kyoto/kosei_agenda, kyoto/kosei_quadro +3 | — | só ouve |
+| `ja.lex.予定` escala da limpeza | A1 | jogo-kyoto · conversa livre · objetos do Kōsei | — | kyoto/kosei_quadro, kyoto/mika_plano, kyoto/mika_volta +1 | — | ouve e diz |
 
 ## zh · versão zh-2026.12.1 · cidade: xian
 
