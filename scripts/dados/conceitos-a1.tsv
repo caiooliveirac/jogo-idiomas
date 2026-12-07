@@ -1,0 +1,611 @@
+# Esqueleto A1 comum a todos os idiomas (conceito TAB glosa PT TAB forma alemã de referência). Derivado da curadoria
+# alemã (07/12/2026) sem o que só existe em alemão (artigos, doch, man, Brezel, verbos de posição). Cada idioma
+# preenche scripts/dados/a1/<lang>.txt: uma linha por conceito, na mesma ordem; "-" = não se aplica; "|" = alternativas aceitas.
+and	e	und
+or	ou	oder
+but	mas	aber
+not	não	nicht
+no_none	nenhum	kein
+no	não	nein
+yes	sim	ja
+I	eu	ich
+you	você (informal)	du
+he	ele	er
+she_they	ela; eles; Sie: o senhor, a senhora	sie
+it	ele, ela (neutro)	es
+we	nós	wir
+you_plural	vocês	ihr
+my	meu	mein
+your	teu	dein
+to_be	ser, estar	sein
+to_have	ter	haben
+to_become	ficar, tornar-se	werden
+can	poder, saber fazer	können
+must	precisar, ter de	müssen
+to_want	querer	wollen
+would_like	gostaria	möchten
+to_like	gostar	mögen
+may	poder (ter permissão)	dürfen
+should	dever	sollen
+in	em, dentro	in
+on	sobre, em cima	auf
+out_of	de (origem), para fora	aus
+with	com	mit
+after	para; depois de	nach
+from_of	de	von
+to	para, a; demais	zu
+for	para, por	für
+without	sem	ohne
+until	até	bis
+since	desde, há	seit
+before_in_front	antes de; em frente	vor
+behind	atrás	hinter
+next_to	ao lado de	neben
+over_about	sobre, acima	über
+under	embaixo de	unter
+between	entre	zwischen
+opposite	em frente	gegenüber
+who	quem	wer
+what	o quê	was
+where	onde	wo
+where_from	de onde	woher
+where_to	para onde	wohin
+how	como	wie
+when_question	quando	wann
+why	por quê	warum
+which	qual	welcher
+because	porque	weil
+if_when	se, quando	wenn
+that_conj	que	dass
+for_because	pois	denn
+also	também	auch
+only	só	nur
+still	ainda	noch
+already	já	schon
+very	muito	sehr
+much	muito	viel
+little_few	pouco	wenig
+more	mais	mehr
+whole_quite	inteiro; bem	ganz
+here	aqui	hier
+there	aí, lá	da
+now	agora	jetzt
+today	hoje	heute
+tomorrow	amanhã (der Morgen: a manhã)	morgen
+yesterday	ontem	gestern
+always	sempre	immer
+often	frequentemente	oft
+sometimes	às vezes	manchmal
+never	nunca	nie
+soon	logo	bald
+later	mais tarde	später
+right_away	já, daqui a pouco; igual	gleich
+then	então, depois	dann
+first_adv	primeiro	zuerst
+together	juntos	zusammen
+alone	sozinho	allein
+gladly	com gosto	gern
+maybe	talvez	vielleicht
+unfortunately	infelizmente	leider
+of_course	claro	natürlich
+really	realmente	wirklich
+exactly	exatamente	genau
+again	de novo	wieder
+something	algo, um pouco	etwas
+nothing	nada	nichts
+everything	tudo	alles
+all_everyone	todos	alle
+every	cada	jeder
+left	à esquerda	links
+right	à direita	rechts
+straight_ahead	em frente	geradeaus
+above	em cima	oben
+below	embaixo	unten
+outside	lá fora	draußen
+inside	lá dentro	drinnen
+next_door	ao lado	nebenan
+back	de volta	zurück
+please	por favor	bitte
+thanks	obrigado	danke
+hello	olá	hallo
+bye	tchau	tschüss
+excuse_me	desculpe, com licença	Entschuldigung
+okay	ok	okay
+zero	zero	null
+one	um (número)	eins
+two	dois	zwei
+three	três	drei
+four	quatro	vier
+five	cinco	fünf
+six	seis	sechs
+seven	sete	sieben
+eight	oito	acht
+nine	nove	neun
+ten	dez	zehn
+eleven	onze	elf
+twelve	doze	zwölf
+twenty	vinte	zwanzig
+thirty	trinta	dreißig
+hundred	cem	hundert
+thousand	mil	tausend
+first	primeiro (ordinal); só	erst
+half	meio	halb
+monday	segunda-feira	der Montag
+tuesday	terça-feira	der Dienstag
+wednesday	quarta-feira	der Mittwoch
+thursday	quinta-feira	der Donnerstag
+friday	sexta-feira	der Freitag
+saturday	sábado	der Samstag
+sunday	domingo	der Sonntag
+january	janeiro	der Januar
+february	fevereiro	der Februar
+march	março	der März
+april	abril	der April
+may_month	maio	der Mai
+june	junho	der Juni
+july	julho	der Juli
+august	agosto	der August
+september	setembro	der September
+october	outubro	der Oktober
+november	novembro	der November
+december	dezembro	der Dezember
+spring	primavera	der Frühling
+summer	verão	der Sommer
+autumn	outono	der Herbst
+winter	inverno	der Winter
+time	tempo	die Zeit
+day	dia	der Tag
+week	semana	die Woche
+month	mês	der Monat
+year	ano	das Jahr
+hour	hora (duração)	die Stunde
+minute	minuto	die Minute
+clock	relógio; horas	die Uhr
+morning	manhã (antes do meio-dia)	der Vormittag
+noon	meio-dia	der Mittag
+afternoon	tarde	der Nachmittag
+evening	noite (início)	der Abend
+night	noite	die Nacht
+weekend	fim de semana	das Wochenende
+birthday	aniversário	der Geburtstag
+date	data	das Datum
+appointment	compromisso, consulta	der Termin
+break	intervalo	die Pause
+vacation	férias	der Urlaub
+holidays	férias (escolares)	die Ferien
+festival	festa	das Fest
+party	festa	die Party
+early	cedo	früh
+late	tarde	spät
+punctual	pontual	pünktlich
+human	pessoa, ser humano	der Mensch
+people	pessoas	die Leute
+person	pessoa	die Person
+man	homem; marido	der Mann
+woman	mulher; esposa; senhora	die Frau
+child	criança; filho	das Kind
+boy	menino	der Junge
+girl	menina	das Mädchen
+family	família	die Familie
+parents	pais	die Eltern
+father	pai	der Vater
+mother	mãe	die Mutter
+son	filho	der Sohn
+daughter	filha	die Tochter
+brother	irmão	der Bruder
+sister	irmã	die Schwester
+siblings	irmãos	die Geschwister
+grandpa	avô	der Opa
+grandma	avó	die Oma
+grandfather	avô	der Großvater
+grandmother	avó	die Großmutter
+grandson	neto	der Enkel
+granddaughter	neta	die Enkelin
+uncle	tio	der Onkel
+aunt	tia	die Tante
+friend	amigo; namorado	der Freund
+girlfriend	amiga; namorada	die Freundin
+neighbor	vizinho	der Nachbar
+colleague	colega	der Kollege
+gentleman	senhor	der Herr
+name	nome	der Name
+first_name	primeiro nome	der Vorname
+surname	sobrenome	der Familienname
+age	idade	das Alter
+address	endereço	die Adresse
+phone_number	número de telefone	die Telefonnummer
+number	número	die Nummer
+email	e-mail	die E-Mail
+mobile_phone	celular	das Handy
+country	país; campo	das Land
+city	cidade	die Stadt
+village	vilarejo	das Dorf
+language	língua	die Sprache
+german_language	alemão	Deutsch
+english_language	inglês (língua)	Englisch
+single	solteiro	ledig
+married	casado	verheiratet
+to_be_called	chamar-se	heißen
+to_come	vir	kommen
+to_live_reside	morar	wohnen
+to_live	viver	leben
+to_go	ir (a pé)	gehen
+to_drive	ir (de veículo), dirigir	fahren
+to_fly	voar	fliegen
+to_run	correr, andar	laufen
+to_make	fazer	machen
+to_do	fazer	tun
+to_work	trabalhar	arbeiten
+to_learn	aprender, estudar	lernen
+to_study	estudar (faculdade)	studieren
+to_speak	falar	sprechen
+to_say	dizer	sagen
+to_ask	perguntar	fragen
+to_answer	responder	antworten
+to_tell	contar	erzählen
+to_understand	entender	verstehen
+to_know_fact	saber	wissen
+to_know_person	conhecer	kennen
+to_think	pensar	denken
+to_believe	achar, acreditar	glauben
+to_mean	achar, querer dizer	meinen
+to_see	ver	sehen
+to_hear	ouvir	hören
+to_look	olhar	schauen
+to_read	ler	lesen
+to_write	escrever	schreiben
+to_calculate	calcular	rechnen
+to_play	jogar, brincar, tocar	spielen
+to_sing	cantar	singen
+to_dance	dançar	tanzen
+to_swim	nadar	schwimmen
+to_travel	viajar	reisen
+to_visit	visitar	besuchen
+to_meet	encontrar (alguém)	treffen
+to_find	achar, encontrar	finden
+to_search	procurar	suchen
+to_need	precisar	brauchen
+to_take	pegar, tomar	nehmen
+to_give	dar	geben
+to_bring	trazer	bringen
+to_fetch	buscar	holen
+to_buy	comprar	kaufen
+to_sell	vender	verkaufen
+to_pay	pagar	bezahlen
+to_cost	custar	kosten
+to_order	pedir (encomendar)	bestellen
+to_eat	comer (das Essen: a comida)	essen
+to_drink	beber	trinken
+to_cook	cozinhar	kochen
+to_bake	assar	backen
+to_sleep	dormir	schlafen
+to_get_up	levantar-se	aufstehen
+to_shower	tomar banho	duschen
+to_wash	lavar	waschen
+to_clean	limpar	putzen
+to_start	começar	anfangen
+to_stop	parar	aufhören
+to_open	abrir	öffnen
+to_close	fechar	schließen
+to_help	ajudar	helfen
+to_wait	esperar	warten
+to_stay	ficar	bleiben
+to_stand	estar de pé; estar escrito	stehen
+to_sit	estar sentado	sitzen
+to_lie	estar deitado	liegen
+to_put	pôr (em pé)	stellen
+to_belong	pertencer	gehören
+to_please	agradar	gefallen
+to_love	amar	lieben
+to_wish	desejar	wünschen
+to_hope	esperar (ter esperança)	hoffen
+to_last	durar	dauern
+to_come_along	vir junto	mitkommen
+to_go_shopping	fazer compras	einkaufen
+to_arrive	chegar	ankommen
+to_depart	partir	abfahren
+to_change_trains	baldear	umsteigen
+to_get_on	embarcar	einsteigen
+to_get_off	desembarcar	aussteigen
+to_call	telefonar	anrufen
+to_phone	falar ao telefone	telefonieren
+to_send	enviar	schicken
+to_show	mostrar	zeigen
+to_explain	explicar	erklären
+to_repeat	repetir	wiederholen
+to_spell	soletrar	buchstabieren
+to_fill_in	preencher	ausfüllen
+to_sign	assinar	unterschreiben
+to_rent	alugar	mieten
+to_repair	consertar	reparieren
+to_build	construir	bauen
+to_paint	pintar	malen
+to_photograph	fotografar	fotografieren
+to_celebrate	comemorar	feiern
+to_win	ganhar	gewinnen
+to_lose	perder	verlieren
+to_forget	esquecer	vergessen
+to_bring_along	trazer junto	mitbringen
+to_happen	acontecer	passieren
+to_hurt	doer	weh tun
+breakfast	café da manhã	das Frühstück
+lunch	almoço	das Mittagessen
+dinner	jantar	das Abendessen
+bread	pão	das Brot
+bread_roll	pãozinho	das Brötchen
+cake	bolo	der Kuchen
+egg	ovo	das Ei
+cheese	queijo	der Käse
+sausage	linguiça, embutido	die Wurst
+meat	carne	das Fleisch
+fish	peixe	der Fisch
+chicken	frango	das Hähnchen
+vegetables	legumes	das Gemüse
+potato	batata	die Kartoffel
+rice	arroz	der Reis
+noodle	macarrão	die Nudel
+salad	salada	der Salat
+soup	sopa	die Suppe
+fruit	frutas	das Obst
+apple	maçã	der Apfel
+pear	pera	die Birne
+banana	banana	die Banane
+orange	laranja	die Orange
+tomato	tomate	die Tomate
+butter	manteiga	die Butter
+sugar	açúcar	der Zucker
+salt	sal	das Salz
+milk	leite	die Milch
+water	água	das Wasser
+coffee	café	der Kaffee
+tea	chá	der Tee
+juice	suco	der Saft
+beer	cerveja	das Bier
+wine	vinho	der Wein
+drink	bebida	das Getränk
+glass	copo	das Glas
+bottle	garrafa	die Flasche
+cup	xícara	die Tasse
+plate	prato	der Teller
+piece	pedaço	das Stück
+kilo	quilo	das Kilo
+liter	litro	der Liter
+gram	grama	das Gramm
+package	pacote	die Packung
+bag_shopping	sacola	die Tüte
+menu	cardápio	die Speisekarte
+bill	conta	die Rechnung
+restaurant	restaurante	das Restaurant
+cafe	café (lugar)	das Café
+bakery	padaria	die Bäckerei
+supermarket	supermercado	der Supermarkt
+market	feira, mercado	der Markt
+shop	loja; negócio	das Geschäft
+department_store	loja de departamentos	das Kaufhaus
+price	preço	der Preis
+money	dinheiro	das Geld
+cheap	barato	billig
+expensive	caro	teuer
+offer	oferta	das Angebot
+cash_register	caixa	die Kasse
+size	tamanho	die Größe
+clothes	roupa	die Kleidung
+trousers	calça	die Hose
+shirt	camisa	das Hemd
+jacket	jaqueta	die Jacke
+coat	casaco	der Mantel
+dress	vestido	das Kleid
+skirt	saia	der Rock
+shoe	sapato	der Schuh
+bag	bolsa	die Tasche
+color	cor	die Farbe
+red	vermelho	rot
+blue	azul	blau
+green	verde	grün
+yellow	amarelo	gelb
+black	preto	schwarz
+white	branco	weiß
+gray	cinza	grau
+brown	marrom	braun
+house	casa	das Haus
+apartment	apartamento	die Wohnung
+room	quarto, cômodo	das Zimmer
+kitchen	cozinha	die Küche
+bathroom	banheiro	das Bad
+bedroom	quarto de dormir	das Schlafzimmer
+living_room	sala de estar	das Wohnzimmer
+garden	jardim	der Garten
+balcony	sacada	der Balkon
+door	porta	die Tür
+window	janela	das Fenster
+table	mesa	der Tisch
+chair	cadeira	der Stuhl
+bed	cama	das Bett
+wardrobe	armário	der Schrank
+sofa	sofá	das Sofa
+lamp	lâmpada, luminária	die Lampe
+key	chave	der Schlüssel
+rent	aluguel	die Miete
+place_square	lugar; praça	der Platz
+street	rua	die Straße
+way	caminho	der Weg
+corner	esquina	die Ecke
+intersection	cruzamento	die Kreuzung
+traffic_light	semáforo	die Ampel
+bridge	ponte	die Brücke
+train_station	estação de trem	der Bahnhof
+bus_stop	ponto (de ônibus)	die Haltestelle
+airport	aeroporto	der Flughafen
+post_office	correio	die Post
+bank	banco	die Bank
+pharmacy	farmácia	die Apotheke
+hospital	hospital	das Krankenhaus
+church	igreja	die Kirche
+museum	museu	das Museum
+cinema	cinema	das Kino
+theater	teatro	das Theater
+school	escola	die Schule
+university	universidade	die Universität
+hotel	hotel	das Hotel
+park	parque	der Park
+center	centro	das Zentrum
+middle	meio, centro	die Mitte
+information	informação	die Information
+sign	placa	das Schild
+card	cartão; mapa; ingresso	die Karte
+map	mapa da cidade	der Stadtplan
+train	trem	der Zug
+bus	ônibus	der Bus
+tram	bonde	die Straßenbahn
+subway	metrô	die U-Bahn
+car	carro	das Auto
+taxi	táxi	das Taxi
+bicycle	bicicleta	das Fahrrad
+airplane	avião	das Flugzeug
+ship	navio	das Schiff
+boat	barco	das Boot
+ticket	bilhete	das Ticket
+platform	plataforma (trem)	das Gleis
+trip	viagem	die Reise
+suitcase	mala	der Koffer
+luggage	bagagem	das Gepäck
+passport	passaporte	der Pass
+arrival	chegada	die Ankunft
+departure	partida	die Abfahrt
+exit	saída	der Ausgang
+entrance	entrada	der Eingang
+work	trabalho	die Arbeit
+profession	profissão	der Beruf
+company	empresa	die Firma
+office	escritório	das Büro
+boss	chefe	der Chef
+teacher	professor	der Lehrer
+doctor	médico	der Arzt
+baker	padeiro	der Bäcker
+student_university	estudante (universitário)	der Student
+pupil	aluno	der Schüler
+workshop	oficina	die Werkstatt
+course	curso	der Kurs
+exam	prova, exame	die Prüfung
+question	pergunta	die Frage
+answer	resposta	die Antwort
+word	palavra	das Wort
+sentence	frase	der Satz
+text	texto	der Text
+book	livro	das Buch
+notebook	caderno	das Heft
+pen	caneta	der Kuli
+paper	papel	das Papier
+letter	carta	der Brief
+postcard	cartão-postal	die Postkarte
+form	formulário	das Formular
+computer	computador	der Computer
+internet	internet	das Internet
+message	mensagem; notícia	die Nachricht
+problem	problema	das Problem
+help	ajuda	die Hilfe
+idea	ideia	die Idee
+example	exemplo	das Beispiel
+body	corpo	der Körper
+head	cabeça	der Kopf
+eye	olho	das Auge
+ear	orelha	das Ohr
+nose	nariz	die Nase
+mouth	boca	der Mund
+tooth	dente	der Zahn
+hair	cabelo	das Haar
+neck	pescoço; garganta	der Hals
+arm	braço	der Arm
+hand	mão	die Hand
+finger	dedo	der Finger
+belly	barriga	der Bauch
+back_body	costas	der Rücken
+leg	perna	das Bein
+foot	pé	der Fuß
+sick	doente	krank
+healthy	saudável	gesund
+tired	cansado	müde
+pain	dor	die Schmerzen
+fever	febre	das Fieber
+cold_illness	resfriado	die Erkältung
+pill	comprimido	die Tablette
+weather	tempo (clima)	das Wetter
+sun	sol	die Sonne
+rain	chuva	der Regen
+snow	neve	der Schnee
+wind	vento	der Wind
+cloud	nuvem	die Wolke
+to_rain	chover	regnen
+to_shine	brilhar; parecer	scheinen
+warm	quente, morno	warm
+cold	frio	kalt
+hot	quente	heiß
+degree	grau	das Grad
+dog	cachorro	der Hund
+cat	gato	die Katze
+animal	animal	das Tier
+tree	árvore	der Baum
+flower	flor	die Blume
+mountain	montanha	der Berg
+lake	lago	der See
+sea	mar	das Meer
+river	rio	der Fluss
+forest	floresta	der Wald
+nature	natureza	die Natur
+hobby	passatempo	das Hobby
+sport	esporte	der Sport
+soccer	futebol	der Fußball
+music	música	die Musik
+film	filme	der Film
+photo	foto	das Foto
+game	jogo	das Spiel
+concert	show, concerto	das Konzert
+excursion	passeio	der Ausflug
+good	bom	gut
+bad	ruim	schlecht
+beautiful	bonito	schön
+big	grande	groß
+small	pequeno	klein
+old	velho	alt
+new	novo	neu
+young	jovem	jung
+long	longo	lang
+short	curto	kurz
+fast	rápido	schnell
+slow	devagar	langsam
+easy	fácil; leve	leicht
+difficult	difícil; pesado	schwer
+right_correct	certo	richtig
+wrong	errado	falsch
+important	importante	wichtig
+interesting	interessante	interessant
+great	ótimo	toll
+delicious	gostoso	lecker
+fresh	fresco	frisch
+full	cheio	voll
+empty	vazio	leer
+open	aberto	offen
+closed	fechado	geschlossen
+free	livre	frei
+occupied	ocupado	besetzt
+broken	quebrado	kaputt
+ready	pronto	fertig
+near	perto	nah
+far	longe	weit
+bright	claro	hell
+dark	escuro	dunkel
+loud	alto (som), barulhento	laut
+quiet_soft	baixo (som)	leise
+calm	calmo, sossegado	ruhig
+nice	simpático	nett
+friendly	gentil	freundlich
+happy	feliz	glücklich
+glad	contente	froh
+sad	triste	traurig
+funny	engraçado	lustig
+possible	possível	möglich
+different	diferente	anders
+other	outro	ander
+next	próximo	nächst
+last	último	letzt
+enough	suficiente	genug

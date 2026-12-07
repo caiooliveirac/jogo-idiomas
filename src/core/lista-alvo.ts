@@ -11,6 +11,11 @@ export interface PalavraAlvo {
   /** Artigo (substantivo alemão). */
   a?: string
   pt: string
+  /** Pronúncia para digitar quando a escrita é difícil (pinyin no chinês). */
+  p?: string
+  /** Conceito do esqueleto comum (scripts/dados/conceitos-a1.tsv): liga a mesma palavra entre os idiomas.
+   *  Separados por espaço quando uma palavra cobre mais de um conceito (ex.: árabe خبز = pão e assar). */
+  k?: string
   /** Classe no pacote (N V A D F P). */
   c?: string
   /** Posto do lema por frequência (1 = mais comum). */
@@ -39,7 +44,7 @@ export const ESTADOS: readonly EstadoPalavra[] = ['nova', 'vista', 'reconhece', 
 /** Intervalo da revisão que conta como retida: só se chega a 4 dias com três recuperações espaçadas e sem erro no meio. */
 export const RETIDA_DIAS = 4
 
-export const termoAlvo = (p: PalavraAlvo): string => (p.a ? `${p.a} ${p.l}` : p.l)
+export const termoAlvo = (p: PalavraAlvo): string => (!p.a ? p.l : /['’]$/.test(p.a) ? `${p.a}${p.l}` : `${p.a} ${p.l}`)
 export const entradaDe = (store: VocabStore, lang: string, p: PalavraAlvo): VocabEntry | undefined =>
   store.entries[vocabKey(lang, p.l)]
 
@@ -114,13 +119,16 @@ export function opcoesSentido(lista: ListaAlvo, alvo: PalavraAlvo, semente = 0):
 }
 
 const sem = (s: string) => s.replace(/ß/g, 'ss').replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/ue/g, 'ü')
-/** Resposta escrita confere com a palavra (com ou sem artigo, caixa livre, ss por ß, ae/oe/ue por umlaut). */
+/** Resposta escrita confere com a palavra (com ou sem artigo, caixa livre, ss por ß, ae/oe/ue por umlaut, alternativas, pronúncia sem tom). */
 export function confere(lang: string, p: PalavraAlvo, resposta: string): boolean {
   const r = normalizeTerm(resposta, lang)
   if (!r) return false
   const alvo = normalizeTerm(p.l, lang)
-  return r === alvo || sem(r) === sem(alvo) || (p.f ?? []).some(f => normalizeTerm(f, lang) === r)
+  if (r === alvo || sem(r) === sem(alvo) || (p.f ?? []).some(f => normalizeTerm(f, lang) === r)) return true
+  // Pinyin (ou outra pronúncia dada) vale sem tom, sem espaço e sem número de tom: "ni hao", "nǐhǎo", "ni3hao3".
+  return !!p.p && semTom(r) !== '' && semTom(r) === semTom(p.p)
 }
+const semTom = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[\s\d'’-]/g, '')
 
 /**
  * Registra a resposta na fila única. conhecer+nova: salva para revisão (exposição) · conhecer+"já sei": nada

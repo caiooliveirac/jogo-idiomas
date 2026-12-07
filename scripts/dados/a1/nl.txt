@@ -1,0 +1,608 @@
+en
+of
+maar
+niet
+geen
+nee
+ja
+ik
+jij|je
+hij
+zij|ze
+het
+wij|we
+jullie
+mijn
+jouw|je
+zijn
+hebben
+worden
+kunnen
+moeten
+willen
+zou graag willen
+houden van|lusten
+mogen
+zullen|moeten
+in
+op
+uit
+met
+na|naar
+van
+naar|tot
+voor
+zonder
+tot
+sinds
+voor
+achter
+naast
+over|boven
+onder
+tussen
+tegenover
+wie
+wat
+waar
+waarvandaan|waar vandaan
+waarheen|waar naartoe
+hoe
+wanneer
+waarom
+welk|welke
+omdat
+als|wanneer
+dat
+want
+ook
+alleen|maar
+nog
+al
+heel|erg
+veel
+weinig
+meer
+helemaal|heel
+hier
+daar
+nu
+vandaag
+morgen
+gisteren
+altijd
+vaak
+soms
+nooit
+gauw|binnenkort
+later
+meteen
+dan
+eerst
+samen
+alleen
+graag
+misschien
+helaas
+natuurlijk
+echt
+precies
+weer|opnieuw
+iets
+niets
+alles
+allemaal|alle
+elk|ieder
+links
+rechts
+rechtdoor
+boven
+beneden
+buiten
+binnen
+hiernaast
+terug
+alstublieft|alsjeblieft
+dank je|dank u|bedankt
+hallo|hoi
+dag|doei
+sorry|pardon
+oké
+nul
+een
+twee
+drie
+vier
+vijf
+zes
+zeven
+acht
+negen
+tien
+elf
+twaalf
+twintig
+dertig
+honderd
+duizend
+eerste
+half
+de maandag
+de dinsdag
+de woensdag
+de donderdag
+de vrijdag
+de zaterdag
+de zondag
+januari
+februari
+maart
+april
+mei
+juni
+juli
+augustus
+september
+oktober
+november
+december
+de lente
+de zomer
+de herfst
+de winter
+de tijd
+de dag
+de week
+de maand
+het jaar
+het uur
+de minuut
+de klok
+de ochtend
+de middag
+de namiddag
+de avond
+de nacht
+het weekend
+de verjaardag
+de datum
+de afspraak
+de pauze
+de vakantie
+de vakantie
+het feest
+het feest
+vroeg
+laat
+op tijd
+de mens
+de mensen
+de persoon
+de man
+de vrouw
+het kind
+de jongen
+het meisje
+de familie|het gezin
+de ouders
+de vader
+de moeder
+de zoon
+de dochter
+de broer
+de zus
+de broers en zussen
+de opa
+de oma
+de grootvader
+de grootmoeder
+de kleinzoon
+de kleindochter
+de oom
+de tante
+de vriend
+de vriendin
+de buurman
+de collega
+de meneer
+de naam
+de voornaam
+de achternaam
+de leeftijd
+het adres
+het telefoonnummer
+het nummer
+de e-mail
+de mobiel|het mobieltje
+het land
+de stad
+het dorp
+de taal
+Duits
+Engels
+ongetrouwd|single
+getrouwd
+heten
+komen
+wonen
+leven
+gaan
+rijden
+vliegen
+lopen|rennen
+maken
+doen
+werken
+leren
+studeren
+spreken
+zeggen
+vragen
+antwoorden
+vertellen
+begrijpen
+weten
+kennen
+denken
+geloven
+menen|vinden
+zien
+horen
+kijken
+lezen
+schrijven
+rekenen
+spelen
+zingen
+dansen
+zwemmen
+reizen
+bezoeken
+ontmoeten
+vinden
+zoeken
+nodig hebben
+nemen
+geven
+brengen
+halen
+kopen
+verkopen
+betalen
+kosten
+bestellen
+eten
+drinken
+koken
+bakken
+slapen
+opstaan
+douchen
+wassen
+schoonmaken
+beginnen
+stoppen
+openen|opendoen
+sluiten|dichtdoen
+helpen
+wachten
+blijven
+staan
+zitten
+liggen
+zetten|leggen
+horen bij
+bevallen
+houden van
+wensen
+hopen
+duren
+meekomen
+boodschappen doen
+aankomen
+vertrekken
+overstappen
+instappen
+uitstappen
+bellen
+telefoneren
+sturen
+laten zien|tonen
+uitleggen
+herhalen
+spellen
+invullen
+ondertekenen
+huren
+repareren
+bouwen
+schilderen|tekenen
+fotograferen
+vieren
+winnen
+verliezen
+vergeten
+meebrengen
+gebeuren
+pijn doen
+het ontbijt
+de lunch
+het avondeten
+het brood
+het broodje
+de taart|de cake
+het ei
+de kaas
+de worst
+het vlees
+de vis
+de kip
+de groente
+de aardappel
+de rijst
+de noedel|de pasta
+de salade
+de soep
+het fruit
+de appel
+de peer
+de banaan
+de sinaasappel
+de tomaat
+de boter
+de suiker
+het zout
+de melk
+het water
+de koffie
+de thee
+het sap
+het bier
+de wijn
+het drankje
+het glas
+de fles
+het kopje
+het bord
+het stuk
+de kilo
+de liter
+de gram
+het pak|de verpakking
+de tas|het zakje
+de menukaart|de kaart
+de rekening
+het restaurant
+het café
+de bakkerij|de bakker
+de supermarkt
+de markt
+de winkel
+het warenhuis
+de prijs
+het geld
+goedkoop
+duur
+de aanbieding
+de kassa
+de maat
+de kleding
+de broek
+het overhemd
+de jas
+de jas
+de jurk
+de rok
+de schoen
+de tas
+de kleur
+rood
+blauw
+groen
+geel
+zwart
+wit
+grijs
+bruin
+het huis
+het appartement
+de kamer
+de keuken
+de badkamer
+de slaapkamer
+de woonkamer
+de tuin
+het balkon
+de deur
+het raam
+de tafel
+de stoel
+het bed
+de kast
+de bank
+de lamp
+de sleutel
+de huur
+het plein
+de straat
+de weg
+de hoek
+het kruispunt
+het stoplicht
+de brug
+het station
+de halte
+het vliegveld
+het postkantoor
+de bank
+de apotheek
+het ziekenhuis
+de kerk
+het museum
+de bioscoop
+het theater
+de school
+de universiteit
+het hotel
+het park
+het centrum
+het midden
+de informatie
+het bord
+de kaart
+de plattegrond
+de trein
+de bus
+de tram
+de metro
+de auto
+de taxi
+de fiets
+het vliegtuig
+het schip
+de boot
+het kaartje
+het perron|het spoor
+de reis
+de koffer
+de bagage
+het paspoort
+de aankomst
+het vertrek
+de uitgang
+de ingang
+het werk
+het beroep
+het bedrijf
+het kantoor
+de baas
+de leraar
+de dokter|de arts
+de bakker
+de student
+de leerling
+de werkplaats
+de cursus
+het examen
+de vraag
+het antwoord
+het woord
+de zin
+de tekst
+het boek
+het schrift
+de pen
+het papier
+de brief
+de ansichtkaart
+het formulier
+de computer
+het internet
+het bericht
+het probleem
+de hulp
+het idee
+het voorbeeld
+het lichaam
+het hoofd
+het oog
+het oor
+de neus
+de mond
+de tand
+het haar
+de nek|de hals
+de arm
+de hand
+de vinger
+de buik
+de rug
+het been
+de voet
+ziek
+gezond
+moe
+de pijn
+de koorts
+de verkoudheid
+de tablet|de pil
+het weer
+de zon
+de regen
+de sneeuw
+de wind
+de wolk
+regenen
+schijnen
+warm
+koud
+heet
+de graad
+de hond
+de kat
+het dier
+de boom
+de bloem
+de berg
+het meer
+de zee
+de rivier
+het bos
+de natuur
+de hobby
+de sport
+het voetbal
+de muziek
+de film
+de foto
+het spel
+het concert
+het uitstapje
+goed
+slecht
+mooi
+groot
+klein
+oud
+nieuw
+jong
+lang
+kort
+snel
+langzaam
+makkelijk
+moeilijk
+goed|juist
+fout
+belangrijk
+interessant
+geweldig|leuk
+lekker
+vers
+vol
+leeg
+open
+dicht|gesloten
+vrij
+bezet
+kapot
+klaar
+dichtbij
+ver
+licht
+donker
+luid|hard
+zacht|stil
+rustig
+aardig|leuk
+vriendelijk
+gelukkig
+blij
+verdrietig
+grappig
+mogelijk
+anders
+ander
+volgend
+laatst
+genoeg

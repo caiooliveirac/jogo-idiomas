@@ -1,0 +1,608 @@
+e
+o
+ma
+non
+nessuno
+no
+sì
+io
+tu
+lui
+lei|loro
+esso
+noi
+voi
+mio
+tuo
+essere
+avere
+diventare
+potere
+dovere
+volere
+vorrei
+piacere
+potere
+dovere
+in
+su
+da|fuori da
+con
+dopo
+di|da
+a
+per
+senza
+fino a
+da
+prima di|davanti a
+dietro
+accanto a
+sopra
+sotto
+tra|fra
+di fronte a
+chi
+che cosa|cosa
+dove
+da dove
+dove
+come
+quando
+perché
+quale
+perché
+se|quando
+che
+poiché
+anche
+solo
+ancora
+già
+molto
+molto
+poco
+più
+del tutto|intero
+qui
+lì|là
+adesso|ora
+oggi
+domani
+ieri
+sempre
+spesso
+a volte
+mai
+presto
+più tardi
+subito
+poi
+prima
+insieme
+da solo
+volentieri
+forse
+purtroppo
+certo|naturalmente
+davvero
+esattamente
+di nuovo
+qualcosa
+niente|nulla
+tutto
+tutti
+ogni
+a sinistra
+a destra
+dritto
+sopra
+sotto
+fuori
+dentro
+accanto
+indietro
+per favore
+grazie
+ciao|buongiorno
+ciao|arrivederci
+scusi|scusa
+va bene|ok
+zero
+uno
+due
+tre
+quattro
+cinque
+sei
+sette
+otto
+nove
+dieci
+undici
+dodici
+venti
+trenta
+cento
+mille
+primo
+mezzo
+il lunedì
+il martedì
+il mercoledì
+il giovedì
+il venerdì
+il sabato
+la domenica
+gennaio
+febbraio
+marzo
+aprile
+maggio
+giugno
+luglio
+agosto
+settembre
+ottobre
+novembre
+dicembre
+la primavera
+l'estate
+l'autunno
+l'inverno
+il tempo
+il giorno
+la settimana
+il mese
+l'anno
+l'ora
+il minuto
+l'orologio
+la mattina
+il mezzogiorno
+il pomeriggio
+la sera
+la notte
+il fine settimana|il weekend
+il compleanno
+la data
+l'appuntamento
+la pausa
+la vacanza|le vacanze
+le ferie
+la festa
+la festa
+presto
+tardi
+puntuale
+l'essere umano
+la gente
+la persona
+l'uomo
+la donna
+il bambino
+il ragazzo
+la ragazza
+la famiglia
+i genitori
+il padre
+la madre
+il figlio
+la figlia
+il fratello
+la sorella
+i fratelli
+il nonno
+la nonna
+il nonno
+la nonna
+il nipote
+la nipote
+lo zio
+la zia
+l'amico
+l'amica|la ragazza
+il vicino
+il collega
+il signore
+il nome
+il nome di battesimo
+il cognome
+l'età
+l'indirizzo
+il numero di telefono
+il numero
+l'email
+il cellulare|il telefonino
+il paese
+la città
+il villaggio|il paese
+la lingua
+il tedesco
+l'inglese
+single|celibe|nubile
+sposato
+chiamarsi
+venire
+abitare
+vivere
+andare
+guidare|andare in macchina
+volare
+correre
+fare
+fare
+lavorare
+imparare
+studiare
+parlare
+dire
+chiedere|domandare
+rispondere
+raccontare
+capire
+sapere
+conoscere
+pensare
+credere
+pensare|intendere
+vedere
+sentire
+guardare
+leggere
+scrivere
+calcolare
+giocare|suonare
+cantare
+ballare
+nuotare
+viaggiare
+visitare
+incontrare
+trovare
+cercare
+avere bisogno di
+prendere
+dare
+portare
+andare a prendere
+comprare
+vendere
+pagare
+costare
+ordinare
+mangiare
+bere
+cucinare
+cuocere al forno
+dormire
+alzarsi
+fare la doccia
+lavare
+pulire
+cominciare|iniziare
+smettere|fermare
+aprire
+chiudere
+aiutare
+aspettare
+restare|rimanere
+stare in piedi
+stare seduto
+essere sdraiato
+mettere
+appartenere
+piacere
+amare
+augurare|desiderare
+sperare
+durare
+venire con
+fare la spesa
+arrivare
+partire
+cambiare treno
+salire
+scendere
+chiamare
+telefonare
+mandare|inviare
+mostrare|far vedere
+spiegare
+ripetere
+fare lo spelling
+compilare
+firmare
+affittare
+riparare
+costruire
+dipingere
+fotografare
+festeggiare
+vincere
+perdere
+dimenticare
+portare
+succedere
+fare male
+la colazione
+il pranzo
+la cena
+il pane
+il panino
+la torta
+l'uovo
+il formaggio
+la salsiccia
+la carne
+il pesce
+il pollo
+la verdura
+la patata
+il riso
+la pasta
+l'insalata
+la zuppa
+la frutta
+la mela
+la pera
+la banana
+l'arancia
+il pomodoro
+il burro
+lo zucchero
+il sale
+il latte
+l'acqua
+il caffè
+il tè
+il succo
+la birra
+il vino
+la bevanda
+il bicchiere
+la bottiglia
+la tazza
+il piatto
+il pezzo
+il chilo
+il litro
+il grammo
+il pacco|la confezione
+il sacchetto|la busta
+il menù
+il conto
+il ristorante
+il bar|il caffè
+il panificio|la panetteria
+il supermercato
+il mercato
+il negozio
+il grande magazzino
+il prezzo
+i soldi|il denaro
+economico
+caro
+l'offerta
+la cassa
+la taglia
+i vestiti
+i pantaloni
+la camicia
+la giacca
+il cappotto
+il vestito
+la gonna
+la scarpa
+la borsa
+il colore
+rosso
+blu
+verde
+giallo
+nero
+bianco
+grigio
+marrone
+la casa
+l'appartamento
+la stanza|la camera
+la cucina
+il bagno
+la camera da letto
+il soggiorno
+il giardino
+il balcone
+la porta
+la finestra
+il tavolo
+la sedia
+il letto
+l'armadio
+il divano
+la lampada
+la chiave
+l'affitto
+la piazza
+la strada|la via
+la strada
+l'angolo
+l'incrocio
+il semaforo
+il ponte
+la stazione
+la fermata
+l'aeroporto
+la posta
+la banca
+la farmacia
+l'ospedale
+la chiesa
+il museo
+il cinema
+il teatro
+la scuola
+l'università
+l'albergo|l'hotel
+il parco
+il centro
+il mezzo
+l'informazione
+il cartello
+la carta|la cartina
+la piantina|la mappa
+il treno
+l'autobus
+il tram
+la metropolitana|la metro
+la macchina|l'auto
+il taxi
+la bicicletta|la bici
+l'aereo
+la nave
+la barca
+il biglietto
+il binario
+il viaggio
+la valigia
+il bagaglio
+il passaporto
+l'arrivo
+la partenza
+l'uscita
+l'entrata|l'ingresso
+il lavoro
+la professione|il mestiere
+la ditta|l'azienda
+l'ufficio
+il capo
+l'insegnante|il professore
+il medico|il dottore
+il fornaio
+lo studente
+l'alunno
+l'officina|il laboratorio
+il corso
+l'esame
+la domanda
+la risposta
+la parola
+la frase
+il testo
+il libro
+il quaderno
+la penna
+la carta
+la lettera
+la cartolina
+il modulo
+il computer
+internet
+il messaggio
+il problema
+l'aiuto
+l'idea
+l'esempio
+il corpo
+la testa
+l'occhio
+l'orecchio
+il naso
+la bocca
+il dente
+i capelli
+il collo
+il braccio
+la mano
+il dito
+la pancia
+la schiena
+la gamba
+il piede
+malato
+sano
+stanco
+il dolore
+la febbre
+il raffreddore
+la pastiglia|la compressa
+il tempo
+il sole
+la pioggia
+la neve
+il vento
+la nuvola
+piovere
+splendere
+caldo
+freddo
+caldissimo|caldo
+il grado
+il cane
+il gatto
+l'animale
+l'albero
+il fiore
+la montagna
+il lago
+il mare
+il fiume
+il bosco|la foresta
+la natura
+l'hobby|il passatempo
+lo sport
+il calcio
+la musica
+il film
+la foto
+il gioco
+il concerto
+la gita
+buono
+cattivo
+bello
+grande
+piccolo
+vecchio
+nuovo
+giovane
+lungo
+corto
+veloce
+lento
+facile
+difficile
+giusto
+sbagliato
+importante
+interessante
+fantastico
+buono|delizioso
+fresco
+pieno
+vuoto
+aperto
+chiuso
+libero
+occupato
+rotto
+pronto
+vicino
+lontano
+chiaro
+scuro
+forte|rumoroso
+piano|silenzioso
+tranquillo
+simpatico
+gentile
+felice
+contento
+triste
+divertente
+possibile
+diverso
+altro
+prossimo
+ultimo
+abbastanza
