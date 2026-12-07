@@ -383,6 +383,29 @@ describe('Cairo (árabe egípcio) pela API (#517)', () => {
     expect(ids.every((id: string) => id.startsWith('arz.'))).toBe(true)
     expect(ids).toEqual(expect.arrayContaining(['arz.can.perguntar-onde-fica', 'arz.lex.محطة', 'arz.can.perguntar-por-servicos', 'arz.can.falar-do-trabalho']))
   })
+  it('#552: pela API, "الجامعة"/"game"/"أهمية" não viram evidência de جامع/مية; "remedio" sem acento ensina دوا; Ḥasan e Dr. Tarek não vendem nem com o modelo propondo', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const [i, [e, npc]] of [['أنا طالب في الجامعة', 'hasan'], ['eu jogo game', 'hasan'], ['أهمية الشغل', 'tarek'], ['أنا في الدوام', 'tarek']].entries()) {
+      const r = await ap('POST', '/conversa/turno', ca(`t-ca-552-fp-${i}`, e, npc))
+      expect(r.status, e).toBe(200)
+      expect(r.corpo.resultado.resposta.sentido, e).not.toMatch(/^perguntou/)
+    }
+    const r = await ap('POST', '/conversa/turno', ca('t-ca-552-pt', 'remedio?', 'tarek'))
+    expect(r.corpo.resultado.resposta.fala[0].orig).toBe('ده دوا.')
+    const c = await ap('GET', '/conta/caderno?lang=arz')
+    const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
+    expect(ids).not.toContain('arz.lex.جامع')
+    expect(ids).not.toContain('arz.lex.مية')
+    const vende = async () => ({ r: { fala: [{ orig: 'اتفضل!', rom: 'Itfaḍḍal!', pt: 'Tome!' }], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'oferecer_item', item: 'shai' }, m: { modelo: 'x', latenciaMs: 1, entrada: 1, saida: 1, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+    const ap2 = (await subir(vende as never))()
+    await ap2('POST', '/conta', {})
+    for (const npc of ['hasan', 'tarek']) {
+      const v = await ap2('POST', '/conversa/turno', ca(`t-ca-552-v-${npc}`, 'عايز دوا لو سمحت', npc))
+      expect(v.status, npc).toBe(200)
+      expect(v.corpo.resultado.venda ?? null, npc).toBeNull()
+    }
+  })
   it('#526: "salam alaikum" pela API é cumprimento (não encerra a conversa) e "عندك هنا" não vira evidência de دكة', async () => {
     const ap = (await subir())()
     await ap('POST', '/conta', {})

@@ -70,7 +70,7 @@ function cenas(n: Level): Dialog {
       { // curiosidade: o banco (البنك) — o Dr. Tarek distingue o banco de dinheiro da دكة (banco de sentar) da Salma
         // #552: "فيه بنك هنا؟" digitado empatava com a certa e o Dr. Tarek respondia "sim, é uma farmácia".
         de: 'البنك هنا؟', pt: por('«Il-bank hina?» O banco é aqui?', 'O banco é aqui?', 'O banco é aqui?'), ok: true, info: true,
-        producoes: ['فيه بنك هنا', 'فيه بنك هنا؟', 'البنك فين', 'فين البنك'],
+        producoes: ['فيه بنك هنا', 'فيه بنك هنا؟', 'في بنك هنا', 'البنك فين', 'فين البنك'],
         reply: [diz('tarek', {
           A1: ['لأ، البنك مش هنا. البنك بعيد.', '«Laʾ, il-bank miš hina. Il-bank baʿīd.» Não, o banco não é aqui. O banco é longe.'],
           A2: ['لأ، البنك مش هنا. البنك بعيد يا حبيبي.', 'Não, o banco não é aqui. O banco é longe, meu querido.'],

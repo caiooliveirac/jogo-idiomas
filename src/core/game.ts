@@ -1037,10 +1037,14 @@ const STOP_AR = new Set(['يا', 'لو', 'سمحت'])
 // (#500) O vocativo inteiro (يا سلمى, يا حبيبي, يا عم سيد) não diz nada da resposta: o nome só inflava o denominador
 // e virava "ايوه بتاعي يا سلمى" (é meu) para a certa "مش بتاعي". Some só a palavra logo depois de يا ("يا عم، شاي" fica شاي).
 const tirarVocativo = (ws: string[]) => ws.filter((_, i) => ws[i - 1] !== 'يا')
+// #552: título + nome colados também são vocativo ("يا دكتور طارق", "يا أستاذ حسن"): sem isso o nome sobrava, inflava
+// o denominador e "يا دكتور طارق، فيه دوا هنا؟" empatava com a errada "فيه موز هنا؟". Só com espaço entre eles:
+// "يا عم، شاي" continua شاي.
+const VOCATIVO_TITULO_AR = /(^|[^\p{L}])يا\s+(?:عم|دكتور|دكتوره|استاذ|استاذه|حاج|حاجه|ست|اسطى)\s+\p{L}+/gu
 const toks = (t: string, lang?: string) => semEspaco(t)
   ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
   : /\p{Script=Arabic}/u.test(t)
-    ? tirarVocativo(grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
+    ? tirarVocativo(grafiaAr(t).replace(VOCATIVO_TITULO_AR, '$1').match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
     : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
 /** (#500) Árabe: a produção confere também sem يا / لو سمحت ("بتاع سيد لو سمحت" = "بتاع سيد"), antes do casamento
