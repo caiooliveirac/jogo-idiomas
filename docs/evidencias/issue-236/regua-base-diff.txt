@@ -1,0 +1,29 @@
+diff --git a/scripts/dados/regua-base.json b/scripts/dados/regua-base.json
+index 72338e7..deea094 100644
+--- a/scripts/dados/regua-base.json
++++ b/scripts/dados/regua-base.json
+@@ -55,7 +55,23 @@
+       "Colmar",
+       "Joris",
+       "Henri",
+-      "Alsace"
++      "Alsace",
++      "Gutenberg",
++      "Mayence",
++      "Lucie",
++      "Bastien",
++      "Louise",
++      "Marc",
++      "Kehl",
++      "Eiffel",
++      "Freiburg",
++      "Straßburg",
++      "Bâle",
++      "Racing",
++      "Meinau",
++      "Schwilgué",
++      "Christ",
++      "Brésil"
+     ]
+   },
+   "excecoes": [],

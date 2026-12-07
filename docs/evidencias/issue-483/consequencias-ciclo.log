@@ -1,0 +1,15 @@
+### sayyid:ahwa
+  grava: cairo/A1/sayyid_ahwa_shai (sayyid), cairo/A2/sayyid_ahwa_shai (sayyid), cairo/B1/sayyid_ahwa_shai (sayyid)
+  reage: cairo/A1/salma_shanta_kitab (salma), cairo/A2/salma_shanta_kitab (salma), cairo/B1/salma_shanta_kitab (salma)
+### salma:shanta
+  grava: cairo/A1/salma_shanta_kitab (salma), cairo/A2/salma_shanta_kitab (salma), cairo/B1/salma_shanta_kitab (salma)
+  reage: cairo/A1/karim_raqam (karim), cairo/A2/karim_raqam (karim), cairo/B1/karim_raqam (karim)
+### nadia:souk
+  grava: cairo/A1/nadia_souk_hisab (nadia), cairo/A2/nadia_souk_hisab (nadia), cairo/B1/nadia_souk_hisab (nadia)
+  reage: cairo/A1/salma_shanta (salma), cairo/A2/salma_shanta (salma), cairo/B1/salma_shanta (salma)
+### karim:raqam
+  grava: cairo/A1/karim_raqam_waqt (karim), cairo/A2/karim_raqam_waqt (karim), cairo/B1/karim_raqam_waqt (karim)
+  reage: cairo/A1/nadia_souk (nadia), cairo/A2/nadia_souk (nadia), cairo/B1/nadia_souk (nadia)
+### hasan:minen
+  grava: cairo/A1/hasan_minen_abuya (hasan), cairo/A2/hasan_minen_abuya (hasan), cairo/B1/hasan_minen_abuya (hasan)
+  reage: cairo/A1/sayyid_ahwa_shai (sayyid), cairo/A2/sayyid_ahwa_shai (sayyid), cairo/B1/sayyid_ahwa_shai (sayyid)

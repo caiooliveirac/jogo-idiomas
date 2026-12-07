@@ -1,9 +1,10 @@
-// Issue #505: Strasbourg · Place de la Cathédrale de 4 para 7 moradores com corpo do elenco (meta final 10).
+// Issue #505: Strasbourg · Place de la Cathédrale +3 moradores com corpo do elenco (meta do lote ≥ 7, final 10).
+// Com Lucie e Bastien já na main (#202/#239), a cidade passa de 6 para 9 moradores com corpo do elenco.
 // Três moradores de bairro novos, todos `opcional`: Odile (farmacêutica, rua leste), Colette (feirante, rua do chevet)
-// e Étienne (estudante, descida do Quai de l’Ill). Corpos distintos do acervo (keller, player_f, fig_estudante), zero
+// e Étienne (estudante, descida do Quai de l’Ill). Corpos distintos do acervo (keller, base_young, fig_estudante), zero
 // .glb novo. Cenas A1/A2/B1 pela régua lexical e norte curricular de francês, consequências nos dois sentidos (ciclo
-// Odile → Colette → Étienne → Odile + flags existentes). Os 4 antigos (roux, henri, joris, mathis), os 8 fios e o mapa
-// ficam intactos. Espelho das formas de origin/mission/260:src/content/curriculo/fr.ts (fr-2026.12.1).
+// Odile → Colette → Étienne → Odile + flags existentes). Os 6 antigos (roux, henri, joris, mathis, lucie, bastien),
+// os 13 fios e o mapa ficam intactos. Norte curricular conferido contra src/content/curriculo/fr.ts (fr-2026.12.1).
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { elenco } from '../content/elenco.ts'
@@ -22,10 +23,10 @@ import { medir } from './metas.ts'
 import { carimbos, chamados, marcasDoMapa } from './painel.ts'
 import { LEVELS, type CityContent, type Dialog, type Level, type Vec } from './types.ts'
 
-const ANTIGOS = ['roux', 'henri', 'joris', 'mathis']
+const ANTIGOS = ['roux', 'henri', 'joris', 'mathis', 'lucie', 'bastien']
 const NOVOS = [
   { id: 'odile', nome: 'Odile', modelo: 'keller', node: 'odile_pharmacie', done: 'odile:conseil', at: { x: 38.5, z: -28 }, dialog: ODILE, formaCerta: 'J’ai mal à la tête' },
-  { id: 'colette', nome: 'Colette', modelo: 'player_f', node: 'colette_marche', done: 'colette:pommes', at: { x: -20, z: -85 }, dialog: COLETTE, formaCerta: 'un kilo de pommes' },
+  { id: 'colette', nome: 'Colette', modelo: 'base_young', node: 'colette_marche', done: 'colette:pommes', at: { x: -20, z: -85 }, dialog: COLETTE, formaCerta: 'un kilo de pommes' },
   { id: 'etienne', nome: 'Étienne', modelo: 'fig_estudante', node: 'etienne_quai', done: 'etienne:rencontre', at: { x: 27.5, z: 18 }, dialog: ETIENNE, formaCerta: 'je viens de Fribourg' },
 ] as const
 const IDS = [...ANTIGOS, ...NOVOS.map(n => n.id)]
@@ -75,23 +76,24 @@ function textoDoNo(no: string, n: Level) {
 }
 const contem = (texto: { junto: string; palavras: string }, f: string) => f.startsWith(' ') ? texto.palavras.includes(f) : texto.junto.includes(f)
 
-describe('Strasbourg: de 4 para 7 moradores com corpo do elenco (#505)', () => {
-  it('meta: exatamente 7 (4 antigos + 3 novos), todos com corpo do elenco, sem boneco simples', () => {
+describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 9 com a main)', () => {
+  it('meta: exatamente 9 (6 antigos + 3 novos, ≥ 7), todos com corpo do elenco, sem boneco simples', () => {
     const r = medir(strasbourgMapa, strasbourg)
-    expect(r.npcs).toBe(7)
+    expect(r.npcs).toBe(9)
+    expect(r.npcs).toBeGreaterThanOrEqual(7)
     expect(r.nomes.npcs).toEqual(IDS)
     expect(strasbourg.npcs.map(n => n.id)).toEqual(IDS)
     expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
-    // os outros eixos não mudam: 8 fios, 3 ruas, 0 conversa livre
-    expect(r.missoes).toBe(8)
+    // os outros eixos não mudam: 13 fios da main, 3 ruas, 0 conversa livre
+    expect(r.missoes).toBe(13)
     expect(r.ruas).toBe(3)
     expect(r.conversa).toBe(0)
-    expect(strasbourg.fios!.length).toBe(8)
+    expect(strasbourg.fios!.length).toBe(13)
   })
 
-  it('7 corpos distintos, cada um no elenco sob a mesma chave do id, adulto, .glb no acervo; ocioso em pé sem lugar e ≥ 3 gestos', () => {
+  it('9 corpos distintos, cada um no elenco sob a mesma chave do id, adulto, .glb no acervo; ocioso em pé sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; clipes: string[]; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
-    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(7)
+    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(9)
     for (const n of strasbourg.npcs) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
@@ -113,16 +115,21 @@ describe('Strasbourg: de 4 para 7 moradores com corpo do elenco (#505)', () => {
     }
   })
 
-  it('os 4 antigos seguem intactos (posição, nó, flags, capítulos, modelo); os 3 novos entram em [4..6] como opcional', () => {
+  it('os 6 antigos seguem intactos (posição, nó, flags, capítulos, modelo); os 3 novos entram em [6..8] como opcional', () => {
     expect(ROUX).toMatchObject({ at: { x: 6, z: 9.6 }, work: true, node: 'roux_oi', done: 'roux', modelo: 'fig_senhora' })
-    expect(ROUX.capitulos).toHaveLength(8)
+    expect(ROUX.capitulos).toHaveLength(15)
     expect(npc('henri')).toMatchObject({ at: { x: -17, z: 11.5 }, if: 'pista:strassburg', node: 'henri_oi', done: 'henri:c1', modelo: 'base_old' })
-    expect(npc('henri').capitulos).toHaveLength(5)
-    expect(npc('joris')).toEqual({ id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' })
+    expect(npc('henri').capitulos).toHaveLength(10)
+    expect(npc('joris')).toMatchObject({ id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' })
+    expect(npc('joris').capitulos).toHaveLength(3)
     expect(npc('mathis')).toMatchObject({ at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', modelo: 'fig_trabalhador', opcional: true })
     expect(npc('mathis').capitulos).toHaveLength(2)
+    expect(npc('lucie')).toMatchObject({ at: { x: 18, z: 10.5 }, work: true, node: 'lucie_oi', done: 'lucie:c1', modelo: 'player_f', opcional: true })
+    expect(npc('lucie').capitulos).toHaveLength(5)
+    expect(npc('bastien')).toMatchObject({ at: { x: -5, z: -18 }, node: 'bastien_oi', done: 'bastien:c1', modelo: 'base_m', opcional: true })
+    expect(npc('bastien').capitulos).toHaveLength(5)
     NOVOS.forEach((m, i) => {
-      const n = strasbourg.npcs[4 + i]
+      const n = strasbourg.npcs[6 + i]
       expect(n.id).toBe(m.id)
       expect(n).toMatchObject({ at: m.at, node: m.node, done: m.done, modelo: m.modelo, opcional: true })
       expect(n.if).toBeUndefined()

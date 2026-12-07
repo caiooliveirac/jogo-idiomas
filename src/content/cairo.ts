@@ -2,12 +2,16 @@
 // Moradores criados por `npm run novo -- <slug> --npc <id> --cidade cairo`: cada um num arquivo cairo-<slug>.ts.
 // Norte: Kallimni ʿArabi Bishweesh, Módulo 1 (arz.licao.kallimni-bishweesh-01-01 e -01-02): cumprimentar, responder,
 // pedir desculpas, ouvir ع/ح, ج = g e ق = hamza do Cairo; dizer de onde é, nisba (-i / -iyya), pronomes.
+// #483: Salma, Nadia e Karim cobrem os Módulos 2–4 (nomear objetos e pertences, números e horário, preço e compras).
 // A1 traz a romanização entre «» na glosa; A2/B1 não (é ajuda que some, como o romaji de Kyoto).
 // O ʿAmm Sayyid é o mesmo da conversa livre (src/content/conversa/cairo.ts, id 'sayyid'): dono da ahwa da rua.
 // Mapa: cairo-mapa.ts · interior da ahwa: cairo-interiores.ts.
 import type { CityContent, Dialog, Level } from '../core/types.ts'
 import { AHWA } from './cairo-ahwa.ts'
 import { MINEN } from './cairo-minen.ts'
+import { SHANTA } from './cairo-shanta.ts'
+import { SOUK } from './cairo-souk.ts'
+import { RAQAM } from './cairo-raqam.ts'
 
 /** Nós que não são de morador (por enquanto nenhum): os moradores somam os seus por spread, um por nível. */
 const BASE: Record<Level, Dialog> = { A1: {}, A2: {}, B1: {} }
@@ -26,13 +30,18 @@ export const cairo: CityContent = {
     // Só o que as cenas dele ensinam de fato (a trilha aponta "onde praticar" por esta lista; ele não tem ficha de conversa livre).
     { id: 'hasan', curriculo: ['arz.can.apresentar-se', 'arz.can.cumprimentar', 'arz.gram.pronomes', 'arz.gram.nisba', 'arz.pron.g-e-hamza-do-cairo'], who: 'hasan', at: { x: 2, z: 13 }, node: 'hasan_minen', done: 'hasan:minen', color: '#3f5a6a', modelo: 'fig_estudante' },
     { id: 'sayyid', curriculo: ['arz.can.pedir-comida', 'arz.can.perguntar-preco', 'arz.can.oferecer-e-aceitar'], who: 'sayyid', at: { x: -3.4, z: 7.4 }, node: 'sayyid_ahwa', done: 'sayyid:ahwa', color: '#5a4a3a', apron: '#efe6d6', modelo: 'fig_trabalhador' },
+    // #483: três moradores novos ao norte da ahwa (fora da reta start → hasan → sayyid → fim do robô).
+    // Cada um lista só o que as suas cenas ensinam (#335; não têm ficha de conversa livre).
+    { id: 'salma', curriculo: ['arz.can.nomear-objetos', 'arz.gram.da-di', 'arz.can.falar-de-pertences', 'arz.gram.bitaa'], who: 'salma', at: { x: -3.2, z: -7.5 }, node: 'salma_shanta', done: 'salma:shanta', color: '#6a5a7a', modelo: 'base_young' },
+    { id: 'nadia', curriculo: ['arz.can.fazer-compras-no-mercado', 'arz.gram.aayiz', 'arz.can.perguntar-preco'], who: 'nadia', at: { x: 3.2, z: -21 }, node: 'nadia_souk', done: 'nadia:souk', color: '#7a5a3a', modelo: 'player_f' },
+    { id: 'karim', curriculo: ['arz.can.dar-numeros', 'arz.can.marcar-horario', 'arz.gram.kam'], who: 'karim', at: { x: -3.2, z: -35 }, node: 'karim_raqam', done: 'karim:raqam', color: '#3a6a5a', modelo: 'player_m' },
   ],
-  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan' },
-  memoria: ['hasan:', 'sayyid:'],
+  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim' },
+  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:'],
   dialog: {
-    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1 }, 'A1'),
-    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2 }, 'A2'),
-    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1 }, 'B1'),
+    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1 }, 'A1'),
+    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2 }, 'A2'),
+    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1 }, 'B1'),
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -56,6 +65,13 @@ export const cairo: CityContent = {
     { de: 'مصري', pt: 'egípcio (maṣri; mulher: maṣriyya)', re: 'مصري' },
     { de: 'جميل', pt: 'bonito, que legal (gamīl: no Cairo ج soa g)', re: 'جميل' },
     { de: 'حبيبي', pt: 'meu querido (ḥabībi), carinho de rua', re: 'حبيبي' },
+    // #483: termos dos Módulos 2–4 (posse, objetos, números, preço) que os três moradores novos ensinam.
+    { de: 'بتاع', pt: 'de, pertencente a (bitāʿ; fem. بتاعة = bitāʿit; بتاعي = meu, بتاعتك = teu)', re: 'بتاع' },
+    { de: 'إيه ده', pt: 'o que é isso? (ʾē da); resposta: ده كتاب = é um livro', re: 'إيه ده' },
+    { de: 'عايز', pt: 'querer (ʿāyiz; mulher: عايزة = ʿayza)', re: 'عايز' },
+    { de: 'كام', pt: 'quanto? (kām; بكام = por quanto?; الساعة كام = que horas?)', re: 'كام' },
+    { de: 'رقم', pt: 'número (raʾam; رقمي = meu número)', re: 'رقم' },
+    { de: 'جنيه', pt: 'libra egípcia (ginēh), a moeda do Egito', re: 'جنيه' },
   ],
   helpers: { repeat: 'تاني، لو سمحت.', slow: 'شوية شوية، لو سمحت.', bye: 'مع السلامة!', byePt: 'Tchau! (vai em paz)' },
 }
