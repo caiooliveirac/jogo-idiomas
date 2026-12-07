@@ -4,7 +4,7 @@ import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { CURRICULOS, itemCurriculo } from '../content/curriculo/index.ts'
 import { licao17 } from '../content/kyoto-licoes/licao-17.ts'
 import { licao18 } from '../content/kyoto-licoes/licao-18.ts'
-import { cobertura, conferirNorte, licoesDe, servidoPor, trechosDaCidade } from './curriculo.ts'
+import { cobertura, conferirNorte, licoesDe, normalizar, servidoPor, trechosDaCidade } from './curriculo.ts'
 import { capituloAtual, choose, glossAgora, newGame, sayFree, step, visibleChoices, walkTo, type Game } from './game.ts'
 import { dist, isBlocked } from './map.ts'
 import { pontosDoElo } from './elos.ts'
@@ -82,18 +82,22 @@ describe('Kyoto · Irodori 17 e 18', () => {
       expect(g.state.node).toBe('sato_mensagem')
       expect(sayFree(g, 'おちゃを飲みました。おいしかったです。')?.ok).toBe(true)
       expect(g.state.node).toBeNull()
+      expect(g.state.bubble?.line.de).toContain('ゆきさん')
       expect(g.state.flags).toContain('sato:mensagem')
       expect(capituloAtual(g.state, sato)).toBeNull()
 
       andar(g, yuki.at, 'yuki_oi')
-      expect(falas(g)).toContain('お寺の話、ありがとう')
+      expect(falas(g)).toMatch(/お寺の(話|メッセージ)、ありがとう/)
       erro(g)
       certa(g)
       certa(g)
       expect(g.state.node).toBe('yuki_ryoko')
       erro(g)
       certa(g)
+      expect(g.state.node).toBe('yuki_plano')
+      erro(g)
       certa(g)
+      expect(g.state.flags).toContain('yuki:onsen')
       expect(g.state.node).toBe('yuki_post')
       expect(sayFree(g, 'お寺に行きました。それから、だんごを食べました。楽しかったです。')?.ok).toBe(true)
       expect(g.state.node).toBeNull()
@@ -110,6 +114,7 @@ describe('Kyoto · Irodori 17 e 18', () => {
       expect(pontosDoElo(g.state, 'ja')).toBeGreaterThan(eloAntes)
       expect(g.state.node).toBeNull()
       andar(g, yuki.at, 'yuki_volta')
+      expect(falas(g)).toMatch(/温泉/)
       certa(g)
       expect(g.state.node).toBe('yuki_semglosa')
       expect(glossAgora(g)).not.toBe('sempre')
@@ -123,9 +128,60 @@ describe('Kyoto · Irodori 17 e 18', () => {
       const g = newGame(kyoto, kyotoMapa, level, { now: data })
       g.state.flags.push('mei:oi')
       andar(g, yuki.at, 'yuki_oi')
-      expect(falas(g)).toContain('お寺は好きですか')
-      expect(falas(g)).toContain('めいさんに会いましたね')
-      expect(falas(g)).not.toContain('お寺の話、ありがとう')
+      expect(falas(g)).toMatch(/お寺[はい、]*好きですか/)
+      expect(falas(g)).toMatch(/メイさんに(もう)?会いましたね/)
+      expect(falas(g)).not.toMatch(/お寺の(話|メッセージ)、ありがとう/)
     })
+  })
+
+  const nos = (level: (typeof LEVELS)[number]) =>
+    Object.entries(kyoto.dialog[level]).filter(([id]) => /^(sato|yuki)_/.test(id))
+
+  it('todo erro reformula com uma forma do item na boca do morador', () => {
+    for (const level of LEVELS) for (const [id, no] of nos(level)) {
+      const formas = (no.curriculo ?? []).flatMap(c => itemCurriculo(c)?.formas ?? []).flatMap(f => f.split(/[〜~]/u)).map(normalizar).filter(f => [...f].length > 1)
+      for (const c of no.choices.filter(c => !c.ok)) {
+        const fala = normalizar((c.reply ?? []).map(r => r.de).join(''))
+        expect(formas.some(f => fala.includes(f)), `${level} ${id}: ${c.de}`).toBe(true)
+      }
+    }
+  })
+
+  it('romaji só no A1, e A2/B1 não são cópia do A1', () => {
+    for (const level of LEVELS) for (const [id, no] of nos(level)) {
+      if (no.semGlosa) continue
+      for (const l of [...no.lines, ...no.choices.flatMap(c => c.reply ?? [])])
+        expect(l.pt.startsWith('«'), `${level} ${id}: ${l.pt}`).toBe(level === 'A1')
+    }
+    const falasDe = (level: (typeof LEVELS)[number]) => nos(level).flatMap(([, n]) => n.lines.map(l => l.de))
+    const [a1, a2, b1] = LEVELS.map(falasDe)
+    const diferentes = (x: string[], y: string[]) => x.filter((t, i) => t !== y[i]).length / x.length
+    expect(diferentes(a1, a2)).toBeGreaterThan(0.5)
+    expect(diferentes(a1, b1)).toBeGreaterThan(0.7)
+    const tamanho = (xs: string[]) => xs.join('').length
+    expect(tamanho(a2)).toBeGreaterThan(tamanho(a1))
+    expect(tamanho(b1)).toBeGreaterThan(tamanho(a2))
+  })
+
+  it('recusar o convite da Yuki também segue, e ela lembra o que foi combinado', () => {
+    const g = newGame(kyoto, kyotoMapa, 'A2', { now: data })
+    andar(g, yuki.at, 'yuki_oi')
+    certa(g); certa(g); certa(g)
+    expect(g.state.node).toBe('yuki_plano')
+    const recusa = visibleChoices(g).find(c => c.ok && !c.set?.length)!
+    expect(recusa.de).toContain('でも')
+    choose(g, recusa)
+    expect(g.state.node).toBe('yuki_post')
+    expect(g.state.flags).not.toContain('yuki:onsen')
+    certa(g)
+    expect(g.state.node).toBeNull()
+    g.state.jogoBase += 86400000
+    // Afasta-se e volta: o morador só abre a conversa quando o herói chega perto de novo.
+    const longe = { x: yuki.at.x, z: yuki.at.z + 7 }
+    expect(isBlocked(kyotoMapa, longe)).toBe(false)
+    g.state.player = { ...longe }
+    andar(g, yuki.at, 'yuki_volta')
+    expect(falas(g)).toContain('今度の予定は')
+    expect(falas(g)).not.toMatch(/温泉/)
   })
 })
