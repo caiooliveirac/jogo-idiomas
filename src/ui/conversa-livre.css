@@ -36,3 +36,6 @@
 .cl-caderno h3 { margin: .2rem 0; } .cl-caderno h4 { margin: .6rem 0 .2rem; }
 .cl-caderno ul { margin: 0; padding-left: 1.1rem; } .cl-caderno small { opacity: .7; }
 .cl-ap-form { display: flex; gap: .4rem; margin-top: .4rem; } .cl-ap-form input { flex: 1; text-transform: uppercase; }
+
+.cl [dir="rtl"] { unicode-bidi: isolate; text-align: right; }
+.cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left; }

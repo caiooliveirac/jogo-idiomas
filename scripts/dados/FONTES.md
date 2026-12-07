@@ -21,3 +21,7 @@ sorteadas uma vez dos mesmos pacotes e revisadas à mão. A tela do teste mostra
 `freq-ja.txt`, `lemas-ja.txt` (07/12, Kyoto): mesmo recorte do pacote `ja.json` do legado (wordfreq 3.1.1 + UD Japanese-GSD, CC BY-SA 4.0),
 gerados por `node scripts/freq-do-legado.mjs <pack.json>` (o script reproduz de/fr byte a byte). Japonês é contado por
 `Intl.Segmenter` (`src/core/segmentar.ts`), não por espaço. Referência ja: JLPT, listas não oficiais.
+
+`arz` (árabe egípcio falado): não há pacote arz no legado idiomas. O wordfreq oferece ar (árabe padrão),
+não uma lista representativa do dialeto egípcio. A exceção em `regua-base.json › semFrequencia`
+suspende apenas a raridade sem glosa; comprimento, palavras novas, reencontros e produção própria continuam cobrados.

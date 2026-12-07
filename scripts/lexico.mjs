@@ -7,7 +7,7 @@
 //                                                  o que reusar, o que pedir e o que falta do núcleo de frequência
 import { readFileSync, existsSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
-import { DOSE_BROTO, DOSE_FIRME, ESTREIA_MIN, PORQUE, duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, regua, resumo } from '../src/core/lexico.ts'
+import { DOSE_BROTO, DOSE_FIRME, ESTREIA_MIN, PORQUE, duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, regua, resumo, temExcecaoFrequencia } from '../src/core/lexico.ts'
 import { revSemPalavra } from '../src/core/rev.ts'
 import { LEVELS } from '../src/core/types.ts'
 
@@ -18,7 +18,8 @@ const cidades = Object.values(world.cities).map(c => c.content)
 const freqs = {}, lemas = {}
 for (const c of cidades) {
   if (existsSync(new URL(`freq-${c.lang}.txt`, dados))) freqs[c.lang] ??= lerFreq(ler(`freq-${c.lang}.txt`))
-  else console.log(`sem lista de frequência para "${c.lang}" (${c.id}): veja scripts/dados/FONTES.md`)
+  else if (temExcecaoFrequencia(base, c.lang)) console.log(`sem lista de frequência para "${c.lang}" (${c.id}): ${base.semFrequencia[c.lang]}`)
+  else throw new Error(`Sem frequência nem exceção documentada para ${c.lang}`)
   if (existsSync(new URL(`lemas-${c.lang}.txt`, dados))) lemas[c.lang] ??= lerLemas(ler(`lemas-${c.lang}.txt`))
 }
 const args = process.argv.slice(2)

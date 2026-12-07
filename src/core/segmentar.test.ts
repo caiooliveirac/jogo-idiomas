@@ -23,3 +23,23 @@ describe('japonês sem espaço entre palavras', () => {
     expect(matchChoice('すごい', choices)?.pt).toBe('Que incrível!')
   })
 })
+
+describe('árabe com espaços', () => {
+  it('conta palavras com harakat e pontuação árabe', () => {
+    expect(palavras('أَهْلًا، إزيك؟')).toEqual(['أَهْلًا', 'إزيك'])
+    expect(palavras('اهلا ازيك')).toEqual(['اهلا', 'ازيك'])
+  })
+  it('casa escrita com ou sem harakat, hamza, tatweel, maqṣūra e tāʾ marbūṭa', () => {
+    const choices: Choice[] = [
+      { de: 'أنا مصرية', pt: 'Sou egípcia', ok: true },
+      { de: 'إلى البيت', pt: 'Para casa', ok: true },
+      { de: 'آه', pt: 'Sim', ok: true },
+    ]
+    expect(matchChoice('أَنَا مِصْرِيَّة', choices)).toBe(choices[0])
+    expect(matchChoice('انا مصريه', choices)).toBe(choices[0])
+    expect(matchChoice('إلـى البيت؟', choices)).toBe(choices[1])
+    expect(matchChoice('الي البيت', choices)).toBe(choices[1])
+    expect(matchChoice('اه', choices)).toBe(choices[2])
+    expect(matchChoice('شكرا', choices)).toBeNull()
+  })
+})

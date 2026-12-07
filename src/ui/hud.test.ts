@@ -6,7 +6,7 @@ import { newGame, step, sayFree, consultWord, saveWordInGame, objectivePos, hint
 import { SAVE_VERSION } from '../core/pedagogia.ts'
 import { DAY_MS, review } from '../core/vocab.ts'
 import { botTick, runBot } from '../core/bot.ts'
-import { completedChallengeIds, newlyCompletedChallenges, renderDialogHtml, renderStartScreenHtml } from './hud.ts'
+import { completedChallengeIds, newlyCompletedChallenges, renderBubbleHtml, renderDialogHtml, renderStartScreenHtml } from './hud.ts'
 import { renderForecastCard } from './missao.ts'
 import {
   cityChallenges,
@@ -391,5 +391,32 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
     expect(strasbourgHtml).toContain('francês')
     expect(strasbourgHtml).not.toContain('Freiburg')
     expect(strasbourgHtml).not.toContain('alemão')
+  })
+})
+
+describe('direção do texto-alvo', () => {
+  it.each(['arz', 'ar', 'de', 'fr', 'ja'])('%s: fala, escolha, apoio, despedida, resposta e balão isolam a glosa', lang => {
+    const g = openLena('A1')
+    const line = { who: 'lena', de: 'أهلا', pt: 'Olá' }
+    g.city = { ...g.city, lang, lexicon: [], helpers: { repeat: 'تاني', slow: 'بشويش', bye: 'سلام' },
+      dialog: { ...g.city.dialog, A1: { teste: { lines: [line], choices: [{ de: 'أهلا', pt: 'Olá', ok: true }] } } } }
+    g.state.node = 'teste'
+    g.state.shown = [line]
+    const html = renderDialogHtml(g)
+    const bubble = renderBubbleHtml(line, g.city, 'sempre')
+    if (lang === 'arz' || lang === 'ar') {
+      const attr = `lang="${lang}" dir="rtl"`
+      expect(html).toContain(`<span class="de" ${attr}>أهلا</span>`)
+      expect(html).toContain(`data-c="0"><span ${attr}>أهلا</span><small>Olá</small>`)
+      expect(html).toContain(`data-h="repeat">🔁 <span ${attr}>تاني</span>`)
+      expect(html).toContain(`<span ${attr}>سلام</span><small>sair da conversa</small>`)
+      expect(html).toMatch(new RegExp(`<input name="t"[^>]*${attr}>`))
+      expect(bubble).toContain(`<span ${attr}>أهلا</span><small>Olá</small>`)
+    } else {
+      expect(html).not.toContain('dir="rtl"')
+      expect(bubble).not.toContain('dir="rtl"')
+    }
+    expect(html).toContain('<span class="pt">Olá</span>')
+    expect(bubble).toContain('<small>Olá</small>')
   })
 })

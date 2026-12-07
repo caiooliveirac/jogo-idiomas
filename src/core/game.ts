@@ -1,3 +1,4 @@
+import { grafiaAr } from './conversa/escrita.ts'
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { segmentar, semEspaco } from './segmentar.ts'
@@ -307,7 +308,7 @@ export interface RecordEvidenceMeta {
 
 function nomeIdioma(lang: string): string {
   const l = lang.trim().toLowerCase()
-  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l
+  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'arz' ? 'árabe egípcio' : l === 'ar' ? 'árabe padrão' : l
 }
 
 /**
@@ -790,7 +791,9 @@ const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
 const toks = (t: string) => semEspaco(t)
   ? segmentar(t.replace(/[、。！？!?]/g, ' ')).filter(w => !/^[はをがにでのもねよかへとさん]$/.test(w)) // partículas = STOP do japonês
-  : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+  : /\p{Script=Arabic}/u.test(t)
+    ? (grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? [])
+    : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
 export function matchChoice(text: string, choices: Choice[]): Choice | null {
   const said = new Set(toks(text))

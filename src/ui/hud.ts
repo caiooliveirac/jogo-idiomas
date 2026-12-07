@@ -1,3 +1,4 @@
+import { rtlAttr } from './direcao-texto.ts'
 // Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
 import type { Game } from '../core/game.ts'
 import { aceitarConvite, encerrarConversa, activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
@@ -17,7 +18,7 @@ import {
   type NearbyInteriorAction, type NearbyPortalMatch,
 } from '../core/interiores.ts'
 import { renderInteriorBannerHtml } from './interior.ts'
-import type { Level, Line } from '../core/types.ts'
+import type { CityContent, LevelTuning, Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
 import { pathLength } from '../core/map.ts'
@@ -88,6 +89,7 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
       ? 'Uma manhã na praça da catedral em francês.'
       : opts.lang === 'ja'
       ? 'Uma manhã na rua do templo, em japonês.'
+      : opts.lang === 'arz' ? 'Uma manhã no Cairo, em árabe egípcio.'
       : 'Uma manhã na praça da catedral.'
 
   const continueLabel = opts.hasProgress
@@ -283,6 +285,13 @@ function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
   </section>`
 }
 
+/** Balão do mundo, com glosa separada da fala. */
+export function renderBubbleHtml(line: Line, city: CityContent, gloss: LevelTuning['gloss']): string {
+  const fala = renderVocabText(line.de, city.lexicon, { source: 'dialogo' })
+  const dir = rtlAttr(city.lang)
+  return `<b>${esc(city.speakers[line.who] ?? line.who)}</b> ${dir ? `<span lang="${esc(city.lang)}"${dir}>${fala}</span>` : fala}${gloss === 'sempre' ? `<small>${esc(line.pt)}</small>` : ''}`
+}
+
 /**
  * Função pura: devolve o HTML do diálogo com palavras/expressões do lexicon tocáveis,
  * controles declarativos de motivos musicais e respeito à regra de `gloss` (A1/A2/B1). Testável sem navegador.
@@ -290,15 +299,17 @@ function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
 export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
   const gloss = glossAgora(g)
+  const dir = rtlAttr(g.city.lang)
+  const alvo = (text: string) => dir ? `<span lang="${esc(g.city.lang)}"${dir}>${esc(text)}</span>` : esc(text)
   const names = g.city.speakers
   const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}">
-      <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}">${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
+      <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}"${dir}>${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
       ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button type="button" class="glosa" data-i="${i}" aria-label="${esc(`Ver tradução da fala ${i + 1}`)}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
     </div>`).join('')
   const motifsHtml = renderMotifsHtml(g, motifState)
   const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
   const cs = visibleChoices(g)
-  const choices = cs.map((c, i) => `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${esc(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
+  const choices = cs.map((c, i) => `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${alvo(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
   const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'i').test(c.de)))
   const choiceVocab = wordsInChoices.length ? `<p class="choice-vocab"><small>Palavras das respostas:</small> ${wordsInChoices.map(w =>
     renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'i').test(c.de))?.de })).join(' ')}</p>` : ''
@@ -308,16 +319,16 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
   }).join('')
   const bye = g.city.helpers.bye
   const sair = bye
-    ? `<button type="button" class="escolha despedida" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}">${esc(bye)}</span><small>sair da conversa</small></button>`
+    ? `<button type="button" class="escolha despedida" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}"${dir}>${esc(bye)}</span><small>sair da conversa</small></button>`
     : ''
   return `<button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
     <div class="falas">${lines}</div>
     ${motifsHtml}
-    <div class="apoio"><button type="button" data-h="repeat">🔁 ${esc(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${esc(g.city.helpers.slow)}</button></div>
+    <div class="apoio"><button type="button" data-h="repeat">🔁 ${alvo(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${alvo(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
     <div class="escolhas">${choices}${locked}${sair}</div>
     ${choiceVocab}
-    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
+    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"${dir}><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
 }
 
 export interface HudPedagogyHooks {
@@ -698,7 +709,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (key !== bubbleKey) {
           bubbleKey = key
           const gloss = g.city.tuning[s.level].gloss
-          bub.innerHTML = `<b>${esc(g.city.speakers[s.bubble.line.who] ?? s.bubble.line.who)}</b> ${renderVocabText(s.bubble.line.de, g.city.lexicon, { source: 'dialogo' })}${gloss === 'sempre' ? `<small>${esc(s.bubble.line.pt)}</small>` : ''}`
+          bub.innerHTML = renderBubbleHtml(s.bubble.line, g.city, gloss)
           const line = s.bubble.line
           bub.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
             const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
