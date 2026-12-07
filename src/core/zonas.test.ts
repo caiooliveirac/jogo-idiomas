@@ -4,6 +4,7 @@ import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ELENCO_BASE } from '../content/elenco.ts'
+import { ITENS_BASE, rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import { FICHAS } from '../content/conversa/index.ts'
 import { faltas, medir } from './metas.ts'
@@ -66,5 +67,12 @@ describe('zonas do repositório', () => {
   it('elenco antigo congelado: morador novo vai em src/content/<cidade>-elenco.ts', () => {
     // Se este teste falhou porque você acrescentou um morador aqui, mova-o para o elenco da cidade dele.
     expect(Object.keys(ELENCO_BASE)).toEqual(["heroi","hug","lena","mia","hoffmann","yilmaz","meier","joris","sommer","lenz","seidel","vogt","haruto","tanaka","mei","laoma","xiaoyun","laobai","yangayi","laozhou","hejie","liushifu","aqiang","fangli","sujing","sayyid","hasan","salma","nadia","karim","tarek","nico","selin","fumiko","kazuo","daiki","ana","roux","henri","mathis","lucie","bastien","odile","colette","etienne","marguerite"])
+  })
+  it('itens: a base fica congelada; item novo vai em src/content/<cidade>-itens.ts', () => {
+    // Antes toda missão de cidade acrescentava o seu item no fim de rpg.ts › items e as cidades colidiam.
+    expect(ITENS_BASE.map(i => i.id)).toEqual(["brezel","laugenstange","nusszopf","tuete","schiffle","lenda-baechle","croissant","shai","pain","cafe-fr","tarte-flambee","jus-pomme","carte-horloge","dango","paomo","cancao-alsacia","dedicatoria-ill","bilhete-trem","carta-weber","mot-roux","wanderbuch-dedicace-henri","wanderbuch-tampon-roux","partition-ponts","baguette-henri","gravure-cathedrale","carte-kammerzell","kougelhopf-theo","tarte-fournee","recado-henri","livro-alsacia","bestellzettel-hug","honig","mel-floresta","vela-madeira","pao-mel","wanderbuch","kiesel-rhein","foto-krokodil","wanderbuch-stempel-sommer","notiz-lenz","wanderbuch-stempel-hug","wanderbuch-stempel-vogt","wanderbuch-stempel-lenz","brief-joris","karte-ana","wanderbuch-stempel-henri","mein-schiffle","kaffee","birne","karte-haruto","apfel","bergkaese","medalha-barco-salvo","medalha-stammkunde","medalha-boato","medalha-stammtisch","medalha-opa-trick","medalha-eigenes-boot","medalha-gastgeber","medalha-du","medalha-rhein","elo-de-bronze","elo-de-prata","elo-de-ouro","elo-de-platina","elo-de-diamante","elo-de-mestre","elo-de-grao-mestre","elo-de-desafiante","elo-fr-bronze","elo-fr-prata","elo-fr-ouro","elo-fr-platina","elo-fr-diamante","elo-fr-mestre","elo-fr-grao-mestre","elo-fr-desafiante","medalha-stempelkarte","medalha-gemerkt","stempelkarte-hug","mapa-praca","roteiro-camille"])
+    const ids = rpg.items.map(i => i.id)
+    expect(new Set(ids).size, 'id de item repetido').toBe(ids.length)
+    expect(zonaDe('src/content/cairo-itens.ts', m)).toBe('cidade:cairo')
   })
 })
