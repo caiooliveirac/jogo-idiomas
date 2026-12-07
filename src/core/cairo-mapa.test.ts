@@ -36,9 +36,10 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     // base atual da main: céu, luz e chão próprios do Cairo (#493, ambiente = 3); este lote não toca ambiente
     expect(md.ambiente).toBe(3)
     expect(md.ruas).toBe(0)
-    expect(md.fachadas).toBe(0) // sem kitCasas ainda: o greybox continua desenhado
-    expect(md.kit).toBe(0)
-    expect(md.marcos).toBe(0)
+    // arte do motor visual do Cairo (#412): kit de 6 casas egípcias enche as fachadas comuns; Qalawun, sabil e ahwa pintados
+    expect(md.fachadas).toBe(67)
+    expect(md.kit).toBe(6)
+    expect(md.marcos).toBe(3)
     expect(md.enfeites).toBe(0)
     expect(md.interiores).toBe(1)
     // base atual da main: 6 moradores com corpo e 6 fichas de conversa (#532, #558); este lote não toca gente
@@ -46,7 +47,7 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     expect(md.conversa).toBe(6)
     expect(md.missoes).toBe(0)
     expect(m.estilo).toBe('egito')
-    expect(m.kitCasas).toBeUndefined()
+    expect(m.kitCasas).toEqual(['cairo-casa1', 'cairo-casa2', 'cairo-casa3', 'cairo-casa4', 'cairo-casa5', 'cairo-casa6'])
     expect(m.water).toEqual([])
   })
 
@@ -222,7 +223,7 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
   })
 
   it('casario: sem kit nada muda; com o kit futuro do Cairo as casas comuns viram fileiras válidas', () => {
-    expect(casario(m)).toEqual([])
+    expect(casario({ ...m, kitCasas: undefined })).toEqual([])
     const comuns = casasComuns(m)
     for (const b of novos.filter(b => b.kind === 'cairo')) expect(comuns, JSON.stringify(b)).toContain(b)
     const vagas = casario({ ...m, kitCasas: ['cairo-casa1', 'cairo-casa2', 'cairo-casa3'] })

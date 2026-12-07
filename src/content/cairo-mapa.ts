@@ -79,16 +79,18 @@ export const cairoMapa: MapData = {
   estilo: 'egito',
   bounds: { minX: -24, maxX: 72, minZ: -60, maxZ: 32 },
   ground: '#cdb994',
+  // Casario do motor visual (kit próprio do Cairo: mashrabiya, faixas ablaq, portas de madeira).
+  kitCasas: ['cairo-casa1', 'cairo-casa2', 'cairo-casa3', 'cairo-casa4', 'cairo-casa5', 'cairo-casa6'],
   street: { x: 0, z: -14, w: 10, d: 88 },
   boxes: [
     // ── oeste (x < 0), do sul para o norte ──
     { x: -8.5, z: 23, w: 7, d: 8, floors: 3, color: CAL, kind: 'cairo', frente: '+x' },
     { x: -8.5, z: 14, w: 7, d: 8, floors: 3, color: POEIRA, kind: 'cairo', frente: '+x' },
     // a ahwa: porta para a rua (leste); o portal do interior fica no vestíbulo (cairo-interiores.ts)
-    { x: -8.5, z: 4, w: 7, d: 8, floors: 2, color: OCRE, name: CAIRO_NOMES.ahwa, entry: 'east', kind: 'cairo', frente: '+x' },
+    { x: -8.5, z: 4, w: 7, d: 8, floors: 2, color: OCRE, name: CAIRO_NOMES.ahwa, entry: 'east', kind: 'cairo', frente: '+x', modelo: { nome: 'cairo-ahwa', giro: 0 } },
     { x: -8.5, z: -4, w: 7, d: 7.5, floors: 3, color: ARENITO, kind: 'cairo', frente: '+x' },
     // Bayn al-Qasrayn: o Complexo de Qalawun (madrasa, mausoléu e bimaristan) toma a frente oeste da rua
-    { x: -14, z: -20, w: 18, d: 22, h: 14, color: ARENITO, name: CAIRO_NOMES.qalawun, kind: 'mesquita' },
+    { x: -14, z: -20, w: 18, d: 22, h: 14, color: ARENITO, name: CAIRO_NOMES.qalawun, kind: 'mesquita', modelo: { nome: 'cairo-qalawun', giro: 0 } },
     { x: -8.5, z: -36, w: 7, d: 8, floors: 3, color: CAL, kind: 'cairo', frente: '+x' },
     { x: -8.5, z: -46, w: 7, d: 9, floors: 2, color: POEIRA, kind: 'cairo', frente: '+x' },
     // ── leste (x > 0), do sul para o norte ──
@@ -99,7 +101,7 @@ export const cairoMapa: MapData = {
     { x: 8.5, z: -21, w: 7, d: 12, floors: 3, color: PEDRA, kind: 'cairo', frente: '-x' },
     { x: 8.5, z: -33, w: 7, d: 8, floors: 2, color: ARENITO, kind: 'cairo', frente: '-x' },
     // sabil-kuttab solto no norte (lado menor 6 m < MONUMENTAL: grade de bronze do sabil e loggia do kuttab, sem cúpula)
-    { x: 8, z: -44, w: 6, d: 6.5, h: 10, color: PEDRA, name: CAIRO_NOMES.katkhuda, kind: 'mesquita' },
+    { x: 8, z: -44, w: 6, d: 6.5, h: 10, color: PEDRA, name: CAIRO_NOMES.katkhuda, kind: 'mesquita', modelo: { nome: 'cairo-sabil-katkhuda', giro: Math.PI } },
     // arco pontudo atravessando a rua no fim do trecho: só os pilares bloqueiam
     { x: 0, z: -52, w: 10, d: 0.9, h: 7, color: OCRE, name: CAIRO_NOMES.arco, kind: 'arco' },
     ...QUARTEIROES_LESTE,
