@@ -1,0 +1,2 @@
+{"destino":"freiburg (boot frio)","estado":"pronto","interacaoMs":17119,"prontaMs":16470,"paredeMs":32552,"transicaoSoDepoisDoQuadro":true,"fps":0.6,"p95QuadroMs":2716.6,"quadros":3,"memoria":{"geometries":121,"textures":90,"programs":22,"cacheModelos":69,"heap":314651136,"cenasVivas":1}}
+{"destino":"strasbourg","estado":"pronto","interacaoMs":9238,"prontaMs":8888,"paredeMs":30906,"transicaoSoDepoisDoQuadro":true,"fps":0.7,"p95QuadroMs":2133.3,"quadros":3,"memoria":{"geometries":69,"textures":49,"programs":21,"cacheModelos":26,"heap":279604593,"cenasVivas":1}}
