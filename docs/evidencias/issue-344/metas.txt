@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs strasbourg --eixo fachadas --minimo 24
+
+Strasbourg · Place de la Cathédrale · fachadas figurantes (casario com o kit da cidade): 24 / 24 ✓ bateu, pare aqui

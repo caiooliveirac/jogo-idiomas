@@ -21,3 +21,11 @@ sorteadas uma vez dos mesmos pacotes e revisadas à mão. A tela do teste mostra
 `freq-ja.txt`, `lemas-ja.txt` (07/12, Kyoto): mesmo recorte do pacote `ja.json` do legado (wordfreq 3.1.1 + UD Japanese-GSD, CC BY-SA 4.0),
 gerados por `node scripts/freq-do-legado.mjs <pack.json>` (o script reproduz de/fr byte a byte). Japonês é contado por
 `Intl.Segmenter` (`src/core/segmentar.ts`), não por espaço. Referência ja: JLPT, listas não oficiais.
+
+`freq-zh.txt`, `lemas-zh.txt` (07/12, Xi'an): mesmo recorte do pacote `zh.json` do legado (wordfreq 3.1.1 + UD Chinese-GSD, CC BY-SA 4.0),
+gerados por `node scripts/freq-do-legado.mjs <pack.json>`. Mandarim é contado por `Intl.Segmenter('zh', ...)`
+(`src/core/segmentar.ts`), não por espaço. Referência zh: HSK 3.0 (2025, CLEC — HSK 1 = 300 palavras, HSK 2 = 500).
+Procedência conferida (revisão #297 em `mission/261`, trazida pela #318): `zh.json` do legado (sha256 `2554a5a6…c22d16`)
+→ `node scripts/freq-do-legado.mjs zh.json` → 6053 formas e 3000 lemas, idênticos byte a byte aos commitados.
+Como `Intl.Segmenter('zh')` junta pares comuns (`我在`, `都可以`) que a lista separa, a régua aceita composto de 2–4 hanzi
+quando cada pedaço está entre os 800 mais comuns (`compostoComumZh` em `src/core/lexico.ts`).

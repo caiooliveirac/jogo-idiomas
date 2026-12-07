@@ -1,7 +1,8 @@
 // Gerador de missão (o "editor interno"): cria o esqueleto e liga a encanação, para o agente gastar token só nas falas.
 // Uso: npm run novo -- <slug> --npc <id> [--who <speaker>] [--cidade freiburg] [--prefixo <flag>] [--seco]
 // Cria src/content/<cidade>-<slug>.ts (A1/A2/B1 com marcadores PREENCHER), src/core/<slug>.test.ts (falha enquanto
-// houver PREENCHER) e registra import, spreads A1/A2/B1 e prefixo de memória em src/content/<cidade>.ts.
+// houver PREENCHER) e registra import, spreads A1/A2/B1 e prefixo de memória em src/content/<cidade>.ts — em
+// `comOpcoesExtras({ ...X.A1 }, 'A1', ...)` (Freiburg, Strasbourg) ou em `dialog: { A1: { ... }, ... }` (inclusive `{}`).
 // Não posiciona morador nem mexe no mapa: imprime a linha do NPC para colar (posição pede `npm run fatia`/mapa).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -96,13 +97,47 @@ if (src.includes(`'${flag}'`)) { console.error(`flag já usada em ${cidadeTs}: $
 const antes = src
 const imports = [...src.matchAll(/^import .*$/gm)]
 const ultimo = imports[imports.length - 1]
-src = src.slice(0, ultimo.index + ultimo[0].length) + `\nimport { ${CONST} } from './${cidade}-${slug}.ts'` + src.slice(ultimo.index + ultimo[0].length)
+const aposImports = ultimo ? ultimo.index + ultimo[0].length : 0
+src = src.slice(0, aposImports) + (ultimo ? '\n' : '') + `import { ${CONST} } from './${cidade}-${slug}.ts'` + (ultimo ? '' : '\n') + src.slice(aposImports)
 for (const L of ['A1', 'A2', 'B1']) {
+  // 1º padrão (Freiburg, Strasbourg): comOpcoesExtras({ ...XXX.A1 }, 'A1', ...). Senão: dialog: { A1: { ... } } (Xi'an).
   const re = new RegExp(`(\\.\\.\\.[A-Z_0-9]+\\.${L})(\\s*\\},\\s*'${L}')`)
-  if (!re.test(src)) { console.error(`não achei onde somar ${L} em ${cidadeTs}; registre à mão: ...${CONST}.${L}`); process.exit(1) }
-  src = src.replace(re, `$1, ...${CONST}.${L}$2`)
+  if (re.test(src)) { src = src.replace(re, `$1, ...${CONST}.${L}$2`); continue }
+  const lit = somarNoLiteral(src, L, `...${CONST}.${L}`)
+  if (lit === null) { console.error(`não achei onde somar ${L} em ${cidadeTs}; registre à mão: ...${CONST}.${L}`); process.exit(1) }
+  src = lit
 }
-if (!src.includes(`'${pre}:'`)) src = src.replace(/(memoria:\s*\[)/, `$1'${pre}:', `)
+if (!src.includes(`'${pre}:'`)) src = /memoria:\s*\[\s*\]/.test(src) ? src.replace(/memoria:\s*\[\s*\]/, `memoria: ['${pre}:']`) : src.replace(/(memoria:\s*\[)/, `$1'${pre}:', `)
+
+/** Fim (índice) do bloco que abre em `src[i] === '{'`, pulando strings, template e comentários; -1 se não fechar. */
+function fecha(src, i) {
+  let fundo = 0
+  for (let k = i; k < src.length; k++) {
+    const c = src[k]
+    if (c === '/' && src[k + 1] === '/') { k = src.indexOf('\n', k); if (k < 0) return -1; continue }
+    if (c === '/' && src[k + 1] === '*') { k = src.indexOf('*/', k + 2); if (k < 0) return -1; k++; continue }
+    if (c === "'" || c === '"' || c === '`') { for (k++; k < src.length && src[k] !== c; k++) if (src[k] === '\\') k++; continue }
+    if (c === '{') fundo++
+    else if (c === '}' && --fundo === 0) return k
+  }
+  return -1
+}
+
+/** `dialog: { A1: { ... }, ... }`: soma o spread no fim do objeto do nível (aceita `{}`); null se o nível não for literal. */
+function somarNoLiteral(src, L, spread) {
+  const d = /\bdialog\s*:\s*\{/.exec(src)
+  if (!d) return null
+  const ini = d.index + d[0].length - 1, fim = fecha(src, ini)
+  if (fim < 0) return null
+  const m = new RegExp(`([{,]\\s*)${L}\\s*:\\s*\\{`).exec(src.slice(ini, fim))
+  if (!m) return null
+  const abre = ini + m.index + m[0].length - 1, fechaNivel = fecha(src, abre)
+  if (fechaNivel < 0 || fechaNivel > fim) return null
+  const dentro = src.slice(abre + 1, fechaNivel)
+  const corpo = dentro.trimEnd()
+  const novo = !corpo.trim() ? ` ${spread} ` : corpo.endsWith(',') ? `${corpo} ${spread}${dentro.slice(corpo.length) || ' '}` : `${corpo}, ${spread}${dentro.slice(corpo.length) || ' '}`
+  return src.slice(0, abre + 1) + novo + src.slice(fechaNivel)
+}
 
 const npcLinha = `{ id: '${npc}', who: '${who}', at: { x: ${P}, z: ${P} }, node: '${no}', done: '${flag}' }`
 if (seco) {

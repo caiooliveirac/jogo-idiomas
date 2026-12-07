@@ -62,6 +62,21 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
     expect(s.get('ja.can.aceitar-bebida')).toContain('kyoto/tanaka_oi')
     expect(s.get('ja.can.falar-do-trabalho')).toContain('kyoto/morador:haruto')
   })
+  it("Xi'an: norte cobrado, Lições 1, 4 e 7 + comida de Xi'an servidas e ditas pelo jogador", () => {
+    const xian = world.cities.xian!.content
+    expect(NORTE_COBRADO).toContain('xian')
+    expect(conferirNorte(xian, CURRICULOS.zh)).toEqual([])
+    const s = servidoPor(xian)
+    expect(s.get('zh.can.cumprimentar')).toContain('xian/xiaoyun_beiyuanmen')
+    expect(s.get('zh.can.perguntar-caminho')).toContain('xian/xiaoyun_caminho')
+    expect(s.get('zh.can.pedir-comida')).toContain('xian/laoma_paomo')
+    expect(s.get('zh.can.comer-comida-de-xian')).toContain('xian/morador:laoma')
+    expect(s.get('zh.can.pagar-com-celular')).toContain('xian/laoma_pago')
+    const cob = cobertura(CURRICULOS.zh, trechosDaCidade(xian))
+    for (const id of ['zh.can.apresentar-se', 'zh.can.perguntar-caminho', 'zh.can.pedir-comida', 'zh.can.pagar-com-celular']) {
+      expect(cob.find(c => c.item === id)?.jogadorDiz, id).toBe(true)
+    }
+  })
 })
 
 import { contemFragmento, fragmentosDoItem, normalizar, normalizarPalavras, textoComparavel, ID_CURRICULO } from './curriculo.ts'

@@ -1,0 +1,3 @@
+  laoma:paomo  ← xian/laoma_pago
+  laoma:pediu  ← xian/laoma_paomo
+  xiaoyun:oi  ← xian/xiaoyun_beiyuanmen

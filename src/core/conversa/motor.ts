@@ -5,8 +5,9 @@
 import type { EvidenciaNivel, ItemCurriculo } from '../curriculo.ts'
 import { EVIDENCIA_NIVEIS, ehFormaLatina, normalizarPalavras } from '../curriculo.ts'
 import type { Level } from '../types.ts'
+import { segmentar } from '../segmentar.ts'
 import { normalizar } from './escrita.ts'
-import type { Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
+import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
 export interface RegistroAprendizado {
   v: 1
@@ -17,6 +18,8 @@ export interface RegistroAprendizado {
   dispensadas: string[]
   /** Lição que o jogador escolheu seguir, por idioma (lida pelo progresso de lições do currículo). */
   licaoFoco?: Record<string, string>
+  /** Erros corrigidos pelos moradores, como itens de revisão (erros.ts). */
+  erros?: ErroRegistrado[]
 }
 
 export const registroVazio = (): RegistroAprendizado => ({ v: 1, evidencias: [], segundos: {}, dispensadas: [] })
@@ -25,7 +28,7 @@ const TETO_EVIDENCIAS = 4000
 export function normalizarRegistro(raw: unknown): RegistroAprendizado {
   const r = raw as Partial<RegistroAprendizado> | null
   if (!r || r.v !== 1 || !Array.isArray(r.evidencias)) return registroVazio()
-  return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])], ...(r.licaoFoco ? { licaoFoco: { ...r.licaoFoco } } : {}) }
+  return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])], ...(r.licaoFoco ? { licaoFoco: { ...r.licaoFoco } } : {}), erros: Array.isArray(r.erros) ? r.erros.slice(-300) : [] }
 }
 
 /** Partes comparáveis de cada forma: "わたしは〜です" vira ["わたしは", "です"] (todas precisam aparecer). */
@@ -232,7 +235,20 @@ function juntar(lista: string[], novos: string[], teto: number) {
 }
 
 const TETO_LEMBRANCAS = 40
-const palavras = (t: string) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9\u3040-\u9fff]+/).filter(w => w.length >= 3))
+/** Palavras-chave para a pertinência de lembranças. Em mandarim (`lang: 'zh'`), o bloco CJK inteiro
+ * não é palavra: o Intl.Segmenter('zh') separa (我要|一个|羊肉|泡|馍) e o pedaço de 1 hanzi é gramática.
+ * Sem o idioma, fica o comportamento antigo (blocos de 3+ letras), que vale para de/fr/ja. */
+const palavras = (t: string, lang?: string) => {
+  const norm = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const out = new Set<string>()
+  for (const run of norm.split(/[^a-z0-9\u3040-\u9fff]+/)) {
+    if (!run) continue
+    if (lang === 'zh' && /[\u4e00-\u9fff]/.test(run)) {
+      for (const w of segmentar(run, 'zh')) if (w.length >= 2) out.add(w)
+    } else if (run.length >= 3) out.add(run)
+  }
+  return out
+}
 
 /**
  * Aplica o que o turno trouxe para a relação: lembranças novas (com origem), correções, promessas cumpridas,
@@ -283,11 +299,11 @@ export function resumoRelacao(m: MemoriaNpc): string {
  * Só as lembranças pertinentes para este turno: importância, assunto que o jogador acabou de puxar,
  * promessa aberta e se já foi mencionada há pouco (para não repetir). Teto pequeno: contexto curto.
  */
-export function lembrancasPertinentes(lembrancas: readonly Lembranca[], entrada: string, assunto: string, turnoAtual: number, teto = 6): Lembranca[] {
-  const chave = palavras(`${entrada} ${assunto}`)
+export function lembrancasPertinentes(lembrancas: readonly Lembranca[], entrada: string, assunto: string, turnoAtual: number, teto = 6, lang?: string): Lembranca[] {
+  const chave = palavras(`${entrada} ${assunto}`, lang)
   const nota = (l: Lembranca) => {
     let n = l.importancia * 2
-    for (const w of palavras(l.texto)) if (chave.has(w)) n += 3
+    for (const w of palavras(l.texto, lang)) if (chave.has(w)) n += 3
     if (l.tipo === 'prometeu' && l.estado === 'aberta') n += 3
     if (turnoAtual - l.mencionadaEm <= 3) n -= 4
     return n
