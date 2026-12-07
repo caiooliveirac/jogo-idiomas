@@ -64,7 +64,8 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
   })
 })
 
-import { fragmentosDoItem, normalizar, ID_CURRICULO } from './curriculo.ts'
+import { contemFragmento, fragmentosDoItem, normalizar, normalizarPalavras, textoComparavel, ID_CURRICULO } from './curriculo.ts'
+import { acharItens } from './conversa/motor.ts'
 import { LEVELS } from './types.ts'
 
 describe('francês: cobertura e norte por nível', () => {
@@ -118,7 +119,7 @@ describe('francês: cobertura e norte por nível', () => {
         for (const id of node.curriculo ?? []) {
           const item = itemCurriculo(id)!
           expect(item, id).toBeTruthy()
-          expect(fragmentosDoItem(item).some(f => texto.some(t => normalizar(t.texto).includes(f))), nivel + '/' + no + ': ' + id).toBe(true)
+          expect(fragmentosDoItem(item).some(f => texto.some(t => contemFragmento(textoComparavel(t.texto), f))), nivel + '/' + no + ': ' + id).toBe(true)
         }
       }
     }
@@ -129,5 +130,48 @@ describe('francês: cobertura e norte por nível', () => {
     expect(s.get('fr.can.classificar-livro')).toContain('strasbourg/morador:henri')
     expect(s.get('fr.can.falar-do-trabalho')).toContain('strasbourg/morador:joris')
     expect(s.get('fr.gram.venir-de')).toContain('strasbourg/henri_prova')
+    expect(s.get('fr.can.perguntar')).toContain('strasbourg/henri_prova')
+    expect(s.get('fr.can.apresentar-se')).toContain('strasbourg/theo_estreia')
+  })
+})
+
+// Revisão #279: primeiro idioma latino. Sem espaço entre palavras, forma curta casava dentro de outra palavra.
+describe('francês: casamento por palavra inteira (anti-falso-positivo)', () => {
+  const fr = CURRICULOS.fr
+  const ondeEsta = (id: string, texto: string) => cobertura(fr, [{ texto, onde: 'teste', quem: 'npc' }]).find(c => c.item === id)!.onde.length > 0
+  it('forma latina vira palavras: apóstrofo, hífen, « », caixa e NFC', () => {
+    expect(normalizarPalavras('« S’IL VOUS PLAÎT ! »')).toBe(normalizarPalavras("s'il vous plaît"))
+    expect(normalizarPalavras('Est-ce que vous…')).toBe(normalizarPalavras('est ce que vous'))
+    expect(normalizarPalavras('Cafe\u0301')).toBe(' café ')
+    expect(normalizarPalavras('où')).not.toBe(normalizarPalavras('ou'))
+  })
+  it('"en train" não casa com "entrain"; "mon ami" não casa com "mon amie"; "salut" não casa com "salutation"', () => {
+    expect(ondeEsta('fr.can.transporte', 'Une musique pleine d’entrain !')).toBe(false)
+    expect(ondeEsta('fr.can.transporte', 'J’arrive de Fribourg en train.')).toBe(true)
+    expect(fragmentosDoItem(itemCurriculo('fr.can.relacoes')!).some(f => contemFragmento(textoComparavel('Pour mon amie.'), f) && f === ' mon ami ')).toBe(false)
+    expect(ondeEsta('fr.can.cumprimentar', 'Une salutation polie.')).toBe(false)
+    expect(ondeEsta('fr.can.cumprimentar', 'Salut, Théo !')).toBe(true)
+    expect(ondeEsta('fr.gram.etre', 'Jesuis')).toBe(false)
+  })
+  it('nenhuma forma francesa casa com ela mesma colada (sem espaço) nem com sufixo grudado', () => {
+    for (const it of fr.itens) for (const f of fragmentosDoItem(it)) {
+      const palavras = f.trim().split(' ')
+      if (palavras.length > 1) expect(contemFragmento(textoComparavel(palavras.join('')), f), it.id + ': ' + f).toBe(false)
+      expect(contemFragmento(textoComparavel(f.trim() + 'x'), f), it.id + ': ' + f).toBe(false)
+      expect(contemFragmento(textoComparavel('« ' + f.trim().toUpperCase() + ' ! »'), f), it.id + ': ' + f).toBe(true)
+    }
+  })
+  it('norte não emenda o fim de uma fala com o começo da seguinte', () => {
+    const city = world.cities.strasbourg!.content
+    const no = { lines: [{ who: 'theo', de: 'Merci.', pt: 'Obrigado.' }, { who: 'theo', de: 'Beaucoup de monde ici.', pt: 'Muita gente aqui.' }], choices: [], curriculo: ['fr.can.agradecer'] }
+    const falsa = { ...city, npcs: [], dialog: { A1: { teste: no }, A2: {}, B1: {} } } as unknown as typeof city
+    expect(conferirNorte(falsa, fr)).toEqual(['strasbourg/teste: declara fr.can.agradecer mas nenhuma forma dele aparece na cena'])
+  })
+  it('conversa livre (acharItens) usa a mesma régua para fr: apóstrofo tipográfico, caixa, NFD e palavra inteira', () => {
+    expect(acharItens('fr', fr.itens, 'OUI, S’IL VOUS PLAÎT !')).toContain('fr.can.pedir-comida')
+    expect(acharItens('fr', fr.itens, 'oui, s\'il vous plai\u0302t')).toContain('fr.can.pedir-comida')
+    expect(acharItens('fr', fr.itens, 'Allons-y, pleine d’entrain !')).not.toContain('fr.can.transporte')
+    expect(acharItens('fr', fr.itens, 'Je viens en train.')).toContain('fr.can.transporte')
+    expect(acharItens('fr', fr.itens, '« Bonjour ! »')).toContain('fr.can.cumprimentar')
   })
 })

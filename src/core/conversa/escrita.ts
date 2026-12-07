@@ -68,7 +68,8 @@ export function normalizar(lang: string, texto: string): string {
   if (lang === 'ja') return normalizarJa(texto)
   if (lang === 'zh') return normalizarZh(texto)
   if (lang === 'ar' || lang === 'arz') return normalizarAr(texto)
-  return texto.toLowerCase().replace(sinais, '')
+  // Latino (fr): NFC (é composto = é decomposto), apóstrofo tipográfico e aspas « » como pontuação, acentos mantidos (où ≠ ou).
+  return texto.normalize('NFC').toLowerCase().replace(/[’‘«»]/g, '').replace(sinais, '')
 }
 
 /** Proporção de caracteres da escrita nativa (para saber se o jogador escreveu no idioma ou em português). */
