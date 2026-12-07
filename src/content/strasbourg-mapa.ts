@@ -7,7 +7,7 @@ import type { MapData } from '../core/map.ts'
 const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
 
 export const strasbourgMapa: MapData = {
-  bounds: { minX: -40, maxX: 30, minZ: -84, maxZ: 26 },
+  bounds: { minX: -40, maxX: 30, minZ: -84, maxZ: 34 },
   ground: '#cbbfa6',
   boxes: [
     // Cathédrale: a fachada oeste real (aqui voltada para +z) fecha o fim da Rue Mercière. Modelo (frente +x) girado para +z; ~44 m de altura.
@@ -28,6 +28,8 @@ export const strasbourgMapa: MapData = {
     { x: -25, z: 17, w: 14, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
     { x: -9, z: 17, w: 10, d: 8, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-z' },
     { x: 20, z: 17, w: 8, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
+    // Ponts Couverts: torre medieval com a ponte sobre o Ill, no fim oeste do cais (~22 m); a torre olha para a cidade (-z).
+    { x: -31, z: 27.5, w: 18, d: 11, h: 22, color: '#c98c7a', roof: TELHA, name: 'Ponts Couverts', kind: 'casa', modelo: { nome: 'strasbourg-ponts-couverts', giro: Math.PI / 2 } },
   ],
   props: [
     { x: -10, z: -18, kind: 'arvore', r: 0.8 },

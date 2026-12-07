@@ -140,3 +140,4 @@ Tripo Studio (conta do Caio), multivista HD v3.5 ou imagem única HD v3.1, textu
 |---|---|---|---|
 | strasbourg-cathedrale.glb | Tripo HD v3.5 multivista a partir de conceito próprio (motor visual, refs Commons em arte/cidades/strasbourg) | 01a24ea0-ed96-7d94-84e8-ec3fca073e52 → 01a24ea2-4d98-7ef3-935f-724bc1f03098 | 85242c82c1a0967516eecb933f183e3ab0663d536dd61bacd9677d3d5b1a998d |
 | strasbourg-kammerzell.glb | Tripo HD v3.5 multivista a partir de conceito próprio (motor visual, refs Commons em arte/cidades/strasbourg) | 01a24ea0-f3a1-7129-afd1-2693955ce04b → 01a24ea2-5b86-7c45-accb-8367625d6469 | 7b0f5aecd36c870d7310ab4d294b1fd0c6c90492807bccf7cb49223f127a30c3 |
+| strasbourg-ponts-couverts.glb | Tripo HD v3.5 multivista a partir de conceito próprio (motor visual, refs Commons em arte/cidades/strasbourg) | 01a24ea3-4670-7be3-9e08-efd927768187 → 01a24ea5-e5d0-7a75-9760-6b20e14ff3a4 | 87491f37e8faf69c5c3a8e911971c1f14b986c4f7e92aa79b873c3ea0fa9386a |
