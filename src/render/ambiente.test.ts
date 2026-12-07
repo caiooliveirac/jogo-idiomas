@@ -452,7 +452,7 @@ describe('descarte do ambiente na troca de cidade em página (#595)', () => {
     const { amb } = montar()
     expect(typeof amb.dispose).toBe('function')
     amb.dispose()
-    // o que liberarObjeto(scene) NÃO alcança: alvos do composer, passes de AO/bloom/saída e o gerador PMREM
+    // o que descartarArvore(scene) NÃO alcança: alvos do composer, passes de AO/bloom/saída e o gerador PMREM
     expect(reg.descartes).toContain('composer')
     expect(reg.descartes).toContain('pmrem')
     expect(reg.descartes).toContain('ao')

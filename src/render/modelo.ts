@@ -1,5 +1,6 @@
 // Modelos 3D pintados (Meshy, acervo do jogo antigo; procedência em public/modelos/CREDITOS.md).
-// Carregam depois da cena: até chegarem, fica o boneco simples; se falharem, ele continua.
+// Suporta carga crítica (propaga falha de rede/aborto e limpa cache para retry), carga suave (fallback),
+// detecção de cache quente (`emCache`) e descarte seletivo/total de memória GPU + clipes retargetados.
 import * as THREE from 'three'
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
@@ -8,45 +9,180 @@ import { retargetar } from './clipe.ts'
 import { montarRosto } from './rosto.ts'
 import { rostos } from '../content/rostos.ts'
 import { perfilLeve, reduzirTexturas } from './gpu.ts'
-import { falhaDeRede, liberarObjeto, rastreioAtual, definirTamanhoCache } from './carga.ts'
-export type { SceneLoadProgress } from './carga.ts'
+import {
+  criarErroAborto,
+  descartarArvore,
+  descartarEsqueletos,
+  desmarcarCompartilhado,
+  ehErroAborto,
+  marcarArvoreCompartilhada,
+  marcarCompartilhado,
+} from './descarte.ts'
+
+export interface OpcoesCarregar {
+  /** Quando true, falha de rede/decodificação ou aborto rejeita em vez de retornar null. */
+  obrigatorio?: boolean
+  /** Permite cancelar a espera de carregamento (rejeita com AbortError se obrigatorio). */
+  signal?: AbortSignal
+}
+
+export interface EstatisticasCacheModelos {
+  total: number
+  prontos: number
+  emVoo: number
+  clipes: number
+  nomes: string[]
+}
+
+export interface ResumoEviccaoModelos {
+  descartados: string[]
+  clipesRemovidos: number
+}
+
+interface EntradaCache {
+  nome: string
+  url: string
+  promessa: Promise<GLTF>
+  gltf: GLTF | null
+  evictado: boolean
+}
 
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
-const cache = new Map<string, Promise<GLTF | null>>()
-definirTamanhoCache(() => cache.size)
+const cache = new Map<string, EntradaCache>()
 /** Perfil leve (celular, ver gpu.ts): texturas a 1024, sem sombra projetada e com recorte do que está fora da tela. */
 const LEVE = perfilLeve()
 
 /** Preparo na GPU antes de o modelo ser entregue (só no celular, ligado por scene.ts; ver gpu.ts). */
 let preparoGpu: ((o: THREE.Object3D) => Promise<void>) | null = null
 export function usarPreparoGpu(fn: ((o: THREE.Object3D) => Promise<void>) | null) { preparoGpu = fn }
+/** Desliga o preparo GPU apenas se o callback ativo ainda for `fn` (evita cancelar uma cena mais nova). */
+export function desligarPreparoGpu(fn: (o: THREE.Object3D) => Promise<void>) { if (preparoGpu === fn) preparoGpu = null }
 
-export function carregar(nome: string): Promise<GLTF | null> {
-  const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
-  if (!cache.has(url)) cache.set(url, loader.loadAsync(url)
-    .then(async g => { if (LEVE) reduzirTexturas(g.scene); if (preparoGpu) await preparoGpu(g.scene); return g })
-    .catch(err => {
-      console.warn('modelo', nome, err)
-      // falha de rede (offline, abortado): não fica presa no cache, para "Tentar novamente" buscar de novo
-      if (falhaDeRede(err)) { cache.delete(url); rastreioAtual()?.falhas.push(nome) }
-      return null
-    }))
-  const p = cache.get(url)!
-  rastreioAtual()?.registrar(nome, p)
-  return p
+function normalizarNome(nome: string): string {
+  const limpo = nome.replace(/^\/+/, '').replace(/\.glb$/i, '')
+  const idx = limpo.indexOf('modelos/')
+  return idx >= 0 ? limpo.slice(idx + 'modelos/'.length) : limpo
 }
 
-/** Tira do cache os modelos usados pela cidade que saiu (e libera a GPU deles). */
+function urlModelo(nome: string): string {
+  return `${import.meta.env.BASE_URL}modelos/${nome}.glb`
+}
+
+function descartarGltf(gltf: GLTF): void {
+  const cenas = new Set<THREE.Object3D>()
+  if (gltf.scene) cenas.add(gltf.scene)
+  for (const s of gltf.scenes ?? []) if (s) cenas.add(s)
+  for (const s of cenas) descartarArvore(s, { ignorarCompartilhados: false })
+}
+
+function comAborto<T>(promessa: Promise<T>, nome: string, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promessa
+  if (signal.aborted) return Promise.reject(criarErroAborto(nome, signal.reason))
+  return new Promise<T>((resolve, reject) => {
+    const aoAbortar = () => reject(criarErroAborto(nome, signal.reason))
+    signal.addEventListener('abort', aoAbortar, { once: true })
+    promessa.then(
+      val => { signal.removeEventListener('abort', aoAbortar); resolve(val) },
+      err => { signal.removeEventListener('abort', aoAbortar); reject(err) },
+    )
+  })
+}
+
+/** Indica se o modelo já está carregado e pronto em cache quente (sem espera de rede). */
+export function emCache(nome: string): boolean {
+  const chave = normalizarNome(nome)
+  const entrada = cache.get(chave)
+  return Boolean(entrada && !entrada.evictado && entrada.gltf !== null)
+}
+
+/**
+ * Carregamento crítico de GLB: propaga falha de rede/decodificação e aborto,
+ * removendo entradas falhas do cache para permitir retry limpo.
+ */
+export function carregarCritico(nome: string, signal?: AbortSignal): Promise<GLTF> {
+  const chave = normalizarNome(nome)
+  if (signal?.aborted) return Promise.reject(criarErroAborto(chave, signal.reason))
+  const existente = cache.get(chave)
+  if (existente && !existente.evictado) {
+    if (existente.gltf) return Promise.resolve(existente.gltf)
+    return comAborto(existente.promessa, chave, signal)
+  }
+  const url = urlModelo(chave)
+  const entrada: EntradaCache = {
+    nome: chave,
+    url,
+    promessa: null as unknown as Promise<GLTF>,
+    gltf: null,
+    evictado: false,
+  }
+  let cargaBruta: Promise<GLTF>
+  try {
+    cargaBruta = Promise.resolve(loader.loadAsync(url))
+  } catch (err) {
+    cargaBruta = Promise.reject(err)
+  }
+  entrada.promessa = cargaBruta
+    .then(async g => {
+      if (entrada.evictado) {
+        descartarGltf(g)
+        throw criarErroAborto(chave, 'evictado durante o carregamento')
+      }
+      if (g.scene) marcarArvoreCompartilhada(g.scene)
+      for (const s of g.scenes ?? []) if (s && s !== g.scene) marcarArvoreCompartilhada(s)
+      if (LEVE) reduzirTexturas(g.scene)
+      if (preparoGpu) await preparoGpu(g.scene)
+      if (entrada.evictado) {
+        descartarGltf(g)
+        throw criarErroAborto(chave, 'evictado durante o preparo GPU')
+      }
+      entrada.gltf = g
+      return g
+    })
+    .catch(err => {
+      if (cache.get(chave) === entrada) cache.delete(chave)
+      if (ehErroAborto(err)) throw err
+      const detalhe = err instanceof Error ? err.message : String(err)
+      throw new Error(`Falha ao carregar modelo "${chave}": ${detalhe}`, { cause: err })
+    })
+  // Evita rejeição órfã na entrada interna caso o chamador aborte antes de `loader.loadAsync` terminar.
+  entrada.promessa.catch(() => {})
+  cache.set(chave, entrada)
+  return comAborto(entrada.promessa, chave, signal)
+}
+
+export function carregar(nome: string, opcoes?: OpcoesCarregar): Promise<GLTF | null> {
+  if (opcoes?.obrigatorio) return carregarCritico(nome, opcoes.signal)
+  return carregarCritico(nome, opcoes?.signal).catch(err => {
+    if (!ehErroAborto(err)) console.warn('modelo', nome, err)
+    return null
+  })
+}
+
+/** Tira do cache os modelos listados em `nomes`, descartando GPU/CPU e clipes retargetados associados. */
 export function evictarModelos(nomes: Iterable<string>): number {
+  const remover = new Set<string>()
+  for (const nome of nomes) remover.add(normalizarNome(nome))
+  if (remover.size === 0) return 0
   let n = 0
-  for (const nome of nomes) {
-    const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
-    const p = cache.get(url)
-    if (!p) continue
-    cache.delete(url)
+  for (const chave of remover) {
+    const entrada = cache.get(chave)
+    if (!entrada) continue
+    entrada.evictado = true
+    cache.delete(chave)
+    if (entrada.gltf) {
+      descartarGltf(entrada.gltf)
+      entrada.gltf = null
+    }
     n++
-    void p.then(g => { if (g) liberarObjeto(g.scene) })
+  }
+  for (const chave of [...clipesProntos.keys()]) {
+    const partes = chave.split('|')
+    const nomeModelo = normalizarNome(partes[0] ?? '')
+    const fonteModelo = normalizarNome(partes[2] ?? '')
+    if (remover.has(nomeModelo) || remover.has(fonteModelo)) {
+      clipesProntos.delete(chave)
+    }
   }
   return n
 }
@@ -86,8 +222,12 @@ function prepara(o: THREE.Object3D) {
 }
 
 /** Objeto parado com o maior lado em `tamanho` metros, apoiado no chão (y = 0) e centrado em x/z. */
-export async function objeto(nome: string, tamanho: number): Promise<THREE.Group | null> {
-  const g = await carregar(nome)
+export async function objeto(nome: string, tamanho: number, opcoes?: OpcoesCarregar): Promise<THREE.Group | null> {
+  const g = await carregar(nome, opcoes)
+  if (opcoes?.signal?.aborted) {
+    if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+    return null
+  }
   if (!g) return null
   const o = g.scene.clone(true)
   prepara(o)
@@ -115,6 +255,8 @@ export interface Ator {
   /** Velocidade (m/s) em que o pé de apoio não patina no clipe de locomoção, medida no próprio modelo. */
   passo(clipe: string): number | undefined
   update(dt: number): void
+  /** Libera AnimationMixer, esqueletos clonados, plano de sombra local e malhas do rosto (sem tocar no cache GLTF). */
+  dispose?(): void
 }
 
 const LOCOMOCAO = /walk|run|skip|strut/i
@@ -151,11 +293,6 @@ export function medirPasso(o: THREE.Object3D, mixer: THREE.AnimationMixer, acao:
   return vs.length ? vs[Math.floor(vs.length / 2)] : undefined
 }
 
-/**
- * Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz.
- * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
- * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
- */
 /** Clipes já transferidos, por modelo/altura/fonte/clipe: clones do mesmo modelo reusam (figurantes). */
 const clipesProntos = new Map<string, THREE.AnimationClip>()
 
@@ -172,13 +309,90 @@ function materialSombraContato() {
     g.fillStyle = r; g.fillRect(0, 0, 64, 64)
     tex = new THREE.CanvasTexture(c)
   } else tex = new THREE.Texture()
-  sombraMat = new THREE.MeshBasicMaterial({ map: tex, color: '#2a2030', transparent: true, opacity: 0.55, depthWrite: false })
+  marcarCompartilhado(tex)
+  sombraMat = marcarCompartilhado(new THREE.MeshBasicMaterial({ map: tex, color: '#2a2030', transparent: true, opacity: 0.55, depthWrite: false }))
   return sombraMat
 }
 
-export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[]): Promise<Ator | null> {
+/**
+ * Evicta e descarta da GPU/CPU todos os GLTFs que NÃO estão em `manter`,
+ * limpando também os clipes retargetados associados aos modelos evictados.
+ */
+export function descartarModelosExceto(manter: ReadonlySet<string>): ResumoEviccaoModelos {
+  const manterNorm = new Set<string>()
+  for (const m of manter) manterNorm.add(normalizarNome(m))
+  const descartados: string[] = []
+  for (const [chave, entrada] of [...cache.entries()]) {
+    if (manterNorm.has(chave)) continue
+    entrada.evictado = true
+    cache.delete(chave)
+    if (entrada.gltf) {
+      descartarGltf(entrada.gltf)
+      entrada.gltf = null
+    }
+    descartados.push(chave)
+  }
+  let clipesRemovidos = 0
+  for (const chave of [...clipesProntos.keys()]) {
+    const partes = chave.split('|')
+    const nomeModelo = normalizarNome(partes[0] ?? '')
+    const fonteModelo = normalizarNome(partes[2] ?? '')
+    if (!manterNorm.has(nomeModelo) || !manterNorm.has(fonteModelo)) {
+      clipesProntos.delete(chave)
+      clipesRemovidos++
+    }
+  }
+  return { descartados, clipesRemovidos }
+}
+
+/** Evicta todos os modelos do cache e libera recursos compartilhados auxiliares (como a sombra de contato). */
+export function limparCacheModelos(): ResumoEviccaoModelos {
+  const res = descartarModelosExceto(new Set())
+  if (sombraMat) {
+    if (sombraMat.map) { desmarcarCompartilhado(sombraMat.map); sombraMat.map.dispose?.() }
+    desmarcarCompartilhado(sombraMat)
+    sombraMat.dispose?.()
+    sombraMat = null
+  }
+  return res
+}
+
+/** Estatísticas instantâneas do cache de GLTFs e clipes retargetados (telemetria e testes). */
+export function estatisticasCache(): EstatisticasCacheModelos {
+  let prontos = 0, emVoo = 0
+  for (const e of cache.values()) {
+    if (e.evictado) continue
+    if (e.gltf) prontos++
+    else emVoo++
+  }
+  return {
+    total: prontos + emVoo,
+    prontos,
+    emVoo,
+    clipes: clipesProntos.size,
+    nomes: [...cache.keys()],
+  }
+}
+
+/**
+ * Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz.
+ * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
+ * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
+ */
+export async function ator(
+  nome: string,
+  altura: number,
+  mao?: { nome: string; tamanho: number; offset: [number, number, number] },
+  clipsDe: string | string[] = [],
+  so?: string[],
+  opcoes?: OpcoesCarregar,
+): Promise<Ator | null> {
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
-  const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
+  const [g, ...outras] = await Promise.all([carregar(nome, opcoes), ...fontes.map(f => carregar(f, opcoes))])
+  if (opcoes?.signal?.aborted) {
+    if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+    return null
+  }
   if (!g) return null
   const o = SkeletonUtils.clone(g.scene)
   prepara(o)
@@ -190,14 +404,28 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   root.updateMatrixWorld(true)
   o.position.y -= new THREE.Box3().setFromObject(o).min.y
   // sombra de contato: mancha macia sob os pés (a sombra do sol some à noite e sob toldos)
-  const blob = new THREE.Mesh(new THREE.PlaneGeometry(altura * 0.6, altura * 0.6), materialSombraContato())
+  const blobGeo = new THREE.PlaneGeometry(altura * 0.6, altura * 0.6)
+  const blob = new THREE.Mesh(blobGeo, materialSombraContato())
   blob.rotation.x = -Math.PI / 2; blob.position.y = 0.012; blob.renderOrder = 1; blob.name = 'sombra-contato'
   root.add(blob)
 
   if (mao) {
     let bone: THREE.Bone | null = null
     o.traverse(x => { if (!bone && (x as THREE.Bone).isBone && x.name.replace(/[:_]/g, '').toLowerCase().endsWith('righthand')) bone = x as THREE.Bone })
-    const item = await objeto(mao.nome, 1)
+    let item: THREE.Group | null
+    try {
+      item = await objeto(mao.nome, 1, opcoes)
+    } catch (err) {
+      blobGeo.dispose()
+      descartarEsqueletos(o)
+      throw err
+    }
+    if (opcoes?.signal?.aborted) {
+      blobGeo.dispose()
+      descartarEsqueletos(o)
+      if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+      return null
+    }
     if (bone && item) {
       const b = bone as THREE.Bone
       const ws = b.getWorldScale(new THREE.Vector3()).x || 1
@@ -217,20 +445,26 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   const mixer = new THREE.AnimationMixer(o)
   const acoes = new Map<string, THREE.AnimationAction>()
   const passos = new Map<string, number | undefined>()
-  const origens: [THREE.AnimationClip[], THREE.Object3D, string][] = [[g.animations, SkeletonUtils.clone(g.scene), nome]]
-  outras.forEach((f, i) => { if (f) origens.push([f.animations, f.scene, fontes[i]]) })
-  for (const [clips, origem, fonte] of origens) for (const clip of clips) {
-    if (clip.duration < 0.05) continue
-    const nomeClip = clip.name.split('|').pop()!
-    if (so && !so.includes(nomeClip)) continue
-    const chave = `${nome}|${altura}|${fonte}|${clip.name}`
-    let pronto = clipesProntos.get(chave)
-    if (!pronto) { pronto = retargetar(clip, origem, o); clipesProntos.set(chave, pronto) }
-    const a = mixer.clipAction(pronto)
-    if (nomeClip === 'Wave') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
-    acoes.get(nomeClip)?.stop()
-    acoes.set(nomeClip, a)
-    passos.delete(nomeClip)
+  const origemPropria = SkeletonUtils.clone(g.scene)
+  const origens: [THREE.AnimationClip[], THREE.Object3D, string][] = [[g.animations, origemPropria, normalizarNome(nome)]]
+  outras.forEach((f, i) => { if (f) origens.push([f.animations, f.scene, normalizarNome(fontes[i])]) })
+  const nomeNorm = normalizarNome(nome)
+  try {
+    for (const [clips, origem, fonte] of origens) for (const clip of clips) {
+      if (clip.duration < 0.05) continue
+      const nomeClip = clip.name.split('|').pop()!
+      if (so && !so.includes(nomeClip)) continue
+      const chave = `${nomeNorm}|${altura}|${fonte}|${clip.name}`
+      let pronto = clipesProntos.get(chave)
+      if (!pronto) { pronto = retargetar(clip, origem, o); clipesProntos.set(chave, pronto) }
+      const a = mixer.clipAction(pronto)
+      if (nomeClip === 'Wave') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
+      acoes.get(nomeClip)?.stop()
+      acoes.set(nomeClip, a)
+      passos.delete(nomeClip)
+    }
+  } finally {
+    descartarEsqueletos(origemPropria)
   }
   // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
   const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
@@ -238,6 +472,7 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
   acoes.get(cur)?.play()
   // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
   const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
+  let descartado = false
   return {
     root,
     atual: () => cur,
@@ -252,11 +487,12 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
         const m = new THREE.AnimationMixer(copia)
         root.add(copia); root.updateMatrixWorld(true)
         passos.set(c, medirPasso(copia, m, m.clipAction(acoes.get(c)!.getClip())))
-        root.remove(copia); m.uncacheRoot(copia)
+        root.remove(copia); m.uncacheRoot(copia); descartarEsqueletos(copia)
       }
       return passos.get(c)
     },
     gesto(clipe, ritmo = 1) {
+      if (descartado) return
       const a = acoes.get(clipe)
       if (!a) return
       // ritmo próprio de cada personagem nos gestos (andar fica no ritmo do passo, para o pé não patinar)
@@ -271,13 +507,29 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
       prev?.fadeOut(transicao)
       cur = clipe
     },
-    update(dt) { mixer.update(dt); rosto?.update(dt, FALA.test(cur)) },
+    update(dt) { if (descartado) return; mixer.update(dt); rosto?.update(dt, FALA.test(cur)) },
+    dispose() {
+      if (descartado) return
+      descartado = true
+      mixer.stopAllAction()
+      mixer.uncacheRoot(o)
+      acoes.clear()
+      passos.clear()
+      // Libera esqueletos clonados, plano local da sombra e malhas locais do rosto sem tocar nos recursos do cache GLTF.
+      descartarArvore(root, { ignorarCompartilhados: true })
+      root.removeFromParent()
+      root.clear()
+    },
   }
 }
 
 /** Marco da cidade: gira (`giro`), escala por igual para caber na pegada w × d e assenta no chão, centrado em (x, z). */
-export async function marco(nome: string, x: number, z: number, w: number, d: number, giro = 0): Promise<THREE.Group | null> {
-  const g = await carregar(nome)
+export async function marco(nome: string, x: number, z: number, w: number, d: number, giro = 0, opcoes?: OpcoesCarregar): Promise<THREE.Group | null> {
+  const g = await carregar(nome, opcoes)
+  if (opcoes?.signal?.aborted) {
+    if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+    return null
+  }
   if (!g) return null
   const o = g.scene.clone(true)
   prepara(o)
@@ -297,8 +549,16 @@ export async function marco(nome: string, x: number, z: number, w: number, d: nu
 
 /** Casa do kit numa vaga do casario: gira para a frente, escala por igual para caber na vaga,
  * alinha a fachada com a frente da caixa (para a fileira ficar reta) e espelha às vezes. */
-export async function casaNaVaga(v: { modelo: string; x: number; z: number; largura: number; profundidade: number; frente: '+x' | '-x' | '+z' | '-z'; espelho: boolean }, giro: number): Promise<THREE.Group | null> {
-  const g = await carregar(v.modelo)
+export async function casaNaVaga(
+  v: { modelo: string; x: number; z: number; largura: number; profundidade: number; frente: '+x' | '-x' | '+z' | '-z'; espelho: boolean },
+  giro: number,
+  opcoes?: OpcoesCarregar,
+): Promise<THREE.Group | null> {
+  const g = await carregar(v.modelo, opcoes)
+  if (opcoes?.signal?.aborted) {
+    if (opcoes.obrigatorio) throw criarErroAborto(v.modelo, opcoes.signal.reason)
+    return null
+  }
   if (!g) return null
   const o = g.scene.clone(true)
   prepara(o)

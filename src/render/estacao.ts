@@ -8,7 +8,8 @@ import { giroEstacao, pavilhoes, type PavilhaoEstacao } from '../core/estacoes.t
 import { escala } from '../core/escala.ts'
 import { ESTACOES_VISUAIS, type EstacaoVisual, type PaletaEstacao } from '../content/estacoes.ts'
 import { aplicarDirecao, direcaoDoTexto } from './rtl.ts'
-import { marco } from './modelo.ts'
+import { marco, type OpcoesCarregar } from './modelo.ts'
+import { criarErroAborto, descartarArvore } from './descarte.ts'
 
 const mat = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...extra })
@@ -392,31 +393,132 @@ export function montarEstacao(pav: PavilhaoEstacao, vis: EstacaoVisual) {
   return raiz
 }
 
+export interface OpcoesMontarEstacoes {
+  signal?: AbortSignal
+  /** Quando true, falha de rede/aborto no .glb da estação rejeita a promessa em `carregamentos`. */
+  obrigatorio?: boolean
+  aoProgresso?: (item: { tipo: 'modelo' | 'placa'; id: string; nome: string; ok: boolean }) => void
+}
+
 export interface EstacoesMontadas {
   grupos: THREE.Group[]
   /** Uma promessa por modelo pintado pedido (true = chegou e trocou a casca). O pré-carregador de cena espera estas. */
   carregamentos: Promise<boolean>[]
+  /** Nomes dos modelos .glb declarados para as estações deste mapa. */
+  modelos: string[]
+  /** Texturas de placa (CanvasTexture) geradas para upload antecipado na GPU e descarte limpo. */
+  texturasPlaca: THREE.Texture[]
+  /** Promessas de preparo das placas (resolvem com o canvas pronto ou rejeitam se abortado em modo obrigatório). */
+  placasProntas: Promise<void>[]
+  /** Cancela acoplamentos pendentes e libera geometrias, materiais e CanvasTextures das estações. */
+  dispose(): void
+}
+
+function comAbortoEstacao<T>(promessa: Promise<T>, nome: string, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promessa
+  if (signal.aborted) return Promise.reject(criarErroAborto(nome, signal.reason))
+  return new Promise<T>((resolve, reject) => {
+    const aoAbortar = () => reject(criarErroAborto(nome, signal.reason))
+    signal.addEventListener('abort', aoAbortar, { once: true })
+    promessa.then(
+      val => { signal.removeEventListener('abort', aoAbortar); resolve(val) },
+      err => { signal.removeEventListener('abort', aoAbortar); reject(err) },
+    )
+  })
 }
 
 /** Substitui a cabine genérica: monta cada estação do mapa (kit + silhueta da cidade) e pede o .glb quando houver. */
-export function montarEstacoes(map: MapData, root: THREE.Object3D, carregarModelo: typeof marco = marco): EstacoesMontadas {
-  const grupos: THREE.Group[] = [], carregamentos: Promise<boolean>[] = []
+export function montarEstacoes(
+  map: MapData,
+  root: THREE.Object3D,
+  carregarModelo: (nome: string, x: number, z: number, w: number, d: number, giro?: number, opcoes?: OpcoesCarregar) => Promise<THREE.Group | null> = marco,
+  opcoes: OpcoesMontarEstacoes = {},
+): EstacoesMontadas {
+  const grupos: THREE.Group[] = []
+  const carregamentos: Promise<boolean>[] = []
+  const modelos: string[] = []
+  const texturasPlaca: THREE.Texture[] = []
+  const placasProntas: Promise<void>[] = []
+  const acoplados: THREE.Object3D[] = []
+  let descartado = false
+
   for (const { id, pav } of pavilhoes(map)) {
     const vis = ESTACOES_VISUAIS[id]
     if (!vis) continue
     const g = montarEstacao(pav, vis)
     root.add(g); grupos.push(g)
+    const placa = g.getObjectByName('placa-estacao') as THREE.Mesh | undefined
+    const placaMat = placa?.material as THREE.MeshStandardMaterial | undefined
+    if (placaMat?.map) texturasPlaca.push(placaMat.map)
+    placasProntas.push(
+      opcoes.signal?.aborted && opcoes.obrigatorio
+        ? Promise.reject(criarErroAborto(`placa:${id}`, opcoes.signal.reason))
+        : Promise.resolve().then(() => {
+            if (descartado || opcoes.signal?.aborted) {
+              if (opcoes.obrigatorio && opcoes.signal?.aborted) throw criarErroAborto(`placa:${id}`, opcoes.signal.reason)
+              return
+            }
+            opcoes.aoProgresso?.({ tipo: 'placa', id, nome: vis.letreiro, ok: true })
+          }),
+    )
     if (vis.modelo) {
+      const modeloNome = vis.modelo
+      modelos.push(modeloNome)
       const casca = g.getObjectByName('estacao-casca')!
       const giro = giroEstacao(pav.frente) - giroEstacao(vis.frenteModelo ?? '+z')
-      carregamentos.push(carregarModelo(vis.modelo, pav.centro.x, pav.centro.z, pav.w, pav.d, giro).then(o => {
-        if (!o) return false
+      const req = comAbortoEstacao(
+        Promise.resolve().then(() => carregarModelo(modeloNome, pav.centro.x, pav.centro.z, pav.w, pav.d, giro, {
+          obrigatorio: opcoes.obrigatorio,
+          signal: opcoes.signal,
+        })),
+        modeloNome,
+        opcoes.signal,
+      )
+      carregamentos.push(req.then(o => {
+        if (descartado || opcoes.signal?.aborted) {
+          if (o) descartarArvore(o, { ignorarCompartilhados: true })
+          if (opcoes.obrigatorio && opcoes.signal?.aborted) throw criarErroAborto(modeloNome, opcoes.signal.reason)
+          return false
+        }
+        if (!o) {
+          opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
+          return false
+        }
         casca.visible = false
         o.name = `estacao-modelo:${id}`
         root.add(o)
+        acoplados.push(o)
+        opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: true })
         return true
-      }, () => false))
+      }, err => {
+        opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
+        if (opcoes.obrigatorio) throw err
+        return false
+      }))
     }
   }
-  return { grupos, carregamentos }
+  return {
+    grupos,
+    carregamentos,
+    modelos,
+    texturasPlaca,
+    placasProntas,
+    dispose() {
+      if (descartado) return
+      descartado = true
+      for (const g of grupos) {
+        g.removeFromParent()
+        descartarArvore(g, { ignorarCompartilhados: true })
+        g.clear()
+      }
+      for (const o of acoplados) {
+        o.removeFromParent()
+        descartarArvore(o, { ignorarCompartilhados: true })
+        o.clear()
+      }
+      grupos.length = 0
+      acoplados.length = 0
+      texturasPlaca.length = 0
+    },
+  }
 }

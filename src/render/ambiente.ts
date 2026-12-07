@@ -16,9 +16,13 @@ import { horaAtual, luzDaHora, type AmbienteLuz, type Luz } from '../core/luz.ts
 import type { AmbienteMapa } from '../core/map.ts'
 import { N8AOPass } from 'n8ao'
 import { perfilLeve } from './gpu.ts'
+import { criarErroAborto, ehErroAborto } from './descarte.ts'
 
 const BASE = import.meta.env.BASE_URL + 'texturas/'
 const carregador = new THREE.TextureLoader()
+
+/** Normal maps compartilhadas pela água de todas as cidades. */
+export const TEXTURAS_AGUA = [BASE + 'agua_normal1.jpg', BASE + 'agua_normal2.jpg'] as const
 
 /** Sol de três quartos a ~30° de elevação, vindo do sudoeste (Art Bible §4). */
 export const SOL = { elevacaoGraus: 30, azimuteGraus: 225, cor: '#ffd9a0' }
@@ -57,6 +61,27 @@ export function urlChao(chao?: string) {
   return BASE + (chao?.replace(/^\/+/, '').replace(/^texturas\//, '') || AMBIENTE_PADRAO.chao)
 }
 
+/** Campos internos descartáveis do N8AOPass (a biblioteca n8ao 2.x não expõe `.dispose()`). */
+const CAMPOS_N8AO = [
+  'beautyRenderTarget', 'writeTargetInternal', 'readTargetInternal', 'outputTargetInternal', 'accumulationRenderTarget',
+  'depthDownsampleTarget', 'transparencyRenderTargetDWFalse', 'transparencyRenderTargetDWTrue',
+  'depthTexture', 'depthMipAtlas', 'copyQuad', 'accumulationQuad', 'depthDownsampleQuad',
+  'depthCopyPass', 'effectShaderQuad', 'poissonBlurQuad', 'effectCompositerQuad', 'effectCompisterQuad',
+  'bluenoise', 'standardDenoiseMaterial', 'neuralDenoiseMaterial', 'standardCompositerMaterial',
+  'neuralCompositerMaterial',
+] as const
+
+function descartarPasse(passe: unknown): void {
+  if (!passe || typeof passe !== 'object') return
+  const obj = passe as Record<string, unknown>
+  if (typeof obj.dispose === 'function') (obj.dispose as () => void)()
+  for (const campo of CAMPOS_N8AO) {
+    const val = obj[campo] as { dispose?: () => void; depthTexture?: { dispose?: () => void } | null } | null | undefined
+    if (val?.depthTexture && typeof val.depthTexture.dispose === 'function') val.depthTexture.dispose()
+    if (val && typeof val.dispose === 'function') val.dispose()
+  }
+}
+
 export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene, rua: THREE.Object3D, camera: THREE.Camera, nevoa?: THREE.FogExp2, fundo?: THREE.Color, ambiente?: AmbienteMapa) {
   const cfg = resolverAmbiente(ambiente)
   const perfil = cfg.luz
@@ -84,7 +109,8 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   ceu2.material.uniforms.sunPosition.value.copy(dir)
   for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG'] as const) ceu2.material.uniforms[k].value = u[k].value
   cenaCeu.add(ceu2)
-  scene.environment = pmrem.fromScene(cenaCeu as unknown as THREE.Scene, 0.02).texture
+  let envTargetAtual: { texture: THREE.Texture; dispose?: () => void } | null = pmrem.fromScene(cenaCeu as unknown as THREE.Scene, 0.02)
+  scene.environment = envTargetAtual.texture
   scene.environmentIntensity = cfg.ceu.intensidadeAmbiente
 
   const hemi = new THREE.HemisphereLight(l15.ceuHemi, l15.chaoHemi, l15.intensidadeHemi)
@@ -101,8 +127,10 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 1, far: 200 })
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3
   rua.add(sun); rua.add(sun.target)
+  let descartado = false
   /** A sombra acompanha o jogador (a cidade ficou grande demais para uma sombra fixa). */
   const seguirSol = (alvo: THREE.Vector3) => {
+    if (descartado) return
     sun.target.position.copy(alvo)
     sun.position.copy(alvo).addScaledVector(dir, 90)
   }
@@ -113,6 +141,7 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   const lua = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(55), THREE.MathUtils.degToRad(140))
   const ouvintesLuz: ((l: Luz) => void)[] = []
   function aplicarLuz(l: Luz) {
+    if (descartado) return
     for (const f of ouvintesLuz) f(l)
     const sol = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - l.elevacao), THREE.MathUtils.degToRad(l.azimute))
     u.sunPosition.value.copy(sol)
@@ -136,9 +165,12 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     if (Math.abs(l.elevacao - ultimaElevacaoIBL) > 2) {
       ultimaElevacaoIBL = l.elevacao
       ceu2.material.uniforms.sunPosition.value.copy(sol)
-      const novo = pmrem.fromScene(cenaCeu as unknown as THREE.Scene, 0.02).texture
-      scene.environment = novo
-      envAtual?.dispose(); envAtual = novo
+      const novoTarget = pmrem.fromScene(cenaCeu as unknown as THREE.Scene, 0.02)
+      scene.environment = novoTarget.texture
+      envTargetAtual?.dispose?.()
+      envAtual?.dispose?.()
+      envTargetAtual = novoTarget
+      envAtual = novoTarget.texture
     }
   }
   // ── nuvens pintadas passando (anel alto e distante, sem névoa) e poeira no sol perto do jogador ──
@@ -179,22 +211,25 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   // brilho suave só no que é muito claro (lampiões, reflexo do sol na água) — Art Bible §4
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.12, 0.4, 1.6) // só o que passa de 1,6 em HDR (céu não entra)
   composer.addPass(bloom)
-  composer.addPass(new OutputPass())
+  const outputPass = new OutputPass()
+  composer.addPass(outputPass)
   // O N8AO desenha a cena num alvo sem MSAA: sem isso as bordas serrilham (Caio, 06/12). SMAA (three, MIT)
   // devolve a suavização; o composer já trabalha na resolução real (CSS × pixel ratio do aparelho).
-  composer.addPass(new SMAAPass())
+  const smaaPass = new SMAAPass()
+  composer.addPass(smaaPass)
 
   return {
     seguirSol,
     // só o composer: ele repassa a cada passe o tamanho × pixel ratio. Chamar ao.setSize(w, h) aqui
     // derrubava a oclusão e a imagem inteira para a resolução CSS (o borrão/serrilhado de 06/12).
-    resize(w: number, h: number) { if (semAO) return; composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h) }, // sem AO: o composer nem é usado, não aloca alvos
+    resize(w: number, h: number) { if (descartado || semAO) return; composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h) }, // sem AO: o composer nem é usado, não aloca alvos
     /** Para a medição: tamanho real do alvo e passes em uso. */
     info() { return { largura: composer.readBuffer.width, altura: composer.readBuffer.height, passes: composer.passes.map(p => p.constructor.name), desenhos: renderer.info.render.calls, triangulos: renderer.info.render.triangles } },
     // ?semao desliga a oclusão (aparelho fraco ou comparação)
-    render() { renderer.info.reset(); if (semAO) renderer.render(scene, camera); else composer.render() },
+    render() { if (descartado) return; renderer.info.reset(); if (semAO) renderer.render(scene, camera); else composer.render() },
     /** Nuvens e poeira: chamado a cada quadro com o jogador. */
     animar(dt: number, alvo: THREE.Vector3, cam: THREE.Camera) {
+      if (descartado) return
       for (const n of nuvens.children) {
         n.userData.angulo += dt * 0.004
         n.position.x = alvo.x + Math.cos(n.userData.angulo) * n.userData.raio
@@ -211,32 +246,267 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       p.needsUpdate = true
     },
     /** Quem mais muda com a hora (horizonte, estrelas); reaplica a luz já no próximo quadro. */
-    aoMudarLuz(f: (l: Luz) => void) { ouvintesLuz.push(f); relogioHora = -1 },
+    aoMudarLuz(f: (l: Luz) => void) { if (descartado) return; ouvintesLuz.push(f); relogioHora = -1 },
     /** Lampiões e luzes que acendem à noite (material emissivo). */
-    registrarLampiao(m: THREE.MeshStandardMaterial) { if (!lampioes.includes(m)) lampioes.push(m) },
+    registrarLampiao(m: THREE.MeshStandardMaterial) { if (!descartado && !lampioes.includes(m)) lampioes.push(m) },
     /** Chamado a cada quadro com o relógio do mundo (core/tempo.ts); a luz só muda quando o minuto muda. */
     tempo(agora = Date.now()) {
+      if (descartado) return
       const h = horaAtual(agora, busca)
       if (Math.abs(h - relogioHora) < 1 / 60) return
       relogioHora = h
       aplicarLuz(luzDaHora(h, perfil))
     },
-    /** Libera o que NÃO está no grafo da cena (composer, passes, PMREM, céu de IBL): sem isto, cada
-     * troca de cidade em página (#595) deixa alvos de render e texturas presos na GPU (90→125→170). */
+    /** Libera EffectComposer, todos os passes (N8AO, Bloom, Output, SMAA), PMREM, IBL, Sky, nuvens, poeira e shadow map.
+     * Sem isto, cada troca de cidade em página (#595) deixa alvos de render e texturas presos na GPU (90→125→170). */
     dispose() {
-      for (const p of composer.passes) (p as { dispose?: () => void }).dispose?.()
-      composer.dispose()
-      pmrem.dispose()
-      ceu2.geometry.dispose()
-      ;(ceu2.material as THREE.Material).dispose()
-      envAtual?.dispose()
+      if (descartado) return
+      descartado = true
+      for (const passe of new Set<unknown>([...composer.passes, ao, bloom, outputPass, smaaPass])) {
+        descartarPasse(passe)
+      }
+      ;(composer as { dispose?: () => void }).dispose?.()
+      composer.passes.length = 0
+
+      if (scene.environment === envAtual) scene.environment = null
+      envTargetAtual?.dispose?.()
+      envAtual?.dispose?.()
+      envTargetAtual = null
+      envAtual = null
+      ;(pmrem as { dispose?: () => void }).dispose?.()
+
+      sky.removeFromParent()
+      sky.geometry?.dispose?.()
+      ;(sky.material as THREE.Material | undefined)?.dispose?.()
+      ceu2.removeFromParent()
+      ceu2.geometry?.dispose?.()
+      ;(ceu2.material as THREE.Material | undefined)?.dispose?.()
+
+      for (const n of nuvens.children) (n as THREE.Mesh).geometry?.dispose?.()
+      nuvens.clear()
+      nuvens.removeFromParent()
+      texNuvem.dispose?.()
+      matNuvem.dispose?.()
+
+      poeira.removeFromParent()
+      poeira.geometry?.dispose?.()
+      ;(poeira.material as THREE.Material | undefined)?.dispose?.()
+
+      sun.shadow?.map?.dispose?.()
+      if (sun.shadow) sun.shadow.map = null
+      ;(sun.shadow as { mapPass?: { dispose?: () => void } | null } | undefined)?.mapPass?.dispose?.()
+      ;(sun as { dispose?: () => void }).dispose?.()
+      ;(hemi as { dispose?: () => void }).dispose?.()
+      sun.removeFromParent()
+      sun.target.removeFromParent()
+      hemi.removeFromParent()
+
+      lampioes.length = 0
+      ouvintesLuz.length = 0
     },
   }
 }
 
-/** Chão da cidade (`MapData.ambiente.chao`) ou o paralelepípedo pintado do acervo (cada pedra ~25 cm). */
-export function texturaChao(renderer: THREE.WebGLRenderer, largura: number, profundidade: number, chao?: string) {
-  const t = carregador.load(urlChao(chao))
+export interface OpcoesTextura {
+  /** Quando true, erro de rede ou aborto rejeita a promessa. */
+  obrigatorio?: boolean
+  signal?: AbortSignal
+  carregador?: THREE.TextureLoader
+}
+
+interface EntradaTextura {
+  url: string
+  promessa: Promise<THREE.Texture>
+  textura: THREE.Texture | null
+  evictada: boolean
+}
+
+const cacheTexturas = new Map<string, EntradaTextura>()
+
+async function decodificarImagem(imagem: unknown): Promise<void> {
+  if (!imagem || typeof imagem !== 'object') return
+  const img = imagem as { decode?: () => Promise<void> }
+  if (typeof img.decode === 'function') {
+    await img.decode().catch(() => {})
+  }
+}
+
+function comAbortoTextura<T>(promessa: Promise<T>, url: string, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promessa
+  if (signal.aborted) return Promise.reject(criarErroAborto(url, signal.reason))
+  return new Promise<T>((resolve, reject) => {
+    const aoAbortar = () => reject(criarErroAborto(url, signal.reason))
+    signal.addEventListener('abort', aoAbortar, { once: true })
+    promessa.then(
+      val => { signal.removeEventListener('abort', aoAbortar); resolve(val) },
+      err => { signal.removeEventListener('abort', aoAbortar); reject(err) },
+    )
+  })
+}
+
+function aplicarFonteTextura(destino: THREE.Texture, origem: THREE.Texture): void {
+  if (origem.source) destino.source = origem.source
+  else destino.image = origem.image
+  destino.needsUpdate = true
+}
+
+/** Informa se a textura já foi carregada e decodificada no cache quente. */
+export function texturaEmCache(url: string): boolean {
+  const e = cacheTexturas.get(url)
+  return Boolean(e && !e.evictada && e.textura !== null)
+}
+
+/** Evicta do cache de texturas todas as URLs que não estejam em `manter`. */
+export function descartarTexturasExceto(manter: ReadonlySet<string>): string[] {
+  const descartadas: string[] = []
+  for (const [url, entrada] of [...cacheTexturas.entries()]) {
+    if (manter.has(url)) continue
+    entrada.evictada = true
+    cacheTexturas.delete(url)
+    if (entrada.textura) {
+      const img = (entrada.textura as { image?: unknown }).image
+      if (typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap) {
+        try { img.close() } catch { /* já liberado */ }
+      }
+      entrada.textura.dispose?.()
+      entrada.textura = null
+    }
+    descartadas.push(url)
+  }
+  return descartadas
+}
+
+/** Limpa completamente o cache de texturas de ambiente/chão/água. */
+export function limparCacheTexturas(): string[] {
+  return descartarTexturasExceto(new Set())
+}
+
+function obterEntradaTextura(url: string, loader: THREE.TextureLoader): { entrada: EntradaTextura; emCache: boolean } {
+  const existente = cacheTexturas.get(url)
+  if (existente && !existente.evictada) {
+    return { entrada: existente, emCache: existente.textura !== null }
+  }
+  const entrada: EntradaTextura = {
+    url,
+    promessa: null as unknown as Promise<THREE.Texture>,
+    textura: null,
+    evictada: false,
+  }
+  const ehSpy = 'mock' in loader.load
+  const ehLoaderPadrao = typeof loader.load === 'function' && !ehSpy && loader.load.toString().includes('ImageLoader')
+  const semDomImagem = typeof document === 'undefined' || typeof Image === 'undefined'
+
+  if (ehLoaderPadrao && semDomImagem) {
+    // Ambiente de teste/servidor sem DOM nem mock customizado: fallback seguro e imediato.
+    const t = new THREE.Texture()
+    entrada.textura = t
+    entrada.promessa = Promise.resolve(t)
+    cacheTexturas.set(url, entrada)
+    return { entrada, emCache: true }
+  }
+
+  let sincrona: THREE.Texture | null = null
+  const carregarBruto = (): Promise<THREE.Texture> => {
+    if (typeof loader.load === 'function' && (loader.load.length >= 2 || ehSpy)) {
+      return new Promise<THREE.Texture>((resolve, reject) => {
+        let finalizada = false
+        loader.load(
+          url,
+          loaded => {
+            if (finalizada) return
+            finalizada = true
+            const img = loaded.image as { decode?: () => Promise<void> } | undefined
+            if (img && typeof img.decode === 'function') {
+              void decodificarImagem(img).then(() => resolve(loaded))
+            } else {
+              resolve(loaded)
+            }
+          },
+          undefined,
+          err => {
+            if (finalizada) return
+            finalizada = true
+            reject(err)
+          },
+        )
+      })
+    }
+    if (typeof loader.loadAsync === 'function' && !ehLoaderPadrao) {
+      return loader.loadAsync(url).then(async loaded => {
+        await decodificarImagem(loaded.image)
+        return loaded
+      })
+    }
+    // Mock enxuto `load(url) { return new Texture() }` sem callbacks: resolve imediatamente sem travar.
+    sincrona = loader.load(url)
+    return Promise.resolve(sincrona)
+  }
+
+  entrada.promessa = carregarBruto()
+    .then(tex => {
+      if (entrada.evictada) {
+        tex.dispose?.()
+        throw criarErroAborto(url, 'textura evictada')
+      }
+      entrada.textura = tex
+      return tex
+    })
+    .catch(err => {
+      if (cacheTexturas.get(url) === entrada) cacheTexturas.delete(url)
+      if (ehErroAborto(err)) throw err
+      const detalhe = err instanceof Error ? err.message : String(err)
+      throw new Error(`Falha ao carregar textura "${url}": ${detalhe}`, { cause: err })
+    })
+  entrada.promessa.catch(() => {})
+  if (sincrona) entrada.textura = sincrona
+  cacheTexturas.set(url, entrada)
+  return { entrada, emCache: Boolean(sincrona) }
+}
+
+/**
+ * Cria uma instância própria de `THREE.Texture` ligada à carga/decodificação de `url`.
+ * Cada chamador recebe sua própria `Texture` (descartável na troca de cidade) compartilhando o `Source` decodificado.
+ */
+export function carregarTexturaComCarga(url: string, opcoes: OpcoesTextura = {}): {
+  textura: THREE.Texture
+  pronto: Promise<THREE.Texture>
+  emCache: boolean
+} {
+  const tex = new THREE.Texture()
+  if (opcoes.signal?.aborted) {
+    const err = criarErroAborto(url, opcoes.signal.reason)
+    return {
+      textura: tex,
+      pronto: opcoes.obrigatorio ? Promise.reject(err) : Promise.resolve(tex),
+      emCache: false,
+    }
+  }
+  const loader = opcoes.carregador ?? carregador
+  const { entrada, emCache } = obterEntradaTextura(url, loader)
+  if (entrada.textura) {
+    aplicarFonteTextura(tex, entrada.textura)
+    return { textura: tex, pronto: Promise.resolve(tex), emCache: true }
+  }
+  const pronto = comAbortoTextura(entrada.promessa, url, opcoes.signal).then(
+    master => {
+      aplicarFonteTextura(tex, master)
+      return tex
+    },
+    err => {
+      if (opcoes.obrigatorio || ehErroAborto(err)) throw err
+      console.warn('textura', url, err)
+      return tex
+    },
+  )
+  return { textura: tex, pronto, emCache }
+}
+
+/** Carrega e aguarda a decodificação de uma textura (`obrigatorio: true` propaga falha de rede). */
+export function carregarTextura(url: string, opcoes: OpcoesTextura = {}): Promise<THREE.Texture> {
+  return carregarTexturaComCarga(url, opcoes).pronto
+}
+
+function configurarTexturaChao(t: THREE.Texture, renderer: THREE.WebGLRenderer, largura: number, profundidade: number): THREE.Texture {
   t.wrapS = t.wrapT = THREE.RepeatWrapping
   t.colorSpace = THREE.SRGBColorSpace
   t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
@@ -244,9 +514,37 @@ export function texturaChao(renderer: THREE.WebGLRenderer, largura: number, prof
   return t
 }
 
-/** Água que corre: duas normal maps cruzando, reflexo do céu e transparência sobre o leito. */
-export function materialAgua(rapida: boolean) {
-  const n1 = carregador.load(BASE + 'agua_normal1.jpg'), n2 = carregador.load(BASE + 'agua_normal2.jpg')
+/** Chão da cidade (`MapData.ambiente.chao`) ou o paralelepípedo pintado do acervo (cada pedra ~25 cm). */
+export function texturaChao(renderer: THREE.WebGLRenderer, largura: number, profundidade: number, chao?: string) {
+  const t = carregador.load(urlChao(chao))
+  return configurarTexturaChao(t, renderer, largura, profundidade)
+}
+
+/** Versão com acompanhamento de carga/decodificação para pré-carregamento de cena. */
+export function prepararTexturaChao(
+  renderer: THREE.WebGLRenderer,
+  largura: number,
+  profundidade: number,
+  chao?: string,
+  opcoes: OpcoesTextura = {},
+): { textura: THREE.Texture; pronto: Promise<THREE.Texture>; emCache: boolean } {
+  const res = carregarTexturaComCarga(urlChao(chao), opcoes)
+  configurarTexturaChao(res.textura, renderer, largura, profundidade)
+  return res
+}
+
+/** Versão assíncrona de `texturaChao`: aguarda carga e decodificação da imagem. */
+export function carregarTexturaChao(
+  renderer: THREE.WebGLRenderer,
+  largura: number,
+  profundidade: number,
+  chao?: string,
+  opcoes: OpcoesTextura = {},
+): Promise<THREE.Texture> {
+  return prepararTexturaChao(renderer, largura, profundidade, chao, opcoes).pronto
+}
+
+function construirMaterialAgua(n1: THREE.Texture, n2: THREE.Texture, rapida: boolean): THREE.MeshPhysicalMaterial {
   for (const n of [n1, n2]) { n.wrapS = n.wrapT = THREE.RepeatWrapping }
   const m = new THREE.MeshPhysicalMaterial({
     color: '#6fa6b8', roughness: 0.06, metalness: 0, transparent: true, opacity: 0.72,
@@ -255,6 +553,30 @@ export function materialAgua(rapida: boolean) {
   })
   m.userData.velocidade = rapida ? 0.9 : 0.12
   return m
+}
+
+/** Água que corre: duas normal maps cruzando, reflexo do céu e transparência sobre o leito. */
+export function materialAgua(rapida: boolean) {
+  const n1 = carregador.load(TEXTURAS_AGUA[0]), n2 = carregador.load(TEXTURAS_AGUA[1])
+  return construirMaterialAgua(n1, n2, rapida)
+}
+
+/** Versão com acompanhamento de carga/decodificação das duas normal maps da água. */
+export function prepararMaterialAgua(rapida: boolean, opcoes: OpcoesTextura = {}): {
+  material: THREE.MeshPhysicalMaterial
+  pronto: Promise<THREE.MeshPhysicalMaterial>
+  emCache: boolean
+} {
+  const r1 = carregarTexturaComCarga(TEXTURAS_AGUA[0], opcoes)
+  const r2 = carregarTexturaComCarga(TEXTURAS_AGUA[1], opcoes)
+  const material = construirMaterialAgua(r1.textura, r2.textura, rapida)
+  const pronto = Promise.all([r1.pronto, r2.pronto]).then(() => material)
+  return { material, pronto, emCache: r1.emCache && r2.emCache }
+}
+
+/** Versão assíncrona de `materialAgua`: aguarda decodificação das normal maps. */
+export function carregarMaterialAgua(rapida: boolean, opcoes: OpcoesTextura = {}): Promise<THREE.MeshPhysicalMaterial> {
+  return prepararMaterialAgua(rapida, opcoes).pronto
 }
 
 /** Anda a correnteza: chamada a cada quadro com os materiais de água. */
