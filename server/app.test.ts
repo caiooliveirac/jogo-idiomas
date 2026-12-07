@@ -76,3 +76,16 @@ describe('servidor da conversa livre', () => {
     expect((await ap('POST', '/conversa/turno', turno('t-00000009', '', 'ninguem'))).status).toBe(404)
   })
 })
+
+describe('caderno pela API', () => {
+  it('devolve itens com fonte e evidência da conta', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    await ap('POST', '/conversa/turno', turno('t-c0000001', ''))
+    await ap('POST', '/conversa/turno', turno('t-c0000002', 'konnichiwa'))
+    const r = await ap('GET', '/conta/caderno?lang=ja')
+    expect(r.status).toBe(200)
+    expect(r.corpo.caderno.itens.map((i: { id: string }) => i.id)).toContain('ja.lex.こんにちは')
+    expect(r.corpo.conversas.length).toBe(1)
+  })
+})

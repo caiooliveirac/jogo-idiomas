@@ -9,6 +9,7 @@ import type { ItemCurriculo } from '../core/curriculo.ts'
 import type { Level } from '../core/types.ts'
 import { mergeVocab, normalizeVocabStore, type VocabStore } from '../core/vocab.ts'
 import { esc } from './vocab.ts'
+import { caderno } from '../core/conversa/caderno.ts'
 
 const CHAVE_PARTIDA = 'jogo-idiomas:conversa'
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
@@ -108,7 +109,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           <button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa romaji</button>
           <button type="button" data-cam="pt" aria-pressed="${camadas.pt}">PT tradução</button>
         </div>
+        <button type="button" class="cl-caderno-btn" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">📒</button>
         <button type="button" class="cl-fechar" aria-label="Sair da conversa (Esc)">✕</button></header>
+      <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
       <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="Escreva em ${ficha.lang === 'ja' ? 'japonês, romaji' : 'no idioma, romanização'} ou português…" lang="${esc(ficha.lang)}">
@@ -199,6 +202,22 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       status.textContent = '…'
       try { mostrar(await turno(pedido(t))) } finally { ocupado = false; input.focus() }
     })
+    const cadEl = raiz.querySelector('.cl-caderno') as HTMLElement
+    raiz.querySelector<HTMLButtonElement>('.cl-caderno-btn')!.onclick = () => {
+      if (!cadEl.hidden) { cadEl.hidden = true; return }
+      cadEl.innerHTML = htmlCaderno(ficha.lang)
+      cadEl.hidden = false
+      const msg = cadEl.querySelector('.cl-ap-msg') as HTMLElement
+      cadEl.querySelector<HTMLButtonElement>('.cl-ap-gerar')!.onclick = async () => {
+        const c = await codigoParaOutroAparelho()
+        msg.textContent = c ? `No outro aparelho, abra o 📒 e digite: ${c} (vale 10 min, uma vez)` : 'Sem conexão com o servidor agora.'
+      }
+      cadEl.querySelector('form')!.addEventListener('submit', async ev => {
+        ev.preventDefault()
+        const v = (cadEl.querySelector('input') as HTMLInputElement).value.trim().toUpperCase()
+        msg.textContent = v && await vincular(v) ? 'Pronto: este aparelho agora é a mesma conta.' : 'Código inválido ou vencido.'
+      })
+    }
     const fechar = () => { aberta = false; speechSynthesis?.cancel?.(); el?.remove(); el = null; d.aoFechar() }
     raiz.querySelector<HTMLButtonElement>('.cl-fechar')!.onclick = fechar
     raiz.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); fechar() } })
@@ -207,6 +226,24 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     ocupado = true
     try { mostrar(await turno(pedido(''))) } finally { ocupado = false; input.focus() }
     return true
+  }
+
+  /** 📒 Caderno: evidência por item, unidades, lacunas, viagem, prova e prática fora do chat; ligar outro aparelho. */
+  function htmlCaderno(lang: string): string {
+    const c = caderno(partidaLocal.registro, d.itens, lang, d.percurso)
+    const n = c.porNivel
+    const li = (x: string) => `<li>${x}</li>`
+    return `<h3>📒 Caderno</h3>
+      <p>${n.visto} vistos · ${n.entendido} entendidos · ${n.recuperado} ditos sozinho · ${n.reutilizado} reutilizados com outra pessoa</p>
+      <h4>Percurso</h4><ul>${c.unidades.map(u => li(`${u.estado === 'feita' ? '✓' : u.estado === 'em curso' ? '✱' : u.estado === 'dispensada' ? '⤼' : '○'} ${esc(u.titulo)} <small>${u.nivel}</small>`)).join('')}</ul>
+      ${c.lacunas.length ? `<h4>Ainda falta</h4><ul>${c.lacunas.map(l => li(`${esc(l.titulo)} <small>${esc(l.porque)}</small>`)).join('')}</ul>` : ''}
+      <h4>Viagem</h4><p>${c.viagem.recuperados} de ${c.viagem.total} situações de viagem já ditas sozinho.${c.viagem.faltam.length ? ` Próximas: ${c.viagem.faltam.map(esc).join(' · ')}` : ''}</p>
+      <h4>Prova</h4><ul>${c.prova.map(p => li(`${esc(p.exame)} · ${esc(p.secao)}: ${p.recuperados}/${p.total} ditos, ${p.vistos} vistos${p.interpretacao ? ' <small>(associação nossa)</small>' : ''}`)).join('')}</ul>
+      <h4>Fora do chat</h4><ul>${c.foraDoChat.map(f => li(`${esc(f.titulo)} <small>${esc(f.como)}</small>`)).join('')}</ul>
+      <h4>📱 Outro aparelho</h4>
+      <button type="button" class="cl-ap-gerar">Gerar código para o outro aparelho</button>
+      <form class="cl-ap-form"><input maxlength="8" placeholder="tenho um código" autocomplete="off"><button type="submit">ligar</button></form>
+      <p class="cl-ap-msg" role="status"></p>`
   }
 
   /** Ligar outro aparelho: este mostra um código; o outro digita. */

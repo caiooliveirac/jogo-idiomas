@@ -8,6 +8,7 @@ import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
 import { mergeVocab, normalizeVocabStore } from '../src/core/vocab.ts'
 import type { Armazem } from './armazem.ts'
+import { caderno } from '../src/core/conversa/caderno.ts'
 
 export interface Mundo { fichas: Record<string, Record<string, Ficha>>; percursos: Record<string, Percurso>; itens: Record<string, readonly ItemCurriculo[]> }
 
@@ -114,6 +115,17 @@ export function criarApp(d: DepsApp) {
       if (req.method === 'GET' && rota === '/conta/partida') {
         const c = await d.armazem.ler(sessao.conta)
         return json(res, 200, { conta: sessao.conta, partida: c?.partida, vocab: c?.vocab })
+      }
+      // Registro da partida contra o currículo: itens, fontes, evidência, lacunas, viagem e prova; resumos persistidos.
+      if (req.method === 'GET' && rota === '/conta/caderno') {
+        const c = await d.armazem.ler(sessao.conta)
+        const lang = texto(url.searchParams.get('lang'), 4) || 'ja'
+        if (!c) return json(res, 404, { erro: 'conta sumiu' })
+        return json(res, 200, {
+          conta: sessao.conta, aparelhos: c.aparelhos.map(a => a.nome),
+          caderno: caderno(c.partida.registro, d.mundo.itens[lang] ?? [], lang, d.mundo.percursos[lang]),
+          relacoes: c.partida.relacoes, conversas: c.partida.conversas.slice(-20),
+        })
       }
       if (req.method === 'PUT' && rota === '/conta/vocab') {
         const b = await corpo(req) as Record<string, unknown>

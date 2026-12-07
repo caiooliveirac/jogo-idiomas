@@ -178,3 +178,23 @@ describe('currículo oficial: unidades e vendas só citam ids que existem', () =
     expect(acharItens('ja', ITENS, 'だんごをください')).toEqual(expect.arrayContaining(['ja.can.pedir-comida']))
   })
 })
+
+describe('caderno: registro contra o currículo', () => {
+  it('mostra fonte, evidência, lacuna, viagem e prova', async () => {
+    const { caderno } = await import('./caderno.ts')
+    const p = partidaVazia()
+    await processarTurno(p, ped('t-cad00001', ''), deps(async () => null))
+    await processarTurno(p, ped('t-cad00002', 'konnichiwa'), deps(async () => null))
+    await processarTurno(p, ped('t-cad00003', 'hajimemashite, watashi wa Caio desu'), deps(async () => null))
+    const c = caderno(p.registro, ITENS, 'ja', PERCURSO_JA)
+    const oi = c.itens.find(i => i.id === 'ja.lex.こんにちは')!
+    expect(oi.fontes[0]).toMatch(/irodori-a1 · Lesson 1/)
+    expect(oi.assistida).toBeGreaterThan(0) // repetiu o "こんにちは" do Haruto: conta como assistida
+    expect(c.itens.find(i => i.id === 'ja.can.apresentar-se')!.autonoma).toBeGreaterThan(0)
+    expect(c.lacunas.map(l => l.id)).toContain('ja.lex.こんにちは')
+    expect(c.unidades[0]).toMatchObject({ id: 'ja-a1-01', estado: 'em curso' })
+    expect(c.prova.some(s => s.exame === 'JLPT N5')).toBe(true)
+    expect(c.foraDoChat.map(f => f.id)).toContain('ja.hab.escuta-sem-legenda')
+    expect(c.viagem.total).toBeGreaterThan(5)
+  })
+})
