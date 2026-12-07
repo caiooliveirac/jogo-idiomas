@@ -1,0 +1,4 @@
+moradores de Kyoto: 18
+sota em (-21; -3.5) · isBlocked=false · mais próximo: fumiko a 7.00 m · start 6.26 m · portal chaya 37.37 m · distToPath original 6.23 m · rota chega: true
+naoko em (18; -16) · isBlocked=false · mais próximo: kenji a 6.52 m · start 45.69 m · portal chaya 25.91 m · distToPath original 22.36 m · rota chega: true
+naoko × sato: 12.51 m (antes: 0,71 m)
