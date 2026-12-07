@@ -1,129 +1,108 @@
-// CAMADA DE TRANSIÇÃO da missão #613 (parte t3).
+// CAMADA DE TRANSIÇÃO da missão #613 (parte t3) — repasse ao núcleo genérico (t1, #619).
 //
-// O núcleo (t1) e os pacotes de cidade (t2) passam a expor uma API genérica de atividade
-// (`atividadeVisual`, `poseAtividadeNpc`, `workClock`, `orientacaoInicial`) e campos
-// declarativos no mapa/NPC (`map.multidao`, `map.horizonte`, `map.anchors.lookAt`,
-// `o.detalheFachada`, `n.objetoMao`, `map.water?`/`branchOk?`/`branchWrong?`).
-// Enquanto esses PRs não entram na branch de integração, este arquivo é o ÚNICO ponto de
-// `src/render/` que ainda conhece o legado de Freiburg; cada função prefere o campo novo
-// quando ele já existe e só cai no legado quando falta. Assim que t1/t2 estiverem na
-// `mission/613`, todas estas funções viram repasse direto e o arquivo é removido em t5
-// ("remover aliases de transição"). scene.ts, horizonte.ts, interior.ts e
-// atividade-correnteza.ts NÃO importam conteúdo de cidade nem leem campos legados.
+// O núcleo já expõe a API genérica de atividade (`atividadeVisual`, `poseAtividadeNpc`,
+// `objectivePos`, `faseExploravel`, `state.workClock`) e o pacote da cidade (`orientacaoInicial`,
+// `map.multidao`, `map.horizonte`, `o.detalheFachada`, `n.objetoMao`). Este arquivo só CONVERTE
+// os tipos do núcleo para os snapshots do render e guarda os últimos legados de DADOS que t2/t5
+// ainda vão declarar (multidão do Cairo no mapa, objeto na mão da Frau Hug, textos do interior,
+// mira `anchors.hug` das cidades sem `lookAt`). Nenhum outro arquivo de `src/render/` conhece
+// cidade alguma: scene.ts, horizonte.ts, interior.ts e atividade-correnteza.ts só leem o pacote
+// e os snapshots genéricos. t5 (#623) remove os legados abaixo e este arquivo vira repasse puro.
 import type { Game } from '../core/game.ts'
-import { boatVisible, objectivePos } from '../core/game.ts'
-import type { Box, MapData } from '../core/map.ts'
-import type { CityContent, NpcDef, Vec } from '../core/types.ts'
+import {
+  atividadeVisual as visualNucleo, faseExploravel, npcStatusAtividade,
+  objectivePos, poseAtividadeNpc as poseNucleo,
+} from '../core/game.ts'
+import { orientacaoInicial as orientacaoNucleo } from '../core/pacote-cidade.ts'
+import type { Box, HorizonteMapa, MapData } from '../core/map.ts'
+import type { CityContent, NpcDef } from '../core/types.ts'
 import type { ConteudoMultidao } from '../core/multidao.ts'
-import type { Gesto } from '../core/comportamento.ts'
-import { multidaoFreiburg } from '../content/multidao-freiburg.ts'
 import { multidaoCairo } from '../content/multidao-cairo.ts'
-import { elenco } from '../content/elenco.ts'
-import type { HorizonteData } from './horizonte.ts'
 import type { AtividadeVisual, PoseAtividadeNpc } from './atividade-correnteza.ts'
 
-/** Registro legado de multidão por cidade; sai quando todo mapa declarar `map.multidao` (t2). */
-const MULTIDAO_LEGADO: Partial<Record<string, ConteudoMultidao>> = { freiburg: multidaoFreiburg, cairo: multidaoCairo }
+/** Legado: o Cairo ainda não declara `map.multidao` (t2, #620); Freiburg/Xi'an já declaram. */
+const MULTIDAO_LEGADO: Partial<Record<string, ConteudoMultidao>> = { cairo: multidaoCairo }
 
 export function multidaoDoMapa(map: MapData, city: CityContent): ConteudoMultidao | undefined {
   return map.multidao ?? MULTIDAO_LEGADO[city.id]
 }
 
-/** Direção inicial do herói: `anchors.lookAt` (novo) → `anchors.hug` (legado) → centro do mapa (neutro). */
-export function orientacaoInicial(map: MapData, _city: CityContent): number {
-  const a = map.anchors as { lookAt?: Vec; hug?: Vec; start: Vec }
-  const alvo = a.lookAt ?? a.hug
-  const start = a.start
-  if (alvo) return Math.atan2(alvo.x - start.x, alvo.z - start.z)
-  const b = map.bounds
-  return Math.atan2((b.minX + b.maxX) / 2 - start.x, (b.minZ + b.maxZ) / 2 - start.z)
+/** Direção inicial do herói pelo núcleo (`lookAt` → primeiro morador → centro).
+ * Legado: cidades sem `lookAt` ainda miram `anchors.hug` (@deprecated) até t2 declarar o ponto. */
+export function orientacaoInicial(map: MapData, city: CityContent): number {
+  const a = map.anchors
+  if (!a.lookAt && a.hug) return Math.atan2(a.hug.x - a.start.x, a.hug.z - a.start.z)
+  return orientacaoNucleo(map, city).heading
 }
 
-/** Detalhe de fachada declarativo (`o.detalheFachada`); legado por nome só até t2 declarar nos mapas. */
-const FACHADA_LEGADA: Record<string, string> = { 'Bäckerei Hug': 'padaria-vitrine', 'Historisches Kaufhaus': 'arcadas' }
+/** Detalhe de fachada declarativo (`o.detalheFachada` no mapa da cidade). */
 export function detalheFachadaDe(o: Box): string | undefined {
-  return (o as Box & { detalheFachada?: string }).detalheFachada ?? (o.name ? FACHADA_LEGADA[o.name] : undefined)
+  return o.detalheFachada
 }
 
-/** Objeto na mão do morador (`n.objetoMao`); legado `frau_hug` só até o elenco declarar (t1/t2). */
+/** Objeto na mão do morador: o pacote declara o nome (`n.objetoMao`); o render escolhe tamanho/offset. */
 export interface ObjetoMao { nome: string; tamanho: number; offset: [number, number, number] }
-export function objetoMaoDe(n: { modelo?: string; objetoMao?: ObjetoMao }): ObjetoMao | undefined {
-  if (n.objetoMao) return n.objetoMao
-  if (n.modelo === 'frau_hug') return { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] }
+const MAO_PADRAO: Omit<ObjetoMao, 'nome'> = { tamanho: 0.3, offset: [0, 0.1, 0.07] }
+export function objetoMaoDe(n: { modelo?: string; objetoMao?: string }): ObjetoMao | undefined {
+  if (n.objetoMao) return { nome: n.objetoMao, ...MAO_PADRAO }
+  // Legado: a Frau Hug segura o brezel até o pacote declarar `objetoMao` nela (t2/t5).
+  if (n.modelo === 'frau_hug') return { nome: 'hug_brezel', ...MAO_PADRAO }
   return undefined
 }
 
-/** Pico/torre de Freiburg declarados como dados; sai quando `freiburgMapa.horizonte` existir (t2). */
-const HORIZONTE_FREIBURG: HorizonteData = {
-  pico: { angulo: 5.95, altura: 38, largura: 0.16, camada: 0 },
-  torre: { angulo: 5.95, altura: 9, raio: 195, base: 3.5 },
-}
-export function horizonteDoMapa(map: MapData): HorizonteData {
-  const novo = (map as MapData & { horizonte?: HorizonteData }).horizonte
-  if (novo) return novo
-  // Legado: só Freiburg tinha Schlossberg/torre; detectado pelo marco, não por `city.id`.
-  const freiburg = map.boxes.some(o => o.name === 'Historisches Kaufhaus')
-  return freiburg ? HORIZONTE_FREIBURG : {}
+/** Horizonte declarativo da cidade (cristas/marco/planicie do núcleo); ausente = padrão pelo estilo. */
+export function horizonteDoMapa(map: MapData): HorizonteMapa | undefined {
+  return map.horizonte
 }
 
-/** Relógio de trabalho genérico (`workClock`); legado `hugWork` até t1 renomear. */
+/** Relógio de trabalho genérico do núcleo (renomeado de `hugWork` em t1). */
 export function workClock(g: Game): number {
-  const s = g.state as Game['state'] & { workClock?: number; hugWork?: number }
-  return s.workClock ?? s.hugWork ?? 0
+  return g.state.workClock
 }
 
-/** Elenco visual: `city.npcs` + Lena como NPC real enquanto t1 não a declarar no pacote. */
-export function npcsVisuais(city: CityContent, map: MapData): NpcDef[] {
-  if (!city.lostItem || city.npcs.some(n => n.id === 'lena')) return city.npcs
-  const a = map.anchors as { lena?: Vec; start: Vec }
-  const lena: NpcDef = {
-    id: 'lena', who: 'lena', at: a.lena ?? a.start, color: '#f2c14e',
-    modelo: elenco.lena.modelo, opcional: true,
-  }
-  return [...city.npcs, lena]
+/** Elenco visual: todos os moradores do pacote, incluindo os conduzidos por atividade (ex.: Lena). */
+export function npcsVisuais(city: CityContent, _map: MapData): NpcDef[] {
+  return city.npcs
 }
 
-/** Snapshot genérico da atividade corrente (barcos, item, tufos, correnteza, objetivo). */
+/** Snapshot genérico da atividade corrente: converte `VisualAtividade[]` do núcleo para o desenho. */
 export function atividadeVisual(g: Game): AtividadeVisual {
+  const vis = visualNucleo(g)
   const s = g.state
-  const tune = g.city.tuning[s.level]
-  const moveis = s.boats.map(b => ({ id: b.id, pos: b.pos, dir: b.dir, visivel: boatVisible(g, b) }))
-  const tufos: Vec[] = []
-  if (g.city.lostItem) {
-    const a = map_de(g).anchors as { lena?: Vec; clumps?: number[] }
-    const water = map_de(g).water ?? []
-    if (a.lena && a.clumps && water.length) {
-      for (const c of a.clumps) tufos.push({ x: a.lena.x + 4 - c, z: water[0].z })
-    }
-  }
+  const moveis = vis.flatMap(v => v.pecas.map(p => ({ id: p.id, pos: p.pos, dir: p.dir, visivel: p.visivel })))
+  const tufos = vis.flatMap(v => v.obstaculos)
   const op = objectivePos(g)
-  const sobreAgua = (s.boat === 'fugindo' && s.flags.includes('ajudando')) || s.phase === 'regata'
-  const faseExploravel = s.phase !== 'dialogo' && s.phase !== 'fim'
-  const visivel = !!op && (!sobreAgua || tune.marker) && faseExploravel
+  // A seta flutua sobre a água quando aponta uma peça móvel da atividade (barco fugindo/preso).
+  const sobreAgua = !!op && vis.some(v => v.pecas.some(p => Math.hypot(p.pos.x - op.x, p.pos.z - op.z) < 0.75))
+  const exploravel = faseExploravel(s.phase)
+  const visivel = !!op && (!sobreAgua || g.city.tuning[s.level].marker) && exploravel
   return {
-    velocidadeCorrenteza: tune.boatSpeed,
+    velocidadeCorrenteza: vis[0]?.velocidade ?? 0,
     moveis,
     carregado: s.carrying,
     tufos,
     objetivo: op && visivel ? { pos: op, sobreAgua } : null,
-    faseExploravel,
+    faseExploravel: exploravel,
   }
 }
 
-function map_de(g: Game): MapData { return g.map }
-
-/** Pose prioritária de um NPC controlado pela atividade (Lena); `null` = rotina normal do morador. */
+/** Pose prioritária de um NPC controlado pela atividade; `null` = rotina normal do morador.
+ * O núcleo dá posição/olhar/andando; o render traduz a etapa genérica da atividade em gesto
+ * parado (fuga → socorro, reencontro → acenar, fim → comemorar), como a história pede. */
 export function poseAtividadeNpc(g: Game, npcId: string): PoseAtividadeNpc | null {
-  if (npcId !== 'lena' || !g.city.lostItem) return null
+  const p = poseNucleo(g, npcId)
+  if (!p) return null
+  const pose: PoseAtividadeNpc = { pos: p.pos }
+  if (p.olhaPara) pose.olharParado = p.olhaPara
   const s = g.state
-  const pos = s.lena
-  const fleeing = s.boat === 'fugindo' ? s.boats.find(b => !b.decoy) : undefined
-  const dist = Math.hypot(s.player.x - pos.x, s.player.z - pos.z)
-  if (fleeing) return { pos, gestoParado: 'socorro' as Gesto, olharParado: fleeing.pos }
-  if (s.flags.includes('reencontro') && s.phase === 'explorar') return { pos, gestoParado: 'acenar' as Gesto, olharParado: s.player }
-  if (s.phase === 'fim') return { pos, gestoParado: 'comemorar' as Gesto }
-  if (dist < 4 && s.talking !== 'lena') return { pos, olharParado: s.player }
-  return { pos }
+  if (s.phase === 'fim') pose.gestoParado = 'comemorar'
+  else if (!p.andando) {
+    const etapa = npcStatusAtividade(g, npcId)?.etapa
+    if (etapa === 'fuga') pose.gestoParado = 'socorro'
+    else if (etapa === 'reencontro' && s.phase === 'explorar') pose.gestoParado = 'acenar'
+    else if (p.gesto === 'acena') pose.gestoParado = 'acenar'
+  }
+  return pose
 }
 
 // ---- Interiores: textos/rótulos declarados na fixture; legado neutro até t2 declarar. ----

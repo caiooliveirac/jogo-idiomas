@@ -1,6 +1,6 @@
 // Visual modular da atividade de correnteza (missão #613, t3).
-// Consome EXCLUSIVAMENTE o snapshot genérico `atividadeVisual(g)` (hoje repassado por
-// src/render/pacote.ts até o núcleo expor a API em t1). Nada aqui conhece cidade nenhuma:
+// Consome EXCLUSIVAMENTE o snapshot genérico `atividadeVisual(g)` (src/render/pacote.ts converte
+// a API `VisualAtividade[]` do núcleo, t1/#619, para este desenho). Nada aqui conhece cidade nenhuma:
 // nem o item perdido, nem a criança, nem o evento/barcos do estado, nem âncoras de tufos,
 // nem o ajuste de velocidade da correnteza — tudo chega pronto no snapshot.
 import * as THREE from 'three'

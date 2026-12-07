@@ -85,13 +85,13 @@ it('Lena aparece pelo loop genérico de NPCs em Freiburg e segue a posição da 
   view.draw(g, 1 / 30)
   const ids = view.moradores().map(m => m.id)
   expect(ids).toContain('lena')
-  // a posição desenhada acompanha o snapshot da atividade (s.lena), não um bloco especial
-  g.state.lena = { x: 12, z: -7 }
+  // a posição desenhada acompanha a posição viva da atividade no núcleo (posAtividade), não um bloco especial
+  g.state.posAtividade['lena'] = { x: 12, z: -7 }
   view.draw(g, 1 / 30)
   const lena = view.moradores().find(m => m.id === 'lena')!
   expect(lena.pos.x).toBeCloseTo(12)
   expect(lena.pos.z).toBeCloseTo(-7)
-  // o elenco visual só injeta Lena quando a cidade tem lostItem e ela ainda não é NPC real
+  // o elenco visual é o do pacote: Lena é NPC real em Freiburg; Strasbourg não a tem
   expect(npcsVisuais(freiburg, freiburgMapa).some(n => n.id === 'lena')).toBe(true)
   expect(npcsVisuais(strasbourg, strasbourgMapa).some(n => n.id === 'lena')).toBe(false)
 })
@@ -104,6 +104,8 @@ it('poseAtividadeNpc dá os gestos da história de Lena (socorro/acenar/comemora
   g.state.boat = 'devolvido'
   g.state.flags.push('reencontro')
   g.state.phase = 'explorar'
+  // no reencontro ela já voltou ao ponto de início declarado pela atividade (Fischbrunnen)
+  g.state.posAtividade['lena'] = { ...g.map.anchors.lena! }
   expect(poseAtividadeNpc(g, 'lena')?.gestoParado).toBe('acenar')
   g.state.phase = 'fim'
   expect(poseAtividadeNpc(g, 'lena')?.gestoParado).toBe('comemorar')

@@ -5,13 +5,14 @@ import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { cairoMapa } from '../content/cairo-mapa.ts'
 import { xianMapa } from '../content/xian-mapa.ts'
-import { montarHorizonte, ocupado, PALETA_HORIZONTE, perfilCrista } from './horizonte.ts'
+import { anguloDeAzimute, montarHorizonte, ocupado, PALETA_HORIZONTE, perfilCrista } from './horizonte.ts'
 import { horizonteDoMapa } from './pacote.ts'
 
-describe('horizonte de Freiburg (pico e torre declarados no pacote)', () => {
+describe('horizonte de Freiburg (cristas e marco declarados no pacote)', () => {
   const rua = new THREE.Group()
   const h = montarHorizonte(freiburgMapa, rua)
-  const pico = horizonteDoMapa(freiburgMapa).pico
+  const horiz = horizonteDoMapa(freiburgMapa)!
+  const angMarco = anguloDeAzimute(horiz.marco!.azimute)
   const telhados = rua.getObjectByName('telhados-ao-longe') as THREE.Mesh
 
   it('a cidade continua além da borda: casario e árvores ao longe, com poucas chamadas', () => {
@@ -42,22 +43,23 @@ describe('horizonte de Freiburg (pico e torre declarados no pacote)', () => {
     expect(fachadas.size).toBe(8)
   })
 
-  it('Floresta Negra alta a leste, planície do Reno baixa a oeste, pico declarado o ponto mais alto da frente', () => {
-    const leste = perfilCrista(0.3, 0, pico), oeste = perfilCrista(Math.PI, 0, pico)
+  it('Floresta Negra alta a leste, planície do Reno baixa a oeste, marco declarado o ponto mais alto da frente', () => {
+    const leste = perfilCrista(0.3, 0, horiz), oeste = perfilCrista(Math.PI, 0, horiz)
     expect(leste).toBeGreaterThan(oeste * 2)
-    const topo = perfilCrista(pico!.angulo, 0, pico)
-    for (let a = 0; a < Math.PI * 2; a += 0.05) expect(perfilCrista(a, 0, pico)).toBeLessThanOrEqual(topo + 0.01)
+    const topo = perfilCrista(angMarco, 0, horiz)
+    // o perfil de fundo inclina o topo do marco em centímetros; a tolerância cobre só essa inclinação
+    for (let a = 0; a < Math.PI * 2; a += 0.05) expect(perfilCrista(a, 0, horiz)).toBeLessThanOrEqual(topo + 0.15)
     // crista de trás sobe acima da da frente em algum trecho (camadas visíveis)
-    expect([...Array(60)].some((_, i) => perfilCrista(i / 10, 2, pico) > perfilCrista(i / 10, 0, pico) + 3)).toBe(true)
+    expect([...Array(60)].some((_, i) => perfilCrista(i / 10, 2, horiz) > perfilCrista(i / 10, 0, horiz) + 3)).toBe(true)
   })
 
-  it('sem pico declarado a crista da frente não tem o morro colado (cidade genérica)', () => {
-    const comPico = perfilCrista(5.95, 0, pico)
-    const semPico = perfilCrista(5.95, 0)
-    expect(comPico).toBeGreaterThan(semPico + 20)
+  it('sem marco declarado a crista da frente não tem o morro colado (cidade genérica)', () => {
+    const comMarco = perfilCrista(angMarco, 0, horiz)
+    const semMarco = perfilCrista(angMarco, 0)
+    expect(comMarco).toBeGreaterThan(semMarco + 20)
   })
 
-  it('a torre do pico aparece só quando o pacote a declara', () => {
+  it('a torre do marco aparece só quando o pacote o declara', () => {
     expect(rua.getObjectByName('torre-horizonte')).toBeTruthy()
     const semTorre = new THREE.Group()
     montarHorizonte(strasbourgMapa, semTorre)
@@ -97,7 +99,7 @@ describe('horizonte por estilo de cidade (sem if por cidade)', () => {
     expect(kyoto.getObjectByName('casario-de-fundo')).toBeUndefined()
   })
 
-  it('Cairo: campo e morros em areia/ocre; Freiburg, Strasbourg e Kyoto mantêm o verde de sempre', () => {
+  it('Cairo: campo e morros em areia/ocre; Freiburg usa as cores declaradas; Strasbourg e Kyoto, o verde padrão', () => {
     const cairo = new THREE.Group(), freiburg = new THREE.Group(), kyoto = new THREE.Group(), stras = new THREE.Group()
     const hc = montarHorizonte(cairoMapa, cairo)
     const hf = montarHorizonte(freiburgMapa, freiburg)
@@ -111,7 +113,10 @@ describe('horizonte por estilo de cidade (sem if por cidade)', () => {
     expect(areia.r).toBeGreaterThan(areia.g)
     expect(areia.g).toBeGreaterThan(areia.b)
     expect(verde.g).toBeGreaterThan(verde.r)
-    expect(corCrista(kyoto)).toBe(corCrista(freiburg))
+    // sem horizonte declarado, Strasbourg e Kyoto compartilham a paleta padrão; Freiburg declara a sua
+    expect(corCrista(kyoto)).toBe(corCrista(stras))
+    const declarada = new THREE.Color(freiburgMapa.horizonte!.cristas[0].cor).lerp(new THREE.Color('#d8e4ee'), 0.18)
+    expect(corCrista(freiburg)).toBe(declarada.getHexString())
   })
 
   it("estilo 'china' (Xi'an): nenhum casario europeu pintado ao fundo nem torre", () => {
@@ -124,10 +129,14 @@ describe('horizonte por estilo de cidade (sem if por cidade)', () => {
     expect(rua.getObjectByName('campo')).toBeDefined()
   })
 
-  it('paleta declarada no pacote sobrescreve a do estilo', () => {
+  it('cor de crista declarada no pacote sobrescreve a do estilo', () => {
     const rua = new THREE.Group()
-    const h = montarHorizonte({ ...freiburgMapa, horizonte: { paleta: { campo: '#123456' } } } as typeof freiburgMapa, rua)
+    const horiz = freiburgMapa.horizonte!
+    const mapa = { ...freiburgMapa, horizonte: { ...horiz, cristas: horiz.cristas.map((c, i) => i === 0 ? { ...c, cor: '#123456' } : c) } }
+    const h = montarHorizonte(mapa, rua)
     h.aplicar('#d8e4ee', 0)
-    expect(corCampo(rua)).toBe('123456')
+    const esperada = new THREE.Color('#123456').lerp(new THREE.Color('#d8e4ee'), 0.18)
+    expect(corCrista(rua)).toBe(esperada.getHexString())
+    expect(corCampo(rua)).toBe('7d8a5c')
   })
 })

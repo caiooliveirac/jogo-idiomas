@@ -28,7 +28,8 @@ export function streetCamera(map?: MapData | null, options: CameraOptions = {}) 
   const ceilingY = options.ceilingY
   const ceilingClear = Math.max(c.margemParede, c.folgaCamera + c.perto)
 
-  const anchors = map?.anchors as { lookAt?: Vec; hug?: Vec; start: Vec } | undefined
+  // `lookAt` orienta a chegada; `hug` é alias @deprecated (t5 remove) enquanto t2 não declara lookAt em todas as cidades.
+  const anchors = map?.anchors
   const alvo = anchors?.lookAt ?? anchors?.hug
   const from = options.initialPos ?? anchors?.start
   let yaw = options.initialHeading !== undefined

@@ -6,7 +6,7 @@ import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import {
-  CANONICAL_KNOWLEDGE, askNpcOutOfQuest, choose, consultWord, focusNpc, hint, newGame,
+  CANONICAL_KNOWLEDGE, askNpcOutOfQuest, choose, consultWord, focusNpc, hint, newGame, npcPos,
   objectivePos, saveWordInGame, sayFree, step, triggerProfessionAction, visibleChoices,
 } from '../core/game.ts'
 import { SAVE_VERSION } from '../core/pedagogia.ts'
@@ -17,7 +17,10 @@ import { getItemProvenance, setJob } from '../core/rpg.ts'
 import { isBlocked } from '../core/map.ts'
 import { applyStoryletConsequences, effectiveChoiceCost } from '../core/storylets.ts'
 import { world } from '../content/world.ts'
-import { completedChallengeIds, newlyCompletedChallenges, renderBubbleHtml, renderDialogHtml, renderStartScreenHtml, atualizarRotulo, type RotuloEl } from './hud.ts'
+import { createHud, completedChallengeIds, newlyCompletedChallenges, renderBubbleHtml, renderDialogHtml, renderStartScreenHtml, atualizarRotulo, type RotuloEl } from './hud.ts'
+import { subtituloDaCidade } from './cidade-compat.ts'
+import { cidadeSintetica, mapaSintetico } from './cidade-sintetica.fixture.ts'
+import type { View } from '../render/scene.ts'
 import { renderForecastCard } from './missao.ts'
 import {
   cityChallenges,
@@ -275,7 +278,7 @@ describe('integração jogável: perguntar fora de missão, profissões, explora
       hero: reloaded.hero, lenaAmiga: reloaded.lenaAmiga, diary: reloaded.diary, world: reloaded.world, freeExplore: true, now: 6000,
     }, rpg)
     expect(gf2.state.boat).toBe('devolvido')
-    gf2.state.player = { ...freiburgMapa.anchors.lena }
+    gf2.state.player = { ...npcPos(gf2, 'lena') }
     for (let i = 0; i < 20; i++) step(gf2, 0.1)
     expect(gf2.state.boat).toBe('devolvido')
     expect(gf2.state.boats).toHaveLength(0)
@@ -313,7 +316,7 @@ describe('integração jogável: perguntar fora de missão, profissões, explora
     // Todos os NPCs de Freiburg e Strasbourg são alcançáveis (Frau Hug fica atrás do balcão, acessível pela âncora hug)
     for (const [city, map] of [[freiburg, freiburgMapa], [strasbourg, strasbourgMapa]] as const) {
       for (const n of city.npcs) {
-        const approach = n.id === 'hug' ? map.anchors.hug : n.at
+        const approach = n.id === 'hug' ? map.anchors.hug! : n.at
         expect(isBlocked(map, approach), `${city.id}/${n.id} bloqueado`).toBe(false)
       }
     }
@@ -428,7 +431,7 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
     g2.state.player = { ...freiburgMapa.anchors.hug }
     step(g2, 0.1)
     expect(g2.state.node).toBeNull()
-    g2.state.player = { ...freiburgMapa.anchors.lena }
+    g2.state.player = { ...npcPos(g2, 'lena') }
     step(g2, 0.1)
     expect(g2.state.node).toBe('lena_rennen')
   })
@@ -556,7 +559,7 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
       cityName: 'Freiburg · Münsterplatz',
       lang: 'de',
       visits: 1,
-      friend: true,
+      hasMemory: true,
       savedLevel: 'A2',
       completedTitles: ['O barquinho da Lena'],
       nextTitle: 'Padaria da Frau Hug',
@@ -574,7 +577,7 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
       cityName: 'Strasbourg · Place de la Cathédrale',
       lang: 'fr',
       visits: 2,
-      friend: true,
+      hasMemory: true,
       savedLevel: 'B1',
       hasProgress: false,
     })
@@ -587,12 +590,132 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
       cityName: "Xi'an · Torre do Tambor",
       lang: 'zh',
       visits: 0,
-      friend: false,
+      hasMemory: false,
       hasProgress: false,
     })
     expect(xianHtml).toContain("Xi'an")
-    expect(xianHtml).toContain('Uma manhã perto da Torre do Tambor, em mandarim.')
+    // Sem subtituloInicio do pacote, o fallback é genérico e nomeia o idioma (nada de ternário por cidade).
+    expect(xianHtml).toContain('Uma praça viva com vários moradores disponíveis em mandarim.')
     expect(xianHtml).toContain('mandarim')
+    // Com o subtítulo do pacote (t2/#620), a identidade da cidade vem direto dos dados.
+    const xianPacote = renderStartScreenHtml({
+      cityName: "Xi'an · Torre do Tambor", lang: 'zh', visits: 0,
+      subtituloInicio: 'Uma manhã perto da Torre do Tambor, em mandarim.',
+    })
+    expect(xianPacote).toContain('Uma manhã perto da Torre do Tambor, em mandarim.')
+  })
+})
+
+describe('tela inicial e HUD portáteis: Strasbourg e cidade sintética sem campos de Freiburg (#622)', () => {
+  it('Strasbourg recebe o subtítulo do pacote e a linha de memória em qualquer idioma', () => {
+    const primeira = renderStartScreenHtml({
+      cityName: strasbourg.name, lang: strasbourg.lang, visits: 0,
+      subtituloInicio: subtituloDaCidade(strasbourg),
+    })
+    expect(primeira).toContain('Strasbourg')
+    expect(primeira).toContain('francês')
+    expect(primeira).not.toContain('Lena')
+    expect(primeira).not.toContain('barquinho')
+    const retorno = renderStartScreenHtml({ cityName: strasbourg.name, lang: 'fr', visits: 1, hasMemory: true })
+    expect(retorno).toContain('Visita nº 2.')
+    expect(retorno).toContain('A praça lembra das suas escolhas.')
+    const semMemoria = renderStartScreenHtml({ cityName: strasbourg.name, lang: 'fr', visits: 1, hasMemory: false })
+    expect(semMemoria).toContain('Visita nº 2.')
+    expect(semMemoria).not.toContain('lembra das suas escolhas')
+  })
+
+  it('cidade sintética: fallback genérico nomeia o idioma e não vaza identidade de Freiburg', () => {
+    const html = renderStartScreenHtml({ cityName: cidadeSintetica.name, lang: cidadeSintetica.lang, visits: 0 })
+    expect(html).toContain('Vila Sintética')
+    expect(html).toContain('Uma praça viva com vários moradores disponíveis em espanhol.')
+    expect(html).not.toContain('Lena')
+    expect(html).not.toContain('Freiburg')
+    expect(html).not.toContain('barquinho')
+    expect(html).not.toContain('Kaufhaus')
+  })
+
+  // Harness de DOM mínimo (mesmo padrão de interior.test.ts): prova o HUD sem navegador.
+  class ElementStub {
+    hidden = false
+    textContent = ''
+    innerHTML = ''
+    className = ''
+    style: Record<string, string> = {}
+    children: ElementStub[] = []
+    dataset: Record<string, string> = {}
+    onclick: (() => void) | null = null
+    appendChild(child: ElementStub) { this.children.push(child) }
+    querySelector() { return null }
+    querySelectorAll() { return [] }
+  }
+  const montarDom = () => {
+    const elements = new Map<string, ElementStub>()
+    const get = (sel: string) => {
+      if (!elements.has(sel)) elements.set(sel, new ElementStub())
+      return elements.get(sel)!
+    }
+    vi.stubGlobal('document', { querySelector: get, createElement: () => new ElementStub() })
+    return get
+  }
+  const view = { project: () => ({ x: 0, y: 0, visible: true }) } as unknown as View
+  const ped = {
+    choiceReasons: new Map(), bot: true, isBlocked: () => false,
+    onPersist() {}, onOpenVocab() {}, onShowEvidence() {},
+  }
+
+  it('HUD da cidade sintética: rótulo da moradora pelo pacote, sem barra de corrida e fim genérico', () => {
+    const get = montarDom()
+    try {
+      const g = newGame(cidadeSintetica, mapaSintetico, 'A1', { now: 1000 }, rpg)
+      const hud = createHud({ current: g }, () => ({}), ped)
+      g.state.player = { x: 2, z: 3 } // em cima da Zia
+      hud.update(g, view)
+      const rotulos = get('#rotulos').children.filter(e => !e.hidden).map(e => e.textContent)
+      expect(rotulos).toContain('Zia')
+      expect(rotulos.join(' ')).not.toContain('Lena')
+      expect(get('#corrida').hidden).toBe(true)
+      expect(get('#acao').hidden).toBe(true)
+      g.state.phase = 'fim'
+      hud.update(g, view)
+      expect(get('#fim').innerHTML).toContain('A praça ainda tem histórias abertas.')
+      expect(get('#fim').innerHTML).not.toContain('Lena')
+      expect(get('#fim').innerHTML).not.toContain('corrida de barquinhos')
+    } finally { vi.unstubAllGlobals() }
+  })
+
+  it('HUD de Freiburg consome os hooks de atividade: barra, competidor, botão e fim do percurso', () => {
+    const get = montarDom()
+    try {
+      const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+      const hud = createHud({ current: g }, () => ({}), ped)
+      // Barco fugindo com ajuda: barra sem competidor, fim na grade.
+      g.state.boat = 'fugindo'
+      g.state.flags.push('ajudando')
+      g.state.boats = [{ id: 0, s: 5, pos: { x: 0, z: 0 }, dir: { x: 1, z: 0 }, moving: true, decoy: false }]
+      g.state.player = { x: 0, z: 0 } // perto do barco: o botão de ação aparece
+      hud.update(g, view)
+      expect(get('#corrida').hidden).toBe(false)
+      expect(get('#corrida').dataset.fim).toBe('grade')
+      expect(get('#corrida b').hidden).toBe(true)
+      expect(get('#acao').textContent).toBe('Pegar este barco')
+      // Regata: competidor visível, fim no Kaufhaus, botão de empurrar.
+      g.state.phase = 'regata'
+      g.state.race = {
+        mine: { id: 3, s: 2, pos: { x: 0, z: 0 }, dir: { x: 1, z: 0 }, moving: false, decoy: true },
+        hers: { id: 4, s: 4, pos: { x: 1, z: 0 }, dir: { x: 1, z: 0 }, moving: true, decoy: true },
+        herWait: 0, stuck: true, cleared: [], herCleared: [], start: 0,
+      }
+      g.state.player = { x: 0, z: 0 }
+      hud.update(g, view)
+      expect(get('#corrida').dataset.fim).toBe('Kaufhaus')
+      expect(get('#corrida b').hidden).toBe(false)
+      expect(get('#acao').textContent).toBe('Empurrar o barco')
+      // Fim da visita com vitória: subtítulo vem do resumo genérico do núcleo/compat.
+      g.state.phase = 'fim'
+      g.state.flags.push('venceu')
+      hud.update(g, view)
+      expect(get('#fim').innerHTML).toContain('Você ganhou a corrida de barquinhos!')
+    } finally { vi.unstubAllGlobals() }
   })
 })
 
