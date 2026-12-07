@@ -580,7 +580,7 @@ export const elenco = {
     },
   },
   chen: {
-    // Chén Lǎoshī (陈老师), professor perto da Torre do Tambor: postura ereta, paciente, explica tons
+    // Chén Lǎoshī (陈老师), professor perto da Torre do Tambor: postura ereta, paciente, toma chá e explica tons
     modelo: 'fig_estudante',
     jeito: 'ereto',
     altura: 1.74,
@@ -588,6 +588,7 @@ export const elenco = {
     gestos: {
       ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
       olhar: ['Long_Breathe_and_Look_Around'],
+      beber: ['Stand_and_Drink'],
       andar: ['Casual_Walk'],
       concordar: ['Agree_Gesture'],
       ouvir: ['Listening_Gesture'],
@@ -597,6 +598,7 @@ export const elenco = {
       ocioso: [
         { gesto: 'ocioso', dur: [4, 7], peso: 3 },
         { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'beber', dur: [3, 5], peso: 2 },
       ],
       conversa: ['falar', 'ouvir', 'concordar', 'falar'],
       cumprimento: ['concordar'],
