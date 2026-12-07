@@ -13,6 +13,15 @@ describe('conversa livre: camadas por idioma', () => {
   it('japonês segue com as três camadas', () => {
     expect(renderFala({ orig: 'こんにちは', rom: 'Konnichiwa', pt: 'Olá' }, tudo, 'ja')).toContain('<span class="cl-rom">Konnichiwa</span>')
   })
+  it('francês (#555): sem romanização, placeholder e voz fr-FR; renderFala sem .cl-rom', () => {
+    expect(temRomanizacao('fr')).toBe(false)
+    expect(vozDe('fr')).toBe('fr-FR')
+    expect(placeholderDe('fr')).toBe('Escreva em francês ou português…')
+    const h = renderFala({ orig: 'Un croissant, s’il vous plaît !', rom: '', pt: 'Um croissant, por favor!' }, tudo, 'fr')
+    expect(h).not.toContain('cl-rom')
+    expect(h).toContain('<span class="cl-orig" lang="fr">Un croissant, s’il vous plaît !</span>')
+    expect(h).toContain('cl-pt')
+  })
   it('alemão: sem botão de romanização, placeholder e voz de-DE; ja/zh/arz como antes', () => {
     expect(temRomanizacao('de')).toBe(false)
     expect(temRomanizacao('ja')).toBe(true)

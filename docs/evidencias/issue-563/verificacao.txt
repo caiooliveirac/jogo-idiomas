@@ -1,0 +1,11 @@
+$ npm run check  → exit 0
+ Test Files  161 passed (161)
+      Tests  2824 passed (2824)
+
+$ npm run build  → exit 0
+dist-server/conversa.mjs             1,643.46 kB │ gzip: 365.74 kB
+
+✓ built in 450ms
+
+Sem navegador; sem API paga (modo local + modelo stub nos testes).
+matriz do currículo em dia (curriculo --checar)
