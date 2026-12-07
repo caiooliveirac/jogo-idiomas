@@ -42,12 +42,12 @@ function dialogo(n: Level): Dialog {
           de: r(por(
             'よく本を読みます。',
             '趣味は本と音楽です。よく本を読みます。',
-            '趣味は本と音楽です。よく本を読みます。',
+            '趣味は本と音楽です。夜は、たいてい音楽を聞きます。',
           )),
           pt: pt('Yoku hon o yomimasu.', por(
             'Leio livros com frequência.',
             'Meus hobbies são leitura e música. Leio livros com frequência.',
-            'Meus hobbies são leitura e música. Leio livros com frequência.',
+            'Meus hobbies são leitura e música. À noite, geralmente ouço música.',
           )),
         },
         {
@@ -90,32 +90,32 @@ function dialogo(n: Level): Dialog {
           de: r(por(
             'どんな音楽が好きですか？',
             'どんな音楽や写真が好きですか？',
-            'どんな音楽や写真、本が好きですか？',
+            'あなたは、どんな音楽や写真が好きですか？',
           )),
           pt: pt('Donna ongaku ga suki desu ka?', por(
             'De que tipo de música você gosta?',
             'De que tipo de música ou fotografia você gosta?',
-            'De que tipo de música, fotografia ou livro você gosta?',
+            'E você, de que tipo de música ou fotografia gosta?',
           )),
         },
       ],
       choices: [
         {
-          de: 'お寺は、どこですか？',
-          pt: pt('Otera wa, doko desu ka?', 'Onde fica o templo?'),
+          de: 'はい、そうです。',
+          pt: pt('Hai, sō desu.', 'Sim, isso mesmo.'),
           ok: false,
           reply: [
             {
               who: 'aoi',
               de: r(por(
-                'お寺はあそこです！',
-                'お寺はあそこですよ！',
-                'お寺はすぐあそこですよ！',
+                'え？「何ですか」ですよ！',
+                'え？「はい」じゃないですよ。「何ですか」です！',
+                'え？「はい」じゃなくて、「何ですか」と聞きましたよ！',
               )),
-              pt: pt('Otera wa asoko desu!', por(
-                'O templo é ali!',
-                'O templo é ali!',
-                'O templo é logo ali!',
+              pt: pt('E? “Nan desu ka” desu yo!', por(
+                'Hã? Eu perguntei “o quê”!',
+                'Hã? Não é “sim”. Eu perguntei “o quê”!',
+                'Hã? Não perguntei sim ou não, perguntei “o quê”!',
               )),
             },
             {
@@ -171,8 +171,11 @@ function dialogo(n: Level): Dialog {
             '趣味は音楽です。',
             '音楽が大好きです。',
             'よく音楽を聞きます。',
-            'ゲームはあまり好きじゃないです。',
+            '音楽を聞きます。',
+            '趣味は音楽です。ゲームはあまり好きじゃないです。',
             '趣味は音楽です。映画はあまり見ません。',
+            'しゅみはおんがくです。',
+            'おんがくがだいすきです。',
           ],
           set: ['l11:hobby:ongaku'],
           next: 'aoi_folga',
@@ -184,9 +187,10 @@ function dialogo(n: Level): Dialog {
           producoes: [
             '趣味は写真です。',
             '写真が大好きです。',
-            '趣味は本です。本を読みます。',
-            '趣味は絵です。絵を見ます。',
-            'あまり好きじゃないです。',
+            'お寺の写真が好きです。',
+            '趣味は写真です。ゲームはあまり好きじゃないです。',
+            'しゅみはしゃしんです。',
+            'しゃしんがだいすきです。',
           ],
           set: ['l11:hobby:shashin'],
           next: 'aoi_folga',
@@ -234,12 +238,12 @@ function dialogo(n: Level): Dialog {
           who: 'aoi',
           de: r(por(
             '休みの日は、うちでゆっくりします。',
-            '休みの日は、いつも、うちでゆっくりします。',
+            '休みの日は、うちでゆっくりします。',
             '休みの日は、たいてい、うちでゆっくりします。',
           )),
           pt: pt('Yasumi no hi wa, uchi de yukkuri shimasu.', por(
             'No dia de folga, descanso em casa.',
-            'No dia de folga, sempre descanso em casa.',
+            'No dia de folga, descanso em casa.',
             'No dia de folga, geralmente descanso em casa.',
           )),
         },
@@ -247,13 +251,13 @@ function dialogo(n: Level): Dialog {
           who: 'aoi',
           de: r(por(
             '友だちと公園で本を読みます。',
-            'よく友だちとお寺でおちゃを飲みます。',
-            'よく友だちとお寺でおちゃを飲みます。公園で写真も見ます。',
+            '午後は、友だちとお寺でおちゃを飲みます。',
+            '午後は、よく友だちとお寺でおちゃを飲みます。ゲームはあまりしません。',
           )),
           pt: pt('Tomodachi to kōen de hon o yomimasu.', por(
             'Leio livros com amigos no parque.',
-            'Costumo tomar chá com amigos no templo.',
-            'Costumo tomar chá com amigos no templo e também ver fotos no parque.',
+            'À tarde, tomo chá com amigos no templo.',
+            'À tarde, costumo tomar chá com amigos no templo. Videogame, quase nunca.',
           )),
         },
         {
@@ -272,21 +276,21 @@ function dialogo(n: Level): Dialog {
       ],
       choices: [
         {
-          de: 'くぎは、ありません。',
-          pt: pt('Kugi wa, arimasen.', 'Prego não tem.'),
+          de: 'くぎは、ありません。木だけです。',
+          pt: pt('Kugi wa, arimasen. Ki dake desu.', 'Prego não tem. Só madeira.'),
           ok: false,
           reply: [
             {
               who: 'aoi',
               de: r(por(
-                'こうぼうですね！',
-                'はるとさんのこうぼうですね！',
-                'はるとさんのこうぼうの話ですね！',
+                'はは、はるとさんですね！',
+                'はは、はるとさんのまねですね！',
+                'はは、それははるとさんのこうぼうの話ですね！',
               )),
-              pt: pt('Kōbō desu ne!', por(
-                'Isso é da oficina!',
-                'Isso é da oficina do Haruto!',
-                'Essa é a história da oficina do Haruto!',
+              pt: pt('Haha, Haruto-san desu ne!', por(
+                'Haha, parece o Haruto!',
+                'Haha, imitando o Haruto!',
+                'Haha, essa é a conversa da oficina do Haruto!',
               )),
             },
             {
@@ -312,8 +316,9 @@ function dialogo(n: Level): Dialog {
             '休みの日は、うちでゆっくりします。',
             'うちでゆっくりします。',
             'たいてい本を読みます。',
-            'ぜんぜん行きません。',
-            '映画はあまり好きじゃないです。',
+            'たいていうちでゆっくりします。',
+            'ゲームはあまりしません。',
+            'やすみのひは、うちでゆっくりします。',
           ],
           next: 'aoi_perfil',
         },
@@ -325,7 +330,7 @@ function dialogo(n: Level): Dialog {
             '友だちとお寺で写真を見ます。',
             '友だちと公園で音楽を聞きます。',
             'ときどき映画を見ます。',
-            'ぜんぜん見ません。',
+            'ゲームはぜんぜんしません。',
             '友だちとお寺でだんごを食べます。',
           ],
           next: 'aoi_perfil',
