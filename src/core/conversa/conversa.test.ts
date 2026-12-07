@@ -10,7 +10,7 @@ import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
 
 const ITENS = curriculoDe('ja')!.itens
-const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'そうですか。', rom: 'Sō desu ka.', pt: 'É mesmo?' }], sentido: '', entendeu: true, reformulacao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'ferramentas', acao: 'nenhuma', item: '', ...over })
+const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'そうですか。', rom: 'Sō desu ka.', pt: 'É mesmo?' }], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'ferramentas', acao: 'nenhuma', item: '', ...over })
 const ped = (turno: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({ turno, cidade: 'kyoto', npc: 'haruto', entrada, nivel: 'A1', hora: 10, tJogo: Date.UTC(2026, 11, 7, 10), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [], ...over })
 const deps = (modelo: Modelo, agora = 1_800_000_000_000) => ({ fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS, agora, modelo })
 
@@ -236,5 +236,35 @@ describe('demo real de 07/12: falsos positivos que apareceram', () => {
     await processarTurno(p, ped('t-pv000002', 'konnichiwa'), deps(async () => null))
     const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-pv000003', 'sugoi'), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
     expect(c.relacao.primeiraVez).toBe(true)
+  })
+})
+
+describe('erros viram revisão (estilo Duolingo)', () => {
+  const corr = (disse: string, orig: string) => resp({ correcao: [{ disse, natural: { orig, rom: '', pt: 'quero ver o portão' }, porque: 'たい pede が/を, e みたい é "parece"', tipo: 'gramatica' }] })
+  it('correção vira erro guardado; repetir o erro conta vezes; acertar sozinho depois espaça a revisão', async () => {
+    const { errosParaRever, INTERVALOS } = await import('./erros.ts')
+    const p = partidaVazia()
+    let r = corr('mon mitai desu', 'もんが　みたいです')
+    const modelo: Modelo = async () => ({ r, m: { modelo: 'x', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+    const t0 = 1_800_000_000_000
+    await processarTurno(p, ped('t-er000001', ''), deps(modelo, t0))
+    const a = await processarTurno(p, ped('t-er000002', 'mon mitai desu'), deps(modelo, t0 + 1000))
+    expect(a.erros.novos[0]).toMatchObject({ vezes: 1, acertos: 0 })
+    await processarTurno(p, ped('t-er000003', 'mon mitai'), deps(modelo, t0 + 2000))
+    expect(p.registro.erros![0].vezes).toBe(2)
+    // contexto do dia seguinte traz o erro para reexpor
+    expect(errosParaRever(p.registro, 'ja', t0 + 2 * 3_600_000)).toHaveLength(1)
+    const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-er000004', ''), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS, agora: t0 + 2 * 3_600_000 })
+    expect(c.erros[0].natural.orig).toBe('もんが　みたいです')
+    expect(contextoCurto(c)).toMatch(/Erros dele para reexpor/)
+    r = resp()
+    const b = await processarTurno(p, ped('t-er000005', 'もんがみたいです！'), deps(modelo, t0 + 2 * 3_600_000))
+    expect(b.erros.acertou).toHaveLength(1)
+    expect(p.registro.erros![0]).toMatchObject({ acertos: 1, intervalo: 1 })
+    expect(p.registro.erros![0].proxima).toBe(t0 + 2 * 3_600_000 + INTERVALOS[1] * 86_400_000)
+  })
+  it('lerResposta aceita a correção e descarta a malformada', () => {
+    const r = lerResposta(JSON.stringify({ fala: [{ orig: 'はい', rom: 'hai', pt: 'sim' }], correcao: [{ disse: 'x', natural: { orig: 'y', rom: 'y', pt: 'y' }, porque: 'p', tipo: 'gramatica' }, { disse: 'z' }] }))!
+    expect(r.correcao).toHaveLength(1)
   })
 })

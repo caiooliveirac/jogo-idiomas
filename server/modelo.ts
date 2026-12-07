@@ -16,6 +16,8 @@ export interface ConfigModelo {
   /** false = teto diário de gasto atingido: responde o modo local. */
   podeGastar(): boolean
   gastou(usd: number): void
+  /** "schema" (Claude: structured outputs + thinking desligado) ou "texto" (endpoints compatíveis que não aceitam output_config). */
+  formato?: 'schema' | 'texto'
 }
 
 type Msg = Anthropic.MessageParam
@@ -50,8 +52,10 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       const resp = await client.messages.create({
         model: cfg.modelo,
         max_tokens: cfg.maxTokens,
-        thinking: cfg.raciocinio ? { type: 'adaptive' } : { type: 'disabled' },
-        output_config: { effort: 'low', format: { type: 'json_schema', schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
+        ...(cfg.formato === 'texto' ? {} : {
+          thinking: cfg.raciocinio ? { type: 'adaptive' as const } : { type: 'disabled' as const },
+          output_config: { effort: 'low' as const, format: { type: 'json_schema' as const, schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
+        }),
         system: [{ type: 'text', text: sistemaEstavel(c.ficha), cache_control: { type: 'ephemeral' } }],
         messages: mensagens(c),
       })

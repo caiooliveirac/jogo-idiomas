@@ -24,6 +24,8 @@ export interface Caderno {
   viagem: { total: number; recuperados: number; faltam: string[] }
   prova: { exame: string; secao: string; total: number; vistos: number; recuperados: number; interpretacao: boolean }[]
   foraDoChat: { id: string; titulo: string; como: string }[]
+  /** Erros corrigidos pelos moradores: quantas vezes, acertos depois e quando voltam. */
+  erros: { natural: string; pt: string; disse: string[]; porque: string; tipo: string; vezes: number; acertos: number; proxima: number; npc: string; itens: string[] }[]
 }
 
 const exameRotulo = (e: RefExame) => `${e.exame} ${e.nivel} · ${e.secao ?? ''}`
@@ -71,6 +73,8 @@ export function caderno(reg: RegistroAprendizado, itens: readonly ItemCurriculo[
   }
   return {
     lang, porNivel, itens: linhas, unidades, lacunas,
+    erros: (reg.erros ?? []).filter(e => e.lang === lang).sort((a, b) => b.vezes - a.vezes || b.t - a.t).slice(0, 30)
+      .map(e => ({ natural: e.natural.orig, pt: e.natural.pt, disse: e.disse, porque: e.porque, tipo: e.tipo, vezes: e.vezes, acertos: e.acertos, proxima: e.proxima, npc: e.npc, itens: e.itens })),
     viagem: { total: daViagem.length, recuperados: daViagem.filter(i => recuperado(i.id)).length, faltam: daViagem.filter(i => !recuperado(i.id)).slice(0, 5).map(i => i.titulo) },
     prova: [...secoes.values()].map(s => ({ exame: s.exame, secao: s.secao, total: s.ids.length, vistos: s.ids.filter(id => niv.has(id)).length, recuperados: s.ids.filter(recuperado).length, interpretacao: s.interpretacao })),
     foraDoChat: itens.filter(i => i.foraDoChat && !i.obsoleto).map(i => ({ id: i.id, titulo: i.titulo, como: i.habilidades.map(h => COMO_FORA[h]).filter(Boolean)[0] ?? 'praticar fora do chat, no tempo da prova' })),

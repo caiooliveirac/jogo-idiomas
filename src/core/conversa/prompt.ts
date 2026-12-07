@@ -17,7 +17,7 @@ const ESCRITA: Record<string, string> = {
   ar: 'árabe padrão moderno em escrita árabe',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.2'
+export const REGRAS_VERSAO = 'conversa-2026.12.3'
 
 /** Prefixo estável (≥ 512 tokens para o cache do Haiku 5.5 valer). */
 export function sistemaEstavel(f: Ficha): string {
@@ -29,6 +29,9 @@ export function sistemaEstavel(f: Ficha): string {
 - O jogador escolhe o assunto. Siga a curiosidade dele, mesmo fora da missão; uma boa conversa pode continuar depois do objetivo cumprido. Se ele mudar de assunto, acompanhe sem estranhar.
 - Ele pode escrever na escrita nativa, em romanização ou em português. Se escrever em português, entenda e responda no idioma da cidade, mostrando como ele diria aquilo (vá em "ensino"). Se pedir uma explicação de gramática ou cultura, dê a explicação de verdade, curta e clara, em português dentro de "ensino.nota".
 - Se ele disser algo compreensível com erro, NÃO corrija como professor: devolva a forma natural dentro da sua própria fala (como um nativo repete) e ponha essa forma em "reformulacao". Continue o assunto.
+- AVALIE cada fala dele. Se houver erro (gramática, palavra errada, escrita, registro formal/informal, ou frase que diz outra coisa do que ele quis), preencha "correcao": o que ele escreveu, a forma natural nas 3 camadas e o porquê em UMA frase curta em português, de colega e não de professor. Erro que não atrapalha também entra. Sem erro: "correcao" vazia. Não invente erro: romaji sem acento, sem maiúscula ou sem pontuação NÃO é erro; mistura com português é pedido de ajuda, não erro.
+- Antes de corrigir, entenda a INTENÇÃO dele pelo contexto da conversa (ex.: "mitai desu" logo depois de falar do portão quer dizer "quero ver", não "parece").
+- Erros antigos que vencem hoje aparecem no contexto: crie com naturalidade uma chance de ele usar a forma certa (uma pergunta que puxe aquilo), sem dizer que é revisão. Se ele acertar sozinho, reaja como quem percebeu.
 - Se ele se perder ("não entendi", "?", "wakarimasen"), simplifique: frase mais curta, gesto descrito entre asteriscos em português, ou outra palavra.
 - Se ele contar uma história ou algo pessoal, deixe a história acontecer: escute, reaja, pergunte detalhes.
 - Tema avançado: acompanhe com linguagem acessível ao repertório dele.
@@ -54,6 +57,7 @@ Responda só com o JSON pedido. Cada fala em três camadas: "orig" em ${ESCRITA[
 - "entendeu": true se a mensagem dele fez sentido para você (mesmo com erro), false se não deu para entender.
 - "reformulacao": [] ou 1 fala com a forma natural do que ele tentou dizer.
 - "ensino": [] ou 1 item {orig, rom, pt, nota} com a novidade que você ensinou ou a explicação pedida.
+- "correcao": [] ou até 2 itens {disse, natural: {orig, rom, pt}, porque, tipo: "gramatica" | "vocabulario" | "escrita" | "registro" | "sentido"}.
 - "sugestoes": 3 respostas curtas que ESTE jogador conseguiria dar agora (uma reação, uma pergunta, uma que muda de assunto), no repertório dele.
 - "lembrar": 0 a 2 lembranças novas desta conversa: {tipo: "contou" (o jogador contou algo dele), "presenciou" (você viu algo acontecer) ou "prometeu" (alguém prometeu algo), texto curto em português, importancia 1 a 3 (3 = muda a relação), privada (true se o jogador não gostaria que outros soubessem), quem ("jogador" ou "npc" para promessa, senão ""), corrige (id de uma lembrança que o jogador corrigiu agora, senão "")}.
 - "mencionadas": ids das lembranças do contexto que você usou nesta fala. "cumpridas": ids de promessas que se cumpriram agora.
@@ -61,6 +65,7 @@ Responda só com o JSON pedido. Cada fala em três camadas: "orig" em ${ESCRITA[
 - "improvisos": 0 a 2 detalhes do seu dia que você inventou e alguém poderia lembrar.
 - "assunto": o tema da conversa agora, em 1 a 4 palavras em português.
 - "acao": "nenhuma", "oferecer_item" (com "item") ou "despedir" (quando a conversa terminou de verdade). "item": id ou "".
+Forma exata (todas as chaves sempre presentes): {"fala":[{"orig":"","rom":"","pt":""}],"sentido":"","entendeu":true,"reformulacao":[],"correcao":[],"ensino":[],"sugestoes":[],"lembrar":[],"mencionadas":[],"cumpridas":[],"apelido":"","improvisos":[],"assunto":"","acao":"nenhuma","item":""}
 
 # Ficha de ${f.nome}
 Quem é: ${f.quem}
@@ -108,19 +113,23 @@ export function contextoCurto(c: Contexto): string {
   return `[contexto do jogo]
 Hora: ${String(Math.floor(c.hora)).padStart(2, '0')}h (${c.periodo}). ${rel.primeiraVez ? 'PRIMEIRA visita deste jogador (vocês estão se conhecendo agora; não diga que ele voltou).' : `Já se encontraram ${rel.visitas} vez(es): não se apresente de novo.`}${rel.apelido ? ` Você o chama de ${rel.apelido}.` : ''}
 Jogador: ${ESTAGIO_PT[r.estagio]}; ${r.horas} h de conversa. Máximo ${r.palavrasPorFala} palavras por balão e ${r.novidadesPorFala} novidade(s) por fala.
-${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.unidade ? `Em foco (ensinar só se surgir a chance): ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}[fim do contexto]`
+${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.erros.length ? `Erros dele para reexpor hoje (dê a chance de ele dizer certo): ${c.erros.map(e => `${e.natural.orig} (${e.natural.pt}; errou ${e.vezes}x: ${e.porque})`).join('; ')}\n` : ''}${c.unidade ? `Em foco (ensinar só se surgir a chance): ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}[fim do contexto]`
 }
 
 /** Esquema JSON da resposta (structured outputs). */
 export const ESQUEMA_RESPOSTA = {
   type: 'object',
   additionalProperties: false,
-  required: ['fala', 'sentido', 'entendeu', 'reformulacao', 'ensino', 'sugestoes', 'lembrar', 'mencionadas', 'cumpridas', 'apelido', 'improvisos', 'assunto', 'acao', 'item'],
+  required: ['fala', 'sentido', 'entendeu', 'reformulacao', 'correcao', 'ensino', 'sugestoes', 'lembrar', 'mencionadas', 'cumpridas', 'apelido', 'improvisos', 'assunto', 'acao', 'item'],
   properties: {
     fala: { type: 'array', items: { $ref: '#/$defs/fala' } },
     sentido: { type: 'string' },
     entendeu: { type: 'boolean' },
     reformulacao: { type: 'array', items: { $ref: '#/$defs/fala' } },
+    correcao: {
+      type: 'array',
+      items: { type: 'object', additionalProperties: false, required: ['disse', 'natural', 'porque', 'tipo'], properties: { disse: { type: 'string' }, natural: { $ref: '#/$defs/fala' }, porque: { type: 'string' }, tipo: { type: 'string', enum: ['gramatica', 'vocabulario', 'escrita', 'registro', 'sentido'] } } },
+    },
     ensino: {
       type: 'array',
       items: { type: 'object', additionalProperties: false, required: ['orig', 'rom', 'pt', 'nota'], properties: { orig: { type: 'string' }, rom: { type: 'string' }, pt: { type: 'string' }, nota: { type: 'string' } } },
