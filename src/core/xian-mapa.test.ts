@@ -27,7 +27,7 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 15000)', () => {
     expect(md.marcos).toBe(3)
     expect(md.interiores).toBe(1)
     // o eixo kit é do motor visual (casas-loja próprias de Xi'an), não deste lote
-    expect(md.ruas).toBe(0)
+    expect(md.ruas).toBeGreaterThanOrEqual(1) // #439: 北院门 · Beiyuanmen (lotes seguintes sobem mais)
     expect(md.ambiente).toBe(3) // lote xian-ambiente-3: céu, luz e chão próprios
     expect(m.estilo).toBe('china')
     expect(m.kitCasas?.every(k => k.startsWith('xian-')) ?? true).toBe(true)
@@ -48,7 +48,7 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 15000)', () => {
     expect(m.anchors).toEqual({ start: { x: 0, z: 30 }, hug: { x: 0, z: 18 }, lena: { x: 0, z: -18 }, lenaWait: { x: 0, z: -18 }, decoys: [], clumps: [] })
     expect(m.stations).toEqual([{ id: 'xian', at: { x: -3, z: 33 }, label: '西安站' }])
     expect(m.multidao).toBe(multidaoXian)
-    expect(m.ruas).toBeUndefined()
+    expect(m.ruas?.[0]?.nome).toBe('北院门 · Beiyuanmen') // #439: a única coisa nova do mapa
     expect(m.ambiente).toBeTruthy()
     expect(m.ambiente!.ceu).toBeTruthy()
     expect(m.ambiente!.luz).toBeTruthy()
