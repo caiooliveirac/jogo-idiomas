@@ -2,7 +2,7 @@
 
 Missões em paralelo só não colidem na `main` se não mexerem nos mesmos arquivos. Em 07/12 colidiam o tempo todo: 86 entregas de cidade em um dia, das quais só 10 tocaram arquivo de outra cidade, mas 20 editaram a mesma linha de `turista.test.ts` (a soma de moradores de todas as cidades), 16 os contadores vizinhos de `validar-conteudo.test.ts`, e duas missões da mesma cidade (mapa + gente) corriam juntas. O resultado era PR final caindo por "base avançou", check vermelho depois de trazer a `main` e partes inteiras de IA só para reconciliar.
 
-`npm run zonas` mostra em que zonas a sua branch mexe (diff contra `origin/main`).
+`npm run zonas` mostra em que zonas a sua branch mexe (diff contra `origin/main`); `npm run zonas -- --abertos` mostra também os PRs abertos de **qualquer origem** (fila do Mission, sessão do Claude, Castro, Copilot) e avisa quem divide a sua zona. Quem abre o PR primeiro (mesmo em rascunho) ocupa a zona.
 
 | Zona | O que é | Quem mexe |
 |---|---|---|
