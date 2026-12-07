@@ -25,6 +25,16 @@ function contem(lang: string, dito: string, natural: { orig: string; rom?: strin
   return r.length >= 3 && ` ${romComparavel(dito)} `.includes(` ${r} `)
 }
 
+/** Correção de várias frases ("Caio desu. Burajiru kara kimashita."): basta dizer certa uma frase que ele tinha errado. */
+function acertouOQueErrou(entrada: string, e: ErroRegistrado): boolean {
+  const frases = (e.natural.rom ?? '').split(/[.!?。！？]+/).map(romComparavel).filter(f => f.length >= 3)
+  if (frases.length < 2) return false
+  const ditas = e.disse.map(d => ` ${romComparavel(d)} `)
+  const erradas = frases.filter(f => !ditas.some(d => d.includes(` ${f} `)))
+  const ent = ` ${romComparavel(entrada)} `
+  return erradas.some(f => ent.includes(` ${f} `))
+}
+
 /** Correções que valem: tira as que só repetem o que ele disse certo. */
 export function correcoesValidas(lang: string, cs: readonly Correcao[], entrada: string): Correcao[] {
   return cs.filter(c => normalizar(lang, c.natural.orig) && !contem(lang, c.disse, c.natural) && !contem(lang, entrada, c.natural))
@@ -65,7 +75,7 @@ export function conferirAcertos(reg: RegistroAprendizado, entrada: string, o: { 
   for (const e of errosDe(reg)) {
     if (e.lang !== o.lang || o.corrigidoAgora.includes(e.chave)) continue
     if (o.t - e.t < 10 * 60_000) continue
-    if (!t.includes(e.chave) && !contem(o.lang, entrada, e.natural)) continue
+    if (!t.includes(e.chave) && !contem(o.lang, entrada, e.natural) && !acertouOQueErrou(entrada, e)) continue
     e.acertos++
     e.intervalo = Math.min(INTERVALOS.length - 1, e.intervalo + 1)
     e.proxima = o.t + INTERVALOS[e.intervalo] * DIA

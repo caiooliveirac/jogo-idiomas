@@ -279,6 +279,17 @@ describe('erros viram revisão (estilo Duolingo)', () => {
     expect(b.erros.acertou).toHaveLength(1)
     expect(p.registro.erros![0]).toMatchObject({ vezes: 1, acertos: 1, intervalo: 1 })
   })
+  it('correção de duas frases fecha quando ele acerta só a frase que tinha errado', async () => {
+    const p = partidaVazia()
+    let r = resp({ correcao: [{ disse: 'watashi wa Caio desu. Burajiru kara kimasu', natural: { orig: 'カイオです。ブラジルから来ました。', rom: 'Kaio desu. Burajiru kara kimashita.', pt: '' }, porque: 'passado', tipo: 'gramatica' }] })
+    const modelo: Modelo = async () => ({ r: structuredClone(r), m: { modelo: 'x', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+    const t0 = 1_800_000_000_000
+    await processarTurno(p, ped('t-er200001', ''), deps(modelo, t0))
+    await processarTurno(p, ped('t-er200002', 'watashi wa Caio desu. Burajiru kara kimasu'), deps(modelo, t0 + 1000))
+    r = resp()
+    const b = await processarTurno(p, ped('t-er200003', 'Burajiru kara kimashita'), deps(modelo, t0 + 86_400_000))
+    expect(b.erros.acertou).toHaveLength(1)
+  })
   it('lerResposta aceita a correção e descarta a malformada', () => {
     const r = lerResposta(JSON.stringify({ fala: [{ orig: 'はい', rom: 'hai', pt: 'sim' }], correcao: [{ disse: 'x', natural: { orig: 'y', rom: 'y', pt: 'y' }, porque: 'p', tipo: 'gramatica' }, { disse: 'z' }] }))!
     expect(r.correcao).toHaveLength(1)
