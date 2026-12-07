@@ -58,10 +58,15 @@ export function normalizarZh(texto: string): string {
   return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[1-5]/g, '').replace(sinais, '').replace(/ü|v/g, 'u')
 }
 
+/** Grafia árabe comparável, preservando os limites das palavras. */
+export function grafiaAr(texto: string): string {
+  return texto.normalize('NFC').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .toLowerCase()
+}
+
 /** Árabe sem harakat e tatweel; "franco" minúsculo sem espaços. */
 export function normalizarAr(texto: string): string {
-  return texto.normalize('NFC').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
-    .toLowerCase().replace(/[\s،؟.!?,'-]/g, '')
+  return grafiaAr(texto).replace(/[\s،؟.!?,'-]/g, '')
 }
 
 export function normalizar(lang: string, texto: string): string {

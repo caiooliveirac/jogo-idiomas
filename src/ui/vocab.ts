@@ -1,3 +1,4 @@
+import { rtlAttr } from './direcao-texto.ts'
 // Vocabulário tocável (issue #3): transforma palavras/expressões do lexicon em botões acessíveis
 // e exibe painel com significado, contexto, áudio (só quando há mp3) e salvamento sem duplicatas.
 import type { LevelTuning, Line, Word } from '../core/types.ts'
@@ -213,11 +214,11 @@ export function renderVocabPanel(v: VocabPanelView): string {
 
   return `<div class="vocab-card" role="dialog" aria-modal="false" aria-label="${esc(`Vocabulário: ${v.term}`)}">
     <div class="vocab-topo">
-      <strong class="vocab-termo" lang="${esc(v.lang)}">${termoHtml(v.term, v.lang)}</strong>
+      <strong class="vocab-termo" lang="${esc(v.lang)}"${rtlAttr(v.lang)}>${termoHtml(v.term, v.lang)}</strong>
       <button type="button" class="vocab-fechar alvo-toque" data-vocab-action="close" aria-label="Fechar painel de vocabulário">✕</button>
     </div>
-    ${!showPt ? `<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>${ptBlock}` : `${ptBlock}<p class="vocab-contexto" lang="${esc(v.lang)}">${esc(v.context)}</p>`}
-    ${v.hasAudio && v.audioContext && v.audioContext !== v.context ? `<p class="hint">Áudio de outra fala: <span lang="${esc(v.lang)}">${esc(v.audioContext)}</span></p>` : ''}
+    ${!showPt ? `<p class="vocab-contexto" lang="${esc(v.lang)}"${rtlAttr(v.lang)}>${esc(v.context)}</p>${ptBlock}` : `${ptBlock}<p class="vocab-contexto" lang="${esc(v.lang)}"${rtlAttr(v.lang)}>${esc(v.context)}</p>`}
+    ${v.hasAudio && v.audioContext && v.audioContext !== v.context ? `<p class="hint">Áudio de outra fala: <span lang="${esc(v.lang)}"${rtlAttr(v.lang)}>${esc(v.audioContext)}</span></p>` : ''}
     ${showCtxPt && v.contextPt ? `<p class="vocab-contexto-pt">${esc(v.contextPt)}</p>` : ''}
     <div class="vocab-acoes">
       ${audioBtn}

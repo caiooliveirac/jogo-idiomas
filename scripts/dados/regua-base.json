@@ -19,7 +19,9 @@
       "theo_pos_bis"
     ]
   },
+  "semFrequencia": { "arz": "O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado." },
   "nomes": {
+    "arz": [],
     "de": [
       "Bächle",
       "Kaufhaus",

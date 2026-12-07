@@ -160,7 +160,7 @@ export interface Cobertura {
 }
 
 /** Tira pontuação e espaços para comparar forma com fala ("はるとさんは、どこですか" contém "さんはどこですか"). */
-export const normalizar = (s: string) => s.replace(/[\s、。，,.！？!?「」『』…]/gu, '')
+export const normalizar = (s: string) => s.replace(/[\s、。，,.！？!?「」『』…،؟\u064b-\u0652\u0640]/gu, '')
 const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).map(normalizar).filter(Boolean)
 
 /** O que o texto do jogo já oferece de cada item (por forma escrita). Mede o texto, não o jogador (T-15). */
@@ -264,9 +264,9 @@ export function servidoPor(city: CityContent): Map<string, string[]> {
  * O norte é verificável: toda cena da cidade declara o que ensina, todo id existe e, quando o item tem forma
  * escrita, a cena de fato a usa (em algum nível). Vazio = ok.
  */
-export function conferirNorte(city: CityContent, c: CurriculoIdioma): string[] {
+export function conferirNorte(city: CityContent, c: CurriculoIdioma, extras: readonly CurriculoIdioma[] = []): string[] {
   const erros: string[] = []
-  const porId = new Map(c.itens.map(i => [i.id, i]))
+  const porId = new Map([c, ...extras.filter(e => e.cidade === city.id)].flatMap(cur => cur.itens.map(i => [i.id, i] as const)))
   const nos = new Set(LEVELS.flatMap(n => Object.keys(city.dialog[n] ?? {})))
   for (const no of nos) {
     const ids = new Set(LEVELS.flatMap(n => city.dialog[n]?.[no]?.curriculo ?? []))
