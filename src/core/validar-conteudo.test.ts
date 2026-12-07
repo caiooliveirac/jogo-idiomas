@@ -58,11 +58,11 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
 
-    // Xi'an (mandarim): Xiǎo Yún e Lǎo Mǎ, Torre do Tambor, Mesquita e loja de paomo nomeadas, estação 西安站
+    // Xi'an (mandarim): Xiǎo Yún, Lǎo Mǎ e (#349) Lǎo Bái, Yáng Āyí, Lǎo Zhōu; Torre do Tambor, Mesquita e loja de paomo nomeadas, estação 西安站
     const xa = res.cities.find(c => c.cityId === 'xian')
     expect(xa).toBeDefined()
     expect(xa!.lang).toBe('zh')
-    expect(xa!.npcsUteis).toBe(2)
+    expect(xa!.npcsUteis).toBe(5)
     expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
     expect(xa!.clipesTotais).toBeGreaterThan(0)
     const nomes = world.cities.xian!.map.boxes.flatMap(b => b.name ? [b.name] : [])
