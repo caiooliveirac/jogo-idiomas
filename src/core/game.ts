@@ -732,7 +732,9 @@ function rememberAttempt(s: State) {
 function conversar(g: Game, node: string, quem: string, flags: string[] = []): boolean {
   const s = g.state
   const destino = s.route.at(-1) ?? s.target // destino final da rota, não o próximo ponto do caminho
-  const indo = Boolean(destino) && dist(destino!, npcPos(g, quem)) < TALK_RADIUS
+  // Quem anda (ronda) cruza destinos alheios: só conta como "indo até ele" o foco ou o toque em cima dele.
+  const anda = s.activeNpcFocus !== quem && Boolean(g.city.npcs.find(n => n.id === quem)?.ronda) && !activeInterior(g)
+  const indo = Boolean(destino) && dist(destino!, npcPos(g, quem)) < (anda ? 1.6 : TALK_RADIUS)
   if (destino && !indo) return false // passando a caminho de outro lugar: não para ninguém
   if (!s.modoConvite || indo) {
     for (const f of flags) flag(s, f)
@@ -1517,7 +1519,7 @@ export function ambientStep(g: Game): boolean {
 
 // Perseguição suave (só sessão): indo ao encontro de um morador que anda, a rota acompanha a posição viva dele.
 const perseguicao = new WeakMap<Game, { id: string | null; destino: Vec | null; ate: number }>()
-const PERSEGUIR_A_CADA = 0.4
+const PERSEGUIR_A_CADA = 0.8
 
 /** Morador em movimento que o jogador está indo encontrar (foco ou destino tocado nele), ou null. */
 export function npcPerseguido(g: Game): string | null {
@@ -1534,7 +1536,8 @@ function perseguirStep(g: Game) {
   if (destino && destino !== p.destino) {
     // Destino novo: vale perseguir se é o morador em foco ou se o toque caiu em cima de quem anda.
     const foco = s.activeNpcFocus && anda(s.activeNpcFocus) && dist(destino, npcPos(g, s.activeNpcFocus)) < TALK_RADIUS ? s.activeNpcFocus : null
-    p.id = foco ?? g.city.npcs.find(n => anda(n.id) && dist(destino, npcPos(g, n.id)) < TALK_RADIUS)?.id ?? null
+    // Sem foco, só quem anda de verdade (ronda) e só com o toque em cima dele (não um destino vizinho).
+    p.id = foco ?? g.city.npcs.find(n => n.ronda && dist(destino, npcPos(g, n.id)) < 1.0)?.id ?? null
     p.destino = destino
   }
   if (!p.id) return
@@ -1542,7 +1545,7 @@ function perseguirStep(g: Game) {
   if (s.closedNear === p.id || (s.activeNpcFocus && s.activeNpcFocus !== p.id) || (!destino && s.activeNpcFocus !== p.id)) { p.id = null; return }
   const alvo = npcPos(g, p.id)
   if (dist(s.player, alvo) < TALK_RADIUS * 0.8) return
-  if (destino && dist(destino, alvo) < 0.9) return
+  if (destino && dist(destino, alvo) < 1.5) return
   if (s.t < p.ate) return
   p.ate = s.t + PERSEGUIR_A_CADA
   walkTo(g, alvo)
@@ -1559,9 +1562,15 @@ function exploreStep(g: Game, dt: number) {
   if (g.city.lostItem && lostItemStep(g, dt)) return
   // Moradores genéricos (storylets declarativos ou `node`/`done` legados): chegar perto oferece a
   // conversa (convite); quem só passa a caminho de outro lugar não é parado.
-  for (const n of g.city.npcs) {
+  // Quem está mais perto do jogador tem a vez (com rondas, dois moradores podem cruzar o mesmo ponto).
+  const pertos = g.city.npcs
+    .map(n => ({ n, d: dist(s.player, npcPos(g, n.id)) }))
+    .filter(x => x.d < TALK_RADIUS)
+    .sort((a, b) => a.d - b.d)
+    .map(x => x.n)
+  for (const n of pertos) {
     if (s.convite) break
-    if (s.closedNear === n.id || !near(npcPos(g, n.id))) continue
+    if (s.closedNear === n.id) continue
     if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
     // Perseguindo ou devolvendo o barquinho da Lena: ninguém mais interrompe (só quem o jogador escolheu).
     if (s.activeNpcFocus !== n.id && (s.carrying || (s.boat === 'fugindo' && s.flags.includes('ajudando')))) continue
@@ -1570,7 +1579,8 @@ function exploreStep(g: Game, dt: number) {
       // Quem também mora num interior (ex.: Frau Hug na padaria) vive os capítulos seguintes lá dentro.
       if (n.capitulos?.length && nodeId !== n.node && g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))) continue
       if (conversar(g, nodeId, n.id)) return
-      break
+      // quem só passou perto (ronda) não tira a vez de quem o jogador ia encontrar
+      continue
     }
     // Conversa sem missão (base de conhecimento) só quando o jogador escolheu ir até o morador.
     if (s.freeExplore && s.activeNpcFocus === n.id && npcHasKnowledge(g, n.id)) {

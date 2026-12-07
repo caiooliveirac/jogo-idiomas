@@ -4,7 +4,7 @@ import {
   normalizarFraseElo, normalizeEloHero, pontosDemonstrados, pontosDoElo, proximoElo, somarAoElo,
   type EloHero,
 } from './elos.ts'
-import { choose, grab, has, newGame, openDialogNode, sayFree, step, visibleChoices } from './game.ts'
+import { choose, grab, has, newGame, npcPos, openDialogNode, sayFree, step, visibleChoices } from './game.ts'
 import { activeInterior, enterInterior, executeInteriorAction, interiorNpcPosition, nearbyInteriorAction } from './interiores.ts'
 import { chooseOption, inspectOption, resetOrderForNextVariant, startOrder } from './encomendas.ts'
 import { orderById } from '../content/encomendas/index.ts'
@@ -46,7 +46,8 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', { now: new Date(2026, 11, 9, 9, 0).getTime() }, rpg)
     g.state.flags.push('joris:abschied', 'ana:c1', 'ana:weg')
     const ana = freiburg.npcs.find(n => n.id === 'ana')!
-    g.state.player = { x: ana.at.x + 1, z: ana.at.z }
+    const anaAgora = npcPos(g, 'ana') // Ana faz ronda: está onde a rotina viva do núcleo diz
+    g.state.player = { x: anaAgora.x + 1, z: anaAgora.z }
     for (let i = 0; i < 5 && !g.state.node; i++) step(g, 1 / 30)
     expect(g.state.node).toBe('ana_c2')
     expect(g.state.hero.collection).not.toContain('medalha-gastgeber')

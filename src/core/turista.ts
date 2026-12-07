@@ -310,7 +310,7 @@ export function construirVisaoJogador(g: Game, historico: readonly FalaVisivel[]
     npcsVisiveis.push({
       id: n.id,
       nome: g.city.speakers[n.who] ?? n.id,
-      posicao: { x: n.at.x, z: n.at.z },
+      posicao: npcPos(g, n.id),
     })
   }
 
@@ -593,7 +593,7 @@ function outrosNpcsParaEvitar(g: Game, npcAlvoId: string): Vec[] {
   const lista: Vec[] = []
   if (g.city.lostItem && npcAlvoId !== 'lena') lista.push(npcPos(g, 'lena'))
   for (const n of g.city.npcs) {
-    if (n.id !== npcAlvoId && npcIsInteractive(g.city, n)) lista.push(n.at)
+    if (n.id !== npcAlvoId && npcIsInteractive(g.city, n)) lista.push(npcPos(g, n.id))
   }
   return lista
 }
