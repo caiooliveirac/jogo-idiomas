@@ -32,8 +32,15 @@ import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento }
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
-/** Distância (m) em que o nome da pessoa mais próxima aparece; além disso, nenhum nome flutua. */
-export const ROTULO_PESSOA_M = 4
+/** Distância (m) em que aparece o rótulo da coisa ou pessoa mais próxima; além disso, nenhum nome flutua. */
+export const ROTULO_PERTO_M = 2.5
+/** O único rótulo do mundo: o mais próximo a até ROTULO_PERTO_M, nenhum em conversa. */
+export function rotuloVisivel<T extends [string, string, { x: number; z: number }, ...unknown[]]>(candidatos: T[], jogador: { x: number; z: number }, emConversa: boolean): T[] {
+  if (emConversa) return []
+  const d = (c: T) => Math.hypot(c[2].x - jogador.x, c[2].z - jogador.z)
+  const perto = candidatos.filter(c => d(c) <= ROTULO_PERTO_M).sort((a, b) => d(a) - d(b))[0]
+  return perto ? [perto] : []
+}
 
 const LEVEL_HINT: Record<Level, string> = {
   A1: 'Gestos, duas palavras e tradução sempre visível.',
@@ -701,52 +708,38 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
 
-      const tags: [string, string, { x: number; z: number }, number, boolean, string?][] = []
+      // Nada de nomes espalhados pelo mundo (Caio, 06/12): no máximo UM rótulo, o da coisa ou pessoa
+      // mais próxima com que dá para interagir, a até ROTULO_PERTO_M, e nenhum durante a conversa.
+      // Nomes de rua e setas de direção ficam só no minimapa.
+      const candidatos: [string, string, { x: number; z: number }, number, boolean, string?][] = []
       if (inside) {
         for (const lbl of interiorLabels(inside, s.hugWork)) {
-          tags.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
+          candidatos.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
         }
       } else {
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-        for (const l of g.map.labels) tags.push([l.text, l.text, l.at, 0.3, false])
-        // Nome de pessoa não flutua no mundo: só o da mais próxima, quando dá para falar com ela
-        // (até 4 m) e fora de diálogo. Placas e lugares continuam como antes.
-        const pessoas: [string, string, { x: number; z: number }, number][] = g.city.npcs.filter(x => x.node)
-          .map(n => { const t = g.city.speakers[n.who] ?? n.id; return [t, t, n.at, 2.3] })
+        for (const n of g.city.npcs.filter(x => x.node)) {
+          const t = g.city.speakers[n.who] ?? n.id
+          candidatos.push([t, t, n.at, 2.3, true])
+        }
         if (g.city.lostItem) {
           const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
-          pessoas.push(['Lena', lenaText, s.lena, 1.6])
+          candidatos.push(['Lena', lenaText, s.lena, 1.6, true])
         }
-        const longe = (a: { x: number; z: number }) => Math.hypot(a.x - s.player.x, a.z - s.player.z)
-        const perto = s.node ? undefined : pessoas.filter(p => longe(p[2]) <= ROTULO_PESSOA_M).sort((a, b) => longe(a[2]) - longe(b[2]))[0]
-        if (perto) tags.push([perto[0], perto[1], perto[2], perto[3], true])
-        for (const sp of g.city.spots ?? []) tags.push([sp.label, sp.label, sp.at, 1.6, true])
-        for (const p of orderProps) tags.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
+        for (const sp of g.city.spots ?? []) candidatos.push([sp.label, sp.label, sp.at, 1.6, true])
+        for (const p of orderProps) candidatos.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
         for (const def of ped?.discoveries ?? []) {
           if (def.sourcePoint.cityId === g.city.id) {
-            tags.push([
-              `disc:src:${def.id}`,
-              `🗺️ ${def.sourcePoint.label}`,
-              discoveryPointPosition(def.sourcePoint, g.city, g.map),
-              2.1,
-              true,
-              'rotulo npc descoberta-ponto',
-            ])
+            candidatos.push([`disc:src:${def.id}`, `🗺️ ${def.sourcePoint.label}`, discoveryPointPosition(def.sourcePoint, g.city, g.map), 2.1, true, 'rotulo npc descoberta-ponto'])
           }
           const dest = activeDiscoveryDestination(def, s.discoveries[def.id])
           if (dest && dest.cityId === g.city.id) {
-            tags.push([
-              `disc:dest:${def.id}`,
-              `★ ${dest.target.title}`,
-              discoveryTargetPosition(dest.target, g.map),
-              2.3,
-              true,
-              'rotulo npc descoberta-destino',
-            ])
+            candidatos.push([`disc:dest:${def.id}`, `★ ${dest.target.title}`, discoveryTargetPosition(dest.target, g.map), 2.3, true, 'rotulo npc descoberta-destino'])
           }
         }
-        for (const st of g.map.stations ?? []) tags.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
+        for (const st of g.map.stations ?? []) candidatos.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
       }
+      const tags = rotuloVisivel(candidatos, s.player, !!s.node)
       const activeKeys = new Set<string>()
       for (const [key, text, at, y, isNpc, explicitClass] of tags) {
         activeKeys.add(key)

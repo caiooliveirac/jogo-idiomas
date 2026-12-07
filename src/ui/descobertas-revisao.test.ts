@@ -512,9 +512,15 @@ describe.each(scenarios)('QA real: $def.id ($def.lang)', ({ def, ids, cues, deta
       expect(rings[0].at[0]).toBeCloseTo(expected.x)
       expect(rings[0].at[1]).toBeCloseTo(expected.y)
       h.updateHud()
+      // Longe do destino quem guia é o anel do minimapa; o rótulo ★ só aparece ao chegar perto.
+      expect(h.el('#rotulos').children.some(el => el.textContent === '★ ' + target.title && !el.hidden)).toBe(false)
+      const antes = h.ref.current.state.player
+      h.ref.current.state.player = { x: at.x + 1, z: at.z }
+      h.updateHud()
       const label = h.el('#rotulos').children.find(el => el.textContent === '★ ' + target.title)!
       expect(label.hidden).toBe(false)
       expect(label.style.transform).toContain(`translate(${Math.round(at.x)}px, ${Math.round(at.z)}px)`)
+      h.ref.current.state.player = antes
       // Mesmo ID do destino sem presença física não confirma a chegada.
       expect(confirmDiscoveryArrival(h.ref.current, def, ids[i])).toMatchObject({ ok: false, tooFar: true })
       expect(h.progress().stage).toBe('destino-descoberto')
