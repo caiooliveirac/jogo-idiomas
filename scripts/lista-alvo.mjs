@@ -6,7 +6,7 @@
 //   3. frequência pura com glosa automática do léxico do legado (rascunho, glosas ruidosas).
 // O pacote de frequência (wordfreq + UD + Tatoeba) dá posto, formas flexionadas e frase de exemplo; sem pacote a
 // lista sai sem posto. Pacote: acervo/legado-idiomas/vocabulario/<lang>/ ou --legado <clone do repo idiomas>.
-// Uso: node scripts/lista-alvo.mjs <lang|--todos> [--nivel A1] [--legado dir] [--checar]
+// Uso: node scripts/lista-alvo.mjs <lang|--todos> [--nivel A1|A2] [--legado dir] [--checar]
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
 import { vocabKey } from '../src/core/vocab.ts'
@@ -77,16 +77,17 @@ function gerar(lang) {
 
   // Entradas brutas: forma (com artigo e alternativas "a|b"), glosa, pronúncia.
   const curadoria = new URL(`curadoria-${lang}-${nivel.toLowerCase()}.tsv`, dados)
-  const esqueleto = new URL(`a1/${lang}.txt`, dados)
+  const niv = nivel.toLowerCase()
+  const esqueleto = new URL(`${niv}/${lang}.txt`, dados)
   let modo, brutas = []
   if (existsSync(curadoria)) {
     modo = `curadoria scripts/dados/curadoria-${lang}-${nivel.toLowerCase()}.tsv; glosas nossas`
     brutas = linhasTsv(curadoria).map(l => { const [forma, pt, pron] = l.split('\t'); return { forma, pt, pron } })
-  } else if (nivel === 'A1' && existsSync(esqueleto)) {
-    const conceitos = linhasTsv(new URL('conceitos-a1.tsv', dados)).map(l => l.split('\t'))
+  } else if (existsSync(esqueleto) && existsSync(new URL(`conceitos-${niv}.tsv`, dados))) {
+    const conceitos = linhasTsv(new URL(`conceitos-${niv}.tsv`, dados)).map(l => l.split('\t'))
     const formasL = readFileSync(esqueleto, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'))
-    if (formasL.length !== conceitos.length) throw new Error(`${lang}: a1/${lang}.txt tem ${formasL.length} linhas, o esqueleto tem ${conceitos.length}`)
-    modo = 'esqueleto A1 comum (scripts/dados/conceitos-a1.tsv) com as formas de scripts/dados/a1/' + lang + '.txt; glosas nossas'
+    if (formasL.length !== conceitos.length) throw new Error(`${lang}: ${niv}/${lang}.txt tem ${formasL.length} linhas, o esqueleto tem ${conceitos.length}`)
+    modo = `esqueleto ${nivel} comum (scripts/dados/conceitos-${niv}.tsv) com as formas de scripts/dados/${niv}/${lang}.txt; glosas nossas`
     brutas = conceitos.map(([id, pt], i) => ({ forma: formasL[i].trim(), pt, conceito: id })).filter(b => b.forma && b.forma !== '-')
   } else if (p) {
     modo = 'lemas mais frequentes com glosa PT automática (rascunho: revisar glosas)'
@@ -134,6 +135,13 @@ function gerar(lang) {
     }
     return { ...x, li, rf: fi !== undefined ? fi + 1 : undefined }
   })
+  // Nível acima do A1: o lema que já está na lista anterior não volta (sentido novo é currículo, não palavra nova).
+  const anterior = { A2: 'a1', B1: 'a2' }[nivel]
+  const uAnt = anterior && new URL(`${lang}-${anterior}.json`, destino)
+  if (uAnt && existsSync(uAnt)) {
+    const ja = new Set(JSON.parse(readFileSync(uAnt, 'utf8')).palavras.map(w => chave(w.l)))
+    for (let i = linhas.length - 1; i >= 0; i--) if (ja.has(chave(linhas[i].l))) linhas.splice(i, 1)
+  }
   const posto = x => (x.li !== undefined ? x.li + 1 : x.rf ?? 1e9)
   linhas.sort((a, b) => posto(a) - posto(b) || a.l.localeCompare(b.l))
   const foraDoPacote = p ? linhas.filter(x => x.li === undefined && x.rf === undefined).map(x => x.l) : []
@@ -155,8 +163,8 @@ function gerar(lang) {
 }
 
 const alvos = args.includes('--todos')
-  ? [...new Set([...readdirSync(new URL('a1/', dados)).filter(f => f.endsWith('.txt')).map(f => f.slice(0, -4)),
-      ...readdirSync(dados).map(f => f.match(/^curadoria-(\w+)-a1\.tsv$/)?.[1]).filter(Boolean)])].sort()
+  ? [...new Set([...(existsSync(new URL(`${nivel.toLowerCase()}/`, dados)) ? readdirSync(new URL(`${nivel.toLowerCase()}/`, dados)) : []).filter(f => f.endsWith('.txt')).map(f => f.slice(0, -4)),
+      ...readdirSync(dados).map(f => f.match(new RegExp(`^curadoria-(\\w+)-${nivel.toLowerCase()}\\.tsv$`))?.[1]).filter(Boolean)])].sort()
   : [args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'))].filter(Boolean)
 if (!alvos.length) { console.error('uso: node scripts/lista-alvo.mjs <lang|--todos> [--nivel A1] [--legado dir] [--checar]'); process.exit(2) }
 

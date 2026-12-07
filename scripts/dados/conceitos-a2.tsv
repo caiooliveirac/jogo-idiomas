@@ -1,0 +1,754 @@
+# Esqueleto A2 comum a todos os idiomas (conceito TAB glosa PT TAB forma alemã de referência), além do A1.
+# Temas do A2 do CEFR (moradia, saúde, trabalho, estudo, viagem, serviços, mídia, sentimentos, ambiente). Lista nossa,
+# não copia lista de exame. Cada idioma preenche scripts/dados/a2/<lang>.txt na mesma ordem ("|" = alternativas, "-" = não se aplica).
+# conectores e advérbios
+although	embora	obwohl
+so_therefore	por isso	deshalb
+however	porém, no entanto	trotzdem
+while	enquanto	während
+as_soon_as	assim que	sobald
+whether	se (indireto)	ob
+so_that	para que	damit
+instead	em vez de	statt
+except	exceto	außer
+both	ambos	beide
+either_or	ou ... ou	entweder
+neither	nem	weder
+almost	quase	fast
+hardly	mal, quase não	kaum
+probably	provavelmente	wahrscheinlich
+certainly	certamente	sicher
+especially	especialmente	besonders
+finally	finalmente	endlich
+suddenly	de repente	plötzlich
+immediately	imediatamente	sofort
+meanwhile	enquanto isso	inzwischen
+recently	recentemente	neulich
+in_the_future	no futuro	künftig
+before_adv	antes	vorher
+afterwards	depois	danach
+at_first	no começo	zuerst
+at_last	por último	zuletzt
+once	uma vez	einmal
+twice	duas vezes	zweimal
+anyway	de qualquer jeito	sowieso
+everywhere	em todo lugar	überall
+somewhere	em algum lugar	irgendwo
+nowhere	em lugar nenhum	nirgends
+somebody	alguém	jemand
+nobody	ninguém	niemand
+each_other	um ao outro	einander
+myself	eu mesmo	selbst
+enough_quite	bastante	ziemlich
+too_much	demais	zu viel
+a_bit	um pouco	bisschen
+# tempo e frequência
+past	passado	Vergangenheit
+future	futuro	Zukunft
+present_time	presente (tempo)	Gegenwart
+century	século	Jahrhundert
+decade	década	Jahrzehnt
+calendar	calendário	Kalender
+deadline	prazo	Frist
+beginning	começo	Anfang
+end	fim	Ende
+middle_time	meio (de período)	Mitte
+daily	diário	täglich
+weekly	semanal	wöchentlich
+monthly	mensal	monatlich
+yearly	anual	jährlich
+last_time	da última vez	letztes Mal
+next_time	da próxima vez	nächstes Mal
+midnight	meia-noite	Mitternacht
+dawn	madrugada	Morgengrauen
+season	estação (do ano)	Jahreszeit
+duration	duração	Dauer
+# casa e moradia
+furniture	móveis	Möbel
+shelf	prateleira	Regal
+carpet	tapete	Teppich
+curtain	cortina	Vorhang
+mirror	espelho	Spiegel
+pillow	travesseiro	Kissen
+blanket	cobertor	Decke
+towel	toalha	Handtuch
+soap	sabonete	Seife
+shampoo	xampu	Shampoo
+toothbrush	escova de dentes	Zahnbürste
+heating	aquecimento	Heizung
+electricity	eletricidade	Strom
+garbage	lixo	Müll
+washing_machine	máquina de lavar	Waschmaschine
+refrigerator	geladeira	Kühlschrank
+stove	fogão	Herd
+oven	forno	Ofen
+dishwasher	lava-louças	Spülmaschine
+microwave	micro-ondas	Mikrowelle
+wall	parede	Wand
+floor_ground	chão	Boden
+ceiling	teto	Decke
+roof	telhado	Dach
+basement	porão	Keller
+ground_floor	térreo	Erdgeschoss
+landlord	senhorio	Vermieter
+tenant	inquilino	Mieter
+district	bairro	Viertel
+deposit	caução	Kaution
+contract	contrato	Vertrag
+ad	anúncio	Anzeige
+square_meter	metro quadrado	Quadratmeter
+to_move_in	mudar-se para	einziehen
+to_move_out	sair (da casa)	ausziehen
+to_tidy_up	arrumar	aufräumen
+to_iron	passar (roupa)	bügeln
+to_hang_up	pendurar	aufhängen
+to_turn_on	ligar (aparelho)	einschalten
+to_turn_off	desligar	ausschalten
+# comida e cozinha
+recipe	receita	Rezept
+ingredient	ingrediente	Zutat
+meal	refeição	Mahlzeit
+snack	lanche	Imbiss
+dessert	sobremesa	Nachtisch
+appetizer	entrada	Vorspeise
+main_course	prato principal	Hauptgericht
+beef	carne de vaca	Rindfleisch
+pork	carne de porco	Schweinefleisch
+ham	presunto	Schinken
+onion	cebola	Zwiebel
+garlic	alho	Knoblauch
+carrot	cenoura	Karotte
+cucumber	pepino	Gurke
+lemon	limão	Zitrone
+strawberry	morango	Erdbeere
+grape	uva	Traube
+cherry	cereja	Kirsche
+oil	óleo, azeite	Öl
+vinegar	vinagre	Essig
+pepper	pimenta	Pfeffer
+flour	farinha	Mehl
+honey	mel	Honig
+jam	geleia	Marmelade
+yogurt	iogurte	Joghurt
+cream	creme de leite	Sahne
+spoon	colher	Löffel
+fork	garfo	Gabel
+knife	faca	Messer
+pot	panela	Topf
+pan	frigideira	Pfanne
+bowl	tigela	Schüssel
+napkin	guardanapo	Serviette
+tip	gorjeta	Trinkgeld
+vegetarian	vegetariano	vegetarisch
+spicy	picante	scharf
+sour	azedo	sauer
+salty	salgado	salzig
+bitter	amargo	bitter
+to_taste	ter gosto, provar	schmecken
+# compras e dinheiro
+customer	cliente	Kunde
+seller	vendedor	Verkäufer
+receipt	recibo	Quittung
+change_money	troco	Wechselgeld
+coin	moeda	Münze
+bill_note	cédula	Schein
+credit_card	cartão de crédito	Kreditkarte
+account	conta (bancária)	Konto
+discount	desconto	Rabatt
+quality	qualidade	Qualität
+brand	marca	Marke
+product	produto	Produkt
+delivery	entrega	Lieferung
+order_purchase	pedido	Bestellung
+guarantee	garantia	Garantie
+complaint	reclamação	Beschwerde
+to_exchange	trocar	umtauschen
+to_try_on	experimentar (roupa)	anprobieren
+to_save	poupar	sparen
+to_spend	gastar	ausgeben
+to_borrow	pegar emprestado	leihen
+to_lend	emprestar	verleihen
+to_deliver	entregar	liefern
+to_compare	comparar	vergleichen
+to_choose	escolher	wählen
+to_count	contar (números)	zählen
+to_weigh	pesar	wiegen
+to_pack	embalar	packen
+to_unpack	desembalar	auspacken
+to_wrap	embrulhar	einpacken
+# roupas e aparência
+sweater	suéter	Pullover
+t_shirt	camiseta	T-Shirt
+jeans	jeans	Jeans
+sock	meia	Socke
+boot	bota	Stiefel
+hat	chapéu	Hut
+cap	boné	Mütze
+scarf	cachecol	Schal
+glove	luva	Handschuh
+belt	cinto	Gürtel
+glasses	óculos	Brille
+umbrella	guarda-chuva	Regenschirm
+ring	anel	Ring
+watch	relógio de pulso	Armbanduhr
+suit	terno	Anzug
+pocket	bolso	Tasche
+button	botão	Knopf
+fashion	moda	Mode
+style	estilo	Stil
+pattern	padrão (estampa)	Muster
+tight	apertado	eng
+loose	largo, folgado	weit
+comfortable	confortável	bequem
+elegant	elegante	elegant
+modern	moderno	modern
+pretty	bonito	hübsch
+ugly	feio	hässlich
+thin_slim	magro	schlank
+fat	gordo	dick
+tall	alto (pessoa)	groß
+# corpo e saúde
+health	saúde	Gesundheit
+illness	doença	Krankheit
+medicine	remédio	Medikament
+prescription	receita médica	Rezept
+patient	paciente	Patient
+nurse	enfermeiro	Krankenpfleger
+dentist	dentista	Zahnarzt
+emergency	emergência	Notfall
+ambulance	ambulância	Krankenwagen
+accident	acidente	Unfall
+injury	ferimento	Verletzung
+blood	sangue	Blut
+heart	coração	Herz
+skin	pele	Haut
+bone	osso	Knochen
+knee	joelho	Knie
+shoulder	ombro	Schulter
+face	rosto	Gesicht
+chin	queixo	Kinn
+cough	tosse	Husten
+headache	dor de cabeça	Kopfschmerzen
+flu	gripe	Grippe
+allergy	alergia	Allergie
+insurance	seguro	Versicherung
+diet	dieta	Diät
+to_cough	tossir	husten
+to_rest	descansar	sich ausruhen
+to_recover	recuperar-se	sich erholen
+to_examine	examinar	untersuchen
+# sentimentos e caráter
+feeling	sentimento	Gefühl
+fear	medo	Angst
+joy	alegria	Freude
+anger	raiva	Ärger
+worry	preocupação	Sorge
+luck	sorte	Glück
+love	amor	Liebe
+hope	esperança	Hoffnung
+surprise	surpresa	Überraschung
+boredom	tédio	Langeweile
+angry	bravo, irritado	wütend
+nervous	nervoso	nervös
+afraid	com medo	ängstlich
+proud	orgulhoso	stolz
+lonely	solitário	einsam
+bored	entediado	gelangweilt
+satisfied	satisfeito	zufrieden
+disappointed	decepcionado	enttäuscht
+surprised	surpreso	überrascht
+excited	animado	aufgeregt
+polite	educado	höflich
+rude	grosseiro	unhöflich
+honest	honesto	ehrlich
+patient_adj	paciente (adj.)	geduldig
+lazy	preguiçoso	faul
+hardworking	trabalhador	fleißig
+shy	tímido	schüchtern
+curious	curioso	neugierig
+strict	rígido	streng
+generous	generoso	großzügig
+# relações e vida social
+relationship	relacionamento	Beziehung
+couple	casal	Paar
+husband	marido	Ehemann
+wife	esposa	Ehefrau
+partner	parceiro	Partner
+baby	bebê	Baby
+youth	juventude	Jugend
+adult	adulto	Erwachsene
+pensioner	aposentado	Rentner
+acquaintance	conhecido	Bekannte
+relative	parente	Verwandte
+guest_visit	visita	Besuch
+meeting	encontro, reunião	Treffen
+conversation	conversa	Gespräch
+argument	briga	Streit
+divorce	divórcio	Scheidung
+birth	nascimento	Geburt
+death	morte	Tod
+funeral	enterro	Beerdigung
+congratulations	parabéns	Glückwunsch
+to_separate	separar-se	sich trennen
+to_get_to_know	conhecer (alguém)	kennenlernen
+to_invite	convidar	einladen
+to_congratulate	parabenizar	gratulieren
+to_argue	brigar	streiten
+to_kiss	beijar	küssen
+to_hug	abraçar	umarmen
+to_trust	confiar	vertrauen
+to_miss	sentir falta	vermissen
+# trabalho
+job_position	vaga, cargo	Stelle
+application	candidatura	Bewerbung
+interview	entrevista	Vorstellungsgespräch
+salary	salário	Gehalt
+employee	funcionário	Angestellte
+employer	empregador	Arbeitgeber
+team	equipe	Team
+customer_service	atendimento	Kundendienst
+meeting_work	reunião	Besprechung
+project	projeto	Projekt
+task	tarefa	Aufgabe
+experience	experiência	Erfahrung
+skill	habilidade	Fähigkeit
+training	formação, treinamento	Ausbildung
+internship	estágio	Praktikum
+unemployed	desempregado	arbeitslos
+retirement	aposentadoria	Rente
+overtime	hora extra	Überstunden
+shift	turno	Schicht
+factory	fábrica	Fabrik
+industry	indústria	Industrie
+engineer	engenheiro	Ingenieur
+lawyer	advogado	Anwalt
+police_officer	policial	Polizist
+cook	cozinheiro	Koch
+waiter	garçom	Kellner
+mechanic	mecânico	Mechaniker
+farmer	agricultor	Bauer
+craftsman	artesão	Handwerker
+journalist	jornalista	Journalist
+artist	artista	Künstler
+musician	músico	Musiker
+secretary	secretário	Sekretär
+manager	gerente	Manager
+to_earn	ganhar (salário)	verdienen
+to_apply	candidatar-se	sich bewerben
+to_hire	contratar	einstellen
+to_fire	demitir	kündigen
+to_succeed	ter sucesso	Erfolg haben
+# escola e estudo
+education	educação	Bildung
+subject	matéria	Fach
+lesson	aula, lição	Unterricht
+homework	dever de casa	Hausaufgabe
+grade	nota	Note
+certificate	certificado	Zeugnis
+diploma	diploma	Abschluss
+library	biblioteca	Bibliothek
+dictionary	dicionário	Wörterbuch
+grammar	gramática	Grammatik
+vocabulary	vocabulário	Wortschatz
+mistake	erro	Fehler
+knowledge	conhecimento	Wissen
+mathematics	matemática	Mathematik
+history	história	Geschichte
+geography	geografia	Erdkunde
+science	ciência	Wissenschaft
+classroom	sala de aula	Klassenzimmer
+blackboard	quadro	Tafel
+pencil	lápis	Bleistift
+to_pass_exam	passar (no exame)	bestehen
+to_fail	reprovar	durchfallen
+to_practice	praticar	üben
+to_translate	traduzir	übersetzen
+to_pronounce	pronunciar	aussprechen
+to_mark_check	corrigir	korrigieren
+to_prepare	preparar	vorbereiten
+to_remember	lembrar	sich erinnern
+to_note	anotar	notieren
+to_describe	descrever	beschreiben
+# viagem e transporte
+journey	viagem	Reise
+travel_agency	agência de viagens	Reisebüro
+tourist	turista	Tourist
+sight	ponto turístico	Sehenswürdigkeit
+guide	guia	Führer
+souvenir	lembrança	Andenken
+reservation	reserva	Reservierung
+single_room	quarto individual	Einzelzimmer
+double_room	quarto de casal	Doppelzimmer
+reception	recepção	Rezeption
+border	fronteira	Grenze
+customs	alfândega	Zoll
+visa	visto	Visum
+abroad	exterior	Ausland
+foreigner	estrangeiro	Ausländer
+delay	atraso	Verspätung
+connection	conexão (transporte)	Verbindung
+timetable	horário (de partidas)	Fahrplan
+seat	assento	Platz
+flight	voo	Flug
+highway	rodovia	Autobahn
+traffic	trânsito	Verkehr
+traffic_jam	engarrafamento	Stau
+gas_station	posto de gasolina	Tankstelle
+parking_lot	estacionamento	Parkplatz
+driver	motorista	Fahrer
+driving_license	carteira de motorista	Führerschein
+motorcycle	moto	Motorrad
+truck	caminhão	Lastwagen
+port	porto	Hafen
+tent	barraca	Zelt
+camping	acampamento	Camping
+beach	praia	Strand
+island	ilha	Insel
+coast	costa	Küste
+to_land	aterrissar	landen
+to_take_off	decolar	abfliegen
+to_cross	atravessar	überqueren
+to_get_lost	perder-se	sich verlaufen
+# cidade e serviços
+town_hall	prefeitura	Rathaus
+police	polícia	Polizei
+fire_department	bombeiros	Feuerwehr
+embassy	embaixada	Botschaft
+office_authority	repartição	Amt
+registration	registro	Anmeldung
+queue	fila	Schlange
+neighborhood	vizinhança	Nachbarschaft
+building	prédio	Gebäude
+tower	torre	Turm
+castle	castelo	Schloss
+monument	monumento	Denkmal
+fountain	fonte	Brunnen
+sidewalk	calçada	Bürgersteig
+crossing	faixa de pedestres	Zebrastreifen
+pedestrian	pedestre	Fußgänger
+zoo	zoológico	Zoo
+swimming_pool	piscina	Schwimmbad
+stadium	estádio	Stadion
+hairdresser	cabeleireiro	Friseur
+laundry	lavanderia	Wäscherei
+kiosk	banca	Kiosk
+gallery	galeria	Galerie
+exhibition	exposição	Ausstellung
+event	evento	Veranstaltung
+entrance_fee	entrada (ingresso)	Eintritt
+opening_hours	horário de funcionamento	Öffnungszeiten
+outskirts	periferia	Stadtrand
+capital	capital	Hauptstadt
+# natureza, tempo e ambiente
+environment	meio ambiente	Umwelt
+climate	clima	Klima
+temperature	temperatura	Temperatur
+storm	tempestade	Sturm
+thunderstorm	trovoada	Gewitter
+fog	neblina	Nebel
+ice	gelo	Eis
+sky	céu	Himmel
+star	estrela	Stern
+moon	lua	Mond
+earth	terra	Erde
+world	mundo	Welt
+landscape	paisagem	Landschaft
+field	campo	Feld
+meadow	prado	Wiese
+hill	colina	Hügel
+valley	vale	Tal
+stone	pedra	Stein
+sand	areia	Sand
+grass	grama	Gras
+leaf	folha	Blatt
+plant	planta	Pflanze
+bird	pássaro	Vogel
+horse	cavalo	Pferd
+cow	vaca	Kuh
+pig	porco	Schwein
+sheep	ovelha	Schaf
+insect	inseto	Insekt
+recycling	reciclagem	Recycling
+energy	energia	Energie
+pollution	poluição	Verschmutzung
+to_protect	proteger	schützen
+to_throw_away	jogar fora	wegwerfen
+to_separate_waste	separar (lixo)	trennen
+to_grow	crescer	wachsen
+to_snow	nevar	schneien
+to_blow	soprar, ventar	wehen
+sunny	ensolarado	sonnig
+cloudy	nublado	bewölkt
+wet	molhado	nass
+# mídia, comunicação e tecnologia
+media	mídia	Medien
+news	notícias	Nachrichten
+program_tv	programa	Sendung
+advertisement	propaganda	Werbung
+article	artigo	Artikel
+magazine	revista	Zeitschrift
+headline	manchete	Schlagzeile
+screen	tela	Bildschirm
+keyboard	teclado	Tastatur
+password	senha	Passwort
+website	site	Webseite
+app	aplicativo	App
+file	arquivo	Datei
+data	dados	Daten
+battery	bateria	Akku
+charger	carregador	Ladegerät
+camera	câmera	Kamera
+video	vídeo	Video
+call	ligação	Anruf
+answering_machine	secretária eletrônica	Anrufbeantworter
+envelope	envelope	Umschlag
+stamp	selo	Briefmarke
+package_parcel	pacote	Paket
+sender	remetente	Absender
+recipient	destinatário	Empfänger
+to_download	baixar	herunterladen
+to_upload	enviar (arquivo)	hochladen
+to_save_file	salvar	speichern
+to_delete	apagar	löschen
+to_print	imprimir	drucken
+to_click	clicar	klicken
+to_type	digitar	tippen
+to_log_in	entrar (login)	anmelden
+to_chat	conversar (online)	chatten
+to_post_letter	enviar (carta)	abschicken
+to_receive	receber	bekommen
+to_reply	responder	beantworten
+to_inform	informar	informieren
+to_report	relatar	berichten
+to_discuss	discutir	diskutieren
+# lazer, esporte e cultura
+leisure	tempo livre	Freizeit
+club	clube	Verein
+team_sport	time	Mannschaft
+match	partida	Spiel
+goal	gol, meta	Tor
+player	jogador	Spieler
+fan	torcedor, fã	Fan
+ball	bola	Ball
+tennis	tênis	Tennis
+basketball	basquete	Basketball
+fitness	academia	Fitnessstudio
+hiking	caminhada	Wanderung
+bicycle_tour	passeio de bicicleta	Radtour
+art	arte	Kunst
+culture	cultura	Kultur
+literature	literatura	Literatur
+novel	romance	Roman
+poem	poema	Gedicht
+painting	pintura	Malerei
+instrument	instrumento	Instrument
+guitar	violão	Gitarre
+piano	piano	Klavier
+band	banda	Band
+dance	dança	Tanz
+ticket_event	ingresso	Eintrittskarte
+performance	apresentação	Aufführung
+actor	ator	Schauspieler
+audience	público	Publikum
+to_hike	fazer trilha	wandern
+to_ride_bike	andar de bicicleta	Rad fahren
+to_jog	correr (jogging)	joggen
+to_ski	esquiar	Ski fahren
+to_climb	escalar	klettern
+to_train	treinar	trainieren
+to_collect	colecionar	sammeln
+to_knit	tricotar	stricken
+to_relax	relaxar	entspannen
+to_enjoy	aproveitar	genießen
+to_applaud	aplaudir	klatschen
+to_participate	participar	teilnehmen
+# festas e tradições
+holiday_public	feriado	Feiertag
+christmas	Natal	Weihnachten
+easter	Páscoa	Ostern
+new_year	Ano-Novo	Neujahr
+tradition	tradição	Tradition
+custom	costume	Brauch
+religion	religião	Religion
+candle	vela	Kerze
+decoration	decoração	Dekoration
+celebration	celebração	Feier
+# verbos gerais A2
+to_accept	aceitar	annehmen
+to_refuse	recusar	ablehnen
+to_agree	concordar	zustimmen
+to_allow	permitir	erlauben
+to_forbid	proibir	verbieten
+to_decide	decidir	entscheiden
+to_plan	planejar	planen
+to_organize	organizar	organisieren
+to_promise	prometer	versprechen
+to_suggest	sugerir	vorschlagen
+to_recommend	recomendar	empfehlen
+to_advise	aconselhar	raten
+to_warn	avisar	warnen
+to_complain	reclamar	sich beschweren
+to_apologize	desculpar-se	sich entschuldigen
+to_thank	agradecer	danken
+to_greet	cumprimentar	grüßen
+to_introduce	apresentar	vorstellen
+to_imagine	imaginar	sich vorstellen
+to_doubt	duvidar	zweifeln
+to_wonder	perguntar-se	sich fragen
+to_notice	perceber	bemerken
+to_recognize	reconhecer	erkennen
+to_change	mudar	ändern
+to_improve	melhorar	verbessern
+to_increase	aumentar	steigen
+to_decrease	diminuir	sinken
+to_develop	desenvolver	entwickeln
+to_produce	produzir	herstellen
+to_create	criar	schaffen
+to_destroy	destruir	zerstören
+to_break	quebrar	kaputtmachen
+to_fall	cair	fallen
+to_drop	deixar cair	fallen lassen
+to_throw	jogar, atirar	werfen
+to_catch	pegar (no ar)	fangen
+to_pull	puxar	ziehen
+to_push	empurrar	drücken
+to_carry	carregar	tragen
+to_lift	levantar	heben
+to_hold	segurar	halten
+to_hide	esconder	verstecken
+to_save_rescue	salvar	retten
+to_fight	lutar	kämpfen
+to_kill	matar	töten
+to_die	morrer	sterben
+to_be_born	nascer	geboren werden
+to_grow_up	crescer (pessoa)	aufwachsen
+to_raise	criar (filhos)	erziehen
+to_feed	alimentar	füttern
+to_care	cuidar	sich kümmern
+to_check	verificar	prüfen
+to_control	controlar	kontrollieren
+to_measure	medir	messen
+to_fit	caber, servir	passen
+to_suit	ficar bem	stehen
+to_mix	misturar	mischen
+to_cut	cortar	schneiden
+to_boil	ferver	kochen
+to_fry	fritar	braten
+to_freeze	congelar	frieren
+to_melt	derreter	schmelzen
+to_burn	queimar	brennen
+to_smell	cheirar	riechen
+to_touch	tocar	berühren
+to_knock	bater (na porta)	klopfen
+to_ring	tocar (campainha)	klingeln
+to_whisper	sussurrar	flüstern
+to_shout	gritar	schreien
+to_smile	sorrir	lächeln
+to_dream	sonhar	träumen
+to_wait_for	esperar por	warten auf
+to_hurry	apressar-se	sich beeilen
+to_be_late	atrasar-se	sich verspäten
+to_get_used	acostumar-se	sich gewöhnen
+to_be_interested	interessar-se	sich interessieren
+to_be_happy_about	alegrar-se	sich freuen
+to_be_afraid	ter medo	Angst haben
+to_be_right	ter razão	recht haben
+to_depend	depender	abhängen
+# adjetivos gerais A2
+necessary	necessário	nötig
+useful	útil	nützlich
+dangerous	perigoso	gefährlich
+safe	seguro	sicher
+clean	limpo	sauber
+dirty	sujo	schmutzig
+dry	seco	trocken
+soft	macio	weich
+hard	duro	hart
+heavy	pesado	schwer
+light_weight	leve	leicht
+thick	grosso	dick
+thin	fino	dünn
+wide	largo	breit
+narrow	estreito	schmal
+deep	profundo	tief
+high	alto	hoch
+low	baixo	niedrig
+round	redondo	rund
+sharp	afiado	scharf
+strong	forte	stark
+weak	fraco	schwach
+rich	rico	reich
+poor	pobre	arm
+famous	famoso	berühmt
+popular	popular	beliebt
+normal	normal	normal
+strange	estranho	seltsam
+typical	típico	typisch
+private	privado	privat
+public	público	öffentlich
+foreign	estrangeiro	fremd
+international	internacional	international
+national	nacional	national
+simple	simples	einfach
+complicated	complicado	kompliziert
+exciting	emocionante	spannend
+boring	chato	langweilig
+terrible	terrível	schrecklich
+wonderful	maravilhoso	wunderbar
+perfect	perfeito	perfekt
+real	real, verdadeiro	echt
+false	falso	falsch
+similar	parecido	ähnlich
+same	mesmo	gleich
+whole	inteiro	ganz
+single_only	único	einzig
+main	principal	Haupt-
+alive	vivo	lebendig
+dead	morto	tot
+pregnant	grávida	schwanger
+divorced	divorciado	geschieden
+quiet	silencioso	still
+noisy	barulhento	laut
+crowded	lotado	voll
+practical	prático	praktisch
+free_of_charge	gratuito	kostenlos
+# abstratos
+reason	motivo	Grund
+result	resultado	Ergebnis
+effect	efeito	Wirkung
+goal_aim	objetivo	Ziel
+plan_a2	plano	Plan
+opinion	opinião	Meinung
+advice	conselho	Rat
+decision	decisão	Entscheidung
+possibility	possibilidade	Möglichkeit
+chance	chance	Chance
+danger	perigo	Gefahr
+difference	diferença	Unterschied
+advantage	vantagem	Vorteil
+disadvantage	desvantagem	Nachteil
+rule	regra	Regel
+law	lei	Gesetz
+right_law	direito	Recht
+duty	dever	Pflicht
+freedom	liberdade	Freiheit
+peace	paz	Frieden
+war	guerra	Krieg
+politics	política	Politik
+government	governo	Regierung
+society	sociedade	Gesellschaft
+population	população	Bevölkerung
+economy	economia	Wirtschaft
+success	sucesso	Erfolg
+truth	verdade	Wahrheit
+secret	segredo	Geheimnis
+dream	sonho	Traum
+memory	lembrança	Erinnerung
+fact	fato	Tatsache
+situation	situação	Situation
+condition	condição	Zustand
+part	parte	Teil
+kind_type	tipo	Art
+way_manner	maneira	Weise
+amount	quantidade	Menge
+percent	por cento	Prozent

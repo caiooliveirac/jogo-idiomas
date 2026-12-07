@@ -6,7 +6,7 @@ import { temLista } from '../ui/lista-alvo-carregar.ts'
 
 const IDIOMAS = 'ar cs da de el en es fi fr he hu id it ja ko nl no pl ru sr sv th tr vi zh'.split(' ')
 const dir = new URL('../content/lista-alvo/', import.meta.url)
-const ler = (lang: string) => JSON.parse(readFileSync(new URL(`${lang}-a1.json`, dir), 'utf8')) as ListaAlvo
+const ler = (lang: string, nivel = 'a1') => JSON.parse(readFileSync(new URL(`${lang}-${nivel}.json`, dir), 'utf8')) as ListaAlvo
 const dados = new URL('../../scripts/dados/', import.meta.url)
 const semComentario = (txt: string) => txt.split('\n').filter(l => l.trim() && !l.startsWith('#'))
 
@@ -55,5 +55,32 @@ describe('listas-alvo A1 dos 25 idiomas', () => {
     expect(el.a).toBe('η')
     expect(vocabKey('el', termoAlvo(el))).toBe(vocabKey('el', el.l))
     expect(confere('el', el, 'η πόρτα')).toBe(true)
+  })
+})
+
+describe('listas-alvo A2 dos 25 idiomas', () => {
+  it('25 idiomas com lista A2 (chinês = HSK 3.0 nível 2): 600–780 palavras, nenhuma repetida do A1 do idioma', () => {
+    expect(readdirSync(dir).filter(f => f.endsWith('-a2.json')).map(f => f.slice(0, 2)).sort()).toEqual(IDIOMAS)
+    for (const lang of IDIOMAS) {
+      const L = ler(lang, 'a2')
+      expect(L.nivel, lang).toBe('A2')
+      expect(temLista(lang, 'A2'), lang).toBe(true)
+      expect(L.palavras.length, lang).toBeGreaterThanOrEqual(600)
+      expect(L.palavras.length, lang).toBeLessThanOrEqual(780)
+      const a1 = new Set(ler(lang).palavras.map(p => vocabKey(lang, p.l)))
+      const chaves = L.palavras.map(p => vocabKey(lang, p.l))
+      expect(new Set(chaves).size, lang).toBe(chaves.length)
+      expect(chaves.filter(k => a1.has(k)), lang).toEqual([])
+      for (const p of L.palavras) expect(p.pt, `${lang} ${p.l}`).toBeTruthy()
+    }
+  })
+
+  it('esqueleto A2: uma linha por conceito nos 24 idiomas sem lista oficial, e o conceito liga "guarda-chuva" entre idiomas', () => {
+    const conceitos = semComentario(readFileSync(new URL('conceitos-a2.tsv', dados), 'utf8')).map(l => l.split('\t')[0])
+    expect(new Set(conceitos).size).toBe(conceitos.length)
+    const arquivos = readdirSync(new URL('a2/', dados)).filter(f => f.endsWith('.txt'))
+    expect(arquivos.length).toBe(24)
+    for (const f of arquivos) expect(semComentario(readFileSync(new URL(`a2/${f}`, dados), 'utf8')).length, f).toBe(conceitos.length)
+    for (const lang of IDIOMAS.filter(l => l !== 'zh')) expect(ler(lang, 'a2').palavras.some(p => p.k?.split(' ').includes('umbrella')), lang).toBe(true)
   })
 })
