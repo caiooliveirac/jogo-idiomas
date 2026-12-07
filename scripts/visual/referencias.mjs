@@ -14,11 +14,25 @@ const API = 'https://commons.wikimedia.org/w/api.php'
 const limpa = s => String(s ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 const LIVRE = /^(cc0|public domain|pd|cc by(-sa)?( \d\.\d)?|attribution|gfdl)/i
 
+const espera = ms => new Promise(r => setTimeout(r, ms))
+// Commons devolve 429 quando as buscas vêm coladas: pausa entre chamadas e repete com recuo (respeita Retry-After).
+async function pega(u, rotulo) {
+  for (let t = 0; t < 6; t++) {
+    await espera(400)
+    const r = await fetch(u, { headers: UA })
+    if (r.ok) return r
+    if (r.status !== 429 && r.status < 500) throw new Error(`${r.status} ${rotulo}`)
+    const s = Number(r.headers.get('retry-after')) || 5 * 2 ** t
+    console.warn(`${r.status} ${rotulo}: nova tentativa em ${s}s`); await espera(s * 1000)
+  }
+  throw new Error(`Commons recusou ${rotulo} após 6 tentativas`)
+}
+
 async function busca(q, n) {
   const u = new URL(API)
   Object.entries({ action: 'query', format: 'json', generator: 'search', gsrsearch: `${q} filetype:bitmap`, gsrnamespace: '6', gsrlimit: String(n),
     prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1280' }).forEach(([k, v]) => u.searchParams.set(k, v))
-  const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error(`${r.status} ${q}`)
+  const r = await pega(u, q)
   const j = await r.json()
   return Object.values(j.query?.pages ?? {}).sort((a, b) => a.index - b.index).map(p => {
     const ii = p.imageinfo?.[0] ?? {}, m = ii.extmetadata ?? {}
@@ -42,7 +56,7 @@ for (const peca of rua.pecas) {
   for (const f of lista.slice(0, max)) {
     const nome = String(saida.length + 1).padStart(2, '0') + '.jpg', destino = join(dir, nome)
     if (!existsSync(destino)) {
-      const r = await fetch(f.thumb, { headers: UA }); if (!r.ok) { console.warn('falhou', f.arquivo, r.status); continue }
+      const r = await pega(f.thumb, f.arquivo).catch(e => (console.warn('falhou', f.arquivo, e.message), null)); if (!r) continue
       writeFileSync(destino, Buffer.from(await r.arrayBuffer()))
     }
     saida.push({ img: nome, ...f })
