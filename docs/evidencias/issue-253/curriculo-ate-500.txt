@@ -1,0 +1,34 @@
+
+> curriculo
+> node scripts/curriculo.mjs ja --ate 500
+
+  100 ja.can.cumprimentar                          ouve e diz irodori-a1 · Lesson 1 · Can-do 1
+  101 ja.can.despedir-se                           ouve e diz irodori-a1 · Lesson 1 · Can-do 2
+  102 ja.can.agradecer-e-desculpar                 ouve e diz irodori-a1 · Lesson 1 · Can-do 3
+  103 ja.can.entender-figurinhas                   ouve e diz irodori-a1 · Lesson 1 · Can-do 4
+  190 ja.esc.hiragana                              falta      irodori-a1 · Lesson 1 · escrita
+  200 ja.can.pedir-para-repetir                    ouve e diz irodori-a1 · Lesson 2 · Can-do 1
+  201 ja.can.dizer-que-linguas-fala                falta      irodori-a1 · Lesson 2 · Can-do 2
+  202 ja.can.perguntar-como-se-diz                 falta      irodori-a1 · Lesson 2 · Can-do 3
+  290 ja.esc.katakana                              falta      irodori-a1 · Lesson 2 · escrita
+  300 ja.can.apresentar-se                         ouve e diz irodori-a1 · Lesson 3 · Can-do 1
+  301 ja.can.escrever-nome-em-cracha               sem forma  irodori-a1 · Lesson 3 · Can-do 2
+  302 ja.can.perguntar-origem                      falta      irodori-a1 · Lesson 3 · Can-do 3
+  303 ja.can.preencher-formulario                  sem forma  irodori-a1 · Lesson 3 · Can-do 4
+  350 ja.gram.desu                                 ouve e diz irodori-a1 · Lesson 3 · gramática 1
+  351 ja.gram.kara-kimashita                       falta      irodori-a1 · Lesson 3 · gramática 2
+  352 ja.gram.n-wa-pergunta                        ouve e diz irodori-a1 · Lesson 3 · gramática 3
+  353 ja.gram.ka-pergunta                          ouve e diz irodori-a1 · Lesson 3 · gramática 4
+  354 ja.gram.mo                                   ouve e diz irodori-a1 · Lesson 3 · gramática 5
+  355 ja.gram.ja-nai-desu                          só ouve    irodori-a1 · Lesson 3 · gramática 6
+  390 ja.esc.kanji-a1-l03                          falta      irodori-a1 · Lesson 3 · escrita
+  400 ja.can.entender-apresentacao-da-familia      sem forma  irodori-a1 · Lesson 4 · Can-do 1
+  401 ja.can.dizer-onde-mora-e-idade               ouve e diz irodori-a1 · Lesson 4 · Can-do 2
+  402 ja.can.perguntar-sobre-foto                  ouve e diz irodori-a1 · Lesson 4 · Can-do 3
+  403 ja.can.ler-post-de-amigo                     sem forma  irodori-a1 · Lesson 4 · Can-do 4
+  450 ja.gram.to-e                                 ouve e diz irodori-a1 · Lesson 4 · gramática 1
+  451 ja.gram.interrogativos                       ouve e diz irodori-a1 · Lesson 4 · gramática 2
+  452 ja.gram.ni-sunde-imasu                       ouve e diz irodori-a1 · Lesson 4 · gramática 3
+  453 ja.gram.no-posse                             ouve e diz irodori-a1 · Lesson 4 · gramática 4
+  490 ja.esc.kanji-a1-l04                          ouve e diz irodori-a1 · Lesson 4 · escrita
+  500 ja.can.falar-de-gostos                       falta      irodori-a1 · Lesson 5 · Can-do 1
