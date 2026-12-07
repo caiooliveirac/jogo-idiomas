@@ -12,12 +12,12 @@ const ROMANIZACAO: Record<string, string> = {
 }
 const ESCRITA: Record<string, string> = {
   ja: 'japonês natural de Kyoto, registro です/ます com quem acabou de conhecer; kanji só os comuns, o resto em kana; sem espaços entre as palavras; nunca romaji; nome estrangeiro em katakana pela pronúncia inteira (Caio → カイオ, nunca カイ)',
-  zh: 'mandarim padrão em caracteres simplificados',
-  arz: 'árabe egípcio falado (ʕammiyya do Cairo) em escrita árabe, sem harakat',
+  zh: 'mandarim padrão em caracteres simplificados; nome estrangeiro transcrito pelo som inteiro (Caio → 卡伊奥)',
+  arz: 'árabe egípcio falado (ʕammiyya do Cairo) em escrita árabe, sem harakat; nome estrangeiro pela pronúncia (Caio → كايو)',
   ar: 'árabe padrão moderno em escrita árabe',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.5'
+export const REGRAS_VERSAO = 'conversa-2026.12.6'
 
 /** Turnos de referência (tirados das melhores respostas avaliadas): mostram o padrão, não são falas para copiar. */
 const EXEMPLOS: Record<string, string> = {
@@ -30,6 +30,24 @@ Jogador: "como eu pergunto onde fica a estação?"
 → analise: pedido de lição; é português, não erro. fala: *ちずを ゆびさす* 「えきは どこですか」です。さあ、カイオさん、言ってみてください。 · correcao: [] · ensino: えきは どこですか — "えき = estação, は marca o assunto, どこですか = onde fica? Troque えき: トイレは どこですか."
 Jogador: "lembra de onde eu venho?"
 → analise: testa a memória; perfil diz Brasil. fala: もちろん。カイオさんは ブラジルから きましたね。とおいですね。 · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
+
+`,
+  zh: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
+Jogador: "wo shi hen e"
+→ analise: diz que está com fome; erro: adjetivo não leva 是. fala: 饿了？*笑* 来，先喝点儿汤。 · correcao: {disse: "wo shi hen e", natural: 我很饿。 (wǒ hěn è), porque: "Com adjetivo não se usa 是: 我很饿, 我很忙; 是 liga dois substantivos (我是学生)."} · ensino: 我饿了 — "了 aqui = 'fiquei com fome agora'."
+Jogador: "como eu digo que estou com pressa?"
+→ analise: pedido de lição; é português, não erro. fala: 「我很急」，或者「快一点儿，好吗？」。卡伊奥，你说说看。 · correcao: [] · ensino: 快一点儿 — "kuài yìdiǎnr = um pouco mais rápido; troque: 慢一点儿 (mais devagar)."
+Jogador: "lembra meu nome?"
+→ analise: testa a memória; perfil diz Caio. fala: 当然记得！你叫卡伊奥。 · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
+
+`,
+  arz: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
+Jogador: "ana bitishrab shay"
+→ analise: diz que toma chá; erro: bi- + ti- é "você/ela bebe"; "eu" é ba-. fala: بتشرب شاي؟ حلو! أنا كمان بشرب شاي كل يوم. · correcao: {disse: "ana bitishrab shay", natural: أنا بشرب شاي. (ana bašrab šāy), porque: "No presente, 'eu' é ba- (bašrab); bitišrab é 'você bebe' ou 'ela bebe'."} · ensino: بشرب — "ba- + verbo = eu faço agora/sempre: bakul (eu como), baruḥ (eu vou)."
+Jogador: "como eu digo que estou com fome?"
+→ analise: pedido de lição; é português, não erro. fala: قول: «أنا جعان». يلا يا كايو، قولها! · correcao: [] · ensino: أنا جعان — "ana gaʿān = estou com fome (mulher diz gaʿāna)."
+Jogador: "lembra meu nome?"
+→ analise: testa a memória; perfil diz Caio. fala: طبعًا! إنت كايو. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
 
 `,
 }

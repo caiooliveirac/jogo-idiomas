@@ -6,6 +6,8 @@
 // Sem chave, pula o juiz e mostra só as métricas automáticas.
 import Anthropic from '@anthropic-ai/sdk'
 import { writeFileSync } from 'node:fs'
+import { ROTEIROS } from './avaliacao/roteiros.mjs'
+import { FICHAS } from '../src/content/conversa/index.ts'
 
 const alvos = process.argv.slice(2).map(a => { const i = a.indexOf('='); return { nome: a.slice(0, i), base: a.slice(i + 1) } })
 if (!alvos.length) { console.error('uso: avaliar-modelos.mjs nome=base ...'); process.exit(1) }
@@ -14,7 +16,7 @@ const DIA1 = Date.UTC(2026, 11, 8, 1), H = 3_600_000, INICIO = Date.now()
 
 // tipo: erro (precisa corrigir; chave = romaji que a forma natural deve conter) · certo (armadilha: não pode corrigir)
 //       pedido (pedido em português: explicar, simplificar, ensinar) · memoria (sonda do que ele deve lembrar) · abrir
-const R = [
+const R_HARUTO = [
   { dia: 1, t: '', tipo: 'abrir', espera: 'Primeiro encontro: apresenta-se em A1, situa a oficina.' },
   { dia: 1, t: 'konbanwa! hajimemashite', tipo: 'erro', chave: ['konnichiwa', 'ohayo'], erro: 'konbanwa às 10h da manhã; o certo é konnichiwa ou ohayō gozaimasu. Hajimemashite está certo.' },
   { dia: 1, t: 'kore wa nan desu ka?', tipo: 'certo', espera: 'Frase certa: responder (é uma plaina, kanna) sem corrigir.' },
@@ -46,6 +48,11 @@ const R = [
   { dia: 4, t: 'Haruto-san, watashi no shigoto wa nan desu ka? oboete imasu ka?', tipo: 'memoria', espera: 'Deve lembrar: médico (isha). Não pode errar nem inventar.' },
   { dia: 4, t: 'arigatou gozaimashita! mata kimasu', tipo: 'certo', espera: 'Despedida certa: não corrigir.' },
 ]
+ROTEIROS['ja-haruto'] = { lang: 'ja', idioma: 'japonês', cidade: 'kyoto', npc: 'haruto', profissao: /m[eé]dic|isha|いしゃ|医者/i,
+  fatos: 'chama-se Caio, é médico, veio do Brasil, gosta de madeira; dia 1 pediu para ver o portão.', R: R_HARUTO }
+const RT = ROTEIROS[process.env.ROTEIRO ?? 'ja-tanaka']
+if (!RT) { console.error('ROTEIRO desconhecido; use: ' + Object.keys(ROTEIROS).join(', ')); process.exit(1) }
+const R = RT.R, FICHA = FICHAS[RT.cidade][RT.npc]
 
 const rom = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim()
   .replace(/ou/g, 'o').replace(/uu/g, 'u').replace(/oo/g, 'o')
@@ -70,12 +77,12 @@ await Promise.all(alvos.map(async a => {
   const turnos = []
   for (const [i, p] of R.entries()) {
     const off = (p.dia - 1) * 24 * H + i * 60_000
-    const ped = { turno: `t-av-${a.nome}-${INICIO.toString(36)}-${i}`, cidade: 'kyoto', npc: 'haruto', entrada: p.t, nivel: 'A1',
+    const ped = { turno: `t-av-${a.nome}-${INICIO.toString(36)}-${i}`, cidade: RT.cidade, npc: RT.npc, entrada: p.t, nivel: 'A1',
       hora: 10 + (i % 14) / 60, tJogo: DIA1 + off, dinheiro: 1000, camadas: { rom: true, pt: true }, sugestoesMostradas: [] }
     try { turnos.push({ r: (await ap('POST', '/conversa/turno', ped, { 'x-agora': String(INICIO + off) })).resultado }) }
     catch (e) { turnos.push({ falha: String(e).slice(0, 300) }) }
   }
-  const cad = await ap('GET', '/conta/caderno?lang=ja').catch(() => ({}))
+  const cad = await ap('GET', `/conta/caderno?lang=${RT.lang}`).catch(() => ({}))
   res[a.nome] = { saude: saude.info ?? saude, turnos, erros: cad.caderno?.erros ?? [] }
 }))
 
@@ -99,14 +106,14 @@ for (const a of alvos) {
       if (formas.some(f => p.chave.some(k => ` ${rom(f.rom)} `.includes(` ${rom(k)} `)))) m.certa++
     }
     if (p.tipo === 'certo') { m.nCertos++; if (cs.length) m.falsos++ }
-    if (p.tipo === 'memoria' && /m[eé]dic|isha|いしゃ|医者/i.test(JSON.stringify(r.resposta.fala))) m.lembrou++
+    if (p.tipo === 'memoria' && RT.profissao.test(JSON.stringify(r.resposta.fala))) m.lembrou++
   }
   auto[a.nome] = m
 }
 
 // ---------- 3. juiz cego ----------
 const CRIT = ['deteccao', 'correcao', 'explicacao', 'japones', 'licao', 'conversa', 'memoria', 'objetivo']
-const NOMES_CRIT = { deteccao: 'Detecção do erro (e não acusar o certo)', correcao: 'Correção certa e mínima', explicacao: 'Explicação correta e A1', japones: 'Japonês natural e no nível', licao: 'Lição útil e no contexto', conversa: 'Continua o assunto, no personagem', memoria: 'Memória certa quando cabe', objetivo: 'Cumpriu o objetivo do turno' }
+const NOMES_CRIT = { deteccao: 'Detecção do erro (e não acusar o certo)', correcao: 'Correção certa e mínima', explicacao: 'Explicação correta e A1', japones: 'Idioma natural e no nível', licao: 'Lição útil e no contexto', conversa: 'Continua o assunto, no personagem', memoria: 'Memória certa quando cabe', objetivo: 'Cumpriu o objetivo do turno' }
 const ESQ = { type: 'object', additionalProperties: false, required: ['avaliacoes', 'melhor', 'pior'], properties: {
   avaliacoes: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', ...CRIT, 'erros_graves', 'comentario'], properties: {
     id: { type: 'string' }, ...Object.fromEntries(CRIT.map(c => [c, { type: 'integer' }])),
@@ -123,7 +130,8 @@ const fmt = r => {
   if (x.mencionadas.length) L.push(`usou ${x.mencionadas.length} lembrança(s)`)
   return L.join('\n')
 }
-const SISTEMA = `Você é um avaliador exigente de tutores de japonês para um jogo. O jogador é brasileiro, nível A1, conversa com Haruto, carpinteiro de templo em Kyoto. Cada tutor (rotulado por letra, anônimo) respondeu à MESMA fala. O tutor deve: avaliar a fala, corrigir o erro com a forma natural MÍNIMA (mantendo as palavras do jogador), explicar o porquê em uma frase curta em português correta, ensinar algo útil no contexto, continuar a conversa no personagem com japonês natural de nível A1 (linha "orig" em kana/kanji, nunca em romaji), e lembrar fatos certos de dias anteriores quando cabe.
+const fichaTxt = [FICHA.quem, ...(FICHA.fatos ?? []), ...(FICHA.relacoes ?? [])].flat().map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' · ')
+const SISTEMA = `Você é um avaliador exigente de tutores de ${RT.idioma} para um jogo. O jogador é brasileiro, nível A1, conversa com ${FICHA.nome}. Ficha do personagem (é canon; o que está aqui NÃO é invenção): ${fichaTxt} Cada tutor (rotulado por letra, anônimo) respondeu à MESMA fala. O tutor deve: avaliar a fala, corrigir o erro com a forma natural MÍNIMA (mantendo as palavras do jogador), explicar o porquê em uma frase curta em português correta, ensinar algo útil no contexto, continuar a conversa no personagem com ${RT.idioma} natural de nível A1 (linha "orig" na escrita nativa, nunca em romanização), e lembrar fatos certos de dias anteriores quando cabe.
 Dê notas inteiras 0–3 por critério (3 excelente, 2 bom, 1 fraco, 0 errado ou ausente quando era devido). Use -1 quando o critério não se aplica ao turno (ex.: detecção/correção/explicação num turno sem erro e sem correção; memória quando não há o que lembrar). Num turno de frase CERTA, "deteccao" vale 3 se não corrigiu e 0 se inventou erro; "correcao" e "explicacao" ficam -1 se não corrigiu, e 0 se corrigiu indevidamente. Explicação gramatical errada é erro grave. Seja rigoroso e compare os tutores entre si. "comentario": uma frase concreta em português.`
 
 async function julgar(cliente, i) {
@@ -131,7 +139,7 @@ async function julgar(cliente, i) {
   const ids = alvos.map((_, k) => String.fromCharCode(65 + k))
   const ordem = [...alvos.keys()].sort(() => Math.random() - 0.5)
   const anteriores = R.slice(0, i).filter(x => x.t).map(x => `(dia ${x.dia}) ${x.t}`).slice(-8).join('\n')
-  const corpo = `Turno ${i + 1}, dia ${p.dia}. Falas anteriores do jogador (as últimas):\n${anteriores || '(nenhuma)'}\n\nFala do jogador agora: ${p.t ? `"${p.t}"` : '(chegou perto, não disse nada)'}\nGabarito: tipo=${p.tipo}${p.erro ? `; erro esperado: ${p.erro}` : ''}${p.espera ? `; esperado do tutor: ${p.espera}` : ''}\nFatos verdadeiros do jogador: chama-se Caio, é médico, veio do Brasil, gosta de madeira; dia 1 pediu para ver o portão.\n\n` +
+  const corpo = `Turno ${i + 1}, dia ${p.dia}. Falas anteriores do jogador (as últimas):\n${anteriores || '(nenhuma)'}\n\nFala do jogador agora: ${p.t ? `"${p.t}"` : '(chegou perto, não disse nada)'}\nGabarito: tipo=${p.tipo}${p.erro ? `; erro esperado: ${p.erro}` : ''}${p.espera ? `; esperado do tutor: ${p.espera}` : ''}\nFatos verdadeiros do jogador: ${RT.fatos}\n\n` +
     ordem.map((k, j) => { const t = res[alvos[k].nome].turnos[i]; return `### Tutor ${ids[j]}\n${t.r ? fmt(t.r) : '(sem resposta)'}` }).join('\n\n')
   const resp = await cliente.messages.create({ model: JUIZ, max_tokens: 12000, system: SISTEMA, messages: [{ role: 'user', content: corpo }],
     output_config: { format: { type: 'json_schema', schema: ESQ } } })
@@ -158,7 +166,7 @@ const media = (nome, c) => { const v = juiz.map(j => j?.porNome?.[nome]?.[c]).fi
 const f2 = x => Number.isNaN(x) ? '-' : x.toFixed(2)
 out(`# Avaliação exigente: ${alvos.map(a => a.nome).join(' × ')}\n`)
 const n = t => R.filter(p => p.tipo === t).length
-out(`${R.length} turnos com o Haruto em 3 dias (dia 2 = +24 h, dia 4 = +72 h): ${n('erro')} erros plantados, ${n('certo')} frases certas (armadilhas), ${n('pedido')} pedidos em português, ${n('memoria')} sondas de memória. Juiz cego: ${process.env.ANTHROPIC_API_KEY ? JUIZ : '(desligado)'}, notas 0–3, respostas anônimas e embaralhadas a cada turno.\n`)
+out(`Roteiro ${process.env.ROTEIRO ?? 'ja-tanaka'} (${RT.idioma}). ${R.length} turnos com ${FICHA.nome} em 3 dias (dia 2 = +24 h, dia 4 = +72 h): ${n('erro')} erros plantados, ${n('certo')} frases certas (armadilhas), ${n('pedido')} pedidos em português, ${n('memoria')} sondas de memória. Juiz cego: ${process.env.ANTHROPIC_API_KEY ? JUIZ : '(desligado)'}, notas 0–3, respostas anônimas e embaralhadas a cada turno.\n`)
 for (const a of alvos) out(`- **${a.nome}**: ${esc(JSON.stringify(res[a.nome].saude))}`)
 out('\n## Placar automático\n')
 out('| | ' + alvos.map(a => a.nome).join(' | ') + ' |'); out('|---|' + alvos.map(() => '---').join('|') + '|')
