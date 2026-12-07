@@ -764,7 +764,9 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? matchChoice(text, cs, g.city.lang)
+  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text)))
+    ?? cs.find(c => c.producoes?.some(p => mesmaProducaoAr(p, text)))
+    ?? matchChoice(text, cs, g.city.lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -794,11 +796,22 @@ const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'ein
 const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
 const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
 const STOP_AR = new Set(['يا', 'لو', 'سمحت'])
+// (#500) O vocativo inteiro (يا سلمى, يا حبيبي, يا عم سيد) não diz nada da resposta: o nome só inflava o denominador
+// e virava "ايوه بتاعي يا سلمى" (é meu) para a certa "مش بتاعي". Some só a palavra logo depois de يا ("يا عم، شاي" fica شاي).
+const tirarVocativo = (ws: string[]) => ws.filter((_, i) => ws[i - 1] !== 'يا')
 const toks = (t: string, lang?: string) => semEspaco(t)
   ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
   : /\p{Script=Arabic}/u.test(t)
-    ? (grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
+    ? tirarVocativo(grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
     : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+
+/** (#500) Árabe: a produção confere também sem يا / لو سمحت ("بتاع سيد لو سمحت" = "بتاع سيد"), antes do casamento
+ * aproximado, cujo prefixo de 4 letras confunde بتاع (de alguém) com بتاعي (meu). */
+function mesmaProducaoAr(producao: string, text: string): boolean {
+  if (!/\p{Script=Arabic}/u.test(text)) return false
+  const a = toks(producao).join(' '), b = toks(text).join(' ')
+  return a.length > 0 && a === b
+}
 
 export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
   const said = new Set(toks(text, lang))
