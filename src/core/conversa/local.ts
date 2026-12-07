@@ -40,8 +40,8 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
   // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
   // nominativo com artigo ("die Brezel"): casar o orig inteiro deixava a pergunta sem objeto e o sorteio respondia outro.
-  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? diz(o.orig.split(' ').at(-1) ?? o.orig) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
-  const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino) : null
+  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? citaObjetoLatino(t, o, lang, e.itens) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
+  const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
@@ -89,24 +89,46 @@ const NAO_NOME_DE = new Set(('Lehrer Lehrerin Bäcker Bäckerin Schreiner Zimmer
   + 'Brasilianer Brasilianerin Deutsche Deutscher Japaner Japanerin Franzose Französin Engländer Engländerin Amerikaner Amerikanerin Ausländer Ausländerin '
   + 'Müde Krank Hungrig Durstig Froh Traurig Böse Nett Neu Hier Da Zurück Fertig Bereit Spät Früh Allein Verheiratet Ledig Arbeitslos Beschäftigt').split(' ').map(w => normalizarLatino(w).trim()))
 
-const ARTIGOS_PT = new Set(['o', 'a', 'os', 'as', 'um', 'uma'])
-/** O jogador citou o objeto em português? Primeira palavra de conteúdo do nome ("o pretzel" → pretzel), palavra inteira. */
+// Artigos e quantidades ("duas maçãs da feira" → maçã): não são a palavra que nomeia o objeto.
+const ARTIGOS_PT = new Set(['o', 'a', 'os', 'as', 'um', 'uma', 'dois', 'duas'])
+/** O jogador citou o objeto em português? Primeira palavra de conteúdo do nome ("o pretzel" → pretzel), palavra inteira.
+ *  Plural vira o radical ("maçãs" → "maçã"), para "quero uma maçã" e "quero duas maçãs" casarem o mesmo item. */
 function citaEmPortugues(crua: string, pt: string): boolean {
-  const chave = pt.toLowerCase().split(/[ ,(]/).find(w => w && !ARTIGOS_PT.has(w))
+  const palavra = pt.toLowerCase().split(/[ ,(]/).find(w => w && !ARTIGOS_PT.has(w))
+  const chave = palavra && palavra.length > 4 && palavra.endsWith('s') ? palavra.slice(0, -1) : palavra
   if (!chave) return false
   const i = crua.indexOf(chave)
   return i >= 0 && !/\p{L}/u.test(crua[i - 1] ?? '') && (chave.length >= 4 || !/\p{L}/u.test(crua[i + chave.length] ?? ''))
 }
 
 /** Pedido em alfabeto latino ("Eine Brezel, bitte", "Ich möchte einen Kaffee", "um café, por favor"): qual item ele citou. */
-function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean): { item: string; nome: string; pt: string } | null {
+function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
   if (!latino || !f.oferece?.length) return null
   const pede = contemPalavras(t, 'bitte') || ['möchte', 'hätte gern', 'nehme', 'kaufen', 'ich will', 'gibt es', 'haben Sie', 'hast du'].some(x => contemPalavras(t, x))
     || /por favor|quero|me (?:vê|ve|dá|da)/.test(crua)
   if (!pede) return null
-  const citado = f.oferece.find(o => casaItem(t, o.item) || casaItem(t, nomeDoItem(f, o.item)) || citaEmPortugues(crua, o.pt))
+  // Formas do item lex exigido ("Äpfel" casa também "Aepfel": o plural com trema não é nome + sufixo).
+  const citado = f.oferece.find(o => casaItem(t, o.item) || casaItem(t, nomeDoItem(f, o.item)) || formasLex(o, itens).some(x => contemPalavras(t, x)) || citaEmPortugues(crua, o.pt))
   const o = citado ?? (f.oferece.length === 1 ? f.oferece[0] : null)
-  return o ? { item: o.item, nome: umDoItem(f, o.item), pt: o.pt } : null
+  if (!o) return null
+  // Oferta vendida aos pares ("duas maçãs da feira (Äpfel)", como na cena: "Zwei Äpfel, bitte"): entrega no plural.
+  const plural = /^(dois|duas) /.test(o.pt) ? formasLex(o, itens)[1] : undefined
+  return { item: o.item, nome: plural ? `zwei ${plural}` : umDoItem(f, o.item), pt: o.pt }
+}
+
+/** Formas (singular, plural) do item `<lang>.lex.*` que a oferta exige. */
+function formasLex(o: NonNullable<Ficha['oferece']>[number], itens: readonly ItemCurriculo[]): string[] {
+  return itens.find(i => i.id.includes('.lex.') && o.exige.includes(i.id))?.formas ?? []
+}
+
+/** Objeto citado em alfabeto latino: o substantivo no singular OU em qualquer forma do item `de.lex.<Lema>`
+ *  (plural com trema/ß/ae). #426: só o singular deixava "Archive da?", "Maße da?", "Stammtische da?", "Bücher da?"
+ *  sem objeto — o sorteio respondia outra coisa. Sem item lex (Form, Kette), vale só o singular, como antes. */
+function citaObjetoLatino(t: string, o: Ficha['objetos'][number], lang: string, itens: readonly ItemCurriculo[]): boolean {
+  const noun = o.orig.split(' ').at(-1) ?? o.orig
+  if (contemPalavras(t, noun)) return true
+  const lex = itens.find(i => i.id === `${lang}.lex.${noun}`)
+  return Boolean(lex?.formas?.some(forma => contemPalavras(t, forma)))
 }
 
 /** O nome do item como palavra inteira, no singular ou no plural alemão (Brezel/Brezeln, Nusszopf/Nusszöpfe, Kaffee/Kaffees).
