@@ -128,11 +128,13 @@ const PALAVRAS_DE = new Set(('ich du sie er es wir ihr ist bin bist sind seid ha
 /** #555: palavras inequivocamente francesas (A1/A2) e objetos das fichas de Strasbourg, já normalizadas
  *  (sem acento, œ → oe). Ficam de fora as que o português compartilha: de, a, ou, se, me, que, mais, cafe,
  *  para, com, um, tu, as, entre, jamais, mal, pire, triste, contente, grande, creme, menu, euro, metro,
- *  boutique, poste, classe, livre, cinema, dormir, croissant… — "quero um café" e "quero um croissant" seguem português. */
+ *  boutique, poste, classe, livre, cinema, dormir, croissant… — "quero um café" e "quero um croissant" seguem português.
+ *  #563: também fora as que o português escreve igual sem acento: dois, nos (nós), tres (três), ta (tá), ai (aí), va (vá),
+ *  vais, mes (mês), es (és), meme — senão "tá bom, obrigado" e "eu tenho três filhos" deixavam de ser português. */
 const PALAVRAS_FR = new Set(('je moi toi lui eux elle elles nous vous on il ils ce cet cette ces celui celle ceux celles '
-  + 'le les un une des du au aux mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs '
-  + 'suis es est sommes etes sont ai avons avez ont vais vas va allons allez vont fais fait font faisons '
-  + 'veux veut voudrais vouloir peux peut pouvons pouvez pouvoir dois doit devons devoir faut faud falloir '
+  + 'le les un une des du au aux mon ma ton tes son sa ses notre votre vos leur leurs '
+  + 'suis est sommes etes sont avons avez ont vas allons allez vont fais fait font faisons '
+  + 'veux veut voudrais vouloir peux peut pouvons pouvez pouvoir doit devons devoir faut faud falloir '
   + 'sais sait savons savoir connais connait connaitre comprendre comprends comprend comprenez '
   + 'dis dit dites dire demande demandez demander reponds repond repondre vois voit voyons voir '
   + 'entends entend entendre ecoute ecoutez ecouter regarde regardez regarder attends attendez attendre '
@@ -143,10 +145,10 @@ const PALAVRAS_FR = new Set(('je moi toi lui eux elle elles nous vous on il ils 
   + 'manger mange boire bois gouter goutte aimer aime adore adorer preferer prefere acheter achete vendre vends '
   + 'payer paie couter coute coutera parler parle parlez venir viens vient aller '
   + 'et ni donc or car aussi alors ainsi puis apres avant pendant depuis jusqu chez vers sous sur dans avec sans pour par contre parmi '
-  + 'ne pas toujours souvent parfois tres trop peu beaucoup bien mieux plus moins assez tant tellement vraiment surement presque environ seulement '
+  + 'ne pas toujours souvent parfois trop peu beaucoup bien mieux plus moins assez tant tellement vraiment surement presque environ seulement '
   + 'oui non merci pardon bonjour bonsoir salut coucou revoir bientot demain hier aujourd hui maintenant tard tot deja encore enfin '
   + 'madame monsieur mademoiselle messieurs dames comment quoi quel quelle quels quelles pourquoi quand combien qui '
-  + 'qu est ce cela ceci tout toute tous toutes chaque plusieurs autre autres meme memes seul seule personne rien quelque chose choses '
+  + 'qu est ce cela ceci tout toute tous toutes chaque plusieurs autre autres seul seule personne rien quelque chose choses '
   + 'bon bonne bons bonnes mauvais mauvaise petit petite petits petites grand grands gros grosse nouveau nouvelle vieux vieille jeune jeunes joli jolie beau belle beaux belles chaud chaude froid froide frais fraiche '
   + 'pain pains four fours boulangerie patisserie lait eau jus pomme pommes tarte tartes flambee flambees diner diners table tables repas carte cartes prix centime centimes monnaie billet billets '
   + 'gare train trains tram trams bus autobus voiture voitures velo velos pied pieds rue rues avenue avenues place places pont ponts riviere rivieres fleuve ville villes village villages quartier quartiers '

@@ -89,19 +89,20 @@ const prova = (slug: string, titulo: string, habilidade: Skill, secao: string, o
  *  [slug do id lex, formas, pt, ordem, seção]. O slug troca espaço por hífen (fr.lex.tarte-flambée); a seção não tem
  *  dígito, para os 12 caírem numa lição só (fr.licao.jogo-strasbourg-00) sem tocar as 10 unidades editoriais nem os
  *  percursos locais 1–3. Para café/croissant as formas levam marcador francês (un/le/des), para "quero um café" em
- *  português não gerar evidência falsa. */
+ *  português não gerar evidência falsa. #563: plural natural ("deux pains", "les croissants", "trois croissants", "deux cafés",
+ *  "tartes flambées") também gera evidência; "croissants"/"cafés" soltos seguem sem marcador (o português usa igual). */
 const lexStrasbourg: [string, string[], string, number, string][] = [
-  ['croissant', ['un croissant', 'le croissant', 'des croissants', 'deux croissants'], 'croissant', 1, 'conversa livre · balcão da Madame Roux'],
-  ['pain', ['pain', 'un pain', 'le pain', 'du pain', 'des pains'], 'pão', 2, 'conversa livre · balcão da Madame Roux'],
-  ['café', ['un café', 'le café', 'café crème', 'des cafés'], 'café', 3, 'conversa livre · balcão da Madame Roux'],
-  ['four', ['four', 'le four', 'four à bois', 'four à pain'], 'forno', 4, 'conversa livre · balcão da Madame Roux'],
-  ['tarte-flambée', ['tarte flambée', 'une tarte flambée', 'la tarte flambée', 'des tartes flambées'], 'tarte flambée (massa fina com creme e cebola, da Alsácia)', 5, 'conversa livre · winstub da Lucie'],
+  ['croissant', ['un croissant', 'le croissant', 'des croissants', 'deux croissants', 'les croissants', 'trois croissants'], 'croissant', 1, 'conversa livre · balcão da Madame Roux'],
+  ['pain', ['pain', 'un pain', 'le pain', 'du pain', 'des pains', 'pains'], 'pão', 2, 'conversa livre · balcão da Madame Roux'],
+  ['café', ['un café', 'le café', 'café crème', 'des cafés', 'deux cafés', 'les cafés'], 'café', 3, 'conversa livre · balcão da Madame Roux'],
+  ['four', ['four', 'le four', 'four à bois', 'four à pain', 'fours'], 'forno', 4, 'conversa livre · balcão da Madame Roux'],
+  ['tarte-flambée', ['tarte flambée', 'une tarte flambée', 'la tarte flambée', 'des tartes flambées', 'tartes flambées'], 'tarte flambée (massa fina com creme e cebola, da Alsácia)', 5, 'conversa livre · winstub da Lucie'],
   ['jus-de-pomme', ['jus de pomme', 'un jus de pomme', 'le jus de pomme', 'jus de pommes'], 'suco de maçã', 6, 'conversa livre · winstub da Lucie'],
   ['dîner', ['dîner', 'le dîner', 'au dîner', 'ce soir au dîner'], 'jantar', 7, 'conversa livre · winstub da Lucie'],
-  ['table', ['table', 'la table', 'une table', 'à table'], 'mesa', 8, 'conversa livre · winstub da Lucie'],
+  ['table', ['table', 'la table', 'une table', 'à table', 'tables'], 'mesa', 8, 'conversa livre · winstub da Lucie'],
   ['horloge', ['horloge', 'l’horloge', 'une horloge', 'horloges'], 'relógio (de torre)', 9, 'conversa livre · diante da Cathédrale com Bastien'],
-  ['tram', ['tram', 'le tram', 'en tram', 'des trams'], 'bonde', 10, 'conversa livre · diante da Cathédrale com Bastien'],
-  ['cathédrale', ['cathédrale', 'la cathédrale', 'une cathédrale'], 'catedral', 11, 'conversa livre · diante da Cathédrale com Bastien'],
+  ['tram', ['tram', 'le tram', 'en tram', 'des trams', 'trams'], 'bonde', 10, 'conversa livre · diante da Cathédrale com Bastien'],
+  ['cathédrale', ['cathédrale', 'la cathédrale', 'une cathédrale', 'cathédrales'], 'catedral', 11, 'conversa livre · diante da Cathédrale com Bastien'],
   ['apôtres', ['apôtres', 'les apôtres', 'apôtre', 'les douze apôtres'], 'apóstolos', 12, 'conversa livre · diante da Cathédrale com Bastien'],
 ]
 

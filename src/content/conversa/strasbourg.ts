@@ -29,7 +29,7 @@ export const ROUX: Ficha = {
     'Um croissant custa 1,20 €, um pão (pain de campagne) 1,50 € e um café crème 1,80 €; o preço do pão é sempre o mesmo, menos de dois euros, até no domingo.',
     'A vitrine mostra croissants, pains au chocolat e o kougelhopf, o bolo da Alsácia assado na forma de barro canelada.',
     'Separa todo dia uma baguette bem assada (bien cuite) para o Henri, o bouquiniste.',
-    'O forno dela é a lenha; no domingo o pão sai às seis e a Lucie assa as tartes flambées dele às dez, depois do pão, como nas fazendas da Alsácia.',
+    'O forno dela é a lenha; no domingo o pão sai às seis e, às dez, depois do pão, a Lucie assa nele as tartes flambées dela, como nas fazendas da Alsácia.',
     'No domingo de manhã põe uma mesa na frente da padaria com pão e café, e o Théo toca acordeão às dez horas.',
     'Na quinta toma um café com o Henri antes dos fregueses; o livreiro abre tão cedo quanto ela.',
     'No domingo à noite pega o bonde até o fim da linha para jantar na casa da irmã.',
