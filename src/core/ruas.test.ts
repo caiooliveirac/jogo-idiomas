@@ -3,8 +3,10 @@ import { world } from '../content/world.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { freiburgInteriors } from '../content/interiores.ts'
 import { isBlocked, walkingRoute, dist, type MapData } from './map.ts'
+import { benchSeat } from './ambiente.ts'
+import { buildingSolids } from './entrada.ts'
 import { medir } from './metas.ts'
-import { amostrasRua, cantosRua, geometriaRua, validarRuas, type Rua } from './ruas.ts'
+import { amostrasRua, cantosRua, distanciaFaixa, faixaTocaRetangulo, geometriaRua, validarRuas, type Rua } from './ruas.ts'
 import { validateWorldContent } from './validar-conteudo.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { rpg } from '../content/rpg.ts'
@@ -121,6 +123,107 @@ describe('Konviktstraße em Freiburg', () => {
       expect(p.x - 43).toBeGreaterThan(0)
       expect(p.x - 43).toBeLessThan(5)
       expect(p.z).toBeGreaterThan(-18); expect(p.z).toBeLessThan(10)
+    }
+  })
+})
+
+// Mapa mínimo para casos sintéticos do validador (sem o conteúdo real de Freiburg).
+const mapaMinimo = (over: Partial<MapData>): MapData => ({
+  bounds: { minX: -60, maxX: 60, minZ: -60, maxZ: 60 },
+  ground: '#000', boxes: [], props: [], water: [], branchOk: [], branchWrong: [],
+  anchors: { start: { x: 0, z: 0 }, hug: { x: 0, z: 0 }, lena: { x: 0, z: 0 }, lenaWait: { x: 0, z: 0 }, decoys: [], clumps: [] },
+  labels: [], ...over,
+})
+
+describe('validarRuas: sobreposição exata (regressão da amostragem de pontos — issue #381)', () => {
+  it('banco no meio da faixa de 7 m, entre as linhas de amostra, reprova', () => {
+    // amostras transversais a cada 1,75 m; banco (1,55 × 0,42 m) a 0,9 m do eixo escapava da amostragem
+    const m = mapaMinimo({ props: [{ x: 5, z: 0.9, kind: 'banco' }], ruas: [{ nome: 'Beco do Banco', de: { x: 0, z: 0 }, ate: { x: 10, z: 0 }, largura: 7 }] })
+    expect(isBlocked(m, { x: 5, z: 0.9 })).toBe(true) // o banco está mesmo no meio do caminho
+    expect(validarRuas(m).map(e => e.code)).toEqual(['rua-sobre-solido'])
+  })
+
+  it('árvore no meio da faixa de 10 m, entre as linhas de amostra, reprova', () => {
+    // linhas a cada 2,5 m; árvore r = 0,6 a 1,25 m do eixo: nem a amostragem nem o raio + margem a pegavam
+    const m = mapaMinimo({ props: [{ x: 5, z: 1.25, kind: 'arvore', r: 0.6 }], ruas: [{ nome: 'Rua da Árvore', de: { x: 0, z: 0 }, ate: { x: 10, z: 0 }, largura: 10 }] })
+    expect(isBlocked(m, { x: 5, z: 1.25 })).toBe(true)
+    expect(validarRuas(m).map(e => e.code)).toEqual(['rua-sobre-prop'])
+  })
+
+  it('diagonal não-simétrica: sólido que invade a borda reprova; a 1 m da borda, não', () => {
+    const r: Rua = { nome: 'Diagonal', de: { x: 0, z: 0 }, ate: { x: 10, z: 4 }, largura: 2 }
+    const g = geometriaRua(r)
+    const solido = (offset: number) => ({ x: g.centro.x + g.nx * offset, z: g.centro.z + g.nz * offset, w: 0.3, d: 0.3, bottom: 0, top: 1 })
+    expect(validarRuas(mapaMinimo({ extraSolids: [solido(1.05)], ruas: [r] })).map(e => e.code)).toContain('rua-sobre-solido')
+    expect(validarRuas(mapaMinimo({ extraSolids: [solido(2)], ruas: [r] }))).toEqual([])
+  })
+
+  it('sólido que só encosta na borda da faixa conta como sobreposição (conservador)', () => {
+    const r: Rua = { nome: 'Encosta', de: { x: 0, z: 0 }, ate: { x: 10, z: 0 }, largura: 4 }
+    const m = mapaMinimo({ extraSolids: [{ x: 5, z: 2.5, w: 2, d: 1, bottom: 0, top: 1 }], ruas: [r] })
+    expect(validarRuas(m).map(e => e.code)).toContain('rua-sobre-solido')
+  })
+
+  it('comprimento zero e largura ≤ 0 reprovam', () => {
+    const zero: Rua = { nome: 'Zero', de: { x: 0, z: 0 }, ate: { x: 0, z: 0 }, largura: 4 }
+    expect(validarRuas(mapaMinimo({ ruas: [zero] })).map(e => e.code)).toEqual(['rua-curta'])
+    const eixo = { ...zero, ate: { x: 10, z: 0 } }
+    expect(validarRuas(mapaMinimo({ ruas: [{ ...eixo, largura: 0 }] })).map(e => e.code)).toEqual(['rua-estreita'])
+    expect(validarRuas(mapaMinimo({ ruas: [{ ...eixo, largura: -2 }] })).map(e => e.code)).toEqual(['rua-estreita'])
+  })
+
+  it('distanciaFaixa e faixaTocaRetangulo são exatos na diagonal', () => {
+    const g = geometriaRua({ nome: 'D', de: { x: 0, z: 0 }, ate: { x: 10, z: 4 }, largura: 2 })
+    expect(distanciaFaixa(g, g.centro)).toBe(0)
+    // ponto sobre a borda lateral, no meio do comprimento
+    const borda = { x: g.centro.x + g.nx, z: g.centro.z + g.nz }
+    expect(distanciaFaixa(g, borda)).toBeCloseTo(0, 9)
+    expect(distanciaFaixa(g, { x: g.centro.x + g.nx * 3, z: g.centro.z + g.nz * 3 })).toBeCloseTo(2, 9)
+    // além da ponta: distância euclidiana até o canto mais próximo
+    const ponta = { x: g.centro.x + g.ux * (g.comprimento / 2 + 3), z: g.centro.z + g.uz * (g.comprimento / 2 + 3) }
+    expect(distanciaFaixa(g, ponta)).toBeCloseTo(3, 9)
+    expect(faixaTocaRetangulo(g, { x: g.centro.x, z: g.centro.z, w: 0.1, d: 0.1 })).toBe(true)
+    expect(faixaTocaRetangulo(g, { x: g.centro.x + g.nx * 5, z: g.centro.z + g.nz * 5, w: 0.1, d: 0.1 })).toBe(false)
+  })
+})
+
+describe('Konviktstraße: folga real de tudo que já existe na praça (issue #381)', () => {
+  const g = geometriaRua(freiburgMapa.ruas![0])
+  const FOLGA = 0.3 // margem mínima além do obstáculo; as guias moram dentro da faixa, então herdam a folga
+  const infla = (s: { x: number; z: number; w: number; d: number }) => ({ x: s.x, z: s.z, w: s.w + 2 * FOLGA, d: s.d + 2 * FOLGA })
+
+  it('prédios, barracas, bancos, árvores e fonte ficam a ≥ 30 cm da faixa inteira', () => {
+    for (const s of freiburgMapa.boxes.flatMap(buildingSolids)) {
+      expect(faixaTocaRetangulo(g, infla(s)), `sólido em (${s.x}, ${s.z})`).toBe(false)
+    }
+    for (const b of freiburgMapa.props.filter(p => p.kind === 'banco')) {
+      expect(faixaTocaRetangulo(g, infla(benchSeat(b))), `banco em (${b.x}, ${b.z})`).toBe(false)
+    }
+    for (const p of freiburgMapa.props.filter(p => p.kind === 'arvore' || p.kind === 'fonte')) {
+      expect(distanciaFaixa(g, p), `${p.kind} em (${p.x}, ${p.z})`).toBeGreaterThan((p.r ?? 0.6) + FOLGA)
+    }
+  })
+
+  it('mosaicos, canais e portais (capacho 0,98 × 0,58 m) não encostam na faixa', () => {
+    for (const m of freiburgMapa.mosaicos ?? []) {
+      const lado = m.lado ?? 1.2 // o mesmo padrão do render (scene.ts)
+      expect(faixaTocaRetangulo(g, infla({ x: m.at.x, z: m.at.z, w: lado, d: lado })), `mosaico ${m.tipo}`).toBe(false)
+    }
+    for (const c of freiburgMapa.canais ?? []) expect(faixaTocaRetangulo(g, infla(c))).toBe(false)
+    for (const i of freiburgInteriors) {
+      expect(distanciaFaixa(g, i.portal.at), `portal ${i.id}`).toBeGreaterThan(0.6 + FOLGA)
+    }
+  })
+
+  it('Bächle e braços passam a ≥ 30 cm da faixa (a rua não cruza a água)', () => {
+    for (const path of [freiburgMapa.water, freiburgMapa.branchOk, freiburgMapa.branchWrong]) {
+      for (let i = 1; i < path.length; i++) {
+        const a = path[i - 1], b = path[i], n = Math.ceil(dist(a, b) / 0.1)
+        for (let j = 0; j <= n; j++) {
+          const p = { x: a.x + (b.x - a.x) * j / n, z: a.z + (b.z - a.z) * j / n }
+          expect(distanciaFaixa(g, p), `água em (${p.x}, ${p.z})`).toBeGreaterThan(FOLGA)
+        }
+      }
     }
   })
 })
