@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { DESAFIO_BARCO, QUESTS } from '../content/desafios.ts'
 import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
+import { CONTAGENS } from '../content/contagens/index.ts'
 import { clipId } from './clip.ts'
 import type { ChallengeDef, QuestDef } from './pedagogia.ts'
 import type { WorldDef } from './world.ts'
@@ -45,16 +46,20 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(res.totals.cities).toBe(5) // Freiburg, Strasbourg, Kyoto, Xi'an e Cairo
     expect(res.totals.quests).toBe(QUESTS.length)
     expect(res.cities.map(c => c.cityId)).toContain('cairo')
+    // moradores úteis e figurantes: um arquivo por cidade (src/content/contagens/<cidade>.ts, docs/zonas.md)
+    for (const [cidade, c] of Object.entries(CONTAGENS)) {
+      const r = res.cities.find(x => x.cityId === cidade)
+      expect(r, cidade).toBeDefined()
+      expect(r!.npcsUteis, `${cidade}: npcsUteis`).toBe(c.npcsUteis)
+      expect(r!.figurantes, `${cidade}: figurantes`).toBe(c.figurantes)
+    }
 
     const fr = res.cities.find(c => c.cityId === 'freiburg')
     const st = res.cities.find(c => c.cityId === 'strasbourg')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(22) // 17 da main (Frau Hug, Lena, 12 moradores, Jonas, o turista e Haruto) + Hanna, Opa, Klara, Lukas e Weber (#21)
-    expect(fr!.figurantes).toBe(1) // Flanierer (#21); a multidão (multidao-freiburg.ts) faz o resto do papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(12) // 10 com corpo (Madame Roux, Henri, Joris, Mathis, Lucie, Bastien, Odile, Colette, Étienne e #540 Marguerite) + (#21) Camille e Théo
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
@@ -62,15 +67,12 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     // Cairo (#309): Ḥasan e ʿAmm Sayyid; (#483) + Salma, Nadia e Karim; (#544) + Dr. Tarek = 6 moradores, sem figurante parado e ainda sem voz gravada
     const ca = res.cities.find(c => c.cityId === 'cairo')
     expect(ca).toBeDefined()
-    expect(ca!.npcsUteis).toBe(6)
-    expect(ca!.figurantes).toBe(0)
     expect(ca!.clipesTotais).toBeGreaterThan(0)
     expect(ca!.clipesComMp3).toBe(0)
     // Xi'an (mandarim): Xiǎo Yún, Lǎo Mǎ e (#349) Lǎo Bái, Yáng Āyí, Lǎo Zhōu; Torre do Tambor, Mesquita e loja de paomo nomeadas, estação 西安站
     const xa = res.cities.find(c => c.cityId === 'xian')
     expect(xa).toBeDefined()
     expect(xa!.lang).toBe('zh')
-    expect(xa!.npcsUteis).toBe(10) // (#384) + Hé Jiě, Liú Shīfu, Ā Qiáng; (#437) + Fāng Lì, Sū Jìng
     expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
     expect(xa!.clipesTotais).toBeGreaterThan(0)
     const nomes = world.cities.xian!.map.boxes.flatMap(b => b.name ? [b.name] : [])

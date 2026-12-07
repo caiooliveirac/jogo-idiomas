@@ -61,7 +61,9 @@ export function faltas(cidade: string, nomeCidade: string, m: ReturnType<typeof 
     const def = EIXOS[eixo], tem = m[eixo], meta = alvo[eixo]
     if (tem >= meta) continue
     const proximo = Math.min(meta, tem + def.lote)
-    const grupo = def.grupo === 'ambiente' ? 'ambiente' : `${cidade}:${def.grupo}`
+    // uma missão por cidade por vez (zona da cidade, docs/zonas.md): mapa, gente e ambiente da mesma cidade
+    // mexem nos mesmos arquivos e colidiam na main quando corriam juntos (07/12). Cidades diferentes correm em paralelo.
+    const grupo = cidade
     const ja = m.nomes[eixo]?.length ? `\n\nJá existe (NÃO refazer, NÃO substituir): ${m.nomes[eixo]!.join(', ')}.` : ''
     out.push({
       id: `${cidade}-${eixo}-${proximo}`, cidade, eixo, alvo: proximo, grupo, executor: def.executor,
@@ -70,6 +72,7 @@ export function faltas(cidade: string, nomeCidade: string, m: ReturnType<typeof 
         `Como: ${def.como}\n\n` +
         `Passos: 1) \`npm run metas -- ${cidade}\` para ver o estado; 2) confira \`gh pr list\` e não duplique PR aberto da mesma cidade; ` +
         `3) produza SÓ o que falta para chegar a ${proximo}, sem mexer no que já existe; 4) \`npm run metas -- ${cidade}\` deve mostrar ${eixo} ≥ ${proximo}; 5) \`npm run check\`.\n\n` +
+        `Zona: **${nomeCidade}** (docs/zonas.md). Mexa só nos arquivos desta cidade; contagens dos testes em \`src/content/contagens/${cidade}.ts\` (nunca em soma de outra cidade). Se for inevitável tocar motor, motor de NPC ou registro compartilhado, faça o mínimo e diga no PR por quê; \`npm run zonas\` mostra o que saiu da zona.\n\n` +
         `Aceite: \`npm run metas -- ${cidade} --eixo ${eixo} --minimo ${proximo}\` sai 0, e \`npm run check\` verde. Bateu o número: pare (o próximo lote é outra missão, aberta sozinha). ` +
         `Julgamento visual é do Caio: nada de navegador para avaliar arte; deixe no PR a rota para ele olhar.`,
     })

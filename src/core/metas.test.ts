@@ -32,7 +32,18 @@ describe('metas das cidades', () => {
     const it = faltas('kyoto', 'Kyoto', m).find(i => i.eixo === 'marcos')!
     expect(it.corpo).toContain('kyoto-yasaka-no-to')
     expect(it.corpo).toContain('NÃO refazer')
-    expect(it.grupo).toBe('kyoto:motor')
+    expect(it.grupo).toBe('kyoto')
+  })
+
+  it('uma missão por cidade por vez: todo lote da cidade cai no mesmo grupo e o pedido diz a zona', () => {
+    const m = medir(kyoto.map, kyoto.content)
+    const itens = faltas('kyoto', 'Kyoto', m)
+    expect(itens.length).toBeGreaterThan(0)
+    for (const i of itens) {
+      expect(i.grupo).toBe('kyoto')
+      expect(i.corpo).toContain('docs/zonas.md')
+      expect(i.corpo).toContain('src/content/contagens/kyoto.ts')
+    }
   })
 
   it('a fila nunca reemite lote já atingido (todas as cidades)', () => {

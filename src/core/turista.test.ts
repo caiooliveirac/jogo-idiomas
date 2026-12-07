@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LICOES_KYOTO } from '../content/kyoto-licoes/index.ts'
+import { CONTAGENS } from '../content/contagens/index.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { CENARIOS_CURADOS } from '../content/turista-cenarios.ts'
@@ -44,7 +45,12 @@ describe('turista do primeiro botão — varredura da main', () => {
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
     const npcsLicoesKyoto = LICOES_KYOTO.flatMap(l => l.npcs ?? []).filter(n => n.node).length
-    expect(resultados).toHaveLength(117 + 6 + 9 + 3 + npcsLicoesKyoto * LEVELS.length + (STORYLETS_21.length + ERRO_PRIMEIRO_21.length) * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui Sakura, Yūki, Fumiko, Kazuo, Kōsei, Ren, Aoi, Sora, Sato, Kenji, Yamada, Mika e, #256, Sota e Naoko) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#453) Mathis (Strasbourg) × 3 níveis + (#309) Ḥasan e ʿAmm Sayyid (Cairo) × 3 níveis + (#483) Salma, Nadia e Karim (Cairo) × 3 níveis + (#544) Dr. Tarek (Cairo) × 3 níveis + Lucie e Bastien na praça de Strasbourg (2 × 3 níveis, missão #202) + (#505) Odile, Colette e Étienne (Strasbourg, 3 × 3 níveis) + (#540) Marguerite (Strasbourg, 1 × 3 níveis) + (#21) 7 moradores de storylets e o passante × 3 níveis
+    // Uma contagem por cidade (src/content/contagens/<cidade>.ts): missão de uma cidade nunca mexe na de outra.
+    const porCidade: Record<string, number> = {}
+    for (const r of resultados) porCidade[r.cidade] = (porCidade[r.cidade] ?? 0) + 1
+    expect(Object.keys(porCidade).sort()).toEqual(Object.keys(CONTAGENS).sort())
+    for (const [cidade, c] of Object.entries(CONTAGENS)) expect(porCidade[cidade], cidade).toBe(c.turista)
+    expect(resultados.filter(r => r.cidade === 'kyoto').length).toBeGreaterThanOrEqual(npcsLicoesKyoto * LEVELS.length)
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
