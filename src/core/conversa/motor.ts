@@ -6,7 +6,7 @@ import type { EvidenciaNivel, ItemCurriculo } from '../curriculo.ts'
 import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
-import { ehLatino, normalizar, normalizarLatino, variantesLatinas } from './escrita.ts'
+import { ehLatino, grafiaAr, normalizar, normalizarLatino, variantesLatinas } from './escrita.ts'
 import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
 export interface RegistroAprendizado {
@@ -255,14 +255,19 @@ function juntar(lista: string[], novos: string[], teto: number) {
 const TETO_LEMBRANCAS = 40
 /** Palavras-chave para a pertinência de lembranças. Em mandarim (`lang: 'zh'`), o bloco CJK inteiro
  * não é palavra: o Intl.Segmenter('zh') separa (我要|一个|羊肉|泡|馍) e o pedaço de 1 hanzi é gramática.
+ * #517: em árabe, a faixa U+0600..U+06FF entrava como separador e nenhuma palavra árabe virava chave;
+ * agora o bloco árabe é normalizado com `grafiaAr` (sem harakat, ta marbuta = ha, alef com hamza = alef)
+ * e separado em palavras de 2+ letras — a mesma grafia comparável dos dois lados (entrada e lembrança).
  * Sem o idioma, fica o comportamento antigo (blocos de 3+ letras), que vale para de/fr/ja. */
 const palavras = (t: string, lang?: string) => {
   const norm = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   const out = new Set<string>()
-  for (const run of norm.split(/[^a-z0-9\u3040-\u9fff]+/)) {
+  for (const run of norm.split(/[^a-z0-9\u3040-\u9fff\u0600-\u06ff]+/)) {
     if (!run) continue
     if (lang === 'zh' && /[\u4e00-\u9fff]/.test(run)) {
       for (const w of segmentar(run, 'zh')) if (w.length >= 2) out.add(w)
+    } else if (/[\u0600-\u06ff]/.test(run)) {
+      for (const w of grafiaAr(run).split(/[^\u0600-\u06ff]+/)) if (w.length >= 2) out.add(w)
     } else if (run.length >= 3) out.add(run)
   }
   return out
