@@ -24,7 +24,8 @@ export const LAO_MA: Ficha = {
     { orig: '辣子', rom: 'làzi', pt: 'pimenta (óleo de pimenta)', nota: 'Em Xi\'an se diz 辣子.' },
   ],
   encontros: [],
-  oferece: [{ item: 'paomo', preco: 20, pt: 'tigela de 羊肉泡馍', exige: ['zh.can.pedir-comida'] }],
+  // preco na carteira do herói (o mesmo cost da cena laoma_pago); o preço falado (20 块) está nos fatos.
+  oferece: [{ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍', exige: ['zh.can.pedir-comida'] }],
   local: {
     saudacao: [{ orig: '你好！吃羊肉泡馍吗？', rom: 'Nǐ hǎo! Chī yángròu pàomó ma?', pt: 'Olá! Vai um paomo de carneiro?' }],
     retorno: [{ orig: '啊，你又来了！', rom: 'A, nǐ yòu lái le!', pt: 'Ah, você voltou!' }],
