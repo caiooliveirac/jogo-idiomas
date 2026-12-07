@@ -5,8 +5,9 @@ import type { Dialog, FlagCond, Level } from '../core/types.ts'
 
 interface Pergunta { se: FlagCond; pergunta: Record<Level, string>; pt: string; certa: string; ptCerta: string; producoes: string[]; errada: string; ptErrada: string; pista: Record<Level, string>; ptPista: string }
 
-function prova(quem: string, perguntas: Pergunta[], fala: { abre: Record<Level, string>; ptAbre: string; parabens: Record<Level, string>; ptParabens: string; depois: string; ptDepois: string; sair: string; ptSair: string; tchau: string; ptTchau: string }) {
+function prova(quem: string, perguntas: Pergunta[], fala: { abre: Record<Level, string>; ptAbre: string; parabens: Record<Level, string>; ptParabens: string; depois: string; ptDepois: string; sair: string; ptSair: string; tchau: string; ptTchau: string }, curriculo?: string[]) {
   return (n: Level): Dialog[string] => ({
+    ...(curriculo ? { curriculo } : {}),
     lines: [
       { who: quem, de: fala.abre[n], pt: fala.ptAbre },
       ...perguntas.map(p => ({ who: quem, if: p.se, de: p.pergunta[n], pt: p.pt })),
@@ -43,7 +44,7 @@ const hug = prova('hug', [
   parabens: A('Richtig! Sehr gut!', 'Richtig! Herzlichen Glückwunsch!', 'Ganz richtig! Herzlichen Glückwunsch!'), ptParabens: 'Certo! Parabéns!',
   depois: 'Das ist ein neuer Stempel für Sie.', ptDepois: 'É um carimbo novo para você.',
   sair: 'Heute nicht, danke.', ptSair: 'Hoje não, obrigado.', tchau: 'Kein Problem. Morgen wieder!', ptTchau: 'Sem problema. Amanhã de novo!',
-})
+}, ['de.can.fazer-compras-de-alimentos', 'de.can.dizer-dias-da-semana', 'de.can.falar-de-festas-e-tradicoes', 'de.gram.pronome-man'])
 
 /** Henri, na banca: perguntas de Estrasburgo, em francês. */
 const henri = prova('henri', [

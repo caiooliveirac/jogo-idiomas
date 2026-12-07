@@ -17,8 +17,18 @@ export function renderTrilhaHtml(c: CurriculoIdioma | undefined, niveis: Map<str
   const serve = city ? servidoPor(city) : new Map<string, string[]>()
   const nomeNpc = (onde: string) => {
     const [, resto] = onde.split('/')
-    const npc = resto.startsWith('morador:') ? resto.slice(8) : city?.npcs.find(n => n.node === resto || n.capitulos?.some(k => k.node === resto))?.id ?? resto.split('_')[0]
-    return city?.speakers[npc] ?? npc
+    if (resto.startsWith('morador:')) {
+      const id = resto.slice(8)
+      const npc = city?.npcs.find(n => n.id === id)
+      return city?.speakers[npc?.who ?? id] ?? city?.speakers[id] ?? id
+    }
+    const npc = city?.npcs.find(n => n.node === resto || n.capitulos?.some(k => k.node === resto))
+    if (npc) return city?.speakers[npc.who] ?? city?.speakers[npc.id] ?? npc.id
+    const spot = city?.spots?.find(s => s.entries.some(e => e.node === resto))
+    if (spot) return (spot.speaker && city?.speakers[spot.speaker]) || spot.label
+    const prefixo = resto.split('_')[0]
+    const npcPref = city?.npcs.find(n => n.id === prefixo)
+    return city?.speakers[npcPref?.who ?? prefixo] ?? city?.speakers[prefixo] ?? prefixo
   }
   const firmes = prog.licoes.filter(l => l.estado === 'firme').length
   const linhas = prog.licoes.filter(l => l.medidos > 0).map(p => {
