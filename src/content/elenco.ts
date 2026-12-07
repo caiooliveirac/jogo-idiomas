@@ -520,6 +520,61 @@ export const elenco = {
       intervaloCumprimento: 30,
     },
   },
+  // Xi'an (07/12): reusam corpos e clipes já conferidos (sem .glb novo até o Caio aprovar conceito).
+  laoma: {
+    // Lǎo Mǎ, dono da loja de paomo: barulhento, generoso, mãos na cintura atrás do balcão, ri alto
+    modelo: 'fig_trabalhador',
+    jeito: 'idoso',
+    altura: 1.7,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cintura', dur: [3, 5], peso: 3 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'concordar', 'falar', 'ouvir'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 40,
+    },
+  },
+  xiaoyun: {
+    // Xiǎo Yún, neta do Lǎo Mǎ: faz a conta no celular, olha quem chega da estação
+    modelo: 'fig_turista',
+    altura: 1.6,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      andar: ['Walking_Woman', 'Quick_Walk'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 5], peso: 3 },
+        { gesto: 'ocioso', dur: [3, 6], peso: 2 },
+        { gesto: 'pegar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'ouvir'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',
