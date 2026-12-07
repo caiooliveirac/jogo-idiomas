@@ -181,7 +181,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const w = cloneWorld()
     // Centro do Münster em Freiburg: { x: 2, z: -8, w: 26, d: 11 }
     w.cities.freiburg.map.anchors.start = { x: 2, z: -8 }
-    w.cities.strasbourg.content.npcs[0].at = { x: 0, z: -8 } // Centro da Cathédrale
+    w.cities.strasbourg.content.npcs[0].at = { x: 0, z: -44 } // Centro da Cathédrale
     const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.ok).toBe(false)
     expect(res.errors.some(e => e.code === 'anchor-blocked')).toBe(true)
