@@ -13,5 +13,10 @@ export interface LicaoKyoto {
   lexicon?: { de: string; pt: string; re: string }[]
 }
 
+import { licao13 } from './licao-13.ts'
+import { licao14 } from './licao-14.ts'
+
 export const LICOES_KYOTO: LicaoKyoto[] = [
+  licao13,
+  licao14,
 ]
