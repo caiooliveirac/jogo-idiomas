@@ -31501,6 +31501,606 @@
       "pt": "«Iie, hiroku nai desu. Ki no ie desu.» Não, não é espaçosa. Mas é uma casa de madeira."
     },
     {
+      "id": "kosei-ea0t6f",
+      "file": "kosei-ea0t6f.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の朝は、はやいですよ！",
+      "pt": "«Otera no asa wa, hayai desu yo!» A manhã no templo começa cedo!"
+    },
+    {
+      "id": "kosei-lql654",
+      "file": "kosei-lql654.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは、5時に起きます。",
+      "pt": "«Watashi wa, go-ji ni okimasu.» Eu acordo às 5 horas."
+    },
+    {
+      "id": "kosei-lp162n",
+      "file": "kosei-lp162n.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "夜は、9時ごろに寝ます。",
+      "pt": "«Yoru wa, ku-ji goro ni nemasu.» À noite, durmo lá pelas 9."
+    },
+    {
+      "id": "kosei-129u9eo",
+      "file": "kosei-129u9eo.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんな、ありがとう！",
+      "pt": "«Kanna, arigatō!» Obrigado pela plaina (do Haruto)!"
+    },
+    {
+      "id": "kosei-17g7hs1",
+      "file": "kosei-17g7hs1.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何時に起きますか？",
+      "pt": "«Nan-ji ni okimasu ka?» A que horas você acorda?"
+    },
+    {
+      "id": "kosei-ti7hpl",
+      "file": "kosei-ti7hpl.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "それは曜日ですね。何時ですか？",
+      "pt": "«Sore wa yōbi desu ne. Nan-ji desu ka?» Isso é dia da semana. Que horas?"
+    },
+    {
+      "id": "kosei-x159jt",
+      "file": "kosei-x159jt.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうですか！",
+      "pt": "«Sō desu ka!» Ah, é? Eu acordo às 5!"
+    },
+    {
+      "id": "kosei-ssxuvl",
+      "file": "kosei-ssxuvl.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いっしょに、そうじをしませんか？",
+      "pt": "«Issho ni, sōji o shimasen ka?» Quer limpar o templo comigo (um dia desses)?"
+    },
+    {
+      "id": "kosei-lh865h",
+      "file": "kosei-lh865h.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうじは、6時から7時まで。",
+      "pt": "«Sōji wa, roku-ji kara shichi-ji made desu.» A limpeza é das 6 às 7."
+    },
+    {
+      "id": "kosei-1hylzwx",
+      "file": "kosei-1hylzwx.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時から、朝ごはんです。",
+      "pt": "«Shichi-ji kara, asagohan desu.» Às 7 é o café da manhã."
+    },
+    {
+      "id": "kosei-1lybnha",
+      "file": "kosei-1lybnha.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何時に来ますか？",
+      "pt": "«Nan-ji ni kimasu ka?» A que horas você vem?"
+    },
+    {
+      "id": "kosei-1kdxv47",
+      "file": "kosei-1kdxv47.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時は、朝ごはんです！",
+      "pt": "«Shichi-ji wa, asagohan desu!» Às 7 já é o café!"
+    },
+    {
+      "id": "kosei-gryuc1",
+      "file": "kosei-gryuc1.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "9時？そうじは、7時までです。",
+      "pt": "«Ku-ji? Sōji wa, shichi-ji made desu.» Às 9? A limpeza vai só até as 7."
+    },
+    {
+      "id": "kosei-10at15k",
+      "file": "kosei-10at15k.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "6時から、そうじです。",
+      "pt": "«Roku-ji kara, sōji desu.» A limpeza começa às 6."
+    },
+    {
+      "id": "kosei-n695ab",
+      "file": "kosei-n695ab.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、6時からです！",
+      "pt": "«Hai, roku-ji kara desu!» Isso, das 6 às 7!"
+    },
+    {
+      "id": "kosei-iaq6d0",
+      "file": "kosei-iaq6d0.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "これは、そうじのよていです。",
+      "pt": "«Kore wa, sōji no yotei desu.» Este é o quadro da limpeza."
+    },
+    {
+      "id": "keiji-7t0d62",
+      "file": "keiji-7t0d62.mp3",
+      "voice": "keiji",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "月曜日：メイ　水曜日：はると",
+      "pt": "«Getsuyōbi: Mei. Suiyōbi: Haruto.»"
+    },
+    {
+      "id": "keiji-1xxg82b",
+      "file": "keiji-1xxg82b.mp3",
+      "voice": "keiji",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "金曜日：たなか　日曜日：――",
+      "pt": "«Kin'yōbi: Tanaka. Nichiyōbi: ――»"
+    },
+    {
+      "id": "kosei-1847sq8",
+      "file": "kosei-1847sq8.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何曜日がいいですか？",
+      "pt": "«Nan-yōbi ga ii desu ka?» Que dia da semana é bom para você?"
+    },
+    {
+      "id": "kosei-18tlfvq",
+      "file": "kosei-18tlfvq.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "月曜日は、メイさんです。",
+      "pt": "«Getsuyōbi wa, Mei-san desu.» Segunda é a Mei."
+    },
+    {
+      "id": "kosei-ymkk9p",
+      "file": "kosei-ymkk9p.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "よていを見てください。",
+      "pt": "«Yotei o mite kudasai.» Olhe o quadro: que dia está sem ninguém?"
+    },
+    {
+      "id": "kosei-1j8c3lh",
+      "file": "kosei-1j8c3lh.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "水曜日は、はるとさんです。",
+      "pt": "«Suiyōbi wa, Haruto-san desu.» Quarta é o Haruto."
+    },
+    {
+      "id": "kosei-1ga1f23",
+      "file": "kosei-1ga1f23.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、日曜日！ありがとう。",
+      "pt": "«Hai, nichiyōbi! Arigatō.» Domingo, então! Obrigado."
+    },
+    {
+      "id": "kosei-6ir2oc",
+      "file": "kosei-6ir2oc.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日の朝、6時からです。",
+      "pt": "«Nichiyōbi no asa, roku-ji kara desu.» Domingo, a partir das 6 da manhã."
+    },
+    {
+      "id": "kosei-1nneezk",
+      "file": "kosei-1nneezk.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "土曜日は、何時に寝ますか？",
+      "pt": "«Doyōbi wa, nan-ji ni nemasu ka?» No sábado, a que horas você dorme?"
+    },
+    {
+      "id": "kosei-1l9kcqr",
+      "file": "kosei-1l9kcqr.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何時ですか？",
+      "pt": "«Nan-ji desu ka?» Que horas?"
+    },
+    {
+      "id": "kosei-1ivih03",
+      "file": "kosei-1ivih03.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは、9時に寝ます。",
+      "pt": "«Watashi wa, ku-ji ni nemasu.» Eu durmo às 9."
+    },
+    {
+      "id": "kosei-13vp0hj",
+      "file": "kosei-13vp0hj.mp3",
+      "voice": "kosei",
+      "scene": "A1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね。日曜日に！",
+      "pt": "«Ii desu ne. Nichiyōbi ni!» Ótimo. Até domingo, às 6!"
+    },
+    {
+      "id": "ren-yx47f1",
+      "file": "ren-yx47f1.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！はるとさんから、メモです。",
+      "pt": "«Irasshai! Haruto-san kara, memo desu.» Bem-vindo! Tem um bilhete do Haruto para você."
+    },
+    {
+      "id": "memo-1ndrrp7",
+      "file": "memo-1ndrrp7.mp3",
+      "voice": "memo",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなをふたつ、かりてください。",
+      "pt": "«Kanna o futatsu, karite kudasai.»"
+    },
+    {
+      "id": "memo-1frjzhe",
+      "file": "memo-1frjzhe.mp3",
+      "voice": "memo",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺に、持ってきてください。",
+      "pt": "«Otera ni, motte kite kudasai.»"
+    },
+    {
+      "id": "ren-ahmehu",
+      "file": "ren-ahmehu.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何がいりますか？",
+      "pt": "«Nani ga irimasu ka?» Do que você precisa (segundo o bilhete)?"
+    },
+    {
+      "id": "ren-sf1at7",
+      "file": "ren-sf1at7.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "くぎ？メモは、かんなですよ。",
+      "pt": "«Kugi? Memo wa, kanna desu yo.» Pregos? O bilhete fala de plaina (o Haruto não usa prego)."
+    },
+    {
+      "id": "ren-16u1fgs",
+      "file": "ren-16u1fgs.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "メモを見てください。",
+      "pt": "«Memo o mite kudasai.» Olhe o bilhete de novo."
+    },
+    {
+      "id": "ren-15fmt5g",
+      "file": "ren-15fmt5g.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃは、たなかさんの店です！",
+      "pt": "«Ocha wa, Tanaka-san no mise desu!» Chá é na loja da Tanaka, ali em frente!"
+    },
+    {
+      "id": "ren-f21pq3",
+      "file": "ren-f21pq3.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなですね。いいですよ。",
+      "pt": "«Kanna desu ne. Ii desu yo.» Plaina, certo. Pode, sim."
+    },
+    {
+      "id": "ren-qagcur",
+      "file": "ren-qagcur.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、どうぞ。",
+      "pt": "«Hai, dōzo.» Aqui está. (Use com cuidado.)"
+    },
+    {
+      "id": "ren-12aop33",
+      "file": "ren-12aop33.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あした、9時にかえしてください。",
+      "pt": "«Ashita, ku-ji ni kaeshite kudasai.» Devolva amanhã às 9 da manhã."
+    },
+    {
+      "id": "ren-iix738",
+      "file": "ren-iix738.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "朝の9時です。",
+      "pt": "«Asa no ku-ji desu.» Às 9 da manhã (a loja abre às 9)."
+    },
+    {
+      "id": "ren-uq1evw",
+      "file": "ren-uq1evw.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですか？",
+      "pt": "«Ii desu ka?» Entendeu?"
+    },
+    {
+      "id": "ren-15okck7",
+      "file": "ren-15okck7.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "夜？いいえ、朝です。",
+      "pt": "«Yoru? Iie, asa desu.» À noite? Não, de manhã."
+    },
+    {
+      "id": "ren-ltpmlt",
+      "file": "ren-ltpmlt.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたの朝、9時です。",
+      "pt": "«Ashita no asa, ku-ji desu.» Amanhã, às 9 da manhã."
+    },
+    {
+      "id": "ren-14j6oku",
+      "file": "ren-14j6oku.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時？いいえ、9時です。",
+      "pt": "«Shichi-ji? Iie, ku-ji desu.» Às 7? Não, às 9."
+    },
+    {
+      "id": "ren-15297uw",
+      "file": "ren-15297uw.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなは、ふたつです。",
+      "pt": "«Kanna wa, futatsu desu.» São duas plainas."
+    },
+    {
+      "id": "ren-exqmqv",
+      "file": "ren-exqmqv.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、9時です。",
+      "pt": "«Hai, ku-ji desu.» Isso, às 9."
+    },
+    {
+      "id": "ren-bnfj05",
+      "file": "ren-bnfj05.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんのリストも、あります。",
+      "pt": "«Haruto-san no risuto mo, arimasu.» Tem também a lista do Haruto."
+    },
+    {
+      "id": "risuto-1q6prb1",
+      "file": "risuto-1q6prb1.mp3",
+      "voice": "risuto",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんな：ふたつ　紙：三枚",
+      "pt": "«Kanna: futatsu. Kami: san-mai.»"
+    },
+    {
+      "id": "ren-1q3wbft",
+      "file": "ren-1q3wbft.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はこに、かんなふたつと紙二枚。",
+      "pt": "«Hako ni, kanna futatsu to kami ni-mai.» Na caixa: duas plainas e duas folhas de papel."
+    },
+    {
+      "id": "ren-7etgl8",
+      "file": "ren-7etgl8.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "これで、ぜんぶですか？",
+      "pt": "«Kore de, zenbu desu ka?» Está tudo aí?"
+    },
+    {
+      "id": "ren-tdulg9",
+      "file": "ren-tdulg9.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうですか？リストは、紙三枚ですね。",
+      "pt": "«Sō desu ka? Risuto wa, kami san-mai desu ne.» Será? A lista diz três folhas de papel."
+    },
+    {
+      "id": "ren-157kjqf",
+      "file": "ren-157kjqf.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はこの紙は、二枚です。",
+      "pt": "«Hako no kami wa, ni-mai desu.» Na caixa há só duas folhas."
+    },
+    {
+      "id": "ren-1maviyx",
+      "file": "ren-1maviyx.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなは、ふたつありますよ。",
+      "pt": "«Kanna wa, futatsu arimasu yo.» As plainas estão aí, as duas."
+    },
+    {
+      "id": "ren-1uw7x4n",
+      "file": "ren-1uw7x4n.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "紙は？リストを見てください。",
+      "pt": "«Kami wa? Risuto o mite kudasai.» E o papel? Olhe a lista."
+    },
+    {
+      "id": "ren-sqoe74",
+      "file": "ren-sqoe74.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、すみません！もう一枚。",
+      "pt": "«A, sumimasen! Mō ichi-mai.» Ah, desculpe! Mais uma folha."
+    },
+    {
+      "id": "risuto-uvec5k",
+      "file": "risuto-uvec5k.mp3",
+      "voice": "risuto",
+      "scene": "A1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺へ：1時半",
+      "pt": "«Otera e: ichi-ji han.»"
+    },
+    {
+      "id": "ren-1x7tjoi",
+      "file": "ren-1x7tjoi.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日のそうじにも、使いますね。",
+      "pt": "«Nichiyōbi no sōji ni mo, tsukaimasu ne.» Vão usar na limpeza de domingo também, né?"
+    },
+    {
+      "id": "ren-1io0sgb",
+      "file": "ren-1io0sgb.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺は、何時ですか？",
+      "pt": "«Otera wa, nan-ji desu ka?» A que horas é para ir ao templo?"
+    },
+    {
+      "id": "ren-1yw4khi",
+      "file": "ren-1yw4khi.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "1時？リストは、1時半ですよ。",
+      "pt": "«Ichi-ji? Risuto wa, ichi-ji han desu yo.» À uma? A lista diz 13h30."
+    },
+    {
+      "id": "ren-1m559ug",
+      "file": "ren-1m559ug.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時半？いいえ、1時半です。",
+      "pt": "«Shichi-ji han? Iie, ichi-ji han desu.» Sete e meia? Não, uma e meia."
+    },
+    {
+      "id": "ren-1c4mz17",
+      "file": "ren-1c4mz17.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい。はるとさんに、よろしく！",
+      "pt": "«Hai. Haruto-san ni, yoroshiku!» Isso. Mande um abraço ao Haruto!"
+    },
+    {
       "id": "aoi-14x4py3",
       "file": "aoi-14x4py3.mp3",
       "voice": "aoi",
@@ -34091,6 +34691,566 @@
       "pt": "Não, não é espaçosa. Mas é uma casa de madeira."
     },
     {
+      "id": "kosei-3tygoc",
+      "file": "kosei-3tygoc.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おはようございます。お寺の朝は、はやいですよ。",
+      "pt": "A manhã no templo começa cedo!"
+    },
+    {
+      "id": "kosei-16kt1ji",
+      "file": "kosei-16kt1ji.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしはいつも、5時に起きます。",
+      "pt": "Eu acordo às 5 horas."
+    },
+    {
+      "id": "kosei-imosh7",
+      "file": "kosei-imosh7.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "夜は9時ごろに寝ます。はやいでしょう？",
+      "pt": "À noite, durmo lá pelas 9."
+    },
+    {
+      "id": "kosei-yhccih",
+      "file": "kosei-yhccih.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんのかんな、ありがとう。",
+      "pt": "Obrigado pela plaina (do Haruto)!"
+    },
+    {
+      "id": "kosei-w3xule",
+      "file": "kosei-w3xule.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、何時に起きますか？",
+      "pt": "A que horas você acorda?"
+    },
+    {
+      "id": "kosei-1urbdxm",
+      "file": "kosei-1urbdxm.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日は曜日ですね。何時に起きますか？",
+      "pt": "Isso é dia da semana. Que horas?"
+    },
+    {
+      "id": "kosei-1l53amv",
+      "file": "kosei-1l53amv.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは、5時に起きます。あなたは？",
+      "pt": "Eu acordo às 5. E você?"
+    },
+    {
+      "id": "kosei-bvprbu",
+      "file": "kosei-bvprbu.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうですか。わたしは5時です！",
+      "pt": "Ah, é? Eu acordo às 5!"
+    },
+    {
+      "id": "kosei-rr1ozs",
+      "file": "kosei-rr1ozs.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんど、いっしょにお寺のそうじをしませんか？",
+      "pt": "Quer limpar o templo comigo (um dia desses)?"
+    },
+    {
+      "id": "kosei-zfzph6",
+      "file": "kosei-zfzph6.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうじは、朝6時から7時までです。",
+      "pt": "A limpeza é das 6 às 7."
+    },
+    {
+      "id": "kosei-19hnvot",
+      "file": "kosei-19hnvot.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時からは、みんなで朝ごはんです。",
+      "pt": "Às 7 é o café da manhã."
+    },
+    {
+      "id": "kosei-1tnnm9r",
+      "file": "kosei-1tnnm9r.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、何時に来ますか？",
+      "pt": "A que horas você vem?"
+    },
+    {
+      "id": "kosei-1298uh7",
+      "file": "kosei-1298uh7.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時は、もう朝ごはんですよ！",
+      "pt": "Às 7 já é o café!"
+    },
+    {
+      "id": "kosei-jcqm5i",
+      "file": "kosei-jcqm5i.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうじは6時から7時まで。6時に来てください。",
+      "pt": "A limpeza é das 6 às 7. Venha às 6."
+    },
+    {
+      "id": "kosei-x8ki2k",
+      "file": "kosei-x8ki2k.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "9時？そうじは7時までですよ。",
+      "pt": "Às 9? A limpeza vai só até as 7."
+    },
+    {
+      "id": "kosei-1duw80c",
+      "file": "kosei-1duw80c.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、6時から7時までです。",
+      "pt": "Isso, das 6 às 7!"
+    },
+    {
+      "id": "kosei-fnkmtj",
+      "file": "kosei-fnkmtj.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "これは、そうじのよていです。見てください。",
+      "pt": "Este é o quadro da limpeza."
+    },
+    {
+      "id": "keiji-1fdn1te",
+      "file": "keiji-1fdn1te.mp3",
+      "voice": "keiji",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "月曜日：メイ　水曜日：はると　金曜日：たなか",
+      "pt": "Segunda: Mei. Quarta: Haruto. Sexta: Tanaka."
+    },
+    {
+      "id": "keiji-r4bese",
+      "file": "keiji-r4bese.mp3",
+      "voice": "keiji",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "土曜日：メイ　日曜日：――",
+      "pt": "Sábado: Mei. Domingo: ninguém."
+    },
+    {
+      "id": "kosei-ratce5",
+      "file": "kosei-ratce5.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だれもいない日がいいです。何曜日がいいですか？",
+      "pt": "Que dia da semana é bom para você?"
+    },
+    {
+      "id": "kosei-1qt5if9",
+      "file": "kosei-1qt5if9.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "月曜日は、メイさんがいます。",
+      "pt": "Segunda é a Mei."
+    },
+    {
+      "id": "kosei-1uukfr7",
+      "file": "kosei-1uukfr7.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だれもいない曜日は？",
+      "pt": "Olhe o quadro: que dia está sem ninguém?"
+    },
+    {
+      "id": "kosei-145yo72",
+      "file": "kosei-145yo72.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "水曜日は、はるとさんがいます。",
+      "pt": "Quarta é o Haruto."
+    },
+    {
+      "id": "kosei-1b8rp2r",
+      "file": "kosei-1b8rp2r.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日ですね。ありがとうございます！",
+      "pt": "Domingo, então! Obrigado."
+    },
+    {
+      "id": "kosei-11z1yi5",
+      "file": "kosei-11z1yi5.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日の朝6時から、おねがいします。",
+      "pt": "Domingo, a partir das 6 da manhã."
+    },
+    {
+      "id": "kosei-1w7ebxe",
+      "file": "kosei-1w7ebxe.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "土曜日の夜は、何時に寝ますか？",
+      "pt": "No sábado, a que horas você dorme?"
+    },
+    {
+      "id": "kosei-g3wje8",
+      "file": "kosei-g3wje8.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何時ごろですか？",
+      "pt": "Que horas?"
+    },
+    {
+      "id": "kosei-ls1w8a",
+      "file": "kosei-ls1w8a.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは、9時ごろに寝ます。",
+      "pt": "Eu durmo às 9."
+    },
+    {
+      "id": "kosei-nv12ok",
+      "file": "kosei-nv12ok.mp3",
+      "voice": "kosei",
+      "scene": "A2 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね。では、日曜日の6時に！",
+      "pt": "Ótimo. Até domingo, às 6!"
+    },
+    {
+      "id": "ren-tif076",
+      "file": "ren-tif076.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！はるとさんから、あなたにメモがあります。",
+      "pt": "Bem-vindo! Tem um bilhete do Haruto para você."
+    },
+    {
+      "id": "memo-tnmtlu",
+      "file": "memo-tnmtlu.mp3",
+      "voice": "memo",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この店で、かんなをふたつかりてください。",
+      "pt": "Pegue duas plainas emprestadas (nesta loja)."
+    },
+    {
+      "id": "memo-1eu0sl2",
+      "file": "memo-1eu0sl2.mp3",
+      "voice": "memo",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そして、お寺に持ってきてください。",
+      "pt": "Depois, traga ao templo. (Haruto)"
+    },
+    {
+      "id": "ren-xurxxj",
+      "file": "ren-xurxxj.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "メモには、何がいると書いてありますか？",
+      "pt": "Do que você precisa (segundo o bilhete)?"
+    },
+    {
+      "id": "ren-1qwf8da",
+      "file": "ren-1qwf8da.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "くぎ？はるとさんは、くぎを使いませんよ。",
+      "pt": "Pregos? O bilhete fala de plaina (o Haruto não usa prego)."
+    },
+    {
+      "id": "ren-13cuea1",
+      "file": "ren-13cuea1.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もういちど、メモを見てください。",
+      "pt": "Olhe o bilhete de novo."
+    },
+    {
+      "id": "ren-omy2s0",
+      "file": "ren-omy2s0.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃは、むこうのたなかさんの店ですよ。",
+      "pt": "Chá é na loja da Tanaka, ali em frente!"
+    },
+    {
+      "id": "ren-1q6vtxs",
+      "file": "ren-1q6vtxs.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ここは道具の店です。メモを見てください。",
+      "pt": "Olhe o bilhete."
+    },
+    {
+      "id": "ren-10uxh6z",
+      "file": "ren-10uxh6z.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなですね。はい、いいですよ。",
+      "pt": "Plaina, certo. Pode, sim."
+    },
+    {
+      "id": "ren-sk31vi",
+      "file": "ren-sk31vi.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、どうぞ。大事に使ってください。",
+      "pt": "Aqui está. (Use com cuidado.)"
+    },
+    {
+      "id": "ren-1dimwqe",
+      "file": "ren-1dimwqe.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたの朝9時に、かえしてください。",
+      "pt": "Devolva amanhã às 9 da manhã."
+    },
+    {
+      "id": "ren-4l7wqv",
+      "file": "ren-4l7wqv.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お店は、朝9時からです。",
+      "pt": "Às 9 da manhã (a loja abre às 9)."
+    },
+    {
+      "id": "ren-i98f8",
+      "file": "ren-i98f8.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わかりましたか？",
+      "pt": "Entendeu?"
+    },
+    {
+      "id": "ren-19omuxz",
+      "file": "ren-19omuxz.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "夜はしまっています。朝ですよ。",
+      "pt": "À noite? Não, de manhã."
+    },
+    {
+      "id": "ren-7yc6o3",
+      "file": "ren-7yc6o3.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時じゃありません。9時です。",
+      "pt": "Às 7? Não, às 9."
+    },
+    {
+      "id": "ren-1strjs4",
+      "file": "ren-1strjs4.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "朝9時に、かえしてください。",
+      "pt": "Amanhã, às 9 da manhã."
+    },
+    {
+      "id": "ren-5z8pfq",
+      "file": "ren-5z8pfq.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなはふたつです。メモのとおりです。",
+      "pt": "São duas plainas."
+    },
+    {
+      "id": "ren-12xg26q",
+      "file": "ren-12xg26q.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、そうです。9時です。",
+      "pt": "Isso, às 9."
+    },
+    {
+      "id": "ren-1yra681",
+      "file": "ren-1yra681.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんのリストもあります。見てください。",
+      "pt": "Tem também a lista do Haruto."
+    },
+    {
+      "id": "ren-1xs9pdu",
+      "file": "ren-1xs9pdu.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はこの中は、かんなふたつと紙二枚です。",
+      "pt": "Na caixa: duas plainas e duas folhas de papel."
+    },
+    {
+      "id": "ren-1ddi9qk",
+      "file": "ren-1ddi9qk.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ？リストは紙が三枚ですね。",
+      "pt": "Será? A lista diz três folhas de papel."
+    },
+    {
+      "id": "ren-rltgb3",
+      "file": "ren-rltgb3.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなはふたつ、ありますよ。",
+      "pt": "As plainas estão aí, as duas."
+    },
+    {
+      "id": "ren-15o8bjj",
+      "file": "ren-15o8bjj.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、すみません！はい、もう一枚どうぞ。",
+      "pt": "Ah, desculpe! Mais uma folha."
+    },
+    {
+      "id": "ren-12dthhx",
+      "file": "ren-12dthhx.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺には、何時に行きますか？",
+      "pt": "A que horas é para ir ao templo?"
+    },
+    {
+      "id": "ren-1q6zrv",
+      "file": "ren-1q6zrv.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "1時じゃなくて、1時半ですよ。",
+      "pt": "À uma? A lista diz 13h30."
+    },
+    {
+      "id": "ren-1em2e4b",
+      "file": "ren-1em2e4b.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時半じゃありません。1時半です。",
+      "pt": "Sete e meia? Não, uma e meia."
+    },
+    {
+      "id": "ren-107t99v",
+      "file": "ren-107t99v.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうです。はるとさんに、よろしく！",
+      "pt": "Isso. Mande um abraço ao Haruto!"
+    },
+    {
       "id": "aoi-7xucwq",
       "file": "aoi-7xucwq.mp3",
       "voice": "aoi",
@@ -36349,6 +37509,636 @@
       "lang": "ja",
       "de": "いいえ、あまり広くないです。でも、古い木の家で、とても静かですよ。",
       "pt": "Não, não é espaçosa. Mas é uma casa de madeira."
+    },
+    {
+      "id": "kosei-1unwr",
+      "file": "kosei-1unwr.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おはようございます。お寺の朝は、とてもはやいんですよ。",
+      "pt": "A manhã no templo começa cedo!"
+    },
+    {
+      "id": "kosei-53mimu",
+      "file": "kosei-53mimu.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしはいつも5時に起きて、すぐにお寺に行きます。",
+      "pt": "Eu acordo às 5 horas."
+    },
+    {
+      "id": "kosei-1aui4j4",
+      "file": "kosei-1aui4j4.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だから夜は、9時ごろにはもう寝ます。",
+      "pt": "À noite, durmo lá pelas 9."
+    },
+    {
+      "id": "kosei-1k2gt07",
+      "file": "kosei-1k2gt07.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんのかんなを持ってきてくれて、ありがとう。",
+      "pt": "Obrigado pela plaina (do Haruto)!"
+    },
+    {
+      "id": "kosei-112a87y",
+      "file": "kosei-112a87y.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、ふだん何時に起きますか？",
+      "pt": "A que horas você acorda?"
+    },
+    {
+      "id": "kosei-hvevca",
+      "file": "kosei-hvevca.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "それは曜日ですね。わたしが聞いたのは、起きる時間ですよ。",
+      "pt": "Isso é dia da semana. Que horas?"
+    },
+    {
+      "id": "kosei-wv58fa",
+      "file": "kosei-wv58fa.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "たとえば、わたしは5時に起きます。あなたは何時に起きますか？",
+      "pt": "Eu acordo às 5. E você?"
+    },
+    {
+      "id": "kosei-1ub55bm",
+      "file": "kosei-1ub55bm.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうですか。わたしは5時に起きます。はやいでしょう？",
+      "pt": "Ah, é? Eu acordo às 5!"
+    },
+    {
+      "id": "kosei-gowwpy",
+      "file": "kosei-gowwpy.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "よかったら、こんどいっしょにお寺のそうじをしませんか？",
+      "pt": "Quer limpar o templo comigo (um dia desses)?"
+    },
+    {
+      "id": "kosei-1b76aq7",
+      "file": "kosei-1b76aq7.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうじは朝6時から7時まで、1時間だけです。",
+      "pt": "A limpeza é das 6 às 7."
+    },
+    {
+      "id": "kosei-1g09ago",
+      "file": "kosei-1g09ago.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そのあと7時から、みんなで朝ごはんを食べます。",
+      "pt": "Às 7 é o café da manhã."
+    },
+    {
+      "id": "kosei-1oxzpx",
+      "file": "kosei-1oxzpx.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "では、あなたは何時に来ますか？",
+      "pt": "A que horas você vem?"
+    },
+    {
+      "id": "kosei-z0sfy3",
+      "file": "kosei-z0sfy3.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時には、もう朝ごはんの時間なんです。",
+      "pt": "Às 7 já é o café!"
+    },
+    {
+      "id": "kosei-1udwrgx",
+      "file": "kosei-1udwrgx.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうじは6時から7時まで。だから、6時に来てください。",
+      "pt": "A limpeza é das 6 às 7. Venha às 6."
+    },
+    {
+      "id": "kosei-bp8opu",
+      "file": "kosei-bp8opu.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "9時だと、そうじはもう終わっています。7時までなんです。",
+      "pt": "Às 9? A limpeza vai só até as 7."
+    },
+    {
+      "id": "kosei-3q6i6q",
+      "file": "kosei-3q6i6q.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうじは6時からですよ。",
+      "pt": "A limpeza começa às 6."
+    },
+    {
+      "id": "kosei-1lwn0nf",
+      "file": "kosei-1lwn0nf.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_agenda",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、6時から7時まで、よろしくおねがいします。",
+      "pt": "Isso, das 6 às 7!"
+    },
+    {
+      "id": "kosei-11gy9ww",
+      "file": "kosei-11gy9ww.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "これがそうじのよていです。ちょっと見てください。",
+      "pt": "Este é o quadro da limpeza."
+    },
+    {
+      "id": "keiji-lhv7jd",
+      "file": "keiji-lhv7jd.mp3",
+      "voice": "keiji",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "月曜日・土曜日：メイ　水曜日：はると　金曜日：たなか",
+      "pt": "Segunda: Mei. Quarta: Haruto. Sexta: Tanaka."
+    },
+    {
+      "id": "keiji-c3oo21",
+      "file": "keiji-c3oo21.mp3",
+      "voice": "keiji",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日：――（6時〜7時）",
+      "pt": "Sábado: Mei. Domingo: ninguém."
+    },
+    {
+      "id": "kosei-lwqb5t",
+      "file": "kosei-lwqb5t.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だれもいない日に入ってもらえると助かります。何曜日がいいですか？",
+      "pt": "Que dia da semana é bom para você?"
+    },
+    {
+      "id": "kosei-1qmxdyo",
+      "file": "kosei-1qmxdyo.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "月曜日はメイさんが入っています。",
+      "pt": "Segunda é a Mei."
+    },
+    {
+      "id": "kosei-cxuncj",
+      "file": "kosei-cxuncj.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "よていを見て、だれもいない曜日をさがしてください。",
+      "pt": "Olhe o quadro: que dia está sem ninguém?"
+    },
+    {
+      "id": "kosei-x79jzb",
+      "file": "kosei-x79jzb.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "水曜日ははるとさんが入っています。",
+      "pt": "Quarta é o Haruto."
+    },
+    {
+      "id": "kosei-1sps2op",
+      "file": "kosei-1sps2op.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_quadro",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "では日曜日におねがいします。とても助かります。",
+      "pt": "Domingo, então! Obrigado."
+    },
+    {
+      "id": "kosei-q2qapm",
+      "file": "kosei-q2qapm.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日の朝6時からです。だから、はやく寝てくださいね。",
+      "pt": "Domingo, a partir das 6 da manhã."
+    },
+    {
+      "id": "kosei-1ix25rt",
+      "file": "kosei-1ix25rt.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "土曜日の夜は、何時ごろに寝ますか？",
+      "pt": "No sábado, a que horas você dorme?"
+    },
+    {
+      "id": "kosei-ztpu4q",
+      "file": "kosei-ztpu4q.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いえ、時間を聞いているんです。何時ごろですか？",
+      "pt": "Que horas?"
+    },
+    {
+      "id": "kosei-smatrh",
+      "file": "kosei-smatrh.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしはいつも9時ごろに寝ます。",
+      "pt": "Eu durmo às 9."
+    },
+    {
+      "id": "kosei-1vc80tj",
+      "file": "kosei-1vc80tj.mp3",
+      "voice": "kosei",
+      "scene": "B1 kosei_neru",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね。では日曜日の6時に、門の前で会いましょう。",
+      "pt": "Ótimo. Até domingo, às 6!"
+    },
+    {
+      "id": "ren-awlb23",
+      "file": "ren-awlb23.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい。ちょうどよかった、はるとさんからあなたにメモがあります。",
+      "pt": "Bem-vindo! Tem um bilhete do Haruto para você."
+    },
+    {
+      "id": "memo-3t6ux6",
+      "file": "memo-3t6ux6.mp3",
+      "voice": "memo",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この店でかんなをふたつかりて、お寺に持ってきてください。",
+      "pt": "Pegue duas plainas emprestadas (nesta loja)."
+    },
+    {
+      "id": "memo-bybt6r",
+      "file": "memo-bybt6r.mp3",
+      "voice": "memo",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日曜日のそうじにも使います。はると",
+      "pt": "Depois, traga ao templo. (Haruto)"
+    },
+    {
+      "id": "ren-19i2hqc",
+      "file": "ren-19i2hqc.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "それで、メモには何をかりると書いてありますか？",
+      "pt": "Do que você precisa (segundo o bilhete)?"
+    },
+    {
+      "id": "ren-rdpfa9",
+      "file": "ren-rdpfa9.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "くぎ？はるとさんの仕事に、くぎは使いませんよ。",
+      "pt": "Pregos? O bilhete fala de plaina (o Haruto não usa prego)."
+    },
+    {
+      "id": "ren-dzylga",
+      "file": "ren-dzylga.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もういちど、メモを読んでみてください。",
+      "pt": "Olhe o bilhete de novo."
+    },
+    {
+      "id": "ren-420x94",
+      "file": "ren-420x94.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃなら、むこうのたなかさんの店ですよ。",
+      "pt": "Chá é na loja da Tanaka, ali em frente!"
+    },
+    {
+      "id": "ren-ayykj",
+      "file": "ren-ayykj.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ここは道具の店です。メモをよく見てください。",
+      "pt": "Olhe o bilhete."
+    },
+    {
+      "id": "ren-1o92lfw",
+      "file": "ren-1o92lfw.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_oi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなですね。はるとさんなら、もちろんいいですよ。",
+      "pt": "Plaina, certo. Pode, sim."
+    },
+    {
+      "id": "ren-1v8k884",
+      "file": "ren-1v8k884.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、どうぞ。よく切れるので、気をつけて使ってください。",
+      "pt": "Aqui está. (Use com cuidado.)"
+    },
+    {
+      "id": "ren-1yjrq06",
+      "file": "ren-1yjrq06.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたは店が朝9時にあきます。そのとき、かえしてください。",
+      "pt": "Devolva amanhã às 9 da manhã."
+    },
+    {
+      "id": "ren-m4ie3v",
+      "file": "ren-m4ie3v.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おそくなるときは、電話してください。",
+      "pt": "Se for atrasar, ligue."
+    },
+    {
+      "id": "ren-18udt9j",
+      "file": "ren-18udt9j.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いえ、夜は店がしまっています。朝ですよ。",
+      "pt": "À noite? Não, de manhã."
+    },
+    {
+      "id": "ren-11r7wqn",
+      "file": "ren-11r7wqn.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたの朝9時に、かえしてくださいね。",
+      "pt": "Amanhã, às 9 da manhã."
+    },
+    {
+      "id": "ren-9emgvj",
+      "file": "ren-9emgvj.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時じゃなくて、9時です。",
+      "pt": "Às 7? Não, às 9."
+    },
+    {
+      "id": "ren-17r19s1",
+      "file": "ren-17r19s1.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "朝9時に、かえしてくださいね。",
+      "pt": "Amanhã, às 9 da manhã."
+    },
+    {
+      "id": "ren-amsp26",
+      "file": "ren-amsp26.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなはふたつ。メモのとおりですよ。",
+      "pt": "São duas plainas."
+    },
+    {
+      "id": "ren-dg74mr",
+      "file": "ren-dg74mr.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたの朝9時に、ここにかえしてください。",
+      "pt": "Amanhã, às 9 da manhã."
+    },
+    {
+      "id": "ren-6k7vt5",
+      "file": "ren-6k7vt5.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_kazu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、そのとおりです。",
+      "pt": "Isso, às 9."
+    },
+    {
+      "id": "ren-1w3dh3",
+      "file": "ren-1w3dh3.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんのリストもあるので、いっしょに見てください。",
+      "pt": "Tem também a lista do Haruto."
+    },
+    {
+      "id": "ren-1fecn1d",
+      "file": "ren-1fecn1d.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はこの中は、かんなふたつと、紙が二枚です。",
+      "pt": "Na caixa: duas plainas e duas folhas de papel."
+    },
+    {
+      "id": "ren-16ttiuc",
+      "file": "ren-16ttiuc.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "リストとくらべて、これでぜんぶですか？",
+      "pt": "Está tudo aí?"
+    },
+    {
+      "id": "ren-1d1d224",
+      "file": "ren-1d1d224.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ、リストでは紙は三枚ですね。",
+      "pt": "Será? A lista diz três folhas de papel."
+    },
+    {
+      "id": "ren-1b7e2s8",
+      "file": "ren-1b7e2s8.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はこには二枚しかありません。",
+      "pt": "Na caixa há só duas folhas."
+    },
+    {
+      "id": "ren-gcq7w7",
+      "file": "ren-gcq7w7.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんなはちゃんとふたつありますよ。",
+      "pt": "As plainas estão aí, as duas."
+    },
+    {
+      "id": "ren-s187",
+      "file": "ren-s187.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "紙はどうですか？リストを見てください。",
+      "pt": "E o papel? Olhe a lista."
+    },
+    {
+      "id": "ren-1tmsmf6",
+      "file": "ren-1tmsmf6.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_lista",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、すみません、気がつきませんでした。もう一枚どうぞ。",
+      "pt": "Ah, desculpe! Mais uma folha."
+    },
+    {
+      "id": "risuto-1q49y2l",
+      "file": "risuto-1q49y2l.mp3",
+      "voice": "risuto",
+      "scene": "B1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺へ：1時半（門の前で）",
+      "pt": "Ao templo: 13h30."
+    },
+    {
+      "id": "ren-1j4qepk",
+      "file": "ren-1j4qepk.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お坊さんと、日曜日のそうじをするんですね。",
+      "pt": "Vão usar na limpeza de domingo também, né?"
+    },
+    {
+      "id": "ren-1lscsjv",
+      "file": "ren-1lscsjv.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "リストでは、お寺には何時に行けばいいですか？",
+      "pt": "A que horas é para ir ao templo?"
+    },
+    {
+      "id": "ren-b5bkgz",
+      "file": "ren-b5bkgz.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "リストには1時半と書いてありますよ。",
+      "pt": "À uma? A lista diz 13h30."
+    },
+    {
+      "id": "ren-3astnx",
+      "file": "ren-3astnx.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "7時半じゃなくて、1時半ですよ。",
+      "pt": "Sete e meia? Não, uma e meia."
+    },
+    {
+      "id": "ren-149psg8",
+      "file": "ren-149psg8.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_fim",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうです。はるとさんによろしく伝えてください。",
+      "pt": "Isso. Mande um abraço ao Haruto!"
     },
     {
       "id": "aoi-1k1y20d",
