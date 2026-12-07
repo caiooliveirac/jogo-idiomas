@@ -92,7 +92,7 @@ function cenas(n: Level): Dialog {
         producoes: por(
           ['师傅，去鼓楼。', '师傅，我去鼓楼。', '师傅，去鼓楼，谢谢。'],
           ['师傅，去鼓楼。', '师傅，我去鼓楼，谢谢。', '师傅，去鼓楼。今天很冷。'],
-          ['师傅，去鼓楼。', '师傅，我去鼓楼。', '师傅，去鼓楼。今天很冷，我想去看钟楼。'],
+          ['师傅，去鼓楼。', '师傅，我去鼓楼。', '师傅，去鼓楼。今天很冷，我想去看钟楼。', '师傅，去鼓楼，谢谢。'],
         ),
         set: ['zhonglou:liushifu'], reward: { xp: 10, friend: 'Liú Shīfu', stat: { cultura: 1 } }, rewardOnce: 'zhonglou:liushifu:xp', effect: 'fechar',
         reply: [diz('liushifu', {
@@ -263,9 +263,9 @@ function cenas(n: Level): Dialog {
         de: por('我周末喜欢打鼓。', '我周末喜欢打鼓，你教我！', '我周末喜欢打鼓。我七点起床，坐地铁来打鼓！'),
         pt: por('«Wǒ zhōumò xǐhuan dǎ gǔ.» Eu gosto de tocar tambor no fim de semana.', 'Eu gosto de tocar tambor no fim de semana; me ensina!', 'Eu gosto de tocar tambor no fim de semana. Levanto às sete e venho de metrô tocar tambor!'), ok: true,
         producoes: por(
-          ['我周末喜欢打鼓。', '我喜欢打鼓，周末也打鼓。', '我周末打鼓，每天七点起床。'],
-          ['我周末喜欢打鼓。', '我喜欢打鼓，周末你教我。', '我周末喜欢打鼓，也喜欢听鼓。'],
-          ['我周末喜欢打鼓。', '我周末喜欢打鼓，你每天早上教我！', '我喜欢打鼓。我七点起床，坐地铁来打鼓！'],
+          ['我周末喜欢打鼓。', '我喜欢打鼓，周末也打鼓。', '我周末打鼓，每天七点起床。', '我喜欢周末打鼓。'],
+          ['我周末喜欢打鼓。', '我喜欢打鼓，周末你教我。', '我周末喜欢打鼓，也喜欢听鼓。', '我喜欢周末打鼓。'],
+          ['我周末喜欢打鼓。', '我周末喜欢打鼓，你每天早上教我！', '我喜欢打鼓。我七点起床，坐地铁来打鼓！', '我喜欢周末打鼓。'],
         ),
         set: ['zhonglou:aqiang'], reward: { xp: 20, friend: 'Ā Qiáng', stat: { cultura: 1 } }, rewardOnce: 'zhonglou:aqiang:xp', effect: 'fechar',
         reply: [diz('aqiang', {
