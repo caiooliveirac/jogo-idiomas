@@ -19,7 +19,7 @@ def escreve(peca, sufixo, texto, refs):
 for p in rua['pecas']:
     if p['tipo'] not in REF_ESTILO: continue
     tr = '; '.join(p.get('tracos', []))
-    fotos = [f"arte/cidades/{cidade}/refs/{p['id']}/{x['img']}" for x in json.loads((base / 'refs' / p['id'] / 'escolha.json').read_text())] if (base / 'refs' / p['id'] / 'escolha.json').exists() else []
+    fotos = [f"arte/cidades/{cidade}/refs/{p['id']}/{x['img']}" for x in json.loads((base / 'refs' / p['id'] / 'escolha.json').read_text())] if (base / 'refs' / p['id'] / 'escolha.json').exists() else p.get('fotos', [])
     estilo = REF_ESTILO[p['tipo']]
     if p['tipo'] in ('marco', 'loja'):
         ident = (f"The building is the real {p['nome']} ({rua['rua']['nome']}), shown in the attached photos. Keep its real proportions, asymmetries, materials and roof profile. "
