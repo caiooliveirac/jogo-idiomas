@@ -96,4 +96,13 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
     expect(s.get('ja.can.aceitar-bebida')).toContain('kyoto/tanaka_oi')
     expect(s.get('ja.can.falar-do-trabalho')).toContain('kyoto/morador:haruto')
   })
+  it('Freiburg: cenas e moradores servem compras, placas, profissões, tratamento du/Sie e prova de elo', () => {
+    const s = servidoPor(world.cities.freiburg!.content)
+    expect(s.get('de.can.fazer-compras-de-alimentos')).toEqual(expect.arrayContaining(['freiburg/hug_oi', 'freiburg/hug_tuete', 'freiburg/yilmaz_oi', 'freiburg/hug_prova', 'freiburg/morador:hug']))
+    expect(s.get('de.can.falar-de-trabalho-e-profissao')).toEqual(expect.arrayContaining(['freiburg/joris_oi', 'freiburg/sommer_oi', 'freiburg/morador:joris']))
+    expect(s.get('de.can.ler-avisos-e-placas-locais')).toEqual(expect.arrayContaining(['freiburg/kroko_schild', 'freiburg/lenz_oi', 'freiburg/morador:jonas']))
+    expect(s.get('de.can.tratar-por-du-ou-sie')).toEqual(expect.arrayContaining(['freiburg/hug_du', 'freiburg/morador:hug']))
+    expect(s.get('de.can.falar-do-tempo-e-clima')).toEqual(expect.arrayContaining(['freiburg/meier_dia', 'freiburg/seidel_qui', 'freiburg/morador:meier']))
+    expect(s.get('de.can.falar-de-arte-e-imagens')).toEqual(expect.arrayContaining(['freiburg/jonas_mosaik', 'freiburg/mosaik_schluessel', 'freiburg/mosaik_buch', 'freiburg/mosaik_traube']))
+  })
 })

@@ -18,6 +18,7 @@ O que o jogo se compromete a ensinar em cada cidade, com fonte, edição e seç�
 - **Versão** sobe (`ja-2026.12.2`) a cada mudança de dados.
 
 ## Leitura rápida da matriz (07/12/2026)
+- **Freiburg** declara norte curricular em todas as 76 cenas e 16 moradores (`NORTE_COBRADO`), ligando 102 itens distintos às 24 lições do Netzwerk neu A1–A2 e ao bloco local (`jogo-freiburg`). Por texto, cobre 72 dos 77 itens do A1 (68 ouve e diz, 4 só ouve, 5 sem forma), 44 dos 49 do A2 (36 ouve e diz, 8 só ouve, 5 em falta) e os 4 de `jogo-freiburg`; as 7 referências oficiais do Goethe-Institut (`de.hab.*` e `de.voc.wortliste-*`) ficam fora do chat.
 - **Kyoto** cobre por texto ~45 dos 177 itens do Irodori A1, quase todos das lições 1–8 (cumprimentar, apresentar-se, pedir, ここ/そこ/あそこ). Faltam lições 9–18 inteiras (horas, transporte, compras, preços, passado, planos) e todo o A2. As 4 habilidades de prova/viagem (`ja.hab.*`) ficam fora do chat.
 - **Xi'an e Cairo** não existem ainda: todo item está em "falta". O currículo já diz por onde começar (pronúncia e tons; Bishweesh módulos 1–2 e Alif Baa unidades 1–4).
 - **Sem forma**: itens que o texto não mede (escrever crachá, preencher ficha, ler placa real, escuta sem legenda). Vão para o painel de preparação, não para o chat.
