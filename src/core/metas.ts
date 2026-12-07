@@ -2,6 +2,7 @@
 // ruas, céu/luz/chão próprios, moradores e missões. `medir` conta o que JÁ está no jogo; `fila` transforma só o
 // que falta em itens com id determinístico (cidade-eixo-alvo), que a fila do Mission abre uma única vez.
 // Bateu a meta → o item some → ninguém cria mais nada daquele eixo. Sem DOM, sem rede (T-06).
+import { casario } from './casario.ts'
 import type { MapData } from './map.ts'
 import type { CityContent } from './types.ts'
 
@@ -14,7 +15,7 @@ export const EIXOS: Record<Eixo, { nome: string; executor: Executor; lote: numbe
   ambiente: { nome: 'céu, luz e chão próprios', executor: 'mission', lote: 3, grupo: 'ambiente', como: '`MapData.ambiente` com `ceu`, `luz` e `chao` próprios da cidade, lidos por `render/ambiente.ts` (hoje o céu e a luz são os mesmos para todas). Chão: textura livre (ambientCG/Poly Haven, CC0) com procedência em `public/texturas/CREDITOS.md`. Teste que prove que duas cidades montam céu/luz diferentes.' },
   ruas: { nome: 'ruas nomeadas', executor: 'mission', lote: 1, grupo: 'mapa', como: '`MapData.ruas` (nome real, trecho de/até, largura) e o calçamento delas no render; rua nova abre caminho até um marco ou loja que já existe. Nome real da cidade (vault `arte/cidades/<cidade>/rua.json`).' },
   area: { nome: 'área caminhável (m²)', executor: 'mission', lote: 4000, grupo: 'mapa', como: 'Crescer `bounds` com quarteirões novos (casario do kit da cidade), em escala real contra o herói de 1,74 m.' },
-  fachadas: { nome: 'fachadas figurantes (casario com o kit da cidade)', executor: 'mission', lote: 8, grupo: 'mapa', como: 'Caixas `kind` casa/machiya SEM `modelo`, com `frente` para a rua, preenchidas pelo `kitCasas` da própria cidade (nunca o de outra). Cada ~7 m de frente conta uma fachada.' },
+  fachadas: { nome: 'fachadas figurantes (casario com o kit da cidade)', executor: 'mission', lote: 8, grupo: 'mapa', como: 'Caixas `kind: \'casa\'` sem `name` nem `modelo`, com `frente` para a rua, preenchidas pelo `kitCasas` da própria cidade (nunca o de outra). Conta cada vaga de `casario()` (core/casario.ts), a mesma que o render enche.' },
   npcs: { nome: 'moradores com corpo do elenco', executor: 'mission', lote: 3, grupo: 'gente', como: 'Morador novo da cidade com `modelo` do elenco (`src/content/elenco.ts`), ficha no vault e falas pela régua (skills `jogo-morador`, `jogo-aprender`, `jogo-curso`). Nunca boneco simples.' },
   conversa: { nome: 'moradores na conversa livre', executor: 'mission', lote: 3, grupo: 'gente', como: 'Ficha em `src/content/conversa/<cidade>.ts` para moradores que já existem (skill `jogo-motor-npc`).' },
   missoes: { nome: 'missões (fios do caderno)', executor: 'mission', lote: 2, grupo: 'gente', como: '`npm run novo -- <slug> --npc <id> --cidade <cidade>` e um fio em `CityContent.fios`; norte do currículo nas cenas. Ganchos com vários moradores, sem história linear.' },
@@ -30,20 +31,12 @@ export const META_PADRAO: Medida = {
   enfeites: 8, interiores: 3, npcs: 10, conversa: 6, missoes: 8,
 }
 
-const CASARIO = new Set(['casa', 'machiya', undefined])
-
 export function medir(map: MapData, content: CityContent, fichasConversa = 0): Medida & { nomes: Partial<Record<Eixo, string[]>> } {
-  const e = map.escala ?? 1
   const comModelo = map.boxes.filter(b => b.modelo && !b.parteDe)
   const marcos = [...new Set(comModelo.filter(b => b.kind !== 'barraca').map(b => b.modelo!.nome))]
   const barracas = [...new Set(comModelo.filter(b => b.kind === 'barraca').map(b => b.modelo!.nome))]
   const kit = [...new Set([...(map.kitCasas ?? []), ...map.boxes.flatMap(b => b.kit ?? [])])]
-  let fachadas = 0
-  for (const b of map.boxes) {
-    if (b.modelo || b.parteDe || !CASARIO.has(b.kind) || !(b.kit?.length || map.kitCasas?.length)) continue
-    const frente = b.frente === '+x' || b.frente === '-x' ? b.d : b.frente ? b.w : Math.max(b.w, b.d)
-    fachadas += Math.max(1, Math.round((frente * e) / 7))
-  }
+  const fachadas = casario(map).length // as mesmas vagas que o render enche (render/scene.ts)
   const ruas = map.ruas ?? []
   const amb = map.ambiente ?? {}
   const enfeites = [...(map.enfeites ?? []).map(x => x.nome), ...barracas, ...map.props.filter(p => p.modelo).map(p => p.modelo!.nome)]
@@ -51,7 +44,7 @@ export function medir(map: MapData, content: CityContent, fichasConversa = 0): M
   const fios = (content.fios ?? []).map(f => f.id)
   return {
     marcos: marcos.length, fachadas, kit: kit.length, ruas: ruas.length,
-    area: Math.round((map.bounds.maxX - map.bounds.minX) * (map.bounds.maxZ - map.bounds.minZ) * e * e),
+    area: Math.round((map.bounds.maxX - map.bounds.minX) * (map.bounds.maxZ - map.bounds.minZ)), // bounds já em metros de mundo
     ambiente: (['ceu', 'luz', 'chao'] as const).filter(k => amb[k]).length,
     enfeites: enfeites.length, interiores: map.interiors?.length ?? 0, npcs: npcs.length,
     conversa: fichasConversa, missoes: fios.length,
