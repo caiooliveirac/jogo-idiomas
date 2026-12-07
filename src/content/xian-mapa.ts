@@ -92,12 +92,35 @@ const QUARTEIROES_OESTE: Box[] = [
   { x: -67.75, z: -29, w: 3.2, d: 2.4, h: 2.6, color: TIJOLO, roof: TELHA, kind: 'quiosque', frente: '+z' },
 ]
 
+/**
+ * Quarteirões ao norte (lote xian-area-15000), anexados depois de todos os anteriores, sem mexer em nada:
+ * - costas com costas sobre as fileiras antigas de z −40 (红埠街 x −80…−32 e largo leste x 20…44), de frente
+ *   para a rua nova 莲湖路 (z −56…−48, 8 m), que corre de ponta a ponta e é fechada ao norte por uma fileira contínua;
+ * - a fileira D desce até a rua nova, e a continuação do 大皮院 (x 44…50, 6 m) liga o largo leste ao 莲湖路;
+ * - atrás da Torre (x −32…20) abre o 鼓楼北广场 (largo norte), que liga os largos oeste e leste à rua nova.
+ */
+const QUARTEIROES_NORTE: Box[] = [
+  // costas para o fecho norte do 红埠街, fachada para o 莲湖路
+  ...fileiraLO(-44, 8, '-z', trechos(-80, -32, 6), 1),
+  // costas para o fecho norte do largo leste
+  ...fileiraLO(-44, 8, '-z', trechos(20, 44, 6)),
+  // ponta norte da fileira D, de frente para a continuação do 大皮院
+  ...fileiraNS(54, 8, '-x', [[-44, 8]]),
+  // fecho norte do bairro: fileira contínua de frente para o 莲湖路 e o largo norte
+  ...fileiraLO(-60, 8, '+z', trechos(-80, 58, 6), 1),
+  // 牌坊 na boca norte do 大皮院 (6 m de vão, pilares rentes às paredes)
+  { x: 47, z: -46, w: 6, d: 0.6, h: 5.5, color: VERMELHO, name: '牌坊 · 大皮院北口', kind: 'paifang' },
+  // quiosques no largo norte da Torre
+  { x: -6, z: -50, w: 3.2, d: 2.4, h: 2.6, color: TIJOLO, roof: TELHA, kind: 'quiosque', frente: '+z' },
+  { x: 8, z: -50, w: 3.2, d: 2.4, h: 2.6, color: TIJOLO_CLARO, roof: TELHA, kind: 'quiosque', frente: '+z' },
+]
+
 /** Loja de paomo do Lǎo Mǎ: porta na face oeste, para a Beiyuanmen (vestíbulo = escala.porta.vestibulo). */
 export const LOJA_PAOMO: Box = { x: 8.5, z: 4.5, w: 8, d: 7, floors: 2, color: TIJOLO, roof: TELHA, name: '老马泡馍馆 · Loja de Paomo', entry: 'west', kind: 'loja-xian', modelo: { nome: 'xian-loja-paomo', giro: Math.PI } }
 
 export const xianMapa: MapData = {
   estilo: 'china',
-  bounds: { minX: -80, maxX: 58, minZ: -40, maxZ: 46 },
+  bounds: { minX: -80, maxX: 58, minZ: -64, maxZ: 46 },
   ground: '#beb9ac',
   // Casas-loja do motor visual (kit próprio de Xi'an: tijolo cinza, telha cinza, lanternas, letreiros em hanzi).
   kitCasas: ['xian-casa1', 'xian-casa2', 'xian-casa3', 'xian-casa4', 'xian-casa5', 'xian-casa6'],
@@ -116,6 +139,7 @@ export const xianMapa: MapData = {
     { x: -15.25, z: -12.5, w: 5.5, d: 5, floors: 1, color: TIJOLO_CLARO, roof: TELHA, kind: 'loja-xian', frente: '+z' },
     ...QUARTEIROES_NOVOS,
     ...QUARTEIROES_OESTE,
+    ...QUARTEIROES_NORTE,
   ],
   props: [
     { x: -3.6, z: 22, kind: 'banco' },
@@ -130,6 +154,10 @@ export const xianMapa: MapData = {
     { x: -29, z: -27, kind: 'arvore', r: 0.6 },
     { x: -20, z: -35, kind: 'banco' },
     { x: -26, z: -21, kind: 'banco' },
+    // largo norte da Torre do Tambor
+    { x: -24, z: -44, kind: 'arvore', r: 0.6 },
+    { x: 14, z: -44, kind: 'arvore', r: 0.6 },
+    { x: 1, z: -53, kind: 'banco' },
   ],
   water: [],
   branchOk: [],
@@ -155,6 +183,11 @@ export const xianMapa: MapData = {
     { text: '光明巷 · travessa Guangming', at: { x: -56.5, z: -7.5 } },
     { text: '红埠街 · Hongbujie', at: { x: -56, z: -29 } },
     { text: '站前街 · rua da Estação (oeste)', at: { x: -56, z: 33.5 } },
+    { text: '鼓楼北广场 · Largo Norte da Torre do Tambor', at: { x: -6, z: -45 } },
+    { text: '莲湖路 · Lianhulu', at: { x: -56, z: -52 } },
+    { text: '莲湖路 · Lianhulu (leste)', at: { x: 32, z: -52 } },
+    { text: '大皮院北口 · entrada norte de Dapiyuan', at: { x: 47, z: -43 } },
+    { text: '洒金桥 · Sajinqiao', at: { x: -76, z: -52 } },
   ],
   stations: [{ id: 'xian', at: { x: -3, z: 33 }, label: '西安站' }],
   interiors: xianInteriors,
