@@ -87,12 +87,12 @@ function dialogo(n: Level): Dialog {
           de: r(por(
             '今日、壁の案内を見てください！',
             '今日、お寺の壁に案内を出しました。見てください！',
-            '今日、今年のお寺の祭りの案内を出しました。今週の予定です。',
+            '今日、壁に案内を出しました。今週のイベントです。見てみてください。',
           )),
           pt: pt('Kyō, kabe no annai o mite kudasai!', por(
             'Hoje, dê uma olhada no aviso na parede!',
             'Hoje coloquei o aviso na parede do templo. Dê uma olhada!',
-            'Hoje coloquei o aviso do festival do templo deste ano. É a programação desta semana.',
+            'Hoje coloquei o aviso na parede. É o evento desta semana. Dê uma olhada.',
           )),
         },
         {
@@ -111,14 +111,14 @@ function dialogo(n: Level): Dialog {
         {
           who: 'sora',
           de: r(por(
-            '「日：5月8日 · 3時」',
-            '「日：今週 5月8日 · 午後3時」',
-            '「日：今週 5月8日 · 午後3時から」',
+            '「いつ：5月8日 · 3時」',
+            '「いつ：5月8日（今週）· 午後3時」',
+            '「いつ：5月8日（今週）· 午後3時から」',
           )),
-          pt: pt('“Hi: Gogatsu yōka · sanji”', por(
-            '“Data: 8 de maio · 3h”',
-            '“Data: esta semana, 8 de maio · 3h da tarde”',
-            '“Data: esta semana, 8 de maio · a partir das 3h da tarde”',
+          pt: pt('“Itsu: Gogatsu yōka · sanji”', por(
+            '“Quando: 8 de maio · 3h”',
+            '“Quando: 8 de maio (esta semana) · 3h da tarde”',
+            '“Quando: 8 de maio (esta semana) · a partir das 3h da tarde”',
           )),
         },
         {
@@ -150,8 +150,8 @@ function dialogo(n: Level): Dialog {
       ],
       choices: [
         {
-          de: 'こうぼうで今日あります。',
-          pt: pt('Kōbō de kyō arimasu.', 'É hoje na oficina.'),
+          de: '今日、こうぼうで祭りがあります。',
+          pt: pt('Kyō, kōbō de matsuri ga arimasu.', 'Hoje tem festival na oficina.'),
           ok: false,
           reply: [
             {
@@ -172,12 +172,12 @@ function dialogo(n: Level): Dialog {
               de: r(por(
                 '5月8日、お寺です。',
                 '5月8日、お寺で祭りがあります。',
-                '日も今日じゃなくて、今週の5月8日です。',
+                'それに、今日じゃなくて、今週の5月8日ですよ。',
               )),
               pt: pt('Gogatsu yōka, otera desu.', por(
                 'É dia 8 de maio, no templo.',
                 'Tem festival no templo no dia 8 de maio.',
-                'A data também não é hoje, é dia 8 de maio desta semana.',
+                'E não é hoje: é dia 8 de maio, esta semana.',
               )),
             },
           ],
@@ -222,6 +222,8 @@ function dialogo(n: Level): Dialog {
           ok: true,
           producoes: [
             '5月8日にお寺で祭りがあります。',
+            '5月8日、3時にお寺で祭りがあります。',
+            'ごがつようかにおてらでまつりがあります。',
             '今週お寺で祭りがあります。',
             '3時にお寺でイベントがあります。',
             '今年のお寺の祭りは5月8日です。',
@@ -260,12 +262,12 @@ function dialogo(n: Level): Dialog {
           de: r(por(
             '音楽を聞きに行きます。',
             'みんな、お寺に音楽を聞きに行きます。',
-            'わたしは音楽を聞きに行きます。メイさんは写真を見に行きますよ。',
+            'わたしは音楽を聞きに行きます。メイさんは、お寺の絵を見に行きますよ。',
           )),
           pt: pt('Ongaku o kiki ni ikimasu.', por(
-            'Vamos lá ouvir música.',
+            'Eu vou lá ouvir música.',
             'Todo mundo vai ao templo ouvir música.',
-            'Eu vou ouvir música. E a Mei vai ver as fotos.',
+            'Eu vou ouvir música. E a Mei vai ver os desenhos do templo.',
           )),
         },
         {
@@ -276,8 +278,8 @@ function dialogo(n: Level): Dialog {
             'それから、たなかさんのだんごを食べに行きます。おちゃも飲みに行きますよ。',
           )),
           pt: pt('Dango mo tabe ni ikimasu yo.', por(
-            'Também vamos comer dango!',
-            'Também vamos comer o dango da Tanaka-san!',
+            'Também vou comer dango!',
+            'Também vou comer o dango da Tanaka-san!',
             'Depois vamos comer o dango da Tanaka-san e tomar chá também!',
           )),
         },
@@ -372,7 +374,7 @@ function dialogo(n: Level): Dialog {
             'いっしょに行きましょう！',
             '祭りに行きます。',
             '音楽を聞きに行きます。',
-            'いっしょに行きませんか？',
+            'はい、いきましょう！',
           ],
           next: 'sora_mensagem',
         },
@@ -456,21 +458,34 @@ function dialogo(n: Level): Dialog {
       ],
       choices: [
         {
-          de: 'お寺は、どこですか？',
-          pt: pt('Otera wa, doko desu ka?', 'Onde fica o templo?'),
+          de: 'はい、5月8日の9時に行きましょう！',
+          pt: pt('Hai, gogatsu yōka no kuji ni ikimashō!', 'Sim, vamos dia 8 de maio às 9h!'),
           ok: false,
           reply: [
             {
               who: 'sora',
               de: r(por(
-                'メッセージですよ！「行きましょう」と書きます。',
-                '祭りのメッセージですよ！「はい、行きましょう」か「今度また」と書きますよ。',
-                'メイさんからのメッセージですよ！「はい、行きましょう」か「今週はちょっと…」と書いてみましょう。',
+                '9時じゃないです。3時ですよ！',
+                '9時じゃないですよ！メッセージをもういちど見てください。',
+                'あれ、9時じゃなくて、午後3時ですよ。メッセージをもういちど読んでみてください。',
               )),
-              pt: pt('Messēji desu yo! “Ikimashō” to kakimasu.', por(
-                'É uma mensagem de convite! Escreva “Vamos!”.',
-                'É uma mensagem sobre o festival! Escreva “Sim, vamos!” ou “Da próxima vez”.',
-                'É um convite da Mei! Tente escrever “Sim, vamos!” ou “Esta semana fica difícil…”.',
+              pt: pt('Kuji ja nai desu. Sanji desu yo!', por(
+                'Não é às 9h. É às 3h!',
+                'Não é às 9h! Olhe a mensagem de novo.',
+                'Opa, não é às 9h, é às 3h da tarde. Leia a mensagem de novo.',
+              )),
+            },
+            {
+              who: 'sora',
+              de: r(por(
+                '「行きましょう」か「今度」、どちらですか？',
+                '「はい、行きましょう」か「今度また」と書きますよ。',
+                '「はい、行きましょう」か「今週はちょっと…」と書いてみましょう。',
+              )),
+              pt: pt('“Ikimashō” ka “kondo”, dochira desu ka?', por(
+                '“Vamos” ou “da próxima vez”, qual?',
+                'Escreva “Sim, vamos!” ou “Da próxima vez”.',
+                'Tente escrever “Sim, vamos!” ou “Esta semana fica difícil…”.',
               )),
             },
           ],
@@ -484,6 +499,8 @@ function dialogo(n: Level): Dialog {
             '5月8日にお寺に行きます！',
             '3時に行きましょう！',
             'ぜひ行きましょう！',
+            'はい、いきましょう！',
+            '3時に門の前で会いましょう！',
           ],
           reply: [
             {
