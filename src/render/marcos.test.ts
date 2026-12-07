@@ -41,7 +41,7 @@ describe('marcos de Strasbourg (motor visual)', async () => {
   it('Cathédrale e Kammerzell têm modelo, arquivo e crédito', () => {
     const creditos = readFileSync('public/modelos/CREDITOS.md', 'utf8')
     const nomes = strasbourgMapa.boxes.flatMap(b => b.modelo ? [b.modelo.nome] : [])
-    expect(nomes).toEqual(expect.arrayContaining(['strasbourg-cathedrale', 'strasbourg-kammerzell']))
+    expect(nomes).toEqual(expect.arrayContaining(['strasbourg-cathedrale', 'strasbourg-kammerzell', 'strasbourg-ponts-couverts']))
     for (const n of nomes) { expect(existsSync(`public/modelos/${n}.glb`), n).toBe(true); expect(creditos, n).toContain(`${n}.glb`) }
   })
   it('a Cathédrale passa de 40 m e a Kammerzell fica entre 14 e 24 m', async () => {

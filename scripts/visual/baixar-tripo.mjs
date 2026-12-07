@@ -46,4 +46,5 @@ for (const f of arquivos) console.log(f, (statSync(f).size / 1048576).toFixed(1)
 const git = (...a) => execFileSync('flock', ['/tmp/jogo-vault-git.lock', 'git', '-C', vault, ...a], { stdio: 'inherit' })
 git('add', ...arquivos)
 git('commit', '-qm', `tripo ${cidade}/${peca} (${modelId})`)
-try { git('pull', '-q', '--rebase', '--autostash'); git('push', '-q') } catch (e) { console.error('push falhou', e.message) }
+// SEM_PUSH=1: só commit (para baixar vários e empurrar uma vez no fim)
+if (!process.env.SEM_PUSH) try { git('pull', '-q', '--rebase', '--autostash'); git('push', '-q') } catch (e) { console.error('push falhou', e.message) }
