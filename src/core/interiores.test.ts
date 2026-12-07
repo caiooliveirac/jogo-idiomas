@@ -735,10 +735,12 @@ describe('auditoria #133: transições e navegação reais', () => {
         {
           ...freiburg.npcs.find(n => n.id === 'hug')!,
           at: { x: padariaHugInterior.portal.returnAt.x + 0.1, z: padariaHugInterior.portal.returnAt.z },
+          rotinaTrabalho: undefined, // cenário sintético: morador parado na âncora deslocada
         },
         {
           ...joris,
           at: { x: padariaHugInterior.portal.returnAt.x + 0.6, z: padariaHugInterior.portal.returnAt.z },
+          ronda: undefined,
           capitulos: [{ node: 'joris_c2', if: ['sommer:platz', 'dia:qui'], done: 'joris:c2' }],
         },
       ],

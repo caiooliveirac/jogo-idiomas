@@ -1,4 +1,6 @@
 // Tipos do núcleo (T-03): nada aqui conhece DOM, three.js ou áudio.
+import type { Ronda } from './ronda.ts'
+import type { RotinaTrabalho } from './trabalho.ts'
 import type { Reward } from './rpg.ts'
 import type { DiaryEntryInput } from './diario.ts'
 import type { ChallengeDef } from './pedagogia.ts'
@@ -130,7 +132,9 @@ export interface NpcDef {
   /** Modelo pintado em public/modelos/<modelo>.glb; sem ele (ou até carregar) fica o boneco simples. */
   modelo?: string
   /** Passeia em laço por estes pontos, parando em cada um (ex.: o oficial em andança cruzando a praça). */
-  ronda?: { pontos: Vec[]; velocidade: number; parada: number }
+  ronda?: Ronda
+  /** Circula entre postos do trabalho na rua (balcão, estante, vitrine); vale junto com `work`. */
+  rotinaTrabalho?: RotinaTrabalho
   /** faz a ronda de bicicleta (desce e fica ao lado dela nas paradas) */
   bicicleta?: boolean
   /** Itens do currículo que este morador tem motivo para puxar na conversa livre (gostos, ofício, lugar). */
