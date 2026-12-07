@@ -1,4 +1,4 @@
-// Strasbourg · Rue Mercière (#397) e Rue du Vieux-Marché-aux-Poissons (#432) no render: calçamento + guias de montarRuas e o grupo sob streetRoot do
+// Strasbourg · Rue Mercière (#397), Rue du Vieux-Marché-aux-Poissons (#432) e Rue des Moulins (#447) no render: calçamento + guias de montarRuas e o grupo sob streetRoot do
 // createView real (WebGL, ambiente e GLTF substituídos por dublês, como em scene-interiores.test.ts). Sem navegador.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
@@ -62,18 +62,19 @@ const vertices = (malha: THREE.Mesh) => {
   return Array.from({ length: pos.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(malha.matrixWorld))
 }
 
-describe('Strasbourg · montarRuas (Rue Mercière + Rue du Vieux-Marché-aux-Poissons)', () => {
-  it('grupo "ruas" com as 2 ruas; cada faixa ocupa exatamente cantosRua em y = RUA_Y', () => {
+describe('Strasbourg · montarRuas (Rue Mercière + Rue du Vieux-Marché-aux-Poissons + Rue des Moulins)', () => {
+  it('grupo "ruas" com as 3 ruas; cada faixa ocupa exatamente cantosRua em y = RUA_Y', () => {
     const pai = new THREE.Group()
     const g = montarRuas(strasbourgMapa, pai)!
     expect(g.name).toBe('ruas')
     expect(g.parent).toBe(pai)
-    expect(g.children.map(o => o.name)).toEqual(['rua:rue-merciere', 'rua:rue-du-vieux-marche-aux-poissons'])
+    expect(g.children.map(o => o.name)).toEqual(['rua:rue-merciere', 'rua:rue-du-vieux-marche-aux-poissons', 'rua:rue-des-moulins'])
     expect(g.children.map(o => o.userData)).toEqual([
       { nome: 'Rue Mercière', comprimento: 28, largura: 6 },
       { nome: 'Rue du Vieux-Marché-aux-Poissons', comprimento: 51, largura: 4 },
+      { nome: 'Rue des Moulins', comprimento: 15.5, largura: 4 },
     ])
-    expect(malhas(g, 'rua-calcamento')).toHaveLength(2)
+    expect(malhas(g, 'rua-calcamento')).toHaveLength(3)
     const ordena = (vs: { x: number; z: number }[]) => vs.map(v => ({ x: +v.x.toFixed(6), z: +v.z.toFixed(6) })).sort((a, b) => a.x - b.x || a.z - b.z)
     g.children.forEach((filho, i) => {
       const [faixa, ...sobra] = malhas(filho, 'rua-calcamento')
@@ -87,9 +88,9 @@ describe('Strasbourg · montarRuas (Rue Mercière + Rue du Vieux-Marché-aux-Poi
     })
   })
 
-  it('4 guias baixas (2 por rua), dentro da largura e do comprimento de cada faixa, recebendo sombra', () => {
+  it('6 guias baixas (2 por rua), dentro da largura e do comprimento de cada faixa, recebendo sombra', () => {
     const g = montarRuas(strasbourgMapa, new THREE.Group())!
-    expect(malhas(g, 'rua-guia')).toHaveLength(4)
+    expect(malhas(g, 'rua-guia')).toHaveLength(6)
     g.children.forEach((filho, i) => {
       const rua = ruas[i], geo = geometriaRua(rua)
       const guias = malhas(filho, 'rua-guia')
@@ -114,6 +115,7 @@ describe('Strasbourg · montarRuas (Rue Mercière + Rue du Vieux-Marché-aux-Poi
     })
     expect(geometriaRua(ruas[0]).comprimento).toBe(28)
     expect(geometriaRua(ruas[1]).comprimento).toBe(51)
+    expect(geometriaRua(ruas[2]).comprimento).toBe(15.5)
   })
 })
 
@@ -129,7 +131,7 @@ it('createView em Strasbourg: ruas sob street-root; some ao entrar na Boulangeri
   const street = scene.getObjectByName('street-root')!
   const grupo = scene.getObjectByName('ruas')!
   expect(grupo.parent).toBe(street)
-  expect(grupo.children.map(o => o.userData.nome)).toEqual(['Rue Mercière', 'Rue du Vieux-Marché-aux-Poissons'])
+  expect(grupo.children.map(o => o.userData.nome)).toEqual(['Rue Mercière', 'Rue du Vieux-Marché-aux-Poissons', 'Rue des Moulins'])
   const visivel = () => { let v = true; for (let o: THREE.Object3D | null = grupo; o; o = o.parent) v &&= o.visible; return v }
   expect(visivel()).toBe(true)
   g.state.player = { ...rouxInterior.portal.at }
