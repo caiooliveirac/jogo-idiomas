@@ -35,12 +35,24 @@ export function ajustarMateriais(o: THREE.Object3D) {
   })
 }
 
+/** Celular: não desenhar (nem na sombra nem na oclusão) o modelo que está fora da tela. Ligado por scene.ts. */
+let recorte = false
+export function usarRecorte(v: boolean) { recorte = v }
+/** Folga da esfera de um personagem animado: o gesto não pode tirar braço ou perna da esfera medida em repouso. */
+export const FOLGA_ESFERA_ANIMADA = 1.6
+
 function prepara(o: THREE.Object3D) {
+  if (recorte) o.updateMatrixWorld(true)
   o.traverse(x => {
     const m = x as THREE.Mesh
     if (!m.isMesh) return
     m.castShadow = true
-    m.frustumCulled = false
+    m.frustumCulled = recorte
+    if (recorte && (m as THREE.SkinnedMesh).isSkinnedMesh) {
+      const sk = m as THREE.SkinnedMesh
+      sk.computeBoundingSphere()
+      if (sk.boundingSphere) sk.boundingSphere.radius *= FOLGA_ESFERA_ANIMADA
+    }
   })
   ajustarMateriais(o)
 }
