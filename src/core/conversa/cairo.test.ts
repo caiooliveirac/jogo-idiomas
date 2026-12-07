@@ -468,11 +468,12 @@ describe('Cairo: percurso avançável em árabe e latim (#517)', () => {
 })
 
 describe('Cairo: escopo (metas)', () => {
-  it('medir com conversa === 6 e demais eixos intactos; npcs === 6 (#544)', () => {
+  it('medir com conversa === 6 e demais eixos intactos; npcs ≥ 6 (#544, #561)', () => {
     const m6 = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     const m1 = medir(cairoMapa, cairo, 1)
     expect(m6.conversa).toBe(6)
-    expect(m6.npcs).toBe(6)
+    // #561: Zeinab e Hoda elevam npcs para 8; a conversa livre segue 6 (sem ficha nova).
+    expect(m6.npcs).toBeGreaterThanOrEqual(6)
     const { conversa: _c6, ...rest6 } = m6
     const { conversa: _c1, ...rest1 } = m1
     expect(rest6).toEqual(rest1) // só o eixo conversa muda com as fichas

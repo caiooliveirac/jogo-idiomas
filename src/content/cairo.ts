@@ -13,6 +13,8 @@ import { SHANTA } from './cairo-shanta.ts'
 import { SOUK } from './cairo-souk.ts'
 import { RAQAM } from './cairo-raqam.ts'
 import { SAYDALIYYA } from './cairo-saydaliyya.ts'
+import { SABIL } from './cairo-sabil.ts'
+import { KUSHARI } from './cairo-kushari.ts'
 
 /** Nós que não são de morador (por enquanto nenhum): os moradores somam os seus por spread, um por nível. */
 const BASE: Record<Level, Dialog> = { A1: {}, A2: {}, B1: {} }
@@ -40,13 +42,19 @@ export const cairo: CityContent = {
     // #544: 6º morador, farmacêutico na calçada leste entre a banca da Nadia e o Sabil-Kuttab de Katkhuda.
     // Corpo base_old (idoso, distinto dos outros 5); fora da reta start → hasan → sayyid do robô.
     { id: 'tarek', curriculo: ['arz.can.perguntar-por-servicos', 'arz.gram.fih', 'arz.can.falar-do-trabalho'], who: 'tarek', at: { x: 3.2, z: -32 }, node: 'tarek_saydaliyya', done: 'tarek:saydaliyya', color: '#4a6a5a', modelo: 'base_old' },
+    // #561: 7ª moradora, a Sitt Zeinab na calçada oeste em frente ao Sabil-Kuttab de Katkhuda; sabe o caminho da rua.
+    // Corpo fig_senhora (idosa, distinto dos outros 6); fora da reta start → hasan → sayyid do robô.
+    { id: 'zeinab', curriculo: ['arz.can.perguntar-onde-fica', 'arz.gram.fen', 'arz.gram.preposicoes-de-lugar', 'arz.can.perguntar-caminho', 'arz.gram.imperativo'], who: 'zeinab', at: { x: -3.2, z: -43.5 }, node: 'zeinab_sabil', done: 'zeinab:sabil', color: '#7a6a4a', modelo: 'fig_senhora' },
+    // #561: 8ª moradora, a Hoda da barraca de kushari na calçada leste em frente à ahwa (o Sayyid só serve chá/café).
+    // Corpo keller (mulher, distinto dos outros 7); equilibra a cidade em 4 mulheres e 4 homens.
+    { id: 'hoda', curriculo: ['arz.can.pedir-comida', 'arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh'], who: 'hoda', at: { x: 3.2, z: 3 }, node: 'hoda_kushari', done: 'hoda:kushari', color: '#6a4a3a', modelo: 'keller' },
   ],
-  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek' },
-  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:'],
+  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek', zeinab: 'Zeinab', hoda: 'Hoda' },
+  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:'],
   dialog: {
-    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1 }, 'A1'),
-    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2 }, 'A2'),
-    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1 }, 'B1'),
+    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1, ...SABIL.A1, ...KUSHARI.A1 }, 'A1'),
+    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2, ...SABIL.A2, ...KUSHARI.A2 }, 'A2'),
+    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1, ...SABIL.B1, ...KUSHARI.B1 }, 'B1'),
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -81,6 +89,21 @@ export const cairo: CityContent = {
     { de: 'صيدلية', pt: 'farmácia (ṣaydaliyya); صيدلي = farmacêutico', re: 'صيدلي' },
     { de: 'دوا', pt: 'remédio (dawa)', re: 'دوا' },
     { de: 'بنك', pt: 'banco de dinheiro (bank; il-bank); o banco de sentar é دكة', re: 'بنك' },
+    // #561: termos dos Módulos 5.1/6.1 (onde fica e o caminho: فين، جنب، قدام، ورا، امشي، على طول، يمين، شمال)
+    // que a Sitt Zeinab ensina, e do 10.2/9.2/7.2 (pedir comida e gostos: كشري، طبق، بحب، مابحبش، الحساب) da Hoda.
+    { de: 'فين', pt: 'onde? (fēn; السبيل فين = onde fica o sabil?)', re: 'فين' },
+    { de: 'جنب', pt: 'ao lado de, perto de (gamb; no Cairo ج soa g)', re: 'جنب' },
+    { de: 'قدام', pt: 'em frente de, diante de (ʾuddām; قدامك = à sua frente)', re: 'قدام' },
+    { de: 'ورا', pt: 'atrás de, detrás de (wara)', re: 'ورا' },
+    { de: 'امشي', pt: 'ande! (imši), imperativo de مشي', re: 'امشي' },
+    { de: 'على طول', pt: 'reto, direto (ʿala ṭūl); امشي على طول = ande reto', re: 'على طول' },
+    { de: 'يمين', pt: 'direita (yimīn); على يمينك = à sua direita', re: 'يمين' },
+    { de: 'شمال', pt: 'esquerda (šimāl)', re: 'شمال' },
+    { de: 'كشري', pt: 'kushari (kušari), prato egípcio de arroz, lentilha, macarrão e cebola', re: 'كشري' },
+    { de: 'طبق', pt: 'prato (ṭabaʾ; طبق كشري = um prato de kushari)', re: 'طبق' },
+    { de: 'بحب', pt: 'eu gosto (baḥibb); بحب الكشري = gosto de kushari', re: 'بحب' },
+    { de: 'مابحبش', pt: 'eu não gosto (mabaḥibbiš), negação ما…ش do verbo حب', re: 'مابحبش' },
+    { de: 'الحساب', pt: 'a conta (il-ḥisāb); الحساب لو سمحت = a conta, por favor', re: 'الحساب' },
   ],
   helpers: { repeat: 'تاني، لو سمحت.', slow: 'شوية شوية، لو سمحت.', bye: 'مع السلامة!', byePt: 'Tchau! (vai em paz)' },
 }
