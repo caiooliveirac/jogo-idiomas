@@ -27,6 +27,12 @@ describe('🧭 trilha', () => {
     expect(h).toContain('Kapitel 1 (Guten Tag!)')
     expect(h).toContain('Netzwerk neu A1 · A1')
     expect(h).toMatch(/netzwerk-neu-a1-01" ?>?[\s\S]*?próxima/)
+    // Mostra moradores reais de Freiburg em "Onde praticar:", incluindo resolução de who (jonas → Jonas) e spots (Schild, Mosaik)
+    expect(h).toMatch(/netzwerk-neu-a1-01[\s\S]*?Onde praticar:[^<]*Lena[^<]*Frau Hug/)
+    expect(h).toMatch(/netzwerk-neu-a1-04[\s\S]*?Onde praticar:[^<]*Frau Hug[^<]*Frau Yilmaz/)
+    expect(h).toMatch(/netzwerk-neu-a2-12[\s\S]*?Onde praticar:[^<]*Jonas[^<]*Mosaik/)
+    expect(h).toMatch(/jogo-freiburg-00[\s\S]*?Onde praticar:[^<]*Frau Hug[\s\S]*?Schild/)
+    expect(h).not.toContain('Ainda sem cena nesta cidade')
   })
   it('Freiburg: "Onde praticar" resolve morador (who → nome) quando a cidade declara o que ele puxa', () => {
     const f = world.cities.freiburg!.content

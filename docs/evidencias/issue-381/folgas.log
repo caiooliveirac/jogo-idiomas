@@ -1,0 +1,14 @@
+Faixa Konviktstraße: x ∈ [36, 43], z ∈ [-18, 10] · folga mínima por obstáculo (m):
+    1.20  arvore (45, 9) r=0.8
+    1.80  prédio/sólido (36, -21)
+    3.60  portal antiquario-weber (47.2, -1.5)
+    3.73  arvore (43.5, -22.5) r=0.8
+    4.50  prédio/sólido (27, -12)
+    4.81  banco (31, 12.5)
+    5.00  prédio/sólido (48.925, -13.51)
+    5.00  prédio/sólido (48.925, -8.49)
+    5.00  prédio/sólido (48.925, -11)
+    5.00  prédio/sólido (52.5, -1.5)
+    5.00  portal werkstatt-sommer (48.6, -11)
+    6.50  Bächle (water + braços)
+FOLGA MÍNIMA GLOBAL: 1.20 m

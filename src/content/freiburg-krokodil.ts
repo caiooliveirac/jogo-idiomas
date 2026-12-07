@@ -21,6 +21,7 @@ function cenas(n: Level): Dialog {
   })
 
   const jonas_kroko: DialogNode = {
+    curriculo: ['de.can.falar-de-vizinhos-e-animais', 'de.can.ler-avisos-e-placas-locais', 'de.can.descrever-moradia-e-espaco', 'de.gram.pergunta-sim-nao'],
     lines: [
       diz('kind', {
         A1: ['Hey! Im Kanal wohnt ein Krokodil!', 'Ei! Mora um crocodilo no canal!'],
@@ -58,6 +59,7 @@ function cenas(n: Level): Dialog {
   }
 
   const kroko_schild: DialogNode = {
+    curriculo: ['de.can.ler-avisos-e-placas-locais', 'de.can.perguntar-sobre-coisas', 'de.gram.modais-sollen-duerfen', 'de.gram.dativo-com-mit-e-lugar'],
     lines: [
       { who: 'schild', de: 'Bitte nicht füttern!', pt: 'Por favor, não alimente!' },
       diz('kind', {
@@ -99,6 +101,7 @@ function cenas(n: Level): Dialog {
   }
 
   const passant_kroko: DialogNode = {
+    curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.dar-e-entender-rotas-detalhadas', 'de.gram.preposicoes-de-trajeto', 'de.can.pedir-informacao-e-ajuda'],
     lines: [diz('passant', {
       A1: ['Entschuldigung! Wo ist das Krokodil?', 'Com licença! Onde fica o crocodilo?'],
       A2: ['Entschuldigung, ich suche das Krokodil im Kanal. Wo ist es?', 'Com licença, estou procurando o crocodilo do canal. Onde fica?'],
@@ -137,6 +140,7 @@ function cenas(n: Level): Dialog {
   }
 
   const jonas_kroko2: DialogNode = {
+    curriculo: ['de.can.falar-de-vizinhos-e-animais', 'de.can.dar-opiniao-simples', 'de.gram.praeteritum-haben-e-sein', 'de.gram.perfekt-regulares-e-ieren'],
     lines: [
       diz('kind', {
         A1: ['Du hast gesagt: „Nein!“ Haha!', 'Você disse: "Não!" Haha!'],

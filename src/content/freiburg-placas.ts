@@ -72,6 +72,7 @@ function cenas(n: Level): Dialog {
 
   // ── 1. Tafel am Münstermarkt: quadro de feira, frutas, suco e padaria ────────────────────────────────────
   const placa_markt: DialogNode = {
+    curriculo: ['de.can.dizer-dias-da-semana', 'de.can.fazer-compras-de-alimentos', 'de.can.contar-ate-vinte', 'de.gram.tempo-am-um-von-bis'],
     lines: [
       ...L('schild', {
         A1: ['Münstermarkt: Montag bis Samstag am Morgen.', 'Münstermarkt: segunda a sábado de manhã.'],
@@ -128,6 +129,7 @@ function cenas(n: Level): Dialog {
 
   // ── 2. Tafel am Kornhaus: quadro de café, ofícios e oficina ──────────────────────────────────────────────
   const placa_kornhaus: DialogNode = {
+    curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.can.falar-de-trabalho-e-profissao', 'de.can.nomear-lugares-na-cidade', 'de.gram.artigo-definido-plural'],
     lines: [
       ...L('schild', {
         A1: ['Café am Kornhaus: Kaffee, Tee, Milch, Kuchen!', 'Café no Kornhaus: café, chá, leite, bolo!'],
@@ -179,6 +181,7 @@ function cenas(n: Level): Dialog {
 
   // ── 3. Tafel am Stadtarchiv: quadro histórico, 1317, medida de pão, pedras e mosaicos ────────────────────
   const placa_archiv: DialogNode = {
+    curriculo: ['de.can.falar-de-cultura-e-historia', 'de.can.descrever-a-cidade', 'de.can.localizar-com-dativo', 'de.gram.dativo-com-mit-e-lugar'],
     lines: [
       ...L('schild', {
         A1: ['Stadtarchiv: Hier arbeitet der Doktor!', 'Stadtarchiv: aqui trabalha o doutor!'],
@@ -235,6 +238,7 @@ function cenas(n: Level): Dialog {
 
   // ── 4. Tafel am Kaufhaus: quadro do Bächle, direções, lenda e crocodilo ──────────────────────────────────
   const placa_kaufhaus: DialogNode = {
+    curriculo: ['de.can.ler-avisos-e-placas-locais', 'de.can.dar-e-entender-instrucoes', 'de.can.perguntar-e-dar-caminho', 'de.gram.modais-sollen-duerfen'],
     lines: [
       ...L('schild', {
         A1: ['Vorsicht am Bächle! Schuhe werden nass!', 'Cuidado no Bächle! Os sapatos ficam molhados!'],
@@ -291,6 +295,7 @@ function cenas(n: Level): Dialog {
 
   // ── 5. Passante diário (`passant_dia`) ───────────────────────────────────────────────────────────────────
   const passant_dia: DialogNode = {
+    curriculo: ['de.can.cumprimentar', 'de.can.despedir-se', 'de.can.nomear-lugares-na-cidade', 'de.can.dizer-dias-da-semana'],
     lines: [
       ...L('passant', {
         A1: ['Hallo! Schöner Tag auf dem Platz!', 'Oi! Dia bonito na praça!'],

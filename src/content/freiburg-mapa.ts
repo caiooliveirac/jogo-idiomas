@@ -36,6 +36,9 @@ export const freiburgMapa: MapData = {
     { at: { x: 39, z: -34.95 }, tipo: 'chave' },
   ],
   ground: '#cdbb9c',
+  // ruas nomeadas (core/ruas.ts): Konviktstraße sai da Münsterplatz, passa diante do Antiquariat Weber e da
+  // Uhrmacherwerkstatt Sommer e segue atrás do coro do Münster rumo ao quarteirão leste
+  ruas: [{ nome: 'Konviktstraße', de: { x: 39.5, z: 10 }, ate: { x: 39.5, z: -18 }, largura: 7 }],
   boxes: [
     // Münster: nave, torre oeste, coro
     { x: 3, z: -12, w: 39, d: 16.5, h: 19.5, color: ARENITO, roof: ARDOSIA, name: 'Münster', kind: 'muenster', modelo: { nome: 'muenster', giro: Math.PI, area: { x: 3, z: -12, w: 57, d: 19.5 } } },
@@ -139,4 +142,15 @@ export const freiburgMapa: MapData = {
   ],
   stations: [{ id: 'freiburg', at: { x: -47.25, z: 7.5 }, label: 'Hauptbahnhof' }],
   interiors: freiburgInteriors,
+  // Céu, luz e chão próprios (Art Bible §4): fim de tarde dourado, céu límpido do Breisgau com bruma
+  // quente discreta vinda do vale do Reno, sombra de AO fria e arroxeada, seixos de pedra no chão.
+  // A noite e os lampiões seguem o ciclo comum (core/luz.ts pesa o perfil por `1 - noite`).
+  ambiente: {
+    ceu: { turbidity: 4.5, rayleigh: 1.9, mieCoefficient: 0.008, mieDirectionalG: 0.86, fundoDia: '#c6d8da', fundoNoite: '#1a2848', intensidadeAmbiente: 0.34 },
+    luz: {
+      corSol: '#ffc786', intensidadeSol: 1.08, ceuHemi: '#c9dced', chaoHemi: '#9c7457', intensidadeHemi: 1.05,
+      corNevoa: '#ecd3b0', densidadeNevoa: 0.9, exposicao: 1.03, peso: 0.45, corAO: '#2e2a4a', intensidadeAO: 2.6,
+    },
+    chao: 'chao_freiburg.jpg', // Poly Haven cobblestone_floor_08 (CC0), ver public/texturas/CREDITOS.md
+  },
 }

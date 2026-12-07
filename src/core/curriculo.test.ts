@@ -156,6 +156,18 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
     expect(s.get('ja.can.aceitar-bebida')).toContain('kyoto/tanaka_oi')
     expect(s.get('ja.can.falar-do-trabalho')).toContain('kyoto/morador:haruto')
   })
+  it('Freiburg: cenas e moradores servem compras, placas, profissões, tratamento du/Sie e prova de elo', () => {
+    expect(NORTE_COBRADO).toContain('freiburg')
+    const s = servidoPor(world.cities.freiburg!.content)
+    expect(s.get('de.can.fazer-compras-de-alimentos')).toEqual(expect.arrayContaining(['freiburg/hug_oi', 'freiburg/hug_tuete', 'freiburg/yilmaz_oi', 'freiburg/hug_prova', 'freiburg/placa_markt', 'freiburg/morador:hug']))
+    expect(s.get('de.can.falar-de-trabalho-e-profissao')).toEqual(expect.arrayContaining(['freiburg/joris_oi', 'freiburg/sommer_oi', 'freiburg/placa_kornhaus', 'freiburg/morador:joris']))
+    expect(s.get('de.can.ler-avisos-e-placas-locais')).toEqual(expect.arrayContaining(['freiburg/kroko_schild', 'freiburg/lenz_oi', 'freiburg/placa_kaufhaus', 'freiburg/morador:jonas']))
+    expect(s.get('de.can.falar-de-cultura-e-historia')).toEqual(expect.arrayContaining(['freiburg/placa_archiv', 'freiburg/morador:lenz']))
+    expect(s.get('de.can.dizer-dias-da-semana')).toEqual(expect.arrayContaining(['freiburg/passant_dia', 'freiburg/placa_markt']))
+    expect(s.get('de.can.tratar-por-du-ou-sie')).toEqual(expect.arrayContaining(['freiburg/hug_du', 'freiburg/morador:hug']))
+    expect(s.get('de.can.falar-do-tempo-e-clima')).toEqual(expect.arrayContaining(['freiburg/meier_dia', 'freiburg/seidel_qui', 'freiburg/morador:meier']))
+    expect(s.get('de.can.falar-de-arte-e-imagens')).toEqual(expect.arrayContaining(['freiburg/jonas_mosaik', 'freiburg/mosaik_schluessel', 'freiburg/mosaik_buch', 'freiburg/mosaik_traube']))
+  })
   it("Xi'an: norte cobrado, Lições 1, 4 e 7 + comida de Xi'an servidas e ditas pelo jogador", () => {
     const xian = world.cities.xian!.content
     expect(NORTE_COBRADO).toContain('xian')
@@ -175,7 +187,7 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
 
 import { FICHAS_FREIBURG, PERCURSO_DE } from '../content/conversa/freiburg.ts'
 describe('alemão na conversa livre de Freiburg (#364)', () => {
-  it('versão de-2026.12.3, objetos das fichas viram itens lex com fonte jogo-freiburg, e o norte de Freiburg não é cobrado ainda', () => {
+  it('versão de-2026.12.3, objetos das fichas viram itens lex com fonte jogo-freiburg e o norte de Freiburg segue cobrado', () => {
     expect(CURRICULOS.de.versao).toBe('de-2026.12.3')
     for (const lema of ['Brezel', 'Nusszopf', 'Tüte', 'Kaffee', 'Fahrrad', 'Holz', 'Werkzeug', 'Boot', 'Uhr']) {
       const it = itemCurriculo(`de.lex.${lema}`)
@@ -183,7 +195,7 @@ describe('alemão na conversa livre de Freiburg (#364)', () => {
       expect(it?.formas, lema).toContain(lema)
     }
     expect(validarCurriculo(CURRICULOS.de)).toEqual([])
-    expect(NORTE_COBRADO).toEqual(['kyoto', 'xian'])
+    expect(NORTE_COBRADO).toEqual(expect.arrayContaining(['kyoto', 'freiburg', 'xian']))
   })
   it('percurso e ofertas só citam ids do currículo de alemão', () => {
     const ids = new Set(CURRICULOS.de.itens.map(i => i.id))

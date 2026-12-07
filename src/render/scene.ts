@@ -23,6 +23,7 @@ import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambiente.ts'
 import { montarHorizonte } from './horizonte.ts'
+import { montarRuas } from './ruas.ts'
 import { machiya, telhadoJapones, templo, torii } from './japao.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
@@ -555,7 +556,7 @@ export function createView(
   renderer.shadowMap.enabled = true
 
   const scene = new THREE.Scene()
-  const streetBg = new THREE.Color('#b8d4dc')
+  const streetBg = new THREE.Color(map.ambiente?.ceu?.fundoDia ?? '#b8d4dc')
   // névoa quente só ao longe, para recortar o Münster (Art Bible §4); o céu do ambiente.ts cobre o fundo
   const streetFog = new THREE.FogExp2('#e6d6bd', 0.005) // discreta; cor e densidade mudam com a hora (core/luz.ts)
   scene.background = streetBg
@@ -569,7 +570,8 @@ export function createView(
 
   // céu, sol e sombra macia que segue o jogador e oclusão de ambiente (ambiente.ts), só na rua
   let lampioesRegistrados = false
-  const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg)
+  // céu, luz e chão próprios da cidade (MapData.ambiente); sem isso, o ambiente padrão
+  const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg, map.ambiente)
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
@@ -578,7 +580,7 @@ export function createView(
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
-  const tex = texturaChao(renderer, gw, gd)
+  const tex = texturaChao(renderer, gw, gd, map.ambiente?.chao)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(gw, gd), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }))
   ground.rotation.x = -Math.PI / 2
   ground.position.set((b.minX + b.maxX) / 2, 0, (b.minZ + b.maxZ) / 2)
@@ -593,6 +595,8 @@ export function createView(
     paving.receiveShadow = true
     streetRoot.add(paving)
   }
+  // ruas nomeadas (MapData.ruas): calçamento e guias baixas; o nome só aparece no mapa grande
+  montarRuas(map, streetRoot)
   const buildings: THREE.Mesh[] = []
   // grupos desenhados por prédio, para o modelo pintado esconder o desenho simples quando chegar
   const desenhoPorNome = new Map<string, THREE.Group[]>()
