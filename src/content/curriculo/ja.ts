@@ -56,7 +56,7 @@ const starter: Licao[] = [
   { secao: 'Lesson 5', can: [
     ['falar-de-gostos', 'fe', 'Dizer de que comidas gosta e não gosta', ['〜が好きです', '〜は好きじゃないです'], ['~ ga suki desu', '~ wa suki ja nai desu'], true],
     ['gostos-comida-japonesa', 'fe', 'Perguntar e responder sobre comida japonesa de que gosta ou não, recusando com educação', ['ちょっと…', 'わさびはちょっと'], ['chotto…', 'wasabi wa chotto'], true],
-    ['aceitar-bebida', 'fe', 'Responder quando oferecem bebida, dizendo o que quer', ['おちゃ、のみますか', 'はい、いただきます'], ['ocha, nomimasu ka', 'hai, itadakimasu'], true],
+    ['aceitar-bebida', 'fe', 'Responder quando oferecem bebida, dizendo o que quer', ['いかがですか', 'のみますか', 'いただきます'], ['ikaga desu ka', 'nomimasu ka', 'itadakimasu'], true],
     ['falar-do-cafe-da-manha', 'fe', 'Perguntar e dizer o que come no café da manhã', ['朝ご飯', 'あまり食べません'], ['asagohan', 'amari tabemasen']],
     ['postar-foto-de-comida', 'w', 'Escrever legenda simples para foto de comida'],
   ], gram: [
@@ -431,7 +431,7 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
 
 export const curriculoJa: CurriculoIdioma = {
   lang: 'ja',
-  versao: 'ja-2026.12.1',
+  versao: 'ja-2026.12.2',
   cidade: 'kyoto',
   fontes: [
     { id: 'irodori-a1', obra: 'いろどり 生活の日本語 入門（A1） · Irodori: Japanese for Life in Japan, Starter (A1)', edicao: '第1版, 30/11/2020', editora: 'The Japan Foundation (Japanese-Language Institute, Urawa)', ano: 2020, url: 'https://www.irodori.jpf.go.jp/en/starter/pdf.html', papel: 'sequência principal A1: can-dos, gramática e kanji por lição (18 lições)' },

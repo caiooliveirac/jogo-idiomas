@@ -12,9 +12,9 @@ Regras e fontes: `docs/curriculo/README.md`. Mede o que o jogo oferece, não cer
 
 **Evidência do jogador** (conversa livre): `src/core/conversa/motor.ts` › `resumoItens`, `niveisPorItem`, `lacunas` sobre `EvidenciaCurriculo` (visto · entendido · recuperado · reutilizado; iniciativa; apoios). Revisões pendentes: `vocab.ts` › `dueWords`.
 
-**Ao escrever conteúdo:**
+**Ao escrever conteúdo** (o check cobra via `conferirNorte`):
 1. Escolha 1–2 itens "falta" da matriz no ponto atual da sequência (o NPC tem motivo para falar disso).
-2. Use as `formas` do item na fala e peça uma delas em `producoes`; rode `npm run lexico` (skill `jogo-aprender`).
+2. Declare `curriculo: [ids]` na cena e no morador; use as `formas` do item na fala e peça uma delas em `producoes`; rode `npm run lexico` (skill `jogo-aprender`).
 3. Rode `npm run curriculo`: o item passa a "só ouve" ou "ouve e diz". Commit junto com a matriz.
 
 **Lições (trilha tipo Duolingo):** `licoesDe(c)` agrupa itens por lição da fonte (`ja.licao.irodori-a1-05`); `progressoLicoes(c, niveisPorItem(reg, lang))` dá nova/em curso/firme (80% recuperado) e a `proxima`. Nada é gravado além das evidências da conta; nada bloqueia (T-15). `npm run curriculo -- ja --licoes`.

@@ -61,6 +61,8 @@ export interface DialogNode {
    * É onde quem joga no A1 pode demonstrar sem ajuda e fazer o elo andar; o jogador entra nela por escolha.
    */
   semGlosa?: boolean
+  /** Itens do currículo que esta cena ensina ou pede (`ja.can.pedir-comida`): o norte por baixo da cena. */
+  curriculo?: string[]
 }
 export type Dialog = Record<string, DialogNode>
 
@@ -116,6 +118,8 @@ export interface NpcDef {
   ronda?: { pontos: Vec[]; velocidade: number; parada: number }
   /** faz a ronda de bicicleta (desce e fica ao lado dela nas paradas) */
   bicicleta?: boolean
+  /** Itens do currículo que este morador tem motivo para puxar na conversa livre (gostos, ofício, lugar). */
+  curriculo?: string[]
 }
 
 export interface LevelTuning {

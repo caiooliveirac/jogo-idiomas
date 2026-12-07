@@ -159,7 +159,9 @@ export interface Cobertura {
   semForma: boolean
 }
 
-const fragmentos = (forma: string) => forma.split(/[〜~…\s]+/u).map(f => f.replace(/[！？!?。、,.]/gu, '')).filter(Boolean)
+/** Tira pontuação e espaços para comparar forma com fala ("はるとさんは、どこですか" contém "さんはどこですか"). */
+export const normalizar = (s: string) => s.replace(/[\s、。，,.！？!?「」『』…]/gu, '')
+const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).map(normalizar).filter(Boolean)
 
 /** O que o texto do jogo já oferece de cada item (por forma escrita). Mede o texto, não o jogador (T-15). */
 export function cobertura(c: CurriculoIdioma, trechos: TrechoJogo[]): Cobertura[] {
@@ -170,7 +172,7 @@ export function cobertura(c: CurriculoIdioma, trechos: TrechoJogo[]): Cobertura[
     const usar = longos.length ? longos : frags
     const onde = new Set<string>()
     let jogadorDiz = false
-    for (const t of trechos) if (usar.some(f => t.texto.includes(f))) {
+    for (const t of trechos) if (usar.some(f => normalizar(t.texto).includes(f))) {
       onde.add(t.onde)
       if (t.quem === 'jogador') jogadorDiz = true
     }
@@ -240,4 +242,44 @@ export function progressoLicoes(c: CurriculoIdioma, entrada: Record<string, Evid
     return { licao: l.id, estado, medidos: medidos.length, porNivel, faltam }
   })
   return { licoes, proxima: licoes.find(l => l.estado !== 'firme' && l.medidos > 0)?.licao }
+}
+
+/** Fragmentos que contam como presença de um item numa fala (a mesma regra da cobertura). */
+export function fragmentosDoItem(it: ItemCurriculo): string[] {
+  const frags = (it.formas ?? []).flatMap(fragmentos)
+  const longos = frags.filter(f => [...f].length > (it.tipo === 'can' ? 2 : 1))
+  return longos.length ? longos : frags
+}
+
+/** Cenas e moradores de uma cidade que declaram itens do currículo, por item. */
+export function servidoPor(city: CityContent): Map<string, string[]> {
+  const out = new Map<string, string[]>()
+  const add = (id: string, onde: string) => { const l = out.get(id) ?? []; if (!l.includes(onde)) l.push(onde); out.set(id, l) }
+  for (const nivel of LEVELS) for (const [no, node] of Object.entries(city.dialog[nivel] ?? {})) for (const id of node.curriculo ?? []) add(id, `${city.id}/${no}`)
+  for (const npc of city.npcs) for (const id of npc.curriculo ?? []) add(id, `${city.id}/morador:${npc.id}`)
+  return out
+}
+
+/**
+ * O norte é verificável: toda cena da cidade declara o que ensina, todo id existe e, quando o item tem forma
+ * escrita, a cena de fato a usa (em algum nível). Vazio = ok.
+ */
+export function conferirNorte(city: CityContent, c: CurriculoIdioma): string[] {
+  const erros: string[] = []
+  const porId = new Map(c.itens.map(i => [i.id, i]))
+  const nos = new Set(LEVELS.flatMap(n => Object.keys(city.dialog[n] ?? {})))
+  for (const no of nos) {
+    const ids = new Set(LEVELS.flatMap(n => city.dialog[n]?.[no]?.curriculo ?? []))
+    if (!ids.size) { erros.push(`${city.id}/${no}: cena sem \`curriculo\` (o que ela ensina?)`); continue }
+    const texto = normalizar(trechosDaCidade({ ...city, lexicon: [], helpers: { repeat: '', slow: '' },
+      dialog: Object.fromEntries(LEVELS.map(n => [n, city.dialog[n]?.[no] ? { [no]: city.dialog[n][no] } : {}])) as CityContent['dialog'] }).map(t => t.texto).join('|'))
+    for (const id of ids) {
+      const it = porId.get(id)
+      if (!it) { erros.push(`${city.id}/${no}: item inexistente ${id}`); continue }
+      const frags = fragmentosDoItem(it)
+      if (frags.length && !frags.some(f => texto.includes(f))) erros.push(`${city.id}/${no}: declara ${id} mas nenhuma forma dele aparece na cena`)
+    }
+  }
+  for (const npc of city.npcs) for (const id of npc.curriculo ?? []) if (!porId.has(id)) erros.push(`${city.id}/morador:${npc.id}: item inexistente ${id}`)
+  return erros
 }
