@@ -1,0 +1,20 @@
+# issue #454 — merge real de origin/main em mission/21
+origin/main mesclada: 266e5225c63fab5907351dff3a245c2c7433d0bb (merge-base --is-ancestor: ok)
+merges: 61759fb (b410777, 20 conflitos) e c5c0956 (266e522, 1 conflito)
+scripts/turista.mjs igual à main: sim
+
+## npm run check
+ Test Files  130 passed (130)
+      Tests  2034 passed (2034)
+peso/curriculo/validar-entrega/escala: exit 0 (matriz em dia)
+OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+
+## npm run build
+dist-server/conversa.mjs             1,491.20 kB │ gzip: 321.59 kB
+EXIT 0
+dist/escala.json 13976 B · dist/metas.json 25606 B
+
+## npm run turista
+Resumo: 204 execuções · 168 ok · 36 observacao-editorial · 0 regressao
+EXIT 0

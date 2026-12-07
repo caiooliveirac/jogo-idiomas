@@ -50,10 +50,11 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
   it('metas: os 6 primeiros (roux, henri, joris, mathis, lucie, bastien) intactos, sem boneco simples na cidade', () => {
     const r = medir(strasbourgMapa, strasbourg)
     // #505: a cidade soma mais 3 moradores (9 no total); aqui os 6 anteriores são cobrados intactos (o lote novo tem teste próprio).
+    // (#21) Camille e Théo (storylets) entram depois dos moradores com corpo, sem modelo próprio.
     expect(r.npcs).toBeGreaterThanOrEqual(6)
     expect((r.nomes.npcs ?? []).slice(0, 6)).toEqual(IDS)
     expect(strasbourg.npcs.map(n => n.id).slice(0, 6)).toEqual(IDS)
-    expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
+    expect(strasbourg.npcs.filter(n => n.modelo).slice(0, 6).map(n => n.id)).toEqual(IDS)
   })
 
   it('Roux, Henri e Joris seguem com posição, nó, flags e capítulos de antes; Mathis vem em [3]', () => {
@@ -85,9 +86,11 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
 
   it('corpos distintos, cada um no elenco sob a mesma chave, adulto e com .glb no acervo; ocioso sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
-    // #505: todos os moradores da cidade têm corpos distintos (os 6 anteriores + os 3 novos).
-    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(strasbourg.npcs.length)
-    for (const n of strasbourg.npcs) {
+    // #505: todos os moradores com corpo da cidade têm corpos distintos (os 6 anteriores + os 3 novos).
+    const comCorpo = strasbourg.npcs.filter(n => n.modelo)
+    expect(comCorpo.length).toBeGreaterThanOrEqual(6)
+    expect(new Set(comCorpo.map(n => n.modelo)).size).toBe(comCorpo.length)
+    for (const n of comCorpo) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
       expect(p.modelo, n.id).toBe(n.modelo)

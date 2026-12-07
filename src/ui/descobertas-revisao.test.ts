@@ -602,8 +602,9 @@ describe.each(scenarios)('QA real: $def.id ($def.lang)', ({ def, ids, cues, deta
     legacy.reload(cityId, 'B1', true)
     expect(legacy.ref.current.state.flags).toContain(legacyFlag)
     expect(legacy.memory().world?.[cityId]?.completedStorylets).toContain(legacyStory)
-    expect(legacy.memory().world?.[cityId]?.npcMemory).toEqual({ [def.sourcePoint.npcId!]: { affinity: 1 } })
-    expect(legacy.memory().diary).toEqual({ v: 1, entries: [{ city: cityId, storylet: legacyStory }] })
+    // (#21) npcMemory é normalizado (campos padrão completados) e o diário só guarda entradas do schema DiaryEntry.
+    expect(legacy.memory().world?.[cityId]?.npcMemory).toEqual({ [def.sourcePoint.npcId!]: expect.objectContaining({ affinity: 1 }) })
+    expect(legacy.memory().diary?.entries ?? []).not.toContainEqual({ city: cityId, storylet: legacyStory })
     expect(legacy.memory().orders?.['hug-padaria']).toBeDefined()
     legacy.openAtSource(); legacy.inspect()
     const before = structuredClone(legacy.ref.current.state.hero)

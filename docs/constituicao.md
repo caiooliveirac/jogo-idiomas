@@ -20,7 +20,7 @@ Carregue no início da sessão **só** o(s) contrato(s) pertinente(s):
 | [`docs/contratos/pipeline-conteudo.md`](contratos/pipeline-conteudo.md) | #8, #10, #11 | Pesquisa + teste "fluente jogaria?", IA offline, zero API paga, check verde → produção automática |
 
 ## 3. Matriz de reconciliação (`#1`, `#4`, `#7`, `#8`, PR `#12`, `main`)
-Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14` (com adendos pós-fechamento da `#4`) e testes do repo. Comentários externos do GitHub, vault `~/Idiomas/Idiomas` e legado `idiomas` são inacessíveis neste servidor.
+Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14` (com adendos pós-fechamento da `#4`) e testes de mission/21 revisados na #44. Comentários externos do GitHub, vault `~/Idiomas/Idiomas` e legado `idiomas` são inacessíveis neste servidor.
 
 | Requisito / Origem | Status | Artefato / Quest / Teste / Issue |
 |---|---|---|
@@ -28,18 +28,18 @@ Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14`
 | Vocabulário único por idioma sem SRS paralelo (`#1`/`#10`, PR `#12`) | **Parcial** | [`vocab.ts`](../src/core/vocab.ts), [`ui/vocab.ts`](../src/ui/vocab.ts); seleção em qualquer texto e FSRS pendentes |
 | Modalidade honesta (barco textual, escrita ≠ fala, ajuda = exposição) (`#1`, `#4` adendos) | **Feito** | [`desafios.ts`](../src/content/desafios.ts), [`validar-conteudo.ts`](../src/core/validar-conteudo.ts), `validar-conteudo.test.ts › bloqueia desafio de escuta sem .mp3 real e aprova quando todos os .mp3 existem` |
 | Validador de quests/cidades/custos/orçamento no `check` (`#14`, `#16`) | **Feito** | [`validar-conteudo.ts`](../src/core/validar-conteudo.ts), [`validar-entrega.mjs`](../scripts/validar-entrega.mjs), [`peso.mjs`](../scripts/peso.mjs) |
-| 6–7 opções e motor de storylets sem hardcoding (`#1`, `#4` adendos, `#14`) | **Pendente** | `src/core/game.ts` ainda tem `lostItemStep`/`reunionStep` hardcoded (Lena/barco); provar em ≥ 2 histórias |
-| Profissões como ações reais e viagem por pista (`#1`, `#4`) | **Parcial** | Skills em [`rpg.ts`](../src/content/rpg.ts) e trem em [`world.ts`](../src/core/world.ts); ações e motivo narrativo pendentes |
-| NPCs úteis fora de missão + base canônica + FAQ (`#7`) | **Pendente** | [`npc-knowledge.md`](contratos/npc-knowledge.md) · backlog `#7` |
-| Cidade portável, densidade 12–16 NPCs e 30–60 FPS mobile (`#8`) | **Parcial** | Esboço [`strasbourg.ts`](../src/content/strasbourg.ts); pacote completo e benchmark 4/8/12 pendentes em `#8` |
-| Agenda viva (3/dia + arco semanal) e inventário com procedência (`#4` adendos) | **Pendente** | [`agenda-recompensas.md`](contratos/agenda-recompensas.md) (backlog #4, após motor de storylets) |
-| Áudio pré-gravado sem API paga em runtime (`#14`, `jogo-vozes`) | **Parcial** | Zero API paga em `src/`; `public/voz/` tem 1/124 clipes do mundo (105 no manifesto) (`hug-zjgggl.mp3`); auditar legado `idiomas` |
+| Escolha livre e motor de storylets (#1/#4/#21) | **Parcial** | #21 + #143/#144: 16 opções Freiburg, 4 Strasbourg, capítulos e storylets coexistem; barco/corrida legados no core |
+| Profissões e viagem por pista (#1/#4) | **Parcial** | #44: avaliar, negociar, fabricar, investigar, ida/volta real; troca/transporte específicos pendentes |
+| NPCs fora de missão + base canônica + FAQ (#7) | **Feito** | #44: 22 intenções, 13 perfis, diário persistente e encaminhamentos testados |
+| Cidade portável, densidade 12–16 NPCs e 30–60 FPS mobile (#8) | **Parcial** | #21: portabilidade provada, 17/4 úteis; densidade e benchmark 4/8/12 pendentes |
+| Agenda e inventário (#4) | **Parcial** | #44: procedência, receita e recado reais; agenda 30 dias e reparo do Schiffle pendentes |
+| Áudio pré-gravado sem API paga em runtime (`#14`, `jogo-vozes`) | **Parcial** | Zero API paga em `src/`; `public/voz/` tem 1/784 clipes do mundo (manifesto atualizado) (`hug-zjgggl.mp3`); auditar legado `idiomas` |
 
 ## 4. Próximas entregas jogáveis (ordem)
-1. **Motor de storylets e consequências (#1, #2, #12):** tirar `lostItemStep`/`reunionStep` do core e provar com ≥ 2 histórias distintas em Freiburg + diário básico.
-2. **Rede de conhecimento de NPCs e guia/FAQ (`#7`, #5):** base canônica multilíngue consultada por moradores e guia, gravando pistas no diário (fallback determinístico).
-3. **Pacote de cidade e viagem por pista Freiburg ↔ Strasbourg (`#8`, #4, #9):** tornar Strasbourg recorte jogável com motivo narrativo e medir 4/8/12 NPCs animados no celular (≥ 30 FPS).
-4. **Agenda viva e inventário autobiográfico (#6, #7):** 3 novidades/dia + arco semanal (simulação 30 dias sem repetição) e itens com procedência/efeito funcional.
+1. **Revisão humana no preview:** #115 auditou escolha livre, diário, ida/volta, bis musical e save; aprovar #7.
+2. **Agenda viva (#4):** 3 novidades/dia + arco semanal, simulação de 30 dias sem punição.
+3. **Densidade e FPS (#8):** 12–16 úteis por cidade; medir 4/8/12 em aparelho real antes de Japão/China.
+4. **Inventário legado (#19):** consultar `docs/inventario/` antes de qualquer reuso autorizado; retirar dívida do barco/corrida hardcoded.
 
 ## 5. Prestação de contas dos agentes
 - Todo PR/entrega cita **qual princípio/contrato aplicou + evidência observável** (comando, teste, número ou percurso — nunca só "li o texto").

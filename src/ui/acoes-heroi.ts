@@ -55,7 +55,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
   const bicicletaTecla = (g: Game) => {
     const r = alternarBicicleta(ac, g.state.player, view.frente().x || view.frente().z ? Math.atan2(view.frente().x, view.frente().z) : 0)
     if (r === 'longe' && ac.estacionada) walkTo(g, ac.estacionada.pos)
-    if (r === 'montou') { g.state.target = null; g.state.route = []; alvo = null; ultimoFreio = 0 }
+    if (r === 'montou') { g.state.target = null; g.state.route = []; g.state.activeNpcFocus = null; alvo = null; ultimoFreio = 0 }
     if (r === 'desceu') { alvo = null; ultimoFreio = 0 }
     bBike.setAttribute('aria-pressed', String(ac.bicicleta))
     bSino.hidden = !ac.bicicleta
@@ -155,6 +155,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
       lugares ??= assentos(g.map)
       bSentar.hidden = ac.bicicleta || !!ac.sentado || !assentoPerto(lugares, g.state.player)
       const estilo = estilosAndar[ac.estiloAndar % estilosAndar.length]
+      g.state.pilotando = ac.bicicleta
       g.state.ritmo = ac.bicicleta || ac.correndo ? ritmoAcao(ac) : estilo.ritmo
       view.acaoHeroi.quadro = passoAcao(ac, g.state.t)
       bSino.hidden = !ac.bicicleta
@@ -167,12 +168,16 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
       if (ac.bicicleta && ac.pedal) {
         const s = g.state
         // toque no chão: vai pedalando até lá; teclas: W/↑ pedala, S/↓ freia, A/D/←/→ viram
-        if (s.target) { alvo = s.target; s.target = null; s.route = [] }
         const k = (a: string, b: string) => (keys.has(a) || keys.has(b) ? 1 : 0)
         const teclas = k('w', 'arrowup') + k('s', 'arrowdown') + k('a', 'arrowleft') + k('d', 'arrowright') > 0
         let c: Comando | null = null
-        if (teclas) { alvo = null; c = { acelerar: k('w', 'arrowup'), frear: k('s', 'arrowdown'), virar: k('d', 'arrowright') - k('a', 'arrowleft') } }
-        else if (alvo) { c = rumoAte(ac.pedal, s.player, alvo); if (!c) alvo = null }
+        if (teclas) { s.target = null; s.route = []; s.activeNpcFocus = null; c = { acelerar: k('w', 'arrowup'), frear: k('s', 'arrowdown'), virar: k('d', 'arrowright') - k('a', 'arrowleft') } }
+        else if (s.target) {
+          // Conserva a rota e o foco do quadro/guia; o núcleo não desloca o
+          // herói em duplicidade quando pilotando. Cada ponto usa a física.
+          c = rumoAte(ac.pedal, s.player, s.target)
+          if (!c) s.target = s.route.shift() ?? null
+        }
         c ??= { acelerar: 0, frear: ac.pedal.v > 0 ? 0.15 : 0, virar: 0 }
         if (s.phase !== 'explorar' && s.phase !== 'regata') c = { acelerar: 0, frear: 1, virar: 0 }
         ultimoFreio = c.frear

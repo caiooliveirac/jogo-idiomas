@@ -1,0 +1,8 @@
+  elo:fr:bronze  → strasbourg/henri_c2, strasbourg/henri_prova
+  elo:fr:prata  → strasbourg/henri_prova
+  elo:fr:pronto  → strasbourg/henri_prova
+  n:hug:dia@:1  → freiburg/hug_dia
+  n:hug:dia@:8  → freiburg/hug_dia, freiburg/hug_karte
+  tem:apfel  → freiburg/mia_apfel
+  tem:bergkaese  → freiburg/vogt_kaese
+  tem:kaffee  → freiburg/sommer_kaffee

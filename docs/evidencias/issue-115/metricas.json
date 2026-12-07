@@ -1,0 +1,325 @@
+{
+  "sha": "a1f3d65230bc4718d109dff5eea357bb7f3e513d",
+  "bot": {
+    "total": 384,
+    "timeout": 0,
+    "groups": [
+      {
+        "city": "freiburg",
+        "level": "A1",
+        "runs": 64,
+        "minSeconds": 64.1,
+        "maxSeconds": 117.533,
+        "wrongBranchRuns": 32
+      },
+      {
+        "city": "freiburg",
+        "level": "A2",
+        "runs": 64,
+        "minSeconds": 70.433,
+        "maxSeconds": 147.433,
+        "wrongBranchRuns": 32
+      },
+      {
+        "city": "freiburg",
+        "level": "B1",
+        "runs": 64,
+        "minSeconds": 87.1,
+        "maxSeconds": 143.433,
+        "wrongBranchRuns": 32
+      },
+      {
+        "city": "strasbourg",
+        "level": "A1",
+        "runs": 64,
+        "minSeconds": 19,
+        "maxSeconds": 19.067,
+        "wrongBranchRuns": 0
+      },
+      {
+        "city": "strasbourg",
+        "level": "A2",
+        "runs": 64,
+        "minSeconds": 19,
+        "maxSeconds": 19.067,
+        "wrongBranchRuns": 0
+      },
+      {
+        "city": "strasbourg",
+        "level": "B1",
+        "runs": 64,
+        "minSeconds": 19,
+        "maxSeconds": 19.067,
+        "wrongBranchRuns": 0
+      }
+    ]
+  },
+  "cities": {
+    "freiburg": {
+      "npcEncounters": 8,
+      "extras": 2,
+      "spots": 0,
+      "orderProps": 2,
+      "sceneFallback": {
+        "npcCount": 10,
+        "meshCount": 527,
+        "drawScope": "freiburg:10npcs:527meshes",
+        "meshScope": "fallback",
+        "environmentModels": {
+          "marcos": 12,
+          "casas": 58,
+          "enfeites": 7
+        }
+      },
+      "mosaicos": 6,
+      "routes": [
+        {
+          "id": "hug",
+          "at": {
+            "x": -4.6,
+            "z": 14
+          },
+          "arrived": true,
+          "lengthM": 23.177,
+          "samples": 464,
+          "blocked": 0
+        },
+        {
+          "id": "passant",
+          "at": {
+            "x": -27,
+            "z": 9
+          },
+          "arrived": true,
+          "lengthM": 6.325,
+          "samples": 127,
+          "blocked": 0
+        },
+        {
+          "id": "jonas",
+          "at": {
+            "x": 9,
+            "z": 9.4
+          },
+          "arrived": true,
+          "lengthM": 34.597,
+          "samples": 692,
+          "blocked": 0
+        },
+        {
+          "id": "hanna",
+          "at": {
+            "x": 6,
+            "z": 5.4
+          },
+          "arrived": true,
+          "lengthM": 31.093,
+          "samples": 622,
+          "blocked": 0
+        },
+        {
+          "id": "opa",
+          "at": {
+            "x": 2,
+            "z": -16.5
+          },
+          "arrived": true,
+          "lengthM": 41.589,
+          "samples": 833,
+          "blocked": 0
+        },
+        {
+          "id": "klara",
+          "at": {
+            "x": -20,
+            "z": 12.8
+          },
+          "arrived": true,
+          "lengthM": 11.002,
+          "samples": 221,
+          "blocked": 0
+        },
+        {
+          "id": "lukas",
+          "at": {
+            "x": -8,
+            "z": -17.5
+          },
+          "arrived": true,
+          "lengthM": 32.961,
+          "samples": 661,
+          "blocked": 0
+        },
+        {
+          "id": "weber",
+          "at": {
+            "x": 24,
+            "z": -4
+          },
+          "arrived": true,
+          "lengthM": 53.105,
+          "samples": 1063,
+          "blocked": 0
+        },
+        {
+          "id": "flanierer",
+          "at": {
+            "x": -24,
+            "z": -15
+          },
+          "arrived": true,
+          "lengthM": 18.028,
+          "samples": 361,
+          "blocked": 0
+        },
+        {
+          "id": "weber-alsacia:freiburg:24:-4",
+          "at": {
+            "x": 27.6,
+            "z": -4
+          },
+          "arrived": true,
+          "lengthM": 55.664,
+          "samples": 1115,
+          "blocked": 0
+        },
+        {
+          "id": "hug-padaria:freiburg:-8.2:13.4",
+          "at": {
+            "x": -8.2,
+            "z": 13.4
+          },
+          "arrived": true,
+          "lengthM": 19.759,
+          "samples": 396,
+          "blocked": 0
+        },
+        {
+          "id": "lena",
+          "at": {
+            "x": 20,
+            "z": 9.4
+          },
+          "arrived": true,
+          "lengthM": 45.453,
+          "samples": 910,
+          "blocked": 0
+        },
+        {
+          "id": "lenaWait",
+          "at": {
+            "x": -2.2,
+            "z": 12.8
+          },
+          "arrived": true,
+          "lengthM": 24.817,
+          "samples": 497,
+          "blocked": 0
+        },
+        {
+          "id": "hugApproach",
+          "at": {
+            "x": -4,
+            "z": 13.6
+          },
+          "arrived": true,
+          "lengthM": 23.524,
+          "samples": 471,
+          "blocked": 0
+        }
+      ]
+    },
+    "strasbourg": {
+      "npcEncounters": 4,
+      "extras": 0,
+      "spots": 1,
+      "orderProps": 1,
+      "sceneFallback": {
+        "npcCount": 4,
+        "meshCount": 172,
+        "drawScope": "strasbourg:4npcs:172meshes",
+        "meshScope": "fallback",
+        "environmentModels": {
+          "marcos": 0,
+          "casas": 0,
+          "enfeites": 0
+        }
+      },
+      "mosaicos": 0,
+      "routes": [
+        {
+          "id": "roux",
+          "at": {
+            "x": 6,
+            "z": 9.6
+          },
+          "arrived": true,
+          "lengthM": 30.043,
+          "samples": 601,
+          "blocked": 0
+        },
+        {
+          "id": "henri",
+          "at": {
+            "x": -14,
+            "z": 11.5
+          },
+          "arrived": true,
+          "lengthM": 10.595,
+          "samples": 212,
+          "blocked": 0
+        },
+        {
+          "id": "camille",
+          "at": {
+            "x": -21,
+            "z": 4
+          },
+          "arrived": true,
+          "lengthM": 5,
+          "samples": 100,
+          "blocked": 0
+        },
+        {
+          "id": "theo",
+          "at": {
+            "x": 18,
+            "z": 12
+          },
+          "arrived": true,
+          "lengthM": 42.19,
+          "samples": 844,
+          "blocked": 0
+        },
+        {
+          "id": "weber-alsacia:strasbourg:-14:11.5",
+          "at": {
+            "x": -10.4,
+            "z": 11.5
+          },
+          "arrived": true,
+          "lengthM": 14.043,
+          "samples": 281,
+          "blocked": 0
+        },
+        {
+          "id": "estojo-ill",
+          "at": {
+            "x": 12.5,
+            "z": 19.6
+          },
+          "arrived": true,
+          "lengthM": 43.838,
+          "samples": 878,
+          "blocked": 0
+        }
+      ]
+    }
+  },
+  "animationReference": {
+    "heroi": 18,
+    "hug": 15,
+    "lena": 15
+  },
+  "escalaJsonBytes": 12719
+}

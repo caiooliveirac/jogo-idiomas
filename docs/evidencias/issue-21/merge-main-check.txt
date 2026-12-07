@@ -1,0 +1,62 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/mundo-integrado.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 10788[2mms[22m[39m
+   [32m✓[39m revisão #44: escolhas reais e persistência #18 [2m(17)[22m
+     [33m[2m✓[22m[39m A1: todo par ordenado de moradores é acessível pelo quadro[33m 2416[2mms[22m[39m
+     [33m[2m✓[22m[39m A1: atravessa Freiburg visitando os 8 moradores em ordens opostas[33m 403[2mms[22m[39m
+     [33m[2m✓[22m[39m A1: recarrega encontro aberto, ajuda, captura e devolução sem fuga automática nem foco forçado[33m 338[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: todo par ordenado de moradores é acessível pelo quadro[33m 2387[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: atravessa Freiburg visitando os 8 moradores em ordens opostas[33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: recarrega encontro aberto, ajuda, captura e devolução sem fuga automática nem foco forçado[33m 334[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: todo par ordenado de moradores é acessível pelo quadro[33m 2404[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: atravessa Freiburg visitando os 8 moradores em ordens opostas[33m 410[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: recarrega encontro aberto, ajuda, captura e devolução sem fuga automática nem foco forçado[33m 341[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3310[2mms[22m[39m
+   [32m✓[39m rede canônica #7: todos os moradores, todas as intenções e os três níveis [2m(2)[22m
+     [33m[2m✓[22m[39m cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente[33m 3140[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 300[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 249[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m src/ui/hud.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m src/ui/seguranca-paineis.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/ui/missao.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m src/core/storylets.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/core/profissoes.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/ui/guia.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/ui/ficha.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/ui/trem.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/diario.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m238 passed[39m[22m[90m (238)[39m
+[2m   Start at [22m 01:02:55
+[2m   Duration [22m 18.97s[2m (tests 94%, import 5%, transform 1%, worker 1%)[22m
+
+[2m    Isolate [22m [33m19 workers spawned[39m[2m · ~111ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.00s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.5 KB ≈ 1014 tokens
+
+> build
+> vite build
+
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 24.56 kB │ gzip:   5.85 kB
+dist/assets/index-u47tu028.js  424.42 kB │ gzip: 127.30 kB
+dist/assets/three-CwlQvP5e.js  569.60 kB │ gzip: 143.06 kB
+
+[32m✓ built in 236ms[39m
