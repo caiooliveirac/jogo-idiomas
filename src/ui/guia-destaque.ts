@@ -197,3 +197,52 @@ export const isInterfaceAnswer = (ans: unknown): boolean => {
   const a = ans as { interface?: unknown; topic?: unknown; intentId?: unknown }
   return a.interface === true || a.topic === 'interface' || (typeof a.intentId === 'string' && /^(ui|interface)[:.]/.test(a.intentId))
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Onde fica o destaque (função pura sobre o mapa e os moradores; sem DOM nem three.js)
+// ---------------------------------------------------------------------------------------------------------------
+
+export interface MundoParaDestaque {
+  cityId: string
+  npcs: readonly { id: string; at: Vec }[]
+  labels: readonly { text: string; at: Vec }[]
+  stations?: readonly { label: string; at: Vec }[]
+  /** posição viva do morador, se o render souber */
+  onde?: (id: string) => Vec | undefined
+}
+
+const normLugar = (v: string) => normalizeText(v.replace(/^[↓↑←→~\s]+/, ''))
+
+/** Ponto no chão de um destaque: `at` explícito, morador, placa ou estação com o nome do lugar. */
+export function resolverPontoDestaque(h: GuideHighlight, m: MundoParaDestaque): Vec | null {
+  if (h.city && h.city !== m.cityId) return m.stations?.[0]?.at ?? null
+  if (h.at) return h.at
+  if (h.npcId) {
+    const vivo = m.onde?.(h.npcId)
+    if (vivo) return vivo
+    const n = m.npcs.find(x => x.id === h.npcId)
+    if (n) return n.at
+  }
+  if (h.place) {
+    const p = normLugar(h.place)
+    if (p) {
+      const st = m.stations?.find(x => normLugar(x.label) === p)
+      if (st) return st.at
+      const l = m.labels.find(x => normLugar(x.text) === p || x.text.split('·').some(part => normLugar(part) === p))
+        ?? m.labels.find(x => {
+          const cabeca = normLugar(x.text.split('·')[0])
+          return normLugar(x.text).includes(p) || (cabeca.length >= 4 && p.includes(cabeca))
+        })
+      if (l) return l.at
+    }
+  }
+  return null
+}
+
+/** Rótulo do destaque no mapa grande. */
+export const rotuloDestaque = (h: GuideHighlight): string | undefined => h.label ?? h.place
+
+/** O destaque se apaga sozinho: depois de `duracaoMs` ou quando o herói chega a `raio` metros. */
+export function destaqueExpirou(d: { at: Vec; ate: number }, agora: number, heroi: Vec, raio = 2.5): boolean {
+  return agora >= d.ate || Math.hypot(heroi.x - d.at.x, heroi.z - d.at.z) <= raio
+}
