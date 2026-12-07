@@ -42,7 +42,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    expect(res.totals.cities).toBe(2)
+    expect(res.totals.cities).toBe(3)
     expect(res.totals.quests).toBe(QUESTS.length)
 
     const fr = res.cities.find(c => c.cityId === 'freiburg')

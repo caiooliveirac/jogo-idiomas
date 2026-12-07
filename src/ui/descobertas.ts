@@ -125,6 +125,7 @@ function speechLangFor(lang: string): string {
   if (norm === 'de') return 'de-DE'
   if (norm === 'es') return 'es-ES'
   if (norm === 'en') return 'en-US'
+  if (norm === 'ja') return 'ja-JP'
   return norm || 'de-DE'
 }
 

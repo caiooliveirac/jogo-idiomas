@@ -27,8 +27,13 @@ export const SKILL_SHORT: Record<Skill, string> = {
 }
 export const SKILL_LABEL = { ...SKILL_SHORT, vocabulario: 'Recuperação de vocabulário' }
 
+/** Código para o reconhecimento de voz do navegador. */
+export function speechLang(lang: string) {
+  return ({ de: 'de-DE', fr: 'fr-FR', en: 'en-US', es: 'es-ES', ja: 'ja-JP' } as Record<string, string>)[lang.trim().toLowerCase()] ?? 'de-DE'
+}
+
 export function langDisplayName(lang: string) {
-  return ({ de: 'alemão', fr: 'francês', en: 'inglês', es: 'espanhol' } as Record<string, string>)[lang] ?? lang
+  return ({ de: 'alemão', fr: 'francês', en: 'inglês', es: 'espanhol', ja: 'japonês' } as Record<string, string>)[lang] ?? lang
 }
 export const langProfileHeading = (lang: string) => `Seu ${langDisplayName(lang)}`
 
