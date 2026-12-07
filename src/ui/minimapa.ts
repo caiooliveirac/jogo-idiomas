@@ -21,6 +21,41 @@ export interface MapaExtra {
   destinosDescoberta?: readonly Vec[]
   /** posição viva dos moradores (view.moradores()) */
   onde?: Onde
+  /** destaque pedido pelo Guia (#612): anel duplo azul/ouro, preso na borda do minimapa se estiver longe */
+  destaque?: DestaqueMapa | null
+}
+
+export interface DestaqueMapa { at: Vec; rotulo?: string }
+
+/** Cores do destaque do Guia (as mesmas do anel 3D em src/render/scene.ts). */
+export const COR_DESTAQUE = { azul: '#2f6fd6', ouro: '#f0be28' } as const
+
+/** Marca de destaque do mapa: a do Guia (extra) ou uma `tipo: 'destaque'` vinda do núcleo, se ele passar a dar. */
+export function destaqueDoMapa(extra: Pick<MapaExtra, 'destaque'>, marcas: readonly { at: Vec; tipo: string; nome?: string }[] = []): DestaqueMapa | null {
+  if (extra.destaque) return extra.destaque
+  const m = marcas.find(x => x.tipo === 'destaque')
+  return m ? { at: m.at, rotulo: m.nome || undefined } : null
+}
+
+/** Desenha o anel duplo pulsante (função isolada para teste com contexto falso). */
+export function desenharDestaque(
+  ctx: Pick<CanvasRenderingContext2D, 'beginPath' | 'arc' | 'stroke' | 'fill' | 'fillText' | 'strokeText'> & { strokeStyle: unknown; fillStyle: unknown; lineWidth: number; font: string; textAlign: CanvasTextAlign },
+  x: number, y: number, k: number, t: number, opts: { fora: boolean; rotulo?: string; mini: boolean },
+) {
+  const pulso = 1 + 0.22 * Math.sin(t * 5)
+  const r = (opts.fora ? 5 : 8) * k
+  ctx.lineWidth = 3 * k
+  ctx.strokeStyle = COR_DESTAQUE.ouro
+  ctx.beginPath(); ctx.arc(x, y, r * 1.7 * pulso, 0, Math.PI * 2); ctx.stroke()
+  ctx.strokeStyle = COR_DESTAQUE.azul
+  ctx.beginPath(); ctx.arc(x, y, r * pulso, 0, Math.PI * 2); ctx.stroke()
+  ctx.fillStyle = COR_DESTAQUE.azul
+  ctx.beginPath(); ctx.arc(x, y, 2.6 * k, 0, Math.PI * 2); ctx.fill()
+  if (!opts.mini && opts.rotulo) {
+    ctx.font = `700 ${Math.round(13 * k)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 4 * k
+    ctx.strokeStyle = 'rgba(251,245,234,.95)'; ctx.strokeText(opts.rotulo, x, y - r * 2 - 4 * k)
+    ctx.fillStyle = COR_DESTAQUE.azul; ctx.fillText(opts.rotulo, x, y - r * 2 - 4 * k)
+  }
 }
 
 export interface Transformacao { f: Vec; escala: number; cx: number; cy: number }
@@ -200,6 +235,11 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   const ordem: Marca['tipo'][] = ['estacao', 'morador', 'novo', 'aberto', 'objetivo']
   const marcas = marcasDoMapa(g, extra.onde)
   for (const tipo of ordem) for (const mc of marcas) if (mc.tipo === tipo) desenharMarca(mc)
+  const dq = destaqueDoMapa(extra, marcas)
+  if (dq) {
+    const q = lugar(dq.at)
+    desenharDestaque(ctx, q.x, q.y, k, s.t, { fora: q.fora, rotulo: dq.rotulo, mini })
+  }
 
   if (extra.bicicleta) {
     const q = lugar(extra.bicicleta)
@@ -267,7 +307,7 @@ export function createMinimap(
   getGame: () => Game | null,
   forward: () => Vec,
   orderPoints: readonly Vec[] = [],
-  extra: (g: Game) => Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta'> = () => ({ rumo: forward(), bicicleta: null }),
+  extra: (g: Game) => Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta' | 'destaque'> = () => ({ rumo: forward(), bicicleta: null }),
 ) {
   const ctx = canvas.getContext('2d')!
   let t: Transformacao = { f: forward(), escala: 1, cx: 0, cy: 0 }

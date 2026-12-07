@@ -23,6 +23,19 @@ import {
   type DiaryStore,
 } from '../core/diario.ts'
 import { esc } from './vocab.ts'
+import { langDisplayName, rtlAttr } from './direcao-texto.ts'
+import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
+import {
+  highlightButtonLabel,
+  highlightOf,
+  interfaceAnswer,
+  isInterfaceAnswer,
+  isOutOfUniverse,
+  matchInterfaceFaq,
+  suggestedInterfaceQuestions,
+  type GuideHighlight,
+  type GuideHighlightOpts,
+} from './guia-destaque.ts'
 
 export type GuideTab = 'guia' | 'diario'
 export type DiaryScope = 'city' | 'all'
@@ -56,6 +69,10 @@ export interface GuidePanelView {
   suggestions: readonly SuggestedQuestion[]
   lastAnswer?: GuideAnswer | null
   diary: DiaryStore
+  /** atalhos "Ajuda / Interface" (perguntas sobre botões, teclas e painéis) */
+  interfaceSuggestions?: readonly SuggestedQuestion[]
+  /** entrada por voz: sem a chave, o 🎤 aparece como suportado (o controlador decide de verdade) */
+  voz?: { suportado: boolean; idioma: IdiomaVoz }
 }
 
 export interface NpcAskView {
@@ -67,6 +84,21 @@ export interface NpcAskView {
   query?: string
   suggestions: readonly SuggestedQuestion[]
   answer?: NpcAnswer | null
+  /** profissão/ofício do morador (o que ele faz no mundo) */
+  npcProfession?: string
+  /** do que ele sabe falar e onde para (limites próprios) */
+  npcLimits?: string
+  voz?: { suportado: boolean; idioma: IdiomaVoz }
+}
+
+/** Placeholder do campo de busca: português ou o idioma da cidade. */
+export const guidePlaceholder = (lang: string) => `Pergunte em português ou em ${langDisplayName(lang)}…`
+
+/** Botão de destaque (mapa, missão, objeto, controle do HUD) de uma resposta. */
+export function renderHighlightButton(h: GuideHighlight, prefix: 'guia' | 'npc' = 'guia'): string {
+  const label = highlightButtonLabel(h)
+  const aria = h.label ? `${label.replace(/^\S+\s/, '')}: ${h.label}` : label.replace(/^\S+\s/, '')
+  return `<button type="button" class="${prefix}-destacar alvo-toque" data-${prefix}-highlight="${esc(h.kind)}"${h.label ? ` data-highlight-label="${esc(h.label)}"` : ''} aria-label="${esc(aria)}">${esc(label)}</button>`
 }
 
 function renderReferralBox(
@@ -98,8 +130,8 @@ function renderSuggestionButtons(
     .map(s => {
       const aria = `Perguntar: ${s.pt}`
       return `<button type="button" class="${btnClass} alvo-toque" ${attrName}="${esc(s.target)}" data-intent-id="${esc(s.intentId)}" aria-label="${esc(aria)}">
-        <span lang="${esc(lang)}">${esc(s.target)}</span>
-        <small>${esc(s.pt)}</small>
+        <span lang="${esc(lang)}"${rtlAttr(lang)}>${esc(s.target)}</span>
+        ${s.pt && s.pt !== s.target ? `<small>${esc(s.pt)}</small>` : ''}
       </button>`
     })
     .join('')
@@ -159,11 +191,16 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
         const refHtml = ans.referral
           ? renderReferralBox(ans.referral, 'guia', 'Onde continuar')
           : ''
-        answerHtml = `<article class="guia-resposta encontrada" aria-live="polite">
-          <div class="guia-resposta-topo">${topicHtml}<span class="guia-nivel">${esc(ans.level)}</span></div>
-          <p class="guia-fala-alvo" lang="${esc(ans.lang)}">${esc(ans.reply.target)}</p>
-          <p class="guia-fala-pt">${esc(ans.reply.pt)}</p>
+        const hl = highlightOf(ans)
+        const ui = isInterfaceAnswer(ans)
+        const hlHtml = hl ? `<div class="guia-destaque-acoes">${renderHighlightButton(hl, 'guia')}</div>` : ''
+        const ptHtml = ans.reply.pt && ans.reply.pt !== ans.reply.target ? `<p class="guia-fala-pt">${esc(ans.reply.pt)}</p>` : ''
+        answerHtml = `<article class="guia-resposta encontrada${ui ? ' interface' : ''}" aria-live="polite">
+          <div class="guia-resposta-topo">${ui ? '<span class="guia-topico interface">Ajuda · Interface</span>' : topicHtml}<span class="guia-nivel">${esc(ans.level)}</span></div>
+          <p class="guia-fala-alvo" lang="${esc(ans.lang)}"${rtlAttr(ans.lang)}>${esc(ans.reply.target)}</p>
+          ${ptHtml}
           ${clueHtml}
+          ${hlHtml}
           ${refHtml}
         </article>`
       } else {
@@ -174,7 +211,7 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
           'guia-sugestao',
         )
         answerHtml = `<article class="guia-resposta nao-entendido" aria-live="polite">
-          <p class="guia-fala-alvo" lang="${esc(ans.lang)}">${esc(ans.reply.target)}</p>
+          <p class="guia-fala-alvo" lang="${esc(ans.lang)}"${rtlAttr(ans.lang)}>${esc(ans.reply.target)}</p>
           <p class="guia-fala-pt">${esc(ans.reply.pt)}</p>
           ${fallbackBtns ? `<div class="guia-sugestoes-fallback"><p class="hint">Tente uma destas perguntas da cidade:</p>${fallbackBtns}</div>` : ''}
         </article>`
@@ -188,15 +225,26 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
           <div class="guia-sugestoes-lista">${renderSuggestionButtons(suggestList, view.lang, 'data-guia-suggest', 'guia-sugestao')}</div>
         </section>`
       : ''
+    const uiList = view.interfaceSuggestions ?? []
+    const uiHtml = uiList.length
+      ? `<section class="guia-sugestoes guia-ajuda-interface" aria-label="Ajuda sobre a interface">
+          <h3>Ajuda / Interface</h3>
+          <div class="guia-sugestoes-lista">${renderSuggestionButtons(uiList, 'pt', 'data-guia-suggest', 'guia-sugestao guia-sugestao-ui')}</div>
+        </section>`
+      : ''
+    const voz = view.voz ?? { suportado: true, idioma: 'alvo' as IdiomaVoz }
 
     bodyHtml = `<section class="guia-painel-aba" role="tabpanel" aria-label="Guia e FAQ">
       <form class="guia-form" data-guia-form="ask">
-        <label class="sr-only" for="guia-campo-pergunta">Perguntar sobre a cidade</label>
-        <input id="guia-campo-pergunta" class="guia-input" type="search" name="query" value="${esc(queryVal)}" placeholder="Pergunte em PT, DE ou FR (ex.: padaria, trem, livro)..." autocomplete="off" />
+        <label class="sr-only" for="guia-campo-pergunta">Perguntar sobre a cidade ou sobre o jogo</label>
+        <input id="guia-campo-pergunta" class="guia-input" type="search" name="query" value="${esc(queryVal)}" placeholder="${esc(guidePlaceholder(view.lang))}" autocomplete="off" dir="auto" />
+        ${renderVozHtml({ prefixo: 'guia', lang: view.lang, idioma: voz.idioma, suportado: voz.suportado })}
         <button type="submit" class="guia-enviar alvo-toque" data-guia-action="ask">Perguntar</button>
       </form>
+      <p class="guia-voz-status" role="status" aria-live="polite"></p>
       ${answerHtml}
       ${suggestHtml}
+      ${uiHtml}
     </section>`
   } else {
     const travelHtml = travelClues.length
@@ -224,7 +272,7 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
     </section>`
   }
 
-  return `<div class="guia-card" role="dialog" aria-modal="false" aria-label="${esc(`Guia e Diário — ${view.cityName}`)}">
+  return `<div class="card guia-card" role="dialog" aria-modal="false" aria-label="${esc(`Guia e Diário — ${view.cityName}`)}">
     <div class="guia-topo">
       <div>
         <h2>${esc(view.cityName)}</h2>
@@ -247,16 +295,28 @@ export function renderGuidePanelHtml(view: GuidePanelView): string {
 export function renderNpcAskHtml(view: NpcAskView): string {
   const ans = view.answer
   let answerHtml = ''
+  const fala = (cls: 'npc', a: NpcAnswer) => `<p class="${cls}-fala-alvo" lang="${esc(a.lang)}"${rtlAttr(a.lang)}>${esc(a.reply.target)}</p>
+        <p class="${cls}-fala-pt">${esc(a.reply.pt)}</p>`
 
   if (ans) {
-    if (ans.matched && ans.known) {
+    if (isOutOfUniverse(ans)) {
+      // Fronteira limpa: o morador vive no mundo e não sabe de botão nem de tecla. Nada de fato inventado nem de
+      // encaminhamento falso no Diário: só a fala dele e o convite para o Guia.
+      answerHtml = `<div class="npc-resposta fora-universo" aria-live="polite">
+        <span class="npc-badge fora-universo">Dentro do mundo · pergunte ao Guia</span>
+        ${fala('npc', ans)}
+        <p class="npc-fora-nota">${esc(view.npcName)} vive na cidade e não conhece os botões do jogo. O Guia explica a interface.</p>
+        <button type="button" class="npc-abrir-guia alvo-toque" data-npc-open-guide="${esc(ans.query)}" aria-label="Abrir Guia de ajuda com esta pergunta">❔ Abrir Guia de ajuda</button>
+      </div>`
+    } else if (ans.matched && ans.known) {
       const clueHtml = ans.diaryEntry
         ? `<p class="npc-diario-aviso" role="status">✓ ${ans.clue ? 'Pista anotada' : 'Anotado'} no Diário: <strong>${esc(ans.diaryEntry.title)}</strong></p>`
         : ''
+      const hl = highlightOf(ans)
       answerHtml = `<div class="npc-resposta sabe" aria-live="polite">
-        <p class="npc-fala-alvo" lang="${esc(ans.lang)}">${esc(ans.reply.target)}</p>
-        <p class="npc-fala-pt">${esc(ans.reply.pt)}</p>
+        ${fala('npc', ans)}
         ${clueHtml}
+        ${hl ? renderHighlightButton(hl, 'npc') : ''}
       </div>`
     } else if (ans.matched && !ans.known) {
       const refHtml = ans.referral
@@ -264,10 +324,9 @@ export function renderNpcAskHtml(view: NpcAskView): string {
         : ''
       answerHtml = `<div class="npc-resposta encaminhamento" aria-live="polite">
         <span class="npc-badge nao-sabe">Não sabe · encaminha</span>
-        <p class="npc-fala-alvo" lang="${esc(ans.lang)}">${esc(ans.reply.target)}</p>
-        <p class="npc-fala-pt">${esc(ans.reply.pt)}</p>
+        ${fala('npc', ans)}
         ${refHtml}
-        <p class="npc-diario-aviso" role="status">✓ Encaminhamento salvo no Diário.</p>
+        ${ans.referralEntry || ans.diaryEntry ? '<p class="npc-diario-aviso" role="status">✓ Encaminhamento salvo no Diário.</p>' : ''}
       </div>`
     } else {
       const retryBtns = renderSuggestionButtons(
@@ -278,32 +337,56 @@ export function renderNpcAskHtml(view: NpcAskView): string {
       )
       answerHtml = `<div class="npc-resposta nao-entendido" aria-live="polite">
         <span class="npc-badge nao-entendido">Não entendeu</span>
-        <p class="npc-fala-alvo" lang="${esc(ans.lang)}">${esc(ans.reply.target)}</p>
-        <p class="npc-fala-pt">${esc(ans.reply.pt)}</p>
+        ${fala('npc', ans)}
         ${retryBtns ? `<div class="npc-sugestoes-lista">${retryBtns}</div>` : ''}
       </div>`
     }
   }
 
-  const showTopSuggestions = !ans || ans.matched
+  const showTopSuggestions = !ans || ans.matched || isOutOfUniverse(ans)
   const suggestHtml =
     showTopSuggestions && view.suggestions.length
       ? `<div class="npc-sugestoes-lista">${renderSuggestionButtons(view.suggestions, view.lang, 'data-npc-suggest', 'npc-sugestao')}</div>`
       : ''
+  const voz = view.voz ?? { suportado: true, idioma: 'alvo' as IdiomaVoz }
+  const perfil = [
+    view.npcProfession ? `<span class="npc-perfil-item"><b>Ofício</b> ${esc(view.npcProfession)}</span>` : '',
+    view.npcTone ? `<span class="npc-perfil-item"><b>Jeito</b> ${esc(view.npcTone)}</span>` : '',
+    view.npcLimits ? `<span class="npc-perfil-item npc-limites"><b>Sabe</b> ${esc(view.npcLimits)}</span>` : '',
+  ].join('')
 
   return `<section class="npc-ask" data-npc-ask="${esc(view.npcId)}" aria-label="${esc(`Perguntar fora de missão para ${view.npcName}`)}">
     <div class="npc-ask-topo">
       <strong>Perguntar fora de missão</strong>
       <small>${esc(view.npcName)} · ${esc(view.npcTone)}</small>
     </div>
+    ${perfil ? `<p class="npc-perfil">${perfil}</p>` : ''}
     <form class="npc-ask-form" data-npc-ask-form="${esc(view.npcId)}">
       <label class="sr-only" for="npc-ask-input-${esc(view.npcId)}">Perguntar para ${esc(view.npcName)}</label>
-      <input id="npc-ask-input-${esc(view.npcId)}" class="npc-ask-input" type="search" name="query" value="${esc(view.query ?? '')}" placeholder="Perguntar algo a ${esc(view.npcName)}..." autocomplete="off" />
+      <input id="npc-ask-input-${esc(view.npcId)}" class="npc-ask-input" type="search" name="query" value="${esc(view.query ?? '')}" placeholder="Perguntar algo a ${esc(view.npcName)}..." autocomplete="off" dir="auto" />
+      ${renderVozHtml({ prefixo: 'npc-ask', lang: view.lang, idioma: voz.idioma, suportado: voz.suportado })}
       <button type="submit" class="npc-ask-enviar alvo-toque">Perguntar</button>
     </form>
+    <p class="npc-ask-voz-status" role="status" aria-live="polite"></p>
     ${answerHtml}
     ${suggestHtml}
   </section>`
+}
+
+/** Ofício do morador: o do perfil canônico (quando o motor tiver) ou "trabalha em <lugar>". */
+export function npcProfessionOf(profile: { profession?: unknown; place?: string } | undefined): string | undefined {
+  if (!profile) return undefined
+  if (typeof profile.profession === 'string' && profile.profession.trim()) return profile.profession.trim()
+  return profile.place ? `trabalha em ${profile.place}` : undefined
+}
+
+/** Limites do morador: os do perfil canônico ou os assuntos que ele conhece (o resto ele encaminha). */
+export function npcLimitsOf(profile: { limits?: unknown; knownTopics?: readonly KnowledgeTopic[] } | undefined): string | undefined {
+  if (!profile) return undefined
+  if (typeof profile.limits === 'string' && profile.limits.trim()) return profile.limits.trim()
+  if (Array.isArray(profile.limits) && profile.limits.length) return profile.limits.map(String).join(' · ')
+  const topics = (profile.knownTopics ?? []).map(t => TOPIC_LABEL[t]?.toLowerCase()).filter(Boolean)
+  return topics.length ? `${topics.join(', ')}. Fora disso, encaminha para quem sabe.` : undefined
 }
 
 export interface NavigateTarget {
@@ -323,6 +406,14 @@ export interface GuideControllerOptions {
   onNavigate?: (target: NavigateTarget) => void
   onAskResult?: (result: GuideAnswer) => void
   onOpen?: () => void
+  /** destaque pedido pela resposta (mapa, missão, objeto, controle do HUD) */
+  onHighlight?: (highlight: GuideHighlight, opts: GuideHighlightOpts) => void
+  /** fábrica do reconhecimento de voz (padrão: a do navegador; `null` desliga) */
+  voiceFactory?: FabricaReconhecedor | null
+  /** para o áudio do jogo antes de abrir o microfone (padrão: `onOpen`) */
+  onVoiceStart?: () => void
+  /** perguntas "Ajuda / Interface" (padrão: FAQ da interface) */
+  interfaceSuggestions?: () => readonly SuggestedQuestion[]
   now?: () => number
 }
 
@@ -335,8 +426,39 @@ export interface GuideController {
   setTab(tab: GuideTab): void
   setDiaryScope(scope: DiaryScope): void
   askGuideQuery(query: string): GuideAnswer
+  /** abre o Guia já com a pergunta respondida (ex.: vinda de um morador) */
+  openWithQuery(query: string): GuideAnswer
+  /** destaque da última resposta, se houver */
+  lastHighlight(): GuideHighlight | null
+  /** pistas e encaminhamentos ainda pendentes na cidade (badge do botão flutuante) */
+  pendingCount(): number
   resolveEntry(id: string): void
   render(): void
+}
+
+/** Pendências do Diário na cidade (o número do badge do #guiaFab). */
+export function pendingDiaryCount(diary: DiaryStore, cityId: string): number {
+  return diaryForCity(diary, cityId).filter(e => !e.resolved).length
+}
+
+/** Badge do botão flutuante: '' quando não há pendência, '9+' acima de nove. */
+export const fabBadgeText = (n: number): string => (n <= 0 ? '' : n > 9 ? '9+' : String(n))
+
+/**
+ * Motor + FAQ da interface: o motor responde primeiro (cidade, e interface quando ele souber);
+ * se ele não entender e a pergunta for sobre botões/teclas/painéis, a UI responde com um destaque.
+ */
+export function answerGuideQuestion(
+  base: KnowledgeBase,
+  cityId: string,
+  query: string,
+  level: Level,
+  flags: WorldFlags,
+): GuideAnswer {
+  const ans = askGuide(base, cityId, query, level, flags)
+  if (ans.matched) return ans
+  const faq = matchInterfaceFaq(query)
+  return faq ? interfaceAnswer(faq, cityId, level, query.trim()) : ans
 }
 
 /**
@@ -353,6 +475,9 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
   let lastCity = opts.getCityId()
 
   const now = () => (opts.now ? opts.now() : Date.now())
+  const voiceFactory = opts.voiceFactory === undefined ? fabricaDoNavegador() : opts.voiceFactory
+  const voiceState: { idioma: IdiomaVoz } = { idioma: 'alvo' }
+  let voice: ReturnType<typeof ligarVozEm> = null
 
   function recordIfPresent(entry?: DiaryEntryInput) {
     if (!entry) return
@@ -389,15 +514,38 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
       suggestions: suggestedQuestions(opts.base, cityId, undefined, opts.getFlags(), 6),
       lastAnswer,
       diary: opts.getDiary(),
+      interfaceSuggestions: opts.interfaceSuggestions ? opts.interfaceSuggestions() : suggestedInterfaceQuestions(4),
+      voz: { suportado: Boolean(voiceFactory), idioma: voiceState.idioma },
     }
+    voice?.parar()
     opts.container.innerHTML = renderGuidePanelHtml(view)
     opts.container.hidden = false
+    wireVoice(view.lang)
+  }
+
+  function wireVoice(lang: string) {
+    voice = null
+    if (typeof opts.container.querySelector !== 'function') return
+    const status = opts.container.querySelector<HTMLElement>('.guia-voz-status')
+    voice = ligarVozEm(opts.container, 'guia', {
+      fabrica: voiceFactory,
+      lang: () => lang,
+      estado: voiceState,
+      pararAudio: opts.onVoiceStart ?? opts.onOpen,
+      aoTexto: texto => {
+        const input = opts.container.querySelector<HTMLInputElement>('input[name="query"]')
+        if (input) input.value = texto
+        askGuideQuery(texto)
+      },
+      aoEstado: ouvindo => { if (status) status.textContent = ouvindo ? '🎤 Ouvindo…' : '' },
+      aoErro: msg => { if (status) status.textContent = msg },
+    })
   }
 
   function askGuideQuery(rawQuery: string): GuideAnswer {
     syncCityChange()
     query = rawQuery.trim()
-    const ans = askGuide(opts.base, opts.getCityId(), query, opts.getLevel(), opts.getFlags())
+    const ans = answerGuideQuestion(opts.base, opts.getCityId(), query, opts.getLevel(), opts.getFlags())
     lastAnswer = ans
     recordIfPresent(ans.diaryEntry)
     opts.onAskResult?.(ans)
@@ -434,6 +582,11 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
       askGuideQuery(btn.dataset.guiaSuggest)
       return
     }
+    if (btn.dataset.guiaHighlight) {
+      const hl = highlightOf(lastAnswer)
+      if (hl) opts.onHighlight?.(hl, { abrirMapa: hl.kind === 'mapa', andar: false })
+      return
+    }
     if (btn.dataset.diarioResolve) {
       resolveEntry(btn.dataset.diarioResolve)
       return
@@ -468,8 +621,18 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
   }
 
   function close() {
+    voice?.parar()
     openState = false
     render()
+  }
+
+  function openWithQuery(q: string): GuideAnswer {
+    tab = 'guia'
+    if (!openState) {
+      opts.onOpen?.()
+      openState = true
+    }
+    return askGuideQuery(q)
   }
 
   function toggle(nextTab?: GuideTab) {
@@ -492,6 +655,9 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
       if (openState) render()
     },
     askGuideQuery,
+    openWithQuery,
+    lastHighlight: () => highlightOf(lastAnswer),
+    pendingCount: () => pendingDiaryCount(opts.getDiary(), opts.getCityId()),
     resolveEntry,
     render,
   }
