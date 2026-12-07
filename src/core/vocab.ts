@@ -47,7 +47,7 @@ export interface VocabEntry {
   pt: string
   /** Referência opcional ao áudio já existente no manifesto. */
   audio?: VocabAudioRef
-  /** Histórico de encontros (diálogo, quest, desafio, migração). */
+  /** Histórico de encontros (diálogo, quest, desafio, migração, estação). */
   encontros: VocabEncounter[]
   /** Só palavras salvas entram na fila; encontros automáticos ficam no histórico. */
   saved: boolean

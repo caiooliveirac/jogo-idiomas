@@ -7,7 +7,7 @@ import { travelMotives, type TravelMotiveView } from '../core/world.ts'
 import { renderStationHtml, requestStationTravel } from './trem.ts'
 
 describe('painel da estação (renderStationHtml e requestStationTravel)', () => {
-  it('destaca a pista ativa com cidade, país, idioma, tempo, preço e aviso de viagem livre', () => {
+  it('destaca a pista ativa com cidade, país, idioma, viagem gratuita/instantânea e aviso de viagem livre (#597)', () => {
     const { content, map } = world.cities.freiburg
     const g = newGame(content, map, 'A1', {}, rpg)
     g.state.flags.push('pista:strasbourg-livro')
@@ -18,14 +18,32 @@ describe('painel da estação (renderStationHtml e requestStationTravel)', () =>
     expect(html).toContain('Strasbourg · Place de la Cathédrale')
     expect(html).toContain('França')
     expect(html).toContain('francês (fr)')
-    expect(html).toContain('80 min')
-    expect(html).toContain('19,90 €')
+    expect(html).toContain('grátis · instantâneo')
+    expect(html).not.toContain('19,90 €')
+    expect(html).not.toContain('80 min')
     expect(html).toContain('Pista ativa')
     expect(html).toContain('Pista do Herr Weber: livro raro com Henri na Maison Kammerzell')
     expect(html).toContain('class="destino com-pista"')
     expect(html).toContain('data-pista-ativa="true"')
     expect(html).toContain('Viagem livre em qualquer nível (A1, A2 ou B1)')
     expect(html).not.toContain('disabled')
+  })
+
+  it('mostra os nomes dos cinco idiomas (de/fr/ja/zh/arz) e lista todas as cidades a partir de qualquer uma (#597)', () => {
+    const { content, map } = world.cities.cairo
+    const g = newGame(content, map, 'A1', {}, rpg)
+    const html = renderStationHtml(g, world)
+    // O Cairo é a cidade atual: as outras quatro aparecem com o nome correto do idioma.
+    for (const rotulo of ['alemão (de)', 'francês (fr)', 'japonês (ja)', 'mandarim (zh)']) {
+      expect(html).toContain(rotulo)
+    }
+    const deKyoto = renderStationHtml(newGame(world.cities.kyoto.content, world.cities.kyoto.map, 'A1', {}, rpg), world)
+    expect(deKyoto).toContain('árabe egípcio (arz)')
+    const destinos = [...html.matchAll(/data-to="([^"]+)"/g)].map(m => m[1])
+    expect(destinos.sort()).toEqual(['freiburg', 'kyoto', 'strasbourg', 'xian'])
+    expect(html).toContain('sem saldo, sem nível, sem passagem')
+    expect(html).not.toContain('retorno de cortesia')
+    expect(html).not.toContain('passagem de prática')
   })
 
   it('exibe convite de exploração livre quando não há pista e nunca bloqueia por nível CEFR (A1/A2/B1)', () => {
@@ -74,27 +92,26 @@ describe('painel da estação (renderStationHtml e requestStationTravel)', () =>
     expect(html).toContain('Erro &lt;script&gt;bad()&lt;/script&gt;')
   })
 
-  it('recusa com mensagem limpa quando falta dinheiro e permite viajar quando há saldo', () => {
+  it('viaja sem saldo nenhum em A1, preserva o dinheiro e só recusa destino inválido (#597)', () => {
     const { content, map } = world.cities.freiburg
     const g = newGame(content, map, 'A1', {}, rpg)
-    g.state.hero.money = 500
+    g.state.hero.money = 0
 
-    const fail = requestStationTravel(g, world, 'strasbourg')
-    expect(fail.ok).toBe(false)
-    if (!fail.ok) {
-      expect(fail.error).toMatch(/Não dá: faltam 14,90 €\./)
-      const htmlErro = renderStationHtml(g, world, undefined, fail.error)
-      expect(htmlErro).toContain('<p class="erro" role="alert">Não dá: faltam 14,90 €.</p>')
-    }
-    expect(g.state.hero.city).toBe('freiburg')
-
-    // Com dinheiro suficiente em A1 (sem bloqueio por nível CEFR), embarca normalmente
-    g.state.hero.money = 3000
     const ok = requestStationTravel(g, world, 'strasbourg')
     expect(ok).toEqual({ ok: true, to: 'strasbourg', cityName: 'Strasbourg · Place de la Cathédrale' })
     expect(g.state.hero.city).toBe('strasbourg')
-    expect(g.state.hero.money).toBe(3000 - 1990)
-    expect(g.state.events.some(e => e.kind === 'money')).toBe(true)
+    expect(g.state.hero.money).toBe(0)
+    expect(g.state.events.some(e => e.text.includes('gratuita'))).toBe(true)
+
+    // Destino inexistente: erro legível, sem débito e sem mudar a cidade
+    const fail = requestStationTravel(g, world, 'atlantida')
+    expect(fail.ok).toBe(false)
+    if (!fail.ok) {
+      const htmlErro = renderStationHtml(g, world, undefined, fail.error)
+      expect(htmlErro).toContain(`<p class="erro" role="alert">${fail.error}</p>`)
+    }
+    expect(g.state.hero.city).toBe('strasbourg')
+    expect(g.state.hero.money).toBe(0)
   })
 
   it('destaca viagem motivada usando diretamente o DiaryStore (g.state.diary)', () => {
@@ -109,12 +126,13 @@ describe('painel da estação (renderStationHtml e requestStationTravel)', () =>
     expect(html).toContain('Strasbourg')
   })
 
-  it('mostra retorno de cortesia em Strasbourg quando falta saldo para voltar a Freiburg (regra 12)', () => {
+  it('volta de Strasbourg para Freiburg de graça com pouco saldo, sem cortesia nem passagem (#597)', () => {
     const { content, map } = world.cities.strasbourg
     const g = newGame(content, map, 'A2', {}, rpg)
     g.state.hero.money = 400
     const html = renderStationHtml(g, world)
-    expect(html).toContain('retorno de cortesia')
+    expect(html).not.toContain('retorno de cortesia')
+    expect(html).toContain('grátis · instantâneo')
     const ok = requestStationTravel(g, world, 'freiburg')
     expect(ok).toEqual({ ok: true, to: 'freiburg', cityName: 'Freiburg · Münsterplatz' })
     expect(g.state.hero.money).toBe(400)
