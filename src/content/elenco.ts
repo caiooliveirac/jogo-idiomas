@@ -968,6 +968,40 @@ export const elenco = {
       intervaloCumprimento: 30,
     },
   },
+  // Cairo (#544): Dr. Tarek, farmacêutico veterano na calçada leste da Shari' al-Muizz. Corpo base_old já rigado
+  // e conferido (zero .glb novo), distinto dos outros 5 do Cairo (fig_estudante, fig_trabalhador, base_young,
+  // player_f, player_m) e fora do pool da multidão. Idoso: devagar, mão na cintura, olha a rua, fala com calma.
+  tarek: {
+    modelo: 'base_old',
+    jeito: 'idoso',
+    altura: 1.72,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_9', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      cocar: ['Confused_Scratch'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      negar: ['Finger_Wag_No'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cintura', dur: [4, 7], peso: 3 },
+        { gesto: 'ocioso', dur: [6, 10], peso: 3 },
+        { gesto: 'olhar', dur: [4, 6], peso: 2 },
+        { gesto: 'cocar', dur: [2, 3], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'negar', 'falar', 'concordar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 60,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',
