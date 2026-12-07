@@ -514,7 +514,7 @@ describe('reuso do kit 3D (padaria-hug e antiquario-weber) e comportamento de NP
     const xs: number[] = []
     for (let stepIdx = 0; stepIdx < 750; stepIdx++) {
       const t = stepIdx / 10
-      padaria.update({ t, hugWork: t, player: { x: 0, z: 2.6 }, phase: 'explorar', talking: null }, 0.1)
+      padaria.update({ t, workClock: t, player: { x: 0, z: 2.6 }, phase: 'explorar', talking: null }, 0.1)
       xs.push(hug.group.position.x)
       if (hug.lastLugar === 'estante' && hug.lastGesto) gestosEstante.add(hug.lastGesto)
       if (hug.lastLugar === 'balcao' && hug.lastGesto) gestosBalcao.add(hug.lastGesto)
@@ -524,13 +524,13 @@ describe('reuso do kit 3D (padaria-hug e antiquario-weber) e comportamento de NP
     expect([...gestosBalcao].some(g => g === 'cobrar' || g === 'ocioso' || g === 'cintura')).toBe(true)
 
     // Ao se aproximar no raio de notar, Frau Hug acena
-    padaria.update({ t: 120, hugWork: 0.5, player: { x: -0.6, z: -0.4 }, phase: 'explorar', talking: null }, 0.1)
+    padaria.update({ t: 120, workClock: 0.5, player: { x: -0.6, z: -0.4 }, phase: 'explorar', talking: null }, 0.1)
     expect(hug.lastGesto).toBe('acenar')
 
     // Em diálogo, Frau Hug alterna gestos de conversa
     const gestosConversa = new Set<string>()
     for (let k = 0; k < 200; k++) {
-      padaria.update({ t: 130 + k * 0.25, hugWork: 0.5, player: { x: 0.6, z: 0.1 }, phase: 'dialogo', talking: 'hug' }, 0.25)
+      padaria.update({ t: 130 + k * 0.25, workClock: 0.5, player: { x: 0.6, z: 0.1 }, phase: 'dialogo', talking: 'hug' }, 0.25)
       if (hug.lastGesto) gestosConversa.add(hug.lastGesto)
     }
     expect(gestosConversa.has('falar')).toBe(true)
@@ -541,7 +541,7 @@ describe('reuso do kit 3D (padaria-hug e antiquario-weber) e comportamento de NP
     expect(weber.ator).toBeNull()
     const targetPlayer: Vec = { x: -0.8, z: 0.8 }
     for (let k = 0; k < 40; k++) {
-      antiquario.update({ t: k * 0.1, hugWork: 0, player: targetPlayer, phase: 'explorar', talking: null }, 0.1)
+      antiquario.update({ t: k * 0.1, workClock: 0, player: targetPlayer, phase: 'explorar', talking: null }, 0.1)
     }
     const expectedYaw = Math.atan2(targetPlayer.x - weber.def.at.x, targetPlayer.z - weber.def.at.z)
     const angleErr = Math.abs(Math.atan2(Math.sin(expectedYaw - weber.group.rotation.y), Math.cos(expectedYaw - weber.group.rotation.y)))
@@ -839,7 +839,7 @@ describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge d
     const gestosBalcao = new Set<string>()
     for (let i = 0; i < 600; i++) {
       const t = i / 10
-      padaria.update({ t, hugWork: t, player: { x: 0, z: -2.8 }, phase: 'explorar', talking: null }, 0.1)
+      padaria.update({ t, workClock: t, player: { x: 0, z: -2.8 }, phase: 'explorar', talking: null }, 0.1)
       const expected = interiorNpcPosition(hugCore, t)
       expect(hugRender.group.position.x).toBeCloseTo(expected.pos.x, 4)
       expect(hugRender.group.position.z).toBeCloseTo(expected.pos.z, 4)
@@ -1104,14 +1104,26 @@ describe('placas 3D e quadros com escrita árabe (RTL)', () => {
     vi.unstubAllGlobals()
   })
 
-  it('quadro-mapa: legenda árabe RTL; Freiburg/Straßburg e legenda alemã LTR', () => {
+  it('quadro-mapa: pontos e legenda vêm da fixture; árabe RTL, latino LTR; sem declaração, neutro', () => {
+    const mapa = { pontos: [{ x: 0.68, y: 0.66, label: 'Freiburg' }, { x: 0.30, y: 0.34, label: 'Straßburg' }], legenda: 'Oberrhein · Elsass' }
     let escritos = canvasEspiao()
-    boardTexture('القاهرة', true, tema)
+    boardTexture('القاهرة', true, tema, mapa)
     expect(escritos.at(-1)).toEqual({ texto: 'القاهرة', dir: 'rtl' })
     expect(escritos.filter(e => e.texto === 'Freiburg').map(e => e.dir)).toEqual(['ltr'])
     escritos = canvasEspiao()
-    boardTexture('Oberrhein', true, tema)
+    boardTexture('Oberrhein', true, tema, mapa)
     expect(escritos.every(e => e.dir === 'ltr')).toBe(true)
+    // sem mapa declarado: nenhum nome de cidade hardcoded, só a legenda informada
+    escritos = canvasEspiao()
+    boardTexture('Rhein', true, tema)
+    expect(escritos.map(e => e.texto)).toEqual(['Rhein'])
+    vi.unstubAllGlobals()
+  })
+
+  it('quadro de giz sem texto declarado fica vazio (fallback neutro, sem cidade)', () => {
+    const escritos = canvasEspiao()
+    boardTexture('', false, tema)
+    expect(escritos).toEqual([])
     vi.unstubAllGlobals()
   })
 

@@ -3,11 +3,15 @@ import { describe, expect, it } from 'vitest'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { cairoMapa } from '../content/cairo-mapa.ts'
+import { xianMapa } from '../content/xian-mapa.ts'
 import { montarHorizonte, ocupado, PALETA_HORIZONTE, perfilCrista } from './horizonte.ts'
+import { horizonteDoMapa } from './pacote.ts'
 
-describe('horizonte de Freiburg', () => {
+describe('horizonte de Freiburg (pico e torre declarados no pacote)', () => {
   const rua = new THREE.Group()
   const h = montarHorizonte(freiburgMapa, rua)
+  const pico = horizonteDoMapa(freiburgMapa).pico
   const telhados = rua.getObjectByName('telhados-ao-longe') as THREE.Mesh
 
   it('a cidade continua além da borda: casario e árvores ao longe, com poucas chamadas', () => {
@@ -38,13 +42,26 @@ describe('horizonte de Freiburg', () => {
     expect(fachadas.size).toBe(8)
   })
 
-  it('Floresta Negra alta a leste, planície do Reno baixa a oeste, Schlossberg o ponto mais alto da frente', () => {
-    const leste = perfilCrista(0.3, 0), oeste = perfilCrista(Math.PI, 0)
+  it('Floresta Negra alta a leste, planície do Reno baixa a oeste, pico declarado o ponto mais alto da frente', () => {
+    const leste = perfilCrista(0.3, 0, pico), oeste = perfilCrista(Math.PI, 0, pico)
     expect(leste).toBeGreaterThan(oeste * 2)
-    const pico = perfilCrista(5.95, 0)
-    for (let a = 0; a < Math.PI * 2; a += 0.05) expect(perfilCrista(a, 0)).toBeLessThanOrEqual(pico + 0.01)
+    const topo = perfilCrista(pico!.angulo, 0, pico)
+    for (let a = 0; a < Math.PI * 2; a += 0.05) expect(perfilCrista(a, 0, pico)).toBeLessThanOrEqual(topo + 0.01)
     // crista de trás sobe acima da da frente em algum trecho (camadas visíveis)
-    expect([...Array(60)].some((_, i) => perfilCrista(i / 10, 2) > perfilCrista(i / 10, 0) + 3)).toBe(true)
+    expect([...Array(60)].some((_, i) => perfilCrista(i / 10, 2, pico) > perfilCrista(i / 10, 0, pico) + 3)).toBe(true)
+  })
+
+  it('sem pico declarado a crista da frente não tem o morro colado (cidade genérica)', () => {
+    const comPico = perfilCrista(5.95, 0, pico)
+    const semPico = perfilCrista(5.95, 0)
+    expect(comPico).toBeGreaterThan(semPico + 20)
+  })
+
+  it('a torre do pico aparece só quando o pacote a declara', () => {
+    expect(rua.getObjectByName('torre-horizonte')).toBeTruthy()
+    const semTorre = new THREE.Group()
+    montarHorizonte(strasbourgMapa, semTorre)
+    expect(semTorre.getObjectByName('torre-horizonte')).toBeUndefined()
   })
 
   it('à noite os morros viram silhueta e as estrelas aparecem', () => {
@@ -60,32 +77,32 @@ describe('horizonte de Freiburg', () => {
   })
 })
 
-describe('horizonte fora da Europa', () => {
+describe('horizonte por estilo de cidade (sem if por cidade)', () => {
   const corCampo = (rua: THREE.Object3D) => ((rua.getObjectByName('campo') as THREE.Mesh).material as THREE.MeshLambertMaterial).color.getHexString()
   const corCrista = (rua: THREE.Object3D) => ((rua.getObjectByName('crista-0') as THREE.Mesh).material as THREE.MeshBasicMaterial).color.getHexString()
 
-  it('estilo egito (Cairo) não recebe o casario europeu de fundo; Freiburg, Strasbourg (sem estilo) continuam recebendo', () => {
+  it('estilo egito (Cairo) não recebe o casario europeu de fundo; Freiburg e Strasbourg continuam recebendo', () => {
     const cairo = new THREE.Group()
-    montarHorizonte({ ...freiburgMapa, estilo: 'egito' }, cairo, false)
+    montarHorizonte(cairoMapa, cairo)
     expect(cairo.getObjectByName('casario-de-fundo')).toBeUndefined()
     expect(cairo.getObjectByName('telhados-ao-longe')).toBeUndefined()
     expect(cairo.getObjectByName('campo')).toBeTruthy()
-    for (const m of [freiburgMapa, strasbourgMapa, { ...freiburgMapa, estilo: 'europa' as const }]) {
+    for (const m of [freiburgMapa, strasbourgMapa]) {
       const rua = new THREE.Group()
       montarHorizonte(m, rua)
       expect(rua.getObjectByName('casario-de-fundo')).toBeTruthy()
     }
     const kyoto = new THREE.Group()
-    montarHorizonte(kyotoMapa, kyoto, false)
+    montarHorizonte(kyotoMapa, kyoto)
     expect(kyoto.getObjectByName('casario-de-fundo')).toBeUndefined()
   })
 
   it('Cairo: campo e morros em areia/ocre; Freiburg, Strasbourg e Kyoto mantêm o verde de sempre', () => {
     const cairo = new THREE.Group(), freiburg = new THREE.Group(), kyoto = new THREE.Group(), stras = new THREE.Group()
-    const hc = montarHorizonte({ ...freiburgMapa, estilo: 'egito' }, cairo, false)
+    const hc = montarHorizonte(cairoMapa, cairo)
     const hf = montarHorizonte(freiburgMapa, freiburg)
-    const hk = montarHorizonte(kyotoMapa, kyoto, false)
-    const hs = montarHorizonte(strasbourgMapa, stras, false)
+    const hk = montarHorizonte(kyotoMapa, kyoto)
+    const hs = montarHorizonte(strasbourgMapa, stras)
     for (const h of [hc, hf, hk, hs]) h.aplicar('#d8e4ee', 0)
     expect(corCampo(cairo)).toBe(new THREE.Color(PALETA_HORIZONTE.egito.campo).getHexString())
     for (const rua of [freiburg, kyoto, stras]) expect(corCampo(rua)).toBe('7d8a5c')
@@ -96,18 +113,21 @@ describe('horizonte fora da Europa', () => {
     expect(verde.g).toBeGreaterThan(verde.r)
     expect(corCrista(kyoto)).toBe(corCrista(freiburg))
   })
-  it("estilo 'china' (Xi'an): nenhum casario europeu pintado ao fundo", () => {
+
+  it("estilo 'china' (Xi'an): nenhum casario europeu pintado ao fundo nem torre", () => {
     const rua = new THREE.Group()
-    const h = montarHorizonte({ ...freiburgMapa, estilo: 'china' }, rua, false)
+    const h = montarHorizonte(xianMapa, rua)
     expect(h.casas).toBe(0)
     expect(rua.getObjectByName('casario-de-fundo')).toBeUndefined()
     expect(rua.getObjectByName('telhados-ao-longe')).toBeUndefined()
-    expect(rua.getObjectByName('schlossbergturm')).toBeUndefined()
+    expect(rua.getObjectByName('torre-horizonte')).toBeUndefined()
     expect(rua.getObjectByName('campo')).toBeDefined()
   })
-  it("estilo 'europa' explícito continua com o casario", () => {
+
+  it('paleta declarada no pacote sobrescreve a do estilo', () => {
     const rua = new THREE.Group()
-    expect(montarHorizonte({ ...freiburgMapa, estilo: 'europa' }, rua, false).casas).toBeGreaterThan(200)
-    expect(rua.getObjectByName('casario-de-fundo')).toBeDefined()
+    const h = montarHorizonte({ ...freiburgMapa, horizonte: { paleta: { campo: '#123456' } } } as typeof freiburgMapa, rua)
+    h.aplicar('#d8e4ee', 0)
+    expect(corCampo(rua)).toBe('123456')
   })
 })

@@ -28,10 +28,13 @@ export function streetCamera(map?: MapData | null, options: CameraOptions = {}) 
   const ceilingY = options.ceilingY
   const ceilingClear = Math.max(c.margemParede, c.folgaCamera + c.perto)
 
+  const anchors = map?.anchors as { lookAt?: Vec; hug?: Vec; start: Vec } | undefined
+  const alvo = anchors?.lookAt ?? anchors?.hug
+  const from = options.initialPos ?? anchors?.start
   let yaw = options.initialHeading !== undefined
     ? options.initialHeading
-    : map
-      ? Math.atan2(map.anchors.hug.x - (options.initialPos ?? map.anchors.start).x, map.anchors.hug.z - (options.initialPos ?? map.anchors.start).z)
+    : alvo && from
+      ? Math.atan2(alvo.x - from.x, alvo.z - from.z)
       : 0
   let pitch: number = c.inclinacao
   let reach: number = baseDist, manualFor = 0

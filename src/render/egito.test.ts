@@ -173,7 +173,7 @@ describe('arquitetura do Cairo (greybox, render/egito.ts)', () => {
 
   it('horizonte do Cairo sem casario europeu de fundo', () => {
     const rua = new THREE.Group()
-    montarHorizonte(mapa([casa, arco]), rua, false)
+    montarHorizonte(mapa([casa, arco]), rua)
     expect(rua.getObjectByName('casario-de-fundo')).toBeUndefined()
   })
 })

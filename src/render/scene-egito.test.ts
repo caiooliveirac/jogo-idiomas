@@ -6,8 +6,11 @@ import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import type { Box, MapData } from '../core/map.ts'
 import { newGame } from '../core/game.ts'
-import { createView, MULTIDAO_POR_CIDADE } from './scene.ts'
+import { createView } from './scene.ts'
+import { multidaoDoMapa } from './pacote.ts'
 import { multidaoCairo } from '../content/multidao-cairo.ts'
+import { cairo } from '../content/cairo.ts'
+import { cairoMapa } from '../content/cairo-mapa.ts'
 
 const loads = vi.hoisted(() => ({ scene: null as THREE.Scene | null, marcos: [] as string[] }))
 vi.mock('three', async importOriginal => {
@@ -116,8 +119,11 @@ it('modelo pintado acoplado pelo name esconde todo o greybox egípcio (instânci
   expect(grupoDe(rua, casa).getObjectByName('casa-cairo')!.visible).toBe(true)
 })
 
-it('multidão por cidade: Freiburg e Cairo registradas; cidade sem multidão fica de fora', () => {
-  expect(MULTIDAO_POR_CIDADE.freiburg).toBeTruthy()
-  expect(MULTIDAO_POR_CIDADE.cairo).toBe(multidaoCairo)
-  expect(MULTIDAO_POR_CIDADE.kyoto).toBeUndefined()
+it('multidão vem do pacote da cidade (map.multidao); o render não registra cidade nenhuma', () => {
+  // Cairo declara a sua multidão no mapa (t2); enquanto o campo não chega, o repasse de transição cobre.
+  expect(multidaoDoMapa(cairoMapa, cairo)).toBe(multidaoCairo)
+  expect(multidaoDoMapa({ ...cairoMapa, multidao: multidaoCairo }, cairo)).toBe(multidaoCairo)
+  // cidade sintética sem multidão e sem registro: fica de fora, sem erro
+  const synthetic = { ...cairoMapa, multidao: undefined }
+  expect(multidaoDoMapa(synthetic, { ...cairo, id: 'cidade-sintetica' })).toBeUndefined()
 })
