@@ -489,14 +489,16 @@ export function interiorNpcPosition(npc: InteriorNpcDef, hugWork: number): Inter
     : { x: npc.at.x + offset, z: npc.at.z }
   const velocidade = w.velocidade * scale
   const atNegative = offset < 0
-  const place = npc.work.places
+  // parada no meio do balcão (vitrine): olha para a frente da loja, rótulo próprio para o gesto
+  const noMeio = w.posto === 'vitrine'
+  const place = noMeio ? 'vitrine' : npc.work.places
     ? (atNegative ? npc.work.places.negative : npc.work.places.positive)
     : undefined
   const moving = w.sentido !== 0 && velocidade > 0.12
   const moveFacing = npc.work.axis === 'z'
     ? Math.atan2(0, w.sentido)
     : Math.atan2(w.sentido, 0)
-  const idleFacing = atNegative
+  const idleFacing = noMeio ? npc.facing : atNegative
     ? (npc.work.facingNegative ?? npc.facing)
     : (npc.work.facingPositive ?? npc.facing)
   return {

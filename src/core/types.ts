@@ -130,7 +130,7 @@ export interface NpcDef {
   /** Modelo pintado em public/modelos/<modelo>.glb; sem ele (ou até carregar) fica o boneco simples. */
   modelo?: string
   /** Passeia em laço por estes pontos, parando em cada um (ex.: o oficial em andança cruzando a praça). */
-  ronda?: { pontos: Vec[]; velocidade: number; parada: number }
+  ronda?: { pontos: Vec[]; velocidade: number; parada: number; paradas?: { dur?: number; lugar?: string; olhar?: Vec }[] }
   /** faz a ronda de bicicleta (desce e fica ao lado dela nas paradas) */
   bicicleta?: boolean
   /** Itens do currículo que este morador tem motivo para puxar na conversa livre (gostos, ofício, lugar). */

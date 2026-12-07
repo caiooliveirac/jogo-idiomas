@@ -14,6 +14,7 @@ import { dist, distToPath, moveToward, pathLength, pointAt, walkingRoute, type M
 import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, fmtMoney, gainStat, gainXp, normalizeHero, recordItemProvenance, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
 import { clipId } from './clip.ts'
+import { rotinaViva, type RotinaViva } from './rotina-viva.ts'
 import {
   cloneVocabStore, emptyVocabStore, lexToVocab, lookup, normalizeVocabStore, vocabKey,
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
@@ -65,6 +66,12 @@ export interface State {
   route: Vec[]
   lena: Vec
   hugWork: number
+  /** Semente desta entrada na cidade: cada visita encontra os moradores noutro ponto da rotina (rotina-viva.ts). */
+  rotinaSemente?: number
+  /** Segundos que cada morador passou conversando: o relógio da rotina dele não corre na conversa (sem salto). */
+  npcPausa?: Record<string, number>
+  /** Morador na conversa livre aberta agora (main.ts): para, olha para o jogador e retoma depois do mesmo ponto. */
+  conversaCom?: string | null
   boat: BoatEvent
   node: string | null
   shown: Line[]
@@ -308,6 +315,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     state: {
       level, phase: 'explorar', t: 0,
       player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
+      rotinaSemente: sementeDaEntrada(memory.now), npcPausa: {}, conversaCom: null,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
       boats: [], carrying: boatCaught, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
@@ -520,6 +528,24 @@ export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto
   return e
 }
 
+/** Semente da entrada: o instante (s) em que a visita começou; `?semente=` ou teste podem fixar. */
+export function sementeDaEntrada(now: number | undefined): number {
+  return (Math.floor((now ?? 0) / 1000) * 2654435761) >>> 0
+}
+
+/** Estado vivo (posição, andar/parar, lugar, para onde olha) de um morador da rua; null se não existe. */
+export function npcRotina(g: Game, id: string): RotinaViva | null {
+  const npc = g.city.npcs.find(n => n.id === id)
+  if (!npc) return null
+  const s = g.state
+  return rotinaViva(npc, s.t, s.npcPausa?.[id] ?? 0, s.rotinaSemente ?? 0)
+}
+
+/** Quem está conversando com o jogador agora (diálogo de cena ou conversa livre). */
+export function interlocutor(s: State): string | null {
+  return s.phase === 'dialogo' && s.talking ? s.talking : s.conversaCom ?? null
+}
+
 /** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, Lena/âncoras). */
 export function npcPos(g: Game, id: string): Vec {
   const interior = activeInterior(g)
@@ -531,8 +557,9 @@ export function npcPos(g: Game, id: string): Vec {
     return g.state.player
   }
   if (g.city.lostItem && id === 'lena') return g.state.lena
-  return g.city.npcs.find(n => n.id === id)?.at
-    ?? g.city.spots?.find(sp => sp.id === id)?.at
+  const npc = g.city.npcs.find(n => n.id === id)
+  if (npc) return npc.ronda ? npcRotina(g, id)!.pos : npc.at
+  return g.city.spots?.find(sp => sp.id === id)?.at
     ?? g.state.player
 }
 
@@ -1391,6 +1418,9 @@ export function step(g: Game, dt: number) {
   const navMap = interior ? interiorMapData(interior) : m
   s.t += dt
   if (s.phase !== 'dialogo') s.hugWork += dt
+  // quem conversa com o jogador fica parado: o relógio da rotina dele desconta o tempo de conversa
+  const pausado = interlocutor(s)
+  if (pausado) (s.npcPausa ??= {})[pausado] = (s.npcPausa[pausado] ?? 0) + dt
   if (s.bubble && s.t > s.bubble.until) s.bubble = null
   if (s.target && !s.pilotando && s.phase !== 'dialogo' && s.phase !== 'fim') {
     s.player = moveToward(navMap, s.player, s.target, travelSpeed(g) * dt)
