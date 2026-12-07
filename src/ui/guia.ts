@@ -35,6 +35,7 @@ const TOPIC_LABEL: Record<KnowledgeTopic, string> = {
   pista: 'Pista',
   viagem: 'Viagem',
   costume: 'Costume',
+  interface: 'Interface',
 }
 
 const DIARY_KIND_LABEL: Record<DiaryKind, string> = {

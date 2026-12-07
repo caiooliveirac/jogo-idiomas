@@ -223,7 +223,8 @@ export function hasCJK(s: string): boolean {
 /**
  * Normalização determinística multilíngue (`pt`, `de`, `fr`, `ja`, `zh`, `arz`):
  * - caixa baixa; `ß -> ss`, ligaduras `œ -> oe`, `æ -> ae`
- * - remoção de diacríticos latinos (NFD) e de harakat/tatweel árabes; alef (أ إ آ → ا)
+ * - remoção de diacríticos latinos (NFD) e de harakat/tatweel árabes; variantes de alef unificadas
+ * - recompõe em NFC para não quebrar kana sonoro japonês (で = て + ゙) nem sílabas compostas
  * - ʿ/ʾ e apóstrofos viram separadores; preserva letras/números Unicode (CJK e árabe)
  * - pontuação vira espaço simples
  */
@@ -237,6 +238,7 @@ export function normalizeText(input: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[ً-ٰٟـ]/g, '')
     .replace(/[أإآ]/g, 'ا')
+    .normalize('NFC')
     .replace(/['’`ʿʾ-]+/g, ' ')
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')

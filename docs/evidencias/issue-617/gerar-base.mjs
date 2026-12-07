@@ -5,7 +5,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const PATH = 'src/content/data/conhecimento.json'
-const base = JSON.parse(readFileSync(PATH, 'utf8'))
+// Fonte pristine (pré-#617): o gerador é idempotente e reproduzível a partir deste snapshot.
+const ORIGINAL = 'docs/evidencias/issue-617/conhecimento-original.json'
+const base = JSON.parse(readFileSync(ORIGINAL, 'utf8'))
 base.schemaVersion = '1.2.0'
 
 const bi = (target, pt) => ({ target, pt })
@@ -387,7 +389,7 @@ I({ intentId: 'kyoto:oficina-haruto', city: 'kyoto', topic: 'profissao',
   suggestedQuestion: bi('はるとさんの こうぼうは どこですか？', 'Onde fica a oficina do Haruto e o que ele faz?'),
   aliases: {
     pt: ['haruto', 'oficina', 'carpinteiro', 'templo sem prego', 'madeira', 'miyadaiku', 'encaixe', 'kanna', 'plaina'],
-    ja: ['はると', 'こうぼう', '大工', '宮大工', 'くぎ', '木', 'かんな', 'くみもの'],
+    ja: ['はると', 'こうぼう', '大工', '宮大工', 'くぎ', 'かんな', 'くみもの'],
     rom: ['haruto', 'koubou', 'daiku', 'miyadaiku', 'kugi', 'ki', 'kanna', 'kumimono'],
   },
   fact: { id: 'fact:kyoto:oficina-haruto', data: { place: 'はるとの こうぼう', npcId: 'haruto' },
@@ -503,8 +505,8 @@ I({ intentId: 'xian:paomo-laoma', city: 'xian', topic: 'preco',
   suggestedQuestion: bi('羊肉泡馍多少钱？', 'Quanto custa o paomo de carneiro na loja do Lǎo Mǎ?'),
   aliases: {
     pt: ['paomo', 'laoma', 'pao no caldo', 'carneiro', 'tigela', 'quanto custa o paomo', 'yangrou paomo', 'baimo'],
-    zh: ['羊肉泡馍', '泡馍', '老马', '二十块', '掰馍', '碗', '多少钱'],
-    rom: ['paomo', 'yangrou paomo', 'laoma', 'ershi kuai', 'baimo', 'wan', 'duoshao qian'],
+    zh: ['羊肉泡馍', '泡馍', '老马', '二十块', '掰馍'],
+    rom: ['paomo', 'yangrou paomo', 'laoma', 'ershi kuai', 'baimo'],
   },
   fact: { id: 'fact:xian:paomo-laoma', data: { paomoYuan: 20, paomoCents: 300, place: '老马泡馍馆', npcId: 'laoma' },
     text: L(
@@ -579,7 +581,7 @@ I({ intentId: 'xian:yaodian-hejie', city: 'xian', topic: 'lugar',
   suggestedQuestion: bi('药店在哪里？大皮院有药店吗？', 'Onde fica a farmácia da Hé Jiě no 大皮院?'),
   aliases: {
     pt: ['yaodian', 'hejie', 'farmacia', 'remedio', 'dapiyuan', 'dor de cabeca', 'agua quente', 'tres vezes por dia'],
-    zh: ['药店', '何姐', '大皮院', '药', '感冒药', '头疼', '热水', '一天三次', '不舒服'],
+    zh: ['药店', '何姐', '大皮院', '感冒药', '头疼', '热水', '一天三次', '不舒服'],
     rom: ['yaodian', 'hejie', 'dapiyuan', 'yao', 'ganmaoyao', 'touteng', 'reshui', 'yi tian san ci', 'bu shufu'],
   },
   fact: { id: 'fact:xian:yaodian-hejie', data: { place: '大皮院', npcId: 'hejie', remedioYuan: 20, dose: '一天三次' },

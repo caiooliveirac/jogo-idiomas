@@ -192,7 +192,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
     Reflect.deleteProperty(badQuest[0], 'bloqueadaPorNivel')
     expect(validateStoryletWorld(world, badQuest, rpg, audioFiles()).some(e => e.code === 'cefr-lock-forbidden')).toBe(true)
     const badKnowledge = structuredClone(CANONICAL_KNOWLEDGE)
-    badKnowledge.intents[0].referral.npcId = 'morador-inexistente'
+    badKnowledge.intents[0].referral!.npcId = 'morador-inexistente'
     expect(validateStoryletWorld(world, QUESTS, rpg, audioFiles(), badKnowledge).some(e => e.code === 'unknown-npc')).toBe(true)
   })
 })
