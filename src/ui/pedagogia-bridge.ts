@@ -257,12 +257,14 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   const s = g.state
   const chs = g.city.challenges ?? []
   const out: NpcChoiceStatus[] = []
-  // Participantes de atividade que o pacote ainda não declara como NPC (compatibilidade até t2/#620).
-  const noPacote = new Set(g.city.npcs.map(n => n.id))
-  for (const st of npcsAtividade(g)) if (!noPacote.has(st.npcId)) out.push(st)
+  // Participantes de atividade: o bloco de compatibilidade fornece o status completo (t5 religa ao
+  // hook do núcleo). Desde t1 (#619) a Lena também está em city.npcs: entra uma vez só, aqui.
+  const daAtividade = npcsAtividade(g)
+  const idsAtividade = new Set(daAtividade.map(st => st.npcId))
+  for (const st of daAtividade) out.push(st)
   for (const n of g.city.npcs) {
-    // t4: morador conduzido por atividade (a Lena) já entrou acima pelo bloco legado.
-    if (n.atividade && g.city.lostItem) continue
+    // Morador já listado acima como participante de atividade não duplica no quadro.
+    if (idsAtividade.has(n.id)) continue
     if (!npcIsInteractive(g.city, n)) continue
     const p = npcProgress(s, g.city, n.id)
     if ((n.if || !n.node) && !p.available && !p.done) continue

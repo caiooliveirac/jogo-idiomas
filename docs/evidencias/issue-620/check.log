@@ -1,0 +1,733 @@
+
+> check
+> node scripts/vozes.mjs --juntar && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+manifesto de vozes: 6425 clipes de 5 cidades → public/voz/manifest.json
+
+ RUN  v5.1.2 /work/repo
+
+ ❯ src/ui/missao.test.ts (18 tests | 3 failed) 169ms
+   × quadro de escolha livre lista todos os NPCs simultâneos com status, afinidade e botão de foco 15ms
+   ❯ Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28) (3)
+     × Freiburg exibe >= 7 opções simultâneas com progresso por NPC e filtros por interesse, habilidade e NPC sem trancar nada 25ms
+   ❯ portabilidade do quadro, dos cartões e da nova visita (#622) (5)
+     × atividade em andamento marca o cartão do participante no quadro (sem checagem por nome) 3ms
+ ❯ src/core/mundo-integrado.test.ts (28 tests | 6 failed) 46790ms
+   ❯ revisão #44: escolhas reais e persistência #18 (17)
+     × A1: todos os moradores podem ser a primeira escolha e o percurso não força Lena 29ms
+     × A1: atravessa Freiburg visitando os 18 moradores em ordens opostas 413ms
+     × A2: todos os moradores podem ser a primeira escolha e o percurso não força Lena 2ms
+     × A2: atravessa Freiburg visitando os 18 moradores em ordens opostas 405ms
+     × B1: todos os moradores podem ser a primeira escolha e o percurso não força Lena 2ms
+     × B1: atravessa Freiburg visitando os 18 moradores em ordens opostas 403ms
+ ❯ src/ui/cidade-compat.test.ts (14 tests | 1 failed) 31ms
+   ❯ hooks genéricos de atividade na cidade sintética (sem Freiburg) (5)
+     × workClock lê o relógio de trabalho do núcleo (hugWork hoje, workClock depois de t1) 16ms
+não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A1: todos os moradores podem ser a primeira escolha e o percurso não força Lena
+ FAIL  src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A2: todos os moradores podem ser a primeira escolha e o percurso não força Lena
+ FAIL  src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > B1: todos os moradores podem ser a primeira escolha e o percurso não força Lena
+AssertionError: expected [ 'hug', 'jonas', 'mia', …(15) ] to have a length of 19 but got 18
+
+- Expected
++ Received
+
+- 19
++ 18
+
+ ❯ src/core/mundo-integrado.test.ts:55:19
+     53|     it(`${level}: todos os moradores podem ser a primeira escolha e o …
+     54|       const ids = cityNpcStatuses(start(level)).map(n => n.npcId)
+     55|       expect(ids).toHaveLength(19) // 18 da #21 + Haruto (entrada de K…
+       |                   ^
+     56|       for (const id of ids) {
+     57|         const g = start(level)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A1: atravessa Freiburg visitando os 18 moradores em ordens opostas
+ FAIL  src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > A2: atravessa Freiburg visitando os 18 moradores em ordens opostas
+ FAIL  src/core/mundo-integrado.test.ts > revisão #44: escolhas reais e persistência #18 > B1: atravessa Freiburg visitando os 18 moradores em ordens opostas
+AssertionError: expected 'antes' to be 'fugindo' // Object.is equality
+
+Expected: "fugindo"
+Received: "antes"
+
+ ❯ src/core/mundo-integrado.test.ts:85:30
+     83|         expect(g.state.phase).toBe('explorar')
+     84|         expect(g.state.flags).toEqual(expect.arrayContaining(['padaria…
+     85|         expect(g.state.boat).toBe('fugindo') // Lena pode aguardar enq…
+       |                              ^
+     86|       }
+     87|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/ui/cidade-compat.test.ts > hooks genéricos de atividade na cidade sintética (sem Freiburg) > workClock lê o relógio de trabalho do núcleo (hugWork hoje, workClock depois de t1)
+AssertionError: expected +0 to be 0.42 // Object.is equality
+
+- Expected
++ Received
+
+- 0.42
++ 0
+
+ ❯ src/ui/cidade-compat.test.ts:48:26
+     46|     expect(workClock(g)).toBe(0)
+     47|     g.state.hugWork = 0.42
+     48|     expect(workClock(g)).toBe(0.42)
+       |                          ^
+     49|     ;(g.state as unknown as { workClock: number }).workClock = 0.7
+     50|     expect(workClock(g)).toBe(0.7)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/ui/missao.test.ts > quadro de escolha livre lista todos os NPCs simultâneos com status, afinidade e botão de foco
+AssertionError: expected [ 'hug', 'jonas', 'mia', …(15) ] to deeply equal [ Array(19) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  [
+-   "lena",
+    "hug",
+    "jonas",
+    "mia",
+    "hoffmann",
+    "yilmaz",
+
+ ❯ src/ui/missao.test.ts:138:38
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/ui/missao.test.ts > Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28) > Freiburg exibe >= 7 opções simultâneas com progresso por NPC e filtros por interesse, habilidade e NPC sem trancar nada
+AssertionError: expected '<div class="card quadro-card" role="d…' to contain '19 opções abertas agora'
+
+- Expected
++ Received
+
+- 19 opções abertas agora
++ <div class="card quadro-card" role="dialog" aria-modal="false" aria-label="Quadro da Cidade: Freiburg · Münsterplatz">
++     <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar quadro da cidade">✕</button>
++     <p class="missao-kicker">Quadro da Cidade · escolha livre em alemão (A2)</p>
++     <h2>Freiburg · Münsterplatz <small>(18 opções abertas agora)</small></h2>
++     <p class="missao-separacao"><strong>Sem história linear:</strong> escolha qualquer morador por interesse ou habilidade — nada fica trancado pelo nível.</p>
++     <div class="quadro-filtros" role="tablist" aria-label="Filtros do quadro da cidade">
++       <button type="button" class="quadro-chip alvo-toque on" data-board-mode="todos" aria-selected="true">Todos (18)</button>
++       <button type="button" class="quadro-chip alvo-toque" data-board-mode="interesse" aria-selected="false">Por interesse</button>
++       <button type="button" class="quadro-chip alvo-toque" data-board-mode="habilidade" aria-selected="false">Por habilidade</button>
++       <button type="button" class="quadro-chip alvo-toque" data-board-mode="npc" aria-selected="false">Por NPC</button>
++     </div>
++     
++     <div class="quadro-grid"><article class="quadro-opcao status-disponivel" data-npc="hug">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Padaria da Frau Hug</h3>
++           <p class="quadro-npc-meta"><strong>Frau Hug</strong> · Padeira (Bäckerei Hug)</p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo">Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.</p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 2 de 3, Fala 2 de 3, Escrita 2 de 3, Vocabulário 2 de 3"><small><strong>Habilidades:</strong> Leitura ●●○ · Fala ●●○ · Escrita ●●○ · Vocabulário ●●○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="hug" data-missao-action="focus-npc" data-npc="hug">Ir até Frau Hug</button>
++         <button type="button" class="missao-sec alvo-toque" data-board-preview="freiburg-padaria-pedido">Ver previsão</button>
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="jonas">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>A versão do Jonas</h3>
++           <p class="quadro-npc-meta"><strong>Jonas</strong> · Vizinho do Bächle</p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo">Ouvir o outro lado do incidente no Bächle e conferir a pista real.</p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 3 de 3, Vocabulário 2 de 3"><small><strong>Habilidades:</strong> Leitura ●●● · Vocabulário ●●○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="jonas" data-missao-action="focus-npc" data-npc="jonas">Ir até Jonas</button>
++         <button type="button" class="missao-sec alvo-toque" data-board-preview="freiburg-jonas-versao">Ver previsão</button>
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="mia">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Mia</h3>
++           <p class="quadro-npc-meta"><strong>Mia</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="mia" data-missao-action="focus-npc" data-npc="mia">Ir até Mia</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="hoffmann">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Herr Hoffmann</h3>
++           <p class="quadro-npc-meta"><strong>Herr Hoffmann</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="hoffmann" data-missao-action="focus-npc" data-npc="hoffmann">Ir até Herr Hoffmann</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="yilmaz">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Frau Yilmaz</h3>
++           <p class="quadro-npc-meta"><strong>Frau Yilmaz</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="yilmaz" data-missao-action="focus-npc" data-npc="yilmaz">Ir até Frau Yilmaz</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="meier">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Herr Meier</h3>
++           <p class="quadro-npc-meta"><strong>Herr Meier</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="meier" data-missao-action="focus-npc" data-npc="meier">Ir até Herr Meier</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="joris">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Joris</h3>
++           <p class="quadro-npc-meta"><strong>Joris</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="joris" data-missao-action="focus-npc" data-npc="joris">Ir até Joris</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="sommer">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Frau Sommer</h3>
++           <p class="quadro-npc-meta"><strong>Frau Sommer</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="sommer" data-missao-action="focus-npc" data-npc="sommer">Ir até Frau Sommer</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="lenz">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Dr. Lenz</h3>
++           <p class="quadro-npc-meta"><strong>Dr. Lenz</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="lenz" data-missao-action="focus-npc" data-npc="lenz">Ir até Dr. Lenz</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="seidel">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Martina Seidel</h3>
++           <p class="quadro-npc-meta"><strong>Martina Seidel</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="seidel" data-missao-action="focus-npc" data-npc="seidel">Ir até Martina Seidel</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="nico">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Nico</h3>
++           <p class="quadro-npc-meta"><strong>Nico</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="nico" data-missao-action="focus-npc" data-npc="nico">Ir até Nico</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="selin">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Selin</h3>
++           <p class="quadro-npc-meta"><strong>Selin</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="selin" data-missao-action="focus-npc" data-npc="selin">Ir até Selin</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="haruto">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Haruto</h3>
++           <p class="quadro-npc-meta"><strong>Haruto</strong></p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo"></p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 1 de 3"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="haruto" data-missao-action="focus-npc" data-npc="haruto">Ir até Haruto</button>
++         
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="hanna">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Barraca da Hanna</h3>
++           <p class="quadro-npc-meta"><strong>Hanna</strong> · Feirante da Münsterplatz</p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo">Negociar ou conversar com gentileza para comprar mel da Floresta Negra ou maçãs.</p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 2 de 3, Fala 2 de 3, Escrita 2 de 3, Vocabulário 2 de 3"><small><strong>Habilidades:</strong> Leitura ●●○ · Fala ●●○ · Escrita ●●○ · Vocabulário ●●○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="hanna" data-missao-action="focus-npc" data-npc="hanna">Ir até Hanna</button>
++         <button type="button" class="missao-sec alvo-toque" data-board-preview="freiburg-hanna-feira">Ver previsão</button>
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="opa">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Oficina do Opa Schreiner</h3>
++           <p class="quadro-npc-meta"><strong>Opa Schreiner</strong> · Marceneiro (Werkstatt)</p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo">Encomendar ou fabricar uma vela reserva de madeira atrás do Münster.</p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Escrita 3 de 3, Leitura 2 de 3, Vocabulário 2 de 3, Fala 1 de 3"><small><strong>Habilidades:</strong> Escrita ●●● · Leitura ●●○ · Vocabulário ●●○ · Fala ●○○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="opa" data-missao-action="focus-npc" data-npc="opa">Ir até Opa Schreiner</button>
++         <button type="button" class="missao-sec alvo-toque" data-board-preview="freiburg-opa-oficina">Ver previsão</button>
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="klara">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Placas do Historisches Kaufhaus</h3>
++           <p class="quadro-npc-meta"><strong>Klara</strong> · Guia cultural (Kaufhaus)</p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo">Ler a inscrição histórica do Kaufhaus com Klara e destravar pistas sobre moradores da praça.</p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 3 de 3, Vocabulário 2 de 3"><small><strong>Habilidades:</strong> Leitura ●●● · Vocabulário ●●○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="klara" data-missao-action="focus-npc" data-npc="klara">Ir até Klara</button>
++         <button type="button" class="missao-sec alvo-toque" data-board-preview="freiburg-klara-kaufhaus">Ver previsão</button>
++       </div>
++     </article><article class="quadro-opcao status-disponivel" data-npc="lukas">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Especiarias e mel no Kornhaus</h3>
++           <p class="quadro-npc-meta"><strong>Lukas</strong> · Comerciante (Kornhaus)</p>
++         </div>
++         <span class="quadro-status disponivel">Disponível</span>
++       </div>
++       <p class="quadro-resumo">Avaliar o preço justo, negociar em alemão e comprar mel silvestre na banca do Lukas.</p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Fala 2 de 3, Escrita 2 de 3, Gramática 2 de 3, Vocabulário 2 de 3"><small><strong>Habilidades:</strong> Fala ●●○ · Escrita ●●○ · Gramática ●●○ · Vocabulário ●●○</small></p>
++       
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="lukas" data-missao-action="focus-npc" data-npc="lukas">Ir até Lukas</button>
++         <button type="button" class="missao-sec alvo-toque" data-board-preview="freiburg-lukas-comercio">Ver previsão</button>
++       </div>
++     </article><article class="quadro-opcao status-em-andamento" data-npc="weber">
++       <div class="quadro-opcao-topo">
++         <div>
++           <h3>Encomenda rara do Herr Weber</h3>
++           <p class="quadro-npc-meta"><strong>Herr Weber</strong> · Livreiro (Buchhandlung Weber)</p>
++         </div>
++         <span class="quadro-status em-andamento">Em andamento</span>
++       </div>
++       <p class="quadro-resumo">Investigar a pista sobre a crônica da Alsácia com Henri em Strasbourg e receber a carta de recomendação.</p>
++       <p class="quadro-oportunidades" aria-label="Previsão de oportunidades: Leitura 3 de 3, Vocabulário 2 de 3"><small><strong>Habilidades:</strong> Leitura ●●● · Vocabulário ●●○</small></p>
++       <p class="quadro-progresso"><small>pista: pista:weber-strasbourg</small></p>
++       <div class="quadro-acoes">
++         <button type="button" class="missao-ir alvo-toque" data-board-goto="weber" data-missao-action="focus-npc" data-npc="weber">Ir até Herr Weber</button>
++         <button type="button" class="missao-sec alvo-toque" data-board-preview="freiburg-weber-livro">Ver previsão</button>
++       </div>
++     </article></div>
++     
++     <div class="missao-acoes">
++       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
++     </div>
++     
++     
++   </div>
+
+ ❯ src/ui/missao.test.ts:166:21
+    164|     const optionMatches = allHtml.match(/class="quadro-opcao /g) ?? []
+    165|     expect(optionMatches.length).toBeGreaterThanOrEqual(7)
+    166|     expect(allHtml).toContain('19 opções abertas agora') // 18 da #21 …
+       |                     ^
+    167|     expect(allHtml).toContain('Todos (19)')
+    168|     expect(allHtml).toContain('Por interesse')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/ui/missao.test.ts > portabilidade do quadro, dos cartões e da nova visita (#622) > atividade em andamento marca o cartão do participante no quadro (sem checagem por nome)
+AssertionError: expected '<div class="card quadro-card" role="d…' to match /status-em-andamento[^"]*"[^>]*data-np…/
+
+- Expected:
+/status-em-andamento[^"]*"[^>]*data-npc="lena"/
+
++ Received:
+"<div class=\"card quadro-card\" role=\"dialog\" aria-modal=\"false\" aria-label=\"Quadro da Cidade: Freiburg · Münsterplatz\">
+    <button type=\"button\" class=\"fechar alvo-toque\" data-missao-action=\"close\" aria-label=\"Fechar quadro da cidade\">✕</button>
+    <p class=\"missao-kicker\">Quadro da Cidade · escolha livre em alemão (A2)</p>
+    <h2>Freiburg · Münsterplatz <small>(18 opções abertas agora)</small></h2>
+    <p class=\"missao-separacao\"><strong>Sem história linear:</strong> escolha qualquer morador por interesse ou habilidade — nada fica trancado pelo nível.</p>
+    <div class=\"quadro-filtros\" role=\"tablist\" aria-label=\"Filtros do quadro da cidade\">
+      <button type=\"button\" class=\"quadro-chip alvo-toque on\" data-board-mode=\"todos\" aria-selected=\"true\">Todos (18)</button>
+      <button type=\"button\" class=\"quadro-chip alvo-toque\" data-board-mode=\"interesse\" aria-selected=\"false\">Por interesse</button>
+      <button type=\"button\" class=\"quadro-chip alvo-toque\" data-board-mode=\"habilidade\" aria-selected=\"false\">Por habilidade</button>
+      <button type=\"button\" class=\"quadro-chip alvo-toque\" data-board-mode=\"npc\" aria-selected=\"false\">Por NPC</button>
+    </div>
+    
+    <div class=\"quadro-grid\"><article class=\"quadro-opcao status-disponivel\" data-npc=\"hug\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Padaria da Frau Hug</h3>
+          <p class=\"quadro-npc-meta\"><strong>Frau Hug</strong> · Padeira (Bäckerei Hug)</p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\">Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.</p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 2 de 3, Fala 2 de 3, Escrita 2 de 3, Vocabulário 2 de 3\"><small><strong>Habilidades:</strong> Leitura ●●○ · Fala ●●○ · Escrita ●●○ · Vocabulário ●●○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"hug\" data-missao-action=\"focus-npc\" data-npc=\"hug\">Ir até Frau Hug</button>
+        <button type=\"button\" class=\"missao-sec alvo-toque\" data-board-preview=\"freiburg-padaria-pedido\">Ver previsão</button>
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"jonas\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>A versão do Jonas</h3>
+          <p class=\"quadro-npc-meta\"><strong>Jonas</strong> · Vizinho do Bächle</p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\">Ouvir o outro lado do incidente no Bächle e conferir a pista real.</p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 3 de 3, Vocabulário 2 de 3\"><small><strong>Habilidades:</strong> Leitura ●●● · Vocabulário ●●○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"jonas\" data-missao-action=\"focus-npc\" data-npc=\"jonas\">Ir até Jonas</button>
+        <button type=\"button\" class=\"missao-sec alvo-toque\" data-board-preview=\"freiburg-jonas-versao\">Ver previsão</button>
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"mia\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Mia</h3>
+          <p class=\"quadro-npc-meta\"><strong>Mia</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"mia\" data-missao-action=\"focus-npc\" data-npc=\"mia\">Ir até Mia</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"hoffmann\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Herr Hoffmann</h3>
+          <p class=\"quadro-npc-meta\"><strong>Herr Hoffmann</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"hoffmann\" data-missao-action=\"focus-npc\" data-npc=\"hoffmann\">Ir até Herr Hoffmann</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"yilmaz\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Frau Yilmaz</h3>
+          <p class=\"quadro-npc-meta\"><strong>Frau Yilmaz</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"yilmaz\" data-missao-action=\"focus-npc\" data-npc=\"yilmaz\">Ir até Frau Yilmaz</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"meier\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Herr Meier</h3>
+          <p class=\"quadro-npc-meta\"><strong>Herr Meier</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"meier\" data-missao-action=\"focus-npc\" data-npc=\"meier\">Ir até Herr Meier</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"joris\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Joris</h3>
+          <p class=\"quadro-npc-meta\"><strong>Joris</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"joris\" data-missao-action=\"focus-npc\" data-npc=\"joris\">Ir até Joris</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"sommer\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Frau Sommer</h3>
+          <p class=\"quadro-npc-meta\"><strong>Frau Sommer</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"sommer\" data-missao-action=\"focus-npc\" data-npc=\"sommer\">Ir até Frau Sommer</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"lenz\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Dr. Lenz</h3>
+          <p class=\"quadro-npc-meta\"><strong>Dr. Lenz</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"lenz\" data-missao-action=\"focus-npc\" data-npc=\"lenz\">Ir até Dr. Lenz</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"seidel\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Martina Seidel</h3>
+          <p class=\"quadro-npc-meta\"><strong>Martina Seidel</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"seidel\" data-missao-action=\"focus-npc\" data-npc=\"seidel\">Ir até Martina Seidel</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"nico\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Nico</h3>
+          <p class=\"quadro-npc-meta\"><strong>Nico</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"nico\" data-missao-action=\"focus-npc\" data-npc=\"nico\">Ir até Nico</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"selin\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Selin</h3>
+          <p class=\"quadro-npc-meta\"><strong>Selin</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"selin\" data-missao-action=\"focus-npc\" data-npc=\"selin\">Ir até Selin</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"haruto\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Haruto</h3>
+          <p class=\"quadro-npc-meta\"><strong>Haruto</strong></p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\"></p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 1 de 3\"><small><strong>Habilidades:</strong> Leitura ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"haruto\" data-missao-action=\"focus-npc\" data-npc=\"haruto\">Ir até Haruto</button>
+        
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"hanna\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Barraca da Hanna</h3>
+          <p class=\"quadro-npc-meta\"><strong>Hanna</strong> · Feirante da Münsterplatz</p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\">Negociar ou conversar com gentileza para comprar mel da Floresta Negra ou maçãs.</p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 2 de 3, Fala 2 de 3, Escrita 2 de 3, Vocabulário 2 de 3\"><small><strong>Habilidades:</strong> Leitura ●●○ · Fala ●●○ · Escrita ●●○ · Vocabulário ●●○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"hanna\" data-missao-action=\"focus-npc\" data-npc=\"hanna\">Ir até Hanna</button>
+        <button type=\"button\" class=\"missao-sec alvo-toque\" data-board-preview=\"freiburg-hanna-feira\">Ver previsão</button>
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"opa\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Oficina do Opa Schreiner</h3>
+          <p class=\"quadro-npc-meta\"><strong>Opa Schreiner</strong> · Marceneiro (Werkstatt)</p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\">Encomendar ou fabricar uma vela reserva de madeira atrás do Münster.</p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Escrita 3 de 3, Leitura 2 de 3, Vocabulário 2 de 3, Fala 1 de 3\"><small><strong>Habilidades:</strong> Escrita ●●● · Leitura ●●○ · Vocabulário ●●○ · Fala ●○○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"opa\" data-missao-action=\"focus-npc\" data-npc=\"opa\">Ir até Opa Schreiner</button>
+        <button type=\"button\" class=\"missao-sec alvo-toque\" data-board-preview=\"freiburg-opa-oficina\">Ver previsão</button>
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"klara\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Placas do Historisches Kaufhaus</h3>
+          <p class=\"quadro-npc-meta\"><strong>Klara</strong> · Guia cultural (Kaufhaus)</p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\">Ler a inscrição histórica do Kaufhaus com Klara e destravar pistas sobre moradores da praça.</p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 3 de 3, Vocabulário 2 de 3\"><small><strong>Habilidades:</strong> Leitura ●●● · Vocabulário ●●○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"klara\" data-missao-action=\"focus-npc\" data-npc=\"klara\">Ir até Klara</button>
+        <button type=\"button\" class=\"missao-sec alvo-toque\" data-board-preview=\"freiburg-klara-kaufhaus\">Ver previsão</button>
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"lukas\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Especiarias e mel no Kornhaus</h3>
+          <p class=\"quadro-npc-meta\"><strong>Lukas</strong> · Comerciante (Kornhaus)</p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\">Avaliar o preço justo, negociar em alemão e comprar mel silvestre na banca do Lukas.</p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Fala 2 de 3, Escrita 2 de 3, Gramática 2 de 3, Vocabulário 2 de 3\"><small><strong>Habilidades:</strong> Fala ●●○ · Escrita ●●○ · Gramática ●●○ · Vocabulário ●●○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"lukas\" data-missao-action=\"focus-npc\" data-npc=\"lukas\">Ir até Lukas</button>
+        <button type=\"button\" class=\"missao-sec alvo-toque\" data-board-preview=\"freiburg-lukas-comercio\">Ver previsão</button>
+      </div>
+    </article><article class=\"quadro-opcao status-disponivel\" data-npc=\"weber\">
+      <div class=\"quadro-opcao-topo\">
+        <div>
+          <h3>Encomenda rara do Herr Weber</h3>
+          <p class=\"quadro-npc-meta\"><strong>Herr Weber</strong> · Livreiro (Buchhandlung Weber)</p>
+        </div>
+        <span class=\"quadro-status disponivel\">Disponível</span>
+      </div>
+      <p class=\"quadro-resumo\">Investigar a pista sobre a crônica da Alsácia com Henri em Strasbourg e receber a carta de recomendação.</p>
+      <p class=\"quadro-oportunidades\" aria-label=\"Previsão de oportunidades: Leitura 3 de 3, Vocabulário 2 de 3\"><small><strong>Habilidades:</strong> Leitura ●●● · Vocabulário ●●○</small></p>
+      
+      <div class=\"quadro-acoes\">
+        <button type=\"button\" class=\"missao-ir alvo-toque\" data-board-goto=\"weber\" data-missao-action=\"focus-npc\" data-npc=\"weber\">Ir até Herr Weber</button>
+        <button type=\"button\" class=\"missao-sec alvo-toque\" data-board-preview=\"freiburg-weber-livro\">Ver previsão</button>
+      </div>
+    </article></div>
+    
+    <div class=\"missao-acoes\">
+      <button type=\"button\" class=\"missao-sec alvo-toque\" data-missao-action=\"close\">Explorar livremente</button>
+    </div>
+    
+    
+  </div>"
+
+ ❯ src/ui/missao.test.ts:318:18
+    316|     g.state.boat = 'fugindo'
+    317|     const html = renderCityBoardHtml({ game: g })
+    318|     expect(html).toMatch(/status-em-andamento[^"]*"[^>]*data-npc="lena…
+       |                  ^
+    319|   })
+    320|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 190 passed (193)
+      Tests  10 failed | 3212 passed (3222)
+   Start at  19:02:39
+   Duration  340.44s (tests 84%, import 14%, transform 2%)
+
+    Isolate  193 workers spawned · ~133ms startup each (spawn + environment, per file)
+             at least ~25.44s faster with isolate: false — reuses workers across files instead of one per file
+
+check exit: 1

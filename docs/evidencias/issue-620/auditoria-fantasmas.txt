@@ -1,0 +1,37 @@
+Auditoria de campos fantasmas de Freiburg — issue #620 (t2 da #613)
+Data: 2026-12-07T22:02:48Z
+
+1) Tokens proibidos em src/content/{strasbourg,kyoto,xian,cairo}*.ts e data/strasbourg-storylets.json:
+OK: zero ocorrências
+
+2) Âncoras hug/lena nos mapas das 4 cidades:
+OK: zero ocorrências
+
+3) Âncoras declaradas (runtime):
+  anchors: { start: { x: 0, z: 30 }, lookAt: { x: 0, z: 18 } },
+  anchors: { start: { x: 0, z: 24 }, lookAt: { x: -3.4, z: 7.4 } },
+  anchors: { start: { x: -24, z: 8 }, lookAt: { x: 6, z: 9.6 } },
+  anchors: { start: { x: -24, z: 2 }, lookAt: { x: 14, z: 6 } },
+
+4) multidao declarada no mapa:
+src/content/freiburg-mapa.ts:20:  multidao: multidaoFreiburg,
+src/content/xian-mapa.ts:201:  multidao: multidaoXian,
+src/content/cairo-mapa.ts:81:  multidao: multidaoCairo,
+
+5) tuning limpo (só gloss/marker) nas 4 cidades + JSON:
+src/content/cairo.ts-    A1: { marker: true, gloss: 'sempre' },
+src/content/cairo.ts-    A2: { marker: false, gloss: 'toque' },
+src/content/cairo.ts-    B1: { marker: false, gloss: 'ajuda' },
+src/content/strasbourg.ts-    A1: { marker: true, gloss: 'sempre' },
+src/content/strasbourg.ts-    A2: { marker: false, gloss: 'toque' },
+src/content/strasbourg.ts-    B1: { marker: false, gloss: 'ajuda' },
+src/content/xian.ts-    A1: { marker: true, gloss: 'sempre' },
+src/content/xian.ts-    A2: { marker: false, gloss: 'toque' },
+src/content/xian.ts-    B1: { marker: false, gloss: 'ajuda' },
+src/content/kyoto.ts-    A1: { marker: true, gloss: 'sempre' },
+src/content/kyoto.ts-    A2: { marker: false, gloss: 'toque' },
+src/content/kyoto.ts-    B1: { marker: false, gloss: 'ajuda' },
+
+6) Falas intactas: nenhuma linha 'de:' removida no diff de src/content/ desde a5eb709 (t1):
+0
+(0 = nenhuma fala removida)
