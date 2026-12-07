@@ -23,6 +23,7 @@ import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambiente.ts'
 import { montarHorizonte } from './horizonte.ts'
+import { machiya, telhadoJapones, templo, torii } from './japao.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
@@ -601,7 +602,9 @@ export function createView(
     desenhoPorCaixa.set(o, g)
     const dono = o.parteDe ?? o.name
     if (dono) desenhoPorNome.set(dono, [...(desenhoPorNome.get(dono) ?? []), g])
-    if (o.kind === 'barraca') {
+    if (o.kind === 'torii') {
+      torii(o, g)
+    } else if (o.kind === 'barraca') {
       const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
       const canopy = new THREE.Mesh(new THREE.BoxGeometry(o.w + 0.4, 0.15, o.d + 0.4), new THREE.MeshStandardMaterial({ color: o.color }))
@@ -617,7 +620,11 @@ export function createView(
         g.add(wall)
         buildings.push(wall)
       }
-      if (o.kind === 'muenster' && height > 20) {
+      if (o.kind === 'machiya' || o.kind === 'templo') {
+        const telhado = telhadoJapones(o.w, o.d, Math.min(o.w, o.d) * (o.kind === 'templo' ? 0.32 : 0.22), o.roof ?? '#3c3f46', o.kind === 'templo' ? 1.8 : 0.7)
+        telhado.position.set(o.x, height, o.z); g.add(telhado)
+        if (o.kind === 'templo') templo(o, g); else machiya(o, g)
+      } else if (o.kind === 'muenster' && height > 20) {
         const spire = new THREE.Mesh(new THREE.ConeGeometry(o.w * 0.55, 14, 8), new THREE.MeshStandardMaterial({ color: o.color, flatShading: true }))
         spire.position.set(o.x, height + 7, o.z); spire.castShadow = true; g.add(spire)
       } else {
