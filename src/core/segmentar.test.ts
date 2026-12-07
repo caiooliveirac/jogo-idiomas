@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { palavras } from './lexico.ts'
-import { matchChoice } from './game.ts'
+import { matchChoice, newGame, sayFree } from './game.ts'
+import { grafiaAr, normalizar } from './conversa/escrita.ts'
+import { freiburg } from '../content/freiburg.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { rpg } from '../content/rpg.ts'
 import type { Choice } from './types.ts'
 
 describe('japonês sem espaço entre palavras', () => {
@@ -21,5 +25,59 @@ describe('japonês sem espaço entre palavras', () => {
     ]
     expect(matchChoice('お寺はどこ', choices)?.pt).toBe('Onde fica o templo?')
     expect(matchChoice('すごい', choices)?.pt).toBe('Que incrível!')
+  })
+})
+
+describe('árabe com espaços', () => {
+  it('conta palavras com harakat e pontuação árabe', () => {
+    expect(palavras('أَهْلًا، إزيك؟')).toEqual(['أَهْلًا', 'إزيك'])
+    expect(palavras('اهلا ازيك')).toEqual(['اهلا', 'ازيك'])
+  })
+  it('casa escrita com ou sem harakat, hamza, tatweel, maqṣūra e tāʾ marbūṭa', () => {
+    const choices: Choice[] = [
+      { de: 'أنا مصرية', pt: 'Sou egípcia', ok: true },
+      { de: 'إلى البيت', pt: 'Para casa', ok: true },
+      { de: 'آه', pt: 'Sim', ok: true },
+    ]
+    expect(matchChoice('أَنَا مِصْرِيَّة', choices)).toBe(choices[0])
+    expect(matchChoice('انا مصريه', choices)).toBe(choices[0])
+    expect(matchChoice('إلـى البيت؟', choices)).toBe(choices[1])
+    expect(matchChoice('الي البيت', choices)).toBe(choices[1])
+    expect(matchChoice('اه', choices)).toBe(choices[2])
+    expect(matchChoice('شكرا', choices)).toBeNull()
+  })
+})
+
+describe('árabe: normalização do motor (game.ts, conversa/escrita.ts)', () => {
+  it('grafiaAr iguala harakat, taṭwīl, alif/hamza/madda, ؤ/ئ, ى e ة sem juntar palavras', () => {
+    expect(grafiaAr('أَهْلًا يا بـــاشا')).toBe('اهلا يا باشا')
+    expect(grafiaAr('إزَّيَّك')).toBe(grafiaAr('ازيك'))
+    expect(grafiaAr('آسِف')).toBe('اسف')
+    expect(grafiaAr('مسؤول')).toBe('مسوول')
+    expect(grafiaAr('شاطئ')).toBe(grafiaAr('شاطي'))
+    expect(grafiaAr('على')).toBe('علي')
+    expect(grafiaAr('قهوة')).toBe('قهوه')
+  })
+  it('normalizar (conversa livre) tira também espaço e pontuação árabe; outros idiomas intactos', () => {
+    expect(normalizar('arz', 'أَهْلًا، إزَّيَّك؟')).toBe('اهلاازيك')
+    expect(normalizar('ar', 'مَرْحَبًا!')).toBe('مرحبا')
+    expect(normalizar('de', 'Guten Tag!')).toBe('gutentag')
+  })
+  it('matchChoice ignora يا e لو سمحت (vocativo e "por favor")', () => {
+    const choices: Choice[] = [
+      { de: 'شاي', pt: 'Chá', ok: true },
+      { de: 'قهوة', pt: 'Café', ok: true },
+    ]
+    expect(matchChoice('يا عم، شاي لو سمحت', choices)).toBe(choices[0])
+    expect(matchChoice('قَهْوَة لو سمحت', choices)).toBe(choices[1])
+    expect(matchChoice('يا لو سمحت', choices)).toBeNull()
+  })
+  it('sayFree aceita a produção árabe declarada sem harakat nem hamza', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1', {}, rpg)
+    const said: Choice = { de: 'آسِف، مش فاهم', pt: 'Desculpe, não entendi', ok: true, producoes: ['أنا آسِف'] }
+    g.city = { ...g.city, lang: 'arz', dialog: { ...g.city.dialog, A1: { teste: { lines: [{ who: 'lena', de: 'أهلا', pt: 'Olá' }], choices: [said, { de: 'شكرا', pt: 'Obrigado', ok: true }] } } } }
+    g.state.phase = 'dialogo'
+    g.state.node = 'teste'
+    expect(sayFree(g, 'انا اسف')).toBe(said)
   })
 })

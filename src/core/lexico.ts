@@ -18,6 +18,8 @@ export interface Base {
   /** Nomes próprios por idioma (pessoas, ruas, marcas): não contam como palavra rara. */
   nomes: Record<string, string[]>
   excecoes: Excecao[]
+  /** Idiomas sem lista confiável: apenas a regra de raridade fica suspensa. */
+  semFrequencia?: Record<string, string>
   /** Palavras-alvo que já existiam em 06/12/2026: a regra da estreia só vale para as que vierem depois. */
   palavrasAntigas?: Record<string, string[]>
   /** Palavra nova que pode aparecer menos de 3 vezes, com motivo (ex.: nome de doce que só a placa mostra). */
@@ -125,12 +127,15 @@ function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], propr
   return { comuns, raras }
 }
 
+export const temExcecaoFrequencia = (base: Base, lang: string): boolean =>
+  (base.semFrequencia?.[lang]?.trim().length ?? 0) > 10
+
 /** Todos os achados da régua, cena por cena. `soNovos` deixa de fora os nós anteriores à régua e as exceções. */
-export function regua(cidades: CityContent[], freqs: Record<string, Freq>, base: Base, soNovos = true): Achado[] {
+export function regua(cidades: CityContent[], freqs: Partial<Record<string, Freq>>, base: Base, soNovos = true): Achado[] {
   const out: Achado[] = []
   for (const c of cidades) {
     const freq = freqs[c.lang]
-    if (!freq) continue
+    if (!freq && !temExcecaoFrequencia(base, c.lang)) throw new Error(`Sem frequência nem exceção documentada para ${c.lang}`)
     const antigos = new Set(base.antigos[c.id] ?? []), alvos = alvoRe(c), proprio = nomesDe(c, base.nomes[c.lang] ?? [])
     for (const nivel of LEVELS) {
       const cs = cenas(c, nivel), extra = avisos(c, nivel)
@@ -145,7 +150,7 @@ export function regua(cidades: CityContent[], freqs: Record<string, Freq>, base:
         for (const l of cena.falas) {
           const n = palavras(l.de).length
           if (n > TETO[nivel].palavrasPorFala) add('fala-longa', `${n} palavras (teto ${TETO[nivel].palavrasPorFala}): "${l.de}"`)
-          for (const r of separar(l.de, nivel, freq, alvos.map(a => a.re), proprio).raras) raras.add(r)
+          if (freq) for (const r of separar(l.de, nivel, freq, alvos.map(a => a.re), proprio).raras) raras.add(r)
         }
         if (raras.size) add('rara-sem-glosa', [...raras].join(', '))
         const daqui = alvos.filter(a => usa(cena, a.re))
