@@ -298,6 +298,6 @@ describe('convivência da praça com caminhadas guiadas (#242)', () => {
     walkTo(g, bastien)
     for (let i = 0; i < 4000 && !g.state.node; i++) step(g, 0.05)
     expect(g.state.talking).toBe('bastien')
-    expect(g.state.node?.id ?? g.state.node).toBeTruthy()
+    expect(g.state.node).toBeTruthy()
   })
 })
