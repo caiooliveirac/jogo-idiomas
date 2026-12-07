@@ -114,6 +114,15 @@ describe('árabe: normalização do motor (game.ts, conversa/escrita.ts)', () =>
     expect(matchChoice('قَهْوَة لو سمحت', choices)).toBe(choices[1])
     expect(matchChoice('يا لو سمحت', choices)).toBeNull()
   })
+  it('(#500) o nome do vocativo (يا سلمى) não pesa: "é meu" com o nome segue no "é meu", não no "não é meu"', () => {
+    const choices: Choice[] = [
+      { de: 'آه، بتاعي.', pt: 'Sim, é minha.', ok: false },
+      { de: 'لأ، مش بتاعي. بتاعة مين؟', pt: 'Não, não é minha. De quem é?', ok: true },
+    ]
+    expect(matchChoice('ايوه بتاعي يا سلمى', choices)).toBe(choices[0])
+    expect(matchChoice('مش بتاعي يا سلمى', choices)).toBe(choices[1])
+    expect(matchChoice('يا عم، شاي', [{ de: 'شاي', pt: 'Chá', ok: true }])?.de).toBe('شاي')
+  })
   it('sayFree aceita a produção árabe declarada sem harakat nem hamza', () => {
     const g = newGame(freiburg, freiburgMapa, 'A1', {}, rpg)
     const said: Choice = { de: 'آسِف، مش فاهم', pt: 'Desculpe, não entendi', ok: true, producoes: ['أنا آسِف'] }

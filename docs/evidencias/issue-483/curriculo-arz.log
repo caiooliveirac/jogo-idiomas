@@ -1,0 +1,43 @@
+
+> curriculo
+> node scripts/curriculo.mjs arz
+
+   10 arz.pron.sons-faringais                      ouve e diz kallimni-bishweesh · Módulo 1 · tópico 1
+   11 arz.pron.g-e-hamza-do-cairo                  ouve e diz kallimni-bishweesh · Módulo 1 · tópico 1
+  100 arz.can.cumprimentar                         só ouve    kallimni-bishweesh · Módulo 1 · tópico 1 · objetivo do tópico
+  200 arz.can.apresentar-se                        ouve e diz kallimni-bishweesh · Módulo 1 · tópico 2 · objetivo do tópico
+  250 arz.gram.nisba                               ouve e diz kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1
+  251 arz.gram.pronomes                            ouve e diz kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2
+  300 arz.can.nomear-objetos                       ouve e diz kallimni-bishweesh · Módulo 2 · tópico 1 · objetivo do tópico
+  350 arz.gram.da-di                               ouve e diz kallimni-bishweesh · Módulo 2 · tópico 1 · gramática 1
+  400 arz.can.falar-de-pertences                   ouve e diz kallimni-bishweesh · Módulo 2 · tópico 2 · objetivo do tópico
+  450 arz.gram.bitaa                               ouve e diz kallimni-bishweesh · Módulo 2 · tópico 2 · gramática 1
+  500 arz.can.dar-numeros                          ouve e diz kallimni-bishweesh · Módulo 3 · tópico 1 · objetivo do tópico
+  600 arz.can.marcar-horario                       ouve e diz kallimni-bishweesh · Módulo 3 · tópico 2 · objetivo do tópico
+  650 arz.gram.kam                                 ouve e diz kallimni-bishweesh · Módulo 3 · tópico 2 · gramática 1
+  700 arz.can.perguntar-preco                      ouve e diz kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico
+  800 arz.can.fazer-compras-no-mercado             ouve e diz kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico
+  850 arz.gram.aayiz                               ouve e diz kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1
+  900 arz.can.perguntar-onde-fica                  falta      kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico
+  950 arz.gram.fen                                 falta      kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1
+  951 arz.gram.preposicoes-de-lugar                só ouve    kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 2
+ 1000 arz.can.localizar-na-casa                    falta      kallimni-bishweesh · Módulo 5 · tópico 2 · objetivo do tópico
+ 1100 arz.can.perguntar-caminho                    falta      kallimni-bishweesh · Módulo 6 · tópico 1 · objetivo do tópico
+ 1150 arz.gram.imperativo                          falta      kallimni-bishweesh · Módulo 6 · tópico 1 · gramática 1
+ 1200 arz.can.perguntar-por-servicos               só ouve    kallimni-bishweesh · Módulo 6 · tópico 2 · objetivo do tópico
+ 1250 arz.gram.fih                                 só ouve    kallimni-bishweesh · Módulo 6 · tópico 2 · gramática 1
+ 1300 arz.can.falar-de-habitos                     só ouve    kallimni-bishweesh · Módulo 7 · tópico 1 · objetivo do tópico
+ 1350 arz.gram.bi-presente                         ouve e diz kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1
+ 1400 arz.can.contar-o-dia                         sem forma  kallimni-bishweesh · Módulo 7 · tópico 2 · objetivo do tópico
+ 1450 arz.gram.negacao-ma-sh                       ouve e diz kallimni-bishweesh · Módulo 7 · tópico 2 · gramática 1
+ 1500 arz.can.falar-do-trabalho                    falta      kallimni-bishweesh · Módulo 8 · tópico 1 · objetivo do tópico
+ 1600 arz.can.visitar-e-convidar                   só ouve    kallimni-bishweesh · Módulo 8 · tópico 2 · objetivo do tópico
+ 1700 arz.can.oferecer-e-aceitar                   só ouve    kallimni-bishweesh · Módulo 9 · tópico 1 · objetivo do tópico
+ 1800 arz.can.falar-de-gostos                      falta      kallimni-bishweesh · Módulo 9 · tópico 2 · objetivo do tópico
+ 1900 arz.can.pedir-servico                        falta      kallimni-bishweesh · Módulo 10 · tópico 1 · objetivo do tópico
+ 1950 arz.gram.futuro-ha                           ouve e diz kallimni-bishweesh · Módulo 10 · tópico 1 · gramática 1
+ 2000 arz.can.pedir-comida                         falta      kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico
+ 2100 arz.can.conversa-simples-sobre-si            sem forma  actfl-2024 · Speaking · Intermediate Low (p. 17)
+ 3000 arz.can.negociar-no-khan                     ouve e diz jogo-cairo · mercado (planejado)
+ 5000 arz.hab.escuta-sem-legenda                   sem forma  actfl-2024 · Listening · Novice/Intermediate
+ 5001 arz.hab.entrevista-oral                      sem forma  actfl-2024 · Speaking

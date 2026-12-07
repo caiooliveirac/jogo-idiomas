@@ -1,0 +1,40 @@
+=== Ancestralidade pós-merge ===
+4761520657fc305cefe6939522f00924b02e3f59 90e801dba24b756928a2333047e2cc2c7613bb70 455ea2241d5f21b96f370eeae147bc190a839c33
+is-ancestor HEAD_in (90e801db): true
+is-ancestor missao/base (455ea224): true
+
+=== Diff exclusivo contra missao/base (455ea224) ===
+M	docs/curriculo/matriz.md
+A	docs/evidencias/issue-483/build.log
+A	docs/evidencias/issue-483/check.log
+A	docs/evidencias/issue-483/consequencias-ciclo.log
+A	docs/evidencias/issue-483/consequencias.log
+A	docs/evidencias/issue-483/curriculo-arz.log
+A	docs/evidencias/issue-483/lexico.log
+A	docs/evidencias/issue-483/metas-depois.log
+A	docs/evidencias/issue-483/metas-npcs-5.log
+A	docs/evidencias/issue-500/build.log
+A	docs/evidencias/issue-500/check.log
+A	docs/evidencias/issue-500/consequencias.log
+A	docs/evidencias/issue-500/curriculo-arz.log
+A	docs/evidencias/issue-500/curriculo-checar.log
+A	docs/evidencias/issue-500/lexico.log
+A	docs/evidencias/issue-500/metas-npcs-5.log
+A	docs/evidencias/issue-500/metas.log
+M	scripts/dados/regua-base.json
+A	src/content/cairo-raqam.ts
+A	src/content/cairo-shanta.ts
+A	src/content/cairo-souk.ts
+M	src/content/cairo.ts
+M	src/content/elenco.ts
+A	src/core/cairo-moradores-5.test.ts
+M	src/core/game.ts
+A	src/core/raqam.test.ts
+M	src/core/segmentar.test.ts
+A	src/core/shanta.test.ts
+A	src/core/souk.test.ts
+M	src/core/turista.test.ts
+M	src/core/validar-conteudo.test.ts
+
+=== Arquivos intactos de Cairo contra missao/base ===
+(vazio = todos intactos)
