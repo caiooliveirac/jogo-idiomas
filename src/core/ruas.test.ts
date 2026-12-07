@@ -97,12 +97,14 @@ describe('validarRuas', () => {
 describe('Konviktstraße em Freiburg', () => {
   const rua = freiburgMapa.ruas![0]
 
-  it('meta de ruas: Freiburg 2 (Konviktstraße + Fischerau), outras cidades intactas em 0', () => {
+  it("meta de ruas: Freiburg 2 (Konviktstraße + Fischerau), Xi'an em 0, Strasbourg e Kyoto ≥ 1", () => {
     expect(world.cities.freiburg.map).toBe(freiburgMapa)
     const m = medir(world.cities.freiburg.map, world.cities.freiburg.content)
     expect(m.ruas).toBe(2)
     expect(m.nomes.ruas).toEqual(['Konviktstraße', 'Fischerau'])
-    for (const id of ['kyoto', 'xian'] as const) expect(medir(world.cities[id].map, world.cities[id].content).ruas).toBe(0)
+    expect(medir(world.cities.xian.map, world.cities.xian.content).ruas).toBe(0)
+    // #434: Kyoto ganhou a Sannenzaka (lotes seguintes sobem mais)
+    expect(medir(world.cities.kyoto.map, world.cities.kyoto.content).ruas).toBeGreaterThanOrEqual(1)
     // #397: Strasbourg ganhou a Rue Mercière (lotes seguintes sobem mais)
     expect(medir(world.cities.strasbourg.map, world.cities.strasbourg.content).ruas).toBeGreaterThanOrEqual(1)
   })

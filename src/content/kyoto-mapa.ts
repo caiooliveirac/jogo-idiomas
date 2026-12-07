@@ -126,6 +126,10 @@ export const kyotoMapa: MapData = {
     { text: '京都駅 · estação', at: { x: -27, z: 4 } },
   ],
   stations: [{ id: 'kyoto', at: { x: -27, z: 2 }, label: '京都駅' }],
+  // ruas nomeadas (core/ruas.ts), lote kyoto-ruas-1: a Sannenzaka (三年坂) corre L-O pelo largo, da boca diante do
+  // 京都駅 até a casa leste, passando pela oficina do Haruto, pelo torii da Yasaka-no-tō e pela casa de chá da Tanaka
+  // (que já se apresenta como "Sannenzaka"). 44 m × 5 m, z 0,5…5,5: 1 m da fachada norte da oficina (z 6,5) e da casa leste (x 21).
+  ruas: [{ nome: 'Sannenzaka', de: { x: -24, z: 3 }, ate: { x: 20, z: 3 }, largura: 5 }],
   // Casa de chá da Tanaka por dentro (motor visual): vitrine de doces, tatame, mesa baixa e lousa em japonês.
   interiors: [chayaInterior],
   // Céu, luz e chão próprios (Art Bible §4): bacia úmida de Higashiyama (~35°N, sol mais alto que
