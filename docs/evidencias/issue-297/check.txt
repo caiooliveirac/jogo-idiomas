@@ -1,0 +1,192 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  75 passed (75)
+      Tests  837 passed (837)
+   Start at  01:34:00
+   Duration  100.63s (tests 88%, import 11%)
+
+    Isolate  75 workers spawned · ~116ms startup each (spawn + environment, per file)
+             at least ~8.60s faster with isolate: false — reuses workers across files instead of one per file
+
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4546 B / 4608 B
+OK  docs/vault-patch.md: 3921 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2560 B / 2560 B
+OK  .claude/skills/jogo-curso/SKILL.md: 2438 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2520 B / 2560 B
+OK  .claude/skills/jogo-motor-npc/SKILL.md: 2519 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2377 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2095 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2551 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 317 B / 2662 B
+OK  patch/inicio.md: 139 B / 2048 B
+OK  patch/01-pendentes.md: 854 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 285 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 216 B / 1024 B
+OK  patch/handoffs/2026-12-06-codex-revisao-descobertas.md: 432 B / 1024 B
+OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
+peso fixo por sessão: 7033 B ≈ 2009 tokens (sem contrato sob demanda)
+matriz do currículo em dia
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4546 B / 4608 B
+OK  docs/vault-patch.md: 3921 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2560 B / 2560 B
+OK  .claude/skills/jogo-curso/SKILL.md: 2438 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2520 B / 2560 B
+OK  .claude/skills/jogo-motor-npc/SKILL.md: 2519 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2377 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2095 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2551 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 317 B / 2662 B
+OK  patch/inicio.md: 139 B / 2048 B
+OK  patch/01-pendentes.md: 854 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 285 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 216 B / 1024 B
+OK  patch/handoffs/2026-12-06-codex-revisao-descobertas.md: 432 B / 1024 B
+OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
+peso fixo por sessão: 7033 B ≈ 2009 tokens (sem contrato sob demanda)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 4 · Quests: 1 · Desafios: 5
+  [PASS] freiburg (de) — densidade: 17 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 10 locais nomeados / 10 placas (meta 6–8) · áudio: 1/1360 MP3 (0.1%), 59095 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 3 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 4 placas (meta 6–8) · áudio: 0/377 MP3 (0%), 21597 chars pendentes
+  [PASS] kyoto (ja) — densidade: 3 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 4 placas (meta 6–8) · áudio: 0/43 MP3 (0%), 727 chars pendentes
+  [PASS] xian (zh) — densidade: 3 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 7 locais nomeados / 5 placas (meta 6–8) · áudio: 0/76 MP3 (0%), 1466 chars pendentes
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/1365 marcados com bytes · total mundo: 1/1856 MP3, 82885 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (214 arquivos)
+Constituição: 47 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+Oclusão geométrica testa três pontos do corpo contra volumes sólidos a 30 Hz. A copa é aproximada por um volume.
+Tamanho e espaço livre são projeções de câmera. Contraste, beleza, compreensão e FPS em aparelho físico exigem avaliação visual.
+OK    janelaAlturaM (vidro da fachada) 1.4200 [1.05, 1.65]
+OK    peitorilM (base do vidro) 0.8600 [0.75, 1.05]
+OK    calcadaM (malha da calçada) 1.6500 [1.2, 2.5]
+OK    andarM (térreo até primeiro pavimento) 3.4000 [2.8, 3.6]
+OK    andarM (primeiro até segundo pavimento) 3.0500 [2.8, 3.6]
+OK    macanetaM (centro da maçaneta) 1.0300 [0.85, 1.15]
+OK    bancoM (superfície do assento) 0.4600 [0.4, 0.52]
+OK    balcaoM (superfície do balcão) 0.9500 [0.85, 1.1]
+OK    ruaM (seção transversal da rua) 6.0000 [4, 9]
+OK    portaAlturaM (verga) 2.1200 [2, 2.3]
+OK    portaLarguraM (batentes) 1.0400 [0.9, 1.2]
+OK    corredorLivreM (centro caminhável no vão) 0.3200 [0.2, 0.6]
+OK    obstaculoBloqueia (avanço contra obstáculo) 1.0000 [1, 1]
+OK    batentesBloqueiam (dois lados do vão) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · undefined) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Weinstube am Bächle) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Stadtarchiv) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Uhrmacherwerkstatt Sommer) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · はるとの こうぼう) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · たなかの おちゃや) 1.0000 [1, 1]
+OK    entradaJogavel (xian · 鼓楼茶馆 · casa de chá) 1.0000 [1, 1]
+OK    entradaJogavel (xian · 西安书店 · livraria) 1.0000 [1, 1]
+OK    entradaJogavel (xian · 长安老铺 · loja tradicional) 1.0000 [1, 1]
+OK    alturaM (ator em repouso) 1.7400 [1.69, 1.8]
+OK    larguraM (ator em repouso) 0.5752 [0.4, 0.66]
+OK    atorCabeNoVao (corpo e arquitetura) 1.0000 [1, 1]
+OK    velocidadeMps (teclado, reta de 10 m) 1.4500 [1.4, 1.5]
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+EXIT check 0

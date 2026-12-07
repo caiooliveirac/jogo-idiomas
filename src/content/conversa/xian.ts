@@ -1,5 +1,5 @@
 // Xi'an (mandarim): exemplo de ficha e da primeira unidade para a conversa livre. Ids do currículo zh (src/content/curriculo/zh.ts).
-// Ficha original do jogo; a cidade ainda não tem mapa: isto é o molde para quem abrir Xi'an (vault codigo/idioma-novo.md).
+// Ficha original do jogo; o Lǎo Mǎ é o morador `laoma` do quiosque em src/content/xian.ts (mesmo id; xian.test.ts confere).
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const LAO_MA: Ficha = {

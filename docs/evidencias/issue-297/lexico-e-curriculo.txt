@@ -1,0 +1,46 @@
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 76 cenas, 549 falas, 5.2 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 83, em um lugar só 14, nunca ditas pelo jogador 7
+freiburg A2: 76 cenas, 538 falas, 7.5 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 12, nunca ditas pelo jogador 11
+freiburg B1: 76 cenas, 539 falas, 10.2 palavras/fala, 99.7% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 11, nunca ditas pelo jogador 11
+strasbourg A1: 21 cenas, 152 falas, 7.3 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 32, em um lugar só 5, nunca ditas pelo jogador 7
+strasbourg A2: 21 cenas, 151 falas, 10 palavras/fala, 98.4% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 10
+strasbourg B1: 21 cenas, 151 falas, 13.9 palavras/fala, 97.8% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 8
+kyoto A1: 5 cenas, 14 falas, 5.1 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 15, em um lugar só 8, nunca ditas pelo jogador 7
+kyoto A2: 5 cenas, 14 falas, 7.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 7, nunca ditas pelo jogador 8
+kyoto B1: 5 cenas, 14 falas, 10.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 15, em um lugar só 6, nunca ditas pelo jogador 7
+xian A1: 6 cenas, 25 falas, 5.5 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 22, em um lugar só 7, nunca ditas pelo jogador 6
+xian A2: 6 cenas, 25 falas, 9.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 24, em um lugar só 8, nunca ditas pelo jogador 8
+xian B1: 6 cenas, 25 falas, 14.6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 24, em um lugar só 8, nunca ditas pelo jogador 8
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+EXIT 0
+
+> lexico
+> node scripts/lexico.mjs xian
+
+Nada a corrigir em xian.
+
+> lexico
+> node scripts/lexico.mjs --mapa xian
+
+# xian A1 · 22 palavras-alvo em uso
+Palavras diferentes nas falas: 95 (ordem de grandeza do nível: ~300 palavras (HSK 1, 3.0)) · dos 300 lemas mais comuns do idioma aparecem 30
+Dose de encontros escritos: semente (1–2) 13 · broto (3–7) 8 · firme (8+) 1
+Reusar na próxima cena (1 encontro só): 扫码, 再见, 名字, 对不起, 微信, 德语, 拼音, 支付宝, 谢谢
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): 好吃, 没关系, 面
+Uma voz só (2+ encontros): 声调, 好吃, 辣子, 凉皮, 第三声
+Voltam sozinhas na boca de um morador (fala com rev:): —
+Parecidas com o português (mais leves): —
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): 德语, 拼音, 声调, 辣子, 不客气
+Núcleo de frequência que ainda não aparece: 不, 年, 到, 月, 等, 于, 日, 很, 让, 国家, 问题, 给, 用, 现在, 由, 怎么, 没, 已经, 更, 发展, 开始, 最, 公司, 政府, 工作, 社会, 知道, 进行, 世界, 爱 … (+118)
+
+
+> curriculo
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia
+EXIT curriculo 0

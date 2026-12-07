@@ -419,7 +419,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 |---|---:|---:|---:|---:|---:|
 | `gf0025-2021` | 8 | 0 | 0 | 3 | 5 |
 | `hsk30-2025` | 3 | 0 | 0 | 0 | 3 |
-| `tiyan-shenghuo` | 53 | 16 | 9 | 25 | 3 |
+| `tiyan-shenghuo` | 53 | 14 | 11 | 25 | 3 |
 | `jogo-xian` | 2 | 2 | 0 | 0 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
@@ -460,7 +460,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 |---|---|---|---|---|---|---|
 | `zh.pron.pinyin` Ler pinyin: iniciais, finais e a sílaba | A1 | tiyan-shenghuo · Unidade de pronúncia<br>gf0025-2021 · 一级 · 音节 (269) | HSK HSK 1 (3.0) 听力* | — | xian/chen_oi, xian/morador:chen | sem forma |
 | `zh.pron.quatro-tons` Ouvir e dizer os quatro tons e o tom neutro | A1 | tiyan-shenghuo · Unidade de pronúncia | HSK HSK 1 (3.0) 听力* | xian/chen_oi, xian/chen_tons, xian/laoma_oi +3 ≈ | xian/chen_oi, xian/morador:chen | ouve e diz |
-| `zh.pron.mudanca-de-tom` Mudanças de tom em 不 e 一 e entre dois terceiros tons | A1 | tiyan-shenghuo · Unidade de pronúncia (leitura nossa: a unidade cobre a pronúncia básica; o detalhe de sandhi é nosso) | — | xian/chen_oi, xian/chen_tons, xian/laoma_oi +3 | xian/chen_tons, xian/morador:chen | ouve e diz |
+| `zh.pron.mudanca-de-tom` Mudanças de tom em 不 e 一 e entre dois terceiros tons | A1 | tiyan-shenghuo · Unidade de pronúncia (leitura nossa: a unidade cobre a pronúncia básica; o detalhe de sandhi é nosso) | — | xian/chen_tons, xian/laoma_oi, xian/laoma_pago +2 | xian/chen_tons, xian/morador:chen | ouve e diz |
 | `zh.can.cumprimentar` Cumprimentar e responder a um cumprimento | A1 | tiyan-shenghuo · Lição 1 (Hello) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/chen_oi, xian/lexicon, xian/xiaoyun_oi | xian/xiaoyun_oi, xian/chen_oi, xian/morador:xiaoyun | ouve e diz |
 | `zh.can.apresentar-se` Dizer o nome e de onde vem, e perguntar o do outro | A1 | tiyan-shenghuo · Lição 1 (Hello) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/xiaoyun_oi | xian/xiaoyun_oi, xian/morador:xiaoyun | ouve e diz |
 | `zh.can.agradecer-e-desculpar` Agradecer, pedir desculpas e responder | A1 | tiyan-shenghuo · Lição 1 (Hello) · objetivo 3 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/chen_tons, xian/laoma_pago, xian/lexicon +1 | xian/xiaoyun_cortesia, xian/chen_tons, xian/laoma_pago, xian/morador:xiaoyun | ouve e diz |
@@ -469,18 +469,18 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.gram.jiao-nome` 叫 + nome: chamar-se | A1 | tiyan-shenghuo · Lição 1 (Hello) · gramática 3 | HSK HSK 1 (3.0) 阅读* | xian/xiaoyun_oi ≈ | xian/xiaoyun_oi | ouve e diz |
 | `zh.can.dizer-as-horas` Perguntar e dizer as horas | A1 | tiyan-shenghuo · Lição 2 (What time is it now) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.can.dizer-datas` Dizer dia da semana e data | A1 | tiyan-shenghuo · Lição 2 (What time is it now) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
-| `zh.gram.ji-quantos` 几 + classificador: quantos (até ~10), hora | A1 | tiyan-shenghuo · Lição 2 (What time is it now) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/chen_oi ≈ | — | ouve e diz |
+| `zh.gram.ji-quantos` 几 + classificador: quantos (até ~10), hora | A1 | tiyan-shenghuo · Lição 2 (What time is it now) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/chen_oi, xian/chen_tons ≈ | — | ouve e diz |
 | `zh.gram.tempo-antes-do-verbo` Tempo vem antes do verbo (我八点上课) | A1 | tiyan-shenghuo · Lição 2 (What time is it now) · gramática 2 | HSK HSK 1 (3.0) 阅读* | — | — | sem forma |
 | `zh.can.perguntar-preco` Perguntar o preço e entender a resposta | A1 | tiyan-shenghuo · Lição 3 (How much does the sweater cost) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | xian/morador:laoma | falta |
 | `zh.can.pechinchar` Achar caro e pedir desconto | A1 | tiyan-shenghuo · Lição 3 (How much does the sweater cost) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.gram.duoshao` 多少: quanto (quantidade, preço) | A1 | tiyan-shenghuo · Lição 3 (How much does the sweater cost) · gramática 1 | HSK HSK 1 (3.0) 阅读* | — | — | falta |
 | `zh.gram.classificadores-basicos` Número + classificador + substantivo (一个、一件、一杯) | A1 | tiyan-shenghuo · Lição 3 (How much does the sweater cost) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/chen_oi, xian/chen_tons, xian/laoma_oi +2 ≈ | — | ouve e diz |
 | `zh.gram.zhe-na` 这 / 那 (这个、那个): este, aquele | A1 | tiyan-shenghuo · Lição 3 (How much does the sweater cost) · gramática 3 | HSK HSK 1 (3.0) 阅读* | xian/chen_tons, xian/laoma_oi, xian/laoma_pago +2 ≈ | — | só ouve |
-| `zh.can.pedir-comida` Pedir comida num restaurante | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/chen_tons, xian/laoma_oi | xian/laoma_oi, xian/morador:laoma | ouve e diz |
+| `zh.can.pedir-comida` Pedir comida num restaurante | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/laoma_oi | xian/laoma_oi, xian/morador:laoma | ouve e diz |
 | `zh.can.dizer-restricao-alimentar` Dizer o que não come ou pedir sem pimenta | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | xian/morador:laoma | falta |
 | `zh.can.pedir-a-conta` Pedir a conta ou para levar | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · objetivo 3 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
-| `zh.gram.yao-querer` 要 / 想要: querer, pedir | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/laoma_oi, xian/laoma_pago, xian/xiaoyun_cortesia ≈ | xian/laoma_oi | ouve e diz |
-| `zh.gram.bu-negacao` 不: negação do presente e do hábito | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/chen_oi, xian/chen_tons, xian/laoma_oi +4 ≈ | xian/laoma_oi | ouve e diz |
+| `zh.gram.yao-querer` 要 / 想要: querer, pedir | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/chen_tons, xian/laoma_oi, xian/laoma_pago +1 ≈ | xian/laoma_oi | ouve e diz |
+| `zh.gram.bu-negacao` 不: negação do presente e do hábito | A1 | tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/chen_oi, xian/chen_tons, xian/laoma_oi +3 ≈ | xian/laoma_oi | ouve e diz |
 | `zh.can.falar-do-trabalho` Perguntar e dizer a profissão | A1 | tiyan-shenghuo · Lição 5 (What do you do) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.can.falar-da-familia` Falar da família | A1 | tiyan-shenghuo · Lição 5 (What do you do) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | xian/morador:xiaoyun | falta |
 | `zh.gram.shenme` 什么: o quê, que tipo | A1 | tiyan-shenghuo · Lição 5 (What do you do) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/xiaoyun_oi | — | só ouve |
@@ -489,7 +489,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.can.telefonar` Telefonar e perguntar por alguém | A1 | tiyan-shenghuo · Lição 6 (Is Jenny in) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.can.deixar-recado` Deixar recado ou pedir para ligar de volta | A1 | tiyan-shenghuo · Lição 6 (Is Jenny in) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.gram.zai-estar` 在: estar (em um lugar) | A1 | tiyan-shenghuo · Lição 6 (Is Jenny in) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/chen_oi, xian/chen_tons, xian/xiaoyun_oi ≈ | — | só ouve |
-| `zh.gram.qing` 请 + verbo: pedido educado | A1 | tiyan-shenghuo · Lição 6 (Is Jenny in) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/ajuda, xian/xiaoyun_cortesia ≈ | — | ouve e diz |
+| `zh.gram.qing` 请 + verbo: pedido educado | A1 | tiyan-shenghuo · Lição 6 (Is Jenny in) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/ajuda, xian/chen_tons, xian/xiaoyun_cortesia ≈ | — | ouve e diz |
 | `zh.can.perguntar-caminho` Perguntar o caminho e entender a resposta | A1 | tiyan-shenghuo · Lição 7 (Go straight ahead) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | xian/morador:chen | falta |
 | `zh.can.pegar-taxi-ou-metro` Dizer o destino ao taxista ou achar a linha do metrô | A1 | tiyan-shenghuo · Lição 7 (Go straight ahead) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.gram.nar-onde` 哪儿 / 在哪儿: onde | A1 | tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 1 | HSK HSK 1 (3.0) 阅读* | — | — | falta |
@@ -501,15 +501,15 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.can.explicar-sintomas` Dizer o que sente ao médico ou na farmácia | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.can.comprar-remedio` Pedir remédio e entender como tomar | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.gram.zenme-le` 怎么了: o que houve | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · gramática 1 | HSK HSK 1 (3.0) 阅读* | — | — | falta |
-| `zh.gram.le-mudanca` 了: algo aconteceu ou mudou | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/chen_tons, xian/xiaoyun_cortesia ≈ | — | ouve e diz |
+| `zh.gram.le-mudanca` 了: algo aconteceu ou mudou | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/chen_tons, xian/xiaoyun_cortesia ≈ | — | só ouve |
 | `zh.can.pedir-conserto` Pedir conserto e perguntar se alguém sabe fazer | A1 | tiyan-shenghuo · Lição 10 (Can you repair a computer) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.can.dizer-o-que-sabe-fazer` Dizer o que sabe ou consegue fazer | A1 | tiyan-shenghuo · Lição 10 (Can you repair a computer) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | xian/morador:chen | falta |
 | `zh.gram.hui-neng` 会 / 能: saber fazer, poder | A1 | tiyan-shenghuo · Lição 10 (Can you repair a computer) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/chen_tons ≈ | — | só ouve |
 | `zh.can.falar-do-tempo` Comentar o tempo e a temperatura | A1 | tiyan-shenghuo · Lição 11 (It's too cold) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
-| `zh.gram.tai-le` 太…了: demais | A1 | tiyan-shenghuo · Lição 11 (It's too cold) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/chen_tons, xian/xiaoyun_cortesia ≈ | — | ouve e diz |
+| `zh.gram.tai-le` 太…了: demais | A1 | tiyan-shenghuo · Lição 11 (It's too cold) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/chen_tons, xian/xiaoyun_cortesia ≈ | — | só ouve |
 | `zh.gram.hen-adjetivo` 很 + adjetivo como predicado (今天很冷) | A1 | tiyan-shenghuo · Lição 11 (It's too cold) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/chen_oi, xian/laoma_oi, xian/laoma_pago +1 ≈ | — | só ouve |
 | `zh.can.pedir-servico` Pedir um serviço (limpar a mesa, trocar a toalha) com educação | A1 | tiyan-shenghuo · Lição 12 (Please clean the table) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | — | — | falta |
-| `zh.gram.bang` 帮 + pessoa + verbo: ajudar a fazer | A1 | tiyan-shenghuo · Lição 12 (Please clean the table) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/xiaoyun_oi ≈ | — | só ouve |
+| `zh.gram.bang` 帮 + pessoa + verbo: ajudar a fazer | A1 | tiyan-shenghuo · Lição 12 (Please clean the table) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/xiaoyun_cortesia, xian/xiaoyun_oi ≈ | — | só ouve |
 | `zh.can.falar-de-gostos` Dizer do que gosta (comida, atividade) e perguntar ao outro | A1 | gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好) | HSK HSK 1 (3.0) 听力* | — | xian/morador:xiaoyun | falta |
 | `zh.can.contar-a-rotina` Contar a rotina do dia (acordar, comer, trabalhar) | A1 | gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好) | HSK HSK 1 (3.0) 听力* | — | — | falta |
 | `zh.can.falar-de-hobbies` Falar de hobbies e do fim de semana | A1 | gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好) | HSK HSK 1 (3.0) 听力* | — | — | falta |
