@@ -1,0 +1,25 @@
+Arquivos protegidos que NÃO podem ter mudado:
+  INTOCADO  src/content/kyoto.ts
+  INTOCADO  src/content/kyoto-mapa.ts
+  INTOCADO  src/content/kyoto-licoes/licao-04.ts
+  INTOCADO  src/content/kyoto-licoes/licao-15.ts
+  INTOCADO  src/content/kyoto-licoes/licao-16.ts
+  INTOCADO  src/content/curriculo/ja.ts
+  INTOCADO  src/core/turista.test.ts
+  INTOCADO  docs/vault-patch.md
+
+Todos os arquivos mudados na branch (t1 + revisão):
+docs/curriculo/matriz.md
+docs/evidencias/issue-352/check.txt
+docs/evidencias/issue-352/consequencias.txt
+docs/evidencias/issue-352/curriculo-l05-l07.txt
+docs/evidencias/issue-352/intocados.txt
+docs/evidencias/issue-352/lexico.txt
+docs/evidencias/issue-352/metas.txt
+docs/evidencias/issue-352/vitest-aceite.txt
+scripts/turista.mjs
+src/content/elenco.ts
+src/content/kyoto-licoes/index.ts
+src/content/kyoto-licoes/licao-05.ts
+src/content/kyoto-licoes/licao-07.ts
+src/core/kyoto-moradores-05-07.test.ts

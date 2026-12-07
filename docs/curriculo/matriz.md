@@ -124,7 +124,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.esc.kanji-a1-l06` Kanji: peixe, carne, gostar | A1 | irodori-a1 · Lesson 6 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/yuki_foto | — | ouve e diz |
 | `ja.can.entender-tour-pela-casa` Entender explicação simples ao conhecer uma casa | A1 | irodori-a1 · Lesson 7 · Can-do 1 | JLPT N5 聴解* | — | kyoto/kazuo_casa, kyoto/kazuo_heya, kyoto/morador:kazuo | sem forma |
 | `ja.can.perguntar-o-que-a-casa-tem` Perguntar se a casa ou quarto tem o que precisa | A1 | irodori-a1 · Lesson 7 · Can-do 2 | JLPT N5 聴解* | kyoto/kazuo_heya | kyoto/kazuo_heya, kyoto/morador:kazuo | ouve e diz |
-| `ja.can.descrever-casa` Dizer onde mora e como é a casa | A1 | irodori-a1 · Lesson 7 · Can-do 3 | JLPT N5 聴解* | kyoto/kazuo_sumai | kyoto/kazuo_sumai, kyoto/morador:kazuo | ouve e diz |
+| `ja.can.descrever-casa` Dizer onde mora e como é a casa | A1 | irodori-a1 · Lesson 7 · Can-do 3 | JLPT N5 聴解* | kyoto/kazuo_casa, kyoto/kazuo_sumai | kyoto/kazuo_sumai, kyoto/morador:kazuo | ouve e diz |
 | `ja.can.falar-tipo-de-moradia` Perguntar e responder em que tipo de moradia vive | A1 | irodori-a1 · Lesson 7 · Can-do 4 | JLPT N5 聴解* | kyoto/kazuo_sumai | kyoto/kazuo_sumai, kyoto/morador:kazuo | ouve e diz |
 | `ja.can.ler-botoes-de-aparelhos` Ler botões de aparelhos (controle do ar-condicionado, máquina de lavar) | A1 | irodori-a1 · Lesson 7 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
 | `ja.gram.koko-wa` ここは [lugar] です: apresentar um cômodo ou lugar | A1 | irodori-a1 · Lesson 7 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya | ouve e diz |
@@ -223,7 +223,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.ler-post-de-passeio` Ler post curto sobre um passeio, com ajuda da foto | A1 | irodori-a1 · Lesson 17 · Can-do 3 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
 | `ja.can.ler-tabela-de-precos` Ler a tabela de preços de um lugar público e saber quanto pagar | A1 | irodori-a1 · Lesson 17 · Can-do 4 | JLPT N5 言語知識（文法）・読解 › 読解* | kyoto/yuki_foto, kyoto/yuki_idade, kyoto/yuki_post | — | ouve e diz |
 | `ja.can.mandar-mensagem-depois-do-passeio` Mandar mensagem com impressões depois de sair junto | A1 | irodori-a1 · Lesson 17 · Can-do 5 | — | — | — | sem forma |
-| `ja.gram.mashita` V-ました / V-ませんでした: passado | A1 | irodori-a1 · Lesson 17 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_gostos, kyoto/kazuo_casa, kyoto/kazuo_heya +10 | — | só ouve |
+| `ja.gram.mashita` V-ました / V-ませんでした: passado | A1 | irodori-a1 · Lesson 17 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_gostos, kyoto/fumiko_nomimono, kyoto/kazuo_casa +11 | — | só ouve |
 | `ja.gram.nanimo-dokonimo` 何も / どこにも + negativo: nada, lugar nenhum | A1 | irodori-a1 · Lesson 17 · gramática 2 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
 | `ja.gram.adjetivo-passado` ナA でした / イA かったです | A1 | irodori-a1 · Lesson 17 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/yuki_foto, kyoto/yuki_idade, kyoto/yuki_post | — | só ouve |
 | `ja.gram.deshita` N でした: passado do substantivo | A1 | irodori-a1 · Lesson 17 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/yuki_idade, kyoto/yuki_post | — | só ouve |
@@ -232,7 +232,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.falar-de-planos` Perguntar e dizer o que quer fazer nas folgas | A1 | irodori-a1 · Lesson 18 · Can-do 1 | JLPT N5 聴解* | — | — | falta |
 | `ja.can.dizer-o-que-quer-fazer-no-japao` Dizer o que quer fazer no Japão | A1 | irodori-a1 · Lesson 18 · Can-do 2 | JLPT N5 聴解* | — | — | falta |
 | `ja.can.escrever-post-de-passeio` Escrever post curto sobre o que fez na folga | A1 | irodori-a1 · Lesson 18 · Can-do 3 | — | — | — | sem forma |
-| `ja.can.contar-viagem` Contar uma viagem e o que achou | A1 | irodori-a1 · Lesson 18 · Can-do 4 | JLPT N5 聴解* | kyoto/fumiko_gostos, kyoto/kazuo_casa, kyoto/kazuo_heya +10 | kyoto/morador:haruto | só ouve |
+| `ja.can.contar-viagem` Contar uma viagem e o que achou | A1 | irodori-a1 · Lesson 18 · Can-do 4 | JLPT N5 聴解* | kyoto/fumiko_gostos, kyoto/fumiko_nomimono, kyoto/kazuo_casa +11 | kyoto/morador:haruto | só ouve |
 | `ja.gram.tai-desu` V-たいです: querer fazer | A1 | irodori-a1 · Lesson 18 · gramática 1 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
 | `ja.gram.dokoka` どこか V-ます: algum lugar | A1 | irodori-a1 · Lesson 18 · gramática 2 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
 | `ja.gram.ato-conector` S1。あと、S2。: e mais | A1 | irodori-a1 · Lesson 18 · gramática 3 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
