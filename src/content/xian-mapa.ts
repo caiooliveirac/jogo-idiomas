@@ -57,12 +57,47 @@ const QUARTEIROES_NOVOS: Box[] = [
   { x: 42, z: -26, w: 3.2, d: 2.4, h: 2.6, color: TIJOLO_CLARO, roof: TELHA, kind: 'quiosque', frente: '+z' },
 ]
 
+/**
+ * Quarteirões a oeste (lote xian-area-11740), anexados depois dos anteriores, sem mexer em nada:
+ * - 大学习巷 (x −27,5…−19,5, 8 m): de costas para a fileira oeste da Beiyuanmen, da rua da Estação até a
+ *   fachada sul da Mesquita; uma travessa (z −1…3, 4 m) contorna a Mesquita pelo oeste (x −34,5…−30, 4,5 m);
+ * - 北广济街 (x −49,5…−41,5, 8 m) e 大麦市街 (x −72…−63,5, 8,5 m), ruas N-S cortadas pela travessa
+ *   光明巷 (z −10…−5, 5 m); ao norte, a rua 红埠街 (z −33…−25, 8 m) abre no 鼓楼西广场 (largo oeste da Torre);
+ * - a rua da Estação ganha o casario do lado de lá até a ponta oeste (x −80).
+ */
+const QUARTEIROES_OESTE: Box[] = [
+  // fecho norte do 红埠街
+  ...fileiraLO(-36.5, 7, '+z', trechos(-80, -32, 6)),
+  // de costas para a fileira oeste antiga, ao norte da Mesquita, de frente para o largo oeste da Torre
+  { x: -16, z: -19, w: 7, d: 8, floors: 2, color: TIJOLO_CLARO, roof: TELHA, kind: 'loja-xian', frente: '-z' },
+  // 大学习巷: lado leste (costas para a Beiyuanmen) e lado oeste
+  ...fileiraNS(-16, 7, '-x', trechos(-1, 29, 6), 1),
+  ...fileiraNS(-31, 7, '+x', trechos(3, 29, 6.5)),
+  // 北广济街: lado leste (costas para o beco da Mesquita / 大学习巷) e lado oeste, cortados pelo 光明巷
+  ...fileiraNS(-38, 7, '-x', trechos(-25, -10, 7)),
+  ...fileiraNS(-38, 7, '-x', trechos(-5, 29, 6), 1),
+  ...fileiraNS(-53, 7, '+x', trechos(-25, -10, 7), 1),
+  ...fileiraNS(-53, 7, '+x', trechos(-5, 29, 6)),
+  // 大麦市街: lado leste (costas para o 北广济街) e a ponta oeste do bairro
+  ...fileiraNS(-60, 7, '-x', trechos(-25, -10, 7)),
+  ...fileiraNS(-60, 7, '-x', trechos(-5, 29, 6), 1),
+  ...fileiraNS(-76, 8, '+x', trechos(-25, 29, 6.5), 1),
+  // lado sul da rua da Estação, continuação até a ponta oeste
+  ...fileiraLO(42, 8, '-z', trechos(-80, -32, 6), 1),
+  // 牌坊 nas bocas das ruas novas, vindo da rua da Estação
+  { x: -23.5, z: 27.5, w: 7, d: 0.6, h: 5.5, color: VERMELHO, name: '牌坊 · 大学习巷', kind: 'paifang' },
+  { x: -45.5, z: 27.5, w: 7, d: 0.6, h: 5.5, color: VERMELHO, name: '牌坊 · 北广济街', kind: 'paifang' },
+  // quiosques no largo oeste da Torre e na esquina do 红埠街 com o 大麦市街
+  { x: -24, z: -31, w: 3.2, d: 2.4, h: 2.6, color: TIJOLO_CLARO, roof: TELHA, kind: 'quiosque', frente: '+z' },
+  { x: -67.75, z: -29, w: 3.2, d: 2.4, h: 2.6, color: TIJOLO, roof: TELHA, kind: 'quiosque', frente: '+z' },
+]
+
 /** Loja de paomo do Lǎo Mǎ: porta na face oeste, para a Beiyuanmen (vestíbulo = escala.porta.vestibulo). */
 export const LOJA_PAOMO: Box = { x: 8.5, z: 4.5, w: 8, d: 7, floors: 2, color: TIJOLO, roof: TELHA, name: '老马泡馍馆 · Loja de Paomo', entry: 'west', kind: 'loja-xian' }
 
 export const xianMapa: MapData = {
   estilo: 'china',
-  bounds: { minX: -32, maxX: 58, minZ: -40, maxZ: 46 },
+  bounds: { minX: -80, maxX: 58, minZ: -40, maxZ: 46 },
   ground: '#beb9ac',
   boxes: [
     // 鼓楼: fecha a rua ao norte, porte dominante (24 × 14 m)
@@ -78,6 +113,7 @@ export const xianMapa: MapData = {
     { x: -15.25, z: -3.5, w: 5.5, d: 5, floors: 1, color: TIJOLO, roof: TELHA, kind: 'loja-xian', frente: '-z' },
     { x: -15.25, z: -12.5, w: 5.5, d: 5, floors: 1, color: TIJOLO_CLARO, roof: TELHA, kind: 'loja-xian', frente: '+z' },
     ...QUARTEIROES_NOVOS,
+    ...QUARTEIROES_OESTE,
   ],
   props: [
     { x: -3.6, z: 22, kind: 'banco' },
@@ -87,6 +123,11 @@ export const xianMapa: MapData = {
     { x: 17, z: -29, kind: 'arvore', r: 0.6 },
     { x: 46, z: -31, kind: 'arvore', r: 0.6 },
     { x: 36, z: -30.5, kind: 'banco' },
+    // largo oeste da Torre do Tambor
+    { x: -16, z: -27, kind: 'arvore', r: 0.6 },
+    { x: -29, z: -27, kind: 'arvore', r: 0.6 },
+    { x: -20, z: -35, kind: 'banco' },
+    { x: -26, z: -21, kind: 'banco' },
   ],
   water: [],
   branchOk: [],
@@ -105,6 +146,13 @@ export const xianMapa: MapData = {
     { text: '大皮院 · Dapiyuan', at: { x: 45.75, z: 10 } },
     { text: '庙后街 · travessa Miaohou', at: { x: 34.5, z: 5 } },
     { text: '站前街 · rua da Estação', at: { x: 30, z: 33.5 } },
+    { text: '鼓楼西广场 · Largo Oeste da Torre do Tambor', at: { x: -22, z: -28 } },
+    { text: '大学习巷 · Daxuexixiang', at: { x: -23.5, z: 14 } },
+    { text: '北广济街 · Beiguangjijie', at: { x: -45.5, z: 10 } },
+    { text: '大麦市街 · Damaishijie', at: { x: -67.75, z: 10 } },
+    { text: '光明巷 · travessa Guangming', at: { x: -56.5, z: -7.5 } },
+    { text: '红埠街 · Hongbujie', at: { x: -56, z: -29 } },
+    { text: '站前街 · rua da Estação (oeste)', at: { x: -56, z: 33.5 } },
   ],
   stations: [{ id: 'xian', at: { x: -3, z: 33 }, label: '西安站' }],
   interiors: xianInteriors,
