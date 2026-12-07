@@ -156,7 +156,7 @@ describe('#524: bateria dos 2 novos moradores (modo local, prompt, boatos, escop
     const p = partidaVazia()
     const dez = Date.UTC(2026, 11, 7, 10)
     const as12 = dez + 2 * 3_600_000
-    const resp = (texto: string, importancia: number, privada = false): RespostaNpc => ({ fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', lembrar: [{ tipo: 'contou', texto, importancia, privada, quem: '', corrige: '' }] })
+    const resp = (texto: string, importancia: 1 | 2 | 3, privada = false): RespostaNpc => ({ fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', lembrar: [{ tipo: 'contou', texto, importancia, privada, quem: '', corrige: '' }] })
     const ped = (npc: string, hora: number, tJogo: number): PedidoTurno => ({ turno: `t524-${npc}-${hora}-${tJogo}`, cidade: 'xian', npc, entrada: '你好', nivel: 'A1', hora, tJogo, dinheiro: 0, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [] })
     const deps = { fichas: F, percurso: PERCURSO_ZH, itens: ITENS, agora: 1_800_000_000_000, modelo: async () => null }
     const ouviu = (npc: string, hora: number, tJogo: number) => montarContexto(p, F[npc], ped(npc, hora, tJogo), deps).lembrancas.filter(l => l.tipo === 'ouviu').map(l => l.texto)
