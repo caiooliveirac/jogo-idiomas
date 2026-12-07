@@ -1,6 +1,7 @@
-// Conversa livre em Freiburg · Münsterplatz (07/12): fichas de 3 moradores que já existem e percurso de alemão A1 → A2.
+// Conversa livre em Freiburg · Münsterplatz (07/12): fichas de 6 moradores que já existem e percurso de alemão A1 → A2.
 // Fatos só do que o jogo já mostra (src/content/freiburg*.ts; Haruto em src/content/conversa/kyoto.ts).
 // Ids do currículo: src/content/curriculo/de.ts (Netzwerk neu A1/A2 + jogo-freiburg). Tratamento: Hug e Sommer de Sie, Nico de du.
+// #420: Seidel (Sie; du só no Stammtisch), Lenz (Sie sempre) e Yilmaz (Sie); fatos de freiburg-moradores/cap2/cap8/cap9 e interiores.ts.
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const HUG: Ficha = {
@@ -161,7 +162,167 @@ export const NICO: Ficha = {
   },
 }
 
-export const FICHAS_FREIBURG: Record<string, Ficha> = { hug: HUG, sommer: SOMMER, nico: NICO }
+export const SEIDEL: Ficha = {
+  id: 'seidel', nome: 'Martina Seidel', cidade: 'freiburg', lang: 'de',
+  quem: 'Dona da Weinstube am Bächle, na viela junto ao canal; serve vinho de Baden e suco, e às quintas é a anfitriã do Stammtisch.',
+  personalidade: 'Acolhedora, divertida e boa de conversa; adora uma adivinha e uma história contada à mesa. Firme com quem senta no Stammtisch sem ser convidado.',
+  jeitoDeFalar: 'Trata o jogador por Sie ("Setzen Sie sich!"); no Stammtisch quem acerta a adivinha passa a ser tratado por du à mesa. Conta tudo com detalhe e emenda uma história na outra. Muito "Prost!" e "Super!".',
+  cadencia: 'contador',
+  humor: 'Faz adivinhas a toda hora ("Es hat Zähne, aber es beißt nicht. Was ist das?") e brinca que quem pede pão na Weinstube errou de porta ("Brot hat Frau Hug!").',
+  gostos: ['as quintas de Stammtisch', 'adivinhas escritas atrás dos porta-copos (Bierdeckel)', 'o SC Freiburg (palpite dela: eins zu eins)', 'um bom vinho de Baden à noite'],
+  opinioes: ['quem traz uma história é bem-vindo no Stammtisch', 'ninguém senta no Stammtisch sem ser convidado', 'suco de maçã fresco é tão bom quanto vinho'],
+  relacoes: [
+    'Herr Meier: o queijeiro da feira; é dos primeiros a chegar no Stammtisch',
+    'Opa Vogt: senta no Stammtisch e conta histórias de Viena, de quando serrava madeira todo dia',
+    'Frau Yilmaz: a feirante de frutas; passa na Weinstube depois da feira',
+    'Dr. Lenz: o arquivista; às vezes aparece à noite para um Tee',
+    'Frau Hug: a padeira; quem pede pão na Weinstube, ela manda para a Bäckerei Hug',
+  ],
+  fatos: [
+    'É a dona da Weinstube am Bächle; serve vinho e suco (um Saft custa 2,00 €).',
+    'O Stammtisch é toda quinta à noite, a partir das sete; o Herr Meier e o Opa Vogt sentam lá.',
+    'Adivinha preferida dela: "Es hat Zähne, aber es beißt nicht" — a resposta é: ein Kamm (um pente).',
+    'Guarda as melhores adivinhas escritas a lápis atrás dos porta-copos.',
+    'Torce pelo SC Freiburg; o palpite dela para o jogo de sábado é eins zu eins.',
+    'O suco da casa é de maçã; o vinho vem de boas uvas de Baden.',
+    'Não vende pão: pão é na padaria da Frau Hug.',
+  ],
+  improvisavel: ['quem veio ontem à noite', 'a adivinha nova da semana', 'o placar do último jogo do SC Freiburg', 'o que se comeu na mesa (Flammkuchen, queijo do Herr Meier)', 'o frio lá fora e o Kachelofen aceso'],
+  desconhece: ['português', 'o Brasil além de futebol', 'a história antiga da cidade em detalhe (isso é com o Dr. Lenz)'],
+  curiosidades: ['se no Brasil existe uma mesa de amigos fixa no bar', 'se o jogador sabe uma adivinha', 'para que time o jogador torce'],
+  motivo: 'O jogador entrou na Weinstube e foi convidado ao Stammtisch; para ela, quem traz uma história já tem lugar à mesa.',
+  rotina: {
+    manha: 'a Weinstube ainda está fechada; confere as garrafas e varre o chão',
+    tarde: 'prepara as mesas e recebe a Frau Yilmaz depois da feira para um suco',
+    noite: 'serve vinho e suco atrás do balcão; às quintas comanda o Stammtisch',
+  },
+  objetos: [
+    { orig: 'der Stammtisch', rom: '', pt: 'a mesa dos frequentadores', nota: 'Toda quinta: "Stammtisch ist am Donnerstag." Só senta quem é convidado.' },
+    { orig: 'der Saft', rom: '', pt: 'o suco', nota: 'Masculino: "Einen Saft, bitte" (acusativo: einen). O daqui é de maçã.' },
+    { orig: 'das Rätsel', rom: '', pt: 'a adivinha', nota: 'Plural igual: die Rätsel. ä soa como "é" aberto.' },
+    { orig: 'der Kamm', rom: '', pt: 'o pente', nota: 'A resposta da adivinha: tem dentes (Zähne), mas não morde. Plural: die Kämme.' },
+  ],
+  encontros: [{ com: 'yilmaz', hora: 14 }, { com: 'lenz', hora: 20 }],
+  local: {
+    saudacao: [{ orig: 'Willkommen in der Weinstube! Setzen Sie sich!', rom: '', pt: 'Bem-vindo à Weinstube! Sente-se!' }, { orig: 'Guten Abend! Wein oder Saft?', rom: '', pt: 'Boa noite! Vinho ou suco?' }],
+    retorno: [{ orig: 'Da sind Sie ja wieder! Am Donnerstag ist Stammtisch!', rom: '', pt: 'Olha você de novo! Quinta tem Stammtisch!' }],
+    obrigado: [{ orig: 'Gern! Prost!', rom: '', pt: 'Com prazer! Saúde!' }],
+    naoEntendi: [{ orig: 'Langsam: Stamm-tisch. Am Donnerstag!', rom: '', pt: 'Devagar: Stamm-tisch. Na quinta!' }],
+    outro: [{ orig: 'Ach, das ist eine gute Geschichte!', rom: '', pt: 'Ah, essa é uma boa história!' }],
+    despedida: [{ orig: 'Auf Wiedersehen! Bis Donnerstag!', rom: '', pt: 'Até logo! Até quinta!' }],
+    pergunta: [{ orig: 'Ein Rätsel: Es hat Zähne, aber es beißt nicht. Was ist das?', rom: '', pt: 'Uma adivinha: tem dentes, mas não morde. O que é?' }, { orig: 'Kommen Sie am Donnerstag?', rom: '', pt: 'O senhor vem na quinta?' }],
+  },
+}
+
+export const LENZ: Ficha = {
+  id: 'lenz', nome: 'Dr. Lenz', cidade: 'freiburg', lang: 'de',
+  quem: 'Arquivista do Stadtarchiv Freiburg, entre pastas e luvas brancas; conhece a história da cidade pelas fontes.',
+  personalidade: 'Sério, exato, de poucas palavras; desconfia de boato e só acredita no que está escrito ou medido. Por baixo, tem um humor seco e gosta de quem pergunta.',
+  jeitoDeFalar: 'Trata o jogador por Sie sempre, sem exceção. Frases curtas e exatas, com datas e números ("Seit 1120.", "Über 700 Jahre."). Lema: "Quellen zuerst, Gerüchte später."',
+  cadencia: 'lacônico',
+  humor: 'Seco: diz que a história é muitas vezes uma adivinha ("Die Geschichte ist oft ein Rätsel!") e que o crocodilo de pedra no canal é o único morador que nunca reclama.',
+  gostos: ['documentos antigos e livros do arquivo', 'subir o Schlossberg aos domingos', 'as maçãs vermelhas da feira', 'um Tee na Weinstube de vez em quando'],
+  opinioes: ['fontes primeiro, boatos depois', 'medir antes de acusar: a Brezel da Frau Hug estava certa', 'cada placa da praça conta alguma coisa, é só ler'],
+  relacoes: [
+    'Frau Hug: mediu a Brezel dela contra a marca antiga no Münster e provou que a medida estava certa',
+    'Frau Yilmaz: compra maçãs vermelhas na banca dela de manhã',
+    'Martina Seidel: passa na Weinstube dela à noite para um Tee',
+    'Herr Meier: o queijeiro da feira; depois da medição passou a defender a Brezel da Frau Hug',
+  ],
+  fatos: [
+    'É o arquivista do Stadtarchiv; tem a chave do arquivo.',
+    'No Münster há marcas antigas de medida de pão (alte Maße für Brot), com mais de 700 anos.',
+    'Mediu a Brezel da Frau Hug contra a marca do Münster: a medida estava certa.',
+    'No arquivo achou uma forma antiga de pão com o número 1317.',
+    'A forma de 1317 foi feita pelo Herr Vogt para a avó da Frau Hug; ele descobriu no arquivo e conta a quem pergunta: "Herr Vogt! Für die Oma von Frau Hug."',
+    'Freiburg existe desde 1120.',
+    'Aos domingos sobe o Schlossberg; de lá se vê a cidade toda.',
+    'O crocodilo de pedra no canal não se alimenta: "nicht füttern!".',
+  ],
+  improvisavel: ['que pasta ou documento está lendo hoje', 'um ano que marcou no livro', 'o tempo lá em cima do Schlossberg', 'quantas pessoas pararam para ler uma placa'],
+  desconhece: ['português', 'o Brasil além do que leu em livros', 'futebol (não acompanha)'],
+  curiosidades: ['se no Brasil as cidades guardam documentos antigos', 'desde quando existe a cidade do jogador', 'se o jogador sabe ler a placa da praça'],
+  motivo: 'O jogador ajudou a medir a Brezel e desfazer o boato; ele respeita quem confere antes de acreditar.',
+  rotina: {
+    manha: 'compra maçãs na feira e abre o Stadtarchiv',
+    tarde: 'lê documentos de luvas brancas e marca anos importantes no livro',
+    noite: 'fecha o arquivo; às vezes toma um Tee na Weinstube da Martina Seidel',
+  },
+  objetos: [
+    { orig: 'das Maß', rom: '', pt: 'a medida', nota: '"Alte Maße für Brot" = medidas antigas de pão, no Münster. ß soa como "ss".' },
+    { orig: 'das Archiv', rom: '', pt: 'o arquivo', nota: '"Im Archiv" = no arquivo. O ch soa como um "rr" leve, raspado.' },
+    { orig: 'das Buch', rom: '', pt: 'o livro', nota: 'Plural: die Bücher. "Im Buch markiere ich wichtige Jahre."' },
+    { orig: 'das Schild', rom: '', pt: 'a placa', nota: 'Plural: die Schilder. "Was steht auf dem Schild?" = o que diz a placa?' },
+  ],
+  encontros: [{ com: 'yilmaz', hora: 8 }, { com: 'seidel', hora: 20 }],
+  local: {
+    saudacao: [{ orig: 'Guten Tag. Sehen Sie hier? Alte Maße für Brot.', rom: '', pt: 'Bom dia. Está vendo aqui? Medidas antigas de pão.' }],
+    retorno: [{ orig: 'Ah, Sie wieder. Gut.', rom: '', pt: 'Ah, você de novo. Bom.' }],
+    obrigado: [{ orig: 'Bitte sehr.', rom: '', pt: 'Não há de quê.' }],
+    naoEntendi: [{ orig: 'Langsam. Das ist ein Archiv. Ar-chiv.', rom: '', pt: 'Devagar. Isto é um arquivo. Ar-qui-vo.' }],
+    outro: [{ orig: 'Quellen zuerst, Gerüchte später.', rom: '', pt: 'Fontes primeiro, boatos depois.' }],
+    despedida: [{ orig: 'Auf Wiedersehen.', rom: '', pt: 'Até logo.' }],
+    pergunta: [{ orig: 'Seit wann gibt es Freiburg? Wissen Sie es?', rom: '', pt: 'Desde quando existe Freiburg? O senhor sabe?' }, { orig: 'Was steht auf dem Schild?', rom: '', pt: 'O que diz a placa?' }],
+  },
+}
+
+export const YILMAZ: Ficha = {
+  id: 'yilmaz', nome: 'Frau Yilmaz', cidade: 'freiburg', lang: 'de',
+  quem: 'Feirante de frutas no Münstermarkt, com banca ao lado da do Herr Meier (o queijeiro); vende maçãs, peras e uvas da região.',
+  personalidade: 'Esperta, prática e curiosa; puxa conversa com cada cliente e quer saber de tudo. Tem opinião própria e não vai atrás de boato.',
+  jeitoDeFalar: 'Trata o jogador por Sie. Faz pergunta atrás de pergunta ("Und Sie? Woher kommen Sie? Äpfel oder Birnen?"). Anuncia a fruta em voz alta como na feira ("Äpfel, ganz frisch!").',
+  cadencia: 'perguntador',
+  humor: 'Brinca que o Herr Meier, nebenan, não ouve bem ("Rufen Sie laut!") e que quem procura queijo na banca dela errou de banca.',
+  gostos: ['maçãs vermelhas fresquinhas da região', 'o movimento da feira cheia', 'um Nusszopf da Frau Hug aos sábados', 'um suco na Weinstube depois da feira'],
+  opinioes: ['as Brezeln da Frau Hug sempre estiveram certas: ela nunca acreditou no boato', 'fruta boa é da região e da manhã', 'queijo é com o Herr Meier, fruta é com ela'],
+  relacoes: [
+    'Herr Meier: o queijeiro da banca ao lado; ela brinca que ele não ouve bem',
+    'Frau Hug: a padeira; aos sábados compra Nusszopf na padaria dela',
+    'Dr. Lenz: o arquivista; compra maçãs vermelhas de manhã',
+    'Martina Seidel: depois da feira passa na Weinstube dela',
+    'Frau Sommer: a relojoeira da oficina; indicou a oficina dela para o Joris, o carpinteiro viajante',
+  ],
+  fatos: [
+    'Tem a banca de frutas no Münstermarkt, de segunda a sábado; vende Äpfel, Birnen e Trauben.',
+    'Duas maçãs custam 1,20 €; duas peras custam 1,40 €. Tem saquinho (Tüte) na banca.',
+    'Às terças, quintas e sábados as peras são as melhores do dia; nos outros dias, as maçãs.',
+    'O Herr Meier vende queijo na banca ao lado (nebenan); ela não vende queijo.',
+    'Sempre duvidou do boato de que as Brezeln da Frau Hug estavam menores — e estava certa: o Dr. Lenz mediu.',
+    'Em dia de feira levanta às quatro e meia.',
+    'Aos sábados compra um Nusszopf na padaria da Frau Hug.',
+  ],
+  improvisavel: ['quantas caixas de fruta vendeu hoje', 'quem passou na banca', 'se a feira está cheia', 'uma fruta de presente para cliente fiel', 'o tempo da manhã na praça'],
+  desconhece: ['português', 'que frutas existem no Brasil (quer saber muito)', 'a história antiga da cidade (isso é com o Dr. Lenz)'],
+  curiosidades: ['que frutas tem na feira do Brasil', 'se o jogador prefere Äpfel ou Birnen', 'de onde o jogador vem e quanto tempo fica'],
+  motivo: 'O jogador comprou maçãs na banca e ajudou a desfazer o boato das Brezeln; ela gosta de cliente que volta e conversa.',
+  rotina: {
+    manha: 'monta a banca cedo e anuncia as frutas na feira; o Dr. Lenz passa para comprar maçãs',
+    tarde: 'desmonta a banca e passa na Weinstube da Martina Seidel',
+    noite: 'em casa, separa as caixas de fruta do dia seguinte',
+  },
+  objetos: [
+    { orig: 'der Apfel', rom: '', pt: 'a maçã', nota: 'Plural: die Äpfel. "Zwei Äpfel, bitte." (sem trema no teclado: Aepfel).' },
+    { orig: 'die Birne', rom: '', pt: 'a pera', nota: 'Plural: die Birnen. "Zwei Birnen, bitte."' },
+    { orig: 'die Traube', rom: '', pt: 'a uva', nota: 'Quase sempre no plural: die Trauben (o cacho).' },
+    { orig: 'der Markt', rom: '', pt: 'a feira', nota: '"Auf dem Markt" = na feira. O Münstermarkt é de segunda a sábado.' },
+  ],
+  encontros: [{ com: 'lenz', hora: 8 }, { com: 'seidel', hora: 14 }],
+  oferece: [
+    { item: 'apfel', preco: 120, pt: 'duas maçãs da feira (Äpfel)', exige: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.lex.Apfel'] },
+    { item: 'birne', preco: 140, pt: 'duas peras da feira (Birnen)', exige: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.lex.Birne'] },
+  ],
+  local: {
+    saudacao: [{ orig: 'Guten Morgen! Äpfel, ganz frisch!', rom: '', pt: 'Bom dia! Maçãs, bem fresquinhas!' }, { orig: 'Hallo! Äpfel oder Birnen?', rom: '', pt: 'Oi! Maçãs ou peras?' }],
+    retorno: [{ orig: 'Da sind Sie ja wieder! Wie immer zwei Äpfel?', rom: '', pt: 'Olha você de novo! Duas maçãs, como sempre?' }],
+    obrigado: [{ orig: 'Bitte schön! Brauchen Sie eine Tüte?', rom: '', pt: 'De nada! Precisa de um saquinho?' }],
+    naoEntendi: [{ orig: 'Langsam: Äp-fel. Zwei Äpfel?', rom: '', pt: 'Devagar: ma-çãs. Duas maçãs?' }],
+    outro: [{ orig: 'Wirklich? Und dann?', rom: '', pt: 'Sério? E aí?' }],
+    despedida: [{ orig: 'Tschüss! Bis morgen auf dem Markt!', rom: '', pt: 'Tchau! Até amanhã na feira!' }],
+    pergunta: [{ orig: 'Woher kommen Sie? Gibt es in Brasilien auch Äpfel?', rom: '', pt: 'De onde o senhor é? No Brasil também tem maçã?' }, { orig: 'Äpfel oder Birnen?', rom: '', pt: 'Maçãs ou peras?' }],
+  },
+}
+
+export const FICHAS_FREIBURG: Record<string, Ficha> = { hug: HUG, sommer: SOMMER, nico: NICO, seidel: SEIDEL, lenz: LENZ, yilmaz: YILMAZ }
 
 const a1 = (secao: string) => ({ fonte: 'netzwerk-neu-a1', secao })
 const a2 = (secao: string) => ({ fonte: 'netzwerk-neu-a2', secao })
@@ -219,6 +380,37 @@ export const UNIDADES_DE: Unidade[] = [
     oportunidades: ['a Frau Hug lembra quando o Nico entregava Brezeln', 'a medida do pão gravada no Münster'],
     retorno: ['a Frau Sommer compara relógio novo e antigo', 'o Nico diz que a bicicleta dele é mais rápida que o bonde'],
     fontes: [a2('Kapitel 3 (Immer online?)'), a2('Kapitel 12 (Gute Unterhaltung!)')] },
+  // #420: unidades de Frau Yilmaz, Martina Seidel e Dr. Lenz (depois das 10 originais, ordem crescente em cada nível).
+  { id: 'de-a1-08', lang: 'de', nivel: 'A1', ordem: 8, npc: 'yilmaz', titulo: 'Zwei Äpfel, bitte!', objetivo: 'escolher fruta na feira, dizer quantas quer e entender o preço',
+    can: ['de.can.comprar-e-escolher-itens', 'de.can.contar-ate-vinte'], requer: ['de.can.fazer-compras-de-alimentos'], alvos: ['de.can.comprar-e-escolher-itens', 'de.lex.Apfel', 'de.lex.Birne', 'de.gram.artigo-definido-plural'],
+    oportunidades: ['a banca da Frau Yilmaz no Münstermarkt (duas maçãs 1,20 €, duas peras 1,40 €)', 'ela pergunta "Äpfel oder Birnen?"'],
+    retorno: ['o Dr. Lenz conta que comprou maçãs vermelhas na feira', 'a Martina Seidel diz que o suco da casa é de maçã'],
+    fontes: [a1('Kapitel 11 (Die Jacke gefällt mir!)'), a1('Kapitel 4 (Guten Appetit!)')] },
+  { id: 'de-a1-09', lang: 'de', nivel: 'A1', ordem: 9, npc: 'seidel', titulo: 'Am Donnerstag ist Stammtisch', objetivo: 'dizer os dias da semana e combinar quando volta',
+    can: ['de.can.dizer-dias-da-semana', 'de.can.combinar-encontro-simples'], requer: ['de.can.cumprimentar'], alvos: ['de.can.dizer-dias-da-semana', 'de.lex.Stammtisch', 'de.gram.tempo-am-um-von-bis'],
+    oportunidades: ['a Martina Seidel pergunta "Kommen Sie am Donnerstag?"', 'pedir um suco no balcão da Weinstube ("Einen Saft, bitte")'],
+    retorno: ['a Frau Yilmaz conta que passa na Weinstube depois da feira', 'o Dr. Lenz diz que sobe o Schlossberg no domingo'],
+    fontes: [a1('Kapitel 2 (Freunde, Kollegen und ich)'), a1('Kapitel 6 (Zeit mit Freunden)')] },
+  { id: 'de-a1-10', lang: 'de', nivel: 'A1', ordem: 10, npc: 'lenz', titulo: 'Was steht auf dem Schild?', objetivo: 'ler uma placa curta e perguntar o que ela diz',
+    can: ['de.can.ler-avisos-e-placas-locais'], requer: ['de.can.perguntar-sobre-coisas'], alvos: ['de.can.ler-avisos-e-placas-locais', 'de.lex.Schild', 'de.lex.Maß'],
+    oportunidades: ['o Dr. Lenz mostra as medidas antigas de pão no Münster', 'a placa do crocodilo de pedra: "nicht füttern!"'],
+    retorno: ['a Martina Seidel: "Alle Gäste suchen das Krokodil!"', 'a Frau Yilmaz pergunta o que diz a placa da feira'],
+    fontes: [jogo('Freiburg · pronúncia e registro'), a1('Kapitel 8 (Fit und gesund)')] },
+  { id: 'de-a2-04', lang: 'de', nivel: 'A2', ordem: 104, npc: 'lenz', titulo: 'Seit 1120', objetivo: 'falar da história e dos marcos da cidade com datas',
+    can: ['de.can.falar-de-cultura-e-historia', 'de.can.descrever-a-cidade'], requer: ['de.can.contar-o-que-fez-no-passado'], alvos: ['de.can.descrever-a-cidade', 'de.lex.Archiv', 'de.gram.praeteritum-haben-e-sein'],
+    oportunidades: ['domingo o Dr. Lenz pergunta "Seit wann gibt es Freiburg?"', 'a forma de pão de 1317 achada no arquivo'],
+    retorno: ['a Frau Hug lembra que o Dr. Lenz mediu a Brezel dela', 'a Frau Yilmaz: "Ich habe es gewusst! Die Brezeln sind richtig."'],
+    fontes: [a2('Kapitel 5 (Leben in der Stadt)'), a2('Kapitel 12 (Gute Unterhaltung!)')] },
+  { id: 'de-a2-05', lang: 'de', nivel: 'A2', ordem: 105, npc: 'seidel', titulo: 'Ein Rätsel am Stammtisch', objetivo: 'falar de um costume local e entrar no jogo da mesa (adivinha, placar)',
+    can: ['de.can.falar-de-festas-e-tradicoes', 'de.can.apresentar-lugar-ou-restaurante'], requer: ['de.can.dizer-dias-da-semana'], alvos: ['de.can.falar-de-festas-e-tradicoes', 'de.lex.Rätsel', 'de.lex.Kamm'],
+    oportunidades: ['a adivinha do pente: "Es hat Zähne, aber es beißt nicht"', 'o palpite do jogo do SC Freiburg no Stammtisch'],
+    retorno: ['o Dr. Lenz: "Die Geschichte ist oft ein Rätsel!"', 'a Frau Hug pergunta se o jogador já foi ao Stammtisch'],
+    fontes: [a2('Kapitel 4 (Große und kleine Gefühle)'), a2('Kapitel 1 (Und was machst du?)')] },
+  { id: 'de-a2-06', lang: 'de', nivel: 'A2', ordem: 106, npc: 'yilmaz', titulo: 'Wer ist nebenan?', objetivo: 'falar dos vizinhos de banca e dar opinião sobre um boato',
+    can: ['de.can.falar-de-vizinhos-e-animais', 'de.can.dar-opiniao-simples'], requer: ['de.can.comprar-e-escolher-itens'], alvos: ['de.can.dar-opiniao-simples', 'de.lex.Markt', 'de.gram.oracao-com-dass'],
+    oportunidades: ['a Frau Yilmaz brinca que o Herr Meier, nebenan, não ouve bem', 'ela conta que nunca acreditou no boato das Brezeln'],
+    retorno: ['a Martina Seidel conta o que o Herr Meier disse no Stammtisch', 'o Dr. Lenz: "Quellen zuerst, Gerüchte später."'],
+    fontes: [a2('Kapitel 10 (Zusammen leben)'), a2('Kapitel 2 (Nach der Schulzeit)')] },
 ]
 
 export const PERCURSO_DE: Percurso = { lang: 'de', unidades: UNIDADES_DE }

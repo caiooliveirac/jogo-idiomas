@@ -192,4 +192,16 @@ export const xianMapa: MapData = {
   stations: [{ id: 'xian', at: { x: -3, z: 33 }, label: '西安站' }],
   interiors: xianInteriors,
   multidao: multidaoXian,
+  // Planície de Guanzhong / Planalto de Loess (~34,3°N): ar continental seco com poeira fina de loess
+  // (céu mais turvo e areia-claro, Mie mais largo), sol alto e quente, rebote ocre do chão e noite
+  // índigo-fumê para as lanternas vermelhas brilharem; o chão são lajes cinza de pedra (青石板).
+  ambiente: {
+    ceu: { turbidity: 8.5, rayleigh: 1.45, mieCoefficient: 0.011, mieDirectionalG: 0.8, fundoDia: '#d8cfb8', fundoNoite: '#1e1d36', intensidadeAmbiente: 0.33 },
+    luz: {
+      corSol: '#ffdcaa', intensidadeSol: 1.12, ceuHemi: '#d6d4c8', chaoHemi: '#a48a64', intensidadeHemi: 0.96,
+      corNevoa: '#e4d5b6', densidadeNevoa: 1.2, exposicao: 1.05, peso: 0.48, corAO: '#3a2c2a', intensidadeAO: 2.0,
+      elevacao: 10, azimute: 12,
+    },
+    chao: 'chao_xian.jpg', // Poly Haven large_grey_tiles (CC0), ver public/texturas/CREDITOS.md
+  },
 }
