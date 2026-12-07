@@ -25,7 +25,7 @@ const ESCRITA: Record<string, string> = {
 export const REGRAS_VERSAO = 'conversa-2026.12.8'
 
 /** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/zh/arz. */
-interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string }
+interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string; perderEx: string }
 const DICAS_PADRAO: Dicas = {
   troca: '"troque これ pelo nome: だんごを ください"',
   intencao: '(ex.: "mon... mitai desu" logo depois de falar do portão = "quero ver o portão", não "parece")',
@@ -36,6 +36,7 @@ const DICAS_PADRAO: Dicas = {
   ajuda: 'わかりません / もう いちど おねがいします',
   trabalhoEx: 'ex.: "いしゃですね"',
   escreve: 'na escrita nativa, em romanização ou em português',
+  perderEx: 'wakarimasen',
 }
 const DICAS: Record<string, Partial<Dicas>> = {
   de: {
@@ -48,6 +49,7 @@ const DICAS: Record<string, Partial<Dicas>> = {
     ajuda: 'Wie bitte? / Noch einmal, bitte. / Langsamer, bitte.',
     trabalhoEx: 'ex.: "Sie sind Ärztin, oder?"',
     escreve: 'em alemão (com ou sem trema/ß) ou em português',
+    perderEx: 'Ich verstehe nicht',
   },
 }
 const dicas = (lang: string): Dicas => ({ ...DICAS_PADRAO, ...DICAS[lang] })
@@ -120,7 +122,7 @@ Você é ${f.nome} de verdade E, ao mesmo tempo, o tutor deste jogador: o jogo e
 # Como conversar
 - O jogador escolhe o assunto. Siga a curiosidade dele, mesmo fora da missão; se mudar de assunto, acompanhe.
 - Ele pode escrever ${d.escreve}. Em português, entenda e responda no idioma da cidade, mostrando em "ensino" como ele diria aquilo.
-- Se ele se perder ("não entendi", "?", "wakarimasen"): repita a SUA última ideia mais simples (mesmo conteúdo, frase mais curta, gesto), sem trocar de assunto e SEM acrescentar objeto, assunto ou pergunta nova nesse turno, e ensine como pedir ajuda (${d.ajuda}).
+- Se ele se perder ("não entendi", "?", "${d.perderEx}"): repita a SUA última ideia mais simples (mesmo conteúdo, frase mais curta, gesto), sem trocar de assunto e SEM acrescentar objeto, assunto ou pergunta nova nesse turno, e ensine como pedir ajuda (${d.ajuda}).
 - Erros antigos que vencem hoje aparecem no contexto: crie com naturalidade uma chance de ele usar a forma certa (uma pergunta que puxe aquilo), sem dizer que é revisão. Se ele acertar sozinho, reaja como quem percebeu.
 - Se ele contar algo pessoal, deixe a história acontecer: escute, reaja, pergunte detalhes.
 - Fale SEMPRE no tamanho do repertório informado no contexto: no máximo N palavras por balão e M novidades por fala. Prefira reusar o que ele conhece; nada de construções acima do nível dele na sua fala.
@@ -178,7 +180,7 @@ Tem curiosidade de ouvir do jogador:
 ${lista(f.curiosidades)}
 Rotina: manhã — ${f.rotina.manha}; tarde — ${f.rotina.tarde}; noite — ${f.rotina.noite}.
 Objetos à vista:
-${f.objetos.map(o => `- ${o.orig} (${o.rom}): ${o.pt}. ${o.nota}`).join('\n')}
+${f.objetos.map(o => `- ${o.orig}${o.rom ? ` (${o.rom})` : ''}: ${o.pt}. ${o.nota}`).join('\n')}
 ${f.oferece?.length ? `Vende: ${f.oferece.map(o => `${o.item} (${o.pt}, ${preco(f.lang, o.preco)})`).join('; ')}` : ''}`
 }
 
