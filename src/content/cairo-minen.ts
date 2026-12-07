@@ -31,8 +31,8 @@ function cenas(n: Level): Dialog {
         de: 'أنا مصري.', pt: 'Eu sou egípcio.', ok: false,
         reply: [diz('hasan', {
           A1: ['مصري؟ لأ! إنت من البرازيل. قول: أنا برازيلي.', '«Maṣri? Laʾ! Inta min il-barazīl. ʾŪl: ana barazīli.» Egípcio? Não! Você é do Brasil. Diga: sou brasileiro.'],
-          A2: ['مصري؟ لأ، أنا المصري! قول: أنا برازيلي.', 'Egípcio? Não, o egípcio sou eu! Diga: ana barazīli (sou brasileiro).'],
-          B1: ['مصري؟ ههه، المصري هو أنا. إنت تقول: أنا برازيلي.', 'Egípcio? Haha, o egípcio sou eu. Você diz: ana barazīli.'],
+          A2: ['مصري؟ لأ، أنا المصري! قول: أنا برازيلي.', 'Egípcio? Não, o egípcio sou eu! Diga: sou brasileiro.'],
+          B1: ['مصري؟ ههه، المصري هو أنا. إنت تقول: أنا برازيلي.', 'Egípcio? Haha, o egípcio sou eu. Você diz: sou brasileiro.'],
         })],
       },
       {

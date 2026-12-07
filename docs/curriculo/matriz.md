@@ -543,21 +543,21 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 | Lição | Nível | Itens | No jogo | Cenas e moradores |
 |---|---|---:|---:|---|
-| `arz.licao.kallimni-bishweesh-01-01` kallimni-bishweesh · Módulo 1 · tópico 1 | A1 | 3 | 3 | cairo/sayyid_ahwa, cairo/sayyid_ahwa_shai, cairo/sayyid_ahwa_talab, cairo/hasan_minen_abuya, cairo/hasan_minen |
-| `arz.licao.kallimni-bishweesh-01-02` kallimni-bishweesh · Módulo 1 · tópico 2 | A1 | 3 | 3 | cairo/hasan_minen, cairo/hasan_minen_abuya |
+| `arz.licao.kallimni-bishweesh-01-01` kallimni-bishweesh · Módulo 1 · tópico 1 | A1 | 3 | 3 | cairo/sayyid_ahwa, cairo/sayyid_ahwa_shai, cairo/sayyid_ahwa_talab, cairo/hasan_minen_abuya, cairo/morador:hasan, cairo/hasan_minen |
+| `arz.licao.kallimni-bishweesh-01-02` kallimni-bishweesh · Módulo 1 · tópico 2 | A1 | 3 | 3 | cairo/hasan_minen, cairo/morador:hasan, cairo/hasan_minen_abuya |
 | `arz.licao.kallimni-bishweesh-02-01` kallimni-bishweesh · Módulo 2 · tópico 1 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-02-02` kallimni-bishweesh · Módulo 2 · tópico 2 | A1 | 2 | 0 | — |
-| `arz.licao.kallimni-bishweesh-03-01` kallimni-bishweesh · Módulo 3 · tópico 1 | A1 | 1 | 0 | cairo/morador:hasan |
+| `arz.licao.kallimni-bishweesh-03-01` kallimni-bishweesh · Módulo 3 · tópico 1 | A1 | 1 | 0 | — |
 | `arz.licao.kallimni-bishweesh-03-02` kallimni-bishweesh · Módulo 3 · tópico 2 | A1 | 2 | 0 | — |
 | `arz.licao.kallimni-bishweesh-04-01` kallimni-bishweesh · Módulo 4 · tópico 1 | A1 | 1 | 0 | cairo/morador:sayyid |
 | `arz.licao.kallimni-bishweesh-04-02` kallimni-bishweesh · Módulo 4 · tópico 2 | A1 | 2 | 2 | — |
-| `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 0 | cairo/morador:hasan |
+| `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 0 | — |
 | `arz.licao.kallimni-bishweesh-05-02` kallimni-bishweesh · Módulo 5 · tópico 2 | A1 | 1 | 0 | — |
 | `arz.licao.kallimni-bishweesh-06-01` kallimni-bishweesh · Módulo 6 · tópico 1 | A1 | 2 | 0 | — |
 | `arz.licao.kallimni-bishweesh-06-02` kallimni-bishweesh · Módulo 6 · tópico 2 | A1 | 2 | 0 | — |
 | `arz.licao.kallimni-bishweesh-07-01` kallimni-bishweesh · Módulo 7 · tópico 1 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-07-02` kallimni-bishweesh · Módulo 7 · tópico 2 | A1 | 2 | 1 | — |
-| `arz.licao.kallimni-bishweesh-08-01` kallimni-bishweesh · Módulo 8 · tópico 1 | A1 | 1 | 0 | cairo/morador:hasan |
+| `arz.licao.kallimni-bishweesh-08-01` kallimni-bishweesh · Módulo 8 · tópico 1 | A1 | 1 | 0 | — |
 | `arz.licao.kallimni-bishweesh-08-02` kallimni-bishweesh · Módulo 8 · tópico 2 | A1 | 1 | 1 | — |
 | `arz.licao.kallimni-bishweesh-09-01` kallimni-bishweesh · Módulo 9 · tópico 1 | A1 | 1 | 1 | cairo/morador:sayyid |
 | `arz.licao.kallimni-bishweesh-09-02` kallimni-bishweesh · Módulo 9 · tópico 2 | A1 | 1 | 0 | — |
@@ -570,22 +570,22 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
 | `arz.pron.sons-faringais` Ouvir e dizer ʿayn (ع) e ḥāʾ (ح) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa: os sons aparecem desde o primeiro cumprimento) | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | cairo/sayyid_ahwa, cairo/sayyid_ahwa_shai | ouve e diz |
-| `arz.pron.g-e-hamza-do-cairo` Pronúncia do Cairo: ج = g e ق = hamza (ʾ) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa) | — | cairo/hasan_minen_abuya, cairo/lexicon, cairo/sayyid_ahwa +2 | cairo/sayyid_ahwa_talab, cairo/sayyid_ahwa_shai, cairo/hasan_minen_abuya | ouve e diz |
-| `arz.can.cumprimentar` Cumprimentar, responder e pedir desculpas | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen, cairo/lexicon, cairo/sayyid_ahwa | cairo/sayyid_ahwa, cairo/hasan_minen | só ouve |
-| `arz.can.apresentar-se` Dizer o nome e a nacionalidade | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen | cairo/hasan_minen | ouve e diz |
-| `arz.gram.nisba` Nacionalidade com -i / -iyya (برازيلي / برازيلية) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya | cairo/hasan_minen, cairo/hasan_minen_abuya | ouve e diz |
-| `arz.gram.pronomes` Pronomes pessoais (أنا، إنت، إنتي، هو، هي) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/lexicon +3 | cairo/hasan_minen, cairo/hasan_minen_abuya | ouve e diz |
+| `arz.pron.g-e-hamza-do-cairo` Pronúncia do Cairo: ج = g e ق = hamza (ʾ) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa) | — | cairo/hasan_minen_abuya, cairo/lexicon, cairo/sayyid_ahwa +2 | cairo/sayyid_ahwa_talab, cairo/sayyid_ahwa_shai, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
+| `arz.can.cumprimentar` Cumprimentar, responder e pedir desculpas | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen, cairo/lexicon, cairo/sayyid_ahwa | cairo/sayyid_ahwa, cairo/hasan_minen, cairo/morador:hasan | só ouve |
+| `arz.can.apresentar-se` Dizer o nome e a nacionalidade | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen | cairo/hasan_minen, cairo/morador:hasan | ouve e diz |
+| `arz.gram.nisba` Nacionalidade com -i / -iyya (برازيلي / برازيلية) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
+| `arz.gram.pronomes` Pronomes pessoais (أنا، إنت، إنتي، هو، هي) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/lexicon +3 | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
 | `arz.can.nomear-objetos` Perguntar e dizer o que é um objeto | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.gram.da-di` Demonstrativos depois do nome (الكتاب ده، الشنطة دي) | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/sayyid_ahwa, cairo/sayyid_ahwa_talab | — | só ouve |
 | `arz.can.falar-de-pertences` Perguntar de quem é algo e falar dos seus objetos | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.gram.bitaa` Posse com بتاع / بتاعة (e sufixos -i, -ak) | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · gramática 1 | — | — | — | falta |
-| `arz.can.dar-numeros` Dar e entender números de telefone, passaporte, quarto | A1 | kallimni-bishweesh · Módulo 3 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | cairo/morador:hasan | falta |
+| `arz.can.dar-numeros` Dar e entender números de telefone, passaporte, quarto | A1 | kallimni-bishweesh · Módulo 3 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.can.marcar-horario` Perguntar as horas e marcar compromisso | A1 | kallimni-bishweesh · Módulo 3 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.gram.kam` كام: quanto, quantos (preço, hora) | A1 | kallimni-bishweesh · Módulo 3 · tópico 2 · gramática 1 | — | — | — | falta |
 | `arz.can.perguntar-preco` Perguntar o preço e falar de dinheiro | A1 | kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | cairo/morador:sayyid | falta |
 | `arz.can.fazer-compras-no-mercado` Comprar no supermercado (quantidade, embalagem) | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/sayyid_ahwa_talab | — | só ouve |
 | `arz.gram.aayiz` عايز / عايزة + nome ou verbo: querer | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1 | — | cairo/sayyid_ahwa_talab | — | só ouve |
-| `arz.can.perguntar-onde-fica` Perguntar onde fica uma coisa | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | cairo/morador:hasan | falta |
+| `arz.can.perguntar-onde-fica` Perguntar onde fica uma coisa | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.gram.fen` فين: onde (no fim da frase) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1 | — | — | — | falta |
 | `arz.gram.preposicoes-de-lugar` Preposições de lugar (جنب، قدام، ورا، فوق، تحت) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 2 | — | — | — | falta |
 | `arz.can.localizar-na-casa` Dizer onde estão as coisas em casa ou no escritório | A1 | kallimni-bishweesh · Módulo 5 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
@@ -597,7 +597,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.gram.bi-presente` بـ + presente: hábito e ação em curso | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/lexicon +3 ≈ | — | ouve e diz |
 | `arz.can.contar-o-dia` Contar o programa do dia | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | sem forma |
 | `arz.gram.negacao-ma-sh` Negação ما…ش do verbo (مابشربش) | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/sayyid_ahwa | — | ouve e diz |
-| `arz.can.falar-do-trabalho` Perguntar e dizer a profissão | A1 | kallimni-bishweesh · Módulo 8 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | cairo/morador:hasan | falta |
+| `arz.can.falar-do-trabalho` Perguntar e dizer a profissão | A1 | kallimni-bishweesh · Módulo 8 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
 | `arz.can.visitar-e-convidar` Fazer e receber visitas e convites | A1 | kallimni-bishweesh · Módulo 8 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/sayyid_ahwa_shai | — | só ouve |
 | `arz.can.oferecer-e-aceitar` Oferecer, convidar, aceitar desculpas e sugerir presente | A1 | kallimni-bishweesh · Módulo 9 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/sayyid_ahwa_talab | cairo/morador:sayyid | só ouve |
 | `arz.can.falar-de-gostos` Dar presentes e dizer do que gosta ou não | A1 | kallimni-bishweesh · Módulo 9 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |

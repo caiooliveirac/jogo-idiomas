@@ -31,13 +31,13 @@ function cenas(n: Level): Dialog {
         de: 'صباح النور!', pt: 'Bom dia! (resposta)', ok: false,
         reply: [diz('sayyid', {
           A1: ['صباح النور؟ لأ. السلام عليكم… وعليكم السلام!', '«Ṣabāḥ in-nūr? Laʾ. Issalāmu ʿalēku… wiʿalēku-ssalām!» Não: “a paz sobre vocês” se responde com “e sobre vocês a paz”!'],
-          A2: ['صباح النور ده لـ صباح الخير. السلام عليكم… وعليكم السلام!', 'Ṣabāḥ in-nūr responde a ṣabāḥ il-xēr. “A paz sobre vocês” se responde com “e sobre vocês a paz”!'],
-          B1: ['صباح النور بنقولها لـ صباح الخير. هنا: السلام عليكم… وعليكم السلام!', 'Ṣabāḥ in-nūr a gente diz para ṣabāḥ il-xēr. Aqui: “a paz sobre vocês”… “e sobre vocês a paz”!'],
+          A2: ['صباح النور ده لـ صباح الخير. السلام عليكم… وعليكم السلام!', 'صباح النور responde a صباح الخير. “A paz sobre vocês” se responde com “e sobre vocês a paz”!'],
+          B1: ['صباح النور بنقولها لـ صباح الخير. هنا: السلام عليكم… وعليكم السلام!', 'صباح النور a gente diz para صباح الخير. Aqui: “a paz sobre vocês”… “e sobre vocês a paz”!'],
         })],
       },
       { // certa
         de: 'وعليكم السلام! الحمد لله.', pt: 'E sobre vocês a paz! Tudo bem, graças a Deus.', ok: true,
-        producoes: ['وعليكم السلام', 'الحمد لله', 'وعليكم السلام يا عم سيد'],
+        producoes: ['وعليكم السلام', 'الحمد لله', 'وعليكم السلام يا عم سيد', 'و عليكم السلام', 'و عليكم السلام يا عم سيد'],
         next: 'sayyid_ahwa_talab',
       },
     ],
@@ -58,8 +58,8 @@ function cenas(n: Level): Dialog {
         de: 'Kaffee, bitte.', pt: 'Café, por favor. (em alemão)', ok: false,
         reply: [diz('sayyid', {
           A1: ['قهوة؟ قول: قهوة، لو سمحت.', '«ʾAhwa? ʾŪl: ʾahwa, law samaḥt.» Café? Diga: ʾahwa, por favor.'],
-          A2: ['آه، قهوة! قول: قهوة، لو سمحت.', 'Ah, café! Diga: ʾahwa, por favor.'],
-          B1: ['آه، عايز قهوة! هنا بنقول: قهوة، لو سمحت.', 'Ah, você quer café! Aqui a gente diz: ʾahwa, por favor.'],
+          A2: ['آه، قهوة! قول: قهوة، لو سمحت.', 'Ah, café! Diga: café, por favor.'],
+          B1: ['آه، عايز قهوة! هنا بنقول: قهوة، لو سمحت.', 'Ah, você quer café! Aqui a gente diz: café, por favor.'],
         })],
       },
       { de: 'شاي، لو سمحت.', pt: 'Chá, por favor.', ok: true, producoes: ['شاي لو سمحت', 'شاي'], next: 'sayyid_ahwa_shai' },

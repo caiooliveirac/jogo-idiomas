@@ -12,7 +12,7 @@ import { newGame, step, sayFree, matchChoice, visibleChoices } from './game.ts'
 import { runBot } from './bot.ts'
 import { newHero } from './rpg.ts'
 import { destinations, travel } from './world.ts'
-import { conferirNorte, licoesDe } from './curriculo.ts'
+import { conferirNorte, licoesDe, servidoPor } from './curriculo.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { LEVELS, type Level } from './types.ts'
 
@@ -88,6 +88,15 @@ describe('Cairo: resposta livre em árabe', () => {
     expect(s.state.node).toBe('sayyid_ahwa_shai')
   })
 
+  it('regressão #335: a resposta com و separado ("و عليكم السلام") avança, sem contar como erro', () => {
+    for (const dito of ['و عليكم السلام', 'و عليكم السلام يا عم سيد']) {
+      const g = abrir('A1', 'sayyid')
+      expect(sayFree(g, dito)?.ok, dito).toBe(true)
+      expect(g.state.node, dito).toBe('sayyid_ahwa_talab')
+      expect(g.state.nodeMistakes, dito).toBe(0)
+    }
+  })
+
   it('toda produção autoral das respostas certas, sem hamza nem pontuação, leva a uma resposta certa', () => {
     for (const level of LEVELS) for (const [no, n] of Object.entries(cairo.dialog[level]))
       for (const c of n.choices.filter(c => c.ok)) for (const p of c.producoes ?? []) {
@@ -125,13 +134,25 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
   })
 
   it('romanização entre «» na glosa do A1 e nunca no A2/B1; mesmos nós nos três níveis', () => {
+    // regressão #335: além dos «», o A2/B1 não pode carregar o alfabeto da romanização (ā ē ī ū š ṣ ḥ ṭ ḍ ġ ʾ ʿ…)
+    // solto na glosa ("Diga: ana barazīli") — a ajuda que some não volta por fora dos «». Nomes próprios (Ḥasan,
+    // ʿAmm Sayyid) são identificadores da UI, não romanização de fala, e ficam de fora da varredura.
+    const ALFABETO_ROM = /[šŠāĀēĒīĪūŪōŌṣṢḥḤṭṬḍḌġĠʾʿ]/
+    const semNomes = (pt: string) => pt.replace(/Ḥasan|ʿAmm Sayyid/g, '')
     const ids = Object.keys(cairo.dialog.A1).sort()
     for (const level of LEVELS) {
       expect(Object.keys(cairo.dialog[level]).sort()).toEqual(ids)
       for (const [no, n] of Object.entries(cairo.dialog[level])) {
         const glosas = [...n.lines, ...n.choices.flatMap(c => c.reply ?? [])].map(l => l.pt)
-        for (const pt of glosas) if (level === 'A1') expect(pt, `${no}: ${pt}`).toMatch(/^«[^»]+»/)
-        else expect(pt, `${level} ${no}: ${pt}`).not.toMatch(/«/)
+        if (level === 'A1') { for (const pt of glosas) expect(pt, `${no}: ${pt}`).toMatch(/^«[^»]+»/); continue }
+        for (const pt of glosas.concat(n.choices.map(c => c.pt))) {
+          expect(pt, `${level} ${no}: ${pt}`).not.toMatch(/«/)
+          expect(semNomes(pt), `${level} ${no}: ${pt}`).not.toMatch(ALFABETO_ROM)
+        }
+      }
+      for (const b of Object.values(cairo.barks[level])) {
+        if (level === 'A1') continue
+        expect(semNomes(b.pt), `${level} bark: ${b.pt}`).not.toMatch(ALFABETO_ROM)
       }
     }
   })
@@ -150,6 +171,51 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
       expect(cairo.npcs.map(n => n.id)).toContain(f.id)
     }
     expect(FICHAS.cairo.sayyid.quem).toMatch(/al-Muizz/)
+  })
+
+  it('regressão #335: morador sem ficha de conversa livre só lista o que as suas cenas ensinam (trilha "onde praticar")', () => {
+    // O Ḥasan não tem ficha: a lista dele alimentava a trilha com números, trabalho e "onde fica" (Módulos 3, 5 e 8),
+    // que nenhuma cena dele toca — o jogador era mandado praticar com quem não ensina.
+    expect(FICHAS.cairo.hasan).toBeUndefined()
+    const nosDe = (npcId: string) => {
+      const npc = cairo.npcs.find(n => n.id === npcId)!
+      const vistos = new Set<string>(), fila = [npc.node]
+      while (fila.length) {
+        const id = fila.pop()!
+        if (vistos.has(id)) continue
+        vistos.add(id)
+        for (const c of cairo.dialog.A1[id]?.choices ?? []) if (c.next) fila.push(c.next)
+      }
+      return new Set(LEVELS.flatMap(l => [...vistos].flatMap(id => cairo.dialog[l][id]?.curriculo ?? [])))
+    }
+    const ensinados = nosDe('hasan')
+    const hasan = cairo.npcs.find(n => n.id === 'hasan')!
+    for (const id of hasan.curriculo ?? []) expect(ensinados.has(id), id).toBe(true)
+    const serve = servidoPor(cairo)
+    for (const id of ['arz.can.dar-numeros', 'arz.can.falar-do-trabalho', 'arz.can.perguntar-onde-fica'])
+      expect(serve.get(id) ?? [], id).not.toContain('cairo/morador:hasan')
+  })
+
+  it('regressão #335: o preço da conversa livre (centavos da moeda do jogo) é o custo da missão que dá o mesmo item', () => {
+    // A ficha do Sayyid trazia preco 10 (10 جنيه lidos como centavos = 0,10 €) enquanto a missão cobra 150.
+    for (const [cidadeId, fichas] of Object.entries(FICHAS)) {
+      const city = world.cities[cidadeId]?.content
+      if (!city) continue // ficha de exemplo sem cidade jogável (Xi'an)
+      for (const f of Object.values(fichas)) for (const of of f.oferece ?? []) {
+        const custos = LEVELS.flatMap(l => Object.values(city.dialog[l]).flatMap(n =>
+          n.choices.filter(c => c.reward?.item === of.item && c.cost !== undefined).map(c => c.cost!)))
+        expect(custos.length, `${cidadeId}/${f.id}/${of.item}`).toBeGreaterThan(0)
+        for (const custo of custos) expect(of.preco, `${cidadeId}/${f.id}/${of.item}`).toBe(custo)
+      }
+    }
+  })
+
+  it('regressão #335: a ficha do Sayyid é da ahwa (chá, café, gamão), sem resto da barraca de kušari', () => {
+    const f = FICHAS.cairo.sayyid
+    const vida = [f.motivo, f.rotina.manha, f.rotina.tarde, f.rotina.noite, ...f.fatos].join(' ')
+    expect(vida).not.toMatch(/lentilha|arroz|fila do almoço|prato do pai/i)
+    expect(f.rotina.tarde).toMatch(/chá|café|gamão/)
+    expect(f.motivo).toMatch(/chá/)
   })
 })
 

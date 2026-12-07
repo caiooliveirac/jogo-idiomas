@@ -13,7 +13,13 @@ import {
 } from '../core/interiores.ts'
 import type { LevelTuning, Word } from '../core/types.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
-import { langDisplayName, rtlAttr } from './direcao-texto.ts'
+import { langDisplayName, rotuloDir, rtlAttr } from './direcao-texto.ts'
+
+/** `lang` + `dir="rtl"` quando o texto começa em escrita árabe (título/kicker/nome do interior); vazio no texto LTR. */
+function dirDeTexto(text: string, lang: string): string {
+  const r = rotuloDir(text, lang)
+  return r.dir ? ` lang="${esc(r.lang ?? lang)}" dir="rtl"` : ''
+}
 
 export interface RenderInteriorInspectOpts {
   inspect: InteriorInspectPayload | ResolvedInspectPayload
@@ -68,10 +74,10 @@ export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): stri
   }
 
   const subtitleHtml = resolved.subtitle
-    ? `<p class="interior-subtitulo">${esc(resolved.subtitle)}</p>`
+    ? `<p class="interior-subtitulo"${dirDeTexto(resolved.subtitle, opts.lang)}>${esc(resolved.subtitle)}</p>`
     : ''
   const kickerHtml = opts.interiorName
-    ? `<p class="interior-kicker">${esc(opts.interiorName)}${opts.alreadyInspected ? ' · ✓ examinado' : ''}</p>`
+    ? `<p class="interior-kicker"${dirDeTexto(opts.interiorName, opts.lang)}>${esc(opts.interiorName)}${opts.alreadyInspected ? ' · ✓ examinado' : ''}</p>`
     : ''
   const noteHtml = resolved.notePt
     ? `<div class="interior-historia"><b>Contexto e história</b><p>${esc(resolved.notePt)}</p></div>`
@@ -81,7 +87,7 @@ export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): stri
     <div class="interior-topo">
       <div>
         ${kickerHtml}
-        <h2>${esc(resolved.title)}</h2>
+        <h2${dirDeTexto(resolved.title, opts.lang)}>${esc(resolved.title)}</h2>
         ${subtitleHtml}
       </div>
       <button type="button" class="interior-fechar alvo-toque" data-interior-action="close" aria-label="Fechar painel de inspeção">✕</button>
@@ -100,8 +106,8 @@ export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): stri
  * Função pura: renderiza o indicador de ambiente interno + botão de saída acessível,
  * garantindo que o jogador nunca fique preso dentro de um estabelecimento.
  */
-export function renderInteriorBannerHtml(interior: Pick<InteriorDef, 'id' | 'name' | 'exit'>): string {
-  return `<span class="interior-badge-nome">🏠 ${esc(interior.name)}</span>
+export function renderInteriorBannerHtml(interior: Pick<InteriorDef, 'id' | 'name' | 'exit'>, lang = 'ar'): string {
+  return `<span class="interior-badge-nome"${dirDeTexto(interior.name, lang)}>🏠 ${esc(interior.name)}</span>
     <button type="button" class="interior-sair alvo-toque" data-interior-action="exit" aria-label="${esc(`${interior.exit.label} (${interior.name})`)}" data-interior-id="${esc(interior.id)}">🚪 ${esc(interior.exit.label)}</button>`
 }
 
