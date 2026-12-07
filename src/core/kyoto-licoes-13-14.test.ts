@@ -82,7 +82,7 @@ describe('Kyoto · Irodori Starter 13 e 14', () => {
     g.state.flags.push('haruto:kyoto')
     expect(openDialogNode(g, sota.node!, sota.id)).toBe(true)
     expect(g.state.shown.some(l => l.if === 'haruto:kyoto')).toBe(true)
-    while (g.state.phase === 'dialogo') choose(g, visibleChoices(g).find(c => c.ok && !c.info)!)
+    for (const _ of Object.keys(licao13.dialog.A1)) choose(g, visibleChoices(g).find(c => c.ok && !c.info)!)
     expect(g.state.flags).toContain('kyoto:l13-praticada')
     expect(openDialogNode(g, naoko.node!, naoko.id)).toBe(true)
     expect(g.state.shown.some(l => l.if === 'kyoto:l13-praticada')).toBe(true)
