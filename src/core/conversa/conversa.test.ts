@@ -214,3 +214,27 @@ describe("Xi'an e Cairo: exemplos com ids reais do currículo", () => {
     expect(acharItens('arz', curriculoDe('arz')!.itens, 'صباح الخير')).toContain('arz.can.cumprimentar')
   })
 })
+
+describe('demo real de 07/12: falsos positivos que apareceram', () => {
+  it('"kara kimashita" não vira kara-motivo nem estação preferida; "nan desu ka" não é んです; romaji não prova katakana', () => {
+    const a = acharItens('ja', ITENS, 'hajimemashite. watashi wa Caio desu. Burajiru kara kimashita')
+    expect(a).toContain('ja.gram.kara-kimashita')
+    expect(a).not.toContain('ja.gram.kara-motivo')
+    expect(a).not.toContain('ja.gram.kara-made-tempo')
+    expect(a).not.toContain('ja.can.dizer-estacao-preferida')
+    expect(a).not.toContain('ja.esc.katakana')
+    const b = acharItens('ja', ITENS, 'kore wa nan desu ka?')
+    expect(b).not.toContain('ja.gram.n-desu-explicar')
+    expect(b).not.toContain('ja.gram.kore-ikura')
+    expect(b).toContain('ja.gram.wa-nan-desu-ka')
+    expect(acharItens('ja', ITENS, 'ブラジルから来ました')).toContain('ja.esc.katakana')
+    expect(acharItens('ja', ITENS, 'いきたいんです')).toContain('ja.gram.n-desu-explicar')
+  })
+  it('a primeira visita continua primeira depois do primeiro turno', async () => {
+    const p = partidaVazia()
+    await processarTurno(p, ped('t-pv000001', ''), deps(async () => null))
+    await processarTurno(p, ped('t-pv000002', 'konnichiwa'), deps(async () => null))
+    const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-pv000003', 'sugoi'), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
+    expect(c.relacao.primeiraVez).toBe(true)
+  })
+})
