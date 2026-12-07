@@ -66,7 +66,7 @@ function percurso(g: Game) {
 
   chegar(g, NPC('daiki').at)
   expect(g.state.node).toBe('daiki_matsuri')
-  dizer(g, '魚ですか')
+  dizer(g, 'おすすめは、魚')
   expect(g.state.node).toBe('daiki_matsuri')
   expect(falas(g)).toMatch(/おすすめは/)
   info(g)

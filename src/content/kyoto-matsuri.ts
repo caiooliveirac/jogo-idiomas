@@ -28,7 +28,12 @@ function cenas(n: Level): Dialog {
       diz('sora', {
         A1: ['5月8日、3時です。', '«Gogatsu yōka, sanji desu.» É dia 8 de maio, às 3.'],
         A2: ['5月8日、3時です。お寺で、音楽とだんご。', 'É dia 8 de maio, às 3. No templo, música e dango.'],
-        B1: ['5月8日、3時です。お寺で、音楽とだんご。', 'É dia 8 de maio, às 3. No templo, música e dango.'],
+        B1: ['5月8日、午後3時からです。お寺の庭で、音楽とだんごがあります。', 'É dia 8 de maio, a partir das 3 da tarde. No jardim do templo tem música e dango.'],
+      }),
+      diz('sora', {
+        A1: ['だんごも、あります。', '«Dango mo, arimasu.» Tem dango também.'],
+        A2: ['だいきさんのだんごも、あります。', 'Tem o dango do Daiki também.'],
+        B1: ['だいきさんのだんごも、祭りにありますよ。', 'O dango do Daiki também vai estar no festival.'],
       }),
       diz('sora', {
         A1: ['暑いですね。', '«Atsui desu ne.» Está quente, né?'],
@@ -38,7 +43,7 @@ function cenas(n: Level): Dialog {
       diz('sora', {
         A1: ['だいきさんと、会いましょう。', '«Daiki-san to, aimashō.» Vamos encontrar o Daiki.'],
         A2: ['だいきさんと、会いましょう。何時がいいですか？', 'Vamos encontrar o Daiki. Que horas é bom?'],
-        B1: ['だいきさんと、会いましょう。何時がいいですか？', 'Vamos encontrar o Daiki. Que horas é bom?'],
+        B1: ['だいきさんと、会いましょう。何時がいいですか？どこがいいですか？', 'Vamos encontrar o Daiki. Que horas é bom? Onde é bom?'],
       }),
     ],
     choices: [
@@ -47,8 +52,8 @@ function cenas(n: Level): Dialog {
         pt: por('«Daiki-san wa, doko desu ka?» Onde está o Daiki?', 'Onde está o Daiki?', 'Onde está o Daiki? A que horas vamos encontrar?'), ok: false,
         reply: [diz('sora', {
           A1: ['時間、決めましょう。', '«Jikan, kimemashō.» Vamos marcar a hora.'],
-          A2: ['時間、決めましょう。', 'Vamos marcar a hora.'],
-          B1: ['時間、決めましょう。', 'Vamos marcar a hora.'],
+          A2: ['時間を、決めましょう。', 'Vamos marcar a hora.'],
+          B1: ['だいきさんは、店です。時間を、決めましょう。', 'O Daiki está na barraca. Vamos marcar a hora.'],
         }), diz('sora', {
           A1: ['1時はどうですか？', '«Ichiji wa dō desu ka?» Que tal 1 hora?'],
           A2: ['1時はどうですか？', 'Que tal 1 hora?'],
@@ -56,11 +61,11 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: o herói sugere o templo como alternativa (でもいいですか)
-        de: por('お寺でもいいですか？', 'お寺でもいいですか？', 'お寺でもいいですか？音楽を、聞きに行きます。'),
-        pt: por('«Otera demo ii desu ka?» Pode ser no templo?', 'Pode ser no templo?', 'Pode ser no templo? Vamos ouvir música.'), ok: true, info: true,
+        de: por('お寺でもいいですか？', 'だいきさんと、お寺でもいいですか？', 'お寺でもいいですか？音楽を、聞きに行きます。'),
+        pt: por('«Otera demo ii desu ka?» Pode ser no templo?', 'Pode ser no templo, com o Daiki?', 'Pode ser no templo? Vamos ouvir música.'), ok: true, info: true,
         reply: [diz('sora', {
           A1: ['いいですよ！お寺は、広いです。', '«Ii desu yo! Otera wa, hiroi desu.» Pode sim! O templo é amplo.'],
-          A2: ['いいですよ！お寺は、広いです。', 'Pode sim! O templo é amplo.'],
+          A2: ['いいですよ！お寺は、広いですね。', 'Pode sim! O templo é amplo, né?'],
           B1: ['いいですよ！お寺は、広くて、きれいです。', 'Pode sim! O templo é amplo e bonito.'],
         })],
       },
@@ -68,9 +73,9 @@ function cenas(n: Level): Dialog {
         de: por('暑いですね。1時はどうですか？', '暑いですね。1時はどうですか？お寺で、会いましょう。', '暑いですね。では、1時にお寺で会いましょう。'),
         pt: por('«Atsui desu ne. Ichiji wa dō desu ka?» Está quente, né? Que tal 1 hora?', 'Está quente, né? Que tal 1 hora? Vamos encontrar no templo.', 'Está quente, né? Então, vamos encontrar no templo à 1 hora.'), ok: true,
         producoes: por(
-          ['暑いですね。', '1時はどうですか？', '1時でお寺ですね。'],
-          ['暑いですね。', '1時はどうですか？', '1時でお寺ですね。'],
-          ['暑いですね。', '1時はどうですか？', '1時でお寺ですね。'],
+          ['暑いですね。', '1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじはどうですか？'],
+          ['暑いですね。', '1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじはどうですか？'],
+          ['暑いですね。', '1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじにおてらで、あいましょう。'],
         ),
         set: ['matsuri:sora'], reward: { xp: 10, friend: 'Sora', stat: { cultura: 1 } }, rewardOnce: 'matsuri:sora:xp', effect: 'fechar',
         reply: [diz('sora', {
@@ -93,18 +98,18 @@ function cenas(n: Level): Dialog {
       }),
       diz('daiki', {
         A1: ['そらさんから、聞きました。', '«Sora-san kara, kikimashita.» O Sora me contou.'],
-        A2: ['そらさんから、聞きました。', 'O Sora me contou.'],
-        B1: ['そらさんから、聞きました。', 'O Sora me contou.'],
+        A2: ['そらさんから、祭りのこと、聞きました。', 'O Sora me contou do festival.'],
+        B1: ['そらさんから、祭りのことを聞きました。', 'O Sora me contou sobre o festival.'],
       }),
       diz('daiki', {
         A1: ['祭りですね。', '«Matsuri desu ne.» É o festival, né?'],
         A2: ['祭りですね。', 'É o festival, né?'],
-        B1: ['祭りの、だんごですね。', 'É o dango do festival, né?'],
+        B1: ['お寺の祭り、楽しみですね。', 'O festival do templo vai ser divertido, né?'],
       }),
       diz('daiki', {
         A1: ['今日は、魚と肉とだんご。', '«Kyō wa, sakana to niku to dango.» Hoje tem peixe, carne e dango.'],
-        A2: ['今日は、魚と肉とだんご。', 'Hoje tem peixe, carne e dango.'],
-        B1: ['今日は、魚と肉とだんご。', 'Hoje tem peixe, carne e dango.'],
+        A2: ['今日は、魚と肉と、だんごがあります。', 'Hoje tem peixe, carne e dango.'],
+        B1: ['あそこのメニューを見てください。今日は魚と肉、それからだんごがあります。', 'Veja o cardápio ali. Hoje tem peixe, carne e também dango.'],
       }),
       diz('daiki', {
         A1: ['何にしますか？', '«Nani ni shimasu ka?» O que vai querer?'],
@@ -125,7 +130,7 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       { // errada: o herói acha que a recomendação é o peixe; ele reformula com おすすめは
-        de: por('おすすめは、魚ですか？', 'おすすめは、魚ですか？', 'おすすめは、魚ですか？だんごじゃなくて？'),
+        de: por('おすすめは、魚ですか？', 'おすすめは、魚ですね？', 'おすすめは、魚ですか？だんごじゃなくて？'),
         pt: por('«Osusume wa, sakana desu ka?» A recomendação é o peixe?', 'A recomendação é o peixe?', 'A recomendação é o peixe? Não o dango?'), ok: false,
         reply: [diz('daiki', {
           A1: ['いいえ、ちがいます。おすすめは、だんごです。', '«Iie, chigaimasu. Osusume wa, dango desu.» Não, está errado. A recomendação é o dango.'],
@@ -134,21 +139,21 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: o lugar do festival
-        de: por('祭りは、お寺ですか？', '祭りは、お寺ですか？', '祭りは、お寺ですか？音楽も、ありますか？'),
-        pt: por('«Matsuri wa, otera desu ka?» O festival é no templo?', 'O festival é no templo?', 'O festival é no templo? Tem música também?'), ok: true, info: true,
+        de: por('祭りは、お寺ですか？', '祭りは、お寺ですか？音楽は？', '祭りは、お寺ですか？音楽も、ありますか？'),
+        pt: por('«Matsuri wa, otera desu ka?» O festival é no templo?', 'O festival é no templo? E a música?', 'O festival é no templo? Tem música também?'), ok: true, info: true,
         reply: [diz('daiki', {
           A1: ['はい、お寺です。音楽とだんご。', '«Hai, otera desu. Ongaku to dango.» Sim, no templo. Música e dango.'],
-          A2: ['はい、お寺です。音楽とだんご。', 'Sim, no templo. Música e dango.'],
-          B1: ['はい、お寺です。音楽とだんご。', 'Sim, no templo. Música e dango.'],
+          A2: ['はい、お寺です。音楽もだんごも、あります。', 'Sim, no templo. Tem música e dango.'],
+          B1: ['はい、お寺の庭です。音楽も、だんごも、ありますよ。', 'Sim, no jardim do templo. Tem música e dango também.'],
         })],
       },
       { // certa: o herói pergunta a recomendação e pede o dango; grava a flag e manda ao konbini
-        de: por('おすすめは、何ですか？だんごを、ください。', 'おすすめは、何ですか？だんごを、ください。', 'おすすめは、何ですか？だんごを、ください。祭りに、持っていきます。'),
-        pt: por('«Osusume wa, nan desu ka? Dango o, kudasai.» Qual é a recomendação? Um dango, por favor.', 'Qual é a recomendação? Um dango, por favor.', 'Qual é a recomendação? Um dango, por favor. Vou levar ao festival.'), ok: true,
+        de: por('おすすめは、何ですか？だんごを、ください。', 'おすすめは、何ですか？だんごを、ふたつください。', 'おすすめは、何ですか？だんごを、ください。祭りに、持っていきます。'),
+        pt: por('«Osusume wa, nan desu ka? Dango o, kudasai.» Qual é a recomendação? Um dango, por favor.', 'Qual é a recomendação? Dois dangos, por favor.', 'Qual é a recomendação? Um dango, por favor. Vou levar ao festival.'), ok: true,
         producoes: por(
-          ['おすすめは何ですか？', 'だんごをください。', 'おすすめは、何ですか？だんごを、ください。'],
-          ['おすすめは何ですか？', 'だんごをください。', 'おすすめは、何ですか？だんごを、ください。'],
-          ['おすすめは何ですか？', 'だんごをください。', 'だんごを、ふたつください。'],
+          ['おすすめは何ですか？', 'だんごをください。', 'おすすめは、何ですか？だんごを、ください。', 'おすすめはなんですか？'],
+          ['おすすめは何ですか？', 'だんごをください。', 'だんごを、ひとつください。', 'おすすめはなんですか？'],
+          ['おすすめは何ですか？', 'だんごをください。', 'だんごを、ふたつください。', 'おすすめはなんですか？'],
         ),
         set: ['matsuri:daiki'], reward: { xp: 10, friend: 'Daiki', stat: { cultura: 1 } }, rewardOnce: 'matsuri:daiki:xp', effect: 'fechar',
         reply: [diz('daiki', {
@@ -175,14 +180,14 @@ function cenas(n: Level): Dialog {
         B1: ['看板を見てください。いま、営業中です。', 'Veja a placa. Agora está aberto.'],
       }),
       diz('kenji', {
-        A1: ['わたしは、店で働いています。', '«Watashi wa, mise de hataraite imasu.» Eu trabalho nesta loja.'],
+        A1: ['わたしは、この店で働いています。', '«Watashi wa, kono mise de hataraite imasu.» Eu trabalho nesta loja.'],
         A2: ['わたしは、コンビニで働いています。', 'Eu trabalho no konbini.'],
         B1: ['わたしは、このコンビニで働いています。', 'Eu trabalho neste konbini.'],
       }),
       diz('kenji', {
         A1: ['おちゃも、あります。', '«Ocha mo, arimasu.» Tem chá também.'],
-        A2: ['おちゃも、あります。', 'Tem chá também.'],
-        B1: ['おちゃも、あります。', 'Tem chá também.'],
+        A2: ['おちゃも、ありますよ。', 'Tem chá também.'],
+        B1: ['おちゃも、だんごも、ありますよ。', 'Tem chá e dango também.'],
       }),
       // eco do outro fio: o Sota da estação contou da catraca (flag própria)
       diz('kenji', {
@@ -211,8 +216,8 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: 営業中 na boca do herói (a placa da loja)
-        de: por('いま、営業中ですか？', 'いま、営業中ですか？', 'いま、営業中ですか？準備中じゃなくて？'),
-        pt: por('«Ima, eigyōchū desu ka?» Está aberto agora?', 'Está aberto agora?', 'Está aberto agora? Não em preparação?'), ok: true, info: true,
+        de: por('いま、営業中ですか？', 'このお店は、いま営業中ですか？', 'いま、営業中ですか？準備中じゃなくて？'),
+        pt: por('«Ima, eigyōchū desu ka?» Está aberto agora?', 'Esta loja está aberta agora?', 'Está aberto agora? Não em preparação?'), ok: true, info: true,
         reply: [diz('kenji', {
           A1: ['はい、営業中です！', '«Hai, eigyōchū desu!» Sim, está aberto!'],
           A2: ['はい、営業中です！', 'Sim, está aberto!'],
@@ -220,12 +225,12 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: o herói pede o chá e conta do próprio trabalho; grava a flag final do fio
-        de: por('おちゃを、ください。わたしは、こうぼうで働いています。', 'おちゃを、ください。わたしは、こうぼうで働いています。', 'おちゃを、ください。わたしは、こうぼうで働いています。はるとさんの、ところです。'),
-        pt: por('«Ocha o, kudasai. Watashi wa, kōbō de hataraite imasu.» Um chá, por favor. Eu trabalho na oficina.', 'Um chá, por favor. Eu trabalho na oficina.', 'Um chá, por favor. Eu trabalho na oficina. Na casa do Haruto.'), ok: true,
+        de: por('おちゃを、ください。わたしは、こうぼうで働いています。', 'おちゃを、ひとつください。わたしは、はるとさんのこうぼうで働いています。', 'おちゃを、ください。わたしは、こうぼうで働いています。はるとさんの、ところです。'),
+        pt: por('«Ocha o, kudasai. Watashi wa, kōbō de hataraite imasu.» Um chá, por favor. Eu trabalho na oficina.', 'Um chá, por favor. Eu trabalho na oficina do Haruto.', 'Um chá, por favor. Eu trabalho na oficina. Com o Haruto.'), ok: true,
         producoes: por(
-          ['おちゃをください。', 'わたしは、こうぼうで働いています。', 'こうぼうで働いていますよ。'],
-          ['おちゃをください。', 'わたしは、こうぼうで働いています。', 'こうぼうで働いていますよ。'],
-          ['おちゃをください。', 'わたしは、こうぼうで働いています。', 'こうぼうで働いていますよ。'],
+          ['おちゃをください。', 'わたしは、こうぼうで働いています。', 'こうぼうで働いていますよ。', 'こうぼうではたらいています。'],
+          ['おちゃをください。', 'わたしは、こうぼうで働いています。', 'こうぼうで働いていますよ。', 'こうぼうではたらいています。'],
+          ['おちゃをください。', 'わたしは、こうぼうで働いています。', 'こうぼうで働いていますよ。', 'こうぼうではたらいています。'],
         ),
         set: ['matsuri:kenji'], reward: { xp: 20, friend: 'Kenji', stat: { cultura: 1 } }, rewardOnce: 'matsuri:kenji:xp', effect: 'fechar',
         reply: [diz('kenji', {
