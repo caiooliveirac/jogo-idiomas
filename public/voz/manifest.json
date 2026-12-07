@@ -54409,7 +54409,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "الصيدلية دي بتاعتي. أنا شغال هنا.",
-      "pt": "«Il-ṣaydaliyya di bitāʿti. Ana šaġġāl hina.» Esta farmácia é minha. Eu trabalho aqui."
+      "pt": "«Iṣ-ṣaydaliyya di bitāʿti. Ana šaġġāl hina.» Esta farmácia é minha. Eu trabalho aqui."
     },
     {
       "id": "tarek-m7l6m7",
@@ -54469,7 +54469,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "ده دوا للبرد. خده مع مية.",
-      "pt": "«Da dawa lil-bard. Xudhu maʿa mayya.» Este é um remédio para o resfriado. Tome com água."
+      "pt": "«Da dawa lil-bard. Xudu maʿa mayya.» Este é um remédio para o resfriado. Tome com água."
     },
     {
       "id": "sayyid-ajw9dt",
@@ -55582,13 +55582,13 @@
       "pt": "Não, o banco não é aqui. O banco é longe; o banco de madeira da Salma não é um banco."
     },
     {
-      "id": "tarek-5bbi9i",
-      "file": "tarek-5bbi9i.mp3",
+      "id": "tarek-nfq8zs",
+      "file": "tarek-nfq8zs.mp3",
       "voice": "tarek",
       "scene": "B1 tarek_saydaliyya_shughl",
       "city": "cairo",
       "lang": "arz",
-      "de": "الصيدلية دي بتاعتي. أنا شغال هنا من زمان. الناس كلها تعرفني.",
+      "de": "الصيدلية دي بتاعتي. أنا شغال هنا من زمان. الناس كلها بتعرفني.",
       "pt": "Esta farmácia é minha. Eu trabalho aqui há muito tempo. Todo mundo me conhece."
     },
     {

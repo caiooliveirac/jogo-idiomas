@@ -203,7 +203,7 @@ export const HASAN: Ficha = {
     { orig: 'محطة', rom: 'maḥaṭṭa', pt: 'estação', nota: 'A estação محطة مصر (Maḥaṭṭat Maṣr), de onde o jogador chega.' },
     { orig: 'شارع', rom: 'šāriʿ', pt: 'rua', nota: "A Shari' al-Muizz (شارع المعز), a rua velha dos sultões." },
     { orig: 'كورة', rom: 'kōra', pt: 'bola', nota: 'Futebol: o Brasil é بلد الكورة (país do futebol); o Ḥasan torce para o Al Ahly.' },
-    { orig: 'جامع', rom: 'gāmiʿ', pt: 'mesquita', nota: 'No Cairo ج soa g: جامع = gāmiʿ. Qalawun e o sabil-kuttab de Katkhuda são mesquitas.' },
+    { orig: 'جامع', rom: 'gāmiʿ', pt: 'mesquita', nota: "No Cairo ج soa g: جامع = gāmiʿ. Na Shari' al-Muizz, o جامع الأقمر (al-Aqmar) fica ao norte do sabil-kuttab de Katkhuda, que é fonte e escola, não mesquita." },
   ],
   encontros: [{ com: 'tarek', hora: 10 }],
   local: {

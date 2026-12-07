@@ -42,8 +42,9 @@ function cenas(n: Level): Dialog {
       }),
     ],
     choices: [
-      { // errada: pedir fruta na farmácia (a banca da Nadia é logo ao sul); reformula com a forma certa
-        de: 'عايز كيلو موز.', pt: por('«ʿĀyiz kīlu mōz.» Quero um quilo de bananas.', 'Quero um quilo de bananas.', 'Quero um quilo de bananas.'), ok: false,
+      { // errada: perguntar por fruta na farmácia (a banca da Nadia é logo ao sul); reformula com a forma certa.
+        // #552: com فيه … هنا؟ (antes عايز كيلو موز), para que "فيه موز هنا؟" digitado caia aqui e não na certa.
+        de: 'فيه موز هنا؟', pt: por('«Fī mōz hina?» Tem banana aqui?', 'Tem banana aqui?', 'Tem banana aqui?'), ok: false,
         reply: [
           diz('tarek', {
             A1: ['لأ يا حبيبي! الموز عند نادية.', '«Laʾ ya ḥabībi! Il-mōz ʿand Nādia.» Não, meu querido! As bananas são com a Nadia.'],
@@ -59,7 +60,7 @@ function cenas(n: Level): Dialog {
       },
       { // certa: pergunta pelo serviço (فيه صيدلية هنا؟); a variante com لو سمحت / يا دكتور dá produção própria
         de: 'فيه صيدلية هنا؟', pt: por('«Fī ṣaydaliyya hina?» Tem uma farmácia aqui?', 'Tem uma farmácia aqui?', 'Tem uma farmácia aqui?'),
-        ok: true, producoes: ['فيه صيدلية هنا', 'فيه صيدلية هنا؟', 'لو سمحت، فيه صيدلية هنا', 'فيه صيدلية هنا يا دكتور'], next: 'tarek_saydaliyya_shughl',
+        ok: true, producoes: ['فيه صيدلية هنا', 'فيه صيدلية هنا؟', 'لو سمحت، فيه صيدلية هنا', 'فيه صيدلية هنا يا دكتور', 'فيه دوا هنا', 'فيه دوا هنا؟'], next: 'tarek_saydaliyya_shughl',
         reply: [diz('tarek', {
           A1: ['آه! دي صيدلية. تعالى، خش!', '«ʾĀh! Di ṣaydaliyya. Taʿāla, xušš!» Sim! Isto é uma farmácia. Venha, entre!'],
           A2: ['آه! دي صيدلية. تعالى، خش يا حبيبي!', 'Sim! Isto é uma farmácia. Venha, entre, meu querido!'],
@@ -67,7 +68,9 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: o banco (البنك) — o Dr. Tarek distingue o banco de dinheiro da دكة (banco de sentar) da Salma
+        // #552: "فيه بنك هنا؟" digitado empatava com a certa e o Dr. Tarek respondia "sim, é uma farmácia".
         de: 'البنك هنا؟', pt: por('«Il-bank hina?» O banco é aqui?', 'O banco é aqui?', 'O banco é aqui?'), ok: true, info: true,
+        producoes: ['فيه بنك هنا', 'فيه بنك هنا؟', 'البنك فين', 'فين البنك'],
         reply: [diz('tarek', {
           A1: ['لأ، البنك مش هنا. البنك بعيد.', '«Laʾ, il-bank miš hina. Il-bank baʿīd.» Não, o banco não é aqui. O banco é longe.'],
           A2: ['لأ، البنك مش هنا. البنك بعيد يا حبيبي.', 'Não, o banco não é aqui. O banco é longe, meu querido.'],
@@ -83,9 +86,9 @@ function cenas(n: Level): Dialog {
     curriculo: ['arz.can.falar-do-trabalho'],
     lines: [
       diz('tarek', {
-        A1: ['الصيدلية دي بتاعتي. أنا شغال هنا.', '«Il-ṣaydaliyya di bitāʿti. Ana šaġġāl hina.» Esta farmácia é minha. Eu trabalho aqui.'],
+        A1: ['الصيدلية دي بتاعتي. أنا شغال هنا.', '«Iṣ-ṣaydaliyya di bitāʿti. Ana šaġġāl hina.» Esta farmácia é minha. Eu trabalho aqui.'],
         A2: ['الصيدلية دي بتاعتي. أنا شغال هنا من زمان.', 'Esta farmácia é minha. Eu trabalho aqui há muito tempo.'],
-        B1: ['الصيدلية دي بتاعتي. أنا شغال هنا من زمان. الناس كلها تعرفني.', 'Esta farmácia é minha. Eu trabalho aqui há muito tempo. Todo mundo me conhece.'],
+        B1: ['الصيدلية دي بتاعتي. أنا شغال هنا من زمان. الناس كلها بتعرفني.', 'Esta farmácia é minha. Eu trabalho aqui há muito tempo. Todo mundo me conhece.'],
       }),
       diz('tarek', {
         A1: ['عايز تعرف عن شغلي؟ اسألني!', '«ʿĀyiz tiʿraf ʿan šuġli? Isʾalni!» Quer saber sobre o meu trabalho? Pergunte!'],
@@ -129,7 +132,7 @@ function cenas(n: Level): Dialog {
       { // curiosidade: o remédio (الدوا) — o Dr. Tarek explica e diz para tomar com água (مية)
         de: 'الدوا ده إيه؟', pt: por('«Id-dawa da ʾē?» O que é este remédio?', 'O que é este remédio?', 'O que é este remédio?'), ok: true, info: true,
         reply: [diz('tarek', {
-          A1: ['ده دوا للبرد. خده مع مية.', '«Da dawa lil-bard. Xudhu maʿa mayya.» Este é um remédio para o resfriado. Tome com água.'],
+          A1: ['ده دوا للبرد. خده مع مية.', '«Da dawa lil-bard. Xudu maʿa mayya.» Este é um remédio para o resfriado. Tome com água.'],
           A2: ['ده دوا للبرد. خده مع مية بعد الأكل.', 'Este é um remédio para o resfriado. Tome com água depois da comida.'],
           B1: ['ده دوا للبرد. خده مع مية بعد الأكل، ولو تعبان تعالى بكرة.', 'Este é um remédio para o resfriado. Tome com água depois da comida, e se estiver mal venha amanhã.'],
         })],
