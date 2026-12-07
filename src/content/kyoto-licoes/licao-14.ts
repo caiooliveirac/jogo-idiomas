@@ -85,7 +85,9 @@ export const licao14: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-14',
   dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
   npcs: [{
-    id: 'naoko', who: 'naoko', at: { x: 18, z: -4 }, node: 'kyoto_l14_banheiro',
+    // Ao norte da machiya leste, na alameda da Ninenzaka (#485): o Sato da lição 15 ficou em (18,5; −3,5)
+    // e a posição original (18; −4) sobreporia os dois (0,71 m < TALK_RADIUS). Aqui todos os moradores ficam a > 4 m.
+    id: 'naoko', who: 'naoko', at: { x: 18, z: -16 }, node: 'kyoto_l14_banheiro',
     color: '#586e75', modelo: 'fig_senhora',
     curriculo: ['ja.can.perguntar-onde-fica-o-banheiro', 'ja.gram.ni-arimasu-ka-lugar', 'ja.can.dizer-onde-esta-ao-telefone', 'ja.gram.no-mae-ni-imasu', 'ja.can.comentar-a-cidade', 'ja.gram.adjetivo-mais-substantivo', 'ja.esc.kanji-a1-l14', 'ja.can.ler-horario-de-funcionamento'],
   }],

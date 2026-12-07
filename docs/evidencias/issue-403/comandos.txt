@@ -1,0 +1,39 @@
+=== npm run metas -- kyoto --eixo npcs --minimo 10 ===
+> node scripts/metas.mjs kyoto --eixo npcs --minimo 10
+
+Kyoto · rua do templo · moradores com corpo do elenco: 10 / 10 ✓ bateu, pare aqui
+EXIT=0
+
+=== npm run lexico ===
+xian B1: 8 cenas, 48 falas, 13.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 12, em um lugar só 2, nunca ditas pelo jogador 1
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+EXIT=0
+
+=== npm run curriculo -- --checar ===
+
+matriz do currículo em dia
+EXIT=0
+
+=== npm run consequencias (daiki) ===
+  daiki:l06  ← kyoto/daiki_sara
+
+=== npx vitest run src/render/elenco.test.ts ===
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+
+=== npx vitest run src/core/kyoto-licao-06.test.ts ===
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+
+=== git diff --stat origin/main...HEAD (escopo) ===
+ docs/curriculo/matriz.md               | 170 +++++++--------
+ docs/evidencias/issue-398/comandos.txt |  26 +++
+ scripts/dados/regua-base.json          |   4 +-
+ src/content/elenco.ts                  |  31 +++
+ src/content/kyoto-licoes/index.ts      |   2 +
+ src/content/kyoto-licoes/licao-06.ts   | 365 +++++++++++++++++++++++++++++++++
+ src/core/kyoto-licao-06.test.ts        | 280 +++++++++++++++++++++++++
+ src/core/kyoto-moradores-05-07.test.ts |   4 +-
+ 8 files changed, 794 insertions(+), 88 deletions(-)

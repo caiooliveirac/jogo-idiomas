@@ -1,0 +1,8 @@
+# Norte curricular real de origin/mission/260 (e67dec0) sobre a branch da issue #435
+# conferirNorte(strasbourg, curriculoFr) — src/core/curriculo.ts + src/content/curriculo/fr.ts de mission/260
+# Filtro: erros dos 6 nós novos (placa_kammerzell, henri_fenetres, theo_fenetres, placa_horloge, roux_horloge, theo_horloge)
+
+TOTAL erros cidade: 21 | dos 6 nós novos: 0
+ ✓ src/core/_norte435-temp.test.ts > norte real mission/260 (temp) > 0 erros nos 6 nós novos 13ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)

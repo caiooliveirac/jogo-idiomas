@@ -1,0 +1,40 @@
+$ npm run metas -- freiburg --eixo ambiente --minimo 3
+exit=0
+
+
+Freiburg · Münsterplatz · céu, luz e chão próprios: 3 / 3 ✓ bateu, pare aqui
+
+$ npm run metas -- freiburg
+
+
+
+Freiburg · Münsterplatz (freiburg): 8/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  · ruas nomeadas                                         0 / 3
+  · área caminhável (m²)                              13689 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)     39 / 24
+  ✓ moradores com corpo do elenco                        14 / 10
+      já existe: hug, mia, hoffmann, yilmaz, meier, joris, sommer, lenz, seidel, nico, selin, ana, haruto, vogt
+  · moradores na conversa livre                           0 / 6
+  ✓ missões (fios do caderno)                            22 / 8
+      já existe: prova-elo, quinta, corrida, oficina, pao, barco, forma, estrada, temporada, bicicleta, cafe, meu-barco, cafe-nico, stammtisch-semanal, stempelkarte, feira, dia-e-noite, kyoto, carimbos, praca, kroko, mosaik
+  ✓ prédios realistas (modelo próprio)                    8 / 8  (motor visual)
+      já existe: muenster, kaufhaus, weinstube, schwabentor, martinstor, archiv, kornhaus, werkstatt
+  ✓ variações do kit de casario                          20 / 12  (motor visual)
+      já existe: casa1, casa2, casa3, casa4, casa5, casa6, casa7, casa8, casa9, casa10, casa11, casa12, casa13, casa14, casa15, casa16, casa17, casa18, canal_casa1, canal_casa2
+  ✓ enfeites e barracas modelados                        14 / 8  (motor visual)
+      já existe: canal_ponte, crocodilo, placa_brezel, placa_uva, cucos, bonde, gargula, mercado6, mercado1, mercado2, mercado3, mercado4, mercado5, fischbrunnen
+  ✓ interiores visitáveis                                 6 / 3  (motor visual)
+      já existe: padaria-hug, antiquario-weber, weinstube-seidel, werkstatt-sommer, stadtarchiv, quarto-heroi
+  → próximo: freiburg-area-15000 [mission, grupo freiburg:mapa]
+  → próximo: freiburg-ruas-1 [mission, grupo freiburg:mapa]
+  → próximo: freiburg-conversa-3 [mission, grupo freiburg:gente]
+
+$ npm run metas — eixo ambiente de Strasbourg, Kyoto e Xi.an (escopo: continuam 0/3)
+  ✓ céu, luz e chão próprios                              3 / 3
+Strasbourg · Place de la Cathédrale (strasbourg): 0/11 metas batidas
+  · céu, luz e chão próprios                              0 / 3
+Kyoto · rua do templo (kyoto): 0/11 metas batidas
+  · céu, luz e chão próprios                              0 / 3
+Xi'an · Beiyuanmen (xian): 0/11 metas batidas
+  · céu, luz e chão próprios                              0 / 3

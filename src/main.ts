@@ -40,8 +40,9 @@ import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
 import { curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
+import { moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
-import { aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
@@ -511,6 +512,7 @@ const conversa = fichasDaCidade && !bot ? criarConversaLivre({
     if (!g) return
     aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
     aplicarVenda(g, r, ficha.nome)
+    aplicarErros(g, r, Date.now())
     saveState(g)
   },
   aoFechar: () => saveState(ref.current),
@@ -780,12 +782,19 @@ function frame(now: number) {
       step(g, dt)
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
-    if (conversa && g.state.phase === 'dialogo' && g.state.talking && conversa.temFicha(g.state.talking) && !conversa.aberta()) {
+    if (conversa && g.state.phase === 'dialogo' && g.state.talking && conversa.temFicha(g.state.talking) && substituiCena(g, g.state.talking) && !conversa.aberta()) {
       const quem = g.state.talking
       encerrarConversa(g)
       g.state.bubble = null
       stopAudio()
       void conversa.abrir(quem)
+    }
+    // Morador com história (Freiburg): conversa livre só quando nenhum capítulo dele está pendente na rua.
+    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, conversa.temFicha) : null
+    if (conversa && livre) {
+      g.state.closedNear = livre
+      stopAudio()
+      void conversa.abrir(livre)
     }
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)

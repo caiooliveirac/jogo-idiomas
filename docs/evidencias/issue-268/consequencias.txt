@@ -1,0 +1,10 @@
+
+
+kosei:oi
+  grava: kyoto/A1/kosei_neru (kosei), kyoto/A2/kosei_neru (kosei), kyoto/B1/kosei_neru (kosei)
+  reage: kyoto/A1/ren_fim (ren), kyoto/A2/ren_fim (ren), kyoto/B1/ren_fim (ren)
+
+
+ren:kanna
+  grava: kyoto/A1/ren_fim (risuto), kyoto/A2/ren_fim (risuto), kyoto/B1/ren_fim (risuto)
+  reage: kyoto/A1/kosei_oi (kosei), kyoto/A2/kosei_oi (kosei), kyoto/B1/kosei_oi (kosei)

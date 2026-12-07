@@ -12,7 +12,7 @@ const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
 // e do Bächle ficaram do tamanho de gente. O teste de proporção (src/render/proporcao.test.ts) trava isso.
 export const freiburgMapa: MapData = {
   escala: 1.5,
-  bounds: { minX: -60, maxX: 57, minZ: -49.5, maxZ: 67.5 },
+  bounds: { minX: -60, maxX: 73.5, minZ: -49.5, maxZ: 67.5 },
   // Casario pintado (Tripo, conceito do vault arte/casas/): enche as casas comuns em fileira geminada
   kitCasas: ['casa1', 'casa2', 'casa3', 'casa4', 'casa5', 'casa6', 'casa7', 'casa8', 'casa9', 'casa10', 'casa11', 'casa12',
     'casa13', 'casa14', 'casa15', 'casa16', 'casa17', 'casa18'],
@@ -36,6 +36,15 @@ export const freiburgMapa: MapData = {
     { at: { x: 39, z: -34.95 }, tipo: 'chave' },
   ],
   ground: '#cdbb9c',
+  // ruas nomeadas (core/ruas.ts): Konviktstraße sai da Münsterplatz, passa diante do Antiquariat Weber e da
+  // Uhrmacherwerkstatt Sommer e segue atrás do coro do Münster rumo ao quarteirão leste
+  // Fischerau: começa na saída sul do arco do Martinstor e margeia o canal até a ponte e o crocodilo
+  // Salzstraße: continua a linha do Bächle (que nasce no Schwabentor) e leva o calçamento até o arco do portão
+  ruas: [
+    { nome: 'Konviktstraße', de: { x: 39.5, z: 10 }, ate: { x: 39.5, z: -18 }, largura: 7 },
+    { nome: 'Fischerau', de: { x: -18.25, z: 50.5 }, ate: { x: -18.25, z: 66 }, largura: 6 },
+    { nome: 'Salzstraße', de: { x: 47.5, z: 16.5 }, ate: { x: 58.5, z: 16.5 }, largura: 6 },
+  ],
   boxes: [
     // Münster: nave, torre oeste, coro
     { x: 3, z: -12, w: 39, d: 16.5, h: 19.5, color: ARENITO, roof: ARDOSIA, name: 'Münster', kind: 'muenster', modelo: { nome: 'muenster', giro: Math.PI, area: { x: 3, z: -12, w: 57, d: 19.5 } } },
@@ -88,6 +97,20 @@ export const freiburgMapa: MapData = {
     { x: 9, z: 4.5, w: 3, d: 2.4, h: 2.4, color: '#e0b030', kind: 'barraca', modelo: { nome: 'mercado3', giro: -Math.PI / 2 } },
     { x: 16.5, z: 4.5, w: 3, d: 2.4, h: 2.4, color: '#5aa05a', kind: 'barraca', modelo: { nome: 'mercado4', giro: -Math.PI / 2 } },
     { x: 36, z: -21, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca', modelo: { nome: 'mercado5', giro: -Math.PI / 2 } },
+    // Leste (07/12, área 15000 m²): sempre no fim da lista, para o casario sorteado das casas antigas não mudar.
+    // Konviktstraße atrás do coro: fileira norte continua, fecho leste e quarteirão costas-com-costas
+    // atrás da Sommer e do Weber (esconde o fundo dos .glb que sobra além de x = 57).
+    { x: 55.5, z: -42.75, w: 18, d: 13.5, floors: 3, color: CREME, roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 69, z: -32.5, w: 9, d: 34, floors: 3, color: OCRE, roof: TELHA, kind: 'casa', frente: '-x' },
+    { x: 65.25, z: -10.875, w: 16.5, d: 9.25, floors: 3, color: ROSA, roof: TELHA, kind: 'casa', frente: '-z' },
+    // Oberlinden: o largo diante do Schwabentor, com casas ladeando o portão
+    { x: 65.25, z: -1.625, w: 16.5, d: 9.25, floors: 3, color: VERDE, roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 69, z: 7.875, w: 9, d: 9.75, floors: 4, color: CREME, roof: TELHA, kind: 'casa', frente: '-x' },
+    { x: 69, z: 31.125, w: 9, d: 21.75, floors: 3, color: AZUL, roof: TELHA, kind: 'casa', frente: '-x' },
+    // Salzstraße sudeste: casa solta entre duas vielas e o quarteirão que fecha o canto sudeste
+    { x: 53.25, z: 36.75, w: 7.5, d: 10.5, floors: 3, color: OCRE, roof: TELHA, kind: 'casa', frente: '-z' },
+    // (passa 2,25 m da borda leste para a fachada caber em 3 casas do kit, não 2 largas demais)
+    { x: 63.375, z: 54.75, w: 24.75, d: 25.5, floors: 3, color: CREME, roof: TELHA, kind: 'casa', frente: '-z' },
   ],
   props: [
     // bancos para sentar e ver a cidade passar (src/core/assentos.ts)
@@ -125,4 +148,15 @@ export const freiburgMapa: MapData = {
   ],
   stations: [{ id: 'freiburg', at: { x: -47.25, z: 7.5 }, label: 'Hauptbahnhof' }],
   interiors: freiburgInteriors,
+  // Céu, luz e chão próprios (Art Bible §4): fim de tarde dourado, céu límpido do Breisgau com bruma
+  // quente discreta vinda do vale do Reno, sombra de AO fria e arroxeada, seixos de pedra no chão.
+  // A noite e os lampiões seguem o ciclo comum (core/luz.ts pesa o perfil por `1 - noite`).
+  ambiente: {
+    ceu: { turbidity: 4.5, rayleigh: 1.9, mieCoefficient: 0.008, mieDirectionalG: 0.86, fundoDia: '#c6d8da', fundoNoite: '#1a2848', intensidadeAmbiente: 0.34 },
+    luz: {
+      corSol: '#ffc786', intensidadeSol: 1.08, ceuHemi: '#c9dced', chaoHemi: '#9c7457', intensidadeHemi: 1.05,
+      corNevoa: '#ecd3b0', densidadeNevoa: 0.9, exposicao: 1.03, peso: 0.45, corAO: '#2e2a4a', intensidadeAO: 2.6,
+    },
+    chao: 'chao_freiburg.jpg', // Poly Haven cobblestone_floor_08 (CC0), ver public/texturas/CREDITOS.md
+  },
 }

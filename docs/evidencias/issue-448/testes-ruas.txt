@@ -1,0 +1,37 @@
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > bateu o lote e parou; os outros eixos ficam como estavam 4ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > o traçado antigo continua idêntico e na mesma ordem 2ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > nenhuma caixa invade outra, e tudo cabe nos limites 100ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > quarteirões novos: machiya comum do kit, frente explícita, porta livre ao longo de toda a fachada 40ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > o lote 6880 continua idêntico e na mesma ordem; o lote 11332 vem depois, todo a oeste de x −29 3ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > costas com costas: a fileira nova cobre o fundo da casa oeste antiga e olha para a rua do meio 0ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > lote 11332: ruas do oeste com 6–9 m entre paredes 8ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > costas com costas: a fileira nova encosta na casa leste antiga, sem expor o fundo do .glb na rua nova 0ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > ruas novas com 6–9 m entre paredes e travessa com ≥ 4,5 m 4ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > do ponto de partida se chega a pé aos moradores, às portas antigas e a cada rua nova 560ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > lote 15000: só depois dos outros, todo ao norte de z −24, sem tocar no que já existia 4ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > lote 15000: ruas do norte com 6–9 m entre paredes e 小路 com ≥ 4,5 m 2ms
+ ✓ src/core/kyoto-mapa.test.ts > Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) > lote 15000: do ponto de partida se chega a pé a cada rua e canto do norte, inclusive atrás da pagoda 308ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Sannenzaka (ruas 0 → 1, #434) > Sannenzaka intacta no índice 0: 44 m × 5 m, do 京都駅 (oeste) à casa leste 5ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Sannenzaka (ruas 0 → 1, #434) > metas: ruas = 2 e os outros eixos intactos 2ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Sannenzaka (ruas 0 → 1, #434) > validarRuas e validateWorldContent aprovam 157ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Sannenzaka (ruas 0 → 1, #434) > toda a faixa é caminhável (eixo e bordas a cada 0,25 m) 5ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Sannenzaka (ruas 0 → 1, #434) > folga ≥ 0.6 m de prédios e móveis; a mais justa é exatamente 1 m (oficina em z = 6,5 e casa leste em x = 21) 4ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Sannenzaka (ruas 0 → 1, #434) > folga ≥ 0.6 m de árvores e banco; portal e returnAt da casa de chá fora da faixa 2ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Sannenzaka (ruas 0 → 1, #434) > do 京都駅 (anchors.start) se anda pela rua até a oficina do Haruto, o pátio do templo e a casa de chá 1ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Ninenzaka (ruas 1 → 2, #448) > 2ª rua: 27 m × 5 m no eixo x = 15, da beira da Sannenzaka (sul) à 裏の通り atrás da pagoda (norte) 0ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Ninenzaka (ruas 1 → 2, #448) > toda a faixa é caminhável (eixo e bordas a cada 0,25 m) 1ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Ninenzaka (ruas 1 → 2, #448) > folga ≥ 0.6 m de prédios e móveis; a mais justa é exatamente 2 m (quarteirão norte em z = −30) 2ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Ninenzaka (ruas 1 → 2, #448) > folga ≥ 0.6 m de árvores e banco; portal da casa de chá fora; não sobrepõe a Sannenzaka 1ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Ninenzaka (ruas 1 → 2, #448) > validarRuas, metas e validateWorldContent aprovam com as duas ruas 60ms
+ ✓ src/core/kyoto-ruas.test.ts > Kyoto · Ninenzaka (ruas 1 → 2, #448) > do 京都駅 pela Sannenzaka se sobe a rua inteira, até o pátio e o fundo da Yasaka-no-tō e a casa de chá 39ms
+ ✓ src/render/kyoto-ruas.test.ts > Kyoto · montarRuas (Sannenzaka) > grupo "ruas" com rua:sannenzaka; a faixa ocupa exatamente cantosRua em y = RUA_Y 12ms
+ ✓ src/render/kyoto-ruas.test.ts > Kyoto · montarRuas (Sannenzaka) > 2 guias baixas dentro dos 5 m de largura, ao longo dos 44 m, recebendo sombra 9ms
+ ✓ src/render/kyoto-ruas.test.ts > Kyoto · montarRuas (Sannenzaka) > paleta japao (sem Canvas 2D): calçamento #8a8780 e guias #b3ada2 2ms
+ ✓ src/render/kyoto-ruas.test.ts > Kyoto · montarRuas (Ninenzaka, 2ª rua) > rua:ninenzaka: a faixa ocupa exatamente cantosRua em y = RUA_Y 2ms
+ ✓ src/render/kyoto-ruas.test.ts > Kyoto · montarRuas (Ninenzaka, 2ª rua) > 4 guias no total; as 2 da Ninenzaka ficam dentro dos 5 m de largura e dos 27 m de comprimento 10ms
+ ✓ src/render/kyoto-ruas.test.ts > createView em Kyoto: as 2 ruas sob street-root; some ao entrar na casa de chá da Tanaka e volta ao sair 143ms
+ ✓ src/ui/kyoto-ruas-minimapa.test.ts > Kyoto · Sannenzaka e Ninenzaka no mapa > labels antigos intactos: 4 rótulos, nenhum com o nome da rua 3ms
+ ✓ src/ui/kyoto-ruas-minimapa.test.ts > Kyoto · Sannenzaka e Ninenzaka no mapa > mapa grande: as 2 faixas desenhadas e cada nome escrito exatamente 1 vez, legível em 16 giros 23ms
+ ✓ src/ui/kyoto-ruas-minimapa.test.ts > Kyoto · Sannenzaka e Ninenzaka no mapa > minimapa circular: faixa desenhada, sem texto da rua 1ms
+ ✓ src/ui/kyoto-ruas-minimapa.test.ts > Kyoto · Sannenzaka e Ninenzaka no mapa > minimapa circular: com o jogador na Ninenzaka, a faixa dela é desenhada e nenhum nome de rua aparece 1ms
+      Tests  36 passed (36)

@@ -1,0 +1,16 @@
+
+> fatia
+> node scripts/fatia.mjs hejie
+
+# hejie · xian · A1 · nome: Hé Jiě
+npc hejie em (44.5, 14) abre hejie_yaodian · encerra com hejie:yaodian · modelo keller
+
+## hejie_yaodian
+  hejie: 你好！这是药店。你怎么了？
+  hejie: 老周说你在鼓楼，很冷吧？ [se laozhou:gulou]
+  hejie: 阿强说，周末你去打鼓！ [se aqiang:dagu]
+  > 我要药。  (erro)
+  > 我头疼。  (ok · efeito fechar · grava hejie:yaodian)
+  > 大皮院有清真寺吗？  (ok · info)
+
+flags: aqiang:dagu (grava 1, lembra 1) · hejie:yaodian (grava 1, lembra 1) · laozhou:gulou (grava 1, lembra 3)

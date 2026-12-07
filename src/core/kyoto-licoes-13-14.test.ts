@@ -4,9 +4,10 @@ import { licao14 } from '../content/kyoto-licoes/licao-14.ts'
 import { curriculoJa } from '../content/curriculo/ja.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
-import { cobertura, conferirNorte, fragmentosDoItem, licoesDe, normalizar, servidoPor, trechosDaCidade } from './curriculo.ts'
-import { choose, newGame, openDialogNode, sayFree, step, visibleChoices, walkTo } from './game.ts'
-import { distToPath, isBlocked } from './map.ts'
+import { cobertura, conferirNorte, contemFragmento, fragmentosDoItem, licoesDe, servidoPor, trechosDaCidade } from './curriculo.ts'
+import { capituloAtual, choose, newGame, openDialogNode, sayFree, step, visibleChoices, walkTo } from './game.ts'
+import { dist, distToPath, isBlocked } from './map.ts'
+import { chayaInterior } from '../content/interiores.ts'
 import { newHero } from './rpg.ts'
 import { LEVELS, type Choice, type Level } from './types.ts'
 
@@ -50,8 +51,9 @@ describe('Kyoto · Irodori Starter 13 e 14', () => {
     for (const nivel of LEVELS) it(`${licao.licao} ${nivel}: caminhar, errar, recuperar e produzir até fechar`, () => {
       const g = newGame(content, map, nivel, { hero: newHero('kyoto') }, rpg)
       const npc = licao.npcs![0]
-      walkTo(g, npc.at)
-      for (let t = 0; t < 1800 && g.state.phase === 'explorar'; t++) step(g, 1 / 30)
+      // O largo tem 16+ moradores (#485): contornar os que não são o alvo, como em kyoto-licoes-17-18.test.ts.
+      walkTo(g, npc.at, v => content.npcs.some(n => dist(n.at, npc.at) > 4 && capituloAtual(g.state, n) && dist(n.at, g.state.player) > 3 && dist(n.at, v) < 3))
+      for (let t = 0; t < 4000 && g.state.phase === 'explorar'; t++) step(g, 1 / 30)
       expect(g.state.phase).toBe('dialogo')
       expect(g.state.node).toBe(npc.node)
       const visitados = new Set<string>()
@@ -91,12 +93,19 @@ describe('Kyoto · Irodori Starter 13 e 14', () => {
     expect(g.state.shown.some(l => l.if === 'kyoto:l13-praticada')).toBe(true)
   })
 
-  it('novos moradores estão fora de obstáculos e a mais de 4 m do percurso original', () => {
+  it('novos moradores estão fora de obstáculos, a mais de 4 m do percurso original e de todos os demais moradores', () => {
     const haruto = content.npcs.find(n => n.id === 'haruto')!
     const tanaka = content.npcs.find(n => n.id === 'tanaka')!
     for (const npc of licoes.flatMap(l => l.npcs!)) {
       expect(isBlocked(map, npc.at), npc.id).toBe(false)
       expect(distToPath(npc.at, [map.anchors.start, haruto.at, tanaka.at]), npc.id).toBeGreaterThan(4)
+      // #485: com o elenco das lições 02–18 na main, ninguém pode ficar dentro do TALK_RADIUS de outro morador
+      // (exploreStep abre o primeiro que estiver perto): folga > 4 m contra todos, o ponto de partida e o portal da casa de chá.
+      for (const outro of content.npcs.filter(n => n.id !== npc.id)) {
+        expect(dist(npc.at, outro.at), `${npc.id} × ${outro.id}`).toBeGreaterThan(4)
+      }
+      expect(dist(npc.at, map.anchors.start), `${npc.id} × start`).toBeGreaterThan(4)
+      expect(dist(npc.at, chayaInterior.portal.at), `${npc.id} × portal da chaya`).toBeGreaterThan(4)
     }
   })
 
@@ -150,8 +159,9 @@ describe('Kyoto · Irodori Starter 13 e 14', () => {
     for (const nivel of LEVELS) for (const { id, node } of nos(nivel)) {
       const frags = node.curriculo!.filter(i => !i.startsWith('ja.esc.')).flatMap(i => fragmentosDoItem(porId.get(i)!))
       for (const erro of node.choices.filter(c => !c.ok)) {
-        const reply = erro.reply!.map(l => normalizar(l.de)).join('|')
-        expect(frags.some(f => reply.includes(f)), `${nivel} ${id}: "${erro.de}" → ${reply}`).toBe(true)
+        const reply = erro.reply!.map(l => l.de).join('|')
+        // Mesma regra de curriculo.ts (contemFragmento): fragmento latino casa como palavra inteira, o resto compacto.
+        expect(frags.some(f => contemFragmento(reply, f)), `${nivel} ${id}: "${erro.de}" → ${reply}`).toBe(true)
         expect(erro.reply![0].de, `${nivel} ${id}`).not.toMatch(/^(はい|ええ)/)
       }
     }

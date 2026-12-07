@@ -287,13 +287,25 @@ function estrelas() {
 // cores de dia (crista da frente → de trás); à noite tudo vira silhueta azul
 const DIA = ['#46664a', '#6f8a78', '#9aaeb0']
 const NOITE = ['#141c30', '#1a2440', '#22304f']
+const CAMPO = '#7d8a5c'
+/** Paleta do fundo por estilo de cidade. Europa/Japão: morros verdes da Floresta Negra/Higashiyama (como sempre).
+ * Egito: Muqattam e deserto em ocre e areia, campo de terra batida, que casam com o arenito do Cairo. */
+export const PALETA_HORIZONTE: Record<'padrao' | 'egito', { dia: string[]; campo: string }> = {
+  padrao: { dia: DIA, campo: CAMPO },
+  egito: { dia: ['#a8875c', '#c2a57c', '#d9c7a4'], campo: '#c4a777' },
+}
 
 export function montarHorizonte(map: MapData, rua: THREE.Object3D, freiburg = true) {
-  const { grupo: casario, casas, arvores } = casarioDeFundo(map)
-  // o casario de fundo é pintado com fachadas europeias: fora de cidade com outro estilo
-  if (map.estilo !== 'japao') rua.add(casario)
+  let casas = 0, arvores = 0
+  // o casario de fundo é pintado com fachadas europeias: só em cidade de estilo europeu (Kyoto, Xi'an, Cairo: nada)
+  if (!map.estilo || map.estilo === 'europa') {
+    const fundo = casarioDeFundo(map)
+    casas = fundo.casas; arvores = fundo.arvores
+    rua.add(fundo.grupo)
+  }
+  const paleta = PALETA_HORIZONTE[map.estilo === 'egito' ? 'egito' : 'padrao']
   // campo sob tudo (abaixo do chão da cidade, que o cobre): segue a câmera
-  const campo = new THREE.Mesh(new THREE.CircleGeometry(240, 48), new THREE.MeshLambertMaterial({ color: '#7d8a5c' }))
+  const campo = new THREE.Mesh(new THREE.CircleGeometry(240, 48), new THREE.MeshLambertMaterial({ color: paleta.campo }))
   campo.rotation.x = -Math.PI / 2; campo.position.y = -0.3; campo.name = 'campo'; campo.receiveShadow = true
   rua.add(campo)
   const { grupo: morros, mats } = cristas(freiburg)
@@ -307,12 +319,12 @@ export function montarHorizonte(map: MapData, rua: THREE.Object3D, freiburg = tr
     aplicar(corNevoa: string, noite: number) {
       const nevoa = new THREE.Color(corNevoa)
       mats.forEach((m, i) => {
-        tmp.set(DIA[i]).lerp(nevoa, 0.18 + i * 0.22)
+        tmp.set(paleta.dia[i]).lerp(nevoa, 0.18 + i * 0.22)
         tmp2.set(NOITE[i])
         m.color.copy(tmp).lerp(tmp2, noite)
       })
       ;(ceuEstrelado.material as THREE.PointsMaterial).opacity = Math.max(0, (noite - 0.5) * 1.8)
-      ;(campo.material as THREE.MeshLambertMaterial).color.set('#7d8a5c').lerp(tmp2.set('#2a3040'), noite * 0.6)
+      ;(campo.material as THREE.MeshLambertMaterial).color.set(paleta.campo).lerp(tmp2.set('#2a3040'), noite * 0.6)
     },
     /** A cada quadro: o fundo acompanha a câmera (o casario fica parado no mundo). */
     seguir(cam: THREE.Camera) {

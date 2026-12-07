@@ -1,0 +1,5 @@
+
+> lexico
+> node scripts/lexico.mjs --cidade kyoto
+
+Nada a corrigir em kyoto.
