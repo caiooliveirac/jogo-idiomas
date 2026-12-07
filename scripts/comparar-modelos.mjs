@@ -61,7 +61,7 @@ const L = []
 const out = s => L.push(s)
 const f = x => x ? `${x.orig} · _${x.rom}_ · ${x.pt}` : ''
 const esc = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')
-out('# Haiku × Qwen: mesma conversa com o Haruto, erros de propósito\n')
+out(`# ${alvos.map(a => a.nome).join(' × ')}: mesma conversa com o Haruto, erros de propósito\n`)
 out(`Rodado em ${new Date().toISOString()}. Dia 2 = 24 h depois (relógio de teste), para os erros vencerem e voltarem.\n`)
 for (const a of alvos) out(`- **${a.nome}**: ${esc(JSON.stringify(res[a.nome].saude.info ?? res[a.nome].saude))}`)
 out('')
