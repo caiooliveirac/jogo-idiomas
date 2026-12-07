@@ -571,7 +571,7 @@ export function createView(
   const leve = perfilLeve()
   renderer.shadowMap.enabled = !leve // perfil leve (celular): sem mapa de sombra (gpu.ts)
   // o celular sem memória de vídeo derruba o WebGL: avisa e recarrega uma vez no perfil leve, em vez de tela parada
-  canvas.addEventListener('webglcontextlost', e => {
+  if (typeof canvas.addEventListener === 'function') canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault()
     console.warn('webgl: contexto perdido')
     try {
