@@ -16,9 +16,20 @@ export interface ConfigModelo {
   /** false = teto diário de gasto atingido: responde o modo local. */
   podeGastar(): boolean
   gastou(usd: number): void
+  /** "schema" (Claude: structured outputs + thinking desligado) ou "texto" (endpoints compatíveis que não aceitam output_config). */
+  formato?: 'schema' | 'texto'
+  /** Esforço (structured outputs). Padrão 'low'. */
+  esforco?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  /** Força o modo de pensamento: Sonnet 5.5 recusa 'disabled' (usa 'between_tools'); Opus 5.5 não desliga ('omitir'). */
+  pensamento?: 'disabled' | 'adaptive' | 'between_tools' | 'omitir'
 }
 
 type Msg = Anthropic.MessageParam
+
+function pensamento(cfg: ConfigModelo): { thinking?: Anthropic.MessageCreateParamsNonStreaming['thinking'] } {
+  const tipo = cfg.pensamento ?? (cfg.raciocinio ? 'adaptive' : 'disabled')
+  return tipo === 'omitir' ? {} : { thinking: { type: tipo } as Anthropic.MessageCreateParamsNonStreaming['thinking'] }
+}
 
 /** Histórico em papéis alternados (o primeiro precisa ser do jogador). */
 export function mensagens(c: ChamadaModelo): Msg[] {
@@ -50,8 +61,11 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       const resp = await client.messages.create({
         model: cfg.modelo,
         max_tokens: cfg.maxTokens,
-        thinking: cfg.raciocinio ? { type: 'adaptive' } : { type: 'disabled' },
-        output_config: { effort: 'low', format: { type: 'json_schema', schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
+        // Thinking explícito também no modo texto: o Qwen raciocina por padrão e gastava o max_tokens pensando.
+        ...pensamento(cfg),
+        ...(cfg.formato === 'texto' ? {} : {
+          output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
+        }),
         system: [{ type: 'text', text: sistemaEstavel(c.ficha), cache_control: { type: 'ephemeral' } }],
         messages: mensagens(c),
       })
