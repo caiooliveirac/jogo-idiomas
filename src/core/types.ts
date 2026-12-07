@@ -1,11 +1,14 @@
 // Tipos do núcleo (T-03): nada aqui conhece DOM, three.js ou áudio.
 import type { Reward } from './rpg.ts'
+import type { DiaryEntryInput } from './diario.ts'
 import type { ChallengeDef } from './pedagogia.ts'
+import type { StoryletConsequence, StoryletDef, TravelLead } from './storylets.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
 export interface Vec { x: number; z: number }
 
+/** Identificador aberto de falante (sem union fechada por personagem). */
 export type Speaker = string
 
 export type FlagCond = string | readonly string[]
@@ -40,10 +43,14 @@ export interface Choice {
   reward?: Reward
   /** Flag que impede conceder a recompensa mais de uma vez. */
   rewardOnce?: string
-  /** Custo em centavos (pago ao escolher). */
+  /** Custo em centavos (pago ao escolher; ajustado por `npcMemory[npc].priceDelta`). */
   cost?: number
   /** Só aparece para quem tem a skill; sem ela, aparece trancada. */
   skill?: string
+  /** Consequências declarativas (flags, memória/afinidade/preço por NPC, pistas, storylets). */
+  consequences?: StoryletConsequence
+  /** Ação real de profissão/habilidade associada a esta escolha (ex.: investigar, negociar, avaliar). */
+  professionAction?: string
 }
 
 export interface MotifCue {
@@ -114,6 +121,12 @@ export interface NpcDef {
   scale?: number
   /** Anda de um lado para o outro trabalhando (ex.: arrumando pães). */
   work?: boolean
+  /** Papel social/profissão exibido no quadro de escolhas (ex.: "Feirante"). */
+  role?: string
+  /** Resumo curto do que este NPC oferece na cidade. */
+  summary?: string
+  /** IDs de storylets ligados a este NPC em `CityContent.storylets`. */
+  storyletIds?: string[]
   /** Modelo pintado em public/modelos/<modelo>.glb; sem ele (ou até carregar) fica o boneco simples. */
   modelo?: string
   /** Passeia em laço por estes pontos, parando em cada um (ex.: o oficial em andança cruzando a praça). */
@@ -191,6 +204,14 @@ export interface CityContent {
   fios?: Fio[]
   /** Desafios pedagógicos versionados ancorados nas cenas desta cidade. */
   challenges?: ChallengeDef[]
+  /** Situações/storylets declarativos carregados de dados JSON ou catálogo da cidade. */
+  storylets?: StoryletDef[]
+  /** Pistas narrativas que motivam viagens para outras cidades. */
+  travelLeads?: TravelLead[]
+  /** Metadados de pistas locais, compartilhados por diálogos e profissões. */
+  clueNotes?: Record<string, Omit<DiaryEntryInput, 'id' | 'city' | 't'>>
+  /** Compatibilidade declarativa entre IDs de pistas narrativas. */
+  clueAliases?: Record<string, string[]>
   /** Falas ouvidas ao passar perto de um morador, em rodízio, no máximo uma a cada AMBIENT_GAP s. */
   aoPassar?: AmbientLine[]
 }

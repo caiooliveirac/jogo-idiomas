@@ -1,0 +1,8 @@
+cairo A2: 5 cenas, 14 falas, 6.1 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 13, em um lugar só 4, nunca ditas pelo jogador 3
+cairo B1: 5 cenas, 14 falas, 8.5 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 13, em um lugar só 4, nunca ditas pelo jogador 3
+xian A1: 13 cenas, 93 falas, 6.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 2, nunca ditas pelo jogador 4
+xian A2: 13 cenas, 93 falas, 9.4 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 1, nunca ditas pelo jogador 4
+xian B1: 13 cenas, 93 falas, 14.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 1, nunca ditas pelo jogador 4
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).

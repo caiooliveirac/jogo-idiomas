@@ -73,6 +73,7 @@ export const strasbourgMapa: MapData = {
     { text: 'Cathédrale', at: { x: 0, z: -29 } },
     { text: 'Maison Kammerzell', at: { x: 11, z: -21 } },
     { text: 'Boulangerie Roux', at: { x: 4, z: 12.2 } },
+    { text: 'Bouquiniste Henri', at: { x: -14, z: 12.2 } },
     { text: 'Rue Mercière', at: { x: 0, z: -4 } },
     { text: 'Quai de l’Ill · ~ l’Ill ~', at: { x: 0, z: 23 } },
   ],

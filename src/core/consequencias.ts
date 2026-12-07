@@ -21,16 +21,35 @@ export function mapaConsequencias(cidades: CityContent[], flagsDoMotor: Set<stri
     return e
   }
   for (const c of cidades) {
+    const doneByWho = new Map(c.npcs.filter(n => n.done).map(n => [n.who, n.done!]))
     for (const nivel of LEVELS) {
       for (const [no, node] of Object.entries(c.dialog[nivel] ?? {})) {
+        const who = node.lines[0]?.who
+        const npcDone = who ? doneByWho.get(who) : undefined
         for (const l of node.lines) for (const f of conds(l.if)) pega(f).reage.push({ cidade: c.id, nivel, no, quem: l.who, texto: l.de })
         for (const ch of node.choices) {
-          for (const f of ch.set ?? []) pega(f).grava.push({ cidade: c.id, nivel, no, quem: node.lines[0]?.who, texto: ch.de })
+          for (const f of ch.set ?? []) pega(f).grava.push({ cidade: c.id, nivel, no, quem: who, texto: ch.de })
+          for (const f of ch.consequences?.setFlags ?? []) pega(f).grava.push({ cidade: c.id, nivel, no, quem: who, texto: ch.de })
+          for (const cl of ch.consequences?.clues ?? []) {
+            const f = cl.startsWith('pista:') ? cl : `pista:${cl}`
+            pega(f).grava.push({ cidade: c.id, nivel, no, quem: who, texto: ch.de })
+          }
           // escolha condicionada: a conversa deste morador muda, então é ele quem reage
-          for (const f of conds(ch.if)) pega(f).reage.push({ cidade: c.id, nivel, no, quem: node.lines[0]?.who, texto: ch.de })
+          for (const f of conds(ch.if)) pega(f).reage.push({ cidade: c.id, nivel, no, quem: who, texto: ch.de })
           for (const r of ch.reply ?? []) for (const f of conds(r.if)) pega(f).reage.push({ cidade: c.id, nivel, no, quem: r.who, texto: r.de })
         }
         for (const mo of node.motifs ?? []) for (const f of conds(mo.if)) pega(f).reage.push({ cidade: c.id, nivel, no })
+      }
+    }
+    for (const st of c.storylets ?? []) {
+      const quem = c.npcs.find(n => n.id === st.npcId)?.who ?? st.npcId
+      for (const f of [...conds(st.conditions?.ifFlags), ...conds(st.conditions?.notFlags)]) {
+        pega(f).reage.push({ cidade: c.id, nivel: 'A1', no: `storylet:${st.id}`, quem })
+      }
+    }
+    for (const lead of c.travelLeads ?? []) {
+      for (const f of [...conds(lead.ifFlags), ...conds(lead.notFlags)]) {
+        pega(f).reage.push({ cidade: c.id, nivel: 'A1', no: `viagem:${lead.id}` })
       }
     }
     // `done` (fim de conversa) é gravado pelo motor ao fechar o capítulo: vale como origem para quem o lê
@@ -44,7 +63,8 @@ export function mapaConsequencias(cidades: CityContent[], flagsDoMotor: Set<stri
     const escolhidas = new Set([...m.values()].filter(e => e.grava.length).map(e => e.flag))
     for (const n of c.npcs) {
       for (const f of conds(n.if)) pega(f).reage.push({ cidade: c.id, nivel: 'A1', no: `npc:${n.id}`, quem: n.who })
-      if (!escolhidas.has(n.done ?? '')) fim(n.done, n.node, n.who)
+      const firstNode = n.node ?? c.storylets?.find(s => s.npcId === n.id || n.storyletIds?.includes(s.id))?.entryNode
+      if (!escolhidas.has(n.done ?? '')) fim(n.done, firstNode, n.who)
       for (const cap of n.capitulos ?? []) {
         for (const f of conds(cap.if)) pega(f).reage.push({ cidade: c.id, nivel: 'A1', no: cap.node, quem: n.who })
         if (!escolhidas.has(cap.done)) fim(cap.done, cap.node, n.who)

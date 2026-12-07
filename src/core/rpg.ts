@@ -8,8 +8,17 @@ export type StatId = 'escuta' | 'fala' | 'leitura' | 'cultura' | 'folego'
 export const STATS: StatId[] = ['escuta', 'fala', 'leitura', 'cultura', 'folego']
 
 export interface SkillDef { id: string; job: string; level: number; name: string; pt: string }
-export interface JobDef { id: string; name: string; pt: string }
-export interface ItemDef { id: string; name: string; pt: string; kind: 'comida' | 'lembranca' | 'ferramenta' | 'bilhete' }
+export interface JobDef { id: string; name: string; pt: string; resumo?: string }
+export interface ItemDef {
+  id: string
+  name: string
+  pt: string
+  kind: 'comida' | 'lembranca' | 'ferramenta' | 'bilhete'
+  /** Utilidade prática real do item no mundo (abre diálogo, desconto, reparo ou orientação). */
+  utility?: string
+  /** Múltiplas rotas não-lineares para obter o item sem grind. */
+  routes?: string[]
+}
 
 export interface ItemProvenance {
   city: string
@@ -104,24 +113,32 @@ function normalizeProvenanceMap(raw: unknown): Record<string, ItemProvenance[]> 
   return Object.keys(out).length ? out : undefined
 }
 
-/** Garante campos novos em heróis salvos por versões antigas. */
+const finiteCount = (raw: unknown, fallback = 0) =>
+  typeof raw === 'number' && Number.isFinite(raw) ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.trunc(raw))) : fallback
+const stringIds = (raw: unknown) => Array.isArray(raw) ? [...new Set(raw.filter((v): v is string => typeof v === 'string' && v.trim() !== ''))] : []
+const countMap = (raw: unknown): Record<string, number> =>
+  raw && typeof raw === 'object' && !Array.isArray(raw)
+    ? Object.fromEntries(Object.entries(raw).filter(([id, v]) => id.trim() && typeof v === 'number' && Number.isFinite(v)).map(([id, v]) => [id, finiteCount(v)]))
+    : {}
+
+/** Garante campos novos e descarta tipos inválidos de saves, preservando dados históricos válidos. */
 export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): Hero {
   const base = newHero(city)
-  if (!h) return base
+  if (!h || typeof h !== 'object' || Array.isArray(h)) return base
   const itemProvenance = normalizeProvenanceMap(h.itemProvenance)
   const elo = normalizeEloHero(h.elo)
-  const rest = { ...h }
-  delete rest.itemProvenance
-  delete rest.elo
   return {
-    ...base,
-    ...rest,
-    stats: { ...base.stats, ...h.stats },
-    jobs: { ...base.jobs, ...h.jobs },
-    items: { ...h.items },
-    friends: { ...h.friends },
-    skills: [...(h.skills ?? [])],
-    collection: [...(h.collection ?? [])],
+    level: Math.max(1, finiteCount(h.level, 1)),
+    xp: finiteCount(h.xp),
+    money: finiteCount(h.money, base.money),
+    stats: Object.fromEntries(STATS.map(s => [s, finiteCount(h.stats?.[s])])) as Hero['stats'],
+    job: typeof h.job === 'string' && h.job.trim() ? h.job : base.job,
+    jobs: { ...base.jobs, ...countMap(h.jobs) },
+    items: countMap(h.items),
+    friends: countMap(h.friends),
+    skills: stringIds(h.skills),
+    collection: stringIds(h.collection),
+    city: typeof h.city === 'string' && h.city.trim() ? h.city : city,
     ...(itemProvenance ? { itemProvenance } : {}),
     ...(elo ? { elo } : {}),
   }
@@ -199,13 +216,21 @@ export function addItem(h: Hero, id: string, n = 1, provenance?: ItemProvenance)
   if (provenance) recordItemProvenance(h, id, provenance)
 }
 
-export function applyReward(h: Hero, r: Reward, cat: RpgCatalog): RpgEvent[] {
+export function applyReward(h: Hero, r: Reward, cat: RpgCatalog, fallbackProvenance?: Partial<ItemProvenance>): RpgEvent[] {
   const ev: RpgEvent[] = []
   const name = (id: string) => cat.items.find(i => i.id === id)?.name ?? id
+  const resolveProv = (): ItemProvenance | undefined =>
+    r.provenance
+      ? { ...fallbackProvenance, ...r.provenance }
+      : (fallbackProvenance?.city && fallbackProvenance?.story ? fallbackProvenance as ItemProvenance : undefined)
   if (r.money) { h.money += r.money; ev.push({ kind: 'money', text: `${r.money > 0 ? '+' : '−'}${fmtMoney(Math.abs(r.money))}` }) }
-  if (r.item) { addItem(h, r.item, 1, r.provenance); ev.push({ kind: 'item', text: `Inventário: ${name(r.item)}` }) }
+  if (r.item) {
+    addItem(h, r.item, 1, resolveProv())
+    ev.push({ kind: 'item', text: `Inventário: ${name(r.item)}` })
+  }
   if (r.collect) {
-    if (r.provenance) recordItemProvenance(h, r.collect, r.provenance)
+    const prov = resolveProv()
+    if (prov) recordItemProvenance(h, r.collect, prov)
     if (!h.collection.includes(r.collect)) { h.collection.push(r.collect); ev.push({ kind: 'collect', text: `Coleção: ${name(r.collect)}` }) }
   }
   if (r.friend) { h.friends[r.friend] = (h.friends[r.friend] ?? 0) + 1; ev.push({ kind: 'friend', text: `Amizade: ${r.friend} ♥${h.friends[r.friend]}` }) }

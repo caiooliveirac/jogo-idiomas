@@ -184,7 +184,7 @@ describe("Xi'an: percurso zh", () => {
 
 describe("Xi'an: prompt estável em mandarim", () => {
   it(`versão ${REGRAS_VERSAO}; cada ficha estável, longa, mandarim, sem japonês, árabe, ienes nem dado dinâmico`, () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.9')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.10')
     for (const f of Object.values(F)) {
       const s = sistemaEstavel(f)
       expect(sistemaEstavel(f)).toBe(s)

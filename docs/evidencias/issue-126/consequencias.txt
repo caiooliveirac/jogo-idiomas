@@ -1,0 +1,56 @@
+
+> consequencias
+> node scripts/consequencias.mjs
+
+59 flags · 33 do motor
+
+Escolhas gravadas que ninguém lembra depois (2): consequência por escrever
+  camille:mapa-lido  ← strasbourg/camille_oi
+  camille:orientou  ← strasbourg/camille_plano
+
+Só quem gravou lembra (35): ninguém mais na cidade reage
+  camille  ← strasbourg/camille_plano, strasbourg/camille_retorno · lembra: camille
+  hanna:cheio  ← freiburg/hanna_oi · lembra: hanna
+  hanna:desconto  ← freiburg/hanna_oi, freiburg/hanna_retorno · lembra: hanna
+  hanna:feito  ← freiburg/hanna_compra · lembra: hanna
+  henri  ← strasbourg/henri_livro, strasbourg/henri_retorno · lembra: henri
+  henri:cortes  ← strasbourg/henri_oi · lembra: henri
+  henri:direto  ← strasbourg/henri_oi · lembra: henri
+  item:Laugenstange  ← freiburg/hug_oi · lembra: hug
+  item:Nusszopf  ← freiburg/hug_oi · lembra: hug
+  jonas:acusou  ← freiburg/jonas_oi · lembra: kind
+  jonas:feito  ← freiburg/jonas_versao · lembra: kind
+  jonas:gentil  ← freiburg/jonas_oi, freiburg/jonas_calma · lembra: kind
+  klara:feito  ← freiburg/klara_placa · lembra: klara
+  klara:orientacao  ← freiburg/klara_oi · lembra: klara
+  lukas:avaliou  ← freiburg/lukas_oi · lembra: lukas
+  lukas:cheio  ← freiburg/lukas_oi · lembra: lukas
+  lukas:desconto  ← freiburg/lukas_oi, freiburg/lukas_retorno · lembra: lukas
+  lukas:feito  ← freiburg/lukas_negocio · lembra: lukas
+  opa:feito  ← freiburg/opa_bancada · lembra: opa
+  opa:receita  ← freiburg/opa_oi · lembra: opa
+  padaria  ← freiburg/hug_tuete · lembra: hug
+  roux  ← strasbourg/roux_pago, strasbourg/roux_retorno · lembra: roux
+  theo  ← strasbourg/theo_bis, strasbourg/theo_retorno, strasbourg/theo_estreia_som, strasbourg/theo_bis_tocar, strasbourg/theo_pos_bis · lembra: theo
+  theo:bis-repetir  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-surpreender  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-tocou-alegre  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-tocou-valsa  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:dedicatoria:lena  ← strasbourg/theo_bis_tocar · lembra: theo
+  theo:dedicatoria:roux  ← strasbourg/theo_bis_tocar · lembra: theo
+  theo:dedicatoria:viajantes  ← strasbourg/theo_bis_tocar · lembra: theo
+  theo:estilo-alegre  ← strasbourg/theo_oi, strasbourg/theo_estreia · lembra: theo
+  theo:estilo-valsa  ← strasbourg/theo_oi, strasbourg/theo_estreia · lembra: theo
+  weber:detalhes  ← freiburg/weber_oi · lembra: weber
+  weber:entregue  ← freiburg/weber_strasbourg · lembra: weber
+  weber:feito  ← freiburg/weber_carta · lembra: weber
+
+Condições que nada grava (0): cena faltando ou erro de digitação
+--- pista:jonas ---
+
+> consequencias
+> node scripts/consequencias.mjs pista:jonas
+
+pista:jonas  [motor]
+  grava: freiburg/A1/lena_volta (lena), freiburg/A2/lena_volta (lena), freiburg/B1/lena_volta (lena)
+  reage: freiburg/A1/jonas_oi (kind), freiburg/A2/jonas_oi (kind), freiburg/B1/jonas_oi (kind)

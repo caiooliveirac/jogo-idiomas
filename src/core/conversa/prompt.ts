@@ -22,9 +22,9 @@ const ESCRITA: Record<string, string> = {
   fr: 'francês padrão natural, com acentos corretos; vous com quem acabou de conhecer',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.9'
+export const REGRAS_VERSAO = 'conversa-2026.12.10'
 
-/** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/arz. */
+/** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/ar. */
 interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string; perderEx: string }
 const DICAS_PADRAO: Dicas = {
   troca: '"troque これ pelo nome: だんごを ください"',
@@ -51,6 +51,19 @@ const DICAS: Record<string, Partial<Dicas>> = {
     trabalhoEx: 'ex.: "你是学生，对吧？"',
     escreve: 'em hanzi, em pinyin (com ou sem tom) ou em português',
     perderEx: 'tīng bu dǒng',
+  },
+  // #517: árabe egípcio do Cairo. Sem isto o prompt do Cairo herdava o japonês (だんごを ください, wakarimasen).
+  arz: {
+    troca: '"troque o objeto nomeado: ده كتاب → دي كراسة"',
+    intencao: '(ex.: "bikam... kilu?" logo depois de falar da banca de frutas = "quanto é o quilo?", não uma pergunta solta)',
+    regraEx: '(ex.: "بتاع concorda com a coisa: o livro é masculino, الكتاب ده بتاع عم سيد; a bolsa é feminina, الشنطة دي بتاعة عم سيد")',
+    naoErros: 'transliteração sem diacríticos ou em franco ("kitab" = "kitāb", "shanta" = "šanṭa", "sa3a" = "sāʿa"); alef/hamza trocados (أ/إ/آ = ا); ة digitada ه; pontuação; um يا حبيبي a mais',
+    cena: 'em árabe egípcio simples ou português',
+    convite: 'يلا قولها!',
+    ajuda: 'مش فاهم / تاني لو سمحت / شوية شوية',
+    trabalhoEx: 'ex.: "إنت دكتور، صح؟"',
+    escreve: 'em escrita árabe, em transliteração latina (com ou sem diacríticos ou franco) ou em português',
+    perderEx: 'مش فاهم',
   },
   de: {
     troca: '"troque a coisa pedida: Eine Brezel, bitte → Einen Kaffee, bitte"',
