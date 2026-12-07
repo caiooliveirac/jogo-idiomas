@@ -49,7 +49,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const st = res.cities.find(c => c.cityId === 'strasbourg')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(16) // Frau Hug + Lena + Mia, Hoffmann, Yilmaz, Meier, Joris, Sommer, Lenz, Seidel, Vogt, Nico, Selin, Ana, Jonas e o turista (crocodilo)
+    expect(fr!.npcsUteis).toBe(17) // Frau Hug + Lena + Mia, Hoffmann, Yilmaz, Meier, Joris, Sommer, Lenz, Seidel, Vogt, Nico, Selin, Ana, Jonas, o turista (crocodilo) e Haruto (Kyoto)
     expect(fr!.figurantes).toBe(0) // Jonas e o passante ganharam fala na missão do crocodilo; a multidão (multidao-freiburg.ts) faz o papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
