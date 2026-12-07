@@ -111,7 +111,7 @@ describe('Kyoto · lições 15 e 16: percurso nos três níveis', () => {
       choose(g, okChoice(g, '安い'))
       choose(g, okChoice(g, '引く'))
       expect(g.state.flags).toContain('sato:loja')
-      expect(g.state.flags).toContain('sato:comprou')
+      expect(g.state.flags).toContain('sato:formao')
 
       irAte(g, 'kenji')
       expect(g.state.node).toBe('kenji_konbini')
@@ -172,7 +172,7 @@ describe('Kyoto · lições 15 e 16: percurso nos três níveis', () => {
       choose(g, okChoice(g, 'かわいいですね'))
       choose(g, okChoice(g, '引く'))
       expect(g.state.flags).toContain('sato:loja')
-      expect(g.state.flags).not.toContain('sato:comprou')
+      expect(g.state.flags).not.toContain('sato:formao')
       irAte(g, 'kenji')
       const chegada = g.state.shown.map(l => l.de).join(' ')
       expect(chegada).not.toContain('のみを')

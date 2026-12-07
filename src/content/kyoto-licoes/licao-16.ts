@@ -19,8 +19,8 @@ function dialogo(n: Level): Dialog {
       lines: [
         { who: 'kenji', de: r(por('いらっしゃいませ！', 'いらっしゃいませ！ようこそ！', 'いらっしゃいませ。ようこそ。')), pt: pt('Irasshaimase!', 'Seja bem-vindo!') },
         { who: 'kenji', de: r(por('わたしは、けんじです。', 'わたしは、けんじです。よろしく！', 'わたしは、けんじです。よろしくお願いします。')), pt: pt('Watashi wa, Kenji desu.', 'Eu sou o Kenji, do konbini.') },
-        { who: 'kenji', de: r(por('のみを、かいましたね！', 'のみを、かいましたね！いいですね。', 'のみを買いましたね。いいですね。')), pt: pt('Nomi o, kaimashita ne!', 'Você comprou um formão, né!'), if: 'sato:comprou' },
-        { who: 'kenji', de: r(por('のみの店に、行きましたね！', 'のみの店に、行きましたね。', 'のみの店に行きましたね。')), pt: pt('Nomi no mise ni, ikimashita ne!', 'Você foi à loja de ferramentas do Sato, né!'), if: ['sato:loja', '!sato:comprou'] },
+        { who: 'kenji', de: r(por('のみを、かいましたね！', 'のみを、かいましたね！いいですね。', 'のみを買いましたね。いいですね。')), pt: pt('Nomi o, kaimashita ne!', 'Você comprou um formão, né!'), if: 'sato:formao' },
+        { who: 'kenji', de: r(por('のみの店に、行きましたね！', 'のみの店に、行きましたね。', 'のみの店に行きましたね。')), pt: pt('Nomi no mise ni, ikimashita ne!', 'Você foi à loja de ferramentas do Sato, né!'), if: ['sato:loja', '!sato:formao'] },
       ],
       choices: [
         { de: 'Was kostet das?', pt: 'Quanto custa? (em alemão)', ok: false, reply: [{ who: 'kenji', de: r(por('にほんごで！「これ、いくらですか」！', '日本語で！「これ、いくらですか」と言ってみましょう。', '日本語でどうぞ。「これ、いくらですか」と言えますか。')), pt: pt('Nihongo de! "Kore, ikura desu ka"!', 'Em japonês: "quanto custa isto?".') }] },

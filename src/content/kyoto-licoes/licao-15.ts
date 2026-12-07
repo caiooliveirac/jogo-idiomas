@@ -52,7 +52,7 @@ function dialogo(n: Level): Dialog {
       choices: [
         { de: 'おいしいですね！', pt: 'Que gostoso!', ok: false, reply: [{ who: 'sato', de: r(por('おいしい？かばんですよ！かわいいですね！', 'おいしい？かばんです！かわいいですね！', 'おいしい？かばんですよ。かわいいですね。')), pt: pt('Oishii? Kaban desu yo! Kawaii desu ne!', 'Gostoso? É uma bolsa! Que fofa, né!') }] },
         { de: 'かわいいですね！', pt: 'Que fofa!', ok: true, producoes: ['かわいい！', 'かわいいですね', 'かっこいいですね！', 'かっこいい！', 'いいですね！'], reply: [{ who: 'sato', de: r(por('はい！いいかばんです。', 'はい！いいかばんですね。', 'ええ、いいかばんですよね。')), pt: pt('Hai! Ii kaban desu.', 'Pois é! É uma boa bolsa.') }], next: 'sato_placas' },
-        { de: '安い！のみを、おねがいします。', pt: 'Barato! O formão, por favor.', ok: true, producoes: ['やすい！のみをください。', '安い！のみをおねがいします。', 'のみを、ください。', '安いですね！'], reply: [{ who: 'sato', de: r(por('はい、のみですね。どうぞ！', 'はい、のみですね。どうぞ。', 'はい、のみですね。どうぞ。')), pt: pt('Hai, nomi desu ne. Dōzo!', 'Aqui está o formão!') }], cost: 600, reward: { xp: 10, friend: 'Sato', stat: { leitura: 1 } }, rewardOnce: 'sato:comprou', next: 'sato_placas' },
+        { de: '安い！のみを、おねがいします。', pt: 'Barato! O formão, por favor.', ok: true, producoes: ['やすい！のみをください。', '安い！のみをおねがいします。', 'のみを、ください。', '安いですね！'], reply: [{ who: 'sato', de: r(por('はい、のみですね。どうぞ！', 'はい、のみですね。どうぞ。', 'はい、のみですね。どうぞ。')), pt: pt('Hai, nomi desu ne. Dōzo!', 'Aqui está o formão!') }], cost: 600, reward: { xp: 10, friend: 'Sato', stat: { leitura: 1 } }, rewardOnce: 'sato:comprou', set: ['sato:formao'], next: 'sato_placas' },
       ],
     },
     // Placas da porta: 押す・引く・入口・出口. Saída da loja.
