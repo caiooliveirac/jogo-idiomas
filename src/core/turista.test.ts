@@ -33,11 +33,20 @@ describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    expect(resultados).toHaveLength(66) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + Haruto (Kyoto) + 3 moradores de Kyoto × 3 níveis
+    // Cada morador com diálogo e o encontro especial da Lena devem aparecer em cada nível.
+    // O elenco cresce via módulos de lição independentes; não fixar a quantidade de NPCs.
+    const encontros = Object.values(world.cities).reduce((total, { content }) =>
+      total + content.npcs.filter(n => n.node).length + Number(Boolean(content.lostItem)), 0)
+    expect(resultados).toHaveLength(encontros * LEVELS.length)
+    for (const { content } of Object.values(world.cities)) {
+      for (const npc of content.npcs.filter(n => n.node)) for (const nivel of LEVELS) {
+        expect(resultados.filter(r => r.cidade === content.id && r.npc === npc.id && r.nivel === nivel)).toHaveLength(1)
+      }
+    }
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto'].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'sota', 'naoko'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }
