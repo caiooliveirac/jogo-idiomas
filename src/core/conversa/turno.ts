@@ -83,7 +83,7 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     hora: ped.hora, periodo: periodo(ped.hora), nivel: ped.nivel,
     repertorio: repertorio(p.registro, deps.itens, f.lang, ped.nivel),
     relacao: { visitas: m.visitas, primeiraVez: m.visitas <= 1, apelido: m.apelido, resumo: m.resumo, improvisos: m.improvisos.slice(0, 5), assuntos: m.assuntos.slice(0, 4) },
-    lembrancas: lembrancasPertinentes([...m.lembrancas, ...boatos], ped.entrada, m.assuntos[0] ?? '', m.turnos),
+    lembrancas: lembrancasPertinentes([...m.lembrancas, ...boatos], ped.entrada, m.assuntos[0] ?? '', m.turnos, 6, f.lang),
     missao: [f.rotina[periodo(ped.hora)], ped.missao].filter(Boolean).join('. '),
     unidade: u ? { titulo: u.titulo, objetivo: u.objetivo, alvos: u.alvos.map(forma) } : null,
     revisar: [...new Set([...ped.revisar, ...lacunas(p.registro, f.lang).map(forma)])].slice(0, 4),

@@ -89,3 +89,26 @@ describe('figurantes reagem ao herói', () => {
     expect(reagir({ corpo: 'idoso', pos: { x: 1, z: 1 }, ultimoAceno: 100 }, heroi({}), 131).gesto).toBe('acenar')
   })
 })
+
+import { multidaoXian } from '../content/multidao-xian.ts'
+import { xianMapa } from '../content/xian-mapa.ts'
+describe("multidão de Xi'an (Beiyuanmen)", () => {
+  it('o mapa declara a multidão; sem ciclistas, todo ponto em chão livre', () => {
+    expect(xianMapa.multidao).toBe(multidaoXian)
+    expect(multidaoXian.ciclistas).toBe(0)
+    expect(multidaoXian.voltaCiclistas).toEqual([])
+    for (const p of multidaoXian.pontos) expect(isBlocked(xianMapa, p.at), p.id).toBe(false)
+  })
+  it('gera figurantes caminháveis o dia todo, sem rota bloqueada e sem ciclista', () => {
+    for (const h of [8, 12, 18]) {
+      const ms = em(7, h)
+      const fs = multidao(multidaoXian, xianMapa, ms)
+      expect(fs.length).toBeGreaterThanOrEqual(quantos(multidaoXian, ms) * 0.8)
+      expect(fs.length).toBeGreaterThan(0)
+      for (const f of fs) {
+        expect(f.papel).not.toBe('ciclista')
+        for (let t = 0; t < f.ciclo; t += 0.5) expect(isBlocked(xianMapa, ondeEsta(f, t).pos), `${f.id} em ${t}s`).toBe(false)
+      }
+    }
+  })
+})
