@@ -636,14 +636,14 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.さかな` peixe | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/daiki_menu, kyoto/fumiko_asagohan, kyoto/fumiko_gostos | — | ouve e diz |
 | `ja.lex.ごはん` arroz | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/fumiko_asagohan +2 | — | ouve e diz |
 | `ja.lex.わさび` wasabi | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/fumiko_gostos | — | ouve e diz |
-| `ja.lex.朝ご飯` café da manhã | A1 | jogo-kyoto · conversa livre · objetos da Fumiko e do Kōsei | — | kyoto/fumiko_asagohan | — | ouve e diz |
+| `ja.lex.朝ご飯` café da manhã | A1 | jogo-kyoto · conversa livre · objetos da Fumiko e do Kōsei | — | kyoto/fumiko_asagohan, kyoto/kosei_agenda | — | ouve e diz |
 | `ja.lex.まちや` casa antiga de madeira | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | — | — | falta |
 | `ja.lex.部屋` quarto | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | kyoto/kazuo_heya | — | ouve e diz |
 | `ja.lex.つくえ` escrivaninha | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | kyoto/kazuo_heya | — | ouve e diz |
 | `ja.lex.トイレ` banheiro | A1 | jogo-kyoto · conversa livre · objetos do Kazuo-san | — | kyoto/kazuo_heya | — | ouve e diz |
 | `ja.lex.掲示板` quadro de avisos | A1 | jogo-kyoto · conversa livre · objetos do Kōsei | — | — | — | falta |
 | `ja.lex.そうじ` limpeza | A1 | jogo-kyoto · conversa livre · objetos do Kōsei | — | kyoto/haruto_oficina, kyoto/kosei_agenda, kyoto/kosei_quadro +3 | — | só ouve |
-| `ja.lex.予定` escala da limpeza | A1 | jogo-kyoto · conversa livre · objetos do Kōsei | — | kyoto/kosei_quadro, kyoto/mika_plano, kyoto/mika_volta +1 | — | ouve e diz |
+| `ja.lex.予定` plano, programação | A1 | jogo-kyoto · conversa livre · objetos do Kōsei | — | kyoto/kosei_quadro, kyoto/mika_plano, kyoto/mika_volta +1 | — | ouve e diz |
 
 ## zh · versão zh-2026.12.1 · cidade: xian
 

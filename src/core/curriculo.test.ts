@@ -233,7 +233,7 @@ describe('japonês na conversa livre de Kyoto (#476)', () => {
     expect(itemCurriculo('ja.lex.かんな')?.fontes[0].fonte).toBe('jogo-kyoto')
   })
   it('kanji comum de 2+ caracteres tem forma kana e romanização que casam kanji, hiragana e romaji', () => {
-    expect(itemCurriculo('ja.lex.朝ご飯')?.formas).toEqual(['朝ご飯', 'あさごはん'])
+    expect(itemCurriculo('ja.lex.朝ご飯')?.formas).toEqual(['朝ご飯', 'あさごはん', '朝ごはん'])
     expect(itemCurriculo('ja.lex.部屋')?.formas).toEqual(['部屋', 'へや'])
     expect(itemCurriculo('ja.lex.掲示板')?.formas).toEqual(['掲示板', 'けいじばん'])
     expect(itemCurriculo('ja.lex.そうじ')?.formas).toEqual(['そうじ', '掃除'])
@@ -248,6 +248,25 @@ describe('japonês na conversa livre de Kyoto (#476)', () => {
     const ids = new Set(CURRICULOS.ja.itens.map(i => i.id))
     const citados = [...PERCURSO_JA.unidades.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(FICHAS_KYOTO).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
     expect(citados.filter(id => !ids.has(id))).toEqual([])
+  })
+  // #492 (revisão adversarial): as lições escrevem 魚 (Fumiko, lição 5), 朝ごはん (Kōsei, lição 9), ご飯, 机 e 町家.
+  // Antes, o jogador que copiava a grafia da fala ("魚が好きです") não gerava evidência do alvo ja.lex.さかな.
+  it('#492: kana ganha o kanji das lições e todas as grafias casam (inclusive kanji de 1 caractere)', () => {
+    for (const [t, id] of [['魚が好きです', 'ja.lex.さかな'], ['ご飯を食べます', 'ja.lex.ごはん'], ['7時から朝ごはんです', 'ja.lex.朝ご飯'],
+      ['机があります', 'ja.lex.つくえ'], ['町家です', 'ja.lex.まちや'], ['soji', 'ja.lex.そうじ'], ['sōji', 'ja.lex.そうじ']] as [string, string][]) {
+      expect(acharItens('ja', CURRICULOS.ja.itens, t), t).toContain(id)
+    }
+    expect(itemCurriculo('ja.lex.予定')?.pt).toBe('plano, programação')
+  })
+  it('#492: forma de 1 kanji num item de várias formas não quebra os itens de forma única nem casa em romaji', () => {
+    expect(acharItens('ja', CURRICULOS.ja.itens, '木です')).toContain('ja.lex.木')
+    expect(acharItens('ja', CURRICULOS.ja.itens, 'sakana')).toContain('ja.lex.さかな')
+    // romaji nunca vira kanji: "tsukue" casa pela romanização, não pelo 机
+    expect(acharItens('ja', CURRICULOS.ja.itens, 'tsukue')).toContain('ja.lex.つくえ')
+    for (const frase of ['こんにちは', 'ありがとう', 'いいえ', 'わかりません', 'さようなら', 'だんごをください', 'これは何ですか', 'おちゃください', 'はい']) {
+      const novos = acharItens('ja', CURRICULOS.ja.itens, frase).filter(id => ['さかな', 'ごはん', 'わさび', '朝ご飯', 'まちや', '部屋', 'つくえ', 'トイレ', '掲示板', 'そうじ', '予定'].some(l => id === `ja.lex.${l}`))
+      expect(novos, frase).toEqual([])
+    }
   })
   it('todo objeto à vista de Fumiko, Kazuo-san e Kōsei tem item ja.lex.* com a forma do objeto', () => {
     for (const f of ['fumiko', 'kazuo', 'kosei'].map(id => FICHAS_KYOTO[id])) for (const o of f.objetos) {
