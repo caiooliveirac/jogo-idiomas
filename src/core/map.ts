@@ -3,6 +3,7 @@ import { furnishings } from './ambiente.ts'
 import { buildingSolids, type Side, type Solid } from './entrada.ts'
 import { escala } from './escala.ts'
 import type { InteriorDef } from './interiores.ts'
+import type { AmbienteLuz } from './luz.ts'
 import type { ConteudoMultidao } from './multidao.ts'
 import type { Vec } from './types.ts'
 
@@ -51,7 +52,30 @@ export interface MapData {
   /** Ruas nomeadas da cidade (nome real, eixo de/até, largura em m): contam na meta de ruas (core/metas.ts). */
   ruas?: { nome: string; de: Vec; ate: Vec; largura: number }[]
   /** Céu, luz e chão próprios da cidade (meta de ambiente). Sem isto, a cidade usa o ambiente padrão de render/ambiente.ts. */
-  ambiente?: { ceu?: Record<string, number | string>; luz?: Record<string, number | string>; chao?: string }
+  ambiente?: AmbienteMapa
+}
+
+/** Céu físico (Sky do three.js, também usado no reflexo/IBL) e fundo da cidade. Omitido = padrão. */
+export interface AmbienteCeu {
+  turbidity?: number
+  rayleigh?: number
+  mieCoefficient?: number
+  mieDirectionalG?: number
+  /** Cor de fundo atrás do céu de dia e de noite (hex). */
+  fundoDia?: string
+  fundoNoite?: string
+  /** Base de `scene.environmentIntensity` (luz que vem do céu refletido). */
+  intensidadeAmbiente?: number
+}
+
+export type { AmbienteLuz }
+
+/** Ambiente próprio da cidade: céu, luz (core/luz.ts) e textura do chão em public/texturas/. */
+export interface AmbienteMapa {
+  ceu?: AmbienteCeu
+  luz?: AmbienteLuz
+  /** Arquivo em public/texturas/ (ex.: 'chao_freiburg.jpg'); sem isto, o chão padrão. */
+  chao?: string
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
