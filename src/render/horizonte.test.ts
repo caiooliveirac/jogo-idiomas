@@ -1,7 +1,9 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
-import { montarHorizonte, ocupado, perfilCrista } from './horizonte.ts'
+import { kyotoMapa } from '../content/kyoto-mapa.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { montarHorizonte, ocupado, PALETA_HORIZONTE, perfilCrista } from './horizonte.ts'
 
 describe('horizonte de Freiburg', () => {
   const rua = new THREE.Group()
@@ -55,5 +57,43 @@ describe('horizonte de Freiburg', () => {
     const noite = (crista.material as THREE.MeshBasicMaterial).color.getHSL({ h: 0, s: 0, l: 0 }).l
     expect(noite).toBeLessThan(dia * 0.6)
     expect((estrelas.material as THREE.PointsMaterial).opacity).toBeGreaterThan(0.8)
+  })
+})
+
+describe('horizonte fora da Europa', () => {
+  const corCampo = (rua: THREE.Object3D) => ((rua.getObjectByName('campo') as THREE.Mesh).material as THREE.MeshLambertMaterial).color.getHexString()
+  const corCrista = (rua: THREE.Object3D) => ((rua.getObjectByName('crista-0') as THREE.Mesh).material as THREE.MeshBasicMaterial).color.getHexString()
+
+  it('estilo egito (Cairo) não recebe o casario europeu de fundo; Freiburg, Strasbourg (sem estilo) continuam recebendo', () => {
+    const cairo = new THREE.Group()
+    montarHorizonte({ ...freiburgMapa, estilo: 'egito' }, cairo, false)
+    expect(cairo.getObjectByName('casario-de-fundo')).toBeUndefined()
+    expect(cairo.getObjectByName('telhados-ao-longe')).toBeUndefined()
+    expect(cairo.getObjectByName('campo')).toBeTruthy()
+    for (const m of [freiburgMapa, strasbourgMapa, { ...freiburgMapa, estilo: 'europa' as const }]) {
+      const rua = new THREE.Group()
+      montarHorizonte(m, rua)
+      expect(rua.getObjectByName('casario-de-fundo')).toBeTruthy()
+    }
+    const kyoto = new THREE.Group()
+    montarHorizonte(kyotoMapa, kyoto, false)
+    expect(kyoto.getObjectByName('casario-de-fundo')).toBeUndefined()
+  })
+
+  it('Cairo: campo e morros em areia/ocre; Freiburg, Strasbourg e Kyoto mantêm o verde de sempre', () => {
+    const cairo = new THREE.Group(), freiburg = new THREE.Group(), kyoto = new THREE.Group(), stras = new THREE.Group()
+    const hc = montarHorizonte({ ...freiburgMapa, estilo: 'egito' }, cairo, false)
+    const hf = montarHorizonte(freiburgMapa, freiburg)
+    const hk = montarHorizonte(kyotoMapa, kyoto, false)
+    const hs = montarHorizonte(strasbourgMapa, stras, false)
+    for (const h of [hc, hf, hk, hs]) h.aplicar('#d8e4ee', 0)
+    expect(corCampo(cairo)).toBe(new THREE.Color(PALETA_HORIZONTE.egito.campo).getHexString())
+    for (const rua of [freiburg, kyoto, stras]) expect(corCampo(rua)).toBe('7d8a5c')
+    // areia: vermelho acima do verde acima do azul; o verde de Freiburg não
+    const areia = new THREE.Color('#' + corCrista(cairo)), verde = new THREE.Color('#' + corCrista(freiburg))
+    expect(areia.r).toBeGreaterThan(areia.g)
+    expect(areia.g).toBeGreaterThan(areia.b)
+    expect(verde.g).toBeGreaterThan(verde.r)
+    expect(corCrista(kyoto)).toBe(corCrista(freiburg))
   })
 })
