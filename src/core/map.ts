@@ -44,6 +44,10 @@ export interface MapData {
   interiors?: InteriorDef[]
   /** Volumes sólidos extras para colisão pedestre (reaproveitados pelos interiores). */
   extraSolids?: Solid[]
+  /** Ruas nomeadas da cidade (nome real, eixo de/até, largura em m): contam na meta de ruas (core/metas.ts). */
+  ruas?: { nome: string; de: Vec; ate: Vec; largura: number }[]
+  /** Céu, luz e chão próprios da cidade (meta de ambiente). Sem isto, a cidade usa o ambiente padrão de render/ambiente.ts. */
+  ambiente?: { ceu?: Record<string, number | string>; luz?: Record<string, number | string>; chao?: string }
 }
 
 export const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
