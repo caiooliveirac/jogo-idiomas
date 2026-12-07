@@ -1,0 +1,7 @@
+origin/main incorporada: 1bc9e5e1d08ffd23a587d7e0157f83a07b9fb8c4
+merge-base --is-ancestor origin/main HEAD: 0
+ Test Files  140 passed (140)
+      Tests  2247 passed (2247)
+npm run check: exit 0
+[32m✓ built in 200ms[39m
+npm run build: exit 0
