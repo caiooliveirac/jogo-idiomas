@@ -83,6 +83,7 @@ const capitulo = (n: Level): Dialog => ({
     lines: [
       { who: 'sommer', de: p(n, 'Ich habe eine Uhr. Sie ist kaputt.', 'Heute habe ich eine kaputte Uhr. Helfen Sie mir?', 'Heute ist eine alte Uhr gekommen, sie steht still. Helfen Sie mir?'), pt: 'Hoje chegou um relógio parado. Me ajuda?' },
       { who: 'sommer', de: p(n, 'Was machen wir zuerst?', 'Was machen wir zuerst?', 'Was ist der erste Schritt?'), pt: 'O que fazemos primeiro?' },
+      { who: 'sommer', if: 'rev:nagel', de: p(n, 'Ohne Nagel, wie Haruto!', 'Heute ohne Nagel, wie bei Haruto!', 'Heute arbeiten wir ohne Nagel, wie Haruto in Kyoto.'), pt: 'Hoje sem prego, como o Haruto!' },
     ],
     choices: [
       { de: p(n, 'Wir werfen sie weg!', 'Wir werfen sie weg!', 'Die werfen wir weg, oder?'), pt: 'Jogamos fora!', ok: false,

@@ -54,6 +54,7 @@ export const rpg: RpgCatalog = {
     { id: 'mein-schiffle', name: 'Mein eigenes Schiffle', pt: 'o seu próprio barquinho, feito na oficina da Sommer', kind: 'lembranca' },
     { id: 'kaffee', name: 'Kaffee vom Fahrrad', pt: 'café da bicicleta do Nico', kind: 'comida' },
     { id: 'birne', name: 'Birne', pt: 'pera', kind: 'comida' },
+    { id: 'karte-haruto', name: 'Meishi · Haruto', pt: 'cartão de visita do Haruto, carpinteiro de Kyoto', kind: 'bilhete' },
     { id: 'apfel', name: 'Apfel', pt: 'maçã', kind: 'comida' },
     { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
     { id: 'medalha-barco-salvo', name: 'Medaille · Das gerettete Boot', pt: 'medalha: o barquinho salvo do Bächle', kind: 'lembranca' },
@@ -84,6 +85,8 @@ export const rpg: RpgCatalog = {
     { id: 'medalha-stempelkarte', name: 'Medaille · Volle Karte', pt: 'medalha: o cartão de carimbos da padaria cheio', kind: 'lembranca' },
     { id: 'medalha-gemerkt', name: 'Medaille · Gut zugehört', pt: 'medalha: você lembrou do que um morador gosta', kind: 'lembranca' },
     { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
+    { id: 'mapa-praca', name: 'Platzkarte Münsterplatz', pt: 'mapa comentado da Münsterplatz', kind: 'ferramenta' },
+    { id: 'roteiro-camille', name: 'Plan de Camille', pt: 'roteiro anotado de Strasbourg da Camille', kind: 'ferramenta' },
   ],
   // Medalhas de surpresa (vault specs/elos-e-conquistas.md): nunca anunciadas antes; a condição é o que o herói fez.
   medalhas: [

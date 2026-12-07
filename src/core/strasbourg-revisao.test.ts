@@ -4,12 +4,16 @@ import { describe, expect, it } from 'vitest'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { capituloAtual, choose, glossAgora, newGame, openDialogNode, sayFree, step, useGloss, visibleChoices, walkTo } from './game.ts'
+import { TALK_RADIUS, capituloAtual, choose, glossAgora, newGame, openDialogNode, sayFree, step, useGloss, visibleChoices, walkTo } from './game.ts'
 import { pontosDemonstrados, pontosDoElo } from './elos.ts'
 import { duplicadas, lacunas, lerFreq, lerLemas, mapa, palavras, type Base } from './lexico.ts'
 import { revSemPalavra } from './rev.ts'
-import { distToPath, isBlocked, walkingRoute } from './map.ts'
-import { LEVELS, type CityContent } from './types.ts'
+import { dist, distToPath, isBlocked, walkingRoute } from './map.ts'
+import { DISCOVERIES } from '../content/descobertas/index.ts'
+import { ORDERS } from '../content/encomendas/index.ts'
+import { discoveryPointPosition, discoveryTargetPosition } from './descobertas.ts'
+import { orderPointPosition } from './encomendas.ts'
+import { LEVELS, type CityContent, type Vec } from './types.ts'
 import { DAY_MS, emptyVocabStore, saveWord, vocabKey } from './vocab.ts'
 import { noteHeard } from './lexicon.ts'
 import { tokenizeVocabText } from '../ui/vocab.ts'
@@ -214,5 +218,86 @@ describe.each(['lucie', 'bastien', 'horloge-plaque'])('geometria: %s', id => {
     for (let i = 0; i < 3600 && !g.state.node; i++) step(g, 1 / 30)
     expect(g.state.talking).toBe(id)
     expect(g.state.phase).toBe('dialogo')
+  })
+})
+
+// #242: moradores e placa da praça não podem abrir diálogo no meio de uma caminhada guiada.
+describe('convivência da praça com caminhadas guiadas (#242)', () => {
+  const praca = ['lucie', 'bastien', 'horloge-plaque'].map(id => ({ id, at: (strasbourg.npcs.find(n => n.id === id) ?? strasbourg.spots!.find(s => s.id === id))!.at }))
+  const camille = DISCOVERIES.find(d => d.id === 'camille-orientacao-gare')!
+  const camillePts = [discoveryPointPosition(camille.sourcePoint, strasbourg, strasbourgMapa), ...camille.targets.map(t => discoveryTargetPosition(t, strasbourgMapa))]
+  const walkable = (base: Vec): Vec => {
+    if (!isBlocked(strasbourgMapa, base)) return { ...base }
+    for (let r = 1; r <= 8; r++) for (let i = 0; i < 8; i++) {
+      const p = { x: Math.round(base.x + Math.cos(i * Math.PI / 4) * r), z: Math.round(base.z + Math.sin(i * Math.PI / 4) * r) }
+      if (!isBlocked(strasbourgMapa, p)) return p
+    }
+    return { ...strasbourgMapa.anchors.start }
+  }
+  // Mesmos pontos do fixture francês de src/ui/descobertas.test.ts.
+  const fixturePts = [{ x: 2, z: 2 }, { x: 6, z: -2 }, { x: -6, z: 2 }, { x: 0, z: 6 }].map(walkable)
+
+  it('Lucie, Bastien e a placa ficam a mais de TALK_RADIUS + 1 dos pontos e fora das rotas', () => {
+    expect(fixturePts).toEqual([{ x: 2, z: 2 }, { x: 7, z: -1 }, { x: -6, z: 2 }, { x: 0, z: 6 }])
+    const orderPts = ORDERS.flatMap(o => [o.cluePoint, o.counterPoint, o.returnPoint]).filter(p => p?.cityId === 'strasbourg').map(p => orderPointPosition(p!, strasbourg, strasbourgMapa))
+    for (const { id, at } of praca) {
+      expect(isBlocked(strasbourgMapa, at), id).toBe(false)
+      expect(distToPath(at, strasbourgMapa.water), id).toBeGreaterThan(1)
+      for (const p of [...camillePts, ...fixturePts, ...orderPts]) expect(dist(at, p), `${id} × ${p.x},${p.z}`).toBeGreaterThan(TALK_RADIUS + 1)
+      for (const other of [...strasbourg.npcs, ...strasbourg.spots!].filter(o => o.id !== id)) expect(dist(at, other.at), `${id} × ${other.id}`).toBeGreaterThan(TALK_RADIUS + 1)
+      // Rotas pedestres entre todos os pares de pontos não passam ao alcance de conversa.
+      for (const pts of [camillePts, fixturePts]) for (const a of pts) for (const b of pts) if (a !== b) {
+        const route = walkingRoute(strasbourgMapa, a, b)
+        expect(route.at(-1)).toEqual(b)
+        expect(distToPath(at, [a, ...route]), `${id}: ${a.x},${a.z} → ${b.x},${b.z}`).toBeGreaterThan(TALK_RADIUS)
+      }
+    }
+  })
+
+  it.each(LEVELS)('caminhada guiada pela descoberta da Camille e pelo fixture não abre diálogo (%s)', level => {
+    for (const pts of [camillePts, fixturePts]) {
+      const g = newGame(strasbourg, strasbourgMapa, level, { now: 1000 }, rpg)
+      for (const dest of [...pts, pts[0]]) {
+        walkTo(g, dest)
+        let steps = 0
+        for (; steps < 4000 && g.state.target; steps++) {
+          step(g, 0.05)
+          expect(g.state.phase, `${dest.x},${dest.z}`).toBe('explorar')
+          expect(g.state.node).toBeNull()
+        }
+        expect(steps).toBeLessThan(4000)
+        expect(dist(g.state.player, dest)).toBeLessThan(0.2)
+      }
+    }
+  })
+
+  it('rota com vários waypoints passando ao lado do Bastien não abre diálogo; só o destino final conta', () => {
+    const bastien = praca.find(p => p.id === 'bastien')!.at
+    const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000 }, rpg)
+    const start = { x: bastien.x - 4, z: bastien.z + 3 }
+    const nearWaypoint = { x: bastien.x, z: bastien.z + 1.2 }
+    const after = { x: bastien.x + 4, z: bastien.z + 3 }
+    const far = { x: 2, z: 2 }
+    for (const p of [start, nearWaypoint, after, far]) expect(isBlocked(strasbourgMapa, p)).toBe(false)
+    expect(dist(nearWaypoint, bastien)).toBeLessThan(TALK_RADIUS)
+    expect(dist(far, bastien)).toBeGreaterThan(TALK_RADIUS + 1)
+    g.state.player = { ...start }
+    g.state.target = { ...nearWaypoint }
+    g.state.route = [{ ...after }, { ...far }]
+    let passed = false
+    for (let i = 0; i < 4000 && g.state.target; i++) {
+      step(g, 0.05)
+      if (dist(g.state.player, bastien) < TALK_RADIUS) passed = true
+      expect(g.state.phase).toBe('explorar')
+      expect(g.state.talking ?? null).toBeNull()
+    }
+    expect(passed).toBe(true)
+    expect(dist(g.state.player, far)).toBeLessThan(0.2)
+
+    // Controle: indo até o Bastien (destino final perto dele), a conversa abre ao chegar.
+    walkTo(g, bastien)
+    for (let i = 0; i < 4000 && !g.state.node; i++) step(g, 0.05)
+    expect(g.state.talking).toBe('bastien')
+    expect(g.state.node).toBeTruthy()
   })
 })
