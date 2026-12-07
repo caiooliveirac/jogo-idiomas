@@ -1236,7 +1236,7 @@ export function createView(
       if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
 
       if (entry) {
-        entry.scene.update({ t: s.t, hugWork: s.hugWork, player: s.player, phase: s.phase, talking: s.talking }, dt)
+        entry.scene.update({ t: s.t, hugWork: s.hugWork, player: s.player, phase: s.phase, talking: s.talking, conversaCom: s.conversaCom ?? null }, dt)
         renderer.render(scene, entry.rig.camera)
         return
       }
