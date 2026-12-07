@@ -787,13 +787,13 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.lex.感冒药` remédio para resfriado | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | — | — | falta |
 | `zh.lex.体温计` termômetro | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | — | — | falta |
 
-## arz · versão arz-2026.12.1 · cidade: cairo
+## arz · versão arz-2026.12.2 · cidade: cairo
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
 | `kallimni-bishweesh` | 35 | 18 | 6 | 10 | 1 |
 | `actfl-2024` | 3 | 0 | 0 | 0 | 3 |
-| `jogo-cairo` | 1 | 1 | 0 | 0 | 0 |
+| `jogo-cairo` | 12 | 8 | 4 | 0 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -828,7 +828,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.licao.kallimni-bishweesh-10-01` kallimni-bishweesh · Módulo 10 · tópico 1 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-10-02` kallimni-bishweesh · Módulo 10 · tópico 2 | A1 | 1 | 0 | cairo/morador:sayyid |
 | `arz.licao.actfl-2024-17` actfl-2024 · Speaking · Intermediate Low (p. 17) | A2 | 1 | 0 | — |
-| `arz.licao.jogo-cairo-00` jogo-cairo · mercado (planejado) | A2 | 1 | 1 | — |
+| `arz.licao.jogo-cairo-00` jogo-cairo · mercado (planejado) | A2 | 12 | 12 | — |
 | `arz.licao.actfl-2024-00` actfl-2024 · Listening · Novice/Intermediate | A1 | 2 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
@@ -872,6 +872,17 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.can.negociar-no-khan` Pechinchar com bom humor no Khan el-Khalili | A2 | jogo-cairo · mercado (planejado) | ACTFL Intermediate Low Speaking* | cairo/nadia_souk_hisab | — | ouve e diz |
 | `arz.hab.escuta-sem-legenda` Entender fala egípcia natural sem legenda nem transliteração (táxi, balcão, vizinho) | A1 | actfl-2024 · Listening · Novice/Intermediate | — | — | — | sem forma · fora do chat |
 | `arz.hab.entrevista-oral` Fazer uma entrevista oral cronometrada no formato OPI (aquecimento, sondagem, fechamento) | A2 | actfl-2024 · Speaking | ACTFL Novice High → Intermediate Low OPI | — | — | sem forma · fora do chat |
+| `arz.lex.شنطة` bolsa | A1 | jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma | — | cairo/karim_raqam, cairo/salma_shanta, cairo/salma_shanta_kitab | — | só ouve |
+| `arz.lex.كتاب` livro | A1 | jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma | — | cairo/salma_shanta, cairo/salma_shanta_kitab | — | ouve e diz |
+| `arz.lex.كراسة` caderno | A1 | jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma | — | cairo/salma_shanta, cairo/salma_shanta_kitab | — | ouve e diz |
+| `arz.lex.دكة` banco (de madeira, na rua) | A1 | jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma | — | cairo/salma_shanta | — | só ouve |
+| `arz.lex.موز` bananas | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab, cairo/salma_shanta | — | ouve e diz |
+| `arz.lex.بلح` tâmaras | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab | — | ouve e diz |
+| `arz.lex.كيلو` quilo | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab | — | ouve e diz |
+| `arz.lex.جنيه` libra egípcia | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/lexicon, cairo/nadia_souk_hisab | — | só ouve |
+| `arz.lex.تليفون` celular | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/nadia_souk | — | ouve e diz |
+| `arz.lex.ساعة` relógio, hora | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam, cairo/karim_raqam_waqt | — | ouve e diz |
+| `arz.lex.سبيل` sabil (fonte pública de água) | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam | — | só ouve |
 
 ## ar · versão ar-2026.12.1 · cidade: cairo
 
