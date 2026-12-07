@@ -1,0 +1,14 @@
+Estado no início da sessão (npm run metas -- cairo), antes do lote #575:
+
+Cairo · Shari' al-Muizz (cairo): 2/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  · ruas nomeadas                                         0 / 3   <-- eixo deste lote
+  · área caminhável (m²)                               8832 / 15000
+  · fachadas figurantes (casario com o kit da cidade)      0 / 24
+  · moradores com corpo do elenco                         6 / 10
+  ✓ moradores na conversa livre                           6 / 6
+  · missões (fios do caderno)                              0 / 8
+  · prédios realistas (modelo próprio)                     0 / 8  (motor visual)
+  · variações do kit de casario                            0 / 12 (motor visual)
+  · enfeites e barracas modelados                          0 / 8  (motor visual)
+  · interiores visitáveis                                  1 / 3  (motor visual)
