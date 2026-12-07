@@ -22,9 +22,9 @@ function walkVia(g: ReturnType<typeof newGame>, points: { x: number; z: number }
   }
 }
 
-const rotaAoi = (at: { x: number; z: number }) => [{ x: -12, z: -1 }, { x: -6.5, z: -2 }, at]
-const rotaSoraDeInicio = (at: { x: number; z: number }) => [{ x: -12, z: -1 }, { x: 0, z: -4 }, { x: 11.5, z: -1.5 }, at]
-const rotaSoraDeAoi = (at: { x: number; z: number }) => [{ x: -6.5, z: -2 }, { x: 0, z: 2.5 }, { x: 11.5, z: 0 }, at]
+const rotaAoi = (at: { x: number; z: number }) => [{ x: -18, z: 1 }, { x: -6, z: 1.5 }, at]
+const rotaSoraDeInicio = (at: { x: number; z: number }) => [{ x: -18, z: 1 }, { x: -6, z: 1.5 }, { x: 0, z: 4.5 }, { x: 11.5, z: 1 }, at]
+const rotaSoraDeAoi = (at: { x: number; z: number }) => [{ x: -6.5, z: -2 }, { x: 0, z: 4.5 }, { x: 11.5, z: 1 }, at]
 
 describe('Kyoto: lições 11 e 12 do Irodori Starter A1', () => {
   const licoes = licoesDe(CURRICULOS.ja)
@@ -110,10 +110,10 @@ describe('Kyoto: lições 11 e 12 do Irodori Starter A1', () => {
     expect(isBlocked(kyotoMap, aoi.at)).toBe(false)
     expect(isBlocked(kyotoMap, sora.at)).toBe(false)
 
-    const antigos = kyoto.npcs.filter(n => ['haruto', 'tanaka', 'mei'].includes(n.id))
+    const outros = kyoto.npcs.filter(n => n.id !== 'aoi' && n.id !== 'sora')
     for (const novo of [aoi, sora]) {
-      for (const antigo of antigos) {
-        expect(dist(novo.at, antigo.at), `${novo.id} vs ${antigo.id}`).toBeGreaterThan(4)
+      for (const outro of outros) {
+        expect(dist(novo.at, outro.at), `${novo.id} vs ${outro.id}`).toBeGreaterThan(4)
       }
     }
 

@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs kyoto --eixo ambiente --minimo 3
+
+Kyoto · rua do templo · céu, luz e chão próprios: 3 / 3 ✓ bateu, pare aqui
+exit=0

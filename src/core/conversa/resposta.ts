@@ -26,6 +26,12 @@ export function lerResposta(texto: string): RespostaNpc | null {
       const f = fala(e)
       return f ? { ...f, nota: str((e as Record<string, unknown>).nota, 600) } : null
     }).filter((e): e is Fala & { nota: string } => e !== null),
+    correcao: (Array.isArray(o.correcao) ? o.correcao : []).slice(0, 2).map(x => {
+      const c = x as Record<string, unknown>
+      const natural = fala(c?.natural)
+      const tipo = ['gramatica', 'vocabulario', 'escrita', 'registro', 'sentido'].includes(c?.tipo as string) ? c.tipo as RespostaNpc['correcao'][number]['tipo'] : 'gramatica'
+      return natural ? { disse: str(c.disse, 200), natural, porque: str(c.porque, 300), tipo } : null
+    }).filter((c): c is RespostaNpc['correcao'][number] => c !== null),
     sugestoes: falas(o.sugestoes, 3),
     lembrar: (Array.isArray(o.lembrar) ? o.lembrar : []).slice(0, 3).map(x => {
       const l = x as Record<string, unknown>

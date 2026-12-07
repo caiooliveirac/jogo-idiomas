@@ -1,0 +1,28 @@
+# Diff contra base 4dd1a01e56e5f10c9cea99797ce2b1d0a9e7ea17 nos arquivos protegidos + scripts/turista.mjs
+(vazio = 0 alterações)
+
+# Diff total contra base 4dd1a01e56e5f10c9cea99797ce2b1d0a9e7ea17 (sem evidências de issue-345):
+ docs/curriculo/matriz.md                        | 236 ++++++++--------
+ docs/evidencias/issue-352/check.txt             |   4 +
+ docs/evidencias/issue-352/consequencias.txt     |  19 ++
+ docs/evidencias/issue-352/curriculo-l05-l07.txt |  24 ++
+ docs/evidencias/issue-352/intocados.txt         |   1 +
+ docs/evidencias/issue-352/lexico.txt            |   1 +
+ docs/evidencias/issue-352/metas.txt             |   4 +
+ docs/evidencias/issue-352/vitest-aceite.txt     |   2 +
+ docs/evidencias/issue-362/build.txt             |  40 +++
+ docs/evidencias/issue-362/check.txt             | 192 +++++++++++++
+ docs/evidencias/issue-362/consequencias.txt     |  27 ++
+ docs/evidencias/issue-362/curriculo-checar.txt  |   5 +
+ docs/evidencias/issue-362/curriculo.txt         |  28 ++
+ docs/evidencias/issue-362/distancias.txt        |  12 +
+ docs/evidencias/issue-362/intocados.txt         |  25 ++
+ docs/evidencias/issue-362/lexico.txt            |   5 +
+ docs/evidencias/issue-362/metas.txt             |   8 +
+ docs/evidencias/issue-362/vitest-aceite.txt     |  12 +
+ src/content/elenco.ts                           |  61 ++++
+ src/content/kyoto-licoes/index.ts               |   4 +
+ src/content/kyoto-licoes/licao-05.ts            | 352 +++++++++++++++++++++++
+ src/content/kyoto-licoes/licao-07.ts            | 354 ++++++++++++++++++++++++
+ src/core/kyoto-moradores-05-07.test.ts          | 348 +++++++++++++++++++++++
+ 23 files changed, 1646 insertions(+), 118 deletions(-)
