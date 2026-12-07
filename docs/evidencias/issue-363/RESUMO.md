@@ -1,5 +1,10 @@
 # Xi'an · Beiyuanmen: área caminhável de 7740 para 11868 m² (lote xian-area-11740)
 
+## Esta rodada (nova conferência após a base avançar)
+- A publicação anterior falhou porque a `main` andou de `a1f904c` para `e5c44e6` (#368 Strasbourg, #380 Kyoto e, antes, #370/#376 de Xi'an). Causa corrigida: mesclei `origin/main` (`e5c44e6`) na branch.
+- Único conflito: `src/core/xian-mapa.test.ts`. A `main` (#376) passou a ter casas-loja próprias de Xi'an (`kitCasas`, 6 variações) e tirou a exigência `kit = 0`; mantive as asserções do lote 11740 (área ≥ 11740 e < 15000, bounds exatos) e removi `kit = 0`, pois o eixo kit agora é do motor visual.
+- `src/content/xian-mapa.ts` mesclou sem conflito: as 59 caixas novas a oeste continuam lá e agora usam o kit da cidade → fachadas figurantes 117/24 nas metas.
+
 ## O que mudou e por quê
 - `src/content/xian-mapa.ts`: `bounds.minX` de −32 para **−80** → `{ minX: -80, maxX: 58, minZ: -40, maxZ: 46 }` = 138 × 86 = **11868 m²** (≥ 11740, < 15000; o próximo item da fila passa a ser `xian-area-15000`).
 - Novo bloco `QUARTEIROES_OESTE` com **59 caixas** (55 `loja-xian`, 2 `paifang`, 2 `quiosque`), anexado **depois** de `...QUARTEIROES_NOVOS`. As 69 caixas anteriores ficam idênticas e na mesma ordem (128 caixas no total).
@@ -18,9 +23,9 @@
 
 ## Como testei
 - `npm run metas -- xian --eixo area --minimo 11740` → `11868 / 11740 ✓ bateu, pare aqui`, sai 0 (`docs/evidencias/issue-363/metas-area-11740.txt`).
-- `npm run metas -- xian` → área 11868 / 15000; kit 0, fachadas 0, ruas 0, ambiente 0 inalterados; próximo `xian-area-15000` (`docs/evidencias/issue-363/metas-xian.txt`).
+- `npm run metas -- xian` → área 11868 / 15000; depois da mesclagem: fachadas 117/24, kit 6/12, moradores 5/10 (vindos da main), ruas 0, ambiente 0; próximo `xian-area-15000` (`docs/evidencias/issue-363/metas-xian.txt`).
 - `npx vitest run src/core/xian-mapa.test.ts src/render/china.test.ts src/core/multidao.test.ts src/render/scene-interiores.test.ts` → 36 testes verdes.
-- `npm run check && npm run build` → verde (81 arquivos, 927 testes; peso, currículo, validar-entrega, escala ok; build ok) (`docs/evidencias/issue-363/check.txt`).
+- `npm run check && npm run build` → verde após a mesclagem com a main e5c44e6 (87 arquivos, 1014 testes; peso, currículo, validar-entrega, escala ok; build ok) (`docs/evidencias/issue-363/check.txt`).
 
 ## Para o Caio olhar (sem navegador do meu lado)
 Preview: `?cidade=xian`. Rota a pé (~5 min):
@@ -31,7 +36,7 @@ Preview: `?cidade=xian`. Rota a pé (~5 min):
 O que olhar: proporção das ruas (8 m) e travessas (4–5 m) contra o herói de 1,74 m; se o oeste não parece "grade repetida" demais; se a borda x −80 (casario do 大麦市街) fecha bem o mundo.
 
 ## Riscos e limitações
-- Greybox: o casario é `loja-xian` genérico; o kit chinês (`kitCasas`) ainda não existe — fica para os eixos kit/fachadas.
+- O casario novo usa as casas-loja do kit de Xi'an (#376) por herança da mesclagem; não conferi visualmente como as 6 variações se repetem nas ruas do oeste.
 - Nomes de rua são reais do bairro muçulmano, mas a disposição relativa é simplificada (o oeste foi montado em grade para caber no lote).
-- Sem moradores, multidão ou missões no oeste: ele está caminhável, mas vazio de gente até os próximos lotes.
+- Os moradores novos de #370 não foram postos no oeste; sem moradores, multidão ou missões lá: ele está caminhável, mas vazio de gente até os próximos lotes.
 - Não há `gh` no ambiente: não pude conferir PRs abertos de Xi'an; a branch deriva da main com o lote #351 já mergeado.
