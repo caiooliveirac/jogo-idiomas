@@ -1598,6 +1598,8 @@ function raceStep(g: Game, dt: number) {
 /** No roteiro do robô, revisitas de storylets já concluídos não substituem o próximo objetivo.
  * Um capítulo novo de morador, por outro lado, volta a ser um objetivo legítimo. */
 const pendingNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
+  // Morador ainda não apareceu (ex.: Henri antes da carta, `if: 'pista:strassburg'`) não vira objetivo.
+  if (n.if && !has(g.state, n.if)) return false
   const hasStories = Boolean(g.city.storylets?.some(st => st.npcId === n.id || n.storyletIds?.includes(st.id)))
   if (n.capitulos?.length || !hasStories) {
     const cap = capituloAtual(g.state, n)
@@ -1609,6 +1611,16 @@ const pendingNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
   if (n.done && g.state.flags.includes(n.done)) return false
   const st = resolveNpcStorylet(g.state, g.city, n.id)
   return Boolean(st && !st.conditions?.repeatable)
+}
+
+/**
+ * Objetivo guiado das cidades sem `lostItem`: segue o enredo da main (capítulos → spots → estação).
+ * Moradores só de storylets (#21, sem capítulos, ex.: Camille e Théo) ficam abertos pelo quadro e pelo foco,
+ * mas não disputam a seta do começo (regra 1: escolha livre, nada empurrado).
+ */
+const guidedNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
+  const pureStorylet = !n.capitulos?.length && Boolean(g.city.storylets?.some(st => st.npcId === n.id || n.storyletIds?.includes(st.id)))
+  return !pureStorylet && pendingNpcObjective(g, n)
 }
 
 /** Onde está o que importa agora (seta de A1, câmera do robô, foco do quadro de escolhas). */
@@ -1631,7 +1643,7 @@ export function objectivePos(g: Game): Vec | null {
   }
   if (s.freeExplore) return null
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => pendingNpcObjective(g, n))?.at
+    return g.city.npcs.find(n => guidedNpcObjective(g, n))?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
@@ -1678,7 +1690,7 @@ export function hint(g: Game): string {
     return 'Explore livremente: escolha um morador em Missões ou consulte o Guia.'
   }
   if (!g.city.lostItem) {
-    const pendingNpc = g.city.npcs.some(n => pendingNpcObjective(g, n))
+    const pendingNpc = g.city.npcs.some(n => guidedNpcObjective(g, n))
     if (pendingNpc) return objetivo(g) ?? g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`
