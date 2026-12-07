@@ -52,8 +52,16 @@ describe("Xi'an: três moradores novos (#349)", () => {
           expect(xian.dialog[n][id], `${n} ${id}`).toBe(m.cenas[n][id])
           expect(m.cenas[n][id].curriculo?.length, `${n} ${id}`).toBeGreaterThan(0)
           expect(m.cenas[n][id].choices.some(c => c.ok && !c.info), `${n} ${id}`).toBe(true)
-          // toda errada reformula na boca do morador
-          for (const c of m.cenas[n][id].choices.filter(c => !c.ok)) expect(c.reply?.length, `${n} ${id} ${c.de}`).toBeGreaterThan(0)
+          // toda errada reformula na boca do morador com a forma certa (nunca só "errado"):
+          // a fala do reply tem de conter uma das formas que o jogador pode dizer na escolha certa
+          const no = m.cenas[n][id]
+          const certa = no.choices.find(c => c.ok && !c.info)
+          for (const c of no.choices.filter(c => !c.ok)) {
+            expect(c.reply?.length, `${n} ${id} ${c.de}`).toBeGreaterThan(0)
+            const boca = (c.reply ?? []).map(l => l.de).join(' ')
+            const formas = [...(certa?.producoes ?? []), ...(certa ? [certa.de] : [])]
+            expect(formas.some(f => boca.includes(f)), `${n} ${id} ${c.de} → ${boca}`).toBe(true)
+          }
         }
       }
     }
@@ -131,6 +139,11 @@ describe("Xi'an: três moradores novos (#349)", () => {
       旁边: 'pángbiān', 清真寺: 'qīngzhēnsì', 肉夹馍: 'ròujiāmó', 凉皮: 'liángpí', 皮影: 'píyǐng', 打包: 'dǎbāo',
       扫码: 'sǎo mǎ', 往前走: 'wǎng qián zǒu', 很冷: 'hěn lěng', 打鼓: 'dǎ gǔ', 不吃肉: 'bù chī ròu', 学生: 'xuésheng',
       做什么工作: 'zuò shénme gōngzuò', 喜欢: 'xǐhuan', 不客气: 'bú kèqi', 杨阿姨: 'yáng āyí', 老白: 'lǎo bái', 老周: 'lǎo zhōu',
+      // (#359) pontos sensíveis que faltavam: horas/números, nomes próprios, lugares e tempo
+      六点: 'liù diǎn', 老马: 'lǎo mǎ', 小云: 'xiǎo yún', 鼓楼: 'gǔlóu', 化觉巷: 'huàjuéxiàng', 西安: "xī'ān",
+      现在: 'xiànzài', 明天: 'míngtiān', 今天: 'jīntiān', 泡馍: 'pàomó', 手机: 'shǒujī', 谢谢: 'xièxie',
+      朋友: 'péngyou', 工作: 'gōngzuò', 后面: 'hòumian', 上面: 'shàngmian', 店里: 'diàn lǐ', 好吃: 'hǎochī',
+      什么: 'shénme', 去: 'qù',
     }
     let conferidas = 0
     for (const m of NOVOS) {

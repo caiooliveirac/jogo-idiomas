@@ -50,9 +50,9 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: diz o que faz e pede o caminho com 往前走; grava a flag que o Lǎo Zhōu lembra
-        de: por('我是学生。清真寺往前走吗？', '我是学生。请问，清真寺往前走吗？', '我是学生，来西安学中文。请问，清真寺往前走吗？'),
-        pt: por('«Wǒ shì xuésheng. Qīngzhēnsì wǎng qián zǒu ma?» Sou estudante. A mesquita é seguindo em frente?', 'Sou estudante. Por favor, a mesquita é seguindo em frente?', 'Sou estudante, vim a Xi\'an aprender chinês. Por favor, a mesquita é seguindo em frente?'),
-        ok: true, producoes: ['我是学生。', '清真寺往前走吗？', '清真寺在旁边吗？', '清真寺在哪儿？'],
+        de: por('我是学生。去清真寺往前走吗？', '我是学生。请问，去清真寺往前走吗？', '我是学生，来西安学中文。请问，去清真寺往前走吗？'),
+        pt: por('«Wǒ shì xuésheng. Qù qīngzhēnsì wǎng qián zǒu ma?» Sou estudante. Para ir à mesquita, é seguir em frente?', 'Sou estudante. Por favor, para ir à mesquita, é seguir em frente?', 'Sou estudante, vim a Xi\'an aprender chinês. Por favor, para ir à mesquita, é seguir em frente?'),
+        ok: true, producoes: ['我是学生。', '去清真寺往前走吗？', '清真寺在旁边吗？', '清真寺在哪儿？'],
         set: ['yangayi:piying'], reward: { xp: 10, friend: 'Yáng Āyí', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('yangayi', {
