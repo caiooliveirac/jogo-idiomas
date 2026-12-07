@@ -35,6 +35,13 @@ describe('integridade da base canônica (src/content/data/conhecimento.json)', (
     for (const intent of base.intents) {
       expect(ids.has(intent.intentId)).toBe(false)
       ids.add(intent.intentId)
+      if (intent.scope === 'interface') {
+        // Ajuda da interface: vale em qualquer cidade e nenhum morador a responde.
+        expect(intent.city).toBe('global')
+        expect(intent.owners).toEqual([])
+        expect(intent.topic).toBe('interface')
+        continue
+      }
       expect(base.cities[intent.city]).toBeDefined()
       expect(intent.owners.length).toBeGreaterThan(0)
 
@@ -44,7 +51,7 @@ describe('integridade da base canônica (src/content/data/conhecimento.json)', (
         expect(base.npcs[owner].knownIntents).toContain(intent.intentId)
       }
 
-      if (intent.referral.npcId) {
+      if (intent.referral?.npcId) {
         expect(base.npcs[intent.referral.npcId]).toBeDefined()
         expect(intent.owners).toContain(intent.referral.npcId)
       }
