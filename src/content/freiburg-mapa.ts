@@ -12,7 +12,7 @@ const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
 // e do Bächle ficaram do tamanho de gente. O teste de proporção (src/render/proporcao.test.ts) trava isso.
 export const freiburgMapa: MapData = {
   escala: 1.5,
-  bounds: { minX: -60, maxX: 57, minZ: -49.5, maxZ: 67.5 },
+  bounds: { minX: -60, maxX: 73.5, minZ: -49.5, maxZ: 67.5 },
   // Casario pintado (Tripo, conceito do vault arte/casas/): enche as casas comuns em fileira geminada
   kitCasas: ['casa1', 'casa2', 'casa3', 'casa4', 'casa5', 'casa6', 'casa7', 'casa8', 'casa9', 'casa10', 'casa11', 'casa12',
     'casa13', 'casa14', 'casa15', 'casa16', 'casa17', 'casa18'],
@@ -88,6 +88,20 @@ export const freiburgMapa: MapData = {
     { x: 9, z: 4.5, w: 3, d: 2.4, h: 2.4, color: '#e0b030', kind: 'barraca', modelo: { nome: 'mercado3', giro: -Math.PI / 2 } },
     { x: 16.5, z: 4.5, w: 3, d: 2.4, h: 2.4, color: '#5aa05a', kind: 'barraca', modelo: { nome: 'mercado4', giro: -Math.PI / 2 } },
     { x: 36, z: -21, w: 3, d: 2.4, h: 2.4, color: '#c94f3d', kind: 'barraca', modelo: { nome: 'mercado5', giro: -Math.PI / 2 } },
+    // Leste (07/12, área 15000 m²): sempre no fim da lista, para o casario sorteado das casas antigas não mudar.
+    // Konviktstraße atrás do coro: fileira norte continua, fecho leste e quarteirão costas-com-costas
+    // atrás da Sommer e do Weber (esconde o fundo dos .glb que sobra além de x = 57).
+    { x: 55.5, z: -42.75, w: 18, d: 13.5, floors: 3, color: CREME, roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 69, z: -32.5, w: 9, d: 34, floors: 3, color: OCRE, roof: TELHA, kind: 'casa', frente: '-x' },
+    { x: 65.25, z: -10.875, w: 16.5, d: 9.25, floors: 3, color: ROSA, roof: TELHA, kind: 'casa', frente: '-z' },
+    // Oberlinden: o largo diante do Schwabentor, com casas ladeando o portão
+    { x: 65.25, z: -1.625, w: 16.5, d: 9.25, floors: 3, color: VERDE, roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 69, z: 7.875, w: 9, d: 9.75, floors: 4, color: CREME, roof: TELHA, kind: 'casa', frente: '-x' },
+    { x: 69, z: 31.125, w: 9, d: 21.75, floors: 3, color: AZUL, roof: TELHA, kind: 'casa', frente: '-x' },
+    // Salzstraße sudeste: casa solta entre duas vielas e o quarteirão que fecha o canto sudeste
+    { x: 53.25, z: 36.75, w: 7.5, d: 10.5, floors: 3, color: OCRE, roof: TELHA, kind: 'casa', frente: '-z' },
+    // (passa 2,25 m da borda leste para a fachada caber em 3 casas do kit, não 2 largas demais)
+    { x: 63.375, z: 54.75, w: 24.75, d: 25.5, floors: 3, color: CREME, roof: TELHA, kind: 'casa', frente: '-z' },
   ],
   props: [
     // bancos para sentar e ver a cidade passar (src/core/assentos.ts)
