@@ -25,3 +25,26 @@ describe('currículo versionado', () => {
     expect(oi.jogadorDiz).toBe(true)
   })
 })
+
+import { licoesDe, progressoLicoes } from './curriculo.ts'
+describe('lições sobre o currículo', () => {
+  it('japonês: 18 + 18 lições do Irodori na ordem, ids estáveis', () => {
+    const ls = licoesDe(CURRICULOS.ja).filter(l => l.fonte.startsWith('irodori'))
+    expect(ls.length).toBe(36)
+    expect(ls[0].id).toBe('ja.licao.irodori-a1-01')
+    expect(ls[4].itens).toContain('ja.can.falar-de-gostos')
+    expect(ls[18].id).toBe('ja.licao.irodori-a2-1-01')
+  })
+  it('progresso: sem evidência a 1ª lição é a próxima; recuperar 80% a firma e a sugestão avança', () => {
+    const c = CURRICULOS.ja
+    expect(progressoLicoes(c, {}).proxima).toBe('ja.licao.irodori-a1-01')
+    const l1 = licoesDe(c)[0]
+    const niveis = Object.fromEntries(l1.itens.map(i => [i, 'recuperado' as const]))
+    const p = progressoLicoes(c, niveis)
+    expect(p.licoes[0].estado).toBe('firme')
+    expect(p.proxima).toBe(licoesDe(c)[1].id)
+  })
+  it('todo idioma tem lições e nenhuma fica vazia', () => {
+    for (const c of Object.values(CURRICULOS)) for (const l of licoesDe(c)) expect(l.itens.length, l.id).toBeGreaterThan(0)
+  })
+})
