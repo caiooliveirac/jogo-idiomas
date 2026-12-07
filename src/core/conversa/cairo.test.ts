@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
-import { FICHAS_CAIRO, AM_SAYYID, SALMA, NADIA, KARIM, PERCURSO_ARZ, UNIDADES_ARZ } from '../../content/conversa/cairo.ts'
+import { FICHAS_CAIRO, AM_SAYYID, SALMA, NADIA, KARIM, HASAN, TAREK, PERCURSO_ARZ, UNIDADES_ARZ } from '../../content/conversa/cairo.ts'
 import { FICHAS_FREIBURG } from '../../content/conversa/freiburg.ts'
 import { FICHAS_KYOTO } from '../../content/conversa/kyoto.ts'
 import { FICHAS_XIAN } from '../../content/conversa/xian.ts'
@@ -28,7 +28,8 @@ import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } fr
 const ITENS = curriculoDe('arz')!.itens
 const IDS = new Set(ITENS.map(i => i.id))
 const F = FICHAS_CAIRO
-const NOVOS = ['salma', 'nadia', 'karim'] as const
+// #544: hasan e tarek entram na conversa livre; NOVOS agora são os 5 não-sayyid (o sayyid é conferido à parte).
+const NOVOS = ['salma', 'nadia', 'karim', 'hasan', 'tarek'] as const
 const ARABE = /[؀-ۿ]/u
 const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'تمام!', rom: 'Tamām!', pt: 'Combinado!' }], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', ...over })
 const ped = (turno: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({ turno, cidade: 'cairo', npc: 'salma', entrada, nivel: 'A1', hora: 9, tJogo: Date.UTC(2026, 11, 7, 9), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [], ...over })
@@ -41,14 +42,18 @@ const LATIM_OBJ: Record<string, string> = {
   'شنطة': 'shanta', 'كتاب': 'kitab', 'كراسة': 'karrasa', 'دكة': 'dikka',
   'موز': 'mooz', 'بلح': 'balah', 'كيلو': 'kilu', 'جنيه': 'gineh',
   'تليفون': 'tilifon', 'ساعة': 'saa3a', 'سبيل': 'sabil',
+  // #544: objetos do Ḥasan (estação, rua, bola, mesquita) e do Dr. Tarek (farmácia, remédio, receita, água).
+  'محطة': 'mahatta', 'شارع': 'shari3', 'كورة': 'kora', 'جامع': 'gami3',
+  'صيدلية': 'saydaliyya', 'دوا': 'dawa', 'روشتة': 'roshitta', 'مية': 'mayya',
 }
 const fem = (orig: string) => orig.endsWith('ة')
 
 describe('Cairo: fichas canônicas', () => {
-  it('exatamente 4 moradores que já existem na cidade, com corpo do elenco; hasan fica de fora', () => {
-    expect(Object.keys(FICHAS.cairo).sort()).toEqual(['karim', 'nadia', 'salma', 'sayyid'])
+  it('exatamente 6 moradores que já existem na cidade, com corpo do elenco (#544: hasan e tarek entram)', () => {
+    expect(Object.keys(FICHAS.cairo).sort()).toEqual(['hasan', 'karim', 'nadia', 'salma', 'sayyid', 'tarek'])
     expect(FICHAS.cairo).toBe(F)
-    expect(FICHAS.cairo.hasan).toBeUndefined()
+    expect(FICHAS.cairo.hasan).toBe(HASAN)
+    expect(FICHAS.cairo.tarek).toBe(TAREK)
     const npcs = world.cities.cairo!.content.npcs
     for (const id of Object.keys(F)) {
       const n = npcs.find(x => x.id === id)
@@ -65,20 +70,25 @@ describe('Cairo: fichas canônicas', () => {
     expect(AM_SAYYID.objetos.map(o => o.orig)).toEqual(['قهوة', 'طاولة', 'شاي'])
     expect(UNIDADES_ARZ[0]).toMatchObject({ id: 'arz-a1-01', nivel: 'A1', ordem: 1, npc: 'sayyid', titulo: 'Ahlan, ya basha', alvos: ['arz.can.cumprimentar', 'arz.can.apresentar-se'] })
   })
-  it('cadências: 2 contadores (Sayyid e Salma), 1 perguntador (Nadia), 1 lacônico (Karim)', () => {
+  it('cadências 2/2/2: contadores Sayyid+Salma, perguntadores Nadia+Ḥasan, lacônicos Karim+Dr. Tarek', () => {
     const cad: Record<string, number> = {}
     for (const f of Object.values(F)) cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
-    expect(cad).toEqual({ contador: 2, perguntador: 1, lacônico: 1 })
-    expect(NOVOS.map(id => F[id].cadencia)).toEqual(['contador', 'perguntador', 'lacônico'])
+    expect(cad).toEqual({ contador: 2, perguntador: 2, lacônico: 2 })
+    expect(NOVOS.map(id => F[id].cadencia)).toEqual(['contador', 'perguntador', 'lacônico', 'perguntador', 'lacônico'])
     expect(F.salma).toBe(SALMA); expect(F.nadia).toBe(NADIA); expect(F.karim).toBe(KARIM)
+    expect(F.hasan).toBe(HASAN); expect(F.tarek).toBe(TAREK)
   })
-  it('encontros simétricos só entre os 3 novos; Sayyid sem encontros', () => {
+  it('encontros simétricos entre os 5 não-sayyid (hasan ↔ tarek às 10h); Sayyid sem encontros', () => {
     for (const id of NOVOS) for (const e of F[id].encontros) {
       expect(NOVOS as readonly string[], `${id} → ${e.com}`).toContain(e.com)
       expect(F[e.com].encontros, `${e.com} ↔ ${id}`).toContainEqual({ com: id, hora: e.hora })
     }
     const pares = new Set(Object.values(F).flatMap(f => f.encontros.map(e => [f.id, e.com].sort().join('-'))))
-    expect([...pares].sort()).toEqual(['karim-nadia', 'karim-salma', 'nadia-salma'])
+    expect([...pares].sort()).toEqual(['hasan-tarek', 'karim-nadia', 'karim-salma', 'nadia-salma'])
+    // #544: o Ḥasan leva chá da ahwa à farmácia às dez; coerente com a rotina.manha dos dois
+    expect(F.hasan.encontros).toEqual([{ com: 'tarek', hora: 10 }])
+    expect(F.tarek.encontros).toEqual([{ com: 'hasan', hora: 10 }])
+    expect(F.hasan.rotina.manha).toMatch(/dez/); expect(F.tarek.rotina.manha).toMatch(/dez/)
     // horários coerentes com a rotina de cada ficha
     expect(F.salma.rotina.tarde).toMatch(/quatro/); expect(F.nadia.rotina.tarde).toMatch(/quatro|cinco/)
     expect(F.karim.rotina.manha).toMatch(/onze/); expect(F.salma.rotina.manha).toMatch(/onze/)
@@ -92,6 +102,20 @@ describe('Cairo: fichas canônicas', () => {
     expect(txt('nadia')).toMatch(/جنيه/); expect(txt('nadia')).toMatch(/مش بالدولار/); expect(txt('nadia')).toMatch(/شاطر/)
     expect(txt('karim')).toMatch(/بصلح تليفونات/); expect(txt('karim')).toMatch(/رقم/); expect(txt('karim')).toMatch(/بكرة بعد الظهر/)
     expect(txt('karim')).toMatch(/الساعة كام/); expect(txt('karim')).toMatch(/Katkhuda/)
+  })
+  it('cânone do Ḥasan e do Dr. Tarek (#544): filho do Sayyid, estação, futebol; farmácia na calçada leste, البنك × دكة', () => {
+    const txt = (id: string) => JSON.stringify(F[id])
+    // Ḥasan: filho do ʿAmm Sayyid, ajuda na ahwa perto da estação, gosta de futebol/Al Ahly, guia quem chega
+    expect(txt('hasan')).toMatch(/أبويا|عم سيد/); expect(txt('hasan')).toMatch(/محطة مصر/)
+    expect(txt('hasan')).toMatch(/بلد الكورة/); expect(txt('hasan')).toMatch(/Al Ahly/)
+    expect(txt('hasan')).toMatch(/إنت منين/); expect(txt('hasan')).toMatch(/Shari' al-Muizz/)
+    // Dr. Tarek: farmacêutico na calçada leste entre a Nadia e Katkhuda; distingue البنك (dinheiro) da دكة (Salma)
+    expect(txt('tarek')).toMatch(/صيدلي/); expect(txt('tarek')).toMatch(/الصيدلية دي بتاعتي/)
+    expect(txt('tarek')).toMatch(/calçada leste/); expect(txt('tarek')).toMatch(/Katkhuda/)
+    expect(txt('tarek')).toMatch(/البنك/); expect(txt('tarek')).toMatch(/دكة/)
+    expect(txt('tarek')).toMatch(/أنا شغال هنا من زمان/); expect(txt('tarek')).toMatch(/مية/)
+    // nenhum dos dois presume fato de outra cena: o Tarek lembra hasan:minen (brasileiro), não nadia:souk
+    expect(F.tarek.fatos.join(' ')).not.toMatch(/نادية قالت|Karim consertou/)
   })
   it('Salma e Nadia no feminino (árabe e glosa); nunca "Obrigado"', () => {
     for (const id of ['salma', 'nadia'] as const) {
@@ -136,19 +160,21 @@ describe('Cairo: fichas canônicas', () => {
 })
 
 describe('Cairo: percurso arz', () => {
-  it('arz-a1-01 na frente; novas unidades A1 com ordem crescente, 2 por morador novo, ids e fontes que existem', () => {
+  it('arz-a1-01 na frente; 11 unidades A1 em ordem crescente, 2 por morador novo, ids e fontes que existem', () => {
     const us = PERCURSO_ARZ.unidades
     expect(us[0].id).toBe('arz-a1-01')
-    expect(us.map(u => u.ordem)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(us.map(u => u.ordem)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
     expect(us.every(u => u.nivel === 'A1' && u.lang === 'arz')).toBe(true)
-    expect(us.slice(1).map(u => u.npc).sort()).toEqual(['karim', 'karim', 'nadia', 'nadia', 'salma', 'salma'])
+    expect(us.slice(1).map(u => u.npc).sort()).toEqual(['hasan', 'hasan', 'karim', 'karim', 'nadia', 'nadia', 'salma', 'salma', 'tarek', 'tarek'])
+    // #544: as 4 unidades novas (08..11) são do Ḥasan (Módulos 5.1/6.1) e do Dr. Tarek (6.2/8.1)
+    expect(us.slice(7).map(u => [u.id, u.npc])).toEqual([['arz-a1-08', 'hasan'], ['arz-a1-09', 'hasan'], ['arz-a1-10', 'tarek'], ['arz-a1-11', 'tarek']])
     expect(new Set(us.map(u => u.id)).size).toBe(us.length)
     const citados = [...us.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(F).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
     expect(citados.filter(id => !IDS.has(id))).toEqual([])
     const fontes = new Set(curriculoDe('arz')!.fontes.map(x => x.id))
     for (const u of us) for (const x of u.fontes) expect(fontes.has(x.fonte), `${u.id}: ${x.fonte}`).toBe(true)
   })
-  it('todo objeto à vista dos 3 novos tem item arz.lex com a forma em árabe e fonte jogo-cairo', () => {
+  it('todo objeto à vista dos 5 não-sayyid tem item arz.lex com a forma em árabe e fonte jogo-cairo', () => {
     for (const id of NOVOS) for (const o of F[id].objetos) {
       const it = ITENS.find(i => i.id === `arz.lex.${o.orig}`)
       expect(it?.formas, `${id}: ${o.orig}`).toEqual([o.orig])
@@ -162,6 +188,10 @@ describe('Cairo: percurso arz', () => {
     expect(UNIDADES_ARZ.find(u => u.id === 'arz-a1-03')!.can).toContain('arz.gram.bitaa')
     expect(UNIDADES_ARZ.find(u => u.id === 'arz-a1-05')!.can).toContain('arz.gram.kam')
     expect(UNIDADES_ARZ.find(u => u.id === 'arz-a1-07')!.can).toContain('arz.gram.aayiz')
+    // #544: os gram curtos das unidades novas ficam em can, nunca em alvos
+    expect(UNIDADES_ARZ.find(u => u.id === 'arz-a1-08')!.can).toContain('arz.gram.fen')
+    expect(UNIDADES_ARZ.find(u => u.id === 'arz-a1-09')!.can).toContain('arz.gram.imperativo')
+    expect(UNIDADES_ARZ.find(u => u.id === 'arz-a1-10')!.can).toContain('arz.gram.fih')
     // o piso do motor exclui o demonstrativo solto (2 caracteres): por isso não pode ser alvo
     expect(acharItens('arz', ITENS, 'ده')).not.toContain('arz.gram.da-di')
     expect(acharItens('arz', ITENS, 'دي')).not.toContain('arz.gram.da-di')
@@ -212,6 +242,18 @@ describe('Cairo: casar o que o jogador escreveu (árabe e transliteração)', ()
     'arz.can.fazer-compras-no-mercado': ['عايز كيلو', 'aayiz kilu'],
     'arz.lex.موز': ['موز', 'mooz'],
     'arz.lex.بلح': ['بلح', 'balah'],
+    // #544: alvos das unidades 08..11 (Ḥasan: onde fica / caminho; Dr. Tarek: serviços / profissão)
+    'arz.can.perguntar-onde-fica': ['المحطة فين؟', 'mahatta fein'],
+    'arz.lex.محطة': ['محطة', 'mahatta'],
+    'arz.lex.شارع': ['شارع', 'shari3'],
+    'arz.can.perguntar-caminho': ['على طول', 'ala tul'],
+    'arz.lex.جامع': ['جامع', 'gami3'],
+    'arz.can.perguntar-por-servicos': ['فيه صيدلية هنا', 'fi saydaliyya hina'],
+    'arz.lex.صيدلية': ['صيدلية', 'saydaliyya'],
+    'arz.lex.دوا': ['دوا', 'dawa'],
+    'arz.can.falar-do-trabalho': ['بتشتغل إيه', 'bitishtagal eh'],
+    'arz.lex.روشتة': ['روشتة', 'roshitta'],
+    'arz.lex.مية': ['مية', 'mayya'],
   }
   it('todo alvo das unidades novas casa em árabe E em transliteração latina realista', () => {
     for (const u of UNIDADES_ARZ.slice(1)) for (const a of u.alvos) {
@@ -221,7 +263,7 @@ describe('Cairo: casar o que o jogador escreveu (árabe e transliteração)', ()
       expect(acharItens('arz', ITENS, fr[1]), `${a} latim(${fr[1]})`).toContain(a)
     }
   })
-  it('objetos das 3 fichas casam em árabe e em latim sem diacríticos', () => {
+  it('objetos das 5 fichas casam em árabe e em latim sem diacríticos', () => {
     for (const id of NOVOS) for (const o of F[id].objetos) {
       expect(acharItens('arz', ITENS, o.orig), `${id}: ${o.orig}`).toContain(`arz.lex.${o.orig}`)
       expect(acharItens('arz', ITENS, LATIM_OBJ[o.orig]), `${id}: ${LATIM_OBJ[o.orig]}`).toContain(`arz.lex.${o.orig}`)
@@ -229,7 +271,9 @@ describe('Cairo: casar o que o jogador escreveu (árabe e transliteração)', ()
   })
   it('português não casa léxico árabe (sem falso positivo por palavra normalizada)', () => {
     for (const txt of ['o que é a bolsa', 'de quem é este livro', 'quero um quilo de bananas', 'quanto custa o quilo',
-      'que horas são', 'a santa da igreja', 'o banco de dinheiro', 'eu gosto de café e chá', 'o celular quebrou', 'a tâmara é doce']) {
+      'que horas são', 'a santa da igreja', 'o banco de dinheiro', 'eu gosto de café e chá', 'o celular quebrou', 'a tâmara é doce',
+      'a estação de trem', 'a rua velha', 'a bola de futebol', 'a mesquita grande', 'a farmácia da esquina',
+      'o remédio para o resfriado', 'a receita médica', 'a água fresca', 'onde fica o banco']) {
       expect(acharItens('arz', ITENS, txt).filter(id => id.startsWith('arz.lex.')), txt).toEqual([])
     }
   })
@@ -367,7 +411,7 @@ describe('Cairo: turno completo (motor + memória + evidência)', () => {
     const top = lembrancasPertinentes(m.lembrancas, 'شنطة دي بتاعة مين؟', '', m.turnos, 1, 'arz')
     expect(top[0].texto).toContain('شنطة')
   })
-  it('gatilho: os 4 moradores do Cairo são de nó único e a conversa livre substitui a cena', () => {
+  it('gatilho: os 6 moradores do Cairo são de nó único e a conversa livre substitui a cena', () => {
     const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 }, rpg)
     for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(true)
   })
@@ -386,6 +430,10 @@ describe('Cairo: percurso avançável em árabe e latim (#517)', () => {
     'arz-a1-05': ['الساعة تلاتة ونص', 'ساعة'],
     'arz-a1-06': ['بكام', 'جنيه'],
     'arz-a1-07': ['عايز كيلو', 'موز', 'بلح'],
+    'arz-a1-08': ['المحطة فين؟', 'شارع'],
+    'arz-a1-09': ['على طول', 'جامع'],
+    'arz-a1-10': ['فيه صيدلية هنا', 'دوا'],
+    'arz-a1-11': ['بتشتغل إيه', 'روشتة', 'مية'],
   }
   const LATIM: Record<string, string[]> = {
     'arz-a1-01': ['izzayyak', 'ana barazili'],
@@ -395,6 +443,10 @@ describe('Cairo: percurso avançável em árabe e latim (#517)', () => {
     'arz-a1-05': ['issaa talata w nuss', 'saa3a'],
     'arz-a1-06': ['bikam', 'gineh'],
     'arz-a1-07': ['aayiz kilu', 'mooz', 'balah'],
+    'arz-a1-08': ['mahatta fein', 'shari3'],
+    'arz-a1-09': ['ala tul', 'gami3'],
+    'arz-a1-10': ['fi saydaliyya hina', 'dawa'],
+    'arz-a1-11': ['bitishtagal eh', 'roshitta', 'mayya'],
   }
   it('unidadeAtual começa em arz-a1-01 e avança até null com frases árabes realistas', () => {
     const reg = registroVazio()
@@ -416,13 +468,13 @@ describe('Cairo: percurso avançável em árabe e latim (#517)', () => {
 })
 
 describe('Cairo: escopo (metas)', () => {
-  it('medir com conversa === 4 e demais eixos intactos; npcs seguem 5', () => {
-    const m4 = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
+  it('medir com conversa === 6 e demais eixos intactos; npcs === 6 (#544)', () => {
+    const m6 = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     const m1 = medir(cairoMapa, cairo, 1)
-    expect(m4.conversa).toBe(4)
-    expect(m4.npcs).toBe(5)
-    const { conversa: _c4, ...rest4 } = m4
+    expect(m6.conversa).toBe(6)
+    expect(m6.npcs).toBe(6)
+    const { conversa: _c6, ...rest6 } = m6
     const { conversa: _c1, ...rest1 } = m1
-    expect(rest4).toEqual(rest1) // só o eixo conversa muda com as fichas
+    expect(rest6).toEqual(rest1) // só o eixo conversa muda com as fichas
   })
 })

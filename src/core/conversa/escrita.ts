@@ -69,6 +69,40 @@ export function grafiaAr(texto: string): string {
     .replace(/\u0624/gu, '\u0648').replace(/[\u0626\u0649]/gu, '\u064A').replace(/\u0629/gu, '\u0647').toLowerCase()
 }
 
+/** #552: palavras árabes comparáveis (grafiaAr), lembrando se a palavra crua terminava em ة (substantivo feminino). */
+export function palavrasAr(texto: string): { w: string; ta: boolean }[] {
+  return grafiaAr(texto.replace(/ة/gu, 'ۃ')).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    .map(x => ({ w: x.replace(/ۃ/gu, 'ه'), ta: x.endsWith('ۃ') }))
+}
+
+// Clíticos do egípcio: conjunção (و، ف) + preposição/artigo (ب، ل، ال، بال، لل، عال) antes; posse (ي، ك، ه، ها،
+// نا، كم، هم، يا em دوايا) e plural/dual (ات، ين، ون) depois. ك "como" fica de fora: كمية não é ك + مية.
+const PRE_AR = ['', 'و', 'ف'].flatMap(c => ['', 'ال', 'بال', 'لل', 'عال', 'ب', 'ل'].map(p => c + p))
+const POSSE_AR = new Set(['ي', 'يا', 'ك', 'كي', 'كو', 'كم', 'ه', 'ها', 'هم', 'نا', 'ني'])
+const PLURAL_AR = new Set(['ات', 'ين', 'ون'])
+
+/** #552: a palavra (já em grafiaAr) é a forma `g` (uma palavra, grafiaAr) com clíticos, e não outra palavra que a
+ *  contém: الجامعة (universidade) não é جامع, أهمية/كمية não são مية, الدوام não é دوا. Artigo com posse não existe
+ *  (الجامعه = a universidade, não "a mesquita dele"); ة escrita depois da forma também é outra palavra (جامعة). */
+export function ehFormaAr(p: { w: string; ta: boolean }, g: string): boolean {
+  if (!g) return false
+  for (const pre of PRE_AR) {
+    if (!p.w.startsWith(pre)) continue
+    const resto = p.w.slice(pre.length)
+    if (resto === g) return true
+    const artigo = pre.includes('ال') || pre.endsWith('لل')
+    const ok = (suf: string) => (PLURAL_AR.has(suf) || (POSSE_AR.has(suf) && !artigo)) && !(suf === 'ه' && p.ta)
+    // ة vira ت antes do sufixo: شنطتي، كراستك، ساعتين؛ e cai no plural: شنطات.
+    if (g.endsWith('ه') && g.length > 2) {
+      const raiz = g.slice(0, -1)
+      if (resto.startsWith(`${raiz}ت`) && (ok(resto.slice(raiz.length + 1)) || resto.slice(raiz.length + 1) === 'ين')) return true
+      if (resto === `${raiz}ات`) return true
+    }
+    if (resto.startsWith(g) && ok(resto.slice(g.length))) return true
+  }
+  return false
+}
+
 /** Árabe sem harakat e tatweel; "franco" minúsculo sem espaços. */
 export function normalizarAr(texto: string): string {
   return grafiaAr(texto).replace(/[\s،؟.!?,'-]/g, '')

@@ -1,0 +1,25 @@
+# Resolução do merge com main (b06ab008) — missão #541
+
+HEAD de entrada: 46afe8d11604582f04a0664671cf8677e46ab70e
+Base (main):     b06ab00808edb2baca104943ddf4f1467d8891f4 (inclui #550 — Marguerite em Strasbourg)
+Commit de merge: 459929e9
+
+## Conflito resolvido preservando as duas intenções (1 arquivo)
+1. src/core/turista.test.ts
+   - Contagem combinada em `varrerMundoPrimeiroBotao`: `117 + 6 + 9 + 3 + ...` preservando `+ (#544) Dr. Tarek (Cairo) × 3 níveis` (HEAD) e `+ (#540) Marguerite (Strasbourg, 1 × 3 níveis)` (main).
+   - Lista de moradores cujo 1º botão erra sem concluir inclui `'tarek'` e `'marguerite'` (além de `...ERRO_PRIMEIRO_21`).
+
+## Auto-merges verificados (5 arquivos)
+- docs/curriculo/matriz.md: preserva tanto os novos itens/coberturas de árabe egípcio (`arz`, #544/#552) quanto os de francês (`fr`, #540 Marguerite). Confirmado por `npm run curriculo -- --checar` ("matriz do currículo em dia").
+- public/voz/manifest.json: 6024 clipes no total, preservando os 41 clipes do Dr. Tarek (`tarek`) e os 36 clipes da Marguerite (`marguerite`). Validado pelo gate `#44/#14` em `src/core/mundo-integridade.test.ts`.
+- scripts/dados/regua-base.json: preserva `"طارق"` em `nomes.arz` e `"Marguerite"` em `nomes.fr`. Validado por `npm run lexico` (exit 0).
+- src/content/elenco.ts: preserva `tarek` (`base_old`) e `marguerite` (`fig_turista`). Validado por `src/render/elenco.test.ts`.
+- src/core/validar-conteudo.test.ts: preserva `st!.npcsUteis === 12` (com Marguerite) e `ca!.npcsUteis === 6` (com Dr. Tarek).
+
+## Verificação pós-merge (saída 0 em todos)
+- `npm run metas -- cairo --eixo conversa --minimo 6`: exit 0 (`6 / 6 ✓ bateu, pare aqui`).
+- `npm run metas -- cairo`: `conversa 6/6`, `npcs 6/10`.
+- `npm run lexico`: exit 0 (`Nós novos: dentro da régua.`).
+- `npm run curriculo -- --checar`: exit 0 (`matriz do currículo em dia`).
+- `npm run check`: exit 0 (`tsc -p .` + 161 arquivos / 2806 testes verdes + `peso` 7253 B + `curriculo --checar` + `validar-entrega` PASS + `escala` OK).
+- `npm run build`: exit 0 (client + `dist/escala.json` + `dist/metas.json` + `dist-server/conversa.mjs`).

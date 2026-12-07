@@ -54712,6 +54712,156 @@
       "pt": "«Issāʿa itnēn w nuṣṣ.» São duas e meia."
     },
     {
+      "id": "tarek-4ijy4f",
+      "file": "tarek-4ijy4f.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا طارق.",
+      "pt": "«Ahlan ya ḥabībi! Ana Ṭāriʾ.» Olá, meu querido! Eu sou o Tarek."
+    },
+    {
+      "id": "tarek-qka2o5",
+      "file": "tarek-qka2o5.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال إنك برازيلي. جميل!",
+      "pt": "«Ḥasan ʾāl innak barazīli. Gamīl!» O Ḥasan disse que você é brasileiro. Que legal!"
+    },
+    {
+      "id": "tarek-g1vnnd",
+      "file": "tarek-g1vnnd.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز إيه؟",
+      "pt": "«ʿĀyiz ʾē?» O que você quer?"
+    },
+    {
+      "id": "tarek-172o21t",
+      "file": "tarek-172o21t.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش بنك هنا. فيه دوا.",
+      "pt": "«Mafīš bank hina. Fī dawa.» Não tem banco aqui. Tem remédio."
+    },
+    {
+      "id": "tarek-1i94xi3",
+      "file": "tarek-1i94xi3.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الموز عند نادية.",
+      "pt": "«Laʾ ya ḥabībi! Il-mōz ʿand Nādia.» Não, meu querido! As bananas são com a Nadia."
+    },
+    {
+      "id": "tarek-18ncp78",
+      "file": "tarek-18ncp78.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: فيه صيدلية هنا؟",
+      "pt": "«ʾŪl: fī ṣaydaliyya hina?» Diga: tem uma farmácia aqui?"
+    },
+    {
+      "id": "tarek-1o8xdi0",
+      "file": "tarek-1o8xdi0.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه! دي صيدلية. تعالى، خش!",
+      "pt": "«ʾĀh! Di ṣaydaliyya. Taʿāla, xušš!» Sim! Isto é uma farmácia. Venha, entre!"
+    },
+    {
+      "id": "tarek-127hel6",
+      "file": "tarek-127hel6.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، البنك مش هنا. البنك بعيد.",
+      "pt": "«Laʾ, il-bank miš hina. Il-bank baʿīd.» Não, o banco não é aqui. O banco é longe."
+    },
+    {
+      "id": "tarek-n4i0gy",
+      "file": "tarek-n4i0gy.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية دي بتاعتي. أنا شغال هنا.",
+      "pt": "«Iṣ-ṣaydaliyya di bitāʿti. Ana šaġġāl hina.» Esta farmácia é minha. Eu trabalho aqui."
+    },
+    {
+      "id": "tarek-m7l6m7",
+      "file": "tarek-m7l6m7.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف عن شغلي؟ اسألني!",
+      "pt": "«ʿĀyiz tiʿraf ʿan šuġli? Isʾalni!» Quer saber sobre o meu trabalho? Pergunte!"
+    },
+    {
+      "id": "tarek-1pll16n",
+      "file": "tarek-1pll16n.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده بلدك، مش شغلك يا حبيبي!",
+      "pt": "«Da baladak, miš šuġlak ya ḥabībi!» Isso é o seu país, não o seu trabalho, meu querido!"
+    },
+    {
+      "id": "tarek-esmoce",
+      "file": "tarek-esmoce.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل: بتشتغل إيه؟",
+      "pt": "«Isʾal: bitištaġal ʾē?» Pergunte: você trabalha com o quê?"
+    },
+    {
+      "id": "tarek-1x0yu88",
+      "file": "tarek-1x0yu88.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا دكتور، صيدلي. الدوا عندي.",
+      "pt": "«Ana doktōr, ṣaydali. Id-dawa ʿandi.» Eu sou doutor, farmacêutico. O remédio está comigo."
+    },
+    {
+      "id": "tarek-14483d",
+      "file": "tarek-14483d.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! سلام!",
+      "pt": "«Taʿāla tāni ya ḥabībi! Salām!» Venha de novo, meu querido! Tchau!"
+    },
+    {
+      "id": "tarek-1uew1va",
+      "file": "tarek-1uew1va.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده دوا للبرد. خده مع مية.",
+      "pt": "«Da dawa lil-bard. Xudu maʿa mayya.» Este é um remédio para o resfriado. Tome com água."
+    },
+    {
       "id": "sayyid-ajw9dt",
       "file": "sayyid-ajw9dt.mp3",
       "voice": "sayyid",
@@ -55172,6 +55322,136 @@
       "pt": "São duas e meia. Ainda é cedo."
     },
     {
+      "id": "tarek-q6ik7f",
+      "file": "tarek-q6ik7f.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا طارق، صيدلي.",
+      "pt": "Olá, meu querido! Eu sou o Tarek, farmacêutico."
+    },
+    {
+      "id": "tarek-13rufoo",
+      "file": "tarek-13rufoo.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال إنك برازيلي. أهلا يا برازيلي!",
+      "pt": "O Ḥasan disse que você é brasileiro. Bem-vindo, brasileiro!"
+    },
+    {
+      "id": "tarek-ihzeq1",
+      "file": "tarek-ihzeq1.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز إيه؟ اسألني!",
+      "pt": "O que você quer? Pergunte!"
+    },
+    {
+      "id": "tarek-ny9pgr",
+      "file": "tarek-ny9pgr.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش بنك هنا يا حبيبي. فيه دوا.",
+      "pt": "Não tem banco aqui, meu querido. Tem remédio."
+    },
+    {
+      "id": "tarek-1ipgoxu",
+      "file": "tarek-1ipgoxu.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الموز عند نادية، مش هنا.",
+      "pt": "Não, meu querido! As bananas são com a Nadia, não aqui."
+    },
+    {
+      "id": "tarek-uqfoke",
+      "file": "tarek-uqfoke.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه! دي صيدلية. تعالى، خش يا حبيبي!",
+      "pt": "Sim! Isto é uma farmácia. Venha, entre, meu querido!"
+    },
+    {
+      "id": "tarek-hyv2by",
+      "file": "tarek-hyv2by.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، البنك مش هنا. البنك بعيد يا حبيبي.",
+      "pt": "Não, o banco não é aqui. O banco é longe, meu querido."
+    },
+    {
+      "id": "tarek-1jxq50x",
+      "file": "tarek-1jxq50x.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية دي بتاعتي. أنا شغال هنا من زمان.",
+      "pt": "Esta farmácia é minha. Eu trabalho aqui há muito tempo."
+    },
+    {
+      "id": "tarek-15rfzyr",
+      "file": "tarek-15rfzyr.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف عن شغلي؟ اسألني يا حبيبي!",
+      "pt": "Quer saber sobre o meu trabalho? Pergunte, meu querido!"
+    },
+    {
+      "id": "tarek-sc2i5p",
+      "file": "tarek-sc2i5p.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده بلدك، مش شغلك! اسألني عن شغلي.",
+      "pt": "Isso é o seu país, não o seu trabalho! Pergunte sobre o meu trabalho."
+    },
+    {
+      "id": "tarek-1hvoa3",
+      "file": "tarek-1hvoa3.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا دكتور، صيدلي. الدوا والروشتة عندي.",
+      "pt": "Eu sou doutor, farmacêutico. O remédio e a receita estão comigo."
+    },
+    {
+      "id": "tarek-vs2zf6",
+      "file": "tarek-vs2zf6.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! أنا مستنيك.",
+      "pt": "Venha de novo, meu querido! Eu te espero."
+    },
+    {
+      "id": "tarek-ics81v",
+      "file": "tarek-ics81v.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده دوا للبرد. خده مع مية بعد الأكل.",
+      "pt": "Este é um remédio para o resfriado. Tome com água depois da comida."
+    },
+    {
       "id": "sayyid-90ub8s",
       "file": "sayyid-90ub8s.mp3",
       "voice": "sayyid",
@@ -55620,6 +55900,136 @@
       "lang": "arz",
       "de": "الساعة اتنين ونص. والتليفون يخلص بكرة.",
       "pt": "São duas e meia. E o celular fica pronto amanhã."
+    },
+    {
+      "id": "tarek-j24gvs",
+      "file": "tarek-j24gvs.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا طارق، صيدلي من زمان.",
+      "pt": "Olá, meu querido! Eu sou o Tarek, farmacêutico há muito tempo."
+    },
+    {
+      "id": "tarek-1tp75r3",
+      "file": "tarek-1tp75r3.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال إنك برازيلي من بلد الكورة. أهلا!",
+      "pt": "O Ḥasan disse que você é brasileiro, do país do futebol. Bem-vindo!"
+    },
+    {
+      "id": "tarek-tpg9i4",
+      "file": "tarek-tpg9i4.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز إيه؟ اسألني عن أي حاجة!",
+      "pt": "O que você quer? Pergunte sobre qualquer coisa!"
+    },
+    {
+      "id": "tarek-2jm5n",
+      "file": "tarek-2jm5n.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش بنك هنا يا حبيبي. فيه دوا ومية.",
+      "pt": "Não tem banco aqui, meu querido. Tem remédio e água."
+    },
+    {
+      "id": "tarek-bhdqrh",
+      "file": "tarek-bhdqrh.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الموز عند نادية قدام قلاوون.",
+      "pt": "Não, meu querido! As bananas são com a Nadia, em frente ao Qalawun."
+    },
+    {
+      "id": "tarek-34bozd",
+      "file": "tarek-34bozd.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه! دي صيدلية. تعالى، خش يا حبيبي، الصيدلية مفتوحة.",
+      "pt": "Sim! Isto é uma farmácia. Venha, entre, meu querido, a farmácia está aberta."
+    },
+    {
+      "id": "tarek-1ecdz6t",
+      "file": "tarek-1ecdz6t.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، البنك مش هنا. البنك بعيد؛ الدكة بتاعة سلمى مش بنك.",
+      "pt": "Não, o banco não é aqui. O banco é longe; o banco de madeira da Salma não é um banco."
+    },
+    {
+      "id": "tarek-nfq8zs",
+      "file": "tarek-nfq8zs.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية دي بتاعتي. أنا شغال هنا من زمان. الناس كلها بتعرفني.",
+      "pt": "Esta farmácia é minha. Eu trabalho aqui há muito tempo. Todo mundo me conhece."
+    },
+    {
+      "id": "tarek-1318t3n",
+      "file": "tarek-1318t3n.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف عن شغلي؟ اسألني يا حبيبي، أنا بحب أحكي!",
+      "pt": "Quer saber sobre o meu trabalho? Pergunte, meu querido, eu gosto de contar!"
+    },
+    {
+      "id": "tarek-1jj3v3e",
+      "file": "tarek-1jj3v3e.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده بلدك، مش شغلك يا حبيبي! اسألني عن شغلي أنا في الصيدلية.",
+      "pt": "Isso é o seu país, não o seu trabalho, meu querido! Pergunte sobre o meu trabalho aqui na farmácia."
+    },
+    {
+      "id": "tarek-ixmgxh",
+      "file": "tarek-ixmgxh.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا دكتور، صيدلي. الدوا والروشتة عندي، والمية كمان.",
+      "pt": "Eu sou doutor, farmacêutico. O remédio e a receita estão comigo, e a água também."
+    },
+    {
+      "id": "tarek-1wtxw9q",
+      "file": "tarek-1wtxw9q.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! أنا مستنيك هنا كل يوم.",
+      "pt": "Venha de novo, meu querido! Eu te espero aqui todo dia."
+    },
+    {
+      "id": "tarek-byqb3d",
+      "file": "tarek-byqb3d.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده دوا للبرد. خده مع مية بعد الأكل، ولو تعبان تعالى بكرة.",
+      "pt": "Este é um remédio para o resfriado. Tome com água depois da comida, e se estiver mal venha amanhã."
     },
     {
       "id": "xiaoyun-1qkwjvh",
