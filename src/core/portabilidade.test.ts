@@ -68,7 +68,7 @@ describe('cidade sintética mínima', () => {
     const { content, map } = cidadeSintetica()
     expect(map.water).toBeUndefined()
     expect(Object.keys(map.anchors)).toEqual(['start'])
-    expect(content.lostItem).toBeUndefined()
+    expect('lostItem' in content).toBe(false)
     const g = newGame(content, map, 'A1', { now: 1000 }, RPG)
     g.state.hero.money = 500
     expect(g.state.boat).toBe('antes')

@@ -9,7 +9,7 @@ import type { Assist } from '../pedagogia.ts'
 import type { Boat, Game, State } from '../game.ts'
 import type { CityContent, Level, Vec } from '../types.ts'
 import type {
-  AtividadeBase, AtividadeRuntime, HostAtividade, InteracaoAtividade, PecaAtividade, PoseAtividadeNpc,
+  AtividadeBase, AtividadeRuntime, BarraAtividade, HostAtividade, InteracaoAtividade, PecaAtividade, PoseAtividadeNpc,
   ProgressoAtividade, StatusNpcAtividade, VisualAtividade,
 } from './index.ts'
 
@@ -62,6 +62,9 @@ export interface CorrentezaDef extends AtividadeBase {
     parceiro: string; reencontro: string; concluidaComEstacao: string; concluida: string; padrao: string
     logMarcador: string; logSumiu: string; logSemSeta: string; logIscaErrada: string; logIgnorou: string; logCorridaB1: string
     rotuloPegar: string; rotuloEmpurrar: string
+    fimFuga: string; fimCorrida: string
+    fimVenceu: string; fimPerdeu: string
+    resumoConcluido?: string
   }
   tuningPorNivel: Record<Level, TuningCorrenteza>
   /** Recompensas: chaves de `city.eventRewards` para eventos e recompensa direta da devolução. */
@@ -477,6 +480,34 @@ export const correnteza: AtividadeRuntime<CorrentezaDef> = {
     }
   },
 
+  barra(g, d): BarraAtividade | null {
+    const s = g.state
+    const real = s.phase === 'regata'
+      ? s.race?.mine
+      : s.boat === 'fugindo' && s.flags.includes(d.flags.ajudando) ? s.boats.find(b => !b.decoy) : undefined
+    if (!real) return null
+    const path = s.phase === 'regata' ? g.racePath : g.path
+    const L = pathLength(path)
+    if (L <= 0) return null
+    return {
+      progresso: real.s / L,
+      secundario: s.phase === 'regata' && s.race ? s.race.hers.s / L : null,
+      fim: s.phase === 'regata' ? d.textos.fimCorrida : d.textos.fimFuga,
+    }
+  },
+
+  subtituloFim(g, d): string | undefined {
+    const s = g.state
+    if (s.flags.includes(d.flags.venceu)) return d.textos.fimVenceu
+    if (s.flags.includes(d.flags.perdeu)) return d.textos.fimPerdeu
+    return undefined
+  },
+
+  desafioEmCurso(g, d, challengeId): boolean {
+    const s = g.state
+    return Boolean(d.desafioResgateId && challengeId === d.desafioResgateId && (s.boat === 'fugindo' || s.boat === 'pego'))
+  },
+
   progresso(g, d): ProgressoAtividade {
     const s = g.state, f = d.flags
     const devolveu = s.flags.includes(f.devolvido) || s.flags.includes(f.amiga)
@@ -489,8 +520,26 @@ export const correnteza: AtividadeRuntime<CorrentezaDef> = {
 
   status(g, d): StatusNpcAtividade {
     const s = g.state, f = d.flags, p = correnteza.progresso(g, d)
-    const conhecido = s.flags.includes(f.devolvido) || s.flags.includes(f.amiga)
-    return { npcId: d.npcId, conhecido, visivelNoMapa: conhecido || s.hero.skills.includes('orientacao'), aberto: p.aberta, etapa: p.etapa }
+    const feito = s.flags.includes(f.devolvido) || s.completedStorylets.includes(d.id)
+    const conhecido = feito || s.flags.includes(f.amiga)
+    const chs = g.city.challenges ?? []
+    const chFeito = (id: string) => chs.find(c => c.id === id)?.contexto.fimFlags?.some(fl => s.flags.includes(fl)) ?? false
+    const desafioId = feito && s.flags.includes(f.reencontro) && d.desafioCorridaId && !chFeito(d.desafioCorridaId)
+      ? d.desafioCorridaId
+      : d.desafioResgateId
+    const afinidade = s.npcMemory[d.npcId]?.affinity ?? (conhecido ? 1 : 0)
+    return {
+      npcId: d.npcId,
+      conhecido,
+      visivelNoMapa: conhecido || s.hero.skills.includes('orientacao'),
+      aberto: p.aberta,
+      etapa: p.etapa,
+      feito,
+      disponivel: true,
+      afinidade,
+      desafioId,
+      ...(feito && d.textos.resumoConcluido ? { resumo: d.textos.resumoConcluido } : {}),
+    }
   },
 
   ofereceInicio() { return true },

@@ -24,9 +24,10 @@ describe('revisão independente do merge', () => {
           const s = runBot(newGame(content, map, level, { now: 1000 }, rpg), step, opt)
           expect(s.phase).toBe('fim')
           expect(s.t).toBeLessThan(600)
-          if (!opt.erros) expect(s.stats.mistakes).toBe(content.lostItem && opt.bracoErrado ? 1 : 0)
-          expect(s.flags).toContain(content.lostItem ? 'devolvido' : 'roux')
-          if (content.lostItem) {
+          const temCorrenteza = Boolean(content.atividades?.some(a => a.tipo === 'correnteza'))
+          if (!opt.erros) expect(s.stats.mistakes).toBe(temCorrenteza && opt.bracoErrado ? 1 : 0)
+          expect(s.flags).toContain(temCorrenteza ? 'devolvido' : 'roux')
+          if (temCorrenteza) {
             expect(s.flags).toContain('padaria')
             expect(s.flags.some(f => f === 'venceu' || f === 'perdeu')).toBe(true)
             if (opt.bracoErrado) expect(s.stats.wrongBranch).toBe(true)
@@ -35,10 +36,14 @@ describe('revisão independente do merge', () => {
       }
     }
     it(`rotas reais e móveis: ${content.id}`, () => {
+      const ancorasAtividade = (content.atividades ?? []).flatMap(a =>
+        [a.anchorInicio, a.anchorEspera, ...(a.ancoraParceira ? [a.ancoraParceira] : [])]
+          .flatMap(k => map.anchors[k] ? [{ id: k, at: map.anchors[k]! }] : []),
+      )
       const targets = [...content.npcs.map(n => ({ id: n.id, at: n.at })),
         ...cityOrderProps(ORDERS, content, map).map(p => ({ id: p.key, at: p.renderAt })),
         ...(content.spots ?? []).map(sp => ({ id: sp.id, at: sp.at })),
-        ...(content.lostItem ? [{ id: 'lena', at: map.anchors.lena! }, { id: 'lenaWait', at: map.anchors.lenaWait! }, { id: 'hugApproach', at: map.anchors.hug! }] : [])]
+        ...ancorasAtividade]
       for (const { id, at } of targets) {
         expect(isBlocked(map, at), id).toBe(false)
         const route = walkingRoute(map, map.anchors.start, at)

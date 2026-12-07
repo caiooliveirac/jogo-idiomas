@@ -66,17 +66,7 @@ export interface MapData {
 export interface AnchorsMapa {
   start: Vec
   lookAt?: Vec
-  /** @deprecated (t5 remove) lido por render/camera.ts e scripts antigos; use `lookAt`/`orientacaoInicial`. */
-  hug?: Vec
-  /** @deprecated (t5 remove) ponto da atividade correnteza de Freiburg; o núcleo lê via `anchorInicio`. */
-  lena?: Vec
-  /** @deprecated (t5 remove) ponto de espera da atividade; o núcleo lê via `anchorEspera`. */
-  lenaWait?: Vec
-  /** @deprecated (t5 remove) iscas: hoje em `AtividadeDef.iscas`. */
-  decoys?: number[]
-  /** @deprecated (t5 remove) obstáculos: hoje em `AtividadeDef.obstaculos`. */
-  clumps?: number[]
-  [nome: string]: Vec | number[] | undefined
+  [nome: string]: Vec | undefined
 }
 
 /** Relevo ao fundo: cristas em camadas e um marco no alto (ex.: morro com torre), tudo em dados. */
@@ -98,8 +88,8 @@ export function trilhaDoMapa(m: MapData, nome: string): Vec[] {
 
 /** Ponto nomeado em `anchors` (Vec), ou undefined. */
 export function ancora(m: MapData, nome: string): Vec | undefined {
-  const v = m.anchors[nome]
-  return v && !Array.isArray(v) ? v : undefined
+  const v = m.anchors?.[nome]
+  return v && typeof v.x === 'number' && typeof v.z === 'number' ? v : undefined
 }
 
 /** Céu físico (Sky do three.js, também usado no reflexo/IBL) e fundo da cidade. Omitido = padrão. */

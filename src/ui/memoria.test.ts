@@ -48,7 +48,7 @@ describe('auditoria issue 31', () => {
     if ('schiffle' in items) expect(isChallengeDone(challengeById('corrida-baechle')!, g.state.flags)).toBe(true)
     expect(g.state.evidence).toEqual([])
     expect(Object.values(g.state.profile.de).every(s => s.demonstrado === 0)).toBe(true)
-    g.state.player = { ...g.state.lena }
+    g.state.player = { ...g.state.posAtividade.lena }
     step(g, 0.1)
     expect(g.state.node).not.toBe('lena_oi')
     if ('croissant' in items) {
@@ -254,7 +254,7 @@ it('corrida recusada permanece encerrada e o cartão não força repetir', () =>
     cityName: next.city.name, destinations: cityProgressSummary(next.city.id).destinations })
   expect(doneCard).toContain('data-missao-action="station"')
   expect(doneCard).toContain('data-missao-action="new-visit"')
-  next.state.player = { ...next.state.lena }
+  next.state.player = { ...next.state.posAtividade.lena }
   step(next, 0.1)
   expect(next.state.node).toBeNull()
 })

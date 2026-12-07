@@ -18,7 +18,7 @@ import { isBlocked } from '../core/map.ts'
 import { applyStoryletConsequences, effectiveChoiceCost } from '../core/storylets.ts'
 import { world } from '../content/world.ts'
 import { createHud, completedChallengeIds, newlyCompletedChallenges, renderBubbleHtml, renderDialogHtml, renderStartScreenHtml, atualizarRotulo, type RotuloEl } from './hud.ts'
-import { subtituloDaCidade } from './cidade-compat.ts'
+import { subtituloDaCidade } from '../core/pacote-cidade.ts'
 import { cidadeSintetica, mapaSintetico } from './cidade-sintetica.fixture.ts'
 import type { View } from '../render/scene.ts'
 import { renderForecastCard } from './missao.ts'
@@ -39,7 +39,7 @@ import {
 
 function openLena(level: 'A1' | 'A2' | 'B1') {
   const g = newGame(freiburg, freiburgMapa, level, {}, rpg)
-  g.state.player = { ...g.state.lena }
+  g.state.player = { ...npcPos(g, 'lena') }
   for (let i = 0; i < 10 && g.state.phase !== 'dialogo'; i++) step(g, 0.1)
   return g
 }
@@ -309,7 +309,7 @@ describe('integração jogável: perguntar fora de missão, profissões, explora
     for (const npc of Object.values(CANONICAL_KNOWLEDGE.npcs)) {
       const city = world.cities[npc.city]?.content
       expect(city, `cidade ausente: ${npc.city}`).toBeDefined()
-      const exists = city.npcs.some(n => n.id === npc.id) || (city.lostItem && npc.id === 'lena')
+      const exists = city.npcs.some(n => n.id === npc.id)
       expect(exists, `NPC ${npc.city}/${npc.id} em conhecimento.json não existe em world`).toBe(true)
     }
 
@@ -400,7 +400,7 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
     expect(newlyCompletedChallenges('freiburg', g2.state.flags, seen)).toEqual([])
 
     // Andar perto da Lena não dispara startEscape nem abre lena_oi
-    g2.state.player = { ...g2.state.lena }
+    g2.state.player = { ...npcPos(g2, 'lena') }
     for (let i = 0; i < 20; i++) step(g2, 0.1)
     expect(g2.state.node).not.toBe('lena_oi')
     expect(g2.state.boat).toBe('devolvido')

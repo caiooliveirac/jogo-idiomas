@@ -77,7 +77,7 @@ describe('pacotes limpos: zero campos fantasmas de Freiburg nas 4 cidades não-F
       expect(Object.keys(map.anchors).sort(), id).toEqual(['lookAt', 'start'])
       expect(map.branchOk, id).toBeUndefined()
       expect(map.branchWrong, id).toBeUndefined()
-      expect(content.lostItem, id).toBeUndefined()
+      expect('lostItem' in content, id).toBe(false)
       expect(content.atividades ?? [], id).toEqual([])
       expect(content.comercio ?? {}, id).toEqual({})
     }

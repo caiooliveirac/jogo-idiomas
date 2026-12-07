@@ -1,10 +1,9 @@
 // Quadro Não Linear da Cidade + Cartões de Missão (issues #3, #25 e #28).
 // Permite escolher livremente entre todas as opções simultâneas da cidade (por interesse, habilidade ou NPC),
 // mantendo previsão antes da quest e evidência real depois (XP do personagem ≠ proficiência do idioma).
-import { has, type Game } from '../core/game.ts'
+import { atividadeEmAndamento, has, type Game } from '../core/game.ts'
 import type { Level, Word } from '../core/types.ts'
 import { npcProgress } from '../core/storylets.ts'
-import { aguardandoDesafio, atividadeEmAndamento } from './cidade-compat.ts'
 import {
   LANG_SKILLS,
   SKILL_SHORT,
@@ -30,7 +29,6 @@ const ASSIST_LABEL: Record<Assist, string> = {
 
 const INTEREST_PT: Record<string, string> = {
   historia: 'História',
-  'historia-baechle': 'História do Bächle',
   amizade: 'Amizade',
   cidade: 'Cidade',
   gastronomia: 'Gastronomia',
@@ -333,7 +331,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
   const done = isChallengeDone(challenge, doneFlags)
   const allDone = allChallenges.length > 0 && allChallenges.every(c => isChallengeDone(c, doneFlags))
   const nextPending = allChallenges.find(c => !isChallengeDone(c, doneFlags))
-  const aguardando = aguardandoDesafio(challenge)
+  const aguardando = challenge.aguardando ?? null
   const missaoAguardando = aguardando && !doneFlags.includes(aguardando.flag)
   const langName = langDisplayName(challenge.lang)
   const currentNpc = npcStatuses.find(n => n.npcId === challenge.contexto.npc)

@@ -12,7 +12,7 @@ const dialog: Dialog = {
   },
 }
 const barks: Barks = { wie_bitte: { who: 'zia', de: '¿Cómo?', pt: 'Como?' } }
-const tuning: LevelTuning = { boatSpeed: 1, headStart: 0, boatVisible: Infinity, marker: false, lenaWait: 0, gloss: 'sempre' }
+const tuning: LevelTuning = { marker: false, gloss: 'sempre' }
 
 export const desafioSintetico: ChallengeDef = {
   id: 'vila-sintetica-cumprimento', v: CHALLENGE_SCHEMA, lang: 'es',
@@ -54,9 +54,5 @@ export const mapaSintetico: MapData = {
   boxes: [],
   props: [],
   labels: [],
-  water: [],
-  branchOk: [],
-  branchWrong: [],
-  // Âncoras ainda exigidas pelo tipo atual do núcleo (t1/#619 relaxa); a cidade não usa nenhuma.
-  anchors: { start: { x: 0, z: 0 }, hug: { x: 0, z: 0 }, lena: { x: 0, z: 0 }, lenaWait: { x: 0, z: 0 }, decoys: [], clumps: [] },
+  anchors: { start: { x: 0, z: 0 } },
 }

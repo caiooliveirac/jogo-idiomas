@@ -107,6 +107,23 @@ export function nomeIdioma(lang: string, city?: Pick<CityContent, 'pacote'>): st
   return IDIOMAS[l]?.nome ?? l
 }
 
+/** Subtítulo da tela inicial declarado no pacote da cidade (sem hardcode por idioma/cidade). */
+export function subtituloDaCidade(city: Pick<CityContent, 'pacote'> | undefined): string | undefined {
+  return city?.pacote?.idioma?.subtituloInicio
+}
+
+/** O que sobrevive à nova visita segundo o pacote da cidade (desafios irrepetíveis, prefixos de flags e de nós). */
+export function preservarEmNovaVisita(
+  city: Pick<CityContent, 'pacote' | 'memoria'> | undefined,
+): { desafios: string[]; flags: string[]; nos: string[] } {
+  const decl = city?.pacote?.preservarEmNovaVisita
+  return {
+    desafios: [...(decl?.desafios ?? [])],
+    flags: [...(decl?.flags ?? city?.memoria ?? [])],
+    nos: [...(decl?.nos ?? [])],
+  }
+}
+
 /** Para onde a câmera olha ao chegar: `anchors.lookAt`, senão o primeiro morador, senão o centro do mapa. */
 export function orientacaoInicial(map: MapData, city?: Pick<CityContent, 'npcs'>): { alvo: Vec; heading: number } {
   const s = map.anchors.start
@@ -158,12 +175,25 @@ export function validarPacoteCidade(cityId: string, entry: { content: CityConten
   const { content: city, map } = entry
   const err: string[] = []
   const where = `${cityId}`
-  const b = map.bounds, s = map.anchors.start
-  if (!s || s.x < b.minX || s.x > b.maxX || s.z < b.minZ || s.z > b.maxZ) err.push(`${where}: anchors.start fora do mapa`)
+  if (!city.id?.trim()) err.push(`${where}: content.id ausente`)
+  if (!city.name?.trim()) err.push(`${where}: content.name ausente`)
+  if (!city.lang?.trim()) err.push(`${where}: content.lang ausente`)
+  if (!city.intro?.trim()) err.push(`${where}: content.intro ausente`)
+  if (!city.helpers?.repeat?.trim() || !city.helpers?.slow?.trim()) err.push(`${where}: helpers (repeat/slow) ausentes`)
+  const b = map?.bounds
+  const s = map?.anchors?.start
+  if (!b || typeof b.minX !== 'number' || typeof b.maxX !== 'number' || typeof b.minZ !== 'number' || typeof b.maxZ !== 'number') {
+    err.push(`${where}: map.bounds ausente`)
+  } else if (!s || typeof s.x !== 'number' || typeof s.z !== 'number') {
+    err.push(`${where}: anchors.start ausente`)
+  } else if (s.x < b.minX || s.x > b.maxX || s.z < b.minZ || s.z > b.maxZ) {
+    err.push(`${where}: anchors.start fora do mapa`)
+  }
   for (const lv of ['A1', 'A2', 'B1'] as const) {
-    const t = city.tuning[lv]
+    const t = city.tuning?.[lv]
     if (!t || typeof t.marker !== 'boolean' || !['sempre', 'toque', 'ajuda'].includes(t.gloss)) err.push(`${where}: tuning ${lv} incompleto (gloss/marker)`)
-    if (!city.barks[lv]?.wie_bitte) err.push(`${where}: barks ${lv} sem wie_bitte`)
+    const wb = city.barks?.[lv]?.wie_bitte
+    if (!wb || !wb.de?.trim() || !wb.pt?.trim()) err.push(`${where}: barks ${lv} sem wie_bitte`)
   }
   const reais = new Set([...city.npcs.map(n => n.id), ...(city.spots ?? []).flatMap(sp => [sp.id, ...(sp.speaker ? [sp.speaker] : [])])])
   const ids = city.npcs.map(n => n.id)

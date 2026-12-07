@@ -156,14 +156,6 @@ export interface LevelTuning {
   /** Seta/gesto apontando o objetivo. */
   marker: boolean
   gloss: 'sempre' | 'toque' | 'ajuda'
-  /** @deprecated (t5 remove) espelho de `tuningPorNivel.velocidade` da atividade correnteza, lido por render/ até t3. */
-  boatSpeed?: number
-  /** @deprecated (t5 remove) espelho de `tuningPorNivel.vantagem`. */
-  headStart?: number
-  /** @deprecated (t5 remove) espelho de `tuningPorNivel.visivel`. */
-  boatVisible?: number
-  /** @deprecated (t5 remove) espelho de `tuningPorNivel.esperaRival`. */
-  lenaWait?: number
 }
 
 export interface Word { de: string; pt: string; re: string }
@@ -195,11 +187,6 @@ export interface CityContent {
   npcs: NpcDef[]
   /** Pontos de exploração interativos da cidade (sem duplicar NPCs). */
   spots?: ExploreSpotDef[]
-  /**
-   * @deprecated (t5 remove) era o interruptor do barquinho de Freiburg. O núcleo não lê mais: use `atividades`.
-   * Fica opcional só para render/ e ui/ compilarem até t3/t4 (derivado de `atividades` em Freiburg).
-   */
-  lostItem?: boolean
   /** Atividades modulares da cidade (core/atividades): o núcleo as opera sem conhecer personagens. */
   atividades?: AtividadeDef[]
   /** Lojas/balcões declarativos (core/comercio.ts), por id. */

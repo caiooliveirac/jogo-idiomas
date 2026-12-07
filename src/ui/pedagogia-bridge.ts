@@ -6,7 +6,8 @@ import { ORDERS } from '../content/encomendas/index.ts'
 import { discoveryChallengeId, discoveryRewardFlags, restoreDiscoveries, type DiscoveryDef } from '../core/descobertas.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
-import { activeChallenge, npcHasKnowledge, type Game } from '../core/game.ts'
+import { activeChallenge, desafioDeAtividadeEmCurso, npcHasKnowledge, npcStatusAtividade, type Game } from '../core/game.ts'
+import { preservarEmNovaVisita } from '../core/pacote-cidade.ts'
 import { normalizeDiary } from '../core/diario.ts'
 import { captureCityInteriors, clearActiveCityInteriors, type SavedCityInteriors } from '../core/interiores.ts'
 import { destinations } from '../core/world.ts'
@@ -20,9 +21,8 @@ import {
   cloneNpcMemoryMap, npcIsInteractive, npcProgress,
   type CityProgress as StoryletCityProgress,
 } from '../core/storylets.ts'
-import type { Level } from '../core/types.ts'
+import type { CityContent, Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
-import { desafioEventoAtividade, npcsAtividade, npcStatusAtividade, preservarEmNovaVisita } from './cidade-compat.ts'
 
 export type { ChallengeDef, ChoiceReason, CityProgress, DiscoveryProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
 export type { SavedCityInteriors }
@@ -252,37 +252,40 @@ export interface NpcChoiceStatus {
   focused: boolean
 }
 
+/** A cidade lembra das escolhas do jogador? (memória genérica para a tela inicial) */
+export function memoriaCidade(city: Pick<CityContent, 'id' | 'atividades'>, saved: SavedState): boolean {
+  const key = city.id.trim().toLowerCase()
+  const w = saved.world?.[key]
+  if (w && (w.flags.length > 0 || w.completedStorylets.length > 0 || Object.keys(w.npcMemory).length > 0)) return true
+  const p = saved.progresso[key]
+  if (p && hasCityProgressData(p)) return true
+  if (saved.lenaAmiga && Boolean(city.atividades?.length)) return true
+  return false
+}
+
 /** Lista todos os NPCs interativos simultâneos da cidade com progresso e memória real. */
 export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   const s = g.state
   const chs = g.city.challenges ?? []
   const out: NpcChoiceStatus[] = []
-  // Participantes de atividade: o bloco de compatibilidade fornece o status completo (t5 religa ao
-  // hook do núcleo). Desde t1 (#619) a Lena também está em city.npcs: entra uma vez só, aqui.
-  const daAtividade = npcsAtividade(g)
-  const idsAtividade = new Set(daAtividade.map(st => st.npcId))
-  for (const st of daAtividade) out.push(st)
   for (const n of g.city.npcs) {
-    // Morador já listado acima como participante de atividade não duplica no quadro.
-    if (idsAtividade.has(n.id)) continue
-    if (!npcIsInteractive(g.city, n)) continue
+    const at = npcStatusAtividade(g, n.id)
+    if (!at && !npcIsInteractive(g.city, n)) continue
     const p = npcProgress(s, g.city, n.id)
-    if ((n.if || !n.node) && !p.available && !p.done) continue
+    if (!at && (n.if || !n.node) && !p.available && !p.done) continue
     const ch = chs.find(c => c.contexto.npc === n.id)
-    const base: NpcChoiceStatus = {
+    out.push({
       npcId: n.id,
       name: p.name,
       role: p.role,
-      summary: p.summary,
-      challengeId: p.activeStorylet?.challengeId ?? ch?.id,
-      affinity: p.affinity,
+      summary: at?.resumo ?? p.summary,
+      challengeId: at?.desafioId ?? p.activeStorylet?.challengeId ?? ch?.id,
+      affinity: at ? at.afinidade : p.affinity,
       priceDelta: p.priceDelta,
-      done: p.done,
-      available: p.available || npcHasKnowledge(g, n.id),
+      done: at ? at.feito : p.done,
+      available: at ? at.disponivel : (p.available || npcHasKnowledge(g, n.id)),
       focused: s.activeNpcFocus === n.id,
-    }
-    const atividade = npcStatusAtividade(g, n.id)
-    out.push(atividade ? { ...base, ...atividade } : base)
+    })
   }
   return out
 }
@@ -321,7 +324,7 @@ export function captureMemory(
   for (const ch of g.city.challenges ?? []) {
     if (isChallengeDone(ch, g.state.flags)) continue
     const assists = [...(g.state.challengeAssists[ch.id] ?? [])]
-    if (active?.id === ch.id || desafioEventoAtividade(g, ch) ||
+    if (active?.id === ch.id || desafioDeAtividadeEmCurso(g, ch.id) ||
         g.state.evidence.some(e => e.challengeId === ch.id && !e.ok)) assists.push('escolha-guiada')
     if (assists.length) challengeAssists[ch.id] = [...new Set(assists)]
   }

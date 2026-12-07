@@ -2,13 +2,11 @@
 import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { Game } from '../core/game.ts'
 import {
-  CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose,
-  glossAgora, grab, has, hint, lockedChoices, navigateToReference, npcHasKnowledge, npcPos, sayFree, triggerProfessionAction,
+  CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, barraAtividade,
+  catchable, choose, glossAgora, grab, has, hint, interacaoAtividade, lockedChoices, navigateToReference,
+  npcHasKnowledge, npcPos, npcStatusAtividade, sayFree, subtituloFim, triggerProfessionAction,
   useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
-import {
-  interacaoAtividade, npcStatusAtividade, participantesAtividade, progressoAtividade, resumoFim, workClock,
-} from './cidade-compat.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeDiscoveryDestination,
@@ -92,12 +90,10 @@ export interface StartScreenOpts {
   cityName: string
   lang: string
   visits: number
-  /** Subtítulo de primeira vindo do pacote da cidade (CityContent.subtituloInicio). */
+  /** Subtítulo de primeira visita vindo do pacote da cidade (pacote.idioma.subtituloInicio). */
   subtituloInicio?: string
   /** A cidade lembra das escolhas do jogador (memória genérica, não um booleano por personagem). */
   hasMemory?: boolean
-  /** @deprecated alias de transição de `hasMemory`; será removido na auditoria t5 (#623). */
-  friend?: boolean
   savedLevel?: Level
   completedTitles?: readonly string[]
   nextTitle?: string
@@ -127,7 +123,7 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     progressHtml = `<div class="inicio-progresso" aria-label="Progresso salvo">${doneLine}${nextLine}</div>`
   }
 
-  const hasMemory = opts.hasMemory ?? opts.friend ?? false
+  const hasMemory = opts.hasMemory ?? false
   const visitLine = opts.visits
     ? `Visita nº ${opts.visits + 1}.${hasMemory ? ' A praça lembra das suas escolhas.' : ''}`
     : opts.subtituloInicio ?? `Uma praça viva com vários moradores disponíveis em ${langName}.`
@@ -769,7 +765,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
     $('#fim').innerHTML = `<div class="card">
       <h2>Fim da visita · ${esc(s.level)}</h2>
-      <p class="sub">${esc(resumoFim(g))}</p>
+      <p class="sub">${esc(subtituloFim(g))}</p>
       <p class="hint">Personagem: Nível ${esc(String(s.hero.level))} (${esc(String(s.hero.xp))} XP · progressão de RPG, separada do perfil do idioma).</p>
       ${evidenceBlock}
       <ul class="log">${s.log.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Passeio tranquilo pela praça.</li>'}</ul>
@@ -880,7 +876,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       }
 
       const bar = $('#corrida')
-      const prog = inside ? null : progressoAtividade(g)
+      const prog = inside ? null : barraAtividade(g)
       bar.hidden = !prog
       if (prog) {
         ;($('#corrida i')).style.width = `${Math.min(100, prog.progresso * 100)}%`
@@ -915,23 +911,18 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       // Nomes de rua e setas de direção ficam só no minimapa.
       const candidatos: [string, string, { x: number; z: number }, number, boolean, string?][] = []
       if (inside) {
-        for (const lbl of interiorLabels(inside, workClock(g))) {
+        for (const lbl of interiorLabels(inside, s.workClock)) {
           candidatos.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
         }
       } else {
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-        const idsPacote = new Set(g.city.npcs.map(n => n.id))
         const rotuloMorador = (id: string, nome: string, y: number) => {
-          const aff = npcStatusAtividade(g, id)?.affinity ?? s.npcMemory[id]?.affinity ?? 0
+          const aff = npcStatusAtividade(g, id)?.afinidade ?? s.npcMemory[id]?.affinity ?? 0
           candidatos.push([nome, aff > 0 ? `${nome} ♥` : nome, npcPos(g, id), y, true])
         }
         for (const n of g.city.npcs) {
           if (n.if && !has(s, n.if)) continue
           rotuloMorador(n.id, g.city.speakers[n.who] ?? n.id, 2.3)
-        }
-        for (const p of participantesAtividade(g)) {
-          if (idsPacote.has(p.id)) continue
-          rotuloMorador(p.id, g.city.speakers[p.id] ?? p.id, p.rotuloY)
         }
         for (const sp of g.city.spots ?? []) candidatos.push([sp.label, sp.label, sp.at, 1.6, true])
         for (const p of orderProps) candidatos.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])

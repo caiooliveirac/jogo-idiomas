@@ -3,18 +3,11 @@
 import type { CorrentezaDef } from '../core/atividades/index.ts'
 import type { ComercioDef } from '../core/comercio.ts'
 import type { GatilhoTrilha } from '../core/pacote-cidade.ts'
-import type { Level } from '../core/types.ts'
 
 export const TUNING_BAECHLE: CorrentezaDef['tuningPorNivel'] = {
   A1: { velocidade: 1.3, vantagem: 3, visivel: Infinity, esperaRival: 3.2 },
   A2: { velocidade: 1.7, vantagem: 6, visivel: Infinity, esperaRival: 2.6 },
   B1: { velocidade: 2.3, vantagem: 16, visivel: 7, esperaRival: 2.0 },
-}
-
-/** Espelho @deprecated (t5 remove) dos campos antigos de `LevelTuning` lidos por render/ até t3. */
-export const espelhoTuningBaechle = (lv: Level) => {
-  const t = TUNING_BAECHLE[lv]
-  return { boatSpeed: t.velocidade, headStart: t.vantagem, boatVisible: t.visivel, lenaWait: t.esperaRival }
 }
 
 export const atividadeBaechle: CorrentezaDef = {
@@ -84,8 +77,13 @@ export const atividadeBaechle: CorrentezaDef = {
     logIscaErrada: 'Pegou o barco errado; a reação da Lena ajudou a entender qual era.',
     logIgnorou: 'Escolheu seguir o passeio em vez de ajudar a Lena.',
     logCorridaB1: 'Na corrida, só a fala da Lena explicava que era preciso empurrar o barco preso nas folhas.',
-    rotuloPegar: 'Pegar o barquinho',
-    rotuloEmpurrar: 'Empurrar o barquinho',
+    rotuloPegar: 'Pegar este barco',
+    rotuloEmpurrar: 'Empurrar o barco',
+    fimFuga: 'grade',
+    fimCorrida: 'Kaufhaus',
+    fimVenceu: 'Você ganhou a corrida de barquinhos!',
+    fimPerdeu: 'A Lena chegou antes — mas você ganhou um barquinho de madeira!',
+    resumoConcluido: 'Barquinho devolvido · corrida livre após a padaria',
   },
 }
 
