@@ -20,8 +20,10 @@ export interface PalavraAlvo {
   c?: string
   /** Posto do lema por frequência (1 = mais comum). */
   r?: number
-  /** Formas flexionadas comuns. */
+  /** Formas flexionadas comuns do pacote (só para mostrar: o lematizador mistura lemas, ex. "seine" em "sein"). */
   f?: string[]
+  /** Alternativas curadas que valem como resposta escrita. */
+  alt?: string[]
   /** Frase do Tatoeba: [alvo, português, id, autor]. */
   ex?: [string, string, number, string]
   /** O léxico de alguma cidade já ensina. */
@@ -119,12 +121,12 @@ export function opcoesSentido(lista: ListaAlvo, alvo: PalavraAlvo, semente = 0):
 }
 
 const sem = (s: string) => s.replace(/ß/g, 'ss').replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/ue/g, 'ü')
-/** Resposta escrita confere com a palavra (com ou sem artigo, caixa livre, ss por ß, ae/oe/ue por umlaut, alternativas, pronúncia sem tom). */
+/** Resposta escrita confere com a palavra (com ou sem artigo, caixa livre, ss por ß, ae/oe/ue por umlaut, alternativas curadas, pronúncia sem tom; flexões do pacote não valem). */
 export function confere(lang: string, p: PalavraAlvo, resposta: string): boolean {
   const r = normalizeTerm(resposta, lang)
   if (!r) return false
   const alvo = normalizeTerm(p.l, lang)
-  if (r === alvo || sem(r) === sem(alvo) || (p.f ?? []).some(f => normalizeTerm(f, lang) === r)) return true
+  if (r === alvo || sem(r) === sem(alvo) || (p.alt ?? []).some(f => normalizeTerm(f, lang) === r)) return true
   // Pinyin (ou outra pronúncia dada) vale sem tom, sem espaço e sem número de tom: "ni hao", "nǐhǎo", "ni3hao3".
   return !!p.p && semTom(r) !== '' && semTom(r) === semTom(p.p)
 }

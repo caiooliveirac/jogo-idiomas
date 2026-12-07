@@ -75,9 +75,10 @@ export interface PraticaDeps {
 /** Controlador DOM: uma rodada de até 5 cartões. */
 export function createPratica(lista: ListaAlvo, d: PraticaDeps) {
   let fila: ItemPratica[] = []
-  let i = 0, acertos = 0, total = 0
+  let i = 0, acertos = 0, total = 0, rodada = 0
   let fase: FasePratica | null = null
-  const semente = () => i * 7919 + total
+  // fixa por cartão (inclusive no retorno da resposta): muda só de um cartão ou de uma rodada para outra
+  const semente = () => i * 7919 + rodada * 31
   function paint() {
     if (!fase) { d.container.hidden = true; d.container.innerHTML = ''; return }
     d.container.hidden = false
@@ -96,7 +97,7 @@ export function createPratica(lista: ListaAlvo, d: PraticaDeps) {
     fase = { ...fase, resposta: { ok, ...extra } }
     paint()
   }
-  function abrir() { fila = d.fila(); i = 0; acertos = 0; total = 0; mostrar() }
+  function abrir() { fila = d.fila(); rodada++; i = 0; acertos = 0; total = 0; mostrar() }
   d.container.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pratica]')
     if (!b || !fase) return

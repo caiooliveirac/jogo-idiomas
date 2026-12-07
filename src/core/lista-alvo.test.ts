@@ -71,6 +71,14 @@ describe('lista-alvo A1 de alemão', () => {
     expect(confere('de', k, '  ')).toBe(false)
   })
 
+  it('flexão do pacote não vale como resposta ("seine" não é "sein"); alternativa curada vale', () => {
+    const sein = achar('sein')
+    expect(sein.f).toContain('seine')
+    expect(confere('de', sein, 'seine')).toBe(false)
+    expect(confere('de', sein, 'sein')).toBe(true)
+    expect(confere('de', { l: 'Handy', pt: 'celular', alt: ['Mobiltelefon'] }, 'mobiltelefon')).toBe(true)
+  })
+
   it('opções de sentido: três, sem repetir, com a certa no índice dito', () => {
     const p: PalavraAlvo = achar('Apfel')
     const { opcoes, certa } = opcoesSentido(L, p, 42)

@@ -142,10 +142,11 @@ function gerar(lang) {
     v: 1, lang, nivel, versao: `${lang}-${nivel.toLowerCase()}-${p?.built ?? 'sem-pacote'}`, criterio: modo,
     fontes: (p?.sources ?? []).filter(s => ['wordfreq', 'ud', 'tatoeba'].includes(s.id)).map(s => ({ id: s.id, nome: s.name, licenca: s.license, url: s.url })),
     palavras: linhas.map(({ l, a, pt, pron, alts, conceito, li, rf }) => {
-      const f = [...new Set([...alts, ...(li !== undefined ? formas.get(li) ?? [] : [])])].filter(x => x !== l)
+      const alt = [...new Set(alts)].filter(x => x !== l)
+      const f = [...new Set(li !== undefined ? formas.get(li) ?? [] : [])].filter(x => x !== l && !alt.includes(x))
       return {
         l, ...(a ? { a } : {}), pt, ...(pron ? { p: pron } : {}), ...(conceito ? { k: conceito } : {}),
-        ...(li !== undefined ? { c: p.pos[li], r: li + 1 } : rf ? { r: rf } : {}), ...(f.length ? { f } : {}),
+        ...(li !== undefined ? { c: p.pos[li], r: li + 1 } : rf ? { r: rf } : {}), ...(alt.length ? { alt } : {}), ...(f.length ? { f } : {}),
         ...(li !== undefined && exemplo.has(li) ? { ex: exemplo.get(li) } : {}), ...(doJogo.has(chave(l)) ? { jogo: 1 } : {}),
       }
     }),
