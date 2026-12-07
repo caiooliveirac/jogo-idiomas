@@ -8,12 +8,12 @@
 não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
 
  Test Files  175 passed (175)
-      Tests  3159 passed (3159)
-   Start at  17:08:27
-   Duration  365.70s (tests 86%, import 13%, transform 1%)
+      Tests  3164 passed (3164)
+   Start at  17:26:52
+   Duration  377.83s (tests 87%, import 12%)
 
-    Isolate  175 workers spawned · ~155ms startup each (spawn + environment, per file)
-             at least ~26.91s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  175 workers spawned · ~118ms startup each (spawn + environment, per file)
+             at least ~20.54s faster with isolate: false — reuses workers across files instead of one per file
 
 OK  CLAUDE.md: 1023 B / 1024 B
 OK  docs/constituicao.md: 5632 B / 6144 B
@@ -105,7 +105,7 @@ Cidades validadas: 5 · Quests: 13 · Desafios: 14
   [PASS] cairo (arz) — densidade: 6 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 13 locais nomeados / 9 placas (meta 6–8) · áudio: 0/181 MP3 (0%), 6264 chars pendentes
   [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/612 MP3 (0%), 9955 chars pendentes
 Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/6343 marcados com bytes · total mundo: 1/6338 MP3, 276684 chars pendentes
-Custos / fronteira: 0 referências a APIs pagas em src/ (395 arquivos)
+Custos / fronteira: 0 referências a APIs pagas em src/ (394 arquivos)
 Constituição: 42 links relativos verificados (0 quebrados)
 
 Checklist de prova no jogo (regras não automatizáveis estaticamente):
@@ -189,3 +189,4 @@ OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
 OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
 OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
 OK    percursoCompleto (390×844) 1.0000 [1, 1]
+CHECK_EXIT=0

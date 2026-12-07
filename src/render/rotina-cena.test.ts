@@ -81,7 +81,7 @@ function montar(semente: number) {
   vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
   vi.stubGlobal('window', { devicePixelRatio: 1 })
   const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
-  g.state.rotinaSemente = semente
+  g.state.rotinaFase = semente
   const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa))
   return { g, view }
 }
@@ -171,9 +171,12 @@ describe('rotina viva dos moradores na cena (#593)', () => {
     }
     expect(achou, 'Joris: parada com troca de gesto e caminhada até outro ponto').not.toBeNull()
     expect(achou!.parada).toBeGreaterThan(3)
-    // o passante não tem .glb: anda (mais de 4 m), vira e mexe o braço em vez de ficar estátua
+    // o passante não tem .glb: anda (circuito curto Rathaus/praça/banco do t1: mais de 4 m percorridos e
+    // mais de 2,5 m entre pontos), vira e mexe o braço em vez de ficar estátua
+    const percorrido = passantPos.slice(1).reduce((s, p, i) => s + d(p, passantPos[i]), 0)
     const xs = passantPos.map(p => p.x)
-    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(4)
+    expect(percorrido).toBeGreaterThan(4)
+    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(2.5)
     expect(Math.max(...passantRumo) - Math.min(...passantRumo)).toBeGreaterThan(1)
     expect(Math.max(...passantBraco) - Math.min(...passantBraco)).toBeGreaterThan(0.1)
     expect(pior).toBeLessThan(0.05)

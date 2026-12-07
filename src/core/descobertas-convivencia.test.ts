@@ -76,7 +76,6 @@ describe('convivência de descobertas após merge', () => {
             minima[patrol.id+'-ciclo'] = Math.min(minima[patrol.id+'-ciclo']??Infinity,...patrol.positions.map(p=>dist(g.state.player,p)))
           }
           for (const patrol of patrols) {
-            // posição viva do núcleo (rotina-viva.ts: paradas com duração própria), a mesma que a cena desenha
             minima[patrol.id+'-vivo'] = Math.min(minima[patrol.id+'-vivo']??Infinity, dist(g.state.player, npcPos(g, patrol.id)))
           }
         }

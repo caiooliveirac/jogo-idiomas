@@ -347,9 +347,9 @@ describe('Freiburg: gatilho não engole a história', () => {
   it('com capítulo pendente (Nico no começo da história), a conversa livre não abre; sem capítulo, abre', () => {
     const g = novo()
     const nico = freiburg.npcs.find(n => n.id === 'nico')!
-    // o Nico roda de bicicleta (rotina viva): o jogador chega perto de onde ele está agora
-    const agora = npcPos(g, 'nico')
-    g.state.player = { x: agora.x + 1, z: agora.z }
+    // Nico faz ronda de bicicleta: chega-se a ele onde a rotina viva (núcleo) diz que está
+    const p = npcPos(g, 'nico')
+    g.state.player = { x: p.x + 1, z: p.z }
     expect(capituloAtual(g.state, nico)?.node).toBe('nico_oi')
     expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
     g.state.flags.push('nico:c1') // 1º capítulo feito; o próximo espera 'nico:weg'
@@ -363,7 +363,8 @@ describe('Freiburg: gatilho não engole a história', () => {
       const g = novo()
       const n = freiburg.npcs.find(x => x.id === id)!
       expect(n.if, id).toBeUndefined()
-      g.state.player = { x: n.at.x + 1, z: n.at.z }
+      const p = npcPos(g, id)
+      g.state.player = { x: p.x + 1, z: p.z }
       expect(capituloAtual(g.state, n)?.node, id).toBe(`${id}_oi`)
       expect(moradorParaConversaLivre(g, temFicha), id).toBeNull()
       g.state.flags.push(`${id}:c1`)

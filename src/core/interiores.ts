@@ -3,7 +3,7 @@
 // contrato declarativo de interações por interface, persistência sanitizada e validação estrutural.
 import { escala } from './escala.ts'
 import type { Side, Solid } from './entrada.ts'
-import { capituloAtual, type Game, type State } from './game.ts'
+import { capituloAtual, npcPos, type Game, type State } from './game.ts'
 import { dist, isBlocked, walkingRoute, type MapData } from './map.ts'
 import { ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
@@ -676,7 +676,7 @@ function nearestStreetTriggerId(g: Game, at: Vec): string | null {
   let bestAny: { id: string; d: number } | null = null
 
   for (const npc of g.city.npcs) {
-    const d = dist(at, npc.at)
+    const d = dist(at, npcPos(g, npc.id))
     if (d >= STREET_TALK_RADIUS) continue
     const activeFirst = Boolean(npc.node && !(npc.done && s.flags.includes(npc.done)))
     const activeChapter = Boolean(npc.capitulos?.some(c => matchesFlag(s, c.if) && !s.flags.includes(c.done)))

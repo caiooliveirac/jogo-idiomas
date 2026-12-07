@@ -1,6 +1,9 @@
-[rotina-cena] parada do Joris 5.4 s com gestos Long_Breathe_and_Look_Around/Catching_Breath, depois andou 27.1 m; pior dessincronia 0.0000 m
- ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > entradas distintas mostram moradores em pontos e fases diferentes, inclusive andando; cena = núcleo (< 5 cm) 1866ms
- ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > sem mover o jogador: um morador para, troca de gesto, caminha e para noutro ponto; o boneco sem .glb também anda e vira 567ms
-[rotina-cena] orçamento: 300 quadros, moradores animando no máximo 9/22, média total (moradores+figurantes) 7.8; ator.update nos 8 distantes = 0 (antes do recorte seriam 2400)
- ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > abordar um morador andando: congela na conversa, vira para o jogador e retoma sem salto 231ms
- ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > orçamento mobile: depois da pose inicial, moradores distantes não rodam ator.update; nada vaza de streetRoot 180ms
+stdout | src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > sem mover o jogador: um morador para, troca de gesto, caminha e para noutro ponto; o boneco sem .glb também anda e vira
+[rotina-cena] parada do Joris 6.7 s com gestos Catching_Breath/Long_Breathe_and_Look_Around, depois andou 27.1 m; pior dessincronia 0.0000 m
+ ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > entradas distintas mostram moradores em pontos e fases diferentes, inclusive andando; cena = núcleo (< 5 cm) 809ms
+ ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > sem mover o jogador: um morador para, troca de gesto, caminha e para noutro ponto; o boneco sem .glb também anda e vira 448ms
+stdout | src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > orçamento mobile: depois da pose inicial, moradores distantes não rodam ator.update; nada vaza de streetRoot
+[rotina-cena] orçamento: 300 quadros, moradores animando no máximo 9/22, média total (moradores+figurantes) 8.8; ator.update nos 7 distantes = 0 (antes do recorte seriam 2100)
+ ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > abordar um morador andando: congela na conversa, vira para o jogador e retoma sem salto 204ms
+ ✓ src/render/rotina-cena.test.ts > rotina viva dos moradores na cena (#593) > orçamento mobile: depois da pose inicial, moradores distantes não rodam ator.update; nada vaza de streetRoot 176ms
+      Tests  4 passed (4)

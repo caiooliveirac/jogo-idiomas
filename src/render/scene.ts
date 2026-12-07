@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game, State as GameState } from '../core/game.ts'
 import { boatVisible, interlocutor, npcRotina, objectivePos } from '../core/game.ts'
+import type { EstadoRotina } from '../core/ronda.ts'
 import type { MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
@@ -919,8 +920,8 @@ export function createView(
     const s = estadoAtual
     const talking = interlocutor(s) === n.def.id
     // posição viva = a do núcleo (o relógio dele já desconta o tempo conversando: retoma sem salto)
-    const r = npcRotina(jogoAtual, n.def.id) ?? { pos: n.def.at, velocidade: 0, dir: { x: 0, z: 1 }, andando: false, ponto: 0, parado: 0 }
-    // ronda(): pura do relógio (src/core/ronda.ts), chamada lá dentro com a fase da entrada
+    const r: Pick<EstadoRotina, 'pos' | 'velocidade' | 'dir' | 'andando' | 'lugar' | 'olharPara'> = npcRotina(jogoAtual, n.def.id) ?? { pos: n.def.at, velocidade: 0, dir: { x: 0, z: 1 }, andando: false }
+    // ronda(): pura do relógio (src/core/ronda.ts: rotinaRonda), chamada lá dentro com a fase da entrada
     const pos = r.pos
     const delta = Math.hypot(pos.x - n.mesh.position.x, pos.z - n.mesh.position.z)
     n.mesh.position.set(pos.x, 0, pos.z)
@@ -1001,7 +1002,7 @@ export function createView(
   }
   /** Motor de gesto do morador, refeito a cada entrada na cidade (semente da visita): outra sequência a cada visita. */
   function menteDe(n: (typeof npcs)[number], s: GameState) {
-    const sem = s.rotinaSemente ?? 0
+    const sem = s.rotinaFase ?? 0
     if (!n.mente || n.menteSemente !== sem) {
       n.mente = comportamento(n.def.id, n.papel?.perfil ?? PERFIL_SIMPLES, sem)
       n.menteSemente = sem
@@ -1299,15 +1300,21 @@ export function createView(
       for (const n of npcs) {
         if (!n.def.work) { moradorParado(n, dt); continue }
         const talking = interlocutor(s) === n.def.id
-        // circulação no trabalho (estante → vitrine → balcão), relógio parado na conversa: sem salto
-        const w = trabalho(n.def.at, s.hugWork)
+        // circulação no trabalho do núcleo (npcRotina → rotinaTrabalho: estante → balcão → vitrine), relógio
+        // parado na conversa: sem salto, na mesma posição em que o núcleo a aborda; sem postos, o vai e vem antigo
+        const viva = jogoAtual ? npcRotina(jogoAtual, n.def.id) : null
+        const antigo = viva ? null : trabalho(n.def.at, s.hugWork)
+        const w = viva
+          ? { pos: viva.pos, velocidade: viva.velocidade, sentido: viva.andando ? 1 : 0 }
+          : antigo!
         const delta = Math.hypot(w.pos.x - n.mesh.position.x, w.pos.z - n.mesh.position.z)
         n.mesh.position.set(w.pos.x, 0, w.pos.z)
         const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
-        const lugar = w.posto ?? (w.pos.x < n.def.at.x ? 'estante' : 'balcao')
-        // de frente para quem fala com ela; andando, para onde vai; parada, para o posto
+        const lugar = viva?.lugar ?? antigo?.posto ?? (w.pos.x < n.def.at.x ? 'estante' : 'balcao')
+        // de frente para quem fala com ela; andando, para onde vai; parada, para o que faz no posto
         const alvo = talking ? Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z)
-          : andando ? Math.atan2(w.sentido, 0)
+          : andando ? (viva ? Math.atan2(viva.dir.x, viva.dir.z) : Math.atan2(antigo!.sentido, 0))
+          : viva?.olharPara ? Math.atan2(viva.olharPara.x - w.pos.x, viva.olharPara.z - w.pos.z)
           // parada: na ponta da vitrine arruma a estante (de costas para a rua); no meio e no balcão, atende
           : lugar === 'estante' ? 0 : Math.PI
         virar(n.mesh, alvo, dt, talking ? 6 : 9)

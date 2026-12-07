@@ -7,7 +7,7 @@ import { ORDERS } from './content/encomendas/index.ts'
 import { stationPanel } from './ui/trem.ts'
 import {
   CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, consultWord, useGloss, saveWordInGame, navigateToReference,
-  newGame, npcPos, nudge, sementeDaEntrada, setNpcFocus, setTarget, walkTo, step, grab, TALK_RADIUS, type Game,
+  newGame, npcPos, nudge, setNpcFocus, setTarget, walkTo, step, grab, TALK_RADIUS, type Game,
 } from './core/game.ts'
 import { emptyDiary } from './core/diario.ts'
 import { dist } from './core/map.ts'
@@ -718,11 +718,11 @@ function start(level: Level) {
     },
     rpg,
   )
-  // cada entrada encontra os moradores noutra fase da rotina; o robô (?bot=1) e `?semente=N` fixam a semente
+  // cada entrada encontra os moradores noutra fase da rotina (newGame → faseDeEntrada); o robô (?bot=1) usa a
+  // fase canônica (0) e `?semente=N` fixa a fase para reproduzir uma entrada
   const sementeUrl = Number(new URLSearchParams(location.search).get('semente'))
-  ref.current.state.rotinaSemente = bot ? 0
-    : new URLSearchParams(location.search).has('semente') && Number.isFinite(sementeUrl) ? sementeUrl >>> 0
-    : sementeDaEntrada(Date.now())
+  if (bot) ref.current.state.rotinaFase = 0
+  else if (new URLSearchParams(location.search).has('semente') && Number.isFinite(sementeUrl)) ref.current.state.rotinaFase = sementeUrl >>> 0
   const flags = ref.current.state.flags
   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
     if (!flags.includes(flag)) flags.push(flag)
@@ -922,7 +922,7 @@ function frame(now: number) {
       void conversa.abrir(livre)
     }
     // conversa livre aberta: o morador abordado para (relógio da rotina pausado) e fica de frente para o jogador;
-    // ao fechar, retoma do mesmo ponto (rotina-viva.ts)
+    // ao fechar, retoma do mesmo ponto (npcPausa em game.ts)
     g.state.conversaCom = conversa?.aberta() ? conversaQuem : null
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
