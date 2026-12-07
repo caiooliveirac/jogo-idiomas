@@ -11,8 +11,8 @@ yes	sim	ja
 I	eu	ich
 you	você (informal)	du
 he	ele	er
-she_they	ela; eles; Sie: o senhor, a senhora	sie
-it	ele, ela (neutro)	es
+she_they	ela; eles, elas	sie
+it	isso; ele, ela (coisa)	es
 we	nós	wir
 you_plural	vocês	ihr
 my	meu	mein
@@ -31,13 +31,13 @@ in	em, dentro	in
 on	sobre, em cima	auf
 out_of	de (origem), para fora	aus
 with	com	mit
-after	para; depois de	nach
+after	depois de	nach
 from_of	de	von
-to	para, a; demais	zu
+to	para, a (direção)	zu
 for	para, por	für
 without	sem	ohne
 until	até	bis
-since	desde, há	seit
+since	desde	seit
 before_in_front	antes de; em frente	vor
 behind	atrás	hinter
 next_to	ao lado de	neben
@@ -79,7 +79,7 @@ sometimes	às vezes	manchmal
 never	nunca	nie
 soon	logo	bald
 later	mais tarde	später
-right_away	já, daqui a pouco; igual	gleich
+right_away	já, logo	gleich
 then	então, depois	dann
 first_adv	primeiro	zuerst
 together	juntos	zusammen
@@ -91,7 +91,7 @@ of_course	claro	natürlich
 really	realmente	wirklich
 exactly	exatamente	genau
 again	de novo	wieder
-something	algo, um pouco	etwas
+something	algo	etwas
 nothing	nada	nichts
 everything	tudo	alles
 all_everyone	todos	alle
@@ -128,7 +128,7 @@ twenty	vinte	zwanzig
 thirty	trinta	dreißig
 hundred	cem	hundert
 thousand	mil	tausend
-first	primeiro (ordinal); só	erst
+first	primeiro	erst
 half	meio	halb
 monday	segunda-feira	der Montag
 tuesday	terça-feira	der Dienstag
@@ -160,7 +160,7 @@ month	mês	der Monat
 year	ano	das Jahr
 hour	hora (duração)	die Stunde
 minute	minuto	die Minute
-clock	relógio; horas	die Uhr
+clock	relógio	die Uhr
 morning	manhã (antes do meio-dia)	der Vormittag
 noon	meio-dia	der Mittag
 afternoon	tarde	der Nachmittag
@@ -181,9 +181,9 @@ punctual	pontual	pünktlich
 human	pessoa, ser humano	der Mensch
 people	pessoas	die Leute
 person	pessoa	die Person
-man	homem; marido	der Mann
-woman	mulher; esposa; senhora	die Frau
-child	criança; filho	das Kind
+man	homem	der Mann
+woman	mulher	die Frau
+child	criança	das Kind
 boy	menino	der Junge
 girl	menina	das Mädchen
 family	família	die Familie
@@ -203,7 +203,7 @@ grandson	neto	der Enkel
 granddaughter	neta	die Enkelin
 uncle	tio	der Onkel
 aunt	tia	die Tante
-friend	amigo; namorado	der Freund
+friend	amigo	der Freund
 girlfriend	amiga; namorada	die Freundin
 neighbor	vizinho	der Nachbar
 colleague	colega	der Kollege
@@ -217,7 +217,7 @@ phone_number	número de telefone	die Telefonnummer
 number	número	die Nummer
 email	e-mail	die E-Mail
 mobile_phone	celular	das Handy
-country	país; campo	das Land
+country	país	das Land
 city	cidade	die Stadt
 village	vilarejo	das Dorf
 language	língua	die Sprache
@@ -232,7 +232,7 @@ to_live	viver	leben
 to_go	ir (a pé)	gehen
 to_drive	ir (de veículo), dirigir	fahren
 to_fly	voar	fliegen
-to_run	correr, andar	laufen
+to_run	correr	laufen
 to_make	fazer	machen
 to_do	fazer	tun
 to_work	trabalhar	arbeiten
@@ -248,7 +248,7 @@ to_know_fact	saber	wissen
 to_know_person	conhecer	kennen
 to_think	pensar	denken
 to_believe	achar, acreditar	glauben
-to_mean	achar, querer dizer	meinen
+to_mean	querer dizer; achar	meinen
 to_see	ver	sehen
 to_hear	ouvir	hören
 to_look	olhar	schauen
@@ -290,7 +290,7 @@ to_close	fechar	schließen
 to_help	ajudar	helfen
 to_wait	esperar	warten
 to_stay	ficar	bleiben
-to_stand	estar de pé; estar escrito	stehen
+to_stand	estar de pé	stehen
 to_sit	estar sentado	sitzen
 to_lie	estar deitado	liegen
 to_put	pôr (em pé)	stellen
@@ -380,7 +380,7 @@ cafe	café (lugar)	das Café
 bakery	padaria	die Bäckerei
 supermarket	supermercado	der Supermarkt
 market	feira, mercado	der Markt
-shop	loja; negócio	das Geschäft
+shop	loja	das Geschäft
 department_store	loja de departamentos	das Kaufhaus
 price	preço	der Preis
 money	dinheiro	das Geld
@@ -501,7 +501,7 @@ postcard	cartão-postal	die Postkarte
 form	formulário	das Formular
 computer	computador	der Computer
 internet	internet	das Internet
-message	mensagem; notícia	die Nachricht
+message	mensagem	die Nachricht
 problem	problema	das Problem
 help	ajuda	die Hilfe
 idea	ideia	die Idee
@@ -536,7 +536,7 @@ snow	neve	der Schnee
 wind	vento	der Wind
 cloud	nuvem	die Wolke
 to_rain	chover	regnen
-to_shine	brilhar; parecer	scheinen
+to_shine	brilhar	scheinen
 warm	quente, morno	warm
 cold	frio	kalt
 hot	quente	heiß
@@ -573,8 +573,8 @@ long	longo	lang
 short	curto	kurz
 fast	rápido	schnell
 slow	devagar	langsam
-easy	fácil; leve	leicht
-difficult	difícil; pesado	schwer
+easy	fácil	leicht
+difficult	difícil	schwer
 right_correct	certo	richtig
 wrong	errado	falsch
 important	importante	wichtig
