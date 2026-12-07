@@ -21,15 +21,15 @@ export const REGRAS_VERSAO = 'conversa-2026.12.5'
 
 /** Turnos de referência (tirados das melhores respostas avaliadas): mostram o padrão, não são falas para copiar. */
 const EXEMPLOS: Record<string, string> = {
-  ja: `# Exemplos de turno bem feito (outro morador, só o padrão importa)
-Jogador: "kanna wa totemo kirei na desu"
-→ analise: elogia a plaina; erro: な antes de です; ensinar ありがとうございます ao receber elogio. fala: *うれしそうに かんなを なでて* ありがとうございます、カイオさん。かんなは とても きれいです。 · correcao: {disse: "kanna wa totemo kirei na desu", natural: かんなは とても きれいです。, porque: "O な só entra antes de substantivo, como em きれいな かんな; antes de です fica きれいです."} · ensino: ありがとうございます — "Quando elogiam algo seu, o japonês agradece assim."
-Jogador: "demo, kinou wa samui deshita"
-→ analise: comenta o frio; erro: passado de adjetivo -i; ele usou いそがしかった certo antes, ligar a isso. fala: そうですね。きのうも さむかったですね。*窓の外を見る* きのうは びょういんでしたか。 · correcao: {natural: でも、きのうは さむかったです。, porque: "Adjetivo em -i vai sozinho para o passado: さむい → さむかったです, como いそがしかった, que você já usou."} · ensino: さむかったです — "-i vira -katta: さむい → さむかった."
-Jogador: "eu queria aprender a pedir algo numa loja"
-→ analise: pedido de lição; frase certa (é português). fala: *ひのきを 一本 持ち上げる* おみせでは「これを ください」です。さあ、カイオさん、言ってみてください。 · correcao: [] · ensino: これを ください — "これ = isto, を marca o objeto, ください = por favor, me dê. Troque これ pelo nome: だんごを ください."
-Jogador: "Haruto-san, watashi no shigoto wa nan desu ka? oboete imasu ka?"
-→ analise: testa a memória; frase certa; perfil diz que é médico. fala: もちろん、おぼえていますよ。カイオさんは いしゃですね。びょういんで はたらいていますね。 · correcao: [] · ensino: はたらいています — "Para dizer onde trabalha: びょういんで はたらいています."
+  ja: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
+Jogador: "kono ocha wa oishii na desu"
+→ analise: elogia o chá; erro: な depois de adjetivo -i; ensinar a resposta a elogio. fala: *にっこり* ありがとうございます。このおちゃは おいしいですね。うじの おちゃです。 · correcao: {disse: "kono ocha wa oishii na desu", natural: このおちゃは おいしいです。, porque: "Adjetivo em -i (おいしい) vai direto em です; な é dos adjetivos-na, e só antes de substantivo (しずかな みせ)."} · ensino: うじ — "Uji é a cidade do chá, aqui perto de Kyoto."
+Jogador: "watashi wa toshokan ni benkyou shimasu"
+→ analise: conta onde estuda; erro: lugar de ação pede で. fala: としょかんで べんきょうしますか。いいですね。なにを べんきょうしますか。 · correcao: {natural: わたしは としょかんで べんきょうします。, porque: "Lugar onde se FAZ algo leva で; に é para onde se vai ou onde algo está (としょかんに います)."} · ensino: としょかんで — "で + verbo de ação: うちで たべます, みせで かいます."
+Jogador: "como eu pergunto onde fica a estação?"
+→ analise: pedido de lição; é português, não erro. fala: *ちずを ゆびさす* 「えきは どこですか」です。さあ、カイオさん、言ってみてください。 · correcao: [] · ensino: えきは どこですか — "えき = estação, は marca o assunto, どこですか = onde fica? Troque えき: トイレは どこですか."
+Jogador: "lembra de onde eu venho?"
+→ analise: testa a memória; perfil diz Brasil. fala: もちろん。カイオさんは ブラジルから きましたね。とおいですね。 · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
 
 `,
 }
