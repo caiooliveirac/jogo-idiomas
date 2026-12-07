@@ -25,7 +25,7 @@ function cenas(n: Level): Dialog {
       }),
       // consequência: o Karim (karim_raqam) contou que o herói vai voltar lá amanhã
       diz('nadia', {
-        A1: ['كريم قالي إنك حترجع له بكرة.', '«Karīm ʾāli innak ḥatirgaʿ lu bukra.» O Karim me disse que você vai voltar lá amanhã.'],
+        A1: ['كريم قالي إنك حترجع له بكرة.', '«Karīm ʾalli innak ḥatirgaʿlu bukra.» O Karim me disse que você vai voltar lá amanhã.'],
         A2: ['كريم قالي إنك حترجع له بكرة. هو شاطر!', 'O Karim me disse que você vai voltar lá amanhã. Ele é bom!'],
         B1: ['كريم قالي إنك حترجع له بكرة عشان التليفون. هو شاطر أوي!', 'O Karim me disse que você vai voltar lá amanhã por causa do celular. Ele é muito bom!'],
       }, 'karim:raqam'),
@@ -40,7 +40,7 @@ function cenas(n: Level): Dialog {
             B1: ['شاي؟ دي مش قهوة يا حبيبي! أنا عندي موز وبلح هنا.', 'Chá? Aqui não é a ahwa, meu querido! Eu tenho bananas e tâmaras aqui.'],
           }),
           diz('nadia', {
-            A1: ['عندي موز وبلح. قول: عايز كيلو موز.', '«ʿAndi mōz wi balḥ. ʾŪl: ʿāyiz kīlu mōz.» Tenho bananas e tâmaras. Diga: quero um quilo de bananas.'],
+            A1: ['عندي موز وبلح. قول: عايز كيلو موز.', '«ʿAndi mōz wi balaḥ. ʾŪl: ʿāyiz kīlu mōz.» Tenho bananas e tâmaras. Diga: quero um quilo de bananas.'],
             A2: ['قول: عايز كيلو موز، لو سمحت.', 'Diga: quero um quilo de bananas, por favor.'],
             B1: ['قول: عايز كيلو موز، لو سمحت.', 'Diga: quero um quilo de bananas, por favor.'],
           }),
@@ -51,9 +51,9 @@ function cenas(n: Level): Dialog {
         ok: true, producoes: ['عايز كيلو موز', 'كيلو موز لو سمحت', 'عايزة كيلو موز', 'عايز كيلو موز لو سمحت'], next: 'nadia_souk_hisab',
       },
       { // curiosidade: o que é o بلح (إيه ده, reencontro com a Salma)
-        de: 'إيه ده؟ بلح؟', pt: por('«ʾĒ da? Balḥ?» O que é isso? Tâmaras?', 'O que é isso? Tâmaras?', 'O que é isso? Tâmaras?'), ok: true, info: true,
+        de: 'إيه ده؟ بلح؟', pt: por('«ʾĒ da? Balaḥ?» O que é isso? Tâmaras?', 'O que é isso? Tâmaras?', 'O que é isso? Tâmaras?'), ok: true, info: true,
         reply: [diz('nadia', {
-          A1: ['آه، ده بلح مصري. جميل!', '«Āh, da balḥ maṣri. Gamīl!» Sim, são tâmaras egípcias. Que legal!'],
+          A1: ['آه، ده بلح مصري. جميل!', '«Āh, da balaḥ maṣri. Gamīl!» Sim, são tâmaras egípcias. Que legal!'],
           A2: ['آه، ده بلح مصري. بلح حلو أوي.', 'Sim, são tâmaras egípcias. Tâmaras muito doces.'],
           B1: ['آه، ده بلح مصري من عندنا. بلح حلو أوي.', 'Sim, são tâmaras egípcias daqui. Tâmaras muito doces.'],
         })],
@@ -80,7 +80,7 @@ function cenas(n: Level): Dialog {
       { // errada: reclamar caro antes de ouvir o preço; reformula com a forma certa (بكام الكيلو)
         de: 'غالي أوي!', pt: por('«Ġāli ʾawi!» Caro demais!', 'Caro demais!', 'Caro demais!'), ok: false,
         reply: [diz('nadia', {
-          A1: ['غالي؟ لسه ما سمعتش السعر! اسأل: بكام الكيلو؟', '«Ġāli? Lissa ma simiʿtš is-siʿr! Isʾal: bikām il-kīlu?» Caro? Você ainda não ouviu o preço! Pergunte: quanto é o quilo?'],
+          A1: ['غالي؟ لسه ما سمعتش السعر! اسأل: بكام الكيلو؟', '«Ġāli? Lissa ma-smiʿtiš is-siʿr! Isʾal: bikām il-kīlu?» Caro? Você ainda não ouviu o preço! Pergunte: quanto é o quilo?'],
           A2: ['غالي؟ لسه ما سمعتش السعر! اسأل: بكام الكيلو؟', 'Caro? Você ainda não ouviu o preço! Pergunte: quanto é o quilo?'],
           B1: ['غالي؟ لسه ما سمعتش السعر يا حبيبي! اسأل: بكام الكيلو؟', 'Caro? Você ainda não ouviu o preço, meu querido! Pergunte: quanto é o quilo?'],
         })],
@@ -96,9 +96,9 @@ function cenas(n: Level): Dialog {
             B1: ['الكيلو بعشرين جنيه بس يا حبيبي. مش غالي!', 'O quilo é só vinte libras, meu querido. Não é caro!'],
           }),
           diz('nadia', {
-            A1: ['خد يا حبيبي، عشرين جنيه. شكرا!', '«Xud ya ḥabībi, ʿišrīn ginēh. Šukran!» Pegue, meu querido, vinte libras. Obrigado!'],
-            A2: ['خد يا حبيبي، عشرين جنيه. شكرا!', 'Pegue, meu querido, vinte libras. Obrigado!'],
-            B1: ['خد يا حبيبي، عشرين جنيه. شكرا، ويلا نرجع تاني!', 'Pegue, meu querido, vinte libras. Obrigado, e volte sempre!'],
+            A1: ['خد يا حبيبي. عشرين جنيه. شكرا!', '«Xud ya ḥabībi. ʿIšrīn ginēh. Šukran!» Pegue, meu querido. São vinte libras. Obrigada!'],
+            A2: ['خد الموز يا حبيبي. عشرين جنيه. شكرا!', 'Pegue as bananas, meu querido. São vinte libras. Obrigada!'],
+            B1: ['خد الموز يا حبيبي. عشرين جنيه. شكرا، وتعالى تاني!', 'Pegue as bananas, meu querido. São vinte libras. Obrigada, e volte sempre!'],
           }),
         ],
       },

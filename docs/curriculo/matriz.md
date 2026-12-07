@@ -760,7 +760,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `kallimni-bishweesh` | 35 | 18 | 7 | 9 | 1 |
+| `kallimni-bishweesh` | 35 | 18 | 6 | 10 | 1 |
 | `actfl-2024` | 3 | 0 | 0 | 0 | 3 |
 | `jogo-cairo` | 1 | 1 | 0 | 0 | 0 |
 
@@ -787,7 +787,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 1 | — |
 | `arz.licao.kallimni-bishweesh-05-02` kallimni-bishweesh · Módulo 5 · tópico 2 | A1 | 1 | 0 | — |
 | `arz.licao.kallimni-bishweesh-06-01` kallimni-bishweesh · Módulo 6 · tópico 1 | A1 | 2 | 0 | — |
-| `arz.licao.kallimni-bishweesh-06-02` kallimni-bishweesh · Módulo 6 · tópico 2 | A1 | 2 | 2 | — |
+| `arz.licao.kallimni-bishweesh-06-02` kallimni-bishweesh · Módulo 6 · tópico 2 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-07-01` kallimni-bishweesh · Módulo 7 · tópico 1 | A1 | 2 | 2 | — |
 | `arz.licao.kallimni-bishweesh-07-02` kallimni-bishweesh · Módulo 7 · tópico 2 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-08-01` kallimni-bishweesh · Módulo 8 · tópico 1 | A1 | 1 | 0 | — |
@@ -824,7 +824,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.can.localizar-na-casa` Dizer onde estão as coisas em casa ou no escritório | A1 | kallimni-bishweesh · Módulo 5 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.can.perguntar-caminho` Perguntar e entender direções | A1 | kallimni-bishweesh · Módulo 6 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
 | `arz.gram.imperativo` Imperativo para direções (امشي، خش، لف) | A1 | kallimni-bishweesh · Módulo 6 · tópico 1 · gramática 1 | — | — | — | falta |
-| `arz.can.perguntar-por-servicos` Perguntar por lugares e serviços (banco, farmácia, correio) | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/salma_shanta | — | só ouve |
+| `arz.can.perguntar-por-servicos` Perguntar por lugares e serviços (banco, farmácia, correio) | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
 | `arz.gram.fih` فيه / مفيش: há, não há | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · gramática 1 | — | cairo/salma_shanta, cairo/salma_shanta_kitab | — | só ouve |
 | `arz.can.falar-de-habitos` Falar de hábitos e rotina | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/salma_shanta_kitab | — | só ouve |
 | `arz.gram.bi-presente` بـ + presente: hábito e ação em curso | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/karim_raqam +9 ≈ | — | ouve e diz |
@@ -897,7 +897,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ar.esc.alif-baa-u07` Ler e escrever: fāʾ, qāf, kāf, lām, lām-alif | A1 | alif-baa-3 · Unidade 7 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +9 | — | ouve e diz |
 | `ar.esc.alif-baa-u08` Ler e escrever: mīm, nūn, hāʾ e formas da hamza | A1 | alif-baa-3 · Unidade 8 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +10 ≈ | — | ouve e diz |
 | `ar.esc.alif-baa-u09` Ler e escrever: artigo definido e hamzat al-waṣl | A1 | alif-baa-3 · Unidade 9 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +10 | — | ouve e diz |
-| `ar.esc.alif-baa-u10` Ler e escrever: alif maqṣūra e alif curto | A1 | alif-baa-3 · Unidade 10 | — | cairo/hasan_minen, cairo/karim_raqam, cairo/karim_raqam_waqt +1 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u10` Ler e escrever: alif maqṣūra e alif curto | A1 | alif-baa-3 · Unidade 10 | — | cairo/hasan_minen, cairo/karim_raqam, cairo/karim_raqam_waqt +2 ≈ | — | ouve e diz |
 | `ar.can.dizer-onde-mora` Dizer onde mora e de onde é (fuṣḥā, reconhecendo o egípcio) | A1 | al-kitaab-1-3 · Lição 1 · tema (gramática: gênero, nisba, interrogativos, artigo definido) | ACTFL Novice High Speaking* | — | — | sem forma |
 | `ar.gram.genero-e-nisba` Gênero do substantivo e adjetivo de origem (nisba) | A1 | al-kitaab-1-3 · Lição 1 · gramática | — | — | — | sem forma |
 | `ar.can.falar-de-si-e-da-casa` Falar de si e das tarefas de casa (fuṣḥā, reconhecendo o egípcio) | A1 | al-kitaab-1-3 · Lição 2 · tema (gramática: pronomes, conjugação no plural, plurais) | ACTFL Novice High Speaking* | — | — | sem forma |

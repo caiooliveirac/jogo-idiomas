@@ -5,9 +5,13 @@
 // própria real (sayFree) nos 3 níveis; posição caminhável ao norte da ahwa, fora da reta do runBot e longe de
 // bancos, portal, multidão e dos outros; 5 corpos distintos e adultos no elenco; ciclo de memória entre as três e
 // reação à flag órfã `sayyid:ahwa`; romanização cairotina exata no A1 e ausência no A2/B1; metas npcs = 5.
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS } from '../content/curriculo/index.ts'
+import { FICHAS } from '../content/conversa/index.ts'
+import { AHWA } from '../content/cairo-ahwa.ts'
+import { MINEN } from '../content/cairo-minen.ts'
 import { elenco } from '../content/elenco.ts'
 import { multidaoCairo } from '../content/multidao-cairo.ts'
 import { ahwaSayyidInterior } from '../content/cairo-interiores.ts'
@@ -17,11 +21,11 @@ import { SHANTA } from '../content/cairo-shanta.ts'
 import { SOUK } from '../content/cairo-souk.ts'
 import { RAQAM } from '../content/cairo-raqam.ts'
 import { rpg } from '../content/rpg.ts'
-import { cobertura, conferirNorte, trechosDaCidade } from './curriculo.ts'
-import { newGame, sayFree, step, type Game } from './game.ts'
+import { cobertura, conferirNorte, fragmentosDoItem, textoComparavel, trechosDaCidade } from './curriculo.ts'
+import { matchChoice, newGame, sayFree, step, type Game } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { medir } from './metas.ts'
-import { LEVELS, type Dialog, type Level, type Line, type Vec } from './types.ts'
+import { LEVELS, type CityContent, type Choice, type Dialog, type Level, type Line, type Vec } from './types.ts'
 
 const ANTIGOS = ['hasan', 'sayyid']
 const NOVOS = [
@@ -227,5 +231,247 @@ describe("Cairo: de 2 para 5 moradores com corpo do elenco (#483)", () => {
     const r = medir(cairoMapa, cairo)
     expect(r.npcs).toBe(5)
     expect(r.nomes.npcs).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
+  })
+})
+
+// ---------------------------------------------------------------------------------------------------------------
+// Issue #500 (revisão adversarial da #483): sonda de produção livre, dicionário árabe ↔ romanização cairotina,
+// invariante #335 por alcance de cena, progressão A1 → A2 → B1 e integridade de escopo (hasan/sayyid e demais eixos).
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Abre o diálogo do morador e, se o nó pedido é o segundo da cena, chega lá pela escolha certa do primeiro. */
+function noNo(n: Level, npcId: string, nodeId: string): Game {
+  const g = newGame(cairo, cairoMapa, n, {}, rpg)
+  const npc = cairo.npcs.find(x => x.id === npcId)!
+  g.state.player = { ...npc.at }
+  g.state.target = null
+  for (let i = 0; i < 20 && g.state.phase !== 'dialogo'; i++) step(g, 0.1)
+  if (g.state.node !== nodeId) {
+    const certa = cairo.dialog[n][g.state.node!].choices.find(c => c.ok && !c.info && c.next === nodeId)!
+    sayFree(g, certa.producoes![0])
+  }
+  expect(g.state.node, `${n} ${npcId} → ${nodeId}`).toBe(nodeId)
+  return g
+}
+
+// Variações que o jogador produz de verdade ao digitar/falar árabe (teclado sem hamza, com tashkīl, ة/ه, ى/ي, espaços).
+const HARAKAT = (t: string) => t.replace(/([ب-ي])(?=[ء-ي])/gu, '$1َ')
+const VARIANTES: Record<string, (t: string, nome: string) => string> = {
+  igual: t => t,
+  'com harakat': t => HARAKAT(t),
+  'sem hamza': t => t.replace(/[أإآ]/gu, 'ا'),
+  'ة→ه e ي→ى no fim': t => t.replace(/ة/gu, 'ه').replace(/ي(?=$|[\s،.!؟])/gu, 'ى'),
+  espaçamento: t => `  ${t.replace(/ /g, '   ')}  `,
+  pontuação: t => `${t.replace(/[،.!؟]/gu, '')}؟!`,
+  'com يا + nome': (t, nome) => `${t.replace(/[.!؟]$/u, '')} يا ${nome}`,
+  'com لو سمحت antes': t => `لو سمحت ${t}`,
+  'com لو سمحت depois': t => `${t.replace(/[.!؟]$/u, '')}، لو سمحت`,
+}
+
+type Sonda = { npc: string; nome: string; no: string; certas: string[]; erradas: string[]; info: string[] }
+const SONDAS: Sonda[] = [
+  { npc: 'salma', nome: 'سلمى', no: 'salma_shanta',
+    certas: ['لأ، مش بتاعي. بتاعة مين؟', 'لأ، مش بتاعي', 'لا مش بتاعي', 'مش بتاعي', 'مش بتاعتي', 'دي مش بتاعتي', 'بتاعة مين؟'],
+    erradas: ['آه، بتاعي.', 'آه بتاعتي', 'ايوه بتاعي', 'بتاعي'],
+    info: ['إيه ده جوه؟', 'ايه ده جوه'] },
+  { npc: 'salma', nome: 'سلمى', no: 'salma_shanta_kitab',
+    // (#500) ده بتاع سيد / بتاع سيد caíam no "ده بتاعي!" (prefixo بتاع ~ بتاعي no matchChoice)
+    certas: ['ده كتاب بتاع عم سيد.', 'الكتاب ده بتاع عم سيد', 'ده كتاب عم سيد', 'ده بتاع عم سيد', 'بتاع عم سيد', 'ده بتاع سيد', 'بتاع سيد', 'ده كتاب سيد'],
+    erradas: ['ده بتاعي!', 'الكتاب ده بتاعي', 'بتاعي'],
+    info: ['الكراسة دي بتاعة مين؟'] },
+  { npc: 'nadia', nome: 'نادية', no: 'nadia_souk',
+    certas: ['عايز كيلو موز، لو سمحت.', 'عايز كيلو موز', 'عايزة كيلو موز', 'عاوز كيلو موز', 'كيلو موز', 'عايز موز'],
+    erradas: ['شاي، لو سمحت.', 'شاي', 'عايز شاي'],
+    info: ['إيه ده؟ بلح؟'] },
+  { npc: 'nadia', nome: 'نادية', no: 'nadia_souk_hisab',
+    certas: ['بكام الكيلو؟', 'بكام', 'الكيلو بكام', 'الموز بكام'],
+    erradas: ['غالي أوي!', 'غالي', 'ده غالي'],
+    info: ['الموز ده مصري؟'] },
+  { npc: 'karim', nome: 'كريم', no: 'karim_raqam',
+    certas: ['رقمي واحد اتنين تلاتة أربعة خمسة.', 'رقمي واحد اتنين تلاتة', 'واحد اتنين تلاتة', 'واحد، اتنين، تلاتة', 'رقم تليفوني واحد اتنين تلاتة'],
+    erradas: ['الساعة تلاتة ونص.', 'تلاتة ونص'],
+    info: ['التليفون جاهز إمتى؟'] },
+  { npc: 'karim', nome: 'كريم', no: 'karim_raqam_waqt',
+    certas: ['الساعة تلاتة ونص.', 'تلاتة ونص', 'الساعة تلاتة و نص', 'حأجي الساعة تلاتة ونص', 'بكرة الساعة تلاتة ونص'],
+    erradas: ['واحد اتنين تلاتة.', 'واحد اتنين تلاتة أربعة خمسة'],
+    info: ['الساعة كام دلوقتي؟', 'الساعة كام'] },
+]
+
+/** Texto em árabe → romanização cairotina que a glosa «» do A1 tem de trazer (ج = g, ق = ʾ, ع = ʿ, خ = x). */
+const DICIONARIO: Record<string, string> = {
+  // termos-alvo e posse
+  'بتاع': 'bitāʿ', 'بتاعي': 'bitāʿi', 'بتاعة': 'bitāʿit', 'بتاعتك': 'bitāʿtak', 'مين': 'mīn', 'إيه ده': 'ʾē da', 'ده كتاب': 'da kitāb',
+  'كتاب': 'kitāb', 'كراسة': 'karrāsa', 'الشنطة': 'iš-šanṭa', 'برضه': 'barḍu', 'عايز': 'ʿāyiz', 'كيلو': 'kīlu', 'موز': 'mōz',
+  'بلح': 'balaḥ', 'مصري': 'maṣri', 'بكام': 'bikām', 'جنيه': 'ginēh', 'غالي': 'ġāli', 'رقم': 'raʾam', 'رقمي': 'raʾami', 'كام': 'kām',
+  'تليفون': 'tilifōn', 'الساعة': 'issāʿa',
+  // nomes
+  'سلمى': 'salma', 'نادية': 'nadia', 'كريم': 'karīm', 'عم سيد': 'ʿamm sayyid',
+  // números, preço e hora
+  'واحد': 'wāḥid', 'اتنين': 'itnēn', 'تلاتة': 'talāta', 'أربعة': 'arbaʿa', 'خمسة': 'xamsa', 'عشرين': 'ʿišrīn', 'ونص': 'w nuṣṣ',
+  // lugar, direção e tempo
+  'جنب': 'gamb', 'جوه': 'guwwa', 'هنا': 'hina', 'القهوة': 'il-ʾahwa', 'بكرة': 'bukra', 'الظهر': 'iḍ-ḍuhr', 'دلوقتي': 'dilwaʾti',
+  // ج = g e ق = ʾ em verbos e falas
+  'جميل': 'gamīl', 'جاهز': 'gāhiz', 'لقيتها': 'laʾētha', 'قول': 'ʾūl', 'قالت': 'ʾālit', 'قالي': 'ʾalli', 'وقت': 'waʾt',
+  'ساعدتها': 'sāʿidtaha', 'شكرا': 'šukran', 'حبيبي': 'ḥabībi', 'لو سمحت': 'law samaḥt', 'أهلا': 'ahlan', 'لأ': 'laʾ',
+}
+
+const glosaA1 = (pt: string) => /^«([^»]+)»/.exec(pt)?.[1].toLowerCase() ?? null
+const paresNivel = (d: Dialog) => [
+  ...linhas(d).map(l => [l.de, l.pt] as const),
+  ...Object.values(d).flatMap(no => no.choices.map(c => [c.de, c.pt] as const)),
+]
+/** Nós alcançáveis a partir do nó do morador pelas escolhas `next`. */
+function alcance(n: Level, inicio: string): string[] {
+  const vistos: string[] = [], fila = [inicio]
+  while (fila.length) {
+    const id = fila.shift()!
+    if (vistos.includes(id)) continue
+    vistos.push(id)
+    for (const c of cairo.dialog[n][id].choices) if (c.next) fila.push(c.next)
+  }
+  return vistos
+}
+/** Linha que dá o modelo da forma certa ("قول: …" / "اسأل: …"): por desenho, é a mesma em todos os níveis. */
+const MODELO = /(^|[\s.!؟،])(قول|اسأل):/u
+
+describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
+  it('sonda sayFree: variações naturais da certa avançam nos 3 níveis sem reply de erro; erros plausíveis seguem no erro', () => {
+    let casos = 0
+    for (const n of LEVELS) for (const s of SONDAS) {
+      const choices = cairo.dialog[n][s.no].choices
+      const certa = choices.find(c => c.ok && !c.info)!
+      const errada = choices.find(c => !c.ok)!
+      const info = choices.find(c => c.ok && c.info)!
+      const conferir = (base: string, esperada: Choice, tipo: string) => {
+        for (const [nomeVar, f] of Object.entries(VARIANTES)) {
+          const texto = f(base, s.nome)
+          const g = noNo(n, s.npc, s.no)
+          const r = sayFree(g, texto)
+          expect(r, `${n} ${s.no} [${tipo}/${nomeVar}] "${texto}" → ${r?.de ?? 'não reconhecida'}`).toBe(esperada)
+          if (tipo === 'certa') {
+            expect(g.state.nodeMistakes, `${n} ${s.no} "${texto}"`).toBe(0)
+            const erro = new Set((errada.reply ?? []).map(l => l.de))
+            expect(g.state.shown.some(l => erro.has(l.de)), `${n} ${s.no} "${texto}": disparou o reply da errada`).toBe(false)
+            if (certa.next) expect(g.state.node).toBe(certa.next)
+          }
+          casos++
+        }
+      }
+      for (const t of s.certas) conferir(t, certa, 'certa')
+      for (const t of s.erradas) conferir(t, errada, 'errada')
+      for (const t of s.info) conferir(t, info, 'info')
+    }
+    expect(casos).toBeGreaterThanOrEqual(3 * 9 * 50)
+  })
+
+  it('sayFree: يا / لو سمحت em volta de uma produção casam com ela mesmo quando o casamento aproximado erraria', () => {
+    for (const n of LEVELS) {
+      const g = noNo(n, 'salma', 'salma_shanta_kitab')
+      const certa = cairo.dialog[n].salma_shanta_kitab.choices.find(c => c.ok && !c.info)!
+      // sem a regra, "بتاع سيد" + "لو سمحت" puxava para ده بتاعي! (prefixo بتاع) e a Salma dizia "Seu? Não".
+      expect(matchChoice('بتاع سيد لو سمحت', cairo.dialog[n].salma_shanta_kitab.choices, 'arz')?.ok).toBe(false)
+      expect(sayFree(g, 'بتاع سيد لو سمحت')).toBe(certa)
+      expect(sayFree(noNo(n, 'salma', 'salma_shanta_kitab'), 'لو سمحت')).toBeNull()
+    }
+  })
+
+  it('dicionário árabe ↔ romanização cairotina no A1 (termos, nomes, números, preço, hora, lugar; ج = g, ق = ʾ) e zero vazamento no A2/B1', () => {
+    let conferidas = 0
+    const usados = new Set<string>()
+    for (const m of NOVOS) {
+      for (const [de, pt] of paresNivel(m.cenas.A1)) {
+        const g = glosaA1(pt)
+        expect(g, `A1 sem «»: ${de} → ${pt}`).not.toBeNull()
+        for (const [ar, rom] of Object.entries(DICIONARIO)) if (de.includes(ar)) {
+          expect(g, `${de}: «${ar}» devia aparecer como ${rom}`).toContain(rom)
+          usados.add(ar); conferidas++
+        }
+        // ج do Cairo é g e ق é hamza: nada de j/dj nem q na romanização
+        if (/ج/u.test(de)) expect(g, `${de}: ج = g`).not.toMatch(/j/)
+        if (/ق/u.test(de)) expect(g, `${de}: ق = ʾ`).not.toMatch(/q/)
+        // romanização é do texto árabe: o número de frases (. ! ؟) não diverge
+        const frases = (t: string) => t.split(/[.!?؟]+/u).filter(x => x.trim()).length
+        expect(frases(g!), `${de} ↔ ${g}`).toBe(frases(de))
+      }
+      for (const n of ['A2', 'B1'] as const) for (const [de, pt] of paresNivel(m.cenas[n])) {
+        expect(pt, `${n} ${de}`).not.toContain('«')
+        expect(pt.replace(/ʿAmm Sayyid|Ḥasan/g, ''), `${n} ${de}: diacrítico da romanização vazou`).not.toMatch(/[šāēīūōṣḥṭḍġʾʿ]/iu)
+      }
+    }
+    expect([...Object.keys(DICIONARIO)].filter(k => !usados.has(k)), 'entrada do dicionário sem uso no A1').toEqual([])
+    expect(conferidas).toBeGreaterThanOrEqual(150)
+  })
+
+  it('a fala da Salma é dela: glosas no feminino (obrigada) e a Nadia também', () => {
+    for (const n of LEVELS) for (const [id, cenas] of [['salma', SHANTA], ['nadia', SOUK]] as const)
+      for (const l of linhas(cenas[n]).filter(l => l.who === id)) expect(l.pt, `${n} ${id}: ${l.de}`).not.toMatch(/\bObrigado\b/)
+  })
+
+  it('#335: morador sem ficha de conversa livre só declara o que as cenas dele (alcançáveis do nó) ensinam, com a forma na cena', () => {
+    const porId = new Map(CURRICULOS.arz.itens.map(i => [i.id, i]))
+    for (const m of NOVOS) {
+      expect(FICHAS.cairo?.[m.id], `${m.id} não tem ficha de conversa livre`).toBeUndefined()
+      const npc = cairo.npcs.find(x => x.id === m.id)!
+      for (const n of LEVELS) {
+        const nos = alcance(n, m.node)
+        expect(nos.sort(), `${n} ${m.id}`).toEqual(Object.keys(m.cenas[n]).sort())
+        for (const id of nos) for (const l of [...cairo.dialog[n][id].lines, ...cairo.dialog[n][id].choices.flatMap(c => c.reply ?? [])])
+          expect(l.who, `${n} ${id}: só o próprio morador fala na cena`).toBe(m.id)
+        const ensinados = new Set(nos.flatMap(id => cairo.dialog[n][id].curriculo ?? []))
+        expect([...ensinados].sort(), `${n} ${m.id}`).toEqual([...(npc.curriculo ?? [])].sort())
+      }
+      const so: CityContent = { ...cairo, lexicon: [], helpers: { repeat: '', slow: '' },
+        dialog: Object.fromEntries(LEVELS.map(n => [n, m.cenas[n]])) as CityContent['dialog'] }
+      const texto = textoComparavel(trechosDaCidade(so).map(t => t.texto).join('|'))
+      for (const item of npc.curriculo ?? []) {
+        const frags = fragmentosDoItem(porId.get(item)!)
+        expect(frags.some(f => texto.compacto.includes(textoComparavel(f).compacto)), `${m.id}: ${item} sem forma nas cenas dele`).toBe(true)
+      }
+    }
+  })
+
+  it('progressão A1 → A2 → B1: toda fala de cena e de resposta muda de nível (só a linha-modelo "قول:" fica igual)', () => {
+    for (const m of NOVOS) for (const id of Object.keys(m.cenas.A1)) {
+      const falas = (n: Level) => {
+        const no = m.cenas[n][id]
+        return [...no.lines.map(l => l.de), ...no.choices.flatMap(c => (c.reply ?? []).map(l => l.de))]
+      }
+      const [a1, a2, b1] = LEVELS.map(falas)
+      expect(a2.length, `${id}`).toBe(a1.length)
+      expect(b1.length, `${id}`).toBe(a1.length)
+      a1.forEach((t, i) => {
+        if (MODELO.test(t) && MODELO.test(a2[i]) && MODELO.test(b1[i])) return
+        expect(a2[i], `${id} #${i}: A2 copia o A1`).not.toBe(t)
+        expect(b1[i], `${id} #${i}: B1 copia o A2`).not.toBe(a2[i])
+      })
+      // o que o jogador diz (choices.de) é a mesma forma-alvo nos 3 níveis; só a glosa perde a romanização
+      expect(m.cenas.A2[id].choices.map(c => c.de)).toEqual(m.cenas.A1[id].choices.map(c => c.de))
+    }
+  })
+
+  it('cânone: o que a Salma lembra de sayyid:ahwa vale para chá OU café e sem hasan:minen (nada de "brasileiro"/"chá")', () => {
+    for (const n of LEVELS) {
+      const l = cairo.dialog[n].salma_shanta_kitab.lines.find(x => ([] as string[]).concat(x.if ?? []).includes('sayyid:ahwa'))!
+      expect(l.de, n).not.toMatch(/برازيلي|شاي|قهوة،? قهوة/u)
+      // a cena do Sayyid aceita شاي e قهوة como certas: a lembrança não pode escolher uma
+      expect(AHWA[n].sayyid_ahwa_talab.choices.filter(c => c.ok).map(c => c.de)).toEqual(['شاي، لو سمحت.', 'قهوة، لو سمحت.'])
+      // o "amanhã" que a Nadia lembra (karim:raqam) está na boca do Karim em todo nível
+      expect(RAQAM[n].karim_raqam_waqt.lines.some(x => x.de.includes('بكرة')), n).toBe(true)
+    }
+  })
+
+  it('escopo: hasan e sayyid idênticos ao que eram antes da #483, e os 3 novos só mexem no eixo npcs', () => {
+    const e = elenco as Record<string, unknown>
+    const antigos = { npcs: cairo.npcs.slice(0, 2), AHWA, MINEN, elenco: [e.hasan, e.sayyid], speakers: [cairo.speakers.hasan, cairo.speakers.sayyid] }
+    // hash do mesmo objeto no commit anterior à #483 (1bc9e5e). Se uma missão futura mudar hasan/sayyid DE PROPÓSITO, atualize.
+    expect(createHash('sha256').update(JSON.stringify(antigos)).digest('hex')).toBe('b9ec7cbdcc213cda8fdea176b33ed8fabe70bce2a07ae3d7dbca37a8069cc1da')
+    const novos = new Set<string>(NOVOS.map(m => m.id))
+    const semNovos: CityContent = { ...cairo, npcs: cairo.npcs.filter(x => !novos.has(x.id)) }
+    const { nomes: n1, ...antes } = medir(cairoMapa, semNovos)
+    const { nomes: n2, ...depois } = medir(cairoMapa, cairo)
+    expect({ ...depois, npcs: depois.npcs - 3 }).toEqual(antes)
+    expect(n2.npcs).toEqual([...(n1.npcs ?? []), ...NOVOS.map(m => m.id)])
+    // a reta do runBot segue start → hasan → sayyid; nenhum morador novo é passo do robô
+    expect(cairo.npcs.slice(0, 2).map(x => x.id)).toEqual(ANTIGOS)
   })
 })
