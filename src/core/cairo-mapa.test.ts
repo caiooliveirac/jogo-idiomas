@@ -33,7 +33,8 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     expect(md.area).toBeGreaterThanOrEqual(8416)
     expect(md.area).toBeLessThan(9500)
     expect(m.bounds).toEqual({ minX: -24, maxX: 72, minZ: -60, maxZ: 32 })
-    expect(md.ambiente).toBe(0)
+    // base atual da main: céu, luz e chão próprios do Cairo (#493, ambiente = 3); este lote não toca ambiente
+    expect(md.ambiente).toBe(3)
     expect(md.ruas).toBe(0)
     expect(md.fachadas).toBe(0) // sem kitCasas ainda: o greybox continua desenhado
     expect(md.kit).toBe(0)

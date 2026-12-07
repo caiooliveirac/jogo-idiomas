@@ -3,8 +3,8 @@
 > node scripts/metas.mjs cairo
 
 
-Cairo · Shari' al-Muizz (cairo): 1/11 metas batidas
-  · céu, luz e chão próprios                              0 / 3
+Cairo · Shari' al-Muizz (cairo): 2/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
   · ruas nomeadas                                         0 / 3
   · área caminhável (m²)                               8832 / 15000
   · fachadas figurantes (casario com o kit da cidade)      0 / 24
@@ -20,7 +20,6 @@ Cairo · Shari' al-Muizz (cairo): 1/11 metas batidas
   → próximo: cairo-npcs-9 [mission, grupo cairo:gente]
   → próximo: cairo-area-12832 [mission, grupo cairo:mapa]
   → próximo: cairo-interiores-2 [motor, grupo cairo:motor]
-  → próximo: cairo-ambiente-3 [mission, grupo ambiente]
   → próximo: cairo-ruas-1 [mission, grupo cairo:mapa]
   → próximo: cairo-fachadas-8 [mission, grupo cairo:mapa]
   → próximo: cairo-missoes-2 [mission, grupo cairo:gente]
@@ -28,6 +27,7 @@ Cairo · Shari' al-Muizz (cairo): 1/11 metas batidas
   → próximo: cairo-kit-6 [motor, grupo cairo:motor]
   → próximo: cairo-enfeites-3 [motor, grupo cairo:motor]
 
+$ npm run metas -- cairo --eixo area --minimo 8416
 
 > metas
 > node scripts/metas.mjs cairo --eixo area --minimo 8416

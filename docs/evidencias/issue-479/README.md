@@ -18,7 +18,15 @@ A entrega anterior ficou sobre a `main` antiga (1bc9e5e); a `main` andou (inclui
 que levaram a conversa livre a 6 moradores). Branch rebaseado em `c7e1425` sem conflito de geometria;
 único ajuste: o teste "os outros dez eixos ficam como estavam" passou a esperar `npcs 6 · conversa 6`
 (base atual) em vez de `2 · 1` (base antiga). Este lote não toca gente, currículo nem cenas.
-Todas as evidências foram regeradas sobre a base nova.
+
+## Segundo rebase (07/12/2026, publicação falhou: base avançou de novo)
+Base esperada pela publicação: `288b5efd`; observada: `3dd79e2a`. Branch rebaseado em `3dd79e2a`
+(`origin/main`), que traz #493 (Cairo: céu, luz e chão próprios), #546 (Xi'an: missões) e #565
+(celular: shader por quadro). Rebase sem conflito: o `ambiente` do #493 entra no fim de
+`cairo-mapa.ts` e os quarteirões deste lote ficam antes — os dois lados coexistem. Único ajuste:
+o teste "os outros dez eixos ficam como estavam" passou a esperar `ambiente 3` (o #493 da main
+acrescentou céu/luz/chão) em vez de `0`. A geometria do lote não mudou: mesmas 72 caixas,
+13/13 destinos alcançáveis, 0 sobreposições. Todas as evidências foram regeradas sobre a base nova.
 
 ## O que mudou (números)
 - `bounds`: `{ minX: -24, maxX: 24 → 72, minZ: -60, maxZ: 32 }` → **96 × 92 = 8832 m²** (antes 48 × 92 = 4416).
@@ -35,8 +43,9 @@ Todas as evidências foram regeradas sobre a base nova.
 - `core/casario.ts`: `'cairo'` em `COMUNS` (pronto para o futuro `kitCasas`; `fachadas` segue **0**).
 
 ## Eixos inalterados por este lote (medição na base atual)
-ambiente 0 · ruas 0 · fachadas 0 · kit 0 · marcos 0 · enfeites 0 · interiores 1 · missoes 0.
-Gente vem da `main` (#532, #558): npcs 6 · conversa 6 — este lote não acrescenta nem remove morador.
+ruas 0 · fachadas 0 · kit 0 · marcos 0 · enfeites 0 · interiores 1 · missoes 0.
+Vêm da `main`, não deste lote: ambiente 3 (#493) · npcs 6 (#532, #558) · conversa 6 (#532, #558).
+Este lote não acrescenta nem remove morador, cena ou perfil de ambiente.
 
 ## Prova visual (só o Caio julga — sem navegador nesta entrega)
 Preview: `?cidade=cairo`. Rota curta no RESUMO.md.

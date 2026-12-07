@@ -1,4 +1,4 @@
-# base 4caf49c · node docs/evidencias/issue-479/medidas.mjs
+# base 334cf2cd · node docs/evidencias/issue-479/medidas.mjs
 bounds: {"minX":-24,"maxX":72,"minZ":-60,"maxZ":32}
 area: 8832 m²  (antes 4416; meta lote 8416; meta final 15000)
 caixas: 72 total = 15 antigas + 57 novas (55 casas cairo + 2 arcos)

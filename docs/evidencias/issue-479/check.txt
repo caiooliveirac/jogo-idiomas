@@ -7,13 +7,13 @@
 
 não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
 
- Test Files  162 passed (162)
-      Tests  2819 passed (2819)
-   Start at  13:52:31
-   Duration  259.71s (tests 86%, import 14%)
+ Test Files  166 passed (166)
+      Tests  2964 passed (2964)
+   Start at  14:19:25
+   Duration  295.73s (tests 84%, import 14%, transform 2%)
 
-    Isolate  162 workers spawned · ~124ms startup each (spawn + environment, per file)
-             at least ~19.92s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  166 workers spawned · ~141ms startup each (spawn + environment, per file)
+             at least ~23.29s faster with isolate: false — reuses workers across files instead of one per file
 
 OK  CLAUDE.md: 1023 B / 1024 B
 OK  docs/constituicao.md: 5632 B / 6144 B
@@ -103,9 +103,9 @@ Cidades validadas: 5 · Quests: 13 · Desafios: 14
   [PASS] strasbourg (fr) — densidade: 12 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 8 locais nomeados / 6 placas (meta 6–8) · áudio: 0/1984 MP3 (0%), 123181 chars pendentes
   [PASS] kyoto (ja) — densidade: 18 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 9 locais nomeados / 4 placas (meta 6–8) · áudio: 0/1090 MP3 (0%), 18760 chars pendentes
   [PASS] cairo (arz) — densidade: 6 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 13 locais nomeados / 9 placas (meta 6–8) · áudio: 0/181 MP3 (0%), 6264 chars pendentes
-  [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/427 MP3 (0%), 7135 chars pendentes
-Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/6024 marcados com bytes · total mundo: 1/6019 MP3, 271451 chars pendentes
-Custos / fronteira: 0 referências a APIs pagas em src/ (375 arquivos)
+  [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/612 MP3 (0%), 9955 chars pendentes
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/6209 marcados com bytes · total mundo: 1/6204 MP3, 274271 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (382 arquivos)
 Constituição: 42 links relativos verificados (0 quebrados)
 
 Checklist de prova no jogo (regras não automatizáveis estaticamente):
