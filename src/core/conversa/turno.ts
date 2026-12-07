@@ -71,6 +71,15 @@ export function relacao(p: Partida, cidade: string, npc: string): MemoriaNpc {
   return (p.relacoes[chave(cidade, npc)] ??= memoriaVazia())
 }
 
+/** "há 3 dias", "ontem", "hoje mais cedo" (relógio real entre conversas); '' sem contato anterior. */
+export function tempoDesde(antes: number, agora: number): string {
+  if (!antes || !agora || agora - antes < 30 * 60_000) return ''
+  const h = (agora - antes) / 3_600_000
+  if (h < 20) return 'hoje mais cedo'
+  const d = Math.round(h / 24)
+  return d <= 1 ? 'ontem' : `há ${d} dias`
+}
+
 /** Monta o contexto curto: só o pertinente desta relação + o que chegou por outros moradores dentro do mundo. */
 export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens'> & { agora?: number }): Contexto {
   const m = relacao(p, f.cidade, f.id)
@@ -84,7 +93,12 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
   return {
     hora: ped.hora, periodo: periodo(ped.hora), nivel: ped.nivel,
     repertorio: repertorio(p.registro, deps.itens, f.lang, ped.nivel),
-    relacao: { visitas: m.visitas, primeiraVez: m.visitas <= 1, apelido: m.apelido, resumo: m.resumo, improvisos: m.improvisos.slice(0, 5), assuntos: m.assuntos.slice(0, 4) },
+    relacao: {
+      visitas: m.visitas, primeiraVez: m.visitas <= 1, apelido: m.apelido, resumo: m.resumo, improvisos: m.improvisos.slice(0, 5), assuntos: m.assuntos.slice(0, 4),
+      // Quem é o jogador: o que ele contou de importante fica sempre à vista (nome, profissão, de onde vem).
+      perfil: m.lembrancas.filter(l => l.tipo === 'contou' && l.importancia >= 2).slice(-5).map(l => l.texto),
+      desde: tempoDesde(m.ultimoTurno, deps.agora ?? 0),
+    },
     lembrancas: lembrancasPertinentes([...m.lembrancas, ...boatos], ped.entrada, m.assuntos[0] ?? '', m.turnos),
     missao: [f.rotina[periodo(ped.hora)], ped.missao].filter(Boolean).join('. '),
     unidade: u ? { titulo: u.titulo, objetivo: u.objetivo, alvos: u.alvos.map(forma) } : null,

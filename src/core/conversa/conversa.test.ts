@@ -84,6 +84,14 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-aaaaaaaa', ''), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
     expect(contextoCurto(c).length).toBeLessThan(1500)
   })
+  it('contexto diz há quanto tempo foi a última conversa', async () => {
+    const { tempoDesde } = await import('./turno.ts')
+    const h = 3_600_000
+    expect(tempoDesde(0, 10 * h)).toBe('')
+    expect(tempoDesde(1000, 1000 + 5 * h)).toBe('hoje mais cedo')
+    expect(tempoDesde(1000, 1000 + 24 * h)).toBe('ontem')
+    expect(tempoDesde(1000, 1000 + 72 * h)).toBe('há 3 dias')
+  })
   it('lê JSON do modelo e descarta o que não serve', () => {
     expect(lerResposta('lixo')).toBeNull()
     const r = lerResposta('```json\n{"fala":[{"orig":"はい","rom":"hai","pt":"sim"}],"acao":"roubar","lembrar":[{"tipo":"contou","texto":"gosta de ipê","importancia":5}]}\n```')

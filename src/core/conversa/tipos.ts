@@ -157,7 +157,7 @@ export interface Contexto {
   nivel: Level
   repertorio: Repertorio
   /** Visitas, apelido, resumo e só as lembranças pertinentes (com id para o modelo citar). */
-  relacao: { visitas: number; primeiraVez: boolean; apelido: string; resumo: string; improvisos: string[]; assuntos: string[] }
+  relacao: { visitas: number; primeiraVez: boolean; apelido: string; resumo: string; improvisos: string[]; assuntos: string[]; perfil: string[]; desde: string }
   lembrancas: Lembranca[]
   /** O que está acontecendo no mundo agora para o jogador (missão aberta, item na mão). */
   missao: string
