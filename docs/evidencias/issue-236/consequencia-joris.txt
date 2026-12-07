@@ -1,0 +1,7 @@
+
+> consequencias
+> node scripts/consequencias.mjs joris:strasbourg
+
+joris:strasbourg
+  grava: strasbourg/A1/joris_str (joris), strasbourg/A2/joris_str (joris), strasbourg/B1/joris_str (joris)
+  reage: strasbourg/A1/roux_oi (roux), strasbourg/A1/theo_pos_bis (theo), strasbourg/A1/henri_dia (henri), strasbourg/A2/roux_oi (roux), strasbourg/A2/theo_pos_bis (theo), strasbourg/A2/henri_dia (henri), strasbourg/B1/roux_oi (roux), strasbourg/B1/theo_pos_bis (theo), strasbourg/B1/henri_dia (henri)

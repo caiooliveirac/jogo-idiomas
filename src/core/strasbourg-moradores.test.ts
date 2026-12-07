@@ -18,7 +18,7 @@ import { carimbos, chamados, marcasDoMapa } from './painel.ts'
 import { rotina, trabalho } from './trabalho.ts'
 import { LEVELS, type CityContent, type Level, type Vec } from './types.ts'
 
-const IDS = ['roux', 'henri', 'joris', 'mathis']
+const IDS = ['roux', 'henri', 'joris', 'mathis', 'lucie', 'bastien']
 const npc = (id: string) => strasbourg.npcs.find(n => n.id === id)!
 const MATHIS = npc('mathis')
 const ROUX = npc('roux')
@@ -46,9 +46,9 @@ const abrirMathis = (g: Game) => {
 }
 
 describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
-  it('metas: exatamente 4 (roux, henri, joris, mathis), sem boneco simples na cidade', () => {
+  it('metas: exatamente 6 (roux, henri, joris, mathis, lucie, bastien), sem boneco simples na cidade', () => {
     const r = medir(strasbourgMapa, strasbourg)
-    expect(r.npcs).toBe(4)
+    expect(r.npcs).toBe(6)
     expect(r.nomes.npcs).toEqual(IDS)
     expect(strasbourg.npcs.map(n => n.id)).toEqual(IDS)
     expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
@@ -56,10 +56,23 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
 
   it('Roux, Henri e Joris seguem com posição, nó, flags e capítulos de antes; Mathis vem em [3]', () => {
     expect(ROUX).toMatchObject({ at: { x: 6, z: 9.6 }, work: true, node: 'roux_oi', done: 'roux', modelo: 'fig_senhora' })
-    expect(ROUX.capitulos).toHaveLength(8)
+    expect(ROUX.capitulos).toHaveLength(15)
+    // os 8 capítulos originais da main (incl. fournee) continuam no começo, na mesma ordem
+    expect(ROUX.capitulos!.slice(0, 8).map(c => c.node)).toEqual(['roux_dedicace', 'roux_apres', 'roux_bis_autre', 'roux_bis_autre', 'roux_ponts', 'roux_baguette', 'roux_horloge', 'roux_fournee'])
+    // + os 7 da missão #202 (encomenda do Henri, pedido da Lucie, 4 passos do bairro e o ritual diário)
+    expect(ROUX.capitulos!.slice(8).map(c => c.node)).toEqual(['roux_colis_henri', 'roux_lucie', 'roux_four', 'roux_quartier', 'roux_weekend', 'roux_retour_theo', 'roux_dia'])
     expect(npc('henri')).toMatchObject({ at: { x: -17, z: 11.5 }, if: 'pista:strassburg', node: 'henri_oi', done: 'henri:c1', modelo: 'base_old' })
-    expect(npc('henri').capitulos).toHaveLength(5)
-    expect(npc('joris')).toEqual({ id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' })
+    expect(npc('henri').capitulos).toHaveLength(10)
+    expect(npc('henri').capitulos!.slice(0, 5).map(c => c.node)).toEqual(['henri_prova', 'henri_gravure', 'henri_fenetres', 'henri_c2', 'henri_metier'])
+    // + os 5 da missão #202 (4 passos do ofício e o ritual do aprendiz)
+    expect(npc('henri').capitulos!.slice(5).map(c => c.node)).toEqual(['henri_caisse', 'henri_gutenberg', 'henri_cadeau', 'henri_colis', 'henri_dia'])
+    expect(npc('joris')).toEqual({ id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris',
+      // + os 3 capítulos da missão #202 (telhado, aprendiz e estrada para Colmar)
+      capitulos: [
+        { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },
+        { node: 'joris_apprenti', if: ['joris:bois', 'henri:apprenti'], done: 'joris:apprenti' },
+        { node: 'joris_route', if: ['joris:bois', 'pista:colmar'], done: 'joris:depart', outroDia: true },
+      ] })
     expect(strasbourg.npcs[3]).toBe(MATHIS)
     expect(MATHIS).toMatchObject({ node: 'mathis_winstub', done: 'mathis:winstub', modelo: 'fig_trabalhador', opcional: true })
     expect(MATHIS.if).toBeUndefined()
@@ -68,9 +81,9 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(strasbourg.memoria).toContain('mathis:')
   })
 
-  it('4 corpos distintos, cada um no elenco sob a mesma chave, adulto e com .glb no acervo; ocioso sem lugar e ≥ 3 gestos', () => {
+  it('6 corpos distintos, cada um no elenco sob a mesma chave, adulto e com .glb no acervo; ocioso sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
-    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(4)
+    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(6)
     for (const n of strasbourg.npcs) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
@@ -79,7 +92,7 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
       expect(p.altura, n.id).toBeLessThanOrEqual(1.85)
       expect(readFileSync(new URL(`../../public/modelos/${n.modelo}.glb`, import.meta.url)).byteLength, n.id).toBeGreaterThan(0)
     }
-    for (const id of ['roux', 'henri', 'mathis']) {
+    for (const id of ['roux', 'henri', 'mathis', 'lucie', 'bastien']) {
       const oc = papeis[id].perfil.ocioso
       expect(new Set(oc.map(t => t.gesto)).size, id).toBeGreaterThanOrEqual(3)
       expect(oc.every(t => t.lugar === undefined), id).toBe(true)
@@ -88,6 +101,12 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(Math.max(...papeis.roux.perfil.ocioso.map(t => t.dur[1]))).toBeLessThanOrEqual(8)
     expect(Math.max(...papeis.henri.perfil.ocioso.map(t => t.dur[1]))).toBeLessThanOrEqual(9)
     expect(papeis.roux.gestos.andar).toContain('Walking_Woman')
+    // Lucie e Bastien (#202): mesmo rigor de ocioso e andar; Lucie trabalha (work: true), então anda como a Roux
+    expect(Math.max(...papeis.lucie.perfil.ocioso.map(t => t.dur[1]))).toBeLessThanOrEqual(8)
+    expect(Math.max(...papeis.bastien.perfil.ocioso.map(t => t.dur[1]))).toBeLessThanOrEqual(9)
+    expect(papeis.lucie.gestos.andar).toContain('Walking_Woman')
+    expect(npc('lucie')).toMatchObject({ opcional: true, work: true, modelo: 'player_f' })
+    expect(npc('bastien')).toMatchObject({ opcional: true, modelo: 'base_m' })
   })
 
   it('Madame Roux anda no balcão a 1,0 m/s sem patinar: passo contínuo, só no eixo x, sentido = deslocamento, em chão livre', () => {

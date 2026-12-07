@@ -1,0 +1,70 @@
+
+> lexico
+> node scripts/lexico.mjs --mapa strasbourg --nivel A2 --tudo
+
+# strasbourg A2 · 56 palavras-alvo em uso
+Palavras diferentes nas falas: 623 (ordem de grandeza do nível: ~1650 (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 237
+Dose de encontros escritos: semente (1–2) 1 · broto (3–7) 26 · firme (8+) 29
+Reusar na próxima cena (1 encontro só): s’il vous plaît
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): l’imprimerie, la pluie, l’outil, le jus de pomme, le soleil, l’apôtre, l’équipe, la lettre, le métier, le temps, la page, le cahier, la route, le bouquiniste … (+15)
+Parecidas com o português (mais leves): l’équipe, la gravure, le temps, la surprise, apprendre, l’accordéon, danser, calme, la cathédrale, la musique, le croissant, la tarte flambée, le pont, la valse … (+2)
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): l’imprimerie, le charpentier, l’apôtre, l’accordéon, le bouquiniste, le tram, le tampon, la boulangerie, la valse, la dédicace
+Núcleo de frequência que ainda não aparece: État, femme, point, politique, permettre, parce, cas, coup, général, public, groupe, aujourd'hui, cours, également, lors, raison, utiliser, société, effet, site, fille, gros, article, tête, tel, présenter, genre, social, national, affaire … (+20)
+  s’il vous plaît · 1 encontro(s) em 12 cena(s), 1 voz(es), dita, pedida
+  bienvenue · 3 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida · posto 2335
+  l’imprimerie · 3 encontro(s) em 2 cena(s), 2 voz(es), dita, pedida, volta
+  la pluie · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta · posto 1754
+  le voyageur · 3 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida · posto 2536
+  l’outil · 4 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta · posto 1508
+  le charpentier · 4 encontro(s) em 4 cena(s), 4 voz(es), dita
+  le jus de pomme · 4 encontro(s) em 5 cena(s), 3 voz(es), dita, pedida, volta
+  le soleil · 4 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta · posto 859
+  l’apôtre · 5 encontro(s) em 5 cena(s), 5 voz(es), dita, pedida, volta
+  l’équipe · 5 encontro(s) em 5 cena(s), 4 voz(es), dita, volta · posto 200
+  la gravure · 5 encontro(s) em 5 cena(s), 3 voz(es), dita, pedida · posto 5280
+  la lettre · 5 encontro(s) em 6 cena(s), 4 voz(es), dita, pedida, volta · posto 592
+  le métier · 5 encontro(s) em 5 cena(s), 3 voz(es), dita, pedida, volta · posto 1167
+  le temps · 5 encontro(s) em 5 cena(s), 4 voz(es), dita, pedida, volta · posto 72
+  la page · 6 encontro(s) em 5 cena(s), 2 voz(es), dita, pedida, volta · posto 501
+  la surprise · 6 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida · posto 1186
+  le cahier · 6 encontro(s) em 7 cena(s), 4 voz(es), dita, pedida, volta · posto 2934
+  le four · 6 encontro(s) em 6 cena(s), 3 voz(es), dita, pedida · posto 3263
+  apprendre · 7 encontro(s) em 4 cena(s), 2 voz(es), dita, pedida · posto 375
+  est-ce que · 7 encontro(s) em 14 cena(s), 4 voz(es), dita
+  l’accordéon · 7 encontro(s) em 9 cena(s), 3 voz(es), dita, pedida
+  la route · 7 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida, volta · posto 435
+  le bouquiniste · 7 encontro(s) em 9 cena(s), 4 voz(es), dita, pedida, volta
+  le cadeau · 7 encontro(s) em 7 cena(s), 3 voz(es), dita, pedida, volta · posto 1320
+  le prix · 7 encontro(s) em 6 cena(s), 3 voz(es), dita, pedida, volta · posto 186
+  le tram · 7 encontro(s) em 7 cena(s), 4 voz(es), dita, pedida, volta
+  danser · 8 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida · posto 2949
+  le bois · 8 encontro(s) em 5 cena(s), 3 voz(es), dita, pedida, volta · posto 545
+  le dîner · 8 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida, volta · posto 3202
+  le tampon · 8 encontro(s) em 6 cena(s), 4 voz(es), dita, pedida, volta
+  le mot · 9 encontro(s) em 5 cena(s), 2 voz(es), dita, pedida, volta · posto 234
+  calme · 11 encontro(s) em 8 cena(s), 2 voz(es), dita, pedida · posto 1022
+  joyeux · 11 encontro(s) em 8 cena(s), 2 voz(es), dita, pedida · posto 2592
+  l’horloge · 11 encontro(s) em 8 cena(s), 7 voz(es), dita, pedida, volta · posto 5633
+  la cathédrale · 11 encontro(s) em 10 cena(s), 6 voz(es), dita, pedida · posto 3808
+  la gare · 11 encontro(s) em 11 cena(s), 4 voz(es), dita, pedida · posto 1790
+  la musique · 11 encontro(s) em 11 cena(s), 3 voz(es), dita, pedida · posto 377
+  le croissant · 11 encontro(s) em 13 cena(s), 4 voz(es), dita, pedida · posto 2912
+  la boulangerie · 12 encontro(s) em 13 cena(s), 3 voz(es), dita, pedida
+  le client · 12 encontro(s) em 8 cena(s), 5 voz(es), dita, pedida, volta · posto 752
+  le matin · 12 encontro(s) em 12 cena(s), 4 voz(es), dita, pedida, volta · posto 401
+  la rivière · 13 encontro(s) em 8 cena(s), 3 voz(es), dita, pedida · posto 1539
+  la tarte flambée · 14 encontro(s) em 10 cena(s), 4 voz(es), dita, pedida, volta
+  le pont · 14 encontro(s) em 8 cena(s), 3 voz(es), dita, pedida, volta · posto 1125
+  le toit · 14 encontro(s) em 11 cena(s), 4 voz(es), dita, pedida · posto 2421
+  bonjour · 17 encontro(s) em 19 cena(s), 6 voz(es), dita, pedida · posto 665
+  le bis · 18 encontro(s) em 9 cena(s), 2 voz(es), dita, pedida · posto 5499
+  la valse · 19 encontro(s) em 10 cena(s), 3 voz(es), dita, pedida
+  l’heure · 22 encontro(s) em 15 cena(s), 5 voz(es), dita, pedida, volta · posto 145
+  le quai · 22 encontro(s) em 14 cena(s), 3 voz(es), dita, pedida · posto 2967
+  merci · 22 encontro(s) em 26 cena(s), 6 voz(es), dita, pedida · posto 183
+  la carte · 23 encontro(s) em 10 cena(s), 4 voz(es), dita, pedida · posto 470
+  la dédicace · 23 encontro(s) em 6 cena(s), 3 voz(es), dita, pedida
+  le pain · 28 encontro(s) em 17 cena(s), 5 voz(es), dita, pedida, volta · posto 1821
+  le livre · 37 encontro(s) em 18 cena(s), 5 voz(es), dita, pedida, volta · posto 264

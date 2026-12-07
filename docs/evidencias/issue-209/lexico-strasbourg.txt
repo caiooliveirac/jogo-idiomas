@@ -1,0 +1,101 @@
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 62 cenas, 398 falas, 5.3 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 78, em um lugar só 23, nunca ditas pelo jogador 27
+freiburg A2: 62 cenas, 389 falas, 7.6 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 85, em um lugar só 18, nunca ditas pelo jogador 29
+freiburg B1: 62 cenas, 390 falas, 10.5 palavras/fala, 99.7% na faixa do nível · palavras-alvo em uso: 86, em um lugar só 17, nunca ditas pelo jogador 28
+strasbourg A1: 32 cenas, 226 falas, 7.2 palavras/fala, 99.4% na faixa do nível · palavras-alvo em uso: 40, em um lugar só 0, nunca ditas pelo jogador 0
+strasbourg A2: 32 cenas, 225 falas, 11 palavras/fala, 99% na faixa do nível · palavras-alvo em uso: 41, em um lugar só 1, nunca ditas pelo jogador 2
+strasbourg B1: 32 cenas, 225 falas, 16 palavras/fala, 98.7% na faixa do nível · palavras-alvo em uso: 41, em um lugar só 1, nunca ditas pelo jogador 2
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+
+
+> lexico
+> node scripts/lexico.mjs --mapa strasbourg --nivel A1 --tudo
+
+# strasbourg A1 · 40 palavras-alvo em uso
+Palavras diferentes nas falas: 362 (ordem de grandeza do nível: ~1160 das 5000 mais comuns (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 177
+Dose de encontros escritos: semente (1–2) 2 · broto (3–7) 26 · firme (8+) 12
+Reusar na próxima cena (1 encontro só): s’il vous plaît
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): la lettre, la pluie, le bouquiniste, le métier, le soleil, le temps, le cahier, le prix, le matin, l’heure, le mot, le tampon, le pain, le pont
+Parecidas com o português (mais leves): la cathédrale, le temps, apprendre, l’accordéon, la surprise, danser, le livre, calme, le croissant, le pont, la musique, la valse, la carte
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): le bouquiniste, le charpentier, l’accordéon, la boulangerie, le tampon, la dédicace, la valse
+Núcleo de frequência que ainda não aparece: jour, monde, mettre, personne, année, vie, donc, dernier, État, ainsi, pays, penser, partie, point, droit, mourir, moment, rendre, politique, laisser, compter, vrai, mal, permettre, cas, mieux, lieu, nom, coup, général … (+73)
+  s’il vous plaît · 1 encontro(s) em 7 cena(s), 1 voz(es), dita, pedida
+  est-ce que · 2 encontro(s) em 5 cena(s), 2 voz(es), dita
+  la cathédrale · 3 encontro(s) em 3 cena(s), 2 voz(es), dita · posto 3808
+  la lettre · 3 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida, volta · posto 592
+  la pluie · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta · posto 1754
+  le bouquiniste · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta
+  le charpentier · 3 encontro(s) em 3 cena(s), 3 voz(es), dita
+  le métier · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta · posto 1167
+  le soleil · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta · posto 859
+  le temps · 3 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida, volta · posto 72
+  apprendre · 4 encontro(s) em 3 cena(s), 3 voz(es), dita, pedida · posto 375
+  l’accordéon · 4 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida
+  la gare · 4 encontro(s) em 5 cena(s), 2 voz(es), dita · posto 1790
+  le cahier · 4 encontro(s) em 5 cena(s), 3 voz(es), dita, pedida, volta · posto 2934
+  le prix · 4 encontro(s) em 4 cena(s), 2 voz(es), dita, pedida, volta · posto 186
+  le matin · 5 encontro(s) em 5 cena(s), 2 voz(es), dita, pedida, volta · posto 401
+  le toit · 5 encontro(s) em 5 cena(s), 4 voz(es), dita, pedida · posto 2421
+  bienvenue · 6 encontro(s) em 4 cena(s), 3 voz(es), dita, pedida · posto 2335
+  la boulangerie · 6 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida
+  la surprise · 6 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida · posto 1186
+  bonjour · 7 encontro(s) em 9 cena(s), 2 voz(es), dita, pedida · posto 665
+  danser · 7 encontro(s) em 5 cena(s), 2 voz(es), dita, pedida · posto 2949
+  l’heure · 7 encontro(s) em 5 cena(s), 2 voz(es), dita, pedida, volta · posto 145
+  la rivière · 7 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida · posto 1539
+  le livre · 7 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida · posto 264
+  le mot · 7 encontro(s) em 4 cena(s), 2 voz(es), dita, pedida, volta · posto 234
+  le tampon · 7 encontro(s) em 5 cena(s), 3 voz(es), dita, pedida, volta
+  le voyageur · 7 encontro(s) em 3 cena(s), 2 voz(es), dita, pedida · posto 2536
+  joyeux · 8 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida · posto 2592
+  calme · 9 encontro(s) em 7 cena(s), 2 voz(es), dita, pedida · posto 1022
+  le croissant · 10 encontro(s) em 10 cena(s), 3 voz(es), dita, pedida · posto 2912
+  le pain · 10 encontro(s) em 7 cena(s), 2 voz(es), dita, pedida, volta · posto 1821
+  le pont · 11 encontro(s) em 6 cena(s), 2 voz(es), dita, pedida, volta · posto 1125
+  le quai · 11 encontro(s) em 9 cena(s), 2 voz(es), dita, pedida · posto 2967
+  la musique · 13 encontro(s) em 10 cena(s), 2 voz(es), dita, pedida · posto 377
+  la dédicace · 17 encontro(s) em 6 cena(s), 3 voz(es), dita, pedida
+  la valse · 17 encontro(s) em 9 cena(s), 3 voz(es), dita, pedida
+  le bis · 17 encontro(s) em 8 cena(s), 2 voz(es), dita, pedida · posto 5499
+  merci · 17 encontro(s) em 18 cena(s), 4 voz(es), dita, pedida · posto 183
+  la carte · 20 encontro(s) em 8 cena(s), 3 voz(es), dita, pedida · posto 470
+
+
+
+> lexico
+> node scripts/lexico.mjs --mapa strasbourg --nivel A2
+
+# strasbourg A2 · 41 palavras-alvo em uso
+Palavras diferentes nas falas: 455 (ordem de grandeza do nível: ~1650 (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 206
+Dose de encontros escritos: semente (1–2) 3 · broto (3–7) 17 · firme (8+) 21
+Reusar na próxima cena (1 encontro só): s’il vous plaît, la gravure
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): la cathédrale
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): la pluie, le métier, le temps, la lettre, le bouquiniste, le cahier, le soleil, le prix, le tampon, le mot, le matin, le pain, le pont, l’heure
+Parecidas com o português (mais leves): la gravure, apprendre, le temps, la cathédrale, l’accordéon, la surprise, danser, la musique, le croissant, calme, le livre, le pont, la valse, la carte
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): le charpentier, le bouquiniste, l’accordéon, le tampon, la boulangerie, la valse, la dédicace
+Núcleo de frequência que ainda não aparece: homme, État, femme, pays, penser, ville, point, droit, mourir, rendre, politique, mal, permettre, parce, cas, coup, général, public, tenir, groupe, part, service, mois, aujourd'hui, cours, également, lors, raison, utiliser, société … (+50)
+
+
+
+> lexico
+> node scripts/lexico.mjs --mapa strasbourg --nivel B1
+
+# strasbourg B1 · 41 palavras-alvo em uso
+Palavras diferentes nas falas: 600 (ordem de grandeza do nível: ~2420 (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 226
+Dose de encontros escritos: semente (1–2) 3 · broto (3–7) 16 · firme (8+) 22
+Reusar na próxima cena (1 encontro só): s’il vous plaît, la gravure
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): la cathédrale
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): la pluie, le prix, le soleil, le temps, le bouquiniste, la lettre, le cahier, le métier, le tampon, l’heure, le mot, le pain, le pont, le matin
+Parecidas com o português (mais leves): la gravure, apprendre, la cathédrale, la surprise, le temps, calme, le croissant, l’accordéon, danser, le livre, la musique, le pont, la valse, la carte
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): le charpentier, le bouquiniste, le tampon, l’accordéon, la boulangerie, la valse, la dédicace
+Núcleo de frequência que ainda não aparece: peu, dernier, État, trop, ainsi, pays, point, mourir, rendre, politique, mal, cas, lieu, général, public, service, mois, aujourd'hui, également, lors, utiliser, société, effet, site, fille, gros, demande, article, tel, présenter … (+34)
+

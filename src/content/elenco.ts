@@ -1249,6 +1249,71 @@ export const elenco = {
       intervaloCumprimento: 35,
     },
   },
+  // Strasbourg (missão #202): Lucie e Bastien, moradores da praça, ganham corpo do acervo já rigado e
+  // conferido (zero .glb novo): player_f (o mesmo corpo conferido de Selin/Fumiko) e base_m (corpo masculino
+  // do acervo, clipes do Mathis/Henri). Corpos distintos dos de Roux, Henri, Joris e Mathis na cidade.
+  lucie: {
+    // Lucie, dona da winstub da praça: arruma a mesa, cobra o prato do dia, serve um suco, conversa animada
+    modelo: 'player_f',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      beber: ['Stand_and_Drink'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 3 },
+        { gesto: 'cobrar', dur: [3, 5], peso: 2 },
+        { gesto: 'beber', dur: [3, 4], peso: 1 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'cobrar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
+  bastien: {
+    // Bastien, vizinho e ex-professor diante da catedral: devagar, olha a rua, coça a cabeça lembrando, mão na cintura
+    modelo: 'base_m',
+    jeito: 'idoso',
+    altura: 1.74,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_9', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      cocar: ['Confused_Scratch'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [5, 9], peso: 3 },
+        { gesto: 'olhar', dur: [4, 7], peso: 3 },
+        { gesto: 'cocar', dur: [2, 3], peso: 1 },
+        { gesto: 'cintura', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 45,
+    },
+  },
 } satisfies Record<string, Papel>
 
 /**
