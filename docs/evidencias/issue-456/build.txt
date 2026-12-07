@@ -1,0 +1,5 @@
+check=0
+build=0
+dist-server/conversa.mjs             1,490.84 kB │ gzip: 321.51 kB
+
+[32m✓ built in 166ms[39m
