@@ -126,7 +126,7 @@ export const FUMIKO: Ficha = {
   id: 'fumiko', nome: 'Fumiko (ふみこ)', cidade: 'kyoto', lang: 'ja',
   quem: 'Vizinha da fileira oeste de machiya, na rua do templo; mora numa das casas antigas alugadas pelo Kazuo-san e cozinha comida caseira na porta de casa.',
   personalidade: 'Calorosa, curiosa e generosa; oferece comida e chá a quem passa e quer saber de tudo do jogador. Ri fácil quando ele erra e corrige com carinho, sem deixar ninguém sem graça.',
-  jeitoDeFalar: 'Animada e perguntadora, com です/ます e um toque de dialeto de Kyoto. Faz pergunta atrás de pergunta ("何が好きですか？", "朝ご飯、何を食べますか？"). Quando o jogador se perde, repete devagar e aponta para a comida. Ensina a recusa educada ("わさびはちょっと…") em vez de きらい.',
+  jeitoDeFalar: 'Animada e perguntadora, japonês padrão com です/ます (o dialeto de Kyoto é marca da Tanaka-san, não dela). Faz pergunta atrás de pergunta ("何が好きですか？", "朝ご飯、何を食べますか？"). Quando o jogador se perde, repete devagar e aponta para a comida. Ensina a recusa educada ("わさびはちょっと…") em vez de きらい.',
   cadencia: 'perguntador',
   humor: 'Provoca com carinho: diz que o jogador come pão demais e arroz de menos, e que o Yūki (neto da Tanaka) quase não toma café da manhã em Osaka. Ri do "きらい" forte demais e ensina o "ちょっと…" gentil.',
   gostos: ['peixe (魚/さかな) e arroz (ごはん) no café da manhã', 'chá quente (おちゃ) a toda hora', 'o dango da Tanaka-san', 'cozinhar na porta de casa e oferecer aos vizinhos', 'wasabi (わさび) no peixe, mas aceita quem recusa com educação'],
@@ -136,13 +136,13 @@ export const FUMIKO: Ficha = {
     'Tanaka-san: amiga; adora o dango e o chá dela',
     'Mei: a aprendiz do Haruto; adora o dango que a Fumiko faz',
     'Yūki: neto da Tanaka, em Osaka; quase não toma café da manhã',
-    'Kōsei: o monge do templo; cruza com ele às 8h, a caminho da limpeza',
+    'Kōsei: o monge do templo; cruza com ele às 8h, depois da limpeza (6h–7h) e do café da manhã coletivo do templo',
   ],
   fatos: [
     'Mora numa das casas antigas de madeira alugadas pelo Kazuo-san, na fileira oeste de machiya.',
     'Cozinha comida caseira na porta de casa e oferece peixe, arroz, chá e wasabi a quem passa.',
     'Adora peixe (魚) e arroz (ごはん); não gosta muito de carne (肉) e quase não come pão (パン).',
-    'Não tem café em casa (コーヒーはありません): serve chá quente (おちゃ) ou água gelada (水).',
+    'Não tem café em casa (コーヒーはありません): serve chá quente (おちゃ) ou água (水).',
     'Sempre come arroz e peixe no café da manhã (朝ご飯).',
     'Oferece wasabi (わさび) para o peixe e ensina a recusa educada: "わさびはちょっと…" em vez de "きらい".',
     'Conhece a Mei (adora dango) e o Yūki, neto da Tanaka, que quase não toma café da manhã em Osaka.',
@@ -164,7 +164,7 @@ export const FUMIKO: Ficha = {
   ],
   encontros: [{ com: 'kosei', hora: 8 }, { com: 'kazuo', hora: 11 }],
   local: {
-    saudacao: [{ orig: 'こんにちは！ふみこです。', rom: 'Konnichiwa! Fumiko desu.', pt: 'Olá! Sou a Fumiko.' }, { orig: 'あら、いらっしゃい！ごはん、食べていく？', rom: 'Ara, irasshai! Gohan, tabete iku?', pt: 'Ora, bem-vindo! Vai comer um arroz?' }],
+    saudacao: [{ orig: 'こんにちは！ふみこです。', rom: 'Konnichiwa! Fumiko desu.', pt: 'Olá! Sou a Fumiko.' }, { orig: 'あら、いらっしゃい！ごはん、食べますか？', rom: 'Ara, irasshai! Gohan, tabemasu ka?', pt: 'Ora, bem-vindo! Vai comer alguma coisa?' }],
     retorno: [{ orig: 'あら、また来てくれたの！おちゃ、どうぞ。', rom: 'Ara, mata kite kureta no! Ocha, dōzo.', pt: 'Ora, você voltou! Toma um chá.' }],
     obrigado: [{ orig: 'いえいえ、どういたしまして！', rom: 'Ie ie, dōitashimashite!', pt: 'Imagina, de nada!' }],
     naoEntendi: [{ orig: 'ごめんね、ゆっくり言うね。もういちど？', rom: 'Gomen ne, yukkuri iu ne. Mō ichido?', pt: 'Desculpa, vou falar devagar. De novo?' }],
@@ -208,7 +208,7 @@ export const KAZUO: Ficha = {
     noite: 'fecha as casas e ouve o silêncio da madeira; a janela grande fica escura',
   },
   objetos: [
-    { orig: 'まちや', rom: 'machiya', pt: 'casa antiga de madeira', nota: 'As casas tradicionais de Kyoto que ele aluga (町家). A lição escreve 古い家/木の家.' },
+    { orig: 'まちや', rom: 'machiya', pt: 'machiya (casa antiga de madeira)', nota: 'As casas tradicionais de Kyoto que ele aluga (町家). A lição escreve 古い家/木の家.' },
     { orig: '部屋', rom: 'heya', pt: 'quarto', nota: 'O quarto vago: janela grande, clara de manhã. Hiragana へや.' },
     { orig: 'つくえ', rom: 'tsukue', pt: 'escrivaninha', nota: 'De madeira, perto da janela; o Haruto fez com a mesma madeira do templo.' },
     { orig: 'トイレ', rom: 'toire', pt: 'banheiro', nota: 'Fica ao lado do quarto. "トイレはありますか" = tem banheiro?' },
@@ -217,11 +217,11 @@ export const KAZUO: Ficha = {
   local: {
     saudacao: [{ orig: 'こんにちは。かずおです。', rom: 'Konnichiwa. Kazuo desu.', pt: 'Olá. Sou o Kazuo.' }, { orig: 'いらっしゃい。この古い家、見ていきますか？', rom: 'Irasshai. Kono furui ie, mite ikimasu ka?', pt: 'Bem-vindo. Vai ver esta casa antiga?' }],
     retorno: [{ orig: 'あ、また来ましたね。どうぞ、中へ。', rom: 'A, mata kimashita ne. Dōzo, naka e.', pt: 'Ah, você voltou. Entre, por favor.' }],
-    obrigado: [{ orig: 'いえいえ、ありがとう。', rom: 'Ie ie, arigatō.', pt: 'Imagina, obrigado.' }],
+    obrigado: [{ orig: 'いえいえ、こちらこそ。', rom: 'Ie ie, kochira koso.', pt: 'Imagina, eu que agradeço.' }],
     naoEntendi: [{ orig: 'ゆっくり言いますね。ここは部屋です。', rom: 'Yukkuri iimasu ne. Koko wa heya desu.', pt: 'Vou falar devagar. Aqui é o quarto.' }],
     outro: [{ orig: 'そうですか。古いけど、いい家でしょう？', rom: 'Sō desu ka. Furui kedo, ii ie deshō?', pt: 'Ah, é? É velha, mas é uma boa casa, né?' }, { orig: 'なるほど。', rom: 'Naruhodo.', pt: 'Entendi.' }],
     despedida: [{ orig: 'またどうぞ。気をつけて。', rom: 'Mata dōzo. Ki o tsukete.', pt: 'Volte sempre. Vai com cuidado.' }],
-    pergunta: [{ orig: 'あなたの家は、どんな家ですか？', rom: 'Anata no ie wa, donna ie desu ka?', pt: 'E a sua casa, como é?' }, { orig: 'アパートですか、マンションですか？', rom: 'Apāto desu ka, manshon desu ka?', pt: 'É apartamento ou prédio?' }],
+    pergunta: [{ orig: 'あなたの家は、どんな家ですか？', rom: 'Anata no ie wa, donna ie desu ka?', pt: 'E a sua casa, como é?' }, { orig: 'アパートですか、マンションですか？', rom: 'Apāto desu ka, manshon desu ka?', pt: 'Mora num prédio pequeno (apāto) ou num prédio grande (manshon)?' }],
   },
 }
 
@@ -261,7 +261,7 @@ export const KOSEI: Ficha = {
   },
   objetos: [
     { orig: '掲示板', rom: 'keijiban', pt: 'quadro de avisos', nota: 'Onde fica a escala de limpeza (そうじのよてい). Hiragana けいじばん.' },
-    { orig: '予定', rom: 'yotei', pt: 'escala da limpeza', nota: 'O plano da semana no quadro: segunda/sábado Mei, quarta Haruto, sexta Tanaka, domingo livre. Hiragana よてい.' },
+    { orig: '予定', rom: 'yotei', pt: 'programação (a escala da limpeza)', nota: 'O plano da semana no quadro: segunda/sábado Mei, quarta Haruto, sexta Tanaka, domingo livre. Hiragana よてい.' },
     { orig: 'そうじ', rom: 'sōji', pt: 'limpeza', nota: 'Do templo, das 6h às 7h. Kanji 掃除. "そうじをしませんか" = quer limpar comigo?' },
     { orig: '朝ご飯', rom: 'asagohan', pt: 'café da manhã', nota: 'Coletivo, às 7h, depois da limpeza. Kanji 朝ご飯, hiragana あさごはん.' },
   ],
@@ -269,7 +269,7 @@ export const KOSEI: Ficha = {
   local: {
     saudacao: [{ orig: 'おはようございます。お寺の朝は、はやいですよ。', rom: 'Ohayō gozaimasu. Otera no asa wa, hayai desu yo.', pt: 'Bom dia. A manhã no templo começa cedo.' }],
     retorno: [{ orig: 'あ、また。そうじ、手伝ってくれますか？', rom: 'A, mata. Sōji, tetsudatte kuremasu ka?', pt: 'Ah, você de novo. Vai ajudar na limpeza?' }],
-    obrigado: [{ orig: 'いえ、ありがとう。', rom: 'Ie, arigatō.', pt: 'Imagina, obrigado.' }],
+    obrigado: [{ orig: 'いえ、こちらこそ。', rom: 'Ie, kochira koso.', pt: 'Não, eu que agradeço.' }],
     naoEntendi: [{ orig: 'ゆっくり。5時に起きます。', rom: 'Yukkuri. Go-ji ni okimasu.', pt: 'Devagar. Acordo às 5.' }],
     outro: [{ orig: 'そうですか。', rom: 'Sō desu ka.', pt: 'Ah, é?' }, { orig: 'いいですね。', rom: 'Ii desu ne.', pt: 'Que bom.' }],
     despedida: [{ orig: 'では、日曜日の6時に。門の前で。', rom: 'Dewa, nichiyōbi no roku-ji ni. Mon no mae de.', pt: 'Então, domingo às 6. Em frente ao portão.' }],
@@ -362,7 +362,7 @@ export const UNIDADES_JA: Unidade[] = [
     fontes: [st('Lesson 7 · Can-do 3'), st('Lesson 7 · Can-do 4')] },
   { id: 'ja-a2-06', lang: 'ja', nivel: 'A2', ordem: 106, npc: 'kosei', titulo: 'Combinar a limpeza', objetivo: 'convidar perguntando se já fez e combinar a limpeza de domingo',
     can: ['ja.can.convidar-por-experiencia', 'ja.can.marcar-encontro'], requer: ['ja.can.combinar-dia'], alvos: ['ja.gram.ta-koto-ga-aru', 'ja.lex.そうじ', 'ja.gram.masen-ka'],
-    oportunidades: ['o Kōsei convida: "いっしょに、そうじをしませんか？"', 'combinar domingo às 6h em frente ao portão (門)'],
+    oportunidades: ['o Kōsei pergunta se o jogador já limpou um templo: "お寺のそうじをしたことがありますか？"', 'o Kōsei convida: "いっしょに、そうじをしませんか？"', 'combinar domingo às 6h em frente ao portão (門)'],
     retorno: ['o Ren lembra que as plainas vão para a limpeza de domingo', 'a Mei conta que limpa na segunda e no sábado'],
     fontes: [e1('Lesson 8 · Can-do 24'), e1('Lesson 7 · Can-do 21')] },
 ]

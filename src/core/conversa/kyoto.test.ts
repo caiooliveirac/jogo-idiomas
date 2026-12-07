@@ -345,3 +345,106 @@ describe('Kyoto: gatilho não engole a cena', () => {
     expect(k.npcs.filter(n => FICHAS.kyoto[n.id]).every(n => !n.capitulos?.length)).toBe(true)
   })
 })
+
+// #492 — revisão adversarial da entrega #476: cada achado vira um teste de regressão.
+describe('Kyoto #492: revisão adversarial (regressões)', () => {
+  it('cânone: a Fumiko cruza com o Kōsei às 8h DEPOIS da limpeza (6h–7h), não "a caminho" dela', () => {
+    const rel = F.fumiko.relacoes.find(r => r.startsWith('Kōsei'))!
+    expect(rel).not.toMatch(/a caminho da limpeza/)
+    expect(rel).toMatch(/8h, depois da limpeza/)
+    expect(F.kosei.fatos.join(' ')).toMatch(/6時から7時まで/)
+    // sem detalhe inventado (a lição só oferece 水) nem o dialeto que é marca da Tanaka
+    expect(F.fumiko.fatos.join(' ')).not.toMatch(/gelada/)
+    expect(F.fumiko.jeitoDeFalar).not.toMatch(/um toque de dialeto/)
+  })
+  it('japonês/pt das falas locais: agradecimento natural e tradução fiel', () => {
+    expect(F.kazuo.local.obrigado[0]).toMatchObject({ orig: 'いえいえ、こちらこそ。', rom: 'Ie ie, kochira koso.' })
+    expect(F.kosei.local.obrigado[0]).toMatchObject({ orig: 'いえ、こちらこそ。', rom: 'Ie, kochira koso.' })
+    // ごはん aqui é "refeição", não "um arroz"; e です/ます como diz o jeito de falar
+    expect(F.fumiko.local.saudacao[1]).toMatchObject({ orig: 'あら、いらっしゃい！ごはん、食べますか？', rom: 'Ara, irasshai! Gohan, tabemasu ka?', pt: 'Ora, bem-vindo! Vai comer alguma coisa?' })
+    expect(F.kazuo.local.pergunta[1].pt).toMatch(/apāto.*manshon/)
+    for (const id of NOVOS) for (const fs of Object.values(F[id].local)) for (const f of fs) {
+      // romaji Hepburn: sem "ou"/"oo" de vogal longa onde a lição usa mácron (dōzo, sō, mō, arigatō, ohayō)
+      expect(f.rom, `${id}: ${f.orig}`).not.toMatch(/\b(douzo|sou desu|mou|arigatou|ohayou)\b/i)
+    }
+  })
+  it('modo local: romaji com "oi" não vira cumprimento (oishii, toire, omoshiroi) — em todos os 6 moradores', () => {
+    for (const id of Object.keys(F)) for (const t of ['oishii desu', 'toire wa doko desu ka', 'omoshiroi', 'koi']) {
+      expect(local(id, t).sentido, `${id}: ${t}`).not.toBe('cumprimentou')
+    }
+    expect(local('kazuo', 'toire wa doko desu ka').fala[0].orig).toBe('トイレです。')
+    // "oi", "olá", "bom dia" em português continuam cumprimentando
+    for (const id of Object.keys(F)) for (const t of ['oi', 'Oi!', 'oii', 'olá', 'ola, tudo bem?', 'bom dia']) {
+      expect(local(id, t).sentido, `${id}: ${t}`).toBe('cumprimentou')
+    }
+  })
+  it('modo local: o kanji que as lições usam acha o objeto certo em qualquer turno (魚, ご飯, 朝ごはん, 掃除, 机, 町家)', () => {
+    const casos: [string, string, string][] = [['fumiko', '魚はなんですか', 'さかな'], ['fumiko', '魚が好きです', 'さかな'], ['fumiko', 'ご飯はなんですか', 'ごはん'],
+      ['fumiko', '朝ごはん', '朝ご飯'], ['kosei', '7時から朝ごはん', '朝ご飯'], ['kosei', '掃除はなんですか', 'そうじ'], ['kosei', 'soji', 'そうじ'], ['kosei', 'sōji', 'そうじ'],
+      ['kazuo', '机はなんですか', 'つくえ'], ['kazuo', '町家はなんですか', 'まちや']]
+    for (const [id, t, orig] of casos) for (const turno of [0, 1, 2, 3]) {
+      expect(local(id, t, turno).fala[0].orig, `${id}: ${t} t${turno}`).toBe(`${orig}です。`)
+    }
+    // "掃除の予定" segue sendo o quadro (予定 vem antes de そうじ)
+    expect(local('kosei', '掃除の予定').fala[0].orig).toBe('予定です。')
+  })
+  it('modo local: "café" sozinho é a bebida — a Fumiko (sem café, lição 5) e o Kōsei não ensinam 朝ご飯', () => {
+    for (const id of ['fumiko', 'kosei']) for (const t of ['tem café?', 'quero café', 'um cafe, por favor']) {
+      expect(local(id, t).fala[0].orig, `${id}: ${t}`).not.toBe('朝ご飯です。')
+    }
+    for (const id of ['fumiko', 'kosei']) for (const t of ['o que é café da manhã?', 'como se diz cafe da manha?']) {
+      expect(local(id, t).fala[0].orig, `${id}: ${t}`).toBe('朝ご飯です。')
+    }
+    // "casa" em português (resposta à pergunta do Kazuo sobre a casa do jogador) não vira まちや
+    expect(local('kazuo', 'minha casa é pequena').fala[0].orig).not.toBe('まちやです。')
+    expect(local('kazuo', 'o que é machiya?').fala[0].orig).toBe('まちやです。')
+  })
+  it('modo local: frases comuns de A1 não são sequestradas por objeto em nenhum dos 6 moradores', () => {
+    for (const id of Object.keys(F)) for (const t of ['いいえ', 'はい', 'こんにちは', 'ありがとう', 'わかりません', 'さようなら', 'おちゃください', 'すみません', 'iie', 'hai']) {
+      for (const turno of [0, 1, 2, 3]) {
+        const r = local(id, t, turno)
+        // citar o objeto de verdade vale (a Tanaka tem おちゃ à vista): só conta sequestro de objeto que a frase não cita
+        expect(F[id].objetos.some(o => r.fala[0].orig === `${o.orig}です。` && !t.includes(o.orig)), `${id}: ${t} t${turno} -> ${r.fala[0].orig}`).toBe(false)
+      }
+    }
+  })
+  it('evidência: copiar a grafia da fala do morador gera o alvo da unidade (魚 → ja.lex.さかな, 朝ごはん → ja.lex.朝ご飯)', async () => {
+    const r = await processarTurno(partidaVazia(), ped('t-ky-492-a', '魚が好きです', { npc: 'fumiko' }), deps())
+    expect(r.evidencias.map(e => e.item)).toEqual(expect.arrayContaining(['ja.lex.さかな', 'ja.gram.ga-suki']))
+    const k = await processarTurno(partidaVazia(), ped('t-ky-492-b', '朝ごはんを食べます', { npc: 'kosei' }), deps())
+    expect(k.evidencias.map(e => e.item)).toContain('ja.lex.朝ご飯')
+    expect(k.venda).toBeNull()
+  })
+  it('boatos nos dois sentidos dos 3 pares, sem atravessar para Haruto, Tanaka ou Mei', () => {
+    const h = 3_600_000
+    const pares: [string, string, number][] = [['kosei', 'fumiko', 8], ['kazuo', 'fumiko', 11], ['kosei', 'kazuo', 16]]
+    for (const [quemConta, quemOuve, hora] of pares) for (const [a, b] of [[quemConta, quemOuve], [quemOuve, quemConta]]) {
+      const p = partidaVazia()
+      const base = Date.UTC(2026, 11, 7, hora - 2)
+      aplicarMemoria(relacao(p, 'kyoto', a), resp({ lembrar: [lem(`segredo-publico de ${a}`), lem(`privado de ${a}`, true)] }), { t: 1, tJogo: base })
+      const antes = montarContexto(p, F[b], ped(`t-492-${a}-${b}-1`, 'こんにちは', { npc: b, hora: hora - 1, tJogo: base + h }), deps())
+      expect(antes.lembrancas.some(l => l.tipo === 'ouviu'), `${a}→${b} antes`).toBe(false)
+      const depois = montarContexto(p, F[b], ped(`t-492-${a}-${b}-2`, 'こんにちは', { npc: b, hora: hora + 1, tJogo: base + 3 * h }), deps())
+      expect(depois.lembrancas.some(l => l.tipo === 'ouviu' && l.texto === `segredo-publico de ${a}`), `${a}→${b} depois`).toBe(true)
+      expect(depois.lembrancas.some(l => l.texto === `privado de ${a}`), `${a}→${b} privado`).toBe(false)
+      for (const original of ['haruto', 'tanaka', 'mei']) {
+        const c = montarContexto(p, F[original], ped(`t-492-${a}-${original}`, 'こんにちは', { npc: original, hora: 23, tJogo: base + 21 * h }), deps())
+        expect(c.lembrancas.some(l => l.tipo === 'ouviu'), `${a}→${original}`).toBe(false)
+      }
+    }
+    // e o triângulo original não vaza para os novos
+    const p = partidaVazia()
+    const base = Date.UTC(2026, 11, 7, 6)
+    for (const o of ['haruto', 'tanaka', 'mei']) aplicarMemoria(relacao(p, 'kyoto', o), resp({ lembrar: [lem(`contou ao ${o}`)] }), { t: 1, tJogo: base })
+    for (const novo of NOVOS) {
+      const c = montarContexto(p, F[novo], ped(`t-492-tri-${novo}`, 'こんにちは', { npc: novo, hora: 23, tJogo: base + 17 * h }), deps())
+      expect(c.lembrancas.some(l => l.tipo === 'ouviu'), novo).toBe(false)
+    }
+  })
+  it('percurso: a unidade A2 do Kōsei tem oportunidade real para o alvo 〜たことがあります', () => {
+    const u = UNIDADES_JA.find(x => x.id === 'ja-a2-06')!
+    expect(u.alvos).toContain('ja.gram.ta-koto-ga-aru')
+    expect(u.oportunidades.some(o => o.includes('たことがありますか'))).toBe(true)
+    expect(acharItens('ja', ITENS, 'お寺のそうじをしたことがありますか')).toEqual(expect.arrayContaining(['ja.gram.ta-koto-ga-aru', 'ja.lex.そうじ']))
+  })
+})

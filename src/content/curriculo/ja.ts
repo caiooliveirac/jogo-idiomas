@@ -440,17 +440,18 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['時', 'ji', 'hora, horas', 24, { fonte: 'irodori-a1', secao: 'Lesson 10 · escrita' }],
   ['枚', 'mai', 'contador de coisas finas (folhas)', 25, { fonte: 'irodori-a1', secao: 'Lesson 10 · escrita' }],
   // #476: objetos das 3 fichas novas da conversa livre (Fumiko, Kazuo-san, Kōsei). Kanji comum ganha a forma kana.
-  ['さかな', 'sakana', 'peixe', 26, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }],
-  ['ごはん', 'gohan', 'arroz', 27, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }],
+  // #492 (revisão): e kana ganha o kanji que as lições usam (魚 na fala da Fumiko, 朝ごはん na do Kōsei, ご飯, 机, 町家).
+  ['さかな', 'sakana', 'peixe', 26, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }, { formas: ['魚'] }],
+  ['ごはん', 'gohan', 'arroz', 27, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }, { formas: ['ご飯'] }],
   ['わさび', 'wasabi', 'wasabi', 28, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }],
-  ['朝ご飯', 'asagohan', 'café da manhã', 29, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko e do Kōsei' }, { formas: ['あさごはん'] }],
-  ['まちや', 'machiya', 'casa antiga de madeira', 30, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }],
+  ['朝ご飯', 'asagohan', 'café da manhã', 29, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko e do Kōsei' }, { formas: ['あさごはん', '朝ごはん'] }],
+  ['まちや', 'machiya', 'casa antiga de madeira', 30, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }, { formas: ['町家'] }],
   ['部屋', 'heya', 'quarto', 31, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }, { formas: ['へや'] }],
-  ['つくえ', 'tsukue', 'escrivaninha', 32, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }],
+  ['つくえ', 'tsukue', 'escrivaninha', 32, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }, { formas: ['机'] }],
   ['トイレ', 'toire', 'banheiro', 33, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }],
   ['掲示板', 'keijiban', 'quadro de avisos', 34, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kōsei' }, { formas: ['けいじばん'] }],
   ['そうじ', 'sōji', 'limpeza', 35, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kōsei' }, { formas: ['掃除'], romanizacao: ['souji'] }],
-  ['予定', 'yotei', 'escala da limpeza', 36, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kōsei' }, { formas: ['よてい'] }],
+  ['予定', 'yotei', 'plano, programação', 36, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kōsei' }, { formas: ['よてい'] }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {
