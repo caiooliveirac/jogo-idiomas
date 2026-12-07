@@ -58,17 +58,19 @@ const QUARTEIROES_NOVOS: Box[] = [
 ]
 
 /** Loja de paomo do Lǎo Mǎ: porta na face oeste, para a Beiyuanmen (vestíbulo = escala.porta.vestibulo). */
-export const LOJA_PAOMO: Box = { x: 8.5, z: 4.5, w: 8, d: 7, floors: 2, color: TIJOLO, roof: TELHA, name: '老马泡馍馆 · Loja de Paomo', entry: 'west', kind: 'loja-xian' }
+export const LOJA_PAOMO: Box = { x: 8.5, z: 4.5, w: 8, d: 7, floors: 2, color: TIJOLO, roof: TELHA, name: '老马泡馍馆 · Loja de Paomo', entry: 'west', kind: 'loja-xian', modelo: { nome: 'xian-loja-paomo', giro: Math.PI } }
 
 export const xianMapa: MapData = {
   estilo: 'china',
   bounds: { minX: -32, maxX: 58, minZ: -40, maxZ: 46 },
   ground: '#beb9ac',
+  // Casas-loja do motor visual (kit próprio de Xi'an: tijolo cinza, telha cinza, lanternas, letreiros em hanzi).
+  kitCasas: ['xian-casa1', 'xian-casa2', 'xian-casa3', 'xian-casa4', 'xian-casa5', 'xian-casa6'],
   boxes: [
     // 鼓楼: fecha a rua ao norte, porte dominante (24 × 14 m)
-    { x: 0, z: -30, w: 24, d: 14, h: 9, color: TIJOLO, roof: TELHA, name: '鼓楼 · Gulou (Torre do Tambor)', kind: 'torre-tambor' },
+    { x: 0, z: -30, w: 24, d: 14, h: 9, color: TIJOLO, roof: TELHA, name: '鼓楼 · Gulou (Torre do Tambor)', kind: 'torre-tambor', modelo: { nome: 'xian-gulou', giro: -Math.PI / 2 } },
     // 化觉巷 省心楼: no fim da viela, portal voltado para leste (para a viela)
-    { x: -24, z: -8, w: 12, d: 14, h: 4.5, color: TIJOLO_CLARO, roof: TELHA_VERDE, name: '化觉巷 省心楼 · Mesquita', kind: 'mesquita' },
+    { x: -24, z: -8, w: 12, d: 14, h: 4.5, color: TIJOLO_CLARO, roof: TELHA_VERDE, name: '化觉巷 省心楼 · Mesquita', kind: 'mesquita', modelo: { nome: 'xian-mesquita', giro: 0 } },
     LOJA_PAOMO,
     // lado oeste da Beiyuanmen (a viela 化觉巷 corta entre z −10 e −6)
     ...lojas(-8.5, '+x', [[25.5, 7], [18.5, 7], [11.5, 7], [4.5, 7], [-2.5, 7], [-13, 6], [-19.5, 7]]),
