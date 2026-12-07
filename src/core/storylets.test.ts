@@ -85,7 +85,8 @@ describe('motor declarativo de storylets e pacote JSON de Freiburg', () => {
     }
 
     // Toda flag lida tem produtor; toda flag escrita no JSON é usada em alguma condição/fala/desafio
-    for (const f of readFlags) expect(writtenFlags.has(f), `flag lida sem produtor: ${f}`).toBe(true)
+    // `rev:<palavra>` é flag virtual do motor de reencontro (core/rev.ts, main): não tem produtor no JSON.
+    for (const f of readFlags) if (!f.startsWith('rev:')) expect(writtenFlags.has(f), `flag lida sem produtor: ${f}`).toBe(true)
     for (const f of writtenFlags) {
       if (f === 'pista:jonas') continue
       expect(readFlags.has(f), `flag escrita órfã: ${f}`).toBe(true)
