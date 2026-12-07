@@ -115,8 +115,8 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
     expect(raw.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'camille', 'theo'])
 
     expect(content.lang).toBe('fr')
-    expect(content.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'mathis', 'lucie', 'bastien', 'odile', 'colette', 'etienne', 'camille', 'theo'])
-    expect(Object.keys(content.speakers).sort()).toEqual(['bastien', 'camille', 'colette', 'etienne', 'henri', 'joris', 'lucie', 'mathis', 'odile', 'plaque', 'roux', 'theo', 'touriste']) // plaque/touriste: fios e praça da main
+    expect(content.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'mathis', 'lucie', 'bastien', 'odile', 'colette', 'etienne', 'marguerite', 'camille', 'theo'])
+    expect(Object.keys(content.speakers).sort()).toEqual(['bastien', 'camille', 'colette', 'etienne', 'henri', 'joris', 'lucie', 'marguerite', 'mathis', 'odile', 'plaque', 'roux', 'theo', 'touriste']) // plaque/touriste: fios e praça da main
 
     // Posições caminháveis e fora de colisão
     for (const npc of content.npcs) {
@@ -337,12 +337,12 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
     const sx = metrics.strasbourg
     expect(sx.idioma).toBe('fr')
-    expect(sx.npcsUteis).toBe(11) // 9 da main (Roux, Henri, Joris, Mathis, Lucie, Bastien, Odile, Colette, Étienne) + (#21) Camille e Théo
+    expect(sx.npcsUteis).toBe(12) // 10 com corpo (Roux, Henri, Joris, Mathis, Lucie, Bastien, Odile, Colette, Étienne e #540 Marguerite) + (#21) Camille e Théo
     expect(sx.figurantes).toBe(0)
     expect(sx.locaisNomeados).toBe(8) // main: Rue Mercière e ruas nomeadas
     expect(sx.desafios).toBe(5)
-    expect(sx.opcoesSimultaneas).toBe(10)
-    expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 11, min: 12, max: 16, status: 'abaixo', faltamParaMinimo: 1 })
+    expect(sx.opcoesSimultaneas).toBe(11)
+    expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 12, min: 12, max: 16, status: 'na-faixa', faltamParaMinimo: 0 })
     expect(sx.referenciaRegra9.figurantes).toMatchObject({ atual: 0, min: 2, max: 3, status: 'abaixo', faltamParaMinimo: 2 })
     expect(sx.referenciaRegra9.locaisNomeados).toMatchObject({ atual: 8, min: 6, max: 8, status: 'na-faixa', faltamParaMinimo: 0 })
   })
