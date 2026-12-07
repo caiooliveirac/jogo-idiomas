@@ -1,0 +1,8 @@
+=== npm run metas -- kyoto (eixo npcs) ===
+  · moradores com corpo do elenco                         8 / 10
+      já existe: haruto, tanaka, mei, yuki, fumiko, kazuo, sato, kenji
+
+=== aceite: npm run metas -- kyoto --eixo npcs --minimo 8 ===
+
+Kyoto · rua do templo · moradores com corpo do elenco: 8 / 8 ✓ bateu, pare aqui
+EXIT=0

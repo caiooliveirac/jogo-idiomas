@@ -2,6 +2,8 @@
 // O jogador pode escrever na escrita nativa, em romanização ou em português; aqui só se compara.
 // ja: katakana → hiragana, romaji (Hepburn ou digitação de teclado) → hiragana.
 // zh: pinyin sem tons (marcas ou números). ar/arz: sem harakat/tatweel; "franco" (3 = ع, 7 = ح) em minúsculas.
+// de/fr (alfabeto latino): por PALAVRA inteira (" ein brot bitte "), sem acento; ß = ss; ä/ö/ü sem trema
+// (o alvo também aceita ae/oe/ue: `variantesLatinas`). Tirar os espaços faria "Rot, bitte" casar em "Brot, bitte".
 
 const ROMAJI: Record<string, string> = {
   kya: 'きゃ', kyu: 'きゅ', kyo: 'きょ', sha: 'しゃ', shu: 'しゅ', sho: 'しょ', sya: 'しゃ', syu: 'しゅ', syo: 'しょ',
@@ -58,22 +60,78 @@ export function normalizarZh(texto: string): string {
   return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[1-5]/g, '').replace(sinais, '').replace(/ü|v/g, 'u')
 }
 
+/**
+ * Grafia árabe comparável, preservando os limites das palavras: sem harakat, alif sobrescrito e taṭwīl;
+ * alif com hamza/madda/waṣla = ا; ؤ = و; ئ e ى = ي; ة = ه (como se digita no Egito).
+ */
+export function grafiaAr(texto: string): string {
+  return texto.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/gu, '').replace(/[\u0622\u0623\u0625\u0671]/gu, '\u0627')
+    .replace(/\u0624/gu, '\u0648').replace(/[\u0626\u0649]/gu, '\u064A').replace(/\u0629/gu, '\u0647').toLowerCase()
+}
+
 /** Árabe sem harakat e tatweel; "franco" minúsculo sem espaços. */
 export function normalizarAr(texto: string): string {
-  return texto.normalize('NFC').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
-    .toLowerCase().replace(/[\s،؟.!?,'-]/g, '')
+  return grafiaAr(texto).replace(/[\s،؟.!?,'-]/g, '')
+}
+
+/** Idiomas escritos em alfabeto latino, com espaço entre as palavras: comparam por palavra inteira. */
+export const LATINOS: ReadonlySet<string> = new Set(['de', 'fr', 'en', 'es', 'it'])
+export const ehLatino = (lang: string) => LATINOS.has(lang)
+
+/** Latim comparável por palavra: " ich moechte eine brezel bitte " ('' se não há palavra). ß → ss, sem acentos. */
+export function normalizarLatino(texto: string): string {
+  const t = texto.normalize('NFKC').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  return t ? ` ${t} ` : ''
+}
+
+/** Formas aceitas de um alvo em alemão: "möchte" casa com "möchte", "mochte" e "moechte". */
+export function variantesLatinas(alvo: string): string[] {
+  const expandido = alvo.replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+  return [...new Set([normalizarLatino(alvo), normalizarLatino(expandido)])].filter(Boolean)
+}
+
+/** O texto (cru ou já normalizado) contém o alvo como palavra(s) inteira(s), com ou sem trema/ß?
+ *  `normalizarLatino` é idempotente, então normaliza sempre: texto cru com espaço inicial (" Ich möchte…")
+ *  não escapa da comparação por causa de maiúscula/trema. */
+export function contemPalavras(texto: string, alvo: string): boolean {
+  const t = normalizarLatino(texto)
+  return Boolean(t) && variantesLatinas(alvo).some(v => t.includes(v))
 }
 
 export function normalizar(lang: string, texto: string): string {
   if (lang === 'ja') return normalizarJa(texto)
   if (lang === 'zh') return normalizarZh(texto)
   if (lang === 'ar' || lang === 'arz') return normalizarAr(texto)
-  // Latino (fr): NFC (é composto = é decomposto), apóstrofo tipográfico e aspas « » como pontuação, acentos mantidos (où ≠ ou).
-  return texto.normalize('NFC').toLowerCase().replace(/[’‘«»]/g, '').replace(sinais, '')
+  if (ehLatino(lang)) return normalizarLatino(texto)
+  return texto.toLowerCase().replace(sinais, '')
 }
 
-/** Proporção de caracteres da escrita nativa (para saber se o jogador escreveu no idioma ou em português). */
+/** Palavras de alemão frequentes (A1) que não existem como palavra em português: prova de que o jogador escreveu em alemão. */
+const PALAVRAS_DE = new Set(('ich du sie er es wir ihr ist bin bist sind seid hat habe hast haben das der die den dem des ein eine einen einem nicht kein keine und oder aber '
+  + 'bitte danke hallo tschuss tschuess nein was wo wie wer woher wohin wann warum heute morgen gestern hier dort jetzt null eins zwei drei vier funf fuenf sechs sieben acht neun zehn '
+  + 'gut sehr mit ohne fur fuer kaffee brezel brezeln guten tag abend morgen moechte mochte heisse heisst kann konnen koennen mochten ich mein meine dein deine ihre noch auch '
+  + 'gern gerne viel wieder zusammen frau herr entschuldigung genau toll schoen alles nichts etwas immer nur uhr holz boot fahrrad werkstatt baeckerei backerei '
+  // Objetos das fichas e palavras curtas do dia a dia: sem elas, "Kette da?" / "Werkzeug da?" (2 palavras, 1 substantivo)
+  // caem abaixo de 0,3 e o alemão curto vira português. Todas inequivocamente alemãs (não existem em português).
+  + 'kette kiste tute nusszopf werkzeug form brot milch zucker tee kuchen auf aus bis wiedersehen kostet langsamer bedeutet spat '
+  + 'messen markieren ruhig vorsicht kaputt schnell deutsch brasilien name nie oft fertig bereit zuruck allein '
+  // #420: objetos de Frau Yilmaz, Martina Seidel e Dr. Lenz (sem trema, com e sem "e": Äpfel = apfel/aepfel).
+  + 'apfel aepfel birne birnen traube trauben markt markte maerkte stammtisch saft safte saefte wein ratsel raetsel kamm kamme kaemme '
+  + 'archiv buch bucher buecher schild schilder '
+  // #426 (revisão): plurais e o ß de Maß que faltavam — "Maß da?", "Maße da?", "Archive da?", "Stammtische da?"
+  // caíam em português (fracaoNativa 0). ß → ss: Maß = mass, Maße = masse. Nenhuma delas existe em português
+  // ("massa", "arquivo", "mercado" são outras palavras). "mas" sozinho NÃO entra: é português.
+  + 'mass masse archive stammtische').split(' '))
+
+/** Proporção do texto na escrita do idioma (para saber se o jogador escreveu no idioma ou em português).
+ *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão: lista acima). */
 export function fracaoNativa(lang: string, texto: string): number {
+  if (ehLatino(lang)) {
+    if (lang !== 'de') return 0
+    const ps = normalizarLatino(texto).trim().split(' ').filter(Boolean)
+    return ps.length ? ps.filter(p => PALAVRAS_DE.has(p)).length / ps.length : 0
+  }
   const re = lang === 'ja' ? /[぀-ヿ一-鿿]/ : lang === 'zh' ? /[一-鿿]/ : /[؀-ۿ]/
   const letras = [...texto].filter(c => /\p{L}/u.test(c))
   return letras.length ? letras.filter(c => re.test(c)).length / letras.length : 0
@@ -81,9 +139,19 @@ export function fracaoNativa(lang: string, texto: string): number {
 
 const PALAVRAS_PT = /\b(o|a|que|é|eu|você|voce|não|nao|isso|como|se|diz|qual|de|do|da|um|uma|para|por|com|meu|minha|gosto|quero|sim|obrigad[oa]|tudo|bem|me|ajuda|porque|quando|onde|muito)\b/gi
 
-/** O jogador escreveu em português (ponte)? Heurística barata: palavras-função do português. */
-export function parecePortuguesBr(texto: string): boolean {
+/** O jogador escreveu em português (ponte)? Heurística barata: palavras-função do português.
+ *  Com `lang` latino, alemão curto ("Ist sie da?", "Um zehn!") não conta: palavras do idioma pesam contra. */
+export function parecePortuguesBr(texto: string, lang = ''): boolean {
   const n = (texto.match(PALAVRAS_PT) ?? []).length
   const total = texto.split(/\s+/).filter(Boolean).length
-  return total > 0 && n / total >= 0.3
+  if (!total || n / total < 0.3) return false
+  if (ehLatino(lang) && fracaoNativa(lang, texto) * total >= n) return false
+  return true
 }
+
+/** Nome do idioma em português (prompt, memória confirmada, interface). */
+export const NOME_IDIOMA: Record<string, string> = { ja: 'japonês', zh: 'mandarim', arz: 'árabe', ar: 'árabe', de: 'alemão', fr: 'francês', en: 'inglês', es: 'espanhol' }
+export const nomeIdioma = (lang: string) => NOME_IDIOMA[lang] ?? lang
+
+/** O que o modo local "ouve" quando o jogador só chegou perto (abre com a saudação do morador). */
+export const SAUDACAO_LOCAL: Record<string, string> = { ja: 'こんにちは', zh: '你好', arz: 'اهلا', ar: 'مرحبا', de: 'Hallo', fr: 'Bonjour' }

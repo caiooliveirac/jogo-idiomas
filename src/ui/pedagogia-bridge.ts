@@ -21,20 +21,15 @@ import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.t
 export type { ChallengeDef, ChoiceReason, CityProgress, DiscoveryProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
 export type { SavedCityInteriors }
 export type LangSkill = Skill
+export { isRtlLang } from './direcao-texto.ts'
 export const LANG_SKILLS = SKILLS
 export const SKILL_SHORT: Record<Skill, string> = {
   leitura: 'Leitura', escuta: 'Escuta', fala: 'Fala', escrita: 'Escrita', gramatica: 'Gramática', vocabulario: 'Vocabulário',
 }
 export const SKILL_LABEL = { ...SKILL_SHORT, vocabulario: 'Recuperação de vocabulário' }
 
-/** Código para o reconhecimento de voz do navegador. */
-export function speechLang(lang: string) {
-  return ({ de: 'de-DE', fr: 'fr-FR', en: 'en-US', es: 'es-ES', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[lang.trim().toLowerCase()] ?? 'de-DE'
-}
-
-export function langDisplayName(lang: string) {
-  return ({ de: 'alemão', fr: 'francês', en: 'inglês', es: 'espanhol', ja: 'japonês', zh: 'mandarim' } as Record<string, string>)[lang] ?? lang
-}
+import { langDisplayName, speechLang } from './direcao-texto.ts'
+export { langDisplayName, speechLang }
 export const langProfileHeading = (lang: string) => `Seu ${langDisplayName(lang)}`
 
 export function cityChallenges(cityId: string): ChallengeDef[] {

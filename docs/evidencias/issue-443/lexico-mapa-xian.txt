@@ -1,0 +1,15 @@
+
+> lexico
+> node scripts/lexico.mjs --mapa xian
+
+# xian A1 · 19 palavras-alvo em uso
+Palavras diferentes nas falas: 216 (ordem de grandeza do nível: ~300 palavras (HSK 1, 3.0)) · dos 300 lemas mais comuns do idioma aparecem 63
+Dose de encontros escritos: semente (1–2) 7 · broto (3–7) 11 · firme (8+) 1
+Reusar na próxima cena (1 encontro só): —
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): 多喝热水, 药店, 地铁, 快递
+Uma voz só (2+ encontros): 头疼, 药店
+Voltam sozinhas na boca de um morador (fala com rev:): —
+Parecidas com o português (mais leves): —
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): 头疼, 清真寺, 药店, 不客气, 快递, 几点, 往前走, 打鼓
+Núcleo de frequência que ainda não aparece: 年, 到, 月, 个, 于, 日, 让, 国家, 问题, 用, 由, 已经, 更, 发展, 开始, 最, 公司, 政府, 社会, 知道, 进行, 世界, 爱, 只, 计划, 时间, 认为, 出, 已, 再 … (+105)
+

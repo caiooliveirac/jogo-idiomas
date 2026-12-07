@@ -1,0 +1,7 @@
+
+> consequencias
+> node scripts/consequencias.mjs mathis:winstub
+
+mathis:winstub
+  grava: strasbourg/A1/mathis_winstub (mathis), strasbourg/A2/mathis_winstub (mathis), strasbourg/B1/mathis_winstub (mathis)
+  reage: strasbourg/A1/roux_oi (roux), strasbourg/A1/henri_metier (henri), strasbourg/A1/henri_c2 (henri), strasbourg/A2/roux_oi (roux), strasbourg/A2/henri_metier (henri), strasbourg/A2/henri_c2 (henri), strasbourg/B1/roux_oi (roux), strasbourg/B1/henri_metier (henri), strasbourg/B1/henri_c2 (henri)

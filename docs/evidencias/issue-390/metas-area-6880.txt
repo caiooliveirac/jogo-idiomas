@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs kyoto --eixo area --minimo 6880
+
+Kyoto · rua do templo · área caminhável (m²): 7332 / 6880 ✓ bateu, pare aqui

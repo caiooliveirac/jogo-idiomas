@@ -18,6 +18,29 @@ describe('🧭 trilha', () => {
     expect(h).toContain('trilha-licao firme')
     expect(h).toContain('class="trilha-licao nova proxima" data-licao="ja.licao.irodori-a1-02"')
   })
+  it('Freiburg: renderiza a trilha de alemão com lições reais e mostra onde praticar com moradores e spots', () => {
+    const freiburg = world.cities.freiburg!.content
+    const h = renderTrilhaHtml(CURRICULOS.de, {}, freiburg)
+    expect(h).not.toContain('ainda não tem currículo')
+    expect(h).toContain('🧭 Trilha · de')
+    expect(h).toContain('data-licao="de.licao.netzwerk-neu-a1-01"')
+    expect(h).toContain('Kapitel 1 (Guten Tag!)')
+    expect(h).toContain('Netzwerk neu A1 · A1')
+    expect(h).toMatch(/netzwerk-neu-a1-01" ?>?[\s\S]*?próxima/)
+    // Mostra moradores reais de Freiburg em "Onde praticar:", incluindo resolução de who (jonas → Jonas) e spots (Schild, Mosaik)
+    expect(h).toMatch(/netzwerk-neu-a1-01[\s\S]*?Onde praticar:[^<]*Lena[^<]*Frau Hug/)
+    expect(h).toMatch(/netzwerk-neu-a1-04[\s\S]*?Onde praticar:[^<]*Frau Hug[^<]*Frau Yilmaz/)
+    expect(h).toMatch(/netzwerk-neu-a2-12[\s\S]*?Onde praticar:[^<]*Jonas[^<]*Mosaik/)
+    expect(h).toMatch(/jogo-freiburg-00[\s\S]*?Onde praticar:[^<]*Frau Hug[\s\S]*?Schild/)
+    expect(h).not.toContain('Ainda sem cena nesta cidade')
+  })
+  it('Freiburg: "Onde praticar" resolve morador (who → nome) quando a cidade declara o que ele puxa', () => {
+    const f = world.cities.freiburg!.content
+    const hug = f.npcs.find(n => n.id === 'hug')!
+    const cidade = { ...f, npcs: f.npcs.map(n => n.id === 'hug' ? { ...n, curriculo: ['de.can.cumprimentar'] } : n) }
+    const h = renderTrilhaHtml(CURRICULOS.de, {}, cidade)
+    expect(h).toMatch(new RegExp(`netzwerk-neu-a1-01[\\s\\S]*?Onde praticar:[^<]*${f.speakers[hug.who] ?? 'Frau Hug'}`))
+  })
   it('cidade sem currículo avisa em vez de quebrar', () => expect(renderTrilhaHtml(undefined, {})).toContain('ainda não tem currículo'))
 })
 

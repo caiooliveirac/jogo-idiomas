@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs xian --eixo ruas --minimo 2
+
+Xi'an · Beiyuanmen · ruas nomeadas: 2 / 2 ✓ bateu, pare aqui
+saida=0

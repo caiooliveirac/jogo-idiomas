@@ -1,0 +1,6 @@
+  600 zh.can.telefonar                             só ouve    tiyan-shenghuo · Lição 6 (Is Jenny in) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  601 zh.can.deixar-recado                         só ouve    tiyan-shenghuo · Lição 6 (Is Jenny in) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  800 zh.can.descrever-onde-mora                   ouve e diz tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1000 zh.can.pedir-conserto                        ouve e diz tiyan-shenghuo · Lição 10 (Can you repair a computer) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1200 zh.can.pedir-servico                         ouve e diz tiyan-shenghuo · Lição 12 (Please clean the table) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1250 zh.gram.bang                                 ouve e diz tiyan-shenghuo · Lição 12 (Please clean the table) · gramática 1

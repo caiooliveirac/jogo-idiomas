@@ -50,7 +50,8 @@ describe('Kyoto · lição 4 do Irodori A1 (família, moradia, idade, foto e pos
       const yuki = kyoto.npcs.find(n => n.id === 'yuki')!
 
       // Caminha do início até o Yūki sem tocar na Tanaka (desviando pelo lado sul/leste livre).
-      const rota = [{ x: -12, z: -2 }, { x: 18, z: -2 }, yuki.at]
+      // O primeiro ponto fica a oeste da Sakura (-10, -2): um alvo dentro do raio de fala (2,6 m) abre a conversa dela.
+      const rota = [{ x: -15, z: -2 }, { x: 18, z: -2 }, yuki.at]
       for (const ponto of rota) {
         if (g.state.phase !== 'explorar') break
         setTarget(g, ponto)

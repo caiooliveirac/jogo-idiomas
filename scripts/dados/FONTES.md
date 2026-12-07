@@ -22,6 +22,9 @@ sorteadas uma vez dos mesmos pacotes e revisadas à mão. A tela do teste mostra
 gerados por `node scripts/freq-do-legado.mjs <pack.json>` (o script reproduz de/fr byte a byte). Japonês é contado por
 `Intl.Segmenter` (`src/core/segmentar.ts`), não por espaço. Referência ja: JLPT, listas não oficiais.
 
+`arz` (árabe egípcio falado): não há pacote arz no legado idiomas. O wordfreq oferece ar (árabe padrão),
+não uma lista representativa do dialeto egípcio. A exceção em `regua-base.json › semFrequencia`
+suspende apenas a raridade sem glosa; comprimento, palavras novas, reencontros e produção própria continuam cobrados.
 `freq-zh.txt`, `lemas-zh.txt` (07/12, Xi'an): mesmo recorte do pacote `zh.json` do legado (wordfreq 3.1.1 + UD Chinese-GSD, CC BY-SA 4.0),
 gerados por `node scripts/freq-do-legado.mjs <pack.json>`. Mandarim é contado por `Intl.Segmenter('zh', ...)`
 (`src/core/segmentar.ts`), não por espaço. Referência zh: HSK 3.0 (2025, CLEC — HSK 1 = 300 palavras, HSK 2 = 500).

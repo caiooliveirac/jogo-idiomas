@@ -2,7 +2,7 @@
 // com a forma natural; ele volta na boca dos moradores em intervalos crescentes até o jogador acertar sozinho.
 // Errar de novo zera o intervalo. Mora na partida (conta), então sobrevive a troca de aparelho.
 import { acharItens, type RegistroAprendizado } from './motor.ts'
-import { normalizar } from './escrita.ts'
+import { ehLatino, normalizar, normalizarLatino } from './escrita.ts'
 import type { ItemCurriculo } from '../curriculo.ts'
 import type { Correcao, ErroRegistrado } from './tipos.ts'
 
@@ -27,6 +27,15 @@ function contem(lang: string, dito: string, natural: { orig: string; rom?: strin
 
 /** Correção de várias frases ("Caio desu. Burajiru kara kimashita."): basta dizer certa uma frase que ele tinha errado. */
 function acertouOQueErrou(entrada: string, e: ErroRegistrado): boolean {
+  // Alfabeto latino (alemão): rom é vazio, então as frases vêm do orig, comparadas por palavra inteira (ß/trema dobrados).
+  if (ehLatino(e.lang)) {
+    const frases = e.natural.orig.split(/[.!?…]+/).map(normalizarLatino).filter(f => f.trim().length >= 3)
+    if (frases.length < 2) return false
+    const ditas = e.disse.map(normalizarLatino)
+    const erradas = frases.filter(f => !ditas.some(d => d.includes(f)))
+    const ent = normalizarLatino(entrada)
+    return erradas.some(f => ent.includes(f))
+  }
   const frases = (e.natural.rom ?? '').split(/[.!?。！？]+/).map(romComparavel).filter(f => f.length >= 3)
   if (frases.length < 2) return false
   const ditas = e.disse.map(d => ` ${romComparavel(d)} `)

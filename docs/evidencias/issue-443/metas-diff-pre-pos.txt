@@ -1,0 +1,16 @@
+# Comparação das metas de Xi'an: pré-t1 (8241ec6) × pós-t1 (branch da #443)
+# Único eixo que mudou: moradores com corpo do elenco 8 → 10 (3/11 → 4/11 metas batidas).
+2c2,4
+< Xi'an · Beiyuanmen (xian): 3/11 metas batidas
+---
+> 
+> 
+> Xi'an · Beiyuanmen (xian): 4/11 metas batidas
+7,8c9,10
+<   · moradores com corpo do elenco                         8 / 10
+<       já existe: xiaoyun, laoma, laobai, yangayi, laozhou, hejie, liushifu, aqiang
+---
+>   ✓ moradores com corpo do elenco                        10 / 10
+>       já existe: xiaoyun, laoma, laobai, yangayi, laozhou, hejie, liushifu, aqiang, fangli, sujing
+18d19
+<   → próximo: xian-npcs-10 [mission, grupo xian:gente]

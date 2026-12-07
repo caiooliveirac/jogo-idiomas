@@ -3,10 +3,10 @@
 // - o repertório real do jogador (para o morador falar na medida);
 // - a unidade em foco, a memória do morador e se uma ação proposta (vender dango) vale.
 import type { EvidenciaNivel, ItemCurriculo } from '../curriculo.ts'
-import { EVIDENCIA_NIVEIS, ehFormaLatina, normalizarPalavras } from '../curriculo.ts'
+import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
-import { normalizar } from './escrita.ts'
+import { ehLatino, normalizar, normalizarLatino, variantesLatinas } from './escrita.ts'
 import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
 export interface RegistroAprendizado {
@@ -32,9 +32,8 @@ export function normalizarRegistro(raw: unknown): RegistroAprendizado {
 }
 
 /** Partes comparáveis de cada forma: "わたしは〜です" vira ["わたしは", "です"] (todas precisam aparecer). */
-/*  Forma em alfabeto latino (fr) vira palavras cercadas de espaço: "en train" não casa com "entrain". */
 function partes(lang: string, f: string): string[] {
-  return f.split(/[〜~…]+/).map(x => ehFormaLatina(x) ? normalizarPalavras(x) : normalizar(lang, x)).filter(x => x.trim())
+  return f.split(/[〜~…]+/).map(x => normalizar(lang, x)).filter(Boolean)
 }
 
 /** Latim comparável por palavra: "Kore wa nan desu ka?" → "kore wa nan desu ka". */
@@ -46,7 +45,7 @@ const latim = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 function formasDe(lang: string, it: ItemCurriculo): { nativas: string[][]; rom: string[][] } {
   // Gramática e pedaço de forma com 〜 ("〜から") pedem ≥ 3 caracteres: から, の, です soltos casariam com tudo.
   const min = (f: string) => it.tipo === 'gram' || /[〜~…]/.test(f) ? 3 : 2
-  const nativas = (it.formas ?? []).map(f => ({ f, ps: partes(lang, f) })).filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= min(f)).map(x => x.ps)
+  const nativas = (it.formas ?? []).map(f => ({ f, ps: partes(lang, f) })).filter(({ f, ps }) => ps.length > 0 && ps.join('').length >= min(f)).map(x => x.ps)
   // Romanização: em latim a régua é maior (kara, kore e made passam de 3 letras).
   const rom = it.tipo === 'esc' ? [] : (it.romanizacao ?? []).map(f => ({ f, ps: f.split(/[〜~…]+/).map(latim).filter(Boolean) }))
     .filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= min(f) + 2).map(x => x.ps)
@@ -57,18 +56,37 @@ function formasDe(lang: string, it: ItemCurriculo): { nativas: string[][]; rom: 
 const usouEscritaNativa = (texto: string) => /[^\u0000-\u024f\s\p{P}\p{S}\d]/u.test(texto)
 
 /** "なんですか" não é んです: forma que começa em ん precisa de outra coisa antes de な. */
-const contemParte = (t: string, p: string, palavras: string) => {
-  if (p.startsWith(' ')) return palavras.includes(p)
+const contemParte = (t: string, p: string) => {
   if (!p.startsWith('ん')) return t.includes(p)
   for (let i = t.indexOf(p); i >= 0; i = t.indexOf(p, i + 1)) if (i === 0 || t[i - 1] !== 'な') return true
   return false
 }
 
+/** Alfabeto latino (de, fr): cada forma casa por palavra inteira, com ou sem trema/ß/acento.
+ *  "Ein Brot, bitte" não traz "Rot, bitte"; "Morgen spielen" não traz "morgens". */
+function acharItensLatinos(itens: readonly ItemCurriculo[], texto: string): string[] {
+  const t = normalizarLatino(texto)
+  if (!t) return []
+  const achados: string[] = []
+  for (const it of itens) {
+    if (it.obsoleto || !it.formas?.length) continue
+    // Gramática e pedaço de forma com 〜 pedem ≥ 3 letras (o mesmo piso das outras escritas).
+    const ok = it.formas.some(f => {
+      const ps = f.split(/[〜~…]+/).map(x => x.trim()).filter(x => normalizarLatino(x))
+      const letras = ps.join('').replace(/[^\p{L}]/gu, '').length
+      if (!ps.length || letras < (it.tipo === 'gram' || ps.length > 1 ? 3 : 2)) return false
+      return ps.every(p => variantesLatinas(p).some(v => t.includes(v)))
+    })
+    if (ok) achados.push(it.id)
+  }
+  return achados
+}
+
 /** Ids dos itens que ocorrem no texto. */
 export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto: string): string[] {
+  if (ehLatino(lang)) return acharItensLatinos(itens, texto)
   const t = normalizar(lang, texto)
   if (!t) return []
-  const palavras = normalizarPalavras(texto)
   const lat = ` ${latim(texto)} `
   const latJunto = lat.replace(/ /g, '')
   const casaLatim = (p: string) => lat.includes(` ${p} `) || (p.replace(/ /g, '').length >= 6 && latJunto.includes(p.replace(/ /g, '')))
@@ -79,7 +97,7 @@ export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto:
     if (it.tipo === 'esc' && !nativo) continue
     const { nativas, rom } = formasDe(lang, it)
     const curta = it.tipo === 'lex' && it.formas?.length === 1 && it.formas[0].length === 1 && texto.includes(it.formas[0])
-    const casou = curta || nativas.some(ps => ps.every(p => contemParte(t, p, palavras))) || rom.some(ps => ps.every(casaLatim))
+    const casou = curta || nativas.some(ps => ps.every(p => contemParte(t, p))) || rom.some(ps => ps.every(casaLatim))
     if (casou) achados.push(it.id)
   }
   return achados

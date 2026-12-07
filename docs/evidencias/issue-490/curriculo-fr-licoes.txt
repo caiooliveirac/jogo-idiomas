@@ -1,0 +1,18 @@
+
+> curriculo
+> node scripts/curriculo.mjs fr --licoes
+
+fr.licao.francais-pour-tous-01     A1   9 itens · no jogo 6 · francais-pour-tous · Unité 1 · strasbourg/roux_oi, strasbourg/henri_oi, strasbourg/morador:roux, strasbourg/morador:henri, strasbourg/theo_estreia, strasbourg/henri_metier, strasbourg/joris_str, strasbourg/henri_gravure, strasbourg/morador:joris, strasbourg/henri_prova
+fr.licao.francais-pour-tous-02     A1   5 itens · no jogo 3 · francais-pour-tous · Unité 2 · strasbourg/placa_horloge, strasbourg/roux_horloge, strasbourg/theo_horloge, strasbourg/henri_c2
+fr.licao.francais-pour-tous-03     A1   6 itens · no jogo 5 · francais-pour-tous · Unité 3 · strasbourg/placa_kammerzell, strasbourg/henri_fenetres, strasbourg/theo_ponts, strasbourg/henri_gravure, strasbourg/henri_c2, strasbourg/placa_ponts, strasbourg/placa_cathedrale, strasbourg/morador:joris, strasbourg/theo_fenetres, strasbourg/roux_ponts
+fr.licao.francais-pour-tous-04     A1   4 itens · no jogo 3 · francais-pour-tous · Unité 4 · strasbourg/roux_oi, strasbourg/roux_baguette, strasbourg/mathis_winstub, strasbourg/morador:roux, strasbourg/morador:mathis, strasbourg/roux_pago, strasbourg/roux_horloge, strasbourg/henri_prova
+fr.licao.francais-pour-tous-05     A1   5 itens · no jogo 5 · francais-pour-tous · Unité 5 · strasbourg/mathis_winstub, strasbourg/morador:mathis, strasbourg/theo_estreia, strasbourg/roux_ponts, strasbourg/morador:roux, strasbourg/henri_prova, strasbourg/henri_gravure, strasbourg/henri_fenetres, strasbourg/roux_baguette
+fr.licao.francais-pour-tous-06     A2   4 itens · no jogo 2 · francais-pour-tous · Unité 6
+fr.licao.francais-pour-tous-07     A2   2 itens · no jogo 2 · francais-pour-tous · Unité 7 · strasbourg/henri_metier
+fr.licao.francais-pour-tous-08     A2   4 itens · no jogo 1 · francais-pour-tous · Unité 8
+fr.licao.francais-pour-tous-09     A2   4 itens · no jogo 2 · francais-pour-tous · Unité 9 · strasbourg/theo_estreia, strasbourg/roux_dedicace_air, strasbourg/theo_fenetres, strasbourg/joris_str, strasbourg/theo_ponts, strasbourg/morador:joris
+fr.licao.francais-pour-tous-10     A2   5 itens · no jogo 5 · francais-pour-tous · Unité 10 · strasbourg/morador:joris, strasbourg/mathis_winstub, strasbourg/morador:mathis, strasbourg/theo_surprise, strasbourg/roux_apres
+fr.licao.jogo-strasbourg-01        A1   3 itens · no jogo 3 · jogo-strasbourg · Percurso local 1 · dedicatória · strasbourg/theo_bis_tocar, strasbourg/theo_pos_bis, strasbourg/roux_dedicace, strasbourg/roux_bis_autre, strasbourg/roux_dedicace_mot, strasbourg/theo_mot, strasbourg/henri_oi, strasbourg/morador:henri, strasbourg/theo_estreia_som, strasbourg/theo_mot_lu, strasbourg/theo_horloge
+fr.licao.jogo-strasbourg-02        A2   3 itens · no jogo 3 · jogo-strasbourg · Percurso local 2 · bis · strasbourg/theo_bis_retorno, strasbourg/roux_dedicace_mot, strasbourg/theo_surprise, strasbourg/theo_mot_lu, strasbourg/roux_apres
+fr.licao.jogo-strasbourg-03        A1   1 itens · no jogo 1 · jogo-strasbourg · Percurso local 3 · banca · strasbourg/henri_essai, strasbourg/morador:henri
+fr.licao.delf-a1-02-04-01          A1   7 itens · no jogo 0 · delf-a1 · 2.4.1 · Compréhension de l’oral

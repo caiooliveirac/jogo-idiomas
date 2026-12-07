@@ -1,6 +1,6 @@
 // Matriz do currículo: o que cada fonte cobre × o que o jogo já oferece × o que falta.
 // Uso: npm run curriculo                       resumo por idioma e fonte; reescreve docs/curriculo/matriz.md
-//      npm run curriculo -- <lang>             itens do idioma com cobertura (ja, zh, arz, ar)
+//      npm run curriculo -- <lang>             itens do idioma com cobertura (de, ja, zh, arz, ar)
 //      npm run curriculo -- <lang> --ate <n>   repertório até a ordem n (o que já foi apresentado na sequência)
 //      npm run curriculo -- <lang> --licoes    lições da sequência com itens e quanto o jogo já oferece
 //      npm run curriculo -- --checar           sai 1 se a matriz no repo estiver desatualizada
@@ -16,6 +16,11 @@ const SAIDA = new URL('../docs/curriculo/matriz.md', import.meta.url)
 
 const cidadesPorLang = {}
 for (const c of Object.values(world.cities)) (cidadesPorLang[c.content.lang] ??= []).push(c.content)
+// Currículo complementar da mesma cidade (ar no Cairo, cuja fala é arz) também mede o texto dela.
+for (const cur of Object.values(CURRICULOS)) {
+  const c = world.cities[cur.cidade]?.content
+  if (c && c.lang !== cur.lang) (cidadesPorLang[cur.lang] ??= []).push(c)
+}
 
 function analisar(cur) {
   const trechos = (cidadesPorLang[cur.lang] ?? []).flatMap(trechosDaCidade)
