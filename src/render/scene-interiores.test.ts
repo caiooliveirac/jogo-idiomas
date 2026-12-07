@@ -11,6 +11,7 @@ import { alternarBicicleta } from '../core/acao.ts'
 import { cityOrderProps } from '../core/encomendas.ts'
 import { newGame } from '../core/game.ts'
 import { enterInterior, exitInterior } from '../core/interiores.ts'
+import { isBlocked } from '../core/map.ts'
 import { createView } from './scene.ts'
 import type { Ator } from './modelo.ts'
 
@@ -214,4 +215,49 @@ it('createView não instancia bicicleta dentro de interior e só a cria sob stre
   expect(bike.visible).toBe(true)
   expect(bike.position.x).toBeCloseTo(bakery.portal.returnAt.x)
   expect(bike.position.z).toBeCloseTo(bakery.portal.returnAt.z)
+})
+
+it("createView monta Xi'an sem nada europeu e só monta o interior paomo-laoma ao entrar", async () => {
+  const { xian } = await import('../content/xian.ts')
+  const { xianMapa } = await import('../content/xian-mapa.ts')
+  const { paomoLaomaInterior: loja } = await import('../content/xian-interiores.ts')
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(xian, xianMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, xianMapa, xian)
+  view.draw(g, 1 / 30)
+  // herói nasce no sul da rua virado para o norte (−z), rumo à Torre do Tambor; a estação 西安站 é caminhável
+  const f = view.frente()
+  expect(f.x).toBeCloseTo(0)
+  expect(f.z).toBeCloseTo(-1)
+  expect(isBlocked(xianMapa, xianMapa.stations![0].at)).toBe(false)
+  const scene = loads.scene!
+  const street = scene.getObjectByName('street-root')!
+  const nomes = new Set<string>()
+  scene.traverse(o => { if (o.name) nomes.add(o.name) })
+  // arquitetura chinesa de t2 (telhados curvos, 省心楼 com pináculo) e nenhum casario/torre de Freiburg
+  expect(nomes.has('telhado-chines')).toBe(true)
+  expect(nomes.has('pinaculo')).toBe(true)
+  for (const europeu of ['casario-de-fundo', 'telhados-ao-longe', 'schlossbergturm']) expect(nomes.has(europeu), europeu).toBe(false)
+  // nenhum GLB de fachada, marco ou casa de outra cidade é pedido (só a cesta da bicicleta do herói, que viaja com ele)
+  expect(loads.objects.filter(o => o !== 'baker_basket')).toEqual([])
+  // moradores e figurantes reusam corpos já existentes
+  expect(loads.actors.map(a => a.name)).toEqual(expect.arrayContaining([elenco.laoma.modelo, elenco.xiaoyun.modelo]))
+  const corpos = new Set(Object.values(elenco).flatMap(p => ('modelos' in p ? (p as { modelos: string[] }).modelos : [(p as { modelo: string }).modelo])))
+  for (const a of loads.actors) expect(corpos.has(a.name), a.name).toBe(true)
+
+  const roots = () => scene.children.filter(o => o.name.startsWith('interior:'))
+  expect(roots()).toEqual([])
+  g.state.player = { ...loja.portal.at }
+  enterInterior(g, loja.id)
+  view.draw(g, 1 / 30)
+  expect(roots().map(o => o.name)).toEqual(['interior:paomo-laoma'])
+  expect(street.visible).toBe(false)
+  exitInterior(g)
+  view.draw(g, 1 / 30)
+  expect(street.visible).toBe(true)
+  expect(roots()[0].visible).toBe(false)
 })

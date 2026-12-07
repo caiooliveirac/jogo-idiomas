@@ -1,34 +1,58 @@
-// Greybox da praça da catedral de Strasbourg (esboço). Mesma linguagem visual de Freiburg.
+// Strasbourg: rua do cais → Rue Mercière → Place de la Cathédrale (motor visual, vault arte/cidades/strasbourg/rua.json).
+// Chega-se pela Gare (oeste) pela rua do cais; na boca da Rue Mercière dobra-se para o norte e a fachada da Cathédrale,
+// com a flecha única, fecha o fim da rua ("tout droit au nord", como diz a Camille). Kammerzell na praça; Roux na fileira sul.
+// Norte = -z. Moradores, a Camille e o estojo do Théo ficam onde sempre estiveram (conteúdo e testes dependem deles).
 import type { MapData } from '../core/map.ts'
+import { rouxInterior } from './interiores.ts'
 
 const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
 
 export const strasbourgMapa: MapData = {
-  bounds: { minX: -30, maxX: 30, minZ: -24, maxZ: 24 },
+  bounds: { minX: -40, maxX: 30, minZ: -84, maxZ: 34 },
   ground: '#cbbfa6',
+  // Casario alsaciano do motor visual (kit próprio, nunca o de Freiburg): enxaimel, rebocos rosa e verde, vitrines.
+  kitCasas: ['strasbourg-casa1', 'strasbourg-casa2', 'strasbourg-casa3', 'strasbourg-casa4', 'strasbourg-casa5', 'strasbourg-casa6'],
   boxes: [
-    { x: 0, z: -8, w: 24, d: 12, h: 15, color: ROSA, roof: '#5b4a46', name: 'Cathédrale', kind: 'muenster' },
-    { x: -14, z: -8, w: 6, d: 6, h: 26, color: ROSA, roof: ROSA, kind: 'muenster' },
-    { x: -14, z: 16, w: 12, d: 6, floors: 4, color: ENXAIMEL, roof: TELHA, name: 'Maison Kammerzell', kind: 'casa' },
-    { x: 4, z: 16, w: 12, d: 6, floors: 3, color: '#e6c79a', roof: TELHA, name: 'Boulangerie Roux', entry: 'north', kind: 'casa' },
-    { x: 20, z: 16, w: 10, d: 6, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa' },
-    { x: 24, z: -6, w: 6, d: 14, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa' },
-    { x: -26, z: -6, w: 6, d: 14, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa' },
+    // Cathédrale: a fachada oeste real (aqui voltada para +z) fecha o fim da Rue Mercière. Modelo (frente +x) girado para +z; ~44 m de altura.
+    { x: 0, z: -55, w: 20, d: 48, h: 44, color: ROSA, roof: '#5b4a46', name: 'Cathédrale', kind: 'muenster', modelo: { nome: 'strasbourg-cathedrale', giro: -Math.PI / 2 } },
+    // Maison Kammerzell: lado da praça à direita de quem sobe a Rue Mercière, fachada para a praça (-x). Na cidade real
+    // ela fica à esquerda; aqui segue a descoberta da Camille ("à droite"), que é conteúdo pedagógico já testado.
+    // Modelo: lado das arcadas (medido em +z no .glb) para a rua (-x); empena do arco de entrada para o sul.
+    { x: 17, z: -21, w: 8, d: 14, floors: 4, color: ENXAIMEL, roof: TELHA, name: 'Maison Kammerzell', kind: 'casa', modelo: { nome: 'strasbourg-kammerzell', giro: -Math.PI / 2 } },
+    { x: -18, z: -22, w: 8, d: 12, floors: 3, color: '#e6c79a', roof: TELHA, kind: 'casa', frente: '+x' },
+    // Rue Mercière (x -4..4): casario dos dois lados, de frente para a rua.
+    { x: -9, z: -10, w: 10, d: 8, floors: 4, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '+x' },
+    { x: 9, z: -10, w: 10, d: 8, floors: 4, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-x' },
+    // Rua do cais (leste-oeste), onde se chega da Gare: fileira norte com a boca da Rue Mercière no meio.
+    // Esquinas da Rue Mercière: a casa da ponta vira a fachada para a rua (sem empena lisa no eixo da catedral).
+    { x: -22, z: -1.5, w: 24, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: -7, z: -1.5, w: 6, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+x' },
+    { x: 16, z: -1.5, w: 12, d: 9, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 7, z: -1.5, w: 6, d: 9, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '-x' },
+    // Fileira sul, com a Boulangerie Roux; o vão x 10–16 desce para o Quai de l’Ill.
+    { x: 4, z: 16, w: 8, d: 6, floors: 3, color: '#e6c79a', roof: TELHA, name: 'Boulangerie Roux', entry: 'north', kind: 'casa', modelo: { nome: 'strasbourg-roux', giro: Math.PI / 2 } },
+    { x: -25, z: 17, w: 14, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
+    { x: -9, z: 17, w: 10, d: 8, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-z' },
+    { x: 20, z: 17, w: 8, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
+    // Ponts Couverts: torre medieval com a ponte sobre o Ill, no fim oeste do cais (~22 m); a torre olha para a cidade (-z).
+    { x: -31, z: 27.5, w: 18, d: 11, h: 22, color: '#c98c7a', roof: TELHA, name: 'Ponts Couverts', kind: 'casa', modelo: { nome: 'strasbourg-ponts-couverts', giro: Math.PI / 2 } },
   ],
   props: [
-    { x: 14, z: 4, kind: 'arvore', r: 0.8 },
+    { x: -10, z: -18, kind: 'arvore', r: 0.8 },
     { x: -20, z: 6, kind: 'arvore', r: 0.8 },
     { x: 12.5, z: 19.6, kind: 'estojo' },
   ],
-  water: [{ x: 29, z: 21 }, { x: -29, z: 21 }],
+  interiors: [rouxInterior],
+  water: [{ x: 28, z: 24 }, { x: -38, z: 24 }],
   branchOk: [],
   branchWrong: [],
-  anchors: { start: { x: -24, z: 8 }, hug: { x: 6, z: 9.6 }, lena: { x: 0, z: 0 }, lenaWait: { x: 0, z: 0 }, decoys: [], clumps: [] },
+  anchors: { start: { x: -24, z: 8 }, hug: { x: 6, z: 9.6 }, lena: { x: 0, z: 8 }, lenaWait: { x: 0, z: 8 }, decoys: [], clumps: [] },
   labels: [
-    { text: 'Cathédrale', at: { x: 0, z: -8 } },
-    { text: 'Maison Kammerzell', at: { x: -14, z: 13.5 } },
-    { text: 'Boulangerie Roux', at: { x: 4, z: 13.5 } },
-    { text: 'Quai de l’Ill · ~ l’Ill ~', at: { x: 10, z: 22.5 } },
+    { text: 'Cathédrale', at: { x: 0, z: -29 } },
+    { text: 'Maison Kammerzell', at: { x: 11, z: -21 } },
+    { text: 'Boulangerie Roux', at: { x: 4, z: 12.2 } },
+    { text: 'Rue Mercière', at: { x: 0, z: -4 } },
+    { text: 'Quai de l’Ill · ~ l’Ill ~', at: { x: 0, z: 23 } },
   ],
   stations: [{ id: 'strasbourg', at: { x: -27, z: 10 }, label: 'Gare' }],
 }

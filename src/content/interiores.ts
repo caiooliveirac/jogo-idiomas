@@ -749,3 +749,140 @@ export const freiburgInteriors: InteriorDef[] = [
   stadtarchivInterior,
   quartoHeroiInterior,
 ]
+
+// ── Strasbourg (motor visual, 07/12): Boulangerie Roux por dentro. Móveis do Tripo a partir do
+// conceito arte/cidades/strasbourg/conceitos/interior-roux; placas escritas no jogo, em francês.
+// Madame Roux continua atendendo na porta (morador da rua); aqui o jogador lê a vitrine e a lousa.
+export const rouxInterior: InteriorDef = {
+  id: 'boulangerie-roux',
+  cityId: 'strasbourg',
+  name: 'Boulangerie Roux',
+  subtitle: 'Pains, viennoiseries et kougelhopf · Quai de l’Ill',
+  width: 8.0,
+  depth: 6.4,
+  height: escala.predio.terreo,
+  theme: {
+    wallColor: '#f1dcb8', floorColor: '#d9c3a0', floorAccent: '#b9564a', woodColor: '#8a4b2c',
+    ceilingColor: '#ead8b8', trimColor: '#6a3420', floorStyle: 'ladrilho',
+    ambientHex: '#ffe6c0', keyHex: '#fff0d2', backdropHex: '#2b1a12', cameraDistance: 2.75, cameraDistancePortrait: 3.1,
+  },
+  portal: {
+    at: { x: 4, z: 13.6 }, facing: 'north', radius: 1.8,
+    returnAt: { x: 4, z: 12.3 }, returnHeading: Math.PI,
+    label: 'Entrar na Boulangerie Roux', plaque: 'Boulangerie Roux', mosaic: 'brezel',
+  },
+  exit: { at: { x: 0, z: -3.2 }, facing: 'north', radius: 1.35, spawnAt: { x: 0, z: -1.6 }, spawnHeading: 0, label: 'Sair para a rua' },
+  fixtures: [
+    {
+      id: 'roux-vitrine', label: 'Vitrine de viennoiseries', kind: 'balcao', x: 0.2, z: 0.4, w: 2.6, d: 1.1, bottom: 0, top: escala.mobiliario.balcao,
+      solid: true, stock: 'nenhum', sign: 'Boulangerie Roux', modelo: 'interior/roux_vitrine', interactAt: { x: 0.2, z: -0.7 }, interactRadius: 1.5,
+      interaction: {
+        kind: 'inspect', id: 'roux-vitrine', actionLabel: 'Olhar a vitrine',
+        payload: {
+          title: 'La vitrine', subtitle: 'Viennoiseries du matin',
+          textDe: 'Croissant 1,20 € · Pain au chocolat 1,40 € · Kougelhopf 9,00 €',
+          textPt: 'Croissant 1,20 € · pão com chocolate 1,40 € · Kougelhopf (bolo alsaciano) 9,00 €',
+          notePt: 'O kougelhopf é o bolo da Alsácia, assado na forma de barro canelada que fica na prateleira.',
+          vocab: [{ de: 'le croissant', pt: 'o croissant', re: 'croissant ?' }, { de: 'le pain au chocolat', pt: 'o pão com chocolate', re: 'pain au chocolat ?' }, { de: 'le kougelhopf', pt: 'o bolo alsaciano', re: 'kougelhopf ?' }],
+        },
+      },
+    },
+    { id: 'roux-caisse', label: 'Caixa registradora', kind: 'decor', x: 1.9, z: 0.4, w: 0.8, d: 0.7, bottom: 0, top: 1.25, solid: true, modelo: 'interior/roux_caisse' },
+    {
+      id: 'roux-etagere', label: 'Prateleira de baguettes', kind: 'estante', x: -0.6, z: 2.85, w: 2.4, d: 0.7, bottom: 0, top: 2.1, solid: true,
+      stock: 'nenhum', sign: 'Pain du jour', modelo: 'interior/roux_etagere', interactAt: { x: -0.6, z: 1.7 }, interactRadius: 1.4,
+      interaction: {
+        kind: 'inspect', id: 'roux-etagere', actionLabel: 'Ver os pães',
+        payload: {
+          title: 'Pain du jour', subtitle: 'A prateleira das baguettes',
+          textDe: 'Baguette tradition, pain de campagne et une baguette bien cuite pour Monsieur Henri.',
+          textPt: 'Baguette tradicional, pão de campanha e uma baguette bem tostada para o senhor Henri.',
+          vocab: [{ de: 'la baguette', pt: 'a baguete', re: 'baguette ?' }, { de: 'bien cuite', pt: 'bem assada', re: 'bien cuite ?' }],
+        },
+      },
+    },
+    {
+      id: 'roux-chevalet', label: 'Lousa do dia', kind: 'quadro', x: -3.6, z: -2.9, w: 0.8, d: 0.6, bottom: 0, top: 1.6, solid: true,
+      stock: 'nenhum', sign: 'Aujourd’hui', modelo: 'interior/roux_chevalet', interactAt: { x: -2.7, z: -2.1 }, interactRadius: 1.4,
+      interaction: {
+        kind: 'inspect', id: 'roux-chevalet', actionLabel: 'Ler a lousa',
+        payload: {
+          title: 'Aujourd’hui', subtitle: 'Lousa da padaria',
+          textDe: 'Ouvert de 7 h à 19 h. Fermé le lundi. Bredele de Noël à partir du 1er décembre !',
+          textPt: 'Aberto das 7h às 19h. Fechado às segundas. Biscoitinhos de Natal (bredele) a partir de 1º de dezembro!',
+          notePt: 'Bredele são os biscoitos de Natal da Alsácia; em dezembro cada padaria tem os seus.',
+          vocab: [{ de: 'ouvert', pt: 'aberto', re: 'ouvert ?' }, { de: 'fermé', pt: 'fechado', re: 'fermé ?' }, { de: 'le lundi', pt: 'às segundas', re: 'le lundi ?' }],
+        },
+      },
+    },
+  ],
+  npcs: [],
+}
+
+// Casa de chá da Tanaka (Kyoto, Sannenzaka): motor visual, peças pintadas próprias; placas em japonês escritas no jogo.
+export const chayaInterior: InteriorDef = {
+  id: 'chaya-tanaka',
+  cityId: 'kyoto',
+  name: 'たなかの おちゃや',
+  subtitle: 'Casa de chá da Tanaka · Sannenzaka',
+  width: 8.0,
+  depth: 6.4,
+  height: escala.predio.terreo,
+  theme: {
+    wallColor: '#e9dcc0', floorColor: '#b99a6c', floorAccent: '#6f8a4e', woodColor: '#6b4428',
+    ceilingColor: '#d9c7a2', trimColor: '#3f2a1a', floorStyle: 'madeira',
+    ambientHex: '#ffe8c8', keyHex: '#fff1d8', backdropHex: '#1f1712', cameraDistance: 2.75, cameraDistancePortrait: 3.1,
+  },
+  portal: {
+    at: { x: 14, z: 9.6 }, facing: 'north', radius: 1.8,
+    returnAt: { x: 14, z: 8.3 }, returnHeading: Math.PI,
+    label: 'Entrar na casa de chá', plaque: 'おちゃや',
+  },
+  exit: { at: { x: 0, z: -3.2 }, facing: 'north', radius: 1.35, spawnAt: { x: 0, z: -1.6 }, spawnHeading: 0, label: 'Sair para a rua' },
+  fixtures: [
+    {
+      id: 'chaya-vitrine', label: 'Vitrine de doces', kind: 'balcao', x: 0.2, z: 0.4, w: 2.4, d: 0.9, bottom: 0, top: escala.mobiliario.balcao,
+      solid: true, stock: 'nenhum', sign: 'おかし', modelo: 'interior/chaya_vitrine', interactAt: { x: 0.2, z: -0.7 }, interactRadius: 1.5,
+      interaction: {
+        kind: 'inspect', id: 'chaya-vitrine', actionLabel: 'Olhar a vitrine',
+        payload: {
+          title: 'おかし', subtitle: 'Doces da casa',
+          textDe: 'だんご 300えん · おちゃ 500えん · わがし 400えん',
+          textPt: 'Dango 300 ienes · chá 500 ienes · wagashi (doce japonês) 400 ienes',
+          notePt: 'Wagashi são doces de feijão e arroz feitos para combinar com o chá verde amargo.',
+          vocab: [{ de: 'だんご', pt: 'dango (bolinho de arroz)', re: 'だんご？' }, { de: 'おちゃ', pt: 'chá (ocha)', re: 'おちゃ？' }, { de: '～えん', pt: '… ienes', re: 'なんえん？' }],
+        },
+      },
+    },
+    {
+      id: 'chaya-tatami', label: 'Estrado de tatame', kind: 'decor', x: -0.8, z: 2.6, w: 2.6, d: 1.2, bottom: 0, top: 0.45, solid: true,
+      modelo: 'interior/chaya_tatami', interactAt: { x: -0.8, z: 1.45 }, interactRadius: 1.4,
+      interaction: {
+        kind: 'inspect', id: 'chaya-tatami', actionLabel: 'Olhar o tatame',
+        payload: {
+          title: 'たたみ', subtitle: 'Lugar de sentar',
+          textDe: 'くつを ぬいで ください。',
+          textPt: 'Tire os sapatos, por favor.',
+          notePt: 'No tatame se senta sem sapatos; eles ficam no degrau de pedra.',
+          vocab: [{ de: 'たたみ', pt: 'tatame', re: 'たたみ？' }, { de: 'くつ', pt: 'sapatos', re: 'くつ？' }],
+        },
+      },
+    },
+    { id: 'chaya-mesa', label: 'Mesa baixa', kind: 'mesa', x: 3.3, z: 2.75, w: 1.4, d: 0.9, bottom: 0, top: 0.42, solid: true, modelo: 'interior/chaya_mesa' },
+    {
+      id: 'chaya-lousa', label: 'Lousa do dia', kind: 'quadro', x: -3.6, z: -2.9, w: 0.8, d: 0.6, bottom: 0, top: 1.6, solid: true,
+      stock: 'nenhum', sign: 'きょうの おすすめ', modelo: 'interior/chaya_lousa', interactAt: { x: -2.7, z: -2.1 }, interactRadius: 1.4,
+      interaction: {
+        kind: 'inspect', id: 'chaya-lousa', actionLabel: 'Ler a lousa',
+        payload: {
+          title: 'きょうの おすすめ', subtitle: 'Lousa da casa de chá',
+          textDe: 'まっちゃ と だんご。 10じ から 6じ まで。 すいようび は やすみ。',
+          textPt: 'Matcha e dango. Das 10h às 18h. Fechado às quartas.',
+          notePt: 'Matcha é o chá verde em pó, batido com um batedor de bambu.',
+          vocab: [{ de: 'まっちゃ', pt: 'matcha (chá verde em pó)', re: 'まっちゃ？' }, { de: 'やすみ', pt: 'folga, fechado', re: 'やすみ？' }],
+        },
+      },
+    },
+  ],
+  npcs: [],
+}

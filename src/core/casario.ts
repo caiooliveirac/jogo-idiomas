@@ -16,8 +16,11 @@ export function giroPara(f: Frente) {
   return { '+x': 0, '-x': Math.PI, '+z': -Math.PI / 2, '-z': Math.PI / 2 }[f]
 }
 
+/** Tipos de caixa que o kit de casas pode preencher: casa europeia e casa-loja de Xi'an. */
+const COMUNS: ReadonlySet<Box['kind']> = new Set<Box['kind']>(['casa', 'loja-xian'])
+
 export function casasComuns(m: MapData): Box[] {
-  return m.boxes.filter(b => b.kind === 'casa' && !b.name && !b.modelo && !b.parteDe)
+  return m.boxes.filter(b => COMUNS.has(b.kind) && !b.name && !b.modelo && !b.parteDe)
 }
 
 /** Fileira de vagas por casa comum. `larguraTipica` = fachada típica de uma casa do kit (m). */
