@@ -110,7 +110,11 @@ const PALAVRAS_DE = new Set(('ich du sie er es wir ihr ist bin bist sind seid ha
   + 'messen markieren ruhig vorsicht kaputt schnell deutsch brasilien name nie oft fertig bereit zuruck allein '
   // #420: objetos de Frau Yilmaz, Martina Seidel e Dr. Lenz (sem trema, com e sem "e": Äpfel = apfel/aepfel).
   + 'apfel aepfel birne birnen traube trauben markt markte maerkte stammtisch saft safte saefte wein ratsel raetsel kamm kamme kaemme '
-  + 'archiv buch bucher buecher schild schilder').split(' '))
+  + 'archiv buch bucher buecher schild schilder '
+  // #426 (revisão): plurais e o ß de Maß que faltavam — "Maß da?", "Maße da?", "Archive da?", "Stammtische da?"
+  // caíam em português (fracaoNativa 0). ß → ss: Maß = mass, Maße = masse. Nenhuma delas existe em português
+  // ("massa", "arquivo", "mercado" são outras palavras). "mas" sozinho NÃO entra: é português.
+  + 'mass masse archive stammtische').split(' '))
 
 /** Proporção do texto na escrita do idioma (para saber se o jogador escreveu no idioma ou em português).
  *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão: lista acima). */

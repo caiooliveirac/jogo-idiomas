@@ -40,7 +40,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
   // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
   // nominativo com artigo ("die Brezel"): casar o orig inteiro deixava a pergunta sem objeto e o sorteio respondia outro.
-  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? diz(o.orig.split(' ').at(-1) ?? o.orig) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
+  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? citaObjetoLatino(t, o, lang, e.itens) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
@@ -119,6 +119,16 @@ function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: 
 /** Formas (singular, plural) do item `<lang>.lex.*` que a oferta exige. */
 function formasLex(o: NonNullable<Ficha['oferece']>[number], itens: readonly ItemCurriculo[]): string[] {
   return itens.find(i => i.id.includes('.lex.') && o.exige.includes(i.id))?.formas ?? []
+}
+
+/** Objeto citado em alfabeto latino: o substantivo no singular OU em qualquer forma do item `de.lex.<Lema>`
+ *  (plural com trema/ß/ae). #426: só o singular deixava "Archive da?", "Maße da?", "Stammtische da?", "Bücher da?"
+ *  sem objeto — o sorteio respondia outra coisa. Sem item lex (Form, Kette), vale só o singular, como antes. */
+function citaObjetoLatino(t: string, o: Ficha['objetos'][number], lang: string, itens: readonly ItemCurriculo[]): boolean {
+  const noun = o.orig.split(' ').at(-1) ?? o.orig
+  if (contemPalavras(t, noun)) return true
+  const lex = itens.find(i => i.id === `${lang}.lex.${noun}`)
+  return Boolean(lex?.formas?.some(forma => contemPalavras(t, forma)))
 }
 
 /** O nome do item como palavra inteira, no singular ou no plural alemão (Brezel/Brezeln, Nusszopf/Nusszöpfe, Kaffee/Kaffees).

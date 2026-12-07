@@ -16,7 +16,7 @@ import { contemPalavras, fracaoNativa, normalizar, parecePortuguesBr } from './e
 import { conferirAcertos, correcoesValidas, registrarErros } from './erros.ts'
 import { moradorParaConversaLivre, substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
-import { acharItens, aplicarMemoria, boatosDentroDoMundo, memoriaVazia, registroVazio } from './motor.ts'
+import { acharItens, aplicarMemoria, boatosDentroDoMundo, dispensarPorNivel, memoriaVazia, registroVazio, unidadeAtual } from './motor.ts'
 import { sistemaEstavel } from './prompt.ts'
 import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
@@ -464,5 +464,150 @@ describe('Freiburg (#375): prompt de alemão sem japonês nem parênteses vazios
     const s = sistemaEstavel(kyoto)
     expect(s).toContain('wakarimasen')
     expect(s).toMatch(/\([^)]+\):/) // objetos ainda renderizam a romanização entre parênteses
+  })
+})
+
+// Regressões da revisão adversarial t2 (#426): defeitos reais no diff de t1, corrigidos com teste.
+describe('Freiburg (#426): alemão curto com os novos objetos (singular E plural) não vira português', () => {
+  it('todas as formas dos 12 itens de.lex novos: fracaoNativa ≥ 0,3 e parecePortuguesBr false', () => {
+    // t1 cobriu o singular; faltavam Maß/Maße (ß→ss), Archive e Stammtische (plurais), que caíam em português.
+    const frases = ['Apfel da?', 'Äpfel da?', 'Aepfel da?', 'Birne da?', 'Birnen da?', 'Traube da?', 'Trauben da?',
+      'Markt da?', 'Märkte da?', 'Maerkte da?', 'Stammtisch da?', 'Stammtische da?', 'Saft da?', 'Säfte da?', 'Saefte da?',
+      'Rätsel da?', 'Raetsel da?', 'Kamm da?', 'Kämme da?', 'Kaemme da?', 'Maß da?', 'Maße da?', 'Mass da?', 'Masse da?',
+      'Archiv da?', 'Archive da?', 'Buch da?', 'Bücher da?', 'Buecher da?', 'Schild da?', 'Schilder da?']
+    for (const t of frases) {
+      expect(fracaoNativa('de', t), t).toBeGreaterThanOrEqual(0.3)
+      expect(parecePortuguesBr(t, 'de'), t).toBe(false)
+    }
+  })
+  it('nenhuma palavra nova do PALAVRAS_DE existe em português: frases com sósias continuam português', () => {
+    for (const t of ['quero uma maçã', 'quero duas peras', 'o arquivo e o mercado', 'a massa do pão', 'o mercado da cidade',
+      'o livro e a placa', 'o suco e o pente', 'a medida e a adivinha', 'a feira de frutas', 'a pera e a uva', 'o vinho e o pente']) {
+      expect(fracaoNativa('de', t), t).toBe(0)
+      expect(parecePortuguesBr(t, 'de'), t).toBe(true)
+    }
+  })
+  it('sem falso positivo dentro de outra palavra alemã (casa por palavra inteira)', () => {
+    for (const t of ['Weintraube', 'Apfelsaft', 'Buchstabe', 'Marktplatz', 'Schildkröte', 'Kammer', 'Saftschorle']) {
+      expect(fracaoNativa('de', t), t).toBe(0)
+    }
+    expect(acharItens('de', ITENS, 'Buchstabe')).not.toContain('de.lex.Buch')
+    expect(acharItens('de', ITENS, 'Marktplatz')).not.toContain('de.lex.Markt')
+    expect(acharItens('de', ITENS, 'Apfelsaft')).not.toContain('de.lex.Saft')
+    expect(acharItens('de', ITENS, 'Schildkröte')).not.toContain('de.lex.Schild')
+    expect(acharItens('de', ITENS, 'Weintraube')).not.toContain('de.lex.Traube')
+  })
+})
+
+describe('Freiburg (#426): objeto citado no plural alemão ensina o objeto certo (antes o sorteio respondia outro)', () => {
+  it('Lenz, Seidel e Yilmaz: plural com trema/ß/ae casa o substantivo em qualquer turno', () => {
+    const casos: [string, string, string][] = [
+      ['lenz', 'Archive da?', 'Das ist das Archiv.'], ['lenz', 'Maße da?', 'Das ist das Maß.'],
+      ['lenz', 'Bücher da?', 'Das ist das Buch.'], ['lenz', 'Buecher da?', 'Das ist das Buch.'],
+      ['lenz', 'Schilder da?', 'Das ist das Schild.'], ['lenz', 'Alte Maße?', 'Das ist das Maß.'],
+      ['seidel', 'Stammtische da?', 'Das ist der Stammtisch.'], ['seidel', 'Säfte da?', 'Das ist der Saft.'],
+      ['seidel', 'Saefte da?', 'Das ist der Saft.'], ['seidel', 'Kämme da?', 'Das ist der Kamm.'],
+      ['seidel', 'Kaemme da?', 'Das ist der Kamm.'],
+      ['yilmaz', 'Birnen da?', 'Das ist die Birne.'], ['yilmaz', 'Trauben da?', 'Das ist die Traube.'],
+      ['yilmaz', 'Märkte da?', 'Das ist der Markt.'], ['yilmaz', 'Maerkte da?', 'Das ist der Markt.'],
+      ['yilmaz', 'Äpfel da?', 'Das ist der Apfel.'], ['yilmaz', 'Aepfel da?', 'Das ist der Apfel.'],
+    ]
+    for (const [npc, t, orig] of casos) for (const turno of [0, 1, 2, 3]) {
+      expect(local(npc, t, turno).fala[0].orig, `${npc} "${t}" turno ${turno}`).toBe(orig)
+    }
+  })
+  it('o singular segue certo e Hug/Nico não regrediram (Brezeln agora ensina; o pedido continua vendendo)', () => {
+    for (const turno of [0, 1, 2, 3]) {
+      expect(local('lenz', 'Was ist das Archiv?', turno).fala[0].orig).toBe('Das ist das Archiv.')
+      expect(local('yilmaz', 'Was ist eine Birne?', turno).fala[0].orig).toBe('Das ist die Birne.')
+      expect(local('hug', 'Was ist eine Brezel?', turno).fala[0].orig).toBe('Das ist die Brezel.')
+      expect(local('hug', 'Brezeln da?', turno).fala[0].orig).toBe('Das ist die Brezel.')
+    }
+    expect(local('hug', 'Zwei Brezeln, bitte')).toMatchObject({ acao: 'oferecer_item', item: 'brezel' })
+    expect(local('hug', 'Zwei Brezeln, bitte').fala[0].orig).toBe('Gern! Hier, eine Brezel. Bitte schön!')
+    expect(local('nico', 'Einen Kaffee, bitte').fala[0].orig).toBe('Gern! Hier, ein Kaffee. Bitte schön!')
+  })
+})
+
+describe('Freiburg (#426): cânone do Dr. Lenz — ele sabe quem fez a forma de 1317', () => {
+  it('a ficha não diz que ele desconhece o autor; o fato bate com lenz_c2 (Herr Vogt, para a avó da Frau Hug)', () => {
+    // t1 pôs "quem fez a forma de 1317 (ainda está procurando nas fontes)" em desconhece, mas lenz_c2 responde
+    // "Herr Vogt! Für die Oma von Frau Hug." — ele sabe. Contradição de cânone corrigida.
+    expect(F.lenz.desconhece.join(' ')).not.toMatch(/1317|forma de pão|procurando nas fontes/i)
+    expect(F.lenz.fatos.join(' ')).toContain('Herr Vogt')
+    expect(F.lenz.fatos.join(' ')).toContain('1317')
+    const cap3 = readFileSync(join(process.cwd(), 'src/content/freiburg-cap3.ts'), 'utf8')
+    expect(cap3).toMatch(/Herr Vogt! Für die Oma von Frau Hug\.|Herr Vogt hat sie gemacht/)
+  })
+})
+
+describe('Freiburg (#426): venda no turno — alemão vende; português é ponte (o motor exige forma alemã na entrada)', () => {
+  it('pedido em alemão (singular, plural, sem trema) vende o item certo com o preço da cena', async () => {
+    const casos: [string, string, number, string][] = [
+      ['Einen Apfel, bitte', 'apfel', 120, 'duas maçãs da feira (Äpfel)'],
+      ['Zwei Äpfel, bitte', 'apfel', 120, 'duas maçãs da feira (Äpfel)'],
+      ['Zwei Aepfel, bitte', 'apfel', 120, 'duas maçãs da feira (Äpfel)'],
+      ['Eine Birne, bitte', 'birne', 140, 'duas peras da feira (Birnen)'],
+      ['Zwei Birnen, bitte', 'birne', 140, 'duas peras da feira (Birnen)'],
+    ]
+    for (const [t, item, preco, pt] of casos) {
+      const r = await processarTurno(partidaVazia(), ped(`t-426-${t}`, t, { npc: 'yilmaz' }), deps())
+      expect(r.venda, t).toEqual({ item, preco, pt })
+    }
+  })
+  it('pedido em português escolhe o item no modo local, mas a venda só sai com forma alemã (comportamento do motor, não regressão)', async () => {
+    // validarAcao exige que a entrada produza um item do currículo (exige). Português puro não produz nenhum:
+    // o morador oferece na fala, mas o jogo não registra a venda. Vale para todos os moradores (Hug/Nico idem).
+    for (const [t, item] of [['quero uma maçã', 'apfel'], ['quero duas peras', 'birne'], ['uma pera, por favor', 'birne']] as [string, string][]) {
+      const r = await processarTurno(partidaVazia(), ped(`t-426-pt-${t}`, t, { npc: 'yilmaz' }), deps())
+      expect(r.resposta.acao, t).toBe('oferecer_item')
+      expect(r.resposta.item, t).toBe(item)
+      expect(acharItens('de', ITENS, t), t).toEqual([])
+      expect(r.venda, t).toBeNull()
+    }
+  })
+  it('dinheiro insuficiente e pedido sem item não vendem; Seidel e Lenz nunca vendem', async () => {
+    const pobre = await processarTurno(partidaVazia(), ped('t-426-pobre', 'Zwei Birnen, bitte', { npc: 'yilmaz', dinheiro: 100 }), deps())
+    expect(pobre.venda).toBeNull()
+    const sem = await processarTurno(partidaVazia(), ped('t-426-sem', 'Käse, bitte', { npc: 'yilmaz' }), deps())
+    expect(sem.resposta.acao).toBe('nenhuma')
+    expect(sem.venda).toBeNull()
+    for (const npc of ['seidel', 'lenz']) {
+      const r = await processarTurno(partidaVazia(), ped(`t-426-nv-${npc}`, 'Einen Saft, bitte', { npc }), deps())
+      expect(r.venda, npc).toBeNull()
+    }
+  })
+})
+
+describe('Freiburg (#426): percurso e boatos simétricos entre os novos moradores', () => {
+  it('o percurso continua começando em de-a1-01 (A1) e de-a2-01 (A2); as novas unidades não furam a fila', () => {
+    expect(unidadeAtual(PERCURSO_DE, registroVazio(), 'A1')?.id).toBe('de-a1-01')
+    const regA2 = registroVazio()
+    dispensarPorNivel(PERCURSO_DE, regA2, 'A2')
+    expect(unidadeAtual(PERCURSO_DE, regA2, 'A2')?.id).toBe('de-a2-01')
+    expect(PERCURSO_DE.unidades.filter(u => u.nivel === 'A1').map(u => u.ordem)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    expect(PERCURSO_DE.unidades.filter(u => u.nivel === 'A2').map(u => u.ordem)).toEqual([101, 102, 103, 104, 105, 106])
+  })
+  it('boato dentro do mundo nos encontros simétricos: Lenz→Seidel (20h) e Seidel→Yilmaz (14h), antes/depois da hora e privado respeitado', () => {
+    const p = partidaVazia()
+    const base = Date.UTC(2026, 11, 7, 12)
+    const mL = relacao(p, 'freiburg', 'lenz')
+    aplicarMemoria(mL, resp({ lembrar: [
+      { tipo: 'contou', texto: 'o jogador coleciona selos', importancia: 3, privada: false, quem: '', corrige: '' },
+      { tipo: 'contou', texto: 'o jogador tem medo de altura', importancia: 3, privada: true, quem: '', corrige: '' },
+    ] }), { t: 1, tJogo: base })
+    // Lenz encontra a Seidel às 20h: às 19h ela ainda não sabe; às 21h sabe — e o privado não passa.
+    const antes = montarContexto(p, F.seidel, ped('t-426-b1', 'Hallo', { npc: 'seidel', hora: 19, tJogo: base + 7 * 3_600_000 }), deps())
+    expect(antes.lembrancas.some(l => l.tipo === 'ouviu')).toBe(false)
+    const depois = montarContexto(p, F.seidel, ped('t-426-b2', 'Hallo', { npc: 'seidel', hora: 21, tJogo: base + 9 * 3_600_000 }), deps())
+    expect(depois.lembrancas.some(l => l.tipo === 'ouviu' && l.texto === 'o jogador coleciona selos')).toBe(true)
+    expect(depois.lembrancas.some(l => l.texto.includes('altura'))).toBe(false)
+    // Direção reversa: o que o jogador contou à Seidel chega à Yilmaz depois do encontro das 14h.
+    const mS = relacao(p, 'freiburg', 'seidel')
+    aplicarMemoria(mS, resp({ lembrar: [{ tipo: 'contou', texto: 'o jogador toca violão', importancia: 3, privada: false, quem: '', corrige: '' }] }), { t: 2, tJogo: base })
+    const y15 = montarContexto(p, F.yilmaz, ped('t-426-b3', 'Hallo', { npc: 'yilmaz', hora: 15, tJogo: base + 3 * 3_600_000 }), deps())
+    expect(y15.lembrancas.some(l => l.tipo === 'ouviu' && l.texto === 'o jogador toca violão')).toBe(true)
+    const y13 = montarContexto(p, F.yilmaz, ped('t-426-b4', 'Hallo', { npc: 'yilmaz', hora: 13, tJogo: base + 1 * 3_600_000 }), deps())
+    expect(y13.lembrancas.some(l => l.tipo === 'ouviu' && l.texto === 'o jogador toca violão')).toBe(false)
   })
 })
