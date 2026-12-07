@@ -4,6 +4,7 @@ O que o jogo se compromete a ensinar em cada cidade, com fonte, edição e seç�
 
 | Idioma | Cidade | Sequência principal | Exame / referência | Versão |
 |---|---|---|---|---|
+| `de` | Freiburg | Netzwerk neu A1 (1. Auflage 2019, ISBN 978-3-12-607156-7) + A2 (1. Auflage 2020, ISBN 978-3-12-607164-2), Ernst Klett Sprachen | Goethe-Zertifikat A1: Start Deutsch 1 e A2 (Wortlisten e Durchführungsbestimmungen, Stand 01/09/2025) | de-2026.12.4 |
 | `ja` | Kyoto | Irodori Starter (A1, 第1版 2020) + Elementary 1 (A2, 第1版 2020), Japan Foundation | JLPT N5 (認定の目安; seções e tempos JEES dez/2026) | ja-2026.12.1 |
 | `zh` | Xi'an (planejada) | 体验汉语·生活篇 (Higher Education Press, ISBN 978-7-04-049526-3) | GF0025-2021 nível 1 + HSK 3.0 (syllabus nov/2025, HSK1 = 300 palavras) | zh-2026.12.1 |
 | `arz` | Cairo (planejada) | Kallimni 'Arabi Bishweesh (AUC Press, 2011) | ACTFL Proficiency Guidelines 2024, Speaking | arz-2026.12.1 |
@@ -17,6 +18,7 @@ O que o jogo se compromete a ensinar em cada cidade, com fonte, edição e seç�
 - **Versão** sobe (`ja-2026.12.2`) a cada mudança de dados.
 
 ## Leitura rápida da matriz (07/12/2026)
+- **Freiburg** declara norte curricular em todas as 81 cenas e 16 moradores (`NORTE_COBRADO`), ligando 104 itens distintos às 24 lições do Netzwerk neu A1–A2 e ao bloco local (`jogo-freiburg`). Por texto, cobre 72 dos 77 itens do A1 (68 ouve e diz, 4 só ouve, 5 sem forma), 44 dos 49 do A2 (36 ouve e diz, 8 só ouve, 5 em falta) e os 25 de `jogo-freiburg` (4 locais + 21 `de.lex.*` da conversa livre: 9 de Hug, Sommer e Nico + 12 de Yilmaz, Seidel e Lenz, #420); as 7 referências oficiais do Goethe-Institut (`de.hab.*` e `de.voc.wortliste-*`) ficam fora do chat.
 - **Kyoto** cobre por texto ~45 dos 177 itens do Irodori A1, quase todos das lições 1–8 (cumprimentar, apresentar-se, pedir, ここ/そこ/あそこ). Faltam lições 9–18 inteiras (horas, transporte, compras, preços, passado, planos) e todo o A2. As 4 habilidades de prova/viagem (`ja.hab.*`) ficam fora do chat.
 - **Xi'an e Cairo** não existem ainda: todo item está em "falta". O currículo já diz por onde começar (pronúncia e tons; Bishweesh módulos 1–2 e Alif Baa unidades 1–4).
 - **Sem forma**: itens que o texto não mede (escrever crachá, preencher ficha, ler placa real, escuta sem legenda). Vão para o painel de preparação, não para o chat.

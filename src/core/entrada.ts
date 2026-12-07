@@ -10,7 +10,7 @@ export function streetSide(b: Box): Side {
 }
 export function buildingSolids(b: Box): Solid[] {
   const height = wallHeight(b)
-  if (b.kind === 'torii') {
+  if (b.kind === 'torii' || b.kind === 'paifang') {
     // só os dois pilares bloqueiam; passa-se por baixo
     const ao = b.w >= b.d, vao = ao ? b.w : b.d
     return [-1, 1].map(s => ({ x: b.x + (ao ? s * (vao / 2 - 0.4) : 0), z: b.z + (ao ? 0 : s * (vao / 2 - 0.4)), w: 0.6, d: 0.6, bottom: 0, top: height }))

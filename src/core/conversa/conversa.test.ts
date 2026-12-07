@@ -10,7 +10,7 @@ import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
 
 const ITENS = curriculoDe('ja')!.itens
-const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'そうですか。', rom: 'Sō desu ka.', pt: 'É mesmo?' }], sentido: '', entendeu: true, reformulacao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'ferramentas', acao: 'nenhuma', item: '', ...over })
+const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'そうですか。', rom: 'Sō desu ka.', pt: 'É mesmo?' }], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'ferramentas', acao: 'nenhuma', item: '', ...over })
 const ped = (turno: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({ turno, cidade: 'kyoto', npc: 'haruto', entrada, nivel: 'A1', hora: 10, tJogo: Date.UTC(2026, 11, 7, 10), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [], ...over })
 const deps = (modelo: Modelo, agora = 1_800_000_000_000) => ({ fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS, agora, modelo })
 
@@ -84,6 +84,14 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-aaaaaaaa', ''), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
     expect(contextoCurto(c).length).toBeLessThan(1500)
   })
+  it('contexto diz há quanto tempo foi a última conversa', async () => {
+    const { tempoDesde } = await import('./turno.ts')
+    const h = 3_600_000
+    expect(tempoDesde(0, 10 * h)).toBe('')
+    expect(tempoDesde(1000, 1000 + 5 * h)).toBe('hoje mais cedo')
+    expect(tempoDesde(1000, 1000 + 24 * h)).toBe('ontem')
+    expect(tempoDesde(1000, 1000 + 72 * h)).toBe('há 3 dias')
+  })
   it('lê JSON do modelo e descarta o que não serve', () => {
     expect(lerResposta('lixo')).toBeNull()
     const r = lerResposta('```json\n{"fala":[{"orig":"はい","rom":"hai","pt":"sim"}],"acao":"roubar","lembrar":[{"tipo":"contou","texto":"gosta de ipê","importancia":5}]}\n```')
@@ -112,6 +120,14 @@ describe('memória da relação', () => {
     m.turnos += 10
     const top = lembrancasPertinentes(m.lembrancas, 'meu cachorro Bento', '', m.turnos, 1)
     expect(top[0].texto).toContain('Bento')
+  })
+  it('mandarim: a palavra chinesa segmentada puxa a lembrança certa (o bloco inteiro não casava)', () => {
+    const m = memoriaVazia()
+    aplicarMemoria(m, resp({ lembrar: [{ tipo: 'contou', texto: 'o jogador pediu 羊肉泡馍 no balcão do Lǎo Mǎ', importancia: 1, privada: false, quem: '', corrige: '' }] }), { t: 1, tJogo: 1 })
+    aplicarMemoria(m, resp({ lembrar: [{ tipo: 'contou', texto: 'o jogador tem um cachorro chamado Bento', importancia: 1, privada: false, quem: '', corrige: '' }] }), { t: 2, tJogo: 2 })
+    m.turnos += 10
+    const top = lembrancasPertinentes(m.lembrancas, '我要一个羊肉泡馍', '', m.turnos, 1, 'zh')
+    expect(top[0].texto).toContain('羊肉泡馍')
   })
   it('outro morador só sabe o que não é privado e chegou pelo encontro do dia', () => {
     const m = memoriaVazia()
@@ -213,6 +229,16 @@ describe("Xi'an e Cairo: exemplos com ids reais do currículo", () => {
     expect(acharItens('zh', zh, 'ni hao')).toContain('zh.can.cumprimentar')
     expect(acharItens('arz', curriculoDe('arz')!.itens, 'صباح الخير')).toContain('arz.can.cumprimentar')
   })
+  it('a venda na conversa cobra o mesmo que a cena (paomo 300) e o prompt não chama a moeda de Xi\'an de iene', async () => {
+    const { FICHAS } = await import('../../content/conversa/index.ts')
+    const { PAOMO } = await import('../../content/xian-paomo.ts')
+    const cena = PAOMO.A1.laoma_pago.choices.find(c => c.ok && !c.info)!
+    expect(FICHAS.xian.laoma.oferece![0]).toMatchObject({ item: 'paomo', preco: cena.cost })
+    const zh = sistemaEstavel(FICHAS.xian.laoma)
+    expect(zh).toContain('300 moedas do jogo')
+    expect(zh).not.toContain('ienes')
+    expect(sistemaEstavel(FICHAS_KYOTO.tanaka)).toContain('ienes') // Kyoto não muda
+  })
 })
 
 describe('demo real de 07/12: falsos positivos que apareceram', () => {
@@ -236,5 +262,62 @@ describe('demo real de 07/12: falsos positivos que apareceram', () => {
     await processarTurno(p, ped('t-pv000002', 'konnichiwa'), deps(async () => null))
     const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-pv000003', 'sugoi'), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
     expect(c.relacao.primeiraVez).toBe(true)
+  })
+})
+
+describe('erros viram revisão (estilo Duolingo)', () => {
+  const corr = (disse: string, orig: string) => resp({ correcao: [{ disse, natural: { orig, rom: '', pt: 'quero ver o portão' }, porque: 'たい pede が/を, e みたい é "parece"', tipo: 'gramatica' }] })
+  it('correção vira erro guardado; repetir o erro conta vezes; acertar sozinho depois espaça a revisão', async () => {
+    const { errosParaRever, INTERVALOS } = await import('./erros.ts')
+    const p = partidaVazia()
+    let r = corr('mon mitai desu', 'もんが　みたいです')
+    const modelo: Modelo = async () => ({ r, m: { modelo: 'x', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+    const t0 = 1_800_000_000_000
+    await processarTurno(p, ped('t-er000001', ''), deps(modelo, t0))
+    const a = await processarTurno(p, ped('t-er000002', 'mon mitai desu'), deps(modelo, t0 + 1000))
+    expect(a.erros.novos[0]).toMatchObject({ vezes: 1, acertos: 0 })
+    await processarTurno(p, ped('t-er000003', 'mon mitai'), deps(modelo, t0 + 2000))
+    expect(p.registro.erros![0].vezes).toBe(2)
+    // contexto do dia seguinte traz o erro para reexpor
+    expect(errosParaRever(p.registro, 'ja', t0 + 2 * 3_600_000)).toHaveLength(1)
+    const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-er000004', ''), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS, agora: t0 + 2 * 3_600_000 })
+    expect(c.erros[0].natural.orig).toBe('もんが　みたいです')
+    expect(contextoCurto(c)).toMatch(/Erros dele para reexpor/)
+    r = resp()
+    const b = await processarTurno(p, ped('t-er000005', 'もんがみたいです！'), deps(modelo, t0 + 2 * 3_600_000))
+    expect(b.erros.acertou).toHaveLength(1)
+    expect(p.registro.erros![0]).toMatchObject({ acertos: 1, intervalo: 1 })
+    expect(p.registro.erros![0].proxima).toBe(t0 + 2 * 3_600_000 + INTERVALOS[1] * 86_400_000)
+  })
+  it('acerto em romaji conta (ohayou = ohayō) e correção de frase já certa é descartada', async () => {
+    const p = partidaVazia()
+    let r = resp({ correcao: [{ disse: 'Burajiru kara kimasu', natural: { orig: 'ブラジルから来ました。', rom: 'Burajiru kara kimashita.', pt: 'Vim do Brasil.' }, porque: 'já veio: passado', tipo: 'gramatica' }] })
+    const modelo: Modelo = async () => ({ r: structuredClone(r), m: { modelo: 'x', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+    const t0 = 1_800_000_000_000, dia = 86_400_000
+    await processarTurno(p, ped('t-er100001', ''), deps(modelo, t0))
+    await processarTurno(p, ped('t-er100002', 'Burajiru kara kimasu'), deps(modelo, t0 + 1000))
+    expect(p.registro.erros).toHaveLength(1)
+    // dia 2: ele diz certo em romaji e o modelo "corrige" mesmo assim (já estava certa): não vira erro, vira acerto
+    r = resp({ correcao: [{ disse: 'Burajiru kara kimashita.', natural: { orig: 'ブラジルから来ました。', rom: 'Burajiru kara kimashita.', pt: 'Vim do Brasil.' }, porque: 'já estava certa', tipo: 'gramatica' }] })
+    const b = await processarTurno(p, ped('t-er100003', 'Burajiru kara kimashita. watashi wa isha desu'), deps(modelo, t0 + dia))
+    expect(b.resposta.correcao).toHaveLength(0)
+    expect(b.erros.novos).toHaveLength(0)
+    expect(b.erros.acertou).toHaveLength(1)
+    expect(p.registro.erros![0]).toMatchObject({ vezes: 1, acertos: 1, intervalo: 1 })
+  })
+  it('correção de duas frases fecha quando ele acerta só a frase que tinha errado', async () => {
+    const p = partidaVazia()
+    let r = resp({ correcao: [{ disse: 'watashi wa Caio desu. Burajiru kara kimasu', natural: { orig: 'カイオです。ブラジルから来ました。', rom: 'Kaio desu. Burajiru kara kimashita.', pt: '' }, porque: 'passado', tipo: 'gramatica' }] })
+    const modelo: Modelo = async () => ({ r: structuredClone(r), m: { modelo: 'x', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+    const t0 = 1_800_000_000_000
+    await processarTurno(p, ped('t-er200001', ''), deps(modelo, t0))
+    await processarTurno(p, ped('t-er200002', 'watashi wa Caio desu. Burajiru kara kimasu'), deps(modelo, t0 + 1000))
+    r = resp()
+    const b = await processarTurno(p, ped('t-er200003', 'Burajiru kara kimashita'), deps(modelo, t0 + 86_400_000))
+    expect(b.erros.acertou).toHaveLength(1)
+  })
+  it('lerResposta aceita a correção e descarta a malformada', () => {
+    const r = lerResposta(JSON.stringify({ fala: [{ orig: 'はい', rom: 'hai', pt: 'sim' }], correcao: [{ disse: 'x', natural: { orig: 'y', rom: 'y', pt: 'y' }, porque: 'p', tipo: 'gramatica' }, { disse: 'z' }] }))!
+    expect(r.correcao).toHaveLength(1)
   })
 })

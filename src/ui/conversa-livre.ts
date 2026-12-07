@@ -10,6 +10,7 @@ import type { Level } from '../core/types.ts'
 import { mergeVocab, normalizeVocabStore, type VocabStore } from '../core/vocab.ts'
 import { esc } from './vocab.ts'
 import { caderno } from '../core/conversa/caderno.ts'
+import { ehLatino } from '../core/conversa/escrita.ts'
 
 const CHAVE_PARTIDA = 'jogo-idiomas:conversa'
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
@@ -40,12 +41,21 @@ const novoTurno = () => `t-${Date.now().toString(36)}-${Math.random().toString(3
 
 export function renderFala(f: Fala, c: Camadas, lang: string): string {
   return `<span class="cl-orig" lang="${esc(lang)}"${c.orig ? '' : ' hidden'}>${esc(f.orig)}</span>`
-    + `<span class="cl-rom"${c.rom ? '' : ' hidden'}>${esc(f.rom)}</span>`
+    + (f.rom ? `<span class="cl-rom"${c.rom ? '' : ' hidden'}>${esc(f.rom)}</span>` : '')
     + `<span class="cl-pt"${c.pt ? '' : ' hidden'}>${esc(f.pt)}</span>`
 }
 
 /** Camadas que começam visíveis: A1 vê tudo; A2+ só o original (o resto a um toque). */
 export const camadasPadrao = (nivel: Level): Camadas => (nivel === 'A1' ? { orig: true, rom: true, pt: true } : { orig: true, rom: false, pt: false })
+
+/** Rótulos e voz por idioma. Alfabeto latino (de, fr) não tem camada de romanização. */
+const ROTULO_ORIG: Record<string, string> = { ja: 'あ', zh: '汉', arz: 'ع', ar: 'ع', de: 'DE', fr: 'FR' }
+const ROMANIZACAO_UI: Record<string, string> = { ja: 'romaji', zh: 'pinyin' }
+const PLACEHOLDER: Record<string, string> = { ja: 'japonês, romaji', zh: 'mandarim, pinyin', arz: 'árabe egípcio, transliteração', ar: 'árabe, transliteração', de: 'alemão', fr: 'francês' }
+const VOZ: Record<string, string> = { ja: 'ja-JP', zh: 'zh-CN', arz: 'ar-EG', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR' }
+export const temRomanizacao = (lang: string) => !ehLatino(lang)
+export const vozDe = (lang: string) => VOZ[lang] ?? 'ar-EG'
+export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'outro idioma'} ou português…`
 
 export function criarConversaLivre(d: DepsConversaLivre) {
   const st = d.armazenamento ?? localStorage
@@ -105,8 +115,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     el.setAttribute('aria-label', `Conversa com ${ficha.nome}`)
     el.innerHTML = `<header><b>${esc(ficha.nome)}</b>
         <div class="cl-camadas" role="group" aria-label="mostrar">
-          <button type="button" data-cam="orig" aria-pressed="${camadas.orig}">あ original</button>
-          <button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa romaji</button>
+          <button type="button" data-cam="orig" aria-pressed="${camadas.orig}">${ROTULO_ORIG[ficha.lang] ?? 'あ'} original</button>
+          ${temRomanizacao(ficha.lang) ? `<button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa ${ROMANIZACAO_UI[ficha.lang] ?? 'romanização'}</button>` : ''}
           <button type="button" data-cam="pt" aria-pressed="${camadas.pt}">PT tradução</button>
         </div>
         <button type="button" class="cl-caderno-btn" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">📒</button>
@@ -114,7 +124,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
-      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="Escreva em ${ficha.lang === 'ja' ? 'japonês, romaji' : 'no idioma, romanização'} ou português…" lang="${esc(ficha.lang)}">
+      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(ficha.lang)}" lang="${esc(ficha.lang)}">
         <button type="submit" aria-label="enviar">➤</button></form>
       <p class="cl-status" role="status"></p>`
     document.body.append(el)
@@ -144,7 +154,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     raiz.querySelectorAll<HTMLButtonElement>('[data-cam]').forEach(b => b.onclick = () => {
       const k = b.dataset.cam as keyof Camadas
       camadas = { ...camadas, [k]: !camadas[k] }
-      if (!camadas.orig && !camadas.rom && !camadas.pt) camadas.orig = true
+      if (!camadas.orig && !(camadas.rom && temRomanizacao(ficha.lang)) && !camadas.pt) camadas.orig = true
       st.setItem(CHAVE_CAMADAS, JSON.stringify(camadas))
       aplicarCamadas()
     })
@@ -152,7 +162,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const falar = (texto: string) => {
       if (typeof speechSynthesis === 'undefined') return
       const u = new SpeechSynthesisUtterance(texto)
-      u.lang = ficha.lang === 'ja' ? 'ja-JP' : ficha.lang === 'zh' ? 'zh-CN' : 'ar-EG'
+      u.lang = vozDe(ficha.lang)
       u.rate = d.nivel() === 'A1' ? 0.8 : 1
       speechSynthesis.cancel(); speechSynthesis.speak(u)
     }
@@ -163,6 +173,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       bloco.className = 'cl-npc'
       bloco.innerHTML = rp.fala.map(x => `<p class="cl-balao"><button type="button" class="cl-ouvir" aria-label="ouvir">🔊</button>${renderFala(x, camadas, ficha.lang)}</p>`).join('')
         + rp.reformulacao.map(x => `<p class="cl-reform" title="forma natural do que você disse">↺ ${renderFala(x, camadas, ficha.lang)}</p>`).join('')
+        + rp.correcao.map(c => `<p class="cl-correcao">✎ <s>${esc(c.disse)}</s> → ${renderFala(c.natural, { ...camadas, orig: true }, ficha.lang)}<small>${esc(c.porque)}</small></p>`).join('')
+        + r.erros.acertou.map(e => `<p class="cl-evento">✓ acertou sozinho: ${esc(e.natural.orig)}</p>`).join('')
         + rp.ensino.map(x => `<p class="cl-ensino">📘 ${renderFala(x, camadas, ficha.lang)}${x.nota ? `<small>${esc(x.nota)}</small>` : ''}</p>`).join('')
         + (r.venda ? `<p class="cl-evento">🍡 ${esc(r.venda.pt)} na bolsa (−${r.venda.preco})</p>` : '')
       bloco.querySelectorAll<HTMLButtonElement>('.cl-ouvir').forEach((b, i) => b.onclick = () => falar(rp.fala[i].orig))
@@ -180,7 +192,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const pedido = (entrada: string): PedidoTurno => ({
       turno: novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
       dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
-      camadas: { rom: camadas.rom, pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
+      camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
     })
 
     raiz.querySelector<HTMLButtonElement>('.cl-ajuda-btn')!.onclick = () => {
@@ -236,6 +248,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     return `<h3>📒 Caderno</h3>
       <p>${n.visto} vistos · ${n.entendido} entendidos · ${n.recuperado} ditos sozinho · ${n.reutilizado} reutilizados com outra pessoa</p>
       <h4>Percurso</h4><ul>${c.unidades.map(u => li(`${u.estado === 'feita' ? '✓' : u.estado === 'em curso' ? '✱' : u.estado === 'dispensada' ? '⤼' : '○'} ${esc(u.titulo)} <small>${u.nivel}</small>`)).join('')}</ul>
+      ${c.erros.length ? `<h4>Meus erros (voltam até eu acertar)</h4><ul>${c.erros.map(e => li(`${esc(e.natural)} <small>${esc(e.pt)} · errei ${e.vezes}x, acertei ${e.acertos}x · ${esc(e.porque)}</small>`)).join('')}</ul>` : ''}
       ${c.lacunas.length ? `<h4>Ainda falta</h4><ul>${c.lacunas.map(l => li(`${esc(l.titulo)} <small>${esc(l.porque)}</small>`)).join('')}</ul>` : ''}
       <h4>Viagem</h4><p>${c.viagem.recuperados} de ${c.viagem.total} situações de viagem já ditas sozinho.${c.viagem.faltam.length ? ` Próximas: ${c.viagem.faltam.map(esc).join(' · ')}` : ''}</p>
       <h4>Prova</h4><ul>${c.prova.map(p => li(`${esc(p.exame)} · ${esc(p.secao)}: ${p.recuperados}/${p.total} ditos, ${p.vistos} vistos${p.interpretacao ? ' <small>(associação nossa)</small>' : ''}`)).join('')}</ul>

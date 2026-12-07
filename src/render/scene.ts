@@ -23,7 +23,9 @@ import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambiente.ts'
 import { montarHorizonte } from './horizonte.ts'
+import { montarRuas } from './ruas.ts'
 import { machiya, telhadoJapones, templo, torii } from './japao.ts'
+import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
 import { casario, giroPara } from '../core/casario.ts'
@@ -554,7 +556,7 @@ export function createView(
   renderer.shadowMap.enabled = true
 
   const scene = new THREE.Scene()
-  const streetBg = new THREE.Color('#b8d4dc')
+  const streetBg = new THREE.Color(map.ambiente?.ceu?.fundoDia ?? '#b8d4dc')
   // névoa quente só ao longe, para recortar o Münster (Art Bible §4); o céu do ambiente.ts cobre o fundo
   const streetFog = new THREE.FogExp2('#e6d6bd', 0.005) // discreta; cor e densidade mudam com a hora (core/luz.ts)
   scene.background = streetBg
@@ -568,7 +570,8 @@ export function createView(
 
   // céu, sol e sombra macia que segue o jogador e oclusão de ambiente (ambiente.ts), só na rua
   let lampioesRegistrados = false
-  const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg)
+  // céu, luz e chão próprios da cidade (MapData.ambiente); sem isso, o ambiente padrão
+  const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg, map.ambiente)
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
@@ -577,7 +580,7 @@ export function createView(
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
-  const tex = texturaChao(renderer, gw, gd)
+  const tex = texturaChao(renderer, gw, gd, map.ambiente?.chao)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(gw, gd), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }))
   ground.rotation.x = -Math.PI / 2
   ground.position.set((b.minX + b.maxX) / 2, 0, (b.minZ + b.maxZ) / 2)
@@ -592,6 +595,8 @@ export function createView(
     paving.receiveShadow = true
     streetRoot.add(paving)
   }
+  // ruas nomeadas (MapData.ruas): calçamento e guias baixas; o nome só aparece no mapa grande
+  montarRuas(map, streetRoot)
   const buildings: THREE.Mesh[] = []
   // grupos desenhados por prédio, para o modelo pintado esconder o desenho simples quando chegar
   const desenhoPorNome = new Map<string, THREE.Group[]>()
@@ -604,6 +609,10 @@ export function createView(
     if (dono) desenhoPorNome.set(dono, [...(desenhoPorNome.get(dono) ?? []), g])
     if (o.kind === 'torii') {
       torii(o, g)
+    } else if (o.kind === 'paifang') {
+      paifang(o, g) // arco: só os pilares (entrada.ts), sem parede
+    } else if (o.kind === 'quiosque') {
+      quiosque(o, g) // balcão e pilares abertos, sem parede
     } else if (o.kind === 'barraca') {
       const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
@@ -624,6 +633,15 @@ export function createView(
         const telhado = telhadoJapones(o.w, o.d, Math.min(o.w, o.d) * (o.kind === 'templo' ? 0.32 : 0.22), o.roof ?? '#3c3f46', o.kind === 'templo' ? 1.8 : 0.7)
         telhado.position.set(o.x, height, o.z); g.add(telhado)
         if (o.kind === 'templo') templo(o, g); else machiya(o, g)
+      } else if (o.kind === 'torre-tambor') {
+        torreTambor(o, g)
+      } else if (o.kind === 'mesquita') {
+        mesquitaXian(o, g)
+      } else if (o.kind === 'loja-xian' || (map.estilo === 'china' && !o.kind)) {
+        // Xi'an: telhado chinês de beiral curvo; nunca a fachada nem as duas águas europeias
+        const telhado = telhadoChines(o.w, o.d, Math.min(o.w, o.d) * 0.24, o.roof ?? '#343a40', 0.85)
+        telhado.position.set(o.x, height, o.z); g.add(telhado)
+        if (o.kind === 'loja-xian') lojaXian(o, g)
       } else if (o.kind === 'muenster' && height > 20) {
         const spire = new THREE.Mesh(new THREE.ConeGeometry(o.w * 0.55, 14, 8), new THREE.MeshStandardMaterial({ color: o.color, flatShading: true }))
         spire.position.set(o.x, height + 7, o.z); spire.castShadow = true; g.add(spire)
@@ -631,7 +649,7 @@ export function createView(
         const roof = gableRoof(o.w, o.d, Math.min(o.w, o.d) * 0.55, o.roof ?? '#8e3b2c')
         roof.position.set(o.x, height, o.z); roof.castShadow = true; g.add(roof)
       }
-      if (o.kind === 'casa') facade(o, g, o.name === 'Bäckerei Hug')
+      if (o.kind === 'casa' && (!map.estilo || map.estilo === 'europa')) facade(o, g, o.name === 'Bäckerei Hug')
       if (o.name === 'Bäckerei Hug') {
         const front = o.z - o.d / 2
         const awning = new THREE.Mesh(new THREE.BoxGeometry(o.w - 1, 0.12, 1.8), new THREE.MeshStandardMaterial({ color: '#c94f3d' }))
@@ -842,7 +860,9 @@ export function createView(
   const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
-  const multidaoCidade = city.id === 'freiburg' ? cenaMultidao(streetRoot, map, multidaoFreiburg) : null
+  // Freiburg segue com o conteúdo dela; qualquer outra cidade que declare `map.multidao` reusa corpos e rigs
+  const conteudoMultidao = map.multidao ?? (city.id === 'freiburg' ? multidaoFreiburg : undefined)
+  const multidaoCidade = conteudoMultidao ? cenaMultidao(streetRoot, map, conteudoMultidao) : null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
     avatar = a; scene.add(a.root)

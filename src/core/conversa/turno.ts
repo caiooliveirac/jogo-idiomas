@@ -2,7 +2,9 @@
 // Entrada: a partida da conta + o pedido do aparelho. Saída: resposta do morador, evidências, venda validada.
 // O modelo só escreve; quem decide memória, evidência, venda e idempotência é este arquivo (sem DOM, sem rede).
 import type { ItemCurriculo } from '../curriculo.ts'
-import { fracaoNativa, parecePortuguesBr } from './escrita.ts'
+import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
+import { normalizar } from './escrita.ts'
+import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
 import { respostaLocal, sugestoesDosItens } from './local.ts'
 import {
   acharItens, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
@@ -69,8 +71,17 @@ export function relacao(p: Partida, cidade: string, npc: string): MemoriaNpc {
   return (p.relacoes[chave(cidade, npc)] ??= memoriaVazia())
 }
 
+/** "há 3 dias", "ontem", "hoje mais cedo" (relógio real entre conversas); '' sem contato anterior. */
+export function tempoDesde(antes: number, agora: number): string {
+  if (!antes || !agora || agora - antes < 30 * 60_000) return ''
+  const h = (agora - antes) / 3_600_000
+  if (h < 20) return 'hoje mais cedo'
+  const d = Math.round(h / 24)
+  return d <= 1 ? 'ontem' : `há ${d} dias`
+}
+
 /** Monta o contexto curto: só o pertinente desta relação + o que chegou por outros moradores dentro do mundo. */
-export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens'>): Contexto {
+export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens'> & { agora?: number }): Contexto {
   const m = relacao(p, f.cidade, f.id)
   const forma = (id: string) => deps.itens.find(i => i.id === id)?.formas?.[0] ?? id
   const boatos = f.encontros.flatMap(e => {
@@ -82,11 +93,17 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
   return {
     hora: ped.hora, periodo: periodo(ped.hora), nivel: ped.nivel,
     repertorio: repertorio(p.registro, deps.itens, f.lang, ped.nivel),
-    relacao: { visitas: m.visitas, primeiraVez: m.visitas <= 1, apelido: m.apelido, resumo: m.resumo, improvisos: m.improvisos.slice(0, 5), assuntos: m.assuntos.slice(0, 4) },
-    lembrancas: lembrancasPertinentes([...m.lembrancas, ...boatos], ped.entrada, m.assuntos[0] ?? '', m.turnos),
+    relacao: {
+      visitas: m.visitas, primeiraVez: m.visitas <= 1, apelido: m.apelido, resumo: m.resumo, improvisos: m.improvisos.slice(0, 5), assuntos: m.assuntos.slice(0, 4),
+      // Quem é o jogador: o que ele contou de importante fica sempre à vista (nome, profissão, de onde vem).
+      perfil: m.lembrancas.filter(l => l.tipo === 'contou' && l.importancia >= 2).slice(-5).map(l => l.texto),
+      desde: tempoDesde(m.ultimoTurno, deps.agora ?? 0),
+    },
+    lembrancas: lembrancasPertinentes([...m.lembrancas, ...boatos], ped.entrada, m.assuntos[0] ?? '', m.turnos, 6, f.lang),
     missao: [f.rotina[periodo(ped.hora)], ped.missao].filter(Boolean).join('. '),
     unidade: u ? { titulo: u.titulo, objetivo: u.objetivo, alvos: u.alvos.map(forma) } : null,
     revisar: [...new Set([...ped.revisar, ...lacunas(p.registro, f.lang).map(forma)])].slice(0, 4),
+    erros: errosParaRever(p.registro, f.lang, deps.agora ?? 0).map(e => ({ natural: e.natural, porque: e.porque, vezes: e.vezes })),
   }
 }
 
@@ -109,18 +126,25 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const contexto = montarContexto(p, f, ped, deps)
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
-  const { r, m: metricas } = doModelo ?? {
-    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? 'こんにちは' : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens }),
+  const { r: r0, m: metricas } = doModelo ?? {
+    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
+
+  // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
+  const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
   if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
 
-  const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada)
+  const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const evidencias = observarTurno(p.registro, {
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
     entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: r.fala,
   })
+  // Erros: acerto do que antes errou (sozinho) e correções novas deste turno.
+  const corrigidoAgora = r.correcao.map(c => normalizar(f.lang, c.natural.orig))
+  const acertou = abrir ? [] : conferirAcertos(p.registro, entrada, { lang: f.lang, t: deps.agora, assistida: evidencias.some(e => e.iniciativa === 'jogador' && e.modo === 'assistida'), corrigidoAgora })
+  const novos = abrir ? [] : registrarErros(p.registro, r.correcao, { lang: f.lang, npc: f.id, t: deps.agora, itens: deps.itens })
   const venda = abrir ? null : validarAcao(f, r, acharItens(f.lang, deps.itens, entrada), ped.dinheiro)
 
   // Conversa: turnos com intervalo < 30 min fazem parte da mesma; abrir sempre começa outra.
@@ -145,7 +169,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
   conv.revisar = conv.revisar.filter(id => !conv!.progresso.includes(id))
 
-  aplicarMemoria(m, r, { t: deps.agora, tJogo: ped.tJogo, confirmados: venda ? [`o jogador comprou ${venda.pt} e pediu em japonês`] : [] })
+  aplicarMemoria(m, r, { t: deps.agora, tJogo: ped.tJogo, confirmados: venda ? [`o jogador comprou ${venda.pt} e pediu em ${nomeIdioma(f.lang)}`] : [] })
   if (!abrir) m.recentes.push({ quem: 'jogador', texto: entrada })
   m.recentes.push({ quem: 'npc', texto: r.fala.map(x => x.orig).join(' ') })
   m.recentes.splice(0, Math.max(0, m.recentes.length - 12))
@@ -153,7 +177,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   m.ultimoTurno = deps.agora
   conv.resumo = m.resumo
 
-  const resultado: ResultadoTurno = { turno: ped.turno, resposta: r, evidencias, venda, metricas, repetido: false }
+  const resultado: ResultadoTurno = { turno: ped.turno, resposta: r, evidencias, venda, metricas, erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false }
   p.turnos[ped.turno] = { t: deps.agora, resultado }
   const ids = Object.keys(p.turnos)
   if (ids.length > TETO_TURNOS_GUARDADOS) {
@@ -169,6 +193,7 @@ export function juntarPartidas(conta: Partida, local: Partida): Partida {
   conta.registro.evidencias.sort((a, b) => a.t - b.t)
   for (const [lang, s] of Object.entries(local.registro.segundos)) conta.registro.segundos[lang] = Math.max(conta.registro.segundos[lang] ?? 0, s)
   for (const d of local.registro.dispensadas) if (!conta.registro.dispensadas.includes(d)) conta.registro.dispensadas.push(d)
+  juntarErros(conta.registro, local.registro)
   if (local.registro.licaoFoco) conta.registro.licaoFoco = { ...local.registro.licaoFoco, ...conta.registro.licaoFoco }
   for (const [k, ml] of Object.entries(local.relacoes)) {
     const mc = conta.relacoes[k]
