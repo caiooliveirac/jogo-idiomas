@@ -2,6 +2,7 @@
 // Nada de Freiburg aqui: sem Bächle (`water` vazio), sem enxaimel, sem casario europeu ao fundo.
 // Hug/lena/decoys são âncoras do encontro do barquinho (Freiburg); aqui ficam paradas num ponto caminhável.
 import type { MapData } from '../core/map.ts'
+import { chayaInterior } from './interiores.ts'
 
 const MADEIRA = '#8a5a3c', TELHA = '#3c3f46', CAL = '#ece4d4', VERMELHO = '#b8432f'
 
@@ -36,4 +37,6 @@ export const kyotoMapa: MapData = {
     { text: '京都駅 · estação', at: { x: -27, z: 4 } },
   ],
   stations: [{ id: 'kyoto', at: { x: -27, z: 2 }, label: '京都駅' }],
+  // Casa de chá da Tanaka por dentro (motor visual): vitrine de doces, tatame, mesa baixa e lousa em japonês.
+  interiors: [chayaInterior],
 }
