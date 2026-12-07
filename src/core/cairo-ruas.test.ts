@@ -38,21 +38,17 @@ describe("Cairo · شارع المعز · Shari' al-Muizz (ruas 0 → 1, #575)",
     }
   })
 
-  it('metas: ruas = 1 e os outros eixos intactos', () => {
+  it('metas: a rua conta, e os outros eixos não regridem', () => {
+    // Sem fixar o valor dos outros eixos: outras missões do Cairo os mudam (moradores 6 → 8 quebrou este teste
+    // na mesma tarde). A rua não pode diminuir nada que já existia quando ela entrou.
     const r = medir(m, cairo, Object.keys(FICHAS.cairo ?? {}).length)
-    expect(r.ruas).toBe(1)
-    expect(r.nomes.ruas).toEqual([NOME])
-    expect(r.area).toBe(8832)
-    expect(r.ambiente).toBe(3)
-    expect(r.interiores).toBe(1)
-    expect(r.npcs).toBe(6)
-    expect(r.conversa).toBe(6)
-    expect(r.fachadas).toBe(0)
-    expect(r.kit).toBe(0)
-    expect(r.marcos).toBe(0)
-    expect(r.enfeites).toBe(0)
-    expect(r.missoes).toBe(0)
-    expect(m.bounds).toEqual({ minX: -24, maxX: 72, minZ: -60, maxZ: 32 })
+    expect(r.ruas).toBeGreaterThanOrEqual(1)
+    expect(r.nomes.ruas).toContain(NOME)
+    expect(r.area).toBeGreaterThanOrEqual(8832)
+    expect(r.ambiente).toBeGreaterThanOrEqual(3)
+    expect(r.interiores).toBeGreaterThanOrEqual(1)
+    expect(r.npcs).toBeGreaterThanOrEqual(6)
+    expect(r.conversa).toBeGreaterThanOrEqual(6)
     // o rótulo antigo segue em labels; o mapa grande só não o repete
     expect(m.labels.filter(l => l.text === NOME)).toHaveLength(1)
   })
