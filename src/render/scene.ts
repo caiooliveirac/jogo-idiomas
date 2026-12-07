@@ -16,8 +16,10 @@ import { animador, type Animar } from './animador.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { novaAcao, type EstadoAcao } from '../core/acao.ts'
 import { cenaMultidao } from './multidao.ts'
+import type { ConteudoMultidao } from '../core/multidao.ts'
 import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
 import { multidaoFreiburg } from '../content/multidao-freiburg.ts'
+import { multidaoCairo } from '../content/multidao-cairo.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
@@ -25,6 +27,8 @@ import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambient
 import { montarHorizonte } from './horizonte.ts'
 import { montarRuas } from './ruas.ts'
 import { machiya, telhadoJapones, templo, torii } from './japao.ts'
+import { arcoCairo, casaCairo, mesquita } from './egito.ts'
+import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
@@ -113,6 +117,15 @@ function waterTexture() {
   return t
 }
 
+/** Multidão sem fala por cidade (`city.id` → conteúdo); cidade nova registra a sua numa linha e reusa cenaMultidao. */
+export const MULTIDAO_POR_CIDADE: Partial<Record<string, ConteudoMultidao>> = { freiburg: multidaoFreiburg, cairo: multidaoCairo }
+
+/** Esconde todo o desenho simples (greybox) de um prédio quando o modelo pintado (.glb) chega pelo `name`:
+ * malhas, instâncias (muxarabi, platibanda) e subgrupos (minarete). Os objetos continuam na cena (picking/oclusão). */
+export function esconderDesenho(grupo: THREE.Object3D) {
+  grupo.traverse(x => { if (x !== grupo && !(x as THREE.Group).isGroup) x.visible = false })
+}
+
 function gableRoof(w: number, d: number, h: number, color: string) {
   // prisma triangular ao longo do maior lado
   const along = w >= d
@@ -125,7 +138,7 @@ function gableRoof(w: number, d: number, h: number, color: string) {
   return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.9, flatShading: true }))
 }
 
-function textSign(text: string, w: number, h: number, bg: string, fg: string) {
+export function textSign(text: string, w: number, h: number, bg: string, fg: string) {
   if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
     return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ color: bg, roughness: 0.8 }))
   }
@@ -136,6 +149,7 @@ function textSign(text: string, w: number, h: number, bg: string, fg: string) {
   x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height)
   x.fillStyle = fg; x.font = `bold ${Math.round(c.height * 0.55)}px Georgia, serif`
   x.textAlign = 'center'; x.textBaseline = 'middle'
+  aplicarDirecao(x, text) // placa em árabe (Cairo) corre da direita para a esquerda
   x.fillText(text, c.width / 2, c.height / 2 + 2)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }))
@@ -609,6 +623,9 @@ export function createView(
     if (dono) desenhoPorNome.set(dono, [...(desenhoPorNome.get(dono) ?? []), g])
     if (o.kind === 'torii') {
       torii(o, g)
+    } else if (o.kind === 'arco') {
+      // pilares (mesmos sólidos da colisão) entram em `buildings` para picking/oclusão
+      buildings.push(...arcoCairo(o, g))
     } else if (o.kind === 'paifang') {
       paifang(o, g) // arco: só os pilares (entrada.ts), sem parede
     } else if (o.kind === 'quiosque') {
@@ -633,6 +650,9 @@ export function createView(
         const telhado = telhadoJapones(o.w, o.d, Math.min(o.w, o.d) * (o.kind === 'templo' ? 0.32 : 0.22), o.roof ?? '#3c3f46', o.kind === 'templo' ? 1.8 : 0.7)
         telhado.position.set(o.x, height, o.z); g.add(telhado)
         if (o.kind === 'templo') templo(o, g); else machiya(o, g)
+      } else if (o.kind === 'cairo' || (o.kind === 'mesquita' && map.estilo !== 'china')) {
+        // telhado plano com platibanda (render/egito.ts): nada de duas águas nem fachada europeia no Cairo
+        if (o.kind === 'mesquita') mesquita(o, g); else casaCairo(o, g)
       } else if (o.kind === 'torre-tambor') {
         torreTambor(o, g)
       } else if (o.kind === 'mesquita') {
@@ -723,7 +743,7 @@ export function createView(
     void marco(o.modelo.nome, a.x, a.z, a.w, a.d, o.modelo.giro).then(m => {
       if (!m) return
       const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
-      for (const grupo of grupos) grupo.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+      for (const grupo of grupos) esconderDesenho(grupo)
       streetRoot.add(m)
     })
   }
@@ -860,8 +880,8 @@ export function createView(
   const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
-  // Freiburg segue com o conteúdo dela; qualquer outra cidade que declare `map.multidao` reusa corpos e rigs
-  const conteudoMultidao = map.multidao ?? (city.id === 'freiburg' ? multidaoFreiburg : undefined)
+  // Cidade que declara `map.multidao` usa a sua; senão o registro por cidade (Freiburg, Cairo)
+  const conteudoMultidao = map.multidao ?? MULTIDAO_POR_CIDADE[city.id]
   const multidaoCidade = conteudoMultidao ? cenaMultidao(streetRoot, map, conteudoMultidao) : null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
