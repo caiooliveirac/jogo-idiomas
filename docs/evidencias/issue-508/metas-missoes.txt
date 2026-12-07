@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs xian --eixo missoes --minimo 2
+
+Xi'an · Beiyuanmen · missões (fios do caderno): 2 / 2 ✓ bateu, pare aqui
+EXIT=0
