@@ -1,0 +1,5 @@
+src/content/strasbourg.ts: idêntico à base após retirar exclusivamente curriculo e restaurar spread de PROVA_HENRI.
+src/content/strasbourg-henri.ts: idêntico à base após retirar exclusivamente curriculo e restaurar spread de PROVA_HENRI.
+src/content/strasbourg-dedicace.ts: idêntico à base após retirar exclusivamente curriculo e restaurar spread de PROVA_HENRI.
+src/content/strasbourg-aprendiz.ts: idêntico à base após retirar exclusivamente curriculo e restaurar spread de PROVA_HENRI.
+Freiburg, Kyoto, provas-elo.ts e interiores.ts: nenhum arquivo alterado.
