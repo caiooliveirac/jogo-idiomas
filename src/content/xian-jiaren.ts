@@ -1,7 +1,7 @@
 // Missão "A encomenda da mãe" (fio `jiaren` do caderno; issue #484). Gancho: a Sū Jìng (sujing_kuaidi) já
-// procurava o Lǎo Bái ao telefone; agora tem outra encomenda, da mãe dele, e ele não atende. O herói deixa o
-// recado (请他给我打电话), pede ajuda à Fāng Lì (fangli_shouji, que consertou o celular do Lǎo Bái e sabe o
-// número) e fecha com o Liú Shīfu (liushifu_chuzuche, que conhece a mãe do Lǎo Bái e leva a encomenda).
+// procurava o Lǎo Bái ao telefone; agora tem outra encomenda, da mãe dele, e ele não atende. Quem atende é a
+// irmã dele e o herói deixa o recado (请他给我打电话, Lição 6); depois procura a Fāng Lì (fangli_shouji, que
+// consertou o celular do Lǎo Bái e tem o número) e fecha com o Liú Shīfu (liushifu_chuzuche, que conhece a mãe do Lǎo Bái e leva a encomenda).
 // Fato real: no bairro muçulmano de Xi'an todo mundo se conhece — a Fāng Lì conserta celulares na 北广济街 e o
 // Liú Shīfu espera passageiro no 站前街, junto à saída do 西安站. 你家有几口人 / 爸爸 / 妈妈 / 没有哥哥 são o
 // jeito chinês de falar da família (Lição 5 do 体验汉语·生活篇). Paralela ao fio `meitian` (o tambor de cada dia).
@@ -22,7 +22,7 @@ function cenas(n: Level): Dialog {
     curriculo: ['zh.can.telefonar', 'zh.can.deixar-recado'],
     lines: [
       diz('sujing', {
-        A1: ['你好！又一个快递。', '«Nǐ hǎo! Yòu yí gè kuàidì!» Olá! Outra encomenda.'],
+        A1: ['你好！又一个快递。', '«Nǐ hǎo! Yòu yí gè kuàidì.» Olá! Outra encomenda.'],
         A2: ['你好！你看，又一个快递。', 'Olá! Olha, outra encomenda.'],
         B1: ['你好！你看，我这儿还有一个快递，没送出去。', 'Olá! Olha, ainda tenho uma encomenda aqui que não consegui entregar.'],
       }),
@@ -37,9 +37,9 @@ function cenas(n: Level): Dialog {
         B1: ['我打了好几次，他都不接。你用我的手机打，好吗？', 'Liguei várias vezes e ele não atende. Liga do meu celular, pode ser?'],
       }),
       diz('sujing', {
-        A1: ['我的手机，给你。', '«Wǒ de shǒujī, gěi nǐ.» Meu celular, para você.'],
-        A2: ['给，我的手机。他的电话在这里。', 'Toma, meu celular. O número dele está aqui.'],
-        B1: ['给，我的手机。他的电话在这儿，你打吧。', 'Toma, meu celular. O número dele está aqui; pode ligar.'],
+        A1: ['我的手机，给你。他姐姐接电话了！', '«Wǒ de shǒujī, gěi nǐ. Tā jiějie jiē diànhuà le!» Meu celular, para você. A irmã dele atendeu!'],
+        A2: ['给，我的手机。他姐姐接电话了，你说吧。', 'Toma, meu celular. A irmã dele atendeu; fale você.'],
+        B1: ['给，我的手机。是他姐姐接的，你跟她说吧。', 'Toma, meu celular. Quem atendeu foi a irmã dele; fale com ela.'],
       }),
     ],
     choices: [
@@ -52,28 +52,28 @@ function cenas(n: Level): Dialog {
           B1: ['还不对！我们说：请他给我打电话。', 'Ainda não! A gente diz: peça para ele me ligar.'],
         })],
       },
-      { // curiosidade: quem sabe o número do Lǎo Bái; o herói diz 请等一下
-        de: por('请等一下，谁知道老白的电话？', '请等一下，谁知道老白的电话？', '请等一下。老白不接电话，谁知道他的号码？'),
-        pt: por('«Qǐng děng yíxià, shéi zhīdao Lǎo Bái de diànhuà?» Espere um pouco. Quem sabe o número do Lǎo Bái?', 'Espere um pouco. Quem sabe o número do Lǎo Bái?', 'Espere um pouco. O Lǎo Bái não atende; quem sabe o número dele?'), ok: true, info: true,
+      { // curiosidade: ao telefone com a irmã, o herói pede um instante e pergunta por ele (请等一下、喂、…在吗); ela diz onde procurar
+        de: por('请等一下。喂，老白在吗？', '请等一下。喂，你好！老白在吗？', '请等一下。喂，你好！请问老白在吗？'),
+        pt: por('«Qǐng děng yíxià. Wéi, Lǎo Bái zài ma?» Espere um pouco. Alô, o Lǎo Bái está?', 'Espere um pouco. Alô, olá! O Lǎo Bái está?', 'Espere um pouco. Alô, olá! Por favor, o Lǎo Bái está?'), ok: true, info: true,
         reply: [diz('sujing', {
-          A1: ['方丽！老白的手机好了。', '«Fāng Lì! Lǎo Bái de shǒujī hǎo le.» A Fāng Lì! O celular do Lǎo Bái ficou bom.'],
-          A2: ['方丽！老白的手机好了，她知道他的电话。', 'A Fāng Lì! O celular do Lǎo Bái ficou bom; ela sabe o número dele.'],
-          B1: ['方丽！老白的手机是她修的，她知道他的电话。她在北广济街。', 'A Fāng Lì! O celular do Lǎo Bái foi ela que consertou; ela sabe o número dele e fica na 北广济街.'],
+          A1: ['不在。他姐姐说：问方丽！', '«Bú zài. Tā jiějie shuō: wèn Fāng Lì!» Não está. A irmã dele diz: pergunte à Fāng Lì!'],
+          A2: ['不在。他姐姐说：老白的手机是方丽修的，问她！', 'Não está. A irmã dele diz: quem consertou o celular do Lǎo Bái foi a Fāng Lì; pergunte a ela!'],
+          B1: ['不在。他姐姐说：老白的手机是方丽修的，你去北广济街问她。', 'Não está. A irmã dele diz: quem consertou o celular do Lǎo Bái foi a Fāng Lì; vá perguntar a ela na 北广济街.'],
         })],
       },
       { // certa: o recado na boca do herói; grava a flag que abre o fio
-        de: por('请他给我打电话。', '请他给我打电话，谢谢。', '老白，请他给我打电话，我今天再来。'),
-        pt: por('«Qǐng tā gěi wǒ dǎ diànhuà.» Peça para ele me ligar.', 'Peça para ele me ligar, obrigado.', 'Lǎo Bái, peça para ele me ligar; eu volto hoje.'), ok: true,
+        de: por('请他给我打电话。', '请他给我打电话，谢谢。', '他不在吗？那请他给我打电话，谢谢。'),
+        pt: por('«Qǐng tā gěi wǒ dǎ diànhuà.» Peça para ele me ligar.', 'Peça para ele me ligar, obrigado.', 'Ele não está? Então peça para ele me ligar, obrigado.'), ok: true,
         producoes: por(
-          ['请他给我打电话。', '请他给我打电话，谢谢。', '老白，请他给我打电话。'],
-          ['请他给我打电话。', '请他给我打电话，谢谢。', '老白，请他给我打电话，我再送来。'],
-          ['请他给我打电话。', '老白，请他给我打电话。', '请他给我打电话，谢谢。'],
+          ['请他给我打电话。', '请他给我打电话，谢谢。', '喂，请他给我打电话。'],
+          ['请他给我打电话。', '请他给我打电话，谢谢。', '喂，请他给我打电话，谢谢。'],
+          ['请他给我打电话。', '喂，请他给我打电话。', '那请他给我打电话。'],
         ),
         set: ['jiaren:recado'], reward: { xp: 10, friend: 'Sū Jìng', stat: { cultura: 1 } }, rewardOnce: 'jiaren:recado:xp', effect: 'fechar',
         reply: [diz('sujing', {
           A1: ['好！你去找方丽！', '«Hǎo! Nǐ qù zhǎo Fāng Lì!» Boa! Vá procurar a Fāng Lì!'],
-          A2: ['好！方丽在北广济街，她知道老白的电话。', 'Boa! A Fāng Lì fica na 北广济街; ela sabe o número do Lǎo Bái.'],
-          B1: ['好！麻烦你去北广济街找方丽，老白的手机是她修的，她知道他的电话。', 'Boa! Por favor, vá à 北广济街 procurar a Fāng Lì; o celular do Lǎo Bái foi ela que consertou e ela sabe o número dele.'],
+          A2: ['好！老白的手机是方丽修的，你去问她。', 'Boa! Quem consertou o celular do Lǎo Bái foi a Fāng Lì; vá perguntar a ela.'],
+          B1: ['好！麻烦你去北广济街找方丽，老白的手机是她修的，她有他的电话。', 'Boa! Por favor, vá à 北广济街 procurar a Fāng Lì; o celular do Lǎo Bái foi ela que consertou e ela tem o número dele.'],
         })],
       },
     ],
@@ -232,7 +232,7 @@ export const FIO_JIAREN: Fio = {
   id: 'jiaren', titulo: 'A encomenda da mãe', abre: 'sujing:kuaidi',
   etapas: [
     { feito: 'jiaren:recado', objetivo: 'Ajude a Sū Jìng: deixe um recado para o Lǎo Bái', onde: 'Sū Jìng, na 莲湖路, atrás do largo norte da Torre do Tambor' },
-    { feito: 'jiaren:fangli', objetivo: 'Peça à Fāng Lì o número do Lǎo Bái e pergunte da família dela', onde: 'banca de conserto da Fāng Lì, na 北广济街' },
+    { feito: 'jiaren:fangli', objetivo: 'Procure a Fāng Lì, que consertou o celular do Lǎo Bái, e pergunte da família dela', onde: 'banca de conserto da Fāng Lì, na 北广济街' },
     { feito: 'jiaren:liushifu', objetivo: 'Entregue a encomenda ao Liú Shīfu, que conhece a mãe do Lǎo Bái', onde: 'Liú Shīfu, no 站前街, junto à saída do 西安站' },
   ],
 }
