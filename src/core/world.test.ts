@@ -49,6 +49,29 @@ describe('mundo e trem', () => {
     expect(s.hero.level).toBe(2)
   })
 
+  it('Freiburg ↔ Cairo: trem nos dois sentidos, bilhete pago e volta garantida (returnIfBroke)', () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('cairo')
+    expect(destinations(world, 'cairo').map(d => d.to)).toContain('freiburg')
+    const h = newHero()
+    const ida = travel(h, world, 'cairo')
+    expect(ida.ok).toBe(true)
+    expect(h.city).toBe('cairo')
+    const pago = 3000 - h.money
+    expect(pago).toBeGreaterThan(0)
+    expect(travel(h, world, 'freiburg').ok).toBe(true)
+    expect(h.city).toBe('freiburg')
+    expect(world.rails.find(r => r.b === 'cairo')?.returnIfBroke).toBe(true)
+  })
+
+  for (const level of LEVELS) it(`${level}: Cairo (árabe egípcio) roda na mesma engine com o mesmo herói`, () => {
+    const hero = newHero('cairo'); hero.level = 2
+    const { content, map } = world.cities.cairo
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.hero.items.shai).toBe(1)
+    expect(s.hero.level).toBe(2)
+  })
+
   it("Freiburg tem trem para Xi'an e vice-versa; a viagem leva o herói à estação 西安站", () => {
     expect(destinations(world, 'freiburg').map(d => d.to)).toContain('xian')
     expect(destinations(world, 'xian').map(d => d.to)).toContain('freiburg')

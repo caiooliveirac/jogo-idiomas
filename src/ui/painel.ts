@@ -69,7 +69,7 @@ export function seloSvg(c: Pick<Carimbo, 'id' | 'nome' | 'cor' | 'conhecido'>, l
 export function diaNoIdioma(dia: string, lang: string): string {
   const i = (DIAS as readonly string[]).indexOf(dia)
   // 2024-01-07 foi um domingo
-  const txt = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + Math.max(0, i))))
+  const txt = new Intl.DateTimeFormat(lang === 'arz' ? 'ar-EG' : lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + Math.max(0, i))))
   return txt.replace(/\.$/, '')
 }
 

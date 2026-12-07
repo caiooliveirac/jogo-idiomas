@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
-import { duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, type Base, type Freq } from './lexico.ts'
+import { duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, temExcecaoFrequencia, type Base, type Freq } from './lexico.ts'
 import type { CityContent, Dialog } from './types.ts'
 import { revSemPalavra } from './rev.ts'
 
@@ -89,7 +89,11 @@ describe('régua de autoria', () => {
     const ler = (f: string) => readFileSync(new URL(`../../scripts/dados/${f}`, import.meta.url), 'utf8')
     const base = JSON.parse(ler('regua-base.json')) as Base
     const cidades = Object.values(world.cities).map(c => c.content)
-    const freqs = Object.fromEntries([...new Set(cidades.map(c => c.lang))].map(l => [l, lerFreq(ler(`freq-${l}.txt`))]))
+    const freqs: Record<string, Freq> = {}
+    for (const l of new Set(cidades.map(c => c.lang))) {
+      if (existsSync(new URL(`../../scripts/dados/freq-${l}.txt`, import.meta.url))) freqs[l] = lerFreq(ler(`freq-${l}.txt`))
+      else expect(temExcecaoFrequencia(base, l), `Sem frequência nem exceção documentada para ${l}`).toBe(true)
+    }
     const achados = regua(cidades, freqs, base).map(a => `${a.cidade} ${a.nivel} ${a.no} · ${a.regra}: ${a.detalhe}`)
     expect(achados, 'rode `npm run lexico` para ver a regra e como resolver').toEqual([])
     for (const e of base.excecoes) expect(e.motivo.length, `exceção sem motivo: ${e.no}`).toBeGreaterThan(10)
@@ -140,6 +144,31 @@ describe('mapa de vocabulário', () => {
     c.lexicon = [...c.lexicon, { de: 'das Boot', pt: 'o barco', re: 'Boot' }, { de: 'der Opa', pt: 'o vovô', re: 'Opa' }, { de: 'der Papa / der Opa', pt: '', re: 'Papa|Opa' }]
     expect(duplicadas(c)).toEqual(['"das Boot" aparece duas vezes', '"der Opa" e "der Papa / der Opa" casam a mesma palavra'])
   })
+})
+
+it('arz sem frequência mantém todas as regras independentes da lista', () => {
+  const termos = ['أهلا', 'صباح', 'نور', 'شكرا', 'سلام']
+  const c = { ...cidade({
+    a: { lines: [{ who: 'ana', de: 'أهلا صباح نور شكرا سلام واحد اثنين ثلاثة أربعة خمسة', pt: '' }], choices: [{ de: 'أهلا', pt: '', ok: true }] },
+    b: { lines: [{ who: 'ana', de: 'كيف الحال', pt: '' }], choices: [] },
+  }), lang: 'arz', lexicon: termos.map(de => ({ de, pt: '', re: de })) }
+  expect(() => regua([c], {}, vazio)).toThrow('arz')
+  expect(() => regua([c], {}, { ...vazio, semFrequencia: { arz: 'curto' } })).toThrow('arz')
+  expect(regua([c], {}, { ...vazio, semFrequencia: { arz: 'Sem lista do dialeto falado' } }).filter(a => a.no === 'a').map(a => a.regra))
+    .toEqual(['fala-longa', 'novas-demais', 'sem-reencontro', 'sem-fala-propria'])
+})
+
+it('arz: duplicadas e estreiasCurtas valem sem lista; com freq-arz.txt a raridade volta a ser cobrada', () => {
+  const c = { ...cidade({
+    a: { lines: [{ who: 'ana', de: 'أهلا يا باشا كشري', pt: '' }], choices: [{ de: 'أهلا', pt: '', ok: true }] },
+  }), id: 'cairo-t', lang: 'arz', lexicon: [{ de: 'أهلا', pt: 'olá', re: 'أهلا' }, { de: 'أهلا', pt: 'oi', re: 'أهلا' }, { de: 'باشا', pt: 'chefe', re: 'باشا' }] }
+  expect(duplicadas(c)).toEqual(['"أهلا" aparece duas vezes'])
+  const base: Base = { ...vazio, semFrequencia: { arz: 'Sem lista do dialeto falado' }, palavrasAntigas: { 'cairo-t': [] } }
+  expect(estreiasCurtas([c], base).map(e => e.palavra)).toContain('باشا')
+  const semLista = regua([c], {}, base).map(a => a.regra)
+  expect(semLista).not.toContain('rara-sem-glosa')
+  const comLista = regua([c], { arz: lerFreq('أهلا 1\nيا 2') }, base).map(a => a.regra)
+  expect(comLista).toContain('rara-sem-glosa')
 })
 
 // Missão #200: a meta de dose de Freiburg (8+ encontros escritos) não pode regredir em nenhum nível.
