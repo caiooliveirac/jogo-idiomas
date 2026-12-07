@@ -76,4 +76,8 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
-}, 15000)
+  // Integração longa de propósito: 11 execuções do CLI, cada uma com node novo +
+  // strip de tipos de todo o grafo de conteúdo (~1 s/execute em máquina ociosa) e
+  // peso.mjs como filho. Em servidor compartilhado com carga, 15 s estouram sem
+  // defeito real (medido na #611: 11 × ~1,05 s + cópia ≈ 12 s no limite).
+}, 120_000)
