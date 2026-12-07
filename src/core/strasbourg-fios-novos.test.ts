@@ -382,3 +382,278 @@ describe('distância das placas novas a tudo o que já existe (> 4 m, sem ponto 
     expect(dist(PLACA_FEN.at, PLACA_HOR.at)).toBeGreaterThan(4)
   })
 })
+
+// ── Revisão adversarial #488 (parte t2 da missão #472): fio `fournee` (8º fio, Mathis → Roux → Mathis) ─────────
+// Defeitos corrigidos: (1) fato real invertido — a tarte flambée ia ao forno a lenha ANTES do pão (forno no
+// máximo, 2–3 min, bordas tostadas pelas chamas), não depois; (2) premissa contraditória — « les familles n’avaient
+// pas de four » enquanto o próprio Mathis assa no fogo a lenha (ECOS_MATHIS B1); (3) ecos com sujeito errado — o
+// Henri, que RECEBEU a parte, dizia « tu as partagé … avec lui » / « Mathis m’a raconté »; a Roux B1 dizia « moi
+// aussi je viens » e depois ouvia o almoço contado; (4) Théo « sur la place » (o estojo é à beira do Ill);
+// (5) cópias literais entre níveis (info da Roux e do Mathis, produções A2 = B1) e info que perguntava o que o
+// Mathis acabara de dizer (« Henri vient à midi ? » logo após « il mange ici à midi »).
+const NOS_488 = ['mathis_fournee', 'roux_fournee', 'mathis_fournee_partage'] as const
+for (const [id, formas] of Object.entries({
+  'fr.can.comprar-alimentos': ['des croissants', 'un café', 'une pomme', 'un verre d’eau'],
+  'fr.can.transporte': ['en train', 'en autobus', 'à pied'],
+  'fr.can.relacoes': ['mon ami', 'mon amie', 'une amie'],
+  'fr.can.contar-passado': ['elle a dansé', 'elle a même dansé', 'elle est venue', 'Madame Roux est venue', 'il a joué', 'il a aimé', 'Théo a lu'],
+})) if (!POR_ID.has(id)) POR_ID.set(id, { id, tipo: 'can', formas } as ItemCurriculo)
+const MATHIS_488 = strasbourg.npcs.find(n => n.id === 'mathis')!
+const WINSTUB_488 = ['mathis:winstub']
+const FLAGS_488: Record<(typeof NOS_488)[number], string[]> = {
+  mathis_fournee: WINSTUB_488,
+  roux_fournee: [...WINSTUB_488, 'fournee:mathis'],
+  mathis_fournee_partage: [...WINSTUB_488, 'fournee:mathis', 'fournee:roux'],
+}
+const ALVO_488 = { mathis_fournee: MATHIS_488.at, roux_fournee: ROUX.at, mathis_fournee_partage: MATHIS_488.at }
+/** Todo texto francês de um nó num nível: falas, escolhas, réplicas e produções. */
+const textosDoNo = (no: string, n: Level) => {
+  const d = strasbourg.dialog[n][no]
+  return [...d.lines.map(l => l.de), ...d.choices.flatMap(c => [c.de, ...(c.producoes ?? []), ...(c.reply ?? []).map(l => l.de)])]
+}
+
+describe('norte curricular dos 3 nós do fournee (régua de palavra inteira de mission/260)', () => {
+  it('todo id declarado existe no fixture de fr.ts e tem uma forma literal na cena (0 erros)', () => {
+    expect(NOS_488.flatMap(norteDoNo)).toEqual([])
+  })
+  it('cada nível sozinho também usa uma forma de cada item declarado', () => {
+    for (const n of ['A1', 'A2', 'B1'] as const) for (const no of NOS_488) {
+      const node = strasbourg.dialog[n][no]
+      const cmps = trechosDaCidade({ ...strasbourg, npcs: [], lexicon: [], helpers: { repeat: '', slow: '' }, dialog: { [n]: { [no]: node } } } as unknown as CityContent).map(t => textoComparavel(t.texto))
+      const texto = { junto: cmps.map(t => t.compacto).join('|'), palavras: cmps.map(t => t.palavras).join('\n') }
+      for (const id of node.curriculo ?? []) {
+        const frags = fragmentosDoItem(POR_ID.get(id)!)
+        expect(frags.some(f => f.startsWith(' ') ? texto.palavras.includes(f) : texto.junto.includes(f)), `${n}/${no}: ${id}`).toBe(true)
+      }
+    }
+  })
+})
+
+describe('correções da revisão #488 (fio fournee)', () => {
+  it('fato real: a tarte flambée vai ao forno ANTES do pão; « après le pain » só aparece como erro reformulado', () => {
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      // a saída certa de cada nó do caminho diz « avant le pain » (Mathis e Roux)
+      for (const no of ['mathis_fournee', 'roux_fournee']) {
+        expect(correta(no, n).de, `${n}/${no}`).toMatch(/avant le pain/i)
+        expect(correta(no, n).de).not.toMatch(/après le pain/i)
+        for (const p of correta(no, n).producoes ?? []) expect(p, `${n}/${no}`).not.toMatch(/après le pain/i)
+      }
+      // « après le pain » só existe na escolha errada da Roux, e a réplica dela devolve « avant le pain »
+      const roux = strasbourg.dialog[n].roux_fournee
+      const errada = roux.choices.find(c => !c.ok)!
+      expect(errada.de).toMatch(/après le pain/i)
+      expect(errada.reply!.map(l => l.de).join(' ')).toMatch(/avant le pain/i)
+      for (const no of NOS_488) {
+        const fora = strasbourg.dialog[n][no].choices.filter(c => c !== errada).flatMap(c => [c.de, ...(c.producoes ?? []), ...(c.reply ?? []).map(l => l.de)])
+        for (const t of [...strasbourg.dialog[n][no].lines.map(l => l.de), ...fora]) expect(t, `${n}/${no}`).not.toMatch(/après le pain/i)
+      }
+      // física coerente: forno « moins chaud » nunca é o motivo certo; a info explica o calor do começo da queima
+      const info = strasbourg.dialog[n].mathis_fournee.choices.find(c => c.info)!
+      expect(info.reply!.map(l => l.de).join(' ')).toMatch(/très chaud|trop chaud/)
+      expect(info.reply!.map(l => l.de).join(' ')).toMatch(/deux/)
+      for (const t of [...textosDoNo('mathis_fournee', n), ...textosDoNo('mathis_fournee_partage', n), ...correta('roux_fournee', n).reply!.map(l => l.de)]) {
+        expect(t, `${n}: ${t}`).not.toMatch(/moins chaud/)
+      }
+    }
+    // os textos em português que o jogador lê fora do diálogo também dizem « antes do pão »
+    expect(rpg.items.find(i => i.id === 'tarte-fournee')!.pt).toMatch(/antes do pão/)
+    expect(strasbourg.fios!.find(f => f.id === 'fournee')!.etapas[0].objetivo).toMatch(/antes do pão/)
+    const VOLTA = strasbourg.dialog.A1.roux_oi.lines.find(l => l.if === 'rev:four')!
+    expect(VOLTA.de).toMatch(/Avant le pain/)
+    expect(VOLTA.pt).toMatch(/Antes do pão/)
+  })
+  it('a premissa não contradiz o fogo a lenha do Mathis: nada de « les familles n’avaient pas de four »', () => {
+    for (const n of ['A1', 'A2', 'B1'] as const) for (const no of NOS_488) {
+      for (const t of textosDoNo(no, n)) expect(t, `${n}/${no}`).not.toMatch(/n’avaient pas de four|pas de four à la maison/)
+    }
+  })
+  it('jogado: nenhuma forma de « après le pain » digitada vale como certa; toda forma curta de « avant le pain » vale', () => {
+    // Regressão: no A1, « Après le pain, s’il vous plaît. » casava por semelhança com a certa (5 de 6 palavras em
+    // comum) e gravava fournee:roux; no B1, « Avant le pain, s’il vous plaît. » caía na errada.
+    const ERRADAS = ['Après le pain.', 'Après le pain !', 'Après le pain, s’il vous plaît.', 'Après le pain, quand le four est moins chaud.']
+    const CERTAS = ['Avant le pain.', 'Avant le pain !', 'Avant le pain, s’il vous plaît.', 'Avant le pain, quand le four est très chaud.']
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      for (const t of ERRADAS) {
+        const g = jogo(n, FLAGS_488.roux_fournee)
+        chegar(g, ROUX.at)
+        expect(g.state.node).toBe('roux_fournee')
+        const c = sayFree(g, t)
+        expect(c?.ok ?? false, `${n}: « ${t} » não pode valer como certa`).toBe(false)
+        passos(g)
+        expect(g.state.node).toBe('roux_fournee')
+        expect(g.state.flags).not.toContain('fournee:roux')
+        if (c) expect(g.state.shown.map(l => l.de).join(' ')).toMatch(/avant le pain/i) // reformula
+      }
+      for (const t of CERTAS) {
+        const g = jogo(n, FLAGS_488.roux_fournee)
+        chegar(g, ROUX.at)
+        const c = sayFree(g, t)
+        expect(c?.ok && !c.info, `${n}: « ${t} » deve valer como certa`).toBe(true)
+        passos(g)
+        expect(g.state.flags).toContain('fournee:roux')
+      }
+    }
+  })
+  it('ecos: o Henri agradece a parte que RECEBEU (« avec moi », tu); a Roux agradece a dela (vous); Théo em tu', () => {
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      const d = strasbourg.dialog[n]
+      const eco = (no: string) => d[no].lines.find(l => l.if === 'fournee:partage')!
+      for (const no of ['henri_c2', 'henri_metier']) {
+        const h = eco(no)
+        expect(h.who).toBe('henri')
+        expect(h.de, `${n}/${no}`).not.toMatch(/avec lui|Mathis m’a raconté|Mathis dit|\bvous\b/)
+        expect(h.de).toMatch(/Merci|avec moi/)
+      }
+      const r = eco('roux_oi')
+      expect(r.who).toBe('roux')
+      expect(r.de).not.toMatch(/\btu\b|\bton\b|\bta\b/)
+      expect(r.de).toMatch(/part/)
+      const t = eco('theo_pos_bis')
+      expect(t.who).toBe('theo')
+      expect(t.de).not.toMatch(/\bvous\b/)
+      expect(t.de).toMatch(/\btu\b/)
+    }
+    // a Roux não diz que vai ao almoço (fica com o pão do meio-dia) e recebe a parte guardada
+    for (const n of ['A1', 'A2', 'B1'] as const) expect(textosDoNo('roux_fournee', n).join(' ')).not.toMatch(/moi aussi je viens/)
+  })
+  it('registro: Mathis e Roux tratam o herói por vous, e o herói responde por vous (nada de tu/ton/ta/tes)', () => {
+    const TU = /(?<!\p{L})(tu|ton|tes|toi|t’)(?!\p{L})/iu
+    for (const n of ['A1', 'A2', 'B1'] as const) for (const no of NOS_488) {
+      for (const t of textosDoNo(no, n)) expect(t, `${n}/${no}: ${t}`).not.toMatch(TU)
+    }
+  })
+  it('espaço: o Théo toca à beira do Ill (estojo), não « sur la place »', () => {
+    for (const n of ['A1', 'A2', 'B1'] as const) for (const no of NOS_488) {
+      for (const t of textosDoNo(no, n)) expect(t, `${n}/${no}`).not.toMatch(/Théo[^.!?]*sur la place/)
+    }
+  })
+  it('tipografia: apóstrofo tipográfico (’) e nenhum apóstrofo reto no francês dos nós novos e dos ecos', () => {
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      for (const no of NOS_488) for (const t of textosDoNo(no, n)) expect(t, `${n}/${no}`).not.toContain("'")
+      for (const no of ['roux_oi', 'henri_c2', 'henri_metier', 'theo_pos_bis']) {
+        for (const l of strasbourg.dialog[n][no].lines.filter(l => l.if === 'fournee:partage' || l.if === 'rev:four')) expect(l.de).not.toContain("'")
+      }
+    }
+  })
+  it('pedagogia: sem cópia literal entre níveis nas perguntas info, nas escolhas e nas listas de produções', () => {
+    for (const no of NOS_488) {
+      const porNivel = (['A1', 'A2', 'B1'] as const).map(n => strasbourg.dialog[n][no])
+      for (let i = 0; i < porNivel[0].choices.length; i++) {
+        expect(new Set(porNivel.map(d => d.choices[i].de)).size, `${no} escolha ${i}`).toBe(3)
+      }
+      const prods = porNivel.map(d => JSON.stringify(d.choices.find(c => c.ok && !c.info)!.producoes))
+      expect(new Set(prods).size, `${no}: produções iguais entre níveis`).toBe(3)
+    }
+  })
+  it('pedagogia: a info não repete uma fala que o morador acabou de dizer no mesmo nó', () => {
+    for (const n of ['A1', 'A2', 'B1'] as const) for (const no of NOS_488) {
+      const d = strasbourg.dialog[n][no]
+      const ditas = new Set(d.lines.map(l => l.de))
+      for (const c of d.choices.filter(c => c.info)) for (const l of c.reply ?? []) expect(ditas.has(l.de), `${n}/${no}: ${l.de}`).toBe(false)
+    }
+    // e a pergunta info do midi não pergunta o que o Mathis acabou de afirmar (« il mange ici à midi »)
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      expect(strasbourg.dialog[n].mathis_fournee_partage.choices.find(c => c.info)!.de).not.toMatch(/vient à midi|à quelle heure/)
+    }
+  })
+  it('toda escolha errada reformula com a forma da saída certa, sem fechar nem gravar flag', () => {
+    const forma: Record<(typeof NOS_488)[number], RegExp> = {
+      mathis_fournee: /\bfour\b/i, roux_fournee: /avant le pain/i, mathis_fournee_partage: /on partage/i,
+    }
+    for (const n of ['A1', 'A2', 'B1'] as const) for (const no of NOS_488) {
+      const e = strasbourg.dialog[n][no].choices.find(c => !c.ok)!
+      expect(e.effect, `${n}/${no}`).toBeUndefined()
+      expect(e.set).toBeUndefined()
+      expect(e.reply!.map(l => l.de).join(' '), `${n}/${no}`).toMatch(forma[no])
+    }
+  })
+})
+
+describe.each(['A1', 'A2', 'B1'] as const)('fournee: produção livre e erro digitado (%s)', level => {
+  it('cada produção casa com a saída certa, sem evidência falsa de escuta; ao menos uma rende producaoPropria', () => {
+    for (const no of NOS_488) {
+      const prods = correta(no, level).producoes ?? []
+      expect(prods.length).toBeGreaterThanOrEqual(3)
+      let propria = 0
+      for (const p of prods) {
+        const g = jogo(level, FLAGS_488[no])
+        chegar(g, ALVO_488[no])
+        expect(g.state.node).toBe(no)
+        const antes = g.state.evidence.length
+        const c = sayFree(g, p)
+        expect(c?.ok && !c.info, `${level}/${no}: "${p}"`).toBe(true)
+        const novas = g.state.evidence.slice(antes)
+        expect(novas.some(e => e.skill === 'escuta')).toBe(false)
+        expect(g.state.profile.fr.escuta.demonstrado).toBe(0)
+        if (novas.some(e => e.producaoPropria)) propria++
+      }
+      expect(propria, `${level}/${no}`).toBeGreaterThan(0)
+    }
+  })
+  it('uma variante NÃO exibida na tela (fora da escolha) também é aceita como produção própria', () => {
+    const chave = (t: string) => t.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
+    for (const no of NOS_488) {
+      const d = strasbourg.dialog[level][no]
+      const exibidos = [...d.lines.map(l => l.de), ...d.choices.map(c => c.de)].map(chave)
+      // « não exibida »: não é cópia nem trecho de nenhuma fala/escolha do nó (a régua de escolher() em game.ts)
+      const escondida = (correta(no, level).producoes ?? []).find(p => !exibidos.some(t => t.includes(chave(p))))
+      expect(escondida, `${level}/${no}: nenhuma produção fora do texto exibido`).toBeDefined()
+      const g = jogo(level, FLAGS_488[no])
+      chegar(g, ALVO_488[no])
+      const antes = g.state.evidence.length
+      expect(sayFree(g, escondida!)?.ok).toBe(true)
+      expect(g.state.evidence.slice(antes).some(e => e.producaoPropria)).toBe(true)
+    }
+  })
+  it('digitar a escolha errada cai na errada (não é aceita por semelhança com a certa)', () => {
+    for (const no of NOS_488) {
+      const e = strasbourg.dialog[level][no].choices.find(c => !c.ok)!
+      const g = jogo(level, FLAGS_488[no])
+      chegar(g, ALVO_488[no])
+      const flags = [...g.state.flags]
+      expect(sayFree(g, e.de)?.ok, `${level}/${no}: "${e.de}"`).toBe(false)
+      passos(g)
+      expect(g.state.node).toBe(no)
+      expect(g.state.flags).toEqual(flags)
+    }
+  })
+})
+
+describe.each(['A1', 'A2', 'B1'] as const)('fournee convivendo com os 7 fios antigos (%s)', level => {
+  const ABERTOS = ['theo:dedicatoria:roux', 'ponts:placa', 'gravure:placa', 'horloge:placa', 'fenetres:placa', 'mathis:winstub', 'fournee:mathis']
+  it('com todos os fios abertos ao mesmo tempo, a Roux atende o fournee por último e a seta inicial não muda', () => {
+    const g = jogo(level, ABERTOS)
+    const fila: string[] = []
+    for (let i = 0; i < 8; i++) {
+      const c = capituloAtual(g.state, ROUX)
+      if (!c || c.node === 'roux_oi') break
+      fila.push(c.node)
+      g.state.flags.push(c.done!)
+    }
+    expect(fila[fila.length - 1]).toBe('roux_fournee')
+    expect(fila).toEqual(expect.arrayContaining(['roux_dedicace', 'roux_ponts', 'roux_baguette', 'roux_horloge']))
+    expect(objectivePos(jogo(level, ABERTOS))).toEqual(ROUX.at)
+    expect(objectivePos(jogo(level, ['mathis:winstub', 'fournee:mathis', 'fournee:roux']))).toEqual(ROUX.at)
+  })
+  it('save no meio (tarte na mochila) com outro fio também no meio: nada duplica, nada reabre', () => {
+    let mem = loadSavedMemory(null, 10_000)
+    const g1 = jogo(level, ['mathis:winstub', 'horloge:placa'], mem)
+    chegar(g1, MATHIS_488.at); expect(g1.state.node).toBe('mathis_fournee'); certa(g1)
+    expect(g1.state.hero.items['tarte-fournee']).toBe(1)
+    const xp = g1.state.hero.xp
+    captureMemory(mem, g1, true)
+    mem = resetCityVisit(loadSavedMemory(serializeSavedMemory(mem), 20_000), 'strasbourg')
+    const g2 = jogo(level, [], mem)
+    expect(g2.state.hero.items['tarte-fournee']).toBe(1)
+    expect(g2.state.hero.xp).toBe(xp)
+    // o horloge (abertura anterior) vem primeiro na Roux; o fournee espera, sem perder a tarte
+    expect(capituloAtual(g2.state, ROUX)?.node).toBe('roux_horloge')
+    expect(capituloAtual(g2.state, MATHIS_488)).toBeNull()
+    g2.state.flags.push('horloge:roux')
+    expect(capituloAtual(g2.state, ROUX)?.node).toBe('roux_fournee')
+    // voltar ao Mathis com a tarte ainda crua não reabre a 1ª cena nem dá outra tarte
+    chegar(g2, MATHIS_488.at)
+    expect(g2.state.node).not.toBe('mathis_fournee')
+    expect(g2.state.hero.items['tarte-fournee']).toBe(1)
+  })
+})
