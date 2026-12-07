@@ -9,6 +9,7 @@ O que o jogo se compromete a ensinar em cada cidade, com fonte, edição e seç�
 | `zh` | Xi'an (planejada) | 体验汉语·生活篇 (Higher Education Press, ISBN 978-7-04-049526-3) | GF0025-2021 nível 1 + HSK 3.0 (syllabus nov/2025, HSK1 = 300 palavras) | zh-2026.12.3 |
 | `arz` | Cairo (planejada) | Kallimni 'Arabi Bishweesh (AUC Press, 2011) | ACTFL Proficiency Guidelines 2024, Speaking | arz-2026.12.1 |
 | `ar` | Cairo (percurso) | Alif Baa 3ª ed. (2010) → Al-Kitaab Parte 1, 3ª ed. (2021), Georgetown | ACTFL 2024 | ar-2026.12.1 |
+| `fr` | Strasbourg | Le français pour tous (CLE International, 2024, ISBN 9782090395044; índice público de recursos das 10 unidades) | DELF A1 (FEI, manual do candidato jul/2026) + Niveau A1 pour le français (Didier, 2007) | fr-2026.12.1 |
 
 ## Regras
 - **Id estável** `<idioma>.<tipo>.<slug>` (tipos `can`, `gram`, `voc`, `esc`, `pron`, `hab`, `lex`). Nunca renomear nem reaproveitar; item retirado fica `obsoleto: true`. A conversa livre grava evidência por esse id.

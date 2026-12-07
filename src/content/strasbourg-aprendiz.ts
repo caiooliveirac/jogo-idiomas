@@ -14,6 +14,7 @@ function cenas(n: Level): Dialog {
   const por = <T,>(a1: T, a2: T, b1: T): T => (n === 'A1' ? a1 : n === 'A2' ? a2 : b1)
 
   const henri_metier: DialogNode = {
+    curriculo: ['fr.can.procurar-trabalho', 'fr.can.falar-do-trabalho'],
     lines: [
       fala({
         A1: ['Joris écrit : « Mon ami aime apprendre. »', 'O Joris escreve: « Meu amigo gosta de aprender. »'],
@@ -52,6 +53,7 @@ function cenas(n: Level): Dialog {
   }
 
   const henri_essai: DialogNode = {
+    curriculo: ['fr.can.classificar-livro'],
     lines: [
       fala({
         A1: ['Premier travail : regarde ce livre.', 'Primeiro trabalho: olhe este livro.'],

@@ -1,0 +1,6 @@
+# Escopo (issue 279) — mundo carregado na base 046708e × HEAD, comparando o JSON de cada cidade sem a chave `curriculo`
+freiburg     idêntica (sem contar `curriculo`)
+strasbourg   idêntica (sem contar `curriculo`)
+kyoto        idêntica (sem contar `curriculo`)
+
+Arquivos freiburg*/kyoto*/provas-elo/interiores/multidao alterados desde 046708e: nenhum (git diff --name-only).

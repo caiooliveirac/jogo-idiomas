@@ -1,0 +1,14 @@
+
+> novo
+> node scripts/novo.mjs teste-revisao --npc mathis --cidade strasbourg --seco
+
+[seco] criaria src/content/strasbourg-teste-revisao.ts e src/core/teste-revisao.test.ts; src/content/strasbourg.ts mudaria 135 caracteres
+
+Falta (só o que pede julgamento):
+1. Spec no vault: specs/teste-revisao.md pelo _modelo.md (aceite = nomes dos testes em src/core/teste-revisao.test.ts).
+2. Morador: morador novo → em npcs de src/content/strasbourg.ts:  { id: 'mathis', who: 'mathis', at: { x: PREENCHER, z: PREENCHER }, node: 'mathis_teste_revisao', done: 'teste:teste-revisao' }
+   morador existente → em capitulos dele:  { node: 'mathis_teste_revisao', if: '<flag>', done: 'teste:teste-revisao' }
+   Se 'mathis' for falante novo, some em speakers.
+3. Trocar cada PREENCHER pelas falas (skill jogo-aprender; palavras: npm run lexico -- --mapa) e alguém lembrar 'teste:teste-revisao' (npm run consequencias).
+4. npm test -- teste-revisao até verde, depois npm run check.
+exit=0

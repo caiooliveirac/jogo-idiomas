@@ -5,7 +5,9 @@ import { curriculoJa } from './ja.ts'
 import { curriculoZh } from './zh.ts'
 import { curriculoAr, curriculoArz } from './arz.ts'
 
-export const CURRICULOS: Record<IdiomaCurriculo, CurriculoIdioma> = { de: curriculoAlem, ja: curriculoJa, zh: curriculoZh, arz: curriculoArz, ar: curriculoAr }
+import { curriculoFr } from './fr.ts'
+
+export const CURRICULOS: Record<IdiomaCurriculo, CurriculoIdioma> = { de: curriculoAlem, ja: curriculoJa, zh: curriculoZh, arz: curriculoArz, ar: curriculoAr, fr: curriculoFr }
 
 export const curriculoDe = (lang: string): CurriculoIdioma | undefined => CURRICULOS[lang as IdiomaCurriculo]
 
@@ -15,4 +17,4 @@ export function itemCurriculo(id: string) {
 }
 
 /** Cidades onde o check já cobra o norte (toda cena declara `curriculo`). Entra aqui quando a cidade inteira estiver marcada. */
-export const NORTE_COBRADO = ['kyoto', 'freiburg', 'xian', 'cairo']
+export const NORTE_COBRADO = ['kyoto', 'freiburg', 'xian', 'cairo', 'strasbourg']
