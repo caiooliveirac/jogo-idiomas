@@ -32,6 +32,7 @@ import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import { ajustarMateriais, ator, casaNaVaga, marco, objeto, usarPreparoGpu, usarRecorte, type Ator } from './modelo.ts'
+import { montarEstacoes } from './estacao.ts'
 import { filaGpu, perfilLeve } from './gpu.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
@@ -55,6 +56,8 @@ function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
 
 export interface View {
   renderer: THREE.WebGLRenderer
+  /** Modelos pintados das estações ainda chegando (true = trocou a casca); o pré-carregador de cena espera estas. */
+  carregamentosEstacoes?: Promise<boolean>[]
   draw(g: Game, dt: number): void
   referenceFrame(): { fraction: number; visible: boolean }
   orbit(dx: number, dy: number): void
@@ -857,13 +860,8 @@ export function createView(
   }
   for (const p of accordionCasePositions(map, city)) streetRoot.add(accordionCase(p.x, p.z))
 
-  for (const st of map.stations ?? []) {
-    const booth = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.4, 1.6), new THREE.MeshStandardMaterial({ color: '#2f5d8a' }))
-    booth.position.set(st.at.x - 1.2, 1.2, st.at.z); booth.castShadow = true; streetRoot.add(booth)
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.2, 2.2), new THREE.MeshStandardMaterial({ color: '#f2f2f2' }))
-    roof.position.set(st.at.x - 1.2, 2.5, st.at.z); streetRoot.add(roof)
-    const sign = textSign(st.label, 2.6, 0.5, '#ffffff', '#2f5d8a'); sign.position.set(st.at.x - 1.2, 2.9, st.at.z); sign.rotation.y = Math.PI * 0.75; streetRoot.add(sign)
-  }
+  // Estações: kit modular + silhueta de cada cidade (render/estacao.ts); `carregamentos` = modelos pintados pendentes.
+  const estacoes = montarEstacoes(map, streetRoot, marco)
 
   // Objetos consultáveis de encomendas gerados puramente a partir de dados.
   for (const prop of orderProps) {
@@ -1051,6 +1049,7 @@ export function createView(
   const semMultidao = typeof location !== 'undefined' && new URLSearchParams(location.search).get('multidao') === '0'
   const view: View = {
     renderer,
+    carregamentosEstacoes: estacoes.carregamentos,
     multidao: () => multidaoCidade?.animados ?? 0,
     moradores: () => npcs.map(n => ({ id: n.def.id, pos: { x: n.mesh.position.x, z: n.mesh.position.z } })),
     acaoHeroi,
