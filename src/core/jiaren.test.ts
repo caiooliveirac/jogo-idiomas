@@ -3,6 +3,7 @@
 // convivência com o fio `meitian` em qualquer ordem, ecos cruzados (flags próprias), persistência em
 // captureMemory + resetCityVisit no meio e no fim (sem reabrir nem duplicar XP), pinyin exato no A1 (sem « em A2/B1),
 // norte do currículo (lacunas falar-da-familia / telefonar / deixar-recado / you-ter ditas pelo jogador) e metas missoes = 2.
+// O fio passa por Sū Jìng → Fāng Lì → Liú Shīfu (moradores sem ficha de conversa livre, que ficam de nó único).
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS } from '../content/curriculo/index.ts'
@@ -18,7 +19,7 @@ import { medir } from './metas.ts'
 import { LEVELS, type Dialog, type Level } from './types.ts'
 
 const NPC = (id: string) => xian.npcs.find(n => n.id === id)!
-const BASE = ['sujing:kuaidi', 'laobai:roujiamo', 'yangayi:piying']
+const BASE = ['sujing:kuaidi', 'fangli:shouji', 'liushifu:chuzuche']
 const MEITIAN_BASE = ['aqiang:dagu', 'laozhou:gulou', 'hejie:yaodian']
 
 const jogo = (level: Level, flags: string[], mem?: SavedState): Game => {
@@ -56,26 +57,26 @@ function percurso(g: Game) {
   certa(g)
   expect(g.state.node).toBeNull()
   expect(g.state.flags).toContain('jiaren:recado')
-  expect(fio(g)?.atual?.objetivo).toMatch(/Lǎo Bái/)
+  expect(fio(g)?.atual?.objetivo).toMatch(/Fāng Lì/)
 
-  chegar(g, NPC('laobai').at)
-  expect(g.state.node).toBe('laobai_jiaren')
-  dizer(g, '四个人')
-  expect(g.state.node).toBe('laobai_jiaren')
+  chegar(g, NPC('fangli').at)
+  expect(g.state.node).toBe('fangli_jiaren')
+  dizer(g, '三个人')
+  expect(g.state.node).toBe('fangli_jiaren')
   expect(falas(g)).toMatch(/你家有几口人/)
   info(g)
   certa(g)
-  expect(g.state.flags).toContain('jiaren:laobai')
-  expect(fio(g)?.atual?.objetivo).toMatch(/Yáng Āyí/)
+  expect(g.state.flags).toContain('jiaren:fangli')
+  expect(fio(g)?.atual?.objetivo).toMatch(/Liú Shīfu/)
 
-  chegar(g, NPC('yangayi').at)
-  expect(g.state.node).toBe('yangayi_jiaren')
-  dizer(g, '老白收到了你的快递')
-  expect(g.state.node).toBe('yangayi_jiaren')
-  expect(falas(g)).toMatch(/你妈妈的快递/)
+  chegar(g, NPC('liushifu').at)
+  expect(g.state.node).toBe('liushifu_jiaren')
+  dizer(g, '这是我的快递')
+  expect(g.state.node).toBe('liushifu_jiaren')
+  expect(falas(g)).toMatch(/这是老白的快递/)
   info(g)
   certa(g)
-  expect(g.state.flags).toContain('jiaren:yangayi')
+  expect(g.state.flags).toContain('jiaren:liushifu')
   expect(fio(g)?.fechado).toBe(true)
 }
 
@@ -85,7 +86,7 @@ describe('missão jiaren: estrutura e norte', () => {
   })
   it('mesmos nós em A1/A2/B1, registrados na cidade (identidade referencial), cada um com saída certa', () => {
     const ids = Object.keys(JIAREN.A1).sort()
-    expect(ids).toEqual(['laobai_jiaren', 'sujing_jiaren', 'yangayi_jiaren'])
+    expect(ids).toEqual(['fangli_jiaren', 'liushifu_jiaren', 'sujing_jiaren'])
     for (const n of LEVELS) {
       expect(Object.keys(JIAREN[n]).sort()).toEqual(ids)
       for (const id of ids) {
@@ -95,20 +96,22 @@ describe('missão jiaren: estrutura e norte', () => {
       }
     }
   })
-  it('os capítulos estão nos moradores existentes, sem mudar node/done/posição dos 10', () => {
+  it('os capítulos estão nos moradores existentes (sem ficha), sem mudar node/done/posição dos 10', () => {
     expect(xian.npcs.map(n => n.id)).toEqual(['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing'])
     const caps: [string, string, string, string][] = [
       ['sujing', 'sujing_jiaren', 'sujing:kuaidi', 'jiaren:recado'],
-      ['laobai', 'laobai_jiaren', 'jiaren:recado', 'jiaren:laobai'],
-      ['yangayi', 'yangayi_jiaren', 'jiaren:laobai', 'jiaren:yangayi'],
+      ['fangli', 'fangli_jiaren', 'jiaren:recado', 'jiaren:fangli'],
+      ['liushifu', 'liushifu_jiaren', 'jiaren:fangli', 'jiaren:liushifu'],
     ]
     for (const [id, node, iff, done] of caps) {
       const m = NPC(id)
       expect(m.capitulos?.some(c => c.node === node && c.if === iff && c.done === done), id).toBe(true)
     }
     expect(NPC('sujing').node).toBe('sujing_kuaidi')
-    expect(NPC('laobai').node).toBe('laobai_roujiamo')
-    expect(NPC('yangayi').node).toBe('yangayi_piying')
+    expect(NPC('fangli').node).toBe('fangli_shouji')
+    expect(NPC('liushifu').node).toBe('liushifu_chuzuche')
+    // os 4 moradores com ficha de conversa livre seguem de nó único (sem capitulos)
+    for (const id of ['laobai', 'laoma', 'xiaoyun', 'yangayi']) expect(NPC(id).capitulos ?? [], id).toEqual([])
   })
   it('norte: conferirNorte limpo e as lacunas do zh passam a ser ditas pelo jogador', () => {
     expect(conferirNorte(xian, CURRICULOS.zh)).toEqual([])
@@ -146,7 +149,7 @@ describe('missão jiaren: estrutura e norte', () => {
 })
 
 describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
-  it('percurso completo: Sū Jìng → Lǎo Bái → Yáng Āyí, caderno evolui e fecha', () => {
+  it('percurso completo: Sū Jìng → Fāng Lì → Liú Shīfu, caderno evolui e fecha', () => {
     const g = jogo(level, BASE)
     expect(fio(g)?.atual?.objetivo).toMatch(/Sū Jìng/)
     percurso(g)
@@ -156,10 +159,10 @@ describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
   it('produção própria de verdade: ao menos uma producoes rende producaoPropria via sayFree', () => {
     const abrir: Record<string, string[]> = {
       sujing_jiaren: ['sujing:kuaidi'],
-      laobai_jiaren: ['laobai:roujiamo', 'jiaren:recado'],
-      yangayi_jiaren: ['yangayi:piying', 'jiaren:laobai'],
+      fangli_jiaren: ['fangli:shouji', 'jiaren:recado'],
+      liushifu_jiaren: ['liushifu:chuzuche', 'jiaren:fangli'],
     }
-    const npcDe: Record<string, string> = { sujing_jiaren: 'sujing', laobai_jiaren: 'laobai', yangayi_jiaren: 'yangayi' }
+    const npcDe: Record<string, string> = { sujing_jiaren: 'sujing', fangli_jiaren: 'fangli', liushifu_jiaren: 'liushifu' }
     for (const id of Object.keys(JIAREN[level])) {
       const c = JIAREN[level][id].choices.find(x => x.ok && !x.info)!
       const livres: string[] = []
@@ -179,7 +182,7 @@ describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
   it('não disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre', () => {
     const g = jogo(level, [])
     expect(objectivePos(g)).toEqual(NPC('xiaoyun').at)
-    for (const id of ['sujing', 'laobai', 'yangayi']) expect(capituloAtual(g.state, NPC(id))?.node).not.toMatch(/jiaren/)
+    for (const id of ['sujing', 'fangli', 'liushifu']) expect(capituloAtual(g.state, NPC(id))?.node).not.toMatch(/jiaren/)
   })
   it('convive com o meitian em qualquer ordem e os ecos cruzados aparecem', () => {
     const ALL = [...BASE, ...MEITIAN_BASE]
@@ -199,12 +202,12 @@ describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
     chegar(h, NPC('hejie').at); certa(h)
     percurso(h)
     expect(lerCaderno(xian.fios!, c => has(h.state, c)).every(f => f.fechado)).toBe(true)
-    // eco: laobai lembra do tambor (meitian:aqiang); yangayi lembra da dor de cabeça (meitian:hejie)
-    const e = jogo(level, ['laobai:roujiamo', 'jiaren:recado', 'meitian:aqiang'])
-    chegar(e, NPC('laobai').at)
+    // eco: fangli lembra do tambor (meitian:aqiang); liushifu lembra da dor de cabeça (meitian:hejie)
+    const e = jogo(level, ['fangli:shouji', 'jiaren:recado', 'meitian:aqiang'])
+    chegar(e, NPC('fangli').at)
     expect(falas(e)).toMatch(/阿强/)
-    const f = jogo(level, ['yangayi:piying', 'jiaren:laobai', 'meitian:hejie'])
-    chegar(f, NPC('yangayi').at)
+    const f = jogo(level, ['liushifu:chuzuche', 'jiaren:fangli', 'meitian:hejie'])
+    chegar(f, NPC('liushifu').at)
     expect(falas(f)).toMatch(/多喝热水/)
   })
   it('persistência no fim: salvar + visita nova não reabre cenas nem duplica XP', () => {
@@ -215,14 +218,14 @@ describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
     captureMemory(mem, g1, true)
     mem = resetCityVisit(loadSavedMemory(serializeSavedMemory(mem), 20_000), 'xian')
     const g2 = jogo(level, [], mem)
-    expect(g2.state.flags).toEqual(expect.arrayContaining(['jiaren:recado', 'jiaren:laobai', 'jiaren:yangayi']))
-    for (const id of ['sujing', 'laobai', 'yangayi']) expect(capituloAtual(g2.state, NPC(id))).toBeNull()
+    expect(g2.state.flags).toEqual(expect.arrayContaining(['jiaren:recado', 'jiaren:fangli', 'jiaren:liushifu']))
+    for (const id of ['sujing', 'fangli', 'liushifu']) expect(capituloAtual(g2.state, NPC(id))).toBeNull()
     chegar(g2, NPC('sujing').at); expect(g2.state.node).toBeNull()
-    chegar(g2, NPC('yangayi').at); expect(g2.state.node).toBeNull()
+    chegar(g2, NPC('liushifu').at); expect(g2.state.node).toBeNull()
     expect(g2.state.hero.xp).toBe(xp)
     expect(fio(g2)?.fechado).toBe(true)
   })
-  it('persistência no meio: o recado guardado leva direto ao Lǎo Bái, sem pedir de novo nem ganhar outro XP', () => {
+  it('persistência no meio: o recado guardado leva direto à Fāng Lì, sem pedir de novo nem ganhar outro XP', () => {
     let mem = loadSavedMemory(null, 10_000)
     const g1 = jogo(level, BASE, mem)
     chegar(g1, NPC('sujing').at)
@@ -233,11 +236,11 @@ describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
     mem = resetCityVisit(loadSavedMemory(serializeSavedMemory(mem), 20_000), 'xian')
     const g2 = jogo(level, [], mem)
     expect(capituloAtual(g2.state, NPC('sujing'))).toBeNull()
-    expect(capituloAtual(g2.state, NPC('laobai'))?.node).toBe('laobai_jiaren')
+    expect(capituloAtual(g2.state, NPC('fangli'))?.node).toBe('fangli_jiaren')
     expect(g2.state.hero.xp).toBe(xp)
-    expect(fio(g2)?.atual?.objetivo).toMatch(/Lǎo Bái/)
-    chegar(g2, NPC('laobai').at)
-    expect(g2.state.node).toBe('laobai_jiaren')
+    expect(fio(g2)?.atual?.objetivo).toMatch(/Fāng Lì/)
+    chegar(g2, NPC('fangli').at)
+    expect(g2.state.node).toBe('fangli_jiaren')
     certa(g2)
     // fecho certo de primeira: prêmio (10) + bônus de primeira tentativa (gainXp 3)
     expect(g2.state.hero.xp).toBe(xp + 13)
@@ -251,8 +254,9 @@ describe('jiaren: pinyin do A1 e ausência de « em A2/B1', () => {
   ]
   const pinyin: Record<string, string> = {
     你好: 'nǐ hǎo', 快递: 'kuàidì', 妈妈: 'māma', 爸爸: 'bàba', 姐姐: 'jiějie', 老白: 'lǎo bái', 苏静: 'sū jìng',
-    请他给我打电话: 'qǐng tā gěi wǒ dǎ diànhuà', 请等一下: 'qǐng děng yíxià', 你家有几口人: 'nǐ jiā yǒu jǐ kǒu rén',
-    没有: 'méiyǒu', 化觉巷: 'huàjuéxiàng', 北院门: 'běiyuànmén', 收到: 'shōudào', 四个人: 'sì gè rén',
+    方丽: 'fāng lì', 刘师傅: 'liú shīfu', 手机: 'shǒujī', 朋友: 'péngyou', 请他给我打电话: 'qǐng tā gěi wǒ dǎ diànhuà',
+    请等一下: 'qǐng děng yíxià', 你家有几口人: 'nǐ jiā yǒu jǐ kǒu rén', 没有: 'méiyǒu', 化觉巷: 'huàjuéxiàng',
+    三个人: 'sān gè rén', 四个人: 'sì gè rén',
   }
   it('A1 traz o pinyin exato entre «» na glosa; A2 e B1 não', () => {
     let conferidas = 0

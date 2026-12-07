@@ -39,7 +39,7 @@ function cenas(n: Level): Dialog {
         A1: ['老白家四个人？真好！', '«Lǎo Bái jiā sì gè rén? Zhēn hǎo!» A família do Lǎo Bái tem quatro pessoas? Que bom!'],
         A2: ['老白家四个人？他姐姐做皮影，真好！', 'A família do Lǎo Bái tem quatro pessoas? A irmã dele faz 皮影, que bom!'],
         B1: ['老白家四个人？他姐姐杨阿姨做皮影，做得真好！', 'A família do Lǎo Bái tem quatro pessoas? A irmã dele, Yáng Āyí, faz 皮影, e faz muito bem!'],
-      }, 'jiaren:laobai'),
+      }, 'jiaren:liushifu'),
     ],
     choices: [
       { // errada: 睡觉 no lugar de 起床 (dorme às sete em vez de levantar); ele reformula com a forma certa
@@ -192,7 +192,7 @@ function cenas(n: Level): Dialog {
         A1: ['老白妈妈给的快递？真好！', '«Lǎo Bái māma gěi de kuàidì? Zhēn hǎo!» A encomenda da mãe do Lǎo Bái? Que bom!'],
         A2: ['老白妈妈给的快递到了？他妈妈真好！', 'A encomenda da mãe do Lǎo Bái chegou? A mãe dele é ótima!'],
         B1: ['老白妈妈给的快递到了？他妈妈最好，什么都想着他们！', 'A encomenda da mãe do Lǎo Bái chegou? A mãe dele é a melhor; pensa em tudo para eles!'],
-      }, 'jiaren:yangayi'),
+      }, 'jiaren:liushifu'),
     ],
     choices: [
       { // errada: pede água em vez de remédio; ela reformula com a forma certa

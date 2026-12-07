@@ -19,7 +19,7 @@ import { LEVELS, type Dialog, type Level } from './types.ts'
 
 const NPC = (id: string) => xian.npcs.find(n => n.id === id)!
 const BASE = ['aqiang:dagu', 'laozhou:gulou', 'hejie:yaodian']
-const JIAREN_BASE = ['sujing:kuaidi', 'laobai:roujiamo', 'yangayi:piying']
+const JIAREN_BASE = ['sujing:kuaidi', 'fangli:shouji', 'liushifu:chuzuche']
 
 const jogo = (level: Level, flags: string[], mem?: SavedState): Game => {
   const g = newGame(xian, xianMapa, level, mem
@@ -189,23 +189,23 @@ describe.each(LEVELS)('fio meitian jogado (%s)', level => {
     const g = jogo(level, ALL)
     percurso(g)
     chegar(g, NPC('sujing').at); expect(g.state.node).toBe('sujing_jiaren'); certa(g)
-    chegar(g, NPC('laobai').at); expect(g.state.node).toBe('laobai_jiaren'); certa(g)
-    chegar(g, NPC('yangayi').at); expect(g.state.node).toBe('yangayi_jiaren'); certa(g)
+    chegar(g, NPC('fangli').at); expect(g.state.node).toBe('fangli_jiaren'); certa(g)
+    chegar(g, NPC('liushifu').at); expect(g.state.node).toBe('liushifu_jiaren'); certa(g)
     const cad = lerCaderno(xian.fios!, c => has(g.state, c))
     expect(cad.find(f => f.id === 'meitian')?.fechado).toBe(true)
     expect(cad.find(f => f.id === 'jiaren')?.fechado).toBe(true)
     // jiaren primeiro, depois meitian
     const h = jogo(level, ALL)
     chegar(h, NPC('sujing').at); certa(h)
-    chegar(h, NPC('laobai').at); certa(h)
-    chegar(h, NPC('yangayi').at); certa(h)
+    chegar(h, NPC('fangli').at); certa(h)
+    chegar(h, NPC('liushifu').at); certa(h)
     percurso(h)
     expect(lerCaderno(xian.fios!, c => has(h.state, c)).every(f => f.fechado)).toBe(true)
-    // eco: aqiang lembra da família do Lǎo Bái (jiaren:laobai); hejie lembra da encomenda (jiaren:yangayi)
-    const e = jogo(level, ['aqiang:dagu', 'jiaren:laobai'])
+    // eco: aqiang lembra da encomenda do Lǎo Bái (jiaren:liushifu); hejie lembra da encomenda (jiaren:liushifu)
+    const e = jogo(level, ['aqiang:dagu', 'jiaren:liushifu'])
     chegar(e, NPC('aqiang').at)
     expect(falas(e)).toMatch(/老白/)
-    const f = jogo(level, ['hejie:yaodian', 'meitian:laozhou', 'jiaren:yangayi'])
+    const f = jogo(level, ['hejie:yaodian', 'meitian:laozhou', 'jiaren:liushifu'])
     chegar(f, NPC('hejie').at)
     expect(falas(f)).toMatch(/快递/)
   })
