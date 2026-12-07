@@ -103,7 +103,7 @@ describe('árabe: normalização do motor (game.ts, conversa/escrita.ts)', () =>
   it('normalizar (conversa livre) tira também espaço e pontuação árabe; outros idiomas intactos', () => {
     expect(normalizar('arz', 'أَهْلًا، إزَّيَّك؟')).toBe('اهلاازيك')
     expect(normalizar('ar', 'مَرْحَبًا!')).toBe('مرحبا')
-    expect(normalizar('de', 'Guten Tag!')).toBe('gutentag')
+    expect(normalizar('de', 'Guten Tag!')).toBe(' guten tag ') // latino compara por palavra inteira (main, normalizarLatino)
   })
   it('matchChoice ignora يا e لو سمحت (vocativo e "por favor")', () => {
     const choices: Choice[] = [

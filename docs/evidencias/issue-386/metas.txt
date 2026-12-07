@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs strasbourg --eixo missoes --minimo 5
+
+Strasbourg · Place de la Cathédrale · missões (fios do caderno): 5 / 5 ✓ bateu, pare aqui
+METAS_EXIT=0
