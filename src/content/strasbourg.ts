@@ -18,6 +18,9 @@ import { ECOS_FENETRES, ENTRADA_THEO_FENETRES, FENETRES, FIO_FENETRES, SPOT_FENE
 import { ECOS_HORLOGE, ENTRADA_THEO_HORLOGE, FIO_HORLOGE, HORLOGE, SPOT_HORLOGE, VOLTAM_HORLOGE } from './strasbourg-horloge.ts'
 import { CURRICULO_MATHIS, ECOS_MATHIS, WINSTUB } from './strasbourg-winstub.ts'
 import { ECOS_FOURNEE, FIO_FOURNEE, FOURNEE, VOLTAM_FOURNEE } from './strasbourg-fournee.ts'
+import { CURRICULO_ODILE, ODILE } from './strasbourg-odile.ts'
+import { CURRICULO_COLETTE, COLETTE } from './strasbourg-colette.ts'
+import { CURRICULO_ETIENNE, ETIENNE } from './strasbourg-etienne.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -824,6 +827,15 @@ const comFioFournee = (n: Level, d: Dialog): Dialog => ({
   henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_FOURNEE[n].henri] },
 })
 
+/**
+ * Três moradores de bairro novos (issue #505): Odile (farmacêutica, rua leste), Colette (feirante, rua do chevet) e
+ * Étienne (estudante, descida do Quai de l’Ill). Todos `opcional`: conversam ao chegar perto, mas não roubam a seta nem
+ * a dica do enredo (Roux → Estojo → Gare). Só acrescenta os nós novos; não edita nenhuma linha antiga (a última linha
+ * da Roux continua sendo o eco do Mathis). As consequências vivem dentro dos próprios nós novos: cada um lembra uma
+ * flag existente de Strasbourg e uma flag dos outros dois (ciclo Odile → Colette → Étienne → Odile).
+ */
+const comMoradores7 = (n: Level, d: Dialog): Dialog => ({ ...d, ...ODILE[n], ...COLETTE[n], ...ETIENNE[n] })
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -905,6 +917,11 @@ export const strasbourg: CityContent = {
     { node: 'bastien_touriste', if: ['bastien:frontiere', '!periodo:noite'], done: 'bastien:guide', outroDia: true },
     { node: 'bastien_dia', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:dia', diario: true },
   ] },
+  // Moradores de bairro (#505): três corpos distintos do acervo, todos `opcional` (conversam ao chegar perto, mas a
+  // seta e a dica do enredo seguem Roux → Estojo → Gare). Posições 6, 7 e 8; os seis anteriores ficam intactos.
+  { id: 'odile', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
+  { id: 'colette', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
+  { id: 'etienne', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
   ],
   spots: [
     {
@@ -945,8 +962,8 @@ export const strasbourg: CityContent = {
     SPOT_FENETRES,
     SPOT_HORLOGE,
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista', mathis: 'Mathis' },
-  memoria: ['fournee:', 'horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'mathis:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista', mathis: 'Mathis', odile: 'Odile', colette: 'Colette', etienne: 'Étienne' },
+  memoria: ['fournee:', 'horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'mathis:', 'odile:', 'colette:', 'etienne:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -965,7 +982,7 @@ export const strasbourg: CityContent = {
     FIO_HORLOGE,
     FIO_FOURNEE,
   ],
-  dialog: { A1: comOpcoesExtras(comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 })))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 })))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 })))), 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comMoradores7('A1', comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 }))))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMoradores7('A2', comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 }))))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMoradores7('B1', comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 }))))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -1036,6 +1053,11 @@ export const strasbourg: CityContent = {
     { de: 'le musicien', pt: 'o músico', re: '\\bmusiciens?\\b' },
     { de: 'midi et demi', pt: 'meio-dia e meia', re: '\\bmidi et demi\\b' },
     { de: 'le kougelhopf', pt: 'o kougelhopf (bolo da Alsácia)', re: '\\b[Kk]ougelhopfs?\\b' },
+    // #505: palavras novas dos três moradores (≥ 3 aparições por nível; (?![a-zà-ÿ]) no fim, não \\b após acento).
+    { de: 'le médicament', pt: 'o medicamento', re: '\\bmédicaments?(?![a-zà-ÿ])' },
+    { de: 'la pharmacie', pt: 'a farmácia', re: '\\bpharmacies?(?![a-zà-ÿ])' },
+    { de: 'la pomme', pt: 'a maçã', re: '\\bpommes?(?![a-zà-ÿ])' },
+    { de: 'le kilo', pt: 'o quilo', re: '\\bkilos?(?![a-zà-ÿ])' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
 }
