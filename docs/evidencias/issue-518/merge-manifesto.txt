@@ -584,3 +584,13 @@ $ npm run curriculo -- --checar
 
 matriz do currículo em dia
 exit 0 → matriz em dia, sem necessidade de regenerar
+
+== idempotência: 2ª execução de node scripts/vozes.mjs (após commit) ==
+a095ec5a2a462d71f03f3516eed646e3aa4a6ef6e37aa06c9b9c73c326c49386  public/voz/manifest.json
+clipes 6343 · faltam 6337 · caracteres a gerar 276684 {"lena":2923,"hug":12897,"joris":8841,"yilmaz":6131,"meier":6850,"hoffmann":6218,"mia":3642,"sommer":8731,"lenz":5637,"seidel":7936,"vogt":4800,"nico":7462,"selin":4285,"gast":204,"ana":1185,"haruto":2506,"kind":7711,"schild":4727,"passant":5328,"mosaik":540,"hanna":3165,"opa":2203,"klara":2168,"lukas":2489,"weber":3036,"roux":26206,"theo":26655,"henri":23119,"lucie":11547,"bastien":10022,"plaque":4752,"touriste":383,"mathis":6403,"odile":1702,"colette":1579,"etienne":1585,"marguerite":2295,"camille":1819,"tanaka":670,"mei":146,"sakura":1023,"yuki":1374,"fumiko":1253,"daiki":1559,"kazuo":1265,"kosei":1391,"keiji":102,"ren":1392,"memo":112,"risuto":32,"aoi":1440,"sora":2124,"sota":1358,"naoko":700,"sato":836,"sato_placa":2,"kenji":1513,"yamada":1246,"mika":1245,"sayyid":674,"hasan":728,"salma":1298,"nadia":1107,"karim":1044,"tarek":1413,"xiaoyun":538,"laoma":437,"laobai":595,"yangayi":421,"laozhou":1369,"hejie":1398,"liushifu":1236,"aqiang":1258,"fangli":1298,"sujing":1405}
+a095ec5a2a462d71f03f3516eed646e3aa4a6ef6e37aa06c9b9c73c326c49386  public/voz/manifest.json
+$ git diff -- public/voz/manifest.json
+(vazio = ✓ idempotente)
+$ git status --porcelain
+ M docs/evidencias/issue-518/merge-manifesto.txt
+(vazio = ✓)
