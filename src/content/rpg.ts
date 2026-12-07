@@ -35,7 +35,7 @@ export const rpg: RpgCatalog = {
     { id: 'wanderbuch-dedicace-henri', name: 'Dédicace · Bouquiniste Henri', pt: 'dedicatória do Henri no caderno: primeiro trabalho de aprendiz', kind: 'lembranca' },
     { id: 'wanderbuch-tampon-roux', name: 'Tampon · Boulangerie Roux', pt: 'carimbo da padaria Roux no caderno', kind: 'lembranca' },
     { id: 'partition-ponts', name: 'Partition · Danse des Ponts Couverts', pt: 'partitura do Théo com o verso dos telhados de madeira', kind: 'lembranca' },
-    { id: 'baguette-henri', name: 'Baguette bien cuite', pt: 'baguete bem assada que a Madame Roux separa para o Henri', kind: 'bilhete' },
+    { id: 'baguette-henri', name: 'Baguette bien cuite', pt: 'baguete bem assada que a Madame Roux separa para o Henri', kind: 'comida' },
     { id: 'gravure-cathedrale', name: 'Gravure · Cathédrale', pt: 'gravura antiga da Cathédrale com a sua única flecha', kind: 'lembranca' },
     { id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca' },
     { id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca' },
