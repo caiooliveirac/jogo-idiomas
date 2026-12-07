@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FICHAS_KYOTO, PERCURSO_JA } from '../../content/conversa/kyoto.ts'
+import { curriculoDe } from '../../content/curriculo/index.ts'
 import { normalizarJa, romajiParaKana } from './escrita.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, boatosDentroDoMundo, lembrancasPertinentes, memoriaVazia, observarTurno, registroVazio, repertorio, unidadeAtual, validarAcao, dispensarPorNivel, aplicarMemoria } from './motor.ts'
@@ -8,7 +9,7 @@ import { lerResposta } from './resposta.ts'
 import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
 
-const ITENS = PERCURSO_JA.itens
+const ITENS = curriculoDe('ja')!.itens
 const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'そうですか。', rom: 'Sō desu ka.', pt: 'É mesmo?' }], sentido: '', entendeu: true, reformulacao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'ferramentas', acao: 'nenhuma', item: '', ...over })
 const ped = (turno: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({ turno, cidade: 'kyoto', npc: 'haruto', entrada, nivel: 'A1', hora: 10, tJogo: Date.UTC(2026, 11, 7, 10), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [], ...over })
 const deps = (modelo: Modelo, agora = 1_800_000_000_000) => ({ fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS, agora, modelo })
@@ -20,8 +21,8 @@ describe('escrita: o jogador pode escrever em kana, romaji ou português', () =>
     expect(romajiParaKana('kitte')).toBe('きって')
   })
   it('acha os mesmos itens em escrita nativa e em romaji', () => {
-    expect(acharItens('ja', ITENS, 'これは何ですか？')).toEqual(expect.arrayContaining(['ja.lex.これ', 'ja.gram.nan-desu-ka']))
-    expect(acharItens('ja', ITENS, 'kore wa nan desu ka?')).toEqual(expect.arrayContaining(['ja.lex.これ', 'ja.gram.nan-desu-ka']))
+    expect(acharItens('ja', ITENS, 'これは何ですか？')).toEqual(expect.arrayContaining(['ja.lex.これ', 'ja.gram.wa-nan-desu-ka']))
+    expect(acharItens('ja', ITENS, 'kore wa nan desu ka?')).toEqual(expect.arrayContaining(['ja.lex.これ', 'ja.gram.wa-nan-desu-ka']))
     expect(acharItens('ja', ITENS, 'o que é isso?')).toEqual([])
   })
 })
@@ -35,7 +36,7 @@ describe('evidência: exposição, resposta assistida e recuperação autônoma 
     const eco = observarTurno(reg, { ...base, entrada: 'かんな！', falasAnteriores: [{ orig: 'これはかんなです。', rom: '', pt: '' }], sugestoesMostradas: [] })
     expect(eco.find(e => e.item === 'ja.lex.かんな')).toMatchObject({ modo: 'assistida', apoios: ['eco'] })
     const so = observarTurno(reg, { ...base, entrada: 'kore wa nan desu ka', falasAnteriores: [], sugestoesMostradas: [] })
-    expect(so.find(e => e.item === 'ja.gram.nan-desu-ka')).toMatchObject({ modo: 'autonoma', nivel: 'recuperado', iniciativa: 'jogador' })
+    expect(so.find(e => e.item === 'ja.gram.wa-nan-desu-ka')).toMatchObject({ modo: 'autonoma', nivel: 'recuperado', iniciativa: 'jogador' })
   })
   it('recuperado de novo com outro morador vira reutilizado', () => {
     const reg = registroVazio()
@@ -64,7 +65,7 @@ describe('repertório e percurso', () => {
   it('perfil A1 novo começa no primeiro encontro; quem já usou os alvos segue; A2 começa no A2', () => {
     const reg = registroVazio()
     expect(unidadeAtual(PERCURSO_JA, reg, 'A1')?.id).toBe('ja-a1-01')
-    for (const id of ['ja.lex.こんにちは', 'ja.lex.ありがとうございます']) reg.evidencias.push({ item: id, nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1, onde: '', modo: 'autonoma', npc: 'haruto', trecho: '', conversa: '' })
+    for (const id of ['ja.lex.こんにちは', 'ja.can.agradecer-e-desculpar']) reg.evidencias.push({ item: id, nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1, onde: '', modo: 'autonoma', npc: 'haruto', trecho: '', conversa: '' })
     expect(unidadeAtual(PERCURSO_JA, reg, 'A1')?.id).toBe('ja-a1-02')
     const a2 = registroVazio()
     dispensarPorNivel(PERCURSO_JA, a2, 'A2')
@@ -145,8 +146,8 @@ describe('turno no servidor', () => {
     expect(r1.resposta.fala.length).toBeGreaterThan(0)
     const oferta = resp({ acao: 'oferecer_item', item: 'dango' })
     expect(validarAcao(FICHAS_KYOTO.tanaka, oferta, [], 1000)).toBeNull()
-    expect(validarAcao(FICHAS_KYOTO.tanaka, oferta, ['ja.gram.wo-kudasai'], 1000)).toMatchObject({ item: 'dango' })
-    expect(validarAcao(FICHAS_KYOTO.tanaka, oferta, ['ja.gram.wo-kudasai'], 10)).toBeNull()
+    expect(validarAcao(FICHAS_KYOTO.tanaka, oferta, ['ja.can.pedir-comida'], 1000)).toMatchObject({ item: 'dango' })
+    expect(validarAcao(FICHAS_KYOTO.tanaka, oferta, ['ja.can.pedir-comida'], 10)).toBeNull()
   })
   it('a segunda visita não é primeiro encontro e traz as lembranças', async () => {
     const p = partidaVazia()
@@ -162,5 +163,18 @@ describe('turno no servidor', () => {
   it('modo local: "como se diz" e objeto à vista ensinam a palavra', () => {
     const r = respostaLocal({ ficha: FICHAS_KYOTO.haruto, memoria: memoriaVazia(), entrada: 'o que é a plaina?', turno: 0, sugestoes: [], itens: ITENS })
     expect(r.ensino[0]?.orig).toContain('かんな')
+  })
+})
+
+describe('currículo oficial: unidades e vendas só citam ids que existem', () => {
+  it('alvos, requisitos, can e exige estão no currículo de japonês', () => {
+    const ids = new Set(ITENS.map(i => i.id))
+    const citados = [...PERCURSO_JA.unidades.flatMap(u => [...u.alvos, ...u.requer, ...u.can]), ...Object.values(FICHAS_KYOTO).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
+    expect(citados.filter(id => !ids.has(id))).toEqual([])
+  })
+  it('partícula solta não vira evidência; pedido de dango em romaji casa', () => {
+    expect(acharItens('ja', ITENS, 'の')).toEqual([])
+    expect(acharItens('ja', ITENS, 'dango wo kudasai')).toEqual(expect.arrayContaining(['ja.lex.だんご', 'ja.can.pedir-comida']))
+    expect(acharItens('ja', ITENS, 'だんごをください')).toEqual(expect.arrayContaining(['ja.can.pedir-comida']))
   })
 })

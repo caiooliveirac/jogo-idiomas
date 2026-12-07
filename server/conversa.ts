@@ -3,7 +3,8 @@
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
-import { MUNDO } from '../src/content/conversa/index.ts'
+import { FICHAS, PERCURSOS } from '../src/content/conversa/index.ts'
+import { CURRICULOS } from '../src/content/curriculo/index.ts'
 import { REGRAS_VERSAO } from '../src/core/conversa/prompt.ts'
 import { PRECO_HAIKU_55 } from '../src/core/conversa/resposta.ts'
 import { criarApp } from './app.ts'
@@ -35,7 +36,7 @@ const registrar = (linha: Record<string, unknown>) => {
 
 const app = criarApp({
   armazem: criarArmazem(DADOS),
-  mundo: MUNDO,
+  mundo: { fichas: FICHAS, percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
   agora: Date.now,
   info: { modelo, raciocinio, regras: REGRAS_VERSAO, apiConfigurada: Boolean(env.ANTHROPIC_API_KEY) },
   modelo: env.ANTHROPIC_API_KEY ? criarModelo({

@@ -5,15 +5,15 @@ Cobertura mede o **texto do jogo** (falas, respostas, produções aceitas, lexic
 A cobertura por forma escrita é indício, não prova: confirma que a expressão aparece, não que a cena ensine o objetivo inteiro. `≈` = casou só por partícula ou kanji solto.
 `*` = associação ao exame feita por nós (o exame não lista o item). "sem forma" = item que o texto não mede (escrever à mão, ler placa real, escuta sem legenda): vai para a preparação fora do chat.
 
-## ja · versão ja-2026.12.1 · cidade: kyoto
+## ja · versão ja-2026.12.2 · cidade: kyoto
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `irodori-a1` | 177 | 29 | 17 | 105 | 26 |
+| `irodori-a1` | 178 | 29 | 17 | 106 | 26 |
 | `irodori-a2-1` | 148 | 9 | 3 | 97 | 39 |
 | `jlpt-n5` | 2 | 0 | 0 | 0 | 2 |
 | `jlpt-2026-2` | 2 | 0 | 0 | 0 | 2 |
-| `jogo-kyoto` | 8 | 2 | 6 | 0 | 0 |
+| `jogo-kyoto` | 13 | 4 | 6 | 3 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -362,6 +362,12 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.だんご` bolinho de arroz | A1 | jogo-kyoto · tanaka_oi | — | kyoto/lexicon, kyoto/tanaka_oi, kyoto/tanaka_pago | ouve e diz |
 | `ja.lex.大工` carpinteiro | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | só ouve |
 | `ja.lex.ドイツ語` alemão (língua) | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | só ouve |
+| `ja.lex.これ` isto | A1 | irodori-a1 · Lesson 16 · gramática 1 | — | — | falta |
+| `ja.lex.かんな` plaina | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | — | falta |
+| `ja.lex.ひのき` cipreste japonês | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | — | falta |
+| `ja.lex.すごい` incrível | A1 | jogo-kyoto · conversa livre · reações | — | kyoto/haruto_oficina | ouve e diz |
+| `ja.lex.きれい` bonito, limpo | A1 | jogo-kyoto · conversa livre · reações | — | kyoto/haruto_oficina | ouve e diz |
+| `ja.lex.おいしい` gostoso | A1 | jogo-kyoto · conversa livre · casa de chá da Tanaka | — | — | falta |
 
 ## zh · versão zh-2026.12.1 · cidade: nenhuma ainda (planejada: xian)
 

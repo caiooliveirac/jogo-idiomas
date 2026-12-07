@@ -81,7 +81,8 @@ export interface Unidade {
   fontes: { fonte: string; secao: string }[]
 }
 
-export interface Percurso { lang: string; unidades: Unidade[]; itens: ItemCurriculo[] }
+/** Unidades de um idioma; os itens vêm do currículo (`curriculoDe(lang).itens`). */
+export interface Percurso { lang: string; unidades: Unidade[] }
 
 /** O que o jogo sabe do repertório real do jogador, para o morador falar na medida. */
 export type Estagio = 'recem-chegado' | 'primeiros-passos' | 'conversando' | 'a1-solto' | 'a2'

@@ -2,7 +2,9 @@
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, describe, expect, it } from 'vitest'
-import { MUNDO } from '../src/content/conversa/index.ts'
+import { FICHAS, PERCURSOS } from '../src/content/conversa/index.ts'
+import { CURRICULOS } from '../src/content/curriculo/index.ts'
+const MUNDO = { fichas: FICHAS, percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) }
 import { criarApp } from './app.ts'
 import { criarArmazem } from './armazem.ts'
 

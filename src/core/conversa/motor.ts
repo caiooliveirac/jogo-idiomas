@@ -26,22 +26,38 @@ export function normalizarRegistro(raw: unknown): RegistroAprendizado {
   return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])] }
 }
 
-/** Formas comparáveis de um item (nativo + romanização), as curtas demais ficam só na escrita nativa. */
-function formasDe(lang: string, it: ItemCurriculo): { nativas: string[]; rom: string[] } {
-  const nativas = (it.formas ?? []).map(f => normalizar(lang, f)).filter(Boolean)
-  const rom = (it.romanizacao ?? []).map(f => normalizar(lang, f)).filter(f => f.length >= 2)
+/** Partes comparáveis de cada forma: "わたしは〜です" vira ["わたしは", "です"] (todas precisam aparecer). */
+function partes(lang: string, f: string): string[] {
+  return f.split(/[〜~…]+/).map(x => normalizar(lang, x)).filter(Boolean)
+}
+
+/** Latim comparável por palavra: "Kore wa nan desu ka?" → "kore wa nan desu ka". */
+const latim = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim()
+
+/** Formas comparáveis de um item. Partícula solta (の, に, は) não conta: casaria com qualquer frase. Gramática
+ *  pede ≥ 3 caracteres (から, です ficam de fora); palavra de uma letra (木) só casa na escrita nativa.
+ *  Romanização casa por palavra inteira (sem isso, "o que é" vira う+え e acha 上). Escrita (kanji) só na nativa. */
+function formasDe(lang: string, it: ItemCurriculo): { nativas: string[][]; rom: string[][] } {
+  const min = it.tipo === 'gram' ? 3 : 2
+  const ok = (ps: string[]) => ps.length > 0 && ps.reduce((n, p) => n + p.length, 0) >= min
+  const nativas = (it.formas ?? []).map(f => partes(lang, f)).filter(ok)
+  const rom = it.tipo === 'esc' ? [] : (it.romanizacao ?? []).map(f => f.split(/[〜~…]+/).map(latim).filter(Boolean)).filter(ok)
   return { nativas, rom }
 }
 
-/** Ids dos itens que ocorrem no texto. Item de uma letra (木) só casa na escrita nativa. */
+/** Ids dos itens que ocorrem no texto. */
 export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto: string): string[] {
   const t = normalizar(lang, texto)
   if (!t) return []
+  const lat = ` ${latim(texto)} `
+  const latJunto = lat.replace(/ /g, '')
+  const casaLatim = (p: string) => lat.includes(` ${p} `) || (p.replace(/ /g, '').length >= 6 && latJunto.includes(p.replace(/ /g, '')))
   const achados: string[] = []
   for (const it of itens) {
     if (it.obsoleto || !(it.formas?.length || it.romanizacao?.length)) continue
     const { nativas, rom } = formasDe(lang, it)
-    const casou = nativas.some(f => f.length >= 2 ? t.includes(f) : texto.includes(it.formas![0])) || rom.some(f => t.includes(f))
+    const curta = it.tipo === 'lex' && it.formas?.length === 1 && it.formas[0].length === 1 && texto.includes(it.formas[0])
+    const casou = curta || nativas.some(ps => ps.every(p => t.includes(p))) || rom.some(ps => ps.every(casaLatim))
     if (casou) achados.push(it.id)
   }
   return achados

@@ -36,7 +36,8 @@ import { createMinimap } from './ui/minimapa.ts'
 import { createPainel } from './ui/painel.ts'
 import './ui/painel.css'
 import './ui/conversa-livre.css'
-import { FICHAS, ITENS, PERCURSOS } from './content/conversa/index.ts'
+import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
+import { curriculoDe } from './content/curriculo/index.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
 import { aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
@@ -496,7 +497,7 @@ const minimap = createMinimap(
 const fichasDaCidade = FICHAS[cityId]
 const langConversa = fichasDaCidade ? Object.values(fichasDaCidade)[0].lang : ''
 const conversa = fichasDaCidade && !bot ? criarConversaLivre({
-  fichas: fichasDaCidade, percurso: PERCURSOS[langConversa], itens: ITENS[langConversa],
+  fichas: fichasDaCidade, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
   nivel: () => ref.current?.state.level ?? 'A1',
   hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
   tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
@@ -506,7 +507,7 @@ const conversa = fichasDaCidade && !bot ? criarConversaLivre({
   aoResultado: (r, ficha) => {
     const g = ref.current
     if (!g) return
-    aplicarEvidencias(g, r.evidencias, ITENS[ficha.lang], Date.now())
+    aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
     aplicarVenda(g, r, ficha.nome)
     saveState(g)
   },
