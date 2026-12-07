@@ -24,7 +24,7 @@ export const cairo: CityContent = {
   npcs: [
     // Ordem = ordem do robô: o Ḥasan apresenta; o Sayyid fecha o dia com o chá da ahwa (effect 'fim').
     { id: 'hasan', curriculo: ['arz.can.dar-numeros', 'arz.can.falar-do-trabalho', 'arz.can.perguntar-onde-fica'], who: 'hasan', at: { x: 2, z: 13 }, node: 'hasan_minen', done: 'hasan:minen', color: '#3f5a6a', modelo: 'fig_estudante' },
-    { id: 'sayyid', curriculo: ['arz.can.pedir-comida', 'arz.can.perguntar-preco', 'arz.can.oferecer-e-aceitar'], who: 'sayyid', at: { x: -3, z: 3.5 }, node: 'sayyid_ahwa', done: 'sayyid:ahwa', color: '#5a4a3a', apron: '#efe6d6', modelo: 'fig_trabalhador' },
+    { id: 'sayyid', curriculo: ['arz.can.pedir-comida', 'arz.can.perguntar-preco', 'arz.can.oferecer-e-aceitar'], who: 'sayyid', at: { x: -3.4, z: 7.4 }, node: 'sayyid_ahwa', done: 'sayyid:ahwa', color: '#5a4a3a', apron: '#efe6d6', modelo: 'fig_trabalhador' },
   ],
   speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan' },
   memoria: ['hasan:', 'sayyid:', ],

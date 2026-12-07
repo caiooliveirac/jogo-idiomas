@@ -21,7 +21,15 @@
   },
   "semFrequencia": { "arz": "O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado." },
   "nomes": {
-    "arz": [],
+    "arz": [
+      "حسن",
+      "سيد",
+      "قلاوون",
+      "كتخدا",
+      "المعز",
+      "القاهرة",
+      "مصر"
+    ],
     "de": [
       "Bächle",
       "Kaufhaus",

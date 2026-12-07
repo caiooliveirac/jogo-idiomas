@@ -16,9 +16,9 @@ function cenas(n: Level): Dialog {
     curriculo: ['arz.can.apresentar-se', 'arz.gram.pronomes', 'arz.gram.nisba', 'arz.can.cumprimentar'],
     lines: [
       diz('hasan', {
-        A1: ['السلام عليكم! أنا حسن. أنا مصري.', '«Issalāmu ʿalēku! Ana Ḥasan. Ana maṣri.» Olá! Eu sou o Ḥasan. Sou egípcio.'],
-        A2: ['السلام عليكم! أنا حسن، أنا مصري من القاهرة.', 'Olá! Eu sou o Ḥasan, sou egípcio, do Cairo.'],
-        B1: ['السلام عليكم! أنا حسن، مصري، من هنا من القاهرة.', 'Olá! Eu sou o Ḥasan, egípcio, daqui mesmo do Cairo.'],
+        A1: ['السلام عليكم! إزيك؟ أنا حسن. أنا مصري.', '«Issalāmu ʿalēku! Izzayyak? Ana Ḥasan. Ana maṣri.» Olá! Tudo bem? Eu sou o Ḥasan. Sou egípcio.'],
+        A2: ['السلام عليكم! إزيك؟ أنا حسن، أنا مصري من القاهرة.', 'Olá! Tudo bem? Eu sou o Ḥasan, sou egípcio, do Cairo.'],
+        B1: ['السلام عليكم! إزيك؟ أنا حسن، مصري، من هنا من القاهرة.', 'Olá! Tudo bem? Eu sou o Ḥasan, egípcio, daqui mesmo do Cairo.'],
       }),
       diz('hasan', {
         A1: ['وإنت؟ إنت منين؟', '«W inta? Inta minēn?» E você? De onde você é?'],

@@ -84,7 +84,7 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       { // certa: grava a flag que o Ḥasan lembra no reencontro (npm run consequencias)
-        de: 'شكرا يا عم سيد!', pt: 'Obrigado, tio Sayyid!', ok: true, producoes: ['شكرا', 'شكرا يا عم سيد', 'متشكر'],
+        de: 'شكرا يا عم سيد!', pt: 'Obrigado, tio Sayyid!', ok: true, producoes: ['شكرا', 'شكرا يا عم سيد', 'متشكر', 'شكرا، جميل'],
         cost: 150, reward: { item: 'shai', xp: 10, friend: 'ʿAmm Sayyid' },
         set: ['sayyid:ahwa'], effect: 'fim',
       },
