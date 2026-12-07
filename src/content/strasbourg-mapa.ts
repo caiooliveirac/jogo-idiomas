@@ -92,5 +92,11 @@ export const strasbourgMapa: MapData = {
   },
   // ruas nomeadas (core/ruas.ts): a Rue Mercière sai da boca na Rua do Cais (diante da Boulangerie Roux), sobe entre o
   // casario (fachadas em x = ±4, 1 m de folga) e para na Place de la Cathédrale, 8 m antes da fachada (#397).
-  ruas: [{ nome: 'Rue Mercière', de: { x: 0, z: 5 }, ate: { x: 0, z: -23 }, largura: 6 }],
+  // Lote 2 (#432): a Rue du Vieux-Marché-aux-Poissons (real: corre junto ao Ill e recebe a ponta sul da Rue Mercière)
+  // é a Rua do Cais: eixo z = 8,5, x −17 → 34, 4 m (z 6,5–10,5). Vem da Gare (a leste da árvore), passa diante da
+  // Boulangerie Roux (porta a 3,1 m) e cruza a boca da Rue Mercière (1,5 m antes dela); 2,5 m das duas fileiras.
+  ruas: [
+    { nome: 'Rue Mercière', de: { x: 0, z: 5 }, ate: { x: 0, z: -23 }, largura: 6 },
+    { nome: 'Rue du Vieux-Marché-aux-Poissons', de: { x: -17, z: 8.5 }, ate: { x: 34, z: 8.5 }, largura: 4 },
+  ],
 }

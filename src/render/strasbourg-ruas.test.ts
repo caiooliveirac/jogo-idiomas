@@ -1,4 +1,4 @@
-// Strasbourg · Rue Mercière no render (#397): calçamento + guias de montarRuas e o grupo sob streetRoot do
+// Strasbourg · Rue Mercière (#397) e Rue du Vieux-Marché-aux-Poissons (#432) no render: calçamento + guias de montarRuas e o grupo sob streetRoot do
 // createView real (WebGL, ambiente e GLTF substituídos por dublês, como em scene-interiores.test.ts). Sem navegador.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
@@ -50,7 +50,7 @@ vi.mock('./modelo.ts', () => ({
 
 afterEach(() => { vi.unstubAllGlobals(); loads.scene = null })
 
-const rua = strasbourgMapa.ruas![0]
+const ruas = strasbourgMapa.ruas!
 const malhas = (o: THREE.Object3D, nome: string) => {
   const r: THREE.Mesh[] = []
   o.traverse(c => { if ((c as THREE.Mesh).isMesh && c.name === nome) r.push(c as THREE.Mesh) })
@@ -62,44 +62,58 @@ const vertices = (malha: THREE.Mesh) => {
   return Array.from({ length: pos.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(malha.matrixWorld))
 }
 
-describe('Strasbourg · montarRuas (Rue Mercière)', () => {
-  it('grupo "ruas" com rua:rue-merciere; a faixa ocupa exatamente cantosRua em y = RUA_Y', () => {
+describe('Strasbourg · montarRuas (Rue Mercière + Rue du Vieux-Marché-aux-Poissons)', () => {
+  it('grupo "ruas" com as 2 ruas; cada faixa ocupa exatamente cantosRua em y = RUA_Y', () => {
     const pai = new THREE.Group()
     const g = montarRuas(strasbourgMapa, pai)!
     expect(g.name).toBe('ruas')
     expect(g.parent).toBe(pai)
-    expect(g.children.map(o => o.name)).toEqual(['rua:rue-merciere'])
-    expect(g.children[0].userData).toEqual({ nome: 'Rue Mercière', comprimento: 28, largura: 6 })
-    const [faixa] = malhas(g, 'rua-calcamento')
-    expect(faixa.receiveShadow).toBe(true)
-    const mundo = vertices(faixa)
-    expect(mundo).toHaveLength(4)
+    expect(g.children.map(o => o.name)).toEqual(['rua:rue-merciere', 'rua:rue-du-vieux-marche-aux-poissons'])
+    expect(g.children.map(o => o.userData)).toEqual([
+      { nome: 'Rue Mercière', comprimento: 28, largura: 6 },
+      { nome: 'Rue du Vieux-Marché-aux-Poissons', comprimento: 51, largura: 4 },
+    ])
+    expect(malhas(g, 'rua-calcamento')).toHaveLength(2)
     const ordena = (vs: { x: number; z: number }[]) => vs.map(v => ({ x: +v.x.toFixed(6), z: +v.z.toFixed(6) })).sort((a, b) => a.x - b.x || a.z - b.z)
-    const cantos = ordena(cantosRua(rua)), vs = ordena(mundo)
-    vs.forEach((v, i) => { expect(v.x).toBeCloseTo(cantos[i].x, 6); expect(v.z).toBeCloseTo(cantos[i].z, 6) })
-    for (const v of mundo) expect(v.y).toBeCloseTo(RUA_Y, 6)
+    g.children.forEach((filho, i) => {
+      const [faixa, ...sobra] = malhas(filho, 'rua-calcamento')
+      expect(sobra).toHaveLength(0)
+      expect(faixa.receiveShadow).toBe(true)
+      const mundo = vertices(faixa)
+      expect(mundo).toHaveLength(4)
+      const cantos = ordena(cantosRua(ruas[i])), vs = ordena(mundo)
+      vs.forEach((v, j) => { expect(v.x).toBeCloseTo(cantos[j].x, 6); expect(v.z).toBeCloseTo(cantos[j].z, 6) })
+      for (const v of mundo) expect(v.y).toBeCloseTo(RUA_Y, 6)
+    })
   })
 
-  it('2 guias baixas dentro dos 6 m de largura, ao longo dos 28 m, recebendo sombra', () => {
+  it('4 guias baixas (2 por rua), dentro da largura e do comprimento de cada faixa, recebendo sombra', () => {
     const g = montarRuas(strasbourgMapa, new THREE.Group())!
-    const guias = malhas(g, 'rua-guia')
-    expect(guias).toHaveLength(2)
-    const geo = geometriaRua(rua)
-    const lados = new Set<number>()
-    for (const guia of guias) {
-      expect(guia.receiveShadow).toBe(true)
-      for (const v of vertices(guia)) {
-        expect(Math.abs(v.x)).toBeLessThanOrEqual(rua.largura / 2 + 1e-6)
-        expect(Math.abs(v.x)).toBeGreaterThanOrEqual(rua.largura / 2 - GUIA.largura - 1e-6)
-        expect(v.z).toBeGreaterThanOrEqual(rua.ate.z - 1e-6)
-        expect(v.z).toBeLessThanOrEqual(rua.de.z + 1e-6)
-        expect(v.y).toBeGreaterThanOrEqual(-1e-6)
-        expect(v.y).toBeLessThanOrEqual(GUIA.altura + 1e-6)
-        lados.add(Math.sign(v.x))
+    expect(malhas(g, 'rua-guia')).toHaveLength(4)
+    g.children.forEach((filho, i) => {
+      const rua = ruas[i], geo = geometriaRua(rua)
+      const guias = malhas(filho, 'rua-guia')
+      expect(guias).toHaveLength(2)
+      const lados = new Set<number>()
+      for (const guia of guias) {
+        expect(guia.receiveShadow).toBe(true)
+        for (const v of vertices(guia)) {
+          // coordenadas locais da faixa: u ao longo do eixo (0..comprimento), n transversal (±largura/2)
+          const dx = v.x - rua.de.x, dz = v.z - rua.de.z
+          const u = dx * geo.ux + dz * geo.uz, n = dx * geo.nx + dz * geo.nz
+          expect(Math.abs(n)).toBeLessThanOrEqual(rua.largura / 2 + 1e-6)
+          expect(Math.abs(n)).toBeGreaterThanOrEqual(rua.largura / 2 - GUIA.largura - 1e-6)
+          expect(u).toBeGreaterThanOrEqual(-1e-6)
+          expect(u).toBeLessThanOrEqual(geo.comprimento + 1e-6)
+          expect(v.y).toBeGreaterThanOrEqual(-1e-6)
+          expect(v.y).toBeLessThanOrEqual(GUIA.altura + 1e-6)
+          lados.add(Math.sign(n))
+        }
       }
-    }
-    expect(lados).toEqual(new Set([-1, 1])) // uma guia de cada lado
-    expect(geo.comprimento).toBe(28)
+      expect(lados, rua.nome).toEqual(new Set([-1, 1])) // uma guia de cada lado
+    })
+    expect(geometriaRua(ruas[0]).comprimento).toBe(28)
+    expect(geometriaRua(ruas[1]).comprimento).toBe(51)
   })
 })
 
@@ -113,10 +127,10 @@ it('createView em Strasbourg: ruas sob street-root; some ao entrar na Boulangeri
   view.draw(g, 1 / 30)
   const scene = loads.scene!
   const street = scene.getObjectByName('street-root')!
-  const ruas = scene.getObjectByName('ruas')!
-  expect(ruas.parent).toBe(street)
-  expect(ruas.children.map(o => o.userData.nome)).toEqual(['Rue Mercière'])
-  const visivel = () => { let v = true; for (let o: THREE.Object3D | null = ruas; o; o = o.parent) v &&= o.visible; return v }
+  const grupo = scene.getObjectByName('ruas')!
+  expect(grupo.parent).toBe(street)
+  expect(grupo.children.map(o => o.userData.nome)).toEqual(['Rue Mercière', 'Rue du Vieux-Marché-aux-Poissons'])
+  const visivel = () => { let v = true; for (let o: THREE.Object3D | null = grupo; o; o = o.parent) v &&= o.visible; return v }
   expect(visivel()).toBe(true)
   g.state.player = { ...rouxInterior.portal.at }
   enterInterior(g, rouxInterior.id)
