@@ -36,3 +36,38 @@ describe('gpu: preparo no celular', () => {
     await expect(fila(new THREE.Group())).resolves.toBeUndefined()
   })
 })
+
+describe('gpu: perfil leve (celular)', () => {
+  it('?leve=1 força, ?leve=0 desliga, sem parâmetro segue o aparelho (aqui, sem janela: desktop)', async () => {
+    const { perfilLeve } = await import('./gpu.ts')
+    expect(perfilLeve('?leve=1')).toBe(true)
+    expect(perfilLeve('?x=2&leve=0')).toBe(false)
+    expect(perfilLeve('')).toBe(false)
+  })
+
+  it('tamanhoReduzido: 2048² vira 1024², retângulo mantém proporção em potência de 2, o que cabe fica', async () => {
+    const { tamanhoReduzido } = await import('./gpu.ts')
+    expect(tamanhoReduzido(2048, 2048)).toEqual({ w: 1024, h: 1024 })
+    expect(tamanhoReduzido(4096, 2048)).toEqual({ w: 1024, h: 512 })
+    expect(tamanhoReduzido(1024, 1024)).toBeNull()
+    expect(tamanhoReduzido(512, 256)).toBeNull()
+    expect(tamanhoReduzido(0, 0)).toBeNull()
+  })
+
+  it('reduzirTexturas troca só as imagens grandes, libera a original e marca para subir de novo', async () => {
+    const { reduzirTexturas } = await import('./gpu.ts')
+    const fechou: string[] = []
+    const grande = new THREE.Texture({ width: 2048, height: 2048, close: () => fechou.push('g') } as never)
+    const pequena = new THREE.Texture({ width: 512, height: 512, close: () => fechou.push('p') } as never)
+    const g = new THREE.Group()
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: grande, normalMap: pequena })))
+    const desenhos: number[][] = []
+    const n = reduzirTexturas(g, 1024, (w, h) => ({ canvas: { width: w, height: h }, ctx: { drawImage: (_i, _x, _y, dw, dh) => { desenhos.push([dw, dh]) } } }))
+    expect(n).toBe(1)
+    expect(desenhos).toEqual([[1024, 1024]])
+    expect(fechou).toEqual(['g'])
+    expect((grande.image as { width: number }).width).toBe(1024)
+    expect(grande.version).toBeGreaterThan(0)
+    expect((pequena.image as { width: number }).width).toBe(512)
+  })
+})
