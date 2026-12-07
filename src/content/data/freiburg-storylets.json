@@ -269,6 +269,7 @@
   "dialog": {
     "A1": {
       "jonas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "kind", "de": "Hallo! Ich bin Jonas.", "pt": "Oi! Eu sou o Jonas." },
           { "who": "kind", "de": "Lena sagt meinen Namen?", "pt": "A Lena falou meu nome?", "if": "pista:jonas" },
@@ -327,6 +328,7 @@
         ]
       },
       "jonas_versao": {
+        "curriculo": ["de.can.falar-de-trabalho-e-profissao", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "kind", "de": "Danke! Die Wahrheit: Der Wind war stark!", "pt": "Obrigado! A verdade: o vento estava forte!", "if": "jonas:gentil", "pista": true },
           { "who": "kind", "de": "Nein! Mein Boot ist blau! Es war der Wind.", "pt": "Não! Meu barco é azul! Foi o vento.", "if": "jonas:acusou", "pista": true }
@@ -366,6 +368,7 @@
         ]
       },
       "jonas_amigo": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "kind", "de": "Hallo Freund! Du kennst die Wahrheit über den Wind!", "pt": "Oi, amigo! Você conhece a verdade sobre o vento!" },
           { "who": "kind", "de": "Hanna auf dem Markt hat super Honig!", "pt": "A Hanna na feira tem um mel ótimo!" }
@@ -401,6 +404,7 @@
         ]
       },
       "jonas_calma": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.perguntar-e-dar-caminho"],
         "lines": [
           { "who": "kind", "de": "Du denkst immer noch, ich war es?", "pt": "Você ainda acha que fui eu?" }
         ],
@@ -439,9 +443,15 @@
         ]
       },
       "hanna_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "hanna", "de": "Hallo! Ich bin Hanna. Frischer Honig und Äpfel!", "pt": "Olá! Eu sou a Hanna. Mel fresco e maçãs!" },
-          { "who": "hanna", "de": "Der Honig kostet zwei Euro fünfzig.", "pt": "O mel custa dois euros e cinquenta." }
+          { "who": "hanna", "de": "Der Honig kostet zwei Euro fünfzig.", "pt": "O mel custa dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" },
+          { "who": "hanna", "de": "Das Segel ist weiß.", "pt": "A vela é branca.", "if": "rev:segel" }
         ],
         "choices": [
           {
@@ -516,6 +526,7 @@
         ]
       },
       "hanna_compra": {
+        "curriculo": ["de.can.contar-ate-vinte"],
         "lines": [
           { "who": "hanna", "de": "Für dich nur zwei Euro! Honig oder Äpfel?", "pt": "Para você, só dois euros! Mel ou maçãs?", "if": "hanna:desconto" },
           { "who": "hanna", "de": "Zwei Euro fünfzig! Honig oder Äpfel?", "pt": "Dois euros e cinquenta! Mel ou maçãs?", "if": "hanna:cheio" }
@@ -573,6 +584,7 @@
         ]
       },
       "hanna_fiel": {
+        "curriculo": ["de.can.cumprimentar", "de.can.despedir-se"],
         "lines": [
           { "who": "hanna", "de": "Hallo Stammgast! Dein Rabatt gilt weiter!", "pt": "Oi, cliente fiel! Seu desconto continua valendo!" },
           { "who": "hanna", "de": "In Straßburg gibt es auch tolle Märkte!", "pt": "Em Strasbourg também tem feiras ótimas!" }
@@ -628,6 +640,7 @@
         ]
       },
       "hanna_retorno": {
+        "curriculo": ["de.can.cumprimentar"],
         "lines": [
           { "who": "hanna", "de": "Hallo wieder! Heute etwas mehr Zeit?", "pt": "Olá de novo! Hoje com um pouco mais de tempo?" }
         ],
@@ -667,6 +680,7 @@
     },
     "A2": {
       "jonas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "kind", "de": "Hey, ich bin Jonas. Hast du ein Boot gesehen?", "pt": "Ei, eu sou o Jonas. Você viu um barco?" },
           { "who": "kind", "de": "Hat Lena dir erzählt, dass ich geschubst habe?", "pt": "A Lena te contou que eu empurrei?", "if": "pista:jonas" },
@@ -725,6 +739,7 @@
         ]
       },
       "jonas_versao": {
+        "curriculo": ["de.can.falar-de-trabalho-e-profissao", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "kind", "de": "Danke, dass du fragst! Die Wahrheit ist: Am Fischbrunnen kam starker Wind und hat das rote Boot weggetrieben.", "pt": "Obrigado por perguntar! A verdade é: na Fischbrunnen bateu um vento forte e levou o barco vermelho.", "if": "jonas:gentil", "pista": true },
           { "who": "kind", "de": "Nein, wirklich nicht! Meins ist das blaue Boot. Der Wind war schuld!", "pt": "Não, de verdade! O meu é o barco azul. A culpa foi do vento!", "if": "jonas:acusou", "pista": true }
@@ -764,6 +779,7 @@
         ]
       },
       "jonas_amigo": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "kind", "de": "Hey! Gut, dass wir über die Wahrheit gesprochen haben.", "pt": "Ei! Que bom que conversamos sobre a verdade." },
           { "who": "kind", "de": "Wenn du Hunger hast: Hanna am gelben Stand hat tollen Honig und Äpfel!", "pt": "Se estiver com fome: a Hanna na barraca amarela tem mel e maçãs ótimos!" }
@@ -799,6 +815,7 @@
         ]
       },
       "jonas_calma": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.perguntar-e-dar-caminho"],
         "lines": [
           { "who": "kind", "de": "Glaubst du mir jetzt, dass es der Wind war?", "pt": "Você acredita em mim agora que foi o vento?" }
         ],
@@ -837,9 +854,14 @@
         ]
       },
       "hanna_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "hanna", "de": "Guten Morgen! Ich bin Hanna. Heute habe ich frischen Schwarzwaldhonig und knackige Äpfel.", "pt": "Bom dia! Eu sou a Hanna. Hoje tenho mel fresco da Floresta Negra e maçãs crocantes." },
-          { "who": "hanna", "de": "Ein Glas Honig kostet zwei Euro fünfzig.", "pt": "Um pote de mel custa dois euros e cinquenta." }
+          { "who": "hanna", "de": "Ein Glas Honig kostet zwei Euro fünfzig.", "pt": "Um pote de mel custa dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" }
         ],
         "choices": [
           {
@@ -914,6 +936,7 @@
         ]
       },
       "hanna_compra": {
+        "curriculo": ["de.can.contar-ate-vinte"],
         "lines": [
           { "who": "hanna", "de": "Weil Sie so freundlich sind: nur zwei Euro statt zwei Euro fünfzig!", "pt": "Porque você é tão simpático: só dois euros em vez de dois euros e cinquenta!", "if": "hanna:desconto" },
           { "who": "hanna", "de": "Das kostet zwei Euro fünfzig für den Honig oder ein Euro fünfzig für Äpfel.", "pt": "Custa dois euros e cinquenta o mel ou um euro e cinquenta as maçãs.", "if": "hanna:cheio" },
@@ -972,6 +995,7 @@
         ]
       },
       "hanna_fiel": {
+        "curriculo": ["de.can.cumprimentar", "de.can.despedir-se"],
         "lines": [
           { "who": "hanna", "de": "Schön, Sie wiederzusehen! Mein Stammgast-Rabatt gilt natürlich weiter.", "pt": "Que bom rever você! Meu desconto de cliente fiel claro que continua valendo." },
           { "who": "hanna", "de": "Falls Sie nach Straßburg fahren: Grüßen Sie den Markt an der Kathedrale!", "pt": "Se você for a Strasbourg: mande lembranças à feira na catedral!" }
@@ -1027,6 +1051,7 @@
         ]
       },
       "hanna_retorno": {
+        "curriculo": ["de.can.cumprimentar"],
         "lines": [
           { "who": "hanna", "de": "Hallo wieder! Haben Sie heute etwas mehr Ruhe für den Markt?", "pt": "Olá de novo! Hoje você está com um pouco mais de calma para a feira?" }
         ],
@@ -1066,6 +1091,7 @@
     },
     "B1": {
       "jonas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "kind", "de": "Na, schaust du dir auch die Bächle an? Ich bin Jonas.", "pt": "E aí, também está olhando os Bächle? Eu sou o Jonas." },
           { "who": "kind", "de": "Lass mich raten: Lena hat behauptet, ich hätte ihr Schiffle geschubst?", "pt": "Deixa eu adivinhar: a Lena disse que eu empurrei o Schiffle dela?", "if": "pista:jonas" },
@@ -1124,6 +1150,7 @@
         ]
       },
       "jonas_versao": {
+        "curriculo": ["de.can.falar-de-trabalho-e-profissao", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "kind", "de": "Fair von dir! Die Wahrheit ist: Eine Böe vom Münster hat Lenas rotes Segel erfasst, während ich mein blaues Boot festgehalten habe.", "pt": "Justo da sua parte! A verdade é: uma rajada de vento vinda do Münster pegou a vela vermelha da Lena enquanto eu segurava meu barco azul.", "if": "jonas:gentil", "pista": true },
           { "who": "kind", "de": "Stimmt überhaupt nicht! Mein Boot ist blau, und es war eindeutig der Wind vom Platz!", "pt": "Não é nada disso! Meu barco é azul, e claramente foi o vento da praça!", "if": "jonas:acusou", "pista": true }
@@ -1163,6 +1190,7 @@
         ]
       },
       "jonas_amigo": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "kind", "de": "Hey! Gut, dass du damals die Wahrheit über den Wind geklärt hast.", "pt": "Ei! Que bom que você esclareceu a verdade sobre o vento." },
           { "who": "kind", "de": "Wenn du noch etwas für unterwegs suchst, sprich mal mit Hanna am gelben Marktstand.", "pt": "Se ainda estiver procurando algo para o caminho, fale com a Hanna na barraca amarela." }
@@ -1198,6 +1226,7 @@
         ]
       },
       "jonas_calma": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.perguntar-e-dar-caminho"],
         "lines": [
           { "who": "kind", "de": "Bist du noch misstrauisch, oder glaubst du jetzt an die Windböe?", "pt": "Ainda está desconfiado, ou agora acredita na rajada de vento?" }
         ],
@@ -1236,9 +1265,14 @@
         ]
       },
       "hanna_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "hanna", "de": "Guten Morgen auf dem Münstermarkt! Ich bin Hanna. Heute gibt es dunklen Schwarzwaldhonig und erntefrische Äpfel.", "pt": "Bom dia na feira do Münster! Eu sou a Hanna. Hoje tem mel escuro da Floresta Negra e maçãs recém-colhidas." },
-          { "who": "hanna", "de": "Regulär kostet das Glas zwei Euro fünfzig.", "pt": "O preço normal do pote é dois euros e cinquenta." }
+          { "who": "hanna", "de": "Regulär kostet das Glas zwei Euro fünfzig.", "pt": "O preço normal do pote é dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" }
         ],
         "choices": [
           {
@@ -1313,6 +1347,7 @@
         ]
       },
       "hanna_compra": {
+        "curriculo": ["de.can.contar-ate-vinte"],
         "lines": [
           { "who": "hanna", "de": "Für so aufmerksame Gäste mache ich gern Rabatt: zwei Euro für das Glas Honig oder einen Euro für Äpfel.", "pt": "Para visitantes tão atenciosos faço desconto com prazer: dois euros pelo pote de mel ou um euro pelas maçãs.", "if": "hanna:desconto" },
           { "who": "hanna", "de": "Regulärer Marktpreis: zwei Euro fünfzig für Honig, ein Euro fünfzig für Äpfel.", "pt": "Preço normal da feira: dois euros e cinquenta o mel, um euro e cinquenta as maçãs.", "if": "hanna:cheio" },
@@ -1371,6 +1406,7 @@
         ]
       },
       "hanna_fiel": {
+        "curriculo": ["de.can.cumprimentar", "de.can.despedir-se"],
         "lines": [
           { "who": "hanna", "de": "Willkommen zurück! Für meinen neuen Stammgast bleibt der Rabatt natürlich bestehen.", "pt": "Bem-vindo de volta! Para meu novo cliente fiel o desconto claro que continua." },
           { "who": "hanna", "de": "Übrigens: Falls Sie den Zug nach Straßburg nehmen, dort reden alle über die Bäckerei an der Kathedrale.", "pt": "A propósito: se você pegar o trem para Strasbourg, lá todo mundo fala da padaria perto da catedral." }
@@ -1426,6 +1462,7 @@
         ]
       },
       "hanna_retorno": {
+        "curriculo": ["de.can.cumprimentar"],
         "lines": [
           { "who": "hanna", "de": "Guten Tag wieder! Haben Sie heute etwas mehr Zeit zum Plaudern?", "pt": "Bom dia de novo! Hoje tem um pouco mais de tempo para conversar?" }
         ],

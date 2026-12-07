@@ -28,8 +28,8 @@
       "id": "klara",
       "who": "klara",
       "at": {
-        "x": -30,
-        "z": 19.2
+        "x": -26.5,
+        "z": 17.7
       },
       "node": "klara_oi",
       "color": "#a83c32",
@@ -452,6 +452,7 @@
   "dialog": {
     "A1": {
       "opa_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-hobbys"],
         "lines": [
           { "who": "opa", "de": "Hallo! Willkommen in meiner Werkstatt.", "pt": "Olá! Bem-vindo à minha oficina." },
           { "who": "opa", "de": "Du hast Lenas Boot gerettet! Danke!", "pt": "Você salvou o barco da Lena! Obrigado!", "if": "devolvido" },
@@ -503,6 +504,7 @@
         ]
       },
       "opa_bancada": {
+        "curriculo": ["de.can.conversar-a-mesa", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "opa", "de": "Super! Deine Handarbeit hilft wirklich!", "pt": "Ótimo! Seu trabalho manual ajuda muito!", "if": "opa:receita" },
           { "who": "opa", "de": "Das Segel aus Holz ist fast fertig. Soll ich es reparieren und polieren?", "pt": "A vela de madeira está quase pronta. Posso consertar e polir?" }
@@ -570,6 +572,7 @@
         ]
       },
       "opa_artesao": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-trabalho-e-profissao"],
         "lines": [
           { "who": "opa", "de": "Hallo, mein Freund! Das Segel hält gut, oder?", "pt": "Olá, meu amigo! A vela está firme, né?" },
           { "who": "opa", "de": "Lena freut sich immer noch über das Boot!", "pt": "A Lena ainda está feliz com o barco!", "if": "devolvido" }
@@ -584,9 +587,23 @@
         ]
       },
       "klara_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Hallo! Ich bin Klara. Schau die Tafel am Kaufhaus!", "pt": "Olá! Eu sou a Klara. Olha a placa no Kaufhaus!" },
-          { "who": "klara", "de": "Auf der Tafel steht: „Kaufhaus · 1520 · Handel am Münsterplatz“.", "pt": "Na placa está escrito: “Kaufhaus · 1520 · Comércio na Münsterplatz”.", "pista": true }
+          { "who": "klara", "de": "Auf der Tafel steht: „Kaufhaus · 1520 · Handel am Münsterplatz“.", "pt": "Na placa está escrito: “Kaufhaus · 1520 · Comércio na Münsterplatz”.", "pista": true },
+          { "who": "klara", "de": "Der Zug kommt gleich.", "pt": "O trem já vem.", "if": "rev:zug" },
+          { "who": "klara", "de": "Ich lese gern ein Buch.", "pt": "Eu gosto de ler um livro.", "if": "rev:buch" },
+          { "who": "klara", "de": "Ich schreibe heute einen Brief.", "pt": "Hoje eu escrevo uma carta.", "if": "rev:brief" },
+          { "who": "klara", "de": "Die Buchhandlung ist da drüben.", "pt": "A livraria fica ali do outro lado.", "if": "rev:buchhandlung" },
+          { "who": "klara", "de": "Das Elsass ist nicht weit.", "pt": "A Alsácia não fica longe.", "if": "rev:elsass" },
+          { "who": "klara", "de": "Das Gewürz ist gut.", "pt": "A especiaria é boa.", "if": "rev:gewürz" },
+          { "who": "klara", "de": "Der Waldhonig ist sehr gut.", "pt": "O mel silvestre é muito bom.", "if": "rev:waldhonig" },
+          { "who": "klara", "de": "Der Preis ist gut.", "pt": "O preço é bom.", "if": "rev:preis" },
+          { "who": "klara", "de": "Heute gibt es Rabatt.", "pt": "Hoje tem desconto.", "if": "rev:rabatt" },
+          { "who": "klara", "de": "Ich esse gern Honig.", "pt": "Eu gosto de comer mel.", "if": "rev:honig" },
+          { "who": "klara", "de": "Das Brot ist frisch.", "pt": "O pão está fresco.", "if": "rev:frisch" },
+          { "who": "klara", "de": "Heute ist viel Wind.", "pt": "Hoje venta muito.", "if": "rev:wind" },
+          { "who": "klara", "de": "Das Boot ist blau.", "pt": "O barco é azul.", "if": "rev:blau" }
         ],
         "choices": [
           {
@@ -633,6 +650,7 @@
         ]
       },
       "klara_placa": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "klara", "de": "Du findest dich schon super zurecht!", "pt": "Você já se orienta super bem!", "if": "klara:orientacao" },
           { "who": "klara", "de": "Genau! Und zwei Tipps: Lukas hat Waldhonig am Kornhaus, und Herr Weber sucht ein altes Buch in Strasbourg.", "pt": "Exato! E duas dicas: o Lukas tem mel silvestre no Kornhaus, e o Herr Weber procura um livro antigo em Strasbourg." }
@@ -673,6 +691,7 @@
         ]
       },
       "klara_guia": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Hallo wieder! Hast du das Kornhaus und die Buchhandlung schon gesehen?", "pt": "Olá de novo! Você já viu o Kornhaus e a livraria?" }
         ],
@@ -686,6 +705,7 @@
         ]
       },
       "lukas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "lukas", "de": "Hallo! Ich bin Lukas am Kornhaus.", "pt": "Olá! Eu sou o Lukas, no Kornhaus." },
           { "who": "lukas", "de": "Ah, Klara schickt dich! Willkommen!", "pt": "Ah, a Klara te mandou! Bem-vindo!", "if": "pista:kornhaus-lukas" },
@@ -763,6 +783,7 @@
         ]
       },
       "lukas_negocio": {
+        "curriculo": ["de.can.marcar-compromisso-e-desculpar-se", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "lukas", "de": "Du kennst den fairen Preis wirklich gut!", "pt": "Você conhece mesmo o preço justo!", "if": "lukas:avaliou" },
           { "who": "lukas", "de": "Super, für dich gibt es Rabatt auf den Waldhonig!", "pt": "Ótimo, para você tem desconto no mel silvestre!", "if": "lukas:desconto" },
@@ -816,6 +837,7 @@
         ]
       },
       "lukas_parceiro": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "lukas", "de": "Hallo, Stammkunde! Dein Rabatt am Kornhaus gilt immer.", "pt": "Olá, freguês fiel! Seu desconto no Kornhaus vale sempre." }
         ],
@@ -829,6 +851,7 @@
         ]
       },
       "lukas_retorno": {
+        "curriculo": ["de.can.cumprimentar", "de.can.combinar-encontro-simples"],
         "lines": [
           { "who": "lukas", "de": "Hallo wieder! Hast du heute Zeit für ein Gespräch?", "pt": "Olá de novo! Você tem tempo hoje para conversar?" }
         ],
@@ -852,6 +875,7 @@
         ]
       },
       "weber_oi": {
+        "curriculo": ["de.can.cumprimentar"],
         "lines": [
           { "who": "weber", "de": "Guten Tag! Willkommen in der Buchhandlung Weber.", "pt": "Bom dia! Bem-vindo à Buchhandlung Weber." },
           { "who": "weber", "de": "Ach, Klara vom Kaufhaus hat Sie geschickt!", "pt": "Ah, a Klara do Kaufhaus mandou você!", "if": "pista:klara-weber" },
@@ -915,6 +939,7 @@
         ]
       },
       "weber_carta": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "weber", "de": "Es ist die Chronik des Elsass — danke für die genauen Fragen!", "pt": "É a Crônica da Alsácia — obrigado pelas perguntas precisas!", "if": "weber:detalhes" },
           { "who": "weber", "de": "Hier ist mein Brief für Henri bei der Maison Kammerzell in Strasbourg.", "pt": "Aqui está minha carta para o Henri na Maison Kammerzell, em Strasbourg." }
@@ -955,6 +980,7 @@
         ]
       },
       "weber_strasbourg": {
+        "curriculo": ["de.can.falar-de-transporte"],
         "lines": [
           { "who": "weber", "de": "Haben Sie Henri in Strasbourg schon getroffen?", "pt": "Você já encontrou o Henri em Strasbourg?", "if": "pista:strasbourg-livro" },
           { "who": "weber", "de": "Wunderbar! Sie haben eine Nachricht von Henri! Hier ist mein Dankeschön.", "pt": "Maravilha! Você trouxe um recado do Henri! Aqui está o meu agradecimento.", "if": "pista:freiburg-recado-henri" }
@@ -995,6 +1021,7 @@
     },
     "A2": {
       "opa_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-hobbys"],
         "lines": [
           { "who": "opa", "de": "Guten Tag! Komm rein in meine Werkstatt hinter dem Münster.", "pt": "Bom dia! Pode entrar na minha oficina atrás do Münster." },
           { "who": "opa", "de": "Lena hat mir erzählt, dass du ihr Schiffle gerettet hast! Vielen Dank!", "pt": "A Lena me contou que você salvou o barquinho dela! Muito obrigado!", "if": "devolvido" },
@@ -1046,6 +1073,7 @@
         ]
       },
       "opa_bancada": {
+        "curriculo": ["de.can.conversar-a-mesa", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "opa", "de": "Du hast wirklich ruhige Hände an der Werkbank!", "pt": "Você tem mesmo mãos firmes na bancada!", "if": "opa:receita" },
           { "who": "opa", "de": "Das Ersatzsegel aus Holz ist zugeschnitten. Soll ich es jetzt für dich fertig reparieren und glätten?", "pt": "A vela reserva de madeira está cortada. Posso terminar o reparo e lixar para você agora?" }
@@ -1113,6 +1141,7 @@
         ]
       },
       "opa_artesao": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-trabalho-e-profissao"],
         "lines": [
           { "who": "opa", "de": "Schön, dich wieder in der Werkstatt zu sehen! Das Holzsegel ist jederzeit bereit.", "pt": "Bom te ver de novo na oficina! A vela de madeira está sempre pronta." },
           { "who": "opa", "de": "Lena spricht immer noch davon, wie schnell du ihr Boot gerettet hast.", "pt": "A Lena ainda fala de como você salvou o barco dela rápido.", "if": "devolvido" }
@@ -1127,9 +1156,23 @@
         ]
       },
       "klara_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Hallo! Ich bin Klara und erkläre Besuchern das Historische Kaufhaus.", "pt": "Olá! Eu sou a Klara e apresento o Historisches Kaufhaus aos visitantes." },
-          { "who": "klara", "de": "Auf der Tafel steht: „Erbaut 1520 — Handel, Markt und Zoll am Münsterplatz“.", "pt": "Na placa está escrito: “Construído em 1520 — Comércio, feira e alfândega na Münsterplatz”.", "pista": true }
+          { "who": "klara", "de": "Auf der Tafel steht: „Erbaut 1520 — Handel, Markt und Zoll am Münsterplatz“.", "pt": "Na placa está escrito: “Construído em 1520 — Comércio, feira e alfândega na Münsterplatz”.", "pista": true },
+          { "who": "klara", "de": "Der Zug kommt gleich.", "pt": "O trem já vem.", "if": "rev:zug" },
+          { "who": "klara", "de": "Ich lese gern ein Buch.", "pt": "Eu gosto de ler um livro.", "if": "rev:buch" },
+          { "who": "klara", "de": "Ich schreibe heute einen Brief.", "pt": "Hoje eu escrevo uma carta.", "if": "rev:brief" },
+          { "who": "klara", "de": "Die Buchhandlung ist da drüben.", "pt": "A livraria fica ali do outro lado.", "if": "rev:buchhandlung" },
+          { "who": "klara", "de": "Das Elsass ist nicht weit.", "pt": "A Alsácia não fica longe.", "if": "rev:elsass" },
+          { "who": "klara", "de": "Das Gewürz ist gut.", "pt": "A especiaria é boa.", "if": "rev:gewürz" },
+          { "who": "klara", "de": "Der Waldhonig ist sehr gut.", "pt": "O mel silvestre é muito bom.", "if": "rev:waldhonig" },
+          { "who": "klara", "de": "Der Preis ist gut.", "pt": "O preço é bom.", "if": "rev:preis" },
+          { "who": "klara", "de": "Heute gibt es Rabatt.", "pt": "Hoje tem desconto.", "if": "rev:rabatt" },
+          { "who": "klara", "de": "Ich esse gern Honig.", "pt": "Eu gosto de comer mel.", "if": "rev:honig" },
+          { "who": "klara", "de": "Das Brot ist frisch.", "pt": "O pão está fresco.", "if": "rev:frisch" },
+          { "who": "klara", "de": "Heute ist viel Wind.", "pt": "Hoje venta muito.", "if": "rev:wind" },
+          { "who": "klara", "de": "Das Boot ist blau.", "pt": "O barco é azul.", "if": "rev:blau" }
         ],
         "choices": [
           {
@@ -1176,6 +1219,7 @@
         ]
       },
       "klara_placa": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "klara", "de": "Dein Orientierungssinn ist beeindruckend!", "pt": "Seu senso de orientação é impressionante!", "if": "klara:orientacao" },
           { "who": "klara", "de": "Perfekt gelesen! Wenn du weitergehst: Am Kornhaus verkauft Lukas Waldhonig, und im Osten sucht Herr Weber ein seltenes Buch aus Strasbourg.", "pt": "Lido perfeitamente! Se você seguir adiante: no Kornhaus o Lukas vende mel silvestre, e a leste o Herr Weber procura um livro raro de Strasbourg." }
@@ -1216,6 +1260,7 @@
         ]
       },
       "klara_guia": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Hallo wieder! Hilft dir meine Platzkarte beim Erkunden?", "pt": "Olá de novo! Meu mapa da praça está ajudando na exploração?" }
         ],
@@ -1229,6 +1274,7 @@
         ]
       },
       "lukas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "lukas", "de": "Hallo! Willkommen an meinem Stand beim Kornhaus, ich bin Lukas.", "pt": "Olá! Bem-vindo à minha banca junto ao Kornhaus, eu sou o Lukas." },
           { "who": "lukas", "de": "Schön, dass Klara dich hergeschickt hat!", "pt": "Que bom que a Klara te mandou para cá!", "if": "pista:kornhaus-lukas" },
@@ -1306,6 +1352,7 @@
         ]
       },
       "lukas_negocio": {
+        "curriculo": ["de.can.marcar-compromisso-e-desculpar-se", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "lukas", "de": "Deine Einschätzung des Preises war punktgenau!", "pt": "Sua avaliação do preço foi certeira!", "if": "lukas:avaliou" },
           { "who": "lukas", "de": "Abgemacht — mit deinem Rabatt merkst du den Unterschied gleich an der Kasse.", "pt": "Combinado — com o seu desconto você já sente a diferença na hora de pagar.", "if": "lukas:desconto" },
@@ -1359,6 +1406,7 @@
         ]
       },
       "lukas_parceiro": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "lukas", "de": "Hallo wieder! Für gute Handelspartner bleibt der Rabatt am Kornhaus immer gespeichert.", "pt": "Olá de novo! Para bons parceiros comerciais, o desconto no Kornhaus fica sempre guardado." }
         ],
@@ -1372,6 +1420,7 @@
         ]
       },
       "lukas_retorno": {
+        "curriculo": ["de.can.cumprimentar", "de.can.combinar-encontro-simples"],
         "lines": [
           { "who": "lukas", "de": "Schön, dass du noch mal vorbeischaust! Möchtest du in Ruhe über den Waldhonig sprechen?", "pt": "Que bom que você passou de novo! Quer conversar com calma sobre o mel silvestre?" }
         ],
@@ -1395,6 +1444,7 @@
         ]
       },
       "weber_oi": {
+        "curriculo": ["de.can.cumprimentar"],
         "lines": [
           { "who": "weber", "de": "Guten Tag! Treten Sie ein in die Buchhandlung Weber.", "pt": "Bom dia! Entre na Buchhandlung Weber." },
           { "who": "weber", "de": "Ah, Klara vom Historischen Kaufhaus hat Ihnen von mir erzählt!", "pt": "Ah, a Klara do Historisches Kaufhaus falou de mim para você!", "if": "pista:klara-weber" },
@@ -1458,6 +1508,7 @@
         ]
       },
       "weber_carta": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "weber", "de": "Es handelt sich um die „Chronik des Elsass“ mit dem alten Stich der Rheinbrücke — genau das habe ich notiert.", "pt": "Trata-se da “Crônica da Alsácia” com a gravura antiga da ponte do Reno — anotei exatamente isso.", "if": "weber:detalhes" },
           { "who": "weber", "de": "Nehmen Sie bitte dieses Empfehlungsschreiben mit. Zeigen Sie den Brief Henri bei der Maison Kammerzell in Strasbourg.", "pt": "Por favor, leve esta carta de recomendação. Mostre a carta ao Henri na Maison Kammerzell em Strasbourg." }
@@ -1498,6 +1549,7 @@
         ]
       },
       "weber_strasbourg": {
+        "curriculo": ["de.can.falar-de-transporte"],
         "lines": [
           { "who": "weber", "de": "Mit meinem Brief in der Tasche erwartet Sie Henri an der Maison Kammerzell in Strasbourg.", "pt": "Com minha carta no bolso, o Henri espera você na Maison Kammerzell em Strasbourg.", "if": "pista:strasbourg-livro" },
           { "who": "weber", "de": "Fantastisch! Sie bringen mir tatsächlich Nachricht von Henri aus Strasbourg!", "pt": "Fantástico! Você trouxe mesmo notícias do Henri lá de Strasbourg!", "if": "pista:freiburg-recado-henri" }
@@ -1538,6 +1590,7 @@
     },
     "B1": {
       "opa_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-hobbys"],
         "lines": [
           { "who": "opa", "de": "Grüß Gott! Willkommen in meiner kleinen Werkstatt hinter dem Münster.", "pt": "Olá! Bem-vindo à minha pequena oficina atrás do Münster." },
           { "who": "opa", "de": "Lena hat mir begeistert erzählt, dass du ihr Schiffle aus dem Bächle gerettet hast — das vergesse ich dir nicht!", "pt": "A Lena me contou empolgada que você resgatou o barquinho dela do Bächle — não vou esquecer isso!", "if": "devolvido" },
@@ -1589,6 +1642,7 @@
         ]
       },
       "opa_bancada": {
+        "curriculo": ["de.can.conversar-a-mesa", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "opa", "de": "Alle Achtung — wer so sauber arbeitet, hat echtes Handwerksgefühl!", "pt": "Meus parabéns — quem trabalha com tanto capricho tem verdadeiro talento artesanal!", "if": "opa:receita" },
           { "who": "opa", "de": "Der Rohling fürs Ersatzsegel ist fertig gesägt. Soll ich die Kanten jetzt reparieren, glätten und versiegeln?", "pt": "A peça bruta da vela reserva já está serrada. Posso ajustar, lixar e selar as bordas agora?" }
@@ -1656,6 +1710,7 @@
         ]
       },
       "opa_artesao": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-trabalho-e-profissao"],
         "lines": [
           { "who": "opa", "de": "Schön, dass du wieder vorbeischaust! Falls mal wieder etwas aus Holz klemmt, steht meine Werkbank offen.", "pt": "Que bom que você passou de novo! Se algum dia algo de madeira emperrar, minha bancada está aberta." },
           { "who": "opa", "de": "Lena schwärmt noch immer davon, wie schnell du am Bächle reagiert hast.", "pt": "A Lena ainda fala com admiração de como você reagiu rápido no Bächle.", "if": "devolvido" }
@@ -1670,9 +1725,23 @@
         ]
       },
       "klara_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Guten Tag! Ich bin Klara und führe Gäste durch die Geschichte rund um das Historische Kaufhaus.", "pt": "Bom dia! Eu sou a Klara e guio visitantes pela história ao redor do Historisches Kaufhaus." },
-          { "who": "klara", "de": "Lies mal die alte Tafel neben dem Bogen: „Erbaut ab 1520 als städtisches Zoll- und Handelshaus am Münsterplatz“.", "pt": "Leia a placa antiga ao lado do arco: “Construído a partir de 1520 como casa municipal de alfândega e comércio na Münsterplatz”.", "pista": true }
+          { "who": "klara", "de": "Lies mal die alte Tafel neben dem Bogen: „Erbaut ab 1520 als städtisches Zoll- und Handelshaus am Münsterplatz“.", "pt": "Leia a placa antiga ao lado do arco: “Construído a partir de 1520 como casa municipal de alfândega e comércio na Münsterplatz”.", "pista": true },
+          { "who": "klara", "de": "Der Zug kommt gleich.", "pt": "O trem já vem.", "if": "rev:zug" },
+          { "who": "klara", "de": "Ich lese gern ein Buch.", "pt": "Eu gosto de ler um livro.", "if": "rev:buch" },
+          { "who": "klara", "de": "Ich schreibe heute einen Brief.", "pt": "Hoje eu escrevo uma carta.", "if": "rev:brief" },
+          { "who": "klara", "de": "Die Buchhandlung ist da drüben.", "pt": "A livraria fica ali do outro lado.", "if": "rev:buchhandlung" },
+          { "who": "klara", "de": "Das Elsass ist nicht weit.", "pt": "A Alsácia não fica longe.", "if": "rev:elsass" },
+          { "who": "klara", "de": "Das Gewürz ist gut.", "pt": "A especiaria é boa.", "if": "rev:gewürz" },
+          { "who": "klara", "de": "Der Waldhonig ist sehr gut.", "pt": "O mel silvestre é muito bom.", "if": "rev:waldhonig" },
+          { "who": "klara", "de": "Der Preis ist gut.", "pt": "O preço é bom.", "if": "rev:preis" },
+          { "who": "klara", "de": "Heute gibt es Rabatt.", "pt": "Hoje tem desconto.", "if": "rev:rabatt" },
+          { "who": "klara", "de": "Ich esse gern Honig.", "pt": "Eu gosto de comer mel.", "if": "rev:honig" },
+          { "who": "klara", "de": "Das Brot ist frisch.", "pt": "O pão está fresco.", "if": "rev:frisch" },
+          { "who": "klara", "de": "Heute ist viel Wind.", "pt": "Hoje venta muito.", "if": "rev:wind" },
+          { "who": "klara", "de": "Das Boot ist blau.", "pt": "O barco é azul.", "if": "rev:blau" }
         ],
         "choices": [
           {
@@ -1719,6 +1788,7 @@
         ]
       },
       "klara_placa": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "klara", "de": "Mit deinem Blick für den Platzplan entgeht dir kein einziges Detail!", "pt": "Com seu olhar para o mapa da praça não passa nenhum detalhe!", "if": "klara:orientacao" },
           { "who": "klara", "de": "Genau getroffen! Noch zwei nützliche Hinweise: Am Kornhaus handelt Lukas mit seltenem Waldhonig, und in der Buchhandlung Weber wartet eine Spur zu einem Buch in Strasbourg.", "pt": "Na mosca! Mais duas dicas úteis: no Kornhaus o Lukas negocia mel silvestre raro, e na Buchhandlung Weber há uma pista de um livro em Strasbourg." }
@@ -1759,6 +1829,7 @@
         ]
       },
       "klara_guia": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Schön, dich wieder am Kaufhaus zu treffen! Hast du schon alle Ecken der Platzkarte abgehakt?", "pt": "Que bom te encontrar de novo no Kaufhaus! Já conferiu todos os cantos do mapa da praça?" }
         ],
@@ -1772,6 +1843,7 @@
         ]
       },
       "lukas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "lukas", "de": "Guten Morgen! Ich bin Lukas — hier am Kornhaus gibt es Waldhonig und feine Gewürze.", "pt": "Bom dia! Eu sou o Lukas — aqui no Kornhaus há mel silvestre e especiarias finas." },
           { "who": "lukas", "de": "Aha, Klara hat dich geschickt — sie kennt die besten Stände am Platz!", "pt": "Aha, a Klara te mandou — ela conhece as melhores bancas da praça!", "if": "pista:kornhaus-lukas" },
@@ -1849,6 +1921,7 @@
         ]
       },
       "lukas_negocio": {
+        "curriculo": ["de.can.marcar-compromisso-e-desculpar-se", "de.can.expressar-agrado-e-desagrado"],
         "lines": [
           { "who": "lukas", "de": "Dass du die Qualität so genau einschätzen konntest, rechne ich dir hoch an!", "pt": "Valorizo muito você ter avaliado a qualidade com tanta precisão!", "if": "lukas:avaliou" },
           { "who": "lukas", "de": "Fairer Handel gehört zum Kornhaus: Dein Rabatt wird direkt vom Preis abgezogen.", "pt": "Comércio justo faz parte do Kornhaus: seu desconto já é abatido direto do preço.", "if": "lukas:desconto" },
@@ -1902,6 +1975,7 @@
         ]
       },
       "lukas_parceiro": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "lukas", "de": "Willkommen zurück am Kornhaus! Dein ausgehandelter Rabatt bleibt natürlich bestehen.", "pt": "Bem-vindo de volta ao Kornhaus! Seu desconto negociado claro que continua valendo." }
         ],
@@ -1915,6 +1989,7 @@
         ]
       },
       "lukas_retorno": {
+        "curriculo": ["de.can.cumprimentar", "de.can.combinar-encontro-simples"],
         "lines": [
           { "who": "lukas", "de": "Schön, dich noch einmal zu sehen — beim letzten Mal ging alles sehr schnell. Hast du jetzt kurz Zeit?", "pt": "Bom te ver mais uma vez — da última vez foi tudo muito corrido. Tem um minutinho agora?" }
         ],
@@ -1938,6 +2013,7 @@
         ]
       },
       "weber_oi": {
+        "curriculo": ["de.can.cumprimentar"],
         "lines": [
           { "who": "weber", "de": "Guten Tag und herzlich willkommen in der Buchhandlung Weber.", "pt": "Bom dia e seja muito bem-vindo à Buchhandlung Weber." },
           { "who": "weber", "de": "Wie schön, dass Klara Sie vom Kaufhaus hierher geschickt hat!", "pt": "Que ótimo que a Klara mandou você do Kaufhaus para cá!", "if": "pista:klara-weber" },
@@ -2001,6 +2077,7 @@
         ]
       },
       "weber_carta": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade"],
         "lines": [
           { "who": "weber", "de": "Ich habe den Kupferstich der Rheinbrücke und die Signatur direkt auf dem Empfehlungsschreiben vermerkt.", "pt": "Anotei a gravura da ponte do Reno e a catalogação diretamente na carta de recomendação.", "if": "weber:detalhes" },
           { "who": "weber", "de": "Hier ist mein Empfehlungsschreiben für Henri. Sobald Sie ihn an der Maison Kammerzell treffen, weiß er sofort Bescheid.", "pt": "Aqui está minha carta de recomendação para o Henri. Assim que você o encontrar na Maison Kammerzell, ele vai saber na hora." }
@@ -2041,6 +2118,7 @@
         ]
       },
       "weber_strasbourg": {
+        "curriculo": ["de.can.falar-de-transporte"],
         "lines": [
           { "who": "weber", "de": "Falls Sie Richtung Hauptbahnhof gehen: Henri freut sich in Strasbourg sicher über mein Empfehlungsschreiben.", "pt": "Caso você vá na direção da Hauptbahnhof: o Henri em Strasbourg com certeza vai gostar da minha carta de recomendação.", "if": "pista:strasbourg-livro" },
           { "who": "weber", "de": "Sie sind aus Strasbourg zurück und bringen Henris Nachricht? Das ist eine wunderbare Neuigkeit!", "pt": "Você voltou de Strasbourg trazendo o recado do Henri? Que notícia maravilhosa!", "if": "pista:freiburg-recado-henri" }

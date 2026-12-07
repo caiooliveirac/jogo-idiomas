@@ -1,5 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { segmentar, semEspaco } from './segmentar.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
@@ -17,8 +18,8 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, emptyLangProfile, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, sanitizeTheoFlags, scoreEvidence, RACE_DONE_FLAGS,
-  type Assist, type ChallengeDef, type CityProgress, type Evidence, type OrderProgress, type ProfileByLang,
+  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, sanitizeTheoFlags, scoreEvidence, RACE_DONE_FLAGS,
+  type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
   applyStoryletConsequences, cloneNpcMemoryMap, effectiveChoiceCost, emptyNpcMemory, expandClueAliases,
@@ -139,6 +140,8 @@ export interface State {
   purchaseError: string | null
   /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
   orders: Record<string, OrderProgress>
+  /** Progresso persistível das descobertas de informação orientadas a dados. */
+  discoveries: Record<string, DiscoveryProgress>
   /** Sessão ativa de interior (null quando o jogador está na rua). */
   interior: InteriorSession | null
   /** Histórico persistível de interiores visitados e fixtures inspecionadas nesta cidade. */
@@ -177,6 +180,8 @@ export interface Memory {
   freeExplore?: boolean
   /** Progresso persistido das encomendas entre cidades e sessões. */
   orders?: Record<string, OrderProgress>
+  /** Progresso persistido das descobertas de informação entre sessões. */
+  discoveries?: Record<string, DiscoveryProgress>
   /** Estado persistido de interiores desta cidade ou mapa por cidade (compatível com `{ ...saved }`). */
   interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
@@ -287,6 +292,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       challengeAssists[id] = [...new Set([...(challengeAssists[id] ?? []), ...list])]
     }
   }
+  const discoveries = normalizeDiscoveriesMap(memory.discoveries)
   const rawCityInteriors = memory.interiors && typeof memory.interiors === 'object'
     ? ('visited' in memory.interiors || 'inspected' in memory.interiors || 'active' in memory.interiors)
       ? memory.interiors as SavedCityInteriors
@@ -310,7 +316,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       ausenciaDias: memory.ultimaSessao && clockBase > memory.ultimaSessao ? Math.floor((clockBase - memory.ultimaSessao) / 86_400_000) : 0,
       boatCue: false, memoryRevision: 0, savedByChallenge, orders,
       npcMemory, completedStorylets, activeNpcFocus: null,
-      diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null,
+      diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null, discoveries,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
     },
   }
@@ -376,10 +382,64 @@ function recordAssist(g: Game, assist: Assist, challengeId = activeChallenge(g)?
   if (challengeId) addAssist(g.state.challengeAssists[challengeId] ??= [], assist)
 }
 
-function recordEvidence(g: Game, ev: Evidence) {
-  g.state.evidence.push(ev)
-  g.state.profile = applyEvidenceByLang(g.state.profile, ev)
-  g.state.memoryRevision++
+export interface RecordEvidenceMeta {
+  /** Palavra-alvo (`vocab:de:tüte`), nó (`freiburg:hug_dia`) ou desafio (`ev.challengeId`). */
+  alvo?: string
+  /** Cena/nó associado para o controle de intervalo por cena (`historico`); omitido em vocabulário e desafios fora de diálogo. */
+  cena?: string
+  /** Frase produzida pelo jogador (`fala`/`escrita`); omitida para vocabulário ou desafios sem frase. */
+  frase?: string
+  /** Palavras-alvo do léxico presentes na produção (`vocabKey`), para a exceção de novidade de cena. */
+  palavras?: readonly string[]
+}
+
+function nomeIdioma(lang: string): string {
+  const l = lang.trim().toLowerCase()
+  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'zh' ? 'mandarim' : l
+}
+
+/**
+ * Registra evidência pedagógica e atualiza perfil + elo com regra anti-repetição:
+ * - Se `scoreEvidence(ev).demonstrado > 0`, tenta somar ao elo (`somarAoElo`).
+ * - Se aceita: soma ao elo, aplica demonstração + exposição no `profile` e avisa quando cruza um marco de elo.
+ * - Se bloqueada (teto diário por par ou intervalo crescente): não soma ao elo e registra apenas exposição no `profile`.
+ */
+export function recordEvidence(g: Game, ev: Evidence, meta?: RecordEvidenceMeta): boolean {
+  const s = g.state
+  s.evidence.push(ev)
+  const sc = scoreEvidence(ev)
+  const lang = ev.lang.trim().toLowerCase()
+  let contouElo = false
+  if (sc.demonstrado > 0) {
+    const eloAntes = eloDe(pontosDoElo(s, lang))
+    const base = pontosDemonstrados(s.profile, lang)
+    const alvo = meta?.alvo ?? ev.challengeId
+    contouElo = somarAoElo(s.hero, {
+      lang,
+      alvo,
+      skill: ev.skill,
+      cena: meta?.cena,
+      frase: meta?.frase,
+      palavras: meta?.palavras,
+      delta: sc.demonstrado,
+      diaReal: diaDe(clock(s)),
+      base,
+    })
+    if (contouElo) {
+      s.profile = applyEvidenceByLang(s.profile, ev)
+      const eloAgora = eloDe(pontosDoElo(s, lang))
+      if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
+        const quem = lang === g.city.lang.trim().toLowerCase() ? g.city.provaElo : undefined
+        push(g, [{ kind: 'level', text: `Seu ${nomeIdioma(lang)} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])
+      }
+    } else {
+      s.profile = applyExposureByLang(s.profile, ev)
+    }
+  } else {
+    s.profile = applyEvidenceByLang(s.profile, ev)
+  }
+  s.memoryRevision++
+  return contouElo
 }
 
 function recordWordsFromLines(g: Game, lines: Line[], fonte: VocabSource, scene: string) {
@@ -413,7 +473,7 @@ function recordWordsFromText(g: Game, text: string, autonomous: boolean, ok: boo
         challengeId: ch?.id ?? `vocab:${e.key}`, lang: g.city.lang, skill: 'vocabulario',
         ok: true, firstTry: true, assists: ['nenhuma'], t: now, producaoPropria: true,
         detalhe: `Recuperou ${w.de} sem a palavra na fala ou nas opções.`,
-      })
+      }, { alvo: `vocab:${e.key}` })
     } else {
       e.said++
       if (ok) review(s.vocab, e.key, 'reconheceu-assistido', { now })
@@ -525,7 +585,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.usedInfo = []
   s.nodeText = []
   s.nodeMistakes = 0
-  s.nodePriorAttempt = s.attemptedNodes.includes(`${s.level}:${id}`)
+  s.nodePriorAttempt = priorAttempt(s, id)
   s.purchaseError = null
   s.nodeAssists = []
   if (glossAgora(g) === 'sempre') {
@@ -601,9 +661,20 @@ export function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string 
   expandClueAliases(g.city, g.state.flags)
 }
 
+/**
+ * Tentativa anterior do mesmo nó vale por dia real: no dia seguinte o ritual volta a contar
+ * (elos da main: teto diário e intervalo 1/3/7/14 d). Chave simples `nível:nó` continua gravada
+ * (saves antigos e Théo); `nível:nó@dia` marca o dia. Sem marca de dia, vale a chave simples.
+ */
+function priorAttempt(s: State, node: string): boolean {
+  const plain = `${s.level}:${node}`
+  if (s.attemptedNodes.includes(`${plain}@${diaDe(clock(s))}`)) return true
+  return s.attemptedNodes.includes(plain) && !s.attemptedNodes.some(k => k.startsWith(`${plain}@`))
+}
 function rememberAttempt(s: State) {
-  const key = `${s.level}:${s.node}`
-  if (s.node && !s.attemptedNodes.includes(key)) s.attemptedNodes.push(key)
+  if (!s.node) return
+  const plain = `${s.level}:${s.node}`
+  for (const key of [plain, `${plain}@${diaDe(clock(s))}`]) if (!s.attemptedNodes.includes(key)) s.attemptedNodes.push(key)
 }
 
 /**
@@ -665,20 +736,23 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     return
   }
   s.purchaseError = null
-  const eloAntes = eloDe(pontosDoElo(s, g.city.lang))
-  const perfilAntes = pontosDemonstrados(s.profile, g.city.lang)
-  const cena = s.node ?? '?'
   try { escolher(g, choice, ownWords, input) } finally {
-    somarAoElo(s.hero, g.city.lang, cena, pontosDemonstrados(s.profile, g.city.lang) - perfilAntes, diaDe(clock(s)), perfilAntes)
-    conferirElosEMedalhas(g, eloAntes)
+    conferirElosEMedalhas(g)
   }
 }
 
-/** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */
-function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
+/** Palavras do léxico da cidade presentes no texto demonstrado (chaves `vocabKey`), para o elo saber se há novidade. */
+function palavrasAlvo(g: Game, texto: string): string[] {
+  const vistas = new Set<string>()
+  for (const w of g.city.lexicon) if (wordRe(w).test(texto)) vistas.add(vocabKey(g.city.lang, w.de))
+  return [...vistas]
+}
+
+/** Depois de cada escolha: confirma prova de elo concluída e medalhas que passaram a valer, de surpresa. */
+function conferirElosEMedalhas(g: Game) {
   const s = g.state
   const lang = g.city.lang
-  const idioma = lang === 'fr' ? 'francês' : lang === 'de' ? 'alemão' : lang
+  const idioma = nomeIdioma(lang)
   // Prova passou: confirma um tier por vez (troféu na coleção do herói).
   if (s.flags.includes('elo:prova-ok')) {
     s.flags = s.flags.filter(f => f !== 'elo:prova-ok')
@@ -687,12 +761,6 @@ function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
       s.hero.collection.push(trofeu(lang, prox))
       push(g, [{ kind: 'level', text: `Elo de ${idioma}: ${ELO_NOME[prox]}!` }])
     }
-  }
-  // A evidência passou do confirmado: avisa onde está a prova (uma vez por tier alcançado).
-  const eloAgora = eloDe(pontosDoElo(s, lang))
-  if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
-    const quem = g.city.provaElo
-    push(g, [{ kind: 'level', text: `Seu ${idioma} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])
   }
   for (const m of g.rpg.medalhas ?? []) {
     const item = `medalha-${m.id}`
@@ -734,11 +802,17 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     if (f.startsWith('item:')) s.flags = s.flags.filter(old => !old.startsWith('item:'))
     flag(s, f)
   }
+  const eloMeta: RecordEvidenceMeta = {
+    alvo: `${g.city.id}:${nodeId ?? '?'}`,
+    cena: nodeId ?? '?',
+    frase: ownWords,
+    palavras: ownWords ? palavrasAlvo(g, ownWords) : undefined,
+  }
   if (!choice.ok) {
     s.stats.mistakes++
     s.nodeMistakes++
     recordWordsFromText(g, ownWords ?? choice.de, false, false, ch)
-    recordEvidence(g, ev)
+    recordEvidence(g, ev, eloMeta)
     if (ch?.contexto.evento === 'barco_pego') recordAssist(g, 'escolha-guiada', ch.id)
     show(g, [...(choice.reply ?? [])])
     return
@@ -791,7 +865,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     s.stats.info++
     s.usedInfo.push(choice.de)
     recordWordsFromText(g, ownWords ?? choice.de, false, true, ch)
-    recordEvidence(g, ev)
+    recordEvidence(g, ev, eloMeta)
     // A resposta do NPC esclarece o turno; não reclassificar a próxima tentativa como autônoma.
     recordAssist(g, 'escolha-guiada', ch?.id)
     show(g, [...(choice.reply ?? [])])
@@ -805,7 +879,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   const nonEvidenceExit = choice.effect === 'ignorar' || (choice.effect === 'fechar' && !meaningfulClose) || Boolean(choice.set?.includes('rennen:nein'))
   if (!nonEvidenceExit) {
     recordWordsFromText(g, ownWords ?? choice.de, scoreEvidence(ev).demonstrado > 0, true, ch)
-    recordEvidence(g, ev)
+    recordEvidence(g, ev, eloMeta)
   }
   // Contadores históricos de atividade continuam separados de demonstrações.
   if (firstTry) for (const w of g.city.lexicon) {
@@ -922,7 +996,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? cs.find(c => answerKey(c.de) === answerKey(text)) ?? matchChoice(text, cs)
+  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? cs.find(c => answerKey(c.de) === answerKey(text)) ?? matchChoice(text, cs, g.city.lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -948,14 +1022,19 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
 const answerKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
 const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
-const toks = (t: string) => fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+// Partículas por idioma: hanzi como 了/的 também aparecem em japonês e não podem sumir da resposta de lá.
+const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
+const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
+const toks = (t: string, lang?: string) => semEspaco(t)
+  ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
+  : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
-export function matchChoice(text: string, choices: Choice[]): Choice | null {
-  const said = new Set(toks(text))
+export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
+  const said = new Set(toks(text, lang))
   if (!said.size) return null
   let best: Choice | null = null, score = 0
   for (const c of choices) {
-    const ct = toks(c.de)
+    const ct = toks(c.de, lang)
     if (!ct.length) continue
     const hit = ct.filter(w => said.has(w) || [...said].some(x => x.length > 3 && (x.startsWith(w.slice(0, 4)) || w.startsWith(x.slice(0, 4))))).length
     const sc = hit / Math.max(ct.length, Math.min(said.size, 4))
@@ -1060,7 +1139,7 @@ export function grab(g: Game) {
         assists: finalBoatAssists,
         t: clock(s),
         modalidade: ch.modalidade,
-      })
+      }, { alvo: ch.id })
     }
     logOnce(s, 'Pegou o barco errado; a reação da Lena ajudou a entender qual era.')
     return false
@@ -1082,7 +1161,7 @@ export function grab(g: Game) {
       detalhe: hasCue
         ? 'Identificou o barco após a pista escrita (não mede escuta).'
         : 'Resgatou o barco sem pista linguística de identificação confirmada.',
-    })
+    }, { alvo: ch.id })
     delete s.challengeAssists[ch.id]
   }
   s.stats.raceTime = s.t
@@ -1133,9 +1212,9 @@ export function setNpcFocus(g: Game, npcId: string | null, walk = true) {
 }
 
 /** Caminhada até um destino indicado por um painel, contornando obstáculos. */
-export function walkTo(g: Game, target: Vec) {
+export function walkTo(g: Game, target: Vec, avoid?: (p: Vec) => boolean) {
   if (g.state.phase !== 'explorar') return
-  const route = walkingRoute(activeCollisionMap(g), g.state.player, target)
+  const route = walkingRoute(activeCollisionMap(g), g.state.player, target, avoid)
   g.state.target = route.shift() ?? null
   g.state.route = route
 }
@@ -1235,6 +1314,15 @@ export function triggerProfessionAction(g: Game, actionId: string, npcId: string
   s.lastProfessionResult = res
   s.memoryRevision++
   return res
+}
+
+/** Posição (e faixa de movimento inicial) do personagem de `lostItem`, para rotas guiadas não abrirem diálogo no caminho. */
+export function lostItemPersonZone(g: Game): { pos: Vec; band?: [Vec, Vec] } | null {
+  if (!g.city.lostItem) return null
+  const a = g.map.anchors.lena
+  return g.state.boat === 'antes'
+    ? { pos: g.state.lena, band: [{ x: a.x - 4, z: a.z }, { x: a.x + 4, z: a.z }] }
+    : { pos: g.state.lena }
 }
 
 // A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.
@@ -1437,7 +1525,7 @@ function lostItemStep(g: Game, dt: number): boolean {
           assists: assists.length ? assists : ['nenhuma'],
           t: clock(s),
           modalidade: ch.modalidade,
-        })
+        }, { alvo: ch.id })
       }
     }
     const talkable = !s.flags.includes('ajudando') || s.flags.includes('ignorou')
@@ -1521,6 +1609,8 @@ function raceStep(g: Game, dt: number) {
 /** No roteiro do robô, revisitas de storylets já concluídos não substituem o próximo objetivo.
  * Um capítulo novo de morador, por outro lado, volta a ser um objetivo legítimo. */
 const pendingNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
+  // Morador ainda não apareceu (ex.: Henri antes da carta, `if: 'pista:strassburg'`) não vira objetivo.
+  if (n.if && !has(g.state, n.if)) return false
   const hasStories = Boolean(g.city.storylets?.some(st => st.npcId === n.id || n.storyletIds?.includes(st.id)))
   if (n.capitulos?.length || !hasStories) {
     const cap = capituloAtual(g.state, n)
@@ -1532,6 +1622,16 @@ const pendingNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
   if (n.done && g.state.flags.includes(n.done)) return false
   const st = resolveNpcStorylet(g.state, g.city, n.id)
   return Boolean(st && !st.conditions?.repeatable)
+}
+
+/**
+ * Objetivo guiado das cidades sem `lostItem`: segue o enredo da main (capítulos → spots → estação).
+ * Moradores só de storylets (#21, sem capítulos, ex.: Camille e Théo) ficam abertos pelo quadro e pelo foco,
+ * mas não disputam a seta do começo (regra 1: escolha livre, nada empurrado).
+ */
+const guidedNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
+  const pureStorylet = !n.capitulos?.length && Boolean(g.city.storylets?.some(st => st.npcId === n.id || n.storyletIds?.includes(st.id)))
+  return !pureStorylet && pendingNpcObjective(g, n)
 }
 
 /** Onde está o que importa agora (seta de A1, câmera do robô, foco do quadro de escolhas). */
@@ -1554,7 +1654,7 @@ export function objectivePos(g: Game): Vec | null {
   }
   if (s.freeExplore) return null
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => pendingNpcObjective(g, n))?.at
+    return g.city.npcs.find(n => guidedNpcObjective(g, n))?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
@@ -1601,7 +1701,7 @@ export function hint(g: Game): string {
     return 'Explore livremente: escolha um morador em Missões ou consulte o Guia.'
   }
   if (!g.city.lostItem) {
-    const pendingNpc = g.city.npcs.some(n => pendingNpcObjective(g, n))
+    const pendingNpc = g.city.npcs.some(n => guidedNpcObjective(g, n))
     if (pendingNpc) return objetivo(g) ?? g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`

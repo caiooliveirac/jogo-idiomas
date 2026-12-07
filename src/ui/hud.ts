@@ -7,6 +7,16 @@ import {
 } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
+  activeDiscoveryDestination,
+  discoveryPointPosition,
+  discoveryTargetPosition,
+  nearbyDiscoveryArrival,
+  nearbyDiscoveryPoint,
+  type DiscoveryDef,
+  type NearbyDiscoveryArrivalMatch,
+  type NearbyDiscoveryPointMatch,
+} from '../core/descobertas.ts'
+import {
   activeInterior, interiorLabels, nearbyInteriorAction, nearbyPortal,
   type NearbyInteriorAction, type NearbyPortalMatch,
 } from '../core/interiores.ts'
@@ -22,7 +32,7 @@ import { suggestedQuestions } from '../core/conhecimento.ts'
 import { hasAudio, muted as audioMuted, onAudioMute, speak, stop as stopAudio } from '../audio.ts'
 import { currentMotifState, getMotif, onMotifChange, playMotif, stopMotif, type MotifId, type MotifPlaybackState } from '../audio-motivos.ts'
 import type { View } from '../render/scene.ts'
-import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedWords, type ChallengeDef, type ChoiceReason } from './pedagogia-bridge.ts'
+import { cityChallenges, isChallengeDone, langDisplayName, speechLang, questEvidence, savedWords, type ChallengeDef, type ChoiceReason } from './pedagogia-bridge.ts'
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
@@ -31,8 +41,15 @@ import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento }
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
-/** Distância (m) em que o nome da pessoa mais próxima aparece; além disso, nenhum nome flutua. */
-export const ROTULO_PESSOA_M = 4
+/** Distância (m) em que aparece o rótulo da coisa ou pessoa mais próxima; além disso, nenhum nome flutua. */
+export const ROTULO_PERTO_M = 2.5
+/** O único rótulo do mundo: o mais próximo a até ROTULO_PERTO_M, nenhum em conversa. */
+export function rotuloVisivel<T extends [string, string, { x: number; z: number }, ...unknown[]]>(candidatos: T[], jogador: { x: number; z: number }, emConversa: boolean): T[] {
+  if (emConversa) return []
+  const d = (c: T) => Math.hypot(c[2].x - jogador.x, c[2].z - jogador.z)
+  const perto = candidatos.filter(c => d(c) <= ROTULO_PERTO_M).sort((a, b) => d(a) - d(b))[0]
+  return perto ? [perto] : []
+}
 
 const LEVEL_HINT: Record<Level, string> = {
   A1: 'Gestos, duas palavras e tradução sempre visível.',
@@ -85,6 +102,10 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     ? `Visita nº ${opts.visits + 1}.${opts.friend && opts.lang === 'de' ? ' A praça lembra das suas escolhas.' : ''}`
     : opts.lang === 'fr'
       ? 'Uma praça viva com vários moradores disponíveis em francês.'
+      : opts.lang === 'ja'
+      ? 'Uma manhã na rua do templo, em japonês.'
+      : opts.lang === 'zh'
+      ? 'Uma manhã perto da Torre do Tambor, em mandarim.'
       : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'
 
   const continueLabel = opts.hasProgress
@@ -420,6 +441,8 @@ export interface HudPedagogyHooks {
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
   onOpenOrder?: (match: NearbyOrderMatch) => void
+  discoveries?: readonly DiscoveryDef[]
+  onOpenDiscovery?: (match: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch) => void
   /** jogador saiu da conversa (✕, despedida) */
   onSairConversa?: () => void
   onEnterInterior?: (portal: NearbyPortalMatch) => void
@@ -455,6 +478,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   }
 
   let activeNearbyOrder: NearbyOrderMatch | null = null
+  let activeNearbyDiscovery: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch | null = null
   let activeNearbyPortal: NearbyPortalMatch | null = null
   let activeInteriorAct: NearbyInteriorAction | null = null
   let lastBannerInteriorId = ''
@@ -475,7 +499,22 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       return
     }
     const order = ped?.orders?.length ? nearbyOrderPoint(g, ped.orders) : null
-    if (order && activeNearbyOrder?.order.id === order.order.id) ped?.onOpenOrder?.(order)
+    if (order) {
+      if (activeNearbyOrder?.order.id === order.order.id) ped?.onOpenOrder?.(order)
+      return
+    }
+    const discovery = ped?.discoveries?.length
+      ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
+      : null
+    if (
+      discovery
+      && activeNearbyDiscovery?.discovery.id === discovery.discovery.id
+      && ('target' in discovery
+        ? 'target' in activeNearbyDiscovery && activeNearbyDiscovery.target.id === discovery.target.id
+        : !('target' in activeNearbyDiscovery))
+    ) {
+      ped?.onOpenDiscovery?.(discovery)
+    }
   }
 
   function renderDialog(g: Game) {
@@ -644,9 +683,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     else mic.onclick = () => {
       if (!currentTurn()) return
       stopAudio()
-      const r = new SRClass()
-      r.lang = g.city.lang === 'fr' ? 'fr-FR' : 'de-DE'
-      r.interimResults = false
+      const r = new SRClass(); r.lang = speechLang(g.city.lang); r.interimResults = false
       mic.classList.add('on')
       r.onresult = ev => {
         if (!currentTurn()) return
@@ -769,18 +806,23 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const nearOrder = !inside && !c && !nearPortal && s.phase === 'explorar' && ped?.orders?.length
         ? nearbyOrderPoint(g, ped.orders)
         : null
+      const nearDiscovery = !inside && !c && !nearPortal && !nearOrder && s.phase === 'explorar' && ped?.discoveries?.length
+        ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
+        : null
       activeInteriorAct = nearAct
       activeNearbyPortal = nearPortal
       activeNearbyOrder = nearOrder
+      activeNearbyDiscovery = nearDiscovery
       const btn = $('#acao')
       const convite = !c && s.phase === 'explorar' ? s.convite : null
-      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder
+      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
       btn.classList?.toggle('falar', Boolean(convite))
       if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
       else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
       else if (nearAct) btn.textContent = nearAct.label
       else if (nearPortal) btn.textContent = nearPortal.label
       else if (nearOrder) btn.textContent = nearOrder.actionLabel
+      else if (nearDiscovery) btn.textContent = nearDiscovery.actionLabel
 
       const banner = document.querySelector<HTMLElement>('#interior-banner')
       if (banner) {
@@ -835,38 +877,44 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
 
-      const tags: [string, string, { x: number; z: number }, number, boolean][] = []
+      // Nada de nomes espalhados pelo mundo (Caio, 06/12): no máximo UM rótulo, o da coisa ou pessoa
+      // mais próxima com que dá para interagir, a até ROTULO_PERTO_M, e nenhum durante a conversa.
+      // Nomes de rua e setas de direção ficam só no minimapa.
+      const candidatos: [string, string, { x: number; z: number }, number, boolean, string?][] = []
       if (inside) {
         for (const lbl of interiorLabels(inside, s.hugWork)) {
-          tags.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
+          candidatos.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
         }
       } else {
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-        for (const l of g.map.labels) tags.push([l.text, l.text, l.at, 0.3, false])
-        // Nome de pessoa não flutua no mundo: só o da mais próxima, quando dá para falar com ela
-        // (até 4 m) e fora de diálogo. Placas e lugares continuam como antes.
-        const pessoas: [string, string, { x: number; z: number }, number][] = g.city.npcs.filter(x => x.node)
-          .map(n => {
-            const t = g.city.speakers[n.who] ?? n.id
-            return [t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, n.at, 2.3]
-          })
+        for (const n of g.city.npcs.filter(x => x.node)) {
+          const t = g.city.speakers[n.who] ?? n.id
+          candidatos.push([t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, n.at, 2.3, true])
+        }
         if (g.city.lostItem) {
           const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
-          pessoas.push(['Lena', lenaText, s.lena, 1.6])
+          candidatos.push(['Lena', lenaText, s.lena, 1.6, true])
         }
-        const longe = (a: { x: number; z: number }) => Math.hypot(a.x - s.player.x, a.z - s.player.z)
-        const perto = s.node ? undefined : pessoas.filter(p => longe(p[2]) <= ROTULO_PESSOA_M).sort((a, b) => longe(a[2]) - longe(b[2]))[0]
-        if (perto) tags.push([perto[0], perto[1], perto[2], perto[3], true])
-        for (const sp of g.city.spots ?? []) tags.push([sp.label, sp.label, sp.at, 1.6, true])
-        for (const p of orderProps) tags.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
-        for (const st of g.map.stations ?? []) tags.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
+        for (const sp of g.city.spots ?? []) candidatos.push([sp.label, sp.label, sp.at, 1.6, true])
+        for (const p of orderProps) candidatos.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])
+        for (const def of ped?.discoveries ?? []) {
+          if (def.sourcePoint.cityId === g.city.id) {
+            candidatos.push([`disc:src:${def.id}`, `🗺️ ${def.sourcePoint.label}`, discoveryPointPosition(def.sourcePoint, g.city, g.map), 2.1, true, 'rotulo npc descoberta-ponto'])
+          }
+          const dest = activeDiscoveryDestination(def, s.discoveries[def.id])
+          if (dest && dest.cityId === g.city.id) {
+            candidatos.push([`disc:dest:${def.id}`, `★ ${dest.target.title}`, discoveryTargetPosition(dest.target, g.map), 2.3, true, 'rotulo npc descoberta-destino'])
+          }
+        }
+        for (const st of g.map.stations ?? []) candidatos.push([`🚉 ${st.label}`, `🚉 ${st.label}`, st.at, 0.3, false])
       }
+      const tags = rotuloVisivel(candidatos, s.player, !!s.node)
       const activeKeys = new Set<string>()
-      for (const [key, text, at, y, isNpc] of tags) {
+      for (const [key, text, at, y, isNpc, explicitClass] of tags) {
         activeKeys.add(key)
         let el = labels.get(key)
         if (!el) { el = document.createElement('div'); $('#rotulos').appendChild(el); labels.set(key, el) }
-        el.className = 'rotulo' + (isNpc ? ' npc' : '')
+        el.className = explicitClass ?? ('rotulo' + (isNpc ? ' npc' : ''))
         el.textContent = text
         const p = view.project(at, y)
         el.hidden = !p.visible

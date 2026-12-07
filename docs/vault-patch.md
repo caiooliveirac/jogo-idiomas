@@ -1,36 +1,36 @@
-# Patch do vault (`~/Idiomas/Idiomas`, só no Mac)
+# Patch do vault (`~/Idiomas/Idiomas`)
 
-> Vault inacessível/não sincronizado. Reconcilie, rode `npm run peso` e remova os blocos copiados.
+> Sem vault. Reconcilie no Mac, rode `npm run peso` e remova blocos copiados.
 
-## `00-decisoes.md` (≤ 2,6 KB)
+## `00-decisoes.md`
 ```markdown
-- Núcleo pedagógico (#1, PR #12): missão por interesse ou habilidade; RPG ≠ proficiência; recompensa só por evidência; sem bloqueio CEFR → `docs/pedagogia.md`.
-- Constituição e validador (05–06/12, #14/#16/#86): raiz `docs/constituicao.md` → 6 contratos, `AGENTS.md` (protocolo comum), `npm run validar` no `check`, check verde → produção automática.
-- #21 + main (#48/#137/#142–#144): 16/4 opções livres, capítulos por condição, bis do Théo, memória única, diário, ações do herói e bicicleta.
+- Núcleo (#1/#12): missão por interesse/habilidade; RPG ≠ proficiência; prêmio só por evidência; CEFR livre → `docs/pedagogia.md`.
+- Constituição (05/12, #14/#16): `docs/constituicao.md` → 6 contratos (`docs/pedagogia.md` + `docs/contratos/*.md`), `npm run validar` no `check`, `sem-merge`/aprovação.
+- #21 (#48/#137/#454): mundo não linear; 16/4 opções livres, memória por NPC, diário, guia e viagem por pista.
 ```
 
-## `inicio.md` (≤ 2 KB)
+## `inicio.md`
 ```markdown
-- Constituição, matriz e roteador dos 6 contratos → `docs/constituicao.md` (carregar só o contrato pertinente).
-- Núcleo pedagógico → `specs/pedagogia.md` · `docs/pedagogia.md`
+- Constituição/roteador (6 contratos sob demanda) → `docs/constituicao.md`
+- Pedagogia → `specs/pedagogia.md` · `docs/pedagogia.md`
 ```
 
-## `01-pendentes.md` (≤ 3 KB) — o Caio decide jogando
+## `01-pendentes.md`
 ```markdown
-- Escala da rua: validar câmera no ombro e caminhada de 1,45 m/s no celular.
-- P-26 Rigor no preview? Demonstração só na 1ª tentativa sem ajuda; ajuda/repetição = exposição; digitado ≠ fala.
-- P-27 Fila única `vocab.ts`, SM-2 até auditar FSRS legado. Curva/teto diário?
-- P-28 Ficha: RPG separado de 6 skills linguísticas + previsão. Nomes/ordem?
-- P-29 Liberdade: meta de 6–7 opções simultâneas está boa? Quantas no primeiro pacote de Freiburg?
-- P-30 Agenda: 3 novidades/dia (encontro, oportunidade, surpresa) + arco semanal; tamanho do bônus de assiduidade?
-- P-31 Densidade: 12–16 NPCs úteis, 2–3 figurantes, 6–8 locais; piso 30 FPS mobile. Confirmar após medir 4/8/12 animados.
-- P-32 Custo: autorizar roteador barato de intenção (#7) ou ficar só no determinístico?
-- P-33 Pesquisa de design: agente com web e revisão independente por ideia nova?
-- P-34 Japão/China: após densidade/FPS de Strasbourg (#8).
-- P-35 Trem: retorno sem travar por saldo (regra 12); reembolso Henri (19,90 € uma vez), conferir equilíbrio no preview.
+- Escala: validar câmera no ombro e passo 1,45 m/s no celular.
+- P-26 Rigor: 1ª tentativa sem ajuda = demonstrado; ajuda/repetição = exposição; digitado ≠ fala?
+- P-27 `vocab.ts` único, SM-2 até auditar FSRS. Curva/teto diário?
+- P-28 Ficha: RPG vs 6 skills + previsão. Nomes/ordem?
+- P-29 Liberdade: 6–7 opções simultâneas? Quantas no 1º pacote de Freiburg?
+- P-30 Agenda: 3 novidades/dia + arco semanal; bônus de assiduidade?
+- P-31 Densidade: 12–16 NPCs, 2–3 figurantes, 6–8 locais; piso 30 FPS mobile (medir 4/8/12).
+- P-32 Custo: roteador barato de intenção (#7) ou só determinístico?
+- P-33 Pesquisa: agente web + revisão independente por ideia?
+- P-34 Japão/China: escolher cidades só após Strasbourg provar pacote (#8).
+- P-35 Trem: retorno Strasbourg→Freiburg cortesia sem saldo (regra 12). Confirmar preview.
 ```
 
-## `specs/pedagogia.md` (≤ 1,6 KB)
+## `specs/pedagogia.md`
 ```markdown
 # Spec — Núcleo pedagógico e validador
 Missão por interesse/habilidade, RPG ≠ proficiência, vocabulário único, CEFR livre. Contratos: `docs/constituicao.md`, `docs/pedagogia.md`, `src/core/pedagogia.ts`, `src/core/validar-conteudo.ts`.
@@ -42,11 +42,29 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-codex-revisao-115.md` (≤ 1 KB)
+## `handoffs/2026-12-06-2-bis-ill-main.md`
 ```markdown
-- Estado: #115 revisa a árvore da #114; main 0a94c9d é ancestral real da branch local (sem push/deploy).
-- Mudou: escala de Lena 1,65 m/coluna, ruas largas, Bächle/Fischerau, protocolo; memória única do Théo, áudio, save v3, robô e rotas.
-- Verificação: matriz 384 percursos, 12 cruzamentos NPC/estojo e gates em `docs/evidencias/issue-115/`; relatório `docs/evidencias/issue-21/revisao-merge-f7639a4.md`.
-- Próximo: orquestrador preservar ancestralidade no candidato #46 e publicar preview para checagem jogável.
-- Pendências: vault sem acesso de escrita; arte/animações, mudo, Guia/Diário, ergonomia e FPS em aparelho real.
+- #48 (#74/#80): escala/3ª pessoa, #60 e #47/#71 conciliados; áudio para em resposta/encomenda; save v3 mantém pistas, bis, world/diary/orders.
+- Prova: `docs/evidencias/issue-48/revisao-pos-merge.txt`.
+- Preview: Strasbourg (estojo Ill, mudo, dedicatória, Henri), Freiburg (Hug).
+```
+
+## `handoffs/2026-12-06-1-encomendas.md`
+```markdown
+- #47 t3: 2 encomendas por dados; pista/ajuda/erro persistem; prêmio único; escuta: MP3 em só áudio; passagem de prática no replay sem saldo.
+- Prova: `docs/evidencias/issue-47/verificacao.md`; escala no check.
+```
+
+## `handoffs/2026-12-06-codex-revisao-descobertas.md`
+```markdown
+- Estado: #93/r2t6 (#136), main f64b515 incorporada por merge real; revisão local.
+- Mudou: atalhos conciliados, rotas guiadas evitam moradores e a ronda inteira; gate de âncora reforçado.
+- Verificado: check/build/turista e provas em docs/evidencias/issue-136/.
+- Próximo: orquestrador integra em mission/93; dono confere preview do PR #119.
+- Pendências: vault inacessível, julgamento visual/áudio real, NPCs #46 e FSRS-6.
+```
+
+## `specs/elos-e-conquistas.md`
+```markdown
+- Anti-repetição (#203): máx. 1×/dia real por par/cena; repetir volta após 1, 3, 7, 14 dias ou (outro dia) palavra-alvo nova; bloqueio = só exposição; nunca rebaixa; saves antigos válidos. `elos.test.ts › intervalo crescente: o ritual em 5 dias seguidos soma no máximo 3 vezes; em 8 dias não chega a Prata`
 ```

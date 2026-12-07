@@ -44,6 +44,36 @@ describe('mundo e trem', () => {
     expect(s.hero.money).toBe(3000 - 120)
   })
 
+  for (const level of LEVELS) it(`${level}: Kyoto (japonês) roda na mesma engine com o mesmo herói`, () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('kyoto')
+    const hero = newHero('kyoto'); hero.level = 2
+    const { content, map } = world.cities.kyoto
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.hero.items.dango).toBe(1)
+    expect(s.hero.level).toBe(2)
+  })
+
+  it("Freiburg tem trem para Xi'an e vice-versa; a viagem leva o herói à estação 西安站", () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('xian')
+    expect(destinations(world, 'xian').map(d => d.to)).toContain('freiburg')
+    const h = newHero()
+    expect(travel(h, world, 'xian').ok).toBe(true)
+    expect(h.city).toBe('xian')
+    expect(world.cities.xian.country).toBe('China')
+    expect(world.cities.xian.content.lang).toBe('zh')
+  })
+
+  for (const level of LEVELS) it(`${level}: Xi'an (mandarim) roda na mesma engine: Xiǎo Yún fecha, Lǎo Mǎ lembra e encerra`, () => {
+    const hero = newHero('xian'); hero.level = 2
+    const { content, map } = world.cities.xian
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.flags).toEqual(expect.arrayContaining(['xiaoyun:oi', 'xiaoyun:beiyuanmen', 'laoma:pediu', 'laoma:paomo']))
+    expect(s.hero.items.paomo).toBe(1)
+    expect(s.hero.money).toBe(3000 - 300)
+  })
+
   it('toda cidade tem estação no mapa e moradores com nós existentes', () => {
     for (const { content, map } of Object.values(world.cities)) {
       expect(map.stations?.length).toBeGreaterThan(0)
@@ -63,7 +93,7 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
 
     expect(content.lang).toBe('fr')
     expect(content.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'camille', 'theo'])
-    expect(Object.keys(content.speakers).sort()).toEqual(['camille', 'henri', 'joris', 'roux', 'theo'])
+    expect(Object.keys(content.speakers).sort()).toEqual(['camille', 'henri', 'joris', 'plaque', 'roux', 'theo']) // plaque: placas dos fios da main
 
     // Posições caminháveis e fora de colisão
     for (const npc of content.npcs) {
@@ -84,7 +114,8 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
     }
 
     // Rótulos funcionais no mapa
-    const labelTexts = map.labels.map(l => l.text)
+    // main: a Gare é o rótulo da estação (map.stations), não um rótulo solto
+    const labelTexts = [...map.labels.map(l => l.text), ...(map.stations ?? []).map(st => st.label)]
     for (const expected of ['Bouquiniste Henri', 'Boulangerie Roux', 'Maison Kammerzell', 'Cathédrale', 'Quai de l’Ill · ~ l’Ill ~', 'Gare']) {
       expect(labelTexts).toContain(expected)
     }
@@ -227,7 +258,8 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
   it('travelMotives destaca pista:strasbourg-livro quando ativa (via flags ou diário) e mantém viagem livre sem pista', () => {
     // Sem pista: convite livre, nunca bloqueado por CEFR
     const livre = travelMotives(world, 'freiburg', [])
-    expect(livre).toHaveLength(1)
+    expect(livre.map(m => m.to)).toEqual(['strasbourg', 'kyoto', 'xian']) // trilhos da main: Strasbourg, Kyoto e Xi'an
+    expect(livre.every(m => !m.temPista && !m.bloqueadaPorNivel)).toBe(true)
     expect(livre[0]).toMatchObject({
       to: 'strasbourg',
       temPista: false,
@@ -266,11 +298,11 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
   it('cityDensityMetrics reporta métricas reais e consistentes comparadas à regra 9', () => {
     const metrics = cityDensityMetrics(world)
-    expect(Object.keys(metrics).sort()).toEqual(['freiburg', 'strasbourg'])
+    expect(Object.keys(metrics).sort()).toEqual(['freiburg', 'kyoto', 'strasbourg', 'xian'])
 
     const fb = metrics.freiburg
     expect(fb.idioma).toBe('de')
-    expect(fb.npcsUteis).toBe(21)
+    expect(fb.npcsUteis).toBe(22) // 21 da #21 + Haruto (main)
     expect(fb.figurantes).toBe(1) // Flanierer
     expect(fb.locaisNomeados).toBeGreaterThanOrEqual(6)
     expect(fb.desafios).toBeGreaterThanOrEqual(7)
@@ -284,11 +316,11 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
     expect(sx.idioma).toBe('fr')
     expect(sx.npcsUteis).toBe(5)
     expect(sx.figurantes).toBe(0)
-    expect(sx.locaisNomeados).toBe(6)
+    expect(sx.locaisNomeados).toBe(8) // main: Rue Mercière e ruas nomeadas
     expect(sx.desafios).toBe(5)
     expect(sx.opcoesSimultaneas).toBe(4)
     expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 5, min: 12, max: 16, status: 'abaixo', faltamParaMinimo: 7 })
     expect(sx.referenciaRegra9.figurantes).toMatchObject({ atual: 0, min: 2, max: 3, status: 'abaixo', faltamParaMinimo: 2 })
-    expect(sx.referenciaRegra9.locaisNomeados).toMatchObject({ atual: 6, min: 6, max: 8, status: 'na-faixa', faltamParaMinimo: 0 })
+    expect(sx.referenciaRegra9.locaisNomeados).toMatchObject({ atual: 8, min: 6, max: 8, status: 'na-faixa', faltamParaMinimo: 0 })
   })
 })

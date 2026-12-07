@@ -582,5 +582,16 @@ describe('regressão issue #22: progresso persiste após barquinho, padaria e fi
     expect(strasbourgHtml).toContain('francês')
     expect(strasbourgHtml).not.toContain('Freiburg')
     expect(strasbourgHtml).not.toContain('alemão')
+
+    const xianHtml = renderStartScreenHtml({
+      cityName: "Xi'an · Torre do Tambor",
+      lang: 'zh',
+      visits: 0,
+      friend: false,
+      hasProgress: false,
+    })
+    expect(xianHtml).toContain("Xi'an")
+    expect(xianHtml).toContain('Uma manhã perto da Torre do Tambor, em mandarim.')
+    expect(xianHtml).toContain('mandarim')
   })
 })

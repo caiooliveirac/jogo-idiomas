@@ -1,0 +1,8 @@
+# npm run check — exit 0
+ Test Files  74 passed (74)
+      Tests  823 passed (823)
+matriz do currículo em dia
+
+# npm run build — exit 0
+[32m✓ built in 624ms[39m
+[32m✓ built in 164ms[39m

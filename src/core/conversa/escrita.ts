@@ -1,0 +1,149 @@
+// Escrita e romanização para casar o que o jogador escreveu com itens do currículo (sem DOM).
+// O jogador pode escrever na escrita nativa, em romanização ou em português; aqui só se compara.
+// ja: katakana → hiragana, romaji (Hepburn ou digitação de teclado) → hiragana.
+// zh: pinyin sem tons (marcas ou números). ar/arz: sem harakat/tatweel; "franco" (3 = ع, 7 = ح) em minúsculas.
+// de/fr (alfabeto latino): por PALAVRA inteira (" ein brot bitte "), sem acento; ß = ss; ä/ö/ü sem trema
+// (o alvo também aceita ae/oe/ue: `variantesLatinas`). Tirar os espaços faria "Rot, bitte" casar em "Brot, bitte".
+
+const ROMAJI: Record<string, string> = {
+  kya: 'きゃ', kyu: 'きゅ', kyo: 'きょ', sha: 'しゃ', shu: 'しゅ', sho: 'しょ', sya: 'しゃ', syu: 'しゅ', syo: 'しょ',
+  cha: 'ちゃ', chu: 'ちゅ', cho: 'ちょ', tya: 'ちゃ', tyu: 'ちゅ', tyo: 'ちょ', nya: 'にゃ', nyu: 'にゅ', nyo: 'にょ',
+  hya: 'ひゃ', hyu: 'ひゅ', hyo: 'ひょ', mya: 'みゃ', myu: 'みゅ', myo: 'みょ', rya: 'りゃ', ryu: 'りゅ', ryo: 'りょ',
+  gya: 'ぎゃ', gyu: 'ぎゅ', gyo: 'ぎょ', ja: 'じゃ', ju: 'じゅ', jo: 'じょ', jya: 'じゃ', jyu: 'じゅ', jyo: 'じょ',
+  bya: 'びゃ', byu: 'びゅ', byo: 'びょ', pya: 'ぴゃ', pyu: 'ぴゅ', pyo: 'ぴょ',
+  shi: 'し', chi: 'ち', tsu: 'つ', tu: 'つ', si: 'し', ti: 'ち', fu: 'ふ', hu: 'ふ', ji: 'じ', zi: 'じ', di: 'ぢ', du: 'づ',
+  ka: 'か', ki: 'き', ku: 'く', ke: 'け', ko: 'こ', sa: 'さ', su: 'す', se: 'せ', so: 'そ',
+  ta: 'た', te: 'て', to: 'と', na: 'な', ni: 'に', nu: 'ぬ', ne: 'ね', no: 'の',
+  ha: 'は', hi: 'ひ', he: 'へ', ho: 'ほ', ma: 'ま', mi: 'み', mu: 'む', me: 'め', mo: 'も',
+  ya: 'や', yu: 'ゆ', yo: 'よ', ra: 'ら', ri: 'り', ru: 'る', re: 'れ', ro: 'ろ', wa: 'わ', wo: 'を',
+  ga: 'が', gi: 'ぎ', gu: 'ぐ', ge: 'げ', go: 'ご', za: 'ざ', zu: 'ず', ze: 'ぜ', zo: 'ぞ',
+  da: 'だ', de: 'で', do: 'ど', ba: 'ば', bi: 'び', bu: 'ぶ', be: 'べ', bo: 'ぼ',
+  pa: 'ぱ', pi: 'ぴ', pu: 'ぷ', pe: 'ぺ', po: 'ぽ', a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お',
+}
+const CHAVES = Object.keys(ROMAJI).sort((a, b) => b.length - a.length)
+
+/** Katakana → hiragana (ー vira a vogal longa depois, só para comparar). */
+export function hiragana(s: string): string {
+  return s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))
+}
+
+/** Romaji → hiragana. Aceita Hepburn com mácron (ō), "ou"/"oo", n' e consoante dobrada (kitte → きって). */
+export function romajiParaKana(entrada: string): string {
+  let s = entrada.toLowerCase().normalize('NFD').replace(/[̄̂]/g, ':').normalize('NFC')
+  s = s.replace(/([aeiou]):/g, (_, v: string) => v + (v === 'o' ? 'u' : v === 'e' ? 'i' : v))
+  let out = ''
+  for (let i = 0; i < s.length;) {
+    const c = s[i]
+    if (!/[a-z]/.test(c)) { out += c; i++; continue }
+    if (c === 'n' && (s[i + 1] === "'" || s[i + 1] === undefined || !/[aeiouy]/.test(s[i + 1]))) {
+      out += 'ん'; i += s[i + 1] === "'" ? 2 : 1; continue
+    }
+    if (c !== 'n' && c === s[i + 1] && /[bcdfghjkmprstvwz]/.test(c)) { out += 'っ'; i++; continue }
+    const k = CHAVES.find(k => s.startsWith(k, i))
+    if (k) { out += ROMAJI[k]; i += k.length; continue }
+    out += c; i++
+  }
+  return out
+}
+
+const sinais = /[\s、。，．,.!?！？「」『』…~〜・:;"'()（）\-]/g
+
+/** Forma comparável de um texto em japonês: hiragana, sem pontuação nem espaços; romaji vira kana. */
+export function normalizarJa(texto: string): string {
+  const t = texto.normalize('NFKC')
+  const kana = /[a-z]/i.test(t) ? romajiParaKana(t) : t
+  return hiragana(kana).replace(sinais, '').replace(/ー/g, '')
+}
+
+/** Pinyin ou hanzi comparável: sem tons, sem espaços, minúsculo. */
+export function normalizarZh(texto: string): string {
+  return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[1-5]/g, '').replace(sinais, '').replace(/ü|v/g, 'u')
+}
+
+/** Árabe sem harakat e tatweel; "franco" minúsculo sem espaços. */
+export function normalizarAr(texto: string): string {
+  return texto.normalize('NFC').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .toLowerCase().replace(/[\s،؟.!?,'-]/g, '')
+}
+
+/** Idiomas escritos em alfabeto latino, com espaço entre as palavras: comparam por palavra inteira. */
+export const LATINOS: ReadonlySet<string> = new Set(['de', 'fr', 'en', 'es', 'it'])
+export const ehLatino = (lang: string) => LATINOS.has(lang)
+
+/** Latim comparável por palavra: " ich moechte eine brezel bitte " ('' se não há palavra). ß → ss, sem acentos. */
+export function normalizarLatino(texto: string): string {
+  const t = texto.normalize('NFKC').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  return t ? ` ${t} ` : ''
+}
+
+/** Formas aceitas de um alvo em alemão: "möchte" casa com "möchte", "mochte" e "moechte". */
+export function variantesLatinas(alvo: string): string[] {
+  const expandido = alvo.replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+  return [...new Set([normalizarLatino(alvo), normalizarLatino(expandido)])].filter(Boolean)
+}
+
+/** O texto (cru ou já normalizado) contém o alvo como palavra(s) inteira(s), com ou sem trema/ß?
+ *  `normalizarLatino` é idempotente, então normaliza sempre: texto cru com espaço inicial (" Ich möchte…")
+ *  não escapa da comparação por causa de maiúscula/trema. */
+export function contemPalavras(texto: string, alvo: string): boolean {
+  const t = normalizarLatino(texto)
+  return Boolean(t) && variantesLatinas(alvo).some(v => t.includes(v))
+}
+
+export function normalizar(lang: string, texto: string): string {
+  if (lang === 'ja') return normalizarJa(texto)
+  if (lang === 'zh') return normalizarZh(texto)
+  if (lang === 'ar' || lang === 'arz') return normalizarAr(texto)
+  if (ehLatino(lang)) return normalizarLatino(texto)
+  return texto.toLowerCase().replace(sinais, '')
+}
+
+/** Palavras de alemão frequentes (A1) que não existem como palavra em português: prova de que o jogador escreveu em alemão. */
+const PALAVRAS_DE = new Set(('ich du sie er es wir ihr ist bin bist sind seid hat habe hast haben das der die den dem des ein eine einen einem nicht kein keine und oder aber '
+  + 'bitte danke hallo tschuss tschuess nein was wo wie wer woher wohin wann warum heute morgen gestern hier dort jetzt null eins zwei drei vier funf fuenf sechs sieben acht neun zehn '
+  + 'gut sehr mit ohne fur fuer kaffee brezel brezeln guten tag abend morgen moechte mochte heisse heisst kann konnen koennen mochten ich mein meine dein deine ihre noch auch '
+  + 'gern gerne viel wieder zusammen frau herr entschuldigung genau toll schoen alles nichts etwas immer nur uhr holz boot fahrrad werkstatt baeckerei backerei '
+  // Objetos das fichas e palavras curtas do dia a dia: sem elas, "Kette da?" / "Werkzeug da?" (2 palavras, 1 substantivo)
+  // caem abaixo de 0,3 e o alemão curto vira português. Todas inequivocamente alemãs (não existem em português).
+  + 'kette kiste tute nusszopf werkzeug form brot milch zucker tee kuchen auf aus bis wiedersehen kostet langsamer bedeutet spat '
+  + 'messen markieren ruhig vorsicht kaputt schnell deutsch brasilien name nie oft fertig bereit zuruck allein '
+  // #420: objetos de Frau Yilmaz, Martina Seidel e Dr. Lenz (sem trema, com e sem "e": Äpfel = apfel/aepfel).
+  + 'apfel aepfel birne birnen traube trauben markt markte maerkte stammtisch saft safte saefte wein ratsel raetsel kamm kamme kaemme '
+  + 'archiv buch bucher buecher schild schilder '
+  // #426 (revisão): plurais e o ß de Maß que faltavam — "Maß da?", "Maße da?", "Archive da?", "Stammtische da?"
+  // caíam em português (fracaoNativa 0). ß → ss: Maß = mass, Maße = masse. Nenhuma delas existe em português
+  // ("massa", "arquivo", "mercado" são outras palavras). "mas" sozinho NÃO entra: é português.
+  + 'mass masse archive stammtische').split(' '))
+
+/** Proporção do texto na escrita do idioma (para saber se o jogador escreveu no idioma ou em português).
+ *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão: lista acima). */
+export function fracaoNativa(lang: string, texto: string): number {
+  if (ehLatino(lang)) {
+    if (lang !== 'de') return 0
+    const ps = normalizarLatino(texto).trim().split(' ').filter(Boolean)
+    return ps.length ? ps.filter(p => PALAVRAS_DE.has(p)).length / ps.length : 0
+  }
+  const re = lang === 'ja' ? /[぀-ヿ一-鿿]/ : lang === 'zh' ? /[一-鿿]/ : /[؀-ۿ]/
+  const letras = [...texto].filter(c => /\p{L}/u.test(c))
+  return letras.length ? letras.filter(c => re.test(c)).length / letras.length : 0
+}
+
+const PALAVRAS_PT = /\b(o|a|que|é|eu|você|voce|não|nao|isso|como|se|diz|qual|de|do|da|um|uma|para|por|com|meu|minha|gosto|quero|sim|obrigad[oa]|tudo|bem|me|ajuda|porque|quando|onde|muito)\b/gi
+
+/** O jogador escreveu em português (ponte)? Heurística barata: palavras-função do português.
+ *  Com `lang` latino, alemão curto ("Ist sie da?", "Um zehn!") não conta: palavras do idioma pesam contra. */
+export function parecePortuguesBr(texto: string, lang = ''): boolean {
+  const n = (texto.match(PALAVRAS_PT) ?? []).length
+  const total = texto.split(/\s+/).filter(Boolean).length
+  if (!total || n / total < 0.3) return false
+  if (ehLatino(lang) && fracaoNativa(lang, texto) * total >= n) return false
+  return true
+}
+
+/** Nome do idioma em português (prompt, memória confirmada, interface). */
+export const NOME_IDIOMA: Record<string, string> = { ja: 'japonês', zh: 'mandarim', arz: 'árabe', ar: 'árabe', de: 'alemão', fr: 'francês', en: 'inglês', es: 'espanhol' }
+export const nomeIdioma = (lang: string) => NOME_IDIOMA[lang] ?? lang
+
+/** O que o modo local "ouve" quando o jogador só chegou perto (abre com a saudação do morador). */
+export const SAUDACAO_LOCAL: Record<string, string> = { ja: 'こんにちは', zh: '你好', arz: 'اهلا', ar: 'مرحبا', de: 'Hallo', fr: 'Bonjour' }

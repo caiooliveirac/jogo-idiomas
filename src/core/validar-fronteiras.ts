@@ -25,14 +25,16 @@ export function validateModuleBoundary(file: string, source: string, kind: 'core
   for (const match of stripped.matchAll(modules)) {
     const [, typeOnly, clause, , target] = match
     const local = /^\.\/(?!\.\.)[\w/-]+\.(?:ts|json)$/.test(target) && !target.includes('/../')
+    // Submódulos do núcleo (ex.: core/conversa/*.ts, main) podem importar irmãos do núcleo um nível acima.
+    const parentCore = kind === 'core' && /(?:^|\/)core\/[\w-]+\/[\w.-]+$/.test(file) && /^\.\.\/[\w-]+\.ts$/.test(target)
     const data = /^\.\.\/content\/data\/[\w/-]+\.json$/.test(target) || target === '../content/escala.ts'
-    const core = /^(?:\.\.\/)+core\/[\w-]+\.ts$/.test(target)
+    const core = /^(?:\.\.\/)+core\/(?:[\w-]+\/)?[\w-]+\.ts$/.test(target)
     const name = target.split('/').at(-1)
     const schema = name === 'pedagogia.ts' &&
       /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
     const loader = name === 'storylets.ts' &&
       /^\{\s*(?:loadStoryletPack|loadCityPack)(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
-    if (!(kind === 'core' ? local || data : local || (core && (typeOnly || schema || loader)))) add('impure-import', target)
+    if (!(kind === 'core' ? local || data || parentCore : local || (core && (typeOnly || schema || loader)))) add('impure-import', target)
   }
   const code = stripped.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ')
   if (/\b(?:import\s*\(|require\s*\()/.test(code)) add('impure-import', 'importação dinâmica/require')

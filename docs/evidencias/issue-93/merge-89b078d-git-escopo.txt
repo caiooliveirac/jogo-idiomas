@@ -1,0 +1,107 @@
+# Verificação de escopo e merge com origin/main (89b078d)
+HEAD: 5f8a8a52ce0c8783c0203c0adb7e1056c76b53cb
+Parent 1 (mission/93 anterior): 7458f67a7023f22170ab39ee0794ef050119a003
+Parent 2 (origin/main): 89b078d7d8d5a4fe3e586709a8e29366d9f022ff
+merge-base --is-ancestor 89b078d HEAD: OK (exit 0)
+
+## Arquivos alterados pelo merge commit (HEAD^1..HEAD)
+ .claude/skills/jogo-aprender/SKILL.md |    6 +-
+ index.html                            |   25 +-
+ public/modelos/CREDITOS.md            |    2 +-
+ public/modelos/mia_diorama.glb        |  Bin 0 -> 1064396 bytes
+ public/voz/manifest.json              | 1902 ++++++++++++++++++++++++++++++++-
+ scripts/dados/FONTES.md               |    3 +
+ scripts/dados/regua-base.json         |    4 +-
+ src/content/elenco.ts                 |   10 +-
+ src/content/freiburg-cap3.ts          |   29 +
+ src/content/freiburg-cap8.ts          |   88 ++
+ src/content/freiburg-cap9.ts          |   66 ++
+ src/content/freiburg-fios.ts          |   14 +
+ src/content/freiburg-krokodil.ts      |  202 ++++
+ src/content/freiburg-mosaik.ts        |  211 ++++
+ src/content/freiburg.ts               |   48 +-
+ src/content/nivelamento.ts            |   30 +
+ src/content/rostos.ts                 |  101 +-
+ src/content/rpg.ts                    |    3 +
+ src/content/strasbourg.ts             |    2 +-
+ src/core/conversa.test.ts             |   75 ++
+ src/core/elos.test.ts                 |   13 +-
+ src/core/elos.ts                      |   27 +-
+ src/core/game.ts                      |  122 ++-
+ src/core/krokodil.test.ts             |  117 ++
+ src/core/moradores.test.ts            |   70 +-
+ src/core/mosaik.test.ts               |  131 +++
+ src/core/nivelamento.test.ts          |   64 ++
+ src/core/nivelamento.ts               |   61 ++
+ src/core/rpg.ts                       |    4 +-
+ src/core/sem-glosa.test.ts            |   72 ++
+ src/core/turista.test.ts              |    2 +-
+ src/core/types.ts                     |   11 +-
+ src/core/validar-conteudo.test.ts     |    4 +-
+ src/main.ts                           |   35 +-
+ src/render/elenco.test.ts             |    7 +-
+ src/render/rosto.ts                   |    5 +-
+ src/ui/descobertas-revisao.test.ts    |   17 +-
+ src/ui/ficha.ts                       |   89 +-
+ src/ui/hud.ts                         |  116 +-
+ src/ui/missao.ts                      |    6 +-
+ src/ui/painel-ui.test.ts              |   35 +-
+ src/ui/painel.css                     |   93 +-
+ src/ui/painel.ts                      |  165 ++-
+ 43 files changed, 3891 insertions(+), 196 deletions(-)
+
+## Arquivos diferentes entre origin/main (89b078d) e HEAD
+ docs/evidencias/issue-107/check-build.txt          |  209 ++
+ docs/evidencias/issue-107/turista.txt              |   68 +
+ .../issue-113/base-atual-check-build-turista.txt   |  249 ++
+ docs/evidencias/issue-113/check-build-turista.txt  |  245 ++
+ docs/evidencias/issue-113/escopo-e-base.txt        |   95 +
+ docs/evidencias/issue-113/qa-ui-e-cli.txt          |   55 +
+ .../issue-130/merge-main-check-build-turista.txt   |  353 +++
+ docs/evidencias/issue-136/build.txt                |   20 +
+ docs/evidencias/issue-136/check.txt                |  170 ++
+ docs/evidencias/issue-136/convivencia.txt          |  202 ++
+ docs/evidencias/issue-136/git.txt                  |   47 +
+ docs/evidencias/issue-136/handoff.md               |    5 +
+ docs/evidencias/issue-136/turista.txt              |   69 +
+ docs/evidencias/issue-182/check-build.txt          |  776 ++++++
+ docs/evidencias/issue-182/git-escopo.txt           |  103 +
+ docs/evidencias/issue-182/turista-lexico.txt       |  129 +
+ .../issue-93/merge-d53c990-check-build.txt         |  776 ++++++
+ .../issue-93/merge-d53c990-git-escopo.txt          |   69 +
+ docs/evidencias/issue-93/merge-d53c990-lexico.txt  |   13 +
+ docs/evidencias/issue-93/merge-d53c990-turista.txt |  110 +
+ .../issue-93/merge-f64b515-check-build-turista.txt |  585 +++++
+ docs/evidencias/issue-93/r2t6-issue-136.md         |    6 +
+ docs/evidencias/issue-95/check-build.txt           |  208 ++
+ docs/evidencias/issue-96/check-build.txt           |  208 ++
+ docs/vault-patch.md                                |   23 +-
+ index.html                                         |   49 +-
+ scripts/turista.mjs                                |   18 +-
+ scripts/validar-entrega.mjs                        |   22 +
+ .../descobertas/camille-orientacao-gare.json       |  915 +++++++
+ src/content/descobertas/index.ts                   |   14 +
+ src/content/descobertas/klara-mapa-kaufhaus.json   |  915 +++++++
+ src/content/rpg.ts                                 |    2 +
+ src/core/descobertas-casos.test.ts                 |  582 +++++
+ src/core/descobertas-convivencia.test.ts           |   89 +
+ src/core/descobertas.test.ts                       | 1520 ++++++++++++
+ src/core/descobertas.ts                            | 2620 ++++++++++++++++++++
+ src/core/game.ts                                   |   24 +-
+ src/core/map.ts                                    |    4 +-
+ src/core/pedagogia.ts                              |  160 +-
+ src/core/validar-entrega.test.ts                   |   16 +
+ src/main.ts                                        |  178 +-
+ src/ui/descobertas-revisao.test.ts                 |  659 +++++
+ src/ui/descobertas.test.ts                         | 1197 +++++++++
+ src/ui/descobertas.ts                              | 1066 ++++++++
+ src/ui/hud.ts                                      |   66 +-
+ src/ui/minimapa.ts                                 |   32 +-
+ src/ui/missao.ts                                   |    4 +-
+ src/ui/painel.ts                                   |    2 +-
+ src/ui/pedagogia-bridge.ts                         |   43 +-
+ src/ui/trem.ts                                     |   45 +-
+ 50 files changed, 14953 insertions(+), 82 deletions(-)
+
+## Verificação de caminhos proibidos (public/, src/render/, mapas/cidades/elenco/rostos/encomendas/interiores/nivelamento/elos/ficha/painel.css) vs origin/main
+ZERO diferenças em caminhos fora do escopo contra origin/main.

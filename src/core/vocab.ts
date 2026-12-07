@@ -103,10 +103,13 @@ const ARTICLES: Record<string, RegExp> = {
   en: /^(?:the|an|a)\s+/i,
   es: /^(?:el|la|los|las|un|una|unos|unas)\s+/i,
   pt: /^(?:o|a|os|as|um|uma|uns|umas)\s+/i,
+  // Mandarim não tem artigo: nunca tirar nada do começo (pinyin "a " ou "o " não é artigo).
+  zh: /(?!)/,
 }
 const ALL_ARTICLES = /^(?:(?:de\s+l['’]|l['’]|d['’])|(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|de\s+la|du|des|le|la|les|un|une|the|an|a|el|los|las|una|unos|unas|o|os|as|um|uma|uns|umas)\s+)/i
 
-const EDGE_PUNCT = /^[\s.,!?;:„“"''()[\]…—–-]+|[\s.,!?;:„“"''()[\]…—–-]+$/g
+// Inclui pontuação CJK (mandarim/japonês): ，、。！？；：（）「」『』《》〈〉【】
+const EDGE_PUNCT = /^[\s.,!?;:„“"''()[\]…—–\-，、。！？；：（）「」『』《》〈〉【】·]+|[\s.,!?;:„“"''()[\]…—–\-，、。！？；：（）「」『』《》〈〉【】·]+$/g
 const round2 = (n: number) => Math.round(n * 100) / 100
 
 /** Limpa espaços e pontuação nas bordas sem perder o artigo. */

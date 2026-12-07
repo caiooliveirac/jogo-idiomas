@@ -1,0 +1,208 @@
+Command exited with code 0.
+
+Command output:
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/pedagogia.test.ts (31 tests) 150ms
+ ✓ src/core/descobertas.test.ts (14 tests) 80ms
+ ✓ src/core/theo-bis.test.ts (30 tests) 128ms
+ ✓ src/ui/theo-bis-ui.test.ts (22 tests) 121ms
+ ✓ src/core/turista.test.ts (19 tests) 975ms
+   ✓ pureza e formato do relatório (3)
+     ✓ CLI scripts/turista.mjs executa com --json (exit 0) e retorna exit 1 em regressão 615ms
+ ✓ src/core/encomendas-hug.test.ts (11 tests) 79ms
+ ✓ src/core/encomendas.test.ts (13 tests) 43ms
+ ✓ src/audio-motivos.test.ts (14 tests) 35ms
+ ✓ src/ui/encomendas-revisao.test.ts (25 tests) 196ms
+ ✓ src/ui/hud.test.ts (15 tests) 89ms
+ ✓ src/core/validar-conteudo.test.ts (20 tests) 96ms
+ ✓ src/ui/memoria.test.ts (20 tests) 292ms
+ ✓ src/core/vocab.test.ts (13 tests) 21ms
+ ✓ src/ui/encomendas.test.ts (6 tests) 20ms
+ ✓ src/core/game.test.ts (27 tests) 457ms
+ ✓ src/ui/encomendas-hug.test.ts (4 tests) 17ms
+ ✓ src/ui/vocab.test.ts (8 tests) 18ms
+ ✓ src/ui/missao.test.ts (9 tests) 22ms
+ ✓ src/render/elenco.test.ts (6 tests) 3701ms
+   ✓ elenco: escala, passo e gestos (6)
+     ✓ todo clipe citado no elenco existe no modelo ou nos pacotes dele 819ms
+     ✓ heroi: cada clipe do pacote transferido mantém rosto, pernas e pé no chão do original 1467ms
+     ✓ hug: cada clipe do pacote transferido mantém rosto, pernas e pé no chão do original 945ms
+     ✓ lena: cada clipe do pacote transferido mantém rosto, pernas e pé no chão do original 385ms
+ ✓ src/ui/ficha.test.ts (5 tests) 18ms
+ ✓ src/core/comportamento.test.ts (6 tests) 30ms
+ ✓ src/core/validar-entrega.test.ts (1 test) 1906ms
+   ✓ CLI aceita repo válido e rejeita mutações reais com status não zero 1904ms
+ ✓ src/core/rpg.test.ts (6 tests) 58ms
+ ✓ src/core/trabalho.test.ts (5 tests) 187ms
+ ✓ src/core/world.test.ts (7 tests) 26ms
+ ✓ src/render/casario.test.ts (3 tests) 124ms
+ ✓ src/render/scene.test.ts (1 test) 10ms
+ ✓ src/render/postura.test.ts (2 tests) 526ms
+ ✓ src/core/casario.test.ts (3 tests) 7ms
+ ✓ src/render/marcos.test.ts (2 tests) 5ms
+
+ Test Files  30 passed (30)
+      Tests  348 passed (348)
+   Start at  12:21:37
+   Duration  15.68s (tests 81%, import 12%, transform 6%, worker 1%)
+
+    Isolate  30 workers spawned · ~123ms startup each (spawn + environment, per file)
+             at least ~3.56s faster with isolate: false — reuses workers across files instead of one per file
+
+OK  CLAUDE.md: 793 B / 1024 B
+OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4459 B / 4608 B
+OK  docs/vault-patch.md: 3655 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2071 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 1836 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1105 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 187 B / 2048 B
+OK  patch/01-pendentes.md: 1127 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 334 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 250 B / 1024 B
+peso fixo por sessão: 3578 B ≈ 1022 tokens (sem contrato sob demanda)
+Encomendas validadas: 2 · variantes: 4
+OK  CLAUDE.md: 793 B / 1024 B
+OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4459 B / 4608 B
+OK  docs/vault-patch.md: 3655 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2071 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 1836 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1105 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 187 B / 2048 B
+OK  patch/01-pendentes.md: 1127 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 334 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 250 B / 1024 B
+peso fixo por sessão: 3578 B ≈ 1022 tokens (sem contrato sob demanda)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 2 · Quests: 1 · Desafios: 5
+  [PASS] freiburg (de) — densidade: 2 NPCs úteis (meta 12–16), 2 figurantes (meta 2–3), 6 locais nomeados / 7 placas (meta 6–8) · áudio: 1/114 MP3 (0.9%), 4713 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 1 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 4 placas (meta 6–8) · áudio: 0/106 MP3 (0%), 8750 chars pendentes
+Áudio (read-only public/voz/): 1 MP3 em disco · manifest.json: 1/105 marcados com bytes · total mundo: 1/220 MP3, 13463 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (87 arquivos)
+Constituição: 47 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+Oclusão geométrica testa três pontos do corpo contra volumes sólidos a 30 Hz. A copa é aproximada por um volume.
+Tamanho e espaço livre são projeções de câmera. Contraste, beleza, compreensão e FPS em aparelho físico exigem avaliação visual.
+OK    janelaAlturaM (vidro da fachada) 1.4200 [1.05, 1.65]
+OK    peitorilM (base do vidro) 0.8600 [0.75, 1.05]
+OK    calcadaM (malha da calçada) 1.6500 [1.2, 2.5]
+OK    andarM (térreo até primeiro pavimento) 3.4000 [2.8, 3.6]
+OK    andarM (primeiro até segundo pavimento) 3.0500 [2.8, 3.6]
+OK    macanetaM (centro da maçaneta) 1.0300 [0.85, 1.15]
+OK    bancoM (superfície do assento) 0.4600 [0.4, 0.52]
+OK    balcaoM (superfície do balcão) 0.9500 [0.85, 1.1]
+OK    ruaM (seção transversal da rua) 6.0000 [4, 9]
+OK    portaAlturaM (verga) 2.1200 [2, 2.3]
+OK    portaLarguraM (batentes) 1.0400 [0.9, 1.2]
+OK    corredorLivreM (centro caminhável no vão) 0.3200 [0.2, 0.6]
+OK    obstaculoBloqueia (avanço contra obstáculo) 1.0000 [1, 1]
+OK    batentesBloqueiam (dois lados do vão) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    alturaM (ator em repouso) 1.7400 [1.69, 1.8]
+OK    larguraM (ator em repouso) 0.5752 [0.4, 0.66]
+OK    atorCabeNoVao (corpo e arquitetura) 1.0000 [1, 1]
+OK    velocidadeMps (teclado, reta de 10 m) 1.4500 [1.4, 1.5]
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+
+> build
+> vite build && node scripts/escala.mjs --json > dist/escala.json
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 64 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         23.22 kB │ gzip:   5.65 kB
+dist/assets/calibracao-ui-dC-S21TT.js    2.53 kB │ gzip:   1.44 kB
+dist/assets/index-Pcap2bmg.js            2.73 kB │ gzip:   1.32 kB
+dist/assets/main-CAKCflyC.js           173.43 kB │ gzip:  53.02 kB
+dist/assets/input-COjjBcAM.js          837.83 kB │ gzip: 223.72 kB
+
+✓ built in 350ms

@@ -16,7 +16,9 @@ describe('revisão independente do merge', () => {
     erros: mask & 8 ? 1 : 0, bracoErrado: !!(mask & 16), perguntar: !!(mask & 32),
   }))
   for (const { content, map } of Object.values(world.cities)) {
-    for (const level of LEVELS) {
+    // Robô de ponta a ponta: só as cidades do enredo com fim fechado (barquinho em Freiburg, croissant em Strasbourg);
+    // Kyoto e Xi'an (main) têm o próprio robô em seus testes. As rotas abaixo seguem cobrindo as 4 cidades.
+    if (content.id === 'freiburg' || content.id === 'strasbourg') for (const level of LEVELS) {
       for (const opt of variants) {
         it(`robô ${content.id}/${level}/${JSON.stringify(opt)}`, () => {
           const s = runBot(newGame(content, map, level, { now: 1000 }, rpg), step, opt)

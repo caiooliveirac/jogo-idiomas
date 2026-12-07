@@ -1,0 +1,68 @@
+
+> curriculo
+> node scripts/curriculo.mjs zh
+
+   10 zh.pron.pinyin                               sem forma  tiyan-shenghuo · Unidade de pronúncia
+   11 zh.pron.quatro-tons                          ouve e diz tiyan-shenghuo · Unidade de pronúncia
+   12 zh.pron.mudanca-de-tom                       ouve e diz tiyan-shenghuo · Unidade de pronúncia
+  100 zh.can.cumprimentar                          só ouve    tiyan-shenghuo · Lição 1 (Hello) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  101 zh.can.apresentar-se                         ouve e diz tiyan-shenghuo · Lição 1 (Hello) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  102 zh.can.agradecer-e-desculpar                 ouve e diz tiyan-shenghuo · Lição 1 (Hello) · objetivo 3 (desdobrado por nós a partir do título da lição)
+  150 zh.gram.shi                                  ouve e diz tiyan-shenghuo · Lição 1 (Hello) · gramática 1
+  151 zh.gram.ma-pergunta                          ouve e diz tiyan-shenghuo · Lição 1 (Hello) · gramática 2
+  152 zh.gram.jiao-nome                            ouve e diz tiyan-shenghuo · Lição 1 (Hello) · gramática 3
+  200 zh.can.dizer-as-horas                        ouve e diz tiyan-shenghuo · Lição 2 (What time is it now) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  201 zh.can.dizer-datas                           ouve e diz tiyan-shenghuo · Lição 2 (What time is it now) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  250 zh.gram.ji-quantos                           ouve e diz tiyan-shenghuo · Lição 2 (What time is it now) · gramática 1
+  251 zh.gram.tempo-antes-do-verbo                 sem forma  tiyan-shenghuo · Lição 2 (What time is it now) · gramática 2
+  300 zh.can.perguntar-preco                       ouve e diz tiyan-shenghuo · Lição 3 (How much does the sweater cost) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  301 zh.can.pechinchar                            ouve e diz tiyan-shenghuo · Lição 3 (How much does the sweater cost) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  350 zh.gram.duoshao                              ouve e diz tiyan-shenghuo · Lição 3 (How much does the sweater cost) · gramática 1
+  351 zh.gram.classificadores-basicos              ouve e diz tiyan-shenghuo · Lição 3 (How much does the sweater cost) · gramática 2
+  352 zh.gram.zhe-na                               ouve e diz tiyan-shenghuo · Lição 3 (How much does the sweater cost) · gramática 3
+  400 zh.can.pedir-comida                          ouve e diz tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  401 zh.can.dizer-restricao-alimentar             ouve e diz tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  402 zh.can.pedir-a-conta                         ouve e diz tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · objetivo 3 (desdobrado por nós a partir do título da lição)
+  450 zh.gram.yao-querer                           ouve e diz tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · gramática 1
+  451 zh.gram.bu-negacao                           ouve e diz tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · gramática 2
+  500 zh.can.falar-do-trabalho                     só ouve    tiyan-shenghuo · Lição 5 (What do you do) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  501 zh.can.falar-da-familia                      falta      tiyan-shenghuo · Lição 5 (What do you do) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  550 zh.gram.shenme                               ouve e diz tiyan-shenghuo · Lição 5 (What do you do) · gramática 1
+  551 zh.gram.de-posse                             ouve e diz tiyan-shenghuo · Lição 5 (What do you do) · gramática 2
+  552 zh.gram.you-ter                              só ouve    tiyan-shenghuo · Lição 5 (What do you do) · gramática 3
+  600 zh.can.telefonar                             falta      tiyan-shenghuo · Lição 6 (Is Jenny in) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  601 zh.can.deixar-recado                         falta      tiyan-shenghuo · Lição 6 (Is Jenny in) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  650 zh.gram.zai-estar                            ouve e diz tiyan-shenghuo · Lição 6 (Is Jenny in) · gramática 1
+  651 zh.gram.qing                                 ouve e diz tiyan-shenghuo · Lição 6 (Is Jenny in) · gramática 2
+  700 zh.can.perguntar-caminho                     ouve e diz tiyan-shenghuo · Lição 7 (Go straight ahead) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  701 zh.can.pegar-taxi-ou-metro                   ouve e diz tiyan-shenghuo · Lição 7 (Go straight ahead) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  750 zh.gram.nar-onde                             ouve e diz tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 1
+  751 zh.gram.wang-direcao                         ouve e diz tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 2
+  752 zh.gram.zenme                                ouve e diz tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 3
+  800 zh.can.descrever-onde-mora                   falta      tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  801 zh.can.localizar-coisas                      ouve e diz tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  850 zh.gram.localizadores                        ouve e diz tiyan-shenghuo · Lição 8 (Where is your new house) · gramática 1
+  900 zh.can.explicar-sintomas                     ouve e diz tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  901 zh.can.comprar-remedio                       só ouve    tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  950 zh.gram.zenme-le                             só ouve    tiyan-shenghuo · Lição 9 (What's the matter with you) · gramática 1
+  951 zh.gram.le-mudanca                           ouve e diz tiyan-shenghuo · Lição 9 (What's the matter with you) · gramática 2
+ 1000 zh.can.pedir-conserto                        falta      tiyan-shenghuo · Lição 10 (Can you repair a computer) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1001 zh.can.dizer-o-que-sabe-fazer                ouve e diz tiyan-shenghuo · Lição 10 (Can you repair a computer) · objetivo 2 (desdobrado por nós a partir do título da lição)
+ 1050 zh.gram.hui-neng                             ouve e diz tiyan-shenghuo · Lição 10 (Can you repair a computer) · gramática 1
+ 1100 zh.can.falar-do-tempo                        só ouve    tiyan-shenghuo · Lição 11 (It's too cold) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1150 zh.gram.tai-le                               ouve e diz tiyan-shenghuo · Lição 11 (It's too cold) · gramática 1
+ 1151 zh.gram.hen-adjetivo                         ouve e diz tiyan-shenghuo · Lição 11 (It's too cold) · gramática 2
+ 1200 zh.can.pedir-servico                         falta      tiyan-shenghuo · Lição 12 (Please clean the table) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1250 zh.gram.bang                                 só ouve    tiyan-shenghuo · Lição 12 (Please clean the table) · gramática 1
+ 1500 zh.can.falar-de-gostos                       ouve e diz gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好)
+ 1501 zh.can.contar-a-rotina                       falta      gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好)
+ 1502 zh.can.falar-de-hobbies                      ouve e diz gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好)
+ 1600 zh.esc.hanzi-nivel-1                         sem forma  gf0025-2021 · 一级 · 汉字 (300)
+ 1601 zh.esc.hanzi-escrita-100                     sem forma  gf0025-2021 · 一级 · 手写汉字 (100)
+ 1700 zh.voc.nivel-1                               sem forma  hsk30-2025 · HSK1 词汇 (300)
+ 2700 zh.voc.nivel-2                               sem forma  hsk30-2025 · HSK2 词汇 (+200, total 500)
+ 3000 zh.can.comer-comida-de-xian                  ouve e diz jogo-xian · mercado do bairro muçulmano (planejado)
+ 3001 zh.can.pagar-com-celular                     ouve e diz jogo-xian · loja e quiosque (planejado)
+ 5000 zh.hab.escuta-sem-legenda                    sem forma  hsk30-2025 · HSK1 · 听力
+ 5001 zh.hab.digitar-pinyin                        sem forma  gf0025-2021 · 一级 · 汉字 (300)
+ 5002 zh.hab.apps-do-dia-a-dia                     sem forma  tiyan-shenghuo · Lição 3 (How much does the sweater cost)

@@ -272,7 +272,8 @@ describe('expansão de Freiburg em JSON (freiburg-mundo.json · regras 1, 2, 4 e
       }
     }
 
-    for (const f of readFlags) expect(writtenFlags.has(f), `flag lida sem produtor: ${f}`).toBe(true)
+    // `rev:<palavra>` é flag virtual do motor de reencontro (core/rev.ts, main): não tem produtor no JSON.
+    for (const f of readFlags) if (!f.startsWith('rev:')) expect(writtenFlags.has(f), `flag lida sem produtor: ${f}`).toBe(true)
     for (const f of writtenFlags) {
       if (externalFlags.has(f)) continue
       expect(readFlags.has(f), `flag escrita órfã: ${f}`).toBe(true)

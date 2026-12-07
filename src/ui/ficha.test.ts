@@ -8,11 +8,14 @@ import { newGame, step, sayFree, consultWord, saveWordInGame, askNpcOutOfQuest, 
 import { setJob } from '../core/rpg.ts'
 import {
   cityChallenges,
+  langDisplayName,
   priorities,
+  speechLang,
   suggestedReason,
   togglePriority,
 } from './pedagogia-bridge.ts'
 import { renderSheetHtml } from './ficha.ts'
+import { renderCadernoHtml } from './ficha.ts'
 
 describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
   it('mostra "Seu alemão" em Freiburg com todas as 6 habilidades (demonstrado × exposição) e atributos RPG de personagem', () => {
@@ -44,6 +47,18 @@ describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
     expect(html).toContain('Seu francês')
     expect(html).not.toContain('Seu alemão')
     expect(html).toContain('Banca da Madame Roux')
+  })
+
+  it('mandarim (zh): "Seu mandarim", elo de mandarim no caderno e voz zh-CN (cidade de teste, sem Xi\'an registrada)', () => {
+    const g = newGame({ ...freiburg, lang: 'zh' }, freiburgMapa, 'A1', {}, rpg)
+    const html = renderSheetHtml(g, { activePriorities: [], now: 1000 })
+    expect(html).toContain('Seu mandarim')
+    expect(html).not.toContain('Seu alemão')
+    expect(renderCadernoHtml(g)).toContain('Elo de mandarim')
+    expect(langDisplayName('zh')).toBe('mandarim')
+    expect(speechLang('zh')).toBe('zh-CN')
+    expect(speechLang(' ZH ')).toBe('zh-CN')
+    expect(speechLang('ja')).toBe('ja-JP')
   })
 
   it('priorizar destaca missões correspondentes sem trancar nenhuma', () => {

@@ -53,11 +53,8 @@ export const rpg: RpgCatalog = {
       utility: 'Pão clássico da Boulangerie Roux em Strasbourg.',
       routes: ['Pedido em francês na Boulangerie Roux'],
     },
-    {
-      id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca',
-      utility: 'Recado literário de Henri que abre a entrega da crônica com Herr Weber em Freiburg.',
-      routes: ['Conversa com Henri em Strasbourg, com ou sem pista anterior'],
-    },
+    { id: 'dango', name: 'だんご', pt: 'dango (bolinho de arroz no palito)', kind: 'comida' },
+    { id: 'paomo', name: '羊肉泡馍', pt: 'paomo de carneiro (pão partido no caldo, de Xi’an)', kind: 'comida' },
     {
       id: 'cancao-alsacia', name: 'Chanson d’Alsace', pt: 'canção alsaciana do Théo', kind: 'lembranca',
       utility: 'Lembrança musical compartilhada por Théo junto ao rio l’Ill em Strasbourg.',
@@ -69,16 +66,6 @@ export const rpg: RpgCatalog = {
       routes: ['Voltar ao estojo de acordeão no Quai de l’Ill após ouvir Théo e dedicar o bis'],
     },
     {
-      id: 'honig', name: 'Schwarzwaldhonig', pt: 'mel da Floresta Negra', kind: 'comida',
-      utility: 'Mel regional da barraca da Hanna; serve para fabricar pão temperado com mel.',
-      routes: ['Compra na barraca da Hanna na Münsterplatz', 'Compra com desconto após cortesia ou negociação'],
-    },
-    {
-      id: 'apfel', name: 'Marktapfel', pt: 'maçã da feira', kind: 'comida',
-      utility: 'Fruta fresca da feira da Münsterplatz.',
-      routes: ['Compra na barraca da Hanna na Münsterplatz', 'Presente na feira da Münsterplatz'],
-    },
-    {
       id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete',
       utility: 'Passagem ferroviária entre Freiburg (Hauptbahnhof) e Strasbourg (Gare), sem bloqueio por nível.',
       routes: ['Compra na estação Hauptbahnhof em Freiburg', 'Compra na estação Gare em Strasbourg'],
@@ -87,6 +74,34 @@ export const rpg: RpgCatalog = {
       id: 'carta-weber', name: 'Empfehlungsschreiben von Weber', pt: 'carta de recomendação do Herr Weber', kind: 'bilhete',
       utility: 'Abre diálogo direto, contexto literário e acolhida especial com o livreiro Henri na Maison Kammerzell em Strasbourg.',
       routes: ['Encomenda na Buchhandlung Weber na lateral leste da praça', 'Investigação com Herr Weber após pista da Klara'],
+    },
+    { id: 'mot-roux', name: 'Mot de Madame Roux', pt: 'bilhete da Madame Roux para o Théo', kind: 'lembranca' },
+    { id: 'wanderbuch-dedicace-henri', name: 'Dédicace · Bouquiniste Henri', pt: 'dedicatória do Henri no caderno: primeiro trabalho de aprendiz', kind: 'lembranca' },
+    { id: 'wanderbuch-tampon-roux', name: 'Tampon · Boulangerie Roux', pt: 'carimbo da padaria Roux no caderno', kind: 'lembranca' },
+    { id: 'partition-ponts', name: 'Partition · Danse des Ponts Couverts', pt: 'partitura do Théo com o verso dos telhados de madeira', kind: 'lembranca' },
+    { id: 'baguette-henri', name: 'Baguette bien cuite', pt: 'baguete bem assada que a Madame Roux separa para o Henri', kind: 'comida' },
+    { id: 'gravure-cathedrale', name: 'Gravure · Cathédrale', pt: 'gravura antiga da Cathédrale com a sua única flecha', kind: 'lembranca' },
+    { id: 'carte-kammerzell', name: 'Carte postale · Maison Kammerzell', pt: 'cartão-postal antigo da Maison Kammerzell e das suas 75 janelas, com o carimbo do Henri', kind: 'lembranca' },
+    { id: 'kougelhopf-theo', name: 'Kougelhopf', pt: 'kougelhopf da Madame Roux para o Théo, para o encontro diante do relógio astronômico', kind: 'comida' },
+    {
+      id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca',
+      utility: 'Recado literário de Henri que abre a entrega da crônica com Herr Weber em Freiburg.',
+      routes: ['Conversa com Henri em Strasbourg, com ou sem pista anterior'],
+    },
+    {
+      id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca',
+      utility: 'Exemplar raro procurado por Herr Weber; conecta a rede de livreiros entre Freiburg e Strasbourg.',
+      routes: ['Encomenda de Herr Weber concluída com recado de Henri em Strasbourg', 'Pesquisa literária no eixo Freiburg–Strasbourg'],
+    },
+    {
+      id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete',
+      utility: 'Pista do embrulho solicitado.',
+      routes: ['Vitrine de encomendas da Bäckerei Hug'],
+    },
+    {
+      id: 'honig', name: 'Schwarzwaldhonig', pt: 'mel da Floresta Negra', kind: 'comida',
+      utility: 'Mel regional da barraca da Hanna; serve para fabricar pão temperado com mel.',
+      routes: ['Compra na barraca da Hanna na Münsterplatz', 'Compra com desconto após cortesia ou negociação'],
     },
     {
       id: 'mel-floresta', name: 'Kornhaus-Waldhonig', pt: 'mel silvestre do Kornhaus', kind: 'comida',
@@ -99,33 +114,10 @@ export const rpg: RpgCatalog = {
       routes: ['Encomenda em alemão na oficina do Opa Schreiner', 'Fabricação na bancada com habilidade de receita/oficina'],
     },
     {
-      id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca',
-      utility: 'Exemplar raro procurado por Herr Weber; conecta a rede de livreiros entre Freiburg e Strasbourg.',
-      routes: ['Encomenda de Herr Weber concluída com recado de Henri em Strasbourg', 'Pesquisa literária no eixo Freiburg–Strasbourg'],
-    },
-    {
-      id: 'mapa-praca', name: 'Platzkarte Münsterplatz', pt: 'mapa comentado da Münsterplatz', kind: 'ferramenta',
-      utility: 'Reúne placas históricas do Kaufhaus e rotas diretas para Kornhaus, Werkstatt e Buchhandlung Weber.',
-      routes: ['Leitura da placa histórica com Klara no Historisches Kaufhaus', 'Orientação cultural na Münsterplatz'],
-    },
-    {
       id: 'pao-mel', name: 'Honigbrot', pt: 'pão temperado com mel da Floresta Negra', kind: 'comida',
       utility: 'Receita artesanal que combina pão da padaria com mel da região e gera afinidade no momento da fabricação.',
       routes: ['Fabricar como Gastrônomo ou Viajante combinando pão (Brezel/Laugenstange) e mel (Honig/Waldhonig)'],
     },
-    {
-      id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete',
-      utility: 'Pista do embrulho solicitado.',
-      routes: ['Vitrine de encomendas da Bäckerei Hug'],
-    },
-    {
-      id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca',
-      utility: 'Lembrança da entrega correta.',
-      routes: ['Retorno da encomenda da Bäckerei Hug'],
-    },
-    { id: 'mot-roux', name: 'Mot de Madame Roux', pt: 'bilhete da Madame Roux para o Théo', kind: 'lembranca' },
-    { id: 'wanderbuch-dedicace-henri', name: 'Dédicace · Bouquiniste Henri', pt: 'dedicatória do Henri no caderno: primeiro trabalho de aprendiz', kind: 'lembranca' },
-    { id: 'wanderbuch-tampon-roux', name: 'Tampon · Boulangerie Roux', pt: 'carimbo da padaria Roux no caderno', kind: 'lembranca' },
     { id: 'wanderbuch', name: 'Wanderbuch', pt: 'caderno de viagem (carimbos dos mestres)', kind: 'lembranca' },
     { id: 'kiesel-rhein', name: 'Rheinkiesel', pt: 'seixo do Reno, presente do Jonas depois da brincadeira dos mosaicos', kind: 'lembranca' },
     { id: 'foto-krokodil', name: 'Foto · Krokodil', pt: 'foto do crocodilo de pedra do canal, presente do Jonas', kind: 'lembranca' },
@@ -140,6 +132,12 @@ export const rpg: RpgCatalog = {
     { id: 'mein-schiffle', name: 'Mein eigenes Schiffle', pt: 'o seu próprio barquinho, feito na oficina da Sommer', kind: 'lembranca' },
     { id: 'kaffee', name: 'Kaffee vom Fahrrad', pt: 'café da bicicleta do Nico', kind: 'comida' },
     { id: 'birne', name: 'Birne', pt: 'pera', kind: 'comida' },
+    { id: 'karte-haruto', name: 'Meishi · Haruto', pt: 'cartão de visita do Haruto, carpinteiro de Kyoto', kind: 'bilhete' },
+    {
+      id: 'apfel', name: 'Apfel', pt: 'maçã', kind: 'comida',
+      utility: 'Fruta fresca da feira da Münsterplatz.',
+      routes: ['Compra na barraca da Hanna na Münsterplatz', 'Presente na feira da Münsterplatz'],
+    },
     { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
     { id: 'medalha-barco-salvo', name: 'Medaille · Das gerettete Boot', pt: 'medalha: o barquinho salvo do Bächle', kind: 'lembranca' },
     { id: 'medalha-stammkunde', name: 'Medaille · Stammkunde', pt: 'medalha: freguês da Bäckerei Hug ("Wie immer?")', kind: 'lembranca' },
@@ -168,6 +166,17 @@ export const rpg: RpgCatalog = {
     { id: 'elo-fr-desafiante', name: 'Pokal · Desafiante (français)', pt: 'troféu do elo Desafiante em francês', kind: 'lembranca' },
     { id: 'medalha-stempelkarte', name: 'Medaille · Volle Karte', pt: 'medalha: o cartão de carimbos da padaria cheio', kind: 'lembranca' },
     { id: 'medalha-gemerkt', name: 'Medaille · Gut zugehört', pt: 'medalha: você lembrou do que um morador gosta', kind: 'lembranca' },
+    {
+      id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca',
+      utility: 'Lembrança da entrega correta.',
+      routes: ['Retorno da encomenda da Bäckerei Hug'],
+    },
+    {
+      id: 'mapa-praca', name: 'Platzkarte Münsterplatz', pt: 'mapa comentado da Münsterplatz', kind: 'ferramenta',
+      utility: 'Reúne placas históricas do Kaufhaus e rotas diretas para Kornhaus, Werkstatt e Buchhandlung Weber.',
+      routes: ['Leitura da placa histórica com Klara no Historisches Kaufhaus', 'Orientação cultural na Münsterplatz'],
+    },
+    { id: 'roteiro-camille', name: 'Plan de Camille', pt: 'roteiro anotado de Strasbourg da Camille', kind: 'ferramenta' },
   ],
   // Medalhas de surpresa (vault specs/elos-e-conquistas.md): nunca anunciadas antes; a condição é o que o herói fez.
   medalhas: [

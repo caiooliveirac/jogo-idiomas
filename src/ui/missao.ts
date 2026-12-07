@@ -56,6 +56,7 @@ export interface CityBoardOpts {
   filterValue?: string
   highlightedChallengeIds?: ReadonlySet<string>
   ordersHtml?: string
+  discoveriesHtml?: string
 }
 
 interface BoardOption {
@@ -266,6 +267,7 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
     </div>
     ${opts.ordersHtml ?? ''}
+    ${opts.discoveriesHtml ?? ''}
   </div>`
 }
 
@@ -310,6 +312,7 @@ export interface ForecastCardOpts {
   cityName?: string
   destinations?: readonly ForecastDestination[]
   ordersHtml?: string
+  discoveriesHtml?: string
 }
 
 /**
@@ -320,7 +323,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
   const {
     challenge, level, lexicon, reason, highlighted,
     priorityLabels = [], allChallenges = [], doneFlags = [],
-    npcStatuses = [], activeNpcFocus = null, cityName, destinations = [], ordersHtml = '',
+    npcStatuses = [], activeNpcFocus = null, cityName, destinations = [], ordersHtml = '', discoveriesHtml = '',
   } = opts
   const fc = challengeForecast(challenge, level)
   const dots = formatForecastDots(fc.porSkill)
@@ -438,6 +441,7 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
     <p class="missao-mecanismo"><small>${esc(challenge.mecanismo)} ${esc(challenge.porNivel[level].suporte + " " + challenge.porNivel[level].complexidade)}</small></p>
     <p class="missao-separacao"><strong>XP é do personagem · evidência é do idioma:</strong> concluir dá XP de RPG, mas o seu ${esc(langName)} só avança pelo que você demonstrar na prática.</p>
     ${ordersHtml}
+    ${discoveriesHtml}
     <p class="hint">Todas as missões continuam abertas — nenhuma aventura fica trancada pelo nível.</p>
     </details>
   </div>`

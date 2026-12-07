@@ -1,0 +1,111 @@
+// Kyoto (07/12, teste do pipeline do vault): 3ª cidade, japonês, greybox mínima.
+// O Haruto (freiburg-haruto.ts) é o mestre daqui; quem chega com `pista:kyoto` (o Meishi) é reconhecido.
+// Japonês sem espaço entre palavras: a régua e a resposta livre segmentam com Intl.Segmenter (core/segmentar.ts).
+// A1 traz o romaji entre «» na glosa em português; A2/B1 não (romaji é ajuda que some, roteiro/japao).
+import type { CityContent, Dialog, Level } from '../core/types.ts'
+import { LICOES_KYOTO } from './kyoto-licoes/index.ts'
+
+type T = Record<Level, string>
+/** Mesmo nó nos três níveis: só o texto muda. */
+const por = (a1: string, a2: string, b1: string): T => ({ A1: a1, A2: a2, B1: b1 })
+
+function dialogo(n: Level): Dialog {
+  const r = (t: T) => t[n]
+  const pt = (romaji: string, sentido: string) => (n === 'A1' ? `«${romaji}» ${sentido}` : sentido)
+  return {
+    haruto_oi: {
+      curriculo: ['ja.can.cumprimentar', 'ja.can.apresentar-se', 'ja.can.agradecer-e-desculpar', 'ja.gram.desu', 'ja.lex.ようこそ', 'ja.lex.めいし', 'ja.lex.大工'],
+      lines: [
+        { who: 'haruto', de: r(por('あ！ようこそ、京都へ！', 'あ、ようこそ京都へ！', 'おや、ようこそ京都へ！')), pt: pt('A! Yōkoso, Kyōto e!', 'Ah! Bem-vindo a Kyoto!') },
+        { who: 'haruto', de: r(por('わたしのめいしですね！', 'わたしのめいしを持っていますね！', 'あ、わたしのめいしですね！')), pt: pt('Watashi no meishi desu ne!', 'É o meu cartão de visita!'), if: 'pista:kyoto' },
+        { who: 'haruto', de: r(por('わたしは、はるとです。', 'わたしは大工のはるとです。', 'わたしはお寺の大工、はるとと申します。')), pt: pt('Watashi wa, Haruto desu.', 'Eu sou o Haruto, carpinteiro.'), if: '!pista:kyoto' },
+      ],
+      choices: [
+        { de: 'Guten Tag!', pt: 'Bom dia! (em alemão)', ok: false, reply: [{ who: 'haruto', de: r(por('あ、ドイツ語！にほんごで、こんにちは！', 'ドイツ語ですね。ここではにほんごで、こんにちは！', 'ドイツ語ですね。でも京都では、にほんごで話します。')), pt: pt('A, doitsugo! Nihongo de, konnichiwa!', 'Ah, alemão! Em japonês: olá!') }] },
+        { de: 'こんにちは！', pt: 'Olá!', ok: true, producoes: ['こんにちは、はるとさん。', 'はじめまして。'], set: ['haruto:oi'], next: 'haruto_oficina' },
+        { de: 'ありがとうございます！', pt: 'Muito obrigado!', ok: true, producoes: ['ありがとう、はるとさん。'], set: ['haruto:oi', 'haruto:meishi'], if: 'pista:kyoto', next: 'haruto_oficina' },
+      ],
+    },
+    haruto_oficina: {
+      curriculo: ['ja.gram.koko-wa', 'ja.gram.arimasen', 'ja.gram.koko-soko-asoko', 'ja.can.perguntar-onde-objeto-esta', 'ja.lex.くぎ', 'ja.lex.木', 'ja.lex.こうぼう', 'ja.lex.お寺'],
+      lines: [
+        { who: 'haruto', de: r(por('ここは、わたしのこうぼうです。', 'ここがわたしのこうぼうです。', 'ここがわたしのこうぼうです。お寺の木は、ここで作ります。')), pt: pt('Koko wa, watashi no kōbō desu.', 'Aqui é a minha oficina.') },
+        { who: 'haruto', de: r(por('くぎは、ありません。木だけです。', 'お寺には、くぎがありません。木だけです。', 'お寺には、くぎを使いません。木と木だけです。')), pt: pt('Kugi wa, arimasen. Ki dake desu.', 'Prego não tem. Só madeira.') },
+      ],
+      choices: [
+        { de: 'くぎ、ください。', pt: 'Um prego, por favor.', ok: false, reply: [{ who: 'haruto', de: r(por('くぎ？ありません！木だけです。', 'くぎはありませんよ！木だけです。', 'くぎはいりません。木だけで、つよいです。')), pt: pt('Kugi? Arimasen! Ki dake desu.', 'Prego? Não tem! Só madeira.') }] },
+        { de: 'すごいですね！', pt: 'Que incrível!', ok: true, producoes: ['すごい！', 'きれいですね。'], set: ['haruto:kyoto'], reward: { xp: 10, friend: 'Haruto', stat: { cultura: 1 } }, effect: 'fechar' },
+        { de: 'お寺は、どこですか？', pt: 'Onde fica o templo?', ok: true, info: true, reply: [{ who: 'haruto', de: r(por('あそこです！', 'あそこ、門のむこうです。', '門のむこうです。メイさんがそうじをしています。')), pt: pt('Asoko desu!', 'Ali, depois do portão!') }] },
+      ],
+    },
+    tanaka_oi: {
+      curriculo: ['ja.can.aceitar-bebida', 'ja.gram.onegaishimasu-kudasai', 'ja.lex.いらっしゃいませ', 'ja.lex.おちゃ', 'ja.lex.だんご'],
+      lines: [{ who: 'tanaka', de: r(por('いらっしゃいませ！おちゃ、いかがですか？', 'いらっしゃいませ！おちゃとだんご、いかがですか？', 'いらっしゃいませ。おちゃとだんごはいかがですか？')), pt: pt('Irasshaimase! Ocha, ikaga desu ka?', 'Bem-vindo! Aceita um chá (e dango)?') }],
+      choices: [
+        { de: 'Ein Brezel?', pt: 'Um pretzel?', ok: false, reply: [{ who: 'tanaka', de: r(por('えっ？おちゃ、いかがですか？', 'それはありません。おちゃ、いかがですか？', 'それはないんです。おちゃとだんごならあります。')), pt: pt('E? Ocha, ikaga desu ka?', 'Hã? Aceita um chá?') }] },
+        { de: 'はい、おねがいします。', pt: 'Sim, por favor.', ok: true, producoes: ['おちゃをください。', 'だんごをください。'], next: 'tanaka_pago' },
+      ],
+    },
+    tanaka_pago: {
+      curriculo: ['ja.can.agradecer-e-desculpar'],
+      lines: [{ who: 'tanaka', de: r(por('はい、どうぞ！', 'はい、おちゃとだんごです。どうぞ！', 'おまたせしました。おちゃとだんごです。どうぞ。')), pt: pt('Hai, dōzo!', 'Aqui está, por favor!') }],
+      choices: [{ de: 'ありがとうございます！', pt: 'Muito obrigado!', ok: true, producoes: ['ありがとう！', 'いただきます。'], cost: 200, reward: { item: 'dango', xp: 10 }, effect: 'fim' }],
+    },
+    mei_oi: {
+      curriculo: ['ja.can.apresentar-se', 'ja.can.perguntar-onde-alguem-esta', 'ja.gram.desu'],
+      lines: [
+        { who: 'mei', de: r(por('こんにちは。わたしはメイです。', 'こんにちは。わたしはメイです。はるとさんのでしです。', 'こんにちは。はるとさんのでしの、メイです。')), pt: pt('Konnichiwa. Watashi wa Mei desu.', 'Olá. Eu sou a Mei (aprendiz do Haruto).') },
+        { who: 'mei', de: r(por('お寺を、そうじしています。', 'いま、お寺をそうじしています。', 'いまはお寺のそうじの時間なんです。')), pt: pt('Otera o, sōji shite imasu.', 'Estou limpando o templo.') },
+      ],
+      choices: [
+        { de: 'がんばってください！', pt: 'Força! (bom trabalho)', ok: true, producoes: ['がんばって！'], set: ['mei:oi'], reward: { xp: 5, friend: 'Mei' }, effect: 'fechar' },
+        { de: 'はるとさんは、どこですか？', pt: 'Onde está o Haruto?', ok: true, info: true, reply: [{ who: 'mei', de: r(por('こうぼうです。あそこ！', 'こうぼうにいます。あそこです。', 'こうぼうで木を見ています。')), pt: pt('Kōbō desu. Asoko!', 'Na oficina. Ali!') }] },
+      ],
+    },
+  }
+}
+
+const bark = { wie_bitte: { who: 'tanaka' as const, de: 'すみません、もういちどおねがいします。', pt: 'Desculpe, de novo, por favor.' } }
+
+export const kyoto: CityContent = {
+  id: 'kyoto',
+  name: 'Kyoto · rua do templo',
+  lang: 'ja',
+  intro: 'Kyoto! Agora a língua é japonês. O Haruto, o carpinteiro de templos que você conheceu em Freiburg, tem a oficina perto da estação; a casa de chá da Tanaka fica do outro lado da rua.',
+  npcs: [
+    { id: 'haruto', curriculo: ['ja.can.falar-do-trabalho', 'ja.can.falar-de-hobbies', 'ja.can.contar-viagem'], who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a', modelo: 'fig_trabalhador' },
+    { id: 'tanaka', curriculo: ['ja.can.pedir-comida', 'ja.can.perguntar-preco', 'ja.can.falar-de-gostos'], who: 'tanaka', at: { x: 14, z: 6 }, node: 'tanaka_oi', done: 'tanaka', color: '#6a3d4a', apron: '#efe6d6', work: true, modelo: 'fig_senhora' },
+    { id: 'mei', curriculo: ['ja.can.perguntar-caminho', 'ja.can.falar-do-dia-de-folga', 'ja.can.ler-placas-da-estacao'], who: 'mei', at: { x: 3, z: 0.5 }, node: 'mei_oi', done: 'mei:oi', color: '#7a6a4a', modelo: 'fig_turista' },
+    ...LICOES_KYOTO.flatMap(l => l.npcs ?? []),
+  ],
+  speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei', ...Object.assign({}, ...LICOES_KYOTO.map(l => l.speakers ?? {})) },
+  memoria: ['haruto:', 'mei:'],
+  dialog: Object.fromEntries((['A1', 'A2', 'B1'] as Level[]).map(n => [n, Object.assign(dialogo(n), ...LICOES_KYOTO.map(l => l.dialog[n]))])) as Record<Level, Dialog>,
+  barks: { A1: bark, A2: bark, B1: bark },
+  tuning: {
+    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
+    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
+    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+  },
+  // Sem \b: em japonês não há fronteira de palavra para a regex.
+  lexicon: [
+    { de: 'こんにちは', pt: 'olá (konnichiwa)', re: 'こんにちは' },
+    { de: 'ありがとう', pt: 'obrigado (arigatō)', re: 'ありがとう' },
+    { de: 'ようこそ', pt: 'bem-vindo (yōkoso)', re: 'ようこそ' },
+    { de: 'めいし', pt: 'cartão de visita (meishi)', re: 'めいし' },
+    { de: 'お寺', pt: 'templo (otera)', re: 'お寺' },
+    { de: 'くぎ', pt: 'prego (kugi)', re: 'くぎ' },
+    { de: '木', pt: 'madeira, árvore (ki)', re: '木' },
+    { de: 'こうぼう', pt: 'oficina (kōbō)', re: 'こうぼう' },
+    { de: 'おちゃ', pt: 'chá (ocha)', re: 'おちゃ' },
+    { de: 'だんご', pt: 'dango (bolinho de arroz)', re: 'だんご' },
+    { de: 'おねがいします', pt: 'por favor (onegai shimasu)', re: 'おねがいします' },
+    { de: 'どこ', pt: 'onde (doko)', re: 'どこ' },
+    { de: 'あそこ', pt: 'ali (asoko)', re: 'あそこ' },
+    { de: 'ドイツ語', pt: 'alemão, a língua (doitsugo)', re: 'ドイツ語' },
+    { de: '大工', pt: 'carpinteiro (daiku)', re: '大工' },
+    { de: 'いらっしゃいませ', pt: 'seja bem-vindo, na loja (irasshaimase)', re: 'いらっしゃい' },
+    ...LICOES_KYOTO.flatMap(l => l.lexicon ?? []),
+  ],
+  helpers: { repeat: 'もういちど、おねがいします。', slow: 'ゆっくり、おねがいします。', bye: 'さようなら！', byePt: 'Tchau!' },
+}

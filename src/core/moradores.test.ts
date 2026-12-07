@@ -427,3 +427,43 @@ describe('capítulo 9: tarde, noite e domingo', () => {
     expect(g.state.hero.money - antes).toBe(300)
   })
 })
+
+describe('o Japão entra na trama: Haruto, carpinteiro de Kyoto', () => {
+  const quando = (d: number, h: number) => new Date(2026, 11, d, h, 0).getTime()
+  const dia = (d: number, flags: string[]) => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: quando(d, 10), relogio: quando(d, 10) }, rpg)
+    g.state.flags.push(...flags)
+    return g
+  }
+  it('três conversas em dias diferentes: Vogt, a oficina da Sommer e o cartão com o convite para Kyoto', async () => {
+    const g = dia(8, ['vogt:conheceu'])
+    conversar(g, 'haruto', de => de.startsWith('Herr Vogt sitzt'))
+    expect(g.state.flags).toEqual(expect.arrayContaining(['haruto:c1', 'haruto:vogt']))
+    chegar(g, 'haruto') // mesmo dia: o capítulo 2 espera o dia seguinte
+    expect(g.state.node).not.toBe('haruto_c2')
+
+    const g2 = dia(9, ['haruto:c1', 'haruto:vogt'])
+    conversar(g2, 'haruto', de => de.startsWith('Frau Sommer'))
+    expect(g2.state.flags).toContain('haruto:sommer')
+
+    const g3 = dia(10, ['haruto:c1', 'haruto:vogt', 'haruto:c2', 'haruto:sommer', 'sommer:c1'])
+    conversar(g3, 'haruto', de => de.startsWith('Arigatō'))
+    expect(g3.state.flags).toEqual(expect.arrayContaining(['haruto:abschied', 'pista:kyoto']))
+    expect(g3.state.hero.items['karte-haruto']).toBe(1)
+
+    const { lerCaderno } = await import('./caderno.ts')
+    const kyoto = lerCaderno(freiburg.fios!, c => has(g3.state, c)).find(f => f.id === 'kyoto')
+    expect(kyoto?.fechado).toBe(true)
+  })
+
+  it('sem a oficina da Sommer conhecida, o Haruto não chega ao capítulo 3; quem erra Kyoto/China não ganha o cartão', () => {
+    const g = dia(10, ['haruto:c1', 'haruto:vogt', 'haruto:c2', 'haruto:sommer'])
+    chegar(g, 'haruto')
+    expect(g.state.node).not.toBe('haruto_c3')
+    const g2 = dia(10, ['haruto:c1', 'haruto:vogt', 'haruto:c2', 'haruto:sommer', 'sommer:c1'])
+    chegar(g2, 'haruto')
+    expect(g2.state.node).toBe('haruto_c3')
+    choose(g2, visibleChoices(g2).find(c => c.de.includes('China'))!)
+    expect(g2.state.flags).not.toContain('pista:kyoto')
+  })
+})

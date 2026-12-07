@@ -1,6 +1,8 @@
-// Painel da estação: destinos, idioma, tempo, preço e motivo narrativo/pista ativa (sem bloqueio por CEFR).
+// Painel da estação: destinos, idioma, tempo, preço, motivo narrativo/pista ativa (sem bloqueio por CEFR)
+// e pistas de encomendas e descobertas ativas (Regra 4).
 // Viajar recarrega a página na cidade nova com o mesmo herói e o mesmo progresso salvo v3.
 import { esc } from './vocab.ts'
+import { activeDiscoveryTravelPrompts, type DiscoveryDef } from '../core/descobertas.ts'
 import { activeOrderTravelPrompts, type OrderDef } from '../core/encomendas.ts'
 import type { Game } from '../core/game.ts'
 import { addDiaryEntry } from '../core/diario.ts'
@@ -10,9 +12,18 @@ import { travel, travelMotives, type TravelMotiveView, type WorldDef } from '../
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 let shownFor = ''
 
-export function hasPracticeFare(g: Game, orders: readonly OrderDef[], to: string): boolean {
-  return activeOrderTravelPrompts(orders, g.state.orders, g.state.hero.city).some(p =>
+export function hasPracticeFare(
+  g: Game,
+  orders: readonly OrderDef[],
+  to: string,
+  discoveries: readonly DiscoveryDef[] = [],
+): boolean {
+  const fromCity = g.state.hero.city
+  const fromOrder = activeOrderTravelPrompts(orders, g.state.orders, fromCity).some(p =>
     p.toCity === to && p.replayFareIfBroke && g.state.orders[p.orderId]?.completedVariants.length > 0)
+  if (fromOrder) return true
+  return activeDiscoveryTravelPrompts(discoveries, g.state.discoveries, fromCity).some(p =>
+    p.toCity === to && p.replayFareIfBroke && g.state.discoveries[p.discoveryId]?.completedVariants.length > 0)
 }
 
 const LANG_NAMES: Record<string, string> = {
@@ -31,26 +42,33 @@ export function renderStationHtml(
   g: Game,
   world: WorldDef,
   motivesOrOrders?: readonly TravelMotiveView[] | readonly OrderDef[],
-  errorMsg?: string,
+  errorOrDiscoveries?: string | readonly DiscoveryDef[],
 ): string {
+  const errorMsg = typeof errorOrDiscoveries === 'string' ? errorOrDiscoveries : undefined
+  const discoveries = typeof errorOrDiscoveries === 'string' ? [] : errorOrDiscoveries ?? []
   const orders = motivesOrOrders?.length && 'variants' in motivesOrOrders[0] ? motivesOrOrders as readonly OrderDef[] : []
-  const motives = orders.length ? undefined : motivesOrOrders as readonly TravelMotiveView[] | undefined
+  const motives = orders.length || !motivesOrOrders?.length ? undefined : motivesOrOrders as readonly TravelMotiveView[]
   const list = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
   const prompts = activeOrderTravelPrompts(orders, g.state.orders, g.city.id)
+  const discoveryPrompts = activeDiscoveryTravelPrompts(discoveries, g.state.discoveries, g.city.id)
   const opts = list.map(m => {
     const city = world.cities[m.to]
     const cityName = city?.content.name ?? m.cityName
     const country = city?.country ?? m.country
     const langText = `${langLabel(m.lang)} (${m.lang})`
     const priceLabel = g.state.hero.money < m.price
-      ? m.returnIfBroke ? 'retorno de cortesia' : hasPracticeFare(g, orders, m.to) ? 'passagem de prática' : fmtMoney(m.price)
+      ? m.returnIfBroke ? 'retorno de cortesia' : hasPracticeFare(g, orders, m.to, discoveries) ? 'passagem de prática' : fmtMoney(m.price)
       : fmtMoney(m.price)
     const orderPrompts = prompts.filter(p => p.toCity === m.to)
-    const orderHtml = orderPrompts.map(p => `<small class="destino-pista ativa">📜 <b>${esc(p.title)}:</b> ${esc(p.summary)}</small>`).join('')
+    const cityDiscoveryPrompts = discoveryPrompts.filter(p => p.toCity === m.to)
+    const orderHtml = [
+      ...orderPrompts.map(p => `<small class="destino-pista ativa estacao-pista">📜 <b>${esc(p.title)}:</b> ${esc(p.summary)}</small>`),
+      ...cityDiscoveryPrompts.map(p => `<small class="destino-pista ativa estacao-pista descoberta">🗺️ <b>${esc(p.title)}:</b> ${esc(p.summary)}</small>`),
+    ].join('')
     const pistaBadge = m.temPista
       ? `<small class="destino-pista ativa" data-pista-ativa="true"><span class="ev-tag ok">Pista ativa</span> ${esc(m.motivo)}${m.destinoLocal ? ` · ${esc(m.destinoLocal)}` : ''}</small>`
       : `<small class="destino-pista livre" data-pista-ativa="false"><span class="ev-tag">Exploração livre</span> ${esc(m.motivo)}</small>`
-    return `<button type="button" class="destino${m.temPista || orderPrompts.length ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
+    return `<button type="button" class="destino${m.temPista || orderPrompts.length || cityDiscoveryPrompts.length ? ' com-pista' : ''}" data-to="${esc(m.to)}" data-bloqueada-por-nivel="false">` +
       `<strong>🚆 ${esc(cityName)}</strong>` +
       `<small class="destino-meta">${esc(country)} · ${esc(langText)} · ${esc(String(m.minutes))} min · ${esc(priceLabel)}</small>` +
       pistaBadge + orderHtml +
@@ -74,9 +92,10 @@ export function requestStationTravel(
   world: WorldDef,
   to: string,
   orders: readonly OrderDef[] = [],
+  discoveries: readonly DiscoveryDef[] = [],
 ): { ok: true; to: string; cityName: string } | { ok: false; error: string } {
   if (g.state.hero.city !== g.city.id) return { ok: false, error: 'Viagem já iniciada.' }
-  const r = travel(g.state.hero, world, to, hasPracticeFare(g, orders, to))
+  const r = travel(g.state.hero, world, to, hasPracticeFare(g, orders, to, discoveries))
   if (!r.ok) return { ok: false, error: `Não dá: ${r.why}.` }
   const from = g.city.id
   g.state.diary = addDiaryEntry(g.state.diary, {
@@ -96,23 +115,25 @@ export function stationPanel(
   onTravel: (to: string) => void,
   motivesOrOrders?: readonly TravelMotiveView[] | readonly OrderDef[],
   blocked = false,
+  discoveries: readonly DiscoveryDef[] = [],
 ) {
   const el = $('#estacao')
   if (g.state.hero.city !== g.city.id) return
   const st = g.state.atStation
-  if (blocked || g.state.interior || !st || g.state.phase !== 'explorar') { el.hidden = true; shownFor = ''; return }
+  if (blocked || g.state.interior || !st || g.state.phase === 'dialogo') { el.hidden = true; shownFor = ''; return }
   const orders = motivesOrOrders?.length && 'variants' in motivesOrOrders[0] ? motivesOrOrders as readonly OrderDef[] : []
   const motives = orders.length ? undefined : motivesOrOrders as readonly TravelMotiveView[] | undefined
   const resolvedMotives = motives ?? travelMotives(world, g.city.id, g.state.flags, g.state.diary)
   const ordersSig = Object.values(g.state.orders).map(o => `${o.orderId}:${o.stage}`).sort().join('|')
-  const key = `${ordersSig}|${st}|${g.state.hero.money}|${g.state.level}|${g.state.diary.entries.length}|${resolvedMotives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
+  const discoveriesSig = Object.values(g.state.discoveries).map(d => `${d.discoveryId}:${d.stage}`).sort().join('|')
+  const key = `${ordersSig}|${discoveriesSig}|${st}|${g.state.hero.money}|${g.state.level}|${g.state.diary.entries.length}|${resolvedMotives.map(m => `${m.to}:${m.pistasAtivas.join(',')}`).join(';')}`
   if (shownFor === key) { el.hidden = false; return }
   shownFor = key
-  el.innerHTML = renderStationHtml(g, world, orders.length ? orders : resolvedMotives)
+  el.innerHTML = renderStationHtml(g, world, orders.length ? orders : resolvedMotives, discoveries)
   el.hidden = false
   el.querySelectorAll<HTMLButtonElement>('button[data-to]').forEach(b => b.onclick = () => {
-    if (g.state.interior || g.state.atStation !== st || g.state.phase !== 'explorar') return
-    const res = requestStationTravel(g, world, b.dataset.to!, orders)
+    if (g.state.interior || g.state.atStation !== st || g.state.phase === 'dialogo') return
+    const res = requestStationTravel(g, world, b.dataset.to!, orders, discoveries)
     if (!res.ok) {
       const e = el.querySelector<HTMLElement>('.erro')!
       e.hidden = false
