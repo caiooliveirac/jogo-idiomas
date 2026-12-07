@@ -87,8 +87,15 @@ describe('Kyoto · lições 15 e 16: percurso nos três níveis', () => {
       // Guia de andares → comentar produtos → placas → saída.
       choose(g, okChoice(g, '何階ですか'))
       expect(g.state.node).toBe('sato_kaimono')
+      expect(g.state.shown.map(l => l.de).join(' ')).not.toContain('かわいいですね')
       choose(g, okChoice(g, 'かわいいですね'))
       expect(g.state.node).toBe('sato_placas')
+      // A placa da porta aparece como texto a ler; o Sato não diz a resposta antes da escolha.
+      expect(g.state.shown.some(l => l.who === 'sato_placa' && l.de === '引く')).toBe(true)
+      expect(g.state.shown.filter(l => l.who === 'sato').map(l => l.de).join(' ')).not.toContain('引く')
+      choose(g, wrongChoice(g))
+      expect(g.state.node).toBe('sato_placas')
+      expect(g.state.shown.map(l => l.de).join(' ')).toContain('引く')
       choose(g, okChoice(g, '引く'))
       expect(g.state.phase).toBe('explorar')
       expect(g.state.node).toBeNull()
@@ -101,9 +108,10 @@ describe('Kyoto · lições 15 e 16: percurso nos três níveis', () => {
       irAte(g, 'sato')
       choose(g, okChoice(g, 'どこで買えますか'))
       choose(g, okChoice(g, '何階ですか'))
-      choose(g, okChoice(g, 'かわいいですね'))
+      choose(g, okChoice(g, '安い'))
       choose(g, okChoice(g, '引く'))
       expect(g.state.flags).toContain('sato:loja')
+      expect(g.state.flags).toContain('sato:formao')
 
       irAte(g, 'kenji')
       expect(g.state.node).toBe('kenji_konbini')
@@ -122,20 +130,53 @@ describe('Kyoto · lições 15 e 16: percurso nos três níveis', () => {
       expect(g.state.node).toBe('kenji_preco')
       expect(g.state.evidence.some(e => e.producaoPropria)).toBe(true)
 
+      // O desconto decide o preço: quem não entende はんがく (escolhe 二百円) é corrigido e continua no nó.
+      choose(g, visibleChoices(g).find(c => !c.ok && c.de.includes('二百円'))!)
+      expect(g.state.node).toBe('kenji_preco')
+      expect(g.state.shown.map(l => l.de).join(' ')).toMatch(/はんがく|半額/)
       choose(g, okChoice(g, '半額'))
       expect(g.state.node).toBe('kenji_kazu')
-      choose(g, okChoice(g, 'ひとつずつ'))
+      // Contador errado (ひとり) reformula com ひとつずつ.
+      choose(g, wrongChoice(g))
+      expect(g.state.node).toBe('kenji_kazu')
+      expect(g.state.shown.map(l => l.de).join(' ')).toContain('ひとつずつ')
+      expect(sayFree(g, 'ひとつずつください')?.ok).toBe(true)
       expect(g.state.node).toBe('kenji_caixa')
-      // O caixa pergunta sacola, esquentar e hashi.
-      const falas = g.state.shown.map(l => l.de).join(' ')
-      expect(falas).toContain('ふくろは、いりますか')
-      expect(falas).toContain('あたためますか')
-      expect(falas).toContain('おはしは、いりますか')
+      // Cada pergunta do caixa é uma cena: sacola → esquentar → hashi.
+      expect(g.state.shown.map(l => l.de).join(' ')).toContain('ふくろは、いりますか')
+      choose(g, okChoice(g, 'はい、おねがいします'))
+      expect(g.state.node).toBe('kenji_atatame')
+      expect(g.state.shown.map(l => l.de).join(' ')).toContain('あたためますか')
+      // Erro típico: responder com o verbo dele (あたためます = eu esquento).
+      choose(g, wrongChoice(g))
+      expect(g.state.node).toBe('kenji_atatame')
+      expect(g.state.shown.map(l => l.de).join(' ')).toContain('はい、おねがいします')
+      choose(g, okChoice(g, '大丈夫'))
+      expect(g.state.node).toBe('kenji_hashi')
+      expect(g.state.shown.map(l => l.de).join(' ')).toContain('おはし')
+      const dinheiro = g.state.hero.money
       choose(g, okChoice(g, 'はい、おねがいします'))
       expect(g.state.phase).toBe('explorar')
       expect(g.state.node).toBeNull()
       expect(g.state.flags).toContain('kenji:konbini')
       expect(g.state.hero.items.dango).toBe(1)
+      // Cobra o total que o Kenji disse (ぜんぶで、ろっぴゃく円 → 600).
+      expect(dinheiro - g.state.hero.money).toBe(600)
+    })
+
+    it(`${level}: Kenji só fala do formão se o jogador comprou; se só passou na loja, lembra da loja`, () => {
+      const g = newGame(kyoto, kyotoMapa, level, {}, rpg)
+      irAte(g, 'sato')
+      choose(g, okChoice(g, 'どこで買えますか'))
+      choose(g, okChoice(g, '何階ですか'))
+      choose(g, okChoice(g, 'かわいいですね'))
+      choose(g, okChoice(g, '引く'))
+      expect(g.state.flags).toContain('sato:loja')
+      expect(g.state.flags).not.toContain('sato:formao')
+      irAte(g, 'kenji')
+      const chegada = g.state.shown.map(l => l.de).join(' ')
+      expect(chegada).not.toContain('のみを')
+      expect(chegada).toContain('のみの店')
     })
 
     it(`${level}: recusar no caixa com 大丈夫 também encerra em explorar`, () => {
@@ -146,8 +187,30 @@ describe('Kyoto · lições 15 e 16: percurso nos três níveis', () => {
       choose(g, okChoice(g, 'ひとつずつ'))
       expect(g.state.node).toBe('kenji_caixa')
       choose(g, okChoice(g, '大丈夫'))
+      expect(g.state.node).toBe('kenji_atatame')
+      choose(g, okChoice(g, '大丈夫'))
+      expect(g.state.node).toBe('kenji_hashi')
+      choose(g, okChoice(g, '大丈夫'))
       expect(g.state.phase).toBe('explorar')
       expect(g.state.flags).toContain('kenji:konbini')
+    })
+  }
+})
+
+describe('Kyoto · lições 15 e 16: produção própria sem depender de pontuação', () => {
+  const casos: [string, string, string, string][] = [
+    ['sato', 'sato_loja', 'のみがほしいんですが', 'sato_andares'],
+    ['sato', 'sato_loja', 'どこで買えますか', 'sato_andares'],
+    ['kenji', 'kenji_konbini', 'これはいくらですか', 'kenji_preco'],
+    ['kenji', 'kenji_konbini', 'このおべんとうはいくらですか', 'kenji_preco'],
+  ]
+  for (const [npc, no, fala, depois] of casos) {
+    it(`${npc} · ${no}: 「${fala}」 sem pontuação avança`, () => {
+      const g = newGame(kyoto, kyotoMapa, 'A2', {}, rpg)
+      irAte(g, npc)
+      expect(g.state.node).toBe(no)
+      expect(sayFree(g, fala)?.ok).toBe(true)
+      expect(g.state.node).toBe(depois)
     })
   }
 })

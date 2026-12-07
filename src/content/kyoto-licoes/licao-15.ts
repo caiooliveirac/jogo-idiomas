@@ -47,12 +47,12 @@ function dialogo(n: Level): Dialog {
       curriculo: ['ja.can.comentar-produtos', 'ja.gram.adjetivo-desu-ne', 'ja.gram.exclamacao-adjetivo', 'ja.esc.kanji-a1-l15'],
       lines: [
         { who: 'sato', de: r(por('このかばんは、どうですか？', 'このかばんは、どうですか？', 'このかばんは、いかがですか？')), pt: pt('Kono kaban wa, dō desu ka?', 'Que acha desta bolsa?') },
-        { who: 'sato', de: r(por('かわいいですね！', 'かわいいですね！', 'かわいいですね。')), pt: pt('Kawaii desu ne!', 'Que fofa, né!') },
+        { who: 'sato', de: r(por('かわいい？どう？', 'かわいいですか？かっこいいですか？', 'かわいいでしょう？かっこいいでしょう？')), pt: pt('Kawaii? Dō?', 'Fofa? Estilosa?') },
       ],
       choices: [
-        { de: 'おいしいですね！', pt: 'Que gostoso! (para uma bolsa?)', ok: false, reply: [{ who: 'sato', de: r(por('おいしい？かばんですよ！かわいいですね！', 'おいしい？かばんです！かわいいですね！', 'おいしい？かばんですよ。かわいいですね。')), pt: pt('Oishii? Kaban desu yo! Kawaii desu ne!', 'Gostoso? É uma bolsa! Que fofa, né!') }] },
-        { de: 'かわいいですね！', pt: 'Que fofa!', ok: true, producoes: ['かわいい！', 'かっこいいですね！', 'かわいいですね。'], reply: [{ who: 'sato', de: r(por('ですね！いいかばんです。', 'ですね！いいかばんです。', 'ですね。いいかばんです。')), pt: pt('Desu ne! Ii kaban desu.', 'Né! É uma boa bolsa.') }], next: 'sato_placas' },
-        { de: '安い！のみを、おねがいします。', pt: 'Barato! O formão, por favor.', ok: true, producoes: ['やすい！のみをください。', '安い！のみをおねがいします。'], reply: [{ who: 'sato', de: r(por('はい、のみですね。どうぞ！', 'はい、のみですね。どうぞ。', 'はい、のみですね。どうぞ。')), pt: pt('Hai, nomi desu ne. Dōzo!', 'Aqui está o formão!') }], cost: 600, reward: { xp: 10, friend: 'Sato', stat: { leitura: 1 } }, rewardOnce: 'sato:comprou', next: 'sato_placas' },
+        { de: 'おいしいですね！', pt: 'Que gostoso!', ok: false, reply: [{ who: 'sato', de: r(por('おいしい？かばんですよ！かわいいですね！', 'おいしい？かばんです！かわいいですね！', 'おいしい？かばんですよ。かわいいですね。')), pt: pt('Oishii? Kaban desu yo! Kawaii desu ne!', 'Gostoso? É uma bolsa! Que fofa, né!') }] },
+        { de: 'かわいいですね！', pt: 'Que fofa!', ok: true, producoes: ['かわいい！', 'かわいいですね', 'かっこいいですね！', 'かっこいい！', 'いいですね！'], reply: [{ who: 'sato', de: r(por('はい！いいかばんです。', 'はい！いいかばんですね。', 'ええ、いいかばんですよね。')), pt: pt('Hai! Ii kaban desu.', 'Pois é! É uma boa bolsa.') }], next: 'sato_placas' },
+        { de: '安い！のみを、おねがいします。', pt: 'Barato! O formão, por favor.', ok: true, producoes: ['やすい！のみをください。', '安い！のみをおねがいします。', 'のみを、ください。', '安いですね！'], reply: [{ who: 'sato', de: r(por('はい、のみですね。どうぞ！', 'はい、のみですね。どうぞ。', 'はい、のみですね。どうぞ。')), pt: pt('Hai, nomi desu ne. Dōzo!', 'Aqui está o formão!') }], cost: 600, reward: { xp: 10, friend: 'Sato', stat: { leitura: 1 } }, rewardOnce: 'sato:comprou', set: ['sato:formao'], next: 'sato_placas' },
       ],
     },
     // Placas da porta: 押す・引く・入口・出口. Saída da loja.
@@ -60,11 +60,12 @@ function dialogo(n: Level): Dialog {
       curriculo: ['ja.can.ler-placas-de-loja', 'ja.esc.kanji-a1-l15'],
       lines: [
         { who: 'sato', de: r(por('でぐちは、あそこです。', 'でぐちは、あそこです。', '出口は、あそこです。')), pt: pt('Deguchi wa, asoko desu.', 'A saída é ali.') },
-        { who: 'sato', de: r(por('「引く」です。ひく！', 'ドアは「引く」です。', 'ドアは「引く」です。')), pt: pt('"Hiku" desu. Hiku!', 'É "puxar". Puxe!') },
+        { who: 'sato', de: r(por('かんじを、見てください。', 'ドアのかんじを、読んでください。', 'ドアの字を読んでみてください。')), pt: pt('Kanji o, mite kudasai.', 'Leia o que está escrito na porta.') },
+        { who: 'sato_placa', de: '引く', pt: pt('Hiku', '(placa na porta de saída)') },
       ],
       choices: [
         { de: 'ドアを、押します！', pt: 'Empurro a porta!', ok: false, reply: [{ who: 'sato', de: r(por('いいえ、「引く」です！ひく！', 'いいえ、「引く」ですよ。ひく！', 'いいえ、「引く」です。引いてください。')), pt: pt('Iie, "hiku" desu! Hiku!', 'Não, é "puxar"! Puxe!') }] },
-        { de: '引く、ですね。', pt: 'É "puxar", né?', ok: true, producoes: ['引きます。', 'ひくですね。', '引くですね。'], reply: [{ who: 'sato', de: r(por('ありがとう！また、どうぞ！', 'ありがとう！また、どうぞ！', 'ありがとう。また、どうぞ。')), pt: pt('Arigatō! Mata, dōzo!', 'Obrigado! Volte sempre!') }], effect: 'fechar', reward: { xp: 8, friend: 'Sato', stat: { leitura: 1 } }, rewardOnce: 'sato:placas' },
+        { de: '引く、ですね。', pt: 'É "puxar", né?', ok: true, producoes: ['引きます。', 'ひくですね。', '引くですね。', 'ひきます！', '引く！'], reply: [{ who: 'sato', de: r(por('ありがとう！また、どうぞ！', 'ありがとう！また、どうぞ！', 'ありがとう。また、どうぞ。')), pt: pt('Arigatō! Mata, dōzo!', 'Obrigado! Volte sempre!') }], effect: 'fechar', reward: { xp: 8, friend: 'Sato', stat: { leitura: 1 } }, rewardOnce: 'sato:placas' },
         { de: '入口は、どこですか？', pt: 'Onde é a entrada?', ok: true, info: true, reply: [{ who: 'sato', de: r(por('あそこです！「押す」です。', 'あそこです。「押す」ですよ。', 'あそこです。「押す」です。')), pt: pt('Asoko desu! "Osu" desu.', 'Ali! É "empurrar".') }] },
       ],
     },
@@ -86,5 +87,5 @@ export const licao15: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-15',
   dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
   npcs: [sato],
-  speakers: { sato: 'Sato-san (さとう)' },
+  speakers: { sato: 'Sato-san (さとう)', sato_placa: 'Placa (看板)' },
 }
