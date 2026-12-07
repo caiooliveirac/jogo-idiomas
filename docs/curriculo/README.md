@@ -5,7 +5,7 @@ O que o jogo se compromete a ensinar em cada cidade, com fonte, edição e seç�
 | Idioma | Cidade | Sequência principal | Exame / referência | Versão |
 |---|---|---|---|---|
 | `ja` | Kyoto | Irodori Starter (A1, 第1版 2020) + Elementary 1 (A2, 第1版 2020), Japan Foundation | JLPT N5 (認定の目安; seções e tempos JEES dez/2026) | ja-2026.12.1 |
-| `zh` | Xi'an (planejada) | 体验汉语·生活篇 (Higher Education Press, ISBN 978-7-04-049526-3) | GF0025-2021 nível 1 + HSK 3.0 (syllabus nov/2025, HSK1 = 300 palavras) | zh-2026.12.1 |
+| `zh` | Xi'an | 体验汉语·生活篇 (Higher Education Press, ISBN 978-7-04-049526-3) | GF0025-2021 nível 1 + HSK 3.0 (syllabus nov/2025, HSK1 = 300 palavras) | zh-2026.12.2 |
 | `arz` | Cairo (planejada) | Kallimni 'Arabi Bishweesh (AUC Press, 2011) | ACTFL Proficiency Guidelines 2024, Speaking | arz-2026.12.1 |
 | `ar` | Cairo (percurso) | Alif Baa 3ª ed. (2010) → Al-Kitaab Parte 1, 3ª ed. (2021), Georgetown | ACTFL 2024 | ar-2026.12.1 |
 
@@ -18,5 +18,5 @@ O que o jogo se compromete a ensinar em cada cidade, com fonte, edição e seç�
 
 ## Leitura rápida da matriz (07/12/2026)
 - **Kyoto** cobre por texto ~45 dos 177 itens do Irodori A1, quase todos das lições 1–8 (cumprimentar, apresentar-se, pedir, ここ/そこ/あそこ). Faltam lições 9–18 inteiras (horas, transporte, compras, preços, passado, planos) e todo o A2. As 4 habilidades de prova/viagem (`ja.hab.*`) ficam fora do chat.
-- **Xi'an e Cairo** não existem ainda: todo item está em "falta". O currículo já diz por onde começar (pronúncia e tons; Bishweesh módulos 1–2 e Alif Baa unidades 1–4).
+- **Xi'an** já cobre a unidade de pronúncia (`zh.licao.tiyan-shenghuo-00`), a Lição 1 (`zh.licao.tiyan-shenghuo-01`) e o quiosque local (`zh.licao.jogo-xian-00`). **Cairo** ainda está planejado (Bishweesh módulos 1–2 e Alif Baa unidades 1–4).
 - **Sem forma**: itens que o texto não mede (escrever crachá, preencher ficha, ler placa real, escuta sem legenda). Vão para o painel de preparação, não para o chat.

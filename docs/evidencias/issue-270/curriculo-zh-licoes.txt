@@ -1,0 +1,24 @@
+
+> curriculo
+> node scripts/curriculo.mjs zh --licoes
+
+zh.licao.tiyan-shenghuo-00         A1   3 itens · no jogo 2 · tiyan-shenghuo · Unidade de pronúncia · xian/chen_oi, xian/morador:chen, xian/chen_tons
+zh.licao.tiyan-shenghuo-01         A1   6 itens · no jogo 6 · tiyan-shenghuo · Lição 1 (Hello) · xian/xiaoyun_oi, xian/chen_oi, xian/morador:xiaoyun, xian/xiaoyun_cortesia, xian/chen_tons, xian/laoma_pago
+zh.licao.tiyan-shenghuo-02         A1   4 itens · no jogo 1 · tiyan-shenghuo · Lição 2 (What time is it now)
+zh.licao.tiyan-shenghuo-03         A1   6 itens · no jogo 2 · tiyan-shenghuo · Lição 3 (How much does the sweater cost) · xian/morador:laoma
+zh.licao.tiyan-shenghuo-04         A1   5 itens · no jogo 3 · tiyan-shenghuo · Lição 4 (I'd like a fried diced chicken with peanuts) · xian/laoma_oi, xian/morador:laoma
+zh.licao.tiyan-shenghuo-05         A1   5 itens · no jogo 3 · tiyan-shenghuo · Lição 5 (What do you do) · xian/morador:xiaoyun
+zh.licao.tiyan-shenghuo-06         A1   4 itens · no jogo 2 · tiyan-shenghuo · Lição 6 (Is Jenny in)
+zh.licao.tiyan-shenghuo-07         A1   5 itens · no jogo 0 · tiyan-shenghuo · Lição 7 (Go straight ahead) · xian/morador:chen
+zh.licao.tiyan-shenghuo-08         A1   3 itens · no jogo 1 · tiyan-shenghuo · Lição 8 (Where is your new house)
+zh.licao.tiyan-shenghuo-09         A1   4 itens · no jogo 1 · tiyan-shenghuo · Lição 9 (What's the matter with you)
+zh.licao.tiyan-shenghuo-10         A1   3 itens · no jogo 1 · tiyan-shenghuo · Lição 10 (Can you repair a computer) · xian/morador:chen
+zh.licao.tiyan-shenghuo-11         A1   3 itens · no jogo 2 · tiyan-shenghuo · Lição 11 (It's too cold)
+zh.licao.tiyan-shenghuo-12         A1   2 itens · no jogo 1 · tiyan-shenghuo · Lição 12 (Please clean the table)
+zh.licao.gf0025-2021-00            A1   3 itens · no jogo 0 · gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好) · xian/morador:xiaoyun
+zh.licao.gf0025-2021-300           A1   2 itens · no jogo 0 · gf0025-2021 · 一级 · 汉字 (300)
+zh.licao.gf0025-2021-100           A1   1 itens · no jogo 0 · gf0025-2021 · 一级 · 手写汉字 (100)
+zh.licao.hsk30-2025-01-300         A1   1 itens · no jogo 0 · hsk30-2025 · HSK1 词汇 (300)
+zh.licao.hsk30-2025-02-200-500     A2   1 itens · no jogo 0 · hsk30-2025 · HSK2 词汇 (+200, total 500)
+zh.licao.jogo-xian-00              A1   2 itens · no jogo 2 · jogo-xian · mercado do bairro muçulmano · xian/laoma_oi, xian/laoma_pago, xian/morador:laoma
+zh.licao.hsk30-2025-01             A1   1 itens · no jogo 0 · hsk30-2025 · HSK1 · 听力

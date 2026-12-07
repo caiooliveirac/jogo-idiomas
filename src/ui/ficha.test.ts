@@ -3,11 +3,15 @@ import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { xian } from '../content/xian.ts'
+import { xianMapa } from '../content/xian-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { newGame, step, sayFree, consultWord, saveWordInGame } from '../core/game.ts'
 import {
   cityChallenges,
+  langDisplayName,
   priorities,
+  speechLang,
   suggestedReason,
   togglePriority,
 } from './pedagogia-bridge.ts'
@@ -43,6 +47,15 @@ describe('ficha do personagem e perfil por idioma (renderSheetHtml)', () => {
     expect(html).toContain('Seu francês')
     expect(html).not.toContain('Seu alemão')
     expect(html).toContain('Banca da Madame Roux')
+  })
+
+  it('mostra "Seu mandarim" e voz zh-CN em Xi\'an', () => {
+    const g = newGame(xian, xianMapa, 'A1', {}, rpg)
+    const html = renderSheetHtml(g, { activePriorities: [], now: 1000 })
+    expect(html).toContain('Seu mandarim')
+    expect(html).toContain('Elo de mandarim')
+    expect(langDisplayName('zh')).toBe('mandarim')
+    expect(speechLang('zh')).toBe('zh-CN')
   })
 
   it('priorizar destaca missões correspondentes sem trancar nenhuma', () => {

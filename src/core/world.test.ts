@@ -49,6 +49,17 @@ describe('mundo e trem', () => {
     expect(s.hero.level).toBe(2)
   })
 
+  for (const level of LEVELS) it(`${level}: Xi'an (mandarim) roda na mesma engine com o mesmo herói`, () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('xian')
+    const hero = newHero('xian'); hero.level = 2
+    const { content, map } = world.cities.xian
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.hero.items.roujiamo).toBe(1)
+    expect(s.hero.level).toBe(2)
+    expect(s.flags).toEqual(expect.arrayContaining(['xiaoyun:feito', 'chen:feito', 'laoma']))
+  })
+
   it('toda cidade tem estação no mapa e moradores com nós existentes', () => {
     for (const { content, map } of Object.values(world.cities)) {
       expect(map.stations?.length).toBeGreaterThan(0)
