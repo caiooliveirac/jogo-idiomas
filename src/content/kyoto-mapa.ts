@@ -1,6 +1,6 @@
 // Greybox de uma rua de templo em Kyoto. Arquitetura própria (estilo 'japao', render/japao.ts): templo, torii, machiya.
-// Nada de Freiburg aqui: sem Bächle (`water` vazio), sem enxaimel, sem casario europeu ao fundo.
-// Hug/lena/decoys são âncoras do encontro do barquinho (Freiburg); aqui ficam paradas num ponto caminhável.
+// Nada de Freiburg aqui: sem Bächle (sem curso d'água), sem enxaimel, sem casario europeu ao fundo.
+// O rumo inicial do herói é `anchors.lookAt` (pacote de cidade, #620): a casa de chá da Tanaka, do outro lado da rua.
 import type { Box, MapData } from '../core/map.ts'
 import { chayaInterior } from './interiores.ts'
 
@@ -115,10 +115,17 @@ export const kyotoMapa: MapData = {
     { x: 9, z: -5, kind: 'arvore', r: 0.8 },
     { x: -4, z: -6, kind: 'banco' },
   ],
-  water: [],
-  branchOk: [],
-  branchWrong: [],
-  anchors: { start: { x: -24, z: 2 }, hug: { x: 14, z: 6 }, lena: { x: 0, z: 4 }, lenaWait: { x: 0, z: 4 }, decoys: [], clumps: [] },
+  anchors: { start: { x: -24, z: 2 }, lookAt: { x: 14, z: 6 } },
+  // Horizonte em dados: a bacia de Kyoto cercada pelas colinas de Higashiyama a leste (t3 lê).
+  horizonte: {
+    cristas: [
+      { distancia: 280, cor: '#5c6b52', perfil: [{ azimute: -50, altura: 0.35 }, { azimute: 0, altura: 0.6 }, { azimute: 50, altura: 0.4 }] },
+      { distancia: 600, cor: '#74806b', perfil: [{ azimute: -70, altura: 0.5 }, { azimute: -10, altura: 0.85 }, { azimute: 60, altura: 0.55 }] },
+      { distancia: 1000, cor: '#93a09a', perfil: [{ azimute: -90, altura: 0.4 }, { azimute: 0, altura: 0.75 }, { azimute: 90, altura: 0.35 }] },
+    ],
+    marco: { nome: 'Higashiyama · 東山', azimute: 10, altura: 0.7 },
+    planicie: { nome: 'Bacia de Kyoto · 京都盆地', azimute: 180 },
+  },
   labels: [
     { text: 'お寺 · templo', at: { x: 0, z: -12 } },
     { text: 'はるとの こうぼう · oficina do Haruto', at: { x: -18, z: 5.5 } },

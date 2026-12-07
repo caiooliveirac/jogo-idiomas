@@ -181,6 +181,8 @@ export const padariaHugInterior: InteriorDef = {
       color: '#343a36',
       stock: 'nenhum',
       sign: 'Heute frisch',
+      // Lousa explícita (#620): o texto do quadro do dia é dado da padaria, não fallback do render.
+      text: 'Bäckerei Hug\nBrezel · Laugenstange\nNusszopf · Frisch!',
       interactAt: { x: 3.1, z: -1.45 },
       interactRadius: 1.55,
       interaction: {
@@ -250,6 +252,8 @@ export const padariaHugInterior: InteriorDef = {
       color: '#7a4e7e',
       apron: '#ffffff',
       modelo: 'frau_hug',
+      // O Brezel na mão da Frau Hug é dado do interior (#620), não um hardcode por modelo no render.
+      objetoMao: 'hug_brezel',
       work: {
         axis: 'x',
         span: 1.2,
@@ -395,6 +399,12 @@ export const antiquarioWeberInterior: InteriorDef = {
       color: '#6b4730',
       stock: 'gravuras',
       sign: 'Rhein & Elsass',
+      // Rótulos explícitos do mapa do Alto Reno (#620): as duas cidades do Reno, em frações do quadro
+      // (x = largura, y = altura), no lugar dos pontos hardcoded em render/interior.ts (t3 lê).
+      rotulos: [
+        { texto: 'Freiburg', x: 0.68, y: 0.66 },
+        { texto: 'Straßburg', x: 0.3, y: 0.34 },
+      ],
       interactAt: { x: -1.1, z: 1.5 },
       interactRadius: 1.45,
       interaction: {

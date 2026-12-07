@@ -90,6 +90,8 @@ export interface ChallengeDef {
   vocabAlvo?: string[]
   oportunidades?: Partial<Record<Skill, number>>
   interesse?: { id: string; titulo: string; detalhe: string }
+  /** Espera declarativa (#620): o desafio só começa quando a flag existir; `texto` é o aviso curto no cartão. */
+  aguardando?: { flag: string; texto: string }
 }
 
 export interface QuestDef {

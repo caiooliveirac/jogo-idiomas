@@ -904,6 +904,26 @@ const strasbourgBase: CityContent = {
   name: 'Strasbourg · Place de la Cathédrale',
   lang: 'fr',
   challenges: [DESAFIO_ROUX],
+  // Pacote de cidade (#620): Strasbourg é a prova de portabilidade do motor — tudo que a UI e o render
+  // precisam saber desta cidade está declarado aqui, sem suposições de Freiburg.
+  pacote: {
+    idioma: { nomeIdioma: 'francês', escrita: 'latina', direcao: 'ltr', subtituloInicio: 'Uma praça viva com vários moradores disponíveis em francês.' },
+    marcos: [
+      { nome: 'Cathédrale Notre-Dame', at: { x: 0, z: -55 } },
+      { nome: 'Maison Kammerzell', at: { x: 17, z: -21 } },
+      { nome: 'Ponts Couverts', at: { x: -31, z: 27.5 } },
+      { nome: 'Boulangerie Roux', at: { x: 4, z: 16 } },
+      { nome: 'Quai de l’Ill' },
+    ],
+    conexoes: { ligacoes: ['freiburg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_strasbourg.jpg'],
+    // O bis do Théo é irrepetível (#48): desafios, flags e nós dele atravessam a nova visita.
+    preservarEmNovaVisita: {
+      desafios: ['strasbourg-theo-bis', 'strasbourg-theo-musica'],
+      flags: ['theo'],
+      nos: ['theo_'],
+    },
+  },
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
   npcs: [{
     id: 'roux', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.preferencias'], who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
@@ -1057,9 +1077,9 @@ const strasbourgBase: CityContent = {
   dialog: { A1: comOpcoesExtras(comMorador10('A1', comMoradores7('A1', comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 })))))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMorador10('A2', comMoradores7('A2', comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 })))))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMorador10('B1', comMoradores7('B1', comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 })))))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   lexicon: [
     { de: 'bonjour', pt: 'bom dia', re: 'bonjour' },

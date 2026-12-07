@@ -57,8 +57,8 @@ export interface PacoteCultura {
   memoria?: string[]
   aoPassar?: CityContent['aoPassar']
   gatilhosTrilha?: GatilhoTrilha[]
-  /** Prefixos preservados numa nova visita (o mesmo que `memoria`). */
-  preservarEmNovaVisita?: string[]
+  /** O que sobrevive à nova visita: desafios irrepetíveis, prefixos de flags e prefixos de nós (#620). */
+  preservarEmNovaVisita: { desafios: string[]; flags: string[]; nos: string[] }
 }
 
 /** Metadados declarativos que a cidade pode escrever à mão (o resto o motor deriva de `CityContent` + `MapData`). */
@@ -67,6 +67,8 @@ export interface PacoteCidadeMeta {
   marcos?: PacoteMarco[]
   conexoes?: { ligacoes?: string[] }
   recursos?: string[]
+  /** Memória que atravessa a nova visita: desafios irrepetíveis (ex.: bis do Théo), prefixos de flags e de nós. */
+  preservarEmNovaVisita?: { desafios?: string[]; flags?: string[]; nos?: string[] }
 }
 
 /** O pacote completo, como o motor o enxerga. */
@@ -134,7 +136,12 @@ export function pacoteDe(city: CityContent, map: MapData): PacoteCidade {
       direcao: city.pacote?.idioma?.direcao ?? base?.direcao ?? 'ltr',
       subtituloInicio: city.pacote?.idioma?.subtituloInicio, helpers: city.helpers, lexicon: city.lexicon,
     },
-    cultura: { intro: city.intro, memoria: city.memoria, aoPassar: city.aoPassar, gatilhosTrilha: city.gatilhosTrilha, preservarEmNovaVisita: city.memoria },
+    cultura: { intro: city.intro, memoria: city.memoria, aoPassar: city.aoPassar, gatilhosTrilha: city.gatilhosTrilha,
+      preservarEmNovaVisita: {
+        desafios: city.pacote?.preservarEmNovaVisita?.desafios ?? [],
+        flags: city.pacote?.preservarEmNovaVisita?.flags ?? city.memoria ?? [],
+        nos: city.pacote?.preservarEmNovaVisita?.nos ?? [],
+      } },
     atividades: city.atividades ?? [],
     quests: { fios: city.fios ?? [], storylets: city.storylets ?? [], desafios: city.challenges ?? [] },
     eventos: city.eventRewards ?? {},
