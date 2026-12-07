@@ -1188,7 +1188,7 @@ export const elenco = {
     },
   },
   colette: {
-    // Colette, feirante de frutas da Rue des Moulins: arruma as maçãs na banca, cobra, olha quem passa, acena
+    // Colette, feirante de frutas da rua do chevet, junto à catedral: arruma as maçãs na banca, cobra, olha quem passa, acena
     modelo: 'player_f',
     altura: 1.64,
     clipes: ['anim/mulher'],
