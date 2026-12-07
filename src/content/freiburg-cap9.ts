@@ -66,7 +66,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   lenz_ohne: {
-    curriculo: ['de.can.descrever-a-cidade', 'de.can.localizar-com-dativo', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
+    curriculo: ['de.can.descrever-a-cidade', 'de.can.localizar-com-dativo', 'de.can.falar-de-aprendizagem-e-duvidas'],
     semGlosa: true,
     lines: [
       { who: 'lenz', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -102,7 +102,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   sommer_ohne: {
-    curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.falar-da-rotina-diaria', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
+    curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.falar-da-rotina-diaria', 'de.can.falar-de-aprendizagem-e-duvidas'],
     semGlosa: true,
     lines: [
       { who: 'sommer', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },

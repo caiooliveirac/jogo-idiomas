@@ -10,7 +10,7 @@ const p = (n: Level, a1: string, a2: string, b1: string) => (n === 'A1' ? a1 : n
 // Cenas curtas sem tradução (`semGlosa: true`) abertas por escolha do jogador a partir de `joris_c2` e `mia_c2`.
 // Mantêm o mesmo `set`, `reward` e `rewardOnce` do capítulo pai para nunca travar o enredo.
 const jorisOhne = (n: Level): Dialog[string] => ({
-  curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
+  curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.verbo-posicao-2'],
   semGlosa: true,
   lines: [
     { who: 'joris', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -30,7 +30,7 @@ const jorisOhne = (n: Level): Dialog[string] => ({
 })
 
 const miaOhne = (n: Level): Dialog[string] => ({
-  curriculo: ['de.gram.verbos-modais-basicos', 'de.can.dizer-dias-da-semana', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
+  curriculo: ['de.gram.verbos-modais-basicos', 'de.can.dizer-dias-da-semana', 'de.can.falar-de-aprendizagem-e-duvidas'],
   semGlosa: true,
   lines: [
     { who: 'mia', de: p(n, 'Super, ohne Hilfe!', 'Super, heute ohne Hilfe!', 'Super, heute ohne Hilfe!'), pt: 'Demais, hoje sem ajuda!' },

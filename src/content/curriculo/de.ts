@@ -27,7 +27,7 @@ const a1: Licao[] = [
   { secao: 'Kapitel 1 (Guten Tag!)', can: [
     ['cumprimentar', 'fe', 'Cumprimentar conforme a hora do dia (informal e formal)', ['Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Willkommen'], undefined, true],
     ['despedir-se', 'fe', 'Despedir-se ao sair ou encerrar uma conversa', ['Tschüss', 'Auf Wiedersehen', 'Bis morgen', 'Bis Donnerstag', 'Bis Samstag', 'Gute Reise'], undefined, true],
-    ['apresentar-se', 'fe', 'Apresentar-se, apresentar outra pessoa e perguntar o nome', ['Ich bin', 'Ich heiße', 'Wie heißt', 'Das ist', 'Kennen wir uns', 'Schön, Sie kennenzulernen'], undefined, true],
+    ['apresentar-se', 'fe', 'Apresentar-se, apresentar outra pessoa e perguntar o nome', ['Ich bin', 'Ich heiße', 'Wie heißt', 'Das ist meine Tochter', 'Kennen wir uns', 'Schön, Sie kennenzulernen'], undefined, true],
     ['perguntar-como-esta', 'fe', 'Perguntar como alguém está e responder', ['Wie geht es', 'Gut, danke', 'es geht mir', 'geht es mir nicht gut'], undefined, true],
     ['falar-de-paises-e-linguas', 'fe', 'Falar de origem, países e línguas que fala ou aprende', ['Woher kommst du', 'Woher kommen Sie', 'Ich lerne Deutsch', 'Aus Kyoto', 'aus Japan', 'Dein Deutsch', 'Ihr Deutsch'], undefined, true],
     ['contar-ate-vinte', 'fe', 'Entender e dizer números básicos e pequenas contagens', ['zwanzig', 'ein Euro', 'zwei Äpfel', 'zwei Birnen', 'zwei Kaffee', 'drei Bilder', 'eins zu eins', 'zwei zu null'], undefined, true],
@@ -71,7 +71,7 @@ const a1: Licao[] = [
     ['entender-e-dizer-horas', 'fe', 'Perguntar, entender e dizer as horas e a duração', ['Wie spät ist es', 'Wie lange dauert', 'Wie lange brauchen Sie', 'Wie lange waren Sie', 'Seit wann'], undefined, true],
     ['falar-da-rotina-diaria', 'fe', 'Descrever o dia a dia e hábitos recorrentes', ['jeden Tag', 'morgens', 'abends', 'Wie immer', 'Heute ist', 'Am Berg'], undefined, true],
     ['falar-da-familia', 'fe', 'Apresentar membros da família e relações de parentesco', ['Meine Enkelin', 'Opa Vogt', 'Papa hat', 'Papa kommt', 'meine Oma', 'für Kinder', 'in der Schule'], undefined, true],
-    ['marcar-compromisso-e-desculpar-se', 'fe', 'Marcar um encontro ou pedir desculpas por atraso ou engano', ['Entschuldigung', 'entschuldigen', 'Tut mir leid', 'Keine Sorge', 'Heute ohne Hilfe'], undefined, true],
+    ['marcar-compromisso-e-desculpar-se', 'fe', 'Marcar um encontro ou pedir desculpas por atraso ou engano', ['Entschuldigung', 'entschuldigen', 'Tut mir leid', 'Keine Sorge'], undefined, true],
   ], gram: [
     ['tempo-am-um-von-bis', 'Expressões de tempo com am, um, von … bis, seit', ['am Donnerstag', 'am Samstag', 'am Sonntag', 'Bis morgen', 'Bis Donnerstag', 'Bis Samstag', 'Seit wann', 'Seit 1120']],
     ['artigos-possessivos', 'Artigos possessivos no nominativo e acusativo (mein, dein, Ihr)', ['Mein Boot', 'Meine Enkelin', 'Meine Brezeln', 'meine Werkstatt', 'Mein Fahrrad', 'Mein Fuß', 'Dein Deutsch', 'dein Boot', 'Ihr Deutsch', 'Ihre Enkelin']],
@@ -175,7 +175,7 @@ const a2: Licao[] = [
   ], gram: [
     ['konjunktiv-ii-koennte', 'Konjunktiv II de cortesia com könnte / hätte', ['Könnten Sie', 'Könntest du', 'hätte gern', 'Hätten Sie']],
     ['adjetivo-apos-artigo-definido', 'Declinação do adjetivo após o artigo definido (das rote Boot, die kleine Brezel)', ['Das rote', 'Das grüne', 'Die kleine Brezel', 'die ganze Stadt', 'das schönste Fahrrad']],
-    ['preposicao-ohne-acusativo', 'Preposição ohne + acusativo em contraste com mit + dativo', ['ohne Hilfe', 'Ohne Milch', 'Ohne Kaffee', 'Ohne Nagel']],
+    ['preposicao-ohne-acusativo', 'Preposição ohne + acusativo em contraste com mit + dativo', ['Ohne Milch', 'Ohne Kaffee', 'Ohne Nagel']],
   ] },
   { secao: 'Kapitel 6 (Arbeitswelten)', can: [
     ['comprar-bilhete-e-tratar-viagem', 'fe', 'Tirar dúvidas sobre passagens, horários e viagens de trem', ['Wann fährt', 'eine Fahrkarte', 'nach Straßburg', 'am Bahnhof'], undefined, true],
@@ -221,7 +221,7 @@ const a2: Licao[] = [
   ] },
   { secao: 'Kapitel 12 (Gute Unterhaltung!)', can: [
     ['falar-de-arte-e-imagens', 'fe', 'Descrever imagens, símbolos e objetos artísticos e fazer perguntas de acompanhamento', ['Ein Bild aus Steinen', 'Wo sind die Bilder', 'Wer macht die Bilder', 'Drei Bilder', 'eine Brezel aus Stein']],
-    ['falar-de-cultura-e-historia', 'fel', 'Entender e comentar breves relatos culturais, musicais ou históricos', ['Alte Maße für Brot', 'Eine alte Form für Brot', 'Seit 1120', 'in der Weinstube']],
+    ['falar-de-cultura-e-historia', 'fel', 'Entender e comentar breves relatos culturais, musicais ou históricos', ['Alte Maße für Brot', 'Eine alte Form für Brot', 'Seit 1120']],
   ], gram: [
     ['pronomes-indefinidos', 'Pronomes indefinidos (alles, etwas, nichts, alle, niemand)', ['hat alles erzählt', 'Ich habe etwas gefunden', 'Ich möchte etwas essen', 'Heute nichts, danke', 'sitzen alle hier', 'Duzen hier alle']],
     ['oracao-relativa-nom-akk', 'Orações relativas no nominativo e acusativo para especificar pessoas e objetos', ['der das Boot', 'die im Café', 'das aus Stein']],

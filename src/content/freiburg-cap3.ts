@@ -71,7 +71,7 @@ const ritual = (nivel: Level): Dialog[string] => ({
 // respostas na tela têm lacuna. Digitar ou falar a frase inteira é o que conta para o elo, também no A1
 // (`semGlosa`); tocar na resposta com lacuna ou dizer que esqueceu fecha a compra do mesmo jeito, sem contar.
 const semAjuda = (nivel: Level): Dialog[string] => ({
-  curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
+  curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.can.falar-de-aprendizagem-e-duvidas'],
   semGlosa: true,
   lines: [
     { who: 'hug', de: nivel === 'A1' ? 'Gut, ohne Hilfe!' : 'Sehr gut, heute ohne Hilfe!', pt: 'Muito bem, hoje sem ajuda!' },
