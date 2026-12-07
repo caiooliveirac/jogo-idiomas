@@ -9,7 +9,7 @@ Fontes: vault `specs/aquisicao.md`. Mede o que escrevemos, não o jogador (T-15)
 **Antes:** palavras do capítulo pela `jogo-vocabulario` (`npm run lexico -- --mapa`). `npm run lexico`: retrato por cidade e nível.
 
 **Ao escrever cada cena (nó):**
-1. **Cabe no nível.** Fala até 9 / 15 / 24 palavras (A1/A2/B1). Palavra fora da faixa de frequência do nível: trocar por comum ou pôr no `lexicon` da cidade (ganha glosa e entra na revisão). Nome próprio vai em `scripts/dados/regua-base.json › nomes`.
+1. **Cabe no nível.** Fala até 9 / 15 / 24 palavras (A1/A2/B1). Palavra fora da faixa de frequência do nível: trocar por comum ou pôr no `lexicon` da cidade (ganha glosa e entra na revisão). Nome próprio vai em `scripts/dados/regua/<idioma>.json › nomes`.
 2. **Poucas novas.** No máximo 4 / 5 / 6 palavras-alvo que só existem nessa cena.
 3. **Reencontro.** Reusar ao menos uma palavra-alvo de outra cena, de preferência na boca de outro morador e com outra intenção (pedir, recusar, avisar).
 4. **Fala própria.** Ao menos uma resposta certa com `producoes` (variantes que o jogador pode dizer ou digitar). Palavra-alvo ouvida numa cena deve ser pedida ao jogador numa cena seguinte.

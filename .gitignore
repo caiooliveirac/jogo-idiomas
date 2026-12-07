@@ -2,3 +2,4 @@ node_modules
 dist
 videos/*.webm
 dist-server
+public/voz/manifest.json

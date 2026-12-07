@@ -1,0 +1,1814 @@
+{
+  "clips": [
+    {
+      "id": "sayyid-1eshmdr",
+      "file": "sayyid-1eshmdr.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! أهلا يا باشا!",
+      "pt": "«Issalāmu ʿalēku! Ahlan ya bāša!» A paz esteja com vocês! Olá, chefe!"
+    },
+    {
+      "id": "sayyid-165mpwj",
+      "file": "sayyid-165mpwj.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إزيك؟",
+      "pt": "«Izzayyak?» Tudo bem com você?"
+    },
+    {
+      "id": "sayyid-ii83a",
+      "file": "sayyid-ii83a.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور؟ لأ. السلام عليكم… وعليكم السلام!",
+      "pt": "«Ṣabāḥ in-nūr? Laʾ. Issalāmu ʿalēku… wiʿalēku-ssalām!» Não: “a paz sobre vocês” se responde com “e sobre vocês a paz”!"
+    },
+    {
+      "id": "sayyid-8ngt7z",
+      "file": "sayyid-8ngt7z.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاي ولا قهوة؟",
+      "pt": "«Šāy walla ʾahwa?» Chá ou café? (ق soa como uma paradinha: ʾahwa)"
+    },
+    {
+      "id": "sayyid-monvho",
+      "file": "sayyid-monvho.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قهوة؟ قول: قهوة، لو سمحت.",
+      "pt": "«ʾAhwa? ʾŪl: ʾahwa, law samaḥt.» Café? Diga: ʾahwa, por favor."
+    },
+    {
+      "id": "sayyid-nyxpmj",
+      "file": "sayyid-nyxpmj.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال: إنت برازيلي! جميل!",
+      "pt": "«Ḥasan ʾāl: inta barazīli! Gamīl!» O Ḥasan disse: você é brasileiro! Que legal!"
+    },
+    {
+      "id": "sayyid-tgcmqz",
+      "file": "sayyid-tgcmqz.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي!",
+      "pt": "«Itfaḍḍal ya ḥabībi!» Aqui está, meu querido!"
+    },
+    {
+      "id": "hasan-199uddy",
+      "file": "hasan-199uddy.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! إزيك؟ أنا حسن. أنا مصري.",
+      "pt": "«Issalāmu ʿalēku! Izzayyak? Ana Ḥasan. Ana maṣri.» Olá! Tudo bem? Eu sou o Ḥasan. Sou egípcio."
+    },
+    {
+      "id": "hasan-174hkz",
+      "file": "hasan-174hkz.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت؟ إنت منين؟",
+      "pt": "«W inta? Inta minēn?» E você? De onde você é?"
+    },
+    {
+      "id": "hasan-bhzzx1",
+      "file": "hasan-bhzzx1.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مصري؟ لأ! إنت من البرازيل. قول: أنا برازيلي.",
+      "pt": "«Maṣri? Laʾ! Inta min il-barazīl. ʾŪl: ana barazīli.» Egípcio? Não! Você é do Brasil. Diga: sou brasileiro."
+    },
+    {
+      "id": "hasan-1rym0uk",
+      "file": "hasan-1rym0uk.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "البرازيل؟ جميل!",
+      "pt": "«Il-barazīl? Gamīl!» Do Brasil? Que legal! (ج soa g no Cairo)"
+    },
+    {
+      "id": "hasan-g15hlg",
+      "file": "hasan-g15hlg.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هو أبويا، عم سيد. هو في القهوة.",
+      "pt": "«Huwwa abūya, ʿAmm Sayyid. Huwwa fi-l-ʾahwa.» Ele é o meu pai, o ʿAmm Sayyid. Ele está na ahwa."
+    },
+    {
+      "id": "hasan-1u9em9q",
+      "file": "hasan-1u9em9q.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، هو مصري. وإنت برازيلي.",
+      "pt": "«Laʾ, huwwa maṣri. W inta barazīli.» Não, ele é egípcio. E você é brasileiro."
+    },
+    {
+      "id": "hasan-1f1oija",
+      "file": "hasan-1f1oija.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا بيك! يلا، شاي عند أبويا!",
+      "pt": "«Ahlan bīk! Yalla, šāy ʿand abūya!» Bem-vindo! Vamos, chá com o meu pai!"
+    },
+    {
+      "id": "salma-gyqk3t",
+      "file": "salma-gyqk3t.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لو سمحت يا حبيبي! الشنطة دي بتاعتك؟",
+      "pt": "«Law samaḥt ya ḥabībi! Iš-šanṭa di bitāʿtak?» Desculpa, meu querido! Esta bolsa é sua?"
+    },
+    {
+      "id": "salma-r8koyi",
+      "file": "salma-r8koyi.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لقيتها جنب القهوة.",
+      "pt": "«Laʾētha gamb il-ʾahwa.» Achei ela perto da ahwa."
+    },
+    {
+      "id": "salma-15cvqp0",
+      "file": "salma-15cvqp0.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نادية قالت إنك عايز موز. جميل!",
+      "pt": "«Nadia ʾālit innak ʿāyiz mōz. Gamīl!» A Nadia disse que você quer bananas. Que legal!"
+    },
+    {
+      "id": "salma-y65sam",
+      "file": "salma-y65sam.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعك؟ لأ، دي بتاعة عم سيد.",
+      "pt": "«Bitāʿak? Laʾ, di bitāʿit ʿAmm Sayyid.» Sua? Não, é do ʿAmm Sayyid."
+    },
+    {
+      "id": "salma-3ur8sx",
+      "file": "salma-3ur8sx.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: لأ، مش بتاعي.",
+      "pt": "«ʾŪl: laʾ, miš bitāʿi.» Diga: não, não é minha."
+    },
+    {
+      "id": "salma-b3h8vq",
+      "file": "salma-b3h8vq.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "فيه كتاب وكراسة. بص!",
+      "pt": "«Fī kitāb wi karrāsa. Buṣṣ!» Tem um livro e um caderno. Olha!"
+    },
+    {
+      "id": "salma-1an9ryv",
+      "file": "salma-1an9ryv.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بص! إيه ده؟ ده كتاب!",
+      "pt": "«Buṣṣ! ʾĒ da? Da kitāb!» Olha! O que é isso? É um livro!"
+    },
+    {
+      "id": "salma-czkbym",
+      "file": "salma-czkbym.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ودي كراسة. الكتاب ده بتاع مين؟",
+      "pt": "«Wi di karrāsa. Il-kitāb da bitāʿ mīn?» E este é um caderno. De quem é este livro?"
+    },
+    {
+      "id": "salma-1hvpmlv",
+      "file": "salma-1hvpmlv.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عم سيد قالي إنك كنت في القهوة. جميل!",
+      "pt": "«ʿAmm Sayyid ʾalli innak kunt fil-ʾahwa. Gamīl!» O ʿAmm Sayyid me disse que você esteve na ahwa. Que legal!"
+    },
+    {
+      "id": "salma-1jsrnbv",
+      "file": "salma-1jsrnbv.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعك؟ لأ يا حبيبي!",
+      "pt": "«Bitāʿak? Laʾ ya ḥabībi!» Seu? Não, meu querido!"
+    },
+    {
+      "id": "salma-rkgh91",
+      "file": "salma-rkgh91.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: ده كتاب بتاع عم سيد.",
+      "pt": "«ʾŪl: da kitāb bitāʿ ʿAmm Sayyid.» Diga: é um livro do ʿAmm Sayyid."
+    },
+    {
+      "id": "salma-fs7m6d",
+      "file": "salma-fs7m6d.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جميل! شكرا يا حبيبي. يلا نرجعها لعم سيد.",
+      "pt": "«Gamīl! Šukran ya ḥabībi. Yalla nraggaʿha li-ʿAmm Sayyid.» Que legal! Obrigada, meu querido. Vamos devolver para o ʿAmm Sayyid."
+    },
+    {
+      "id": "salma-l7g1a3",
+      "file": "salma-l7g1a3.mp3",
+      "voice": "salma",
+      "scene": "A1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "دي بتاعة عم سيد برضه.",
+      "pt": "«Di bitāʿit ʿAmm Sayyid barḍu.» É do ʿAmm Sayyid também."
+    },
+    {
+      "id": "nadia-1kajeiv",
+      "file": "nadia-1kajeiv.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! عايز إيه؟",
+      "pt": "«Ahlan ya ḥabībi! ʿĀyiz ʾē?» Bem-vindo, meu querido! O que você quer?"
+    },
+    {
+      "id": "nadia-17sc2hx",
+      "file": "nadia-17sc2hx.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كريم قالي إنك حترجع له بكرة.",
+      "pt": "«Karīm ʾalli innak ḥatirgaʿlu bukra.» O Karim me disse que você vai voltar lá amanhã."
+    },
+    {
+      "id": "nadia-sg4upl",
+      "file": "nadia-sg4upl.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاي؟ دي مش قهوة يا حبيبي!",
+      "pt": "«Šāy? Di miš ʾahwa ya ḥabībi!» Chá? Aqui não é a ahwa, meu querido!"
+    },
+    {
+      "id": "nadia-sdtwds",
+      "file": "nadia-sdtwds.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عندي موز وبلح. قول: عايز كيلو موز.",
+      "pt": "«ʿAndi mōz wi balaḥ. ʾŪl: ʿāyiz kīlu mōz.» Tenho bananas e tâmaras. Diga: quero um quilo de bananas."
+    },
+    {
+      "id": "nadia-1vyx92p",
+      "file": "nadia-1vyx92p.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، ده بلح مصري. جميل!",
+      "pt": "«Āh, da balaḥ maṣri. Gamīl!» Sim, são tâmaras egípcias. Que legal!"
+    },
+    {
+      "id": "nadia-u081jx",
+      "file": "nadia-u081jx.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الموز جميل أوي النهارده!",
+      "pt": "«Il-mōz gamīl ʾawi innaharda!» As bananas estão ótimas hoje!"
+    },
+    {
+      "id": "nadia-1beadg6",
+      "file": "nadia-1beadg6.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كل حاجة بالجنيه هنا.",
+      "pt": "«Kull ḥāga bil-ginēh hina.» Tudo aqui é em libras."
+    },
+    {
+      "id": "nadia-1n2uai1",
+      "file": "nadia-1n2uai1.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "غالي؟ لسه ما سمعتش السعر! اسأل: بكام الكيلو؟",
+      "pt": "«Ġāli? Lissa ma-smiʿtiš is-siʿr! Isʾal: bikām il-kīlu?» Caro? Você ainda não ouviu o preço! Pergunte: quanto é o quilo?"
+    },
+    {
+      "id": "nadia-16eijt6",
+      "file": "nadia-16eijt6.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الكيلو بعشرين جنيه. مش غالي!",
+      "pt": "«Il-kīlu bi-ʿišrīn ginēh. Miš ġāli!» O quilo é vinte libras. Não é caro!"
+    },
+    {
+      "id": "nadia-1ibsllm",
+      "file": "nadia-1ibsllm.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "خد يا حبيبي. عشرين جنيه. شكرا!",
+      "pt": "«Xud ya ḥabībi. ʿIšrīn ginēh. Šukran!» Pegue, meu querido. São vinte libras. Obrigada!"
+    },
+    {
+      "id": "nadia-1ybztsj",
+      "file": "nadia-1ybztsj.mp3",
+      "voice": "nadia",
+      "scene": "A1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، موز مصري. جميل!",
+      "pt": "«Āh, mōz maṣri. Gamīl!» Sim, bananas egípcias. Que legal!"
+    },
+    {
+      "id": "karim-pxzzt6",
+      "file": "karim-pxzzt6.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا كريم، بصلح تليفونات.",
+      "pt": "«Ahlan ya ḥabībi! Ana Karīm, baṣallaḥ tilifōnāt.» Bem-vindo, meu querido! Eu sou o Karim, conserto celulares."
+    },
+    {
+      "id": "karim-5m4hz2",
+      "file": "karim-5m4hz2.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "رقم تليفونك كام، لو سمحت؟",
+      "pt": "«Raʾam tilifōnak kām, law samaḥt?» Qual é o número do seu celular, por favor?"
+    },
+    {
+      "id": "karim-1fxblx7",
+      "file": "karim-1fxblx7.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سلمى قالت إنك ساعدتها. شكرا!",
+      "pt": "«Salma ʾālit innak sāʿidtaha. Šukran!» A Salma disse que você a ajudou. Obrigado!"
+    },
+    {
+      "id": "karim-wmkku3",
+      "file": "karim-wmkku3.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده وقت، مش رقم!",
+      "pt": "«Da waʾt, miš raʾam!» Isso é uma hora, não um número!"
+    },
+    {
+      "id": "karim-17bp1cn",
+      "file": "karim-17bp1cn.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: رقمي واحد اتنين تلاتة.",
+      "pt": "«ʾŪl: raʾami wāḥid itnēn talāta.» Diga: meu número é um dois três."
+    },
+    {
+      "id": "karim-wqxgph",
+      "file": "karim-wqxgph.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بكرة بعد الظهر. تعالى!",
+      "pt": "«Bukra baʿd iḍ-ḍuhr. Taʿāla!» Amanhã à tarde. Venha!"
+    },
+    {
+      "id": "karim-1pljfgq",
+      "file": "karim-1pljfgq.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كويس، رقمك عندي.",
+      "pt": "«Kwayyis, raʾamak ʿandi.» Bom, seu número está comigo."
+    },
+    {
+      "id": "karim-tm5g5",
+      "file": "karim-tm5g5.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تيجي بكرة الساعة كام؟",
+      "pt": "«Tīgi bukra issāʿa kām?» Você vem amanhã a que horas?"
+    },
+    {
+      "id": "karim-pb7k8z",
+      "file": "karim-pb7k8z.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده رقم، مش وقت! قول: الساعة تلاتة ونص.",
+      "pt": "«Da raʾam, miš waʾt! ʾŪl: issāʿa talāta w nuṣṣ.» Isso é um número, não uma hora! Diga: às três e meia."
+    },
+    {
+      "id": "karim-1a207vw",
+      "file": "karim-1a207vw.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا حبيبي! شكرا. سلام!",
+      "pt": "«Tamām ya ḥabībi! Šukran. Salām!» Combinado, meu querido! Obrigado. Tchau!"
+    },
+    {
+      "id": "karim-1qnu534",
+      "file": "karim-1qnu534.mp3",
+      "voice": "karim",
+      "scene": "A1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الساعة اتنين ونص.",
+      "pt": "«Issāʿa itnēn w nuṣṣ.» São duas e meia."
+    },
+    {
+      "id": "tarek-4ijy4f",
+      "file": "tarek-4ijy4f.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا طارق.",
+      "pt": "«Ahlan ya ḥabībi! Ana Ṭāriʾ.» Olá, meu querido! Eu sou o Tarek."
+    },
+    {
+      "id": "tarek-qka2o5",
+      "file": "tarek-qka2o5.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال إنك برازيلي. جميل!",
+      "pt": "«Ḥasan ʾāl innak barazīli. Gamīl!» O Ḥasan disse que você é brasileiro. Que legal!"
+    },
+    {
+      "id": "tarek-g1vnnd",
+      "file": "tarek-g1vnnd.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز إيه؟",
+      "pt": "«ʿĀyiz ʾē?» O que você quer?"
+    },
+    {
+      "id": "tarek-172o21t",
+      "file": "tarek-172o21t.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش بنك هنا. فيه دوا.",
+      "pt": "«Mafīš bank hina. Fī dawa.» Não tem banco aqui. Tem remédio."
+    },
+    {
+      "id": "tarek-1i94xi3",
+      "file": "tarek-1i94xi3.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الموز عند نادية.",
+      "pt": "«Laʾ ya ḥabībi! Il-mōz ʿand Nādia.» Não, meu querido! As bananas são com a Nadia."
+    },
+    {
+      "id": "tarek-18ncp78",
+      "file": "tarek-18ncp78.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: فيه صيدلية هنا؟",
+      "pt": "«ʾŪl: fī ṣaydaliyya hina?» Diga: tem uma farmácia aqui?"
+    },
+    {
+      "id": "tarek-1o8xdi0",
+      "file": "tarek-1o8xdi0.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه! دي صيدلية. تعالى، خش!",
+      "pt": "«ʾĀh! Di ṣaydaliyya. Taʿāla, xušš!» Sim! Isto é uma farmácia. Venha, entre!"
+    },
+    {
+      "id": "tarek-127hel6",
+      "file": "tarek-127hel6.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، البنك مش هنا. البنك بعيد.",
+      "pt": "«Laʾ, il-bank miš hina. Il-bank baʿīd.» Não, o banco não é aqui. O banco é longe."
+    },
+    {
+      "id": "tarek-n4i0gy",
+      "file": "tarek-n4i0gy.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية دي بتاعتي. أنا شغال هنا.",
+      "pt": "«Iṣ-ṣaydaliyya di bitāʿti. Ana šaġġāl hina.» Esta farmácia é minha. Eu trabalho aqui."
+    },
+    {
+      "id": "tarek-m7l6m7",
+      "file": "tarek-m7l6m7.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف عن شغلي؟ اسألني!",
+      "pt": "«ʿĀyiz tiʿraf ʿan šuġli? Isʾalni!» Quer saber sobre o meu trabalho? Pergunte!"
+    },
+    {
+      "id": "tarek-1pll16n",
+      "file": "tarek-1pll16n.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده بلدك، مش شغلك يا حبيبي!",
+      "pt": "«Da baladak, miš šuġlak ya ḥabībi!» Isso é o seu país, não o seu trabalho, meu querido!"
+    },
+    {
+      "id": "tarek-esmoce",
+      "file": "tarek-esmoce.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل: بتشتغل إيه؟",
+      "pt": "«Isʾal: bitištaġal ʾē?» Pergunte: você trabalha com o quê?"
+    },
+    {
+      "id": "tarek-1x0yu88",
+      "file": "tarek-1x0yu88.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا دكتور، صيدلي. الدوا عندي.",
+      "pt": "«Ana doktōr, ṣaydali. Id-dawa ʿandi.» Eu sou doutor, farmacêutico. O remédio está comigo."
+    },
+    {
+      "id": "tarek-14483d",
+      "file": "tarek-14483d.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! سلام!",
+      "pt": "«Taʿāla tāni ya ḥabībi! Salām!» Venha de novo, meu querido! Tchau!"
+    },
+    {
+      "id": "tarek-1uew1va",
+      "file": "tarek-1uew1va.mp3",
+      "voice": "tarek",
+      "scene": "A1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده دوا للبرد. خده مع مية.",
+      "pt": "«Da dawa lil-bard. Xudu maʿa mayya.» Este é um remédio para o resfriado. Tome com água."
+    },
+    {
+      "id": "sayyid-ajw9dt",
+      "file": "sayyid-ajw9dt.mp3",
+      "voice": "sayyid",
+      "scene": "A1 wie_bitte",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إيه؟ تاني، لو سمحت.",
+      "pt": "Hã? De novo, por favor."
+    },
+    {
+      "id": "sayyid-e2to0q",
+      "file": "sayyid-e2to0q.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! أهلا وسهلا يا باشا!",
+      "pt": "A paz esteja com vocês! Seja bem-vindo, chefe!"
+    },
+    {
+      "id": "sayyid-xg62j5",
+      "file": "sayyid-xg62j5.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إزيك؟ عامل إيه؟",
+      "pt": "Tudo bem? Como vai?"
+    },
+    {
+      "id": "sayyid-cfo0nz",
+      "file": "sayyid-cfo0nz.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور ده لـ صباح الخير. السلام عليكم… وعليكم السلام!",
+      "pt": "صباح النور responde a صباح الخير. “A paz sobre vocês” se responde com “e sobre vocês a paz”!"
+    },
+    {
+      "id": "sayyid-1whoqxg",
+      "file": "sayyid-1whoqxg.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تشرب شاي ولا قهوة؟",
+      "pt": "Você bebe chá ou café?"
+    },
+    {
+      "id": "sayyid-1d4hycv",
+      "file": "sayyid-1d4hycv.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، قهوة! قول: قهوة، لو سمحت.",
+      "pt": "Ah, café! Diga: café, por favor."
+    },
+    {
+      "id": "sayyid-1ya40ue",
+      "file": "sayyid-1ya40ue.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ابني حسن قال إنك برازيلي. جميل!",
+      "pt": "O meu filho Ḥasan disse que você é brasileiro. Que legal!"
+    },
+    {
+      "id": "sayyid-12zr1t8",
+      "file": "sayyid-12zr1t8.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! بالهنا.",
+      "pt": "Aqui está, meu querido! Bom proveito."
+    },
+    {
+      "id": "hasan-cfncao",
+      "file": "hasan-cfncao.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! إزيك؟ أنا حسن، أنا مصري من القاهرة.",
+      "pt": "Olá! Tudo bem? Eu sou o Ḥasan, sou egípcio, do Cairo."
+    },
+    {
+      "id": "hasan-ct3irz",
+      "file": "hasan-ct3irz.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت منين؟",
+      "pt": "E você, de onde é?"
+    },
+    {
+      "id": "hasan-17407dw",
+      "file": "hasan-17407dw.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مصري؟ لأ، أنا المصري! قول: أنا برازيلي.",
+      "pt": "Egípcio? Não, o egípcio sou eu! Diga: sou brasileiro."
+    },
+    {
+      "id": "hasan-5gpdwm",
+      "file": "hasan-5gpdwm.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "من البرازيل؟ جميل أوي!",
+      "pt": "Do Brasil? Que legal!"
+    },
+    {
+      "id": "hasan-18i9rqb",
+      "file": "hasan-18i9rqb.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هو أبويا، عم سيد، صاحب القهوة.",
+      "pt": "Ele é o meu pai, o ʿAmm Sayyid, o dono da ahwa."
+    },
+    {
+      "id": "hasan-1xfrw0",
+      "file": "hasan-1xfrw0.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، هو مصري، وأمي مصرية. إنت اللي برازيلي!",
+      "pt": "Não, ele é egípcio, e a minha mãe é egípcia. Brasileiro é você!"
+    },
+    {
+      "id": "hasan-dqumzj",
+      "file": "hasan-dqumzj.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا بيك في مصر! يلا، اشرب شاي عند أبويا.",
+      "pt": "Bem-vindo ao Egito! Vamos, tome um chá com o meu pai."
+    },
+    {
+      "id": "salma-5bkuu3",
+      "file": "salma-5bkuu3.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لو سمحت يا حبيبي! الشنطة دي بتاعتك ولا لأ؟",
+      "pt": "Desculpa, meu querido! Esta bolsa é sua ou não?"
+    },
+    {
+      "id": "salma-108s3d2",
+      "file": "salma-108s3d2.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لقيتها جنب القهوة، على الدكة.",
+      "pt": "Achei ela perto da ahwa, no banco."
+    },
+    {
+      "id": "salma-tseyrg",
+      "file": "salma-tseyrg.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نادية قالتلي إنك عايز موز. هي عندها موز جميل!",
+      "pt": "A Nadia me disse que você quer bananas. Ela tem bananas boas!"
+    },
+    {
+      "id": "salma-6rfz02",
+      "file": "salma-6rfz02.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعك؟ لأ يا حبيبي، دي بتاعة عم سيد، صاحب القهوة.",
+      "pt": "Sua? Não, meu querido, é do ʿAmm Sayyid, o dono da ahwa."
+    },
+    {
+      "id": "salma-118t7h0",
+      "file": "salma-118t7h0.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: لأ، مش بتاعي. بتاعة مين؟",
+      "pt": "Diga: não, não é minha. De quem é?"
+    },
+    {
+      "id": "salma-kptu4u",
+      "file": "salma-kptu4u.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "فيه كتاب وكراسة جوه الشنطة.",
+      "pt": "Tem um livro e um caderno dentro da bolsa."
+    },
+    {
+      "id": "salma-1sazgbs",
+      "file": "salma-1sazgbs.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بص! إيه ده؟ ده كتاب قديم.",
+      "pt": "Olha! O que é isso? É um livro velho."
+    },
+    {
+      "id": "salma-8uljzd",
+      "file": "salma-8uljzd.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ودي كراسة صغيرة. الكتاب ده بتاع مين؟",
+      "pt": "E este é um caderno pequeno. De quem é este livro?"
+    },
+    {
+      "id": "salma-1sk8kwf",
+      "file": "salma-1sk8kwf.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عم سيد قالي إنك قعدت عنده في القهوة. جميل!",
+      "pt": "O ʿAmm Sayyid me disse que você sentou na ahwa dele. Que legal!"
+    },
+    {
+      "id": "salma-1iw9eaa",
+      "file": "salma-1iw9eaa.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعك؟ لأ يا حبيبي، ده كتاب عم سيد.",
+      "pt": "Seu? Não, meu querido, é um livro do ʿAmm Sayyid."
+    },
+    {
+      "id": "salma-f0gsdq",
+      "file": "salma-f0gsdq.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جميل! شكرا يا حبيبي. يلا نرجع الشنطة لعم سيد.",
+      "pt": "Que legal! Obrigada, meu querido. Vamos devolver a bolsa para o ʿAmm Sayyid."
+    },
+    {
+      "id": "salma-1eknvze",
+      "file": "salma-1eknvze.mp3",
+      "voice": "salma",
+      "scene": "A2 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "دي بتاعة عم سيد برضه. هو بيكتب فيها.",
+      "pt": "É do ʿAmm Sayyid também. Ele escreve nela."
+    },
+    {
+      "id": "nadia-uipa1p",
+      "file": "nadia-uipa1p.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! عايز إيه؟ عندي موز وبلح.",
+      "pt": "Bem-vindo, meu querido! O que você quer? Tenho bananas e tâmaras."
+    },
+    {
+      "id": "nadia-1xpdh2w",
+      "file": "nadia-1xpdh2w.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كريم قالي إنك حترجع له بكرة. هو شاطر!",
+      "pt": "O Karim me disse que você vai voltar lá amanhã. Ele é bom!"
+    },
+    {
+      "id": "nadia-1l64kh9",
+      "file": "nadia-1l64kh9.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاي؟ دي مش قهوة يا حبيبي! أنا عندي موز وبلح.",
+      "pt": "Chá? Aqui não é a ahwa, meu querido! Eu tenho bananas e tâmaras."
+    },
+    {
+      "id": "nadia-o09mh9",
+      "file": "nadia-o09mh9.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: عايز كيلو موز، لو سمحت.",
+      "pt": "Diga: quero um quilo de bananas, por favor."
+    },
+    {
+      "id": "nadia-1fb90dg",
+      "file": "nadia-1fb90dg.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، ده بلح مصري. بلح حلو أوي.",
+      "pt": "Sim, são tâmaras egípcias. Tâmaras muito doces."
+    },
+    {
+      "id": "nadia-1ub5k5e",
+      "file": "nadia-1ub5k5e.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الموز جميل أوي النهارده! خد يا حبيبي.",
+      "pt": "As bananas estão ótimas hoje! Pegue, meu querido."
+    },
+    {
+      "id": "nadia-vnucdv",
+      "file": "nadia-vnucdv.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كل حاجة بالجنيه هنا، مش بالدولار.",
+      "pt": "Tudo aqui é em libras, não em dólares."
+    },
+    {
+      "id": "nadia-1nqvxpt",
+      "file": "nadia-1nqvxpt.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الكيلو بعشرين جنيه بس. مش غالي!",
+      "pt": "O quilo é só vinte libras. Não é caro!"
+    },
+    {
+      "id": "nadia-sv3fn2",
+      "file": "nadia-sv3fn2.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "خد الموز يا حبيبي. عشرين جنيه. شكرا!",
+      "pt": "Pegue as bananas, meu querido. São vinte libras. Obrigada!"
+    },
+    {
+      "id": "nadia-1ag5v7l",
+      "file": "nadia-1ag5v7l.mp3",
+      "voice": "nadia",
+      "scene": "A2 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، موز مصري من عندنا. جميل!",
+      "pt": "Sim, bananas egípcias daqui. Que legal!"
+    },
+    {
+      "id": "karim-n5g5fg",
+      "file": "karim-n5g5fg.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا كريم، بصلح تليفونات هنا.",
+      "pt": "Bem-vindo, meu querido! Eu sou o Karim, conserto celulares aqui."
+    },
+    {
+      "id": "karim-1a2zmke",
+      "file": "karim-1a2zmke.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "رقم تليفونك كام، لو سمحت؟ عشان أكلمك.",
+      "pt": "Qual é o número do seu celular, por favor? Para eu te ligar."
+    },
+    {
+      "id": "karim-qs4hbr",
+      "file": "karim-qs4hbr.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سلمى قالت إنك ساعدتها في الشنطة. شكرا!",
+      "pt": "A Salma disse que você a ajudou com a bolsa. Obrigado!"
+    },
+    {
+      "id": "karim-7kcref",
+      "file": "karim-7kcref.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده وقت، مش رقم! أنا عايز رقم تليفونك.",
+      "pt": "Isso é uma hora, não um número! Eu quero o número do seu celular."
+    },
+    {
+      "id": "karim-12vnvy2",
+      "file": "karim-12vnvy2.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بكرة بعد الظهر. تعالى في الميعاد.",
+      "pt": "Amanhã à tarde. Venha no horário."
+    },
+    {
+      "id": "karim-k9nr6u",
+      "file": "karim-k9nr6u.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كويس، رقمك عندي. حأكلمك لما يخلص.",
+      "pt": "Bom, seu número está comigo. Vou te ligar quando ficar pronto."
+    },
+    {
+      "id": "karim-1029z3c",
+      "file": "karim-1029z3c.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تيجي بكرة الساعة كام؟ عشان أبقى مستنيك.",
+      "pt": "Você vem amanhã a que horas? Para eu te esperar."
+    },
+    {
+      "id": "karim-1wbxtob",
+      "file": "karim-1wbxtob.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا حبيبي! شكرا. أبقى مستنيك.",
+      "pt": "Combinado, meu querido! Obrigado. Vou te esperar."
+    },
+    {
+      "id": "karim-14624om",
+      "file": "karim-14624om.mp3",
+      "voice": "karim",
+      "scene": "A2 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الساعة اتنين ونص. لسه بدري.",
+      "pt": "São duas e meia. Ainda é cedo."
+    },
+    {
+      "id": "tarek-q6ik7f",
+      "file": "tarek-q6ik7f.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا طارق، صيدلي.",
+      "pt": "Olá, meu querido! Eu sou o Tarek, farmacêutico."
+    },
+    {
+      "id": "tarek-13rufoo",
+      "file": "tarek-13rufoo.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال إنك برازيلي. أهلا يا برازيلي!",
+      "pt": "O Ḥasan disse que você é brasileiro. Bem-vindo, brasileiro!"
+    },
+    {
+      "id": "tarek-ihzeq1",
+      "file": "tarek-ihzeq1.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز إيه؟ اسألني!",
+      "pt": "O que você quer? Pergunte!"
+    },
+    {
+      "id": "tarek-ny9pgr",
+      "file": "tarek-ny9pgr.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش بنك هنا يا حبيبي. فيه دوا.",
+      "pt": "Não tem banco aqui, meu querido. Tem remédio."
+    },
+    {
+      "id": "tarek-1ipgoxu",
+      "file": "tarek-1ipgoxu.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الموز عند نادية، مش هنا.",
+      "pt": "Não, meu querido! As bananas são com a Nadia, não aqui."
+    },
+    {
+      "id": "tarek-uqfoke",
+      "file": "tarek-uqfoke.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه! دي صيدلية. تعالى، خش يا حبيبي!",
+      "pt": "Sim! Isto é uma farmácia. Venha, entre, meu querido!"
+    },
+    {
+      "id": "tarek-hyv2by",
+      "file": "tarek-hyv2by.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، البنك مش هنا. البنك بعيد يا حبيبي.",
+      "pt": "Não, o banco não é aqui. O banco é longe, meu querido."
+    },
+    {
+      "id": "tarek-1jxq50x",
+      "file": "tarek-1jxq50x.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية دي بتاعتي. أنا شغال هنا من زمان.",
+      "pt": "Esta farmácia é minha. Eu trabalho aqui há muito tempo."
+    },
+    {
+      "id": "tarek-15rfzyr",
+      "file": "tarek-15rfzyr.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف عن شغلي؟ اسألني يا حبيبي!",
+      "pt": "Quer saber sobre o meu trabalho? Pergunte, meu querido!"
+    },
+    {
+      "id": "tarek-sc2i5p",
+      "file": "tarek-sc2i5p.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده بلدك، مش شغلك! اسألني عن شغلي.",
+      "pt": "Isso é o seu país, não o seu trabalho! Pergunte sobre o meu trabalho."
+    },
+    {
+      "id": "tarek-1hvoa3",
+      "file": "tarek-1hvoa3.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا دكتور، صيدلي. الدوا والروشتة عندي.",
+      "pt": "Eu sou doutor, farmacêutico. O remédio e a receita estão comigo."
+    },
+    {
+      "id": "tarek-vs2zf6",
+      "file": "tarek-vs2zf6.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! أنا مستنيك.",
+      "pt": "Venha de novo, meu querido! Eu te espero."
+    },
+    {
+      "id": "tarek-ics81v",
+      "file": "tarek-ics81v.mp3",
+      "voice": "tarek",
+      "scene": "A2 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده دوا للبرد. خده مع مية بعد الأكل.",
+      "pt": "Este é um remédio para o resfriado. Tome com água depois da comida."
+    },
+    {
+      "id": "sayyid-90ub8s",
+      "file": "sayyid-90ub8s.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم يا باشا! أهلا وسهلا في القهوة!",
+      "pt": "A paz esteja com vocês, chefe! Seja bem-vindo à ahwa!"
+    },
+    {
+      "id": "sayyid-iz9gl2",
+      "file": "sayyid-iz9gl2.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إزيك يا باشا؟ عامل إيه النهارده؟",
+      "pt": "Tudo bem, chefe? Como vai hoje?"
+    },
+    {
+      "id": "sayyid-1u9y0rd",
+      "file": "sayyid-1u9y0rd.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور بنقولها لـ صباح الخير. هنا: السلام عليكم… وعليكم السلام!",
+      "pt": "صباح النور a gente diz para صباح الخير. Aqui: “a paz sobre vocês”… “e sobre vocês a paz”!"
+    },
+    {
+      "id": "sayyid-cz98tc",
+      "file": "sayyid-cz98tc.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تشرب إيه؟ شاي ولا قهوة؟ القهوة عندي حلوة.",
+      "pt": "O que você bebe? Chá ou café? O meu café é bom."
+    },
+    {
+      "id": "sayyid-1rqxdop",
+      "file": "sayyid-1rqxdop.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، عايز قهوة! هنا بنقول: قهوة، لو سمحت.",
+      "pt": "Ah, você quer café! Aqui a gente diz: café, por favor."
+    },
+    {
+      "id": "sayyid-dei7at",
+      "file": "sayyid-dei7at.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ابني حسن قالي إنك من البرازيل. جميل أوي!",
+      "pt": "O meu filho Ḥasan me contou que você é do Brasil. Que legal!"
+    },
+    {
+      "id": "sayyid-17iw3x2",
+      "file": "sayyid-17iw3x2.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي، بالهنا والشفا.",
+      "pt": "Aqui está, meu querido. Bom proveito e saúde."
+    },
+    {
+      "id": "hasan-1izdrpj",
+      "file": "hasan-1izdrpj.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! إزيك؟ أنا حسن، مصري، من هنا من القاهرة.",
+      "pt": "Olá! Tudo bem? Eu sou o Ḥasan, egípcio, daqui mesmo do Cairo."
+    },
+    {
+      "id": "hasan-rphiq2",
+      "file": "hasan-rphiq2.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت بقى، منين؟",
+      "pt": "E você, então, de onde é?"
+    },
+    {
+      "id": "hasan-p33xjj",
+      "file": "hasan-p33xjj.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مصري؟ ههه، المصري هو أنا. إنت تقول: أنا برازيلي.",
+      "pt": "Egípcio? Haha, o egípcio sou eu. Você diz: sou brasileiro."
+    },
+    {
+      "id": "hasan-ixcqox",
+      "file": "hasan-ixcqox.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "من البرازيل؟ جميل أوي، بلد الكورة!",
+      "pt": "Do Brasil? Que legal, o país do futebol!"
+    },
+    {
+      "id": "hasan-7ec9ix",
+      "file": "hasan-7ec9ix.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اللي هناك ده أبويا، عم سيد، صاحب القهوة من زمان.",
+      "pt": "Aquele ali é o meu pai, o ʿAmm Sayyid, dono da ahwa há muito tempo."
+    },
+    {
+      "id": "hasan-1gtcw2f",
+      "file": "hasan-1gtcw2f.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا عم، هو مصري وأمي مصرية. البرازيلي هنا إنت!",
+      "pt": "Não, cara, ele é egípcio e a minha mãe é egípcia. O brasileiro aqui é você!"
+    },
+    {
+      "id": "hasan-1q4svoh",
+      "file": "hasan-1q4svoh.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا بيك في مصر! يلا، أبويا عامل شاي حلو في القهوة.",
+      "pt": "Bem-vindo ao Egito! Vamos, meu pai faz um chá gostoso na ahwa."
+    },
+    {
+      "id": "salma-1mzr6dw",
+      "file": "salma-1mzr6dw.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لو سمحت يا حبيبي! الشنطة دي بتاعتك ولا بتاعة حد تاني؟",
+      "pt": "Desculpa, meu querido! Esta bolsa é sua ou de outra pessoa?"
+    },
+    {
+      "id": "salma-o8z4sa",
+      "file": "salma-o8z4sa.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لقيتها جنب القهوة، على الدكة اللي هناك.",
+      "pt": "Achei ela perto da ahwa, no banco ali."
+    },
+    {
+      "id": "salma-1y7uwms",
+      "file": "salma-1y7uwms.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نادية قالتلي إنك اشتريت موز منها. الموز بتاعها جميل أوي!",
+      "pt": "A Nadia me disse que você comprou bananas dela. As bananas dela são ótimas!"
+    },
+    {
+      "id": "salma-13dcgip",
+      "file": "salma-13dcgip.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعك؟ لأ يا حبيبي، دي بتاعة عم سيد، صاحب القهوة من زمان.",
+      "pt": "Sua? Não, meu querido, é do ʿAmm Sayyid, dono da ahwa há muito tempo."
+    },
+    {
+      "id": "salma-qajiox",
+      "file": "salma-qajiox.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "فيه كتاب وكراسة جوه الشنطة. تعالى بص!",
+      "pt": "Tem um livro e um caderno dentro da bolsa. Venha ver!"
+    },
+    {
+      "id": "salma-1kdfucr",
+      "file": "salma-1kdfucr.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بص! إيه ده؟ ده كتاب قديم، مكتوب بالعربي.",
+      "pt": "Olha! O que é isso? É um livro velho, escrito em árabe."
+    },
+    {
+      "id": "salma-cpzi6r",
+      "file": "salma-cpzi6r.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ودي كراسة كمان. الكتاب ده بتاع مين؟",
+      "pt": "E este é um caderno também. De quem é este livro?"
+    },
+    {
+      "id": "salma-r5lyse",
+      "file": "salma-r5lyse.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عم سيد قالي إنك قعدت عنده في القهوة وسلمت عليه بالعربي.",
+      "pt": "O ʿAmm Sayyid me disse que você sentou na ahwa dele e o cumprimentou em árabe."
+    },
+    {
+      "id": "salma-1eaoy7e",
+      "file": "salma-1eaoy7e.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعك؟ لأ يا حبيبي، ده كتاب عم سيد، صاحب القهوة.",
+      "pt": "Seu? Não, meu querido, é um livro do ʿAmm Sayyid, o dono da ahwa."
+    },
+    {
+      "id": "salma-1md72up",
+      "file": "salma-1md72up.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جميل أوي! شكرا يا حبيبي. يلا نرجع الشنطة لعم سيد في القهوة.",
+      "pt": "Muito legal! Obrigada, meu querido. Vamos devolver a bolsa para o ʿAmm Sayyid na ahwa."
+    },
+    {
+      "id": "salma-1yu6kwz",
+      "file": "salma-1yu6kwz.mp3",
+      "voice": "salma",
+      "scene": "B1 salma_shanta_kitab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "دي بتاعة عم سيد برضه. بيكتب فيها كل يوم.",
+      "pt": "É do ʿAmm Sayyid também. Ele escreve nela todo dia."
+    },
+    {
+      "id": "nadia-ou419",
+      "file": "nadia-ou419.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! عايز إيه؟ عندي موز وبلح جميل أوي.",
+      "pt": "Bem-vindo, meu querido! O que você quer? Tenho bananas e tâmaras ótimas."
+    },
+    {
+      "id": "nadia-1wvbja7",
+      "file": "nadia-1wvbja7.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كريم قالي إنك حترجع له بكرة عشان التليفون. هو شاطر أوي!",
+      "pt": "O Karim me disse que você vai voltar lá amanhã por causa do celular. Ele é muito bom!"
+    },
+    {
+      "id": "nadia-x5dqmn",
+      "file": "nadia-x5dqmn.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاي؟ دي مش قهوة يا حبيبي! أنا عندي موز وبلح هنا.",
+      "pt": "Chá? Aqui não é a ahwa, meu querido! Eu tenho bananas e tâmaras aqui."
+    },
+    {
+      "id": "nadia-17w9jna",
+      "file": "nadia-17w9jna.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، ده بلح مصري من عندنا. بلح حلو أوي.",
+      "pt": "Sim, são tâmaras egípcias daqui. Tâmaras muito doces."
+    },
+    {
+      "id": "nadia-1kqsuxx",
+      "file": "nadia-1kqsuxx.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الموز جميل أوي النهارده! خد يا حبيبي، كيلو موز جميل.",
+      "pt": "As bananas estão ótimas hoje! Pegue, meu querido, um quilo de bananas boas."
+    },
+    {
+      "id": "nadia-qnmpwn",
+      "file": "nadia-qnmpwn.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كل حاجة بالجنيه هنا يا حبيبي، مش بالدولار.",
+      "pt": "Tudo aqui é em libras, meu querido, não em dólares."
+    },
+    {
+      "id": "nadia-m7uqq3",
+      "file": "nadia-m7uqq3.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "غالي؟ لسه ما سمعتش السعر يا حبيبي! اسأل: بكام الكيلو؟",
+      "pt": "Caro? Você ainda não ouviu o preço, meu querido! Pergunte: quanto é o quilo?"
+    },
+    {
+      "id": "nadia-15h3su9",
+      "file": "nadia-15h3su9.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الكيلو بعشرين جنيه بس يا حبيبي. مش غالي!",
+      "pt": "O quilo é só vinte libras, meu querido. Não é caro!"
+    },
+    {
+      "id": "nadia-ylwzh8",
+      "file": "nadia-ylwzh8.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "خد الموز يا حبيبي. عشرين جنيه. شكرا، وتعالى تاني!",
+      "pt": "Pegue as bananas, meu querido. São vinte libras. Obrigada, e volte sempre!"
+    },
+    {
+      "id": "nadia-ruces1",
+      "file": "nadia-ruces1.mp3",
+      "voice": "nadia",
+      "scene": "B1 nadia_souk_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، موز مصري من عندنا. بلح وموز، كله مصري!",
+      "pt": "Sim, bananas egípcias daqui. Tâmaras e bananas, tudo egípcio!"
+    },
+    {
+      "id": "karim-1ksod0w",
+      "file": "karim-1ksod0w.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا كريم، بصلح تليفونات هنا جنب السبيل.",
+      "pt": "Bem-vindo, meu querido! Eu sou o Karim, conserto celulares aqui perto do sabil."
+    },
+    {
+      "id": "karim-bxnof3",
+      "file": "karim-bxnof3.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "رقم تليفونك كام، لو سمحت؟ عشان أكلمك لما يخلص.",
+      "pt": "Qual é o número do seu celular, por favor? Para eu te ligar quando ficar pronto."
+    },
+    {
+      "id": "karim-1ejvw3y",
+      "file": "karim-1ejvw3y.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سلمى قالت إنك ساعدتها ترجع الشنطة لعم سيد. شكرا!",
+      "pt": "A Salma disse que você a ajudou a devolver a bolsa para o ʿAmm Sayyid. Obrigado!"
+    },
+    {
+      "id": "karim-18cgvuf",
+      "file": "karim-18cgvuf.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده وقت، مش رقم! أنا عايز رقم تليفونك عشان أكلمك.",
+      "pt": "Isso é uma hora, não um número! Eu quero o número do seu celular para te ligar."
+    },
+    {
+      "id": "karim-zy6p8n",
+      "file": "karim-zy6p8n.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بكرة بعد الظهر. تعالى في الميعاد، لو سمحت.",
+      "pt": "Amanhã à tarde. Venha no horário, por favor."
+    },
+    {
+      "id": "karim-msaqqm",
+      "file": "karim-msaqqm.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كويس، رقمك عندي. حأكلمك لما التليفون يخلص.",
+      "pt": "Bom, seu número está comigo. Vou te ligar quando o celular ficar pronto."
+    },
+    {
+      "id": "karim-1jlmyni",
+      "file": "karim-1jlmyni.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تيجي بكرة الساعة كام؟ عشان أبقى مستنيك هنا.",
+      "pt": "Você vem amanhã a que horas? Para eu te esperar aqui."
+    },
+    {
+      "id": "karim-1dqodx3",
+      "file": "karim-1dqodx3.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده رقم، مش وقت يا حبيبي! قول: الساعة تلاتة ونص.",
+      "pt": "Isso é um número, não uma hora, meu querido! Diga: às três e meia."
+    },
+    {
+      "id": "karim-eikbiy",
+      "file": "karim-eikbiy.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا حبيبي! شكرا. أبقى مستنيك هنا بكرة.",
+      "pt": "Combinado, meu querido! Obrigado. Vou te esperar aqui amanhã."
+    },
+    {
+      "id": "karim-1p7d97e",
+      "file": "karim-1p7d97e.mp3",
+      "voice": "karim",
+      "scene": "B1 karim_raqam_waqt",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الساعة اتنين ونص. والتليفون يخلص بكرة.",
+      "pt": "São duas e meia. E o celular fica pronto amanhã."
+    },
+    {
+      "id": "tarek-j24gvs",
+      "file": "tarek-j24gvs.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا طارق، صيدلي من زمان.",
+      "pt": "Olá, meu querido! Eu sou o Tarek, farmacêutico há muito tempo."
+    },
+    {
+      "id": "tarek-1tp75r3",
+      "file": "tarek-1tp75r3.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال إنك برازيلي من بلد الكورة. أهلا!",
+      "pt": "O Ḥasan disse que você é brasileiro, do país do futebol. Bem-vindo!"
+    },
+    {
+      "id": "tarek-tpg9i4",
+      "file": "tarek-tpg9i4.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز إيه؟ اسألني عن أي حاجة!",
+      "pt": "O que você quer? Pergunte sobre qualquer coisa!"
+    },
+    {
+      "id": "tarek-2jm5n",
+      "file": "tarek-2jm5n.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش بنك هنا يا حبيبي. فيه دوا ومية.",
+      "pt": "Não tem banco aqui, meu querido. Tem remédio e água."
+    },
+    {
+      "id": "tarek-bhdqrh",
+      "file": "tarek-bhdqrh.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الموز عند نادية قدام قلاوون.",
+      "pt": "Não, meu querido! As bananas são com a Nadia, em frente ao Qalawun."
+    },
+    {
+      "id": "tarek-34bozd",
+      "file": "tarek-34bozd.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه! دي صيدلية. تعالى، خش يا حبيبي، الصيدلية مفتوحة.",
+      "pt": "Sim! Isto é uma farmácia. Venha, entre, meu querido, a farmácia está aberta."
+    },
+    {
+      "id": "tarek-1ecdz6t",
+      "file": "tarek-1ecdz6t.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، البنك مش هنا. البنك بعيد؛ الدكة بتاعة سلمى مش بنك.",
+      "pt": "Não, o banco não é aqui. O banco é longe; o banco de madeira da Salma não é um banco."
+    },
+    {
+      "id": "tarek-nfq8zs",
+      "file": "tarek-nfq8zs.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية دي بتاعتي. أنا شغال هنا من زمان. الناس كلها بتعرفني.",
+      "pt": "Esta farmácia é minha. Eu trabalho aqui há muito tempo. Todo mundo me conhece."
+    },
+    {
+      "id": "tarek-1318t3n",
+      "file": "tarek-1318t3n.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف عن شغلي؟ اسألني يا حبيبي، أنا بحب أحكي!",
+      "pt": "Quer saber sobre o meu trabalho? Pergunte, meu querido, eu gosto de contar!"
+    },
+    {
+      "id": "tarek-1jj3v3e",
+      "file": "tarek-1jj3v3e.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده بلدك، مش شغلك يا حبيبي! اسألني عن شغلي أنا في الصيدلية.",
+      "pt": "Isso é o seu país, não o seu trabalho, meu querido! Pergunte sobre o meu trabalho aqui na farmácia."
+    },
+    {
+      "id": "tarek-ixmgxh",
+      "file": "tarek-ixmgxh.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا دكتور، صيدلي. الدوا والروشتة عندي، والمية كمان.",
+      "pt": "Eu sou doutor, farmacêutico. O remédio e a receita estão comigo, e a água também."
+    },
+    {
+      "id": "tarek-1wtxw9q",
+      "file": "tarek-1wtxw9q.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! أنا مستنيك هنا كل يوم.",
+      "pt": "Venha de novo, meu querido! Eu te espero aqui todo dia."
+    },
+    {
+      "id": "tarek-byqb3d",
+      "file": "tarek-byqb3d.mp3",
+      "voice": "tarek",
+      "scene": "B1 tarek_saydaliyya_shughl",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ده دوا للبرد. خده مع مية بعد الأكل، ولو تعبان تعالى بكرة.",
+      "pt": "Este é um remédio para o resfriado. Tome com água depois da comida, e se estiver mal venha amanhã."
+    }
+  ]
+}
