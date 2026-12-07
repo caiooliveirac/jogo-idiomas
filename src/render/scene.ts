@@ -921,7 +921,7 @@ export function createView(
     const talking = interlocutor(s) === n.def.id
     // posição viva = a do núcleo (o relógio dele já desconta o tempo conversando: retoma sem salto)
     const r: Pick<EstadoRotina, 'pos' | 'velocidade' | 'dir' | 'andando' | 'lugar' | 'olharPara'> = npcRotina(jogoAtual, n.def.id) ?? { pos: n.def.at, velocidade: 0, dir: { x: 0, z: 1 }, andando: false }
-    // ronda(): pura do relógio (src/core/ronda.ts: rotinaRonda), chamada lá dentro com a fase da entrada
+    // npcRotina → rotinaRonda (src/core/ronda.ts): pura do relógio, já com a fase da entrada e a pausa da conversa
     const pos = r.pos
     const delta = Math.hypot(pos.x - n.mesh.position.x, pos.z - n.mesh.position.z)
     n.mesh.position.set(pos.x, 0, pos.z)
