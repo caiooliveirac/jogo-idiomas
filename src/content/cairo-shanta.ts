@@ -20,15 +20,15 @@ function cenas(n: Level): Dialog {
     lines: [
       diz('salma', {
         A1: ['لو سمحت يا حبيبي! الشنطة دي بتاعتك؟', '«Law samaḥt ya ḥabībi! Iš-šanṭa di bitāʿtak?» Desculpa, meu querido! Esta bolsa é sua?'],
-        A2: ['لو سمحت يا حبيبي! الشنطة دي بتاعتك؟', 'Desculpa, meu querido! Esta bolsa é sua?'],
+        A2: ['لو سمحت يا حبيبي! الشنطة دي بتاعتك ولا لأ؟', 'Desculpa, meu querido! Esta bolsa é sua ou não?'],
         B1: ['لو سمحت يا حبيبي! الشنطة دي بتاعتك ولا بتاعة حد تاني؟', 'Desculpa, meu querido! Esta bolsa é sua ou de outra pessoa?'],
       }),
       diz('salma', {
-        A1: ['لقيتها جنب القهوة.', '«Laʾēta gamb il-ʾahwa.» Achei ela perto da ahwa.'],
-        A2: ['لقيتها جنب القهوة، على البنك.', 'Achei ela perto da ahwa, no banco.'],
-        B1: ['لقيتها جنب القهوة، على البنك اللي هناك.', 'Achei ela perto da ahwa, no banco ali.'],
+        A1: ['لقيتها جنب القهوة.', '«Laʾētha gamb il-ʾahwa.» Achei ela perto da ahwa.'],
+        A2: ['لقيتها جنب القهوة، على الدكة.', 'Achei ela perto da ahwa, no banco.'],
+        B1: ['لقيتها جنب القهوة، على الدكة اللي هناك.', 'Achei ela perto da ahwa, no banco ali.'],
       }),
-      // consequência: a Nadia (nadia_souk) contou que o herói comprou mوز dela
+      // consequência: a Nadia (nadia_souk) contou que o herói comprou bananas dela
       diz('salma', {
         A1: ['نادية قالت إنك عايز موز. جميل!', '«Nadia ʾālit innak ʿāyiz mōz. Gamīl!» A Nadia disse que você quer bananas. Que legal!'],
         A2: ['نادية قالتلي إنك عايز موز. هي عندها موز جميل!', 'A Nadia me disse que você quer bananas. Ela tem bananas boas!'],
@@ -58,7 +58,7 @@ function cenas(n: Level): Dialog {
       { // curiosidade: o que tem dentro da bolsa (إيه ده, reencontro com a Nadia)
         de: 'إيه ده جوه؟', pt: por('«ʾĒ da guwwa?» O que tem dentro?', 'O que tem dentro?', 'O que tem dentro?'), ok: true, info: true,
         reply: [diz('salma', {
-          A1: ['فيه كتاب وكراسة. بص!', '«Fī kitāb wi kurāsa. Buṣṣ!» Tem um livro e um caderno. Olha!'],
+          A1: ['فيه كتاب وكراسة. بص!', '«Fī kitāb wi karrāsa. Buṣṣ!» Tem um livro e um caderno. Olha!'],
           A2: ['فيه كتاب وكراسة جوه الشنطة.', 'Tem um livro e um caderno dentro da bolsa.'],
           B1: ['فيه كتاب وكراسة جوه الشنطة. تعالى بص!', 'Tem um livro e um caderno dentro da bolsa. Venha ver!'],
         })],
@@ -76,15 +76,17 @@ function cenas(n: Level): Dialog {
         B1: ['بص! إيه ده؟ ده كتاب قديم، مكتوب بالعربي.', 'Olha! O que é isso? É um livro velho, escrito em árabe.'],
       }),
       diz('salma', {
-        A1: ['و دي كراسة. الكتاب ده بتاع مين؟', '«Wi di kurāsa. Il-kitāb da bitāʿ mīn?» E este é um caderno. De quem é este livro?'],
-        A2: ['و دي كراسة. الكتاب ده بتاع مين؟', 'E este é um caderno. De quem é este livro?'],
-        B1: ['و دي كراسة كمان. الكتاب ده بتاع مين؟', 'E este é um caderno também. De quem é este livro?'],
+        A1: ['ودي كراسة. الكتاب ده بتاع مين؟', '«Wi di karrāsa. Il-kitāb da bitāʿ mīn?» E este é um caderno. De quem é este livro?'],
+        A2: ['ودي كراسة صغيرة. الكتاب ده بتاع مين؟', 'E este é um caderno pequeno. De quem é este livro?'],
+        B1: ['ودي كراسة كمان. الكتاب ده بتاع مين؟', 'E este é um caderno também. De quem é este livro?'],
       }),
-      // consequência: o ʿAmm Sayyid (sayyid_ahwa) contou que o herói é brasileiro e tomou chá na ahwa
+      // consequência: o ʿAmm Sayyid (sayyid_ahwa) contou que o herói sentou na ahwa e o cumprimentou em árabe.
+      // (#500) Nada de "brasileiro" nem "chá": o herói pode pedir قهوة e só vira "brasileiro" para o Sayyid com hasan:minen.
+      // O que sayyid:ahwa garante: passou pela ahwa e respondeu وعليكم السلام.
       diz('salma', {
-        A1: ['عم سيد قالي إنك برازيلي. جميل!', '«ʿAmm Sayyid ʾāli innak barazīli. Gamīl!» O ʿAmm Sayyid me disse que você é brasileiro. Que legal!'],
-        A2: ['عم سيد قالي إنك برازيلي وشربت شاي عنده.', 'O ʿAmm Sayyid me disse que você é brasileiro e tomou chá com ele.'],
-        B1: ['عم سيد قالي إنك برازيلي وإنك شربت شاي عنده في القهوة.', 'O ʿAmm Sayyid me disse que você é brasileiro e que tomou chá na ahwa dele.'],
+        A1: ['عم سيد قالي إنك كنت في القهوة. جميل!', '«ʿAmm Sayyid ʾalli innak kunt fil-ʾahwa. Gamīl!» O ʿAmm Sayyid me disse que você esteve na ahwa. Que legal!'],
+        A2: ['عم سيد قالي إنك قعدت عنده في القهوة. جميل!', 'O ʿAmm Sayyid me disse que você sentou na ahwa dele. Que legal!'],
+        B1: ['عم سيد قالي إنك قعدت عنده في القهوة وسلمت عليه بالعربي.', 'O ʿAmm Sayyid me disse que você sentou na ahwa dele e o cumprimentou em árabe.'],
       }, 'sayyid:ahwa'),
     ],
     choices: [
@@ -105,18 +107,20 @@ function cenas(n: Level): Dialog {
       },
       { // certa: diz de quem é o livro; grava a flag que o Karim lembra, fecha com xp + amiga + cultura
         de: 'ده كتاب بتاع عم سيد.', pt: por('«Da kitāb bitāʿ ʿAmm Sayyid.» É um livro do ʿAmm Sayyid.', 'É um livro do ʿAmm Sayyid.', 'É um livro do ʿAmm Sayyid.'),
-        ok: true, producoes: ['ده كتاب بتاع عم سيد', 'الكتاب ده بتاع عم سيد', 'ده كتاب عم سيد', 'كتاب بتاع عم سيد'],
+        ok: true, producoes: ['ده كتاب بتاع عم سيد', 'الكتاب ده بتاع عم سيد', 'ده كتاب عم سيد', 'كتاب بتاع عم سيد',
+          // (#500) sem كتاب e/ou sem عم: o prefixo بتاع puxava para a errada ده بتاعي! no matchChoice
+          'ده بتاع عم سيد', 'بتاع عم سيد', 'ده بتاع سيد', 'بتاع سيد', 'ده كتاب سيد'],
         set: ['salma:shanta'], reward: { xp: 10, friend: 'Salma', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [diz('salma', {
-          A1: ['جميل! شكرا يا حبيبي. يلا نرجعها لعم سيد.', '«Gamīl! Šukran ya ḥabībi. Yalla nirgaʿha li-ʿAmm Sayyid.» Que legal! Obrigado, meu querido. Vamos devolver para o ʿAmm Sayyid.'],
-          A2: ['جميل! شكرا يا حبيبي. يلا نرجع الشنطة لعم سيد.', 'Que legal! Obrigado, meu querido. Vamos devolver a bolsa para o ʿAmm Sayyid.'],
-          B1: ['جميل أوي! شكرا يا حبيبي. يلا نرجع الشنطة لعم سيد في القهوة.', 'Muito legal! Obrigado, meu querido. Vamos devolver a bolsa para o ʿAmm Sayyid na ahwa.'],
+          A1: ['جميل! شكرا يا حبيبي. يلا نرجعها لعم سيد.', '«Gamīl! Šukran ya ḥabībi. Yalla nraggaʿha li-ʿAmm Sayyid.» Que legal! Obrigada, meu querido. Vamos devolver para o ʿAmm Sayyid.'],
+          A2: ['جميل! شكرا يا حبيبي. يلا نرجع الشنطة لعم سيد.', 'Que legal! Obrigada, meu querido. Vamos devolver a bolsa para o ʿAmm Sayyid.'],
+          B1: ['جميل أوي! شكرا يا حبيبي. يلا نرجع الشنطة لعم سيد في القهوة.', 'Muito legal! Obrigada, meu querido. Vamos devolver a bolsa para o ʿAmm Sayyid na ahwa.'],
         })],
       },
       { // curiosidade: de quem é o caderno (بتاعة, reencontro)
-        de: 'الكراسة دي بتاعة مين؟', pt: por('«Il-kurāsa di bitāʿit mīn?» De quem é este caderno?', 'De quem é este caderno?', 'De quem é este caderno?'), ok: true, info: true,
+        de: 'الكراسة دي بتاعة مين؟', pt: por('«Il-karrāsa di bitāʿit mīn?» De quem é este caderno?', 'De quem é este caderno?', 'De quem é este caderno?'), ok: true, info: true,
         reply: [diz('salma', {
-          A1: ['دي بتاعة عم سيد برضه.', '«Di bitāʿit ʿAmm Sayyid baraḍḍu.» É do ʿAmm Sayyid também.'],
+          A1: ['دي بتاعة عم سيد برضه.', '«Di bitāʿit ʿAmm Sayyid barḍu.» É do ʿAmm Sayyid também.'],
           A2: ['دي بتاعة عم سيد برضه. هو بيكتب فيها.', 'É do ʿAmm Sayyid também. Ele escreve nela.'],
           B1: ['دي بتاعة عم سيد برضه. بيكتب فيها كل يوم.', 'É do ʿAmm Sayyid também. Ele escreve nela todo dia.'],
         })],

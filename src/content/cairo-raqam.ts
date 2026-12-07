@@ -30,7 +30,7 @@ function cenas(n: Level): Dialog {
       }),
       // consequência: a Salma (salma_shanta) contou que o herói a ajudou com a bolsa
       diz('karim', {
-        A1: ['سلمى قالت إنك ساعدتها. شكرا!', '«Salma ʾālit innak sāʿiditha. Šukran!» A Salma disse que você a ajudou. Obrigado!'],
+        A1: ['سلمى قالت إنك ساعدتها. شكرا!', '«Salma ʾālit innak sāʿidtaha. Šukran!» A Salma disse que você a ajudou. Obrigado!'],
         A2: ['سلمى قالت إنك ساعدتها في الشنطة. شكرا!', 'A Salma disse que você a ajudou com a bolsa. Obrigado!'],
         B1: ['سلمى قالت إنك ساعدتها ترجع الشنطة لعم سيد. شكرا!', 'A Salma disse que você a ajudou a devolver a bolsa para o ʿAmm Sayyid. Obrigado!'],
       }, 'salma:shanta'),
@@ -58,7 +58,7 @@ function cenas(n: Level): Dialog {
       { // curiosidade: quando o celular fica pronto (preview do horário)
         de: 'التليفون جاهز إمتى؟', pt: por('«It-tilifōn gāhiz ʾimta?» Quando o celular fica pronto?', 'Quando o celular fica pronto?', 'Quando o celular fica pronto?'), ok: true, info: true,
         reply: [diz('karim', {
-          A1: ['بكرة بعد الظهر. تعالى!', '«Bukra baʿd id-ḍuhr. Taʿāla!» Amanhã à tarde. Venha!'],
+          A1: ['بكرة بعد الظهر. تعالى!', '«Bukra baʿd iḍ-ḍuhr. Taʿāla!» Amanhã à tarde. Venha!'],
           A2: ['بكرة بعد الظهر. تعالى في الميعاد.', 'Amanhã à tarde. Venha no horário.'],
           B1: ['بكرة بعد الظهر. تعالى في الميعاد، لو سمحت.', 'Amanhã à tarde. Venha no horário, por favor.'],
         })],
@@ -76,9 +76,9 @@ function cenas(n: Level): Dialog {
         B1: ['كويس، رقمك عندي. حأكلمك لما التليفون يخلص.', 'Bom, seu número está comigo. Vou te ligar quando o celular ficar pronto.'],
       }),
       diz('karim', {
-        A1: ['تيجي الساعة كام؟', '«Tīgi issāʿa kām?» Você vem a que horas?'],
-        A2: ['تيجي الساعة كام؟ عشان أبقى مستنيك.', 'Você vem a que horas? Para eu te esperar.'],
-        B1: ['تيجي الساعة كام؟ عشان أبقى مستنيك هنا.', 'Você vem a que horas? Para eu te esperar aqui.'],
+        A1: ['تيجي بكرة الساعة كام؟', '«Tīgi bukra issāʿa kām?» Você vem amanhã a que horas?'],
+        A2: ['تيجي بكرة الساعة كام؟ عشان أبقى مستنيك.', 'Você vem amanhã a que horas? Para eu te esperar.'],
+        B1: ['تيجي بكرة الساعة كام؟ عشان أبقى مستنيك هنا.', 'Você vem amanhã a que horas? Para eu te esperar aqui.'],
       }),
     ],
     choices: [
@@ -105,7 +105,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('karim', {
           A1: ['الساعة اتنين ونص.', '«Issāʿa itnēn w nuṣṣ.» São duas e meia.'],
           A2: ['الساعة اتنين ونص. لسه بدري.', 'São duas e meia. Ainda é cedo.'],
-          B1: ['الساعة اتنين ونص. لسه بدري على تلاتة.', 'São duas e meia. Ainda é cedo para as três.'],
+          B1: ['الساعة اتنين ونص. والتليفون يخلص بكرة.', 'São duas e meia. E o celular fica pronto amanhã.'],
         })],
       },
     ],
