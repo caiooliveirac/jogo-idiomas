@@ -18,10 +18,18 @@ describe('conversa livre: camadas por idioma', () => {
     expect(temRomanizacao('ja')).toBe(true)
     expect(placeholderDe('de')).toBe('Escreva em alemão ou português…')
     expect(placeholderDe('ja')).toBe('Escreva em japonês, romaji ou português…')
-    expect(placeholderDe('arz')).toBe('Escreva em no idioma, romanização ou português…')
+    expect(placeholderDe('arz')).toBe('Escreva em árabe egípcio, transliteração ou português…')
     expect(vozDe('de')).toBe('de-DE')
     expect(vozDe('ja')).toBe('ja-JP')
     expect(vozDe('zh')).toBe('zh-CN')
     expect(vozDe('arz')).toBe('ar-EG')
+  })
+  it('placeholder sem erro de português em nenhum idioma ("em no idioma" não existe)', () => {
+    for (const lang of ['de', 'ja', 'zh', 'arz', 'ar', 'fr', 'xx']) {
+      expect(placeholderDe(lang), lang).not.toMatch(/em no idioma/)
+      expect(placeholderDe(lang), lang).toMatch(/^Escreva em .+ ou português…$/)
+    }
+    expect(placeholderDe('ar')).toBe('Escreva em árabe, transliteração ou português…')
+    expect(placeholderDe('xx')).toBe('Escreva em outro idioma ou português…')
   })
 })

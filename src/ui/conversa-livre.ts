@@ -49,13 +49,13 @@ export function renderFala(f: Fala, c: Camadas, lang: string): string {
 export const camadasPadrao = (nivel: Level): Camadas => (nivel === 'A1' ? { orig: true, rom: true, pt: true } : { orig: true, rom: false, pt: false })
 
 /** Rótulos e voz por idioma. Alfabeto latino (de, fr) não tem camada de romanização. */
-const ROTULO_ORIG: Record<string, string> = { ja: 'あ', zh: '汉', arz: 'あ', de: 'DE', fr: 'FR' }
+const ROTULO_ORIG: Record<string, string> = { ja: 'あ', zh: '汉', arz: 'ع', ar: 'ع', de: 'DE', fr: 'FR' }
 const ROMANIZACAO_UI: Record<string, string> = { ja: 'romaji', zh: 'pinyin' }
-const PLACEHOLDER: Record<string, string> = { ja: 'japonês, romaji', zh: 'mandarim, pinyin', de: 'alemão', fr: 'francês' }
+const PLACEHOLDER: Record<string, string> = { ja: 'japonês, romaji', zh: 'mandarim, pinyin', arz: 'árabe egípcio, transliteração', ar: 'árabe, transliteração', de: 'alemão', fr: 'francês' }
 const VOZ: Record<string, string> = { ja: 'ja-JP', zh: 'zh-CN', arz: 'ar-EG', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR' }
 export const temRomanizacao = (lang: string) => !ehLatino(lang)
 export const vozDe = (lang: string) => VOZ[lang] ?? 'ar-EG'
-export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'no idioma, romanização'} ou português…`
+export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'outro idioma'} ou português…`
 
 export function criarConversaLivre(d: DepsConversaLivre) {
   const st = d.armazenamento ?? localStorage

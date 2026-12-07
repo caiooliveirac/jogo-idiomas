@@ -83,9 +83,11 @@ export function variantesLatinas(alvo: string): string[] {
   return [...new Set([normalizarLatino(alvo), normalizarLatino(expandido)])].filter(Boolean)
 }
 
-/** O texto (já normalizado ou cru) contém o alvo como palavra(s) inteira(s), com ou sem trema/ß? */
+/** O texto (cru ou já normalizado) contém o alvo como palavra(s) inteira(s), com ou sem trema/ß?
+ *  `normalizarLatino` é idempotente, então normaliza sempre: texto cru com espaço inicial (" Ich möchte…")
+ *  não escapa da comparação por causa de maiúscula/trema. */
 export function contemPalavras(texto: string, alvo: string): boolean {
-  const t = texto.startsWith(' ') ? texto : normalizarLatino(texto)
+  const t = normalizarLatino(texto)
   return Boolean(t) && variantesLatinas(alvo).some(v => t.includes(v))
 }
 
@@ -101,7 +103,11 @@ export function normalizar(lang: string, texto: string): string {
 const PALAVRAS_DE = new Set(('ich du sie er es wir ihr ist bin bist sind seid hat habe hast haben das der die den dem des ein eine einen einem nicht kein keine und oder aber '
   + 'bitte danke hallo tschuss tschuess nein was wo wie wer woher wohin wann warum heute morgen gestern hier dort jetzt null eins zwei drei vier funf fuenf sechs sieben acht neun zehn '
   + 'gut sehr mit ohne fur fuer kaffee brezel brezeln guten tag abend morgen moechte mochte heisse heisst kann konnen koennen mochten ich mein meine dein deine ihre noch auch '
-  + 'gern gerne viel wieder zusammen frau herr entschuldigung genau toll schoen alles nichts etwas immer nur uhr holz boot fahrrad werkstatt baeckerei backerei').split(' '))
+  + 'gern gerne viel wieder zusammen frau herr entschuldigung genau toll schoen alles nichts etwas immer nur uhr holz boot fahrrad werkstatt baeckerei backerei '
+  // Objetos das fichas e palavras curtas do dia a dia: sem elas, "Kette da?" / "Werkzeug da?" (2 palavras, 1 substantivo)
+  // caem abaixo de 0,3 e o alemão curto vira português. Todas inequivocamente alemãs (não existem em português).
+  + 'kette kiste tute nusszopf werkzeug form brot milch zucker tee kuchen auf aus bis wiedersehen kostet langsamer bedeutet spat '
+  + 'messen markieren ruhig vorsicht kaputt schnell deutsch brasilien name nie oft fertig bereit zuruck allein').split(' '))
 
 /** Proporção do texto na escrita do idioma (para saber se o jogador escreveu no idioma ou em português).
  *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão: lista acima). */

@@ -1,7 +1,7 @@
 // Conversa local: quando a API não responde (sem rede, teto de gasto, erro), o morador continua conversando
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
-import { contemPalavras, ehLatino, normalizar, parecePortuguesBr } from './escrita.ts'
+import { contemPalavras, ehLatino, normalizar, normalizarLatino, parecePortuguesBr } from './escrita.ts'
 import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
@@ -38,7 +38,9 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     return base({ fala: [sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
-  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? diz(o.orig) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
+  // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
+  // nominativo com artigo ("die Brezel"): casar o orig inteiro deixava a pergunta sem objeto e o sorteio respondia outro.
+  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? diz(o.orig.split(' ').at(-1) ?? o.orig) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
@@ -49,10 +51,11 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
             : { orig: `ده ${o.orig}.`, rom: `Da ${o.rom}.`, pt: `Isto é ${o.pt}.` }
     return base({ fala: [fala], ensino: [{ ...fala, nota: o.nota }], sentido: `perguntou sobre ${o.pt}`, assunto: o.pt, sugestoes: sug })
   }
-  // "Ich bin Caio" só vale com nome próprio (maiúscula, não profissão/origem: "Ich bin Brasilianer", "Ich bin Lehrerin").
+  // "Ich bin Caio" só vale com nome próprio (maiúscula). Profissão/origem/estado capitalizado não é nome
+  // ("Ich bin Brasilianer", "Ich bin Lehrerin"); a lista evita rejeitar nomes reais terminados em -er/-e (Peter, Walter, Jennifer).
   const nomeBin = latino ? e.entrada.match(/\b[Ii]ch bin ([A-ZÄÖÜ][\p{L}]+)/u)?.[1] : undefined
   const nome = e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي|ich hei(?:ß|ss|s)e|mein name ist|je m'appelle)\s*([^\s、。.,!?]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
-    ?? (nomeBin && !/(?:er|erin|ent|entin|e)$/.test(nomeBin) ? nomeBin : undefined)
+    ?? (nomeBin && !NAO_NOME_DE.has(normalizarLatino(nomeBin).trim()) ? nomeBin : undefined)
   if (nome) {
     const f2: Fala = lang === 'ja' ? { orig: `${nome}さん！よろしくおねがいします。`, rom: `${nome}-san! Yoroshiku onegai shimasu.`, pt: `${nome}! Muito prazer.` }
       : lang === 'de' ? { orig: `Hallo ${nome}! Freut mich!`, rom: '', pt: `Oi, ${nome}! Prazer!` }
@@ -76,6 +79,16 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   })
 }
 
+/** Profissões, nacionalidades e estados que aparecem capitalizados depois de "Ich bin" e não são nome próprio.
+ *  Comparada já normalizada (sem trema/ß, minúscula): "Ärztin" = "Arztin". Nomes reais (Peter, Walter, Jennifer) ficam de fora. */
+const NAO_NOME_DE = new Set(('Lehrer Lehrerin Bäcker Bäckerin Schreiner Zimmermann Arzt Ärztin Student Studentin Schüler Schülerin '
+  + 'Kellner Kellnerin Verkäufer Verkäuferin Ingenieur Ingenieurin Handwerker Handwerkerin Rentner Rentnerin Polizist Polizistin '
+  + 'Fahrer Fahrerin Mechaniker Mechanikerin Uhrmacher Uhrmacherin Maler Malerin Tischler Tischlerin Schneider Schneiderin Gärtner Gärtnerin '
+  + 'Koch Köchin Musiker Musikerin Künstler Künstlerin Arbeiter Arbeiterin Angestellter Angestellte Beamter Beamtin Professor Professorin '
+  + 'Doktor Berater Beraterin Dozent Dozentin Assistent Assistentin Patient Patientin Absolvent Absolventin Präsident Präsidentin '
+  + 'Brasilianer Brasilianerin Deutsche Deutscher Japaner Japanerin Franzose Französin Engländer Engländerin Amerikaner Amerikanerin Ausländer Ausländerin '
+  + 'Müde Krank Hungrig Durstig Froh Traurig Böse Nett Neu Hier Da Zurück Fertig Bereit Spät Früh Allein Verheiratet Ledig Arbeitslos Beschäftigt').split(' ').map(w => normalizarLatino(w).trim()))
+
 const ARTIGOS_PT = new Set(['o', 'a', 'os', 'as', 'um', 'uma'])
 /** O jogador citou o objeto em português? Primeira palavra de conteúdo do nome ("o pretzel" → pretzel), palavra inteira. */
 function citaEmPortugues(crua: string, pt: string): boolean {
@@ -91,9 +104,17 @@ function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean): { item
   const pede = contemPalavras(t, 'bitte') || ['möchte', 'hätte gern', 'nehme', 'kaufen', 'ich will', 'gibt es', 'haben Sie', 'hast du'].some(x => contemPalavras(t, x))
     || /por favor|quero|me (?:vê|ve|dá|da)/.test(crua)
   if (!pede) return null
-  const citado = f.oferece.find(o => contemPalavras(t, o.item) || contemPalavras(t, nomeDoItem(f, o.item)) || crua.includes(o.pt.toLowerCase()))
+  const citado = f.oferece.find(o => casaItem(t, o.item) || casaItem(t, nomeDoItem(f, o.item)) || citaEmPortugues(crua, o.pt))
   const o = citado ?? (f.oferece.length === 1 ? f.oferece[0] : null)
   return o ? { item: o.item, nome: umDoItem(f, o.item), pt: o.pt } : null
+}
+
+/** O nome do item como palavra inteira, no singular ou no plural alemão (Brezel/Brezeln, Nusszopf/Nusszöpfe, Kaffee/Kaffees).
+ *  O plural importa: "Zwei Brezeln, bitte" é pedido A1 e o motor com API já o aceita (de.lex.Brezel tem a forma no plural). */
+function casaItem(t: string, nome: string): boolean {
+  if (contemPalavras(t, nome)) return true
+  const n = normalizarLatino(nome).trim()
+  return Boolean(n) && new RegExp(` ${n}(n|en|e|s) `).test(t)
 }
 
 const ARTIGO_INDEF: Record<string, string> = { der: 'ein', die: 'eine', das: 'ein' }

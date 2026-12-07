@@ -12,10 +12,11 @@ import { rpg } from '../../content/rpg.ts'
 import { world } from '../../content/world.ts'
 import { newGame, capituloAtual } from '../game.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
-import { fracaoNativa, normalizar, parecePortuguesBr } from './escrita.ts'
+import { contemPalavras, fracaoNativa, normalizar, parecePortuguesBr } from './escrita.ts'
+import { conferirAcertos, correcoesValidas, registrarErros } from './erros.ts'
 import { moradorParaConversaLivre, substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
-import { acharItens, aplicarMemoria, boatosDentroDoMundo, memoriaVazia } from './motor.ts'
+import { acharItens, aplicarMemoria, boatosDentroDoMundo, memoriaVazia, registroVazio } from './motor.ts'
 import { sistemaEstavel } from './prompt.ts'
 import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
@@ -246,5 +247,98 @@ describe('Freiburg: gatilho não engole a história', () => {
     expect(moradorParaConversaLivre(g, temFicha)).toBe('nico')
     g.state.closedNear = 'nico' // acabou de fechar: não reabre até se afastar
     expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+  })
+})
+
+// Regressões da revisão adversarial t2 (#375): defeitos reais encontrados no diff de t1 e corrigidos.
+describe('Freiburg (#375): objeto citado pelo substantivo, não pelo nominativo com artigo', () => {
+  it('"Was ist eine Brezel?" / "o que é brezel?" ensinam a Brezel em qualquer turno (antes o sorteio respondia outro objeto)', () => {
+    for (const turno of [0, 1, 2, 3]) {
+      expect(local('hug', 'Was ist eine Brezel?', turno).fala[0].orig, `turno ${turno}`).toBe('Das ist die Brezel.')
+      expect(local('hug', 'o que é brezel?', turno).fala[0].orig, `turno ${turno}`).toBe('Das ist die Brezel.')
+      expect(local('hug', 'Was ist der Nusszopf?', turno).fala[0].orig, `turno ${turno}`).toBe('Das ist der Nusszopf.')
+      expect(local('sommer', 'Was ist eine Uhr?', turno).fala[0].orig, `turno ${turno}`).toBe('Das ist die Uhr.')
+      expect(local('nico', 'o que é a corrente?', turno).fala[0].orig, `turno ${turno}`).toBe('Das ist die Kette.')
+    }
+  })
+})
+
+describe('Freiburg (#375): pedido em português e no plural alemão escolhe o item e vende', () => {
+  it('Hug (vende dois): "quero um pretzel" / "uma trança de nozes, por favor" vendem o item citado', () => {
+    expect(local('hug', 'quero um pretzel')).toMatchObject({ acao: 'oferecer_item', item: 'brezel' })
+    expect(local('hug', 'uma trança de nozes, por favor')).toMatchObject({ acao: 'oferecer_item', item: 'nusszopf' })
+    expect(local('hug', 'me dá um pretzel')).toMatchObject({ acao: 'oferecer_item', item: 'brezel' })
+  })
+  it('plural alemão: "Zwei Brezeln, bitte" / "Ich möchte zwei Kaffees" vendem (o motor com API já aceitava)', () => {
+    expect(local('hug', 'Zwei Brezeln, bitte')).toMatchObject({ acao: 'oferecer_item', item: 'brezel' })
+    expect(local('hug', 'Ich möchte zwei Nusszöpfe')).toMatchObject({ acao: 'oferecer_item', item: 'nusszopf' })
+    expect(local('nico', 'Ich möchte zwei Kaffees')).toMatchObject({ acao: 'oferecer_item', item: 'kaffee' })
+    // o plural casa o item certo, não o primeiro da lista
+    expect(local('hug', 'Zwei Nusszöpfe, bitte').item).toBe('nusszopf')
+  })
+})
+
+describe('Freiburg (#375): "Ich bin" guarda nome próprio real e rejeita profissão/origem/estado', () => {
+  it('nomes terminados em -er/-e (Peter, Walter, Jennifer, Erin, Renate) não são mais descartados', () => {
+    for (const nome of ['Peter', 'Walter', 'Jennifer', 'Esther', 'Caio', 'Lena', 'Erin', 'Renate', 'Marie']) {
+      const r = local('nico', `Ich bin ${nome}`)
+      expect(r.lembrar[0], nome).toMatchObject({ texto: `o jogador se chama ${nome}`, importancia: 3 })
+    }
+  })
+  it('profissão, origem e estado capitalizados continuam sem virar nome', () => {
+    for (const t of ['Ich bin Brasilianer', 'Ich bin Lehrerin', 'Ich bin Deutsche', 'Ich bin Student', 'Ich bin Ärztin', 'Ich bin Arztin', 'Ich bin Müde', 'Ich bin Bäcker', 'Ich bin Maler', 'Ich bin Koch', 'Ich bin Zimmermann']) {
+      expect(local('nico', t).lembrar, t).toEqual([])
+    }
+    expect(local('nico', 'Ich bin müde').lembrar).toEqual([]) // minúscula nem chega a candidato
+  })
+})
+
+describe('Freiburg (#375): normalização latina robusta e alemão curto não vira português', () => {
+  it('contemPalavras compara texto cru mesmo com espaço inicial, maiúscula e trema', () => {
+    expect(contemPalavras(' Ich möchte eine Brezel ', 'möchte')).toBe(true)
+    expect(contemPalavras('Ich moechte eine Brezel', 'möchte')).toBe(true)
+    expect(contemPalavras(' Ein Brot, bitte ', 'Rot, bitte')).toBe(false)
+  })
+  it('frase curta com substantivo da ficha ("Kette da?", "Werkzeug da?") é alemão, não português', () => {
+    for (const t of ['Kette da?', 'Werkzeug da?', 'Tüte bitte', 'Nusszopf da?', 'Milch bitte']) {
+      expect(parecePortuguesBr(t, 'de'), t).toBe(false)
+      expect(fracaoNativa('de', t), t).toBeGreaterThanOrEqual(0.3)
+    }
+    // português de verdade continua português
+    for (const t of ['o que é isso?', 'como se diz?', 'quero um café']) expect(parecePortuguesBr(t, 'de'), t).toBe(true)
+  })
+})
+
+describe('Freiburg (#375): correção alemã de várias frases reconhece acerto parcial (rom vazio)', () => {
+  it('correção válida é guardada e dizer certa uma das frases conta como acerto', () => {
+    const reg = registroVazio()
+    const natural = { orig: 'Ich heiße Caio. Ich komme aus Brasilien.', rom: '', pt: 'Eu me chamo Caio. Eu venho do Brasil.' }
+    const cs = correcoesValidas('de', [{ disse: 'ich bin caio ich komme aus brasilien', natural, porque: 'heiße = me chamo', tipo: 'vocabulario' }], 'ich bin caio ich komme aus brasilien')
+    expect(cs.length).toBe(1) // não descarta a correção válida por rom vazio
+    registrarErros(reg, cs, { lang: 'de', npc: 'hug', t: 1000, itens: ITENS })
+    const acertou = conferirAcertos(reg, 'Ich heiße Caio.', { lang: 'de', t: 1000 + 3_600_000, assistida: false, corrigidoAgora: [] })
+    expect(acertou.length).toBe(1) // acertou a 1ª frase que tinha errado; a 2ª já estava certa
+    expect(acertou[0].acertos).toBe(1)
+  })
+  it('correção que só repete o que ele disse certo (ß/ss) não vira erro', () => {
+    const cs = correcoesValidas('de', [{ disse: 'ich heisse caio', natural: { orig: 'Ich heiße Caio.', rom: '', pt: '' }, porque: '', tipo: 'escrita' }], 'ich heisse caio')
+    expect(cs).toEqual([])
+  })
+})
+
+describe('Freiburg (#375): prompt de alemão sem japonês nem parênteses vazios', () => {
+  it('nenhuma ficha de Freiburg cita "wakarimasen" nem renderiza "()" de romanização vazia', () => {
+    for (const f of Object.values(F)) {
+      const s = sistemaEstavel(f)
+      expect(s, f.id).not.toContain('wakarimasen')
+      expect(s, f.id).not.toContain('()')
+      expect(s, f.id).toContain('Ich verstehe nicht')
+    }
+  })
+  it('ja/zh/arz seguem com o exemplo original e os parênteses de romanização (sem regressão)', () => {
+    const kyoto = FICHAS.kyoto.haruto
+    const s = sistemaEstavel(kyoto)
+    expect(s).toContain('wakarimasen')
+    expect(s).toMatch(/\([^)]+\):/) // objetos ainda renderizam a romanização entre parênteses
   })
 })
