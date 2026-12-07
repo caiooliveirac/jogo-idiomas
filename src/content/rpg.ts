@@ -45,6 +45,7 @@ export const rpg: RpgCatalog = {
     { id: 'gravure-cathedrale', name: 'Gravure · Cathédrale', pt: 'gravura antiga da Cathédrale com a sua única flecha', kind: 'lembranca' },
     { id: 'carte-kammerzell', name: 'Carte postale · Maison Kammerzell', pt: 'cartão-postal antigo da Maison Kammerzell e das suas 75 janelas, com o carimbo do Henri', kind: 'lembranca' },
     { id: 'kougelhopf-theo', name: 'Kougelhopf', pt: 'kougelhopf da Madame Roux para o Théo, para o encontro diante do relógio astronômico', kind: 'comida' },
+    { id: 'tarte-fournee', name: 'Tarte flambée de la winstub', pt: 'tarte flambée do Mathis, assada no forno a lenha da Madame Roux antes do pão, quando o forno está mais quente', kind: 'comida' },
     { id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca' },
     { id: 'livro-alsacia', name: 'Chronik des Elsass', pt: 'crônica rara da Alsácia', kind: 'lembranca' },
     { id: 'bestellzettel-hug', name: 'Bestellzettel · Bäckerei Hug', pt: 'comanda da encomenda da Bäckerei Hug', kind: 'bilhete' },

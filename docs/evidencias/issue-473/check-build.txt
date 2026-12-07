@@ -1,0 +1,10 @@
+# npm run check — EXIT 0
+ Test Files  121 passed (121)
+      Tests  1603 passed (1603)
+   Duration  155.52s (tests 86%, import 13%)
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+  [PASS] strasbourg (fr) — densidade: 4 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 5 placas (meta 6–8) · áudio: 0/771 MP3 (0%), 46829 chars pendentes
+
+# npm run build — EXIT 0
+
+[32m✓ built in 163ms[39m

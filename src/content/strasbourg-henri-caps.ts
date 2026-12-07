@@ -60,6 +60,7 @@ function cenas(n: Level): Dialog {
 
   // Ritual diário do aprendiz (molde de roux_dia / hug_dia): o Henri conta a novidade e dá uma tarefa curta.
   const henri_dia: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.falar-do-trabalho', 'fr.can.descrever', 'fr.can.preferencias'],
     lines: [
       fala({
         A1: ['Ton français va mieux. Je compte sur toi !', 'Seu francês está melhor. Conto com você!'],
@@ -201,6 +202,7 @@ function cenas(n: Level): Dialog {
 
   // Cena sem tradução (`semGlosa: true`, molde de roux_sans_aide): pede `le livre` sem dizer a palavra.
   const henri_sans_aide: DialogNode = {
+    curriculo: ['fr.gram.imperativo'],
     semGlosa: true,
     lines: [
       fala({
@@ -254,7 +256,7 @@ function cenas(n: Level): Dialog {
         reply: [fala({
           A1: ['Ce n’est rien : c’est un livre !', 'Não tem problema: é um livro!'],
           A2: ['Ce n’est rien : c’est un livre ! On essaie demain.', 'Não tem problema: é um livro! A gente tenta amanhã.'],
-          B1: ['Ce n’est rien du tout : c’est un livre ! On essaie encore demain, d’accord ?', 'Não tem problema nenhum: é um livro! A gente tenta de novo amanhã, combinado?'],
+          B1: ['Ce n’est rien du tout : c’est un livre ! Reviens demain, on essaie encore, d’accord ?', 'Não tem problema nenhum: é um livro! Volte amanhã, a gente tenta de novo, combinado?'],
         })],
       },
     ],
@@ -262,6 +264,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 1: uma caixa de livros antigos para separar por tema (história, viagem, família, escola, país).
   const henri_caisse: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.gram.il-y-a'],
     lines: [
       fala({
         A1: ['Bonjour ! Regarde : une grande caisse de livres.', 'Bom dia! Olha: uma caixa grande de livros.'],
@@ -334,6 +337,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 2: Gutenberg em Strasbourg (fato real) e uma pergunta de leitura de verdade.
   const henri_gutenberg: DialogNode = {
+    curriculo: ['fr.can.falar-do-trabalho', 'fr.gram.il-y-a', 'fr.gram.imperativo'],
     lines: [
       fala({
         A1: ['Regarde cette gravure : Gutenberg et l’imprimerie.', 'Olha esta gravura: Gutenberg e a imprensa.'],
@@ -411,6 +415,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 3: um freguês procura um presente; o aprendiz escolhe pelo título (inversão de papel).
   const henri_cadeau: DialogNode = {
+    curriculo: ['fr.can.posse', 'fr.can.perguntar', 'fr.gram.interrogacao'],
     lines: [
       fala({
         A1: ['Un jeune client arrive. Il cherche un cadeau.', 'Chega um freguês jovem. Ele procura um presente.'],
@@ -474,6 +479,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 4: encomenda cruzada — um velho livro de pão para a Madame Roux (ela responde na padaria).
   const henri_colis: DialogNode = {
+    curriculo: ['fr.can.descrever', 'fr.gram.adjetivos', 'fr.can.dedicar'],
     lines: [
       fala({
         A1: ['Madame Roux m’a demandé un vieux livre.', 'A Madame Roux me pediu um livro antigo.'],
@@ -532,6 +538,7 @@ function rouxColis(n: Level): Dialog {
   const fala = (t: Txt, cond?: Line['if']) => linha(n, 'roux', t, cond)
   return {
     roux_colis_henri: {
+      curriculo: ['fr.can.descrever', 'fr.gram.adjetivos'],
       lines: [
         fala({
           A1: ['Oh ! Un livre ? Pour moi ?', 'Oh! Um livro? Para mim?'],

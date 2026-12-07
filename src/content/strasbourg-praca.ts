@@ -22,6 +22,7 @@ function cenas(n: Level): Dialog {
   // ───────────────────────────── Lucie (winstub da praça) ─────────────────────────────
 
   const lucie_oi: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.apresentar-se', 'fr.can.pedir-comida', 'fr.gram.querer'],
     lines: [
       lu({
         A1: ['Bonjour ! Je suis Lucie. Entrez, s’il vous plaît !', 'Bom dia! Eu sou a Lucie. Entre, por favor!'],
@@ -104,6 +105,7 @@ function cenas(n: Level): Dialog {
   ]
 
   const lucie_dia: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.perguntar', 'fr.gram.querer'],
     lines: [
       lu({ A1: ['Bonjour ! Vous avez faim ce matin ?', 'Bom dia! Está com fome esta manhã?'], A2: ['Bonjour ! Vous avez déjà faim ce matin ?', 'Bom dia! Já está com fome esta manhã?'], B1: ['Bonjour ! Vous avez déjà faim ce matin, ou vous passez juste dire bonjour ?', 'Bom dia! Já está com fome esta manhã, ou só passou para dar um oi?'] }, 'periodo:manha'),
       lu({ A1: ['Bonjour ! Une table pour vous ?', 'Boa tarde! Uma mesa para você?'], A2: ['Bonjour ! Il reste une table près de la fenêtre.', 'Boa tarde! Sobrou uma mesa perto da janela.'], B1: ['Bonjour ! Il me reste justement une table près de la fenêtre, avec vue sur la cathédrale.', 'Boa tarde! Sobrou justamente uma mesa perto da janela, com vista para a catedral.'] }, 'periodo:tarde'),
@@ -189,6 +191,7 @@ function cenas(n: Level): Dialog {
 
   // Cena sem tradução (molde de `hug_ohne` / `roux_sans_aide`): pede la tarte flambée sem dizer a palavra.
   const lucie_sans_aide: DialogNode = {
+    curriculo: ['fr.can.pedir-comida', 'fr.gram.querer'],
     semGlosa: true,
     lines: [
       lu({ A1: ['D’accord, sans aide ! Je vous écoute.', 'Combinado, sem ajuda! Estou ouvindo.'], A2: ['D’accord, ce matin, sans aide ! Je vous écoute.', 'Combinado, hoje sem ajuda! Estou ouvindo.'], B1: ['D’accord, cette fois on fait ça sans aucune aide : je vous écoute.', 'Combinado, hoje vamos sem ajuda nenhuma: estou ouvindo.'] }),
@@ -225,6 +228,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 1 da Lucie: as refeições do dia na França (quem come quando).
   const lucie_repas: DialogNode = {
+    curriculo: ['fr.can.comprar-alimentos', 'fr.can.perguntar', 'fr.gram.interrogacao'],
     lines: [
       lu({ A1: ['En France, le repas de midi est long.', 'Na França, a refeição do meio-dia é longa.'], A2: ['En France, le repas de midi est souvent long : on prend le temps.', 'Na França, a refeição do meio-dia costuma ser longa: a gente não tem pressa.'], B1: ['En France, le repas de midi peut durer une heure : on s’arrête vraiment, même au travail.', 'Na França, a refeição do meio-dia pode durar uma hora: a gente para de verdade, mesmo no trabalho.'] }),
       lu({ A1: ['Le dîner, c’est vers huit heures du soir.', 'O jantar é por volta das oito da noite.'], A2: ['Le dîner, c’est plus tard, vers huit heures du soir, en famille.', 'O jantar é mais tarde, por volta das oito da noite, em família.'], B1: ['Le dîner arrive plus tard, vers huit heures du soir, quand toute la famille est enfin rentrée.', 'O jantar vem mais tarde, por volta das oito da noite, quando a família inteira finalmente voltou.'] }),
@@ -259,8 +263,9 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 2 da Lucie: a família, a mãe e as crianças, a mesa de amigos.
   const lucie_famille: DialogNode = {
+    curriculo: ['fr.can.familia'],
     lines: [
-      lu({ A1: ['Ma mère m’a appris la tarte flambée.', 'Minha mãe me ensinou a tarte flambée.'], A2: ['C’est ma mère qui m’a donné la recette de la tarte flambée.', 'Foi minha mãe quem me deu a receita da tarte flambée.'], B1: ['C’est ma mère qui m’a appris la tarte flambée, et sa mère avant elle, dans le même village.', 'Foi minha mãe quem me ensinou a tarte flambée, e a mãe dela antes, na mesma aldeia.'] }),
+      lu({ A1: ['Ma mère m’a appris la tarte flambée.', 'Minha mãe me ensinou a tarte flambée.'], A2: ['C’est ma mère qui m’a donné la recette de la tarte flambée.', 'Foi minha mãe quem me deu a receita da tarte flambée.'], B1: ['C’est ma mère qui m’a appris la tarte flambée, et sa mère avant elle, dans le village de mes parents.', 'Foi minha mãe quem me ensinou a tarte flambée, e a mãe dela antes, na aldeia dos meus pais.'] }),
       lu({ A1: ['J’ai deux enfants : Louise et Marc.', 'Tenho dois filhos: Louise e Marc.'], A2: ['J’ai deux enfants, Louise et Marc. Ils aident après l’école.', 'Tenho dois filhos, Louise e Marc. Eles ajudam depois da escola.'], B1: ['J’ai deux enfants, Louise et Marc : après l’école, ils mettent les tables et servent l’eau.', 'Tenho dois filhos, Louise e Marc: depois da escola, eles põem as mesas e servem a água.'] }),
       lu({ A1: ['Le dimanche, nos amis viennent à table.', 'No domingo, nossos amigos vêm à mesa.'], A2: ['Le dimanche, nos amis viennent manger : on est parfois quinze à table !', 'No domingo, nossos amigos vêm comer: às vezes somos quinze à mesa!'], B1: ['Le dimanche, nos amis viennent manger chez nous : on se retrouve parfois quinze autour de la même table.', 'No domingo, nossos amigos vêm comer em casa: às vezes somos quinze em volta da mesma mesa.'] }),
     ],
@@ -293,6 +298,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 3 da Lucie: o forno e a parceria com a Madame Roux (consequência cruzada: recado para a padaria).
   const lucie_roux: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.gram.interrogacao', 'fr.gram.querer', 'fr.can.agradecer'],
     lines: [
       lu({ A1: ['Avant, la tarte flambée allait au four du pain.', 'Antes, a tarte flambée ia ao forno do pão.'], A2: ['Avant, on faisait les tartes flambées dans le four du pain, à la maison.', 'Antigamente, a tarte flambée era assada no forno do pão.'], B1: ['Autrefois, en Alsace, on mettait la tarte flambée dans le four à bois, juste avant le pain.', 'Antigamente, na Alsácia, a tarte flambée ia para o forno a lenha, logo antes do pão.'] }),
       lu({ A1: ['Dimanche, je veux faire pareil avec Madame Roux.', 'No domingo, quero fazer igual com a Madame Roux.'], A2: ['Dimanche, je voudrais faire la même chose avec Madame Roux.', 'No domingo, eu queria fazer a mesma coisa com a Madame Roux.'], B1: ['Dimanche, j’aimerais faire comme avant : utiliser le grand four de Madame Roux pour toute la place.', 'No domingo, eu gostaria de fazer como antes: usar o forno grande da Madame Roux para a praça toda.'] }),
@@ -328,6 +334,7 @@ function cenas(n: Level): Dialog {
 
   // Na padaria (capítulo `antes` da Roux): o herói leva o pedido da Lucie.
   const roux_lucie: DialogNode = {
+    curriculo: ['fr.can.agradecer'],
     lines: [
       diz('roux', { A1: ['Lucie veut mon four dimanche ? Avec plaisir !', 'A Lucie quer meu forno no domingo? Com prazer!'], A2: ['Lucie veut mon four dimanche ? Avec plaisir, comme nos mères avant nous !', 'A Lucie quer meu forno no domingo? Com prazer, como nossas mães antes de nós!'], B1: ['Lucie veut mon four dimanche ? Avec grand plaisir : nos mères faisaient exactement la même chose.', 'A Lucie quer meu forno no domingo? Com muito prazer: nossas mães faziam exatamente a mesma coisa.'] }),
       diz('roux', { A1: ['Le pain d’abord, puis les tartes flambées.', 'Primeiro o pão, depois as tartes flambées.'], A2: ['D’abord le pain à six heures, puis les tartes flambées à dix heures.', 'Primeiro o pão às seis, depois as tartes flambées às dez.'], B1: ['D’abord le pain à six heures, puis les tartes flambées vers dix heures, juste quand Théo commence à jouer.', 'Primeiro o pão às seis, depois as tartes flambées por volta das dez, bem quando o Théo começa a tocar.'] }),
@@ -354,6 +361,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 4 da Lucie: o retorno com a resposta da Roux (fecha o fio `table-lucie`).
   const lucie_merci: DialogNode = {
+    curriculo: ['fr.gram.etre', 'fr.can.perguntar', 'fr.gram.interrogacao'],
     lines: [
       lu({ A1: ['Alors ? Madame Roux est d’accord ?', 'E então? A Madame Roux concorda?'], A2: ['Alors, qu’est-ce que Madame Roux a répondu ?', 'E então, o que a Madame Roux respondeu?'], B1: ['Alors, vous avez pu parler avec Madame Roux ? Qu’est-ce qu’elle a répondu ?', 'E então, conseguiu falar com a Madame Roux? O que ela respondeu?'] }),
       lu({ A1: ['Théo joue de la musique dimanche ?', 'O Théo toca música no domingo?'], A2: ['Et Théo vient avec son accordéon dimanche ?', 'E o Théo vem com o acordeão no domingo?'], B1: ['On m’a dit que Théo viendrait avec son accordéon : ce serait une vraie fête de quartier.', 'Me disseram que o Théo viria com o acordeão: seria uma verdadeira festa de bairro.'] }),
@@ -381,6 +389,7 @@ function cenas(n: Level): Dialog {
   // ─────────────────────── Bastien (vizinho e guia diante da catedral) ───────────────────────
 
   const bastien_oi: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.apresentar-se', 'fr.can.localizar', 'fr.can.marcar-encontro'],
     lines: [
       ba({ A1: ['Bonjour ! Moi, c’est Bastien. Vous cherchez quelque chose ?', 'Bom dia! Eu sou o Bastien. Procura alguma coisa?'], A2: ['Bonjour ! Je m’appelle Bastien. Vous avez l’air de chercher quelque chose.', 'Bom dia! Meu nome é Bastien. Parece que você está procurando algo.'], B1: ['Bonjour ! Je m’appelle Bastien, j’habite la place depuis toujours. Vous avez l’air de chercher quelque chose.', 'Bom dia! Meu nome é Bastien, moro na praça desde sempre. Parece que você procura algo.'] }),
       ba({ A1: ['Je connais chaque rue de cette ville.', 'Conheço cada rua desta cidade.'], A2: ['Je connais chaque rue de la ville, vous pouvez demander.', 'Conheço cada rua da cidade, pode perguntar.'], B1: ['Je connais chaque rue et chaque pierre de la ville : vous pouvez tout me demander.', 'Conheço cada rua e cada pedra da cidade: pergunte o que quiser.'] }),
@@ -417,6 +426,7 @@ function cenas(n: Level): Dialog {
 
   // Placa diante da catedral: o Relógio Astronômico (fato real: cortejo dos apóstolos às 12h30).
   const horloge_plaque: DialogNode = {
+    curriculo: ['fr.gram.il-y-a'],
     lines: [
       diz('plaque', { A1: ['Cathédrale. La grande horloge, 1842.', 'Catedral. O grande relógio (astronômico), 1842.'], A2: ['Cathédrale de Strasbourg. La grande horloge, construite en 1842.', 'Catedral de Strasbourg. O grande relógio (astronômico), construído em 1842.'], B1: ['Cathédrale de Strasbourg. La grande horloge de Schwilgué, terminée en 1842, montre le temps et les étoiles.', 'Catedral de Strasbourg. O grande relógio astronômico de Schwilgué, terminado em 1842, mostra o tempo e as estrelas.'] }),
       diz('plaque', { A1: ['Chaque jour, à 12 h 30, les apôtres passent.', 'Todo dia, às 12h30, os apóstolos passam.'], A2: ['Chaque jour à 12 h 30, les douze apôtres passent devant le Christ.', 'Todo dia às 12h30, os doze apóstolos passam diante de Cristo.'], B1: ['Chaque jour à 12 h 30, les douze apôtres passent devant le Christ, puis un oiseau chante.', 'Todo dia às 12h30, os doze apóstolos passam diante de Cristo, depois um pássaro (o galo) canta.'] }),
@@ -427,7 +437,7 @@ function cenas(n: Level): Dialog {
         de: p(n, 'Les apôtres passent à midi pile ?', 'Les apôtres passent à midi juste ?', 'Donc les apôtres passent exactement à midi ?'),
         pt: p(n, 'Os apóstolos passam ao meio-dia em ponto?', 'Os apóstolos passam ao meio-dia em ponto?', 'Então os apóstolos passam exatamente ao meio-dia?'),
         ok: false,
-        reply: [diz('bastien', { A1: ['Non, à midi et demi ! Lisez bien.', 'Não, ao meio-dia e meia! Leia direito.'], A2: ['Non, à midi et demi : 12 h 30, c’est écrit sur la plaque !', 'Não, ao meio-dia e meia: 12h30, está escrito na placa!'], B1: ['Non, à midi et demi : l’horloge suit l’heure du soleil, qui a une demi-heure de retard ici.', 'Não, ao meio-dia e meia: o relógio segue a hora do sol, que aqui tem meia hora de atraso.'] })],
+        reply: [diz('bastien', { A1: ['Non, à midi et demi ! Lisez bien.', 'Não, ao meio-dia e meia! Leia direito.'], A2: ['Non, à midi et demi : 12 h 30, c’est écrit sur la plaque !', 'Não, ao meio-dia e meia: 12h30, está escrito na placa!'], B1: ['Non, à midi et demi : l’horloge suit l’heure du soleil, il y a une demi-heure de retard ici.', 'Não, ao meio-dia e meia: o relógio segue a hora do sol, aqui há meia hora de atraso.'] })],
       },
       {
         de: p(n, 'Les apôtres passent à midi et demi.', 'Je reviens à midi et demi voir les apôtres.', 'Je reviendrai à midi et demi pour voir passer les apôtres.'),
@@ -445,6 +455,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 1 do Bastien: direções e bairros (esquerda/direita, a Petite France, a estação).
   const bastien_quartiers: DialogNode = {
+    curriculo: ['fr.can.localizar', 'fr.can.transporte'],
     lines: [
       ba({ A1: ['La Petite France ? Prenez à gauche, puis tout droit.', 'A Petite France? Vire à esquerda, depois siga reto.'], A2: ['Pour la Petite France, prenez à gauche, puis tout droit jusqu’à l’eau.', 'Para a Petite France, pegue a rua à esquerda, depois siga reto até a água.'], B1: ['Pour la Petite France, prenez la petite rue à gauche, puis continuez tout droit jusqu’aux ponts sur l’eau.', 'Para a Petite France, pegue a ruazinha à esquerda, depois continue reto até as pontes sobre a água.'] }),
       ba({ A1: ['La gare ? Suivez la grande rue, vingt minutes.', 'A estação? Siga a rua grande, vinte minutos.'], A2: ['Pour la gare, suivez la grande rue : vingt minutes à pied, ou le tram.', 'Para a estação, siga a rua grande: vinte minutos a pé, ou o bonde.'], B1: ['Pour la gare, suivez la grande rue vers l’ouest : vingt minutes à pied, ou cinq en tram.', 'Para a estação, siga a rua grande para o oeste: vinte minutos a pé, ou cinco de bonde.'] }),
@@ -479,6 +490,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 2 do Bastien: a escola, o trabalho, o esporte e os jogos (fato real: o Racing Club de Strasbourg).
   const bastien_ecole: DialogNode = {
+    curriculo: ['fr.can.preferencias'],
     lines: [
       ba({ A1: ['J’étais maître d’école pendant vingt ans.', 'Fui professor primário durante quarenta anos.'], A2: ['J’ai été maître d’école pendant vingt ans, dans la rue d’à côté.', 'Fui professor primário durante quarenta anos, na rua ao lado.'], B1: ['J’ai été maître d’école pendant vingt ans, dans la rue d’à côté : j’ai eu les parents, puis leurs enfants.', 'Fui professor primário durante quarenta anos, na rua ao lado: tive os pais, depois os filhos deles.'] }),
       ba({ A1: ['Maintenant, je joue aux cartes au café.', 'Agora eu jogo cartas no café.'], A2: ['Maintenant, je joue aux cartes au café avec les anciens du quartier.', 'Agora jogo cartas no café com os mais velhos do bairro.'], B1: ['Maintenant que je ne travaille plus, je joue aux cartes au café avec les anciens du quartier.', 'Agora que não trabalho mais, jogo cartas no café com os velhos do bairro.'] }),
@@ -513,6 +525,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 3 do Bastien: viagem e língua entre França e Alemanha (fatos reais: 1871–1918; tram até Kehl).
   const bastien_frontiere: DialogNode = {
+    curriculo: ['fr.can.apresentar-se', 'fr.gram.venir-de', 'fr.can.transporte'],
     lines: [
       ba({ A1: ['La mère de ma mère parlait allemand.', 'A mãe da minha mãe falava alemão.'], A2: ['La mère de ma mère est née allemande, à Strasbourg, en 1900.', 'A mãe da minha mãe nasceu alemã, em Strasbourg, em 1900.'], B1: ['La mère de ma mère est née allemande à Strasbourg en 1900 : de 1871 à 1918, la ville était en Allemagne.', 'A mãe da minha mãe nasceu alemã em Strasbourg em 1900: de 1871 a 1918, a cidade era da Alemanha.'] }),
       ba({ A1: ['Maintenant, on passe la frontière en tram !', 'Hoje se atravessa a fronteira de bonde!'], A2: ['Maintenant, le tram passe le Rhin et va jusqu’à Kehl, en Allemagne.', 'Hoje o bonde atravessa o Reno e vai até Kehl, na Alemanha.'], B1: ['De nos jours, le tram traverse le Rhin jusqu’à Kehl : on passe la frontière sans même le sentir.', 'Hoje o bonde atravessa o Reno até Kehl: passa-se a fronteira sem nem sentir.'] }),
@@ -547,6 +560,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 4 do Bastien: inversão de papel — uma turista pergunta e o herói explica a praça.
   const bastien_touriste: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.marcar-encontro', 'fr.can.localizar', 'fr.can.agradecer'],
     lines: [
       ba({ A1: ['Cette dame est perdue. Vous pouvez l’aider ?', 'Esta senhora está perdida. Você pode ajudá-la?'], A2: ['Cette dame cherche quelque chose. Cette fois, c’est vous le guide !', 'Esta senhora procura algo. Desta vez você é o guia!'], B1: ['Cette dame cherche son chemin : cette fois, c’est vous le guide, moi je vous écoute.', 'Esta senhora procura o caminho: hoje você é o guia, eu fico ouvindo.'] }),
       diz('touriste', { A1: ['Bonjour ! Où est-ce qu’on voit les apôtres ?', 'Olá! Onde se veem os apóstolos?'], A2: ['Bonjour, monsieur ! Où est-ce qu’on voit les apôtres de l’horloge ?', 'Com licença, senhor! Onde se veem os apóstolos do relógio?'], B1: ['Bonjour, monsieur ! On m’a parlé des apôtres de l’horloge : où et à quelle heure est-ce qu’on peut les voir ?', 'Com licença, senhor! Me falaram dos apóstolos do relógio: onde e a que horas dá para vê-los?'] }),
@@ -576,6 +590,7 @@ function cenas(n: Level): Dialog {
 
   // Ritual diário do Bastien no banco da praça: falas de volta (`rev:`) e ecos do que a Lucie e a Roux contaram.
   const bastien_dia: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.horas', 'fr.can.localizar', 'fr.can.transporte'],
     lines: [
       ba({ A1: ['Bonjour ! Belle journée pour marcher, non ?', 'Bom dia! Belo dia para caminhar, não?'], A2: ['Bonjour ! Belle journée pour marcher en ville, vous ne trouvez pas ?', 'Bom dia! Belo dia para caminhar pela cidade, não acha?'], B1: ['Bonjour ! C’est une belle journée pour marcher en ville, vous ne trouvez pas ?', 'Bom dia! É um belo dia para caminhar pela cidade, não acha?'] }),
       ba({ A1: ['Un jus de pomme chez Lucie ? Je vous suis !', 'Um suco de maçã na Lucie? Eu vou junto!'], A2: ['On boit un jus de pomme chez Lucie ? Je vous suis !', 'Vamos tomar um suco de maçã na Lucie? Eu vou junto!'], B1: ['On va boire un jus de pomme chez Lucie ? Je vous suis, c’est le meilleur de la place.', 'Vamos tomar um suco de maçã na Lucie? Eu vou junto, é o melhor da praça.'] }, 'rev:jus de pomme'),

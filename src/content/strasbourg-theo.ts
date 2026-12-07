@@ -14,6 +14,7 @@ function cenas(n: Level): Dialog {
 
   // Conversa 1 do Théo: o tempo e as estações à beira da rivière l’Ill.
   const theo_meteo: DialogNode = {
+    curriculo: ['fr.can.tempo', 'fr.can.preferencias', 'fr.gram.il-y-a'],
     lines: [
       fala({
         A1: ['Ici, le temps change très vite !', 'Aqui, o tempo muda muito rápido!'],
@@ -73,6 +74,7 @@ function cenas(n: Level): Dialog {
 
   // Conversa 2 do Théo: passeio pela Petite France e Ponts Couverts (direções, pontes, água, casas).
   const theo_promenade: DialogNode = {
+    curriculo: ['fr.can.localizar', 'fr.can.transporte', 'fr.gram.querer'],
     lines: [
       fala({
         A1: ['Tu veux marcher vers la Petite France ?', 'Quer caminhar rumo à Petite France?'],
@@ -132,6 +134,7 @@ function cenas(n: Level): Dialog {
 
   // Conversa 3 do Théo: música de domingo, amigos e família no cais.
   const theo_dimanche: DialogNode = {
+    curriculo: ['fr.can.lazer'],
     lines: [
       fala({
         A1: ['Dimanche, mes amis viennent sur le quai !', 'No domingo, meus amigos vêm ao cais!'],
@@ -157,7 +160,7 @@ function cenas(n: Level): Dialog {
         reply: [fala({
           A1: ['Non, rien ! Bienvenue sans payer !', 'Não, nada! Bem-vindo sem pagar!'],
           A2: ['Non, aucun prix ! Ici, tout le monde est bienvenue sans rien payer.', 'Não, preço nenhum! Aqui todo mundo é bem-vindo sem pagar nada.'],
-          B1: ['Aucun prix ! La musique au bord de l’eau ne se vend pas : on joue pour le plaisir du cœur.', 'Preço nenhum! Música à beira da água não se vende: tocamos pelo prazer do coração.'],
+          B1: ['Aucun prix ! La musique au bord de l’eau ne se vend pas : je joue de la musique pour le plaisir du cœur.', 'Preço nenhum! Música à beira da água não se vende: eu toco música pelo prazer do coração.'],
         })],
       },
       {
@@ -191,6 +194,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo cruzado: o recado da Madame Roux (aberto pelo estojo quando `roux:recado-theo` está ativo).
   const theo_recado_roux: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.marcar-encontro'],
     lines: [
       fala({
         A1: ['Salut ! Tu viens de la boulangerie ?', 'Oi! Você vem da padaria?'],
@@ -246,6 +250,7 @@ function cenas(n: Level): Dialog {
   // Cena sem tradução (`semGlosa: true`) no cais do Théo:
   // Pede `le pont` sem jamais dizer `pont`/`ponts` nas falas nem nas opções visíveis.
   const theo_sans_aide: DialogNode = {
+    curriculo: ['fr.can.transporte', 'fr.gram.etre'],
     semGlosa: true,
     lines: [
       fala({

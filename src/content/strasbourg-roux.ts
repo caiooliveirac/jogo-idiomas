@@ -55,6 +55,7 @@ function cenas(n: Level): Dialog {
 
   // Ritual diário no balcão da Boulangerie Roux (molde de hug_dia).
   const roux_dia: DialogNode = {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.comprar-alimentos'],
     lines: [
       fala({
         A1: ['Bonjour ! Bienvenue ce matin !', 'Bom dia! Bem-vindo nesta manhã!'],
@@ -242,6 +243,7 @@ function cenas(n: Level): Dialog {
   // Cena sem tradução (`semGlosa: true`) no molde de `hug_ohne`:
   // Pede `le pain` sem dizer a palavra nas falas nem nas opções visíveis.
   const roux_sans_aide: DialogNode = {
+    curriculo: ['fr.can.pedir-comida', 'fr.gram.querer'],
     semGlosa: true,
     lines: [
       fala({
@@ -298,6 +300,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 1 da Roux: a rotina cedo de manhã, horários e preços justos.
   const roux_four: DialogNode = {
+    curriculo: ['fr.can.falar-do-trabalho', 'fr.can.rotina', 'fr.gram.interrogacao'],
     lines: [
       fala({
         A1: ['Je commence mon travail à quatre heures.', 'Começo meu trabalho às quatro horas.'],
@@ -356,6 +359,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 2 da Roux: o bairro, a família e a história da boulangerie.
   const roux_quartier: DialogNode = {
+    curriculo: ['fr.gram.il-y-a', 'fr.can.perguntar', 'fr.gram.interrogacao'],
     lines: [
       fala({
         A1: ['Ma mère a ouvert cette maison.', 'Minha mãe abriu esta casa.'],
@@ -414,6 +418,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 3 da Roux: preparo do fim de semana na praça e recado para o Théo (consequência cruzada!).
   const roux_weekend: DialogNode = {
+    curriculo: ['fr.can.marcar-encontro', 'fr.can.pedir-comida', 'fr.can.agradecer'],
     lines: [
       fala({
         A1: ['La fin de semaine arrive vite !', 'O fim de semana chega rápido!'],
@@ -473,6 +478,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 4 da Roux: retorno depois que o jogador entregou o recado ao Théo.
   const roux_retour_theo: DialogNode = {
+    curriculo: ['fr.can.transporte'],
     lines: [
       fala({
         A1: ['Alors ? Vous avez trouvé Théo ?', 'E aí? Você encontrou o Théo?'],

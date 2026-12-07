@@ -1,8 +1,6 @@
 // Issue #453: Strasbourg · Place de la Cathédrale de 1 para 4 moradores com corpo do elenco. Madame Roux e Henri
 // ganham corpo (sem mexer em fala, posição, capítulos nem flags); Joris fica intacto; Mathis, garçom da winstub, é
 // morador de bairro (`opcional`) com cena A1/A2/B1 pela régua, norte curricular e consequências nos dois sentidos.
-// Missão #202 (merge #487): Lucie e Bastien somam-se como moradores opcionais da praça (5º e 6º corpos distintos);
-// as invariantes da #453 sobre Roux, Henri, Joris e Mathis continuam intactas, com as contagens da união.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { elenco } from '../content/elenco.ts'
@@ -58,17 +56,17 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
 
   it('Roux, Henri e Joris seguem com posição, nó, flags e capítulos de antes; Mathis vem em [3]', () => {
     expect(ROUX).toMatchObject({ at: { x: 6, z: 9.6 }, work: true, node: 'roux_oi', done: 'roux', modelo: 'fig_senhora' })
-    expect(ROUX.capitulos).toHaveLength(14)
-    // os 7 capítulos originais da main continuam no começo, na mesma ordem
-    expect(ROUX.capitulos!.slice(0, 7).map(c => c.node)).toEqual(['roux_dedicace', 'roux_apres', 'roux_bis_autre', 'roux_bis_autre', 'roux_ponts', 'roux_baguette', 'roux_horloge'])
+    expect(ROUX.capitulos).toHaveLength(15)
+    // os 8 capítulos originais da main (incl. fournee) continuam no começo, na mesma ordem
+    expect(ROUX.capitulos!.slice(0, 8).map(c => c.node)).toEqual(['roux_dedicace', 'roux_apres', 'roux_bis_autre', 'roux_bis_autre', 'roux_ponts', 'roux_baguette', 'roux_horloge', 'roux_fournee'])
     // + os 7 da missão #202 (encomenda do Henri, pedido da Lucie, 4 passos do bairro e o ritual diário)
-    expect(ROUX.capitulos!.slice(7).map(c => c.node)).toEqual(['roux_colis_henri', 'roux_lucie', 'roux_four', 'roux_quartier', 'roux_weekend', 'roux_retour_theo', 'roux_dia'])
+    expect(ROUX.capitulos!.slice(8).map(c => c.node)).toEqual(['roux_colis_henri', 'roux_lucie', 'roux_four', 'roux_quartier', 'roux_weekend', 'roux_retour_theo', 'roux_dia'])
     expect(npc('henri')).toMatchObject({ at: { x: -17, z: 11.5 }, if: 'pista:strassburg', node: 'henri_oi', done: 'henri:c1', modelo: 'base_old' })
     expect(npc('henri').capitulos).toHaveLength(10)
     expect(npc('henri').capitulos!.slice(0, 5).map(c => c.node)).toEqual(['henri_prova', 'henri_gravure', 'henri_fenetres', 'henri_c2', 'henri_metier'])
     // + os 5 da missão #202 (4 passos do ofício e o ritual do aprendiz)
     expect(npc('henri').capitulos!.slice(5).map(c => c.node)).toEqual(['henri_caisse', 'henri_gutenberg', 'henri_cadeau', 'henri_colis', 'henri_dia'])
-    expect(npc('joris')).toEqual({ id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris',
+    expect(npc('joris')).toEqual({ id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris',
       // + os 3 capítulos da missão #202 (telhado, aprendiz e estrada para Colmar)
       capitulos: [
         { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },
@@ -309,7 +307,7 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     const g = jogo('A1') // A1 tem seta (marker), então o desconhecido aparece como "?"
     const cm = carimbos(g).find(c => c.id === 'mathis')!
     expect(cm).toBeTruthy()
-    expect(cm.total).toBe(1)
+    expect(cm.total).toBe(3)
     expect(cm.feitos).toBe(0)
     expect(cm.conhecido).toBe(false)
     // perto dele, na 1ª visita, o chamado aparece como novo ("?")
@@ -318,10 +316,11 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(ch).toBeTruthy()
     expect(ch!.novo).toBe(true)
     expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && m.tipo === 'novo')).toBe(true)
-    // depois de conhecido, vira carimbo feito e marca de morador no mapa
+    // depois de conhecido, vira carimbo feito e marca de morador no mapa; com o fio `fournee` (#473) aberto
+    // logo após o prato do dia, a marca é de morador com conversa aberta ('aberto'), não mais 'novo'
     g.state.flags.push('mathis:winstub')
     expect(carimbos(g).find(c => c.id === 'mathis')!.conhecido).toBe(true)
-    expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && m.tipo === 'morador')).toBe(true)
+    expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && (m.tipo === 'morador' || m.tipo === 'aberto'))).toBe(true)
     // mas nunca toma o objetivo da trilha (Roux continua sendo o alvo)
     expect(objectivePos(g)).toEqual(ROUX.at)
   })

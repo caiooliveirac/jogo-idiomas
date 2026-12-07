@@ -15,6 +15,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 1: o telhado, a madeira, as ferramentas e a equipe.
   const joris_bois: DialogNode = {
+    curriculo: ['fr.gram.il-y-a'],
     lines: [
       fala({
         A1: ['Viens voir le toit de près !', 'Venha ver o telhado de perto!'],
@@ -92,6 +93,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 2: o Joris soube que o herói virou aprendiz do Henri.
   const joris_apprenti: DialogNode = {
+    curriculo: ['fr.can.falar-do-trabalho', 'fr.can.posse', 'fr.can.perguntar'],
     lines: [
       fala({
         A1: ['Henri m’a dit : tu es son élève !', 'O Henri me contou: você é aluno dele!'],
@@ -144,6 +146,7 @@ function cenas(n: Level): Dialog {
 
   // Capítulo 3 (outro sábado): casas e gente de Strasbourg vs. Freiburg, e a partida para Colmar.
   const joris_route: DialogNode = {
+    curriculo: ['fr.can.cumprimentar'],
     lines: [
       fala({
         A1: ['Le travail est fini. Le toit est beau !', 'O trabalho acabou. O telhado está bonito!'],
