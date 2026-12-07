@@ -57062,6 +57062,606 @@
       "pt": "«Yě gàosu Ā Qiáng: duō hē rè shuǐ!» Diga ao Ā Qiáng também: beba muita água quente!"
     },
     {
+      "id": "liushifu-ap10wt",
+      "file": "liushifu-ap10wt.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！今天很冷！",
+      "pt": "«Nǐ hǎo! Jīntiān hěn lěng!» Olá! Hoje está muito frio!"
+    },
+    {
+      "id": "liushifu-19q12bv",
+      "file": "liushifu-19q12bv.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去哪儿？",
+      "pt": "«Nǐ qù nǎr?» Aonde você vai?"
+    },
+    {
+      "id": "liushifu-dhlfla",
+      "file": "liushifu-dhlfla.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "鼓楼？老周在鼓楼。",
+      "pt": "«Gǔlóu? Lǎo Zhōu zài Gǔlóu.» Torre do Tambor? O Lǎo Zhōu está na Torre do Tambor."
+    },
+    {
+      "id": "liushifu-evqx52",
+      "file": "liushifu-evqx52.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼旁边。",
+      "pt": "«Zhōnglóu zài Gǔlóu pángbiān.» A Torre do Sino fica ao lado da Torre do Tambor."
+    },
+    {
+      "id": "liushifu-7qgggv",
+      "file": "liushifu-7qgggv.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "告诉老周：多喝热茶！",
+      "pt": "«Gàosu Lǎo Zhōu: duō hē rèchá!» Diga ao Lǎo Zhōu: beba bastante chá quente!"
+    },
+    {
+      "id": "liushifu-1r0k48c",
+      "file": "liushifu-1r0k48c.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐的手机坏了？",
+      "pt": "«Hé Jiě de shǒujī huài le?» O celular da Hé Jiě quebrou?"
+    },
+    {
+      "id": "liushifu-ezziml",
+      "file": "liushifu-ezziml.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "在？不对！你说：师傅，去鼓楼。",
+      "pt": "«Zài? Bú duì! Nǐ shuō: shīfu, qù Gǔlóu.» “Zài” (estar em)? Não! Diga: motorista, à Torre do Tambor."
+    },
+    {
+      "id": "liushifu-14yf4zh",
+      "file": "liushifu-14yf4zh.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！今天很冷。多喝热茶！",
+      "pt": "«Duì! Jīntiān hěn lěng. Duō hē rèchá!» Isso! Hoje está muito frio. Beba bastante chá quente!"
+    },
+    {
+      "id": "liushifu-10orbzf",
+      "file": "liushifu-10orbzf.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！上车！老周在鼓楼。",
+      "pt": "«Hǎo! Shàng chē! Lǎo Zhōu zài Gǔlóu.» Boa! Entre! O Lǎo Zhōu está na Torre do Tambor."
+    },
+    {
+      "id": "laozhou-1x9cmtz",
+      "file": "laozhou-1x9cmtz.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我喝热茶。你也喝！",
+      "pt": "«Wǒ hē rèchá. Nǐ yě hē!» Eu tomo chá quente. Beba você também!"
+    },
+    {
+      "id": "laozhou-1lqnyh5",
+      "file": "laozhou-1lqnyh5.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼旁边。",
+      "pt": "«Zhōnglóu zài Gǔlóu pángbiān.» A Torre do Sino fica ao lado da Torre do Tambor."
+    },
+    {
+      "id": "laozhou-sgfu7k",
+      "file": "laozhou-sgfu7k.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "早上听钟，晚上听鼓。",
+      "pt": "«Zǎoshang tīng zhōng, wǎnshang tīng gǔ.» De manhã se ouve o sino, à noite se ouve o tambor."
+    },
+    {
+      "id": "laozhou-1jru4fl",
+      "file": "laozhou-1jru4fl.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强在东广场打鼓。",
+      "pt": "«Ā Qiáng zài dōng guǎngchǎng dǎ gǔ.» O Ā Qiáng toca tambor na praça leste."
+    },
+    {
+      "id": "laozhou-p3wk8z",
+      "file": "laozhou-p3wk8z.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐不是医生？对！",
+      "pt": "«Hé Jiě bú shì yīshēng? Duì!» A Hé Jiě não é médica? Isso!"
+    },
+    {
+      "id": "laozhou-ntogpn",
+      "file": "laozhou-ntogpn.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "太热了？不！今天很冷。",
+      "pt": "«Tài rè le? Bù! Jīntiān hěn lěng.» Quente demais? Não! Hoje está muito frio."
+    },
+    {
+      "id": "laozhou-12dqp52",
+      "file": "laozhou-12dqp52.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：今天很冷，多喝热茶！",
+      "pt": "«Nǐ shuō: jīntiān hěn lěng, duō hē rèchá!» Diga: hoje está muito frio, beba bastante chá quente!"
+    },
+    {
+      "id": "laozhou-1qy64zv",
+      "file": "laozhou-1qy64zv.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "每天！多喝热茶！",
+      "pt": "«Měitiān! Duō hē rèchá!» Todo dia! Beba bastante chá quente!"
+    },
+    {
+      "id": "laozhou-a5n6yy",
+      "file": "laozhou-a5n6yy.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！你去找阿强！",
+      "pt": "«Hǎo! Nǐ qù zhǎo Ā Qiáng!» Boa! Vá procurar o Ā Qiáng!"
+    },
+    {
+      "id": "aqiang-q2b47u",
+      "file": "aqiang-q2b47u.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我来打鼓。",
+      "pt": "«Nǐ hǎo! Wǒ lái dǎ gǔ.» Olá! Vim tocar tambor."
+    },
+    {
+      "id": "aqiang-4rnn4f",
+      "file": "aqiang-4rnn4f.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "鼓楼晚上打鼓。",
+      "pt": "«Gǔlóu wǎnshang dǎ gǔ.» A Torre do Tambor toca à noite."
+    },
+    {
+      "id": "aqiang-xvl6k9",
+      "file": "aqiang-xvl6k9.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我喜欢打鼓。",
+      "pt": "«Wǒ xǐhuan dǎ gǔ.» Eu gosto de tocar tambor."
+    },
+    {
+      "id": "aqiang-1tn60y",
+      "file": "aqiang-1tn60y.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你呢？你喜欢什么？",
+      "pt": "«Nǐ ne? Nǐ xǐhuan shénme?» E você? Do que você gosta?"
+    },
+    {
+      "id": "aqiang-1m5rvq7",
+      "file": "aqiang-1m5rvq7.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "刘师傅送了快递？真好！",
+      "pt": "«Liú Shīfu sòng le kuàidì? Zhēn hǎo!» O Liú Shīfu entregou a encomenda? Que bom!"
+    },
+    {
+      "id": "aqiang-10kvx53",
+      "file": "aqiang-10kvx53.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "会？你不会！你说：我周末喜欢打鼓。",
+      "pt": "«Huì? Nǐ bú huì! Nǐ shuō: wǒ zhōumò xǐhuan dǎ gǔ.» Sabe? Você não sabe! Diga: eu gosto de tocar tambor no fim de semana."
+    },
+    {
+      "id": "aqiang-1omena2",
+      "file": "aqiang-1omena2.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "现在七点！打鼓！",
+      "pt": "«Xiànzài qī diǎn! Dǎ gǔ!» Agora são sete! Tambor!"
+    },
+    {
+      "id": "aqiang-g48zox",
+      "file": "aqiang-g48zox.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！我教你！",
+      "pt": "«Hǎo! Wǒ jiāo nǐ!» Boa! Eu te ensino!"
+    },
+    {
+      "id": "aqiang-1nsoior",
+      "file": "aqiang-1nsoior.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！周末见！",
+      "pt": "«Hǎo! Zhōumò jiàn!» Boa! Até o fim de semana!"
+    },
+    {
+      "id": "fangli-17hslzk",
+      "file": "fangli-17hslzk.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐要我帮她。",
+      "pt": "«Hé Jiě yào wǒ bāng tā.» A Hé Jiě quer que eu a ajude."
+    },
+    {
+      "id": "fangli-49be90",
+      "file": "fangli-49be90.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "药店在清真寺旁边。",
+      "pt": "«Yàodiàn zài qīngzhēnsì pángbiān.» A farmácia fica ao lado da mesquita."
+    },
+    {
+      "id": "fangli-t60dpg",
+      "file": "fangli-t60dpg.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去看看她。",
+      "pt": "«Nǐ qù kànkan tā.» Vá dar uma olhada nela."
+    },
+    {
+      "id": "fangli-1d5786u",
+      "file": "fangli-1d5786u.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强周末也打鼓？好！",
+      "pt": "«Ā Qiáng zhōumò yě dǎ gǔ? Hǎo!» O Ā Qiáng toca tambor no fim de semana também? Boa!"
+    },
+    {
+      "id": "fangli-a1wh8d",
+      "file": "fangli-a1wh8d.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我？我很好！是何姐。",
+      "pt": "«Wǒ? Wǒ hěn hǎo! Shì Hé Jiě.» Eu? Eu estou bem! É a Hé Jiě."
+    },
+    {
+      "id": "fangli-i1k76q",
+      "file": "fangli-i1k76q.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：何姐怎么了？",
+      "pt": "«Nǐ shuō: Hé Jiě zěnme le?» Diga: o que houve com a Hé Jiě?"
+    },
+    {
+      "id": "fangli-1rsgiia",
+      "file": "fangli-1rsgiia.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "能！我修手机。",
+      "pt": "«Néng! Wǒ xiū shǒujī.» Consigo! Eu conserto celulares."
+    },
+    {
+      "id": "fangli-5jqqik",
+      "file": "fangli-5jqqik.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！手机坏了。",
+      "pt": "«Duì! Shǒujī huài le.» Isso! O celular quebrou."
+    },
+    {
+      "id": "fangli-7mm2is",
+      "file": "fangli-7mm2is.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "她的手机坏了。你去大皮院！",
+      "pt": "«Tā de shǒujī huài le. Nǐ qù Dàpíyuàn!» O celular dela quebrou. Vá ao Dapiyuan!"
+    },
+    {
+      "id": "hejie-4dnyck",
+      "file": "hejie-4dnyck.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！这是药店。",
+      "pt": "«Nǐ hǎo! Zhè shì yàodiàn.» Olá! Aqui é a farmácia."
+    },
+    {
+      "id": "hejie-109de8n",
+      "file": "hejie-109de8n.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我的手机坏了。",
+      "pt": "«Wǒ de shǒujī huài le.» Meu celular quebrou."
+    },
+    {
+      "id": "hejie-1pfxlpw",
+      "file": "hejie-1pfxlpw.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我不喜欢扫码。",
+      "pt": "«Wǒ bù xǐhuan sǎo mǎ.» Eu não gosto de pagar por QR."
+    },
+    {
+      "id": "hejie-1cvd87w",
+      "file": "hejie-1cvd87w.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "清真寺在旁边。",
+      "pt": "«Qīngzhēnsì zài pángbiān.» A mesquita fica ao lado."
+    },
+    {
+      "id": "hejie-3rumoz",
+      "file": "hejie-3rumoz.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我有一个快递。",
+      "pt": "«Wǒ yǒu yí gè kuàidì.» Eu tenho uma encomenda."
+    },
+    {
+      "id": "hejie-1iaukd6",
+      "file": "hejie-1iaukd6.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你哪儿不舒服？",
+      "pt": "«Nǐ nǎr bù shūfu?» O que você está sentindo?"
+    },
+    {
+      "id": "hejie-1a66spx",
+      "file": "hejie-1a66spx.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强的药？一天三次！",
+      "pt": "«Ā Qiáng de yào? Yì tiān sān cì!» O remédio do Ā Qiáng? Três vezes por dia!"
+    },
+    {
+      "id": "hejie-u7h5yg",
+      "file": "hejie-u7h5yg.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周喝热茶？好！",
+      "pt": "«Lǎo Zhōu hē rèchá? Hǎo!» O Lǎo Zhōu toma chá quente? Boa!"
+    },
+    {
+      "id": "hejie-73dll0",
+      "file": "hejie-73dll0.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你是医生？不！你问：你做什么工作？",
+      "pt": "«Nǐ shì yīshēng? Bù! Nǐ wèn: nǐ zuò shénme gōngzuò?» Você é médico? Não! Pergunte: qual é o seu trabalho?"
+    },
+    {
+      "id": "hejie-w5tw9q",
+      "file": "hejie-w5tw9q.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "坏了！不能扫码。",
+      "pt": "«Huài le! Bù néng sǎo mǎ.» Quebrou! Não dá para escanear o QR."
+    },
+    {
+      "id": "hejie-18avk4s",
+      "file": "hejie-18avk4s.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "现在不能。手机坏了。",
+      "pt": "«Xiànzài bù néng. Shǒujī huài le.» Agora não dá. O celular quebrou."
+    },
+    {
+      "id": "hejie-1vipwq0",
+      "file": "hejie-1vipwq0.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我开药店，不是医生！",
+      "pt": "«Wǒ kāi yàodiàn, bú shì yīshēng!» Eu tenho a farmácia, não sou médica!"
+    },
+    {
+      "id": "hejie-1dk3amu",
+      "file": "hejie-1dk3amu.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去找苏静！",
+      "pt": "«Nǐ qù zhǎo Sū Jìng!» Vá procurar a Sū Jìng!"
+    },
+    {
+      "id": "sujing-w72yp",
+      "file": "sujing-w72yp.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我是苏静。",
+      "pt": "«Nǐ hǎo! Wǒ shì Sū Jìng.» Olá! Sou a Sū Jìng."
+    },
+    {
+      "id": "sujing-80bbu1",
+      "file": "sujing-80bbu1.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "这是何姐的快递。",
+      "pt": "«Zhè shì Hé Jiě de kuàidì.» Esta é a encomenda da Hé Jiě."
+    },
+    {
+      "id": "sujing-p6v8yo",
+      "file": "sujing-p6v8yo.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "药店在大皮院。",
+      "pt": "«Yàodiàn zài Dàpíyuàn.» A farmácia fica no Dapiyuan."
+    },
+    {
+      "id": "sujing-kl0edp",
+      "file": "sujing-kl0edp.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我去送快递。",
+      "pt": "«Wǒ qù sòng kuàidì.» Vou entregar a encomenda."
+    },
+    {
+      "id": "sujing-9tapti",
+      "file": "sujing-9tapti.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强周末打鼓？好！",
+      "pt": "«Ā Qiáng zhōumò dǎ gǔ? Hǎo!» O Ā Qiáng toca tambor no fim de semana? Boa!"
+    },
+    {
+      "id": "sujing-a30aca",
+      "file": "sujing-a30aca.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老白的快递？刘师傅送了！",
+      "pt": "«Lǎo Bái de kuàidì? Liú Shīfu sòng le!» A encomenda do Lǎo Bái? O Liú Shīfu entregou!"
+    },
+    {
+      "id": "sujing-y0iwma",
+      "file": "sujing-y0iwma.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你家？不！是何姐的药店。",
+      "pt": "«Nǐ jiā? Bù! Shì Hé Jiě de yàodiàn.» Sua casa? Não! É a farmácia da Hé Jiě."
+    },
+    {
+      "id": "sujing-bvbote",
+      "file": "sujing-bvbote.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：请帮我，送快递去药店。",
+      "pt": "«Nǐ shuō: qǐng bāng wǒ, sòng kuàidì qù yàodiàn.» Diga: por favor, leve a encomenda à farmácia."
+    },
+    {
+      "id": "sujing-xmvcmp",
+      "file": "sujing-xmvcmp.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我送快递！",
+      "pt": "«Wǒ sòng kuàidì!» Eu entrego encomendas!"
+    },
+    {
+      "id": "sujing-1392zww",
+      "file": "sujing-1392zww.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "大皮院！往前走。",
+      "pt": "«Dàpíyuàn! Wǎng qián zǒu.» No Dapiyuan! Siga em frente."
+    },
+    {
+      "id": "sujing-1vnbexg",
+      "file": "sujing-1vnbexg.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！我送！何姐可以扫码了！",
+      "pt": "«Hǎo! Wǒ sòng! Hé Jiě kěyǐ sǎo mǎ le!» Boa! Eu levo! A Hé Jiě já pode escanear o QR!"
+    },
+    {
       "id": "laoma-qz42x1",
       "file": "laoma-qz42x1.mp3",
       "voice": "laoma",
@@ -58470,6 +59070,626 @@
       "lang": "zh",
       "de": "也告诉阿强：多喝热水，少打鼓！",
       "pt": "Diga ao Ā Qiáng também: beba muita água quente e toque menos tambor!"
+    },
+    {
+      "id": "liushifu-ji8uwl",
+      "file": "liushifu-ji8uwl.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！今天很冷，风很大。",
+      "pt": "Olá! Hoje está muito frio e venta muito."
+    },
+    {
+      "id": "liushifu-121v7i1",
+      "file": "liushifu-121v7i1.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你要去哪儿？坐地铁吗？",
+      "pt": "Aonde você quer ir? Vai de metrô?"
+    },
+    {
+      "id": "liushifu-1vd5o8i",
+      "file": "liushifu-1vd5o8i.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "去鼓楼？老周每天都在鼓楼。",
+      "pt": "À Torre do Tambor? O Lǎo Zhōu fica lá todo dia."
+    },
+    {
+      "id": "liushifu-19dxxsc",
+      "file": "liushifu-19dxxsc.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼旁边，两个都很老。",
+      "pt": "A Torre do Sino fica ao lado da Torre do Tambor; as duas são muito antigas."
+    },
+    {
+      "id": "liushifu-m8gle7",
+      "file": "liushifu-m8gle7.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "告诉老周：今天很冷，多喝热茶！",
+      "pt": "Diga ao Lǎo Zhōu: hoje está muito frio, beba bastante chá quente!"
+    },
+    {
+      "id": "liushifu-s86a65",
+      "file": "liushifu-s86a65.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐的手机坏了？方丽能修。",
+      "pt": "O celular da Hé Jiě quebrou? A Fāng Lì conserta."
+    },
+    {
+      "id": "liushifu-17ks88r",
+      "file": "liushifu-17ks88r.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "在鼓楼？你在这里！你说：师傅，去鼓楼。",
+      "pt": "Na Torre do Tambor? Você está aqui! Diga: motorista, à Torre do Tambor."
+    },
+    {
+      "id": "liushifu-g4lpze",
+      "file": "liushifu-g4lpze.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！今天很冷，风很大。多喝热茶！",
+      "pt": "Isso! Hoje está muito frio e venta muito. Beba bastante chá quente!"
+    },
+    {
+      "id": "liushifu-icozg5",
+      "file": "liushifu-icozg5.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼旁边，不远。",
+      "pt": "A Torre do Sino fica ao lado da Torre do Tambor; não é longe."
+    },
+    {
+      "id": "liushifu-17wu939",
+      "file": "liushifu-17wu939.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！上车。老周每天都在鼓楼，你问他钟楼的事。",
+      "pt": "Boa! Entre. O Lǎo Zhōu fica na Torre todo dia; pergunte a ele sobre a Torre do Sino."
+    },
+    {
+      "id": "laozhou-dtg15w",
+      "file": "laozhou-dtg15w.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！今天很冷，鼓楼下面风很大。",
+      "pt": "Olá! Hoje está muito frio; embaixo da Torre venta muito."
+    },
+    {
+      "id": "laozhou-1y5xiiu",
+      "file": "laozhou-1y5xiiu.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我喝热茶。今天很冷，你也喝热茶！",
+      "pt": "Eu tomo chá quente. Hoje está muito frio; tome chá quente você também!"
+    },
+    {
+      "id": "laozhou-d5cibx",
+      "file": "laozhou-d5cibx.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼旁边，都很老了。",
+      "pt": "A Torre do Sino fica ao lado da Torre do Tambor; as duas são muito antigas."
+    },
+    {
+      "id": "laozhou-1dnfeve",
+      "file": "laozhou-1dnfeve.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "以前早上听钟，晚上听鼓。",
+      "pt": "Antigamente se ouvia o sino de manhã e o tambor à noite."
+    },
+    {
+      "id": "laozhou-xl1wep",
+      "file": "laozhou-xl1wep.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我每天早上七点起床，七点到这里。",
+      "pt": "Eu levanto às sete toda manhã e chego aqui às sete."
+    },
+    {
+      "id": "laozhou-nukvv6",
+      "file": "laozhou-nukvv6.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强在鼓楼东广场打鼓，你去看看！",
+      "pt": "O Ā Qiáng toca tambor na praça leste da Torre; vá ver!"
+    },
+    {
+      "id": "laozhou-1gb9k4l",
+      "file": "laozhou-1gb9k4l.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐是开药店的，不是医生。",
+      "pt": "A Hé Jiě é dona da farmácia, não é médica."
+    },
+    {
+      "id": "laozhou-u8sanm",
+      "file": "laozhou-u8sanm.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "太热了？不！今天很冷，风很大。",
+      "pt": "Quente demais? Não! Hoje está muito frio e venta muito."
+    },
+    {
+      "id": "laozhou-1nm2jug",
+      "file": "laozhou-1nm2jug.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我七点起床，每天！起床以后喝热茶。",
+      "pt": "Eu levanto às sete, todo dia! Depois de levantar, tomo chá quente."
+    },
+    {
+      "id": "laozhou-mfl4hf",
+      "file": "laozhou-mfl4hf.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "每天！今天很冷，多喝热茶！",
+      "pt": "Todo dia! Hoje está muito frio, beba bastante chá quente!"
+    },
+    {
+      "id": "laozhou-166noe0",
+      "file": "laozhou-166noe0.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！阿强在鼓楼东广场打鼓，你去看看！",
+      "pt": "Boa! O Ā Qiáng toca tambor na praça leste da Torre; vá ver!"
+    },
+    {
+      "id": "aqiang-1yta85u",
+      "file": "aqiang-1yta85u.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我们每天早上打鼓。",
+      "pt": "Olá! A gente toca tambor toda manhã."
+    },
+    {
+      "id": "aqiang-197v0s3",
+      "file": "aqiang-197v0s3.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "鼓楼晚上六点打鼓，我们早上打鼓。",
+      "pt": "A Torre toca tambor às seis da noite; a gente toca de manhã."
+    },
+    {
+      "id": "aqiang-16cwghp",
+      "file": "aqiang-16cwghp.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我喜欢打鼓，周末也打鼓。",
+      "pt": "Eu gosto de tocar tambor; no fim de semana também toco."
+    },
+    {
+      "id": "aqiang-1jokjxv",
+      "file": "aqiang-1jokjxv.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你呢？你周末喜欢做什么？",
+      "pt": "E você? O que gosta de fazer no fim de semana?"
+    },
+    {
+      "id": "aqiang-m0t8jh",
+      "file": "aqiang-m0t8jh.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "刘师傅送了老白的快递？真好！",
+      "pt": "O Liú Shīfu entregou a encomenda do Lǎo Bái? Que bom!"
+    },
+    {
+      "id": "aqiang-1b4bzwf",
+      "file": "aqiang-1b4bzwf.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "会？你还不会打鼓！你说：我周末喜欢打鼓。",
+      "pt": "Sabe? Você ainda não sabe tocar tambor! Diga: eu gosto de tocar tambor no fim de semana."
+    },
+    {
+      "id": "aqiang-rjelb3",
+      "file": "aqiang-rjelb3.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "现在七点。我们每天早上七点打鼓！",
+      "pt": "Agora são sete. A gente toca às sete toda manhã!"
+    },
+    {
+      "id": "aqiang-noebez",
+      "file": "aqiang-noebez.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！我教你，打鼓不难。",
+      "pt": "Boa! Eu te ensino; tocar tambor não é difícil."
+    },
+    {
+      "id": "aqiang-cxyhr4",
+      "file": "aqiang-cxyhr4.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！周末见，每天早上七点，鼓楼见！",
+      "pt": "Boa! Até o fim de semana; toda manhã às sete, a gente se vê na Torre!"
+    },
+    {
+      "id": "fangli-1esmfcu",
+      "file": "fangli-1esmfcu.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐要我帮她，她不高兴。",
+      "pt": "A Hé Jiě quer que eu a ajude; ela não está contente."
+    },
+    {
+      "id": "fangli-3oznm",
+      "file": "fangli-3oznm.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐的药店在大皮院，清真寺在旁边。",
+      "pt": "A farmácia da Hé Jiě fica no Dapiyuan; a mesquita fica ao lado."
+    },
+    {
+      "id": "fangli-1noo14n",
+      "file": "fangli-1noo14n.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去大皮院看看她。",
+      "pt": "Vá ao Dapiyuan dar uma olhada nela."
+    },
+    {
+      "id": "fangli-wy4ugf",
+      "file": "fangli-wy4ugf.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强周末也打鼓？他真爱打鼓！",
+      "pt": "O Ā Qiáng toca tambor no fim de semana também? Ele ama mesmo o tambor!"
+    },
+    {
+      "id": "fangli-1i35e1o",
+      "file": "fangli-1i35e1o.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我？我很好。是何姐的手机坏了。",
+      "pt": "Eu? Eu estou bem. O celular da Hé Jiě é que quebrou."
+    },
+    {
+      "id": "fangli-te8hmt",
+      "file": "fangli-te8hmt.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "能！我修手机，可是要先看看。",
+      "pt": "Consigo! Eu conserto celulares, mas primeiro preciso olhar."
+    },
+    {
+      "id": "fangli-6h81u2",
+      "file": "fangli-6h81u2.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！手机坏了，不能扫码。",
+      "pt": "Isso! O celular quebrou; não dá para escanear o QR."
+    },
+    {
+      "id": "fangli-lbfvlc",
+      "file": "fangli-lbfvlc.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "她的手机坏了，不能扫码。你去大皮院看看她。",
+      "pt": "O celular dela quebrou; não dá para escanear o QR. Vá ao Dapiyuan dar uma olhada nela."
+    },
+    {
+      "id": "hejie-1pjtfpv",
+      "file": "hejie-1pjtfpv.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！这是药店，我是何姐。",
+      "pt": "Olá! Aqui é a farmácia; sou a Hé Jiě."
+    },
+    {
+      "id": "hejie-1gnbvmz",
+      "file": "hejie-1gnbvmz.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我的手机坏了，不能扫码。",
+      "pt": "Meu celular quebrou; não dá para escanear o QR."
+    },
+    {
+      "id": "hejie-dcedim",
+      "file": "hejie-dcedim.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我不喜欢扫码，可是大家都扫码。",
+      "pt": "Eu não gosto de pagar por QR, mas todo mundo paga assim."
+    },
+    {
+      "id": "hejie-oibfr0",
+      "file": "hejie-oibfr0.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "清真寺在旁边，很老很老。",
+      "pt": "A mesquita fica ao lado; é muito, muito antiga."
+    },
+    {
+      "id": "hejie-21k50z",
+      "file": "hejie-21k50z.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我有一个快递，是新手机。",
+      "pt": "Eu tenho uma encomenda: é um celular novo."
+    },
+    {
+      "id": "hejie-1q0c18o",
+      "file": "hejie-1q0c18o.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你哪儿不舒服？要药吗？",
+      "pt": "O que você está sentindo? Quer remédio?"
+    },
+    {
+      "id": "hejie-1xpctjj",
+      "file": "hejie-1xpctjj.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "还有：少吃肉，多喝热水！",
+      "pt": "E mais: coma menos carne e beba muita água quente!"
+    },
+    {
+      "id": "hejie-109nwcg",
+      "file": "hejie-109nwcg.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强的药，一天三次，多喝热水！",
+      "pt": "O remédio do Ā Qiáng: três vezes por dia, e beba muita água quente!"
+    },
+    {
+      "id": "hejie-1wbsvv3",
+      "file": "hejie-1wbsvv3.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周说今天很冷？多喝热茶！",
+      "pt": "O Lǎo Zhōu disse que hoje está muito frio? Beba bastante chá quente!"
+    },
+    {
+      "id": "hejie-1f7xyz6",
+      "file": "hejie-1f7xyz6.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你是医生？哈哈，不对。你问：你做什么工作？",
+      "pt": "Você é médico? Haha, não. Pergunte: qual é o seu trabalho?"
+    },
+    {
+      "id": "hejie-rmh343",
+      "file": "hejie-rmh343.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "坏了！不能扫码。方丽能修。",
+      "pt": "Quebrou! Não dá para escanear o QR. A Fāng Lì conserta."
+    },
+    {
+      "id": "hejie-1yktmul",
+      "file": "hejie-1yktmul.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "现在不能，手机坏了。给钱吧。",
+      "pt": "Agora não dá; o celular quebrou. Dê dinheiro."
+    },
+    {
+      "id": "hejie-enzpn7",
+      "file": "hejie-enzpn7.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我开药店，不是医生。苏静今天送新手机来。",
+      "pt": "Eu tenho a farmácia, não sou médica. A Sū Jìng entrega o celular novo hoje."
+    },
+    {
+      "id": "hejie-2hbhl4",
+      "file": "hejie-2hbhl4.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去找她。",
+      "pt": "Vá procurá-la."
+    },
+    {
+      "id": "sujing-11o2pzl",
+      "file": "sujing-11o2pzl.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "这是何姐的快递，是新手机。",
+      "pt": "Esta é a encomenda da Hé Jiě: é um celular novo."
+    },
+    {
+      "id": "sujing-1uz5tv1",
+      "file": "sujing-1uz5tv1.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐的药店在大皮院，清真寺在旁边。",
+      "pt": "A farmácia da Hé Jiě fica no Dapiyuan; a mesquita fica ao lado."
+    },
+    {
+      "id": "sujing-dulooo",
+      "file": "sujing-dulooo.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "麻烦你等一下，我现在送去大皮院。",
+      "pt": "Só um instante, por favor; agora eu levo ao Dapiyuan."
+    },
+    {
+      "id": "sujing-rf6kni",
+      "file": "sujing-rf6kni.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强周末也打鼓？他真爱打鼓！",
+      "pt": "O Ā Qiáng toca tambor no fim de semana também? Ele ama mesmo o tambor!"
+    },
+    {
+      "id": "sujing-1tc9x34",
+      "file": "sujing-1tc9x34.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老白的快递，刘师傅送了？真好！",
+      "pt": "A encomenda do Lǎo Bái, o Liú Shīfu entregou? Que bom!"
+    },
+    {
+      "id": "sujing-8sitv6",
+      "file": "sujing-8sitv6.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你家？不对，是何姐的药店。",
+      "pt": "Sua casa? Não; é a farmácia da Hé Jiě."
+    },
+    {
+      "id": "sujing-1beq58a",
+      "file": "sujing-1beq58a.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：麻烦你，送快递去大皮院。",
+      "pt": "Diga: por favor, leve a encomenda ao Dapiyuan."
+    },
+    {
+      "id": "sujing-fes15d",
+      "file": "sujing-fes15d.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我送快递，每天！",
+      "pt": "Eu entrego encomendas, todo dia!"
+    },
+    {
+      "id": "sujing-1fiws8g",
+      "file": "sujing-1fiws8g.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "大皮院！往前走，清真寺在旁边。",
+      "pt": "No Dapiyuan! Siga em frente; a mesquita fica ao lado."
+    },
+    {
+      "id": "sujing-16ucljb",
+      "file": "sujing-16ucljb.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！我送去大皮院。何姐有新手机了！",
+      "pt": "Boa! Eu levo ao Dapiyuan. A Hé Jiě vai ter celular novo!"
     },
     {
       "id": "xiaoyun-z4texi",
@@ -59890,6 +61110,636 @@
       "lang": "zh",
       "de": "也告诉阿强：多喝热水，这两天少打鼓！",
       "pt": "Diga ao Ā Qiáng também: beba muita água quente e toque menos tambor nestes dias!"
+    },
+    {
+      "id": "liushifu-1g1fffw",
+      "file": "liushifu-1g1fffw.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！今天很冷，风很大。冬天的西安就是这样。",
+      "pt": "Olá! Hoje está muito frio e venta muito. Xi'an no inverno é assim."
+    },
+    {
+      "id": "liushifu-16la9ug",
+      "file": "liushifu-16la9ug.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你要去哪儿？坐地铁还是坐我的车？",
+      "pt": "Aonde você quer ir? De metrô ou no meu carro?"
+    },
+    {
+      "id": "liushifu-okbk4r",
+      "file": "liushifu-okbk4r.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "去鼓楼？老周每天都在那儿，他喜欢在那儿喝热茶。",
+      "pt": "À Torre do Tambor? O Lǎo Zhōu fica lá todo dia; gosta de tomar chá quente lá."
+    },
+    {
+      "id": "liushifu-1skkk2w",
+      "file": "liushifu-1skkk2w.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼对面。以前早上听钟，晚上听鼓。",
+      "pt": "A Torre do Sino fica em frente à Torre do Tambor. Antigamente se ouvia o sino de manhã e o tambor à noite."
+    },
+    {
+      "id": "liushifu-1pbo6wn",
+      "file": "liushifu-1pbo6wn.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "告诉老周：今天很冷，多喝热茶，晚上六点听打鼓！",
+      "pt": "Diga ao Lǎo Zhōu: hoje está muito frio, beba bastante chá quente e às seis da noite venha ouvir o tambor!"
+    },
+    {
+      "id": "liushifu-sxfg3k",
+      "file": "liushifu-sxfg3k.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐的手机坏了，不能扫码？方丽能修！",
+      "pt": "O celular da Hé Jiě quebrou e não escaneia o QR? A Fāng Lì conserta!"
+    },
+    {
+      "id": "liushifu-ayfoul",
+      "file": "liushifu-ayfoul.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你在鼓楼？不，你在我的车旁边！我们说：师傅，去鼓楼。",
+      "pt": "Você está na Torre do Tambor? Não, você está do lado do meu carro! A gente diz: motorista, à Torre do Tambor."
+    },
+    {
+      "id": "liushifu-jnqd0n",
+      "file": "liushifu-jnqd0n.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！今天很冷，风很大。老周也这么说：多喝热茶！",
+      "pt": "Isso! Hoje está muito frio e venta muito. O Lǎo Zhōu também diz: beba bastante chá quente!"
+    },
+    {
+      "id": "liushifu-gfbpjw",
+      "file": "liushifu-gfbpjw.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼对面，不远。以前早上听钟，晚上听鼓！",
+      "pt": "A Torre do Sino fica em frente à Torre do Tambor; não é longe. Antigamente: sino de manhã, tambor à noite!"
+    },
+    {
+      "id": "liushifu-1c6p9cr",
+      "file": "liushifu-1c6p9cr.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！上车。老周每天都在鼓楼，他知道钟楼的事。",
+      "pt": "Boa! Entre. O Lǎo Zhōu fica na Torre todo dia; ele sabe tudo sobre a Torre do Sino."
+    },
+    {
+      "id": "laozhou-69jxw4",
+      "file": "laozhou-69jxw4.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！今天很冷，鼓楼下面风很大。刘师傅送你来的？",
+      "pt": "Olá! Hoje está muito frio; embaixo da Torre venta muito. O Liú Shīfu trouxe você?"
+    },
+    {
+      "id": "laozhou-9cdztg",
+      "file": "laozhou-9cdztg.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我喝热茶。今天很冷，你也喝热茶，别喝冷的。",
+      "pt": "Eu tomo chá quente. Hoje está muito frio; tome chá quente você também, não beba coisa fria."
+    },
+    {
+      "id": "laozhou-1i84izy",
+      "file": "laozhou-1i84izy.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼对面。鼓楼比钟楼老四年。",
+      "pt": "A Torre do Sino fica em frente à Torre do Tambor. A Torre do Tambor (1380) é quatro anos mais velha que a Torre do Sino (1384)."
+    },
+    {
+      "id": "laozhou-1hs2b2k",
+      "file": "laozhou-1hs2b2k.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "以前早上钟楼有声音，晚上鼓楼打鼓，现在六点打鼓。",
+      "pt": "Antigamente a Torre do Sino soava de manhã e a Torre do Tambor tocava à noite; hoje o tambor é às seis."
+    },
+    {
+      "id": "laozhou-aynj9o",
+      "file": "laozhou-aynj9o.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我每天早上七点起床，七点就到鼓楼下面，每天！",
+      "pt": "Eu levanto às sete toda manhã e às sete já estou embaixo da Torre, todo dia!"
+    },
+    {
+      "id": "laozhou-nrpxhz",
+      "file": "laozhou-nrpxhz.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强在鼓楼东广场打鼓。他们每天早上打鼓，你去看看！",
+      "pt": "O Ā Qiáng toca tambor na praça leste da Torre. Eles tocam toda manhã; vá ver!"
+    },
+    {
+      "id": "laozhou-43hm4w",
+      "file": "laozhou-43hm4w.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐是开药店的，不是医生。她的手机坏了，不能扫码。",
+      "pt": "A Hé Jiě é dona da farmácia, não é médica. O celular dela quebrou e não escaneia o QR."
+    },
+    {
+      "id": "laozhou-3q2n0n",
+      "file": "laozhou-3q2n0n.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "太热了？你看，风这么大！今天很冷。",
+      "pt": "Quente demais? Olha o tamanho deste vento! Hoje está muito frio."
+    },
+    {
+      "id": "laozhou-18gszcf",
+      "file": "laozhou-18gszcf.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我七点起床，每天！起床以后喝热茶，再来鼓楼。",
+      "pt": "Eu levanto às sete, todo dia! Depois de levantar, tomo chá quente e depois venho à Torre."
+    },
+    {
+      "id": "laozhou-1v9hstz",
+      "file": "laozhou-1v9hstz.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "每天！冬天很冷，多喝热茶，不喝冷的。",
+      "pt": "Todo dia! No inverno faz muito frio: beba bastante chá quente, não beba coisa fria."
+    },
+    {
+      "id": "laozhou-shkp5",
+      "file": "laozhou-shkp5.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！阿强在鼓楼东广场打鼓。他们每天早上打鼓，你去看看！",
+      "pt": "Boa! O Ā Qiáng toca tambor na praça leste da Torre. Eles tocam toda manhã; vá ver!"
+    },
+    {
+      "id": "aqiang-1u3e6hu",
+      "file": "aqiang-1u3e6hu.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我们每天早上七点在鼓楼东广场打鼓。",
+      "pt": "Olá! A gente toca tambor às sete toda manhã na praça leste da Torre do Tambor."
+    },
+    {
+      "id": "aqiang-1mk7c1i",
+      "file": "aqiang-1mk7c1i.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "鼓楼晚上六点打鼓，我们早上七点打鼓，每天都来！",
+      "pt": "A Torre toca tambor às seis da noite; a gente toca às sete da manhã e vem todo dia!"
+    },
+    {
+      "id": "aqiang-1h2n8qb",
+      "file": "aqiang-1h2n8qb.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我喜欢打鼓，周末也打鼓。打鼓的时候，什么都不想。",
+      "pt": "Eu gosto de tocar tambor; no fim de semana também toco. Quando toco, não penso em nada."
+    },
+    {
+      "id": "aqiang-1y3rsi2",
+      "file": "aqiang-1y3rsi2.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你呢？你周末喜欢做什么？跟我说说！",
+      "pt": "E você? O que gosta de fazer no fim de semana? Me conta!"
+    },
+    {
+      "id": "aqiang-1gtmwlm",
+      "file": "aqiang-1gtmwlm.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "刘师傅送了老白的快递？他妈妈最好，什么都想着他！",
+      "pt": "O Liú Shīfu entregou a encomenda do Lǎo Bái? A mãe dele é a melhor; pensa em tudo para ele!"
+    },
+    {
+      "id": "aqiang-j3hoq9",
+      "file": "aqiang-j3hoq9.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你会打鼓？你还不会呢！我问你喜欢什么。我们说：我周末喜欢打鼓。",
+      "pt": "Você sabe tocar tambor? Ainda não sabe! Perguntei do que você gosta. A gente diz: eu gosto de tocar tambor no fim de semana."
+    },
+    {
+      "id": "aqiang-12igg6e",
+      "file": "aqiang-12igg6e.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "现在七点。我们每天早上七点打鼓，鼓楼晚上六点打鼓！",
+      "pt": "Agora são sete. A gente toca às sete toda manhã; a Torre toca às seis da noite!"
+    },
+    {
+      "id": "aqiang-qnciw1",
+      "file": "aqiang-qnciw1.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "没关系！我教你。打鼓的时候，什么都不想！",
+      "pt": "Sem problema! Eu te ensino. Quando se toca tambor, não se pensa em nada!"
+    },
+    {
+      "id": "aqiang-8icxgi",
+      "file": "aqiang-8icxgi.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_zhonglou",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！周末见！早上听钟，晚上听鼓，我们天天打鼓！",
+      "pt": "Boa! Até o fim de semana! Sino de manhã, tambor à noite: a gente toca todo dia!"
+    },
+    {
+      "id": "fangli-48su4o",
+      "file": "fangli-48su4o.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我是方丽，在这条街修手机。你又来了？",
+      "pt": "Olá! Sou a Fāng Lì; conserto celulares nesta rua. Você voltou?"
+    },
+    {
+      "id": "fangli-7oyl71",
+      "file": "fangli-7oyl71.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐要我帮她。她说手机坏了，不能扫码。",
+      "pt": "A Hé Jiě quer que eu a ajude. Ela disse que o celular quebrou e não escaneia o QR."
+    },
+    {
+      "id": "fangli-ycfyaw",
+      "file": "fangli-ycfyaw.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐的药店在大皮院，清真寺在旁边。她的药店开了二十年了。",
+      "pt": "A farmácia da Hé Jiě fica no Dapiyuan, ao lado da mesquita. Ela tem a farmácia há vinte anos."
+    },
+    {
+      "id": "fangli-11420q2",
+      "file": "fangli-11420q2.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去大皮院看看她，问她怎么了。",
+      "pt": "Vá ao Dapiyuan dar uma olhada nela e pergunte o que houve."
+    },
+    {
+      "id": "fangli-1y8cmrl",
+      "file": "fangli-1y8cmrl.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强周末也打鼓？他真爱打鼓，每天都来！",
+      "pt": "O Ā Qiáng toca tambor no fim de semana também? Ele ama mesmo o tambor; vem todo dia!"
+    },
+    {
+      "id": "fangli-m1p3pe",
+      "file": "fangli-m1p3pe.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我没事！不是我，是何姐。她的手机坏了。",
+      "pt": "Eu estou bem! Não sou eu, é a Hé Jiě. O celular dela quebrou."
+    },
+    {
+      "id": "fangli-a4s6qy",
+      "file": "fangli-a4s6qy.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "能！我修手机。可是她的手机太老了，要换新的。",
+      "pt": "Consigo! Eu conserto celulares. Mas o celular dela é velho demais; precisa de um novo."
+    },
+    {
+      "id": "fangli-1o0utt4",
+      "file": "fangli-1o0utt4.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！手机坏了，不能扫码。何姐不喜欢扫码，可是现在大家都扫码。",
+      "pt": "Isso! O celular quebrou; não dá para escanear o QR. A Hé Jiě não gosta de pagar por QR, mas hoje todo mundo paga assim."
+    },
+    {
+      "id": "fangli-s324cb",
+      "file": "fangli-s324cb.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "她的手机坏了，不能扫码。你去大皮院看看她，问她要不要我修。",
+      "pt": "O celular dela quebrou; não dá para escanear o QR. Vá ao Dapiyuan dar uma olhada nela e pergunte se ela quer que eu conserte."
+    },
+    {
+      "id": "hejie-sa7as8",
+      "file": "hejie-sa7as8.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！这是药店，我是何姐。这家药店我开了二十年了。",
+      "pt": "Olá! Aqui é a farmácia; sou a Hé Jiě. Tenho esta farmácia há vinte anos."
+    },
+    {
+      "id": "hejie-1fjmaji",
+      "file": "hejie-1fjmaji.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我的手机坏了，不能扫码。方丽能修，可是她在北广济街。",
+      "pt": "Meu celular quebrou; não dá para escanear o QR. A Fāng Lì conserta, mas ela fica na 北广济街."
+    },
+    {
+      "id": "hejie-ut1em8",
+      "file": "hejie-ut1em8.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "以前大家给钱，现在大家都扫码。我也要扫码。",
+      "pt": "Antes todo mundo pagava em dinheiro; hoje todo mundo paga por QR. Eu também preciso aceitar QR."
+    },
+    {
+      "id": "hejie-zn69ii",
+      "file": "hejie-zn69ii.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "大皮院清真寺在旁边。我的药店在它旁边，二十年了。",
+      "pt": "A antiga mesquita do Dapiyuan fica ao lado. Minha farmácia fica ao lado dela, há vinte anos."
+    },
+    {
+      "id": "hejie-1m44pdm",
+      "file": "hejie-1m44pdm.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我有一个快递，是新手机。苏静今天送来。",
+      "pt": "Eu tenho uma encomenda: é um celular novo. A Sū Jìng entrega hoje."
+    },
+    {
+      "id": "hejie-d2j8sc",
+      "file": "hejie-d2j8sc.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你哪儿不舒服？哦，你不是来买药的。",
+      "pt": "O que você está sentindo? Ah, você não veio comprar remédio."
+    },
+    {
+      "id": "hejie-1bw2cd2",
+      "file": "hejie-1bw2cd2.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "还有，我的老话：少吃肉，多喝热水！",
+      "pt": "E mais, o meu dito de sempre: coma menos carne e beba muita água quente!"
+    },
+    {
+      "id": "hejie-6wf4ph",
+      "file": "hejie-6wf4ph.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强的药，一天三次。告诉阿强：少吃肉，多喝热水！",
+      "pt": "O remédio do Ā Qiáng: três vezes por dia. Diga ao Ā Qiáng: coma menos carne e beba muita água quente!"
+    },
+    {
+      "id": "hejie-10o81ib",
+      "file": "hejie-10o81ib.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周说今天很冷，风很大？他喝热茶，我喝热水！",
+      "pt": "O Lǎo Zhōu disse que hoje está muito frio e venta muito? Ele toma chá quente; eu tomo água quente!"
+    },
+    {
+      "id": "hejie-13w3ueg",
+      "file": "hejie-13w3ueg.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你是医生？不，不。你问：你做什么工作？",
+      "pt": "Você é médico? Não, não. Pergunte: qual é o seu trabalho?"
+    },
+    {
+      "id": "hejie-hz8960",
+      "file": "hejie-hz8960.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "坏了！不能扫码。方丽能修，可是我的新手机还在路上。",
+      "pt": "Quebrou! Não dá para escanear o QR. A Fāng Lì conserta, mas meu celular novo ainda está a caminho."
+    },
+    {
+      "id": "hejie-bx5ixx",
+      "file": "hejie-bx5ixx.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "现在不能，手机坏了。给钱吧，我还是喜欢给钱的客人。",
+      "pt": "Agora não dá; o celular quebrou. Pague em dinheiro: continuo gostando de cliente que paga em dinheiro."
+    },
+    {
+      "id": "hejie-kv6n2r",
+      "file": "hejie-kv6n2r.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我开药店，不是医生。我的新手机是快递，苏静今天送来。你去莲湖路找她。",
+      "pt": "Eu tenho a farmácia, não sou médica. Meu celular novo vem por encomenda; a Sū Jìng entrega hoje. Vá procurá-la na 莲湖路."
+    },
+    {
+      "id": "sujing-1etlpdx",
+      "file": "sujing-1etlpdx.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我是苏静，每天送快递。你又来了？",
+      "pt": "Olá! Sou a Sū Jìng; entrego encomendas todo dia. Você voltou?"
+    },
+    {
+      "id": "sujing-1he3wa4",
+      "file": "sujing-1he3wa4.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "这是何姐的快递，是新手机。她的手机坏了，不能扫码。",
+      "pt": "Esta é a encomenda da Hé Jiě: é um celular novo. O celular dela quebrou e não escaneia o QR."
+    },
+    {
+      "id": "sujing-5z1ey4",
+      "file": "sujing-5z1ey4.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐的药店在大皮院，清真寺在旁边。我每天都去那儿。",
+      "pt": "A farmácia da Hé Jiě fica no Dapiyuan, ao lado da mesquita. Vou lá todo dia."
+    },
+    {
+      "id": "sujing-bw9zbe",
+      "file": "sujing-bw9zbe.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "麻烦你等一下，我现在就把快递送去大皮院。",
+      "pt": "Só um instante, por favor; agora mesmo eu levo a encomenda ao Dapiyuan."
+    },
+    {
+      "id": "sujing-o5slol",
+      "file": "sujing-o5slol.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强周末也打鼓？他真爱打鼓，我送快递都听见！",
+      "pt": "O Ā Qiáng toca tambor no fim de semana também? Ele ama mesmo o tambor; eu ouço até entregando encomendas!"
+    },
+    {
+      "id": "sujing-1pyh6cr",
+      "file": "sujing-1pyh6cr.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老白的快递，刘师傅送了？他妈妈最好，什么都想着他！",
+      "pt": "A encomenda do Lǎo Bái, o Liú Shīfu entregou? A mãe dele é a melhor; pensa em tudo para ele!"
+    },
+    {
+      "id": "sujing-awo06w",
+      "file": "sujing-awo06w.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你家？不，不。何姐的药店在大皮院。",
+      "pt": "Sua casa? Não, não. A farmácia da Hé Jiě fica no Dapiyuan."
+    },
+    {
+      "id": "sujing-1c0yrwb",
+      "file": "sujing-1c0yrwb.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：麻烦你，把快递送到大皮院的药店。",
+      "pt": "Diga: por favor, entregue a encomenda na farmácia do Dapiyuan."
+    },
+    {
+      "id": "sujing-jwb6ba",
+      "file": "sujing-jwb6ba.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我送快递，每天！这条街我都认识。",
+      "pt": "Eu entrego encomendas, todo dia! Conheço cada rua daqui."
+    },
+    {
+      "id": "sujing-99jrj2",
+      "file": "sujing-99jrj2.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "大皮院！往前走，清真寺在旁边，不远！",
+      "pt": "No Dapiyuan! Siga em frente; a mesquita fica ao lado, não é longe!"
+    },
+    {
+      "id": "sujing-1ln7ixr",
+      "file": "sujing-1ln7ixr.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_bangmang",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！我送去大皮院。何姐有新手机，可以扫码了！",
+      "pt": "Boa! Eu levo ao Dapiyuan. A Hé Jiě vai ter celular novo e já pode escanear o QR!"
     }
   ]
 }
