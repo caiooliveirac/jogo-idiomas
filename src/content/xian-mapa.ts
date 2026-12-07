@@ -204,4 +204,8 @@ export const xianMapa: MapData = {
     },
     chao: 'chao_xian.jpg', // Poly Haven large_grey_tiles (CC0), ver public/texturas/CREDITOS.md
   },
+  // ruas nomeadas (core/ruas.ts), lote 1 (#439): a 北院门 sai da entrada sul (junto ao 西安站), passa diante do
+  // 老马泡馍馆 (porta na calçada leste, x 3,4) e da boca da 化觉巷 e para 2 m antes da face sul da 鼓楼 (z −23).
+  // Faixa x ∈ [−2, 2]: fachadas em x = ±4,5 (calçadas de 2,5 m), banco (−3,6, 22) a 0,825 m, árvores a 1 m.
+  ruas: [{ nome: '北院门 · Beiyuanmen', de: { x: 0, z: 29 }, ate: { x: 0, z: -21 }, largura: 4 }],
 }
