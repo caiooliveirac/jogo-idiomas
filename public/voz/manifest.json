@@ -47422,6 +47422,516 @@
       "pt": "«Yasumi wa doko e?» E na folga, aonde?"
     },
     {
+      "id": "sakura-1t03pcb",
+      "file": "sakura-1t03pcb.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！ようこそ！",
+      "pt": "«Konnichiwa! Yōkoso!» Olá! Bem-vindo!"
+    },
+    {
+      "id": "sakura-1rdzb3o",
+      "file": "sakura-1rdzb3o.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしのめいしです。見て。",
+      "pt": "«Watashi no meishi desu. Mite.» Este é o meu cartão de visita. Veja."
+    },
+    {
+      "id": "sakura-tlu9ap",
+      "file": "sakura-tlu9ap.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "名前：さくら。国：日本。",
+      "pt": "«Namae: Sakura. Kuni: Nihon.» Nome: Sakura. País: Japão."
+    },
+    {
+      "id": "sakura-fqancn",
+      "file": "sakura-fqancn.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どちらからですか？",
+      "pt": "«Dochira kara desu ka?» De onde você vem?"
+    },
+    {
+      "id": "sakura-iujods",
+      "file": "sakura-iujods.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "けんじさんの店ですね。",
+      "pt": "«Kenji-san no mise desu ne.» É a loja do Kenji, né?"
+    },
+    {
+      "id": "sakura-1tkvy7e",
+      "file": "sakura-1tkvy7e.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃを買いましたね。",
+      "pt": "«Ocha o kaimashita ne.» Você comprou chá, né?"
+    },
+    {
+      "id": "sakura-18k3y4n",
+      "file": "sakura-18k3y4n.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、ちがいます。",
+      "pt": "«Iie, chigaimasu.» Não, está errado."
+    },
+    {
+      "id": "sakura-93s9ih",
+      "file": "sakura-93s9ih.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日本は、わたしの国です。",
+      "pt": "«Nihon wa, watashi no kuni desu.» O Japão é o meu país."
+    },
+    {
+      "id": "sakura-jz2x5u",
+      "file": "sakura-jz2x5u.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どちらから来ましたか？",
+      "pt": "«Dochira kara kimashita ka?» De onde você veio?"
+    },
+    {
+      "id": "sakura-1f691xn",
+      "file": "sakura-1f691xn.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、めいしです。名前と国です。",
+      "pt": "«Hai, meishi desu. Namae to kuni desu.» Sim, é um cartão. Nome e país."
+    },
+    {
+      "id": "sakura-2fqn8u",
+      "file": "sakura-2fqn8u.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！ようこそ！つぎは、ユウキさんです。",
+      "pt": "«Ii desu ne! Yōkoso! Tsugi wa, Yūki-san desu.» Que bom! Bem-vindo! O próximo é o Yūki."
+    },
+    {
+      "id": "yuki-12kbx9o",
+      "file": "yuki-12kbx9o.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！ユウキです。",
+      "pt": "«Konnichiwa! Yūki desu.» Olá! Sou o Yūki."
+    },
+    {
+      "id": "yuki-om2nml",
+      "file": "yuki-om2nml.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大阪から来ました。",
+      "pt": "«Ōsaka kara kimashita.» Vim de Osaka."
+    },
+    {
+      "id": "yuki-6omobe",
+      "file": "yuki-6omobe.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺は、きれいです。",
+      "pt": "«Otera wa, kirei desu.» O templo é bonito."
+    },
+    {
+      "id": "yuki-njdz3o",
+      "file": "yuki-njdz3o.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、ちがいます。大阪から来ました。",
+      "pt": "«Iie, chigaimasu. Ōsaka kara kimashita.» Não, está errado. Vim de Osaka."
+    },
+    {
+      "id": "yuki-1mvgjp",
+      "file": "yuki-1mvgjp.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、大阪に住んでいます。",
+      "pt": "«Hai, Ōsaka ni sunde imasu.» Sim, moro em Osaka."
+    },
+    {
+      "id": "yuki-uujms6",
+      "file": "yuki-uujms6.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！つぎは、駅です。",
+      "pt": "«Ii desu ne! Tsugi wa, eki desu.» Que bom! O próximo é a estação."
+    },
+    {
+      "id": "sota-pusm4o",
+      "file": "sota-pusm4o.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは。駅です。",
+      "pt": "«Konnichiwa. Eki desu.» Olá. Aqui é a estação."
+    },
+    {
+      "id": "sota-4mhvlq",
+      "file": "sota-4mhvlq.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大阪から、友だちが来ます。",
+      "pt": "«Ōsaka kara, tomodachi ga kimasu.» Um amigo vem de Osaka."
+    },
+    {
+      "id": "sota-15iws81",
+      "file": "sota-15iws81.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "まだ、いません。",
+      "pt": "«Mada, imasen.» Ainda não está aqui."
+    },
+    {
+      "id": "sota-uzup9o",
+      "file": "sota-uzup9o.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "改札は、どこですか？",
+      "pt": "«Kaisatsu wa, doko desu ka?» Onde fica a catraca?"
+    },
+    {
+      "id": "sota-1mjuw8m",
+      "file": "sota-1mjuw8m.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "祭りの準備、していますね。",
+      "pt": "«Matsuri no junbi, shite imasu ne.» Você está preparando o festival, né?"
+    },
+    {
+      "id": "sota-g3ypsq",
+      "file": "sota-g3ypsq.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、あります。改札は、あそこです。",
+      "pt": "«Iie, arimasu. Kaisatsu wa, asoko desu.» Não, tem sim. A catraca é ali."
+    },
+    {
+      "id": "sota-1cdv2we",
+      "file": "sota-1cdv2we.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、まだいません。",
+      "pt": "«Hai, mada imasen.» Sim, ainda não está."
+    },
+    {
+      "id": "sota-1e1s9x1",
+      "file": "sota-1e1s9x1.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！あそこです。よく、わかりましたね。",
+      "pt": "«Hai! Asoko desu. Yoku, wakarimashita ne.» Sim! É ali. Você entendeu bem."
+    },
+    {
+      "id": "sora-1j0uin0",
+      "file": "sora-1j0uin0.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！祭りの準備です。",
+      "pt": "«Konnichiwa! Matsuri no junbi desu.» Olá! É a preparação do festival."
+    },
+    {
+      "id": "sora-1i2zogc",
+      "file": "sora-1i2zogc.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "5月8日、3時です。",
+      "pt": "«Gogatsu yōka, sanji desu.» É dia 8 de maio, às 3."
+    },
+    {
+      "id": "sora-151bb3h",
+      "file": "sora-151bb3h.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だんごも、あります。",
+      "pt": "«Dango mo, arimasu.» Tem dango também."
+    },
+    {
+      "id": "sora-3ohtfk",
+      "file": "sora-3ohtfk.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "暑いですね。",
+      "pt": "«Atsui desu ne.» Está quente, né?"
+    },
+    {
+      "id": "sora-1l1nz04",
+      "file": "sora-1l1nz04.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんと、会いましょう。",
+      "pt": "«Daiki-san to, aimashō.» Vamos encontrar o Daiki."
+    },
+    {
+      "id": "sora-uh8fe3",
+      "file": "sora-uh8fe3.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "時間、決めましょう。",
+      "pt": "«Jikan, kimemashō.» Vamos marcar a hora."
+    },
+    {
+      "id": "sora-kxrej3",
+      "file": "sora-kxrej3.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "1時はどうですか？",
+      "pt": "«Ichiji wa dō desu ka?» Que tal 1 hora?"
+    },
+    {
+      "id": "sora-7c06ts",
+      "file": "sora-7c06ts.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ！お寺は、広いです。",
+      "pt": "«Ii desu yo! Otera wa, hiroi desu.» Pode sim! O templo é amplo."
+    },
+    {
+      "id": "sora-1h7zhfh",
+      "file": "sora-1h7zhfh.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！1時、お寺ですね。",
+      "pt": "«Hai! Ichiji, otera desu ne.» Sim! À 1 hora, no templo."
+    },
+    {
+      "id": "daiki-104s0rv",
+      "file": "daiki-104s0rv.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そらさんから、聞きました。",
+      "pt": "«Sora-san kara, kikimashita.» O Sora me contou."
+    },
+    {
+      "id": "daiki-yzheo7",
+      "file": "daiki-yzheo7.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "祭りですね。",
+      "pt": "«Matsuri desu ne.» É o festival, né?"
+    },
+    {
+      "id": "daiki-15dsjte",
+      "file": "daiki-15dsjte.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ユウキさんも、だんごが好きです。",
+      "pt": "«Yūki-san mo, dango ga suki desu.» O Yūki também gosta de dango."
+    },
+    {
+      "id": "daiki-yzkgjo",
+      "file": "daiki-yzkgjo.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大阪から来ましたね。",
+      "pt": "«Ōsaka kara kimashita ne.» Ele veio de Osaka, né?"
+    },
+    {
+      "id": "daiki-1k0jnjk",
+      "file": "daiki-1k0jnjk.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、ちがいます。おすすめは、だんごです。",
+      "pt": "«Iie, chigaimasu. Osusume wa, dango desu.» Não, está errado. A recomendação é o dango."
+    },
+    {
+      "id": "daiki-gshuy6",
+      "file": "daiki-gshuy6.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、お寺です。音楽とだんご。",
+      "pt": "«Hai, otera desu. Ongaku to dango.» Sim, no templo. Música e dango."
+    },
+    {
+      "id": "daiki-mslg35",
+      "file": "daiki-mslg35.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だんごですね！はい、どうぞ。",
+      "pt": "«Dango desu ne! Hai, dōzo.» Dango, certo! Aqui está."
+    },
+    {
+      "id": "kenji-v0wvem",
+      "file": "kenji-v0wvem.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！けんじです。",
+      "pt": "«Irasshaimase! Kenji desu.» Bem-vindo! Sou o Kenji."
+    },
+    {
+      "id": "kenji-1009r5v",
+      "file": "kenji-1009r5v.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "見て！営業中！",
+      "pt": "«Mite! Eigyōchū!» Veja! Está aberto!"
+    },
+    {
+      "id": "kenji-12ak6yw",
+      "file": "kenji-12ak6yw.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは、この店で働いています。",
+      "pt": "«Watashi wa, kono mise de hataraite imasu.» Eu trabalho nesta loja."
+    },
+    {
+      "id": "kenji-gu8zus",
+      "file": "kenji-gu8zus.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃも、あります。",
+      "pt": "«Ocha mo, arimasu.» Tem chá também."
+    },
+    {
+      "id": "kenji-9yt5qw",
+      "file": "kenji-9yt5qw.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうたさんから、聞きました。",
+      "pt": "«Sōta-san kara, kikimashita.» O Sota me contou."
+    },
+    {
+      "id": "kenji-85dv9u",
+      "file": "kenji-85dv9u.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "改札、わかりましたね。",
+      "pt": "«Kaisatsu, wakarimashita ne.» Você já sabe onde é a catraca, né?"
+    },
+    {
+      "id": "kenji-1l8j72v",
+      "file": "kenji-1l8j72v.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ。はるとさんは、こうぼうです。",
+      "pt": "«Iie. Haruto-san wa, kōbō desu.» Não. O Haruto é da oficina."
+    },
+    {
+      "id": "kenji-1c8mrtg",
+      "file": "kenji-1c8mrtg.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こうぼうで働いています。",
+      "pt": "«Kōbō de hataraite imasu.» Ele trabalha na oficina."
+    },
+    {
+      "id": "kenji-1g3yebt",
+      "file": "kenji-1g3yebt.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、営業中です！",
+      "pt": "«Hai, eigyōchū desu!» Sim, está aberto!"
+    },
+    {
+      "id": "kenji-58c1vk",
+      "file": "kenji-58c1vk.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！おちゃ、どうぞ。",
+      "pt": "«Hai! Ocha, dōzo.» Sim! O chá, aqui está."
+    },
+    {
       "id": "tanaka-me0yaz",
       "file": "tanaka-me0yaz.mp3",
       "voice": "tanaka",
@@ -50680,6 +51190,416 @@
       "lang": "ja",
       "de": "こんにちは！今度の休みは温泉ですね。",
       "pt": "Olá! Na próxima folga, fonte termal, hein."
+    },
+    {
+      "id": "sakura-1licks3",
+      "file": "sakura-1licks3.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！ようこそ、カフェへ！",
+      "pt": "Olá! Bem-vindo ao café!"
+    },
+    {
+      "id": "sakura-10riokm",
+      "file": "sakura-10riokm.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしのめいしです。見てください。",
+      "pt": "Este é o meu cartão de visita. Veja, por favor."
+    },
+    {
+      "id": "sakura-b23rme",
+      "file": "sakura-b23rme.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "名前はさくら、国は日本です。",
+      "pt": "O nome é Sakura; o país é o Japão."
+    },
+    {
+      "id": "sakura-jqy3ge",
+      "file": "sakura-jqy3ge.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃを買いましたね。祭りですね。",
+      "pt": "Você comprou chá, né? É para o festival, né?"
+    },
+    {
+      "id": "sakura-fxbxqg",
+      "file": "sakura-fxbxqg.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ。",
+      "pt": "Está errado."
+    },
+    {
+      "id": "sakura-1dloo63",
+      "file": "sakura-1dloo63.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日本は、わたしの国ですよ。",
+      "pt": "O Japão é o meu país, sabe."
+    },
+    {
+      "id": "sakura-tjk7v9",
+      "file": "sakura-tjk7v9.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、どちらから来ましたか？",
+      "pt": "E você, de onde veio?"
+    },
+    {
+      "id": "sakura-ubq4oy",
+      "file": "sakura-ubq4oy.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、めいしです。名前と国が書いてあります。",
+      "pt": "Sim, é um cartão. O nome e o país estão escritos."
+    },
+    {
+      "id": "sakura-1xdaxkk",
+      "file": "sakura-1xdaxkk.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！ようこそ！つぎは、たなかさんのところのユウキさんです。",
+      "pt": "Que bom! Bem-vindo! O próximo é o Yūki, da casa da Tanaka."
+    },
+    {
+      "id": "yuki-2sl8ti",
+      "file": "yuki-2sl8ti.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！ユウキです。たなかさんのところです。",
+      "pt": "Olá! Sou o Yūki; estou na casa da Tanaka."
+    },
+    {
+      "id": "yuki-f2mh7t",
+      "file": "yuki-f2mh7t.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大阪から来ました。たなかさんに、会いに来ました。",
+      "pt": "Vim de Osaka. Vim ver a Tanaka."
+    },
+    {
+      "id": "yuki-1dd5ceo",
+      "file": "yuki-1dd5ceo.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺は、きれいですね。だんごも、おいしいです。",
+      "pt": "O templo é bonito, né? O dango também é gostoso."
+    },
+    {
+      "id": "yuki-6zitt3",
+      "file": "yuki-6zitt3.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ。大阪から来ました。",
+      "pt": "Está errado. Vim de Osaka."
+    },
+    {
+      "id": "yuki-gg457s",
+      "file": "yuki-gg457s.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いまは、大阪に住んでいます。父と母は京都です。",
+      "pt": "Agora moro em Osaka. Meu pai e minha mãe estão em Kyoto."
+    },
+    {
+      "id": "yuki-eh67x8",
+      "file": "yuki-eh67x8.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！つぎは、駅のそうたさんです。",
+      "pt": "Que bom! O próximo é o Sota, da estação."
+    },
+    {
+      "id": "sota-u8t5x7",
+      "file": "sota-u8t5x7.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは。京都駅です。",
+      "pt": "Olá. Aqui é a estação de Kyoto."
+    },
+    {
+      "id": "sota-5w2522",
+      "file": "sota-5w2522.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大阪から、友だちが来ます。いま、待っています。",
+      "pt": "Um amigo vem de Osaka. Estou esperando agora."
+    },
+    {
+      "id": "sota-12e40au",
+      "file": "sota-12e40au.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "友だちは、まだいません。",
+      "pt": "O amigo ainda não está aqui."
+    },
+    {
+      "id": "sota-1ro92dy",
+      "file": "sota-1ro92dy.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "では、教えてください。改札は、どこですか？",
+      "pt": "Então, me diga: onde fica a catraca?"
+    },
+    {
+      "id": "sota-6x8p99",
+      "file": "sota-6x8p99.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ありますよ。改札は、あそこです。",
+      "pt": "Tem, sim. A catraca é ali."
+    },
+    {
+      "id": "sota-1spk325",
+      "file": "sota-1spk325.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、まだいません。待っています。",
+      "pt": "Sim, ainda não está. Estou esperando."
+    },
+    {
+      "id": "sora-17w8zb4",
+      "file": "sora-17w8zb4.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！祭りの準備をしています。",
+      "pt": "Olá! Estou preparando o festival."
+    },
+    {
+      "id": "sora-zh6hgv",
+      "file": "sora-zh6hgv.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "5月8日、3時です。お寺で、音楽とだんご。",
+      "pt": "É dia 8 de maio, às 3. No templo, música e dango."
+    },
+    {
+      "id": "sora-hh1pu2",
+      "file": "sora-hh1pu2.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんのだんごも、あります。",
+      "pt": "Tem o dango do Daiki também."
+    },
+    {
+      "id": "sora-p30hjd",
+      "file": "sora-p30hjd.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "暑いですね。だんごを、食べに行きます。",
+      "pt": "Está quente, né? Vou comer dango."
+    },
+    {
+      "id": "sora-15lkalr",
+      "file": "sora-15lkalr.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんと、会いましょう。何時がいいですか？",
+      "pt": "Vamos encontrar o Daiki. Que horas é bom?"
+    },
+    {
+      "id": "sora-12vfngj",
+      "file": "sora-12vfngj.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "時間を、決めましょう。",
+      "pt": "Vamos marcar a hora."
+    },
+    {
+      "id": "sora-azerdp",
+      "file": "sora-azerdp.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ！お寺は、広いですね。",
+      "pt": "Pode sim! O templo é amplo, né?"
+    },
+    {
+      "id": "sora-8x8d0e",
+      "file": "sora-8x8d0e.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！1時、お寺ですね。だいきさんに、伝えます。",
+      "pt": "Sim! À 1 hora, no templo. Vou avisar o Daiki."
+    },
+    {
+      "id": "daiki-t0o4ts",
+      "file": "daiki-t0o4ts.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そらさんから、祭りのこと、聞きました。",
+      "pt": "O Sora me contou do festival."
+    },
+    {
+      "id": "daiki-10uyokj",
+      "file": "daiki-10uyokj.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何にしますか？おすすめは、だんごです。",
+      "pt": "O que vai querer? A recomendação é o dango."
+    },
+    {
+      "id": "daiki-l83txn",
+      "file": "daiki-l83txn.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ユウキさんも、だんごが好きですね。",
+      "pt": "O Yūki também gosta de dango, né?"
+    },
+    {
+      "id": "daiki-drjgs1",
+      "file": "daiki-drjgs1.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ。おすすめは、だんごです。",
+      "pt": "Está errado. A recomendação é o dango."
+    },
+    {
+      "id": "daiki-csgoiw",
+      "file": "daiki-csgoiw.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、お寺です。音楽もだんごも、あります。",
+      "pt": "Sim, no templo. Tem música e dango."
+    },
+    {
+      "id": "daiki-1v58sce",
+      "file": "daiki-1v58sce.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だんごですね！はい、どうぞ。おいしいですよ。",
+      "pt": "Dango, certo! Aqui está. É gostoso."
+    },
+    {
+      "id": "kenji-1f60kxf",
+      "file": "kenji-1f60kxf.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いま、営業中です。",
+      "pt": "Agora está aberto."
+    },
+    {
+      "id": "kenji-8ceim8",
+      "file": "kenji-8ceim8.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは、コンビニで働いています。",
+      "pt": "Eu trabalho no konbini."
+    },
+    {
+      "id": "kenji-b27cfk",
+      "file": "kenji-b27cfk.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃも、ありますよ。",
+      "pt": "Tem chá também."
+    },
+    {
+      "id": "kenji-gwx63v",
+      "file": "kenji-gwx63v.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "駅のそうたさんから、聞きました。",
+      "pt": "O Sota da estação me contou."
+    },
+    {
+      "id": "kenji-1abtdgh",
+      "file": "kenji-1abtdgh.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ。はるとさんは、こうぼうです。",
+      "pt": "Está errado. O Haruto é da oficina."
+    },
+    {
+      "id": "kenji-1gsbq1z",
+      "file": "kenji-1gsbq1z.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！おちゃ、どうぞ。はるとさんの、こうぼうですね。",
+      "pt": "Sim! O chá, aqui está. A oficina do Haruto, né?"
     },
     {
       "id": "haruto-mpww8x",
@@ -54220,6 +55140,426 @@
       "lang": "ja",
       "de": "で、休みはどこへ？",
       "pt": "E na folga, aonde?"
+    },
+    {
+      "id": "sakura-1e6fpi7",
+      "file": "sakura-1e6fpi7.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！お寺のまえのカフェへ、ようこそ！",
+      "pt": "Olá! Bem-vindo ao café em frente ao templo!"
+    },
+    {
+      "id": "sakura-tetgwl",
+      "file": "sakura-tetgwl.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしのめいしです。名前と国が書いてあります。",
+      "pt": "Este é o meu cartão de visita. O nome e o país estão escritos."
+    },
+    {
+      "id": "sakura-rnlrwm",
+      "file": "sakura-rnlrwm.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "名前：さくら。国：日本。ようこそ、京都へ！",
+      "pt": "Nome: Sakura. País: Japão. Bem-vindo a Kyoto!"
+    },
+    {
+      "id": "sakura-unvdle",
+      "file": "sakura-unvdle.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ご出身は、どちらですか？",
+      "pt": "Qual é a sua origem?"
+    },
+    {
+      "id": "sakura-1exctqf",
+      "file": "sakura-1exctqf.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃを買いましたね。祭りの準備ですね。",
+      "pt": "Você comprou chá, né? É para a preparação do festival, né?"
+    },
+    {
+      "id": "sakura-1l9qywa",
+      "file": "sakura-1l9qywa.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "日本は、わたしの国ですよ。めいしを見てください。",
+      "pt": "O Japão é o meu país. Veja o cartão."
+    },
+    {
+      "id": "sakura-1o2mxh1",
+      "file": "sakura-1o2mxh1.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたはブラジルから来ましたね？もういちど、どうぞ。",
+      "pt": "Você veio do Brasil, certo? Mais uma vez, pode falar."
+    },
+    {
+      "id": "sakura-1n76spz",
+      "file": "sakura-1n76spz.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、めいしです。名前と国が書いてあります。ようこそ、京都へ！",
+      "pt": "Sim, é um cartão. O nome e o país estão escritos. Bem-vindo a Kyoto!"
+    },
+    {
+      "id": "sakura-10mbjbq",
+      "file": "sakura-10mbjbq.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ブラジル！いいですね。ようこそ！つぎは、ユウキさんです。大阪から来ましたよ。",
+      "pt": "Brasil! Que bom. Bem-vindo! O próximo é o Yūki; ele veio de Osaka."
+    },
+    {
+      "id": "yuki-fugb7t",
+      "file": "yuki-fugb7t.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！ユウキです。たなかさんの孫です。",
+      "pt": "Olá! Sou o Yūki, neto da Tanaka."
+    },
+    {
+      "id": "yuki-12hrr5a",
+      "file": "yuki-12hrr5a.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大阪から来ました。今日は休みで、たなかさんに会いに来ました。",
+      "pt": "Vim de Osaka. Hoje é folga; vim ver a Tanaka."
+    },
+    {
+      "id": "yuki-2y7q8r",
+      "file": "yuki-2y7q8r.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いま、大阪に住んでいます。京都には、よく来ます。",
+      "pt": "Agora moro em Osaka. Venho a Kyoto com frequência."
+    },
+    {
+      "id": "yuki-1989t20",
+      "file": "yuki-1989t20.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺は、きれいですね。たなかさんのだんごも、おいしいですよ。",
+      "pt": "O templo é bonito, né? O dango da Tanaka também é gostoso."
+    },
+    {
+      "id": "yuki-16kraa4",
+      "file": "yuki-16kraa4.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ。大阪から来ました。京都には、よく来ます。",
+      "pt": "Está errado. Vim de Osaka. Venho a Kyoto com frequência."
+    },
+    {
+      "id": "yuki-1ylyzhf",
+      "file": "yuki-1ylyzhf.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、父と母は京都です。わたしは大学の近く、大阪に住んでいます。",
+      "pt": "Não, meu pai e minha mãe moram em Kyoto. Eu moro em Osaka, perto da faculdade."
+    },
+    {
+      "id": "yuki-o47lmz",
+      "file": "yuki-o47lmz.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！ブラジルから京都へ、ですね。つぎは、駅のそうたさんです。",
+      "pt": "Que bom! Do Brasil para Kyoto, né? O próximo é o Sota, da estação."
+    },
+    {
+      "id": "sota-1k3te1e",
+      "file": "sota-1k3te1e.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは。京都駅は、今日もにぎやかです。",
+      "pt": "Olá. A estação de Kyoto está animada hoje também."
+    },
+    {
+      "id": "sota-rlyksf",
+      "file": "sota-rlyksf.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大阪から、友だちが来ます。改札で、待っています。",
+      "pt": "Um amigo vem de Osaka. Estou esperando na catraca."
+    },
+    {
+      "id": "sota-1yluj5u",
+      "file": "sota-1yluj5u.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "でも、友だちは、まだいません。",
+      "pt": "Mas o amigo ainda não está aqui."
+    },
+    {
+      "id": "sota-1h6fa42",
+      "file": "sota-1h6fa42.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "祭りの準備、していますね。駅も、にぎやかです。",
+      "pt": "Você está preparando o festival, né? A estação também fica animada."
+    },
+    {
+      "id": "sota-k6brj",
+      "file": "sota-k6brj.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ありますよ。改札は、あそこです。出口の前です。",
+      "pt": "Tem, sim. A catraca é ali. Fica antes da saída."
+    },
+    {
+      "id": "sota-cx4xtn",
+      "file": "sota-cx4xtn.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、まだいません。つぎの電車で、来ます。",
+      "pt": "Sim, ainda não está. Vem no próximo trem."
+    },
+    {
+      "id": "sota-5q4f82",
+      "file": "sota-5q4f82.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_kara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！あそこです。よく、わかりましたね。ようこそ、京都へ！",
+      "pt": "Sim! É ali. Você entendeu bem. Bem-vindo a Kyoto!"
+    },
+    {
+      "id": "sora-q8733y",
+      "file": "sora-q8733y.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！お寺の祭りの準備をしています。",
+      "pt": "Olá! Estou preparando o festival do templo."
+    },
+    {
+      "id": "sora-1kbxcsr",
+      "file": "sora-1kbxcsr.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "5月8日、午後3時からです。お寺の庭で、音楽とだんごがあります。",
+      "pt": "É dia 8 de maio, a partir das 3 da tarde. No jardim do templo tem música e dango."
+    },
+    {
+      "id": "sora-j9m9qk",
+      "file": "sora-j9m9qk.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんのだんごも、祭りにありますよ。",
+      "pt": "O dango do Daiki também vai estar no festival."
+    },
+    {
+      "id": "sora-1ygn4vw",
+      "file": "sora-1ygn4vw.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、暑いですね。祭りは、にぎやかです。",
+      "pt": "Hoje está quente, né? O festival é animado."
+    },
+    {
+      "id": "sora-16gl7z3",
+      "file": "sora-16gl7z3.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんと、会いましょう。何時がいいですか？どこがいいですか？",
+      "pt": "Vamos encontrar o Daiki. Que horas é bom? Onde é bom?"
+    },
+    {
+      "id": "sora-1x9jm91",
+      "file": "sora-1x9jm91.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんは、店です。時間を、決めましょう。",
+      "pt": "O Daiki está na barraca. Vamos marcar a hora."
+    },
+    {
+      "id": "sora-ma6j23",
+      "file": "sora-ma6j23.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "1時はどうですか？お寺で、会いましょう。",
+      "pt": "Que tal 1 hora? Vamos encontrar no templo."
+    },
+    {
+      "id": "sora-1uxcfv5",
+      "file": "sora-1uxcfv5.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ！お寺は、広くて、きれいです。",
+      "pt": "Pode sim! O templo é amplo e bonito."
+    },
+    {
+      "id": "sora-6eo620",
+      "file": "sora-6eo620.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！1時、お寺ですね。だいきさんに、伝えます。だんごも、お願いします。",
+      "pt": "Sim! À 1 hora, no templo. Vou avisar o Daiki. O dango também, por favor."
+    },
+    {
+      "id": "daiki-7g0m7h",
+      "file": "daiki-7g0m7h.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そらさんから、祭りのことを聞きました。",
+      "pt": "O Sora me contou sobre o festival."
+    },
+    {
+      "id": "daiki-1s3ut8b",
+      "file": "daiki-1s3ut8b.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の祭り、楽しみですね。",
+      "pt": "O festival do templo vai ser divertido, né?"
+    },
+    {
+      "id": "daiki-1b4zcwa",
+      "file": "daiki-1b4zcwa.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、お寺の庭です。音楽も、だんごも、ありますよ。",
+      "pt": "Sim, no jardim do templo. Tem música e dango também."
+    },
+    {
+      "id": "daiki-1ufqt7a",
+      "file": "daiki-1ufqt7a.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だんごですね！はい、どうぞ。おいしいですよ。祭り、楽しみですね。",
+      "pt": "Dango, certo! Aqui está. É gostoso. O festival vai ser divertido, né?"
+    },
+    {
+      "id": "kenji-4144di",
+      "file": "kenji-4144di.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "看板を見てください。いま、営業中です。",
+      "pt": "Veja a placa. Agora está aberto."
+    },
+    {
+      "id": "kenji-lldp8h",
+      "file": "kenji-lldp8h.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは、このコンビニで働いています。",
+      "pt": "Eu trabalho neste konbini."
+    },
+    {
+      "id": "kenji-14c6y1g",
+      "file": "kenji-14c6y1g.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃも、だんごも、ありますよ。",
+      "pt": "Tem chá e dango também."
+    },
+    {
+      "id": "kenji-32yjx4",
+      "file": "kenji-32yjx4.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こうぼうで働いています。わたしは、この店で働いています。",
+      "pt": "Ele trabalha na oficina. Eu trabalho nesta loja."
+    },
+    {
+      "id": "kenji-x0vv3c",
+      "file": "kenji-x0vv3c.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、営業中です！準備中じゃありません。",
+      "pt": "Sim, está aberto! Não está em preparação."
+    },
+    {
+      "id": "kenji-142vpkn",
+      "file": "kenji-142vpkn.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_matsuri",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！おちゃ、どうぞ。はるとさんの、こうぼうですね。祭り、楽しみですね。",
+      "pt": "Sim! O chá, aqui está. A oficina do Haruto, né? O festival vai ser divertido, né?"
     },
     {
       "id": "sayyid-1eshmdr",

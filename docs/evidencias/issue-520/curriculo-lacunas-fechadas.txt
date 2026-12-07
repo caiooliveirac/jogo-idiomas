@@ -1,0 +1,12 @@
+| `ja.can.perguntar-origem` Perguntar e responder nome e origem ao conhecer alguém | A1 | irodori-a1 · Lesson 3 · Can-do 3 | JLPT N5 聴解* | kyoto/sakura_kara, kyoto/yuki_kara | kyoto/sakura_kara, kyoto/yuki_kara | ouve e diz |
+| `ja.gram.kara-kimashita` [lugar] から来ました: dizer de onde veio | A1 | irodori-a1 · Lesson 3 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/sakura_kara, kyoto/yuki_kara | kyoto/sakura_kara, kyoto/yuki_kara | ouve e diz |
+| `ja.esc.kanji-a1-l03` Kanji: nome, país, eu | A1 | irodori-a1 · Lesson 3 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/aoi_perfil, kyoto/kyoto_l13_anuncio, kyoto/sakura_kara | kyoto/sakura_kara | ouve e diz |
+| `ja.can.perguntar-onde-objeto-esta` Perguntar e dizer onde um objeto está | A1 | irodori-a1 · Lesson 8 · Can-do 3 | JLPT N5 聴解* | kyoto/daiki_tennai, kyoto/haruto_oficina, kyoto/kazuo_casa +10 | kyoto/haruto_oficina, kyoto/sota_kara | ouve e diz |
+| `ja.gram.imasen` （pessoa は）いません / いないです | A1 | irodori-a1 · Lesson 8 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_sara, kyoto/haruto_oficina, kyoto/ren_oi +1 | kyoto/sota_kara | ouve e diz |
+| `ja.can.falar-do-trabalho` Falar do seu trabalho | A2 | irodori-a2-1 · Lesson 1 · Can-do 03 | — | kyoto/kenji_matsuri | kyoto/kenji_matsuri, kyoto/morador:haruto | ouve e diz |
+| `ja.gram.te-imasu-estado` V-ています ①: situação atual (trabalho, moradia) | A2 | irodori-a2-1 · Lesson 1 · gramática 3 | — | kyoto/aoi_hobby, kyoto/aoi_perfil, kyoto/fumiko_gostos +12 | kyoto/kenji_matsuri | ouve e diz |
+| `ja.can.comentar-o-tempo` Cumprimentar comentando o tempo | A2 | irodori-a2-1 · Lesson 4 · Can-do 11 | — | kyoto/sora_matsuri | kyoto/sora_matsuri | ouve e diz |
+| `ja.can.perguntar-lugares-recomendados` Perguntar por lugares recomendados | A2 | irodori-a2-1 · Lesson 5 · Can-do 15 | — | kyoto/daiki_matsuri | kyoto/daiki_matsuri | ouve e diz |
+| `ja.can.marcar-encontro` Combinar hora e lugar | A2 | irodori-a2-1 · Lesson 7 · Can-do 21 | — | kyoto/daiki_menu, kyoto/kazuo_casa, kyoto/kyoto_l14_cidade +4 | kyoto/sora_matsuri | ouve e diz |
+| `ja.gram.wa-dou-desu-ka` N はどうですか: sugerir | A2 | irodori-a2-1 · Lesson 7 · gramática 1 | — | kyoto/daiki_menu, kyoto/kazuo_casa, kyoto/kyoto_l14_cidade +4 | kyoto/sora_matsuri | ouve e diz |
+| `ja.gram.demo-ii-desu-ka` N でもいいですか: pode ser…? | A2 | irodori-a2-1 · Lesson 7 · gramática 2 | — | kyoto/sora_matsuri | kyoto/sora_matsuri | ouve e diz |

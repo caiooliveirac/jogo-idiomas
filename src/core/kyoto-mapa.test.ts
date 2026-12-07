@@ -130,7 +130,7 @@ describe('Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000)'
     expect(md.ambiente).toBe(3)
     expect(md.interiores).toBe(1)
     expect(md.npcs).toBeGreaterThanOrEqual(9)
-    expect(md.missoes).toBe(0)
+    expect(md.missoes).toBe(2) // #520: fios kara e matsuri no caderno (o mapa não mudou)
     expect(m.estilo).toBe('japao')
     expect(m.water).toEqual([])
   })
