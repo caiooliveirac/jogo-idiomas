@@ -77,7 +77,7 @@ describe('ruas no mapa: qualquer giro de câmera (issue #381)', () => {
 
   it('a faixa gira com a câmera e o nome fica legível em 16 ângulos (0..2π), no mapa grande e no mini', () => {
     const casos = [...freiburgMapa.ruas!.map(r => ({ m: freiburgMapa, r })), { m: mapaDiag, r: diagonal }]
-    expect(casos.map(c => c.r.nome)).toEqual(['Konviktstraße', 'Fischerau', 'Diagonal Teste'])
+    expect(casos.map(c => c.r.nome)).toEqual(['Konviktstraße', 'Fischerau', 'Salzstraße', 'Diagonal Teste'])
     for (const { m, r } of casos) {
       const g = newGame(freiburg, m, 'A1', { now: 1000 })
       // o jogador no meio da rua, para o mini (recortado em volta dele) ter a faixa à vista
