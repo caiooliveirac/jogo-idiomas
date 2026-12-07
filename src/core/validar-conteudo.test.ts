@@ -54,7 +54,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(fr!.figurantes).toBe(0) // Jonas e o passante ganharam fala na missão do crocodilo; a multidão (multidao-freiburg.ts) faz o papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(3) // Madame Roux + Henri e Joris (capítulo 5 do enredo)
+    expect(st!.npcsUteis).toBe(4) // Madame Roux + Henri e Joris (capítulo 5 do enredo) + (#453) Mathis, garçom da winstub
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
@@ -70,7 +70,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const xa = res.cities.find(c => c.cityId === 'xian')
     expect(xa).toBeDefined()
     expect(xa!.lang).toBe('zh')
-    expect(xa!.npcsUteis).toBe(8) // (#384) + Hé Jiě, Liú Shīfu, Ā Qiáng
+    expect(xa!.npcsUteis).toBe(10) // (#384) + Hé Jiě, Liú Shīfu, Ā Qiáng; (#437) + Fāng Lì, Sū Jìng
     expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
     expect(xa!.clipesTotais).toBeGreaterThan(0)
     const nomes = world.cities.xian!.map.boxes.flatMap(b => b.name ? [b.name] : [])

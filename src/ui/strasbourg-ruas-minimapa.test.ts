@@ -1,4 +1,4 @@
-// Strasbourg · Rue Mercière (#397) e Rue du Vieux-Marché-aux-Poissons (#432) no mapa: faixa desenhada, nome uma única vez no mapa grande (o rótulo antigo
+// Strasbourg · Rue Mercière (#397), Rue du Vieux-Marché-aux-Poissons (#432) e Rue des Moulins (#447) no mapa: faixa desenhada, nome uma única vez no mapa grande (o rótulo antigo
 // de labels não se repete) e legível em qualquer giro; minimapa circular sem texto da rua. Canvas 2D de mentira.
 import { describe, expect, it } from 'vitest'
 import { strasbourg } from '../content/strasbourg.ts'
@@ -33,9 +33,9 @@ const casa = (a: { x: number; y: number }[], b: { x: number; y: number }[]) =>
 const ruas = strasbourgMapa.ruas!
 const nomesRuas = ruas.map(r => r.nome)
 
-describe('Strasbourg · ruas nomeadas no mapa (Rue Mercière + Rue du Vieux-Marché-aux-Poissons)', () => {
-  it('mapa grande: as 2 faixas desenhadas e cada nome escrito exatamente 1 vez, legível em 16 giros', () => {
-    expect(nomesRuas).toEqual(['Rue Mercière', 'Rue du Vieux-Marché-aux-Poissons'])
+describe('Strasbourg · ruas nomeadas no mapa (Rue Mercière + Rue du Vieux-Marché-aux-Poissons + Rue des Moulins)', () => {
+  it('mapa grande: as 3 faixas desenhadas e cada nome escrito exatamente 1 vez, legível em 16 giros', () => {
+    expect(nomesRuas).toEqual(['Rue Mercière', 'Rue du Vieux-Marché-aux-Poissons', 'Rue des Moulins'])
     const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000 })
     for (let a = 0; a < Math.PI * 2 - 1e-9; a += Math.PI / 8) {
       const f = { x: Math.sin(a), z: -Math.cos(a) }
@@ -56,7 +56,7 @@ describe('Strasbourg · ruas nomeadas no mapa (Rue Mercière + Rue du Vieux-Marc
 
   it('minimapa circular: com o jogador em cada rua, a faixa dela é desenhada e nenhum nome de rua aparece', () => {
     const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000 })
-    for (const [rua, pos] of [[ruas[0], { x: 0, z: -4 }], [ruas[1], { x: 4, z: 8.5 }]] as const) {
+    for (const [rua, pos] of [[ruas[0], { x: 0, z: -4 }], [ruas[1], { x: 4, z: 8.5 }], [ruas[2], { x: -36, z: 12 }]] as const) {
       g.state.player = { ...pos }
       const f = { x: 0, z: -1 }
       const c = contexto()

@@ -7,7 +7,11 @@ import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { PONTS } from '../content/strasbourg-ponts.ts'
 import { GRAVURE } from '../content/strasbourg-gravure.ts'
-import { capituloAtual, choose, has, newGame, step, visibleChoices, walkTo, type Game } from './game.ts'
+import { FENETRES } from '../content/strasbourg-fenetres.ts'
+import { HORLOGE } from '../content/strasbourg-horloge.ts'
+import CAMILLE from '../content/descobertas/camille-orientacao-gare.json'
+import WEBER from '../content/encomendas/weber-alsacia.json'
+import { capituloAtual, choose, has, newGame, objectivePos, sayFree, step, visibleChoices, walkTo, type Game } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { fragmentosDoItem, textoComparavel, trechosDaCidade } from './curriculo.ts'
 import type { ItemCurriculo } from './curriculo.ts'
@@ -58,6 +62,14 @@ const FORMAS_FR: Record<string, { tipo: ItemCurriculo['tipo']; formas: string[] 
   'fr.can.preco': { tipo: 'can', formas: ['combien ça coûte', 'un euro vingt', 'ça fait combien'] },
   'fr.can.falar-do-trabalho': { tipo: 'can', formas: ['je vends des livres', 'je suis musicien', 'je suis charpentier', 'mon travail', 'mon métier'] },
   'fr.can.perguntar': { tipo: 'can', formas: ['qu’est-ce que', 'vous vendez quoi', 'vous connaissez', 'qui joue'] },
+  // Itens usados pelos fios `fenetres` e `horloge` (issue #427), espelhados de mission/260:fr.ts (fr-2026.12.1).
+  'fr.gram.adjetivos': { tipo: 'gram', formas: ['une vieille maison', 'un vieux livre', 'une musique joyeuse'] },
+  'fr.can.posse': { tipo: 'can', formas: ['c’est à moi', 'ce livre est à vous', 'ton cahier'] },
+  'fr.can.musica': { tipo: 'can', formas: ['une valse calme', 'une musique joyeuse', 'livre de musique', 'avec la musique'] },
+  'fr.can.horas': { tipo: 'can', formas: ['quelle heure est-il', 'il est huit heures'] },
+  'fr.can.rotina': { tipo: 'can', formas: ['chaque matin', 'chaque soir', 'je me lève'] },
+  'fr.can.marcar-encontro': { tipo: 'can', formas: ['samedi matin', 'samedi, devant', 'quand est-ce que', 'à quelle heure'] },
+  'fr.can.agradecer': { tipo: 'can', formas: ['merci pour la valse', 'merci pour la musique', 'merci beaucoup', 'bravo Théo', 'merci Théo', 'merci pour cette chanson'] },
 }
 const ITENS_FR = Object.entries(FORMAS_FR).map(([id, v]) => ({ id, tipo: v.tipo, formas: v.formas })) as ItemCurriculo[]
 const POR_ID = new Map(ITENS_FR.map(i => [i.id, i]))
@@ -208,5 +220,165 @@ describe.each(['A1', 'A2', 'B1'] as const)('save no meio do fio ponts (%s)', lev
     expect(g2.state.flags).toContain('ponts:theo')
     expect(g2.state.hero.items['partition-ponts']).toBe(1)
     expect(g2.state.hero.xp).toBeGreaterThan(xp)
+  })
+})
+
+// ── 6. Revisão adversarial #435 (t2 da #421): fios `fenetres` e `horloge` ──────────────────────────────
+const NOVOS_435 = ['placa_kammerzell', 'henri_fenetres', 'theo_fenetres', 'placa_horloge', 'roux_horloge', 'theo_horloge'] as const
+const PLACA_FEN = strasbourg.spots!.find(sp => sp.id === 'plaque-kammerzell')!
+const PLACA_HOR = strasbourg.spots!.find(sp => sp.id === 'plaque-horloge')!
+const BIS_435 = ['theo', 'theo:ouviu', 'theo:estilo-valsa', 'theo:bis-repetir', 'theo:bis-tocou-valsa', 'theo:bis-concluido']
+const CARTA_435 = ['pista:strassburg', 'henri:lettre', 'pista:henri', 'henri:c1', 'henri:rdv', 'henri:c2']
+const LETTRE_435 = ['pista:strassburg', 'henri:lettre', 'pista:henri', 'henri:c1']
+const correta = (no: string, n: Level) => strasbourg.dialog[n][no].choices.find(c => c.ok && !c.info)!
+
+describe('norte curricular dos 6 nós novos (régua de palavra inteira de mission/260)', () => {
+  it('todo id declarado existe em fr.ts e tem uma forma literal na cena (0 erros)', () => {
+    expect(NOVOS_435.flatMap(norteDoNo)).toEqual([])
+  })
+})
+
+describe('correções da revisão #435', () => {
+  it('horloge: o desfile é às midi et demi (depois do meio-dia); quem diz « à midi » chega CEDO, não tarde', () => {
+    // Regressão da falha: "trop tard" contradizia o fato da placa (desfile às 12h30 oficial, relógio solar atrasado).
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      const roux = HORLOGE[n].roux_horloge.lines.map(l => l.de).join(' ')
+      expect(roux, n).toMatch(/trop tôt/)
+      expect(roux, n).not.toMatch(/trop tard/)
+      expect(HORLOGE[n].placa_horloge.lines.map(l => l.de).join(' '), n).toMatch(/midi et demi/)
+    }
+  })
+  it('horloge: o fecho do Théo e os ecos falam em esperar, não em « enfin vu » (ele chegava cedo e esperava)', () => {
+    const b1 = correta('theo_horloge', 'B1').reply!.map(l => l.de).join(' ')
+    expect(b1).toMatch(/je n’attends pas trente minutes/)
+    expect(b1).not.toMatch(/je vais voir les apôtres/)
+    for (const n of ['A2', 'B1'] as const) {
+      const eco = strasbourg.dialog[n].roux_oi.lines.find(l => l.if === 'horloge:theo')!
+      expect(eco.de, n).toMatch(/sans attendre/)
+      expect(eco.de, n).not.toMatch(/enfin vu/)
+    }
+  })
+  it('horloge: a info da placa não manda olhar um relógio que está dentro da catedral (nem « de la tour »)', () => {
+    // Regressão da falha: a placa ao ar livre mandava "Regardez l’horloge"/"l’horloge de la tour", mas o relógio
+    // astronômico fica à l’intérieur (a própria placa diz). A hora passa a ser texto da placa; a forma do currículo fica.
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      const de = HORLOGE[n].placa_horloge.choices.find(c => c.info)!.reply!.map(l => l.de).join(' ')
+      expect(de, n).toMatch(/Sur la plaque/)
+      expect(de, n).toMatch(/il est huit heures/)
+      expect(de, n).not.toMatch(/Regardez l’horloge/)
+      expect(de, n).not.toMatch(/de la tour/)
+    }
+  })
+  it('fenetres: toda producao da placa responde quantas janelas (75 ou soixante-quinze), não só uma descrição', () => {
+    // Regressão da falha: "Une vieille maison avec des musiciens." não respondia à contagem pedida pela placa.
+    for (const n of ['A1', 'A2', 'B1'] as const) {
+      const prod = correta('placa_kammerzell', n).producoes ?? []
+      expect(prod.length, n).toBeGreaterThan(0)
+      for (const p of prod) expect(p, `${n}: "${p}"`).toMatch(/75|soixante-quinze/i)
+    }
+  })
+})
+
+/** Abre um nó novo com as flags mínimas, andando até o ponto (sem teleporte para dentro da cena). */
+function abrirNo(level: Level, no: string): Game {
+  const flags: Record<string, string[]> = {
+    placa_kammerzell: LETTRE_435,
+    henri_fenetres: [...CARTA_435, 'fenetres:placa'],
+    theo_fenetres: [...BIS_435, ...CARTA_435, 'fenetres:placa', 'fenetres:henri'],
+    placa_horloge: ['theo', 'theo:ouviu'],
+    roux_horloge: ['theo', 'theo:ouviu', 'horloge:placa'],
+    theo_horloge: [...BIS_435, 'horloge:placa', 'horloge:roux'],
+  }
+  const g = jogo(level, flags[no] ?? [])
+  const alvo = no === 'placa_kammerzell' ? PLACA_FEN.at : no === 'placa_horloge' ? PLACA_HOR.at
+    : no.startsWith('henri') ? HENRI.at : no.startsWith('roux') ? ROUX.at : ESTOJO.at
+  chegar(g, alvo, no.startsWith('placa') ? 0 : 1.2)
+  expect(g.state.node, `${level}/${no}`).toBe(no)
+  return g
+}
+
+describe.each(['A1', 'A2', 'B1'] as const)('sayFree aceita as producoes dos nós novos sem evidência falsa de escuta (%s)', level => {
+  for (const no of NOVOS_435) {
+    it(`${no}: cada producao casa com a escolha certa e não registra escuta`, () => {
+      const prod = correta(no, level).producoes ?? []
+      expect(prod.length).toBeGreaterThan(0)
+      for (const p of prod) {
+        const g = abrirNo(level, no)
+        const c = sayFree(g, p, 'fala')
+        expect(c, `${level}/${no}: producao "${p}"`).not.toBeNull()
+        expect(c!.ok).toBe(true)
+        expect(g.state.profile.fr.escuta.demonstrado).toBe(0)
+        expect(g.state.profile.fr.escuta.exposicao).toBe(0)
+        expect(g.state.evidence.filter(e => e.skill === 'escuta')).toEqual([])
+      }
+    })
+  }
+})
+
+describe.each(['A1', 'A2', 'B1'] as const)('convivência: os fios antigos passam na frente dos novos (%s)', level => {
+  it('Roux: dedicace > ponts > gravure > horloge; depois de todos, volta ao roux_oi sem reabrir nada', () => {
+    const g = jogo(level, ['theo:dedicatoria:roux', 'ponts:placa', 'gravure:placa', 'horloge:placa'])
+    expect(capituloAtual(g.state, ROUX)?.node).toBe('roux_dedicace')
+    g.state.flags.push('theo:roux:recu')
+    expect(capituloAtual(g.state, ROUX)?.node).toBe('roux_ponts')
+    g.state.flags.push('ponts:roux')
+    expect(capituloAtual(g.state, ROUX)?.node).toBe('roux_baguette')
+    g.state.flags.push('gravure:baguette')
+    expect(capituloAtual(g.state, ROUX)?.node).toBe('roux_horloge')
+    g.state.flags.push('horloge:roux')
+    expect(capituloAtual(g.state, ROUX)?.node).toBe('roux_oi')
+  })
+  it('estojo: surpresa do Théo > fenetres > horloge (os novos não sequestram a surpresa nem o pós-bis)', () => {
+    const base = [...BIS_435, 'fenetres:henri', 'horloge:roux']
+    const g1 = jogo(level, ['theo:roux:surprise', ...base])
+    chegar(g1, ESTOJO.at, 0); expect(g1.state.node).toBe('theo_surprise')
+    const g2 = jogo(level, base)
+    chegar(g2, ESTOJO.at, 0); expect(g2.state.node).toBe('theo_fenetres')
+    const g3 = jogo(level, [...BIS_435, 'horloge:roux'])
+    chegar(g3, ESTOJO.at, 0); expect(g3.state.node).toBe('theo_horloge')
+    const g4 = jogo(level, BIS_435)
+    chegar(g4, ESTOJO.at, 0); expect(g4.state.node).toBe('theo_pos_bis')
+  })
+  it('Henri: gravura > fenetres > ofício; com o recado por fazer, o fenetres vem primeiro e o recado continua de pé', () => {
+    const g = jogo(level, [...CARTA_435, 'gravure:baguette', 'fenetres:placa'])
+    expect(capituloAtual(g.state, HENRI)?.node).toBe('henri_gravure')
+    g.state.flags.push('gravure:henri')
+    expect(capituloAtual(g.state, HENRI)?.node).toBe('henri_fenetres')
+    g.state.flags.push('fenetres:henri')
+    expect(capituloAtual(g.state, HENRI)?.node).toBe('henri_metier')
+    g.state.flags.push('henri:apprenti')
+    expect(capituloAtual(g.state, HENRI)).toBeNull() // nada reabre depois de fechado
+    const recado = jogo(level, [...LETTRE_435, 'fenetres:placa'])
+    expect(capituloAtual(recado.state, HENRI)?.node).toBe('henri_fenetres')
+    recado.state.flags.push('fenetres:henri')
+    expect(capituloAtual(recado.state, HENRI)?.node).toBe('henri_c2')
+  })
+  it('objectivePos: com o bis em curso (theo:ouviu), o objetivo segue o estojo, não as placas novas', () => {
+    expect(objectivePos(jogo(level, ['roux', 'theo:ouviu']))).toEqual(ESTOJO.at)
+    expect(objectivePos(jogo(level, ['roux']))).toEqual(ESTOJO.at)
+    expect(objectivePos(jogo(level, ['roux', 'theo:bis-concluido']))).toEqual(strasbourgMapa.stations![0].at)
+  })
+})
+
+describe('distância das placas novas a tudo o que já existe (> 4 m, sem ponto copiado à mão)', () => {
+  const alvos = (id: string) => [
+    ...strasbourg.npcs.map(n => n.at),
+    ...strasbourg.spots!.filter(sp => sp.id !== id).map(sp => sp.at),
+    ...strasbourgMapa.stations!.map(s => s.at),
+    strasbourgMapa.anchors.start,
+    ...strasbourgMapa.labels!.map(l => l.at),
+    ...strasbourgMapa.interiors!.map(i => i.portal.at),
+    (WEBER.counterPoint as { at: { x: number; z: number } }).at,
+    (CAMILLE.sourcePoint as { at: { x: number; z: number } }).at,
+    ...(CAMILLE.targets as Array<{ at: { x: number; z: number } }>).map(t => t.at),
+  ]
+  for (const [nome, placa] of [['plaque-kammerzell', PLACA_FEN], ['plaque-horloge', PLACA_HOR]] as const) {
+    it(`${nome}: chão livre e > 4 m de cada marco/NPC/spot/portal/descoberta`, () => {
+      expect(isBlocked(strasbourgMapa, placa.at)).toBe(false)
+      for (const p of alvos(nome)) expect(dist(placa.at, p), JSON.stringify(p)).toBeGreaterThan(4)
+    })
+  }
+  it('as duas placas novas ficam a > 4 m uma da outra', () => {
+    expect(dist(PLACA_FEN.at, PLACA_HOR.at)).toBeGreaterThan(4)
   })
 })
