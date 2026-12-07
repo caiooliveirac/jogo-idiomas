@@ -23,6 +23,11 @@ if ! (git clone -q --filter=blob:none "$REPO" "$TMP/src" && cd "$TMP/src" && git
 fi
 printf '%s' "$SHA" > "$TMP/src/dist/healthz"
 tar -czf /var/www/jogo/releases/incoming.tgz -C "$TMP/src/dist" .
-cp "$TMP/src/deploy/activate.sh" "$TMP/src/deploy/rollback.sh" /var/www/jogo/
+cp "$TMP/src/deploy/activate.sh" "$TMP/src/deploy/rollback.sh" "$TMP/src/deploy/conversa-ativar.sh" /var/www/jogo/
 bash /var/www/jogo/activate.sh "$SHA"
 log "no ar"
+# Servidor da conversa livre (07/12): falhar aqui não derruba o site; o jogo cai no motor local.
+bash /var/www/jogo/conversa-ativar.sh "$SHA" "$TMP/src/dist-server" || log "conversa: falhou (site no ar)"
+# O próprio publicador se atualiza por último (mv = inode novo; o bash em execução não é afetado).
+cp "$TMP/src/deploy/auto-publicar.sh" /var/www/jogo/auto-publicar.sh.novo && chmod +x /var/www/jogo/auto-publicar.sh.novo \
+  && mv -f /var/www/jogo/auto-publicar.sh.novo /var/www/jogo/auto-publicar.sh

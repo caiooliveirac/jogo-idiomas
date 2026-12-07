@@ -1,6 +1,6 @@
 // Serviço da conversa livre: `node /var/www/jogo/conversa/conversa.mjs` (systemd jogo-conversa, 127.0.0.1:4181).
 // Configuração por env (ver deploy/jogo-conversa.service): chave em /etc/jogo-idiomas/conversa.env.
-import { appendFileSync, mkdirSync } from 'node:fs'
+import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { MUNDO } from '../src/content/conversa/index.ts'
@@ -18,8 +18,16 @@ const modelo = env.CONVERSA_MODELO ?? 'claude-haiku-5-5'
 const raciocinio = env.CONVERSA_RACIOCINIO === 'on'
 const teto = Number(env.CONVERSA_TETO_USD_DIA ?? '3')
 const precos = { ...PRECO_HAIKU_55, ...(env.CONVERSA_PRECOS ? JSON.parse(env.CONVERSA_PRECOS) : {}) }
-const gasto = { dia: '', usd: 0 }
 const hoje = () => new Date().toISOString().slice(0, 10)
+/** Gasto do dia lido do log: reiniciar o serviço (deploy) não zera o teto. */
+function gastoNoLog(dia: string): number {
+  try {
+    return readFileSync(join(LOG, `${dia}.jsonl`), 'utf8').split('\n').reduce((s, l) => {
+      try { return s + (Number(JSON.parse(l).custoUsd) || 0) } catch { return s }
+    }, 0)
+  } catch { return 0 }
+}
+const gasto = { dia: hoje(), usd: gastoNoLog(hoje()) }
 
 const registrar = (linha: Record<string, unknown>) => {
   try { appendFileSync(join(LOG, `${hoje()}.jsonl`), JSON.stringify({ t: Date.now(), ...linha }) + '\n') } catch { /* log não derruba */ }
