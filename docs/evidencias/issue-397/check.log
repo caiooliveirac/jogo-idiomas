@@ -10,13 +10,13 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
 
 não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
 
- Test Files  94 passed (94)
-      Tests  1077 passed (1077)
-   Start at  05:12:39
-   Duration  122.49s (tests 87%, import 12%)
+ Test Files  100 passed (100)
+      Tests  1209 passed (1209)
+   Start at  05:28:07
+   Duration  131.10s (tests 85%, import 13%, transform 2%)
 
-    Isolate  94 workers spawned · ~118ms startup each (spawn + environment, per file)
-             at least ~10.99s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  100 workers spawned · ~127ms startup each (spawn + environment, per file)
+             at least ~12.54s faster with isolate: false — reuses workers across files instead of one per file
 
 OK  CLAUDE.md: 1023 B / 1024 B
 OK  docs/constituicao.md: 6024 B / 6144 B
@@ -103,11 +103,11 @@ peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
 === VALIDAÇÃO DE ENTREGA: PASS ===
 Cidades validadas: 4 · Quests: 1 · Desafios: 5
   [PASS] freiburg (de) — densidade: 17 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 10 locais nomeados / 10 placas (meta 6–8) · áudio: 1/2086 MP3 (0%), 100498 chars pendentes
-  [PASS] strasbourg (fr) — densidade: 3 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 5 placas (meta 6–8) · áudio: 0/377 MP3 (0%), 21597 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 3 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 5 placas (meta 6–8) · áudio: 0/508 MP3 (0%), 29973 chars pendentes
   [PASS] kyoto (ja) — densidade: 9 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 4 placas (meta 6–8) · áudio: 0/399 MP3 (0%), 7193 chars pendentes
   [PASS] xian (zh) — densidade: 5 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 8 locais nomeados / 18 placas (meta 6–8) · áudio: 0/145 MP3 (0%), 2422 chars pendentes
-Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/2091 marcados com bytes · total mundo: 1/3007 MP3, 131710 chars pendentes
-Custos / fronteira: 0 referências a APIs pagas em src/ (253 arquivos)
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/2091 marcados com bytes · total mundo: 1/3138 MP3, 140086 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (263 arquivos)
 Constituição: 47 links relativos verificados (0 quebrados)
 
 Checklist de prova no jogo (regras não automatizáveis estaticamente):
@@ -190,3 +190,4 @@ OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
 OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
 OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
 OK    percursoCompleto (390×844) 1.0000 [1, 1]
+check exit=0
