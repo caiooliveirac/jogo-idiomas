@@ -68,7 +68,7 @@ describe('missão fournee (esqueleto do gerador)', () => {
     }
   })
   it('o morador abre o nó (Mathis, sem NPC novo)', () => {
-    expect(strasbourg.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'mathis'])
+    expect(strasbourg.npcs.map(n => n.id).slice(0, 4)).toEqual(['roux', 'henri', 'joris', 'mathis'])
     expect([MATHIS.node, ...(MATHIS.capitulos ?? []).map(c => c.node)]).toContain('mathis_fournee')
     expect([ROUX.node, ...(ROUX.capitulos ?? []).map(c => c.node)]).toContain('roux_fournee')
   })
@@ -330,7 +330,8 @@ describe('fio fournee: mapa, caderno e meta', () => {
     expect(strasbourg.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['dedicace', 'metier', 'lettre', 'ponts', 'gravure', 'fenetres', 'horloge']))
     expect(strasbourg.fios!.length).toBe(8)
     expect(medir(strasbourgMapa, strasbourg).missoes).toBe(8)
-    expect(strasbourg.npcs.length).toBe(4)
+    // #505: ≥ 4 moradores (os 4 primeiros intactos; o lote de 3 novos tem teste próprio).
+    expect(strasbourg.npcs.length).toBeGreaterThanOrEqual(4)
     expect(strasbourg.memoria).toContain('fournee:')
     expect(rpg.items.find(i => i.id === 'tarte-fournee')?.kind).toBe('comida')
   })

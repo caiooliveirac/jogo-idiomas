@@ -1156,6 +1156,97 @@ export const elenco = {
       intervaloCumprimento: 35,
     },
   },
+  // Strasbourg (#505): mais três moradores com corpos do acervo já rigados e conferidos (zero .glb novo), distintos
+  // entre si e dos quatro anteriores (fig_senhora, base_old, joris, fig_trabalhador). 2 mulheres + 1 homem equilibram
+  // o elenco da cidade. Mesmos clipes dos papéis que já usam esses corpos (hejie/keller, fangli/player_f, daiki/fig_estudante).
+  odile: {
+    // Odile, farmacêutica da rua leste: atrás do balcão, pega caixas na prateleira, cobra, explica com calma
+    modelo: 'keller',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Walking_Woman'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [3, 5], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 4], peso: 2 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+      ],
+      conversa: ['ouvir', 'concordar', 'falar', 'ouvir'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 3.5,
+      intervaloCumprimento: 40,
+    },
+  },
+  colette: {
+    // Colette, feirante de frutas da Rue des Moulins: arruma as maçãs na banca, cobra, olha quem passa, acena
+    modelo: 'player_f',
+    altura: 1.64,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+      ombros: ['Shrug'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 4 },
+        { gesto: 'cobrar', dur: [3, 5], peso: 2 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'ombros'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
+  etienne: {
+    // Étienne, estudante à beira do Ill: celular na mão, olha quem chega da descida do cais, fala com as mãos
+    modelo: 'fig_estudante',
+    jeito: 'ereto',
+    altura: 1.74,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      telefone: ['Phone_Call_Gesture'],
+      pegar: ['Collect_Object'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [3, 6], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'telefone', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
 } satisfies Record<string, Papel>
 
 /**
