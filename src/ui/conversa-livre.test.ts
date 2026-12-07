@@ -50,7 +50,7 @@ describe('conversa livre: 🎤 e "Perguntar sobre a cidade" (#612)', () => {
       expect(html).toContain(`placeholder="${placeholderDe(lang)}"`)
       expect(html).toContain('class="cl-mic alvo-toque" data-voz-mic aria-pressed="false"')
       expect(html).toContain('/<span lang="pt">PT</span>')
-      expect(html).toContain('<button type="submit" aria-label="enviar">➤</button>')
+      expect(html).toContain('<button type="submit" class="alvo-toque" aria-label="enviar">➤</button>')
     }
     expect(renderClFormHtml('arz')).toContain('lang="arz" dir="rtl"')
     const sem = renderClFormHtml('de', { suportado: false, idioma: 'alvo' })
@@ -62,7 +62,7 @@ describe('conversa livre: 🎤 e "Perguntar sobre a cidade" (#612)', () => {
     const html = renderPerguntarCidadeHtml({ npcId: 'k', npcName: '<b>x</b>', npcTone: 'calma', npcLimits: 'chá', lang: 'ja', level: 'A1', suggestions: [] }, true)
     expect(html).toContain('<details class="cl-perguntar" open>')
     expect(html).toContain('&lt;b&gt;x&lt;/b&gt;')
-    expect(html).toContain('<b>Sabe</b> chá')
+    expect(html).toContain('<b>Limites</b> chá')
     expect(html).toContain('class="npc-ask-mic alvo-toque"')
   })
 })

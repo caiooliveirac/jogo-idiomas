@@ -215,14 +215,9 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
     if (mc.tipo === 'estacao') {
       ctx.fillStyle = TINTA; ctx.font = `${Math.round(12 * k)}px system-ui, sans-serif`; ctx.textAlign = 'center'
       ctx.fillText('🚉', q.x, q.y + 4 * k)
-    } else if (mc.tipo === 'objetivo' || mc.tipo === 'destaque') {
-      ctx.strokeStyle = mc.cor; ctx.lineWidth = (mc.tipo === 'destaque' ? 3 : 2.4) * k
-      ctx.beginPath(); ctx.arc(q.x, q.y, (mc.tipo === 'destaque' ? 8.5 : 7) * k * pulso, 0, Math.PI * 2); ctx.stroke()
-      if (mc.tipo === 'destaque' && !mini && mc.nome) {
-        ctx.font = `600 ${Math.round(11 * k)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3 * k
-        ctx.strokeStyle = 'rgba(251,245,234,.9)'; ctx.strokeText(mc.nome, q.x, q.y - 12 * k)
-        ctx.fillStyle = TINTA; ctx.fillText(mc.nome, q.x, q.y - 12 * k)
-      }
+    } else if (mc.tipo === 'objetivo') {
+      ctx.strokeStyle = mc.cor; ctx.lineWidth = 2.4 * k
+      ctx.beginPath(); ctx.arc(q.x, q.y, 7 * k * pulso, 0, Math.PI * 2); ctx.stroke()
     } else if (mc.tipo === 'novo') {
       bola(q.x, q.y, r * 1.15, '#fbf5ea', TINTA)
       ctx.fillStyle = TINTA; ctx.font = `bold ${Math.round(9 * k)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
@@ -237,9 +232,10 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
       }
     }
   }
-  const ordem: Marca['tipo'][] = ['estacao', 'morador', 'novo', 'aberto', 'objetivo', 'destaque']
+  const ordem: Marca['tipo'][] = ['estacao', 'morador', 'novo', 'aberto', 'objetivo']
   const marcas = marcasDoMapa(g, extra.onde)
   for (const tipo of ordem) for (const mc of marcas) if (mc.tipo === tipo) desenharMarca(mc)
+  // Destaque do Guia (do extra ou de state.guideHighlight via marcasDoMapa): desenhado uma única vez com anel duplo.
   const dq = destaqueDoMapa(extra, marcas)
   if (dq) {
     const q = lugar(dq.at)
