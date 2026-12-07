@@ -24,4 +24,11 @@ describe('missão minen', () => {
     expect(m).toBeDefined()
     expect([m!.node, ...(m!.capitulos ?? []).map(c => c.node)]).toContain('hasan_minen')
   })
+  it('grava hasan:minen e o ʿAmm Sayyid lembra disso na ahwa (consequência entre os dois moradores)', () => {
+    for (const n of LEVELS) {
+      expect(MINEN[n].hasan_minen_abuya.choices.find(c => c.ok)!.set).toContain('hasan:minen')
+      expect(cairo.dialog[n].sayyid_ahwa_shai.lines.some(l => l.if === 'hasan:minen')).toBe(true)
+    }
+    expect(cairo.memoria).toContain('hasan:')
+  })
 })

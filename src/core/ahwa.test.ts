@@ -24,4 +24,13 @@ describe('missão ahwa', () => {
     expect(m).toBeDefined()
     expect([m!.node, ...(m!.capitulos ?? []).map(c => c.node)]).toContain('sayyid_ahwa')
   })
+  it('fecha o dia na ahwa: grava sayyid:ahwa, dá o شاي e termina (effect fim) nos três níveis', () => {
+    for (const n of LEVELS) {
+      const fim = AHWA[n].sayyid_ahwa_shai.choices.find(c => c.ok)!
+      expect(fim.set).toContain('sayyid:ahwa')
+      expect(fim.effect).toBe('fim')
+      expect(fim.reward?.item).toBe('shai')
+    }
+    expect(cairo.memoria).toContain('sayyid:')
+  })
 })

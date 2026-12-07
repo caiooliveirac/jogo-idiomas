@@ -27,7 +27,7 @@ export const cairo: CityContent = {
     { id: 'sayyid', curriculo: ['arz.can.pedir-comida', 'arz.can.perguntar-preco', 'arz.can.oferecer-e-aceitar'], who: 'sayyid', at: { x: -3.4, z: 7.4 }, node: 'sayyid_ahwa', done: 'sayyid:ahwa', color: '#5a4a3a', apron: '#efe6d6', modelo: 'fig_trabalhador' },
   ],
   speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan' },
-  memoria: ['hasan:', 'sayyid:', ],
+  memoria: ['hasan:', 'sayyid:'],
   dialog: {
     A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1 }, 'A1'),
     A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2 }, 'A2'),
