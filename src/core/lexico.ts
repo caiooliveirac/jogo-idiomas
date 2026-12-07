@@ -39,8 +39,8 @@ export const PORQUE: Record<Regra, string> = {
   'sem-fala-propria': 'nenhuma resposta certa tem `producoes`: dê variantes para o jogador dizer com as próprias palavras (recuperação e produção)',
 }
 
-export const palavras = (texto: string): string[] =>
-  semEspaco(texto) ? segmentar(texto) : (texto.normalize('NFC').match(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu) ?? []).map(p => p.toLocaleLowerCase())
+export const palavras = (texto: string, lang?: string): string[] =>
+  semEspaco(texto) ? segmentar(texto, lang) : (texto.normalize('NFC').match(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu) ?? []).map(p => p.toLocaleLowerCase())
 
 /** Posto do lema de uma forma; a lista de frequência grafa ß como ss. */
 export const postoDe = (freq: Freq, forma: string): number | undefined => freq.get(forma) ?? freq.get(forma.replace(/ß/g, 'ss'))
@@ -90,7 +90,7 @@ export function resumo(c: CityContent, nivel: Level, freq: Freq, nomes: string[]
   let total = 0, dentro = 0, falas = 0
   for (const cena of cs) for (const l of cena.falas) {
     falas++
-    const { comuns, raras } = separar(l.de, nivel, freq, alvos.map(a => a.re), proprio)
+    const { comuns, raras } = separar(l.de, nivel, freq, alvos.map(a => a.re), proprio, c.lang)
     total += comuns + raras.length; dentro += comuns
   }
   return {
@@ -107,15 +107,15 @@ export function resumo(c: CityContent, nivel: Level, freq: Freq, nomes: string[]
 }
 
 const nomesDe = (c: CityContent, nomes: string[]) =>
-  new Set([...nomes, c.name, ...Object.values(c.speakers).filter((s): s is string => !!s)].flatMap(palavras))
+  new Set([...nomes, c.name, ...Object.values(c.speakers).filter((s): s is string => !!s)].flatMap(t => palavras(t, c.lang)))
 
 /** Conta palavras comuns e devolve as raras (fora da faixa do nível, do `lexicon` e dos nomes próprios). */
-function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], proprio: Set<string>) {
+function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], proprio: Set<string>, lang?: string) {
   let resto = texto, glosadas = 0
   for (const re of alvos) { re.lastIndex = 0; resto = resto.replace(re, () => { glosadas++; return ' ' }) }
   const raras: string[] = []
   let comuns = glosadas
-  for (const p of palavras(resto)) {
+  for (const p of palavras(resto, lang)) {
     const posto = postoDe(freq, p)
     // Japonês: o Intl.Segmenter corta flexões (ありま|せん, してい|ます) onde a lista de frequência não corta;
     // pedaço só de hiragana com até 3 letras é gramática, não palavra nova.
@@ -143,9 +143,9 @@ export function regua(cidades: CityContent[], freqs: Record<string, Freq>, base:
         }
         const raras = new Set<string>()
         for (const l of cena.falas) {
-          const n = palavras(l.de).length
+          const n = palavras(l.de, c.lang).length
           if (n > TETO[nivel].palavrasPorFala) add('fala-longa', `${n} palavras (teto ${TETO[nivel].palavrasPorFala}): "${l.de}"`)
-          for (const r of separar(l.de, nivel, freq, alvos.map(a => a.re), proprio).raras) raras.add(r)
+          for (const r of separar(l.de, nivel, freq, alvos.map(a => a.re), proprio, c.lang).raras) raras.add(r)
         }
         if (raras.size) add('rara-sem-glosa', [...raras].join(', '))
         const daqui = alvos.filter(a => usa(cena, a.re))
@@ -227,7 +227,7 @@ export function mapa(c: CityContent, nivel: Level, freq: Freq): PalavraMapa[] {
   const voltam = new Set(revEscritas(c).map(f => vocabKey(c.lang, f.slice(REV.length))))
   return alvoRe(c).map(({ w, re }): PalavraMapa => {
     const falas = todas.flatMap(cena => cena.falas.filter(l => tem(re, l.de)))
-    const principal = palavras(w.de.split('/')[0].replace(ARTIGO, ''))
+    const principal = palavras(w.de.split('/')[0].replace(ARTIGO, ''), c.lang)
     return {
       palavra: w.de, pt: w.pt,
       posto: principal.length === 1 ? postoDe(freq, principal[0]) : undefined,
@@ -258,7 +258,7 @@ export interface Lacunas {
 export function lacunas(c: CityContent, nivel: Level, freq: Freq, lemas: Lemas, n = 300): Lacunas {
   const postos = new Set<number>(), soltas = new Set<string>()
   const textos = [...cenas(c, nivel), avisos(c, nivel)].flatMap(cena => [...cena.falas.map(l => l.de), ...cena.ditas])
-  for (const t of textos) for (const p of palavras(t)) { const r = postoDe(freq, p); if (r) postos.add(r); else soltas.add(p) }
+  for (const t of textos) for (const p of palavras(t, c.lang)) { const r = postoDe(freq, p); if (r) postos.add(r); else soltas.add(p) }
   const faltam: string[] = []
   let presentes = 0
   for (let i = 0; i < Math.min(n, lemas.lema.length); i++) {

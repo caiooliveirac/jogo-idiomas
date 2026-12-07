@@ -307,7 +307,7 @@ export interface RecordEvidenceMeta {
 
 function nomeIdioma(lang: string): string {
   const l = lang.trim().toLowerCase()
-  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l
+  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'zh' ? 'mandarim' : l
 }
 
 /**
@@ -763,7 +763,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? matchChoice(text, cs)
+  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? matchChoice(text, cs, g.city.lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -788,16 +788,16 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
 const answerKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
 const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
-const toks = (t: string) => semEspaco(t)
-  ? segmentar(t.replace(/[、。！？!?]/g, ' ')).filter(w => !/^[はをがにでのもねよかへとさん]$/.test(w)) // partículas = STOP do japonês
+const toks = (t: string, lang?: string) => semEspaco(t)
+  ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !/^[はをがにでのもねよかへとさん的了吗呢吧啊呀哦]$/.test(w)) // partículas = STOP de japonês e mandarim
   : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
-export function matchChoice(text: string, choices: Choice[]): Choice | null {
-  const said = new Set(toks(text))
+export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
+  const said = new Set(toks(text, lang))
   if (!said.size) return null
   let best: Choice | null = null, score = 0
   for (const c of choices) {
-    const ct = toks(c.de)
+    const ct = toks(c.de, lang)
     if (!ct.length) continue
     const hit = ct.filter(w => said.has(w) || [...said].some(x => x.length > 3 && (x.startsWith(w.slice(0, 4)) || w.startsWith(x.slice(0, 4))))).length
     const sc = hit / Math.max(ct.length, Math.min(said.size, 4))
