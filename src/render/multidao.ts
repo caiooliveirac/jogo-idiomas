@@ -1,14 +1,17 @@
 // Multidão na cena: figurantes a pé (src/core/multidao.ts), ciclistas na volta da praça e pombos na fonte.
-// Leve para celular: modelos de 0,5–0,9 MB carregados depois da cena, clipes transferidos uma vez por
-// modelo, e só anima quem está perto do jogador; longe, some.
+// Leve para celular: modelos de 0,5–1 MB carregados depois da cena, clipes transferidos uma vez por
+// modelo, e só anima quem está perto do jogador; longe, some. #592: cada figurante tem modelo, paleta,
+// silhueta, postura, ritmo e fase próprios (core › Aparencia); a fase de entrada vem do relógio do
+// mundo (ms), as paradas alternam atividades do lugar e olham para a barraca/marco, e os materiais
+// clonados pela tintura são descartados na troca de hora.
 import * as THREE from 'three'
 import { ator, type Ator } from './modelo.ts'
-import { animador, type Animar } from './animador.ts'
+import { animador, perfilFigurante, type Animar } from './animador.ts'
 import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { multidao, ondeEsta, reagir, type ConteudoMultidao, type Figurante, type Heroi } from '../core/multidao.ts'
 import { novoPedal, passoPedal, rumoAte, type EstadoPedal } from '../core/pedal.ts'
-import { sementeDe, type Gesto } from '../core/comportamento.ts'
+import { comportamento, sementeDe, type Comportamento, type Gesto } from '../core/comportamento.ts'
 import { corposFigurantes } from '../content/elenco.ts'
 import { isBlocked, type MapData } from '../core/map.ts'
 import type { Vec } from '../core/types.ts'
@@ -25,46 +28,111 @@ interface Vivo {
   aceno: number
   desvio: Vec
   vida?: Vivacidade | null
+  /** comportamento próprio: alterna atividades na parada e jeitos de andar (#592) */
+  mente: Comportamento | null
+  /** materiais clonados pela tintura: descartados na troca de hora (GPU do celular) */
+  mats: THREE.Material[]
 }
 
-const tingir = (o: THREE.Object3D, matiz: number) => {
-  // roupa de outra cor sem modelo novo: puxa o tom do material para quente/frio e claro/escuro
-  const k = new THREE.Color().setHSL(matiz, 0.25, 0.5 + (matiz - 0.5) * 0.25)
+/**
+ * Paletas de roupa curadas (#592): cores distinguíveis entre si, com contraste sobre o chão claro
+ * da praça. `roupa` tinge o tronco/braços e `calca` pernas/calçado, por altura no shader — o rosto
+ * e a textura pintada ficam intactos (a tintura multiplica, preservando o sombreado da textura).
+ */
+export const paletas: { roupa: string; calca: string }[] = [
+  { roupa: '#a63d40', calca: '#3d405b' }, // tijolo + azul-escuro
+  { roupa: '#3d5a80', calca: '#293241' }, // azul-aço + grafite
+  { roupa: '#588157', calca: '#3a5a40' }, // verde-folha + verde-escuro
+  { roupa: '#bc6c25', calca: '#606c38' }, // mostarda + oliva
+  { roupa: '#7d5ba6', calca: '#4a4e69' }, // violeta + cinza-azulado
+  { roupa: '#b5838d', calca: '#6d6875' }, // rosé + ameixa
+  { roupa: '#e9c46a', calca: '#264653' }, // amarelo-claro + petróleo
+  { roupa: '#8d99ae', calca: '#2b2d42' }, // cinza-claro + quase-preto
+]
+
+/** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°), como scene.ts › virar. */
+function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
+  const d = Math.atan2(Math.sin(alvo - o.rotation.y), Math.cos(alvo - o.rotation.y))
+  o.rotation.y += d * (1 - Math.exp(-taxa * dt))
+}
+
+/**
+ * Roupa de outra cor sem modelo novo: clona o material e tinge por altura no shader (tronco vs pernas),
+ * preservando rosto e textura. Devolve os clones para `dispose()` na troca de hora.
+ */
+export const tingir = (o: THREE.Object3D, paleta: { roupa: string; calca: string }, altura: number): THREE.Material[] => {
+  const clones: THREE.Material[] = []
+  // normaliza pelo canal mais forte: a tintura muda a cor sem escurecer a roupa
+  const cor = (hex: string) => {
+    const c = new THREE.Color(hex)
+    const k = 1 / Math.max(c.r, c.g, c.b, 1e-3)
+    return new THREE.Vector3(c.r * k, c.g * k, c.b * k)
+  }
+  const tint = cor(paleta.roupa), tintPerna = cor(paleta.calca)
+  const corte = altura * 0.84, cortePerna = altura * 0.5
   o.traverse(x => {
     const m = x as THREE.Mesh
-    if (!m.isMesh) return
+    if (!m.isMesh || m.name === 'sombra-contato') return
     const mats = (Array.isArray(m.material) ? m.material : [m.material]).map(mt => {
       const c = (mt as THREE.MeshStandardMaterial).clone()
-      c.color.lerp(k, 0.35)
+      clones.push(c)
+      if (c.isMeshStandardMaterial) {
+        c.userData.tintura = { roupa: paleta.roupa, calca: paleta.calca, corte, cortePerna }
+        c.onBeforeCompile = sh => {
+          sh.uniforms.uTint = { value: tint }
+          sh.uniforms.uTintPerna = { value: tintPerna }
+          sh.uniforms.uCorte = { value: corte }
+          sh.uniforms.uCortePerna = { value: cortePerna }
+          // `transformed` já passou pelo skinning: a altura acompanha o gesto (cabeça fora da tintura)
+          sh.vertexShader = 'varying float vTintY;\n' + sh.vertexShader.replace('#include <project_vertex>',
+            '#include <project_vertex>\n\tvTintY = (modelMatrix * vec4(transformed, 1.0)).y;')
+          sh.fragmentShader = 'varying float vTintY;\nuniform vec3 uTint;\nuniform vec3 uTintPerna;\nuniform float uCorte;\nuniform float uCortePerna;\n' +
+            sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+\tfloat abaixo = 1.0 - smoothstep(uCorte - 0.06, uCorte + 0.06, vTintY);
+\tfloat perna = 1.0 - smoothstep(uCortePerna - 0.06, uCortePerna + 0.06, vTintY);
+\tdiffuseColor.rgb *= mix(vec3(1.0), mix(uTint, uTintPerna, perna), abaixo);`)
+        }
+      } else {
+        c.color.lerp(new THREE.Color(paleta.roupa), 0.5)
+      }
       return c
     })
     m.material = Array.isArray(m.material) ? mats : mats[0]
   })
+  return clones
 }
 
 /** `scene` é o grupo da rua (streetRoot): entrar num interior esconde a multidão junto. */
 export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: ConteudoMultidao) {
   let horaAtual = -1
   let vivos: Vivo[] = []
+  /** fase de entrada pelo relógio do mundo: entrar na mesma hora em instantes diferentes dá posições diferentes */
+  let baseFase = 0
   const pombos = bandoDePombos(scene, conteudo.pontos.filter(p => p.serve.pombos).map(p => p.at))
 
   async function montar(f: Figurante): Promise<Vivo> {
+    const ap = f.aparencia
     const corpo = corposFigurantes[f.corpo]
-    const modelo = corpo.modelos[Math.floor(f.matiz * 997) % corpo.modelos.length]
+    const modelo = corpo.modelos[ap.modeloIdx % corpo.modelos.length]
     const so = [...new Set(Object.values(corpo.gestos).flat())] as string[]
-    const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so)
-    const v: Vivo = { f, ator: a, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }
+    const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so, sementeDe(f.id))
+    const v: Vivo = { f, ator: a, animar: null, aceno: -99, desvio: { x: 0, z: 0 }, mente: null, mats: [] }
     if (!a) return v
-    a.root.scale.setScalar(0.96 + f.matiz * 0.08)
-    tingir(a.root, f.matiz)
+    // silhueta própria: mais alto/baixo e mais largo/estreito; a base continua em y = 0 (pés no chão)
+    a.root.scale.set(ap.escalaLargura, ap.escalaAltura, ap.escalaLargura)
+    v.mats = tingir(a.root, paletas[ap.paletaIdx % paletas.length], corpo.altura * ap.escalaAltura)
     a.root.visible = false
     scene.add(a.root)
     v.animar = animador(a, corpo.gestos as unknown as Partial<Record<Gesto, string[]>>, sementeDe(f.id))
+    // semente extra ≠ 0: primeiro gesto, fase e jeito de andar próprios desde o primeiro quadro;
+    // o estilo de andar sorteado na aparência entra na semente e o ritmo estica as atividades
+    v.mente = comportamento(f.id, perfilFigurante(f.corpo, ap.ritmo), 1 + ap.estiloAndar + (sementeDe(f.id) % 99991))
     if (f.papel === 'ciclista') {
-      const b = bicicleta(medidas(a.root), { quadro: ['#7a2f2f', '#2f4a7a', '#c9a227', '#3a3a3a'][Math.floor(f.matiz * 4)], creme: '#efe2c4', pneu: '#2a2522', aco: '#b9b6ad', couro: '#6b4329', farol: '#f6e7a8' })
+      const paleta = paletas[ap.paletaIdx % paletas.length]
+      const b = bicicleta(medidas(a.root), { quadro: paleta.roupa, creme: '#efe2c4', pneu: '#2a2522', aco: '#b9b6ad', couro: '#6b4329', farol: '#f6e7a8' })
       b.grupo.visible = false; scene.add(b.grupo)
       const volta = conteudo.voltaCiclistas
-      const i0 = Math.floor(f.matiz * volta.length) % volta.length
+      const i0 = Math.floor(ap.fase * volta.length) % volta.length
       v.bike = { b, rider: ciclista(a.root), pedal: { ...novoPedal(), v: f.velocidade * 0.8 }, alvo: (i0 + 1) % volta.length, pos: { ...volta[i0] } }
       const p1 = volta[v.bike.alvo]
       v.bike.pedal.rumo = Math.atan2(p1.x - volta[i0].x, p1.z - volta[i0].z)
@@ -73,9 +141,23 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
   }
 
   function trocarHora(ms: number) {
-    for (const v of vivos) { if (v.ator) scene.remove(v.ator.root); if (v.bike) scene.remove(v.bike.b.grupo) }
+    baseFase = (ms % 3_600_000) / 1000
+    for (const v of vivos) {
+      if (v.ator) {
+        scene.remove(v.ator.root)
+        // materiais clonados pela tintura não podem vazar na GPU do celular a cada troca de hora
+        for (const m of v.mats) m.dispose()
+      }
+      if (v.bike) {
+        scene.remove(v.bike.b.grupo)
+        v.bike.b.grupo.traverse(x => {
+          const m = x as THREE.Mesh
+          if (m.isMesh) for (const mt of Array.isArray(m.material) ? m.material : [m.material]) mt.dispose()
+        })
+      }
+    }
     const fs = multidao(conteudo, mapa, ms)
-    vivos = fs.map(f => ({ f, ator: null, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }))
+    vivos = fs.map(f => ({ f, ator: null, animar: null, aceno: -99, desvio: { x: 0, z: 0 }, mente: null, mats: [] }))
     // carrega um por vez para não travar o quadro
     const folga = () => new Promise(ok => setTimeout(ok, 350))
     void fs.reduce((p, f, i) => p.then(async () => {
@@ -124,7 +206,9 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
           if (longe < alcance.animar) v.bike.rider?.posar({ selim: L(b.selim()), pedais: [pE, pD], punhos: [gE, gD], frente: new THREE.Vector3(Math.sin(pedal.rumo), 0, Math.cos(pedal.rumo)) })
           continue
         }
-        const e = ondeEsta(v.f, t)
+        // relógio do mundo na entrada (baseFase) + tempo da cena: reentrar na mesma hora em outro
+        // instante pega a rotina em outra fase, sem acelerar a caminhada nem dar salto
+        const e = ondeEsta(v.f, baseFase + t)
         const longe = Math.hypot(e.pos.x - jogador.x, e.pos.z - jogador.z)
         a.root.visible = longe < alcance.mostrar
         if (!a.root.visible) continue
@@ -137,15 +221,23 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
         const k = Math.min(1, dt * 6)
         v.desvio.x += (alvo.x - v.desvio.x) * k; v.desvio.z += (alvo.z - v.desvio.z) * k
         a.root.position.set(e.pos.x + v.desvio.x, 0, e.pos.z + v.desvio.z)
-        if (r?.olhar && e.v === 0) a.root.rotation.y = Math.atan2(jogador.x - e.pos.x, jogador.z - e.pos.z)
-        else if (e.v > 0) a.root.rotation.y = Math.atan2(e.dir.x, e.dir.z)
+        // giro suave: para o herói quando reage, para a barraca/fonte/marco onde parou, ou na direção da marcha
+        const rumo = r?.olhar && e.v === 0 ? Math.atan2(jogador.x - e.pos.x, jogador.z - e.pos.z)
+          : e.v > 0 ? Math.atan2(e.dir.x, e.dir.z)
+          : e.olharPara ? Math.atan2(e.olharPara.x - e.pos.x, e.olharPara.z - e.pos.z)
+          : null
+        if (rumo !== null) virar(a.root, rumo, dt, e.v > 0 ? 10 : 4.5)
         if (longe < alcance.animar) {
           n++
-          v.animar(e.v > 0 ? 'andar' : (r?.gesto ?? e.gesto ?? 'ocioso'), e.v)
+          // comportamento próprio: alterna atividades do lugar durante a parada e jeitos de andar;
+          // a reação ao herói (aceno) tem prioridade sobre a rotina
+          const d = v.mente?.decidir({ t: baseFase + t, velocidade: e.v, conversando: false, distJogador: Infinity, lugar: e.lugar })
+          const g = r?.gesto ?? (e.v > 0 ? (d?.gesto ?? 'andar') : (d?.gesto ?? e.gesto ?? 'ocioso'))
+          v.animar(g, e.v)
           a.update(dt)
-          // de perto: respira, tem postura do corpo e vira a cabeça para o herói quando reage
+          // de perto: respira, tem postura própria (jeito da aparência) e vira a cabeça para o herói quando reage
           if (longe < 15) {
-            if (v.vida === undefined) v.vida = vivacidade(a.root, v.f.corpo === 'crianca' ? jeitos.crianca : v.f.corpo === 'idoso' ? jeitos.idoso : jeitos.normal)
+            if (v.vida === undefined) v.vida = vivacidade(a.root, jeitos[v.f.aparencia.jeito] ?? jeitos.normal, sementeDe(v.f.id) % 1000)
             v.vida?.update(dt, r?.olhar ? new THREE.Vector3(jogador.x, 1.6, jogador.z) : null, false)
           }
         }

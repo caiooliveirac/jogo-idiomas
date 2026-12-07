@@ -72,3 +72,69 @@ describe('motor de comportamento dos personagens', () => {
     expect(new Set(meiaVolta)).toEqual(new Set(['saltitar']))
   })
 })
+
+import { perfilFigurante } from '../render/animador.ts'
+describe('semente extra: fase inicial própria por personagem (#592)', () => {
+  function rodarCom(id: string, papel: keyof typeof elenco, segundos: number, semente: number, ctx: (t: number) => Partial<Contexto> = () => ({})) {
+    const m = comportamento(id, elenco[papel].perfil, semente)
+    const linha: Gesto[] = []
+    for (let t = 0; t < segundos; t += quadro) linha.push(m.decidir({ t, velocidade: 0, conversando: false, distJogador: Infinity, ...ctx(t) }).gesto)
+    return linha
+  }
+
+  it('com semente 0 é idêntico ao padrão; com semente é determinístico', () => {
+    expect(rodarCom('lena', 'lena', 60, 0)).toEqual(rodar('lena', 'lena', 60).linha)
+    expect(rodarCom('lena', 'lena', 60, 7)).toEqual(rodarCom('lena', 'lena', 60, 7))
+  })
+
+  it('sementes diferentes não começam em uníssono: primeiro gesto e primeira troca variam', () => {
+    const padrao = rodar('lena', 'lena', 30).linha
+    const linhas = [1, 2, 3, 4, 5, 6, 7, 8].map(s => rodarCom('lena', 'lena', 30, s))
+    expect(new Set(linhas.map(l => l[0])).size).toBeGreaterThanOrEqual(2)
+    expect(linhas.some(l => l.join() !== padrao.join())).toBe(true)
+    // a primeira troca de gesto acontece em instantes diferentes
+    const primeiraTroca = (l: Gesto[]) => l.findIndex(g => g !== l[0])
+    expect(new Set(linhas.map(primeiraTroca)).size).toBeGreaterThanOrEqual(3)
+  })
+
+  it('o jeito de andar inicial varia com a semente (não é sempre o primeiro do perfil)', () => {
+    const estilos = new Set<Gesto>()
+    for (let s = 1; s <= 30; s++) {
+      const m = comportamento('lena', elenco.lena.perfil, s)
+      estilos.add(m.decidir({ t: 0, velocidade: 1.2, conversando: false, distJogador: Infinity }).gesto)
+    }
+    expect(estilos).toEqual(new Set<Gesto>(['andar', 'apressado']))
+  })
+
+  it('perfis de figurante: parado 2 min alterna ≥ 3 gestos, nunca repete em seguida, nenhum trecho > 10 s', () => {
+    for (const corpo of ['homem', 'mulher', 'idoso', 'crianca'] as const) {
+      const perfil = perfilFigurante(corpo)
+      const m = comportamento(`fig-${corpo}`, perfil, 5)
+      const linha: Gesto[] = []
+      for (let t = 0; t < 120; t += quadro) linha.push(m.decidir({ t, velocidade: 0, conversando: false, distJogador: Infinity }).gesto)
+      const tr = trechos(linha)
+      expect(new Set(linha).size, corpo).toBeGreaterThanOrEqual(3)
+      expect(tr.length, corpo).toBeGreaterThanOrEqual(12)
+      expect(Math.max(...tr.map(x => x.s)), corpo).toBeLessThanOrEqual(10)
+      for (let i = 1; i < tr.length; i++) expect(tr[i].g, corpo).not.toBe(tr[i - 1].g)
+    }
+  })
+
+  it('atividades do lugar: na barraca o figurante pega/cobra/olha; no marco olha em volta; andando alterna jeitos', () => {
+    const perfil = perfilFigurante('homem')
+    const naBarraca = new Set<Gesto>()
+    const m = comportamento('fig-barraca', perfil, 3)
+    for (let t = 0; t < 90; t += quadro) naBarraca.add(m.decidir({ t, velocidade: 0, conversando: false, distJogador: Infinity, lugar: 'barraca' }).gesto)
+    expect([...naBarraca].some(g => ['pegar', 'cobrar', 'falar'].includes(g))).toBe(true)
+    const noMarco = new Set<Gesto>()
+    const m2 = comportamento('fig-marco', perfil, 3)
+    for (let t = 0; t < 90; t += quadro) noMarco.add(m2.decidir({ t, velocidade: 0, conversando: false, distJogador: Infinity, lugar: 'marco' }).gesto)
+    expect(noMarco.has('olhar')).toBe(true)
+    expect([...noMarco].some(g => ['pegar', 'cobrar'].includes(g))).toBe(false)
+    // andando a 1,2 m/s por 60 s: os dois jeitos de andar aparecem (andar e apressado)
+    const andando = new Set<Gesto>()
+    const m3 = comportamento('fig-anda', perfil, 3)
+    for (let t = 0; t < 60; t += quadro) andando.add(m3.decidir({ t, velocidade: 1.2, conversando: false, distJogador: Infinity }).gesto)
+    expect(andando).toEqual(new Set<Gesto>(['andar', 'apressado']))
+  })
+})

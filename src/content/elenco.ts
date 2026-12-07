@@ -1508,17 +1508,34 @@ export const gestosLongos: Gesto[] = ['ocioso', 'andar', 'falar', 'ouvir']
  */
 export const corposFigurantes = {
   // player_m, player_f, base_old e base_young viraram Nico, Selin, Vogt e Ana: a multidão não usa rosto de morador
-  // + 4 corpos do Tripo (06/12): estudante, trabalhador, turista e a senhora da feira
+  // + 4 corpos do Tripo (06/12): estudante, trabalhador, turista e a senhora da feira.
+  // #592: clipes já medidos (scripts/referencia-clipes.json) que quase não apareciam: 8 ociosos em rodízio,
+  // jeitos de andar distintos (pensativo, no celular, confiante, orgulhoso, estiloso) e gestos de lugar
+  // (cintura, ombros, concordar, acenar, arrumar, inspecionar). `apressado` é o 2º jeito de andar
+  // do perfil (perfilFigurante em render/animador.ts): o motor alterna a cada 6–14 s.
+  // Catching_Breath (fig_trabalhador) e Finger_Wag_No (kid_boy) ficaram de fora: a transferência torcia
+  // o rosto além do limite (docs/evidencias/issue-592/postura-figurantes.txt).
   homem: { modelos: ['base_m', 'fig_trabalhador', 'fig_estudante'], altura: 1.76, clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
-    gestos: { ocioso: ['Idle_02', 'Idle_3', 'Idle_7', 'Idle_11'], andar: ['walking_2', 'Casual_Walk', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
-      telefone: ['Phone_Call_Gesture'], beber: ['Stand_and_Drink'], pegar: ['Collect_Object'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'], correr: ['Run_02'] } },
+    gestos: { ocioso: ['Idle_02', 'Idle_3', 'Idle_7', 'Idle_11', 'Idle_4', 'Idle_9', 'Idle_12', 'Idle_15'],
+      andar: ['walking_2', 'Casual_Walk', 'Walking_with_Phone', 'Thoughtful_Walk'], apressado: ['Quick_Walk', 'Confident_Strut', 'Proud_Strut', 'Stylish_Walk'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      telefone: ['Phone_Call_Gesture'], beber: ['Stand_and_Drink'], pegar: ['Collect_Object'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'], cintura: ['Hand_on_Hip_Gesture'], ombros: ['Shrug'], concordar: ['Agree_Gesture'],
+      acenar: ['Big_Wave_Hello'], correr: ['Run_02'] } },
   mulher: { modelos: ['keller', 'fig_turista'], altura: 1.63, clipes: ['anim/mulher'],
-    gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman', 'Quick_Walk'], olhar: ['Long_Breathe_and_Look_Around'], telefone: ['Phone_Conversation'],
-      beber: ['Stand_and_Drink'], pegar: ['Female_Stand_Pick_Fruit_Basket'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
+    gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman'], apressado: ['Quick_Walk', 'Texting_Walk_inplace'],
+      olhar: ['Long_Breathe_and_Look_Around'], telefone: ['Phone_Conversation'],
+      beber: ['Stand_and_Drink'], pegar: ['Female_Stand_Pick_Fruit_Basket'], arrumar: ['Female_Stand_Pick_Fruit_Basket', 'Female_Crouch_Pick_Fruit_Basket_Stand'],
+      inspecionar: ['Female_Bend_Over_Pick_Up_Inspect'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'], ombros: ['Shrug'], concordar: ['Agree_Gesture'], acenar: ['Wave_One_Hand'],
+      cocar: ['Confused_Scratch'] } },
   idoso: { modelos: ['fig_senhora', 'keller'], altura: 1.6, clipes: ['anim/mulher'],
-    gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman'], olhar: ['Long_Breathe_and_Look_Around'], pegar: ['Female_Stand_Pick_Fruit_Basket'],
-      beber: ['Stand_and_Drink'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'] } },
+    gestos: { ocioso: ['Idle_6', 'Idle_02'], andar: ['Walking_Woman'], apressado: ['Texting_Walk_inplace', 'Quick_Walk'],
+      olhar: ['Long_Breathe_and_Look_Around'], pegar: ['Female_Stand_Pick_Fruit_Basket'], arrumar: ['Female_Stand_Pick_Fruit_Basket', 'Female_Crouch_Pick_Fruit_Basket_Stand'],
+      inspecionar: ['Female_Bend_Over_Pick_Up_Inspect'], beber: ['Stand_and_Drink'], cobrar: ['Checkout_Gesture'], ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'], ombros: ['Shrug'], concordar: ['Agree_Gesture'], acenar: ['Wave_One_Hand'], cocar: ['Confused_Scratch'] } },
   crianca: { modelos: ['kid_boy'], altura: 1.3, clipes: ['anim/lena', 'anim/crianca'],
     gestos: { ocioso: ['Happy_Sway_Standing'], andar: ['Skip_Forward'], correr: ['Run_02'], brincar: ['Indoor_Play', 'Hop_with_Arms_Raised'], pularCorda: ['Jump_Rope'],
-      chutar: ['Kick_a_Soccer_Ball'], agachar: ['Female_Crouch_Pick_Up_Place_Side'], olhar: ['Look_Around_Dumbfounded'] } },
+      chutar: ['Kick_a_Soccer_Ball'], agachar: ['Female_Crouch_Pick_Up_Place_Side'], olhar: ['Look_Around_Dumbfounded'],
+      acenar: ['Big_Wave_Hello'], cocar: ['Confused_Scratch'] } },
 } as const satisfies Record<string, { modelos: readonly string[]; altura: number; clipes: readonly string[]; gestos: Partial<Record<Gesto, readonly string[]>> }>
