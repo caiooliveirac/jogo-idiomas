@@ -510,3 +510,49 @@ describe('árabe egípcio na conversa livre do Cairo (#517)', () => {
       expect(acharItens('arz', CURRICULOS.arz.itens, txt).filter(id => id.startsWith('arz.lex.')), txt).toEqual([])
   })
 })
+
+import { FICHAS_STRASBOURG, PERCURSO_FR } from '../content/conversa/strasbourg.ts'
+describe('francês na conversa livre de Strasbourg (#555)', () => {
+  const nucleoFr = (orig: string) => orig.replace(/^(?:le|la|les|un|une|des)\s+/i, '').replace(/^l[’']/i, '').trim()
+  it('versão fr-2026.12.2; os 12 objetos das 3 fichas viram itens fr.lex (fonte jogo-strasbourg, ordem 6001+, seção sem dígito)', () => {
+    expect(CURRICULOS.fr.versao).toBe('fr-2026.12.2')
+    expect(validarCurriculo(CURRICULOS.fr)).toEqual([])
+    const lex = CURRICULOS.fr.itens.filter(i => i.id.startsWith('fr.lex.'))
+    expect(lex.length).toBe(12)
+    for (const f of Object.values(FICHAS_STRASBOURG)) for (const o of f.objetos) {
+      const id = `fr.lex.${nucleoFr(o.orig).replace(/\s+/g, '-')}`
+      const it = itemCurriculo(id)
+      expect(it, `${f.id}: ${id}`).toBeTruthy()
+      expect(it?.fontes[0].fonte, id).toBe('jogo-strasbourg')
+      expect(it?.fontes[0].secao, id).not.toMatch(/\d/)
+      expect(it?.ordem, id).toBeGreaterThan(6000)
+      expect(it?.nivel, id).toBe('A1')
+      expect(it?.pt, id).toBeTruthy()
+      expect(it?.formas?.length, id).toBeGreaterThan(0)
+    }
+  })
+  it('os 12 fr.lex caem numa lição só (fr.licao.jogo-strasbourg-00); as 10 editoriais e os percursos locais 1–3 intactos', () => {
+    const ls = licoesDe(CURRICULOS.fr)
+    expect(ls.filter(l => l.fonte === 'francais-pour-tous').map(l => l.id)).toEqual(Array.from({ length: 10 }, (_, i) => `fr.licao.francais-pour-tous-${String(i + 1).padStart(2, '0')}`))
+    const jogo = ls.filter(l => l.fonte === 'jogo-strasbourg')
+    expect(jogo.map(l => l.id).sort()).toEqual(['fr.licao.jogo-strasbourg-00', 'fr.licao.jogo-strasbourg-01', 'fr.licao.jogo-strasbourg-02', 'fr.licao.jogo-strasbourg-03'])
+    const l0 = jogo.find(l => l.id === 'fr.licao.jogo-strasbourg-00')!
+    for (const i of CURRICULOS.fr.itens.filter(x => x.id.startsWith('fr.lex.'))) expect(l0.itens, i.id).toContain(i.id)
+  })
+  it('percurso e ofertas só citam ids do currículo fr e fontes existentes; fr-a1-01 segue primeiro', () => {
+    const ids = new Set(CURRICULOS.fr.itens.map(i => i.id))
+    const citados = [...PERCURSO_FR.unidades.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(FICHAS_STRASBOURG).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
+    expect(citados.filter(id => !ids.has(id))).toEqual([])
+    const fontes = new Set(CURRICULOS.fr.fontes.map(x => x.id))
+    expect(PERCURSO_FR.unidades.flatMap(u => u.fontes).filter(x => !fontes.has(x.fonte))).toEqual([])
+    expect(PERCURSO_FR.unidades[0].id).toBe('fr-a1-01')
+    expect(PERCURSO_FR.unidades.length).toBe(10)
+  })
+  it('português não casa o léxico francês novo (café/croissant exigem marcador francês); francês casa', () => {
+    for (const txt of ['como eu peço um café?', 'quero um café', 'quero um croissant', 'quero duas maçãs', 'o que é isso?'])
+      expect(acharItens('fr', CURRICULOS.fr.itens, txt).filter(id => id.startsWith('fr.lex.')), txt).toEqual([])
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'Je voudrais un café.')).toContain('fr.lex.café')
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'Je voudrais un croissant.')).toContain('fr.lex.croissant')
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'Ma soeur vient à table.')).toContain('fr.can.familia')
+  })
+})
