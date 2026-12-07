@@ -6,6 +6,7 @@ import { setTarget } from '../core/game.ts'
 import { marcasDoMapa, type Marca, type Onde } from '../core/painel.ts'
 import { activeInterior, interiorBounds, interiorNpcPosition } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
+import { cantosRua, geometriaRua } from '../core/ruas.ts'
 
 /** Raio (m) que o minimapa mostra em volta do herói. */
 export const RAIO_MINIMAPA = 46
@@ -59,6 +60,14 @@ export function prenderNaBorda(x: number, y: number, c: number, raio: number) {
 
 const TINTA = '#2b2420'
 
+/** Ângulo de texto ao longo de (dx, dy) na tela, virado para nunca ficar de cabeça para baixo (−90°..90°). */
+export function anguloLegivel(dx: number, dy: number) {
+  let a = Math.atan2(dy, dx)
+  if (a > Math.PI / 2) a -= Math.PI
+  else if (a < -Math.PI / 2) a += Math.PI
+  return a
+}
+
 function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: number, H: number, extra: MapaExtra, opts: { mini: boolean; k: number }) {
   const { map: m, state: s } = g
   const { mini, k } = opts
@@ -74,6 +83,11 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   ctx.fillStyle = m.ground
   poligono([{ x: b.minX, z: b.minZ }, { x: b.maxX, z: b.minZ }, { x: b.maxX, z: b.maxZ }, { x: b.minX, z: b.maxZ }]); ctx.fill()
   if (m.street) { ctx.fillStyle = 'rgba(255,255,255,.18)'; ret(m.street.x, m.street.z, m.street.w, m.street.d); ctx.fill() }
+  // ruas nomeadas: a faixa gira com a câmera; o nome só no mapa grande, ao longo da rua e nunca de cabeça para baixo
+  for (const r of m.ruas ?? []) {
+    ctx.fillStyle = 'rgba(120,110,98,.55)'; ctx.strokeStyle = 'rgba(251,245,234,.7)'; ctx.lineWidth = 1 * k
+    poligono(cantosRua(r)); ctx.fill(); ctx.stroke()
+  }
 
   ctx.fillStyle = '#7fb2cf'
   for (const c of m.canais ?? []) { ret(c.x, c.z, c.w, c.d); ctx.fill() }
@@ -103,6 +117,15 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
       ctx.strokeStyle = 'rgba(251,245,234,.85)'; ctx.strokeText(l.text, x, y)
       ctx.fillStyle = TINTA; ctx.fillText(l.text, x, y)
     }
+    ctx.font = `600 ${Math.round(11 * k)}px Georgia, serif`; ctx.textBaseline = 'middle'
+    for (const r of m.ruas ?? []) {
+      const [x, y] = P(geometriaRua(r).centro), [ax, ay] = P(r.de), [bx, by] = P(r.ate)
+      ctx.save(); ctx.translate(x, y); ctx.rotate(anguloLegivel(bx - ax, by - ay))
+      ctx.strokeStyle = 'rgba(251,245,234,.85)'; ctx.strokeText(r.nome, 0, 0)
+      ctx.fillStyle = TINTA; ctx.fillText(r.nome, 0, 0)
+      ctx.restore()
+    }
+    ctx.textBaseline = 'alphabetic'
   }
 
   const c = W / 2, borda = W / 2 - 9 * k

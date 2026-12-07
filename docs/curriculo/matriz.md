@@ -5,7 +5,7 @@ Cobertura mede o **texto do jogo** (falas, respostas, produções aceitas, lexic
 A cobertura por forma escrita é indício, não prova: confirma que a expressão aparece, não que a cena ensine o objetivo inteiro. `≈` = casou só por partícula ou kanji solto.
 `*` = associação ao exame feita por nós (o exame não lista o item). "sem forma" = item que o texto não mede (escrever à mão, ler placa real, escuta sem legenda): vai para a preparação fora do chat.
 
-## de · versão de-2026.12.2 · cidade: freiburg
+## de · versão de-2026.12.3 · cidade: freiburg
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `goethe-a1-db` | 4 | 0 | 0 | 0 | 4 |
 | `goethe-a2-wl` | 1 | 0 | 0 | 0 | 1 |
 | `goethe-a2-db` | 1 | 0 | 0 | 0 | 1 |
-| `jogo-freiburg` | 4 | 4 | 0 | 0 | 0 |
+| `jogo-freiburg` | 13 | 13 | 0 | 0 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -57,7 +57,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `de.licao.netzwerk-neu-a2-10` netzwerk-neu-a2 · Kapitel 10 (Zusammen leben) | A2 | 4 | 4 | freiburg/hug_lena, freiburg/selin_oi, freiburg/morador:selin, freiburg/jonas_kroko, freiburg/jonas_kroko2, freiburg/morador:jonas, freiburg/seidel_ohne |
 | `de.licao.netzwerk-neu-a2-11` netzwerk-neu-a2 · Kapitel 11 (Wie die Zeit vergeht!) | A2 | 4 | 4 | freiburg/hug_karte, freiburg/jonas_mosaik2, freiburg/ana_c2 |
 | `de.licao.netzwerk-neu-a2-12` netzwerk-neu-a2 · Kapitel 12 (Gute Unterhaltung!) | A2 | 4 | 3 | freiburg/jonas_mosaik, freiburg/jonas_mosaik2, freiburg/mosaik_schluessel, freiburg/mosaik_buch, freiburg/mosaik_traube, freiburg/morador:jonas, freiburg/lenz_sonntag, freiburg/placa_archiv, freiburg/lenz_oi, freiburg/lenz_c2, freiburg/morador:lenz, freiburg/mia_apfel |
-| `de.licao.jogo-freiburg-00` jogo-freiburg · Freiburg · pronúncia e registro | A1 | 4 | 4 | freiburg/hoffmann_oi, freiburg/hug_du, freiburg/morador:hug, freiburg/lenz_oi, freiburg/jonas_kroko, freiburg/kroko_schild, freiburg/placa_kaufhaus, freiburg/morador:jonas, freiburg/morador:passant, freiburg/morador:lenz, freiburg/sommer_oi, freiburg/joris_c2, freiburg/nico_c2, freiburg/nico_ohne, freiburg/sommer_c3, freiburg/nico_c3, freiburg/vogt_c2, freiburg/sommer_auftrag, freiburg/haruto_c2, freiburg/placa_kornhaus, freiburg/morador:sommer, freiburg/morador:haruto, freiburg/morador:vogt |
+| `de.licao.jogo-freiburg-00` jogo-freiburg · Freiburg · pronúncia e registro | A1 | 13 | 13 | freiburg/hoffmann_oi, freiburg/hug_du, freiburg/morador:hug, freiburg/lenz_oi, freiburg/jonas_kroko, freiburg/kroko_schild, freiburg/placa_kaufhaus, freiburg/morador:jonas, freiburg/morador:passant, freiburg/morador:lenz, freiburg/sommer_oi, freiburg/joris_c2, freiburg/nico_c2, freiburg/nico_ohne, freiburg/sommer_c3, freiburg/nico_c3, freiburg/vogt_c2, freiburg/sommer_auftrag, freiburg/haruto_c2, freiburg/placa_kornhaus, freiburg/morador:sommer, freiburg/morador:haruto, freiburg/morador:vogt |
 | `de.licao.goethe-a1-db-01` goethe-a1-db · Durchführungsbestimmungen A1 | A1 | 4 | 0 | — |
 | `de.licao.goethe-a2-db-02` goethe-a2-db · Durchführungsbestimmungen A2 | A2 | 1 | 0 | — |
 | `de.licao.goethe-a1-wl-01` goethe-a1-wl · Wortliste A1 | A1 | 1 | 0 | — |
@@ -201,6 +201,15 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `de.hab.prova-cronometrada-a2` Fazer as quatro partes do Goethe-Zertifikat A2 no tempo da prova (30 + 30 + 30 + 15 min) | A2 | goethe-a2-db · Durchführungsbestimmungen A2 (1.4 Zeitliche Organisation: 90 min schriftlich + 15 min Sprechen) | Goethe A2 prova inteira | — | — | sem forma · fora do chat |
 | `de.voc.wortliste-a1` Repertório lexical de referência do Goethe-Zertifikat A1: Start Deutsch 1 (~650 palavras, 13 grupos temáticos) | A1 | goethe-a1-wl · Wortliste A1 (Wortgruppenliste e Alphabetische Wortliste) | Goethe A1 Wortliste | — | — | sem forma · fora do chat |
 | `de.voc.wortliste-a2` Repertório lexical de referência do Goethe-Zertifikat A2 (~1300 unidades lexicais) | A2 | goethe-a2-wl · Wortliste A2 (Wortgruppen e Alphabetische Wortliste) | Goethe A2 Wortliste | — | — | sem forma · fora do chat |
+| `de.lex.Brezel` pretzel (Brezel) | A1 | jogo-freiburg · conversa livre · balcão da Frau Hug | — | freiburg/ana_oi, freiburg/hoffmann_c2, freiburg/hoffmann_dia +24 | — | ouve e diz |
+| `de.lex.Nusszopf` trança doce de nozes | A1 | jogo-freiburg · conversa livre · balcão da Frau Hug | — | freiburg/hug_dia, freiburg/hug_karte, freiburg/hug_oi +5 | — | ouve e diz |
+| `de.lex.Tüte` saquinho de papel | A1 | jogo-freiburg · conversa livre · balcão da Frau Hug | — | freiburg/hoffmann_dia, freiburg/hug_dia, freiburg/hug_ohne +5 | — | ouve e diz |
+| `de.lex.Kaffee` café | A1 | jogo-freiburg · conversa livre · bicicleta de café do Nico | — | freiburg/hoffmann_dia, freiburg/hug_dia, freiburg/nico_c2 +13 | — | ouve e diz |
+| `de.lex.Fahrrad` bicicleta | A1 | jogo-freiburg · conversa livre · bicicleta de café do Nico | — | freiburg/hoffmann_dia, freiburg/hug_dia, freiburg/lenz_ohne +10 | — | ouve e diz |
+| `de.lex.Holz` madeira | A1 | jogo-freiburg · conversa livre · oficina da Frau Sommer | — | freiburg/haruto_oi, freiburg/hug_dia, freiburg/joris_c2 +21 | — | ouve e diz |
+| `de.lex.Werkzeug` ferramenta | A1 | jogo-freiburg · conversa livre · oficina da Frau Sommer | — | freiburg/haruto_c2, freiburg/lexicon, freiburg/nico_c2 +4 | — | ouve e diz |
+| `de.lex.Boot` barco | A1 | jogo-freiburg · conversa livre · oficina da Frau Sommer | — | freiburg/haruto_oi, freiburg/hoffmann_dia, freiburg/hoffmann_oi +25 | — | ouve e diz |
+| `de.lex.Uhr` relógio | A1 | jogo-freiburg · conversa livre · oficina da Frau Sommer | — | freiburg/hoffmann_dia, freiburg/hoffmann_oi, freiburg/hug_dia +13 | — | ouve e diz |
 
 ## ja · versão ja-2026.12.2 · cidade: kyoto
 

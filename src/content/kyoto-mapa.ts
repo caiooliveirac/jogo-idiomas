@@ -1,14 +1,77 @@
 // Greybox de uma rua de templo em Kyoto. Arquitetura própria (estilo 'japao', render/japao.ts): templo, torii, machiya.
 // Nada de Freiburg aqui: sem Bächle (`water` vazio), sem enxaimel, sem casario europeu ao fundo.
 // Hug/lena/decoys são âncoras do encontro do barquinho (Freiburg); aqui ficam paradas num ponto caminhável.
-import type { MapData } from '../core/map.ts'
+import type { Box, MapData } from '../core/map.ts'
 import { chayaInterior } from './interiores.ts'
 
 const MADEIRA = '#8a5a3c', TELHA = '#3c3f46', CAL = '#ece4d4', VERMELHO = '#b8432f'
 
+const CORES = [CAL, '#b9b2a2', '#d8c3a0']
+
+/** Fileira de machiyas ao longo de uma rua L-O (fachada no comprimento x): centro z, fundo `d`, trechos [x, w]. */
+const fileiraLO = (z: number, d: number, frente: '+z' | '-z', xs: [x: number, w: number][], par = 0): Box[] =>
+  xs.map(([x, w], i) => ({ x, z, w, d, floors: 2, color: CORES[(i + par) % 3], roof: TELHA, kind: 'casa', frente }))
+
+/** Fileira de machiyas ao longo de uma rua N-S (fachada no comprimento z): centro x, fundo `w`, trechos [z, d]. */
+const fileiraNS = (x: number, w: number, frente: '+x' | '-x', zs: [z: number, d: number][], par = 0): Box[] =>
+  zs.map(([z, d], i) => ({ x, z, w, d, floors: 2, color: CORES[(i + par) % 3], roof: TELHA, kind: 'casa', frente }))
+
+/** Trechos contíguos de `de` até `ate` com fachadas de ~`passo` m (centro, comprimento). */
+const trechos = (de: number, ate: number, passo: number): [number, number][] => {
+  const n = Math.max(1, Math.floor((ate - de) / passo)), larg = (ate - de) / n
+  return Array.from({ length: n }, (_, i) => [de + larg * (i + 0.5), larg])
+}
+
+/** Quarteirões ao sul do largo: 2 blocos de 11 m a oeste da travessa (x −8…−2) e 3 a leste, até a rua leste (x 31). */
+const BLOCOS_SUL: [number, number][] = [...trechos(-30, -8, 11), ...trechos(-2, 31, 11)]
+
+/**
+ * Lote kyoto-area-6880 (bounds 60 × 48 → 78 × 94 m), sem mexer no traçado antigo. Machiyas de 2 andares do kit,
+ * fachadas de 5,5–6 m (escala real contra o herói de 1,74 m):
+ * - 東の通り (rua leste, N-S, x 33/31–40, 7–9 m): a oeste, uma fileira costas com costas com a casa leste antiga
+ *   (x 27–33, z −12…0); a leste, a fileira da borda (x 40–48) olhando para dentro, de z −24 a 64;
+ * - o largo antigo termina ao sul nas fachadas da 1ª fileira (z 27–33); atrás dela, costas com costas, a fileira
+ *   que olha para a 南の通り (rua sul, L-O, z 39–46, 7 m); depois mais um par costas com costas (z 46–58), o
+ *   裏通り (rua de trás, z 58–64, 6 m) e a fileira da borda sul (z 64–70, x −30…40, fechando o fim da rua leste) olhando para dentro;
+ * - a 小路 (travessa, x −8…−2, 6 m) corta os quarteirões do sul, do largo até a rua de trás.
+ */
+const QUARTEIROES_NOVOS: Box[] = [
+  ...fileiraNS(30, 6, '+x', [[-6, 12]]),
+  ...fileiraNS(44, 8, '-x', trechos(-24, 64, 11), 1),
+  ...fileiraLO(30, 6, '-z', BLOCOS_SUL),
+  ...fileiraLO(36, 6, '+z', BLOCOS_SUL, 1),
+  ...fileiraLO(49, 6, '-z', BLOCOS_SUL, 2),
+  ...fileiraLO(55, 6, '+z', BLOCOS_SUL),
+  ...fileiraLO(67, 6, '-z', trechos(-30, 40, 11), 1),
+]
+
+/**
+ * Lote kyoto-area-11332 (bounds 78 × 94 → 121 × 94 m), crescendo só para oeste (x −73…−30) e sem mexer no traçado
+ * antigo nem no lote 6880. Mesmas machiyas de 2 andares do kit, fachadas de 5,6–6 m, fundos de 6–8 m:
+ * - costas com costas com a casa oeste antiga (x −35…−29, z −14…−2), fechando o fundo dela e olhando para oeste;
+ * - 中の通り (rua do meio, N-S, x −42…−35, 7 m) diante dessa fileira; a oeste dela, um quarteirão de duas fileiras
+ *   costas com costas (x −58…−42, z −24…21) e a 西の通り (rua oeste, N-S, x −65…−58, 7 m) até a borda sul;
+ * - a fileira da borda oeste (x −73…−65, z −24…64) olha para dentro (o canto sudoeste fica vazio, como o sudeste);
+ * - entre o fim do quarteirão (z 21) e a 1ª fileira do sul (z 27) fica uma passagem L-O de 6 m, ligando o largo à rua oeste;
+ * - as quatro fileiras do sul continuam para oeste (x −58…−30), e com elas a 南の通り (z 39–46) e o 裏通り (z 58–64)
+ *   chegam até a 西の通り; a borda sul (z 64–70) segue de x −65 a −30.
+ */
+const OESTE_SUL = trechos(-58, -30, 5.5)
+const QUARTEIROES_OESTE: Box[] = [
+  ...fileiraNS(-32, 6, '-x', [[-8, 12]], 1),
+  ...fileiraNS(-54, 8, '-x', trechos(-24, 21, 11), 2),
+  ...fileiraNS(-46, 8, '+x', trechos(-24, 21, 11)),
+  ...fileiraNS(-69, 8, '+x', trechos(-24, 64, 11), 1),
+  ...fileiraLO(30, 6, '-z', OESTE_SUL, 2),
+  ...fileiraLO(36, 6, '+z', OESTE_SUL),
+  ...fileiraLO(49, 6, '-z', OESTE_SUL, 1),
+  ...fileiraLO(55, 6, '+z', OESTE_SUL, 2),
+  ...fileiraLO(67, 6, '-z', trechos(-65, -30, 11)),
+]
+
 export const kyotoMapa: MapData = {
   estilo: 'japao',
-  bounds: { minX: -30, maxX: 30, minZ: -24, maxZ: 24 },
+  bounds: { minX: -73, maxX: 48, minZ: -24, maxZ: 70 },
   ground: '#c9c0ad',
   // Machiya do motor visual (kit próprio de Kyoto: kōshi, inuyarai, noren, telha kawara).
   kitCasas: ['kyoto-casa1', 'kyoto-casa2', 'kyoto-casa3', 'kyoto-casa4', 'kyoto-casa5', 'kyoto-casa6'],
@@ -20,6 +83,8 @@ export const kyotoMapa: MapData = {
     { x: 14, z: 12, w: 10, d: 6, floors: 2, color: '#d8c3a0', roof: TELHA, name: 'たなかの おちゃや', entry: 'north', kind: 'machiya', modelo: { nome: 'kyoto-chaya-tanaka', giro: Math.PI / 2 } },
     { x: 24, z: -6, w: 6, d: 12, floors: 2, color: CAL, roof: TELHA, kind: 'casa', frente: '-x' },
     { x: -26, z: -8, w: 6, d: 12, floors: 2, color: '#b9b2a2', roof: TELHA, kind: 'casa', frente: '+x' },
+    ...QUARTEIROES_NOVOS,
+    ...QUARTEIROES_OESTE,
   ],
   props: [
     { x: -9, z: -5, kind: 'arvore', r: 0.8 },
@@ -39,4 +104,17 @@ export const kyotoMapa: MapData = {
   stations: [{ id: 'kyoto', at: { x: -27, z: 2 }, label: '京都駅' }],
   // Casa de chá da Tanaka por dentro (motor visual): vitrine de doces, tatame, mesa baixa e lousa em japonês.
   interiors: [chayaInterior],
+  // Céu, luz e chão próprios (Art Bible §4): bacia úmida de Higashiyama (~35°N, sol mais alto que
+  // em Freiburg/Strasbourg no inverno), céu limpo com leve umidade de montanha, sol claro e pouco
+  // dourado sobre madeira escura, cal e kawara; rebote cinza de pedra, névoa verde-acinzentada suave,
+  // AO de ardósia quente e lajes de ardósia (ishidatami). Noite aizome; lampiões seguem o ciclo comum.
+  ambiente: {
+    ceu: { turbidity: 5.2, rayleigh: 2.1, mieCoefficient: 0.007, mieDirectionalG: 0.84, fundoDia: '#c2d4d0', fundoNoite: '#1b2340', intensidadeAmbiente: 0.36 },
+    luz: {
+      corSol: '#fff0d8', intensidadeSol: 1.04, ceuHemi: '#c4d8e2', chaoHemi: '#7e7a72', intensidadeHemi: 1.08,
+      corNevoa: '#d9e0da', densidadeNevoa: 1.12, exposicao: 1.01, peso: 0.42, corAO: '#2f2c36', intensidadeAO: 2.4,
+      elevacao: 8, azimute: 8,
+    },
+    chao: 'chao_kyoto.jpg', // Poly Haven stone_tiles_02 (CC0), ver public/texturas/CREDITOS.md
+  },
 }

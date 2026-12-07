@@ -77,4 +77,17 @@ export const strasbourgMapa: MapData = {
     { text: 'Quai de l’Ill · ~ l’Ill ~', at: { x: 0, z: 23 } },
   ],
   stations: [{ id: 'strasbourg', at: { x: -27, z: 10 }, label: 'Gare' }],
+  // Céu, luz e chão próprios (Art Bible §4): céu leitoso da planície alsaciana com bruma do Ill
+  // (mais turbidez, menos azul), sol rosado que puxa o arenito dos Vosges, rebote de chão rosa,
+  // sombra de AO fria e azulada (distinta da arroxeada de Freiburg), pavés quadrados de granito.
+  // A noite e os lampiões seguem o ciclo comum (core/luz.ts pesa o perfil por `1 - noite`).
+  ambiente: {
+    ceu: { turbidity: 7.5, rayleigh: 1.35, mieCoefficient: 0.009, mieDirectionalG: 0.78, fundoDia: '#cdd5d9', fundoNoite: '#1c2442', intensidadeAmbiente: 0.32 },
+    luz: {
+      corSol: '#ffd0b0', intensidadeSol: 0.95, ceuHemi: '#d2dbe4', chaoHemi: '#a7786c', intensidadeHemi: 1.12,
+      corNevoa: '#e2d3cf', densidadeNevoa: 1.3, exposicao: 0.97, peso: 0.4, corAO: '#27344a', intensidadeAO: 2.2,
+      azimute: -6,
+    },
+    chao: 'chao_strasbourg.jpg', // Poly Haven cobblestone_square (CC0), ver public/texturas/CREDITOS.md
+  },
 }
