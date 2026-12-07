@@ -1,4 +1,4 @@
-// Lote xian-area-7496: Xi'an cresce para ≥ 7496 m² com quarteirões novos, sem mexer no traçado antigo.
+// Lotes xian-area-7496 e xian-area-11740: Xi'an cresce com quarteirões novos (a leste e a oeste), sem mexer no traçado antigo.
 import { describe, expect, it } from 'vitest'
 import { LOJA_PAOMO, xianMapa } from '../content/xian-mapa.ts'
 import { multidaoXian } from '../content/multidao-xian.ts'
@@ -11,14 +11,17 @@ import type { Vec } from './types.ts'
 
 const m = xianMapa
 const ANTIGOS = 3 + 7 + 6 + 2 // Torre, Mesquita, paomo + fileiras oeste e leste + bocas da viela
+/** Lote 7496 (QUARTEIROES_NOVOS, índices 18..68): [x, z, w, d, kind, frente], como foram entregues. */
+const LOTE_7496: [number, number, number, number, string, string | null][] = [[16,-16.5,7,7,"loja-xian","+x"],[16,-9.5,7,7,"loja-xian","+x"],[16,-2.5,7,7,"loja-xian","+x"],[16,4.5,7,7,"loja-xian","+x"],[16,11.5,7,7,"loja-xian","+x"],[16,18.5,7,7,"loja-xian","+x"],[16,25.5,7,7,"loja-xian","+x"],[31,-16.333,7,7.333,"loja-xian","-x"],[31,-9,7,7.333,"loja-xian","-x"],[31,-1.667,7,7.333,"loja-xian","-x"],[31,11.5,7,7,"loja-xian","-x"],[31,18.5,7,7,"loja-xian","-x"],[31,25.5,7,7,"loja-xian","-x"],[38,-16.333,7,7.333,"loja-xian","+x"],[38,-9,7,7.333,"loja-xian","+x"],[38,-1.667,7,7.333,"loja-xian","+x"],[38,11.5,7,7,"loja-xian","+x"],[38,18.5,7,7,"loja-xian","+x"],[38,25.5,7,7,"loja-xian","+x"],[54,-36.167,8,7.667,"loja-xian","-x"],[54,-28.5,8,7.667,"loja-xian","-x"],[54,-20.833,8,7.667,"loja-xian","-x"],[54,-13.167,8,7.667,"loja-xian","-x"],[54,-5.5,8,7.667,"loja-xian","-x"],[54,2.167,8,7.667,"loja-xian","-x"],[54,9.833,8,7.667,"loja-xian","-x"],[54,17.5,8,7.667,"loja-xian","-x"],[54,25.167,8,7.667,"loja-xian","-x"],[23,-36.5,6,7,"loja-xian","+z"],[29,-36.5,6,7,"loja-xian","+z"],[35,-36.5,6,7,"loja-xian","+z"],[41,-36.5,6,7,"loja-xian","+z"],[-29,42,6,8,"loja-xian","-z"],[-23,42,6,8,"loja-xian","-z"],[-17,42,6,8,"loja-xian","-z"],[-11,42,6,8,"loja-xian","-z"],[-5,42,6,8,"loja-xian","-z"],[1,42,6,8,"loja-xian","-z"],[7,42,6,8,"loja-xian","-z"],[13,42,6,8,"loja-xian","-z"],[19,42,6,8,"loja-xian","-z"],[25,42,6,8,"loja-xian","-z"],[31,42,6,8,"loja-xian","-z"],[37,42,6,8,"loja-xian","-z"],[43,42,6,8,"loja-xian","-z"],[49,42,6,8,"loja-xian","-z"],[55,42,6,8,"loja-xian","-z"],[23.5,-21.5,7,0.6,"paifang",null],[45.75,27.5,7,0.6,"paifang",null],[30,-27,3.2,2.4,"quiosque","+z"],[42,-26,3.2,2.4,"quiosque","+z"]]
 const normal = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] } as const
 const loja = (x: number, z: number, d: number, frente: Box['frente']) => ({ x, z, w: 8, d, kind: 'loja-xian', frente })
 
-describe('Xi\'an · Beiyuanmen: área caminhável (lote 7496)', () => {
+describe('Xi\'an · Beiyuanmen: área caminhável (lote 11740)', () => {
   it('bateu o lote e parou; os outros eixos ficam como estavam', () => {
     const md = medir(m, xian)
-    expect(md.area).toBeGreaterThanOrEqual(7496)
-    expect(md.area).toBeLessThan(11000)
+    expect(md.area).toBeGreaterThanOrEqual(11740)
+    expect(md.area).toBeLessThan(15000)
+    expect(m.bounds).toEqual({ minX: -80, maxX: 58, minZ: -40, maxZ: 46 })
     // o eixo kit é do motor visual (casas-loja próprias de Xi'an), não deste lote
     expect(md.ruas).toBe(0)
     expect(md.ambiente).toBe(0)
@@ -43,6 +46,15 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 7496)', () => {
     expect(m.multidao).toBe(multidaoXian)
     expect(m.ruas).toBeUndefined()
     expect(m.ambiente).toBeUndefined()
+  })
+
+  it('o lote 7496 (índices 18..68) continua idêntico e o lote novo só vem depois', () => {
+    const r = (n: number) => Math.round(n * 1000) / 1000
+    expect(m.boxes.slice(18, 69).map(b => [r(b.x), r(b.z), r(b.w), r(b.d), b.kind, b.frente ?? null])).toEqual(LOTE_7496)
+    const novos = m.boxes.slice(69)
+    expect(novos.length).toBeGreaterThan(0)
+    // o lote novo fica todo a oeste da Beiyuanmen, longe dos moradores e da viela 化觉巷
+    for (const b of novos) expect(b.x + b.w / 2, JSON.stringify(b)).toBeLessThanOrEqual(-12.5)
   })
 
   it('nenhuma caixa invade outra, e tudo cabe nos limites', () => {
@@ -107,6 +119,25 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 7496)', () => {
     for (const x of [-20, 20, 50]) expect(larguraLivre({ x, z: 33.5 }, 'z'), `rua da Estação x=${x}`).toBeGreaterThanOrEqual(6)
   })
 
+  it('ruas novas do oeste com 6–9 m entre paredes e travessas com ≥ 4 m', () => {
+    const ruas: [string, number][] = [['大学习巷', -23.5], ['北广济街', -45.5], ['大麦市街', -67.75]]
+    for (const [nome, x] of ruas) for (const z of [-20, 0, 12, 22]) {
+      if (nome === '大学习巷' && z <= 0) continue // nasce na fachada sul da Mesquita (z 0 é o cruzamento com a travessa)
+      const l = larguraLivre({ x, z }, 'x')
+      expect(l, `${nome} z=${z}`).toBeGreaterThanOrEqual(6)
+      expect(l, `${nome} z=${z}`).toBeLessThanOrEqual(9.05)
+    }
+    for (const x of [-76, -56, -38]) {
+      const l = larguraLivre({ x, z: -29 }, 'z')
+      expect(l, `红埠街 x=${x}`).toBeGreaterThanOrEqual(6)
+      expect(l, `红埠街 x=${x}`).toBeLessThanOrEqual(9.05)
+    }
+    for (const x of [-60, -40]) expect(larguraLivre({ x, z: -7.5 }, 'z'), `光明巷 x=${x}`).toBeGreaterThanOrEqual(4)
+    expect(larguraLivre({ x: -32.25, z: -8 }, 'x'), 'beco oeste da Mesquita').toBeGreaterThanOrEqual(4)
+    expect(larguraLivre({ x: -31, z: 1 }, 'z'), 'travessa sul da Mesquita').toBeGreaterThanOrEqual(4)
+    for (const x of [-75, -56]) expect(larguraLivre({ x, z: 33.5 }, 'z'), `rua da Estação x=${x}`).toBeGreaterThanOrEqual(6)
+  })
+
   it('passa-se por baixo de cada paifang com folga', () => {
     const arcos = m.boxes.filter(b => b.kind === 'paifang')
     expect(arcos.length).toBeGreaterThanOrEqual(1)
@@ -130,6 +161,15 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 7496)', () => {
       'rua da Estação leste': { x: 55, z: 33 },
       'rua da Estação oeste': { x: -30, z: 36 },
       'atrás da Torre': { x: 0, z: -38.5 },
+      'largo oeste da Torre': { x: -22, z: -28 },
+      '大学习巷 diante da Mesquita': { x: -23.5, z: 1 },
+      'beco oeste da Mesquita': { x: -32.25, z: -8 },
+      '北广济街': { x: -45.5, z: 0 },
+      '光明巷': { x: -56.5, z: -7.5 },
+      '大麦市街': { x: -67.75, z: 10 },
+      '红埠街 ponta oeste': { x: -78, z: -29 },
+      'canto SO da rua da Estação': { x: -79, z: 37 },
+      'canto NO do 大麦市街': { x: -70, z: -26 },
     }
     for (const [nome, p] of Object.entries(destinos)) {
       expect(isBlocked(m, p), nome).toBe(false)
