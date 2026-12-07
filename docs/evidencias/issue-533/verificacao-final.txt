@@ -1,0 +1,6 @@
+npm run check  → exit 0 (tsc + vitest completo + peso + currículo + validar-entrega + escala)
+npm run build  → exit 0
+npx vitest run src/core/kyoto-fios-revisao.test.ts src/core/kara.test.ts src/core/matsuri.test.ts → 95 passed
+npm run metas -- kyoto --eixo missoes --minimo 2 → exit 0 (2 / 2)
+npm run lexico → exit 0 (nós novos dentro da régua)
+npm run curriculo -- --checar → matriz do currículo em dia
