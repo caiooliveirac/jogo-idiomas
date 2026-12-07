@@ -23,10 +23,25 @@ function joint(parent: THREE.Object3D, x: number, y: number) {
   return pivot
 }
 
-export function person(color: string, scale = 1, apron?: string) {
+// Variedade procedural do boneco simples (moradores sem `.glb`): pele, cabelo, calça, sapato e porte
+// sorteados da semente; a cor da roupa (`color`) é do conteúdo e não muda, para o morador continuar reconhecível.
+const PELES = ['#dca780', '#c68e66', '#a8714f', '#e8bf9a', '#8a5a3c']
+const CABELOS = ['#49372d', '#2a211c', '#8a6a3e', '#b9b2a6', '#6b3a22', '#d0b070']
+const CALCAS = ['#414853', '#3b3f2f', '#5a4a3a', '#2f3a52', '#6a6a6a']
+const SAPATOS = ['#503b31', '#2a2a2a', '#6b4a2e']
+
+export function person(color: string, scale = 1, apron?: string, semente?: number) {
   const root = new THREE.Group()
-  const skin = '#dca780', hair = '#49372d', pants = '#414853', boots = '#503b31'
+  let skin = '#dca780', hair = '#49372d', pants = '#414853', boots = '#503b31', porte = 1
+  if (semente !== undefined) {
+    let a = (semente >>> 0) || 1
+    const sorte = () => { a = (Math.imul(a ^ (a >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) >>> 0; return a / 4294967296 }
+    const de = <T,>(l: T[]) => l[Math.floor(sorte() * l.length)]
+    skin = de(PELES); hair = de(CABELOS); pants = de(CALCAS); boots = de(SAPATOS)
+    porte = 0.92 + sorte() * 0.16
+  }
   const body = joint(root, 0, 0)
+  body.scale.x = porte // só a largura: a profundidade fica, para o passo (IK no eixo z) não patinar
   part(body, pants, round, 0, 0.92, 0, 0.175, 0.145, 0.125)
   part(body, color, taper, 0, 1.20, 0, 0.215, 0.49, 0.138)
   part(body, color, round, 0, 1.398, 0, 0.237, 0.089, 0.132)

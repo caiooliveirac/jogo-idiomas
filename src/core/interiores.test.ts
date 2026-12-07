@@ -738,6 +738,8 @@ describe('auditoria #133: transições e navegação reais', () => {
         },
         {
           ...joris,
+          // parado junto à porta (sem ronda): o caso é a prioridade do closedNear, não a rotina viva
+          ronda: undefined,
           at: { x: padariaHugInterior.portal.returnAt.x + 0.6, z: padariaHugInterior.portal.returnAt.z },
           capitulos: [{ node: 'joris_c2', if: ['sommer:platz', 'dia:qui'], done: 'joris:c2' }],
         },

@@ -1,6 +1,7 @@
 // Modelos 3D pintados (Meshy, acervo do jogo antigo; procedência em public/modelos/CREDITOS.md).
 // Carregam depois da cena: até chegarem, fica o boneco simples; se falharem, ele continua.
 import * as THREE from 'three'
+import { sorteador } from '../core/comportamento.ts'
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
@@ -148,7 +149,8 @@ function materialSombraContato() {
   return sombraMat
 }
 
-export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[]): Promise<Ator | null> {
+/** `semente`: variação repetível por personagem (ritmo, transição e fase inicial do Idle); sem ela, sorteio livre. */
+export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[], semente?: number): Promise<Ator | null> {
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
   const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
   if (!g) return null
@@ -205,9 +207,13 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     passos.delete(nomeClip)
   }
   // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
-  const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
+  const sorte = semente === undefined ? Math.random : sorteador(semente >>> 0)
+  const proprio = 0.92 + sorte() * 0.16, transicao = 0.25 + sorte() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
-  acoes.get(cur)?.play()
+  const inicial = acoes.get(cur)
+  // fase própria no clipe parado: vizinhos carregados juntos não respiram em uníssono
+  if (inicial) inicial.time = sorte() * inicial.getClip().duration
+  inicial?.play()
   // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
   const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
   return {

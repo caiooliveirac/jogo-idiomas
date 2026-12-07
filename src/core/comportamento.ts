@@ -84,8 +84,18 @@ const CORRER = 2.7, ANDAR = 0.2
 /** parada mais curta que isso (s) não interrompe o andar: evita piscar entre andar e parado na meia-volta */
 const FOLGA_PARADA = 0.4
 
-export function comportamento(id: string, perfil: Perfil): Comportamento {
-  const r = sorteador(sementeDe(id))
+/** O que se faz parado num lugar da rotina quando o perfil não diz nada próprio dele (ronda com `lugar`). */
+export const GESTO_DO_LUGAR: Partial<Record<string, Gesto>> = {
+  barraca: 'inspecionar', vitrine: 'olhar', fonte: 'olhar', marco: 'olhar', banco: 'cansado',
+  bachle: 'olhar', mapa: 'telefone', estante: 'arrumar', balcao: 'cobrar', entrega: 'carregar',
+}
+
+/**
+ * `sementeExtra` (ex.: a semente da entrada na cidade) muda a sequência de gestos sem perder a repetibilidade:
+ * o mesmo morador começa noutra atividade a cada visita, e vizinhos com o mesmo perfil não gesticulam em uníssono.
+ */
+export function comportamento(id: string, perfil: Perfil, sementeExtra = 0): Comportamento {
+  const r = sorteador((sementeDe(id) ^ Math.imul(sementeExtra >>> 0, 0x9e3779b1)) >>> 0)
   const entre = ([a, b]: [number, number]) => a + (b - a) * r()
   let atual: Gesto = perfil.ocioso[0]?.gesto ?? 'ocioso'
   let ate = 0
@@ -102,6 +112,8 @@ export function comportamento(id: string, perfil: Perfil): Comportamento {
   let lugarAntes: string | undefined
   function sortearOcioso(t: number, lugar?: string) {
     const doLugar = perfil.ocioso.filter(a => !a.lugar || a.lugar === lugar)
+    const proprio = lugar ? GESTO_DO_LUGAR[lugar] : undefined
+    if (lugar && proprio && !perfil.ocioso.some(a => a.lugar === lugar)) doLugar.push({ gesto: proprio, dur: [2.5, 5], peso: 4, lugar })
     const base = doLugar.length ? doLugar : perfil.ocioso.filter(a => !a.lugar)
     // nunca repete a mesma atividade em seguida quando há outra
     const outras = base.filter(a => a.gesto !== atual)
