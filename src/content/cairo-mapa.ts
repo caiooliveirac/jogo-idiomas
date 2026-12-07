@@ -67,4 +67,18 @@ export const cairoMapa: MapData = {
   ],
   stations: [{ id: 'cairo', at: { x: 0, z: 28 }, label: 'محطة مصر' }],
   interiors: cairoInteriors,
+  // Céu, luz e chão próprios (Art Bible §4, #481): vale do Nilo / Muqattam (~30°N, sol de inverno mais
+  // alto que em Freiburg/Strasbourg/Kyoto/Xi'an), ar seco luminoso com poeira fina (céu pálido e turvo,
+  // Mie largo), sol direto intenso e rebote quente de arenito; névoa dourada discreta que casa com o
+  // horizonte ocre do Muqattam (PALETA_HORIZONTE.egito), AO quente de pedra e lajes de arenito claro.
+  // A noite e os lampiões seguem o ciclo comum (core/luz.ts pesa o perfil por `1 - noite`).
+  ambiente: {
+    ceu: { turbidity: 9, rayleigh: 1.15, mieCoefficient: 0.013, mieDirectionalG: 0.88, fundoDia: '#d6d8ca', fundoNoite: '#1f1b34', intensidadeAmbiente: 0.38 },
+    luz: {
+      corSol: '#ffe6b8', intensidadeSol: 1.18, ceuHemi: '#c3d2d6', chaoHemi: '#b08a5e', intensidadeHemi: 0.9,
+      corNevoa: '#dcc49a', densidadeNevoa: 1.15, exposicao: 0.99, peso: 0.52, corAO: '#362a20', intensidadeAO: 2.8,
+      elevacao: 16, azimute: -14,
+    },
+    chao: 'chao_cairo.jpg', // Poly Haven sandstone_blocks_08 (CC0), ver public/texturas/CREDITOS.md
+  },
 }
