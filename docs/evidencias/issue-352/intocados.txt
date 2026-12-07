@@ -1,0 +1,1 @@
+(vazio = nenhum arquivo protegido alterado)
