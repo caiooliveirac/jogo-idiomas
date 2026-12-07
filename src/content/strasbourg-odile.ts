@@ -73,7 +73,7 @@ function cenas(n: Level): Dialog {
         reply: [diz({
           A1: ['C’est le signe des pharmacies en France.', 'É o sinal das farmácias na França.'],
           A2: ['C’est le signe des pharmacies : on la voit de loin, la nuit aussi.', 'É o sinal das farmácias: dá para vê-la de longe, de noite também.'],
-          B1: ['C’est le signe des pharmacies en France : on voit la croix verte de loin, et la nuit, elle montre la pharmacie de garde.', 'É o sinal das farmácias na França: dá para ver a cruz verde de longe, e à noite ela mostra a farmácia de plantão.'],
+          B1: ['C’est le signe des pharmacies en France : on voit la croix verte de loin, du bout de la rue.', 'É o sinal das farmácias na França: dá para ver a cruz verde de longe, do fim da rua.'],
         })],
       },
       { // certa: diz o sintoma com a forma certa e aceita o conselho; ela entrega o medicamento e grava a flag
