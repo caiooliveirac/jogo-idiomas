@@ -446,7 +446,12 @@
         "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "hanna", "de": "Hallo! Ich bin Hanna. Frischer Honig und Äpfel!", "pt": "Olá! Eu sou a Hanna. Mel fresco e maçãs!" },
-          { "who": "hanna", "de": "Der Honig kostet zwei Euro fünfzig.", "pt": "O mel custa dois euros e cinquenta." }
+          { "who": "hanna", "de": "Der Honig kostet zwei Euro fünfzig.", "pt": "O mel custa dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" },
+          { "who": "hanna", "de": "Das Segel ist weiß.", "pt": "A vela é branca.", "if": "rev:segel" }
         ],
         "choices": [
           {
@@ -852,7 +857,11 @@
         "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "hanna", "de": "Guten Morgen! Ich bin Hanna. Heute habe ich frischen Schwarzwaldhonig und knackige Äpfel.", "pt": "Bom dia! Eu sou a Hanna. Hoje tenho mel fresco da Floresta Negra e maçãs crocantes." },
-          { "who": "hanna", "de": "Ein Glas Honig kostet zwei Euro fünfzig.", "pt": "Um pote de mel custa dois euros e cinquenta." }
+          { "who": "hanna", "de": "Ein Glas Honig kostet zwei Euro fünfzig.", "pt": "Um pote de mel custa dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" }
         ],
         "choices": [
           {
@@ -1259,7 +1268,11 @@
         "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "hanna", "de": "Guten Morgen auf dem Münstermarkt! Ich bin Hanna. Heute gibt es dunklen Schwarzwaldhonig und erntefrische Äpfel.", "pt": "Bom dia na feira do Münster! Eu sou a Hanna. Hoje tem mel escuro da Floresta Negra e maçãs recém-colhidas." },
-          { "who": "hanna", "de": "Regulär kostet das Glas zwei Euro fünfzig.", "pt": "O preço normal do pote é dois euros e cinquenta." }
+          { "who": "hanna", "de": "Regulär kostet das Glas zwei Euro fünfzig.", "pt": "O preço normal do pote é dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" }
         ],
         "choices": [
           {

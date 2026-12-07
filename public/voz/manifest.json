@@ -7461,6 +7461,56 @@
       "pt": "O mel custa dois euros e cinquenta."
     },
     {
+      "id": "hanna-1no9p9g",
+      "file": "hanna-1no9p9g.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Tafel ist alt.",
+      "pt": "A placa é antiga."
+    },
+    {
+      "id": "hanna-1sb4fpo",
+      "file": "hanna-1sb4fpo.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Geschichte ist schön.",
+      "pt": "A história é bonita."
+    },
+    {
+      "id": "hanna-82xc1c",
+      "file": "hanna-82xc1c.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Kaufhaus ist rot.",
+      "pt": "O Kaufhaus é vermelho."
+    },
+    {
+      "id": "hanna-1p00orl",
+      "file": "hanna-1p00orl.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sag mir die Wahrheit!",
+      "pt": "Me diga a verdade!"
+    },
+    {
+      "id": "hanna-5fkgcr",
+      "file": "hanna-5fkgcr.mp3",
+      "voice": "hanna",
+      "scene": "A1 hanna_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Segel ist weiß.",
+      "pt": "A vela é branca."
+    },
+    {
       "id": "hanna-1j31uze",
       "file": "hanna-1j31uze.mp3",
       "voice": "hanna",
@@ -7739,6 +7789,136 @@
       "lang": "de",
       "de": "Auf der Tafel steht: „Kaufhaus · 1520 · Handel am Münsterplatz“.",
       "pt": "Na placa está escrito: “Kaufhaus · 1520 · Comércio na Münsterplatz”."
+    },
+    {
+      "id": "klara-eysjmh",
+      "file": "klara-eysjmh.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Zug kommt gleich.",
+      "pt": "O trem já vem."
+    },
+    {
+      "id": "klara-f2fzbd",
+      "file": "klara-f2fzbd.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich lese gern ein Buch.",
+      "pt": "Eu gosto de ler um livro."
+    },
+    {
+      "id": "klara-1cg6oyh",
+      "file": "klara-1cg6oyh.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich schreibe heute einen Brief.",
+      "pt": "Hoje eu escrevo uma carta."
+    },
+    {
+      "id": "klara-hilmh3",
+      "file": "klara-hilmh3.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Buchhandlung ist da drüben.",
+      "pt": "A livraria fica ali do outro lado."
+    },
+    {
+      "id": "klara-13x45sc",
+      "file": "klara-13x45sc.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Elsass ist nicht weit.",
+      "pt": "A Alsácia não fica longe."
+    },
+    {
+      "id": "klara-1keeokb",
+      "file": "klara-1keeokb.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Gewürz ist gut.",
+      "pt": "A especiaria é boa."
+    },
+    {
+      "id": "klara-9t5nae",
+      "file": "klara-9t5nae.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Waldhonig ist sehr gut.",
+      "pt": "O mel silvestre é muito bom."
+    },
+    {
+      "id": "klara-18jbmhw",
+      "file": "klara-18jbmhw.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Der Preis ist gut.",
+      "pt": "O preço é bom."
+    },
+    {
+      "id": "klara-1fzqqst",
+      "file": "klara-1fzqqst.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute gibt es Rabatt.",
+      "pt": "Hoje tem desconto."
+    },
+    {
+      "id": "klara-x202p9",
+      "file": "klara-x202p9.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich esse gern Honig.",
+      "pt": "Eu gosto de comer mel."
+    },
+    {
+      "id": "klara-kojie0",
+      "file": "klara-kojie0.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Brot ist frisch.",
+      "pt": "O pão está fresco."
+    },
+    {
+      "id": "klara-98bllf",
+      "file": "klara-98bllf.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute ist viel Wind.",
+      "pt": "Hoje venta muito."
+    },
+    {
+      "id": "klara-ilzew6",
+      "file": "klara-ilzew6.mp3",
+      "voice": "klara",
+      "scene": "A1 klara_oi",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Boot ist blau.",
+      "pt": "O barco é azul."
     },
     {
       "id": "klara-12b91t5",

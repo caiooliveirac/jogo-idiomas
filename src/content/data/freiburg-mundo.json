@@ -590,7 +590,20 @@
         "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Hallo! Ich bin Klara. Schau die Tafel am Kaufhaus!", "pt": "Olá! Eu sou a Klara. Olha a placa no Kaufhaus!" },
-          { "who": "klara", "de": "Auf der Tafel steht: „Kaufhaus · 1520 · Handel am Münsterplatz“.", "pt": "Na placa está escrito: “Kaufhaus · 1520 · Comércio na Münsterplatz”.", "pista": true }
+          { "who": "klara", "de": "Auf der Tafel steht: „Kaufhaus · 1520 · Handel am Münsterplatz“.", "pt": "Na placa está escrito: “Kaufhaus · 1520 · Comércio na Münsterplatz”.", "pista": true },
+          { "who": "klara", "de": "Der Zug kommt gleich.", "pt": "O trem já vem.", "if": "rev:zug" },
+          { "who": "klara", "de": "Ich lese gern ein Buch.", "pt": "Eu gosto de ler um livro.", "if": "rev:buch" },
+          { "who": "klara", "de": "Ich schreibe heute einen Brief.", "pt": "Hoje eu escrevo uma carta.", "if": "rev:brief" },
+          { "who": "klara", "de": "Die Buchhandlung ist da drüben.", "pt": "A livraria fica ali do outro lado.", "if": "rev:buchhandlung" },
+          { "who": "klara", "de": "Das Elsass ist nicht weit.", "pt": "A Alsácia não fica longe.", "if": "rev:elsass" },
+          { "who": "klara", "de": "Das Gewürz ist gut.", "pt": "A especiaria é boa.", "if": "rev:gewürz" },
+          { "who": "klara", "de": "Der Waldhonig ist sehr gut.", "pt": "O mel silvestre é muito bom.", "if": "rev:waldhonig" },
+          { "who": "klara", "de": "Der Preis ist gut.", "pt": "O preço é bom.", "if": "rev:preis" },
+          { "who": "klara", "de": "Heute gibt es Rabatt.", "pt": "Hoje tem desconto.", "if": "rev:rabatt" },
+          { "who": "klara", "de": "Ich esse gern Honig.", "pt": "Eu gosto de comer mel.", "if": "rev:honig" },
+          { "who": "klara", "de": "Das Brot ist frisch.", "pt": "O pão está fresco.", "if": "rev:frisch" },
+          { "who": "klara", "de": "Heute ist viel Wind.", "pt": "Hoje venta muito.", "if": "rev:wind" },
+          { "who": "klara", "de": "Das Boot ist blau.", "pt": "O barco é azul.", "if": "rev:blau" }
         ],
         "choices": [
           {
@@ -1146,7 +1159,20 @@
         "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Hallo! Ich bin Klara und erkläre Besuchern das Historische Kaufhaus.", "pt": "Olá! Eu sou a Klara e apresento o Historisches Kaufhaus aos visitantes." },
-          { "who": "klara", "de": "Auf der Tafel steht: „Erbaut 1520 — Handel, Markt und Zoll am Münsterplatz“.", "pt": "Na placa está escrito: “Construído em 1520 — Comércio, feira e alfândega na Münsterplatz”.", "pista": true }
+          { "who": "klara", "de": "Auf der Tafel steht: „Erbaut 1520 — Handel, Markt und Zoll am Münsterplatz“.", "pt": "Na placa está escrito: “Construído em 1520 — Comércio, feira e alfândega na Münsterplatz”.", "pista": true },
+          { "who": "klara", "de": "Der Zug kommt gleich.", "pt": "O trem já vem.", "if": "rev:zug" },
+          { "who": "klara", "de": "Ich lese gern ein Buch.", "pt": "Eu gosto de ler um livro.", "if": "rev:buch" },
+          { "who": "klara", "de": "Ich schreibe heute einen Brief.", "pt": "Hoje eu escrevo uma carta.", "if": "rev:brief" },
+          { "who": "klara", "de": "Die Buchhandlung ist da drüben.", "pt": "A livraria fica ali do outro lado.", "if": "rev:buchhandlung" },
+          { "who": "klara", "de": "Das Elsass ist nicht weit.", "pt": "A Alsácia não fica longe.", "if": "rev:elsass" },
+          { "who": "klara", "de": "Das Gewürz ist gut.", "pt": "A especiaria é boa.", "if": "rev:gewürz" },
+          { "who": "klara", "de": "Der Waldhonig ist sehr gut.", "pt": "O mel silvestre é muito bom.", "if": "rev:waldhonig" },
+          { "who": "klara", "de": "Der Preis ist gut.", "pt": "O preço é bom.", "if": "rev:preis" },
+          { "who": "klara", "de": "Heute gibt es Rabatt.", "pt": "Hoje tem desconto.", "if": "rev:rabatt" },
+          { "who": "klara", "de": "Ich esse gern Honig.", "pt": "Eu gosto de comer mel.", "if": "rev:honig" },
+          { "who": "klara", "de": "Das Brot ist frisch.", "pt": "O pão está fresco.", "if": "rev:frisch" },
+          { "who": "klara", "de": "Heute ist viel Wind.", "pt": "Hoje venta muito.", "if": "rev:wind" },
+          { "who": "klara", "de": "Das Boot ist blau.", "pt": "O barco é azul.", "if": "rev:blau" }
         ],
         "choices": [
           {
@@ -1702,7 +1728,20 @@
         "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
         "lines": [
           { "who": "klara", "de": "Guten Tag! Ich bin Klara und führe Gäste durch die Geschichte rund um das Historische Kaufhaus.", "pt": "Bom dia! Eu sou a Klara e guio visitantes pela história ao redor do Historisches Kaufhaus." },
-          { "who": "klara", "de": "Lies mal die alte Tafel neben dem Bogen: „Erbaut ab 1520 als städtisches Zoll- und Handelshaus am Münsterplatz“.", "pt": "Leia a placa antiga ao lado do arco: “Construído a partir de 1520 como casa municipal de alfândega e comércio na Münsterplatz”.", "pista": true }
+          { "who": "klara", "de": "Lies mal die alte Tafel neben dem Bogen: „Erbaut ab 1520 als städtisches Zoll- und Handelshaus am Münsterplatz“.", "pt": "Leia a placa antiga ao lado do arco: “Construído a partir de 1520 como casa municipal de alfândega e comércio na Münsterplatz”.", "pista": true },
+          { "who": "klara", "de": "Der Zug kommt gleich.", "pt": "O trem já vem.", "if": "rev:zug" },
+          { "who": "klara", "de": "Ich lese gern ein Buch.", "pt": "Eu gosto de ler um livro.", "if": "rev:buch" },
+          { "who": "klara", "de": "Ich schreibe heute einen Brief.", "pt": "Hoje eu escrevo uma carta.", "if": "rev:brief" },
+          { "who": "klara", "de": "Die Buchhandlung ist da drüben.", "pt": "A livraria fica ali do outro lado.", "if": "rev:buchhandlung" },
+          { "who": "klara", "de": "Das Elsass ist nicht weit.", "pt": "A Alsácia não fica longe.", "if": "rev:elsass" },
+          { "who": "klara", "de": "Das Gewürz ist gut.", "pt": "A especiaria é boa.", "if": "rev:gewürz" },
+          { "who": "klara", "de": "Der Waldhonig ist sehr gut.", "pt": "O mel silvestre é muito bom.", "if": "rev:waldhonig" },
+          { "who": "klara", "de": "Der Preis ist gut.", "pt": "O preço é bom.", "if": "rev:preis" },
+          { "who": "klara", "de": "Heute gibt es Rabatt.", "pt": "Hoje tem desconto.", "if": "rev:rabatt" },
+          { "who": "klara", "de": "Ich esse gern Honig.", "pt": "Eu gosto de comer mel.", "if": "rev:honig" },
+          { "who": "klara", "de": "Das Brot ist frisch.", "pt": "O pão está fresco.", "if": "rev:frisch" },
+          { "who": "klara", "de": "Heute ist viel Wind.", "pt": "Hoje venta muito.", "if": "rev:wind" },
+          { "who": "klara", "de": "Das Boot ist blau.", "pt": "O barco é azul.", "if": "rev:blau" }
         ],
         "choices": [
           {
