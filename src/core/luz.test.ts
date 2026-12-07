@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { horaAtual, luzDaHora, type AmbienteLuz } from './luz.ts'
 
 const FREIBURG = freiburgMapa.ambiente!.luz!
 const STRASBOURG = strasbourgMapa.ambiente!.luz!
+const KYOTO = kyotoMapa.ambiente!.luz!
 const OUTRA: AmbienteLuz = { corSol: '#fff4e6', intensidadeSol: 0.9, ceuHemi: '#d6e2f0', corNevoa: '#d8dde4', densidadeNevoa: 1.2, exposicao: 0.95, elevacao: 3 }
 
 describe('luz pela hora', () => {
@@ -129,6 +131,45 @@ describe('luz com perfil da cidade (MapData.ambiente.luz)', () => {
     for (const h of [10, 13, 15]) {
       const dens = luzDaHora(h, STRASBOURG).densidadeNevoa
       expect(dens).toBeGreaterThan(luzDaHora(h).densidadeNevoa)
+      expect(1 - Math.exp(-((40 * dens) ** 2))).toBeLessThan(0.1)
+    }
+  })
+  it('Kyoto (perfil real) dá luz diferente de Freiburg, Strasbourg e do padrão de dia, com sol mais alto e azimute próprio', () => {
+    for (const h of [10, 12.5, 15]) {
+      const p = luzDaHora(h), fr = luzDaHora(h, FREIBURG), st = luzDaHora(h, STRASBOURG), ky = luzDaHora(h, KYOTO)
+      for (const b of [p, fr, st]) {
+        expect(ky).not.toEqual(b)
+        expect(ky.corSol, `corSol ${h}h`).not.toBe(b.corSol)
+        expect(ky.ceuHemi, `ceuHemi ${h}h`).not.toBe(b.ceuHemi)
+        expect(ky.chaoHemi, `chaoHemi ${h}h`).not.toBe(b.chaoHemi)
+        expect(ky.corNevoa, `corNevoa ${h}h`).not.toBe(b.corNevoa)
+        expect(ky.intensidadeSol).not.toBeCloseTo(b.intensidadeSol, 4)
+        expect(ky.intensidadeHemi).not.toBeCloseTo(b.intensidadeHemi, 4)
+        expect(ky.densidadeNevoa).not.toBeCloseTo(b.densidadeNevoa, 6)
+        expect(ky.exposicao).not.toBeCloseTo(b.exposicao, 4)
+        expect(ky.elevacao).toBeGreaterThan(b.elevacao) // ~35°N: sol mais alto
+        expect(ky.azimute).not.toBeCloseTo(b.azimute, 4)
+      }
+    }
+  })
+  it('à noite Kyoto segue o ciclo comum (lua e lampiões iguais)', () => {
+    expect(luzDaHora(23, KYOTO)).toEqual(luzDaHora(23))
+    expect(luzDaHora(0, KYOTO)).toEqual(luzDaHora(0))
+  })
+  it('com o perfil de Kyoto passa sem salto minuto a minuto', () => {
+    for (let m = 0; m < 24 * 60; m++) {
+      const a = luzDaHora(m / 60, KYOTO), b = luzDaHora((m + 1) / 60, KYOTO)
+      expect(Math.abs(a.intensidadeSol - b.intensidadeSol)).toBeLessThan(0.05)
+      expect(Math.abs(a.densidadeNevoa - b.densidadeNevoa)).toBeLessThan(0.001)
+      expect(Math.abs(a.exposicao - b.exposicao)).toBeLessThan(0.02)
+      expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
+    }
+  })
+  it('a névoa de montanha de Kyoto fica entre a de Freiburg e a de Strasbourg, discreta de dia', () => {
+    for (const h of [10, 13, 15]) {
+      const dens = luzDaHora(h, KYOTO).densidadeNevoa
+      expect(dens).toBeGreaterThan(luzDaHora(h, FREIBURG).densidadeNevoa)
+      expect(dens).toBeLessThan(luzDaHora(h, STRASBOURG).densidadeNevoa)
       expect(1 - Math.exp(-((40 * dens) ** 2))).toBeLessThan(0.1)
     }
   })
