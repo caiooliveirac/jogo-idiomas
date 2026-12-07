@@ -254,3 +254,94 @@ describe('Kyoto: lições 11 e 12 do Irodori Starter A1', () => {
     }
   })
 })
+
+describe('Kyoto L11/L12: revisão (romaji, distratores, produções coerentes, kanji por nível)', () => {
+  const novos = ['aoi_hobby', 'aoi_folga', 'aoi_perfil', 'sora_aviso', 'sora_convite', 'sora_mensagem']
+
+  it('romaji «…» em toda fala, escolha e réplica do A1 e em nenhuma do A2/B1', () => {
+    for (const lvl of LEVELS) {
+      for (const id of novos) {
+        const n = kyoto.dialog[lvl][id]
+        const pts = [
+          ...n.lines.map(l => l.pt),
+          ...n.choices.flatMap(c => [c.pt, ...(c.reply ?? []).map(r => r.pt)]),
+        ]
+        for (const pt of pts) {
+          if (lvl === 'A1') expect(pt, `A1 ${id}`).toMatch(/^«[^»]+» \S/)
+          else expect(pt, `${lvl} ${id}`).not.toMatch(/[«»]/)
+        }
+      }
+    }
+  })
+
+  it('toda escolha errada reformula na boca do morador e nenhum nó novo encerra o jogo', () => {
+    for (const lvl of LEVELS) {
+      for (const id of novos) {
+        const n = kyoto.dialog[lvl][id]
+        const erradas = n.choices.filter(c => !c.ok)
+        expect(erradas.length, `${lvl} ${id} tem distrator`).toBeGreaterThan(0)
+        for (const c of erradas) {
+          expect(c.reply?.length, `${lvl} ${id}: "${c.de}"`).toBeGreaterThan(0)
+          expect(c.next, `${lvl} ${id}: erro não avança`).toBeUndefined()
+        }
+        for (const c of n.choices) expect(c.effect, `${lvl} ${id}`).not.toBe('fim')
+      }
+    }
+  })
+
+  it('produções do hobby gravam o hobby que o jogador disse (nada de "本" virar fotografia)', () => {
+    for (const lvl of LEVELS) {
+      for (const c of kyoto.dialog[lvl].aoi_hobby.choices) {
+        if (c.set?.includes('l11:hobby:ongaku')) for (const p of c.producoes ?? []) expect(p).toMatch(/音楽|おんがく/)
+        if (c.set?.includes('l11:hobby:shashin')) for (const p of c.producoes ?? []) expect(p).toMatch(/写真|しゃしん/)
+      }
+    }
+    const g = newGame(kyoto, kyotoMap, 'A1', { hero: newHero('kyoto') }, rpg)
+    g.state.phase = 'dialogo'
+    g.state.node = 'aoi_hobby'
+    expect(sayFree(g, 'しゅみはしゃしんです。')?.set).toEqual(['l11:hobby:shashin'])
+  })
+
+  it('itens sem forma exigem leitura: o distrator contradiz o perfil, o aviso ou a mensagem', () => {
+    for (const lvl of LEVELS) {
+      const d = kyoto.dialog[lvl]
+      const card = d.aoi_perfil.lines.map(l => l.de).join('\n')
+      const errPerfil = d.aoi_perfil.choices.find(c => !c.ok)!
+      expect(errPerfil.de).toContain('ゲーム')
+      expect(card).toContain('ゲームはあまり好きじゃない')
+
+      const aviso = d.sora_aviso.lines.map(l => l.de).join('\n')
+      const errAviso = d.sora_aviso.choices.find(c => !c.ok)!
+      expect(errAviso.de).toMatch(/今日.*こうぼう/)
+      expect(aviso).toContain('5月8日')
+      expect(aviso).toContain('場所：お寺')
+
+      const msg = d.sora_mensagem.lines.map(l => l.de).join('\n')
+      const errMsg = d.sora_mensagem.choices.find(c => !c.ok)!
+      expect(errMsg.de).toContain('9時')
+      expect(msg).toMatch(/3時/)
+      expect(msg).not.toContain('9時')
+      // Há duas respostas certas à mensagem (aceitar e recusar com educação) e as duas concluem.
+      const certas = d.sora_mensagem.choices.filter(c => c.ok && !c.info)
+      expect(certas.map(c => c.effect)).toEqual(['fechar', 'fechar'])
+      expect(certas.some(c => c.de.includes('行きましょう'))).toBe(true)
+      expect(certas.some(c => c.de.includes('今度'))).toBe(true)
+    }
+  })
+
+  it('formas-chave em todos os níveis: V(ます)に行きます, あまり + negativo, と…で, kanji das datas', () => {
+    const textos = (lvl: Level, ids: string[]) => ids.flatMap(id => {
+      const n = kyoto.dialog[lvl][id]
+      return [...n.lines.map(l => l.de), ...n.choices.flatMap(c => [c.de, ...(c.producoes ?? []), ...(c.reply ?? []).map(r => r.de)])]
+    }).join('\n')
+    for (const lvl of LEVELS) {
+      const l11 = textos(lvl, ['aoi_hobby', 'aoi_folga', 'aoi_perfil'])
+      const l12 = textos(lvl, ['sora_aviso', 'sora_convite', 'sora_mensagem'])
+      expect(l12, lvl).toMatch(/(聞き|食べ|見|飲み)に行きます/)
+      expect(l11, lvl).toMatch(/あまり[^。]*(じゃない|ません)/)
+      expect(l11, lvl).toMatch(/友だちと[^。]+で[^。]+ます/)
+      for (const k of ['読みます', '聞きます', '見ます', '本', '友だち', '何']) expect(l11, `${lvl} ${k}`).toContain(k)
+      for (const k of ['年', '月', '日', '今日', '今週', '今度']) expect(l12, `${lvl} ${k}`).toContain(k)
+    }
+  })
+})
