@@ -12,8 +12,19 @@ export const KNOWLEDGE_TOPICS = [
   'pista',
   'viagem',
   'costume',
+  'interface',
 ] as const
 export type KnowledgeTopic = (typeof KNOWLEDGE_TOPICS)[number]
+
+/** Fronteira estrita: `mundo` (dentro do universo, respondido por NPCs) vs `interface` (FAQ do jogo, só o Guia). */
+export type KnowledgeScope = 'mundo' | 'interface'
+
+/** Destaque real que o Guia pode acionar na cena: mapa, missão, objeto do mundo ou elemento de HUD. */
+export type KnowledgeHighlight =
+  | { kind: 'mapa'; place: string }
+  | { kind: 'quest'; questId: string }
+  | { kind: 'objeto'; objectKind: string; objectId: string; place?: string }
+  | { kind: 'ui'; selector: string; panel?: string }
 
 export interface BilingualText {
   target: string
@@ -45,11 +56,18 @@ export interface KnowledgeIntent {
   intentId: string
   city: string
   topic: KnowledgeTopic
+  /** `mundo` (padrão) ou `interface` (FAQ global, city 'global', owners []). */
+  scope?: KnowledgeScope
   suggestedQuestion: BilingualText
   aliases: {
     pt: string[]
     de?: string[]
     fr?: string[]
+    ja?: string[]
+    zh?: string[]
+    arz?: string[]
+    /** Romanização: romaji (ja), pinyin (zh), transliteração cairotina (arz). */
+    rom?: string[]
   }
   fact: {
     id: string
@@ -57,7 +75,9 @@ export interface KnowledgeIntent {
     text: LeveledText
   }
   owners: string[]
-  referral: KnowledgeReferral
+  /** Ausente nas intenções de interface (não há morador nem lugar do mundo a encaminhar). */
+  referral?: KnowledgeReferral
+  highlight?: KnowledgeHighlight
   unlocksClue?: KnowledgeClueDef
   ifFlag?: string
 }
@@ -68,6 +88,10 @@ export interface NpcKnowledgeProfile {
   city: string
   place: string
   tone: string
+  /** Ofício/profissão do morador (em português, para a ficha e o Guia). */
+  profession: string
+  /** Recortes e limites: o que o morador não sabe / não responde (nunca inventa). */
+  limits: string[]
   knownTopics: KnowledgeTopic[]
   knownIntents: string[]
   intro: LeveledText
@@ -80,10 +104,13 @@ export interface CityKnowledgeMeta {
   lang: string
   notUnderstood: LeveledText
   referralTemplate: LeveledText
+  /** Resposta do morador quando a pergunta é sobre a interface do jogo (fora do universo). */
+  interfaceRefusal: LeveledText
 }
 
 export interface KnowledgeBase {
   v: 1
+  schemaVersion: string
   cities: Record<string, CityKnowledgeMeta>
   npcs: Record<string, NpcKnowledgeProfile>
   intents: KnowledgeIntent[]
@@ -113,6 +140,7 @@ export interface GuideAnswer {
   factData?: Record<string, string | number | boolean>
   reply: BilingualText
   referral?: KnowledgeReferral
+  highlight?: KnowledgeHighlight
   clue?: DiaryEntryInput
   diaryEntry?: DiaryEntryInput
   suggestions: SuggestedQuestion[]
@@ -137,6 +165,9 @@ export interface NpcAnswer {
   factData?: Record<string, string | number | boolean>
   reply: BilingualText
   referral?: KnowledgeReferral
+  highlight?: KnowledgeHighlight
+  /** true quando a pergunta é sobre a interface do jogo: o morador não responde (fora do universo). */
+  outOfUniverse?: boolean
   clue?: DiaryEntryInput
   referralEntry?: DiaryEntryInput
   diaryEntry?: DiaryEntryInput
@@ -178,14 +209,23 @@ const MIN_MATCH_SCORE = 42
 const CITY_SELF_TOKENS: Record<string, ReadonlySet<string>> = {
   freiburg: new Set(['freiburg', 'fribourg']),
   strasbourg: new Set(['strasbourg', 'strassburg']),
+  kyoto: new Set(['kyoto', 'quioto', '京都']),
+  xian: new Set(['xian', 'xi an', '西安']),
+  cairo: new Set(['cairo', 'kairo', 'qahira', 'القاهرة', 'قاهرة']),
+}
+
+/** Escrita CJK (hiragana, katakana, kanji): sem espaço entre palavras → casa por substring. */
+const CJK_RE = /[぀-ヿ㐀-䶿一-鿿]/
+export function hasCJK(s: string): boolean {
+  return CJK_RE.test(s)
 }
 
 /**
- * Normalização determinística multilíngue (`pt`, `de`, `fr`):
- * - caixa baixa
- * - `ß -> ss`, ligaduras `œ -> oe`, `æ -> ae`
- * - remoção de acentos/diacríticos (NFD)
- * - pontuação/apóstrofos/hífens convertidos em espaço simples
+ * Normalização determinística multilíngue (`pt`, `de`, `fr`, `ja`, `zh`, `arz`):
+ * - caixa baixa; `ß -> ss`, ligaduras `œ -> oe`, `æ -> ae`
+ * - remoção de diacríticos latinos (NFD) e de harakat/tatweel árabes; alef (أ إ آ → ا)
+ * - ʿ/ʾ e apóstrofos viram separadores; preserva letras/números Unicode (CJK e árabe)
+ * - pontuação vira espaço simples
  */
 export function normalizeText(input: string): string {
   return input
@@ -195,8 +235,10 @@ export function normalizeText(input: string): string {
     .replace(/æ/g, 'ae')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/['’`-]+/g, ' ')
-    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/[ً-ٰٟـ]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/['’`ʿʾ-]+/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -212,6 +254,13 @@ function foldGermanDigraphs(token: string): string {
   return token.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
 }
 
+/** Dobra dígrafos alemães e o artigo árabe `ال` (الشاي → شاي) para casar variações naturais. */
+function foldToken(token: string): string {
+  let t = foldGermanDigraphs(token)
+  if (t.length > 4 && t.startsWith('ال')) t = t.slice(2)
+  return t
+}
+
 function extractContentTokens(tokens: readonly string[]): string[] {
   const out: string[] = []
   for (const t of tokens) {
@@ -222,10 +271,16 @@ function extractContentTokens(tokens: readonly string[]): string[] {
 
 function tokenMatchStrength(a: string, b: string): number {
   if (a === b) return 1
-  if (a.length >= 4 && b.length >= 4) {
-    const fa = foldGermanDigraphs(a)
-    const fb = foldGermanDigraphs(b)
-    if (fa === fb) return 0.95
+  // CJK sem espaços: casa por contenção de substring (mínimo 2 caracteres para evitar ruído).
+  if (hasCJK(a) || hasCJK(b)) {
+    const minLen = Math.min(a.length, b.length)
+    if (minLen >= 2 && (a.includes(b) || b.includes(a))) return 0.95
+    return 0
+  }
+  const fa = foldToken(a)
+  const fb = foldToken(b)
+  if (fa === fb) return 0.95
+  if (fa.length >= 4 && fb.length >= 4) {
     const minLen = Math.min(fa.length, fb.length)
     const maxLen = Math.max(fa.length, fb.length)
     if (minLen >= 4 && minLen / maxLen >= 0.72 && (fa.startsWith(fb) || fb.startsWith(fa))) {
@@ -238,6 +293,8 @@ function tokenMatchStrength(a: string, b: string): number {
 function containsWholePhrase(haystack: string, needle: string): boolean {
   if (!haystack || !needle) return false
   if (haystack === needle) return true
+  // CJK: não há fronteira de palavra, então a contenção é por substring.
+  if (hasCJK(haystack) || hasCJK(needle)) return haystack.includes(needle)
   return ` ${haystack} `.includes(` ${needle} `)
 }
 
@@ -263,6 +320,9 @@ export function parseKnowledgeBase(raw: unknown): KnowledgeBase {
   if (obj.v !== 1 || !obj.cities || !obj.npcs || !Array.isArray(obj.intents)) {
     throw new Error('Base de conhecimento inválida: campos obrigatórios (v=1, cities, npcs, intents) ausentes.')
   }
+  if (typeof obj.schemaVersion !== 'string' || !obj.schemaVersion) {
+    throw new Error('Base de conhecimento inválida: schemaVersion ausente.')
+  }
   return obj as unknown as KnowledgeBase
 }
 
@@ -273,6 +333,10 @@ function collectIntentAliases(intent: KnowledgeIntent): string[] {
     ...intent.aliases.pt,
     ...(intent.aliases.de ?? []),
     ...(intent.aliases.fr ?? []),
+    ...(intent.aliases.ja ?? []),
+    ...(intent.aliases.zh ?? []),
+    ...(intent.aliases.arz ?? []),
+    ...(intent.aliases.rom ?? []),
     intent.suggestedQuestion.pt,
     intent.suggestedQuestion.target,
   ]
@@ -288,16 +352,24 @@ function collectIntentAliases(intent: KnowledgeIntent): string[] {
   return out
 }
 
-function activeCityIntents(base: KnowledgeBase, cityId: string, flags: WorldFlags): KnowledgeIntent[] {
-  return base.intents.filter(i => i.city === cityId && matchesFlag(i.ifFlag, flags))
+/** Intenções de interface (FAQ global) valem em qualquer cidade; as de mundo só na própria. */
+export function isInterfaceIntent(intent: KnowledgeIntent): boolean {
+  return intent.scope === 'interface'
 }
 
-/** Verifica se o NPC domina a intenção canônica. */
+function activeCityIntents(base: KnowledgeBase, cityId: string, flags: WorldFlags): KnowledgeIntent[] {
+  return base.intents.filter(i =>
+    (i.city === cityId || (isInterfaceIntent(i) && i.city === 'global')) &&
+    matchesFlag(i.ifFlag, flags))
+}
+
+/** Verifica se o NPC domina a intenção canônica (nunca domina intenções de interface). */
 export function npcKnowsIntent(
   base: KnowledgeBase,
   npcId: string,
   intent: KnowledgeIntent,
 ): boolean {
+  if (isInterfaceIntent(intent)) return false
   if (intent.owners.includes(npcId)) return true
   const profile = base.npcs[npcId]
   return Boolean(profile && profile.knownIntents.includes(intent.intentId))
@@ -335,7 +407,7 @@ export function matchIntent(
   for (const item of prepared) {
     const seenFolded = new Set<string>()
     for (const tok of item.bag) {
-      const key = foldGermanDigraphs(tok)
+      const key = foldToken(tok)
       if (seenFolded.has(key)) continue
       seenFolded.add(key)
       docFreq.set(key, (docFreq.get(key) ?? 0) + 1)
@@ -346,7 +418,7 @@ export function matchIntent(
   const selfTokens = CITY_SELF_TOKENS[cityId]
   const tokenIdf = (tok: string): number => {
     if (selfTokens?.has(tok)) return 0.25
-    const df = docFreq.get(foldGermanDigraphs(tok)) ?? 0
+    const df = docFreq.get(foldToken(tok)) ?? 0
     return Math.log((totalDocs + 1) / (df + 0.5)) + 1
   }
 
@@ -513,8 +585,8 @@ function buildClueEntry(cityId: string, clue: KnowledgeClueDef): DiaryEntryInput
 function buildFactEntry(intent: KnowledgeIntent, query: string, level: Level): DiaryEntryInput {
   return {
     id: intent.fact.id, city: intent.city, kind: 'fato', title: `Pergunta: ${query}`,
-    detail: intent.fact.text[level].pt, npcId: intent.referral.npcId,
-    place: intent.referral.place, targetCity: intent.referral.city,
+    detail: intent.fact.text[level].pt, npcId: intent.referral?.npcId,
+    place: intent.referral?.place, targetCity: intent.referral?.city,
   }
 }
 
@@ -570,7 +642,9 @@ export function suggestedQuestions(
   flags?: WorldFlags,
   limit = 6,
 ): SuggestedQuestion[] {
-  const active = activeCityIntents(base, cityId, flags)
+  const all = activeCityIntents(base, cityId, flags)
+  // Moradores não respondem sobre a interface: as sugestões deles são só do mundo.
+  const active = npcId ? all.filter(i => !isInterfaceIntent(i)) : all
   if (!active.length || limit <= 0) return []
 
   if (npcId) {
@@ -656,11 +730,33 @@ export function askGuide(
 
   const { intent, score } = match
   const canonicalFact = intent.fact.text[level]
-  const referral = resolveReferral(base, intent.referral)
-  const clue = intent.unlocksClue && matchesFlag(intent.unlocksClue.ifFlag, flags) ? buildClueEntry(cityId, intent.unlocksClue) : undefined
   const suggestions = suggestedQuestions(base, cityId, undefined, flags, 5).filter(
     s => s.intentId !== intent.intentId,
   )
+
+  // FAQ de interface: o Guia responde em português e aciona um destaque real; não há morador/lugar do mundo.
+  if (isInterfaceIntent(intent)) {
+    return {
+      mode: 'guide',
+      cityId,
+      lang,
+      level,
+      query,
+      matched: true,
+      intentId: intent.intentId,
+      topic: intent.topic,
+      factId: intent.fact.id,
+      canonicalFact: { ...canonicalFact },
+      factData: intent.fact.data ? { ...intent.fact.data } : undefined,
+      reply: { ...canonicalFact },
+      highlight: intent.highlight,
+      suggestions: suggestions.slice(0, 4),
+      score,
+    }
+  }
+
+  const referral = intent.referral ? resolveReferral(base, intent.referral) : undefined
+  const clue = intent.unlocksClue && matchesFlag(intent.unlocksClue.ifFlag, flags) ? buildClueEntry(cityId, intent.unlocksClue) : undefined
 
   return {
     mode: 'guide',
@@ -676,6 +772,7 @@ export function askGuide(
     factData: intent.fact.data ? { ...intent.fact.data } : undefined,
     reply: { ...canonicalFact },
     referral,
+    highlight: intent.highlight,
     clue,
     diaryEntry: clue ?? buildFactEntry(intent, query, level),
     suggestions: suggestions.slice(0, 4),
@@ -728,6 +825,30 @@ export function askNpc(
 
   const { intent, score } = match
 
+  // Pergunta sobre a interface do jogo: fora do universo do morador. Ele não responde nem inventa;
+  // admite que isso é com o Guia (botão flutuante) e devolve sugestões do mundo da cidade.
+  if (isInterfaceIntent(intent)) {
+    const reply = cityMeta?.interfaceRefusal?.[level] ?? cityMeta?.notUnderstood[level] ?? fallbackNotUnderstood(level)
+    return {
+      mode: 'npc',
+      cityId,
+      lang,
+      level,
+      npcId,
+      npcName,
+      npcTone,
+      query,
+      matched: true,
+      known: false,
+      outOfUniverse: true,
+      intentId: intent.intentId,
+      topic: intent.topic,
+      reply,
+      suggestions: suggestedQuestions(base, cityId, npcId, flags, 3),
+      score,
+    }
+  }
+
   if (npc && npc.city === cityId && npcKnowsIntent(base, npcId, intent)) {
     const canonicalFact = intent.fact.text[level]
     const reply = combineSentences(npc.intro[level], canonicalFact)
@@ -753,6 +874,7 @@ export function askNpc(
       canonicalFact: { ...canonicalFact },
       factData: intent.fact.data ? { ...intent.fact.data } : undefined,
       reply,
+      highlight: intent.highlight,
       clue,
       diaryEntry: clue ?? buildFactEntry(intent, query, level),
       suggestions: suggestions.slice(0, 3),
@@ -761,7 +883,8 @@ export function askNpc(
   }
 
   // NPC fora do recorte: admite honestamente que não sabe e encaminha para quem sabe.
-  const referral = resolveReferral(base, intent.referral)
+  // Intenções de mundo sempre têm referral (garantido pelo validador); as de interface já retornaram acima.
+  const referral = resolveReferral(base, intent.referral!)
   const dontKnow = npc
     ? npc.dontKnowLine[level]
     : cityMeta
@@ -804,6 +927,7 @@ export function askNpc(
     topic: intent.topic,
     reply,
     referral,
+    highlight: intent.highlight,
     referralEntry,
     diaryEntry: referralEntry,
     suggestions: suggestedQuestions(base, cityId, npcId, flags, 3),

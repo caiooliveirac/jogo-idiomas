@@ -353,30 +353,62 @@ export function validateStoryletWorld(
     }
   }
 
-  for (const [id, meta] of Object.entries(base.cities)) check(world.cities[id]?.content.lang === meta.lang && meta.id === id, id, 'knowledge-city', 'meta de cidade')
+  for (const [id, meta] of Object.entries(base.cities)) {
+    check(world.cities[id]?.content.lang === meta.lang && meta.id === id, id, 'knowledge-city', 'meta de cidade')
+    for (const level of LEVELS) check(nonempty(meta.interfaceRefusal?.[level]?.target) && nonempty(meta.interfaceRefusal?.[level]?.pt), id, 'knowledge-interface-refusal', level)
+  }
   for (const [id, npc] of Object.entries(base.npcs)) {
     ref(npc.city, id, npc.place, id)
     check(npc.id === id, id, 'knowledge-npc-id', npc.id)
+    check(nonempty(npc.profession) && Array.isArray(npc.limits) && npc.limits.length > 0 && npc.limits.every(nonempty), id, 'knowledge-npc-profile', 'profession/limits')
     for (const k of npc.knownIntents) check(base.intents.some(i => i.intentId === k && i.city === npc.city && i.owners.includes(id)), id, 'knowledge-intent', k)
   }
   check(new Set(base.intents.map(i => i.intentId)).size === base.intents.length, 'knowledge', 'duplicate-intent', 'intenção duplicada')
   for (const i of base.intents) {
     const scope = i.intentId
-    for (const npc of i.owners) {
-      ref(i.city, npc, undefined, scope)
-      check(base.npcs[npc]?.knownIntents.includes(scope), scope, 'knowledge-owner', npc)
+    const isInterface = i.scope === 'interface'
+    if (isInterface) {
+      // FAQ global: sem morador, sem lugar do mundo; precisa de destaque real de HUD/objeto.
+      check(i.city === 'global', scope, 'knowledge-interface-city', i.city)
+      check(i.topic === 'interface', scope, 'knowledge-interface-topic', i.topic)
+      check(i.owners.length === 0, scope, 'knowledge-interface-owners', 'owners deve ser vazio')
+      check(!i.referral, scope, 'knowledge-interface-referral', 'interface não encaminha a morador')
+      check(Boolean(i.highlight), scope, 'knowledge-interface-highlight', 'interface precisa de highlight')
+    } else {
+      check(i.scope === undefined || i.scope === 'mundo', scope, 'knowledge-scope', String(i.scope))
+      check(i.owners.length > 0, scope, 'knowledge-owners-empty', 'intenção de mundo sem dono')
+      for (const npc of i.owners) {
+        ref(i.city, npc, undefined, scope)
+        check(base.npcs[npc]?.knownIntents.includes(scope), scope, 'knowledge-owner', npc)
+      }
+      check(Boolean(i.referral), scope, 'knowledge-referral-missing', 'intenção de mundo sem referral')
+      if (i.referral) {
+        ref(i.referral.city ?? i.city, i.referral.npcId, i.referral.place, scope)
+        if (i.referral.npcId) check(i.owners.includes(i.referral.npcId), scope, 'knowledge-referral-owner', i.referral.npcId)
+      }
     }
-    ref(i.referral.city ?? i.city, i.referral.npcId, i.referral.place, scope)
-    if (i.referral.npcId) check(i.owners.includes(i.referral.npcId), scope, 'knowledge-referral-owner', i.referral.npcId)
     if (i.unlocksClue) ref(i.unlocksClue.targetCity ?? i.city, i.unlocksClue.npcId, i.unlocksClue.place, scope)
     const data = i.fact.data
-    if (data) {
+    if (data && !isInterface) {
       ref(i.city, typeof data.npcId === 'string' ? data.npcId : undefined, typeof data.place === 'string' ? data.place : undefined, scope)
       if (typeof data.targetCity === 'string' || typeof data.contactNpc === 'string') ref(String(data.targetCity ?? i.city), typeof data.contactNpc === 'string' ? data.contactNpc : undefined, undefined, scope)
     }
+    if (i.highlight) {
+      const h = i.highlight
+      if (h.kind === 'mapa') check(placeExists(world, i.city, h.place), scope, 'knowledge-highlight-place', h.place)
+      else if (h.kind === 'quest') check(quests.some(q => q.id === h.questId && q.city === i.city), scope, 'knowledge-highlight-quest', h.questId)
+      else if (h.kind === 'objeto') {
+        check(nonempty(h.objectKind) && nonempty(h.objectId), scope, 'knowledge-highlight-object', `${h.objectKind}/${h.objectId}`)
+        if (h.objectKind === 'spot') check(world.cities[i.city]?.content.spots?.some(sp => sp.id === h.objectId), scope, 'knowledge-highlight-spot', h.objectId)
+        if (h.place) check(placeExists(world, i.city, h.place), scope, 'knowledge-highlight-place', h.place)
+      } else if (h.kind === 'ui') check(nonempty(h.selector), scope, 'knowledge-highlight-ui', h.selector)
+      else check(false, scope, 'knowledge-highlight-kind', String((h as { kind: string }).kind))
+    }
     for (const level of LEVELS) {
-      if (i.ifFlag) checkFlags([i.ifFlag], i.city, level, scope)
-      if (i.unlocksClue?.ifFlag) checkFlags([i.unlocksClue.ifFlag], i.city, level, scope)
+      if (!isInterface) {
+        if (i.ifFlag) checkFlags([i.ifFlag], i.city, level, scope)
+        if (i.unlocksClue?.ifFlag) checkFlags([i.unlocksClue.ifFlag], i.city, level, scope)
+      }
       check(nonempty(i.fact.text[level]?.target) && nonempty(i.fact.text[level]?.pt), scope, 'knowledge-text', level)
     }
   }
