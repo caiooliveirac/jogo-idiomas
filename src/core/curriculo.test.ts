@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS, itemCurriculo } from '../content/curriculo/index.ts'
 import { world } from '../content/world.ts'
-import { cobertura, normalizar, trechosDaCidade, validarCurriculo } from './curriculo.ts'
+import { cobertura, normalizar, normalizarPalavras, trechosDaCidade, validarCurriculo } from './curriculo.ts'
 
 describe('currículo versionado', () => {
   for (const c of Object.values(CURRICULOS)) {
@@ -62,6 +62,25 @@ describe('currículo versionado', () => {
   it('outras escritas seguem comparando sem espaço (japonês sem fronteira de palavra)', () => {
     const cob = cobertura(CURRICULOS.ja, [{ texto: 'こんにちは、はるとさん。', onde: 't', quem: 'jogador' }])
     expect(cob.find(c => c.item === 'ja.can.cumprimentar')!.onde).toEqual(['t'])
+  })
+  it('japonês: forma latina (ATM) casa em texto sem espaços — fronteira latino↔kana/kanji separa palavra (#485)', () => {
+    // japonês não usa espaços: sem a fronteira de script, "ATMは…" virava uma palavra só ("atmは…") e ja.lex.ATM nunca casava
+    expect(normalizarPalavras('ATMは駅の横にあります。')).toBe(' atm は駅の横にあります ')
+    expect(normalizarPalavras('駅の中にATMはありますか？')).toBe(' 駅の中に atm はありますか ')
+    const cob = cobertura(CURRICULOS.ja, [
+      { texto: 'ATMは駅の横にあります。', onde: 't1', quem: 'npc' },
+      { texto: '駅の中にATMはありますか？', onde: 't2', quem: 'jogador' },
+    ])
+    const atm = cob.find(c => c.item === 'ja.lex.ATM')!
+    expect(atm.onde).toEqual(['t1', 't2'])
+    expect(atm.jogadorDiz).toBe(true)
+    // colado a OUTRA palavra latina continua sem casar (a proteção latino↔latino do alemão vale aqui também)
+    const colado = cobertura(CURRICULOS.ja, [{ texto: 'SuperATMは高いです。', onde: 't', quem: 'npc' }])
+    expect(colado.find(c => c.item === 'ja.lex.ATM')!.onde).toEqual([])
+    // e a proteção alemã original segue intacta: "Rot" não casa dentro de "Brot"
+    expect(normalizarPalavras('Ein Brot, bitte.')).toBe(' ein brot bitte ')
+    const de = cobertura(CURRICULOS.de, [{ texto: 'Ein Brot, bitte.', onde: 't', quem: 'npc' }])
+    expect(de.find(c => c.item === 'de.can.nomear-cores')!.onde).toEqual([])
   })
   it('alemão: fontes honestas (Wortliste A2 é de 2016; 2026 é só revisão do PDF) e exame só sem interpretação na estrutura oficial', () => {
     const f = new Map(CURRICULOS.de.fontes.map(x => [x.id, x]))
@@ -185,6 +204,129 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
   })
 })
 
+import { contemFragmento, fragmentosDoItem, ID_CURRICULO } from './curriculo.ts'
+import { acharItens } from './conversa/motor.ts'
+import { LEVELS } from './types.ts'
+
+describe('francês: cobertura e norte por nível', () => {
+  const fr = CURRICULOS.fr
+  const city = world.cities.strasbourg!.content
+  it('normaliza caixa, NFC e pontuação francesa, sem tirar acentos', () => {
+    expect(normalizar('« BONJOUR ! — S’il vous plaît : merci ; »')).toBe(normalizar("bonjour s'il vous plaît merci"))
+    expect(normalizar('Cafe\u0301')).toBe('café')
+    expect(normalizar('où')).not.toBe(normalizar('ou'))
+    expect(normalizar('はるとさんは、どこですか？')).toBe('はるとさんはどこですか')
+    expect(normalizar('你好，老师！')).toBe('你好老师')
+    expect(normalizar('السلام عليكم')).toBe('السلامعليكم')
+    expect(normalizar('أنا من البرازيل')).toBe('أنامنالبرازيل')
+    expect(ID_CURRICULO.test('fr.lex.croissant')).toBe(true)
+    expect(ID_CURRICULO.test('fr.lex.au revoir')).toBe(false)
+  })
+  it('fr: cobertura de cumprimentos e pedidos em Strasbourg', () => {
+    const cob = cobertura(fr, trechosDaCidade(city))
+    for (const id of ['fr.can.cumprimentar', 'fr.can.pedir-comida']) {
+      expect(cob.find(c => c.item === id)?.onde).toContain('strasbourg/roux_oi')
+      expect(cob.find(c => c.item === id)?.jogadorDiz).toBe(true)
+    }
+    const pedido = cobertura(fr, [{ texto: 'Oui, S’IL VOUS PLAÎT !', onde: 'teste', quem: 'jogador' }])
+    expect(pedido.find(c => c.item === 'fr.can.pedir-comida')?.jogadorDiz).toBe(true)
+  })
+  it('fr: dez unidades editoriais com ids estáveis e próxima lição', () => {
+    const ls = licoesDe(fr)
+    const fonte = ls.filter(l => l.fonte === 'francais-pour-tous')
+    expect(fonte.map(l => l.id)).toEqual(Array.from({ length: 10 }, (_, i) => `fr.licao.francais-pour-tous-${String(i + 1).padStart(2, '0')}`))
+    expect(fonte.map(l => l.nivel)).toEqual(['A1', 'A1', 'A1', 'A1', 'A1', 'A2', 'A2', 'A2', 'A2', 'A2'])
+    expect(progressoLicoes(fr, {}).proxima).toBe(fonte[0].id)
+    expect(ls.flatMap(l => l.itens).sort()).toEqual(fr.itens.map(i => i.id).sort())
+  })
+  it('fr: correspondências diretas do DELF são apenas as quatro provas fora do chat', () => {
+    const diretas = fr.itens.flatMap(i => (i.exames ?? []).filter(e => !e.interpretacao).map(e => ({ i, e })))
+    expect(diretas).toHaveLength(4)
+    expect(diretas.map(({ e }) => e.secao)).toEqual(['Compréhension de l’oral', 'Compréhension des écrits', 'Production écrite', 'Production orale'])
+    for (const { i, e } of diretas) {
+      expect(i.tipo).toBe('hab')
+      expect(i.foraDoChat).toBe(true)
+      expect(e.exame).toBe('DELF')
+      expect(e.nivel).toBe('A1')
+    }
+  })
+  it('strasbourg: cenas marcadas em cada nível (21 da missão + módulos da main), com formas presentes e moradores', () => {
+    // Os 21 nós originais da missão seguem presentes; a main acrescentou ponts/gravure/fenetres/horloge/winstub/fournee (37 por nível).
+    const ORIGINAIS = ['roux_oi', 'roux_pago', 'theo_estreia', 'theo_estreia_som', 'theo_bis_retorno', 'theo_bis_tocar', 'theo_pos_bis',
+      'roux_dedicace', 'roux_dedicace_air', 'roux_dedicace_mot', 'theo_mot', 'theo_mot_lu', 'theo_surprise', 'roux_apres', 'roux_bis_autre',
+      'henri_metier', 'henri_essai', 'joris_str', 'henri_oi', 'henri_c2', 'henri_prova']
+    for (const nivel of LEVELS) {
+      const nos = Object.keys(city.dialog[nivel])
+      expect(nos.length, nivel).toBeGreaterThanOrEqual(34)
+      expect(nos, nivel).toEqual(expect.arrayContaining(ORIGINAIS))
+      for (const [no, node] of Object.entries(city.dialog[nivel])) {
+        expect(node.curriculo?.length, nivel + '/' + no).toBeGreaterThan(0)
+        // A régua por nível (forma presente na própria cena daquele nível) vale para os 21 nós originais da missão.
+        // Os módulos novos da main declaram itens cuja forma pode estar noutro nível do mesmo nó: esses são cobertos
+        // integralmente pelo conferirNorte(city, fr) abaixo, que agrega os níveis por nó (sem afrouxar a verificação).
+        if (!ORIGINAIS.includes(no)) continue
+        const texto = trechosDaCidade({ ...city, lexicon: [], helpers: { repeat: '', slow: '' }, dialog: { A1: {}, A2: {}, B1: {}, [nivel]: { [no]: node } } })
+        for (const id of node.curriculo ?? []) {
+          const item = itemCurriculo(id)!
+          expect(item, id).toBeTruthy()
+          expect(fragmentosDoItem(item).some(f => texto.some(t => contemFragmento(t.texto, f))), nivel + '/' + no + ': ' + id).toBe(true)
+        }
+      }
+    }
+    expect(city.npcs.map(n => n.id)).toEqual(expect.arrayContaining(['roux', 'henri', 'joris', 'mathis']))
+    for (const npc of city.npcs) expect(npc.curriculo?.length, npc.id).toBeGreaterThan(0)
+    // todos os nós de Strasbourg (inclusive os módulos novos da main) passam integralmente no norte
+    expect(conferirNorte(city, fr)).toEqual([])
+    const s = servidoPor(city)
+    expect(s.get('fr.can.pedir-comida')).toContain('strasbourg/morador:roux')
+    expect(s.get('fr.can.classificar-livro')).toContain('strasbourg/morador:henri')
+    expect(s.get('fr.can.falar-do-trabalho')).toContain('strasbourg/morador:joris')
+    expect(s.get('fr.gram.venir-de')).toContain('strasbourg/henri_prova')
+    expect(s.get('fr.can.perguntar')).toContain('strasbourg/henri_prova')
+    expect(s.get('fr.can.apresentar-se')).toContain('strasbourg/theo_estreia')
+  })
+})
+
+// Revisão #279: primeiro idioma latino. Sem espaço entre palavras, forma curta casava dentro de outra palavra.
+describe('francês: casamento por palavra inteira (anti-falso-positivo)', () => {
+  const fr = CURRICULOS.fr
+  const ondeEsta = (id: string, texto: string) => cobertura(fr, [{ texto, onde: 'teste', quem: 'npc' }]).find(c => c.item === id)!.onde.length > 0
+  it('forma latina vira palavras: apóstrofo, hífen, « », caixa e NFC', () => {
+    expect(normalizarPalavras('« S’IL VOUS PLAÎT ! »')).toBe(normalizarPalavras("s'il vous plaît"))
+    expect(normalizarPalavras('Est-ce que vous…')).toBe(normalizarPalavras('est ce que vous'))
+    expect(normalizarPalavras('Cafe\u0301')).toBe(' café ')
+    expect(normalizarPalavras('où')).not.toBe(normalizarPalavras('ou'))
+  })
+  it('"en train" não casa com "entrain"; "mon ami" não casa com "mon amie"; "salut" não casa com "salutation"', () => {
+    expect(ondeEsta('fr.can.transporte', 'Une musique pleine d’entrain !')).toBe(false)
+    expect(ondeEsta('fr.can.transporte', 'J’arrive de Fribourg en train.')).toBe(true)
+    expect(fragmentosDoItem(itemCurriculo('fr.can.relacoes')!).some(f => contemFragmento('Pour mon amie.', f) && f === ' mon ami ')).toBe(false)
+    expect(ondeEsta('fr.can.cumprimentar', 'Une salutation polie.')).toBe(false)
+    expect(ondeEsta('fr.can.cumprimentar', 'Salut, Théo !')).toBe(true)
+    expect(ondeEsta('fr.gram.etre', 'Jesuis')).toBe(false)
+  })
+  it('nenhuma forma francesa casa com ela mesma colada (sem espaço) nem com sufixo grudado', () => {
+    for (const it of fr.itens) for (const f of fragmentosDoItem(it)) {
+      const palavras = f.trim().split(' ')
+      if (palavras.length > 1) expect(contemFragmento(palavras.join(''), f), it.id + ': ' + f).toBe(false)
+      expect(contemFragmento(f.trim() + 'x', f), it.id + ': ' + f).toBe(false)
+      expect(contemFragmento('« ' + f.trim().toUpperCase() + ' ! »', f), it.id + ': ' + f).toBe(true)
+    }
+  })
+  it('norte não emenda o fim de uma fala com o começo da seguinte', () => {
+    const city = world.cities.strasbourg!.content
+    const no = { lines: [{ who: 'theo', de: 'Merci.', pt: 'Obrigado.' }, { who: 'theo', de: 'Beaucoup de monde ici.', pt: 'Muita gente aqui.' }], choices: [], curriculo: ['fr.can.agradecer'] }
+    const falsa = { ...city, npcs: [], dialog: { A1: { teste: no }, A2: {}, B1: {} } } as unknown as typeof city
+    expect(conferirNorte(falsa, fr)).toEqual(['strasbourg/teste: declara fr.can.agradecer mas nenhuma forma dele aparece na cena'])
+  })
+  it('conversa livre (acharItens) usa a mesma régua para fr: apóstrofo tipográfico, caixa, NFD e palavra inteira', () => {
+    expect(acharItens('fr', fr.itens, 'OUI, S’IL VOUS PLAÎT !')).toContain('fr.can.pedir-comida')
+    expect(acharItens('fr', fr.itens, 'oui, s\'il vous plai\u0302t')).toContain('fr.can.pedir-comida')
+    expect(acharItens('fr', fr.itens, 'Allons-y, pleine d’entrain !')).not.toContain('fr.can.transporte')
+    expect(acharItens('fr', fr.itens, 'Je viens en train.')).toContain('fr.can.transporte')
+    expect(acharItens('fr', fr.itens, '« Bonjour ! »')).toContain('fr.can.cumprimentar')
+  })
+})
 it('Cairo aceita currículo complementar da mesma cidade e exige a forma escrita', () => {
   const id = 'ar.esc.alif-baa-u02'
   const city = { ...world.cities.kyoto!.content, id: 'cairo', lang: 'arz', npcs: [],
@@ -223,6 +365,66 @@ describe('alemão na conversa livre de Freiburg (#364)', () => {
     expect(itemCurriculo('de.lex.Apfel')?.formas).toEqual(['Apfel', 'Äpfel'])
     expect(itemCurriculo('de.lex.Buch')?.formas).toEqual(['Buch', 'Bücher'])
     expect(CURRICULOS.de.itens.filter(i => i.id.startsWith('de.lex.')).length).toBe(21)
+  })
+})
+
+import { FICHAS_KYOTO, PERCURSO_JA } from '../content/conversa/kyoto.ts'
+describe('japonês na conversa livre de Kyoto (#476)', () => {
+  it('versão ja-2026.12.4; os 11 objetos das 3 fichas novas viram itens lex com fonte jogo-kyoto', () => {
+    expect(CURRICULOS.ja.versao).toBe('ja-2026.12.4')
+    for (const lema of ['さかな', 'ごはん', 'わさび', '朝ご飯', 'まちや', '部屋', 'つくえ', 'トイレ', '掲示板', 'そうじ', '予定']) {
+      const it = itemCurriculo(`ja.lex.${lema}`)
+      expect(it?.fontes[0].fonte, lema).toBe('jogo-kyoto')
+      expect(it?.formas, lema).toContain(lema)
+    }
+    expect(validarCurriculo(CURRICULOS.ja)).toEqual([])
+    // os 35 itens lex anteriores (25 originais + 10 das lições 13/14) e as 36 lições do Irodori seguem intactos
+    expect(CURRICULOS.ja.itens.filter(i => i.id.startsWith('ja.lex.')).length).toBe(46)
+    expect(licoesDe(CURRICULOS.ja).filter(l => l.fonte.startsWith('irodori')).length).toBe(36)
+    expect(itemCurriculo('ja.lex.こんにちは')?.fontes[0].fonte).toBe('irodori-a1')
+    expect(itemCurriculo('ja.lex.かんな')?.fontes[0].fonte).toBe('jogo-kyoto')
+    expect(itemCurriculo('ja.lex.ATM')?.fontes[0].fonte).toBe('jogo-kyoto')
+  })
+  it('kanji comum de 2+ caracteres tem forma kana e romanização que casam kanji, hiragana e romaji', () => {
+    expect(itemCurriculo('ja.lex.朝ご飯')?.formas).toEqual(['朝ご飯', 'あさごはん', '朝ごはん'])
+    expect(itemCurriculo('ja.lex.部屋')?.formas).toEqual(['部屋', 'へや'])
+    expect(itemCurriculo('ja.lex.掲示板')?.formas).toEqual(['掲示板', 'けいじばん'])
+    expect(itemCurriculo('ja.lex.そうじ')?.formas).toEqual(['そうじ', '掃除'])
+    expect(itemCurriculo('ja.lex.そうじ')?.romanizacao).toEqual(['sōji', 'souji'])
+    expect(itemCurriculo('ja.lex.予定')?.formas).toEqual(['予定', 'よてい'])
+    for (const [t, id] of [['朝ご飯', 'ja.lex.朝ご飯'], ['あさごはん', 'ja.lex.朝ご飯'], ['asagohan', 'ja.lex.朝ご飯'],
+      ['掃除', 'ja.lex.そうじ'], ['そうじ', 'ja.lex.そうじ'], ['souji', 'ja.lex.そうじ'], ['へや', 'ja.lex.部屋'], ['heya', 'ja.lex.部屋']] as [string, string][]) {
+      expect(acharItens('ja', CURRICULOS.ja.itens, t), t).toContain(id)
+    }
+  })
+  it('percurso e fichas de Kyoto só citam ids do currículo de japonês', () => {
+    const ids = new Set(CURRICULOS.ja.itens.map(i => i.id))
+    const citados = [...PERCURSO_JA.unidades.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(FICHAS_KYOTO).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
+    expect(citados.filter(id => !ids.has(id))).toEqual([])
+  })
+  // #492 (revisão adversarial): as lições escrevem 魚 (Fumiko, lição 5), 朝ごはん (Kōsei, lição 9), ご飯, 机 e 町家.
+  // Antes, o jogador que copiava a grafia da fala ("魚が好きです") não gerava evidência do alvo ja.lex.さかな.
+  it('#492: kana ganha o kanji das lições e todas as grafias casam (inclusive kanji de 1 caractere)', () => {
+    for (const [t, id] of [['魚が好きです', 'ja.lex.さかな'], ['ご飯を食べます', 'ja.lex.ごはん'], ['7時から朝ごはんです', 'ja.lex.朝ご飯'],
+      ['机があります', 'ja.lex.つくえ'], ['町家です', 'ja.lex.まちや'], ['soji', 'ja.lex.そうじ'], ['sōji', 'ja.lex.そうじ']] as [string, string][]) {
+      expect(acharItens('ja', CURRICULOS.ja.itens, t), t).toContain(id)
+    }
+    expect(itemCurriculo('ja.lex.予定')?.pt).toBe('plano, programação')
+  })
+  it('#492: forma de 1 kanji num item de várias formas não quebra os itens de forma única nem casa em romaji', () => {
+    expect(acharItens('ja', CURRICULOS.ja.itens, '木です')).toContain('ja.lex.木')
+    expect(acharItens('ja', CURRICULOS.ja.itens, 'sakana')).toContain('ja.lex.さかな')
+    // romaji nunca vira kanji: "tsukue" casa pela romanização, não pelo 机
+    expect(acharItens('ja', CURRICULOS.ja.itens, 'tsukue')).toContain('ja.lex.つくえ')
+    for (const frase of ['こんにちは', 'ありがとう', 'いいえ', 'わかりません', 'さようなら', 'だんごをください', 'これは何ですか', 'おちゃください', 'はい']) {
+      const novos = acharItens('ja', CURRICULOS.ja.itens, frase).filter(id => ['さかな', 'ごはん', 'わさび', '朝ご飯', 'まちや', '部屋', 'つくえ', 'トイレ', '掲示板', 'そうじ', '予定'].some(l => id === `ja.lex.${l}`))
+      expect(novos, frase).toEqual([])
+    }
+  })
+  it('todo objeto à vista de Fumiko, Kazuo-san e Kōsei tem item ja.lex.* com a forma do objeto', () => {
+    for (const f of ['fumiko', 'kazuo', 'kosei'].map(id => FICHAS_KYOTO[id])) for (const o of f.objetos) {
+      expect(itemCurriculo(`ja.lex.${o.orig}`)?.formas, `${f.id}: ${o.orig}`).toContain(o.orig)
+    }
   })
 })
 

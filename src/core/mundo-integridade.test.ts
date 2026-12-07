@@ -255,7 +255,7 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
     }
     const metrics = cityDensityMetrics(world)
     expect(metrics.freiburg).toMatchObject({ npcsUteis: 22, opcoesSimultaneas: 19 }) // + Haruto (main)
-    expect(metrics.strasbourg).toMatchObject({ npcsUteis: 6, opcoesSimultaneas: 5 }) // + Mathis (main, #453)
+    expect(metrics.strasbourg).toMatchObject({ npcsUteis: 11, opcoesSimultaneas: 10 }) // 9 da main (Roux, Henri, Joris, Mathis, Lucie, Bastien, Odile, Colette, Étienne) + (#21) Camille e Théo
   })
 })
 

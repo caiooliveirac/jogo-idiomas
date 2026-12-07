@@ -875,6 +875,99 @@ export const elenco = {
       intervaloCumprimento: 30,
     },
   },
+  // Cairo (#483): Salma, Nadia e Karim ganham corpo do acervo já rigado e conferido (zero .glb novo).
+  // Modelos distintos entre si e de hasan (fig_estudante) / sayyid (fig_trabalhador); todos fora do pool da multidão
+  // (base_young, player_f, player_m já viraram moradores), para a multidão não vestir rosto de morador.
+  salma: {
+    // Salma, vizinha que achou a bolsa do Sayyid no banco ao norte da ahwa: devagar, olha a rua, conversa com as mãos
+    modelo: 'base_young',
+    altura: 1.66,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      ombros: ['Shrug'],
+      falar: ['Talk_with_Hands_Open'],
+      ouvir: ['Listening_Gesture'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 5], peso: 3 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'ombros', dur: [2, 3], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
+  nadia: {
+    // Nadia, banca de frutas em frente ao Qalawun: arruma o cesto, cobra, oferece, fala animada
+    modelo: 'player_f',
+    altura: 1.63,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      cobrar: ['Checkout_Gesture'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      beber: ['Stand_and_Drink'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_Passionately', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+      ombros: ['Shrug'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+        { gesto: 'olhar', dur: [3, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'concordar', 'falar', 'cobrar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
+  karim: {
+    // Karim, conserta celulares rumo ao Sabil-Kuttab: telefone na mão, pega a peça, cobra, fala com as mãos
+    modelo: 'player_m',
+    altura: 1.75,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_11'],
+      telefone: ['Phone_Call_Gesture'],
+      pegar: ['Collect_Object'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'telefone', dur: [3, 5], peso: 3 },
+        { gesto: 'pegar', dur: [2, 4], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 6], peso: 2 },
+        { gesto: 'olhar', dur: [3, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',
@@ -1154,6 +1247,163 @@ export const elenco = {
       andar: ['andar'],
       raioNotar: 4,
       intervaloCumprimento: 35,
+    },
+  },
+  // Strasbourg (missão #202): Lucie e Bastien, moradores da praça, ganham corpo do acervo já rigado e
+  // conferido (zero .glb novo): player_f (o mesmo corpo conferido de Selin/Fumiko) e base_m (corpo masculino
+  // do acervo, clipes do Mathis/Henri). Corpos distintos dos de Roux, Henri, Joris e Mathis na cidade.
+  lucie: {
+    // Lucie, dona da winstub da praça: arruma a mesa, cobra o prato do dia, serve um suco, conversa animada
+    modelo: 'player_f',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      beber: ['Stand_and_Drink'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 3 },
+        { gesto: 'cobrar', dur: [3, 5], peso: 2 },
+        { gesto: 'beber', dur: [3, 4], peso: 1 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'cobrar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
+  bastien: {
+    // Bastien, vizinho e ex-professor diante da catedral: devagar, olha a rua, coça a cabeça lembrando, mão na cintura
+    modelo: 'base_m',
+    jeito: 'idoso',
+    altura: 1.74,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_9', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      cocar: ['Confused_Scratch'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [5, 9], peso: 3 },
+        { gesto: 'olhar', dur: [4, 7], peso: 3 },
+        { gesto: 'cocar', dur: [2, 3], peso: 1 },
+        { gesto: 'cintura', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 45,
+    },
+  },
+  // Strasbourg (#505): mais três moradores com corpos do acervo já rigados e conferidos (zero .glb novo), distintos
+  // entre si e dos seis anteriores (fig_senhora, base_old, joris, fig_trabalhador, player_f, base_m). 2 mulheres + 1
+  // homem equilibram o elenco da cidade. Mesmos clipes dos papéis que já usam esses corpos (hejie/keller,
+  // ana/salma/base_young, daiki/fig_estudante); Colette passou de player_f (usado pela Lucie na main) para base_young.
+  odile: {
+    // Odile, farmacêutica da rua leste: atrás do balcão, pega caixas na prateleira, cobra, explica com calma
+    modelo: 'keller',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Walking_Woman'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [3, 5], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 4], peso: 2 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+      ],
+      conversa: ['ouvir', 'concordar', 'falar', 'ouvir'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 3.5,
+      intervaloCumprimento: 40,
+    },
+  },
+  colette: {
+    // Colette, feirante de frutas da rua do chevet, junto à catedral: arruma as maçãs na banca, cobra, olha quem passa, acena
+    modelo: 'base_young',
+    altura: 1.64,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+      ombros: ['Shrug'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 4 },
+        { gesto: 'cobrar', dur: [3, 5], peso: 2 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'ombros'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
+  etienne: {
+    // Étienne, estudante à beira do Ill: celular na mão, olha quem chega da descida do cais, fala com as mãos
+    modelo: 'fig_estudante',
+    jeito: 'ereto',
+    altura: 1.74,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      telefone: ['Phone_Call_Gesture'],
+      pegar: ['Collect_Object'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [3, 6], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'telefone', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
     },
   },
 } satisfies Record<string, Papel>

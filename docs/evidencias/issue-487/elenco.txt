@@ -1,0 +1,401 @@
+{
+ "heroi": {
+  "alturaPe": [
+   1.717,
+   1.725
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "walking_2": 1.02,
+   "Run_02": 3.91
+  }
+ },
+ "hug": {
+  "alturaPe": [
+   1.609,
+   1.637
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.33,
+   "Walk": 1.33,
+   "Run": 4.18
+  }
+ },
+ "lena": {
+  "alturaPe": [
+   1.608,
+   1.623
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.39,
+   "Quick_Walk": 1.38,
+   "Texting_Walk_inplace": 1.2,
+   "Run_02": 3.97
+  }
+ },
+ "mia": {
+  "alturaPe": [
+   1.273,
+   1.307
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Skip_Forward": 0.82,
+   "Run_02": 2.85
+  }
+ },
+ "hoffmann": {
+  "alturaPe": [
+   1.766,
+   1.774
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Quick_Walk": 1.39,
+   "Casual_Walk": 0.68,
+   "Run_02": 3.94
+  }
+ },
+ "yilmaz": {
+  "alturaPe": [
+   1.635,
+   1.65
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.3
+  }
+ },
+ "meier": {
+  "alturaPe": [
+   1.769,
+   1.778
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Quick_Walk": 1.31,
+   "Casual_Walk": 0.64
+  }
+ },
+ "joris": {
+  "alturaPe": [
+   1.796,
+   1.804
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Confident_Strut": 0.93,
+   "Quick_Walk": 1.37,
+   "Run_02": 4.05
+  }
+ },
+ "sommer": {
+  "alturaPe": [
+   1.555,
+   1.588
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.33
+  }
+ },
+ "lenz": {
+  "alturaPe": [
+   1.696,
+   1.711
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.35,
+   "Quick_Walk": 1.4
+  }
+ },
+ "seidel": {
+  "alturaPe": [
+   1.66,
+   1.678
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.45,
+   "Quick_Walk": 1.44
+  }
+ },
+ "vogt": {
+  "alturaPe": [
+   1.684,
+   1.719
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.63
+  }
+ },
+ "haruto": {
+  "alturaPe": [
+   1.689,
+   1.696
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.65
+  }
+ },
+ "tanaka": {
+  "alturaPe": [
+   1.571,
+   1.579
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.15
+  }
+ },
+ "mei": {
+  "alturaPe": [
+   1.548,
+   1.571
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.19,
+   "Quick_Walk": 1.19
+  }
+ },
+ "laoma": {
+  "alturaPe": [
+   1.689,
+   1.696
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.65
+  }
+ },
+ "xiaoyun": {
+  "alturaPe": [
+   1.548,
+   1.571
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.19,
+   "Quick_Walk": 1.19
+  }
+ },
+ "laobai": {
+  "alturaPe": [
+   1.789,
+   1.797
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.73
+  }
+ },
+ "yangayi": {
+  "alturaPe": [
+   1.571,
+   1.579
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.15
+  }
+ },
+ "laozhou": {
+  "alturaPe": [
+   1.684,
+   1.719
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.63
+  }
+ },
+ "hejie": {
+  "alturaPe": [
+   1.601,
+   1.619
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.33
+  }
+ },
+ "liushifu": {
+  "alturaPe": [
+   1.723,
+   1.732
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.67
+  }
+ },
+ "aqiang": {
+  "alturaPe": [
+   1.735,
+   1.743
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Quick_Walk": 1.48
+  }
+ },
+ "fangli": {
+  "alturaPe": [
+   1.613,
+   1.619
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.28
+  }
+ },
+ "sujing": {
+  "alturaPe": [
+   1.636,
+   1.644
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.37,
+   "Texting_Walk_inplace": 1.16
+  }
+ },
+ "sayyid": {
+  "alturaPe": [
+   1.689,
+   1.696
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.65
+  }
+ },
+ "hasan": {
+  "alturaPe": [
+   1.715,
+   1.723
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.75
+  }
+ },
+ "nico": {
+  "alturaPe": [
+   1.763,
+   1.771
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Quick_Walk": 1.37,
+   "Run_02": 3.72
+  }
+ },
+ "selin": {
+  "alturaPe": [
+   1.643,
+   1.649
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.3
+  }
+ },
+ "fumiko": {
+  "alturaPe": [
+   1.613,
+   1.621
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.27
+  }
+ },
+ "kazuo": {
+  "alturaPe": [
+   1.735,
+   1.743
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.62
+  }
+ },
+ "daiki": {
+  "alturaPe": [
+   1.696,
+   1.704
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.74
+  }
+ },
+ "ana": {
+  "alturaPe": [
+   1.646,
+   1.654
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Texting_Walk_inplace": 1.17,
+   "Walking_Woman": 1.38
+  }
+ },
+ "roux": {
+  "alturaPe": [
+   1.611,
+   1.619
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.18
+  }
+ },
+ "henri": {
+  "alturaPe": [
+   1.684,
+   1.719
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.63
+  }
+ },
+ "mathis": {
+  "alturaPe": [
+   1.748,
+   1.756
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.67
+  }
+ },
+ "lucie": {
+  "alturaPe": [
+   1.604,
+   1.609
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Walking_Woman": 1.27
+  }
+ },
+ "bastien": {
+  "alturaPe": [
+   1.773,
+   1.783
+  ],
+  "porta": 2.12,
+  "passoMps": {
+   "Casual_Walk": 0.72
+  }
+ }
+}

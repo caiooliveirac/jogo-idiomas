@@ -26,6 +26,12 @@
       "storyletIds": [
         "roux-encontro",
         "roux-retorno"
+      ],
+      "curriculo": [
+        "fr.can.cumprimentar",
+        "fr.can.pedir-comida",
+        "fr.can.preco",
+        "fr.can.preferencias"
       ]
     },
     {
@@ -42,6 +48,12 @@
       "storyletIds": [
         "henri-encontro",
         "henri-retorno"
+      ],
+      "curriculo": [
+        "fr.can.cumprimentar",
+        "fr.can.levar-mensagem",
+        "fr.can.classificar-livro",
+        "fr.can.falar-do-trabalho"
       ]
     },
     {
@@ -57,14 +69,19 @@
       "storyletIds": [
         "camille-encontro",
         "camille-retorno"
+      ],
+      "curriculo": [
+        "fr.can.cumprimentar",
+        "fr.can.localizar",
+        "fr.can.perguntar"
       ]
     },
     {
       "id": "theo",
       "who": "theo",
       "at": {
-        "x": 18,
-        "z": 12
+        "x": -16,
+        "z": 22
       },
       "node": "theo_oi",
       "done": "theo",
@@ -72,12 +89,22 @@
       "storyletIds": [
         "theo-encontro",
         "theo-retorno"
+      ],
+      "curriculo": [
+        "fr.can.cumprimentar",
+        "fr.can.musica",
+        "fr.can.preferencias",
+        "fr.can.agradecer"
       ]
     }
   ],
   "dialog": {
     "A1": {
       "roux_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.pedir-comida"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -129,6 +156,9 @@
         ]
       },
       "roux_pago": {
+        "curriculo": [
+          "fr.can.preco"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -155,6 +185,11 @@
         ]
       },
       "henri_weber_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.localizar",
+          "fr.gram.querer"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -230,6 +265,10 @@
         ]
       },
       "henri_livro": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.agradecer"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -306,6 +345,10 @@
         ]
       },
       "camille_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.localizar"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -363,6 +406,10 @@
         ]
       },
       "camille_plano": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.agradecer"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -407,6 +454,11 @@
         ]
       },
       "theo_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.musica",
+          "fr.can.preferencias"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -485,6 +537,10 @@
         ]
       },
       "theo_bis": {
+        "curriculo": [
+          "fr.can.descrever",
+          "fr.can.agradecer"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -551,6 +607,9 @@
         ]
       },
       "roux_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -568,6 +627,9 @@
         ]
       },
       "henri_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -597,6 +659,10 @@
         ]
       },
       "camille_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.perguntar"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -614,6 +680,10 @@
         ]
       },
       "theo_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.preferencias"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -646,6 +716,10 @@
     },
     "A2": {
       "roux_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.pedir-comida"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -697,6 +771,9 @@
         ]
       },
       "roux_pago": {
+        "curriculo": [
+          "fr.can.preco"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -723,6 +800,11 @@
         ]
       },
       "henri_weber_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.localizar",
+          "fr.gram.querer"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -802,6 +884,10 @@
         ]
       },
       "henri_livro": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.agradecer"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -878,6 +964,10 @@
         ]
       },
       "camille_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.localizar"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -935,6 +1025,10 @@
         ]
       },
       "camille_plano": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.agradecer"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -979,6 +1073,11 @@
         ]
       },
       "theo_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.musica",
+          "fr.can.preferencias"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -1057,6 +1156,10 @@
         ]
       },
       "theo_bis": {
+        "curriculo": [
+          "fr.can.descrever",
+          "fr.can.agradecer"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -1123,6 +1226,9 @@
         ]
       },
       "roux_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -1140,6 +1246,9 @@
         ]
       },
       "henri_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -1169,6 +1278,10 @@
         ]
       },
       "camille_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.perguntar"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -1186,6 +1299,10 @@
         ]
       },
       "theo_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.preferencias"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -1218,6 +1335,10 @@
     },
     "B1": {
       "roux_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.pedir-comida"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -1269,6 +1390,9 @@
         ]
       },
       "roux_pago": {
+        "curriculo": [
+          "fr.can.preco"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -1295,6 +1419,11 @@
         ]
       },
       "henri_weber_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.localizar",
+          "fr.gram.querer"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -1374,6 +1503,10 @@
         ]
       },
       "henri_livro": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.agradecer"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -1450,6 +1583,10 @@
         ]
       },
       "camille_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.localizar"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -1507,6 +1644,10 @@
         ]
       },
       "camille_plano": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.agradecer"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -1551,6 +1692,11 @@
         ]
       },
       "theo_oi": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.musica",
+          "fr.can.preferencias"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -1629,6 +1775,10 @@
         ]
       },
       "theo_bis": {
+        "curriculo": [
+          "fr.can.descrever",
+          "fr.can.agradecer"
+        ],
         "rewardOnly": true,
         "lines": [
           {
@@ -1695,6 +1845,9 @@
         ]
       },
       "roux_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar"
+        ],
         "lines": [
           {
             "who": "roux",
@@ -1712,6 +1865,9 @@
         ]
       },
       "henri_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar"
+        ],
         "lines": [
           {
             "who": "henri",
@@ -1741,6 +1897,10 @@
         ]
       },
       "camille_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.perguntar"
+        ],
         "lines": [
           {
             "who": "camille",
@@ -1758,6 +1918,10 @@
         ]
       },
       "theo_retorno": {
+        "curriculo": [
+          "fr.can.cumprimentar",
+          "fr.can.preferencias"
+        ],
         "rewardOnly": true,
         "lines": [
           {

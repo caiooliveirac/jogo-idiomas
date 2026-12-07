@@ -357,7 +357,7 @@ const clock = (s: State) => s.clockBase + Math.round(s.t * 1000)
 const mundo = (s: State) => agoraJogo(s)
 
 const wordRxCache = new Map<string, RegExp>()
-const wordRe = (w: Word) => { let r = wordRxCache.get(w.re); if (!r) { r = new RegExp(w.re, 'i'); wordRxCache.set(w.re, r) } return r }
+const wordRe = (w: Word) => { let r = wordRxCache.get(w.re); if (!r) { r = new RegExp(w.re, 'iu'); wordRxCache.set(w.re, r) } return r }
 
 function addAssist(list: Assist[], a: Assist) {
   if (!list.includes(a)) list.push(a)
@@ -795,11 +795,18 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     detalhe: ownWords ? `Resposta: "${ownWords}"` : `Escolheu "${choice.de}"`,
   }
 
+  // Captura o capítulo antes de set/reward: a nova flag pode tornar o seguinte elegível.
+  const morador = g.city.npcs.find(n => n.id === s.talking)
+  // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
+  const npc = !s.interior || (morador && morador.node !== nodeId && mesmoCapitulo(g, capituloAtual(s, morador)?.node, nodeId)) ? morador : undefined
+  // A compra clássica da padaria tem seu próprio fechamento de missão (abaixo).
+  const cap = npc && choice.effect && choice.effect !== 'padaria' ? capituloAtual(s, npc) : null
   const rewardOnly = currentNode(g)?.rewardOnly === true
   const alreadyRewarded = Boolean(choice.rewardOnce && s.flags.includes(choice.rewardOnce))
   noteSaid(s.lex, g.city.lexicon, ownWords ?? choice.de, s.t)
   if (!rewardOnly && !alreadyRewarded) stat(g, 'fala', ownWords ? 3 : 1)
   for (const f of choice.set ?? []) {
+    if (choice.setIfDemonstrated?.includes(f) && scoreEvidence(ev).demonstrado <= 0) continue
     if (f.startsWith('item:')) s.flags = s.flags.filter(old => !old.startsWith('item:'))
     flag(s, f)
   }
@@ -819,7 +826,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     return
   }
   const effectiveCost = effectiveChoiceCost(s, choice, s.talking)
-  if (effectiveCost) award(g, { money: -effectiveCost })
+  if (effectiveCost && !alreadyRewarded) award(g, { money: -effectiveCost })
   // Entrega de um item do herói (presente lembrado): sai do inventário.
   if (choice.entrega && (s.hero.items[choice.entrega] ?? 0) > 0) {
     s.hero.items[choice.entrega] -= 1
@@ -963,10 +970,6 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     case 'fim': if (!s.freeExplore) s.phase = 'fim'; break
     case 'fechar': break
   }
-  const morador = g.city.npcs.find(n => n.id === near)
-  // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
-  const npc = !s.interior || (morador && morador.node !== nodeId && mesmoCapitulo(g, capituloAtual(s, morador)?.node, nodeId)) ? morador : undefined
-  const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
   if (cap && npc?.capitulos?.length) marcarVisto(s, npc.id)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
@@ -997,7 +1000,10 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? cs.find(c => answerKey(c.de) === answerKey(text)) ?? matchChoice(text, cs, g.city.lang)
+  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text)))
+    ?? cs.find(c => c.producoes?.some(p => mesmaProducaoAr(p, text)))
+    ?? cs.find(c => answerKey(c.de) === answerKey(text))
+    ?? matchChoice(text, cs, g.city.lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -1028,11 +1034,22 @@ const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'ein
 const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
 const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
 const STOP_AR = new Set(['يا', 'لو', 'سمحت'])
+// (#500) O vocativo inteiro (يا سلمى, يا حبيبي, يا عم سيد) não diz nada da resposta: o nome só inflava o denominador
+// e virava "ايوه بتاعي يا سلمى" (é meu) para a certa "مش بتاعي". Some só a palavra logo depois de يا ("يا عم، شاي" fica شاي).
+const tirarVocativo = (ws: string[]) => ws.filter((_, i) => ws[i - 1] !== 'يا')
 const toks = (t: string, lang?: string) => semEspaco(t)
   ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
   : /\p{Script=Arabic}/u.test(t)
-    ? (grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
+    ? tirarVocativo(grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
     : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+
+/** (#500) Árabe: a produção confere também sem يا / لو سمحت ("بتاع سيد لو سمحت" = "بتاع سيد"), antes do casamento
+ * aproximado, cujo prefixo de 4 letras confunde بتاع (de alguém) com بتاعي (meu). */
+function mesmaProducaoAr(producao: string, text: string): boolean {
+  if (!/\p{Script=Arabic}/u.test(text)) return false
+  const a = toks(producao).join(' '), b = toks(text).join(' ')
+  return a.length > 0 && a === b
+}
 
 export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
   const said = new Set(toks(text, lang))
@@ -1661,7 +1678,7 @@ export function objectivePos(g: Game): Vec | null {
   if (s.freeExplore) return null
   if (!g.city.lostItem) {
     return g.city.npcs.find(n => guidedNpcObjective(g, n))?.at
-      ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
+      ?? g.city.spots?.find(sp => !sp.opcional && !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
   }
@@ -1709,7 +1726,7 @@ export function hint(g: Game): string {
   if (!g.city.lostItem) {
     const pendingNpc = g.city.npcs.some(n => guidedNpcObjective(g, n))
     if (pendingNpc) return objetivo(g) ?? g.city.intro
-    const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
+    const pendingSpot = g.city.spots?.find(sp => !sp.opcional && !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`
     if (g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
     return g.city.intro

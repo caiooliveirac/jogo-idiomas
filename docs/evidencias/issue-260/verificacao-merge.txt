@@ -1,0 +1,44 @@
+Verificação pós-merge (rodada de correção do PR #302 / missão #260) — 2026-12-07
+
+SHAs mesclados:
+- HEAD de entrada (mission/260): 9c9a3d23dac57476d3d9f62ece147a828f00cb74 (#506, squash da rodada r2t3/#490 com origin/main até c34e89d8)
+- Base fixada (origin/main / missao/base): 455ea2241d5f21b96f370eeae147bc190a839c33 (#295, Kyoto lições 13 e 14 do Irodori A1)
+- Merge-base anterior (antes deste merge real): d9be0a0f89f340ab9228623cdb791da316f107d3
+- Resultado: merge commit real com 2 pais (9c9a3d23 e 455ea224), eliminando os conflitos do PR #302 com a main.
+
+Conflitos resolvidos (9 arquivos), preservando integralmente as duas intenções:
+1. src/content/curriculo/ja.ts (--theirs / missao/base 455ea224): preservada a versão ja-2026.12.3 com os 10 termos das lições 13 e 14 de Kyoto (incluindo ja.lex.ATM).
+2. src/content/kyoto-licoes/index.ts (--theirs / missao/base 455ea224): preservado o registro de licao13 e licao14 em LICOES_KYOTO.
+3. src/core/turista.test.ts (--theirs / missao/base 455ea224): preservados os moradores sota e naoko das lições 13 e 14.
+4. src/content/curriculo/index.ts (--ours / mission/260): união de CURRICULOS = { de, ja, zh, arz, ar, fr } e NORTE_COBRADO = ['kyoto', 'freiburg', 'xian', 'cairo', 'strasbourg'].
+5. src/content/strasbourg.ts (--ours / mission/260): já continha 100% da estrutura da main até c34e89d8 (6 módulos novos ponts/gravure/fenetres/horloge/winstub/fournee, 4 moradores incluindo mathis, helpers e modelos) + exclusivo da missão (campos curriculo nos 7 nós inline em A1/A2/B1, nos 3 NPCs originais e em henri_prova). Não alterado entre c34e89d8 e 455ea224.
+6. src/core/strasbourg-moradores.test.ts (--ours / mission/260): união estrita preservando ROUX.capitulos = 8 e o toEqual exato de joris com o campo curriculo da missão. Não alterado entre c34e89d8 e 455ea224.
+7. src/core/curriculo.ts (união manual):
+   - da missao/base (455ea224): FRONTEIRA_LATINA em normalizarPalavras (separa fronteira latino↔não-latino para ja.lex.ATM sem afetar proteção latino↔latino), helper interno contem e export contemFragmento(texto: string, f: string), parâmetro extras em conferirNorte;
+   - da missão #260: IdiomaCurriculo com 'fr', ID_CURRICULO aceitando 'fr', Exame com 'DELF', apóstrofos tipográficos ’‘ em normalizar, e separação de cada fala por '\n' em conferirNorte (impedindo casamento entre falas vizinhas).
+8. src/core/curriculo.test.ts (união manual):
+   - da missao/base (455ea224): import de normalizarPalavras no topo e teste de regressão #485 (ja.lex.ATM em texto japonês sem espaços + proteção Brot/Rot);
+   - da missão #260: todos os testes de francês, cobertura, DELF, norte por nível em Strasbourg e anti-falso-positivo por palavra inteira, atualizados para chamar o contrato público contemFragmento(texto, f) da main sem duplicar imports.
+9. docs/curriculo/matriz.md (regenerada por `npm run curriculo`): seções de/ja/zh/arz/ar byte-idênticas a 455ea224 (incluindo ja-2026.12.3 com 354 itens); apenas a seção fr (104 linhas) acrescentada.
+
+Auto-merges revisados:
+- scripts/dados/regua-base.json: idêntico a 455ea224 (inclui "嵐山").
+- docs/curriculo/README.md: tabela da main + linha `fr`.
+- src/ui/trilha.test.ts: testes da main + testes de `🧭 Trilha · fr`.
+- Arquivos novos de 455ea224 (licao-13.ts, licao-14.ts, kyoto-licoes-13-14.test.ts, evidências 256/266/274/485): intactos.
+
+Comandos e resultados:
+- npm run curriculo && npm run curriculo -- --checar: exit 0 (`matriz do currículo em dia`).
+- npx tsc -p .: exit 0.
+- npx vitest run src/core/curriculo.test.ts src/ui/trilha.test.ts src/core/kyoto-licoes-13-14.test.ts src/core/strasbourg-moradores.test.ts src/core/strasbourg-fios-novos.test.ts src/core/fournee.test.ts src/core/turista.test.ts src/core/conversa: 11 arquivos, 373 testes, 0 falhas.
+- npm run check: exit 0 — tsc ok; vitest 130 arquivos, 1824 testes (0 falhas); peso 7253 B ≈ 2072 tokens; curriculo --checar ok; validar-entrega PASS; escala ok. Log: docs/evidencias/issue-260/check.txt.
+- npm run build: exit 0 (cliente + dist/escala.json + dist/metas.json + servidor). Log: docs/evidencias/issue-260/build.txt.
+
+Escopo (docs/evidencias/issue-260/escopo.txt):
+JSON de dialog/npcs/lexicon/spots/speakers/memoria/fios/helpers/intro/challenges/barks/tuning/provaElo de cada cidade, sem a chave curriculo, idêntico a missao/base (455ea224) nas 5 cidades (freiburg, strasbourg, kyoto, cairo, xian).
+
+Números do currículo fr-2026.12.1:
+62 itens únicos (35 ouve e diz, 6 só ouve, 11 falta, 10 sem forma), 14 lições (13 medidas na Trilha), próxima `fr.licao.francais-pour-tous-01`.
+Strasbourg: 37 nós por nível (21 originais + 16 da main), 4 moradores (roux, henri, joris, mathis), todos com norte válido.
+
+Sem navegador e sem capturas de tela: verificação 100% determinística via CLI e testes.

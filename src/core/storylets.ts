@@ -253,7 +253,7 @@ function mergeNpcs(base: readonly NpcDef[], extra: readonly NpcDef[] | undefined
 function mergeLexicon(base: readonly Word[], extra: readonly Word[] | undefined): Word[] {
   const out = [...base]
   const seen = new Set(out.map(w => w.de.trim().toLowerCase()))
-  const compile = (re: string) => { try { return new RegExp(re, 'i') } catch { return null } }
+  const compile = (re: string) => { try { return new RegExp(re, 'iu') } catch { return null } }
   const cabecas = (w: Word) => w.de.split('/').map(s => s.trim())
   const compiled = out.map(w => ({ w, re: compile(w.re) }))
   for (const w of extra ?? []) {

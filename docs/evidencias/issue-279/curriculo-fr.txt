@@ -1,0 +1,62 @@
+  100 fr.can.cumprimentar                          ouve e diz francais-pour-tous · Unité 1 · objetivo 1 (nosso)
+  101 fr.can.apresentar-se                         só ouve    francais-pour-tous · Unité 1 · objetivo 2 (nosso)
+  102 fr.can.falar-do-trabalho                     ouve e diz francais-pour-tous · Unité 1 · objetivo 3 (nosso)
+  103 fr.can.nacionalidade                         só ouve    francais-pour-tous · Unité 1 · objetivo 4 (nosso)
+  150 fr.gram.etre                                 ouve e diz francais-pour-tous · Unité 1 · gramática 1
+  151 fr.gram.venir-de                             ouve e diz francais-pour-tous · Unité 1 · gramática 2
+  180 fr.pron.nasais                               sem forma  francais-pour-tous · Unité 1
+  181 fr.pron.liaison                              sem forma  francais-pour-tous · Unité 1
+  182 fr.pron.u-ou                                 sem forma  francais-pour-tous · Unité 1
+  200 fr.can.rotina                                só ouve    francais-pour-tous · Unité 2 · objetivo 1 (nosso)
+  201 fr.can.lazer                                 falta      francais-pour-tous · Unité 2 · objetivo 2 (nosso)
+  202 fr.can.marcar-encontro                       ouve e diz francais-pour-tous · Unité 2 · objetivo 3 (nosso)
+  203 fr.can.horas                                 falta      francais-pour-tous · Unité 2 · objetivo 4 (nosso)
+  250 fr.gram.presente-reflexivo                   falta      francais-pour-tous · Unité 2 · gramática 1
+  300 fr.can.descrever                             ouve e diz francais-pour-tous · Unité 3 · objetivo 1 (nosso)
+  301 fr.can.localizar                             ouve e diz francais-pour-tous · Unité 3 · objetivo 2 (nosso)
+  302 fr.can.moradia                               falta      francais-pour-tous · Unité 3 · objetivo 3 (nosso)
+  303 fr.can.posse                                 só ouve    francais-pour-tous · Unité 3 · objetivo 4 (nosso)
+  350 fr.gram.il-y-a                               só ouve    francais-pour-tous · Unité 3 · gramática 1
+  351 fr.gram.adjetivos                            ouve e diz francais-pour-tous · Unité 3 · gramática 2
+  400 fr.can.pedir-comida                          ouve e diz francais-pour-tous · Unité 4 · objetivo 1 (nosso)
+  401 fr.can.preco                                 só ouve    francais-pour-tous · Unité 4 · objetivo 2 (nosso)
+  402 fr.can.comprar-alimentos                     ouve e diz francais-pour-tous · Unité 4 · objetivo 3 (nosso)
+  450 fr.gram.quantidade                           falta      francais-pour-tous · Unité 4 · gramática 1
+  500 fr.can.escolher-prato                        falta      francais-pour-tous · Unité 5 · objetivo 1 (nosso)
+  501 fr.can.preferencias                          ouve e diz francais-pour-tous · Unité 5 · objetivo 2 (nosso)
+  502 fr.can.perguntar                             ouve e diz francais-pour-tous · Unité 5 · objetivo 3 (nosso)
+  550 fr.gram.interrogacao                         ouve e diz francais-pour-tous · Unité 5 · gramática 1
+  551 fr.gram.querer                               ouve e diz francais-pour-tous · Unité 5 · gramática 2
+  600 fr.can.saude                                 falta      francais-pour-tous · Unité 6 · objetivo 1 (nosso)
+  601 fr.can.orientacao-medica                     falta      francais-pour-tous · Unité 6 · objetivo 2 (nosso)
+  650 fr.gram.imperativo                           ouve e diz francais-pour-tous · Unité 6 · gramática 1
+  651 fr.gram.comparacao                           só ouve    francais-pour-tous · Unité 6 · gramática 2
+  700 fr.can.procurar-trabalho                     ouve e diz francais-pour-tous · Unité 7 · objetivo 1 (nosso)
+  701 fr.can.ambiente-trabalho                     só ouve    francais-pour-tous · Unité 7 · objetivo 2 (nosso)
+  800 fr.can.familia                               falta      francais-pour-tous · Unité 8 · objetivo 1 (nosso)
+  801 fr.can.relacoes                              ouve e diz francais-pour-tous · Unité 8 · objetivo 2 (nosso)
+  802 fr.can.aparencia                             falta      francais-pour-tous · Unité 8 · objetivo 3 (nosso)
+  803 fr.can.animais                               falta      francais-pour-tous · Unité 8 · objetivo 4 (nosso)
+  900 fr.can.musica                                ouve e diz francais-pour-tous · Unité 9 · objetivo 1 (nosso)
+  901 fr.can.opiniao                               ouve e diz francais-pour-tous · Unité 9 · objetivo 2 (nosso)
+  902 fr.can.justificar-opiniao                    falta      francais-pour-tous · Unité 9 · objetivo 3 (nosso)
+  903 fr.can.cinema-artes                          falta      francais-pour-tous · Unité 9 · objetivo 4 (nosso)
+ 1000 fr.can.transporte                            ouve e diz francais-pour-tous · Unité 10 · objetivo 1 (nosso)
+ 1001 fr.can.viagem                                ouve e diz francais-pour-tous · Unité 10 · objetivo 2 (nosso)
+ 1002 fr.can.tempo                                 falta      francais-pour-tous · Unité 10 · objetivo 3 (nosso)
+ 1003 fr.can.contar-passado                        ouve e diz francais-pour-tous · Unité 10 · objetivo 4 (nosso)
+ 1050 fr.gram.imparfait                            ouve e diz francais-pour-tous · Unité 10 · gramática 1
+ 1100 fr.can.dedicar                               ouve e diz jogo-strasbourg · Percurso local 1 · dedicatória
+ 1101 fr.can.levar-mensagem                        ouve e diz jogo-strasbourg · Percurso local 1 · dedicatória
+ 1102 fr.can.agradecer                             ouve e diz jogo-strasbourg · Percurso local 1 · dedicatória
+ 1200 fr.can.surpresa                              ouve e diz jogo-strasbourg · Percurso local 2 · bis
+ 1201 fr.can.repetir-musica                        ouve e diz jogo-strasbourg · Percurso local 2 · bis
+ 1202 fr.can.anunciar-bis                          ouve e diz jogo-strasbourg · Percurso local 2 · bis
+ 1300 fr.can.classificar-livro                     ouve e diz jogo-strasbourg · Percurso local 3 · banca
+ 5000 fr.hab.escuta-sem-legenda                    sem forma  delf-a1 · 2.4.1 · Compréhension de l’oral
+ 5001 fr.hab.ler-placas                            sem forma  delf-a1 · 2.4.1 · Compréhension des écrits
+ 5002 fr.hab.delf-oral                             sem forma  delf-a1 · 2.4.1 · Compréhension de l’oral
+ 5003 fr.hab.delf-leitura                          sem forma  delf-a1 · 2.4.1 · Compréhension des écrits
+ 5004 fr.hab.delf-escrita                          sem forma  delf-a1 · 2.4.1 · Production écrite
+ 5005 fr.hab.delf-fala                             sem forma  delf-a1 · 2.4.1 · Production orale
+ 5006 fr.hab.simulado-delf                         sem forma  delf-a1 · 2.4.1

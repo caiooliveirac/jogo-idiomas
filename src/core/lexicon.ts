@@ -18,7 +18,7 @@ export interface WordLog {
 export type Lex = Record<string, WordLog>
 
 const rx = new Map<string, RegExp>()
-const re = (w: Word) => { let r = rx.get(w.re); if (!r) { r = new RegExp(w.re, 'i'); rx.set(w.re, r) } return r }
+const re = (w: Word) => { let r = rx.get(w.re); if (!r) { r = new RegExp(w.re, 'iu'); rx.set(w.re, r) } return r }
 const entry = (lex: Lex, w: Word): WordLog => (lex[w.de] ??= { heard: 0, understood: 0, said: 0, last: 0, interval: 0, due: 0 })
 
 export function noteHeard(lex: Lex, words: Word[], lines: Line[], t: number) {

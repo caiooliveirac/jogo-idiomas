@@ -54,15 +54,15 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(fr!.figurantes).toBe(1) // Flanierer (#21); a multidão (multidao-freiburg.ts) faz o resto do papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(6) // Madame Roux + Henri e Joris (capítulo 5 do enredo) + (#453) Mathis, garçom da winstub + (#21) Camille e Théo
+    expect(st!.npcsUteis).toBe(11) // 9 da main (Madame Roux, Henri, Joris, Mathis, Lucie, Bastien, Odile, Colette e Étienne) + (#21) Camille e Théo
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
 
-    // Cairo (#309): 2 moradores iniciais (Ḥasan e ʿAmm Sayyid), sem figurante parado e ainda sem voz gravada
+    // Cairo (#309): Ḥasan e ʿAmm Sayyid; (#483) + Salma, Nadia e Karim = 5 moradores, sem figurante parado e ainda sem voz gravada
     const ca = res.cities.find(c => c.cityId === 'cairo')
     expect(ca).toBeDefined()
-    expect(ca!.npcsUteis).toBe(2)
+    expect(ca!.npcsUteis).toBe(5)
     expect(ca!.figurantes).toBe(0)
     expect(ca!.clipesTotais).toBeGreaterThan(0)
     expect(ca!.clipesComMp3).toBe(0)

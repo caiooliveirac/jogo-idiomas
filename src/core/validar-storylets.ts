@@ -234,7 +234,7 @@ export function validateStoryletWorld(
     }
     check(nonempty(c.helpers.repeat) && nonempty(c.helpers.slow), id, 'city-no-helpers', 'helpers ausentes')
     for (const w of c.lexicon) {
-      try { new RegExp(w.re, 'i'); check(nonempty(w.de) && nonempty(w.pt) && nonempty(w.re), id, 'lexicon-incomplete', w.de) }
+      try { new RegExp(w.re, 'iu'); check(nonempty(w.de) && nonempty(w.pt) && nonempty(w.re), id, 'lexicon-incomplete', w.de) }
       catch { check(false, id, 'lexicon-invalid-regex', w.de) }
     }
     for (const n of c.npcs) {

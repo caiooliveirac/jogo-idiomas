@@ -1,0 +1,20 @@
+ 1300 ja.can.perguntar-se-o-trem-vai               ouve e diz irodori-a1 · Lesson 13 · Can-do 1
+ 1301 ja.can.entender-anuncio-da-estacao           ouve e diz irodori-a1 · Lesson 13 · Can-do 2
+ 1302 ja.can.dizer-como-vai-e-quanto-demora        ouve e diz irodori-a1 · Lesson 13 · Can-do 3
+ 1303 ja.can.perguntar-caminho                     ouve e diz irodori-a1 · Lesson 13 · Can-do 4
+ 1304 ja.can.ler-placas-da-estacao                 ouve e diz irodori-a1 · Lesson 13 · Can-do 5
+ 1350 ja.gram.kono-ikimasu-ka                      ouve e diz irodori-a1 · Lesson 13 · gramática 1
+ 1351 ja.gram.koko-wa-desu-ka                      ouve e diz irodori-a1 · Lesson 13 · gramática 2
+ 1352 ja.gram.de-meio-de-transporte                ouve e diz irodori-a1 · Lesson 13 · gramática 3
+ 1353 ja.gram.kakarimasu                           ouve e diz irodori-a1 · Lesson 13 · gramática 4
+ 1354 ja.gram.noru-oriru                           ouve e diz irodori-a1 · Lesson 13 · gramática 5
+ 1355 ja.gram.kara-made-lugar                      ouve e diz irodori-a1 · Lesson 13 · gramática 6
+ 1390 ja.esc.kanji-a1-l13                          ouve e diz irodori-a1 · Lesson 13 · escrita
+ 1400 ja.can.perguntar-onde-fica-o-banheiro        ouve e diz irodori-a1 · Lesson 14 · Can-do 1
+ 1401 ja.can.dizer-onde-esta-ao-telefone           ouve e diz irodori-a1 · Lesson 14 · Can-do 2
+ 1402 ja.can.comentar-a-cidade                     ouve e diz irodori-a1 · Lesson 14 · Can-do 3
+ 1403 ja.can.ler-horario-de-funcionamento          ouve e diz irodori-a1 · Lesson 14 · Can-do 4
+ 1450 ja.gram.ni-arimasu-ka-lugar                  ouve e diz irodori-a1 · Lesson 14 · gramática 1
+ 1451 ja.gram.no-mae-ni-imasu                      ouve e diz irodori-a1 · Lesson 14 · gramática 2
+ 1452 ja.gram.adjetivo-mais-substantivo            ouve e diz irodori-a1 · Lesson 14 · gramática 3
+ 1490 ja.esc.kanji-a1-l14                          ouve e diz irodori-a1 · Lesson 14 · escrita

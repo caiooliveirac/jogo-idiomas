@@ -54,6 +54,11 @@ export const rpg: RpgCatalog = {
       routes: ['Pedido em francês na Boulangerie Roux'],
     },
     { id: 'shai', name: 'شاي', pt: 'chá da ahwa do ʿAmm Sayyid', kind: 'comida' },
+    { id: 'pain', name: 'Pain de campagne', pt: 'pão rústico da Boulangerie Roux', kind: 'comida' },
+    { id: 'cafe-fr', name: 'Café crème', pt: 'café com leite da Boulangerie Roux', kind: 'comida' },
+    { id: 'tarte-flambee', name: 'Tarte flambée', pt: 'tarte flambée da winstub da Lucie', kind: 'comida' },
+    { id: 'jus-pomme', name: 'Jus de pomme', pt: 'suco de maçã da Lucie', kind: 'comida' },
+    { id: 'carte-horloge', name: 'Carte · Horloge astronomique', pt: 'cartão do Relógio Astronômico da catedral, presente do Bastien', kind: 'lembranca' },
     { id: 'dango', name: 'だんご', pt: 'dango (bolinho de arroz no palito)', kind: 'comida' },
     { id: 'paomo', name: '羊肉泡馍', pt: 'paomo de carneiro (pão partido no caldo, de Xi’an)', kind: 'comida' },
     {
@@ -84,6 +89,7 @@ export const rpg: RpgCatalog = {
     { id: 'gravure-cathedrale', name: 'Gravure · Cathédrale', pt: 'gravura antiga da Cathédrale com a sua única flecha', kind: 'lembranca' },
     { id: 'carte-kammerzell', name: 'Carte postale · Maison Kammerzell', pt: 'cartão-postal antigo da Maison Kammerzell e das suas 75 janelas, com o carimbo do Henri', kind: 'lembranca' },
     { id: 'kougelhopf-theo', name: 'Kougelhopf', pt: 'kougelhopf da Madame Roux para o Théo, para o encontro diante do relógio astronômico', kind: 'comida' },
+    { id: 'tarte-fournee', name: 'Tarte flambée de la winstub', pt: 'tarte flambée do Mathis, assada no forno a lenha da Madame Roux antes do pão, quando o forno está mais quente', kind: 'comida' },
     {
       id: 'recado-henri', name: 'Billet de Henri', pt: 'recado de Henri', kind: 'lembranca',
       utility: 'Recado literário de Henri que abre a entrega da crônica com Herr Weber em Freiburg.',

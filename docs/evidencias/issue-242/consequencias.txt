@@ -1,0 +1,77 @@
+
+> consequencias
+> node scripts/consequencias.mjs
+
+230 flags · 23 do motor
+
+Escolhas gravadas que ninguém lembra depois (29): consequência por escrever
+  boot:blau  ← freiburg/sommer_c4
+  boot:gruen  ← freiburg/sommer_c4
+  boot:rot  ← freiburg/sommer_c4
+  haruto:abschied  ← freiburg/haruto_c3
+  hoffmann:ohne  ← freiburg/hoffmann_ohne
+  hug:karte-voll  ← freiburg/hug_karte
+  hug:ohne  ← freiburg/hug_ohne
+  hug:stempel  ← freiburg/hug_c2
+  joris:ohne  ← freiburg/joris_ohne
+  lenz:1120  ← freiburg/lenz_sonntag
+  lenz:ohne  ← freiburg/lenz_ohne
+  lenz:stempel  ← freiburg/lenz_c2
+  meier:ohne  ← freiburg/meier_ohne
+  mia:apfel  ← freiburg/mia_apfel
+  mia:ohne  ← freiburg/mia_ohne
+  nico:ohne  ← freiburg/nico_ohne
+  nico:traum  ← freiburg/nico_oi
+  pao:meier  ← freiburg/meier_oi
+  pao:meier:korrigiert  ← freiburg/meier_c2
+  pao:yilmaz  ← freiburg/yilmaz_c2
+  pista:henri  ← strasbourg/henri_oi  (o código só trata o prefixo pista:)
+  pista:kyoto  ← freiburg/haruto_c3  (o código só trata o prefixo pista:)
+  seidel:ohne  ← freiburg/seidel_ohne
+  selin:ohne  ← freiburg/selin_ohne
+  sommer:kaffee  ← freiburg/sommer_kaffee
+  sommer:ohne  ← freiburg/sommer_ohne
+  vogt:kaese  ← freiburg/vogt_kaese
+  vogt:ohne  ← freiburg/vogt_ohne
+  yilmaz:ohne  ← freiburg/yilmaz_ohne
+
+Só quem gravou lembra (23): ninguém mais na cidade reage
+  ana:weg  ← freiburg/ana_oi · lembra: ana
+  boot:gemessen  ← freiburg/sommer_c2 · lembra: sommer
+  boot:gesaegt  ← freiburg/sommer_c3 · lembra: sommer
+  haruto:sommer  ← freiburg/haruto_c2 · lembra: haruto
+  haruto:vogt  ← freiburg/haruto_oi · lembra: haruto
+  hug:du  ← freiburg/hug_du · lembra: hug
+  hug:stammkunde  ← freiburg/hug_dia, freiburg/hug_ohne · lembra: hug
+  item:Laugenstange  ← freiburg/hug_oi · lembra: hug
+  item:Nusszopf  ← freiburg/hug_oi · lembra: hug
+  kroko:glaubt  ← freiburg/jonas_kroko · lembra: kind
+  kroko:zweifel  ← freiburg/jonas_kroko · lembra: kind
+  lena:verdade  ← freiburg/hug_lena · lembra: hug
+  nico:kaffeerad  ← freiburg/nico_c4 · lembra: nico
+  nico:sommer  ← freiburg/nico_c2 · lembra: nico
+  nico:weg  ← freiburg/nico_oi · lembra: nico
+  selin:turno  ← freiburg/selin_oi · lembra: selin
+  sommer:lektion  ← freiburg/sommer_oi · lembra: sommer
+  theo:bis-repetir  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-surpreender  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-tocou-alegre  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:estilo-alegre  ← strasbourg/theo_estreia · lembra: theo
+  theo:estilo-valsa  ← strasbourg/theo_estreia · lembra: theo
+  theo:ouviu  ← strasbourg/theo_estreia_som · lembra: theo
+
+Condições que nada grava (13): cena faltando ou erro de digitação
+  ausente:3  → freiburg/hug_dia, strasbourg/roux_dia, strasbourg/lucie_dia
+  elo:de:bronze  → freiburg/hug_dia, freiburg/nico_dia, freiburg/hug_prova
+  elo:de:ouro  → freiburg/hug_dia, freiburg/hug_prova
+  elo:de:pronto  → freiburg/hug_prova
+  elo:fr:bronze  → strasbourg/roux_dia, strasbourg/henri_dia, strasbourg/lucie_dia, strasbourg/henri_c2, strasbourg/henri_prova
+  elo:fr:ouro  → strasbourg/roux_dia
+  elo:fr:prata  → strasbourg/roux_dia, strasbourg/lucie_dia, strasbourg/henri_prova
+  elo:fr:pronto  → strasbourg/henri_prova
+  n:hug:dia@:1  → freiburg/hug_dia
+  n:hug:dia@:8  → freiburg/hug_dia, freiburg/hug_karte
+  tem:apfel  → freiburg/mia_apfel
+  tem:bergkaese  → freiburg/vogt_kaese
+  tem:kaffee  → freiburg/sommer_kaffee
+exit 0
