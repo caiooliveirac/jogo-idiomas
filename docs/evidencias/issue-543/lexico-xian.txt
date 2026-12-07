@@ -1,0 +1,7 @@
+
+> lexico
+> node scripts/lexico.mjs --cidade xian
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+Nada a corrigir em xian.
+exit 0
