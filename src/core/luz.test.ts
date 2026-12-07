@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { horaAtual, luzDaHora } from './luz.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { horaAtual, luzDaHora, type AmbienteLuz } from './luz.ts'
+
+const FREIBURG = freiburgMapa.ambiente!.luz!
+const OUTRA: AmbienteLuz = { corSol: '#fff4e6', intensidadeSol: 0.9, ceuHemi: '#d6e2f0', corNevoa: '#d8dde4', densidadeNevoa: 1.2, exposicao: 0.95, elevacao: 3 }
 
 describe('luz pela hora', () => {
   it('dia claro sem lampião, noite com lampião e sol abaixo do horizonte', () => {
@@ -23,5 +27,71 @@ describe('luz pela hora', () => {
   it('?hora= força a hora para ver noite ou manhã', () => {
     expect(horaAtual(0, '?hora=21.5')).toBe(21.5)
     expect(horaAtual(new Date(2026, 11, 6, 15, 30).getTime(), '')).toBeCloseTo(15.5, 5)
+  })
+})
+
+describe('luz com perfil da cidade (MapData.ambiente.luz)', () => {
+  it('sem perfil (ou perfil vazio), a luz é exatamente a de sempre', () => {
+    for (let m = 0; m < 24 * 60; m += 7) {
+      expect(luzDaHora(m / 60, undefined)).toEqual(luzDaHora(m / 60))
+      expect(luzDaHora(m / 60, {})).toEqual(luzDaHora(m / 60))
+    }
+    expect(luzDaHora(15)).toMatchObject({ corSol: '#ffd9a0', intensidadeSol: 2.3, ceuHemi: '#bfd8e8', exposicao: 0.88, densidadeNevoa: 0.005 })
+  })
+  it('dois perfis dão luzes diferentes de dia', () => {
+    for (const h of [10, 12.5, 15]) {
+      const p = luzDaHora(h), fr = luzDaHora(h, FREIBURG), ou = luzDaHora(h, OUTRA)
+      for (const [a, b] of [[fr, p], [fr, ou], [ou, p]]) {
+        expect(a).not.toEqual(b)
+        expect(a.corSol).not.toBe(b.corSol)
+        expect(a.corNevoa).not.toBe(b.corNevoa)
+        expect(a.exposicao).not.toBeCloseTo(b.exposicao, 4)
+      }
+    }
+    expect(luzDaHora(13, OUTRA).elevacao).toBeCloseTo(luzDaHora(13).elevacao + 3, 5)
+  })
+  it('a noite e os lampiões são os mesmos em toda cidade', () => {
+    expect(luzDaHora(23, FREIBURG)).toEqual(luzDaHora(23))
+    expect(luzDaHora(21, OUTRA)).toEqual(luzDaHora(21))
+    // na madrugada clareando o perfil entra aos poucos: perto da noite plena, quase nada
+    expect(Math.abs(luzDaHora(2, OUTRA).exposicao - luzDaHora(2).exposicao)).toBeLessThan(0.02)
+  })
+  it('com o perfil de Freiburg passa sem salto minuto a minuto', () => {
+    for (let m = 0; m < 24 * 60; m++) {
+      const a = luzDaHora(m / 60, FREIBURG), b = luzDaHora((m + 1) / 60, FREIBURG)
+      expect(Math.abs(a.intensidadeSol - b.intensidadeSol)).toBeLessThan(0.05)
+      expect(Math.abs(a.densidadeNevoa - b.densidadeNevoa)).toBeLessThan(0.001)
+      expect(Math.abs(a.exposicao - b.exposicao)).toBeLessThan(0.02)
+      expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
+    }
+  })
+  it('com um segundo perfil distinto também passa sem salto minuto a minuto', () => {
+    for (let m = 0; m < 24 * 60; m++) {
+      const a = luzDaHora(m / 60, OUTRA), b = luzDaHora((m + 1) / 60, OUTRA)
+      expect(Math.abs(a.intensidadeSol - b.intensidadeSol)).toBeLessThan(0.05)
+      expect(Math.abs(a.densidadeNevoa - b.densidadeNevoa)).toBeLessThan(0.001)
+      expect(Math.abs(a.exposicao - b.exposicao)).toBeLessThan(0.02)
+      expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
+    }
+  })
+  it('perfil forte (peso 1, escalas e deslocamentos grandes) continua suave e não mexe na noite', () => {
+    // blindagem do contrato para as próximas cidades: ajustes maiores não podem introduzir salto
+    const FORTE: AmbienteLuz = { peso: 1, elevacao: 8, azimute: 20, corSol: '#ffdf9f', intensidadeSol: 1.4, ceuHemi: '#dceaf5', chaoHemi: '#a08060', intensidadeHemi: 1.2, corNevoa: '#f0e0c0', densidadeNevoa: 0.6, exposicao: 1.1 }
+    for (let m = 0; m < 24 * 60; m++) {
+      const a = luzDaHora(m / 60, FORTE), b = luzDaHora((m + 1) / 60, FORTE)
+      expect(Math.abs(a.intensidadeSol - b.intensidadeSol)).toBeLessThan(0.05)
+      expect(Math.abs(a.densidadeNevoa - b.densidadeNevoa)).toBeLessThan(0.001)
+      expect(Math.abs(a.exposicao - b.exposicao)).toBeLessThan(0.02)
+      expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
+    }
+    expect(luzDaHora(23, FORTE)).toEqual(luzDaHora(23))
+    expect(luzDaHora(0, FORTE)).toEqual(luzDaHora(0))
+    expect(luzDaHora(15, FORTE)).not.toEqual(luzDaHora(15))
+  })
+  it('névoa de Freiburg continua discreta de dia', () => {
+    for (const h of [10, 13, 15]) {
+      const dens = luzDaHora(h, FREIBURG).densidadeNevoa
+      expect(1 - Math.exp(-((40 * dens) ** 2))).toBeLessThan(0.1)
+    }
   })
 })

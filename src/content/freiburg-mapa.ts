@@ -139,4 +139,15 @@ export const freiburgMapa: MapData = {
   ],
   stations: [{ id: 'freiburg', at: { x: -47.25, z: 7.5 }, label: 'Hauptbahnhof' }],
   interiors: freiburgInteriors,
+  // Céu, luz e chão próprios (Art Bible §4): fim de tarde dourado, céu límpido do Breisgau com bruma
+  // quente discreta vinda do vale do Reno, sombra de AO fria e arroxeada, seixos de pedra no chão.
+  // A noite e os lampiões seguem o ciclo comum (core/luz.ts pesa o perfil por `1 - noite`).
+  ambiente: {
+    ceu: { turbidity: 4.5, rayleigh: 1.9, mieCoefficient: 0.008, mieDirectionalG: 0.86, fundoDia: '#c6d8da', fundoNoite: '#1a2848', intensidadeAmbiente: 0.34 },
+    luz: {
+      corSol: '#ffc786', intensidadeSol: 1.08, ceuHemi: '#c9dced', chaoHemi: '#9c7457', intensidadeHemi: 1.05,
+      corNevoa: '#ecd3b0', densidadeNevoa: 0.9, exposicao: 1.03, peso: 0.45, corAO: '#2e2a4a', intensidadeAO: 2.6,
+    },
+    chao: 'chao_freiburg.jpg', // Poly Haven cobblestone_floor_08 (CC0), ver public/texturas/CREDITOS.md
+  },
 }
