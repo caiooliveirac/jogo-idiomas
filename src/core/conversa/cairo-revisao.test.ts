@@ -100,6 +100,11 @@ describe('#526 evidência do currículo arz: forma árabe não atravessa palavra
       'arz-a1-05': ['الساعه كام؟ الساعه تلاته ونص'],
       'arz-a1-06': ['بكام الكيلو؟ بعشرين جنيه؟'],
       'arz-a1-07': ['عايزه كيلو موز وشوية بلح لو سمحتي'],
+      // #544: unidades do Ḥasan (08/09) e do Dr. Tarek (10/11), com harakat, hamza trocada e ة digitada ه
+      'arz-a1-08': ['المحطه فين؟', 'الشارع فين يا حسن'],
+      'arz-a1-09': ['على طول، الجامع يمين'],
+      'arz-a1-10': ['فيه صيدليه هنا؟ عايز دوا'],
+      'arz-a1-11': ['بتشتغل ايه؟ عندك روشتة وميه'],
     }
     const reg = registroVazio()
     for (const u of UNIDADES_ARZ) {
@@ -126,7 +131,7 @@ describe('#526 lembranças em árabe', () => {
 })
 
 describe('#526 prompt estável do Cairo', () => {
-  it('sem alemão, mandarim, japonês nem moeda alheia nas 4 fichas; o outro de Salma/Nadia é egípcio (متشكرة, sem شاكرة)', () => {
+  it('sem alemão, mandarim, japonês nem moeda alheia nas 6 fichas; o outro de Salma/Nadia é egípcio (متشكرة, sem شاكرة)', () => {
     for (const f of Object.values(F)) {
       const s = sistemaEstavel(f)
       expect(s, f.id).not.toMatch(/Ich verstehe|Brezel|Bitte|pinyin|hanzi|[぀-ヿ一-鿿]|ienes|euros?\b/u)

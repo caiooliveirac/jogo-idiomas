@@ -173,10 +173,11 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
     expect(FICHAS.cairo.sayyid.quem).toMatch(/al-Muizz/)
   })
 
-  it('regressão #335: morador sem ficha de conversa livre só lista o que as suas cenas ensinam (trilha "onde praticar")', () => {
-    // O Ḥasan não tem ficha: a lista dele alimentava a trilha com números, trabalho e "onde fica" (Módulos 3, 5 e 8),
-    // que nenhuma cena dele toca — o jogador era mandado praticar com quem não ensina.
-    expect(FICHAS.cairo.hasan).toBeUndefined()
+  it('regressão #335: o morador só lista o que as suas cenas ensinam (trilha "onde praticar"), mesmo com ficha (#544)', () => {
+    // #544: o Ḥasan ganhou ficha de conversa livre, mas a lista curriculo continua só o que as cenas dele ensinam.
+    // Antes (#335) a lista alimentava a trilha com números, trabalho e "onde fica" (Módulos 3, 5 e 8), que nenhuma
+    // cena dele toca — o jogador era mandado praticar com quem não ensina. A ficha não acrescenta itens à lista.
+    expect(FICHAS.cairo.hasan).toBeDefined()
     const nosDe = (npcId: string) => {
       const npc = cairo.npcs.find(n => n.id === npcId)!
       const vistos = new Set<string>(), fila = [npc.node]
