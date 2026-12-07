@@ -266,7 +266,7 @@ describe('revisão #508: integridade de Xi\'an', () => {
   })
 
   it('toda flag dos fios fica na memória da cidade e todo Line.if dos nós novos é flag dos fios', () => {
-    const flags = xian.fios!.flatMap(f => f.etapas.map(e => e.feito))
+    const flags = xian.fios!.flatMap(f => f.etapas.map(e => String(e.feito)))
     for (const f of flags) expect(xian.memoria!.some(p => f.startsWith(p)), f).toBe(true)
     for (const n of LEVELS) for (const d of [JIAREN[n], MEITIAN[n]]) for (const no of Object.values(d)) {
       for (const l of [...no.lines, ...no.choices.flatMap(c => c.reply ?? [])]) {
