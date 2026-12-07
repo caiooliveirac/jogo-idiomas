@@ -201,7 +201,7 @@ describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
     chegar(h, NPC('laozhou').at); certa(h)
     chegar(h, NPC('hejie').at); certa(h)
     percurso(h)
-    expect(lerCaderno(xian.fios!, c => has(h.state, c)).every(f => f.fechado)).toBe(true)
+    expect(lerCaderno(xian.fios!, c => has(h.state, c)).filter(f => ['jiaren', 'meitian'].includes(f.id)).every(f => f.fechado)).toBe(true)
     // eco: fangli lembra do tambor (meitian:aqiang); liushifu lembra da dor de cabeça (meitian:hejie)
     const e = jogo(level, ['fangli:shouji', 'jiaren:recado', 'meitian:aqiang'])
     chegar(e, NPC('fangli').at)
@@ -219,9 +219,12 @@ describe.each(LEVELS)('fio jiaren jogado (%s)', level => {
     mem = resetCityVisit(loadSavedMemory(serializeSavedMemory(mem), 20_000), 'xian')
     const g2 = jogo(level, [], mem)
     expect(g2.state.flags).toEqual(expect.arrayContaining(['jiaren:recado', 'jiaren:fangli', 'jiaren:liushifu']))
-    for (const id of ['sujing', 'fangli', 'liushifu']) expect(capituloAtual(g2.state, NPC(id))).toBeNull()
+    // (#536) jiaren não reabre; com as flags base, os fios novos é que estão na etapa 1
+    expect(capituloAtual(g2.state, NPC('sujing'))).toBeNull()
+    expect(capituloAtual(g2.state, NPC('fangli'))?.node).toBe('fangli_bangmang')
+    expect(capituloAtual(g2.state, NPC('liushifu'))?.node).toBe('liushifu_zhonglou')
     chegar(g2, NPC('sujing').at); expect(g2.state.node).toBeNull()
-    chegar(g2, NPC('liushifu').at); expect(g2.state.node).toBeNull()
+    chegar(g2, NPC('liushifu').at); expect(g2.state.node).toBe('liushifu_zhonglou')
     expect(g2.state.hero.xp).toBe(xp)
     expect(fio(g2)?.fechado).toBe(true)
   })
@@ -270,10 +273,10 @@ describe('jiaren: pinyin do A1 e ausência de « em A2/B1', () => {
   })
 })
 
-describe("Xi'an: 2 fios no caderno (#484)", () => {
-  it('preserva os 10 moradores e soma jiaren e meitian; metas missoes = 2', () => {
-    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian'])
-    expect(medir(xianMapa, xian).missoes).toBe(2)
+describe("Xi'an: 4 fios no caderno (#484, #536)", () => {
+  it('preserva os 10 moradores e soma zhonglou e bangmang a jiaren e meitian; metas missoes = 4', () => {
+    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian', 'zhonglou', 'bangmang'])
+    expect(medir(xianMapa, xian).missoes).toBe(4)
     expect(medir(xianMapa, xian).npcs).toBe(10)
   })
   it('memória da cidade guarda jiaren: e meitian:', () => {
