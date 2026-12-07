@@ -47,7 +47,7 @@ record('macanetaM',detail('macaneta').getCenter(new T.Vector3()).y,'centro da ma
 record('bancoM',benchSeat(map.props.find(p => p.kind === 'banco')).top,'superfície do assento')
 record('balcaoM',shopCounter(bakery).top,'superfície do balcão')
 record('ruaM',map.street.d,'seção transversal da rua')
-const game = () => newGame({ ...freiburg, npcs: [], lostItem: undefined }, map, 'A1')
+const game = () => newGame({ ...freiburg, npcs: [], lostItem: undefined, atividades: [], gatilhosTrilha: [] }, map, 'A1')
 const v3 = (p, y) => new T.Vector3(p.x, y, p.z)
 const solidBox = ({ x, z, w, d, bottom, top }) =>
   new T.Box3(new T.Vector3(x-w/2, bottom, z-d/2), new T.Vector3(x+w/2, top, z+d/2))
@@ -151,7 +151,7 @@ function circuit(width, height) {
   const g = game(), actor = person('#386d88'), rig = streetCamera(map), camera = rig.camera
   camera.aspect = width / height
   camera.updateProjectionMatrix()
-  let heading = Math.atan2(map.anchors.hug.x - route[0].x, map.anchors.hug.z - route[0].z)
+  let heading = Math.atan2(map.anchors.lookAt.x - route[0].x, map.anchors.lookAt.z - route[0].z)
   actor.mesh.position.set(route[0].x,0,route[0].z)
   actor.mesh.rotation.y = heading
   let previousPos = g.state.player

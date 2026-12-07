@@ -31,7 +31,7 @@ export function streetCamera(map?: MapData | null, options: CameraOptions = {}) 
   let yaw = options.initialHeading !== undefined
     ? options.initialHeading
     : map
-      ? Math.atan2(map.anchors.hug.x - (options.initialPos ?? map.anchors.start).x, map.anchors.hug.z - (options.initialPos ?? map.anchors.start).z)
+      ? ((alvo: { x: number; z: number }) => Math.atan2(alvo.x - (options.initialPos ?? map.anchors.start).x, alvo.z - (options.initialPos ?? map.anchors.start).z))(map.anchors.lookAt ?? map.anchors.hug ?? map.anchors.start)
       : 0
   let pitch: number = c.inclinacao
   let reach: number = baseDist, manualFor = 0

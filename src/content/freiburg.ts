@@ -23,6 +23,7 @@ import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 import { PLACAS_FREIBURG, SPOTS_PLACAS } from './freiburg-placas.ts'
 import { VOLTAM_FREIBURG } from './freiburg-voltam.ts'
+import { atividadeBaechle, comercioHug, espelhoTuningBaechle, gatilhosFreiburg, PRECOS_HUG } from './freiburg-atividade.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -282,9 +283,27 @@ const freiburgBase: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
   lang: 'de',
+  /** @deprecated (t5 remove) lido só por render/ui até t3/t4; o núcleo usa `atividades`. */
   lostItem: true,
+  atividades: [atividadeBaechle],
+  comercio: comercioHug,
+  gatilhosTrilha: gatilhosFreiburg,
+  pacote: {
+    idioma: { nomeIdioma: 'alemão', escrita: 'latina', direcao: 'ltr', subtituloInicio: 'Freiburg im Breisgau · Münsterplatz' },
+    marcos: [
+      { nome: 'Freiburger Münster', at: { x: 3, z: -12 } },
+      { nome: 'Historisches Kaufhaus', at: { x: -31.5, z: 21.75 } },
+      { nome: 'Fischbrunnen', at: { x: 30, z: 14.1 } },
+      { nome: 'Bächle' },
+    ],
+    conexoes: { ligacoes: ['strasbourg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_freiburg.jpg'],
+  },
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
+    // Lena: morador real (ID persistente 'lena'), conduzido pela atividade do Bächle (freiburg-atividade.ts).
+    { id: 'lena', who: 'lena', at: { x: 30, z: 14.1 }, color: '#e0a020', modelo: 'lena', atividade: 'lena-barco', objetoMao: 'schiffle',
+      role: 'Neta da Frau Hug', summary: 'Brinca com o barquinho vermelho no Bächle, perto do Fischbrunnen.' },
     { id: 'hug', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.pagar-e-pedir-a-conta', 'de.can.falar-da-rotina-diaria', 'de.can.tratar-por-du-ou-sie'], who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
       capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug',
       role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.' },
@@ -371,9 +390,9 @@ const freiburgBase: CityContent = {
   },
   // Proposta de ritmo, pendente do Caio (P-03). Jogador corre a 4,5 m/s.
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3.2, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2.0, gloss: 'ajuda' },
+    A1: { ...espelhoTuningBaechle('A1'), marker: true, gloss: 'sempre' },
+    A2: { ...espelhoTuningBaechle('A2'), marker: false, gloss: 'toque' },
+    B1: { ...espelhoTuningBaechle('B1'), marker: false, gloss: 'ajuda' },
   },
   lexicon: [
     { de: 'das Boot', pt: 'o barco', re: 'Boot|Schiffle' },
@@ -471,7 +490,7 @@ const freiburgBase: CityContent = {
     { de: 'die Traube', pt: 'o cacho de uva', re: 'Traube' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.', bye: 'Tschüss, bis später!', byePt: 'Tchau, até mais!' },
-  shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
+  shop: PRECOS_HUG as CityContent['shop'],
   eventRewards: {
     lenda: { collect: 'lenda-baechle', xp: 5 },
     barco_pego: { xp: 15 },

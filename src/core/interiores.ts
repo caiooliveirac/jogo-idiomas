@@ -423,17 +423,7 @@ export function interiorMapData(def: InteriorDef): MapData {
       boxes: [],
       props: [],
       extraSolids: interiorWalkSolids(def),
-      water: [],
-      branchOk: [],
-      branchWrong: [],
-      anchors: {
-        start: spawn,
-        hug: { ...spawn },
-        lena: { ...spawn },
-        lenaWait: { ...spawn },
-        decoys: [],
-        clumps: [],
-      },
+      anchors: { start: spawn },
       labels: [],
     }
     interiorMaps.set(def, m)
@@ -475,11 +465,11 @@ export function activeInterior(g: Game): InteriorDef | null {
 }
 
 /** Posição, velocidade, orientação e lugar atual de um NPC interno (usa `trabalho()` quando `work` está ativo). */
-export function interiorNpcPosition(npc: InteriorNpcDef, hugWork: number): InteriorNpcPose {
+export function interiorNpcPosition(npc: InteriorNpcDef, workClock: number): InteriorNpcPose {
   if (!npc.work) {
     return { pos: { ...npc.at }, sentido: 0, velocidade: 0, facing: npc.facing }
   }
-  const w = trabalho(npc.at, hugWork)
+  const w = trabalho(npc.at, workClock)
   const scale = npc.work.span && Number.isFinite(npc.work.span) && npc.work.span > 0
     ? npc.work.span / rotina.meiaVolta
     : 1
@@ -509,13 +499,13 @@ export function interiorNpcPosition(npc: InteriorNpcDef, hugWork: number): Inter
 }
 
 /** Rótulos projetáveis no espaço interno (porta de saída, NPCs e fixtures interativas). */
-export function interiorLabels(def: InteriorDef, hugWork = 0): InteriorLabel[] {
+export function interiorLabels(def: InteriorDef, workClock = 0): InteriorLabel[] {
   return [
     { key: `interior:${def.id}:exit`, text: `🚪 ${def.exit.label}`, at: { ...def.exit.at }, y: 1.4, kind: 'exit' },
     ...def.npcs.map(npc => ({
       key: `interior:${def.id}:npc:${npc.id}`,
       text: npc.name,
-      at: interiorNpcPosition(npc, hugWork).pos,
+      at: interiorNpcPosition(npc, workClock).pos,
       y: 2.1,
       kind: 'npc' as const,
     })),
@@ -599,7 +589,7 @@ export function nearbyInteriorAction(g: Game): NearbyInteriorAction | null {
 
   for (const npc of def.npcs) {
     if (!npc.interaction) continue
-    const pos = interiorNpcPosition(npc, g.state.hugWork).pos
+    const pos = interiorNpcPosition(npc, g.state.workClock).pos
     const d = dist(g.state.player, pos)
     const radius = npc.interactRadius ?? DEFAULT_NPC_INTERACT_RADIUS
     if (d <= radius && (!best || d < best.distance - 1e-6)) {
@@ -674,6 +664,13 @@ function nearestStreetTriggerId(g: Game, at: Vec): string | null {
   let bestAny: { id: string; d: number } | null = null
 
   for (const npc of g.city.npcs) {
+    // Morador conduzido por atividade: vale a posição viva (e não é gatilho de capítulo por `at`).
+    const viva = g.state.posAtividade[npc.id]
+    if (viva) {
+      const d = dist(at, viva)
+      if (d < STREET_TALK_RADIUS && (!bestAny || d < bestAny.d)) bestAny = { id: npc.id, d }
+      continue
+    }
     const d = dist(at, npc.at)
     if (d >= STREET_TALK_RADIUS) continue
     const activeFirst = Boolean(npc.node && !(npc.done && s.flags.includes(npc.done)))
@@ -688,12 +685,6 @@ function nearestStreetTriggerId(g: Game, at: Vec): string | null {
     const active = sp.entries.some(e => matchesFlag(s, e.if))
     if (active && (!bestActive || d < bestActive.d)) bestActive = { id: sp.id, d }
     if (!bestAny || d < bestAny.d) bestAny = { id: sp.id, d }
-  }
-  if (g.city.lostItem) {
-    const d = dist(at, s.lena)
-    if (d < STREET_TALK_RADIUS) {
-      if (!bestAny || d < bestAny.d) bestAny = { id: 'lena', d }
-    }
   }
   return bestActive?.id ?? bestAny?.id ?? null
 }

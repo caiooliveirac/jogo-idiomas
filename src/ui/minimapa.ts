@@ -92,7 +92,7 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   ctx.fillStyle = '#7fb2cf'
   for (const c of m.canais ?? []) { ret(c.x, c.z, c.w, c.d); ctx.fill() }
   ctx.strokeStyle = '#4f8fb8'; ctx.lineWidth = 2.2 * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
-  for (const path of [m.water, m.branchOk, m.branchWrong]) {
+  for (const path of [m.water ?? [], m.branchOk ?? [], m.branchWrong ?? []]) {
     if (!path.length) continue
     ctx.beginPath(); path.forEach((c, i) => { const [x, y] = P(c); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) }); ctx.stroke()
   }

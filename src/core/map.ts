@@ -12,7 +12,11 @@ import type { Vec } from './types.ts'
 export interface Marco { nome: string; giro?: number; area?: { x: number; z: number; w: number; d: number } }
 export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' | 'machiya' | 'templo' | 'torii' | 'cairo' | 'mesquita' | 'arco' | 'torre-tambor' | 'loja-xian' | 'paifang' | 'quiosque'; modelo?: Marco; parteDe?: string
   /** Casario: lado da fachada (senão, o voltado para o centro) e kit próprio (senão, o do mapa). */
-  frente?: '+x' | '-x' | '+z' | '-z'; kit?: string[] }
+  frente?: '+x' | '-x' | '+z' | '-z'; kit?: string[]
+  /** Balcão de rua (loja com balcão e prateleiras dentro da porta): gera a colisão do balcão (core/ambiente.ts). */
+  balcaoRua?: boolean
+  /** Detalhe declarativo de fachada que o render desenha (vitrine de padaria, arcadas). */
+  detalheFachada?: 'padaria-vitrine' | 'arcadas' }
 export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco' | 'estojo'; r?: number; modelo?: Marco }
 
 export interface MapData {
@@ -26,12 +30,15 @@ export interface MapData {
   street?: { x: number; z: number; w: number; d: number }
   boxes: Box[]
   props: Prop[]
-  /** Canaleta principal até a bifurcação. */
-  water: Vec[]
-  /** Braço certo (o barco segue) e braço errado (balão de ajuda). */
-  branchOk: Vec[]
-  branchWrong: Vec[]
-  anchors: { start: Vec; hug: Vec; lena: Vec; lenaWait: Vec; decoys: number[]; clumps: number[] }
+  /** Curso d'água principal (opcional): trilha que atividades e gatilhos culturais referenciam por nome. */
+  water?: Vec[]
+  /** Ramos opcionais do curso d'água (ex.: o certo e o errado de uma bifurcação). */
+  branchOk?: Vec[]
+  branchWrong?: Vec[]
+  /** Pontos nomeados. Só `start` é obrigatório; `lookAt` orienta a câmera inicial (core/pacote-cidade.ts). */
+  anchors: AnchorsMapa
+  /** Relevo/horizonte declarativo atrás da cidade (render/horizonte.ts lê; sem isto, horizonte neutro). */
+  horizonte?: HorizonteMapa
   labels: { text: string; at: Vec }[]
   /** Estações de trem: chegar perto abre o painel de viagem. */
   stations?: { id: string; at: Vec; label: string }[]
@@ -53,6 +60,45 @@ export interface MapData {
   ruas?: { nome: string; de: Vec; ate: Vec; largura: number }[]
   /** Céu, luz e chão próprios da cidade (meta de ambiente). Sem isto, a cidade usa o ambiente padrão de render/ambiente.ts. */
   ambiente?: AmbienteMapa
+}
+
+/** Âncoras do mapa: `start` + `lookAt` e pontos nomeados que atividades referenciam por chave (`anchorInicio`…). */
+export interface AnchorsMapa {
+  start: Vec
+  lookAt?: Vec
+  /** @deprecated (t5 remove) lido por render/camera.ts e scripts antigos; use `lookAt`/`orientacaoInicial`. */
+  hug?: Vec
+  /** @deprecated (t5 remove) ponto da atividade correnteza de Freiburg; o núcleo lê via `anchorInicio`. */
+  lena?: Vec
+  /** @deprecated (t5 remove) ponto de espera da atividade; o núcleo lê via `anchorEspera`. */
+  lenaWait?: Vec
+  /** @deprecated (t5 remove) iscas: hoje em `AtividadeDef.iscas`. */
+  decoys?: number[]
+  /** @deprecated (t5 remove) obstáculos: hoje em `AtividadeDef.obstaculos`. */
+  clumps?: number[]
+  [nome: string]: Vec | number[] | undefined
+}
+
+/** Relevo ao fundo: cristas em camadas e um marco no alto (ex.: morro com torre), tudo em dados. */
+export interface HorizonteMapa {
+  /** Cristas da mais perto à mais longe: azimute (graus, 0 = +x, anti-horário) onde sobem, altura relativa e cor. */
+  cristas: { distancia: number; cor: string; perfil: { azimute: number; altura: number }[] }[]
+  /** Marco sobre o relevo (nome real), na direção `azimute`, para orientar o jogador. */
+  marco?: { nome: string; azimute: number; altura: number }
+  /** Lado baixo/aberto (ex.: uma planície de rio), só descritivo. */
+  planicie?: { nome: string; azimute: number }
+}
+
+/** Trilhas nomeadas do mapa que atividades e gatilhos referenciam (sem supor que existam). */
+export function trilhaDoMapa(m: MapData, nome: string): Vec[] {
+  const v = (m as unknown as Record<string, unknown>)[nome]
+  return Array.isArray(v) && v.every(p => p && typeof p === 'object' && 'x' in p) ? v as Vec[] : []
+}
+
+/** Ponto nomeado em `anchors` (Vec), ou undefined. */
+export function ancora(m: MapData, nome: string): Vec | undefined {
+  const v = m.anchors[nome]
+  return v && !Array.isArray(v) ? v : undefined
 }
 
 /** Céu físico (Sky do three.js, também usado no reflexo/IBL) e fundo da cidade. Omitido = padrão. */
