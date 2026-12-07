@@ -1,6 +1,6 @@
 // Motor visual · passo 2: referências reais por peça (Wikimedia Commons), com autor e licença.
 // Lê <vault>/arte/cidades/<cidade>/rua.json; para cada peça roda as buscas (`busca`, no idioma local também),
-// baixa até `max` fotos (1280 px) em refs/<peca>/ e grava refs/<peca>/fontes.json (arquivo, página, autor, licença).
+// baixa até `max` fotos (800 px; REFS_PX muda) em refs/<peca>/ e grava refs/<peca>/fontes.json (arquivo, página, autor, licença).
 // Uso: node scripts/visual/referencias.mjs <vault> <cidade> [peca ...]   (rede: Commons; rodar na VPS)
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -31,7 +31,7 @@ async function pega(u, rotulo) {
 async function busca(q, n) {
   const u = new URL(API)
   Object.entries({ action: 'query', format: 'json', generator: 'search', gsrsearch: `${q} filetype:bitmap`, gsrnamespace: '6', gsrlimit: String(n),
-    prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1280' }).forEach(([k, v]) => u.searchParams.set(k, v))
+    prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: process.env.REFS_PX ?? '800' }).forEach(([k, v]) => u.searchParams.set(k, v))
   const r = await pega(u, q)
   const j = await r.json()
   return Object.values(j.query?.pages ?? {}).sort((a, b) => a.index - b.index).map(p => {
