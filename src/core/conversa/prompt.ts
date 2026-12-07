@@ -22,9 +22,9 @@ const ESCRITA: Record<string, string> = {
   fr: 'francês padrão natural, com acentos corretos; vous com quem acabou de conhecer',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.8'
+export const REGRAS_VERSAO = 'conversa-2026.12.9'
 
-/** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/zh/arz. */
+/** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/arz. */
 interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string; perderEx: string }
 const DICAS_PADRAO: Dicas = {
   troca: '"troque これ pelo nome: だんごを ください"',
@@ -39,6 +39,19 @@ const DICAS_PADRAO: Dicas = {
   perderEx: 'wakarimasen',
 }
 const DICAS: Record<string, Partial<Dicas>> = {
+  // #461: mandarim de Xi'an. Sem isto o prompt de zh herdava o japonês (だんごを ください, wakarimasen).
+  zh: {
+    troca: '"troque a coisa pedida: 我要一个肉夹馍 → 我要一碗凉皮"',
+    intencao: '(ex.: "pàomó... chī?" logo depois de falar da loja do avô = "quero comer paomo", não uma pergunta solta)',
+    regraEx: '(ex.: "com adjetivo não se usa 是: 我很饿; 是 liga dois substantivos: 我是学生")',
+    naoErros: 'pinyin sem marca de tom, com número de tom ou tudo junto ("nihao", "ni3 hao3" = "nǐ hǎo"); hanzi certo escolhido no teclado; pontuação; um 吗 a mais no fim',
+    cena: 'em chinês simples ou português',
+    convite: '你说说看！',
+    ajuda: '听不懂 / 请再说一次 / 慢慢说',
+    trabalhoEx: 'ex.: "你是学生，对吧？"',
+    escreve: 'em hanzi, em pinyin (com ou sem tom) ou em português',
+    perderEx: 'tīng bu dǒng',
+  },
   de: {
     troca: '"troque a coisa pedida: Eine Brezel, bitte → Einen Kaffee, bitte"',
     intencao: '(ex.: "Boot... machen?" logo depois de falar da oficina = "posso fazer um barco?", não uma pergunta solta)',

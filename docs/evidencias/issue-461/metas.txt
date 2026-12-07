@@ -1,0 +1,2 @@
+  · moradores na conversa livre                           4 / 6
+metas --eixo conversa --minimo 4: exit=0
