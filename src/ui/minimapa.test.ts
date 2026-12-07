@@ -76,27 +76,32 @@ describe('ruas no mapa: qualquer giro de câmera (issue #381)', () => {
   } as unknown as HTMLCanvasElement)
 
   it('a faixa gira com a câmera e o nome fica legível em 16 ângulos (0..2π), no mapa grande e no mini', () => {
-    for (const m of [freiburgMapa, mapaDiag]) {
+    const casos = [...freiburgMapa.ruas!.map(r => ({ m: freiburgMapa, r })), { m: mapaDiag, r: diagonal }]
+    expect(casos.map(c => c.r.nome)).toEqual(['Konviktstraße', 'Fischerau', 'Diagonal Teste'])
+    for (const { m, r } of casos) {
       const g = newGame(freiburg, m, 'A1', { now: 1000 })
-      const r = m.ruas![0]
-      g.state.player = { x: 39.5, z: -4 }
+      // o jogador no meio da rua, para o mini (recortado em volta dele) ter a faixa à vista
+      g.state.player = { x: (r.de.x + r.ate.x) / 2, z: (r.de.z + r.ate.z) / 2 }
       for (let a = 0; a < Math.PI * 2 - 1e-9; a += Math.PI / 8) {
         const f = { x: Math.sin(a), z: -Math.cos(a) }
         const grande = contexto()
         desenharMapaGrande(canvasGrande(grande), g, f, { rumo: f, bicicleta: null, pontosEncomenda: [] })
         const t = transformacaoInteira(f, m.bounds, 800, 600)
-        const esperado = cantosRua(r).map(p => paraTela(t, p))
-        expect(grande.caminhos.some(p => casa(p, esperado)), `polígono grande em ${a.toFixed(2)}`).toBe(true)
-        const nome = grande.textos.find(x => x.texto === r.nome)
-        expect(nome, `nome no mapa grande em ${a.toFixed(2)}`).toBeTruthy()
-        expect(Math.abs(nome!.rot)).toBeLessThanOrEqual(Math.PI / 2 + 1e-9)
-        // mini: o polígono acompanha o giro, mas nenhum texto da rua vaza
+        // mapa grande: todas as ruas do mapa desenhadas e nomeadas, não só a do caso
+        for (const q of m.ruas!) {
+          const esperado = cantosRua(q).map(p => paraTela(t, p))
+          expect(grande.caminhos.some(p => casa(p, esperado)), `polígono grande ${q.nome} em ${a.toFixed(2)}`).toBe(true)
+          const nome = grande.textos.find(x => x.texto === q.nome)
+          expect(nome, `nome ${q.nome} no mapa grande em ${a.toFixed(2)}`).toBeTruthy()
+          expect(Math.abs(nome!.rot)).toBeLessThanOrEqual(Math.PI / 2 + 1e-9)
+        }
+        // mini: o polígono acompanha o giro, mas nenhum texto de rua vaza
         const mini = contexto()
         const canvasMini = { width: 240, height: 240, addEventListener: () => {}, getContext: () => mini.proxy } as unknown as HTMLCanvasElement
         createMinimap(canvasMini, () => g, () => f)(g)
         const tm = transformacaoMini(f, g.state.player, 240)
-        expect(mini.caminhos.some(p => casa(p, cantosRua(r).map(q => paraTela(tm, q)))), `polígono mini em ${a.toFixed(2)}`).toBe(true)
-        expect(mini.textos.map(x => x.texto)).not.toContain(r.nome)
+        expect(mini.caminhos.some(p => casa(p, cantosRua(r).map(q => paraTela(tm, q)))), `polígono mini ${r.nome} em ${a.toFixed(2)}`).toBe(true)
+        for (const q of m.ruas!) expect(mini.textos.map(x => x.texto)).not.toContain(q.nome)
       }
     }
   })
