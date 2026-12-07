@@ -232,7 +232,7 @@ describe("Cairo: de 2 para 5 moradores com corpo do elenco (#483)", () => {
   it("metas: Cairo tem pelo menos 5 moradores com corpo do elenco (os 5 da #483 na frente)", () => {
     const r = medir(cairoMapa, cairo)
     expect(r.npcs).toBeGreaterThanOrEqual(5)
-    expect(r.nomes.npcs.slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
+    expect((r.nomes.npcs ?? []).slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
   })
 })
 
@@ -474,7 +474,7 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
     const { nomes: n2, ...depois } = medir(cairoMapa, cairo)
     expect({ ...depois, npcs: depois.npcs - 3 }).toEqual(antes)
     // #544: o 6º morador (tarek) vem depois dos 5 da #483; conferimos só os 5 primeiros.
-    expect(n2.npcs.slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
+    expect((n2.npcs ?? []).slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
     // a reta do runBot segue start → hasan → sayyid; nenhum morador novo é passo do robô
     expect(cairo.npcs.slice(0, 2).map(x => x.id)).toEqual(ANTIGOS)
   })
