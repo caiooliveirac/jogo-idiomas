@@ -1,0 +1,125 @@
+// Currículo versionado por idioma (07/12): o que o jogo se compromete a ensinar, com fonte, edição e seção.
+// Sem DOM (T-03). Os dados ficam em `src/content/curriculo/<idioma>.ts`; a matriz em `docs/curriculo/`.
+// Mede o que o jogo oferece, não certifica o jogador (T-15). Associação a exame feita por nós: `interpretacao: true`.
+import type { Skill } from './pedagogia.ts'
+
+/** ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā). */
+export type IdiomaCurriculo = 'ja' | 'zh' | 'arz' | 'ar'
+
+/**
+ * can objetivo comunicativo · gram construção · voc grupo temático · esc escrita (kana, kanji, hanzi, alfabeto)
+ * · pron pronúncia/tons · hab habilidade que se pratica fora do chat · lex palavra solta.
+ */
+export type TipoItem = 'can' | 'gram' | 'voc' | 'esc' | 'pron' | 'hab' | 'lex'
+export const TIPOS_ITEM: readonly TipoItem[] = ['can', 'gram', 'voc', 'esc', 'pron', 'hab', 'lex']
+
+/**
+ * Id estável: `<idioma>.<tipo>.<slug>` (slug ascii kebab; em `lex` o lema na escrita nativa, ex. `ja.lex.駅`).
+ * Nunca renomear nem reaproveitar: item retirado fica com `obsoleto: true`.
+ */
+export const ID_CURRICULO = /^(ja|zh|arz|ar)\.(can|gram|voc|esc|pron|hab)\.[a-z0-9]+(-[a-z0-9]+)*$|^(ja|zh|arz|ar)\.lex\.\S+$/u
+
+export interface Fonte {
+  id: string
+  obra: string
+  edicao: string
+  editora: string
+  ano: number
+  url?: string
+  /** Para que serve aqui (ex.: "sequência principal", "exame", "referência oral"). */
+  papel: string
+}
+
+/** Onde, na fonte, está o que o item cobre. `secao` é a unidade/lição/seção como a fonte a nomeia. */
+export interface RefFonte { fonte: string; secao: string; nota?: string }
+
+export type Exame = 'JLPT' | 'HSK' | 'ACTFL' | 'CEFR'
+
+export interface RefExame {
+  exame: Exame
+  nivel: string
+  /** Seção do exame ou do descritor (ex.: "聴解", "听力", "Speaking Novice High"). */
+  secao?: string
+  /** true = o exame não lista isso; a associação é leitura nossa. */
+  interpretacao: boolean
+  nota?: string
+}
+
+export type NivelCurriculo = 'A1' | 'A2' | 'B1'
+
+export interface ItemCurriculo {
+  id: string
+  tipo: TipoItem
+  /** O que o jogador consegue fazer/saber, em português, escrito por nós. */
+  titulo: string
+  nivel: NivelCurriculo
+  /** Posição na sequência do idioma (sobe com a fonte principal). */
+  ordem: number
+  habilidades: Skill[]
+  fontes: RefFonte[]
+  exames?: RefExame[]
+  /** Formas que contam como ocorrência (escrita nativa), romanização e sentido. Exemplos originais do jogo. */
+  formas?: string[]
+  romanizacao?: string[]
+  pt?: string
+  /** Itens `can` que este item serve. */
+  serve?: string[]
+  /** Conta para "preparação para viagem/vida no lugar". */
+  viagem?: boolean
+  /** Precisa de prática fora do chat (escuta sem legenda, leitura de placas reais, caligrafia). */
+  foraDoChat?: boolean
+  obsoleto?: true
+}
+
+export interface CurriculoIdioma {
+  lang: IdiomaCurriculo
+  /** `<lang>-AAAA.MM.n`; sobe a cada mudança de dados. */
+  versao: string
+  /** Cidade do jogo que serve este idioma. */
+  cidade: string
+  fontes: Fonte[]
+  itens: ItemCurriculo[]
+}
+
+/** Grau de evidência de um item, do mais fraco ao mais forte. */
+export type EvidenciaNivel = 'visto' | 'entendido' | 'recuperado' | 'reutilizado'
+export const EVIDENCIA_NIVEIS: readonly EvidenciaNivel[] = ['visto', 'entendido', 'recuperado', 'reutilizado']
+export type Iniciativa = 'jogador' | 'npc'
+
+/** Registro de uma ocorrência de item (quem grava é o jogo; aqui só o formato). */
+export interface EvidenciaCurriculo {
+  item: string
+  nivel: EvidenciaNivel
+  iniciativa: Iniciativa
+  /** Apoios usados naquele turno (glosa, romanização, sugestão, explicação em português). */
+  apoios: string[]
+  t: number
+  /** Onde aconteceu: npc, nó ou conversa livre. */
+  onde: string
+}
+
+/** Problemas de forma do currículo (ids, fontes citadas, duplicatas). Vazio = ok. */
+export function validarCurriculo(c: CurriculoIdioma): string[] {
+  const erros: string[] = []
+  const fontes = new Set(c.fontes.map(f => f.id))
+  const ids = new Set<string>()
+  if (!new RegExp(`^${c.lang}-\\d{4}\\.\\d{2}\\.\\d+$`).test(c.versao)) erros.push(`versao fora do formato: ${c.versao}`)
+  for (const it of c.itens) {
+    if (!ID_CURRICULO.test(it.id)) erros.push(`id fora do formato: ${it.id}`)
+    if (!it.id.startsWith(`${c.lang}.`)) erros.push(`id de outro idioma: ${it.id}`)
+    if (it.id.split('.')[1] !== it.tipo) erros.push(`tipo não bate com o id: ${it.id}`)
+    if (ids.has(it.id)) erros.push(`id repetido: ${it.id}`)
+    ids.add(it.id)
+    if (!it.fontes.length) erros.push(`sem fonte: ${it.id}`)
+    for (const r of it.fontes) {
+      if (!fontes.has(r.fonte)) erros.push(`fonte desconhecida em ${it.id}: ${r.fonte}`)
+      if (!r.secao.trim()) erros.push(`fonte sem seção em ${it.id}`)
+    }
+  }
+  for (const it of c.itens) for (const s of it.serve ?? []) if (!ids.has(s)) erros.push(`${it.id} serve item inexistente: ${s}`)
+  return erros
+}
+
+/** Itens ativos de um tipo, na ordem da sequência. */
+export const itensDe = (c: CurriculoIdioma, tipo?: TipoItem) =>
+  c.itens.filter(i => !i.obsoleto && (!tipo || i.tipo === tipo)).sort((a, b) => a.ordem - b.ordem)
