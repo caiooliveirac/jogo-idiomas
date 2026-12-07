@@ -257,7 +257,8 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       relogioHora = h
       aplicarLuz(luzDaHora(h, perfil))
     },
-    /** Libera EffectComposer, todos os passes (N8AO, Bloom, Output, SMAA), PMREM, IBL, Sky, nuvens, poeira e shadow map. */
+    /** Libera EffectComposer, todos os passes (N8AO, Bloom, Output, SMAA), PMREM, IBL, Sky, nuvens, poeira e shadow map.
+     * Sem isto, cada troca de cidade em página (#595) deixa alvos de render e texturas presos na GPU (90→125→170). */
     dispose() {
       if (descartado) return
       descartado = true

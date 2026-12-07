@@ -51,6 +51,9 @@ const tingir = (o: THREE.Object3D, matiz: number): THREE.Material[] => {
 export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: ConteudoMultidao) {
   let horaAtual = -1
   let vivos: Vivo[] = []
+  // Troca de cidade em página (#595): a cadeia de figurantes (um a cada 350 ms) não pode sobreviver à
+  // cena — senão carrega modelos para o rastreio da cidade nova e pendura malha na cena já descartada.
+  // `dispose()` cancela imediatamente timer, carga em voo (AbortSignal) e geração da cadeia.
   let cancelado = false
   let geracao = 0
   let timerPendente: ReturnType<typeof setTimeout> | null = null
@@ -111,6 +114,7 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
     const so = [...new Set(Object.values(corpo.gestos).flat())] as string[]
     const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so, { signal })
     if (!a) return null
+    // cena descartada durante a carga: não pendura malha na streetRoot morta (libera o ator recém-carregado)
     if (cancelado || minhaGeracao !== geracao || signal.aborted) {
       a.dispose?.()
       return null
@@ -146,8 +150,8 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
     // carrega um por vez para não travar o quadro; cancela imediatamente em `dispose()` ou nova troca de hora
     void (async () => {
       for (let i = 0; i < fs.length; i++) {
-        await folga(minhaGeracao)
-        if (cancelado || minhaGeracao !== geracao || ctrl.signal.aborted) return
+        await folga(minhaGeracao) // entre um e outro, o quadro respira (transferir clipes custa CPU no celular)
+        if (cancelado || minhaGeracao !== geracao || ctrl.signal.aborted) return // cena descartada: não pede modelo novo (iria para o rastreio da cidade seguinte)
         const f = fs[i]
         const v = await montar(f, minhaGeracao, ctrl.signal).catch(() => null)
         if (cancelado || minhaGeracao !== geracao || ctrl.signal.aborted) {
