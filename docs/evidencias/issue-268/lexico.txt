@@ -1,0 +1,5 @@
+kyoto A1: 13 cenas, 80 falas, 6.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 6, nunca ditas pelo jogador 7
+kyoto A2: 13 cenas, 80 falas, 8.9 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 6, nunca ditas pelo jogador 8
+kyoto B1: 13 cenas, 80 falas, 11.9 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 19, em um lugar só 5, nunca ditas pelo jogador 7
+Nós novos: dentro da régua.
+exit=0
