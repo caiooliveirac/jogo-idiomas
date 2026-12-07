@@ -1026,6 +1026,7 @@ export function createView(
     const semente = sementeDe(n.id)
     const actor = person(n.color, n.scale ?? 1, n.apron, semente)
     const p = actor.mesh
+    p.name = `morador:${n.id}`
     p.position.set(n.at.x, 0, n.at.z)
     p.rotation.y = Math.PI
     let bread: THREE.Mesh | null = null

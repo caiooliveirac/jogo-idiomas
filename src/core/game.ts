@@ -15,6 +15,7 @@ import { noteChoice, noteHeard, noteSaid, type Lex } from './lexicon.ts'
 import { applyReward, fmtMoney, gainStat, gainXp, normalizeHero, recordItemProvenance, type Hero, type Reward, type RpgCatalog, type RpgEvent, type StatId } from './rpg.ts'
 import { clipId } from './clip.ts'
 import { rotinaViva, type RotinaViva } from './rotina-viva.ts'
+import { trabalho } from './trabalho.ts'
 import {
   cloneVocabStore, emptyVocabStore, lexToVocab, lookup, normalizeVocabStore, vocabKey,
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
@@ -558,7 +559,7 @@ export function npcPos(g: Game, id: string): Vec {
   }
   if (g.city.lostItem && id === 'lena') return g.state.lena
   const npc = g.city.npcs.find(n => n.id === id)
-  if (npc) return npc.ronda ? npcRotina(g, id)!.pos : npc.at
+  if (npc) return npc.ronda ? npcRotina(g, id)!.pos : npc.work ? trabalho(npc.at, g.state.hugWork).pos : npc.at
   return g.city.spots?.find(sp => sp.id === id)?.at
     ?? g.state.player
 }
@@ -1507,7 +1508,8 @@ function exploreStep(g: Game, dt: number) {
   // conversa (convite); quem só passa a caminho de outro lugar não é parado.
   for (const n of g.city.npcs) {
     if (s.convite) break
-    if (s.closedNear === n.id || !near(n.at)) continue
+    // posição viva (rotina): dá para abordar quem está andando, onde ele está desenhado
+    if (s.closedNear === n.id || !near(npcPos(g, n.id))) continue
     if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
     // Perseguindo ou devolvendo o barquinho da Lena: ninguém mais interrompe (só quem o jogador escolheu).
     if (s.activeNpcFocus !== n.id && (s.carrying || (s.boat === 'fugindo' && s.flags.includes('ajudando')))) continue
@@ -1551,7 +1553,7 @@ function lostItemStep(g: Game, dt: number): boolean {
     if (s.flags.includes('amiga') && !s.flags.includes('saudou') && dist(s.player, s.lena) < 16) { flag(s, 'saudou'); bark(g, 'voltou', s.lena, 4) }
     const destination = s.route.at(-1) ?? s.target
     const focusingOther = Boolean(s.activeNpcFocus && s.activeNpcFocus !== 'lena')
-    const walkingToOtherNpc = Boolean(destination && g.city.npcs.some(n => dist(destination, n.at) <= TALK_RADIUS))
+    const walkingToOtherNpc = Boolean(destination && g.city.npcs.some(n => dist(destination, npcPos(g, n.id)) <= TALK_RADIUS))
     const nearLena = dist(s.player, s.lena) < ESCAPE_RADIUS
     const explicit = s.activeNpcFocus === 'lena' || (!destination && near(s.lena))
     if (!focusingOther && !walkingToOtherNpc && (s.freeExplore ? explicit && nearLena : nearLena || s.flags.includes('padaria'))) startEscape(g)
