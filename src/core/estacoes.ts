@@ -28,10 +28,12 @@ export const PAVILHOES: Record<string, PavilhaoEstacao> = {
   strasbourg: { centro: { x: -31.4, z: 8.85 }, w: 4, d: 6.2, h: 4.6, topo: 5.6, frente: '+x', marquise: 1.4 },
   // Kyoto: oeste de Sannenzaka (x ∈ [-34, -29.2]); frente para +x.
   kyoto: { centro: { x: -31.6, z: 4 }, w: 4.6, d: 7.6, h: 5.6, topo: 6.2, frente: '+x', marquise: 1.2 },
-  // Cairo: ao sul da entrada, encostada no limite do mapa (maxZ = 32); frente para -z (Shari' al-Muizz).
-  cairo: { centro: { x: 0, z: 30.65 }, w: 6.4, d: 2.3, h: 4.8, topo: 7.4, frente: '-z', marquise: 0 },
-  // Xi'an: borda sul do 站前街, deixando o corredor z ∈ [29, 34.8]; frente para -z (Beiyuanmen).
-  xian: { centro: { x: -3, z: 36.2 }, w: 7, d: 2.6, h: 4.4, topo: 6.6, frente: '-z', marquise: 0.9 },
+  // Cairo: no terreno livre a oeste do eixo da al-Muizz (x = 0 segue livre até z = 31, cairo-mapa.test),
+  // entre a casa de esquina (z ≤ 27) e o limite sul (maxZ = 32); frente para +x, olhando a rua e o ponto da estação.
+  cairo: { centro: { x: -5.1, z: 29.6 }, w: 7.4, d: 4.4, h: 4.8, topo: 7.4, frente: '+x', marquise: 0 },
+  // Xi'an: borda sul do 站前街, deixando o corredor z ∈ [29, 34.2] e um beco de 1,6 m até as portas
+  // das lojas do sul (z = 38); frente para -z (Beiyuanmen).
+  xian: { centro: { x: -3, z: 35.3 }, w: 7, d: 2.2, h: 4.4, topo: 6.6, frente: '-z', marquise: 0.9 },
 }
 
 /** Rotação em y que leva a frente padrão de um modelo (+z) para a frente do pavilhão. */

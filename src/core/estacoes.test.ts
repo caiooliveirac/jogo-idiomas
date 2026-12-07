@@ -81,9 +81,10 @@ describe('pavilhões das estações', () => {
           ...c.content.npcs.map(n => [`npc ${n.id}`, n.at] as [string, Vec]),
           ...(c.content.spots ?? []).map(s => [`spot ${s.id}`, s.at] as [string, Vec]),
           ...(m.interiors ?? []).map(i => [`porta ${i.id}`, i.portal.at] as [string, Vec]),
-          ...m.labels.map(l => [`rótulo ${l.text}`, l.at] as [string, Vec]),
         ]
         for (const [nome, p] of pontos) expect(dentro(p, sol, R), nome).toBe(false)
+        // rótulos flutuantes podem ficar colados na fachada, nunca dentro do prédio
+        for (const l of m.labels) expect(dentro(l.at, sol), `rótulo ${l.text}`).toBe(false)
         for (const e of m.enfeites ?? []) expect(dentro(e.at, sol, e.tamanho / 2), e.nome).toBe(false)
         expect(isBlocked(m, m.stations![0].at)).toBe(false)
         expect(isBlocked(m, m.anchors.start)).toBe(false)
