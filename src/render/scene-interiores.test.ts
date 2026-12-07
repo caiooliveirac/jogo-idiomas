@@ -98,6 +98,10 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   expect((scene.background as THREE.Color).getHexString()).toBe('c6d8da')
   const street = scene.getObjectByName('street-root')!
   const [bakery, antique] = freiburgInteriors
+  // ruas nomeadas (MapData.ruas): calçamento da Konviktstraße mora sob streetRoot
+  const ruas = scene.getObjectByName('ruas')!
+  expect(ruas.parent).toBe(street)
+  expect(ruas.children.map(o => o.userData.nome)).toEqual(['Konviktstraße'])
   const roots = () => scene.children.filter(o => o.name.startsWith('interior:'))
   expect(roots()).toEqual([])
   const residentIds = ['mia', 'hoffmann', 'yilmaz', 'meier', 'sommer', 'lenz', 'seidel', 'joris'] as const
@@ -133,6 +137,10 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   view.draw(g, 1 / 30)
   expect(roots().map(o => o.name)).toEqual([`interior:${bakery.id}`])
   expect(street.visible).toBe(false)
+  // a rua some junto com a cidade dentro do estabelecimento
+  let ruaVisivel = true
+  for (let o: THREE.Object3D | null = ruas; o; o = o.parent) ruaVisivel &&= o.visible
+  expect(ruaVisivel).toBe(false)
   expect(bike.visible).toBe(false) // mesmo com input antigo entre dois quadros
   expect(bike.parent).toBe(street)
   expect(hero.root.position.y).toBe(0)
@@ -278,4 +286,19 @@ it("createView monta Xi'an sem nada europeu e só monta o interior paomo-laoma a
   view.draw(g, 1 / 30)
   expect(street.visible).toBe(true)
   expect(roots()[0].visible).toBe(false)
+})
+
+it('createView em cidade sem MapData.ruas não cria o grupo de ruas', () => {
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+  const { ruas: _semRuas, ...mapa } = freiburgMapa
+  void _semRuas
+  const g = newGame(freiburg, mapa, 'A1', { now: 1000 })
+  const view = createView(canvas, mapa, freiburg, cityOrderProps(ORDERS, freiburg, mapa))
+  view.draw(g, 1 / 30)
+  const street = loads.scene!.getObjectByName('street-root')!
+  expect(street).toBeTruthy()
+  expect(loads.scene!.getObjectByName('ruas')).toBeUndefined()
 })
