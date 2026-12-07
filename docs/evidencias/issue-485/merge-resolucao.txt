@@ -1,0 +1,17 @@
+# Merge real da origin/main (1bc9e5e1) na branch da missão #256 — issue #485
+
+git fetch origin && git merge origin/main → 5 conflitos textuais, todos resolvidos por união:
+  - scripts/dados/regua-base.json: estrutura da main (semFrequencia.arz, nomes.arz/zh, nomes.fr, referencia.zh, exceção daiki_tennai) + 嵐山 em nomes.ja
+  - src/content/curriculo/ja.ts: 曜日/時/枚 (main, ordens 23–25) + 10 entradas L13/L14 (ordens 131–146); versao ja-2026.12.3; sem ids duplicados (validarCurriculo verde)
+  - src/content/kyoto-licoes/index.ts: 13 lições da main + licao13/licao14 em ordem numérica (15 lições)
+  - src/core/turista.test.ts: estrutura exata da main (105 + npcsLicoesKyoto * LEVELS.length) + sota/naoko na lista errou-sem-concluir
+  - docs/curriculo/matriz.md: regenerada com npm run curriculo (não resolvida à mão)
+
+git merge-base --is-ancestor origin/main HEAD → 0 (verdadeiro)
+confirmado: origin/main é ancestral de HEAD
+
+git diff origin/main --stat -- src/content/kyoto.ts src/content/kyoto-mapa.ts → vazio (intactos)
+
+# Incompatibilidades funcionais corrigidas
+1. Naoko (18; -4) ficou a 0,71 m do Sato da L15 (18,5; -3,5) → realocada para (18; -16), ao norte da machiya leste na Ninenzaka; folga mínima 6,52 m (kenji), 12,51 m de sato; teste de distância > 4 m contra todos os 16 outros moradores + start + portal da chaya; caminhada do teste com avoid (padrão 17/18).
+2. normalizarPalavras juntava 'atm' ao kana vizinho → fronteira latino↔não-latino agora separa palavra; ja.lex.ATM casa em 'ATMは駅の横にあります。' e '駅の中にATMはありますか？'; proteção latino↔latino (Rot/Brot) intacta; teste de regressão em curriculo.test.ts; teste 13/14 usa contemFragmento (mesma regra de curriculo.ts).
