@@ -1,0 +1,95 @@
+Branch: agente/113-revisar-fabrica-casos-e-ui-corrigir-lacu 83673a4
+Base da missão: f7639a4
+origin/main local: 0a94c9d
+origin/mission/93: d51c7d9
+Árvore de combinação virtual com origin/main: 90e84575ae5b04657ca7e322512827f66692b639 (sem merge commit)
+
+--- Diff do PR t4 (origin/mission/93...HEAD) ---
+docs/vault-patch.md
+scripts/validar-entrega.mjs
+src/content/descobertas/klara-mapa-kaufhaus.json
+src/core/descobertas-casos.test.ts
+src/core/descobertas.test.ts
+src/core/descobertas.ts
+src/core/pedagogia.ts
+src/core/validar-entrega.test.ts
+src/main.ts
+src/ui/descobertas-revisao.test.ts
+src/ui/descobertas.test.ts
+src/ui/descobertas.ts
+src/ui/hud.ts
+src/ui/pedagogia-bridge.ts
+--- Áreas proibidas no diff do PR t4 (vazio) ---
+PASS: nenhuma área proibida alterada pelo t4.
+--- Áreas proibidas no diff da missão inteira desde seu ancestral comum (vazio) ---
+PASS: nenhuma área proibida alterada por t1/t2/t3/t4.
+--- Diff de dois pontos com origin/main: diferenças anteriores de base ---
+public/modelos/CREDITOS.md
+public/modelos/bonde.glb
+public/modelos/canal_casa1.glb
+public/modelos/canal_casa2.glb
+public/modelos/canal_ponte.glb
+public/modelos/crocodilo.glb
+public/modelos/cucos.glb
+public/modelos/gargula.glb
+public/modelos/mercado1.glb
+public/modelos/mercado2.glb
+public/modelos/mercado3.glb
+public/modelos/mercado4.glb
+public/modelos/mercado5.glb
+public/modelos/mercado6.glb
+public/modelos/placa_brezel.glb
+public/modelos/placa_uva.glb
+public/modelos/schwabentor.glb
+src/content/elenco.ts
+src/content/freiburg-mapa.ts
+src/core/casario.ts
+src/render/clipe.ts
+src/render/elenco.test.ts
+src/render/marcos.test.ts
+src/render/modelo.ts
+src/render/scene.ts
+--- Mesmas áreas alteradas só em origin/main após o ancestral comum ---
+public/modelos/CREDITOS.md
+public/modelos/bonde.glb
+public/modelos/canal_casa1.glb
+public/modelos/canal_casa2.glb
+public/modelos/canal_ponte.glb
+public/modelos/crocodilo.glb
+public/modelos/cucos.glb
+public/modelos/gargula.glb
+public/modelos/mercado1.glb
+public/modelos/mercado2.glb
+public/modelos/mercado3.glb
+public/modelos/mercado4.glb
+public/modelos/mercado5.glb
+public/modelos/mercado6.glb
+public/modelos/placa_brezel.glb
+public/modelos/placa_uva.glb
+public/modelos/schwabentor.glb
+src/content/elenco.ts
+src/content/freiburg-mapa.ts
+src/core/casario.ts
+src/render/clipe.ts
+src/render/elenco.test.ts
+src/render/marcos.test.ts
+src/render/modelo.ts
+src/render/scene.ts
+PASS: listas idênticas (drift da base, não alterações da missão).
+--- Áreas proibidas na árvore virtual atualizada contra origin/main (vazio) ---
+PASS: zero diferenças de arte/NPC/mapas na combinação com main.
+
+--- IDs de caso em código genérico; grep distingue caixa ---
+PASS: 0 IDs de caso hardcoded.
+Única menção histórica (insensível a caixa), a mesma da main:
+src/ui/hud.ts:517:        bar.dataset.fim = s.phase === 'regata' ? 'Kaufhaus' : 'grade'
+498:        bar.dataset.fim = s.phase === 'regata' ? 'Kaufhaus' : 'grade'
+--- Compatibilidade de IDs/flags com PR #46 (ref local origin/mission/21) ---
+67e6a2f
+klara-mapa-kaufhaus challengeId novo: freiburg-klara-mapa | não colide com IDs PR46: freiburg-opa-oficina, freiburg-klara-kaufhaus, freiburg-lukas-comercio, freiburg-weber-livro | flag legada presente: klara:feito | item: mapa-praca
+camille-orientacao-gare challengeId novo: strasbourg-camille-orientacao | não colide com IDs PR46: banca-roux, strasbourg-henri-livro, strasbourg-camille-gare, strasbourg-theo-musica | flag legada presente: camille:orientou | item: roteiro-camille
+IDs de item no RPG do PR46:
+      id: 'mapa-praca', name: 'Platzkarte Münsterplatz', pt: 'mapa comentado da Münsterplatz', kind: 'ferramenta',
+Áudio real (read-only):
+hug-zjgggl.mp3 51034 B
+Acesso ao vault: gh ausente; diretório local ausente; sem credenciais/publicação, conforme ambiente.
