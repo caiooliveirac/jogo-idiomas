@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS, itemCurriculo } from '../content/curriculo/index.ts'
 import { world } from '../content/world.ts'
-import { cobertura, trechosDaCidade, validarCurriculo } from './curriculo.ts'
+import { cobertura, normalizar, trechosDaCidade, validarCurriculo } from './curriculo.ts'
 
 describe('currículo versionado', () => {
   for (const c of Object.values(CURRICULOS)) {
@@ -24,6 +24,26 @@ describe('currículo versionado', () => {
     expect(oi.onde.length).toBeGreaterThan(0)
     expect(oi.jogadorDiz).toBe(true)
   })
+  it('alemão: normalização ignora maiúsculas/minúsculas e pontuação alemã', () => {
+    expect(normalizar('Guten Tag!')).toBe(normalizar('guten tag'))
+    expect(normalizar('„Danke schön!“')).toBe(normalizar('danke schön'))
+    expect(normalizar('„Nein!“ — sagte Jonas.')).toBe('neinsagtejonas')
+    const cob = cobertura(CURRICULOS.de, [
+      { texto: 'guten tag! ich hätte gern eine brezel.', onde: 'teste/1', quem: 'jogador' },
+      { texto: '„Was kostet eine Brezel?“', onde: 'teste/2', quem: 'npc' },
+    ])
+    expect(cob.find(c => c.item === 'de.can.cumprimentar')!.onde).toEqual(['teste/1'])
+    expect(cob.find(c => c.item === 'de.can.pedir-comida-e-bebida')!.jogadorDiz).toBe(true)
+    expect(cob.find(c => c.item === 'de.can.fazer-compras-de-alimentos')!.onde).toContain('teste/2')
+  })
+  it('cobertura acha em Freiburg cumprimento, pedido e preço ditos pelo jogador', () => {
+    const cob = cobertura(CURRICULOS.de, trechosDaCidade(world.cities.freiburg!.content))
+    for (const id of ['de.can.cumprimentar', 'de.can.pedir-comida-e-bebida', 'de.can.fazer-compras-de-alimentos', 'de.can.perguntar-e-dar-caminho']) {
+      const hit = cob.find(c => c.item === id)!
+      expect(hit.onde.length, id).toBeGreaterThan(0)
+      expect(hit.jogadorDiz, id).toBe(true)
+    }
+  })
 })
 
 import { licoesDe, progressoLicoes } from './curriculo.ts'
@@ -43,6 +63,20 @@ describe('lições sobre o currículo', () => {
     const p = progressoLicoes(c, niveis)
     expect(p.licoes[0].estado).toBe('firme')
     expect(p.proxima).toBe(licoesDe(c)[1].id)
+  })
+  it('alemão: 12 + 12 lições do Netzwerk neu na ordem, ids estáveis e progresso avança', () => {
+    const ls = licoesDe(CURRICULOS.de).filter(l => l.fonte.startsWith('netzwerk-neu'))
+    expect(ls.length).toBe(24)
+    expect(ls[0].id).toBe('de.licao.netzwerk-neu-a1-01')
+    expect(ls[0].itens).toContain('de.can.cumprimentar')
+    expect(ls[3].itens).toContain('de.can.fazer-compras-de-alimentos')
+    expect(ls[12].id).toBe('de.licao.netzwerk-neu-a2-01')
+    expect(ls[23].id).toBe('de.licao.netzwerk-neu-a2-12')
+    expect(progressoLicoes(CURRICULOS.de, {}).proxima).toBe('de.licao.netzwerk-neu-a1-01')
+    const l1 = ls[0]
+    const p = progressoLicoes(CURRICULOS.de, Object.fromEntries(l1.itens.map(i => [i, 'recuperado' as const])))
+    expect(p.licoes[0].estado).toBe('firme')
+    expect(p.proxima).toBe('de.licao.netzwerk-neu-a1-02')
   })
   it('todo idioma tem lições e nenhuma fica vazia', () => {
     for (const c of Object.values(CURRICULOS)) for (const l of licoesDe(c)) expect(l.itens.length, l.id).toBeGreaterThan(0)

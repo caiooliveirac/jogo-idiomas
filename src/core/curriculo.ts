@@ -5,8 +5,8 @@ import type { Skill } from './pedagogia.ts'
 import type { CityContent } from './types.ts'
 import { LEVELS } from './types.ts'
 
-/** ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā). */
-export type IdiomaCurriculo = 'ja' | 'zh' | 'arz' | 'ar'
+/** de alemão · ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā). */
+export type IdiomaCurriculo = 'de' | 'ja' | 'zh' | 'arz' | 'ar'
 
 /**
  * can objetivo comunicativo · gram construção · voc grupo temático · esc escrita (kana, kanji, hanzi, alfabeto)
@@ -19,7 +19,7 @@ export const TIPOS_ITEM: readonly TipoItem[] = ['can', 'gram', 'voc', 'esc', 'pr
  * Id estável: `<idioma>.<tipo>.<slug>` (slug ascii kebab; em `lex` o lema na escrita nativa, ex. `ja.lex.駅`).
  * Nunca renomear nem reaproveitar: item retirado fica com `obsoleto: true`.
  */
-export const ID_CURRICULO = /^(ja|zh|arz|ar)\.(can|gram|voc|esc|pron|hab)\.[a-z0-9]+(-[a-z0-9]+)*$|^(ja|zh|arz|ar)\.lex\.\S+$/u
+export const ID_CURRICULO = /^(de|ja|zh|arz|ar)\.(can|gram|voc|esc|pron|hab)\.[a-z0-9]+(-[a-z0-9]+)*$|^(de|ja|zh|arz|ar)\.lex\.\S+$/u
 
 export interface Fonte {
   id: string
@@ -36,7 +36,7 @@ export interface Fonte {
 /** Onde, na fonte, está o que o item cobre. `secao` é a unidade/lição/seção como a fonte a nomeia. */
 export interface RefFonte { fonte: string; secao: string; nota?: string }
 
-export type Exame = 'JLPT' | 'HSK' | 'ACTFL' | 'CEFR'
+export type Exame = 'JLPT' | 'HSK' | 'ACTFL' | 'CEFR' | 'Goethe'
 
 export interface RefExame {
   exame: Exame
@@ -160,7 +160,7 @@ export interface Cobertura {
 }
 
 /** Tira pontuação e espaços para comparar forma com fala ("はるとさんは、どこですか" contém "さんはどこですか"). */
-export const normalizar = (s: string) => s.replace(/[\s、。，,.！？!?「」『』…]/gu, '')
+export const normalizar = (s: string) => s.normalize('NFC').toLowerCase().replace(/[\s、。，,.！？!?「」『』…„“”"':;–—\-()«»]/gu, '')
 const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).map(normalizar).filter(Boolean)
 
 /** O que o texto do jogo já oferece de cada item (por forma escrita). Mede o texto, não o jogador (T-15). */
