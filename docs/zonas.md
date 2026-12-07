@@ -13,7 +13,7 @@ Missões em paralelo só não colidem na `main` se não mexerem nos mesmos arqui
 | `gerado` | `docs/curriculo/matriz.md` (`npm run curriculo`) | só regenerar |
 
 Regras:
-- **Contagem é por cidade.** Moradores, caminhos do turista e figurantes conferidos pelos testes ficam em `src/content/contagens/<cidade>.ts`. Nunca escreva soma de várias cidades num teste.
+- **Contagem é por cidade.** Moradores, caminhos do turista e figurantes conferidos pelos testes ficam em `src/content/contagens/<cidade>.ts`. Nunca escreva soma de várias cidades num teste. `npm run contagens` mostra medido × registrado; `npm run contagens -- <cidade> --gravar` atualiza só a sua cidade.
 - **Missão de cidade não muda motor de passagem.** Se for inevitável, faça o mínimo e explique no PR; `npm run zonas` avisa.
 - **A fila de metas abre uma missão por cidade** (`grupo` = cidade em `core/metas.ts`); o Mission Control não abre a segunda enquanto a primeira estiver aberta.
 - **Pausar a fila:** criar `docs/fila-pausada.md` (o `metas.json` publicado sai sem itens). Apagar retoma.

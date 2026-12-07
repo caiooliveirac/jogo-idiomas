@@ -23,7 +23,8 @@
     "curriculo": "node scripts/curriculo.mjs",
     "servidor": "vite build -c server/vite.config.ts && node dist-server/conversa.mjs",
     "metas": "node scripts/metas.mjs",
-    "zonas": "node scripts/zonas.mjs"
+    "zonas": "node scripts/zonas.mjs",
+    "contagens": "node scripts/contagens.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
