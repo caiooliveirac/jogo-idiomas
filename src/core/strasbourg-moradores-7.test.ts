@@ -4,7 +4,7 @@
 // e Étienne (estudante, descida do Quai de l’Ill). Corpos distintos do acervo (keller, base_young, fig_estudante), zero
 // .glb novo. Cenas A1/A2/B1 pela régua lexical e norte curricular de francês, consequências nos dois sentidos (ciclo
 // Odile → Colette → Étienne → Odile + flags existentes). Os 6 antigos (roux, henri, joris, mathis, lucie, bastien),
-// os 13 fios e o mapa ficam intactos. Norte curricular conferido contra src/content/curriculo/fr.ts (fr-2026.12.1).
+// os 13 fios e o mapa ficam intactos. Norte curricular conferido contra o currículo real CURRICULOS.fr (src/content/curriculo/fr.ts).
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { elenco } from '../content/elenco.ts'
@@ -16,7 +16,8 @@ import { COLETTE } from '../content/strasbourg-colette.ts'
 import { ETIENNE } from '../content/strasbourg-etienne.ts'
 import CAMILLE from '../content/descobertas/camille-orientacao-gare.json'
 import WEBER from '../content/encomendas/weber-alsacia.json'
-import { fragmentosDoItem, textoComparavel, trechosDaCidade, type ItemCurriculo } from './curriculo.ts'
+import { CURRICULOS, NORTE_COBRADO, itemCurriculo } from '../content/curriculo/index.ts'
+import { conferirNorte, fragmentosDoItem, textoComparavel, trechosDaCidade } from './curriculo.ts'
 import { capituloAtual, hint, newGame, objectivePos, sayFree, step, visibleChoices, walkTo, type Game } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { medir } from './metas.ts'
@@ -55,18 +56,6 @@ const abrir = (g: Game, at: Vec) => {
   for (let i = 0; i < 10 && g.state.phase !== 'dialogo'; i++) step(g, 0.1)
 }
 
-// Formas reais de origin/mission/260:src/content/curriculo/fr.ts (fr-2026.12.1); quando fr.ts entrar na main, o
-// conferirNorte real cobre isto (Strasbourg ainda não está em NORTE_COBRADO).
-const FORMAS: Record<string, { tipo: ItemCurriculo['tipo']; formas: string[] }> = {
-  'fr.can.saude': { tipo: 'can', formas: ['j’ai mal à la tête', 'je suis malade'] },
-  'fr.can.orientacao-medica': { tipo: 'can', formas: ['prenez ce médicament', 'reposez-vous'] },
-  'fr.can.comprar-alimentos': { tipo: 'can', formas: ['des croissants', 'un café', 'une pomme', 'un verre d’eau'] },
-  'fr.gram.quantidade': { tipo: 'gram', formas: ['un kilo de pommes', 'une bouteille d’eau'] },
-  'fr.gram.venir-de': { tipo: 'gram', formas: ['je viens de', 'il vient de', 'vient d’où'] },
-  'fr.can.familia': { tipo: 'can', formas: ['mon frère', 'ma sœur', 'mes parents'] },
-}
-const POR_ID = new Map(Object.entries(FORMAS).map(([id, v]) => [id, { id, tipo: v.tipo, formas: v.formas } as ItemCurriculo]))
-
 /** Texto comparável de um único nó num nível (isolado de lexicon/helpers/outros nós). */
 function textoDoNo(no: string, n: Level) {
   const cidade = { ...strasbourg, npcs: [], lexicon: [], helpers: { repeat: '', slow: '' },
@@ -77,13 +66,16 @@ function textoDoNo(no: string, n: Level) {
 const contem = (texto: { junto: string; palavras: string }, f: string) => f.startsWith(' ') ? texto.palavras.includes(f) : texto.junto.includes(f)
 
 describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 9 com a main)', () => {
-  it('meta: exatamente 9 (6 antigos + 3 novos, ≥ 7), todos com corpo do elenco, sem boneco simples', () => {
+  it('meta: ≥ 9 (6 antigos + 3 novos do #505; o 10º da #540 tem teste próprio), todos com corpo do elenco, sem boneco simples', () => {
     const r = medir(strasbourgMapa, strasbourg)
-    expect(r.npcs).toBe(9)
+    // #540: a cidade soma o 10º morador (Marguerite); aqui os 9 do #505 seguem cobrados intactos.
+    expect(r.npcs).toBeGreaterThanOrEqual(9)
     expect(r.npcs).toBeGreaterThanOrEqual(7)
-    expect(r.nomes.npcs).toEqual(IDS)
-    expect(strasbourg.npcs.map(n => n.id)).toEqual(IDS)
-    expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
+    expect((r.nomes.npcs ?? []).slice(0, 9)).toEqual(IDS)
+    // (#21) Camille e Théo (storylets) entram depois dos moradores com corpo (os 9 do #505 + #540 Marguerite), sem modelo próprio.
+    expect(strasbourg.npcs.map(n => n.id).slice(0, 9)).toEqual(IDS)
+    expect(strasbourg.npcs.filter(n => n.modelo).slice(0, 9).map(n => n.id)).toEqual(IDS)
+    expect(strasbourg.npcs.filter(n => !n.modelo).map(n => n.id)).toEqual(['camille', 'theo'])
     // os outros eixos não mudam: 13 fios da main, 3 ruas, 0 conversa livre
     expect(r.missoes).toBe(13)
     expect(r.ruas).toBe(3)
@@ -91,10 +83,13 @@ describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 
     expect(strasbourg.fios!.length).toBe(13)
   })
 
-  it('9 corpos distintos, cada um no elenco sob a mesma chave do id, adulto, .glb no acervo; ocioso em pé sem lugar e ≥ 3 gestos', () => {
+  it('corpos distintos (todos os moradores da cidade), cada um no elenco sob a mesma chave do id, adulto, .glb no acervo; ocioso em pé sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; clipes: string[]; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
-    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(9)
-    for (const n of strasbourg.npcs) {
+    const comCorpo = strasbourg.npcs.filter(n => n.modelo)
+    expect(comCorpo.length).toBeGreaterThanOrEqual(9)
+    expect(comCorpo.slice(0, 9).map(n => n.id)).toEqual(IDS)
+    expect(new Set(comCorpo.map(n => n.modelo)).size).toBe(comCorpo.length)
+    for (const n of comCorpo) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
       expect(p.modelo, n.id).toBe(n.modelo)
@@ -284,15 +279,15 @@ describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 
     }
   })
 
-  it.each(NOVOS.map(m => [m.id, m] as const))('%s: norte curricular por palavra inteira em CADA nível (A1/A2/B1) contra mission/260:fr.ts', (_id, m) => {
+  it.each(NOVOS.map(m => [m.id, m] as const))('%s: norte curricular por palavra inteira em CADA nível (A1/A2/B1) contra CURRICULOS.fr', (_id, m) => {
     const erros: string[] = []
     for (const n of LEVELS) {
       const no = strasbourg.dialog[n][m.node]
       expect(no.curriculo?.length).toBeGreaterThan(0)
       const texto = textoDoNo(m.node, n)
       for (const id of no.curriculo ?? []) {
-        const it = POR_ID.get(id)
-        if (!it) { erros.push(`${n}: id fora do fixture: ${id}`); continue }
+        const it = itemCurriculo(id)
+        if (!it || !CURRICULOS.fr.itens.includes(it)) { erros.push(`${n}: item fora de CURRICULOS.fr: ${id}`); continue }
         const frags = fragmentosDoItem(it)
         if (frags.length && !frags.some(f => contem(texto, f))) erros.push(`${n}/${m.node}: ${id} sem forma neste nível`)
       }
@@ -300,6 +295,11 @@ describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 
     expect(erros).toEqual([])
     // o morador declara os mesmos itens que a cena
     expect(npc(m.id).curriculo).toEqual(strasbourg.dialog.A1[m.node].curriculo)
+  })
+
+  it('norte curricular real: Strasbourg em NORTE_COBRADO e conferirNorte contra CURRICULOS.fr sem erros', () => {
+    expect(NORTE_COBRADO).toContain('strasbourg')
+    expect(conferirNorte(strasbourg, CURRICULOS.fr)).toEqual([])
   })
 
   it('consequências nos dois sentidos: ciclo Odile→Colette→Étienne→Odile + flags existentes; nada de mathis:winstub nos novos', () => {

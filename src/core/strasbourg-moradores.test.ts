@@ -10,7 +10,8 @@ import { WINSTUB } from '../content/strasbourg-winstub.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import CAMILLE from '../content/descobertas/camille-orientacao-gare.json'
 import WEBER from '../content/encomendas/weber-alsacia.json'
-import { fragmentosDoItem, textoComparavel, trechosDaCidade, type ItemCurriculo } from './curriculo.ts'
+import { CURRICULOS, itemCurriculo } from '../content/curriculo/index.ts'
+import { fragmentosDoItem, textoComparavel, trechosDaCidade } from './curriculo.ts'
 import { capituloAtual, hint, newGame, objectivePos, sayFree, step, visibleChoices, type Game } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { medir } from './metas.ts'
@@ -49,10 +50,11 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
   it('metas: os 6 primeiros (roux, henri, joris, mathis, lucie, bastien) intactos, sem boneco simples na cidade', () => {
     const r = medir(strasbourgMapa, strasbourg)
     // #505: a cidade soma mais 3 moradores (9 no total); aqui os 6 anteriores são cobrados intactos (o lote novo tem teste próprio).
+    // (#21) Camille e Théo (storylets) entram depois dos moradores com corpo, sem modelo próprio.
     expect(r.npcs).toBeGreaterThanOrEqual(6)
     expect((r.nomes.npcs ?? []).slice(0, 6)).toEqual(IDS)
     expect(strasbourg.npcs.map(n => n.id).slice(0, 6)).toEqual(IDS)
-    expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
+    expect(strasbourg.npcs.filter(n => n.modelo).slice(0, 6).map(n => n.id)).toEqual(IDS)
   })
 
   it('Roux, Henri e Joris seguem com posição, nó, flags e capítulos de antes; Mathis vem em [3]', () => {
@@ -84,9 +86,11 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
 
   it('corpos distintos, cada um no elenco sob a mesma chave, adulto e com .glb no acervo; ocioso sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
-    // #505: todos os moradores da cidade têm corpos distintos (os 6 anteriores + os 3 novos).
-    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(strasbourg.npcs.length)
-    for (const n of strasbourg.npcs) {
+    // #505: todos os moradores com corpo da cidade têm corpos distintos (os 6 anteriores + os 3 novos).
+    const comCorpo = strasbourg.npcs.filter(n => n.modelo)
+    expect(comCorpo.length).toBeGreaterThanOrEqual(6)
+    expect(new Set(comCorpo.map(n => n.modelo)).size).toBe(comCorpo.length)
+    for (const n of comCorpo) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
       expect(p.modelo, n.id).toBe(n.modelo)
@@ -230,14 +234,9 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     }
   })
 
-  it('norte curricular por palavra inteira contra as formas de origin/mission/260:src/content/curriculo/fr.ts', () => {
-    // Espelho de fr-2026.12.1 (mission/260); quando o fr.ts entrar na main, o conferirNorte real cobre isto.
-    const FORMAS: Record<string, { tipo: ItemCurriculo['tipo']; formas: string[] }> = {
-      'fr.can.escolher-prato': { tipo: 'can', formas: ['le plat du jour', 'la carte, s’il vous plaît', 'je prends la soupe'] },
-      'fr.can.pedir-comida': { tipo: 'can', formas: ['s’il vous plaît', 'je voudrais un croissant', 'un croissant, merci'] },
-      'fr.can.tempo': { tipo: 'can', formas: ['il fait beau', 'il pleut', 'il fait froid'] },
-    }
-    expect(MATHIS.curriculo).toEqual(Object.keys(FORMAS))
+  it('norte curricular por palavra inteira contra o currículo real CURRICULOS.fr', () => {
+    expect(MATHIS.curriculo).toEqual(['fr.can.escolher-prato', 'fr.can.pedir-comida', 'fr.can.tempo'])
+    for (const id of MATHIS.curriculo ?? []) expect(CURRICULOS.fr.itens.map(i => i.id), id).toContain(id)
     const erros: string[] = []
     for (const n of LEVELS) {
       const cidade = { ...strasbourg, npcs: [], lexicon: [], helpers: { repeat: '', slow: '' },
@@ -246,9 +245,9 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
       const texto = { junto: cmps.map(t => t.compacto).join('|'), palavras: cmps.map(t => t.palavras).join('\n') }
       const contem = (f: string) => f.startsWith(' ') ? texto.palavras.includes(f) : texto.junto.includes(f)
       for (const id of strasbourg.dialog[n].mathis_winstub.curriculo ?? []) {
-        const v = FORMAS[id]
-        if (!v) { erros.push(`${n}: id fora do fixture: ${id}`); continue }
-        const frags = fragmentosDoItem({ id, tipo: v.tipo, formas: v.formas } as ItemCurriculo)
+        const it = itemCurriculo(id)
+        if (!it || !CURRICULOS.fr.itens.includes(it)) { erros.push(`${n}: item fora de CURRICULOS.fr: ${id}`); continue }
+        const frags = fragmentosDoItem(it)
         if (frags.length && !frags.some(contem)) erros.push(`${n}: ${id} sem forma na cena`)
       }
     }

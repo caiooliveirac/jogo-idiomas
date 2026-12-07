@@ -1,0 +1,674 @@
+{
+  "ok": true,
+  "unidade": "metro",
+  "passoS": 0.03333333333333333,
+  "limitacoes": [
+    "Oclusão geométrica testa três pontos do corpo contra volumes sólidos a 30 Hz. A copa é aproximada por um volume.",
+    "Tamanho e espaço livre são projeções de câmera. Contraste, beleza, compreensão e FPS em aparelho físico exigem avaliação visual."
+  ],
+  "proporcoes": {
+    "alturaPortaPorAdulto": 1.2183908045977012,
+    "larguraPortaPorCorpo": 1.8079134488412103,
+    "alturaAndarPorAdulto": 1.7528733987917846
+  },
+  "reta": {
+    "distanciaM": 10.005000000000065,
+    "tempoS": 6.899999999999985
+  },
+  "circuits": [
+    {
+      "viewport": "1280×720",
+      "distanciaM": 24.794999999999835,
+      "tempoS": 17.10000000000001,
+      "alturaTelaMin": 0.37870764343933927,
+      "alturaTelaMax": 0.4678301005627301,
+      "deslocamentoPeApoiadoM": 0.029115440484845934,
+      "piorTrechoInvisivel": null,
+      "maiorPassoCamera": {
+        "tempoS": 8.366666666666648,
+        "pos": {
+          "x": 0,
+          "z": 1.0349999999999933
+        },
+        "de": [
+          -0.3830893182308459,
+          2.2785876091051267,
+          -2.6633986299703185
+        ],
+        "para": [
+          -0.8288639368899794,
+          2.2785876091051267,
+          -2.638927381523354
+        ]
+      }
+    },
+    {
+      "viewport": "390×844",
+      "distanciaM": 24.794999999999835,
+      "tempoS": 17.10000000000001,
+      "alturaTelaMin": 0.34361601001330827,
+      "alturaTelaMax": 0.42444018921239063,
+      "deslocamentoPeApoiadoM": 0.029115440484845934,
+      "piorTrechoInvisivel": null,
+      "maiorPassoCamera": {
+        "tempoS": 8.366666666666648,
+        "pos": {
+          "x": 0,
+          "z": 1.0349999999999933
+        },
+        "de": [
+          -0.4228908058392452,
+          2.361557750310854,
+          -3.0526694833005648
+        ],
+        "para": [
+          -0.9149796705928338,
+          2.361557750310854,
+          -3.0206341224608426
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "janelaAlturaM",
+      "scenario": "vidro da fachada",
+      "value": 1.4199999570846558,
+      "limits": [
+        1.05,
+        1.65
+      ],
+      "ok": true
+    },
+    {
+      "id": "peitorilM",
+      "scenario": "base do vidro",
+      "value": 0.8600000739097595,
+      "limits": [
+        0.75,
+        1.05
+      ],
+      "ok": true
+    },
+    {
+      "id": "calcadaM",
+      "scenario": "malha da calçada",
+      "value": 1.6499999761581439,
+      "limits": [
+        1.2,
+        2.5
+      ],
+      "ok": true
+    },
+    {
+      "id": "andarM",
+      "scenario": "térreo até primeiro pavimento",
+      "value": 3.4000000953674316,
+      "limits": [
+        2.8,
+        3.6
+      ],
+      "ok": true
+    },
+    {
+      "id": "andarM",
+      "scenario": "primeiro até segundo pavimento",
+      "value": 3.049999713897705,
+      "limits": [
+        2.8,
+        3.6
+      ],
+      "ok": true
+    },
+    {
+      "id": "macanetaM",
+      "scenario": "centro da maçaneta",
+      "value": 1.0299999713897705,
+      "limits": [
+        0.85,
+        1.15
+      ],
+      "ok": true
+    },
+    {
+      "id": "bancoM",
+      "scenario": "superfície do assento",
+      "value": 0.46,
+      "limits": [
+        0.4,
+        0.52
+      ],
+      "ok": true
+    },
+    {
+      "id": "balcaoM",
+      "scenario": "superfície do balcão",
+      "value": 0.95,
+      "limits": [
+        0.85,
+        1.1
+      ],
+      "ok": true
+    },
+    {
+      "id": "ruaM",
+      "scenario": "seção transversal da rua",
+      "value": 6,
+      "limits": [
+        4,
+        9
+      ],
+      "ok": true
+    },
+    {
+      "id": "portaAlturaM",
+      "scenario": "verga",
+      "value": 2.12,
+      "limits": [
+        2,
+        2.3
+      ],
+      "ok": true
+    },
+    {
+      "id": "portaLarguraM",
+      "scenario": "batentes",
+      "value": 1.04,
+      "limits": [
+        0.9,
+        1.2
+      ],
+      "ok": true
+    },
+    {
+      "id": "corredorLivreM",
+      "scenario": "centro caminhável no vão",
+      "value": 0.32000000000000023,
+      "limits": [
+        0.2,
+        0.6
+      ],
+      "ok": true
+    },
+    {
+      "id": "obstaculoBloqueia",
+      "scenario": "avanço contra obstáculo",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "batentesBloqueiam",
+      "scenario": "dois lados do vão",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "entradaJogavel",
+      "scenario": "freiburg · Bäckerei Hug",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "entradaJogavel",
+      "scenario": "strasbourg · Boulangerie Roux",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "alturaM",
+      "scenario": "ator em repouso",
+      "value": 1.74,
+      "limits": [
+        1.69,
+        1.8
+      ],
+      "ok": true
+    },
+    {
+      "id": "larguraM",
+      "scenario": "ator em repouso",
+      "value": 0.5752487767965841,
+      "limits": [
+        0.4,
+        0.66
+      ],
+      "ok": true
+    },
+    {
+      "id": "atorCabeNoVao",
+      "scenario": "corpo e arquitetura",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "velocidadeMps",
+      "scenario": "teclado, reta de 10 m",
+      "value": 1.4500000000000124,
+      "limits": [
+        1.4,
+        1.5
+      ],
+      "ok": true
+    },
+    {
+      "id": "erroPercursoM",
+      "scenario": "teclado, reta de 10 m",
+      "value": 0.0050000000000651745,
+      "limits": [
+        0,
+        0.06
+      ],
+      "ok": true
+    },
+    {
+      "id": "cicloM",
+      "scenario": "bota, de um máximo ao seguinte",
+      "value": 1.4983333333333424,
+      "limits": [
+        1.3,
+        1.7
+      ],
+      "ok": true
+    },
+    {
+      "id": "orbitaResponde",
+      "scenario": "1280×720 órbita manual",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "passoCameraM",
+      "scenario": "1280×720 órbita manual",
+      "value": 0.1314608018464978,
+      "limits": [
+        0,
+        0.68
+      ],
+      "ok": true
+    },
+    {
+      "id": "giroCameraRad",
+      "scenario": "1280×720 órbita manual",
+      "value": 0.03490658503992127,
+      "limits": [
+        0,
+        0.26
+      ],
+      "ok": true
+    },
+    {
+      "id": "invisivelS",
+      "scenario": "1280×720 órbita manual",
+      "value": 0,
+      "limits": [
+        0,
+        0.3
+      ],
+      "ok": true
+    },
+    {
+      "id": "orbitaResponde",
+      "scenario": "390×844 órbita manual",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "passoCameraM",
+      "scenario": "390×844 órbita manual",
+      "value": 0.1451190669734062,
+      "limits": [
+        0,
+        0.68
+      ],
+      "ok": true
+    },
+    {
+      "id": "giroCameraRad",
+      "scenario": "390×844 órbita manual",
+      "value": 0.03490658503990855,
+      "limits": [
+        0,
+        0.26
+      ],
+      "ok": true
+    },
+    {
+      "id": "invisivelS",
+      "scenario": "390×844 órbita manual",
+      "value": 0,
+      "limits": [
+        0,
+        0.3
+      ],
+      "ok": true
+    },
+    {
+      "id": "alturaTela",
+      "scenario": "1280×720 parado",
+      "value": 0.40703991415965646,
+      "limits": [
+        0.33,
+        0.53
+      ],
+      "ok": true
+    },
+    {
+      "id": "portaTelaPx",
+      "scenario": "1280×720 vão na partida",
+      "value": 50.354459650055986,
+      "limits": [
+        24,
+        180
+      ],
+      "ok": true
+    },
+    {
+      "id": "viaAdianteVisivel",
+      "scenario": "1280×720 piso 3 m à frente",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "corpoInteiroEmQuadro",
+      "scenario": "1280×720 reta",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "alturaTela",
+      "scenario": "1280×720 reta, mínimo",
+      "value": 0.3797358264276145,
+      "limits": [
+        0.33,
+        0.53
+      ],
+      "ok": true
+    },
+    {
+      "id": "alturaTela",
+      "scenario": "1280×720 reta, máximo",
+      "value": 0.43465786035264725,
+      "limits": [
+        0.33,
+        0.53
+      ],
+      "ok": true
+    },
+    {
+      "id": "margemFrente",
+      "scenario": "1280×720 reta",
+      "value": 0.4069555414582646,
+      "limits": [
+        0.12,
+        0.75
+      ],
+      "ok": true
+    },
+    {
+      "id": "invisivelS",
+      "scenario": "1280×720",
+      "value": 0,
+      "limits": [
+        0,
+        0.3
+      ],
+      "ok": true
+    },
+    {
+      "id": "passoCameraM",
+      "scenario": "1280×720",
+      "value": 0.4464458003400289,
+      "limits": [
+        0,
+        0.68
+      ],
+      "ok": true
+    },
+    {
+      "id": "giroCameraRad",
+      "scenario": "1280×720",
+      "value": 0.12000280082539883,
+      "limits": [
+        0,
+        0.26
+      ],
+      "ok": true
+    },
+    {
+      "id": "apoioM",
+      "scenario": "1280×720",
+      "value": 2.636779683484747e-16,
+      "limits": [
+        0,
+        0.025
+      ],
+      "ok": true
+    },
+    {
+      "id": "deslizamentoPeM",
+      "scenario": "1280×720 apoio contínuo, trecho reto",
+      "value": 0.029115440484845934,
+      "limits": [
+        0,
+        0.1
+      ],
+      "ok": true
+    },
+    {
+      "id": "velocidadeMps",
+      "scenario": "1280×720 clique",
+      "value": 1.4499999999999895,
+      "limits": [
+        1.4,
+        1.5
+      ],
+      "ok": true
+    },
+    {
+      "id": "distanciaDoCircuito",
+      "scenario": "1280×720",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "percursoCompleto",
+      "scenario": "1280×720",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "alturaTela",
+      "scenario": "390×844 parado",
+      "value": 0.37072277893095174,
+      "limits": [
+        0.33,
+        0.53
+      ],
+      "ok": true
+    },
+    {
+      "id": "portaTelaPx",
+      "scenario": "390×844 vão na partida",
+      "value": 57.439400437306176,
+      "limits": [
+        24,
+        180
+      ],
+      "ok": true
+    },
+    {
+      "id": "viaAdianteVisivel",
+      "scenario": "390×844 piso 3 m à frente",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "corpoInteiroEmQuadro",
+      "scenario": "390×844 reta",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "alturaTela",
+      "scenario": "390×844 reta, mínimo",
+      "value": 0.34635904546802265,
+      "limits": [
+        0.33,
+        0.53
+      ],
+      "ok": true
+    },
+    {
+      "id": "alturaTela",
+      "scenario": "390×844 reta, máximo",
+      "value": 0.39280608413937224,
+      "limits": [
+        0.33,
+        0.53
+      ],
+      "ok": true
+    },
+    {
+      "id": "margemFrente",
+      "scenario": "390×844 reta",
+      "value": 0.4467945065832829,
+      "limits": [
+        0.12,
+        0.75
+      ],
+      "ok": true
+    },
+    {
+      "id": "invisivelS",
+      "scenario": "390×844",
+      "value": 0,
+      "limits": [
+        0,
+        0.3
+      ],
+      "ok": true
+    },
+    {
+      "id": "passoCameraM",
+      "scenario": "390×844",
+      "value": 0.49313052547840397,
+      "limits": [
+        0,
+        0.68
+      ],
+      "ok": true
+    },
+    {
+      "id": "giroCameraRad",
+      "scenario": "390×844",
+      "value": 0.12000000000058797,
+      "limits": [
+        0,
+        0.26
+      ],
+      "ok": true
+    },
+    {
+      "id": "apoioM",
+      "scenario": "390×844",
+      "value": 2.636779683484747e-16,
+      "limits": [
+        0,
+        0.025
+      ],
+      "ok": true
+    },
+    {
+      "id": "deslizamentoPeM",
+      "scenario": "390×844 apoio contínuo, trecho reto",
+      "value": 0.029115440484845934,
+      "limits": [
+        0,
+        0.1
+      ],
+      "ok": true
+    },
+    {
+      "id": "velocidadeMps",
+      "scenario": "390×844 clique",
+      "value": 1.4499999999999895,
+      "limits": [
+        1.4,
+        1.5
+      ],
+      "ok": true
+    },
+    {
+      "id": "distanciaDoCircuito",
+      "scenario": "390×844",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "percursoCompleto",
+      "scenario": "390×844",
+      "value": 1,
+      "limits": [
+        1,
+        1
+      ],
+      "ok": true
+    }
+  ]
+}

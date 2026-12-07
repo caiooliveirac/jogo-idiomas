@@ -1,0 +1,27 @@
+
+> peso
+> node scripts/peso.mjs
+
+OK  CLAUDE.md: 838 B / 1024 B
+OK  docs/constituicao.md: 5614 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4458 B / 4608 B
+OK  docs/vault-patch.md: 3730 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2432 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2071 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 1836 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1105 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 524 B / 2662 B
+OK  patch/inicio.md: 187 B / 2048 B
+OK  patch/01-pendentes.md: 1073 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-codex-revisao-115.md: 643 B / 1024 B
+peso fixo por sessão: 3848 B ≈ 1099 tokens (sem contrato sob demanda)

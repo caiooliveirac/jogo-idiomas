@@ -6,6 +6,7 @@
 ```markdown
 - Núcleo (#1/#12): missão por interesse/habilidade; RPG ≠ proficiência; prêmio só por evidência; CEFR livre → `docs/pedagogia.md`.
 - Constituição (05/12, #14/#16): `docs/constituicao.md` → 6 contratos (`docs/pedagogia.md` + `docs/contratos/*.md`), `npm run validar` no `check`, `sem-merge`/aprovação.
+- #21 (#48/#137/#454): mundo não linear; 16/4 opções livres, memória por NPC, diário, guia e viagem por pista.
 ```
 
 ## `inicio.md`

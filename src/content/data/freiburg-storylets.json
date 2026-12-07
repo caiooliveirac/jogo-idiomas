@@ -1,0 +1,1504 @@
+{
+  "cityId": "freiburg",
+  "speakers": {
+    "kind": "Jonas",
+    "hanna": "Hanna"
+  },
+  "npcs": [
+    {
+      "id": "jonas",
+      "who": "kind",
+      "at": {
+        "x": 27,
+        "z": 14
+      },
+      "color": "#4a7fd0",
+      "scale": 0.62,
+      "role": "Vizinho do Bächle",
+      "summary": "Conta sua versão sobre o barquinho e dá pistas sobre a praça.",
+      "storyletIds": [
+        "jonas-versao",
+        "jonas-amigo",
+        "jonas-reconciliar"
+      ],
+      "node": "jonas_oi"
+    },
+    {
+      "id": "hanna",
+      "who": "hanna",
+      "at": {
+        "x": 9.5,
+        "z": 8.4
+      },
+      "color": "#c96f3b",
+      "apron": "#f7efe0",
+      "role": "Feirante da Münsterplatz",
+      "summary": "Vende mel da Floresta Negra e maçãs frescas; lembra cortesia e negociação.",
+      "storyletIds": [
+        "hanna-feira",
+        "hanna-cliente",
+        "hanna-retorno"
+      ],
+      "node": "hanna_oi"
+    }
+  ],
+  "storylets": [
+    {
+      "id": "jonas-versao",
+      "npcId": "jonas",
+      "title": "A versão do Jonas",
+      "summary": "Ouvir o outro lado do incidente no Bächle e conferir a pista real.",
+      "entryNode": "jonas_oi",
+      "nodes": ["jonas_oi", "jonas_versao"],
+      "priority": 10,
+      "interests": ["investigacao", "historia-baechle", "amizade"],
+      "skills": ["leitura", "vocabulario"],
+      "professionAction": "investigar",
+      "challengeId": "freiburg-jonas-versao",
+      "conditions": {
+        "notFlags": ["jonas:feito"]
+      }
+    },
+    {
+      "id": "jonas-amigo",
+      "npcId": "jonas",
+      "title": "Dica do Jonas sobre a feira",
+      "summary": "Depois de ouvi-lo com calma, Jonas confia em você e indica a barraca da Hanna.",
+      "entryNode": "jonas_amigo",
+      "nodes": ["jonas_amigo"],
+      "priority": 5,
+      "interests": ["amizade", "feira"],
+      "skills": ["leitura"],
+      "conditions": {
+        "ifFlags": [
+          "jonas:feito",
+          "pista:vento_baechle"
+        ],
+        "minAffinity": 1,
+        "repeatable": true,
+        "notFlags": [
+          "jonas:acusou"
+        ]
+      }
+    },
+    {
+      "id": "jonas-reconciliar",
+      "npcId": "jonas",
+      "title": "Ouvir o Jonas com calma",
+      "summary": "Reparar o mal-entendido se você acusou o Jonas antes de ouvir a pista.",
+      "entryNode": "jonas_calma",
+      "nodes": ["jonas_calma"],
+      "priority": 4,
+      "interests": ["investigacao", "amizade"],
+      "skills": ["leitura"],
+      "conditions": {
+        "ifFlags": [
+          "jonas:feito",
+          "jonas:acusou"
+        ]
+      }
+    },
+    {
+      "id": "hanna-feira",
+      "npcId": "hanna",
+      "title": "Barraca da Hanna",
+      "summary": "Negociar ou conversar com gentileza para comprar mel da Floresta Negra ou maçãs.",
+      "entryNode": "hanna_oi",
+      "nodes": ["hanna_oi", "hanna_compra"],
+      "priority": 10,
+      "interests": ["feira", "gastronomia", "comercio"],
+      "skills": ["fala", "escrita", "vocabulario"],
+      "professionAction": "negociar",
+      "challengeId": "freiburg-hanna-feira",
+      "conditions": {
+        "notFlags": ["hanna:feito"]
+      }
+    },
+    {
+      "id": "hanna-cliente",
+      "npcId": "hanna",
+      "title": "Cliente fiel da Hanna",
+      "summary": "Hanna lembra sua gentileza, mantém o desconto e comenta sobre clientes de Strasbourg.",
+      "entryNode": "hanna_fiel",
+      "nodes": ["hanna_fiel"],
+      "priority": 5,
+      "interests": ["feira", "comercio", "viagem"],
+      "skills": ["fala", "leitura"],
+      "conditions": {
+        "ifFlags": ["hanna:feito", "hanna:desconto"],
+        "minAffinity": 1,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "hanna-retorno",
+      "npcId": "hanna",
+      "title": "Voltar à barraca da Hanna",
+      "summary": "Retomar a conversa com calma para conquistar o desconto de cliente.",
+      "entryNode": "hanna_retorno",
+      "nodes": ["hanna_retorno"],
+      "priority": 4,
+      "interests": ["feira", "comercio"],
+      "skills": ["fala", "leitura"],
+      "conditions": {
+        "ifFlags": [
+          "hanna:feito",
+          "hanna:cheio"
+        ],
+        "repeatable": true,
+        "notFlags": [
+          "hanna:desconto"
+        ]
+      }
+    }
+  ],
+  "travelLeads": [
+    {
+      "id": "pista:strasbourg-feira",
+      "toCity": "strasbourg",
+      "title": "Fregueses de Strasbourg",
+      "summary": "Hanna contou que fregueses da praça da catedral em Strasbourg sempre trazem notícias de lá.",
+      "npcId": "hanna",
+      "ifFlags": [
+        "pista:strasbourg-feira"
+      ],
+      "targetPlace": "Place de la Cathédrale"
+    }
+  ],
+  "lexicon": [
+    { "de": "der Wind", "pt": "o vento", "re": "\\bWind\\b" },
+    { "de": "blau", "pt": "azul", "re": "\\bblau(e|en|es)?\\b" },
+    { "de": "die Wahrheit", "pt": "a verdade", "re": "Wahrheit" },
+    { "de": "der Honig", "pt": "o mel", "re": "Honig|Schwarzwaldhonig" },
+    { "de": "der Apfel", "pt": "a maçã", "re": "Apfel|Äpfel" },
+    { "de": "frisch", "pt": "fresco", "re": "\\bfrisch(e|en|es)?\\b" },
+    { "de": "der Rabatt", "pt": "o desconto", "re": "Rabatt|billiger" }
+  ],
+  "challenges": [
+    {
+      "id": "freiburg-jonas-versao",
+      "v": 1,
+      "lang": "de",
+      "titulo": "A versão do Jonas",
+      "oportunidades": { "leitura": 3, "vocabulario": 2 },
+      "interesse": {
+        "id": "interesse:investigacao-praca",
+        "titulo": "Investigar a versão do Jonas",
+        "detalhe": "Ouvir o outro lado do incidente no Bächle e descobrir o que aconteceu de verdade."
+      },
+      "modalidade": "leitura-identificar",
+      "skill": "leitura",
+      "skillsSecundarias": ["vocabulario"],
+      "mecanismo": "Ler o relato do Jonas no Bächle, distinguir o barco azul dele do barco vermelho da Lena e confirmar a pista real.",
+      "contexto": {
+        "quest": "freiburg-jonas",
+        "no": "jonas_oi",
+        "nos": ["jonas_oi", "jonas_versao"],
+        "npc": "jonas",
+        "fimFlags": ["jonas:feito"],
+        "cena": "Perto do Bächle, Jonas segura um barco blau e quer contar o que der Wind fez."
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Tradução sempre visível e frases curtas sobre o vento e as cores dos barcos.",
+          "complexidade": "Confirmar que foi o vento e não o Jonas quem soltou o barco."
+        },
+        "A2": {
+          "suporte": "Tradução disponível ao tocar nas falas do Jonas.",
+          "complexidade": "Entender a explicação do Jonas e distinguir a pista correta da acusação."
+        },
+        "B1": {
+          "suporte": "Sem tradução automática; leitura direta do relato detalhado.",
+          "complexidade": "Interpretar a sequência de eventos perto da Fischbrunnen e validar a verdade."
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Interpretar o relato do Jonas e responder adequadamente sem ajuda na primeira tentativa.",
+        "exposicao": "Concluir a conversa com opções guiadas ou consultando a tradução.",
+        "exigeProducao": false
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["der Wind", "blau", "die Wahrheit", "das Boot"]
+    },
+    {
+      "id": "freiburg-hanna-feira",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Barraca da Hanna",
+      "oportunidades": { "fala": 2, "escrita": 2, "leitura": 2, "vocabulario": 2 },
+      "interesse": {
+        "id": "interesse:feira-local",
+        "titulo": "Feira e produtos da Floresta Negra",
+        "detalhe": "Conversar na barraca da Hanna, negociar preço e comprar mel ou maçãs."
+      },
+      "modalidade": "fala-livre",
+      "skill": "fala",
+      "skillsSecundarias": ["escrita", "leitura", "vocabulario"],
+      "mecanismo": "Cumprimentar ou negociar com a feirante Hanna e fazer o pedido de Honig ou Äpfel com produção livre por texto ou voz.",
+      "contexto": {
+        "quest": "freiburg-hanna",
+        "no": "hanna_oi",
+        "nos": ["hanna_oi", "hanna_compra"],
+        "npc": "hanna",
+        "fimFlags": ["hanna:feito"],
+        "cena": "Na barraca amarela da Münsterplatz, Hanna oferece der Honig e der Apfel bem frisch."
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Tradução sempre visível e opções curtas de saudação e pedido.",
+          "complexidade": "Saudar com gentileza e pedir mel ou maçãs na barraca."
+        },
+        "A2": {
+          "suporte": "Tradução ao tocar e campo aberto para formular o pedido.",
+          "complexidade": "Negociar ou ser cortês para alterar o preço e pedir o produto desejado."
+        },
+        "B1": {
+          "suporte": "Sem tradução inicial; produção livre esperada para demonstração plena.",
+          "complexidade": "Conversar sobre a procedência do mel da Floresta Negra e fechar a compra com desconto."
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Produção própria validada (texto ou voz) sem copiar opções visíveis e sem ajuda na primeira tentativa.",
+        "exposicao": "Concluir a compra por opções guiadas ou após abrir tradução.",
+        "exigeProducao": true
+      },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["der Honig", "der Apfel", "frisch", "der Rabatt", "der Markt"]
+    }
+  ],
+  "dialog": {
+    "A1": {
+      "jonas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
+        "lines": [
+          { "who": "kind", "de": "Hallo! Ich bin Jonas.", "pt": "Oi! Eu sou o Jonas." },
+          { "who": "kind", "de": "Lena sagt meinen Namen?", "pt": "A Lena falou meu nome?", "if": "pista:jonas" },
+          { "who": "kind", "de": "Mein Boot ist blau!", "pt": "Meu barco é azul!" }
+        ],
+        "choices": [
+          {
+            "de": "Erzähl bitte ruhig!",
+            "pt": "Me conta com calma, por favor!",
+            "ok": true,
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 2,
+              "rememberTag": "gentil",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"]
+            }
+          },
+          {
+            "de": "Was ist deine Version?",
+            "pt": "Qual é a sua versão?",
+            "ok": true,
+            "skill": "versoes",
+            "professionAction": "investigar",
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 2,
+              "rememberTag": "investigador",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"],
+              "reward": { "jobXp": 15 }
+            }
+          },
+          {
+            "de": "Du hast geschubst!",
+            "pt": "Você empurrou!",
+            "ok": true,
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 0,
+              "rememberTag": "acusou",
+              "setFlags": ["jonas:acusou"],
+              "unsetFlags": ["jonas:gentil"]
+            }
+          },
+          {
+            "de": "Eine Brezel, bitte!",
+            "pt": "Um pretzel, por favor!",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Haha, nein! Ich bin Jonas, nicht die Bäckerei!", "pt": "Haha, não! Eu sou o Jonas, não a padaria!" }
+            ]
+          }
+        ]
+      },
+      "jonas_versao": {
+        "curriculo": ["de.can.falar-de-trabalho-e-profissao", "de.can.nomear-lugares-na-cidade"],
+        "lines": [
+          { "who": "kind", "de": "Danke! Die Wahrheit: Der Wind war stark!", "pt": "Obrigado! A verdade: o vento estava forte!", "if": "jonas:gentil", "pista": true },
+          { "who": "kind", "de": "Nein! Mein Boot ist blau! Es war der Wind.", "pt": "Não! Meu barco é azul! Foi o vento.", "if": "jonas:acusou", "pista": true }
+        ],
+        "choices": [
+          {
+            "de": "Aha, es war der Wind!",
+            "pt": "Ah, foi o vento!",
+            "ok": true,
+            "consequences": {
+              "setFlags": ["jonas:feito"],
+              "completeStorylet": "jonas-versao",
+              "reward": { "xp": 25, "friend": "Jonas" },
+              "log": "Ouviu a versão do Jonas: foi o vento no Bächle."
+            },
+            "reply": [
+              { "who": "kind", "de": "Genau! Danke, dass du zuhörst!", "pt": "Exato! Obrigado por ouvir!" }
+            ]
+          },
+          {
+            "de": "Woher hast du das blaue Boot?",
+            "pt": "De onde é esse barco azul?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "kind", "de": "Von Lenas Opa! Er baut super Boote.", "pt": "Do avô da Lena! Ele faz barcos ótimos." }
+            ]
+          },
+          {
+            "de": "Also ist das rote Boot deins?",
+            "pt": "Então o barco vermelho é seu?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Nein! Meins ist blau! Das rote ist Lenas Boot.", "pt": "Não! O meu é azul! O vermelho é o barco da Lena." }
+            ]
+          }
+        ]
+      },
+      "jonas_amigo": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
+        "lines": [
+          { "who": "kind", "de": "Hallo Freund! Du kennst die Wahrheit über den Wind!", "pt": "Oi, amigo! Você conhece a verdade sobre o vento!" },
+          { "who": "kind", "de": "Hanna auf dem Markt hat super Honig!", "pt": "A Hanna na feira tem um mel ótimo!" }
+        ],
+        "choices": [
+          {
+            "de": "Danke für den Tipp, Jonas!",
+            "pt": "Obrigado pela dica, Jonas!",
+            "ok": true,
+            "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "rememberTag": "aliado" },
+            "reply": [
+              { "who": "kind", "de": "Bis bald am Bächle!", "pt": "Até logo no Bächle!" }
+            ]
+          },
+          {
+            "de": "Wo ist Hanna?",
+            "pt": "Onde está a Hanna?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "kind", "de": "Am gelben Stand auf dem Markt!", "pt": "Na barraca amarela na feira!" }
+            ]
+          },
+          {
+            "de": "Ein Zug, bitte.",
+            "pt": "Um trem, por favor.",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Der Bahnhof ist dort drüben, nicht hier!", "pt": "A estação é logo ali, não aqui!" }
+            ]
+          }
+        ]
+      },
+      "jonas_calma": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.perguntar-e-dar-caminho"],
+        "lines": [
+          { "who": "kind", "de": "Du denkst immer noch, ich war es?", "pt": "Você ainda acha que fui eu?" }
+        ],
+        "choices": [
+          {
+            "de": "Entschuldigung! Es war der Wind.",
+            "pt": "Desculpa! Foi o vento.",
+            "ok": true,
+            "consequences": {
+              "affinityDelta": 1,
+              "rememberTag": "gentil",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"],
+              "completeStorylet": "jonas-reconciliar",
+              "reward": { "xp": 10 }
+            },
+            "reply": [
+              { "who": "kind", "de": "Alles gut! Freunde!", "pt": "Tudo bem! Amigos!" }
+            ]
+          },
+          {
+            "de": "Bis später.",
+            "pt": "Até depois.",
+            "ok": true,
+            "effect": "fechar"
+          },
+          {
+            "de": "Ein Apfel, bitte.",
+            "pt": "Uma maçã, por favor.",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Äpfel gibt es bei Hanna auf dem Markt!", "pt": "Maçãs tem com a Hanna na feira!" }
+            ]
+          }
+        ]
+      },
+      "hanna_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
+        "lines": [
+          { "who": "hanna", "de": "Hallo! Ich bin Hanna. Frischer Honig und Äpfel!", "pt": "Olá! Eu sou a Hanna. Mel fresco e maçãs!" },
+          { "who": "hanna", "de": "Der Honig kostet zwei Euro fünfzig.", "pt": "O mel custa dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" },
+          { "who": "hanna", "de": "Das Segel ist weiß.", "pt": "A vela é branca.", "if": "rev:segel" }
+        ],
+        "choices": [
+          {
+            "de": "Guten Tag! Alles sieht sehr frisch aus!",
+            "pt": "Bom dia! Tudo parece muito fresco!",
+            "ok": true,
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 2,
+              "priceDelta": -50,
+              "rememberTag": "cortes",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"]
+            }
+          },
+          {
+            "de": "Gibt es einen Rabatt?",
+            "pt": "Tem um desconto?",
+            "ok": true,
+            "professionAction": "negociar",
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 1,
+              "priceDelta": -50,
+              "rememberTag": "negociou",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"],
+              "reward": { "jobXp": 10 }
+            }
+          },
+          {
+            "de": "Ist der Honig echt aus dem Schwarzwald?",
+            "pt": "O mel é mesmo da Floresta Negra?",
+            "ok": true,
+            "info": true,
+            "skill": "avaliar",
+            "professionAction": "avaliar",
+            "consequences": {
+              "affinityDelta": 1,
+              "rememberTag": "conhecedor",
+              "reward": { "jobXp": 15 }
+            },
+            "reply": [
+              { "who": "hanna", "de": "Ja! Echter Schwarzwaldhonig, heute früh abgefüllt!", "pt": "Sim! Mel legítimo da Floresta Negra, envasado hoje cedo!" }
+            ]
+          },
+          {
+            "de": "Schnell, ich habe wenig Zeit.",
+            "pt": "Rápido, tenho pouco tempo.",
+            "ok": true,
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 0,
+              "rememberTag": "apressado",
+              "setFlags": [
+                "hanna:cheio"
+              ],
+              "unsetFlags": [
+                "hanna:desconto"
+              ]
+            },
+            "if": "!hanna:desconto"
+          },
+          {
+            "de": "Ein Zugticket, bitte.",
+            "pt": "Um bilhete de trem, por favor.",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Haha, nein! Hier ist der Markt: Honig und Äpfel!", "pt": "Haha, não! Aqui é a feira: mel e maçãs!" }
+            ]
+          }
+        ]
+      },
+      "hanna_compra": {
+        "curriculo": ["de.can.contar-ate-vinte"],
+        "lines": [
+          { "who": "hanna", "de": "Für dich nur zwei Euro! Honig oder Äpfel?", "pt": "Para você, só dois euros! Mel ou maçãs?", "if": "hanna:desconto" },
+          { "who": "hanna", "de": "Zwei Euro fünfzig! Honig oder Äpfel?", "pt": "Dois euros e cinquenta! Mel ou maçãs?", "if": "hanna:cheio" }
+        ],
+        "choices": [
+          {
+            "de": "Den Honig, bitte!",
+            "pt": "O mel, por favor!",
+            "ok": true,
+            "cost": 250,
+            "producoes": ["Ich möchte Honig.", "Ich hätte gern Honig.", "Ein Glas Honig, bitte."],
+            "consequences": {
+              "setFlags": ["hanna:feito"],
+              "completeStorylet": "hanna-feira",
+              "reward": { "item": "honig", "xp": 25, "jobXp": 10, "friend": "Hanna" },
+              "log": "Comprou mel da Floresta Negra na barraca da Hanna."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Bitte schön! Guten Appetit!", "pt": "Aqui está! Bom apetite!" }
+            ]
+          },
+          {
+            "de": "Die Äpfel, bitte!",
+            "pt": "As maçãs, por favor!",
+            "ok": true,
+            "cost": 150,
+            "producoes": ["Ich möchte Äpfel.", "Ich hätte gern Äpfel.", "Zwei Äpfel, bitte."],
+            "consequences": {
+              "setFlags": ["hanna:feito"],
+              "completeStorylet": "hanna-feira",
+              "reward": { "item": "apfel", "xp": 20, "jobXp": 10, "friend": "Hanna" },
+              "log": "Comprou maçãs frescas na barraca da Hanna."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Hier! Schön frisch!", "pt": "Aqui! Bem fresquinhas!" }
+            ]
+          },
+          {
+            "de": "Woher kommt der Honig?",
+            "pt": "De onde vem o mel?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "hanna", "de": "Aus dem Schwarzwald! Sogar Gäste aus Straßburg lieben ihn.", "pt": "Da Floresta Negra! Até visitantes de Strasbourg adoram." }
+            ]
+          },
+          {
+            "de": "Hier, zwanzig Euro!",
+            "pt": "Aqui, vinte euros!",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Zwanzig? Nein, nein! Nur ein paar Euro!", "pt": "Vinte? Não, não! Só alguns euros!" }
+            ]
+          }
+        ]
+      },
+      "hanna_fiel": {
+        "curriculo": ["de.can.cumprimentar", "de.can.despedir-se"],
+        "lines": [
+          { "who": "hanna", "de": "Hallo Stammgast! Dein Rabatt gilt weiter!", "pt": "Oi, cliente fiel! Seu desconto continua valendo!" },
+          { "who": "hanna", "de": "In Straßburg gibt es auch tolle Märkte!", "pt": "Em Strasbourg também tem feiras ótimas!" }
+        ],
+        "choices": [
+          {
+            "de": "Noch einen Apfel mit Rabatt, bitte!",
+            "pt": "Mais uma maçã com desconto, por favor!",
+            "ok": true,
+            "cost": 150,
+            "consequences": {
+              "affinityDelta": 1,
+              "reward": {
+                "item": "apfel",
+                "xp": 10
+              }
+            },
+            "reply": [
+              {
+                "who": "hanna",
+                "de": "Gern! Nur ein Euro für dich!",
+                "pt": "Claro! Só um euro para você!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
+            ]
+          },
+          {
+            "de": "Danke, ich schaue mich weiter um!",
+            "pt": "Obrigado, vou continuar passeando!",
+            "ok": true,
+            "effect": "fechar",
+            "reply": [
+              {
+                "who": "hanna",
+                "de": "Bis bald am Stand!",
+                "pt": "Até logo na barraca!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
+            ]
+          },
+          {
+            "de": "Ein Boot, bitte.",
+            "pt": "Um barco, por favor.",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Boote gibt es am Bächle, hier nur Obst und Honig!", "pt": "Barcos tem no Bächle, aqui só frutas e mel!" }
+            ]
+          }
+        ]
+      },
+      "hanna_retorno": {
+        "curriculo": ["de.can.cumprimentar"],
+        "lines": [
+          { "who": "hanna", "de": "Hallo wieder! Heute etwas mehr Zeit?", "pt": "Olá de novo! Hoje com um pouco mais de tempo?" }
+        ],
+        "choices": [
+          {
+            "de": "Ja! Dein Stand ist wirklich schön.",
+            "pt": "Sim! Sua barraca é muito bonita.",
+            "ok": true,
+            "consequences": {
+              "affinityDelta": 1,
+              "priceDelta": -50,
+              "rememberTag": "cortes",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"],
+              "reward": { "xp": 10 }
+            },
+            "reply": [
+              { "who": "hanna", "de": "Danke! Ab jetzt bekommst du Stammgast-Rabatt!", "pt": "Obrigada! A partir de agora você ganha desconto de cliente fiel!" }
+            ]
+          },
+          {
+            "de": "Ich gehe weiter.",
+            "pt": "Vou seguir adiante.",
+            "ok": true,
+            "effect": "fechar"
+          },
+          {
+            "de": "Eine Brezel, bitte.",
+            "pt": "Um pretzel, por favor.",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Brezeln hat Frau Hug drüben in der Bäckerei!", "pt": "Pretzels tem com a Frau Hug ali na padaria!" }
+            ]
+          }
+        ]
+      }
+    },
+    "A2": {
+      "jonas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
+        "lines": [
+          { "who": "kind", "de": "Hey, ich bin Jonas. Hast du ein Boot gesehen?", "pt": "Ei, eu sou o Jonas. Você viu um barco?" },
+          { "who": "kind", "de": "Hat Lena dir erzählt, dass ich geschubst habe?", "pt": "A Lena te contou que eu empurrei?", "if": "pista:jonas" },
+          { "who": "kind", "de": "Ich spiele hier mit meinem blauen Boot.", "pt": "Eu estou brincando aqui com meu barco azul." }
+        ],
+        "choices": [
+          {
+            "de": "Keine Sorge, erzähl mir deine Geschichte!",
+            "pt": "Não se preocupe, me conta a sua história!",
+            "ok": true,
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 2,
+              "rememberTag": "gentil",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"]
+            }
+          },
+          {
+            "de": "Ich will beide Versionen hören. Was genau geschah?",
+            "pt": "Quero ouvir as duas versões. O que aconteceu exatamente?",
+            "ok": true,
+            "skill": "versoes",
+            "professionAction": "investigar",
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 2,
+              "rememberTag": "investigador",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"],
+              "reward": { "jobXp": 15 }
+            }
+          },
+          {
+            "de": "Hast du Lenas Boot ins Wasser geschubst?",
+            "pt": "Você empurrou o barco da Lena na água?",
+            "ok": true,
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 0,
+              "rememberTag": "acusou",
+              "setFlags": ["jonas:acusou"],
+              "unsetFlags": ["jonas:gentil"]
+            }
+          },
+          {
+            "de": "Verkaufst du hier Brezeln?",
+            "pt": "Você vende pretzels aqui?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Nein! Die Bäckerei ist bei Frau Hug, ich spiele am Bächle.", "pt": "Não! A padaria é da Frau Hug, eu estou brincando no Bächle." }
+            ]
+          }
+        ]
+      },
+      "jonas_versao": {
+        "curriculo": ["de.can.falar-de-trabalho-e-profissao", "de.can.nomear-lugares-na-cidade"],
+        "lines": [
+          { "who": "kind", "de": "Danke, dass du fragst! Die Wahrheit ist: Am Fischbrunnen kam starker Wind und hat das rote Boot weggetrieben.", "pt": "Obrigado por perguntar! A verdade é: na Fischbrunnen bateu um vento forte e levou o barco vermelho.", "if": "jonas:gentil", "pista": true },
+          { "who": "kind", "de": "Nein, wirklich nicht! Meins ist das blaue Boot. Der Wind war schuld!", "pt": "Não, de verdade! O meu é o barco azul. A culpa foi do vento!", "if": "jonas:acusou", "pista": true }
+        ],
+        "choices": [
+          {
+            "de": "Verstanden: Dein Boot ist blau, und der Wind war es.",
+            "pt": "Entendi: seu barco é azul, e foi o vento.",
+            "ok": true,
+            "consequences": {
+              "setFlags": ["jonas:feito"],
+              "completeStorylet": "jonas-versao",
+              "reward": { "xp": 25, "friend": "Jonas" },
+              "log": "Confirmou com o Jonas que o barco dele é azul e o vento levou o da Lena."
+            },
+            "reply": [
+              { "who": "kind", "de": "Genau! Endlich glaubt mir jemand!", "pt": "Exato! Finalmente alguém acredita em mim!" }
+            ]
+          },
+          {
+            "de": "Wer hat dein blaues Boot gebaut?",
+            "pt": "Quem construiu o seu barco azul?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "kind", "de": "Lenas Opa! Er schenkt den Kindern am Platz kleine Boote.", "pt": "O avô da Lena! Ele dá barquinhos para as crianças da praça." }
+            ]
+          },
+          {
+            "de": "Dann gehört das rote Boot also dir?",
+            "pt": "Então o barco vermelho pertence a você?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Nein, hör zu: Meins ist blau, das rote gehört Lena!", "pt": "Não, presta atenção: o meu é azul, o vermelho é da Lena!" }
+            ]
+          }
+        ]
+      },
+      "jonas_amigo": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
+        "lines": [
+          { "who": "kind", "de": "Hey! Gut, dass wir über die Wahrheit gesprochen haben.", "pt": "Ei! Que bom que conversamos sobre a verdade." },
+          { "who": "kind", "de": "Wenn du Hunger hast: Hanna am gelben Stand hat tollen Honig und Äpfel!", "pt": "Se estiver com fome: a Hanna na barraca amarela tem mel e maçãs ótimos!" }
+        ],
+        "choices": [
+          {
+            "de": "Super Tipp, ich schaue bei Hanna vorbei!",
+            "pt": "Ótima dica, vou passar lá na Hanna!",
+            "ok": true,
+            "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "rememberTag": "aliado" },
+            "reply": [
+              { "who": "kind", "de": "Sag ihr liebe Grüße von mir!", "pt": "Manda um oi pra ela por mim!" }
+            ]
+          },
+          {
+            "de": "Was gefällt dir am Markt am meisten?",
+            "pt": "Do que você mais gosta na feira?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "kind", "de": "Die süßen Äpfel und das Bächle direkt daneben!", "pt": "As maçãs doces e o Bächle bem ao lado!" }
+            ]
+          },
+          {
+            "de": "Fährt hier ein Zug?",
+            "pt": "Passa um trem aqui?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Haha, nein! Der Hauptbahnhof ist am westlichen Rand.", "pt": "Haha, não! A estação fica na borda oeste." }
+            ]
+          }
+        ]
+      },
+      "jonas_calma": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.perguntar-e-dar-caminho"],
+        "lines": [
+          { "who": "kind", "de": "Glaubst du mir jetzt, dass es der Wind war?", "pt": "Você acredita em mim agora que foi o vento?" }
+        ],
+        "choices": [
+          {
+            "de": "Tut mir leid, Jonas. Ich glaube dir jetzt.",
+            "pt": "Desculpa, Jonas. Eu acredito em você agora.",
+            "ok": true,
+            "consequences": {
+              "affinityDelta": 1,
+              "rememberTag": "gentil",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"],
+              "completeStorylet": "jonas-reconciliar",
+              "reward": { "xp": 10 }
+            },
+            "reply": [
+              { "who": "kind", "de": "Okay, vergessen wir es! Schön, dass wir Freunde sind.", "pt": "Tá bom, vamos esquecer isso! Que bom que somos amigos." }
+            ]
+          },
+          {
+            "de": "Ich gehe erst mal weiter.",
+            "pt": "Vou continuar andando por enquanto.",
+            "ok": true,
+            "effect": "fechar"
+          },
+          {
+            "de": "Ich möchte ein Glas Honig.",
+            "pt": "Eu queria um pote de mel.",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Honig verkauft Hanna am Marktstand, nicht ich!", "pt": "Quem vende mel é a Hanna na barraca, não eu!" }
+            ]
+          }
+        ]
+      },
+      "hanna_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Ich bin Hanna. Heute habe ich frischen Schwarzwaldhonig und knackige Äpfel.", "pt": "Bom dia! Eu sou a Hanna. Hoje tenho mel fresco da Floresta Negra e maçãs crocantes." },
+          { "who": "hanna", "de": "Ein Glas Honig kostet zwei Euro fünfzig.", "pt": "Um pote de mel custa dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" }
+        ],
+        "choices": [
+          {
+            "de": "Guten Morgen, Hanna! Ihr Stand duftet wunderbar.",
+            "pt": "Bom dia, Hanna! Sua barraca tem um aroma maravilhoso.",
+            "ok": true,
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 2,
+              "priceDelta": -50,
+              "rememberTag": "cortes",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"]
+            }
+          },
+          {
+            "de": "Könnten Sie beim Preis einen kleinen Rabatt machen?",
+            "pt": "A senhora poderia fazer um pequeno desconto no preço?",
+            "ok": true,
+            "professionAction": "negociar",
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 1,
+              "priceDelta": -50,
+              "rememberTag": "negociou",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"],
+              "reward": { "jobXp": 10 }
+            }
+          },
+          {
+            "de": "Darf ich die Qualität vom Schwarzwaldhonig prüfen?",
+            "pt": "Posso avaliar a qualidade do mel da Floresta Negra?",
+            "ok": true,
+            "info": true,
+            "skill": "avaliar",
+            "professionAction": "avaliar",
+            "consequences": {
+              "affinityDelta": 1,
+              "rememberTag": "conhecedor",
+              "reward": { "jobXp": 15 }
+            },
+            "reply": [
+              { "who": "hanna", "de": "Gern! Dunkel, aromatisch und direkt vom Imker aus dem Schwarzwald.", "pt": "Claro! Escuro, aromático e direto do apicultor da Floresta Negra." }
+            ]
+          },
+          {
+            "de": "Keine Zeit zum Reden, zeigen Sie einfach die Ware.",
+            "pt": "Sem tempo para conversa, só mostre a mercadoria.",
+            "ok": true,
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 0,
+              "rememberTag": "apressado",
+              "setFlags": [
+                "hanna:cheio"
+              ],
+              "unsetFlags": [
+                "hanna:desconto"
+              ]
+            },
+            "if": "!hanna:desconto"
+          },
+          {
+            "de": "Wo fährt der Zug nach Paris ab?",
+            "pt": "De onde sai o trem para Paris?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Hier ist ein Obst- und Honigstand! Der Bahnhof ist drüben links.", "pt": "Aqui é uma barraca de frutas e mel! A estação fica ali à esquerda." }
+            ]
+          }
+        ]
+      },
+      "hanna_compra": {
+        "curriculo": ["de.can.contar-ate-vinte"],
+        "lines": [
+          { "who": "hanna", "de": "Weil Sie so freundlich sind: nur zwei Euro statt zwei Euro fünfzig!", "pt": "Porque você é tão simpático: só dois euros em vez de dois euros e cinquenta!", "if": "hanna:desconto" },
+          { "who": "hanna", "de": "Das kostet zwei Euro fünfzig für den Honig oder ein Euro fünfzig für Äpfel.", "pt": "Custa dois euros e cinquenta o mel ou um euro e cinquenta as maçãs.", "if": "hanna:cheio" },
+          { "who": "hanna", "de": "Was darf ich einpacken?", "pt": "O que posso embrulhar?" }
+        ],
+        "choices": [
+          {
+            "de": "Den Schwarzwaldhonig, bitte.",
+            "pt": "O mel da Floresta Negra, por favor.",
+            "ok": true,
+            "cost": 250,
+            "producoes": ["Ich möchte ein Glas Honig.", "Ich hätte gern Honig.", "Ein Glas Honig, bitte."],
+            "consequences": {
+              "setFlags": ["hanna:feito"],
+              "completeStorylet": "hanna-feira",
+              "reward": { "item": "honig", "xp": 25, "jobXp": 10, "friend": "Hanna" },
+              "log": "Comprou Schwarzwaldhonig na barraca da Hanna."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Sehr gern! Kommen Sie bald wieder!", "pt": "Com prazer! Volte logo!" }
+            ]
+          },
+          {
+            "de": "Ein Kilo Äpfel, bitte.",
+            "pt": "Um quilo de maçãs, por favor.",
+            "ok": true,
+            "cost": 150,
+            "producoes": ["Ich möchte Äpfel.", "Ich hätte gern frische Äpfel.", "Zwei Äpfel, bitte."],
+            "consequences": {
+              "setFlags": ["hanna:feito"],
+              "completeStorylet": "hanna-feira",
+              "reward": { "item": "apfel", "xp": 20, "jobXp": 10, "friend": "Hanna" },
+              "log": "Comprou maçãs frescas na barraca da Hanna."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Wunderbar, die sind ganz frisch vom Hof!", "pt": "Maravilha, são fresquinhas do pomar!" }
+            ]
+          },
+          {
+            "de": "Kommen viele Kunden von weit her?",
+            "pt": "Vêm muitos clientes de longe?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "hanna", "de": "Ja! Viele kommen mit dem Zug aus Straßburg herüber.", "pt": "Sim! Muitos vêm de trem de Strasbourg." }
+            ]
+          },
+          {
+            "de": "Kostet das fünfzig Euro?",
+            "pt": "Isso custa cinquenta euros?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Fünfzig? Nein, nein! Nur zwei Euro bis zwei Euro fünfzig!", "pt": "Cinquenta? Não, não! Só de dois a dois euros e cinquenta!" }
+            ]
+          }
+        ]
+      },
+      "hanna_fiel": {
+        "curriculo": ["de.can.cumprimentar", "de.can.despedir-se"],
+        "lines": [
+          { "who": "hanna", "de": "Schön, Sie wiederzusehen! Mein Stammgast-Rabatt gilt natürlich weiter.", "pt": "Que bom rever você! Meu desconto de cliente fiel claro que continua valendo." },
+          { "who": "hanna", "de": "Falls Sie nach Straßburg fahren: Grüßen Sie den Markt an der Kathedrale!", "pt": "Se você for a Strasbourg: mande lembranças à feira na catedral!" }
+        ],
+        "choices": [
+          {
+            "de": "Ich nehme noch frische Äpfel mit Rabatt!",
+            "pt": "Vou levar mais maçãs frescas com desconto!",
+            "ok": true,
+            "cost": 150,
+            "consequences": {
+              "affinityDelta": 1,
+              "reward": {
+                "item": "apfel",
+                "xp": 10
+              }
+            },
+            "reply": [
+              {
+                "who": "hanna",
+                "de": "Für Sie nur einen Euro! Viel Spaß auf dem Platz!",
+                "pt": "Para você, só um euro! Bom passeio na praça!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
+            ]
+          },
+          {
+            "de": "Danke, Hanna! Ich schaue noch weiter.",
+            "pt": "Obrigado, Hanna! Vou continuar explorando.",
+            "ok": true,
+            "effect": "fechar",
+            "reply": [
+              {
+                "who": "hanna",
+                "de": "Bis zum nächsten Mal!",
+                "pt": "Até a próxima!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
+            ]
+          },
+          {
+            "de": "Haben Sie ein Schiffle?",
+            "pt": "A senhora tem um Schiffle?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Schiffle baut Lenas Opa! Bei mir gibt es Honig und Äpfel.", "pt": "Quem faz Schiffle é o avô da Lena! Comigo tem mel e maçãs." }
+            ]
+          }
+        ]
+      },
+      "hanna_retorno": {
+        "curriculo": ["de.can.cumprimentar"],
+        "lines": [
+          { "who": "hanna", "de": "Hallo wieder! Haben Sie heute etwas mehr Ruhe für den Markt?", "pt": "Olá de novo! Hoje você está com um pouco mais de calma para a feira?" }
+        ],
+        "choices": [
+          {
+            "de": "Entschuldigung für vorhin! Ihre Waren sehen toll aus.",
+            "pt": "Desculpa por antes! Seus produtos parecem ótimos.",
+            "ok": true,
+            "consequences": {
+              "affinityDelta": 1,
+              "priceDelta": -50,
+              "rememberTag": "cortes",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"],
+              "reward": { "xp": 10 }
+            },
+            "reply": [
+              { "who": "hanna", "de": "Schon gut! Ab jetzt bekommen Sie meinen Stammgast-Rabatt.", "pt": "Tudo bem! A partir de agora você ganha meu desconto de cliente fiel." }
+            ]
+          },
+          {
+            "de": "Vielleicht später.",
+            "pt": "Talvez mais tarde.",
+            "ok": true,
+            "effect": "fechar"
+          },
+          {
+            "de": "Eine Laugenstange, bitte.",
+            "pt": "Uma Laugenstange, por favor.",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Die gibt es in der Bäckerei Hug gleich gegenüber!", "pt": "Essa tem na padaria Hug logo ali em frente!" }
+            ]
+          }
+        ]
+      }
+    },
+    "B1": {
+      "jonas_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
+        "lines": [
+          { "who": "kind", "de": "Na, schaust du dir auch die Bächle an? Ich bin Jonas.", "pt": "E aí, também está olhando os Bächle? Eu sou o Jonas." },
+          { "who": "kind", "de": "Lass mich raten: Lena hat behauptet, ich hätte ihr Schiffle geschubst?", "pt": "Deixa eu adivinhar: a Lena disse que eu empurrei o Schiffle dela?", "if": "pista:jonas" },
+          { "who": "kind", "de": "Ich lasse hier nur mein eigenes blaues Boot schwimmen.", "pt": "Eu só estou soltando o meu próprio barco azul aqui." }
+        ],
+        "choices": [
+          {
+            "de": "Ich höre mir gern erst deine Seite an.",
+            "pt": "Prefiro ouvir o seu lado primeiro.",
+            "ok": true,
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 2,
+              "rememberTag": "gentil",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"]
+            }
+          },
+          {
+            "de": "Erzähl mir genau, was am Fischbrunnen passiert ist.",
+            "pt": "Me conte exatamente o que aconteceu na Fischbrunnen.",
+            "ok": true,
+            "skill": "versoes",
+            "professionAction": "investigar",
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 2,
+              "rememberTag": "investigador",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"],
+              "reward": { "jobXp": 15 }
+            }
+          },
+          {
+            "de": "Gib es zu, du hast ihr Boot weggestoßen.",
+            "pt": "Admita, você empurrou o barco dela.",
+            "ok": true,
+            "next": "jonas_versao",
+            "consequences": {
+              "affinityDelta": 0,
+              "rememberTag": "acusou",
+              "setFlags": ["jonas:acusou"],
+              "unsetFlags": ["jonas:gentil"]
+            }
+          },
+          {
+            "de": "Haben Sie noch frischen Nusszopf?",
+            "pt": "Você ainda tem Nusszopf fresco?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Nusszopf? Da musst du zu Frau Hugs Bäckerei hinübergehen!", "pt": "Nusszopf? Aí você precisa ir até a padaria da Frau Hug!" }
+            ]
+          }
+        ]
+      },
+      "jonas_versao": {
+        "curriculo": ["de.can.falar-de-trabalho-e-profissao", "de.can.nomear-lugares-na-cidade"],
+        "lines": [
+          { "who": "kind", "de": "Fair von dir! Die Wahrheit ist: Eine Böe vom Münster hat Lenas rotes Segel erfasst, während ich mein blaues Boot festgehalten habe.", "pt": "Justo da sua parte! A verdade é: uma rajada de vento vinda do Münster pegou a vela vermelha da Lena enquanto eu segurava meu barco azul.", "if": "jonas:gentil", "pista": true },
+          { "who": "kind", "de": "Stimmt überhaupt nicht! Mein Boot ist blau, und es war eindeutig der Wind vom Platz!", "pt": "Não é nada disso! Meu barco é azul, e claramente foi o vento da praça!", "if": "jonas:acusou", "pista": true }
+        ],
+        "choices": [
+          {
+            "de": "Alles klar: Der Wind hat das Segel gepackt, und dein Boot ist das blaue.",
+            "pt": "Certo: o vento pegou a vela, e o seu barco é o azul.",
+            "ok": true,
+            "consequences": {
+              "setFlags": ["jonas:feito"],
+              "completeStorylet": "jonas-versao",
+              "reward": { "xp": 25, "friend": "Jonas" },
+              "log": "Checou as versões: o vento da praça soltou o barco da Lena."
+            },
+            "reply": [
+              { "who": "kind", "de": "Danke! Schön, dass jemand genau hinhört.", "pt": "Obrigado! Bom ver alguém que presta atenção." }
+            ]
+          },
+          {
+            "de": "Woher kennst du Lenas Opa?",
+            "pt": "De onde você conhece o avô da Lena?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "kind", "de": "Er repariert in seiner Werkstatt alle Spielzeugboote der Nachbarschaft.", "pt": "Ele conserta na oficina dele todos os barquinhos de brinquedo da vizinhança." }
+            ]
+          },
+          {
+            "de": "Also hast du das rote Boot doch gebaut?",
+            "pt": "Então foi você quem construiu o barco vermelho?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Nein! Das rote hat Lenas Opa gebaut, und meins ist blau!", "pt": "Não! O vermelho foi o avô da Lena quem fez, e o meu é azul!" }
+            ]
+          }
+        ]
+      },
+      "jonas_amigo": {
+        "curriculo": ["de.can.cumprimentar", "de.can.nomear-lugares-na-cidade"],
+        "lines": [
+          { "who": "kind", "de": "Hey! Gut, dass du damals die Wahrheit über den Wind geklärt hast.", "pt": "Ei! Que bom que você esclareceu a verdade sobre o vento." },
+          { "who": "kind", "de": "Wenn du noch etwas für unterwegs suchst, sprich mal mit Hanna am gelben Marktstand.", "pt": "Se ainda estiver procurando algo para o caminho, fale com a Hanna na barraca amarela." }
+        ],
+        "choices": [
+          {
+            "de": "Guter Hinweis, ich schaue gleich bei ihr vorbei.",
+            "pt": "Boa dica, vou passar lá agora mesmo.",
+            "ok": true,
+            "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "rememberTag": "aliado" },
+            "reply": [
+              { "who": "kind", "de": "Mach das, ihr Honig ist berühmt!", "pt": "Vai lá, o mel dela é famoso!" }
+            ]
+          },
+          {
+            "de": "Kommt man von hier leicht zum Markt?",
+            "pt": "É fácil chegar à feira daqui?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "kind", "de": "Nur ein paar Schritte Richtung Münster, direkt vor den Ständen.", "pt": "Só alguns passos em direção ao Münster, bem diante das barracas." }
+            ]
+          },
+          {
+            "de": "Kann ich hier ein Zugticket kaufen?",
+            "pt": "Posso comprar um bilhete de trem aqui?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Dafür musst du zum Hauptbahnhof am Rand des Platzes!", "pt": "Para isso você precisa ir até a estação na ponta da praça!" }
+            ]
+          }
+        ]
+      },
+      "jonas_calma": {
+        "curriculo": ["de.can.nomear-lugares-na-cidade", "de.can.perguntar-e-dar-caminho"],
+        "lines": [
+          { "who": "kind", "de": "Bist du noch misstrauisch, oder glaubst du jetzt an die Windböe?", "pt": "Ainda está desconfiado, ou agora acredita na rajada de vento?" }
+        ],
+        "choices": [
+          {
+            "de": "Sorry wegen vorhin – es war offensichtlich der Wind.",
+            "pt": "Desculpa por antes — obviamente foi o vento.",
+            "ok": true,
+            "consequences": {
+              "affinityDelta": 1,
+              "rememberTag": "gentil",
+              "setFlags": ["jonas:gentil"],
+              "unsetFlags": ["jonas:acusou"],
+              "clues": ["vento_baechle"],
+              "completeStorylet": "jonas-reconciliar",
+              "reward": { "xp": 10 }
+            },
+            "reply": [
+              { "who": "kind", "de": "Schwamm drüber! Jetzt sind wir quitt.", "pt": "Águas passadas! Agora estamos quites." }
+            ]
+          },
+          {
+            "de": "Ich lasse dich mal weiterspielen.",
+            "pt": "Vou deixar você continuar brincando.",
+            "ok": true,
+            "effect": "fechar"
+          },
+          {
+            "de": "Wie viel kostet ein Kilo Äpfel?",
+            "pt": "Quanto custa um quilo de maçãs?",
+            "ok": false,
+            "reply": [
+              { "who": "kind", "de": "Frag lieber Hanna am gelben Stand, ich verkaufe nichts!", "pt": "Pergunte para a Hanna na barraca amarela, eu não vendo nada!" }
+            ]
+          }
+        ]
+      },
+      "hanna_oi": {
+        "curriculo": ["de.can.cumprimentar", "de.can.apresentar-se"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen auf dem Münstermarkt! Ich bin Hanna. Heute gibt es dunklen Schwarzwaldhonig und erntefrische Äpfel.", "pt": "Bom dia na feira do Münster! Eu sou a Hanna. Hoje tem mel escuro da Floresta Negra e maçãs recém-colhidas." },
+          { "who": "hanna", "de": "Regulär kostet das Glas zwei Euro fünfzig.", "pt": "O preço normal do pote é dois euros e cinquenta." },
+          { "who": "hanna", "de": "Die Tafel ist alt.", "pt": "A placa é antiga.", "if": "rev:tafel" },
+          { "who": "hanna", "de": "Die Geschichte ist schön.", "pt": "A história é bonita.", "if": "rev:geschichte" },
+          { "who": "hanna", "de": "Das Kaufhaus ist rot.", "pt": "O Kaufhaus é vermelho.", "if": "rev:kaufhaus" },
+          { "who": "hanna", "de": "Sag mir die Wahrheit!", "pt": "Me diga a verdade!", "if": "rev:wahrheit" }
+        ],
+        "choices": [
+          {
+            "de": "Guten Morgen! Ihre Auslage sieht großartig aus, alles so frisch.",
+            "pt": "Bom dia! Sua banca está maravilhosa, tudo tão fresco.",
+            "ok": true,
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 2,
+              "priceDelta": -50,
+              "rememberTag": "cortes",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"]
+            }
+          },
+          {
+            "de": "Wäre bei der ersten Begegnung ein kleiner Marktrabatt möglich?",
+            "pt": "Seria possível um pequeno desconto de feira neste primeiro encontro?",
+            "ok": true,
+            "professionAction": "negociar",
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 1,
+              "priceDelta": -50,
+              "rememberTag": "negociou",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"],
+              "reward": { "jobXp": 10 }
+            }
+          },
+          {
+            "de": "Darf ich die Herkunft des Schwarzwaldhonigs kurz begutachten?",
+            "pt": "Posso avaliar brevemente a procedência do mel da Floresta Negra?",
+            "ok": true,
+            "info": true,
+            "skill": "avaliar",
+            "professionAction": "avaliar",
+            "consequences": {
+              "affinityDelta": 1,
+              "rememberTag": "conhecedor",
+              "reward": { "jobXp": 15 }
+            },
+            "reply": [
+              { "who": "hanna", "de": "Gutes Auge! Er stammt von den Tannenwäldern oberhalb des Dreisamtals.", "pt": "Bom olho! Ele vem das florestas de abetos acima do vale do Dreisam." }
+            ]
+          },
+          {
+            "de": "Kommen wir direkt zur Sache, ich bin in Eile.",
+            "pt": "Vamos direto ao assunto, estou com pressa.",
+            "ok": true,
+            "next": "hanna_compra",
+            "consequences": {
+              "affinityDelta": 0,
+              "rememberTag": "apressado",
+              "setFlags": [
+                "hanna:cheio"
+              ],
+              "unsetFlags": [
+                "hanna:desconto"
+              ]
+            },
+            "if": "!hanna:desconto"
+          },
+          {
+            "de": "Können Sie mir das Zugticket nach Straßburg abstempeln?",
+            "pt": "Pode carimbar meu bilhete de trem para Strasbourg?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Am Marktstand stemple ich leider keine Fahrkarten! Möchten Sie Honig oder Äpfel?", "pt": "Na barraca da feira infelizmente não carimbo bilhetes! Quer mel ou maçãs?" }
+            ]
+          }
+        ]
+      },
+      "hanna_compra": {
+        "curriculo": ["de.can.contar-ate-vinte"],
+        "lines": [
+          { "who": "hanna", "de": "Für so aufmerksame Gäste mache ich gern Rabatt: zwei Euro für das Glas Honig oder einen Euro für Äpfel.", "pt": "Para visitantes tão atenciosos faço desconto com prazer: dois euros pelo pote de mel ou um euro pelas maçãs.", "if": "hanna:desconto" },
+          { "who": "hanna", "de": "Regulärer Marktpreis: zwei Euro fünfzig für Honig, ein Euro fünfzig für Äpfel.", "pt": "Preço normal da feira: dois euros e cinquenta o mel, um euro e cinquenta as maçãs.", "if": "hanna:cheio" },
+          { "who": "hanna", "de": "Wofür entscheiden Sie sich?", "pt": "Qual você escolhe?" }
+        ],
+        "choices": [
+          {
+            "de": "Dann nehme ich den Schwarzwaldhonig.",
+            "pt": "Então vou levar o mel da Floresta Negra.",
+            "ok": true,
+            "cost": 250,
+            "producoes": ["Ich hätte gern ein Glas Honig.", "Ich möchte Honig kaufen.", "Ein Glas Honig, bitte."],
+            "consequences": {
+              "setFlags": ["hanna:feito"],
+              "completeStorylet": "hanna-feira",
+              "reward": { "item": "honig", "xp": 25, "jobXp": 10, "friend": "Hanna" },
+              "log": "Comprou Schwarzwaldhonig na barraca da Hanna."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Eine ausgezeichnete Wahl! Bis zum nächsten Markttag!", "pt": "Uma excelente escolha! Até o próximo dia de feira!" }
+            ]
+          },
+          {
+            "de": "Dann nehme ich die frischen Äpfel.",
+            "pt": "Então vou levar as maçãs frescas.",
+            "ok": true,
+            "cost": 150,
+            "producoes": ["Ich hätte gern Äpfel.", "Ich möchte Äpfel kaufen.", "Zwei Äpfel, bitte."],
+            "consequences": {
+              "setFlags": ["hanna:feito"],
+              "completeStorylet": "hanna-feira",
+              "reward": { "item": "apfel", "xp": 20, "jobXp": 10, "friend": "Hanna" },
+              "log": "Comprou maçãs frescas na barraca da Hanna."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Perfekt für einen Spaziergang über den Münsterplatz!", "pt": "Perfeito para um passeio pela Münsterplatz!" }
+            ]
+          },
+          {
+            "de": "Woher kommen Ihre Stammkunden?",
+            "pt": "De onde vêm seus clientes fiéis?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "hanna", "de": "Viele aus Freiburg, aber am Wochenende fahren sogar Leute aus Straßburg extra herüber.", "pt": "Muitos de Freiburg, mas no fim de semana até gente de Strasbourg vem de propósito." }
+            ]
+          },
+          {
+            "de": "Ich bezahle dreißig Euro für ein Glas.",
+            "pt": "Eu pago trinta euros por um pote.",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Dreißig Euro wäre doch übertrieben! Bleiben wir beim fairen Marktpreis.", "pt": "Trinta euros seria exagero! Vamos ficar no preço justo da feira." }
+            ]
+          }
+        ]
+      },
+      "hanna_fiel": {
+        "curriculo": ["de.can.cumprimentar", "de.can.despedir-se"],
+        "lines": [
+          { "who": "hanna", "de": "Willkommen zurück! Für meinen neuen Stammgast bleibt der Rabatt natürlich bestehen.", "pt": "Bem-vindo de volta! Para meu novo cliente fiel o desconto claro que continua." },
+          { "who": "hanna", "de": "Übrigens: Falls Sie den Zug nach Straßburg nehmen, dort reden alle über die Bäckerei an der Kathedrale.", "pt": "A propósito: se você pegar o trem para Strasbourg, lá todo mundo fala da padaria perto da catedral." }
+        ],
+        "choices": [
+          {
+            "de": "Ich nehme gern noch ein paar Äpfel zum Stammgastpreis.",
+            "pt": "Vou levar mais algumas maçãs no preço de cliente fiel.",
+            "ok": true,
+            "cost": 150,
+            "consequences": {
+              "affinityDelta": 1,
+              "reward": {
+                "item": "apfel",
+                "xp": 10
+              }
+            },
+            "reply": [
+              {
+                "who": "hanna",
+                "de": "Sehr gern, ein Euro genau! Gute Reise, falls es nach Straßburg geht.",
+                "pt": "Com prazer, exatamente um euro! Boa viagem, se for a Strasbourg."
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
+            ]
+          },
+          {
+            "de": "Danke für den Tipp, bis bald!",
+            "pt": "Obrigado pela dica, até logo!",
+            "ok": true,
+            "effect": "fechar",
+            "reply": [
+              {
+                "who": "hanna",
+                "de": "Immer wieder gern!",
+                "pt": "Sempre às ordens!"
+              }
+            ],
+            "set": [
+              "pista:strasbourg-feira"
+            ]
+          },
+          {
+            "de": "Reparieren Sie auch Holzboote?",
+            "pt": "A senhora também conserta barcos de madeira?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Da sind Sie beim Schreiner besser aufgehoben – ich bleibe bei Honig und Obst!", "pt": "Para isso o marceneiro é melhor — eu fico com mel e frutas!" }
+            ]
+          }
+        ]
+      },
+      "hanna_retorno": {
+        "curriculo": ["de.can.cumprimentar"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Tag wieder! Haben Sie heute etwas mehr Zeit zum Plaudern?", "pt": "Bom dia de novo! Hoje tem um pouco mais de tempo para conversar?" }
+        ],
+        "choices": [
+          {
+            "de": "Verzeihung für die Eile vorhin – Ihr Stand ist wirklich ein Schmuckstück.",
+            "pt": "Desculpa pela pressa de antes — sua barraca é realmente uma joia.",
+            "ok": true,
+            "consequences": {
+              "affinityDelta": 1,
+              "priceDelta": -50,
+              "rememberTag": "cortes",
+              "setFlags": ["hanna:desconto"],
+              "unsetFlags": ["hanna:cheio"],
+              "reward": { "xp": 10 }
+            },
+            "reply": [
+              { "who": "hanna", "de": "Wie nett! Dann notiere ich ab sofort den Stammgast-Rabatt für Sie.", "pt": "Que gentileza! Então a partir de agora anoto o desconto de cliente fiel para você." }
+            ]
+          },
+          {
+            "de": "Ich schlendere noch ein bisschen über den Platz.",
+            "pt": "Vou caminhar mais um pouco pela praça.",
+            "ok": true,
+            "effect": "fechar"
+          },
+          {
+            "de": "Haben Sie Croissants aus Frankreich?",
+            "pt": "Tem croissants da França?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Croissants finden Sie eher in Straßburg – hier gibt es Honig und Äpfel.", "pt": "Croissants você acha mais em Strasbourg — aqui tem mel e maçãs." }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
