@@ -79,4 +79,17 @@ export const kyotoMapa: MapData = {
   stations: [{ id: 'kyoto', at: { x: -27, z: 2 }, label: '京都駅' }],
   // Casa de chá da Tanaka por dentro (motor visual): vitrine de doces, tatame, mesa baixa e lousa em japonês.
   interiors: [chayaInterior],
+  // Céu, luz e chão próprios (Art Bible §4): bacia úmida de Higashiyama (~35°N, sol mais alto que
+  // em Freiburg/Strasbourg no inverno), céu limpo com leve umidade de montanha, sol claro e pouco
+  // dourado sobre madeira escura, cal e kawara; rebote cinza de pedra, névoa verde-acinzentada suave,
+  // AO de ardósia quente e lajes de ardósia (ishidatami). Noite aizome; lampiões seguem o ciclo comum.
+  ambiente: {
+    ceu: { turbidity: 5.2, rayleigh: 2.1, mieCoefficient: 0.007, mieDirectionalG: 0.84, fundoDia: '#c2d4d0', fundoNoite: '#1b2340', intensidadeAmbiente: 0.36 },
+    luz: {
+      corSol: '#fff0d8', intensidadeSol: 1.04, ceuHemi: '#c4d8e2', chaoHemi: '#7e7a72', intensidadeHemi: 1.08,
+      corNevoa: '#d9e0da', densidadeNevoa: 1.12, exposicao: 1.01, peso: 0.42, corAO: '#2f2c36', intensidadeAO: 2.4,
+      elevacao: 8, azimute: 8,
+    },
+    chao: 'chao_kyoto.jpg', // Poly Haven stone_tiles_02 (CC0), ver public/texturas/CREDITOS.md
+  },
 }
