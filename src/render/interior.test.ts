@@ -16,6 +16,7 @@ import type { Vec } from '../core/types.ts'
 import { streetCamera } from './camera.ts'
 import {
   boardTexture,
+  INTERIOR_THEMES,
   buildInteriorScene,
   createInteriorManager,
   extractInteriorSession,
@@ -1090,7 +1091,7 @@ describe('placas 3D e quadros com escrita árabe (RTL)', () => {
     vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
     return escritos
   }
-  const tema = resolveInteriorTheme(padariaHugInterior)
+  const tema = INTERIOR_THEMES.padaria
 
   it('quadro de cardápio: linha em árabe sai RTL, linha latina continua LTR', () => {
     const escritos = canvasEspiao()
