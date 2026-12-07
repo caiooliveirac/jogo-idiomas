@@ -213,5 +213,9 @@ export const xianMapa: MapData = {
   ruas: [
     { nome: '北院门 · Beiyuanmen', de: { x: 0, z: 29 }, ate: { x: 0, z: -21 }, largura: 4 },
     { nome: '化觉巷 · Huajuexiang', de: { x: -3, z: -8 }, ate: { x: -17, z: -8 }, largura: 2.4 },
+    // Lote 3 (#471): o 大皮院 sai da rua da estação (z 29), passa sob o 牌坊 · 大皮院 (vão livre entre os pilares,
+    // faces internas x 42,95 e 48,55: 0,8 m de cada lado), pela farmácia (药店) da Hé Jiě (44,5, 14, borda oeste)
+    // e desemboca no 鼓楼东广场 (z −20). Faixa x ∈ [43,75; 47,75]: paredes em x 41,5 e 50 (calçadas de 2,25 m).
+    { nome: '大皮院 · Dapiyuan', de: { x: 45.75, z: 29 }, ate: { x: 45.75, z: -20 }, largura: 4 },
   ],
 }
