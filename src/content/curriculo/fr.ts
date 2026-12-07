@@ -85,14 +85,34 @@ const prova = (slug: string, titulo: string, habilidade: Skill, secao: string, o
   exames: [delf(secao, false)], foraDoChat: true,
 })
 
+/** #555: objetos à vista na conversa livre de Strasbourg (src/content/conversa/strasbourg.ts), amarrados ao currículo.
+ *  [slug do id lex, formas, pt, ordem, seção]. O slug troca espaço por hífen (fr.lex.tarte-flambée); a seção não tem
+ *  dígito, para os 12 caírem numa lição só (fr.licao.jogo-strasbourg-00) sem tocar as 10 unidades editoriais nem os
+ *  percursos locais 1–3. Para café/croissant as formas levam marcador francês (un/le/des), para "quero um café" em
+ *  português não gerar evidência falsa. */
+const lexStrasbourg: [string, string[], string, number, string][] = [
+  ['croissant', ['un croissant', 'le croissant', 'des croissants', 'deux croissants'], 'croissant', 1, 'conversa livre · balcão da Madame Roux'],
+  ['pain', ['pain', 'un pain', 'le pain', 'du pain', 'des pains'], 'pão', 2, 'conversa livre · balcão da Madame Roux'],
+  ['café', ['un café', 'le café', 'café crème', 'des cafés'], 'café', 3, 'conversa livre · balcão da Madame Roux'],
+  ['four', ['four', 'le four', 'four à bois', 'four à pain'], 'forno', 4, 'conversa livre · balcão da Madame Roux'],
+  ['tarte-flambée', ['tarte flambée', 'une tarte flambée', 'la tarte flambée', 'des tartes flambées'], 'tarte flambée (massa fina com creme e cebola, da Alsácia)', 5, 'conversa livre · winstub da Lucie'],
+  ['jus-de-pomme', ['jus de pomme', 'un jus de pomme', 'le jus de pomme', 'jus de pommes'], 'suco de maçã', 6, 'conversa livre · winstub da Lucie'],
+  ['dîner', ['dîner', 'le dîner', 'au dîner', 'ce soir au dîner'], 'jantar', 7, 'conversa livre · winstub da Lucie'],
+  ['table', ['table', 'la table', 'une table', 'à table'], 'mesa', 8, 'conversa livre · winstub da Lucie'],
+  ['horloge', ['horloge', 'l’horloge', 'une horloge', 'horloges'], 'relógio (de torre)', 9, 'conversa livre · diante da Cathédrale com Bastien'],
+  ['tram', ['tram', 'le tram', 'en tram', 'des trams'], 'bonde', 10, 'conversa livre · diante da Cathédrale com Bastien'],
+  ['cathédrale', ['cathédrale', 'la cathédrale', 'une cathédrale'], 'catedral', 11, 'conversa livre · diante da Cathédrale com Bastien'],
+  ['apôtres', ['apôtres', 'les apôtres', 'apôtre', 'les douze apôtres'], 'apóstolos', 12, 'conversa livre · diante da Cathédrale com Bastien'],
+]
+
 export const curriculoFr: CurriculoIdioma = {
-  lang: 'fr', versao: 'fr-2026.12.1', cidade: 'strasbourg',
+  lang: 'fr', versao: 'fr-2026.12.2', cidade: 'strasbourg',
   fontes: [
     { id: 'francais-pour-tous', obra: 'Le français pour tous / French for everyone (A1–A2)', edicao: 'Livro de aluno, ISBN 9782090395044, 2024 (catálogo bibliográfico); número de edição e sumário impresso não confirmados; sequência pelo índice público de recursos', editora: 'CLE International', ano: 2024, url: 'https://le-francais-pour-tous.cle-international.com/9782090395044/assets/list', papel: 'sequência temática das 10 unidades' },
     { id: 'referentiel-a1', obra: 'Niveau A1 pour le français (Beacco e Porquier)', edicao: '2007, ISBN impresso 978-2-278-05642-5 (o dígito verificador não confere; ISBN-10 2-278-05642-5), conforme a página de créditos do sumário público e a bibliografia do Conselho da Europa; só o sumário (cap. 3 Fonctions, cap. 6 Notions spécifiques) foi consultado, não o conteúdo', editora: 'Didier', ano: 2007, url: 'https://www.coe.int/fr/web/common-european-framework-reference-languages/reference-level-descriptions-rlds-developed-so-far', papel: 'referência de nível A1, não lista de exame' },
     { id: 'inventaire-cecr', obra: 'Inventaire linguistique des contenus clés des niveaux du CECRL', edicao: 'PDF oficial, ano e número de edição não confirmados', editora: 'Disponibilizado por France Éducation international', url: 'https://www.france-education-international.fr/document/cecrl', papel: 'conferência de funções e temas A1 (annexe E, p. 56; compras, p. 22)' },
     { id: 'delf-a1', obra: 'Manuel du candidat DELF A1', edicao: 'Versão de julho de 2026 (Sèvres; versões tout public, scolaire e junior), a que o link entrega em 07/12/2026; §2.4.1, p. 6', editora: 'France Éducation international', ano: 2026, url: 'https://france-education-international.fr/document/manuel-candidat-delf-a1', papel: 'quatro provas oficiais (3 coletivas + produção oral individual)' },
-    { id: 'jogo-strasbourg', obra: 'Strasbourg · cenas do jogo', edicao: 'fr-2026.12.1', editora: 'jogo-idiomas', papel: 'objetivos locais e leitura de mensagens' },
+    { id: 'jogo-strasbourg', obra: 'Strasbourg · cenas do jogo', edicao: 'fr-2026.12.2', editora: 'jogo-idiomas', papel: 'objetivos locais, leitura de mensagens e léxico da conversa livre' },
   ],
   itens: [
     ...montar({ lang: 'fr', fonte: 'francais-pour-tous', nivel: 'A1', base: 0, rotuloCan: i => `objetivo ${i} (nosso)`, exameCan, exameGram: [delf(fala)] }, a1)
@@ -115,5 +135,6 @@ export const curriculoFr: CurriculoIdioma = {
     prova('delf-escrita', 'Treinar formulário e mensagem no formato DELF A1', 'escrita', escrita, 5004),
     prova('delf-fala', 'Treinar entrevista e interação oral no formato DELF A1', 'fala', fala, 5005),
     item('fr', 'hab', 'simulado-delf', { titulo: 'Realizar simulado DELF A1 cronometrado nas quatro modalidades', nivel: 'A1', ordem: 5006, habilidades: ['escuta', 'leitura', 'escrita', 'fala'], fontes: [{ fonte: 'delf-a1', secao: '2.4.1' }], exames: [delf(oral), delf(leitura), delf(escrita), delf(fala)], foraDoChat: true }),
+    ...lexStrasbourg.map(([lema, formas, pt, n, secao]) => item('fr', 'lex', lema, { titulo: pt, nivel: 'A1', ordem: 6000 + n, habilidades: ['vocabulario'], fontes: [{ fonte: 'jogo-strasbourg', secao }], formas, pt })),
   ],
 }
