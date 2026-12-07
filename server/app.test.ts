@@ -215,3 +215,58 @@ describe("Xi'an (mandarim) pela API (#461)", () => {
     expect(ids).toEqual(expect.arrayContaining(['zh.lex.肉夹馍', 'zh.can.perguntar-preco', 'zh.lex.鼓楼']))
   })
 })
+
+describe('Cairo (árabe egípcio) pela API (#517)', () => {
+  const ca = (id: string, entrada: string, npc = 'salma') => ({ turno: id, cidade: 'cairo', npc, entrada, nivel: 'A1', hora: 9, tJogo: 1, dinheiro: 500 })
+  it('abertura e turno local com os 3 novos moradores, em árabe, sem erro 500', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const npc of ['salma', 'nadia', 'karim']) {
+      const a = await ap('POST', '/conversa/turno', ca(`t-ca-${npc}-0`, '', npc))
+      expect(a.status, npc).toBe(200)
+      expect(a.corpo.resultado.metricas.origem).toBe('local')
+      expect(a.corpo.resultado.resposta.fala[0].orig, npc).toMatch(/[؀-ۿ]/u)
+      const b = await ap('POST', '/conversa/turno', ca(`t-ca-${npc}-1`, 'شكرا', npc))
+      expect(b.status, npc).toBe(200)
+      expect(b.corpo.resultado.resposta.sentido, npc).toBe('agradeceu')
+    }
+  })
+  it('objeto perguntado é ensinado (árabe e latim, com o gênero certo) e os 3 novos não vendem', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const a = await ap('POST', '/conversa/turno', ca('t-ca-obj-1', 'شنطة', 'salma'))
+    expect(a.status).toBe(200)
+    expect(a.corpo.resultado.resposta.fala[0].orig).toBe('دي شنطة.')
+    expect(a.corpo.resultado.venda).toBeNull()
+    const b = await ap('POST', '/conversa/turno', ca('t-ca-obj-2', 'kitab', 'salma'))
+    expect(b.corpo.resultado.resposta.fala[0].orig).toBe('ده كتاب.')
+    expect(b.corpo.resultado.venda).toBeNull()
+    const c = await ap('POST', '/conversa/turno', ca('t-ca-obj-3', 'تليفون', 'karim'))
+    expect(c.corpo.resultado.resposta.fala[0].orig).toBe('ده تليفون.')
+    for (const npc of ['salma', 'nadia', 'karim']) {
+      const d = await ap('POST', '/conversa/turno', ca(`t-ca-nv-${npc}`, 'عايز', npc))
+      expect(d.status, npc).toBe(200)
+      expect(d.corpo.resultado.venda, npc).toBeNull()
+    }
+  })
+  it('só o ʿAmm Sayyid vende shai (150) pela API; sem a forma de pedir-comida o motor não confirma', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const a = await ap('POST', '/conversa/turno', ca('t-ca-sy-1', 'عايز', 'sayyid'))
+    expect(a.status).toBe(200)
+    expect(a.corpo.resultado.venda).toBeNull()
+    const b = await ap('POST', '/conversa/turno', ca('t-ca-sy-2', 'عايز طبق كشري', 'sayyid'))
+    expect(b.corpo.resultado.venda).toMatchObject({ item: 'shai', preco: 150 })
+  })
+  it('GET /conta/caderno?lang=arz devolve 200 com evidências arz.*', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    await ap('POST', '/conversa/turno', ca('t-ca-cad-1', 'بكام الكيلو؟', 'nadia'))
+    await ap('POST', '/conversa/turno', ca('t-ca-cad-2', 'رقم تليفوني واحد اتنين تلاتة', 'karim'))
+    const c = await ap('GET', '/conta/caderno?lang=arz')
+    expect(c.status).toBe(200)
+    const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
+    expect(ids.every((id: string) => id.startsWith('arz.'))).toBe(true)
+    expect(ids).toEqual(expect.arrayContaining(['arz.can.perguntar-preco', 'arz.lex.كيلو', 'arz.can.dar-numeros', 'arz.lex.تليفون']))
+  })
+})
