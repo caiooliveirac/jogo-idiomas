@@ -129,7 +129,19 @@ export const kyotoMapa: MapData = {
   // ruas nomeadas (core/ruas.ts), lote kyoto-ruas-1: a Sannenzaka (三年坂) corre L-O pelo largo, da boca diante do
   // 京都駅 até a casa leste, passando pela oficina do Haruto, pelo torii da Yasaka-no-tō e pela casa de chá da Tanaka
   // (que já se apresenta como "Sannenzaka"). 44 m × 5 m, z 0,5…5,5: 1 m da fachada norte da oficina (z 6,5) e da casa leste (x 21).
-  ruas: [{ nome: 'Sannenzaka', de: { x: -24, z: 3 }, ate: { x: 20, z: 3 }, largura: 5 }],
+  // Lote kyoto-ruas-2: a Ninenzaka (二年坂), irmã real da Sannenzaka em Higashiyama, sobe do largo para o norte
+  // pela alameda leste do pátio do templo: da beira da Sannenzaka (1,5 m de respiro, z −1) até a 裏の通り atrás da
+  // Yasaka-no-tō (z −28), defronte da casa de chá da Tanaka (do outro lado da Sannenzaka). 27 m × 5 m, x 12,5…17,5: 3,5 m da casa leste (x 21) e
+  // 2,7 m da árvore em (9, −5); fecha 2 m antes das fachadas do quarteirão norte (z −30).
+  // Lote kyoto-ruas-3 (#460): a Yasaka-dōri (八坂通), rua real de Higashiyama, abre a metade sul do mapa (hoje sem
+  // rua nomeada): no eixo x = −5, 4 m de largura (x −7…−3), do largo (z 7, 1,5 m da borda sul da Sannenzaka) até a rua
+  // de trás (z 62, 2 m da borda sul). Aproveita a travessa 小路 (x −8…−2): 1 m de respiro das fachadas das machiyas,
+  // 1 m da oficina do Haruto a oeste e 12 m da casa de chá da Tanaka a leste; desemboca de frente para o torii e a pagoda.
+  ruas: [
+    { nome: 'Sannenzaka', de: { x: -24, z: 3 }, ate: { x: 20, z: 3 }, largura: 5 },
+    { nome: 'Ninenzaka', de: { x: 15, z: -1 }, ate: { x: 15, z: -28 }, largura: 5 },
+    { nome: 'Yasaka-dōri', de: { x: -5, z: 7 }, ate: { x: -5, z: 62 }, largura: 4 },
+  ],
   // Casa de chá da Tanaka por dentro (motor visual): vitrine de doces, tatame, mesa baixa e lousa em japonês.
   interiors: [chayaInterior],
   // Céu, luz e chão próprios (Art Bible §4): bacia úmida de Higashiyama (~35°N, sol mais alto que

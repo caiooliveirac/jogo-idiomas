@@ -54,9 +54,9 @@ const textoDoNo = (lv: Level, no: string) => {
 }
 
 describe('Kyoto · Fumiko e Kazuo-san: lugar na rua e corpo do elenco', () => {
-  it('a meta de moradores com corpo do elenco passa de 8: os 6 antigos e Fumiko e Kazuo-san seguem, mais a Sakura (lição 2) e Aoi e Sora (lições 11 e 12)', () => {
+  it('a meta de moradores com corpo do elenco passa de 8: os 6 antigos e Fumiko e Kazuo-san seguem, mais Sakura (L2), Kōsei/Ren (L9/L10) e Aoi/Sora (L11/L12)', () => {
     const m = medir(kyotoMapa, kyoto)
-    const esperados = [...ANTIGOS, ...NOVOS, 'sakura', 'aoi', 'sora']
+    const esperados = [...ANTIGOS, ...NOVOS, 'sakura', 'kosei', 'ren', 'aoi', 'sora']
     const extras = kyoto.npcs.filter(n => n.modelo && !esperados.includes(n.id)).map(n => n.id)
     expect(m.npcs).toBe(esperados.length + extras.length)
     expect(m.npcs).toBeGreaterThanOrEqual(11)
@@ -335,13 +335,11 @@ describe('Kyoto · Fumiko e Kazuo-san: regressões da revisão (#362)', () => {
   })
 
   // Auditoria de lugar: os 2 novos não podem colidir com os moradores das branches pendentes
-  // (lições 9–10 e 13–14), que ainda não entraram na main. Sakura (lição 2), Aoi (lição 11) e
-  // Sora (lição 12) já estão na rua e entram na checagem ao vivo acima. Coordenadas conferidas
-  // nas branches: kosei/ren (mission/254, L9/L10), sota/naoko (mission/256, L13/L14).
-  it('ficam longe das coordenadas dos moradores pendentes (branches de lições 9–10 e 13–14)', () => {
+  // (lições 13–14), que ainda não entraram na main. Sakura (L2), Kōsei (L9), Ren (L10), Aoi (L11) e
+  // Sora (L12) já estão na rua e entram na checagem ao vivo acima. Coordenadas conferidas
+  // na branch: sota/naoko (mission/256, L13/L14).
+  it('ficam longe das coordenadas dos moradores pendentes (branches de lições 13–14)', () => {
     const pendentes: Record<string, { x: number; z: number }> = {
-      kosei: { x: -7, z: -2.5 },
-      ren: { x: 20, z: 4 },
       sota: { x: -21, z: -3.5 },
       naoko: { x: 18, z: -4 },
     }

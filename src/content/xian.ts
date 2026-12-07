@@ -12,6 +12,8 @@ import { GULOU } from './xian-gulou.ts'
 import { YAODIAN } from './xian-yaodian.ts'
 import { CHUZUCHE } from './xian-chuzuche.ts'
 import { DAGU } from './xian-dagu.ts'
+import { SHOUJI } from './xian-shouji.ts'
+import { KUAIDI } from './xian-kuaidi.ts'
 
 const bark = { wie_bitte: { who: 'laoma' as const, de: '对不起，请再说一次。', pt: 'Desculpe, diga de novo, por favor.' } }
 
@@ -38,10 +40,15 @@ export const xian: CityContent = {
     { id: 'liushifu', who: 'liushifu', curriculo: ['zh.can.pegar-taxi-ou-metro', 'zh.can.dizer-datas'], at: { x: 12, z: 33.5 }, node: 'liushifu_chuzuche', done: 'liushifu:chuzuche', color: '#4a4f6a', modelo: 'player_m' },
     // Ā Qiáng, estudante do grupo de tambores, no 鼓楼东广场 (entre a árvore oeste e o 1º quiosque)
     { id: 'aqiang', who: 'aqiang', curriculo: ['zh.can.dizer-o-que-sabe-fazer', 'zh.gram.hui-neng', 'zh.can.falar-de-hobbies'], at: { x: 24, z: -29 }, node: 'aqiang_dagu', done: 'aqiang:dagu', color: '#9a3a2a', modelo: 'fig_estudante' },
+    // (#437) mais duas, nas regiões oeste e norte, que ainda não tinham morador (fora da reta do runBot)
+    // banca de conserto de celular da Fāng Lì no 北广济街, entre o 牌坊 e o 光明巷
+    { id: 'fangli', who: 'fangli', curriculo: ['zh.can.pedir-conserto', 'zh.can.pedir-servico', 'zh.gram.bang', 'zh.can.telefonar'], at: { x: -45.5, z: 4 }, node: 'fangli_shouji', done: 'fangli:shouji', color: '#3f5f8a', modelo: 'player_f' },
+    // Sū Jìng, entregadora de encomendas (快递), no 莲湖路 atrás do largo norte da Torre
+    { id: 'sujing', who: 'sujing', curriculo: ['zh.can.descrever-onde-mora', 'zh.can.telefonar', 'zh.can.deixar-recado'], at: { x: -20, z: -52 }, node: 'sujing_kuaidi', done: 'sujing:kuaidi', color: '#c7682a', modelo: 'base_young' },
   ],
-  speakers: { xiaoyun: 'Xiǎo Yún', laoma: 'Lǎo Mǎ', laobai: 'Lǎo Bái', yangayi: 'Yáng Āyí', laozhou: 'Lǎo Zhōu', hejie: 'Hé Jiě', liushifu: 'Liú Shīfu', aqiang: 'Ā Qiáng' },
-  memoria: ['laoma:', 'xiaoyun:', 'laobai:', 'yangayi:', 'laozhou:', 'hejie:', 'liushifu:', 'aqiang:'],
-  dialog: { A1: { ...BEIYUANMEN.A1, ...PAOMO.A1, ...ROUJIAMO.A1, ...PIYING.A1, ...GULOU.A1, ...YAODIAN.A1, ...CHUZUCHE.A1, ...DAGU.A1 }, A2: { ...BEIYUANMEN.A2, ...PAOMO.A2, ...ROUJIAMO.A2, ...PIYING.A2, ...GULOU.A2, ...YAODIAN.A2, ...CHUZUCHE.A2, ...DAGU.A2 }, B1: { ...BEIYUANMEN.B1, ...PAOMO.B1, ...ROUJIAMO.B1, ...PIYING.B1, ...GULOU.B1, ...YAODIAN.B1, ...CHUZUCHE.B1, ...DAGU.B1 } },
+  speakers: { xiaoyun: 'Xiǎo Yún', laoma: 'Lǎo Mǎ', laobai: 'Lǎo Bái', yangayi: 'Yáng Āyí', laozhou: 'Lǎo Zhōu', hejie: 'Hé Jiě', liushifu: 'Liú Shīfu', aqiang: 'Ā Qiáng', fangli: 'Fāng Lì', sujing: 'Sū Jìng' },
+  memoria: ['laoma:', 'xiaoyun:', 'laobai:', 'yangayi:', 'laozhou:', 'hejie:', 'liushifu:', 'aqiang:', 'fangli:', 'sujing:'],
+  dialog: { A1: { ...BEIYUANMEN.A1, ...PAOMO.A1, ...ROUJIAMO.A1, ...PIYING.A1, ...GULOU.A1, ...YAODIAN.A1, ...CHUZUCHE.A1, ...DAGU.A1, ...SHOUJI.A1, ...KUAIDI.A1 }, A2: { ...BEIYUANMEN.A2, ...PAOMO.A2, ...ROUJIAMO.A2, ...PIYING.A2, ...GULOU.A2, ...YAODIAN.A2, ...CHUZUCHE.A2, ...DAGU.A2, ...SHOUJI.A2, ...KUAIDI.A2 }, B1: { ...BEIYUANMEN.B1, ...PAOMO.B1, ...ROUJIAMO.B1, ...PIYING.B1, ...GULOU.B1, ...YAODIAN.B1, ...CHUZUCHE.B1, ...DAGU.B1, ...SHOUJI.B1, ...KUAIDI.B1 } },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -69,6 +76,8 @@ export const xian: CityContent = {
     { de: '多喝热水', pt: 'beba muita água quente (duō hē rè shuǐ): o conselho de todo chinês para qualquer mal-estar', re: '热水' },
     { de: '地铁', pt: 'metrô (dìtiě); 坐地铁: ir de metrô; 四号线: linha 4', re: '地铁' },
     { de: '周末', pt: 'fim de semana (zhōumò)', re: '周末' },
+    // (#437) conserto de celular e encomenda: nas duas moradoras novas (Fāng Lì e Sū Jìng)
+    { de: '快递', pt: 'encomenda, entrega (kuàidì); 送快递: entregar encomendas', re: '快递' },
   ],
   helpers: { repeat: '请再说一次。', slow: '请慢慢说。', bye: '再见！', byePt: 'Tchau!' },
 }
