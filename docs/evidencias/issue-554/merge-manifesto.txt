@@ -1,0 +1,71 @@
+# Integração da main + manifesto offline de vozes — missão #534 (issue #554, r2t3)
+
+HEAD de entrada: 58738fa51e90177cd18deec0beed44a041da81fd (t2/#545, revisão dos 2 fios)
+Base (main):     b06ab00808edb2baca104943ddf4f1467d8891f4 (#550; inclui #46 ff76296f, #535 a4b38a5c, #532 3dfd70ac)
+Commit de merge: 374ce5bd
+Commit do manifesto: 020832b77043f2259a5f11491e6694867fd71fbc
+
+## Merge (git fetch origin main && git merge origin/main)
+- Sem conflitos textuais (como previa a simulação git merge-tree). 221 arquivos da main integrados.
+- `git merge-base --is-ancestor origin/main HEAD` → exit 0.
+- Auto-merges verificados:
+  - docs/curriculo/matriz.md: regenerada via `npm run curriculo` sobre o estado mesclado;
+    o resultado é idêntico ao auto-merge (git diff vazio) e `npm run curriculo -- --checar`
+    sai 0 ("matriz do currículo em dia"), com as 5 cidades (de/fr/ja/arz/zh).
+  - scripts/dados/regua-base.json: JSON válido; `nomes.zh` preserva "钟楼" (24 entradas,
+    incluindo 鼓楼/大皮院/北广济街/莲湖路 dos fios) e `nomes.fr` preserva "Marguerite"
+    e as listas do #21 vindas da main. Nenhuma edição manual necessária.
+- Trabalho de t1 (#536) e t2 (#543) intacto: `git diff 58738fa5 HEAD` vazio para
+  src/content/xian-zhonglou.ts, src/content/xian-bangmang.ts, src/content/xian.ts,
+  src/core/zhonglou.test.ts, src/core/bangmang.test.ts, src/core/xian-fios-4-revisao.test.ts.
+- Arquivos proibidos intactos: `git diff 58738fa5 HEAD` vazio para src/content/xian-jiaren.ts,
+  src/content/xian-meitian.ts e src/content/conversa/xian.ts.
+
+## Manifesto offline (node scripts/vozes.mjs — 100% offline, sem ElevenLabs)
+- Contagem: HEAD de entrada 2.091 clipes (só Freiburg, lang de) · main 5.983 clipes (5 cidades)
+  → mesclado+regenerado 6.168 clipes (langs de,fr,ja,arz,zh).
+  (A issue citava 5.988 clipes na main; a contagem real do manifest.json em b06ab008 é 5.983.)
+- Novos: +185 clipes, TODOS city 'xian' / lang 'zh' (zhonglou e bangmang); 0 removidos da main.
+  Por morador: liushifu 29 · laozhou 31 · aqiang 27 · fangli 26 · hejie 40 · sujing 32.
+- Confirmação explícita do clipe que falhava no check do PR #546:
+  liushifu-ap10wt → {"id":"liushifu-ap10wt","file":"liushifu-ap10wt.mp3","voice":"liushifu",
+  "scene":"A1 liushifu_zhonglou","city":"xian","lang":"zh","de":"你好！今天很冷！"}
+- Xi'an no manifesto: 612 clipes, todos lang 'zh'.
+- Os 6 MP3s reais de public/voz/ preservados com generation_id/bytes/sha256 idênticos aos da main:
+  hug-zjgggl.mp3 (51034 B) · yilmaz-7qsvv6.mp3 (103278 B) · yilmaz-za7y3t.mp3 (48526 B) ·
+  passant-100m2cr.mp3 (71921 B) · passant-19j0422.mp3 (88640 B) · passant-1c78hmr.mp3 (82370 B).
+  Conferido 1-a-1 contra o disco (bytes e sha256 recalculados batem; ls public/voz/*.mp3 = 6).
+- Nenhum .mp3 novo/fictício/vazio/silencioso foi criado; nenhuma API paga chamada
+  (scripts/gerar-vozes.mjs NÃO foi executado).
+- Regeneração idempotente: segunda execução de `node scripts/vozes.mjs` → git diff vazio.
+- Saída do script: "clipes 6168 · faltam 6162 · caracteres a gerar 272858"
+  (os 6.162 faltantes são os clipes sem MP3 real — geração de áudio é decisão do dono, fora do escopo).
+
+## Verificação pós-merge (todos exit 0)
+- `npx vitest run src/core/mundo-integridade.test.ts`: 1 arquivo / 9 testes verdes
+  (gate #44/#14: manifesto cobre todas as falas das 5 cidades, contagem exata 6.168,
+  e bytes/sha256 dos 6 MP3s reais batem com o disco). Saída: gate-mundo-integridade.txt.
+- `npm test` (vitest run): executado dentro do `npm run check` — 162 arquivos / 2.891 testes
+  verdes, 0 falhas, 0 pulados (257 s). Nenhum teste enfraquecido ou pulado.
+- `npm run check`: exit 0 — tsc -p . + vitest run (162/2.891) + peso 7.253 B ≈ 2.072 tokens
+  (tetos inalterados) + curriculo --checar ("matriz do currículo em dia") +
+  validar-entrega "=== VALIDAÇÃO DE ENTREGA: PASS ===" (5 cidades) + escala OK. Saída: check.txt.
+- `npm run build`: exit 0 — vite build (client) + dist/escala.json + dist/metas.json +
+  build do servidor (dist-server/conversa.mjs). Saída: build.txt.
+- `npm run metas -- xian --eixo missoes --minimo 4`: exit 0 —
+  "Xi'an · Beiyuanmen · missões (fios do caderno): 4 / 4 ✓ bateu, pare aqui".
+  Saída: metas-missoes-minimo4.txt.
+- `npm run metas -- xian`: missões 4/8 (jiaren, meitian, zhonglou, bangmang) ·
+  moradores com corpo 10/10 · conversa livre 6/6. Saída: metas-xian.txt.
+- `npm run lexico`: exit 0 — "Nós novos: dentro da régua." (xian A1/A2/B1: 25 cenas,
+  211 falas, 100% na faixa do nível). Saída: lexico.txt.
+- `npm run curriculo -- --checar`: exit 0 — "matriz do currículo em dia".
+
+Sem navegador, sem capturas de tela (regra do Caio): tudo verificado por código, testes
+determinísticos e números.
+
+## Rota para o Caio conferir em jogo (julgamento visual é dele)
+Preview do orquestrador: idiomas.mnrs.com.br/jogo-preview/<nome>/ · cidade xian:
+1. "O sino e o tambor" (zhonglou): Liú Shīfu no 站前街 → Lǎo Zhōu na 鼓楼 → Ā Qiáng no 鼓楼东广场.
+2. "O QR da farmácia" (bangmang): Fāng Lì na 北广济街 → Hé Jiě no 大皮院 → Sū Jìng na 莲湖路.
+3. Os fios antigos (jiaren/meitian) seguem abrindo e fechando igual; o caderno mostra os 4 objetivos.

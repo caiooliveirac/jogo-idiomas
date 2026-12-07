@@ -1,0 +1,35 @@
+
+> metas
+> node scripts/metas.mjs strasbourg
+
+
+Strasbourg · Place de la Cathédrale (strasbourg): 5/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: Rue Mercière, Rue du Vieux-Marché-aux-Poissons, Rue des Moulins
+  ✓ área caminhável (m²)                              15330 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)     68 / 24
+  · moradores com corpo do elenco                         9 / 10
+      já existe: roux, henri, joris, mathis, lucie, bastien, odile, colette, etienne
+  · moradores na conversa livre                           0 / 6
+  ✓ missões (fios do caderno)                            13 / 8
+      já existe: dedicace, metier, dimanche-place, metier-henri, route-joris, table-lucie, guide-bastien, lettre, ponts, gravure, fenetres, horloge, fournee
+  · prédios realistas (modelo próprio)                    4 / 8  (motor visual)
+      já existe: strasbourg-cathedrale, strasbourg-kammerzell, strasbourg-roux, strasbourg-ponts-couverts
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: strasbourg-casa1, strasbourg-casa2, strasbourg-casa3, strasbourg-casa4, strasbourg-casa5, strasbourg-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: boulangerie-roux
+  → próximo: strasbourg-npcs-10 [mission, grupo strasbourg:gente]
+  → próximo: strasbourg-marcos-6 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-kit-12 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-interiores-2 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-conversa-3 [mission, grupo strasbourg:gente]
+  → próximo: strasbourg-enfeites-3 [motor, grupo strasbourg:motor]
+
+> metas
+> node scripts/metas.mjs strasbourg --eixo npcs --minimo 9
+
+Strasbourg · Place de la Cathédrale · moradores com corpo do elenco: 9 / 9 ✓ bateu, pare aqui
+exit=0

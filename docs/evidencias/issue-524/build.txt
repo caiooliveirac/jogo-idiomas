@@ -1,0 +1,5 @@
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
+dist-server/conversa.mjs             1,577.74 kB │ gzip: 346.76 kB
+
+[32m✓ built in 166ms[39m
+exit 0

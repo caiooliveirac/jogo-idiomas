@@ -1,0 +1,8 @@
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+ Test Files  139 passed (139)
+      Tests  2003 passed (2003)
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+matriz do currículo em dia
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+exit 0

@@ -11,7 +11,7 @@ Princípios **#1, #2 e #12** (raiz: [`docs/constituicao.md`](../constituicao.md)
 ## 2. Motor de situações e consequências (Princípio #2)
 - **IA cria/critica offline; motor determinístico executa:** storylets e conteúdo entram como dados estruturados; o motor valida condições, ações, estados, efeitos, disponibilidade, rotas alternativas, falhas recuperáveis e persistência.
 - **Memória real de NPCs:** ser gentil, recusar, ajudar ou negociar muda afinidade, acesso, preços e acontecimentos posteriores — não apenas uma frase cosmética.
-- **Zero hardcoding de personagem no motor:** `src/core/game.ts` ainda tem `lostItemStep`/`reunionStep` específicos de Lena/barco (dívida explícita). A primeira entrega deste contrato precisa provar **≥ 2 histórias distintas** reutilizando o mesmo mecanismo de situações sem `if` para Lena, Hug ou barco.
+- **Zero hardcoding de personagem no motor:** `src/core/game.ts` ainda tem `lostItemStep`/`reunionStep` específicos de Lena/barco (dívida explícita). A #44 prova ≥ 2 histórias e reencontros JSON nas duas cidades; o MVP físico do barco/corrida segue como dívida, sem impedir a escolha livre.
 
 ## 3. Jogador nunca fica preso (Princípio #12)
 - Toda cena/nó nos três níveis (A1/A2/B1) precisa ter:
@@ -19,7 +19,7 @@ Princípios **#1, #2 e #12** (raiz: [`docs/constituicao.md`](../constituicao.md)
   - pelo menos uma saída alcançável sem skill obrigatória (`ok && !info && !skill` incondicional ou par complementar `flag` + `!flag`, levando a encerramento sem ciclo fechado);
   - reformulação amigável (`reply` não vazio) em toda escolha `ok: false`;
   - flags usadas em `if` sempre com produtor potencialmente alcançável (sem condição órfã).
-- Rotas alternativas, dicas graduais, diário ligado a pistas/pessoas/locais (pendente), save versionado e tolerância a rede intermitente.
+- Rotas alternativas, dicas graduais, diário ligado a pistas/pessoas/locais, save versionado e tolerância a rede intermitente.
 
 ## Verificação
 - Executável em `npm run validar`: [`src/core/validar-conteudo.ts`](../../src/core/validar-conteudo.ts).

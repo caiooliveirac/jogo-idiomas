@@ -143,8 +143,12 @@ describe.each(LEVELS)('revisão #508: os 2 fios intercalados (%s)', level => {
     expect(proximoObjetivo(xian.fios!, tem(g))).toMatch(/^A encomenda da mãe: .*Sū Jìng/)
     expect(cap(g, 'sujing')).toBe('sujing_jiaren')
     expect(cap(g, 'aqiang')).toBe('aqiang_meitian')
-    for (const id of ['fangli', 'liushifu', 'laozhou', 'hejie']) expect(cap(g, id), id).toBeNull()
-    expect([NPC('sujing').at, NPC('aqiang').at]).toContainEqual(objectivePos(g))
+    // (#536) os fios novos também abrem na etapa 1; laozhou/hejie seguem livres (etapa 2 dos fios novos)
+    expect(cap(g, 'fangli')).toBe('fangli_bangmang')
+    expect(cap(g, 'liushifu')).toBe('liushifu_zhonglou')
+    for (const id of ['laozhou', 'hejie']) expect(cap(g, id), id).toBeNull()
+    // (#536) a seta aponta para o 1º morador com capítulo pendente na ordem do elenco: agora também liushifu (zhonglou 1)
+    expect([NPC('sujing').at, NPC('aqiang').at, NPC('liushifu').at]).toContainEqual(objectivePos(g))
 
     // avançar A (jiaren 1)
     fazer(g, 'sujing', 'sujing_jiaren')
@@ -163,7 +167,8 @@ describe.each(LEVELS)('revisão #508: os 2 fios intercalados (%s)', level => {
     expect(cad.get('meitian')?.fechado).toBe(true)
     expect(cad.get('jiaren')?.atual?.objetivo).toMatch(/Fāng Lì/)
     expect(proximoObjetivo(xian.fios!, tem(g))).toMatch(/^A encomenda da mãe: .*Fāng Lì/)
-    expect(objectivePos(g)).toEqual(NPC('fangli').at)
+    // (#536) com zhonglou aberto, a seta pode apontar para liushifu (etapa 1) antes da fangli (jiaren 2)
+    expect([NPC('fangli').at, NPC('liushifu').at]).toContainEqual(objectivePos(g))
     // fechar A (com os ecos do outro fio já fechado)
     chegar(g, NPC('fangli').at)
     expect(g.state.shown.map(l => l.de).join('')).toMatch(/阿强/)
@@ -174,8 +179,11 @@ describe.each(LEVELS)('revisão #508: os 2 fios intercalados (%s)', level => {
     certa(g)
     cad = caderno(g)
     expect(cad.get('jiaren')?.fechado && cad.get('meitian')?.fechado).toBe(true)
-    expect(proximoObjetivo(xian.fios!, tem(g))).toBeNull()
-    for (const id of ['sujing', 'fangli', 'liushifu', 'aqiang', 'laozhou', 'hejie']) expect(cap(g, id), id).toBeNull()
+    // (#536) jiaren e meitian fechados; os fios novos seguem na etapa 1 (prioridade dos originais intacta)
+    expect(proximoObjetivo(xian.fios!, tem(g))).toMatch(/^O sino e o tambor: .*Liú Shīfu/)
+    for (const id of ['sujing', 'aqiang', 'laozhou', 'hejie']) expect(cap(g, id), id).toBeNull()
+    expect(cap(g, 'fangli')).toBe('fangli_bangmang')
+    expect(cap(g, 'liushifu')).toBe('liushifu_zhonglou')
   })
 
   it('resetCityVisit no meio (um passo de cada) e no fim (tudo fechado): nada reabre e o XP não duplica', () => {
@@ -206,12 +214,18 @@ describe.each(LEVELS)('revisão #508: os 2 fios intercalados (%s)', level => {
     const g3 = jogo(level, [], mem)
     expect(g3.state.hero.xp).toBe(xpFim)
     expect(g3.state.hero.friends).toEqual(amigos)
-    expect([...caderno(g3).values()].every(f => f.fechado)).toBe(true)
-    for (const id of ['sujing', 'fangli', 'liushifu', 'aqiang', 'laozhou', 'hejie']) {
+    expect([...caderno(g3).values()].filter(f => ['jiaren', 'meitian'].includes(f.id)).every(f => f.fechado)).toBe(true)
+    for (const id of ['sujing', 'aqiang', 'laozhou', 'hejie']) {
       expect(cap(g3, id), id).toBeNull()
       chegar(g3, NPC(id).at)
       expect(g3.state.node, id).toBeNull()
     }
+    // (#536) os fios novos seguem abertos na etapa 1 depois do reset
+    expect(cap(g3, 'fangli')).toBe('fangli_bangmang')
+    expect(cap(g3, 'liushifu')).toBe('liushifu_zhonglou')
+    chegar(g3, NPC('fangli').at); expect(g3.state.node).toBe('fangli_bangmang')
+    certa(g3)
+    chegar(g3, NPC('liushifu').at); expect(g3.state.node).toBe('liushifu_zhonglou')
   })
 
   it('rewardOnce: repetir a saída certa de um nó já feito não dá XP de novo', () => {
@@ -247,11 +261,12 @@ describe('revisão #508: integridade de Xi\'an', () => {
     for (const n of xian.npcs) {
       if (ESPERADO[n.id]) {
         expect(n.node).toBe(ESPERADO[n.id])
-        expect(n.capitulos?.length, n.id).toBe(1)
+        expect(n.capitulos?.length, n.id).toBe(2)
         expect(n.capitulos![0].node).toMatch(/_(jiaren|meitian)$/)
+        expect(n.capitulos![1].node).toMatch(/_(zhonglou|bangmang)$/)
       } else expect(n.capitulos ?? [], n.id).toEqual([])
     }
-    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian'])
+    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian', 'zhonglou', 'bangmang'])
   })
 
   it('nenhum morador com capítulo novo mora num interior (game.ts pula capítulo seguinte de NPC de interior)', () => {
@@ -262,7 +277,7 @@ describe('revisão #508: integridade de Xi\'an', () => {
   it.each(LEVELS)('%s: o runBot fecha o começo sem tropeçar em capítulo dos fios', level => {
     const s = runBot(newGame(xian, xianMapa, level, { now: 1000 }, rpg), step)
     expect(s.phase).toBe('fim')
-    expect(s.flags.some(f => f.startsWith('jiaren:') || f.startsWith('meitian:'))).toBe(false)
+    expect(s.flags.some(f => ['jiaren:', 'meitian:', 'zhonglou:', 'bangmang:'].some(p => f.startsWith(p)))).toBe(false)
   })
 
   it('toda flag dos fios fica na memória da cidade e todo Line.if dos nós novos é flag dos fios', () => {

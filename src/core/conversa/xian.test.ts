@@ -12,9 +12,9 @@ import { rpg } from '../../content/rpg.ts'
 import { world } from '../../content/world.ts'
 import { xian } from '../../content/xian.ts'
 import { xianMapa } from '../../content/xian-mapa.ts'
-import { newGame } from '../game.ts'
+import { capituloAtual, newGame } from '../game.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
-import { substituiCena } from './gatilho.ts'
+import { moradorParaConversaLivre, substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, aplicarMemoria, memoriaVazia, registroVazio, unidadeAtual } from './motor.ts'
 import { REGRAS_VERSAO, sistemaEstavel } from './prompt.ts'
@@ -25,6 +25,9 @@ const ITENS = curriculoDe('zh')!.itens
 const IDS = new Set(ITENS.map(i => i.id))
 const F = FICHAS_XIAN
 const NOVOS = ['xiaoyun', 'laobai', 'yangayi'] as const
+// #519: Lǎo Zhōu e Hé Jiě têm capítulos do fio `meitian` (gatilho diferente dos 4 primeiros).
+const NOVOS_519 = ['laozhou', 'hejie'] as const
+const TODOS_NOVOS = [...NOVOS, ...NOVOS_519] as const
 const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: '好！', rom: 'Hǎo!', pt: 'Tá bom!' }], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', ...over })
 const ped = (turno: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({ turno, cidade: 'xian', npc: 'laobai', entrada, nivel: 'A1', hora: 9, tJogo: Date.UTC(2026, 11, 7, 9), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [], ...over })
 const semApi: Modelo = async () => null
@@ -35,8 +38,8 @@ const HANZI = /[一-鿿]/u
 const TOM = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/u
 
 describe("Xi'an: fichas canônicas", () => {
-  it('exatamente 4 moradores que já existem na cidade, com corpo do elenco', () => {
-    expect(Object.keys(FICHAS.xian).sort()).toEqual(['laobai', 'laoma', 'xiaoyun', 'yangayi'])
+  it('exatamente 6 moradores que já existem na cidade, com corpo do elenco', () => {
+    expect(Object.keys(FICHAS.xian).sort()).toEqual(['hejie', 'laobai', 'laoma', 'laozhou', 'xiaoyun', 'yangayi'])
     expect(FICHAS.xian).toBe(F)
     const npcs = world.cities.xian!.content.npcs
     for (const id of Object.keys(F)) {
@@ -54,11 +57,12 @@ describe("Xi'an: fichas canônicas", () => {
     expect(LAO_MA.objetos.map(o => o.orig)).toEqual(['泡馍', '碗', '辣子'])
     expect(UNIDADES_ZH[0]).toMatchObject({ id: 'zh-a1-01', nivel: 'A1', ordem: 1, npc: 'laoma', titulo: 'Uma tigela, por favor', alvos: ['zh.can.cumprimentar', 'zh.can.pedir-comida'] })
   })
-  it('cadências: 2 perguntadores (Lǎo Mǎ e Xiǎo Yún), 1 lacônico (Lǎo Bái), 1 contador (Yáng Āyí)', () => {
+  it('cadências: 2 perguntadores (Lǎo Mǎ e Xiǎo Yún), 2 lacônicos (Lǎo Bái e Hé Jiě), 2 contadores (Yáng Āyí e Lǎo Zhōu)', () => {
     const cad: Record<string, number> = {}
     for (const f of Object.values(F)) cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
-    expect(cad).toEqual({ perguntador: 2, lacônico: 1, contador: 1 })
+    expect(cad).toEqual({ perguntador: 2, lacônico: 2, contador: 2 })
     expect(NOVOS.map(id => F[id].cadencia)).toEqual(['perguntador', 'lacônico', 'contador'])
+    expect(NOVOS_519.map(id => F[id].cadencia)).toEqual(['contador', 'lacônico'])
   })
   it('encontros simétricos só entre os 3 novos; Lǎo Mǎ sem encontros', () => {
     for (const id of NOVOS) for (const e of F[id].encontros) {
@@ -66,7 +70,17 @@ describe("Xi'an: fichas canônicas", () => {
       expect(F[e.com].encontros, `${e.com} ↔ ${id}`).toContainEqual({ com: id, hora: e.hora })
     }
     const pares = new Set(Object.values(F).flatMap(f => f.encontros.map(e => [f.id, e.com].sort().join('-'))))
-    expect([...pares].sort()).toEqual(['laobai-xiaoyun', 'laobai-yangayi', 'xiaoyun-yangayi'])
+    expect([...pares].sort()).toEqual(['hejie-laozhou', 'laobai-xiaoyun', 'laobai-yangayi', 'xiaoyun-yangayi'])
+  })
+  it('#519: encontros simétricos só entre Lǎo Zhōu e Hé Jiě (11h, farmácia antes do almoço); os 4 anteriores intactos', () => {
+    expect(F.laozhou.encontros).toEqual([{ com: 'hejie', hora: 11 }])
+    expect(F.hejie.encontros).toEqual([{ com: 'laozhou', hora: 11 }])
+    for (const id of NOVOS_519) for (const e of F[id].encontros) {
+      expect(NOVOS_519 as readonly string[], `${id} → ${e.com}`).toContain(e.com)
+      expect(F[e.com].encontros, `${e.com} ↔ ${id}`).toContainEqual({ com: id, hora: e.hora })
+    }
+    // nenhum dos 4 primeiros ganhou encontro com os novos (fichas intocadas)
+    for (const id of ['laoma', ...NOVOS]) expect(F[id].encontros.every(e => !NOVOS_519.includes(e.com as typeof NOVOS_519[number])), id).toBe(true)
   })
   it('cânone: neta do Lǎo Mǎ, irmãos Lǎo Bái (弟弟) e Yáng Āyí (姐姐), boi/carneiro, 二十块, 扫码, 清真寺', () => {
     const txt = (id: string) => JSON.stringify(F[id])
@@ -88,8 +102,35 @@ describe("Xi'an: fichas canônicas", () => {
     expect(txt('yangayi')).toMatch(/你做什么工作/)
     expect(txt('yangayi')).toMatch(/你喜欢什么/)
   })
+  it('#519 cânone: Lǎo Zhōu sem celular, a hora, 1380, 晨钟暮鼓, 六点打鼓, 七点起床, o frio e a farmácia da Hé Jiě', () => {
+    const txt = (id: string) => JSON.stringify(F[id])
+    expect(txt('laozhou')).toMatch(/我没有手机/)
+    expect(txt('laozhou')).toMatch(/现在几点/)
+    expect(txt('laozhou')).toMatch(/1380/)
+    expect(txt('laozhou')).toMatch(/晨钟暮鼓/)
+    expect(txt('laozhou')).toMatch(/六点打鼓/)
+    expect(txt('laozhou')).toMatch(/我七点起床，每天/)
+    expect(txt('laozhou')).toMatch(/鼓楼下面风很大/)
+    expect(txt('laozhou')).toMatch(/多喝热茶/)
+    expect(txt('laozhou')).toMatch(/大皮院有药店，何姐的店/)
+    expect(txt('laozhou')).toMatch(/老马/)
+    expect(txt('laozhou')).toMatch(/阿强/)
+  })
+  it('#519 cânone: Hé Jiě há 20 anos na 药店 do 大皮院, 你怎么了/哪儿不舒服, 一天三次, 二十块, 少吃肉多喝热水, a mesquita Ming', () => {
+    const txt = (id: string) => JSON.stringify(F[id])
+    expect(txt('hejie')).toMatch(/这家药店我开了二十年了/)
+    expect(txt('hejie')).toMatch(/大皮院清真寺/)
+    expect(txt('hejie')).toMatch(/你怎么了/)
+    expect(txt('hejie')).toMatch(/哪儿不舒服/)
+    expect(txt('hejie')).toMatch(/一天三次/)
+    expect(txt('hejie')).toMatch(/一共二十块/)
+    expect(txt('hejie')).toMatch(/少吃肉，多喝热水/)
+    expect(txt('hejie')).toMatch(/老周/)
+    expect(txt('hejie')).toMatch(/阿强/)
+    expect(txt('hejie')).toMatch(/刘师傅/)
+  })
   it('campos completos; 7 campos de local e objetos com hanzi + pinyin com tom + português', () => {
-    for (const id of NOVOS) {
+    for (const id of TODOS_NOVOS) {
       const f = F[id]
       for (const k of ['quem', 'personalidade', 'jeitoDeFalar', 'humor', 'motivo'] as const) expect(f[k], `${id}.${k}`).toBeTruthy()
       for (const k of ['gostos', 'opinioes', 'relacoes', 'fatos', 'improvisavel', 'desconhece', 'curiosidades'] as const) expect(f[k].length, `${id}.${k}`).toBeGreaterThan(0)
@@ -108,11 +149,11 @@ describe("Xi'an: fichas canônicas", () => {
       }
     }
   })
-  it('oferece: só o Lǎo Mǎ vende paomo por 300; os 3 novos nunca vendem e rpg.ts não ganhou itens', () => {
+  it('oferece: só o Lǎo Mǎ vende paomo por 300; os 5 novos nunca vendem e rpg.ts não ganhou itens', () => {
     const ofertas = Object.values(F).flatMap(f => (f.oferece ?? []).map(o => [f.id, o.item, o.preco]))
     expect(ofertas).toEqual([['laoma', 'paomo', 300]])
-    for (const id of NOVOS) expect(F[id].oferece, id).toBeUndefined()
-    for (const x of ['roujiamo', 'liangpi', 'piying']) expect(rpg.items.some(i => i.id === x), x).toBe(false)
+    for (const id of TODOS_NOVOS) expect(F[id].oferece, id).toBeUndefined()
+    for (const x of ['roujiamo', 'liangpi', 'piying', 'yaodian', 'ganmaoyao', 'recha']) expect(rpg.items.some(i => i.id === x), x).toBe(false)
   })
   it('o arquivo de fichas é só dado (pureza de src/content)', () => {
     expect(validateContentPurity('conversa/xian.ts', readFileSync(join(process.cwd(), 'src/content/conversa/xian.ts'), 'utf8'))).toEqual([])
@@ -123,17 +164,17 @@ describe("Xi'an: percurso zh", () => {
   it('zh-a1-01 na frente; novas unidades A1 com ordem crescente, 2 por morador novo, ids e fontes que existem', () => {
     const us = PERCURSO_ZH.unidades
     expect(us[0].id).toBe('zh-a1-01')
-    expect(us.map(u => u.ordem)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(us.map(u => u.ordem)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
     expect(us.every(u => u.nivel === 'A1' && u.lang === 'zh')).toBe(true)
-    expect(us.slice(1).map(u => u.npc).sort()).toEqual(['laobai', 'laobai', 'xiaoyun', 'xiaoyun', 'yangayi', 'yangayi'])
+    expect(us.slice(1).map(u => u.npc).sort()).toEqual(['hejie', 'hejie', 'laobai', 'laobai', 'laozhou', 'laozhou', 'xiaoyun', 'xiaoyun', 'yangayi', 'yangayi'])
     expect(new Set(us.map(u => u.id)).size).toBe(us.length)
     const citados = [...us.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(F).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
     expect(citados.filter(id => !IDS.has(id))).toEqual([])
     const fontes = new Set(curriculoDe('zh')!.fontes.map(x => x.id))
     for (const u of us) for (const x of u.fontes) expect(fontes.has(x.fonte), `${u.id}: ${x.fonte}`).toBe(true)
   })
-  it('todo objeto à vista dos 3 novos tem item zh.lex com a forma em hanzi', () => {
-    for (const id of NOVOS) for (const o of F[id].objetos) {
+  it('todo objeto à vista dos 5 novos tem item zh.lex com a forma em hanzi', () => {
+    for (const id of TODOS_NOVOS) for (const o of F[id].objetos) {
       const it = ITENS.find(i => i.id === `zh.lex.${o.orig}`)
       expect(it?.formas, `${id}: ${o.orig}`).toEqual([o.orig])
       expect(it?.fontes[0].fonte).toBe('jogo-xian')
@@ -143,7 +184,7 @@ describe("Xi'an: percurso zh", () => {
 
 describe("Xi'an: prompt estável em mandarim", () => {
   it(`versão ${REGRAS_VERSAO}; cada ficha estável, longa, mandarim, sem japonês, árabe, ienes nem dado dinâmico`, () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.9')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.10')
     for (const f of Object.values(F)) {
       const s = sistemaEstavel(f)
       expect(sistemaEstavel(f)).toBe(s)
@@ -155,7 +196,7 @@ describe("Xi'an: prompt estável em mandarim", () => {
       expect(s, f.id).not.toMatch(/[؀-ۿ]|árabe|ienes|Hora agora|visitas:/u)
     }
     expect(sistemaEstavel(F.laoma)).toContain('300 moedas do jogo')
-    for (const id of NOVOS) expect(sistemaEstavel(F[id]), id).not.toContain('Vende:')
+    for (const id of TODOS_NOVOS) expect(sistemaEstavel(F[id]), id).not.toContain('Vende:')
   })
   it('Kyoto e Freiburg não mudam (japonês segue no padrão, alemão segue com as dicas dele)', () => {
     const k = sistemaEstavel(FICHAS_KYOTO.haruto)
@@ -175,12 +216,20 @@ describe("Xi'an: casar o que o jogador escreveu (hanzi e pinyin)", () => {
       ['liangpi', 'zh.lex.凉皮'], ['liáng pí', 'zh.lex.凉皮'], ['niu rou', 'zh.lex.牛肉'], ['不要辣子', 'zh.lex.辣子'], ['la zi', 'zh.lex.辣子'],
       ['鼓楼在哪儿', 'zh.lex.鼓楼'], ['gulou zai nar', 'zh.lex.鼓楼'], ['gu lou', 'zh.lex.鼓楼'], ['shouji', 'zh.lex.手机'], ['er wei ma', 'zh.lex.二维码'],
       ['di tu', 'zh.lex.地图'], ['dìtú', 'zh.lex.地图'], ['piying', 'zh.lex.皮影'], ['niupi', 'zh.lex.牛皮'], ['ke dao', 'zh.lex.刻刀'], ['qingzhensi', 'zh.lex.清真寺'],
+      // #519: objetos do Lǎo Zhōu e da Hé Jiě
+      ['大鼓在哪儿', 'zh.lex.大鼓'], ['da gu', 'zh.lex.大鼓'], ['dàgǔ', 'zh.lex.大鼓'], ['re cha', 'zh.lex.热茶'], ['多喝热茶', 'zh.lex.热茶'],
+      ['weijin', 'zh.lex.围巾'], ['wéi jīn', 'zh.lex.围巾'], ['zhonglou', 'zh.lex.钟楼'], ['zhōng lóu', 'zh.lex.钟楼'],
+      ['yaodian', 'zh.lex.药店'], ['yào diàn', 'zh.lex.药店'], ['reshui', 'zh.lex.热水'], ['re shui', 'zh.lex.热水'],
+      ['ganmaoyao', 'zh.lex.感冒药'], ['gǎn mào yào', 'zh.lex.感冒药'], ['tiwenji', 'zh.lex.体温计'], ['tǐ wēn jì', 'zh.lex.体温计'],
     ]
     for (const [txt, id] of casos) expect(acharItens('zh', ITENS, txt), txt).toContain(id)
     expect(acharItens('zh', ITENS, '肉夹馍多少钱？')).toEqual(expect.arrayContaining(['zh.lex.肉夹馍', 'zh.can.perguntar-preco', 'zh.can.comer-comida-de-xian']))
   })
   it('português não casa léxico chinês (sem falso positivo por pedaço de palavra)', () => {
-    for (const txt of ['o mapa do Brasil é grande', 'a torre fica longe', 'eu gosto de gulodices', 'ditudo bem', 'quero pimenta e carne de boi', 'o celular quebrou']) {
+    for (const txt of ['o mapa do Brasil é grande', 'a torre fica longe', 'eu gosto de gulodices', 'ditudo bem', 'quero pimenta e carne de boi', 'o celular quebrou',
+      // #519: os nomes em português dos objetos novos não casam o léxico chinês
+      'o tambor grande fica na praça', 'quero um chá quente', 'o cachecol é de lã', 'a torre do sino é antiga',
+      'a farmácia fecha às seis', 'beba água quente', 'o remédio para resfriado acabou', 'o termômetro quebrou']) {
       expect(acharItens('zh', ITENS, txt).filter(id => id.startsWith('zh.lex.')), txt).toEqual([])
     }
   })
@@ -195,7 +244,7 @@ describe("Xi'an: modo local (sem API) em hanzi e pinyin", () => {
     }
   })
   it('obrigado, despedida e não entendi em hanzi e pinyin', () => {
-    for (const id of NOVOS) {
+    for (const id of TODOS_NOVOS) {
       for (const t of ['谢谢', 'xiexie', 'xiè xie']) expect(local(id, t).fala[0], `${id}: ${t}`).toEqual(F[id].local.obrigado[0])
       for (const t of ['再见', 'zaijian', 'zài jiàn']) {
         const r = local(id, t)
@@ -206,14 +255,14 @@ describe("Xi'an: modo local (sem API) em hanzi e pinyin", () => {
     }
   })
   it('guarda o nome: 我叫… e wo jiao … (com e sem tom)', () => {
-    for (const id of NOVOS) for (const t of ['我叫卡伊奥', 'wo jiao Caio', 'Wǒ jiào Caio']) {
+    for (const id of TODOS_NOVOS) for (const t of ['我叫卡伊奥', 'wo jiao Caio', 'Wǒ jiào Caio']) {
       const r = local(id, t)
       expect(r.sentido, `${id}: ${t}`).toBe('disse o nome')
       expect(r.lembrar[0].texto).toMatch(/o jogador se chama (卡伊奥|Caio)$/)
     }
   })
-  it('cada objeto das 3 fichas: perguntado em hanzi, em pinyin ou em português, ensina o objeto certo em qualquer turno', () => {
-    for (const id of NOVOS) for (const o of F[id].objetos) for (const turno of [0, 1, 2, 3]) {
+  it('cada objeto das 5 fichas: perguntado em hanzi, em pinyin ou em português, ensina o objeto certo em qualquer turno', () => {
+    for (const id of TODOS_NOVOS) for (const o of F[id].objetos) for (const turno of [0, 1, 2, 3]) {
       for (const t of [`${o.orig}是什么？`, `${o.rom} shi shenme?`, `o que é ${o.pt}?`]) {
         const r = local(id, t, turno)
         expect(r.assunto, `${id}: ${t}`).toBe(o.pt)
@@ -237,12 +286,17 @@ describe("Xi'an: modo local (sem API) em hanzi e pinyin", () => {
     // Pedido sem citar objeto (citar 泡馍 ensina o objeto: comportamento do modo local de antes, preservado).
     expect(local('laoma', '我要这个').acao).toBe('oferecer_item')
     expect(local('laoma', '我要这个').item).toBe('paomo')
-    for (const id of NOVOS) for (const t of ['我要肉夹馍', '我要一个皮影', 'wo yao liangpi']) expect(local(id, t).acao, `${id}: ${t}`).not.toBe('oferecer_item')
+    for (const id of TODOS_NOVOS) for (const t of ['我要肉夹馍', '我要一个皮影', 'wo yao liangpi']) expect(local(id, t).acao, `${id}: ${t}`).not.toBe('oferecer_item')
+    // #519: nem o remédio nem o chá viram venda pelo motor (não existem em rpg.ts)
+    for (const t of ['我要药', '我要感冒药', 'wo yao yao', '我要热茶']) {
+      expect(local('hejie', t).acao, `hejie: ${t}`).not.toBe('oferecer_item')
+      expect(local('laozhou', t).acao, `laozhou: ${t}`).not.toBe('oferecer_item')
+    }
   })
 })
 
 describe("Xi'an: turno completo (motor + memória + evidência)", () => {
-  it('abrir sem API: a saudação vem em mandarim, de cada um dos 4', async () => {
+  it('abrir sem API: a saudação vem em mandarim, de cada um dos 6', async () => {
     for (const id of Object.keys(F)) {
       const r = await processarTurno(partidaVazia(), ped(`t-xa-abr-${id}`, '', { npc: id }), deps())
       expect(F[id].local.saudacao, id).toContainEqual(r.resposta.fala[0])
@@ -267,7 +321,7 @@ describe("Xi'an: turno completo (motor + memória + evidência)", () => {
     await processarTurno(p, ped('t-xa-xy-01', '我叫卡伊奥', { npc: 'xiaoyun' }), deps())
     expect(JSON.stringify(relacao(p, 'xian', 'xiaoyun').lembrancas)).toContain('o jogador se chama 卡伊奥')
   })
-  it('venda: só o Lǎo Mǎ vende paomo (300); os 3 novos recusam mesmo se o modelo propuser', async () => {
+  it('venda: só o Lǎo Mǎ vende paomo (300); os 5 novos recusam mesmo se o modelo propuser', async () => {
     const vende: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item: 'paomo' }), m: metricaApi })
     // 来一个… e o pinyin "wo yao" provam zh.can.pedir-comida (o hanzi 我要… sozinho tem 2 caracteres, abaixo do piso de forma com …).
     for (const [i, t] of ['来一个泡馍', 'wo yao yi wan paomo'].entries()) {
@@ -276,7 +330,7 @@ describe("Xi'an: turno completo (motor + memória + evidência)", () => {
     }
     const pobre = await processarTurno(partidaVazia(), ped('t-xa-lm-09', '来一个泡馍', { npc: 'laoma', dinheiro: 100 }), deps(vende))
     expect(pobre.venda).toBeNull()
-    for (const id of NOVOS) for (const item of ['paomo', 'roujiamo', 'piying']) {
+    for (const id of TODOS_NOVOS) for (const item of ['paomo', 'roujiamo', 'piying']) {
       const prop: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item }), m: metricaApi })
       const x = await processarTurno(partidaVazia(), ped(`t-xa-nv-${id}-${item}`, '我要一个肉夹馍', { npc: id }), deps(prop))
       expect(x.venda, `${id}/${item}`).toBeNull()
@@ -308,9 +362,70 @@ describe("Xi'an: turno completo (motor + memória + evidência)", () => {
     expect(ctx(18).some(l => l.texto === 'o jogador não come carne')).toBe(false)
     expect(ctx(20).some(l => l.tipo === 'ouviu' && l.texto === 'o jogador não come carne')).toBe(true)
   })
-  it('gatilho: os 4 moradores de Xi\'an são de nó único e a conversa livre substitui a cena', () => {
+  it('#519 boatos: o que o jogador contou ao Lǎo Zhōu chega à Hé Jiě depois das 11h (e vice-versa); o privado não; os 4 anteriores não ouvem', () => {
+    const p = partidaVazia()
+    const m = relacao(p, 'xian', 'laozhou')
+    const dez = Date.UTC(2026, 11, 7, 10)
+    aplicarMemoria(m, resp({ lembrar: [{ tipo: 'contou', texto: 'o jogador é estudante', importancia: 3, privada: false, quem: '', corrige: '' }, { tipo: 'contou', texto: 'o jogador está com saudade de casa', importancia: 3, privada: true, quem: '', corrige: '' }] }), { t: 1, tJogo: dez })
+    const ouviu = (npc: string, hora: number, tJogo: number) => montarContexto(p, F[npc], ped(`t-519-${npc}-${hora}`, '你好', { npc, hora, tJogo }), deps()).lembrancas
+    // Antes das 11h a Hé Jiě ainda não sabe.
+    expect(ouviu('hejie', 10.5, dez + 1_800_000).some(l => l.tipo === 'ouviu')).toBe(false)
+    const as12 = dez + 2 * 3_600_000
+    expect(ouviu('hejie', 12, as12).some(l => l.tipo === 'ouviu' && l.texto === 'o jogador é estudante')).toBe(true)
+    expect(ouviu('hejie', 12, as12).some(l => l.texto.includes('saudade'))).toBe(false)
+    // Os 4 primeiros não se encontram com os novos: não ouvem.
+    for (const id of ['laoma', ...NOVOS]) expect(ouviu(id, 12, as12).some(l => l.tipo === 'ouviu'), id).toBe(false)
+    // Direção reversa: o que o jogador contou à Hé Jiě chega ao Lǎo Zhōu depois das 11h.
+    const m2 = relacao(p, 'xian', 'hejie')
+    aplicarMemoria(m2, resp({ lembrar: [{ tipo: 'contou', texto: 'o jogador toma remédio', importancia: 3, privada: false, quem: '', corrige: '' }] }), { t: 2, tJogo: dez })
+    expect(ouviu('laozhou', 12, as12).some(l => l.tipo === 'ouviu' && l.texto === 'o jogador toma remédio')).toBe(true)
+    expect(ouviu('laozhou', 10.5, dez + 1_800_000).some(l => l.tipo === 'ouviu' && l.texto === 'o jogador toma remédio')).toBe(false)
+  })
+  it('#519 gatilho: os 4 primeiros são de nó único (substituiCena true); Lǎo Zhōu e Hé Jiě têm capítulos (false)', () => {
     const g = newGame(xian, xianMapa, 'A1', { now: 1000 }, rpg)
-    for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(true)
+    for (const id of ['laoma', ...NOVOS]) expect(substituiCena(g, id), id).toBe(true)
+    for (const id of NOVOS_519) expect(substituiCena(g, id), id).toBe(false)
+  })
+  it('#519 moradorParaConversaLivre: a conversa livre não engole a cena base nem o capítulo do fio meitian (Lǎo Zhōu)', () => {
+    const g = newGame(xian, xianMapa, 'A1', { now: 1000 }, rpg)
+    const n = xian.npcs.find(x => x.id === 'laozhou')!
+    const temFicha = (id: string) => Boolean(F[id])
+    g.state.player = { x: n.at.x + 1, z: n.at.z }
+    // cena base (laozhou_gulou) pendente: a conversa livre não abre
+    expect(capituloAtual(g.state, n)?.node).toBe('laozhou_gulou')
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // cena base feita, capítulo do fio ainda não destravou: abre
+    g.state.flags.push('laozhou:gulou')
+    expect(capituloAtual(g.state, n)).toBeNull()
+    expect(moradorParaConversaLivre(g, temFicha)).toBe('laozhou')
+    // capítulo do fio meitian pendente (laozhou_meitian): não engole
+    g.state.flags.push('meitian:aqiang')
+    expect(capituloAtual(g.state, n)?.node).toBe('laozhou_meitian')
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // capítulo concluído: abre de novo
+    g.state.flags.push('meitian:laozhou')
+    expect(moradorParaConversaLivre(g, temFicha)).toBe('laozhou')
+    // acabou de fechar: não reabre até se afastar
+    g.state.closedNear = 'laozhou'
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+  })
+  it('#519 moradorParaConversaLivre: o mesmo vale para a Hé Jiě (hejie_yaodian e hejie_meitian)', () => {
+    const g = newGame(xian, xianMapa, 'A1', { now: 1000 }, rpg)
+    const n = xian.npcs.find(x => x.id === 'hejie')!
+    const temFicha = (id: string) => Boolean(F[id])
+    g.state.player = { x: n.at.x + 1, z: n.at.z }
+    expect(capituloAtual(g.state, n)?.node).toBe('hejie_yaodian')
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    g.state.flags.push('hejie:yaodian')
+    expect(capituloAtual(g.state, n)).toBeNull()
+    expect(moradorParaConversaLivre(g, temFicha)).toBe('hejie')
+    g.state.flags.push('meitian:laozhou')
+    expect(capituloAtual(g.state, n)?.node).toBe('hejie_meitian')
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    g.state.flags.push('meitian:hejie')
+    expect(moradorParaConversaLivre(g, temFicha)).toBe('hejie')
+    g.state.closedNear = 'hejie'
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
   })
 })
 
@@ -337,6 +452,19 @@ describe("Xi'an: percurso avançável em hanzi e pinyin (#469)", () => {
     'zh.can.localizar-coisas': ['清真寺在旁边', 'qingzhensi zai pangbian'],
     'zh.lex.清真寺': ['清真寺', 'qingzhensi'],
     'zh.lex.牛皮': ['牛皮', 'niupi'],
+    // #519: alvos das unidades do Lǎo Zhōu e da Hé Jiě
+    'zh.can.dizer-as-horas': ['现在几点', 'xianzai ji dian'],
+    'zh.can.contar-a-rotina': ['我七点起床，每天', 'wo qi dian qichuang meitian'],
+    'zh.lex.大鼓': ['大鼓', 'da gu'],
+    'zh.can.falar-do-tempo': ['今天很冷', 'jintian hen leng'],
+    'zh.lex.热茶': ['热茶', 're cha'],
+    'zh.lex.围巾': ['围巾', 'weijin'],
+    'zh.can.explicar-sintomas': ['我头疼', 'wo tou teng'],
+    'zh.lex.药店': ['药店', 'yaodian'],
+    'zh.lex.体温计': ['体温计', 'tiwenji'],
+    'zh.can.comprar-remedio': ['一天三次', 'yi tian san ci'],
+    'zh.lex.热水': ['热水', 'reshui'],
+    'zh.lex.感冒药': ['感冒药', 'ganmaoyao'],
   }
   const alimenta = (reg: ReturnType<typeof registroVazio>, frases: string[], npc: string) => {
     for (const f of frases) for (const id of acharItens('zh', ITENS, f))
@@ -369,6 +497,10 @@ describe("Xi'an: percurso avançável em hanzi e pinyin (#469)", () => {
       'zh-a1-05': ['不要辣的', '打包', '辣子'],
       'zh-a1-06': ['我是医生', '我喜欢皮影', '皮影'],
       'zh-a1-07': ['清真寺在旁边', '牛皮', '清真寺'],
+      'zh-a1-08': ['现在几点', '我七点起床，每天', '大鼓'],
+      'zh-a1-09': ['今天很冷', '热茶', '围巾'],
+      'zh-a1-10': ['我头疼', '药店', '体温计'],
+      'zh-a1-11': ['一天三次', '热水', '感冒药'],
     }
     expect(unidadeAtual(PERCURSO_ZH, reg, 'A1')?.id).toBe('zh-a1-01')
     for (const u of UNIDADES_ZH) {
@@ -387,6 +519,10 @@ describe("Xi'an: percurso avançável em hanzi e pinyin (#469)", () => {
       'zh-a1-05': ['bu yao la de', 'dabao', 'lazi'],
       'zh-a1-06': ['wo shi yisheng', 'wo xihuan piying', 'piying'],
       'zh-a1-07': ['qingzhensi zai pangbian', 'niupi', 'qingzhensi'],
+      'zh-a1-08': ['xianzai ji dian', 'wo qi dian qichuang meitian', 'da gu'],
+      'zh-a1-09': ['jintian hen leng', 're cha', 'weijin'],
+      'zh-a1-10': ['wo tou teng', 'yaodian', 'tiwenji'],
+      'zh-a1-11': ['yi tian san ci', 'reshui', 'ganmaoyao'],
     }
     for (const u of UNIDADES_ZH) {
       expect(unidadeAtual(PERCURSO_ZH, reg, 'A1')?.id, `foco antes de ${u.id}`).toBe(u.id)

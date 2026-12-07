@@ -3,10 +3,12 @@
 import { HENRI } from './strasbourg-henri.ts'
 import { comOpcoesExtras, EXTRAS_STRASBOURG } from './opcoes-extras.ts'
 import { PROVA_HENRI } from './provas-elo.ts'
-import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } from '../core/types.ts'
+import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue, NpcDef } from '../core/types.ts'
+import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
 import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
 import { APRENDIZ, ECOS_APRENDIZ, FIOS_APRENDIZ, VOLTAM } from './strasbourg-aprendiz.ts'
+import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
 import { FIOS_ROUX, ROUX_CAPS } from './strasbourg-roux.ts'
 import { ECOS_ROUX_THEO, ESCOLHAS_THEO_POS_BIS, THEO_CAPS } from './strasbourg-theo.ts'
 import { FIOS_HENRI, HENRI_CAPS, ecosHenri } from './strasbourg-henri-caps.ts'
@@ -18,6 +20,10 @@ import { ECOS_FENETRES, ENTRADA_THEO_FENETRES, FENETRES, FIO_FENETRES, SPOT_FENE
 import { ECOS_HORLOGE, ENTRADA_THEO_HORLOGE, FIO_HORLOGE, HORLOGE, SPOT_HORLOGE, VOLTAM_HORLOGE } from './strasbourg-horloge.ts'
 import { CURRICULO_MATHIS, ECOS_MATHIS, WINSTUB } from './strasbourg-winstub.ts'
 import { ECOS_FOURNEE, FIO_FOURNEE, FOURNEE, VOLTAM_FOURNEE } from './strasbourg-fournee.ts'
+import { CURRICULO_ODILE, ODILE } from './strasbourg-odile.ts'
+import { CURRICULO_COLETTE, COLETTE } from './strasbourg-colette.ts'
+import { CURRICULO_ETIENNE, ETIENNE } from './strasbourg-etienne.ts'
+import { CURRICULO_MARGUERITE, ECOS_MARGUERITE, MARGUERITE } from './strasbourg-marguerite.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -107,7 +113,12 @@ const A1: Dialog = {
   roux_pago: {
     curriculo: ['fr.can.preco'],
     lines: [{ who: 'roux', de: 'Un euro vingt, merci !', pt: 'Um euro e vinte, obrigada!' }],
-    choices: [{ de: 'Merci, au revoir !', pt: 'Obrigado, tchau!', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
+    choices: [{
+      de: 'Merci, au revoir !', pt: 'Obrigado, tchau!', ok: true, cost: 120,
+      reward: { item: 'croissant', xp: 10 },
+      consequences: { npcId: 'roux', completeStorylet: 'roux-encontro', affinityDelta: 1 },
+      effect: 'fim',
+    }],
   },
   theo_estreia: {
     curriculo: ['fr.can.musica', 'fr.can.preferencias', 'fr.can.apresentar-se'],
@@ -124,6 +135,7 @@ const A1: Dialog = {
         ok: true,
         producoes: ['Joue une valse douce.', 'Je préfère une mélodie tranquille.'],
         set: ['theo:estilo-valsa'],
+        consequences: { unsetFlags: ['theo:estilo-alegre'] },
         next: 'theo_estreia_som',
       },
       {
@@ -132,6 +144,7 @@ const A1: Dialog = {
         ok: true,
         producoes: ['Je veux un air entraînant.', 'Joue quelque chose de vif.'],
         set: ['theo:estilo-alegre'],
+        consequences: { unsetFlags: ['theo:estilo-valsa'] },
         next: 'theo_estreia_som',
       },
       {
@@ -165,6 +178,10 @@ const A1: Dialog = {
         ok: true,
         producoes: ['C’est super, merci beaucoup.', 'J’adore ta mélodie.'],
         set: ['theo', 'theo:ouviu'],
+        consequences: {
+          npcId: 'theo', completeStorylet: 'theo-encontro', affinityDelta: 1,
+          clues: ['pista:freiburg-musica-alsacia'],
+        },
         rewardOnce: 'theo:estreia-recompensada',
         reward: { xp: 10, collect: 'cancao-alsacia', friend: 'Théo', stat: { cultura: 1 } },
         effect: 'fechar',
@@ -194,6 +211,7 @@ const A1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Encore la valse douce, merci.', 'Rejoue la mélodie tranquille.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -203,6 +221,7 @@ const A1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Change pour un air vif.', 'Je veux une surprise rythmée.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -212,6 +231,7 @@ const A1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Encore l’air vif, merci.', 'Rejoue la chanson rythmée.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -221,6 +241,7 @@ const A1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Change pour une mélodie douce.', 'Je veux une surprise tranquille.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -330,7 +351,12 @@ const A2: Dialog = {
   roux_pago: {
     curriculo: ['fr.can.preco'],
     lines: [{ who: 'roux', de: 'Voilà. Ça fait un euro vingt.', pt: 'Aqui está. Dá um euro e vinte.' }],
-    choices: [{ de: 'Merci, bonne journée !', pt: 'Obrigado, bom dia!', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
+    choices: [{
+      de: 'Merci, bonne journée !', pt: 'Obrigado, bom dia!', ok: true, cost: 120,
+      reward: { item: 'croissant', xp: 10 },
+      consequences: { npcId: 'roux', completeStorylet: 'roux-encontro', affinityDelta: 1 },
+      effect: 'fim',
+    }],
   },
   theo_estreia: {
     curriculo: ['fr.can.musica', 'fr.can.preferencias', 'fr.can.apresentar-se'],
@@ -347,6 +373,7 @@ const A2: Dialog = {
         ok: true,
         producoes: ['Une mélodie douce pour le quai.', 'Je voudrais une valse tranquille.'],
         set: ['theo:estilo-valsa'],
+        consequences: { unsetFlags: ['theo:estilo-alegre'] },
         next: 'theo_estreia_som',
       },
       {
@@ -355,6 +382,7 @@ const A2: Dialog = {
         ok: true,
         producoes: ['Je voudrais une chanson entraînante.', 'Joue une musique vive.'],
         set: ['theo:estilo-alegre'],
+        consequences: { unsetFlags: ['theo:estilo-valsa'] },
         next: 'theo_estreia_som',
       },
       {
@@ -388,6 +416,10 @@ const A2: Dialog = {
         ok: true,
         producoes: ['C’est magnifique, à tout à l’heure.', 'Merci pour cette chanson.'],
         set: ['theo', 'theo:ouviu'],
+        consequences: {
+          npcId: 'theo', completeStorylet: 'theo-encontro', affinityDelta: 1,
+          clues: ['pista:freiburg-musica-alsacia'],
+        },
         rewardOnce: 'theo:estreia-recompensada',
         reward: { xp: 10, collect: 'cancao-alsacia', friend: 'Théo', stat: { cultura: 1 } },
         effect: 'fechar',
@@ -417,6 +449,7 @@ const A2: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Je veux encore la valse douce.', 'Rejoue le même morceau tranquille.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -426,6 +459,7 @@ const A2: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Changeons de rythme cette fois.', 'Je veux découvrir la danse vive.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -435,6 +469,7 @@ const A2: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Je veux encore la chanson entraînante.', 'Rejoue le même rythme vif.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -444,6 +479,7 @@ const A2: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Changeons de rythme avec une mélodie douce.', 'Je veux découvrir la mélodie tranquille.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -553,7 +589,12 @@ const B1: Dialog = {
   roux_pago: {
     curriculo: ['fr.can.preco'],
     lines: [{ who: 'roux', de: 'Un euro vingt. Vous venez d’arriver ?', pt: 'Um euro e vinte. Acabou de chegar?' }],
-    choices: [{ de: 'Oui, j’arrive de Fribourg en train.', pt: 'Sim, cheguei de Freiburg de trem.', ok: true, cost: 120, reward: { item: 'croissant', xp: 10 }, effect: 'fim' }],
+    choices: [{
+      de: 'Oui, j’arrive de Fribourg en train.', pt: 'Sim, cheguei de Freiburg de trem.', ok: true, cost: 120,
+      reward: { item: 'croissant', xp: 10 },
+      consequences: { npcId: 'roux', completeStorylet: 'roux-encontro', affinityDelta: 1 },
+      effect: 'fim',
+    }],
   },
   theo_estreia: {
     curriculo: ['fr.can.musica', 'fr.can.preferencias', 'fr.can.apresentar-se'],
@@ -570,6 +611,7 @@ const B1: Dialog = {
         ok: true,
         producoes: ['Une mélodie paisible me plairait beaucoup.', 'Je choisis une valse douce.'],
         set: ['theo:estilo-valsa'],
+        consequences: { unsetFlags: ['theo:estilo-alegre'] },
         next: 'theo_estreia_som',
       },
       {
@@ -578,6 +620,7 @@ const B1: Dialog = {
         ok: true,
         producoes: ['J’aimerais un air rythmé.', 'Joue une danse alsacienne vive.'],
         set: ['theo:estilo-alegre'],
+        consequences: { unsetFlags: ['theo:estilo-valsa'] },
         next: 'theo_estreia_som',
       },
       {
@@ -611,6 +654,10 @@ const B1: Dialog = {
         ok: true,
         producoes: ['Bravo, ta musique est splendide.', 'J’ai vraiment aimé cette mélodie.'],
         set: ['theo', 'theo:ouviu'],
+        consequences: {
+          npcId: 'theo', completeStorylet: 'theo-encontro', affinityDelta: 1,
+          clues: ['pista:freiburg-musica-alsacia'],
+        },
         rewardOnce: 'theo:estreia-recompensada',
         reward: { xp: 10, collect: 'cancao-alsacia', friend: 'Théo', stat: { cultura: 1 } },
         effect: 'fechar',
@@ -640,6 +687,7 @@ const B1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Je reste fidèle à la valse douce.', 'Rejoue la même ambiance paisible.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -649,6 +697,7 @@ const B1: Dialog = {
         if: 'theo:estilo-valsa',
         producoes: ['Changeons d’atmosphère avec un air entraînant.', 'Fais-moi découvrir la danse alsacienne.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -658,6 +707,7 @@ const B1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Je reste fidèle à la danse entraînante.', 'Rejoue le même tempo dynamique.'],
         set: ['theo:bis-repetir', 'theo:bis-tocou-alegre'],
+        consequences: { unsetFlags: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -667,6 +717,7 @@ const B1: Dialog = {
         if: '!theo:estilo-valsa',
         producoes: ['Changeons d’atmosphère avec une mélodie apaisante.', 'Fais-moi entendre la valse douce.'],
         set: ['theo:bis-surpreender', 'theo:bis-tocou-valsa'],
+        consequences: { unsetFlags: ['theo:bis-repetir', 'theo:bis-tocou-alegre'] },
         next: 'theo_bis_tocar',
       },
       {
@@ -824,16 +875,41 @@ const comFioFournee = (n: Level, d: Dialog): Dialog => ({
   henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_FOURNEE[n].henri] },
 })
 
+/**
+ * Três moradores de bairro novos (issue #505): Odile (farmacêutica, rua leste), Colette (feirante, rua do chevet) e
+ * Étienne (estudante, descida do Quai de l’Ill). Todos `opcional`: conversam ao chegar perto, mas não roubam a seta nem
+ * a dica do enredo (Roux → Estojo → Gare). Só acrescenta os nós novos; não edita nenhuma linha antiga (a última linha
+ * da Roux continua sendo o eco do Mathis). As consequências vivem dentro dos próprios nós novos: cada um lembra uma
+ * flag existente de Strasbourg e uma flag dos outros dois (ciclo Odile → Colette → Étienne → Odile).
+ */
+const comMoradores7 = (n: Level, d: Dialog): Dialog => ({ ...d, ...ODILE[n], ...COLETTE[n], ...ETIENNE[n] })
+
+/**
+ * O 10º morador com corpo do elenco (issue #540): Marguerite, projecionista aposentada na rua do chevet.
+ * `opcional`: conversa ao chegar perto, mas não rouba a seta nem a dica do enredo (Roux → Estojo → Gare).
+ * Só acrescenta o nó novo e o eco do Théo no FIM de `theo_pos_bis`; não edita nenhuma linha antiga (a última
+ * linha da Roux continua sendo o eco do Mathis, `mathis:winstub`). A Marguerite lembra o bis do Théo
+ * (`theo:bis-repetir`/`theo:bis-surpreender`) e o encontro com o Étienne (`etienne:rencontre`); o Théo lembra
+ * o gosto dela pelo cinema (`marguerite:cinema`). Nunca reage a `mathis:winstub`.
+ */
+const comMorador10 = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...MARGUERITE[n],
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_MARGUERITE[n]] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
-export const strasbourg: CityContent = {
+const strasbourgBase: CityContent = {
   id: 'strasbourg',
   name: 'Strasbourg · Place de la Cathédrale',
   lang: 'fr',
-  challenges: [DESAFIO_ROUX, DESAFIO_THEO_BIS],
+  challenges: [DESAFIO_ROUX],
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
   npcs: [{
     id: 'roux', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.preferencias'], who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
+    role: 'Padeira (Boulangerie Roux)',
+    summary: 'Atende na praça da catedral com croissants quentinhos e conversas em francês.',
+    storyletIds: ['roux-encontro', 'roux-retorno'],
     // A dedicatória do bis do Théo (strasbourg-dedicace.ts) passa na frente do croissant: comprar encerra o dia
     // ("fim") e a visita nova só guarda as flags `theo:*` (resetCityVisit), por isso o fio usa `theo:roux:*`.
     capitulos: [
@@ -861,7 +937,11 @@ export const strasbourg: CityContent = {
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
-  { id: 'henri', curriculo: ['fr.can.cumprimentar', 'fr.can.levar-mensagem', 'fr.can.classificar-livro', 'fr.can.falar-do-trabalho'], who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true },
+  { id: 'henri', curriculo: ['fr.can.cumprimentar', 'fr.can.levar-mensagem', 'fr.can.classificar-livro', 'fr.can.falar-do-trabalho'], who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg',
+    role: 'Livreiro (Bouquiniste Henri)',
+    summary: 'Guarda livros raros em frente à Maison Kammerzell; recebe a carta do Joris e a encomenda de Herr Weber.',
+    storyletIds: ['henri-encontro', 'henri-retorno'],
+    capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true },
     // strasbourg-gravure.ts: com a baguete da Roux, a gravura passa na frente do recado e do ofício (fio paralelo)
     { node: 'henri_gravure', if: 'gravure:baguette', done: 'gravure:henri' },
     // strasbourg-fenetres.ts: com a placa da Maison Kammerzell lida, o cartão-postal (fio paralelo, não bloqueia o recado)
@@ -905,6 +985,15 @@ export const strasbourg: CityContent = {
     { node: 'bastien_touriste', if: ['bastien:frontiere', '!periodo:noite'], done: 'bastien:guide', outroDia: true },
     { node: 'bastien_dia', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:dia', diario: true },
   ] },
+  // Moradores de bairro (#505): três corpos distintos do acervo, todos `opcional` (conversam ao chegar perto, mas a
+  // seta e a dica do enredo seguem Roux → Estojo → Gare). Posições 6, 7 e 8; os seis anteriores ficam intactos.
+  { id: 'odile', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
+  { id: 'colette', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
+  { id: 'etienne', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
+  // Moradora de bairro (#540): o 10º corpo do elenco (meta final 10), fig_turista (5 mulheres / 5 homens).
+  // `opcional`: conversa ao chegar perto, mas a seta e a dica do enredo seguem Roux → Estojo → Gare. Posição 9;
+  // os nove anteriores ficam intactos. Metade leste da rua do chevet, atrás da Cathédrale.
+  { id: 'marguerite', who: 'marguerite', at: { x: 26, z: -85 }, node: 'marguerite_chevet', done: 'marguerite:cinema', color: '#6b4a7a', modelo: 'fig_turista', opcional: true, curriculo: CURRICULO_MARGUERITE },
   ],
   spots: [
     {
@@ -945,8 +1034,8 @@ export const strasbourg: CityContent = {
     SPOT_FENETRES,
     SPOT_HORLOGE,
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista', mathis: 'Mathis' },
-  memoria: ['fournee:', 'horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'mathis:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista', mathis: 'Mathis', odile: 'Odile', colette: 'Colette', etienne: 'Étienne', marguerite: 'Marguerite' },
+  memoria: ['fournee:', 'horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'mathis:', 'odile:', 'colette:', 'etienne:', 'marguerite:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -965,7 +1054,7 @@ export const strasbourg: CityContent = {
     FIO_HORLOGE,
     FIO_FOURNEE,
   ],
-  dialog: { A1: comOpcoesExtras(comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 })))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 })))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 })))), 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comMorador10('A1', comMoradores7('A1', comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 })))))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMorador10('A2', comMoradores7('A2', comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 })))))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMorador10('B1', comMoradores7('B1', comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 })))))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -1036,6 +1125,35 @@ export const strasbourg: CityContent = {
     { de: 'le musicien', pt: 'o músico', re: '\\bmusiciens?\\b' },
     { de: 'midi et demi', pt: 'meio-dia e meia', re: '\\bmidi et demi\\b' },
     { de: 'le kougelhopf', pt: 'o kougelhopf (bolo da Alsácia)', re: '\\b[Kk]ougelhopfs?\\b' },
+    // #505: palavras novas dos três moradores (≥ 3 aparições por nível; (?![a-zà-ÿ]) no fim, não \\b após acento).
+    { de: 'le médicament', pt: 'o medicamento', re: '\\bmédicaments?(?![a-zà-ÿ])' },
+    { de: 'la pharmacie', pt: 'a farmácia', re: '\\bpharmacies?(?![a-zà-ÿ])' },
+    { de: 'la pomme', pt: 'a maçã', re: '\\bpommes?(?![a-zà-ÿ])' },
+    { de: 'le kilo', pt: 'o quilo', re: '\\bkilos?(?![a-zà-ÿ])' },
+    // #548: « comique » (fr.can.cinema-artes: un film comique) fora da faixa A1/A2; ganha glosa e entra na revisão.
+    { de: 'comique', pt: 'cômico / de comédia', re: '\\bcomiques?(?![a-zà-ÿ])' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
 }
+
+const rawStrasbourgPack = strasbourgPack as unknown as StoryletPackJson
+const pickExtraDialog = (d?: Dialog): Dialog => Object.fromEntries(
+  Object.entries(d ?? {}).filter(([id]) => id !== 'roux_oi' && id !== 'roux_pago'),
+)
+const strasbourgExtras: StoryletPackJson = {
+  cityId: 'strasbourg',
+  speakers: rawStrasbourgPack.speakers,
+  npcs: (rawStrasbourgPack.npcs ?? []).filter((n: NpcDef) => n.id !== 'roux' && n.id !== 'henri'),
+  dialog: {
+    A1: pickExtraDialog(rawStrasbourgPack.dialog?.A1),
+    A2: pickExtraDialog(rawStrasbourgPack.dialog?.A2),
+    B1: pickExtraDialog(rawStrasbourgPack.dialog?.B1),
+  },
+  lexicon: rawStrasbourgPack.lexicon,
+  challenges: [...(rawStrasbourgPack.challenges ?? []).filter(c => c.id !== 'banca-roux'), DESAFIO_THEO_BIS],
+  storylets: rawStrasbourgPack.storylets,
+  travelLeads: rawStrasbourgPack.travelLeads,
+  clueAliases: rawStrasbourgPack.clueAliases,
+}
+
+export const strasbourg: CityContent = loadStoryletPack(strasbourgBase, strasbourgExtras)

@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs strasbourg --eixo npcs --minimo 10
+
+Strasbourg · Place de la Cathédrale · moradores com corpo do elenco: 10 / 10 ✓ bateu, pare aqui

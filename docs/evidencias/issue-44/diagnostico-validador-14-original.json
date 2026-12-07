@@ -1,0 +1,49 @@
+{
+  "original": "origin/mission/14 antes da reconciliação",
+  "erros": 75,
+  "porCodigo": {
+    "orphan-flag": 75
+  },
+  "falsosPositivosImports": [
+    {
+      "scope": "content:desafios.ts",
+      "code": "content-impure-import",
+      "message": "importação proibida: ./data/freiburg-storylets.json"
+    },
+    {
+      "scope": "content:desafios.ts",
+      "code": "content-impure-import",
+      "message": "importação proibida: ./data/strasbourg-storylets.json"
+    },
+    {
+      "scope": "content:desafios.ts",
+      "code": "content-impure-import",
+      "message": "importação proibida: ./data/freiburg-mundo.json"
+    },
+    {
+      "scope": "content:freiburg.ts",
+      "code": "content-core-runtime-import",
+      "message": "importação proibida: ../core/storylets.ts"
+    },
+    {
+      "scope": "content:freiburg.ts",
+      "code": "content-impure-import",
+      "message": "importação proibida: ./data/freiburg-storylets.json"
+    },
+    {
+      "scope": "content:freiburg.ts",
+      "code": "content-impure-import",
+      "message": "importação proibida: ./data/freiburg-mundo.json"
+    },
+    {
+      "scope": "content:strasbourg.ts",
+      "code": "content-core-runtime-import",
+      "message": "importação proibida: ../core/storylets.ts"
+    },
+    {
+      "scope": "content:strasbourg.ts",
+      "code": "content-impure-import",
+      "message": "importação proibida: ./data/strasbourg-storylets.json"
+    }
+  ]
+}

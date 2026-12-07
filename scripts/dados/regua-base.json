@@ -1,22 +1,53 @@
 {
-  "nota": "Régua de autoria (npm run lexico). antigos = nós anteriores a 06/12/2026, só relatório. Nó novo que precisa fugir de uma regra entra em excecoes com motivo. palavrasAntigas = palavras-alvo que existiam em 06/12/2026; palavra nova precisa de 3 aparições no nível em que é usada, ou entra em sementesAceitas com motivo.",
+  "nota": "Régua de autoria (npm run lexico). antigos = nós anteriores a 06/12/2026 (inclui pacotes JSON de #21), só relatório. Nó novo que precisa fugir de uma regra entra em excecoes com motivo. palavrasAntigas = palavras-alvo que existiam em 06/12/2026; palavra nova precisa de 3 aparições no nível em que é usada, ou entra em sementesAceitas com motivo.",
   "antigos": {
     "freiburg": [
+      "hanna_compra",
+      "hanna_fiel",
+      "hanna_oi",
+      "hanna_retorno",
       "hug_oi",
       "hug_tuete",
+      "jonas_amigo",
+      "jonas_calma",
+      "jonas_oi",
+      "jonas_versao",
+      "klara_guia",
+      "klara_oi",
+      "klara_placa",
       "lena_ende",
       "lena_oi",
       "lena_rennen",
-      "lena_volta"
+      "lena_volta",
+      "lukas_negocio",
+      "lukas_oi",
+      "lukas_parceiro",
+      "lukas_retorno",
+      "opa_artesao",
+      "opa_bancada",
+      "opa_oi",
+      "weber_carta",
+      "weber_oi",
+      "weber_strasbourg"
     ],
     "strasbourg": [
+      "camille_oi",
+      "camille_plano",
+      "camille_retorno",
+      "henri_livro",
+      "henri_retorno",
+      "henri_weber_oi",
       "roux_oi",
       "roux_pago",
+      "roux_retorno",
+      "theo_bis",
       "theo_bis_retorno",
       "theo_bis_tocar",
       "theo_estreia",
       "theo_estreia_som",
-      "theo_pos_bis"
+      "theo_oi",
+      "theo_pos_bis",
+      "theo_retorno"
     ]
   },
   "semFrequencia": { "arz": "O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado." },
@@ -31,7 +62,8 @@
       "مصر",
       "سلمى",
       "نادية",
-      "كريم"
+      "كريم",
+      "طارق"
     ],
     "de": [
       "Bächle",
@@ -95,7 +127,13 @@
       "Brésil",
       "Notre-Dame",
       "Vosges",
-      "Mathis"
+      "Mathis",
+      "Odile",
+      "Colette",
+      "Étienne",
+      "Marguerite",
+      "Noël",
+      "France"
     ],
     "ja": [
       "メイ",
@@ -128,7 +166,8 @@
       "方丽",
       "苏静",
       "北广济街",
-      "莲湖路"
+      "莲湖路",
+      "钟楼"
     ]
   },
   "excecoes": [
@@ -238,7 +277,11 @@
       "weiß",
       "drüben",
       "geradeaus",
-      "der Schreiner"
+      "der Schreiner",
+      "die Buchhandlung",
+      "die Geschichte",
+      "die Tafel",
+      "die Wahrheit"
     ],
     "strasbourg": [
       "bonjour",
@@ -273,7 +316,14 @@
       "le métier",
       "apprendre",
       "le charpentier",
-      "le bouquiniste"
+      "le bouquiniste",
+      "combien",
+      "la librairie",
+      "à droite",
+      "à gauche",
+      "tout droit",
+      "la chanson",
+      "au revoir"
     ]
   },
   "sementesAceitas": []

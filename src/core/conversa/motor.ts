@@ -6,7 +6,7 @@ import type { EvidenciaNivel, ItemCurriculo } from '../curriculo.ts'
 import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
-import { ehLatino, normalizar, normalizarLatino, variantesLatinas } from './escrita.ts'
+import { ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, pinyinCompativel, temTomPinyin, variantesLatinas } from './escrita.ts'
 import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
 export interface RegistroAprendizado {
@@ -33,8 +33,13 @@ export function normalizarRegistro(raw: unknown): RegistroAprendizado {
 
 /** Partes comparáveis de cada forma: "わたしは〜です" vira ["わたしは", "です"] (todas precisam aparecer). */
 function partes(lang: string, f: string): string[] {
-  return f.split(/[〜~…]+/).map(x => normalizar(lang, x)).filter(Boolean)
+  return f.split(/[〜~…]+/).map(x => ehArabe(lang) ? espacadoAr(x) : normalizar(lang, x)).filter(Boolean)
 }
+
+/** #526: árabe comparável COM o espaço entre palavras ("الساعه كام"). Sem espaço, uma forma casava atravessando
+ *  palavras: "عندك هنا" (عندكهنا) trazia arz.lex.دكة (دكه). A forma ainda casa dentro da palavra (الدكه، بالكيلو). */
+const ehArabe = (lang: string) => lang === 'ar' || lang === 'arz'
+const espacadoAr = (x: string) => grafiaAr(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ')
 
 /** Latim comparável por palavra: "Kore wa nan desu ka?" → "kore wa nan desu ka". */
 const latim = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim()
@@ -45,7 +50,7 @@ const latim = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 function formasDe(lang: string, it: ItemCurriculo): { nativas: string[][]; rom: string[][] } {
   // Gramática e pedaço de forma com 〜 ("〜から") pedem ≥ 3 caracteres: から, の, です soltos casariam com tudo.
   const min = (f: string) => it.tipo === 'gram' || /[〜~…]/.test(f) ? 3 : 2
-  const nativas = (it.formas ?? []).map(f => ({ f, ps: partes(lang, f) })).filter(({ f, ps }) => ps.length > 0 && ps.join('').length >= min(f)).map(x => x.ps)
+  const nativas = (it.formas ?? []).map(f => ({ f, ps: partes(lang, f) })).filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= min(f)).map(x => x.ps)
   // Romanização: em latim a régua é maior (kara, kore e made passam de 3 letras).
   const rom = it.tipo === 'esc' ? [] : (it.romanizacao ?? []).map(f => ({ f, ps: f.split(/[〜~…]+/).map(latim).filter(Boolean) }))
     .filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= min(f) + 2).map(x => x.ps)
@@ -85,12 +90,14 @@ function acharItensLatinos(itens: readonly ItemCurriculo[], texto: string): stri
 /** Ids dos itens que ocorrem no texto. */
 export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto: string): string[] {
   if (ehLatino(lang)) return acharItensLatinos(itens, texto)
-  const t = normalizar(lang, texto)
+  const t = ehArabe(lang) ? ` ${espacadoAr(texto)} ` : normalizar(lang, texto)
   if (!t) return []
   const lat = ` ${latim(texto)} `
   const latJunto = lat.replace(/ /g, '')
   const casaLatim = (p: string) => lat.includes(` ${p} `) || (p.replace(/ /g, '').length >= 6 && latJunto.includes(p.replace(/ /g, '')))
   const nativo = usouEscritaNativa(texto)
+  const arPalavras = ehArabe(lang) ? palavrasAr(texto) : null
+  const tons = lang === 'zh' && temTomPinyin(texto)
   const achados: string[] = []
   for (const it of itens) {
     if (it.obsoleto || !(it.formas?.length || it.romanizacao?.length)) continue
@@ -99,7 +106,13 @@ export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto:
     // Palavra de um caractere (木, 魚) casa no texto cru. #492: vale também quando o item tem outras formas
     // (さかな/魚, つくえ/机) — antes só o item de forma única casava, e o kanji da fala da Fumiko (魚) não gerava evidência.
     const curta = it.tipo === 'lex' && (it.formas ?? []).some(f => [...f].length === 1 && texto.includes(f))
-    const casou = curta || nativas.some(ps => ps.every(p => contemParte(t, p))) || rom.some(ps => ps.every(casaLatim))
+    // #524: pinyin com tom que contradiz o item é outra palavra (dǎ gǔ 打鼓 ≠ dàgǔ 大鼓; yào diǎn 要点 ≠ yàodiàn 药店).
+    const casaRom = () => rom.some(ps => ps.every(casaLatim)) && (!tons || (it.romanizacao ?? []).some(r => pinyinCompativel(texto, r)))
+    // #552: item lex árabe de uma palavra casa por palavra com clíticos (الدوا، بالكيلو، شنطتي), não dentro de outra
+    // palavra: الجامعة não é جامع, أهمية/كمية não são مية, الدوام não é دوا.
+    const casaNativa = (ps: string[]) => arPalavras && it.tipo === 'lex' && ps.length === 1 && !ps[0].includes(' ')
+      ? arPalavras.some(p => ehFormaAr(p, ps[0])) : ps.every(p => contemParte(t, p))
+    const casou = curta || nativas.some(casaNativa) || casaRom()
     if (casou) achados.push(it.id)
   }
   return achados
@@ -257,14 +270,24 @@ function juntar(lista: string[], novos: string[], teto: number) {
 const TETO_LEMBRANCAS = 40
 /** Palavras-chave para a pertinência de lembranças. Em mandarim (`lang: 'zh'`), o bloco CJK inteiro
  * não é palavra: o Intl.Segmenter('zh') separa (我要|一个|羊肉|泡|馍) e o pedaço de 1 hanzi é gramática.
+ * #517: em árabe, a faixa U+0600..U+06FF entrava como separador e nenhuma palavra árabe virava chave;
+ * agora o bloco árabe é normalizado com `grafiaAr` (sem harakat, ta marbuta = ha, alef com hamza = alef)
+ * e separado em palavras de 2+ letras — a mesma grafia comparável dos dois lados (entrada e lembrança).
  * Sem o idioma, fica o comportamento antigo (blocos de 3+ letras), que vale para de/fr/ja. */
 const palavras = (t: string, lang?: string) => {
   const norm = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   const out = new Set<string>()
-  for (const run of norm.split(/[^a-z0-9\u3040-\u9fff]+/)) {
+  for (const run of norm.split(/[^a-z0-9\u3040-\u9fff\u0600-\u06ff]+/)) {
     if (!run) continue
     if (lang === 'zh' && /[\u4e00-\u9fff]/.test(run)) {
       for (const w of segmentar(run, 'zh')) if (w.length >= 2) out.add(w)
+    } else if (/[\u0600-\u06ff]/.test(run)) {
+      // #526: sem o artigo (الموز = موز, بالكيلو = كيلو) e com 3+ letras, como o latim: يا، ده، دي، في، من
+      // não são assunto e puxavam qualquer lembrança que os tivesse ("يا سلمى" ganhava de "الموز").
+      for (const w of grafiaAr(run).split(/[^\u0621-\u064A]+/)) {
+        const sem = w.replace(/^(?:[وفبك]?ال|لل)(?=.{3,})/u, '')
+        if (sem.length >= 3) out.add(sem)
+      }
     } else if (run.length >= 3) out.add(run)
   }
   return out

@@ -29,6 +29,10 @@ const todo = m.clips.filter(c => !existsSync(join(dir, c.file)))
 const chars = todo.reduce((n, c) => n + c.de.length, 0)
 console.log(`${m.clips.length} falas, ${todo.length} por gerar, ${chars} caracteres (teto ${max})`)
 if (args.includes('--dry')) process.exit(0)
+// Pacotes novos podem ter texto, mas ainda não ter voz aprovada. Recusar
+// antes de ler a chave ou fazer qualquer chamada, em vez de enviar dados inválidos.
+const missingVoices = [...new Set(todo.filter(c => !m.voices[c.voice]?.id || m.voices[c.voice].id.startsWith('PREENCHER')).map(c => c.voice))]
+if (missingVoices.length) { console.error('Vozes ainda não configuradas: ' + missingVoices.join(', ')); process.exit(3) }
 if (chars > max) { console.error('passa do teto; use --max'); process.exit(3) }
 const k = key()
 if (!/^[A-Za-z0-9_-]{20,128}$/.test(k)) { console.error('sem ELEVENLABS_API_KEY'); process.exit(2) }
@@ -40,7 +44,7 @@ for (const c of todo) {
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
     method: 'POST',
     headers: { 'xi-api-key': k, 'content-type': 'application/json', accept: 'audio/mpeg' },
-    body: JSON.stringify({ text: c.de, model_id: m.model, language_code: 'de' }),
+    body: JSON.stringify({ text: c.de, model_id: m.model, language_code: c.lang ?? m.lang }),
   })
   if (!r.ok) {
     let d = ''; try { const j = await r.json(); d = j?.detail?.status || j?.detail?.message || JSON.stringify(j).slice(0, 160) } catch { /* não é JSON */ }
