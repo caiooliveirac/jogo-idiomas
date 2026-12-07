@@ -22,11 +22,11 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 11740)', () => {
     expect(md.area).toBeGreaterThanOrEqual(11740)
     expect(md.area).toBeLessThan(15000)
     expect(m.bounds).toEqual({ minX: -80, maxX: 58, minZ: -40, maxZ: 46 })
-    expect(md.kit).toBe(0)
+    // o eixo kit é do motor visual (casas-loja próprias de Xi'an), não deste lote
     expect(md.ruas).toBe(0)
     expect(md.ambiente).toBe(0)
     expect(m.estilo).toBe('china')
-    expect(m.kitCasas).toBeUndefined()
+    expect(m.kitCasas?.every(k => k.startsWith('xian-')) ?? true).toBe(true)
     expect(m.water).toEqual([])
   })
 

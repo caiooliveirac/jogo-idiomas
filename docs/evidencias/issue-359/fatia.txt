@@ -1,0 +1,42 @@
+=== npm run fatia -- laobai ===
+## laobai_roujiamo
+  laobai: 你好！肉夹馍，凉皮！
+  laobai: 老马的泡馍好吃吗？ [se laoma:paomo]
+  laobai: 还没吃泡馍？老马在后面！ [se !laoma:paomo]
+  laobai: 老周问你几点了吧？ [se laozhou:gulou]
+  > 肉夹馍几点？  (erro)
+  > 肉夹馍多少钱？  (ok · → laobai_dabao)
+  > 凉皮是什么？  (ok · info)
+
+## laobai_dabao
+  laobai: 肉夹馍和凉皮，二十块！
+  laobai: 要辣的吗？
+  > 要辣的吗？  (erro)
+  > 不要辣的，打包，谢谢！  (ok · efeito fechar · grava laobai:roujiamo · custa 300)
+  > 我不吃肉。  (ok · info)
+
+flags: laobai:roujiamo (grava 1, lembra 1) · laoma:paomo (grava 1, lembra 2) · laozhou:gulou (grava 1, lembra 1)
+
+=== npm run fatia -- yangayi ===
+## yangayi_piying
+  yangayi: 你好！来看看皮影！
+  yangayi: 老白说，你不要辣的！ [se laobai:roujiamo]
+  yangayi: 你是小云的朋友吧？ [se xiaoyun:beiyuanmen]
+  yangayi: 我做皮影。你做什么工作？
+  > 我在西安。  (erro)
+  > 我是学生。去清真寺往前走吗？  (ok · efeito fechar · grava yangayi:piying)
+  > 我喜欢皮影！  (ok · info)
+
+flags: laobai:roujiamo (grava 1, lembra 1) · xiaoyun:beiyuanmen (grava 1, lembra 2) · yangayi:piying (grava 1, lembra 1)
+
+=== npm run fatia -- laozhou ===
+## laozhou_gulou
+  laozhou: 你好！今天很冷！
+  laozhou: 老马叫你来鼓楼吧？ [se laoma:paomo]
+  laozhou: 杨阿姨说，你是学生！ [se yangayi:piying]
+  laozhou: 现在几点？我没有手机。
+  > 二十块！  (erro)
+  > 现在三点半。  (ok · efeito fechar · grava laozhou:gulou)
+  > 鼓在哪儿？  (ok · info)
+
+flags: laoma:paomo (grava 1, lembra 2) · laozhou:gulou (grava 1, lembra 1) · yangayi:piying (grava 1, lembra 1)
