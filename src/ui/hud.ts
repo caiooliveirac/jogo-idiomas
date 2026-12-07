@@ -1,5 +1,5 @@
-import { rtlAttr } from './direcao-texto.ts'
 // Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
+import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { Game } from '../core/game.ts'
 import { aceitarConvite, encerrarConversa, activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
@@ -35,6 +35,27 @@ import { NIVELAMENTO } from '../content/nivelamento.ts'
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 /** Distância (m) em que aparece o rótulo da coisa ou pessoa mais próxima; além disso, nenhum nome flutua. */
 export const ROTULO_PERTO_M = 2.5
+/** Elemento mínimo de um rótulo do mundo (o `<div>` real ou um duplo de teste). */
+export interface RotuloEl {
+  className: string
+  textContent: string | null
+  dataset: { lang?: string; rtl?: string }
+  setAttribute(n: string, v: string): void
+  removeAttribute(n: string): void
+}
+
+/**
+ * Monta/atualiza um rótulo/placa do mundo (`#rotulos .rotulo`): classe, texto e, quando o texto é árabe,
+ * `dir="rtl"` + `lang`; placas LTR (Freiburg, Strasbourg, Kyoto) ficam sem `dir`. Só reescreve quando muda.
+ */
+export function atualizarRotulo(el: RotuloEl, text: string, className: string, cityLang: string): void {
+  if (el.className !== className) el.className = className
+  if (el.textContent === text && el.dataset.lang === cityLang) return
+  el.textContent = text
+  el.dataset.lang = cityLang
+  aplicarRotuloDir(el, text, cityLang)
+}
+
 /** O único rótulo do mundo: o mais próximo a até ROTULO_PERTO_M, nenhum em conversa. */
 export function rotuloVisivel<T extends [string, string, { x: number; z: number }, ...unknown[]]>(candidatos: T[], jogador: { x: number; z: number }, emConversa: boolean): T[] {
   if (emConversa) return []
@@ -758,8 +779,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         activeKeys.add(key)
         let el = labels.get(key)
         if (!el) { el = document.createElement('div'); $('#rotulos').appendChild(el); labels.set(key, el) }
-        el.className = explicitClass ?? ('rotulo' + (isNpc ? ' npc' : ''))
-        el.textContent = text
+        atualizarRotulo(el, text, explicitClass ?? ('rotulo' + (isNpc ? ' npc' : '')), g.city.lang)
         const p = view.project(at, y)
         el.hidden = !p.visible
         el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`

@@ -120,3 +120,16 @@ it('arz sem frequência mantém todas as regras independentes da lista', () => {
   expect(regua([c], {}, { ...vazio, semFrequencia: { arz: 'Sem lista do dialeto falado' } }).filter(a => a.no === 'a').map(a => a.regra))
     .toEqual(['fala-longa', 'novas-demais', 'sem-reencontro', 'sem-fala-propria'])
 })
+
+it('arz: duplicadas e estreiasCurtas valem sem lista; com freq-arz.txt a raridade volta a ser cobrada', () => {
+  const c = { ...cidade({
+    a: { lines: [{ who: 'ana', de: 'أهلا يا باشا كشري', pt: '' }], choices: [{ de: 'أهلا', pt: '', ok: true }] },
+  }), id: 'cairo-t', lang: 'arz', lexicon: [{ de: 'أهلا', pt: 'olá', re: 'أهلا' }, { de: 'أهلا', pt: 'oi', re: 'أهلا' }, { de: 'باشا', pt: 'chefe', re: 'باشا' }] }
+  expect(duplicadas(c)).toEqual(['"أهلا" aparece duas vezes'])
+  const base: Base = { ...vazio, semFrequencia: { arz: 'Sem lista do dialeto falado' }, palavrasAntigas: { 'cairo-t': [] } }
+  expect(estreiasCurtas([c], base).map(e => e.palavra)).toContain('باشا')
+  const semLista = regua([c], {}, base).map(a => a.regra)
+  expect(semLista).not.toContain('rara-sem-glosa')
+  const comLista = regua([c], { arz: lerFreq('أهلا 1\nيا 2') }, base).map(a => a.regra)
+  expect(comLista).toContain('rara-sem-glosa')
+})

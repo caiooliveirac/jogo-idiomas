@@ -22,6 +22,10 @@ for (const c of cidades) {
   else throw new Error(`Sem frequência nem exceção documentada para ${c.lang}`)
   if (existsSync(new URL(`lemas-${c.lang}.txt`, dados))) lemas[c.lang] ??= lerLemas(ler(`lemas-${c.lang}.txt`))
 }
+// Idioma com exceção `semFrequencia` (arz): o mapa e o resumo rodam com lista vazia (reencontro, dose, voz,
+// fala própria continuam medidos); só a cobertura/raridade por frequência fica sem número.
+const SEM_LISTA = new Map()
+const freqDe = lang => freqs[lang] ?? (temExcecaoFrequencia(base, lang) ? SEM_LISTA : undefined)
 const args = process.argv.slice(2)
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined }
 const tudo = args.includes('--tudo')
@@ -35,8 +39,8 @@ const lista = (xs, n = 14) => xs.length ? xs.slice(0, n).join(', ') + (xs.length
 if (args.includes('--mapa')) {
   const niveis = opt('--nivel') ? [opt('--nivel')] : ['A1']
   const saida = []
-  for (const c of cidades.filter(c => freqs[c.lang] && (!alvo || c.id === alvo))) for (const n of niveis) {
-    const m = mapa(c, n, freqs[c.lang]), l = lemas[c.lang] ? lacunas(c, n, freqs[c.lang], lemas[c.lang]) : null
+  for (const c of cidades.filter(c => freqDe(c.lang) && (!alvo || c.id === alvo))) for (const n of niveis) {
+    const m = mapa(c, n, freqDe(c.lang)), l = lemas[c.lang] && freqs[c.lang] ? lacunas(c, n, freqs[c.lang], lemas[c.lang]) : null
     saida.push({ cidade: c.id, nivel: n, palavras: m, lacunas: l, referencia: base.referencia?.[c.lang]?.[n] })
   }
   if (args.includes('--json')) { console.log(JSON.stringify(saida, null, 1)); process.exit(0) }
@@ -64,12 +68,12 @@ if (alvo) {
   mostra(as)
   process.exit(0)
 }
-for (const c of cidades) if (freqs[c.lang]) for (const n of LEVELS) {
-  const r = resumo(c, n, freqs[c.lang], base.nomes[c.lang])
+for (const c of cidades) if (freqDe(c.lang)) for (const n of LEVELS) {
+  const r = resumo(c, n, freqDe(c.lang), base.nomes[c.lang])
   const usadas = r.alvos.filter(a => a.cenas > 0)
   const uma = usadas.filter(a => a.cenas === 1).map(a => a.palavra), mudas = usadas.filter(a => !a.dita).map(a => a.palavra)
   const umaVoz = usadas.filter(a => a.cenas > 1 && a.vozes === 1).map(a => a.palavra)
-  console.log(`${c.id} ${n}: ${r.cenas} cenas, ${r.falas} falas, ${r.mediaPorFala} palavras/fala, ${r.cobertura}% na faixa do nível · palavras-alvo em uso: ${usadas.length}, em um lugar só ${uma.length}, nunca ditas pelo jogador ${mudas.length}`)
+  console.log(`${c.id} ${n}: ${r.cenas} cenas, ${r.falas} falas, ${r.mediaPorFala} palavras/fala, ${freqs[c.lang] ? `${r.cobertura}% na faixa do nível` : 'sem lista de frequência (cobertura não medida)'} · palavras-alvo em uso: ${usadas.length}, em um lugar só ${uma.length}, nunca ditas pelo jogador ${mudas.length}`)
   if (tudo && uma.length) console.log(`  um lugar só: ${uma.join(', ')}`)
   if (tudo && mudas.length) console.log(`  nunca ditas: ${mudas.join(', ')}`)
   if (tudo && umaVoz.length) console.log(`  uma voz só: ${umaVoz.join(', ')}`)

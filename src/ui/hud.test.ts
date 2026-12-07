@@ -6,7 +6,7 @@ import { newGame, step, sayFree, consultWord, saveWordInGame, objectivePos, hint
 import { SAVE_VERSION } from '../core/pedagogia.ts'
 import { DAY_MS, review } from '../core/vocab.ts'
 import { botTick, runBot } from '../core/bot.ts'
-import { completedChallengeIds, newlyCompletedChallenges, renderBubbleHtml, renderDialogHtml, renderStartScreenHtml } from './hud.ts'
+import { completedChallengeIds, newlyCompletedChallenges, renderBubbleHtml, renderDialogHtml, renderStartScreenHtml, atualizarRotulo, type RotuloEl } from './hud.ts'
 import { renderForecastCard } from './missao.ts'
 import {
   cityChallenges,
@@ -418,5 +418,49 @@ describe('direção do texto-alvo', () => {
     }
     expect(html).toContain('<span class="pt">Olá</span>')
     expect(bubble).toContain('<small>Olá</small>')
+  })
+})
+
+describe('rótulos/placas do mundo (#rotulos): RTL só na placa em árabe', () => {
+  const fake = (): RotuloEl & { attrs: Record<string, string>; writes: number } => {
+    const attrs: Record<string, string> = {}
+    const el = {
+      className: '', dataset: {} as { lang?: string }, attrs, writes: 0,
+      _t: '' as string | null,
+      get textContent() { return this._t },
+      set textContent(v: string | null) { this._t = v; this.writes++ },
+      setAttribute(n: string, v: string) { attrs[n] = v },
+      removeAttribute(n: string) { delete attrs[n] },
+    }
+    return el
+  }
+
+  it('placa árabe numa cidade arz: dir="rtl" + lang="arz"; nome em latim fica LTR', () => {
+    const el = fake()
+    atualizarRotulo(el, 'قهوة الفيشاوي', 'rotulo', 'arz')
+    expect(el.attrs).toEqual({ dir: 'rtl', lang: 'arz' })
+    expect(el.textContent).toBe('قهوة الفيشاوي')
+    atualizarRotulo(el, '🚉 محطة مصر', 'rotulo', 'arz')
+    expect(el.attrs).toEqual({ dir: 'rtl', lang: 'arz' })
+    atualizarRotulo(el, 'Ḥasan', 'rotulo npc', 'arz')
+    expect(el.attrs).toEqual({})
+    expect(el.className).toBe('rotulo npc')
+  })
+
+  it('escrita árabe numa cidade LTR vira lang="ar"; placas de/fr/ja não ganham dir', () => {
+    const el = fake()
+    atualizarRotulo(el, 'القاهرة', 'rotulo', 'de')
+    expect(el.attrs).toEqual({ dir: 'rtl', lang: 'ar' })
+    for (const [t, l] of [['🚉 Freiburg Hbf', 'de'], ['Cathédrale', 'fr'], ['はるとさん', 'ja'], ['Café الفيشاوي', 'arz']]) {
+      atualizarRotulo(el, t, 'rotulo', l)
+      expect(el.attrs, t).toEqual({})
+    }
+  })
+
+  it('não reescreve o texto a cada quadro se nada mudou', () => {
+    const el = fake()
+    atualizarRotulo(el, 'سبيل', 'rotulo', 'arz')
+    atualizarRotulo(el, 'سبيل', 'rotulo', 'arz')
+    expect(el.writes).toBe(1)
   })
 })

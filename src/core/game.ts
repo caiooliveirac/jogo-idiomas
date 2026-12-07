@@ -1,6 +1,6 @@
-import { grafiaAr } from './conversa/escrita.ts'
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { grafiaAr } from './conversa/escrita.ts'
 import { segmentar, semEspaco } from './segmentar.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
@@ -308,7 +308,7 @@ export interface RecordEvidenceMeta {
 
 function nomeIdioma(lang: string): string {
   const l = lang.trim().toLowerCase()
-  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'arz' ? 'árabe egípcio' : l === 'ar' ? 'árabe padrão' : l
+  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'arz' ? 'árabe egípcio' : l === 'ar' ? 'árabe' : l
 }
 
 /**

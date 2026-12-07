@@ -1,8 +1,8 @@
-import { isRtlLang, rtlAttr } from './direcao-texto.ts'
 // Painel da conversa livre: a fala livre é a interação principal. Cada fala do morador vem em três camadas
 // (original, romanização, português) que o jogador oculta à vontade; sugestões só sob "me ajuda a responder".
 // O aparelho só manda o turno; quem responde e guarda a memória é o servidor (conta). Sem rede, o modo local
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
+import { isRtlLang, rtlAttr, speechLang } from './direcao-texto.ts'
 import type { Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { normalizarPartida, partidaVazia, processarTurno, type Partida } from '../core/conversa/turno.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
@@ -153,7 +153,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const falar = (texto: string) => {
       if (typeof speechSynthesis === 'undefined') return
       const u = new SpeechSynthesisUtterance(texto)
-      u.lang = ficha.lang === 'ja' ? 'ja-JP' : ficha.lang === 'zh' ? 'zh-CN' : 'ar-EG'
+      u.lang = speechLang(ficha.lang)
       u.rate = d.nivel() === 'A1' ? 0.8 : 1
       speechSynthesis.cancel(); speechSynthesis.speak(u)
     }

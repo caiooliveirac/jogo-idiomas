@@ -13,6 +13,7 @@ import {
 } from '../core/interiores.ts'
 import type { LevelTuning, Word } from '../core/types.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
+import { langDisplayName, rtlAttr } from './direcao-texto.ts'
 
 export interface RenderInteriorInspectOpts {
   inspect: InteriorInspectPayload | ResolvedInspectPayload
@@ -60,8 +61,8 @@ export function renderInteriorInspectHtml(opts: RenderInteriorInspectOpts): stri
     })
     const ptBlock = showPt
       ? `<p class="interior-pt">${esc(resolved.textPt)}</p>`
-      : `<div class="interior-glosa-wrap"><button type="button" class="glosa alvo-toque" data-interior-action="reveal-gloss" aria-label="Ver tradução do texto em alemão">${esc(glossLabel)}</button><p class="interior-pt" hidden>${esc(resolved.textPt)}</p></div>`
-    textBodyHtml = `<p class="de" lang="${esc(opts.lang)}">${deHtml}</p>${ptBlock}`
+      : `<div class="interior-glosa-wrap"><button type="button" class="glosa alvo-toque" data-interior-action="reveal-gloss" aria-label="${esc(`Ver tradução do texto em ${langDisplayName(opts.lang)}`)}">${esc(glossLabel)}</button><p class="interior-pt" hidden>${esc(resolved.textPt)}</p></div>`
+    textBodyHtml = `<p class="de" lang="${esc(opts.lang)}"${rtlAttr(opts.lang)}>${deHtml}</p>${ptBlock}`
   } else {
     textBodyHtml = `<p class="interior-pt">${esc(resolved.textPt)}</p>`
   }

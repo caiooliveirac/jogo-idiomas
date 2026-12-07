@@ -1,6 +1,6 @@
-import { rtlAttr } from './direcao-texto.ts'
 // Vocabulário tocável (issue #3): transforma palavras/expressões do lexicon em botões acessíveis
 // e exibe painel com significado, contexto, áudio (só quando há mp3) e salvamento sem duplicatas.
+import { rtlAttr } from './direcao-texto.ts'
 import type { LevelTuning, Line, Word } from '../core/types.ts'
 import type { VocabEntry, VocabSource } from '../core/vocab.ts'
 
