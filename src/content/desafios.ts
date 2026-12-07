@@ -119,6 +119,8 @@ export const DESAFIO_CORRIDA: ChallengeDef = {
   mecanismo: 'Combinar as regras com a Lena e reagir aos avisos durante a corrida.',
   contexto: { quest: 'corrida-baechle', no: 'lena_rennen', nos: ['lena_ende'], npc: 'lena',
     fimFlags: ['venceu', 'perdeu', 'rennen:nein', 'rennen:concluido'], cena: 'Lena convida para das Rennen até o Kaufhaus.' },
+  // Espera declarativa (#620): a corrida só abre no reencontro; o aviso do cartão vem daqui, não da UI.
+  aguardando: { flag: 'reencontro', texto: 'A corrida acontece no reencontro, depois do barco e da padaria. Passeie para longe da fonte e volte quando a Lena chamar.' },
   porNivel: {
     A1: { suporte: 'Tradução visível.', complexidade: 'Combinados curtos.' },
     A2: { suporte: 'Tradução ao tocar.', complexidade: 'Combinados com destino.' },

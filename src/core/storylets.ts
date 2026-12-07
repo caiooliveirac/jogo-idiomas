@@ -302,10 +302,10 @@ export function loadStoryletPack(baseCity: CityContent, pack: StoryletPackJson):
   }
 }
 
-/** Pacote completo: a única adaptação de representação é null → Infinity. */
+/** Pacote completo: a única adaptação de representação é null → Infinity (só quando o campo existe). */
 export type CityPackJson = Omit<CityContent, 'tuning'> & {
   v: number
-  tuning: Record<Level, Omit<LevelTuning, 'boatVisible'> & { boatVisible: number | null }>
+  tuning: Record<Level, Omit<LevelTuning, 'boatVisible'> & { boatVisible?: number | null }>
 }
 
 export function loadCityPack(raw: CityPackJson): CityContent {
@@ -320,7 +320,8 @@ export function loadCityPack(raw: CityPackJson): CityContent {
   const levels = {} as CityContent['tuning']
   for (const level of LEVELS) {
     if (Object.keys(city.dialog[level] ?? {}).sort().join('|') !== ids.join('|')) throw new Error(`nós de ${level} diferem de A1`)
-    levels[level] = { ...tuning[level], boatVisible: tuning[level].boatVisible ?? Infinity }
+    const { boatVisible, ...tuningLimpo } = tuning[level]
+    levels[level] = boatVisible === undefined ? tuningLimpo : { ...tuningLimpo, boatVisible: boatVisible ?? Infinity }
     for (const [id, node] of Object.entries(city.dialog[level])) {
       for (const l of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
         if (!city.speakers[l.who]) throw new Error(`speaker desconhecido: ${l.who}`)
