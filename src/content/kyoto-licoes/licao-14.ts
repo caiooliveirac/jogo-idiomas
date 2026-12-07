@@ -51,7 +51,7 @@ function dialogo(n: Level): Dialog {
         l('高いビルと低いビル。', 'Takai biru to hikui biru.', 'Prédio alto e prédio baixo.'),
         l('前、後ろ、横を見てください。', 'Mae, ushiro, yoko o mite kudasai.', 'Olhe à frente, atrás e ao lado.'),
         l('にぎやかな町ですね。', 'Nigiyaka na machi desu ne.', 'Que cidade animada, não é?'),
-        l(v('京都はどうですか？', '京都の町はどうですか？', 'あなたは、京都の町をどう思いますか？'), 'Kyōto wa dō desu ka?', 'O que acha de Kyoto?'),
+        l(v('京都はどうですか？', '京都の町はどうですか？', '京都の町、どう思いますか？'), 'Kyōto wa dō desu ka?', 'O que acha de Kyoto?'),
       ],
       choices: [
         { de: 'にぎやかい町ですね。', pt: 'Que cidade animada (adjetivo na flexão incorreta).', ok: false, reply: [l('にぎやかな町、ですね。', 'Nigiyaka na machi, desu ne.', 'Nigiyaka leva na antes do substantivo.')] },

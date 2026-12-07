@@ -51,13 +51,13 @@ function dialogo(n: Level): Dialog {
       lines: [
         l(v('会社へは電車で来ます。', '私は、会社へは電車で来ます。', '私は毎日、会社へは電車で来ます。'), 'Kaisha e wa densha de kimasu.', 'Venho à empresa de trem.'),
         l(v('一時間ぐらいかかります。', '一時間ぐらいかかります。', '一時間ぐらいかかりますけど、楽ですよ。'), 'Ichijikan gurai kakarimasu.', 'Leva cerca de uma hora.'),
-        l(v('お寺まで、どうやって行きますか？', 'お寺まで、どうやって行きますか？', 'あなたは、お寺までどうやって行きますか？'), 'Otera made, dōyatte ikimasu ka?', 'Como você vai até o templo?'),
+        l(v('こうぼうまで、どうやって来ますか？', 'こうぼうまで、どうやって来ますか？', 'こうぼうまでは、どうやって来ますか？'), 'Kōbō made, dōyatte kimasu ka?', 'E você, como vem até a oficina?'),
         ...(n !== 'A1' ? [l(v('', '時間も教えてくださいね。', 'どのぐらいかかるかも教えてくださいね。'), '', 'Diga também quanto tempo leva.')] : []),
       ],
       choices: [
-        { de: '電車に行きます。', pt: 'Vou ao trem (partícula incorreta).', ok: false, reply: [l('電車で行きます、ですね。', 'Densha de ikimasu, desu ne.', 'Meio de transporte leva de: “vou de trem”.')] },
-        { de: '電車で行きます。一時間ぐらいかかります。', pt: 'Vou de trem. Leva cerca de uma hora.', ok: true,
-          producoes: ['お寺まで電車で行きます。一時間ぐらいかかります。', '電車で行きます。一時間ぐらいかかります。', '電車で行きます。', 'でんしゃでいきます。いちじかんぐらいかかります。', 'でんしゃでいきます。'],
+        { de: '電車に来ます。', pt: 'Venho ao trem (partícula incorreta).', ok: false, reply: [l('電車で来ます、ですね。', 'Densha de kimasu, desu ne.', 'Meio de transporte leva de: “venho de trem”.')] },
+        { de: '電車で来ます。一時間ぐらいかかります。', pt: 'Venho de trem. Leva cerca de uma hora.', ok: true,
+          producoes: ['こうぼうまで電車で来ます。一時間ぐらいかかります。', '電車で来ます。一時間ぐらいかかります。', '電車で来ます。', 'でんしゃできます。いちじかんぐらいかかります。', 'でんしゃできます。'],
           reply: [l(v('電車で一時間ですね。', '電車で一時間ぐらいですね。', 'じゃあ、電車で一時間ぐらいですね。'), 'Densha de ichijikan desu ne.', 'Uma hora de trem, então.')], next: 'kyoto_l13_caminho' },
       ],
     },
