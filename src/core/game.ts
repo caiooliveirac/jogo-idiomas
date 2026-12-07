@@ -483,8 +483,10 @@ function closeDialog(g: Game, near: string) {
  */
 function conversar(g: Game, node: string, quem: string, flags: string[] = []): boolean {
   const s = g.state
-  const indo = Boolean(s.target) && dist(s.target!, npcPos(g, quem)) < TALK_RADIUS
-  if (s.target && !indo) return false // passando a caminho de outro lugar: não para ninguém
+  // Numa caminhada guiada, vale o destino final (não o waypoint da vez): passar perto de alguém no meio da rota não abre conversa.
+  const destino = s.route.at(-1) ?? s.target
+  const indo = Boolean(destino) && dist(destino!, npcPos(g, quem)) < TALK_RADIUS
+  if (destino && !indo) return false // passando a caminho de outro lugar: não para ninguém
   if (!s.modoConvite || indo) {
     for (const f of flags) flag(s, f)
     openNode(g, node, [], quem)

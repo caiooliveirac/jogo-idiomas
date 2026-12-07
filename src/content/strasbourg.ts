@@ -805,7 +805,7 @@ export const strasbourg: CityContent = {
     { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie', '!periodo:noite'], done: 'lucie:merci' },
     { node: 'lucie_dia', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:dia', diario: true },
   ] },
-  { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', at: { x: -4, z: 1.5 }, color: '#4b5d3a', capitulos: [
+  { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', at: { x: -13, z: -1 }, color: '#4b5d3a', capitulos: [
     { node: 'bastien_quartiers', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:quartiers', outroDia: true },
     { node: 'bastien_ecole', if: ['bastien:quartiers', '!periodo:noite'], done: 'bastien:ecole', outroDia: true },
     { node: 'bastien_frontiere', if: ['bastien:ecole', '!periodo:noite'], done: 'bastien:frontiere', outroDia: true },
@@ -833,10 +833,10 @@ export const strasbourg: CityContent = {
         { node: 'theo_estreia' },
       ],
     },
-    // strasbourg-praca.ts: placa do Relógio Astronômico, diante da catedral (fato real: apóstolos às 12h30).
+    // strasbourg-praca.ts: placa do Relógio Astronômico, no canto sudeste da fachada sul da catedral (onde fica o relógio real) (fato real: apóstolos às 12h30).
     {
       id: 'horloge-plaque',
-      at: { x: 5, z: -0.8 },
+      at: { x: 11.5, z: -0.5 },
       label: 'Placa · Horloge astronomique',
       kind: 'placa',
       speaker: 'plaque',
