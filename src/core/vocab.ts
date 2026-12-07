@@ -104,6 +104,9 @@ const ARTICLES: Record<string, RegExp> = {
   en: /^(?:the|an|a)\s+/i,
   es: /^(?:el|la|los|las|un|una|unos|unas)\s+/i,
   pt: /^(?:o|a|os|as|um|uma|uns|umas)\s+/i,
+  it: /^(?:(?:l['’]|un['’])|(?:il|lo|la|i|gli|le|un|uno|una)\s+)/i,
+  nl: /^(?:de|het|een)\s+/i,
+  el: /^(?:ο|η|το|οι|τα|ένας|μια|ένα)\s+/i,
   // Mandarim não tem artigo: nunca tirar nada do começo (pinyin "a " ou "o " não é artigo).
   zh: /(?!)/,
 }

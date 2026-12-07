@@ -1,0 +1,46 @@
+# Dry-runs de merge (git merge-tree --write-tree) — HEAD da missão #638 vs branches ativos
+Data: 2026-12-07T22:38:06Z · HEAD: b522e8d8919b3c6e5ebcd86de84f5ef664102f28
+
+## origin/mission/636 (4b202b8)
+exit=0 (sem conflito)
+564cb13508775f25e6ef1ed95efd29ad210ced40
+Arquivos tocados por ambos (main...branch ∩ main...PR602): nenhum
+
+## origin/mission/613 (786399c)
+exit=0 (sem conflito)
+b572792c0ea50ecf9eba275aa7a0a509704a5901
+Arquivos tocados por ambos (main...branch ∩ main...PR602): nenhum
+
+## origin/mission/612 (e22f897)
+exit=1 (CONFLITO)
+9c0df96644a96c1e8a05922722d5c4bd85ad35c9
+100644 1d19bc648b07ac4307aaf29fd3a8a559199cf626 1	src/ui/painel.ts
+100644 3d9d2381f92415656c72773be2381ec04d62ca0b 2	src/ui/painel.ts
+100644 15823998d3e903e759eeaeb92be02b820158808c 3	src/ui/painel.ts
+
+Auto-merging index.html
+Auto-merging src/main.ts
+Auto-merging src/ui/painel.ts
+Arquivos tocados por ambos (main...branch ∩ main...PR602): nenhum
+
+## origin/mission/595 (d676fb2)
+exit=0 (sem conflito)
+940cc7d376c1c32baf5c12984c76411c25927ca0
+Arquivos tocados por ambos (main...branch ∩ main...PR602): src/core/vocab.ts
+
+## origin/mission/588 (bfb4fed)
+exit=0 (sem conflito)
+36c81f8fdc83e4d4bfc94962d09775ff817bffb7
+Arquivos tocados por ambos (main...branch ∩ main...PR602): nenhum
+
+## Controle: origin/mission/612 × origin/main (SEM o PR #602)
+exit=1 (CONFLITO — já existente entre mission/612 e main, não introduzido pelo PR #602)
+f07923794fe7f60f1052a667334290ef8a18d47c
+100644 1d19bc648b07ac4307aaf29fd3a8a559199cf626 1	src/ui/painel.ts
+100644 3d9d2381f92415656c72773be2381ec04d62ca0b 2	src/ui/painel.ts
+100644 15823998d3e903e759eeaeb92be02b820158808c 3	src/ui/painel.ts
+
+Auto-merging index.html
+
+Confirmação: PR #602 não toca em painel.ts/main.ts/pratica.ts/index.html:
+(nenhum desses arquivos no diff do PR #602)

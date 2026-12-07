@@ -1,0 +1,731 @@
+i když|ačkoli
+proto
+přesto|však
+zatímco
+jakmile
+jestli|zda
+aby
+místo
+kromě
+oba
+buď
+ani
+skoro|téměř
+sotva|stěží
+pravděpodobně
+určitě|jistě
+zvlášť|hlavně
+konečně|nakonec
+najednou|náhle
+hned|okamžitě
+mezitím
+nedávno
+v budoucnu
+předtím
+potom|pak
+nejdřív|nejprve
+nakonec|naposledy
+jednou
+dvakrát
+stejně|tak jako tak
+všude
+někde
+nikde
+někdo
+nikdo
+navzájem|jeden druhého
+sám
+docela|dost
+příliš mnoho|moc
+trochu
+minulost
+budoucnost
+přítomnost
+století
+desetiletí
+kalendář
+lhůta|termín
+začátek
+konec
+střed|polovina
+denní
+týdenní
+měsíční
+roční
+minule|minulý
+příště
+půlnoc
+svítání
+roční období
+trvání|doba
+nábytek
+police
+koberec
+závěs
+zrcadlo
+polštář
+deka|přikrývka
+ručník
+mýdlo
+šampon
+zubní kartáček
+topení
+elektřina|proud
+odpad|odpadky
+pračka
+lednička|chladnička
+sporák
+trouba
+myčka
+mikrovlnka|mikrovlnná trouba
+stěna|zeď
+podlaha
+strop
+střecha
+sklep
+přízemí
+pronajímatel
+nájemník
+čtvrť
+kauce
+smlouva
+inzerát
+metr čtvereční
+nastěhovat se
+vystěhovat se
+uklízet
+žehlit
+pověsit
+zapnout
+vypnout
+recept
+přísada|ingredience
+jídlo
+svačina
+dezert|zákusek
+předkrm
+hlavní jídlo
+hovězí
+vepřové
+šunka
+cibule
+česnek
+mrkev
+okurka
+citron
+jahoda
+hrozen|hroznové víno
+třešeň
+olej
+ocet
+pepř
+mouka
+med
+marmeláda|džem
+jogurt
+smetana
+lžíce
+vidlička
+nůž
+hrnec
+pánev
+mísa|miska
+ubrousek
+spropitné
+vegetariánský
+pálivý|ostrý
+kyselý
+slaný
+hořký
+chutnat|ochutnat
+zákazník
+prodavač
+účtenka
+drobné|vrácené peníze
+mince
+bankovka
+kreditní karta
+účet
+sleva
+kvalita
+značka
+výrobek|produkt
+dodávka|doručení
+objednávka
+záruka
+stížnost|reklamace
+vyměnit
+zkusit si|vyzkoušet
+šetřit
+utrácet
+půjčit si
+půjčit
+dodat|doručit
+porovnat
+vybrat
+počítat
+vážit
+balit
+vybalit
+zabalit
+svetr
+tričko
+džíny
+ponožka
+bota|kozačka
+klobouk
+čepice|kšiltovka
+šála
+rukavice
+pásek
+brýle
+deštník
+prsten
+hodinky
+oblek
+kapsa
+knoflík
+móda
+styl
+vzor
+těsný|úzký
+volný
+pohodlný
+elegantní
+moderní
+hezký
+ošklivý
+štíhlý
+tlustý
+vysoký
+zdraví
+nemoc
+lék
+recept
+pacient
+zdravotní sestra|ošetřovatel
+zubař
+pohotovost|nouzová situace
+sanitka|záchranka
+nehoda|úraz
+zranění
+krev
+srdce
+kůže
+kost
+koleno
+rameno
+obličej
+brada
+kašel
+bolest hlavy
+chřipka
+alergie
+pojištění
+dieta
+kašlat
+odpočívat
+uzdravit se|zotavit se
+vyšetřit
+pocit
+strach
+radost
+vztek|zlost
+starost
+štěstí
+láska
+naděje
+překvapení
+nuda
+naštvaný|rozzlobený
+nervózní
+vystrašený
+hrdý
+osamělý
+znuděný
+spokojený
+zklamaný
+překvapený
+nadšený|vzrušený
+zdvořilý
+nezdvořilý|hrubý
+čestný|upřímný
+trpělivý
+líný
+pilný|pracovitý
+stydlivý|plachý
+zvědavý
+přísný
+štědrý
+vztah
+pár
+manžel
+manželka
+partner
+miminko|dítě
+mládí
+dospělý
+důchodce
+známý
+příbuzný
+návštěva
+setkání|schůzka
+rozhovor
+hádka
+rozvod
+narození
+smrt
+pohřeb
+blahopřání|gratulace
+rozejít se
+seznámit se|poznat
+pozvat
+blahopřát|gratulovat
+hádat se
+líbat
+obejmout
+důvěřovat
+chybět|stýskat se
+místo|pozice
+žádost
+pracovní pohovor|pohovor
+plat
+zaměstnanec
+zaměstnavatel
+tým
+zákaznický servis
+porada
+projekt
+úkol
+zkušenost
+dovednost
+vzdělání|školení
+praxe|stáž
+nezaměstnaný
+důchod
+přesčas
+směna
+továrna
+průmysl
+inženýr
+advokát|právník
+policista
+kuchař
+číšník
+mechanik
+zemědělec|farmář
+řemeslník
+novinář
+umělec
+hudebník
+sekretář|sekretářka
+manažer|vedoucí
+vydělávat
+ucházet se|hlásit se
+zaměstnat|přijmout
+propustit|vyhodit
+uspět
+vzdělání
+předmět
+vyučování|hodina
+domácí úkol|úkol
+známka
+vysvědčení
+diplom
+knihovna
+slovník
+gramatika
+slovní zásoba
+chyba
+znalost|vědění
+matematika
+dějepis|historie
+zeměpis
+věda
+třída
+tabule
+tužka
+složit|udělat zkoušku
+propadnout|neudělat
+procvičovat|cvičit
+překládat
+vyslovovat
+opravovat
+připravovat
+pamatovat si|vzpomenout si
+poznamenat si|zapsat
+popsat
+cesta|výlet
+cestovní kancelář
+turista
+památka
+průvodce
+suvenýr
+rezervace
+jednolůžkový pokoj
+dvoulůžkový pokoj
+recepce
+hranice
+celnice|clo
+vízum
+zahraničí|cizina
+cizinec
+zpoždění
+spojení
+jízdní řád
+místo
+let
+dálnice
+doprava|provoz
+zácpa|kolona
+benzinka|čerpací stanice
+parkoviště
+řidič
+řidičský průkaz|řidičák
+motorka|motocykl
+nákladní auto
+přístav
+stan
+kemp|kempování
+pláž
+ostrov
+pobřeží
+přistát
+vzlétnout|odletět
+přejít|překročit
+ztratit se|zabloudit
+radnice
+policie
+hasiči
+velvyslanectví
+úřad
+přihlášení|registrace
+fronta
+sousedství
+budova
+věž
+zámek|hrad
+pomník|památník
+kašna|fontána
+chodník
+přechod pro chodce
+chodec
+zoo
+bazén|koupaliště
+stadion
+kadeřník
+prádelna
+trafika|stánek
+galerie
+výstava
+akce|událost
+vstupné
+otevírací doba
+okraj města|předměstí
+hlavní město
+životní prostředí
+klima|podnebí
+teplota
+bouře
+bouřka
+mlha
+led
+nebe|obloha
+hvězda
+měsíc
+země
+svět
+krajina
+pole
+louka
+kopec
+údolí
+kámen
+písek
+tráva
+list
+rostlina
+pták
+kůň
+kráva
+prase
+ovce
+hmyz
+recyklace
+energie
+znečištění
+chránit
+vyhodit
+třídit
+růst
+sněžit
+foukat|vát
+slunečný
+zatažený|oblačný
+mokrý
+média
+zprávy
+pořad
+reklama
+článek
+časopis
+titulek
+obrazovka
+klávesnice
+heslo
+webová stránka|web
+aplikace
+soubor
+data|údaje
+baterie
+nabíječka
+fotoaparát|kamera
+video
+hovor
+záznamník
+obálka
+známka
+balík|balíček
+odesílatel
+příjemce
+stáhnout
+nahrát
+uložit
+smazat
+tisknout|vytisknout
+kliknout
+psát|ťukat
+přihlásit se
+chatovat
+odeslat|poslat
+dostat|obdržet
+odpovědět
+informovat
+informovat o|referovat
+diskutovat
+volný čas
+klub|spolek
+tým|mužstvo
+zápas
+gól|branka
+hráč
+fanoušek
+míč
+tenis
+basketbal
+posilovna|fitko
+túra
+výlet na kole
+umění
+kultura
+literatura
+román
+báseň
+malířství|malba
+nástroj
+kytara
+klavír
+kapela
+tanec
+vstupenka
+představení
+herec
+publikum|diváci
+chodit na túry
+jezdit na kole
+běhat
+lyžovat
+lézt|šplhat
+trénovat
+sbírat
+plést
+odpočívat|relaxovat
+užívat si
+tleskat
+účastnit se|zúčastnit se
+svátek
+Vánoce
+Velikonoce
+Nový rok
+tradice
+zvyk
+náboženství
+svíčka
+výzdoba|dekorace
+oslava
+přijmout
+odmítnout
+souhlasit
+dovolit
+zakázat
+rozhodnout
+plánovat
+organizovat
+slíbit
+navrhnout
+doporučit
+radit
+varovat
+stěžovat si
+omluvit se
+poděkovat
+pozdravit
+představit
+představit si
+pochybovat
+divit se|ptát se sám sebe
+všimnout si
+poznat|rozpoznat
+změnit
+zlepšit
+stoupat|růst
+klesat
+vyvíjet|rozvíjet
+vyrábět
+vytvořit
+zničit
+rozbít
+spadnout|padat
+upustit
+hodit
+chytit
+táhnout
+tlačit
+nést|nosit
+zvednout
+držet
+schovat
+zachránit
+bojovat
+zabít
+zemřít
+narodit se
+vyrůst
+vychovat
+krmit
+starat se
+zkontrolovat
+kontrolovat
+měřit
+padnout|hodit se
+slušet
+míchat
+krájet|řezat
+vařit
+smažit
+mrznout|zmrazit
+tát
+hořet
+vonět|čichat
+dotknout se
+klepat
+zvonit
+šeptat
+křičet
+usmívat se
+snít
+čekat na
+spěchat
+přijít pozdě|zpozdit se
+zvyknout si
+zajímat se
+těšit se|radovat se
+bát se
+mít pravdu
+záviset
+potřebný|nutný
+užitečný
+nebezpečný
+bezpečný
+čistý
+špinavý
+suchý
+měkký
+tvrdý
+těžký
+lehký
+tlustý|silný
+tenký
+široký
+úzký
+hluboký
+vysoký
+nízký
+kulatý
+ostrý
+silný
+slabý
+bohatý
+chudý
+slavný
+oblíbený
+normální
+divný|zvláštní
+typický
+soukromý
+veřejný
+cizí
+mezinárodní
+národní
+jednoduchý
+složitý
+napínavý
+nudný
+hrozný|strašný
+nádherný|úžasný
+dokonalý
+skutečný|pravý
+falešný|nepravdivý
+podobný
+stejný
+celý
+jediný
+hlavní
+živý
+mrtvý
+těhotná
+rozvedený
+tichý
+hlučný
+plný|přeplněný
+praktický
+zdarma|bezplatný
+důvod
+výsledek
+účinek
+cíl
+plán
+názor
+rada
+rozhodnutí
+možnost
+šance
+nebezpečí
+rozdíl
+výhoda
+nevýhoda
+pravidlo
+zákon
+právo
+povinnost
+svoboda
+mír
+válka
+politika
+vláda
+společnost
+obyvatelstvo
+hospodářství|ekonomika
+úspěch
+pravda
+tajemství
+sen
+vzpomínka
+fakt
+situace
+stav
+část
+druh
+způsob
+množství
+procento

@@ -1,0 +1,731 @@
+aunque
+por eso|por lo tanto
+sin embargo
+mientras
+en cuanto|tan pronto como
+si
+para que
+en vez de|en lugar de
+excepto|salvo
+ambos
+o
+ni
+casi
+apenas
+probablemente
+seguramente|seguro
+especialmente
+por fin|finalmente
+de repente
+inmediatamente
+mientras tanto
+recientemente
+en el futuro
+antes
+después
+al principio
+al final
+una vez
+dos veces
+de todos modos
+en todas partes
+en algún lugar
+en ninguna parte
+alguien
+nadie
+mutuamente|el uno al otro
+mismo
+bastante
+demasiado
+un poco
+el pasado
+el futuro
+el presente
+el siglo
+la década
+el calendario
+el plazo
+el principio|el comienzo
+el final|el fin
+la mitad|el medio
+diario
+semanal
+mensual
+anual
+la última vez
+la próxima vez
+la medianoche
+la madrugada
+la estación
+la duración
+los muebles
+la estantería
+la alfombra
+la cortina
+el espejo
+la almohada
+la manta
+la toalla
+el jabón
+el champú
+el cepillo de dientes
+la calefacción
+la electricidad|la luz
+la basura
+la lavadora
+la nevera|el frigorífico
+la cocina|el fogón
+el horno
+el lavavajillas
+el microondas
+la pared
+el suelo
+el techo
+el tejado
+el sótano
+la planta baja
+el casero|el propietario
+el inquilino
+el barrio
+la fianza
+el contrato
+el anuncio
+el metro cuadrado
+mudarse a|instalarse
+mudarse de
+ordenar
+planchar
+colgar
+encender
+apagar
+la receta
+el ingrediente
+la comida
+el tentempié|el aperitivo
+el postre
+el entrante
+el plato principal
+la carne de res|la ternera
+la carne de cerdo
+el jamón
+la cebolla
+el ajo
+la zanahoria
+el pepino
+el limón
+la fresa
+la uva
+la cereza
+el aceite
+el vinagre
+la pimienta
+la harina
+la miel
+la mermelada
+el yogur
+la nata|la crema
+la cuchara
+el tenedor
+el cuchillo
+la olla
+la sartén
+el bol|el cuenco
+la servilleta
+la propina
+vegetariano
+picante
+ácido|agrio
+salado
+amargo
+saber|probar
+el cliente
+el vendedor
+el recibo|el tique
+el cambio|la vuelta
+la moneda
+el billete
+la tarjeta de crédito
+la cuenta
+el descuento
+la calidad
+la marca
+el producto
+la entrega
+el pedido
+la garantía
+la queja|la reclamación
+cambiar
+probarse
+ahorrar
+gastar
+pedir prestado
+prestar
+entregar
+comparar
+elegir|escoger
+contar
+pesar
+empacar|hacer la maleta
+desempacar|deshacer la maleta
+envolver
+el jersey|el suéter
+la camiseta
+los vaqueros|los jeans
+el calcetín
+la bota
+el sombrero
+la gorra
+la bufanda
+el guante
+el cinturón
+las gafas
+el paraguas
+el anillo
+el reloj
+el traje
+el bolsillo
+el botón
+la moda
+el estilo
+el estampado|el diseño
+ajustado|estrecho
+ancho|holgado
+cómodo
+elegante
+moderno
+guapo|bonito
+feo
+delgado
+gordo
+alto
+la salud
+la enfermedad
+el medicamento
+la receta médica
+el paciente
+el enfermero
+el dentista
+la emergencia|la urgencia
+la ambulancia
+el accidente
+la herida|la lesión
+la sangre
+el corazón
+la piel
+el hueso
+la rodilla
+el hombro
+la cara
+la barbilla
+la tos
+el dolor de cabeza
+la gripe
+la alergia
+el seguro
+la dieta
+toser
+descansar
+recuperarse
+examinar
+el sentimiento
+el miedo
+la alegría
+el enfado|la rabia
+la preocupación
+la suerte
+el amor
+la esperanza
+la sorpresa
+el aburrimiento
+enfadado
+nervioso
+asustado
+orgulloso
+solo|solitario
+aburrido
+satisfecho
+decepcionado
+sorprendido
+emocionado
+educado
+maleducado
+honesto|sincero
+paciente
+perezoso|vago
+trabajador
+tímido
+curioso
+estricto
+generoso
+la relación
+la pareja
+el marido|el esposo
+la esposa|la mujer
+el compañero|la pareja
+el bebé
+la juventud
+el adulto
+el jubilado
+el conocido
+el pariente
+la visita
+el encuentro
+la conversación
+la pelea|la discusión
+el divorcio
+el nacimiento
+la muerte
+el entierro|el funeral
+la felicitación|felicidades
+separarse
+conocer
+invitar
+felicitar
+discutir|pelearse
+besar
+abrazar
+confiar
+echar de menos|extrañar
+el puesto
+la solicitud
+la entrevista de trabajo|la entrevista
+el sueldo|el salario
+el empleado
+el empleador|el empresario
+el equipo
+la atención al cliente
+la reunión
+el proyecto
+la tarea
+la experiencia
+la habilidad
+la formación
+las prácticas
+desempleado|en paro
+la jubilación
+las horas extra
+el turno
+la fábrica
+la industria
+el ingeniero
+el abogado
+el policía
+el cocinero
+el camarero
+el mecánico
+el agricultor|el campesino
+el artesano
+el periodista
+el artista
+el músico
+el secretario
+el gerente
+ganar
+solicitar|presentarse
+contratar
+despedir
+tener éxito
+la educación
+la asignatura
+la clase|la lección
+los deberes
+la nota
+el certificado
+el título
+la biblioteca
+el diccionario
+la gramática
+el vocabulario
+el error
+el conocimiento
+las matemáticas
+la historia
+la geografía
+la ciencia
+el aula
+la pizarra
+el lápiz
+aprobar
+suspender
+practicar
+traducir
+pronunciar
+corregir
+preparar
+recordar|acordarse
+apuntar|anotar
+describir
+el viaje
+la agencia de viajes
+el turista
+el monumento|el lugar de interés
+el guía
+el recuerdo|el souvenir
+la reserva
+la habitación individual
+la habitación doble
+la recepción
+la frontera
+la aduana
+el visado|la visa
+el extranjero
+el extranjero
+el retraso
+la conexión
+el horario
+el asiento
+el vuelo
+la autopista
+el tráfico
+el atasco
+la gasolinera
+el aparcamiento|el estacionamiento
+el conductor
+el carné de conducir|la licencia de conducir
+la moto|la motocicleta
+el camión
+el puerto
+la tienda de campaña
+el camping
+la playa
+la isla
+la costa
+aterrizar
+despegar
+cruzar
+perderse
+el ayuntamiento
+la policía
+los bomberos
+la embajada
+la oficina|la administración
+la inscripción|el registro
+la cola|la fila
+el vecindario
+el edificio
+la torre
+el castillo|el palacio
+el monumento
+la fuente
+la acera
+el paso de peatones
+el peatón
+el zoo|el zoológico
+la piscina
+el estadio
+la peluquería|el peluquero
+la lavandería
+el quiosco
+la galería
+la exposición
+el evento
+la entrada
+el horario de apertura
+las afueras
+la capital
+el medio ambiente
+el clima
+la temperatura
+la tormenta
+la tormenta eléctrica
+la niebla
+el hielo
+el cielo
+la estrella
+la luna
+la tierra
+el mundo
+el paisaje
+el campo
+el prado
+la colina
+el valle
+la piedra
+la arena
+la hierba|el césped
+la hoja
+la planta
+el pájaro
+el caballo
+la vaca
+el cerdo
+la oveja
+el insecto
+el reciclaje
+la energía
+la contaminación
+proteger
+tirar
+separar
+crecer
+nevar
+soplar
+soleado
+nublado
+mojado
+los medios
+las noticias
+el programa
+la publicidad|el anuncio
+el artículo
+la revista
+el titular
+la pantalla
+el teclado
+la contraseña
+la página web|el sitio web
+la aplicación|la app
+el archivo
+los datos
+la batería
+el cargador
+la cámara
+el vídeo|el video
+la llamada
+el contestador
+el sobre
+el sello
+el paquete
+el remitente
+el destinatario
+descargar
+subir
+guardar
+borrar|eliminar
+imprimir
+hacer clic
+teclear|escribir
+iniciar sesión|entrar
+chatear
+enviar|mandar
+recibir
+contestar|responder
+informar
+informar sobre|contar
+discutir|debatir
+el tiempo libre|el ocio
+el club
+el equipo
+el partido
+el gol|la meta
+el jugador
+el aficionado|el fan
+la pelota|el balón
+el tenis
+el baloncesto
+el gimnasio
+la excursión a pie|la caminata
+el paseo en bici
+el arte
+la cultura
+la literatura
+la novela
+el poema
+la pintura
+el instrumento
+la guitarra
+el piano
+la banda|el grupo
+el baile
+la entrada
+la función|la actuación
+el actor
+el público
+hacer senderismo
+andar en bici|montar en bicicleta
+hacer footing|correr
+esquiar
+escalar
+entrenar
+coleccionar
+tejer
+relajarse
+disfrutar
+aplaudir
+participar
+el día festivo
+la Navidad
+la Pascua|la Semana Santa
+el Año Nuevo
+la tradición
+la costumbre
+la religión
+la vela
+la decoración
+la celebración|la fiesta
+aceptar
+rechazar
+estar de acuerdo
+permitir
+prohibir
+decidir
+planear|planificar
+organizar
+prometer
+proponer|sugerir
+recomendar
+aconsejar
+advertir|avisar
+quejarse
+disculparse|pedir perdón
+agradecer
+saludar
+presentar
+imaginarse
+dudar
+preguntarse
+notar|darse cuenta
+reconocer
+cambiar
+mejorar
+subir|aumentar
+bajar|disminuir
+desarrollar
+producir|fabricar
+crear
+destruir
+romper
+caer|caerse
+dejar caer
+tirar|lanzar
+atrapar|coger
+tirar de
+empujar
+llevar|cargar
+levantar
+sostener|sujetar
+esconder
+salvar|rescatar
+luchar
+matar
+morir
+nacer
+crecer|criarse
+criar|educar
+dar de comer|alimentar
+cuidar
+comprobar|revisar
+controlar
+medir
+quedar bien|caber
+sentar bien|quedar
+mezclar
+cortar
+hervir
+freír
+congelar|helarse
+derretirse
+quemar|arder
+oler
+tocar
+llamar a la puerta|golpear
+sonar|tocar el timbre
+susurrar
+gritar
+sonreír
+soñar
+esperar a
+darse prisa
+llegar tarde|retrasarse
+acostumbrarse
+interesarse
+alegrarse
+tener miedo
+tener razón
+depender
+necesario
+útil
+peligroso
+seguro
+limpio
+sucio
+seco
+blando|suave
+duro
+pesado
+ligero
+grueso|gordo
+fino|delgado
+ancho
+estrecho
+profundo
+alto
+bajo
+redondo
+afilado
+fuerte
+débil
+rico
+pobre
+famoso
+popular|querido
+normal
+raro|extraño
+típico
+privado
+público
+extranjero|ajeno
+internacional
+nacional
+sencillo|simple
+complicado
+emocionante
+aburrido
+terrible
+maravilloso
+perfecto
+auténtico|real
+falso
+parecido|similar
+igual|mismo
+entero
+único
+principal
+vivo
+muerto
+embarazada
+divorciado
+silencioso|tranquilo
+ruidoso
+lleno|abarrotado
+práctico
+gratis|gratuito
+la razón|el motivo
+el resultado
+el efecto
+el objetivo|la meta
+el plan
+la opinión
+el consejo
+la decisión
+la posibilidad
+la oportunidad
+el peligro
+la diferencia
+la ventaja
+la desventaja
+la regla
+la ley
+el derecho
+el deber
+la libertad
+la paz
+la guerra
+la política
+el gobierno
+la sociedad
+la población
+la economía
+el éxito
+la verdad
+el secreto
+el sueño
+el recuerdo
+el hecho
+la situación
+el estado
+la parte
+el tipo|la clase
+la manera|el modo
+la cantidad
+por ciento
