@@ -149,7 +149,7 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
   for (const { content } of Object.values(world.cities)) {
     const cur = curriculoDe(content.lang)
     if (!cur || !NORTE_COBRADO.includes(content.id)) continue
-    it(`${content.id}: toda cena declara itens reais do currículo e usa as formas deles`, () => expect(conferirNorte(content, cur)).toEqual([]))
+    it(`${content.id}: toda cena declara itens reais do currículo e usa as formas deles`, () => expect(conferirNorte(content, cur, Object.values(CURRICULOS).filter(c => c !== cur))).toEqual([]))
   }
   it('Kyoto: Tanaka serve o pedido de bebida e o Haruto puxa conversa sobre trabalho', () => {
     const s = servidoPor(world.cities.kyoto!.content)
@@ -183,6 +183,17 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
       expect(cob.find(c => c.item === id)?.jogadorDiz, id).toBe(true)
     }
   })
+})
+
+it('Cairo aceita currículo complementar da mesma cidade e exige a forma escrita', () => {
+  const id = 'ar.esc.alif-baa-u02'
+  const city = { ...world.cities.kyoto!.content, id: 'cairo', lang: 'arz', npcs: [],
+    dialog: { A1: { placa: { curriculo: [id], lines: [{ who: 'placa', de: 'بَ، تِ؟', pt: 'letras' }], choices: [] } }, A2: {}, B1: {} } }
+  expect(conferirNorte(city, CURRICULOS.arz)).toHaveLength(1)
+  expect(conferirNorte(city, CURRICULOS.arz, [CURRICULOS.ar])).toEqual([])
+  expect(conferirNorte(city, CURRICULOS.arz, [{ ...CURRICULOS.ar, cidade: 'outra' }])).toHaveLength(1)
+  city.dialog.A1.placa.lines[0].de = 'خ'
+  expect(conferirNorte(city, CURRICULOS.arz, [CURRICULOS.ar])).toHaveLength(1)
 })
 
 import { FICHAS_FREIBURG, PERCURSO_DE } from '../content/conversa/freiburg.ts'

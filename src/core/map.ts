@@ -10,15 +10,15 @@ import type { Vec } from './types.ts'
 /** Modelo pintado (public/modelos/<nome>.glb) que substitui o desenho simples; a colisão continua a da caixa.
  * `giro` em radianos sobre y (0 = frente do modelo para +x, a convenção do Tripo, medida nos .glb); `area` ocupa outra pegada (ex.: o Münster inteiro). */
 export interface Marco { nome: string; giro?: number; area?: { x: number; z: number; w: number; d: number } }
-export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' | 'machiya' | 'templo' | 'torii' | 'torre-tambor' | 'mesquita' | 'loja-xian' | 'paifang' | 'quiosque'; modelo?: Marco; parteDe?: string
+export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' | 'machiya' | 'templo' | 'torii' | 'cairo' | 'mesquita' | 'arco' | 'torre-tambor' | 'loja-xian' | 'paifang' | 'quiosque'; modelo?: Marco; parteDe?: string
   /** Casario: lado da fachada (senão, o voltado para o centro) e kit próprio (senão, o do mapa). */
   frente?: '+x' | '-x' | '+z' | '-z'; kit?: string[] }
 export interface Prop { x: number; z: number; kind: 'arvore' | 'fonte' | 'grade' | 'banco' | 'estojo'; r?: number; modelo?: Marco }
 
 export interface MapData {
   /** Arquitetura da cidade: 'europa' (padrão: enxaimel, calcário, casario pintado ao fundo), 'japao' (render/japao.ts)
-   * ou 'china' (render/china.ts). Fora de 'europa', nada de fachada, telhado de duas águas nem casario europeu ao fundo. */
-  estilo?: 'europa' | 'japao' | 'china'
+   * ou 'egito' (render/egito.ts) ou 'china' (render/china.ts). Fora de 'europa', nada de fachada, telhado de duas águas nem casario europeu ao fundo. */
+  estilo?: 'europa' | 'japao' | 'egito' | 'china'
   /** Gente sem fala da cidade (core/multidao.ts); Freiburg usa content/multidao-freiburg.ts se ausente. */
   multidao?: ConteudoMultidao
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number }
