@@ -57,7 +57,7 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
     const so = [...new Set(Object.values(corpo.gestos).flat())] as string[]
     const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so)
     const v: Vivo = { f, ator: a, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }
-    if (!a) return v
+    if (!a || parado) return v // cena descartada durante a carga: não pendura malha na streetRoot morta
     a.root.scale.setScalar(0.96 + f.matiz * 0.08)
     tingir(a.root, f.matiz)
     a.root.visible = false
