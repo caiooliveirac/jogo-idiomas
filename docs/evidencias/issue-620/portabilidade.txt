@@ -1,0 +1,23 @@
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/strasbourg-portabilidade.test.ts > pacotes limpos: zero campos fantasmas de Freiburg nas 4 cidades não-Freiburg > validarPacoteCidade aprova as 5 cidades do mundo 4ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > pacotes limpos: zero campos fantasmas de Freiburg nas 4 cidades não-Freiburg > tuning só tem { gloss, marker }; âncoras só têm start/lookAt; sem ramos do Bächle 2ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > pacotes limpos: zero campos fantasmas de Freiburg nas 4 cidades não-Freiburg > nenhum arquivo de conteúdo das 4 cidades (nem o JSON de Strasbourg) cita os campos fantasmas 23ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > pacotes limpos: zero campos fantasmas de Freiburg nas 4 cidades não-Freiburg > multidão declarada no mapa: cairo, xian e freiburg 0ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > pacotes limpos: zero campos fantasmas de Freiburg nas 4 cidades não-Freiburg > a espera da corrida é metadado do desafio, não hardcode da UI 0ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > Strasbourg como pacote completo (prova de portabilidade) > o pacote deriva geografia, idioma, elenco, quests e memória sem inventar nada 4ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > Strasbourg como pacote completo (prova de portabilidade) > densidade preservada: npcsUteis 12, opcoesSimultaneas 11 (e Freiburg intacta) 4ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > Strasbourg como pacote completo (prova de portabilidade) > chegada nos três níveis: mesma engine, orientação pelo lookAt, nenhuma atividade de Freiburg 4ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > ciclo completo em Strasbourg com o motor genérico > Madame Roux, Henri, Camille e Théo/estojo abrem pelo mesmo passo de Freiburg 22ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > ciclo completo em Strasbourg com o motor genérico > viagem ida/volta com Freiburg pelo trem declarativo 1ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > ciclo completo em Strasbourg com o motor genérico > painel e minimapa derivam do pacote (carimbos, estação, dica) 6ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > ciclo completo em Strasbourg com o motor genérico > save/reload: o progresso de Strasbourg volta pelo mesmo caminho de Freiburg 10ms
+ ✓ src/core/strasbourg-portabilidade.test.ts > ciclo completo em Strasbourg com o motor genérico > nova visita preserva o Théo a partir do que o pacote declara (e só ele) 9ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  19:18:08
+   Duration  1.36s (import 43%, transform 43%, tests 14%, worker 1%)
+
+exit: 0

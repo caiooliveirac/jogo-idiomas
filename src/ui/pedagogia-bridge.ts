@@ -257,16 +257,17 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   const s = g.state
   const chs = g.city.challenges ?? []
   const out: NpcChoiceStatus[] = []
-  // Participantes de atividade que o pacote ainda não declara como NPC (compatibilidade até t2/#620).
-  const noPacote = new Set(g.city.npcs.map(n => n.id))
-  for (const st of npcsAtividade(g)) if (!noPacote.has(st.npcId)) out.push(st)
+  // Participantes de atividade: o bloco de compatibilidade fornece o status completo (t5 religa ao
+  // hook do núcleo). Desde t1 (#619) a Lena também está em city.npcs: entra uma vez só, aqui.
+  const daAtividade = npcsAtividade(g)
+  const idsAtividade = new Set(daAtividade.map(st => st.npcId))
+  for (const st of daAtividade) out.push(st)
   for (const n of g.city.npcs) {
-    // Morador conduzido por atividade (t1: Lena é NPC real do pacote) entra pelo hook genérico,
-    // mesmo sem nó/storylet próprio: a conversa, o progresso e a disponibilidade vêm da atividade.
-    const atividade = npcStatusAtividade(g, n.id)
-    if (!atividade && !npcIsInteractive(g.city, n)) continue
+    // Morador já listado acima como participante de atividade não duplica no quadro.
+    if (idsAtividade.has(n.id)) continue
+    if (!npcIsInteractive(g.city, n)) continue
     const p = npcProgress(s, g.city, n.id)
-    if (!atividade && (n.if || !n.node) && !p.available && !p.done) continue
+    if ((n.if || !n.node) && !p.available && !p.done) continue
     const ch = chs.find(c => c.contexto.npc === n.id)
     const base: NpcChoiceStatus = {
       npcId: n.id,
@@ -280,6 +281,7 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
       available: p.available || npcHasKnowledge(g, n.id),
       focused: s.activeNpcFocus === n.id,
     }
+    const atividade = npcStatusAtividade(g, n.id)
     out.push(atividade ? { ...base, ...atividade } : base)
   }
   return out

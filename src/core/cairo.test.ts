@@ -224,9 +224,9 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
 describe("Cairo: mapa da Shari' al-Muizz", () => {
   it('estilo egípcio: sem água, sem Bächle, sem telhado europeu, sem kit de casas nem mosaicos', () => {
     expect(cairoMapa.estilo).toBe('egito')
-    expect(cairoMapa.water).toEqual([])
-    expect(cairoMapa.branchOk).toEqual([])
-    expect(cairoMapa.branchWrong).toEqual([])
+    expect(cairoMapa.water).toBeUndefined()
+    expect(cairoMapa.branchOk).toBeUndefined()
+    expect(cairoMapa.branchWrong).toBeUndefined()
     expect(cairoMapa.kitCasas).toBeUndefined()
     expect(cairoMapa.mosaicos).toBeUndefined()
     expect(cairoMapa.canais).toBeUndefined()
@@ -297,7 +297,7 @@ describe("Cairo: mapa da Shari' al-Muizz", () => {
 
   it('âncoras, moradores, estação e rótulos ficam na rua livre; rótulos bilíngues', () => {
     const a = cairoMapa.anchors
-    for (const p of [a.start, a.hug!, a.lena!, a.lenaWait!, cairoMapa.stations![0].at, ...cairo.npcs.map(n => n.at)]) {
+    for (const p of [a.start, ...(a.lookAt ? [a.lookAt] : []), cairoMapa.stations![0].at, ...cairo.npcs.map(n => n.at)]) {
       expect(isBlocked(cairoMapa, p), JSON.stringify(p)).toBe(false)
     }
     for (const l of cairoMapa.labels) expect(l.text, l.text).toMatch(/[؀-ۿ].* · .*[A-Za-z]/)

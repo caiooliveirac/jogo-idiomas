@@ -42,13 +42,19 @@ describe('hooks genéricos de atividade na cidade sintética (sem Freiburg)', ()
     expect(faseExploravel('fim')).toBe(false)
   })
 
-  it('workClock lê o relógio de trabalho do núcleo (workClock canônico do t1; hugWork virou espelho legado)', () => {
+  it('workClock lê o relógio de trabalho do núcleo (workClock desde t1; hugWork é fallback legado)', () => {
+    const original = (g.state as unknown as { workClock?: number }).workClock
     expect(workClock(g)).toBe(0)
-    g.state.workClock = 0.42
-    expect(workClock(g)).toBe(0.42)
-    g.state.workClock = 0.7
+    g.state.hugWork = 0.42
+    expect(workClock(g)).toBe(0) // o campo do núcleo vence o espelho legado
+    ;(g.state as unknown as { workClock: number }).workClock = 0.7
     expect(workClock(g)).toBe(0.7)
-    g.state.workClock = 0
+    // Estado legado (anterior a t1), sem workClock: cai no hugWork.
+    delete (g.state as unknown as { workClock?: number }).workClock
+    expect(workClock(g)).toBe(0.42)
+    // Restaura o estado do núcleo para os demais testes deste describe.
+    ;(g.state as unknown as { workClock: number }).workClock = original ?? 0
+    g.state.hugWork = 0
   })
 
   it('o desafio sintético não tem espera declarativa: pode começar já', () => {

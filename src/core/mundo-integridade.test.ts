@@ -102,9 +102,16 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
           v: _version, tuning, dialog: _d, npcs: _n, storylets: _s, challenges: _c,
           travelLeads: _t, clueNotes: _cn, clueAliases: _ca, speakers: _sp, lexicon, ...rest
         } = pack
+        // Tuning limpo (#620): sem campos fantasmas de Freiburg; a conversão null → Infinity só vale
+        // quando o pacote JSON ainda declara boatVisible (espelho legado da atividade).
         expect(city.tuning, file).toEqual(
-          Object.fromEntries(LEVELS.map(l => [l, { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
+          Object.fromEntries(LEVELS.map(l => [l, tuning[l].boatVisible === undefined
+            ? { ...tuning[l] }
+            : { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
         )
+        for (const lv of LEVELS) {
+          expect(Object.keys(city.tuning[lv]).sort(), `${file}.${lv}`).toEqual(['gloss', 'marker'])
+        }
         for (const [key, value] of Object.entries(rest)) {
           if (id === 'strasbourg' && (key === 'intro' || key === 'barks')) continue
           expect(city[key as keyof typeof city], `${file}.${key}`).toEqual(value)

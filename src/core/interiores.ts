@@ -117,6 +117,10 @@ export interface InteriorFixtureDef {
   color?: string
   stock?: InteriorFixtureStock
   sign?: string
+  /** Texto explícito da lousa/quadro (linhas separadas por \n); sem ele o render não inventa texto (#620, t3 lê). */
+  text?: string
+  /** Rótulos explícitos de mapa de parede (ex.: cidades do Alto Reno), em frações 0..1 da largura/altura do quadro. */
+  rotulos?: { texto: string; x: number; y: number }[]
   interactAt?: Vec
   interactRadius?: number
   interaction?: InteriorInteraction
@@ -143,6 +147,8 @@ export interface InteriorNpcDef {
   apron?: string
   scale?: number
   modelo?: string
+  /** Objeto que o morador carrega na mão (nome do modelo em public/modelos/); só dado, o render decide o desenho. */
+  objetoMao?: string
   work?: InteriorNpcWorkDef
   interactRadius?: number
   interaction?: InteriorInteraction

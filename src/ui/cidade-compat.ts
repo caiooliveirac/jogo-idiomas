@@ -165,6 +165,9 @@ export function subtituloDaCidade(city: CityContent): string | undefined {
 
 /** O que sobrevive à nova visita: desafios, prefixos de flags e prefixos de nós (t2 declara no pacote). */
 export function preservarEmNovaVisita(content: CityContent | undefined): { desafios: string[]; flags: string[]; nos: string[] } {
+  // t2 (#620): o pacote de cidade declara a memória da nova visita; o fallback abaixo só vale sem declaração.
+  const doPacote = content?.pacote?.preservarEmNovaVisita
+  if (doPacote) return { desafios: doPacote.desafios ?? [], flags: doPacote.flags ?? [], nos: doPacote.nos ?? [] }
   const decl = (content as PacoteEstendido | undefined)?.preservarEmNovaVisita
   if (decl) return { desafios: decl.desafios ?? [], flags: decl.flags ?? [], nos: decl.nos ?? [] }
   // Fallback transitório: memória única do Théo (#48) enquanto o pacote não a declara.
