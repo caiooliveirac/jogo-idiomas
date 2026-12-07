@@ -10,6 +10,7 @@ const p = (n: Level, a1: string, a2: string, b1: string) => (n === 'A1' ? a1 : n
 // Cenas curtas sem tradução (`semGlosa: true`) abertas por escolha do jogador a partir de `joris_c2` e `mia_c2`.
 // Mantêm o mesmo `set`, `reward` e `rewardOnce` do capítulo pai para nunca travar o enredo.
 const jorisOhne = (n: Level): Dialog[string] => ({
+  curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
   semGlosa: true,
   lines: [
     { who: 'joris', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -29,6 +30,7 @@ const jorisOhne = (n: Level): Dialog[string] => ({
 })
 
 const miaOhne = (n: Level): Dialog[string] => ({
+  curriculo: ['de.gram.verbos-modais-basicos', 'de.can.dizer-dias-da-semana', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
   semGlosa: true,
   lines: [
     { who: 'mia', de: p(n, 'Super, ohne Hilfe!', 'Super, heute ohne Hilfe!', 'Super, heute ohne Hilfe!'), pt: 'Demais, hoje sem ajuda!' },
@@ -49,6 +51,7 @@ const miaOhne = (n: Level): Dialog[string] => ({
 
 const A1: Dialog = {
   sommer_oi: {
+    curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.dar-e-entender-instrucoes', 'de.can.falar-de-oficina-e-conserto'],
     lines: [
       { who: 'sommer', de: 'Guten Tag. Das ist meine Werkstatt. Bitte ruhig!', pt: 'Boa tarde. Esta é a minha oficina. Silêncio, por favor!' },
       { who: 'sommer', de: 'Yilmaz schickt Sie? Gut.', pt: 'A Yilmaz mandou você? Ótimo.', if: 'pista:werkstatt' },
@@ -70,6 +73,7 @@ const A1: Dialog = {
     ],
   },
   lenz_oi: {
+    curriculo: ['de.can.perguntar-sobre-coisas', 'de.can.ler-avisos-e-placas-locais', 'de.gram.adjetivo-com-sein'],
     lines: [
       { who: 'lenz', de: 'Sehen Sie hier? Alte Maße für Brot. Am Münster!', pt: 'Vê aqui? Medidas antigas de pão. No Münster!' },
     ],
@@ -87,6 +91,7 @@ const A1: Dialog = {
     ],
   },
   seidel_oi: {
+    curriculo: ['de.can.dizer-dias-da-semana', 'de.can.pedir-comida-e-bebida', 'de.gram.acusativo-basico'],
     lines: [
       { who: 'seidel', de: 'Willkommen in der Weinstube!', pt: 'Bem-vindo à Weinstube!' },
       { who: 'seidel', de: 'Heute ist Stammtisch! Herr Meier ist schon da.', pt: 'Hoje tem Stammtisch! O Herr Meier já chegou.', if: 'dia:qui' },
@@ -108,6 +113,7 @@ const A1: Dialog = {
     ],
   },
   joris_c2: {
+    curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.descrever-moradia-e-espaco', 'de.can.falar-de-oficina-e-conserto'],
     lines: [
       { who: 'joris', de: 'Hallo! Hast du eine Werkstatt für mich?', pt: 'Oi! Tem uma oficina para mim?' },
     ],
@@ -124,6 +130,7 @@ const A1: Dialog = {
   },
   joris_ohne: jorisOhne('A1'),
   mia_c2: {
+    curriculo: ['de.can.dizer-dias-da-semana', 'de.can.dizer-datas-e-aniversarios', 'de.can.combinar-encontro-simples'],
     lines: [
       { who: 'mia', de: 'Joris macht Holz für mein Boot!', pt: 'O Joris está fazendo madeira para o meu barco!' },
       { who: 'mia', de: 'Heute ist Samstag! Heute ist das Rennen!', pt: 'Hoje é sábado! Hoje é a corrida!', if: 'dia:sab' },
@@ -137,6 +144,7 @@ const A1: Dialog = {
   },
   mia_ohne: miaOhne('A1'),
   hoffmann_c2: {
+    curriculo: ['de.gram.perfekt-irregulares-e-sein', 'de.gram.adjetivo-com-sein'],
     lines: [
       { who: 'hoffmann', de: 'Der Doktor hat die Brezel gemessen? Und?', pt: 'O doutor mediu a Brezel? E aí?' },
     ],
@@ -153,6 +161,7 @@ const A1: Dialog = {
     ],
   },
   yilmaz_c2: {
+    curriculo: ['de.can.contar-o-que-fez-no-passado', 'de.can.falar-do-dia-de-trabalho', 'de.gram.imperativo-sie'],
     lines: [
       { who: 'yilmaz', de: 'Ich habe es gewusst! Die Brezeln sind richtig.', pt: 'Eu sabia! Os pretzels estão certos.' },
       { who: 'yilmaz', de: 'Eine kleine Brezel für Kinder? Wie schön!', pt: 'Uma mini-Brezel para crianças? Que fofo!', if: 'pao:aufgeklaert' },
@@ -164,6 +173,7 @@ const A1: Dialog = {
     ],
   },
   meier_c2: {
+    curriculo: ['de.can.dizer-dias-da-semana', 'de.gram.imperativo-sie', 'de.can.contar-um-evento'],
     lines: [
       { who: 'meier', de: 'Na ja … die Brezeln sind also nicht kleiner.', pt: 'Pois é… então os pretzels não estão menores.' },
       { who: 'meier', de: 'Schön, dass Sie am Donnerstag da waren!', pt: 'Que bom que você veio na quinta!', if: 'stammtisch:dabei' },
@@ -179,6 +189,7 @@ const A1: Dialog = {
 
 const A2: Dialog = {
   sommer_oi: {
+    curriculo: ['de.can.apresentar-um-tema-curto'],
     lines: [
       { who: 'sommer', de: 'Guten Tag. Willkommen in meiner Werkstatt. Bitte ruhig, die Uhren brauchen Ruhe.', pt: 'Boa tarde. Bem-vindo à minha oficina. Silêncio, por favor: os relógios precisam de calma.' },
       { who: 'sommer', de: 'Frau Yilmaz hat Sie geschickt? Dann sind Sie willkommen.', pt: 'A Frau Yilmaz mandou você? Então é bem-vindo.', if: 'pista:werkstatt' },
@@ -200,6 +211,7 @@ const A2: Dialog = {
     ],
   },
   lenz_oi: {
+    curriculo: ['de.can.falar-de-cultura-e-historia'],
     lines: [
       { who: 'lenz', de: 'Sehen Sie diese Zeichen am Münster? Das sind alte Maße für Brot.', pt: 'Vê esses sinais no Münster? São medidas antigas de pão.' },
     ],
@@ -216,6 +228,7 @@ const A2: Dialog = {
     ],
   },
   seidel_oi: {
+    curriculo: ['de.can.apresentar-lugar-ou-restaurante'],
     lines: [
       { who: 'seidel', de: 'Willkommen in der Weinstube am Bächle!', pt: 'Bem-vindo à Weinstube am Bächle!' },
       { who: 'seidel', de: 'Heute ist Donnerstag, also Stammtisch. Herr Meier sitzt schon da.', pt: 'Hoje é quinta, então tem Stammtisch. O Herr Meier já está sentado.', if: 'dia:qui' },
@@ -252,6 +265,7 @@ const A2: Dialog = {
   },
   joris_ohne: jorisOhne('A2'),
   mia_c2: {
+    curriculo: ['de.can.fazer-comparacoes'],
     lines: [
       { who: 'mia', de: 'Joris macht das Holz für mein Boot!', pt: 'O Joris está fazendo a madeira do meu barco!' },
       { who: 'mia', de: 'Heute ist Samstag! Heute ist endlich das Rennen!', pt: 'Hoje é sábado! Hoje finalmente é a corrida!', if: 'dia:sab' },
@@ -265,6 +279,7 @@ const A2: Dialog = {
   },
   mia_ohne: miaOhne('A2'),
   hoffmann_c2: {
+    curriculo: ['de.gram.comparativo-e-superlativo'],
     lines: [
       { who: 'hoffmann', de: 'Der Doktor hat die Brezel gemessen? Was hat er gesagt?', pt: 'O doutor mediu a Brezel? O que ele disse?' },
     ],
@@ -279,6 +294,7 @@ const A2: Dialog = {
     ],
   },
   yilmaz_c2: {
+    curriculo: ['de.gram.adjetivo-apos-artigo-indefinido'],
     lines: [
       { who: 'yilmaz', de: 'Ich habe es doch gewusst! Die Brezeln sind richtig.', pt: 'Eu bem que sabia! Os pretzels estão certos.' },
       { who: 'yilmaz', de: 'Eine kleine Brezel für die Kinder? Wie schön!', pt: 'Uma mini-Brezel para as crianças? Que fofo!', if: 'pao:aufgeklaert' },
@@ -290,6 +306,7 @@ const A2: Dialog = {
     ],
   },
   meier_c2: {
+    curriculo: ['de.gram.oracao-com-dass'],
     lines: [
       { who: 'meier', de: 'Na ja … die Brezeln sind also doch nicht kleiner.', pt: 'Pois é… então os pretzels não estão menores mesmo.' },
       { who: 'meier', de: 'Schön, dass Sie am Donnerstag beim Stammtisch waren!', pt: 'Que bom que você foi ao Stammtisch na quinta!', if: 'stammtisch:dabei' },

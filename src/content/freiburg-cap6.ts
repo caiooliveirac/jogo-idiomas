@@ -14,6 +14,7 @@ const porNivel = (nivel: Level, a1: string, a2: string, b1: string) => (nivel ==
 /** Stammtisch: quatro assuntos que giram pelas semanas (`semana:0..3`): futebol, a Walz do Opa Vogt,
  *  a adivinha da Martina e o domingo no Schauinsland. "Prost!" sempre serve para sair. */
 const quinta = (n: Level): N => ({
+  curriculo: ['de.can.falar-de-esporte-e-competicoes', 'de.can.falar-de-festas-e-tradicoes', 'de.can.relatar-passado-e-justificar', 'de.can.falar-do-tempo-e-clima'],
   lines: [
     { who: 'seidel', de: porNivel(n, 'Donnerstag! Setzen Sie sich!', 'Es ist Donnerstag! Setzen Sie sich zu uns.', 'Es ist wieder Donnerstag! Setzen Sie sich, Ihr Platz ist frei.'), pt: 'É quinta! Sente-se com a gente.' },
     // semana 0: futebol
@@ -57,6 +58,7 @@ const quinta = (n: Level): N => ({
 
 /** Café do Nico, todo dia: com ou sem leite (o "ohne" que serve para tudo). */
 const cafe = (n: Level): N => ({
+  curriculo: ['de.can.pedir-comida-e-bebida', 'de.gram.conectores-und-oder-aber', 'de.gram.preposicao-ohne-acusativo', 'de.can.entender-elogios-e-reagir'],
   lines: [
     { who: 'nico', de: porNivel(n, 'Hallo! Einen Kaffee?', 'Hallo! Einen Kaffee vom Fahrrad?', 'Hallo! Einen frischen Kaffee vom Fahrrad?'), pt: 'Oi! Um café da bicicleta?' },
     { who: 'nico', if: 'semana:3', de: porNivel(n, 'Kalt! Am Berg hat es geschneit.', 'Kalt heute! Oben am Berg hat es geschneit.', 'Kalt heute! Oben auf dem Schauinsland hat es geschneit, sagt Herr Meier.'), pt: 'Que frio! Lá em cima no morro nevou.' },
@@ -75,6 +77,7 @@ const cafe = (n: Level): N => ({
 })
 
 const nicoSemAjuda = (n: Level): N => ({
+  curriculo: ['de.can.falar-de-transporte', 'de.can.falar-de-oficina-e-conserto', 'de.gram.praeteritum-haben-e-sein', 'de.can.falar-de-aprendizagem-e-duvidas'],
   semGlosa: true,
   lines: [
     { who: 'nico', de: porNivel(n, 'Gut, ohne Hilfe!', 'Super, heute ohne Hilfe!', 'Sehr gut, heute versuchen wir es ohne Hilfe!'), pt: 'Ótimo, hoje sem ajuda!' },
@@ -93,6 +96,7 @@ const nicoSemAjuda = (n: Level): N => ({
 })
 
 const vogtSemAjuda = (n: Level): N => ({
+  curriculo: ['de.can.falar-da-familia', 'de.gram.artigos-possessivos', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
   semGlosa: true,
   lines: [
     { who: 'vogt', de: porNivel(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, dann sprechen wir heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -117,6 +121,7 @@ const capitulo = (n: Level): Dialog => ({
   nico_ohne: nicoSemAjuda(n),
   vogt_ohne: vogtSemAjuda(n),
   sommer_c2: {
+    curriculo: ['de.can.falar-do-dia-de-trabalho', 'de.can.apresentar-um-tema-curto', 'de.can.entender-e-dizer-horas', 'de.gram.preposicao-ohne-acusativo'],
     lines: [
       { who: 'sommer', de: porNivel(n, 'Heute bauen wir ein Boot. Für Sie!', 'Heute bauen wir Ihr eigenes Boot.', 'Heute fangen wir mit Ihrem eigenen Boot an. Ein Schritt pro Tag.'), pt: 'Hoje começamos o seu próprio barco. Um passo por dia.' },
       { who: 'sommer', de: porNivel(n, 'Ohne Kaffee arbeite ich nicht!', 'Ohne Kaffee kann ich nicht arbeiten.', 'Ohne meinen Kaffee am Morgen kann ich nicht arbeiten, wissen Sie.'), pt: 'Sem café eu não trabalho!' },
@@ -130,6 +135,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   sommer_c3: {
+    curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.can.dar-e-entender-instrucoes', 'de.can.perguntar-sobre-trabalho-e-estudos', 'de.can.falar-de-escola-e-experiencias'],
     lines: [
       { who: 'sommer', de: porNivel(n, 'Heute sägen wir. Vorsicht!', 'Heute sägen wir das Holz. Vorsicht mit den Fingern!', 'Heute wird gesägt. Vorsicht mit den Fingern, die Säge ist scharf!'), pt: 'Hoje serramos a madeira. Cuidado com os dedos!' },
     ],
@@ -141,6 +147,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   sommer_c4: {
+    curriculo: ['de.can.nomear-cores', 'de.gram.welcher-e-dieser', 'de.can.comprar-e-escolher-itens'],
     lines: [
       { who: 'sommer', de: porNivel(n, 'Jetzt die Farbe. Welche Farbe?', 'Jetzt kommt die Farbe. Welche Farbe möchten Sie?', 'Der letzte Schritt: die Farbe. Welche Farbe soll Ihr Boot haben?'), pt: 'Agora a cor. Qual cor você quer?' },
     ],
@@ -155,6 +162,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   nico_c3: {
+    curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.can.contar-o-que-fez-no-passado', 'de.gram.perfekt-regulares-e-ieren', 'de.can.dar-e-entender-instrucoes'],
     lines: [
       { who: 'nico', de: porNivel(n, 'Frau Sommer hat die Kette repariert!', 'Frau Sommer hat meine Kette repariert. Super!', 'Frau Sommer hat meine Kette repariert, in fünf Minuten!'), pt: 'A Frau Sommer consertou minha corrente!' },
       { who: 'nico', de: porNivel(n, 'Jetzt brauche ich eine Kiste.', 'Jetzt brauche ich eine Kiste für den Kaffee.', 'Jetzt fehlt mir nur noch eine Kiste aus Holz für den Kaffee.'), pt: 'Agora preciso de uma caixa de madeira para o café.' },
@@ -168,6 +176,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   vogt_c2: {
+    curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.can.comprar-e-escolher-itens', 'de.can.entender-e-dizer-horas', 'de.can.fazer-pedido-cortes'],
     lines: [
       { who: 'vogt', de: porNivel(n, 'Nico braucht eine Kiste?', 'Der Nico braucht eine Kiste für Kaffee?', 'Der junge Nico braucht eine Kiste für seinen Kaffee, habe ich gehört?'), pt: 'O Nico precisa de uma caixa para o café?' },
     ],
@@ -180,6 +189,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   nico_c4: {
+    curriculo: ['de.can.parabenizar-e-expressar-emocoes', 'de.can.fazer-comparacoes', 'de.gram.adjetivo-apos-artigo-definido', 'de.can.falar-de-transporte'],
     lines: [
       { who: 'nico', de: porNivel(n, 'Schau! Mein Fahrrad mit Kaffee!', 'Schau mal! Mein Fahrrad mit Kaffee ist fertig!', 'Schau mal! Mein Fahrrad mit Kaffee ist endlich fertig, mit der Kiste von Herrn Vogt!'), pt: 'Olha! Minha bicicleta de café está pronta!' },
     ],

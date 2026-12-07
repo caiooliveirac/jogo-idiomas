@@ -18,7 +18,7 @@ describe('🧭 trilha', () => {
     expect(h).toContain('trilha-licao firme')
     expect(h).toContain('class="trilha-licao nova proxima" data-licao="ja.licao.irodori-a1-02"')
   })
-  it('Freiburg: renderiza a trilha de alemão com lições reais e resolve nomes de NPC (who) e spots', () => {
+  it('Freiburg: renderiza a trilha de alemão com lições reais e mostra onde praticar com moradores e spots', () => {
     const freiburg = world.cities.freiburg!.content
     const h = renderTrilhaHtml(CURRICULOS.de, {}, freiburg)
     expect(h).not.toContain('ainda não tem currículo')
@@ -27,21 +27,12 @@ describe('🧭 trilha', () => {
     expect(h).toContain('Kapitel 1 (Guten Tag!)')
     expect(h).toContain('Netzwerk neu A1 · A1')
     expect(h).toMatch(/netzwerk-neu-a1-01" ?>?[\s\S]*?próxima/)
-    // Simula cenas e morador declarados (jonas tem who:'kind' → 'Jonas'; kroko_schild é spot com speaker:'schild' → 'Schild')
-    const freiburgMarcada = {
-      ...freiburg,
-      npcs: freiburg.npcs.map(n => n.id === 'jonas' ? { ...n, curriculo: ['de.can.cumprimentar'] } : n),
-      dialog: {
-        ...freiburg.dialog,
-        A1: {
-          ...freiburg.dialog.A1,
-          kroko_schild: { ...freiburg.dialog.A1.kroko_schild, curriculo: ['de.can.cumprimentar'] },
-          mosaik_schluessel: { ...freiburg.dialog.A1.mosaik_schluessel, curriculo: ['de.can.cumprimentar'] },
-        },
-      },
-    }
-    const hComOnde = renderTrilhaHtml(CURRICULOS.de, {}, freiburgMarcada)
-    expect(hComOnde).toContain('Onde praticar: Schild, Mosaik, Jonas')
+    // Mostra moradores reais de Freiburg em "Onde praticar:", incluindo resolução de who (jonas → Jonas) e spots (Schild, Mosaik)
+    expect(h).toMatch(/netzwerk-neu-a1-01[\s\S]*?Onde praticar:[^<]*Lena[^<]*Frau Hug/)
+    expect(h).toMatch(/netzwerk-neu-a1-04[\s\S]*?Onde praticar:[^<]*Frau Hug[^<]*Frau Yilmaz/)
+    expect(h).toMatch(/netzwerk-neu-a2-12[\s\S]*?Onde praticar:[^<]*Jonas[^<]*Mosaik/)
+    expect(h).toMatch(/jogo-freiburg-00[\s\S]*?Onde praticar:[^<]*Frau Hug[\s\S]*?Schild/)
+    expect(h).not.toContain('Ainda sem cena nesta cidade')
   })
   it('cidade sem currículo avisa em vez de quebrar', () => expect(renderTrilhaHtml(undefined, {})).toContain('ainda não tem currículo'))
 })

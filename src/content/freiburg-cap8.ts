@@ -15,6 +15,7 @@ const DIA_CHUVA: FlagCond[] = ['dia:ter', 'dia:sex']
 
 const capitulo = (n: Level): Dialog => ({
   yilmaz_dia: {
+    curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.contar-ate-vinte', 'de.can.falar-de-preferencias-alimentares', 'de.gram.moegen-e-moechten'],
     lines: [
       { who: 'yilmaz', de: p(n, 'Guten Morgen!', 'Guten Morgen! Schön, Sie zu sehen.', 'Guten Morgen! Schön, dass Sie wieder auf dem Markt sind.'), pt: 'Bom dia! Que bom te ver na feira.' },
       { who: 'yilmaz', if: DIA_MACA, de: p(n, 'Heute sind die Äpfel super!', 'Heute sind die Äpfel besonders gut!', 'Heute sind die Äpfel besonders gut, ganz frisch aus der Region.'), pt: 'Hoje as maçãs estão especialmente boas!' },
@@ -35,6 +36,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   yilmaz_ohne: {
+    curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.localizar-com-dativo', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
     semGlosa: true,
     lines: [
       { who: 'yilmaz', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute machen wir es ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -52,6 +54,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   meier_dia: {
+    curriculo: ['de.can.falar-do-tempo-e-clima', 'de.can.dar-opiniao-simples', 'de.can.fazer-compras-de-alimentos', 'de.can.falar-de-preferencias-alimentares'],
     lines: [
       { who: 'meier', de: p(n, 'Grüße! Das Wetter heute?', 'Na, was sagt das Wetter heute?', 'Na, wissen Sie schon, was das Wetter heute macht?'), pt: 'E aí, o que o tempo vai fazer hoje?' },
       { who: 'meier', if: DIA_SOL, de: p(n, 'Ich sage: Sonne!', 'Ich sage: heute kommt die Sonne!', 'Ich sage: Heute kommt die Sonne, egal was das Radio sagt!'), pt: 'Eu digo: hoje vem o sol!' },
@@ -70,6 +73,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   meier_ohne: {
+    curriculo: ['de.can.falar-do-tempo-e-clima', 'de.can.meses-e-estacoes', 'de.gram.verbo-werden', 'de.can.falar-de-aprendizagem-e-duvidas'],
     semGlosa: true,
     lines: [
       { who: 'meier', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -87,6 +91,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   hoffmann_dia: {
+    curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.can.falar-da-familia', 'de.gram.adjetivo-apos-artigo-definido'],
     lines: [
       { who: 'hoffmann', de: p(n, 'Hallo! Eine kleine Brezel?', 'Hallo! Eine kleine Brezel für einen Euro?', 'Hallo! Wie wäre es mit einer kleinen Brezel für einen Euro?'), pt: 'Oi! Um pretzel pequeno por um euro?' },
       { who: 'hoffmann', if: 'pao:aufgeklaert', de: p(n, 'Die kleine Brezel ist jetzt berühmt!', 'Seit der Geschichte will jeder die kleine Brezel!', 'Seit der Geschichte mit dem Gerücht will jeder meine kleine Brezel!'), pt: 'Desde a história do boato, todo mundo quer o pretzel pequeno!' },
@@ -104,6 +109,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   hoffmann_ohne: {
+    curriculo: ['de.gram.perguntas-w', 'de.can.localizar-com-dativo', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
     semGlosa: true,
     lines: [
       { who: 'hoffmann', de: p(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
@@ -121,6 +127,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   vogt_kaese: {
+    curriculo: ['de.can.perguntar-como-esta', 'de.gram.pronomes-pessoais-dativo', 'de.gram.pronomes-acusativo-e-fuer', 'de.gram.dativo-com-mit-e-lugar'],
     lines: [
       { who: 'vogt', de: p(n, 'Guten Tag! Wie geht es Ihnen?', 'Guten Tag! Wie geht es Ihnen heute?', 'Guten Tag! Schön, Sie zu sehen. Wie geht es Ihnen?'), pt: 'Boa tarde! Como vai?' },
     ],
