@@ -909,6 +909,12 @@ export const stadtarchivInterior: InteriorDef = {
     { id: 'arq-estante-leste', label: 'Estante de crônicas', kind: 'estante', x: 3.2, z: 1.1, w: 0.6, d: 3.8, bottom: 0, top: 2.4, solid: true, stock: 'livros' },
     {
       id: 'arq-mapa', label: 'Mapa antigo de Freiburg', kind: 'quadro', x: 0, z: 2.875, w: 2.4, d: 0.25, bottom: 0, top: 2.2, solid: true, stock: 'gravuras',
+      // Rótulos do mapa antigo (#621): as duas cidades do Alto Reno, nos mesmos pontos que o render
+      // desenhava como fallback hardcoded — agora são dado da fixture, como na vitrine de gravuras.
+      rotulos: [
+        { texto: 'Freiburg', x: 0.68, y: 0.66 },
+        { texto: 'Straßburg', x: 0.3, y: 0.34 },
+      ],
       interactAt: { x: 0, z: 1.9 }, interactRadius: 1.4,
       interaction: {
         kind: 'inspect', id: 'arq-mapa', actionLabel: 'Olhar o mapa antigo',

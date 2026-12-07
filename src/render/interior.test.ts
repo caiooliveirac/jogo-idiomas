@@ -856,6 +856,48 @@ describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge d
     weber.dispose()
   })
 
+  it('declarações de t2 (#620) atravessam a normalização: objetoMao, texto do quadro e rótulos do mapa', () => {
+    const defs = extractMapInteriors(freiburgMapa)
+    const padariaDef = defs.find(d => d.id === 'padaria-hug')!
+    const weberDef = defs.find(d => d.id === 'antiquario-weber')!
+    const arqDef = defs.find(d => d.id === 'stadtarchiv')!
+    // O Brezel na mão da Frau Hug é dado do interior (objetoMao), não suposição pelo nome do modelo.
+    expect(padariaDef.npcs[0].objetoMao).toBe('hug_brezel')
+    // O quadro do dia renderiza o texto declarado na fixture (sem fallback de Freiburg no render).
+    expect(padariaDef.fixtures.find(f => f.id === 'quadro-dia')?.text).toBe('Bäckerei Hug\nBrezel · Laugenstange\nNusszopf · Frisch!')
+    // Os pontos do mapa de parede vêm dos rótulos declarados, nas mesmas posições do desenho antigo.
+    const pontosEsperados = [
+      { x: 0.68, y: 0.66, label: 'Freiburg' },
+      { x: 0.3, y: 0.34, label: 'Straßburg' },
+    ]
+    expect(weberDef.fixtures.find(f => f.id === 'vitrine-gravuras')?.mapa?.pontos).toEqual(pontosEsperados)
+    expect(arqDef.fixtures.find(f => f.id === 'arq-mapa')?.mapa?.pontos).toEqual(pontosEsperados)
+  })
+
+  it('objeto na mão é genérico: qualquer morador com objetoMao declarado carrega o modelo, sem nome de cidade', async () => {
+    const rawMap = {
+      interiors: [{
+        id: 'oficina-generica', name: 'Oficina', w: 6, d: 5, h: 3,
+        exit: { side: 'south' },
+        fixtures: [],
+        npcs: [{ id: 'zia', who: 'zia', at: { x: 0, z: -1 }, modelo: 'base_old', objetoMao: 'cajado_teste' }],
+      }],
+    }
+    const def = extractMapInteriors(rawMap)[0]
+    expect(def.npcs[0].objetoMao).toBe('cajado_teste')
+    const deps = makeFakeDeps()
+    // O objeto declarado chega ao carregador do ator (que o carrega na mão); o modelo do corpo é o do pacote.
+    const maos: (string | undefined)[] = []
+    const sc = buildInteriorScene(def, {
+      loadModel: deps.loadModel,
+      loadActor: (nome, altura, mao) => { maos.push(mao?.nome); return deps.loadActor(nome, altura) },
+    })
+    await sc.ready()
+    expect(maos).toEqual(['cajado_teste'])
+    expect(deps.actorCalls).toEqual(['base_old'])
+    sc.dispose()
+  })
+
   it('circuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg', () => {
     const defs = extractMapInteriors(freiburgMapa)
     const [padariaDef, weberDef] = defs

@@ -120,10 +120,10 @@ it('modelo pintado acoplado pelo name esconde todo o greybox egípcio (instânci
 })
 
 it('multidão vem do pacote da cidade (map.multidao); o render não registra cidade nenhuma', () => {
-  // Cairo declara a sua multidão no mapa (t2); enquanto o campo não chega, o repasse de transição cobre.
+  // Cairo declara a sua multidão no mapa (t2): o repasse lê a declaração, sem registro por cidade.
+  expect(cairoMapa.multidao).toBe(multidaoCairo)
   expect(multidaoDoMapa(cairoMapa, cairo)).toBe(multidaoCairo)
-  expect(multidaoDoMapa({ ...cairoMapa, multidao: multidaoCairo }, cairo)).toBe(multidaoCairo)
-  // cidade sintética sem multidão e sem registro: fica de fora, sem erro
+  // cidade sintética sem multidão declarada: fica de fora, sem erro
   const synthetic = { ...cairoMapa, multidao: undefined }
   expect(multidaoDoMapa(synthetic, { ...cairo, id: 'cidade-sintetica' })).toBeUndefined()
 })

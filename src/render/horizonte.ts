@@ -301,9 +301,10 @@ function cristas(h?: HorizonteMapa) {
     malha.frustumCulled = false
     grupo.add(malha)
   }
-  // Torre sobre o marco declarado (mirante de aço): um risco fino, como no desenho; só se o pacote declarar
+  // Torre sobre o marco (mirante de aço): um risco fino, como no desenho; só se o pacote declarar
+  // `torre: true` no marco (ex.: Schlossberg). Marco sem torre (Vosges, Higashiyama…) é só o morro.
   const marco = h?.marco
-  if (!marco) return { grupo, mats }
+  if (!marco?.torre) return { grupo, mats }
   const cone = new THREE.ConeGeometry(1.1, 9, 4)
   cone.setAttribute('color', new THREE.Float32BufferAttribute(new Array(cone.attributes.position.count * 3).fill(0.7), 3))
   const malhaTorre = new THREE.Mesh(cone, mats[0])

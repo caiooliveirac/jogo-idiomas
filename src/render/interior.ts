@@ -1586,6 +1586,11 @@ function normalizeFixture(raw: unknown, idx: number): InteriorFixture | null {
   const stockRaw = asString(raw.stock) ?? asString(raw.items) ?? asString(raw.content)
   const validStocks: readonly FixtureStock[] = ['paes', 'livros', 'gravuras', 'mapas', 'cardapio', 'nenhum']
   const stock = stockRaw && (validStocks as readonly string[]).includes(stockRaw) ? (stockRaw as FixtureStock) : undefined
+  // Rótulos do mapa de parede declarados na fixture (`rotulos`, contrato t2): viram os pontos do desenho.
+  const rotulos = Array.isArray(raw.rotulos) ? raw.rotulos.filter(isRecord) : []
+  const pontos = rotulos
+    .map(r => ({ x: asNumber(r.x), y: asNumber(r.y), label: asString(r.texto) ?? asString(r.label) }))
+    .filter((p): p is { x: number; y: number; label: string } => p.x !== undefined && p.y !== undefined && !!p.label)
   return {
     id: asString(raw.id) ?? `fixture-${idx}`,
     kind,
@@ -1598,6 +1603,7 @@ function normalizeFixture(raw: unknown, idx: number): InteriorFixture | null {
     color: asString(raw.color),
     collides: typeof raw.collides === 'boolean' ? raw.collides : typeof raw.solid === 'boolean' ? raw.solid : undefined,
     modelo: asString(raw.modelo),
+    mapa: pontos.length ? { pontos } : undefined,
   }
 }
 
@@ -1631,6 +1637,7 @@ function normalizeNpc(raw: unknown, idx: number): InteriorNpcDef | null {
     scale: asNumber(raw.scale),
     work: normalizeNpcWork(raw.work),
     modelo: asString(raw.modelo),
+    objetoMao: asString(raw.objetoMao),
     facing: asNumber(raw.facing),
   }
 }

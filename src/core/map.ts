@@ -83,8 +83,9 @@ export interface AnchorsMapa {
 export interface HorizonteMapa {
   /** Cristas da mais perto à mais longe: azimute (graus, 0 = +x, anti-horário) onde sobem, altura relativa e cor. */
   cristas: { distancia: number; cor: string; perfil: { azimute: number; altura: number }[] }[]
-  /** Marco sobre o relevo (nome real), na direção `azimute`, para orientar o jogador. */
-  marco?: { nome: string; azimute: number; altura: number }
+  /** Marco sobre o relevo (nome real), na direção `azimute`, para orientar o jogador.
+   * `torre: true` desenha o mirante fino no topo (ex.: Schlossberg); sem isto, só o morro. */
+  marco?: { nome: string; azimute: number; altura: number; torre?: boolean }
   /** Lado baixo/aberto (ex.: uma planície de rio), só descritivo. */
   planicie?: { nome: string; azimute: number }
 }

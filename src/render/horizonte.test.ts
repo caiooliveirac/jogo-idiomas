@@ -59,11 +59,16 @@ describe('horizonte de Freiburg (cristas e marco declarados no pacote)', () => {
     expect(comMarco).toBeGreaterThan(semMarco + 20)
   })
 
-  it('a torre do marco aparece só quando o pacote o declara', () => {
+  it('a torre do marco aparece só quando o pacote declara marco.torre', () => {
     expect(rua.getObjectByName('torre-horizonte')).toBeTruthy()
+    // Strasbourg declara marco (Grand Ballon · Vosges) sem torre: nenhum mirante de aço nos Vosges.
     const semTorre = new THREE.Group()
     montarHorizonte(strasbourgMapa, semTorre)
     expect(semTorre.getObjectByName('torre-horizonte')).toBeUndefined()
+    // Sem a declaração `torre` no marco de Freiburg, a torre some: é o pacote que manda.
+    const semFlag = new THREE.Group()
+    montarHorizonte({ ...freiburgMapa, horizonte: { ...horiz, marco: { ...horiz.marco!, torre: false } } }, semFlag)
+    expect(semFlag.getObjectByName('torre-horizonte')).toBeUndefined()
   })
 
   it('à noite os morros viram silhueta e as estrelas aparecem', () => {
@@ -99,7 +104,7 @@ describe('horizonte por estilo de cidade (sem if por cidade)', () => {
     expect(kyoto.getObjectByName('casario-de-fundo')).toBeUndefined()
   })
 
-  it('Cairo: campo e morros em areia/ocre; Freiburg usa as cores declaradas; Strasbourg e Kyoto, o verde padrão', () => {
+  it('Cairo: campo e morros em areia/ocre; cada cidade usa a cor de crista declarada no pacote', () => {
     const cairo = new THREE.Group(), freiburg = new THREE.Group(), kyoto = new THREE.Group(), stras = new THREE.Group()
     const hc = montarHorizonte(cairoMapa, cairo)
     const hf = montarHorizonte(freiburgMapa, freiburg)
@@ -113,10 +118,14 @@ describe('horizonte por estilo de cidade (sem if por cidade)', () => {
     expect(areia.r).toBeGreaterThan(areia.g)
     expect(areia.g).toBeGreaterThan(areia.b)
     expect(verde.g).toBeGreaterThan(verde.r)
-    // sem horizonte declarado, Strasbourg e Kyoto compartilham a paleta padrão; Freiburg declara a sua
-    expect(corCrista(kyoto)).toBe(corCrista(stras))
-    const declarada = new THREE.Color(freiburgMapa.horizonte!.cristas[0].cor).lerp(new THREE.Color('#d8e4ee'), 0.18)
-    expect(corCrista(freiburg)).toBe(declarada.getHexString())
+    // t2 (#620): todas as cidades declaram horizonte; cada crista usa a cor do próprio pacote,
+    // com a névoa do dia (lerp 0.18), não a paleta padrão por estilo.
+    const pares = [['freiburg', freiburg, freiburgMapa], ['kyoto', kyoto, kyotoMapa], ['strasbourg', stras, strasbourgMapa], ['cairo', cairo, cairoMapa]] as const
+    for (const [nome, rua, mapa] of pares) {
+      const declarada = new THREE.Color(mapa.horizonte!.cristas[0].cor).lerp(new THREE.Color('#d8e4ee'), 0.18)
+      expect(corCrista(rua), nome).toBe(declarada.getHexString())
+    }
+    expect(corCrista(kyoto)).not.toBe(corCrista(stras))
   })
 
   it("estilo 'china' (Xi'an): nenhum casario europeu pintado ao fundo nem torre", () => {
