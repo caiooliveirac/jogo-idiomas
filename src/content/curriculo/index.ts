@@ -12,3 +12,6 @@ export const curriculoDe = (lang: string): CurriculoIdioma | undefined => CURRIC
 export function itemCurriculo(id: string) {
   return curriculoDe(id.split('.')[0])?.itens.find(i => i.id === id)
 }
+
+/** Cidades onde o check já cobra o norte (toda cena declara `curriculo`). Entra aqui quando a cidade inteira estiver marcada. */
+export const NORTE_COBRADO = ['kyoto']

@@ -3,6 +3,7 @@
 // Japonês sem espaço entre palavras: a régua e a resposta livre segmentam com Intl.Segmenter (core/segmentar.ts).
 // A1 traz o romaji entre «» na glosa em português; A2/B1 não (romaji é ajuda que some, roteiro/japao).
 import type { CityContent, Dialog, Level } from '../core/types.ts'
+import { LICOES_KYOTO } from './kyoto-licoes/index.ts'
 
 type T = Record<Level, string>
 /** Mesmo nó nos três níveis: só o texto muda. */
@@ -75,10 +76,11 @@ export const kyoto: CityContent = {
     { id: 'haruto', curriculo: ['ja.can.falar-do-trabalho', 'ja.can.falar-de-hobbies', 'ja.can.contar-viagem'], who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a', modelo: 'fig_trabalhador' },
     { id: 'tanaka', curriculo: ['ja.can.pedir-comida', 'ja.can.perguntar-preco', 'ja.can.falar-de-gostos'], who: 'tanaka', at: { x: 14, z: 6 }, node: 'tanaka_oi', done: 'tanaka', color: '#6a3d4a', apron: '#efe6d6', work: true, modelo: 'fig_senhora' },
     { id: 'mei', curriculo: ['ja.can.perguntar-caminho', 'ja.can.falar-do-dia-de-folga', 'ja.can.ler-placas-da-estacao'], who: 'mei', at: { x: 3, z: 0.5 }, node: 'mei_oi', done: 'mei:oi', color: '#7a6a4a', modelo: 'fig_turista' },
+    ...LICOES_KYOTO.flatMap(l => l.npcs ?? []),
   ],
-  speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei' },
+  speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei', ...Object.assign({}, ...LICOES_KYOTO.map(l => l.speakers ?? {})) },
   memoria: ['haruto:', 'mei:'],
-  dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
+  dialog: Object.fromEntries((['A1', 'A2', 'B1'] as Level[]).map(n => [n, Object.assign(dialogo(n), ...LICOES_KYOTO.map(l => l.dialog[n]))])) as Record<Level, Dialog>,
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -103,6 +105,7 @@ export const kyoto: CityContent = {
     { de: 'ドイツ語', pt: 'alemão, a língua (doitsugo)', re: 'ドイツ語' },
     { de: '大工', pt: 'carpinteiro (daiku)', re: '大工' },
     { de: 'いらっしゃいませ', pt: 'seja bem-vindo, na loja (irasshaimase)', re: 'いらっしゃい' },
+    ...LICOES_KYOTO.flatMap(l => l.lexicon ?? []),
   ],
   helpers: { repeat: 'もういちど、おねがいします。', slow: 'ゆっくり、おねがいします。', bye: 'さようなら！', byePt: 'Tchau!' },
 }
