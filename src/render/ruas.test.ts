@@ -81,32 +81,47 @@ describe('montarRuas', () => {
     expect(tudo.max.z).toBeLessThanOrEqual(Math.max(...zs) + 0.02)
   })
 
-  it('altura entre o chão (0) e os mosaicos (0,012); sombra recebida; material com polygonOffset', () => {
+  it('cada rua de Freiburg: faixa entre o chão (0) e os mosaicos (0,012); sombra recebida; material com polygonOffset', () => {
     const g = montarRuas(freiburgMapa, new THREE.Group())!
-    const [faixa] = malhas(g, 'rua-calcamento')
-    const b = caixa(faixa)
-    expect(b.min.y).toBeGreaterThan(0); expect(b.max.y).toBeLessThan(0.012)
-    expect(faixa.receiveShadow).toBe(true)
-    const m = faixa.material as THREE.MeshStandardMaterial
-    expect(m.polygonOffset).toBe(true)
-    expect(m.polygonOffsetFactor).toBe(-1); expect(m.polygonOffsetUnits).toBe(-1)
-    expect(m.roughness).toBe(0.94)
+    expect(g.children.map(o => o.userData.nome)).toEqual(freiburgMapa.ruas!.map(r => r.nome))
+    expect(malhas(g, 'rua-calcamento')).toHaveLength(freiburgMapa.ruas!.length)
+    for (const rua of g.children) {
+      const [faixa] = malhas(rua, 'rua-calcamento')
+      const b = caixa(faixa)
+      expect(b.min.y).toBeGreaterThan(0); expect(b.max.y).toBeLessThan(0.012)
+      expect(faixa.receiveShadow).toBe(true)
+      const m = faixa.material as THREE.MeshStandardMaterial
+      expect(m.polygonOffset).toBe(true)
+      expect(m.polygonOffsetFactor).toBe(-1); expect(m.polygonOffsetUnits).toBe(-1)
+      expect(m.roughness).toBe(0.94)
+    }
   })
 
-  it('guias baixas por dentro da largura, rentes ao chão', () => {
-    const r = freiburgMapa.ruas![0]
+  it('guias baixas por dentro da largura de cada rua, rentes ao chão; material da guia compartilhado', () => {
     const g = montarRuas(freiburgMapa, new THREE.Group())!
-    const guias = malhas(g, 'rua-guia')
-    expect(guias).toHaveLength(2)
-    for (const guia of guias) {
-      expect(guia.receiveShadow).toBe(true)
-      const b = caixa(guia)
-      expect(b.min.y).toBeCloseTo(0, 6)
-      expect(b.max.y).toBeCloseTo(GUIA.altura, 6)
-      expect(b.max.x - b.min.x).toBeCloseTo(GUIA.largura, 3)
-      expect(b.min.x).toBeGreaterThanOrEqual(r.de.x - r.largura / 2 - 1e-6)
-      expect(b.max.x).toBeLessThanOrEqual(r.de.x + r.largura / 2 + 1e-6)
-    }
+    expect(freiburgMapa.ruas).toHaveLength(2)
+    expect(malhas(g, 'rua-guia')).toHaveLength(4)
+    const todas: THREE.Mesh[] = []
+    g.traverse(c => { if ((c as THREE.Mesh).isMesh) todas.push(c as THREE.Mesh) })
+    expect(todas).toHaveLength(6)
+    expect(new Set(todas.map(m => m.material)).size).toBe(3)
+    expect(new Set(malhas(g, 'rua-guia').map(m => m.material)).size).toBe(1)
+    freiburgMapa.ruas!.forEach((r, i) => {
+      const guias = malhas(g.children[i], 'rua-guia')
+      expect(guias, r.nome).toHaveLength(2)
+      for (const guia of guias) {
+        expect(guia.receiveShadow).toBe(true)
+        const b = caixa(guia)
+        expect(b.min.y).toBeCloseTo(0, 6)
+        expect(b.max.y).toBeCloseTo(GUIA.altura, 6)
+        // ambas as ruas de Freiburg são norte-sul: a guia é fina em x e fica dentro da largura
+        expect(b.max.x - b.min.x).toBeCloseTo(GUIA.largura, 3)
+        expect(b.min.x).toBeGreaterThanOrEqual(r.de.x - r.largura / 2 - 1e-6)
+        expect(b.max.x).toBeLessThanOrEqual(r.de.x + r.largura / 2 + 1e-6)
+        expect(b.min.z).toBeGreaterThanOrEqual(Math.min(r.de.z, r.ate.z) - 1e-6)
+        expect(b.max.z).toBeLessThanOrEqual(Math.max(r.de.z, r.ate.z) + 1e-6)
+      }
+    })
   })
 
   it('sem document (Node) usa cor sólida; com Canvas 2D usa textura repetida em metros', () => {
