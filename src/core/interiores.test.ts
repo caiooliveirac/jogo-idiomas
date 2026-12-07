@@ -48,11 +48,11 @@ import { migrate, SAVE_VERSION, saveV } from './pedagogia.ts'
 import { findPaidApiReferences, validateContentPurity, validateWorldContent } from './validar-conteudo.ts'
 
 describe('validação estrutural dos interiores de Freiburg', () => {
-  it('registra os 6 interiores de Freiburg (padaria, antiquário, Weinstube, oficina, arquivo, quarto) e 0 em Strasbourg, preservando o casario pintado', () => {
+  it('registra os 6 interiores de Freiburg (padaria, antiquário, Weinstube, oficina, arquivo, quarto) e a Boulangerie Roux em Strasbourg, preservando o casario pintado', () => {
     expect(freiburgMapa.escala).toBe(1.5)
     expect(freiburgMapa.interiors).toBe(freiburgInteriors)
     expect(freiburgInteriors.map(i => i.id)).toEqual(['padaria-hug', 'antiquario-weber', 'weinstube-seidel', 'werkstatt-sommer', 'stadtarchiv', 'quarto-heroi'])
-    expect(strasbourgMapa.interiors).toBeUndefined()
+    expect(strasbourgMapa.interiors?.map(i => i.id)).toEqual(['boulangerie-roux'])
 
     // Bäckerei Hug (escala ×1,5) mantém o portal dentro do vestíbulo norte e returnAt livre diante da fachada
     const bakery = freiburgMapa.boxes.find(b => b.name === 'Bäckerei Hug')!
