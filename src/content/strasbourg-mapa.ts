@@ -3,12 +3,15 @@
 // com a flecha única, fecha o fim da rua ("tout droit au nord", como diz a Camille). Kammerzell na praça; Roux na fileira sul.
 // Norte = -z. Moradores, a Camille e o estojo do Théo ficam onde sempre estiveram (conteúdo e testes dependem deles).
 import type { MapData } from '../core/map.ts'
+import { rouxInterior } from './interiores.ts'
 
 const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
 
 export const strasbourgMapa: MapData = {
   bounds: { minX: -40, maxX: 30, minZ: -84, maxZ: 34 },
   ground: '#cbbfa6',
+  // Casario alsaciano do motor visual (kit próprio, nunca o de Freiburg): enxaimel, rebocos rosa e verde, vitrines.
+  kitCasas: ['strasbourg-casa1', 'strasbourg-casa2', 'strasbourg-casa3', 'strasbourg-casa4', 'strasbourg-casa5', 'strasbourg-casa6'],
   boxes: [
     // Cathédrale: a fachada oeste real (aqui voltada para +z) fecha o fim da Rue Mercière. Modelo (frente +x) girado para +z; ~44 m de altura.
     { x: 0, z: -55, w: 20, d: 48, h: 44, color: ROSA, roof: '#5b4a46', name: 'Cathédrale', kind: 'muenster', modelo: { nome: 'strasbourg-cathedrale', giro: -Math.PI / 2 } },
@@ -24,7 +27,7 @@ export const strasbourgMapa: MapData = {
     { x: -19, z: -1.5, w: 30, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+z' },
     { x: 13, z: -1.5, w: 18, d: 9, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '+z' },
     // Fileira sul, com a Boulangerie Roux; o vão x 10–16 desce para o Quai de l’Ill.
-    { x: 4, z: 16, w: 12, d: 6, floors: 3, color: '#e6c79a', roof: TELHA, name: 'Boulangerie Roux', entry: 'north', kind: 'casa' },
+    { x: 4, z: 16, w: 8, d: 6, floors: 3, color: '#e6c79a', roof: TELHA, name: 'Boulangerie Roux', entry: 'north', kind: 'casa', modelo: { nome: 'strasbourg-roux', giro: Math.PI / 2 } },
     { x: -25, z: 17, w: 14, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
     { x: -9, z: 17, w: 10, d: 8, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-z' },
     { x: 20, z: 17, w: 8, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
@@ -36,6 +39,7 @@ export const strasbourgMapa: MapData = {
     { x: -20, z: 6, kind: 'arvore', r: 0.8 },
     { x: 12.5, z: 19.6, kind: 'estojo' },
   ],
+  interiors: [rouxInterior],
   water: [{ x: 28, z: 24 }, { x: -38, z: 24 }],
   branchOk: [],
   branchWrong: [],
