@@ -1,0 +1,16 @@
+ ✓ src/core/turista.test.ts (19 tests) 7616ms
+ ✓ src/core/lexico.test.ts (13 tests) 301ms
+ ✓ src/core/kyoto-licao-04.test.ts (7 tests) 131ms
+ ✓ src/core/curriculo.test.ts (16 tests) 109ms
+ ✓ src/core/world.test.ts (10 tests) 73ms
+ ✓ src/ui/trilha.test.ts (3 tests) 19ms
+ Test Files  74 passed (74)
+      Tests  816 passed (816)
+   Duration  101.36s (tests 87%, import 12%, transform 1%)
+matriz do currículo em dia
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+  [PASS] kyoto (ja) — densidade: 4 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 4 placas (meta 6–8) · áudio: 0/108 MP3 (0%), 2173 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (210 arquivos)
+Constituição: 47 links relativos verificados (0 quebrados)
+✓ built in 1.42s
+✓ built in 417ms

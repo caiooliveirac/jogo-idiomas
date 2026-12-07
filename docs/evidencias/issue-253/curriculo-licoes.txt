@@ -1,0 +1,43 @@
+
+> curriculo
+> node scripts/curriculo.mjs ja --licoes
+
+ja.licao.irodori-a1-01             A1   7 itens · no jogo 6 · irodori-a1 · Lesson 1 · kyoto/haruto_oi, kyoto/tanaka_pago
+ja.licao.irodori-a1-02             A1   4 itens · no jogo 1 · irodori-a1 · Lesson 2
+ja.licao.irodori-a1-03             A1  11 itens · no jogo 6 · irodori-a1 · Lesson 3 · kyoto/haruto_oi, kyoto/mei_oi
+ja.licao.irodori-a1-04             A1  10 itens · no jogo 8 · irodori-a1 · Lesson 4 · kyoto/yuki_foto, kyoto/yuki_post, kyoto/morador:yuki, kyoto/yuki_idade
+ja.licao.irodori-a1-05             A1  13 itens · no jogo 6 · irodori-a1 · Lesson 5 · kyoto/morador:tanaka, kyoto/tanaka_oi
+ja.licao.irodori-a1-06             A1  11 itens · no jogo 4 · irodori-a1 · Lesson 6 · kyoto/morador:tanaka, kyoto/tanaka_oi
+ja.licao.irodori-a1-07             A1  11 itens · no jogo 4 · irodori-a1 · Lesson 7 · kyoto/haruto_oficina
+ja.licao.irodori-a1-08             A1  11 itens · no jogo 8 · irodori-a1 · Lesson 8 · kyoto/mei_oi, kyoto/haruto_oficina
+ja.licao.irodori-a1-09             A1   9 itens · no jogo 2 · irodori-a1 · Lesson 9 · kyoto/haruto_oficina
+ja.licao.irodori-a1-10             A1   9 itens · no jogo 4 · irodori-a1 · Lesson 10
+ja.licao.irodori-a1-11             A1  10 itens · no jogo 4 · irodori-a1 · Lesson 11 · kyoto/morador:haruto, kyoto/morador:mei
+ja.licao.irodori-a1-12             A1  10 itens · no jogo 3 · irodori-a1 · Lesson 12
+ja.licao.irodori-a1-13             A1  12 itens · no jogo 5 · irodori-a1 · Lesson 13 · kyoto/morador:mei
+ja.licao.irodori-a1-14             A1   8 itens · no jogo 2 · irodori-a1 · Lesson 14
+ja.licao.irodori-a1-15             A1   9 itens · no jogo 1 · irodori-a1 · Lesson 15
+ja.licao.irodori-a1-16             A1  10 itens · no jogo 5 · irodori-a1 · Lesson 16 · kyoto/morador:tanaka
+ja.licao.irodori-a1-17             A1  11 itens · no jogo 6 · irodori-a1 · Lesson 17
+ja.licao.irodori-a1-18             A1  11 itens · no jogo 2 · irodori-a1 · Lesson 18 · kyoto/morador:haruto
+ja.licao.irodori-a2-1-01           A2   7 itens · no jogo 2 · irodori-a2-1 · Lesson 1 · kyoto/morador:haruto
+ja.licao.irodori-a2-1-02           A2   9 itens · no jogo 2 · irodori-a2-1 · Lesson 2
+ja.licao.irodori-a2-1-03           A2   8 itens · no jogo 1 · irodori-a2-1 · Lesson 3
+ja.licao.irodori-a2-1-04           A2   6 itens · no jogo 2 · irodori-a2-1 · Lesson 4
+ja.licao.irodori-a2-1-05           A2   7 itens · no jogo 1 · irodori-a2-1 · Lesson 5
+ja.licao.irodori-a2-1-06           A2   8 itens · no jogo 3 · irodori-a2-1 · Lesson 6 · kyoto/haruto_oficina
+ja.licao.irodori-a2-1-07           A2   8 itens · no jogo 2 · irodori-a2-1 · Lesson 7
+ja.licao.irodori-a2-1-08           A2   6 itens · no jogo 2 · irodori-a2-1 · Lesson 8
+ja.licao.irodori-a2-1-09           A2   9 itens · no jogo 2 · irodori-a2-1 · Lesson 9
+ja.licao.irodori-a2-1-10           A2   9 itens · no jogo 1 · irodori-a2-1 · Lesson 10
+ja.licao.irodori-a2-1-11           A2   9 itens · no jogo 1 · irodori-a2-1 · Lesson 11 · kyoto/tanaka_oi
+ja.licao.irodori-a2-1-12           A2   8 itens · no jogo 1 · irodori-a2-1 · Lesson 12
+ja.licao.irodori-a2-1-13           A2   9 itens · no jogo 2 · irodori-a2-1 · Lesson 13
+ja.licao.irodori-a2-1-14           A2   8 itens · no jogo 0 · irodori-a2-1 · Lesson 14
+ja.licao.irodori-a2-1-15           A2  10 itens · no jogo 2 · irodori-a2-1 · Lesson 15
+ja.licao.irodori-a2-1-16           A2   9 itens · no jogo 0 · irodori-a2-1 · Lesson 16
+ja.licao.irodori-a2-1-17           A2   8 itens · no jogo 0 · irodori-a2-1 · Lesson 17
+ja.licao.irodori-a2-1-18           A2  10 itens · no jogo 2 · irodori-a2-1 · Lesson 18
+ja.licao.jlpt-n5-00                A1   2 itens · no jogo 0 · jlpt-n5 · 認定の目安 · 聞く
+ja.licao.jlpt-2026-2-05            A1   1 itens · no jogo 0 · jlpt-2026-2 · N5 試験科目と時間
+ja.licao.jogo-kyoto-00             A1  13 itens · no jogo 11 · jogo-kyoto · haruto_oi · kyoto/haruto_oi, kyoto/tanaka_oi, kyoto/haruto_oficina
