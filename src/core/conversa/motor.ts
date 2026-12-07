@@ -15,6 +15,8 @@ export interface RegistroAprendizado {
   segundos: Record<string, number>
   /** Unidades dispensadas por nível (perfil A2 não refaz o A1, mas isso não conta como demonstrado). */
   dispensadas: string[]
+  /** Lição que o jogador escolheu seguir, por idioma (lida pelo progresso de lições do currículo). */
+  licaoFoco?: Record<string, string>
 }
 
 export const registroVazio = (): RegistroAprendizado => ({ v: 1, evidencias: [], segundos: {}, dispensadas: [] })
@@ -23,7 +25,7 @@ const TETO_EVIDENCIAS = 4000
 export function normalizarRegistro(raw: unknown): RegistroAprendizado {
   const r = raw as Partial<RegistroAprendizado> | null
   if (!r || r.v !== 1 || !Array.isArray(r.evidencias)) return registroVazio()
-  return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])] }
+  return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])], ...(r.licaoFoco ? { licaoFoco: { ...r.licaoFoco } } : {}) }
 }
 
 /** Partes comparáveis de cada forma: "わたしは〜です" vira ["わたしは", "です"] (todas precisam aparecer). */

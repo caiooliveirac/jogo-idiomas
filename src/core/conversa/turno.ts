@@ -169,6 +169,7 @@ export function juntarPartidas(conta: Partida, local: Partida): Partida {
   conta.registro.evidencias.sort((a, b) => a.t - b.t)
   for (const [lang, s] of Object.entries(local.registro.segundos)) conta.registro.segundos[lang] = Math.max(conta.registro.segundos[lang] ?? 0, s)
   for (const d of local.registro.dispensadas) if (!conta.registro.dispensadas.includes(d)) conta.registro.dispensadas.push(d)
+  if (local.registro.licaoFoco) conta.registro.licaoFoco = { ...local.registro.licaoFoco, ...conta.registro.licaoFoco }
   for (const [k, ml] of Object.entries(local.relacoes)) {
     const mc = conta.relacoes[k]
     if (!mc) { conta.relacoes[k] = ml; continue }
