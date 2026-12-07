@@ -13,8 +13,9 @@ p = next(x for x in rua['pecas'] if x['id'] == peca)
 fontes = {f['img']: f for f in json.loads((base / 'refs' / peca / 'fontes.json').read_text())}
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans'
 fb, fr, fs = ImageFont.truetype(F + '-Bold.ttf', 34), ImageFont.truetype(F + '.ttf', 19), ImageFont.truetype(F + '.ttf', 15)
-W, CW, CH, G = 1800, 580, 430, 20
-cols = min(3, len(imgs)); rows = (len(imgs) + cols - 1) // cols
+G = 20
+cols = min(3 if len(imgs) <= 6 else 4, len(imgs)); W = 1800 if cols <= 3 else 2400
+CW = (W - G * (cols + 1)) // cols; CH = int(CW * 0.74); rows = (len(imgs) + cols - 1) // cols
 tracos = p.get('tracos', [])
 H = 120 + rows * (CH + 92) + 40 + 30 * len(tracos)
 im = Image.new('RGB', (W, H), '#efe9e1'); d = ImageDraw.Draw(im)
@@ -34,4 +35,6 @@ for j, t in enumerate(tracos): d.text((G + 10, y + 30 + 30 * j), f'{j+1}. {t}', 
 (base / 'pranchas').mkdir(exist_ok=True)
 im.save(base / 'pranchas' / f'{peca}.jpg', quality=86)
 (base / 'refs' / peca / 'escolha.json').write_text(json.dumps([fontes[n] for n in imgs], ensure_ascii=False, indent=1))
-print(base / 'pranchas' / f'{peca}.jpg')
+total = sum(len(json.loads(f.read_text())) for f in (base / 'refs').glob('*/escolha.json'))
+minimo = rua.get('minimoReferencias', 12)
+print(base / 'pranchas' / f'{peca}.jpg', f'· cidade: {total} referências escolhidas (mínimo {minimo})' + ('' if total >= minimo else ' ABAIXO DO MÍNIMO'))

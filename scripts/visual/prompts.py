@@ -17,6 +17,7 @@ def escreve(peca, sufixo, texto, refs):
     f = base / 'prompts' / f"{peca['id']}-{sufixo}.txt"; f.write_text(texto)
     pedidos.append({'peca': peca['id'], 'tipo': sufixo, 'prompt': str(f.relative_to(V)), 'saida': f"arte/cidades/{cidade}/conceitos/{peca['id']}/{sufixo}.png", 'refs': refs})
 for p in rua['pecas']:
+    if p['tipo'] not in REF_ESTILO: continue
     tr = '; '.join(p.get('tracos', []))
     fotos = [f"arte/cidades/{cidade}/refs/{p['id']}/{x['img']}" for x in json.loads((base / 'refs' / p['id'] / 'escolha.json').read_text())] if (base / 'refs' / p['id'] / 'escolha.json').exists() else []
     estilo = REF_ESTILO[p['tipo']]
