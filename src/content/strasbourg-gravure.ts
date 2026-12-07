@@ -51,7 +51,7 @@ function cenas(n: Level): Dialog {
       { // certa: abre o fio
         de: por('Il y a une seule flèche !', 'Il y a une seule flèche, sur la tour nord !', 'Il n’y a qu’une seule flèche : la tour sud n’en a pas !'),
         pt: por('Há uma flecha só!', 'Há uma flecha só, na torre norte!', 'Só há uma flecha: a torre sul não tem!'), ok: true,
-        producoes: ['Une seule flèche.', 'Il y a une flèche.', 'La tour sud n’a pas de flèche.', 'C’est très beau !'],
+        producoes: ['Une seule flèche.', 'Il y a une flèche.', 'La tour sud n’a pas de flèche.'],
         set: ['gravure:placa'], effect: 'fechar',
         reply: [diz('plaque', {
           A1: ['La boulangerie Roux est devant la cathédrale.', 'A padaria Roux fica diante da catedral.'],
@@ -160,7 +160,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('henri', {
           A1: ['Deux flèches ? Non ! Il y a une seule flèche.', 'Duas flechas? Não! Há uma flecha só.'],
           A2: ['Deux flèches ? Non ! Regarde la cathédrale : il y a une seule flèche.', 'Duas flechas? Não! Olhe a catedral: há uma flecha só.'],
-          B1: ['Deux flèches ? Non, l’artiste a rêvé ! Regarde la cathédrale par la fenêtre : il y a une seule flèche.', 'Duas flechas? Não, o artista sonhou! Olhe a catedral pela janela: há uma flecha só.'],
+          B1: ['Deux flèches ? Non, l’artiste a rêvé ! Regarde la cathédrale d’ici : il y a une seule flèche.', 'Duas flechas? Não, o artista sonhou! Olhe a catedral daqui: há uma flecha só.'],
         })],
       },
       {
@@ -208,7 +208,7 @@ export const FIO_GRAVURE: Fio = {
 /** Quem lembra da gravura (linhas a mais, sem reescrever as antigas). */
 export const ECOS_GRAVURE: Record<Level, { roux: Line; theo: Line }> = {
   A1: {
-    roux: { who: 'roux', de: 'Henri m’a montré votre gravure. Très beau !', pt: 'O Henri me mostrou a sua gravura. Muito bonita!', if: 'gravure:henri' },
+    roux: { who: 'roux', de: 'Henri m’a montré votre gravure. Très belle !', pt: 'O Henri me mostrou a sua gravura. Muito bonita!', if: 'gravure:henri' },
     theo: { who: 'theo', de: 'Tu as la gravure de Henri ? Une seule flèche !', pt: 'Você tem a gravura do Henri? Uma flecha só!', if: 'gravure:henri' },
   },
   A2: {

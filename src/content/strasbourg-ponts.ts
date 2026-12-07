@@ -86,7 +86,7 @@ function cenas(n: Level): Dialog {
         B1: ['Bonjour ! Vous revenez des Ponts Couverts, je crois : vous avez lu la plaque ?', 'Bom dia! Você está voltando das Ponts Couverts, acho: leu a placa?'],
       }),
       diz('roux', {
-        A1: ['Alors, qu’est-ce qu’il y a ?', 'E então, o que há lá?'],
+        A1: ['Alors, qu’est-ce qu’il y a aux ponts ?', 'E então, o que há nas pontes?'],
         A2: ['Alors, qu’est-ce que vous avez vu ?', 'E então, o que você viu lá?'],
         B1: ['Alors, dites : qu’est-ce que vous avez appris sur les ponts ?', 'Então, diga: o que você aprendeu sobre as pontes?'],
       }),
@@ -147,7 +147,7 @@ function cenas(n: Level): Dialog {
       diz('theo', {
         A1: ['Tu as vu les tours ? Elles sont magnifiques !', 'Você viu as torres? São magníficas!'],
         A2: ['Tu as vu les vieilles tours ? Elles sont magnifiques !', 'Você viu as velhas torres? São magníficas!'],
-        B1: ['Tu as vu les vieilles tours ? Je les trouve magnifiques, surtout le soir.', 'Você viu as velhas torres? Acho magníficas, sobretudo à noite.'],
+        B1: ['Tu as vu les vieilles tours ? Je trouve ça magnifique, surtout le soir.', 'Você viu as velhas torres? Acho isso magnífico, sobretudo à noite.'],
       }, ['ponts:vu-tours', '!ponts:vu-toit']),
       diz('theo', {
         A1: ['Mais « couverts », pourquoi ?', 'Mas « cobertas », por quê?'],
@@ -176,7 +176,7 @@ function cenas(n: Level): Dialog {
       { // certa: explica o nome com o fato da placa; ganha a partitura
         de: por('Avant, il y avait un toit en bois.', 'Avant, il y avait un toit en bois. C’est super, non ?', 'Il y a plus de deux cents ans, on a enlevé le toit en bois. Le nom est resté !'),
         pt: por('Antes, havia um telhado de madeira.', 'Antes, havia um telhado de madeira. Muito legal, né?', 'Há mais de duzentos anos, tiraram o telhado de madeira. O nome ficou!'), ok: true,
-        producoes: ['Avant, il y avait un toit.', 'Le toit était en bois.', 'Il y avait un toit en bois, avant.', 'Avant, un toit en bois. Joue-le à l’accordéon !', 'C’est super !'],
+        producoes: ['Avant, il y avait un toit.', 'Le toit était en bois.', 'Il y avait un toit en bois, avant.', 'Avant, un toit en bois. Joue-le à l’accordéon !'],
         set: ['ponts:theo'], effect: 'fechar',
         reward: { xp: 20, friend: 'Théo', item: 'partition-ponts', provenance: partition, stat: { cultura: 1 } }, rewardOnce: 'ponts:theo:xp',
         reply: [diz('theo', {
