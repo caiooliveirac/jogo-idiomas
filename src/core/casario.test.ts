@@ -219,7 +219,7 @@ describe('Strasbourg cresce para leste (rua atrás do flanco, Rua do Cais, quart
     const r = medir(s.map, s.content)
     expect(r.area).toBeGreaterThanOrEqual(12260)
     expect(r.ruas).toBe(0)
-    expect(r.ambiente).toBe(0)
+    expect(r.ambiente).toBe(3)
     expect(r.marcos).toBe(4)
     expect(r.interiores).toBe(1)
     expect(m.bounds).toMatchObject({ minX: -40, maxZ: 34 }) // o lote norte (#382) levou minZ de -84 a -112
@@ -320,7 +320,7 @@ describe('Strasbourg cresce para o norte (rua do chevet, fileira norte, rua lest
     expect(r.area).toBeGreaterThanOrEqual(15000)
     expect(r.area).toBeLessThan(16000)
     expect(r.ruas).toBe(0)
-    expect(r.ambiente).toBe(0)
+    expect(r.ambiente).toBe(3)
     expect(r.marcos).toBe(4)
     expect(r.interiores).toBe(1)
     expect(m.bounds).toEqual({ minX: -40, maxX: 65, minZ: -112, maxZ: 34 })

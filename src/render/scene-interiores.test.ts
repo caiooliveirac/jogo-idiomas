@@ -302,3 +302,23 @@ it('createView em cidade sem MapData.ruas não cria o grupo de ruas', () => {
   expect(street).toBeTruthy()
   expect(loads.scene!.getObjectByName('ruas')).toBeUndefined()
 })
+
+it('createView repassa céu, luz e chão próprios de Strasbourg (fundo do dia distinto de Freiburg e do padrão)', async () => {
+  const { strasbourg } = await import('../content/strasbourg.ts')
+  const { strasbourgMapa } = await import('../content/strasbourg-mapa.ts')
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, strasbourgMapa, strasbourg)
+  view.draw(g, 1 / 30)
+  expect(loads.ambiente).toHaveLength(1)
+  expect(loads.ambiente[0]).toBe(strasbourgMapa.ambiente)
+  expect(loads.chao).toEqual(['chao_strasbourg.jpg'])
+  const fundo = (loads.scene!.background as THREE.Color).getHexString()
+  expect(fundo).toBe(strasbourgMapa.ambiente!.ceu!.fundoDia!.slice(1))
+  expect(fundo).not.toBe('c6d8da') // Freiburg
+  expect(fundo).not.toBe('b8d4dc') // padrão (Xi'an)
+})
