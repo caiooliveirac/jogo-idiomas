@@ -89,6 +89,69 @@ describe('largura das ruas (medida com gente de 1,65–1,74 m)', () => {
   })
 })
 
+describe('Freiburg cresce para leste (Konviktstraße, Oberlinden, Salzstraße; área ≥ 15000 m²)', async () => {
+  const { medir } = await import('./metas.ts')
+  const { world } = await import('../content/world.ts')
+  const { multidaoFreiburg } = await import('../content/multidao-freiburg.ts')
+  // quarteirões novos vêm depois da última barraca (fim da lista: o casario sorteado das casas antigas não muda)
+  const ini = freiburgMapa.boxes.findIndex(b => b.modelo?.nome === 'mercado5') + 1
+  const novas = freiburgMapa.boxes.slice(ini), antigas = freiburgMapa.boxes.slice(0, ini)
+  const cruza = (a: { x: number; z: number; w: number; d: number }, b: typeof a) =>
+    Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 1e-6 && Math.abs(a.z - b.z) < (a.d + b.d) / 2 - 1e-6
+  const vao = (p: { x: number; z: number }, eixo: 'x' | 'z') => {
+    let a = 0, b = 0
+    while (!isBlocked(freiburgMapa, { ...p, [eixo]: p[eixo] - a - 0.05 }) && a < 40) a += 0.05
+    while (!isBlocked(freiburgMapa, { ...p, [eixo]: p[eixo] + b + 0.05 }) && b < 40) b += 0.05
+    return a + b + 2 * 0.36
+  }
+
+  it('área caminhável bate a meta de 15000 m²', () => {
+    const f = world.cities.freiburg
+    expect(medir(f.map, f.content).area).toBeGreaterThanOrEqual(15000)
+    expect(novas.length).toBeGreaterThanOrEqual(6)
+  })
+
+  it('da Münsterplatz se anda até a Konviktstraße, o largo do Schwabentor e as vielas do sudeste', () => {
+    const praca = { x: 36, z: 3 }
+    for (const alvo of [{ x: 60, z: -25 }, { x: 61, z: 8 }, { x: 60, z: 27 }, { x: 45.75, z: 37 }, { x: 60.75, z: 37 }]) {
+      expect(isBlocked(freiburgMapa, alvo), `${alvo.x},${alvo.z}`).toBe(false)
+      expect(walkingRoute(freiburgMapa, praca, alvo).at(-1), `${alvo.x},${alvo.z}`).toEqual(alvo)
+    }
+  })
+
+  it('ruas novas com pelo menos 6,5 m entre paredes', () => {
+    expect(vao({ x: 55, z: -25 }, 'z')).toBeGreaterThanOrEqual(6.5) // Konviktstraße
+    expect(vao({ x: 61, z: 8 }, 'z')).toBeGreaterThanOrEqual(6.5) // Oberlinden diante do portão
+    expect(vao({ x: 45.75, z: 37 }, 'x')).toBeGreaterThanOrEqual(6.5) // viela oeste da Salzstraße
+    expect(vao({ x: 60.75, z: 37 }, 'x')).toBeGreaterThanOrEqual(6.5) // viela leste
+    expect(vao({ x: 60, z: 27 }, 'x')).toBeGreaterThanOrEqual(6.5) // largo sudeste
+  })
+
+  it('nada novo cobre casa antiga, Schwabentor, porta de interior ou o ponto da multidão no portão', () => {
+    for (const n of novas) {
+      for (const a of antigas) expect(cruza(n, a), `${n.x},${n.z} × ${a.name ?? a.x + ',' + a.z}`).toBe(false)
+      for (const m of novas) if (m !== n) expect(cruza(n, m)).toBe(false)
+      expect(n.name ?? n.modelo ?? n.parteDe).toBeUndefined()
+    }
+    const portas = (freiburgMapa.interiors ?? []).flatMap(i => [i.portal.at, i.portal.returnAt].filter(Boolean))
+    for (const p of [...portas, multidaoFreiburg.pontos.find(p => p.id === 'schwabentor')!.at]) {
+      expect(novas.some(n => Math.abs(p!.x - n.x) < n.w / 2 + 1.5 && Math.abs(p!.z - n.z) < n.d / 2 + 1.5), `${p!.x},${p!.z}`).toBe(false)
+    }
+  })
+
+  it('toda casa nova declara a frente e ela dá para chão caminhável (nenhuma empena lisa para a rua)', () => {
+    for (const b of novas) {
+      expect(b.frente, `${b.x},${b.z}`).toBeDefined()
+      const f = b.frente!, eixoX = f === '+x' || f === '-x', s = f[0] === '+' ? 1 : -1
+      const fora = (t: number) => eixoX
+        ? { x: b.x + s * (b.w / 2 + 2), z: b.z - b.d / 2 + t * b.d }
+        : { x: b.x - b.w / 2 + t * b.w, z: b.z + s * (b.d / 2 + 2) }
+      const livres = [0.1, 0.3, 0.5, 0.7, 0.9].filter(t => !isBlocked(freiburgMapa, fora(t)))
+      expect(livres.length, `${b.x},${b.z} ${f}`).toBeGreaterThan(0)
+    }
+  })
+})
+
 describe('casario de Strasbourg', () => {
   const m = strasbourgMapa
   const comuns = casasComuns(m)
