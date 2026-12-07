@@ -160,9 +160,14 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
       expect(larguraLivre({ x, z: -13 }, 'z'), `travessa norte x=${x}`).toBeGreaterThanOrEqual(4.5)
       expect(larguraLivre({ x, z: 11 }, 'z'), `travessa sul x=${x}`).toBeGreaterThanOrEqual(4.5)
     }
-    // faixa sul (z 27–32) e o largo do Khan ao norte
-    for (const x of [10, 22, 42, 62]) expect(larguraLivre({ x, z: 29.5 }, 'z'), `faixa sul x=${x}`).toBeGreaterThanOrEqual(4.5)
-    expect(larguraLivre({ x: 45, z: -44.5 }, 'z'), 'largo do Khan').toBeGreaterThanOrEqual(9.5)
+    // faixa sul (z 27–32): medida sobre as fileiras (x de prédio), não sobre a boca das ruas
+    for (const x of [10, 15, 30, 50, 68]) {
+      const l = larguraLivre({ x, z: 29.5 }, 'z')
+      expect(l, `faixa sul x=${x}`).toBeGreaterThanOrEqual(4.5)
+      expect(l, `faixa sul x=${x}`).toBeLessThanOrEqual(5.55)
+    }
+    // largo do Khan: fundo entre o fecho norte (z −52) e a testa das fileiras (z −37)
+    for (const x of [30, 50, 68]) expect(larguraLivre({ x, z: -44.5 }, 'z'), `largo do Khan x=${x}`).toBeGreaterThanOrEqual(9.5)
   })
 
   it('passa-se por baixo de cada arco novo com folga (só os pilares colidem)', () => {

@@ -1,0 +1,24 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > bateu o lote e parou; os outros dez eixos ficam como estavam 5ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > o traçado antigo continua idêntico (15 caixas, âncoras, estação, interiores, multidão) 27ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > nenhuma caixa invade outra, e tudo cabe nos limites 50ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > costas com costas atrás da fileira leste antiga, sem fundo exposto; Katkhuda fica solto 2ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > toda casa nova é cairo, com frente explícita e chão caminhável diante de toda a fachada 14ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > escala humana: parede de 2–3 pavimentos contra o herói de 1,74 m 3ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > três ruas N-S com 6–8,5 m entre paredes e duas travessas L-O com ≥ 4,5 m 17ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > passa-se por baixo de cada arco novo com folga (só os pilares colidem) 2ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > do ponto de partida se chega a pé a cada rua, travessa, largo e ponto antigo 208ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > o eixo da al-Muizz segue desimpedido de ponta a ponta (inclusive sob o arco) 4ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > rótulos novos bilíngues em pontos caminháveis 0ms
+ ✓ src/core/cairo-mapa.test.ts > Cairo · Shari' al-Muizz: área caminhável (lote 8416) > casario: sem kit nada muda; com o kit futuro do Cairo as casas comuns viram fileiras válidas 7ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  09:07:26
+   Duration  706ms (tests 65%, transform 24%, import 9%, worker 2%)
+
