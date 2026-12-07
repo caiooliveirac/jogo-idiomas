@@ -10,6 +10,7 @@ Princípio **#9** (raiz: [`docs/constituicao.md`](../constituicao.md); implement
   3. Só depois escolher as cidades concretas de **Japão e China** (P-34).
 - **Idiomas:** trabalhar dentro dos **25 idiomas existentes**, sem expandir a lista agora.
 - Assets devem ser modulares e reutilizáveis, preservando geografia, arquitetura, escrita e cultura próprias de cada cidade.
+- **Viagem (#595):** toda estação liga a todas as cidades; grátis e instantânea, sem nível/dinheiro/passagem; a espera técnica mostra dica CEFR (exposição, sem evidência).
 
 ## 2. Densidade antes de área
 - Priorizar recortes vivos e densos em vez de mapas vazios gigantes.

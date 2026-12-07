@@ -7,6 +7,7 @@
 - Núcleo (#1/#12): missão por interesse/habilidade; RPG ≠ proficiência; prêmio só por evidência; CEFR livre → `docs/pedagogia.md`.
 - Constituição (05/12, #14/#16): `docs/constituicao.md` → 6 contratos (`docs/pedagogia.md` + `docs/contratos/*.md`), `npm run validar` no `check`, `sem-merge`/aprovação.
 - #21 (#48/#137/#454): mundo não linear; 16/4 opções livres, memória por NPC, diário, guia e viagem por pista.
+- #595 Viagem: estações ligam todas as cidades; grátis/instantânea, sem nível/dinheiro/passagem; espera = dica CEFR, exposição sem evidência.
 ```
 
 ## `inicio.md`
@@ -27,7 +28,6 @@
 - P-32 Custo: roteador barato de intenção (#7) ou só determinístico?
 - P-33 Pesquisa: agente web + revisão independente por ideia?
 - P-34 Japão/China: escolher cidades só após Strasbourg provar pacote (#8).
-- P-35 Trem: retorno Strasbourg→Freiburg cortesia sem saldo (regra 12). Confirmar preview.
 ```
 
 ## `specs/pedagogia.md`

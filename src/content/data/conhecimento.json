@@ -2822,21 +2822,21 @@
         "data": {
           "place": "Hauptbahnhof",
           "targetCity": "strasbourg",
-          "minutes": 80,
-          "priceCents": 1990
+          "minutes": 0,
+          "priceCents": 0
         },
         "text": {
           "A1": {
-            "target": "Der Hauptbahnhof ist im Westen beim Rathaus. Der Zug nach Strasbourg dauert 80 Minuten und kostet 19,90 Euro.",
-            "pt": "A Hauptbahnhof fica a oeste, perto do Rathaus. O trem para Strasbourg leva 80 minutos e custa 19,90 euros."
+            "target": "Der Hauptbahnhof ist im Westen beim Rathaus. Der Zug ist kostenlos und sofort: Du kannst nach Strasbourg, Kyoto, Kairo und Xi'an reisen.",
+            "pt": "A Hauptbahnhof fica a oeste, perto do Rathaus. O trem é gratuito e instantâneo: você pode ir para Strasbourg, Kyoto, Cairo e Xi'an."
           },
           "A2": {
-            "target": "Geh vom Münsterplatz nach Westen Richtung Rathaus zum Hauptbahnhof. Die Zugfahrt nach Strasbourg dauert 80 Minuten und das Ticket kostet 19,90 Euro.",
-            "pt": "Siga da Münsterplatz para oeste na direção do Rathaus até a Hauptbahnhof. A viagem de trem para Strasbourg dura 80 minutos e o bilhete custa 19,90 euros."
+            "target": "Geh vom Münsterplatz nach Westen Richtung Rathaus zum Hauptbahnhof. Von dort reist du kostenlos und sofort in jede Stadt: Strasbourg, Kyoto, Kairo oder Xi'an. Du brauchst kein Ticket und kein bestimmtes Sprachniveau.",
+            "pt": "Siga da Münsterplatz para oeste na direção do Rathaus até a Hauptbahnhof. De lá você viaja de graça e na hora para qualquer cidade: Strasbourg, Kyoto, Cairo ou Xi'an. Não precisa de bilhete nem de nível de idioma."
           },
           "B1": {
-            "target": "Der Hauptbahnhof liegt westlich des Platzes hinter dem Rathaus. Von dort fährt der Zug in 80 Minuten nach Strasbourg; die einfache Fahrkarte kostet 19,90 Euro.",
-            "pt": "A Hauptbahnhof fica a oeste da praça, depois do Rathaus. De lá o trem segue em 80 minutos até Strasbourg; o bilhete custa 19,90 euros."
+            "target": "Der Hauptbahnhof liegt westlich des Platzes hinter dem Rathaus. Alle Städte sind direkt miteinander verbunden: Die Fahrt ist gratis und dauert im Spiel keine Zeit — ganz ohne Ticket, Geld oder Sprachniveau.",
+            "pt": "A Hauptbahnhof fica a oeste da praça, depois do Rathaus. Todas as cidades estão ligadas diretamente: a viagem é gratuita e instantânea no tempo do jogo — sem bilhete, dinheiro ou nível de idioma."
           }
         }
       },
@@ -2854,7 +2854,7 @@
         "id": "viagem:freiburg-strasbourg-trem",
         "kind": "viagem",
         "title": "Trem Freiburg → Strasbourg",
-        "detail": "Saída pela Hauptbahnhof (oeste do Rathaus): 80 minutos de viagem, bilhete por € 19,90.",
+        "detail": "Saída pela Hauptbahnhof (oeste do Rathaus): viagem gratuita e instantânea para qualquer cidade — Strasbourg, Kyoto, Cairo ou Xi'an.",
         "place": "Gare",
         "targetCity": "strasbourg"
       },
@@ -3460,21 +3460,21 @@
           "place": "Gare",
           "npcId": "camille",
           "targetCity": "freiburg",
-          "minutes": 80,
-          "priceCents": 1990
+          "minutes": 0,
+          "priceCents": 0
         },
         "text": {
           "A1": {
-            "target": "La Gare est à l’ouest de la place. Camille aide les voyageurs. Le train pour Fribourg dure 80 minutes et coûte 19,90 euros.",
-            "pt": "A Gare fica a oeste da praça. Camille ajuda os viajantes. O trem para Freiburg leva 80 minutos e custa 19,90 euros."
+            "target": "La Gare est à l’ouest de la place. Camille aide les voyageurs. Le train est gratuit et immédiat : tu peux aller à Fribourg, Kyoto, Le Caire et Xi'an.",
+            "pt": "A Gare fica a oeste da praça. Camille ajuda os viajantes. O trem é gratuito e instantâneo: você pode ir a Freiburg, Kyoto, Cairo e Xi'an."
           },
           "A2": {
-            "target": "La Gare se trouve à l’ouest de la Place de la Cathédrale, où travaille Camille. Le train retour vers Fribourg met 80 minutes pour 19,90 euros.",
-            "pt": "A Gare fica a oeste da Place de la Cathédrale, onde trabalha Camille. O trem de volta para Freiburg leva 80 minutos por 19,90 euros."
+            "target": "La Gare se trouve à l’ouest de la Place de la Cathédrale, où travaille Camille. Le train retour vers Fribourg est gratuit et immédiat, comme tous les trajets vers Kyoto, Le Caire et Xi'an. Aucun billet n’est nécessaire.",
+            "pt": "A Gare fica a oeste da Place de la Cathédrale, onde trabalha Camille. O trem de volta para Freiburg é gratuito e instantâneo, como todas as viagens para Kyoto, Cairo e Xi'an. Nenhum bilhete é necessário."
           },
           "B1": {
-            "target": "Pour rentrer à Fribourg, rejoignez la Gare à l’ouest de la place et parlez à Camille : la liaison directe dure 80 minutes et le billet coûte 19,90 euros.",
-            "pt": "Para voltar a Freiburg, siga até a Gare a oeste da praça e fale com Camille: a ligação leva 80 minutos e o bilhete custa 19,90 euros."
+            "target": "Pour rentrer à Fribourg ou partir vers Kyoto, Le Caire ou Xi'an, rejoignez la Gare à l’ouest de la place et parlez à Camille : toutes les villes sont reliées, le voyage est gratuit et instantané, sans billet ni niveau de langue exigé.",
+            "pt": "Para voltar a Freiburg ou seguir para Kyoto, Cairo ou Xi'an, siga até a Gare a oeste da praça e fale com Camille: todas as cidades estão conectadas, a viagem é gratuita e instantânea, sem bilhete nem nível de idioma exigido."
           }
         }
       },
@@ -3492,7 +3492,7 @@
         "id": "viagem:strasbourg-freiburg-trem",
         "kind": "viagem",
         "title": "Trem de volta Strasbourg → Freiburg",
-        "detail": "Camille orienta na Gare (a oeste da praça): 80 minutos de trem de volta a Freiburg, € 19,90.",
+        "detail": "Camille orienta na Gare (a oeste da praça): volta gratuita e instantânea a Freiburg — todas as cidades estão conectadas.",
         "place": "Hauptbahnhof",
         "targetCity": "freiburg"
       },
@@ -4285,21 +4285,21 @@
         "data": {
           "place": "京都駅",
           "targetCity": "freiburg",
-          "minutes": 840,
-          "priceCents": 1990
+          "minutes": 0,
+          "priceCents": 0
         },
         "text": {
           "A1": {
-            "target": "京都駅は にしです。 Freiburgへの 電車は 840分、19,90ユーロです。",
-            "pt": "A estação 京都駅 fica a oeste. O trem para Freiburg leva 840 minutos e custa 19,90 euros."
+            "target": "京都駅は にしです。電車は むりょうで すぐです。Freiburg・Strasbourg・Cairo・Xi'anへ いけます。",
+            "pt": "A estação 京都駅 fica a oeste. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Cairo e Xi'an."
           },
           "A2": {
-            "target": "京都駅は通りの西のはしにあります。Freiburgまでの直通は840分、きっぷは19,90ユーロです。",
-            "pt": "A estação 京都駅 fica na ponta oeste da rua. A ligação direta para Freiburg dura 840 minutos e o bilhete custa 19,90 euros."
+            "target": "京都駅は通りの西のはしにあります。ここからどの町へも無料で、ゲーム内の時間もかからずに行けます。きっぷも語学レベルもいりません。",
+            "pt": "A estação 京都駅 fica na ponta oeste da rua. De lá você viaja de graça e na hora para qualquer cidade — Freiburg, Strasbourg, Cairo ou Xi'an. Não precisa de bilhete nem de nível de idioma."
           },
           "B1": {
-            "target": "京都駅からFreiburgへは直通で840分、19,90ユーロ。はるとはFreiburgに行ったことがあり、めいしをくれた人なら駅で道を聞けます。",
-            "pt": "Da estação 京都駅 a ligação direta para Freiburg leva 840 minutos por 19,90 euros. O Haruto já esteve em Freiburg; quem tem o cartão dele pode pedir orientação na estação."
+            "target": "京都駅からすべての町へ直通でつながっています。移動は無料で瞬時、きっぷもレベル制限もありません。はるとはFreiburgに行ったことがあり、駅で道を聞けます。",
+            "pt": "Da estação 京都駅 todas as cidades estão ligadas diretamente: a viagem é gratuita e instantânea, sem bilhete nem nível de idioma exigido. O Haruto já esteve em Freiburg e pode orientar na estação."
           }
         }
       },
@@ -4903,21 +4903,21 @@
         "data": {
           "place": "西安站",
           "targetCity": "freiburg",
-          "minutes": 900,
-          "priceCents": 1990
+          "minutes": 0,
+          "priceCents": 0
         },
         "text": {
           "A1": {
-            "target": "西安站在南边。去Freiburg的火车900分钟，19,90欧元。",
-            "pt": "A estação 西安站 fica ao sul. O trem para Freiburg leva 900 minutos e custa 19,90 euros."
+            "target": "西安站在南边。火车免费，马上就到：可以去Freiburg、Strasbourg、Kyoto和Cairo。",
+            "pt": "A estação 西安站 fica ao sul. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Kyoto e Cairo."
           },
           "A2": {
-            "target": "西安站在北院门的南口。一直往前走就到了。去Freiburg的直通火车900分钟，票19,90欧元。",
-            "pt": "A estação 西安站 fica na boca sul da Beiyuanmen; siga sempre em frente. A ligação direta para Freiburg dura 900 minutos e o bilhete custa 19,90 euros."
+            "target": "西安站在北院门的南口，一直往前走就到了。去Freiburg、Strasbourg、Kyoto或Cairo都免费，也不花游戏时间，不用买票，不限语言水平。",
+            "pt": "A estação 西安站 fica na boca sul da Beiyuanmen; siga sempre em frente. De lá você viaja de graça e na hora para Freiburg, Strasbourg, Kyoto ou Cairo, sem bilhete nem nível de idioma."
           },
           "B1": {
-            "target": "西安站是起点。小云在南口接人，说「一直往前走」。去Freiburg要900分钟，19,90欧元。",
-            "pt": "A estação 西安站 é o ponto de partida. A Xiǎo Yún recebe quem chega no sul e diz «siga sempre em frente». Para Freiburg são 900 minutos por 19,90 euros."
+            "target": "西安站是起点，小云在南口接人，说「一直往前走」。所有城市直连，乘车完全免费且瞬间到达，不需要车票或语言等级。",
+            "pt": "A estação 西安站 é o ponto de partida; a Xiǎo Yún recebe quem chega no sul e diz «siga sempre em frente». Todas as cidades estão conectadas diretamente: a viagem é gratuita e instantânea, sem bilhete nem nível de idioma."
           }
         }
       },
@@ -5449,21 +5449,21 @@
         "data": {
           "place": "محطة مصر",
           "targetCity": "freiburg",
-          "minutes": 360,
-          "priceCents": 1990
+          "minutes": 0,
+          "priceCents": 0
         },
         "text": {
           "A1": {
-            "target": "محطة مصر في جنوب الشارع. القطر لـFreiburg 360 دقيقة، 19,90 يورو.",
-            "pt": "A estação محطة مصر fica ao sul da rua. O trem para Freiburg leva 360 minutos e custa 19,90 euros."
+            "target": "محطة مصر في جنوب الشارع. القطر ببلاش وعلى طول: تقدر تسافر Freiburg وStrasbourg وKyoto وXi'an.",
+            "pt": "A estação محطة مصر fica ao sul da rua. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Kyoto e Xi'an."
           },
           "A2": {
-            "target": "محطة مصر هي أول الشارع. حسن يستقبل الناس اللي جايين منها. القطر المباشر لـFreiburg 360 دقيقة والتذكرة 19,90 يورو.",
-            "pt": "A estação محطة مصر (Maḥaṭṭat Maṣr) fica no começo sul da Shari' al-Muizz; o Ḥasan recebe quem chega dela. A ligação direta para Freiburg dura 360 minutos e o bilhete custa 19,90 euros."
+            "target": "محطة مصر في أول شارع المعز، وحسن يستقبل الناس هناك. السفر لأي مدينة ببلاش وعلى طول، من غير تذكرة ولا مستوى لغة.",
+            "pt": "A estação محطة مصر (Maḥaṭṭat Maṣr) fica no começo sul da Shari' al-Muizz, onde o Ḥasan recebe quem chega. A viagem para qualquer cidade é gratuita e instantânea, sem bilhete nem nível de idioma."
           },
           "B1": {
-            "target": "من المحطة تمشي على طول في شارع المعز. حسن يقول «إنت منين؟» لكل حد يوصل. القطر 360 دقيقة.",
-            "pt": "Da estação segue-se reto pela Shari' al-Muizz. O Ḥasan pergunta «de onde você é?» a cada um que chega. O trem para Freiburg leva 360 minutos por 19,90 euros."
+            "target": "من محطة مصر تمشي على طول في شارع المعز، وحسن يقول «إنت منين؟» لكل حد يوصل. كل المدن مربوطة ببعض، والقطر مجاني وفوري من غير تذكرة ولا شرط مستوى.",
+            "pt": "Da estação محطة مصر segue-se reto pela Shari' al-Muizz, e o Ḥasan pergunta «de onde você é?» a cada um que chega. Todas as cidades estão conectadas: o trem é gratuito e instantâneo, sem bilhete nem nível de idioma exigido."
           }
         }
       },
@@ -5926,16 +5926,16 @@
         "id": "fact:interface:viagem",
         "text": {
           "A1": {
-            "target": "Vá até a estação de trem da cidade e escolha o destino para viajar. A viagem nunca bloqueia por nível.",
-            "pt": "Vá até a estação de trem da cidade e escolha o destino para viajar. A viagem nunca bloqueia por nível."
+            "target": "Vá até a estação de trem da cidade e escolha qualquer destino. A viagem é gratuita, instantânea e nunca bloqueia por nível.",
+            "pt": "Vá até a estação de trem da cidade e escolha qualquer destino. A viagem é gratuita, instantânea e nunca bloqueia por nível."
           },
           "A2": {
-            "target": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. O trem cobra o bilhete e leva o tempo mostrado; se faltar dinheiro, há volta assistida.",
-            "pt": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. O trem cobra o bilhete e leva o tempo mostrado; se faltar dinheiro, há volta assistida."
+            "target": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. Todas as cidades estão conectadas: o trem é gratuito, não gasta tempo no jogo e nunca exige bilhete nem nível de idioma.",
+            "pt": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. Todas as cidades estão conectadas: o trem é gratuito, não gasta tempo no jogo e nunca exige bilhete nem nível de idioma."
           },
           "B1": {
-            "target": "A viagem entre cidades parte da estação de cada mapa: abra o painel, escolha o destino e pague o bilhete. Preço e tempo são os da linha real do jogo; a viagem nunca bloqueia por CEFR e, sem dinheiro, o jogo oferece a volta assistida.",
-            "pt": "A viagem entre cidades parte da estação de cada mapa: abra o painel, escolha o destino e pague o bilhete. Preço e tempo são os da linha real do jogo; a viagem nunca bloqueia por CEFR e, sem dinheiro, o jogo oferece a volta assistida."
+            "target": "A viagem entre cidades parte da estação de cada mapa e liga todas as cidades entre si: abra o painel e escolha o destino. É gratuita e instantânea no relógio do jogo, sem bilhete nem bloqueio por nível CEFR; na chegada, o cartão-postal traz dicas no idioma do destino.",
+            "pt": "A viagem entre cidades parte da estação de cada mapa e liga todas as cidades entre si: abra o painel e escolha o destino. É gratuita e instantânea no relógio do jogo, sem bilhete nem bloqueio por nível CEFR; na chegada, o cartão-postal traz dicas no idioma do destino."
           }
         }
       },

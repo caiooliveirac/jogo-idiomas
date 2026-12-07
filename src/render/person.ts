@@ -3,12 +3,13 @@ import * as THREE from 'three'
 import type { Vec } from '../core/types.ts'
 import type { streetCamera } from './camera.ts'
 import { escala } from '../core/escala.ts'
+import { marcarCompartilhado } from './descarte.ts'
 
-const round = new THREE.SphereGeometry(1, 12, 9)
-const taper = new THREE.CylinderGeometry(1, 0.82, 1, 10)
+const round = marcarCompartilhado(new THREE.SphereGeometry(1, 12, 9))
+const taper = marcarCompartilhado(new THREE.CylinderGeometry(1, 0.82, 1, 10))
 const palette = new Map<string, THREE.MeshStandardMaterial>()
 function part(parent: THREE.Object3D, color: string, shape: THREE.BufferGeometry, x: number, y: number, z: number, w: number, h: number, d: number) {
-  if (!palette.has(color)) palette.set(color, new THREE.MeshStandardMaterial({ color, roughness: 0.9 }))
+  if (!palette.has(color)) palette.set(color, marcarCompartilhado(new THREE.MeshStandardMaterial({ color, roughness: 0.9 })))
   const mesh = new THREE.Mesh(shape, palette.get(color))
   mesh.position.set(x, y, z)
   mesh.scale.set(w, h, d)

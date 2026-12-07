@@ -1,0 +1,672 @@
+et
+ou
+mais
+ne pas|pas
+aucun
+non
+oui
+je
+tu
+il
+elle|ils|elles
+ça|cela
+nous
+vous
+mon|ma|mes
+ton|ta|tes
+être
+avoir
+devenir
+pouvoir
+devoir
+vouloir
+voudrais|aimerais
+aimer bien
+avoir le droit de
+devoir
+dans|en
+sur
+de|hors de
+avec
+après
+de
+à
+pour
+sans
+jusqu'à
+depuis
+avant|devant
+derrière
+à côté de
+au-dessus de|sur
+sous
+entre
+en face de
+qui
+quoi|que
+où
+d'où
+où
+comment
+quand
+pourquoi
+quel|quelle
+parce que
+si|quand
+que
+car
+aussi
+seulement
+encore
+déjà
+très
+beaucoup
+peu
+plus
+tout à fait|entier
+ici
+là
+maintenant
+aujourd'hui
+demain
+hier
+toujours
+souvent
+parfois
+jamais
+bientôt
+plus tard
+tout de suite
+puis|ensuite
+d'abord
+ensemble
+seul
+volontiers
+peut-être
+malheureusement
+bien sûr
+vraiment
+exactement
+encore une fois|de nouveau
+quelque chose
+rien
+tout
+tous
+chaque
+à gauche
+à droite
+tout droit
+en haut
+en bas
+dehors
+dedans
+à côté
+retour|de retour
+s'il vous plaît|s'il te plaît
+merci
+bonjour|salut
+au revoir|salut
+pardon|excusez-moi
+d'accord|ok
+zéro
+un
+deux
+trois
+quatre
+cinq
+six
+sept
+huit
+neuf
+dix
+onze
+douze
+vingt
+trente
+cent
+mille
+premier
+demi
+le lundi
+le mardi
+le mercredi
+le jeudi
+le vendredi
+le samedi
+le dimanche
+janvier
+février
+mars
+avril
+mai
+juin
+juillet
+août
+septembre
+octobre
+novembre
+décembre
+le printemps
+l'été
+l'automne
+l'hiver
+le temps
+le jour
+la semaine
+le mois
+l'an|l'année
+l'heure
+la minute
+la montre|l'horloge
+le matin
+le midi
+l'après-midi
+le soir
+la nuit
+le week-end
+l'anniversaire
+la date
+le rendez-vous
+la pause
+les vacances
+les vacances
+la fête
+la fête
+tôt
+tard
+ponctuel
+l'être humain
+les gens
+la personne
+l'homme
+la femme
+l'enfant
+le garçon
+la fille
+la famille
+les parents
+le père
+la mère
+le fils
+la fille
+le frère
+la sœur
+les frères et sœurs
+le papi|le papy
+la mamie
+le grand-père
+la grand-mère
+le petit-fils
+la petite-fille
+l'oncle
+la tante
+l'ami|le copain
+l'amie|la copine
+le voisin
+le collègue
+le monsieur
+le nom
+le prénom
+le nom de famille
+l'âge
+l'adresse
+le numéro de téléphone
+le numéro
+l'e-mail|le courriel
+le portable
+le pays
+la ville
+le village
+la langue
+l'allemand
+l'anglais
+célibataire
+marié
+s'appeler
+venir
+habiter
+vivre
+aller
+conduire|aller en voiture
+voler|prendre l'avion
+courir
+faire
+faire
+travailler
+apprendre
+étudier
+parler
+dire
+demander
+répondre
+raconter
+comprendre
+savoir
+connaître
+penser
+croire
+trouver|penser
+voir
+entendre
+regarder
+lire
+écrire
+calculer
+jouer
+chanter
+danser
+nager
+voyager
+visiter|rendre visite
+rencontrer
+trouver
+chercher
+avoir besoin de
+prendre
+donner
+apporter
+aller chercher
+acheter
+vendre
+payer
+coûter
+commander
+manger
+boire
+cuisiner
+cuire|faire cuire
+dormir
+se lever
+se doucher
+laver
+nettoyer
+commencer
+arrêter
+ouvrir
+fermer
+aider
+attendre
+rester
+être debout
+être assis
+être couché
+mettre|poser
+appartenir
+plaire
+aimer
+souhaiter
+espérer
+durer
+venir avec|accompagner
+faire les courses
+arriver
+partir
+changer de train
+monter
+descendre
+appeler
+téléphoner
+envoyer
+montrer
+expliquer
+répéter
+épeler
+remplir
+signer
+louer
+réparer
+construire
+peindre
+photographier
+fêter
+gagner
+perdre
+oublier
+apporter
+arriver|se passer
+faire mal
+le petit-déjeuner
+le déjeuner
+le dîner
+le pain
+le petit pain
+le gâteau
+l'œuf
+le fromage
+la saucisse
+la viande
+le poisson
+le poulet
+les légumes
+la pomme de terre
+le riz
+les pâtes|la nouille
+la salade
+la soupe
+les fruits|le fruit
+la pomme
+la poire
+la banane
+l'orange
+la tomate
+le beurre
+le sucre
+le sel
+le lait
+l'eau
+le café
+le thé
+le jus
+la bière
+le vin
+la boisson
+le verre
+la bouteille
+la tasse
+l'assiette
+le morceau
+le kilo
+le litre
+le gramme
+le paquet
+le sac|le sachet
+la carte|le menu
+l'addition
+le restaurant
+le café
+la boulangerie
+le supermarché
+le marché
+le magasin
+le grand magasin
+le prix
+l'argent
+bon marché
+cher
+l'offre|la promotion
+la caisse
+la taille
+les vêtements
+le pantalon
+la chemise
+la veste
+le manteau
+la robe
+la jupe
+la chaussure
+le sac
+la couleur
+rouge
+bleu
+vert
+jaune
+noir
+blanc
+gris
+marron
+la maison
+l'appartement
+la chambre|la pièce
+la cuisine
+la salle de bains
+la chambre à coucher
+le salon
+le jardin
+le balcon
+la porte
+la fenêtre
+la table
+la chaise
+le lit
+l'armoire
+le canapé
+la lampe
+la clé|la clef
+le loyer
+la place
+la rue
+le chemin
+le coin
+le carrefour
+le feu
+le pont
+la gare
+l'arrêt
+l'aéroport
+la poste
+la banque
+la pharmacie
+l'hôpital
+l'église
+le musée
+le cinéma
+le théâtre
+l'école
+l'université
+l'hôtel
+le parc
+le centre
+le milieu
+l'information|le renseignement
+le panneau
+la carte
+le plan
+le train
+le bus
+le tram|le tramway
+le métro
+la voiture
+le taxi
+le vélo
+l'avion
+le navire|le bateau
+le bateau
+le billet|le ticket
+le quai|la voie
+le voyage
+la valise
+les bagages
+le passeport
+l'arrivée
+le départ
+la sortie
+l'entrée
+le travail
+le métier|la profession
+l'entreprise
+le bureau
+le chef|le patron
+le professeur
+le médecin
+le boulanger
+l'étudiant
+l'élève
+l'atelier
+le cours
+l'examen
+la question
+la réponse
+le mot
+la phrase
+le texte
+le livre
+le cahier
+le stylo
+le papier
+la lettre
+la carte postale
+le formulaire
+l'ordinateur
+internet
+le message
+le problème
+l'aide
+l'idée
+l'exemple
+le corps
+la tête
+l'œil
+l'oreille
+le nez
+la bouche
+la dent
+les cheveux
+le cou
+le bras
+la main
+le doigt
+le ventre
+le dos
+la jambe
+le pied
+malade
+en bonne santé
+fatigué
+la douleur
+la fièvre
+le rhume
+le comprimé
+le temps|la météo
+le soleil
+la pluie
+la neige
+le vent
+le nuage
+pleuvoir
+briller
+chaud|doux
+froid
+très chaud|chaud
+le degré
+le chien
+le chat
+l'animal
+l'arbre
+la fleur
+la montagne
+le lac
+la mer
+la rivière|le fleuve
+la forêt
+la nature
+le loisir|le hobby
+le sport
+le football|le foot
+la musique
+le film
+la photo
+le jeu
+le concert
+l'excursion
+bon
+mauvais
+beau|joli
+grand
+petit
+vieux
+nouveau|neuf
+jeune
+long
+court
+rapide
+lent
+facile
+difficile
+juste|correct
+faux
+important
+intéressant
+génial|super
+délicieux|bon
+frais
+plein
+vide
+ouvert
+fermé
+libre
+occupé
+cassé
+prêt
+près
+loin
+clair
+sombre
+fort|bruyant
+doucement|bas
+calme
+gentil|sympa
+aimable
+heureux
+content
+triste
+drôle
+possible
+différent
+autre
+prochain
+dernier
+assez
+treize
+quatorze
+quinze
+seize
+dix-sept
+dix-huit
+dix-neuf
+quarante
+cinquante
+soixante
+soixante-dix
+quatre-vingts
+quatre-vingt-dix
+million
+deuxième|second
+troisième
+quart
+orange
+rose
+violet
+ce|cette
+combien
+il y a
+tourner
+se promener
+fumer
+rire
+pleurer
+sentir
+essayer
+utiliser
+enseigner
+garer|se garer
+réserver
+déménager
+se marier|épouser
+se réveiller
+s'habiller
+sortir
+regarder la télé
+écouter
+la télévision|la télé
+la radio
+le journal
+le téléphone
+l'image|le tableau
+la chanson
+le cadeau
+l'invitation
+l'invité
+le mariage
+le chocolat
+la glace
+les toilettes
+l'étage
+l'escalier
+l'ascenseur
+la carte d'identité
+le moment
+la seconde
+la chose
+affamé|avoir faim
+assoiffé|avoir soif
+sucré|doux

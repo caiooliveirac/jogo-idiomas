@@ -458,6 +458,13 @@ describe('Regressão da revisão #648: RTL no Cairo, erro de voz, fonte única d
     expect(main).toContain('applyGuideHighlight as applyCoreGuideHighlight')
     expect(main).toContain('applyCoreGuideHighlight(g, coreH')
     expect(main).toContain('g?.state.guideHighlight?.at')
+    // Proxy da view propaga escrita (`view.destaqueGuia = ...`) para `activeView` após viagem em página (#595)
+    expect(main).toMatch(/new Proxy\(\{\} as View,[\s\S]*?set\(_, k, value\)/)
+    expect(main).toMatch(/const novaConversa =[\s\S]*?pararAudio: \(\) => stopAudio\(\)[\s\S]*?conhecimento: npc =>/)
+
+    const painelSrc = readFileSync('src/ui/painel.ts', 'utf8')
+    expect(painelSrc).toContain('aberto, fechar, abrirMenu, abrirMapa, abrirAtalhos,')
+    expect(painelSrc).toContain('redesenhar()')
 
     const mini = readFileSync('src/ui/minimapa.ts', 'utf8')
     expect(mini).toContain("const ordem: Marca['tipo'][] = ['estacao', 'morador', 'novo', 'aberto', 'objetivo']")

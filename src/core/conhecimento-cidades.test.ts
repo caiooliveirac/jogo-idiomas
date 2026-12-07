@@ -92,10 +92,29 @@ describe('base canônica das 5 cidades (#617)', () => {
     expect(fact('cairo:ahwa-sayyid').shaiCents).toBe(sceneCost('cairo', 'shai'))
     expect(fact('cairo:frutas-nadia').bananaKiloLibras).toBe(20)
     expect(dialogHasLine('cairo', 'عشرين جنيه')).toBe(true)
-    // Viagens: tempo e preço são os da linha real do mundo.
-    for (const [cityId, id] of [['kyoto', 'kyoto:estacao-viagem'], ['xian', 'xian:estacao-viagem'], ['cairo', 'cairo:estacao-viagem']] as const) {
-      const rail = world.rails.find(r => (r.a === cityId && r.b === 'freiburg') || (r.b === cityId && r.a === 'freiburg'))!
-      expect(fact(id)).toMatchObject({ minutes: rail.minutes, priceCents: rail.price, targetCity: 'freiburg' })
+    // Viagens: gratuitas e instantâneas nas 5 cidades (#597) e no FAQ de interface (zero contradição com world.rails).
+    for (const [cityId, id] of [
+      ['freiburg', 'freiburg:hauptbahnhof-trem'],
+      ['strasbourg', 'strasbourg:gare-trem-freiburg'],
+      ['kyoto', 'kyoto:estacao-viagem'],
+      ['xian', 'xian:estacao-viagem'],
+      ['cairo', 'cairo:estacao-viagem'],
+    ] as const) {
+      const other = cityId === 'freiburg' ? 'strasbourg' : 'freiburg'
+      const rail = world.rails.find(r => (r.a === cityId && r.b === other) || (r.b === cityId && r.a === other))!
+      expect(rail).toMatchObject({ minutes: 0, price: 0 })
+      expect(fact(id), id).toMatchObject({ minutes: rail.minutes, priceCents: rail.price })
+      for (const level of LEVELS) {
+        const txt = intent(id).fact.text[level]
+        expect(`${txt.target} ${txt.pt}`, `${id}/${level}`).not.toMatch(/19,90|840|900|360|80 minut/i)
+        expect(txt.pt, `${id}/${level}`).toMatch(/gratuit|de graça/i)
+        expect(txt.pt, `${id}/${level}`).toMatch(/instantâne|na hora/i)
+      }
+    }
+    for (const level of LEVELS) {
+      const txt = intent('interface:viagem').fact.text[level]
+      expect(txt.pt, `interface:viagem/${level}`).toMatch(/gratuit/i)
+      expect(txt.pt, `interface:viagem/${level}`).not.toMatch(/cobra o bilhete|pague o bilhete|volta assistida/i)
     }
   })
 

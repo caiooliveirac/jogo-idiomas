@@ -2,9 +2,10 @@ import * as THREE from 'three'
 import { escala, wallHeight } from '../core/escala.ts'
 import { sideAngle, streetSide } from '../core/entrada.ts'
 import type { Box } from '../core/map.ts'
+import { marcarCompartilhado } from './descarte.ts'
 
-const unit = new THREE.BoxGeometry()
-const finish = new THREE.MeshStandardMaterial({ roughness: 0.82 })
+const unit = marcarCompartilhado(new THREE.BoxGeometry())
+const finish = marcarCompartilhado(new THREE.MeshStandardMaterial({ roughness: 0.82 }))
 const { terreo: groundFloor, pavimento: upperFloor } = escala.predio
 const limestone = '#e2cfaa', timber = '#604733', glass = '#536b71'
 

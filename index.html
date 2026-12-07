@@ -128,6 +128,17 @@
   .vocab-palpite-pergunta { margin: 2px 0; font-size: 14px; color: #7a6a5a; }
   .vocab-opcao { min-height: 44px; background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 8px 12px; font-size: 15px; font-weight: 600; text-align: left; }
   .vocab-opcao:hover, .vocab-opcao:focus-visible { border-color: var(--acento); }
+  /* Prática da lista-alvo do nível (ui/pratica.ts) */
+  #pratica-painel { position: fixed; left: 50%; transform: translateX(-50%); top: max(56px, calc(env(safe-area-inset-top) + 48px)); width: min(460px, calc(100% - 20px)); max-height: 70vh; overflow: auto; z-index: 26; }
+  .pratica .vocab-acoes button, .pratica .praticar, .pratica-escrever button { min-height: 44px; padding: 8px 14px; border: 2px solid var(--borda); border-radius: 10px; background: #fff; font-weight: 700; }
+  .pratica-opcoes { display: grid; gap: 6px; margin: 8px 0; }
+  .vocab-opcao.certa { border-color: #2e7d32; background: #eef6ee; } .vocab-opcao.errada { border-color: #b3261e; background: #fbeeee; }
+  .pratica-pergunta { margin: 8px 0 2px; color: #7a6a5a; } .pratica-frase { margin: 6px 0 0; font-style: italic; } .pratica-frase-pt { margin: 2px 0; font-size: 13px; color: #7a6a5a; }
+  .pratica-credito { margin: 2px 0 6px; font-size: 11px; color: #9a8a7a; } .pratica-escrever { display: flex; gap: 6px; margin: 8px 0; }
+  .pratica-escrever input { flex: 1; min-height: 44px; font-size: 17px; padding: 6px 10px; border: 2px solid var(--borda); border-radius: 10px; }
+  .lista-barra { display: flex; height: 10px; border: 1.5px solid var(--tinta); border-radius: 6px; overflow: hidden; background: #fff; margin: 4px 0; }
+  .lista-barra .retida { background: #2e7d32; } .lista-barra .curso { background: #e0b84a; }
+  .praticar { min-height: 44px; padding: 8px 14px; border: 2px solid var(--tinta); border-radius: 18px; background: #fff; font-weight: 700; }
   .vocab-palpite-certo { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #2f6b39; }
   .vocab-palpite-quase { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #8a5a00; }
   .vocab-revelar { width: 100%; min-height: 44px; background: #fff; border: 2px dashed var(--acento); border-radius: 10px; padding: 8px 12px; font-weight: 600; color: var(--acento); }
@@ -492,6 +503,7 @@
 <div id="descoberta" class="tela" hidden></div>
 <div id="interior-painel" class="tela" hidden></div>
 <div id="vocab-painel" hidden></div>
+<div id="pratica-painel" hidden></div>
 <div id="estacao" hidden></div>
 <div id="corrida" hidden><i></i><b hidden></b></div>
 <div id="chamados" aria-label="conversas abertas"></div>
@@ -500,6 +512,8 @@
 <button id="acao" class="alvo-toque" hidden>Pegar</button>
 <div id="inicio" class="tela"></div>
 <div id="fim" class="tela" hidden></div>
+<!-- Tela de transição (#595): cobre a cena até o 1º quadro jogável; src/ui/transicao.ts preenche -->
+<div id="transicao" role="status" aria-live="polite" aria-busy="true"></div>
 <script type="module" src="./src/entry.ts"></script>
 </body>
 </html>

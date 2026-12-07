@@ -8,8 +8,9 @@ import * as THREE from 'three'
 import { escala, wallHeight } from '../core/escala.ts'
 import { streetSide, sideAngle } from '../core/entrada.ts'
 import type { Box } from '../core/map.ts'
+import { marcarCompartilhado } from './descarte.ts'
 
-const unit = new THREE.BoxGeometry()
+const unit = marcarCompartilhado(new THREE.BoxGeometry())
 const TIJOLO = '#7d807d', TIJOLO_ESCURO = '#585c5e', PEDRA = '#9b9a94'
 const VERMELHO = '#a92c24', MADEIRA_ESCURA = '#47251d', MADEIRA = '#7b4d2f'
 const TELHA = '#343a40', CUME = '#22262b', DOURADO = '#c99a3b', PAPEL = '#efe5cf'
