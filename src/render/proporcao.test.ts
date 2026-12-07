@@ -2,6 +2,7 @@
 // em que o herói batia no 2º andar: casas de ~11 m com 4 andares (≈ 2,4 m por andar, porta < 2 m).
 import { describe, expect, it } from 'vitest'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { casario } from '../core/casario.ts'
 import { escala } from '../core/escala.ts'
@@ -37,6 +38,17 @@ describe('proporção da cidade', () => {
       const h = s[1] * Math.min(v.largura / s[2], v.profundidade * 1.4 / s[0]) * 1.15
       expect(h / heroi, `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`).toBeGreaterThanOrEqual(5.5)
       expect(h / heroi, `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`).toBeLessThanOrEqual(12)
+    }
+  }, 120_000)
+  it('Kyoto: machiyas do kit (inclusive os quarteirões do lote 6880) entre 3 e 6 alturas de gente (2 andares + telhado kawara)', async () => {
+    // mesma conta de casaNaVaga; fachadas de 5,5–6 m dão 5,5–10,2 m de altura, como nas 2 casas comuns antigas
+    const vagas = casario(kyotoMapa)
+    expect(vagas.length).toBeGreaterThan(4)
+    for (const v of vagas) {
+      const s = await tamanho(v.modelo)
+      const h = s[1] * Math.min(v.largura / s[2], v.profundidade * 1.4 / s[0]) * 1.15
+      expect(h / heroi, `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`).toBeGreaterThanOrEqual(3)
+      expect(h / heroi, `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`).toBeLessThanOrEqual(6)
     }
   }, 120_000)
   it('marcos na altura relativa certa (Münster domina; portões e Kaufhaus bem acima das casas baixas)', async () => {
