@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { xianMapa } from '../content/xian-mapa.ts'
 import { casario } from '../core/casario.ts'
 import { escala } from '../core/escala.ts'
 // @ts-expect-error script .mjs sem tipos
@@ -49,6 +50,20 @@ describe('proporção da cidade', () => {
       const h = s[1] * Math.min(v.largura / s[2], v.profundidade * 1.4 / s[0]) * 1.15
       expect(h / heroi, `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`).toBeGreaterThanOrEqual(3)
       expect(h / heroi, `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`).toBeLessThanOrEqual(6)
+    }
+  }, 120_000)
+  it("Xi'an: casas-loja do kit entre 4 e 9,5 alturas de gente; as do bairro norte (lote 15000) entre 4 e 7,5", async () => {
+    // mesma conta de casaNaVaga; o kit de Xi'an é quase cúbico, então a altura segue a fachada da vaga:
+    // vagas de 6 m (norte) dão ~7–12 m; as lojas antigas de 8 m na Beiyuanmen chegam a ~16 m
+    const vagas = casario(xianMapa)
+    const norte = vagas.filter(v => v.z < -40)
+    expect(norte.length).toBeGreaterThan(30)
+    for (const v of vagas) {
+      const s = await tamanho(v.modelo)
+      const h = s[1] * Math.min(v.largura / s[2], v.profundidade * 1.4 / s[0]) * 1.15
+      const onde = `${v.modelo} em (${v.x.toFixed(0)}, ${v.z.toFixed(0)}): ${h.toFixed(1)} m`
+      expect(h / heroi, onde).toBeGreaterThanOrEqual(4)
+      expect(h / heroi, onde).toBeLessThanOrEqual(v.z < -40 ? 7.5 : 9.5)
     }
   }, 120_000)
   it('marcos na altura relativa certa (Münster domina; portões e Kaufhaus bem acima das casas baixas)', async () => {
