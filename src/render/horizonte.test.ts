@@ -57,3 +57,15 @@ describe('horizonte de Freiburg', () => {
     expect((estrelas.material as THREE.PointsMaterial).opacity).toBeGreaterThan(0.8)
   })
 })
+
+describe('horizonte fora da Europa', () => {
+  it('estilo egito (Cairo) não recebe o casario europeu de fundo; Freiburg (sem estilo) continua recebendo', () => {
+    const cairo = new THREE.Group()
+    montarHorizonte({ ...freiburgMapa, estilo: 'egito' }, cairo, false)
+    expect(cairo.getObjectByName('casario-de-fundo')).toBeUndefined()
+    expect(cairo.getObjectByName('campo')).toBeTruthy()
+    const freiburg = new THREE.Group()
+    montarHorizonte(freiburgMapa, freiburg)
+    expect(freiburg.getObjectByName('casario-de-fundo')).toBeTruthy()
+  })
+})
