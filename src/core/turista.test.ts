@@ -4,7 +4,6 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { LICOES_KYOTO } from '../content/kyoto-licoes/index.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { CENARIOS_CURADOS } from '../content/turista-cenarios.ts'
@@ -20,6 +19,7 @@ import {
   executarEncomendaDados,
   formatarLinhaResultado,
   formatarRelatorio,
+  listarEncontrosCidade,
   temRegressao,
   validarEncomendaDados,
   varrerMundoPrimeiroBotao,
@@ -36,21 +36,35 @@ const STORYLETS_21: ReadonlyArray<readonly [string, string, string]> = [
   ['freiburg', 'lukas', 'lukas:feito'], ['freiburg', 'weber', 'weber:feito'],
   ['strasbourg', 'camille', 'camille'], ['strasbourg', 'theo', 'theo'],
 ]
-/** (#21) O passante ganha nó no pacote JSON: o erro plausível vem primeiro, como nos moradores do capítulo 1. */
-const ERRO_PRIMEIRO_21 = ['passant']
+/**
+ * Moradores ANTIGOS cujo primeiro botão cumpre o objetivo como exposição assistida (conferidos um a um
+ * abaixo e nos cenários curados). Lista fechada em 07/12/2026: morador novo segue a regra do erro
+ * plausível primeiro e não entra aqui. Precisa de exceção? É decisão de design (01-pendentes.md do vault).
+ */
+const PRIMEIRO_BOTAO_CUMPRE: ReadonlySet<string> = new Set([
+  'lena', 'hug', 'roux', 'mei', 'yamada', 'mika', ...STORYLETS_21.map(([, id]) => id),
+])
 
 describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
-  it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    const npcsLicoesKyoto = LICOES_KYOTO.flatMap(l => l.npcs ?? []).filter(n => n.node).length
-    expect(resultados).toHaveLength(117 + 6 + 9 + 3 + npcsLicoesKyoto * LEVELS.length + (STORYLETS_21.length + ERRO_PRIMEIRO_21.length) * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui Sakura, Yūki, Fumiko, Kazuo, Kōsei, Ren, Aoi, Sora, Sato, Kenji, Yamada, Mika e, #256, Sota e Naoko) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#453) Mathis (Strasbourg) × 3 níveis + (#309) Ḥasan e ʿAmm Sayyid (Cairo) × 3 níveis + (#483) Salma, Nadia e Karim (Cairo) × 3 níveis + (#544) Dr. Tarek (Cairo) × 3 níveis + Lucie e Bastien na praça de Strasbourg (2 × 3 níveis, missão #202) + (#505) Odile, Colette e Étienne (Strasbourg, 3 × 3 níveis) + (#540) Marguerite (Strasbourg, 1 × 3 níveis) + (#21) 7 moradores de storylets e o passante × 3 níveis
+  it('cobre todas as cidades nos 3 níveis sem regressão automática (cobertura derivada do mundo)', () => {
+    // Zonas (07/12/2026): antes era uma soma escrita à mão com o nome de todos os moradores das 5 cidades,
+    // e toda missão de cidade editava esta mesma linha (colisão garantida entre cidades). Agora a conta sai
+    // do próprio mundo: um resultado por encontro de cada cidade em cada nível, sem repetição.
+    const esperados = Object.values(world.cities).reduce((n, c) => n + listarEncontrosCidade(c.content).length, 0) * LEVELS.length
+    expect(resultados).toHaveLength(esperados)
+    expect(new Set(resultados.map(r => `${r.cidade}/${r.npc}/${r.nivel}`)).size).toBe(resultados.length)
+    expect(resultados.length).toBeGreaterThanOrEqual(204) // piso de 07/12/2026: a varredura nunca encolhe sem querer
+    for (const c of Object.keys(world.cities)) expect(resultados.some(r => r.cidade === c), c).toBe(true)
     expect(temRegressao(resultados)).toBe(false)
 
-    // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'kosei', 'ren', 'xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing', 'mathis', 'sota', 'naoko', 'salma', 'nadia', 'karim', 'tarek', 'lucie', 'bastien', 'odile', 'colette', 'etienne', 'marguerite', ...ERRO_PRIMEIRO_21].includes(r.npc))) {
-      expect(r.resultado).toBe('errou-sem-concluir')
-      expect(r.classificacao).toBe('ok')
+    // Regra do capítulo 1 em diante: o erro plausível vem primeiro, então o clique às cegas não conclui.
+    // Vale para TODO morador, inclusive os novos, sem lista. Exceção só para os antigos conferidos um a um abaixo.
+    for (const r of resultados.filter(r => !PRIMEIRO_BOTAO_CUMPRE.has(r.npc))) {
+      const tag = `${r.cidade}/${r.npc}/${r.nivel}`
+      expect(r.resultado, tag).toBe('errou-sem-concluir')
+      expect(r.classificacao, tag).toBe('ok')
     }
     for (const nivel of LEVELS) {
       const lena = resultados.find(r => r.cidade === 'freiburg' && r.npc === 'lena' && r.nivel === nivel)!

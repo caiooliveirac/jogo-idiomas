@@ -1,0 +1,9 @@
+merge-base --is-ancestor origin/main HEAD: sai 0 (branch contem a main atual)
+25229e86 Merge remote-tracking branch 'origin/main' into agente/587-integrar-a-main-em-mission-559-ajustar-c
+b0dd04d4 Agente: Kyoto · rua do templo: missões (fios do caderno) de 0 para 2 (meta 8) (#539)
+0cf0d18e Revisar os 2 novos moradores do Cairo em árabe, elenco, pedagogia e regressões (#582)
+25229e86f63dc268a0189c37f815aaff04c45f03 Merge remote-tracking branch 'origin/main' into agente/587-integrar-a-main-em-mission-559-ajustar-c
+
+ docs/curriculo/README.md                           |    3 +-
+ docs/curriculo/matriz.md                           |  291 ++--
+ docs/evidencias/issue-479/README.md                |   51 +

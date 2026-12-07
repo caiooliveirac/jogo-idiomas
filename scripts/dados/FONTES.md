@@ -5,12 +5,12 @@ legado `idiomas` (`src/data/lang/packs/<lang>.json`, 03/12/2026), que vêm de **
 dados CC BY-SA 4.0) e **Universal Dependencies** (German-GSD, French-GSD, CC BY-SA 4.0) para os lemas.
 Usados só por `npm run lexico` e pelos testes; não entram no pacote do jogo. Outro idioma: mesmo recorte do pacote do legado.
 
-`regua-base.json`: nós anteriores à régua (só relatório), nomes próprios e exceções com motivo.
+`regua-base.json`: nós anteriores à régua (só relatório) e exceções com motivo. `regua/<idioma>.json`: nomes próprios, referência e semFrequencia de cada idioma (zonas, 07/12/2026). Leitura dos dois juntos: `regua.mjs`.
 
 `lemas-de.txt`, `lemas-fr.txt`: os 3000 lemas mais comuns em ordem, com a classe (N V A D F P X), dos mesmos pacotes.
 A lista alemã grafa ß como ss (`heissen`, `gross`); a busca de posto aceita as duas grafias.
 
-`regua-base.json › referencia`: ordem de grandeza por nível, só para comparar com o que o jogo já mostra.
+`regua/<idioma>.json › referencia`: ordem de grandeza por nível, só para comparar com o que o jogo já mostra.
 Alemão: listas de palavras do Goethe-Institut (A1 cerca de 650 entradas, metade delas ativa; A2 cerca de 1300 unidades).
 Francês: Milton e Alexiou (2009), teste X-Lex sobre os 5000 lemas mais comuns (A1 1160, A2 1650, B1 2422).
 São medidas diferentes e nenhuma é meta do jogo nem certificado.
@@ -22,9 +22,16 @@ sorteadas uma vez dos mesmos pacotes e revisadas à mão. A tela do teste mostra
 gerados por `node scripts/freq-do-legado.mjs <pack.json>` (o script reproduz de/fr byte a byte). Japonês é contado por
 `Intl.Segmenter` (`src/core/segmentar.ts`), não por espaço. Referência ja: JLPT, listas não oficiais.
 
-`arz` (árabe egípcio falado): não há pacote arz no legado idiomas. O wordfreq oferece ar (árabe padrão),
-não uma lista representativa do dialeto egípcio. A exceção em `regua-base.json › semFrequencia`
-suspende apenas a raridade sem glosa; comprimento, palavras novas, reencontros e produção própria continuam cobrados.
+`freq-arz.txt` (07/12, Cairo; escolha do Caio: "lista mista + núcleo egípcio"): 20 000 formas mais comuns da lista de
+**árabe dialetal** do CAMeL Lab (*CAMeL Arabic Frequency Lists*, release v1.0, `DA_freq_lists.tsv.zip`, sha256 `7684ad36…ff7e0e5`,
+**CC BY-SA 4.0**; citar Inoue et al. 2021, *The Interplay of Variant, Size, and Task Type in Arabic Pre-trained Language Models*,
+WANLP). Gerada por `node scripts/freq-camel.mjs DA_freq_lists.tsv`: só formas em escrita árabe, posto refeito depois do filtro.
+Limites: são dialetos **misturados** (5,8 bi de palavras, puxa para o Golfo), a lista vem normalizada (sem tashkil; أ إ آ → ا,
+ى → ي, ة → ه) e conta **formas**, não lemas. A busca (`postoDe`) normaliza igual e tira clíticos comuns (و ف ب ل ك ح ال …، ـك ـي ـش …)
+antes de comparar. Mesmo assim `إزيك` fica fora das 20 mil e `كويس`/`تمام` passam de 2900; por isso:
+`regua/arz.json › nucleoDoCurriculo` faz as formas que o currículo do Cairo ensina contarem como comuns, e
+`raridadeInformativa` deixa a regra `rara-sem-glosa` só no relatório (cobertura e raras), sem bloquear, até a calibragem.
+Comprimento, palavras novas, reencontros e produção própria continuam cobrados. Antes de 07/12 o arz não tinha lista (wordfreq só tem ar padrão).
 `freq-zh.txt`, `lemas-zh.txt` (07/12, Xi'an): mesmo recorte do pacote `zh.json` do legado (wordfreq 3.1.1 + UD Chinese-GSD, CC BY-SA 4.0),
 gerados por `node scripts/freq-do-legado.mjs <pack.json>`. Mandarim é contado por `Intl.Segmenter('zh', ...)`
 (`src/core/segmentar.ts`), não por espaço. Referência zh: HSK 3.0 (2025, CLEC — HSK 1 = 300 palavras, HSK 2 = 500).

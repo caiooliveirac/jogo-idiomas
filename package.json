@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts",
-    "test": "vitest run",
+    "dev": "node scripts/vozes.mjs --juntar && vite",
+    "build": "node scripts/vozes.mjs --juntar && vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts",
+    "test": "node scripts/vozes.mjs --juntar && vitest run",
     "typecheck": "tsc -p .",
-    "check": "tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs",
+    "check": "node scripts/vozes.mjs --juntar && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs",
     "validar": "node scripts/validar-entrega.mjs",
     "smoke": "node scripts/smoke.mjs",
     "video": "node scripts/smoke.mjs --video",
@@ -22,7 +22,9 @@
     "novo": "node scripts/novo.mjs",
     "curriculo": "node scripts/curriculo.mjs",
     "servidor": "vite build -c server/vite.config.ts && node dist-server/conversa.mjs",
-    "metas": "node scripts/metas.mjs"
+    "metas": "node scripts/metas.mjs",
+    "vozes": "node scripts/vozes.mjs",
+    "zonas": "node scripts/zonas.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

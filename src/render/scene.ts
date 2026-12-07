@@ -33,7 +33,7 @@ import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import { ajustarMateriais, ator, casaNaVaga, marco, objeto, usarPreparoGpu, usarRecorte, type Ator } from './modelo.ts'
-import { ehCelular, filaGpu } from './gpu.ts'
+import { filaGpu, perfilLeve } from './gpu.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
 import {
@@ -583,7 +583,19 @@ export function createView(
 ): View {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
-  renderer.shadowMap.enabled = true
+  const leve = perfilLeve()
+  renderer.shadowMap.enabled = !leve // perfil leve (celular): sem mapa de sombra (gpu.ts)
+  // o celular sem memória de vídeo derruba o WebGL: avisa e recarrega uma vez no perfil leve, em vez de tela parada
+  if (typeof canvas.addEventListener === 'function') canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault()
+    console.warn('webgl: contexto perdido')
+    try {
+      if (sessionStorage.getItem('webgl-perdido')) return
+      sessionStorage.setItem('webgl-perdido', '1')
+      const u = new URL(location.href); u.searchParams.set('leve', '1')
+      setTimeout(() => location.replace(u.toString()), 300)
+    } catch { /* sem sessionStorage: fica como está */ }
+  })
 
   const scene = new THREE.Scene()
   const streetBg = new THREE.Color(map.ambiente?.ceu?.fundoDia ?? '#b8d4dc')
@@ -606,7 +618,7 @@ export function createView(
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
   // celular: cada modelo sobe para a GPU e compila o shader num quadro só dele, antes de entrar (gpu.ts)
   // e o que está fora da tela não é desenhado (modelo.ts, usarRecorte)
-  if (ehCelular()) { usarPreparoGpu(filaGpu(renderer, rig.camera, scene, ajustarMateriais)); usarRecorte(true) }
+  if (leve) { usarPreparoGpu(filaGpu(renderer, rig.camera, scene, ajustarMateriais)); usarRecorte(true) }
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
   const horizonte = montarHorizonte(map, streetRoot, city.id === 'freiburg')
   amb.aoMudarLuz(l => horizonte.aplicar(l.corNevoa, l.noite))

@@ -1,0 +1,3 @@
+zeinab (-3.2,-43.5): blocked=false margens0.8=false,false,false,false rotaFim=0.00 segStartHasan=56.74 segHasanSayyid=50.90 distTarek=13.16 minNPC=8.50 minMultidao=4.81
+hoda (3.2,3): blocked=false margens0.8=false,false,false,false rotaFim=0.00 segStartHasan=10.07 segHasanSayyid=7.81 distTarek=35.00 minNPC=7.93 minMultidao=5.02
+modelos: hasan=fig_estudante sayyid=fig_trabalhador salma=base_young nadia=player_f karim=player_m tarek=base_old zeinab=fig_senhora hoda=keller | distintos: 8

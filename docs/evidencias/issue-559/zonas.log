@@ -1,0 +1,7 @@
+
+> zonas
+> node scripts/zonas.mjs --base cba3455286f02eabf8064951ecf986a1530fab21 --zona cidade:cairo
+
+fora da zona cidade:cairo:
+  motor: src/core/saydaliyya.test.ts, src/core/validar-entrega.test.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.

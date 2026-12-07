@@ -1,0 +1,184 @@
+{
+  "versao": 1,
+  "nota": "Zonas do repositório (07/12/2026). Cada arquivo pertence à PRIMEIRA zona cujo padrão casa (ordem deste arquivo). Missões de zonas diferentes rodam em paralelo sem colidir; numa zona com paralelo=false roda uma missão por vez. Missão de cidade só mexe na zona da cidade (e em `livre`); se precisar de motor ou comum, essa parte vira outra missão. Padrões: `*` = qualquer coisa dentro de uma pasta, `**` = qualquer profundidade. Conferir: npm run zonas -- --base origin/main --zona cidade:<id>.",
+  "zonas": {
+    "cidade:freiburg": {
+      "paralelo": true,
+      "idiomas": [
+        "de"
+      ],
+      "arquivos": [
+        "src/content/freiburg.ts",
+        "src/content/freiburg-*",
+        "src/content/freiburg-*/**",
+        "src/content/conversa/freiburg.ts",
+        "src/content/data/freiburg-*",
+        "src/content/multidao-freiburg.ts",
+        "src/**/freiburg.test.ts",
+        "src/**/freiburg-*.test.ts",
+        "server/freiburg-*.test.ts",
+        "public/voz/manifest/freiburg.json",
+        "public/modelos/freiburg-*",
+        "public/modelos/freiburg/**",
+        "public/texturas/chao_freiburg.*",
+        "src/content/curriculo/de.ts",
+        "src/core/conversa/idiomas/de.ts",
+        "docs/curriculo/matriz-de.md",
+        "docs/curriculo/leitura-de.md",
+        "scripts/dados/regua/de.json",
+        "scripts/dados/freq-de.txt",
+        "scripts/dados/lemas-de.txt"
+      ]
+    },
+    "cidade:strasbourg": {
+      "paralelo": true,
+      "idiomas": [
+        "fr"
+      ],
+      "arquivos": [
+        "src/content/strasbourg.ts",
+        "src/content/strasbourg-*",
+        "src/content/strasbourg-*/**",
+        "src/content/conversa/strasbourg.ts",
+        "src/content/data/strasbourg-*",
+        "src/content/multidao-strasbourg.ts",
+        "src/**/strasbourg.test.ts",
+        "src/**/strasbourg-*.test.ts",
+        "server/strasbourg-*.test.ts",
+        "public/voz/manifest/strasbourg.json",
+        "public/modelos/strasbourg-*",
+        "public/modelos/strasbourg/**",
+        "public/texturas/chao_strasbourg.*",
+        "src/content/curriculo/fr.ts",
+        "src/core/conversa/idiomas/fr.ts",
+        "docs/curriculo/matriz-fr.md",
+        "docs/curriculo/leitura-fr.md",
+        "scripts/dados/regua/fr.json",
+        "scripts/dados/freq-fr.txt",
+        "scripts/dados/lemas-fr.txt"
+      ]
+    },
+    "cidade:kyoto": {
+      "paralelo": true,
+      "idiomas": [
+        "ja"
+      ],
+      "arquivos": [
+        "src/content/kyoto.ts",
+        "src/content/kyoto-*",
+        "src/content/kyoto-*/**",
+        "src/content/conversa/kyoto.ts",
+        "src/content/data/kyoto-*",
+        "src/content/multidao-kyoto.ts",
+        "src/**/kyoto.test.ts",
+        "src/**/kyoto-*.test.ts",
+        "server/kyoto-*.test.ts",
+        "public/voz/manifest/kyoto.json",
+        "public/modelos/kyoto-*",
+        "public/modelos/kyoto/**",
+        "public/texturas/chao_kyoto.*",
+        "src/content/curriculo/ja.ts",
+        "src/core/conversa/idiomas/ja.ts",
+        "docs/curriculo/matriz-ja.md",
+        "docs/curriculo/leitura-ja.md",
+        "scripts/dados/regua/ja.json",
+        "scripts/dados/freq-ja.txt",
+        "scripts/dados/lemas-ja.txt"
+      ]
+    },
+    "cidade:xian": {
+      "paralelo": true,
+      "idiomas": [
+        "zh"
+      ],
+      "arquivos": [
+        "src/content/xian.ts",
+        "src/content/xian-*",
+        "src/content/xian-*/**",
+        "src/content/conversa/xian.ts",
+        "src/content/data/xian-*",
+        "src/content/multidao-xian.ts",
+        "src/**/xian.test.ts",
+        "src/**/xian-*.test.ts",
+        "server/xian-*.test.ts",
+        "public/voz/manifest/xian.json",
+        "public/modelos/xian-*",
+        "public/modelos/xian/**",
+        "public/texturas/chao_xian.*",
+        "src/content/curriculo/zh.ts",
+        "src/core/conversa/idiomas/zh.ts",
+        "docs/curriculo/matriz-zh.md",
+        "docs/curriculo/leitura-zh.md",
+        "scripts/dados/regua/zh.json",
+        "scripts/dados/freq-zh.txt",
+        "scripts/dados/lemas-zh.txt"
+      ]
+    },
+    "cidade:cairo": {
+      "paralelo": true,
+      "idiomas": [
+        "arz",
+        "ar"
+      ],
+      "arquivos": [
+        "src/content/cairo.ts",
+        "src/content/cairo-*",
+        "src/content/cairo-*/**",
+        "src/content/conversa/cairo.ts",
+        "src/content/data/cairo-*",
+        "src/content/multidao-cairo.ts",
+        "src/**/cairo.test.ts",
+        "src/**/cairo-*.test.ts",
+        "server/cairo-*.test.ts",
+        "public/voz/manifest/cairo.json",
+        "public/modelos/cairo-*",
+        "public/modelos/cairo/**",
+        "public/texturas/chao_cairo.*",
+        "src/content/curriculo/arz.ts",
+        "src/core/conversa/idiomas/arz.ts",
+        "docs/curriculo/matriz-arz.md",
+        "docs/curriculo/leitura-arz.md",
+        "scripts/dados/regua/arz.json",
+        "scripts/dados/freq-arz.txt",
+        "scripts/dados/lemas-arz.txt",
+        "src/content/curriculo/ar.ts",
+        "src/core/conversa/idiomas/ar.ts",
+        "docs/curriculo/matriz-ar.md",
+        "docs/curriculo/leitura-ar.md",
+        "scripts/dados/regua/ar.json",
+        "scripts/dados/freq-ar.txt",
+        "scripts/dados/lemas-ar.txt"
+      ]
+    },
+    "livre": {
+      "paralelo": true,
+      "nota": "arquivos novos de nome único (não colidem): mp3 gerado, evidência e brief de missão",
+      "arquivos": [
+        "public/voz/*.mp3",
+        "docs/evidencias/**",
+        "docs/missoes/**"
+      ]
+    },
+    "motor": {
+      "paralelo": false,
+      "nota": "lógica, render, interface e servidor: uma missão por vez",
+      "arquivos": [
+        "src/core/**",
+        "src/render/**",
+        "src/ui/**",
+        "src/*.ts",
+        "server/**",
+        "index.html",
+        "vite.config.ts",
+        "tsconfig.json"
+      ]
+    },
+    "comum": {
+      "paralelo": false,
+      "nota": "todo o resto (regras, scripts, catálogos globais, conteúdo compartilhado): uma missão por vez",
+      "arquivos": [
+        "**"
+      ]
+    }
+  }
+}

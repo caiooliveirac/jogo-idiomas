@@ -1,16 +1,37 @@
-// Recria public/voz/manifest.json a partir do conteúdo (T-07). Não chama a ElevenLabs.
+// Recria o manifesto das vozes a partir do conteúdo (T-07). Não chama a ElevenLabs.
 // Mantém generation_id/sha256/bytes de clipes que já existiam. Imprime os caracteres a gerar.
-//   node scripts/vozes.mjs
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+// Guardado por cidade (zonas, 07/12/2026): public/voz/manifest/<cidade>.json + _base.json; o
+// public/voz/manifest.json que o jogo lê é gerado (fora do git). Detalhes: scripts/voz-manifesto.mjs.
+//   node scripts/vozes.mjs              recria a partir do conteúdo e junta
+//   node scripts/vozes.mjs --juntar     só junta as partes em manifest.json (check, build, dev, test)
+//   node scripts/vozes.mjs --separar    manifest.json → partes (depois de gerar mp3 com gerar-vozes.mjs)
+import { existsSync, readFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { world } from '../src/content/world.ts'
 import { clipId } from '../src/core/clip.ts'
+import { juntar, lerPartes, montar, separar } from './voz-manifesto.mjs'
 
 const dir = fileURLToPath(new URL('../public/voz/', import.meta.url))
 const file = join(dir, 'manifest.json')
 mkdirSync(dir, { recursive: true })
-const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null
+const ordem = Object.keys(world.cities)
+const args = process.argv.slice(2)
+
+if (args.includes('--juntar')) {
+  const m = juntar(dir, ordem)
+  console.log(`manifesto de vozes: ${m.clips.length} clipes de ${Object.keys(world.cities).length} cidades → public/voz/manifest.json`)
+  process.exit(0)
+}
+if (args.includes('--separar')) {
+  separar(dir, JSON.parse(readFileSync(file, 'utf8')))
+  const m = juntar(dir, ordem)
+  console.log(`manifesto separado por cidade em public/voz/manifest/ (${m.clips.length} clipes)`)
+  process.exit(0)
+}
+
+const partes = lerPartes(dir, ordem)
+const old = partes ? juntar(dir, ordem) : (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null)
 const prev = new Map((old?.clips ?? []).map(c => [c.id, c]))
 
 // Vozes da biblioteca (P-09: proposta). ids vêm de creative_list_voices, nunca de memória.
@@ -41,8 +62,10 @@ for (const { content: city } of Object.values(world.cities)) {
 
 const clips = [...seen.values()]
 const manifest = { v: 1, lang: 'de', langs: [...new Set(Object.values(world.cities).map(c => c.content.lang))], model: old?.model ?? 'eleven_v4', flow_id: old?.flow_id ?? '22mDiyMMi4E3MUnzCRh0', made: new Date().toISOString().slice(0, 10), voices, clips }
-writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n')
-const missing = clips.filter(c => !existsSync(join(dir, c.file)))
+separar(dir, manifest)
+const juntado = montar(lerPartes(dir, ordem))
+juntar(dir, ordem)
+const missing = juntado.clips.filter(c => !existsSync(join(dir, c.file)))
 const chars = missing.reduce((a, c) => a + c.de.length, 0)
 const byVoice = Object.fromEntries([...new Set(clips.map(c => c.voice))].map(v => [v, missing.filter(c => c.voice === v).reduce((a, c) => a + c.de.length, 0)]))
 console.log(`clipes ${clips.length} · faltam ${missing.length} · caracteres a gerar ${chars}`, JSON.stringify(byVoice))

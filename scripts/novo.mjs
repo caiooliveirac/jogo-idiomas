@@ -22,7 +22,7 @@ const flag = `${pre}:${slug}` // flag própria da missão: não colide com o `do
 const CONST = slug.toUpperCase().replace(/-/g, '_')
 const no = `${npc}_${slug.replace(/-/g, '_')}`
 const conteudo = `src/content/${cidade}-${slug}.ts`
-const teste = `src/core/${slug}.test.ts`
+const teste = `src/core/${cidade}-${slug}.test.ts` // nome da cidade: o teste fica na zona dela (zonas.json)
 const cidadeTs = `src/content/${cidade}.ts`
 const exportName = cidade
 

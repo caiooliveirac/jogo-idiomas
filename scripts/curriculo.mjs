@@ -1,5 +1,6 @@
 // Matriz do currículo: o que cada fonte cobre × o que o jogo já oferece × o que falta.
-// Uso: npm run curriculo                       resumo por idioma e fonte; reescreve docs/curriculo/matriz.md
+// Uso: npm run curriculo                       resumo por idioma e fonte; reescreve docs/curriculo/matriz-<idioma>.md
+//                                              (um arquivo por idioma: cada cidade só mexe no do seu idioma; zonas, 07/12/2026)
 //      npm run curriculo -- <lang>             itens do idioma com cobertura (de, ja, zh, arz, ar)
 //      npm run curriculo -- <lang> --ate <n>   repertório até a ordem n (o que já foi apresentado na sequência)
 //      npm run curriculo -- <lang> --licoes    lições da sequência com itens e quanto o jogo já oferece
@@ -12,7 +13,9 @@ import { cobertura, trechosDaCidade, validarCurriculo, itensDe, licoesDe, servid
 const args = process.argv.slice(2)
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined }
 const alvo = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--ate')
-const SAIDA = new URL('../docs/curriculo/matriz.md', import.meta.url)
+const DIR = new URL('../docs/curriculo/', import.meta.url)
+const INDICE = new URL('matriz.md', DIR)
+const arquivoDe = lang => new URL(`matriz-${lang}.md`, DIR)
 
 const cidadesPorLang = {}
 for (const c of Object.values(world.cities)) (cidadesPorLang[c.content.lang] ??= []).push(c.content)
@@ -44,44 +47,56 @@ function resumoFontes(cur, cob) {
   return linhas
 }
 
-function markdown() {
-  const out = ['# Matriz do currículo × jogo', '',
-    'Gerado por `npm run curriculo` a partir de `src/content/curriculo/` e do texto das cidades. Não editar à mão.',
-    'Cobertura mede o **texto do jogo** (falas, respostas, produções aceitas, lexicon), não o jogador (T-15).',
-    'A cobertura por forma escrita é indício, não prova: confirma que a expressão aparece, não que a cena ensine o objetivo inteiro. `≈` = casou só por partícula ou kanji solto.',
-    '`*` = associação ao exame feita por nós (o exame não lista o item). "sem forma" = item que o texto não mede (escrever à mão, ler placa real, escuta sem legenda): vai para a preparação fora do chat.', '']
-  for (const cur of Object.values(CURRICULOS)) {
-    const { cob, serve } = analisar(cur)
-    const cidade = (cidadesPorLang[cur.lang] ?? []).map(c => c.id).join(', ') || `nenhuma ainda (planejada: ${cur.cidade})`
-    out.push(`## ${cur.lang} · versão ${cur.versao} · cidade: ${cidade}`, '')
-    out.push('| Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |', '|---|---:|---:|---:|---:|---:|')
-    for (const r of resumoFontes(cur, cob)) out.push(`| \`${r.fonte}\` | ${r.itens} | ${r.ouveEDiz} | ${r.soOuve} | ${r.falta} | ${r.semForma} |`)
-    out.push('', '<details><summary>Fontes (obra, edição)</summary>', '')
-    for (const f of cur.fontes) out.push(`- \`${f.id}\`: ${f.obra}. ${f.edicao}. ${f.editora}.${f.url ? ` <${f.url}>` : ''} Papel: ${f.papel}.`)
-    out.push('', '</details>', '', '**Trilha** (lição da fonte → cenas que declaram segui-la):', '', '| Lição | Nível | Itens | No jogo | Cenas e moradores |', '|---|---|---:|---:|---|')
-    for (const l of licoesDe(cur)) {
-      const no = l.itens.filter(i => ['ouve e diz', 'só ouve'].includes(estado(cob.get(i)))).length
-      const cenas = [...new Set(l.itens.flatMap(i => serve.get(i) ?? []))]
-      out.push(`| \`${l.id}\` ${l.fonte} · ${l.secao} | ${l.nivel} | ${l.itens.length} | ${no} | ${cenas.join(', ') || '—'} |`)
-    }
-    out.push('', '| Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |', '|---|---|---|---|---|---|---|')
-    for (const it of itensDe(cur)) {
-      const c = cob.get(it.id)
-      const fontes = it.fontes.map(r => `${r.fonte} · ${r.secao}${r.nota ? ' (' + r.nota + ')' : ''}`).join('<br>')
-      const onde = c.onde.length ? c.onde.slice(0, 3).join(', ') + (c.onde.length > 3 ? ` +${c.onde.length - 3}` : '') + (c.aproximado ? ' ≈' : '') : '—'
-      out.push(`| \`${it.id}\` ${it.titulo} | ${it.nivel} | ${fontes} | ${exames(it)} | ${onde} | ${(serve.get(it.id) ?? []).join(', ') || '—'} | ${estado(c)}${it.foraDoChat ? ' · fora do chat' : ''} |`)
-    }
-    out.push('')
-  }
+const LEGENDA = [
+  'Gerado por `npm run curriculo` a partir de `src/content/curriculo/` e do texto das cidades. Não editar à mão.',
+  'Cobertura mede o **texto do jogo** (falas, respostas, produções aceitas, lexicon), não o jogador (T-15).',
+  'A cobertura por forma escrita é indício, não prova: confirma que a expressão aparece, não que a cena ensine o objetivo inteiro. `≈` = casou só por partícula ou kanji solto.',
+  '`*` = associação ao exame feita por nós (o exame não lista o item). "sem forma" = item que o texto não mede (escrever à mão, ler placa real, escuta sem legenda): vai para a preparação fora do chat.',
+]
+
+/** Índice estável: só muda quando entra um idioma novo. Os números ficam no arquivo de cada idioma. */
+function indice() {
+  const out = ['# Matriz do currículo × jogo', '', ...LEGENDA, '',
+    'Um arquivo por idioma (cada cidade só mexe no do seu idioma):', '']
+  for (const cur of Object.values(CURRICULOS)) out.push(`- [\`${cur.lang}\`](matriz-${cur.lang}.md)`)
   return out.join('\n')
 }
+
+function markdownDe(cur) {
+  const out = [`# Matriz do currículo × jogo · \`${cur.lang}\``, '', 'Legenda e regras: [matriz.md](matriz.md).', '']
+  const { cob, serve } = analisar(cur)
+  const cidade = (cidadesPorLang[cur.lang] ?? []).map(c => c.id).join(', ') || `nenhuma ainda (planejada: ${cur.cidade})`
+  out.push(`## ${cur.lang} · versão ${cur.versao} · cidade: ${cidade}`, '')
+  out.push('| Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |', '|---|---:|---:|---:|---:|---:|')
+  for (const r of resumoFontes(cur, cob)) out.push(`| \`${r.fonte}\` | ${r.itens} | ${r.ouveEDiz} | ${r.soOuve} | ${r.falta} | ${r.semForma} |`)
+  out.push('', '<details><summary>Fontes (obra, edição)</summary>', '')
+  for (const f of cur.fontes) out.push(`- \`${f.id}\`: ${f.obra}. ${f.edicao}. ${f.editora}.${f.url ? ` <${f.url}>` : ''} Papel: ${f.papel}.`)
+  out.push('', '</details>', '', '**Trilha** (lição da fonte → cenas que declaram segui-la):', '', '| Lição | Nível | Itens | No jogo | Cenas e moradores |', '|---|---|---:|---:|---|')
+  for (const l of licoesDe(cur)) {
+    const no = l.itens.filter(i => ['ouve e diz', 'só ouve'].includes(estado(cob.get(i)))).length
+    const cenas = [...new Set(l.itens.flatMap(i => serve.get(i) ?? []))]
+    out.push(`| \`${l.id}\` ${l.fonte} · ${l.secao} | ${l.nivel} | ${l.itens.length} | ${no} | ${cenas.join(', ') || '—'} |`)
+  }
+  out.push('', '| Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |', '|---|---|---|---|---|---|---|')
+  for (const it of itensDe(cur)) {
+    const c = cob.get(it.id)
+    const fontes = it.fontes.map(r => `${r.fonte} · ${r.secao}${r.nota ? ' (' + r.nota + ')' : ''}`).join('<br>')
+    const onde = c.onde.length ? c.onde.slice(0, 3).join(', ') + (c.onde.length > 3 ? ` +${c.onde.length - 3}` : '') + (c.aproximado ? ' ≈' : '') : '—'
+    out.push(`| \`${it.id}\` ${it.titulo} | ${it.nivel} | ${fontes} | ${exames(it)} | ${onde} | ${(serve.get(it.id) ?? []).join(', ') || '—'} | ${estado(c)}${it.foraDoChat ? ' · fora do chat' : ''} |`)
+  }
+  out.push('')
+  return out.join('\n')
+}
+
+/** [arquivo, conteúdo] de tudo que a matriz gera. */
+const saidas = () => [[INDICE, indice()], ...Object.values(CURRICULOS).map(cur => [arquivoDe(cur.lang), markdownDe(cur)])]
 
 let erros = 0
 for (const cur of Object.values(CURRICULOS)) for (const e of validarCurriculo(cur)) { console.log(`ERRO ${cur.lang}: ${e}`); erros++ }
 
 if (args.includes('--checar')) {
-  const atual = (() => { try { return readFileSync(SAIDA, 'utf8') } catch { return '' } })()
-  if (atual !== markdown() + '\n') { console.log('docs/curriculo/matriz.md desatualizada: rode npm run curriculo'); process.exit(1) }
+  const velhas = saidas().filter(([arq, md]) => { try { return readFileSync(arq, 'utf8') !== md + '\n' } catch { return true } })
+  if (velhas.length) { console.log(`matriz do currículo desatualizada (${velhas.map(([a]) => a.pathname.split('/').slice(-2).join('/')).join(', ')}): rode npm run curriculo`); process.exit(1) }
   console.log('matriz do currículo em dia'); process.exit(erros ? 1 : 0)
 }
 
@@ -107,11 +122,11 @@ if (alvo) {
 }
 
 mkdirSync(new URL('../docs/curriculo/', import.meta.url), { recursive: true })
-writeFileSync(SAIDA, markdown() + '\n')
+for (const [arq, md] of saidas()) writeFileSync(arq, md + '\n')
 for (const cur of Object.values(CURRICULOS)) {
   const { cob } = analisar(cur)
   console.log(`\n${cur.lang} ${cur.versao}: ${itensDe(cur).length} itens`)
   for (const r of resumoFontes(cur, cob)) console.log(`  ${r.fonte.padEnd(20)} ${String(r.itens).padStart(4)} itens · ouve e diz ${r.ouveEDiz} · só ouve ${r.soOuve} · falta ${r.falta} · sem forma ${r.semForma}`)
 }
-console.log('\nmatriz: docs/curriculo/matriz.md')
+console.log('\nmatriz: docs/curriculo/matriz.md (índice) e docs/curriculo/matriz-<idioma>.md')
 process.exit(erros ? 1 : 0)
