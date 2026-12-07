@@ -102,7 +102,9 @@ describe('Konviktstraße em Freiburg', () => {
     const m = medir(world.cities.freiburg.map, world.cities.freiburg.content)
     expect(m.ruas).toBe(2)
     expect(m.nomes.ruas).toEqual(['Konviktstraße', 'Fischerau'])
-    for (const id of ['strasbourg', 'kyoto', 'xian'] as const) expect(medir(world.cities[id].map, world.cities[id].content).ruas).toBe(0)
+    for (const id of ['kyoto', 'xian'] as const) expect(medir(world.cities[id].map, world.cities[id].content).ruas).toBe(0)
+    // #397: Strasbourg ganhou a Rue Mercière (lotes seguintes sobem mais)
+    expect(medir(world.cities.strasbourg.map, world.cities.strasbourg.content).ruas).toBeGreaterThanOrEqual(1)
   })
 
   it('toda a faixa é caminhável (eixo e bordas a cada 0,25 m)', () => {

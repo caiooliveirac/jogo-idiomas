@@ -112,7 +112,10 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
 
   if (!mini) {
     ctx.font = `italic ${Math.round(12 * k)}px Georgia, serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3 * k
+    // nome de rua nomeada sai só ao longo da faixa: rótulo solto com o mesmo texto não é desenhado de novo
+    const nomesRuas = new Set((m.ruas ?? []).map(r => r.nome.trim().toLocaleLowerCase()))
     for (const l of m.labels) {
+      if (nomesRuas.has(l.text.trim().toLocaleLowerCase())) continue
       const [x, y] = P(l.at)
       ctx.strokeStyle = 'rgba(251,245,234,.85)'; ctx.strokeText(l.text, x, y)
       ctx.fillStyle = TINTA; ctx.fillText(l.text, x, y)
