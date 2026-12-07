@@ -239,11 +239,24 @@ const lexFreiburg: [string, string[], string, number, string][] = [
   ['Werkzeug', ['Werkzeug', 'Werkzeuge'], 'ferramenta', 7, 'conversa livre · oficina da Frau Sommer'],
   ['Boot', ['Boot', 'Boote'], 'barco', 8, 'conversa livre · oficina da Frau Sommer'],
   ['Uhr', ['Uhr', 'Uhren'], 'relógio', 9, 'conversa livre · oficina da Frau Sommer'],
+  // #420: objetos à vista de Frau Yilmaz, Martina Seidel e Dr. Lenz.
+  ['Apfel', ['Apfel', 'Äpfel'], 'maçã', 10, 'conversa livre · banca da Frau Yilmaz'],
+  ['Birne', ['Birne', 'Birnen'], 'pera', 11, 'conversa livre · banca da Frau Yilmaz'],
+  ['Traube', ['Traube', 'Trauben'], 'uva', 12, 'conversa livre · banca da Frau Yilmaz'],
+  ['Markt', ['Markt', 'Märkte'], 'feira, mercado', 13, 'conversa livre · banca da Frau Yilmaz'],
+  ['Stammtisch', ['Stammtisch', 'Stammtische'], 'mesa dos frequentadores', 14, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Saft', ['Saft', 'Säfte'], 'suco', 15, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Rätsel', ['Rätsel'], 'adivinha', 16, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Kamm', ['Kamm', 'Kämme'], 'pente', 17, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Maß', ['Maß', 'Maße'], 'medida', 18, 'conversa livre · Stadtarchiv do Dr. Lenz'],
+  ['Archiv', ['Archiv', 'Archive'], 'arquivo', 19, 'conversa livre · Stadtarchiv do Dr. Lenz'],
+  ['Buch', ['Buch', 'Bücher'], 'livro', 20, 'conversa livre · Stadtarchiv do Dr. Lenz'],
+  ['Schild', ['Schild', 'Schilder'], 'placa', 21, 'conversa livre · Stadtarchiv do Dr. Lenz'],
 ]
 
 export const curriculoDe: CurriculoIdioma = {
   lang: 'de',
-  versao: 'de-2026.12.3',
+  versao: 'de-2026.12.4',
   cidade: 'freiburg',
   fontes: [
     {

@@ -107,7 +107,10 @@ const PALAVRAS_DE = new Set(('ich du sie er es wir ihr ist bin bist sind seid ha
   // Objetos das fichas e palavras curtas do dia a dia: sem elas, "Kette da?" / "Werkzeug da?" (2 palavras, 1 substantivo)
   // caem abaixo de 0,3 e o alemão curto vira português. Todas inequivocamente alemãs (não existem em português).
   + 'kette kiste tute nusszopf werkzeug form brot milch zucker tee kuchen auf aus bis wiedersehen kostet langsamer bedeutet spat '
-  + 'messen markieren ruhig vorsicht kaputt schnell deutsch brasilien name nie oft fertig bereit zuruck allein').split(' '))
+  + 'messen markieren ruhig vorsicht kaputt schnell deutsch brasilien name nie oft fertig bereit zuruck allein '
+  // #420: objetos de Frau Yilmaz, Martina Seidel e Dr. Lenz (sem trema, com e sem "e": Äpfel = apfel/aepfel).
+  + 'apfel aepfel birne birnen traube trauben markt markte maerkte stammtisch saft safte saefte wein ratsel raetsel kamm kamme kaemme '
+  + 'archiv buch bucher buecher schild schilder').split(' '))
 
 /** Proporção do texto na escrita do idioma (para saber se o jogador escreveu no idioma ou em português).
  *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão: lista acima). */
