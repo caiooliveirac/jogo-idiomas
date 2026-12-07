@@ -9,9 +9,9 @@ import { xianMapa } from '../content/xian-mapa.ts'
 import { PIYING } from '../content/xian-piying.ts'
 import { ROUJIAMO } from '../content/xian-roujiamo.ts'
 import { xian } from '../content/xian.ts'
-import { dist, isBlocked, walkingRoute, type Vec } from './map.ts'
+import { dist, isBlocked, walkingRoute } from './map.ts'
 import { medir } from './metas.ts'
-import { LEVELS, type Dialog, type Level, type Line } from './types.ts'
+import { LEVELS, type Dialog, type Level, type Line, type Vec } from './types.ts'
 
 const NOVOS = [
   { id: 'laobai', node: 'laobai_roujiamo', arquivo: 'xian-roujiamo.ts', cenas: ROUJIAMO },

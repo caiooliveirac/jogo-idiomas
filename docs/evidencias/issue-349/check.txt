@@ -1,0 +1,6 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+src/core/xian-moradores.test.ts(12,46): error TS2459: Module '"./map.ts"' declares 'Vec' locally, but it is not exported.
+check exit 1
