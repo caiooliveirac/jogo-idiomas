@@ -12,6 +12,7 @@ import { sementeDe, type Gesto } from '../core/comportamento.ts'
 import { corposFigurantes } from '../content/elenco.ts'
 import { isBlocked, type MapData } from '../core/map.ts'
 import type { Vec } from '../core/types.ts'
+import { descartarArvore } from './descarte.ts'
 
 /** Distâncias (m) do jogador: anima até `animar`, mostra até `mostrar`. */
 export const alcance = { animar: 38, mostrar: 60 }
@@ -20,6 +21,7 @@ interface Vivo {
   f: Figurante
   ator: Ator | null
   animar: Animar | null
+  materiaisTingidos: THREE.Material[]
   bike?: { b: Bicicleta; rider: Ciclista | null; pedal: EstadoPedal; alvo: number; pos: Vec }
   /** reação ao herói: último aceno e passo para o lado em curso (suavizado) */
   aceno: number
@@ -27,36 +29,95 @@ interface Vivo {
   vida?: Vivacidade | null
 }
 
-const tingir = (o: THREE.Object3D, matiz: number) => {
-  // roupa de outra cor sem modelo novo: puxa o tom do material para quente/frio e claro/escuro
+/** Clona os materiais do figurante para variar a cor da roupa; devolve os clones para descarte seguro (sem tocar nas texturas do cache). */
+const tingir = (o: THREE.Object3D, matiz: number): THREE.Material[] => {
   const k = new THREE.Color().setHSL(matiz, 0.25, 0.5 + (matiz - 0.5) * 0.25)
+  const clonados: THREE.Material[] = []
   o.traverse(x => {
     const m = x as THREE.Mesh
     if (!m.isMesh) return
     const mats = (Array.isArray(m.material) ? m.material : [m.material]).map(mt => {
       const c = (mt as THREE.MeshStandardMaterial).clone()
       c.color.lerp(k, 0.35)
+      clonados.push(c)
       return c
     })
     m.material = Array.isArray(m.material) ? mats : mats[0]
   })
+  return clonados
 }
 
 /** `scene` é o grupo da rua (streetRoot): entrar num interior esconde a multidão junto. */
 export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: ConteudoMultidao) {
   let horaAtual = -1
   let vivos: Vivo[] = []
+  let cancelado = false
+  let geracao = 0
+  let timerPendente: ReturnType<typeof setTimeout> | null = null
+  let resolverTimer: (() => void) | null = null
+  let abortCtrl: AbortController | null = null
   const pombos = bandoDePombos(scene, conteudo.pontos.filter(p => p.serve.pombos).map(p => p.at))
 
-  async function montar(f: Figurante): Promise<Vivo> {
+  function cancelarPendentes() {
+    if (timerPendente !== null) {
+      clearTimeout(timerPendente)
+      timerPendente = null
+    }
+    if (resolverTimer) {
+      const fn = resolverTimer
+      resolverTimer = null
+      fn()
+    }
+    if (abortCtrl) {
+      abortCtrl.abort()
+      abortCtrl = null
+    }
+  }
+
+  function descartarVivo(v: Vivo) {
+    if (v.ator) {
+      scene.remove(v.ator.root)
+      for (const m of v.materiaisTingidos) m.dispose?.()
+      v.materiaisTingidos.length = 0
+      v.ator.dispose?.()
+      v.ator = null
+      v.animar = null
+      v.vida = null
+    }
+    if (v.bike) {
+      scene.remove(v.bike.b.grupo)
+      descartarArvore(v.bike.b.grupo, { ignorarCompartilhados: true })
+      v.bike.b.grupo.clear()
+      v.bike = undefined
+    }
+  }
+
+  function folga(minhaGeracao: number): Promise<void> {
+    if (cancelado || minhaGeracao !== geracao) return Promise.resolve()
+    return new Promise<void>(ok => {
+      resolverTimer = ok
+      timerPendente = setTimeout(() => {
+        timerPendente = null
+        resolverTimer = null
+        ok()
+      }, 350)
+    })
+  }
+
+  async function montar(f: Figurante, minhaGeracao: number, signal: AbortSignal): Promise<Vivo | null> {
+    if (cancelado || minhaGeracao !== geracao || signal.aborted) return null
     const corpo = corposFigurantes[f.corpo]
     const modelo = corpo.modelos[Math.floor(f.matiz * 997) % corpo.modelos.length]
     const so = [...new Set(Object.values(corpo.gestos).flat())] as string[]
-    const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so)
-    const v: Vivo = { f, ator: a, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }
-    if (!a) return v
+    const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so, { signal })
+    if (!a) return null
+    if (cancelado || minhaGeracao !== geracao || signal.aborted) {
+      a.dispose?.()
+      return null
+    }
+    const v: Vivo = { f, ator: a, animar: null, materiaisTingidos: [], aceno: -99, desvio: { x: 0, z: 0 } }
     a.root.scale.setScalar(0.96 + f.matiz * 0.08)
-    tingir(a.root, f.matiz)
+    v.materiaisTingidos = tingir(a.root, f.matiz)
     a.root.visible = false
     scene.add(a.root)
     v.animar = animador(a, corpo.gestos as unknown as Partial<Record<Gesto, string[]>>, sementeDe(f.id))
@@ -73,22 +134,36 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
   }
 
   function trocarHora(ms: number) {
-    for (const v of vivos) { if (v.ator) scene.remove(v.ator.root); if (v.bike) scene.remove(v.bike.b.grupo) }
+    if (cancelado) return
+    geracao++
+    const minhaGeracao = geracao
+    cancelarPendentes()
+    for (const v of vivos) descartarVivo(v)
     const fs = multidao(conteudo, mapa, ms)
-    vivos = fs.map(f => ({ f, ator: null, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }))
-    // carrega um por vez para não travar o quadro
-    const folga = () => new Promise(ok => setTimeout(ok, 350))
-    void fs.reduce((p, f, i) => p.then(async () => {
-      await folga() // entre um e outro, o quadro respira (transferir clipes custa CPU no celular)
-      const v = await montar(f).catch(() => null)
-      if (v && vivos[i]?.f === f) vivos[i] = v
-    }), Promise.resolve())
+    vivos = fs.map(f => ({ f, ator: null, animar: null, materiaisTingidos: [], aceno: -99, desvio: { x: 0, z: 0 } }))
+    const ctrl = new AbortController()
+    abortCtrl = ctrl
+    // carrega um por vez para não travar o quadro; cancela imediatamente em `dispose()` ou nova troca de hora
+    void (async () => {
+      for (let i = 0; i < fs.length; i++) {
+        await folga(minhaGeracao)
+        if (cancelado || minhaGeracao !== geracao || ctrl.signal.aborted) return
+        const f = fs[i]
+        const v = await montar(f, minhaGeracao, ctrl.signal).catch(() => null)
+        if (cancelado || minhaGeracao !== geracao || ctrl.signal.aborted) {
+          if (v) descartarVivo(v)
+          return
+        }
+        if (v && vivos[i]?.f === f) vivos[i] = v
+      }
+    })()
   }
 
   return {
     /** quantos estão animando agora (para medir o custo no celular) */
     animados: 0,
     update(ms: number, t: number, dt: number, heroi: Heroi) {
+      if (cancelado) return
       const jogador = heroi.pos
       const hora = Math.floor(ms / 3_600_000)
       if (hora !== horaAtual) { horaAtual = hora; trocarHora(ms) }
@@ -153,6 +228,17 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
       this.animados = n
       pombos.update(t, dt, jogador)
     },
+    /** Cancela imediatamente qualquer carregamento/timer pendente e libera raízes, materiais tingidos, bicicletas e pombos. */
+    dispose() {
+      if (cancelado) return
+      cancelado = true
+      geracao++
+      cancelarPendentes()
+      for (const v of vivos) descartarVivo(v)
+      vivos = []
+      pombos.dispose()
+      this.animados = 0
+    },
   }
 }
 
@@ -178,8 +264,10 @@ export function bandoDePombos(scene: THREE.Object3D, ninhos: Vec[], porNinho = 6
     scene.add(g)
     return { g, cab, asas, casa, semente, voo: -1 }
   }))
+  let descartado = false
   return {
     update(t: number, dt: number, jogador: Vec) {
+      if (descartado) return
       for (const a of aves) {
         const d = Math.hypot(a.casa.x - jogador.x, a.casa.z - jogador.z)
         if (a.voo < 0 && d < 2.8) a.voo = 0
@@ -201,6 +289,14 @@ export function bandoDePombos(scene: THREE.Object3D, ninhos: Vec[], porNinho = 6
         a.cab.rotation.x = Math.max(0, Math.sin(t * 6 + a.semente)) * 0.9
         for (const [i, w] of a.asas.entries()) w.rotation.z = (i ? 1 : -1) * 0.05
       }
+    },
+    dispose() {
+      if (descartado) return
+      descartado = true
+      for (const a of aves) { scene.remove(a.g); a.g.clear() }
+      aves.length = 0
+      for (const g of [corpo, cabeca, cauda, asa, ponta]) g.dispose()
+      for (const m of [cinza, pescoco, bico]) m.dispose()
     },
   }
 }

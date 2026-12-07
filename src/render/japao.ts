@@ -6,8 +6,9 @@ import * as THREE from 'three'
 import { escala, wallHeight } from '../core/escala.ts'
 import { streetSide, sideAngle } from '../core/entrada.ts'
 import type { Box } from '../core/map.ts'
+import { marcarCompartilhado } from './descarte.ts'
 
-const unit = new THREE.BoxGeometry()
+const unit = marcarCompartilhado(new THREE.BoxGeometry())
 const MADEIRA_ESCURA = '#4a3426', MADEIRA = '#7a5638', PAPEL = '#efe6cf', PEDRA = '#9c9588', VERMELHAO = '#c2412d'
 
 /** Quatro águas (yosemune) com beiral: tronco de pirâmide sobre uma laje fina que avança `beiral` m. */

@@ -4,12 +4,14 @@ import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game, State as GameState } from '../core/game.ts'
 import { boatVisible, objectivePos } from '../core/game.ts'
-import type { MapData } from '../core/map.ts'
+import { isBlocked, type MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
 import { escala, wallHeight } from '../core/escala.ts'
 import { benchSeat, shopCounter } from '../core/ambiente.ts'
 import { buildingSolids, type Solid } from '../core/entrada.ts'
+import { pavilhoes } from '../core/estacoes.ts'
+import { ESTACOES_VISUAIS } from '../content/estacoes.ts'
 import { facade } from './facade.ts'
 import { person, updatePlayer } from './person.ts'
 import { animador, type Animar } from './animador.ts'
@@ -23,6 +25,7 @@ import { multidaoCairo } from '../content/multidao-cairo.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
+import * as ambienteMod from './ambiente.ts'
 import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambiente.ts'
 import { montarHorizonte } from './horizonte.ts'
 import { montarRuas } from './ruas.ts'
@@ -31,9 +34,30 @@ import { arcoCairo, casaCairo, mesquita } from './egito.ts'
 import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
-import { ajustarMateriais, ator, casaNaVaga, marco, objeto, usarPreparoGpu, usarRecorte, type Ator } from './modelo.ts'
+import * as modeloMod from './modelo.ts'
+import {
+  ajustarMateriais,
+  ator,
+  casaNaVaga,
+  marco,
+  objeto,
+  usarPreparoGpu,
+  usarRecorte,
+  type Ator,
+  type OpcoesCarregar,
+} from './modelo.ts'
 import { montarEstacoes } from './estacao.ts'
-import { filaGpu, perfilLeve } from './gpu.ts'
+import { filaGpu, perfilLeve, texturasDe } from './gpu.ts'
+import { criarErroAborto, descartarArvore, ehErroAborto } from './descarte.ts'
+
+/** Lê um export opcional sem disparar erro em mocks enxutos de testes antigos (Vitest lança no trap `get`). */
+function exportOpcional<T>(mod: object, chave: string): T | undefined {
+  try {
+    return Object.prototype.hasOwnProperty.call(mod, chave) ? (mod as Record<string, T>)[chave] : undefined
+  } catch {
+    return undefined
+  }
+}
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
 import {
@@ -54,10 +78,95 @@ function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
   o.rotation.y += d * (1 - Math.exp(-taxa * dt))
 }
 
+export type SceneLoadStage = 'mapa' | 'texturas' | 'geometria' | 'personagens' | 'gpu' | 'pronto'
+
+export interface SceneLoadProgress {
+  loaded: number
+  total: number
+  ratio: number
+  stage: SceneLoadStage
+  warm: boolean
+}
+
+export interface SceneReadyInfo {
+  cityId: string
+  loaded: number
+  total: number
+  warm: boolean
+  elapsedMs: number
+  modelos: string[]
+}
+
+export interface SceneMemoryMetrics {
+  geometries: number
+  textures: number
+  programs: number
+  cacheModelos: number
+}
+
+export interface CreateViewOptions {
+  /** Reutiliza um WebGLRenderer único entre cidades (não descartado por `view.dispose()`). */
+  renderer?: THREE.WebGLRenderer
+  /** Emite progresso monotônico real (0..1) durante o pré-carregamento da cidade. */
+  onProgress?: (p: SceneLoadProgress) => void
+  /** Cancela o pré-carregamento em curso (rejeita `view.ready` com AbortError). */
+  signal?: AbortSignal
+  /** Quando true (padrão), falhas de rede em assets críticos rejeitam `view.ready`. */
+  aguardarCriticos?: boolean
+  /** Modelos extras a manter no cache ao descartar esta cidade (ex.: assets já conhecidos do destino). */
+  manterNoCacheAoDescartar?: Iterable<string>
+}
+
+/** Modelos compartilhados entre todas as cidades (herói + pacotes de animação comuns). */
+export const MODELOS_COMPARTILHADOS: ReadonlySet<string> = new Set([
+  elenco.heroi.modelo,
+  ...elenco.heroi.clipes,
+  'anim/mulher',
+])
+
+/** Texturas já inicializadas por instância de WebGLRenderer (evita re-upload redundante em recarga quente). */
+const texturasNaGpuPorRenderer = new WeakMap<THREE.WebGLRenderer, WeakSet<THREE.Texture>>()
+
+/** Lista determinística de todos os modelos .glb críticos necessários para exibir uma cidade sem pop-in. */
+export function modelosCriticosDaCidade(map: MapData, city: CityContent): Set<string> {
+  const nomes = new Set<string>([elenco.heroi.modelo, ...elenco.heroi.clipes])
+  for (const o of map.boxes) {
+    if (o.modelo) nomes.add(o.modelo.nome)
+    if (o.name === 'Bäckerei Hug') { nomes.add('hug_brezel'); nomes.add('baker_basket') }
+  }
+  for (const e of map.enfeites ?? []) nomes.add(e.nome)
+  for (const v of casario(map)) nomes.add(v.modelo)
+  for (const p of map.props) if (p.modelo) nomes.add(p.modelo.nome)
+  for (const { id } of pavilhoes(map)) {
+    const m = ESTACOES_VISUAIS[id]?.modelo
+    if (m) nomes.add(m)
+  }
+  for (const n of city.npcs) {
+    if (!n.modelo) continue
+    const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
+    nomes.add(papel?.modelo ?? n.modelo)
+    for (const c of papel?.clipes ?? []) nomes.add(c)
+    if (n.modelo === 'frau_hug') nomes.add('hug_brezel')
+  }
+  if (city.id === 'freiburg' && city.lostItem) {
+    nomes.add(elenco.lena.modelo)
+    for (const c of elenco.lena.clipes) nomes.add(c)
+  }
+  return nomes
+}
+
 export interface View {
   renderer: THREE.WebGLRenderer
   /** Modelos pintados das estações ainda chegando (true = trocou a casca); o pré-carregador de cena espera estas. */
   carregamentosEstacoes?: Promise<boolean>[]
+  /** Resolve somente após mapa caminhável, texturas, geometria, estações, personagens/animações e preparo GPU concluírem. */
+  ready: Promise<SceneReadyInfo>
+  /** Sincroniza câmera, ambiente e poses iniciais e renderiza o 1º quadro jogável antes de revelar a cena. */
+  prepararPrimeiroQuadro(g: Game): void
+  /** Descarta cena, ambiente, horizonte, multidão, interiores e modelos exclusivos da cidade (preserva renderer injetado). */
+  dispose(manterModelos?: ReadonlySet<string>, manterTexturas?: ReadonlySet<string>): void
+  /** Métricas instantâneas de GPU (`renderer.info.memory`) e cache de modelos GLB. */
+  metricasMemoria(): SceneMemoryMetrics
   draw(g: Game, dt: number): void
   referenceFrame(): { fraction: number; visible: boolean }
   orbit(dx: number, dy: number): void
@@ -82,43 +191,6 @@ function solidMesh(v: Solid, mat: THREE.Material) {
   mesh.position.set(v.x, (v.bottom + v.top) / 2, v.z)
   mesh.castShadow = mesh.receiveShadow = true
   return mesh
-}
-
-function cobbleTexture(base: string) {
-  const c = document.createElement('canvas')
-  c.width = c.height = 256
-  const x = c.getContext('2d')!
-  x.fillStyle = base
-  x.fillRect(0, 0, 256, 256)
-  let seed = 7
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  for (let row = 0; row < 16; row++) for (let col = 0; col < 16; col++) {
-    const l = 0.86 + rnd() * 0.18
-    x.fillStyle = `rgba(${Math.round(120 * l)},${Math.round(100 * l)},${Math.round(80 * l)},0.22)`
-    const ox = (row % 2) * 8
-    x.beginPath()
-    x.roundRect(col * 16 + ox + 1, row * 16 + 1, 14, 14, 4)
-    x.fill()
-  }
-  const t = new THREE.CanvasTexture(c)
-  t.wrapS = t.wrapT = THREE.RepeatWrapping
-  t.colorSpace = THREE.SRGBColorSpace
-  return t
-}
-
-function waterTexture() {
-  const c = document.createElement('canvas')
-  c.width = 64; c.height = 64
-  const x = c.getContext('2d')!
-  x.fillStyle = '#4f8fb0'
-  x.fillRect(0, 0, 64, 64)
-  x.strokeStyle = 'rgba(255,255,255,0.55)'
-  x.lineWidth = 3
-  for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(i * 22, 10 + i * 18); x.lineTo(i * 22 + 12, 14 + i * 18); x.stroke() }
-  const t = new THREE.CanvasTexture(c)
-  t.wrapS = t.wrapT = THREE.RepeatWrapping
-  t.colorSpace = THREE.SRGBColorSpace
-  return t
 }
 
 /** Multidão sem fala por cidade (`city.id` → conteúdo); cidade nova registra a sua numa linha e reusa cenaMultidao. */
@@ -254,11 +326,10 @@ export function accordionCase(x: number, z: number) {
   return g
 }
 
-function waterStrip(pts: Vec[], tex: THREE.Texture, parent: THREE.Object3D) {
+function waterStrip(pts: Vec[], parent: THREE.Object3D, criarAgua: (rapida: boolean) => THREE.MeshPhysicalMaterial) {
   // Bächle como é em Freiburg: canaleta de ~50 cm rente à rua, entre lajes de arenito/granito
   // um pouco mais altas, leito de seixos escuro e lâmina d'água correndo logo abaixo da borda.
   const mats: THREE.MeshPhysicalMaterial[] = []
-  void tex
   const laje = new THREE.MeshStandardMaterial({ color: '#b9ab94', roughness: 0.95 })
   const leito = new THREE.MeshStandardMaterial({ color: '#5d5a50', roughness: 1 })
   for (let i = 1; i < pts.length; i++) {
@@ -269,7 +340,7 @@ function waterStrip(pts: Vec[], tex: THREE.Texture, parent: THREE.Object3D) {
     g.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x)
     const fundo = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.02, 0.5), leito)
     fundo.position.y = 0.005; g.add(fundo)
-    const m = materialAgua(true)
+    const m = criarAgua(true)
     m.normalMap!.repeat.set((len + 0.5) / 1.4, 0.35); m.clearcoatNormalMap!.repeat.set((len + 0.5) / 2.2, 0.3)
     mats.push(m)
     const agua = new THREE.Mesh(new THREE.BoxGeometry(len + 0.5, 0.01, 0.46), m)
@@ -568,13 +639,15 @@ export function createView(
   map: MapData,
   city: CityContent,
   orderProps: readonly OrderSceneProp[] = [],
+  opts?: CreateViewOptions,
 ): View {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
+  const rendererInjetado = Boolean(opts?.renderer)
+  const renderer = opts?.renderer ?? new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   const leve = perfilLeve()
   renderer.shadowMap.enabled = !leve // perfil leve (celular): sem mapa de sombra (gpu.ts)
   // o celular sem memória de vídeo derruba o WebGL: avisa e recarrega uma vez no perfil leve, em vez de tela parada
-  if (typeof canvas.addEventListener === 'function') canvas.addEventListener('webglcontextlost', e => {
+  const aoPerderContexto = (e: Event) => {
     e.preventDefault()
     console.warn('webgl: contexto perdido')
     try {
@@ -583,7 +656,49 @@ export function createView(
       const u = new URL(location.href); u.searchParams.set('leve', '1')
       setTimeout(() => location.replace(u.toString()), 300)
     } catch { /* sem sessionStorage: fica como está */ }
-  })
+  }
+  if (typeof canvas.addEventListener === 'function') canvas.addEventListener('webglcontextlost', aoPerderContexto)
+
+  const internoCtrl = new AbortController()
+  const signalExterno = opts?.signal
+  const aoAbortarExterno = () => {
+    if (!internoCtrl.signal.aborted) internoCtrl.abort(signalExterno?.reason)
+  }
+  if (signalExterno) {
+    if (signalExterno.aborted) internoCtrl.abort(signalExterno.reason)
+    else signalExterno.addEventListener('abort', aoAbortarExterno, { once: true })
+  }
+
+  const aguardarCriticos = opts?.aguardarCriticos ?? true
+  const opcoesCarga: OpcoesCarregar = { obrigatorio: aguardarCriticos, signal: internoCtrl.signal }
+  const opcoesTextura = { obrigatorio: aguardarCriticos, signal: internoCtrl.signal }
+
+  const emCacheFn = exportOpcional<typeof modeloMod.emCache>(modeloMod, 'emCache')
+  const estatisticasCacheFn = exportOpcional<typeof modeloMod.estatisticasCache>(modeloMod, 'estatisticasCache')
+  const descartarModelosExcetoFn = exportOpcional<typeof modeloMod.descartarModelosExceto>(modeloMod, 'descartarModelosExceto')
+  const desligarPreparoGpuFn = exportOpcional<typeof modeloMod.desligarPreparoGpu>(modeloMod, 'desligarPreparoGpu')
+  const prepararTexturaChaoFn = exportOpcional<typeof ambienteMod.prepararTexturaChao>(ambienteMod, 'prepararTexturaChao')
+  const carregarTexturaComCargaFn = exportOpcional<typeof ambienteMod.carregarTexturaComCarga>(ambienteMod, 'carregarTexturaComCarga')
+  const prepararMaterialAguaFn = exportOpcional<typeof ambienteMod.prepararMaterialAgua>(ambienteMod, 'prepararMaterialAgua')
+  const descartarTexturasExcetoFn = exportOpcional<typeof ambienteMod.descartarTexturasExceto>(ambienteMod, 'descartarTexturasExceto')
+  const texturasAguaConst = exportOpcional<typeof ambienteMod.TEXTURAS_AGUA>(ambienteMod, 'TEXTURAS_AGUA')
+
+  // Verifica cache quente ANTES de disparar qualquer carregamento assíncrono.
+  const modelosCriticos = [...modelosCriticosDaCidade(map, city)]
+  const modelosQuentes = typeof emCacheFn === 'function' ? modelosCriticos.every(n => emCacheFn(n)) : false
+  let todasTexturasQuentes = true
+
+  type EtapaRastreada = 'mapa' | 'texturas' | 'geometria' | 'personagens' | 'gpu'
+  const pendentes: Record<EtapaRastreada, number> = { mapa: 1, texturas: 0, geometria: 0, personagens: 0, gpu: 1 }
+  const tarefas: { etapa: EtapaRastreada; promessa: Promise<unknown> }[] = []
+  const registrarTarefa = (etapa: EtapaRastreada, promessa: Promise<unknown>) => {
+    pendentes[etapa]++
+    tarefas.push({ etapa, promessa })
+  }
+
+  let disposed = false
+  let falhou = false
+  let prontoResolvido = false
 
   const scene = new THREE.Scene()
   const streetBg = new THREE.Color(map.ambiente?.ceu?.fundoDia ?? '#b8d4dc')
@@ -600,20 +715,39 @@ export function createView(
 
   // céu, sol e sombra macia que segue o jogador e oclusão de ambiente (ambiente.ts), só na rua
   let lampioesRegistrados = false
+  const registrarLampioes = () => {
+    if (lampioesRegistrados) return
+    lampioesRegistrados = true
+    streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) })
+  }
   // céu, luz e chão próprios da cidade (MapData.ambiente); sem isso, o ambiente padrão
   const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg, map.ambiente)
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
   // celular: cada modelo sobe para a GPU e compila o shader num quadro só dele, antes de entrar (gpu.ts)
   // e o que está fora da tela não é desenhado (modelo.ts, usarRecorte)
-  if (leve) { usarPreparoGpu(filaGpu(renderer, rig.camera, scene, ajustarMateriais)); usarRecorte(true) }
+  let preparoGpuLocal: ((o: THREE.Object3D) => Promise<void>) | null = null
+  if (leve) {
+    preparoGpuLocal = filaGpu(renderer, rig.camera, scene, ajustarMateriais)
+    if (typeof usarPreparoGpu === 'function') usarPreparoGpu(preparoGpuLocal)
+    if (typeof usarRecorte === 'function') usarRecorte(true)
+  }
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
   const horizonte = montarHorizonte(map, streetRoot, city.id === 'freiburg')
   amb.aoMudarLuz(l => horizonte.aplicar(l.corNevoa, l.noite))
 
   const b = map.bounds
   const gw = b.maxX - b.minX + 30, gd = b.maxZ - b.minZ + 30
-  const tex = texturaChao(renderer, gw, gd, map.ambiente?.chao)
+  let tex: THREE.Texture
+  if (typeof prepararTexturaChaoFn === 'function') {
+    const chaoCarga = prepararTexturaChaoFn(renderer, gw, gd, map.ambiente?.chao, opcoesTextura)
+    tex = chaoCarga.textura
+    if (!chaoCarga.emCache) todasTexturasQuentes = false
+    registrarTarefa('texturas', chaoCarga.pronto)
+  } else {
+    tex = texturaChao(renderer, gw, gd, map.ambiente?.chao)
+    registrarTarefa('texturas', Promise.resolve(tex))
+  }
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(gw, gd), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }))
   ground.rotation.x = -Math.PI / 2
   ground.position.set((b.minX + b.maxX) / 2, 0, (b.minZ + b.maxZ) / 2)
@@ -730,8 +864,12 @@ export function createView(
         }
         const pretzel = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.12, 8, 20), new THREE.MeshStandardMaterial({ color: '#c08a2a', metalness: 0.4 }))
         pretzel.position.set(o.x + o.w / 2 - 0.3, 3.9, front - 0.6); pretzel.rotation.y = Math.PI / 2; g.add(pretzel)
-        void Promise.all([objeto('hug_brezel', 0.3), objeto('baker_basket', 0.6), objeto('hug_brezel', 0.95)]).then(([brezel, cesto, emblema]) => {
-          if (!brezel || !cesto || !emblema) return
+        const pHug = Promise.all([
+          objeto('hug_brezel', 0.3, opcoesCarga),
+          objeto('baker_basket', 0.6, opcoesCarga),
+          objeto('hug_brezel', 0.95, opcoesCarga),
+        ]).then(([brezel, cesto, emblema]) => {
+          if (disposed || internoCtrl.signal.aborted || !brezel || !cesto || !emblema) return
           for (const p of provisorio) p.visible = false
           pretzel.visible = false
           // Brezeln de pé nas prateleiras da vitrine, de frente para a rua, cada uma um pouco girada
@@ -748,6 +886,7 @@ export function createView(
           // Brezel dourada pendurada como emblema da padaria
           emblema.position.set(o.x + o.w / 2 - 0.3, 3.45, front - 0.6); emblema.rotation.y = Math.PI / 2; g.add(emblema)
         })
+        registrarTarefa('geometria', pHug)
       }
       if (o.name === 'Historisches Kaufhaus') {
         for (let i = 0; i < 4; i++) {
@@ -762,23 +901,45 @@ export function createView(
   for (const o of map.boxes) {
     if (!o.modelo) continue
     const a = o.modelo.area ?? o
-    void marco(o.modelo.nome, a.x, a.z, a.w, a.d, o.modelo.giro).then(m => {
-      if (!m) return
+    const pMarco = marco(o.modelo.nome, a.x, a.z, a.w, a.d, o.modelo.giro, opcoesCarga).then(m => {
+      if (disposed || internoCtrl.signal.aborted || !m) return
       const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
       for (const grupo of grupos) esconderDesenho(grupo)
       streetRoot.add(m)
     })
+    registrarTarefa('geometria', pMarco)
   }
 
   // Mosaicos de seixos no chão diante das lojas (textura plana, sem custo de modelo)
   const carregaTex = new THREE.TextureLoader()
   for (const m of map.mosaicos ?? []) {
-    const tex = carregaTex.load(`${import.meta.env.BASE_URL}texturas/mosaico_${m.tipo}.jpg`)
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
+    const url = `${import.meta.env.BASE_URL}texturas/mosaico_${m.tipo}.jpg`
+    let texMosaico: THREE.Texture
+    if (typeof carregarTexturaComCargaFn === 'function') {
+      const r = carregarTexturaComCargaFn(url, { ...opcoesTextura, carregador: carregaTex })
+      texMosaico = r.textura
+      if (!r.emCache) todasTexturasQuentes = false
+      registrarTarefa('texturas', r.pronto)
+    } else {
+      texMosaico = carregaTex.load(url)
+      registrarTarefa('texturas', Promise.resolve(texMosaico))
+    }
+    texMosaico.colorSpace = THREE.SRGBColorSpace; texMosaico.anisotropy = 8
     const lado = m.lado ?? 1.2
-    const placa = new THREE.Mesh(new THREE.PlaneGeometry(lado, lado), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
+    const placa = new THREE.Mesh(new THREE.PlaneGeometry(lado, lado), new THREE.MeshStandardMaterial({ map: texMosaico, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
     placa.rotation.x = -Math.PI / 2; placa.position.set(m.at.x, 0.012, m.at.z); placa.receiveShadow = true
     streetRoot.add(placa)
+  }
+
+  const promessasAgua: Promise<unknown>[] = []
+  const criarAgua = (rapida: boolean): THREE.MeshPhysicalMaterial => {
+    if (typeof prepararMaterialAguaFn === 'function') {
+      const r = prepararMaterialAguaFn(rapida, opcoesTextura)
+      if (!r.emCache) todasTexturasQuentes = false
+      promessasAgua.push(r.pronto)
+      return r.material
+    }
+    return materialAgua(rapida)
   }
 
   const aguasCanal: THREE.MeshPhysicalMaterial[] = []
@@ -790,7 +951,7 @@ export function createView(
       const seixo = new THREE.Mesh(new THREE.SphereGeometry(0.05 + (i % 3) * 0.02, 6, 4), new THREE.MeshStandardMaterial({ color: ['#a39e8c', '#7d786a', '#b8b1a0'][i % 3], roughness: 1 }))
       seixo.scale.y = 0.4; seixo.position.set(c.x + (((i * 37) % 100) / 100 - 0.5) * c.w * 0.8, 0.03, c.z + (((i * 61) % 100) / 100 - 0.5) * c.d * 0.95); streetRoot.add(seixo)
     }
-    const aguaCanal = materialAgua(false)
+    const aguaCanal = criarAgua(false)
     aguaCanal.normalMap!.repeat.set(c.w / 1.6, c.d / 1.6); aguaCanal.clearcoatNormalMap!.repeat.set(c.w / 2.4, c.d / 2.4)
     aguasCanal.push(aguaCanal)
     const agua = new THREE.Mesh(new THREE.PlaneGeometry(c.w, c.d), aguaCanal)
@@ -816,18 +977,30 @@ export function createView(
   }
   // Enfeites pintados (letreiros, ponte, crocodilo, bonde, cucos, gárgula)
   for (const e of map.enfeites ?? []) {
-    void marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro).then(m => { if (m) { m.position.y = e.y ?? 0; streetRoot.add(m) } })
+    const pEnfeite = marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro, opcoesCarga).then(m => {
+      if (disposed || internoCtrl.signal.aborted || !m) return
+      m.position.y = e.y ?? 0; streetRoot.add(m)
+    })
+    registrarTarefa('geometria', pEnfeite)
   }
 
   // Casario do kit: a caixa simples só some quando TODAS as casas da fileira chegaram
   const porCaixa = new Map<object, ReturnType<typeof casario>>()
+  const acoplamentosCasario: Promise<void>[] = []
   for (const v of casario(map)) porCaixa.set(v.box, [...(porCaixa.get(v.box) ?? []), v])
   for (const [caixa, vagas] of porCaixa) {
-    void Promise.all(vagas.map(v => casaNaVaga(v, giroPara(v.frente)))).then(casas => {
-      if (casas.some(c => !c)) return
+    const promessasVagas = vagas.map(v => {
+      const pCasa = casaNaVaga(v, giroPara(v.frente), opcoesCarga)
+      registrarTarefa('geometria', pCasa)
+      return pCasa
+    })
+    const pAcoplar = Promise.all(promessasVagas).then(casas => {
+      if (disposed || internoCtrl.signal.aborted || casas.some(c => !c)) return
       desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
       for (const c of casas) streetRoot.add(c!)
     })
+    pAcoplar.catch(() => { /* rejeição já tratada em `ready` via `promessasVagas` */ })
+    acoplamentosCasario.push(pAcoplar)
   }
 
   for (const p of map.props) {
@@ -843,7 +1016,11 @@ export function createView(
       col.position.set(p.x, 1.3, p.z); col.castShadow = true; streetRoot.add(col)
       if (p.modelo) {
         const r = (p.r ?? 1) + 0.6
-        void marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro).then(m => { if (m) { basin.visible = col.visible = false; streetRoot.add(m) } })
+        const pFonte = marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro, opcoesCarga).then(m => {
+          if (disposed || internoCtrl.signal.aborted || !m) return
+          basin.visible = col.visible = false; streetRoot.add(m)
+        })
+        registrarTarefa('geometria', pFonte)
       }
     } else if (p.kind === 'banco') {
       const wood = new THREE.MeshStandardMaterial({ color: '#84603e' })
@@ -857,11 +1034,21 @@ export function createView(
       const gr = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.8), new THREE.MeshStandardMaterial({ color: '#333333', metalness: 0.6 }))
       gr.position.set(p.x, 0.08, p.z); streetRoot.add(gr)
     }
+    if (p.kind !== 'fonte' && p.modelo) {
+      const r = (p.r ?? 1) + 0.6
+      const pProp = marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro, opcoesCarga).then(m => {
+        if (disposed || internoCtrl.signal.aborted || !m) return
+        streetRoot.add(m)
+      })
+      registrarTarefa('geometria', pProp)
+    }
   }
   for (const p of accordionCasePositions(map, city)) streetRoot.add(accordionCase(p.x, p.z))
 
   // Estações: kit modular + silhueta de cada cidade (render/estacao.ts); `carregamentos` = modelos pintados pendentes.
-  const estacoes = montarEstacoes(map, streetRoot, marco)
+  const estacoes = montarEstacoes(map, streetRoot, marco, { signal: internoCtrl.signal, obrigatorio: aguardarCriticos })
+  for (const pPlaca of estacoes.placasProntas) registrarTarefa('texturas', pPlaca)
+  for (const pEst of estacoes.carregamentos) registrarTarefa('geometria', pEst)
 
   // Objetos consultáveis de encomendas gerados puramente a partir de dados.
   for (const prop of orderProps) {
@@ -875,8 +1062,14 @@ export function createView(
     if (entranceObj) streetRoot.add(entranceObj)
   }
 
-  const wtex = waterTexture()
-  const waterMats = [...waterStrip(map.water, wtex, streetRoot), ...waterStrip(map.branchOk, wtex, streetRoot), ...waterStrip(map.branchWrong, wtex, streetRoot)]
+  const waterMats = [
+    ...waterStrip(map.water, streetRoot, criarAgua),
+    ...waterStrip(map.branchOk, streetRoot, criarAgua),
+    ...waterStrip(map.branchWrong, streetRoot, criarAgua),
+  ]
+  if (promessasAgua.length > 0) {
+    registrarTarefa('texturas', Promise.all(promessasAgua))
+  }
   // espuma fina onde a água encosta na pedra (uma malha só para todas as bordas)
   const espuma = espumaBordas(bordasDaAgua([map.water, map.branchOk, map.branchWrong], map.canais ?? []))
   streetRoot.add(espuma.malha)
@@ -900,12 +1093,14 @@ export function createView(
   // Cidade que declara `map.multidao` usa a sua; senão o registro por cidade (Freiburg, Cairo)
   const conteudoMultidao = map.multidao ?? MULTIDAO_POR_CIDADE[city.id]
   const multidaoCidade = conteudoMultidao ? cenaMultidao(streetRoot, map, conteudoMultidao) : null
-  void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
+  const pHeroi = ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes, undefined, opcoesCarga).then(a => {
     if (!a) return
+    if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
     avatar = a; scene.add(a.root)
     animarHeroi = null // criado no primeiro quadro com o jeito de andar escolhido
     player.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
   })
+  registrarTarefa('personagens', pHeroi)
   // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
   // Morador sem balcão: parado no lugar dele ou de ronda pela cidade; o motor escolhe o gesto.
   function moradorParado(n: (typeof npcs)[number], dt: number) {
@@ -987,13 +1182,21 @@ export function createView(
     if (n.modelo) {
       // Frau Hug pintada (Meshy) com a Brezel na mão direita; o boneco simples sai quando ela chega
       const mao = n.modelo === 'frau_hug' ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] } : undefined
-      void ator(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? []).then(a => {
+      const pNpc = ator(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], undefined, opcoesCarga).then(a => {
         if (!a) return
+        if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
         a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
         streetRoot.remove(p); streetRoot.add(a.root)
+        if (entry.bread) {
+          entry.bread.removeFromParent()
+          entry.bread.geometry.dispose()
+          ;(entry.bread.material as THREE.Material).dispose()
+          entry.bread = null
+        }
         entry.mesh = a.root; entry.ator = a
         if (papel) entry.animar = animador(a, papel.gestos, sementeDe(n.id))
       })
+      registrarTarefa('personagens', pNpc)
     }
     return entry
   })
@@ -1015,15 +1218,17 @@ export function createView(
   // Lena pintada (Meshy) com clipes de criança; o boneco simples fica até ela chegar
   let animarLena: Animar | null = null
   const menteLena = comportamento('lena', elenco.lena.perfil)
+  let lenaAtor: Ator | null = null
   if (city.id === 'freiburg' && lena.visible) {
-    void ator(elenco.lena.modelo, elenco.lena.altura, undefined, elenco.lena.clipes).then(a => {
+    const pLena = ator(elenco.lena.modelo, elenco.lena.altura, undefined, elenco.lena.clipes, undefined, opcoesCarga).then(a => {
       if (!a) return
+      if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
       lena.add(a.root); child.mesh.visible = false
       animarLena = animador(a, elenco.lena.gestos, sementeDe('lena'))
       lenaAtor = a
     })
+    registrarTarefa('personagens', pLena)
   }
-  let lenaAtor: Ator | null = null
 
   const boats = new Map<number, THREE.Group>()
   const boatLook = [['#ffffff', '#c8372d'], ['#ffffff', '#3a6fc0'], ['#ffffff', '#e0b030'], ['#ffffff', '#3f9a4a'], ['#ffffff', '#c8372d']]
@@ -1046,10 +1251,259 @@ export function createView(
     initialReturnHeading: initialHeading,
   })
 
+  // ── Rastreador de progresso real (monotônico 0..1) e promessa `ready` ──
+  const total = pendentes.mapa + pendentes.texturas + pendentes.geometria + pendentes.personagens + pendentes.gpu
+  const warm = modelosQuentes && todasTexturasQuentes
+  let loaded = 0
+  let ultimoRatio = 0
+  const estagioAtual = (): SceneLoadStage => {
+    if (pendentes.mapa > 0) return 'mapa'
+    if (pendentes.texturas > 0) return 'texturas'
+    if (pendentes.geometria > 0) return 'geometria'
+    if (pendentes.personagens > 0) return 'personagens'
+    if (pendentes.gpu > 0) return 'gpu'
+    return 'pronto'
+  }
+  const emitirProgresso = () => {
+    if (falhou || disposed || !opts?.onProgress) return
+    const ratio = total > 0 ? Math.min(1, Math.max(ultimoRatio, loaded / total)) : 1
+    ultimoRatio = ratio
+    opts.onProgress({ loaded: Math.min(loaded, total), total, ratio, stage: estagioAtual(), warm })
+  }
+
+  // Etapa 'mapa': aquece walkBarriers / isBlocked antes de iniciar a espera dos assets.
+  if (!internoCtrl.signal.aborted) {
+    emitirProgresso()
+    isBlocked(map, map.anchors.start)
+    for (const st of map.stations ?? []) isBlocked(map, st.at)
+    pendentes.mapa = 0
+    loaded = Math.min(total, loaded + 1)
+    emitirProgresso()
+  }
+
+  const aguardadas = tarefas.map(({ etapa, promessa }) =>
+    promessa.then(res => {
+      if (!falhou && !disposed) {
+        pendentes[etapa] = Math.max(0, pendentes[etapa] - 1)
+        loaded = Math.min(total, loaded + 1)
+        emitirProgresso()
+      }
+      return res
+    }),
+  )
+
+  const inicioMs = typeof performance !== 'undefined' ? performance.now() : Date.now()
+  const ready: Promise<SceneReadyInfo> = (async () => {
+    if (internoCtrl.signal.aborted) {
+      falhou = true
+      throw criarErroAborto(city.id, internoCtrl.signal.reason)
+    }
+    try {
+      await Promise.all(aguardadas)
+      await Promise.all(acoplamentosCasario)
+      if (disposed || internoCtrl.signal.aborted) throw criarErroAborto(city.id, internoCtrl.signal.reason)
+
+      // Etapa 'gpu': câmera/luz sincronizadas + initTexture + compileAsync antes de revelar a cidade.
+      rig.snap(map.anchors.start, initialHeading)
+      registrarLampioes()
+      amb.seguirSol(player.position)
+      amb.tempo(Date.now())
+      horizonte.seguir(rig.camera)
+      scene.updateMatrixWorld(true)
+
+      if (typeof renderer.initTexture === 'function') {
+        let vistas = texturasNaGpuPorRenderer.get(renderer)
+        if (!vistas) { vistas = new WeakSet(); texturasNaGpuPorRenderer.set(renderer, vistas) }
+        const todasTex = new Set<THREE.Texture>([...texturasDe(scene), ...estacoes.texturasPlaca])
+        for (const t of todasTex) {
+          if (vistas.has(t)) continue
+          renderer.initTexture(t)
+          vistas.add(t)
+        }
+      }
+      if (typeof renderer.compileAsync === 'function') {
+        await renderer.compileAsync(scene, rig.camera)
+      } else if (typeof (renderer as { compile?: (s: THREE.Scene, c: THREE.Camera) => void }).compile === 'function') {
+        ;(renderer as { compile: (s: THREE.Scene, c: THREE.Camera) => void }).compile(scene, rig.camera)
+      }
+      if (disposed || internoCtrl.signal.aborted) throw criarErroAborto(city.id, internoCtrl.signal.reason)
+
+      pendentes.gpu = 0
+      loaded = total
+      prontoResolvido = true
+      emitirProgresso()
+      return {
+        cityId: city.id,
+        loaded: total,
+        total,
+        warm,
+        elapsedMs: Math.max(0, (typeof performance !== 'undefined' ? performance.now() : Date.now()) - inicioMs),
+        modelos: modelosCriticos,
+      }
+    } catch (err) {
+      falhou = true
+      if (!internoCtrl.signal.aborted) internoCtrl.abort(err)
+      if (ehErroAborto(err)) throw err
+      const detalhe = err instanceof Error ? err.message : String(err)
+      throw new Error(`Falha ao preparar cena de "${city.id}": ${detalhe}`, { cause: err })
+    }
+  })()
+
   const semMultidao = typeof location !== 'undefined' && new URLSearchParams(location.search).get('multidao') === '0'
   const view: View = {
     renderer,
     carregamentosEstacoes: estacoes.carregamentos,
+    ready,
+    prepararPrimeiroQuadro(g) {
+      if (disposed) return
+      const s = g.state
+      estadoAtual = s
+      if (canvas.clientWidth > 0 && canvas.clientHeight > 0) view.resize()
+      const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
+      const { entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
+      if (!entry) {
+        player.position.set(s.player.x, 0, s.player.z)
+        player.visible = rig.snap(s.player, player.rotation.y)
+        if (avatar) {
+          avatar.root.position.copy(player.position)
+          avatar.root.rotation.set(0, player.rotation.y, 0)
+          avatar.root.visible = player.visible
+          const estilo = acaoHeroi.estado.estiloAndar
+          if (estilo !== estiloAtual || !animarHeroi) {
+            estiloAtual = estilo
+            const e = estilosAndar[estiloAtual % estilosAndar.length]
+            animarHeroi = animador(avatar, { ...elenco.heroi.gestos, andar: [e.clipe] }, sementeDe('heroi'))
+          }
+          animarHeroi('ocioso', 0)
+          avatar.update(0)
+        }
+      }
+      registrarLampioes()
+      amb.seguirSol(player.position)
+      amb.tempo(agoraJogo(s))
+      amb.animar(0, player.position, rig.camera)
+      horizonte.seguir(rig.camera)
+      lena.position.set(s.lena.x, 0, s.lena.z)
+      if (lenaAtor && animarLena) { animarLena('ocioso', 0); lenaAtor.update(0) }
+      for (const n of npcs) {
+        if (n.def.work) {
+          const w = trabalho(n.def.at, s.hugWork)
+          n.mesh.position.set(w.pos.x, 0, w.pos.z)
+          n.mesh.rotation.y = w.pos.x < n.def.at.x ? 0 : Math.PI
+        } else if (n.def.ronda) {
+          const r = ronda(n.def.ronda, s.t - n.pausado + sementeDe(n.def.id) % 97)
+          n.mesh.position.set(r.pos.x, 0, r.pos.z)
+          if (r.velocidade > 0.2) n.mesh.rotation.y = Math.atan2(r.dir.x, r.dir.z)
+        } else {
+          n.mesh.position.set(n.def.at.x, 0, n.def.at.z)
+        }
+        if (n.ator && n.animar) { n.animar('ocioso', 0); n.ator.update(0) }
+      }
+      ring.visible = !!s.target
+      if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
+      carried.visible = s.carrying
+      if (s.carrying) carried.position.set(s.player.x + 0.3, 1.1 + player.position.y, s.player.z + 0.2)
+      const op = objectivePos(g)
+      const tune = g.city.tuning[s.level]
+      const onBoat = (s.boat === 'fugindo' && s.flags.includes('ajudando')) || s.phase === 'regata'
+      const showMarker = !!op && (!onBoat || tune.marker) && s.phase !== 'dialogo' && s.phase !== 'fim'
+      marker.visible = showMarker
+      if (op && showMarker) marker.position.set(op.x, onBoat ? 1.4 : 2.6, op.z)
+      scene.updateMatrixWorld(true)
+      if (entry) renderer.render(scene, entry.rig.camera)
+      else amb.render()
+    },
+    metricasMemoria() {
+      const mem = renderer.info?.memory
+      const progs = renderer.info?.programs
+      return {
+        geometries: mem?.geometries ?? 0,
+        textures: mem?.textures ?? 0,
+        programs: Array.isArray(progs) ? progs.length : 0,
+        cacheModelos: typeof estatisticasCacheFn === 'function' ? estatisticasCacheFn().total : 0,
+      }
+    },
+    dispose(manterModelos, manterTexturas) {
+      if (disposed) return
+      disposed = true
+      if (signalExterno) signalExterno.removeEventListener('abort', aoAbortarExterno)
+      if (!prontoResolvido && !internoCtrl.signal.aborted) {
+        internoCtrl.abort(criarErroAborto(city.id, 'cena descartada'))
+      }
+      if (typeof canvas.removeEventListener === 'function') {
+        canvas.removeEventListener('webglcontextlost', aoPerderContexto)
+      }
+      if (preparoGpuLocal && typeof desligarPreparoGpuFn === 'function') {
+        desligarPreparoGpuFn(preparoGpuLocal)
+        preparoGpuLocal = null
+      }
+      if ((globalThis as { __ambiente?: unknown }).__ambiente === amb) {
+        ;(globalThis as { __ambiente?: unknown }).__ambiente = undefined
+      }
+
+      bridge.dispose()
+      multidaoCidade?.dispose?.()
+      estacoes.dispose()
+      ;(horizonte as { dispose?: () => void }).dispose?.()
+      ;(amb as { dispose?: () => void }).dispose?.()
+
+      avatar?.dispose?.(); avatar = null; animarHeroi = null
+      lenaAtor?.dispose?.(); lenaAtor = null; animarLena = null
+      for (const n of npcs) {
+        n.ator?.dispose?.(); n.ator = null; n.animar = null; n.mente = null
+        if (n.bread) {
+          n.bread.removeFromParent()
+          n.bread.geometry.dispose()
+          ;(n.bread.material as THREE.Material).dispose()
+          n.bread = null
+        }
+        if (n.bike) {
+          n.bike.b.grupo.removeFromParent()
+          descartarArvore(n.bike.b.grupo, { ignorarCompartilhados: true })
+          n.bike.b.grupo.clear()
+          n.bike = undefined
+        }
+      }
+      if (bike) {
+        bike.grupo.removeFromParent()
+        descartarArvore(bike.grupo, { ignorarCompartilhados: true })
+        bike.grupo.clear()
+        bike = null; pedalador = null; sentador = null
+      }
+
+      descartarArvore(scene, { ignorarCompartilhados: true })
+      scene.clear()
+      streetRoot.clear()
+      scene.environment = null
+      scene.background = null
+      scene.fog = null
+
+      desenhoPorNome.clear()
+      desenhoPorCaixa.clear()
+      vidas.clear()
+      boats.clear()
+      buildings.length = 0
+      waterMats.length = 0
+      aguasCanal.length = 0
+      npcs.length = 0
+      estadoAtual = null
+
+      // Evicta do cache global os modelos exclusivos da cidade anterior, mantendo apenas o conjunto compartilhado + destino.
+      if (typeof descartarModelosExcetoFn === 'function') {
+        const manter = new Set<string>(MODELOS_COMPARTILHADOS)
+        if (opts?.manterNoCacheAoDescartar) for (const m of opts.manterNoCacheAoDescartar) manter.add(m)
+        if (manterModelos) for (const m of manterModelos) manter.add(m)
+        descartarModelosExcetoFn(manter)
+      }
+      if (typeof descartarTexturasExcetoFn === 'function') {
+        const manterTex = new Set<string>(Array.isArray(texturasAguaConst) ? texturasAguaConst : [])
+        if (manterTexturas) for (const t of manterTexturas) manterTex.add(t)
+        descartarTexturasExcetoFn(manterTex)
+      }
+
+      ;(renderer as { renderLists?: { dispose?: () => void } }).renderLists?.dispose?.()
+      if (!rendererInjetado) (renderer as { dispose?: () => void }).dispose?.()
+    },
     multidao: () => multidaoCidade?.animados ?? 0,
     moradores: () => npcs.map(n => ({ id: n.def.id, pos: { x: n.mesh.position.x, z: n.mesh.position.z } })),
     acaoHeroi,
@@ -1071,6 +1525,7 @@ export function createView(
       return bridge.activeRig().movement(right, forward)
     },
     resize() {
+      if (disposed) return
       const w = canvas.clientWidth, h = canvas.clientHeight
       renderer.setSize(w, h, false)
       bridge.resize(h > 0 ? w / h : 1)
@@ -1087,6 +1542,7 @@ export function createView(
       return { x: (v.x + 1) / 2 * canvas.clientWidth, y: (1 - v.y) / 2 * canvas.clientHeight, visible: Math.abs(v.z) < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 }
     },
     draw(g, dt) {
+      if (disposed) return
       const s = g.state
       estadoAtual = s
       const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
@@ -1095,7 +1551,7 @@ export function createView(
       const tuneAgua = g.city.tuning[s.level]
       correnteza(waterMats, dt * (0.6 + tuneAgua.boatSpeed * 0.4)); correnteza(aguasCanal, dt); espuma.correr(dt)
       amb.seguirSol(player.position)
-      if (!lampioesRegistrados) { lampioesRegistrados = true; streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) }) }
+      registrarLampioes()
       amb.tempo(agoraJogo(s))
       amb.animar(dt, player.position, rig.camera)
       horizonte.seguir(rig.camera)
@@ -1273,7 +1729,7 @@ export function createView(
         m.rotation.y = -Math.atan2(bt.dir.z, bt.dir.x || 1e-6)
         m.visible = boatVisible(g, bt)
       }
-      for (const [id, m] of boats) if (!alive.has(id)) { streetRoot.remove(m); boats.delete(id) }
+      for (const [id, m] of boats) if (!alive.has(id)) { streetRoot.remove(m); descartarArvore(m, { ignorarCompartilhados: true }); boats.delete(id) }
       // seta do objetivo (A1)
       const op = objectivePos(g)
       const onBoat = (s.boat === 'fugindo' && s.flags.includes('ajudando')) || s.phase === 'regata'
