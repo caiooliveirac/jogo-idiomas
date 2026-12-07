@@ -33,11 +33,12 @@ function cenas(n: Level): Dialog {
         A2: ['Henri, le bouquiniste, mange ici à midi. Il parle de votre lettre !', 'O Henri, o bouquiniste, almoça aqui. Ele fala da sua carta!'],
         B1: ['Henri, le bouquiniste, mange ici chaque midi : il m’a parlé de la lettre de votre ami Joris.', 'O Henri, o bouquiniste, almoça aqui todo dia: ele me falou da carta do seu amigo Joris.'],
       }, 'pista:henri'),
-      // consequência: o Joris (joris_str) contou que o herói segue para Colmar
+      // consequência: o Joris (joris_str) contou que ELE segue para Colmar (« Après, je vais à Colmar »); no B1
+      // ele convida o herói (« Tu veux venir? »), mas a viagem registrada por `pista:colmar` é a do Joris.
       diz({
-        A1: ['Vous allez à Colmar ? C’est très beau !', 'Você vai a Colmar? É muito bonito!'],
-        A2: ['Joris dit que vous allez à Colmar. C’est très beau aussi !', 'O Joris diz que você vai a Colmar. Também é muito bonito!'],
-        B1: ['Joris m’a dit que vous partez ensuite pour Colmar : en train, c’est à trente minutes d’ici.', 'O Joris me disse que você vai depois para Colmar: de trem, fica a trinta minutos daqui.'],
+        A1: ['Joris va à Colmar. C’est très beau !', 'O Joris vai a Colmar. É muito bonito!'],
+        A2: ['Joris dit qu’il va à Colmar. C’est très beau aussi !', 'O Joris diz que vai a Colmar. Também é muito bonito!'],
+        B1: ['Joris m’a dit qu’il part ensuite pour Colmar : en train, c’est à trente minutes d’ici.', 'O Joris me disse que parte depois para Colmar: de trem, fica a trinta minutos daqui.'],
       }, 'pista:colmar'),
       // consequência: da calçada ele ouve o acordeão do Théo (estilo escolhido em theo_estreia)
       diz({
@@ -71,12 +72,15 @@ function cenas(n: Level): Dialog {
           B1: ['Ah, « je suis faim » ? Ici on « a » faim : on dit « J’ai faim. » Et ensuite, vous prenez quoi ?', 'Ah, « je suis faim »? Aqui a gente « tem » fome: diz-se « J’ai faim. » E depois, o que vai querer?'],
         })],
       },
-      { // curiosidade: o que é a tarte flambée (palavra nova, agora na boca do jogador)
-        de: por('Qu’est-ce que c’est, la tarte flambée ?', 'Qu’est-ce que c’est, la tarte flambée ?', 'Qu’est-ce que c’est exactement, la tarte flambée ?'),
+      { // curiosidade: o que é a tarte flambée (palavra nova, agora na boca do jogador). A pergunta progride por
+        // nível como na cena do Henri (A1 curta → A2 « qu’est-ce que » → B1 « exactement »), sem cópia literal.
+        de: por('C’est quoi, la tarte flambée ?', 'Qu’est-ce que c’est, la tarte flambée ?', 'Qu’est-ce que c’est exactement, la tarte flambée ?'),
         pt: por('O que é a tarte flambée?', 'O que é a tarte flambée?', 'O que é exatamente a tarte flambée?'), ok: true, info: true,
         reply: [diz({
           A1: ['La tarte flambée ? Un pain très fin, très chaud !', 'A tarte flambée? Um pão bem fino, bem quente!'],
-          A2: ['La tarte flambée, c’est un pain très fin et chaud, avec du fromage.', 'A tarte flambée é um pão bem fino e quente, com queijo.'],
+          // receita canônica da Alsácia (crème, cebola, toucinho; sem queijo — ver cabeçalho e B1), não a variante gratinée.
+          // A2 nomeia a crème (≤ 15 palavras); a cebola entra no B1, mais longo, onde a régua a aceita.
+          A2: ['La tarte flambée, c’est un pain très fin et chaud, avec de la crème.', 'A tarte flambée é um pão bem fino e quente, com creme.'],
           B1: ['La tarte flambée, c’est une pâte très fine avec de la crème et des oignons, cuite au feu de bois.', 'A tarte flambée é uma massa bem fina com creme e cebola, assada no forno a lenha.'],
         })],
       },

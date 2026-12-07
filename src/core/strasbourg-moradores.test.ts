@@ -14,6 +14,7 @@ import { fragmentosDoItem, textoComparavel, trechosDaCidade, type ItemCurriculo 
 import { capituloAtual, hint, newGame, objectivePos, sayFree, step, visibleChoices, type Game } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { medir } from './metas.ts'
+import { carimbos, chamados, marcasDoMapa } from './painel.ts'
 import { rotina, trabalho } from './trabalho.ts'
 import { LEVELS, type CityContent, type Level, type Vec } from './types.ts'
 
@@ -250,5 +251,57 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
       const ditas0 = g0.state.shown.map(l => l.de).join(' ')
       expect(ditas0, n).not.toContain('Colmar')
     }
+  })
+
+  // Regressões da revisão adversarial #459 (t2 da #449): defeitos reais achados na entrega de t1 e corrigidos.
+  it('regressão #459: a viagem a Colmar é do Joris, não do herói (`pista:colmar` vem de « je vais à Colmar »)', () => {
+    for (const n of LEVELS) {
+      const linhas = WINSTUB[n].mathis_winstub.lines.filter(l => ([] as string[]).concat(l.if ?? []).includes('pista:colmar'))
+      expect(linhas.length, n).toBe(1)
+      const de = linhas[0].de
+      // o sujeito da viagem é o Joris (3ª pessoa), nunca o jogador (« vous allez/partez »)
+      expect(de, n).not.toMatch(/vous (allez|partez)/)
+      expect(de, n).toContain('Joris')
+      expect(de, n).toContain('Colmar')
+      expect(de, n).toMatch(/(va à Colmar|qu’il va à Colmar|qu’il part)/)
+    }
+  })
+
+  it('regressão #459: a tarte flambée é descrita pela receita canônica (crème e cebola), sem queijo na variante clássica', () => {
+    for (const n of LEVELS) {
+      const info = WINSTUB[n].mathis_winstub.choices.find(c => c.ok && c.info)!
+      const reply = (info.reply ?? []).map(l => l.de).join(' ')
+      expect(reply, `${n} não é a variante gratinée`).not.toMatch(/fromage/)
+      if (n !== 'A1') expect(reply, n).toContain('crème') // A1 simplifica (pão fino e quente); A2+ nomeia a crème
+      if (n === 'B1') expect(reply, n).toContain('oignons') // a cebola entra no B1, mais longo (régua aceita)
+    }
+  })
+
+  it('regressão #459: a pergunta de curiosidade progride por nível, sem cópia literal entre A1/A2/B1', () => {
+    const de = (n: Level) => WINSTUB[n].mathis_winstub.choices.find(c => c.ok && c.info)!.de
+    expect(de('A1')).not.toBe(de('A2'))
+    expect(de('A2')).not.toBe(de('B1'))
+    expect(de('A1')).not.toBe(de('B1'))
+  })
+
+  it('regressão #459: o morador opcional aparece no painel (carimbos/chamados/marcasDoMapa) sem virar objetivo', () => {
+    const g = jogo('A1') // A1 tem seta (marker), então o desconhecido aparece como "?"
+    const cm = carimbos(g).find(c => c.id === 'mathis')!
+    expect(cm).toBeTruthy()
+    expect(cm.total).toBe(1)
+    expect(cm.feitos).toBe(0)
+    expect(cm.conhecido).toBe(false)
+    // perto dele, na 1ª visita, o chamado aparece como novo ("?")
+    g.state.player = { x: MATHIS.at.x, z: MATHIS.at.z + 3 }
+    const ch = chamados(g, 3).find(c => c.id === 'mathis')
+    expect(ch).toBeTruthy()
+    expect(ch!.novo).toBe(true)
+    expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && m.tipo === 'novo')).toBe(true)
+    // depois de conhecido, vira carimbo feito e marca de morador no mapa
+    g.state.flags.push('mathis:winstub')
+    expect(carimbos(g).find(c => c.id === 'mathis')!.conhecido).toBe(true)
+    expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && m.tipo === 'morador')).toBe(true)
+    // mas nunca toma o objetivo da trilha (Roux continua sendo o alvo)
+    expect(objectivePos(g)).toEqual(ROUX.at)
   })
 })
