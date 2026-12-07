@@ -1,5 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { segmentar, semEspaco } from './segmentar.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
@@ -306,7 +307,7 @@ export interface RecordEvidenceMeta {
 
 function nomeIdioma(lang: string): string {
   const l = lang.trim().toLowerCase()
-  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l
+  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l
 }
 
 /**
@@ -787,7 +788,9 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
 const answerKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
 const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
-const toks = (t: string) => fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+const toks = (t: string) => semEspaco(t)
+  ? segmentar(t.replace(/[、。！？!?]/g, ' ')).filter(w => !/^[はをがにでのもねよかへとさん]$/.test(w)) // partículas = STOP do japonês
+  : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
 export function matchChoice(text: string, choices: Choice[]): Choice | null {
   const said = new Set(toks(text))
