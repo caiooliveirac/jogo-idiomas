@@ -1,0 +1,24 @@
+$ npx vitest run src/core/conversa server src/core/curriculo.test.ts src/core/cairo.test.ts src/ui/conversa-livre.test.ts
+ Test Files  14 passed (14)
+      Tests  411 passed (411)
+
+$ npx vitest run src/core/conversa/strasbourg-revisao.test.ts   # com as correções
+      Tests  21 passed (21)
+
+$ git stash push src/core/conversa/{local,escrita,prompt}.ts src/content/curriculo/fr.ts   # volta ao motor/currículo da t1
+$ npx vitest run src/core/conversa/strasbourg-revisao.test.ts
+     × frases em português com tá/aí/dois/três/mês não viram francês
+     × perguntas de verdade não viram pedido de repetição
+     × pedido de repetição curto continua "não entendi"; cortesia + pedido continua venda
+     × quantidade + item + merci vende o item certo; merci sozinho ou "Merci pour…" agradece
+     × pelo turno completo: "Un croissant, merci" vende a 120
+     × les apôtres → "Ce sont les apôtres." / "São os apóstolos."; singular segue C’est
+     × nacionalidade/palavra-função capitalizada não vira nome; nome real vira
+     × Bonne nuit e À tout à l’heure são despedida
+     × plurais naturais casam o item lex certo
+     × o exemplo não corrige acento omitido (naoErros diz que não é erro) e não cita a Lucie no prompt dos outros
+      Tests  10 failed | 11 passed (21)
+$ git stash pop
+
+$ npx vitest run server/app.test.ts -t 563
+      Tests  1 passed | 28 skipped (29)
