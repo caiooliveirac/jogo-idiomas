@@ -7,6 +7,7 @@ import { FICHAS_KYOTO } from '../../content/conversa/kyoto.ts'
 import { FICHAS_XIAN } from '../../content/conversa/xian.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
 import { respostaLocal } from './local.ts'
+import { sistemaEstavel } from './prompt.ts'
 import { acharItens, lembrancasPertinentes, memoriaVazia, registroVazio, unidadeAtual } from './motor.ts'
 import type { Ficha, Lembranca } from './tipos.ts'
 
@@ -121,5 +122,15 @@ describe('#526 lembranças em árabe', () => {
     const ls = [lem('m1', 'o jogador gosta de الموز'), lem('m2', 'o jogador chamou يا سلمى'), lem('m3', 'ده foi o que ele disse')]
     expect(lembrancasPertinentes(ls, 'عايز موز يا ستي، ده كويس', '', 5, 1, 'arz').map(l => l.id)).toEqual(['m1'])
     expect(lembrancasPertinentes([lem('a', 'perdeu a شنطة'), lem('b', 'gosta de بلح')], 'فين الشنطة؟', '', 5, 1, 'arz').map(l => l.id)).toEqual(['a'])
+  })
+})
+
+describe('#526 prompt estável do Cairo', () => {
+  it('sem alemão, mandarim, japonês nem moeda alheia nas 4 fichas; o outro de Salma/Nadia é egípcio (متشكرة, sem شاكرة)', () => {
+    for (const f of Object.values(F)) {
+      const s = sistemaEstavel(f)
+      expect(s, f.id).not.toMatch(/Ich verstehe|Brezel|Bitte|pinyin|hanzi|[぀-ヿ一-鿿]|ienes|euros?\b/u)
+    }
+    for (const id of ['salma', 'nadia']) expect(JSON.stringify(F[id]), id).not.toMatch(/شاكرة/)
   })
 })
