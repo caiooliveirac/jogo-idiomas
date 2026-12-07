@@ -1,0 +1,33 @@
+# Resolução do conflito de merge com a main — missão #534 (PR #546)
+
+HEAD de entrada: 7f76284b6adf7e618b1253963be4a703e26f3b85 (squash de #557 sobre mission/534)
+Base fixada (main): b06ab00808edb2baca104943ddf4f1467d8891f4 (#550; inclui #46, #535, #532)
+Commit de merge: 8e89944b
+
+## Causa do conflito e resolução
+- O PR #557 (r2t3) já havia mesclado b06ab008 e regenerado `public/voz/manifest.json`, mas ao entrar por squash em `mission/534` (7f76284b) o histórico não carregou o segundo pai `b06ab008`.
+- Ao mesclar `b06ab008` em `7f76284b`, o Git conflitou em 3 blocos de `public/voz/manifest.json` (inserções de A1, A2 e B1 dos fios `zhonglou` e `bangmang`).
+- Comparação 1-a-1 antes da resolução entre `:2:` (ours, 6.168 clipes) e `:3:` (theirs/main, 5.983 clipes):
+  - `voices` e `langs` idênticos;
+  - 0 clipes exclusivos da main perdidos;
+  - 0 divergências nos 5.983 clipes em comum;
+  - +185 clipes exclusivos de `mission/534`, todos `city: 'xian'` / `lang: 'zh'`.
+- Resolução: restaurado `public/voz/manifest.json` com `--ours`, reexecutado `node scripts/vozes.mjs` (100% offline, idempotente — diff vazio), validado `docs/curriculo/matriz.md` (`npm run curriculo -- --checar`) e `scripts/dados/regua-base.json` (JSON válido, mantém "钟楼" em `nomes.zh` + entradas da main), e concluído o commit de merge `8e89944b`.
+- `git merge-base --is-ancestor b06ab00808edb2baca104943ddf4f1467d8891f4 HEAD` → exit 0.
+
+## Integridade do manifesto e MP3s reais
+- Total de clipes: 6.168 (Xi'an: 612; +185 novos dos fios `zhonglou` e `bangmang`).
+- Clipe antes ausente no check do PR #546 confirmado: `liushifu-ap10wt.mp3` (`A1 liushifu_zhonglou`, `city: xian`, `lang: zh`, `你好！今天很冷！`).
+- 6 MP3s reais em `public/voz/` verificados contra o disco (`bytes` e `sha256` batem 100%):
+  hug-zjgggl.mp3 (51034 B), passant-100m2cr.mp3 (71921 B), passant-19j0422.mp3 (88640 B),
+  passant-1c78hmr.mp3 (82370 B), yilmaz-7qsvv6.mp3 (103278 B), yilmaz-za7y3t.mp3 (48526 B).
+- Nenhuma chamada a API paga; nenhum MP3 fictício criado.
+
+## Verificação completa (todos exit 0)
+- `npx vitest run src/core/mundo-integridade.test.ts`: 1 arquivo / 9 testes verdes (gate #44/#14).
+- `npm run metas -- xian --eixo missoes --minimo 4`: 4 / 4 ✓ bateu, pare aqui.
+- `npm run metas -- xian`: missões 4/8 (jiaren, meitian, zhonglou, bangmang), moradores 10/10, conversa livre 6/6.
+- `npm run lexico`: Nós novos dentro da régua (xian A1/A2/B1: 25 cenas, 211 falas, 100% na faixa).
+- `npm run curriculo -- --checar`: matriz do currículo em dia.
+- `npm run check`: tsc + vitest (162 arquivos / 2.891 testes verdes, 0 falhas) + peso (7.253 B ≈ 2.072 tokens) + currículo + validar-entrega (PASS) + escala OK.
+- `npm run build`: vite build (cliente) + dist/escala.json + dist/metas.json + servidor (`dist-server/conversa.mjs`).
