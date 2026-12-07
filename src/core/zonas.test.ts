@@ -1,0 +1,70 @@
+// Zonas do repositório (07/12/2026): o mapa cobre todas as cidades, não sobrepõe cidades e os pontos
+// que antes toda missão de cidade editava continuam fechados. Regras: zonas.json e AGENTS.md §2.
+import { readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { ELENCO_BASE } from '../content/elenco.ts'
+import { world } from '../content/world.ts'
+import { FICHAS } from '../content/conversa/index.ts'
+import { faltas, medir } from './metas.ts'
+import { classificar, foraDaZona, globRegex, mapa, sobreposicoes, zonaDe } from '../../scripts/zonas.mjs'
+
+const m = mapa()
+const andar = (dir: string): string[] => readdirSync(dir).flatMap(n => {
+  const f = join(dir, n)
+  return statSync(f).isDirectory() ? (n === 'node_modules' ? [] : andar(f)) : [f]
+})
+
+describe('zonas do repositório', () => {
+  it('cada cidade do mundo tem a sua zona, e só elas', () => {
+    const zonasCidade = Object.keys(m.zonas).filter(z => z.startsWith('cidade:')).map(z => z.slice('cidade:'.length))
+    expect(zonasCidade.sort()).toEqual(Object.keys(world.cities).sort())
+    for (const [id, c] of Object.entries(world.cities)) expect(m.zonas[`cidade:${id}`].idiomas, id).toContain(c.content.lang)
+  })
+
+  it('glob: ** atravessa pastas, * fica dentro de uma', () => {
+    expect(globRegex('src/**/cairo-*.test.ts').test('src/core/conversa/cairo-revisao.test.ts')).toBe(true)
+    expect(globRegex('src/**/cairo-*.test.ts').test('src/core/cairo-mapa.test.ts')).toBe(true)
+    expect(globRegex('src/content/cairo-*').test('src/content/cairo-mapa.ts')).toBe(true)
+    expect(globRegex('src/content/cairo-*').test('src/content/x/cairo-mapa.ts')).toBe(false)
+    expect(globRegex('**').test('qualquer/coisa.md')).toBe(true)
+  })
+
+  it('arquivos conhecidos caem na zona certa', () => {
+    expect(zonaDe('src/content/cairo-mapa.ts', m)).toBe('cidade:cairo')
+    expect(zonaDe('src/content/cairo-elenco.ts', m)).toBe('cidade:cairo')
+    expect(zonaDe('src/content/conversa/xian.ts', m)).toBe('cidade:xian')
+    expect(zonaDe('src/content/kyoto-licoes/licao-02.ts', m)).toBe('cidade:kyoto')
+    expect(zonaDe('src/content/curriculo/fr.ts', m)).toBe('cidade:strasbourg')
+    expect(zonaDe('docs/curriculo/matriz-de.md', m)).toBe('cidade:freiburg')
+    expect(zonaDe('scripts/dados/regua/arz.json', m)).toBe('cidade:cairo')
+    expect(zonaDe('public/voz/manifest/kyoto.json', m)).toBe('cidade:kyoto')
+    expect(zonaDe('public/voz/hug-zjgggl.mp3', m)).toBe('livre')
+    expect(zonaDe('src/core/game.ts', m)).toBe('motor')
+    expect(zonaDe('src/core/turista.test.ts', m)).toBe('motor')
+    expect(zonaDe('src/content/elenco.ts', m)).toBe('comum')
+    expect(zonaDe('zonas.json', m)).toBe('comum')
+    expect(foraDaZona(['src/content/cairo-mapa.ts', 'public/voz/x.mp3', 'src/core/game.ts'], 'cidade:cairo', m)).toEqual(['src/core/game.ts'])
+    expect(Object.keys(classificar(['src/content/xian.ts', 'src/ui/hud.ts'], m)).sort()).toEqual(['cidade:xian', 'motor'])
+  })
+
+  it('nenhum arquivo do repositório cai em duas cidades', () => {
+    const arquivos = ['src', 'docs/curriculo', 'scripts', 'public/voz/manifest', 'server']
+      .flatMap(d => andar(d)).map(f => f.split('\\').join('/'))
+    expect(sobreposicoes(arquivos, m)).toEqual([])
+  })
+
+  it('a fila por metas manda a zona da cidade em cada item', () => {
+    for (const [id, c] of Object.entries(world.cities)) {
+      for (const it of faltas(id, c.content.name ?? id, medir(c.map, c.content, Object.keys(FICHAS[id] ?? {}).length))) {
+        expect(it.zona).toBe(`cidade:${id}`)
+        expect(m.zonas[it.zona]).toBeDefined()
+      }
+    }
+  })
+
+  it('elenco antigo congelado: morador novo vai em src/content/<cidade>-elenco.ts', () => {
+    // Se este teste falhou porque você acrescentou um morador aqui, mova-o para o elenco da cidade dele.
+    expect(Object.keys(ELENCO_BASE)).toEqual(["heroi","hug","lena","mia","hoffmann","yilmaz","meier","joris","sommer","lenz","seidel","vogt","haruto","tanaka","mei","laoma","xiaoyun","laobai","yangayi","laozhou","hejie","liushifu","aqiang","fangli","sujing","sayyid","hasan","salma","nadia","karim","tarek","nico","selin","fumiko","kazuo","daiki","ana","roux","henri","mathis","lucie","bastien","odile","colette","etienne","marguerite"])
+  })
+})

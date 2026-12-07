@@ -9,11 +9,12 @@ import { readFileSync, existsSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
 import { DOSE_BROTO, DOSE_FIRME, ESTREIA_MIN, PORQUE, duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, regua, resumo, temExcecaoFrequencia } from '../src/core/lexico.ts'
 import { revSemPalavra } from '../src/core/rev.ts'
+import { lerRegua } from './dados/regua.mjs'
 import { LEVELS } from '../src/core/types.ts'
 
 const dados = new URL('./dados/', import.meta.url)
 const ler = f => readFileSync(new URL(f, dados), 'utf8')
-const base = JSON.parse(ler('regua-base.json'))
+const base = lerRegua() // regua-base.json (comum) + regua/<idioma>.json (nomes, referencia, semFrequencia)
 const cidades = Object.values(world.cities).map(c => c.content)
 const freqs = {}, lemas = {}
 for (const c of cidades) {

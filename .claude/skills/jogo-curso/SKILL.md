@@ -6,7 +6,7 @@ description: Estrutura do curso do jogo de idiomas (currículo por idioma com fo
 
 Regras e fontes: `docs/curriculo/README.md`. Mede o que o jogo oferece, não certifica o jogador (T-15).
 
-**Perguntar, não ler:** `npm run curriculo` (resumo e matriz em `docs/curriculo/matriz.md`) · `npm run curriculo -- ja` (cada item: estado no jogo e fonte) · `npm run curriculo -- ja --ate 800` (repertório da sequência até a ordem 800, ex. Irodori A1 lições 1–8).
+**Perguntar, não ler:** `npm run curriculo` (resumo e matriz em `docs/curriculo/matriz-<idioma>.md`; notas à mão em `leitura-<idioma>.md`) · `npm run curriculo -- ja` (cada item: estado no jogo e fonte) · `npm run curriculo -- ja --ate 800` (repertório da sequência até a ordem 800, ex. Irodori A1 lições 1–8).
 
 **Objetivos:** `curriculoDe(lang)` e `itemCurriculo(id)` em `src/content/curriculo/index.ts`. Id `<idioma>.<tipo>.<slug>`, estável; cada item tem `fontes[{fonte, secao}]`, `exames[{…, interpretacao}]`, `formas`/`romanizacao`/`pt` para casar com a fala.
 

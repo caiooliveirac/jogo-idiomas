@@ -13,5 +13,6 @@ export default defineConfig({
   server: { port: 4170 },
   // O magalu roda vários checks ao mesmo tempo: sob carga os testes que jogam a aventura inteira passam de 5 s
   // (limite padrão) e derrubavam a publicação sem erro de verdade. Lentidão não é falha; travar de vez ainda é.
-  test: { testTimeout: 30_000 },
+  // globalSetup: junta o manifesto de vozes por cidade em public/voz/manifest.json (gerado, fora do git).
+  test: { testTimeout: 30_000, globalSetup: ['./scripts/vitest-voz.mjs'] },
 })
