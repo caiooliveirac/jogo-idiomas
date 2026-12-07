@@ -1,0 +1,79 @@
+=== npm run lexico ===
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 76 cenas, 549 falas, 5.2 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 83, em um lugar só 14, nunca ditas pelo jogador 7
+freiburg A2: 76 cenas, 538 falas, 7.5 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 12, nunca ditas pelo jogador 11
+freiburg B1: 76 cenas, 539 falas, 10.2 palavras/fala, 99.7% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 11, nunca ditas pelo jogador 11
+strasbourg A1: 21 cenas, 152 falas, 7.3 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 32, em um lugar só 5, nunca ditas pelo jogador 7
+strasbourg A2: 21 cenas, 151 falas, 10 palavras/fala, 98.4% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 10
+strasbourg B1: 21 cenas, 151 falas, 13.9 palavras/fala, 97.8% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 8
+kyoto A1: 11 cenas, 71 falas, 6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 15, em um lugar só 4, nunca ditas pelo jogador 5
+kyoto A2: 11 cenas, 71 falas, 9.1 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 5, nunca ditas pelo jogador 6
+kyoto B1: 11 cenas, 71 falas, 12.1 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 5, nunca ditas pelo jogador 6
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+
+=== npm run curriculo -- ja --licoes (L11-L12) ===
+ja.licao.irodori-a1-11             A1  10 itens · no jogo 9 · irodori-a1 · Lesson 11 · kyoto/aoi_hobby, kyoto/morador:haruto, kyoto/morador:aoi, kyoto/aoi_perfil, kyoto/aoi_folga, kyoto/morador:mei
+ja.licao.irodori-a1-12             A1  10 itens · no jogo 8 · irodori-a1 · Lesson 12 · kyoto/sora_aviso, kyoto/morador:sora, kyoto/sora_convite, kyoto/sora_mensagem
+
+=== npm run curriculo -- ja --ate 1300 (L11-L12) ===
+ 1100 ja.can.falar-de-hobbies                      ouve e diz irodori-a1 · Lesson 11 · Can-do 1
+ 1101 ja.can.conversar-sobre-preferidos            ouve e diz irodori-a1 · Lesson 11 · Can-do 2
+ 1102 ja.can.falar-do-dia-de-folga                 ouve e diz irodori-a1 · Lesson 11 · Can-do 3
+ 1103 ja.can.ler-perfil                            sem forma  irodori-a1 · Lesson 11 · Can-do 4
+ 1150 ja.gram.wa-nan-desu-ka                       ouve e diz irodori-a1 · Lesson 11 · gramática 1
+ 1151 ja.gram.donna                                ouve e diz irodori-a1 · Lesson 11 · gramática 2
+ 1152 ja.gram.amari-grau                           ouve e diz irodori-a1 · Lesson 11 · gramática 3
+ 1153 ja.gram.frequencia-ampliada                  ouve e diz irodori-a1 · Lesson 11 · gramática 4
+ 1154 ja.gram.to-de-companhia                      ouve e diz irodori-a1 · Lesson 11 · gramática 5
+ 1190 ja.esc.kanji-a1-l11                          ouve e diz irodori-a1 · Lesson 11 · escrita
+ 1200 ja.can.ler-aviso-de-evento                   sem forma  irodori-a1 · Lesson 12 · Can-do 1
+ 1201 ja.can.perguntar-se-vai-ao-evento            ouve e diz irodori-a1 · Lesson 12 · Can-do 2
+ 1202 ja.can.convidar-e-combinar                   ouve e diz irodori-a1 · Lesson 12 · Can-do 3
+ 1203 ja.can.responder-convite-por-mensagem        sem forma  irodori-a1 · Lesson 12 · Can-do 4
+ 1250 ja.gram.ga-arimasu-evento                    ouve e diz irodori-a1 · Lesson 12 · gramática 1
+ 1251 ja.gram.ni-ikimasu                           ouve e diz irodori-a1 · Lesson 12 · gramática 2
+ 1252 ja.gram.masen-ka                             ouve e diz irodori-a1 · Lesson 12 · gramática 3
+ 1253 ja.gram.mashou                               ouve e diz irodori-a1 · Lesson 12 · gramática 4
+ 1254 ja.gram.ni-ikimasu-finalidade                ouve e diz irodori-a1 · Lesson 12 · gramática 5
+ 1290 ja.esc.kanji-a1-l12                          ouve e diz irodori-a1 · Lesson 12 · escrita
+
+=== npm run consequencias -- l11: ===
+
+> consequencias
+> node scripts/consequencias.mjs l11:
+
+l11:hobby:ongaku
+  grava: kyoto/A1/aoi_hobby (aoi), kyoto/A2/aoi_hobby (aoi), kyoto/B1/aoi_hobby (aoi)
+  reage: kyoto/A1/aoi_folga (aoi), kyoto/A1/sora_aviso (sora), kyoto/A2/aoi_folga (aoi), kyoto/A2/sora_aviso (sora), kyoto/B1/aoi_folga (aoi), kyoto/B1/sora_aviso (sora)
+l11:hobby:shashin
+  grava: kyoto/A1/aoi_hobby (aoi), kyoto/A2/aoi_hobby (aoi), kyoto/B1/aoi_hobby (aoi)
+  reage: kyoto/A1/aoi_folga (aoi), kyoto/A1/sora_aviso (sora), kyoto/A2/aoi_folga (aoi), kyoto/A2/sora_aviso (sora), kyoto/B1/aoi_folga (aoi), kyoto/B1/sora_aviso (sora)
+
+=== vitest kyoto-licoes-11-12 + curriculo + lexico + world + turista ===
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/turista.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 7253[2mms[22m[39m
+   [32m✓[39m cenários curados (segue-pista) e isolamento de gabarito [2m(2)[22m
+     [33m[2m✓[22m[39m resolve Lena e Frau Hug sem gabarito, com evidência demonstrada onde aplicável e persistência real[33m 4275[2mms[22m[39m
+   [32m✓[39m pureza e formato do relatório [2m(3)[22m
+     [33m[2m✓[22m[39m CLI scripts/turista.mjs executa com --json (exit 0) e retorna exit 1 em regressão[33m 1162[2mms[22m[39m
+   [32m✓[39m revisão adversarial #57 [2m(7)[22m
+     [33m[2m✓[22m[39m a direção B1 da Lena precisa existir no texto efetivamente lido[33m 1724[2mms[22m[39m
+ [32m✓[39m src/core/lexico.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 387[2mms[22m[39m
+   [32m✓[39m régua de autoria [2m(7)[22m
+     [33m[2m✓[22m[39m conteúdo real: todo nó novo de toda cidade respeita a régua[33m 349[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licoes-11-12.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+ [32m✓[39m src/core/curriculo.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m66 passed[39m[22m[90m (66)[39m
+[2m   Start at [22m 01:07:19
+[2m   Duration [22m 13.95s[2m (tests 62%, import 37%, transform 1%)[22m
+
