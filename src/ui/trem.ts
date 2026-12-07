@@ -137,3 +137,10 @@ export function stationPanel(
     onTravel(res.to)
   })
 }
+
+/** Troca de cidade em página (#595): esquece o painel da cidade anterior (senão a chave igual reaproveita o "🚆 …"). */
+export function resetStationPanel() {
+  shownFor = ''
+  const el = document.querySelector('#estacao') as HTMLElement | null
+  if (el) { el.hidden = true; el.innerHTML = '' }
+}

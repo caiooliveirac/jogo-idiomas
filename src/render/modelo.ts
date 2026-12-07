@@ -8,10 +8,13 @@ import { retargetar } from './clipe.ts'
 import { montarRosto } from './rosto.ts'
 import { rostos } from '../content/rostos.ts'
 import { perfilLeve, reduzirTexturas } from './gpu.ts'
+import { falhaDeRede, liberarObjeto, rastreioAtual, definirTamanhoCache } from './carga.ts'
+export type { SceneLoadProgress } from './carga.ts'
 
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map<string, Promise<GLTF | null>>()
+definirTamanhoCache(() => cache.size)
 /** Perfil leve (celular, ver gpu.ts): texturas a 1024, sem sombra projetada e com recorte do que está fora da tela. */
 const LEVE = perfilLeve()
 
@@ -23,9 +26,31 @@ export function carregar(nome: string): Promise<GLTF | null> {
   const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
   if (!cache.has(url)) cache.set(url, loader.loadAsync(url)
     .then(async g => { if (LEVE) reduzirTexturas(g.scene); if (preparoGpu) await preparoGpu(g.scene); return g })
-    .catch(err => { console.warn('modelo', nome, err); return null }))
-  return cache.get(url)!
+    .catch(err => {
+      console.warn('modelo', nome, err)
+      // falha de rede (offline, abortado): não fica presa no cache, para "Tentar novamente" buscar de novo
+      if (falhaDeRede(err)) { cache.delete(url); rastreioAtual()?.falhas.push(nome) }
+      return null
+    }))
+  const p = cache.get(url)!
+  rastreioAtual()?.registrar(nome, p)
+  return p
 }
+
+/** Tira do cache os modelos usados pela cidade que saiu (e libera a GPU deles). */
+export function evictarModelos(nomes: Iterable<string>): number {
+  let n = 0
+  for (const nome of nomes) {
+    const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
+    const p = cache.get(url)
+    if (!p) continue
+    cache.delete(url)
+    n++
+    void p.then(g => { if (g) liberarObjeto(g.scene) })
+  }
+  return n
+}
+
 
 /** Textura pintada: nada de metal; anisotropia para o tecido não borrar em ângulo. */
 export function ajustarMateriais(o: THREE.Object3D) {

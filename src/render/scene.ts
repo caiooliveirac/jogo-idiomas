@@ -32,6 +32,8 @@ import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import { ajustarMateriais, ator, casaNaVaga, marco, objeto, usarPreparoGpu, usarRecorte, type Ator } from './modelo.ts'
+import { cacheModelos, iniciarRastreio, liberarObjeto, type SceneLoadProgress } from './carga.ts'
+export type { SceneLoadProgress } from './carga.ts'
 import { montarEstacoes } from './estacao.ts'
 import { filaGpu, perfilLeve } from './gpu.ts'
 import { casario, giroPara } from '../core/casario.ts'
@@ -75,6 +77,23 @@ export interface View {
   moradores(): { id: string; pos: Vec }[]
   /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
   acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number }; campainhaEm: number }
+  /** Resolve quando todos os modelos pedidos no preparo assentaram; rejeita em falha de rede (#595). */
+  ready: Promise<void>
+  /** Progresso real do preparo (modelos carregados / pedidos). Devolve a função que desliga o ouvinte. */
+  onProgress(cb: (p: SceneLoadProgress) => void): () => void
+  /** Desenha (e compila) o 1º quadro com o jogo dado, com a tela de transição ainda cobrindo. */
+  prepararPrimeiroQuadro(g: Game): Promise<void>
+  /** Libera a cena desta cidade (geometria, material, textura, alvos) sem destruir o renderer; devolve os modelos que ela usou. */
+  dispose(): string[]
+  /** Medição: memória da GPU segundo o three e modelos no cache. */
+  metricasMemoria(): { geometries: number; textures: number; programs: number; cacheModelos: number }
+}
+
+export interface CreateViewOptions {
+  /** Renderer já existente (troca de cidade em página reaproveita o mesmo WebGL). */
+  renderer?: THREE.WebGLRenderer
+  /** Estado de ação do herói compartilhado entre cidades (ui/acoes-heroi.ts guarda a referência). */
+  acaoHeroi?: View['acaoHeroi']
 }
 
 function solidMesh(v: Solid, mat: THREE.Material) {
@@ -568,13 +587,16 @@ export function createView(
   map: MapData,
   city: CityContent,
   orderProps: readonly OrderSceneProp[] = [],
+  opts: CreateViewOptions = {},
 ): View {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
+  // rastreio de carga desta cena: progresso real e nomes dos modelos para a evicção na troca (#595)
+  const carga = iniciarRastreio()
+  const renderer = opts.renderer ?? new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   const leve = perfilLeve()
   renderer.shadowMap.enabled = !leve // perfil leve (celular): sem mapa de sombra (gpu.ts)
   // o celular sem memória de vídeo derruba o WebGL: avisa e recarrega uma vez no perfil leve, em vez de tela parada
-  if (typeof canvas.addEventListener === 'function') canvas.addEventListener('webglcontextlost', e => {
+  if (!opts.renderer && typeof canvas.addEventListener === 'function') canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault()
     console.warn('webgl: contexto perdido')
     try {
@@ -894,7 +916,7 @@ export function createView(
   let animarHeroi: Animar | null = null
   let estiloAtual = -1
   const mente = comportamento('heroi', elenco.heroi.perfil)
-  const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
+  const acaoHeroi: View['acaoHeroi'] = opts.acaoHeroi ?? { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
   // Cidade que declara `map.multidao` usa a sua; senão o registro por cidade (Freiburg, Cairo)
@@ -1047,6 +1069,12 @@ export function createView(
   })
 
   const semMultidao = typeof location !== 'undefined' && new URLSearchParams(location.search).get('multidao') === '0'
+  const ouvintes = new Set<(p: SceneLoadProgress) => void>()
+  let ultimo: SceneLoadProgress | null = null
+  let descartada = false
+  const emitir = (p: SceneLoadProgress) => { ultimo = p; for (const cb of ouvintes) cb(p) }
+  const ready = carga.aguardar(emitir)
+  ready.catch(() => {}) // quem trata é a tela de transição; aqui só evita rejeição solta
   const view: View = {
     renderer,
     carregamentosEstacoes: estacoes.carregamentos,
@@ -1281,6 +1309,37 @@ export function createView(
       marker.visible = showMarker
       if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
       amb.render()
+    },
+    ready,
+    onProgress(cb) {
+      ouvintes.add(cb)
+      if (ultimo) cb(ultimo)
+      return () => { ouvintes.delete(cb) }
+    },
+    async prepararPrimeiroQuadro(g) {
+      emitir({ carregados: ultimo?.carregados ?? 0, total: ultimo?.total ?? 0, fracao: 1, etapa: 'primeiro-quadro' })
+      view.resize()
+      view.draw(g, 0)
+      emitir({ carregados: ultimo?.carregados ?? 0, total: ultimo?.total ?? 0, fracao: 1, etapa: 'pronto' })
+    },
+    dispose() {
+      if (descartada) return []
+      descartada = true
+      carga.encerrar()
+      ouvintes.clear()
+      bridge.dispose()
+      if (leve) usarPreparoGpu(null)
+      liberarObjeto(scene)
+      for (const v of [scene.background, scene.environment]) if (v && (v as THREE.Texture).isTexture) (v as THREE.Texture).dispose()
+      ;(amb as { dispose?: () => void }).dispose?.()
+      scene.clear()
+      renderer.renderLists.dispose()
+      if ((globalThis as { __ambiente?: unknown }).__ambiente === amb) delete (globalThis as { __ambiente?: unknown }).__ambiente
+      return [...carga.nomes]
+    },
+    metricasMemoria() {
+      const m = renderer.info.memory
+      return { geometries: m.geometries, textures: m.textures, programs: renderer.info.programs?.length ?? 0, cacheModelos: cacheModelos() }
     },
   }
   view.resize()

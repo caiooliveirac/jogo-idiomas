@@ -16,6 +16,7 @@ import type { Lex, WordLog } from './lexicon.ts'
 export const VOCAB_SCHEMA = 1 as const
 export const DAY_MS = 86_400_000
 
+/** 'estacao': palavra salva da dica da tela de transição (#595); só exposição, nunca evidência. */
 export type VocabSource = 'dialogo' | 'quest' | 'desafio' | 'migracao' | 'estacao'
 export type ReviewOutcome = 'reconheceu-assistido' | 'recuperou' | 'errou'
 
