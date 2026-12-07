@@ -7,6 +7,7 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import type { Box, MapData } from '../core/map.ts'
 import { newGame } from '../core/game.ts'
 import { createView, MULTIDAO_POR_CIDADE } from './scene.ts'
+import { multidaoCairo } from '../content/multidao-cairo.ts'
 
 const loads = vi.hoisted(() => ({ scene: null as THREE.Scene | null, marcos: [] as string[] }))
 vi.mock('three', async importOriginal => {
@@ -115,7 +116,8 @@ it('modelo pintado acoplado pelo name esconde todo o greybox egípcio (instânci
   expect(grupoDe(rua, casa).getObjectByName('casa-cairo')!.visible).toBe(true)
 })
 
-it('multidão por cidade: Freiburg registrada; cidade nova entra numa linha no registro', () => {
+it('multidão por cidade: Freiburg e Cairo registradas; cidade sem multidão fica de fora', () => {
   expect(MULTIDAO_POR_CIDADE.freiburg).toBeTruthy()
-  expect(MULTIDAO_POR_CIDADE.cairo).toBeUndefined()
+  expect(MULTIDAO_POR_CIDADE.cairo).toBe(multidaoCairo)
+  expect(MULTIDAO_POR_CIDADE.kyoto).toBeUndefined()
 })

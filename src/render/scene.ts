@@ -19,6 +19,7 @@ import { cenaMultidao } from './multidao.ts'
 import type { ConteudoMultidao } from '../core/multidao.ts'
 import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
 import { multidaoFreiburg } from '../content/multidao-freiburg.ts'
+import { multidaoCairo } from '../content/multidao-cairo.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
@@ -115,7 +116,7 @@ function waterTexture() {
 }
 
 /** Multidão sem fala por cidade (`city.id` → conteúdo); cidade nova registra a sua numa linha e reusa cenaMultidao. */
-export const MULTIDAO_POR_CIDADE: Partial<Record<string, ConteudoMultidao>> = { freiburg: multidaoFreiburg }
+export const MULTIDAO_POR_CIDADE: Partial<Record<string, ConteudoMultidao>> = { freiburg: multidaoFreiburg, cairo: multidaoCairo }
 
 /** Esconde todo o desenho simples (greybox) de um prédio quando o modelo pintado (.glb) chega pelo `name`:
  * malhas, instâncias (muxarabi, platibanda) e subgrupos (minarete). Os objetos continuam na cena (picking/oclusão). */
