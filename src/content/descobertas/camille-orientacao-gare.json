@@ -39,7 +39,7 @@
       "id": "cathedrale",
       "title": "Cathédrale",
       "subtitle": "Tout droit, côté nord",
-      "at": { "x": 0, "z": 1.5 },
+      "at": { "x": 0, "z": -26 },
       "featureLabel": "catedral gótica de arenito rosado em frente ao norte",
       "arrivalLabel": "Confirmar chegada na Cathédrale",
       "artwork": {
@@ -122,7 +122,7 @@
       "id": "maison-kammerzell",
       "title": "Maison Kammerzell",
       "subtitle": "À droite, façade à colombages",
-      "at": { "x": -12, "z": 7.5 },
+      "at": { "x": 10, "z": -21 },
       "featureLabel": "casa histórica de enxaimel e madeira esculpida à direita",
       "arrivalLabel": "Confirmar chegada na Maison Kammerzell",
       "artwork": {
