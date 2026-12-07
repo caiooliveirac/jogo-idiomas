@@ -1,3 +1,4 @@
+import { isRtlLang, rtlAttr } from './direcao-texto.ts'
 // Painel da conversa livre: a fala livre é a interação principal. Cada fala do morador vem em três camadas
 // (original, romanização, português) que o jogador oculta à vontade; sugestões só sob "me ajuda a responder".
 // O aparelho só manda o turno; quem responde e guarda a memória é o servidor (conta). Sem rede, o modo local
@@ -39,7 +40,7 @@ export interface DepsConversaLivre {
 const novoTurno = () => `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
 export function renderFala(f: Fala, c: Camadas, lang: string): string {
-  return `<span class="cl-orig" lang="${esc(lang)}"${c.orig ? '' : ' hidden'}>${esc(f.orig)}</span>`
+  return `<span class="cl-orig" lang="${esc(lang)}"${rtlAttr(lang)}${c.orig ? '' : ' hidden'}>${esc(f.orig)}</span>`
     + `<span class="cl-rom"${c.rom ? '' : ' hidden'}>${esc(f.rom)}</span>`
     + `<span class="cl-pt"${c.pt ? '' : ' hidden'}>${esc(f.pt)}</span>`
 }
@@ -106,7 +107,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     el.innerHTML = `<header><b>${esc(ficha.nome)}</b>
         <div class="cl-camadas" role="group" aria-label="mostrar">
           <button type="button" data-cam="orig" aria-pressed="${camadas.orig}">あ original</button>
-          <button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa romaji</button>
+          <button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa ${isRtlLang(ficha.lang) ? 'romanização' : 'romaji'}</button>
           <button type="button" data-cam="pt" aria-pressed="${camadas.pt}">PT tradução</button>
         </div>
         <button type="button" class="cl-caderno-btn" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">📒</button>
@@ -114,7 +115,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
-      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="Escreva em ${ficha.lang === 'ja' ? 'japonês, romaji' : 'no idioma, romanização'} ou português…" lang="${esc(ficha.lang)}">
+      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="Escreva em ${ficha.lang === 'ja' ? 'japonês, romaji' : isRtlLang(ficha.lang) ? 'árabe, romanização' : 'no idioma, romanização'} ou português…" lang="${esc(ficha.lang)}"${rtlAttr(ficha.lang)}>
         <button type="submit" aria-label="enviar">➤</button></form>
       <p class="cl-status" role="status"></p>`
     document.body.append(el)
