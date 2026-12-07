@@ -946,7 +946,8 @@ describe('integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge d
     const directAdds = [...sceneSrc.matchAll(/\bscene\.add\(([^)]+)\)/g)].map(m => m[1].trim())
     expect(directAdds.sort()).toEqual(['a.root', 'player', 'ring', 'streetRoot'])
     expect(sceneSrc).toContain('moradorParado(')
-    expect(sceneSrc).toContain('ronda(')
+    // a rotina viva vem do núcleo (npcRotina → rotinaRonda), não mais de ronda() direto na cena
+    expect(sceneSrc).toContain('npcRotina(')
     expect(sceneSrc.indexOf('if (entry)')).toBeGreaterThan(0)
     expect(sceneSrc.indexOf('if (!n.def.work) { moradorParado(n, dt); continue }')).toBeGreaterThan(sceneSrc.indexOf('if (entry)'))
     // Coerência do lookup de papel por n.id em rua e interior (PR #123)

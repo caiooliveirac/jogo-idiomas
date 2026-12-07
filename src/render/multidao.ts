@@ -108,7 +108,24 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
   let vivos: Vivo[] = []
   /** fase de entrada pelo relógio do mundo: entrar na mesma hora em instantes diferentes dá posições diferentes */
   let baseFase = 0
+  /** geração do elenco: a hora trocou → o carregamento anterior não entra mais (sem fantasma na cena) */
+  let geracao = 0
   const pombos = bandoDePombos(scene, conteudo.pontos.filter(p => p.serve.pombos).map(p => p.at))
+
+  /** Remove da cena e descarta os materiais de um figurante que não vai mais aparecer (GPU do celular). */
+  function descartar(v: Vivo) {
+    if (v.ator) {
+      scene.remove(v.ator.root)
+      for (const m of v.mats) m.dispose()
+    }
+    if (v.bike) {
+      scene.remove(v.bike.b.grupo)
+      v.bike.b.grupo.traverse(x => {
+        const m = x as THREE.Mesh
+        if (m.isMesh) for (const mt of Array.isArray(m.material) ? m.material : [m.material]) mt.dispose()
+      })
+    }
+  }
 
   async function montar(f: Figurante): Promise<Vivo> {
     const ap = f.aparencia
@@ -142,28 +159,21 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
 
   function trocarHora(ms: number) {
     baseFase = (ms % 3_600_000) / 1000
-    for (const v of vivos) {
-      if (v.ator) {
-        scene.remove(v.ator.root)
-        // materiais clonados pela tintura não podem vazar na GPU do celular a cada troca de hora
-        for (const m of v.mats) m.dispose()
-      }
-      if (v.bike) {
-        scene.remove(v.bike.b.grupo)
-        v.bike.b.grupo.traverse(x => {
-          const m = x as THREE.Mesh
-          if (m.isMesh) for (const mt of Array.isArray(m.material) ? m.material : [m.material]) mt.dispose()
-        })
-      }
-    }
+    const g = ++geracao
+    // materiais clonados pela tintura não podem vazar na GPU do celular a cada troca de hora
+    for (const v of vivos) descartar(v)
     const fs = multidao(conteudo, mapa, ms)
     vivos = fs.map(f => ({ f, ator: null, animar: null, aceno: -99, desvio: { x: 0, z: 0 }, mente: null, mats: [] }))
     // carrega um por vez para não travar o quadro
     const folga = () => new Promise(ok => setTimeout(ok, 350))
     void fs.reduce((p, f, i) => p.then(async () => {
+      if (g !== geracao) return // a hora trocou: este carregamento não entra mais
       await folga() // entre um e outro, o quadro respira (transferir clipes custa CPU no celular)
+      if (g !== geracao) return
       const v = await montar(f).catch(() => null)
-      if (v && vivos[i]?.f === f) vivos[i] = v
+      if (!v) return
+      if (g === geracao && vivos[i]?.f === f) vivos[i] = v
+      else descartar(v) // chegou depois da troca (corrida no carregamento): remove e descarta, sem fantasma
     }), Promise.resolve())
   }
 

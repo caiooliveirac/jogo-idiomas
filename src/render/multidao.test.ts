@@ -147,6 +147,29 @@ describe('multidão na cena: variedade, fase e orçamento (#592)', () => {
     expect(raizes(scene).length).toBeGreaterThanOrEqual(8) // o elenco novo carregou
   })
 
+  it('troca de hora no meio do carregamento: nenhum figurante órfão fica na cena (sem fantasma nem vazamento)', async () => {
+    const scene = new THREE.Group()
+    const cm = cenaMultidao(scene, mapa, conteudo)
+    cm.update(ms, 0, dt, heroi)
+    // carrega só os primeiros: a hora troca com a fila de carregamento ainda em curso
+    await vi.advanceTimersByTimeAsync(350 * 4)
+    const antigos = raizes(scene)
+    const totalAntigo = multidao(conteudo, mapa, ms).length
+    expect(antigos.length).toBeGreaterThan(0)
+    expect(antigos.length).toBeLessThan(totalAntigo) // ainda faltava carregar quando a hora trocou
+    const matsAntigos = antigos.map(materialDoCorpo)
+    for (const m of matsAntigos) m.dispose = vi.fn()
+    cm.update(ms + 3_600_000, 0, dt, heroi) // troca de hora durante o carregamento
+    for (const m of matsAntigos) expect(m.dispose).toHaveBeenCalledTimes(1)
+    for (const r of antigos) expect(scene.children).not.toContain(r)
+    // deixa as duas filas terminarem: a antiga não pode deixar órfãos (fantasma) na cena
+    await vi.advanceTimersByTimeAsync(350 * (conteudo.teto + 4) * 2)
+    cm.update(ms + 3_600_000, 0, dt, heroi)
+    const novos = multidao(conteudo, mapa, ms + 3_600_000)
+    expect(raizes(scene).length).toBe(novos.length) // só o elenco novo; nenhum órfão da hora anterior
+    for (const r of antigos) expect(scene.children).not.toContain(r)
+  })
+
   it('entradas em instantes diferentes do relógio do mundo dão posições diferentes, sem acelerar a marcha', async () => {
     const a = await carregarCena(ms)
     const b = await carregarCena(ms + 1_500_000) // 10:45, mesma hora, outra fase de entrada
