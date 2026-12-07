@@ -312,7 +312,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.ler-cardapio-fast-food` Ler cardápio de lanchonete e ver o que tem | A1 | irodori-a1 · Lesson 6 · Can-do 1 | JLPT N5 言語知識（文法）・読解 › 読解* | — | kyoto/daiki_menu, kyoto/morador:daiki | sem forma |
 | `ja.can.pedir-em-lanchonete` Fazer pedido em lanchonete (comer aqui ou levar) | A1 | irodori-a1 · Lesson 6 · Can-do 2 | JLPT N5 聴解* | kyoto/daiki_tennai | kyoto/daiki_tennai, kyoto/morador:daiki | ouve e diz |
 | `ja.can.escolher-prato` Dizer o que vai comer quando come com outras pessoas | A1 | irodori-a1 · Lesson 6 · Can-do 3 | JLPT N5 聴解* | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/kenji_kazu | kyoto/daiki_menu, kyoto/morador:daiki | ouve e diz |
-| `ja.can.pedir-comida` Pedir comida em restaurante e pedir prato ou copo | A1 | irodori-a1 · Lesson 6 · Can-do 4 | JLPT N5 聴解* | kyoto/ajuda, kyoto/daiki_sara, kyoto/daiki_tennai +11 | kyoto/daiki_sara, kyoto/morador:tanaka, kyoto/morador:daiki | ouve e diz |
+| `ja.can.pedir-comida` Pedir comida em restaurante e pedir prato ou copo | A1 | irodori-a1 · Lesson 6 · Can-do 4 | JLPT N5 聴解* | kyoto/ajuda, kyoto/daiki_menu, kyoto/daiki_sara +12 | kyoto/daiki_sara, kyoto/morador:tanaka, kyoto/morador:daiki | ouve e diz |
 | `ja.can.ler-letreiros-de-restaurante` Ler letreiros e entender que tipo de restaurante é | A1 | irodori-a1 · Lesson 6 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | — | kyoto/daiki_menu, kyoto/morador:daiki | sem forma |
 | `ja.gram.onegaishimasu-kudasai` N、おねがいします / N、ください: pedir | A1 | irodori-a1 · Lesson 6 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/daiki_menu, kyoto/daiki_sara +21 | kyoto/tanaka_oi, kyoto/daiki_tennai, kyoto/daiki_sara, kyoto/morador:daiki | ouve e diz |
 | `ja.gram.ni-shimasu` N にします: escolher | A1 | irodori-a1 · Lesson 6 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/kenji_kazu | kyoto/daiki_menu, kyoto/morador:daiki | ouve e diz |
@@ -589,7 +589,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.hab.prova-cronometrada` Fazer as três seções do N5 no tempo da prova (20 + 40 + 30 min) | A1 | jlpt-2026-2 · N5 試験科目と時間 | JLPT N5 prova inteira | — | — | sem forma · fora do chat |
 | `ja.lex.こんにちは` olá | A1 | irodori-a1 · Lesson 1 · Can-do 1 | — | kyoto/fumiko_gostos, kyoto/haruto_oi, kyoto/kazuo_casa +4 | — | ouve e diz |
 | `ja.lex.ありがとう` obrigado | A1 | irodori-a1 · Lesson 1 · Can-do 3 | — | kyoto/daiki_sara, kyoto/fumiko_asagohan, kyoto/haruto_oi +8 | — | ouve e diz |
-| `ja.lex.おねがいします` por favor | A1 | irodori-a1 · Lesson 6 · gramática 1 | — | kyoto/ajuda, kyoto/daiki_sara, kyoto/daiki_tennai +10 | — | ouve e diz |
+| `ja.lex.おねがいします` por favor | A1 | irodori-a1 · Lesson 6 · gramática 1 | — | kyoto/ajuda, kyoto/daiki_menu, kyoto/daiki_sara +11 | — | ouve e diz |
 | `ja.lex.どこ` onde | A1 | irodori-a1 · Lesson 4 · gramática 2 | — | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +7 | — | ouve e diz |
 | `ja.lex.あそこ` ali | A1 | irodori-a1 · Lesson 8 · gramática 4 | — | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/haruto_oficina +6 | — | só ouve |
 | `ja.lex.木` madeira, árvore | A1 | irodori-a1 · Lesson 9 · escrita | — | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +3 ≈ | kyoto/haruto_oficina | só ouve |
