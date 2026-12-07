@@ -634,7 +634,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.時` hora, horas | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/aoi_hobby, kyoto/kosei_agenda, kyoto/kosei_neru +9 ≈ | — | ouve e diz |
 | `ja.lex.枚` contador de coisas finas (folhas) | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/lexicon, kyoto/ren_lista ≈ | — | ouve e diz |
 
-## zh · versão zh-2026.12.2 · cidade: xian
+## zh · versão zh-2026.12.3 · cidade: xian
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
@@ -717,7 +717,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.gram.wang-direcao` 往 + direção + verbo (往前走) | A1 | tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/hejie_yaodian, xian/laoma_pago, xian/laozhou_gulou +3 ≈ | xian/xiaoyun_caminho | ouve e diz |
 | `zh.gram.zenme` 怎么 + verbo: como (fazer) | A1 | tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 3 | HSK HSK 1 (3.0) 阅读* | xian/fangli_shouji, xian/hejie_yaodian, xian/xiaoyun_caminho | — | ouve e diz |
 | `zh.can.descrever-onde-mora` Dizer onde mora e como é a casa | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/sujing_kuaidi | xian/sujing_kuaidi, xian/morador:sujing | ouve e diz |
-| `zh.can.localizar-coisas` Dizer onde fica algo em relação a outra coisa | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/fangli_shouji, xian/hejie_yaodian, xian/laobai_dabao +6 ≈ | xian/yangayi_piying, xian/morador:yangayi | ouve e diz |
+| `zh.can.localizar-coisas` Dizer onde fica algo em relação a outra coisa | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/laobai_dabao, xian/yangayi_piying | xian/yangayi_piying, xian/morador:yangayi | ouve e diz |
 | `zh.gram.localizadores` Localizadores: 上、下、里、旁边、对面 | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/hejie_yaodian, xian/laobai_dabao, xian/lexicon +2 | xian/yangayi_piying, xian/morador:yangayi | ouve e diz |
 | `zh.can.explicar-sintomas` Dizer o que sente ao médico ou na farmácia | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/hejie_yaodian | xian/hejie_yaodian, xian/morador:hejie | ouve e diz |
 | `zh.can.comprar-remedio` Pedir remédio e entender como tomar | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/hejie_yaodian | xian/hejie_yaodian, xian/morador:hejie | só ouve |

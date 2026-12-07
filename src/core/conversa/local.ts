@@ -57,7 +57,8 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // ("Ich bin Brasilianer", "Ich bin Lehrerin"); a lista evita rejeitar nomes reais terminados em -er/-e (Peter, Walter, Jennifer).
   const nomeBin = latino ? e.entrada.match(/\b[Ii]ch bin ([A-ZÄÖÜ][\p{L}]+)/u)?.[1] : undefined
   // #461: "wo jiao Caio" (pinyin, com ou sem tom) só em mandarim; "我叫卡伊奥" já casa abaixo.
-  const nomeZh = lang === 'zh' ? e.entrada.match(/\bw[oǒóòō] ?ji[aàáǎā]o\s+([^\s、。.,!?，！？]+)/i)?.[1] : undefined
+  // #469: também com número de tom ("wo3 jiao4 Caio"): tira o dígito da sílaba antes de casar, como o resto do motor.
+  const nomeZh = lang === 'zh' ? e.entrada.replace(/([a-zü])[1-5]/gi, '$1').match(/\bw[oǒóòō] ?ji[aàáǎā]o\s+([^\s、。.,!?，！？]+)/i)?.[1] : undefined
   const nome = nomeZh ?? e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي|ich hei(?:ß|ss|s)e|mein name ist|je m'appelle)\s*([^\s、。.,!?]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
     ?? (nomeBin && !NAO_NOME_DE.has(normalizarLatino(nomeBin).trim()) ? nomeBin : undefined)
   if (nome) {

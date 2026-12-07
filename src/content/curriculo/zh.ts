@@ -74,7 +74,9 @@ const vida: Licao[] = [
   ] },
   { secao: 'Lição 8 (Where is your new house)', can: [
     ['descrever-onde-mora', 'fe', 'Dizer onde mora e como é a casa', ['我住在…', '附近'], ['wǒ zhù zài…', 'fùjìn']],
-    ['localizar-coisas', 'fe', 'Dizer onde fica algo em relação a outra coisa', ['…旁边', '…对面', '…里'], ['… pángbiān', '… duìmiàn', '… lǐ'], true],
+    // #469: além dos modelos com … (cujo fragmento 旁边/对面/里 tem 2 caracteres, abaixo do piso de 3 do motor),
+    // formas nativas de 3 caracteres para o jogador evidenciar o localizador em hanzi ("清真寺在旁边").
+    ['localizar-coisas', 'fe', 'Dizer onde fica algo em relação a outra coisa', ['…旁边', '…对面', '…里', '在旁边', '在对面', '在里面'], ['… pángbiān', '… duìmiàn', '… lǐ', 'zài pángbiān', 'zài duìmiàn', 'zài lǐmiàn'], true],
   ], gram: [
     ['localizadores', 'Localizadores: 上、下、里、旁边、对面', ['上', '下', '里', '旁边', '对面'], ['shàng', 'xià', 'lǐ', 'pángbiān', 'duìmiàn']],
   ] },
@@ -126,12 +128,12 @@ const lexXian: [string, string[], string, number, string][] = [
   ['皮影', ['píyǐng', 'pí yǐng'], 'teatro de sombras (figura de couro)', 9, 'conversa livre · loja de 皮影 da Yáng Āyí'],
   ['牛皮', ['niúpí', 'niú pí'], 'couro de boi', 10, 'conversa livre · loja de 皮影 da Yáng Āyí'],
   ['刻刀', ['kèdāo', 'kè dāo'], 'faca de entalhe', 11, 'conversa livre · loja de 皮影 da Yáng Āyí'],
-  ['清真寺', ['qīngzhēnsì', 'qīngzhēn sì'], 'mesquita', 12, 'conversa livre · loja de 皮影 da Yáng Āyí'],
+  ['清真寺', ['qīngzhēnsì', 'qīng zhēn sì'], 'mesquita', 12, 'conversa livre · loja de 皮影 da Yáng Āyí'],
 ]
 
 export const curriculoZh: CurriculoIdioma = {
   lang: 'zh',
-  versao: 'zh-2026.12.2',
+  versao: 'zh-2026.12.3',
   cidade: 'xian',
   fontes: [
     { id: 'gf0025-2021', obra: '国际中文教育中文水平等级标准 (Chinese Proficiency Grading Standards for International Chinese Language Education)', edicao: 'GF0025-2021, em vigor desde 01/07/2021', editora: '教育部 / 国家语言文字工作委员会', ano: 2021, url: 'https://www.bjnews.com.cn/detail/161717372515395.html', papel: 'programa oficial: 三等九级; nível 1 = 269 sílabas, 300 hanzi, 500 palavras, 48 pontos de gramática, 100 hanzi de escrita à mão' },

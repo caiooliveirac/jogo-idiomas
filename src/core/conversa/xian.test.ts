@@ -16,7 +16,7 @@ import { newGame } from '../game.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
-import { acharItens, aplicarMemoria, memoriaVazia } from './motor.ts'
+import { acharItens, aplicarMemoria, memoriaVazia, registroVazio, unidadeAtual } from './motor.ts'
 import { REGRAS_VERSAO, sistemaEstavel } from './prompt.ts'
 import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
@@ -311,5 +311,110 @@ describe("Xi'an: turno completo (motor + memória + evidência)", () => {
   it('gatilho: os 4 moradores de Xi\'an são de nó único e a conversa livre substitui a cena', () => {
     const g = newGame(xian, xianMapa, 'A1', { now: 1000 }, rpg)
     for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(true)
+  })
+})
+
+// #469 (revisão adversarial): o percurso tinha alvos de gramática que o motor não casa em hanzi
+// (叫, 不, 多少, 什么, 旁边 são partículas curtas, abaixo do piso de evidência). zh-a1-02 e zh-a1-05
+// nunca concluíam; 04/06/07 só em pinyin. Correção: gramática fica em `can` (ensino), alvos só com
+// itens casáveis em hanzi E pinyin; localizar-coisas ganhou formas nativas de 3 caracteres.
+describe("Xi'an: percurso avançável em hanzi e pinyin (#469)", () => {
+  const FRASE: Record<string, [string, string]> = {
+    'zh.can.apresentar-se': ['我叫卡伊奥，我是巴西人', 'wo jiao Caio wo shi Baxi ren'],
+    'zh.lex.鼓楼': ['鼓楼在哪儿', 'gulou zai nar'],
+    'zh.can.pagar-com-celular': ['可以扫码吗', 'keyi saoma ma'],
+    'zh.lex.手机': ['我的手机', 'wo de shouji'],
+    'zh.lex.二维码': ['二维码', 'erweima'],
+    'zh.can.perguntar-preco': ['肉夹馍多少钱', 'roujiamo duoshao qian'],
+    'zh.lex.肉夹馍': ['肉夹馍', 'roujiamo'],
+    'zh.lex.凉皮': ['凉皮', 'liangpi'],
+    'zh.can.dizer-restricao-alimentar': ['不要辣的', 'bu yao la de'],
+    'zh.can.pedir-a-conta': ['打包', 'dabao'],
+    'zh.lex.辣子': ['辣子', 'lazi'],
+    'zh.can.falar-do-trabalho': ['我是医生', 'wo shi yisheng'],
+    'zh.can.falar-de-gostos': ['我喜欢皮影', 'wo xihuan piying'],
+    'zh.lex.皮影': ['皮影', 'piying'],
+    'zh.can.localizar-coisas': ['清真寺在旁边', 'qingzhensi zai pangbian'],
+    'zh.lex.清真寺': ['清真寺', 'qingzhensi'],
+    'zh.lex.牛皮': ['牛皮', 'niupi'],
+  }
+  const alimenta = (reg: ReturnType<typeof registroVazio>, frases: string[], npc: string) => {
+    for (const f of frases) for (const id of acharItens('zh', ITENS, f))
+      reg.evidencias.push({ item: id, nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1, onde: 'conversa:x', npc, modo: 'autonoma', trecho: f, conversa: '' })
+  }
+  it('todo alvo das unidades novas casa em hanzi E em pinyin (nenhum alvo incasável que trave o percurso)', () => {
+    for (const u of UNIDADES_ZH.slice(1)) for (const a of u.alvos) {
+      const fr = FRASE[a]
+      expect(fr, `frase realista para ${a}`).toBeTruthy()
+      expect(acharItens('zh', ITENS, fr[0]), `${a} hanzi(${fr[0]})`).toContain(a)
+      expect(acharItens('zh', ITENS, fr[1]), `${a} pinyin(${fr[1]})`).toContain(a)
+    }
+  })
+  it('gramática curta fica em can (ensino), nunca em alvos (evidência); partículas curtas não casam sozinhas', () => {
+    for (const u of UNIDADES_ZH.slice(1)) expect(u.alvos.filter(a => a.includes('.gram.')), `${u.id} alvos`).toEqual([])
+    expect(UNIDADES_ZH.find(u => u.id === 'zh-a1-02')!.can).toContain('zh.gram.jiao-nome')
+    expect(UNIDADES_ZH.find(u => u.id === 'zh-a1-05')!.can).toContain('zh.gram.bu-negacao')
+    expect(UNIDADES_ZH.find(u => u.id === 'zh-a1-07')!.can).toContain('zh.gram.localizadores')
+    // o piso do motor exclui partículas curtas: por isso não podem ser alvo de evidência
+    expect(acharItens('zh', ITENS, '我叫卡伊奥')).not.toContain('zh.gram.jiao-nome')
+    expect(acharItens('zh', ITENS, '不要辣的')).not.toContain('zh.gram.bu-negacao')
+  })
+  it('unidadeAtual começa em zh-a1-01 e avança até o fim com frases hanzi realistas (não trava)', () => {
+    const reg = registroVazio()
+    const HANZI: Record<string, string[]> = {
+      'zh-a1-01': ['你好', '来一个泡馍'],
+      'zh-a1-02': ['我叫卡伊奥，我是巴西人', '鼓楼在哪儿'],
+      'zh-a1-03': ['可以扫码吗', '我的手机', '二维码'],
+      'zh-a1-04': ['肉夹馍多少钱', '凉皮'],
+      'zh-a1-05': ['不要辣的', '打包', '辣子'],
+      'zh-a1-06': ['我是医生', '我喜欢皮影', '皮影'],
+      'zh-a1-07': ['清真寺在旁边', '牛皮', '清真寺'],
+    }
+    expect(unidadeAtual(PERCURSO_ZH, reg, 'A1')?.id).toBe('zh-a1-01')
+    for (const u of UNIDADES_ZH) {
+      expect(unidadeAtual(PERCURSO_ZH, reg, 'A1')?.id, `foco antes de ${u.id}`).toBe(u.id)
+      alimenta(reg, HANZI[u.id], u.npc)
+    }
+    expect(unidadeAtual(PERCURSO_ZH, reg, 'A1')).toBeNull()
+  })
+  it('unidadeAtual avança também com pinyin realista sem tom (não trava)', () => {
+    const reg = registroVazio()
+    const PINYIN: Record<string, string[]> = {
+      'zh-a1-01': ['ni hao', 'lai yige paomo'],
+      'zh-a1-02': ['wo jiao Caio wo shi Baxi ren', 'gulou zai nar'],
+      'zh-a1-03': ['keyi saoma ma', 'wo de shouji', 'erweima'],
+      'zh-a1-04': ['roujiamo duoshao qian', 'liangpi'],
+      'zh-a1-05': ['bu yao la de', 'dabao', 'lazi'],
+      'zh-a1-06': ['wo shi yisheng', 'wo xihuan piying', 'piying'],
+      'zh-a1-07': ['qingzhensi zai pangbian', 'niupi', 'qingzhensi'],
+    }
+    for (const u of UNIDADES_ZH) {
+      expect(unidadeAtual(PERCURSO_ZH, reg, 'A1')?.id, `foco antes de ${u.id}`).toBe(u.id)
+      alimenta(reg, PINYIN[u.id], u.npc)
+    }
+    expect(unidadeAtual(PERCURSO_ZH, reg, 'A1')).toBeNull()
+  })
+  it('localizar-coisas casa em hanzi (在旁边/在对面/在里面) e em pinyin', () => {
+    for (const t of ['清真寺在旁边', '大的在对面', '省心楼在里面', 'qingzhensi zai pangbian', 'da de zai duimian', 'shengxinlou zai limian'])
+      expect(acharItens('zh', ITENS, t), t).toContain('zh.can.localizar-coisas')
+  })
+})
+
+describe("Xi'an: pinyin e nome (#469)", () => {
+  it('清真寺 romanização separa as 3 sílabas (qīng zhēn sì), não o híbrido qīngzhēn sì', () => {
+    const it = curriculoDe('zh')!.itens.find(i => i.id === 'zh.lex.清真寺')!
+    expect(it.romanizacao).toEqual(['qīngzhēnsì', 'qīng zhēn sì'])
+    expect(it.romanizacao![1].trim().split(/\s+/)).toHaveLength(3)
+  })
+  it('Lǎo Bái: 嗯 de concordância com 4º tom (Ǹg.), não 2º tom de dúvida (Ńg.)', () => {
+    expect(F.laobai.local.outro[0].orig).toBe('嗯。')
+    expect(F.laobai.local.outro[0].rom).toBe('Ǹg.')
+  })
+  it('nome em pinyin com número de tom (wo3 jiao4 Caio), sem tom, com marca e em hanzi', () => {
+    for (const id of Object.keys(F)) for (const t of ['wo3 jiao4 Caio', 'wo jiao Caio', 'Wǒ jiào Caio', '我叫Caio']) {
+      const r = local(id, t)
+      expect(r.sentido, `${id}: ${t}`).toBe('disse o nome')
+      expect(r.lembrar[0].texto, `${id}: ${t}`).toMatch(/o jogador se chama Caio$/)
+    }
   })
 })
