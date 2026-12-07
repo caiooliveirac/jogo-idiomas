@@ -75,14 +75,14 @@ describe('painel do herói', () => {
     for (const a of atalhos.filter(x => !/^[1-9]$/.test(x.tecla))) expect(html).toContain(a.acao.replace(/&/g, '&amp;'))
   })
 
-  it('página: o caderno é um livro de 5 guias com ícone e um rodapé de ações, todos tocáveis', () => {
+  it('página: o caderno é um livro de guias (uma por aba, com ícone) e um rodapé de ações, todos tocáveis', () => {
     const html = readFileSync('index.html', 'utf8')
     for (const id of ['quadro', 'relogio', 'chamados', 'menu', 'mapaGrande', 'atalhos', 'mapaMini', 'missaoBtn', 'fichaBtn', 'encomendasBtn', 'som', 'nivel', 'objetivo', 'nivelHeroi']) {
       expect(html.match(new RegExp(`id="${id}"`, 'g')), id).toHaveLength(1)
     }
     const guias = html.slice(html.indexOf('id="menuGuias"'), html.indexOf('id="cadernoPagina"'))
     expect([...guias.matchAll(/data-aba="(\w+)"/g)].map(m => m[1])).toEqual(ABAS.map(a => a.id))
-    expect(guias.match(/<svg/g)).toHaveLength(5)
+    expect(guias.match(/<svg/g)).toHaveLength(ABAS.length)
     for (const a of ABAS) expect(guias).toContain(`<kbd>${a.tecla.toUpperCase()}</kbd>`)
     const rodape = html.slice(html.indexOf('id="menuAtalhos"'))
     for (const id of ['mapaBtn', 'missaoBtn', 'encomendasBtn', 'atalhosBtn', 'som']) expect(rodape).toContain(`id="${id}" class="alvo-toque"`)

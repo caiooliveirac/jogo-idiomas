@@ -196,3 +196,15 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
   .dialogo-fechar::after { content: 'Esc'; position: absolute; top: 42px; right: -2px; font: 600 9px system-ui; color: #7a6a5a; }
 }
 @media (max-width: 560px) { #dialogo { max-height: 52vh; } }
+
+/* 🧭 Trilha de lições (ui/trilha.ts) */
+.trilha h3 small { font-weight: normal; opacity: .7; }
+.trilha-lista { list-style: none; padding: 0; margin: .4rem 0; }
+.trilha-licao { border-left: 3px solid #d9c7a7; padding: .15rem .5rem; margin: .25rem 0; }
+.trilha-licao.firme { border-color: #5c8a4a; } .trilha-licao.em-curso { border-color: #c9952e; }
+.trilha-licao.proxima { background: rgba(201, 149, 46, .08); }
+.trilha-licao summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.trilha-licao em { font-style: normal; font-size: .75rem; background: #c9952e; color: #fff; border-radius: .6rem; padding: 0 .4rem; }
+.trilha-barra { flex: 1 0 100%; height: 4px; background: #eadfcb; border-radius: 2px; overflow: hidden; }
+.trilha-barra i { display: block; height: 100%; background: #5c8a4a; }
+.trilha-licao p { margin: .2rem 0; font-size: .85rem; }

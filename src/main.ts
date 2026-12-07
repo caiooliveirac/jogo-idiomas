@@ -38,6 +38,8 @@ import './ui/painel.css'
 import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
 import { curriculoDe } from './content/curriculo/index.ts'
+import { renderTrilhaHtml } from './ui/trilha.ts'
+import { niveisPorItem } from './core/conversa/motor.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
 import { aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
@@ -663,6 +665,10 @@ const painel = createPainel({
     ped: () => ({ activePriorities: saved.interesses }),
     onChange: () => { if (ref.current) saveHero(ref.current) },
     abrirMissao: cid => showForecast(cid),
+  },
+  trilha: g => {
+    const reg = conversa?.partida().registro
+    return renderTrilhaHtml(curriculoDe(g.city.lang), reg ? niveisPorItem(reg, g.city.lang) : {}, g.city)
   },
 })
 addEventListener('blur', () => keys.clear())
