@@ -1,5 +1,5 @@
 // Gerado por `npm run novo` e completado para a issue #473: 8º fio de Strasbourg (`fournee`), a fornada
-// compartilhada da Alsácia. Mathis (vous) → Madame Roux (vous, « après le pain ») → Mathis (vous, partilha do midi).
+// compartilhada da Alsácia. Mathis (vous) → Madame Roux (vous, « avant le pain »; fato corrigido na revisão #488) → Mathis (vous, partilha do midi).
 // Cobre paridade A1/A2/B1, percurso completo, erro que reformula sem fechar, info, sayFree com produção própria sem
 // escuta falsa, provenance do item, caderno, ecos e rev:, persistência (save completo e no meio do fio),
 // caminhabilidade real, convivência/prioridade com os 7 fios antigos, norte curricular e a meta 8/8.
@@ -121,10 +121,10 @@ describe('norte curricular dos 3 nós novos (régua de palavra inteira de missio
 function percurso(g: Game) {
   chegar(g, MATHIS.at)
   expect(g.state.node).toBe('mathis_fournee')
-  errada(g) // quer comer a tarte crua agora; o Mathis reformula com « au four … après le pain »
-  expect(falas(g)).toMatch(/après le pain/i)
-  info(g) // o fato real: as famílias sem forno levavam a tarte ao forno do padeiro
-  expect(falas(g)).toMatch(/familles/)
+  errada(g) // quer comer a tarte crua agora; o Mathis reformula com « au four … avant le pain »
+  expect(falas(g)).toMatch(/avant le pain/i)
+  info(g) // o fato real: na fazenda, a tarte testava o forno a lenha antes do pão
+  expect(falas(g)).toMatch(/ferme/)
   certa(g)
   expect(g.state.node).toBeNull()
   expect(g.state.flags).toContain('fournee:mathis')
@@ -134,8 +134,8 @@ function percurso(g: Game) {
 
   chegar(g, ROUX.at)
   expect(g.state.node).toBe('roux_fournee')
-  errada(g) // « avant le pain »: a Roux reformula com « après le pain »
-  expect(falas(g)).toMatch(/après le pain/i)
+  errada(g) // « après le pain »: a Roux reformula com « avant le pain »
+  expect(falas(g)).toMatch(/avant le pain/i)
   info(g) // preço da fornada: nada, vizinhos partilham
   expect(falas(g)).toMatch(/Rien/)
   certa(g)
