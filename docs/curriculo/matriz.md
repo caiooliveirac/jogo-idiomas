@@ -1069,10 +1069,10 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `fr.lex.pain` pão | A1 | jogo-strasbourg · conversa livre · balcão da Madame Roux | — | strasbourg/bastien_ecole, strasbourg/henri_colis, strasbourg/henri_dia +21 | — | ouve e diz |
 | `fr.lex.café` café | A1 | jogo-strasbourg · conversa livre · balcão da Madame Roux | — | strasbourg/henri_dia, strasbourg/henri_oi, strasbourg/lucie_repas +3 | — | ouve e diz |
 | `fr.lex.four` forno | A1 | jogo-strasbourg · conversa livre · balcão da Madame Roux | — | strasbourg/bastien_dia, strasbourg/lexicon, strasbourg/lucie_dia +11 | — | ouve e diz |
-| `fr.lex.tarte-flambée` tarte flambée (massa fina com creme e cebola, da Alsácia) | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/henri_c2, strasbourg/henri_metier +14 | — | ouve e diz |
+| `fr.lex.tarte-flambée` tarte flambée (massa fina com creme e cebola, da Alsácia) | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/henri_c2, strasbourg/henri_metier +15 | — | ouve e diz |
 | `fr.lex.jus-de-pomme` suco de maçã | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/lexicon, strasbourg/lucie_dia +3 | — | ouve e diz |
 | `fr.lex.dîner` jantar | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/lexicon, strasbourg/lucie_dia +3 | — | ouve e diz |
-| `fr.lex.table` mesa | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/henri_dia, strasbourg/henri_sans_aide +12 | — | ouve e diz |
+| `fr.lex.table` mesa | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/henri_dia, strasbourg/henri_sans_aide +13 | — | ouve e diz |
 | `fr.lex.horloge` relógio (de torre) | A1 | jogo-strasbourg · conversa livre · diante da Cathédrale com Bastien | — | strasbourg/bastien_dia, strasbourg/bastien_oi, strasbourg/bastien_touriste +11 | — | ouve e diz |
 | `fr.lex.tram` bonde | A1 | jogo-strasbourg · conversa livre · diante da Cathédrale com Bastien | — | strasbourg/bastien_dia, strasbourg/bastien_ecole, strasbourg/bastien_frontiere +6 | — | ouve e diz |
 | `fr.lex.cathédrale` catedral | A1 | jogo-strasbourg · conversa livre · diante da Cathédrale com Bastien | — | strasbourg/bastien_dia, strasbourg/bastien_oi, strasbourg/bastien_quartiers +26 | — | ouve e diz |

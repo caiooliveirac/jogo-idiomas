@@ -68,16 +68,20 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const arOque = arz && (palavraAr('ايه', 'ايش') || dizAr('eh da', 'eh de', 'ey da', 'eih da', 'eh di', 'da eh', 'di eh'))
   // #555: francês de Strasbourg, isolado a `fr` (não toca de/ja/zh/arz). "Pardon"/"Comment" só viram "não entendi"
   // quando curtos ou interrogativos — nunca sequestram "Pardon, je voudrais un croissant" nem "Comment dit-on…".
-  const frNaoEntendi = fr && (diz('Je ne comprends pas', 'Je comprends pas', 'Encore une fois', 'Plus lentement', 'Répétez', 'Répète')
-    || ((diz('Pardon') || (diz('Comment') && !diz('Comment dit-on', 'Comment on dit', 'Comment allez'))) && (t.trim().split(' ').filter(Boolean).length <= 2 || crua.includes('?'))))
+  // #563: só curtos ("Pardon ?", "Comment ?", "Comment ça ?"): "Comment vous appelez-vous ?", "Comment ça va ?" e
+  // "Pardon, où est la gare ?" são perguntas de verdade, não pedido de repetição.
+  const frNaoEntendi = fr && (diz('Je ne comprends pas', 'Je comprends pas', 'Encore une fois', 'Plus lentement', 'Répétez', 'Répète', 'Répéter')
+    || ((diz('Pardon') || (diz('Comment') && !diz('Comment dit-on', 'Comment on dit', 'Comment allez'))) && t.trim().split(' ').filter(Boolean).length <= 2))
   const frOque = fr && diz("Qu'est-ce que c'est", "C'est quoi", 'Comment on dit', 'Comment dit-on')
-  const frTchau = fr && diz('Au revoir', 'À bientôt', 'Bonne journée', 'Bonne soirée', 'À demain', 'À plus tard', 'Adieu')
+  const frTchau = fr && diz('Au revoir', 'À bientôt', 'Bonne journée', 'Bonne soirée', 'Bonne nuit', 'À demain', 'À plus tard', 'À tout à l’heure', 'Adieu')
+  // #563: "Un croissant, merci" / "Je voudrais un pain, merci" é pedido com cortesia: a venda passa na frente do "merci".
+  const frPedido = fr && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
   const frOi = fr && diz('Bonsoir', 'Coucou')
 
   if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if (tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) {
+  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
@@ -103,7 +107,8 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
         : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
-          : lang === 'fr' ? { orig: `C’est ${o.orig}.`, rom: '', pt: `É ${o.pt}.` }
+          // #563: plural concorda ("Ce sont les apôtres." / "São os apóstolos."), nunca "C’est les …".
+          : lang === 'fr' ? (/^les\s/i.test(o.orig) ? { orig: `Ce sont ${o.orig}.`, rom: '', pt: `São ${o.pt}.` } : { orig: `C’est ${o.orig}.`, rom: '', pt: `É ${o.pt}.` })
           : latino ? { orig: `${o.orig}.`, rom: '', pt: `É ${o.pt}.` }
             // #517: demonstrativo concorda com o gênero: feminino (terminado em ة) leva دي/Di, masculino ده/Da.
             : { orig: `${o.orig.endsWith('ة') ? 'دي' : 'ده'} ${o.orig}.`, rom: `${o.orig.endsWith('ة') ? 'Di' : 'Da'} ${o.rom}.`, pt: `Isto é ${o.pt}.` }
@@ -218,7 +223,9 @@ function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: 
   const ptPede = /por favor|quero|me (?:vê|ve|dá|da)/.test(crua)
   const pede = fr
     ? (contemPalavras(t, "s'il vous plaît") || contemPalavras(t, "s'il te plaît")
-      || ['je voudrais', 'je veux', 'je prends', 'je vais prendre', 'donnez-moi', 'vous avez'].some(x => contemPalavras(t, x)) || ptPede)
+      || ['je voudrais', 'je veux', 'je prends', 'je vais prendre', 'donnez-moi', 'vous avez'].some(x => contemPalavras(t, x)) || ptPede
+      // #563: "Un croissant, merci" / "Deux pains, merci": quantidade + item + merci é pedido ("Merci pour le pain" não é).
+      || (/^ (?:un|une|deux|trois|quatre|des|du) /.test(t) && contemPalavras(t, 'merci')))
     : (contemPalavras(t, 'bitte') || ['möchte', 'hätte gern', 'nehme', 'kaufen', 'ich will', 'gibt es', 'haben Sie', 'hast du'].some(x => contemPalavras(t, x)) || ptPede)
   if (!pede) return null
   // Formas do item lex exigido ("Äpfel" casa também "Aepfel": o plural com trema não é nome + sufixo).
@@ -246,7 +253,11 @@ function umDoItemFr(f: Ficha, o: NonNullable<Ficha['oferece']>[number]): string 
 const NAO_NOME_FR = new Set(('professeur professeure maitre maitresse boulanger boulangere patissier patissiere cuisinier cuisiniere serveur serveuse vendeur vendeuse medecin docteur avocat avocate ingenieur etudiant etudiante eleve elevee '
   + 'bresilien bresilienne francais francaise allemand allemande anglais anglaise americain americaine italien italienne espagnol espagnole suisse belge canadien canadienne japonais japonaise chinois chinoise '
   + 'fatigue fatiguee malade content contente triste heureux heureuse fache fachee seul seule perdu perdue nouveau nouvelle petit petite grand grande vieux vieille jeune '
-  + 'ici la bas maintenant pret prete desole desolee').split(' ').map(w => normalizarLatino(w).trim()))
+  + 'ici la bas maintenant pret prete desole desolee '
+  // #563: "Je suis Portugais", "Je suis En retard", "Je suis Ravi": nacionalidade, palavra-função ou estado, não nome.
+  + 'portugais portugaise mexicain mexicaine argentin argentine russe africain africaine europeen europeenne alsacien alsacienne '
+  + 'en au aux a de du des un une le les chez dans avec sur sous tres pas bien ravi ravie enchante enchantee occupe occupee '
+  + 'touriste voyageur voyageuse ami amie client cliente voisin voisine celibataire').split(' ').map(w => normalizarLatino(w).trim()))
 
 /** Formas (singular, plural) do item `<lang>.lex.*` que a oferta exige. */
 function formasLex(o: NonNullable<Ficha['oferece']>[number], itens: readonly ItemCurriculo[]): string[] {

@@ -78,9 +78,10 @@ const DICAS: Record<string, Partial<Dicas>> = {
     perderEx: 'Ich verstehe nicht',
   },
   // #555: francês de Strasbourg. Sem isto o prompt de fr herdava o japonês (だんごを ください, wakarimasen).
+  // #563: o exemplo de correção não pode tratar acento omitido como erro (naoErros diz o contrário): corrige gênero.
   fr: {
     troca: '"troque a coisa pedida: un croissant, s’il vous plaît → un pain, s’il vous plaît"',
-    intencao: '(ex.: "combien... le jus?" logo depois de falar do suco da Lucie = "quanto custa o suco?", não uma pergunta solta)',
+    intencao: '(ex.: "combien... le jus?" logo depois de falar do suco de maçã = "quanto custa o suco?", não uma pergunta solta)',
     regraEx: '(ex.: "depois de je voudrais vem o artigo certo: un croissant, une tarte flambée; un café é masculino, une pomme é feminina")',
     naoErros: 'acento digitado sem o sinal ("cafe" = "café", "a bientot" = "à bientôt"); œ digitado oe ("soeur" = "sœur"); pontuação; usar vous ou tu (a escolha é dele, salvo grosseria clara)',
     cena: 'em francês simples ou português',
@@ -145,8 +146,8 @@ Jogador: "lembra meu nome?"
   fr: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
 Jogador: "je voudrais un croissant"
 → analise: pede um croissant; frase certa, é francês. fala: *montre la vitrine* Un croissant ? Voilà, tout frais ! · correcao: [] · ensino: un croissant — "un = um (masculino); troque: un pain, un café."
-Jogador: "combien ca coute"
-→ analise: pergunta o preço; erro: ça leva cedilha e coûte leva circunflexo. fala: Ça fait un euro vingt. · correcao: {disse: "combien ca coute", natural: Combien ça coûte ?, porque: "ça leva cedilha e coûte leva circunflexo; sem o sinal a palavra muda (ca = cá)."} · ensino: Ça fait combien ? — "ça fait = dá (a conta); troque: Ça fait un euro vingt."
+Jogador: "je voudrais un tarte flambee"
+→ analise: pede uma tarte flambée; erro: tarte é feminino (une); "flambee" sem acento não é erro. fala: Une tarte flambée ? Avec plaisir ! Elle sort du four dans deux minutes. · correcao: {disse: "je voudrais un tarte flambee", natural: Je voudrais une tarte flambée., porque: "tarte é feminino (la tarte): o artigo indefinido é une; un é para o masculino (un pain, un café)."} · ensino: Ça fait combien ? — "ça fait = dá (a conta); troque: Ça fait neuf euros."
 Jogador: "como eu digo que estou com fome?"
 → analise: pedido de lição; é português, não erro. fala: Dites : « J’ai faim ». Allez, dites-le ! · correcao: [] · ensino: J’ai faim — "avoir faim = ter fome; j’ai = eu tenho. Troque: j’ai soif (sede)."
 Jogador: "lembra meu nome?"
