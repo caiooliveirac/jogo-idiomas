@@ -2,7 +2,7 @@
 // Entrada: a partida da conta + o pedido do aparelho. Saída: resposta do morador, evidências, venda validada.
 // O modelo só escreve; quem decide memória, evidência, venda e idempotência é este arquivo (sem DOM, sem rede).
 import type { ItemCurriculo } from '../curriculo.ts'
-import { conferirAcertos, errosParaRever, juntarErros, registrarErros } from './erros.ts'
+import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
 import { normalizar } from './escrita.ts'
 import { fracaoNativa, parecePortuguesBr } from './escrita.ts'
 import { respostaLocal, sugestoesDosItens } from './local.ts'
@@ -112,10 +112,13 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const contexto = montarContexto(p, f, ped, deps)
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
-  const { r, m: metricas } = doModelo ?? {
+  const { r: r0, m: metricas } = doModelo ?? {
     r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? 'こんにちは' : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
+
+  // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
+  const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
   if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada)
@@ -125,7 +128,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: r.fala,
   })
   // Erros: acerto do que antes errou (sozinho) e correções novas deste turno.
-  const corrigidoAgora = abrir ? [] : r.correcao.map(c => normalizar(f.lang, c.natural.orig))
+  const corrigidoAgora = r.correcao.map(c => normalizar(f.lang, c.natural.orig))
   const acertou = abrir ? [] : conferirAcertos(p.registro, entrada, { lang: f.lang, t: deps.agora, assistida: evidencias.some(e => e.iniciativa === 'jogador' && e.modo === 'assistida'), corrigidoAgora })
   const novos = abrir ? [] : registrarErros(p.registro, r.correcao, { lang: f.lang, npc: f.id, t: deps.agora, itens: deps.itens })
   const venda = abrir ? null : validarAcao(f, r, acharItens(f.lang, deps.itens, entrada), ped.dinheiro)

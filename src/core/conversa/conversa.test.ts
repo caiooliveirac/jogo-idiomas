@@ -263,6 +263,22 @@ describe('erros viram revisão (estilo Duolingo)', () => {
     expect(p.registro.erros![0]).toMatchObject({ acertos: 1, intervalo: 1 })
     expect(p.registro.erros![0].proxima).toBe(t0 + 2 * 3_600_000 + INTERVALOS[1] * 86_400_000)
   })
+  it('acerto em romaji conta (ohayou = ohayō) e correção de frase já certa é descartada', async () => {
+    const p = partidaVazia()
+    let r = resp({ correcao: [{ disse: 'Burajiru kara kimasu', natural: { orig: 'ブラジルから来ました。', rom: 'Burajiru kara kimashita.', pt: 'Vim do Brasil.' }, porque: 'já veio: passado', tipo: 'gramatica' }] })
+    const modelo: Modelo = async () => ({ r: structuredClone(r), m: { modelo: 'x', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+    const t0 = 1_800_000_000_000, dia = 86_400_000
+    await processarTurno(p, ped('t-er100001', ''), deps(modelo, t0))
+    await processarTurno(p, ped('t-er100002', 'Burajiru kara kimasu'), deps(modelo, t0 + 1000))
+    expect(p.registro.erros).toHaveLength(1)
+    // dia 2: ele diz certo em romaji e o modelo "corrige" mesmo assim (já estava certa): não vira erro, vira acerto
+    r = resp({ correcao: [{ disse: 'Burajiru kara kimashita.', natural: { orig: 'ブラジルから来ました。', rom: 'Burajiru kara kimashita.', pt: 'Vim do Brasil.' }, porque: 'já estava certa', tipo: 'gramatica' }] })
+    const b = await processarTurno(p, ped('t-er100003', 'Burajiru kara kimashita. watashi wa isha desu'), deps(modelo, t0 + dia))
+    expect(b.resposta.correcao).toHaveLength(0)
+    expect(b.erros.novos).toHaveLength(0)
+    expect(b.erros.acertou).toHaveLength(1)
+    expect(p.registro.erros![0]).toMatchObject({ vezes: 1, acertos: 1, intervalo: 1 })
+  })
   it('lerResposta aceita a correção e descarta a malformada', () => {
     const r = lerResposta(JSON.stringify({ fala: [{ orig: 'はい', rom: 'hai', pt: 'sim' }], correcao: [{ disse: 'x', natural: { orig: 'y', rom: 'y', pt: 'y' }, porque: 'p', tipo: 'gramatica' }, { disse: 'z' }] }))!
     expect(r.correcao).toHaveLength(1)

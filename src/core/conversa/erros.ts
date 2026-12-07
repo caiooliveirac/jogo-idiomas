@@ -11,6 +11,25 @@ const DIA = 86_400_000
 export const INTERVALOS = [1 / 24, 1, 3, 7, 21, 60]
 const TETO = 300
 
+/** Romaji comparável: sem acento, minúsculo, só letras, vogal longa encurtada (ohayou = ohayō = ohayo). */
+export function romComparavel(t: string): string {
+  return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim()
+    .replace(/ou/g, 'o').replace(/uu/g, 'u').replace(/oo/g, 'o').replace(/aa/g, 'a').replace(/ii/g, 'i')
+}
+
+/** O jogador já disse a forma natural (na escrita nativa ou em romaji)? */
+function contem(lang: string, dito: string, natural: { orig: string; rom?: string }): boolean {
+  const n = normalizar(lang, natural.orig)
+  if (n && normalizar(lang, dito).includes(n)) return true
+  const r = romComparavel(natural.rom ?? '')
+  return r.length >= 3 && ` ${romComparavel(dito)} `.includes(` ${r} `)
+}
+
+/** Correções que valem: tira as que só repetem o que ele disse certo. */
+export function correcoesValidas(lang: string, cs: readonly Correcao[], entrada: string): Correcao[] {
+  return cs.filter(c => normalizar(lang, c.natural.orig) && !contem(lang, c.disse, c.natural) && !contem(lang, entrada, c.natural))
+}
+
 export const errosDe = (reg: RegistroAprendizado): ErroRegistrado[] => (reg.erros ??= [])
 
 /** Guarda as correções do turno. Mesma forma natural = mesmo erro (vezes++ e intervalo zera). */
@@ -19,7 +38,7 @@ export function registrarErros(reg: RegistroAprendizado, cs: readonly Correcao[]
   const out: ErroRegistrado[] = []
   for (const c of cs) {
     const chave = normalizar(o.lang, c.natural.orig)
-    if (!chave || normalizar(o.lang, c.disse) === chave) continue // "correção" igual ao que ele disse não é erro
+    if (!chave || contem(o.lang, c.disse, c.natural)) continue // "correção" igual ao que ele disse não é erro
     let e = lista.find(x => x.lang === o.lang && x.chave === chave)
     if (e) {
       e.vezes++; e.intervalo = 0; e.proxima = o.t + INTERVALOS[0] * DIA; e.t = o.t; e.npc = o.npc
@@ -46,7 +65,7 @@ export function conferirAcertos(reg: RegistroAprendizado, entrada: string, o: { 
   for (const e of errosDe(reg)) {
     if (e.lang !== o.lang || o.corrigidoAgora.includes(e.chave)) continue
     if (o.t - e.t < 10 * 60_000) continue
-    if (!t.includes(e.chave)) continue
+    if (!t.includes(e.chave) && !contem(o.lang, entrada, e.natural)) continue
     e.acertos++
     e.intervalo = Math.min(INTERVALOS.length - 1, e.intervalo + 1)
     e.proxima = o.t + INTERVALOS[e.intervalo] * DIA

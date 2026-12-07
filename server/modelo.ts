@@ -52,8 +52,9 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       const resp = await client.messages.create({
         model: cfg.modelo,
         max_tokens: cfg.maxTokens,
+        // Thinking explícito também no modo texto: o Qwen raciocina por padrão e gastava o max_tokens pensando.
+        thinking: cfg.raciocinio ? { type: 'adaptive' as const } : { type: 'disabled' as const },
         ...(cfg.formato === 'texto' ? {} : {
-          thinking: cfg.raciocinio ? { type: 'adaptive' as const } : { type: 'disabled' as const },
           output_config: { effort: 'low' as const, format: { type: 'json_schema' as const, schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
         }),
         system: [{ type: 'text', text: sistemaEstavel(c.ficha), cache_control: { type: 'ephemeral' } }],

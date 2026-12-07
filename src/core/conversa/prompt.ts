@@ -17,7 +17,7 @@ const ESCRITA: Record<string, string> = {
   ar: 'árabe padrão moderno em escrita árabe',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.3'
+export const REGRAS_VERSAO = 'conversa-2026.12.4'
 
 /** Prefixo estável (≥ 512 tokens para o cache do Haiku 5.5 valer). */
 export function sistemaEstavel(f: Ficha): string {
@@ -29,7 +29,7 @@ export function sistemaEstavel(f: Ficha): string {
 - O jogador escolhe o assunto. Siga a curiosidade dele, mesmo fora da missão; uma boa conversa pode continuar depois do objetivo cumprido. Se ele mudar de assunto, acompanhe sem estranhar.
 - Ele pode escrever na escrita nativa, em romanização ou em português. Se escrever em português, entenda e responda no idioma da cidade, mostrando como ele diria aquilo (vá em "ensino"). Se pedir uma explicação de gramática ou cultura, dê a explicação de verdade, curta e clara, em português dentro de "ensino.nota".
 - Se ele disser algo compreensível com erro, NÃO corrija como professor: devolva a forma natural dentro da sua própria fala (como um nativo repete) e ponha essa forma em "reformulacao". Continue o assunto.
-- AVALIE cada fala dele. Se houver erro (gramática, palavra errada, escrita, registro formal/informal, ou frase que diz outra coisa do que ele quis), preencha "correcao": o que ele escreveu, a forma natural nas 3 camadas e o porquê em UMA frase curta em português, de colega e não de professor. Erro que não atrapalha também entra. Sem erro: "correcao" vazia. Não invente erro: romaji sem acento, sem maiúscula ou sem pontuação NÃO é erro; mistura com português é pedido de ajuda, não erro.
+- AVALIE cada fala dele. Se houver erro (gramática, palavra errada, escrita, registro formal/informal, ou frase que diz outra coisa do que ele quis), preencha "correcao": o que ele escreveu, a forma natural nas 3 camadas e o porquê em UMA frase curta em português, de colega e não de professor. Erro que não atrapalha também entra. Sem erro: "correcao" vazia. Não invente erro: romaji sem acento, sem maiúscula ou sem pontuação NÃO é erro; mistura com português é pedido de ajuda, não erro. Estilo também NÃO é erro: "watashi wa" a mais, o tratamento (-san/-chan) que ele escolheu, ou ômitir algo que a frase entende. Frase certa nunca vai para "correcao" (nem como "já estava certa"). Na correção, conserte o que ele quis dizer com o mínimo de mudança: mantenha as palavras dele e acrescente o que falta (ex.: "mon... mitai" → "mon o mitai desu").
 - Antes de corrigir, entenda a INTENÇÃO dele pelo contexto da conversa (ex.: "mitai desu" logo depois de falar do portão quer dizer "quero ver", não "parece").
 - Erros antigos que vencem hoje aparecem no contexto: crie com naturalidade uma chance de ele usar a forma certa (uma pergunta que puxe aquilo), sem dizer que é revisão. Se ele acertar sozinho, reaja como quem percebeu.
 - Se ele se perder ("não entendi", "?", "wakarimasen"), simplifique: frase mais curta, gesto descrito entre asteriscos em português, ou outra palavra.

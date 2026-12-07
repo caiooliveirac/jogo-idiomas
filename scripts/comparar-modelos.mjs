@@ -106,7 +106,7 @@ lin('falsos erros em falas certas', R => roteiro.map((p, i) => !p.erro && p.t ? 
 lin('ensinos (📘)', R => ok(R).reduce((s, t) => s + t.r.resposta.ensino.length, 0))
 lin('lembranças guardadas', R => ok(R).reduce((s, t) => s + t.r.resposta.lembrar.length, 0))
 lin('lembranças usadas no dia 2', R => ok(R).filter((t, i) => roteiro[i]?.dia === 2).reduce((s, t) => s + t.r.resposta.mencionadas.length, 0))
-lin('erros na revisão espaçada', R => (R.cad.erros ?? []).length)
+lin('erros na revisão espaçada', R => (R.cad.caderno?.erros ?? R.cad.erros ?? []).length)
 lin('acertos de erro antigo no dia 2', R => ok(R).reduce((s, t) => s + t.r.erros.acertou.length, 0))
 const soma = (R, k) => api(R).reduce((s, t) => s + t.r.metricas[k], 0)
 lin('latência média', R => api(R).length ? `${Math.round(soma(R, 'latenciaMs') / api(R).length)} ms` : '-')
@@ -119,7 +119,7 @@ out('')
 out('## O que ficou no caderno (erros que voltam até ele acertar)\n')
 for (const a of alvos) {
   out(`**${a.nome}**`)
-  const es = res[a.nome].cad.erros ?? []
+  const es = res[a.nome].cad.caderno?.erros ?? res[a.nome].cad.erros ?? []
   if (!es.length) out('- (nenhum)')
   for (const e of es) out(`- ${e.natural} (${e.pt}) · disse “${e.disse.join('”, “')}” · ${e.porque} · ×${e.vezes} · acertos ${e.acertos} · volta ${new Date(e.proxima).toISOString().slice(0, 16)}`)
   out('')
