@@ -7,6 +7,8 @@ import type { Choice, CityContent, Dialog, FlagCond, Level, Line, MotifCue } fro
 import { DESAFIO_ROUX, DESAFIO_THEO_BIS } from './desafios.ts'
 import { DEDICACE, ECOS_THEO } from './strasbourg-dedicace.ts'
 import { APRENDIZ, ECOS_APRENDIZ, FIOS_APRENDIZ, VOLTAM } from './strasbourg-aprendiz.ts'
+import { ECOS_PONTS, ENTRADA_THEO_PONTS, FIO_PONTS, PONTS, SPOT_PONTS } from './strasbourg-ponts.ts'
+import { ECOS_GRAVURE, FIO_GRAVURE, GRAVURE, SPOT_GRAVURE, VOLTAM_GRAVURE } from './strasbourg-gravure.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -739,6 +741,17 @@ const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
   theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_THEO[n], ECOS_APRENDIZ[n].theo, ...VOLTAM.theo] },
 })
 
+/**
+ * Fios novos de Estrasburgo (issue #377): as missões `ponts` e `gravure` e quem passa a lembrar delas.
+ * Recebe o diálogo já montado (com o Henri) e só acrescenta linhas no fim dos nós antigos.
+ */
+const comFiosNovos = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...PONTS[n], ...GRAVURE[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_PONTS[n].roux, ECOS_GRAVURE[n].roux, ...VOLTAM_GRAVURE.roux] },
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ECOS_PONTS[n].theo, ECOS_GRAVURE[n].theo, ...VOLTAM_GRAVURE.theo] },
+  henri_c2: { ...d.henri_c2, lines: [...d.henri_c2.lines, ECOS_PONTS[n].henri] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -756,10 +769,16 @@ export const strasbourg: CityContent = {
       { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:conte'], done: 'theo:roux:apres', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
+      // Fios `ponts` e `gravure` (strasbourg-ponts.ts, strasbourg-gravure.ts): só abrem com a placa lida.
+      { node: 'roux_ponts', if: 'ponts:placa', done: 'ponts:roux', antes: true },
+      { node: 'roux_baguette', if: 'gravure:placa', done: 'gravure:baguette', antes: true },
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
-  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true }, { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
+  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true }, 
+    // strasbourg-gravure.ts: com a baguete da Roux, a gravura passa na frente do recado e do ofício (fio paralelo)
+    { node: 'henri_gravure', if: 'gravure:baguette', done: 'gravure:henri' },
+    { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
     // strasbourg-aprendiz.ts: depois do recado, o Henri propõe o ofício ("agora não" deixa a proposta de pé)
     { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
   { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
@@ -775,6 +794,7 @@ export const strasbourg: CityContent = {
       entries: [
         { node: 'theo_mot', if: ['theo:roux:mot', '!theo:roux:mot-lu'] },
         { node: 'theo_surprise', if: ['theo:roux:surprise', '!theo:roux:surprise-vue'] },
+        ENTRADA_THEO_PONTS,
         { node: 'theo_pos_bis', if: 'theo:bis-concluido' },
         { node: 'theo_bis_retorno', if: ['theo:estilo-valsa', 'theo:ouviu'] },
         { node: 'theo_bis_retorno', if: ['theo:estilo-alegre', 'theo:ouviu'] },
@@ -783,9 +803,11 @@ export const strasbourg: CityContent = {
         { node: 'theo_estreia' },
       ],
     },
+    SPOT_PONTS,
+    SPOT_GRAVURE,
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris' },
-  memoria: ['henri:', 'joris:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', plaque: 'Plaque' },
+  memoria: ['gravure:', 'ponts:', 'henri:', 'joris:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -794,8 +816,10 @@ export const strasbourg: CityContent = {
       { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
       { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
     ] },
+    FIO_PONTS,
+    FIO_GRAVURE,
   ],
-  dialog: { A1: comOpcoesExtras({ ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras({ ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras({ ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 }, 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 }), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -836,6 +860,9 @@ export const strasbourg: CityContent = {
     { de: 'apprendre', pt: 'aprender', re: '\\bappren(?:dre|ez|ds|d)\\b' },
     { de: 'le charpentier', pt: 'o carpinteiro', re: '\\bcharpentier\\b' },
     { de: 'le bouquiniste', pt: 'o livreiro de livros antigos', re: '\\bbouquiniste\\b' },
+    { de: 'la flèche', pt: 'a flecha (torre pontuda)', re: '\\bflèches?(?![a-zà-ÿ])' },
+    { de: 'la baguette', pt: 'a baguete', re: '\\bbaguettes?\\b' },
+    { de: 'bien cuit', pt: 'bem assado', re: '\\bbien cuite?s?\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
 }
