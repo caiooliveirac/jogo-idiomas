@@ -2,30 +2,27 @@
 > check
 > tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
 
-[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
-  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
-Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
 
  RUN  v5.1.2 /work/repo
 
 não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
 
- Test Files  129 passed (129)
-      Tests  1734 passed (1734)
-   Start at  09:07:48
-   Duration  174.59s (tests 85%, import 14%, transform 1%)
+ Test Files  162 passed (162)
+      Tests  2819 passed (2819)
+   Start at  13:52:31
+   Duration  259.71s (tests 86%, import 14%)
 
-    Isolate  129 workers spawned · ~131ms startup each (spawn + environment, per file)
-             at least ~16.71s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  162 workers spawned · ~124ms startup each (spawn + environment, per file)
+             at least ~19.92s faster with isolate: false — reuses workers across files instead of one per file
 
 OK  CLAUDE.md: 1023 B / 1024 B
-OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/constituicao.md: 5632 B / 6144 B
 OK  docs/direcao.md: 354 B / 3584 B
-OK  docs/pedagogia.md: 4546 B / 4608 B
-OK  docs/vault-patch.md: 3921 B / 4096 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+OK  docs/vault-patch.md: 4037 B / 4096 B
 OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
 OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
-OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
 OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
 OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
 OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
@@ -48,7 +45,7 @@ OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
 OK  .claude/skills/jogo-vocabulario/SKILL.md: 2551 B / 2560 B
 OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
 Vault real ausente: somente patch auditado (não sincronizado).
-OK  patch/00-decisoes.md: 317 B / 2662 B
+OK  patch/00-decisoes.md: 433 B / 2662 B
 OK  patch/inicio.md: 139 B / 2048 B
 OK  patch/01-pendentes.md: 854 B / 3072 B
 OK  patch/specs/pedagogia.md: 854 B / 1638 B
@@ -61,13 +58,13 @@ matriz do currículo em dia
 Encomendas validadas: 2 · variantes: 4
 Descobertas validadas: 2 · variantes: 6
 OK  CLAUDE.md: 1023 B / 1024 B
-OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/constituicao.md: 5632 B / 6144 B
 OK  docs/direcao.md: 354 B / 3584 B
-OK  docs/pedagogia.md: 4546 B / 4608 B
-OK  docs/vault-patch.md: 3921 B / 4096 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+OK  docs/vault-patch.md: 4037 B / 4096 B
 OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
 OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
-OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
 OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
 OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
 OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
@@ -90,7 +87,7 @@ OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
 OK  .claude/skills/jogo-vocabulario/SKILL.md: 2551 B / 2560 B
 OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
 Vault real ausente: somente patch auditado (não sincronizado).
-OK  patch/00-decisoes.md: 317 B / 2662 B
+OK  patch/00-decisoes.md: 433 B / 2662 B
 OK  patch/inicio.md: 139 B / 2048 B
 OK  patch/01-pendentes.md: 854 B / 3072 B
 OK  patch/specs/pedagogia.md: 854 B / 1638 B
@@ -101,15 +98,15 @@ OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
 peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
 
 === VALIDAÇÃO DE ENTREGA: PASS ===
-Cidades validadas: 5 · Quests: 1 · Desafios: 5
-  [PASS] freiburg (de) — densidade: 17 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 10 locais nomeados / 10 placas (meta 6–8) · áudio: 1/2086 MP3 (0%), 100498 chars pendentes
-  [PASS] strasbourg (fr) — densidade: 4 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 5 placas (meta 6–8) · áudio: 0/658 MP3 (0%), 39865 chars pendentes
-  [PASS] kyoto (ja) — densidade: 16 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 4 placas (meta 6–8) · áudio: 0/963 MP3 (0%), 17062 chars pendentes
-  [PASS] cairo (arz) — densidade: 2 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 9 placas (meta 6–8) · áudio: 0/43 MP3 (0%), 1402 chars pendentes
-  [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 9 locais nomeados / 23 placas (meta 6–8) · áudio: 0/276 MP3 (0%), 4749 chars pendentes
-Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/2091 marcados com bytes · total mundo: 1/4026 MP3, 163576 chars pendentes
-Custos / fronteira: 0 referências a APIs pagas em src/ (316 arquivos)
-Constituição: 47 links relativos verificados (0 quebrados)
+Cidades validadas: 5 · Quests: 13 · Desafios: 14
+  [PASS] freiburg (de) — densidade: 22 NPCs úteis (meta 12–16), 1 figurantes (meta 2–3), 17 locais nomeados / 14 placas (meta 6–8) · áudio: 1/2337 MP3 (0%), 116111 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 12 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 8 locais nomeados / 6 placas (meta 6–8) · áudio: 0/1984 MP3 (0%), 123181 chars pendentes
+  [PASS] kyoto (ja) — densidade: 18 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 9 locais nomeados / 4 placas (meta 6–8) · áudio: 0/1090 MP3 (0%), 18760 chars pendentes
+  [PASS] cairo (arz) — densidade: 6 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 13 locais nomeados / 9 placas (meta 6–8) · áudio: 0/181 MP3 (0%), 6264 chars pendentes
+  [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/427 MP3 (0%), 7135 chars pendentes
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/6024 marcados com bytes · total mundo: 1/6019 MP3, 271451 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (375 arquivos)
+Constituição: 42 links relativos verificados (0 quebrados)
 
 Checklist de prova no jogo (regras não automatizáveis estaticamente):
   [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
