@@ -129,7 +129,7 @@ a diretriz foi atualizada no patch do repo para reconciliar no Mac, **substituin
 ## 6. Validação completa e telemetria mobile
 
 Comandos (logs em `docs/evidencias/issue-611/`):
-- `npm run check` → **verde**: 189 arquivos, **3237 testes**, `VALIDAÇÃO DE ENTREGA: PASS`, peso/currículo/escala OK (`check.log`; baseline pré-correção em `check-baseline.log`).
+- `npm run check` → **verde**: 190 arquivos, **3239 testes**, `VALIDAÇÃO DE ENTREGA: PASS`, peso/currículo/escala OK (`check-final.log`; baseline pré-correção em `check-baseline.log`).
 - `npm run build` → **verde** (`build.log`).
 - `npm run peso` → **verde** (vault-patch 4094/4096; mundo-cidade 2549/2560; agenda 2518/2560).
 - `npm run escala` → **verde** (passo 1,45 m/s, apoio/deslizamento dentro das faixas).
