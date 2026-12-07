@@ -12,6 +12,10 @@ import { mergeVocab, normalizeVocabStore, type VocabStore } from '../core/vocab.
 import { esc } from './vocab.ts'
 import { caderno } from '../core/conversa/caderno.ts'
 import { ehLatino } from '../core/conversa/escrita.ts'
+import type { NpcAnswer, SuggestedQuestion } from '../core/conhecimento.ts'
+import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
+import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
+import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
 
 const CHAVE_PARTIDA = 'jogo-idiomas:conversa'
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
@@ -36,6 +40,41 @@ export interface DepsConversaLivre {
   aoVocabDaConta(v: VocabStore): void
   armazenamento?: Pick<Storage, 'getItem' | 'setItem'>
   fetch?: typeof fetch
+  /** reconhecimento de voz do navegador (padrão) ou fábrica de teste; `null` desliga o 🎤 */
+  fabricaVoz?: FabricaReconhecedor | null
+  /** para o áudio do jogo antes de abrir o microfone */
+  pararAudio?(): void
+  /**
+   * Base canônica da cidade (#612): quando devolve algo, a conversa ganha o bloco retrátil
+   * "💬 Perguntar sobre a cidade" com perguntas canônicas, limites e encaminhamentos do morador.
+   */
+  conhecimento?(npc: string): ConsultaCidade | null
+}
+
+/** Ligação da conversa livre com o motor determinístico de conhecimento (sem rede, sem modelo). */
+export interface ConsultaCidade {
+  /** perfil exibido (nome, jeito, ofício, limites) */
+  perfil: Pick<NpcAskView, 'npcName' | 'npcTone' | 'npcProfession' | 'npcLimits'>
+  sugestoes(): readonly SuggestedQuestion[]
+  perguntar(q: string): NpcAnswer
+  irPara?(alvo: NavigateTarget): void
+  abrirGuia?(q: string): void
+  destacar?(h: GuideHighlight, opts: GuideHighlightOpts): void
+}
+
+/** Formulário da conversa livre: campo, 🎤 (idioma da cidade ou PT) e enviar. Função pura. */
+export function renderClFormHtml(lang: string, voz: { suportado: boolean; idioma: IdiomaVoz } = { suportado: true, idioma: 'alvo' }): string {
+  return `<form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
+        ${renderVozHtml({ prefixo: 'cl', lang, idioma: voz.idioma, suportado: voz.suportado })}
+        <button type="submit" class="alvo-toque" aria-label="enviar">➤</button></form>`
+}
+
+/** Bloco retrátil "💬 Perguntar sobre a cidade" (mesma UI do diálogo clássico). Função pura. */
+export function renderPerguntarCidadeHtml(view: NpcAskView, aberto = false): string {
+  return `<details class="cl-perguntar"${aberto ? ' open' : ''}>
+        <summary class="alvo-toque">💬 Perguntar sobre a cidade</summary>
+        <div class="cl-perguntar-corpo">${renderNpcAskHtml(view)}</div>
+      </details>`
 }
 
 const novoTurno = () => `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
@@ -106,6 +145,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
   let el: HTMLElement | null = null
   let aberta = false
+  const fabricaVoz = d.fabricaVoz === undefined ? fabricaDoNavegador() : d.fabricaVoz
+  const vozEstado: { idioma: IdiomaVoz } = { idioma: 'alvo' }
+  const vozCidade: { idioma: IdiomaVoz } = { idioma: 'alvo' }
 
   function montar(ficha: Ficha) {
     el?.remove()
@@ -125,9 +167,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
-      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(ficha.lang)}" lang="${esc(ficha.lang)}"${rtlAttr(ficha.lang)}>
-        <button type="submit" aria-label="enviar">➤</button></form>
-      <p class="cl-status" role="status"></p>`
+      ${renderClFormHtml(ficha.lang, { suportado: Boolean(fabricaVoz), idioma: vozEstado.idioma })}
+      <p class="cl-status" role="status"></p>
+      <div class="cl-cidade" hidden></div>`
     document.body.append(el)
     return el
   }
@@ -215,6 +257,67 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       status.textContent = '…'
       try { mostrar(await turno(pedido(t))) } finally { ocupado = false; input.focus() }
     })
+    // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
+    const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
+    let vozCidadeCtrl: EntradaVoz | null = null
+    const vozFala = ligarVozEm(formEl, 'cl', {
+      fabrica: fabricaVoz,
+      lang: () => ficha.lang,
+      estado: vozEstado,
+      pararAudio: () => { vozCidadeCtrl?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+      aoTexto: texto => { input.value = texto; formEl.requestSubmit() },
+      aoEstado: ouvindo => { if (ouvindo) status.textContent = '🎤 ouvindo…'; else if (status.textContent === '🎤 ouvindo…') status.textContent = '' },
+      aoErro: msg => { status.textContent = msg },
+    })
+
+    // 💬 Perguntar sobre a cidade: base canônica (perguntas, limites, encaminhamentos), sem modelo nem rede
+    const consulta = d.conhecimento?.(npc) ?? null
+    const cidadeEl = raiz.querySelector('.cl-cidade') as HTMLElement
+    let ultimaResposta: NpcAnswer | null = null
+    const desenharCidade = (aberto: boolean) => {
+      vozCidadeCtrl?.parar()
+      vozCidadeCtrl = null
+      if (!consulta) return
+      cidadeEl.innerHTML = renderPerguntarCidadeHtml({
+        npcId: ficha.id, lang: ficha.lang, level: d.nivel(), ...consulta.perfil,
+        query: ultimaResposta?.query ?? '', suggestions: consulta.sugestoes(), answer: ultimaResposta,
+        voz: { suportado: Boolean(fabricaVoz), idioma: vozCidade.idioma },
+      }, aberto)
+      cidadeEl.hidden = false
+      const perguntar = (q: string) => { if (!q.trim()) return; ultimaResposta = consulta.perguntar(q.trim()); desenharCidade(true) }
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-suggest]').forEach(b => b.onclick = () => perguntar(b.dataset.npcSuggest ?? ''))
+      const f = cidadeEl.querySelector<HTMLFormElement>('form[data-npc-ask-form]')
+      if (f) f.onsubmit = e => { e.preventDefault(); perguntar(f.querySelector<HTMLInputElement>('input[name="query"]')?.value ?? '') }
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc], [data-npc-goto-place], [data-npc-goto-city]').forEach(b => b.onclick = () => {
+        fechar()
+        consulta.irPara?.({ npcId: b.dataset.npcGotoNpc, place: b.dataset.npcGotoPlace, city: b.dataset.npcGotoCity })
+      })
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-open-guide]').forEach(b => b.onclick = () => {
+        const q = b.dataset.npcOpenGuide ?? ''
+        fechar()
+        consulta.abrirGuia?.(q)
+      })
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-highlight]').forEach(b => b.onclick = () => {
+        const hl = highlightOf(ultimaResposta)
+        if (hl) { fechar(); consulta.destacar?.(hl, { abrirMapa: hl.kind === 'mapa', andar: false }) }
+      })
+      if (f) {
+        const st2 = cidadeEl.querySelector<HTMLElement>('.npc-ask-voz-status')
+        vozCidadeCtrl = ligarVozEm(f, 'npc-ask', {
+          fabrica: fabricaVoz, lang: () => ficha.lang, estado: vozCidade,
+          pararAudio: () => { vozFala?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+          aoTexto: perguntar,
+          aoEstado: ouvindo => {
+            if (!st2) return
+            if (ouvindo) st2.textContent = '🎤 Ouvindo…'
+            else if (st2.textContent === '🎤 Ouvindo…') st2.textContent = ''
+          },
+          aoErro: msg => { if (st2) st2.textContent = msg },
+        })
+      }
+    }
+    desenharCidade(false)
+
     const cadEl = raiz.querySelector('.cl-caderno') as HTMLElement
     raiz.querySelector<HTMLButtonElement>('.cl-caderno-btn')!.onclick = () => {
       if (!cadEl.hidden) { cadEl.hidden = true; return }
@@ -231,7 +334,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         msg.textContent = v && await vincular(v) ? 'Pronto: este aparelho agora é a mesma conta.' : 'Código inválido ou vencido.'
       })
     }
-    const fechar = () => { aberta = false; speechSynthesis?.cancel?.(); el?.remove(); el = null; d.aoFechar() }
+    function fechar() {
+      if (!aberta) return
+      aberta = false
+      vozFala?.parar()
+      vozCidadeCtrl?.parar()
+      vozCidadeCtrl = null
+      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+      el?.remove(); el = null; d.aoFechar()
+    }
     raiz.querySelector<HTMLButtonElement>('.cl-fechar')!.onclick = fechar
     raiz.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); fechar() } })
 

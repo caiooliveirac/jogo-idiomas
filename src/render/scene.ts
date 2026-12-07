@@ -193,6 +193,15 @@ export interface View {
   moradores(): { id: string; pos: Vec }[]
   /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
   acaoHeroi: { estado: EstadoAcao; quadro: { altura: number; avanco: number; progresso: number }; campainhaEm: number }
+  /** destaque do Guia (#612): ponto no chão marcado por anel azul/ouro pulsante (null apaga) */
+  destaqueGuia: Vec | null
+}
+
+/** Onde desenhar o destaque do Guia: o do main (`view.destaqueGuia`) ou o do núcleo (`state.guideHighlight.at`). */
+export function pontoDestaqueGuia(state: unknown, doMain: Vec | null): Vec | null {
+  if (doMain) return doMain
+  const at = (state as { guideHighlight?: { at?: Vec } | null } | null)?.guideHighlight?.at
+  return at && Number.isFinite(at.x) && Number.isFinite(at.z) ? at : null
 }
 
 function solidMesh(v: Solid, mat: THREE.Material) {
@@ -1247,6 +1256,18 @@ export function createView(
   const carried = boat('#ffffff', '#c8372d'); carried.visible = false; streetRoot.add(carried)
   const marker = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 4), new THREE.MeshBasicMaterial({ color: '#ffcc33' }))
   marker.rotation.x = Math.PI; streetRoot.add(marker)
+  // destaque do Guia: geometrias criadas uma vez; por quadro só posição/escala/opacidade
+  const destaqueMatAzul = new THREE.MeshBasicMaterial({ color: '#2f6fd6', transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide })
+  const destaqueMatOuro = new THREE.MeshBasicMaterial({ color: '#f0be28', transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide })
+  const destaque = new THREE.Group()
+  const destaqueAnel = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.2, 40), destaqueMatAzul)
+  const destaqueAnelOuro = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.7, 40), destaqueMatOuro)
+  for (const a of [destaqueAnel, destaqueAnelOuro]) { a.rotation.x = -Math.PI / 2; a.position.y = 0.06; destaque.add(a) }
+  const destaqueFeixe = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 6, 8, 1, true), new THREE.MeshBasicMaterial({ color: '#2f6fd6', transparent: true, opacity: 0.35, depthWrite: false }))
+  destaqueFeixe.position.y = 3
+  destaque.add(destaqueFeixe)
+  destaque.visible = false
+  streetRoot.add(destaque)
 
   const bridge = createSpaceBridge({
     scene,
@@ -1368,6 +1389,7 @@ export function createView(
 
   const semMultidao = typeof location !== 'undefined' && new URLSearchParams(location.search).get('multidao') === '0'
   const view: View = {
+    destaqueGuia: null,
     renderer,
     carregamentosEstacoes: estacoes.carregamentos,
     ready,
@@ -1762,6 +1784,16 @@ export function createView(
       const showMarker = !!op && (!onBoat || tune.marker) && s.phase !== 'dialogo' && s.phase !== 'fim'
       marker.visible = showMarker
       if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
+      // destaque do Guia: aparece também em freeExplore (não depende do objetivo nem da seta A1)
+      const dq = pontoDestaqueGuia(s, view.destaqueGuia)
+      destaque.visible = !!dq && s.phase !== 'fim'
+      if (dq && destaque.visible) {
+        const p = 1 + 0.15 * Math.sin(s.t * 5)
+        destaque.position.set(dq.x, 0, dq.z)
+        destaqueAnel.scale.setScalar(p)
+        destaqueAnelOuro.scale.setScalar(2 - p)
+        destaqueMatAzul.opacity = 0.65 + 0.25 * Math.sin(s.t * 5)
+      }
       amb.render()
     },
   }
