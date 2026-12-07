@@ -475,11 +475,16 @@ describe('Revisão #516: regressões dos 3 moradores novos de Strasbourg', () =>
       const g = jogo(n, ['roux', 'theo:bis-concluido'])
       g.state.player = { ...strasbourgMapa.anchors.start }
       const outros: string[] = []
+      let salto = 0
       for (let i = 0; i < 6000 && g.state.node !== m.node; i++) {
         if (g.state.phase === 'dialogo') { outros.push(g.state.node ?? '?'); g.state.phase = 'explorar'; g.state.node = null; g.state.target = null }
         if (!g.state.target) walkTo(g, m.at)
+        const antes = { ...g.state.player }
         step(g, 0.05)
+        salto = Math.max(salto, dist(antes, g.state.player))
       }
+      expect(salto, `${n} ${m.id}: teleporte`).toBeLessThan(0.5)
+      expect(outros, `${n} ${m.id}: cenas no caminho`).toEqual([])
       expect(g.state.node, `${n} ${m.id} (atravessou: ${outros.join(', ')})`).toBe(m.node)
       expect(dist(g.state.player, m.at)).toBeLessThan(4)
     }

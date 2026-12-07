@@ -1,0 +1,117 @@
+A1 odile_pharmacie "J’ai mal à la tête" → certa
+A1 odile_pharmacie "j ai mal a la tete" → certa
+A1 odile_pharmacie "Oui, j’ai mal à la tête" → certa
+A1 odile_pharmacie "Je suis malade" → nada
+A1 odile_pharmacie "Oui, je suis malade, j’ai mal à la tête" → certa
+A1 odile_pharmacie "Je prends ce médicament" → nada
+A1 odile_pharmacie "Oui merci" → nada
+A1 odile_pharmacie "Je vais prendre le médicament" → nada
+A1 odile_pharmacie "J’ai mal à ma tête" → ERRADA
+A1 odile_pharmacie "mal à ma tête" → nada
+A1 odile_pharmacie "J’ai mal à la tête, merci" → certa
+A1 odile_pharmacie "Oui, je prends le médicament, merci beaucoup" → certa
+A1 odile_pharmacie "Merci madame" → nada
+A1 colette_marche "Un kilo de pommes" → certa
+A1 colette_marche "un kilo de pommes s il vous plait" → certa
+A1 colette_marche "Je voudrais un kilo de pommes, merci" → certa
+A1 colette_marche "Je prends un kilo de pommes" → certa
+A1 colette_marche "Un kilo des pommes" → ERRADA
+A1 colette_marche "Je voudrais un kilo des pommes" → ERRADA
+A1 colette_marche "Deux kilos de pommes" → certa
+A1 colette_marche "Une pomme" → nada
+A1 colette_marche "Oui, un kilo" → nada
+A1 colette_marche "Un kilo de pommes, s’il vous plaît, merci" → certa
+A1 colette_marche "C’est quoi le marché de Noël ?" → info
+A1 colette_marche "Un verre d’eau, merci" → nada
+A1 colette_marche "Un café" → nada
+A1 etienne_quai "Je viens de Fribourg" → certa
+A1 etienne_quai "je viens de fribourg" → certa
+A1 etienne_quai "Je suis de Fribourg" → certa
+A1 etienne_quai "Moi, de Fribourg" → nada
+A1 etienne_quai "De Fribourg" → nada
+A1 etienne_quai "Je viens d’Allemagne, de Fribourg" → certa
+A1 etienne_quai "Je viens à Fribourg" → ERRADA
+A1 etienne_quai "Salut, je viens de Fribourg" → certa
+A1 etienne_quai "Je viens de Fribourg, et toi ?" → certa
+A1 etienne_quai "Je viens du Brésil" → ERRADA
+A1 etienne_quai "C’est quoi l’université ?" → info
+A1 etienne_quai "J’arrive de Fribourg" → nada
+A1 etienne_quai "Fribourg" → nada
+A2 odile_pharmacie "J’ai mal à la tête" → certa
+A2 odile_pharmacie "j ai mal a la tete" → certa
+A2 odile_pharmacie "Oui, j’ai mal à la tête" → certa
+A2 odile_pharmacie "Je suis malade" → nada
+A2 odile_pharmacie "Oui, je suis malade, j’ai mal à la tête" → certa
+A2 odile_pharmacie "Je prends ce médicament" → certa
+A2 odile_pharmacie "Oui merci" → nada
+A2 odile_pharmacie "Je vais prendre le médicament" → certa
+A2 odile_pharmacie "J’ai mal à ma tête" → ERRADA
+A2 odile_pharmacie "mal à ma tête" → nada
+A2 odile_pharmacie "J’ai mal à la tête, merci" → certa
+A2 odile_pharmacie "Oui, je prends le médicament, merci beaucoup" → certa
+A2 odile_pharmacie "Merci madame" → nada
+A2 colette_marche "Un kilo de pommes" → certa
+A2 colette_marche "un kilo de pommes s il vous plait" → certa
+A2 colette_marche "Je voudrais un kilo de pommes, merci" → certa
+A2 colette_marche "Je prends un kilo de pommes" → certa
+A2 colette_marche "Un kilo des pommes" → ERRADA
+A2 colette_marche "Je voudrais un kilo des pommes" → ERRADA
+A2 colette_marche "Deux kilos de pommes" → certa
+A2 colette_marche "Une pomme" → nada
+A2 colette_marche "Oui, un kilo" → nada
+A2 colette_marche "Un kilo de pommes, s’il vous plaît, merci" → certa
+A2 colette_marche "C’est quoi le marché de Noël ?" → info
+A2 colette_marche "Un verre d’eau, merci" → nada
+A2 colette_marche "Un café" → nada
+A2 etienne_quai "Je viens de Fribourg" → certa
+A2 etienne_quai "je viens de fribourg" → certa
+A2 etienne_quai "Je suis de Fribourg" → nada
+A2 etienne_quai "Moi, de Fribourg" → nada
+A2 etienne_quai "De Fribourg" → nada
+A2 etienne_quai "Je viens d’Allemagne, de Fribourg" → certa
+A2 etienne_quai "Je viens à Fribourg" → nada
+A2 etienne_quai "Salut, je viens de Fribourg" → certa
+A2 etienne_quai "Je viens de Fribourg, et toi ?" → certa
+A2 etienne_quai "Je viens du Brésil" → nada
+A2 etienne_quai "C’est quoi l’université ?" → nada
+A2 etienne_quai "J’arrive de Fribourg" → nada
+A2 etienne_quai "Fribourg" → nada
+B1 odile_pharmacie "J’ai mal à la tête" → nada
+B1 odile_pharmacie "j ai mal a la tete" → nada
+B1 odile_pharmacie "Oui, j’ai mal à la tête" → nada
+B1 odile_pharmacie "Je suis malade" → nada
+B1 odile_pharmacie "Oui, je suis malade, j’ai mal à la tête" → certa
+B1 odile_pharmacie "Je prends ce médicament" → certa
+B1 odile_pharmacie "Oui merci" → nada
+B1 odile_pharmacie "Je vais prendre le médicament" → certa
+B1 odile_pharmacie "J’ai mal à ma tête" → nada
+B1 odile_pharmacie "mal à ma tête" → nada
+B1 odile_pharmacie "J’ai mal à la tête, merci" → nada
+B1 odile_pharmacie "Oui, je prends le médicament, merci beaucoup" → certa
+B1 odile_pharmacie "Merci madame" → nada
+B1 colette_marche "Un kilo de pommes" → certa
+B1 colette_marche "un kilo de pommes s il vous plait" → certa
+B1 colette_marche "Je voudrais un kilo de pommes, merci" → certa
+B1 colette_marche "Je prends un kilo de pommes" → certa
+B1 colette_marche "Un kilo des pommes" → ERRADA
+B1 colette_marche "Je voudrais un kilo des pommes" → ERRADA
+B1 colette_marche "Deux kilos de pommes" → nada
+B1 colette_marche "Une pomme" → nada
+B1 colette_marche "Oui, un kilo" → nada
+B1 colette_marche "Un kilo de pommes, s’il vous plaît, merci" → certa
+B1 colette_marche "C’est quoi le marché de Noël ?" → info
+B1 colette_marche "Un verre d’eau, merci" → nada
+B1 colette_marche "Un café" → nada
+B1 etienne_quai "Je viens de Fribourg" → certa
+B1 etienne_quai "je viens de fribourg" → certa
+B1 etienne_quai "Je suis de Fribourg" → nada
+B1 etienne_quai "Moi, de Fribourg" → nada
+B1 etienne_quai "De Fribourg" → nada
+B1 etienne_quai "Je viens d’Allemagne, de Fribourg" → certa
+B1 etienne_quai "Je viens à Fribourg" → nada
+B1 etienne_quai "Salut, je viens de Fribourg" → certa
+B1 etienne_quai "Je viens de Fribourg, et toi ?" → certa
+B1 etienne_quai "Je viens du Brésil" → nada
+B1 etienne_quai "C’est quoi l’université ?" → nada
+B1 etienne_quai "J’arrive de Fribourg" → nada
+B1 etienne_quai "Fribourg" → nada
