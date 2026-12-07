@@ -1,3 +1,4 @@
+=== kara: ===
 
 > consequencias
 > node scripts/consequencias.mjs kara:
@@ -11,7 +12,7 @@ kara:sota
 kara:yuki
   grava: kyoto/A1/yuki_kara (yuki), kyoto/A2/yuki_kara (yuki), kyoto/B1/yuki_kara (yuki)
   reage: kyoto/A1/daiki_matsuri (daiki), kyoto/A2/daiki_matsuri (daiki), kyoto/B1/daiki_matsuri (daiki), kyoto/A1/sota_kara (sota)
-
+=== matsuri: ===
 
 > consequencias
 > node scripts/consequencias.mjs matsuri:
@@ -25,5 +26,3 @@ matsuri:kenji
 matsuri:sora
   grava: kyoto/A1/sora_matsuri (sora), kyoto/A2/sora_matsuri (sora), kyoto/B1/sora_matsuri (sora)
   reage: kyoto/A1/sota_kara (sota), kyoto/A2/sota_kara (sota), kyoto/B1/sota_kara (sota), kyoto/A1/daiki_matsuri (daiki)
-
-→ as 6 flags dos fios (kara:sakura/yuki/sota, matsuri:sora/daiki/kenji) têm grava + reage; ecos cruzados intactos; nenhuma órfã.
