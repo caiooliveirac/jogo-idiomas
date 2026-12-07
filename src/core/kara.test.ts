@@ -76,7 +76,7 @@ function percurso(g: Game) {
 
   chegar(g, NPC('sota').at)
   expect(g.state.node).toBe('sota_kara')
-  dizer(g, 'ここです')
+  dizer(g, 'ありません')
   expect(g.state.node).toBe('sota_kara')
   expect(falas(g)).toMatch(/あそこです/)
   info(g)

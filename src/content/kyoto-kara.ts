@@ -54,25 +54,25 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       { // errada: o herói diz que veio do Japão (é do Brasil); ela reformula com a forma certa
-        de: por('わたしは日本から来ました。', 'わたしは日本から来ましたよ。', 'わたしは日本から来ました。日本です。'),
-        pt: por('«Watashi wa Nihon kara kimashita.» Eu vim do Japão.', 'Eu vim do Japão, sabe.', 'Eu vim do Japão. Do Japão.'), ok: false,
+        de: por('わたしは日本から来ました。', 'わたしは日本から来ましたよ。', 'わたしは、日本から来ました。国は日本です。'),
+        pt: por('«Watashi wa Nihon kara kimashita.» Eu vim do Japão.', 'Eu vim do Japão, sabe.', 'Eu vim do Japão. Meu país é o Japão.'), ok: false,
         reply: [diz('sakura', {
           A1: ['いいえ、ちがいます。', '«Iie, chigaimasu.» Não, está errado.'],
           A2: ['ちがいますよ。', 'Está errado.'],
           B1: ['ちがいますよ。', 'Está errado.'],
         }), diz('sakura', {
-          A1: ['わたしは日本から来ました。', '«Watashi wa Nihon kara kimashita.» Eu vim do Japão.'],
-          A2: ['わたしは日本から来ました。', 'Eu vim do Japão.'],
-          B1: ['わたしは日本から来ました。', 'Eu vim do Japão.'],
+          A1: ['日本は、わたしの国です。', '«Nihon wa, watashi no kuni desu.» O Japão é o meu país.'],
+          A2: ['日本は、わたしの国ですよ。', 'O Japão é o meu país, sabe.'],
+          B1: ['日本は、わたしの国ですよ。めいしを見てください。', 'O Japão é o meu país. Veja o cartão.'],
         }), diz('sakura', {
-          A1: ['あなたは？', '«Anata wa?» E você?'],
-          A2: ['あなたはどちらからですか？', 'De onde você vem?'],
-          B1: ['あなたはブラジルから来ましたね？', 'Você veio do Brasil, certo?'],
+          A1: ['どちらから来ましたか？', '«Dochira kara kimashita ka?» De onde você veio?'],
+          A2: ['あなたは、どちらから来ましたか？', 'E você, de onde veio?'],
+          B1: ['あなたはブラジルから来ましたね？もういちど、どうぞ。', 'Você veio do Brasil, certo? Mais uma vez, pode falar.'],
         })],
       },
       { // curiosidade: o herói pergunta pelo cartão (名前/国 na boca do jogador)
-        de: por('これは、めいしですか？', 'これは、めいしですか？名前と国ですか？', 'これは、めいしですか？名前と国が書いてありますか？'),
-        pt: por('«Kore wa, meishi desu ka?» Isto é um cartão de visita?', 'Isto é um cartão de visita? O nome e o país?', 'Isto é um cartão de visita? O nome e o país estão escritos?'), ok: true, info: true,
+        de: por('これは、めいしですか？名前と国ですか？', 'これは、めいしですか？名前と国が書いてありますか？', 'このめいしには、名前と国が書いてありますか？'),
+        pt: por('«Kore wa, meishi desu ka? Namae to kuni desu ka?» Isto é um cartão de visita? São o nome e o país?', 'Isto é um cartão de visita? O nome e o país estão escritos?', 'Neste cartão estão escritos o nome e o país?'), ok: true, info: true,
         reply: [diz('sakura', {
           A1: ['はい、めいしです。名前と国です。', '«Hai, meishi desu. Namae to kuni desu.» Sim, é um cartão. Nome e país.'],
           A2: ['はい、めいしです。名前と国が書いてあります。', 'Sim, é um cartão. O nome e o país estão escritos.'],
@@ -80,12 +80,12 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: o herói pergunta a origem e diz a sua; grava a flag que abre o fio
-        de: por('どちらからですか？わたしはブラジルから来ました。', 'どちらからですか？わたしはブラジルから来ました。', 'ご出身は、どちらですか？わたしはブラジルから来ました。'),
-        pt: por('«Dochira kara desu ka? Watashi wa Burajiru kara kimashita.» De onde você vem? Eu vim do Brasil.', 'De onde você vem? Eu vim do Brasil.', 'Qual é a sua origem? Eu vim do Brasil.'), ok: true,
+        de: por('どちらからですか？わたしはブラジルから来ました。', 'わたしは、ブラジルから来ました。さくらさんは、どちらからですか？', 'ご出身は、どちらですか？わたしはブラジルから来ました。'),
+        pt: por('«Dochira kara desu ka? Watashi wa Burajiru kara kimashita.» De onde você vem? Eu vim do Brasil.', 'Eu vim do Brasil. E você, Sakura, de onde é?', 'Qual é a sua origem? Eu vim do Brasil.'), ok: true,
         producoes: por(
-          ['どちらからですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。'],
-          ['どちらからですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。'],
-          ['ご出身は、どちらですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。'],
+          ['どちらからですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'どちらからきましたか？'],
+          ['どちらからですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'さくらさんは、どちらからきましたか？'],
+          ['ご出身は、どちらですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'ごしゅっしんは、どちらですか？'],
         ),
         set: ['kara:sakura'], reward: { xp: 10, friend: 'Sakura', stat: { cultura: 1 } }, rewardOnce: 'kara:sakura:xp', effect: 'fechar',
         reply: [diz('sakura', {
@@ -109,7 +109,7 @@ function cenas(n: Level): Dialog {
       diz('yuki', {
         A1: ['大阪から来ました。', '«Ōsaka kara kimashita.» Vim de Osaka.'],
         A2: ['大阪から来ました。たなかさんに、会いに来ました。', 'Vim de Osaka. Vim ver a Tanaka.'],
-        B1: ['大阪から来ました。たなかさんに、会いに来ました。', 'Vim de Osaka. Vim ver a Tanaka.'],
+        B1: ['大阪から来ました。今日は休みで、たなかさんに会いに来ました。', 'Vim de Osaka. Hoje é folga; vim ver a Tanaka.'],
       }),
       diz('yuki', {
         A1: ['いま、大阪に住んでいます。', '«Ima, Ōsaka ni sunde imasu.» Agora moro em Osaka.'],
@@ -119,7 +119,7 @@ function cenas(n: Level): Dialog {
       diz('yuki', {
         A1: ['お寺は、きれいです。', '«Otera wa, kirei desu.» O templo é bonito.'],
         A2: ['お寺は、きれいですね。だんごも、おいしいです。', 'O templo é bonito, né? O dango também é gostoso.'],
-        B1: ['お寺は、きれいですね。だんごも、おいしいです。', 'O templo é bonito, né? O dango também é gostoso.'],
+        B1: ['お寺は、きれいですね。たなかさんのだんごも、おいしいですよ。', 'O templo é bonito, né? O dango da Tanaka também é gostoso.'],
       }),
     ],
     choices: [
@@ -132,28 +132,28 @@ function cenas(n: Level): Dialog {
           B1: ['ちがいますよ。大阪から来ました。京都には、よく来ます。', 'Está errado. Vim de Osaka. Venho a Kyoto com frequência.'],
         })],
       },
-      { // curiosidade: a pergunta da origem na boca do herói
-        de: por('どちらからですか？', 'どちらからですか？大阪ですか？', 'ご出身は、どちらですか？大阪ですか？'),
-        pt: por('«Dochira kara desu ka?» De onde você vem?', 'De onde você vem? De Osaka?', 'Qual é a sua origem? De Osaka?'), ok: true, info: true,
+      { // curiosidade: に住んでいます na boca do herói; a resposta segue o cânone da Lição 4 (pai e mãe em Kyoto)
+        de: por('大阪に住んでいますか？', 'ユウキさんは、どこに住んでいますか？', 'ユウキさんの家族も、大阪に住んでいますか？'),
+        pt: por('«Ōsaka ni sunde imasu ka?» Você mora em Osaka?', 'Onde você mora, Yūki?', 'A sua família também mora em Osaka, Yūki?'), ok: true, info: true,
         reply: [diz('yuki', {
-          A1: ['大阪から来ました。', '«Ōsaka kara kimashita.» Vim de Osaka.'],
-          A2: ['大阪から来ました。いまも、大阪に住んでいます。', 'Vim de Osaka. Ainda moro em Osaka.'],
-          B1: ['大阪から来ました。いまも、大阪に住んでいます。', 'Vim de Osaka. Ainda moro em Osaka.'],
+          A1: ['はい、大阪に住んでいます。', '«Hai, Ōsaka ni sunde imasu.» Sim, moro em Osaka.'],
+          A2: ['いまは、大阪に住んでいます。父と母は京都です。', 'Agora moro em Osaka. Meu pai e minha mãe estão em Kyoto.'],
+          B1: ['いいえ、父と母は京都です。わたしは大学の近く、大阪に住んでいます。', 'Não, meu pai e minha mãe moram em Kyoto. Eu moro em Osaka, perto da faculdade.'],
         })],
       },
       { // certa: o herói diz a própria origem e pergunta a do Yūki; grava a flag e manda à estação
-        de: por('わたしはブラジルから来ました。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。ユウキさんのご出身は、どちらですか？'),
-        pt: por('«Watashi wa Burajiru kara kimashita. Yūki-san wa, dochira kara desu ka?» Eu vim do Brasil. De onde você vem, Yūki?', 'Eu vim do Brasil. De onde você vem, Yūki?', 'Eu vim do Brasil. Qual é a sua origem, Yūki?'), ok: true,
+        de: por('わたしはブラジルから来ました。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。いまは、ここに住んでいます。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。いまは、ここに住んでいます。ユウキさんは、どちらから来ましたか？'),
+        pt: por('«Watashi wa Burajiru kara kimashita. Yūki-san wa, dochira kara desu ka?» Eu vim do Brasil. De onde você vem, Yūki?', 'Eu vim do Brasil. Agora moro aqui. De onde você vem, Yūki?', 'Eu vim do Brasil. Agora moro aqui. De onde você veio, Yūki?'), ok: true,
         producoes: por(
-          ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'どちらからですか？'],
-          ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'どちらからですか？'],
-          ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'ご出身は、どちらですか？'],
+          ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'どちらからですか？', 'ブラジルからきました。', 'ユウキさんは、どちらからきましたか？'],
+          ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'どちらからですか？', 'ブラジルからきました。', 'ユウキさんは、どちらからきましたか？'],
+          ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'どちらからですか？', 'ブラジルからきました。', 'ユウキさんは、どちらからきましたか？'],
         ),
         set: ['kara:yuki'], reward: { xp: 10, friend: 'Yūki', stat: { cultura: 1 } }, rewardOnce: 'kara:yuki:xp', effect: 'fechar',
         reply: [diz('yuki', {
           A1: ['いいですね！つぎは、駅です。', '«Ii desu ne! Tsugi wa, eki desu.» Que bom! O próximo é a estação.'],
           A2: ['いいですね！つぎは、駅のそうたさんです。', 'Que bom! O próximo é o Sota, da estação.'],
-          B1: ['いいですね！つぎは、駅のそうたさんです。', 'Que bom! O próximo é o Sota, da estação.'],
+          B1: ['いいですね！ブラジルから京都へ、ですね。つぎは、駅のそうたさんです。', 'Que bom! Do Brasil para Kyoto, né? O próximo é o Sota, da estação.'],
         })],
       },
     ],
@@ -161,22 +161,22 @@ function cenas(n: Level): Dialog {
 
   // 3. Sota (京都駅): o amigo de Osaka que ainda não chegou (いません) e a 改札 que o herói aponta (あそこです).
   const sota_kara: DialogNode = {
-    curriculo: ['ja.can.perguntar-onde-objeto-esta', 'ja.gram.imasen', 'ja.lex.改札', 'ja.lex.あそこ', 'ja.can.perguntar-caminho'],
+    curriculo: ['ja.can.perguntar-onde-objeto-esta', 'ja.gram.imasen', 'ja.lex.改札', 'ja.lex.あそこ'],
     lines: [
       diz('sota', {
         A1: ['こんにちは。駅です。', '«Konnichiwa. Eki desu.» Olá. Aqui é a estação.'],
         A2: ['こんにちは。京都駅です。', 'Olá. Aqui é a estação de Kyoto.'],
-        B1: ['こんにちは。京都駅です。', 'Olá. Aqui é a estação de Kyoto.'],
+        B1: ['こんにちは。京都駅は、今日もにぎやかです。', 'Olá. A estação de Kyoto está animada hoje também.'],
       }),
       diz('sota', {
         A1: ['大阪から、友だちが来ます。', '«Ōsaka kara, tomodachi ga kimasu.» Um amigo vem de Osaka.'],
         A2: ['大阪から、友だちが来ます。いま、待っています。', 'Um amigo vem de Osaka. Estou esperando agora.'],
-        B1: ['大阪から、友だちが来ます。いま、待っています。', 'Um amigo vem de Osaka. Estou esperando agora.'],
+        B1: ['大阪から、友だちが来ます。改札で、待っています。', 'Um amigo vem de Osaka. Estou esperando na catraca.'],
       }),
       diz('sota', {
         A1: ['まだ、いません。', '«Mada, imasen.» Ainda não está aqui.'],
         A2: ['友だちは、まだいません。', 'O amigo ainda não está aqui.'],
-        B1: ['友だちは、まだいません。', 'O amigo ainda não está aqui.'],
+        B1: ['でも、友だちは、まだいません。', 'Mas o amigo ainda não está aqui.'],
       }),
       diz('sota', {
         A1: ['改札は、どこですか？', '«Kaisatsu wa, doko desu ka?» Onde fica a catraca?'],
@@ -191,31 +191,32 @@ function cenas(n: Level): Dialog {
       }, 'matsuri:sora'),
     ],
     choices: [
-      { // errada: o herói aponta a catraca no lugar errado (ここ); ele reformula com あそこです
-        de: por('改札は、ここです。', '改札は、ここです。', '改札は、ここです。駅の入口です。'),
-        pt: por('«Kaisatsu wa, koko desu.» A catraca é aqui.', 'A catraca é aqui.', 'A catraca é aqui. Na entrada da estação.'), ok: false,
+      { // errada: o herói diz que não há catraca (ありません); ele reformula com あそこです (na Lição 13 o
+        // próprio Sota ensinou "ここは改札です": a errada não pode ser "ここ")
+        de: por('改札は、ありません。', '改札は、ありませんよ。', '改札は、この駅にはありません。'),
+        pt: por('«Kaisatsu wa, arimasen.» Não tem catraca.', 'Não tem catraca, sabe.', 'Esta estação não tem catraca.'), ok: false,
         reply: [diz('sota', {
-          A1: ['いいえ、ちがいます。改札は、あそこです。', '«Iie, chigaimasu. Kaisatsu wa, asoko desu.» Não, está errado. A catraca é ali.'],
-          A2: ['ちがいますよ。改札は、あそこです。', 'Está errado. A catraca é ali.'],
-          B1: ['ちがいますよ。改札は、あそこです。出口の、となりです。', 'Está errado. A catraca é ali. Ao lado da saída.'],
+          A1: ['いいえ、あります。改札は、あそこです。', '«Iie, arimasu. Kaisatsu wa, asoko desu.» Não, tem sim. A catraca é ali.'],
+          A2: ['ありますよ。改札は、あそこです。', 'Tem, sim. A catraca é ali.'],
+          B1: ['ありますよ。改札は、あそこです。出口の前です。', 'Tem, sim. A catraca é ali. Fica antes da saída.'],
         })],
       },
       { // curiosidade: いません na boca do herói (o amigo que ainda não chegou)
-        de: por('友だちは、まだいませんか？', '友だちは、まだいませんか？', '大阪からの友だちは、まだいませんか？'),
-        pt: por('«Tomodachi wa, mada imasen ka?» O amigo ainda não está aqui?', 'O amigo ainda não está aqui?', 'O amigo de Osaka ainda não está aqui?'), ok: true, info: true,
+        de: por('友だちは、まだいませんか？', '大阪の友だちは、まだいませんか？', '大阪からの友だちは、まだいませんか？いつ来ますか？'),
+        pt: por('«Tomodachi wa, mada imasen ka?» O amigo ainda não está aqui?', 'O amigo de Osaka ainda não está aqui?', 'O amigo de Osaka ainda não está aqui? Quando ele vem?'), ok: true, info: true,
         reply: [diz('sota', {
           A1: ['はい、まだいません。', '«Hai, mada imasen.» Sim, ainda não está.'],
           A2: ['はい、まだいません。待っています。', 'Sim, ainda não está. Estou esperando.'],
-          B1: ['はい、まだいません。待っています。', 'Sim, ainda não está. Estou esperando.'],
+          B1: ['はい、まだいません。つぎの電車で、来ます。', 'Sim, ainda não está. Vem no próximo trem.'],
         })],
       },
       { // certa: o herói diz onde a catraca está; grava a flag final do fio
-        de: por('改札は、あそこです。', '改札は、あそこです。', '改札は、あそこです。出口の、となりです。'),
-        pt: por('«Kaisatsu wa, asoko desu.» A catraca é ali.', 'A catraca é ali.', 'A catraca é ali. Ao lado da saída.'), ok: true,
+        de: por('改札は、あそこです。', '改札は、あそこです。出口の前です。', 'あそこです。改札は、出口の前にあります。'),
+        pt: por('«Kaisatsu wa, asoko desu.» A catraca é ali.', 'A catraca é ali. Fica antes da saída.', 'É ali. A catraca fica antes da saída.'), ok: true,
         producoes: por(
-          ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。'],
-          ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。'],
-          ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。'],
+          ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。', 'かいさつは、あそこです。', 'あそこですよ。'],
+          ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。', 'かいさつは、あそこです。', 'あそこですよ。'],
+          ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。', 'かいさつは、あそこです。', 'あそこですよ。'],
         ),
         set: ['kara:sota'], reward: { xp: 20, friend: 'Sota', stat: { cultura: 1 } }, rewardOnce: 'kara:sota:xp', effect: 'fechar',
         reply: [diz('sota', {
