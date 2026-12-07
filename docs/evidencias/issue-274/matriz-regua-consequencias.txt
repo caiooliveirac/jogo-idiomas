@@ -1,0 +1,22 @@
+# Lições 13 e 14 (antes → depois) na matriz
+## antes (t1)
+| `ja.licao.irodori-a1-13` irodori-a1 · Lesson 13 | A1 | 12 | 12 | kyoto/kyoto_l13_trem, kyoto/morador:sota, kyoto/kyoto_l13_anuncio, kyoto/kyoto_l13_trajeto, kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/kyoto_l13_placas |
+| `ja.licao.irodori-a1-14` irodori-a1 · Lesson 14 | A1 | 8 | 8 | kyoto/kyoto_l14_banheiro, kyoto/morador:naoko, kyoto/kyoto_l14_telefone, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja |
+| `ja.licao.jogo-kyoto-13` jogo-kyoto · lição 13 · vocabulário | A1 | 4 | 4 | — |
+| `ja.licao.jogo-kyoto-14` jogo-kyoto · lição 14 · vocabulário | A1 | 6 | 6 | — |
+## depois (t2)
+| `ja.licao.irodori-a1-13` irodori-a1 · Lesson 13 | A1 | 12 | 12 | kyoto/kyoto_l13_trem, kyoto/morador:sota, kyoto/kyoto_l13_anuncio, kyoto/kyoto_l13_trajeto, kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/kyoto_l13_placas |
+| `ja.licao.irodori-a1-14` irodori-a1 · Lesson 14 | A1 | 8 | 8 | kyoto/kyoto_l14_banheiro, kyoto/morador:naoko, kyoto/kyoto_l14_telefone, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja |
+| `ja.licao.jogo-kyoto-13` jogo-kyoto · lição 13 · vocabulário | A1 | 4 | 4 | kyoto/kyoto_l13_trem, kyoto/kyoto_l13_placas |
+| `ja.licao.jogo-kyoto-14` jogo-kyoto · lição 14 · vocabulário | A1 | 6 | 6 | kyoto/kyoto_l14_banheiro, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja, kyoto/kyoto_l14_telefone |
+
+## npm run lexico -- --cidade kyoto
+Nada a corrigir em kyoto.
+## npm run curriculo -- --checar
+matriz do currículo em dia
+## npm run consequencias -- kyoto:l13-praticada
+kyoto:l13-praticada
+  grava: kyoto/A1/kyoto_l13_placas (sota), kyoto/A2/kyoto_l13_placas (sota), kyoto/B1/kyoto_l13_placas (sota)
+  reage: kyoto/A1/kyoto_l14_banheiro (naoko), kyoto/A2/kyoto_l14_banheiro (naoko), kyoto/B1/kyoto_l14_banheiro (naoko)
+## excecoes da régua
+[]
