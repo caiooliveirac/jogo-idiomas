@@ -1,0 +1,12 @@
+$ sha256sum public/texturas/chao_freiburg.jpg public/texturas/chao_paralelepipedo.jpg
+4a32404b365d4fea5c4cfe18aefc1fb2cc6b94899489c36c4f8837729f9d7a49  public/texturas/chao_freiburg.jpg
+0278fb5a15d235bf029bd526cb10ecb7cdfaeb249e13fc5a35b3d0217350e0f7  public/texturas/chao_paralelepipedo.jpg
+
+$ identify public/texturas/chao_freiburg.jpg
+public/texturas/chao_freiburg.jpg JPEG 1024x1024 1024x1024+0+0 8-bit sRGB 220977B 0.000u 0:00.000
+
+JPEG completo: SOI ffd8, EOI ffd9, marcador SOF2 (progressivo), 1024x1024.
+Conferido também por teste puro (dimensoesJpeg + EOI) em src/render/ambiente.test.ts.
+
+Linha em public/texturas/CREDITOS.md:
+| chao_freiburg.jpg | Poly Haven, asset `cobblestone_floor_08` (Cobblestone Floor 08, autor Rob Tuytel), mapa *Diffuse* 1K JPEG — https://polyhaven.com/a/cobblestone_floor_08 (arquivo baixado: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_08/cobblestone_floor_08_diff_1k.jpg, md5 do original `bb640125356d18e3ad8515b9d5bfccef`, 586 KB). Recomprimido com ImageMagick (`-strip -interlace JPEG -sampling-factor 4:2:0 -quality 80`), 1024×1024, 221 KB. Cobre 2 m × 2 m. sha256 `4a32404b365d4fea5c4cfe18aefc1fb2cc6b94899489c36c4f8837729f9d7a49` | CC0 1.0 |
