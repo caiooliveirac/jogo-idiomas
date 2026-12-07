@@ -52,7 +52,7 @@ describe('revisão #44: escolhas reais e persistência #18', () => {
   for (const level of LEVELS) {
     it(`${level}: todos os moradores podem ser a primeira escolha e o percurso não força Lena`, () => {
       const ids = cityNpcStatuses(start(level)).map(n => n.npcId)
-      expect(ids).toHaveLength(18)
+      expect(ids).toHaveLength(19) // 18 da #21 + Haruto (entrada de Kyoto, main)
       for (const id of ids) {
         const g = start(level)
         expect(g.state.activeNpcFocus).toBeNull()
@@ -227,7 +227,8 @@ describe('revisão #44: portabilidade, diário e moradores fora de missão', () 
       expect.objectContaining({ kind: 'viagem', npcId: 'henri', targetCity: 'strasbourg' }),
     ]))
     visit(g, 'passant')
-    expect(g.state.node).toBeNull()
+    // main: o passante ganhou capítulo diário (passant_dia); fora dele, não há missão presa.
+    expect([null, 'passant_dia']).toContain(g.state.node)
     expect(askNpcOutOfQuest(g, 'passant', 'Qual a lenda do Bächle?').known).toBe(true)
     leaveConversation(g)
     expect(dist(g.state.player, g.city.npcs.find(n => n.id === 'passant')!.at)).toBeLessThan(2.6)
