@@ -25,6 +25,7 @@ export const rpg: RpgCatalog = {
     { id: 'schiffle', name: 'Opas Schiffle', pt: 'o barquinho do avô da Lena', kind: 'lembranca' },
     { id: 'lenda-baechle', name: 'Die Bächle-Legende', pt: 'a lenda do Bächle', kind: 'lembranca' },
     { id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida' },
+    { id: 'shai', name: 'شاي', pt: 'chá da ahwa do ʿAmm Sayyid', kind: 'comida' },
     { id: 'dango', name: 'だんご', pt: 'dango (bolinho de arroz no palito)', kind: 'comida' },
     { id: 'paomo', name: '羊肉泡馍', pt: 'paomo de carneiro (pão partido no caldo, de Xi’an)', kind: 'comida' },
     { id: 'cancao-alsacia', name: 'Chanson d’Alsace', pt: 'canção alsaciana do Théo', kind: 'lembranca' },

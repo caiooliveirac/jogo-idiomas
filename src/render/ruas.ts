@@ -16,6 +16,8 @@ const PALETA: Record<NonNullable<MapData['estilo']> | 'padrao', { junta: string;
   europa: { junta: '#6f665a', pedras: ['#8f8577', '#9a8f80', '#857b6e', '#a39885', '#7d7468'], solida: '#8c8274', guia: '#b6aa96' },
   japao: { junta: '#5f5d58', pedras: ['#8a8781', '#96928a', '#7e7b75', '#a09c93'], solida: '#8a8780', guia: '#b3ada2' },
   china: { junta: '#5e5a54', pedras: ['#868078', '#918a80', '#7a756d', '#9b948a'], solida: '#857f77', guia: '#aea596' },
+  // Cairo: lajes de calcário e arenito claros, poeira de areia nas juntas
+  egito: { junta: '#8a7558', pedras: ['#c2ab86', '#b89f7a', '#cdb894', '#a98f6b'], solida: '#bba27d', guia: '#d6c3a0' },
   padrao: { junta: '#6f665a', pedras: ['#8f8577', '#9a8f80', '#857b6e', '#a39885'], solida: '#8c8274', guia: '#b6aa96' },
 }
 
