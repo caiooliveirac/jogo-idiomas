@@ -8,7 +8,7 @@ import { rouxInterior } from './interiores.ts'
 const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
 
 export const strasbourgMapa: MapData = {
-  bounds: { minX: -40, maxX: 30, minZ: -84, maxZ: 34 },
+  bounds: { minX: -40, maxX: 65, minZ: -84, maxZ: 34 },
   ground: '#cbbfa6',
   // Casario alsaciano do motor visual (kit próprio, nunca o de Freiburg): enxaimel, rebocos rosa e verde, vitrines.
   kitCasas: ['strasbourg-casa1', 'strasbourg-casa2', 'strasbourg-casa3', 'strasbourg-casa4', 'strasbourg-casa5', 'strasbourg-casa6'],
@@ -36,6 +36,21 @@ export const strasbourgMapa: MapData = {
     { x: 20, z: 17, w: 8, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
     // Ponts Couverts: torre medieval com a ponte sobre o Ill, no fim oeste do cais (~22 m); a torre olha para a cidade (-z).
     { x: -31, z: 27.5, w: 18, d: 11, h: 22, color: '#c98c7a', roof: TELHA, name: 'Ponts Couverts', kind: 'casa', modelo: { nome: 'strasbourg-ponts-couverts', giro: Math.PI / 2 } },
+    // Flancos da Cathédrale e pontas da fileira norte do cais (fachadas figurantes do lote 24).
+    { x: -23, z: -41, w: 8, d: 18, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+x' },
+    { x: 23, z: -41, w: 8, d: 18, floors: 4, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-x' },
+    { x: -37, z: -1.5, w: 6, d: 9, floors: 3, color: '#e6c79a', roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 25, z: -1.5, w: 6, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+z' },
+    // Leste (07/12, área 12390 m²): sempre no fim da lista, para o casario sorteado das casas antigas não mudar.
+    // Costas com costas atrás do flanco leste da Cathédrale: quem anda pela rua nova (x 35–42) vê fachada, não fundo de .glb.
+    { x: 31, z: -41, w: 8, d: 18, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '+x' },
+    // Rua nova norte-sul (x 35–42), da Rua do Cais ao chevet; o lado leste é uma fileira contínua até a borda (x 65).
+    { x: 53.5, z: -66, w: 23, d: 36, floors: 4, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-x' },
+    { x: 53.5, z: -27, w: 23, d: 42, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-x' },
+    // Rua do Cais continua para leste até a borda (o casario de fundo do horizonte a prolonga): fileira norte e,
+    // do lado sul, o quarteirão sudeste à beira do Ill (deixa a descida x 24–31 para o cais).
+    { x: 53.5, z: -1.5, w: 23, d: 9, floors: 3, color: '#e6c79a', roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 48, z: 23.5, w: 34, d: 21, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-z' },
   ],
   props: [
     { x: -10, z: -18, kind: 'arvore', r: 0.8 },

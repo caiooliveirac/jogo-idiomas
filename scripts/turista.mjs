@@ -106,5 +106,5 @@ if (asJson) {
   console.log(formatarRelatorio(resultados, titulo))
 }
 
-// exitCode, não process.exit(): com stdout em pipe, sair à força corta o JSON grande no meio (o teste da CLI lia ~145 KB de ~149 KB).
+// exitCode (não process.exit): com stdout em pipe, sair à força corta o JSON acima de 64 KB
 process.exitCode = falhou ? 1 : 0

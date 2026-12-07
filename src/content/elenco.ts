@@ -575,6 +575,97 @@ export const elenco = {
       intervaloCumprimento: 30,
     },
   },
+  // Xi'an (#349): mais três moradores com corpos do acervo já rigados, distintos entre si e do Lǎo Mǎ/Xiǎo Yún
+  laobai: {
+    // Lǎo Bái, barraca de 肉夹馍 e 凉皮, rival e amigo do Lǎo Mǎ: corta, embrulha, cobra pelo QR, fala alto
+    modelo: 'base_m',
+    jeito: 'ereto',
+    altura: 1.76,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      pegar: ['Collect_Object'],
+      cobrar: ['Checkout_Gesture'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [2, 4], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 6], peso: 2 },
+        { gesto: 'cintura', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 5,
+      intervaloCumprimento: 25,
+    },
+  },
+  yangayi: {
+    // Yáng Āyí, irmã mais velha do Lǎo Bái, faz e vende 皮影 na viela 化觉巷: mãos ocupadas, mostra as figuras
+    modelo: 'fig_senhora',
+    jeito: 'idoso',
+    altura: 1.58,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Walking_Woman'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [3, 5], peso: 3 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 45,
+    },
+  },
+  laozhou: {
+    // Lǎo Zhōu, aposentado na praça da Torre do Tambor: sem celular, olha a torre, coça a cabeça, conversa devagar
+    modelo: 'base_old',
+    jeito: 'idoso',
+    altura: 1.72,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_9', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      cocar: ['Confused_Scratch'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [4, 7], peso: 3 },
+        { gesto: 'ocioso', dur: [6, 10], peso: 3 },
+        { gesto: 'cintura', dur: [3, 5], peso: 1 },
+        { gesto: 'cocar', dur: [2, 3], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 60,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',
