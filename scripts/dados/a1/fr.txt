@@ -606,3 +606,67 @@ autre
 prochain
 dernier
 assez
+treize
+quatorze
+quinze
+seize
+dix-sept
+dix-huit
+dix-neuf
+quarante
+cinquante
+soixante
+soixante-dix
+quatre-vingts
+quatre-vingt-dix
+million
+deuxième|second
+troisième
+quart
+orange
+rose
+violet
+ce|cette
+combien
+il y a
+tourner
+se promener
+fumer
+rire
+pleurer
+sentir
+essayer
+utiliser
+enseigner
+garer|se garer
+réserver
+déménager
+se marier|épouser
+se réveiller
+s'habiller
+sortir
+regarder la télé
+écouter
+la télévision|la télé
+la radio
+le journal
+le téléphone
+l'image|le tableau
+la chanson
+le cadeau
+l'invitation
+l'invité
+le mariage
+le chocolat
+la glace
+les toilettes
+l'étage
+l'escalier
+l'ascenseur
+la carte d'identité
+le moment
+la seconde
+la chose
+affamé|avoir faim
+assoiffé|avoir soif
+sucré|doux

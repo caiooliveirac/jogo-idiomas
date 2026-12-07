@@ -606,3 +606,67 @@ jiný|další
 příští
 poslední
 dost
+třináct
+čtrnáct
+patnáct
+šestnáct
+sedmnáct
+osmnáct
+devatenáct
+čtyřicet
+padesát
+šedesát
+sedmdesát
+osmdesát
+devadesát
+milion
+druhý
+třetí
+čtvrt
+oranžový
+růžový
+fialový
+tento|ten
+kolik
+je|jsou
+odbočit|zahnout
+procházet se|jít na procházku
+kouřit
+smát se
+plakat
+cítit
+zkusit|zkoušet
+používat
+učit
+parkovat
+rezervovat
+stěhovat se
+vzít se|oženit se|vdát se
+probudit se
+obléknout se
+jít ven
+dívat se na televizi
+poslouchat
+televize|televizor
+rádio
+noviny
+telefon
+obraz|obrázek
+píseň|písnička
+dárek
+pozvánka
+host
+svatba
+čokoláda
+zmrzlina
+toaleta|záchod
+patro
+schody
+výtah
+občanský průkaz|občanka
+chvíle|moment
+sekunda
+věc
+hladový
+žíznivý
+sladký

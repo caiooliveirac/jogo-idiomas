@@ -606,3 +606,67 @@ anden
 næste
 sidste
 nok
+tretten
+fjorten
+femten
+seksten
+sytten
+atten
+nitten
+fyrre
+halvtreds
+tres
+halvfjerds
+firs
+halvfems
+million
+anden
+tredje
+kvarter
+orange
+lyserød|pink
+lilla
+denne|dette
+hvor meget|hvor mange
+der er
+dreje
+gå en tur
+ryge
+grine|le
+græde
+føle
+prøve
+bruge
+undervise
+parkere
+bestille|booke
+flytte
+gifte sig
+vågne
+klæde sig på
+gå ud
+se fjernsyn|se tv
+lytte
+fjernsyn|tv
+radio
+avis
+telefon
+billede
+sang
+gave
+invitation
+gæst
+bryllup
+chokolade
+is
+toilet
+etage|sal
+trappe
+elevator
+id-kort|legitimation
+øjeblik
+sekund
+ting
+sulten
+tørstig
+sød

@@ -606,3 +606,67 @@ annan
 nästa
 sista
 nog|tillräckligt
+tretton
+fjorton
+femton
+sexton
+sjutton
+arton
+nitton
+fyrtio
+femtio
+sextio
+sjuttio
+åttio
+nittio
+miljon
+andra
+tredje
+kvart
+orange
+rosa
+lila
+den här|denna
+hur mycket
+det finns
+svänga
+promenera|gå på promenad
+röka
+skratta
+gråta
+känna
+försöka
+använda
+undervisa
+parkera
+boka
+flytta
+gifta sig
+vakna
+klä på sig
+gå ut
+titta på tv
+lyssna
+tv|teve
+radio
+tidning
+telefon
+bild|tavla
+sång|låt
+present
+inbjudan
+gäst
+bröllop
+choklad
+glass
+toalett
+våning
+trappa
+hiss
+legitimation|id-kort
+ögonblick
+sekund
+sak|grej
+hungrig
+törstig
+söt

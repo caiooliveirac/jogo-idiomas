@@ -606,3 +606,67 @@ toinen|muu
 seuraava
 viimeinen
 tarpeeksi|riittävästi
+kolmetoista
+neljätoista
+viisitoista
+kuusitoista
+seitsemäntoista
+kahdeksantoista
+yhdeksäntoista
+neljäkymmentä
+viisikymmentä
+kuusikymmentä
+seitsemänkymmentä
+kahdeksankymmentä
+yhdeksänkymmentä
+miljoona
+toinen
+kolmas
+vartti|neljännes
+oranssi
+vaaleanpunainen|pinkki
+violetti|lila
+tämä
+kuinka paljon
+on|löytyy
+kääntyä
+kävellä|käydä kävelyllä
+polttaa|tupakoida
+nauraa
+itkeä
+tuntea
+yrittää
+käyttää
+opettaa
+pysäköidä|parkkeerata
+varata
+muuttaa
+mennä naimisiin
+herätä
+pukeutua
+mennä ulos
+katsoa televisiota|katsoa telkkaria
+kuunnella
+televisio|telkkari
+radio
+sanomalehti|lehti
+puhelin
+kuva|taulu
+laulu
+lahja
+kutsu
+vieras
+häät
+suklaa
+jäätelö
+vessa|WC
+kerros
+portaat
+hissi
+henkilökortti
+hetki
+sekunti
+asia|esine
+nälkäinen
+janoinen
+makea

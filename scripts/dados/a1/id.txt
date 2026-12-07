@@ -606,3 +606,67 @@ lain
 berikutnya|depan
 terakhir
 cukup
+tiga belas
+empat belas
+lima belas
+enam belas
+tujuh belas
+delapan belas
+sembilan belas
+empat puluh
+lima puluh
+enam puluh
+tujuh puluh
+delapan puluh
+sembilan puluh
+juta|sejuta
+kedua
+ketiga
+seperempat|perempat
+oranye|jingga
+merah muda|pink
+ungu
+ini
+berapa
+ada
+belok
+jalan-jalan
+merokok
+tertawa
+menangis
+merasa
+mencoba|coba
+memakai|menggunakan
+mengajar
+parkir
+memesan|reservasi
+pindah rumah|pindah
+menikah
+bangun tidur|terbangun
+berpakaian|pakai baju
+keluar|pergi keluar
+menonton TV|nonton TV
+mendengarkan
+televisi|TV
+radio
+koran|surat kabar
+telepon
+gambar|lukisan
+lagu
+hadiah|kado
+undangan
+tamu
+pernikahan
+cokelat|coklat
+es krim
+toilet|WC
+lantai
+tangga
+lift
+KTP|kartu identitas
+saat|sebentar
+detik
+barang|hal
+lapar
+haus
+manis

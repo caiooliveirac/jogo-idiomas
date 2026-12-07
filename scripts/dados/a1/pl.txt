@@ -606,3 +606,67 @@ inny
 następny
 ostatni
 dość|wystarczająco
+trzynaście
+czternaście
+piętnaście
+szesnaście
+siedemnaście
+osiemnaście
+dziewiętnaście
+czterdzieści
+pięćdziesiąt
+sześćdziesiąt
+siedemdziesiąt
+osiemdziesiąt
+dziewięćdziesiąt
+milion
+drugi
+trzeci
+kwadrans
+pomarańczowy
+różowy
+fioletowy
+ten|ta|to
+ile
+jest|są
+skręcać
+spacerować
+palić
+śmiać się
+płakać
+czuć
+próbować
+używać
+uczyć
+parkować
+rezerwować
+przeprowadzać się
+żenić się|wychodzić za mąż|brać ślub
+budzić się
+ubierać się
+wychodzić
+oglądać telewizję
+słuchać
+telewizor|telewizja
+radio
+gazeta
+telefon
+obraz|zdjęcie
+piosenka
+prezent
+zaproszenie
+gość
+ślub|wesele
+czekolada
+lody
+toaleta
+piętro
+schody
+winda
+dowód osobisty
+chwila|moment
+sekunda
+rzecz
+głodny
+spragniony
+słodki

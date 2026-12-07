@@ -606,3 +606,67 @@ başka|diğer
 gelecek|sonraki
 son
 yeterli|yeter
+on üç
+on dört
+on beş
+on altı
+on yedi
+on sekiz
+on dokuz
+kırk
+elli
+altmış
+yetmiş
+seksen
+doksan
+milyon
+ikinci
+üçüncü
+çeyrek
+turuncu
+pembe
+mor
+bu
+ne kadar|kaç
+var
+dönmek
+yürüyüş yapmak|gezinmek
+sigara içmek
+gülmek
+ağlamak
+hissetmek
+denemek
+kullanmak
+öğretmek
+park etmek
+rezervasyon yapmak|ayırtmak
+taşınmak
+evlenmek
+uyanmak
+giyinmek
+dışarı çıkmak
+televizyon izlemek
+dinlemek
+televizyon
+radyo
+gazete
+telefon
+resim
+şarkı
+hediye
+davet|davetiye
+misafir|konuk
+düğün
+çikolata
+dondurma
+tuvalet
+kat
+merdiven
+asansör
+kimlik|kimlik kartı
+an
+saniye
+şey
+aç
+susamış|susuz
+tatlı

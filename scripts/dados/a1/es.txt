@@ -606,3 +606,67 @@ otro
 próximo|siguiente
 último
 suficiente
+trece
+catorce
+quince
+dieciséis
+diecisiete
+dieciocho
+diecinueve
+cuarenta
+cincuenta
+sesenta
+setenta
+ochenta
+noventa
+millón
+segundo
+tercero
+cuarto
+naranja
+rosa
+morado|lila
+este|esta
+cuánto
+hay
+girar|doblar
+pasear
+fumar
+reír
+llorar
+sentir
+intentar
+usar
+enseñar
+aparcar|estacionar
+reservar
+mudarse
+casarse
+despertarse
+vestirse
+salir
+ver la tele|ver la televisión
+escuchar
+el televisor|la tele
+la radio
+el periódico
+el teléfono
+el cuadro|la imagen
+la canción
+el regalo
+la invitación
+el invitado
+la boda
+el chocolate
+el helado
+el baño|el servicio
+el piso
+la escalera
+el ascensor
+el carné de identidad|el DNI
+el momento
+el segundo
+la cosa
+hambriento|tener hambre
+sediento|tener sed
+dulce

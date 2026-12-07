@@ -606,3 +606,67 @@ annen
 neste
 siste
 nok
+tretten
+fjorten
+femten
+seksten
+sytten
+atten
+nitten
+førti
+femti
+seksti
+sytti
+åtti
+nitti
+million
+andre
+tredje
+kvarter
+oransje
+rosa
+lilla
+denne|dette
+hvor mye
+det er|det finnes
+svinge
+gå tur
+røyke
+le
+gråte
+føle
+prøve
+bruke
+undervise
+parkere
+bestille
+flytte
+gifte seg
+våkne
+kle på seg
+gå ut
+se på tv
+lytte|høre på
+tv|fjernsyn
+radio
+avis
+telefon
+bilde
+sang
+gave
+invitasjon
+gjest
+bryllup
+sjokolade
+is
+toalett|do
+etasje
+trapp
+heis
+legitimasjon
+øyeblikk
+sekund
+ting
+sulten
+tørst
+søt

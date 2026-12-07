@@ -606,3 +606,67 @@ other
 next
 last
 enough
+thirteen
+fourteen
+fifteen
+sixteen
+seventeen
+eighteen
+nineteen
+forty
+fifty
+sixty
+seventy
+eighty
+ninety
+million
+second
+third
+quarter
+orange
+pink
+purple
+this
+how much
+there is|there are
+turn
+go for a walk|walk
+smoke
+laugh
+cry
+feel
+try
+use
+teach
+park
+book|reserve
+move
+marry|get married
+wake up
+get dressed
+go out
+watch TV|watch television
+listen
+television|TV
+radio
+newspaper
+telephone|phone
+picture
+song
+gift|present
+invitation
+guest
+wedding
+chocolate
+ice cream
+toilet
+floor
+stairs
+elevator|lift
+ID card|ID
+moment
+second
+thing
+hungry
+thirsty
+sweet

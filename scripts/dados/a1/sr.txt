@@ -606,3 +606,67 @@ drugi
 sledeći
 poslednji
 dosta|dovoljno
+trinaest
+četrnaest
+petnaest
+šesnaest
+sedamnaest
+osamnaest
+devetnaest
+četrdeset
+pedeset
+šezdeset
+sedamdeset
+osamdeset
+devedeset
+milion
+drugi
+treći
+četvrt
+narandžast
+roze|ružičast
+ljubičast
+ovaj
+koliko
+ima
+skrenuti
+šetati
+pušiti
+smejati se
+plakati
+osećati
+pokušati|probati
+koristiti
+predavati|učiti
+parkirati
+rezervisati
+seliti se
+venčati se|oženiti se|udati se
+probuditi se
+obući se
+izaći
+gledati televiziju
+slušati
+televizor
+radio
+novine
+telefon
+slika
+pesma
+poklon
+pozivnica|poziv
+gost
+venčanje|svadba
+čokolada
+sladoled
+toalet|WC
+sprat
+stepenice
+lift
+lična karta
+trenutak|momenat
+sekunda
+stvar
+gladan
+žedan
+sladak

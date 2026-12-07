@@ -606,3 +606,67 @@ ander
 volgend
 laatst
 genoeg
+dertien
+veertien
+vijftien
+zestien
+zeventien
+achttien
+negentien
+veertig
+vijftig
+zestig
+zeventig
+tachtig
+negentig
+miljoen
+tweede
+derde
+kwart
+oranje
+roze
+paars
+deze|dit
+hoeveel
+er is|er zijn
+afslaan
+wandelen
+roken
+lachen
+huilen
+voelen
+proberen
+gebruiken
+lesgeven|onderwijzen
+parkeren
+boeken|reserveren
+verhuizen
+trouwen
+wakker worden
+aankleden
+uitgaan
+tv kijken|televisie kijken
+luisteren
+de televisie|de tv
+de radio
+de krant
+de telefoon
+het schilderij|de afbeelding
+het lied|het liedje
+het cadeau
+de uitnodiging
+de gast
+de bruiloft
+de chocolade
+het ijs
+het toilet|de wc
+de verdieping
+de trap
+de lift
+het identiteitsbewijs|de id-kaart
+het moment
+de seconde
+het ding
+hongerig|honger hebben
+dorstig|dorst hebben
+zoet
