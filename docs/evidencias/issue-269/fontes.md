@@ -1,0 +1,10 @@
+# Pesquisa de fontes — issue 269
+
+Consultadas na web nesta rodada, sem copiar exercícios nem falas:
+
+- CLE International: [Le français pour tous A1/A2 (recursos do ISBN 9782090395044)](https://le-francais-pour-tous.cle-international.com/9782090395044) e [índice público das unidades e recursos em PDF](https://le-francais-pour-tous.cle-international.com/9782090395044/assets/list). As dez unidades foram verificadas pela ordem dos tópicos dos recursos. O sumário impresso e o número da edição não foram acessíveis; a distinção das cinco primeiras unidades como A1 e das cinco seguintes como A2 é uma decisão didática nossa. O ano 2024 e a autoria são confirmados no [catálogo da biblioteca municipal de Auxerre](https://www.bm-auxerre.fr/node/22951430).
+- Conselho da Europa: [descrições de níveis de referência realizadas, seção Français](https://www.coe.int/fr/web/common-european-framework-reference-languages/reference-level-descriptions-rlds-developed-so-far): Beacco e Porquier, *Niveau A1 pour le français*, Didier, 2007, ISBN 978-2-278-05642-5. [Ficha da edição digital Didier](https://didierfle.com/produit/les-referentiels-niveau-a1-livre-numerique/): confirma autoria e propósito de inventário didático. O texto integral do Référentiel não foi consultado.
+- FEI: [Inventaire linguistique des contenus clés des niveaux du CECRL](https://www.france-education-international.fr/document/cecrl), pp. 22, 54 e 56: cruzamento do cenário de compras, temas de vocabulário e funções A1. Não é uma lista oficial de itens da prova.
+- FEI: [Manuel du candidat DELF A1](https://france-education-international.fr/document/manuel-candidat-delf-a1), atualização dezembro de 2021, p. 7, seção 2.4.1; quatro provas (compreensões oral e escrita, produções oral e escrita). As quatro correspondências diretas são itens `hab` fora do chat; objetivos e exemplos são nossos.
+
+Os títulos, frases-modelo, nível por tópico e objetivos locais são de autoria do currículo. Os itens de pronúncia não são aferidos por texto; o simulado é objetivo de preparação, não uma prova já implementada.

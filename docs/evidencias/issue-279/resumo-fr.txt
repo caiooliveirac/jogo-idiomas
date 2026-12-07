@@ -1,0 +1,7 @@
+fr fr-2026.12.1: 62 itens
+  francais-pour-tous     48 itens · ouve e diz 23 · só ouve 8 · falta 14 · sem forma 3
+  referentiel-a1         26 itens · ouve e diz 14 · só ouve 6 · falta 6 · sem forma 0
+  inventaire-cecr        26 itens · ouve e diz 14 · só ouve 6 · falta 6 · sem forma 0
+  delf-a1                 7 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 7
+  jogo-strasbourg         7 itens · ouve e diz 7 · só ouve 0 · falta 0 · sem forma 0
+
