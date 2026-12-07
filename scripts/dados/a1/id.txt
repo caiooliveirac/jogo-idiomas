@@ -1,0 +1,672 @@
+dan
+atau
+tetapi|tapi
+tidak|bukan
+tidak ada|tak satu pun
+tidak|bukan
+ya
+saya|aku
+kamu|Anda
+dia
+dia|mereka
+itu|ia
+kami|kita
+kalian|Anda sekalian
+saya punya|-ku
+kamu punya|-mu
+adalah|ada
+punya|mempunyai
+menjadi
+bisa|dapat
+harus
+mau|ingin
+ingin|mau
+suka
+boleh
+sebaiknya|seharusnya
+di|dalam
+di atas|pada
+dari|keluar dari
+dengan
+setelah|sesudah
+dari
+ke|kepada
+untuk
+tanpa
+sampai
+sejak
+di depan|sebelum
+di belakang
+di samping|di sebelah
+di atas|tentang
+di bawah
+di antara|antara
+di seberang
+siapa
+apa
+di mana|mana
+dari mana
+ke mana
+bagaimana
+kapan
+mengapa|kenapa
+yang mana|mana
+karena
+kalau|jika|ketika
+bahwa
+sebab|karena
+juga
+hanya|cuma
+masih
+sudah
+sangat|sekali
+banyak
+sedikit
+lebih
+seluruh|cukup
+di sini|sini
+di sana|sana
+sekarang
+hari ini
+besok
+kemarin
+selalu
+sering
+kadang-kadang|kadang
+tidak pernah
+segera|sebentar lagi
+nanti
+langsung|segera
+lalu|kemudian
+pertama|dulu
+bersama|bersama-sama
+sendiri
+dengan senang hati
+mungkin
+sayangnya
+tentu|tentu saja
+sungguh|benar-benar
+tepat|persis
+lagi
+sesuatu
+tidak ada apa-apa
+semuanya|semua
+semua orang|semua
+setiap|tiap
+kiri
+kanan
+lurus
+atas|ke atas
+bawah|ke bawah
+di luar|luar
+di dalam|dalam
+di sebelah
+kembali
+tolong|silakan
+terima kasih
+halo|selamat pagi
+selamat tinggal|dadah
+permisi|maaf
+oke|baik
+nol
+satu
+dua
+tiga
+empat
+lima
+enam
+tujuh
+delapan
+sembilan
+sepuluh
+sebelas
+dua belas
+dua puluh
+tiga puluh
+seratus|ratus
+seribu|ribu
+pertama
+setengah
+Senin
+Selasa
+Rabu
+Kamis
+Jumat
+Sabtu
+Minggu
+Januari
+Februari
+Maret
+April
+Mei
+Juni
+Juli
+Agustus
+September
+Oktober
+November
+Desember
+musim semi
+musim panas
+musim gugur
+musim dingin
+waktu
+hari
+minggu|pekan
+bulan
+tahun
+jam
+menit
+jam
+pagi
+siang
+sore
+malam
+malam
+akhir pekan
+ulang tahun
+tanggal
+janji|janji temu
+istirahat
+liburan|cuti
+hari libur|hari raya
+festival|pesta
+pesta
+pagi-pagi|awal
+terlambat|telat
+tepat waktu
+manusia
+orang-orang|orang
+orang
+pria|laki-laki
+wanita|perempuan
+anak
+anak laki-laki
+anak perempuan
+keluarga
+orang tua
+ayah|bapak
+ibu
+anak laki-laki|putra
+anak perempuan|putri
+kakak laki-laki|adik laki-laki|saudara
+kakak perempuan|adik perempuan|saudari
+saudara kandung|saudara
+kakek
+nenek
+kakek
+nenek
+cucu laki-laki|cucu
+cucu perempuan|cucu
+paman|om
+bibi|tante
+teman
+pacar
+tetangga
+rekan kerja
+tuan|bapak
+nama
+nama depan
+nama keluarga
+umur|usia
+alamat
+nomor telepon
+nomor|angka
+email|surel
+HP|ponsel
+negara
+kota
+desa
+bahasa
+bahasa Jerman
+bahasa Inggris
+lajang|belum menikah
+menikah|sudah menikah
+bernama|nama
+datang
+tinggal
+hidup
+pergi
+menyetir|mengendarai
+terbang
+lari|berlari
+membuat|bikin
+melakukan|berbuat
+bekerja|kerja
+belajar
+kuliah|belajar
+berbicara|bicara
+berkata|bilang
+bertanya|tanya
+menjawab|jawab
+bercerita|menceritakan
+mengerti|paham
+tahu
+kenal|mengenal
+berpikir|pikir
+percaya
+berarti|maksud
+melihat|lihat
+mendengar|dengar
+melihat|menonton
+membaca|baca
+menulis|tulis
+menghitung|hitung
+bermain|main
+bernyanyi|menyanyi
+menari
+berenang
+bepergian|jalan-jalan
+mengunjungi|berkunjung
+bertemu|ketemu
+menemukan
+mencari|cari
+perlu|butuh
+mengambil|ambil
+memberi|kasih
+membawa|bawa
+mengambil|menjemput
+membeli|beli
+menjual|jual
+membayar|bayar
+harganya|berharga
+memesan|pesan
+makan
+minum
+memasak|masak
+memanggang
+tidur
+bangun
+mandi
+mencuci|cuci
+membersihkan
+mulai|memulai
+berhenti
+membuka|buka
+menutup|tutup
+membantu|bantu|menolong
+menunggu|tunggu
+tinggal|tetap
+berdiri
+duduk
+berbaring
+menaruh|meletakkan
+milik|termasuk
+suka|menyukai
+mencintai|cinta|sayang
+mengucapkan|ingin
+berharap
+berlangsung|lama
+ikut
+belanja|berbelanja
+tiba|sampai
+berangkat
+ganti|pindah
+naik
+turun
+memanggil|panggil
+menelepon|telepon
+mengirim|kirim
+menunjukkan|tunjuk
+menjelaskan
+mengulang|ulang
+mengeja|eja
+mengisi|isi
+menandatangani|tanda tangan
+menyewa|sewa
+memperbaiki
+membangun
+melukis|mengecat
+memotret|foto
+merayakan
+menang
+kalah|kehilangan
+lupa|melupakan
+membawa|bawa
+terjadi
+sakit
+sarapan
+makan siang
+makan malam
+roti
+roti
+kue
+telur
+keju
+sosis
+daging
+ikan
+ayam
+sayur|sayuran
+kentang
+nasi|beras
+mi|mie
+salad
+sup|sop
+buah
+apel
+pir
+pisang
+jeruk
+tomat
+mentega
+gula
+garam
+susu
+air
+kopi
+teh
+jus
+bir
+anggur
+minuman
+gelas
+botol
+cangkir
+piring
+potong|buah
+kilo
+liter
+gram
+bungkus|paket
+kantong|tas plastik
+menu
+bon|tagihan
+restoran|rumah makan
+kafe
+toko roti
+supermarket|pasar swalayan
+pasar
+toko
+mal|toserba
+harga
+uang
+murah
+mahal
+penawaran|diskon
+kasir
+ukuran
+pakaian|baju
+celana
+kemeja
+jaket
+mantel
+gaun
+rok
+sepatu
+tas
+warna
+merah
+biru
+hijau
+kuning
+hitam
+putih
+abu-abu
+cokelat|coklat
+rumah
+apartemen
+kamar|ruang
+dapur
+kamar mandi
+kamar tidur
+ruang tamu
+kebun|taman
+balkon
+pintu
+jendela
+meja
+kursi
+tempat tidur|ranjang
+lemari
+sofa
+lampu
+kunci
+sewa
+alun-alun|lapangan
+jalan
+jalan
+sudut|pojok
+perempatan
+lampu lalu lintas|lampu merah
+jembatan
+stasiun
+halte
+bandara|bandar udara
+kantor pos
+bank
+apotek
+rumah sakit
+gereja
+museum
+bioskop
+teater
+sekolah
+universitas
+hotel
+taman
+pusat
+tengah
+informasi
+papan|tanda
+kartu|tiket
+peta
+kereta|kereta api
+bus|bis
+trem
+kereta bawah tanah|MRT
+mobil
+taksi
+sepeda
+pesawat|pesawat terbang
+kapal
+perahu
+tiket|karcis
+peron
+perjalanan
+koper
+bagasi
+paspor
+kedatangan
+keberangkatan
+pintu keluar|keluar
+pintu masuk|masuk
+pekerjaan|kerja
+profesi|pekerjaan
+perusahaan
+kantor
+bos|atasan
+guru
+dokter
+tukang roti
+mahasiswa
+murid|pelajar|siswa
+bengkel|lokakarya
+kursus
+ujian
+pertanyaan
+jawaban
+kata
+kalimat
+teks
+buku
+buku tulis
+pulpen|pena
+kertas
+surat
+kartu pos
+formulir
+komputer
+internet
+pesan
+masalah
+bantuan
+ide|gagasan
+contoh
+badan|tubuh
+kepala
+mata
+telinga
+hidung
+mulut
+gigi
+rambut
+leher
+lengan
+tangan
+jari
+perut
+punggung
+kaki
+kaki|telapak kaki
+sakit
+sehat
+capek|lelah
+rasa sakit|nyeri
+demam
+pilek|flu
+pil|obat
+cuaca
+matahari
+hujan
+salju
+angin
+awan
+hujan|turun hujan
+bersinar
+hangat
+dingin
+panas
+derajat
+anjing
+kucing
+binatang|hewan
+pohon
+bunga
+gunung
+danau
+laut
+sungai
+hutan
+alam
+hobi
+olahraga
+sepak bola
+musik
+film
+foto
+permainan|game
+konser
+tamasya|darmawisata
+baik|bagus
+buruk|jelek
+cantik|indah
+besar
+kecil
+tua|lama
+baru
+muda
+panjang
+pendek
+cepat
+lambat|pelan
+mudah|gampang
+sulit|susah
+benar|betul
+salah
+penting
+menarik
+hebat|bagus sekali
+enak|lezat
+segar
+penuh|kenyang
+kosong
+buka|terbuka
+tutup|tertutup
+bebas|kosong|gratis
+terisi|sibuk
+rusak
+siap
+dekat
+jauh
+terang
+gelap
+keras|berisik
+pelan|tenang
+tenang
+baik|menyenangkan
+ramah
+bahagia|senang
+senang|gembira
+sedih
+lucu
+mungkin|bisa
+berbeda|lain
+lain
+berikutnya|depan
+terakhir
+cukup
+tiga belas
+empat belas
+lima belas
+enam belas
+tujuh belas
+delapan belas
+sembilan belas
+empat puluh
+lima puluh
+enam puluh
+tujuh puluh
+delapan puluh
+sembilan puluh
+juta|sejuta
+kedua
+ketiga
+seperempat|perempat
+oranye|jingga
+merah muda|pink
+ungu
+ini
+berapa
+ada
+belok
+jalan-jalan
+merokok
+tertawa
+menangis
+merasa
+mencoba|coba
+memakai|menggunakan
+mengajar
+parkir
+memesan|reservasi
+pindah rumah|pindah
+menikah
+bangun tidur|terbangun
+berpakaian|pakai baju
+keluar|pergi keluar
+menonton TV|nonton TV
+mendengarkan
+televisi|TV
+radio
+koran|surat kabar
+telepon
+gambar|lukisan
+lagu
+hadiah|kado
+undangan
+tamu
+pernikahan
+cokelat|coklat
+es krim
+toilet|WC
+lantai
+tangga
+lift
+KTP|kartu identitas
+saat|sebentar
+detik
+barang|hal
+lapar
+haus
+manis

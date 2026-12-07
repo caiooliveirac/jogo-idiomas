@@ -1,0 +1,731 @@
+iako|mada
+zato|stoga
+ipak|međutim
+dok
+čim
+da li|li
+da bi
+umesto
+osim
+oba
+ili
+ni
+skoro|gotovo
+jedva
+verovatno
+sigurno|svakako
+posebno|naročito
+konačno|najzad
+odjednom|iznenada
+odmah
+u međuvremenu
+nedavno
+u budućnosti
+pre toga|ranije
+posle|nakon toga
+prvo|najpre
+na kraju
+jednom
+dvaput|dva puta
+svejedno|ionako
+svuda
+negde
+nigde
+neko
+niko
+jedan drugog|međusobno
+sam
+prilično
+previše
+malo
+prošlost
+budućnost
+sadašnjost
+vek
+decenija
+kalendar
+rok
+početak
+kraj
+sredina
+dnevni|svakodnevni
+nedeljni
+mesečni
+godišnji
+prošli put
+sledeći put
+ponoć
+zora
+godišnje doba
+trajanje
+nameštaj
+polica
+tepih
+zavesa
+ogledalo
+jastuk
+ćebe
+peškir
+sapun
+šampon
+četkica za zube
+grejanje
+struja
+smeće
+veš-mašina
+frižider
+šporet
+rerna
+mašina za sudove
+mikrotalasna
+zid
+pod
+plafon
+krov
+podrum
+prizemlje
+stanodavac
+podstanar|stanar
+kvart|naselje
+depozit
+ugovor
+oglas
+kvadratni metar
+useliti se
+iseliti se
+pospremiti
+peglati
+okačiti
+uključiti
+isključiti
+recept
+sastojak
+obrok
+užina
+dezert|desert
+predjelo
+glavno jelo
+govedina
+svinjetina
+šunka
+luk
+beli luk
+šargarepa
+krastavac
+limun
+jagoda
+grožđe
+trešnja
+ulje
+sirće
+biber
+brašno
+med
+džem|pekmez
+jogurt
+pavlaka
+kašika
+viljuška
+nož
+lonac|šerpa
+tiganj
+činija
+salveta
+bakšiš|napojnica
+vegetarijanski
+ljut
+kiseo
+slan
+gorak
+imati ukus|probati
+kupac|mušterija
+prodavac
+račun|priznanica
+kusur
+novčić
+novčanica
+kreditna kartica
+račun
+popust
+kvalitet
+marka|brend
+proizvod
+isporuka|dostava
+porudžbina
+garancija
+žalba|reklamacija
+zameniti
+probati
+štedeti
+trošiti
+pozajmiti od
+pozajmiti
+isporučiti|dostaviti
+uporediti
+izabrati
+brojati
+meriti
+pakovati
+raspakovati
+umotati|zapakovati
+džemper
+majica
+farmerke
+čarapa
+čizma
+šešir
+kapa
+šal
+rukavica
+kaiš
+naočare
+kišobran
+prsten
+ručni sat|sat
+odelo
+džep
+dugme
+moda
+stil
+šara|uzorak
+tesan|uzak
+širok
+udoban
+elegantan
+moderan
+lep|zgodan
+ružan
+vitak
+debeo
+visok
+zdravlje
+bolest
+lek
+recept
+pacijent
+medicinska sestra
+zubar
+hitan slučaj
+hitna pomoć
+nesreća|nezgoda
+povreda
+krv
+srce
+koža
+kost
+koleno
+rame
+lice
+brada
+kašalj
+glavobolja
+grip
+alergija
+osiguranje
+dijeta
+kašljati
+odmarati se
+oporaviti se
+pregledati
+osećaj
+strah
+radost
+bes|ljutnja
+briga
+sreća
+ljubav
+nada
+iznenađenje
+dosada
+ljut
+nervozan
+uplašen
+ponosan
+usamljen
+znuđen|dosadno mu je
+zadovoljan
+razočaran
+iznenađen
+uzbuđen
+učtiv|pristojan
+nepristojan|bezobrazan
+iskren|pošten
+strpljiv
+lenj
+vredan
+stidljiv
+radoznao
+strog
+velikodušan|darežljiv
+veza|odnos
+par
+muž
+žena|supruga
+partner
+beba
+mladost
+odrasla osoba
+penzioner
+poznanik
+rođak
+poseta
+susret|sastanak
+razgovor
+svađa
+razvod
+rođenje
+smrt
+sahrana
+čestitka
+rastati se
+upoznati
+pozvati
+čestitati
+svađati se
+ljubiti
+zagrliti
+verovati
+nedostajati
+radno mesto
+prijava
+razgovor za posao
+plata
+zaposleni
+poslodavac
+tim
+služba za korisnike
+sastanak
+projekat
+zadatak
+iskustvo
+veština
+obuka|obrazovanje
+praksa
+nezaposlen
+penzija
+prekovremeni rad
+smena
+fabrika
+industrija
+inženjer
+advokat
+policajac
+kuvar
+konobar
+mehaničar
+poljoprivrednik|seljak
+zanatlija
+novinar
+umetnik
+muzičar
+sekretar|sekretarica
+menadžer|direktor
+zarađivati
+prijaviti se
+zaposliti
+otpustiti
+uspeti
+obrazovanje
+predmet
+čas|nastava
+domaći zadatak|domaći
+ocena
+svedočanstvo|sertifikat
+diploma
+biblioteka
+rečnik
+gramatika
+rečnik|vokabular
+greška
+znanje
+matematika
+istorija
+geografija
+nauka
+učionica
+tabla
+olovka
+položiti
+pasti
+vežbati
+prevoditi
+izgovarati
+ispravljati
+pripremiti
+sećati se|setiti se
+zabeležiti
+opisati
+putovanje
+turistička agencija
+turista
+znamenitost
+vodič
+suvenir
+rezervacija
+jednokrevetna soba
+dvokrevetna soba
+recepcija
+granica
+carina
+viza
+inostranstvo
+stranac
+kašnjenje
+veza
+red vožnje
+mesto|sedište
+let
+autoput
+saobraćaj
+gužva|zastoj
+benzinska pumpa
+parking
+vozač
+vozačka dozvola
+motor|motocikl
+kamion
+luka
+šator
+kampovanje
+plaža
+ostrvo
+obala
+sleteti
+poleteti
+preći
+izgubiti se
+opština|gradska kuća
+policija
+vatrogasci
+ambasada
+ustanova|kancelarija
+prijava|registracija
+red
+komšiluk
+zgrada
+kula
+dvorac|zamak
+spomenik
+fontana
+trotoar
+pešački prelaz
+pešak
+zoološki vrt
+bazen
+stadion
+frizer
+perionica
+kiosk
+galerija
+izložba
+događaj
+ulaz|ulaznica
+radno vreme
+periferija
+glavni grad
+životna sredina
+klima
+temperatura
+oluja
+grmljavina
+magla
+led
+nebo
+zvezda
+mesec
+zemlja
+svet
+pejzaž
+polje|njiva
+livada
+brdo
+dolina
+kamen
+pesak
+trava
+list
+biljka
+ptica
+konj
+krava
+svinja
+ovca
+insekt
+reciklaža
+energija
+zagađenje
+štititi
+baciti
+razdvajati
+rasti
+padati sneg
+duvati
+sunčan
+oblačan
+mokar
+mediji
+vesti
+emisija
+reklama
+članak
+časopis
+naslov
+ekran
+tastatura
+lozinka|šifra
+sajt
+aplikacija
+fajl|datoteka
+podaci
+baterija
+punjač
+kamera|fotoaparat
+video
+poziv
+telefonska sekretarica
+koverta
+marka
+paket
+pošiljalac
+primalac
+preuzeti|skinuti
+postaviti|okačiti
+sačuvati
+obrisati
+štampati
+kliknuti
+kucati
+prijaviti se|ulogovati se
+četovati
+poslati
+dobiti
+odgovoriti
+obavestiti
+izveštavati
+diskutovati|raspravljati
+slobodno vreme
+klub
+tim|ekipa
+utakmica
+gol
+igrač
+navijač
+lopta
+tenis
+košarka
+teretana
+planinarenje
+vožnja biciklom
+umetnost
+kultura
+književnost
+roman
+pesma
+slikarstvo
+instrument
+gitara
+klavir
+bend
+ples
+karta|ulaznica
+predstava
+glumac
+publika
+planinariti
+voziti bicikl
+trčati|džogirati
+skijati
+penjati se
+trenirati
+skupljati|sakupljati
+plesti
+opustiti se
+uživati
+aplaudirati
+učestvovati
+praznik
+Božić
+Uskrs
+Nova godina
+tradicija
+običaj
+religija|vera
+sveća
+ukras|dekoracija
+proslava
+prihvatiti
+odbiti
+složiti se
+dozvoliti
+zabraniti
+odlučiti
+planirati
+organizovati
+obećati
+predložiti
+preporučiti
+savetovati
+upozoriti
+žaliti se
+izviniti se
+zahvaliti
+pozdraviti
+predstaviti
+zamisliti
+sumnjati
+pitati se
+primetiti
+prepoznati
+promeniti
+poboljšati
+rasti|porasti
+opadati|pasti
+razviti
+proizvoditi
+stvoriti
+uništiti
+slomiti|pokvariti
+pasti
+ispustiti
+baciti
+uhvatiti
+vući
+gurati
+nositi
+podići
+držati
+sakriti
+spasti
+boriti se
+ubiti
+umreti
+roditi se
+odrasti
+vaspitavati
+hraniti
+brinuti se
+proveriti
+kontrolisati
+meriti
+odgovarati|pristajati
+stajati|pristajati
+mešati
+seći
+kuvati|provriti
+pržiti
+smrznuti
+topiti se
+goreti
+mirisati
+dodirnuti
+kucati
+zvoniti
+šaputati
+vikati
+smešiti se
+sanjati
+čekati
+žuriti
+kasniti
+navići se
+interesovati se
+radovati se
+bojati se
+biti u pravu
+zavisiti
+potreban|neophodan
+koristan
+opasan
+bezbedan|siguran
+čist
+prljav
+suv
+mekan
+tvrd
+težak
+lak
+debeo
+tanak
+širok
+uzak
+dubok
+visok
+nizak
+okrugao
+oštar
+jak
+slab
+bogat
+siromašan
+poznat|slavan
+popularan
+normalan
+čudan
+tipičan
+privatan
+javan
+stran
+međunarodni
+nacionalni
+jednostavan
+komplikovan
+uzbudljiv
+dosadan
+užasan|strašan
+divan
+savršen
+pravi|stvaran
+lažan
+sličan
+isti
+ceo
+jedini
+glavni
+živ
+mrtav
+trudna
+razveden
+tih
+bučan
+pun|prepun
+praktičan
+besplatan
+razlog
+rezultat
+efekat|učinak
+cilj
+plan
+mišljenje
+savet
+odluka
+mogućnost
+šansa
+opasnost
+razlika
+prednost
+mana|nedostatak
+pravilo
+zakon
+pravo
+dužnost
+sloboda
+mir
+rat
+politika
+vlada
+društvo
+stanovništvo
+ekonomija|privreda
+uspeh
+istina
+tajna
+san
+sećanje
+činjenica
+situacija
+stanje
+deo
+vrsta
+način
+količina
+procenat
