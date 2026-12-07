@@ -1,6 +1,9 @@
 // Desafios pedagógicos versionados e previsão da aventura de Freiburg (só dados).
 // Mesma cena e mesmos nós em A1/A2/B1: só suporte e complexidade mudam em `porNivel`.
 import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/pedagogia.ts'
+import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
+import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
+import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 
 export const DESAFIO_BARCO: ChallengeDef = {
   // ID estável da proposta original; sem mp3 do barco a modalidade entregue é textual.
@@ -108,8 +111,6 @@ export const QUEST_FREIBURG: QuestDef = {
   bloqueadaPorNivel: false,
 }
 
-export const QUESTS: QuestDef[] = [QUEST_FREIBURG]
-
 // Cartões já entregues pela UI (corrida e Strasbourg), agora no mesmo catálogo.
 export const DESAFIO_CORRIDA: ChallengeDef = {
   id: 'corrida-baechle', v: CHALLENGE_SCHEMA, lang: 'de',
@@ -193,3 +194,35 @@ export const DESAFIO_THEO_BIS: ChallengeDef = {
   vocabAlvo: ['la valse', 'l’accordéon', 'la musique', 'la rivière', 'le bis', 'la dédicace', 'calme', 'joyeux'],
   interesse: { id: 'interesse:musica-ill', titulo: 'Música à beira do Ill', detalhe: 'Pedir uma melodia ao Théo, voltar para o bis e guardar sua dedicatória.' },
 }
+
+// Catálogo completo de desafios e opções simultâneas em Freiburg (regras 1 e 2: >= 7 opções sem história linear).
+// `DESAFIOS_FREIBURG` acima permanece intacto (2 desafios base do MVP) para total retrocompatibilidade.
+export const DESAFIOS_FREIBURG_JSON: ChallengeDef[] = [
+  ...(freiburgStorylets.challenges as ChallengeDef[]),
+  ...(freiburgMundo.challenges as ChallengeDef[]),
+]
+
+export const DESAFIOS_FREIBURG_COMPLETO: ChallengeDef[] = [
+  ...DESAFIOS_FREIBURG,
+  DESAFIO_CORRIDA,
+  ...DESAFIOS_FREIBURG_JSON,
+]
+
+const questFor = (city: string, ch: ChallengeDef): QuestDef => ({
+  id: ch.contexto.quest, v: CHALLENGE_SCHEMA, city, lang: ch.lang, titulo: ch.titulo,
+  resumo: ch.interesse?.detalhe ?? ch.mecanismo,
+  interesses: ch.interesse ? [ch.interesse.id] : [city],
+  desafios: [ch], oportunidades: {}, nivelSugerido: 'A1', bloqueadaPorNivel: false,
+})
+
+export const QUESTS_FREIBURG: QuestDef[] = [
+  QUEST_FREIBURG,
+  questFor('freiburg', DESAFIO_CORRIDA),
+  ...DESAFIOS_FREIBURG_JSON.map(ch => questFor('freiburg', ch)),
+]
+
+export const QUESTS: QuestDef[] = [
+  ...QUESTS_FREIBURG,
+  ...(strasbourgPack.challenges as ChallengeDef[]).map(ch => questFor('strasbourg', ch)),
+  questFor('strasbourg', DESAFIO_THEO_BIS),
+]

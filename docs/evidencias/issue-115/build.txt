@@ -1,0 +1,19 @@
+
+> build
+> vite build && node scripts/escala.mjs --json > dist/escala.json
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 73 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         31.60 kB │ gzip:   7.17 kB
+dist/assets/calibracao-ui-ByIapHBf.js    2.53 kB │ gzip:   1.44 kB
+dist/assets/index-DP2gQeOY.js            2.76 kB │ gzip:   1.33 kB
+dist/assets/main-BbBKWwbQ.js           219.36 kB │ gzip:  66.76 kB
+dist/assets/input-BYLEsziK.js          385.36 kB │ gzip: 113.63 kB
+dist/assets/three-BvS7uExg.js          694.46 kB │ gzip: 175.96 kB
+
+✓ built in 450ms
+
+exit=0

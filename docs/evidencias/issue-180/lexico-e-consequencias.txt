@@ -1,0 +1,103 @@
+=== npm run lexico ===
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 83 cenas, 475 falas, 5.7 palavras/fala, 98.6% na faixa do nível · palavras-alvo em uso: 97, em um lugar só 17, nunca ditas pelo jogador 27
+freiburg A2: 83 cenas, 467 falas, 8.2 palavras/fala, 98.1% na faixa do nível · palavras-alvo em uso: 103, em um lugar só 14, nunca ditas pelo jogador 27
+freiburg B1: 83 cenas, 468 falas, 11 palavras/fala, 97.9% na faixa do nível · palavras-alvo em uso: 103, em um lugar só 14, nunca ditas pelo jogador 28
+strasbourg A1: 31 cenas, 165 falas, 7.9 palavras/fala, 98.2% na faixa do nível · palavras-alvo em uso: 41, em um lugar só 7, nunca ditas pelo jogador 9
+strasbourg A2: 31 cenas, 164 falas, 10.8 palavras/fala, 97.4% na faixa do nível · palavras-alvo em uso: 41, em um lugar só 7, nunca ditas pelo jogador 9
+strasbourg B1: 31 cenas, 164 falas, 14.9 palavras/fala, 96.2% na faixa do nível · palavras-alvo em uso: 38, em um lugar só 5, nunca ditas pelo jogador 7
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+
+=== npm run consequencias ===
+
+> consequencias
+> node scripts/consequencias.mjs
+
+200 flags · 35 do motor
+
+Escolhas gravadas que ninguém lembra depois (21): consequência por escrever
+  boot:blau  ← freiburg/sommer_c4
+  boot:gruen  ← freiburg/sommer_c4
+  boot:rot  ← freiburg/sommer_c4
+  camille:mapa-lido  ← strasbourg/camille_oi
+  camille:orientou  ← strasbourg/camille_plano
+  henri:conhecido  ← strasbourg/henri_weber_oi
+  hug:karte-voll  ← freiburg/hug_karte
+  hug:ohne  ← freiburg/hug_ohne
+  hug:stempel  ← freiburg/hug_c2
+  joris:strasbourg  ← strasbourg/joris_str
+  lenz:1120  ← freiburg/lenz_sonntag
+  lenz:stempel  ← freiburg/lenz_c2
+  mia:apfel  ← freiburg/mia_apfel
+  nico:traum  ← freiburg/nico_oi
+  pao:meier  ← freiburg/meier_oi
+  pao:meier:korrigiert  ← freiburg/meier_c2
+  pao:yilmaz  ← freiburg/yilmaz_c2
+  pista:colmar  ← strasbourg/joris_str  (o código só trata o prefixo pista:)
+  pista:henri  ← strasbourg/henri_oi  (o código só trata o prefixo pista:)
+  sommer:kaffee  ← freiburg/sommer_kaffee
+  vogt:kaese  ← freiburg/vogt_kaese
+
+Só quem gravou lembra (43): ninguém mais na cidade reage
+  ana:weg  ← freiburg/ana_oi · lembra: ana
+  boot:gemessen  ← freiburg/sommer_c2 · lembra: sommer
+  boot:gesaegt  ← freiburg/sommer_c3 · lembra: sommer
+  hanna:cheio  ← freiburg/hanna_oi · lembra: hanna
+  hanna:desconto  ← freiburg/hanna_oi, freiburg/hanna_retorno · lembra: hanna
+  hanna:feito  ← freiburg/hanna_compra · lembra: hanna
+  henri  ← strasbourg/henri_livro · lembra: henri
+  henri:cortes  ← strasbourg/henri_weber_oi · lembra: henri
+  henri:direto  ← strasbourg/henri_weber_oi · lembra: henri
+  hug:du  ← freiburg/hug_du · lembra: hug
+  hug:stammkunde  ← freiburg/hug_dia, freiburg/hug_ohne · lembra: hug
+  item:Laugenstange  ← freiburg/hug_oi · lembra: hug
+  item:Nusszopf  ← freiburg/hug_oi · lembra: hug
+  jonas:acusou  ← freiburg/jonas_oi · lembra: kind
+  jonas:feito  ← freiburg/jonas_versao · lembra: kind
+  jonas:gentil  ← freiburg/jonas_oi, freiburg/jonas_calma · lembra: kind
+  klara:feito  ← freiburg/klara_placa · lembra: klara
+  klara:orientacao  ← freiburg/klara_oi · lembra: klara
+  kroko:glaubt  ← freiburg/jonas_kroko · lembra: kind
+  kroko:zweifel  ← freiburg/jonas_kroko · lembra: kind
+  lena:verdade  ← freiburg/hug_lena · lembra: hug
+  lukas:avaliou  ← freiburg/lukas_oi · lembra: lukas
+  lukas:cheio  ← freiburg/lukas_oi · lembra: lukas
+  lukas:desconto  ← freiburg/lukas_oi, freiburg/lukas_retorno · lembra: lukas
+  lukas:feito  ← freiburg/lukas_negocio · lembra: lukas
+  nico:kaffeerad  ← freiburg/nico_c4 · lembra: nico
+  nico:sommer  ← freiburg/nico_c2 · lembra: nico
+  nico:weg  ← freiburg/nico_oi · lembra: nico
+  opa:feito  ← freiburg/opa_bancada · lembra: opa
+  opa:receita  ← freiburg/opa_oi · lembra: opa
+  selin:turno  ← freiburg/selin_oi · lembra: selin
+  sommer:lektion  ← freiburg/sommer_oi · lembra: sommer
+  theo  ← strasbourg/theo_estreia_som · lembra: theo
+  theo:bis-concluido  ← strasbourg/theo_bis_tocar · lembra: theo
+  theo:bis-repetir  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-surpreender  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-tocou-alegre  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:estilo-alegre  ← strasbourg/theo_estreia, strasbourg/theo_oi · lembra: theo
+  theo:estilo-valsa  ← strasbourg/theo_estreia, strasbourg/theo_oi · lembra: theo
+  theo:ouviu  ← strasbourg/theo_estreia_som, strasbourg/theo_bis · lembra: theo
+  weber:detalhes  ← freiburg/weber_oi · lembra: weber
+  weber:entregue  ← freiburg/weber_strasbourg · lembra: weber
+  weber:feito  ← freiburg/weber_carta · lembra: weber
+
+Condições que nada grava (12): cena faltando ou erro de digitação
+  ausente:3  → freiburg/hug_dia
+  elo:de:bronze  → freiburg/hug_dia, freiburg/nico_dia, freiburg/hug_prova
+  elo:de:ouro  → freiburg/hug_dia, freiburg/hug_prova
+  elo:de:pronto  → freiburg/hug_prova
+  elo:fr:bronze  → strasbourg/henri_c2, strasbourg/henri_prova
+  elo:fr:prata  → strasbourg/henri_prova
+  elo:fr:pronto  → strasbourg/henri_prova
+  n:hug:dia@:1  → freiburg/hug_dia
+  n:hug:dia@:8  → freiburg/hug_dia, freiburg/hug_karte
+  tem:apfel  → freiburg/mia_apfel
+  tem:bergkaese  → freiburg/vogt_kaese
+  tem:kaffee  → freiburg/sommer_kaffee

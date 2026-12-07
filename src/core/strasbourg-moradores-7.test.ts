@@ -71,8 +71,9 @@ describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 
     expect(r.npcs).toBe(9)
     expect(r.npcs).toBeGreaterThanOrEqual(7)
     expect(r.nomes.npcs).toEqual(IDS)
-    expect(strasbourg.npcs.map(n => n.id)).toEqual(IDS)
-    expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
+    // (#21) Camille e Théo (storylets) entram depois dos 9 moradores com corpo, sem modelo próprio.
+    expect(strasbourg.npcs.map(n => n.id)).toEqual([...IDS, 'camille', 'theo'])
+    expect(strasbourg.npcs.filter(n => n.modelo).map(n => n.id)).toEqual(IDS)
     // os outros eixos não mudam: 13 fios da main, 3 ruas, 0 conversa livre
     expect(r.missoes).toBe(13)
     expect(r.ruas).toBe(3)
@@ -82,8 +83,10 @@ describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 
 
   it('9 corpos distintos, cada um no elenco sob a mesma chave do id, adulto, .glb no acervo; ocioso em pé sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; clipes: string[]; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
-    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(9)
-    for (const n of strasbourg.npcs) {
+    const comCorpo = strasbourg.npcs.filter(n => n.modelo)
+    expect(comCorpo.map(n => n.id)).toEqual(IDS)
+    expect(new Set(comCorpo.map(n => n.modelo)).size).toBe(9)
+    for (const n of comCorpo) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
       expect(p.modelo, n.id).toBe(n.modelo)

@@ -1,0 +1,17 @@
+Freiburg escala: 1.5 · Total NPCs (incl. Lena): 15
+hug        (-6.6, 21.5)     modelo=frau_hug        blocked=false routeOk=true [interativo]
+passant    (-40.5, 13.5)    modelo=-               blocked=false routeOk=true [figurante]
+mia        (40.5, 15.1)     modelo=mia             blocked=false routeOk=true [figurante]
+hoffmann   (42.9, 13.7)     modelo=jonas_hoffmann  blocked=false routeOk=true [figurante]
+yilmaz     (18.7, 4.5)      modelo=yilmaz          blocked=false routeOk=true [figurante]
+meier      (6.8, 4.5)       modelo=meier           blocked=false routeOk=true [figurante]
+joris      (-27, 9)         modelo=joris           blocked=false routeOk=true [ronda]
+jonas      (13.5, 14.1)     modelo=-               blocked=false routeOk=true [interativo]
+hanna      (9.5, 7.5)       modelo=-               blocked=false routeOk=true [interativo]
+opa        (3, -24.75)      modelo=-               blocked=false routeOk=true [interativo]
+klara      (-30, 19.2)      modelo=-               blocked=false routeOk=true [interativo]
+lukas      (-12, -26.25)    modelo=-               blocked=false routeOk=true [interativo]
+weber      (36, -6)         modelo=-               blocked=false routeOk=true [interativo]
+flanierer  (-36, -22.5)     modelo=-               blocked=false routeOk=true [figurante]
+lena       (30, 14.1)       modelo=lena            blocked=false routeOk=true [interativo]
+Menor distância entre NPCs interativos: jonas <-> hanna = 7.72 m

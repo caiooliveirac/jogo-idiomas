@@ -1,0 +1,31 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs
+
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  18 passed (18)
+      Tests  200 passed (200)
+   Start at  00:38:47
+   Duration  19.11s (tests 91%, import 5%, transform 4%)
+
+    Isolate  18 workers spawned · ~113ms startup each (spawn + environment, per file)
+             at least ~1.92s faster with isolate: false — reuses workers across files instead of one per file
+
+peso fixo por sessão (CLAUDE.md + descrições das skills + skill jogo-sessao + decisões + pendentes + último handoff): 3.5 KB ≈ 1014 tokens
+
+> build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 23.72 kB │ gzip:   5.72 kB
+dist/assets/index-hsPqWxAe.js  412.11 kB │ gzip: 123.87 kB
+dist/assets/three-CwlQvP5e.js  569.60 kB │ gzip: 143.06 kB
+
+✓ built in 226ms

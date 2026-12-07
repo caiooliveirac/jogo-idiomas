@@ -149,7 +149,12 @@ export interface PainelOpts {
   outroAberto(): boolean
   bot: boolean
   /** guias Idioma, Herói e Bolsa (ficha) */
-  ficha: { ped(): SheetPedagogyState; onChange(): void; abrirMissao(id: string): void }
+  ficha: {
+    ped(): SheetPedagogyState; onChange(): void; abrirMissao(id: string): void
+    /** mundo não linear (#21): resumo do Diário e "Ir até" morador na guia Herói */
+    abrirDiario?(): void
+    irAteMorador?(npcId: string): void
+  }
   /** 🧭 Trilha de lições do currículo da cidade (HTML pronto: ui/trilha.ts). */
   trilha(g: Game): string
 }
@@ -199,6 +204,8 @@ export function createPainel(o: PainelOpts): Painel {
       const ped = o.ficha.ped()
       pagina.innerHTML = fichaAbas(g, ped)[abaAtual]
       ligarFicha(pagina, g, o.ficha.onChange, () => desenharAba(g), ped, id => { fechar(); o.ficha.abrirMissao(id) })
+      pagina.querySelector<HTMLButtonElement>('[data-open-diary]')?.addEventListener('click', () => { fechar(); o.ficha.abrirDiario?.() })
+      pagina.querySelectorAll<HTMLButtonElement>('[data-sheet-goto-npc]').forEach(b => b.onclick = () => { fechar(); o.ficha.irAteMorador?.(b.dataset.sheetGotoNpc!) })
     }
     pagina.scrollTop = 0
     pagina.querySelectorAll<HTMLButtonElement>('.rever').forEach(b => b.onclick = () => {

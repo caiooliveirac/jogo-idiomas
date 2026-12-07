@@ -36,6 +36,7 @@ import {
   type Skill,
 } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
+import { cloneNpcMemoryMap, npcIsInteractive } from './storylets.ts'
 import type { WorldDef } from './world.ts'
 
 export type Estrategia = 'primeiro-botao' | 'segue-pista'
@@ -243,7 +244,7 @@ export interface EncomendaDados {
 
 const DEFAULT_NOW = 1000
 const DEFAULT_DT = 1 / 30
-const DEFAULT_MAX_TEMPO = 90
+const DEFAULT_MAX_TEMPO = 120
 const DEFAULT_MAX_TURNOS_DIALOGO = 30
 const GABARITO_SET = new Set<string>(PROPRIEDADES_GABARITO)
 
@@ -489,10 +490,11 @@ export function resumirEvidencia(g: Game): ResumoEvidencia {
   }
 }
 
-/** Persiste o estado da visita com `saveV` + `migrate` + `sanitizeCityProgress` para conferir o que sobrevive no save. */
+/** Persiste o estado da visita com `saveV` + `migrate` + `sanitizeCityProgress` para conferir o que sobrevive no save v3 (`progresso` + `world`). */
 export function verificarPersistenciaNoSave(g: Game, now = DEFAULT_NOW): {
   progressoSalvo: CityProgress
   flagsPersistidas: string[]
+  storyletsPersistidos: string[]
 } {
   const s = g.state
   const rawProgress: CityProgress = {
@@ -507,6 +509,7 @@ export function verificarPersistenciaNoSave(g: Game, now = DEFAULT_NOW): {
       Object.entries(s.challengeAssists).map(([k, v]) => [k, [...v]]),
     ),
   }
+  const hasWorldData = s.flags.length > 0 || s.completedStorylets.length > 0 || Object.keys(s.npcMemory).length > 0
   const serialized = saveV({
     visitas: 1,
     lenaAmiga: s.flags.includes('devolvido') || s.flags.includes('amiga'),
@@ -516,10 +519,26 @@ export function verificarPersistenciaNoSave(g: Game, now = DEFAULT_NOW): {
     profile: s.profile,
     vocab: s.vocab,
     progresso: { [g.city.id]: rawProgress },
+    ...(hasWorldData ? {
+      world: {
+        [g.city.id]: {
+          flags: [...s.flags],
+          completedStorylets: [...s.completedStorylets],
+          npcMemory: cloneNpcMemoryMap(s.npcMemory),
+          ...(s.attemptedNodes.length ? { attemptedNodes: [...s.attemptedNodes] } : {}),
+          ...(Object.keys(s.challengeAssists).length ? {
+            challengeAssists: Object.fromEntries(Object.entries(s.challengeAssists).map(([k, v]) => [k, [...v]])),
+          } : {}),
+        },
+      },
+    } : {}),
+    ...(s.diary.entries.length > 0 ? { diary: s.diary } : {}),
+    ...(Object.keys(s.orders).length > 0 ? { orders: s.orders } : {}),
   })
   const restored = migrate(serialized, { defaultLang: g.city.lang, now })
   const progressoSalvo = sanitizeCityProgress(restored.progresso[g.city.id])
-  return { progressoSalvo, flagsPersistidas: [...progressoSalvo.flags] }
+  const storyletsPersistidos = [...(restored.world?.[g.city.id]?.completedStorylets ?? [])]
+  return { progressoSalvo, flagsPersistidas: [...progressoSalvo.flags], storyletsPersistidos }
 }
 
 function classificarResultadoMundo(
@@ -574,7 +593,7 @@ function outrosNpcsParaEvitar(g: Game, npcAlvoId: string): Vec[] {
   const lista: Vec[] = []
   if (g.city.lostItem && npcAlvoId !== 'lena') lista.push(npcPos(g, 'lena'))
   for (const n of g.city.npcs) {
-    if (n.id !== npcAlvoId && n.node) lista.push(n.at)
+    if (n.id !== npcAlvoId && npcIsInteractive(g.city, n)) lista.push(n.at)
   }
   return lista
 }
@@ -902,11 +921,15 @@ export function listarEncontrosCidade(city: CityContent): EncontroAlvo[] {
     })
   }
   for (const n of city.npcs) {
-    if (!n.node) continue
+    if (!npcIsInteractive(city, n)) continue
+    const fimFlags = (city.challenges ?? [])
+      .filter(ch => ch.contexto.npc === n.id)
+      .flatMap(ch => ch.contexto.fimFlags ?? [])
+    const flagsConclusao = [...new Set([...(n.done ? [n.done] : []), ...fimFlags])]
     alvos.push({
       npcId: n.id,
       nome: city.speakers[n.who] ?? n.id,
-      flagsConclusao: n.done ? [n.done] : [],
+      flagsConclusao,
       flagsInicio: [],
       dependeDePista: false,
     })

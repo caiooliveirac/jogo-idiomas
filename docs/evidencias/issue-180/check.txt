@@ -1,0 +1,337 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/render/elenco.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 30672[2mms[22m[39m
+   [32m✓[39m elenco: escala, passo e gestos [2m(22)[22m
+     [33m[2m✓[22m[39m andar padrão do herói rebola menos que o antigo (Quick_Walk): bacia e giro de tronco menores[33m 980[2mms[22m[39m
+     [33m[2m✓[22m[39m multidão: todo corpo tem os clipes citados, fica em pé no parado e anda sem patinar a 0,9–1,5 m/s[33m 4359[2mms[22m[39m
+     [33m[2m✓[22m[39m todo clipe citado no elenco existe no modelo ou nos pacotes dele[33m 5785[2mms[22m[39m
+     [33m[2m✓[22m[39m todo jeito de ficar parado em rodízio é em pé: topo da cabeça a até 4,5% da altura (nada de agachar ou abrir as pernas)[33m 1259[2mms[22m[39m
+     [33m[2m✓[22m[39m altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles[33m 466[2mms[22m[39m
+     [33m[2m✓[22m[39m heroi: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 2490[2mms[22m[39m
+     [33m[2m✓[22m[39m hug: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 668[2mms[22m[39m
+     [33m[2m✓[22m[39m lena: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1207[2mms[22m[39m
+     [33m[2m✓[22m[39m mia: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1065[2mms[22m[39m
+     [33m[2m✓[22m[39m hoffmann: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1182[2mms[22m[39m
+     [33m[2m✓[22m[39m yilmaz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 648[2mms[22m[39m
+     [33m[2m✓[22m[39m meier: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1139[2mms[22m[39m
+     [33m[2m✓[22m[39m joris: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1342[2mms[22m[39m
+     [33m[2m✓[22m[39m sommer: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 702[2mms[22m[39m
+     [33m[2m✓[22m[39m lenz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1153[2mms[22m[39m
+     [33m[2m✓[22m[39m seidel: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 901[2mms[22m[39m
+     [33m[2m✓[22m[39m vogt: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1128[2mms[22m[39m
+     [33m[2m✓[22m[39m nico: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1726[2mms[22m[39m
+     [33m[2m✓[22m[39m selin: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1623[2mms[22m[39m
+     [33m[2m✓[22m[39m ana: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 787[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integrado.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 28885[2mms[22m[39m
+   [32m✓[39m revisão #44: escolhas reais e persistência #18 [2m(17)[22m
+     [33m[2m✓[22m[39m A1: todos os moradores podem ser a primeira escolha e o percurso não força Lena[33m 448[2mms[22m[39m
+     [33m[2m✓[22m[39m A1: todo par ordenado de moradores é acessível pelo quadro[33m 8600[2mms[22m[39m
+     [33m[2m✓[22m[39m A1: atravessa Freiburg visitando os 18 moradores em ordens opostas[33m 506[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: todos os moradores podem ser a primeira escolha e o percurso não força Lena[33m 394[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: todo par ordenado de moradores é acessível pelo quadro[33m 8258[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: atravessa Freiburg visitando os 18 moradores em ordens opostas[33m 503[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: todo par ordenado de moradores é acessível pelo quadro[33m 8287[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: atravessa Freiburg visitando os 18 moradores em ordens opostas[33m 511[2mms[22m[39m
+ [32m✓[39m src/core/turista.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 8438[2mms[22m[39m
+   [32m✓[39m cenários curados (segue-pista) e isolamento de gabarito [2m(2)[22m
+     [33m[2m✓[22m[39m resolve Lena e Frau Hug sem gabarito, com evidência demonstrada onde aplicável e persistência real[33m 5008[2mms[22m[39m
+   [32m✓[39m pureza e formato do relatório [2m(3)[22m
+     [33m[2m✓[22m[39m CLI scripts/turista.mjs executa com --json (exit 0) e retorna exit 1 em regressão[33m 1473[2mms[22m[39m
+   [32m✓[39m revisão adversarial #57 [2m(7)[22m
+     [33m[2m✓[22m[39m a direção B1 da Lena precisa existir no texto efetivamente lido[33m 1868[2mms[22m[39m
+ [32m✓[39m src/core/revisao-merge.test.ts [2m([22m[2m390 tests[22m[2m)[22m[33m 5489[2mms[22m[39m
+   [32m✓[39m revisão independente do merge [2m(388)[22m
+     [33m[2m✓[22m[39m rotas reais e móveis: freiburg[33m 565[2mms[22m[39m
+ [32m✓[39m src/core/validar-entrega.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4067[2mms[22m[39m
+   [33m[2m✓[22m[39m CLI aceita repo válido e rejeita mutações reais com status não zero[33m 4065[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3894[2mms[22m[39m
+   [32m✓[39m gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR [2m(5)[22m
+     [33m[2m✓[22m[39m provas negativas: rejeita nó ausente/ciclo, skill obrigatória, reply vazio, flag circular, áudio fictício e NPC bloqueado[33m 404[2mms[22m[39m
+   [32m✓[39m rede canônica #7: todos os moradores, todas as intenções e os três níveis [2m(2)[22m
+     [33m[2m✓[22m[39m cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente[33m 3253[2mms[22m[39m
+[90mstderr[2m | src/render/bicicleta.test.ts[2m > [22m[2mbicicleta: pose de quem pedala[2m > [22m[2mheroi: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando
+[22m[39mmodelo baker_basket TypeError: Failed to parse URL from /modelos/baker_basket.glb
+[90m    at new Request (node:internal/deps/undici/undici:12199:19)[39m
+    at FileLoader.load [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45612:15[90m)[39m
+[90m    ... 6 lines matching cause stack trace ...[39m
+    at [90m/work/repo/[39msrc/render/bicicleta.ts:136:49 {
+  [cause]: TypeError: Invalid URL
+  [90m    at new URL (node:internal/url:907:25)[39m
+  [90m    at new Request (node:internal/deps/undici/undici:12197:25)[39m
+      at FileLoader.load [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45612:15[90m)[39m
+      at GLTFLoader.load [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/examples/jsm/loaders/GLTFLoader.js:329:10[90m)[39m
+      at [90mfile:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45332:10
+      at new Promise (<anonymous>)
+      at GLTFLoader.loadAsync [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45330:10[90m)[39m
+      at carregar [90m(/work/repo/[39msrc/render/modelo.ts:17:46[90m)[39m
+      at Module.objeto [90m(/work/repo/[39msrc/render/modelo.ts:36:19[90m)[39m
+      at [90m/work/repo/[39msrc/render/bicicleta.ts:136:49 {
+    code: [32m'ERR_INVALID_URL'[39m,
+    input: [32m'/modelos/baker_basket.glb'[39m
+  }
+}
+
+ [32m✓[39m src/render/bicicleta.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3128[2mms[22m[39m
+   [32m✓[39m bicicleta: pose de quem pedala [2m(3)[22m
+     [33m[2m✓[22m[39m heroi: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando[33m 906[2mms[22m[39m
+     [33m[2m✓[22m[39m joris: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando[33m 779[2mms[22m[39m
+     [33m[2m✓[22m[39m lena: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando[33m 539[2mms[22m[39m
+   [32m✓[39m sentado no banco (mesmo IK) [2m(1)[22m
+     [33m[2m✓[22m[39m herói: quadril no assento, pés no chão à frente e joelho dobrado[33m 901[2mms[22m[39m
+ [32m✓[39m src/render/vivacidade.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2174[2mms[22m[39m
+   [32m✓[39m vivacidade: olhar, respiração e postura sobre o clipe [2m(5)[22m
+     [33m[2m✓[22m[39m heroi: a cabeça vira para o alvo (erro ≤ 12° dentro dos limites), trava atrás das costas e os pés não mexem[33m 861[2mms[22m[39m
+     [33m[2m✓[22m[39m meier: a cabeça vira para o alvo (erro ≤ 12° dentro dos limites), trava atrás das costas e os pés não mexem[33m 621[2mms[22m[39m
+ [32m✓[39m src/core/multidao.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2201[2mms[22m[39m
+   [32m✓[39m multidão da cidade [2m(6)[22m
+     [33m[2m✓[22m[39m quem não tem rota livre fica em casa, mas a rua não esvazia: ≥ 80% do previsto sai[33m 660[2mms[22m[39m
+     [33m[2m✓[22m[39m a mesma hora dá as mesmas pessoas; a hora seguinte troca o elenco[33m 341[2mms[22m[39m
+     [33m[2m✓[22m[39m variedade: na feira há passantes, clientes, crianças brincando e ciclistas, de corpos diferentes[33m 488[2mms[22m[39m
+     [33m[2m✓[22m[39m todos andam só por chão livre e param em lugares livres, cada um num ponto próprio[33m 535[2mms[22m[39m
+ [32m✓[39m scripts/inventario-legado.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1363[2mms[22m[39m
+   [32m✓[39m regressões da auditoria independente [2m(6)[22m
+     [33m[2m✓[22m[39m clone de repo local (file://) limpa TMPDIR em sucesso, divergência, falha de clone e erro após clone[33m 749[2mms[22m[39m
+ [32m✓[39m src/core/validar-conteudo.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1156[2mms[22m[39m
+ [32m✓[39m src/core/theo-bis.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 784[2mms[22m[39m
+ [32m✓[39m src/core/interiores.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 593[2mms[22m[39m
+   [32m✓[39m auditoria #133: transições e navegação reais [2m(6)[22m
+     [33m[2m✓[22m[39m caminha da âncora inicial aos dois portais na praça ×1,5 e entra pelo ponto real[33m 322[2mms[22m[39m
+ [32m✓[39m src/render/postura.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 494[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 462[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 451[2mms[22m[39m
+ [32m✓[39m src/ui/hud.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 409[2mms[22m[39m
+[90mstdout[2m | src/render/interior.test.ts[2m > [22m[2mintegração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena[2m > [22m[2mcircuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg
+[22m[39mcircuito real padaria-hug 1280×720: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.3159505991358173,"maxCamTurn":0.12165848623672362,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real padaria-hug 390×844: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.35667530904988975,"maxCamTurn":0.1204356961555365,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real antiquario-weber 1280×720: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.2777978549292055,"maxCamTurn":0.12001156973739587,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+circuito real antiquario-weber 390×844: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.31821878824404576,"maxCamTurn":0.12002092180979675,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+
+ [32m✓[39m src/render/interior.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 308[2mms[22m[39m
+ [32m✓[39m src/ui/encomendas-revisao.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+   [32m✓[39m revisão adversarial: weber-alsacia [2m(12)[22m
+     [33m[2m✓[22m[39m percorre as duas variantes pela praça, callbacks, trem e save; fixa posições e recompensa única[33m 325[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 382[2mms[22m[39m
+ [32m✓[39m src/core/trabalho.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 370[2mms[22m[39m
+ [32m✓[39m src/render/scene-interiores.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 269[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 263[2mms[22m[39m
+ [32m✓[39m src/core/lexico.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 272[2mms[22m[39m
+ [32m✓[39m src/ui/theo-bis-ui.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32m✓[39m src/core/save-v3-compat.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+ [32m✓[39m src/core/encomendas-pr46.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+ [32m✓[39m src/core/encomendas-hug.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m src/core/moradores.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 140[2mms[22m[39m
+ [32m✓[39m src/render/proporcao.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+ [32m✓[39m src/ui/missao.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m src/ui/seguranca-paineis.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m src/core/storylets.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m src/render/casario.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+[90mstdout[2m | src/ui/interior.test.ts[2m > [22m[2msimulação de desempenho: 300 ticks nos dois interiores sem vazamento de estado[2m > [22m[2mexecuta 300 ticks de navegação, colisão, entrada, inspeção e saída abaixo do orçamento
+[22m[39mnúcleo 300 ticks: 14.211 ms (sem WebGL)
+
+ [32m✓[39m src/ui/interior.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m src/core/luz.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+ [32m✓[39m src/core/ronda.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/core/consequencias.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m src/core/krokodil.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m src/core/mosaik.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m src/core/dedicatoria-roux.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m src/core/profissoes.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m src/core/henri-aprendiz.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m src/core/pedal.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/core/encomendas.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/core/sem-glosa.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/ui/guia.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/ui/ficha.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/core/comportamento.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m src/ui/painel-ui.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/audio-motivos.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/core/elos.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/core/nivelamento.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/core/rev.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/core/casario.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/core/ao-passar.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/ui/enredo-memoria.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/ui/encomendas.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/ui/encomendas-hug.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/core/tempo.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/ui/trem.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/core/diario.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/painel.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/ui/acoes-heroi.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/ui/minimapa.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/ui/caderno.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/render/scene.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/assentos.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/render/marcos.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/acao.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m74 passed[39m[22m[90m (74)[39m
+[2m      Tests [22m [1m[32m1137 passed[39m[22m[90m (1137)[39m
+[2m   Start at [22m 18:10:07
+[2m   Duration [22m 123.15s[2m (tests 89%, import 11%)[22m
+
+[2m    Isolate [22m [33m74 workers spawned[39m[2m · ~129ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~9.40s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+OK  CLAUDE.md: 1017 B / 1024 B
+OK  docs/constituicao.md: 5632 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+OK  docs/vault-patch.md: 3735 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2457 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2150 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2071 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2516 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 529 B / 2662 B
+OK  patch/inicio.md: 187 B / 2048 B
+OK  patch/01-pendentes.md: 1073 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-codex-revisao-115.md: 643 B / 1024 B
+peso fixo por sessão: 6389 B ≈ 1825 tokens (sem contrato sob demanda)
+Encomendas validadas: 2 · variantes: 4
+OK  CLAUDE.md: 1017 B / 1024 B
+OK  docs/constituicao.md: 5632 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+OK  docs/vault-patch.md: 3735 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2457 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2150 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2071 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2516 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 529 B / 2662 B
+OK  patch/inicio.md: 187 B / 2048 B
+OK  patch/01-pendentes.md: 1073 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-codex-revisao-115.md: 643 B / 1024 B
+peso fixo por sessão: 6389 B ≈ 1825 tokens (sem contrato sob demanda)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 2 · Quests: 13 · Desafios: 14
+  [PASS] freiburg (de) — densidade: 21 NPCs úteis (meta 12–16), 1 figurantes (meta 2–3), 17 locais nomeados / 14 placas (meta 6–8) · áudio: 1/1255 MP3 (0.1%), 60943 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 5 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 6 locais nomeados / 6 placas (meta 6–8) · áudio: 0/427 MP3 (0%), 26697 chars pendentes
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/1687 marcados com bytes · total mundo: 1/1682 MP3, 87640 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (184 arquivos)
+Constituição: 42 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+Oclusão geométrica testa três pontos do corpo contra volumes sólidos a 30 Hz. A copa é aproximada por um volume.
+Tamanho e espaço livre são projeções de câmera. Contraste, beleza, compreensão e FPS em aparelho físico exigem avaliação visual.
+OK    janelaAlturaM (vidro da fachada) 1.4200 [1.05, 1.65]
+OK    peitorilM (base do vidro) 0.8600 [0.75, 1.05]
+OK    calcadaM (malha da calçada) 1.6500 [1.2, 2.5]
+OK    andarM (térreo até primeiro pavimento) 3.4000 [2.8, 3.6]
+OK    andarM (primeiro até segundo pavimento) 3.0500 [2.8, 3.6]
+OK    macanetaM (centro da maçaneta) 1.0300 [0.85, 1.15]
+OK    bancoM (superfície do assento) 0.4600 [0.4, 0.52]
+OK    balcaoM (superfície do balcão) 0.9500 [0.85, 1.1]
+OK    ruaM (seção transversal da rua) 6.0000 [4, 9]
+OK    portaAlturaM (verga) 2.1200 [2, 2.3]
+OK    portaLarguraM (batentes) 1.0400 [0.9, 1.2]
+OK    corredorLivreM (centro caminhável no vão) 0.3200 [0.2, 0.6]
+OK    obstaculoBloqueia (avanço contra obstáculo) 1.0000 [1, 1]
+OK    batentesBloqueiam (dois lados do vão) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · undefined) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Weinstube am Bächle) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Stadtarchiv) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Uhrmacherwerkstatt Sommer) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    alturaM (ator em repouso) 1.7400 [1.69, 1.8]
+OK    larguraM (ator em repouso) 0.5752 [0.4, 0.66]
+OK    atorCabeNoVao (corpo e arquitetura) 1.0000 [1, 1]
+OK    velocidadeMps (teclado, reta de 10 m) 1.4500 [1.4, 1.5]
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]

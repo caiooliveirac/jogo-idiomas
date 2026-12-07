@@ -1,0 +1,8 @@
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+
+Resumo: 216 execuções · 180 ok · 36 observacao-editorial · 0 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.
