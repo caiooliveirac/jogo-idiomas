@@ -119,7 +119,7 @@ export interface State {
   vocab: VocabStore
   /** Assistências usadas no nó de diálogo atual. */
   nodeAssists: Assist[]
-  /** Assistências acumuladas por desafio ativo (ex.: ajuda em lena_oi carregada até pegar o barco). */
+  /** Assistências acumuladas por desafio ativo (ex.: ajuda no pedido carregada até concluir a atividade). */
   challengeAssists: Record<string, Assist[]>
   /** Relógio base (ms) para timestamps determinísticos de evidência e vocabulário. */
   clockBase: number
@@ -137,7 +137,7 @@ export interface State {
   npcMemory: Record<string, NpcMemory>
   /** IDs de storylets concluídos nesta cidade. */
   completedStorylets: string[]
-  /** NPC selecionado no quadro de escolha livre (guia `objectivePos` e `hint` sem forçar Lena). */
+  /** NPC selecionado no quadro de escolha livre (guia `objectivePos` e `hint` sem forçar a atividade). */
   activeNpcFocus: string | null
   /** Diário persistível de pistas, encaminhamentos, moradores e motivos de viagem. */
   diary: DiaryStore
@@ -170,6 +170,7 @@ export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state:
 export interface Memory {
   /** true = chegar perto só convida; a conversa abre quando o jogador aceita (jogo real). Sem isso, abre sozinha (testes e robô). */
   convite?: boolean
+  /** Save legado (v1/v2): amizade da atividade já concluída; repassado às atividades como `amiga`. */
   lenaAmiga?: boolean
   hero?: Hero
   /** Perfil pedagógico por idioma salvo entre sessões. */
@@ -527,7 +528,7 @@ export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto
   return e
 }
 
-/** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, Lena/âncoras). */
+/** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, posição viva da atividade ou `at`). */
 export function npcPos(g: Game, id: string): Vec {
   const interior = activeInterior(g)
   if (interior) {
@@ -1455,7 +1456,7 @@ const pendingNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
 }
 
 /**
- * Objetivo guiado das cidades sem `lostItem`: segue o enredo da main (capítulos → spots → estação).
+ * Objetivo guiado das cidades sem atividade guiada: segue o enredo da main (capítulos → spots → estação).
  * Moradores só de storylets (#21, sem capítulos, ex.: Camille e Théo) ficam abertos pelo quadro e pelo foco,
  * mas não disputam a seta do começo (regra 1: escolha livre, nada empurrado).
  */
