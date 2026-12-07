@@ -85,8 +85,8 @@ export function renderVozHtml(o: OpcoesVozHtml): string {
 
 /** Elemento mínimo que o controlador mexe (um HTMLButtonElement satisfaz). */
 export interface BotaoVoz {
-  classList: { toggle(c: string, on?: boolean): unknown }
-  setAttribute(n: string, v: string): void
+  classList?: { toggle(c: string, on?: boolean): unknown }
+  setAttribute?(n: string, v: string): void
   disabled?: boolean
   title?: string
 }
@@ -125,8 +125,8 @@ export function criarEntradaVoz(o: OpcoesEntradaVoz): EntradaVoz {
   const sincronizar = () => {
     const on = atual !== null
     for (const b of botoes) {
-      b.classList.toggle('on', on)
-      b.setAttribute('aria-pressed', String(on))
+      b.classList?.toggle('on', on)
+      b.setAttribute?.('aria-pressed', String(on))
     }
     o.aoEstado?.(on)
   }
@@ -197,13 +197,13 @@ export function criarEntradaVoz(o: OpcoesEntradaVoz): EntradaVoz {
     ligarBotao(b) {
       if (!o.fabrica) {
         b.disabled = true
-        b.setAttribute('aria-disabled', 'true')
+        b.setAttribute?.('aria-disabled', 'true')
         b.title = 'Este navegador não reconhece voz. Escreva a pergunta.'
         return
       }
       botoes.push(b)
-      b.classList.toggle('on', atual !== null)
-      b.setAttribute('aria-pressed', String(atual !== null))
+      b.classList?.toggle('on', atual !== null)
+      b.setAttribute?.('aria-pressed', String(atual !== null))
     },
   }
 }
@@ -217,15 +217,16 @@ export function ligarVozEm(
   prefixo: OpcoesVozHtml['prefixo'],
   o: Omit<OpcoesEntradaVoz, 'idiomaInicial'> & { estado?: { idioma: IdiomaVoz } },
 ): EntradaVoz | null {
+  if (typeof (raiz as { querySelector?: unknown }).querySelector !== 'function') return null
   const mic = raiz.querySelector<HTMLButtonElement>(`.${prefixo}-mic`)
-  if (!mic) return null
+  if (!mic || typeof mic.addEventListener !== 'function') return null
   const memoria = o.estado ?? { idioma: 'alvo' as IdiomaVoz }
   const voz = criarEntradaVoz({ ...o, idiomaInicial: memoria.idioma })
   voz.ligarBotao(mic)
   if (!voz.suportado) return voz
   mic.addEventListener('click', ev => { ev.preventDefault(); voz.iniciar() })
   const seletor = raiz.querySelector<HTMLButtonElement>(`.${prefixo}-voz-idioma`)
-  if (seletor) {
+  if (seletor && typeof seletor.addEventListener === 'function') {
     seletor.addEventListener('click', ev => {
       ev.preventDefault()
       memoria.idioma = voz.alternarIdioma()
