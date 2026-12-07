@@ -290,8 +290,8 @@ const NOITE = ['#141c30', '#1a2440', '#22304f']
 
 export function montarHorizonte(map: MapData, rua: THREE.Object3D, freiburg = true) {
   const { grupo: casario, casas, arvores } = casarioDeFundo(map)
-  // o casario de fundo é pintado com fachadas europeias: fora de cidade com outro estilo
-  if (map.estilo !== 'japao') rua.add(casario)
+  // o casario de fundo é pintado com fachadas europeias: só em cidade de estilo europeu (padrão)
+  if (!map.estilo || map.estilo === 'europa') rua.add(casario)
   // campo sob tudo (abaixo do chão da cidade, que o cobre): segue a câmera
   const campo = new THREE.Mesh(new THREE.CircleGeometry(240, 48), new THREE.MeshLambertMaterial({ color: '#7d8a5c' }))
   campo.rotation.x = -Math.PI / 2; campo.position.y = -0.3; campo.name = 'campo'; campo.receiveShadow = true
