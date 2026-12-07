@@ -90,4 +90,7 @@ export const strasbourgMapa: MapData = {
     },
     chao: 'chao_strasbourg.jpg', // Poly Haven cobblestone_square (CC0), ver public/texturas/CREDITOS.md
   },
+  // ruas nomeadas (core/ruas.ts): a Rue Mercière sai da boca na Rua do Cais (diante da Boulangerie Roux), sobe entre o
+  // casario (fachadas em x = ±4, 1 m de folga) e para na Place de la Cathédrale, 8 m antes da fachada (#397).
+  ruas: [{ nome: 'Rue Mercière', de: { x: 0, z: 5 }, ate: { x: 0, z: -23 }, largura: 6 }],
 }
