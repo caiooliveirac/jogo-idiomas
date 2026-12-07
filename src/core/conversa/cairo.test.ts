@@ -200,7 +200,7 @@ describe('Cairo: percurso arz', () => {
 
 describe('Cairo: prompt estável em árabe egípcio', () => {
   it(`versão ${REGRAS_VERSAO}; cada ficha estável, longa, árabe, sem japonês/mandarim/ienes nem dado dinâmico`, () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.11')
+    expect(REGRAS_VERSAO).toMatch(/^conversa-\d{4}\.\d{2}\.\d{2}/)  // sem fixar o número: subir a versão é do motor
     for (const f of Object.values(F)) {
       const s = sistemaEstavel(f)
       expect(sistemaEstavel(f)).toBe(s)
