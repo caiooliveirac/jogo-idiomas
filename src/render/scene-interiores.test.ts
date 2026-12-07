@@ -19,6 +19,8 @@ const loads = vi.hoisted(() => ({
   actors: [] as { name: string; resolve: (actor: Ator) => void }[],
   objects: [] as string[],
   scene: null as THREE.Scene | null,
+  ambiente: [] as unknown[],
+  chao: [] as unknown[],
 }))
 vi.mock('three', async importOriginal => {
   const three = await importOriginal<typeof THREE>()
@@ -43,9 +45,12 @@ vi.mock('./bicicleta.ts', async importOriginal => {
 vi.mock('./ambiente.ts', async () => {
   const three = await vi.importActual<typeof THREE>('three')
   return {
-    montarAmbiente: (renderer: { render: (s: THREE.Scene, c: THREE.Camera) => void }, scene: THREE.Scene, _rua: THREE.Object3D, camera: THREE.Camera) =>
-      ({ seguirSol() {}, resize() {}, tempo() {}, animar() {}, registrarLampiao() {}, aoMudarLuz() {}, render() { renderer.render(scene, camera) } }),
-    texturaChao: () => new three.Texture(),
+    montarAmbiente: (renderer: { render: (s: THREE.Scene, c: THREE.Camera) => void }, scene: THREE.Scene, _rua: THREE.Object3D, camera: THREE.Camera,
+      _nevoa?: unknown, _fundo?: unknown, ambiente?: unknown) => {
+      loads.ambiente.push(ambiente)
+      return { seguirSol() {}, resize() {}, tempo() {}, animar() {}, registrarLampiao() {}, aoMudarLuz() {}, render() { renderer.render(scene, camera) } }
+    },
+    texturaChao: (_r: unknown, _w: number, _d: number, chao?: string) => { loads.chao.push(chao); return new three.Texture() },
     materialAgua: () => new three.MeshPhysicalMaterial({ normalMap: new three.Texture(), clearcoatNormalMap: new three.Texture() }),
     correnteza() {},
   }
@@ -62,6 +67,8 @@ afterEach(() => {
   loads.actors.length = 0
   loads.objects.length = 0
   loads.scene = null
+  loads.ambiente.length = 0
+  loads.chao.length = 0
 })
 
 function fakeActor(name: string): Ator {
@@ -82,6 +89,10 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
   const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa))
   view.draw(g, 1 / 30)
+  // céu, luz e chão próprios da cidade chegam ao ambiente (MapData.ambiente)
+  expect(loads.ambiente).toHaveLength(1)
+  expect(loads.ambiente[0]).toBe(freiburgMapa.ambiente)
+  expect(loads.chao).toEqual(['chao_freiburg.jpg'])
   const scene = loads.scene!
   const street = scene.getObjectByName('street-root')!
   const [bakery, antique] = freiburgInteriors
