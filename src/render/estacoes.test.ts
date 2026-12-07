@@ -142,7 +142,7 @@ describe('montarEstacoes', () => {
       const root = new THREE.Group()
       const giros: number[] = []
       const r = montarEstacoes(world.cities.kyoto.map, root, async (_n, _x, _z, w, d, giro) => {
-        giros.push(giro); expect([w, d]).toEqual([PAVILHOES.kyoto.w, PAVILHOES.kyoto.d])
+        giros.push(giro ?? 0); expect([w, d]).toEqual([PAVILHOES.kyoto.w, PAVILHOES.kyoto.d])
         const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1))); return g
       })
       expect(await Promise.all(r.carregamentos)).toEqual([true])
