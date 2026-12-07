@@ -27,6 +27,7 @@ export const rpg: RpgCatalog = {
     { id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida' },
     { id: 'shai', name: 'شاي', pt: 'chá da ahwa do ʿAmm Sayyid', kind: 'comida' },
     { id: 'dango', name: 'だんご', pt: 'dango (bolinho de arroz no palito)', kind: 'comida' },
+    { id: 'paomo', name: '羊肉泡馍', pt: 'paomo de carneiro (pão partido no caldo, de Xi’an)', kind: 'comida' },
     { id: 'cancao-alsacia', name: 'Chanson d’Alsace', pt: 'canção alsaciana do Théo', kind: 'lembranca' },
     { id: 'dedicatoria-ill', name: 'Dédicace de l’Ill', pt: 'cartão de dedicatória do bis do Théo', kind: 'lembranca' },
     { id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete' },

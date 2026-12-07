@@ -42,7 +42,8 @@ const runs = video
      { name: 'celular-B1', level: 'B1', mobile: true, checkVocab: true, ctx: { ...devices['iPhone 13'] } },
      { name: 'strasbourg-A2', level: 'A2', city: 'strasbourg', ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'kyoto-A1', level: 'A1', city: 'kyoto', ctx: { viewport: { width: 1280, height: 720 } } },
-     { name: 'cairo-A1', level: 'A1', city: 'cairo', ctx: { viewport: { width: 1280, height: 720 } } }]
+     { name: 'cairo-A1', level: 'A1', city: 'cairo', ctx: { viewport: { width: 1280, height: 720 } } },
+     { name: 'xian-A1', level: 'A1', city: 'xian', ctx: { viewport: { width: 1280, height: 720 } } }]
 
 function resolveExecutable() {
   try {

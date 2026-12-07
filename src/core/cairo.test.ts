@@ -202,7 +202,8 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
       const city = world.cities[cidadeId]?.content
       if (!city) continue // ficha de exemplo sem cidade jogável (Xi'an)
       for (const f of Object.values(fichas)) for (const of of f.oferece ?? []) {
-        const custos = LEVELS.flatMap(l => Object.values(city.dialog[l]).flatMap(n =>
+        // só as cenas do próprio morador da ficha: outro vendedor pode dar o mesmo item por outro preço (konbini do Kenji, lição 16)
+        const custos = LEVELS.flatMap(l => Object.values(city.dialog[l]).filter(n => n.lines.some(x => x.who === f.id)).flatMap(n =>
           n.choices.filter(c => c.reward?.item === of.item && c.cost !== undefined).map(c => c.cost!)))
         expect(custos.length, `${cidadeId}/${f.id}/${of.item}`).toBeGreaterThan(0)
         for (const custo of custos) expect(of.preco, `${cidadeId}/${f.id}/${of.item}`).toBe(custo)

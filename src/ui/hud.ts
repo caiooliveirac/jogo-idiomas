@@ -111,6 +111,8 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
       : opts.lang === 'ja'
       ? 'Uma manhã na rua do templo, em japonês.'
       : opts.lang === 'arz' ? 'Uma manhã no Cairo, em árabe egípcio.'
+      : opts.lang === 'zh'
+      ? 'Uma manhã perto da Torre do Tambor, em mandarim.'
       : 'Uma manhã na praça da catedral.'
 
   const continueLabel = opts.hasProgress

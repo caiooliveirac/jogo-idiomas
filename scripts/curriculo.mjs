@@ -1,6 +1,6 @@
 // Matriz do currículo: o que cada fonte cobre × o que o jogo já oferece × o que falta.
 // Uso: npm run curriculo                       resumo por idioma e fonte; reescreve docs/curriculo/matriz.md
-//      npm run curriculo -- <lang>             itens do idioma com cobertura (ja, zh, arz, ar)
+//      npm run curriculo -- <lang>             itens do idioma com cobertura (de, ja, zh, arz, ar)
 //      npm run curriculo -- <lang> --ate <n>   repertório até a ordem n (o que já foi apresentado na sequência)
 //      npm run curriculo -- <lang> --licoes    lições da sequência com itens e quanto o jogo já oferece
 //      npm run curriculo -- --checar           sai 1 se a matriz no repo estiver desatualizada

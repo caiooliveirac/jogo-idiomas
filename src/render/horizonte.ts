@@ -296,9 +296,13 @@ export const PALETA_HORIZONTE: Record<'padrao' | 'egito', { dia: string[]; campo
 }
 
 export function montarHorizonte(map: MapData, rua: THREE.Object3D, freiburg = true) {
-  const { grupo: casario, casas, arvores } = casarioDeFundo(map)
-  // o casario de fundo é pintado com fachadas europeias: só em cidade de estilo europeu (padrão)
-  if (!map.estilo || map.estilo === 'europa') rua.add(casario)
+  let casas = 0, arvores = 0
+  // o casario de fundo é pintado com fachadas europeias: só em cidade de estilo europeu (Kyoto, Xi'an, Cairo: nada)
+  if (!map.estilo || map.estilo === 'europa') {
+    const fundo = casarioDeFundo(map)
+    casas = fundo.casas; arvores = fundo.arvores
+    rua.add(fundo.grupo)
+  }
   const paleta = PALETA_HORIZONTE[map.estilo === 'egito' ? 'egito' : 'padrao']
   // campo sob tudo (abaixo do chão da cidade, que o cobre): segue a câmera
   const campo = new THREE.Mesh(new THREE.CircleGeometry(240, 48), new THREE.MeshLambertMaterial({ color: paleta.campo }))

@@ -5,8 +5,8 @@ import type { Skill } from './pedagogia.ts'
 import type { CityContent } from './types.ts'
 import { LEVELS } from './types.ts'
 
-/** ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā). */
-export type IdiomaCurriculo = 'ja' | 'zh' | 'arz' | 'ar'
+/** de alemão · ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā). */
+export type IdiomaCurriculo = 'de' | 'ja' | 'zh' | 'arz' | 'ar'
 
 /**
  * can objetivo comunicativo · gram construção · voc grupo temático · esc escrita (kana, kanji, hanzi, alfabeto)
@@ -19,7 +19,7 @@ export const TIPOS_ITEM: readonly TipoItem[] = ['can', 'gram', 'voc', 'esc', 'pr
  * Id estável: `<idioma>.<tipo>.<slug>` (slug ascii kebab; em `lex` o lema na escrita nativa, ex. `ja.lex.駅`).
  * Nunca renomear nem reaproveitar: item retirado fica com `obsoleto: true`.
  */
-export const ID_CURRICULO = /^(ja|zh|arz|ar)\.(can|gram|voc|esc|pron|hab)\.[a-z0-9]+(-[a-z0-9]+)*$|^(ja|zh|arz|ar)\.lex\.\S+$/u
+export const ID_CURRICULO = /^(de|ja|zh|arz|ar)\.(can|gram|voc|esc|pron|hab)\.[a-z0-9]+(-[a-z0-9]+)*$|^(de|ja|zh|arz|ar)\.lex\.\S+$/u
 
 export interface Fonte {
   id: string
@@ -36,7 +36,7 @@ export interface Fonte {
 /** Onde, na fonte, está o que o item cobre. `secao` é a unidade/lição/seção como a fonte a nomeia. */
 export interface RefFonte { fonte: string; secao: string; nota?: string }
 
-export type Exame = 'JLPT' | 'HSK' | 'ACTFL' | 'CEFR'
+export type Exame = 'JLPT' | 'HSK' | 'ACTFL' | 'CEFR' | 'Goethe'
 
 export interface RefExame {
   exame: Exame
@@ -160,19 +160,32 @@ export interface Cobertura {
 }
 
 /** Tira pontuação e espaços para comparar forma com fala ("はるとさんは、どこですか" contém "さんはどこですか"). */
-export const normalizar = (s: string) => s.replace(/[\s、。，,.！？!?「」『』…،؟\u064b-\u0652\u0640]/gu, '')
-const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).map(normalizar).filter(Boolean)
+export const normalizar = (s: string) => s.normalize('NFC').toLowerCase().replace(/[\s、。，,.！？!?「」『』…„“”"':;–—\-()«»،؟\u064b-\u0652\u0640]/gu, '')
+/**
+ * Escrita com espaço entre palavras (alfabeto latino: alemão, francês…): a forma só conta como palavra inteira.
+ * Sem isso, tirar os espaços faz "Rot, bitte" casar em "Brot, bitte" e "morgens" em "Morgen spielen".
+ */
+const LATINO = /\p{Script=Latin}/u
+export const normalizarPalavras = (s: string) => ` ${s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `
+/** Fragmento pronto para comparar: latino vira " palavras ", o resto fica compacto. */
+const prepararFragmento = (f: string) => LATINO.test(f) ? normalizarPalavras(f) : normalizar(f)
+const tamanho = (f: string) => [...f.trim()].length
+const fragmentos = (forma: string) => forma.split(/[〜~…]+/u).filter(f => normalizar(f)).map(prepararFragmento)
+/** A fala (texto cru ou já preparado por `textoComparavel`) contém o fragmento preparado? */
+export const textoComparavel = (s: string) => ({ compacto: normalizar(s), palavras: normalizarPalavras(s) })
+const contem = (t: { compacto: string; palavras: string }, f: string) => f.startsWith(' ') ? t.palavras.includes(f) : t.compacto.includes(f)
 
 /** O que o texto do jogo já oferece de cada item (por forma escrita). Mede o texto, não o jogador (T-15). */
 export function cobertura(c: CurriculoIdioma, trechos: TrechoJogo[]): Cobertura[] {
+  const comparaveis = trechos.map(t => ({ t, cmp: textoComparavel(t.texto) }))
   return c.itens.filter(i => !i.obsoleto).map(it => {
     const frags = (it.formas ?? []).flatMap(fragmentos)
     // Objetivo (can) só conta por expressão de 3+ caracteres: pedaço curto de frase-modelo casa com qualquer fala.
-    const longos = frags.filter(f => [...f].length > (it.tipo === 'can' ? 2 : 1))
+    const longos = frags.filter(f => tamanho(f) > (it.tipo === 'can' ? 2 : 1))
     const usar = longos.length ? longos : frags
     const onde = new Set<string>()
     let jogadorDiz = false
-    for (const t of trechos) if (usar.some(f => normalizar(t.texto).includes(f))) {
+    for (const { t, cmp } of comparaveis) if (usar.some(f => contem(cmp, f))) {
       onde.add(t.onde)
       if (t.quem === 'jogador') jogadorDiz = true
     }
@@ -247,7 +260,7 @@ export function progressoLicoes(c: CurriculoIdioma, entrada: Record<string, Evid
 /** Fragmentos que contam como presença de um item numa fala (a mesma regra da cobertura). */
 export function fragmentosDoItem(it: ItemCurriculo): string[] {
   const frags = (it.formas ?? []).flatMap(fragmentos)
-  const longos = frags.filter(f => [...f].length > (it.tipo === 'can' ? 2 : 1))
+  const longos = frags.filter(f => tamanho(f) > (it.tipo === 'can' ? 2 : 1))
   return longos.length ? longos : frags
 }
 
@@ -271,13 +284,13 @@ export function conferirNorte(city: CityContent, c: CurriculoIdioma, extras: rea
   for (const no of nos) {
     const ids = new Set(LEVELS.flatMap(n => city.dialog[n]?.[no]?.curriculo ?? []))
     if (!ids.size) { erros.push(`${city.id}/${no}: cena sem \`curriculo\` (o que ela ensina?)`); continue }
-    const texto = normalizar(trechosDaCidade({ ...city, lexicon: [], helpers: { repeat: '', slow: '' },
+    const texto = textoComparavel(trechosDaCidade({ ...city, lexicon: [], helpers: { repeat: '', slow: '' },
       dialog: Object.fromEntries(LEVELS.map(n => [n, city.dialog[n]?.[no] ? { [no]: city.dialog[n][no] } : {}])) as CityContent['dialog'] }).map(t => t.texto).join('|'))
     for (const id of ids) {
       const it = porId.get(id)
       if (!it) { erros.push(`${city.id}/${no}: item inexistente ${id}`); continue }
       const frags = fragmentosDoItem(it)
-      if (frags.length && !frags.some(f => texto.includes(f))) erros.push(`${city.id}/${no}: declara ${id} mas nenhuma forma dele aparece na cena`)
+      if (frags.length && !frags.some(f => contem(texto, f))) erros.push(`${city.id}/${no}: declara ${id} mas nenhuma forma dele aparece na cena`)
     }
   }
   for (const npc of city.npcs) for (const id of npc.curriculo ?? []) if (!porId.has(id)) erros.push(`${city.id}/morador:${npc.id}: item inexistente ${id}`)

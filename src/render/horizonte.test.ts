@@ -96,4 +96,18 @@ describe('horizonte fora da Europa', () => {
     expect(verde.g).toBeGreaterThan(verde.r)
     expect(corCrista(kyoto)).toBe(corCrista(freiburg))
   })
+  it("estilo 'china' (Xi'an): nenhum casario europeu pintado ao fundo", () => {
+    const rua = new THREE.Group()
+    const h = montarHorizonte({ ...freiburgMapa, estilo: 'china' }, rua, false)
+    expect(h.casas).toBe(0)
+    expect(rua.getObjectByName('casario-de-fundo')).toBeUndefined()
+    expect(rua.getObjectByName('telhados-ao-longe')).toBeUndefined()
+    expect(rua.getObjectByName('schlossbergturm')).toBeUndefined()
+    expect(rua.getObjectByName('campo')).toBeDefined()
+  })
+  it("estilo 'europa' explícito continua com o casario", () => {
+    const rua = new THREE.Group()
+    expect(montarHorizonte({ ...freiburgMapa, estilo: 'europa' }, rua, false).casas).toBeGreaterThan(200)
+    expect(rua.getObjectByName('casario-de-fundo')).toBeDefined()
+  })
 })
