@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
 import { CURRICULOS } from '../src/content/curriculo/index.ts'
-import { cobertura, trechosDaCidade, validarCurriculo, itensDe, licoesDe } from '../src/core/curriculo.ts'
+import { cobertura, trechosDaCidade, validarCurriculo, itensDe, licoesDe, servidoPor } from '../src/core/curriculo.ts'
 
 const args = process.argv.slice(2)
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined }
@@ -20,7 +20,9 @@ for (const c of Object.values(world.cities)) (cidadesPorLang[c.content.lang] ??=
 function analisar(cur) {
   const trechos = (cidadesPorLang[cur.lang] ?? []).flatMap(trechosDaCidade)
   const cob = new Map(cobertura(cur, trechos).map(c => [c.item, c]))
-  return { trechos, cob }
+  const serve = new Map()
+  for (const city of cidadesPorLang[cur.lang] ?? []) for (const [id, l] of servidoPor(city)) serve.set(id, [...(serve.get(id) ?? []), ...l])
+  return { trechos, cob, serve }
 }
 
 const estado = c => c.semForma ? 'sem forma' : !c.onde.length ? 'falta' : c.jogadorDiz ? 'ouve e diz' : 'só ouve'
@@ -44,19 +46,25 @@ function markdown() {
     'A cobertura por forma escrita é indício, não prova: confirma que a expressão aparece, não que a cena ensine o objetivo inteiro. `≈` = casou só por partícula ou kanji solto.',
     '`*` = associação ao exame feita por nós (o exame não lista o item). "sem forma" = item que o texto não mede (escrever à mão, ler placa real, escuta sem legenda): vai para a preparação fora do chat.', '']
   for (const cur of Object.values(CURRICULOS)) {
-    const { cob } = analisar(cur)
+    const { cob, serve } = analisar(cur)
     const cidade = (cidadesPorLang[cur.lang] ?? []).map(c => c.id).join(', ') || `nenhuma ainda (planejada: ${cur.cidade})`
     out.push(`## ${cur.lang} · versão ${cur.versao} · cidade: ${cidade}`, '')
     out.push('| Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |', '|---|---:|---:|---:|---:|---:|')
     for (const r of resumoFontes(cur, cob)) out.push(`| \`${r.fonte}\` | ${r.itens} | ${r.ouveEDiz} | ${r.soOuve} | ${r.falta} | ${r.semForma} |`)
     out.push('', '<details><summary>Fontes (obra, edição)</summary>', '')
     for (const f of cur.fontes) out.push(`- \`${f.id}\`: ${f.obra}. ${f.edicao}. ${f.editora}.${f.url ? ` <${f.url}>` : ''} Papel: ${f.papel}.`)
-    out.push('', '</details>', '', '| Id | Nível | Fonte · seção | Exame | No jogo | Estado |', '|---|---|---|---|---|---|')
+    out.push('', '</details>', '', '**Trilha** (lição da fonte → cenas que declaram segui-la):', '', '| Lição | Nível | Itens | No jogo | Cenas e moradores |', '|---|---|---:|---:|---|')
+    for (const l of licoesDe(cur)) {
+      const no = l.itens.filter(i => ['ouve e diz', 'só ouve'].includes(estado(cob.get(i)))).length
+      const cenas = [...new Set(l.itens.flatMap(i => serve.get(i) ?? []))]
+      out.push(`| \`${l.id}\` ${l.fonte} · ${l.secao} | ${l.nivel} | ${l.itens.length} | ${no} | ${cenas.join(', ') || '—'} |`)
+    }
+    out.push('', '| Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |', '|---|---|---|---|---|---|---|')
     for (const it of itensDe(cur)) {
       const c = cob.get(it.id)
       const fontes = it.fontes.map(r => `${r.fonte} · ${r.secao}${r.nota ? ' (' + r.nota + ')' : ''}`).join('<br>')
       const onde = c.onde.length ? c.onde.slice(0, 3).join(', ') + (c.onde.length > 3 ? ` +${c.onde.length - 3}` : '') + (c.aproximado ? ' ≈' : '') : '—'
-      out.push(`| \`${it.id}\` ${it.titulo} | ${it.nivel} | ${fontes} | ${exames(it)} | ${onde} | ${estado(c)}${it.foraDoChat ? ' · fora do chat' : ''} |`)
+      out.push(`| \`${it.id}\` ${it.titulo} | ${it.nivel} | ${fontes} | ${exames(it)} | ${onde} | ${(serve.get(it.id) ?? []).join(', ') || '—'} | ${estado(c)}${it.foraDoChat ? ' · fora do chat' : ''} |`)
     }
     out.push('')
   }
@@ -75,12 +83,13 @@ if (args.includes('--checar')) {
 if (alvo) {
   const cur = CURRICULOS[alvo]
   if (!cur) { console.log(`idioma desconhecido: ${alvo} (use ${Object.keys(CURRICULOS).join(', ')})`); process.exit(1) }
-  const { cob } = analisar(cur)
+  const { cob, serve } = analisar(cur)
   if (args.includes('--licoes')) {
     for (const l of licoesDe(cur)) {
       const est = l.itens.map(i => estado(cob.get(i)))
       const no = est.filter(e => e === 'ouve e diz' || e === 'só ouve').length
-      console.log(`${l.id.padEnd(34)} ${l.nivel} ${String(l.itens.length).padStart(3)} itens · no jogo ${no} · ${l.fonte} · ${l.secao}`)
+      const cenas = [...new Set(l.itens.flatMap(i => serve.get(i) ?? []))]
+      console.log(`${l.id.padEnd(34)} ${l.nivel} ${String(l.itens.length).padStart(3)} itens · no jogo ${no} · ${l.fonte} · ${l.secao}${cenas.length ? ' · ' + cenas.join(', ') : ''}`)
     }
     process.exit(erros ? 1 : 0)
   }

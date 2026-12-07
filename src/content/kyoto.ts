@@ -13,6 +13,7 @@ function dialogo(n: Level): Dialog {
   const pt = (romaji: string, sentido: string) => (n === 'A1' ? `«${romaji}» ${sentido}` : sentido)
   return {
     haruto_oi: {
+      curriculo: ['ja.can.cumprimentar', 'ja.can.apresentar-se', 'ja.can.agradecer-e-desculpar', 'ja.gram.desu', 'ja.lex.ようこそ', 'ja.lex.めいし', 'ja.lex.大工'],
       lines: [
         { who: 'haruto', de: r(por('あ！ようこそ、京都へ！', 'あ、ようこそ京都へ！', 'おや、ようこそ京都へ！')), pt: pt('A! Yōkoso, Kyōto e!', 'Ah! Bem-vindo a Kyoto!') },
         { who: 'haruto', de: r(por('わたしのめいしですね！', 'わたしのめいしを持っていますね！', 'あ、わたしのめいしですね！')), pt: pt('Watashi no meishi desu ne!', 'É o meu cartão de visita!'), if: 'pista:kyoto' },
@@ -25,6 +26,7 @@ function dialogo(n: Level): Dialog {
       ],
     },
     haruto_oficina: {
+      curriculo: ['ja.gram.koko-wa', 'ja.gram.arimasen', 'ja.gram.koko-soko-asoko', 'ja.can.perguntar-onde-objeto-esta', 'ja.lex.くぎ', 'ja.lex.木', 'ja.lex.こうぼう', 'ja.lex.お寺'],
       lines: [
         { who: 'haruto', de: r(por('ここは、わたしのこうぼうです。', 'ここがわたしのこうぼうです。', 'ここがわたしのこうぼうです。お寺の木は、ここで作ります。')), pt: pt('Koko wa, watashi no kōbō desu.', 'Aqui é a minha oficina.') },
         { who: 'haruto', de: r(por('くぎは、ありません。木だけです。', 'お寺には、くぎがありません。木だけです。', 'お寺には、くぎを使いません。木と木だけです。')), pt: pt('Kugi wa, arimasen. Ki dake desu.', 'Prego não tem. Só madeira.') },
@@ -36,6 +38,7 @@ function dialogo(n: Level): Dialog {
       ],
     },
     tanaka_oi: {
+      curriculo: ['ja.can.aceitar-bebida', 'ja.gram.onegaishimasu-kudasai', 'ja.lex.いらっしゃいませ', 'ja.lex.おちゃ', 'ja.lex.だんご'],
       lines: [{ who: 'tanaka', de: r(por('いらっしゃいませ！おちゃ、いかがですか？', 'いらっしゃいませ！おちゃとだんご、いかがですか？', 'いらっしゃいませ。おちゃとだんごはいかがですか？')), pt: pt('Irasshaimase! Ocha, ikaga desu ka?', 'Bem-vindo! Aceita um chá (e dango)?') }],
       choices: [
         { de: 'Ein Brezel?', pt: 'Um pretzel?', ok: false, reply: [{ who: 'tanaka', de: r(por('えっ？おちゃ、いかがですか？', 'それはありません。おちゃ、いかがですか？', 'それはないんです。おちゃとだんごならあります。')), pt: pt('E? Ocha, ikaga desu ka?', 'Hã? Aceita um chá?') }] },
@@ -43,10 +46,12 @@ function dialogo(n: Level): Dialog {
       ],
     },
     tanaka_pago: {
+      curriculo: ['ja.can.agradecer-e-desculpar'],
       lines: [{ who: 'tanaka', de: r(por('はい、どうぞ！', 'はい、おちゃとだんごです。どうぞ！', 'おまたせしました。おちゃとだんごです。どうぞ。')), pt: pt('Hai, dōzo!', 'Aqui está, por favor!') }],
       choices: [{ de: 'ありがとうございます！', pt: 'Muito obrigado!', ok: true, producoes: ['ありがとう！', 'いただきます。'], cost: 200, reward: { item: 'dango', xp: 10 }, effect: 'fim' }],
     },
     mei_oi: {
+      curriculo: ['ja.can.apresentar-se', 'ja.can.perguntar-onde-alguem-esta', 'ja.gram.desu'],
       lines: [
         { who: 'mei', de: r(por('こんにちは。わたしはメイです。', 'こんにちは。わたしはメイです。はるとさんのでしです。', 'こんにちは。はるとさんのでしの、メイです。')), pt: pt('Konnichiwa. Watashi wa Mei desu.', 'Olá. Eu sou a Mei (aprendiz do Haruto).') },
         { who: 'mei', de: r(por('お寺を、そうじしています。', 'いま、お寺をそうじしています。', 'いまはお寺のそうじの時間なんです。')), pt: pt('Otera o, sōji shite imasu.', 'Estou limpando o templo.') },
@@ -67,9 +72,9 @@ export const kyoto: CityContent = {
   lang: 'ja',
   intro: 'Kyoto! Agora a língua é japonês. O Haruto, o carpinteiro de templos que você conheceu em Freiburg, tem a oficina perto da estação; a casa de chá da Tanaka fica do outro lado da rua.',
   npcs: [
-    { id: 'haruto', who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a', modelo: 'fig_trabalhador' },
-    { id: 'tanaka', who: 'tanaka', at: { x: 14, z: 6 }, node: 'tanaka_oi', done: 'tanaka', color: '#6a3d4a', apron: '#efe6d6', work: true, modelo: 'fig_senhora' },
-    { id: 'mei', who: 'mei', at: { x: 3, z: 0.5 }, node: 'mei_oi', done: 'mei:oi', color: '#7a6a4a', modelo: 'fig_turista' },
+    { id: 'haruto', curriculo: ['ja.can.falar-do-trabalho', 'ja.can.falar-de-hobbies', 'ja.can.contar-viagem'], who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a', modelo: 'fig_trabalhador' },
+    { id: 'tanaka', curriculo: ['ja.can.pedir-comida', 'ja.can.perguntar-preco', 'ja.can.falar-de-gostos'], who: 'tanaka', at: { x: 14, z: 6 }, node: 'tanaka_oi', done: 'tanaka', color: '#6a3d4a', apron: '#efe6d6', work: true, modelo: 'fig_senhora' },
+    { id: 'mei', curriculo: ['ja.can.perguntar-caminho', 'ja.can.falar-do-dia-de-folga', 'ja.can.ler-placas-da-estacao'], who: 'mei', at: { x: 3, z: 0.5 }, node: 'mei_oi', done: 'mei:oi', color: '#7a6a4a', modelo: 'fig_turista' },
   ],
   speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei' },
   memoria: ['haruto:', 'mei:'],

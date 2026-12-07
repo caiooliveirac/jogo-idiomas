@@ -48,3 +48,18 @@ describe('lições sobre o currículo', () => {
     for (const c of Object.values(CURRICULOS)) for (const l of licoesDe(c)) expect(l.itens.length, l.id).toBeGreaterThan(0)
   })
 })
+
+import { conferirNorte, servidoPor } from './curriculo.ts'
+import { curriculoDe } from '../content/curriculo/index.ts'
+describe('norte: o conteúdo declara o currículo que segue', () => {
+  for (const { content } of Object.values(world.cities)) {
+    const cur = curriculoDe(content.lang)
+    if (!cur) continue
+    it(`${content.id}: toda cena declara itens reais do currículo e usa as formas deles`, () => expect(conferirNorte(content, cur)).toEqual([]))
+  }
+  it('Kyoto: Tanaka serve o pedido de bebida e o Haruto puxa conversa sobre trabalho', () => {
+    const s = servidoPor(world.cities.kyoto!.content)
+    expect(s.get('ja.can.aceitar-bebida')).toContain('kyoto/tanaka_oi')
+    expect(s.get('ja.can.falar-do-trabalho')).toContain('kyoto/morador:haruto')
+  })
+})
