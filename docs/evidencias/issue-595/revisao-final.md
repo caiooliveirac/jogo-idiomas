@@ -15,7 +15,7 @@ IA revisora: qwen · dificuldade média · branch `agente/611-revisar-viagem-gra
 
 | # | Eixo | Defeito real | Correção | Teste que falharia antes |
 |---|---|---|---|---|
-| C1 | Memória/GPU | `montarAmbiente` não tinha `dispose`: composer (2 alvos), passes N8AO/bloom/SMAA/Output e o PMREM **não estão no grafo da cena**, então `liberarObjeto(scene)` nunca os liberava. Era a causa do crescimento de texturas a cada revisita (Freiburg 90→125→170 medido pela t4). | `ambiente.ts › dispose()` libera passes, composer, PMREM, céu de IBL e `envAtual`; `scene.dispose()` já o chamava (`amb.dispose?.()`), agora tem o que chamar. | `src/render/ambiente.test.ts › descarte do ambiente … dispose() libera composer, passes e PMREM` |
+| C1 | Memória/GPU | `montarAmbiente` não tinha `dispose`: composer (2 alvos), passes N8AO/bloom/SMAA/Output e o PMREM **não estão no grafo da cena**, então `liberarObjeto(scene)` nunca os liberava. Vazamento real **no perfil desktop** (com AO renderizada, esses alvos sobem para a GPU). | `ambiente.ts › dispose()` libera passes, composer, PMREM, céu de IBL e `envAtual`; `scene.dispose()` já o chamava (`amb.dispose?.()`), agora tem o que chamar. | `src/render/ambiente.test.ts › descarte do ambiente … dispose() libera composer, passes e PMREM` |
 | C2 | Memória/GPU + race | `cenaMultidao` não tinha como parar: a cadeia de figurantes (1 modelo a cada 350 ms) **sobrevivia ao descarte da cena**, pedindo modelos para o `rastreio` da cidade nova (contaminando progresso/`ready`) e pendurando malha na `streetRoot` já descartada (GPU nunca liberada, cache crescendo). | `multidao.ts › parar()` + guardas `parado` em cada elo da cadeia e em `update`; `scene.dispose()` chama `multidaoCidade?.parar()` **antes** de `carga.encerrar()`. | `src/render/multidao-parar.test.ts › parar() interrompe a cadeia` (com controle que prova a cadeia carregando 5 sem parar) |
 | C3 | Pedagogia/fr | Dica `fr-a2-quai-deux`: «Le train **de** Kyoto» = trem *proveniente de* Kyoto, mas o sentido (e o pt) é trem *para* Kyoto. | «Le train **pour** Kyoto part du quai deux.» / pt «O trem **para** Kyoto…». | `src/core/dicas-revisao-595.test.ts › fr … "pour Kyoto"` |
 | C4 | Pedagogia/diretriz | As 5 dicas A1 de **compra de bilhete** (de/fr/ja/arz/zh: «Ein Ticket, bitte», «Un billet…», 切符をください, تذكرة لو سمحت, 请给我一张票) contradiziam a diretriz «sem passagem» — ensinavam comprar bilhete num jogo de viagem gratuita. | Substituídas por frases de **viagem gratuita** no idioma local (kostenlos / gratuit / 無料 / ببلاش / 免费), mantendo nível A1, romanização e vocabulário salvável. | `dicas-revisao-595.test.ts › nenhuma dica ensina comprar bilhete` + `cada cidade tem uma dica A1 de viagem gratuita` |
@@ -29,6 +29,7 @@ IA revisora: qwen · dificuldade média · branch `agente/611-revisar-viagem-gra
 | P2 | Vault | Diretriz de viagens/cidades atualizada em `docs/vault-patch.md` + contratos, **não no Obsidian**. | Vault `~/Idiomas/Idiomas` ausente e sem `gh`/credencial no container. Conforme `AGENTS.md`, o patch fica no repo para reconciliar no Mac (ver §4). |
 | P3 | Integração | t3 (#606) não chegou na `mission/595`. | O ciclo de vida de cena presente é o da t4. Se t3 trouxer outro, a integração deve deixar **um só** (`render/carga.ts` + `ready/onProgress/dispose`). As correções C1/C2 valem para o ciclo atual. |
 | P4 | Render (menor) | `liberarObjeto(scene)` descarta o material/textura **global** de sombra de contato (`sombraMat`), reusado na cidade seguinte. | Não é vazamento nem quebra: o three recria o recurso no próximo uso (apenas recompila/re-sobe). Custo menor, sem defeito funcional. Registrado para ciência. |
+| P5 | Memória/GPU (aberto) | **Crescimento residual de texturas a cada revisita no perfil mobile.** Medição pós-correção (§6): Freiburg 90→122→162, Strasbourg 49→103. Geometrias/programas/cache de modelos estabilizam; só texturas crescem. C1 liberou composer/PMREM/passes, mas no perfil leve (`semAO`) esses alvos nem sobem para a GPU — a fonte do crescimento mobile é **outra**, ainda não isolada. | Defeito real **encontrado, não totalmente corrigido** nesta revisão. C1/C2 são correções válidas (vazamento desktop do composer e contaminação da cadeia de figurantes), mas não fecham o crescimento mobile. Hipóteses a investigar pelo dono do render: alvos de render do PMREM cujo *framebuffer* não é liberado ao descartar só a `.texture`; textura por cena fora do alcance de `liberarObjeto`. **Recomendação:** isolar com `renderer.info` + `WEBGL_debug_renderer_info` por categoria de textura e fechar na t3/missão de render. Não travado por teste porque a fonte não foi isolada a tempo. |
 
 ### Verificações que passaram sem defeito (auditoria adversarial)
 
@@ -127,4 +128,32 @@ a diretriz foi atualizada no patch do repo para reconciliar no Mac, **substituin
 
 ## 6. Validação completa e telemetria mobile
 
-_(preenchido após a execução — ver `docs/evidencias/issue-611/`)_
+Comandos (logs em `docs/evidencias/issue-611/`):
+- `npm run check` → **verde**: 189 arquivos, **3237 testes**, `VALIDAÇÃO DE ENTREGA: PASS`, peso/currículo/escala OK (`check.log`; baseline pré-correção em `check-baseline.log`).
+- `npm run build` → **verde** (`build.log`).
+- `npm run peso` → **verde** (vault-patch 4094/4096; mundo-cidade 2549/2560; agenda 2518/2560).
+- `npm run escala` → **verde** (passo 1,45 m/s, apoio/deslizamento dentro das faixas).
+- `node scripts/medir-viagem.mjs --json docs/evidencias/issue-611/medicao-mobile.json` → **0 erros** de console/página (`medicao-mobile.log`).
+
+Medição: `devices['iPhone 13']`, uma página, **sem capturas**. GPU **ANGLE SwiftShader (Vulkan por software, sem GPU no servidor)** — FPS e tempos são **piso**, não o do celular real. Perfil leve (`semAO`): composer/N8AO/bloom/SMAA não renderizam.
+
+| chegada | tipo | pronta (ms) | interação (ms) | tela só após pronta+1º quadro | FPS (3 s) | geo | tex | prog | cache | cenas |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Freiburg (link direto) | frio | 16470 | 17119 | sim | 0,6 | 121 | 90 | 22 | 69 | 1 |
+| Strasbourg | frio | 8888 | 9238 | sim | 0,7 | 69 | 49 | 21 | 26 | 1 |
+| Kyoto | frio | 8665 | 8922 | sim | 0,8 | 69 | 57 | 18 | 23 | 1 |
+| Freiburg (volta) | quente | 7851 | 8431 | sim | 0,6 | 121 | **122** | 22 | 69 | 1 |
+| Cairo | frio | — | — | sim | — | 47 | 63 | 16 | 13 | 1 |
+| Xi'an | frio | — | — | sim | — | 104 | 89 | 17 | 25 | 1 |
+| Strasbourg (volta) | quente | — | — | sim | — | 73 | **103** | 21 | 26 | 1 |
+| Freiburg (saldo 0) | quente | 7863 | 8527 | sim | 0,5 | 125 | **162** | 22 | 69 | 1 |
+
+Leitura honesta:
+- **Nunca duas cidades** (`cenasVivas = 1`); cache de modelos volta ao tamanho da cidade (Freiburg 69→69→69; Strasbourg 26→26). A evicção funciona e a cadeia de figurantes não contamina a cidade nova (C2).
+- **Geometrias e programas estabilizam** (Freiburg 121→121→125; programas 22→22→22).
+- **Texturas AINDA crescem a cada revisita** (Freiburg 90→122→162; Strasbourg 49→103): defeito aberto **P5**. C1 (dispose do ambiente) não fecha o crescimento no perfil mobile porque `semAO` não sobe os alvos do composer; a fonte é outra, não isolada a tempo. Comparação com a t4 (pré-merge, 90→125→170): melhora marginal, **não** estabilização.
+- **Sem espera artificial**: a tela some no mesmo tique do 1º quadro (`transicaoSoDepoisDoQuadro: true` em todas); quente ≈ 7,8–8,5 s de interação em SwiftShader (dominado por decodificar/subir GPU, não rede — cache HTTP `max-age=3600`).
+- **Falha de rede** (`.glb` abortado): estado `erro`, tela com «Tentar novamente» + «Voltar para Freiburg»; Voltar → `pronto` em Freiburg; retry → `pronto` em Xi'an; **vocabulário preservado**; `cenasVivas = 1`.
+- Heap JS: ~315 MB → ~458 MB no fim (sem GC forçado; indicativo).
+
+Números brutos: `docs/evidencias/issue-611/medicao-mobile.json`.
