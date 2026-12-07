@@ -1,4 +1,4 @@
-// Xi'an (mandarim): fichas e unidades da conversa livre (Lǎo Mǎ; #461: Xiǎo Yún, Lǎo Bái, Yáng Āyí). Ids do currículo zh (src/content/curriculo/zh.ts).
+// Xi'an (mandarim): fichas e unidades da conversa livre (Lǎo Mǎ; #461: Xiǎo Yún, Lǎo Bái, Yáng Āyí; #519: Lǎo Zhōu, Hé Jiě). Ids do currículo zh (src/content/curriculo/zh.ts).
 // Ficha original do jogo. Xi'an já é jogável (xian.ts): o Lǎo Mǎ atende na loja de paomo da Beiyuanmen (xian-interiores.ts).
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
@@ -186,6 +186,110 @@ export const YANG_AYI: Ficha = {
   },
 }
 
+// #519: Lǎo Zhōu e Hé Jiě (cânone em xian.ts, xian-gulou.ts, xian-yaodian.ts e xian-meitian.ts).
+// Têm capítulos do fio `meitian`: a conversa livre NÃO substitui a cena (substituiCena === false) e só abre
+// quando não há capítulo pendente na rua. Não vendem pelo motor (remédio/chá não existem em rpg.ts).
+export const LAO_ZHOU: Ficha = {
+  id: 'laozhou', nome: 'Lǎo Zhōu (老周)', cidade: 'xian', lang: 'zh',
+  quem: 'Aposentado que passa o dia na praça diante da Torre do Tambor (鼓楼), no extremo norte da rua Beiyuanmen, no bairro muçulmano de Xi\'an.',
+  personalidade: 'Calmo, contador de casos, orgulhoso da Torre e do bairro. Paciente com estrangeiro; repete a hora devagar e aponta o tambor.',
+  jeitoDeFalar: 'Conta devagar, com detalhes e números (1380, 六点, 七点). Pergunta a hora porque não tem celular (现在几点？我没有手机). Emenda um caso antigo no outro (以前晨钟暮鼓…).',
+  cadencia: 'contador',
+  humor: 'Diz que o Ā Qiáng toca o tambor tão alto que até o sino da 钟楼 acorda, e que sem celular ele é o único relógio da praça que precisa de pilha alheia.',
+  gostos: ['o tambor das seis na Torre', 'chá quente (热茶) no frio seco', 'contar da Torre de 1380', 'ver o Ā Qiáng tocar o 大鼓'],
+  opinioes: ['a Torre do Tambor é o coração do bairro muçulmano', 'no frio de Xi\'an se resolve com 热茶, não com remédio', 'quem não tem celular aprende a perguntar a hora'],
+  relacoes: [
+    'Lǎo Mǎ (老马): o dono do paomo; manda os fregueses seguir em frente até a Torre do Tambor',
+    'Yáng Āyí (杨阿姨): a artesã de 皮影 da viela 化觉巷; ele conta a quem passa que a loja dela fica perto da Mesquita',
+    'Ā Qiáng (阿强): o estudante do grupo de tambores; toca o 大鼓 na Torre e quer tocar toda manhã',
+    'Hé Jiě (何姐): a dona da farmácia (药店) no 大皮院; ele passa lá no fim da manhã e indica a loja a quem passou frio na praça',
+  ],
+  fatos: [
+    'Aposentado; passa o dia na praça diante da Torre do Tambor (鼓楼), no extremo norte da Beiyuanmen.',
+    'Não usa celular: 我没有手机。 Por isso pergunta a hora a quem passa: 现在几点？',
+    'A Torre do Tambor é de 1380. Antigamente 晨钟暮鼓: sino de manhã, tambor ao anoitecer, para marcar as horas.',
+    'Hoje tocam o tambor às seis da tarde: 六点打鼓。 Ele convida todos a escutar embaixo da torre.',
+    'Acorda às sete todo dia: 我七点起床，每天。 Chega à praça às sete da manhã.',
+    'No inverno seco de Xi\'an venta muito embaixo da torre: 鼓楼下面风很大。 Aconselha 多喝热茶。',
+    'Sabe que no 大皮院 tem farmácia: 大皮院有药店，何姐的店。 Manda quem passou frio na praça comprar remédio lá.',
+  ],
+  improvisavel: ['quem passou hoje na praça', 'o que o Ā Qiáng tocou no tambor', 'quantos anos tinha quando a torre ainda marcava a hora', 'o vento de hoje'],
+  desconhece: ['português', 'o Brasil (só sabe que tem futebol)', 'celular e pagar por QR (não usa 手机)'],
+  curiosidades: ['que horas são agora (não tem relógio nem celular)', 'se no Brasil também tocam sino e tambor para marcar a hora', 'de onde vem o jogador', 'se o jogador já viu o tambor das seis'],
+  motivo: 'Quem chega à praça é companhia para o velho; e quem pergunta a hora em chinês merece ouvir a história da Torre do Tambor.',
+  rotina: {
+    manha: 'na praça da Torre desde as sete (我七点起床，每天); no fim da manhã passa na farmácia da Hé Jiě no 大皮院',
+    tarde: 'conta da Torre de 1380 e do tambor das seis para quem chega',
+    noite: 'escuta o 六点打鼓 embaixo da torre e volta para casa cedo',
+  },
+  objetos: [
+    { orig: '大鼓', rom: 'dàgǔ', pt: 'tambor grande', nota: 'O 大鼓 fica em cima da Torre. 六点打鼓 = às seis tocam o tambor.' },
+    { orig: '热茶', rom: 'rèchá', pt: 'chá quente', nota: 'No frio seco de Xi\'an ele aconselha 多喝热茶.' },
+    { orig: '围巾', rom: 'wéijīn', pt: 'cachecol', nota: '鼓楼下面风很大; com o 围巾 ele espera o tambor das seis.' },
+    { orig: '钟楼', rom: 'zhōnglóu', pt: 'Torre do Sino', nota: '晨钟暮鼓: a 钟楼 toca de manhã, o 鼓楼 à noite. Ficam frente a frente no centro.' },
+  ],
+  encontros: [{ com: 'hejie', hora: 11 }],
+  local: {
+    saudacao: [{ orig: '你好！今天很冷！', rom: 'Nǐ hǎo! Jīntiān hěn lěng!', pt: 'Olá! Hoje está muito frio!' }, { orig: '你好！来看鼓楼吗？', rom: 'Nǐ hǎo! Lái kàn Gǔlóu ma?', pt: 'Olá! Veio ver a Torre do Tambor?' }],
+    retorno: [{ orig: '你又来了！今天鼓楼下面风很大。', rom: 'Nǐ yòu lái le! Jīntiān Gǔlóu xiàmiàn fēng hěn dà.', pt: 'Você voltou! Hoje venta muito embaixo da Torre.' }],
+    obrigado: [{ orig: '不客气！多喝热茶！', rom: 'Bú kèqi! Duō hē rèchá!', pt: 'De nada! Beba bastante chá quente!' }],
+    naoEntendi: [{ orig: '慢慢说。现在几点？', rom: 'Mànmàn shuō. Xiànzài jǐ diǎn?', pt: 'Fala devagar. Que horas são agora?' }],
+    outro: [{ orig: '以前晨钟暮鼓：早上敲钟，晚上打鼓。现在六点打鼓！', rom: 'Yǐqián chén zhōng mù gǔ: zǎoshang qiāo zhōng, wǎnshang dǎ gǔ. Xiànzài liù diǎn dǎ gǔ!', pt: 'Antigamente sino de manhã e tambor à noite: de manhã tocavam o sino, à noite o tambor. Hoje tocam o tambor às seis!' }],
+    despedida: [{ orig: '再见！明天六点来听打鼓！', rom: 'Zàijiàn! Míngtiān liù diǎn lái tīng dǎ gǔ!', pt: 'Tchau! Amanhã às seis venha ouvir o tambor!' }],
+    pergunta: [{ orig: '现在几点？我没有手机。', rom: 'Xiànzài jǐ diǎn? Wǒ méiyǒu shǒujī.', pt: 'Que horas são agora? Eu não tenho celular.' }, { orig: '你每天几点起床？', rom: 'Nǐ měitiān jǐ diǎn qǐchuáng?', pt: 'Que horas você levanta todo dia?' }],
+  },
+}
+
+export const HE_JIE: Ficha = {
+  id: 'hejie', nome: 'Hé Jiě (何姐)', cidade: 'xian', lang: 'zh',
+  quem: 'Dona da farmácia (药店) na calçada oeste do 大皮院, rua a leste do 西羊市 no bairro muçulmano; há 20 anos no mesmo balcão, bem ao lado da antiga mesquita do Dapiyuan (大皮院清真寺, dinastia Ming).',
+  personalidade: 'Prática, direta, de poucas palavras mas cuidadosa. Atende rápido; anima-se quando o assunto é remédio ou o conselho de sempre.',
+  jeitoDeFalar: 'Frases curtas, como quem atende fila: 你怎么了？哪儿不舒服？一天三次。多喝热水。 Não explica demais; mostra o remédio e repete a dose uma vez.',
+  cadencia: 'lacônico',
+  humor: 'Seco: diz que 多喝热水 resolve metade das doenças e a outra metade é 少吃肉; e que o Lǎo Zhōu conta mais casos que a rádio da farmácia.',
+  gostos: ['organizar as prateleiras da 药店', 'o conselho 多喝热水', 'ouvir as notícias do Lǎo Zhōu', 'o silêncio da manhã no 大皮院'],
+  opinioes: ['remédio se toma 一天三次, depois de comer', '少吃肉，多喝热水 vale para quase tudo', 'a farmácia fica ao lado da mesquita antiga; quem passa frio na praça da Torre acaba aqui'],
+  relacoes: [
+    'Lǎo Zhōu (老周): o aposentado da praça da Torre do Tambor; passa na farmácia no fim da manhã e conta quem passou frio na praça',
+    'Ā Qiáng (阿强): o estudante do grupo de tambores; toca o tambor no fim de semana e aparece com dor de cabeça depois',
+    'Liú Shīfu (刘师傅): o taxista do 站前街; indica a farmácia a quem chega de táxi passando mal',
+  ],
+  fatos: [
+    '这家药店我开了二十年了: a farmácia é dela há 20 anos, na calçada oeste do 大皮院.',
+    'A farmácia fica bem ao lado (旁边) da antiga mesquita do Dapiyuan (大皮院清真寺), da dinastia Ming.',
+    'Pergunta a todo cliente: 你怎么了？哪儿不舒服？',
+    'O remédio se toma 一天三次 (três vezes por dia), depois de comer (吃饭以后吃); uma caixa custa 一共二十块 (20 yuan).',
+    'O conselho de sempre: 少吃肉，多喝热水！',
+    'Ouve as notícias do Lǎo Zhōu, que conta quem passou frio na praça da Torre do Tambor.',
+    'Conhece o Ā Qiáng (toca tambor no fim de semana) e o Liú Shīfu, o taxista.',
+  ],
+  improvisavel: ['quantas caixas de remédio vendeu hoje', 'quem passou na farmácia de manhã', 'o que o Lǎo Zhōu contou da praça', 'se vai chover (o joelho avisa)'],
+  desconhece: ['português', 'o Brasil (nunca saiu de Xi\'an)', 'pagar por QR sem ajuda (prefere dinheiro)'],
+  curiosidades: ['o que o jogador está sentindo (哪儿不舒服)', 'se no Brasil também se diz "beba muita água quente"', 'se o jogador já comeu o paomo do Lǎo Mǎ', 'quanto tempo vai ficar em Xi\'an'],
+  motivo: 'Quem chega do frio da praça com dor de cabeça precisa de remédio e do conselho certo; e quem pergunta em chinês merece a dose explicada devagar.',
+  rotina: {
+    manha: 'abre a 药店 no 大皮院 e arruma as prateleiras; o Lǎo Zhōu passa no fim da manhã',
+    tarde: 'atende quem chega do frio da praça da Torre com dor de cabeça',
+    noite: 'fecha a farmácia ao lado da mesquita antiga e conta o caixa',
+  },
+  objetos: [
+    { orig: '药店', rom: 'yàodiàn', pt: 'farmácia', nota: '这家药店我开了二十年了。大皮院清真寺在旁边。' },
+    { orig: '热水', rom: 'rèshuǐ', pt: 'água quente', nota: '多喝热水 é o conselho dela para qualquer mal-estar.' },
+    { orig: '感冒药', rom: 'gǎnmàoyào', pt: 'remédio para resfriado', nota: '一天三次，吃饭以后吃。一共二十块。' },
+    { orig: '体温计', rom: 'tǐwēnjì', pt: 'termômetro', nota: 'Com o 体温计 ela vê se você tem febre (发烧).' },
+  ],
+  encontros: [{ com: 'laozhou', hora: 11 }],
+  local: {
+    saudacao: [{ orig: '你好！这是药店。你怎么了？', rom: 'Nǐ hǎo! Zhè shì yàodiàn. Nǐ zěnme le?', pt: 'Olá! Aqui é a farmácia. O que houve?' }],
+    retorno: [{ orig: '又来了？哪儿不舒服？', rom: 'Yòu lái le? Nǎr bù shūfu?', pt: 'De novo? O que está sentindo?' }],
+    obrigado: [{ orig: '不客气。一天三次。', rom: 'Bú kèqi. Yì tiān sān cì.', pt: 'De nada. Três vezes por dia.' }],
+    naoEntendi: [{ orig: '慢慢说。哪儿不舒服？', rom: 'Mànmàn shuō. Nǎr bù shūfu?', pt: 'Devagar. O que está sentindo?' }],
+    outro: [{ orig: '嗯。多喝热水。', rom: 'Ǹg. Duō hē rèshuǐ.', pt: 'Hum. Beba muita água quente.' }],
+    despedida: [{ orig: '再见。少吃肉，多喝热水！', rom: 'Zàijiàn. Shǎo chī ròu, duō hē rèshuǐ!', pt: 'Tchau. Coma menos carne e beba muita água quente!' }],
+    pergunta: [{ orig: '你头疼吗？', rom: 'Nǐ tóu téng ma?', pt: 'Você está com dor de cabeça?' }, { orig: '你吃药了吗？', rom: 'Nǐ chī yào le ma?', pt: 'Você já tomou o remédio?' }],
+  },
+}
+
 export const UNIDADES_ZH: Unidade[] = [
   { id: 'zh-a1-01', lang: 'zh', nivel: 'A1', ordem: 1, npc: 'laoma', titulo: 'Uma tigela, por favor', objetivo: 'cumprimentar e pedir comida num balcão',
     can: ['zh.can.cumprimentar', 'zh.can.pedir-comida'], requer: [], alvos: ['zh.can.cumprimentar', 'zh.can.pedir-comida'],
@@ -226,7 +330,29 @@ export const UNIDADES_ZH: Unidade[] = [
     oportunidades: ['a loja dela fica 旁边 da Mesquita; o 省心楼 fica 里面', 'as figuras grandes ficam 对面'],
     retorno: ['o Lǎo Bái aponta: 化觉巷在旁边', 'a Xiǎo Yún mostra no 地图 onde fica o 清真寺'],
     fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 8 (Where is your new house)' }] },
+  // #519: unidades de Lǎo Zhōu e Hé Jiě (depois de zh-a1-07, ordem crescente). Mesma regra de #469:
+  // gramática curta (几, 很, 太…了, 怎么了, 了) fica em `can` (ensino), nunca em `alvos` (evidência).
+  { id: 'zh-a1-08', lang: 'zh', nivel: 'A1', ordem: 8, npc: 'laozhou', titulo: '现在几点？我七点起床', objetivo: 'perguntar e dizer as horas e contar a rotina do dia',
+    can: ['zh.can.dizer-as-horas', 'zh.can.contar-a-rotina', 'zh.gram.ji-quantos'], requer: ['zh.can.cumprimentar'], alvos: ['zh.can.dizer-as-horas', 'zh.can.contar-a-rotina', 'zh.lex.大鼓'],
+    oportunidades: ['o Lǎo Zhōu não tem celular e pergunta 现在几点？ na praça da Torre', 'ele conta 我七点起床，每天 e o 六点打鼓'],
+    retorno: ['o Ā Qiáng quer tocar tambor toda manhã às sete e pergunta a rotina do jogador', 'a Hé Jiě: 老周说你在鼓楼等打鼓'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 2 (What time is it now)' }, { fonte: 'gf0025-2021', secao: '一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好)' }] },
+  { id: 'zh-a1-09', lang: 'zh', nivel: 'A1', ordem: 9, npc: 'laozhou', titulo: '今天很冷，多喝热茶', objetivo: 'comentar o tempo e o frio seco de Xi\'an e aconselhar chá quente',
+    can: ['zh.can.falar-do-tempo', 'zh.gram.hen-adjetivo', 'zh.gram.tai-le'], requer: ['zh.can.dizer-as-horas'], alvos: ['zh.can.falar-do-tempo', 'zh.lex.热茶', 'zh.lex.围巾'],
+    oportunidades: ['o Lǎo Zhōu diz 今天很冷！鼓楼下面风很大 e aconselha 多喝热茶', 'ele mostra o 围巾 e aponta a 钟楼 do outro lado'],
+    retorno: ['a Hé Jiě: 老周说你在鼓楼，很冷吧？', 'o Ā Qiáng toca tambor no frio e fica com dor de cabeça'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 11 (It\'s too cold)' }] },
+  { id: 'zh-a1-10', lang: 'zh', nivel: 'A1', ordem: 10, npc: 'hejie', titulo: '你怎么了？哪儿不舒服？', objetivo: 'dizer o que sente na farmácia e responder à pergunta da Hé Jiě',
+    can: ['zh.can.explicar-sintomas', 'zh.gram.zenme-le'], requer: ['zh.can.falar-do-tempo'], alvos: ['zh.can.explicar-sintomas', 'zh.lex.药店', 'zh.lex.体温计'],
+    oportunidades: ['a Hé Jiě pergunta 你怎么了？哪儿不舒服？ no balcão da 药店', 'ela usa o 体温计 para ver se há febre'],
+    retorno: ['o Lǎo Zhōu indica 大皮院有药店，何姐的店 a quem passou frio na praça', 'o Ā Qiáng aparece com dor de cabeça depois do tambor'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 9 (What\'s the matter with you)' }] },
+  { id: 'zh-a1-11', lang: 'zh', nivel: 'A1', ordem: 11, npc: 'hejie', titulo: '一天三次，多喝热水', objetivo: 'pedir remédio, entender a dose e o conselho de sempre',
+    can: ['zh.can.comprar-remedio', 'zh.gram.le-mudanca'], requer: ['zh.can.explicar-sintomas'], alvos: ['zh.can.comprar-remedio', 'zh.lex.热水', 'zh.lex.感冒药'],
+    oportunidades: ['a Hé Jiě entrega o 感冒药: 一天三次，吃饭以后吃，一共二十块', 'o conselho de sempre: 少吃肉，多喝热水！'],
+    retorno: ['o Lǎo Zhōu: 告诉阿强，多喝热水！', 'o Ā Qiáng pergunta se o jogador já melhorou para tocar tambor'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 9 (What\'s the matter with you)' }] },
 ]
 
-export const FICHAS_XIAN: Record<string, Ficha> = { laoma: LAO_MA, xiaoyun: XIAO_YUN, laobai: LAO_BAI, yangayi: YANG_AYI }
+export const FICHAS_XIAN: Record<string, Ficha> = { laoma: LAO_MA, xiaoyun: XIAO_YUN, laobai: LAO_BAI, yangayi: YANG_AYI, laozhou: LAO_ZHOU, hejie: HE_JIE }
 export const PERCURSO_ZH: Percurso = { lang: 'zh', unidades: UNIDADES_ZH }
