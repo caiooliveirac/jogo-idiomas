@@ -26,7 +26,7 @@ export const freiburgMapa: MapaFreiburg = {
       { distancia: 520, cor: '#64745f', perfil: [{ azimute: -70, altura: 0.45 }, { azimute: -20, altura: 1 }, { azimute: 40, altura: 0.8 }, { azimute: 110, altura: 0.35 }] },
       { distancia: 900, cor: '#8a9aa6', perfil: [{ azimute: -110, altura: 0.5 }, { azimute: -45, altura: 1 }, { azimute: 30, altura: 0.9 }, { azimute: 150, altura: 0.2 }] },
     ],
-    marco: { nome: 'Schlossberg', azimute: 5, altura: 0.9 },
+    marco: { nome: 'Schlossberg', azimute: 5, altura: 0.9, torre: true },
     planicie: { nome: 'Oberrheinische Tiefebene', azimute: 180 },
   },
   escala: 1.5,

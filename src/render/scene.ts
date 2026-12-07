@@ -3,8 +3,6 @@ import { agoraJogo } from '../core/tempo.ts'
 import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game, State as GameState } from '../core/game.ts'
-import { boatVisible, objectivePos } from '../core/game.ts'
-import { orientacaoInicial } from '../core/pacote-cidade.ts'
 import type { MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
@@ -17,10 +15,12 @@ import { animador, type Animar } from './animador.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { novaAcao, type EstadoAcao } from '../core/acao.ts'
 import { cenaMultidao } from './multidao.ts'
-import type { ConteudoMultidao } from '../core/multidao.ts'
 import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
-import { multidaoFreiburg } from '../content/multidao-freiburg.ts'
-import { multidaoCairo } from '../content/multidao-cairo.ts'
+import { criarCorrenteza, type PoseAtividadeNpc } from './atividade-correnteza.ts'
+import {
+  atividadeVisual, detalheFachadaDe, multidaoDoMapa, npcsVisuais, objetoMaoDe,
+  orientacaoInicial, poseAtividadeNpc, workClock,
+} from './pacote.ts'
 import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
@@ -119,9 +119,6 @@ function waterTexture() {
   return t
 }
 
-/** Multidão sem fala por cidade (`city.id` → conteúdo); cidade nova registra a sua numa linha e reusa cenaMultidao. */
-export const MULTIDAO_POR_CIDADE: Partial<Record<string, ConteudoMultidao>> = { freiburg: multidaoFreiburg, cairo: multidaoCairo }
-
 /** Esconde todo o desenho simples (greybox) de um prédio quando o modelo pintado (.glb) chega pelo `name`:
  * malhas, instâncias (muxarabi, platibanda) e subgrupos (minarete). Os objetos continuam na cena (picking/oclusão). */
 export function esconderDesenho(grupo: THREE.Object3D) {
@@ -155,16 +152,6 @@ export function textSign(text: string, w: number, h: number, bg: string, fg: str
   x.fillText(text, c.width / 2, c.height / 2 + 2)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }))
-}
-
-function boat(sail: string, hull: string) {
-  const g = new THREE.Group()
-  const h = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.18, 0.32), new THREE.MeshStandardMaterial({ color: hull }))
-  h.position.y = 0.12; h.castShadow = true; g.add(h)
-  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(0.32, 0); s.lineTo(0, 0.5); s.closePath()
-  const sm = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshStandardMaterial({ color: sail, side: THREE.DoubleSide }))
-  sm.position.set(-0.12, 0.22, 0); sm.castShadow = true; g.add(sm)
-  return g
 }
 
 // Um mesmo objeto pode ser declarado no mapa, no spot ou em ambos.
@@ -283,7 +270,7 @@ function waterStrip(pts: Vec[], tex: THREE.Texture, parent: THREE.Object3D) {
 
 /**
  * Marcador discreto na rua para cada entrada declarada em `map.interiors`:
- * - em fachadas com vestíbulo transitável (ex.: Bäckerei Hug), adiciona brilho acolhedor na soleira;
+ * - em fachadas com vestíbulo transitável (ex.: padaria com vitrine), adiciona brilho acolhedor na soleira;
  * - em fachadas do casario pintado (ex.: Antiquariat Weber), adiciona tapete, brilho suave e placa
  *   de madeira junto à porta sem esconder nem substituir as casas pintadas.
  */
@@ -606,7 +593,7 @@ export function createView(
   // e o que está fora da tela não é desenhado (modelo.ts, usarRecorte)
   if (leve) { usarPreparoGpu(filaGpu(renderer, rig.camera, scene, ajustarMateriais)); usarRecorte(true) }
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
-  const horizonte = montarHorizonte(map, streetRoot, city.id === 'freiburg')
+  const horizonte = montarHorizonte(map, streetRoot)
   amb.aoMudarLuz(l => horizonte.aplicar(l.corNevoa, l.noite))
 
   const b = map.bounds
@@ -689,8 +676,9 @@ export function createView(
         const roof = gableRoof(o.w, o.d, Math.min(o.w, o.d) * 0.55, o.roof ?? '#8e3b2c')
         roof.position.set(o.x, height, o.z); roof.castShadow = true; g.add(roof)
       }
-      if (o.kind === 'casa' && (!map.estilo || map.estilo === 'europa')) facade(o, g, o.name === 'Bäckerei Hug')
-      if (o.name === 'Bäckerei Hug') {
+      const detalhe = detalheFachadaDe(o)
+      if (o.kind === 'casa' && (!map.estilo || map.estilo === 'europa')) facade(o, g, detalhe === 'padaria-vitrine')
+      if (detalhe === 'padaria-vitrine') {
         const front = o.z - o.d / 2
         const awning = new THREE.Mesh(new THREE.BoxGeometry(o.w - 1, 0.12, 1.8), new THREE.MeshStandardMaterial({ color: '#c94f3d' }))
         awning.position.set(o.x, 3.1, front - 0.85); awning.rotation.x = 0.28; awning.castShadow = true; g.add(awning)
@@ -698,7 +686,7 @@ export function createView(
           const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.13, 1.82), new THREE.MeshStandardMaterial({ color: '#f6efe2' }))
           stripe.position.set(o.x - (o.w - 1) / 2 + 0.75 + i * 1.5, 3.105, front - 0.85); stripe.rotation.x = 0.28; g.add(stripe)
         }
-        const sign = textSign('Bäckerei Hug', 5.4, 0.58, '#3b2a1e', '#f3d27a')
+        const sign = textSign(o.name ?? '', 5.4, 0.58, '#3b2a1e', '#f3d27a')
         sign.position.set(o.x, 3.77, front - 0.18); sign.rotation.y = Math.PI; g.add(sign)
         // vitrine iluminada com pães
         const glass = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.6), new THREE.MeshStandardMaterial({ color: '#ffd9a0', emissive: '#ffb860', emissiveIntensity: 0.6, roughness: 0.3 }))
@@ -747,7 +735,7 @@ export function createView(
           emblema.position.set(o.x + o.w / 2 - 0.3, 3.45, front - 0.6); emblema.rotation.y = Math.PI / 2; g.add(emblema)
         })
       }
-      if (o.name === 'Historisches Kaufhaus') {
+      if (detalhe === 'arcadas') {
         for (let i = 0; i < 4; i++) {
           const arch = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.18, 6, 12, Math.PI), new THREE.MeshStandardMaterial({ color: '#8f2f20' }))
           arch.position.set(o.x - 4.5 + i * 3, 2.1, o.z - o.d / 2 - 0.05); g.add(arch)
@@ -888,8 +876,7 @@ export function createView(
   const hero = person('#386d88')
   const player = hero.mesh
   player.position.set(map.anchors.start.x, 0, map.anchors.start.z)
-  // t3: as outras cidades ainda guardam o ponto de olhar em `anchors.hug` (@deprecated).
-  const initialHeading = map.anchors.lookAt || !map.anchors.hug ? orientacaoInicial(map, city).heading : Math.atan2(map.anchors.hug.x - player.position.x, map.anchors.hug.z - player.position.z)
+  const initialHeading = orientacaoInicial(map, city)
   player.rotation.y = initialHeading
   scene.add(player)
   // Avatar do Caio (Tripo, esqueleto Mixamo) com os clipes da Frau Hug; o boneco segue por baixo
@@ -901,8 +888,8 @@ export function createView(
   const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
-  // Cidade que declara `map.multidao` usa a sua; senão o registro por cidade (Freiburg, Cairo)
-  const conteudoMultidao = map.multidao ?? MULTIDAO_POR_CIDADE[city.id]
+  // O pacote da cidade declara `map.multidao`; o render não conhece cidade nenhuma.
+  const conteudoMultidao = multidaoDoMapa(map, city)
   const multidaoCidade = conteudoMultidao ? cenaMultidao(streetRoot, map, conteudoMultidao) : null
   void ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes).then(a => {
     if (!a) return
@@ -962,6 +949,34 @@ export function createView(
     // olha para o herói quando ele chega ou conversa; acena com a cabeça falando
     viver(n, dt, talking || d.olharJogador ? cabecaHeroi() : null, talking)
   }
+  // NPC cuja posição/gesto a atividade controla (ex.: Lena): aponta o barco que foge, acena no reencontro,
+  // comemora no fim. O snapshot genérico dá a pose; o render só desenha (pintado ou boneco simples).
+  function npcAtividade(n: (typeof npcs)[number], pose: PoseAtividadeNpc, dt: number, s: GameState) {
+    const antes = n.mesh.position.clone()
+    n.mesh.position.set(pose.pos.x, 0, pose.pos.z)
+    const lm = n.mesh.position.clone().sub(antes)
+    const parado = lm.lengthSq() < 1e-6
+    const v = lm.length() / Math.max(dt, 1e-3)
+    const talking = s.phase === 'dialogo' && s.talking === n.def.id
+    const dist = Math.hypot(s.player.x - pose.pos.x, s.player.z - pose.pos.z)
+    if (parado && pose.olharParado) n.mesh.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
+    else if (!parado) n.mesh.rotation.y = Math.atan2(lm.x, lm.z)
+    let gesto: Gesto = n.mente?.decidir({ t: s.t, velocidade: v, conversando: talking, distJogador: dist }).gesto ?? 'ocioso'
+    if (parado && pose.gestoParado) gesto = pose.gestoParado
+    if (n.ator && n.animar) {
+      n.animar(gesto, v)
+      n.ator.update(dt)
+      viver(n, dt, dist < 4 || s.talking === n.def.id ? cabecaHeroi() : null, talking)
+    } else {
+      n.stride(lm.length(), dt)
+      const arm = n.mesh.getObjectByName('arm')
+      if (arm) {
+        if (gesto === 'socorro') arm.rotation.x = -Math.PI / 2 + Math.sin(s.t * 6) * 0.1
+        else if (gesto === 'acenar') arm.rotation.x = Math.PI + Math.sin(s.t * 8) * 0.5
+        else arm.rotation.x = Math.sin(s.t * 10) * (parado ? 0 : 0.6)
+      }
+    }
+  }
   const vidas = new Map<object, Vivacidade | null>()
   function viver(n: { ator: Ator | null; def: { id: string } }, dt: number, alvo: THREE.Vector3 | null, falando: boolean) {
     if (!n.ator) return
@@ -973,8 +988,7 @@ export function createView(
   }
   const cabecaHeroi = () => new THREE.Vector3(player.position.x, escala.adulto.altura - 0.12, player.position.z)
   let estadoAtual: GameState | null = null
-  // Morador conduzido por atividade (a Lena) ainda tem desenho próprio abaixo até t3.
-  const npcs = city.npcs.filter(n => !n.atividade).map(n => {
+  const npcs = npcsVisuais(city, map).map(n => {
     const actor = person(n.color, n.scale ?? 1, n.apron)
     const p = actor.mesh
     p.position.set(n.at.x, 0, n.at.z)
@@ -990,8 +1004,8 @@ export function createView(
       pausado: number; bike?: { b: Bicicleta; rider: Ciclista | null; rodado: number; rumo: number; incl: number } } =
       { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null, pausado: 0 }
     if (n.modelo) {
-      // Frau Hug pintada (Meshy) com a Brezel na mão direita; o boneco simples sai quando ela chega
-      const mao = n.modelo === 'frau_hug' ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] } : undefined
+      // Morador pintado (Meshy) com o objeto declarado na mão (`objetoMao`); o boneco simples sai quando ele chega
+      const mao = objetoMaoDe(n)
       void ator(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? []).then(a => {
         if (!a) return
         a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
@@ -1002,40 +1016,11 @@ export function createView(
     }
     return entry
   })
-  if (city.lostItem) {
-    const clumpMat = new THREE.MeshStandardMaterial({ color: '#7b8f3a', flatShading: true })
-    for (const c of map.anchors.clumps ?? []) {
-      const x = (map.anchors.lena ?? map.anchors.start).x + 4 - c
-      for (let i = 0; i < 4; i++) {
-        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), clumpMat)
-        leaf.position.set(x + (i - 1.5) * 0.18, 0.08, (map.water?.[0] ?? map.anchors.start).z + ((i % 2) - 0.5) * 0.25); streetRoot.add(leaf)
-      }
-    }
-  }
-  const child = person('#f2c14e', elenco.lena.altura / escala.adulto.altura)
-  const lena = new THREE.Group()
-  lena.add(child.mesh)
-  lena.visible = !!city.lostItem
-  streetRoot.add(lena)
-  // Lena pintada (Meshy) com clipes de criança; o boneco simples fica até ela chegar
-  let animarLena: Animar | null = null
-  const menteLena = comportamento('lena', elenco.lena.perfil)
-  if (city.id === 'freiburg' && lena.visible) {
-    void ator(elenco.lena.modelo, elenco.lena.altura, undefined, elenco.lena.clipes).then(a => {
-      if (!a) return
-      lena.add(a.root); child.mesh.visible = false
-      animarLena = animador(a, elenco.lena.gestos, sementeDe('lena'))
-      lenaAtor = a
-    })
-  }
-  let lenaAtor: Ator | null = null
-
-  const boats = new Map<number, THREE.Group>()
-  const boatLook = [['#ffffff', '#c8372d'], ['#ffffff', '#3a6fc0'], ['#ffffff', '#e0b030'], ['#ffffff', '#3f9a4a'], ['#ffffff', '#c8372d']]
+  // Visual modular da atividade (barcos, item carregado, tufos, correnteza): só lê o snapshot genérico.
+  const correntezaAtividade = criarCorrenteza(streetRoot, waterMats)
 
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.5, 24), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.8 }))
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; scene.add(ring)
-  const carried = boat('#ffffff', '#c8372d'); carried.visible = false; streetRoot.add(carried)
   const marker = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 4), new THREE.MeshBasicMaterial({ color: '#ffcc33' }))
   marker.rotation.x = Math.PI; streetRoot.add(marker)
 
@@ -1096,8 +1081,8 @@ export function createView(
       const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
       const { switched, entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
       const activeRig = bridge.activeRig()
-      const tuneAgua = g.city.tuning[s.level]
-      correnteza(waterMats, dt * (0.6 + (tuneAgua.boatSpeed ?? 0) * 0.4)); correnteza(aguasCanal, dt); espuma.correr(dt)
+      const vis = atividadeVisual(g)
+      correnteza(aguasCanal, dt); espuma.correr(dt)
       amb.seguirSol(player.position)
       if (!lampioesRegistrados) { lampioesRegistrados = true; streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) }) }
       amb.tempo(agoraJogo(s))
@@ -1179,13 +1164,11 @@ export function createView(
       if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
 
       if (entry) {
-        entry.scene.update({ t: s.t, hugWork: s.hugWork, player: s.player, phase: s.phase, talking: s.talking }, dt)
+        entry.scene.update({ t: s.t, workClock: workClock(g), player: s.player, phase: s.phase, talking: s.talking }, dt)
         renderer.render(scene, entry.rig.camera)
         return
       }
 
-      const tune = g.city.tuning[s.level]
-      for (const m of waterMats) if (m.map) m.map.offset.x -= dt * (tune.boatSpeed ?? 0) * 0.6
       // sentado no banco: quadril no assento, pés no chão à frente, mãos nas coxas (IK, como na bicicleta)
       if (avatar && !entry && acaoHeroi.estado.sentado) {
         const st = acaoHeroi.estado.sentado
@@ -1202,45 +1185,15 @@ export function createView(
         const ac = acaoHeroi.estado
         multidaoCidade.update(agoraJogo(s), s.t, dt, { pos: s.player, bicicleta: ac.bicicleta, v: ac.pedal?.v ?? 0, rumo: ac.pedal?.rumo ?? 0, campainhaEm: acaoHeroi.campainhaEm })
       }
-      // Lena: brinca, aponta o barco que foge, acena no reencontro
-      const lp = lena.position.clone()
-      lena.position.set(s.lena.x, 0, s.lena.z)
-      const lm = lena.position.clone().sub(lp)
-      child.stride(lm.length(), dt)
-      const lArm = child.mesh.getObjectByName('arm')!
-      const fleeing = s.boat === 'fugindo' && s.boats.find(b => !b.decoy)
-      if (fleeing && lm.lengthSq() < 1e-6) {
-        lena.rotation.y = Math.atan2(fleeing.pos.x - s.lena.x, fleeing.pos.z - s.lena.z)
-        lArm.rotation.x = -Math.PI / 2 + Math.sin(s.t * 6) * 0.1
-      } else if (s.flags.includes('reencontro') && s.phase === 'explorar') {
-        lena.rotation.y = Math.atan2(s.player.x - s.lena.x, s.player.z - s.lena.z)
-        lArm.rotation.x = Math.PI + Math.sin(s.t * 8) * 0.5
-      } else {
-        if (lm.lengthSq() > 1e-6) lena.rotation.y = Math.atan2(lm.x, lm.z)
-        lArm.rotation.x = Math.sin(s.t * 10) * (lm.lengthSq() > 1e-6 ? 0.6 : 0)
-      }
-
-      if (lenaAtor && animarLena) {
-        const vl = lm.length() / Math.max(dt, 1e-3)
-        const parada = lm.lengthSq() < 1e-6
-        const distL = Math.hypot(s.player.x - s.lena.x, s.player.z - s.lena.z)
-        let gesto: Gesto = menteLena.decidir({ t: s.t, velocidade: vl, conversando: s.talking === 'lena' && s.phase === 'dialogo', distJogador: distL }).gesto
-        // momentos da história mandam no gesto: barco fugindo = pede socorro; reencontro = acena; fim da corrida = festa
-        if (fleeing && parada) gesto = 'socorro'
-        else if (s.flags.includes('reencontro') && s.phase === 'explorar' && parada) gesto = 'acenar'
-        else if (s.phase === 'fim' && parada) gesto = 'comemorar'
-        else if (parada && distL < 4 && s.talking !== 'lena') lena.rotation.y = Math.atan2(s.player.x - s.lena.x, s.player.z - s.lena.z)
-        animarLena(gesto, vl)
-        lenaAtor.update(dt)
-        viver({ ator: lenaAtor, def: { id: 'lena' } }, dt, distL < 4 || s.talking === 'lena' ? cabecaHeroi() : null, s.talking === 'lena' && s.phase === 'dialogo')
-      }
-
-      // Frau Hug: para numa ponta do balcão, anda de frente até a outra, para de novo.
-      // O relógio de trabalho não corre no diálogo, então ela conversa onde está, sem saltar.
+      // Moradores: a atividade controla a pose de quem participa (ex.: Lena no resgate);
+      // os demais seguem a rotina de trabalho ou ficam parados/ronda.
+      const relogio = workClock(g)
       for (const n of npcs) {
+        const pose = poseAtividadeNpc(g, n.def.id)
+        if (pose) { npcAtividade(n, pose, dt, s); continue }
         if (!n.def.work) { moradorParado(n, dt); continue }
         const talking = s.phase === 'dialogo' && s.talking === n.def.id
-        const w = trabalho(n.def.at, s.hugWork)
+        const w = trabalho(n.def.at, relogio)
         const delta = Math.hypot(w.pos.x - n.mesh.position.x, w.pos.z - n.mesh.position.z)
         n.mesh.position.set(w.pos.x, 0, w.pos.z)
         const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
@@ -1264,26 +1217,11 @@ export function createView(
           if (n.bread) n.bread.visible = w.sentido === 0
         }
       }
-      // carregando o barco
-      carried.visible = s.carrying
-      if (s.carrying) carried.position.set(s.player.x + 0.3, 1.1 + player.position.y, s.player.z + 0.2)
-      // barcos
-      const alive = new Set<number>()
-      for (const bt of s.boats) {
-        alive.add(bt.id)
-        let m = boats.get(bt.id)
-        if (!m) { const [sail, hull] = boatLook[bt.id] ?? boatLook[2]; m = boat(sail, hull); streetRoot.add(m); boats.set(bt.id, m) }
-        m.position.set(bt.pos.x, 0.02 + Math.sin(s.t * 4 + bt.id) * 0.02, bt.pos.z)
-        m.rotation.y = -Math.atan2(bt.dir.z, bt.dir.x || 1e-6)
-        m.visible = boatVisible(g, bt)
-      }
-      for (const [id, m] of boats) if (!alive.has(id)) { streetRoot.remove(m); boats.delete(id) }
+      // barcos, item carregado, tufos e correnteza: tudo pelo snapshot genérico da atividade
+      correntezaAtividade.update(vis, dt, s.t, s.player, player.position.y)
       // seta do objetivo (A1)
-      const op = objectivePos(g)
-      const onBoat = (s.boat === 'fugindo' && s.flags.includes('ajudando')) || s.phase === 'regata'
-      const showMarker = !!op && (!onBoat || tune.marker) && s.phase !== 'dialogo' && s.phase !== 'fim'
-      marker.visible = showMarker
-      if (op && showMarker) marker.position.set(op.x, (onBoat ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, op.z)
+      marker.visible = !!vis.objetivo
+      if (vis.objetivo) marker.position.set(vis.objetivo.pos.x, (vis.objetivo.sobreAgua ? 1.4 : 2.6) + Math.sin(s.t * 4) * 0.15, vis.objetivo.pos.z)
       amb.render()
     },
   }

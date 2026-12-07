@@ -1,0 +1,14 @@
+# Critério de aceite — grep em src/render/{scene,horizonte,interior}.ts
+## Proibidos (esperado: nenhuma ocorrência)
+NENHUMA OCORRÊNCIA
+
+## atividade-correnteza.ts — referências proibidas (esperado: nenhuma)
+NENHUMA
+
+## scene.ts — imports de conteúdo (só elenco compartilhado)
+25:import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
+
+## Verificação completa
+ Test Files  191 passed (191)
+      Tests  3184 passed (3184)
+EXIT=0

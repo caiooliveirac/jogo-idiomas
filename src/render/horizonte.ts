@@ -1,17 +1,24 @@
-// Horizonte de Freiburg: a cidade não acaba na borda do mapa.
+// Horizonte portável: a cidade não acaba na borda do mapa.
 // - Telhados ao longe: casario baixo (uma malha só, cores do Art Bible) num anel logo fora dos limites,
-//   sumindo na névoa. Não ocupa nada que o mapa já desenha (caixas, água, canais).
+//   sumindo na névoa. Não ocupa nada que o mapa já desenha (caixas, água, canais). Só em estilo europeu.
 // - Campo: chão de prado sob tudo, para o paralelepípedo não terminar no vazio.
-// - Morros pintados: três cristas em camadas (perto mais escura, longe mais clara e azulada),
-//   Floresta Negra alta a leste/sudeste, Schlossberg colado ao centro a leste com a torre,
-//   planície do Reno baixa a oeste. Acompanham a câmera como um cenário de fundo (sem paralaxe).
+// - Morros pintados: as cristas que o pacote da cidade declara (`map.horizonte`, core/map.ts), da mais
+//   perto à mais longe, cada uma com sua cor; o `marco` no alto (ex.: o Schlossberg com a torre) sobe
+//   como destaque na crista da frente. Sem declaração: morros verdes genéricos pelo estilo.
+//   Acompanham a câmera como um cenário de fundo (sem paralaxe).
 // - Estrelas à noite.
-// Tudo é desenhado com poucas chamadas: casario 1, árvores 1, campo 1, cristas 3, estrelas 1.
+// Tudo é desenhado com poucas chamadas: casario 1, árvores 1, campo 1, cristas N, estrelas 1.
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import type { MapData } from '../core/map.ts'
+import type { HorizonteMapa, MapData } from '../core/map.ts'
+import { horizonteDoMapa } from './pacote.ts'
 
 type Ret = { minX: number; maxX: number; minZ: number; maxZ: number }
+
+/** Azimute do pacote (graus, 0 = +x, anti-horário) → ângulo do render (rad, 0 = leste/+x, π/2 = sul/+z). */
+export function anguloDeAzimute(azimute: number): number {
+  return -azimute * Math.PI / 180
+}
 
 /** Pseudoaleatório fixo (o horizonte é sempre o mesmo). */
 function sorteio(semente: number) {
@@ -212,39 +219,73 @@ function casarioDeFundo(map: MapData) {
   return { grupo, casas: casas.length, arvores: arvores.length }
 }
 
-/** Perfil (altura em m a 200 m) da crista pela direção: leste = +x, sul = +z. */
-export function perfilCrista(angulo: number, camada: number, schlossberg = true) {
+// Encenação do fundo (constantes do render, não do conteúdo): os anéis comprimem as distâncias
+// declaradas (cenário sem paralaxe); as alturas relativas do perfil viram metros por camada.
+const RAIOS = [196, 212, 226]
+const ESCALA_ALTURA = [34, 40, 52]
+/** Altura (m) por unidade de `marco.altura` e largura (rad) do morro de destaque. */
+const MARCO_ESCALA = 42, MARCO_LARGURA = 0.16
+
+/** Interpolação periódica do perfil declarado (azimute → altura relativa), no ângulo do render. */
+function alturaPerfil(a: number, perfil: { azimute: number; altura: number }[]): number {
+  const pontos = perfil.map(p => ({ a: ((anguloDeAzimute(p.azimute) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2), h: p.altura }))
+    .sort((p, q) => p.a - q.a)
+  if (!pontos.length) return 0
+  const ang = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)
+  let i = pontos.findIndex(p => p.a >= ang)
+  if (i < 0) i = pontos.length // depois do último: volta ao primeiro (anel fechado)
+  const prox = pontos[i % pontos.length], ant = pontos[(i - 1 + pontos.length) % pontos.length]
+  const faixa = ((prox.a - ant.a) + Math.PI * 2) % (Math.PI * 2) || Math.PI * 2
+  const t = (((ang - ant.a) + Math.PI * 2) % (Math.PI * 2)) / faixa
+  return ant.h + (prox.h - ant.h) * t
+}
+
+/** Perfil (altura em m) da crista pela direção: leste = +x, sul = +z.
+ * Com `map.horizonte` declarado, o perfil e o marco de destaque vêm dos dados da cidade;
+ * sem declaração, morros verdes genéricos (serra a leste/sudeste, planície a oeste). */
+export function perfilCrista(angulo: number, camada: number, horizonte?: HorizonteMapa) {
   // ângulo 0 = leste, π/2 = sul, π = oeste, 3π/2 = norte
   const a = ((angulo % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)
-  const leste = Math.cos(a), sul = Math.sin(a)
-  // Floresta Negra a leste e sudeste (Schauinsland), baixa a oeste (planície do Reno, Vosges ao fundo)
-  const serra = Math.max(0, 0.55 * leste + 0.45 * sul + 0.25)
-  const vosges = Math.max(0, -leste) * (camada === 2 ? 0.35 : 0.08)
   const ondas = Math.sin(a * 5 + camada * 1.7) * 0.5 + Math.sin(a * 11 + camada) * 0.3 + Math.sin(a * 23 + camada * 3) * 0.15
-  let h = 6 + (22 + camada * 8) * serra + 10 * vosges + ondas * (2 + 4 * serra)
-  // Schlossberg: morro colado à cidade, a leste/nordeste (só na crista da frente)
-  if (camada === 0 && schlossberg) {
-    const dif = Math.atan2(Math.sin(a - 5.95), Math.cos(a - 5.95))
-    h += 38 * Math.exp(-(dif * dif) / (2 * 0.16 * 0.16))
+  const crista = horizonte?.cristas?.[camada]
+  let h: number
+  if (crista) {
+    h = alturaPerfil(a, crista.perfil) * (ESCALA_ALTURA[camada] ?? ESCALA_ALTURA[ESCALA_ALTURA.length - 1])
+    // Marco no alto (ex.: Schlossberg): morro de destaque colado à cidade, na crista da frente.
+    // A textura de ondas some no topo do marco para ele ser sempre o ponto mais alto da camada.
+    let destaque = 0
+    const marco = horizonte?.marco
+    if (marco && camada === 0) {
+      const ang = anguloDeAzimute(marco.azimute)
+      const dif = Math.atan2(Math.sin(a - ang), Math.cos(a - ang))
+      destaque = Math.exp(-(dif * dif) / (2 * MARCO_LARGURA * MARCO_LARGURA))
+      h += marco.altura * MARCO_ESCALA * destaque
+    }
+    h += ondas * 2 * (1 - destaque)
+  } else {
+    const leste = Math.cos(a), sul = Math.sin(a)
+    const serra = Math.max(0, 0.55 * leste + 0.45 * sul + 0.25)
+    const vosges = Math.max(0, -leste) * (camada === 2 ? 0.35 : 0.08)
+    h = 6 + (22 + camada * 8) * serra + 10 * vosges + ondas * (2 + 4 * serra)
   }
   return Math.max(1.5, h)
 }
 
-/** Três cristas em anel; cada uma com sua cor de névoa (ar entre o olho e o morro). */
-function cristas(schlossberg: boolean) {
+/** Cristas em anel (uma por camada declarada; 3 genéricas sem declaração); cada uma com sua cor de névoa. */
+function cristas(h?: HorizonteMapa) {
   const grupo = new THREE.Group(); grupo.name = 'morros-ao-longe'
-  const RAIOS = [196, 212, 226], N = 360
+  const camadas = h?.cristas?.length || 3, N = 360
   const mats: THREE.MeshBasicMaterial[] = []
-  for (let camada = 0; camada < 3; camada++) {
-    const r = RAIOS[camada]
+  for (let camada = 0; camada < camadas; camada++) {
+    const r = RAIOS[camada] ?? RAIOS[RAIOS.length - 1] + 14 * (camada - RAIOS.length + 1)
     const pos: number[] = [], cor: number[] = [], idx: number[] = []
     for (let i = 0; i <= N; i++) {
       const a = (i / N) * Math.PI * 2
       // copas de pinheiro recortando o alto da crista da frente
       const pinheiros = camada === 0 ? Math.abs(Math.sin(i * 2.7)) * 0.9 : camada === 1 ? Math.abs(Math.sin(i * 1.9)) * 0.5 : 0
-      const h = perfilCrista(a, camada, schlossberg) + pinheiros
+      const altura = perfilCrista(a, camada, h) + pinheiros
       const x = Math.cos(a) * r, z = Math.sin(a) * r
-      pos.push(x, -6, z, x, h, z)
+      pos.push(x, -6, z, x, altura, z)
       // pé do morro clareia (névoa no vale), o alto escurece um pouco: pintado, não fotográfico
       cor.push(1, 1, 1, 0.78, 0.8, 0.86)
       if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2) }
@@ -260,15 +301,17 @@ function cristas(schlossberg: boolean) {
     malha.frustumCulled = false
     grupo.add(malha)
   }
-  // Torre do Schlossberg (mirante de aço) sobre o morro: um risco fino, como no desenho
-  if (!schlossberg) return { grupo, mats }
+  // Torre sobre o marco (mirante de aço): um risco fino, como no desenho; só se o pacote declarar
+  // `torre: true` no marco (ex.: Schlossberg). Marco sem torre (Vosges, Higashiyama…) é só o morro.
+  const marco = h?.marco
+  if (!marco?.torre) return { grupo, mats }
   const cone = new THREE.ConeGeometry(1.1, 9, 4)
   cone.setAttribute('color', new THREE.Float32BufferAttribute(new Array(cone.attributes.position.count * 3).fill(0.7), 3))
-  const torre = new THREE.Mesh(cone, mats[0])
-  const ang = 5.95
-  torre.position.set(Math.cos(ang) * 195, perfilCrista(ang, 0) + 3.5, Math.sin(ang) * 195)
-  torre.name = 'schlossbergturm'
-  grupo.add(torre)
+  const malhaTorre = new THREE.Mesh(cone, mats[0])
+  const ang = anguloDeAzimute(marco.azimute)
+  malhaTorre.position.set(Math.cos(ang) * 195, perfilCrista(ang, 0, h) + 3.5, Math.sin(ang) * 195)
+  malhaTorre.name = 'torre-horizonte'
+  grupo.add(malhaTorre)
   return { grupo, mats }
 }
 
@@ -295,20 +338,25 @@ export const PALETA_HORIZONTE: Record<'padrao' | 'egito', { dia: string[]; campo
   egito: { dia: ['#a8875c', '#c2a57c', '#d9c7a4'], campo: '#c4a777' },
 }
 
-export function montarHorizonte(map: MapData, rua: THREE.Object3D, freiburg = true) {
+export function montarHorizonte(map: MapData, rua: THREE.Object3D) {
+  const h = horizonteDoMapa(map)
   let casas = 0, arvores = 0
   // o casario de fundo é pintado com fachadas europeias: só em cidade de estilo europeu (Kyoto, Xi'an, Cairo: nada)
-  if (!map.estilo || map.estilo === 'europa') {
+  const comCasario = !map.estilo || map.estilo === 'europa'
+  if (comCasario) {
     const fundo = casarioDeFundo(map)
     casas = fundo.casas; arvores = fundo.arvores
     rua.add(fundo.grupo)
   }
-  const paleta = PALETA_HORIZONTE[map.estilo === 'egito' ? 'egito' : 'padrao']
+  const base = PALETA_HORIZONTE[map.estilo === 'egito' ? 'egito' : 'padrao']
+  // cada crista declarada traz a sua cor; sem declaração, a paleta do estilo
+  const corDia = (i: number) => h?.cristas?.[i]?.cor ?? base.dia[i % base.dia.length]
+  const campoCor = base.campo
   // campo sob tudo (abaixo do chão da cidade, que o cobre): segue a câmera
-  const campo = new THREE.Mesh(new THREE.CircleGeometry(240, 48), new THREE.MeshLambertMaterial({ color: paleta.campo }))
+  const campo = new THREE.Mesh(new THREE.CircleGeometry(240, 48), new THREE.MeshLambertMaterial({ color: campoCor }))
   campo.rotation.x = -Math.PI / 2; campo.position.y = -0.3; campo.name = 'campo'; campo.receiveShadow = true
   rua.add(campo)
-  const { grupo: morros, mats } = cristas(freiburg)
+  const { grupo: morros, mats } = cristas(h)
   rua.add(morros)
   const ceuEstrelado = estrelas()
   rua.add(ceuEstrelado)
@@ -319,12 +367,12 @@ export function montarHorizonte(map: MapData, rua: THREE.Object3D, freiburg = tr
     aplicar(corNevoa: string, noite: number) {
       const nevoa = new THREE.Color(corNevoa)
       mats.forEach((m, i) => {
-        tmp.set(paleta.dia[i]).lerp(nevoa, 0.18 + i * 0.22)
-        tmp2.set(NOITE[i])
+        tmp.set(corDia(i)).lerp(nevoa, 0.18 + i * 0.22)
+        tmp2.set(NOITE[i % NOITE.length])
         m.color.copy(tmp).lerp(tmp2, noite)
       })
       ;(ceuEstrelado.material as THREE.PointsMaterial).opacity = Math.max(0, (noite - 0.5) * 1.8)
-      ;(campo.material as THREE.MeshLambertMaterial).color.set(paleta.campo).lerp(tmp2.set('#2a3040'), noite * 0.6)
+      ;(campo.material as THREE.MeshLambertMaterial).color.set(campoCor).lerp(tmp2.set('#2a3040'), noite * 0.6)
     },
     /** A cada quadro: o fundo acompanha a câmera (o casario fica parado no mundo). */
     seguir(cam: THREE.Camera) {
