@@ -221,6 +221,16 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       relogioHora = h
       aplicarLuz(luzDaHora(h, perfil))
     },
+    /** Libera o que NÃO está no grafo da cena (composer, passes, PMREM, céu de IBL): sem isto, cada
+     * troca de cidade em página (#595) deixa alvos de render e texturas presos na GPU (90→125→170). */
+    dispose() {
+      for (const p of composer.passes) (p as { dispose?: () => void }).dispose?.()
+      composer.dispose()
+      pmrem.dispose()
+      ceu2.geometry.dispose()
+      ;(ceu2.material as THREE.Material).dispose()
+      envAtual?.dispose()
+    },
   }
 }
 

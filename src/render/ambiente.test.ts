@@ -14,7 +14,7 @@ import { luzDaHora, type Luz } from '../core/luz.ts'
 import type { AmbienteMapa } from '../core/map.ts'
 import { AMBIENTE_PADRAO, montarAmbiente, resolverAmbiente, texturaChao, urlChao } from './ambiente.ts'
 
-const reg = vi.hoisted(() => ({ texturas: [] as string[], ceusIBL: [] as unknown[], ao: [] as { configuration: Record<string, unknown> }[], blooms: [] as { strength: number }[] }))
+const reg = vi.hoisted(() => ({ texturas: [] as string[], ceusIBL: [] as unknown[], ao: [] as { configuration: Record<string, unknown> }[], blooms: [] as { strength: number }[], descartes: [] as string[] }))
 vi.mock('three', async importOriginal => {
   const three = await importOriginal<typeof THREE>()
   return {
@@ -22,22 +22,23 @@ vi.mock('three', async importOriginal => {
     TextureLoader: class { load(url: string) { reg.texturas.push(url); return new three.Texture() } },
     PMREMGenerator: class {
       fromScene(cena: THREE.Scene) { reg.ceusIBL.push(cena.children[0]); return { texture: new three.Texture() } }
+      dispose() { reg.descartes.push('pmrem') }
     },
   }
 })
 vi.mock('three/examples/jsm/postprocessing/EffectComposer.js', () => ({
-  EffectComposer: class { passes: unknown[] = []; readBuffer = { width: 1, height: 1 }; addPass(p: unknown) { this.passes.push(p) } setPixelRatio() {} setSize() {} render() {} },
+  EffectComposer: class { passes: unknown[] = []; readBuffer = { width: 1, height: 1 }; addPass(p: unknown) { this.passes.push(p) } setPixelRatio() {} setSize() {} render() {} dispose() { reg.descartes.push('composer') } },
 }))
-vi.mock('three/examples/jsm/postprocessing/OutputPass.js', () => ({ OutputPass: class {} }))
-vi.mock('three/examples/jsm/postprocessing/SMAAPass.js', () => ({ SMAAPass: class {} }))
-vi.mock('three/examples/jsm/postprocessing/UnrealBloomPass.js', () => ({ UnrealBloomPass: class { strength = 0; constructor() { reg.blooms.push(this) } } }))
+vi.mock('three/examples/jsm/postprocessing/OutputPass.js', () => ({ OutputPass: class { dispose() { reg.descartes.push('output') } } }))
+vi.mock('three/examples/jsm/postprocessing/SMAAPass.js', () => ({ SMAAPass: class { dispose() { reg.descartes.push('smaa') } } }))
+vi.mock('three/examples/jsm/postprocessing/UnrealBloomPass.js', () => ({ UnrealBloomPass: class { strength = 0; constructor() { reg.blooms.push(this) } dispose() { reg.descartes.push('bloom') } } }))
 vi.mock('n8ao', () => ({
-  N8AOPass: class { configuration: Record<string, unknown> = {}; constructor() { reg.ao.push(this) } setQualityMode() {} },
+  N8AOPass: class { configuration: Record<string, unknown> = {}; constructor() { reg.ao.push(this) } setQualityMode() {} dispose() { reg.descartes.push('ao') } },
 }))
 
 beforeEach(() => {
   vi.stubGlobal('window', { innerWidth: 1280, innerHeight: 720 })
-  reg.texturas.length = 0; reg.ceusIBL.length = 0; reg.ao.length = 0; reg.blooms.length = 0
+  reg.texturas.length = 0; reg.ceusIBL.length = 0; reg.ao.length = 0; reg.blooms.length = 0; reg.descartes.length = 0
 })
 afterEach(() => vi.unstubAllGlobals())
 
@@ -443,5 +444,20 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
       }
     }
     expect(comAmbiente).toBeGreaterThanOrEqual(5) // Freiburg, Strasbourg, Kyoto, Xi'an e Cairo hoje; o contrato vale para as próximas
+  })
+})
+
+describe('descarte do ambiente na troca de cidade em página (#595)', () => {
+  it('montarAmbiente expõe dispose() que libera composer, passes e PMREM (fora do grafo da cena)', () => {
+    const { amb } = montar()
+    expect(typeof amb.dispose).toBe('function')
+    amb.dispose()
+    // o que liberarObjeto(scene) NÃO alcança: alvos do composer, passes de AO/bloom/saída e o gerador PMREM
+    expect(reg.descartes).toContain('composer')
+    expect(reg.descartes).toContain('pmrem')
+    expect(reg.descartes).toContain('ao')
+    expect(reg.descartes).toContain('bloom')
+    expect(reg.descartes).toContain('smaa')
+    expect(reg.descartes).toContain('output')
   })
 })

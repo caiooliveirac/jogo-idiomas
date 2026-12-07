@@ -46,6 +46,9 @@ const tingir = (o: THREE.Object3D, matiz: number) => {
 export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: ConteudoMultidao) {
   let horaAtual = -1
   let vivos: Vivo[] = []
+  // Troca de cidade em página (#595): a cadeia de figurantes (um a cada 350 ms) não pode sobreviver à
+  // cena — senão carrega modelos para o rastreio da cidade nova e pendura malha na cena já descartada.
+  let parado = false
   const pombos = bandoDePombos(scene, conteudo.pontos.filter(p => p.serve.pombos).map(p => p.at))
 
   async function montar(f: Figurante): Promise<Vivo> {
@@ -73,14 +76,18 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
   }
 
   function trocarHora(ms: number) {
+    if (parado) return
     for (const v of vivos) { if (v.ator) scene.remove(v.ator.root); if (v.bike) scene.remove(v.bike.b.grupo) }
     const fs = multidao(conteudo, mapa, ms)
     vivos = fs.map(f => ({ f, ator: null, animar: null, aceno: -99, desvio: { x: 0, z: 0 } }))
     // carrega um por vez para não travar o quadro
     const folga = () => new Promise(ok => setTimeout(ok, 350))
     void fs.reduce((p, f, i) => p.then(async () => {
+      if (parado) return // cena descartada: não pede modelo novo (iria para o rastreio da cidade seguinte)
       await folga() // entre um e outro, o quadro respira (transferir clipes custa CPU no celular)
+      if (parado) return
       const v = await montar(f).catch(() => null)
+      if (parado) return
       if (v && vivos[i]?.f === f) vivos[i] = v
     }), Promise.resolve())
   }
@@ -88,7 +95,14 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
   return {
     /** quantos estão animando agora (para medir o custo no celular) */
     animados: 0,
+    /** Encerra a multidão desta cidade (scene.dispose na troca em página, #595): para a cadeia de carga. */
+    parar() {
+      parado = true
+      for (const v of vivos) { if (v.ator) scene.remove(v.ator.root); if (v.bike) scene.remove(v.bike.b.grupo) }
+      vivos = []
+    },
     update(ms: number, t: number, dt: number, heroi: Heroi) {
+      if (parado) return
       const jogador = heroi.pos
       const hora = Math.floor(ms / 3_600_000)
       if (hora !== horaAtual) { horaAtual = hora; trocarHora(ms) }

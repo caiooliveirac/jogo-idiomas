@@ -1325,6 +1325,7 @@ export function createView(
     dispose() {
       if (descartada) return []
       descartada = true
+      multidaoCidade?.parar() // antes de encerrar o rastreio: a cadeia de figurantes não pede modelo para a cidade nova
       carga.encerrar()
       ouvintes.clear()
       bridge.dispose()
