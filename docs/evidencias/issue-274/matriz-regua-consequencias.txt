@@ -20,3 +20,8 @@ kyoto:l13-praticada
   reage: kyoto/A1/kyoto_l14_banheiro (naoko), kyoto/A2/kyoto_l14_banheiro (naoko), kyoto/B1/kyoto_l14_banheiro (naoko)
 ## excecoes da régua
 []
+## depois (t2, final)
+| `ja.licao.irodori-a1-13` irodori-a1 · Lesson 13 | A1 | 12 | 12 | kyoto/kyoto_l13_trem, kyoto/morador:sota, kyoto/kyoto_l13_anuncio, kyoto/kyoto_l13_trajeto, kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/kyoto_l13_placas |
+| `ja.licao.irodori-a1-14` irodori-a1 · Lesson 14 | A1 | 8 | 8 | kyoto/kyoto_l14_banheiro, kyoto/morador:naoko, kyoto/kyoto_l14_telefone, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja |
+| `ja.licao.jogo-kyoto-13` jogo-kyoto · lição 13 · vocabulário | A1 | 4 | 4 | kyoto/kyoto_l13_trem, kyoto/kyoto_l13_placas |
+| `ja.licao.jogo-kyoto-14` jogo-kyoto · lição 14 · vocabulário | A1 | 6 | 6 | kyoto/kyoto_l14_banheiro, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja, kyoto/kyoto_l14_telefone |
