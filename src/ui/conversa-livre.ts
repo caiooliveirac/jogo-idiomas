@@ -105,8 +105,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     el.setAttribute('aria-label', `Conversa com ${ficha.nome}`)
     el.innerHTML = `<header><b>${esc(ficha.nome)}</b>
         <div class="cl-camadas" role="group" aria-label="mostrar">
-          <button type="button" data-cam="orig" aria-pressed="${camadas.orig}">あ original</button>
-          <button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa romaji</button>
+          <button type="button" data-cam="orig" aria-pressed="${camadas.orig}">${ficha.lang === 'zh' ? '汉' : 'あ'} original</button>
+          <button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa ${ficha.lang === 'zh' ? 'pinyin' : ficha.lang === 'ja' ? 'romaji' : 'romanização'}</button>
           <button type="button" data-cam="pt" aria-pressed="${camadas.pt}">PT tradução</button>
         </div>
         <button type="button" class="cl-caderno-btn" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">📒</button>
@@ -114,7 +114,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
-      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="Escreva em ${ficha.lang === 'ja' ? 'japonês, romaji' : 'no idioma, romanização'} ou português…" lang="${esc(ficha.lang)}">
+      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="Escreva em ${ficha.lang === 'ja' ? 'japonês, romaji' : ficha.lang === 'zh' ? 'mandarim, pinyin' : 'no idioma, romanização'} ou português…" lang="${esc(ficha.lang)}">
         <button type="submit" aria-label="enviar">➤</button></form>
       <p class="cl-status" role="status"></p>`
     document.body.append(el)
