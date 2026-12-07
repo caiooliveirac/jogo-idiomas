@@ -54902,14 +54902,14 @@
       "pt": "«Kalt kušari ʿand Hoda? Il-kušari bitāʿha gamīl!» Você comeu kushari na Hoda? O kushari dela é ótimo!"
     },
     {
-      "id": "zeinab-io91bx",
-      "file": "zeinab-io91bx.mp3",
+      "id": "zeinab-r2dqc3",
+      "file": "zeinab-r2dqc3.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_sabil",
       "city": "cairo",
       "lang": "arz",
-      "de": "السبيل ببلاش يا حبيبي! مش فلوس.",
-      "pt": "«Is-sabīl bablāš ya ḥabībi! Miš fulūs.» O sabil é de graça, meu querido! Não é dinheiro."
+      "de": "السبيل ببلاش يا حبيبي! مش بفلوس.",
+      "pt": "«Is-sabīl bablāš ya ḥabībi! Miš bi-fulūs.» O sabil é de graça, meu querido! Não se paga."
     },
     {
       "id": "zeinab-189zpvj",
@@ -54932,14 +54932,14 @@
       "pt": "«Is-sabīl ʾuddāmak ʿala yimīnak, gamb il-ʾōs.» O sabil está à sua frente, à sua direita, perto do arco."
     },
     {
-      "id": "zeinab-14nh75e",
-      "file": "zeinab-14nh75e.mp3",
+      "id": "zeinab-mlfm0s",
+      "file": "zeinab-mlfm0s.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_sabil",
       "city": "cairo",
       "lang": "arz",
-      "de": "الصيدلية ورا السبيل، بتاعة الدكتور طارق.",
-      "pt": "«Iṣ-ṣaydaliyya wara is-sabīl, bitāʿit id-doktōr Ṭāriʾ.» A farmácia fica atrás do sabil, é do Dr. Tarek."
+      "de": "الصيدلية ورا، قبل السبيل، بتاعة الدكتور طارق.",
+      "pt": "«Iṣ-ṣaydaliyya wara, ʾabl is-sabīl, bitāʿit id-doktōr Ṭāriʾ.» A farmácia fica lá atrás, antes do sabil, é do Dr. Tarek."
     },
     {
       "id": "zeinab-j4ladw",
@@ -54989,7 +54989,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "امشي على طول، وماتلفش يمين ولا شمال.",
-      "pt": "«Imši ʿala ṭūl, w-mā-tliff-š yimīn wala šimāl.» Ande reto, e não vire à direita nem à esquerda."
+      "pt": "«Imši ʿala ṭūl, w-ma-tliffiš yimīn wala šimāl.» Ande reto, e não vire à direita nem à esquerda."
     },
     {
       "id": "zeinab-11ipe67",
@@ -55139,7 +55139,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "الحساب عشرين جنيه. شكرا يا حبيبي!",
-      "pt": "«Il-ḥisāb ʿišrīn ginēh. Šukran ya ḥabībi!» A conta são vinte libras. Obrigado, meu querido!"
+      "pt": "«Il-ḥisāb ʿišrīn ginēh. Šukran ya ḥabībi!» A conta são vinte libras. Obrigada, meu querido!"
     },
     {
       "id": "hoda-1unz5r0",
@@ -55812,14 +55812,14 @@
       "pt": "O sabil está à sua frente, à sua direita, perto do arco grande."
     },
     {
-      "id": "zeinab-z02eba",
-      "file": "zeinab-z02eba.mp3",
+      "id": "zeinab-8mreqc",
+      "file": "zeinab-8mreqc.mp3",
       "voice": "zeinab",
       "scene": "A2 zeinab_sabil",
       "city": "cairo",
       "lang": "arz",
-      "de": "الصيدلية ورا السبيل، بتاعة الدكتور طارق. مش بعيدة.",
-      "pt": "A farmácia fica atrás do sabil, é do Dr. Tarek. Não é longe."
+      "de": "الصيدلية ورا، قبل السبيل، بتاعة الدكتور طارق. مش بعيدة.",
+      "pt": "A farmácia fica lá atrás, antes do sabil, é do Dr. Tarek. Não é longe."
     },
     {
       "id": "zeinab-ya35gp",
@@ -55989,7 +55989,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "الحساب عشرين جنيه بس. شكرا يا حبيبي!",
-      "pt": "A conta são só vinte libras. Obrigado, meu querido!"
+      "pt": "A conta são só vinte libras. Obrigada, meu querido!"
     },
     {
       "id": "hoda-1ygy4uq",
@@ -56652,14 +56652,14 @@
       "pt": "O sabil está à sua frente, à sua direita, perto do arco grande no fim da rua."
     },
     {
-      "id": "zeinab-9ww0n",
-      "file": "zeinab-9ww0n.mp3",
+      "id": "zeinab-k2hysa",
+      "file": "zeinab-k2hysa.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_sabil",
       "city": "cairo",
       "lang": "arz",
-      "de": "الصيدلية ورا السبيل، بتاعة الدكتور طارق. مش بعيدة، على يمينك كمان.",
-      "pt": "A farmácia fica atrás do sabil, é do Dr. Tarek. Não é longe, à sua direita também."
+      "de": "الصيدلية ورا، قبل السبيل، بتاعة الدكتور طارق. مش بعيدة، على نفس الرصيف بتاع السبيل.",
+      "pt": "A farmácia fica lá atrás, antes do sabil, é do Dr. Tarek. Não é longe, na mesma calçada do sabil."
     },
     {
       "id": "zeinab-11id1it",
@@ -56829,7 +56829,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "الحساب عشرين جنيه بس، رخيص! شكرا يا حبيبي!",
-      "pt": "A conta são só vinte libras, barato! Obrigado, meu querido!"
+      "pt": "A conta são só vinte libras, barato! Obrigada, meu querido!"
     },
     {
       "id": "hoda-uxxn48",

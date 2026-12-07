@@ -50,7 +50,7 @@ function cenas(n: Level): Dialog {
         de: 'بكام السبيل؟', pt: por('«Bikām is-sabīl?» Quanto custa o sabil?', 'Quanto custa o sabil?', 'Quanto custa o sabil?'), ok: false,
         reply: [
           diz('zeinab', {
-            A1: ['السبيل ببلاش يا حبيبي! مش فلوس.', '«Is-sabīl bablāš ya ḥabībi! Miš fulūs.» O sabil é de graça, meu querido! Não é dinheiro.'],
+            A1: ['السبيل ببلاش يا حبيبي! مش بفلوس.', '«Is-sabīl bablāš ya ḥabībi! Miš bi-fulūs.» O sabil é de graça, meu querido! Não se paga.'],
             A2: ['السبيل ببلاش يا حبيبي! مش عايز فلوس.', 'O sabil é de graça, meu querido! Não quer dinheiro.'],
             B1: ['السبيل ببلاش يا حبيبي! المية فيه مش بفلوس.', 'O sabil é de graça, meu querido! A água dele não é por dinheiro.'],
           }),
@@ -70,13 +70,15 @@ function cenas(n: Level): Dialog {
           B1: ['السبيل قدامك على يمينك، جنب القوس الكبير في آخر الشارع.', 'O sabil está à sua frente, à sua direita, perto do arco grande no fim da rua.'],
         })],
       },
-      { // curiosidade: a farmácia do Dr. Tarek fica atrás (ao sul) do sabil, na calçada leste
+      { // curiosidade: a farmácia do Dr. Tarek fica lá atrás (ورا, ao sul), antes do sabil (قبل السبيل), na mesma calçada leste.
+        // #572: antes "ورا السبيل" (atrás do prédio do sabil, a leste), o que o mapa desmente; "فيه صيدلية هنا؟" (a forma
+        // que o Dr. Tarek ensina) caía em erro e agora é curiosidade
         de: 'الصيدلية فين؟', pt: por('«Iṣ-ṣaydaliyya fēn?» Onde fica a farmácia?', 'Onde fica a farmácia?', 'Onde fica a farmácia?'), ok: true, info: true,
-        producoes: ['الصيدلية فين', 'فين الصيدلية', 'لو سمحت، الصيدلية فين'],
+        producoes: ['الصيدلية فين', 'فين الصيدلية', 'لو سمحت، الصيدلية فين', 'فيه صيدلية هنا', 'فيه صيدلية هنا؟'],
         reply: [diz('zeinab', {
-          A1: ['الصيدلية ورا السبيل، بتاعة الدكتور طارق.', '«Iṣ-ṣaydaliyya wara is-sabīl, bitāʿit id-doktōr Ṭāriʾ.» A farmácia fica atrás do sabil, é do Dr. Tarek.'],
-          A2: ['الصيدلية ورا السبيل، بتاعة الدكتور طارق. مش بعيدة.', 'A farmácia fica atrás do sabil, é do Dr. Tarek. Não é longe.'],
-          B1: ['الصيدلية ورا السبيل، بتاعة الدكتور طارق. مش بعيدة، على يمينك كمان.', 'A farmácia fica atrás do sabil, é do Dr. Tarek. Não é longe, à sua direita também.'],
+          A1: ['الصيدلية ورا، قبل السبيل، بتاعة الدكتور طارق.', '«Iṣ-ṣaydaliyya wara, ʾabl is-sabīl, bitāʿit id-doktōr Ṭāriʾ.» A farmácia fica lá atrás, antes do sabil, é do Dr. Tarek.'],
+          A2: ['الصيدلية ورا، قبل السبيل، بتاعة الدكتور طارق. مش بعيدة.', 'A farmácia fica lá atrás, antes do sabil, é do Dr. Tarek. Não é longe.'],
+          B1: ['الصيدلية ورا، قبل السبيل، بتاعة الدكتور طارق. مش بعيدة، على نفس الرصيف بتاع السبيل.', 'A farmácia fica lá atrás, antes do sabil, é do Dr. Tarek. Não é longe, na mesma calçada do sabil.'],
         })],
       },
     ],
@@ -116,11 +118,11 @@ function cenas(n: Level): Dialog {
       },
       { // certa: pergunta como chegar (أروح المحطة إزاي؟); grava a flag, fecha com xp + amiga + cultura e sem item
         de: 'أروح المحطة إزاي؟', pt: por('«Arūḥ il-maḥaṭṭa izzāy?» Como vou à estação?', 'Como vou à estação?', 'Como vou à estação?'),
-        ok: true, producoes: ['أروح المحطة إزاي', 'أروح المحطة إزاي؟', 'إزاي أروح المحطة', 'لو سمحت، أروح المحطة إزاي', 'أروح المحطة إزاي يا ست زينب'],
+        ok: true, producoes: ['أروح المحطة إزاي', 'أروح المحطة إزاي؟', 'إزاي أروح المحطة', 'لو سمحت، أروح المحطة إزاي', 'أروح المحطة إزاي يا ست زينب', 'الطريق للمحطة إزاي'],
         set: ['zeinab:sabil'], reward: { xp: 10, friend: 'Zeinab', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('zeinab', {
-            A1: ['امشي على طول، وماتلفش يمين ولا شمال.', '«Imši ʿala ṭūl, w-mā-tliff-š yimīn wala šimāl.» Ande reto, e não vire à direita nem à esquerda.'],
+            A1: ['امشي على طول، وماتلفش يمين ولا شمال.', '«Imši ʿala ṭūl, w-ma-tliffiš yimīn wala šimāl.» Ande reto, e não vire à direita nem à esquerda.'],
             A2: ['امشي على طول في الشارع، وماتلفش يمين ولا شمال.', 'Ande reto na rua, e não vire à direita nem à esquerda.'],
             B1: ['امشي على طول في شارع المعز، وماتلفش يمين ولا شمال خالص.', 'Ande reto na rua al-Muizz, e não vire à direita nem à esquerda de jeito nenhum.'],
           }),
@@ -138,7 +140,7 @@ function cenas(n: Level): Dialog {
       },
       { // curiosidade: a estação é um pouco longe, mas o caminho é reto e fácil
         de: 'المحطة بعيدة؟', pt: por('«Il-maḥaṭṭa baʿīda?» A estação é longe?', 'A estação é longe?', 'A estação é longe?'), ok: true, info: true,
-        producoes: ['المحطة بعيدة', 'المحطة بعيدة؟', 'هي المحطة بعيدة'],
+        producoes: ['المحطة بعيدة', 'المحطة بعيدة؟', 'هي المحطة بعيدة', 'المحطة قريبة', 'المحطة قريبة؟'],
         reply: [diz('zeinab', {
           A1: ['شوية بعيدة، بس على طول. سهلة!', '«Šuwayya baʿīda, bass ʿala ṭūl. Sahla!» Um pouco longe, mas reto. Fácil!'],
           A2: ['شوية بعيدة، بس على طول. الطريق سهل!', 'Um pouco longe, mas reto. O caminho é fácil!'],
