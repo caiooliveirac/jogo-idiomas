@@ -9,6 +9,7 @@ const kaese = { city: 'freiburg', npc: 'Herr Meier', story: 'Provado na banca de
 
 const A1: Dialog = {
   joris_oi: {
+    curriculo: ['de.can.apresentar-se', 'de.can.falar-de-paises-e-linguas', 'de.can.falar-de-trabalho-e-profissao'],
     lines: [
       { who: 'joris', de: 'Hallo! Du bist auch neu hier, oder?', pt: 'Olá! Você também está viajando, né?' },
       { who: 'joris', de: 'Holz für Mia? Klar, ich habe Reste.', pt: 'Madeira para a Mia? Claro, tenho sobras.', if: 'mia:holz' },
@@ -26,6 +27,7 @@ const A1: Dialog = {
     ],
   },
   yilmaz_oi: {
+    curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.contar-ate-vinte', 'de.can.perguntar-e-dar-caminho'],
     lines: [
       { who: 'yilmaz', de: 'Guten Morgen! Äpfel, ganz frisch!', pt: 'Bom dia! Maçãs, bem fresquinhas!' },
       { who: 'yilmaz', de: 'Ein Zimmermann? Frau Sommer hat eine Werkstatt.', pt: 'Um carpinteiro? A Frau Sommer tem uma oficina.', if: 'joris:sucht' },
@@ -45,6 +47,7 @@ const A1: Dialog = {
     ],
   },
   meier_oi: {
+    curriculo: ['de.can.dizer-dias-da-semana', 'de.can.combinar-encontro-simples', 'de.gram.imperativo-sie', 'de.gram.pergunta-sim-nao'],
     lines: [
       { who: 'meier', de: 'Guten Morgen! Käse? Probieren Sie!', pt: 'Bom dia! Queijo da montanha? Prove!' },
       { who: 'meier', de: 'Oh, ein Wanderbuch! Schön!', pt: 'Oh, um caderno de viagem! Que bonito!', if: 'wanderbuch' },
@@ -63,6 +66,7 @@ const A1: Dialog = {
     ],
   },
   hoffmann_oi: {
+    curriculo: ['de.can.apresentar-se', 'de.gram.perguntas-w', 'de.can.marcar-compromisso-e-desculpar-se'],
     lines: [
       { who: 'hoffmann', de: 'Hallo! Ich bin Jonas Hoffmann. Das ist Mia.', pt: 'Olá! Sou Jonas Hoffmann. Esta é a Mia.' },
       { who: 'hoffmann', de: 'Kennen wir uns? Ich bin Jonas. Jonas Hoffmann.', pt: 'A gente se conhece? Eu sou o Jonas. Jonas Hoffmann.', if: 'pista:jonas' },
@@ -77,6 +81,7 @@ const A1: Dialog = {
     ],
   },
   mia_oi: {
+    curriculo: ['de.can.falar-de-hobbys', 'de.can.falar-de-preferencias-alimentares', 'de.can.falar-da-familia', 'de.gram.verbos-modais-basicos'],
     lines: [
       { who: 'mia', de: 'Hallo! Ich baue ein Boot. Für Samstag!', pt: 'Oi! Estou fazendo um barco. Para sábado!' },
       { who: 'mia', de: 'Papa hat das Wasser schnell gemacht!', pt: 'O papai deixou a água rápida. Ops!', if: 'pista:schieber' },
@@ -95,6 +100,7 @@ const A1: Dialog = {
 
 const A2: Dialog = {
   joris_oi: {
+    curriculo: ['de.can.falar-de-planos-profissionais'],
     lines: [
       { who: 'joris', de: 'Hallo! Du bist auch unterwegs, oder? Man sieht das an den Schuhen.', pt: 'Olá! Você também está na estrada, né? Dá para ver pelos sapatos.' },
       { who: 'joris', de: 'Mia braucht Holz für ihr Boot? Ich habe noch Reste, kein Problem.', pt: 'A Mia precisa de madeira para o barco? Ainda tenho sobras, sem problema.', if: 'mia:holz' },
@@ -113,6 +119,7 @@ const A2: Dialog = {
     ],
   },
   yilmaz_oi: {
+    curriculo: ['de.gram.comparativo-e-superlativo'],
     lines: [
       { who: 'yilmaz', de: 'Guten Morgen! Schauen Sie mal: Die Äpfel kommen heute ganz frisch aus der Region!', pt: 'Bom dia! Olhe só: as maçãs chegaram hoje bem frescas da região!' },
       { who: 'yilmaz', de: 'Ein Zimmermann sucht eine Werkstatt? Frau Sommer hat eine, hinter dem Münster.', pt: 'Um carpinteiro procura oficina? A Frau Sommer tem uma, atrás do Münster.', if: 'joris:sucht' },
@@ -147,6 +154,7 @@ const A2: Dialog = {
     ],
   },
   hoffmann_oi: {
+    curriculo: ['de.pron.umlauts-e-eszett'],
     lines: [
       { who: 'hoffmann', de: 'Hallo! Ich bin Jonas Hoffmann, und das ist meine Tochter Mia.', pt: 'Olá! Sou Jonas Hoffmann, e esta é minha filha Mia.' },
       { who: 'hoffmann', de: 'Sie schauen so … hat jemand meinen Namen gesagt? Jonas?', pt: 'O senhor me olha assim… alguém disse meu nome? Jonas?', if: 'pista:jonas' },
