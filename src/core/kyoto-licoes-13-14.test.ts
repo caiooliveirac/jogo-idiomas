@@ -4,11 +4,11 @@ import { licao14 } from '../content/kyoto-licoes/licao-14.ts'
 import { curriculoJa } from '../content/curriculo/ja.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
-import { cobertura, conferirNorte, licoesDe, servidoPor, trechosDaCidade } from './curriculo.ts'
+import { cobertura, conferirNorte, fragmentosDoItem, licoesDe, normalizar, servidoPor, trechosDaCidade } from './curriculo.ts'
 import { choose, newGame, openDialogNode, sayFree, step, visibleChoices, walkTo } from './game.ts'
 import { distToPath, isBlocked } from './map.ts'
 import { newHero } from './rpg.ts'
-import { LEVELS } from './types.ts'
+import { LEVELS, type Choice, type Level } from './types.ts'
 
 const { content, map } = world.cities.kyoto
 const licoes = [licao13, licao14]
@@ -33,7 +33,10 @@ describe('Kyoto · Irodori Starter 13 e 14', () => {
       for (const nivel of LEVELS) {
         const dialog = licao.dialog[nivel]
         expect(Object.keys(dialog)).toEqual(Object.keys(licao.dialog.A1))
-        expect(new Set(Object.values(dialog).flatMap(n => n.curriculo!))).toEqual(new Set(objetivos))
+        const declarados = new Set(Object.values(dialog).flatMap(n => n.curriculo!))
+        expect(new Set([...declarados].filter(id => !id.startsWith('ja.lex.')))).toEqual(new Set(objetivos))
+        // Vocabulário novo da lição (lexicon) também diz em que cena se pratica: a trilha não fica sem "onde praticar".
+        for (const lex of licao.lexicon!) expect(declarados.has(`ja.lex.${lex.de}`), lex.de).toBe(true)
         for (const [id, node] of Object.entries(dialog)) {
           expect(content.dialog[nivel][id]).toBe(node)
           for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
@@ -104,4 +107,88 @@ describe('Kyoto · Irodori Starter 13 e 14', () => {
         '大きい', '小さい', '高い', '低い', '前', '後ろ', '横', '営業中', '準備中', '定休日']) expect(textos).toContain(forma)
     }
   })
+
+  // Revisão #274 (t2): provas de regressão dos achados.
+  const nos = (nivel: Level) => licoes.flatMap(l => Object.entries(l.dialog[nivel]).map(([id, node]) => ({ id, node, npc: l.npcs![0] })))
+  const abrir = (nivel: Level, id: string, npc: string) => {
+    const g = newGame(content, map, nivel, { hero: newHero('kyoto'), now: 0 }, rpg)
+    g.state.flags.push('haruto:kyoto', 'kyoto:l13-praticada')
+    expect(openDialogNode(g, id, npc)).toBe(true)
+    return g
+  }
+  const certas = (cs: Choice[]) => cs.filter(c => c.ok && !c.info)
+
+  it('toda forma certa digitada (variante, opção ou forma da reformulação) cai na escolha certa, nunca no distrator de partícula', () => {
+    for (const nivel of LEVELS) for (const { id, node, npc } of nos(nivel)) {
+      const ok = certas(node.choices)[0]
+      for (const texto of [ok.de, ...ok.producoes!]) {
+        const g = abrir(nivel, id, npc.id)
+        expect(sayFree(g, texto)?.ok, `${nivel} ${id}: "${texto}"`).toBe(true)
+      }
+      // O jogador que repete a forma certa da reformulação (「…」 ou "…、ですね") não pode cair no distrator.
+      for (const erro of node.choices.filter(c => !c.ok)) for (const linha of erro.reply!) {
+        const forma = linha.de.match(/^「(.+)」$/)?.[1] ?? linha.de.match(/^(.+)、ですね。$/)?.[1]
+        if (!forma) continue
+        const g = abrir(nivel, id, npc.id)
+        expect(sayFree(g, forma)?.ok, `${nivel} ${id}: "${forma}"`).not.toBe(false)
+      }
+    }
+  })
+
+  it('cada resposta certa aceita escrita só em kana (sem kanji) e ao menos uma fala própria que não está na tela', () => {
+    for (const nivel of LEVELS) for (const { id, node, npc } of nos(nivel)) {
+      const ok = certas(node.choices)[0]
+      expect(ok.producoes!.some(p => !/\p{Script=Han}/u.test(p)), `${id}: variante em kana`).toBe(true)
+      const g = abrir(nivel, id, npc.id)
+      expect(sayFree(g, ok.producoes![0])).toBe(ok)
+      expect(g.state.evidence.at(-1)?.producaoPropria, `${nivel} ${id}`).toBe(true)
+    }
+  })
+
+  it('todo erro reformula a forma certa do item na fala do morador, sem confirmar o erro com "はい"', () => {
+    const porId = new Map(curriculoJa.itens.map(i => [i.id, i]))
+    for (const nivel of LEVELS) for (const { id, node } of nos(nivel)) {
+      const frags = node.curriculo!.filter(i => !i.startsWith('ja.esc.')).flatMap(i => fragmentosDoItem(porId.get(i)!))
+      for (const erro of node.choices.filter(c => !c.ok)) {
+        const reply = erro.reply!.map(l => normalizar(l.de)).join('|')
+        expect(frags.some(f => reply.includes(f)), `${nivel} ${id}: "${erro.de}" → ${reply}`).toBe(true)
+        expect(erro.reply![0].de, `${nivel} ${id}`).not.toMatch(/^(はい|ええ)/)
+      }
+    }
+  })
+
+  it('A1, A2 e B1 têm os mesmos nós mas texto diferente; romaji Hepburn com mácron só no A1', () => {
+    const textos = (nivel: Level, id: string) => {
+      const n = licoes.find(l => l.dialog[nivel][id])!.dialog[nivel][id]
+      return [...n.lines, ...n.choices.flatMap(c => c.reply ?? [])].map(l => l.de).join('|')
+    }
+    for (const { id, node } of nos('A1')) {
+      expect(textos('A2', id), `${id} A1≠A2`).not.toBe(textos('A1', id))
+      expect(textos('B1', id), `${id} A2≠B1`).not.toBe(textos('A2', id))
+      for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
+        const romaji = line.pt.match(/«(.+?)»/)![1]
+        expect(romaji, `${id}: ${line.de}`).not.toMatch(/ou|uu|oo|ô|û|[぀-ヿ一-鿿]/)
+      }
+    }
+    for (const nivel of ['A2', 'B1'] as const) for (const { node } of nos(nivel)) {
+      for (const line of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) expect(line.pt).not.toMatch(/[«»]|[āēīōū]/)
+    }
+  })
+
+  it('a língua decide a ação: saída pela direção dita, loja pela placa lida', () => {
+    const g = abrir('A1', 'kyoto_l13_placas', 'sota')
+    g.state.flags = g.state.flags.filter(f => f !== 'kyoto:l13-praticada')
+    expect(sayFree(g, 'ひがしのでぐちはどこですか？')?.ok).not.toBe(true)
+    expect(sayFree(g, '東の出口はどこですか？')?.ok).toBe(false)
+    expect(g.state.flags).not.toContain('kyoto:l13-praticada')
+    expect(sayFree(g, 'にしのでぐちはどこですか？')?.ok).toBe(true)
+    expect(g.state.flags).toContain('kyoto:l13-praticada')
+
+    const loja = abrir('A1', 'kyoto_l14_loja', 'naoko')
+    expect(sayFree(loja, '定休日ですね。')?.ok).toBe(false)
+    expect(loja.state.phase).toBe('dialogo')
+    expect(sayFree(loja, 'じゅんびちゅうですね。まちます。')?.ok).toBe(true)
+    expect(loja.state.phase).toBe('explorar')
+  })
 })
+
