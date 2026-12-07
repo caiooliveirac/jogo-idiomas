@@ -1,0 +1,50 @@
+
+> lexico
+> node scripts/lexico.mjs --mapa strasbourg --nivel A1
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+# strasbourg A1 · 63 palavras-alvo em uso
+Palavras diferentes nas falas: 556 (ordem de grandeza do nível: ~1160 das 5000 mais comuns (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 235
+Dose de encontros escritos: semente (1–2) 1 · broto (3–7) 31 · firme (8+) 31
+Reusar na próxima cena (1 encontro só): —
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): l’équipe, l’imprimerie, la baguette, la pluie, le jus de pomme, l’outil, le kougelhopf, le soleil, le temps, la page, la route, le dîner, la fenêtre, la lettre … (+20)
+Parecidas com o português (mais leves): l’équipe, la baguette, le kougelhopf, le musicien, le temps, l’accordéon, apprendre, la surprise, la flèche, danser, la gravure, calme, le croissant, la cathédrale … (+6)
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): l’imprimerie, la baguette, le charpentier, le kougelhopf, l’accordéon, le tram, la boulangerie, le bouquiniste, le tampon, l’apôtre, la dédicace, la valse
+Núcleo de frequência que ainda não aparece: donc, État, ainsi, partie, point, mourir, politique, permettre, cas, général, public, aujourd'hui, également, lors, raison, utiliser, société, effet, site, arrêter, article, tel, présenter, genre, social, national, affaire, agir, tant, assez … (+19)
+
+
+
+> lexico
+> node scripts/lexico.mjs --mapa strasbourg --nivel A2
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+# strasbourg A2 · 63 palavras-alvo em uso
+Palavras diferentes nas falas: 657 (ordem de grandeza do nível: ~1650 (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 241
+Dose de encontros escritos: semente (1–2) 2 · broto (3–7) 22 · firme (8+) 39
+Reusar na próxima cena (1 encontro só): s’il vous plaît
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): l’imprimerie, la pluie, l’outil, le jus de pomme, l’équipe, le kougelhopf, le soleil, le temps, la baguette, la lettre, la page, la route, le cahier, le métier … (+20)
+Parecidas com o português (mais leves): le musicien, l’équipe, le kougelhopf, le temps, la baguette, apprendre, la surprise, la flèche, danser, l’accordéon, calme, la gravure, le croissant, la musique … (+6)
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): l’imprimerie, le charpentier, le kougelhopf, la baguette, le tram, le tampon, l’accordéon, le bouquiniste, l’apôtre, la boulangerie, la dédicace, la valse
+Núcleo de frequência que ainda não aparece: État, femme, point, politique, permettre, cas, coup, général, public, groupe, aujourd'hui, cours, également, lors, raison, utiliser, société, effet, site, fille, gros, article, tête, tel, présenter, genre, social, national, affaire, agir … (+17)
+
+
+
+> lexico
+> node scripts/lexico.mjs --mapa strasbourg --nivel B1
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+# strasbourg B1 · 63 palavras-alvo em uso
+Palavras diferentes nas falas: 884 (ordem de grandeza do nível: ~2420 (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 255
+Dose de encontros escritos: semente (1–2) 1 · broto (3–7) 12 · firme (8+) 50
+Reusar na próxima cena (1 encontro só): s’il vous plaît
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): l’imprimerie, l’outil, la pluie, le jus de pomme, la baguette, le kougelhopf, le prix, l’équipe, le cadeau, le tram, la lettre, la page, la flèche, le dîner … (+20)
+Parecidas com o português (mais leves): le musicien, la baguette, le kougelhopf, la surprise, apprendre, l’équipe, la flèche, le temps, calme, la gravure, le croissant, danser, l’accordéon, la musique … (+6)
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): l’imprimerie, la baguette, le charpentier, le kougelhopf, le tram, le tampon, l’accordéon, l’apôtre, le bouquiniste, la dédicace, la boulangerie, la valse
+Núcleo de frequência que ainda não aparece: État, point, politique, cas, lieu, public, aujourd'hui, également, lors, société, effet, site, fille, gros, article, tel, présenter, genre, social, national, affaire, agir, tant, assez, ci, loi, parti, forme, rapport, système … (+6)
+
