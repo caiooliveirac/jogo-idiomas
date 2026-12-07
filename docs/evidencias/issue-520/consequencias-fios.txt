@@ -1,0 +1,26 @@
+
+> consequencias
+> node scripts/consequencias.mjs kara:
+
+kara:sakura
+  grava: kyoto/A1/sakura_kara (sakura), kyoto/A2/sakura_kara (sakura), kyoto/B1/sakura_kara (sakura)
+  reage: kyoto/A1/yuki_kara (yuki)
+kara:sota
+  grava: kyoto/A1/sota_kara (sota), kyoto/A2/sota_kara (sota), kyoto/B1/sota_kara (sota)
+  reage: kyoto/A1/kenji_matsuri (kenji), kyoto/A2/kenji_matsuri (kenji), kyoto/B1/kenji_matsuri (kenji)
+kara:yuki
+  grava: kyoto/A1/yuki_kara (yuki), kyoto/A2/yuki_kara (yuki), kyoto/B1/yuki_kara (yuki)
+  reage: kyoto/A1/daiki_matsuri (daiki), kyoto/A2/daiki_matsuri (daiki), kyoto/B1/daiki_matsuri (daiki), kyoto/A1/sota_kara (sota)
+
+> consequencias
+> node scripts/consequencias.mjs matsuri:
+
+matsuri:daiki
+  grava: kyoto/A1/daiki_matsuri (daiki), kyoto/A2/daiki_matsuri (daiki), kyoto/B1/daiki_matsuri (daiki)
+  reage: kyoto/A1/kenji_matsuri (kenji)
+matsuri:kenji
+  grava: kyoto/A1/kenji_matsuri (kenji), kyoto/A2/kenji_matsuri (kenji), kyoto/B1/kenji_matsuri (kenji)
+  reage: kyoto/A1/sakura_kara (sakura), kyoto/A2/sakura_kara (sakura), kyoto/B1/sakura_kara (sakura)
+matsuri:sora
+  grava: kyoto/A1/sora_matsuri (sora), kyoto/A2/sora_matsuri (sora), kyoto/B1/sora_matsuri (sora)
+  reage: kyoto/A1/sota_kara (sota), kyoto/A2/sota_kara (sota), kyoto/B1/sota_kara (sota), kyoto/A1/daiki_matsuri (daiki)
