@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { FICHAS } from '../content/conversa/index.ts'
 import { world } from '../content/world.ts'
 import { EIXOS, META_PADRAO, faltas, medir, type Medida } from './metas.ts'
 
@@ -32,5 +33,23 @@ describe('metas das cidades', () => {
     expect(it.corpo).toContain('kyoto-yasaka-no-to')
     expect(it.corpo).toContain('NÃO refazer')
     expect(it.grupo).toBe('kyoto:motor')
+  })
+
+  it('a fila nunca reemite lote já atingido (todas as cidades)', () => {
+    for (const [id, city] of Object.entries(world.cities)) {
+      const m = medir(city.map, city.content, Object.keys(FICHAS[id] ?? {}).length)
+      for (const item of faltas(id, city.content.name ?? id, m)) {
+        expect(m[item.eixo], `${id} ${item.id}`).toBeLessThan(META_PADRAO[item.eixo])
+        expect(item.alvo, `${id} ${item.id}`).toBeGreaterThan(m[item.eixo])
+      }
+    }
+  })
+
+  it("Xi'an bateu o lote de missões 4 sem reemitir xian-missoes-4 (issue #568)", () => {
+    const city = world.cities.xian
+    const m = medir(city.map, city.content, Object.keys(FICHAS.xian ?? {}).length)
+    expect(m.missoes).toBeGreaterThanOrEqual(4)
+    expect(m.nomes.missoes).toEqual(expect.arrayContaining(['jiaren', 'meitian', 'zhonglou', 'bangmang']))
+    expect(faltas('xian', city.content.name ?? 'xian', m).map(i => i.id)).not.toContain('xian-missoes-4')
   })
 })
