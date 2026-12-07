@@ -434,11 +434,21 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['すごい', 'sugoi', 'incrível', 20, { fonte: 'jogo-kyoto', secao: 'conversa livre · reações' }],
   ['きれい', 'kirei', 'bonito, limpo', 21, { fonte: 'jogo-kyoto', secao: 'conversa livre · reações' }],
   ['おいしい', 'oishii', 'gostoso', 22, { fonte: 'jogo-kyoto', secao: 'conversa livre · casa de chá da Tanaka' }],
+  ['番線', 'bansen', 'plataforma', 131, { fonte: 'jogo-kyoto', secao: 'lição 13 · vocabulário' }],
+  ['出口', 'deguchi', 'saída', 132, { fonte: 'jogo-kyoto', secao: 'lição 13 · vocabulário' }],
+  ['改札', 'kaisatsu', 'catraca', 133, { fonte: 'jogo-kyoto', secao: 'lição 13 · vocabulário' }],
+  ['乗り換え', 'norikae', 'baldeação', 134, { fonte: 'jogo-kyoto', secao: 'lição 13 · vocabulário' }],
+  ['もしもし', 'moshi moshi', 'alô', 146, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
+  ['ATM', 'ētīemu', 'caixa eletrônico', 141, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
+  ['にぎやか', 'nigiyaka', 'animado', 142, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
+  ['営業中', 'eigyōchū', 'aberto', 143, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
+  ['準備中', 'junbichū', 'em preparação', 144, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
+  ['定休日', 'teikyūbi', 'folga regular', 145, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {
   lang: 'ja',
-  versao: 'ja-2026.12.2',
+  versao: 'ja-2026.12.3',
   cidade: 'kyoto',
   fontes: [
     { id: 'irodori-a1', obra: 'いろどり 生活の日本語 入門（A1） · Irodori: Japanese for Life in Japan, Starter (A1)', edicao: '第1版, 30/11/2020', editora: 'The Japan Foundation (Japanese-Language Institute, Urawa)', ano: 2020, url: 'https://www.irodori.jpf.go.jp/en/starter/pdf.html', papel: 'sequência principal A1: can-dos, gramática e kanji por lição (18 lições)' },
