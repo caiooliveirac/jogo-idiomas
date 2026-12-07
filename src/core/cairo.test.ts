@@ -239,6 +239,13 @@ describe("Cairo: mapa da Shari' al-Muizz", () => {
     expect(cairoMapa.stations).toEqual([{ id: 'cairo', at: expect.any(Object), label: 'محطة مصر' }])
   })
 
+  it('céu, luz e chão próprios (#481): ambiente declara ceu, luz e chao_cairo.jpg', () => {
+    const amb = cairoMapa.ambiente!
+    expect(amb.ceu).toBeTruthy()
+    expect(amb.luz).toBeTruthy()
+    expect(amb.chao).toBe('chao_cairo.jpg')
+  })
+
   it('marcos com name estável: Qalawun monumental, Katkhuda sabil-kuttab (< 7 m) e a ahwa com entrada para a rua', () => {
     const qalawun = caixa(CAIRO_NOMES.qalawun), katkhuda = caixa(CAIRO_NOMES.katkhuda), ahwa = caixa(CAIRO_NOMES.ahwa)
     expect(qalawun.kind).toBe('mesquita')

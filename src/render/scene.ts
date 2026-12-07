@@ -601,7 +601,10 @@ export function createView(
   ground.receiveShadow = true
   streetRoot.add(ground)
 
-  if (map.street) {
+  // Rua lisa só quando a cidade não tem chão próprio: este plano em y = 0,002 cobriria a textura
+  // de `ambiente.chao` no corredor caminhável (Cairo, #481). Com chão próprio, a textura já é a rua;
+  // `map.street` continua declarado para o minimapa (ui/minimapa.ts) e a calibração (content/calibracao.ts).
+  if (map.street && !map.ambiente?.chao) {
     const street = map.street
     const paving = new THREE.Mesh(new THREE.PlaneGeometry(street.w, street.d), new THREE.MeshStandardMaterial({ color: '#a99a83', roughness: 1 }))
     paving.rotation.x = -Math.PI / 2

@@ -346,6 +346,60 @@ it('createView repassa céu, luz e chão próprios de Kyoto (fundo do dia distin
   expect(fundo).not.toBe('b8d4dc') // padrão (cidade sem ambiente)
 })
 
+it('createView repassa céu, luz e chão próprios do Cairo e o plano liso da rua não esconde o chão texturizado', async () => {
+  const { cairo } = await import('../content/cairo.ts')
+  const { cairoMapa } = await import('../content/cairo-mapa.ts')
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, cairoMapa, cairo)
+  view.draw(g, 1 / 30)
+  // céu, luz e chão próprios do Cairo (poeira fina do Nilo, lajes de arenito claro): fundo do dia distinto de todas as outras e do padrão
+  expect(loads.ambiente).toHaveLength(1)
+  expect(loads.ambiente[0]).toBe(cairoMapa.ambiente)
+  expect(loads.chao).toEqual(['chao_cairo.jpg'])
+  const fundo = (loads.scene!.background as THREE.Color).getHexString()
+  expect(fundo).toBe(cairoMapa.ambiente!.ceu!.fundoDia!.slice(1))
+  for (const outro of ['c6d8da', 'cdd5d9', 'c2d4d0', 'd8cfb8', 'b8d4dc']) expect(fundo).not.toBe(outro) // Freiburg, Strasbourg, Kyoto, Xi'an, padrão
+  // #481: o corredor da Shari' al-Muizz (map.street) não recebe o plano liso #a99a83 em y = 0,002,
+  // que cobriria 100% da textura do chão; o ground texturizado em y = 0 é a rua.
+  const street = loads.scene!.getObjectByName('street-root')!
+  const planos = street.children.filter(o => o instanceof THREE.Mesh && (o as THREE.Mesh).geometry instanceof THREE.PlaneGeometry) as THREE.Mesh[]
+  expect(planos.filter(m => Math.abs(m.position.y - 0.002) < 1e-9)).toEqual([])
+  const ground = planos.find(m => m.position.y === 0 && (m.material as THREE.MeshStandardMaterial).map)
+  expect(ground).toBeTruthy()
+  expect((ground!.material as THREE.MeshStandardMaterial).map).toBeTruthy()
+  expect(cairoMapa.street).toBeTruthy() // o street continua declarado (minimapa e calibração de escala)
+})
+
+it('createView com street e sem ambiente.chao continua montando o plano liso da rua em y = 0,002', async () => {
+  const { cairo } = await import('../content/cairo.ts')
+  const { cairoMapa } = await import('../content/cairo-mapa.ts')
+  const mapa = { ...cairoMapa, ambiente: undefined }
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(cairo, mapa, 'A1', { now: 1000 })
+  const view = createView(canvas, mapa, cairo)
+  view.draw(g, 1 / 30)
+  expect(loads.ambiente).toHaveLength(1)
+  expect(loads.ambiente[0]).toBeUndefined()
+  expect(loads.chao).toEqual([undefined])
+  const street = loads.scene!.getObjectByName('street-root')!
+  const liso = street.children.filter(o => o instanceof THREE.Mesh && Math.abs(o.position.y - 0.002) < 1e-9) as THREE.Mesh[]
+  expect(liso).toHaveLength(1)
+  expect((liso[0].material as THREE.MeshStandardMaterial).color.getHexString()).toBe('a99a83')
+  const geo = liso[0].geometry as THREE.PlaneGeometry
+  expect(geo.parameters.width).toBe(cairoMapa.street!.w)
+  expect(geo.parameters.height).toBe(cairoMapa.street!.d)
+  expect(cairoMapa.ambiente).toBeTruthy() // o mapa real não foi tocado pela cópia
+})
+
 it('createView em cidade sem MapData.ambiente repassa undefined e mantém fundo e chão padrão (fallback)', async () => {
   const { xian } = await import('../content/xian.ts')
   const { xianMapa } = await import('../content/xian-mapa.ts')

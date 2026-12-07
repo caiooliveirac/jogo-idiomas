@@ -3,12 +3,14 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { xianMapa } from '../content/xian-mapa.ts'
+import { cairoMapa } from '../content/cairo-mapa.ts'
 import { horaAtual, luzDaHora, type AmbienteLuz } from './luz.ts'
 
 const FREIBURG = freiburgMapa.ambiente!.luz!
 const STRASBOURG = strasbourgMapa.ambiente!.luz!
 const KYOTO = kyotoMapa.ambiente!.luz!
 const XIAN = xianMapa.ambiente!.luz!
+const CAIRO = cairoMapa.ambiente!.luz!
 const OUTRA: AmbienteLuz = { corSol: '#fff4e6', intensidadeSol: 0.9, ceuHemi: '#d6e2f0', corNevoa: '#d8dde4', densidadeNevoa: 1.2, exposicao: 0.95, elevacao: 3 }
 
 describe('luz pela hora', () => {
@@ -210,6 +212,47 @@ describe('luz com perfil da cidade (MapData.ambiente.luz)', () => {
   it("a poeira de loess de Xi'an é mais densa que a padrão, mas a névoa segue discreta de dia (< 10% a 40 m)", () => {
     for (const h of [10, 12.5, 13, 15]) {
       const dens = luzDaHora(h, XIAN).densidadeNevoa
+      expect(dens).toBeGreaterThan(luzDaHora(h).densidadeNevoa)
+      expect(1 - Math.exp(-((40 * dens) ** 2))).toBeLessThan(0.1)
+    }
+  })
+  it('Cairo (perfil real) dá luz diferente de Freiburg, Strasbourg, Kyoto, Xi\'an e do padrão de dia, com o sol mais alto de todas', () => {
+    for (const h of [10, 12.5, 15]) {
+      const p = luzDaHora(h), fr = luzDaHora(h, FREIBURG), st = luzDaHora(h, STRASBOURG), ky = luzDaHora(h, KYOTO), xi = luzDaHora(h, XIAN), ca = luzDaHora(h, CAIRO)
+      for (const b of [p, fr, st, ky, xi]) {
+        expect(ca).not.toEqual(b)
+        expect(ca.corSol, `corSol ${h}h`).not.toBe(b.corSol)
+        expect(ca.ceuHemi, `ceuHemi ${h}h`).not.toBe(b.ceuHemi)
+        expect(ca.chaoHemi, `chaoHemi ${h}h`).not.toBe(b.chaoHemi)
+        expect(ca.corNevoa, `corNevoa ${h}h`).not.toBe(b.corNevoa)
+        expect(ca.intensidadeSol).not.toBeCloseTo(b.intensidadeSol, 4)
+        expect(ca.intensidadeHemi).not.toBeCloseTo(b.intensidadeHemi, 4)
+        expect(ca.densidadeNevoa).not.toBeCloseTo(b.densidadeNevoa, 6)
+        expect(ca.exposicao).not.toBeCloseTo(b.exposicao, 4)
+        expect(ca.azimute).not.toBeCloseTo(b.azimute, 4)
+        // ~30°N: meio-dia de inverno ~37°, sol mais alto que nas quatro cidades ao norte
+        expect(ca.elevacao).toBeGreaterThan(b.elevacao)
+      }
+      expect(ca.elevacao).toBeCloseTo(luzDaHora(h).elevacao + 16, 5)
+    }
+    expect(luzDaHora(12.5, CAIRO).elevacao).toBeCloseTo(37, 5)
+  })
+  it('à noite Cairo segue o ciclo comum (lua e lampiões iguais)', () => {
+    expect(luzDaHora(23, CAIRO)).toEqual(luzDaHora(23))
+    expect(luzDaHora(0, CAIRO)).toEqual(luzDaHora(0))
+  })
+  it('com o perfil de Cairo passa sem salto minuto a minuto', () => {
+    for (let m = 0; m < 24 * 60; m++) {
+      const a = luzDaHora(m / 60, CAIRO), b = luzDaHora((m + 1) / 60, CAIRO)
+      expect(Math.abs(a.intensidadeSol - b.intensidadeSol)).toBeLessThan(0.05)
+      expect(Math.abs(a.densidadeNevoa - b.densidadeNevoa)).toBeLessThan(0.001)
+      expect(Math.abs(a.exposicao - b.exposicao)).toBeLessThan(0.02)
+      expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
+    }
+  })
+  it('a poeira fina do Cairo é mais densa que a padrão, mas a névoa segue discreta de dia (< 10% a 40 m)', () => {
+    for (const h of [10, 12.5, 13, 15]) {
+      const dens = luzDaHora(h, CAIRO).densidadeNevoa
       expect(dens).toBeGreaterThan(luzDaHora(h).densidadeNevoa)
       expect(1 - Math.exp(-((40 * dens) ** 2))).toBeLessThan(0.1)
     }
