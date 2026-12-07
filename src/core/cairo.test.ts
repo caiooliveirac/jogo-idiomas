@@ -297,7 +297,7 @@ describe("Cairo: mapa da Shari' al-Muizz", () => {
 
   it('âncoras, moradores, estação e rótulos ficam na rua livre; rótulos bilíngues', () => {
     const a = cairoMapa.anchors
-    for (const p of [a.start, a.hug, a.lena, a.lenaWait, cairoMapa.stations![0].at, ...cairo.npcs.map(n => n.at)]) {
+    for (const p of [a.start, a.hug!, a.lena!, a.lenaWait!, cairoMapa.stations![0].at, ...cairo.npcs.map(n => n.at)]) {
       expect(isBlocked(cairoMapa, p), JSON.stringify(p)).toBe(false)
     }
     for (const l of cairoMapa.labels) expect(l.text, l.text).toMatch(/[؀-ۿ].* · .*[A-Za-z]/)

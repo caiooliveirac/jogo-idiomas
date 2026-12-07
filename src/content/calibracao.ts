@@ -10,11 +10,9 @@ export const calibrationMap: MapData = {
   bounds: { minX: -12, maxX: 12, minZ: -18, maxZ: 10 }, ground: '#cdbb9c',
   street: { x: 0, z: -escala.rua.calcada - escala.rua.larguraReferencia / 2, w: 12, d: escala.rua.larguraReferencia },
   boxes: [
-    { x: 0, z: 3, w: 12, d: 6, floors: 3, entry: 'north', kind: 'casa', color: '#d7ab75', name: 'Bäckerei Hug' },
+    { x: 0, z: 3, w: 12, d: 6, floors: 3, entry: 'north', kind: 'casa', color: '#d7ab75', balcaoRua: true, detalheFachada: 'padaria-vitrine' },
     { x: -6, z: -12, w: 3, d: 4, floors: 2, kind: 'casa', color: '#bc8772' },
   ],
   props: [{ ...calibrationObstacle, kind: 'arvore', r: 0.45 }, { x: -3.5, z: -1, kind: 'banco' }],
-  water: [], branchOk: [], branchWrong: [],
-  anchors: { start: calibrationRoute[0], hug: calibrationDoor.center, lena: { x: -8, z: 3 },
-    lenaWait: { x: -8, z: 3 }, clumps: [], decoys: [] }, labels: [],
+  anchors: { start: calibrationRoute[0], lookAt: calibrationDoor.center }, labels: [],
 }

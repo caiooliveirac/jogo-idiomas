@@ -23,7 +23,7 @@ function sorteio(semente: number) {
 export function ocupado(map: MapData): (x: number, z: number, folga: number) => boolean {
   const caixas: Ret[] = map.boxes.map(b => ({ minX: b.x - b.w / 2, maxX: b.x + b.w / 2, minZ: b.z - b.d / 2, maxZ: b.z + b.d / 2 }))
   for (const c of map.canais ?? []) caixas.push({ minX: c.x - c.w / 2, maxX: c.x + c.w / 2, minZ: c.z - c.d / 2, maxZ: c.z + c.d / 2 })
-  const linhas = [map.water, map.branchOk, map.branchWrong].filter(Boolean)
+  const linhas = [map.water, map.branchOk, map.branchWrong].filter((l): l is NonNullable<typeof l> => Boolean(l))
   const pertoDaLinha = (x: number, z: number, r: number) => linhas.some(pts => pts.some((a, i) => {
     if (i === 0) return false
     const b = pts[i - 1], dx = a.x - b.x, dz = a.z - b.z, l2 = dx * dx + dz * dz || 1

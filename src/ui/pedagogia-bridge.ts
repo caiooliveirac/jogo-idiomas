@@ -276,6 +276,8 @@ export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
     })
   }
   for (const n of g.city.npcs) {
+    // t4: morador conduzido por atividade (a Lena) já entrou acima pelo bloco legado.
+    if (n.atividade && g.city.lostItem) continue
     if (!npcIsInteractive(g.city, n)) continue
     const p = npcProgress(s, g.city, n.id)
     if ((n.if || !n.node) && !p.available && !p.done) continue

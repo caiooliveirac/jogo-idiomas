@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game, State as GameState } from '../core/game.ts'
 import { boatVisible, objectivePos } from '../core/game.ts'
+import { orientacaoInicial } from '../core/pacote-cidade.ts'
 import type { MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
@@ -878,16 +879,17 @@ export function createView(
   }
 
   const wtex = waterTexture()
-  const waterMats = [...waterStrip(map.water, wtex, streetRoot), ...waterStrip(map.branchOk, wtex, streetRoot), ...waterStrip(map.branchWrong, wtex, streetRoot)]
+  const waterMats = [...waterStrip(map.water ?? [], wtex, streetRoot), ...waterStrip(map.branchOk ?? [], wtex, streetRoot), ...waterStrip(map.branchWrong ?? [], wtex, streetRoot)]
   // espuma fina onde a água encosta na pedra (uma malha só para todas as bordas)
-  const espuma = espumaBordas(bordasDaAgua([map.water, map.branchOk, map.branchWrong], map.canais ?? []))
+  const espuma = espumaBordas(bordasDaAgua([map.water ?? [], map.branchOk ?? [], map.branchWrong ?? []], map.canais ?? []))
   streetRoot.add(espuma.malha)
 
   // Herói e anel de toque ficam direto na `scene`, compartilhados entre rua e interiores (zero recarregamento).
   const hero = person('#386d88')
   const player = hero.mesh
   player.position.set(map.anchors.start.x, 0, map.anchors.start.z)
-  const initialHeading = Math.atan2(map.anchors.hug.x - player.position.x, map.anchors.hug.z - player.position.z)
+  // t3: as outras cidades ainda guardam o ponto de olhar em `anchors.hug` (@deprecated).
+  const initialHeading = map.anchors.lookAt || !map.anchors.hug ? orientacaoInicial(map, city).heading : Math.atan2(map.anchors.hug.x - player.position.x, map.anchors.hug.z - player.position.z)
   player.rotation.y = initialHeading
   scene.add(player)
   // Avatar do Caio (Tripo, esqueleto Mixamo) com os clipes da Frau Hug; o boneco segue por baixo
@@ -971,7 +973,8 @@ export function createView(
   }
   const cabecaHeroi = () => new THREE.Vector3(player.position.x, escala.adulto.altura - 0.12, player.position.z)
   let estadoAtual: GameState | null = null
-  const npcs = city.npcs.map(n => {
+  // Morador conduzido por atividade (a Lena) ainda tem desenho próprio abaixo até t3.
+  const npcs = city.npcs.filter(n => !n.atividade).map(n => {
     const actor = person(n.color, n.scale ?? 1, n.apron)
     const p = actor.mesh
     p.position.set(n.at.x, 0, n.at.z)
@@ -1001,11 +1004,11 @@ export function createView(
   })
   if (city.lostItem) {
     const clumpMat = new THREE.MeshStandardMaterial({ color: '#7b8f3a', flatShading: true })
-    for (const c of map.anchors.clumps) {
-      const x = map.anchors.lena.x + 4 - c
+    for (const c of map.anchors.clumps ?? []) {
+      const x = (map.anchors.lena ?? map.anchors.start).x + 4 - c
       for (let i = 0; i < 4; i++) {
         const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), clumpMat)
-        leaf.position.set(x + (i - 1.5) * 0.18, 0.08, map.water[0].z + ((i % 2) - 0.5) * 0.25); streetRoot.add(leaf)
+        leaf.position.set(x + (i - 1.5) * 0.18, 0.08, (map.water?.[0] ?? map.anchors.start).z + ((i % 2) - 0.5) * 0.25); streetRoot.add(leaf)
       }
     }
   }
@@ -1094,7 +1097,7 @@ export function createView(
       const { switched, entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
       const activeRig = bridge.activeRig()
       const tuneAgua = g.city.tuning[s.level]
-      correnteza(waterMats, dt * (0.6 + tuneAgua.boatSpeed * 0.4)); correnteza(aguasCanal, dt); espuma.correr(dt)
+      correnteza(waterMats, dt * (0.6 + (tuneAgua.boatSpeed ?? 0) * 0.4)); correnteza(aguasCanal, dt); espuma.correr(dt)
       amb.seguirSol(player.position)
       if (!lampioesRegistrados) { lampioesRegistrados = true; streetRoot.traverse(o => { if (o.name === 'entrance-lantern') amb.registrarLampiao((o as THREE.Mesh).material as THREE.MeshStandardMaterial) }) }
       amb.tempo(agoraJogo(s))
@@ -1182,7 +1185,7 @@ export function createView(
       }
 
       const tune = g.city.tuning[s.level]
-      for (const m of waterMats) if (m.map) m.map.offset.x -= dt * tune.boatSpeed * 0.6
+      for (const m of waterMats) if (m.map) m.map.offset.x -= dt * (tune.boatSpeed ?? 0) * 0.6
       // sentado no banco: quadril no assento, pés no chão à frente, mãos nas coxas (IK, como na bicicleta)
       if (avatar && !entry && acaoHeroi.estado.sentado) {
         const st = acaoHeroi.estado.sentado

@@ -3,6 +3,9 @@ import type { Reward } from './rpg.ts'
 import type { DiaryEntryInput } from './diario.ts'
 import type { ChallengeDef } from './pedagogia.ts'
 import type { StoryletConsequence, StoryletDef, TravelLead } from './storylets.ts'
+import type { AtividadeDef } from './atividades/index.ts'
+import type { ComercioDef } from './comercio.ts'
+import type { GatilhoTrilha, PacoteCidadeMeta } from './pacote-cidade.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
@@ -19,7 +22,12 @@ export interface Line { who: Speaker; de: string; pt: string; if?: FlagCond; pis
 /** Fala solta que o jogador ouve ao passar perto de `npc` (sem abrir diálogo). Ex.: áudio já pago do acervo. */
 export interface AmbientLine extends Line { npc: string }
 
-export type Effect = 'ajudar' | 'ignorar' | 'devolvido' | 'padaria' | 'regata' | 'fim' | 'fechar'
+/**
+ * Efeito de uma escolha. `fim` e `fechar` são do núcleo; o resto é ação modular declarada pela cidade
+ * (ações de atividade em `CityContent.atividades[].acoes`, efeito de comércio em `CityContent.comercio[].efeito`).
+ * Ex. em Freiburg: 'ajudar' | 'ignorar' | 'devolvido' | 'regata' (atividade) e 'padaria' (comércio).
+ */
+export type Effect = 'fim' | 'fechar' | (string & {})
 
 export interface Choice {
   de: string
@@ -75,9 +83,9 @@ export interface DialogNode {
 }
 export type Dialog = Record<string, DialogNode>
 
-/** Falas soltas (balões) disparadas por eventos do mundo. Só `wie_bitte` é obrigatória. */
-export type BarkKey = 'grito' | 'lenda' | 'braco_errado' | 'barco_errado' | 'barco_preso' | 'voltou' | 'reencontro' | 'folhas' | 'wie_bitte'
-export type Barks = Partial<Record<BarkKey, Line>> & { wie_bitte: Line }
+/** Falas soltas (balões) disparadas por eventos do mundo. Chave aberta (a atividade/gatilho declara a sua); só `wie_bitte` é obrigatória. */
+export type BarkKey = string
+export type Barks = Record<string, Line> & { wie_bitte: Line }
 
 /** Capítulo seguinte de um morador: abre `node` quando `if` vale e `done` ainda não existe. */
 export interface Capitulo {
@@ -137,18 +145,25 @@ export interface NpcDef {
   curriculo?: string[]
   /** Morador de bairro: conversa quando o jogador chega perto, mas não vira objetivo (seta/dica) da cidade. */
   opcional?: boolean
+  /** Objeto que o morador carrega na mão (ex.: um brinquedo); só dado, o render decide o desenho. */
+  objetoMao?: string
+  /** Morador movido por uma atividade modular (id da atividade): a posição e as conversas vêm dela, não de `at`/`node`. */
+  atividade?: string
 }
 
+/** Regime do nível: só o que o núcleo usa. Ajustes de atividade ficam em `AtividadeDef.tuningPorNivel`. */
 export interface LevelTuning {
-  boatSpeed: number
-  headStart: number
-  /** Distância em que os barcos aparecem; Infinity = sempre. */
-  boatVisible: number
-  /** Gesto/seta da Lena apontando o barco certo. */
+  /** Seta/gesto apontando o objetivo. */
   marker: boolean
-  /** Quanto o barco da Lena espera nas folhas na corrida de barquinhos. */
-  lenaWait: number
   gloss: 'sempre' | 'toque' | 'ajuda'
+  /** @deprecated (t5 remove) espelho de `tuningPorNivel.velocidade` da atividade correnteza, lido por render/ até t3. */
+  boatSpeed?: number
+  /** @deprecated (t5 remove) espelho de `tuningPorNivel.vantagem`. */
+  headStart?: number
+  /** @deprecated (t5 remove) espelho de `tuningPorNivel.visivel`. */
+  boatVisible?: number
+  /** @deprecated (t5 remove) espelho de `tuningPorNivel.esperaRival`. */
+  lenaWait?: number
 }
 
 export interface Word { de: string; pt: string; re: string }
@@ -180,8 +195,19 @@ export interface CityContent {
   npcs: NpcDef[]
   /** Pontos de exploração interativos da cidade (sem duplicar NPCs). */
   spots?: ExploreSpotDef[]
-  /** Liga o encontro "perder algo → devolver → reencontrar" do barquinho (Freiburg). */
+  /**
+   * @deprecated (t5 remove) era o interruptor do barquinho de Freiburg. O núcleo não lê mais: use `atividades`.
+   * Fica opcional só para render/ e ui/ compilarem até t3/t4 (derivado de `atividades` em Freiburg).
+   */
   lostItem?: boolean
+  /** Atividades modulares da cidade (core/atividades): o núcleo as opera sem conhecer personagens. */
+  atividades?: AtividadeDef[]
+  /** Lojas/balcões declarativos (core/comercio.ts), por id. */
+  comercio?: Record<string, ComercioDef>
+  /** Gatilhos culturais ao pisar numa trilha do mapa (ex.: lenda local ao tocar a água). */
+  gatilhosTrilha?: GatilhoTrilha[]
+  /** Metadados declarativos do pacote de cidade (core/pacote-cidade.ts). */
+  pacote?: PacoteCidadeMeta
   /** Dica em português quando não há objetivo do encontro. */
   intro: string
   dialog: Record<Level, Dialog>
@@ -194,8 +220,8 @@ export interface CityContent {
   helpers: { repeat: string; slow: string; bye?: string; byePt?: string }
   /** Preço por item na padaria/loja, por nível, em centavos; o item vem da flag `item:X`. */
   shop?: Record<Level, Record<string, number>>
-  /** Recompensas de eventos do mundo (não de escolhas). */
-  eventRewards?: Partial<Record<'lenda' | 'regata_venceu' | 'regata_perdeu' | 'barco_pego', Reward>>
+  /** Recompensas de eventos do mundo (não de escolhas), por chave aberta declarada pela atividade/gatilho. */
+  eventRewards?: Record<string, Reward | undefined>
   /** Prefixos de flags que os moradores lembram entre visitas ("nova visita" só refaz o episódio, não apaga o enredo). */
   memoria?: string[]
   /** Quem confirma a subida de elo nesta cidade (a cena tem `set: ['elo:prova-ok']` na resposta certa). */
