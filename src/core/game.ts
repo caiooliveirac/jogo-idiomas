@@ -786,13 +786,15 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   return best
 }
 
-const answerKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
+// Árabe: a produção autoral confere sem harakat, tatweel e com ا/أ/إ/آ iguais (quem digita "اسف" disse "آسف").
+const answerKey = (text: string) => (/\p{Script=Arabic}/u.test(text) ? grafiaAr(text) : text).normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
 const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
+const STOP_AR = new Set(['يا', 'لو', 'سمحت'])
 const toks = (t: string) => semEspaco(t)
   ? segmentar(t.replace(/[、。！？!?]/g, ' ')).filter(w => !/^[はをがにでのもねよかへとさん]$/.test(w)) // partículas = STOP do japonês
   : /\p{Script=Arabic}/u.test(t)
-    ? (grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? [])
+    ? (grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
     : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
 export function matchChoice(text: string, choices: Choice[]): Choice | null {
