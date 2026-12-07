@@ -1,0 +1,15 @@
+# git show origin/mission/260:src/content/curriculo/fr.ts — linhas dos ids usados pelo fio fournee
+28:    ['rotina', 'fe', 'Falar dos hábitos diários', ['chaque matin', 'chaque soir', 'je me lève']],
+41:    ['preco', 'fe', 'Perguntar e entender o preço', ['combien ça coûte', 'un euro vingt', 'ça fait combien'], undefined, true],
+42:    ['comprar-alimentos', 'fe', 'Nomear alimentos e bebidas', ['des croissants', 'un café', 'une pomme', 'un verre d’eau']],
+61:    ['relacoes', 'fe', 'Falar de relações e amizades', ['mon ami', 'mon amie', 'une amie']],
+72:    ['transporte', 'fe', 'Dizer como se desloca', ['en train', 'en autobus', 'à pied'], undefined, true],
+75:    ['contar-passado', 'fe', 'Contar um acontecimento anterior', ['elle a dansé', 'elle a même dansé', 'elle est venue', 'Madame Roux est venue', 'il a joué', 'il a aimé', 'Théo a lu']],
+
+# formas usadas (sem distinção de maiúscula; a régua por nó/nível está em src/core/strasbourg-fios-novos.test.ts):
+chaque matin: 6
+un café: 3
+à pied: 8
+ça fait combien: 3
+mon ami: 7
+il a aimé: 4

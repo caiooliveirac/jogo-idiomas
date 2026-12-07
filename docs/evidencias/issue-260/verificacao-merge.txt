@@ -1,26 +1,70 @@
-Verificação pós-merge (mission/260 d6603e9 + main d9be0a0 -> merge d01a2b4) — 2026-12-07
+Verificação pós-merge (issue #490 / r2t3 da missão #260) — 2026-12-07
 
-Conflito resolvido:
-- src/content/curriculo/index.ts: preservado `curriculoFr` em `CURRICULOS` e ambas as cidades em `NORTE_COBRADO = ['kyoto', 'xian', 'strasbourg']`.
+SHAs mesclados:
+- branch de trabalho (mission/260): e67dec0 (base de merge d9be0a0)
+- 1º merge: origin/main 1bc9e5e ("Xi'an · Beiyuanmen: moradores na conversa livre de 1 para 4 (#478)") → commit cbba692
+- 2º merge (último fetch antes de entregar): origin/main c34e89d ("Strasbourg · missões (fios do caderno) de 7 para 8 (#497)")
+  trouxe o módulo strasbourg-fournee.ts (+ fournee.test.ts, ecos e fio FIO_FOURNEE); conflito só na composição de
+  dialog, resolvido com o wrapper comFioFournee + ...FOURNEE.<nivel> da main + o override henri_prova da missão.
+- merge anterior desta missão: d01a2b4 (main d9be0a0), registrado no histórico do arquivo.
 
-Auto-merges revisados (diff contra d9be0a0):
-- docs/curriculo/matriz.md: 0 linhas removidas da main; apenas a seção `fr` adicionada e validada por `npm run curriculo -- --checar`.
-- src/core/conversa/motor.ts: preservou `erros` / `segmentar` / `lembrancasPertinentes(..., lang)` da main junto com o casamento por palavra inteira (`ehFormaLatina` / `normalizarPalavras`) desta branch.
-- src/core/curriculo.test.ts: preservou o teste de norte de Xi'an da main junto com os blocos de francês e anti-falso-positivo desta branch.
+Conflitos resolvidos (5), adotando a estrutura da main e a união dos dois lados:
+- src/content/curriculo/index.ts: CURRICULOS = { de, ja, zh, arz, ar, fr } (curriculoAlem da main + curriculoFr da missão);
+  NORTE_COBRADO = ['kyoto', 'freiburg', 'xian', 'cairo', 'strasbourg'] (todas as cidades da main + strasbourg).
+- src/content/strasbourg.ts: estrutura da main (6 módulos novos ponts/gravure/fenetres/horloge/winstub/fournee, helpers
+  comFiosNovos/comFiosCaderno/comMathis/comFioFournee, modelo 'fig_senhora' em roux e 'base_old' em henri, capítulos extras,
+  4º morador mathis com CURRICULO_MATHIS, spots/speakers/memoria/fios/lexicon da main) + exclusivo da missão:
+  curriculo nos 7 nós inline (roux_oi, roux_pago, theo_estreia, theo_estreia_som, theo_bis_retorno, theo_bis_tocar,
+  theo_pos_bis) em A1/A2/B1, curriculo nos 3 NPCs originais (roux, henri, joris) e a marcação de henri_prova
+  ({ ...PROVA_HENRI.<nivel>, henri_prova: { ...PROVA_HENRI.<nivel>.henri_prova, curriculo: [...] } }) dentro dos
+  wrappers da main. provas-elo.ts NÃO foi editado pela missão (a versão da main, com parâmetro curriculo opcional
+  e o norte de hug, entrou pelo merge).
+- src/core/curriculo.ts: IdiomaCurriculo 'de'|'fr'|'ja'|'zh'|'arz'|'ar'; ID_CURRICULO aceita de|fr|ja|zh|arz|ar;
+  Exame 'Goethe'|'DELF'; normalizar com a regex completa da main (pontuação alemã „“”, árabe ،؟ً-ْـ etc.)
+  ACRESCENTANDO os apóstrofos tipográficos ’ ‘; textoComparavel = { compacto, palavras } (contrato da main) e
+  contemFragmento exportado sobre { compacto, palavras }; conferirNorte preserva o 3º parâmetro extras (Cairo arz+ar)
+  COMBINADO com a separação de cada fala por \n em palavras (forma latina nunca casa emendando falas vizinhas).
+- src/core/conversa/escrita.ts e src/core/conversa/motor.ts: adotada a implementação da origin/main
+  (LATINOS/ehLatino/normalizarLatino/variantesLatinas/contemPalavras/PALAVRAS_DE/grafiaAr/acharItensLatinos).
+  Os 5 casos de acharItens('fr', …) da missão passam por palavra inteira, caixa, NFD/NFKC e apóstrofo; nenhum
+  ajuste cirúrgico foi necessário; de/ja/zh/arz/ar não regrediram.
+- src/core/curriculo.test.ts: união integral dos testes da main (alemão, Freiburg, Kyoto, Xi'an, Cairo, conversa
+  livre) e dos testes de francês da missão. Ajustadas só as duas asserções que fixavam contagens antigas de
+  Strasbourg: (a) em vez de toHaveLength(21), os 21 nós originais seguem presentes (arrayContaining) e todos os
+  37 nós por nível declaram curriculo, com a régua de formas por nível mantida para os 21 originais e
+  conferirNorte(city, fr) = [] cobrindo integralmente os módulos novos da main; (b) em vez de
+  toEqual(['roux','henri','joris']), arrayContaining(['roux','henri','joris','mathis']) e todos os NPCs com
+  curriculo?.length > 0. Import duplicado de normalizar removido (já importado no topo pela main).
+
+Auto-merges revisados:
+- src/ui/trilha.test.ts: testes de Kyoto, Freiburg (main) e Strasbourg (missão) juntos; asserts de 🧭 Trilha · fr
+  seguem precisos com os novos nós/moradores (13 lições medidas, Unité 1 próxima, Théo/Roux/Henri/Joris/Mathis).
+- docs/curriculo/README.md: todas as linhas da main (de, zh-2026.12.3, leitura rápida de Freiburg) + linha fr.
+- docs/curriculo/matriz.md: REGENERADA por `npm run curriculo` (não resolvida à mão). Seções de/ja/zh/arz/ar
+  byte-idênticas à main; apenas a seção fr acrescentada. Validada por `npm run curriculo -- --checar`.
+- src/core/strasbourg-moradores.test.ts (teste da main, sem conflito): o toEqual exato de joris foi atualizado
+  para a união estrita, acrescentando o curriculo da missão (e a main trouxe ROUX.capitulos 7→8 com o fio fournee) (['fr.can.falar-do-trabalho','fr.can.localizar',
+  'fr.can.opiniao','fr.can.viagem']); a asserção continua exata (sem afrouxamento). Demais testes da main intactos.
 
 Comandos e resultados:
 - npx tsc -p .: exit 0
-- npx vitest run src/core/curriculo.test.ts src/ui/trilha.test.ts src/core/conversa: 4 files, 72 passed (0 failed)
+- npx vitest run src/core/curriculo.test.ts src/ui/trilha.test.ts src/core/strasbourg-fios-novos.test.ts
+  src/core/strasbourg-moradores.test.ts src/core/conversa: 11 files, 390 passed (0 failed)
   - aceite: `curriculo.test.ts > currículo versionado > fr: ids, fontes e seções válidos` (pass)
   - aceite: `curriculo.test.ts > norte: o conteúdo declara o currículo que segue > strasbourg: toda cena declara itens reais do currículo e usa as formas deles` (pass)
-  - regressão main: `curriculo.test.ts > norte: o conteúdo declara o currículo que segue > xian: toda cena declara itens reais do currículo e usa as formas deles` (pass)
+  - aceite: norte de freiburg, kyoto, xian e cairo (pass); strasbourg-fios-novos e strasbourg-moradores (pass)
 - npm run curriculo -- --checar: exit 0 (`matriz do currículo em dia`)
-- npm run curriculo -- fr --licoes: 62 itens (30 ouve e diz, 8 só ouve, 14 falta, 10 sem forma), 14 lições (13 medidas na Trilha), próxima `fr.licao.francais-pour-tous-01`
-- npm run check: exit 0
-  - tsc -p .: ok
-  - vitest run: 81 passed (81), 940 passed (940)
-  - scripts/peso.mjs: ok (7253 B ≈ 2072 tokens)
-  - scripts/curriculo.mjs --checar: ok (`matriz do currículo em dia`)
-  - scripts/validar-entrega.mjs: VALIDAÇÃO DE ENTREGA: PASS (4 cidades: freiburg, strasbourg, kyoto, xian)
-  - scripts/escala.mjs: ok
-- npm run build: exit 0 (vite build client + dist/escala.json + dist/metas.json + vite build server)
+- npm run curriculo -- fr --licoes: 62 itens (35 ouve e diz, 6 só ouve, 11 falta, 10 sem forma), 14 lições
+  (13 medidas na Trilha), próxima `fr.licao.francais-pour-tous-01`. A cobertura subiu vs t2 (30/8/14/10) porque
+  os 5 módulos novos da main acrescentam texto que serve mais itens fr; nenhum item regrediu.
+- npm run check: exit 0 — tsc ok; vitest 129 files, 1807 passed (1807); peso 7253 B ≈ 2072 tokens;
+  curriculo --checar ok; validar-entrega PASS; escala ok. Log: docs/evidencias/issue-490/check.txt
+- npm run build: exit 0 (cliente + dist/escala.json + dist/metas.json + servidor). Avisos não bloqueantes de
+  Vite (chunks grandes, import dinâmico, __dirname). Log: docs/evidencias/issue-490/build.txt
+
+Escopo (docs/evidencias/issue-490/escopo.txt): JSON de dialog/npcs/lexicon/spots/speakers/memoria/fios/helpers/
+intro/challenges/barks/tuning/provaElo de cada cidade, sem a chave curriculo, idêntico à origin/main nas 5 cidades
+(freiburg, strasbourg, kyoto, cairo, xian). Nenhuma fala/escolha/tradução/produção de Strasbourg reescrita;
+nenhuma outra cidade regredida. Única diferença de conteúdo: campos curriculo acrescentados em Strasbourg.
+
+Sem navegador e sem capturas de tela: verificação 100% determinística via CLI e testes.

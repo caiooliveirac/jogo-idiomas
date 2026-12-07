@@ -10,6 +10,7 @@ const ana = { city: 'freiburg', npc: 'Ana', story: 'Cartão da Ana, recém-chega
 /** Pedido do dia no café: dois cardápios que se alternam pelos dias da semana. */
 const GRUPO_A = ['!dia:ter', '!dia:qui', '!dia:sab'] as const
 const pedido = (nivel: Level): Dialog[string] => ({
+  curriculo: ['de.can.pedir-comida-e-bebida', 'de.gram.acusativo-basico', 'de.gram.conectores-und-oder-aber', 'de.gram.dativo-com-mit-e-lugar'],
   lines: [
     { who: 'selin', de: nivel === 'A1' ? 'Hallo! Kannst du heute wieder helfen?' : 'Hallo! Kannst du mir heute wieder im Café helfen?', pt: 'Oi! Me ajuda de novo hoje no café?' },
     { who: 'gast', if: [...GRUPO_A], de: nivel === 'B1' ? 'Guten Tag, wir hätten gern zwei Kaffee und ein Stück Kuchen, bitte.' : 'Zwei Kaffee und einen Kuchen, bitte.', pt: 'Dois cafés e um pedaço de bolo, por favor.' },
@@ -36,6 +37,7 @@ const pedido = (nivel: Level): Dialog[string] => ({
 })
 
 const selinSemAjuda = (nivel: Level): Dialog[string] => ({
+  curriculo: ['de.can.nomear-lugares-na-cidade', 'de.can.apresentar-lugar-ou-restaurante', 'de.can.falar-de-aprendizagem-e-duvidas'],
   semGlosa: true,
   lines: [
     { who: 'selin', de: nivel === 'A1' ? 'Gut, ohne Hilfe!' : 'Sehr gut, heute ohne Hilfe!', pt: 'Muito bem, hoje sem ajuda!' },
@@ -55,6 +57,7 @@ const selinSemAjuda = (nivel: Level): Dialog[string] => ({
 
 const A1: Dialog = {
   nico_oi: {
+    curriculo: ['de.can.falar-de-transporte', 'de.can.perguntar-e-dar-caminho', 'de.can.nomear-lugares-na-cidade'],
     lines: [
       { who: 'nico', de: 'Hallo! Ich bin Nico. Ich fahre Fahrrad.', pt: 'Oi! Sou o Nico. Ando de bicicleta.' },
       { who: 'nico', de: 'Wo ist die Weinstube?', pt: 'Onde fica a Weinstube?' },
@@ -67,6 +70,7 @@ const A1: Dialog = {
     ],
   },
   nico_c2: {
+    curriculo: ['de.can.falar-de-transporte', 'de.gram.adjetivo-com-sein', 'de.can.falar-de-oficina-e-conserto'],
     lines: [
       { who: 'nico', de: 'Oh nein! Mein Fahrrad ist kaputt!', pt: 'Ah, não! Minha bicicleta quebrou!' },
       { who: 'nico', de: 'Die Kette! Wer hat Werkzeug?', pt: 'A corrente! Quem tem ferramenta?' },
@@ -78,6 +82,7 @@ const A1: Dialog = {
     ],
   },
   selin_oi: {
+    curriculo: ['de.can.apresentar-se', 'de.can.falar-de-trabalho-e-profissao', 'de.gram.verbos-modais-basicos'],
     lines: [
       { who: 'selin', de: 'Hallo! Ich bin Selin. Ich arbeite im Café.', pt: 'Oi! Sou a Selin. Trabalho no café.' },
       { who: 'selin', de: 'Heute bin ich allein. Kannst du helfen?', pt: 'Hoje estou sozinha. Me ajuda?' },
@@ -93,6 +98,7 @@ const A1: Dialog = {
   selin_dia: pedido('A1'),
   selin_ohne: selinSemAjuda('A1'),
   ana_oi: {
+    curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.falar-de-paises-e-linguas', 'de.can.pedir-informacao-e-ajuda', 'de.gram.pronomes-pessoais-dativo'],
     lines: [
       { who: 'ana', de: 'Entschuldigung! Ich bin neu hier.', pt: 'Com licença! Sou nova aqui.' },
       { who: 'ana', de: 'Wo ist die Bäckerei?', pt: 'Onde fica a padaria?' },
@@ -104,6 +110,7 @@ const A1: Dialog = {
     ],
   },
   ana_c2: {
+    curriculo: ['de.can.nomear-partes-do-corpo', 'de.can.falar-de-saude-e-conselhos'],
     lines: [
       { who: 'ana', de: 'Oh! Mein Fuß ist im Bächle! Ist das schlimm?', pt: 'Ah! Meu pé está no Bächle! Isso é grave?' },
     ],
@@ -115,6 +122,7 @@ const A1: Dialog = {
     ],
   },
   hug_du: {
+    curriculo: ['de.can.tratar-por-du-ou-sie', 'de.can.descrever-moradia-e-espaco', 'de.gram.pergunta-sim-nao'],
     lines: [
       { who: 'hug', de: 'Sie sind jetzt wie zu Hause hier.', pt: 'Agora você está aqui como em casa.' },
       { who: 'hug', de: 'Sagen wir doch du?', pt: 'Vamos nos tratar por "du"?' },
@@ -129,6 +137,7 @@ const A1: Dialog = {
 
 const A2: Dialog = {
   nico_oi: {
+    curriculo: ['de.can.dar-e-entender-rotas-detalhadas'],
     lines: [
       { who: 'nico', de: 'Hallo! Ich bin Nico, ich liefere mit dem Fahrrad.', pt: 'Oi! Sou o Nico, faço entregas de bicicleta.' },
       { who: 'nico', de: 'Weißt du, wo die Weinstube ist?', pt: 'Você sabe onde fica a Weinstube?' },
@@ -141,6 +150,7 @@ const A2: Dialog = {
     ],
   },
   nico_c2: {
+    curriculo: ['de.can.falar-de-mobilidade-e-trajetos'],
     lines: [
       { who: 'nico', de: 'Oh nein! Mein Fahrrad ist kaputt, die Kette ist ab!', pt: 'Ah, não! Minha bicicleta quebrou, a corrente saiu!' },
       { who: 'nico', de: 'Weißt du, wer Werkzeug hat?', pt: 'Você sabe quem tem ferramenta?' },
@@ -152,6 +162,7 @@ const A2: Dialog = {
     ],
   },
   selin_oi: {
+    curriculo: ['de.can.pedir-favor-e-resolver-mal-entendido'],
     lines: [
       { who: 'selin', de: 'Hallo! Ich bin Selin und arbeite hier im Café.', pt: 'Oi! Sou a Selin e trabalho aqui no café.' },
       { who: 'selin', de: 'Heute bin ich allein. Kannst du mir helfen?', pt: 'Hoje estou sozinha. Pode me ajudar?' },
@@ -178,6 +189,7 @@ const A2: Dialog = {
     ],
   },
   ana_c2: {
+    curriculo: ['de.can.falar-de-festas-e-tradicoes', 'de.can.falar-de-tempo-e-planos'],
     lines: [
       { who: 'ana', de: 'Oh nein! Ich bin ins Bächle getreten! Ist das schlimm?', pt: 'Ah, não! Pisei no Bächle! Isso é grave?' },
     ],
@@ -189,6 +201,7 @@ const A2: Dialog = {
     ],
   },
   hug_du: {
+    curriculo: ['de.can.propor-atividades-e-reagir'],
     lines: [
       { who: 'hug', de: 'Sie sind jetzt schon wie jemand von hier.', pt: 'Você já é como alguém daqui.' },
       { who: 'hug', de: 'Wollen wir uns nicht duzen?', pt: 'Vamos nos tratar por "du"?' },

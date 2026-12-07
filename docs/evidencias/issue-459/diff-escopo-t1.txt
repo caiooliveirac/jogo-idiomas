@@ -1,0 +1,19 @@
+ docs/evidencias/issue-453/build.txt                |   4 +
+ docs/evidencias/issue-453/check-resumo.txt         |   3 +
+ docs/evidencias/issue-453/consequencias-mathis.txt |   3 +
+ docs/evidencias/issue-453/consequencias.txt        |  68 ++++++
+ docs/evidencias/issue-453/lexico.txt               |  16 ++
+ docs/evidencias/issue-453/metas-aceite.txt         |   2 +
+ docs/evidencias/issue-453/metas.txt                |  27 +++
+ docs/evidencias/issue-453/teste-moradores.txt      |  12 +
+ scripts/dados/regua-base.json                      |   2 +-
+ src/content/elenco.ts                              |  91 ++++++++
+ src/content/strasbourg-winstub.ts                  | 122 ++++++++++
+ src/content/strasbourg.ts                          |  26 ++-
+ src/core/game.ts                                   |   4 +-
+ src/core/strasbourg-moradores.test.ts              | 254 +++++++++++++++++++++
+ src/core/turista.test.ts                           |   4 +-
+ src/core/types.ts                                  |   2 +
+ src/core/validar-conteudo.test.ts                  |   2 +-
+ 17 files changed, 631 insertions(+), 11 deletions(-)
+(nenhum .glb/conversa/mapa/outra cidade no diff de t1)

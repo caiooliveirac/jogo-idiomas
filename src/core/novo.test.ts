@@ -28,6 +28,14 @@ export const freiburg = { memoria: ['lena:'], dialog: { A1: comOpcoesExtras({ ..
     expect(src).toContain("memoria: ['cha:', 'lena:']")
   })
 
+  it('padrão comOpcoesExtras com wrapper interno (Strasbourg depois do PR #407)', () => {
+    const { src } = rodar('strasbourg', `import { comOpcoesExtras } from './opcoes-extras.ts'
+export const strasbourg = { memoria: ['gravure:'], dialog: { A1: comOpcoesExtras(comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }), 'A1', X), A2: comOpcoesExtras(comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }), 'A2', X), B1: comOpcoesExtras(comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 }), 'B1', X) } }
+`)
+    for (const L of ['A1', 'A2', 'B1']) expect(src).toContain(`...PROVA_HENRI.${L}, ...CHA_QUENTE.${L} }), '${L}', X)`)
+    expect(src).toContain("memoria: ['cha:', 'gravure:']")
+  })
+
   it('dialog literal com objetos vazios e com spreads (Xi\'an)', () => {
     const { src } = rodar('xian', `import type { Level } from '../core/types.ts'
 const A = { a: { lines: [{ who: 'x', de: '你好 }', pt: '' }], choices: [] } }

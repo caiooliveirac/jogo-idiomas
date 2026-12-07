@@ -1,0 +1,19 @@
+  900 ja.can.falar-horario-de-dormir-e-acordar     ouve e diz irodori-a1 · Lesson 9 · Can-do 1
+  901 ja.can.entender-agenda-do-dia                sem forma  irodori-a1 · Lesson 9 · Can-do 2
+  902 ja.can.ler-quadro-de-agenda                  sem forma  irodori-a1 · Lesson 9 · Can-do 3
+  903 ja.can.combinar-dia                          ouve e diz irodori-a1 · Lesson 9 · Can-do 4
+  950 ja.gram.ni-tempo                             ouve e diz irodori-a1 · Lesson 9 · gramática 1
+  951 ja.gram.kara-made-tempo                      ouve e diz irodori-a1 · Lesson 9 · gramática 2
+  952 ja.gram.ga-ii-desu                           ouve e diz irodori-a1 · Lesson 9 · gramática 3
+  990 ja.esc.kanji-a1-l09                          ouve e diz irodori-a1 · Lesson 9 · escrita
+ 1000 ja.can.entender-instrucoes-curtas            sem forma  irodori-a1 · Lesson 10 · Can-do 1
+ 1001 ja.can.confirmar-instrucao                   ouve e diz irodori-a1 · Lesson 10 · Can-do 2
+ 1002 ja.can.ler-bilhete                           sem forma  irodori-a1 · Lesson 10 · Can-do 3
+ 1003 ja.can.pedir-emprestado                      ouve e diz irodori-a1 · Lesson 10 · Can-do 4
+ 1004 ja.can.conferir-lista                        sem forma  irodori-a1 · Lesson 10 · Can-do 5
+ 1050 ja.gram.te-kudasai                           ouve e diz irodori-a1 · Lesson 10 · gramática 1
+ 1051 ja.gram.desu-ne-confirmar                    ouve e diz irodori-a1 · Lesson 10 · gramática 2
+ 1052 ja.gram.pedir-emprestado                     ouve e diz irodori-a1 · Lesson 10 · gramática 3
+ 1090 ja.esc.kanji-a1-l10                          ouve e diz irodori-a1 · Lesson 10 · escrita
+ja.licao.irodori-a1-09             A1  10 itens · no jogo 8 · irodori-a1 · Lesson 9 · kyoto/kosei_oi, kyoto/kosei_neru, kyoto/morador:kosei, kyoto/kosei_agenda, kyoto/kosei_quadro, kyoto/haruto_oficina
+ja.licao.irodori-a1-10             A1  11 itens · no jogo 8 · irodori-a1 · Lesson 10 · kyoto/ren_kazu, kyoto/morador:ren, kyoto/ren_fim, kyoto/ren_oi, kyoto/ren_lista

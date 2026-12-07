@@ -1,0 +1,69 @@
+SONDA sayFree — ANTES da correção da revisão #403 (nível A1;choices/producoes são iguais nos 3 níveis)
+Legenda: CERTA = escolha ok && !info · ERRO! = caiu na escolha errada (reply contraditório) · NULL! = não reconhecida (wie bitte + nodeMistakes++)
+Formato: nó | "fala do jogador" → resultado [índice] choice.de | nó antes→depois
+
+daiki_menu | "じゃあ、魚にします。" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "じゃあ、さかなにします" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "魚にします、おねがいします。" → ERRO! [0] 魚をします。 | daiki_menu→daiki_menu
+daiki_menu | "さかなにします、おねがいします" → ERRO! [0] 魚をします。 | daiki_menu→daiki_menu
+daiki_menu | "魚が好きです。さかなにします。" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "だんごにします" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "肉にします！" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "にくにします、おねがいします" → ERRO! [0] 魚をします。 | daiki_menu→daiki_menu
+daiki_menu | "魚にします！" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "さかなにします！" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "うどんはありますか" → INFO [1] うどんはありますか？ | daiki_menu→daiki_menu
+daiki_menu | "うどん、ありますか？" → INFO [1] うどんはありますか？ | daiki_menu→daiki_menu
+daiki_menu | "何が好きですか？" → INFO [2] だいきさんは、何が好きですか？ | daiki_menu→daiki_menu
+daiki_menu | "だいきさんは何が好きですか" → INFO [2] だいきさんは、何が好きですか？ | daiki_menu→daiki_menu
+daiki_menu | "魚をします" → ERRO! [0] 魚をします。 | daiki_menu→daiki_menu   (erro intencional — correto)
+daiki_menu | "じゃあ、だんごにします" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "肉が好きです。肉にします。" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "だんごにします！" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_menu | "魚にします、ください" → CERTA [3] 魚にします。 | daiki_menu→daiki_tennai
+daiki_tennai | "てんないで、ひとつ。" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "店内で、ふたつおねがいします。" → CERTA [2] 店内で、ひとつおねがいします。 | daiki_tennai→daiki_sara
+daiki_tennai | "店内で、みっつください。" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "てんないで、ふたつおねがいします" → CERTA [2] | daiki_tennai→daiki_sara
+daiki_tennai | "もちかえりで、ひとつおねがいします" → CERTA [2] | daiki_tennai→daiki_sara
+daiki_tennai | "もちかえりで、ひとつください" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "持ち帰りで、ひとつ。" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "ふたつ、おねがいします。" → CERTA [2] | daiki_tennai→daiki_sara
+daiki_tennai | "みっつ、おねがいします" → CERTA [2] | daiki_tennai→daiki_sara
+daiki_tennai | "ふたつください" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "みっつください" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "店内で。" → ERRO! [0] いち、店内で。 | daiki_tennai→daiki_tennai
+daiki_tennai | "てんないで" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "持ち帰りで。" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "もちかえりで" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "店内で、ふたつ。" → ERRO! [0] いち、店内で。 | daiki_tennai→daiki_tennai
+daiki_tennai | "持ち帰りで、みっつ。" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "いすはありますか" → INFO [1] いすは、ありますか？ | daiki_tennai→daiki_tennai
+daiki_tennai | "いち、店内で。" → ERRO! [0] いち、店内で。 | daiki_tennai→daiki_tennai   (erro intencional — correto)
+daiki_tennai | "店内で、ひとつください。" → CERTA [2] | daiki_tennai→daiki_sara
+daiki_tennai | "てんないで、みっつおねがいします" → CERTA [2] | daiki_tennai→daiki_sara
+daiki_tennai | "もちかえりで、ふたつください" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "ひとつください" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "てんないで、みっつ。" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_tennai | "もちかえりで、みっつ。" → NULL! [-1] | daiki_tennai→daiki_tennai
+daiki_sara | "おさらください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara
+daiki_sara | "おはしをください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara
+daiki_sara | "おちゃ、ください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara
+daiki_sara | "おちゃください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara
+daiki_sara | "おさらとおちゃをください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara
+daiki_sara | "おさらとおちゃ、ください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara
+daiki_sara | "おはし、おねがいします" → NULL! [-1] | daiki_sara→daiki_sara
+daiki_sara | "おさらがください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara   (erro intencional — correto)
+daiki_sara | "おちゃはありますか" → INFO [1] おちゃは、ありますか？ | daiki_sara→daiki_sara
+daiki_sara | "おはしください" → ERRO! [0] おさらがください。 | daiki_sara→daiki_sara
+daiki_sara | "おさら、ください！" → CERTA [2] おさら、ください。 | daiki_sara→null
+daiki_sara | "おちゃ、おねがいします！" → CERTA [2] おさら、ください。 | daiki_sara→null
+
+RESUMO DOS DEFEITOS (antes):
+- daiki_menu: 3 falas certas com pedido junto caíam no erro 魚をします (reply "「を」じゃなくて「に」" para quem já usou に).
+- daiki_tennai: 2 falas certas caíam no erro いち、店内で (reply "「ひとつ」ですね" para quem disse ふたつ ou só o lugar); 14 falas naturais não reconhecidas.
+- daiki_sara: 7 falas certas caíam no erro おさらがください (reply fala de「おさら」para quem pediu chá/hashi, e "corrige" が para quem usou を); 1 não reconhecida.
+CAUSA RAIZ: matchChoice (src/core/game.ts) filtra partículas は/を/に/で (PARTICULAS_JA) e pontuação; o erro choices[0]
+tem os mesmos tokens que a escolha certa → empate resolvido pelo primeiro (o erro). sayFree só escapa do fuzzy por
+igualdade exata (answerKey) com `producoes`; as variantes naturais ausentes de `producoes` caíam no fuzzy.
+CORREÇÃO: enriquecer `producoes` da escolha certa em cada nó (conteúdo, sem tocar no motor compartilhado).
