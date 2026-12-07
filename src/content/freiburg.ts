@@ -283,7 +283,7 @@ export const freiburg: CityContent = {
       // recém-chegada: anda devagar pela praça olhando o celular e os marcos
       ronda: { pontos: [{ x: -19, z: 14 }, { x: -8, z: 12 }, { x: 4, z: 8.5 }, { x: -4, z: 4 }, { x: -24, z: 9 }], velocidade: 1.2, parada: 7 } },
     // O Japão entra na trama (freiburg-haruto.ts): Haruto, carpinteiro de Kyoto, perto do Fischbrunnen.
-    { id: 'haruto', who: 'haruto', node: 'haruto_oi', done: 'haruto:c1', capitulos: [{ node: 'haruto_c2', if: 'haruto:vogt', done: 'haruto:c2', outroDia: true }, { node: 'haruto_c3', if: ['haruto:sommer', 'sommer:c1'], done: 'haruto:c3', outroDia: true }], at: { x: 33, z: 7.5 }, color: '#3a3a5a' },
+    { id: 'haruto', who: 'haruto', node: 'haruto_oi', done: 'haruto:c1', capitulos: [{ node: 'haruto_c2', if: 'haruto:vogt', done: 'haruto:c2', outroDia: true }, { node: 'haruto_c3', if: ['haruto:sommer', 'sommer:c1'], done: 'haruto:c3', outroDia: true }], at: { x: 33, z: 7.5 }, color: '#3a3a5a', modelo: 'fig_trabalhador' },
     // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
     { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }, { node: 'vogt_kaese', if: ['tem:bergkaese', 'vogt:c1'], done: 'vogt:kaese-c', outroDia: true }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
   ],

@@ -67,9 +67,9 @@ export const kyoto: CityContent = {
   lang: 'ja',
   intro: 'Kyoto! Agora a língua é japonês. O Haruto, o carpinteiro de templos que você conheceu em Freiburg, tem a oficina perto da estação; a casa de chá da Tanaka fica do outro lado da rua.',
   npcs: [
-    { id: 'haruto', who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a' },
-    { id: 'tanaka', who: 'tanaka', at: { x: 14, z: 6 }, node: 'tanaka_oi', done: 'tanaka', color: '#6a3d4a', apron: '#efe6d6', work: true },
-    { id: 'mei', who: 'mei', at: { x: 3, z: 0.5 }, node: 'mei_oi', done: 'mei:oi', color: '#7a6a4a' },
+    { id: 'haruto', who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a', modelo: 'fig_trabalhador' },
+    { id: 'tanaka', who: 'tanaka', at: { x: 14, z: 6 }, node: 'tanaka_oi', done: 'tanaka', color: '#6a3d4a', apron: '#efe6d6', work: true, modelo: 'fig_senhora' },
+    { id: 'mei', who: 'mei', at: { x: 3, z: 0.5 }, node: 'mei_oi', done: 'mei:oi', color: '#7a6a4a', modelo: 'fig_turista' },
   ],
   speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei' },
   memoria: ['haruto:', 'mei:'],
