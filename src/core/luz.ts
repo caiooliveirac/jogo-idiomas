@@ -18,6 +18,38 @@ export interface Luz {
   noite: number
 }
 
+/**
+ * Perfil de luz de uma cidade (`MapData.ambiente.luz`). Tudo opcional: o que faltar segue o ciclo
+ * padrão. Os ajustes pesam pelo dia (`1 - noite`), então a noite e os lampiões ficam iguais em
+ * todas as cidades e a passagem continua suave minuto a minuto.
+ */
+export interface AmbienteLuz {
+  /** Graus somados à elevação do sol de dia (latitude/estação da cidade). */
+  elevacao?: number
+  /** Graus somados ao azimute do sol de dia (orientação da praça). */
+  azimute?: number
+  /** Tinta do sol (hex) misturada à cor da hora com `peso`. */
+  corSol?: string
+  /** Escala da intensidade do sol de dia (1 = padrão). */
+  intensidadeSol?: number
+  /** Cor do céu/chão da luz hemisférica (hex), misturadas com `peso`. */
+  ceuHemi?: string
+  chaoHemi?: string
+  /** Escala da intensidade hemisférica de dia. */
+  intensidadeHemi?: number
+  /** Cor da névoa de dia (hex), misturada com `peso`. */
+  corNevoa?: string
+  /** Escala da densidade da névoa de dia. */
+  densidadeNevoa?: number
+  /** Escala da exposição de dia. */
+  exposicao?: number
+  /** Quanto as cores da cidade pesam de dia (0–1; padrão 0,5). */
+  peso?: number
+  /** Só para o render: cor e intensidade da oclusão de ambiente (N8AO). */
+  corAO?: string
+  intensidadeAO?: number
+}
+
 type Chave = [number, Luz]
 const L = (elevacao: number, azimute: number, corSol: string, intensidadeSol: number, ceuHemi: string, chaoHemi: string, intensidadeHemi: number,
   exposicao: number, corNevoa: string, densidadeNevoa: number, noite: number): Luz =>
@@ -41,7 +73,29 @@ const hex = (c: string) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))
 const mix = (a: string, b: string, t: number) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('')
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
-export function luzDaHora(hora: number): Luz {
+/** Luz da hora; com `perfil`, ajustada à cidade de forma contínua (sem perfil, idêntica ao ciclo padrão). */
+export function luzDaHora(hora: number, perfil?: AmbienteLuz): Luz {
+  const base = luzPadrao(hora)
+  return perfil ? aplicarPerfil(base, perfil) : base
+}
+
+function aplicarPerfil(l: Luz, p: AmbienteLuz): Luz {
+  const dia = 1 - l.noite
+  const w = Math.min(1, Math.max(0, p.peso ?? 0.5)) * dia
+  const cor = (c: string, alvo?: string) => (alvo ? mix(c, alvo, w) : c)
+  const esc = (v: number, e?: number) => (e === undefined ? v : v * lerp(1, e, dia))
+  return {
+    ...l,
+    elevacao: l.elevacao + (p.elevacao ?? 0) * dia,
+    azimute: l.azimute + (p.azimute ?? 0) * dia,
+    corSol: cor(l.corSol, p.corSol), intensidadeSol: esc(l.intensidadeSol, p.intensidadeSol),
+    ceuHemi: cor(l.ceuHemi, p.ceuHemi), chaoHemi: cor(l.chaoHemi, p.chaoHemi), intensidadeHemi: esc(l.intensidadeHemi, p.intensidadeHemi),
+    corNevoa: cor(l.corNevoa, p.corNevoa), densidadeNevoa: esc(l.densidadeNevoa, p.densidadeNevoa),
+    exposicao: esc(l.exposicao, p.exposicao),
+  }
+}
+
+function luzPadrao(hora: number): Luz {
   const h = ((hora % 24) + 24) % 24
   let i = 0
   while (i < CHAVES.length - 2 && CHAVES[i + 1][0] <= h) i++

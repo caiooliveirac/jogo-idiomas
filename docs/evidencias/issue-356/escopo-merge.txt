@@ -1,0 +1,21 @@
+$ git merge-tree --write-tree origin/main HEAD
+5501dc1c5011b901b0cfb8c1ff7d8c64d33ddcad
+exit=0 (0 = merge limpo, sem conflito)
+
+origin/main esta 2 commits a frente da base desta branch (#353 Strasbourg casario, #351 Xian area).
+Os arquivos do t1 e desta revisao sao disjuntos dos arquivos desses commits: merge sem conflito.
+As remocoes aparentes de strasbourg-mapa.ts/xian-mapa.ts no diff contra origin/main sao apenas a main a frente.
+
+$ git diff --stat 46756bc..HEAD (diff real do t1, antes desta revisao)
+ docs/evidencias/issue-350/verificacao.md |  49 ++++++++++
+ public/texturas/CREDITOS.md              |   1 +
+ public/texturas/chao_freiburg.jpg        | Bin 0 -> 220977 bytes
+ src/content/freiburg-mapa.ts             |  11 +++
+ src/core/luz.test.ts                     |  49 +++++++++-
+ src/core/luz.ts                          |  56 +++++++++++-
+ src/core/map.ts                          |  26 +++++-
+ src/render/ambiente.test.ts              | 148 +++++++++++++++++++++++++++++++
+ src/render/ambiente.ts                   |  74 ++++++++++++----
+ src/render/scene-interiores.test.ts      |  17 +++-
+ src/render/scene.ts                      |   7 +-
+ 11 files changed, 412 insertions(+), 26 deletions(-)

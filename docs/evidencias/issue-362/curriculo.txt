@@ -1,0 +1,28 @@
+
+> curriculo
+> node scripts/curriculo.mjs
+
+
+ja ja-2026.12.2: 341 itens
+  irodori-a1            178 itens · ouve e diz 83 · só ouve 29 · falta 40 · sem forma 26
+  irodori-a2-1          148 itens · ouve e diz 13 · só ouve 22 · falta 74 · sem forma 39
+  jlpt-n5                 2 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 2
+  jlpt-2026-2             2 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 2
+  jogo-kyoto             13 itens · ouve e diz 5 · só ouve 7 · falta 1 · sem forma 0
+
+zh zh-2026.12.1: 64 itens
+  gf0025-2021             8 itens · ouve e diz 0 · só ouve 0 · falta 3 · sem forma 5
+  hsk30-2025              3 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 3
+  tiyan-shenghuo         53 itens · ouve e diz 20 · só ouve 8 · falta 22 · sem forma 3
+  jogo-xian               2 itens · ouve e diz 2 · só ouve 0 · falta 0 · sem forma 0
+
+arz arz-2026.12.1: 39 itens
+  kallimni-bishweesh     35 itens · ouve e diz 0 · só ouve 0 · falta 34 · sem forma 1
+  actfl-2024              3 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 3
+  jogo-cairo              1 itens · ouve e diz 0 · só ouve 0 · falta 1 · sem forma 0
+
+ar ar-2026.12.1: 30 itens
+  alif-baa-3             11 itens · ouve e diz 0 · só ouve 0 · falta 9 · sem forma 2
+  al-kitaab-1-3          19 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 19
+
+matriz: docs/curriculo/matriz.md

@@ -1,10 +1,10 @@
 // Motor genérico de encomendas orientado a dados (sem DOM, three.js ou áudio).
 // Regras 2, 3, 4, 9 e 10: zero hardcoding de personagem ou ID de encomenda.
 // Suporta encomendas entre cidades (ex.: Freiburg ↔ Strasbourg) e na mesma cidade.
-import { award, TALK_RADIUS, type Game } from './game.ts'
+import { award, recordEvidence, TALK_RADIUS, type Game } from './game.ts'
 import { dist, isBlocked, type MapData } from './map.ts'
 import {
-  applyEvidenceByLang, CHALLENGE_SCHEMA, normalizeOrderProgress, normalizeOrdersMap, ORDER_STAGES,
+  CHALLENGE_SCHEMA, normalizeOrderProgress, normalizeOrdersMap, ORDER_STAGES,
   type Assist, type ChallengeDef, type Evidence, type OrderProgress, type OrderStage,
 } from './pedagogia.ts'
 import type { Reward, RpgCatalog } from './rpg.ts'
@@ -263,9 +263,7 @@ function logOnce(g: Game, msg: string) {
 }
 
 function applyEvidenceToGame(g: Game, ev: Evidence) {
-  g.state.evidence.push(ev)
-  g.state.profile = applyEvidenceByLang(g.state.profile, ev)
-  g.state.memoryRevision++
+  recordEvidence(g, ev, { alvo: ev.challengeId })
 }
 
 function applyStageEffect(

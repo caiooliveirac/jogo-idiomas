@@ -1,0 +1,24 @@
+  500 ja.can.falar-de-gostos                       ouve e diz irodori-a1 · Lesson 5 · Can-do 1
+  501 ja.can.gostos-comida-japonesa                ouve e diz irodori-a1 · Lesson 5 · Can-do 2
+  502 ja.can.aceitar-bebida                        ouve e diz irodori-a1 · Lesson 5 · Can-do 3
+  503 ja.can.falar-do-cafe-da-manha                ouve e diz irodori-a1 · Lesson 5 · Can-do 4
+  504 ja.can.postar-foto-de-comida                 sem forma  irodori-a1 · Lesson 5 · Can-do 5
+  550 ja.gram.ga-suki                              ouve e diz irodori-a1 · Lesson 5 · gramática 1
+  551 ja.gram.wa-chotto                            ouve e diz irodori-a1 · Lesson 5 · gramática 2
+  552 ja.gram.masu                                 ouve e diz irodori-a1 · Lesson 5 · gramática 3
+  553 ja.gram.wo-objeto                            ouve e diz irodori-a1 · Lesson 5 · gramática 4
+  554 ja.gram.masen                                ouve e diz irodori-a1 · Lesson 5 · gramática 5
+  555 ja.gram.frequencia-basica                    ouve e diz irodori-a1 · Lesson 5 · gramática 6
+  590 ja.esc.kanji-a1-l05                          ouve e diz irodori-a1 · Lesson 5 · escrita
+  700 ja.can.entender-tour-pela-casa               sem forma  irodori-a1 · Lesson 7 · Can-do 1
+  701 ja.can.perguntar-o-que-a-casa-tem            ouve e diz irodori-a1 · Lesson 7 · Can-do 2
+  702 ja.can.descrever-casa                        ouve e diz irodori-a1 · Lesson 7 · Can-do 3
+  703 ja.can.falar-tipo-de-moradia                 ouve e diz irodori-a1 · Lesson 7 · Can-do 4
+  704 ja.can.ler-botoes-de-aparelhos               sem forma  irodori-a1 · Lesson 7 · Can-do 5
+  750 ja.gram.koko-wa                              ouve e diz irodori-a1 · Lesson 7 · gramática 1
+  751 ja.gram.ni-ga-arimasu                        ouve e diz irodori-a1 · Lesson 7 · gramática 2
+  752 ja.gram.arimasen                             ouve e diz irodori-a1 · Lesson 7 · gramática 3
+  753 ja.gram.adjetivos-na-i                       ouve e diz irodori-a1 · Lesson 7 · gramática 4
+  754 ja.gram.adjetivos-negativo                   ouve e diz irodori-a1 · Lesson 7 · gramática 5
+  790 ja.esc.kanji-a1-l07                          ouve e diz irodori-a1 · Lesson 7 · escrita
+ 5002 ja.hab.digitar-em-kana                       sem forma  irodori-a1 · Lesson 5 · Can-do 5

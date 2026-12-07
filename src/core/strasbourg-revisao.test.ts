@@ -22,12 +22,19 @@ import { captureMemory, loadSavedMemory, resetCityVisit, serializeSavedMemory } 
 const now = new Date(2026, 11, 7, 9).getTime()
 const base = JSON.parse(readFileSync('scripts/dados/regua-base.json', 'utf8')) as Base
 const freq = lerFreq(readFileSync('scripts/dados/freq-fr.txt', 'utf8'))
-const newWords = strasbourg.lexicon.filter(w => !base.palavrasAntigas!.strasbourg.includes(w.de))
+// As 23 palavras-alvo da missão #202 (lista explícita: a main também soma palavras próprias, como la flèche e la baguette).
+const ALVOS_202 = [
+  'le pain', 'le matin', 'l’heure', 'le prix', 'le temps', 'le soleil', 'la pluie', 'le pont',
+  'la page', 'le cadeau', 'l’imprimerie', 'le client', 'le bois', 'l’outil', 'l’équipe', 'la route',
+  'la tarte flambée', 'le jus de pomme', 'le dîner', 'l’horloge', 'l’apôtre', 'le tram', 'le four',
+]
+const newWords = ALVOS_202.map(de => strasbourg.lexicon.find(w => w.de === de)!).filter(Boolean)
 const fresh = () => newGame(strasbourg, strasbourgMapa, 'A1', { now }, rpg)
 
 describe.each(LEVELS)('vocabulário auditado por nível (%s)', level => {
   it('23 alvos novos, todos com 3 falas e rev positiva que realmente contém o alvo', () => {
     expect(newWords).toHaveLength(23)
+    for (const w of newWords) expect(base.palavrasAntigas!.strasbourg, w.de).not.toContain(w.de)
     const m = mapa(strasbourg, level, freq)
     const lines = Object.values(strasbourg.dialog[level]).flatMap(n => n.lines)
     for (const word of newWords) {
@@ -238,7 +245,7 @@ describe('convivência da praça com caminhadas guiadas (#242)', () => {
   const fixturePts = [{ x: 2, z: 2 }, { x: 6, z: -2 }, { x: -6, z: 2 }, { x: 0, z: 6 }].map(walkable)
 
   it('Lucie, Bastien e a placa ficam a mais de TALK_RADIUS + 1 dos pontos e fora das rotas', () => {
-    expect(fixturePts).toEqual([{ x: 2, z: 2 }, { x: 7, z: -1 }, { x: -6, z: 2 }, { x: 0, z: 6 }])
+    expect(fixturePts).toEqual([{ x: 2, z: 2 }, { x: 3, z: -2 }, { x: -6, z: 4 }, { x: 0, z: 6 }])
     const orderPts = ORDERS.flatMap(o => [o.cluePoint, o.counterPoint, o.returnPoint]).filter(p => p?.cityId === 'strasbourg').map(p => orderPointPosition(p!, strasbourg, strasbourgMapa))
     for (const { id, at } of praca) {
       expect(isBlocked(strasbourgMapa, at), id).toBe(false)

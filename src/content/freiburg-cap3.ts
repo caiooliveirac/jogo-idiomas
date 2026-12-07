@@ -9,7 +9,8 @@ const vogt = stempel('Herr Vogt', 'Dedicatória do Opa Vogt, marceneiro que fez 
 const lenz = stempel('Dr. Lenz', 'Carimbo do Stadtarchiv: a forma de pão de 1317 tinha um autor.')
 const brief = stempel('Joris', 'Carta do Joris para o Henri, mestre em Estrasburgo: a próxima parada da sua estrada.')
 
-/** Novidade do dia na boca da Frau Hug (uma por dia da semana, sem texto novo para escrever). */
+/** Novidade do dia na boca da Frau Hug (uma por dia da semana + variações rotativas por semana/período). */
+const por = (nivel: Level, a1: string, a2: string, b1: string) => (nivel === 'A1' ? a1 : nivel === 'A2' ? a2 : b1)
 const novidade = (nivel: Level) => [
   { who: 'hug', if: 'dia:seg', de: nivel === 'A1' ? 'Heute hat Frau Yilmaz frische Äpfel.' : 'Heute hat Frau Yilmaz ganz frische Äpfel.', pt: 'Hoje a Frau Yilmaz tem maçãs fresquinhas.' },
   { who: 'hug', if: 'dia:ter', de: nivel === 'A1' ? 'Herr Meier hat neuen Käse.' : 'Herr Meier hat einen neuen Käse aus den Bergen.', pt: 'O Herr Meier tem um queijo novo da montanha.' },
@@ -18,9 +19,29 @@ const novidade = (nivel: Level) => [
   { who: 'hug', if: 'dia:sex', de: nivel === 'A1' ? 'Morgen ist das Rennen!' : 'Morgen ist das Rennen am Bächle. Die Kinder freuen sich schon.', pt: 'Amanhã é a corrida no Bächle. As crianças já estão animadas.' },
   { who: 'hug', if: 'dia:sab', de: nivel === 'A1' ? 'Heute ist das Rennen!' : 'Heute ist das Rennen! Gehen Sie zum Bächle, schnell!', pt: 'Hoje é a corrida! Vá ao Bächle, rápido!' },
   { who: 'hug', if: 'dia:dom', de: nivel === 'A1' ? 'Sonntag. Heute ist alles ruhig.' : 'Heute ist Sonntag, da ist kein Markt. Ganz ruhig hier.', pt: 'Hoje é domingo, não tem feira. Bem calmo aqui.' },
+  // Variações rotativas por semana/período (reencontro de vocabulário na voz da Frau Hug; nada dispara em seg/manhã/par com Tüte ou Brot).
+  { who: 'hug', if: ['dia:seg', 'semana:impar', 'periodo:manha'], de: por(nivel, 'Am Montag mache ich früh auf!', 'Am Montag muss ich die Bäckerei schon um sechs aufmachen.', 'Am Montag früh mache ich die Bäckerei immer sehr früh auf, für die ersten Gäste.'), pt: 'Às segundas abro a padaria bem cedo!' },
+  { who: 'hug', if: ['dia:seg', 'periodo:tarde'], de: por(nivel, 'Später trinke ich Tee mit Kuchen im Café.', 'Später hole ich mir gern Tee und Kuchen bei Selin im Café.', 'Am Montag am Nachmittag mache ich eine Pause mit gutem Tee und Kuchen aus dem Café.'), pt: 'À tarde gosto de tomar chá com bolo do café.' },
+  { who: 'hug', if: ['dia:ter', 'semana:par'], de: por(nivel, 'Auf dem Markt gibt es heute Birnen!', 'Schauen Sie mal auf dem Markt vorbei: heute gibt es frische Birnen.', 'Auf dem Markt hat Frau Yilmaz heute Birnen, die schon von weitem gut riechen.'), pt: 'Na feira hoje tem peras!' },
+  { who: 'hug', if: ['dia:ter', 'semana:impar'], de: por(nivel, 'Frau Yilmaz hat guten Saft aus Äpfeln!', 'Frau Yilmaz hat heute frischen Saft aus eigenen Äpfeln dabei.', 'Heute Morgen hat Frau Yilmaz sogar eine Flasche frischen Saft aus ihren Äpfeln mitgebracht.'), pt: 'A Frau Yilmaz trouxe suco fresco das maçãs dela!' },
+  { who: 'hug', if: ['dia:qua', 'semana:par'], de: por(nivel, 'Opa Vogt hilft Mia beim Bauen.', 'Opa Vogt und Mia bauen heute wieder an ihrem kleinen Holzboot.', 'Opa Vogt hilft den Kindern am Mittwoch gern beim Bauen kleiner Boote.'), pt: nivel === 'B1' ? 'O vovô Vogt gosta de ajudar as crianças a construir barquinhos às quartas.' : 'O vovô Vogt ajuda a Mia a construir o barquinho.' },
+  ...(nivel === 'A1'
+    ? [{ who: 'hug', if: ['dia:qua', 'semana:impar'] as const, de: 'Der Zimmermann arbeitet gern in der Werkstatt.', pt: 'O carpinteiro gosta de trabalhar na oficina.' }]
+    : [{ who: 'hug', if: ['dia:qua', 'semana:impar'] as const, ...(nivel === 'A2' ? { de: 'Früher musste Nico Brezeln liefern, heute hat er Kaffee.', pt: 'Antes o Nico tinha que entregar pretzels, hoje ele tem café.' } : { de: 'Heute muss niemand mehr meine Ware liefern, alle kommen gern selbst vorbei.', pt: 'Hoje ninguém precisa entregar, todo mundo gosta de passar aqui.' }) }]),
+  { who: 'hug', if: ['dia:qui', 'semana:par'], de: por(nivel, 'In der Weinstube war die Antwort: ein Kamm!', 'In der Weinstube lachen alle noch über das Rätsel mit dem Kamm.', 'In der Weinstube erzählen sich die Gäste immer noch lachend die Geschichte vom Kamm.'), pt: 'Na Weinstube todos ainda riem da história do pente.' },
+  { who: 'hug', if: ['dia:qui', 'semana:impar'], de: por(nivel, 'Heute geht meine Uhr etwas langsamer.', 'Heute Morgen läuft die alte Uhr über der Tür irgendwie langsamer.', 'Manchmal denke ich, am Donnerstag geht meine alte Uhr an der Wand etwas langsamer.'), pt: 'Hoje meu relógio antigo parece andar um pouco mais devagar.' },
+  { who: 'hug', if: ['dia:sex', 'semana:par'], de: por(nivel, 'Der Doktor mag die roten Äpfel sehr.', 'Doktor Lenz war schon da und findet die roten Äpfel am Markt toll.', 'Herr Doktor Lenz war eben schon hier und hat die roten Äpfel vom Markt gern gekauft.'), pt: 'O doutor Lenz já passou e gostou das maçãs vermelhas da feira.' },
+  { who: 'hug', if: ['dia:sex', 'semana:impar'], de: por(nivel, 'Selin braucht heute viel Milch.', 'Selin braucht am Freitag besonders viel Milch für ihr kleines Café.', 'Am Freitag trägt Selin immer zwei extra Flaschen Milch in ihr kleines Café.'), pt: 'Às sextas a Selin precisa de bastante leite no café dela.' },
+  { who: 'hug', if: ['dia:sab', 'semana:par'], de: por(nivel, 'Am Samstag arbeiten alle früh am Markt!', 'Am Samstag arbeiten die Leute auf dem Markt schon vor sieben.', 'Am Samstag stehen alle hier am Platz schon vor sieben an ihren Ständen und arbeiten.'), pt: 'Aos sábados todo mundo trabalha cedo aqui na praça!' },
+  ...(nivel === 'B1'
+    ? [{ who: 'hug', if: ['dia:sab', 'semana:impar'] as const, de: 'Am Samstag backe ich immer eine extra Runde Laugenstangen für den Markt.', pt: 'No sábado eu sempre asso uma fornada extra de Laugenstangen para a feira.' }]
+    : [{ who: 'hug', if: ['dia:sab', 'semana:impar'] as const, de: nivel === 'A1' ? 'Vor dem Markt putzen alle den Boden.' : 'Am Samstag früh putzen alle Leute erst einmal vor ihrem Stand.', pt: 'No sábado cedo todo mundo limpa diante da banca.' }]),
+  { who: 'hug', if: ['dia:dom', 'semana:par'], de: por(nivel, 'Sonntag: Platz frei, abends Weinstube!', 'Am Sonntag ist der ganze Platz leer, nur die Weinstube öffnet später.', 'Am Sonntag gehört der große Platz den Besuchern, und abends öffnet die Weinstube.'), pt: 'No domingo a praça fica livre, e à noite abre a Weinstube.' },
+  { who: 'hug', if: ['dia:dom', 'semana:impar'], de: por(nivel, 'Im Winter schneit es sogar hier!', 'Im Winter schneit es manchmal sogar hier auf dem Platz.', 'Im kalten Winter schneit es manchmal sogar bis hier auf den Münsterplatz herunter.'), pt: 'No inverno frio às vezes neva até aqui na praça.' },
 ]
 
 const ritual = (nivel: Level): Dialog[string] => ({
+  curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.falar-da-rotina-diaria', 'de.can.puxar-conversa-curta', 'de.gram.moegen-e-moechten'],
   lines: [
     { who: 'hug', de: 'Guten Morgen!', pt: 'Bom dia!', if: 'periodo:manha' },
     { who: 'hug', de: 'Guten Tag!', pt: 'Boa tarde!', if: 'periodo:tarde' },
@@ -70,6 +91,7 @@ const ritual = (nivel: Level): Dialog[string] => ({
 // respostas na tela têm lacuna. Digitar ou falar a frase inteira é o que conta para o elo, também no A1
 // (`semGlosa`); tocar na resposta com lacuna ou dizer que esqueceu fecha a compra do mesmo jeito, sem contar.
 const semAjuda = (nivel: Level): Dialog[string] => ({
+  curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.can.falar-de-aprendizagem-e-duvidas'],
   semGlosa: true,
   lines: [
     { who: 'hug', de: nivel === 'A1' ? 'Gut, ohne Hilfe!' : 'Sehr gut, heute ohne Hilfe!', pt: 'Muito bem, hoje sem ajuda!' },
@@ -89,6 +111,7 @@ const semAjuda = (nivel: Level): Dialog[string] => ({
 
 const A1: Dialog = {
   hug_lena: {
+    curriculo: ['de.can.marcar-compromisso-e-desculpar-se', 'de.gram.praeteritum-haben-e-sein'],
     lines: [{ who: 'hug', de: 'Hallo! Suchen Sie Lena? Sie ist nicht da.', pt: 'Olá! Procura a Lena? Ela não está.' }],
     choices: [
       { de: 'Lena hat ein Brot?', pt: 'A Lena tem um pão?', ok: false, reply: [{ who: 'hug', de: 'Brot? Nein. Was ist mit Lena?', pt: 'Pão? Não. O que houve com a Lena?' }] },
@@ -101,6 +124,7 @@ const A1: Dialog = {
     ],
   },
   hug_c2: {
+    curriculo: ['de.can.contar-o-que-fez-no-passado', 'de.gram.perfekt-regulares-e-ieren', 'de.can.entender-e-dizer-horas', 'de.gram.acusativo-basico'],
     lines: [
       { who: 'hug', de: 'Herr Hoffmann hat alles erzählt.', pt: 'O Herr Hoffmann contou tudo.' },
       { who: 'hug', de: 'Meine Brezeln sind richtig! Danke!', pt: 'Meus pretzels estão certos! Obrigada!' },
@@ -115,6 +139,7 @@ const A1: Dialog = {
   hug_dia: ritual('A1'),
   hug_ohne: semAjuda('A1'),
   vogt_oi: {
+    curriculo: ['de.can.apresentar-se', 'de.can.falar-da-familia', 'de.can.falar-de-preferencias-alimentares', 'de.can.perguntar-sobre-trabalho-e-estudos'],
     lines: [
       { who: 'vogt', de: 'Guten Abend. Ich bin Herr Vogt.', pt: 'Boa noite. Sou o Herr Vogt.' },
       { who: 'vogt', de: 'Lena ist meine Enkelin.', pt: 'A Lena é minha neta.' },
@@ -134,6 +159,7 @@ const A1: Dialog = {
     ],
   },
   lenz_c2: {
+    curriculo: ['de.can.contar-o-que-fez-no-passado', 'de.gram.praeteritum-haben-e-sein'],
     lines: [
       { who: 'lenz', de: 'Ich war im Archiv. Ich habe etwas gefunden!', pt: 'Fui ao arquivo. Achei uma coisa!' },
       { who: 'lenz', de: 'Eine alte Form für Brot. Mit 1317!', pt: 'Uma forma antiga de pão. Com 1317!' },
@@ -150,6 +176,7 @@ const A1: Dialog = {
     ],
   },
   mia_c3: {
+    curriculo: ['de.can.falar-da-familia', 'de.gram.acusativo-basico'],
     lines: [
       { who: 'mia', de: 'Du bist da! Gleich beginnt das Rennen!', pt: 'Você veio! A corrida já vai começar!' },
       { who: 'mia', de: 'Opa Vogt hat mir einen Trick gezeigt!', pt: 'O vovô Vogt me ensinou um truque!', if: 'vogt:hilft' },
@@ -167,6 +194,7 @@ const A1: Dialog = {
     ],
   },
   joris_c3: {
+    curriculo: ['de.can.falar-de-viagem-e-destinos', 'de.can.despedir-se', 'de.can.contar-um-evento'],
     lines: [
       { who: 'joris', de: 'Das Rennen war toll! Jetzt gehe ich weiter.', pt: 'A corrida foi ótima! Agora sigo viagem.' },
       { who: 'joris', de: 'Ich gehe nach Straßburg.', pt: 'Vou para Estrasburgo.' },
@@ -183,6 +211,7 @@ const A1: Dialog = {
 
 const A2: Dialog = {
   hug_lena: {
+    curriculo: ['de.can.pedir-favor-e-resolver-mal-entendido', 'de.gram.verbos-reflexivos'],
     lines: [{ who: 'hug', de: 'Hallo! Suchen Sie Lena? Sie ist heute an der Uni.', pt: 'Olá! Procura a Lena? Hoje ela está na universidade.' }],
     choices: [
       { de: 'Hat Lena ein Brot gekauft?', pt: 'A Lena comprou um pão?', ok: false, reply: [{ who: 'hug', de: 'Ein Brot? Nein. Was ist denn mit Lena?', pt: 'Um pão? Não. O que houve com a Lena?' }] },
@@ -228,6 +257,7 @@ const A2: Dialog = {
     ],
   },
   lenz_c2: {
+    curriculo: ['de.can.falar-de-cultura-e-historia', 'de.can.fazer-pedido-cortes'],
     lines: [
       { who: 'lenz', de: 'Ich war im Archiv und habe etwas gefunden!', pt: 'Fui ao arquivo e achei uma coisa!' },
       { who: 'lenz', de: 'Eine alte Form für Brot, mit der Zahl 1317.', pt: 'Uma forma antiga de pão, com o número 1317.' },
@@ -243,6 +273,7 @@ const A2: Dialog = {
     ],
   },
   mia_c3: {
+    curriculo: ['de.can.falar-de-esporte-e-competicoes', 'de.gram.verbos-dativo-e-acusativo'],
     lines: [
       { who: 'mia', de: 'Du bist wirklich gekommen! Gleich beginnt das Rennen!', pt: 'Você veio mesmo! A corrida já vai começar!' },
       { who: 'mia', de: 'Opa Vogt hat mir einen Trick für die Kurve gezeigt!', pt: 'O vovô Vogt me mostrou um truque para a curva!', if: 'vogt:hilft' },
@@ -259,6 +290,7 @@ const A2: Dialog = {
     ],
   },
   joris_c3: {
+    curriculo: ['de.gram.was-fuer-ein'],
     lines: [
       { who: 'joris', de: 'Das Rennen war toll! Aber jetzt muss ich weiter.', pt: 'A corrida foi ótima! Mas agora tenho que seguir.' },
       { who: 'joris', de: 'Ich gehe nach Straßburg. Die Walz geht weiter.', pt: 'Vou para Estrasburgo. A Walz continua.' },

@@ -8,6 +8,7 @@ import { clipId } from './clip.ts'
 import type { OrderDef } from './encomendas.ts'
 import { validateInteriorDef } from './interiores.ts'
 import { isBlocked, type MapData } from './map.ts'
+import { validarRuas } from './ruas.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
 import { LEVELS, type Choice, type CityContent, type Dialog, type Effect, type FlagCond, type Level, type Line, type Vec } from './types.ts'
@@ -135,7 +136,7 @@ export function validateContentPurity(fileName: string, source: string): Validat
   for (const match of stripped.matchAll(modules)) {
     const [, typeOnly, clause, , target] = match
     const local = /^\.\/(?!\.\.)[\w/-]+\.(?:ts|json)$/.test(target) && !target.includes('/../')
-    const core = /^(?:\.\.\/){1,2}core\/[\w-]+\.ts$/.test(target)
+    const core = /^(?:\.\.\/){1,2}core\/(?:[\w-]+\/)?[\w-]+\.ts$/.test(target)
     const schema = (target === '../core/pedagogia.ts' || target === '../../core/pedagogia.ts') &&
       /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
     if (!local && !(core && (typeOnly || schema))) {
@@ -499,6 +500,11 @@ function validateCity(
         message: `regex inválida no lexicon para "${w.de}": /${w.re}/ (${err instanceof Error ? err.message : String(err)})`,
       })
     }
+  }
+
+  // Ruas nomeadas (MapData.ruas): nome único, dentro do mapa, caminháveis e sem atravessar prédio/árvore/canal
+  if (map.ruas?.length) {
+    for (const p of validarRuas(map)) errors.push({ scope: `${scope}:rua:${p.rua}`, code: p.code, message: p.message })
   }
 
   // Âncoras caminháveis e NPCs alcançáveis
