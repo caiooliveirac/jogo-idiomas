@@ -65,8 +65,8 @@ export const ITENS_BASE: readonly ItemDef[] = Object.freeze([
     },
     {
       id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete',
-      utility: 'Passagem ferroviária entre Freiburg (Hauptbahnhof) e Strasbourg (Gare), sem bloqueio por nível.',
-      routes: ['Compra na estação Hauptbahnhof em Freiburg', 'Compra na estação Gare em Strasbourg'],
+      utility: 'Registro da viagem ferroviária entre todas as cidades (Freiburg, Strasbourg, Kyoto, Cairo e Xi’an): gratuita, instantânea no tempo do jogo e sem bloqueio por nível.',
+      routes: ['Embarque gratuito na estação de qualquer cidade', 'Escolha de qualquer destino na estação, sem saldo nem passagem'],
     },
     {
       id: 'carta-weber', name: 'Empfehlungsschreiben von Weber', pt: 'carta de recomendação do Herr Weber', kind: 'bilhete',

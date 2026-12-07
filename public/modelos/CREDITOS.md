@@ -177,3 +177,9 @@ Tripo Studio (conta do Caio), multivista HD v3.5 ou imagem única HD v3.1, textu
 | interior/paomo_mesa.glb | Tripo a partir de conceito próprio (motor visual, refs Commons em arte/cidades/xian), imagem única HD v3.1 | 01a24ee6-d62d-743e-8611-1c1e710cbccb → 01a24ee8-2f4b-77b7-832d-f3e1319d7734 | 18562543bb3858ddd8a7b07d42112b016cb584941c8005ce56ebb0656aad16db |
 | interior/paomo_banco.glb | Tripo a partir de conceito próprio (motor visual, refs Commons em arte/cidades/xian), imagem única HD v3.1 | 01a24ee6-d9c4-74e4-aab1-03f565496d17 → 01a24ee7-c427-7092-bae2-973837a30ab4 | 750f83450e4a283219b8f33a714ade638a9e683a4d483a18cb06a31565726187 |
 | interior/paomo_caldeirao.glb | Tripo a partir de conceito próprio (motor visual, refs Commons em arte/cidades/xian), imagem única HD v3.1 | 01a24ee6-dfc9-787f-bed9-f82d12b387fc → 01a24ee8-b21b-71ff-8041-eee356ad927b | 32465903bdd24994aaae9f4436ddb13c5d31938a19c21ddc0133be3c2ad806c6 |
+
+## Estações de trem (#595 / #598)
+
+Nenhum `<cidade>-estacao.glb` ainda: a execução de 07/12/2026 não tinha o cliente Tripo nem credencial (0 créditos
+consumidos, 0 gerações). As cinco estações usam o kit diorama de `src/render/estacao.ts`. Ao gerar, registrar aqui
+uma linha por estação (task/model ID, créditos, sha256) — `src/render/estacoes.test.ts` confere.

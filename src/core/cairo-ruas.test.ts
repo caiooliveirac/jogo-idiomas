@@ -10,6 +10,7 @@ import { QUESTS } from '../content/desafios.ts'
 import { rpg } from '../content/rpg.ts'
 import { cameraSolids, furnishings } from './ambiente.ts'
 import { buildingSolids } from './entrada.ts'
+import { stationCameraSolids } from './estacoes.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import type { Vec } from './types.ts'
 import { medir } from './metas.ts'
@@ -96,11 +97,16 @@ describe("Cairo · شارع المعز · Shari' al-Muizz (ruas 0 → 1, #575)",
       expect(distanciaFaixa(g, p) - (p.r ?? 0.6), `${p.x},${p.z}`).toBeGreaterThanOrEqual(FOLGA)
     expect(distanciaFaixa(g, ahwaSayyidInterior.portal.at)).toBeCloseTo(3.6, 9)
     expect(distanciaFaixa(g, ahwaSayyidInterior.portal.returnAt)).toBeCloseTo(1.8, 9)
-    // estação محطة مصر: volume da câmera (2,2 × 1,6 m) centrado em z 28; a rua começa 1,2 m ao sul da face
-    const estacao = cameraSolids(m).find(s => s.z === m.stations![0].at.z && s.w === 2.2)!
-    expect(estacao).toBeTruthy()
-    expect(faixaTocaRetangulo(g, infla(estacao, FOLGA))).toBe(false)
-    expect(distanciaFaixa(g, { x: 0, z: estacao.z - estacao.d / 2 })).toBeCloseTo(1.2, 9)
+    // estação محطة مصر: pavilhão cultural (#598, 7,4 × 4,4 m em x −5,1, z 29,6) no cameraSolids; a face norte (z 27,4) fica 1,4 m ao sul da rua (z 26)
+    const volumesEstacao = stationCameraSolids(m)
+    expect(volumesEstacao.length).toBeGreaterThan(0)
+    const cam = cameraSolids(m)
+    for (const v of volumesEstacao) {
+      expect(cam).toContainEqual(v)
+      expect(faixaTocaRetangulo(g, infla(v, FOLGA))).toBe(false)
+    }
+    const estacao = volumesEstacao[0]
+    expect(distanciaFaixa(g, { x: estacao.x + estacao.w / 2, z: estacao.z - estacao.d / 2 })).toBeCloseTo(1.4, 9)
     expect(rua.de.z).toBeLessThan(m.stations![0].at.z) // sai ao norte da estação
     expect(distanciaFaixa(g, m.anchors.start)).toBeLessThanOrEqual(1e-9) // engloba o ponto de partida
   })

@@ -133,6 +133,20 @@ describe('rotina viva dos moradores na cena (#593)', () => {
     for (const n of freiburg.npcs.filter(x => !x.ronda && !x.work)) expect(a.pos[n.id]).toEqual(n.at)
   })
 
+  it('prepararPrimeiroQuadro sincroniza os moradores com npcRotina já antes de revelar a cena (sem salto no 1º draw)', async () => {
+    const { g, view } = montar(47)
+    await view.prepararPrimeiroQuadro(g)
+    sincronizado(g, view)
+    const antes = Object.fromEntries(view.moradores().map(m => [m.id, { ...m.pos }])) as Record<string, Vec>
+    view.draw(g, 1 / 30)
+    sincronizado(g, view)
+    // como g.state.t não avançou, nenhum morador salta entre o 1º quadro preparado e o 1º draw
+    for (const m of view.moradores()) {
+      expect(d(m.pos, antes[m.id]), m.id).toBeLessThan(1e-6)
+    }
+    view.dispose()
+  })
+
   it('sem mover o jogador: um morador para, troca de gesto, caminha e para noutro ponto; o boneco sem .glb também anda e vira', async () => {
     const { g, view } = montar(5)
     // jogador parado no meio da praça, perto o bastante para o recorte mobile não cortar ninguém da observação
