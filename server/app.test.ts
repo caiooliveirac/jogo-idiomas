@@ -161,3 +161,57 @@ describe('Freiburg (alemão) pela API', () => {
     expect(ids).toEqual(expect.arrayContaining(['de.lex.Apfel', 'de.lex.Stammtisch', 'de.lex.Archiv']))
   })
 })
+
+describe("Xi'an (mandarim) pela API (#461)", () => {
+  const xa = (id: string, entrada: string, npc = 'xiaoyun') => ({ turno: id, cidade: 'xian', npc, entrada, nivel: 'A1', hora: 9, tJogo: 1, dinheiro: 500 })
+  it('abertura e turno local com os 3 novos moradores, em mandarim, sem erro 500', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const esperado: Record<string, RegExp> = { xiaoyun: /早上好|你好/, laobai: /肉夹馍/, yangayi: /皮影/ }
+    for (const [npc, re] of Object.entries(esperado)) {
+      const a = await ap('POST', '/conversa/turno', xa(`t-xa-${npc}-0`, '', npc))
+      expect(a.status, npc).toBe(200)
+      expect(a.corpo.resultado.metricas.origem).toBe('local')
+      expect(a.corpo.resultado.resposta.fala[0].orig, npc).toMatch(re)
+      const b = await ap('POST', '/conversa/turno', xa(`t-xa-${npc}-1`, 'xiexie', npc))
+      expect(b.status, npc).toBe(200)
+      expect(b.corpo.resultado.resposta.sentido, npc).toBe('agradeceu')
+    }
+  })
+  it('objeto perguntado é ensinado (hanzi e pinyin) e os 3 novos não vendem', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const a = await ap('POST', '/conversa/turno', xa('t-xa-obj-1', '凉皮是什么？', 'laobai'))
+    expect(a.status).toBe(200)
+    expect(a.corpo.resultado.resposta.fala[0].orig).toBe('这是凉皮。')
+    expect(a.corpo.resultado.venda).toBeNull()
+    const b = await ap('POST', '/conversa/turno', xa('t-xa-obj-2', 'piying shi shenme?', 'yangayi'))
+    expect(b.corpo.resultado.resposta.fala[0].orig).toBe('这是皮影。')
+    expect(b.corpo.resultado.venda).toBeNull()
+    for (const npc of ['xiaoyun', 'laobai', 'yangayi']) {
+      const c = await ap('POST', '/conversa/turno', xa(`t-xa-nv-${npc}`, '我要这个', npc))
+      expect(c.status, npc).toBe(200)
+      expect(c.corpo.resultado.venda, npc).toBeNull()
+    }
+  })
+  it('só o Lǎo Mǎ vende paomo (300) pela API', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const a = await ap('POST', '/conversa/turno', xa('t-xa-lm-1', '我要这个', 'laoma'))
+    expect(a.status).toBe(200)
+    expect(a.corpo.resultado.venda).toBeNull() // sem forma de pedir-comida na entrada: o motor não confirma
+    const b = await ap('POST', '/conversa/turno', xa('t-xa-lm-2', '服务员，我要这个', 'laoma'))
+    expect(b.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
+  })
+  it('GET /conta/caderno?lang=zh devolve 200 com evidências zh.*', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    await ap('POST', '/conversa/turno', xa('t-xa-cad-1', '肉夹馍多少钱？', 'laobai'))
+    await ap('POST', '/conversa/turno', xa('t-xa-cad-2', '鼓楼在哪儿？', 'xiaoyun'))
+    const c = await ap('GET', '/conta/caderno?lang=zh')
+    expect(c.status).toBe(200)
+    const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
+    expect(ids.every((id: string) => id.startsWith('zh.'))).toBe(true)
+    expect(ids).toEqual(expect.arrayContaining(['zh.lex.肉夹馍', 'zh.can.perguntar-preco', 'zh.lex.鼓楼']))
+  })
+})
