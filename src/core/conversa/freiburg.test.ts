@@ -10,7 +10,7 @@ import { freiburg } from '../../content/freiburg.ts'
 import { freiburgMapa } from '../../content/freiburg-mapa.ts'
 import { rpg } from '../../content/rpg.ts'
 import { world } from '../../content/world.ts'
-import { newGame, capituloAtual } from '../game.ts'
+import { newGame, capituloAtual, npcPos } from '../game.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { contemPalavras, fracaoNativa, normalizar, parecePortuguesBr } from './escrita.ts'
 import { conferirAcertos, correcoesValidas, registrarErros } from './erros.ts'
@@ -347,7 +347,9 @@ describe('Freiburg: gatilho não engole a história', () => {
   it('com capítulo pendente (Nico no começo da história), a conversa livre não abre; sem capítulo, abre', () => {
     const g = novo()
     const nico = freiburg.npcs.find(n => n.id === 'nico')!
-    g.state.player = { x: nico.at.x + 1, z: nico.at.z }
+    // Nico faz ronda de bicicleta: chega-se a ele onde a rotina viva (núcleo) diz que está
+    const p = npcPos(g, 'nico')
+    g.state.player = { x: p.x + 1, z: p.z }
     expect(capituloAtual(g.state, nico)?.node).toBe('nico_oi')
     expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
     g.state.flags.push('nico:c1') // 1º capítulo feito; o próximo espera 'nico:weg'
@@ -361,7 +363,8 @@ describe('Freiburg: gatilho não engole a história', () => {
       const g = novo()
       const n = freiburg.npcs.find(x => x.id === id)!
       expect(n.if, id).toBeUndefined()
-      g.state.player = { x: n.at.x + 1, z: n.at.z }
+      const p = npcPos(g, id)
+      g.state.player = { x: p.x + 1, z: p.z }
       expect(capituloAtual(g.state, n)?.node, id).toBe(`${id}_oi`)
       expect(moradorParaConversaLivre(g, temFicha), id).toBeNull()
       g.state.flags.push(`${id}:c1`)
