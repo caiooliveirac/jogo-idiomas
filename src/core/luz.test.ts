@@ -65,6 +65,29 @@ describe('luz com perfil da cidade (MapData.ambiente.luz)', () => {
       expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
     }
   })
+  it('com um segundo perfil distinto também passa sem salto minuto a minuto', () => {
+    for (let m = 0; m < 24 * 60; m++) {
+      const a = luzDaHora(m / 60, OUTRA), b = luzDaHora((m + 1) / 60, OUTRA)
+      expect(Math.abs(a.intensidadeSol - b.intensidadeSol)).toBeLessThan(0.05)
+      expect(Math.abs(a.densidadeNevoa - b.densidadeNevoa)).toBeLessThan(0.001)
+      expect(Math.abs(a.exposicao - b.exposicao)).toBeLessThan(0.02)
+      expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
+    }
+  })
+  it('perfil forte (peso 1, escalas e deslocamentos grandes) continua suave e não mexe na noite', () => {
+    // blindagem do contrato para as próximas cidades: ajustes maiores não podem introduzir salto
+    const FORTE: AmbienteLuz = { peso: 1, elevacao: 8, azimute: 20, corSol: '#ffdf9f', intensidadeSol: 1.4, ceuHemi: '#dceaf5', chaoHemi: '#a08060', intensidadeHemi: 1.2, corNevoa: '#f0e0c0', densidadeNevoa: 0.6, exposicao: 1.1 }
+    for (let m = 0; m < 24 * 60; m++) {
+      const a = luzDaHora(m / 60, FORTE), b = luzDaHora((m + 1) / 60, FORTE)
+      expect(Math.abs(a.intensidadeSol - b.intensidadeSol)).toBeLessThan(0.05)
+      expect(Math.abs(a.densidadeNevoa - b.densidadeNevoa)).toBeLessThan(0.001)
+      expect(Math.abs(a.exposicao - b.exposicao)).toBeLessThan(0.02)
+      expect(Math.abs(a.elevacao - b.elevacao)).toBeLessThan(0.5)
+    }
+    expect(luzDaHora(23, FORTE)).toEqual(luzDaHora(23))
+    expect(luzDaHora(0, FORTE)).toEqual(luzDaHora(0))
+    expect(luzDaHora(15, FORTE)).not.toEqual(luzDaHora(15))
+  })
   it('névoa de Freiburg continua discreta de dia', () => {
     for (const h of [10, 13, 15]) {
       const dens = luzDaHora(h, FREIBURG).densidadeNevoa

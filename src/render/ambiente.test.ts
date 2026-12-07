@@ -7,10 +7,11 @@ import * as THREE from 'three'
 import type { Sky } from 'three/examples/jsm/objects/Sky.js'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { luzDaHora, type Luz } from '../core/luz.ts'
 import type { AmbienteMapa } from '../core/map.ts'
 import { montarAmbiente, resolverAmbiente, texturaChao, urlChao } from './ambiente.ts'
 
-const reg = vi.hoisted(() => ({ texturas: [] as string[], ceusIBL: [] as unknown[], ao: [] as { configuration: Record<string, unknown> }[] }))
+const reg = vi.hoisted(() => ({ texturas: [] as string[], ceusIBL: [] as unknown[], ao: [] as { configuration: Record<string, unknown> }[], blooms: [] as { strength: number }[] }))
 vi.mock('three', async importOriginal => {
   const three = await importOriginal<typeof THREE>()
   return {
@@ -26,26 +27,27 @@ vi.mock('three/examples/jsm/postprocessing/EffectComposer.js', () => ({
 }))
 vi.mock('three/examples/jsm/postprocessing/OutputPass.js', () => ({ OutputPass: class {} }))
 vi.mock('three/examples/jsm/postprocessing/SMAAPass.js', () => ({ SMAAPass: class {} }))
-vi.mock('three/examples/jsm/postprocessing/UnrealBloomPass.js', () => ({ UnrealBloomPass: class { strength = 0 } }))
+vi.mock('three/examples/jsm/postprocessing/UnrealBloomPass.js', () => ({ UnrealBloomPass: class { strength = 0; constructor() { reg.blooms.push(this) } } }))
 vi.mock('n8ao', () => ({
   N8AOPass: class { configuration: Record<string, unknown> = {}; constructor() { reg.ao.push(this) } setQualityMode() {} },
 }))
 
 beforeEach(() => {
   vi.stubGlobal('window', { innerWidth: 1280, innerHeight: 720 })
-  reg.texturas.length = 0; reg.ceusIBL.length = 0; reg.ao.length = 0
+  reg.texturas.length = 0; reg.ceusIBL.length = 0; reg.ao.length = 0; reg.blooms.length = 0
 })
 afterEach(() => vi.unstubAllGlobals())
 
 const renderer = () => ({ shadowMap: {}, info: { autoReset: true, render: {}, reset() {} }, capabilities: { getMaxAnisotropy: () => 1 }, getPixelRatio: () => 1, toneMappingExposure: 1 }) as unknown as THREE.WebGLRenderer
 
-/** Monta uma cidade e devolve tudo o que o jogador vê do ambiente. */
-function montar(ambiente?: AmbienteMapa, hora?: number) {
-  reg.texturas.length = 0; reg.ceusIBL.length = 0; reg.ao.length = 0
+/** Monta uma cidade e devolve tudo o que o jogador vê do ambiente. `antesDoTempo` roda antes do primeiro tempo(). */
+function montar(ambiente?: AmbienteMapa, hora?: number, antesDoTempo?: (amb: ReturnType<typeof montarAmbiente>) => void) {
+  reg.texturas.length = 0; reg.ceusIBL.length = 0; reg.ao.length = 0; reg.blooms.length = 0
   vi.stubGlobal('location', { search: hora === undefined ? '' : `?hora=${hora}` }) // lido na montagem
   const r = renderer(), scene = new THREE.Scene(), rua = new THREE.Group()
   const nevoa = new THREE.FogExp2('#e6d6bd', 0.005), fundo = new THREE.Color('#b8d4dc')
   const amb = montarAmbiente(r, scene, rua, new THREE.PerspectiveCamera(), nevoa, fundo, ambiente)
+  antesDoTempo?.(amb)
   const ibl = reg.ceusIBL[0] as Sky
   if (hora !== undefined) amb.tempo(0)
   const sky = rua.getObjectByName('sky') as Sky
@@ -55,8 +57,10 @@ function montar(ambiente?: AmbienteMapa, hora?: number) {
   const ao = reg.ao[0].configuration
   const tex = texturaChao(r, 100, 100, ambiente?.chao)
   return {
+    amb,
     ceu: [u.turbidity.value, u.rayleigh.value, u.mieCoefficient.value, u.mieDirectionalG.value],
     ibl: [ui.turbidity.value, ui.rayleigh.value, ui.mieCoefficient.value, ui.mieDirectionalG.value],
+    solVisivel: u.sunPosition.value.clone(), solIBL: ui.sunPosition.value.clone(), remakesIBL: reg.ceusIBL.length,
     sol: [sun.color.getHexString(), sun.intensity.toFixed(3)],
     hemi: [hemi.color.getHexString(), hemi.groundColor.getHexString(), hemi.intensity.toFixed(3)],
     nevoa: [nevoa.color.getHexString(), nevoa.density.toFixed(5)],
@@ -64,8 +68,23 @@ function montar(ambiente?: AmbienteMapa, hora?: number) {
     exposicao: r.toneMappingExposure.toFixed(3),
     ambiente: scene.environmentIntensity.toFixed(3),
     ao: [(ao.color as THREE.Color).getHexString(), ao.intensity],
+    bloom: reg.blooms[0],
     chao: reg.texturas.at(-1), tex,
   }
+}
+
+/** Dimensões pelo marcador SOF do JPEG (sem decodificar; puro). */
+function dimensoesJpeg(b: Uint8Array) {
+  let i = 2
+  while (i + 9 < b.length) {
+    if (b[i] !== 0xff) { i++; continue }
+    const m = b[i + 1]
+    if (m === 0xff) { i++; continue } // byte de enchimento antes de um marcador
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { altura: (b[i + 5] << 8) | b[i + 6], largura: (b[i + 7] << 8) | b[i + 8] }
+    if (m === 0xd8 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue }
+    i += 2 + ((b[i + 2] << 8) | b[i + 3])
+  }
+  throw new Error('marcador SOF não encontrado')
 }
 
 // uma segunda cidade com ambiente próprio diferente (fictícia: os outros mapas não mudam neste lote)
@@ -116,8 +135,67 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     }
     const padrao = montar(undefined, 23), fr = montar(freiburgMapa.ambiente, 23)
     expect(fr.sol).toEqual(padrao.sol) // lua e lampiões iguais em toda cidade
+    expect(fr.hemi).toEqual(padrao.hemi)
+    expect(fr.exposicao).toEqual(padrao.exposicao)
     expect(fr.nevoa).toEqual(padrao.nevoa)
     expect(fr.fundo).toBe('1a2848'); expect(padrao.fundo).toBe('1d2c4e')
+  })
+
+  it('a montagem inicial é exatamente a luz das 15h, com e sem perfil (nada duplicado fora de luzDaHora)', () => {
+    for (const amb of [undefined, freiburgMapa.ambiente, outra]) {
+      const m = montar(amb), l = luzDaHora(15, amb?.luz)
+      expect(m.sol).toEqual([new THREE.Color(l.corSol).getHexString(), l.intensidadeSol.toFixed(3)])
+      expect(m.hemi).toEqual([new THREE.Color(l.ceuHemi).getHexString(), new THREE.Color(l.chaoHemi).getHexString(), l.intensidadeHemi.toFixed(3)])
+      expect(m.nevoa).toEqual([new THREE.Color(l.corNevoa).getHexString(), l.densidadeNevoa.toFixed(5)])
+      expect(m.exposicao).toBe(l.exposicao.toFixed(3))
+    }
+  })
+
+  it('o reflexo (IBL) é refeito pelo relógio e não diverge do céu visível da cidade', () => {
+    const fr = montar(freiburgMapa.ambiente, 15), ou = montar(outra, 10), pad = montar(undefined, 15)
+    for (const m of [fr, ou, pad]) {
+      expect(m.remakesIBL).toBeGreaterThanOrEqual(2) // montagem + pelo menos uma refeita pelo tempo() (sol andou > 2°)
+      expect(m.ibl).toEqual(m.ceu) // os uniforms da cidade sobrevivem ao relógio
+      // o PMREM só é refeito quando o sol anda > 2°: a direção do IBL nunca fica mais de 2° atrás do Sky visível
+      expect(m.solIBL.angleTo(m.solVisivel)).toBeLessThanOrEqual(THREE.MathUtils.degToRad(2.01))
+    }
+  })
+
+  it('lampiões e brilho noturnos iguais em toda cidade; de dia, apagados', () => {
+    const mFr = new THREE.MeshStandardMaterial(), mPad = new THREE.MeshStandardMaterial(), mDia = new THREE.MeshStandardMaterial()
+    const fr = montar(freiburgMapa.ambiente, 23, amb => amb.registrarLampiao(mFr))
+    const pad = montar(undefined, 23, amb => amb.registrarLampiao(mPad))
+    const dia = montar(freiburgMapa.ambiente, 15, amb => amb.registrarLampiao(mDia))
+    expect(mFr.emissiveIntensity).toBeCloseTo(4.0, 5) // 0.6 + 3.4 × noite(1)
+    expect(mPad.emissiveIntensity).toBeCloseTo(4.0, 5)
+    expect(mDia.emissiveIntensity).toBeCloseTo(0.6, 5)
+    expect(fr.bloom.strength).toBeCloseTo(0.67, 5) // 0.12 + 0.55 × noite(1)
+    expect(pad.bloom.strength).toBeCloseTo(0.67, 5)
+    expect(dia.bloom.strength).toBeCloseTo(0.12, 5)
+  })
+
+  it('horizonte/estrelas (ouvintes de luz) recebem a luz da cidade de dia e a comum à noite', () => {
+    const dia: Luz[] = [], noite: Luz[] = []
+    montar(freiburgMapa.ambiente, 15, amb => amb.aoMudarLuz(l => dia.push(l)))
+    montar(freiburgMapa.ambiente, 23, amb => amb.aoMudarLuz(l => noite.push(l)))
+    expect(dia.at(-1)).toEqual(luzDaHora(15, freiburgMapa.ambiente!.luz))
+    expect(noite.at(-1)).toEqual(luzDaHora(23))
+    expect(noite.at(-1)!.noite).toBe(1) // estrelas e silhuetas do horizonte dependem só disto
+  })
+
+  it('texturaChao preserva SRGB, RepeatWrapping, anisotropy e repeat; sem chao, o fallback intacto', () => {
+    const r = renderer()
+    const t = texturaChao(r, 100, 50, 'chao_freiburg.jpg')
+    expect(t.colorSpace).toBe(THREE.SRGBColorSpace)
+    expect(t.wrapS).toBe(THREE.RepeatWrapping); expect(t.wrapT).toBe(THREE.RepeatWrapping)
+    expect(t.anisotropy).toBe(1) // min(8, capacidade do aparelho)
+    expect(t.repeat.x).toBeCloseTo(100 / 2.4, 5); expect(t.repeat.y).toBeCloseTo(50 / 2.4, 5)
+    const potente = { ...renderer(), capabilities: { getMaxAnisotropy: () => 16 } } as unknown as THREE.WebGLRenderer
+    expect(texturaChao(potente, 10, 10, 'chao_freiburg.jpg').anisotropy).toBe(8) // teto 8 mesmo em GPU forte
+    const f = texturaChao(r, 100, 50)
+    expect(reg.texturas.at(-1)).toMatch(/texturas\/chao_paralelepipedo\.jpg$/)
+    expect(f.colorSpace).toBe(THREE.SRGBColorSpace)
+    expect(f.wrapS).toBe(THREE.RepeatWrapping); expect(f.wrapT).toBe(THREE.RepeatWrapping)
   })
 
   it('resolverAmbiente e urlChao: padrão quando falta, barra inicial normalizada', () => {
@@ -126,6 +204,7 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(urlChao('/chao_freiburg.jpg')).toBe(urlChao('chao_freiburg.jpg'))
     expect(urlChao('texturas/chao_freiburg.jpg')).toBe(urlChao('chao_freiburg.jpg'))
     expect(urlChao()).toMatch(/chao_paralelepipedo\.jpg$/)
+    expect(urlChao('')).toMatch(/chao_paralelepipedo\.jpg$/) // nome vazio também cai no fallback
   })
 
   it('o chão de Freiburg existe, é JPEG e está em CREDITOS.md com CC0 e sha256 real', () => {
@@ -136,6 +215,10 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(statSync(arq).size).toBeLessThan(400 * 1024)
     const bytes = readFileSync(arq)
     expect([...bytes.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff])
+    expect([...bytes.subarray(-2)]).toEqual([0xff, 0xd9]) // JPEG completo (EOI), não truncado
+    const dim = dimensoesJpeg(bytes)
+    expect(dim.largura).toBeGreaterThan(0); expect(dim.altura).toBeGreaterThan(0)
+    expect(dim.largura).toBeLessThanOrEqual(1024); expect(dim.altura).toBeLessThanOrEqual(1024) // leve para mobile
     const sha = createHash('sha256').update(bytes).digest('hex')
     const creditos = readFileSync(new URL('../../public/texturas/CREDITOS.md', import.meta.url), 'utf8')
     const linha = creditos.split('\n').find(l => l.startsWith(`| ${nome} |`))
@@ -144,5 +227,36 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(linha).toMatch(/polyhaven\.com|ambientcg\.com/)
     expect(linha).toContain(sha)
     expect(existsSync(new URL('../../public/texturas/chao_paralelepipedo.jpg', import.meta.url))).toBe(true) // fallback intacto
+  })
+
+  it('contrato do ambiente para toda cidade do mundo: cores hex, números finitos, peso 0–1 e chão CC0 com sha256', async () => {
+    // As próximas cidades (strasbourg/kyoto/xian) entram aqui automaticamente ao declarar ambiente:
+    // cor fora de #rrggbb vira NaN silencioso em luz.ts (mix), e chão sem arquivo/procedência quebra a meta.
+    const { world } = await import('../content/world.ts')
+    const creditos = readFileSync(new URL('../../public/texturas/CREDITOS.md', import.meta.url), 'utf8')
+    let comAmbiente = 0
+    for (const [id, c] of Object.entries(world.cities)) {
+      const amb = c.map.ambiente
+      if (!amb) continue
+      comAmbiente++
+      const cores = [amb.ceu?.fundoDia, amb.ceu?.fundoNoite, amb.luz?.corSol, amb.luz?.ceuHemi, amb.luz?.chaoHemi, amb.luz?.corNevoa, amb.luz?.corAO]
+      for (const cor of cores) if (cor !== undefined) expect(cor, `${id}: cor ${cor}`).toMatch(/^#[0-9a-f]{6}$/i)
+      const numeros = [amb.ceu?.turbidity, amb.ceu?.rayleigh, amb.ceu?.mieCoefficient, amb.ceu?.mieDirectionalG, amb.ceu?.intensidadeAmbiente,
+        amb.luz?.elevacao, amb.luz?.azimute, amb.luz?.intensidadeSol, amb.luz?.intensidadeHemi, amb.luz?.densidadeNevoa, amb.luz?.exposicao, amb.luz?.peso, amb.luz?.intensidadeAO]
+      for (const n of numeros) if (n !== undefined) expect(Number.isFinite(n), `${id}: número ${n}`).toBe(true)
+      if (amb.luz?.peso !== undefined) { expect(amb.luz.peso).toBeGreaterThanOrEqual(0); expect(amb.luz.peso).toBeLessThanOrEqual(1) }
+      if (amb.chao) {
+        const nome = amb.chao.replace(/^\/+/, '').replace(/^texturas\//, '')
+        const arq = new URL(`../../public/texturas/${nome}`, import.meta.url)
+        expect(existsSync(arq), `${id}: chão ${nome}`).toBe(true)
+        const sha = createHash('sha256').update(readFileSync(arq)).digest('hex')
+        const linha = creditos.split('\n').find(l => l.startsWith(`| ${nome} |`))
+        expect(linha, `${id}: ${nome} em CREDITOS.md`).toBeTruthy()
+        expect(linha).toContain(sha)
+        expect(linha).toContain('CC0')
+        expect(linha).toMatch(/polyhaven\.com|ambientcg\.com/)
+      }
+    }
+    expect(comAmbiente).toBeGreaterThanOrEqual(1) // Freiburg hoje; o contrato vale para as próximas
   })
 })

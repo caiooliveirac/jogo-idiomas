@@ -94,6 +94,8 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   expect(loads.ambiente[0]).toBe(freiburgMapa.ambiente)
   expect(loads.chao).toEqual(['chao_freiburg.jpg'])
   const scene = loads.scene!
+  // o fundo da rua nasce do ceu.fundoDia da cidade (streetBg), não do padrão
+  expect((scene.background as THREE.Color).getHexString()).toBe('c6d8da')
   const street = scene.getObjectByName('street-root')!
   const [bakery, antique] = freiburgInteriors
   const roots = () => scene.children.filter(o => o.name.startsWith('interior:'))
@@ -240,6 +242,11 @@ it("createView monta Xi'an sem nada europeu e só monta o interior paomo-laoma a
   const g = newGame(xian, xianMapa, 'A1', { now: 1000 })
   const view = createView(canvas, xianMapa, xian)
   view.draw(g, 1 / 30)
+  // cidade sem ambiente próprio: createView repassa undefined e o fundo/chão ficam o padrão de sempre
+  expect(loads.ambiente).toHaveLength(1)
+  expect(loads.ambiente[0]).toBeUndefined()
+  expect(loads.chao).toEqual([undefined])
+  expect((loads.scene!.background as THREE.Color).getHexString()).toBe('b8d4dc')
   // herói nasce no sul da rua virado para o norte (−z), rumo à Torre do Tambor; a estação 西安站 é caminhável
   const f = view.frente()
   expect(f.x).toBeCloseTo(0)

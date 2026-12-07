@@ -59,9 +59,12 @@ export function urlChao(chao?: string) {
 export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene, rua: THREE.Object3D, camera: THREE.Camera, nevoa?: THREE.FogExp2, fundo?: THREE.Color, ambiente?: AmbienteMapa) {
   const cfg = resolverAmbiente(ambiente)
   const perfil = cfg.luz
+  // valores iniciais = a luz das 15h (a da Art Bible) com o perfil da cidade; tempo() refaz pela hora.
+  // Tudo sai de luzDaHora(15): nenhum valor da hora duplicado aqui (divergiria silenciosamente se as chaves mudassem).
+  const l15 = luzDaHora(15, perfil)
   renderer.shadowMap.type = THREE.PCFShadowMap // PCF com raio (o PCFSoft saiu do three r18x)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.88 * (perfil?.exposicao ?? 1)
+  renderer.toneMappingExposure = l15.exposicao
   renderer.info.autoReset = false // contamos o quadro inteiro (sombra + AO + passes) para a trava de desempenho
 
   // céu físico quente de fim de tarde
@@ -83,12 +86,10 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   scene.environment = pmrem.fromScene(cenaCeu as unknown as THREE.Scene, 0.02).texture
   scene.environmentIntensity = cfg.ceu.intensidadeAmbiente
 
-  // valores iniciais = a luz das 15h (a da Art Bible) com o perfil da cidade; tempo() refaz pela hora
-  const l15 = luzDaHora(15, perfil)
   const hemi = new THREE.HemisphereLight(l15.ceuHemi, l15.chaoHemi, l15.intensidadeHemi)
   hemi.name = 'hemi'
   rua.add(hemi)
-  const sun = new THREE.DirectionalLight(perfil ? l15.corSol : SOL.cor, l15.intensidadeSol)
+  const sun = new THREE.DirectionalLight(l15.corSol, l15.intensidadeSol)
   sun.name = 'sun'
   if (fundo) fundo.set(cfg.ceu.fundoDia)
   if (nevoa && perfil) { nevoa.color.set(l15.corNevoa); nevoa.density = l15.densidadeNevoa }
