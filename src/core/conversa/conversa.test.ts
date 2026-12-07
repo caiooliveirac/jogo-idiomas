@@ -198,3 +198,19 @@ describe('caderno: registro contra o currículo', () => {
     expect(c.viagem.total).toBeGreaterThan(5)
   })
 })
+
+describe("Xi'an e Cairo: exemplos com ids reais do currículo", () => {
+  it('unidade e venda de zh e arz citam itens que existem; normalização aceita pinyin e hanzi', async () => {
+    const { FICHAS, PERCURSOS } = await import('../../content/conversa/index.ts')
+    for (const [lang, cidade] of [['zh', 'xian'], ['arz', 'cairo']] as const) {
+      const ids = new Set(curriculoDe(lang)!.itens.map(i => i.id))
+      const citados = [...PERCURSOS[lang].unidades.flatMap(u => [...u.alvos, ...u.requer, ...u.can]), ...Object.values(FICHAS[cidade]).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
+      expect(citados.filter(id => !ids.has(id))).toEqual([])
+      expect(sistemaEstavel(Object.values(FICHAS[cidade])[0]).length).toBeGreaterThan(2000)
+    }
+    const zh = curriculoDe('zh')!.itens
+    expect(acharItens('zh', zh, '你好')).toContain('zh.can.cumprimentar')
+    expect(acharItens('zh', zh, 'ni hao')).toContain('zh.can.cumprimentar')
+    expect(acharItens('arz', curriculoDe('arz')!.itens, 'صباح الخير')).toContain('arz.can.cumprimentar')
+  })
+})
