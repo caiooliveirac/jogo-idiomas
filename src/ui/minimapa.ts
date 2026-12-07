@@ -16,6 +16,8 @@ export interface MapaExtra {
   /** bicicleta estacionada, se houver */
   bicicleta: Vec | null
   pontosEncomenda: readonly Vec[]
+  pontosDescoberta?: readonly Vec[]
+  destinosDescoberta?: readonly Vec[]
   /** posição viva dos moradores (view.moradores()) */
   onde?: Onde
 }
@@ -115,6 +117,32 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   for (const sp of g.city.spots ?? []) { const q = lugar(sp.at); if (!q.fora) bola(q.x, q.y, 4.2 * k, '#d98a24') }
   const orderPoints = extra.pontosEncomenda
   for (const pt of orderPoints) { const q = lugar(pt); if (!q.fora) bola(q.x, q.y, 3.4 * k, '#5d478b') }
+  for (const pt of extra.pontosDescoberta ?? []) {
+    const q = lugar(pt)
+    if (q.fora) continue
+    const r = 4.8 * k
+    ctx.fillStyle = '#1f7a6e'
+    ctx.strokeStyle = '#fff8e6'
+    ctx.lineWidth = 1.6 * k
+    ctx.beginPath()
+    ctx.moveTo(q.x, q.y - r)
+    ctx.lineTo(q.x + r, q.y)
+    ctx.lineTo(q.x, q.y + r)
+    ctx.lineTo(q.x - r, q.y)
+    ctx.closePath()
+    ctx.fill()
+    ctx.stroke()
+  }
+  for (const pt of extra.destinosDescoberta ?? []) {
+    const q = lugar(pt)
+    ctx.fillStyle = '#1f9d6c'
+    ctx.strokeStyle = '#ffd447'
+    ctx.lineWidth = 2.2 * k
+    ctx.beginPath()
+    ctx.arc(q.x, q.y, 5.4 * k, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.stroke()
+  }
 
   const pulso = 1 + 0.18 * Math.sin(s.t * 4)
   const desenharMarca = (mc: Marca) => {
@@ -211,7 +239,7 @@ export function createMinimap(
   getGame: () => Game | null,
   forward: () => Vec,
   orderPoints: readonly Vec[] = [],
-  extra: () => Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde'> = () => ({ rumo: forward(), bicicleta: null }),
+  extra: (g: Game) => Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta'> = () => ({ rumo: forward(), bicicleta: null }),
 ) {
   const ctx = canvas.getContext('2d')!
   let t: Transformacao = { f: forward(), escala: 1, cx: 0, cy: 0 }
@@ -235,7 +263,7 @@ export function createMinimap(
       return
     }
     t = transformacaoMini(forward(), g.state.player, W)
-    desenhar(ctx, g, t, W, W, { ...extra(), pontosEncomenda: orderPoints }, { mini: true, k: W / 120 })
+    desenhar(ctx, g, t, W, W, { ...extra(g), pontosEncomenda: orderPoints }, { mini: true, k: W / 120 })
   }
 }
 

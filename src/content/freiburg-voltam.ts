@@ -970,6 +970,11 @@ function montar(n: Level): Record<string, Acrescimo> {
         A2: ['Für das Segel nehme ich am liebsten ein weißes Stück Stoff.', 'Para a vela eu prefiro usar um pedaço branco de tecido.'],
         B1: ['Ein weißes Segel auf einem roten Boot erkennt man auf der ganzen Straße.', 'Uma vela branca num barco vermelho se reconhece pela rua inteira.'],
       }),
+      ...L('sommer', 'rev:tempel', {
+        A1: ['Alte Tempel in Japan sind aus Holz.', 'Templos antigos no Japão são de madeira.'],
+        A2: ['Alte Tempel in Japan sind ganz aus Holz gebaut — das finde ich schön.', 'Templos antigos no Japão são construídos todos de madeira — eu acho isso bonito.'],
+        B1: ['In Japan stehen alte Tempel ganz aus Holz, die seit vielen Jahrhunderten halten.', 'No Japão há templos antigos feitos inteiramente de madeira que resistem há muitos séculos.'],
+      }),
       // Ecos rotativos (7 dias × par/ímpar ou flags de progresso: no máximo 1–2 extras por visita)
       ...L('sommer', ['dia:seg', 'semana:par'], {
         A1: ['Das Werkzeug liegt immer am Platz.', 'A ferramenta fica sempre no lugar.'],
@@ -1074,6 +1079,23 @@ function montar(n: Level): Record<string, Acrescimo> {
           de: 'Nehmen die meisten Kinder lieber ein weißes Segel?', pt: 'A maioria das crianças prefere uma vela branca?',
           producoes: ['Ich finde das weiße Segel schön.', 'Passt ein weißes Segel gut?'],
           reply: ['Fast alle wählen ein weißes Segel, weil man es im Wasser sofort sieht.', 'Quase todas escolhem uma vela branca, porque se vê na hora na água.'],
+        },
+      }),
+      ...C('sommer', 'rev:nagel', {
+        A1: {
+          de: 'Geht das wirklich ohne Nagel?', pt: 'Funciona mesmo sem prego?',
+          producoes: ['Ganz ohne Nagel!', 'Baut man ohne Nagel?'],
+          reply: ['Ja! Gutes Holz hält ohne Nagel.', 'Sim! Madeira boa aguenta sem prego.'],
+        },
+        A2: {
+          de: 'Hält das Holz wirklich ohne einen Nagel?', pt: 'A madeira aguenta mesmo sem um prego?',
+          producoes: ['Ganz ohne Nagel!', 'Wie hält das ohne Nagel?'],
+          reply: ['Ja, wenn das Holz genau passt, hält es auch ohne Nagel.', 'Sim, quando a madeira encaixa certinho, ela aguenta mesmo sem prego.'],
+        },
+        B1: {
+          de: 'Hält eine Kiste aus Holz wirklich ganz ohne Nagel?', pt: 'Uma caixa de madeira aguenta mesmo sem nenhum prego?',
+          producoes: ['Wie hält Holz ohne Nagel?', 'Ganz ohne einen Nagel!'],
+          reply: ['Ja, wenn jedes Stück genau passt, braucht man keinen einzigen Nagel.', 'Sim, quando cada peça encaixa certinho, não se precisa de um único prego.'],
         },
       }),
     ],
@@ -1257,6 +1279,7 @@ function montar(n: Level): Record<string, Acrescimo> {
         B1: ['Ein alter Trick ersetzt keine Arbeit, aber im richtigen Moment hilft er enorm.', 'Um truque antigo não substitui o trabalho, mas na hora certa ajuda demais.'],
       }),
       ...L('vogt', 'rev:schreiner', {
+        A1: ['Ich war lange Schreiner hier!', 'Fui marceneiro aqui por muito tempo!'],
         A2: ['Als Schreiner kennt man gutes Holz sofort.', 'Como marceneiro a gente conhece madeira boa na hora.'],
         B1: ['Ein Schreiner vergisst nie das erste Stück aus Holz, das er selbst gebaut hat.', 'Um marceneiro nunca esquece a primeira peça de madeira que construiu sozinho.'],
       }),
@@ -1306,6 +1329,11 @@ function montar(n: Level): Record<string, Acrescimo> {
         },
       }),
       ...C('vogt', 'rev:schreiner', {
+        A1: {
+          de: 'Waren Sie lange Schreiner?', pt: 'O senhor foi marceneiro por muito tempo?',
+          producoes: ['Sind Sie Schreiner?', 'Waren Sie Schreiner?'],
+          reply: ['Ja! Ein Schreiner liebt gutes Holz.', 'Sim! Um marceneiro ama boa madeira.'],
+        },
         A2: {
           de: 'Waren Sie lange als Schreiner tätig?', pt: 'O senhor trabalhou muito tempo como marceneiro?',
           producoes: ['Sind Sie Schreiner?', 'Ein guter Schreiner!'],

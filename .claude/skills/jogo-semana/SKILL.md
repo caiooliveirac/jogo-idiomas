@@ -20,4 +20,6 @@ A unidade de entrega é uma semana de jogo, não uma cena solta. Comece pela ski
 
 **Nunca:** punir falta (o que era de sábado volta no sábado seguinte), XP anunciado como motivo, ranking, vida ou energia, API paga, história obrigatória. Especificidade cultural verificável (fonte no PR), como "Lange Rote mit oder ohne Zwiebeln".
 
+Cada cena com `curriculo: [ids]` da lição sugerida (skill `jogo-curso`).
+
 **Provar:** `npm run check` (inclui a régua de aquisição: skills `jogo-vocabulario` e `jogo-aprender`, `npm run lexico`); `npm run consequencias` sem escolha órfã nova; no PR, a tabela situação × motivo de retorno e o que só o Caio julga jogando (`jogo-playtest`).

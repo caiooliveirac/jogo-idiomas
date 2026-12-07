@@ -42,14 +42,14 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    expect(res.totals.cities).toBe(2)
+    expect(res.totals.cities).toBe(3)
     expect(res.totals.quests).toBe(QUESTS.length)
 
     const fr = res.cities.find(c => c.cityId === 'freiburg')
     const st = res.cities.find(c => c.cityId === 'strasbourg')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(16) // Frau Hug + Lena + Mia, Hoffmann, Yilmaz, Meier, Joris, Sommer, Lenz, Seidel, Vogt, Nico, Selin, Ana, Jonas e o turista (crocodilo)
+    expect(fr!.npcsUteis).toBe(17) // Frau Hug + Lena + Mia, Hoffmann, Yilmaz, Meier, Joris, Sommer, Lenz, Seidel, Vogt, Nico, Selin, Ana, Jonas, o turista (crocodilo) e Haruto (Kyoto)
     expect(fr!.figurantes).toBe(0) // Jonas e o passante ganharam fala na missão do crocodilo; a multidão (multidao-freiburg.ts) faz o papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
@@ -181,7 +181,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const w = cloneWorld()
     // Centro do Münster em Freiburg: { x: 2, z: -8, w: 26, d: 11 }
     w.cities.freiburg.map.anchors.start = { x: 2, z: -8 }
-    w.cities.strasbourg.content.npcs[0].at = { x: 0, z: -8 } // Centro da Cathédrale
+    w.cities.strasbourg.content.npcs[0].at = { x: 0, z: -44 } // Centro da Cathédrale
     const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.ok).toBe(false)
     expect(res.errors.some(e => e.code === 'anchor-blocked')).toBe(true)

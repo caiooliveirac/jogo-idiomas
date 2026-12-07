@@ -39,6 +39,16 @@ describe('mundo e trem', () => {
     expect(s.hero.money).toBe(3000 - 120)
   })
 
+  for (const level of LEVELS) it(`${level}: Kyoto (japonês) roda na mesma engine com o mesmo herói`, () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('kyoto')
+    const hero = newHero('kyoto'); hero.level = 2
+    const { content, map } = world.cities.kyoto
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.hero.items.dango).toBe(1)
+    expect(s.hero.level).toBe(2)
+  })
+
   it('toda cidade tem estação no mapa e moradores com nós existentes', () => {
     for (const { content, map } of Object.values(world.cities)) {
       expect(map.stations?.length).toBeGreaterThan(0)

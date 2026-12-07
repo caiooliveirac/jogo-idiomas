@@ -44,9 +44,9 @@ export const ATALHOS_DIALOGO: readonly Atalho[] = [
   { tecla: 'Esc', acao: 'sair da conversa (andar ou tocar no chão também sai)', toque: '✕ ou 👋' },
 ]
 
-export type Aba = 'caderno' | 'carimbos' | AbaFicha
+export type Aba = 'caderno' | 'trilha' | 'carimbos' | AbaFicha
 export const ABAS: readonly { id: Aba; tecla: string }[] = [
-  { id: 'caderno', tecla: 'k' }, { id: 'carimbos', tecla: 'u' }, { id: 'idioma', tecla: 'p' }, { id: 'heroi', tecla: 'c' }, { id: 'bolsa', tecla: 'i' },
+  { id: 'caderno', tecla: 'k' }, { id: 'trilha', tecla: 'l' }, { id: 'carimbos', tecla: 'u' }, { id: 'idioma', tecla: 'p' }, { id: 'heroi', tecla: 'c' }, { id: 'bolsa', tecla: 'i' },
 ]
 
 const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h }
@@ -141,7 +141,7 @@ export interface PainelOpts {
   getGame(): Game | null
   /** direção para onde a câmera olha (mesma do minimapa) */
   frente(): Vec
-  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde'>
+  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta'>
   /** manda o herói até um ponto da rua (sai do interior se for preciso) */
   andarAte(p: Vec): void
   pontosEncomenda: readonly Vec[]
@@ -150,6 +150,8 @@ export interface PainelOpts {
   bot: boolean
   /** guias Idioma, Herói e Bolsa (ficha) */
   ficha: { ped(): SheetPedagogyState; onChange(): void; abrirMissao(id: string): void }
+  /** 🧭 Trilha de lições do currículo da cidade (HTML pronto: ui/trilha.ts). */
+  trilha(g: Game): string
 }
 
 export interface Painel {
@@ -191,6 +193,7 @@ export function createPainel(o: PainelOpts): Painel {
     guias.forEach(b => { const on = b.dataset.aba === abaAtual; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)) })
     menu.dataset.aba = abaAtual
     if (abaAtual === 'caderno') pagina.innerHTML = renderAbaCadernoHtml(g, agora(g))
+    else if (abaAtual === 'trilha') pagina.innerHTML = o.trilha(g)
     else if (abaAtual === 'carimbos') pagina.innerHTML = renderAbaCarimbosHtml(g)
     else {
       const ped = o.ficha.ped()

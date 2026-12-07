@@ -3,7 +3,7 @@
   "lang": "de",
   "model": "eleven_v4",
   "flow_id": "22mDiyMMi4E3MUnzCRh0",
-  "made": "2026-12-06",
+  "made": "2026-12-07",
   "voices": {
     "hug": {
       "id": "2u6kiLUHZQyWv9FSjahn",
@@ -2595,6 +2595,14 @@
       "pt": "Todo mundo conhece um bom truque!"
     },
     {
+      "id": "vogt-1rwrzeg",
+      "file": "vogt-1rwrzeg.mp3",
+      "voice": "vogt",
+      "scene": "A1 seidel_qui",
+      "de": "Ich war lange Schreiner hier!",
+      "pt": "Fui marceneiro aqui por muito tempo!"
+    },
+    {
       "id": "vogt-1yg4xza",
       "file": "vogt-1yg4xza.mp3",
       "voice": "vogt",
@@ -2673,6 +2681,14 @@
       "scene": "A1 seidel_qui",
       "de": "Mein Trick: vorne ist das Boot leicht!",
       "pt": "Meu truque: na frente o barco é leve!"
+    },
+    {
+      "id": "vogt-ekckd5",
+      "file": "vogt-ekckd5.mp3",
+      "voice": "vogt",
+      "scene": "A1 seidel_qui",
+      "de": "Ja! Ein Schreiner liebt gutes Holz.",
+      "pt": "Sim! Um marceneiro ama boa madeira."
     },
     {
       "id": "vogt-1qlhzyr",
@@ -4691,6 +4707,14 @@
       "pt": "Hoje chegou um relógio parado. Me ajuda?"
     },
     {
+      "id": "sommer-1lxf908",
+      "file": "sommer-1lxf908.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_auftrag",
+      "de": "Ohne Nagel, wie Haruto!",
+      "pt": "Hoje sem prego, como o Haruto!"
+    },
+    {
       "id": "sommer-1oicokx",
       "file": "sommer-1oicokx.mp3",
       "voice": "sommer",
@@ -4769,6 +4793,14 @@
       "scene": "A1 sommer_auftrag",
       "de": "Die rote Farbe ist fast leer!",
       "pt": "A tinta vermelha está quase acabando!"
+    },
+    {
+      "id": "sommer-jeqoqs",
+      "file": "sommer-jeqoqs.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_auftrag",
+      "de": "Alte Tempel in Japan sind aus Holz.",
+      "pt": "Templos antigos no Japão são de madeira."
     },
     {
       "id": "sommer-yld6jk",
@@ -4867,6 +4899,14 @@
       "pt": "Sim, o carpinteiro está muito bem!"
     },
     {
+      "id": "sommer-1ckh11a",
+      "file": "sommer-1ckh11a.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_auftrag",
+      "de": "Ja! Gutes Holz hält ohne Nagel.",
+      "pt": "Sim! Madeira boa aguenta sem prego."
+    },
+    {
       "id": "sommer-4j6jz1",
       "file": "sommer-4j6jz1.mp3",
       "voice": "sommer",
@@ -4921,6 +4961,150 @@
       "scene": "A1 sommer_ohne",
       "de": "Kein Problem: Ich arbeite hier! Drei Euro für Sie.",
       "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
+    },
+    {
+      "id": "haruto-k3cmo1",
+      "file": "haruto-k3cmo1.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_oi",
+      "de": "Konnichiwa! Also: guten Tag!",
+      "pt": "Konnichiwa! Ou melhor: bom dia!"
+    },
+    {
+      "id": "haruto-1t0q6it",
+      "file": "haruto-1t0q6it.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_oi",
+      "de": "Ich bin Haruto. Aus Kyoto, Japan.",
+      "pt": "Sou o Haruto, de Kyoto, no Japão."
+    },
+    {
+      "id": "haruto-11ko2lt",
+      "file": "haruto-11ko2lt.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_oi",
+      "de": "Ich bin Schreiner. Ich suche Herrn Vogt.",
+      "pt": "Sou marceneiro e procuro o Herr Vogt."
+    },
+    {
+      "id": "haruto-lvm5xs",
+      "file": "haruto-lvm5xs.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_oi",
+      "de": "Käse? Nein! Er ist Schreiner!",
+      "pt": "Queijo? Não, ele é marceneiro!"
+    },
+    {
+      "id": "haruto-8c9n9t",
+      "file": "haruto-8c9n9t.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_oi",
+      "de": "Tempel! Ohne Nagel, nur Holz.",
+      "pt": "Templos! Sem nenhum prego, só madeira."
+    },
+    {
+      "id": "haruto-uptjce",
+      "file": "haruto-uptjce.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_oi",
+      "de": "Danke! Bitte langsamer, mein Deutsch ist klein.",
+      "pt": "Obrigado! E mais devagar, por favor: meu alemão ainda é pequeno."
+    },
+    {
+      "id": "haruto-wtersa",
+      "file": "haruto-wtersa.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c2",
+      "de": "Herr Vogt hat mir das Schiffle gezeigt!",
+      "pt": "O Herr Vogt me mostrou o Schiffle dele!"
+    },
+    {
+      "id": "haruto-1wpc5q8",
+      "file": "haruto-1wpc5q8.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c2",
+      "de": "Kein Nagel! Wie mein Tempel in Kyoto!",
+      "pt": "Nenhum prego, igual ao meu templo em Kyoto!"
+    },
+    {
+      "id": "haruto-1xbcig2",
+      "file": "haruto-1xbcig2.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c2",
+      "de": "Wer hat hier eine Werkstatt?",
+      "pt": "Quem aqui tem uma oficina com boas ferramentas?"
+    },
+    {
+      "id": "haruto-1yiv27d",
+      "file": "haruto-1yiv27d.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c2",
+      "de": "Meier? Der hat Käse!",
+      "pt": "O Meier? Ele vende queijo!"
+    },
+    {
+      "id": "haruto-7nc1ny",
+      "file": "haruto-7nc1ny.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c2",
+      "de": "Arigatō! Das heißt danke.",
+      "pt": "Arigatō! Quer dizer obrigado."
+    },
+    {
+      "id": "haruto-1anz14p",
+      "file": "haruto-1anz14p.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c2",
+      "de": "Danke! Ich gehe zu ihr.",
+      "pt": "Obrigado! Vou até ela."
+    },
+    {
+      "id": "haruto-qeznod",
+      "file": "haruto-qeznod.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c3",
+      "de": "Frau Sommer und ich: zusammen gearbeitet!",
+      "pt": "A Frau Sommer e eu trabalhamos juntos!"
+    },
+    {
+      "id": "haruto-1tslmgv",
+      "file": "haruto-1tslmgv.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c3",
+      "de": "Eine Kiste ohne Nagel!",
+      "pt": "Fizemos uma caixinha sem prego."
+    },
+    {
+      "id": "haruto-1j6zteu",
+      "file": "haruto-1j6zteu.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c3",
+      "de": "Morgen fliege ich nach Kyoto.",
+      "pt": "Amanhã volto para Kyoto."
+    },
+    {
+      "id": "haruto-617hol",
+      "file": "haruto-617hol.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c3",
+      "de": "Nein! In Japan!",
+      "pt": "Não, no Japão!"
+    },
+    {
+      "id": "haruto-1vh45dz",
+      "file": "haruto-1vh45dz.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c3",
+      "de": "Sehr weit! Ein ganzer Tag.",
+      "pt": "Muito longe: quase um dia inteiro de avião."
+    },
+    {
+      "id": "haruto-wfn2oe",
+      "file": "haruto-wfn2oe.mp3",
+      "voice": "haruto",
+      "scene": "A1 haruto_c3",
+      "de": "Hier, meine Karte. Kommen Sie zum Tempel in Kyoto!",
+      "pt": "Aqui está meu cartão. Venha visitar meu templo em Kyoto!"
     },
     {
       "id": "kind-fhvu7h",
@@ -10051,6 +10235,14 @@
       "pt": "Hoje chegou um relógio parado. Me ajuda?"
     },
     {
+      "id": "sommer-1fiyiit",
+      "file": "sommer-1fiyiit.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_auftrag",
+      "de": "Heute ohne Nagel, wie bei Haruto!",
+      "pt": "Hoje sem prego, como o Haruto!"
+    },
+    {
       "id": "sommer-1b257a4",
       "file": "sommer-1b257a4.mp3",
       "voice": "sommer",
@@ -10145,6 +10337,14 @@
       "scene": "A2 sommer_auftrag",
       "de": "Für das Segel nehme ich am liebsten ein weißes Stück Stoff.",
       "pt": "Para a vela eu prefiro usar um pedaço branco de tecido."
+    },
+    {
+      "id": "sommer-10l9l2c",
+      "file": "sommer-10l9l2c.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_auftrag",
+      "de": "Alte Tempel in Japan sind ganz aus Holz gebaut — das finde ich schön.",
+      "pt": "Templos antigos no Japão são construídos todos de madeira — eu acho isso bonito."
     },
     {
       "id": "sommer-1phtrn1",
@@ -10259,6 +10459,14 @@
       "pt": "Sim, uma vela branca fica sempre limpa e bonita."
     },
     {
+      "id": "sommer-102989",
+      "file": "sommer-102989.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_auftrag",
+      "de": "Ja, wenn das Holz genau passt, hält es auch ohne Nagel.",
+      "pt": "Sim, quando a madeira encaixa certinho, ela aguenta mesmo sem prego."
+    },
+    {
       "id": "sommer-wyxt9q",
       "file": "sommer-wyxt9q.mp3",
       "voice": "sommer",
@@ -10305,6 +10513,134 @@
       "scene": "A2 sommer_ohne",
       "de": "Kein Problem: Ich arbeite hier. Hier sind drei Euro.",
       "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
+    },
+    {
+      "id": "haruto-12sci1y",
+      "file": "haruto-12sci1y.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_oi",
+      "de": "Ich bin Haruto, aus Kyoto in Japan.",
+      "pt": "Sou o Haruto, de Kyoto, no Japão."
+    },
+    {
+      "id": "haruto-rtvg0u",
+      "file": "haruto-rtvg0u.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_oi",
+      "de": "Ich bin Schreiner und suche Herrn Vogt.",
+      "pt": "Sou marceneiro e procuro o Herr Vogt."
+    },
+    {
+      "id": "haruto-ad7oir",
+      "file": "haruto-ad7oir.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_oi",
+      "de": "Käse? Nein, er ist doch Schreiner!",
+      "pt": "Queijo? Não, ele é marceneiro!"
+    },
+    {
+      "id": "haruto-ihcriq",
+      "file": "haruto-ihcriq.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_oi",
+      "de": "Tempel! Ohne einen Nagel, nur mit Holz.",
+      "pt": "Templos! Sem nenhum prego, só madeira."
+    },
+    {
+      "id": "haruto-12gir0w",
+      "file": "haruto-12gir0w.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_oi",
+      "de": "Danke! Bitte langsamer, mein Deutsch ist noch klein.",
+      "pt": "Obrigado! E mais devagar, por favor: meu alemão ainda é pequeno."
+    },
+    {
+      "id": "haruto-1z01gdh",
+      "file": "haruto-1z01gdh.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c2",
+      "de": "Herr Vogt hat mir sein Schiffle gezeigt!",
+      "pt": "O Herr Vogt me mostrou o Schiffle dele!"
+    },
+    {
+      "id": "haruto-1lvormk",
+      "file": "haruto-1lvormk.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c2",
+      "de": "Kein einziger Nagel, wie bei meinem Tempel in Kyoto!",
+      "pt": "Nenhum prego, igual ao meu templo em Kyoto!"
+    },
+    {
+      "id": "haruto-k99ir6",
+      "file": "haruto-k99ir6.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c2",
+      "de": "Wer hat hier eine Werkstatt mit gutem Werkzeug?",
+      "pt": "Quem aqui tem uma oficina com boas ferramentas?"
+    },
+    {
+      "id": "haruto-2nk61i",
+      "file": "haruto-2nk61i.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c2",
+      "de": "Herr Meier? Der hat doch Käse!",
+      "pt": "O Meier? Ele vende queijo!"
+    },
+    {
+      "id": "haruto-u4ei0g",
+      "file": "haruto-u4ei0g.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c2",
+      "de": "Danke! Dann gehe ich zu ihr.",
+      "pt": "Obrigado! Vou até ela."
+    },
+    {
+      "id": "haruto-1vmn3jz",
+      "file": "haruto-1vmn3jz.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c3",
+      "de": "Frau Sommer und ich haben zusammen gearbeitet!",
+      "pt": "A Frau Sommer e eu trabalhamos juntos!"
+    },
+    {
+      "id": "haruto-3d5qg8",
+      "file": "haruto-3d5qg8.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c3",
+      "de": "Wir haben eine Kiste ohne Nagel gebaut.",
+      "pt": "Fizemos uma caixinha sem prego."
+    },
+    {
+      "id": "haruto-1ff8y1n",
+      "file": "haruto-1ff8y1n.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c3",
+      "de": "Morgen fliege ich zurück nach Kyoto.",
+      "pt": "Amanhã volto para Kyoto."
+    },
+    {
+      "id": "haruto-gsh5ga",
+      "file": "haruto-gsh5ga.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c3",
+      "de": "Nein, in Japan!",
+      "pt": "Não, no Japão!"
+    },
+    {
+      "id": "haruto-1lylrfd",
+      "file": "haruto-1lylrfd.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c3",
+      "de": "Sehr weit, ein ganzer Tag mit dem Flugzeug.",
+      "pt": "Muito longe: quase um dia inteiro de avião."
+    },
+    {
+      "id": "haruto-1a9ek5o",
+      "file": "haruto-1a9ek5o.mp3",
+      "voice": "haruto",
+      "scene": "A2 haruto_c3",
+      "de": "Hier ist meine Karte. Besuchen Sie meinen Tempel in Kyoto!",
+      "pt": "Aqui está meu cartão. Venha visitar meu templo em Kyoto!"
     },
     {
       "id": "kind-1cyrp7p",
@@ -15195,6 +15531,14 @@
       "pt": "O que fazemos primeiro?"
     },
     {
+      "id": "sommer-hfadih",
+      "file": "sommer-hfadih.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_auftrag",
+      "de": "Heute arbeiten wir ohne Nagel, wie Haruto in Kyoto.",
+      "pt": "Hoje sem prego, como o Haruto!"
+    },
+    {
       "id": "sommer-107grd",
       "file": "sommer-107grd.mp3",
       "voice": "sommer",
@@ -15289,6 +15633,14 @@
       "scene": "B1 sommer_auftrag",
       "de": "Ein weißes Segel auf einem roten Boot erkennt man auf der ganzen Straße.",
       "pt": "Uma vela branca num barco vermelho se reconhece pela rua inteira."
+    },
+    {
+      "id": "sommer-1rfry5f",
+      "file": "sommer-1rfry5f.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_auftrag",
+      "de": "In Japan stehen alte Tempel ganz aus Holz, die seit vielen Jahrhunderten halten.",
+      "pt": "No Japão há templos antigos feitos inteiramente de madeira que resistem há muitos séculos."
     },
     {
       "id": "sommer-1mx4qum",
@@ -15403,6 +15755,14 @@
       "pt": "Quase todas escolhem uma vela branca, porque se vê na hora na água."
     },
     {
+      "id": "sommer-17zwegx",
+      "file": "sommer-17zwegx.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_auftrag",
+      "de": "Ja, wenn jedes Stück genau passt, braucht man keinen einzigen Nagel.",
+      "pt": "Sim, quando cada peça encaixa certinho, não se precisa de um único prego."
+    },
+    {
       "id": "sommer-1d6pct1",
       "file": "sommer-1d6pct1.mp3",
       "voice": "sommer",
@@ -15449,6 +15809,150 @@
       "scene": "B1 sommer_ohne",
       "de": "Kein Problem: Ich arbeite hier in der Werkstatt. Hier, drei Euro.",
       "pt": "Sem problema: eu trabalho aqui. Aqui, três euros."
+    },
+    {
+      "id": "haruto-y0dk0e",
+      "file": "haruto-y0dk0e.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_oi",
+      "de": "Konnichiwa! Entschuldigung: guten Tag!",
+      "pt": "Konnichiwa! Ou melhor: bom dia!"
+    },
+    {
+      "id": "haruto-o7wdtt",
+      "file": "haruto-o7wdtt.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_oi",
+      "de": "Ich heiße Haruto und komme aus Kyoto, in Japan.",
+      "pt": "Sou o Haruto, de Kyoto, no Japão."
+    },
+    {
+      "id": "haruto-1jhzt6t",
+      "file": "haruto-1jhzt6t.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_oi",
+      "de": "Ich bin Schreiner und suche einen Herrn Vogt, der Boote aus Holz baut.",
+      "pt": "Sou marceneiro e procuro o Herr Vogt."
+    },
+    {
+      "id": "haruto-y3v6t0",
+      "file": "haruto-y3v6t0.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_oi",
+      "de": "Käse? Das kann nicht sein, er ist doch Schreiner!",
+      "pt": "Queijo? Não, ele é marceneiro!"
+    },
+    {
+      "id": "haruto-12puxqi",
+      "file": "haruto-12puxqi.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_oi",
+      "de": "Tempel, ganz ohne Nagel, nur mit Holz.",
+      "pt": "Templos! Sem nenhum prego, só madeira."
+    },
+    {
+      "id": "haruto-1eld4nb",
+      "file": "haruto-1eld4nb.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_oi",
+      "de": "Danke! Und bitte langsamer, mein Deutsch ist noch sehr klein.",
+      "pt": "Obrigado! E mais devagar, por favor: meu alemão ainda é pequeno."
+    },
+    {
+      "id": "haruto-17b25hs",
+      "file": "haruto-17b25hs.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c2",
+      "de": "Herr Vogt hat mir gestern sein altes Schiffle gezeigt!",
+      "pt": "O Herr Vogt me mostrou o Schiffle dele!"
+    },
+    {
+      "id": "haruto-yuwpe0",
+      "file": "haruto-yuwpe0.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c2",
+      "de": "Kein einziger Nagel, genau wie bei meinem Tempel in Kyoto!",
+      "pt": "Nenhum prego, igual ao meu templo em Kyoto!"
+    },
+    {
+      "id": "haruto-k2wtia",
+      "file": "haruto-k2wtia.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c2",
+      "de": "Wissen Sie, wer hier eine Werkstatt mit gutem Werkzeug hat?",
+      "pt": "Quem aqui tem uma oficina com boas ferramentas?"
+    },
+    {
+      "id": "haruto-12n7cic",
+      "file": "haruto-12n7cic.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c2",
+      "de": "Herr Meier? Der verkauft doch Käse, kein Werkzeug!",
+      "pt": "O Meier? Ele vende queijo!"
+    },
+    {
+      "id": "haruto-1efn706",
+      "file": "haruto-1efn706.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c2",
+      "de": "Arigatō, das heißt danke. Versuchen Sie mal!",
+      "pt": "Arigatō! Quer dizer obrigado."
+    },
+    {
+      "id": "haruto-1o10agy",
+      "file": "haruto-1o10agy.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c2",
+      "de": "Danke! Dann gehe ich gleich zu ihr.",
+      "pt": "Obrigado! Vou até ela."
+    },
+    {
+      "id": "haruto-opjson",
+      "file": "haruto-opjson.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c3",
+      "de": "Frau Sommer und ich haben zwei Tage zusammen gearbeitet!",
+      "pt": "A Frau Sommer e eu trabalhamos juntos!"
+    },
+    {
+      "id": "haruto-a27if8",
+      "file": "haruto-a27if8.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c3",
+      "de": "Wir haben eine kleine Kiste gebaut, ganz ohne Nagel.",
+      "pt": "Fizemos uma caixinha sem prego."
+    },
+    {
+      "id": "haruto-1gdnl6w",
+      "file": "haruto-1gdnl6w.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c3",
+      "de": "Morgen fliege ich zurück nach Kyoto, leider.",
+      "pt": "Amanhã volto para Kyoto."
+    },
+    {
+      "id": "haruto-1bs0kwt",
+      "file": "haruto-1bs0kwt.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c3",
+      "de": "Nein, nein, Kyoto liegt in Japan!",
+      "pt": "Não, no Japão!"
+    },
+    {
+      "id": "haruto-1kqy841",
+      "file": "haruto-1kqy841.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c3",
+      "de": "Sehr weit, fast ein ganzer Tag mit dem Flugzeug.",
+      "pt": "Muito longe: quase um dia inteiro de avião."
+    },
+    {
+      "id": "haruto-l70911",
+      "file": "haruto-l70911.mp3",
+      "voice": "haruto",
+      "scene": "B1 haruto_c3",
+      "de": "Hier ist meine Karte. Besuchen Sie meinen Tempel in Kyoto, dort gibt es viele Meister!",
+      "pt": "Aqui está meu cartão. Venha visitar meu templo em Kyoto!"
     },
     {
       "id": "kind-jdh12t",

@@ -1,0 +1,5 @@
+- Estado: #93/r2t6 (#136), main f64b515 incorporada por merge real; revisão local.
+- Mudou: atalhos conciliados, rotas guiadas evitam moradores e a ronda inteira; gate de âncora reforçado.
+- Verificado: check/build/turista e provas em docs/evidencias/issue-136/.
+- Próximo: orquestrador integra em mission/93; dono confere preview do PR #119.
+- Pendências: vault inacessível, julgamento visual/áudio real, NPCs #46 e FSRS-6.

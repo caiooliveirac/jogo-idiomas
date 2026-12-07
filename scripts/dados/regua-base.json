@@ -43,7 +43,14 @@
       "Schauinsland",
       "Schlossberg",
       "Fischerau",
-      "Brasilien"
+      "Brasilien",
+      "Haruto",
+      "Kyoto",
+      "Japan",
+      "Japanisch",
+      "Konnichiwa",
+      "Arigatō",
+      "China"
     ],
     "fr": [
       "Ill",
@@ -57,6 +64,13 @@
       "Joris",
       "Henri",
       "Alsace"
+    ],
+    "ja": [
+      "メイ",
+      "はると",
+      "たなか",
+      "フライブルク",
+      "京都"
     ]
   },
   "excecoes": [],
@@ -69,6 +83,10 @@
       "A1": "~1160 das 5000 mais comuns (X-Lex)",
       "A2": "~1650 (X-Lex)",
       "B1": "~2420 (X-Lex)"
+    },
+    "ja": {
+      "A1": "~800 palavras (lista não oficial do JLPT N5)",
+      "A2": "~1500 (JLPT N4)"
     }
   },
   "palavrasAntigas": {

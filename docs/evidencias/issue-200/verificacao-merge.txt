@@ -1,15 +1,17 @@
-Verificação pós-merge (mission/200 + main 7b52192) — 2026-12-06
+Verificação pós-merge (mission/200 + main cac78f8) — 2026-12-07
 
 - npm run lexico: exit 0 · Nós novos: dentro da régua.
-  - freiburg A1: 80 palavras-alvo em uso · semente 0 · broto 38 · firme 42 · uma voz só 0 · nunca ditas 0 · 99.9% na faixa
-  - freiburg A2: 87 palavras-alvo em uso · semente 0 · broto 35 · firme 52 · uma voz só 0 · nunca ditas 0 · 99.9% na faixa
-  - freiburg B1: 87 palavras-alvo em uso · semente 0 · broto 34 · firme 53 · uma voz só 0 · nunca ditas 0 · 99.8% na faixa
+  - freiburg A1: 83 palavras-alvo em uso · semente 0 · broto 40 · firme 43 · uma voz só 0 · nunca ditas 0 · voltam 83/83 · 99.9% na faixa
+  - freiburg A2: 89 palavras-alvo em uso · semente 0 · broto 35 · firme 54 · uma voz só 0 · nunca ditas 0 · voltam 89/89 · 99.9% na faixa
+  - freiburg B1: 89 palavras-alvo em uso · semente 0 · broto 33 · firme 56 · uma voz só 0 · nunca ditas 0 · voltam 89/89 · 99.8% na faixa
+- revEscritas(freiburg): 92/92 entradas do lexicon · revSemPalavra: 0
 - npm run check: exit 0
   - tsc -p .: ok
-  - vitest run: 63 passed (63) · 675 passed (675)
-  - peso fixo por sessão: 6419 B ≈ 1834 tokens
+  - vitest run: 73 passed (73) · 821 passed (821)
+  - peso fixo por sessão: 7253 B ≈ 2072 tokens
+  - scripts/curriculo.mjs --checar: ok
   - VALIDAÇÃO DE ENTREGA: PASS
   - scripts/escala.mjs: ok
-- npm run build: exit 0 (built in 1.17s + dist/escala.json)
-- npm run turista: exit 0 · 66 execuções · 60 ok · 6 observacao-editorial · 0 regressao
-- node scripts/vozes.mjs: clipes 2028 · faltam 2022 · caracteres a gerar 97873 (6 clipes gravados preservados)
+- npm run build: exit 0 (vite build em 906 ms + 149 ms + dist/escala.json)
+- npm run turista: exit 0 · 114 execuções · 105 ok · 9 observacao-editorial · 0 regressao
+- node scripts/vozes.mjs: clipes 2091 · faltam 2085 · caracteres a gerar 100498 (6 clipes gravados preservados)

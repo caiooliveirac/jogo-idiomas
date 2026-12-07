@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/escala.mjs --json > dist/escala.json",
+    "build": "vite build && node scripts/escala.mjs --json > dist/escala.json && vite build -c server/vite.config.ts",
     "test": "vitest run",
     "typecheck": "tsc -p .",
-    "check": "tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs && node scripts/escala.mjs",
+    "check": "tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs",
     "validar": "node scripts/validar-entrega.mjs",
     "smoke": "node scripts/smoke.mjs",
     "video": "node scripts/smoke.mjs --video",
@@ -19,7 +19,9 @@
     "fatia": "node scripts/fatia.mjs",
     "lexico": "node scripts/lexico.mjs",
     "nitidez": "node scripts/nitidez.mjs",
-    "novo": "node scripts/novo.mjs"
+    "novo": "node scripts/novo.mjs",
+    "curriculo": "node scripts/curriculo.mjs",
+    "servidor": "vite build -c server/vite.config.ts && node dist-server/conversa.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
@@ -30,6 +32,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "n8ao": "^2.1.1",
     "three": "^0.187.0"
   }

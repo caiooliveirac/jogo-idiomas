@@ -3,12 +3,15 @@
 > lexico
 > node scripts/lexico.mjs
 
-freiburg A1: 78 cenas, 758 falas, 5.5 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 80, em um lugar só 0, nunca ditas pelo jogador 0
-freiburg A2: 78 cenas, 762 falas, 8.4 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 87, em um lugar só 0, nunca ditas pelo jogador 0
-freiburg B1: 78 cenas, 764 falas, 11.2 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 87, em um lugar só 0, nunca ditas pelo jogador 0
+freiburg A1: 81 cenas, 782 falas, 5.5 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 83, em um lugar só 0, nunca ditas pelo jogador 0
+freiburg A2: 81 cenas, 784 falas, 8.4 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 0, nunca ditas pelo jogador 0
+freiburg B1: 81 cenas, 786 falas, 11.2 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 0, nunca ditas pelo jogador 0
 strasbourg A1: 21 cenas, 152 falas, 7.3 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 32, em um lugar só 5, nunca ditas pelo jogador 7
 strasbourg A2: 21 cenas, 151 falas, 10 palavras/fala, 98.4% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 10
 strasbourg B1: 21 cenas, 151 falas, 13.9 palavras/fala, 97.8% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 8
+kyoto A1: 5 cenas, 14 falas, 5.1 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 15, em um lugar só 8, nunca ditas pelo jogador 7
+kyoto A2: 5 cenas, 14 falas, 7.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 7, nunca ditas pelo jogador 8
+kyoto B1: 5 cenas, 14 falas, 10.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 15, em um lugar só 6, nunca ditas pelo jogador 7
 
 Nós novos: dentro da régua.
 Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
@@ -18,16 +21,16 @@ Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-voca
 > lexico
 > node scripts/lexico.mjs --mapa freiburg --nivel A1
 
-# freiburg A1 · 80 palavras-alvo em uso
-Palavras diferentes nas falas: 548 (ordem de grandeza do nível: ~650 entradas na lista do Goethe A1) · dos 300 lemas mais comuns do idioma aparecem 204
-Dose de encontros escritos: semente (1–2) 0 · broto (3–7) 38 · firme (8+) 42
+# freiburg A1 · 83 palavras-alvo em uso
+Palavras diferentes nas falas: 559 (ordem de grandeza do nível: ~650 entradas na lista do Goethe A1) · dos 300 lemas mais comuns do idioma aparecem 205
+Dose de encontros escritos: semente (1–2) 0 · broto (3–7) 40 · firme (8+) 43
 Reusar na próxima cena (1 encontro só): —
 Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
 Uma voz só (2+ encontros): —
-Voltam sozinhas na boca de um morador (fala com rev:): liefern, beißen, der Schieber, drüben, duzen, langsamer, markieren, meins / deins, nass, noch einmal, putzen, tschüss, aufmachen, das Gitter … (+66)
-Parecidas com o português (mais leves): das Archiv, das Café, der Doktor, das Krokodil, der Papa / der Opa, die Brezel
-Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): der Schieber, drüben, duzen, das Gitter, der Bäcker, der Kamm, der Nusszopf, sägen, die Traube, die Birne, die Enkelin, schneien, das Wanderbuch, der Stempel … (+6)
-Núcleo de frequência que ainda não aparece: lassen, einfach, Leben, weit, nun, denken, stellen, gerade, warum, Land, Teil, Welt, bekommen, dafür, bereits, nie, jung, eigentlich, Seite, führen, stark, Fall, Geld, Grund, paar, gar, etwa, m, davon, Arbeit … (+40)
+Voltam sozinhas na boca de um morador (fala com rev:): liefern, beißen, der Schieber, der Schreiner, drüben, duzen, markieren, meins / deins, nass, noch einmal, putzen, tschüss, aufmachen, das Gitter … (+69)
+Parecidas com o português (mais leves): das Archiv, das Café, der Doktor, das Krokodil, der Papa / der Opa, der Tempel, die Brezel
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): der Schieber, der Schreiner, drüben, duzen, das Gitter, der Bäcker, der Kamm, der Nusszopf, sägen, die Traube, die Birne, die Enkelin, schneien, das Wanderbuch … (+7)
+Núcleo de frequência que ainda não aparece: lassen, einfach, Leben, nun, denken, stellen, gerade, warum, Land, Teil, Welt, bekommen, dafür, bereits, nie, jung, eigentlich, Seite, führen, stark, Fall, Geld, Grund, paar, gar, etwa, m, davon, Arbeit, jedoch … (+39)
 
 
 === freiburg A2 ===
@@ -35,16 +38,16 @@ Núcleo de frequência que ainda não aparece: lassen, einfach, Leben, weit, nun
 > lexico
 > node scripts/lexico.mjs --mapa freiburg --nivel A2
 
-# freiburg A2 · 87 palavras-alvo em uso
-Palavras diferentes nas falas: 710 (ordem de grandeza do nível: ~1300 unidades na lista do Goethe A2) · dos 300 lemas mais comuns do idioma aparecem 236
-Dose de encontros escritos: semente (1–2) 0 · broto (3–7) 35 · firme (8+) 52
+# freiburg A2 · 89 palavras-alvo em uso
+Palavras diferentes nas falas: 722 (ordem de grandeza do nível: ~1300 unidades na lista do Goethe A2) · dos 300 lemas mais comuns do idioma aparecem 237
+Dose de encontros escritos: semente (1–2) 0 · broto (3–7) 35 · firme (8+) 54
 Reusar na próxima cena (1 encontro só): —
 Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
 Uma voz só (2+ encontros): —
-Voltam sozinhas na boca de um morador (fala com rev:): tschüss, beißen, der Kamm, der Schreiner, geradeaus, langsamer, liefern, malen, meins / deins, weiß, beschuldigen, der Bäcker, der Saft, der Schieber … (+73)
-Parecidas com o português (mais leves): die Kurve, das Archiv, der Doktor, das Krokodil, das Café, der Papa / der Opa, die Brezel
-Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): der Kamm, der Schreiner, geradeaus, beschuldigen, der Bäcker, der Schieber, die Traube, duzen, sägen, schubsen, der Nusszopf, drüben, das Gitter, das Segel … (+11)
-Núcleo de frequência que ainda não aparece: Leben, Mensch, nun, warum, Land, Teil, Welt, bereits, führen, stark, Fall, Geld, etwa, m, davon, zurück, jedoch, Stunde, Art, treffen, Person, erhalten, möglich, Thema, ziehen, Wort, Folge, E, darauf, zwar … (+16)
+Voltam sozinhas na boca de um morador (fala com rev:): tschüss, beißen, der Kamm, geradeaus, liefern, malen, meins / deins, weiß, beschuldigen, der Bäcker, der Nagel, der Saft, der Schieber, der Zahn … (+75)
+Parecidas com o português (mais leves): die Kurve, das Archiv, der Doktor, das Krokodil, der Tempel, das Café, der Papa / der Opa, die Brezel
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): der Kamm, geradeaus, beschuldigen, der Bäcker, der Schieber, die Traube, duzen, sägen, schubsen, der Nusszopf, der Schreiner, drüben, das Gitter, das Segel … (+11)
+Núcleo de frequência que ainda não aparece: Leben, Mensch, nun, warum, Land, Teil, Welt, bereits, führen, stark, Fall, Geld, etwa, m, davon, jedoch, Stunde, Art, treffen, Person, erhalten, möglich, Thema, ziehen, Wort, Folge, E, darauf, zwar, allerdings … (+15)
 
 
 === freiburg B1 ===
@@ -52,14 +55,14 @@ Núcleo de frequência que ainda não aparece: Leben, Mensch, nun, warum, Land, 
 > lexico
 > node scripts/lexico.mjs --mapa freiburg --nivel B1
 
-# freiburg B1 · 87 palavras-alvo em uso
-Palavras diferentes nas falas: 925 · dos 300 lemas mais comuns do idioma aparecem 258
-Dose de encontros escritos: semente (1–2) 0 · broto (3–7) 34 · firme (8+) 53
+# freiburg B1 · 89 palavras-alvo em uso
+Palavras diferentes nas falas: 937 · dos 300 lemas mais comuns do idioma aparecem 258
+Dose de encontros escritos: semente (1–2) 0 · broto (3–7) 33 · firme (8+) 56
 Reusar na próxima cena (1 encontro só): —
 Prontas para pedir ao jogador (2+ encontros, nunca ditas): —
 Uma voz só (2+ encontros): —
-Voltam sozinhas na boca de um morador (fala com rev:): tschüss, aufmachen, beißen, der Kamm, langsamer, meins / deins, weiß, beschuldigen, der Schlüssel, der Zahn, drüben, duzen, malen, markieren … (+73)
-Parecidas com o português (mais leves): die Kurve, der Doktor, das Archiv, das Krokodil, das Café, der Papa / der Opa, die Brezel
-Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): der Kamm, beschuldigen, drüben, duzen, sägen, der Bäcker, der Beutel, der Schieber, der Schreiner, das Segel, die Enkelin, die Traube, schubsen, der Nusszopf … (+12)
+Voltam sozinhas na boca de um morador (fala com rev:): tschüss, aufmachen, beißen, der Kamm, meins / deins, weiß, beschuldigen, der Nagel, der Schlüssel, der Zahn, drüben, duzen, malen, markieren … (+75)
+Parecidas com o português (mais leves): die Kurve, der Doktor, das Archiv, das Krokodil, der Tempel, das Café, der Papa / der Opa, die Brezel
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): der Kamm, beschuldigen, drüben, duzen, sägen, der Bäcker, der Beutel, der Schieber, das Segel, die Enkelin, die Traube, schubsen, der Nusszopf, der Schreiner … (+12)
 Núcleo de frequência que ainda não aparece: Leben, nun, Land, Welt, bereits, stark, Geld, etwa, m, jedoch, Art, erhalten, möglich, Thema, ziehen, Folge, E, zwar, U, gerne, verschieden, Beispiel, Unternehmen, bestehen, politisch, schlecht, Nacht, erreichen, Gott
 

@@ -1,5 +1,6 @@
 // Régua de autoria (ferramenta, sem DOM): mede se uma cena cabe no nível e recicla o que o jogador já viu.
 // Não mede proficiência de ninguém (T-15): olha só o conteúdo escrito. Regras e fontes: vault `specs/aquisicao.md`.
+import { segmentar, semEspaco } from './segmentar.ts'
 import type { CityContent, Level, Line } from './types.ts'
 import { LEVELS } from './types.ts'
 import { REV, revEscritas } from './rev.ts'
@@ -39,7 +40,7 @@ export const PORQUE: Record<Regra, string> = {
 }
 
 export const palavras = (texto: string): string[] =>
-  (texto.normalize('NFC').match(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu) ?? []).map(p => p.toLocaleLowerCase())
+  semEspaco(texto) ? segmentar(texto) : (texto.normalize('NFC').match(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu) ?? []).map(p => p.toLocaleLowerCase())
 
 /** Posto do lema de uma forma; a lista de frequência grafa ß como ss. */
 export const postoDe = (freq: Freq, forma: string): number | undefined => freq.get(forma) ?? freq.get(forma.replace(/ß/g, 'ss'))
@@ -116,7 +117,9 @@ function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], propr
   let comuns = glosadas
   for (const p of palavras(resto)) {
     const posto = postoDe(freq, p)
-    if (proprio.has(p) || p.length < 2 || (posto !== undefined && posto <= TETO[nivel].posto)) comuns++
+    // Japonês: o Intl.Segmenter corta flexões (ありま|せん, してい|ます) onde a lista de frequência não corta;
+    // pedaço só de hiragana com até 3 letras é gramática, não palavra nova.
+    if (proprio.has(p) || p.length < 2 || (posto !== undefined && posto <= TETO[nivel].posto) || /^\p{Script=Hiragana}{1,3}$/u.test(p)) comuns++
     else raras.push(p)
   }
   return { comuns, raras }

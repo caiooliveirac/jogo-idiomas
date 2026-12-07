@@ -436,6 +436,90 @@ export const elenco = {
       intervaloCumprimento: 60,
     },
   },
+  // Kyoto (07/12): moradores reusam corpos do acervo já rigados e conferidos (figurantes do Tripo) com os
+  // clipes do Meshy; sem modelo próprio até o Caio aprovar conceito. O Haruto é o mesmo corpo em Freiburg e em Kyoto.
+  haruto: {
+    // Haruto, carpinteiro de templos: calmo, mãos ocupadas, cumprimenta com a cabeça
+    modelo: 'fig_trabalhador',
+    jeito: 'ereto',
+    altura: 1.7,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cintura', dur: [3, 5], peso: 2 },
+        { gesto: 'ocioso', dur: [5, 8], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 45,
+    },
+  },
+  tanaka: {
+    // Tanaka-san, dona da casa de chá: serve, cobra, conversa com as mãos
+    modelo: 'fig_senhora',
+    jeito: 'idoso',
+    altura: 1.58,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Walking_Woman'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [3, 5], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'cobrar'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 40,
+    },
+  },
+  mei: {
+    // Mei, aprendiz do Haruto: varre o templo (pegar/agachar), olha quem chega
+    modelo: 'fig_turista',
+    altura: 1.6,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      andar: ['Walking_Woman', 'Quick_Walk'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [3, 6], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'ouvir'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',

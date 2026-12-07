@@ -53,7 +53,7 @@ export function renderCadernoHtml(g: Game): string {
   const fios = g.city.fios ? lerCaderno(g.city.fios, c => has(g.state, c)) : []
   const pontos = pontosDoElo(g.state, g.city.lang)
   const prox = proximoElo(pontos)
-  const idioma = g.city.lang === 'fr' ? 'francês' : g.city.lang === 'de' ? 'alemão' : g.city.lang
+  const idioma = g.city.lang === 'fr' ? 'francês' : g.city.lang === 'de' ? 'alemão' : g.city.lang === 'ja' ? 'japonês' : g.city.lang
   const medalhas = (g.rpg.medalhas ?? []).filter(m => g.state.hero.collection.includes(`medalha-${m.id}`))
   const pendente = provaPendente(g.state, g.city.lang)
   const prova = pendente && g.city.provaElo ? ` · <b>prova para ${esc(ELO_NOME[pendente])}: ${esc(g.city.provaElo.npc)}, ${esc(g.city.provaElo.onde)}</b>` : ''

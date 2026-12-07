@@ -15,6 +15,7 @@ import { CAPITULO7 } from './freiburg-cap7.ts'
 import { CAPITULO8 } from './freiburg-cap8.ts'
 import { CAPITULO9 } from './freiburg-cap9.ts'
 import { comOpcoesExtras, EXTRAS_FREIBURG } from './opcoes-extras.ts'
+import { HARUTO } from './freiburg-haruto.ts'
 import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 import { PLACAS_FREIBURG, SPOTS_PLACAS } from './freiburg-placas.ts'
@@ -301,10 +302,12 @@ export const freiburg: CityContent = {
     { id: 'ana', who: 'ana', node: 'ana_oi', done: 'ana:c1', if: 'joris:abschied', capitulos: [{ node: 'ana_c2', if: 'ana:weg', done: 'ana:c2' }], at: { x: -19, z: 14 }, color: '#3a6ab0', modelo: 'base_young',
       // recém-chegada: anda devagar pela praça olhando o celular e os marcos
       ronda: { pontos: [{ x: -19, z: 14 }, { x: -8, z: 12 }, { x: 4, z: 8.5 }, { x: -4, z: 4 }, { x: -24, z: 9 }], velocidade: 1.2, parada: 7 } },
+    // O Japão entra na trama (freiburg-haruto.ts): Haruto, carpinteiro de Kyoto, perto do Fischbrunnen.
+    { id: 'haruto', who: 'haruto', node: 'haruto_oi', done: 'haruto:c1', capitulos: [{ node: 'haruto_c2', if: 'haruto:vogt', done: 'haruto:c2', outroDia: true }, { node: 'haruto_c3', if: ['haruto:sommer', 'sommer:c1'], done: 'haruto:c3', outroDia: true }], at: { x: 33, z: 7.5 }, color: '#3a3a5a', modelo: 'fig_trabalhador' },
     // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
     { id: 'vogt', who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }, { node: 'vogt_kaese', if: ['tem:bergkaese', 'vogt:c1'], done: 'vogt:kaese-c', outroDia: true }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
   ],
-  speakers: { schild: 'Schild', mosaik: 'Mosaik', hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast' },
+  speakers: { schild: 'Schild', mosaik: 'Mosaik', hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast', haruto: 'Haruto' },
   provaElo: { npc: 'Frau Hug', onde: 'no balcão da padaria' },
   fios: [...FIOS_FREIBURG, ...FIOS_JONAS],
   // O que os moradores lembram entre visitas: o enredo (capítulos, fios, carimbos e prêmios já dados) não volta a zero.
@@ -312,11 +315,11 @@ export const freiburg: CityContent = {
   spots: [{ id: 'krokodil-schild', at: { x: -14.5, z: 62.25 }, label: 'Schild am Kanal', kind: 'placa', speaker: 'schild',
     entries: [{ node: 'kroko_schild', if: ['kroko:wette', '!kroko:gesehen'] }] }, ...SPOTS_MOSAIK, ...SPOTS_PLACAS],
   memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
-    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:', 'kroko:', 'mosaik:'],
+    'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:', 'haruto:', 'kroko:', 'mosaik:'],
   dialog: {
-    A1: comVoltam('A1', comOpcoesExtras({ ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, 'A1', EXTRAS_FREIBURG)),
-    A2: comVoltam('A2', comOpcoesExtras({ ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...KROKODIL.A2, ...MOSAIK.A2 }, 'A2', EXTRAS_FREIBURG)),
-    B1: comVoltam('B1', comOpcoesExtras({ ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...KROKODIL.B1, ...MOSAIK.B1 }, 'B1', EXTRAS_FREIBURG)),
+    A1: comVoltam('A1', comOpcoesExtras({ ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...HARUTO.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, 'A1', EXTRAS_FREIBURG)),
+    A2: comVoltam('A2', comOpcoesExtras({ ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...HARUTO.A2, ...KROKODIL.A2, ...MOSAIK.A2 }, 'A2', EXTRAS_FREIBURG)),
+    B1: comVoltam('B1', comOpcoesExtras({ ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...HARUTO.B1, ...KROKODIL.B1, ...MOSAIK.B1 }, 'B1', EXTRAS_FREIBURG)),
   },
   barks: {
     A1: barks({
@@ -402,7 +405,7 @@ export const freiburg: CityContent = {
     { de: 'der Tee', pt: 'o chá', re: '\\bTee\\b' },
     { de: 'der Kuchen', pt: 'o bolo', re: 'Kuchen' },
     { de: 'die Milch', pt: 'o leite', re: 'Milch' },
-    { de: 'arbeiten', pt: 'trabalhar', re: '[Aa]rbeit\\w*' },
+    { de: 'arbeiten', pt: 'trabalhar', re: '\\w*[Aa]rbeit\\w*' },
     { de: 'duzen', pt: 'tratar por "du"', re: 'duzen' },
     { de: 'sägen', pt: 'serrar', re: '[Ss]äge\\w*|gesägt|sägen' },
     { de: 'Vorsicht!', pt: 'Cuidado!', re: 'Vorsicht' },
@@ -445,6 +448,8 @@ export const freiburg: CityContent = {
     { de: 'drüben', pt: 'ali do outro lado', re: 'drüben' },
     { de: 'geradeaus', pt: 'em frente', re: 'geradeaus' },
     { de: 'der Schreiner', pt: 'o marceneiro', re: 'Schreiner' },
+    { de: 'der Nagel', pt: 'o prego', re: 'Nagel' },
+    { de: 'der Tempel', pt: 'o templo', re: 'Tempel' },
     { de: 'das Krokodil', pt: 'o crocodilo', re: 'Krokodil' },
     { de: 'füttern', pt: 'alimentar (um bicho)', re: 'füttern' },
     { de: 'das Schild', pt: 'a placa', re: '\\bSchild\\b' },

@@ -135,7 +135,7 @@ export function validateContentPurity(fileName: string, source: string): Validat
   for (const match of stripped.matchAll(modules)) {
     const [, typeOnly, clause, , target] = match
     const local = /^\.\/(?!\.\.)[\w/-]+\.(?:ts|json)$/.test(target) && !target.includes('/../')
-    const core = /^(?:\.\.\/){1,2}core\/[\w-]+\.ts$/.test(target)
+    const core = /^(?:\.\.\/){1,2}core\/(?:[\w-]+\/)?[\w-]+\.ts$/.test(target)
     const schema = (target === '../core/pedagogia.ts' || target === '../../core/pedagogia.ts') &&
       /^\{\s*CHALLENGE_SCHEMA(?:\s*,\s*type\s+\w+)*\s*,?\s*\}\s*from\s*$/.test(clause.trim())
     if (!local && !(core && (typeOnly || schema))) {
