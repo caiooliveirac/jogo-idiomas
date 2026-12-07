@@ -1,0 +1,5 @@
+xian A1: 19 cenas, 145 falas, 6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+xian A2: 19 cenas, 145 falas, 9.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+xian B1: 19 cenas, 145 falas, 13.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+Nós novos: dentro da régua.
+EXIT=0
