@@ -60,10 +60,27 @@ export function amostrasRua(r: Rua, passo = 0.5, fracoes = [-0.5, -0.25, 0, 0.25
   return pts
 }
 
-export interface ProblemaRua { rua: string; code: string; message: string }
+/** Distância de um ponto à faixa (0 se dentro): coordenadas locais truncadas ao retângulo. */
+export function distanciaFaixa(g: GeometriaRua, p: Vec): number {
+  const dx = p.x - g.centro.x, dz = p.z - g.centro.z
+  const au = Math.max(-g.comprimento / 2, Math.min(g.comprimento / 2, dx * g.ux + dz * g.uz))
+  const an = Math.max(-g.largura / 2, Math.min(g.largura / 2, dx * g.nx + dz * g.nz))
+  return Math.hypot(dx - (g.ux * au + g.nx * an), dz - (g.uz * au + g.nz * an))
+}
 
-const dentro = (p: Vec, s: { x: number; z: number; w: number; d: number }) =>
-  Math.abs(p.x - s.x) <= s.w / 2 && Math.abs(p.z - s.z) <= s.d / 2
+/** Sobreposição exata entre a faixa (retângulo orientado) e um retângulo axis-aligned: SAT nos 4 eixos
+ * (u, n, x, z). Tocar na borda conta como sobreposição (conservador, como o `dentro` de pontos). */
+export function faixaTocaRetangulo(g: GeometriaRua, r: { x: number; z: number; w: number; d: number }): boolean {
+  const dx = r.x - g.centro.x, dz = r.z - g.centro.z
+  const hu = g.comprimento / 2, hn = g.largura / 2, hx = r.w / 2, hz = r.d / 2
+  if (Math.abs(dx * g.ux + dz * g.uz) > hu + hx * Math.abs(g.ux) + hz * Math.abs(g.uz)) return false
+  if (Math.abs(dx * g.nx + dz * g.nz) > hn + hx * Math.abs(g.nx) + hz * Math.abs(g.nz)) return false
+  if (Math.abs(dx) > hx + hu * Math.abs(g.ux) + hn * Math.abs(g.nx)) return false
+  if (Math.abs(dz) > hz + hu * Math.abs(g.uz) + hn * Math.abs(g.nz)) return false
+  return true
+}
+
+export interface ProblemaRua { rua: string; code: string; message: string }
 
 /** Valida todas as ruas do mapa: nome, números, tamanho, limites, caminhabilidade e sobreposição. */
 export function validarRuas(map: MapData): ProblemaRua[] {
@@ -87,15 +104,17 @@ export function validarRuas(map: MapData): ProblemaRua[] {
     if (r.largura < RUA_LARGURA_MIN) { add('rua-estreita', `largura ${r.largura} m < ${RUA_LARGURA_MIN} m`); continue }
     const b = map.bounds
     if (cantosRua(r).some(c => c.x < b.minX || c.x > b.maxX || c.z < b.minZ || c.z > b.maxZ)) add('rua-fora', 'canto fora dos limites do mapa')
-    const pts = amostrasRua(r)
+    const pts = amostrasRua(r, 0.25)
     const bloqueado = pts.find(p => isBlocked(map, p))
     if (bloqueado) add('rua-bloqueada', `ponto (${bloqueado.x.toFixed(1)}, ${bloqueado.z.toFixed(1)}) não é caminhável`)
+    // Sobreposição exata (não por amostragem): um banco ou árvore no meio da faixa, entre as linhas de
+    // amostra, reprova do mesmo jeito — o motor vale para qualquer largura e diagonal nas próximas cidades.
     solidos ??= [...map.boxes.flatMap(buildingSolids), ...furnishings(map), ...(map.extraSolids ?? [])].filter(s => s.top > 0)
-    const solido = pts.find(p => solidos!.some(s => dentro(p, s)))
+    const solido = solidos!.find(s => faixaTocaRetangulo(g, s))
     if (solido) add('rua-sobre-solido', `faixa passa por dentro de prédio ou móvel em (${solido.x.toFixed(1)}, ${solido.z.toFixed(1)})`)
-    const verde = pts.find(p => map.props.some(o => (o.kind === 'arvore' || o.kind === 'fonte') && Math.hypot(p.x - o.x, p.z - o.z) < (o.r ?? 0.6)))
+    const verde = map.props.find(o => (o.kind === 'arvore' || o.kind === 'fonte') && distanciaFaixa(g, o) <= (o.r ?? 0.6))
     if (verde) add('rua-sobre-prop', `faixa passa por árvore ou fonte em (${verde.x.toFixed(1)}, ${verde.z.toFixed(1)})`)
-    const canal = pts.find(p => (map.canais ?? []).some(c => dentro(p, c)))
+    const canal = (map.canais ?? []).find(c => faixaTocaRetangulo(g, c))
     if (canal) add('rua-sobre-canal', `faixa passa por canal em (${canal.x.toFixed(1)}, ${canal.z.toFixed(1)})`)
   }
   return erros
