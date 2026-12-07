@@ -20,3 +20,4 @@ papel e lugar · rotina por dia da semana · o que sabe e a quem encaminha quand
 Tropeços (modelo `strasbourg-dedicace.ts`; detalhe no vault `codigo/dialogo`): `fim` esconde capítulo posterior → `antes: true`; visita nova só guarda `theo:*`/`pista:*`; escolha certa condicionada pede par `flag`/`!flag`; `\\b` falha após acento no `lexicon`.
 
 **5. Provar:** `npm run lexico` (falas dentro da régua: skill `jogo-aprender`), `npm run consequencias` (a flag que você tratou sai da lista), `npm run check`. No PR: quem lembra o quê, e o que só o Caio julga jogando.
+Norte: `curriculo: [ids]` no morador e nas cenas (skill `jogo-curso`).

@@ -56,7 +56,7 @@ const starter: Licao[] = [
   { secao: 'Lesson 5', can: [
     ['falar-de-gostos', 'fe', 'Dizer de que comidas gosta e não gosta', ['〜が好きです', '〜は好きじゃないです'], ['~ ga suki desu', '~ wa suki ja nai desu'], true],
     ['gostos-comida-japonesa', 'fe', 'Perguntar e responder sobre comida japonesa de que gosta ou não, recusando com educação', ['ちょっと…', 'わさびはちょっと'], ['chotto…', 'wasabi wa chotto'], true],
-    ['aceitar-bebida', 'fe', 'Responder quando oferecem bebida, dizendo o que quer', ['おちゃ、のみますか', 'はい、いただきます'], ['ocha, nomimasu ka', 'hai, itadakimasu'], true],
+    ['aceitar-bebida', 'fe', 'Responder quando oferecem bebida, dizendo o que quer', ['いかがですか', 'のみますか', 'いただきます'], ['ikaga desu ka', 'nomimasu ka', 'itadakimasu'], true],
     ['falar-do-cafe-da-manha', 'fe', 'Perguntar e dizer o que come no café da manhã', ['朝ご飯', 'あまり食べません'], ['asagohan', 'amari tabemasen']],
     ['postar-foto-de-comida', 'w', 'Escrever legenda simples para foto de comida'],
   ], gram: [
