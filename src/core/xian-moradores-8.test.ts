@@ -37,7 +37,8 @@ function distSegmento(p: Vec, a: Vec, b: Vec) {
 
 describe("Xi'an: de 5 para 8 moradores com corpo do elenco (#384)", () => {
   it('os 5 antigos seguem nas posições 0..4 e os 3 novos vêm em 5..7, cada um com nó, falante, memória e currículo', () => {
-    expect(xian.npcs.map(n => n.id)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
+    // (#437) Fāng Lì e Sū Jìng vêm depois, em 8..9: aqui só os 8 primeiros (xian-moradores-10.test.ts cobre o resto)
+    expect(xian.npcs.slice(0, 8).map(n => n.id)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
     expect(xian.npcs.slice(0, 5).map(n => n.node)).toEqual(['xiaoyun_beiyuanmen', 'laoma_paomo', 'laobai_roujiamo', 'yangayi_piying', 'laozhou_gulou'])
     for (const m of NOVOS) {
       const n = xian.npcs.find(x => x.id === m.id)!
@@ -139,7 +140,7 @@ describe("Xi'an: de 5 para 8 moradores com corpo do elenco (#384)", () => {
 
   it('8 corpos distintos, todos no elenco sob a mesma chave, adultos (1,55–1,85 m) e com .glb no acervo', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number }>
-    const modelos = xian.npcs.map(n => n.modelo!)
+    const modelos = xian.npcs.slice(0, 8).map(n => n.modelo!)
     expect(new Set(modelos).size).toBe(8)
     for (const n of xian.npcs) {
       expect(papeis[n.id], n.id).toBeDefined()
@@ -192,7 +193,7 @@ describe("Xi'an: de 5 para 8 moradores com corpo do elenco (#384)", () => {
 
   it('metas: Xi\'an passa a ter exatamente 8 moradores com corpo do elenco', () => {
     const r = medir(xianMapa, xian)
-    expect(r.npcs).toBe(8)
-    expect(r.nomes.npcs).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
+    expect(r.npcs).toBeGreaterThanOrEqual(8)
+    expect(r.nomes.npcs?.slice(0, 8)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
   })
 })
