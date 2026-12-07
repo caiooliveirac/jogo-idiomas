@@ -9,6 +9,7 @@ const p = (n: Level, a1: string, a2: string, b1: string) => (n === 'A1' ? a1 : n
 
 const capitulo = (n: Level): Dialog => ({
   hug_karte: {
+    curriculo: ['de.can.conversar-a-mesa', 'de.can.falar-de-tempo-e-planos', 'de.gram.adjetivo-com-sein', 'de.gram.pronomes-acusativo-e-fuer'],
     lines: [
       { who: 'hug', de: p(n, 'Die Karte ist voll!', 'Ihre Stempelkarte ist voll!', 'Schauen Sie: Ihre Stempelkarte ist voll, zehn Stempel!'), pt: 'Seu cartão de carimbos está cheio!' },
       { who: 'hug', de: p(n, 'Ein Nusszopf für Sie. Von mir!', 'Dafür gibt es einen Nusszopf, von mir!', 'Dafür bekommen Sie einen Nusszopf, natürlich von mir.'), pt: 'Por isso, uma trança de nozes de graça!' },
@@ -22,6 +23,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   sommer_kaffee: {
+    curriculo: ['de.can.falar-de-saude-e-conselhos', 'de.can.perguntar-como-esta', 'de.gram.pronomes-acusativo-e-fuer', 'de.gram.pronomes-pessoais-dativo'],
     lines: [
       { who: 'sommer', de: p(n, 'Ach, heute geht es mir nicht gut.', 'Ach, heute geht es mir nicht so gut.', 'Ach, heute geht es mir nicht so gut, die Uhren lassen mich nicht schlafen.'), pt: 'Ah, hoje não estou muito bem.' },
     ],
@@ -35,6 +37,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   mia_apfel: {
+    curriculo: ['de.can.falar-de-preferencias-alimentares', 'de.gram.moegen-e-moechten', 'de.gram.pronomes-acusativo-e-fuer', 'de.gram.pronomes-indefinidos'],
     lines: [
       { who: 'mia', de: p(n, 'Ich möchte etwas essen!', 'Ich möchte so gern etwas essen!', 'Ich möchte etwas essen, aber Papa ist noch am Stand.'), pt: 'Quero comer alguma coisa!' },
     ],

@@ -1,0 +1,68 @@
+## fatia --nivel A2 -- fangli
+
+
+# fangli · xian · A2 · nome: Fāng Lì
+npc fangli em (-45.5, 4) abre fangli_shouji · encerra com fangli:shouji · modelo player_f
+
+## fangli_shouji
+  fangli: 你好！我叫方丽，在北广济街修手机。
+  fangli: 老马说你吃了他的羊肉泡馍，好吃吧？ [se laoma:pediu]
+  fangli: 苏静说她给你送了快递，你住在鼓楼附近吧？ [se sujing:kuaidi]
+  fangli: 你的手机怎么了？
+  > 我的手机好了，能修吗？  (erro)
+  > 我的手机坏了，不能扫码了，能修吗？  (ok · efeito fechar · grava fangli:shouji)
+  > 西安的区号是多少？  (ok · info)
+
+flags: fangli:shouji (grava 1, lembra 1) · laoma:pediu (grava 1, lembra 1) · sujing:kuaidi (grava 1, lembra 1)
+## fatia --nivel A2 -- sujing
+
+
+# sujing · xian · A2 · nome: Sū Jìng
+npc sujing em (-20, -52) abre sujing_kuaidi · encerra com sujing:kuaidi · modelo base_young
+
+## sujing_kuaidi
+  sujing: 喂？老白在吗？我是送快递的。
+  sujing: 不在？那请他给我打电话，谢谢。
+  sujing: 你好！我叫苏静，在这几条街送快递。
+  sujing: 小云说来了一个巴西人，就是你吧？ [se xiaoyun:oi]
+  sujing: 方丽说你的手机好了，我能给你打电话了！ [se fangli:shouji]
+  sujing: 我这里有一个巴西人的快递。你住在哪儿？
+  > 我是在鼓楼附近。  (erro)
+  > 我住在鼓楼附近，北院门那儿。  (ok · efeito fechar · grava sujing:kuaidi)
+  > 这里为什么叫北院门？  (ok · info)
+
+flags: fangli:shouji (grava 1, lembra 1) · sujing:kuaidi (grava 1, lembra 1) · xiaoyun:oi (grava 1, lembra 1)
+## fatia --nivel B1 -- fangli
+
+
+# fangli · xian · B1 · nome: Fāng Lì
+npc fangli em (-45.5, 4) abre fangli_shouji · encerra com fangli:shouji · modelo player_f
+
+## fangli_shouji
+  fangli: 你好！我叫方丽，在北广济街修手机已经十年了，什么手机都会修。
+  fangli: 老马跟我说，你在他店里吃了很多羊肉泡馍，我们这条街的人都知道了！ [se laoma:pediu]
+  fangli: 苏静刚才说，她把快递送到你那儿了。你住在鼓楼附近，离我这儿不远嘛！ [se sujing:kuaidi]
+  fangli: 你的手机怎么了？哪儿坏了？
+  > 我的手机好了，不能扫码了，能修吗？  (erro)
+  > 麻烦你帮我看看，我的手机坏了，不能扫码了，能修吗？  (ok · efeito fechar · grava fangli:shouji)
+  > 西安的区号是多少？  (ok · info)
+
+flags: fangli:shouji (grava 1, lembra 1) · laoma:pediu (grava 1, lembra 1) · sujing:kuaidi (grava 1, lembra 1)
+## fatia --nivel B1 -- sujing
+
+
+# sujing · xian · B1 · nome: Sū Jìng
+npc sujing em (-20, -52) abre sujing_kuaidi · encerra com sujing:kuaidi · modelo base_young
+
+## sujing_kuaidi
+  sujing: 喂？老白在吗？我是送快递的，这儿有他的快递。
+  sujing: 不在啊？那麻烦你请他给我打电话，我下午再送过去。
+  sujing: 你好！我叫苏静，这几条街的快递都是我送的，每个人我都认识。
+  sujing: 小云跟我说，北院门来了一个会说中文的巴西人，就是你吧？ [se xiaoyun:oi]
+  sujing: 方丽说你的手机已经好了，以后有你的快递，我就直接给你打电话。 [se fangli:shouji]
+  sujing: 我这里正好有一个巴西人的快递，可是地址写得不清楚。你住在哪儿？
+  > 我是鼓楼附近的，离北院门不远。  (erro)
+  > 我住在鼓楼附近，离北院门不远。  (ok · efeito fechar · grava sujing:kuaidi)
+  > 这里为什么叫北院门？  (ok · info)
+
+flags: fangli:shouji (grava 1, lembra 1) · sujing:kuaidi (grava 1, lembra 1) · xiaoyun:oi (grava 1, lembra 1)

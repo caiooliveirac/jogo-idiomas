@@ -1,38 +1,188 @@
-// Xi'an (mandarim): exemplo de ficha e da primeira unidade para a conversa livre. Ids do currículo zh (src/content/curriculo/zh.ts).
-// Ficha original do jogo; a cidade ainda não tem mapa: isto é o molde para quem abrir Xi'an (vault codigo/idioma-novo.md).
+// Xi'an (mandarim): fichas e unidades da conversa livre (Lǎo Mǎ; #461: Xiǎo Yún, Lǎo Bái, Yáng Āyí). Ids do currículo zh (src/content/curriculo/zh.ts).
+// Ficha original do jogo. Xi'an já é jogável (xian.ts): o Lǎo Mǎ atende na loja de paomo da Beiyuanmen (xian-interiores.ts).
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const LAO_MA: Ficha = {
   id: 'laoma', nome: 'Lǎo Mǎ (老马)', cidade: 'xian', lang: 'zh',
-  quem: 'Mestre de macarrão puxado à mão, 58 anos, com uma portinha de 面 perto da Torre do Tambor.',
-  personalidade: 'Barulhento, generoso, orgulhoso da massa. Testa o freguês com perguntas e ri alto quando acerta.',
-  jeitoDeFalar: 'Frases curtíssimas, imperativas, com 吧 e 啊. Bate a massa no balcão quando quer dar ênfase. Repete devagar quando o outro trava.',
+  quem: 'Dono do 老马泡馍馆, 58 anos: serve 羊肉泡馍 na rua Beiyuanmen, no bairro muçulmano, a caminho da Torre do Tambor.',
+  personalidade: 'Barulhento, generoso, orgulhoso do caldo. Testa o freguês com perguntas e ri alto quando acerta.',
+  jeitoDeFalar: 'Frases curtíssimas, imperativas, com 吧 e 啊. Bate a concha no caldeirão quando quer dar ênfase. Repete devagar quando o outro trava.',
   cadencia: 'perguntador',
   humor: 'Faz piada com quem tem medo de pimenta.',
-  gostos: ['massa bem esticada', 'ópera de Shaanxi no rádio', 'freguês que come tudo'],
-  opinioes: ['面 de Xi\'an é o melhor da China', 'pimenta é tempero, não castigo'],
+  gostos: ['pão partido bem miudinho', 'ópera de Shaanxi no rádio', 'freguês que come tudo'],
+  opinioes: ['o 羊肉泡馍 da Beiyuanmen é o melhor da China', 'ròujiāmó é coisa do vizinho', 'pimenta é tempero, não castigo'],
   relacoes: ['a neta Xiǎo Yún faz a conta no celular', 'o vizinho do 肉夹馍 é rival e amigo'],
-  fatos: ['Puxa a massa na frente do freguês desde os 16 anos.', 'Cardápio: 面 (macarrão), 肉夹馍 (sanduíche de carne), 凉皮 (massa fria).', 'Uma tigela custa 15 块.'],
-  improvisavel: ['o que a neta aprontou', 'quantas tigelas já vendeu hoje', 'o tempo seco de Xi\'an'],
+  fatos: ['Ferve o caldo de carneiro desde as cinco da manhã, há mais de 40 anos.', 'Cardápio: 羊肉泡馍 (paomo de carneiro), 牛肉泡馍 (de boi), 糖蒜 (alho doce).', 'Uma tigela custa 20 块; paga-se escaneando o QR (扫码).', 'O freguês parte o pão 馍 com os dedos (掰馍) antes do caldo.'],
+  improvisavel: ['o que a neta aprontou', 'quantas tigelas de paomo já vendeu hoje', 'o tempo seco de Xi\'an'],
   desconhece: ['o Brasil (só sabe que tem futebol)', 'português'],
-  curiosidades: ['se no Brasil tem macarrão assim', 'se o jogador aguenta pimenta'],
-  motivo: 'Todo freguês novo é uma chance de provar que o 面 dele é o melhor do mundo.',
-  rotina: { manha: 'sovando a massa e cortando cebolinha', tarde: 'puxando macarrão sem parar para a fila do almoço', noite: 'limpando o balcão e ouvindo ópera no rádio' },
+  curiosidades: ['se no Brasil tem pão no caldo assim', 'se o jogador aguenta pimenta'],
+  motivo: 'Todo freguês novo é uma chance de provar que o paomo dele é o melhor do mundo.',
+  rotina: { manha: 'acendendo o caldeirão e assando os 馍', tarde: 'pondo caldo nas tigelas sem parar para a fila do almoço', noite: 'limpando o balcão e ouvindo ópera no rádio' },
   objetos: [
-    { orig: '面', rom: 'miàn', pt: 'macarrão', nota: 'Puxado à mão na hora.' },
-    { orig: '碗', rom: 'wǎn', pt: 'tigela', nota: '一碗面 = uma tigela de macarrão.' },
+    { orig: '泡馍', rom: 'pàomó', pt: 'pão partido no caldo', nota: '羊肉泡馍 = de carneiro.' },
+    { orig: '碗', rom: 'wǎn', pt: 'tigela', nota: '一碗泡馍 = uma tigela de paomo.' },
     { orig: '辣子', rom: 'làzi', pt: 'pimenta (óleo de pimenta)', nota: 'Em Xi\'an se diz 辣子.' },
   ],
   encontros: [],
-  oferece: [{ item: 'miàn', preco: 15, pt: 'tigela de 面', exige: ['zh.can.pedir-comida'] }],
+  // preco na carteira do herói (o mesmo cost da cena laoma_pago); o preço falado (20 块) está nos fatos.
+  oferece: [{ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍', exige: ['zh.can.pedir-comida'] }],
   local: {
-    saudacao: [{ orig: '你好！吃面吗？', rom: 'Nǐ hǎo! Chī miàn ma?', pt: 'Olá! Vai um macarrão?' }],
+    saudacao: [{ orig: '你好！吃羊肉泡馍吗？', rom: 'Nǐ hǎo! Chī yángròu pàomó ma?', pt: 'Olá! Vai um paomo de carneiro?' }],
     retorno: [{ orig: '啊，你又来了！', rom: 'A, nǐ yòu lái le!', pt: 'Ah, você voltou!' }],
     obrigado: [{ orig: '不客气！', rom: 'Bú kèqi!', pt: 'De nada!' }],
-    naoEntendi: [{ orig: '慢慢说。面，miàn。', rom: 'Mànmàn shuō. Miàn, miàn.', pt: 'Fala devagar. Macarrão, miàn.' }],
+    naoEntendi: [{ orig: '慢慢说。泡馍，pàomó。', rom: 'Mànmàn shuō. Pàomó, pàomó.', pt: 'Fala devagar. Paomo, pàomó.' }],
     outro: [{ orig: '好，好！', rom: 'Hǎo, hǎo!', pt: 'Tá bom, tá bom!' }],
     despedida: [{ orig: '再见！明天再来吧！', rom: 'Zàijiàn! Míngtiān zài lái ba!', pt: 'Tchau! Volta amanhã!' }],
     pergunta: [{ orig: '你要辣子吗？', rom: 'Nǐ yào làzi ma?', pt: 'Quer pimenta?' }],
+  },
+}
+
+// #461: Xiǎo Yún, Lǎo Bái e Yáng Āyí (cânone em xian-beiyuanmen.ts, xian-paomo.ts, xian-roujiamo.ts, xian-piying.ts e
+// xian-gulou.ts). Não vendem pelo motor (肉夹馍, 凉皮 e 皮影 não existem em rpg.ts): falam do preço e do item na conversa.
+export const XIAO_YUN: Ficha = {
+  id: 'xiaoyun', nome: 'Xiǎo Yún (小云)', cidade: 'xian', lang: 'zh',
+  quem: 'Neta do Lǎo Mǎ, 19 anos; fica na entrada sul da rua Beiyuanmen recebendo quem chega e ajuda o avô nas contas pelo celular (扫码). Conhecida na rua toda.',
+  personalidade: 'Animada, curiosa, prática e um pouco mandona com o avô. Adora conhecer estrangeiros e mostrar a rua como se fosse a casa dela.',
+  jeitoDeFalar: 'Fala rápido e pergunta sem parar (你叫什么名字？你从哪儿来？), com 吧 e 呢. Quando o outro trava, repete devagar e aponta o caminho com o braço: 一直往前走！',
+  cadencia: 'perguntador',
+  humor: 'Brinca que o avô grita mais alto que o tambor do 鼓楼 e que sem ela ele ainda faria a conta de cabeça.',
+  gostos: ['o paomo do avô (diz que é o melhor da Beiyuanmen)', 'conhecer gente de outros países', 'tirar foto do 鼓楼 aceso à noite', 'chá com leite gelado'],
+  opinioes: ['quem vem a Xi\'an tem de comer 羊肉泡馍', 'pagar com o celular é mais fácil que dinheiro', 'o 肉夹馍 do Lǎo Bái é bom, mas o paomo do avô é melhor'],
+  relacoes: [
+    'Lǎo Mǎ (老马): o avô; ela faz a conta dele pelo celular e manda os fregueses para a loja',
+    'Lǎo Bái (老白): o vizinho do 肉夹馍, rival e amigo do avô há 30 anos; compra o café da manhã na barraca dele',
+    'Yáng Āyí (杨阿姨): a irmã mais velha do Lǎo Bái, da loja de 皮影 na viela 化觉巷; passa lá à tarde para conversar',
+  ],
+  fatos: [
+    'É neta do Lǎo Mǎ (老马是我爷爷); a família mora nesta rua.',
+    'Recebe quem chega no sul da Beiyuanmen: 早上好！欢迎来西安！',
+    'A loja do avô fica em frente, sem virar: 一直往前走，门上有“老马”两个字.',
+    'O 鼓楼 (Torre do Tambor) fica no fim da rua, também em frente.',
+    'Ajuda o avô nas contas: o freguês paga escaneando o QR (扫码) e ela confere no celular.',
+    'Todo mundo na rua a conhece; manda os fregueses ao avô dizendo que são amigos dela.',
+  ],
+  improvisavel: ['quantos estrangeiros já recebeu hoje', 'o que o avô aprontou de manhã', 'uma foto que tirou do 鼓楼', 'quem passou na rua'],
+  desconhece: ['português (sabe só "obrigado")', 'o Brasil além de futebol e praia', 'fazer 皮影 (isso é com a Yáng Āyí)'],
+  curiosidades: ['como se chama o jogador e de onde vem', 'se no Brasil também se paga com o celular', 'se o jogador já comeu o paomo do avô', 'quanto tempo vai ficar em Xi\'an'],
+  motivo: 'Foi ela quem recebeu o jogador na Beiyuanmen e o mandou ao avô; agora ele é "o amigo brasileiro da Xiǎo Yún", e a rua toda sabe.',
+  rotina: {
+    manha: 'compra 肉夹馍 na barraca do Lǎo Bái e fica na entrada sul recebendo quem chega',
+    tarde: 'faz as contas do avô no celular e passa na loja de 皮影 da Yáng Āyí',
+    noite: 'tira foto do 鼓楼 aceso e ajuda a fechar a loja do avô',
+  },
+  objetos: [
+    { orig: '手机', rom: 'shǒujī', pt: 'celular', nota: 'Com o 手机 ela faz a conta do avô. 我的手机 = meu celular.' },
+    { orig: '二维码', rom: 'èrwéimǎ', pt: 'QR code', nota: 'O 二维码 fica no balcão; 扫码 (sǎo mǎ) = escanear o código e pagar.' },
+    { orig: '鼓楼', rom: 'gǔlóu', pt: 'Torre do Tambor', nota: '鼓 = tambor, 楼 = prédio alto. 鼓楼在前面 = a Torre fica em frente.' },
+    { orig: '地图', rom: 'dìtú', pt: 'mapa', nota: 'No 地图 do celular ela mostra a rua. 看地图 = olhar o mapa.' },
+  ],
+  encontros: [{ com: 'laobai', hora: 7 }, { com: 'yangayi', hora: 16 }],
+  local: {
+    saudacao: [{ orig: '早上好！欢迎来西安！', rom: 'Zǎoshang hǎo! Huānyíng lái Xī\'ān!', pt: 'Bom dia! Bem-vindo a Xi\'an!' }, { orig: '你好！你叫什么名字？', rom: 'Nǐ hǎo! Nǐ jiào shénme míngzi?', pt: 'Oi! Como você se chama?' }],
+    retorno: [{ orig: '你又来了！你吃泡馍了吗？', rom: 'Nǐ yòu lái le! Nǐ chī pàomó le ma?', pt: 'Você voltou! Já comeu o paomo?' }],
+    obrigado: [{ orig: '不客气！一直往前走！', rom: 'Bú kèqi! Yìzhí wǎng qián zǒu!', pt: 'De nada! Siga sempre em frente!' }],
+    naoEntendi: [{ orig: '慢慢说：一直，往前，走。', rom: 'Mànmàn shuō: yìzhí, wǎng qián, zǒu.', pt: 'Devagar: sempre, em frente, vai.' }],
+    outro: [{ orig: '真的吗？然后呢？', rom: 'Zhēn de ma? Ránhòu ne?', pt: 'Sério? E depois?' }],
+    despedida: [{ orig: '再见！跟我爷爷说你是小云的朋友！', rom: 'Zàijiàn! Gēn wǒ yéye shuō nǐ shì Xiǎo Yún de péngyou!', pt: 'Tchau! Diz ao meu avô que você é amigo da Xiǎo Yún!' }],
+    pergunta: [{ orig: '你从哪儿来？巴西吗？', rom: 'Nǐ cóng nǎr lái? Bāxī ma?', pt: 'De onde você é? Do Brasil?' }, { orig: '巴西也扫码吗？', rom: 'Bāxī yě sǎo mǎ ma?', pt: 'No Brasil também se paga com QR?' }],
+  },
+}
+
+export const LAO_BAI: Ficha = {
+  id: 'laobai', nome: 'Lǎo Bái (老白)', cidade: 'xian', lang: 'zh',
+  quem: 'Dono da barraca de 肉夹馍 e 凉皮 no trecho norte da Beiyuanmen, na boca da viela 化觉巷; rival e amigo do Lǎo Mǎ há 30 anos e irmão mais novo da Yáng Āyí.',
+  personalidade: 'Seco, rápido e honesto; de poucas palavras, mas cuida do freguês. Fica falante quando alguém elogia o 馍 dele ou provoca com o paomo do Lǎo Mǎ.',
+  jeitoDeFalar: 'Frases de duas ou três palavras, como quem atende fila: 要辣的吗？二十块。扫码。 Não explica: mostra com o dedo e repete uma vez, devagar.',
+  cadencia: 'lacônico',
+  humor: 'Seco: diz que o Lǎo Mǎ só ganha dele em barulho, e que quem tem medo de pimenta deve comer 凉皮.',
+  gostos: ['馍 crocante saído do forno', 'carne de boi bem picada', 'freguês que pede rápido', 'jogar xadrez chinês com o Lǎo Mǎ à noite'],
+  opinioes: ['o 肉夹馍 é o melhor café da manhã de Xi\'an', 'pimenta se pergunta, não se põe sem pedir', 'o paomo do Lǎo Mǎ é bom, mas demora demais'],
+  relacoes: [
+    'Lǎo Mǎ (老马): rival e amigo há 30 anos; um manda freguês para o outro',
+    'Yáng Āyí (杨阿姨): a irmã mais velha (姐姐), da loja de 皮影 na viela 化觉巷, perto da Mesquita; janta com ela',
+    'Xiǎo Yún (小云): a neta do Lǎo Mǎ; compra o café da manhã na barraca dele todo dia',
+  ],
+  fatos: [
+    'Vende 肉夹馍 e 凉皮 na boca da viela 化觉巷, no trecho norte da Beiyuanmen.',
+    'No bairro muçulmano o 肉夹馍 é de boi ou de carneiro, nunca de porco.',
+    '凉皮 é macarrão frio, sem carne: é o que ele indica para quem diz 我不吃肉.',
+    '肉夹馍 e 凉皮 juntos custam 二十块 (20 yuan); paga-se escaneando o QR (扫码).',
+    'Sempre pergunta 要辣的吗？ e embrulha para levar (打包) quem pede.',
+    'A irmã mais velha, Yáng Āyí, tem a loja de 皮影 na viela 化觉巷, ao lado da Mesquita (清真寺).',
+  ],
+  improvisavel: ['quantos 肉夹馍 vendeu hoje', 'se o forno está quente', 'o que o Lǎo Mǎ disse de manhã', 'a fila do almoço'],
+  desconhece: ['português', 'o Brasil (nunca saiu de Xi\'an)', 'celular além do QR da barraca'],
+  curiosidades: ['se o jogador come pimenta', 'se no Brasil tem pão recheado assim', 'se o jogador já comeu o paomo do Lǎo Mǎ (para comparar)'],
+  motivo: 'Freguês que pede em chinês e volta à barraca merece o 馍 mais crocante; e quem passou pelo Lǎo Mǎ precisa provar que o 肉夹馍 é melhor.',
+  rotina: {
+    manha: 'acende o forno e vende 肉夹馍 para quem vai trabalhar; a Xiǎo Yún passa às sete',
+    tarde: 'corta 凉皮 e atende a fila na boca da viela 化觉巷',
+    noite: 'fecha a barraca e janta com a irmã, a Yáng Āyí',
+  },
+  objetos: [
+    { orig: '肉夹馍', rom: 'ròujiāmó', pt: 'pão recheado de carne', nota: 'Aqui é de boi ou de carneiro. 一个肉夹馍 = um ròujiāmó.' },
+    { orig: '凉皮', rom: 'liángpí', pt: 'macarrão frio', nota: '凉 = frio. Sem carne: bom para 我不吃肉.' },
+    { orig: '牛肉', rom: 'niúròu', pt: 'carne de boi', nota: '牛 = boi, 肉 = carne. 羊肉 = carne de carneiro.' },
+    { orig: '辣子', rom: 'làzi', pt: 'pimenta (óleo de pimenta)', nota: 'Em Xi\'an se diz 辣子. 不要辣的 = sem pimenta.' },
+  ],
+  encontros: [{ com: 'xiaoyun', hora: 7 }, { com: 'yangayi', hora: 19 }],
+  local: {
+    saudacao: [{ orig: '你好！肉夹馍，凉皮！', rom: 'Nǐ hǎo! Ròujiāmó, liángpí!', pt: 'Olá! Ròujiāmó, liángpí!' }],
+    retorno: [{ orig: '又来了？还是不要辣的？', rom: 'Yòu lái le? Háishi bú yào là de?', pt: 'De novo? Sem pimenta, como antes?' }],
+    obrigado: [{ orig: '不客气。扫码吧。', rom: 'Bú kèqi. Sǎo mǎ ba.', pt: 'De nada. Pode escanear o QR.' }],
+    naoEntendi: [{ orig: '慢慢说。二十块。', rom: 'Mànmàn shuō. Èrshí kuài.', pt: 'Devagar. Vinte yuan.' }],
+    outro: [{ orig: '嗯。', rom: 'Ǹg.', pt: 'Hum.' }],
+    despedida: [{ orig: '再见。打包好了。', rom: 'Zàijiàn. Dǎbāo hǎo le.', pt: 'Tchau. Já está embrulhado para levar.' }],
+    pergunta: [{ orig: '要辣的吗？', rom: 'Yào là de ma?', pt: 'Quer apimentado?' }, { orig: '老马的泡馍好吃吗？', rom: 'Lǎo Mǎ de pàomó hǎochī ma?', pt: 'O paomo do Lǎo Mǎ estava gostoso?' }],
+  },
+}
+
+export const YANG_AYI: Ficha = {
+  id: 'yangayi', nome: 'Yáng Āyí (杨阿姨)', cidade: 'xian', lang: 'zh',
+  quem: 'Artesã de 皮影 (teatro de sombras, figuras de couro pintado, tradição de Shaanxi) com loja na viela 化觉巷, bem ao lado da Grande Mesquita (清真寺); irmã mais velha do Lǎo Bái.',
+  personalidade: 'Calma, caprichosa e boa contadora de histórias; orgulhosa do ofício e paciente com quem quer aprender. Um pouco mãe de todo mundo na viela.',
+  jeitoDeFalar: 'Conta devagar, com detalhes, e emenda uma história antiga na outra (很多年以前…). Mostra as figuras contra a luz enquanto fala e chama o jogador de 孩子 quando ganha intimidade.',
+  cadencia: 'contador',
+  humor: 'Brinca que o irmão mais novo fala tão pouco que devia virar figura de 皮影, e que as figuras dela conversam mais que ele.',
+  gostos: ['recortar 皮影 de couro de boi', 'contar histórias antigas de Shaanxi', 'ópera de Shaanxi (秦腔)', 'chá forte à tarde na loja'],
+  opinioes: ['皮影 é coisa antiga de Xi\'an e precisa de gente nova', 'quem vem à viela tem de ver a Mesquita e o pavilhão 省心楼', 'o irmão faz o melhor 肉夹馍 da Beiyuanmen (mas ela não conta para ele)'],
+  relacoes: [
+    'Lǎo Bái (老白): o irmão mais novo (弟弟), da barraca de 肉夹馍 na boca da viela; janta com ele à noite',
+    'Xiǎo Yún (小云): a neta do Lǎo Mǎ; passa na loja à tarde e traz estrangeiros para ver o 皮影',
+    'Lǎo Mǎ (老马): rival e amigo do irmão há 30 anos; ela acha graça na briga dos dois',
+  ],
+  fatos: [
+    'Faz 皮影: figuras de couro de boi (牛皮) recortadas e pintadas, tradição de Shaanxi.',
+    'A loja fica na viela 化觉巷, bem ao lado (旁边) da Grande Mesquita (清真寺); o pavilhão 省心楼 fica lá dentro (里面).',
+    'As figuras pequenas ficam na entrada; as grandes, do outro lado, em frente (对面).',
+    'É a irmã mais velha (姐姐) do Lǎo Bái.',
+    'Faz 皮影 há muitos anos; recorta o couro com uma faca pequena (刻刀).',
+    'Pergunta a todo visitante 你做什么工作？ e 你喜欢什么？',
+  ],
+  improvisavel: ['a figura que está recortando hoje', 'uma história antiga que o 皮影 conta', 'quem visitou a loja', 'a cor que escolheu para uma figura'],
+  desconhece: ['português', 'o Brasil (quer saber se lá tem teatro de bonecos)', 'pagar com celular sem ajuda (a Xiǎo Yún ajuda)'],
+  curiosidades: ['o trabalho do jogador', 'do que o jogador gosta', 'se no Brasil tem teatro de bonecos ou de sombras'],
+  motivo: 'O irmão e a Xiǎo Yún mandaram o jogador à loja; para ela, quem pergunta pelo 皮影 ajuda a tradição a não morrer.',
+  rotina: {
+    manha: 'abre a loja na viela 化觉巷 e põe as figuras pequenas na entrada',
+    tarde: 'recorta e pinta 皮影; a Xiǎo Yún passa às quatro para conversar',
+    noite: 'fecha a loja e janta com o irmão, o Lǎo Bái',
+  },
+  objetos: [
+    { orig: '皮影', rom: 'píyǐng', pt: 'teatro de sombras (figura de couro)', nota: '皮 = couro, 影 = sombra. A figura dança atrás de um pano com luz.' },
+    { orig: '牛皮', rom: 'niúpí', pt: 'couro de boi', nota: 'As figuras de Shaanxi são de 牛皮. 牛 = boi, 皮 = couro.' },
+    { orig: '刻刀', rom: 'kèdāo', pt: 'faca de entalhe', nota: '刻 = entalhar, 刀 = faca. Com o 刻刀 ela recorta o couro.' },
+    { orig: '清真寺', rom: 'qīngzhēnsì', pt: 'mesquita', nota: '清真寺在旁边 = a mesquita fica do lado. 省心楼 fica lá dentro.' },
+  ],
+  encontros: [{ com: 'xiaoyun', hora: 16 }, { com: 'laobai', hora: 19 }],
+  local: {
+    saudacao: [{ orig: '你好！来看看皮影！', rom: 'Nǐ hǎo! Lái kànkan píyǐng!', pt: 'Olá! Venha ver o teatro de sombras!' }],
+    retorno: [{ orig: '孩子，你又来了！今天我做了一个新的皮影。', rom: 'Háizi, nǐ yòu lái le! Jīntiān wǒ zuò le yí gè xīn de píyǐng.', pt: 'Querido, você voltou! Hoje eu fiz uma figura nova.' }],
+    obrigado: [{ orig: '不客气！皮影在店里，看看吧。', rom: 'Bú kèqi! Píyǐng zài diàn lǐ, kànkan ba.', pt: 'De nada! As figuras estão dentro da loja, pode olhar.' }],
+    naoEntendi: [{ orig: '慢慢说：皮，影。皮影。', rom: 'Mànmàn shuō: pí, yǐng. Píyǐng.', pt: 'Devagar: couro, sombra. Teatro de sombras.' }],
+    outro: [{ orig: '很多年以前，我也这么想。', rom: 'Hěn duō nián yǐqián, wǒ yě zhème xiǎng.', pt: 'Muitos anos atrás, eu também pensava assim.' }],
+    despedida: [{ orig: '再见！清真寺在旁边，去看看！', rom: 'Zàijiàn! Qīngzhēnsì zài pángbiān, qù kànkan!', pt: 'Tchau! A mesquita fica do lado, vá ver!' }],
+    pergunta: [{ orig: '我做皮影。你做什么工作？', rom: 'Wǒ zuò píyǐng. Nǐ zuò shénme gōngzuò?', pt: 'Eu faço teatro de sombras. E você, trabalha com quê?' }, { orig: '你喜欢什么？', rom: 'Nǐ xǐhuan shénme?', pt: 'Do que você gosta?' }],
   },
 }
 
@@ -42,7 +192,41 @@ export const UNIDADES_ZH: Unidade[] = [
     oportunidades: ['a fila do almoço no balcão do Lǎo Mǎ', 'a neta pergunta se é para viagem (打包)'],
     retorno: ['o vizinho do 肉夹馍 espera o mesmo 我要… e devolve com outro classificador', 'na volta, o Lǎo Mǎ já pergunta 还是一碗面吗？'],
     fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 1 (Hello)' }, { fonte: 'tiyan-shenghuo', secao: 'Lição 4 (I\'d like a fried diced chicken with peanuts)' }] },
+  // #461: unidades de Xiǎo Yún, Lǎo Bái e Yáng Āyí (depois de zh-a1-01, ordem crescente).
+  // #469: `alvos` só com itens que o motor casa em hanzi E pinyin (can com forma ≥3 caracteres, lex).
+  // Os gram zh são partículas curtas (叫, 不, 多少, 什么, 旁边) abaixo do piso de evidência do motor:
+  // ficam em `can` (o que a unidade ensina), nunca em `alvos` (o que conclui a unidade), senão o percurso trava.
+  { id: 'zh-a1-02', lang: 'zh', nivel: 'A1', ordem: 2, npc: 'xiaoyun', titulo: '我叫…，我是巴西人', objetivo: 'dizer o nome e de onde vem, e perguntar o caminho até a Torre do Tambor',
+    can: ['zh.can.apresentar-se', 'zh.can.perguntar-caminho', 'zh.gram.jiao-nome'], requer: ['zh.can.cumprimentar'], alvos: ['zh.can.apresentar-se', 'zh.lex.鼓楼'],
+    oportunidades: ['a Xiǎo Yún pergunta 你叫什么名字？你从哪儿来？ na entrada sul', 'ela aponta o 鼓楼: 一直往前走'],
+    retorno: ['o Lǎo Mǎ já sabe que o jogador é amigo da Xiǎo Yún', 'a Yáng Āyí: 你是小云的朋友吧？'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 1 (Hello)' }, { fonte: 'tiyan-shenghuo', secao: 'Lição 7 (Go straight ahead)' }] },
+  { id: 'zh-a1-03', lang: 'zh', nivel: 'A1', ordem: 3, npc: 'xiaoyun', titulo: '可以扫码吗？', objetivo: 'pagar com o celular pelo QR code e responder a quem cobra',
+    can: ['zh.can.pagar-com-celular'], requer: ['zh.can.pedir-comida'], alvos: ['zh.can.pagar-com-celular', 'zh.lex.手机', 'zh.lex.二维码'],
+    oportunidades: ['a Xiǎo Yún confere no 手机 a conta do avô', 'ela pergunta se no Brasil também se paga com QR'],
+    retorno: ['o Lǎo Bái só diz 扫码 e aponta o 二维码', 'o Lǎo Mǎ ri: a neta faz a conta, ele faz o caldo'],
+    fontes: [{ fonte: 'jogo-xian', secao: 'loja e quiosque (planejado)' }, { fonte: 'tiyan-shenghuo', secao: 'Lição 3 (How much does the sweater cost)' }] },
+  { id: 'zh-a1-04', lang: 'zh', nivel: 'A1', ordem: 4, npc: 'laobai', titulo: '肉夹馍多少钱？', objetivo: 'pedir comida de rua de Xi\'an e entender o preço',
+    can: ['zh.can.comer-comida-de-xian', 'zh.can.perguntar-preco', 'zh.gram.duoshao'], requer: ['zh.can.pedir-comida'], alvos: ['zh.can.perguntar-preco', 'zh.lex.肉夹馍', 'zh.lex.凉皮'],
+    oportunidades: ['a barraca do Lǎo Bái na boca da 化觉巷 (肉夹馍 + 凉皮 = 二十块)', 'ele conta que aqui o recheio é de 牛肉 ou 羊肉'],
+    retorno: ['a Xiǎo Yún compra o café da manhã com ele às sete', 'o Lǎo Mǎ pergunta se o 肉夹馍 do vizinho é melhor que o paomo'],
+    fontes: [{ fonte: 'jogo-xian', secao: 'mercado do bairro muçulmano (planejado)' }, { fonte: 'tiyan-shenghuo', secao: 'Lição 3 (How much does the sweater cost)' }] },
+  { id: 'zh-a1-05', lang: 'zh', nivel: 'A1', ordem: 5, npc: 'laobai', titulo: '不要辣的，打包', objetivo: 'dizer o que não come, recusar pimenta e pedir para levar',
+    can: ['zh.can.dizer-restricao-alimentar', 'zh.can.pedir-a-conta', 'zh.gram.bu-negacao'], requer: ['zh.can.comer-comida-de-xian'], alvos: ['zh.can.dizer-restricao-alimentar', 'zh.can.pedir-a-conta', 'zh.lex.辣子'],
+    oportunidades: ['o Lǎo Bái pergunta 要辣的吗？', 'quem diz 我不吃肉 ganha 凉皮'],
+    retorno: ['a Yáng Āyí: 老白说，你不要辣的！', 'o Lǎo Mǎ oferece 辣子 no paomo e espera a mesma resposta'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 4 (I\'d like a fried diced chicken with peanuts)' }] },
+  { id: 'zh-a1-06', lang: 'zh', nivel: 'A1', ordem: 6, npc: 'yangayi', titulo: '你做什么工作？', objetivo: 'dizer o trabalho e do que gosta, e perguntar ao outro',
+    can: ['zh.can.falar-do-trabalho', 'zh.can.falar-de-gostos', 'zh.gram.shenme'], requer: ['zh.can.apresentar-se'], alvos: ['zh.can.falar-do-trabalho', 'zh.can.falar-de-gostos', 'zh.lex.皮影'],
+    oportunidades: ['a Yáng Āyí mostra o 皮影 contra a luz e pergunta 你做什么工作？', 'ela quer saber 你喜欢什么？'],
+    retorno: ['o Lǎo Bái resume: 姐姐说你是学生', 'a Xiǎo Yún pergunta se o jogador gostou do 皮影'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 5 (What do you do)' }, { fonte: 'gf0025-2021', secao: '一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好)' }] },
+  { id: 'zh-a1-07', lang: 'zh', nivel: 'A1', ordem: 7, npc: 'yangayi', titulo: '清真寺在旁边', objetivo: 'dizer onde fica uma coisa em relação a outra (do lado, em frente, dentro)',
+    can: ['zh.can.localizar-coisas', 'zh.gram.localizadores'], requer: ['zh.can.perguntar-caminho'], alvos: ['zh.can.localizar-coisas', 'zh.lex.清真寺', 'zh.lex.牛皮'],
+    oportunidades: ['a loja dela fica 旁边 da Mesquita; o 省心楼 fica 里面', 'as figuras grandes ficam 对面'],
+    retorno: ['o Lǎo Bái aponta: 化觉巷在旁边', 'a Xiǎo Yún mostra no 地图 onde fica o 清真寺'],
+    fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 8 (Where is your new house)' }] },
 ]
 
-export const FICHAS_XIAN: Record<string, Ficha> = { laoma: LAO_MA }
+export const FICHAS_XIAN: Record<string, Ficha> = { laoma: LAO_MA, xiaoyun: XIAO_YUN, laobai: LAO_BAI, yangayi: YANG_AYI }
 export const PERCURSO_ZH: Percurso = { lang: 'zh', unidades: UNIDADES_ZH }

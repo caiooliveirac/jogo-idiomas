@@ -116,6 +116,14 @@ describe('renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes
       lexicon: freiburg.lexicon,
       translationRevealed: true,
     })
+
+    expect(htmlB1Hidden).toContain('aria-label="Ver tradução do texto em alemão"')
+    const htmlZh = renderInteriorInspectHtml({
+      inspect: gravurasPayload, flags: [], interiorName: weberInterior.name, lang: 'zh',
+      gloss: freiburg.tuning.B1.gloss, lexicon: freiburg.lexicon, translationRevealed: false,
+    })
+    expect(htmlZh).toContain('aria-label="Ver tradução do texto em mandarim"')
+    expect(htmlZh).not.toContain('texto em alemão')
     expect(htmlB1Revealed).not.toContain('data-interior-action="reveal-gloss"')
     expect(htmlB1Revealed).toContain('<p class="interior-pt">')
   })
@@ -876,5 +884,74 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
       expect(visible().some(t => dentro.includes(t))).toBe(false)
       expect(get('#interior-banner').hidden).toBe(true)
     } finally { vi.unstubAllGlobals() }
+  })
+})
+
+describe('cartão de inspeção: direção do texto-alvo (árabe RTL × alemão LTR)', () => {
+  const cartaz = { title: 'Lousa da ahwa', textDe: 'شاي بِالنَّعناع، قهوة تركي', textPt: 'Chá com hortelã, café turco', notePt: 'Preços a giz.' }
+
+  it('árabe: só o texto-alvo ganha dir="rtl"; a glosa em português fica LTR', () => {
+    for (const lang of ['arz', 'ar']) {
+      const aberto = renderInteriorInspectHtml({ inspect: cartaz, lang, gloss: 'sempre', lexicon: [] })
+      expect(aberto).toContain(`<p class="de" lang="${lang}" dir="rtl">شاي بِالنَّعناع، قهوة تركي</p>`)
+      expect(aberto).toContain('<p class="interior-pt">Chá com hortelã, café turco</p>')
+      expect(aberto.match(/dir="rtl"/g)).toHaveLength(1)
+      const fechado = renderInteriorInspectHtml({ inspect: cartaz, lang, gloss: 'ajuda', lexicon: [] })
+      expect(fechado).toContain(`aria-label="Ver tradução do texto em ${lang === 'arz' ? 'árabe egípcio' : 'árabe'}"`)
+      expect(fechado).toContain('<p class="interior-pt" hidden>')
+      expect(fechado).not.toContain('alemão')
+    }
+  })
+
+  it('Freiburg e Strasbourg continuam LTR, com o rótulo do idioma certo', () => {
+    const forno = (findInterior(freiburgMapa, 'padaria-hug')!.fixtures.find(f => f.id === 'forno-padaria')!.interaction as Extract<InteriorInteraction, { kind: 'inspect' }>).payload
+    const de = renderInteriorInspectHtml({ inspect: forno, lang: 'de', gloss: 'ajuda', lexicon: freiburg.lexicon })
+    expect(de).not.toContain('dir="rtl"')
+    expect(de).toContain('<p class="de" lang="de">')
+    expect(de).toContain('aria-label="Ver tradução do texto em alemão"')
+    const fr = renderInteriorInspectHtml({ inspect: cartaz, lang: 'fr', gloss: 'toque', lexicon: [] })
+    expect(fr).not.toContain('dir="rtl"')
+    expect(fr).toContain('aria-label="Ver tradução do texto em francês"')
+  })
+})
+
+// Missão #200: Wanderbuch, mural e as placas/lousas/cardápios dos interiores repetem palavras-alvo da cidade.
+describe('interiores repetem palavras-alvo de Freiburg (missão #200)', () => {
+  const alvo = new Set(freiburg.lexicon.map(w => w.de))
+  const tocaveis = (html: string) => [...html.matchAll(/class="vocab-alvo alvo-toque"[^>]*data-vocab="([^"]+)"/g)].map(m => m[1]).filter(w => alvo.has(w))
+  type Insp = Parameters<typeof renderInteriorInspectHtml>[0]['inspect']
+  const leituras = (insp: Insp): { flags: string[]; textDe?: string }[] =>
+    [{ flags: [], textDe: insp.textDe }, ...('variants' in insp ? insp.variants ?? [] : []).map(v => ({ flags: typeof v.if === 'string' ? [v.if] : [...v.if], textDe: v.textDe ?? insp.textDe }))]
+  const render = (insp: Insp, flags: string[], nivel: 'A1' | 'A2' | 'B1') => renderInteriorInspectHtml({
+    inspect: insp, flags, lang: freiburg.lang, gloss: freiburg.tuning[nivel].gloss, lexicon: freiburg.lexicon,
+  })
+
+  it('quarto-wanderbuch e quarto-mural: texto-base e toda variante viram botões .vocab-alvo em A1/A2/B1', () => {
+    const quarto = findInterior(freiburgMapa, 'quarto-heroi')!
+    for (const id of ['quarto-wanderbuch', 'quarto-mural']) {
+      const f = quarto.fixtures.find(x => x.interaction?.kind === 'inspect' && x.interaction.id === id)!
+      expect(f, id).toBeDefined()
+      const insp = (f.interaction as { payload: Insp }).payload
+      expect(insp.textDe, id).toBeTruthy()
+      const vs = leituras(insp)
+      expect(vs.length, id).toBeGreaterThanOrEqual(9)
+      for (const v of vs) for (const nivel of ['A1', 'A2', 'B1'] as const) {
+        expect(tocaveis(render(insp, v.flags, nivel)).length, `${id} [${v.flags}] ${nivel}`).toBeGreaterThanOrEqual(2)
+      }
+    }
+  })
+
+  it('cada um dos 6 interiores funcionais lê palavras-alvo em placas, lousas e cardápios', () => {
+    for (const id of ['padaria-hug', 'antiquario-weber', 'weinstube-seidel', 'werkstatt-sommer', 'stadtarchiv', 'quarto-heroi']) {
+      const int = findInterior(freiburgMapa, id)
+      expect(int, id).toBeTruthy()
+      const vistas = new Set<string>()
+      for (const f of int!.fixtures) {
+        if (f.interaction?.kind !== 'inspect') continue
+        const insp = (f.interaction as { payload: Insp }).payload
+        for (const v of leituras(insp)) if (v.textDe) tocaveis(render(insp, v.flags, 'A1')).forEach(w => vistas.add(w))
+      }
+      expect(vistas.size, id).toBeGreaterThanOrEqual(10)
+    }
   })
 })

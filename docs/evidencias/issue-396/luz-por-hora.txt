@@ -1,0 +1,9 @@
+10h padrão: sol #ffe2bd ×2.100 az 150.0 | hemi #bfd8e8/#8a6a50 ×0.550 | névoa #e4dccd 0.00500 (40 m: 3.9%) | exposição 0.880
+10h Freiburg: sol #ffd6a4 ×2.268 az 150.0 | hemi #c4daea/#926f53 ×0.578 | névoa #e8d8c0 0.00450 (40 m: 3.2%) | exposição 0.906
+10h Strasbourg: sol #ffdbb8 ×1.995 az 144.0 | hemi #c7d9e6/#96705b ×0.616 | névoa #e3d8ce 0.00650 (40 m: 6.5%) | exposição 0.854
+15h padrão: sol #ffd9a0 ×2.300 az 215.0 | hemi #bfd8e8/#8a6a50 ×0.550 | névoa #e6d6bd 0.00500 (40 m: 3.9%) | exposição 0.880
+15h Freiburg: sol #ffd194 ×2.484 az 215.0 | hemi #c4daea/#926f53 ×0.578 | névoa #e9d5b7 0.00450 (40 m: 3.2%) | exposição 0.906
+15h Strasbourg: sol #ffd5a6 ×2.185 az 209.0 | hemi #c7d9e6/#96705b ×0.616 | névoa #e4d5c4 0.00650 (40 m: 6.5%) | exposição 0.854
+23h padrão: sol #a9bcff ×2.000 az 27.0 | hemi #6a84c0/#3a3446 ×4.000 | névoa #26304a 0.01000 (40 m: 14.8%) | exposição 1.250
+23h Freiburg: sol #a9bcff ×2.000 az 27.0 | hemi #6a84c0/#3a3446 ×4.000 | névoa #26304a 0.01000 (40 m: 14.8%) | exposição 1.250
+23h Strasbourg: sol #a9bcff ×2.000 az 27.0 | hemi #6a84c0/#3a3446 ×4.000 | névoa #26304a 0.01000 (40 m: 14.8%) | exposição 1.250

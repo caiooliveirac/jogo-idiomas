@@ -1,14 +1,14 @@
 // Conversa local: quando a API não responde (sem rede, teto de gasto, erro), o morador continua conversando
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
-import { normalizar, parecePortuguesBr } from './escrita.ts'
+import { contemPalavras, ehLatino, normalizar, normalizarLatino, parecePortuguesBr } from './escrita.ts'
 import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
 const sorteio = <T>(xs: T[], semente: number) => xs[Math.abs(semente) % xs.length]
 
 function base(over: Partial<RespostaNpc>): RespostaNpc {
-  return { fala: [], sentido: '', entendeu: true, reformulacao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', ...over }
+  return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', ...over }
 }
 
 export interface EntradaLocal { ficha: Ficha; memoria: MemoriaNpc; entrada: string; turno: number; sugestoes: Fala[]; itens: readonly ItemCurriculo[] }
@@ -20,44 +20,139 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const crua = e.entrada.toLowerCase()
   const t = normalizar(lang, e.entrada)
   const L = f.local
-  const pt = parecePortuguesBr(e.entrada)
+  const latino = ehLatino(lang)
+  const pt = parecePortuguesBr(e.entrada, lang)
   const sug = e.sugestoes.slice(0, 3)
-  const kana = (...xs: string[]) => xs.map(x => normalizar(lang, x))
+  const kana = (...xs: string[]) => xs.map(x => normalizar(lang, x)).filter(Boolean)
+  // Alfabeto latino: palavra inteira, com ou sem trema/ß ("Tschuss" = "Tschüss", "heisse" = "heiße").
+  const diz = (...xs: string[]) => latino && xs.some(x => contemPalavras(t, x))
+  // #461: pinyin (sem tom, junto ou separado: "ni hao" = "nihao") só em mandarim; em outra língua "xiexie" não é nada.
+  const pinyin = (...xs: string[]) => lang === 'zh' && xs.some(x => t.includes(x))
 
-  if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة'))) {
+  if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if (tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا'))) {
+  if (tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
-  if (tem(crua, 'não entendi', 'nao entendi', '?') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', 'مش فاهم'))) {
+  if (tem(crua, 'não entendi', 'nao entendi', '?') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍', 'مش فاهم')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
+    || diz('Wie bitte', 'Ich verstehe nicht', 'Ich verstehe das nicht', 'Noch einmal', 'Nochmal', 'Langsamer', 'Was bedeutet')) {
     return base({ fala: [sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
-  // "Como se diz X?" / "o que é X?": procura entre os objetos à vista.
-  const obj = f.objetos.find(o => crua.includes(o.pt.toLowerCase().split(/[ ,(]/)[0]) || t.includes(normalizar(lang, o.orig)) || t.includes(normalizar(lang, o.rom)))
-  if (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || tem(crua, 'o que é', 'o que e', 'como se diz')) {
+  // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
+  // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
+  // nominativo com artigo ("die Brezel"): casar o orig inteiro deixava a pergunta sem objeto e o sorteio respondia outro.
+  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? citaObjetoLatino(t, o, lang, e.itens) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
+  const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
+  if (!pedido && (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || pinyin('shenme') || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
-        : { orig: `ده ${o.orig}.`, rom: `Da ${o.rom}.`, pt: `Isto é ${o.pt}.` }
+        : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
+          : latino ? { orig: `${o.orig}.`, rom: '', pt: `É ${o.pt}.` }
+            : { orig: `ده ${o.orig}.`, rom: `Da ${o.rom}.`, pt: `Isto é ${o.pt}.` }
     return base({ fala: [fala], ensino: [{ ...fala, nota: o.nota }], sentido: `perguntou sobre ${o.pt}`, assunto: o.pt, sugestoes: sug })
   }
-  const nome = e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي)\s*([^\s、。.!]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
+  // "Ich bin Caio" só vale com nome próprio (maiúscula). Profissão/origem/estado capitalizado não é nome
+  // ("Ich bin Brasilianer", "Ich bin Lehrerin"); a lista evita rejeitar nomes reais terminados em -er/-e (Peter, Walter, Jennifer).
+  const nomeBin = latino ? e.entrada.match(/\b[Ii]ch bin ([A-ZÄÖÜ][\p{L}]+)/u)?.[1] : undefined
+  // #461: "wo jiao Caio" (pinyin, com ou sem tom) só em mandarim; "我叫卡伊奥" já casa abaixo.
+  // #469: também com número de tom ("wo3 jiao4 Caio"): tira o dígito da sílaba antes de casar, como o resto do motor.
+  const nomeZh = lang === 'zh' ? e.entrada.replace(/([a-zü])[1-5]/gi, '$1').match(/\bw[oǒóòō] ?ji[aàáǎā]o\s+([^\s、。.,!?，！？]+)/i)?.[1] : undefined
+  const nome = nomeZh ?? e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي|ich hei(?:ß|ss|s)e|mein name ist|je m'appelle)\s*([^\s、。.,!?]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
+    ?? (nomeBin && !NAO_NOME_DE.has(normalizarLatino(nomeBin).trim()) ? nomeBin : undefined)
   if (nome) {
     const f2: Fala = lang === 'ja' ? { orig: `${nome}さん！よろしくおねがいします。`, rom: `${nome}-san! Yoroshiku onegai shimasu.`, pt: `${nome}! Muito prazer.` }
-      : { orig: `${nome}！`, rom: `${nome}!`, pt: `${nome}!` }
+      : lang === 'de' ? { orig: `Hallo ${nome}! Freut mich!`, rom: '', pt: `Oi, ${nome}! Prazer!` }
+        : { orig: `${nome}！`, rom: latino ? '' : `${nome}!`, pt: `${nome}!` }
     return base({ fala: [f2], lembrar: [{ tipo: 'contou', texto: `o jogador se chama ${nome}`, importancia: 3, privada: false, quem: '', corrige: '' }], sentido: 'disse o nome', assunto: 'apresentação', sugestoes: sug })
+  }
+  if (pedido) {
+    const fala: Fala = lang === 'de' ? { orig: `Gern! Hier, ${pedido.nome}. Bitte schön!`, rom: '', pt: `Claro! Aqui, ${pedido.pt}. Pronto!` } : sorteio(L.obrigado, e.turno)
+    return base({ fala: [fala], sentido: `pediu ${pedido.pt}`, assunto: 'pedido', acao: 'oferecer_item', item: pedido.item, sugestoes: sug })
   }
   if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
-  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', 'اهلا', 'السلام')) || tem(crua, 'oi', 'olá', 'ola', 'bom dia')) {
+  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || tem(crua, 'oi', 'olá', 'ola', 'bom dia')
+    || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }
   return base({
     fala: [sorteio(L.outro, e.turno), sorteio(L.pergunta, e.turno + 1)],
     entendeu: !pt, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
   })
+}
+
+/** Profissões, nacionalidades e estados que aparecem capitalizados depois de "Ich bin" e não são nome próprio.
+ *  Comparada já normalizada (sem trema/ß, minúscula): "Ärztin" = "Arztin". Nomes reais (Peter, Walter, Jennifer) ficam de fora. */
+const NAO_NOME_DE = new Set(('Lehrer Lehrerin Bäcker Bäckerin Schreiner Zimmermann Arzt Ärztin Student Studentin Schüler Schülerin '
+  + 'Kellner Kellnerin Verkäufer Verkäuferin Ingenieur Ingenieurin Handwerker Handwerkerin Rentner Rentnerin Polizist Polizistin '
+  + 'Fahrer Fahrerin Mechaniker Mechanikerin Uhrmacher Uhrmacherin Maler Malerin Tischler Tischlerin Schneider Schneiderin Gärtner Gärtnerin '
+  + 'Koch Köchin Musiker Musikerin Künstler Künstlerin Arbeiter Arbeiterin Angestellter Angestellte Beamter Beamtin Professor Professorin '
+  + 'Doktor Berater Beraterin Dozent Dozentin Assistent Assistentin Patient Patientin Absolvent Absolventin Präsident Präsidentin '
+  + 'Brasilianer Brasilianerin Deutsche Deutscher Japaner Japanerin Franzose Französin Engländer Engländerin Amerikaner Amerikanerin Ausländer Ausländerin '
+  + 'Müde Krank Hungrig Durstig Froh Traurig Böse Nett Neu Hier Da Zurück Fertig Bereit Spät Früh Allein Verheiratet Ledig Arbeitslos Beschäftigt').split(' ').map(w => normalizarLatino(w).trim()))
+
+// Artigos e quantidades ("duas maçãs da feira" → maçã): não são a palavra que nomeia o objeto.
+const ARTIGOS_PT = new Set(['o', 'a', 'os', 'as', 'um', 'uma', 'dois', 'duas'])
+/** O jogador citou o objeto em português? Primeira palavra de conteúdo do nome ("o pretzel" → pretzel), palavra inteira.
+ *  Plural vira o radical ("maçãs" → "maçã"), para "quero uma maçã" e "quero duas maçãs" casarem o mesmo item. */
+function citaEmPortugues(crua: string, pt: string): boolean {
+  const palavra = pt.toLowerCase().split(/[ ,(]/).find(w => w && !ARTIGOS_PT.has(w))
+  const chave = palavra && palavra.length > 4 && palavra.endsWith('s') ? palavra.slice(0, -1) : palavra
+  if (!chave) return false
+  const i = crua.indexOf(chave)
+  return i >= 0 && !/\p{L}/u.test(crua[i - 1] ?? '') && (chave.length >= 4 || !/\p{L}/u.test(crua[i + chave.length] ?? ''))
+}
+
+/** Pedido em alfabeto latino ("Eine Brezel, bitte", "Ich möchte einen Kaffee", "um café, por favor"): qual item ele citou. */
+function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
+  if (!latino || !f.oferece?.length) return null
+  const pede = contemPalavras(t, 'bitte') || ['möchte', 'hätte gern', 'nehme', 'kaufen', 'ich will', 'gibt es', 'haben Sie', 'hast du'].some(x => contemPalavras(t, x))
+    || /por favor|quero|me (?:vê|ve|dá|da)/.test(crua)
+  if (!pede) return null
+  // Formas do item lex exigido ("Äpfel" casa também "Aepfel": o plural com trema não é nome + sufixo).
+  const citado = f.oferece.find(o => casaItem(t, o.item) || casaItem(t, nomeDoItem(f, o.item)) || formasLex(o, itens).some(x => contemPalavras(t, x)) || citaEmPortugues(crua, o.pt))
+  const o = citado ?? (f.oferece.length === 1 ? f.oferece[0] : null)
+  if (!o) return null
+  // Oferta vendida aos pares ("duas maçãs da feira (Äpfel)", como na cena: "Zwei Äpfel, bitte"): entrega no plural.
+  const plural = /^(dois|duas) /.test(o.pt) ? formasLex(o, itens)[1] : undefined
+  return { item: o.item, nome: plural ? `zwei ${plural}` : umDoItem(f, o.item), pt: o.pt }
+}
+
+/** Formas (singular, plural) do item `<lang>.lex.*` que a oferta exige. */
+function formasLex(o: NonNullable<Ficha['oferece']>[number], itens: readonly ItemCurriculo[]): string[] {
+  return itens.find(i => i.id.includes('.lex.') && o.exige.includes(i.id))?.formas ?? []
+}
+
+/** Objeto citado em alfabeto latino: o substantivo no singular OU em qualquer forma do item `de.lex.<Lema>`
+ *  (plural com trema/ß/ae). #426: só o singular deixava "Archive da?", "Maße da?", "Stammtische da?", "Bücher da?"
+ *  sem objeto — o sorteio respondia outra coisa. Sem item lex (Form, Kette), vale só o singular, como antes. */
+function citaObjetoLatino(t: string, o: Ficha['objetos'][number], lang: string, itens: readonly ItemCurriculo[]): boolean {
+  const noun = o.orig.split(' ').at(-1) ?? o.orig
+  if (contemPalavras(t, noun)) return true
+  const lex = itens.find(i => i.id === `${lang}.lex.${noun}`)
+  return Boolean(lex?.formas?.some(forma => contemPalavras(t, forma)))
+}
+
+/** O nome do item como palavra inteira, no singular ou no plural alemão (Brezel/Brezeln, Nusszopf/Nusszöpfe, Kaffee/Kaffees).
+ *  O plural importa: "Zwei Brezeln, bitte" é pedido A1 e o motor com API já o aceita (de.lex.Brezel tem a forma no plural). */
+function casaItem(t: string, nome: string): boolean {
+  if (contemPalavras(t, nome)) return true
+  const n = normalizarLatino(nome).trim()
+  return Boolean(n) && new RegExp(` ${n}(n|en|e|s) `).test(t)
+}
+
+const ARTIGO_INDEF: Record<string, string> = { der: 'ein', die: 'eine', das: 'ein' }
+/** Objeto à vista com o mesmo id do item ("die Brezel" para `brezel`). */
+const objetoDoItem = (f: Ficha, item: string) => f.objetos.find(o => normalizar(f.lang, o.orig.split(' ').at(-1) ?? '') === normalizar(f.lang, item))
+/** Nome do item no idioma, sem artigo ("Brezel"); sem objeto, o id com maiúscula. */
+const nomeDoItem = (f: Ficha, item: string) => objetoDoItem(f, item)?.orig.split(' ').at(-1) ?? item[0].toUpperCase() + item.slice(1)
+/** "eine Brezel", "ein Kaffee" (nominativo, para entregar: "Hier, eine Brezel."). */
+function umDoItem(f: Ficha, item: string): string {
+  const [art, ...resto] = objetoDoItem(f, item)?.orig.split(' ') ?? []
+  return art && ARTIGO_INDEF[art.toLowerCase()] && resto.length ? `${ARTIGO_INDEF[art.toLowerCase()]} ${resto.join(' ')}` : nomeDoItem(f, item)
 }
 
 /** Sugestões locais: frases prontas dos itens-alvo (escrita nativa + romanização + português). */

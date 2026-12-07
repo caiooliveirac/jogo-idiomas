@@ -1,0 +1,11 @@
+public/texturas/chao_xian.jpg JPEG 1024x1024 1024x1024+0+0 8-bit sRGB 162305B 0.000u 0:00.000
+public/texturas/chao_freiburg.jpg 220977 bytes
+public/texturas/chao_kyoto.jpg 181751 bytes
+public/texturas/chao_paralelepipedo.jpg 159643 bytes
+public/texturas/chao_strasbourg.jpg 242514 bytes
+public/texturas/chao_xian.jpg 162305 bytes
+4a32404b365d4fea5c4cfe18aefc1fb2cc6b94899489c36c4f8837729f9d7a49  public/texturas/chao_freiburg.jpg
+c923391e83d005aa1f2406e2cfe67e1894cf7f19d59ac50aac21df53bc98db5a  public/texturas/chao_kyoto.jpg
+0278fb5a15d235bf029bd526cb10ecb7cdfaeb249e13fc5a35b3d0217350e0f7  public/texturas/chao_paralelepipedo.jpg
+10761b2b379fd25bc852d68c7c37accd21065608e4315b209e8b1f835288823f  public/texturas/chao_strasbourg.jpg
+91d75cdc809502a4c213f2f3d59b960b186dd300d748812e69eaacff3cfa3ffc  public/texturas/chao_xian.jpg

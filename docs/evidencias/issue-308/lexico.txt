@@ -1,0 +1,19 @@
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 76 cenas, 549 falas, 5.2 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 83, em um lugar só 14, nunca ditas pelo jogador 7
+freiburg A2: 76 cenas, 538 falas, 7.5 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 12, nunca ditas pelo jogador 11
+freiburg B1: 76 cenas, 539 falas, 10.2 palavras/fala, 99.7% na faixa do nível · palavras-alvo em uso: 89, em um lugar só 11, nunca ditas pelo jogador 11
+strasbourg A1: 21 cenas, 152 falas, 7.3 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 32, em um lugar só 5, nunca ditas pelo jogador 7
+strasbourg A2: 21 cenas, 151 falas, 10 palavras/fala, 98.4% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 10
+strasbourg B1: 21 cenas, 151 falas, 13.9 palavras/fala, 97.8% na faixa do nível · palavras-alvo em uso: 33, em um lugar só 3, nunca ditas pelo jogador 8
+kyoto A1: 15 cenas, 69 falas, 5.5 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 15, em um lugar só 5, nunca ditas pelo jogador 7
+kyoto A2: 15 cenas, 69 falas, 7.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 5, nunca ditas pelo jogador 8
+kyoto B1: 15 cenas, 69 falas, 8 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 5, nunca ditas pelo jogador 8
+xian A1: 4 cenas, 19 falas, 5.6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 7, em um lugar só 3, nunca ditas pelo jogador 1
+xian A2: 4 cenas, 19 falas, 8.6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 7, em um lugar só 3, nunca ditas pelo jogador 1
+xian B1: 4 cenas, 19 falas, 12.5 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 7, em um lugar só 2, nunca ditas pelo jogador 1
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).

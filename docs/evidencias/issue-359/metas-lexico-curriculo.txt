@@ -1,0 +1,23 @@
+=== npm run metas -- xian --eixo npcs --minimo 5 ===
+> node scripts/metas.mjs xian --eixo npcs --minimo 5
+
+Xi'an · Beiyuanmen · moradores com corpo do elenco: 5 / 5 ✓ bateu, pare aqui
+exit=0
+
+=== npm run lexico (xian) ===
+xian A1: 8 cenas, 48 falas, 6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 12, em um lugar só 2, nunca ditas pelo jogador 1
+xian A2: 8 cenas, 48 falas, 9 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 12, em um lugar só 2, nunca ditas pelo jogador 1
+xian B1: 8 cenas, 48 falas, 13.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 12, em um lugar só 2, nunca ditas pelo jogador 1
+Nós novos: dentro da régua.
+
+=== npm run lexico -- yangayi_piying ===
+
+> lexico
+> node scripts/lexico.mjs yangayi_piying
+
+Nada a corrigir em yangayi_piying.
+
+=== npm run curriculo -- --checar ===
+
+matriz do currículo em dia
+exit=0

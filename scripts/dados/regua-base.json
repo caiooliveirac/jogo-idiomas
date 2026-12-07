@@ -19,7 +19,17 @@
       "theo_pos_bis"
     ]
   },
+  "semFrequencia": { "arz": "O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado." },
   "nomes": {
+    "arz": [
+      "حسن",
+      "سيد",
+      "قلاوون",
+      "كتخدا",
+      "المعز",
+      "القاهرة",
+      "مصر"
+    ],
     "de": [
       "Bächle",
       "Kaufhaus",
@@ -63,7 +73,9 @@
       "Colmar",
       "Joris",
       "Henri",
-      "Alsace"
+      "Alsace",
+      "Notre-Dame",
+      "Vosges", "Mathis"
     ],
     "ja": [
       "メイ",
@@ -72,9 +84,36 @@
       "フライブルク",
       "京都",
       "嵐山"
+    ],
+    "zh": [
+      "老马",
+      "小云",
+      "陈老师",
+      "陈",
+      "西安",
+      "鼓楼",
+      "巴西",
+      "哈哈",
+      "北院门",
+      "化觉巷",
+      "省心楼",
+      "老白",
+      "杨阿姨",
+      "老周",
+      "何姐",
+      "刘师傅",
+      "阿强",
+      "大雁塔",
+      "大皮院",
+      "方丽",
+      "苏静",
+      "北广济街",
+      "莲湖路"
     ]
   },
-  "excecoes": [],
+  "excecoes": [
+    { "cidade": "kyoto", "no": "daiki_tennai", "regra": "rara-sem-glosa", "motivo": "店内 e 持ち帰り são as formas oficiais de ja.can.pedir-em-lanchonete (Irodori A1 L6); a glosa vem na própria fala e o lexicon de Kyoto exige item ja.lex.* no currículo (#398)" }
+  ],
   "referencia": {
     "de": {
       "A1": "~650 entradas na lista do Goethe A1",
@@ -88,6 +127,10 @@
     "ja": {
       "A1": "~800 palavras (lista não oficial do JLPT N5)",
       "A2": "~1500 (JLPT N4)"
+    },
+    "zh": {
+      "A1": "~300 palavras (HSK 1, 3.0)",
+      "A2": "~500 palavras (HSK 2, 3.0)"
     }
   },
   "palavrasAntigas": {

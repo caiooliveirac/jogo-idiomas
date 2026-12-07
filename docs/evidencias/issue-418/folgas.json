@@ -1,0 +1,28 @@
+{
+  "rua": {
+    "nome": "Salzstraße",
+    "de": {
+      "x": 47.5,
+      "z": 16.5
+    },
+    "ate": {
+      "x": 58.5,
+      "z": 16.5
+    },
+    "largura": 6
+  },
+  "comprimentoM": 11,
+  "areaM2": 66,
+  "folgaM": {
+    "solidoMaisProximo": 0.75,
+    "bancoMaisProximo": 15.74,
+    "arvoreOuFonte": 4.35,
+    "eixoDoBaechle": 1,
+    "lajeDoBaechle_ponta": 0.75,
+    "portalMaisProximo": 15,
+    "ruasExistentes": {
+      "Konviktstraße": 5.7,
+      "Fischerau": 69.99
+    }
+  }
+}

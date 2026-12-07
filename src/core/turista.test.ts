@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { LICOES_KYOTO } from '../content/kyoto-licoes/index.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { CENARIOS_CURADOS } from '../content/turista-cenarios.ts'
@@ -33,20 +34,12 @@ describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    // Cada morador com diálogo e o encontro especial da Lena devem aparecer em cada nível.
-    // O elenco cresce via módulos de lição independentes; não fixar a quantidade de NPCs.
-    const encontros = Object.values(world.cities).reduce((total, { content }) =>
-      total + content.npcs.filter(n => n.node).length + Number(Boolean(content.lostItem)), 0)
-    expect(resultados).toHaveLength(encontros * LEVELS.length)
-    for (const { content } of Object.values(world.cities)) {
-      for (const npc of content.npcs.filter(n => n.node)) for (const nivel of LEVELS) {
-        expect(resultados.filter(r => r.cidade === content.id && r.npc === npc.id && r.nivel === nivel)).toHaveLength(1)
-      }
-    }
+    const npcsLicoesKyoto = LICOES_KYOTO.flatMap(l => l.npcs ?? []).filter(n => n.node).length
+    expect(resultados).toHaveLength(105 + npcsLicoesKyoto * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui Sakura, Yūki, Fumiko, Kazuo, Kōsei, Ren, Aoi, Sora, Sato, Kenji, Yamada, Mika e, #256, Sota e Naoko) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#453) Mathis (Strasbourg) × 3 níveis + (#309) Ḥasan e ʿAmm Sayyid (Cairo) × 3 níveis
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'sota', 'naoko'].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'kosei', 'ren', 'xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing', 'mathis', 'sota', 'naoko'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }

@@ -1,0 +1,6 @@
+ Test Files  74 passed (74)
+      Tests  830 passed (830)
+matriz do currículo em dia
+✓ built in 865ms
+✓ built in 241ms
+exit=0 (npm run check && npm run build)

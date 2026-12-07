@@ -12,6 +12,7 @@ import { animador, type Animar } from './animador.ts'
 import { streetCamera } from './camera.ts'
 import { ator, marco, objeto, type Ator } from './modelo.ts'
 import { person } from './person.ts'
+import { aplicarDirecao } from './rtl.ts'
 
 export type FixtureKind = 'balcao' | 'estante' | 'vitrine' | 'mesa' | 'forno' | 'quadro'
 export type FixtureStock = 'paes' | 'livros' | 'gravuras' | 'mapas' | 'cardapio' | 'nenhum'
@@ -519,7 +520,7 @@ function floorTexture(theme: InteriorTheme, w: number, d: number): THREE.CanvasT
   )
 }
 
-function boardTexture(text: string, isMap: boolean, theme: InteriorTheme): THREE.CanvasTexture | null {
+export function boardTexture(text: string, isMap: boolean, theme: InteriorTheme): THREE.CanvasTexture | null {
   return makeCanvasTexture(512, 320, (ctx, cw, ch) => {
     if (isMap) {
       ctx.fillStyle = '#efe0be'
@@ -551,6 +552,7 @@ function boardTexture(text: string, isMap: boolean, theme: InteriorTheme): THREE
       }
       ctx.fillStyle = '#533925'
       ctx.font = 'italic bold 26px Georgia, serif'
+      aplicarDirecao(ctx, text)
       ctx.fillText(text || 'Oberrhein · Elsass', cw / 2, ch - 28)
       return
     }
@@ -565,6 +567,7 @@ function boardTexture(text: string, isMap: boolean, theme: InteriorTheme): THREE
     lines.forEach((line, i) => {
       ctx.fillStyle = i === 0 ? '#f4d382' : '#f4ece0'
       ctx.font = `${i === 0 ? 'bold 38px' : '26px'} Georgia, serif`
+      aplicarDirecao(ctx, line) // quadro em árabe (ahwa do Cairo): direita para a esquerda
       ctx.fillText(line, cw / 2, 74 + i * 64)
     })
   })

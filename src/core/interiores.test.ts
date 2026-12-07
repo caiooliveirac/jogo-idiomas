@@ -5,7 +5,10 @@ import { ORDERS, orderById } from '../content/encomendas/index.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { antiquarioWeberInterior, freiburgInteriors, padariaHugInterior } from '../content/interiores.ts'
+import { ahwaSayyidInterior, cairoInteriors } from '../content/cairo-interiores.ts'
+import { CAIRO_NOMES } from '../content/cairo-mapa.ts'
 import { rpg } from '../content/rpg.ts'
+import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { world } from '../content/world.ts'
 import { QUESTS } from '../content/desafios.ts'
@@ -48,11 +51,12 @@ import { migrate, SAVE_VERSION, saveV } from './pedagogia.ts'
 import { findPaidApiReferences, validateContentPurity, validateWorldContent } from './validar-conteudo.ts'
 
 describe('validação estrutural dos interiores de Freiburg', () => {
-  it('registra os 6 interiores de Freiburg (padaria, antiquário, Weinstube, oficina, arquivo, quarto) e 0 em Strasbourg, preservando o casario pintado', () => {
+  it('registra os 6 interiores de Freiburg (padaria, antiquário, Weinstube, oficina, arquivo, quarto) e a Boulangerie Roux em Strasbourg, preservando o casario pintado', () => {
     expect(freiburgMapa.escala).toBe(1.5)
     expect(freiburgMapa.interiors).toBe(freiburgInteriors)
     expect(freiburgInteriors.map(i => i.id)).toEqual(['padaria-hug', 'antiquario-weber', 'weinstube-seidel', 'werkstatt-sommer', 'stadtarchiv', 'quarto-heroi'])
-    expect(strasbourgMapa.interiors).toBeUndefined()
+    expect(strasbourgMapa.interiors?.map(i => i.id)).toEqual(['boulangerie-roux'])
+    expect(kyotoMapa.interiors?.map(i => i.id)).toEqual(['chaya-tanaka'])
 
     // Bäckerei Hug (escala ×1,5) mantém o portal dentro do vestíbulo norte e returnAt livre diante da fachada
     const bakery = freiburgMapa.boxes.find(b => b.name === 'Bäckerei Hug')!
@@ -748,5 +752,201 @@ describe('auditoria #133: transições e navegação reais', () => {
     step(gExit, 1 / 30)
     expect(gExit.state.phase).toBe('explorar')
     expect(gExit.state.node).toBeNull()
+  })
+})
+
+describe('Cairo (#309): interior da ahwa do ʿAmm Sayyid', () => {
+  const { content: cairo, map: cairoMapa } = world.cities.cairo!
+  const ahwa = ahwaSayyidInterior
+  const caixa = cairoMapa.boxes.find(b => b.name === CAIRO_NOMES.ahwa)!
+
+  it('é registrado no mapa do Cairo e passa em validateInteriorDef (pé-direito, porta, balcão, corredores, alcance)', () => {
+    expect(cairoMapa.interiors).toEqual(cairoInteriors)
+    expect(cairoInteriors.map(i => i.id)).toEqual(['ahwa-sayyid'])
+    expect(ahwa.cityId).toBe('cairo')
+    const res = validateInteriorDef(ahwa, cairoMapa, cairo)
+    expect(res.errors).toEqual([])
+    expect(res.ok).toBe(true)
+    // tema próprio, sem peça pintada emprestada de Freiburg/Strasbourg/Kyoto
+    for (const f of ahwa.fixtures) expect(f.modelo, f.id).toBeUndefined()
+    expect(ahwa.fixtures.find(f => f.kind === 'balcao')!.top).toBe(escala.mobiliario.balcao)
+  })
+
+  it('portal dentro do vestíbulo da caixa da ahwa (entry east) e returnAt livre na calçada, longe dos moradores', () => {
+    expect(caixa.entry).toBe('east')
+    expect(ahwa.portal.facing).toBe('east')
+    const fachada = caixa.x + caixa.w / 2
+    // no vestíbulo: entre a fachada e o fundo do recuo, alinhado ao vão da porta
+    expect(ahwa.portal.at.x).toBeLessThan(fachada)
+    expect(ahwa.portal.at.x).toBeGreaterThan(fachada - escala.porta.vestibulo)
+    expect(Math.abs(ahwa.portal.at.z - caixa.z)).toBeLessThan(escala.porta.largura / 2)
+    expect(isBlocked(cairoMapa, ahwa.portal.at)).toBe(false)
+    // retorno na rua, fora da caixa
+    expect(ahwa.portal.returnAt.x).toBeGreaterThan(fachada)
+    expect(isBlocked(cairoMapa, ahwa.portal.returnAt)).toBe(false)
+    for (const n of cairo.npcs) expect(dist(ahwa.portal.returnAt, n.at), n.id).toBeGreaterThan(2.6)
+    // da calçada até o portal anda-se sem bater no batente
+    const rota = walkingRoute(cairoMapa, ahwa.portal.returnAt, ahwa.portal.at)
+    expect(dist(rota[rota.length - 1], ahwa.portal.at)).toBeLessThan(0.25)
+  })
+
+  it('enterInterior → inspecionar o cardápio em árabe → exitInterior sem bloqueio nem diálogo acidental', () => {
+    const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 }, rpg)
+    g.state.player = { ...ahwa.portal.at }
+    expect(nearbyPortal(g)?.interior.id).toBe('ahwa-sayyid')
+    expect(enterInterior(g, 'ahwa-sayyid')?.id).toBe('ahwa-sayyid')
+    expect(activeInterior(g)?.id).toBe('ahwa-sayyid')
+    expect(g.state.player).toEqual(ahwa.exit.spawnAt)
+    expect(hint(g)).toContain('ahwa')
+
+    const inspecoes: { id: string; textDe?: string; textPt: string }[] = []
+    const host: InteriorHost = {
+      openDialog: req => { openDialogNode(g, req.node, req.speakerId) },
+      openOrder: () => { throw new Error('a ahwa não tem encomenda') },
+      openInspect: req => { inspecoes.push({ id: req.id, textDe: req.payload.textDe, textPt: req.payload.textPt }) },
+      exit: () => { exitInterior(g) },
+    }
+    // anda até o cardápio pela rota interna
+    const cardapio = ahwa.fixtures.find(f => f.id === 'ahwa-cardapio')!
+    walkTo(g, cardapio.interactAt!)
+    for (let i = 0; i < 300 && g.state.target; i++) step(g, 0.05)
+    expect(dist(g.state.player, cardapio.interactAt!)).toBeLessThan(0.25)
+    const acao = nearbyInteriorAction(g)!
+    expect(acao.targetId).toBe('ahwa-cardapio')
+    expect(executeInteriorAction(g, acao, host)).toBe(true)
+    expect(inspecoes[0].id).toBe('ahwa-cardapio')
+    expect(inspecoes[0].textDe).toMatch(/شاي/)
+    expect(inspecoes[0].textDe).toMatch(/قهوة/)
+    expect(inspecoes[0].textPt).toMatch(/^«/)
+    expect(g.state.interiorHistory.inspected).toContain(fixtureInspectKey('ahwa-sayyid', 'ahwa-cardapio'))
+    const vocab = (cardapio.interaction as { payload: { vocab: { de: string }[] } }).payload.vocab.map(w => w.de)
+    expect(vocab).toEqual(expect.arrayContaining(['شاي', 'قهوة']))
+
+    // o Sayyid lá dentro abre a mesma cena da calçada
+    const sayyid = ahwa.npcs.find(n => n.id === 'sayyid')!
+    expect(sayyid.interaction).toMatchObject({ kind: 'dialog', node: 'sayyid_ahwa', doneFlag: 'sayyid:ahwa' })
+
+    // volta à porta e sai para a calçada
+    walkTo(g, exitApproachPoint(ahwa))
+    for (let i = 0; i < 300 && g.state.target; i++) step(g, 0.05)
+    const sair = nearbyInteriorAction(g)!
+    expect(sair.kind).toBe('exit')
+    expect(executeInteriorAction(g, sair, host)).toBe(true)
+    expect(g.state.interior).toBeNull()
+    expect(g.state.player).toEqual(ahwa.portal.returnAt)
+    expect(isBlocked(cairoMapa, g.state.player)).toBe(false)
+    for (let i = 0; i < 20; i++) step(g, 0.1)
+    expect(g.state.phase).toBe('explorar')
+    expect(g.state.node).toBeNull()
+  })
+
+  it('toda fixture interativa e o Sayyid são alcançáveis por walkingRoute a partir de spawnAt', () => {
+    const iMap = interiorMapData(ahwa)
+    for (const f of ahwa.fixtures.filter(f => f.interaction)) {
+      const rota = walkingRoute(iMap, ahwa.exit.spawnAt, f.interactAt!)
+      expect(dist(rota[rota.length - 1], f.interactAt!), f.id).toBeLessThan(0.25)
+      const p = f.interaction as { kind: string; payload?: { textDe?: string } }
+      expect(p.kind).toBe('inspect')
+      expect(p.payload?.textDe, f.id).toMatch(/[؀-ۿ]/)
+    }
+    expect(isInteriorBlocked(ahwa, ahwa.npcs[0].at)).toBe(false)
+  })
+})
+
+describe("Xi'an: loja de paomo do Lǎo Mǎ (paomo-laoma)", () => {
+  const xianCity = world.cities.xian!
+  it('valida estrutura: escala, portal/returnAt na Beiyuanmen, spawn ligado à saída, balcão, corredores e alcance de fixtures e NPC', async () => {
+    const { paomoLaomaInterior, xianInteriors } = await import('../content/xian-interiores.ts')
+    expect(xianCity.map.interiors).toBe(xianInteriors)
+    expect(xianInteriors.map(i => i.id)).toEqual(['paomo-laoma'])
+    const def = paomoLaomaInterior
+    expect(def.cityId).toBe('xian')
+    const res = validateInteriorDef(def, xianCity.map, xianCity.content)
+    expect(res.errors).toEqual([])
+
+    // portal no vestíbulo da caixa nomeada da loja; returnAt livre na rua
+    const loja = xianCity.map.boxes.find(b => b.name?.includes('泡馍'))!
+    expect(loja.entry).toBe('west')
+    expect(def.portal.at.x).toBeGreaterThan(loja.x - loja.w / 2)
+    expect(def.portal.at.x).toBeLessThan(loja.x - loja.w / 2 + escala.porta.vestibulo)
+    expect(def.portal.returnAt.x).toBeLessThan(loja.x - loja.w / 2)
+    expect(isBlocked(xianCity.map, def.portal.returnAt)).toBe(false)
+
+    // tema próprio, só peças pintadas próprias (paomo_*), sem GLB nem mosaico de Freiburg
+    expect(def.portal.mosaic).toBeUndefined()
+    for (const f of def.fixtures) { expect(f.modelo === undefined || f.modelo.startsWith('interior/paomo_'), f.id).toBe(true); expect(f.stock ?? 'nenhum', f.id).toBe('nenhum') }
+    const kinds = new Set(def.fixtures.map(f => f.kind))
+    for (const k of ['balcao', 'forno', 'quadro', 'mesa'] as const) expect(kinds).toContain(k)
+    expect(def.fixtures.find(f => f.kind === 'quadro')!.solid).toBe(false)
+    const balcao = def.fixtures.find(f => f.kind === 'balcao')!
+    expect(balcao.top).toBeGreaterThanOrEqual(escala.limites.balcaoM[0])
+    expect(balcao.top).toBeLessThanOrEqual(escala.limites.balcaoM[1])
+
+    const iMap = interiorMapData(def)
+    const route = walkingRoute(iMap, def.exit.spawnAt, exitApproachPoint(def))
+    expect(dist(route[route.length - 1], exitApproachPoint(def))).toBeLessThanOrEqual(0.25)
+    for (const f of def.fixtures.filter(x => x.interaction)) {
+      const alvo = f.interactAt!
+      const r = walkingRoute(iMap, def.exit.spawnAt, alvo)
+      expect(dist(r[r.length - 1], alvo), f.id).toBeLessThanOrEqual(0.25)
+    }
+    // o Lǎo Mǎ fica atrás do balcão e é alcançável da frente dele
+    const laoma = def.npcs.find(n => n.id === 'laoma')!
+    expect(laoma.modelo).toBe('fig_trabalhador')
+    expect(laoma.at.z).toBeGreaterThan(balcao.z + balcao.d / 2)
+    const frente = { x: laoma.at.x, z: balcao.z - balcao.d / 2 - escala.adulto.raioColisao - 0.05 }
+    const r = walkingRoute(iMap, def.exit.spawnAt, frente)
+    expect(dist(r[r.length - 1], frente)).toBeLessThanOrEqual(0.25)
+    expect(dist(frente, laoma.at)).toBeLessThanOrEqual(laoma.interactRadius!)
+  })
+
+  it('entra pela Beiyuanmen, inspeciona o cardápio, pede e paga o paomo com o Lǎo Mǎ, cai no fallback e sai para a rua', async () => {
+    const { paomoLaomaInterior: def } = await import('../content/xian-interiores.ts')
+    const g = newGame(xianCity.content, xianCity.map, 'A1', { now: 1000 }, rpg)
+    g.state.flags.push('xiaoyun:beiyuanmen')
+    g.state.player = { ...def.portal.at }
+    expect(nearbyPortal(g)?.interior.id).toBe('paomo-laoma')
+    expect(enterInterior(g, 'paomo-laoma')?.id).toBe('paomo-laoma')
+    expect(g.state.player).toEqual(def.exit.spawnAt)
+
+    const inspectLog: Array<{ id: string; textPt: string }> = []
+    const host: InteriorHost = {
+      openDialog: req => openDialogNode(g, req.node, req.speakerId),
+      openOrder: () => {},
+      openInspect: req => { inspectLog.push({ id: req.id, textPt: req.payload.textPt }) },
+      exit: () => exitInterior(g),
+      onChanged: () => {},
+    }
+    const cardapio = def.fixtures.find(f => f.id === 'paomo-cardapio')!
+    g.state.player = { ...cardapio.interactAt! }
+    executeInteriorAction(g, nearbyInteriorAction(g)!, host)
+    expect(inspectLog.at(-1)?.textPt).toContain('Xiǎo Yún') // variante: a Xiǎo Yún mandou o herói
+    expect(g.state.interiorHistory.inspected).toContain('paomo-laoma:paomo-cardapio')
+
+    const balcao = def.fixtures.find(f => f.kind === 'balcao')!
+    g.state.player = { x: 1.95, z: balcao.z - balcao.d / 2 - 0.45 }
+    const fala = nearbyInteriorAction(g)!
+    expect(fala.targetKind).toBe('npc')
+    executeInteriorAction(g, fala, host)
+    expect(g.state.node).toBe('laoma_paomo')
+    expect(g.state.talking).toBe('laoma')
+    expect(visibleChoices(g)[0].ok).toBe(false)
+    choose(g, visibleChoices(g).find(c => c.ok && !c.info)!)
+    expect(g.state.node).toBe('laoma_pago')
+    choose(g, visibleChoices(g).find(c => c.ok && !c.info)!)
+    expect(g.state.flags).toContain('laoma:paomo')
+    expect(g.state.hero.items.paomo).toBe(1)
+
+    g.state.phase = 'explorar'
+    executeInteriorAction(g, nearbyInteriorAction(g)!, host)
+    expect(inspectLog.at(-1)?.id).toBe('laoma')
+
+    g.state.player = { x: 0, z: def.exit.at.z + 0.6 }
+    const saida = nearbyInteriorAction(g)!
+    expect(saida.kind).toBe('exit')
+    expect(saida.label).toBe('Sair para a Beiyuanmen')
+    executeInteriorAction(g, saida, host)
+    expect(g.state.interior).toBeNull()
+    expect(g.state.player).toEqual(def.portal.returnAt)
   })
 })

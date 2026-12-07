@@ -1,0 +1,26 @@
+
+== 1. acharItens zh.lex (hanzi, pinyin com/sem tom, junto/separado, números de tom) ==
+
+== 1b. alvos das unidades zh-a1-02..07 casam em suas formas ==
+
+== 1c. português não casa zh.lex ==
+
+== 2. respostaLocal saudações/despedida/obrigado/não-entendi/nome (4 NPCs, turnos 0-3) ==
+
+== 2b. objetos citados (hanzi/pinyin/PT) ensinam o objeto certo em qualquer turno ==
+
+== 2c. novos nunca disparam oferecer_item; laoma segue vendendo ==
+
+== 2d. pinyin não vaza para ja/de/arz ==
+
+== 3. sistemaEstavel das 4 fichas ==
+
+== 4. boatos: simetria, hora, privada, importância, laoma isolado ==
+
+== 5. unidadeAtual começa em zh-a1-01 e avança com alvos usados ==
+
+== 6. currículo zh ==
+
+== 7. qualidade de pinyin e caracteres simplificados ==
+
+===== 2853 checagens, 0 FAIL =====
