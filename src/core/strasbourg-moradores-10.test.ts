@@ -362,13 +362,13 @@ describe('Revisão #540: sayFree da Marguerite (par mínimo aimer de / aimer)', 
   const CERTAS = ['J’aime ce film', 'j’aime ce film', 'Oui, j’aime ce film', 'J’aime ce film, merci', 'Moi, j’aime ce film', 'J’aime ce film parce que la musique est belle']
   const ERRADAS = ['J’aime de ce film', 'J’aime de ce film, merci', 'Oui, j’aime de ce film']
 
-  it('variantes naturais certas nunca caem na errada (e as do A1 concluem)', () => {
+  it('variantes naturais certas nunca caem na errada e concluem nos 3 níveis (#548: antes, A2/B1 davam « Pardon ? » para « J’aime ce film »)', () => {
     for (const n of LEVELS) for (const t of CERTAS) {
       const { g, c } = falar(n, t)
-      if (c) {
-        expect(c.ok, `${n} "${t}" caiu em "${c.de}"`).toBe(true)
-        if (!c.info) expect(g.state.flags).toContain(MARG.done)
-      } else expect(n, `${n} "${t}" não reconhecida`).not.toBe('A1')
+      expect(c, `${n} "${t}" não reconhecida`).not.toBeNull()
+      expect(c!.ok, `${n} "${t}" caiu em "${c!.de}"`).toBe(true)
+      expect(c!.info, `${n} "${t}" caiu na curiosidade`).toBeFalsy()
+      expect(g.state.flags, `${n} "${t}"`).toContain(MARG.done)
     }
   })
 
@@ -384,6 +384,153 @@ describe('Revisão #540: sayFree da Marguerite (par mínimo aimer de / aimer)', 
   it('a errada é o par mínimo da certa (mesmo resto da frase; só remove o « de » de aimer)', () => {
     for (const n of LEVELS) {
       expect(errada(n).de.replace('J’aime de', 'J’aime')).toBe(certa(n).de)
+    }
+  })
+})
+
+// Revisão adversarial #548 (t2 da #537): cada achado corrigido na cena da Marguerite fica travado aqui.
+describe('Revisão #548: Marguerite (francês, sayFree, pedagogia, consequências)', () => {
+  const CURRICULO_ITENS = ['fr.can.cinema-artes', 'fr.can.justificar-opiniao']
+  const no = (n: Level) => strasbourg.dialog[n][MARG.node]
+  const certa = (n: Level) => no(n).choices.find(c => c.ok && !c.info)!
+  const falar = (n: Level, texto: string) => {
+    const g = jogo(n)
+    abrir(g, MARG.at)
+    expect(g.state.node).toBe(MARG.node)
+    return { g, c: sayFree(g, texto) }
+  }
+  const todoPt = (n: Level) => [
+    ...no(n).lines.map(l => l.pt),
+    ...no(n).choices.flatMap(c => [c.pt, ...(c.reply ?? []).map(l => l.pt)]),
+    ...strasbourg.dialog[n].theo_pos_bis.lines.filter(l => l.if === MARG.done).map(l => l.pt),
+  ]
+  const todoFr = (n: Level) => [
+    ...no(n).lines.map(l => l.de),
+    ...no(n).choices.flatMap(c => [c.de, ...(c.producoes ?? []), ...(c.reply ?? []).map(l => l.de)]),
+    ...strasbourg.dialog[n].theo_pos_bis.lines.filter(l => l.if === MARG.done).map(l => l.de),
+  ]
+
+  it('sayFree: respostas naturais (com/sem acento e pontuação, curtas e longas) concluem nos 3 níveis, nunca em ok:false', () => {
+    const certas = [
+      'J’aime ce film', 'j aime ce film', 'J’aime ce film.', 'Oui, j’aime ce film !', 'Oui, j’aime bien ce film',
+      'J’aime beaucoup ce film', 'J’adore ce film', 'Moi aussi, j’aime ce film', 'J’aime ce film, merci Marguerite',
+      'J’aime ce film parce qu’il est drôle', 'Oui j’aime ce film parce qu’il est drole', 'J’aime ce film parce que la musique est belle',
+      'j’aime ce film parce que sa musique est belle', 'J’aime ce film, surtout la musique', 'J’aime ce film comique parce que la musique est belle',
+    ]
+    for (const n of LEVELS) for (const t of certas) {
+      const { g, c } = falar(n, t)
+      expect(c, `${n} "${t}" → Pardon ?`).not.toBeNull()
+      expect(c, `${n} "${t}" → "${c?.de}"`).toBe(certa(n))
+      expect(g.state.flags).toContain(MARG.done)
+    }
+  })
+
+  it('sayFree: o erro plausível em variações cai SEMPRE na errada (índice 0) nos 3 níveis, sem flag, sem fechar, com reformulação', () => {
+    const erradas = [
+      'J’aime de ce film', 'j aime de ce film', 'J’aime de ce film.', 'Oui, j’aime de ce film !', 'J’aime de ce film, merci',
+      'J’aime de ce film, il est drôle', 'j aime de ce film parce quil est drole', 'J’aime de ce film parce que la musique est belle !',
+    ]
+    for (const n of LEVELS) for (const t of erradas) {
+      const { g, c } = falar(n, t)
+      expect(c, `${n} "${t}"`).toBe(no(n).choices[0])
+      expect(c!.ok).toBe(false)
+      expect(g.state.flags, `${n} "${t}"`).not.toContain(MARG.done)
+      expect(g.state.phase, `${n} "${t}"`).toBe('dialogo')
+      expect(g.state.shown.map(l => l.de).join(' '), `${n} "${t}"`).toContain(MARG.formaCerta)
+    }
+  })
+
+  it('sayFree: frase sem opinião (« Merci Marguerite », « Oui ») ou com outro erro (« j’aime du film ») não fecha a cena nem grava a flag', () => {
+    for (const n of LEVELS) for (const t of ['Merci Marguerite', 'Merci, Marguerite !', 'Oui', 'J’aime du film', 'Je vais voir un film comique ce soir']) {
+      const { g, c } = falar(n, t)
+      expect(c === certa(n), `${n} "${t}" fechou a cena`).toBe(false)
+      expect(g.state.flags, `${n} "${t}"`).not.toContain(MARG.done)
+    }
+  })
+
+  it('as escolhas de opinião não trazem « Merci, Marguerite » (sozinho, o agradecimento fechava a cena no A1)', () => {
+    for (const n of LEVELS) for (const c of no(n).choices.filter(c => !c.info)) expect(c.de, n).not.toMatch(/Merci/)
+  })
+
+  it('toda produção da certa é uma opinião sobre o filme (aimer/adorer/trouver + film); nenhuma fala fora do tema', () => {
+    for (const n of LEVELS) for (const p of certa(n).producoes ?? []) {
+      expect(p, n).toMatch(/\b(?:aime|adore|trouve)\b/)
+      expect(p, n).toMatch(/\bfilm\b/)
+      expect(p, n).not.toMatch(/\bde ce film\b/)
+    }
+  })
+
+  it('« ce film » tem referente: um « film comique » é apresentado (o cartaz) antes da opinião e da pergunta, nos 3 níveis', () => {
+    for (const n of LEVELS) {
+      const ls = no(n).lines.map(l => l.de)
+      const apresenta = ls.findIndex(l => /\bun (?:vieux )?film comique\b/.test(l))
+      const primeiroCe = ls.findIndex(l => /\bce film\b/.test(l))
+      expect(apresenta, n).toBeGreaterThanOrEqual(0)
+      expect(primeiroCe, n).toBeGreaterThan(apresenta)
+      expect(no(n).lines[apresenta].if, n).toBeUndefined()
+      // o eco do Théo não diz « ce film » (ele não viu o cartaz): fala do filme dela
+      const eco = strasbourg.dialog[n].theo_pos_bis.lines.find(l => l.if === MARG.done)!
+      expect(eco.de, n).not.toMatch(/\bce film\b/)
+      expect(eco.de, n).toMatch(/\bson (?:vieux )?film comique\b/)
+    }
+  })
+
+  it('lógica da opinião: nenhuma fala diz que o filme é « drôle parce que la musique est belle » (a música não explica a graça)', () => {
+    for (const n of LEVELS) for (const t of todoFr(n)) expect(t, n).not.toMatch(/drôle,? parce que (?:la|sa) (?:musique|mélodie)/)
+  })
+
+  it('francês natural do ofício: « passer des films » (não « montrer un film »), e « à la retraite » não se repete no B1', () => {
+    for (const n of LEVELS) expect(todoFr(n).join(' '), n).not.toMatch(/montr[ée]/)
+    for (const n of LEVELS) {
+      const ret = no(n).lines.filter(l => !l.if && /à la retraite/.test(l.de))
+      expect(ret.length, n).toBeLessThanOrEqual(1)
+    }
+  })
+
+  it('glosas em português sem palavra francesa solta (« filmes comique ») e com o sentido da fala', () => {
+    for (const n of LEVELS) for (const t of todoPt(n)) {
+      expect(t, n).not.toMatch(/\bcomique/)
+      expect(t, n).not.toMatch(/Obrigado, Marguerite/)
+    }
+  })
+
+  it('a réplica da certa no B1 não repete uma fala do nó (eco literal)', () => {
+    for (const n of LEVELS) {
+      const falas = new Set(no(n).lines.map(l => l.de.replace(/^(?:Super ! )?(?:Moi aussi, )?/, '')))
+      for (const r of certa(n).reply ?? []) for (const f of falas) expect(r.de.includes(f), `${n}: "${r.de}" repete "${f}"`).toBe(false)
+    }
+  })
+
+  it('« comique » entra no lexicon com regex segura (sem \\b depois de acento) e aparece ≥ 3 vezes em cada nível', () => {
+    const e = strasbourg.lexicon.find(l => l.de === 'comique')!
+    expect(e).toBeTruthy()
+    const re = new RegExp(e.re, 'g')
+    expect('un film comique.'.match(re)).toHaveLength(1)
+    expect('les films comiques !'.match(re)).toHaveLength(1)
+    expect('comiquement'.match(re)).toBeNull()
+    for (const n of LEVELS) {
+      const vezes = todoFr(n).join(' ').match(re)?.length ?? 0
+      expect(vezes, n).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('o jogador DIZ as formas dos dois itens do norte (ouve e diz): « je trouve que ce film »/« parce que la mélodie » e « un film comique »', () => {
+    // a produção fora do tema (« Je vais voir un film comique ce soir ») era a única que dizia « un film comique »
+    const dito = LEVELS.flatMap(n => no(n).choices.filter(c => c.ok && !c.info).flatMap(c => [c.de, ...(c.producoes ?? [])])).join(' | ').toLowerCase().replace(/’/g, "'")
+    for (const id of CURRICULO_ITENS) {
+      const frags = fragmentosDoItem(itemCurriculo(id)!).map(f => f.trim().toLowerCase().replace(/’/g, "'"))
+      expect(frags.some(f => dito.includes(f)), `${id}: ${frags.join(' / ')}`).toBe(true)
+    }
+  })
+
+  it('consequências com o significado do cânone: bis-repetir = a mesma música de novo; bis-surpreender = a surpresa; Étienne = vem de Fribourg', () => {
+    for (const n of LEVELS) {
+      const ls = no(n).lines
+      expect(ls.find(l => l.if === 'theo:bis-repetir')!.de, n).toMatch(/même musique/)
+      expect(ls.find(l => l.if === 'theo:bis-surpreender')!.de, n).toMatch(/surprise/)
+      expect(ls.find(l => l.if === 'etienne:rencontre')!.de, n).toMatch(/de Fribourg/)
+      // o herói não ganha família, endereço nem história inventados por ela
+      for (const l of ls) expect(l.de, n).not.toMatch(/\b(?:ta|ton|tes) (?:famille|mère|père|sœur|frère|maison)\b/)
     }
   })
 })
