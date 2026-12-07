@@ -1,0 +1,20 @@
+ Test Files  77 passed (77)
+      Tests  856 passed (856)
+  [PASS] freiburg (de) — densidade: 17 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 10 locais nomeados / 10 placas (meta 6–8) · áudio: 1/1360 MP3 (0.1%), 59095 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 3 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 5 placas (meta 6–8) · áudio: 0/377 MP3 (0%), 21597 chars pendentes
+  [PASS] kyoto (ja) — densidade: 3 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 4 placas (meta 6–8) · áudio: 0/43 MP3 (0%), 727 chars pendentes
+  [PASS] xian (zh) — densidade: 2 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 6 placas (meta 6–8) · áudio: 0/58 MP3 (0%), 975 chars pendentes
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · undefined) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Weinstube am Bächle) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Stadtarchiv) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Uhrmacherwerkstatt Sommer) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · はるとの こうぼう) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · たなかの おちゃや) 1.0000 [1, 1]
+OK    entradaJogavel (xian · 老马泡馍馆 · Loja de Paomo) 1.0000 [1, 1]
+EXIT 0
+dist-server/conversa.mjs             1,373.53 kB │ gzip: 286.14 kB
+
+[32m✓ built in 160ms[39m
+EXIT 0
