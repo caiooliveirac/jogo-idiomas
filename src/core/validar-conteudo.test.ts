@@ -42,13 +42,16 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    expect(res.totals.cities).toBe(3)
+    expect(res.totals.cities).toBe(4)
     expect(res.totals.quests).toBe(QUESTS.length)
 
     const fr = res.cities.find(c => c.cityId === 'freiburg')
     const st = res.cities.find(c => c.cityId === 'strasbourg')
+    const xi = res.cities.find(c => c.cityId === 'xian')
     expect(fr).toBeDefined()
     expect(st).toBeDefined()
+    expect(xi).toBeDefined()
+    expect(xi!.npcsUteis).toBe(3)
     expect(fr!.npcsUteis).toBe(17) // Frau Hug + Lena + Mia, Hoffmann, Yilmaz, Meier, Joris, Sommer, Lenz, Seidel, Vogt, Nico, Selin, Ana, Jonas, o turista (crocodilo) e Haruto (Kyoto)
     expect(fr!.figurantes).toBe(0) // Jonas e o passante ganharam fala na missão do crocodilo; a multidão (multidao-freiburg.ts) faz o papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
