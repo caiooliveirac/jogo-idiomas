@@ -52,7 +52,7 @@ it('fr: primeira unidade é a próxima e mostra moradores de Strasbourg', () => 
   expect(h).toMatch(/Onde praticar: [^<]*Madame Roux[^<]*Henri[^<]*Joris/)
 })
 
-it('fr: Strasbourg aponta onde praticar perguntas (Henri na prova) e apresentação (Théo) e lista as 13 lições medidas, sem id repetido', () => {
+it('fr: Strasbourg aponta onde praticar perguntas (Henri na prova) e apresentação (Théo) e lista as 14 lições medidas, sem id repetido', () => {
   const city = world.cities.strasbourg!.content
   const h = renderTrilhaHtml(CURRICULOS.fr, {}, city)
   const bloco = (id: string) => h.slice(h.indexOf(`data-licao="${id}"`), h.indexOf('</li>', h.indexOf(`data-licao="${id}"`)) + 5)
@@ -62,6 +62,6 @@ it('fr: Strasbourg aponta onde praticar perguntas (Henri na prova) e apresentaç
   expect(new Set(ids).size).toBe(ids.length)
   // A trilha mostra só lições medidas pela conversa: o grupo de preparação DELF (todo fora do chat) fica de fora.
   const medidas = progressoLicoes(CURRICULOS.fr, {}).licoes.filter(l => l.medidos > 0).map(l => l.licao)
-  expect(medidas).toHaveLength(13)
+  expect(medidas).toHaveLength(14)
   expect([...h.matchAll(/data-licao="(fr\.licao\.[^"]+)"/g)].map(m => m[1])).toEqual(medidas)
 })
