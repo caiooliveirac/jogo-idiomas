@@ -131,3 +131,12 @@ Moradores do capítulo 3–4 com corpo do acervo Meshy pintado (06/12/2026): Opa
 | fig_trabalhador.glb | Tripo Studio (conta do Caio, 06/12/2026): figurante da multidão, multivista HD v3.5 + textura 2K + rig Mixamo, conceito jogo-idiomas-vault/arte/figurantes/trabalhador.png | modelo 01a24cfd-22d4-756f-b5c2-a9af4442d08f → rig 01a24cfd-6816-757d-862b-6fb043bfd726 | 5c47da5dff70a63805bd107d1c2f6e2d368402bc414bed749c412824a982d01a |
 | fig_turista.glb | Tripo Studio (conta do Caio, 06/12/2026): figurante da multidão, multivista HD v3.5 + textura 2K + rig Mixamo, conceito jogo-idiomas-vault/arte/figurantes/turista.png | modelo 01a24cfe-e0db-7c9e-85e2-e7b406c41e11 → rig 01a24cff-36e7-71aa-8775-83160e7d8498 | 2c4c4850dc645479b5c384e19972d05606124a48f1fb9777005fc67b7b390ee2 |
 | mia_diorama.glb | Tripo Studio (conta do Caio, 06/12/2026): Mia Hoffmann no estilo diorama (para substituir o Meshy fotográfico do legado), multivista HD v3.5 + textura 2K + rig Mixamo, conceito a partir de idiomas/docs/arte/personagens/kid_girl.png | modelo 01a24d1f-427c-7063-80d6-af52ec448c29 → rig 01a24d1f-6cc0-7259-806a-48f75c1f3b40 | 0233a8f6e55da1f19ad51ef9414b3304934193fc80255aca598ad4e7b9d07d0d |
+
+## Cidades pelo motor visual (07/12/2026)
+
+Tripo Studio (conta do Caio), multivista HD v3.5 ou imagem única HD v3.1, textura 2K, a partir dos conceitos em `jogo-idiomas-vault/arte/cidades/<cidade>/conceitos/`; fotos de referência do Wikimedia Commons com autor e licença em `arte/cidades/<cidade>/refs/<peça>/escolha.json` (pranchas em `pranchas/`).
+
+| Arquivo | Procedência | Tarefa → modelo | sha256 |
+|---|---|---|---|
+| strasbourg-cathedrale.glb | Tripo HD v3.5 multivista a partir de conceito próprio (motor visual, refs Commons em arte/cidades/strasbourg) | 01a24ea0-ed96-7d94-84e8-ec3fca073e52 → 01a24ea2-4d98-7ef3-935f-724bc1f03098 | 85242c82c1a0967516eecb933f183e3ab0663d536dd61bacd9677d3d5b1a998d |
+| strasbourg-kammerzell.glb | Tripo HD v3.5 multivista a partir de conceito próprio (motor visual, refs Commons em arte/cidades/strasbourg) | 01a24ea0-f3a1-7129-afd1-2693955ce04b → 01a24ea2-5b86-7c45-accb-8367625d6469 | 7b0f5aecd36c870d7310ab4d294b1fd0c6c90492807bccf7cb49223f127a30c3 |
