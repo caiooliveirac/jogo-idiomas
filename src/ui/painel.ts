@@ -157,6 +157,10 @@ export interface PainelOpts {
   }
   /** 🧭 Trilha de lições do currículo da cidade (HTML pronto: ui/trilha.ts). */
   trilha(g: Game): string
+  /** Resumo da lista-alvo do nível no caderno (HTML pronto: ui/pratica.ts); vazio sem lista. */
+  listaAlvo?(g: Game): string
+  /** Abre a prática curta da lista-alvo. */
+  praticar?(g: Game): void
 }
 
 export interface Painel {
@@ -197,7 +201,10 @@ export function createPainel(o: PainelOpts): Painel {
   function desenharAba(g: Game) {
     guias.forEach(b => { const on = b.dataset.aba === abaAtual; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)) })
     menu.dataset.aba = abaAtual
-    if (abaAtual === 'caderno') pagina.innerHTML = renderAbaCadernoHtml(g, agora(g))
+    if (abaAtual === 'caderno') {
+      pagina.innerHTML = renderAbaCadernoHtml(g, agora(g)) + (o.listaAlvo?.(g) ?? '')
+      pagina.querySelector<HTMLButtonElement>('[data-praticar]')?.addEventListener('click', () => { fechar(); o.praticar?.(g) })
+    }
     else if (abaAtual === 'trilha') pagina.innerHTML = o.trilha(g)
     else if (abaAtual === 'carimbos') pagina.innerHTML = renderAbaCarimbosHtml(g)
     else {
