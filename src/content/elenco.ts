@@ -946,6 +946,37 @@ export const elenco = {
       intervaloCumprimento: 60,
     },
   },
+  daiki: {
+    // Daiki, barraca de comida rápida no largo sul de Kyoto (lição 6): jovem, ligeiro, pega o prato, cobra, fala com as mãos.
+    // Corpo fig_estudante (figurante do Tripo já conferido em corposFigurantes.homem), inédito entre os moradores de Kyoto.
+    modelo: 'fig_estudante',
+    jeito: 'ereto',
+    altura: 1.72,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      pegar: ['Collect_Object'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [2, 4], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 6], peso: 2 },
+        { gesto: 'olhar', dur: [3, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
   ana: {
     // Ana, recém-chegada: devagar, celular na mão, olha os marcos, um pouco perdida
     modelo: 'base_young',
