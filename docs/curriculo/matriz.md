@@ -9,11 +9,11 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `irodori-a1` | 177 | 33 | 16 | 102 | 26 |
+| `irodori-a1` | 178 | 33 | 16 | 103 | 26 |
 | `irodori-a2-1` | 148 | 9 | 3 | 97 | 39 |
 | `jlpt-n5` | 2 | 0 | 0 | 0 | 2 |
 | `jlpt-2026-2` | 2 | 0 | 0 | 0 | 2 |
-| `jogo-kyoto` | 8 | 2 | 6 | 0 | 0 |
+| `jogo-kyoto` | 13 | 4 | 6 | 3 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -44,7 +44,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.licao.irodori-a1-13` irodori-a1 · Lesson 13 | A1 | 12 | 3 | kyoto/morador:mei |
 | `ja.licao.irodori-a1-14` irodori-a1 · Lesson 14 | A1 | 8 | 1 | — |
 | `ja.licao.irodori-a1-15` irodori-a1 · Lesson 15 | A1 | 9 | 1 | — |
-| `ja.licao.irodori-a1-16` irodori-a1 · Lesson 16 | A1 | 9 | 2 | kyoto/morador:tanaka |
+| `ja.licao.irodori-a1-16` irodori-a1 · Lesson 16 | A1 | 10 | 2 | kyoto/morador:tanaka |
 | `ja.licao.irodori-a1-17` irodori-a1 · Lesson 17 | A1 | 11 | 1 | — |
 | `ja.licao.irodori-a1-18` irodori-a1 · Lesson 18 | A1 | 11 | 2 | kyoto/morador:haruto |
 | `ja.licao.irodori-a2-1-01` irodori-a2-1 · Lesson 1 | A2 | 7 | 1 | kyoto/morador:haruto |
@@ -67,7 +67,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.licao.irodori-a2-1-18` irodori-a2-1 · Lesson 18 | A2 | 10 | 0 | — |
 | `ja.licao.jlpt-n5-00` jlpt-n5 · 認定の目安 · 聞く | A1 | 2 | 0 | — |
 | `ja.licao.jlpt-2026-2-05` jlpt-2026-2 · N5 試験科目と時間 | A1 | 1 | 0 | — |
-| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 8 | 8 | kyoto/haruto_oi, kyoto/tanaka_oi, kyoto/haruto_oficina |
+| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 13 | 10 | kyoto/haruto_oi, kyoto/tanaka_oi, kyoto/haruto_oficina |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
@@ -406,6 +406,12 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.だんご` bolinho de arroz | A1 | jogo-kyoto · tanaka_oi | — | kyoto/lexicon, kyoto/tanaka_oi, kyoto/tanaka_pago | kyoto/tanaka_oi | ouve e diz |
 | `ja.lex.大工` carpinteiro | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | kyoto/haruto_oi | só ouve |
 | `ja.lex.ドイツ語` alemão (língua) | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | — | só ouve |
+| `ja.lex.これ` isto | A1 | irodori-a1 · Lesson 16 · gramática 1 | — | — | — | falta |
+| `ja.lex.かんな` plaina | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | — | — | falta |
+| `ja.lex.ひのき` cipreste japonês | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | — | — | falta |
+| `ja.lex.すごい` incrível | A1 | jogo-kyoto · conversa livre · reações | — | kyoto/haruto_oficina | — | ouve e diz |
+| `ja.lex.きれい` bonito, limpo | A1 | jogo-kyoto · conversa livre · reações | — | kyoto/haruto_oficina | — | ouve e diz |
+| `ja.lex.おいしい` gostoso | A1 | jogo-kyoto · conversa livre · casa de chá da Tanaka | — | — | — | falta |
 
 ## zh · versão zh-2026.12.1 · cidade: nenhuma ainda (planejada: xian)
 

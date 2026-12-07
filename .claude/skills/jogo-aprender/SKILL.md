@@ -4,9 +4,9 @@ description: Fazer conteúdo novo do jogo de idiomas (fala, cena, morador, miss�
 ---
 # Aprender (régua de aquisição)
 
-Por quê e fontes: vault `specs/aquisicao.md`. Nada aqui mede o jogador nem vira certificado (T-15); mede o que escrevemos.
+Fontes: vault `specs/aquisicao.md`. Mede o que escrevemos, não o jogador (T-15).
 
-**Antes de escrever:** escolha as palavras do capítulo pela skill `jogo-vocabulario` (`npm run lexico -- --mapa`: o que reusar, pedir e introduzir). `npm run lexico` dá o retrato por cidade e nível.
+**Antes:** palavras do capítulo pela `jogo-vocabulario` (`npm run lexico -- --mapa`). `npm run lexico`: retrato por cidade e nível.
 
 **Ao escrever cada cena (nó):**
 1. **Cabe no nível.** Fala até 9 / 15 / 24 palavras (A1/A2/B1). Palavra fora da faixa de frequência do nível: trocar por comum ou pôr no `lexicon` da cidade (ganha glosa e entra na revisão). Nome próprio vai em `scripts/dados/regua-base.json › nomes`.
@@ -20,6 +20,8 @@ Por quê e fontes: vault `specs/aquisicao.md`. Nada aqui mede o jogador nem vira
 
 **Conferir:** `npm run lexico -- <nó>` mostra a regra quebrada e o que fazer; `npm run check` reprova nó novo fora da régua (itens 1 a 4). Itens 5 a 8 vão no PR em uma linha cada.
 
-**Cena que conta para o elo** (clique nunca conta; no A1 a tradução à vista é ajuda): nó com `semGlosa: true`, aberto por escolha do jogador, pergunta que não diz a palavra-alvo e resposta na tela com lacuna (`'Eine …, bitte.'` + `producoes`). Modelo: `hug_ohne`. Não ancore `ChallengeDef` em cena repetível: a ajuda usada gruda nele.
+**Cena que conta para o elo** (clique nunca conta; no A1 a tradução à vista é ajuda): nó com `semGlosa: true`, aberto por escolha do jogador, pergunta que não diz a palavra-alvo e resposta na tela com lacuna (`'Eine …, bitte.'` + `producoes`). Modelo: `hug_ohne`.
+
+**Conversa livre** (`jogo-motor-npc`): a régua vale para o modelo pelo repertório no contexto; repetir a fala do morador ou usar a sugestão conta como assistida, nunca autônoma.
 
 **Fugir de uma regra:** linha em `regua-base.json › excecoes` com motivo. **Idioma novo:** `scripts/dados/FONTES.md`.

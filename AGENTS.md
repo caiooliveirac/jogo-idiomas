@@ -17,6 +17,7 @@ Vale para qualquer agente, de qualquer projeto ou thread, que mexa neste reposit
 - **Brief de entrada** (thread nova ou missão do Mission), no lugar de colar histórico: título · passos (3–5) · spec do vault · contrato · último handoff do mesmo tema · aceite por nome de teste. Nada de GDD inteiro nem conversa anterior.
 - Decisão que o jogador sente não trava a entrega: vira linha em `01-pendentes.md` no vault com a proposta usada.
 - Roteiro e narrativa: comece pelo `roteiro/inicio.md` do vault. Skills em `.claude/skills/` (qualquer IA lê o `SKILL.md`): `jogo-premissa` (premissa do herói e faíscas criativas; ler antes de criar), `jogo-ideias` (ideia nova, crivo, banco), `jogo-semana` (arco/semana jogável), `jogo-morador` (NPC e consequências), `jogo-playtest` (alguém jogou), `jogo-decidir` (pendências do Caio). Todo diálogo novo passa pela `jogo-aprender` e por `npm run lexico` (régua de aquisição; o check reprova nó novo fora dela); as palavras de um capítulo se escolhem pela `jogo-vocabulario` (`npm run lexico -- --mapa`). Antes de ler conteúdo inteiro: `npm run fatia -- <npc>` e `npm run consequencias`.
+- **Conversa livre com moradores** (07/12): todo NPC que conversa passa pelo mesmo motor, skill `jogo-motor-npc`, que depende de `jogo-curso` (ids do currículo) e `jogo-morador` (quem é). Criar ou mudar morador que conversa = ficha no vault + `src/content/conversa/<cidade>.ts` + teste do motor.
 - **Norte pedagógico:** em cidade com currículo (`src/content/curriculo/`), toda cena declara `curriculo: [ids]` e todo morador os assuntos que puxa; o check reprova cena sem norte ou que declara item sem usar a forma dele. Escolha os itens pela lição sugerida (`npm run curriculo -- <lang> --licoes`, skill `jogo-curso`).
 
 ## 3. Entregar = produção (decisão do Caio, 06/12/2026)
@@ -31,6 +32,6 @@ Vale para qualquer agente, de qualquer projeto ou thread, que mexa neste reposit
 3. Sem acesso de escrita ao vault: escreva o conteúdo do handoff no PR e diga qual acesso faltou.
 
 ## 5. Limites que continuam
-- `src/core/` sem DOM · `src/render/` three.js · `src/ui/` HTML · `src/content/` só dados · zero API paga em runtime.
+- `src/core/` sem DOM · `src/render/` three.js · `src/ui/` HTML · `src/content/` só dados · zero API paga em `src/`. Única exceção autorizada (Caio, 07/12): a conversa livre chama o Haiku 5.5 **só pelo servidor** (`server/`, serviço `jogo-conversa` no magalu, chave em `/etc/jogo-idiomas/conversa.env`, teto diário `CONVERSA_TETO_USD_DIA`); o navegador nunca vê a chave e o jogo conversa sem ela (motor local).
 - Asset novo: procedência e sha256 em `public/modelos/CREDITOS.md`. Gasto pago (Tripo, Meshy, ElevenLabs) só com conceito aprovado pelo Caio.
 - `docs/missoes/` e `docs/evidencias/` são histórico, não regra.

@@ -427,6 +427,13 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['だんご', 'dango', 'bolinho de arroz', 14, { fonte: 'jogo-kyoto', secao: 'tanaka_oi' }],
   ['大工', 'daiku', 'carpinteiro', 15, { fonte: 'jogo-kyoto', secao: 'haruto_oi' }],
   ['ドイツ語', 'doitsugo', 'alemão (língua)', 16, { fonte: 'jogo-kyoto', secao: 'haruto_oi' }],
+  // Conversa livre (07/12): objetos e reações das fichas de Kyoto (src/content/conversa/kyoto.ts).
+  ['これ', 'kore', 'isto', 17, { fonte: 'irodori-a1', secao: 'Lesson 16 · gramática 1' }],
+  ['かんな', 'kanna', 'plaina', 18, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Haruto' }],
+  ['ひのき', 'hinoki', 'cipreste japonês', 19, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Haruto' }],
+  ['すごい', 'sugoi', 'incrível', 20, { fonte: 'jogo-kyoto', secao: 'conversa livre · reações' }],
+  ['きれい', 'kirei', 'bonito, limpo', 21, { fonte: 'jogo-kyoto', secao: 'conversa livre · reações' }],
+  ['おいしい', 'oishii', 'gostoso', 22, { fonte: 'jogo-kyoto', secao: 'conversa livre · casa de chá da Tanaka' }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {
