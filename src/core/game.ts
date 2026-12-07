@@ -72,6 +72,8 @@ export interface State {
   rotinaFase?: number
   /** Segundos que cada morador passou parado conversando (o relógio da rotina dele não corre nesse tempo). */
   npcPausa?: Record<string, number>
+  /** Morador na conversa livre aberta agora (main.ts): para, olha para o jogador e retoma depois do mesmo ponto. */
+  conversaCom?: string | null
   boat: BoatEvent
   node: string | null
   shown: Line[]
@@ -315,7 +317,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     state: {
       level, phase: 'explorar', t: 0,
       player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
-      rotinaFase: faseDeEntrada(clockBase, memory.relogio ?? clockBase), npcPausa: {},
+      rotinaFase: faseDeEntrada(clockBase, memory.relogio ?? clockBase), npcPausa: {}, conversaCom: null,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
       boats: [], carrying: boatCaught, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
@@ -563,6 +565,11 @@ export function npcRotina(g: Game, id: string): EstadoRotina | null {
   if (n.ronda) return rotinaRonda(n.ronda, relogioRotina(s, id), sementeDe(id))
   if (n.work && n.rotinaTrabalho) return trabalhoRotina(n.rotinaTrabalho, relogioRotina(s, id), sementeDe(id))
   return null
+}
+
+/** Quem está conversando com o jogador agora (diálogo de cena ou conversa livre aberta em main.ts). */
+export function interlocutor(s: State): string | null {
+  return s.phase === 'dialogo' && s.talking ? s.talking : s.conversaCom ?? null
 }
 
 /** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, Lena/âncoras). */
@@ -1439,9 +1446,12 @@ export function step(g: Game, dt: number) {
   const interior = activeInterior(g)
   const navMap = interior ? interiorMapData(interior) : m
   s.t += dt
-  if (s.phase !== 'dialogo') s.hugWork += dt
-  // Quem conversa para com o jogador: só o relógio da rotina dele fica parado (retoma do mesmo ponto).
-  else if (s.talking) { const p = s.npcPausa ??= {}; p[s.talking] = (p[s.talking] ?? 0) + dt }
+  // relógio do trabalho (interior): não corre no diálogo de cena nem na conversa livre (sem salto ao retomar)
+  if (s.phase !== 'dialogo' && !s.conversaCom) s.hugWork += dt
+  // Quem conversa (diálogo de cena ou conversa livre) para com o jogador: só o relógio da rotina dele
+  // fica parado (retoma do mesmo ponto).
+  const pausado = interlocutor(s)
+  if (pausado) { const p = s.npcPausa ??= {}; p[pausado] = (p[pausado] ?? 0) + dt }
   if (s.bubble && s.t > s.bubble.until) s.bubble = null
   if (s.target && !s.pilotando && s.phase !== 'dialogo' && s.phase !== 'fim') {
     s.player = moveToward(navMap, s.player, s.target, travelSpeed(g) * dt)

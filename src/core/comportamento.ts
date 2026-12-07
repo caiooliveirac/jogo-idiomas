@@ -84,6 +84,12 @@ const CORRER = 2.7, ANDAR = 0.2
 /** parada mais curta que isso (s) não interrompe o andar: evita piscar entre andar e parado na meia-volta */
 const FOLGA_PARADA = 0.4
 
+/** O que se faz parado num lugar da rotina quando o perfil não diz nada próprio dele (ronda com `lugar`). */
+export const GESTO_DO_LUGAR: Partial<Record<string, Gesto>> = {
+  barraca: 'inspecionar', vitrine: 'olhar', fonte: 'olhar', marco: 'olhar', banco: 'cansado',
+  bachle: 'olhar', mapa: 'telefone', estante: 'arrumar', balcao: 'cobrar', entrega: 'carregar',
+}
+
 /**
  * `sementeExtra` (opcional) varia a fase inicial: primeiro gesto, tempo até a primeira troca e
  * jeito de andar inicial. Com 0 (padrão), tudo começa como antes — determinismo preservado.
@@ -119,6 +125,8 @@ export function comportamento(id: string, perfil: Perfil, sementeExtra = 0): Com
   let lugarAntes: string | undefined
   function sortearOcioso(t: number, lugar?: string) {
     const doLugar = perfil.ocioso.filter(a => !a.lugar || a.lugar === lugar)
+    const proprio = lugar ? GESTO_DO_LUGAR[lugar] : undefined
+    if (lugar && proprio && !perfil.ocioso.some(a => a.lugar === lugar)) doLugar.push({ gesto: proprio, dur: [2.5, 5], peso: 4, lugar })
     const base = doLugar.length ? doLugar : perfil.ocioso.filter(a => !a.lugar)
     // nunca repete a mesma atividade em seguida quando há outra
     const outras = base.filter(a => a.gesto !== atual)

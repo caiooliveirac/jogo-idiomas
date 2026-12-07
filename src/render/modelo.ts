@@ -1,13 +1,13 @@
 // Modelos 3D pintados (Meshy, acervo do jogo antigo; procedência em public/modelos/CREDITOS.md).
 // Carregam depois da cena: até chegarem, fica o boneco simples; se falharem, ele continua.
 import * as THREE from 'three'
+import { sorteador } from '../core/comportamento.ts'
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { retargetar } from './clipe.ts'
 import { montarRosto } from './rosto.ts'
 import { rostos } from '../content/rostos.ts'
-import { sorteador } from '../core/comportamento.ts'
 
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
@@ -149,6 +149,7 @@ function materialSombraContato() {
   return sombraMat
 }
 
+/** `semente`: variação repetível por personagem (ritmo, transição e fase inicial do Idle); sem ela, sorteio livre. */
 export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[], semente?: number): Promise<Ator | null> {
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
   const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
