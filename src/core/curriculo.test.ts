@@ -218,8 +218,8 @@ describe('alemão na conversa livre de Freiburg (#364)', () => {
 import { FICHAS_XIAN, PERCURSO_ZH } from '../content/conversa/xian.ts'
 describe("mandarim na conversa livre de Xi'an (#461)", () => {
   const NOVOS = ['xiaoyun', 'laobai', 'yangayi']
-  it('versão zh-2026.12.2; objetos das 3 fichas novas viram itens zh.lex (fonte jogo-xian, ordem 6001+, pinyin junto e separado)', () => {
-    expect(CURRICULOS.zh.versao).toBe('zh-2026.12.2')
+  it('versão zh-2026.12.3; objetos das 3 fichas novas viram itens zh.lex (fonte jogo-xian, ordem 6001+, pinyin junto e separado)', () => {
+    expect(CURRICULOS.zh.versao).toBe('zh-2026.12.3')
     expect(validarCurriculo(CURRICULOS.zh)).toEqual([])
     const lex = CURRICULOS.zh.itens.filter(i => i.id.startsWith('zh.lex.'))
     expect(lex.length).toBe(12)

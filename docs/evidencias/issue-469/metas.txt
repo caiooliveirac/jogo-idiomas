@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs xian --eixo conversa --minimo 4
+
+Xi'an · Beiyuanmen · moradores na conversa livre: 4 / 4 ✓ bateu, pare aqui
