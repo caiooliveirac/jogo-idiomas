@@ -767,8 +767,8 @@ describe('Cairo (#309): interior da ahwa do ʿAmm Sayyid', () => {
     const res = validateInteriorDef(ahwa, cairoMapa, cairo)
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    // tema próprio, sem peça pintada emprestada de Freiburg/Strasbourg/Kyoto
-    for (const f of ahwa.fixtures) expect(f.modelo, f.id).toBeUndefined()
+    // tema próprio: só peças pintadas do Cairo (ahwa_*), nada emprestado de Freiburg/Strasbourg/Kyoto
+    for (const f of ahwa.fixtures) expect(f.modelo === undefined || f.modelo.startsWith('interior/ahwa_'), f.id).toBe(true)
     expect(ahwa.fixtures.find(f => f.kind === 'balcao')!.top).toBe(escala.mobiliario.balcao)
   })
 
