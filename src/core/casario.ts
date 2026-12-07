@@ -16,8 +16,8 @@ export function giroPara(f: Frente) {
   return { '+x': 0, '-x': Math.PI, '+z': -Math.PI / 2, '-z': Math.PI / 2 }[f]
 }
 
-/** Tipos de caixa que o kit de casas pode preencher: casa europeia e casa-loja de Xi'an. */
-const COMUNS: ReadonlySet<Box['kind']> = new Set<Box['kind']>(['casa', 'loja-xian'])
+/** Tipos de caixa que o kit de casas pode preencher: casa europeia, casa-loja de Xi'an e casa do Cairo. */
+const COMUNS: ReadonlySet<Box['kind']> = new Set<Box['kind']>(['casa', 'loja-xian', 'cairo'])
 
 export function casasComuns(m: MapData): Box[] {
   return m.boxes.filter(b => COMUNS.has(b.kind) && !b.name && !b.modelo && !b.parteDe)

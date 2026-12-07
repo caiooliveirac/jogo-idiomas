@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { buildingSolids } from '../core/entrada.ts'
 import { escala, wallHeight } from '../core/escala.ts'
 import { isBlocked, type Box, type MapData } from '../core/map.ts'
-import { ABLAQ_CLARO, ABLAQ_ESCURO, arcoCairo, BRONZE, casaCairo, MADEIRA_ESCURA, mesquita, TIRAZ } from './egito.ts'
+import { ABLAQ_CLARO, ABLAQ_ESCURO, arcoCairo, BRONZE, casaCairo, MADEIRA, MADEIRA_ESCURA, mesquita, TIRAZ } from './egito.ts'
 import { montarHorizonte } from './horizonte.ts'
 
 const casa: Box = { x: 0, z: 10, w: 8, d: 8, floors: 3, color: '#d8b98a', kind: 'cairo', entry: 'south', name: 'بيت · casa' }
@@ -139,6 +139,36 @@ describe('arquitetura do Cairo (greybox, render/egito.ts)', () => {
     expect(isBlocked(m, { x: 0, z: fachada - 1 })).toBe(false)
     expect(isBlocked(m, { x: 2.5, z: fachada - 1 })).toBe(true)
     expect(isBlocked(m, { x: 0, z: casa.z })).toBe(true)
+  })
+
+  it('casaCairo: muxarabi e fachada seguem b.frente (+x, -x, +z, -z), mesmo quando streetSide apontaria para outro lado', () => {
+    // x > 0 e w < d: streetSide diria 'west' (−x); a frente explícita deve vencer em todas as quatro direções
+    const base: Box = { x: 10, z: 0, w: 6, d: 9, floors: 2, color: '#d9c29a', kind: 'cairo' }
+    const normal = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] } as const
+    const madeira = new THREE.Color(MADEIRA).getHexString()
+    for (const frente of ['+x', '-x', '+z', '-z'] as const) {
+      const b: Box = { ...base, frente }
+      const g = new THREE.Group()
+      const mesh = casaCairo(b, g)
+      const [nx, nz] = normal[frente]
+      const fundo = nx ? b.w : b.d
+      const face = nx ? b.x + nx * fundo / 2 : b.z + nz * fundo / 2
+      const cor = new THREE.Color(), pos = new THREE.Vector3(), m = new THREE.Matrix4()
+      let muxarabi = 0
+      for (let i = 0; i < mesh.count; i++) {
+        mesh.getColorAt(i, cor); mesh.getMatrixAt(i, m); pos.setFromMatrixPosition(m)
+        if (cor.getHexString() !== madeira || pos.y <= escala.predio.terreo) continue
+        muxarabi++
+        // toda treliça de madeira sai da face da frente (nunca da parede traseira)
+        const fora = nx ? (pos.x - b.x) * nx : (pos.z - b.z) * nz
+        expect(fora, `${frente} peça ${i}`).toBeGreaterThan(fundo / 2 - 0.01)
+      }
+      expect(muxarabi, frente).toBeGreaterThan(5)
+      // a caixa salienta além da face da frente (o muxarabi projeta ~0.6 m)
+      const bb = caixa(g)
+      const saliencia = nx ? (nx > 0 ? bb.max.x - face : face - bb.min.x) : (nz > 0 ? bb.max.z - face : face - bb.min.z)
+      expect(saliencia, frente).toBeGreaterThan(0.4)
+    }
   })
 
   it('horizonte do Cairo sem casario europeu de fundo', () => {
