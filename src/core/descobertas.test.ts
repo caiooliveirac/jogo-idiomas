@@ -1295,8 +1295,9 @@ describe('replay sem farm, idempotência de recompensas e persistência no save 
     inspectDiscoverySource(g, def)
     submitDiscoveryChoice(g, def, 'ziel-uhrturm')
 
-    const existingWorld = { freiburg: { flags: ['devolvido'], completedStorylets: ['s1'], npcMemory: { x: 1 } } }
-    const existingDiary = { v: 1 as const, entries: [{ id: 'd1', text: 'nota' }] }
+    // (#21) world/diary seguem o schema tipado do mundo não linear (CityProgress e DiaryStore).
+    const existingWorld = { freiburg: { flags: ['devolvido'], completedStorylets: ['s1'], npcMemory: {} } }
+    const existingDiary = { v: 1 as const, entries: [{ id: 'd1', city: 'freiburg', kind: 'fato' as const, title: 'nota', detail: 'nota', t: 900 }] }
     const existingOrders = {
       'ord-1': {
         orderId: 'ord-1',

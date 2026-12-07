@@ -1,0 +1,5 @@
+npm run check: exit 0 — 159 arquivos / 2748 testes verdes
+npm run build: exit 0
+npm run metas -- cairo --eixo conversa --minimo 6: exit 0 (6 / 6 ✓ bateu, pare aqui)
+npm run lexico: exit 0
+npm run curriculo -- --checar: exit 0

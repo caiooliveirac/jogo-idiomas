@@ -1,0 +1,13 @@
+  200 zh.can.dizer-as-horas                        ouve e diz tiyan-shenghuo · Lição 2 (What time is it now) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  500 zh.can.falar-do-trabalho                     ouve e diz tiyan-shenghuo · Lição 5 (What do you do) · objetivo 1 (desdobrado por nós a partir do título da lição)
+  701 zh.can.pegar-taxi-ou-metro                   ouve e diz tiyan-shenghuo · Lição 7 (Go straight ahead) · objetivo 2 (desdobrado por nós a partir do título da lição)
+  950 zh.gram.zenme-le                             ouve e diz tiyan-shenghuo · Lição 9 (What's the matter with you) · gramática 1
+ 1000 zh.can.pedir-conserto                        ouve e diz tiyan-shenghuo · Lição 10 (Can you repair a computer) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1001 zh.can.dizer-o-que-sabe-fazer                ouve e diz tiyan-shenghuo · Lição 10 (Can you repair a computer) · objetivo 2 (desdobrado por nós a partir do título da lição)
+ 1100 zh.can.falar-do-tempo                        ouve e diz tiyan-shenghuo · Lição 11 (It's too cold) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1200 zh.can.pedir-servico                         ouve e diz tiyan-shenghuo · Lição 12 (Please clean the table) · objetivo 1 (desdobrado por nós a partir do título da lição)
+ 1501 zh.can.contar-a-rotina                       ouve e diz gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好)
+ 1502 zh.can.falar-de-hobbies                      ouve e diz gf0025-2021 · 一级 · 话题任务 (个人信息、日常起居、饮食、交通、兴趣爱好)
+ 3001 zh.can.pagar-com-celular                     ouve e diz jogo-xian · loja e quiosque (planejado)
+ 6014 zh.lex.热茶                                    ouve e diz jogo-xian · conversa livre · praça da Torre do Tambor com o Lǎo Zhōu
+ 6016 zh.lex.钟楼                                    ouve e diz jogo-xian · conversa livre · praça da Torre do Tambor com o Lǎo Zhōu

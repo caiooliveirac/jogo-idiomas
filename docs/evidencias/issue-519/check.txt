@@ -1,0 +1,9 @@
+# npm run check (issue #519) — exit 0
+ Test Files  138 passed (138)
+      Tests  1990 passed (1990)
+matriz do currículo em dia
+
+## escala.mjs (final)
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]

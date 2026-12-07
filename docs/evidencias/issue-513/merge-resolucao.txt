@@ -1,0 +1,29 @@
+# Resolução do merge com main (a4b38a5c) — missão #513
+
+HEAD de entrada: 6d71f9c806165c4467bed16841ce7f7ddb59019c
+Base (main):     a4b38a5c172d55d2ab63112b9441a470b8a3dab2
+
+## Conflitos resolvidos preservando as duas intenções (3 arquivos)
+1. docs/curriculo/README.md
+   - Mantidas as atualizações da main na tabela de versões: ja-2026.12.4 (Kyoto, #504) e zh-2026.12.4 (Xi'an, #529), além da nota de versão e resumo de Kyoto.
+   - Mantida a atualização da missão #513 na linha de árabe egípcio: arz-2026.12.2 (Cairo).
+2. src/core/conversa/motor.ts
+   - Import unificado de ./escrita.ts: grafiaAr (#517/#526, Cairo) + pinyinCompativel e temTomPinyin (#524, Xi'an na main).
+   - Verificado que acharItens preserva espacadoAr para ar/arz, forma de 1 caractere em múltiplas formas para ja (#492) e verificação de tom de pinyin para zh (#524).
+3. src/core/conversa/local.ts
+   - Import unificado de ./escrita.ts: grafiaAr (#526) + pinyinCompativel (#524).
+   - Detecção de objeto em respostaLocal unificada: preservados objInteiro/lexInteiro/compostoCitado (#524), citaObjetoNativo (#492 para ja/zh), citaObjetoAr (#526 para arz, evitando falso casamento atravessando espaços como "عندك هنا" -> دكة), casaLexArz (#517 para transliteração arz.lex.*) e checagem pinyinCompativel em zh (#524).
+   - Detecção de cumprimento unificada: preservados arOi (#526, cumprimentos cairotas em arz) e OI_PT.test(crua) (#492, "oi/olá/bom dia" por palavra inteira).
+
+## Auto-merges verificados
+- docs/curriculo/matriz.md: `npm run curriculo -- --checar` sai 0 ("matriz do currículo em dia").
+- server/app.test.ts: preservados todos os blocos (Freiburg, Kyoto #476/#492, Xi'an #461/#519/#524 e Cairo #517/#526).
+- src/core/curriculo.test.ts: preservados todos os blocos (inclui Kyoto, Xi'an #519 e Cairo #517).
+- src/core/conversa/xian.test.ts: preservados os testes novos de Xi'an da main e REGRAS_VERSAO = conversa-2026.12.10 (#517).
+
+## Verificação pós-merge
+- Suíte focada (conversa, currículo, Cairo, API): 12 arquivos, 363 testes verdes.
+- `npm run check`: exit 0 (tsc + 2205 testes em 146 arquivos + peso + currículo --checar + validar-entrega PASS + escala OK).
+- `npm run build`: exit 0 (client + dist/escala.json + dist/metas.json + server).
+- `npm run metas -- cairo --eixo conversa --minimo 4`: exit 0 ("4 / 4 ✓ bateu, pare aqui").
+- Escopo contra main (a4b38a5c): 13 arquivos em src/, server/ e docs/curriculo/ (todos estritamente da missão #513), mais evidências.

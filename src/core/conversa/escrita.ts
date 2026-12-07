@@ -69,6 +69,40 @@ export function grafiaAr(texto: string): string {
     .replace(/\u0624/gu, '\u0648').replace(/[\u0626\u0649]/gu, '\u064A').replace(/\u0629/gu, '\u0647').toLowerCase()
 }
 
+/** #552: palavras árabes comparáveis (grafiaAr), lembrando se a palavra crua terminava em ة (substantivo feminino). */
+export function palavrasAr(texto: string): { w: string; ta: boolean }[] {
+  return grafiaAr(texto.replace(/ة/gu, 'ۃ')).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    .map(x => ({ w: x.replace(/ۃ/gu, 'ه'), ta: x.endsWith('ۃ') }))
+}
+
+// Clíticos do egípcio: conjunção (و، ف) + preposição/artigo (ب، ل، ال، بال، لل، عال) antes; posse (ي، ك، ه، ها،
+// نا، كم، هم، يا em دوايا) e plural/dual (ات، ين، ون) depois. ك "como" fica de fora: كمية não é ك + مية.
+const PRE_AR = ['', 'و', 'ف'].flatMap(c => ['', 'ال', 'بال', 'لل', 'عال', 'ب', 'ل'].map(p => c + p))
+const POSSE_AR = new Set(['ي', 'يا', 'ك', 'كي', 'كو', 'كم', 'ه', 'ها', 'هم', 'نا', 'ني'])
+const PLURAL_AR = new Set(['ات', 'ين', 'ون'])
+
+/** #552: a palavra (já em grafiaAr) é a forma `g` (uma palavra, grafiaAr) com clíticos, e não outra palavra que a
+ *  contém: الجامعة (universidade) não é جامع, أهمية/كمية não são مية, الدوام não é دوا. Artigo com posse não existe
+ *  (الجامعه = a universidade, não "a mesquita dele"); ة escrita depois da forma também é outra palavra (جامعة). */
+export function ehFormaAr(p: { w: string; ta: boolean }, g: string): boolean {
+  if (!g) return false
+  for (const pre of PRE_AR) {
+    if (!p.w.startsWith(pre)) continue
+    const resto = p.w.slice(pre.length)
+    if (resto === g) return true
+    const artigo = pre.includes('ال') || pre.endsWith('لل')
+    const ok = (suf: string) => (PLURAL_AR.has(suf) || (POSSE_AR.has(suf) && !artigo)) && !(suf === 'ه' && p.ta)
+    // ة vira ت antes do sufixo: شنطتي، كراستك، ساعتين؛ e cai no plural: شنطات.
+    if (g.endsWith('ه') && g.length > 2) {
+      const raiz = g.slice(0, -1)
+      if (resto.startsWith(`${raiz}ت`) && (ok(resto.slice(raiz.length + 1)) || resto.slice(raiz.length + 1) === 'ين')) return true
+      if (resto === `${raiz}ات`) return true
+    }
+    if (resto.startsWith(g) && ok(resto.slice(g.length))) return true
+  }
+  return false
+}
+
 /** Árabe sem harakat e tatweel; "franco" minúsculo sem espaços. */
 export function normalizarAr(texto: string): string {
   return grafiaAr(texto).replace(/[\s،؟.!?,'-]/g, '')
@@ -155,3 +189,52 @@ export const nomeIdioma = (lang: string) => NOME_IDIOMA[lang] ?? lang
 
 /** O que o modo local "ouve" quando o jogador só chegou perto (abre com a saudação do morador). */
 export const SAUDACAO_LOCAL: Record<string, string> = { ja: 'こんにちは', zh: '你好', arz: 'اهلا', ar: 'مرحبا', de: 'Hallo', fr: 'Bonjour' }
+
+// #524: tom do pinyin. O motor compara pinyin sem tom (o jogador digita "da gu" ou "dagu"), mas quando o jogador
+// ESCREVE o tom e ele contradiz o item, é outra palavra: "wǒ xiǎng dǎ gǔ" (打鼓, tocar tambor) não é 大鼓 (dàgǔ),
+// "wǒ yào diǎn cài" (要点菜) não é 药店 (yàodiàn). Sem tom, nada muda (homófonos continuam casando).
+const MARCAS: Record<string, [string, number]> = {
+  ā: ['a', 1], á: ['a', 2], ǎ: ['a', 3], à: ['a', 4], ē: ['e', 1], é: ['e', 2], ě: ['e', 3], è: ['e', 4],
+  ī: ['i', 1], í: ['i', 2], ǐ: ['i', 3], ì: ['i', 4], ō: ['o', 1], ó: ['o', 2], ǒ: ['o', 3], ò: ['o', 4],
+  ū: ['u', 1], ú: ['u', 2], ǔ: ['u', 3], ù: ['u', 4], ǖ: ['ü', 1], ǘ: ['ü', 2], ǚ: ['ü', 3], ǜ: ['ü', 4],
+}
+const MARCAR: Record<string, string> = Object.fromEntries(Object.entries(MARCAS).map(([m, [v, n]]) => [`${v}${n}`, m]))
+
+/** "yao4 dian3" → "yào diǎn" (regra da marca: a/e; senão o de "ou"; senão a última vogal). Tom 5 = neutro, sem marca. */
+function numerosParaMarcas(s: string): string {
+  return s.replace(/([a-zü]+)([1-5])/g, (_, sil: string, d: string) => {
+    if (d === '5') return sil
+    const i = /[ae]/.test(sil) ? sil.search(/[ae]/) : sil.includes('ou') ? sil.indexOf('o') : Math.max(...[...'iouü'].map(v => sil.lastIndexOf(v)))
+    return i < 0 ? sil : sil.slice(0, i) + (MARCAR[`${sil[i]}${d}`] ?? sil[i]) + sil.slice(i + 1)
+  })
+}
+
+/** Só letras, minúsculas, com as marcas de tom; v = ü. */
+const letrasPinyin = (s: string) => numerosParaMarcas(s.normalize('NFC').toLowerCase().replace(/v/g, 'ü')).replace(/[^a-züā-ǜà-ü]/g, '')
+const tomDe = (c: string) => MARCAS[c]?.[1] ?? 0
+const semTom = (c: string) => MARCAS[c]?.[0] ?? c
+
+/** O jogador escreveu algum tom (marca ou número)? */
+export const temTomPinyin = (texto: string) => /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/i.test(texto.normalize('NFC')) || /[a-zü][1-4]/i.test(texto)
+
+/** O pinyin `rom` (com tom) aparece no texto sem tom CONTRADITÓRIO? Tom omitido pelo jogador, sílaba neutra no item
+ *  e o sandhi de 一 (yi) e 不 (bu) valem qualquer tom. Partes separadas por 〜/… precisam aparecer todas. */
+export function pinyinCompativel(texto: string, rom: string): boolean {
+  const L = [...letrasPinyin(texto)]
+  const T = L.map(semTom).join('')
+  return rom.split(/[〜~…]+/).map(letrasPinyin).filter(Boolean).every(p => {
+    const R = [...p]
+    const Rt = R.map(semTom).join('')
+    for (let k = T.indexOf(Rt); k >= 0; k = T.indexOf(Rt, k + 1)) {
+      const ok = R.every((r, i) => {
+        const a = tomDe(L[k + i]), b = tomDe(r)
+        if (!a || !b || a === b) return true
+        // sandhi: 一 (yī/yí/yì) e 不 (bù/bú)
+        const ant = R[i - 1]
+        return (semTom(r) === 'i' && ant === 'y') || (semTom(r) === 'u' && ant === 'b')
+      })
+      if (ok) return true
+    }
+    return false
+  })
+}

@@ -2,14 +2,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { freiburg } from '../content/freiburg.ts'
+import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { choose, newGame, step, visibleChoices, type Game } from '../core/game.ts'
+import { CANONICAL_KNOWLEDGE, choose, newGame, setNpcFocus, step, visibleChoices, type Game } from '../core/game.ts'
 import { LEVELS, type Level } from '../core/types.ts'
 import { isSpeaking, loadVoices, setMuted, speak, stop as stopAudio } from '../audio.ts'
 import { clipId } from '../core/clip.ts'
 import type { View } from '../render/scene.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { createOrderController } from './encomendas.ts'
+import { createGuideController } from './guia.ts'
 import {
   MOTIFS,
   currentMotifState,
@@ -38,6 +41,11 @@ function openGame(mem?: SavedState, level: Level = 'A1'): Game {
           profile: mem.profile,
           vocab: mem.vocab,
           progress: mem.progresso.strasbourg,
+          progresso: mem.progresso,
+          world: mem.world,
+          diary: mem.diary,
+          orders: mem.orders,
+          freeExplore: true,
           now: 5000,
         }
       : { now: 5000 },
@@ -125,8 +133,9 @@ function makeFakeAudioContext() {
 }
 
 afterEach(() => {
-  stopMotif()
+  stopAudio()
   setMuted(false)
+  vi.unstubAllGlobals()
   vi.useRealTimers()
 })
 
@@ -328,6 +337,10 @@ describe('ficha do personagem com procedência da dedicatória (renderSheetHtml)
     expect(html).toContain('Dédicace de l’Ill')
     expect(html).toContain('Chanson d’Alsace')
     expect(html).toContain('class="item-provenance"')
+    const items = html.match(/<li\b[\s\S]*?<\/li>/g) ?? []
+    for (const name of ['Dédicace de l’Ill', 'Chanson d’Alsace']) {
+      expect(items.find(li => li.includes(name))).toContain('class="item-provenance"')
+    }
     expect(html).toContain('Bis à beira do Ill: « Danse des Ponts Couverts »')
     expect(html).toContain('surpresa · dedicada a Lena (Freiburg)')
     expect(html).toContain('Strasbourg · Théo')
@@ -470,6 +483,32 @@ describe('parada do motivo ao mutar e ao sair da cena + integrações de UI', ()
     expect(currentMotifState().playing).toBe(false)
     expect(fake2.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
   })
+
+  it('abrir Guia ou Diário interrompe áudio e animação do motivo, inclusive por toggle', () => {
+    vi.useFakeTimers()
+    setMuted(false)
+    const g = approachEstojo(openGame())
+    const ctrl = createGuideController({
+      container: { hidden: true, innerHTML: '' } as HTMLElement,
+      base: CANONICAL_KNOWLEDGE,
+      getCityId: () => g.city.id, getLevel: () => g.state.level, getFlags: () => g.state.flags,
+      getDiary: () => g.state.diary, onDiaryChange: next => { g.state.diary = next },
+      onOpen: () => stopAudio(),
+    })
+    const main = readFileSync('src/main.ts', 'utf8')
+    expect(main).toMatch(/const guideCtrl = createGuideController\(\{[\s\S]*?onOpen: \(\) => stopAudio\(\)/)
+    expect(main).toMatch(/if \(e\.key === 'Escape'\) \{[\s\S]*?stopAudio\(\)[\s\S]*?guideCtrl\.close\(\)/)
+    for (const open of [() => ctrl.open('diario'), () => ctrl.toggle('guia')]) {
+      ctrl.close()
+      const fake = makeFakeAudioContext()
+      playMotif('valsa', { audioContextFactory: () => fake.ctx })
+      expect(currentMotifState().playing).toBe(true)
+      open()
+      expect(ctrl.isOpen()).toBe(true)
+      expect(currentMotifState().playing).toBe(false)
+      expect(fake.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
+    }
+  })
 })
 
 describe('Auditoria #65 — dois percursos no mudo em todos os níveis', () => {
@@ -517,16 +556,27 @@ describe('Auditoria #65 — dois percursos no mudo em todos os níveis', () => {
 describe('Ciclo de vida do HUD reconciliado — callbacks reais em DOM mínimo de Node', () => {
   function hudFixture(g: Game, blocked = () => false) {
     const choice = { dataset: { c: '0' }, onclick: () => {} }
+    const leave = { onclick: () => {} }
+    const suggest = { dataset: { npcSuggest: 'musique' }, onclick: () => {} }
+    const prof = { dataset: { profAction: 'opa-fabricar-vela' }, onclick: () => {} }
     const input = { value: '' }
+    const askInput = { value: 'musique' }
     const mic = { onclick: () => {}, classList: { add() {}, remove() {} } }
     const form = {
       onsubmit: (_e: { preventDefault(): void }) => {},
       querySelector: (sel: string) => sel === 'input' ? input : mic,
     }
+    const askForm = {
+      onsubmit: (_e: { preventDefault(): void }) => {},
+      querySelector: () => askInput,
+    }
     const elem = () => ({
       hidden: true, style: {}, dataset: {}, textContent: '', appendChild() {},
-      querySelector: () => form,
-      querySelectorAll: (sel: string) => sel === '.escolha[data-c]' ? [choice] : [],
+      querySelector: (sel: string) => sel === 'form.livre' ? form : sel === 'form[data-npc-ask-form]' ? askForm : null,
+      querySelectorAll: (sel: string) => sel === '.escolha[data-c]' ? [choice]
+        : sel === '[data-sair]' ? [leave]
+        : sel === '[data-prof-action]' ? [prof]
+        : sel === '[data-npc-suggest]' ? [suggest] : [],
     })
     const elements = new Map<string, ReturnType<typeof elem>>()
     vi.stubGlobal('document', {
@@ -553,6 +603,11 @@ describe('Ciclo de vida do HUD reconciliado — callbacks reais em DOM mínimo d
       text: () => { input.value = 'une valse'; form.onsubmit({ preventDefault() {} }) },
       mic: () => mic.onclick(),
       voice: () => result?.({ results: [[{ transcript: 'une valse' }]] }),
+      leave: () => leave.onclick(),
+      ask: () => askForm.onsubmit({ preventDefault() {} }),
+      suggest: () => suggest.onclick(),
+      profession: () => prof.onclick(),
+      detachedChoice: () => choice.onclick,
     }
   }
 
@@ -605,5 +660,73 @@ describe('Ciclo de vida do HUD reconciliado — callbacks reais em DOM mínimo d
       expect(audio.play).not.toHaveBeenCalled()
       expect(isSpeaking()).toBe(false)
     } finally { stopAudio(); vi.unstubAllGlobals() }
+  })
+
+  it('bis e pergunta livre coexistem; pergunta e saída param áudio e callbacks de um HTML removido não respondem', async () => {
+    vi.useFakeTimers()
+    const g = approachEstojo(openGame())
+    g.state.freeExplore = true
+    await voiceFixture(g)
+    const fixture = hudFixture(g)
+    fixture.update()
+    const html = renderDialogHtml(g)
+    expect(html).toContain('data-motif="valsa"')
+    expect(html).toContain('form class="livre"')
+    expect(html).toContain('data-npc-ask-form')
+    expect(html).toContain('Perguntar fora de missão')
+    const stale = fixture.detachedChoice()
+    for (const action of ['ask', 'suggest'] as const) {
+      const fake = makeFakeAudioContext()
+      playMotif('valsa', { audioContextFactory: () => fake.ctx })
+      fixture[action]()
+      expect(currentMotifState().playing).toBe(false)
+      expect(fake.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
+      expect(g.state.lastNpcAsk?.npcId).toBe('theo')
+      expect(g.state.npcMemory['estojo-ill']).toBeUndefined()
+    }
+    stale()
+    expect(g.state.node).toBe('theo_estreia')
+    playMotif('alegre', { audioContextFactory: () => makeFakeAudioContext().ctx })
+    fixture.leave()
+    expect(g.state.phase).toBe('explorar')
+    expect(currentMotifState().playing).toBe(false)
+  })
+
+  it('combina motivos, profissão e pergunta no mesmo HUD, com formulários e callbacks independentes', async () => {
+    vi.useFakeTimers()
+    const city = structuredClone(freiburg)
+    const g = newGame(city, freiburgMapa, 'A2', { freeExplore: true }, rpg)
+    setNpcFocus(g, 'opa', false)
+    g.state.player = { ...city.npcs.find(n => n.id === 'opa')!.at }
+    step(g, 0.1)
+    expect(g.state.talking).toBe('opa')
+    // Fixture de composição: hoje Théo não tem ação de profissão própria.
+    city.dialog.A2[g.state.node!].motifs = [{ id: 'valsa', label: 'Motivo de teste' }]
+    const html = renderDialogHtml(g)
+    expect(html).toContain('data-motif="valsa"')
+    expect(html).toContain('data-prof-action="opa-fabricar-vela"')
+    expect(html).toContain('data-npc-ask-form')
+    expect(html.match(/<form\b/g)).toHaveLength(2)
+    expect(html.match(/<\/form>/g)).toHaveLength(2)
+    await voiceFixture(g)
+    const fixture = hudFixture(g)
+    fixture.update()
+    const fake = makeFakeAudioContext()
+    playMotif('valsa', { audioContextFactory: () => fake.ctx })
+    fixture.profession()
+    expect(g.state.lastProfessionResult?.ok).toBe(true)
+    expect(g.state.hero.items['vela-madeira']).toBe(1)
+    expect(currentMotifState().playing).toBe(false)
+    expect(fake.oscillators.every(o => o.stop.mock.calls.length > 0)).toBe(true)
+    fixture.ask()
+    expect(g.state.lastNpcAsk?.npcId).toBe('opa')
+    expect(g.state.hero.items['vela-madeira']).toBe(1)
+    const mem = loadSavedMemory(null)
+    captureMemory(mem, g)
+    const traveled = openGame(loadSavedMemory(serializeSavedMemory(mem)), 'A2')
+    const items = renderSheetHtml(traveled).match(/<li\b[\s\S]*?<\/li>/g) ?? []
+    const item = items.find(li => li.includes('Ersatzsegel aus Holz'))
+    expect(item).toContain('class="item-provenance"')
+    expect(item).toContain('Freiburg · Opa Schreiner')
   })
 })

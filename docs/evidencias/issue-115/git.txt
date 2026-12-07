@@ -1,0 +1,168 @@
+Auditoria Git de #115 (branch local; integração remota não realizada)
+$ git fetch origin && git merge-base --is-ancestor origin/main HEAD
+From https://github.com/caiooliveirac/jogo-idiomas
+   d51c7d9..c323b6b  mission/93 -> origin/mission/93
+   1c7594d..3903a74  mission/94 -> origin/mission/94
+exit=0
+$ git rev-parse HEAD origin/main f7639a4 67e6a2f
+a1f3d65230bc4718d109dff5eea357bb7f3e513d
+0a94c9d1f60b379d56f8f4765c07e851dbe3a6c5
+f7639a40f3b885fd3ed0e3709af662ec5e43fa48
+67e6a2fc0391e9eb8d3613e850bc53d8a54a1376
+$ git merge-base --is-ancestor f7639a4 HEAD
+exit=0
+$ git merge-base --is-ancestor 67e6a2f HEAD
+exit=0
+$ git log --format="%h %p %s" -4 HEAD
+a1f3d65 573dc1d Reconciliar memória musical, save v3, áudio e rotas do robô com provas integradas
+573dc1d 5dbfbea 0a94c9d Registrar ancestralidade real da main após reconciliar o squash de #114
+5dbfbea 16acc72 Restaurar escala adulta, retarget da coluna, ruas e protocolo da main atual
+16acc72 67e6a2f Mesclar main atual em mission/21 e reconciliar conflitos (#114)
+$ git diff --stat origin/main..HEAD (arquivos críticos)
+ public/modelos/CREDITOS.md |   1 +
+ src/render/scene.ts        | 102 +++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 100 insertions(+), 3 deletions(-)
+$ git diff --stat origin/main..HEAD -- src/core src/content src/render src/ui src/main.ts index.html
+ index.html                                 |   96 +-
+ src/content/data/conhecimento.json         | 1838 ++++++++++++++++++++++++
+ src/content/data/freiburg-mundo.json       | 2107 ++++++++++++++++++++++++++++
+ src/content/data/freiburg-storylets.json   | 1467 +++++++++++++++++++
+ src/content/data/strasbourg-storylets.json | 1676 ++++++++++++++++++++++
+ src/content/desafios.ts                    |   37 +-
+ src/content/freiburg-mapa.ts               |    4 +
+ src/content/freiburg.ts                    |   25 +-
+ src/content/rpg.ts                         |  128 +-
+ src/content/strasbourg-mapa.ts             |    6 +-
+ src/content/strasbourg.ts                  |  110 +-
+ src/content/world.ts                       |   43 +-
+ src/core/bot.ts                            |   15 +-
+ src/core/conhecimento.test.ts              |  276 ++++
+ src/core/conhecimento.ts                   |  812 +++++++++++
+ src/core/diario.test.ts                    |  218 +++
+ src/core/diario.ts                         |  198 +++
+ src/core/encomendas-pr46.test.ts           |  135 ++
+ src/core/encomendas.ts                     |   43 +-
+ src/core/game.ts                           |  586 +++++++-
+ src/core/mundo-integrado.test.ts           |  340 +++++
+ src/core/mundo-integridade.test.ts         |  270 ++++
+ src/core/pedagogia.test.ts                 |    2 +-
+ src/core/pedagogia.ts                      |  181 +--
+ src/core/profissoes.test.ts                |  389 +++++
+ src/core/profissoes.ts                     |  674 +++++++++
+ src/core/revisao-merge.test.ts             |  115 ++
+ src/core/rpg.test.ts                       |   57 +-
+ src/core/rpg.ts                            |   60 +-
+ src/core/save-v3-compat.test.ts            |  553 ++++++++
+ src/core/storylets.test.ts                 |  283 ++++
+ src/core/storylets.ts                      |  533 +++++++
+ src/core/theo-bis.test.ts                  |  223 ++-
+ src/core/trabalho.test.ts                  |   12 +
+ src/core/turista.test.ts                   |   63 +-
+ src/core/turista.ts                        |   35 +-
+ src/core/types.ts                          |   25 +-
+ src/core/validar-conteudo.test.ts          |   14 +-
+ src/core/validar-conteudo.ts               |  212 +--
+ src/core/validar-entrega.test.ts           |    2 +-
+ src/core/validar-fronteiras.ts             |   43 +
+ src/core/validar-storylets.ts              |  363 +++++
+ src/core/world.test.ts                     |  250 +++-
+ src/core/world.ts                          |  304 +++-
+ src/main.ts                                |  361 +++--
+ src/render/casario.test.ts                 |   16 +-
+ src/render/scene.test.ts                   |   72 +-
+ src/render/scene.ts                        |  102 +-
+ src/ui/ficha.test.ts                       |   31 +-
+ src/ui/ficha.ts                            |  181 ++-
+ src/ui/guia.test.ts                        |  231 +++
+ src/ui/guia.ts                             |  498 +++++++
+ src/ui/hud.test.ts                         |  206 ++-
+ src/ui/hud.ts                              |  299 +++-
+ src/ui/memoria.test.ts                     |   65 +-
+ src/ui/minimapa.test.ts                    |   43 +
+ src/ui/minimapa.ts                         |   19 +-
+ src/ui/missao.test.ts                      |  114 +-
+ src/ui/missao.ts                           |  293 +++-
+ src/ui/pedagogia-bridge.ts                 |  192 ++-
+ src/ui/seguranca-paineis.test.ts           |   97 ++
+ src/ui/theo-bis-ui.test.ts                 |  131 +-
+ src/ui/trem.test.ts                        |  123 ++
+ src/ui/trem.ts                             |  116 +-
+ 64 files changed, 17201 insertions(+), 812 deletions(-)
+$ git diff --stat 67e6a2f..HEAD -- src/core src/content src/render src/ui src/main.ts index.html
+ index.html                                 |   34 +
+ src/content/data/strasbourg-storylets.json |   21 +-
+ src/content/desafios.ts                    |   65 ++
+ src/content/elenco.ts                      |  126 ++++
+ src/content/freiburg-mapa.ts               |   78 +-
+ src/content/freiburg.ts                    |    4 +-
+ src/content/rpg.ts                         |    7 +-
+ src/content/strasbourg-mapa.ts             |    8 +-
+ src/content/strasbourg.ts                  |  764 +++++++++++++++++++-
+ src/core/ambiente.ts                       |    8 +-
+ src/core/bot.ts                            |   10 +-
+ src/core/casario.test.ts                   |   58 ++
+ src/core/casario.ts                        |   43 ++
+ src/core/comportamento.test.ts             |   73 ++
+ src/core/comportamento.ts                  |  157 ++++
+ src/core/game.ts                           |   85 ++-
+ src/core/map.ts                            |   17 +-
+ src/core/mundo-integridade.test.ts         |   17 +-
+ src/core/pedagogia.test.ts                 |    6 +-
+ src/core/pedagogia.ts                      |   51 +-
+ src/core/profissoes.test.ts                |    7 +-
+ src/core/revisao-merge.test.ts             |   11 +-
+ src/core/rpg.ts                            |   18 +-
+ src/core/save-v3-compat.test.ts            |   41 ++
+ src/core/storylets.test.ts                 |    7 +-
+ src/core/storylets.ts                      |   19 +-
+ src/core/theo-bis.test.ts                  | 1066 ++++++++++++++++++++++++++++
+ src/core/trabalho.test.ts                  |   73 ++
+ src/core/trabalho.ts                       |   30 +
+ src/core/types.ts                          |   45 +-
+ src/core/validar-conteudo.ts               |  100 ++-
+ src/core/validar-storylets.ts              |   83 ++-
+ src/core/world.test.ts                     |    6 +-
+ src/main.ts                                |   34 +-
+ src/render/animador.ts                     |   52 ++
+ src/render/casario.test.ts                 |   50 ++
+ src/render/clipe.ts                        |  138 ++++
+ src/render/elenco.test.ts                  |   83 +++
+ src/render/marcos.test.ts                  |   29 +
+ src/render/modelo.ts                       |  227 ++++++
+ src/render/postura.test.ts                 |   23 +
+ src/render/scene.test.ts                   |   66 +-
+ src/render/scene.ts                        |  372 +++++++++-
+ src/ui/encomendas.ts                       |    3 +
+ src/ui/ficha.ts                            |   37 +-
+ src/ui/guia.ts                             |    2 +
+ src/ui/hud.ts                              |  198 +++++-
+ src/ui/memoria.test.ts                     |    1 +
+ src/ui/minimapa.ts                         |   10 +
+ src/ui/missao.test.ts                      |   15 +
+ src/ui/missao.ts                           |   32 +-
+ src/ui/pedagogia-bridge.ts                 |   72 +-
+ src/ui/theo-bis-ui.test.ts                 |  732 +++++++++++++++++++
+ 53 files changed, 5080 insertions(+), 234 deletions(-)
+$ git diff --name-status --diff-filter=D origin/main..HEAD
+$ git diff --name-status --diff-filter=D 67e6a2f..HEAD
+Testes introduzidos/modificados na main desde c59713a:
+IDÊNTICO scripts/inventario-legado.test.ts
+IDÊNTICO src/audio-motivos.test.ts
+IDÊNTICO src/core/casario.test.ts
+IDÊNTICO src/core/comportamento.test.ts
+INTEGRADO/AMPLIADO src/core/pedagogia.test.ts
+INTEGRADO/AMPLIADO src/core/theo-bis.test.ts
+INTEGRADO/AMPLIADO src/core/trabalho.test.ts
+INTEGRADO/AMPLIADO src/render/casario.test.ts
+IDÊNTICO src/render/elenco.test.ts
+IDÊNTICO src/render/marcos.test.ts
+IDÊNTICO src/render/postura.test.ts
+INTEGRADO/AMPLIADO src/render/scene.test.ts
+INTEGRADO/AMPLIADO src/ui/memoria.test.ts
+INTEGRADO/AMPLIADO src/ui/theo-bis-ui.test.ts
+Turista (motor, testes, CLI e prova JSON) sem diff nesta revisão:
+exit=0
+Critérios numéricos de escala sem diff contra main:
+exit=0
+GLBs e mosaicos (binários) sem diff contra main:
+exit=0

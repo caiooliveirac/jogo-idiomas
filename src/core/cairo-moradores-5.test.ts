@@ -49,7 +49,8 @@ function distSegmento(p: Vec, a: Vec, b: Vec) {
 
 describe("Cairo: de 2 para 5 moradores com corpo do elenco (#483)", () => {
   it('os 2 antigos seguem nas posições 0..1 e as 3 novas vêm em 2..4, cada uma com nó, falante, memória e currículo', () => {
-    expect(cairo.npcs.map(n => n.id)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
+    // #544: o 6º morador (tarek) vem depois dos 5 da #483; aqui conferimos só os 5 primeiros (.slice(0, 5)).
+    expect(cairo.npcs.map(n => n.id).slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
     expect(cairo.npcs.slice(0, 2).map(n => n.node)).toEqual(['hasan_minen', 'sayyid_ahwa'])
     expect(cairo.npcs[0].at).toEqual({ x: 2, z: 13 })
     expect(cairo.npcs[1].at).toEqual({ x: -3.4, z: 7.4 })
@@ -175,9 +176,10 @@ describe("Cairo: de 2 para 5 moradores com corpo do elenco (#483)", () => {
 
   it('5 corpos distintos, todos no elenco sob a mesma chave, adultos (1,55–1,85 m) e com .glb no acervo', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number }>
-    expect(new Set(cairo.npcs.map(n => n.modelo!)).size).toBe(5)
+    // #544: os 5 corpos da #483 seguem distintos; o 6º (tarek, base_old) é conferido em saydaliyya.test.ts.
+    expect(new Set(cairo.npcs.slice(0, 5).map(n => n.modelo!)).size).toBe(5)
     for (const m of NOVOS) expect(cairo.npcs.find(x => x.id === m.id)!.modelo).toBe(m.modelo)
-    for (const n of cairo.npcs) {
+    for (const n of cairo.npcs.slice(0, 5)) {
       expect(papeis[n.id], n.id).toBeDefined()
       expect(papeis[n.id].modelo, n.id).toBe(n.modelo)
       expect(papeis[n.id].altura, n.id).toBeGreaterThanOrEqual(1.55)
@@ -192,8 +194,8 @@ describe("Cairo: de 2 para 5 moradores com corpo do elenco (#483)", () => {
       expect(reagem('karim:raqam', n)).toEqual(['nadia_souk'])
       expect(reagem('salma:shanta', n)).toEqual(['karim_raqam'])
       expect(reagem('sayyid:ahwa', n)).toEqual(['salma_shanta_kitab'])
-      // o ciclo anterior segue o mesmo
-      expect(reagem('hasan:minen', n)).toEqual(['sayyid_ahwa_shai'])
+      // o ciclo anterior segue o mesmo; #544: o Dr. Tarek também lembra hasan:minen (encontro às dez)
+      expect(reagem('hasan:minen', n)).toEqual(['sayyid_ahwa_shai', 'tarek_saydaliyya'])
     }
   })
 
@@ -227,10 +229,10 @@ describe("Cairo: de 2 para 5 moradores com corpo do elenco (#483)", () => {
     expect(conferidas).toBeGreaterThanOrEqual(60)
   })
 
-  it("metas: Cairo passa a ter exatamente 5 moradores com corpo do elenco", () => {
+  it("metas: Cairo tem pelo menos 5 moradores com corpo do elenco (os 5 da #483 na frente)", () => {
     const r = medir(cairoMapa, cairo)
-    expect(r.npcs).toBe(5)
-    expect(r.nomes.npcs).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
+    expect(r.npcs).toBeGreaterThanOrEqual(5)
+    expect((r.nomes.npcs ?? []).slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
   })
 })
 
@@ -410,7 +412,8 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
   it('#335: morador sem ficha de conversa livre só declara o que as cenas dele (alcançáveis do nó) ensinam, com a forma na cena', () => {
     const porId = new Map(CURRICULOS.arz.itens.map(i => [i.id, i]))
     for (const m of NOVOS) {
-      expect(FICHAS.cairo?.[m.id], `${m.id} não tem ficha de conversa livre`).toBeUndefined()
+      // #517: os 3 agora têm ficha de conversa livre; a verificação #335 de cena × npc.curriculo segue intacta.
+      expect(FICHAS.cairo?.[m.id], `${m.id} tem ficha de conversa livre`).toBeTruthy()
       const npc = cairo.npcs.find(x => x.id === m.id)!
       for (const n of LEVELS) {
         const nos = alcance(n, m.node)
@@ -470,7 +473,8 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
     const { nomes: n1, ...antes } = medir(cairoMapa, semNovos)
     const { nomes: n2, ...depois } = medir(cairoMapa, cairo)
     expect({ ...depois, npcs: depois.npcs - 3 }).toEqual(antes)
-    expect(n2.npcs).toEqual([...(n1.npcs ?? []), ...NOVOS.map(m => m.id)])
+    // #544: o 6º morador (tarek) vem depois dos 5 da #483; conferimos só os 5 primeiros.
+    expect((n2.npcs ?? []).slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
     // a reta do runBot segue start → hasan → sayyid; nenhum morador novo é passo do robô
     expect(cairo.npcs.slice(0, 2).map(x => x.id)).toEqual(ANTIGOS)
   })

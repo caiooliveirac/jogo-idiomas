@@ -1,0 +1,5 @@
+npm run check  → exit 0 · Test Files 160 passed (160) · Tests 2776 passed (2776)
+npm run build  → exit 0
+npm run metas -- cairo --eixo conversa --minimo 6 → exit 0
+npm run lexico → exit 0
+npm run curriculo -- --checar → exit 0

@@ -1,7 +1,11 @@
-// Interface HTML por cima do canvas (T-03 + issue #3). Português na UI, idioma alvo no conteúdo.
+// Interface HTML por cima do canvas (T-03 + issues #3, #4, #7, #25 e #28). Português na UI, idioma alvo no conteúdo.
 import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { Game } from '../core/game.ts'
-import { aceitarConvite, encerrarConversa, activeChallenge, askHelp, catchable, choose, glossAgora, grab, hint, lockedChoices, sayFree, useGloss, visibleChoices, visibleMotifs } from '../core/game.ts'
+import {
+  CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose,
+  glossAgora, grab, hint, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
+  useGloss, visibleChoices, visibleMotifs,
+} from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeDiscoveryDestination,
@@ -22,6 +26,10 @@ import type { CityContent, LevelTuning, Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
 import { pathLength } from '../core/map.ts'
+import { fmtMoney } from '../core/rpg.ts'
+import { effectiveChoiceCost, npcIsInteractive } from '../core/storylets.ts'
+import { availableProfessionActions, type ProfessionActionKind } from '../core/profissoes.ts'
+import { suggestedQuestions } from '../core/conhecimento.ts'
 import { hasAudio, muted as audioMuted, onAudioMute, speak, stop as stopAudio } from '../audio.ts'
 import { currentMotifState, getMotif, onMotifChange, playMotif, stopMotif, type MotifId, type MotifPlaybackState } from '../audio-motivos.ts'
 import type { View } from '../render/scene.ts'
@@ -29,6 +37,7 @@ import { cityChallenges, isChallengeDone, langDisplayName, speechLang, questEvid
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
+import { renderNpcAskHtml } from './guia.ts'
 import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento } from '../core/nivelamento.ts'
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
@@ -70,6 +79,13 @@ const LEVEL_HINT: Record<Level, string> = {
   B1: 'Sem seta e sem tradução fácil: o que dizem fora da tela guia você.',
 }
 
+const PROF_KIND_LABEL: Record<ProfessionActionKind, string> = {
+  avaliar: 'Avaliar',
+  negociar: 'Negociar',
+  investigar: 'Investigar',
+  fabricar: 'Fabricar',
+}
+
 export interface StartScreenOpts {
   cityName: string
   lang: string
@@ -105,15 +121,15 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
   }
 
   const visitLine = opts.visits
-    ? `Visita nº ${opts.visits + 1}.${opts.friend && opts.lang === 'de' ? ' A Lena lembra de você.' : ''}`
+    ? `Visita nº ${opts.visits + 1}.${opts.friend && opts.lang === 'de' ? ' A praça lembra das suas escolhas.' : ''}`
     : opts.lang === 'fr'
-      ? 'Uma manhã na praça da catedral em francês.'
+      ? 'Uma praça viva com vários moradores disponíveis em francês.'
       : opts.lang === 'ja'
       ? 'Uma manhã na rua do templo, em japonês.'
       : opts.lang === 'arz' ? 'Uma manhã no Cairo, em árabe egípcio.'
       : opts.lang === 'zh'
       ? 'Uma manhã perto da Torre do Tambor, em mandarim.'
-      : 'Uma manhã na praça da catedral.'
+      : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'
 
   const continueLabel = opts.hasProgress
     ? opts.allDone
@@ -224,6 +240,17 @@ export function newlyCompletedChallenges(cityId: string, flags: readonly string[
   return cityChallenges(cityId).filter(ch => !seen.has(ch.id) && isChallengeDone(ch, flags))
 }
 
+function activeDialogNpcId(g: Game): string | null {
+  const s = g.state
+  if (s.talking) {
+    const spot = g.city.spots?.find(sp => sp.id === s.talking)
+    if (spot) return spot.speaker ?? null
+    return s.talking
+  }
+  if (s.node?.startsWith('lena')) return 'lena'
+  return null
+}
+
 function motifMeterLabel(meter: string): string {
   if (meter === '3/4') return '3/4 suave'
   if (meter === '2/4') return '2/4 animado'
@@ -317,7 +344,8 @@ export function renderBubbleHtml(line: Line, city: CityContent, gloss: LevelTuni
 
 /**
  * Função pura: devolve o HTML do diálogo com palavras/expressões do lexicon tocáveis,
- * controles declarativos de motivos musicais e respeito à regra de `gloss` (A1/A2/B1). Testável sem navegador.
+ * controles declarativos de motivos musicais (#53), respeito à regra de `gloss` (A1/A2/B1),
+ * ações reais de profissão (#4) e seção retrátil "Perguntar fora de missão" (#7). Testável sem navegador.
  */
 export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
@@ -325,6 +353,8 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
   const dir = rtlAttr(g.city.lang)
   const alvo = (text: string) => dir ? `<span lang="${esc(g.city.lang)}"${dir}>${esc(text)}</span>` : esc(text)
   const names = g.city.speakers
+  const npcId = activeDialogNpcId(g)
+
   const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}">
       <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}"${dir}>${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
       ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button type="button" class="glosa" data-i="${i}" aria-label="${esc(`Ver tradução da fala ${i + 1}`)}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
@@ -332,26 +362,104 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
   const motifsHtml = renderMotifsHtml(g, motifState)
   const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
   const cs = visibleChoices(g)
-  const choices = cs.map((c, i) => `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${alvo(c.de)}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`).join('')
+  const choices = cs.map((c, i) => {
+    const effCost = effectiveChoiceCost(s, c, npcId)
+    const discountNote = c.cost ? ` (${fmtMoney(effCost)}${effCost < c.cost ? ' com desconto' : ''})` : ''
+    return `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${alvo(c.de)}${discountNote ? ` <small>${esc(discountNote)}</small>` : ''}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`
+  }).join('')
   const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'iu').test(c.de)))
   const choiceVocab = wordsInChoices.length ? `<p class="choice-vocab"><small>Palavras das respostas:</small> ${wordsInChoices.map(w =>
     renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'iu').test(c.de))?.de })).join(' ')}</p>` : ''
   const locked = lockedChoices(g).map(c => {
     const sk = g.rpg.skills.find(k => k.id === c.skill)
-    return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '?')}</small></button>`
+    return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '')}</small></button>`
   }).join('')
   const bye = g.city.helpers.bye
   const sair = bye
     ? `<button type="button" class="escolha despedida" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}"${dir}>${esc(bye)}</span><small>sair da conversa</small></button>`
     : ''
+
+  // (b) Ações reais de profissão disponíveis para este NPC (#4)
+  const profActions = npcId ? availableProfessionActions(s.hero, npcId, s.flags) : []
+  const profRes = s.lastProfessionResult && s.lastProfessionResult.npcId === npcId ? s.lastProfessionResult : null
+  const profFeedbackHtml = (() => {
+    if (!profRes) return ''
+    if (!profRes.ok) {
+      return `<div class="prof-feedback erro" role="status"><strong>${esc(profRes.reason ?? 'Ação de profissão indisponível.')}</strong></div>`
+    }
+    const details: string[] = []
+    if (profRes.appraisal) details.push(profRes.appraisal.verdict)
+    if (typeof profRes.effectivePrice === 'number' && typeof profRes.consequences.priceDelta === 'number') {
+      details.push(`Desconto aplicado: −${fmtMoney(Math.abs(profRes.consequences.priceDelta))} · preço efetivo: ${fmtMoney(profRes.effectivePrice)}`)
+    }
+    if (profRes.verifiedClue) details.push(`Pista no Diário: ${profRes.verifiedClue.finding}`)
+    if (profRes.crafted) {
+      const itemLabel = g.rpg.items.find(i => i.id === profRes.crafted!.itemId)?.name ?? profRes.crafted.itemId
+      details.push(`Item fabricado com procedência: ${itemLabel}`)
+    }
+    return `<div class="prof-feedback ok" role="status">
+      <strong>${esc(profRes.npcReaction)}</strong>
+      ${details.map(d => `<small>${esc(d)}</small>`).join('')}
+    </div>`
+  })()
+  const profBlock = profActions.length || profRes
+    ? `<section class="prof-acoes" aria-label="Ações de profissão">
+        <p class="prof-acoes-topo"><strong>Ações de profissão</strong> <small>efeitos reais no mundo e no Diário</small></p>
+        ${profActions.length ? `<div class="prof-lista">${profActions.map(({ action, unlocked, lockedReason }) => {
+          const kindLabel = PROF_KIND_LABEL[action.kind]
+          if (unlocked) {
+            return `<button type="button" class="prof-btn alvo-toque" data-prof-action="${esc(action.id)}">
+              <span class="prof-tag">${esc(kindLabel)}</span>
+              <b>${esc(action.title)}</b>
+              <small>${esc(action.summary)}</small>
+            </button>`
+          }
+          return `<div class="prof-trancada">
+            <span class="prof-tag">${esc(kindLabel)}</span>
+            <b>🔒 ${esc(action.title)}</b>
+            <small>${esc(lockedReason ?? action.nonBlockingNote)}</small>
+          </div>`
+        }).join('')}</div>` : ''}
+        ${profFeedbackHtml}
+      </section>`
+    : ''
+
+  // (a) Seção retrátil "Perguntar fora de missão" usando a base canônica do Guia (#7)
+  const askBlock = (() => {
+    if (!npcId) return ''
+    const npcProfile = CANONICAL_KNOWLEDGE.npcs[npcId]
+    const npcName = npcProfile?.name ?? names[npcId] ?? npcId
+    const npcTone = npcProfile?.tone ?? 'morador local'
+    const suggestions = suggestedQuestions(CANONICAL_KNOWLEDGE, g.city.id, npcId, s.flags, 4)
+    const askRes = s.lastNpcAsk && s.lastNpcAsk.npcId === npcId ? s.lastNpcAsk : null
+    const innerHtml = renderNpcAskHtml({
+      npcId,
+      npcName,
+      npcTone,
+      lang: g.city.lang,
+      level: s.level,
+      query: askRes?.query ?? '',
+      suggestions,
+      answer: askRes,
+    })
+    return `<details class="ask-livre"${askRes || !s.node ? ' open' : ''}>
+      <summary class="alvo-toque">💬 Perguntar fora de missão</summary>
+      <div class="ask-corpo">${innerHtml}</div>
+    </details>`
+  })()
+
   return `<button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
     <div class="falas">${lines}</div>
     ${motifsHtml}
-    <div class="apoio"><button type="button" data-h="repeat">🔁 ${alvo(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${alvo(g.city.helpers.slow)}</button></div>
+    ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
+    ${s.node ? `<div class="apoio"><button type="button" data-h="repeat">🔁 ${alvo(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${alvo(g.city.helpers.slow)}</button></div>
     ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
     <div class="escolhas">${choices}${locked}${sair}</div>
     ${choiceVocab}
-    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"${dir}><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>`
+    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"${dir}><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>
+    ` : ''}
+    ${profBlock}
+    ${askBlock}`
 }
 
 export interface HudPedagogyHooks {
@@ -361,6 +469,7 @@ export interface HudPedagogyHooks {
   onPersist(): void
   onOpenVocab(req: OpenVocabRequest): void
   onShowEvidence(challengeId: string): void
+  onDiaryChanged?(): void
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
   onOpenOrder?: (match: NearbyOrderMatch) => void
@@ -384,8 +493,10 @@ type SR = { lang: string; interimResults: boolean; onresult: (e: { results: Arra
 
 export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex, ped?: HudPedagogyHooks): Hud {
   let lastShown: Line[] | null = null
+  let dialogRevision = 0
   let lastPhase = ''
   let bubbleKey = ''
+  let initializedChallenges = false
   let unsubMotif: (() => void) | null = null
   let unsubMute: (() => void) | null = null
   const seenChallenges = new Set<string>()
@@ -443,10 +554,12 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const s = g.state
     const gloss = glossAgora(g)
     const cs = visibleChoices(g)
+    const npcId = activeDialogNpcId(g)
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g, currentMotifState())
     const turn = s.shown
-    const currentTurn = () => ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
+    const revision = ++dialogRevision
+    const currentTurn = () => revision === dialogRevision && ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
 
     const motifButtons = box.querySelectorAll<HTMLButtonElement>('[data-motif]')
     if (motifButtons.length > 0) {
@@ -526,6 +639,8 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       if (!choice || !currentTurn()) return
       stopAudio()
       choose(g, choice)
+      if (s.purchaseError) renderDialog(g)
+      ped?.onDiaryChanged?.()
     })
 
     box.querySelectorAll<HTMLButtonElement>('[data-h]').forEach(b => b.onclick = () => {
@@ -536,33 +651,80 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       if (kind === 'slow') box.querySelectorAll<HTMLElement>('.fala .pt').forEach(p => { if (s.level === 'A1' || s.level === 'A2') p.hidden = false })
     })
 
-    const form = box.querySelector('form')!
-    const input = form.querySelector('input')!
+    // Ações reais de profissão no diálogo (#4)
+    box.querySelectorAll<HTMLButtonElement>('[data-prof-action]').forEach(b => b.onclick = () => {
+      if (!currentTurn() || !npcId) return
+      stopAudio()
+      triggerProfessionAction(g, b.dataset.profAction!, npcId)
+      ped?.onPersist()
+      ped?.onDiaryChanged?.()
+      renderDialog(g)
+    })
+
+    // Perguntar fora de missão no diálogo (#7 — usa a mesma base canônica do Guia)
+    box.querySelectorAll<HTMLButtonElement>('[data-npc-suggest]').forEach(b => b.onclick = () => {
+      if (!currentTurn() || !npcId) return
+      const q = b.dataset.npcSuggest?.trim()
+      if (!q) return
+      stopAudio()
+      askNpcOutOfQuest(g, npcId, q)
+      ped?.onPersist()
+      ped?.onDiaryChanged?.()
+      renderDialog(g)
+    })
+    const askForm = box.querySelector<HTMLFormElement>('form[data-npc-ask-form]')
+    if (askForm && npcId) {
+      askForm.onsubmit = e => {
+        e.preventDefault()
+        if (!currentTurn()) return
+        const input = askForm.querySelector<HTMLInputElement>('input[name="query"]')
+        const q = input?.value.trim() ?? ''
+        if (!q) return
+        stopAudio()
+        askNpcOutOfQuest(g, npcId, q)
+        ped?.onPersist()
+        ped?.onDiaryChanged?.()
+        renderDialog(g)
+      }
+    }
+    box.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc], [data-npc-goto-place], [data-npc-goto-city]').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
+      stopAudio()
+      navigateToReference(g, { npcId: b.dataset.npcGotoNpc, place: b.dataset.npcGotoPlace, city: b.dataset.npcGotoCity })
+    })
+
+    const form = box.querySelector<HTMLFormElement>('form.livre')
+    if (!form) return
+    const input = form.querySelector<HTMLInputElement>('input')!
     form.onsubmit = e => {
       e.preventDefault()
       if (!currentTurn()) return
       const t = input.value.trim()
-      if (t) {
-        stopAudio()
-        sayFree(g, t, 'escrita')
-      }
+      if (!t) return
       input.value = ''
+      stopAudio()
+      sayFree(g, t, 'escrita')
+      if (s.purchaseError) renderDialog(g)
+      ped?.onDiaryChanged?.()
     }
-    const Rec = (window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR }).SpeechRecognition
-      ?? (window as unknown as { webkitSpeechRecognition?: new () => SR }).webkitSpeechRecognition
+
     const mic = form.querySelector<HTMLButtonElement>('.mic')!
-    if (!Rec) mic.hidden = true
+    const SRClass = (window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR }).SpeechRecognition
+      ?? (window as unknown as { webkitSpeechRecognition?: new () => SR }).webkitSpeechRecognition
+    if (!SRClass) mic.hidden = true
     else mic.onclick = () => {
       if (!currentTurn()) return
       stopAudio()
-      const r = new Rec(); r.lang = speechLang(g.city.lang); r.interimResults = false
+      const r = new SRClass(); r.lang = speechLang(g.city.lang); r.interimResults = false
       mic.classList.add('on')
-      r.onresult = e => {
+      r.onresult = ev => {
         if (!currentTurn()) return
-        const t = e.results[0][0].transcript
-        input.value = t
+        const text = ev.results[0][0].transcript
+        input.value = text
         stopAudio()
-        sayFree(g, t, 'fala')
+        sayFree(g, text, 'fala')
+        if (s.purchaseError) renderDialog(g)
+        ped?.onDiaryChanged?.()
       }
       r.onend = () => mic.classList.remove('on')
       r.start()
@@ -571,44 +733,43 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
   function syncWorldEvidences(g: Game) {
     if (!ped) return
+    if (!initializedChallenges) {
+      initializedChallenges = true
+      for (const id of completedChallengeIds(g.city.id, g.state.flags)) seenChallenges.add(id)
+      return
+    }
+    const newlyDone: string[] = []
     for (const ch of newlyCompletedChallenges(g.city.id, g.state.flags, seenChallenges)) {
       seenChallenges.add(ch.id)
+      newlyDone.push(ch.id)
+    }
+    if (newlyDone.length) {
       ped.onPersist()
-      if (!ped.bot && g.state.phase !== 'fim' && ch.contexto.evento) ped.onShowEvidence(ch.id)
+      if (!ped.bot && !ped.isBlocked() && g.state.phase === 'explorar') ped.onShowEvidence(newlyDone[0])
     }
   }
 
-  function renderEnd(g: Game, lex: Lex) {
+  function renderEnd(g: Game, totalLex: Lex) {
     const s = g.state
-    const item = s.flags.find(f => f.startsWith('item:'))?.slice(5)
-    const rows = g.city.lexicon.filter(w => lex[w.de]).map(w => {
-      const v = lex[w.de], now = s.lex[w.de]
-      return `<tr><td><b>${renderVocabText(w.de, [w], { source: 'evidencia' })}</b> <small>${esc(w.pt)}</small></td><td>${v.heard}${now?.heard ? ` <i>+${now.heard}</i>` : ''}</td><td>${v.understood}${now?.understood ? ` <i>+${now.understood}</i>` : ''}</td><td>${v.said}${now?.said ? ` <i>+${now.said}</i>` : ''}</td></tr>`
+    const rows = g.city.lexicon.map(w => {
+      const m = totalLex[w.de] ?? { heard: 0, understood: 0, said: 0, last: 0 }
+      const cls = m.said ? 'dita' : m.understood ? 'entendida' : m.heard ? 'ouvida' : ''
+      return `<tr class="${cls}"><td>${renderVocabText(w.de, [w], { source: 'evidencia' })}</td><td>${esc(w.pt)}</td><td>${m.heard}</td><td>${m.understood}</td><td>${m.said}</td></tr>`
     }).join('')
-    const review = dueWords(s.vocab, { lang: g.city.lang, limit: 4 }).map(e => e.termo)
-    const changed = s.log.length ? s.log.map(l => `<li>${esc(l)}</li>`).join('') : '<li>—</li>'
-    const sessionEvHtml = ped
-      ? renderSessionEvidenceSummary(
-        cityChallenges(g.city.id).map(ch => questEvidence(g, ch, ped.choiceReasons.get(ch.id))),
-        g.city.lang,
-        savedWords(s.vocab, g.city.lang).map(w => ({ term: w.termo, pt: w.pt })),
-        g.city.lexicon,
-      )
-      : ''
+    const review = dueWords(s.vocab, { lang: g.city.lang, now: Date.now() }).map(w => w.termo)
+    const chs = cityChallenges(g.city.id)
+    const sessionEv = chs.map(c => questEvidence(g, c, ped?.choiceReasons.get(c.id) ?? 'interesse'))
+    const allSaved = savedWords(s.vocab, g.city.lang).map(w => ({ term: w.termo, pt: w.pt }))
+    const evidenceBlock = renderSessionEvidenceSummary(sessionEv, g.city.lang, allSaved, g.city.lexicon)
 
     $('#fim').innerHTML = `<div class="card">
-      <h2>Até amanhã, ${esc(g.city.name.split('·')[0].trim())} · ${s.level}</h2>
-      <ul class="res">
-        ${g.city.lostItem ? '' : '<!--'}<li>Lena: <b>${s.flags.includes('devolvido') ? (s.flags.includes('pego') ? 'barquinho salvo antes da grade' : 'barquinho resgatado da grade') : 'não ajudou'}</b>${s.flags.includes('devolvido') ? ' · agora ela lembra de você' : ''}</li>${g.city.lostItem ? '' : '-->'}
-        ${s.race === null && (s.flags.includes('venceu') || s.flags.includes('perdeu')) ? `<li>Corrida de barquinhos: <b>${s.flags.includes('venceu') ? 'você ganhou' : 'a Lena ganhou'}</b></li>` : ''}
-        ${s.flags.includes('rennen:nein') ? '<li>Corrida de barquinhos: <b>fica para amanhã</b></li>' : ''}
-        ${item ? `<li>Padaria da Frau Hug: <b>${esc(item)}</b>${s.flags.includes('tuete:ja') ? ' numa Tüte' : ''}</li>` : ''}
-        <li>Respostas que não faziam sentido: <b>${s.stats.mistakes}</b> · perguntas por curiosidade: <b>${s.stats.info}</b> · frases livres: <b>${s.stats.freeText}</b></li>
-      </ul>
-      ${sessionEvHtml}
-      <h3>O que o seu ${langDisplayName(g.city.lang)} mudou</h3><ul>${changed}</ul>
-      <h3>Palavras (total · <i>+hoje</i>)</h3>
-      <table class="lex"><tr><th></th><th>falas exibidas</th><th>reconhecimento</th><th>respostas usadas</th></tr>${rows}</table>
+      <h2>Fim da visita · ${esc(s.level)}</h2>
+      <p class="sub">${s.flags.includes('venceu') ? 'Você ganhou a corrida de barquinhos!' : s.flags.includes('perdeu') ? 'A Lena chegou antes — mas você ganhou um barquinho de madeira!' : 'A praça ainda tem histórias abertas.'}</p>
+      <p class="hint">Personagem: Nível ${esc(String(s.hero.level))} (${esc(String(s.hero.xp))} XP · progressão de RPG, separada do perfil do idioma).</p>
+      ${evidenceBlock}
+      <ul class="log">${s.log.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Passeio tranquilo pela praça.</li>'}</ul>
+      <h3>Vocabulário da sessão <small>atividade histórica · toque numa palavra para salvar ou revisar</small></h3>
+      <table><tr><th>Palavra</th><th>PT</th><th>falas exibidas</th><th>reconhecimento</th><th>respostas usadas</th></tr>${rows}</table>
       ${review.length ? `<p class="hint">Na próxima cena você vai precisar <b>dizer</b>: ${review.map(esc).join(', ')}.</p>` : ''}
       <button id="seguir">Continuar passeando</button> <button id="denovo" class="sec">Jogar de novo</button>
     </div>`
@@ -645,6 +806,10 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       return false
     },
     syncInitialChallenges(g) {
+      initializedChallenges = true
+      dialogRevision++
+      lastShown = null
+      lastPhase = ''
       seenChallenges.clear()
       for (const id of completedChallengeIds(g.city.id, g.state.flags)) seenChallenges.add(id)
     },
@@ -756,7 +921,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
         for (const n of g.city.npcs.filter(x => x.node)) {
           const t = g.city.speakers[n.who] ?? n.id
-          candidatos.push([t, t, n.at, 2.3, true])
+          candidatos.push([t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, n.at, 2.3, true])
         }
         if (g.city.lostItem) {
           const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
