@@ -69,9 +69,32 @@ const QUARTEIROES_OESTE: Box[] = [
   ...fileiraLO(67, 6, '-z', trechos(-65, -30, 11)),
 ]
 
+/**
+ * Lote kyoto-area-15000 (bounds 121 × 94 → 121 × 125 m), crescendo só para o norte (z −55…−24) e sem mexer no
+ * traçado antigo nem nos lotes 6880 e 11332. Mesmas machiyas de 2 andares do kit, fachadas de 5,5–6 m, fundos de 6–8 m:
+ * - a fileira da borda norte (z −55…−48, de ponta a ponta) olha para dentro, para a 北の通り (rua norte, L-O,
+ *   z −48…−42, 6 m), que liga as pontas das três ruas N-S (西の通り, 中の通り e 東の通り);
+ * - as fileiras das bordas oeste (x −73…−65) e leste (x 40…48) sobem de z −24 até z −41,5, olhando para dentro
+ *   (fachadas de 5,8 m); diante da ponta delas a 北の通り se alarga num recanto (cantos noroeste e nordeste);
+ * - entre a 北の通り e o largo, quarteirões de duas fileiras costas com costas (z −42…−30): um entre a 西の通り e a
+ *   中の通り (x −58…−41, que estreita a rua do meio para 6 m nesse trecho) e dois entre a 中の通り e a 東の通り
+ *   (x −35…−2 e 3,5…33), separados pela 小路 do norte (x −2…3,5, 5,5 m) que sobe de trás da pagoda;
+ * - a 裏の通り (rua de trás, L-O, z −30…−24, 6 m) passa atrás da Yasaka-no-tō: da face norte da pagoda (z −20,5) até as
+ *   fachadas do quarteirão ficam 9,5 m de respiro.
+ */
+const NORTE_MEIO: [number, number][] = [[-49.5, 17], ...trechos(-35, -2, 11), ...trechos(3.5, 33, 5.5)]
+// a borda leste vem antes da oeste: assim nenhuma emenda com as fileiras laterais repete modelo do kit
+const QUARTEIROES_NORTE: Box[] = [
+  ...fileiraLO(-51.5, 7, '+z', trechos(-73, 48, 11)),
+  ...fileiraNS(44, 8, '-x', [[-32.75, 17.5]]),
+  ...fileiraNS(-69, 8, '+x', [[-32.75, 17.5]], 2),
+  ...fileiraLO(-39, 6, '-z', NORTE_MEIO, 1),
+  ...fileiraLO(-33, 6, '+z', NORTE_MEIO, 2),
+]
+
 export const kyotoMapa: MapData = {
   estilo: 'japao',
-  bounds: { minX: -73, maxX: 48, minZ: -24, maxZ: 70 },
+  bounds: { minX: -73, maxX: 48, minZ: -55, maxZ: 70 },
   ground: '#c9c0ad',
   // Machiya do motor visual (kit próprio de Kyoto: kōshi, inuyarai, noren, telha kawara).
   kitCasas: ['kyoto-casa1', 'kyoto-casa2', 'kyoto-casa3', 'kyoto-casa4', 'kyoto-casa5', 'kyoto-casa6'],
@@ -85,6 +108,7 @@ export const kyotoMapa: MapData = {
     { x: -26, z: -8, w: 6, d: 12, floors: 2, color: '#b9b2a2', roof: TELHA, kind: 'casa', frente: '+x' },
     ...QUARTEIROES_NOVOS,
     ...QUARTEIROES_OESTE,
+    ...QUARTEIROES_NORTE,
   ],
   props: [
     { x: -9, z: -5, kind: 'arvore', r: 0.8 },
