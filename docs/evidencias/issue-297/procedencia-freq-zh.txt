@@ -1,0 +1,7 @@
+# Procedência de scripts/dados/freq-zh.txt e lemas-zh.txt (revisão #297, 07/12/2026)
+curl -sfL https://raw.githubusercontent.com/caiooliveirac/idiomas/main/src/data/lang/packs/zh.json
+sha256(zh.json) = 2554a5a6a25a7235ca8f996cf7a28d2298db99ee59a46b95cbc6e0c063c22d16
+node scripts/freq-do-legado.mjs zh.json (cópia isolada em /tmp) → freq-zh.txt: 6053 formas · lemas-zh.txt: 3000
+cmp com os arquivos commitados: IDÊNTICOS (byte a byte)
+formato: freq-zh 6053 linhas "<forma> <posto>", lemas-zh 3000 linhas "<lema> <POS>" — 0 linhas com campos != 2
+regua-base.json: excecoes = [], sementesAceitas = []; nomes.zh inclui 哈哈 (mesmo precedente de "haha" em de/fr)
