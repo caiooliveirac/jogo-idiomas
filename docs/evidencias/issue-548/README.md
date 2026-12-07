@@ -13,5 +13,6 @@ Todos os comandos saíram 0:
 | `npm run metas -- strasbourg --eixo npcs --minimo 10` | `metas-npcs-min10.log` | 0 |
 | `npm run metas -- strasbourg` | `metas-strasbourg.log` | npcs 10/10, missões 13, ruas 3, conversa 0/6 |
 
-Prova de regressão: com `src/content/` da t1 (stash) e os testes novos, 11 dos 12 testes do bloco
-"Revisão #548" reprovam; com a correção, os 29 testes do arquivo passam.
+Prova de regressão: com o `src/content/` da t1 (stash) e os testes novos, 11 testes reprovam (10 do bloco
+"Revisão #548" + o teste de variantes certas, endurecido); com a correção, os 29 testes do arquivo passam.
+O teste do currículo « ouve e diz » foi acrescentado depois e trava a perda de « un film comique » na boca do jogador.
