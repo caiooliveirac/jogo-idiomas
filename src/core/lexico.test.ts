@@ -48,6 +48,43 @@ describe('régua de autoria', () => {
   it('separa palavras com elisão e hífen', () => {
     expect(palavras('L’eau, dis-moi !')).toEqual(['l', 'eau', 'dis-moi'])
   })
+  it('mandarim: compostos de núcleo (我在, 都可以) passam e palavras raras sem glosa (牌坊, 肉夹馍) reprovam', () => {
+    const fZh: Freq = new Map([['我', 4], ['在', 3], ['都', 20], ['可以', 36], ['好', 54], ['牌', 3319], ['肉', 1934]])
+    const cZh: CityContent = {
+      ...cidade({
+        ok: { lines: [{ who: 'ana', de: '我在，都可以。', pt: '' }], choices: [{ de: '好！', pt: '', ok: true, producoes: ['都可以'] }] },
+        raro: { lines: [{ who: 'ana', de: '牌坊和肉夹馍。', pt: '' }], choices: [{ de: '好！', pt: '', ok: true, producoes: ['好'] }] },
+      }),
+      lang: 'zh',
+      lexicon: [{ de: '好', pt: 'bom', re: '好' }],
+    }
+    const ach = regua([cZh], { zh: fZh }, vazio)
+    expect(ach.filter(a => a.no === 'ok' && a.regra === 'rara-sem-glosa')).toEqual([])
+    expect(ach.some(a => a.no === 'raro' && a.regra === 'rara-sem-glosa' && a.detalhe.includes('牌坊'))).toBe(true)
+  })
+  it('mandarim: freq-zh e lemas-zh reais são lidos e a frase de Xi\'an passa na régua A1 com os nomes da base', () => {
+    const ler = (f: string) => readFileSync(new URL(`../../scripts/dados/${f}`, import.meta.url), 'utf8')
+    const fZh = lerFreq(ler('freq-zh.txt')), lZh = lerLemas(ler('lemas-zh.txt'))
+    expect(fZh.size).toBeGreaterThan(6000)
+    expect(lZh.lema.length).toBe(3000)
+    expect(lZh.classe.length).toBe(3000)
+    expect(postoDe(fZh, '的')).toBe(1)
+    const base = JSON.parse(ler('regua-base.json')) as Base
+    for (const n of ['西安', '鼓楼', '北院门', '化觉巷', '省心楼', '老马', '小云', '巴西', '哈哈']) expect(base.nomes.zh).toContain(n)
+    expect(Object.keys((base as Base & { referencia: Record<string, unknown> }).referencia)).toContain('zh')
+    const cZh: CityContent = {
+      ...cidade({ oi: { lines: [{ who: 'ana', de: '你好！我想吃羊肉泡馍。', pt: '' }, { who: 'ana', de: '我在北院门，你在鼓楼。', pt: '' }], choices: [{ de: '好！', pt: '', ok: true, producoes: ['好'] }] } }),
+      lang: 'zh', name: '西安',
+      lexicon: [{ de: '羊肉泡馍', pt: 'sopa de pão com carneiro', re: '羊肉泡馍' }],
+    }
+    const ach = regua([cZh], { zh: fZh }, { ...vazio, nomes: base.nomes })
+    expect(ach.filter(a => a.regra === 'rara-sem-glosa' || a.regra === 'fala-longa')).toEqual([])
+    // 你好 tem posto 2418 na lista (corpus de Wikipédia), mas 你 e 好 estão no núcleo: composto comum, não palavra rara.
+    expect(postoDe(fZh, '你好')).toBeGreaterThan(2000)
+    // 旁边 (旁 3780) continua rara no A1: precisa de glosa.
+    const raro = { ...cZh, dialog: { ...cZh.dialog, A1: { oi: { lines: [{ who: 'ana', de: '在鼓楼旁边。', pt: '' }], choices: [{ de: '好！', pt: '', ok: true, producoes: ['好'] }] } } } }
+    expect(regua([raro], { zh: fZh }, { ...vazio, nomes: base.nomes }).some(a => a.regra === 'rara-sem-glosa' && a.detalhe.includes('旁边'))).toBe(true)
+  })
   it('conteúdo real: todo nó novo de toda cidade respeita a régua', () => {
     const ler = (f: string) => readFileSync(new URL(`../../scripts/dados/${f}`, import.meta.url), 'utf8')
     const base = JSON.parse(ler('regua-base.json')) as Base

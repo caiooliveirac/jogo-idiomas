@@ -116,6 +116,14 @@ describe('renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes
       lexicon: freiburg.lexicon,
       translationRevealed: true,
     })
+
+    expect(htmlB1Hidden).toContain('aria-label="Ver tradução do texto em alemão"')
+    const htmlZh = renderInteriorInspectHtml({
+      inspect: gravurasPayload, flags: [], interiorName: weberInterior.name, lang: 'zh',
+      gloss: freiburg.tuning.B1.gloss, lexicon: freiburg.lexicon, translationRevealed: false,
+    })
+    expect(htmlZh).toContain('aria-label="Ver tradução do texto em mandarim"')
+    expect(htmlZh).not.toContain('texto em alemão')
     expect(htmlB1Revealed).not.toContain('data-interior-action="reveal-gloss"')
     expect(htmlB1Revealed).toContain('<p class="interior-pt">')
   })

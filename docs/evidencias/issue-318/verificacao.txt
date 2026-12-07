@@ -1,0 +1,19 @@
+# issue #318 — verificação (07/12/2026)
+$ npm run check && npm run build  → exit 0
+ Test Files  74 passed (74)
+      Tests  823 passed (823)
+
+$ node scripts/novo.mjs teste-x --npc zz --cidade <c> --seco
+[seco] criaria src/content/freiburg-teste-x.ts e src/core/teste-x.test.ts; src/content/freiburg.ts mudaria 103 caracteres
+[seco] criaria src/content/strasbourg-teste-x.ts e src/core/teste-x.test.ts; src/content/strasbourg.ts mudaria 105 caracteres
+(mesmos 103/105 caracteres de antes da mudança)
+
+$ wc -l scripts/dados/freq-zh.txt scripts/dados/lemas-zh.txt
+ 6053 scripts/dados/freq-zh.txt
+ 3000 scripts/dados/lemas-zh.txt
+ 9053 total
+
+Intl.Segmenter('zh') em '我想吃羊肉泡馍。':
+我想 | 吃 | 羊肉 | 泡 | 馍
+
+Fronteiras (diff vs beb3ad6 em strasbourg-mapa, kyoto*, scripts/visual, map.ts, render, world.ts): vazio

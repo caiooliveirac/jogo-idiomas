@@ -1,16 +1,17 @@
- ✓ src/core/turista.test.ts (19 tests) 7616ms
- ✓ src/core/lexico.test.ts (13 tests) 301ms
- ✓ src/core/kyoto-licao-04.test.ts (7 tests) 131ms
- ✓ src/core/curriculo.test.ts (16 tests) 109ms
- ✓ src/core/world.test.ts (10 tests) 73ms
- ✓ src/ui/trilha.test.ts (3 tests) 19ms
- Test Files  74 passed (74)
-      Tests  816 passed (816)
-   Duration  101.36s (tests 87%, import 12%, transform 1%)
+ ✓ src/core/turista.test.ts (19 tests) 8335ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts (21 tests) 473ms
+ ✓ src/core/lexico.test.ts (15 tests) 352ms
+ ✓ src/core/kyoto-licao-04.test.ts (7 tests) 234ms
+ ✓ src/core/curriculo.test.ts (18 tests) 196ms
+ ✓ src/core/world.test.ts (14 tests) 71ms
+ ✓ src/ui/trilha.test.ts (3 tests) 15ms
+ Test Files  79 passed (79)
+      Tests  889 passed (889)
+   Duration  111.02s (tests 85%, import 12%, transform 2%)
 matriz do currículo em dia
 === VALIDAÇÃO DE ENTREGA: PASS ===
-  [PASS] kyoto (ja) — densidade: 4 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 4 placas (meta 6–8) · áudio: 0/108 MP3 (0%), 2173 chars pendentes
-Custos / fronteira: 0 referências a APIs pagas em src/ (210 arquivos)
+  [PASS] kyoto (ja) — densidade: 6 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 5 locais nomeados / 4 placas (meta 6–8) · áudio: 0/245 MP3 (0%), 4163 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (225 arquivos)
 Constituição: 47 links relativos verificados (0 quebrados)
-✓ built in 1.42s
-✓ built in 417ms
+✓ built in 1.01s
+✓ built in 188ms
