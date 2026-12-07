@@ -2,11 +2,12 @@
 // Uso: npm run curriculo                       resumo por idioma e fonte; reescreve docs/curriculo/matriz.md
 //      npm run curriculo -- <lang>             itens do idioma com cobertura (ja, zh, arz, ar)
 //      npm run curriculo -- <lang> --ate <n>   repertório até a ordem n (o que já foi apresentado na sequência)
+//      npm run curriculo -- <lang> --licoes    lições da sequência com itens e quanto o jogo já oferece
 //      npm run curriculo -- --checar           sai 1 se a matriz no repo estiver desatualizada
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
 import { CURRICULOS } from '../src/content/curriculo/index.ts'
-import { cobertura, trechosDaCidade, validarCurriculo, itensDe } from '../src/core/curriculo.ts'
+import { cobertura, trechosDaCidade, validarCurriculo, itensDe, licoesDe } from '../src/core/curriculo.ts'
 
 const args = process.argv.slice(2)
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined }
@@ -75,6 +76,14 @@ if (alvo) {
   const cur = CURRICULOS[alvo]
   if (!cur) { console.log(`idioma desconhecido: ${alvo} (use ${Object.keys(CURRICULOS).join(', ')})`); process.exit(1) }
   const { cob } = analisar(cur)
+  if (args.includes('--licoes')) {
+    for (const l of licoesDe(cur)) {
+      const est = l.itens.map(i => estado(cob.get(i)))
+      const no = est.filter(e => e === 'ouve e diz' || e === 'só ouve').length
+      console.log(`${l.id.padEnd(34)} ${l.nivel} ${String(l.itens.length).padStart(3)} itens · no jogo ${no} · ${l.fonte} · ${l.secao}`)
+    }
+    process.exit(erros ? 1 : 0)
+  }
   const ate = Number(opt('--ate') ?? Infinity)
   for (const it of itensDe(cur).filter(i => i.ordem <= ate)) {
     const c = cob.get(it.id)

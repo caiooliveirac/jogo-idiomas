@@ -17,4 +17,6 @@ Regras e fontes: `docs/curriculo/README.md`. Mede o que o jogo oferece, não cer
 2. Use as `formas` do item na fala e peça uma delas em `producoes`; rode `npm run lexico` (skill `jogo-aprender`).
 3. Rode `npm run curriculo`: o item passa a "só ouve" ou "ouve e diz". Commit junto com a matriz.
 
-**Mudar o currículo:** novo item com id novo e fonte + seção conferidas na web; nunca inventar edição ou unidade (sem confirmação, diga na `edicao`/`nota`). Associação a exame que é nossa: `interpretacao: true`. Suba a `versao`.
+**Lições (trilha tipo Duolingo):** `licoesDe(c)` agrupa itens por lição da fonte (`ja.licao.irodori-a1-05`); `progressoLicoes(c, niveisPorItem(reg, lang))` dá nova/em curso/firme (80% recuperado) e a `proxima`. Nada é gravado além das evidências da conta; nada bloqueia (T-15). `npm run curriculo -- ja --licoes`.
+
+**Criar ou ampliar currículo:** 1) achar na web o sumário oficial (edição, data, editora); sem confirmar, dizer na `edicao`. 2) uma `Licao` por lição da fonte em `_montar.ts`: can-dos com número da fonte, título nosso em português, `formas` originais. 3) exame só com `interpretacao` honesto. 4) subir `versao`, `npm run curriculo`, commit com a matriz. Norte: vault `codigo/curriculo.md`.

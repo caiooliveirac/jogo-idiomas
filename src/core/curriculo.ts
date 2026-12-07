@@ -177,3 +177,67 @@ export function cobertura(c: CurriculoIdioma, trechos: TrechoJogo[]): Cobertura[
     return { item: it.id, onde: [...onde].sort(), jogadorDiz, aproximado: !longos.length && frags.length > 0 && onde.size > 0, semForma: !frags.length }
   })
 }
+
+/** Lição = uma lição/unidade/módulo da fonte, com os itens que ela introduz. Derivada dos dados, nunca gravada. */
+export interface LicaoCurriculo {
+  /** `<idioma>.licao.<fonte>-<nn>` (ex.: `ja.licao.irodori-a1-05`). Estável enquanto a fonte não mudar de seção. */
+  id: string
+  fonte: string
+  /** Seção da fonte sem o detalhe ("Lesson 5", "Módulo 3 · tópico 1"). */
+  secao: string
+  nivel: NivelCurriculo
+  ordem: number
+  itens: string[]
+}
+
+const secaoDaLicao = (s: string) => s.split(' · ').filter(p => !/^(Can-do|gramática|escrita|objetivo)/.test(p)).join(' · ')
+const slugSecao = (s: string) => (s.match(/\d+/g) ?? ['0']).map(n => n.padStart(2, '0')).join('-')
+
+/** Lições na ordem da sequência: agrupa os itens pela primeira fonte e pela seção dela. */
+export function licoesDe(c: CurriculoIdioma): LicaoCurriculo[] {
+  const porChave = new Map<string, LicaoCurriculo>()
+  for (const it of itensDe(c)) {
+    const ref = it.fontes[0]
+    const secao = secaoDaLicao(ref.secao)
+    const id = `${c.lang}.licao.${ref.fonte}-${slugSecao(secao)}`
+    const l = porChave.get(id) ?? { id, fonte: ref.fonte, secao, nivel: it.nivel, ordem: it.ordem, itens: [] }
+    l.itens.push(it.id)
+    l.ordem = Math.min(l.ordem, it.ordem)
+    porChave.set(id, l)
+  }
+  return [...porChave.values()].sort((a, b) => a.ordem - b.ordem)
+}
+
+export type EstadoLicao = 'nova' | 'em-curso' | 'firme'
+export interface ProgressoLicao {
+  licao: string
+  estado: EstadoLicao
+  /** Itens medidos pela conversa (sem os de prática fora do chat). */
+  medidos: number
+  porNivel: Record<EvidenciaNivel | 'nada', number>
+  /** Itens ainda não recuperados sozinho: o que pedir ao mundo. */
+  faltam: string[]
+}
+
+/** Fração de itens recuperados ou reutilizados para a lição contar como firme. */
+export const FIRME = 0.8
+const ORDEM_NIVEL: Record<EvidenciaNivel, number> = { visto: 1, entendido: 2, recuperado: 3, reutilizado: 4 }
+
+/**
+ * Progresso por lição a partir do maior nível de evidência de cada item (vem do registro da conta).
+ * Aceita o `Map` de `niveisPorItem` (conversa/motor.ts) direto. Nada bloqueia (T-15): `proxima` é só a sugestão, a primeira lição ainda não firme na sequência.
+ */
+export function progressoLicoes(c: CurriculoIdioma, entrada: Record<string, EvidenciaNivel> | Map<string, EvidenciaNivel>) {
+  const niveis: Record<string, EvidenciaNivel> = entrada instanceof Map ? Object.fromEntries(entrada) : entrada
+  const foraDoChat = new Set(c.itens.filter(i => i.foraDoChat).map(i => i.id))
+  const licoes = licoesDe(c).map((l): ProgressoLicao => {
+    const medidos = l.itens.filter(i => !foraDoChat.has(i))
+    const porNivel = { nada: 0, visto: 0, entendido: 0, recuperado: 0, reutilizado: 0 }
+    for (const i of medidos) porNivel[niveis[i] ?? 'nada']++
+    const firmes = porNivel.recuperado + porNivel.reutilizado
+    const estado: EstadoLicao = medidos.length && firmes / medidos.length >= FIRME ? 'firme' : porNivel.nada === medidos.length ? 'nova' : 'em-curso'
+    const faltam = medidos.filter(i => (ORDEM_NIVEL[niveis[i] as EvidenciaNivel] ?? 0) < ORDEM_NIVEL.recuperado)
+    return { licao: l.id, estado, medidos: medidos.length, porNivel, faltam }
+  })
+  return { licoes, proxima: licoes.find(l => l.estado !== 'firme' && l.medidos > 0)?.licao }
+}
