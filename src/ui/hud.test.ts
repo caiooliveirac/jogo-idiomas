@@ -313,7 +313,7 @@ describe('integração jogável: perguntar fora de missão, profissões, explora
     // Todos os NPCs de Freiburg e Strasbourg são alcançáveis (Frau Hug fica atrás do balcão, acessível pela âncora hug)
     for (const [city, map] of [[freiburg, freiburgMapa], [strasbourg, strasbourgMapa]] as const) {
       for (const n of city.npcs) {
-        const approach = n.id === 'hug' ? map.anchors.hug : n.at
+        const approach = n.id === 'hug' ? map.anchors.hug! : n.at
         expect(isBlocked(map, approach), `${city.id}/${n.id} bloqueado`).toBe(false)
       }
     }

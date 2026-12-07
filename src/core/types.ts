@@ -85,7 +85,7 @@ export type Dialog = Record<string, DialogNode>
 
 /** Falas soltas (balões) disparadas por eventos do mundo. Chave aberta (a atividade/gatilho declara a sua); só `wie_bitte` é obrigatória. */
 export type BarkKey = string
-export type Barks = Record<string, Line | undefined> & { wie_bitte: Line }
+export type Barks = Record<string, Line> & { wie_bitte: Line }
 
 /** Capítulo seguinte de um morador: abre `node` quando `if` vale e `done` ainda não existe. */
 export interface Capitulo {

@@ -79,11 +79,11 @@ describe('auditoria issue 31', () => {
   it('não transforma tentativa interrompida com glosa em produção autônoma ao trocar nível', () => {
     const mem = loadSavedMemory(null)
     const g = open(mem, 'freiburg', 'A2')
-    g.state.player = { ...g.map.anchors.hug }
+    g.state.player = { ...g.map.anchors.hug! }
     step(g, 0.1)
     useGloss(g)
     const next = reopen(mem, g, 'B1')
-    next.state.player = { ...next.map.anchors.hug }
+    next.state.player = { ...next.map.anchors.hug! }
     step(next, 0.1)
     sayFree(next, 'Ich hätte gern eine Laugenstange.')
     expect(next.state.evidence.at(-1)?.assists).toContain('glosa')
@@ -95,7 +95,7 @@ describe('auditoria issue 31', () => {
     const reason = new Map<string, ChoiceReason>([['freiburg-padaria-pedido', 'habilidade']])
     const word = saveWordInGame(g, 'die Brezel', 'desafio', 'padaria', 'freiburg-padaria-pedido')
     review(g.state.vocab, word.key, 'recuperou', { now: 10100 })
-    g.state.player = { ...g.map.anchors.hug }
+    g.state.player = { ...g.map.anchors.hug! }
     step(g, 0.1)
     expect(sayFree(g, 'Danke, ich hätte gern eine Brezel.')?.ok).toBe(true)
     expect(g.state.profile.de.escrita.demonstrado).toBe(1)
@@ -216,11 +216,11 @@ it('cache e SW ficam estritamente sob /jogo/', () => {
 it('erro anterior e reinício parcial da padaria não liberam crédito na segunda tentativa', () => {
   const mem = loadSavedMemory(null)
   const g = open(mem)
-  g.state.player = { ...g.map.anchors.hug }
+  g.state.player = { ...g.map.anchors.hug! }
   step(g, 0.1)
   expect(sayFree(g, 'xyz')).toBeNull()
   const next = reopen(mem, g)
-  next.state.player = { ...next.map.anchors.hug }
+  next.state.player = { ...next.map.anchors.hug! }
   step(next, 0.1)
   expect(sayFree(next, 'Ich hätte gern eine Laugenstange.')?.ok).toBe(true)
   expect(scoreEvidence(next.state.evidence.at(-1)!).demonstrado).toBe(0)

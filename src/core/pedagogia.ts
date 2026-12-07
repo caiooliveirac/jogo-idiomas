@@ -1,6 +1,7 @@
 // Núcleo pedagógico (sem DOM, three.js ou áudio). Constituição e decisões: docs/pedagogia.md.
 // Duas progressões separadas: XP/nível do Hero (RPG) continua em rpg.ts;
 // proficiência demonstrada por idioma vive aqui e só sobe com evidência observável.
+import { inferLegacyProgressRaw, RACE_DONE_FLAGS, TRANSIENT_BOAT_FLAGS } from './save-legado.ts'
 import { LEVELS, type Level, type Word } from './types.ts'
 import { normalizeHero, type Hero } from './rpg.ts'
 import type { Lex } from './lexicon.ts'
@@ -692,14 +693,13 @@ export function rankQuests(quests: QuestDef[], prio: Priorities, level: Level): 
     .sort((a, b) => (b.scoreInteresse + b.scoreFraqueza) - (a.scoreInteresse + a.scoreFraqueza))
 }
 
-const TRANSIENT_BOAT_FLAGS = new Set(['barco_iniciado', 'falou_lena', 'reabriu', 'ajudando', 'ignorou', 'saudou'])
 const TRANSIENT_THEO_BIS_FLAGS = new Set([
   'theo:bis-repetir',
   'theo:bis-surpreender',
   'theo:bis-tocou-valsa',
   'theo:bis-tocou-alegre',
 ])
-export const RACE_DONE_FLAGS = ['venceu', 'perdeu', 'rennen:nein', 'rennen:concluido']
+export { RACE_DONE_FLAGS }
 
 /** Sanitiza flags da memória única de Théo (#48): descarta flags transitórias de bis sem conclusão e impede estilos duplicados. */
 export function sanitizeTheoFlags(rawFlags: readonly string[]): string[] {
@@ -1047,38 +1047,10 @@ export function normalizeDiscoveriesMap(raw: unknown): Record<string, DiscoveryP
   return out
 }
 
+/** Saves v1/v2: a dedução vive em save-legado.ts; aqui só se sanitiza no formato v3. */
 function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, CityProgress> {
-  const out: Record<string, CityProgress> = {}
-  const items = hero?.items ?? {}
-  const freiburgFlags: string[] = []
-  if (lenaAmiga) freiburgFlags.push('devolvido', 'amiga')
-  const bakeryItems: [string, string][] = [
-    ['brezel', 'item:Brezel'],
-    ['laugenstange', 'item:Laugenstange'],
-    ['nusszopf', 'item:Nusszopf'],
-  ]
-  const foundBakery = bakeryItems.find(([id]) => (items[id] ?? 0) > 0)
-  if (foundBakery) freiburgFlags.push('padaria', foundBakery[1])
-  if (lenaAmiga && foundBakery && (items.schiffle ?? 0) > 0) freiburgFlags.push('rennen:concluido')
-  if (freiburgFlags.length) {
-    out.freiburg = sanitizeCityProgress({
-      flags: freiburgFlags,
-      boat: lenaAmiga ? 'devolvido' : 'antes',
-      evidence: [],
-      savedByChallenge: {},
-      choiceReasons: {},
-    })
-  }
-  if ((items.croissant ?? 0) > 0) {
-    out.strasbourg = sanitizeCityProgress({
-      flags: ['roux'],
-      boat: 'antes',
-      evidence: [],
-      savedByChallenge: {},
-      choiceReasons: {},
-    })
-  }
-  return out
+  return Object.fromEntries(Object.entries(inferLegacyProgressRaw(lenaAmiga, hero)).map(([id, p]) =>
+    [id, sanitizeCityProgress({ ...p, evidence: [], savedByChallenge: {}, choiceReasons: {} })]))
 }
 
 function syncWorldToProgress(

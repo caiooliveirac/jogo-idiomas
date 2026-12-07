@@ -38,7 +38,7 @@ describe('revisão independente do merge', () => {
       const targets = [...content.npcs.map(n => ({ id: n.id, at: n.at })),
         ...cityOrderProps(ORDERS, content, map).map(p => ({ id: p.key, at: p.renderAt })),
         ...(content.spots ?? []).map(sp => ({ id: sp.id, at: sp.at })),
-        ...(content.lostItem ? [{ id: 'lena', at: map.anchors.lena }, { id: 'lenaWait', at: map.anchors.lenaWait }, { id: 'hugApproach', at: map.anchors.hug }] : [])]
+        ...(content.lostItem ? [{ id: 'lena', at: map.anchors.lena! }, { id: 'lenaWait', at: map.anchors.lenaWait! }, { id: 'hugApproach', at: map.anchors.hug! }] : [])]
       for (const { id, at } of targets) {
         expect(isBlocked(map, at), id).toBe(false)
         const route = walkingRoute(map, map.anchors.start, at)
