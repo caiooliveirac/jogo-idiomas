@@ -2,6 +2,8 @@
 // Sem DOM (T-03). Os dados ficam em `src/content/curriculo/<idioma>.ts`; a matriz em `docs/curriculo/`.
 // Mede o que o jogo oferece, não certifica o jogador (T-15). Associação a exame feita por nós: `interpretacao: true`.
 import type { Skill } from './pedagogia.ts'
+import type { CityContent } from './types.ts'
+import { LEVELS } from './types.ts'
 
 /** ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā). */
 export type IdiomaCurriculo = 'ja' | 'zh' | 'arz' | 'ar'
@@ -24,7 +26,8 @@ export interface Fonte {
   obra: string
   edicao: string
   editora: string
-  ano: number
+  /** Ausente quando não foi possível confirmar o ano na web. */
+  ano?: number
   url?: string
   /** Para que serve aqui (ex.: "sequência principal", "exame", "referência oral"). */
   papel: string
@@ -123,3 +126,54 @@ export function validarCurriculo(c: CurriculoIdioma): string[] {
 /** Itens ativos de um tipo, na ordem da sequência. */
 export const itensDe = (c: CurriculoIdioma, tipo?: TipoItem) =>
   c.itens.filter(i => !i.obsoleto && (!tipo || i.tipo === tipo)).sort((a, b) => a.ordem - b.ordem)
+
+/** Um trecho de texto do jogo no idioma: quem fala e onde. */
+export interface TrechoJogo { texto: string; onde: string; quem: Iniciativa }
+
+/** Trechos de uma cidade (todas as falas, respostas, produções aceitas, lexicon e ajudas), sem DOM. */
+export function trechosDaCidade(city: CityContent): TrechoJogo[] {
+  const out: TrechoJogo[] = []
+  for (const nivel of LEVELS) for (const [no, node] of Object.entries(city.dialog[nivel] ?? {})) {
+    const onde = `${city.id}/${no}`
+    for (const l of node.lines) out.push({ texto: l.de, onde, quem: 'npc' })
+    for (const ch of node.choices) {
+      out.push({ texto: ch.de, onde, quem: 'jogador' })
+      for (const p of ch.producoes ?? []) out.push({ texto: p, onde, quem: 'jogador' })
+      for (const r of ch.reply ?? []) out.push({ texto: r.de, onde, quem: 'npc' })
+    }
+  }
+  for (const w of city.lexicon) out.push({ texto: w.de, onde: `${city.id}/lexicon`, quem: 'npc' })
+  for (const t of Object.values(city.helpers)) if (t) out.push({ texto: t, onde: `${city.id}/ajuda`, quem: 'jogador' })
+  return out
+}
+
+export interface Cobertura {
+  item: string
+  /** Lugares (cidade/nó) onde alguma forma aparece. */
+  onde: string[]
+  /** Alguma forma está numa resposta ou produção do jogador. */
+  jogadorDiz: boolean
+  /** Só casou por forma de 1 caractere (partícula, kanji solto): contagem aproximada. */
+  aproximado: boolean
+  /** Item sem `formas`: o jogo não consegue medir pelo texto. */
+  semForma: boolean
+}
+
+const fragmentos = (forma: string) => forma.split(/[〜~…\s]+/u).map(f => f.replace(/[！？!?。、,.]/gu, '')).filter(Boolean)
+
+/** O que o texto do jogo já oferece de cada item (por forma escrita). Mede o texto, não o jogador (T-15). */
+export function cobertura(c: CurriculoIdioma, trechos: TrechoJogo[]): Cobertura[] {
+  return c.itens.filter(i => !i.obsoleto).map(it => {
+    const frags = (it.formas ?? []).flatMap(fragmentos)
+    // Objetivo (can) só conta por expressão de 3+ caracteres: pedaço curto de frase-modelo casa com qualquer fala.
+    const longos = frags.filter(f => [...f].length > (it.tipo === 'can' ? 2 : 1))
+    const usar = longos.length ? longos : frags
+    const onde = new Set<string>()
+    let jogadorDiz = false
+    for (const t of trechos) if (usar.some(f => t.texto.includes(f))) {
+      onde.add(t.onde)
+      if (t.quem === 'jogador') jogadorDiz = true
+    }
+    return { item: it.id, onde: [...onde].sort(), jogadorDiz, aproximado: !longos.length && frags.length > 0 && onde.size > 0, semForma: !frags.length }
+  })
+}
