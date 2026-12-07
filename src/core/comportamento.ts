@@ -91,16 +91,29 @@ export const GESTO_DO_LUGAR: Partial<Record<string, Gesto>> = {
 }
 
 /**
- * `sementeExtra` (ex.: a semente da entrada na cidade) muda a sequência de gestos sem perder a repetibilidade:
- * o mesmo morador começa noutra atividade a cada visita, e vizinhos com o mesmo perfil não gesticulam em uníssono.
+ * `sementeExtra` (opcional) varia a fase inicial: primeiro gesto, tempo até a primeira troca e
+ * jeito de andar inicial. Com 0 (padrão), tudo começa como antes — determinismo preservado.
+ * Dois personagens com o mesmo perfil e sementes extras diferentes não gesticulam em uníssono.
  */
 export function comportamento(id: string, perfil: Perfil, sementeExtra = 0): Comportamento {
-  const r = sorteador((sementeDe(id) ^ Math.imul(sementeExtra >>> 0, 0x9e3779b1)) >>> 0)
+  const r = sorteador(sementeExtra ? (sementeDe(id) + Math.imul(sementeExtra, 0x9e3779b9)) >>> 0 : sementeDe(id))
   const entre = ([a, b]: [number, number]) => a + (b - a) * r()
   let atual: Gesto = perfil.ocioso[0]?.gesto ?? 'ocioso'
   let ate = 0
   let modo: 'ocioso' | 'andar' | 'conversa' | 'cumprimento' = 'ocioso'
   let estiloAndar = perfil.andar[0] ?? 'andar'
+  if (sementeExtra && perfil.ocioso.length) {
+    // primeira atividade sorteada (como em sortearOcioso) e fase dentro dela: ninguém começa no gesto 0.
+    // Só as sem lugar: a atividade do lugar entra quando o personagem chega lá (ctx.lugar).
+    const livres = perfil.ocioso.filter(a => !a.lugar)
+    const base = livres.length ? livres : perfil.ocioso
+    const total = base.reduce((s, a) => s + a.peso, 0)
+    let x = r() * total
+    const a0 = base.find(o => (x -= o.peso) < 0) ?? base[0]
+    atual = a0.gesto
+    ate = entre(a0.dur) * r()
+    if (perfil.andar.length) estiloAndar = perfil.andar[Math.floor(r() * perfil.andar.length)]
+  }
   let trocaAndar = 0
   let falaIdx = 0
   let perto = false

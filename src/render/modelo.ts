@@ -206,14 +206,17 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     acoes.set(nomeClip, a)
     passos.delete(nomeClip)
   }
-  // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
-  const sorte = semente === undefined ? Math.random : sorteador(semente >>> 0)
-  const proprio = 0.92 + sorte() * 0.16, transicao = 0.25 + sorte() * 0.2
+  // variação por personagem: ritmo dos gestos (±8%), transição e fases. Com `semente`, tudo é
+  // determinístico (figurantes); sem ela, aleatório por carregamento (herói e moradores).
+  const rnd = semente === undefined ? Math.random : sorteador(semente)
+  const proprio = 0.92 + rnd() * 0.16, transicao = 0.25 + rnd() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
   const inicial = acoes.get(cur)
-  // fase própria no clipe parado: vizinhos carregados juntos não respiram em uníssono
-  if (inicial) inicial.time = sorte() * inicial.getClip().duration
-  inicial?.play()
+  if (inicial) {
+    // o clipe inicial não começa em time = 0: dois personagens lado a lado não respiram em uníssono
+    if (inicial.loop === THREE.LoopRepeat) inicial.time = rnd() * inicial.getClip().duration
+    inicial.play()
+  }
   // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
   const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
   return {
@@ -243,8 +246,9 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
       if (cur === clipe) return
       const prev = acoes.get(cur)
       a.reset()
-      // parado em laço começa em ponto aleatório: dois personagens com o mesmo clipe não ficam em sincronia
-      if (!anda && a.loop === THREE.LoopRepeat) a.time = Math.random() * a.getClip().duration
+      // fase própria em todo clipe em laço — parado E andando: vizinhos com o mesmo clipe não
+      // gesticulam nem marcham em uníssono (a fase não muda o ritmo, então o pé não patina)
+      if (a.loop === THREE.LoopRepeat) a.time = rnd() * a.getClip().duration
       a.fadeIn(transicao).play()
       prev?.fadeOut(transicao)
       cur = clipe

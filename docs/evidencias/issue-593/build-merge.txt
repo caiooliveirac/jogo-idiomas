@@ -1,0 +1,38 @@
+
+> build
+> vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts
+
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 245 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           43.19 kB │ gzip:   9.52 kB
+dist/assets/main-Cui7siv_.css             18.79 kB │ gzip:   5.09 kB
+dist/assets/calibracao-ui-Dd63uNcM.js      2.54 kB │ gzip:   1.44 kB
+dist/assets/index-Cta6vQ29.js              2.81 kB │ gzip:   1.36 kB
+dist/assets/three-zOK7ew-1.js            793.18 kB │ gzip: 224.40 kB
+dist/assets/input-D5Vqspm4.js          1,177.87 kB │ gzip: 381.20 kB
+dist/assets/main-kRgEsnLk.js           1,541.08 kB │ gzip: 438.96 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+[39m
+[32m✓ built in 1.79s[39m
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.1 [32mbuilding ssr environment for production...[36m[39m
+transforming...
+✓ 372 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:   0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
+dist-server/conversa.mjs             1,658.92 kB │ gzip: 369.31 kB
+
+[32m✓ built in 379ms[39m

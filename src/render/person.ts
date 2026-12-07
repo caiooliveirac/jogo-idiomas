@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import type { Vec } from '../core/types.ts'
 import type { streetCamera } from './camera.ts'
 import { escala } from '../core/escala.ts'
+import { sorteador } from '../core/comportamento.ts'
 
 const round = new THREE.SphereGeometry(1, 12, 9)
 const taper = new THREE.CylinderGeometry(1, 0.82, 1, 10)
@@ -23,35 +24,47 @@ function joint(parent: THREE.Object3D, x: number, y: number) {
   return pivot
 }
 
-// Variedade procedural do boneco simples (moradores sem `.glb`): pele, cabelo, calça, sapato e porte
-// sorteados da semente; a cor da roupa (`color`) é do conteúdo e não muda, para o morador continuar reconhecível.
-const PELES = ['#dca780', '#c68e66', '#a8714f', '#e8bf9a', '#8a5a3c']
-const CABELOS = ['#49372d', '#2a211c', '#8a6a3e', '#b9b2a6', '#6b3a22', '#d0b070']
-const CALCAS = ['#414853', '#3b3f2f', '#5a4a3a', '#2f3a52', '#6a6a6a']
-const SAPATOS = ['#503b31', '#2a2a2a', '#6b4a2e']
-
-export function person(color: string, scale = 1, apron?: string, semente?: number) {
+/**
+ * Boneco procedural. `estilo` (opcional, #592) é uma semente determinística que varia tom de pele,
+ * cabelo (cor e volume), calça, calçado, largura do tronco e acessórios leves (chapéu, mochila,
+ * lenço, bolsa) — tudo com as geometrias e materiais compartilhados (`palette`), custo mínimo no
+ * celular. Sem `estilo`, o boneco é exatamente o de antes (herói e NPCs nomeados não mudam).
+ */
+export function person(color: string, scale = 1, apron?: string, estilo?: number) {
   const root = new THREE.Group()
-  let skin = '#dca780', hair = '#49372d', pants = '#414853', boots = '#503b31', porte = 1
-  if (semente !== undefined) {
-    let a = (semente >>> 0) || 1
-    const sorte = () => { a = (Math.imul(a ^ (a >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) >>> 0; return a / 4294967296 }
-    const de = <T,>(l: T[]) => l[Math.floor(sorte() * l.length)]
-    skin = de(PELES); hair = de(CABELOS); pants = de(CALCAS); boots = de(SAPATOS)
-    porte = 0.92 + sorte() * 0.16
-  }
+  const r = estilo === undefined ? null : sorteador(estilo)
+  const pick = <T,>(xs: readonly T[], padrao: T): T => r ? xs[Math.floor(r() * xs.length)] : padrao
+  const skin = pick(['#f2c9a0', '#dca780', '#c68863', '#8d5a3b', '#5c3a24'], '#dca780')
+  const hair = pick(['#49372d', '#2b2118', '#6b4a2f', '#8a6a3a', '#b5893f', '#7a7a7a'], '#49372d')
+  const pants = pick(['#414853', '#3d405b', '#5a4632', '#2f3e46', '#6d597a'], '#414853')
+  const boots = pick(['#503b31', '#2b2d42', '#3a3a3a', '#6b4329'], '#503b31')
+  // largura do tronco/ombros (0,9–1,14): silhuetas distinguíveis sem mexer nas pernas (o passo é o mesmo)
+  const tronco = r ? 0.9 + r() * 0.24 : 1
+  // volume do cabelo: corte mais curto ou mais cheio
+  const cabelo = r ? 0.8 + r() * 0.55 : 1
   const body = joint(root, 0, 0)
-  body.scale.x = porte // só a largura: a profundidade fica, para o passo (IK no eixo z) não patinar
   part(body, pants, round, 0, 0.92, 0, 0.175, 0.145, 0.125)
-  part(body, color, taper, 0, 1.20, 0, 0.215, 0.49, 0.138)
-  part(body, color, round, 0, 1.398, 0, 0.237, 0.089, 0.132)
+  part(body, color, taper, 0, 1.20, 0, 0.215 * tronco, 0.49, 0.138 * tronco)
+  part(body, color, round, 0, 1.398, 0, 0.237 * tronco, 0.089, 0.132 * tronco)
   part(body, '#584238', taper, 0, 0.981, 0, 0.185, 0.046, 0.127)
   part(body, skin, taper, 0, 1.49, 0, 0.071, 0.12, 0.072)
   part(body, skin, round, 0, 1.625, 0.012, 0.115, 0.145, 0.112)
-  part(body, hair, round, 0, 1.682, -0.014, 0.12, 0.098, 0.118)
+  part(body, hair, round, 0, 1.682, -0.014, 0.12 * cabelo, 0.098 * cabelo, 0.118 * cabelo)
   part(body, skin, round, 0, 1.618, 0.115, 0.027, 0.035, 0.034)
   for (const side of [-1, 1]) part(body, hair, round, side * 0.046, 1.647, 0.112, 0.012, 0.012, 0.009)
   if (apron) part(body, apron, taper, 0, 1.00, 0.035, 0.194, 0.55, 0.13)
+  if (r) {
+    // acessórios leves opcionais: mesma geometria compartilhada, material da palette
+    const extra = pick(['#7a2f2f', '#2f4a7a', '#c9a227', '#3a5a40', '#6d597a'], '#3a5a40')
+    if (r() < 0.28) { // chapéu: aba + copa
+      part(body, extra, round, 0, 1.742, 0, 0.155, 0.012, 0.155)
+      part(body, extra, taper, 0, 1.79, 0, 0.098, 0.085, 0.098)
+    }
+    if (r() < 0.28) part(body, extra, round, 0, 1.22, -0.155 * tronco, 0.15, 0.19, 0.085) // mochila
+    if (r() < 0.22) part(body, extra, round, 0, 1.445, 0.015, 0.088, 0.032, 0.088) // lenço
+    if (r() < 0.22) part(body, extra, round, 0.19 * tronco, 0.95, 0.02, 0.065, 0.085, 0.045) // bolsa a tiracolo
+    if (r() < 0.3) part(body, hair, round, 0, 1.66, -0.1, 0.055, 0.055, 0.05) // coque
+  }
   const limbs = [-1, 1].map(side => {
     const hip = joint(body, side * 0.107, 0.90)
     const knee = joint(hip, 0, -0.405)
@@ -59,7 +72,7 @@ export function person(color: string, scale = 1, apron?: string, semente?: numbe
     part(knee, pants, taper, 0, -0.20, 0, 0.075, 0.408, 0.078)
     const ankle = joint(knee, 0, -0.403)
     const foot = part(ankle, boots, round, 0, -0.028, 0.05, 0.078, 0.064, 0.137)
-    const arm = joint(body, side * 0.209, 1.417)
+    const arm = joint(body, side * 0.209 * tronco, 1.417)
     arm.rotation.z = side * 0.075
     part(arm, color, taper, 0, -0.12, 0, 0.071, 0.27, 0.079)
     const elbow = joint(arm, 0, -0.26)
