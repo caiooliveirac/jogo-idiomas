@@ -221,6 +221,16 @@ describe("Xi'an e Cairo: exemplos com ids reais do currículo", () => {
     expect(acharItens('zh', zh, 'ni hao')).toContain('zh.can.cumprimentar')
     expect(acharItens('arz', curriculoDe('arz')!.itens, 'صباح الخير')).toContain('arz.can.cumprimentar')
   })
+  it('a venda na conversa cobra o mesmo que a cena (paomo 300) e o prompt não chama a moeda de Xi\'an de iene', async () => {
+    const { FICHAS } = await import('../../content/conversa/index.ts')
+    const { PAOMO } = await import('../../content/xian-paomo.ts')
+    const cena = PAOMO.A1.laoma_pago.choices.find(c => c.ok && !c.info)!
+    expect(FICHAS.xian.laoma.oferece![0]).toMatchObject({ item: 'paomo', preco: cena.cost })
+    const zh = sistemaEstavel(FICHAS.xian.laoma)
+    expect(zh).toContain('300 moedas do jogo')
+    expect(zh).not.toContain('ienes')
+    expect(sistemaEstavel(FICHAS_KYOTO.tanaka)).toContain('ienes') // Kyoto não muda
+  })
 })
 
 describe('demo real de 07/12: falsos positivos que apareceram', () => {

@@ -86,7 +86,7 @@ ${lista(f.curiosidades)}
 Rotina: manhã — ${f.rotina.manha}; tarde — ${f.rotina.tarde}; noite — ${f.rotina.noite}.
 Objetos à vista:
 ${f.objetos.map(o => `- ${o.orig} (${o.rom}): ${o.pt}. ${o.nota}`).join('\n')}
-${f.oferece?.length ? `Vende: ${f.oferece.map(o => `${o.item} (${o.pt}, ${o.preco} ienes)`).join('; ')}` : ''}`
+${f.oferece?.length ? `Vende: ${f.oferece.map(o => `${o.item} (${o.pt}, ${o.preco} ${f.lang === 'ja' ? 'ienes' : 'moedas do jogo'})`).join('; ')}` : ''}`
 }
 
 const ESTAGIO_PT: Record<string, string> = {
