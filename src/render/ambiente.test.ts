@@ -7,9 +7,11 @@ import * as THREE from 'three'
 import type { Sky } from 'three/examples/jsm/objects/Sky.js'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { kyotoMapa } from '../content/kyoto-mapa.ts'
+import { xianMapa } from '../content/xian-mapa.ts'
 import { luzDaHora, type Luz } from '../core/luz.ts'
 import type { AmbienteMapa } from '../core/map.ts'
-import { montarAmbiente, resolverAmbiente, texturaChao, urlChao } from './ambiente.ts'
+import { AMBIENTE_PADRAO, montarAmbiente, resolverAmbiente, texturaChao, urlChao } from './ambiente.ts'
 
 const reg = vi.hoisted(() => ({ texturas: [] as string[], ceusIBL: [] as unknown[], ao: [] as { configuration: Record<string, unknown> }[], blooms: [] as { strength: number }[] }))
 vi.mock('three', async importOriginal => {
@@ -87,18 +89,52 @@ function dimensoesJpeg(b: Uint8Array) {
   throw new Error('marcador SOF não encontrado')
 }
 
-// uma segunda cidade com ambiente próprio diferente (fictícia: os outros mapas não mudam neste lote)
-const outra: AmbienteMapa = {
-  ceu: { turbidity: 9, rayleigh: 1.1, mieCoefficient: 0.004, mieDirectionalG: 0.7, fundoDia: '#d0d8e4', fundoNoite: '#141c30', intensidadeAmbiente: 0.25 },
-  luz: { corSol: '#fff4e6', intensidadeSol: 0.9, ceuHemi: '#d6e2f0', chaoHemi: '#7a7a7a', corNevoa: '#d8dde4', densidadeNevoa: 1.2, exposicao: 0.95, corAO: '#303848', intensidadeAO: 2 },
-  chao: '/texturas/chao_outra.jpg',
-}
+// quatro cidades reais com ambiente próprio (Freiburg, Strasbourg, Kyoto e Xi'an) contra o padrão (cidade sem ambiente)
+const FR = freiburgMapa.ambiente!
+const STR = strasbourgMapa.ambiente!
+const KY = kyotoMapa.ambiente!
+const XI = xianMapa.ambiente!
 
 describe('ambiente por cidade (MapData.ambiente)', () => {
   it('Freiburg declara céu, luz e chão próprios', () => {
     const a = freiburgMapa.ambiente!
     expect(a.ceu).toBeTruthy(); expect(a.luz).toBeTruthy(); expect(a.chao).toBe('chao_freiburg.jpg')
-    expect(strasbourgMapa.ambiente).toBeUndefined()
+  })
+
+  it('Strasbourg declara céu, luz e chão próprios, distintos dos de Freiburg', () => {
+    const a = strasbourgMapa.ambiente!
+    expect(a.ceu).toBeTruthy(); expect(a.luz).toBeTruthy(); expect(a.chao).toBe('chao_strasbourg.jpg')
+    expect(a.ceu).not.toEqual(FR.ceu); expect(a.luz).not.toEqual(FR.luz); expect(a.chao).not.toBe(FR.chao)
+    expect(a.ceu!.fundoNoite).not.toBe(FR.ceu!.fundoNoite)
+    expect(a.ceu!.fundoNoite).not.toBe('#1d2c4e') // nem a noite padrão
+  })
+
+  it('Kyoto declara céu, luz e chão próprios, distintos de Freiburg e Strasbourg', () => {
+    expect(KY.ceu).toBeTruthy(); expect(KY.luz).toBeTruthy(); expect(KY.chao).toBe('chao_kyoto.jpg')
+    for (const o of [FR, STR]) {
+      expect(KY.ceu).not.toEqual(o.ceu); expect(KY.luz).not.toEqual(o.luz); expect(KY.chao).not.toBe(o.chao)
+      expect(KY.ceu!.fundoNoite).not.toBe(o.ceu!.fundoNoite)
+      expect(KY.luz!.azimute ?? 0).not.toBe(o.luz!.azimute ?? 0)
+      expect(KY.luz!.corAO).not.toBe(o.luz!.corAO); expect(KY.luz!.intensidadeAO).not.toBe(o.luz!.intensidadeAO)
+    }
+    expect(KY.ceu!.fundoNoite).not.toBe('#1d2c4e') // nem a noite padrão
+    expect(KY.luz!.elevacao).toBeGreaterThan(0) // ~35°N: sol mais alto que nas cidades do Reno
+  })
+
+  it("Xi'an declara céu, luz e chão próprios, distintos de Freiburg, Strasbourg, Kyoto e do padrão", () => {
+    expect(XI.ceu).toBeTruthy(); expect(XI.luz).toBeTruthy(); expect(XI.chao).toBe('chao_xian.jpg')
+    for (const o of [FR, STR, KY]) {
+      expect(XI.ceu).not.toEqual(o.ceu); expect(XI.luz).not.toEqual(o.luz); expect(XI.chao).not.toBe(o.chao)
+      for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG', 'fundoDia', 'fundoNoite', 'intensidadeAmbiente'] as const) expect(XI.ceu![k], k).not.toBe(o.ceu![k])
+      expect(XI.luz!.elevacao ?? 0).not.toBe(o.luz!.elevacao ?? 0)
+      expect(XI.luz!.azimute ?? 0).not.toBe(o.luz!.azimute ?? 0)
+      expect(XI.luz!.corAO).not.toBe(o.luz!.corAO); expect(XI.luz!.intensidadeAO).not.toBe(o.luz!.intensidadeAO)
+    }
+    const p = AMBIENTE_PADRAO
+    for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG', 'fundoDia', 'fundoNoite', 'intensidadeAmbiente'] as const) expect(XI.ceu![k], `${k} padrão`).not.toBe(p.ceu[k])
+    expect(XI.luz!.corAO).not.toBe(p.ao.cor); expect(XI.luz!.intensidadeAO).not.toBe(p.ao.intensidade)
+    expect(XI.chao).not.toBe(p.chao)
+    expect(XI.luz!.elevacao).toBeGreaterThan(0) // ~34°N: sol mais alto que nas cidades do Reno
   })
 
   it('sem ambiente, monta exatamente o padrão de sempre', () => {
@@ -115,22 +151,57 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(p.chao).toMatch(/texturas\/chao_paralelepipedo\.jpg$/)
   })
 
-  it('duas cidades montam céu, IBL, sol, hemisfério, névoa, fundo, exposição, AO e chão diferentes', () => {
-    const padrao = montar(undefined), fr = montar(freiburgMapa.ambiente), ou = montar(outra)
+  it('Freiburg e Strasbourg (duas cidades reais) montam céu, IBL, sol, hemisfério, névoa, fundo, exposição, AO e chão diferentes', () => {
+    const padrao = montar(undefined), fr = montar(freiburgMapa.ambiente), ou = montar(STR)
     for (const [a, b] of [[fr, padrao], [fr, ou], [ou, padrao]]) {
       for (const k of ['ceu', 'ibl', 'sol', 'hemi', 'nevoa', 'fundo', 'exposicao', 'ambiente', 'ao', 'chao'] as const) expect(a[k], k).not.toEqual(b[k])
     }
     expect(fr.ibl).toEqual(fr.ceu) // o reflexo usa o mesmo céu da cidade
     expect(fr.chao).toMatch(/texturas\/chao_freiburg\.jpg$/)
-    expect(ou.chao).toMatch(/texturas\/chao_outra\.jpg$/)
+    expect(ou.ibl).toEqual(ou.ceu)
+    expect(ou.chao).toMatch(/texturas\/chao_strasbourg\.jpg$/)
     expect(ou.chao).not.toMatch(/texturas\/\/|texturas\/texturas/)
+  })
+
+  it('Kyoto monta céu, IBL, sol, hemisfério, névoa, fundo, exposição, ambiente, AO e chão diferentes de Freiburg, Strasbourg e do padrão', () => {
+    const ky = montar(KY)
+    for (const outro of [montar(undefined), montar(FR), montar(STR)]) {
+      for (const k of ['ceu', 'ibl', 'sol', 'hemi', 'nevoa', 'fundo', 'exposicao', 'ambiente', 'ao', 'chao'] as const) expect(ky[k], k).not.toEqual(outro[k])
+    }
+    expect(ky.ibl).toEqual(ky.ceu)
+    expect(ky.chao).toMatch(/texturas\/chao_kyoto\.jpg$/)
+  })
+
+  it("Xi'an monta céu, IBL, sol, hemisfério, névoa, fundo, exposição, ambiente, AO e chão diferentes de Freiburg, Strasbourg, Kyoto e do padrão", () => {
+    const xi = montar(XI)
+    for (const outro of [montar(undefined), montar(FR), montar(STR), montar(KY)]) {
+      for (const k of ['ceu', 'ibl', 'sol', 'hemi', 'nevoa', 'fundo', 'exposicao', 'ambiente', 'ao', 'chao'] as const) expect(xi[k], k).not.toEqual(outro[k])
+    }
+    expect(xi.ibl).toEqual(xi.ceu)
+    expect(xi.fundo).toBe(XI.ceu!.fundoDia!.slice(1))
+    expect(xi.chao).toMatch(/texturas\/chao_xian\.jpg$/)
+  })
+
+  it("Xi'an: às 10h e 15h o relógio mantém o perfil próprio; às 23h e 0h, noite comum com fundo noturno próprio", () => {
+    for (const hora of [10, 15]) {
+      const xi = montar(XI, hora)
+      for (const b of [montar(undefined, hora), montar(FR, hora), montar(STR, hora), montar(KY, hora)]) {
+        for (const k of ['ceu', 'ibl', 'sol', 'hemi', 'nevoa', 'fundo', 'exposicao', 'ambiente', 'ao', 'chao'] as const) expect(xi[k], `${k} às ${hora}h`).not.toEqual(b[k])
+      }
+    }
+    for (const hora of [23, 0]) {
+      const xi = montar(XI, hora), pad = montar(undefined, hora)
+      for (const k of ['sol', 'hemi', 'exposicao', 'nevoa'] as const) expect(xi[k], `Xi'an ${k} às ${hora}h`).toEqual(pad[k])
+      expect(xi.fundo).toBe(XI.ceu!.fundoNoite!.slice(1))
+      for (const f of [pad.fundo, montar(FR, hora).fundo, montar(STR, hora).fundo, montar(KY, hora).fundo]) expect(xi.fundo).not.toBe(f)
+    }
   })
 
   it('o relógio (tempo) não apaga o perfil da cidade, de dia; a noite segue o ciclo comum', () => {
     for (const hora of [10, 15]) {
-      const padrao = montar(undefined, hora), fr = montar(freiburgMapa.ambiente, hora), ou = montar(outra, hora)
-      for (const [a, b] of [[fr, padrao], [fr, ou]]) {
-        for (const k of ['ceu', 'ibl', 'sol', 'hemi', 'nevoa', 'fundo', 'exposicao', 'ambiente'] as const) expect(a[k], `${k} às ${hora}h`).not.toEqual(b[k])
+      const padrao = montar(undefined, hora), fr = montar(freiburgMapa.ambiente, hora), ou = montar(STR, hora), ky = montar(KY, hora)
+      for (const [a, b] of [[fr, padrao], [fr, ou], [ou, padrao], [ky, padrao], [ky, fr], [ky, ou]]) {
+        for (const k of ['ceu', 'ibl', 'sol', 'hemi', 'nevoa', 'fundo', 'exposicao', 'ambiente', 'ao', 'chao'] as const) expect(a[k], `${k} às ${hora}h`).not.toEqual(b[k])
       }
     }
     const padrao = montar(undefined, 23), fr = montar(freiburgMapa.ambiente, 23)
@@ -139,10 +210,20 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(fr.exposicao).toEqual(padrao.exposicao)
     expect(fr.nevoa).toEqual(padrao.nevoa)
     expect(fr.fundo).toBe('1a2848'); expect(padrao.fundo).toBe('1d2c4e')
+    const st = montar(STR, 23)
+    for (const k of ['sol', 'hemi', 'exposicao', 'nevoa'] as const) expect(st[k], `${k} às 23h`).toEqual(padrao[k])
+    expect(st.fundo).toBe(STR.ceu!.fundoNoite!.slice(1)) // noite comum, mas com o fundo noturno próprio
+    expect(st.fundo).not.toBe(fr.fundo); expect(st.fundo).not.toBe(padrao.fundo)
+    for (const hora of [23, 0]) {
+      const ky = montar(KY, hora), pad = montar(undefined, hora)
+      for (const k of ['sol', 'hemi', 'exposicao', 'nevoa'] as const) expect(ky[k], `Kyoto ${k} às ${hora}h`).toEqual(pad[k])
+      expect(ky.fundo).toBe(KY.ceu!.fundoNoite!.slice(1)) // só o fundo noturno (aizome) é próprio
+      for (const f of [fr.fundo, st.fundo, pad.fundo]) expect(ky.fundo).not.toBe(f)
+    }
   })
 
   it('a montagem inicial é exatamente a luz das 15h, com e sem perfil (nada duplicado fora de luzDaHora)', () => {
-    for (const amb of [undefined, freiburgMapa.ambiente, outra]) {
+    for (const amb of [undefined, freiburgMapa.ambiente, STR, KY, XI]) {
       const m = montar(amb), l = luzDaHora(15, amb?.luz)
       expect(m.sol).toEqual([new THREE.Color(l.corSol).getHexString(), l.intensidadeSol.toFixed(3)])
       expect(m.hemi).toEqual([new THREE.Color(l.ceuHemi).getHexString(), new THREE.Color(l.chaoHemi).getHexString(), l.intensidadeHemi.toFixed(3)])
@@ -152,8 +233,8 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
   })
 
   it('o reflexo (IBL) é refeito pelo relógio e não diverge do céu visível da cidade', () => {
-    const fr = montar(freiburgMapa.ambiente, 15), ou = montar(outra, 10), pad = montar(undefined, 15)
-    for (const m of [fr, ou, pad]) {
+    const fr = montar(freiburgMapa.ambiente, 15), ou = montar(STR, 10), pad = montar(undefined, 15), ky = montar(KY, 10)
+    for (const m of [fr, ou, pad, ky, montar(XI, 10), montar(XI, 15)]) {
       expect(m.remakesIBL).toBeGreaterThanOrEqual(2) // montagem + pelo menos uma refeita pelo tempo() (sol andou > 2°)
       expect(m.ibl).toEqual(m.ceu) // os uniforms da cidade sobrevivem ao relógio
       // o PMREM só é refeito quando o sol anda > 2°: a direção do IBL nunca fica mais de 2° atrás do Sky visível
@@ -163,6 +244,18 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
 
   it('lampiões e brilho noturnos iguais em toda cidade; de dia, apagados', () => {
     const mFr = new THREE.MeshStandardMaterial(), mPad = new THREE.MeshStandardMaterial(), mDia = new THREE.MeshStandardMaterial()
+    const mSt = new THREE.MeshStandardMaterial()
+    const st = montar(STR, 23, amb => amb.registrarLampiao(mSt))
+    expect(mSt.emissiveIntensity).toBeCloseTo(4.0, 5)
+    expect(st.bloom.strength).toBeCloseTo(0.67, 5)
+    const mKy = new THREE.MeshStandardMaterial(), mKyDia = new THREE.MeshStandardMaterial()
+    const ky = montar(KY, 23, amb => amb.registrarLampiao(mKy)), kyDia = montar(KY, 15, amb => amb.registrarLampiao(mKyDia))
+    expect(mKy.emissiveIntensity).toBeCloseTo(4.0, 5); expect(ky.bloom.strength).toBeCloseTo(0.67, 5)
+    expect(mKyDia.emissiveIntensity).toBeCloseTo(0.6, 5); expect(kyDia.bloom.strength).toBeCloseTo(0.12, 5)
+    const mXi = new THREE.MeshStandardMaterial(), mXiDia = new THREE.MeshStandardMaterial()
+    const xi = montar(XI, 23, amb => amb.registrarLampiao(mXi)), xiDia = montar(XI, 15, amb => amb.registrarLampiao(mXiDia))
+    expect(mXi.emissiveIntensity).toBeCloseTo(4.0, 5); expect(xi.bloom.strength).toBeCloseTo(0.67, 5) // lanternas acesas
+    expect(mXiDia.emissiveIntensity).toBeCloseTo(0.6, 5); expect(xiDia.bloom.strength).toBeCloseTo(0.12, 5)
     const fr = montar(freiburgMapa.ambiente, 23, amb => amb.registrarLampiao(mFr))
     const pad = montar(undefined, 23, amb => amb.registrarLampiao(mPad))
     const dia = montar(freiburgMapa.ambiente, 15, amb => amb.registrarLampiao(mDia))
@@ -181,6 +274,18 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(dia.at(-1)).toEqual(luzDaHora(15, freiburgMapa.ambiente!.luz))
     expect(noite.at(-1)).toEqual(luzDaHora(23))
     expect(noite.at(-1)!.noite).toBe(1) // estrelas e silhuetas do horizonte dependem só disto
+    const kyDia: Luz[] = [], kyNoite: Luz[] = []
+    montar(KY, 15, amb => amb.aoMudarLuz(l => kyDia.push(l)))
+    montar(KY, 23, amb => amb.aoMudarLuz(l => kyNoite.push(l)))
+    expect(kyDia.at(-1)).toEqual(luzDaHora(15, KY.luz))
+    expect(kyDia.at(-1)).not.toEqual(dia.at(-1))
+    expect(kyNoite.at(-1)).toEqual(luzDaHora(23))
+    const xiDia: Luz[] = [], xiNoite: Luz[] = []
+    montar(XI, 15, amb => amb.aoMudarLuz(l => xiDia.push(l)))
+    montar(XI, 23, amb => amb.aoMudarLuz(l => xiNoite.push(l)))
+    expect(xiDia.at(-1)).toEqual(luzDaHora(15, XI.luz))
+    expect(xiDia.at(-1)).not.toEqual(dia.at(-1)); expect(xiDia.at(-1)).not.toEqual(kyDia.at(-1))
+    expect(xiNoite.at(-1)).toEqual(luzDaHora(23))
   })
 
   it('texturaChao preserva SRGB, RepeatWrapping, anisotropy e repeat; sem chao, o fallback intacto', () => {
@@ -207,8 +312,8 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(urlChao('')).toMatch(/chao_paralelepipedo\.jpg$/) // nome vazio também cai no fallback
   })
 
-  it('o chão de Freiburg existe, é JPEG e está em CREDITOS.md com CC0 e sha256 real', () => {
-    const nome = freiburgMapa.ambiente!.chao!
+  it.each([['Freiburg', freiburgMapa], ['Strasbourg', strasbourgMapa], ['Kyoto', kyotoMapa], ["Xi'an", xianMapa]])('o chão de %s existe, é JPEG e está em CREDITOS.md com CC0 e sha256 real', (_cidade, mapa) => {
+    const nome = mapa.ambiente!.chao!
     const arq = new URL(`../../public/texturas/${nome}`, import.meta.url)
     expect(existsSync(arq)).toBe(true)
     expect(statSync(arq).size).toBeGreaterThan(10_000)
@@ -229,8 +334,27 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
     expect(existsSync(new URL('../../public/texturas/chao_paralelepipedo.jpg', import.meta.url))).toBe(true) // fallback intacto
   })
 
+  it('o chão de Strasbourg é outro arquivo, não uma cópia do de Freiburg nem do fallback', () => {
+    const sha = (n: string) => createHash('sha256').update(readFileSync(new URL(`../../public/texturas/${n}`, import.meta.url))).digest('hex')
+    const st = sha(strasbourgMapa.ambiente!.chao!)
+    expect(st).not.toBe(sha(freiburgMapa.ambiente!.chao!))
+    expect(st).not.toBe(sha('chao_paralelepipedo.jpg'))
+  })
+
+  it('o chão de Kyoto é outro arquivo, não uma cópia do de Freiburg, de Strasbourg nem do fallback', () => {
+    const sha = (n: string) => createHash('sha256').update(readFileSync(new URL(`../../public/texturas/${n}`, import.meta.url))).digest('hex')
+    const ky = sha(kyotoMapa.ambiente!.chao!)
+    for (const n of [freiburgMapa.ambiente!.chao!, strasbourgMapa.ambiente!.chao!, 'chao_paralelepipedo.jpg']) expect(ky, n).not.toBe(sha(n))
+  })
+
+  it("o chão de Xi'an é outro arquivo, não uma cópia do de Freiburg, Strasbourg, Kyoto nem do fallback", () => {
+    const sha = (n: string) => createHash('sha256').update(readFileSync(new URL(`../../public/texturas/${n}`, import.meta.url))).digest('hex')
+    const xi = sha(XI.chao!)
+    for (const n of [FR.chao!, STR.chao!, KY.chao!, 'chao_paralelepipedo.jpg']) expect(xi, n).not.toBe(sha(n))
+  })
+
   it('contrato do ambiente para toda cidade do mundo: cores hex, números finitos, peso 0–1 e chão CC0 com sha256', async () => {
-    // As próximas cidades (strasbourg/kyoto/xian) entram aqui automaticamente ao declarar ambiente:
+    // Toda cidade entra aqui automaticamente ao declarar ambiente:
     // cor fora de #rrggbb vira NaN silencioso em luz.ts (mix), e chão sem arquivo/procedência quebra a meta.
     const { world } = await import('../content/world.ts')
     const creditos = readFileSync(new URL('../../public/texturas/CREDITOS.md', import.meta.url), 'utf8')
@@ -257,6 +381,6 @@ describe('ambiente por cidade (MapData.ambiente)', () => {
         expect(linha).toMatch(/polyhaven\.com|ambientcg\.com/)
       }
     }
-    expect(comAmbiente).toBeGreaterThanOrEqual(1) // Freiburg hoje; o contrato vale para as próximas
+    expect(comAmbiente).toBeGreaterThanOrEqual(4) // Freiburg, Strasbourg, Kyoto e Xi'an hoje; o contrato vale para as próximas
   })
 })

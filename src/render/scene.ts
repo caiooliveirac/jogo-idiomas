@@ -25,6 +25,7 @@ import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import { correnteza, materialAgua, montarAmbiente, texturaChao } from './ambiente.ts'
 import { montarHorizonte } from './horizonte.ts'
+import { montarRuas } from './ruas.ts'
 import { machiya, telhadoJapones, templo, torii } from './japao.ts'
 import { arcoCairo, casaCairo, mesquita } from './egito.ts'
 import { aplicarDirecao } from './rtl.ts'
@@ -608,6 +609,8 @@ export function createView(
     paving.receiveShadow = true
     streetRoot.add(paving)
   }
+  // ruas nomeadas (MapData.ruas): calçamento e guias baixas; o nome só aparece no mapa grande
+  montarRuas(map, streetRoot)
   const buildings: THREE.Mesh[] = []
   // grupos desenhados por prédio, para o modelo pintado esconder o desenho simples quando chegar
   const desenhoPorNome = new Map<string, THREE.Group[]>()

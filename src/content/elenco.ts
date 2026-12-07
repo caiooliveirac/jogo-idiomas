@@ -666,6 +666,97 @@ export const elenco = {
       intervaloCumprimento: 60,
     },
   },
+  // Xi'an (#384): mais três corpos do acervo já rigados, distintos entre si e dos cinco moradores anteriores
+  hejie: {
+    // Hé Jiě, farmacêutica do 大皮院: atrás do balcão, pega caixas na prateleira, cobra, explica com calma
+    modelo: 'keller',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Walking_Woman'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [3, 5], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 4], peso: 2 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+      ],
+      conversa: ['ouvir', 'concordar', 'falar', 'ouvir'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 3.5,
+      intervaloCumprimento: 40,
+    },
+  },
+  liushifu: {
+    // Liú Shīfu, taxista no 站前街: espera passageiro, atende o telefone, mão na cintura, acena para quem sai da estação
+    modelo: 'player_m',
+    altura: 1.74,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      telefone: ['Phone_Call_Gesture'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 5], peso: 3 },
+        { gesto: 'cintura', dur: [3, 5], peso: 2 },
+        { gesto: 'telefone', dur: [3, 5], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 6], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 5,
+      intervaloCumprimento: 25,
+    },
+  },
+  aqiang: {
+    // Ā Qiáng, estudante do grupo de tambores da Torre: animado, comemora, fala com as mãos
+    modelo: 'fig_estudante',
+    jeito: 'agitado',
+    altura: 1.76,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_11'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      telefone: ['Phone_Call_Gesture'],
+      beber: ['Stand_and_Drink'],
+      andar: ['Quick_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      joinha: ['Half_Squat_with_Thumb_Up'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_Passionately', 'Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [2, 4], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'telefone', dur: [3, 5], peso: 1 },
+        { gesto: 'beber', dur: [3, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'joinha', 'falar', 'ouvir'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 5,
+      intervaloCumprimento: 20,
+    },
+  },
   // Cairo (07/12, missão #309): mesmos corpos do acervo e mesmos clipes já conferidos; sem modelo próprio até o Caio aprovar conceito.
   sayyid: {
     // ʿAmm Sayyid, dono da ahwa da Shari' al-Muizz: mãos na cintura, oferece chá, cobra devagar

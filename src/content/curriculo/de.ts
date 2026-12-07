@@ -228,9 +228,35 @@ const a2: Licao[] = [
   ] },
 ]
 
+/** Objetos à vista na conversa livre de Freiburg (src/content/conversa/freiburg.ts), amarrados ao currículo. */
+const lexFreiburg: [string, string[], string, number, string][] = [
+  ['Brezel', ['Brezel', 'Brezeln'], 'pretzel (Brezel)', 1, 'conversa livre · balcão da Frau Hug'],
+  ['Nusszopf', ['Nusszopf', 'Nusszöpfe'], 'trança doce de nozes', 2, 'conversa livre · balcão da Frau Hug'],
+  ['Tüte', ['Tüte', 'Tüten'], 'saquinho de papel', 3, 'conversa livre · balcão da Frau Hug'],
+  ['Kaffee', ['Kaffee'], 'café', 4, 'conversa livre · bicicleta de café do Nico'],
+  ['Fahrrad', ['Fahrrad', 'Fahrräder'], 'bicicleta', 5, 'conversa livre · bicicleta de café do Nico'],
+  ['Holz', ['Holz'], 'madeira', 6, 'conversa livre · oficina da Frau Sommer'],
+  ['Werkzeug', ['Werkzeug', 'Werkzeuge'], 'ferramenta', 7, 'conversa livre · oficina da Frau Sommer'],
+  ['Boot', ['Boot', 'Boote'], 'barco', 8, 'conversa livre · oficina da Frau Sommer'],
+  ['Uhr', ['Uhr', 'Uhren'], 'relógio', 9, 'conversa livre · oficina da Frau Sommer'],
+  // #420: objetos à vista de Frau Yilmaz, Martina Seidel e Dr. Lenz.
+  ['Apfel', ['Apfel', 'Äpfel'], 'maçã', 10, 'conversa livre · banca da Frau Yilmaz'],
+  ['Birne', ['Birne', 'Birnen'], 'pera', 11, 'conversa livre · banca da Frau Yilmaz'],
+  ['Traube', ['Traube', 'Trauben'], 'uva', 12, 'conversa livre · banca da Frau Yilmaz'],
+  ['Markt', ['Markt', 'Märkte'], 'feira, mercado', 13, 'conversa livre · banca da Frau Yilmaz'],
+  ['Stammtisch', ['Stammtisch', 'Stammtische'], 'mesa dos frequentadores', 14, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Saft', ['Saft', 'Säfte'], 'suco', 15, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Rätsel', ['Rätsel'], 'adivinha', 16, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Kamm', ['Kamm', 'Kämme'], 'pente', 17, 'conversa livre · Weinstube da Martina Seidel'],
+  ['Maß', ['Maß', 'Maße'], 'medida', 18, 'conversa livre · Stadtarchiv do Dr. Lenz'],
+  ['Archiv', ['Archiv', 'Archive'], 'arquivo', 19, 'conversa livre · Stadtarchiv do Dr. Lenz'],
+  ['Buch', ['Buch', 'Bücher'], 'livro', 20, 'conversa livre · Stadtarchiv do Dr. Lenz'],
+  ['Schild', ['Schild', 'Schilder'], 'placa', 21, 'conversa livre · Stadtarchiv do Dr. Lenz'],
+]
+
 export const curriculoDe: CurriculoIdioma = {
   lang: 'de',
-  versao: 'de-2026.12.2',
+  versao: 'de-2026.12.4',
   cidade: 'freiburg',
   fontes: [
     {
@@ -357,6 +383,7 @@ export const curriculoDe: CurriculoIdioma = {
       exames: [goethe('A2', 'Sprechen')],
       formas: ['reparieren', 'hat die Kette repariert', 'Werkzeug', 'Werkstatt', 'aus Holz', 'Ohne Nagel', 'sägen'],
     }),
+    ...lexFreiburg.map(([lema, formas, pt, n, secao]) => item('de', 'lex', lema, { titulo: pt, nivel: 'A1', ordem: 6000 + n, habilidades: ['vocabulario'], fontes: [{ fonte: 'jogo-freiburg', secao }], formas, pt })),
     // Habilidades fora do chat e referência direta às provas e listas oficiais do Goethe-Institut.
     item('de', 'hab', 'escuta-sem-legenda', {
       titulo: 'Entender conversas curtas, avisos e anúncios reais em alemão sem legenda',
