@@ -1,0 +1,17 @@
+
+> fatia
+> node scripts/fatia.mjs fangli
+
+# fangli · xian · A1 · nome: Fāng Lì
+npc fangli em (-45.5, 4) abre fangli_shouji · encerra com fangli:shouji · modelo player_f
+
+## fangli_shouji
+  fangli: 你好！我是方丽，我会修手机。
+  fangli: 老马说，你吃了他的泡馍！ [se laoma:pediu]
+  fangli: 苏静说，她给你送了快递！ [se sujing:kuaidi]
+  fangli: 你的手机怎么了？
+  > 我的手机好了。  (erro)
+  > 我的手机坏了，能修吗？  (ok · efeito fechar · grava fangli:shouji)
+  > 西安的区号是多少？  (ok · info)
+
+flags: fangli:shouji (grava 1, lembra 1) · laoma:pediu (grava 1, lembra 1) · sujing:kuaidi (grava 1, lembra 1)

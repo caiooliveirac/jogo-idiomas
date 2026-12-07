@@ -186,6 +186,11 @@ describe("Xi'an: de 8 para 10 moradores com corpo do elenco (#437)", () => {
       喂: 'wéi', 老白: 'lǎo bái', 在吗: 'zài ma', 不在: 'bú zài', 请他给我打电话: 'qǐng tā gěi wǒ dǎ diànhuà', 送快递: 'sòng kuàidì',
       小云: 'xiǎo yún', 巴西人: 'bāxī rén', 住在: 'zhù zài', 哪儿: 'nǎr', 鼓楼附近: 'gǔlóu fùjìn', 附近: 'fùjìn', 找找: 'zhǎozhao',
       找到了: 'zhǎo dào le', 这里: 'zhèlǐ', 为什么: 'wèi shénme', 北院门: 'běiyuànmén', 以前: 'yǐqián', 大官: 'dà guān', 这是: 'zhè shì',
+      // (#443) reforço: termos-alvo que faltavam, 她/你/我 + possessivos, sandhi de 一 (yíxià) e neutros (吧/的/了),
+      // 北院 sem 门 (a resposta da curiosidade), o número 零二九 inteiro e o 对 da confirmação.
+      我会: 'wǒ huì', 吃了: 'chī le', 他的: 'tā de', 你的: 'nǐ de', 我的: 'wǒ de', 她给你: 'tā gěi nǐ', 送了: 'sòng le',
+      你是说: 'nǐ shì shuō', 坏了吧: 'huài le ba', 住吧: 'zhù ba', 是零二九: 'shì líng èr jiǔ', 打电话: 'dǎ diànhuà',
+      一下: 'yíxià', 对: 'duì', 叫北院: 'jiào běiyuàn', 北院: 'běiyuàn', 鼓楼: 'gǔlóu', 我住在: 'wǒ zhù zài', 为什么叫: 'wèi shénme jiào',
     }
     let conferidas = 0
     for (const m of NOVOS) {
@@ -196,7 +201,7 @@ describe("Xi'an: de 8 para 10 moradores com corpo do elenco (#437)", () => {
       }
       for (const n of ['A2', 'B1'] as const) for (const [de, pt] of pares(m.cenas[n])) expect(pt, de).not.toContain('«')
     }
-    expect(conferidas).toBeGreaterThan(40)
+    expect(conferidas).toBeGreaterThanOrEqual(105)
   })
 
   it("metas: Xi'an passa a ter exatamente 10 moradores com corpo do elenco", () => {

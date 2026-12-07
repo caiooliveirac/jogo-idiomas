@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs xian --eixo npcs --minimo 10
+
+Xi'an · Beiyuanmen · moradores com corpo do elenco: 10 / 10 ✓ bateu, pare aqui
