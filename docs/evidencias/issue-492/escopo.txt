@@ -1,0 +1,9 @@
+# Escopo: diff contra a base anterior à #476 (b712b01), incluindo a revisão #492
+## arquivos protegidos (vazio = intocados)
+## linhas removidas em conversa/kyoto.ts (só o registro FICHAS_KYOTO)
+-export const FICHAS_KYOTO: Record<string, Ficha> = { haruto: HARUTO, tanaka: TANAKA, mei: MEI }
+## HARUTO/TANAKA/MEI e as 10 unidades originais byte-idênticos
+HARUTO idêntico
+TANAKA idêntico
+MEI idêntico
+10 unidades originais idênticas (prefixo)

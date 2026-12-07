@@ -1,0 +1,25 @@
+$ npm run curriculo
+de de-2026.12.4: 157 itens
+ja ja-2026.12.4: 365 itens (irodori-a1: 181, irodori-a2-1: 148, jlpt-n5: 2, jlpt-2026-2: 2, jogo-kyoto: 34)
+zh zh-2026.12.3: 76 itens
+arz arz-2026.12.1: 39 itens
+ar ar-2026.12.1: 30 itens
+fr fr-2026.12.1: 62 itens
+matriz: docs/curriculo/matriz.md (exit 0)
+
+$ npx vitest run src/core/conversa src/core/curriculo.test.ts src/core/kyoto-licoes-13-14.test.ts server
+Test Files  8 passed (8)
+Tests       252 passed (252)
+exit 0
+
+$ npm run check && npm run build
+- tsc -p . : exit 0
+- vitest run : Test Files 135 passed (135), Tests 1906 passed (1906)
+- node scripts/peso.mjs : OK (peso fixo por sessão: 7253 B ≈ 2072 tokens)
+- node scripts/curriculo.mjs --checar : matriz do currículo em dia
+- node scripts/validar-entrega.mjs : VALIDAÇÃO DE ENTREGA: PASS (5 cidades, 0 referências a APIs pagas em src/)
+- node scripts/escala.mjs : todas as métricas OK
+- vite build (cliente) : ✓ built in 782ms (217 módulos)
+- dist/escala.json + dist/metas.json : gerados
+- vite build -c server/vite.config.ts (servidor) : ✓ built in 177ms (371 módulos)
+exit 0

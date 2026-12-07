@@ -96,7 +96,9 @@ export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto:
     if (it.obsoleto || !(it.formas?.length || it.romanizacao?.length)) continue
     if (it.tipo === 'esc' && !nativo) continue
     const { nativas, rom } = formasDe(lang, it)
-    const curta = it.tipo === 'lex' && it.formas?.length === 1 && it.formas[0].length === 1 && texto.includes(it.formas[0])
+    // Palavra de um caractere (木, 魚) casa no texto cru. #492: vale também quando o item tem outras formas
+    // (さかな/魚, つくえ/机) — antes só o item de forma única casava, e o kanji da fala da Fumiko (魚) não gerava evidência.
+    const curta = it.tipo === 'lex' && (it.formas ?? []).some(f => [...f].length === 1 && texto.includes(f))
     const casou = curta || nativas.some(ps => ps.every(p => contemParte(t, p))) || rom.some(ps => ps.every(casaLatim))
     if (casou) achados.push(it.id)
   }
