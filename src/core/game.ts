@@ -1354,7 +1354,8 @@ export function resolveHighlightPosition(g: Game, highlight: GuideHighlight, ext
           return it ? { ...it.portal.at } : fallback()
         }
         case 'station': {
-          const st = g.map.stations?.find(x => x.id === id || normPlace(x.label) === normPlace(id))
+          // 'station' é a estação genérica do FAQ global: a da cidade atual (toda cidade tem uma).
+          const st = id === 'station' ? g.map.stations?.[0] : g.map.stations?.find(x => x.id === id || normPlace(x.label) === normPlace(id))
           return st ? { ...st.at } : fallback()
         }
         case 'lostItem': {

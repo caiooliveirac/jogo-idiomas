@@ -35,25 +35,27 @@ describe('integridade da base canônica (src/content/data/conhecimento.json)', (
     for (const intent of base.intents) {
       expect(ids.has(intent.intentId)).toBe(false)
       ids.add(intent.intentId)
+
       if (intent.scope === 'interface') {
-        // Ajuda da interface: vale em qualquer cidade e nenhum morador a responde.
+        // FAQ global: sem cidade do mundo, sem donos, sem referral; com destaque real.
         expect(intent.city).toBe('global')
-        expect(intent.owners).toEqual([])
         expect(intent.topic).toBe('interface')
-        continue
-      }
-      expect(base.cities[intent.city]).toBeDefined()
-      expect(intent.owners.length).toBeGreaterThan(0)
-
-      for (const owner of intent.owners) {
-        expect(base.npcs[owner]).toBeDefined()
-        expect(base.npcs[owner].city).toBe(intent.city)
-        expect(base.npcs[owner].knownIntents).toContain(intent.intentId)
-      }
-
-      if (intent.referral?.npcId) {
-        expect(base.npcs[intent.referral.npcId]).toBeDefined()
-        expect(intent.owners).toContain(intent.referral.npcId)
+        expect(intent.owners).toEqual([])
+        expect(intent.referral).toBeUndefined()
+        expect(intent.highlight).toBeDefined()
+      } else {
+        expect(base.cities[intent.city]).toBeDefined()
+        expect(intent.owners.length).toBeGreaterThan(0)
+        for (const owner of intent.owners) {
+          expect(base.npcs[owner]).toBeDefined()
+          expect(base.npcs[owner].city).toBe(intent.city)
+          expect(base.npcs[owner].knownIntents).toContain(intent.intentId)
+        }
+        expect(intent.referral).toBeDefined()
+        if (intent.referral!.npcId) {
+          expect(base.npcs[intent.referral!.npcId]).toBeDefined()
+          expect(intent.owners).toContain(intent.referral!.npcId)
+        }
       }
 
       for (const lv of LEVELS) {
@@ -63,6 +65,9 @@ describe('integridade da base canônica (src/content/data/conhecimento.json)', (
     }
 
     for (const npc of Object.values(base.npcs)) {
+      expect(npc.profession?.trim().length ?? 0).toBeGreaterThan(0)
+      const limits = Array.isArray(npc.limits) ? npc.limits : npc.limits ? [npc.limits] : []
+      expect(limits.length).toBeGreaterThan(0)
       for (const intentId of npc.knownIntents) {
         const intent = base.intents.find(i => i.intentId === intentId)
         expect(intent).toBeDefined()
@@ -78,11 +83,13 @@ describe('integridade da base canônica (src/content/data/conhecimento.json)', (
   it('toda pergunta sugerida casa deterministicamente com a própria intenção canônica', () => {
     for (const intent of base.intents) {
       const flags = intent.ifFlag && !intent.ifFlag.startsWith('!') ? [intent.ifFlag] : []
-      const byTarget = askGuide(base, intent.city, intent.suggestedQuestion.target, 'A2', flags)
+      // Intenções de interface valem em qualquer cidade; usa-se Freiburg como cidade anfitriã.
+      const city = intent.scope === 'interface' ? 'freiburg' : intent.city
+      const byTarget = askGuide(base, city, intent.suggestedQuestion.target, 'A2', flags)
       expect(byTarget.matched).toBe(true)
       expect(byTarget.intentId).toBe(intent.intentId)
 
-      const byPt = askGuide(base, intent.city, intent.suggestedQuestion.pt, 'A2', flags)
+      const byPt = askGuide(base, city, intent.suggestedQuestion.pt, 'A2', flags)
       expect(byPt.matched).toBe(true)
       expect(byPt.intentId).toBe(intent.intentId)
     }

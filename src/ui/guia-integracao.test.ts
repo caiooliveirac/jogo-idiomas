@@ -197,8 +197,8 @@ describe('Guia: cartão, idioma, RTL, Ajuda/Interface e destaques', () => {
     for (const [raw, label] of tipos) {
       const h = normalizeHighlight(raw)!
       expect(highlightButtonLabel(h)).toBe(label)
-      const ans = askGuide(FIXTURE, 'cairo', 'cafe', 'A1') as ReturnType<typeof askGuide> & { highlight?: unknown }
-      ans.highlight = raw
+      const ans = askGuide(FIXTURE, 'cairo', 'cafe', 'A1')
+      ;(ans as { highlight?: unknown }).highlight = raw
       const html = renderGuidePanelHtml(view(ans))
       expect(html).toContain(label)
       expect(html).toContain(`data-guia-highlight="${h.kind}"`)

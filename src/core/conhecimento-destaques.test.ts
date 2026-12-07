@@ -76,6 +76,12 @@ const INTERFACE: KnowledgeIntent[] = [
 function fixtureBase(): KnowledgeBase {
   const base = structuredClone(parseKnowledgeBase(rawBase)) as KnowledgeBase
   base.schemaVersion = '2026-12-07'
+  // A t2 (#617) povoou a base real com as 5 cidades e o FAQ. Este teste de motor usa dados controlados
+  // próprios para as 3 cidades sem espaço/latim e para a interface: remove os reais antes de injetar a fixture.
+  const fixtureCities = new Set(['kyoto', 'xian', 'cairo'])
+  for (const id of fixtureCities) delete base.cities[id]
+  base.npcs = Object.fromEntries(Object.entries(base.npcs).filter(([, n]) => !fixtureCities.has(n.city)))
+  base.intents = base.intents.filter(i => !fixtureCities.has(i.city) && i.scope !== 'interface')
   base.cities.kyoto = cityMeta('kyoto', '京都', 'ja', 'すみません、わかりません。', 'それは知りません。町のことを聞いてください。')
   base.cities.xian = cityMeta('xian', '西安', 'zh', '对不起，我不明白。')
   base.cities.cairo = cityMeta('cairo', 'القاهرة', 'arz', 'معلش، مش فاهم.')
@@ -239,8 +245,11 @@ describe('fronteira Guia × morador (#615)', () => {
   it('pergunta do mundo com palavra parecida continua no mundo (empate fica com o mundo)', () => {
     const klara = base.intents.find(i => i.intentId.startsWith('freiburg:') && i.aliases.pt.some(a => a.includes('mapa')))
     if (klara) expect(askGuide(base, 'freiburg', klara.suggestedQuestion.pt, 'A1').intentId).toBe(klara.intentId)
-    const preco = askGuide(base, 'freiburg', 'Was kostet eine Brezel?', 'A1')
+    // Sem destaque declarado, o motor deriva um destaque de mapa do encaminhamento (a t2 declarou quest em padaria-precos).
+    const semDestaque = base.intents.find(i => i.city === 'freiburg' && i.scope !== 'interface' && !i.highlight && i.referral)!
+    const preco = askGuide(base, 'freiburg', semDestaque.suggestedQuestion.target, 'A1')
     expect(preco.scope).toBe('world')
+    expect(preco.intentId).toBe(semDestaque.intentId)
     expect(preco.highlight).toMatchObject({ kind: 'mapa', place: preco.referral?.place })
   })
 
@@ -389,7 +398,8 @@ describe('validador: interface e destaques contra o mundo real (#615)', () => {
   const issues = (b: KnowledgeBase) => validateStoryletWorld(world, QUESTS, rpg, [], b, undefined, undefined, { orders: ORDERS, discoveries: DISCOVERIES })
   const baseline = new Set(issues(real).map(e => `${e.scope}|${e.code}|${e.message}`))
   const novos = (b: KnowledgeBase) => issues(b).filter(e => !baseline.has(`${e.scope}|${e.code}|${e.message}`))
-  const com = (...intents: KnowledgeIntent[]) => { const b = structuredClone(real) as KnowledgeBase; b.intents.push(...intents); return b }
+  // A base real já tem o FAQ da t2; a fixture injeta o seu próprio, então remove o real para não duplicar intentId.
+  const com = (...intents: KnowledgeIntent[]) => { const b = structuredClone(real) as KnowledgeBase; b.intents = b.intents.filter(i => i.scope !== 'interface'); b.intents.push(...intents); return b }
   const hug = real.intents.find(i => i.intentId === 'freiburg:padaria-precos')!
   const variant = (id: string, highlight: GuideHighlight): KnowledgeIntent => ({ ...structuredClone(hug), intentId: id, fact: { ...hug.fact, id: `fact:${id}` }, owners: [], referral: { place: 'Bäckerei Hug' }, unlocksClue: undefined, highlight })
 

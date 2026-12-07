@@ -30,7 +30,7 @@ export type KnowledgeScope = 'world' | 'interface'
 export const INTERFACE_CITY = 'global'
 
 export type GuideHighlightObjectKind = 'spot' | 'interior' | 'station' | 'order' | 'discovery' | 'lostItem'
-export type GuideHighlightPanel = 'mapa' | 'missoes' | 'caderno' | 'atalhos' | 'diario'
+export type GuideHighlightPanel = 'mapa' | 'missoes' | 'caderno' | 'atalhos' | 'diario' | 'menu' | 'guia'
 
 /** Destaque estruturado que o Guia pede ao núcleo (mapa, quest, objeto do mundo ou elemento da HUD). */
 export type GuideHighlight =
@@ -41,7 +41,7 @@ export type GuideHighlight =
 
 export const GUIDE_HIGHLIGHT_KINDS = ['mapa', 'quest', 'objeto', 'ui'] as const
 export const GUIDE_HIGHLIGHT_OBJECT_KINDS: readonly GuideHighlightObjectKind[] = ['spot', 'interior', 'station', 'order', 'discovery', 'lostItem']
-export const GUIDE_HIGHLIGHT_PANELS: readonly GuideHighlightPanel[] = ['mapa', 'missoes', 'caderno', 'atalhos', 'diario']
+export const GUIDE_HIGHLIGHT_PANELS: readonly GuideHighlightPanel[] = ['mapa', 'missoes', 'caderno', 'atalhos', 'diario', 'menu', 'guia']
 
 export interface KnowledgeReferral {
   npcId?: string
@@ -104,8 +104,8 @@ export interface NpcKnowledgeProfile {
   dontKnowLine: LeveledText
   /** Profissão no universo (padeira, barqueiro…). */
   profession?: string
-  /** O que este morador não sabe ou não diz (limites próprios, dentro do universo). */
-  limits?: string
+  /** O que este morador não sabe ou não diz (limites próprios, dentro do universo): texto ou lista de recortes. */
+  limits?: string | string[]
 }
 
 export interface CityKnowledgeMeta {
@@ -167,7 +167,7 @@ export interface NpcAnswer {
   npcName: string
   npcTone: string
   npcProfession?: string
-  npcLimits?: string
+  npcLimits?: string | string[]
   query: string
   matched: boolean
   known: boolean

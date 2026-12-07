@@ -312,6 +312,7 @@ function pontoDoDestaque(g: Game, h: GuideHighlight) {
     npcs: g.city.npcs,
     labels: g.map.labels,
     stations: g.map.stations,
+    spots: g.city.spots,
     onde: id => vivos.find(m => m.id === id)?.pos,
   })
 }
@@ -334,7 +335,8 @@ function pulsarControle(h: GuideHighlight) {
     else if (h.panel === 'atalhos') painel.abrirAtalhos()
     else if (h.panel === 'missoes') showForecast()
     else if (h.panel === 'diario') guideCtrl.open('diario')
-    else if (h.panel === 'menu') painel.abrirMenu()
+    else if (h.panel === 'menu' || h.panel === 'caderno') painel.abrirMenu()
+    else if (h.panel === 'guia') guideCtrl.open()
   }
   // depois de abrir o painel, o controle pode ter aparecido
   const alvo = h.selector ? document.querySelector<HTMLElement>(h.selector) : null

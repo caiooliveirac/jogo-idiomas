@@ -8,7 +8,7 @@ import type { Level, Vec } from '../core/types.ts'
 export type GuideHighlightKind = 'mapa' | 'quest' | 'objeto' | 'ui'
 
 /** Painel que o destaque de interface pode abrir junto com o pulso. */
-export type GuideHighlightPanel = 'mapa' | 'atalhos' | 'missoes' | 'menu' | 'diario' | 'guia'
+export type GuideHighlightPanel = 'mapa' | 'atalhos' | 'missoes' | 'menu' | 'caderno' | 'diario' | 'guia'
 
 export interface GuideHighlight {
   kind: GuideHighlightKind
@@ -21,6 +21,9 @@ export interface GuideHighlight {
   city?: string
   /** missão (desafio) a abrir/destacar */
   challengeId?: string
+  /** objeto do mundo (spot, estação…) a destacar */
+  objectId?: string
+  objectKind?: string
   /** seletor CSS do controle do HUD a pulsar */
   selector?: string
   panel?: GuideHighlightPanel
@@ -40,7 +43,7 @@ const KIND_ALIASES: Record<string, GuideHighlightKind> = {
   ui: 'ui', hud: 'ui', interface: 'ui', controle: 'ui',
 }
 
-const PANELS = new Set<GuideHighlightPanel>(['mapa', 'atalhos', 'missoes', 'menu', 'diario', 'guia'])
+const PANELS = new Set<GuideHighlightPanel>(['mapa', 'atalhos', 'missoes', 'menu', 'caderno', 'diario', 'guia'])
 
 const isVec = (v: unknown): v is Vec => Boolean(v) && typeof (v as Vec).x === 'number' && typeof (v as Vec).z === 'number'
   && Number.isFinite((v as Vec).x) && Number.isFinite((v as Vec).z)
@@ -62,6 +65,8 @@ export function normalizeHighlight(raw: unknown): GuideHighlight | null {
     npcId: str(r.npcId),
     city: str(r.city ?? r.cidade),
     challengeId: str(r.challengeId ?? r.questId ?? r.missao),
+    objectId: str(r.objectId ?? r.objetoId),
+    objectKind: str(r.objectKind ?? r.tipoObjeto),
     selector: str(r.selector ?? r.seletor),
     panel: panelRaw && PANELS.has(panelRaw) ? panelRaw : undefined,
   }
@@ -183,11 +188,12 @@ export function suggestedInterfaceQuestions(limit = 4): SuggestedQuestion[] {
 }
 
 /** Resposta do Guia para uma pergunta de interface (PT, com destaque). */
-export function interfaceAnswer(faq: InterfaceFaq, cityId: string, level: Level, query: string): GuideAnswer & { highlight: GuideHighlight; interface: true } {
+export function interfaceAnswer(faq: InterfaceFaq, cityId: string, level: Level, query: string): GuideAnswer & { interface: true } {
   return {
     mode: 'guide', cityId, lang: 'pt', level, query, matched: true, intentId: faq.id,
     reply: { target: faq.resposta, pt: '' }, suggestions: [], score: 100,
-    highlight: faq.highlight, interface: true,
+    // O destaque da UI é tolerante (label opcional); o núcleo o relê por normalizeHighlight/highlightOf.
+    highlight: faq.highlight as unknown as GuideAnswer['highlight'], interface: true,
   }
 }
 
@@ -206,7 +212,8 @@ export interface MundoParaDestaque {
   cityId: string
   npcs: readonly { id: string; at: Vec }[]
   labels: readonly { text: string; at: Vec }[]
-  stations?: readonly { label: string; at: Vec }[]
+  stations?: readonly { id?: string; label: string; at: Vec }[]
+  spots?: readonly { id: string; at: Vec }[]
   /** posição viva do morador, se o render souber */
   onde?: (id: string) => Vec | undefined
 }
@@ -217,6 +224,16 @@ const normLugar = (v: string) => normalizeText(v.replace(/^[↓↑←→~\s]+/, 
 export function resolverPontoDestaque(h: GuideHighlight, m: MundoParaDestaque): Vec | null {
   if (h.city && h.city !== m.cityId) return m.stations?.[0]?.at ?? null
   if (h.at) return h.at
+  if (h.kind === 'objeto' && h.objectKind === 'station') {
+    // 'station' é a estação genérica do FAQ global: a da cidade atual (toda cidade tem uma).
+    const st = h.objectId === 'station' ? m.stations?.[0]
+      : m.stations?.find(x => x.id === h.objectId || normLugar(x.label) === normLugar(h.objectId ?? ''))
+    if (st) return st.at
+  }
+  if (h.kind === 'objeto' && h.objectKind === 'spot') {
+    const sp = m.spots?.find(x => x.id === h.objectId)
+    if (sp) return sp.at
+  }
   if (h.npcId) {
     const vivo = m.onde?.(h.npcId)
     if (vivo) return vivo

@@ -359,10 +359,17 @@ export function validateStoryletWorld(
     }
   }
 
-  for (const [id, meta] of Object.entries(base.cities)) check(world.cities[id]?.content.lang === meta.lang && meta.id === id, id, 'knowledge-city', 'meta de cidade')
+  for (const [id, meta] of Object.entries(base.cities)) {
+    check(world.cities[id]?.content.lang === meta.lang && meta.id === id, id, 'knowledge-city', 'meta de cidade')
+    // #617: toda cidade tem recusa em personagem para perguntas sobre a interface (fronteira do Guia).
+    for (const level of LEVELS) check(nonempty(meta.interfaceRefusal?.[level]?.target) && nonempty(meta.interfaceRefusal?.[level]?.pt), id, 'knowledge-interface-refusal', level)
+  }
   for (const [id, npc] of Object.entries(base.npcs)) {
     ref(npc.city, id, npc.place, id)
     check(npc.id === id, id, 'knowledge-npc-id', npc.id)
+    // #617: todo morador tem ofício e limites próprios (nunca inventa fora do recorte).
+    const limits = Array.isArray(npc.limits) ? npc.limits : npc.limits ? [npc.limits] : []
+    check(nonempty(npc.profession) && limits.length > 0 && limits.every(nonempty), id, 'knowledge-npc-profile', 'profession/limits')
     for (const k of npc.knownIntents) check(base.intents.some(i => i.intentId === k && i.city === npc.city && i.owners.includes(id)), id, 'knowledge-intent', k)
   }
   check(new Set(base.intents.map(i => i.intentId)).size === base.intents.length, 'knowledge', 'duplicate-intent', 'intenção duplicada')
@@ -401,17 +408,29 @@ export function validateStoryletWorld(
     check(i.owners.length === 0, scope, 'knowledge-interface-owner', `morador não responde interface: ${i.owners.join(', ')}`)
     check(i.topic === 'interface', scope, 'knowledge-interface-topic', i.topic)
     check(!i.unlocksClue, scope, 'knowledge-interface-clue', 'interface não desbloqueia pista do mundo')
+    check(!i.referral, scope, 'knowledge-interface-referral', 'interface não encaminha a morador')
+    check(Boolean(i.highlight), scope, 'knowledge-interface-highlight', 'interface precisa de highlight')
     const h = i.highlight
     if (h) {
-      check(h.kind === 'ui' || (h.kind === 'mapa' && !h.npcId && !h.place) || (h.kind === 'quest' && !h.npcId && !h.challengeId),
-        scope, 'knowledge-interface-highlight', `interface só destaca a HUD (sem apontar objeto do mundo): ${h.kind}`)
+      // A HUD é o alvo normal; a estação genérica ('station') vale em qualquer cidade porque toda cidade tem estação.
+      const estacaoGlobal = h.kind === 'objeto' && h.objectKind === 'station'
+      check(h.kind === 'ui' || estacaoGlobal || (h.kind === 'mapa' && !h.npcId && !h.place) || (h.kind === 'quest' && !h.npcId && !h.challengeId),
+        scope, 'knowledge-interface-highlight', `interface só destaca a HUD ou a estação (sem apontar objeto do mundo): ${h.kind}`)
       if (h.kind === 'ui') highlightRefs(h, i.city, scope)
+      if (estacaoGlobal) {
+        check(nonempty(h.label), scope, 'knowledge-highlight', 'destaque sem rótulo')
+        for (const [cid, c] of Object.entries(world.cities)) {
+          const ok = h.objectId === 'station' ? (c.map.stations?.length ?? 0) > 0 : c.map.stations?.some(st => st.id === h.objectId)
+          check(Boolean(ok), scope, 'unknown-object', `${cid}/station:${h.objectId}`)
+        }
+      }
     }
     for (const level of LEVELS) check(nonempty(i.fact.text[level]?.target) && nonempty(i.fact.text[level]?.pt), scope, 'knowledge-text', level)
   }
   for (const i of base.intents) {
     const scope = i.intentId
     if (i.scope === 'interface') { interfaceIntent(i); continue }
+    check(i.scope === undefined || i.scope === 'world', scope, 'knowledge-scope', String(i.scope))
     check(i.city !== INTERFACE_CITY && i.topic !== 'interface', scope, 'knowledge-interface-scope', `intenção de mundo não pode ser global/interface: ${i.city}/${i.topic}`)
     check(i.referral, scope, 'knowledge-referral', 'intenção de mundo sem encaminhamento')
     if (i.highlight) highlightRefs(i.highlight, i.city, scope)
