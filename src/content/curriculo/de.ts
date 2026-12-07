@@ -27,7 +27,7 @@ const a1: Licao[] = [
   { secao: 'Kapitel 1 (Guten Tag!)', can: [
     ['cumprimentar', 'fe', 'Cumprimentar conforme a hora do dia (informal e formal)', ['Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Willkommen'], undefined, true],
     ['despedir-se', 'fe', 'Despedir-se ao sair ou encerrar uma conversa', ['Tschüss', 'Auf Wiedersehen', 'Bis morgen', 'Bis Donnerstag', 'Bis Samstag', 'Gute Reise'], undefined, true],
-    ['apresentar-se', 'fe', 'Apresentar-se, apresentar outra pessoa e perguntar o nome', ['Ich bin', 'Ich heiße', 'Wie heißt', 'Das ist', 'Kennen wir uns', 'Schön, Sie kennenzulernen'], undefined, true],
+    ['apresentar-se', 'fe', 'Apresentar-se, apresentar outra pessoa e perguntar o nome', ['Ich bin', 'Ich heiße', 'Wie heißt', 'Das ist meine Tochter', 'Kennen wir uns', 'Schön, Sie kennenzulernen'], undefined, true],
     ['perguntar-como-esta', 'fe', 'Perguntar como alguém está e responder', ['Wie geht es', 'Gut, danke', 'es geht mir', 'geht es mir nicht gut'], undefined, true],
     ['falar-de-paises-e-linguas', 'fe', 'Falar de origem, países e línguas que fala ou aprende', ['Woher kommst du', 'Woher kommen Sie', 'Ich lerne Deutsch', 'Aus Kyoto', 'aus Japan', 'Dein Deutsch', 'Ihr Deutsch'], undefined, true],
     ['contar-ate-vinte', 'fe', 'Entender e dizer números básicos e pequenas contagens', ['zwanzig', 'ein Euro', 'zwei Äpfel', 'zwei Birnen', 'zwei Kaffee', 'drei Bilder', 'eins zu eins', 'zwei zu null'], undefined, true],
@@ -59,7 +59,7 @@ const a1: Licao[] = [
     ['adjetivo-com-sein', 'Predicado com sein + adjetivo (descrever qualidades)', ['ist richtig', 'ist kaputt', 'ist sehr alt', 'Du bist schnell', 'ist voll', 'ist kalt', 'ist weit', 'ist schlimm', 'ist berühmt']],
   ] },
   { secao: 'Kapitel 4 (Guten Appetit!)', can: [
-    ['fazer-compras-de-alimentos', 'fe', 'Fazer compras na padaria ou no mercado e perguntar o preço', ['Eine Brezel, bitte', 'Einen Nusszopf, bitte', 'Zwei Äpfel, bitte', 'Zwei Birnen, bitte', 'Ein Stück', 'eine Tüte, bitte', 'Was kostet', 'Ein Euro', 'Billiger, bitte'], undefined, true],
+    ['fazer-compras-de-alimentos', 'fe', 'Fazer compras na padaria ou no mercado e perguntar o preço', ['Eine Brezel, bitte', 'kleine Brezel, bitte', 'Einen Nusszopf, bitte', 'Zwei Äpfel, bitte', 'Zwei Birnen, bitte', 'Ein Stück', 'eine Tüte, bitte', 'Was kostet', 'Ein Euro', 'Billiger, bitte'], undefined, true],
     ['pedir-comida-e-bebida', 'fe', 'Pedir comida e bebida em café, padaria ou restaurante', ['Was möchten Sie', 'Ich möchte', 'hätte gern', 'Einen Saft, bitte', 'Einen Kaffee', 'Zwei Kaffee', 'Einen Tee', 'einen Kuchen', 'Mit Milch', 'Ohne Milch'], undefined, true],
     ['falar-de-preferencias-alimentares', 'fe', 'Dizer de que comidas e bebidas gosta ou não gosta', ['Ich liebe Äpfel', 'Ich liebe Bergkäse', 'Ich möchte etwas essen', 'ganz frisch', 'Nur probieren'], undefined, true],
     ['conversar-a-mesa', 'fe', 'Reagir à mesa, oferecer e agradecer por comida ou bebida', ['Guten Appetit', 'Prost', 'Danke schön', 'Ja, bitte', 'Nein, danke'], undefined, true],
@@ -71,7 +71,7 @@ const a1: Licao[] = [
     ['entender-e-dizer-horas', 'fe', 'Perguntar, entender e dizer as horas e a duração', ['Wie spät ist es', 'Wie lange dauert', 'Wie lange brauchen Sie', 'Wie lange waren Sie', 'Seit wann'], undefined, true],
     ['falar-da-rotina-diaria', 'fe', 'Descrever o dia a dia e hábitos recorrentes', ['jeden Tag', 'morgens', 'abends', 'Wie immer', 'Heute ist', 'Am Berg'], undefined, true],
     ['falar-da-familia', 'fe', 'Apresentar membros da família e relações de parentesco', ['Meine Enkelin', 'Opa Vogt', 'Papa hat', 'Papa kommt', 'meine Oma', 'für Kinder', 'in der Schule'], undefined, true],
-    ['marcar-compromisso-e-desculpar-se', 'fe', 'Marcar um encontro ou pedir desculpas por atraso ou engano', ['Entschuldigung', 'entschuldigen', 'Tut mir leid', 'Keine Sorge', 'Heute ohne Hilfe'], undefined, true],
+    ['marcar-compromisso-e-desculpar-se', 'fe', 'Marcar um encontro ou pedir desculpas por atraso ou engano', ['Entschuldigung', 'entschuldigen', 'Tut mir leid', 'Keine Sorge'], undefined, true],
   ], gram: [
     ['tempo-am-um-von-bis', 'Expressões de tempo com am, um, von … bis, seit', ['am Donnerstag', 'am Samstag', 'am Sonntag', 'Bis morgen', 'Bis Donnerstag', 'Bis Samstag', 'Seit wann', 'Seit 1120']],
     ['artigos-possessivos', 'Artigos possessivos no nominativo e acusativo (mein, dein, Ihr)', ['Mein Boot', 'Meine Enkelin', 'Meine Brezeln', 'meine Werkstatt', 'Mein Fahrrad', 'Mein Fuß', 'Dein Deutsch', 'dein Boot', 'Ihr Deutsch', 'Ihre Enkelin']],
@@ -175,13 +175,13 @@ const a2: Licao[] = [
   ], gram: [
     ['konjunktiv-ii-koennte', 'Konjunktiv II de cortesia com könnte / hätte', ['Könnten Sie', 'Könntest du', 'hätte gern', 'Hätten Sie']],
     ['adjetivo-apos-artigo-definido', 'Declinação do adjetivo após o artigo definido (das rote Boot, die kleine Brezel)', ['Das rote', 'Das grüne', 'Die kleine Brezel', 'die ganze Stadt', 'das schönste Fahrrad']],
-    ['preposicao-ohne-acusativo', 'Preposição ohne + acusativo em contraste com mit + dativo', ['ohne Hilfe', 'Ohne Milch', 'Ohne Kaffee', 'Ohne Nagel']],
+    ['preposicao-ohne-acusativo', 'Preposição ohne + acusativo em contraste com mit + dativo', ['Ohne Milch', 'Ohne Kaffee', 'Ohne Nagel']],
   ] },
   { secao: 'Kapitel 6 (Arbeitswelten)', can: [
     ['comprar-bilhete-e-tratar-viagem', 'fe', 'Tirar dúvidas sobre passagens, horários e viagens de trem', ['Wann fährt', 'eine Fahrkarte', 'nach Straßburg', 'am Bahnhof'], undefined, true],
     ['falar-de-planos-profissionais', 'few', 'Falar de planos de trabalho, encomendas e atividades profissionais', ['Ich suche eine Werkstatt', 'Ich brauche eine Kiste', 'hat viel Kaffee verkauft']],
   ], gram: [
-    ['adjetivo-apos-artigo-indefinido', 'Declinação do adjetivo após artigo indefinido (eine kleine Brezel, ein eigenes Boot)', ['Eine kleine Brezel für Kinder', 'eine alte Form', 'ein eigenes Boot', 'ein neues']],
+    ['adjetivo-apos-artigo-indefinido', 'Declinação do adjetivo após artigo indefinido (eine kleine Brezel, ein eigenes Boot)', ['Eine kleine Brezel für Kinder', 'eine kleine Brezel', 'eine alte Form', 'meine alte Form', 'ein eigenes Boot', 'ein neues']],
     ['verbo-werden', 'Verbo werden para mudança de estado ou futuro simples', ['alles wird weiß', 'ich werde', 'es wird kalt']],
   ] },
   { secao: 'Kapitel 7 (Ganz schön mobil)', can: [
@@ -221,7 +221,7 @@ const a2: Licao[] = [
   ] },
   { secao: 'Kapitel 12 (Gute Unterhaltung!)', can: [
     ['falar-de-arte-e-imagens', 'fe', 'Descrever imagens, símbolos e objetos artísticos e fazer perguntas de acompanhamento', ['Ein Bild aus Steinen', 'Wo sind die Bilder', 'Wer macht die Bilder', 'Drei Bilder', 'eine Brezel aus Stein']],
-    ['falar-de-cultura-e-historia', 'fel', 'Entender e comentar breves relatos culturais, musicais ou históricos', ['Alte Maße für Brot', 'Eine alte Form für Brot', 'Seit 1120', 'in der Weinstube']],
+    ['falar-de-cultura-e-historia', 'fel', 'Entender e comentar breves relatos culturais, musicais ou históricos', ['Alte Maße für Brot', 'Eine alte Form für Brot', 'Seit 1120']],
   ], gram: [
     ['pronomes-indefinidos', 'Pronomes indefinidos (alles, etwas, nichts, alle, niemand)', ['hat alles erzählt', 'Ich habe etwas gefunden', 'Ich möchte etwas essen', 'Heute nichts, danke', 'sitzen alle hier', 'Duzen hier alle']],
     ['oracao-relativa-nom-akk', 'Orações relativas no nominativo e acusativo para especificar pessoas e objetos', ['der das Boot', 'die im Café', 'das aus Stein']],
@@ -230,13 +230,13 @@ const a2: Licao[] = [
 
 export const curriculoDe: CurriculoIdioma = {
   lang: 'de',
-  versao: 'de-2026.12.1',
+  versao: 'de-2026.12.2',
   cidade: 'freiburg',
   fontes: [
     {
       id: 'netzwerk-neu-a1',
       obra: 'Netzwerk neu A1 (Kursbuch; Stefanie Dengler, Paul Rusch, Helen Schmitz, Tanja Sieber)',
-      edicao: '1. Auflage, ISBN 978-3-12-607156-7 (Teilbände A1.1 ISBN 978-3-12-607154-3 e A1.2 ISBN 978-3-12-607155-0); sumário dos 12 capítulos conferido via DNB (d-nb.info/1186401486/04 e d-nb.info/1183131631/04)',
+      edicao: '1. Auflage, ISBN 978-3-12-607156-7 (registro DNB 1186401486: Stuttgart, Ernst Klett Sprachen, [2019]). Sumário: Kapitel 1–6 conferidos em d-nb.info/1186401486/04 (Kursbuch A1, o PDF do DNB só traz até o Kapitel 6) e Kapitel 7–12 em d-nb.info/1183131631/04 (Teilband A1.2, Kurs- und Übungsbuch, ISBN 978-3-12-607155-0). ISBN do Teilband A1.1 (978-3-12-607154-3) não conferido no DNB',
       editora: 'Ernst Klett Sprachen, Stuttgart',
       ano: 2019,
       url: 'https://www.klett-sprachen.de/netzwerk-neu-a1/t-1/9783126071567',
@@ -245,7 +245,7 @@ export const curriculoDe: CurriculoIdioma = {
     {
       id: 'netzwerk-neu-a2',
       obra: 'Netzwerk neu A2 (Kursbuch; Stefanie Dengler, Paul Rusch, Helen Schmitz, Tanja Sieber)',
-      edicao: '1. Auflage, ISBN 978-3-12-607164-2; sumário dos 12 capítulos conferido via DNB (d-nb.info/1207098051/04)',
+      edicao: '1. Auflage, ISBN 978-3-12-607164-2 (registro DNB 1207098051: Stuttgart, Ernst Klett Sprachen, [2020]); sumário dos 12 capítulos conferido em d-nb.info/1207098051/04',
       editora: 'Ernst Klett Sprachen, Stuttgart',
       ano: 2020,
       url: 'https://www.klett-sprachen.de/netzwerk-neu-a2/t-1/9783126071642',
@@ -254,7 +254,7 @@ export const curriculoDe: CurriculoIdioma = {
     {
       id: 'goethe-a1-wl',
       obra: 'Goethe-Zertifikat A1: Start Deutsch 1 (Wortliste; extrato de Prüfungsziele, Testbeschreibung)',
-      edicao: 'VS_02_280312 (extrato da publicação original Goethe-Institut / telc de 2004; ~650 palavras e 13 grupos temáticos)',
+      edicao: 'VS_02_280312 (PDF de 2012; extrato da publicação de 2004 do Goethe-Institut com a WBT, hoje telc GmbH; ~650 palavras e 13 grupos de palavras)',
       editora: 'Goethe-Institut e.V.',
       ano: 2012,
       url: 'https://www.goethe.de/pro/relaunch/prf/sr/A1_SD1_Wortliste_02.pdf',
@@ -271,10 +271,10 @@ export const curriculoDe: CurriculoIdioma = {
     },
     {
       id: 'goethe-a2-wl',
-      obra: 'Goethe-Zertifikat A2 (Wortliste; extrato de Prüfungsziele, Testbeschreibung, Hueber 2015)',
-      edicao: 'A2_Wortliste_04 (München, 05/05/2026; ~1300 unidades lexicais)',
+      obra: 'Goethe-Zertifikat A2 (Wortliste; extrato de Goethe-Zertifikat A2: Prüfungsziele, Testbeschreibung, Ismaning: Hueber, ISBN 978-3-19-051868-5)',
+      edicao: '1. Auflage © 2016 (impressum do PDF); arquivo A2_Wortliste_04_050526, revisão do PDF de 05/05/2026 segundo os metadados; ano da Prüfungsziele pela Hueber não impresso no PDF, não confirmado',
       editora: 'Goethe-Institut e.V.',
-      ano: 2026,
+      ano: 2016,
       url: 'https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf',
       papel: 'referência oficial de vocabulário A2 (~1300 unidades lexicais)',
     },

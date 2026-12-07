@@ -37,7 +37,7 @@ const pedido = (nivel: Level): Dialog[string] => ({
 })
 
 const selinSemAjuda = (nivel: Level): Dialog[string] => ({
-  curriculo: ['de.can.nomear-lugares-na-cidade', 'de.can.apresentar-lugar-ou-restaurante', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
+  curriculo: ['de.can.nomear-lugares-na-cidade', 'de.can.apresentar-lugar-ou-restaurante', 'de.can.falar-de-aprendizagem-e-duvidas'],
   semGlosa: true,
   lines: [
     { who: 'selin', de: nivel === 'A1' ? 'Gut, ohne Hilfe!' : 'Sehr gut, heute ohne Hilfe!', pt: 'Muito bem, hoje sem ajuda!' },

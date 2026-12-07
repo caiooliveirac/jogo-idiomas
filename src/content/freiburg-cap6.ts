@@ -96,7 +96,7 @@ const nicoSemAjuda = (n: Level): N => ({
 })
 
 const vogtSemAjuda = (n: Level): N => ({
-  curriculo: ['de.can.falar-da-familia', 'de.gram.artigos-possessivos', 'de.can.falar-de-aprendizagem-e-duvidas', 'de.gram.preposicao-ohne-acusativo'],
+  curriculo: ['de.can.falar-da-familia', 'de.gram.artigos-possessivos', 'de.can.falar-de-aprendizagem-e-duvidas'],
   semGlosa: true,
   lines: [
     { who: 'vogt', de: porNivel(n, 'Gut, ohne Hilfe!', 'Sehr gut, heute ohne Hilfe!', 'Sehr gut, dann sprechen wir heute ohne Hilfe!'), pt: 'Muito bem, hoje sem ajuda!' },
