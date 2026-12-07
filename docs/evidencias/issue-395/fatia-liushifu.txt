@@ -1,0 +1,16 @@
+
+> fatia
+> node scripts/fatia.mjs liushifu
+
+# liushifu · xian · A1 · nome: Liú Shīfu
+npc liushifu em (12, 33.5) abre liushifu_chuzuche · encerra com liushifu:chuzuche · modelo player_m
+
+## liushifu_chuzuche
+  liushifu: 你好！去哪儿？上车吧！
+  liushifu: 小云说，你是巴西人！ [se xiaoyun:beiyuanmen]
+  liushifu: 何姐说你不舒服？多喝热水！ [se hejie:yaodian]
+  > 你去大雁塔。  (erro)
+  > 师傅，去大雁塔。  (ok · efeito fechar · grava liushifu:chuzuche)
+  > 今天星期几？  (ok · info)
+
+flags: hejie:yaodian (grava 1, lembra 1) · liushifu:chuzuche (grava 1, lembra 1) · xiaoyun:beiyuanmen (grava 1, lembra 3)
