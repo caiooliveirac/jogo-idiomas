@@ -38,7 +38,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     return base({ fala: [sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
-  const obj = f.objetos.find(o => crua.includes(o.pt.toLowerCase().split(/[ ,(]/)[0]) || (latino ? diz(o.orig) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
+  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? diz(o.orig) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
@@ -74,6 +74,15 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     fala: [sorteio(L.outro, e.turno), sorteio(L.pergunta, e.turno + 1)],
     entendeu: !pt, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
   })
+}
+
+const ARTIGOS_PT = new Set(['o', 'a', 'os', 'as', 'um', 'uma'])
+/** O jogador citou o objeto em português? Primeira palavra de conteúdo do nome ("o pretzel" → pretzel), palavra inteira. */
+function citaEmPortugues(crua: string, pt: string): boolean {
+  const chave = pt.toLowerCase().split(/[ ,(]/).find(w => w && !ARTIGOS_PT.has(w))
+  if (!chave) return false
+  const i = crua.indexOf(chave)
+  return i >= 0 && !/\p{L}/u.test(crua[i - 1] ?? '') && (chave.length >= 4 || !/\p{L}/u.test(crua[i + chave.length] ?? ''))
 }
 
 /** Pedido em alfabeto latino ("Eine Brezel, bitte", "Ich möchte einen Kaffee", "um café, por favor"): qual item ele citou. */

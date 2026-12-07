@@ -172,3 +172,22 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
     }
   })
 })
+
+import { FICHAS_FREIBURG, PERCURSO_DE } from '../content/conversa/freiburg.ts'
+describe('alemão na conversa livre de Freiburg (#364)', () => {
+  it('versão de-2026.12.3, objetos das fichas viram itens lex com fonte jogo-freiburg, e o norte de Freiburg não é cobrado ainda', () => {
+    expect(CURRICULOS.de.versao).toBe('de-2026.12.3')
+    for (const lema of ['Brezel', 'Nusszopf', 'Tüte', 'Kaffee', 'Fahrrad', 'Holz', 'Werkzeug', 'Boot', 'Uhr']) {
+      const it = itemCurriculo(`de.lex.${lema}`)
+      expect(it?.fontes[0].fonte, lema).toBe('jogo-freiburg')
+      expect(it?.formas, lema).toContain(lema)
+    }
+    expect(validarCurriculo(CURRICULOS.de)).toEqual([])
+    expect(NORTE_COBRADO).toEqual(['kyoto', 'xian'])
+  })
+  it('percurso e ofertas só citam ids do currículo de alemão', () => {
+    const ids = new Set(CURRICULOS.de.itens.map(i => i.id))
+    const citados = [...PERCURSO_DE.unidades.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(FICHAS_FREIBURG).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
+    expect(citados.filter(id => !ids.has(id))).toEqual([])
+  })
+})

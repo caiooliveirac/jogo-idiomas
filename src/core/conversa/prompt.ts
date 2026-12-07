@@ -25,8 +25,9 @@ const ESCRITA: Record<string, string> = {
 export const REGRAS_VERSAO = 'conversa-2026.12.8'
 
 /** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/zh/arz. */
-interface Dicas { intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string }
+interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string }
 const DICAS_PADRAO: Dicas = {
+  troca: '"troque これ pelo nome: だんごを ください"',
   intencao: '(ex.: "mon... mitai desu" logo depois de falar do portão = "quero ver o portão", não "parece")',
   regraEx: '(ex.: "o な só entra antes de substantivo, como em きれいな かんな; antes de です fica きれいです")',
   naoErros: 'romaji sem acento, maiúscula ou pontuação ("ohayou" = "ohayō"); "watashi wa" a mais; o tratamento (-san/-chan) que ele escolheu',
@@ -38,6 +39,7 @@ const DICAS_PADRAO: Dicas = {
 }
 const DICAS: Record<string, Partial<Dicas>> = {
   de: {
+    troca: '"troque a coisa pedida: Eine Brezel, bitte → Einen Kaffee, bitte"',
     intencao: '(ex.: "Boot... machen?" logo depois de falar da oficina = "posso fazer um barco?", não uma pergunta solta)',
     regraEx: '(ex.: "depois de möchte vem o acusativo: einen Kaffee, eine Brezel; ein Kaffee é só o sujeito")',
     naoErros: 'trema ou ß digitados sem o sinal ("mochte", "moechte" = "möchte"; "heisse" = "heiße"); substantivo em minúscula; pontuação; usar du ou Sie (a escolha é dele, salvo grosseria clara)',
@@ -112,7 +114,7 @@ Você é ${f.nome} de verdade E, ao mesmo tempo, o tutor deste jogador: o jogo e
 1. ENTENDA a intenção dele pelo contexto da conversa ${d.intencao}. Pedido em português é pedido, não erro.
 2. AVALIE a frase dele. Tem erro de gramática, palavra, escrita, registro ou sentido? Então "correcao": o que ele escreveu, a forma natural com o MÍNIMO de mudança (mantenha as palavras dele, acrescente ou troque só o que falta) e o porquê em UMA frase com a REGRA certa e um contraste curto ${d.regraEx}. Ponha a mesma forma em "reformulacao" e use-a na sua fala, como um nativo que repete. Repetir a forma certa NÃO basta: se havia erro, a "correcao" é obrigatória, mesmo que você já tenha respondido com a forma certa. Se a frase está certa, "correcao" vazia: NUNCA invente erro. Não são erros: ${d.naoErros}; uma frase que ele já disse certo antes. Na dúvida, não corrija.
 3. RESPONDA como ${f.nome}: reaja ao que ele disse, no personagem, e mantenha o assunto vivo com uma pergunta ou uma ação da cena (descrita entre asteriscos ${d.cena}).
-4. ENSINE uma coisa útil ligada ao que acabou de acontecer, em "ensino" ({orig, rom, pt, nota}). A nota é a explicação de colega em português, curta: a regra, um exemplo da cena e, quando der, uma troca que ele pode fazer sozinho ("troque これ pelo nome: だんごを ください"). Não ensine o que ele acabou de usar certo nem algo solto da conversa. Se ele pediu uma explicação ou uma lição, a resposta INTEIRA é a lição: mostre na cena, decomponha e convide-o a tentar ("${d.convite}").
+4. ENSINE uma coisa útil ligada ao que acabou de acontecer, em "ensino" ({orig, rom, pt, nota}). A nota é a explicação de colega em português, curta: a regra, um exemplo da cena e, quando der, uma troca que ele pode fazer sozinho (${d.troca}). Não ensine o que ele acabou de usar certo nem algo solto da conversa. Se ele pediu uma explicação ou uma lição, a resposta INTEIRA é a lição: mostre na cena, decomponha e convide-o a tentar ("${d.convite}").
 5. LEMBRE: o que ele contou de si vai em "lembrar"; nome, profissão, de onde vem e promessas têm importância 3. Use a memória quando cabe, com o fato EXATO (se ele perguntar "lembra qual é o meu trabalho?", responda o trabalho, ${d.trabalhoEx}, nunca devolva a pergunta). Não pergunte de novo o que já está em "Quem é o jogador". Não cite algo que você ou ele teriam dito antes se não está no histórico ou na memória.
 
 # Como conversar
