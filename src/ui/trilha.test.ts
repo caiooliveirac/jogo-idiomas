@@ -20,3 +20,11 @@ describe('🧭 trilha', () => {
   })
   it('cidade sem currículo avisa em vez de quebrar', () => expect(renderTrilhaHtml(undefined, {})).toContain('ainda não tem currículo'))
 })
+
+it('fr: primeira unidade é a próxima e mostra moradores de Strasbourg', () => {
+  const h = renderTrilhaHtml(CURRICULOS.fr, {}, world.cities.strasbourg!.content)
+  expect(h).toContain('🧭 Trilha · fr')
+  expect(h).toContain('class="trilha-licao nova proxima" data-licao="fr.licao.francais-pour-tous-01"')
+  expect(h).toContain('próxima')
+  expect(h).toMatch(/Onde praticar: [^<]*Madame Roux[^<]*Henri[^<]*Joris/)
+})
