@@ -239,6 +239,13 @@ describe("Cairo: mapa da Shari' al-Muizz", () => {
     expect(cairoMapa.stations).toEqual([{ id: 'cairo', at: expect.any(Object), label: 'محطة مصر' }])
   })
 
+  it('céu, luz e chão próprios (#481): ambiente declara ceu, luz e chao_cairo.jpg', () => {
+    const amb = cairoMapa.ambiente!
+    expect(amb.ceu).toBeTruthy()
+    expect(amb.luz).toBeTruthy()
+    expect(amb.chao).toBe('chao_cairo.jpg')
+  })
+
   it('marcos com name estável: Qalawun monumental, Katkhuda sabil-kuttab (< 7 m) e a ahwa com entrada para a rua', () => {
     const qalawun = caixa(CAIRO_NOMES.qalawun), katkhuda = caixa(CAIRO_NOMES.katkhuda), ahwa = caixa(CAIRO_NOMES.ahwa)
     expect(qalawun.kind).toBe('mesquita')
@@ -274,12 +281,18 @@ describe("Cairo: mapa da Shari' al-Muizz", () => {
   })
 
   it('casario dos dois lados com a fachada voltada para a rua', () => {
+    // as duas fileiras que margeiam a Shari' al-Muizz (face oeste em x = -5, face leste em x = 5)
     const casas = cairoMapa.boxes.filter(b => b.kind === 'cairo')
-    const oeste = casas.filter(b => b.x < 0), leste = casas.filter(b => b.x > 0)
+    const oeste = casas.filter(b => b.x + b.w / 2 === -5), leste = casas.filter(b => b.x - b.w / 2 === 5)
     expect(oeste.length).toBeGreaterThanOrEqual(4)
     expect(leste.length).toBeGreaterThanOrEqual(4)
-    for (const b of oeste) { expect(b.frente, b.name).toBe('+x'); expect(b.x + b.w / 2).toBeLessThanOrEqual(-5) }
-    for (const b of leste) { expect(b.frente, b.name).toBe('-x'); expect(b.x - b.w / 2).toBeGreaterThanOrEqual(5) }
+    for (const b of oeste) expect(b.frente, b.name).toBe('+x')
+    for (const b of leste) expect(b.frente, b.name).toBe('-x')
+    // nenhuma casa ou marco invade a rua central x ∈ (-5, 5); o arco é passagem (só pilares colidem)
+    for (const b of cairoMapa.boxes.filter(b => b.kind !== 'arco')) {
+      const invade = b.x - b.w / 2 < 5 - 1e-9 && b.x + b.w / 2 > -5 + 1e-9
+      expect(invade, JSON.stringify(b)).toBe(false)
+    }
   })
 
   it('âncoras, moradores, estação e rótulos ficam na rua livre; rótulos bilíngues', () => {

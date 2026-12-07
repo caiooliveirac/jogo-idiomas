@@ -1,0 +1,242 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mgate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR[2m > [22mtodas as cidades passam a validação integral, sem produtor de flag inventado[32m 92[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mgate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR[2m > [22mvarre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mgate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR[2m > [22mmanifesto offline cobre todas as falas das cidades e metadados de MP3 batem com o arquivo real[33m 768[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mgate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR[2m > [22mtodo campo bloqueadaPorNivel declarado no mundo ou JSON é false, inclusive dados futuros[32m 21[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mgate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR[2m > [22mprovas negativas: rejeita nó ausente/ciclo, skill obrigatória, reply vazio, flag circular, áudio fictício e NPC bloqueado[33m 864[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mrede canônica #7: todos os moradores, todas as intenções e os três níveis[2m > [22mcada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente[33m 3434[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mrede canônica #7: todos os moradores, todas as intenções e os três níveis[2m > [22mpreços, duração, idiomas e frases de apoio do Guia correspondem às compras e ao trem reais[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mpureza e zero API paga em toda a árvore src/[2m > [22mnúcleo sem dependências impuras, conteúdo somente dados/loaders puros; varredura também de JSON e testes para custos[32m 136[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts[2m > [22mpureza e zero API paga em toda a árvore src/[2m > [22mguardas rejeitam dependências de UI/render, rede e SDK externo, inclusive imports side-effect/multilinha[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 liushifu_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 liushifu_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 laozhou_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 laozhou_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 aqiang_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 aqiang_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 fangli_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 fangli_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 hejie_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 hejie_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 sujing_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 sujing_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 liushifu_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 liushifu_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 laozhou_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 laozhou_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 aqiang_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 aqiang_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 fangli_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 fangli_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 hejie_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 hejie_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 sujing_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 sujing_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 liushifu_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 liushifu_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 laozhou_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 laozhou_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 aqiang_zhonglou: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 aqiang_zhonglou: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 fangli_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 fangli_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 hejie_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 hejie_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 sujing_bangmang: toda opção digitada casa com ela mesma (a errada nunca engole a certa, nem o contrário)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 sujing_bangmang: produção própria direto e depois da errada; a errada digitada não casa na certa[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 liushifu_zhonglou: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 15[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 aqiang_zhonglou: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA1 fangli_bangmang: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 liushifu_zhonglou: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 aqiang_zhonglou: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mA2 fangli_bangmang: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 liushifu_zhonglou: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 aqiang_zhonglou: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: sayFree nos 6 nós × 3 níveis[2m > [22mB1 fangli_bangmang: a forma certa escrita livremente vai para a certa; a errada, para a errada[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: 师傅去鼓楼 sem vírgula (A1/A2, certa curta)[2m > [22mA1: "师傅去鼓楼" vai para a certa[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: 师傅去鼓楼 sem vírgula (A1/A2, certa curta)[2m > [22mA2: "师傅去鼓楼" vai para a certa[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: roteiro e cânone[2m > [22ma errada de cada nó não é a certa com as mesmas palavras em outra ordem nem só sem/com partícula[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: roteiro e cânone[2m > [22mHé Jiě não "gosta de dinheiro" (我喜欢钱): prefere dinheiro vivo ao QR[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: roteiro e cânone[2m > [22mĀ Qiáng: o herói que ainda não sabe tocar (我不会打鼓) não diz que toca toda manhã[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: roteiro e cânone[2m > [22mFāng Lì: na errada o herói pergunta a ela mesma (你怎么了), e ela devolve a pergunta certa sobre a Hé Jiě[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: roteiro e cânone[2m > [22mLiú Shīfu: a errada troca 去 por 在 e ele reformula com 师傅，去鼓楼[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: roteiro e cânone[2m > [22mfatos: 鼓楼 (1380) quatro anos mais velha que 钟楼 (1384); 大皮院清真寺 ao lado da farmácia; 晨钟暮鼓[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: mandarim e pinyin[2m > [22msó caracteres simplificados nos 6 nós[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: mandarim e pinyin[2m > [22mA1: pinyin entre «» com sandhi de 不/一 e pontuação final espelhada; A2/B1 sem «[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: mandarim e pinyin[2m > [22mprogressão: a fala certa de cada nó muda de A1 para A2 e de A2 para B1[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: os 4 fios intercalados (A1)[2m > [22mabrir os 4, avançar intercalado, conversa livre do Lǎo Zhōu e da Hé Jiě, reset no meio e no fim[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: os 4 fios intercalados (A1)[2m > [22mrewardOnce: refazer a saída certa de cada nó novo não dá XP de novo[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: os 4 fios intercalados (A2)[2m > [22mabrir os 4, avançar intercalado, conversa livre do Lǎo Zhōu e da Hé Jiě, reset no meio e no fim[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: os 4 fios intercalados (A2)[2m > [22mrewardOnce: refazer a saída certa de cada nó novo não dá XP de novo[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: os 4 fios intercalados (B1)[2m > [22mabrir os 4, avançar intercalado, conversa livre do Lǎo Zhōu e da Hé Jiě, reset no meio e no fim[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: os 4 fios intercalados (B1)[2m > [22mrewardOnce: refazer a saída certa de cada nó novo não dá XP de novo[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: integridade[2m > [22mmetas: missoes 4 (nem 3, nem 5), npcs 10, conversa 6[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: integridade[2m > [22mcada morador de rua dos fios tem o capítulo original antes do novo; os 4 com ficha seguem de nó único[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: integridade[2m > [22mA1: runBot fecha o começo sem tocar em flag de fio[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: integridade[2m > [22mA2: runBot fecha o começo sem tocar em flag de fio[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: integridade[2m > [22mB1: runBot fecha o começo sem tocar em flag de fio[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-4-revisao.test.ts[2m > [22mrevisão #543: integridade[2m > [22mas saídas certas fecham com flag própria, recompensa de cultura e ≥3 produções[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mmissão zhonglou: estrutura e norte[2m > [22mnão tem PREENCHER sobrando[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mmissão zhonglou: estrutura e norte[2m > [22mmesmos nós em A1/A2/B1, registrados na cidade (identidade referencial), cada um com saída certa[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mmissão zhonglou: estrutura e norte[2m > [22mcapítulos nos moradores existentes, DEPOIS dos de jiaren/meitian; os 4 com ficha seguem de nó único[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mmissão zhonglou: estrutura e norte[2m > [22mnorte: conferirNorte limpo; falar-do-tempo e zh.lex.热茶 (antes só ouve) agora ditas pelo jogador[32m 69[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mmissão zhonglou: estrutura e norte[2m > [22merrada no índice 0 reformula com uma das formas certas; curiosidade; saída fechar com producoes, xp, amiga e cultura[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mmissão zhonglou: estrutura e norte[2m > [22mnenhuma Line.if usa as 9 flags base antigas; todo Line.if dos nós novos é flag de fio[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mmissão zhonglou: estrutura e norte[2m > [22ma conversa livre do Lǎo Zhōu não é engolida: com base + meitian feitos, nenhum capítulo pendente[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A1)[2m > [22mpercurso completo: Liú Shīfu → Lǎo Zhōu → Ā Qiáng, caderno evolui e fecha[32m 15[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree, também depois de errar[32m 30[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A1)[2m > [22mconvive com jiaren, meitian e bangmang em qualquer ordem; os 4 fios fecham e os ecos cruzados aparecem[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A1)[2m > [22mpersistência no meio: o destino guardado leva direto ao Lǎo Zhōu, sem pedir de novo nem ganhar outro XP[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A1)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A2)[2m > [22mpercurso completo: Liú Shīfu → Lǎo Zhōu → Ā Qiáng, caderno evolui e fecha[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A2)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree, também depois de errar[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A2)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A2)[2m > [22mconvive com jiaren, meitian e bangmang em qualquer ordem; os 4 fios fecham e os ecos cruzados aparecem[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A2)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A2)[2m > [22mpersistência no meio: o destino guardado leva direto ao Lǎo Zhōu, sem pedir de novo nem ganhar outro XP[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (A2)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (B1)[2m > [22mpercurso completo: Liú Shīfu → Lǎo Zhōu → Ā Qiáng, caderno evolui e fecha[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (B1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree, também depois de errar[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (B1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (B1)[2m > [22mconvive com jiaren, meitian e bangmang em qualquer ordem; os 4 fios fecham e os ecos cruzados aparecem[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (B1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (B1)[2m > [22mpersistência no meio: o destino guardado leva direto ao Lǎo Zhōu, sem pedir de novo nem ganhar outro XP[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mfio zhonglou jogado (B1)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mzhonglou: pinyin do A1 e ausência de « em A2/B1[2m > [22mA1 traz o pinyin exato entre «» (dicionário, sandhi de 不/一, pontuação final); A2 e B1 não[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mXi'an: 4 fios no caderno (#536)[2m > [22mpreserva os 10 moradores e soma zhonglou e bangmang a jiaren e meitian; metas missoes = 4[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/zhonglou.test.ts[2m > [22mXi'an: 4 fios no caderno (#536)[2m > [22mmemória da cidade guarda zhonglou: e bangmang:[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mmissão bangmang: estrutura e norte[2m > [22mnão tem PREENCHER sobrando[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mmissão bangmang: estrutura e norte[2m > [22mmesmos nós em A1/A2/B1, registrados na cidade (identidade referencial), cada um com saída certa[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mmissão bangmang: estrutura e norte[2m > [22mcapítulos nos moradores existentes, DEPOIS dos de jiaren/meitian; os 4 com ficha seguem de nó único[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mmissão bangmang: estrutura e norte[2m > [22mnorte: conferirNorte limpo; zenme-le e falar-do-trabalho (antes só ouve) agora ditos pelo jogador[32m 36[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mmissão bangmang: estrutura e norte[2m > [22merrada no índice 0 reformula com uma das formas certas; curiosidade; saída fechar com producoes, xp, amiga e cultura[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mmissão bangmang: estrutura e norte[2m > [22mnenhuma Line.if usa as 9 flags base antigas; todo Line.if dos nós novos é flag de fio[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mmissão bangmang: estrutura e norte[2m > [22ma conversa livre da Hé Jiě não é engolida: com base + meitian feitos, nenhum capítulo pendente[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A1)[2m > [22mpercurso completo: Fāng Lì → Hé Jiě → Sū Jìng, caderno evolui e fecha[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree, também depois de errar[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A1)[2m > [22mconvive com jiaren, meitian e zhonglou em qualquer ordem; os 4 fios fecham e os ecos cruzados aparecem[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A1)[2m > [22mpersistência no meio: o que houve guardado leva direto à Hé Jiě, sem pedir de novo nem ganhar outro XP[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A1)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A2)[2m > [22mpercurso completo: Fāng Lì → Hé Jiě → Sū Jìng, caderno evolui e fecha[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A2)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree, também depois de errar[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A2)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A2)[2m > [22mconvive com jiaren, meitian e zhonglou em qualquer ordem; os 4 fios fecham e os ecos cruzados aparecem[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A2)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A2)[2m > [22mpersistência no meio: o que houve guardado leva direto à Hé Jiě, sem pedir de novo nem ganhar outro XP[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (A2)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (B1)[2m > [22mpercurso completo: Fāng Lì → Hé Jiě → Sū Jìng, caderno evolui e fecha[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (B1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree, também depois de errar[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (B1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (B1)[2m > [22mconvive com jiaren, meitian e zhonglou em qualquer ordem; os 4 fios fecham e os ecos cruzados aparecem[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (B1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (B1)[2m > [22mpersistência no meio: o que houve guardado leva direto à Hé Jiě, sem pedir de novo nem ganhar outro XP[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mfio bangmang jogado (B1)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mbangmang: pinyin do A1 e ausência de « em A2/B1[2m > [22mA1 traz o pinyin exato entre «» (dicionário, sandhi de 不/一, pontuação final); A2 e B1 não[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mXi'an: 4 fios no caderno (#536)[2m > [22mpreserva os 10 moradores e soma zhonglou e bangmang a jiaren e meitian; metas missoes = 4[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/bangmang.test.ts[2m > [22mXi'an: 4 fios no caderno (#536)[2m > [22mmemória da cidade guarda zhonglou: e bangmang:[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: coerência do recado (jiaren)[2m > [22mo herói não chama o Lǎo Bái e fala dele como 他 no mesmo recado; quem atende é a irmã[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: pinyin do A1 nos 2 fios[2m > [22mjiaren: dicionário, sandhi de 不/一 e pontuação final; A2/B1 sem «[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: pinyin do A1 nos 2 fios[2m > [22mmeitian: dicionário, sandhi de 不/一 e pontuação final; A2/B1 sem «[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: produção própria (sayFree) nos 6 nós, nos 3 níveis, também depois da errada[2m > [22mA1[32m 49[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: produção própria (sayFree) nos 6 nós, nos 3 níveis, também depois da errada[2m > [22mA2[32m 29[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: produção própria (sayFree) nos 6 nós, nos 3 níveis, também depois da errada[2m > [22mB1[32m 33[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (A1)[2m > [22mabrir ambos, avançar A, avançar B, fechar B, fechar A: capítulo, caderno, próximo objetivo e seta[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (A1)[2m > [22mresetCityVisit no meio (um passo de cada) e no fim (tudo fechado): nada reabre e o XP não duplica[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (A1)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (A2)[2m > [22mabrir ambos, avançar A, avançar B, fechar B, fechar A: capítulo, caderno, próximo objetivo e seta[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (A2)[2m > [22mresetCityVisit no meio (um passo de cada) e no fim (tudo fechado): nada reabre e o XP não duplica[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (A2)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (B1)[2m > [22mabrir ambos, avançar A, avançar B, fechar B, fechar A: capítulo, caderno, próximo objetivo e seta[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (B1)[2m > [22mresetCityVisit no meio (um passo de cada) e no fim (tudo fechado): nada reabre e o XP não duplica[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: os 2 fios intercalados (B1)[2m > [22mrewardOnce: repetir a saída certa de um nó já feito não dá XP de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: integridade de Xi'an[2m > [22mos 10 moradores base seguem iguais; só os 6 dos fios ganharam um capítulo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: integridade de Xi'an[2m > [22mnenhum morador com capítulo novo mora num interior (game.ts pula capítulo seguinte de NPC de interior)[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: integridade de Xi'an[2m > [22mA1: o runBot fecha o começo sem tropeçar em capítulo dos fios[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: integridade de Xi'an[2m > [22mA2: o runBot fecha o começo sem tropeçar em capítulo dos fios[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: integridade de Xi'an[2m > [22mB1: o runBot fecha o começo sem tropeçar em capítulo dos fios[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts[2m > [22mrevisão #508: integridade de Xi'an[2m > [22mtoda flag dos fios fica na memória da cidade e todo Line.if dos nós novos é flag dos fios[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mmissão meitian: estrutura e norte[2m > [22mnão tem PREENCHER sobrando[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mmissão meitian: estrutura e norte[2m > [22mmesmos nós em A1/A2/B1, registrados na cidade (identidade referencial), cada um com saída certa[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mmissão meitian: estrutura e norte[2m > [22mos capítulos estão nos moradores existentes, sem mudar node/done/posição dos 10[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mmissão meitian: estrutura e norte[2m > [22mnorte: conferirNorte limpo e as lacunas do zh passam a ser ditas pelo jogador[32m 38[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mmissão meitian: estrutura e norte[2m > [22merrada no índice 0 reformula com uma das formas certas na boca do morador; curiosidade; saída fechar com producoes[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mmissão meitian: estrutura e norte[2m > [22mnenhuma Line.if usa as 9 flags antigas com toEqual estrito (só flags próprias dos fios)[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A1)[2m > [22mpercurso completo: Ā Qiáng → Lǎo Zhōu → Hé Jiě, caderno evolui e fecha[32m 20[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A1)[2m > [22mconvive com o jiaren em qualquer ordem e os ecos cruzados aparecem[32m 26[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A1)[2m > [22mpersistência no meio: a rotina guardada leva direto ao Lǎo Zhōu, sem pedir de novo nem ganhar outro XP[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A2)[2m > [22mpercurso completo: Ā Qiáng → Lǎo Zhōu → Hé Jiě, caderno evolui e fecha[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A2)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A2)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A2)[2m > [22mconvive com o jiaren em qualquer ordem e os ecos cruzados aparecem[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A2)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (A2)[2m > [22mpersistência no meio: a rotina guardada leva direto ao Lǎo Zhōu, sem pedir de novo nem ganhar outro XP[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (B1)[2m > [22mpercurso completo: Ā Qiáng → Lǎo Zhōu → Hé Jiě, caderno evolui e fecha[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (B1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (B1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (B1)[2m > [22mconvive com o jiaren em qualquer ordem e os ecos cruzados aparecem[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (B1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mfio meitian jogado (B1)[2m > [22mpersistência no meio: a rotina guardada leva direto ao Lǎo Zhōu, sem pedir de novo nem ganhar outro XP[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mmeitian: pinyin do A1 e ausência de « em A2/B1[2m > [22mA1 traz o pinyin exato entre «» na glosa; A2 e B1 não[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mXi'an: 4 fios no caderno (#484, #536)[2m > [22mpreserva os 10 moradores e soma zhonglou e bangmang a jiaren e meitian; metas missoes = 4[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts[2m > [22mXi'an: 4 fios no caderno (#484, #536)[2m > [22mmemória da cidade guarda jiaren: e meitian:[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mmissão jiaren: estrutura e norte[2m > [22mnão tem PREENCHER sobrando[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mmissão jiaren: estrutura e norte[2m > [22mmesmos nós em A1/A2/B1, registrados na cidade (identidade referencial), cada um com saída certa[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mmissão jiaren: estrutura e norte[2m > [22mos capítulos estão nos moradores existentes (sem ficha), sem mudar node/done/posição dos 10[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mmissão jiaren: estrutura e norte[2m > [22mnorte: conferirNorte limpo e as lacunas do zh passam a ser ditas pelo jogador[32m 41[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mmissão jiaren: estrutura e norte[2m > [22merrada no índice 0 reformula com uma das formas certas na boca do morador; curiosidade; saída fechar com producoes[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mmissão jiaren: estrutura e norte[2m > [22mnenhuma Line.if usa as 9 flags antigas com toEqual estrito (só flags próprias dos fios)[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A1)[2m > [22mpercurso completo: Sū Jìng → Fāng Lì → Liú Shīfu, caderno evolui e fecha[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A1)[2m > [22mconvive com o meitian em qualquer ordem e os ecos cruzados aparecem[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A1)[2m > [22mpersistência no meio: o recado guardado leva direto à Fāng Lì, sem pedir de novo nem ganhar outro XP[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A2)[2m > [22mpercurso completo: Sū Jìng → Fāng Lì → Liú Shīfu, caderno evolui e fecha[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A2)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A2)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A2)[2m > [22mconvive com o meitian em qualquer ordem e os ecos cruzados aparecem[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A2)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (A2)[2m > [22mpersistência no meio: o recado guardado leva direto à Fāng Lì, sem pedir de novo nem ganhar outro XP[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (B1)[2m > [22mpercurso completo: Sū Jìng → Fāng Lì → Liú Shīfu, caderno evolui e fecha[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (B1)[2m > [22mprodução própria de verdade: ao menos uma producoes rende producaoPropria via sayFree[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (B1)[2m > [22mnão disputa o começo: com flags vazias o objetivo é a Xiǎo Yún e nenhum capítulo novo abre[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (B1)[2m > [22mconvive com o meitian em qualquer ordem e os ecos cruzados aparecem[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (B1)[2m > [22mpersistência no fim: salvar + visita nova não reabre cenas nem duplica XP[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mfio jiaren jogado (B1)[2m > [22mpersistência no meio: o recado guardado leva direto à Fāng Lì, sem pedir de novo nem ganhar outro XP[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mjiaren: pinyin do A1 e ausência de « em A2/B1[2m > [22mA1 traz o pinyin exato entre «» na glosa; A2 e B1 não[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mXi'an: 4 fios no caderno (#484, #536)[2m > [22mpreserva os 10 moradores e soma zhonglou e bangmang a jiaren e meitian; metas missoes = 4[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts[2m > [22mXi'an: 4 fios no caderno (#484, #536)[2m > [22mmemória da cidade guarda jiaren: e meitian:[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/metas.test.ts[2m > [22mmetas das cidades[2m > [22mconta o que já está no jogo (Kyoto: Yasaka-no-tō, oficina e casa de chá com modelo próprio)[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/metas.test.ts[2m > [22mmetas das cidades[2m > [22mid do lote é determinístico: a mesma medida gera os mesmos ids (a fila nunca abre duas vezes)[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/metas.test.ts[2m > [22mmetas das cidades[2m > [22mmeta batida não gera item (os agentes param)[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/metas.test.ts[2m > [22mmetas das cidades[2m > [22mpedido leva a lista do que já existe para ninguém refazer[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/metas.test.ts[2m > [22mmetas das cidades[2m > [22ma fila nunca reemite lote já atingido (todas as cidades)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/metas.test.ts[2m > [22mmetas das cidades[2m > [22mXi'an bateu o lote de missões 4 sem reemitir xian-missoes-4 (issue #568)[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m220 passed[39m[22m[90m (220)[39m
+[2m   Start at [22m 14:36:11
+[2m   Duration [22m 10.34s[2m (tests 73%, import 23%, transform 4%)[22m
+
+[2m    Isolate [22m [33m8 workers spawned[39m[2m · ~130ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~907ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+> lexico
+> node scripts/lexico.mjs xian
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+Nada a corrigir em xian.
+matriz do currículo em dia
+dist/metas.json: xian.missoes = [4, 8]
+itens xian na fila: xian-missoes-6, xian-kit-12, xian-marcos-5, xian-interiores-2, xian-enfeites-3
+xian-missoes-6 presente: True | xian-missoes-4 presente: False

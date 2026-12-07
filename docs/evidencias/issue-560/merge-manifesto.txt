@@ -1,0 +1,596 @@
+== Integração origin/main → mission/518 (issue #560, parte r2t3 da #518) ==
+data: 2026-12-07T16:50:53Z
+branch: agente/560-integrar-a-main-atualizar-manifesto-offl
+HEAD antes do merge: fc4ad570064c3476c2ffe5b7c460f84b54a2254c
+origin/main mesclada: 9a6f0e1da9728db440036e154d9c14c65e1e337a
+merge-base anterior: 4b5262e28c5e433a2ceea10e4b472045d00d39f3
+
+-- contagem de clipes ANTES --
+manifest no HEAD (fc4ad57, formato antigo só Freiburg): 2091 clipes, sem campo city
+manifest na origin/main (9a6f0e1): 6209 clipes · freiburg 2342 · strasbourg 1984 · kyoto 1090 · cairo 181 · xian 612
+esperado após regenerar: 6209 + 134 (fios kara/matsuri de Kyoto) = 6343 · kyoto 1224
+
+-- git fetch origin main && git merge origin/main --
+Auto-merging docs/curriculo/matriz.md
+Merge made by the 'ort' strategy.
+ docs/constituicao.md                               |    22 +-
+ docs/contratos/narrativa-estado.md                 |     4 +-
+ docs/curriculo/README.md                           |     4 +-
+ docs/curriculo/matriz.md                           |   453 +-
+ docs/evidencias/issue-101/verificacao.txt          |   295 +
+ docs/evidencias/issue-115/build.txt                |    19 +
+ docs/evidencias/issue-115/check.txt                |   147 +
+ docs/evidencias/issue-115/escala.json              |   674 +
+ docs/evidencias/issue-115/git.txt                  |   168 +
+ docs/evidencias/issue-115/metricas.json            |   325 +
+ docs/evidencias/issue-115/peso.txt                 |    27 +
+ docs/evidencias/issue-115/turista.txt              |    61 +
+ docs/evidencias/issue-115/validar.txt              |    44 +
+ docs/evidencias/issue-126/build.txt                |    17 +
+ docs/evidencias/issue-126/check.txt                |   232 +
+ docs/evidencias/issue-126/consequencias.txt        |    56 +
+ docs/evidencias/issue-126/geometria-freiburg.txt   |    17 +
+ docs/evidencias/issue-126/turista.txt              |    59 +
+ docs/evidencias/issue-180/build.txt                |    20 +
+ docs/evidencias/issue-180/check.txt                |   337 +
+ .../issue-180/lexico-e-consequencias.txt           |   103 +
+ docs/evidencias/issue-180/turista.txt              |   101 +
+ .../issue-21/conferencia-final-fe7579d.txt         |   136 +
+ .../issue-21/merge-main-4d937bb-build.txt          |    38 +
+ .../issue-21/merge-main-4d937bb-check.txt          |  1148 +
+ .../issue-21/merge-main-4d937bb-consequencias.txt  |    94 +
+ .../issue-21/merge-main-4d937bb-lexico.txt         |    23 +
+ .../issue-21/merge-main-4d937bb-turista.txt        |   257 +
+ docs/evidencias/issue-21/merge-main-check.txt      |    62 +
+ docs/evidencias/issue-21/merge-main-f7639a4.txt    |   295 +
+ docs/evidencias/issue-21/merge-main-fe7579d.txt    |   193 +
+ docs/evidencias/issue-21/merge-main-pr46.txt       |   275 +
+ .../issue-21/merge-main-reconciliacao.txt          |   369 +
+ docs/evidencias/issue-21/reaplicacao-sobre-main.md |    28 +
+ docs/evidencias/issue-21/reconciliacao-7f7f75d.txt |   194 +
+ docs/evidencias/issue-21/revisao-merge-f7639a4.md  |    93 +
+ docs/evidencias/issue-21/revisao-merge-main.md     |    51 +
+ docs/evidencias/issue-21/robo-7f7f75d.json         |   174 +
+ docs/evidencias/issue-21/turista-7f7f75d.txt       |    83 +
+ docs/evidencias/issue-25/check-e-build.txt         |    55 +
+ docs/evidencias/issue-26/verificacao.md            |    29 +
+ docs/evidencias/issue-27/check-e-build.txt         |    46 +
+ docs/evidencias/issue-27/telemetria.json           |   127 +
+ docs/evidencias/issue-28/check-e-build.txt         |    56 +
+ docs/evidencias/issue-28/metricas.json             |    53 +
+ docs/evidencias/issue-39/check-e-build.txt         |    51 +
+ docs/evidencias/issue-39/metricas-freiburg.json    |   289 +
+ docs/evidencias/issue-44/auditoria.md              |   103 +
+ .../issue-44/check-compatibilidade-14.txt          |    52 +
+ docs/evidencias/issue-44/check-e-build.txt         |    31 +
+ docs/evidencias/issue-44/check-integrado-14.txt    |    90 +
+ .../diagnostico-validador-14-original.json         |    49 +
+ docs/evidencias/issue-44/metricas-finais.json      |   173 +
+ docs/evidencias/issue-44/reconciliacao-14.md       |    24 +
+ docs/evidencias/issue-44/reconciliar-14.patch      |   442 +
+ docs/evidencias/issue-454/verificacao.txt          |    20 +
+ docs/evidencias/issue-489/check-e-build.txt        |     7 +
+ docs/evidencias/issue-489/consequencias.txt        |     8 +
+ docs/evidencias/issue-489/lexico.txt               |     8 +
+ docs/evidencias/issue-489/turista.txt              |     8 +
+ docs/evidencias/issue-502/build.log                |    40 +
+ docs/evidencias/issue-502/check.log                |  1002 +
+ docs/evidencias/issue-502/consequencias.log        |    70 +
+ docs/evidencias/issue-502/curriculo-checar.log     |     5 +
+ docs/evidencias/issue-502/lexico.log               |    23 +
+ docs/evidencias/issue-502/metas-npcs-minimo7.log   |     5 +
+ docs/evidencias/issue-502/metas-strasbourg.log     |    29 +
+ docs/evidencias/issue-505/build.log                |    40 +
+ docs/evidencias/issue-505/check.log                |   194 +
+ docs/evidencias/issue-505/consequencias.log        |    71 +
+ docs/evidencias/issue-505/lexico.log               |    23 +
+ docs/evidencias/issue-505/metas-strasbourg.log     |    29 +
+ docs/evidencias/issue-505/testes-aceite.log        |    12 +
+ docs/evidencias/issue-513/build.log                |    40 +
+ docs/evidencias/issue-513/check.log                |  1006 +
+ docs/evidencias/issue-513/merge-resolucao.txt      |    29 +
+ docs/evidencias/issue-513/metas.log                |    35 +
+ docs/evidencias/issue-516/build.log                |    41 +
+ docs/evidencias/issue-516/check.log                |   195 +
+ docs/evidencias/issue-516/consequencias.log        |    72 +
+ docs/evidencias/issue-516/lexico.log               |    42 +
+ docs/evidencias/issue-516/metas-npcs-minimo7.log   |     6 +
+ docs/evidencias/issue-516/metas-strasbourg.log     |    30 +
+ docs/evidencias/issue-516/sonda-sayfree-depois.log |   117 +
+ docs/evidencias/issue-516/testes-aceite.log        |     3 +
+ docs/evidencias/issue-517/build.log                |    40 +
+ docs/evidencias/issue-517/check.log                |   194 +
+ docs/evidencias/issue-517/metas-depois.log         |    35 +
+ docs/evidencias/issue-519/build.txt                |     9 +
+ docs/evidencias/issue-519/check.txt                |     9 +
+ docs/evidencias/issue-519/metas.txt                |    34 +
+ docs/evidencias/issue-519/testes.txt               |    15 +
+ docs/evidencias/issue-524/build.txt                |     5 +
+ docs/evidencias/issue-524/check.txt                |     8 +
+ docs/evidencias/issue-524/escopo.txt               |    21 +
+ docs/evidencias/issue-524/metas.txt                |    34 +
+ docs/evidencias/issue-524/testes.txt               |     3 +
+ docs/evidencias/issue-526/build.log                |    41 +
+ docs/evidencias/issue-526/check.log                |   195 +
+ docs/evidencias/issue-526/metas.log                |    37 +
+ docs/evidencias/issue-526/vitest-alvo.log          |    15 +
+ docs/evidencias/issue-527/check.txt                |     9 +
+ docs/evidencias/issue-527/metas.txt                |    35 +
+ .../issue-527/testes-strasbourg-moradores.txt      |    12 +
+ docs/evidencias/issue-534/build.txt                |    38 +
+ docs/evidencias/issue-534/check.txt                |  1171 +
+ docs/evidencias/issue-534/curriculo-checar.txt     |     5 +
+ .../issue-534/gate-mundo-integridade.txt           |    15 +
+ docs/evidencias/issue-534/lexico.txt               |    23 +
+ docs/evidencias/issue-534/merge-resolucao.txt      |    33 +
+ .../evidencias/issue-534/metas-missoes-minimo4.txt |     5 +
+ docs/evidencias/issue-534/metas-xian.txt           |    28 +
+ docs/evidencias/issue-536/build.txt                |    40 +
+ docs/evidencias/issue-536/check.txt                |   194 +
+ docs/evidencias/issue-536/curriculo-checar.txt     |     6 +
+ docs/evidencias/issue-536/curriculo-zh-alvos.txt   |    13 +
+ .../issue-536/lexico-mapa-sementes-A1.txt          |    12 +
+ docs/evidencias/issue-536/lexico-xian.txt          |     6 +
+ .../evidencias/issue-536/metas-missoes-minimo4.txt |     6 +
+ docs/evidencias/issue-536/metas-xian.txt           |    28 +
+ docs/evidencias/issue-536/testes-afetados.txt      |    15 +
+ docs/evidencias/issue-537/build.log                |    38 +
+ docs/evidencias/issue-537/check.log                |  1167 +
+ docs/evidencias/issue-537/consequencias.log        |    92 +
+ docs/evidencias/issue-537/curriculo-fr.log         |    66 +
+ docs/evidencias/issue-537/lexico.log               |    23 +
+ docs/evidencias/issue-537/merge-resolucao.txt      |    46 +
+ docs/evidencias/issue-537/metas-npcs-min10.log     |     5 +
+ docs/evidencias/issue-537/metas-strasbourg.log     |    28 +
+ docs/evidencias/issue-540/README.md                |    31 +
+ docs/evidencias/issue-540/build.log                |    40 +
+ docs/evidencias/issue-540/check.log                |   194 +
+ docs/evidencias/issue-540/consequencias.log        |    68 +
+ docs/evidencias/issue-540/curriculo-fr.log         |    66 +
+ docs/evidencias/issue-540/lexico.log               |    23 +
+ docs/evidencias/issue-540/metas-npcs-min10.log     |     5 +
+ docs/evidencias/issue-540/metas-strasbourg.log     |    28 +
+ docs/evidencias/issue-541/build.txt                |    38 +
+ docs/evidencias/issue-541/check.txt                |  1171 +
+ docs/evidencias/issue-541/curriculo-checar.txt     |     5 +
+ docs/evidencias/issue-541/lexico.txt               |    23 +
+ docs/evidencias/issue-541/merge-resolucao.txt      |    25 +
+ docs/evidencias/issue-541/metas-cairo.txt          |    29 +
+ docs/evidencias/issue-541/metas-conversa-6.txt     |     5 +
+ docs/evidencias/issue-543/build.txt                |    41 +
+ docs/evidencias/issue-543/check.txt                |   195 +
+ docs/evidencias/issue-543/curriculo-checar.txt     |     6 +
+ docs/evidencias/issue-543/curriculo-zh-alvos.txt   |     4 +
+ docs/evidencias/issue-543/lexico-xian.txt          |     7 +
+ .../evidencias/issue-543/metas-missoes-minimo4.txt |     6 +
+ docs/evidencias/issue-543/metas-xian.txt           |    28 +
+ docs/evidencias/issue-544/README.md                |    65 +
+ docs/evidencias/issue-544/metas-depois.txt         |    24 +
+ docs/evidencias/issue-544/portoes.txt              |     5 +
+ docs/evidencias/issue-544/testes-aceite.txt        |     8 +
+ docs/evidencias/issue-548/README.md                |    18 +
+ docs/evidencias/issue-548/build.log                |    40 +
+ docs/evidencias/issue-548/check.log                |   194 +
+ docs/evidencias/issue-548/consequencias.log        |    68 +
+ docs/evidencias/issue-548/curriculo-checar.log     |     2 +
+ docs/evidencias/issue-548/curriculo-fr.log         |    66 +
+ docs/evidencias/issue-548/lexico.log               |    23 +
+ docs/evidencias/issue-548/metas-npcs-min10.log     |     5 +
+ docs/evidencias/issue-548/metas-strasbourg.log     |    28 +
+ docs/evidencias/issue-552/metas-conversa-6.txt     |     5 +
+ docs/evidencias/issue-552/portoes.txt              |     5 +
+ docs/evidencias/issue-552/testes-revisao.txt       |    29 +
+ docs/evidencias/issue-554/build.txt                |    38 +
+ docs/evidencias/issue-554/check.txt                |   191 +
+ .../issue-554/gate-mundo-integridade.txt           |    10 +
+ docs/evidencias/issue-554/lexico.txt               |    24 +
+ docs/evidencias/issue-554/merge-manifesto.txt      |    71 +
+ .../evidencias/issue-554/metas-missoes-minimo4.txt |     6 +
+ docs/evidencias/issue-554/metas-xian.txt           |    28 +
+ .../issue-75/merge-main-reconciliacao.txt          |   369 +
+ docs/evidencias/issue-83/build.txt                 |    17 +
+ docs/evidencias/issue-83/check.txt                 |   143 +
+ docs/evidencias/issue-83/escala.txt                |    70 +
+ docs/evidencias/issue-83/peso.txt                  |    26 +
+ docs/evidencias/issue-83/turista.txt               |    59 +
+ docs/evidencias/issue-83/validar.txt               |    43 +
+ docs/pedagogia.md                                  |     4 +-
+ docs/vault-patch.md                                |     1 +
+ index.html                                         |    74 +
+ public/voz/manifest.json                           | 49563 ++++++++++++++++++-
+ scripts/dados/regua-base.json                      |    66 +-
+ scripts/gerar-vozes.mjs                            |     6 +-
+ scripts/vozes.mjs                                  |    25 +-
+ server/app.test.ts                                 |   156 +-
+ src/content/cairo-saydaliyya.ts                    |   146 +
+ src/content/cairo.ts                               |    23 +-
+ src/content/conversa/cairo.ts                      |   284 +-
+ src/content/conversa/xian.ts                       |   130 +-
+ src/content/curriculo/arz.ts                       |    46 +-
+ src/content/curriculo/zh.ts                        |    11 +-
+ src/content/data/conhecimento.json                 |  1842 +
+ src/content/data/freiburg-mundo.json               |  2185 +
+ src/content/data/freiburg-storylets.json           |  1504 +
+ src/content/data/strasbourg-storylets.json         |  2596 +
+ src/content/desafios.ts                            |    37 +-
+ src/content/elenco.ts                              |   156 +
+ src/content/freiburg-mapa.ts                       |     4 +
+ src/content/freiburg-moradores.ts                  |     2 +-
+ src/content/freiburg.ts                            |    33 +-
+ src/content/rpg.ts                                 |   130 +-
+ src/content/strasbourg-colette.ts                  |   100 +
+ src/content/strasbourg-etienne.ts                  |    94 +
+ src/content/strasbourg-mapa.ts                     |     1 +
+ src/content/strasbourg-marguerite.ts               |   130 +
+ src/content/strasbourg-odile.ts                    |   102 +
+ src/content/strasbourg.ts                          |   138 +-
+ src/content/world.ts                               |    41 +-
+ src/content/xian-bangmang.ts                       |   312 +
+ src/content/xian-zhonglou.ts                       |   293 +
+ src/content/xian.ts                                |    20 +-
+ src/core/bangmang.test.ts                          |   337 +
+ src/core/bot.ts                                    |    15 +-
+ src/core/cairo-moradores-5.test.ts                 |    24 +-
+ src/core/cairo.test.ts                             |     9 +-
+ src/core/conhecimento.test.ts                      |   276 +
+ src/core/conhecimento.ts                           |   812 +
+ src/core/consequencias.test.ts                     |    47 +-
+ src/core/consequencias.ts                          |    26 +-
+ src/core/conversa/cairo-revisao-541.test.ts        |   304 +
+ src/core/conversa/cairo-revisao.test.ts            |   141 +
+ src/core/conversa/cairo.test.ts                    |   480 +
+ src/core/conversa/escrita.ts                       |    83 +
+ src/core/conversa/local.ts                         |    95 +-
+ src/core/conversa/motor.ts                         |    35 +-
+ src/core/conversa/prompt.ts                        |    17 +-
+ src/core/conversa/xian-revisao-524.test.ts         |   179 +
+ src/core/conversa/xian.test.ts                     |   192 +-
+ src/core/curriculo.test.ts                         |    58 +-
+ src/core/descobertas.test.ts                       |     5 +-
+ src/core/descobertas.ts                            |     5 +-
+ src/core/diario.test.ts                            |   218 +
+ src/core/diario.ts                                 |   198 +
+ src/core/encomendas-pr46.test.ts                   |   137 +
+ src/core/encomendas.ts                             |    45 +-
+ src/core/fournee.test.ts                           |     7 +-
+ src/core/game.ts                                   |   658 +-
+ src/core/jiaren.test.ts                            |    17 +-
+ src/core/meitian.test.ts                           |    10 +-
+ src/core/moradores.test.ts                         |    30 +
+ src/core/mundo-integrado.test.ts                   |   341 +
+ src/core/mundo-integridade.test.ts                 |   293 +
+ src/core/pedagogia.test.ts                         |     2 +-
+ src/core/pedagogia.ts                              |   182 +-
+ src/core/profissoes.test.ts                        |   394 +
+ src/core/profissoes.ts                             |   674 +
+ src/core/revisao-merge.test.ts                     |   117 +
+ src/core/rpg.test.ts                               |    57 +-
+ src/core/rpg.ts                                    |    61 +-
+ src/core/save-v3-compat.test.ts                    |   553 +
+ src/core/saydaliyya.test.ts                        |   319 +
+ src/core/storylets.test.ts                         |   288 +
+ src/core/storylets.ts                              |   600 +
+ src/core/strasbourg-moradores-10.test.ts           |   538 +
+ src/core/strasbourg-moradores-7.test.ts            |   499 +
+ src/core/strasbourg-moradores.test.ts              |    41 +-
+ src/core/theo-bis.test.ts                          |   224 +-
+ src/core/trabalho.test.ts                          |    12 +
+ src/core/turista.test.ts                           |    27 +-
+ src/core/turista.ts                                |    35 +-
+ src/core/types.ts                                  |    23 +-
+ src/core/validar-conteudo.test.ts                  |    31 +-
+ src/core/validar-conteudo.ts                       |   244 +-
+ src/core/validar-entrega.test.ts                   |     2 +-
+ src/core/validar-fronteiras.ts                     |    45 +
+ src/core/validar-storylets.ts                      |   395 +
+ src/core/world.test.ts                             |   254 +-
+ src/core/world.ts                                  |   304 +-
+ src/core/xian-fios-4-revisao.test.ts               |   369 +
+ src/core/xian-fios-revisao.test.ts                 |    35 +-
+ src/core/zhonglou.test.ts                          |   330 +
+ src/main.ts                                        |   223 +-
+ src/ui/acoes-heroi.ts                              |    13 +-
+ src/ui/descobertas-revisao.test.ts                 |     5 +-
+ src/ui/ficha.test.ts                               |    31 +-
+ src/ui/ficha.ts                                    |   154 +-
+ src/ui/guia.test.ts                                |   231 +
+ src/ui/guia.ts                                     |   498 +
+ src/ui/hud.test.ts                                 |   201 +-
+ src/ui/hud.ts                                      |   273 +-
+ src/ui/interior.test.ts                            |     2 +-
+ src/ui/memoria.test.ts                             |    65 +-
+ src/ui/minimapa.test.ts                            |    46 +-
+ src/ui/minimapa.ts                                 |     3 +-
+ src/ui/missao.test.ts                              |   121 +-
+ src/ui/missao.ts                                   |   297 +-
+ src/ui/painel.ts                                   |     9 +-
+ src/ui/pedagogia-bridge.ts                         |   183 +-
+ src/ui/seguranca-paineis.test.ts                   |    97 +
+ src/ui/theo-bis-ui.test.ts                         |   131 +-
+ src/ui/trem.test.ts                                |   123 +
+ src/ui/trem.ts                                     |   126 +-
+ vite.config.ts                                     |     9 +-
+ 297 files changed, 90768 insertions(+), 3227 deletions(-)
+ create mode 100644 docs/evidencias/issue-101/verificacao.txt
+ create mode 100644 docs/evidencias/issue-115/build.txt
+ create mode 100644 docs/evidencias/issue-115/check.txt
+ create mode 100644 docs/evidencias/issue-115/escala.json
+ create mode 100644 docs/evidencias/issue-115/git.txt
+ create mode 100644 docs/evidencias/issue-115/metricas.json
+ create mode 100644 docs/evidencias/issue-115/peso.txt
+ create mode 100644 docs/evidencias/issue-115/turista.txt
+ create mode 100644 docs/evidencias/issue-115/validar.txt
+ create mode 100644 docs/evidencias/issue-126/build.txt
+ create mode 100644 docs/evidencias/issue-126/check.txt
+ create mode 100644 docs/evidencias/issue-126/consequencias.txt
+ create mode 100644 docs/evidencias/issue-126/geometria-freiburg.txt
+ create mode 100644 docs/evidencias/issue-126/turista.txt
+ create mode 100644 docs/evidencias/issue-180/build.txt
+ create mode 100644 docs/evidencias/issue-180/check.txt
+ create mode 100644 docs/evidencias/issue-180/lexico-e-consequencias.txt
+ create mode 100644 docs/evidencias/issue-180/turista.txt
+ create mode 100644 docs/evidencias/issue-21/conferencia-final-fe7579d.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-4d937bb-build.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-4d937bb-check.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-4d937bb-consequencias.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-4d937bb-lexico.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-4d937bb-turista.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-check.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-f7639a4.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-fe7579d.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-pr46.txt
+ create mode 100644 docs/evidencias/issue-21/merge-main-reconciliacao.txt
+ create mode 100644 docs/evidencias/issue-21/reaplicacao-sobre-main.md
+ create mode 100644 docs/evidencias/issue-21/reconciliacao-7f7f75d.txt
+ create mode 100644 docs/evidencias/issue-21/revisao-merge-f7639a4.md
+ create mode 100644 docs/evidencias/issue-21/revisao-merge-main.md
+ create mode 100644 docs/evidencias/issue-21/robo-7f7f75d.json
+ create mode 100644 docs/evidencias/issue-21/turista-7f7f75d.txt
+ create mode 100644 docs/evidencias/issue-25/check-e-build.txt
+ create mode 100644 docs/evidencias/issue-26/verificacao.md
+ create mode 100644 docs/evidencias/issue-27/check-e-build.txt
+ create mode 100644 docs/evidencias/issue-27/telemetria.json
+ create mode 100644 docs/evidencias/issue-28/check-e-build.txt
+ create mode 100644 docs/evidencias/issue-28/metricas.json
+ create mode 100644 docs/evidencias/issue-39/check-e-build.txt
+ create mode 100644 docs/evidencias/issue-39/metricas-freiburg.json
+ create mode 100644 docs/evidencias/issue-44/auditoria.md
+ create mode 100644 docs/evidencias/issue-44/check-compatibilidade-14.txt
+ create mode 100644 docs/evidencias/issue-44/check-e-build.txt
+ create mode 100644 docs/evidencias/issue-44/check-integrado-14.txt
+ create mode 100644 docs/evidencias/issue-44/diagnostico-validador-14-original.json
+ create mode 100644 docs/evidencias/issue-44/metricas-finais.json
+ create mode 100644 docs/evidencias/issue-44/reconciliacao-14.md
+ create mode 100644 docs/evidencias/issue-44/reconciliar-14.patch
+ create mode 100644 docs/evidencias/issue-454/verificacao.txt
+ create mode 100644 docs/evidencias/issue-489/check-e-build.txt
+ create mode 100644 docs/evidencias/issue-489/consequencias.txt
+ create mode 100644 docs/evidencias/issue-489/lexico.txt
+ create mode 100644 docs/evidencias/issue-489/turista.txt
+ create mode 100644 docs/evidencias/issue-502/build.log
+ create mode 100644 docs/evidencias/issue-502/check.log
+ create mode 100644 docs/evidencias/issue-502/consequencias.log
+ create mode 100644 docs/evidencias/issue-502/curriculo-checar.log
+ create mode 100644 docs/evidencias/issue-502/lexico.log
+ create mode 100644 docs/evidencias/issue-502/metas-npcs-minimo7.log
+ create mode 100644 docs/evidencias/issue-502/metas-strasbourg.log
+ create mode 100644 docs/evidencias/issue-505/build.log
+ create mode 100644 docs/evidencias/issue-505/check.log
+ create mode 100644 docs/evidencias/issue-505/consequencias.log
+ create mode 100644 docs/evidencias/issue-505/lexico.log
+ create mode 100644 docs/evidencias/issue-505/metas-strasbourg.log
+ create mode 100644 docs/evidencias/issue-505/testes-aceite.log
+ create mode 100644 docs/evidencias/issue-513/build.log
+ create mode 100644 docs/evidencias/issue-513/check.log
+ create mode 100644 docs/evidencias/issue-513/merge-resolucao.txt
+ create mode 100644 docs/evidencias/issue-513/metas.log
+ create mode 100644 docs/evidencias/issue-516/build.log
+ create mode 100644 docs/evidencias/issue-516/check.log
+ create mode 100644 docs/evidencias/issue-516/consequencias.log
+ create mode 100644 docs/evidencias/issue-516/lexico.log
+ create mode 100644 docs/evidencias/issue-516/metas-npcs-minimo7.log
+ create mode 100644 docs/evidencias/issue-516/metas-strasbourg.log
+ create mode 100644 docs/evidencias/issue-516/sonda-sayfree-depois.log
+ create mode 100644 docs/evidencias/issue-516/testes-aceite.log
+ create mode 100644 docs/evidencias/issue-517/build.log
+ create mode 100644 docs/evidencias/issue-517/check.log
+ create mode 100644 docs/evidencias/issue-517/metas-depois.log
+ create mode 100644 docs/evidencias/issue-519/build.txt
+ create mode 100644 docs/evidencias/issue-519/check.txt
+ create mode 100644 docs/evidencias/issue-519/metas.txt
+ create mode 100644 docs/evidencias/issue-519/testes.txt
+ create mode 100644 docs/evidencias/issue-524/build.txt
+ create mode 100644 docs/evidencias/issue-524/check.txt
+ create mode 100644 docs/evidencias/issue-524/escopo.txt
+ create mode 100644 docs/evidencias/issue-524/metas.txt
+ create mode 100644 docs/evidencias/issue-524/testes.txt
+ create mode 100644 docs/evidencias/issue-526/build.log
+ create mode 100644 docs/evidencias/issue-526/check.log
+ create mode 100644 docs/evidencias/issue-526/metas.log
+ create mode 100644 docs/evidencias/issue-526/vitest-alvo.log
+ create mode 100644 docs/evidencias/issue-527/check.txt
+ create mode 100644 docs/evidencias/issue-527/metas.txt
+ create mode 100644 docs/evidencias/issue-527/testes-strasbourg-moradores.txt
+ create mode 100644 docs/evidencias/issue-534/build.txt
+ create mode 100644 docs/evidencias/issue-534/check.txt
+ create mode 100644 docs/evidencias/issue-534/curriculo-checar.txt
+ create mode 100644 docs/evidencias/issue-534/gate-mundo-integridade.txt
+ create mode 100644 docs/evidencias/issue-534/lexico.txt
+ create mode 100644 docs/evidencias/issue-534/merge-resolucao.txt
+ create mode 100644 docs/evidencias/issue-534/metas-missoes-minimo4.txt
+ create mode 100644 docs/evidencias/issue-534/metas-xian.txt
+ create mode 100644 docs/evidencias/issue-536/build.txt
+ create mode 100644 docs/evidencias/issue-536/check.txt
+ create mode 100644 docs/evidencias/issue-536/curriculo-checar.txt
+ create mode 100644 docs/evidencias/issue-536/curriculo-zh-alvos.txt
+ create mode 100644 docs/evidencias/issue-536/lexico-mapa-sementes-A1.txt
+ create mode 100644 docs/evidencias/issue-536/lexico-xian.txt
+ create mode 100644 docs/evidencias/issue-536/metas-missoes-minimo4.txt
+ create mode 100644 docs/evidencias/issue-536/metas-xian.txt
+ create mode 100644 docs/evidencias/issue-536/testes-afetados.txt
+ create mode 100644 docs/evidencias/issue-537/build.log
+ create mode 100644 docs/evidencias/issue-537/check.log
+ create mode 100644 docs/evidencias/issue-537/consequencias.log
+ create mode 100644 docs/evidencias/issue-537/curriculo-fr.log
+ create mode 100644 docs/evidencias/issue-537/lexico.log
+ create mode 100644 docs/evidencias/issue-537/merge-resolucao.txt
+ create mode 100644 docs/evidencias/issue-537/metas-npcs-min10.log
+ create mode 100644 docs/evidencias/issue-537/metas-strasbourg.log
+ create mode 100644 docs/evidencias/issue-540/README.md
+ create mode 100644 docs/evidencias/issue-540/build.log
+ create mode 100644 docs/evidencias/issue-540/check.log
+ create mode 100644 docs/evidencias/issue-540/consequencias.log
+ create mode 100644 docs/evidencias/issue-540/curriculo-fr.log
+ create mode 100644 docs/evidencias/issue-540/lexico.log
+ create mode 100644 docs/evidencias/issue-540/metas-npcs-min10.log
+ create mode 100644 docs/evidencias/issue-540/metas-strasbourg.log
+ create mode 100644 docs/evidencias/issue-541/build.txt
+ create mode 100644 docs/evidencias/issue-541/check.txt
+ create mode 100644 docs/evidencias/issue-541/curriculo-checar.txt
+ create mode 100644 docs/evidencias/issue-541/lexico.txt
+ create mode 100644 docs/evidencias/issue-541/merge-resolucao.txt
+ create mode 100644 docs/evidencias/issue-541/metas-cairo.txt
+ create mode 100644 docs/evidencias/issue-541/metas-conversa-6.txt
+ create mode 100644 docs/evidencias/issue-543/build.txt
+ create mode 100644 docs/evidencias/issue-543/check.txt
+ create mode 100644 docs/evidencias/issue-543/curriculo-checar.txt
+ create mode 100644 docs/evidencias/issue-543/curriculo-zh-alvos.txt
+ create mode 100644 docs/evidencias/issue-543/lexico-xian.txt
+ create mode 100644 docs/evidencias/issue-543/metas-missoes-minimo4.txt
+ create mode 100644 docs/evidencias/issue-543/metas-xian.txt
+ create mode 100644 docs/evidencias/issue-544/README.md
+ create mode 100644 docs/evidencias/issue-544/metas-depois.txt
+ create mode 100644 docs/evidencias/issue-544/portoes.txt
+ create mode 100644 docs/evidencias/issue-544/testes-aceite.txt
+ create mode 100644 docs/evidencias/issue-548/README.md
+ create mode 100644 docs/evidencias/issue-548/build.log
+ create mode 100644 docs/evidencias/issue-548/check.log
+ create mode 100644 docs/evidencias/issue-548/consequencias.log
+ create mode 100644 docs/evidencias/issue-548/curriculo-checar.log
+ create mode 100644 docs/evidencias/issue-548/curriculo-fr.log
+ create mode 100644 docs/evidencias/issue-548/lexico.log
+ create mode 100644 docs/evidencias/issue-548/metas-npcs-min10.log
+ create mode 100644 docs/evidencias/issue-548/metas-strasbourg.log
+ create mode 100644 docs/evidencias/issue-552/metas-conversa-6.txt
+ create mode 100644 docs/evidencias/issue-552/portoes.txt
+ create mode 100644 docs/evidencias/issue-552/testes-revisao.txt
+ create mode 100644 docs/evidencias/issue-554/build.txt
+ create mode 100644 docs/evidencias/issue-554/check.txt
+ create mode 100644 docs/evidencias/issue-554/gate-mundo-integridade.txt
+ create mode 100644 docs/evidencias/issue-554/lexico.txt
+ create mode 100644 docs/evidencias/issue-554/merge-manifesto.txt
+ create mode 100644 docs/evidencias/issue-554/metas-missoes-minimo4.txt
+ create mode 100644 docs/evidencias/issue-554/metas-xian.txt
+ create mode 100644 docs/evidencias/issue-75/merge-main-reconciliacao.txt
+ create mode 100644 docs/evidencias/issue-83/build.txt
+ create mode 100644 docs/evidencias/issue-83/check.txt
+ create mode 100644 docs/evidencias/issue-83/escala.txt
+ create mode 100644 docs/evidencias/issue-83/peso.txt
+ create mode 100644 docs/evidencias/issue-83/turista.txt
+ create mode 100644 docs/evidencias/issue-83/validar.txt
+ create mode 100644 src/content/cairo-saydaliyya.ts
+ create mode 100644 src/content/data/conhecimento.json
+ create mode 100644 src/content/data/freiburg-mundo.json
+ create mode 100644 src/content/data/freiburg-storylets.json
+ create mode 100644 src/content/data/strasbourg-storylets.json
+ create mode 100644 src/content/strasbourg-colette.ts
+ create mode 100644 src/content/strasbourg-etienne.ts
+ create mode 100644 src/content/strasbourg-marguerite.ts
+ create mode 100644 src/content/strasbourg-odile.ts
+ create mode 100644 src/content/xian-bangmang.ts
+ create mode 100644 src/content/xian-zhonglou.ts
+ create mode 100644 src/core/bangmang.test.ts
+ create mode 100644 src/core/conhecimento.test.ts
+ create mode 100644 src/core/conhecimento.ts
+ create mode 100644 src/core/conversa/cairo-revisao-541.test.ts
+ create mode 100644 src/core/conversa/cairo-revisao.test.ts
+ create mode 100644 src/core/conversa/cairo.test.ts
+ create mode 100644 src/core/conversa/xian-revisao-524.test.ts
+ create mode 100644 src/core/diario.test.ts
+ create mode 100644 src/core/diario.ts
+ create mode 100644 src/core/encomendas-pr46.test.ts
+ create mode 100644 src/core/mundo-integrado.test.ts
+ create mode 100644 src/core/mundo-integridade.test.ts
+ create mode 100644 src/core/profissoes.test.ts
+ create mode 100644 src/core/profissoes.ts
+ create mode 100644 src/core/revisao-merge.test.ts
+ create mode 100644 src/core/save-v3-compat.test.ts
+ create mode 100644 src/core/saydaliyya.test.ts
+ create mode 100644 src/core/storylets.test.ts
+ create mode 100644 src/core/storylets.ts
+ create mode 100644 src/core/strasbourg-moradores-10.test.ts
+ create mode 100644 src/core/strasbourg-moradores-7.test.ts
+ create mode 100644 src/core/validar-fronteiras.ts
+ create mode 100644 src/core/validar-storylets.ts
+ create mode 100644 src/core/xian-fios-4-revisao.test.ts
+ create mode 100644 src/core/zhonglou.test.ts
+ create mode 100644 src/ui/guia.test.ts
+ create mode 100644 src/ui/guia.ts
+ create mode 100644 src/ui/seguranca-paineis.test.ts
+ create mode 100644 src/ui/trem.test.ts
+
+-- conferências pós-merge --
+git merge-base --is-ancestor origin/main HEAD → exit 0 ✓
+HEAD após merge: c2b04b7dd902b2f67315ae331577146b9a055c62
+
+-- arquivos de t1/t2 intactos (diff fc4ad57..HEAD vazio = ✓) --
+✓ src/content/kyoto-kara.ts
+✓ src/content/kyoto-matsuri.ts
+✓ src/content/kyoto.ts
+✓ src/core/kara.test.ts
+✓ src/core/matsuri.test.ts
+✓ src/core/kyoto-fios-revisao.test.ts
+✓ src/core/kyoto-mapa.test.ts
+✓ src/content/kyoto-licoes
+✓ src/content/conversa/kyoto.ts
+✓ src/content/curriculo/ja.ts
+
+-- teste gate não afrouxado (diff origin/main vazio = ✓) --
+✓ src/core/mundo-integridade.test.ts idêntico à origin/main
+
+-- estado do manifesto logo após o merge (versão da main, antes de regenerar) --
+clipes: 6209 · kyoto: 1090 · sakura-1t03pcb presente: false
+
+-- MP3s reais em public/voz/ --
+public/voz/hug-zjgggl.mp3
+public/voz/passant-100m2cr.mp3
+public/voz/passant-19j0422.mp3
+public/voz/passant-1c78hmr.mp3
+public/voz/yilmaz-7qsvv6.mp3
+public/voz/yilmaz-za7y3t.mp3
+
+== node scripts/vozes.mjs (1ª execução, 100% offline, sem ElevenLabs) ==
+clipes 6343 · faltam 6337 · caracteres a gerar 276684 {"lena":2923,"hug":12897,"joris":8841,"yilmaz":6131,"meier":6850,"hoffmann":6218,"mia":3642,"sommer":8731,"lenz":5637,"seidel":7936,"vogt":4800,"nico":7462,"selin":4285,"gast":204,"ana":1185,"haruto":2506,"kind":7711,"schild":4727,"passant":5328,"mosaik":540,"hanna":3165,"opa":2203,"klara":2168,"lukas":2489,"weber":3036,"roux":26206,"theo":26655,"henri":23119,"lucie":11547,"bastien":10022,"plaque":4752,"touriste":383,"mathis":6403,"odile":1702,"colette":1579,"etienne":1585,"marguerite":2295,"camille":1819,"tanaka":670,"mei":146,"sakura":1023,"yuki":1374,"fumiko":1253,"daiki":1559,"kazuo":1265,"kosei":1391,"keiji":102,"ren":1392,"memo":112,"risuto":32,"aoi":1440,"sora":2124,"sota":1358,"naoko":700,"sato":836,"sato_placa":2,"kenji":1513,"yamada":1246,"mika":1245,"sayyid":674,"hasan":728,"salma":1298,"nadia":1107,"karim":1044,"tarek":1413,"xiaoyun":538,"laoma":437,"laobai":595,"yangayi":421,"laozhou":1369,"hejie":1398,"liushifu":1236,"aqiang":1258,"fangli":1298,"sujing":1405}
+clipes main: 6209 → novo: 6343
+novos: 134 · perdidos da main: 0
+novos por voz: {"sakura":29,"yuki":19,"sota":21,"sora":26,"daiki":17,"kenji":22}
+todos novos são kyoto/ja: true
+sakura-1t03pcb: {"id":"sakura-1t03pcb","file":"sakura-1t03pcb.mp3","voice":"sakura","scene":"A1 sakura_kara","city":"kyoto","lang":"ja","de":"こんにちは！ようこそ！","pt":"«Konnichiwa! Yōkoso!» Olá! Bem-vindo!"}
+clipes da main com metadados alterados: 0
+mp3s em disco: 6 hug-zjgggl.mp3, passant-100m2cr.mp3, passant-19j0422.mp3, passant-1c78hmr.mp3, yilmaz-7qsvv6.mp3, yilmaz-za7y3t.mp3
+clipes com bytes/sha256: 6
+✓ hug-zjgggl.mp3 bytes 51034 = 51034 · sha256 6597d7140aa7e324… bate
+✓ yilmaz-7qsvv6.mp3 bytes 103278 = 103278 · sha256 4d58c6077f5893cc… bate
+✓ yilmaz-za7y3t.mp3 bytes 48526 = 48526 · sha256 806c5fd0f53eb731… bate
+✓ passant-100m2cr.mp3 bytes 71921 = 71921 · sha256 ca6616701994bd47… bate
+✓ passant-19j0422.mp3 bytes 88640 = 88640 · sha256 65fa2d38e27a0912… bate
+✓ passant-1c78hmr.mp3 bytes 82370 = 82370 · sha256 e3f99269e12d6b1b… bate
+conjunto gravado == conjunto em disco: true
+voices/model/flow_id preservados: true true true
+langs: ["de","fr","ja","arz","zh"]
+
+== docs/curriculo/matriz.md após auto-merge ==
+$ npm run curriculo -- --checar
+
+matriz do currículo em dia
+exit 0 → matriz em dia, sem necessidade de regenerar
+
+== idempotência: 2ª execução de node scripts/vozes.mjs (após commit) ==
+a095ec5a2a462d71f03f3516eed646e3aa4a6ef6e37aa06c9b9c73c326c49386  public/voz/manifest.json
+clipes 6343 · faltam 6337 · caracteres a gerar 276684 {"lena":2923,"hug":12897,"joris":8841,"yilmaz":6131,"meier":6850,"hoffmann":6218,"mia":3642,"sommer":8731,"lenz":5637,"seidel":7936,"vogt":4800,"nico":7462,"selin":4285,"gast":204,"ana":1185,"haruto":2506,"kind":7711,"schild":4727,"passant":5328,"mosaik":540,"hanna":3165,"opa":2203,"klara":2168,"lukas":2489,"weber":3036,"roux":26206,"theo":26655,"henri":23119,"lucie":11547,"bastien":10022,"plaque":4752,"touriste":383,"mathis":6403,"odile":1702,"colette":1579,"etienne":1585,"marguerite":2295,"camille":1819,"tanaka":670,"mei":146,"sakura":1023,"yuki":1374,"fumiko":1253,"daiki":1559,"kazuo":1265,"kosei":1391,"keiji":102,"ren":1392,"memo":112,"risuto":32,"aoi":1440,"sora":2124,"sota":1358,"naoko":700,"sato":836,"sato_placa":2,"kenji":1513,"yamada":1246,"mika":1245,"sayyid":674,"hasan":728,"salma":1298,"nadia":1107,"karim":1044,"tarek":1413,"xiaoyun":538,"laoma":437,"laobai":595,"yangayi":421,"laozhou":1369,"hejie":1398,"liushifu":1236,"aqiang":1258,"fangli":1298,"sujing":1405}
+a095ec5a2a462d71f03f3516eed646e3aa4a6ef6e37aa06c9b9c73c326c49386  public/voz/manifest.json
+$ git diff -- public/voz/manifest.json
+(vazio = ✓ idempotente)
+$ git status --porcelain
+ M docs/evidencias/issue-518/merge-manifesto.txt
+(vazio = ✓)

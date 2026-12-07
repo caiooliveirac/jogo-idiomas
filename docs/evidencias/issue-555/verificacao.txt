@@ -1,0 +1,35 @@
+# Verificação completa — issue #555 (Strasbourg conversa livre 0 → 3)
+
+Comandos rodados no container (Node 24), sem navegador, sem API paga:
+
+## npm run check  → exit 0
+  tsc -p .                       → 0 erros
+  vitest run (suíte inteira)     → 160 arquivos, 2802 testes, todos passando
+                                   (único ajuste necessário: src/ui/trilha.test.ts conta as lições
+                                    medidas de fr; a nova lição fr.licao.jogo-strasbourg-00 leva 13 → 14)
+  node scripts/peso.mjs          → OK
+  node scripts/curriculo.mjs --checar → matriz atualizada (npm run curriculo regenerou docs/curriculo/matriz.md)
+  node scripts/validar-entrega.mjs → OK
+  node scripts/escala.mjs        → todos os OK (alturaTela, velocidadeMps, percursoCompleto, …)
+
+## npm run build  → exit 0
+  vite build (cliente)           → ✓ built (avisos de chunk > 900 kB e dynamic import são pré-existentes)
+  scripts/escala.mjs --json      → dist/escala.json
+  scripts/metas.mjs --json       → dist/metas.json
+  vite build -c server/vite.config.ts → dist-server/conversa.mjs ✓ built
+
+## Suíte de aceite (npx vitest run src/core/conversa server src/core/curriculo.test.ts
+##                  src/core/cairo.test.ts src/ui/conversa-livre.test.ts src/ui/trilha.test.ts)
+  → 14 arquivos, 396 testes, todos passando (ver testes.txt)
+
+## Pureza e fronteiras
+  src/content/conversa/strasbourg.ts: só `import type` de core/conversa/tipos.ts;
+    validateContentPurity('conversa/strasbourg.ts', …) === [] (testado).
+  grep por api_key/anthropic/openai/elevenlabs/sk-/fetch(/http nos arquivos novos/alterados de src/: nenhum.
+  Nenhum arquivo de cena/mapa antigo de Strasbourg alterado (src/content/strasbourg*.ts,
+    interiores.ts, rpg.ts intactos); fichas/percursos de outras cidades intactos.
+
+## Regra global de preço (src/core/cairo.test.ts:199) — toda oferta = cost das cenas do próprio morador
+  roux:   croissant 120, pain 150, cafe-fr 180   (strasbourg.ts, strasbourg-roux.ts)
+  lucie:  tarte-flambee 900, jus-pomme 300        (strasbourg-praca.ts)
+  bastien: sem oferece (não vende)
