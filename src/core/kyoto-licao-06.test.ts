@@ -202,6 +202,80 @@ describe('Kyoto · Daiki: percurso nos três níveis', () => {
   })
 })
 
+// Regressão da revisão adversarial #403: o `sayFree` casa por igualdade exata com `producoes`
+// antes do fuzzy (`matchChoice`), que filtra partículas は/を/に/で e empata com o erro `choices[0]`.
+// Sem a variante em `producoes`, uma fala certa caía no erro (reply contraditório) ou não era
+// reconhecida. Estes testes travam o roteamento de toda a tabela de reconhecimento e dos erros.
+describe('Kyoto · Daiki (#403): roteamento do sayFree — toda variante certa avança, erro e info se distinguem', () => {
+  const PROX: (string | null)[] = ['daiki_tennai', 'daiki_sara', null]
+  const certaDe = (lv: Level, no: string) => kyoto.dialog[lv][no].choices.find(c => c.ok && !c.info)!
+
+  it('cada string de `producoes` da escolha certa avança para o nó correto nos 3 níveis', () => {
+    for (const lv of LEVELS) for (let i = 0; i < NOS.length; i++) {
+      for (const p of certaDe(lv, NOS[i]).producoes ?? []) {
+        const g = chegar(i, lv)
+        const r = sayFree(g, p)
+        expect(r?.ok, `${lv}/${NOS[i]}: "${p}"`).toBe(true)
+        expect(r?.info, `${lv}/${NOS[i]}: "${p}"`).toBeFalsy()
+        expect(g.state.node, `${lv}/${NOS[i]}: "${p}"`).toBe(PROX[i])
+      }
+    }
+  })
+
+  it('as formas erradas continuam caindo no erro (não foram engolidas pelas producoes), com e sem pontuação', () => {
+    const erros = ['魚をします', 'いち、店内で。', 'おさらがください'] as const
+    for (const lv of LEVELS) for (let i = 0; i < NOS.length; i++) for (const forma of [erros[i], erros[i] + '。']) {
+      const g = chegar(i, lv)
+      const r = sayFree(g, forma)
+      expect(r, `${lv}/${NOS[i]}: "${forma}"`).not.toBeNull()
+      expect(r!.ok, `${lv}/${NOS[i]}: "${forma}"`).toBe(false)
+      expect(g.state.node, `${lv}/${NOS[i]}: "${forma}"`).toBe(NOS[i])
+    }
+  })
+
+  it('as perguntas de informação continuam indo para info, sem avançar o nó', () => {
+    const infos = ['うどんはありますか', 'いすはありますか', 'おちゃはありますか'] as const
+    for (const lv of LEVELS) for (let i = 0; i < NOS.length; i++) {
+      const g = chegar(i, lv)
+      const r = sayFree(g, infos[i])
+      expect(r?.info, `${lv}/${NOS[i]}: "${infos[i]}"`).toBe(true)
+      expect(g.state.node, `${lv}/${NOS[i]}: "${infos[i]}"`).toBe(NOS[i])
+    }
+  })
+
+  it('variantes naturais que antes caíam no erro ou sumiam agora avançam (âncora da #403)', () => {
+    // [nó, fala] — todas eram ERRO! ou NULL! na sonda da revisão antes da correção.
+    const antesFalhas: [number, string][] = [
+      [0, '魚にします、おねがいします。'], [0, 'さかなにします、おねがいします'], [0, 'にくにします、おねがいします'],
+      [1, '店内で。'], [1, '店内で、ふたつ。'], [1, 'てんないで、ひとつ。'], [1, '店内で、みっつください。'],
+      [1, 'もちかえりで、ひとつください'], [1, '持ち帰りで、ひとつ。'], [1, 'ふたつください'], [1, 'みっつください'],
+      [1, 'てんないで'], [1, '持ち帰りで。'], [1, 'もちかえりで'], [1, '持ち帰りで、みっつ。'],
+      [1, 'もちかえりで、ふたつください'], [1, 'ひとつください'], [1, 'てんないで、みっつ。'], [1, 'もちかえりで、みっつ。'],
+      [2, 'おさらください'], [2, 'おはしをください'], [2, 'おちゃ、ください'], [2, 'おちゃください'],
+      [2, 'おさらとおちゃをください'], [2, 'おさらとおちゃ、ください'], [2, 'おはしください'], [2, 'おはし、おねがいします'],
+    ]
+    for (const lv of LEVELS) for (const [i, fala] of antesFalhas) {
+      const g = chegar(i, lv)
+      const r = sayFree(g, fala)
+      expect(r?.ok, `${lv}/${NOS[i]}: "${fala}"`).toBe(true)
+      expect(r?.info, `${lv}/${NOS[i]}: "${fala}"`).toBeFalsy()
+      expect(g.state.node, `${lv}/${NOS[i]}: "${fala}"`).toBe(PROX[i])
+    }
+  })
+
+  it('o reply do erro não contradiz a fala certa: pedir chá/hashi/prato com を não recebe correção de が', () => {
+    // A fala certa roteada para a escolha certa recebe o reply neutro (não nomeia o item),
+    // nunca o reply do erro que falaria de「おさら」para quem pediu chá ou hashi.
+    for (const lv of LEVELS) for (const fala of ['おはしをください', 'おちゃ、ください', 'おさらください']) {
+      const g = chegar(2, lv)
+      sayFree(g, fala)
+      const mostrado = g.state.shown.map(l => l.de).join(' ')
+      expect(mostrado, `${lv}: "${fala}"`).not.toContain('「おさら、ください」ですね')
+      expect(mostrado, `${lv}: "${fala}"`).not.toContain('「が」は使いません')
+    }
+  })
+})
+
 describe('Kyoto · Daiki: suporte e consequências', () => {
   it('A1 traz romaji «...» nas falas e respostas, com fala curta; A2/B1 não trazem «»', () => {
     for (const no of NOS) {

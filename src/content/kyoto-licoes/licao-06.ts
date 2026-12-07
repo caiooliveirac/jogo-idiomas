@@ -22,6 +22,18 @@ const ITENS_06 = [
   'ja.esc.kanji-a1-l06',
 ]
 
+// Matriz de pedidos do nó `daiki_tennai`: lugar (comer aqui / levar) × quantidade × forma de pedir.
+// O `sayFree` casa por igualdade exata (answerKey) antes do fuzzy; sem a variante, o fuzzy empata
+// com o erro `いち、店内で。` (partículas は/を/に/で são filtradas) e corrige quem já acertou.
+// Kanji e hiragana são chaves distintas: os dois entram. Glosa/romaji não se aplicam a `producoes`.
+const LUGARES = [['店内で', 'てんないで'], ['持ち帰りで', 'もちかえりで']] as const
+const QUANTIDADES = ['ひとつ', 'ふたつ', 'みっつ'] as const
+const PEDIDOS = ['おねがいします', 'ください'] as const
+const PEDIR_TENNAI = LUGARES.flatMap(([k, h]) => QUANTIDADES.flatMap(q => [
+  ...PEDIDOS.flatMap(p => [`${k}、${q}${p}。`, `${h}、${q}${p}`]),
+  `${k}、${q}。`, `${h}、${q}`,
+]))
+
 function dialogo(n: Level): Dialog {
   const r = (t: T) => t[n]
   const pt = (romaji: string, sentido: string) => (n === 'A1' ? `«${romaji}» ${sentido}` : sentido)
@@ -133,6 +145,12 @@ function dialogo(n: Level): Dialog {
             'じゃあ、肉にします。',
             'じゃあ、にくにします',
             '魚が好きです。魚にします。',
+            // Com pedido junto: sem estas, o fuzzy empata com o erro `魚をします。` (を/に filtradas)
+            // e o Daiki "corrige" a partícula que o jogador já usou certa (#403).
+            '魚にします、おねがいします。',
+            'さかなにします、おねがいします',
+            '肉にします、おねがいします。',
+            'にくにします、おねがいします',
           ],
           // Neutro: serve para peixe, carne ou dango.
           reply: [{
@@ -221,14 +239,20 @@ function dialogo(n: Level): Dialog {
           pt: 'Para comer aqui, um, por favor.',
           ok: true,
           producoes: [
-            '店内で、ひとつおねがいします。',
-            'てんないで、ひとつおねがいします',
-            '店内で、ひとつ。',
-            '持ち帰りで、ふたつおねがいします。',
-            'もちかえりで、ふたつおねがいします',
-            '持ち帰りで、みっつください。',
-            'もちかえりで、みっつください',
+            // lugar × quantidade × pedido, em kanji e hiragana (matriz completa acima)
+            ...PEDIR_TENNAI,
+            // Só o lugar: responde à 1ª pergunta; o reply neutro não presume quantidade (#403).
+            '店内で。',
+            'てんないで',
+            '持ち帰りで。',
+            'もちかえりで',
+            // Só a quantidade (simétrico ao lugar só; o reply neutro não presume o lugar).
             'ひとつ、おねがいします。',
+            'ふたつ、おねがいします。',
+            'みっつ、おねがいします',
+            'ひとつください',
+            'ふたつください',
+            'みっつください',
           ],
           // Neutro: vale para comer aqui ou levar, e para qualquer quantidade.
           reply: [{
@@ -323,6 +347,16 @@ function dialogo(n: Level): Dialog {
             'おちゃ、おねがいします',
             'おはし、ください。',
             'おさらとおちゃ、おねがいします。',
+            // Variantes naturais que o fuzzy empataba com o erro `おさらがください。` ou não
+            // reconhecia: o reply do erro falaria de prato para quem pediu chá/hashi (#403).
+            'おさらください',
+            'おはしをください',
+            'おはしください',
+            'おはし、おねがいします',
+            'おちゃ、ください',
+            'おちゃください',
+            'おさらとおちゃをください',
+            'おさらとおちゃ、ください',
           ],
           // Neutro: entrega o que foi pedido (prato, chá ou hashi) sem nomear.
           reply: [{
