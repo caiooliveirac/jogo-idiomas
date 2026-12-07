@@ -1,0 +1,114 @@
+
+> lexico
+> node scripts/lexico.mjs --cidade kyoto
+
+Nada a corrigir em kyoto.
+ja.licao.irodori-a1-13             A1  12 itens · no jogo 12 · irodori-a1 · Lesson 13 · kyoto/kyoto_l13_trem, kyoto/morador:sota, kyoto/kyoto_l13_anuncio, kyoto/kyoto_l13_trajeto, kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/kyoto_l13_placas
+ja.licao.irodori-a1-14             A1   8 itens · no jogo 8 · irodori-a1 · Lesson 14 · kyoto/kyoto_l14_banheiro, kyoto/morador:naoko, kyoto/kyoto_l14_telefone, kyoto/kyoto_l14_cidade, kyoto/kyoto_l14_loja
+
+> curriculo
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia
+
+> consequencias
+> node scripts/consequencias.mjs
+
+191 flags · 23 do motor
+
+Escolhas gravadas que ninguém lembra depois (33): consequência por escrever
+  boot:blau  ← freiburg/sommer_c4
+  boot:gruen  ← freiburg/sommer_c4
+  boot:rot  ← freiburg/sommer_c4
+  haruto:abschied  ← freiburg/haruto_c3
+  haruto:meishi  ← kyoto/haruto_oi
+  haruto:oi  ← kyoto/haruto_oi
+  hoffmann:ohne  ← freiburg/hoffmann_ohne
+  hug:karte-voll  ← freiburg/hug_karte
+  hug:ohne  ← freiburg/hug_ohne
+  hug:stempel  ← freiburg/hug_c2
+  joris:ohne  ← freiburg/joris_ohne
+  joris:strasbourg  ← strasbourg/joris_str
+  lenz:1120  ← freiburg/lenz_sonntag
+  lenz:ohne  ← freiburg/lenz_ohne
+  lenz:stempel  ← freiburg/lenz_c2
+  mei:oi  ← kyoto/mei_oi
+  meier:ohne  ← freiburg/meier_ohne
+  mia:apfel  ← freiburg/mia_apfel
+  mia:ohne  ← freiburg/mia_ohne
+  nico:ohne  ← freiburg/nico_ohne
+  nico:traum  ← freiburg/nico_oi
+  pao:meier  ← freiburg/meier_oi
+  pao:meier:korrigiert  ← freiburg/meier_c2
+  pao:yilmaz  ← freiburg/yilmaz_c2
+  pista:colmar  ← strasbourg/joris_str  (o código só trata o prefixo pista:)
+  pista:henri  ← strasbourg/henri_oi  (o código só trata o prefixo pista:)
+  seidel:ohne  ← freiburg/seidel_ohne
+  selin:ohne  ← freiburg/selin_ohne
+  sommer:kaffee  ← freiburg/sommer_kaffee
+  sommer:ohne  ← freiburg/sommer_ohne
+  vogt:kaese  ← freiburg/vogt_kaese
+  vogt:ohne  ← freiburg/vogt_ohne
+  yilmaz:ohne  ← freiburg/yilmaz_ohne
+
+Só quem gravou lembra (25): ninguém mais na cidade reage
+  ana:weg  ← freiburg/ana_oi · lembra: ana
+  boot:gemessen  ← freiburg/sommer_c2 · lembra: sommer
+  boot:gesaegt  ← freiburg/sommer_c3 · lembra: sommer
+  haruto:sommer  ← freiburg/haruto_c2 · lembra: haruto
+  haruto:vogt  ← freiburg/haruto_oi · lembra: haruto
+  hug:du  ← freiburg/hug_du · lembra: hug
+  hug:stammkunde  ← freiburg/hug_dia, freiburg/hug_ohne · lembra: hug
+  item:Laugenstange  ← freiburg/hug_oi · lembra: hug
+  item:Nusszopf  ← freiburg/hug_oi · lembra: hug
+  kroko:glaubt  ← freiburg/jonas_kroko · lembra: kind
+  kroko:zweifel  ← freiburg/jonas_kroko · lembra: kind
+  lena:verdade  ← freiburg/hug_lena · lembra: hug
+  nico:kaffeerad  ← freiburg/nico_c4 · lembra: nico
+  nico:sommer  ← freiburg/nico_c2 · lembra: nico
+  nico:weg  ← freiburg/nico_oi · lembra: nico
+  pista:kyoto  ← freiburg/haruto_c3 · lembra: haruto
+  selin:turno  ← freiburg/selin_oi · lembra: selin
+  sommer:lektion  ← freiburg/sommer_oi · lembra: sommer
+  theo:bis-concluido  ← strasbourg/theo_bis_tocar · lembra: theo
+  theo:bis-repetir  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-surpreender  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:bis-tocou-alegre  ← strasbourg/theo_bis_retorno · lembra: theo
+  theo:estilo-alegre  ← strasbourg/theo_estreia · lembra: theo
+  theo:estilo-valsa  ← strasbourg/theo_estreia · lembra: theo
+  theo:ouviu  ← strasbourg/theo_estreia_som · lembra: theo
+
+Condições que nada grava (12): cena faltando ou erro de digitação
+  ausente:3  → freiburg/hug_dia
+  elo:de:bronze  → freiburg/hug_dia, freiburg/nico_dia, freiburg/hug_prova
+  elo:de:ouro  → freiburg/hug_dia, freiburg/hug_prova
+  elo:de:pronto  → freiburg/hug_prova
+  elo:fr:bronze  → strasbourg/henri_c2, strasbourg/henri_prova
+  elo:fr:prata  → strasbourg/henri_prova
+  elo:fr:pronto  → strasbourg/henri_prova
+  n:hug:dia@:1  → freiburg/hug_dia
+  n:hug:dia@:8  → freiburg/hug_dia, freiburg/hug_karte
+  tem:apfel  → freiburg/mia_apfel
+  tem:bergkaese  → freiburg/vogt_kaese
+  tem:kaffee  → freiburg/sommer_kaffee
+
+> consequencias
+> node scripts/consequencias.mjs kyoto:l13-praticada
+
+kyoto:l13-praticada
+  grava: kyoto/A1/kyoto_l13_placas (sota), kyoto/A2/kyoto_l13_placas (sota), kyoto/B1/kyoto_l13_placas (sota)
+  reage: kyoto/A1/kyoto_l14_banheiro (naoko), kyoto/A2/kyoto_l14_banheiro (naoko), kyoto/B1/kyoto_l14_banheiro (naoko)
+
+> consequencias
+> node scripts/consequencias.mjs haruto:kyoto
+
+haruto:kyoto
+  grava: kyoto/A1/haruto_oficina (haruto), kyoto/A2/haruto_oficina (haruto), kyoto/B1/haruto_oficina (haruto)
+  reage: kyoto/A1/kyoto_l13_trem (sota), kyoto/A2/kyoto_l13_trem (sota), kyoto/B1/kyoto_l13_trem (sota)
+
+Métricas calculadas diretamente dos módulos e do mapa:
+A1 9 nós; 70 falas e reformulações; maior fala: 9 palavras
+A2 9 nós; 79 falas e reformulações; maior fala: 12 palavras
+B1 9 nós; 81 falas e reformulações; maior fala: 12 palavras
+sota posição bloqueada: false distância do corredor original: 6.23 m
+naoko posição bloqueada: false distância do corredor original: 10.77 m
