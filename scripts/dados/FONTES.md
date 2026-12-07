@@ -22,9 +22,16 @@ sorteadas uma vez dos mesmos pacotes e revisadas à mão. A tela do teste mostra
 gerados por `node scripts/freq-do-legado.mjs <pack.json>` (o script reproduz de/fr byte a byte). Japonês é contado por
 `Intl.Segmenter` (`src/core/segmentar.ts`), não por espaço. Referência ja: JLPT, listas não oficiais.
 
-`arz` (árabe egípcio falado): não há pacote arz no legado idiomas. O wordfreq oferece ar (árabe padrão),
-não uma lista representativa do dialeto egípcio. A exceção em `regua/<idioma>.json › semFrequencia`
-suspende apenas a raridade sem glosa; comprimento, palavras novas, reencontros e produção própria continuam cobrados.
+`freq-arz.txt` (07/12, Cairo; escolha do Caio: "lista mista + núcleo egípcio"): 20 000 formas mais comuns da lista de
+**árabe dialetal** do CAMeL Lab (*CAMeL Arabic Frequency Lists*, release v1.0, `DA_freq_lists.tsv.zip`, sha256 `7684ad36…ff7e0e5`,
+**CC BY-SA 4.0**; citar Inoue et al. 2021, *The Interplay of Variant, Size, and Task Type in Arabic Pre-trained Language Models*,
+WANLP). Gerada por `node scripts/freq-camel.mjs DA_freq_lists.tsv`: só formas em escrita árabe, posto refeito depois do filtro.
+Limites: são dialetos **misturados** (5,8 bi de palavras, puxa para o Golfo), a lista vem normalizada (sem tashkil; أ إ آ → ا,
+ى → ي, ة → ه) e conta **formas**, não lemas. A busca (`postoDe`) normaliza igual e tira clíticos comuns (و ف ب ل ك ح ال …، ـك ـي ـش …)
+antes de comparar. Mesmo assim `إزيك` fica fora das 20 mil e `كويس`/`تمام` passam de 2900; por isso:
+`regua/arz.json › nucleoDoCurriculo` faz as formas que o currículo do Cairo ensina contarem como comuns, e
+`raridadeInformativa` deixa a regra `rara-sem-glosa` só no relatório (cobertura e raras), sem bloquear, até a calibragem.
+Comprimento, palavras novas, reencontros e produção própria continuam cobrados. Antes de 07/12 o arz não tinha lista (wordfreq só tem ar padrão).
 `freq-zh.txt`, `lemas-zh.txt` (07/12, Xi'an): mesmo recorte do pacote `zh.json` do legado (wordfreq 3.1.1 + UD Chinese-GSD, CC BY-SA 4.0),
 gerados por `node scripts/freq-do-legado.mjs <pack.json>`. Mandarim é contado por `Intl.Segmenter('zh', ...)`
 (`src/core/segmentar.ts`), não por espaço. Referência zh: HSK 3.0 (2025, CLEC — HSK 1 = 300 palavras, HSK 2 = 500).
