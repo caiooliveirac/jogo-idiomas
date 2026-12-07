@@ -16,7 +16,8 @@ import type { Lex, WordLog } from './lexicon.ts'
 export const VOCAB_SCHEMA = 1 as const
 export const DAY_MS = 86_400_000
 
-export type VocabSource = 'dialogo' | 'quest' | 'desafio' | 'migracao'
+/** 'estacao': palavra salva da dica da tela de transição (#595); só exposição, nunca evidência. */
+export type VocabSource = 'dialogo' | 'quest' | 'desafio' | 'migracao' | 'estacao'
 export type ReviewOutcome = 'reconheceu-assistido' | 'recuperou' | 'errou'
 
 export interface VocabAudioRef {
@@ -474,7 +475,7 @@ export function normalizeVocabStore(raw: unknown): VocabStore {
           .map(x => ({
             t: Number(x.t) || 0,
             contexto: String(x.contexto ?? ''),
-            fonte: (x.fonte === 'dialogo' || x.fonte === 'quest' || x.fonte === 'desafio' || x.fonte === 'migracao')
+            fonte: (x.fonte === 'dialogo' || x.fonte === 'quest' || x.fonte === 'desafio' || x.fonte === 'migracao' || x.fonte === 'estacao')
               ? x.fonte
               : 'dialogo' as VocabSource,
           }))
