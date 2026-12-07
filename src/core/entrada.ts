@@ -15,6 +15,10 @@ export function buildingSolids(b: Box): Solid[] {
     const ao = b.w >= b.d, vao = ao ? b.w : b.d
     return [-1, 1].map(s => ({ x: b.x + (ao ? s * (vao / 2 - 0.4) : 0), z: b.z + (ao ? 0 : s * (vao / 2 - 0.4)), w: 0.6, d: 0.6, bottom: 0, top: height }))
   }
+  if (b.kind === 'arco') {
+    // arco de passagem do Cairo: só os dois pilares bloqueiam; o vão central fica livre
+    return pilaresDoArco(b).map(p => ({ ...p, bottom: 0, top: height }))
+  }
   if (!b.entry) return [{ x: b.x, z: b.z, w: b.w, d: b.d, bottom: 0, top: height }]
   const alongX = b.entry === 'north' || b.entry === 'south'
   const width = alongX ? b.w : b.d, depth = alongX ? b.d : b.w
@@ -33,4 +37,15 @@ export function buildingSolids(b: Box): Solid[] {
     block(0, recess / 2, opening, recess, escala.porta.altura, height),
     block(0, (depth + recess) / 2, width, depth - recess, 0, height),
   ]
+}
+
+/** Pilares do arco (kind 'arco'): largura `PILAR_ARCO`, encostados nas pontas do vão. Render e colisão usam a mesma conta. */
+export const PILAR_ARCO = 0.9
+export function pilaresDoArco(b: Box): { x: number; z: number; w: number; d: number }[] {
+  const ao = b.w >= b.d, vao = ao ? b.w : b.d, fundo = ao ? b.d : b.w
+  const off = vao / 2 - PILAR_ARCO / 2
+  return [-1, 1].map(s => ({
+    x: b.x + (ao ? s * off : 0), z: b.z + (ao ? 0 : s * off),
+    w: ao ? PILAR_ARCO : fundo, d: ao ? fundo : PILAR_ARCO,
+  }))
 }

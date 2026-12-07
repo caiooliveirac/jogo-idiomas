@@ -8,6 +8,7 @@ const henri = { city: 'strasbourg', npc: 'Henri', story: 'Carimbo do bouquiniste
 
 const A1: Dialog = {
   joris_str: {
+    curriculo: ['fr.can.opiniao', 'fr.can.falar-do-trabalho'],
     lines: [
       { who: 'joris', de: 'Ah, te voilà! Oui, oui!', pt: 'Ah, aí está você! Sim, sim!' },
       { who: 'joris', de: 'Je parle un peu français.', pt: 'Falo um pouco de francês.' },
@@ -22,6 +23,7 @@ const A1: Dialog = {
     ],
   },
   henri_oi: {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.levar-mensagem'],
     lines: [
       { who: 'henri', de: 'Bonjour! Je suis Henri. Je vends des livres.', pt: 'Bom dia! Sou o Henri. Vendo livros.' },
       { who: 'henri', de: 'Tu viens de Fribourg? Joris parle de toi!', pt: 'Você vem de Freiburg? O Joris fala de você!', if: 'pista:strassburg' },
@@ -39,6 +41,7 @@ const A1: Dialog = {
     ],
   },
   henri_c2: {
+    curriculo: ['fr.can.marcar-encontro', 'fr.can.localizar'],
     lines: [
       { who: 'henri', if: 'elo:fr:bronze', de: 'Ton français est bien!', pt: 'Seu francês está bom!' },
       { who: 'henri', if: 'rev:lettre', de: 'Merci pour la lettre!', pt: 'Obrigado pela carta!' },
@@ -56,6 +59,7 @@ const A1: Dialog = {
 
 const A2: Dialog = {
   joris_str: {
+    curriculo: ['fr.can.opiniao', 'fr.can.falar-do-trabalho'],
     lines: [
       { who: 'joris', de: 'Ah, te voilà! Oui! Moi aussi, j’apprends le français.', pt: 'Ah, aí está você! Sim! Eu também estou aprendendo francês.' },
       { who: 'joris', de: 'Regarde ce toit, à côté de la cathédrale: c’est mon travail!', pt: 'Olha aquele telhado, ao lado da catedral: é o meu trabalho!' },
@@ -69,6 +73,7 @@ const A2: Dialog = {
     ],
   },
   henri_oi: {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.levar-mensagem'],
     lines: [
       { who: 'henri', de: 'Bonjour! Je suis Henri, je vends des livres anciens.', pt: 'Bom dia! Sou o Henri, vendo livros antigos.' },
       { who: 'henri', de: 'Tu viens de Fribourg? Joris m’a beaucoup parlé de toi!', pt: 'Você vem de Freiburg? O Joris me falou muito de você!', if: 'pista:strassburg' },
@@ -86,6 +91,7 @@ const A2: Dialog = {
     ],
   },
   henri_c2: {
+    curriculo: ['fr.can.marcar-encontro', 'fr.can.localizar'],
     lines: [
       { who: 'henri', if: 'elo:fr:bronze', de: 'Ton français est de mieux en mieux!', pt: 'Seu francês está cada vez melhor!' },
       { who: 'henri', if: 'rev:lettre', de: 'Merci encore pour la lettre de Joris!', pt: 'Obrigado de novo pela carta do Joris!' },
@@ -103,6 +109,7 @@ const A2: Dialog = {
 
 const B1: Dialog = {
   joris_str: {
+    curriculo: ['fr.can.opiniao', 'fr.can.falar-do-trabalho'],
     lines: [
       { who: 'joris', de: 'Ah, te voilà! Oui! Tu vois, moi aussi, j’apprends le français, mot par mot.', pt: 'Ah, aí está você! Sim! Viu, eu também estou aprendendo francês, palavra por palavra.' },
       { who: 'joris', de: 'Regarde le toit de cette vieille maison, juste à côté de la cathédrale: c’est mon travail de la semaine!', pt: 'Olha o telhado daquela casa antiga, bem ao lado da catedral: é o meu trabalho da semana!' },
@@ -116,6 +123,7 @@ const B1: Dialog = {
     ],
   },
   henri_oi: {
+    curriculo: ['fr.can.cumprimentar', 'fr.can.levar-mensagem'],
     lines: [
       { who: 'henri', de: 'Bonjour! Je suis Henri. Je vends des livres anciens au bord de l’Ill.', pt: 'Bom dia! Sou o Henri, alfarrabista. Vendo livros antigos à beira do Ill.' },
       { who: 'henri', de: 'Tu viens de Fribourg, n’est-ce pas? Joris m’a beaucoup parlé de toi dans sa lettre.', pt: 'Você vem de Freiburg, não é? O Joris me falou muito de você na carta.', if: 'pista:strassburg' },
@@ -133,6 +141,7 @@ const B1: Dialog = {
     ],
   },
   henri_c2: {
+    curriculo: ['fr.can.marcar-encontro', 'fr.can.localizar'],
     lines: [
       { who: 'henri', if: 'elo:fr:bronze', de: 'Ton français est de mieux en mieux, bravo!', pt: 'Seu francês está cada vez melhor, parabéns!' },
       { who: 'henri', if: 'rev:lettre', de: 'Merci encore pour la lettre de Joris, elle m’a fait très plaisir.', pt: 'Obrigado de novo pela carta do Joris, gostei muito.' },

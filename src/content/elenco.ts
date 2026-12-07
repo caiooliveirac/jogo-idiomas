@@ -819,6 +819,155 @@ export const elenco = {
       intervaloCumprimento: 25,
     },
   },
+  // Cairo (07/12, missão #309): mesmos corpos do acervo e mesmos clipes já conferidos; sem modelo próprio até o Caio aprovar conceito.
+  sayyid: {
+    // ʿAmm Sayyid, dono da ahwa da Shari' al-Muizz: mãos na cintura, oferece chá, cobra devagar
+    modelo: 'fig_trabalhador',
+    jeito: 'ereto',
+    altura: 1.7,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cintura', dur: [3, 5], peso: 2 },
+        { gesto: 'ocioso', dur: [5, 8], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 40,
+    },
+  },
+  hasan: {
+    // Ḥasan, filho do Sayyid, ajuda na ahwa: jovem, curioso, olha quem chega
+    modelo: 'fig_estudante',
+    altura: 1.74,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'cintura', dur: [2, 4], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
+  // Cairo (#483): Salma, Nadia e Karim ganham corpo do acervo já rigado e conferido (zero .glb novo).
+  // Modelos distintos entre si e de hasan (fig_estudante) / sayyid (fig_trabalhador); todos fora do pool da multidão
+  // (base_young, player_f, player_m já viraram moradores), para a multidão não vestir rosto de morador.
+  salma: {
+    // Salma, vizinha que achou a bolsa do Sayyid no banco ao norte da ahwa: devagar, olha a rua, conversa com as mãos
+    modelo: 'base_young',
+    altura: 1.66,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      ombros: ['Shrug'],
+      falar: ['Talk_with_Hands_Open'],
+      ouvir: ['Listening_Gesture'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 5], peso: 3 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'ombros', dur: [2, 3], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
+  nadia: {
+    // Nadia, banca de frutas em frente ao Qalawun: arruma o cesto, cobra, oferece, fala animada
+    modelo: 'player_f',
+    altura: 1.63,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      cobrar: ['Checkout_Gesture'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      beber: ['Stand_and_Drink'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_Passionately', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+      ombros: ['Shrug'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+        { gesto: 'olhar', dur: [3, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'concordar', 'falar', 'cobrar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
+  karim: {
+    // Karim, conserta celulares rumo ao Sabil-Kuttab: telefone na mão, pega a peça, cobra, fala com as mãos
+    modelo: 'player_m',
+    altura: 1.75,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_11'],
+      telefone: ['Phone_Call_Gesture'],
+      pegar: ['Collect_Object'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'telefone', dur: [3, 5], peso: 3 },
+        { gesto: 'pegar', dur: [2, 4], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 6], peso: 2 },
+        { gesto: 'olhar', dur: [3, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',

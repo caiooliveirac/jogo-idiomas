@@ -1,0 +1,77 @@
+// Cairo (missão #309): 4ª cidade, árabe egípcio falado (arz), greybox na Shari' al-Muizz (trecho Bayn al-Qasrayn).
+// Moradores criados por `npm run novo -- <slug> --npc <id> --cidade cairo`: cada um num arquivo cairo-<slug>.ts.
+// Norte: Kallimni ʿArabi Bishweesh, Módulo 1 (arz.licao.kallimni-bishweesh-01-01 e -01-02): cumprimentar, responder,
+// pedir desculpas, ouvir ع/ح, ج = g e ق = hamza do Cairo; dizer de onde é, nisba (-i / -iyya), pronomes.
+// #483: Salma, Nadia e Karim cobrem os Módulos 2–4 (nomear objetos e pertences, números e horário, preço e compras).
+// A1 traz a romanização entre «» na glosa; A2/B1 não (é ajuda que some, como o romaji de Kyoto).
+// O ʿAmm Sayyid é o mesmo da conversa livre (src/content/conversa/cairo.ts, id 'sayyid'): dono da ahwa da rua.
+// Mapa: cairo-mapa.ts · interior da ahwa: cairo-interiores.ts.
+import type { CityContent, Dialog, Level } from '../core/types.ts'
+import { AHWA } from './cairo-ahwa.ts'
+import { MINEN } from './cairo-minen.ts'
+import { SHANTA } from './cairo-shanta.ts'
+import { SOUK } from './cairo-souk.ts'
+import { RAQAM } from './cairo-raqam.ts'
+
+/** Nós que não são de morador (por enquanto nenhum): os moradores somam os seus por spread, um por nível. */
+const BASE: Record<Level, Dialog> = { A1: {}, A2: {}, B1: {} }
+/** Monta o diálogo de um nível. O nível fica explícito na chamada para o `npm run novo` achar onde somar o spread. */
+const nivel = (d: Dialog, _n: Level): Dialog => d
+
+const bark = { wie_bitte: { who: 'sayyid' as const, de: 'إيه؟ تاني، لو سمحت.', pt: 'Hã? De novo, por favor.' } }
+
+export const cairo: CityContent = {
+  id: 'cairo',
+  name: "Cairo · Shari' al-Muizz",
+  lang: 'arz',
+  intro: "Cairo! Agora a língua é o árabe egípcio, escrito da direita para a esquerda. Você está na Shari' al-Muizz, a rua velha dos sultões: ao norte, o Complexo de Qalawun e o sabil-kuttab de Katkhuda. O Ḥasan está na calçada e o pai dele, o ʿAmm Sayyid, serve chá na porta da ahwa (o café).",
+  npcs: [
+    // Ordem = ordem do robô: o Ḥasan apresenta; o Sayyid fecha o dia com o chá da ahwa (effect 'fim').
+    // Só o que as cenas dele ensinam de fato (a trilha aponta "onde praticar" por esta lista; ele não tem ficha de conversa livre).
+    { id: 'hasan', curriculo: ['arz.can.apresentar-se', 'arz.can.cumprimentar', 'arz.gram.pronomes', 'arz.gram.nisba', 'arz.pron.g-e-hamza-do-cairo'], who: 'hasan', at: { x: 2, z: 13 }, node: 'hasan_minen', done: 'hasan:minen', color: '#3f5a6a', modelo: 'fig_estudante' },
+    { id: 'sayyid', curriculo: ['arz.can.pedir-comida', 'arz.can.perguntar-preco', 'arz.can.oferecer-e-aceitar'], who: 'sayyid', at: { x: -3.4, z: 7.4 }, node: 'sayyid_ahwa', done: 'sayyid:ahwa', color: '#5a4a3a', apron: '#efe6d6', modelo: 'fig_trabalhador' },
+    // #483: três moradores novos ao norte da ahwa (fora da reta start → hasan → sayyid → fim do robô).
+    // Cada um lista só o que as suas cenas ensinam (#335; não têm ficha de conversa livre).
+    { id: 'salma', curriculo: ['arz.can.nomear-objetos', 'arz.gram.da-di', 'arz.can.falar-de-pertences', 'arz.gram.bitaa'], who: 'salma', at: { x: -3.2, z: -7.5 }, node: 'salma_shanta', done: 'salma:shanta', color: '#6a5a7a', modelo: 'base_young' },
+    { id: 'nadia', curriculo: ['arz.can.fazer-compras-no-mercado', 'arz.gram.aayiz', 'arz.can.perguntar-preco'], who: 'nadia', at: { x: 3.2, z: -21 }, node: 'nadia_souk', done: 'nadia:souk', color: '#7a5a3a', modelo: 'player_f' },
+    { id: 'karim', curriculo: ['arz.can.dar-numeros', 'arz.can.marcar-horario', 'arz.gram.kam'], who: 'karim', at: { x: -3.2, z: -35 }, node: 'karim_raqam', done: 'karim:raqam', color: '#3a6a5a', modelo: 'player_m' },
+  ],
+  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim' },
+  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:'],
+  dialog: {
+    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1 }, 'A1'),
+    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2 }, 'A2'),
+    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1 }, 'B1'),
+  },
+  barks: { A1: bark, A2: bark, B1: bark },
+  tuning: {
+    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
+    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
+    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+  },
+  // Sem \b: em árabe o artigo e as partículas (ال، و، بـ) colam na palavra.
+  lexicon: [
+    { de: 'السلام عليكم', pt: 'a paz esteja com vocês (issalāmu ʿalēku), cumprimento', re: 'السلام' },
+    { de: 'أهلا', pt: 'olá, bem-vindo (ahlan)', re: 'أهلا' },
+    { de: 'إزيك', pt: 'tudo bem com você? (izzayyak)', re: 'إزيك' },
+    { de: 'صباح الخير', pt: 'bom dia (ṣabāḥ il-xēr); resposta: صباح النور', re: 'صباح' },
+    { de: 'آسف', pt: 'desculpa (āsif; mulher: āsfa)', re: 'آسف' },
+    { de: 'شاي', pt: 'chá (šāy)', re: 'شاي' },
+    { de: 'قهوة', pt: 'café, a bebida e o lugar (ʾahwa: no Cairo ق vira hamza)', re: 'قهوة' },
+    { de: 'لو سمحت', pt: 'por favor (law samaḥt)', re: 'لو سمحت' },
+    { de: 'شكرا', pt: 'obrigado (šukran)', re: 'شكرا' },
+    { de: 'منين', pt: 'de onde (minēn)', re: 'منين' },
+    { de: 'برازيلي', pt: 'brasileiro (barazīli; mulher: barazīliyya)', re: 'برازيلي' },
+    { de: 'مصري', pt: 'egípcio (maṣri; mulher: maṣriyya)', re: 'مصري' },
+    { de: 'جميل', pt: 'bonito, que legal (gamīl: no Cairo ج soa g)', re: 'جميل' },
+    { de: 'حبيبي', pt: 'meu querido (ḥabībi), carinho de rua', re: 'حبيبي' },
+    // #483: termos dos Módulos 2–4 (posse, objetos, números, preço) que os três moradores novos ensinam.
+    { de: 'بتاع', pt: 'de, pertencente a (bitāʿ; fem. بتاعة = bitāʿit; بتاعي = meu, بتاعتك = teu)', re: 'بتاع' },
+    { de: 'إيه ده', pt: 'o que é isso? (ʾē da); resposta: ده كتاب = é um livro', re: 'إيه ده' },
+    { de: 'عايز', pt: 'querer (ʿāyiz; mulher: عايزة = ʿayza)', re: 'عايز' },
+    { de: 'كام', pt: 'quanto? (kām; بكام = por quanto?; الساعة كام = que horas?)', re: 'كام' },
+    { de: 'رقم', pt: 'número (raʾam; رقمي = meu número)', re: 'رقم' },
+    { de: 'جنيه', pt: 'libra egípcia (ginēh), a moeda do Egito', re: 'جنيه' },
+  ],
+  helpers: { repeat: 'تاني، لو سمحت.', slow: 'شوية شوية، لو سمحت.', bye: 'مع السلامة!', byePt: 'Tchau! (vai em paz)' },
+}

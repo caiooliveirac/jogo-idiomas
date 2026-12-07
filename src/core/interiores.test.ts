@@ -5,6 +5,8 @@ import { ORDERS, orderById } from '../content/encomendas/index.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { antiquarioWeberInterior, freiburgInteriors, padariaHugInterior } from '../content/interiores.ts'
+import { ahwaSayyidInterior, cairoInteriors } from '../content/cairo-interiores.ts'
+import { CAIRO_NOMES } from '../content/cairo-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
@@ -750,6 +752,104 @@ describe('auditoria #133: transições e navegação reais', () => {
     step(gExit, 1 / 30)
     expect(gExit.state.phase).toBe('explorar')
     expect(gExit.state.node).toBeNull()
+  })
+})
+
+describe('Cairo (#309): interior da ahwa do ʿAmm Sayyid', () => {
+  const { content: cairo, map: cairoMapa } = world.cities.cairo!
+  const ahwa = ahwaSayyidInterior
+  const caixa = cairoMapa.boxes.find(b => b.name === CAIRO_NOMES.ahwa)!
+
+  it('é registrado no mapa do Cairo e passa em validateInteriorDef (pé-direito, porta, balcão, corredores, alcance)', () => {
+    expect(cairoMapa.interiors).toEqual(cairoInteriors)
+    expect(cairoInteriors.map(i => i.id)).toEqual(['ahwa-sayyid'])
+    expect(ahwa.cityId).toBe('cairo')
+    const res = validateInteriorDef(ahwa, cairoMapa, cairo)
+    expect(res.errors).toEqual([])
+    expect(res.ok).toBe(true)
+    // tema próprio, sem peça pintada emprestada de Freiburg/Strasbourg/Kyoto
+    for (const f of ahwa.fixtures) expect(f.modelo, f.id).toBeUndefined()
+    expect(ahwa.fixtures.find(f => f.kind === 'balcao')!.top).toBe(escala.mobiliario.balcao)
+  })
+
+  it('portal dentro do vestíbulo da caixa da ahwa (entry east) e returnAt livre na calçada, longe dos moradores', () => {
+    expect(caixa.entry).toBe('east')
+    expect(ahwa.portal.facing).toBe('east')
+    const fachada = caixa.x + caixa.w / 2
+    // no vestíbulo: entre a fachada e o fundo do recuo, alinhado ao vão da porta
+    expect(ahwa.portal.at.x).toBeLessThan(fachada)
+    expect(ahwa.portal.at.x).toBeGreaterThan(fachada - escala.porta.vestibulo)
+    expect(Math.abs(ahwa.portal.at.z - caixa.z)).toBeLessThan(escala.porta.largura / 2)
+    expect(isBlocked(cairoMapa, ahwa.portal.at)).toBe(false)
+    // retorno na rua, fora da caixa
+    expect(ahwa.portal.returnAt.x).toBeGreaterThan(fachada)
+    expect(isBlocked(cairoMapa, ahwa.portal.returnAt)).toBe(false)
+    for (const n of cairo.npcs) expect(dist(ahwa.portal.returnAt, n.at), n.id).toBeGreaterThan(2.6)
+    // da calçada até o portal anda-se sem bater no batente
+    const rota = walkingRoute(cairoMapa, ahwa.portal.returnAt, ahwa.portal.at)
+    expect(dist(rota[rota.length - 1], ahwa.portal.at)).toBeLessThan(0.25)
+  })
+
+  it('enterInterior → inspecionar o cardápio em árabe → exitInterior sem bloqueio nem diálogo acidental', () => {
+    const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 }, rpg)
+    g.state.player = { ...ahwa.portal.at }
+    expect(nearbyPortal(g)?.interior.id).toBe('ahwa-sayyid')
+    expect(enterInterior(g, 'ahwa-sayyid')?.id).toBe('ahwa-sayyid')
+    expect(activeInterior(g)?.id).toBe('ahwa-sayyid')
+    expect(g.state.player).toEqual(ahwa.exit.spawnAt)
+    expect(hint(g)).toContain('ahwa')
+
+    const inspecoes: { id: string; textDe?: string; textPt: string }[] = []
+    const host: InteriorHost = {
+      openDialog: req => { openDialogNode(g, req.node, req.speakerId) },
+      openOrder: () => { throw new Error('a ahwa não tem encomenda') },
+      openInspect: req => { inspecoes.push({ id: req.id, textDe: req.payload.textDe, textPt: req.payload.textPt }) },
+      exit: () => { exitInterior(g) },
+    }
+    // anda até o cardápio pela rota interna
+    const cardapio = ahwa.fixtures.find(f => f.id === 'ahwa-cardapio')!
+    walkTo(g, cardapio.interactAt!)
+    for (let i = 0; i < 300 && g.state.target; i++) step(g, 0.05)
+    expect(dist(g.state.player, cardapio.interactAt!)).toBeLessThan(0.25)
+    const acao = nearbyInteriorAction(g)!
+    expect(acao.targetId).toBe('ahwa-cardapio')
+    expect(executeInteriorAction(g, acao, host)).toBe(true)
+    expect(inspecoes[0].id).toBe('ahwa-cardapio')
+    expect(inspecoes[0].textDe).toMatch(/شاي/)
+    expect(inspecoes[0].textDe).toMatch(/قهوة/)
+    expect(inspecoes[0].textPt).toMatch(/^«/)
+    expect(g.state.interiorHistory.inspected).toContain(fixtureInspectKey('ahwa-sayyid', 'ahwa-cardapio'))
+    const vocab = (cardapio.interaction as { payload: { vocab: { de: string }[] } }).payload.vocab.map(w => w.de)
+    expect(vocab).toEqual(expect.arrayContaining(['شاي', 'قهوة']))
+
+    // o Sayyid lá dentro abre a mesma cena da calçada
+    const sayyid = ahwa.npcs.find(n => n.id === 'sayyid')!
+    expect(sayyid.interaction).toMatchObject({ kind: 'dialog', node: 'sayyid_ahwa', doneFlag: 'sayyid:ahwa' })
+
+    // volta à porta e sai para a calçada
+    walkTo(g, exitApproachPoint(ahwa))
+    for (let i = 0; i < 300 && g.state.target; i++) step(g, 0.05)
+    const sair = nearbyInteriorAction(g)!
+    expect(sair.kind).toBe('exit')
+    expect(executeInteriorAction(g, sair, host)).toBe(true)
+    expect(g.state.interior).toBeNull()
+    expect(g.state.player).toEqual(ahwa.portal.returnAt)
+    expect(isBlocked(cairoMapa, g.state.player)).toBe(false)
+    for (let i = 0; i < 20; i++) step(g, 0.1)
+    expect(g.state.phase).toBe('explorar')
+    expect(g.state.node).toBeNull()
+  })
+
+  it('toda fixture interativa e o Sayyid são alcançáveis por walkingRoute a partir de spawnAt', () => {
+    const iMap = interiorMapData(ahwa)
+    for (const f of ahwa.fixtures.filter(f => f.interaction)) {
+      const rota = walkingRoute(iMap, ahwa.exit.spawnAt, f.interactAt!)
+      expect(dist(rota[rota.length - 1], f.interactAt!), f.id).toBeLessThan(0.25)
+      const p = f.interaction as { kind: string; payload?: { textDe?: string } }
+      expect(p.kind).toBe('inspect')
+      expect(p.payload?.textDe, f.id).toMatch(/[؀-ۿ]/)
+    }
+    expect(isInteriorBlocked(ahwa, ahwa.npcs[0].at)).toBe(false)
   })
 })
 

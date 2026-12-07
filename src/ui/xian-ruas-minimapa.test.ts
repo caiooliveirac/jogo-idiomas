@@ -1,4 +1,4 @@
-// Xi'an · 北院门 · Beiyuanmen (#439) e 化觉巷 · Huajuexiang (#456) no mapa: faixas desenhadas, cada nome uma única
+// Xi'an · 北院门 · Beiyuanmen (#439), 化觉巷 · Huajuexiang (#456) e 大皮院 · Dapiyuan (#471) no mapa: faixas desenhadas, cada nome uma única
 // vez no mapa grande (rótulo solto do mesmo lugar não se repete) e legível em qualquer giro; minimapa circular sem
 // texto das ruas. Canvas 2D de mentira.
 import { describe, expect, it } from 'vitest'
@@ -33,18 +33,22 @@ const casa = (a: { x: number; y: number }[], b: { x: number; y: number }[]) =>
 
 const NOME = '北院门 · Beiyuanmen'
 const NOME2 = '化觉巷 · Huajuexiang'
+const NOME3 = '大皮院 · Dapiyuan' // mesmo texto do rótulo solto de labels: só o nome da rua é escrito
+const NORTE3 = '大皮院北口 · entrada norte de Dapiyuan' // rótulo distinto (chave 大皮院北口), continua
 const SOLTO = '化觉巷 · viela da Mesquita' // rótulo antigo de labels, do mesmo lugar da viela
 const ruas = xianMapa.ruas!
-const nomes = [NOME, NOME2]
+const nomes = [NOME, NOME2, NOME3]
 
-describe('Xi\'an · 北院门 · Beiyuanmen e 化觉巷 · Huajuexiang no mapa', () => {
+describe('Xi\'an · 北院门 · Beiyuanmen, 化觉巷 · Huajuexiang e 大皮院 · Dapiyuan no mapa', () => {
   it('labels intactos: o rótulo solto da viela e o da Grande Mesquita seguem nos dados', () => {
     expect(ruas.map(r => r.nome)).toEqual(nomes)
     expect(xianMapa.labels.filter(l => l.text === SOLTO)).toHaveLength(1)
     expect(xianMapa.labels.filter(l => l.text === '省心楼 · Grande Mesquita')).toHaveLength(1)
+    expect(xianMapa.labels.filter(l => l.text === NOME3)).toHaveLength(1)
+    expect(xianMapa.labels.filter(l => l.text === NORTE3)).toHaveLength(1)
   })
 
-  it('mapa grande: as 2 faixas desenhadas, cada nome escrito exatamente 1 vez e legível em 16 giros', () => {
+  it('mapa grande: as 3 faixas desenhadas, cada nome escrito exatamente 1 vez e legível em 16 giros', () => {
     const g = newGame(xian, xianMapa, 'A1', { now: 1000 })
     for (let a = 0; a < Math.PI * 2 - 1e-9; a += Math.PI / 8) {
       const f = { x: Math.sin(a), z: -Math.cos(a) }
@@ -61,13 +65,14 @@ describe('Xi\'an · 北院门 · Beiyuanmen e 化觉巷 · Huajuexiang no mapa',
       // o rótulo solto da viela não se sobrepõe ao nome da rua; os outros rótulos continuam, uma vez cada
       expect(c.textos.map(x => x.texto)).not.toContain(SOLTO)
       expect(c.textos.filter(x => x.texto === '省心楼 · Grande Mesquita')).toHaveLength(1)
+      expect(c.textos.filter(x => x.texto === NORTE3)).toHaveLength(1)
       for (const l of xianMapa.labels.filter(l => !nomes.includes(l.text) && l.text !== SOLTO))
         expect(c.textos.filter(x => x.texto === l.text), l.text).toHaveLength(1)
     }
   })
 
   it('minimapa circular: jogador em cada rua vê a faixa, sem texto de rua', () => {
-    for (const [rua, jogador] of [[ruas[0], { x: 0, z: 10 }], [ruas[1], { x: -10, z: -8 }]] as const) {
+    for (const [rua, jogador] of [[ruas[0], { x: 0, z: 10 }], [ruas[1], { x: -10, z: -8 }], [ruas[2], { x: 45.75, z: 5 }]] as const) {
       const g = newGame(xian, xianMapa, 'A1', { now: 1000 })
       g.state.player = { ...jogador }
       const f = { x: 0, z: -1 }

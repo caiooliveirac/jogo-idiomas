@@ -1,5 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { grafiaAr } from './conversa/escrita.ts'
 import { segmentar, semEspaco } from './segmentar.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
@@ -307,7 +308,7 @@ export interface RecordEvidenceMeta {
 
 function nomeIdioma(lang: string): string {
   const l = lang.trim().toLowerCase()
-  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'zh' ? 'mandarim' : l
+  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'zh' ? 'mandarim' : l === 'arz' ? 'árabe egípcio' : l === 'ar' ? 'árabe' : l
 }
 
 /**
@@ -763,7 +764,9 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? matchChoice(text, cs, g.city.lang)
+  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text)))
+    ?? cs.find(c => c.producoes?.some(p => mesmaProducaoAr(p, text)))
+    ?? matchChoice(text, cs, g.city.lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -785,15 +788,30 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   return best
 }
 
-const answerKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
+// Árabe: a produção autoral confere sem harakat, tatweel e com ا/أ/إ/آ iguais (quem digita "اسف" disse "آسف").
+const answerKey = (text: string) => (/\p{Script=Arabic}/u.test(text) ? grafiaAr(text) : text).normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
 const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
 // Partículas por idioma: hanzi como 了/的 também aparecem em japonês e não podem sumir da resposta de lá.
 const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
 const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
+const STOP_AR = new Set(['يا', 'لو', 'سمحت'])
+// (#500) O vocativo inteiro (يا سلمى, يا حبيبي, يا عم سيد) não diz nada da resposta: o nome só inflava o denominador
+// e virava "ايوه بتاعي يا سلمى" (é meu) para a certa "مش بتاعي". Some só a palavra logo depois de يا ("يا عم، شاي" fica شاي).
+const tirarVocativo = (ws: string[]) => ws.filter((_, i) => ws[i - 1] !== 'يا')
 const toks = (t: string, lang?: string) => semEspaco(t)
   ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
-  : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+  : /\p{Script=Arabic}/u.test(t)
+    ? tirarVocativo(grafiaAr(t).match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
+    : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+
+/** (#500) Árabe: a produção confere também sem يا / لو سمحت ("بتاع سيد لو سمحت" = "بتاع سيد"), antes do casamento
+ * aproximado, cujo prefixo de 4 letras confunde بتاع (de alguém) com بتاعي (meu). */
+function mesmaProducaoAr(producao: string, text: string): boolean {
+  if (!/\p{Script=Arabic}/u.test(text)) return false
+  const a = toks(producao).join(' '), b = toks(text).join(' ')
+  return a.length > 0 && a === b
+}
 
 export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
   const said = new Set(toks(text, lang))

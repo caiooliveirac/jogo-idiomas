@@ -37,4 +37,8 @@
 .cl-caderno ul { margin: 0; padding-left: 1.1rem; } .cl-caderno small { opacity: .7; }
 .cl-ap-form { display: flex; gap: .4rem; margin-top: .4rem; } .cl-ap-form input { flex: 1; text-transform: uppercase; }
 
+.cl [dir="rtl"] { unicode-bidi: isolate; text-align: right; }
+.cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left; }
+/* placeholder em português no campo RTL: lê-se da esquerda para a direita, encostado à direita (como no .livre do HUD) */
+.cl-form input[dir="rtl"]::placeholder { direction: ltr; text-align: right; }
 .cl-correcao { margin: .2rem 0 .4rem 1.6rem; font-size: .88rem; color: #7a3b16; } .cl-correcao s { opacity: .7; } .cl-correcao small { display: block; opacity: .8; }

@@ -19,7 +19,20 @@
       "theo_pos_bis"
     ]
   },
+  "semFrequencia": { "arz": "O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado." },
   "nomes": {
+    "arz": [
+      "حسن",
+      "سيد",
+      "قلاوون",
+      "كتخدا",
+      "المعز",
+      "القاهرة",
+      "مصر",
+      "سلمى",
+      "نادية",
+      "كريم"
+    ],
     "de": [
       "Bächle",
       "Kaufhaus",
@@ -72,7 +85,8 @@
       "はると",
       "たなか",
       "フライブルク",
-      "京都"
+      "京都",
+      "嵐山"
     ],
     "zh": [
       "老马",
