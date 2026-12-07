@@ -1,0 +1,14 @@
+
+> consequencias
+> node scripts/consequencias.mjs fournee:
+
+fournee:mathis
+  grava: strasbourg/A1/mathis_fournee (mathis)
+  reage: strasbourg/A1/roux_fournee (roux)
+fournee:partage
+  grava: strasbourg/A1/mathis_fournee_partage (mathis)
+  reage: strasbourg/A1/roux_oi (roux), strasbourg/A1/theo_pos_bis (theo), strasbourg/A1/henri_metier (henri), strasbourg/A1/henri_c2 (henri), strasbourg/A2/roux_oi (roux), strasbourg/A2/theo_pos_bis (theo), strasbourg/A2/henri_metier (henri), strasbourg/A2/henri_c2 (henri), strasbourg/B1/roux_oi (roux), strasbourg/B1/theo_pos_bis (theo), strasbourg/B1/henri_metier (henri), strasbourg/B1/henri_c2 (henri)
+fournee:roux
+  grava: strasbourg/A1/roux_fournee (roux)
+  reage: strasbourg/A1/mathis_fournee_partage (mathis)
+exit=0
