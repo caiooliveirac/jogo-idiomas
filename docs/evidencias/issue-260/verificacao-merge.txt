@@ -1,70 +1,44 @@
-Verificação pós-merge (issue #490 / r2t3 da missão #260) — 2026-12-07
+Verificação pós-merge (rodada de correção do PR #302 / missão #260) — 2026-12-07
 
 SHAs mesclados:
-- branch de trabalho (mission/260): e67dec0 (base de merge d9be0a0)
-- 1º merge: origin/main 1bc9e5e ("Xi'an · Beiyuanmen: moradores na conversa livre de 1 para 4 (#478)") → commit cbba692
-- 2º merge (último fetch antes de entregar): origin/main c34e89d ("Strasbourg · missões (fios do caderno) de 7 para 8 (#497)")
-  trouxe o módulo strasbourg-fournee.ts (+ fournee.test.ts, ecos e fio FIO_FOURNEE); conflito só na composição de
-  dialog, resolvido com o wrapper comFioFournee + ...FOURNEE.<nivel> da main + o override henri_prova da missão.
-- merge anterior desta missão: d01a2b4 (main d9be0a0), registrado no histórico do arquivo.
+- HEAD de entrada (mission/260): 9c9a3d23dac57476d3d9f62ece147a828f00cb74 (#506, squash da rodada r2t3/#490 com origin/main até c34e89d8)
+- Base fixada (origin/main / missao/base): 455ea2241d5f21b96f370eeae147bc190a839c33 (#295, Kyoto lições 13 e 14 do Irodori A1)
+- Merge-base anterior (antes deste merge real): d9be0a0f89f340ab9228623cdb791da316f107d3
+- Resultado: merge commit real com 2 pais (9c9a3d23 e 455ea224), eliminando os conflitos do PR #302 com a main.
 
-Conflitos resolvidos (5), adotando a estrutura da main e a união dos dois lados:
-- src/content/curriculo/index.ts: CURRICULOS = { de, ja, zh, arz, ar, fr } (curriculoAlem da main + curriculoFr da missão);
-  NORTE_COBRADO = ['kyoto', 'freiburg', 'xian', 'cairo', 'strasbourg'] (todas as cidades da main + strasbourg).
-- src/content/strasbourg.ts: estrutura da main (6 módulos novos ponts/gravure/fenetres/horloge/winstub/fournee, helpers
-  comFiosNovos/comFiosCaderno/comMathis/comFioFournee, modelo 'fig_senhora' em roux e 'base_old' em henri, capítulos extras,
-  4º morador mathis com CURRICULO_MATHIS, spots/speakers/memoria/fios/lexicon da main) + exclusivo da missão:
-  curriculo nos 7 nós inline (roux_oi, roux_pago, theo_estreia, theo_estreia_som, theo_bis_retorno, theo_bis_tocar,
-  theo_pos_bis) em A1/A2/B1, curriculo nos 3 NPCs originais (roux, henri, joris) e a marcação de henri_prova
-  ({ ...PROVA_HENRI.<nivel>, henri_prova: { ...PROVA_HENRI.<nivel>.henri_prova, curriculo: [...] } }) dentro dos
-  wrappers da main. provas-elo.ts NÃO foi editado pela missão (a versão da main, com parâmetro curriculo opcional
-  e o norte de hug, entrou pelo merge).
-- src/core/curriculo.ts: IdiomaCurriculo 'de'|'fr'|'ja'|'zh'|'arz'|'ar'; ID_CURRICULO aceita de|fr|ja|zh|arz|ar;
-  Exame 'Goethe'|'DELF'; normalizar com a regex completa da main (pontuação alemã „“”, árabe ،؟ً-ْـ etc.)
-  ACRESCENTANDO os apóstrofos tipográficos ’ ‘; textoComparavel = { compacto, palavras } (contrato da main) e
-  contemFragmento exportado sobre { compacto, palavras }; conferirNorte preserva o 3º parâmetro extras (Cairo arz+ar)
-  COMBINADO com a separação de cada fala por \n em palavras (forma latina nunca casa emendando falas vizinhas).
-- src/core/conversa/escrita.ts e src/core/conversa/motor.ts: adotada a implementação da origin/main
-  (LATINOS/ehLatino/normalizarLatino/variantesLatinas/contemPalavras/PALAVRAS_DE/grafiaAr/acharItensLatinos).
-  Os 5 casos de acharItens('fr', …) da missão passam por palavra inteira, caixa, NFD/NFKC e apóstrofo; nenhum
-  ajuste cirúrgico foi necessário; de/ja/zh/arz/ar não regrediram.
-- src/core/curriculo.test.ts: união integral dos testes da main (alemão, Freiburg, Kyoto, Xi'an, Cairo, conversa
-  livre) e dos testes de francês da missão. Ajustadas só as duas asserções que fixavam contagens antigas de
-  Strasbourg: (a) em vez de toHaveLength(21), os 21 nós originais seguem presentes (arrayContaining) e todos os
-  37 nós por nível declaram curriculo, com a régua de formas por nível mantida para os 21 originais e
-  conferirNorte(city, fr) = [] cobrindo integralmente os módulos novos da main; (b) em vez de
-  toEqual(['roux','henri','joris']), arrayContaining(['roux','henri','joris','mathis']) e todos os NPCs com
-  curriculo?.length > 0. Import duplicado de normalizar removido (já importado no topo pela main).
+Conflitos resolvidos (9 arquivos), preservando integralmente as duas intenções:
+1. src/content/curriculo/ja.ts (--theirs / missao/base 455ea224): preservada a versão ja-2026.12.3 com os 10 termos das lições 13 e 14 de Kyoto (incluindo ja.lex.ATM).
+2. src/content/kyoto-licoes/index.ts (--theirs / missao/base 455ea224): preservado o registro de licao13 e licao14 em LICOES_KYOTO.
+3. src/core/turista.test.ts (--theirs / missao/base 455ea224): preservados os moradores sota e naoko das lições 13 e 14.
+4. src/content/curriculo/index.ts (--ours / mission/260): união de CURRICULOS = { de, ja, zh, arz, ar, fr } e NORTE_COBRADO = ['kyoto', 'freiburg', 'xian', 'cairo', 'strasbourg'].
+5. src/content/strasbourg.ts (--ours / mission/260): já continha 100% da estrutura da main até c34e89d8 (6 módulos novos ponts/gravure/fenetres/horloge/winstub/fournee, 4 moradores incluindo mathis, helpers e modelos) + exclusivo da missão (campos curriculo nos 7 nós inline em A1/A2/B1, nos 3 NPCs originais e em henri_prova). Não alterado entre c34e89d8 e 455ea224.
+6. src/core/strasbourg-moradores.test.ts (--ours / mission/260): união estrita preservando ROUX.capitulos = 8 e o toEqual exato de joris com o campo curriculo da missão. Não alterado entre c34e89d8 e 455ea224.
+7. src/core/curriculo.ts (união manual):
+   - da missao/base (455ea224): FRONTEIRA_LATINA em normalizarPalavras (separa fronteira latino↔não-latino para ja.lex.ATM sem afetar proteção latino↔latino), helper interno contem e export contemFragmento(texto: string, f: string), parâmetro extras em conferirNorte;
+   - da missão #260: IdiomaCurriculo com 'fr', ID_CURRICULO aceitando 'fr', Exame com 'DELF', apóstrofos tipográficos ’‘ em normalizar, e separação de cada fala por '\n' em conferirNorte (impedindo casamento entre falas vizinhas).
+8. src/core/curriculo.test.ts (união manual):
+   - da missao/base (455ea224): import de normalizarPalavras no topo e teste de regressão #485 (ja.lex.ATM em texto japonês sem espaços + proteção Brot/Rot);
+   - da missão #260: todos os testes de francês, cobertura, DELF, norte por nível em Strasbourg e anti-falso-positivo por palavra inteira, atualizados para chamar o contrato público contemFragmento(texto, f) da main sem duplicar imports.
+9. docs/curriculo/matriz.md (regenerada por `npm run curriculo`): seções de/ja/zh/arz/ar byte-idênticas a 455ea224 (incluindo ja-2026.12.3 com 354 itens); apenas a seção fr (104 linhas) acrescentada.
 
 Auto-merges revisados:
-- src/ui/trilha.test.ts: testes de Kyoto, Freiburg (main) e Strasbourg (missão) juntos; asserts de 🧭 Trilha · fr
-  seguem precisos com os novos nós/moradores (13 lições medidas, Unité 1 próxima, Théo/Roux/Henri/Joris/Mathis).
-- docs/curriculo/README.md: todas as linhas da main (de, zh-2026.12.3, leitura rápida de Freiburg) + linha fr.
-- docs/curriculo/matriz.md: REGENERADA por `npm run curriculo` (não resolvida à mão). Seções de/ja/zh/arz/ar
-  byte-idênticas à main; apenas a seção fr acrescentada. Validada por `npm run curriculo -- --checar`.
-- src/core/strasbourg-moradores.test.ts (teste da main, sem conflito): o toEqual exato de joris foi atualizado
-  para a união estrita, acrescentando o curriculo da missão (e a main trouxe ROUX.capitulos 7→8 com o fio fournee) (['fr.can.falar-do-trabalho','fr.can.localizar',
-  'fr.can.opiniao','fr.can.viagem']); a asserção continua exata (sem afrouxamento). Demais testes da main intactos.
+- scripts/dados/regua-base.json: idêntico a 455ea224 (inclui "嵐山").
+- docs/curriculo/README.md: tabela da main + linha `fr`.
+- src/ui/trilha.test.ts: testes da main + testes de `🧭 Trilha · fr`.
+- Arquivos novos de 455ea224 (licao-13.ts, licao-14.ts, kyoto-licoes-13-14.test.ts, evidências 256/266/274/485): intactos.
 
 Comandos e resultados:
-- npx tsc -p .: exit 0
-- npx vitest run src/core/curriculo.test.ts src/ui/trilha.test.ts src/core/strasbourg-fios-novos.test.ts
-  src/core/strasbourg-moradores.test.ts src/core/conversa: 11 files, 390 passed (0 failed)
-  - aceite: `curriculo.test.ts > currículo versionado > fr: ids, fontes e seções válidos` (pass)
-  - aceite: `curriculo.test.ts > norte: o conteúdo declara o currículo que segue > strasbourg: toda cena declara itens reais do currículo e usa as formas deles` (pass)
-  - aceite: norte de freiburg, kyoto, xian e cairo (pass); strasbourg-fios-novos e strasbourg-moradores (pass)
-- npm run curriculo -- --checar: exit 0 (`matriz do currículo em dia`)
-- npm run curriculo -- fr --licoes: 62 itens (35 ouve e diz, 6 só ouve, 11 falta, 10 sem forma), 14 lições
-  (13 medidas na Trilha), próxima `fr.licao.francais-pour-tous-01`. A cobertura subiu vs t2 (30/8/14/10) porque
-  os 5 módulos novos da main acrescentam texto que serve mais itens fr; nenhum item regrediu.
-- npm run check: exit 0 — tsc ok; vitest 129 files, 1807 passed (1807); peso 7253 B ≈ 2072 tokens;
-  curriculo --checar ok; validar-entrega PASS; escala ok. Log: docs/evidencias/issue-490/check.txt
-- npm run build: exit 0 (cliente + dist/escala.json + dist/metas.json + servidor). Avisos não bloqueantes de
-  Vite (chunks grandes, import dinâmico, __dirname). Log: docs/evidencias/issue-490/build.txt
+- npm run curriculo && npm run curriculo -- --checar: exit 0 (`matriz do currículo em dia`).
+- npx tsc -p .: exit 0.
+- npx vitest run src/core/curriculo.test.ts src/ui/trilha.test.ts src/core/kyoto-licoes-13-14.test.ts src/core/strasbourg-moradores.test.ts src/core/strasbourg-fios-novos.test.ts src/core/fournee.test.ts src/core/turista.test.ts src/core/conversa: 11 arquivos, 373 testes, 0 falhas.
+- npm run check: exit 0 — tsc ok; vitest 130 arquivos, 1824 testes (0 falhas); peso 7253 B ≈ 2072 tokens; curriculo --checar ok; validar-entrega PASS; escala ok. Log: docs/evidencias/issue-260/check.txt.
+- npm run build: exit 0 (cliente + dist/escala.json + dist/metas.json + servidor). Log: docs/evidencias/issue-260/build.txt.
 
-Escopo (docs/evidencias/issue-490/escopo.txt): JSON de dialog/npcs/lexicon/spots/speakers/memoria/fios/helpers/
-intro/challenges/barks/tuning/provaElo de cada cidade, sem a chave curriculo, idêntico à origin/main nas 5 cidades
-(freiburg, strasbourg, kyoto, cairo, xian). Nenhuma fala/escolha/tradução/produção de Strasbourg reescrita;
-nenhuma outra cidade regredida. Única diferença de conteúdo: campos curriculo acrescentados em Strasbourg.
+Escopo (docs/evidencias/issue-260/escopo.txt):
+JSON de dialog/npcs/lexicon/spots/speakers/memoria/fios/helpers/intro/challenges/barks/tuning/provaElo de cada cidade, sem a chave curriculo, idêntico a missao/base (455ea224) nas 5 cidades (freiburg, strasbourg, kyoto, cairo, xian).
+
+Números do currículo fr-2026.12.1:
+62 itens únicos (35 ouve e diz, 6 só ouve, 11 falta, 10 sem forma), 14 lições (13 medidas na Trilha), próxima `fr.licao.francais-pour-tous-01`.
+Strasbourg: 37 nós por nível (21 originais + 16 da main), 4 moradores (roux, henri, joris, mathis), todos com norte válido.
 
 Sem navegador e sem capturas de tela: verificação 100% determinística via CLI e testes.
