@@ -1,0 +1,4 @@
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+exit=0
+lexico exit=0

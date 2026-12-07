@@ -1,4 +1,4 @@
-Verificação de escopo (origin/main 1bc9e5e vs árvore mesclada) — 2026-12-07
+Verificação de escopo (origin/main c34e89d vs árvore mesclada) — 2026-12-07
 Método: JSON de dialog/npcs/lexicon/spots/speakers/memoria/fios/helpers/intro/challenges/barks/tuning/provaElo de cada cidade, sem a chave curriculo.
 
 freiburg     dialog:= npcs:= resto:= OK

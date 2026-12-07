@@ -12,6 +12,7 @@ import { ECOS_GRAVURE, FIO_GRAVURE, GRAVURE, SPOT_GRAVURE, VOLTAM_GRAVURE } from
 import { ECOS_FENETRES, ENTRADA_THEO_FENETRES, FENETRES, FIO_FENETRES, SPOT_FENETRES, VOLTAM_FENETRES } from './strasbourg-fenetres.ts'
 import { ECOS_HORLOGE, ENTRADA_THEO_HORLOGE, FIO_HORLOGE, HORLOGE, SPOT_HORLOGE, VOLTAM_HORLOGE } from './strasbourg-horloge.ts'
 import { CURRICULO_MATHIS, ECOS_MATHIS, WINSTUB } from './strasbourg-winstub.ts'
+import { ECOS_FOURNEE, FIO_FOURNEE, FOURNEE, VOLTAM_FOURNEE } from './strasbourg-fournee.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -799,6 +800,19 @@ const comMathis = (n: Level, d: Dialog): Dialog => ({
   henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_MATHIS[n].henri] },
 })
 
+/**
+ * Fio `fournee` (issue #473): os ecos da fornada compartilhada e a palavra que volta, no fim dos nós antigos
+ * (Madame Roux no balcão, Théo depois do bis, Henri no recado e no ofício). Encaixado ANTES de `comMathis`,
+ * para que a última linha da Roux continue sendo o eco do Mathis (`mathis:winstub`). Não edita linha antiga.
+ */
+const comFioFournee = (n: Level, d: Dialog): Dialog => ({
+  ...d,
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_FOURNEE[n].roux, ...VOLTAM_FOURNEE.roux] },
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ECOS_FOURNEE[n].theo] },
+  henri_c2: { ...d.henri_c2, lines: [...d.henri_c2.lines, ECOS_FOURNEE[n].henri] },
+  henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_FOURNEE[n].henri] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -821,6 +835,8 @@ export const strasbourg: CityContent = {
       { node: 'roux_baguette', if: 'gravure:placa', done: 'gravure:baguette', antes: true },
       // Fio `horloge` (strasbourg-horloge.ts): só abre com a placa do relógio lida.
       { node: 'roux_horloge', if: 'horloge:placa', done: 'horloge:roux', antes: true },
+      // Fio `fournee` (strasbourg-fournee.ts): com a tarte do Mathis, o forno assa depois do pão (fio paralelo).
+      { node: 'roux_fournee', if: 'fournee:mathis', done: 'fournee:roux', antes: true },
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
@@ -835,7 +851,12 @@ export const strasbourg: CityContent = {
   { id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
   // Morador de bairro (strasbourg-winstub.ts, #453): Mathis, garçom da winstub na Rue du Vieux-Marché-aux-Poissons.
   // `opcional`: conversa quando o jogador chega perto, mas não rouba a seta nem a dica do enredo (Roux → Estojo → Gare).
-  { id: 'mathis', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS },
+  { id: 'mathis', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS,
+    // Fio `fournee` (strasbourg-fournee.ts): depois do prato do dia, a fornada compartilhada; e a partilha do midi.
+    capitulos: [
+      { node: 'mathis_fournee', if: 'mathis:winstub', done: 'fournee:mathis' },
+      { node: 'mathis_fournee_partage', if: 'fournee:roux', done: 'fournee:partage' },
+    ] },
   ],
   spots: [
     {
@@ -865,7 +886,7 @@ export const strasbourg: CityContent = {
     SPOT_HORLOGE,
   ],
   speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', plaque: 'Plaque', mathis: 'Mathis' },
-  memoria: ['horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'mathis:'],
+  memoria: ['fournee:', 'horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'mathis:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -878,8 +899,9 @@ export const strasbourg: CityContent = {
     FIO_GRAVURE,
     FIO_FENETRES,
     FIO_HORLOGE,
+    FIO_FOURNEE,
   ],
-  dialog: { A1: comOpcoesExtras(comMathis('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1 }))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMathis('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2 }))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMathis('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1 }))), 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 })))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 })))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 })))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -930,6 +952,7 @@ export const strasbourg: CityContent = {
     { de: 'midi et demi', pt: 'meio-dia e meia', re: '\\bmidi et demi\\b' },
     { de: 'la tarte flambée', pt: 'a tarte flambée (massa fina com creme e cebola, da Alsácia)', re: '\\btartes? flambées?(?![a-zà-ÿ])' },
     { de: 'le kougelhopf', pt: 'o kougelhopf (bolo da Alsácia)', re: '\\b[Kk]ougelhopfs?\\b' },
+    { de: 'le four', pt: 'o forno', re: '\\bfours?\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
 }

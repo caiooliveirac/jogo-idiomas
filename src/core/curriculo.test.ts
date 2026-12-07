@@ -232,7 +232,7 @@ describe('francês: cobertura e norte por nível', () => {
     }
   })
   it('strasbourg: cenas marcadas em cada nível (21 da missão + módulos da main), com formas presentes e moradores', () => {
-    // Os 21 nós originais da missão seguem presentes; a main acrescentou ponts/gravure/fenetres/horloge/winstub (34 por nível).
+    // Os 21 nós originais da missão seguem presentes; a main acrescentou ponts/gravure/fenetres/horloge/winstub/fournee (37 por nível).
     const ORIGINAIS = ['roux_oi', 'roux_pago', 'theo_estreia', 'theo_estreia_som', 'theo_bis_retorno', 'theo_bis_tocar', 'theo_pos_bis',
       'roux_dedicace', 'roux_dedicace_air', 'roux_dedicace_mot', 'theo_mot', 'theo_mot_lu', 'theo_surprise', 'roux_apres', 'roux_bis_autre',
       'henri_metier', 'henri_essai', 'joris_str', 'henri_oi', 'henri_c2', 'henri_prova']

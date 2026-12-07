@@ -1,0 +1,25 @@
+Issue #490 (r2t3 da missão #260) — mesclar origin/main em mission/260 e resolver conflitos. 2026-12-07.
+
+Branch: agente/490-mesclar-origin-main-em-mission-260-e-res
+Merges reais: origin/main 1bc9e5e (commit cbba692) e, no último fetch antes de entregar, origin/main c34e89d
+(#497, módulo strasbourg-fournee). `git merge-base --is-ancestor origin/main HEAD` sai 0; zero marcadores de conflito.
+
+Conflitos resolvidos (estrutura da main + união dos dois lados):
+- src/content/strasbourg.ts (2 vezes: 1bc9e5e e c34e89d), src/content/curriculo/index.ts, src/core/curriculo.ts,
+  src/core/conversa/escrita.ts, src/core/curriculo.test.ts.
+- src/core/conversa/motor.ts, src/ui/trilha.test.ts, docs/curriculo/README.md: auto-merge revisado.
+- docs/curriculo/matriz.md: regenerada por `npm run curriculo` (seções de/ja/zh/arz/ar byte-idênticas à main; só fr acrescentada).
+- src/core/strasbourg-moradores.test.ts: toEqual de joris atualizado para a união estrita (+curriculo da missão); sem afrouxamento.
+
+Resultados (logs nesta pasta):
+- npx tsc -p .: exit 0
+- vitest alvo (curriculo, trilha, strasbourg-fios-novos, strasbourg-moradores, fournee, fenetres, horloge, conversa): 11 files, 390 passed
+- npm run check: exit 0 — 129 files, 1807 passed (1807); peso 7253 B; curriculo --checar ok; validar-entrega PASS; escala ok → check.txt
+- npm run build: exit 0 (cliente + dist/escala.json + dist/metas.json + servidor) → build.txt
+- npm run curriculo -- --checar: exit 0 (`matriz do currículo em dia`)
+- npm run curriculo -- fr --licoes: 62 itens (35 ouve e diz, 6 só ouve, 11 falta, 10 sem forma), 14 lições (13 medidas), próxima Unité 1 → curriculo-fr-licoes.txt
+- escopo: dialog/npcs/resto das 5 cidades idênticos à origin/main c34e89d sem a chave curriculo → escopo.txt
+
+Strasbourg: 37 nós por nível (21 originais da missão + 16 da main), 4 moradores (roux, henri, joris, mathis), todos com curriculo.
+Nenhuma fala/escolha/tradução/produção reescrita; nenhuma outra cidade regredida; provas-elo.ts não editado pela missão.
+Sem navegador e sem capturas de tela.
