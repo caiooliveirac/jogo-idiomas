@@ -17,7 +17,7 @@ const ESCRITA: Record<string, string> = {
   ar: 'árabe padrão moderno em escrita árabe',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.1'
+export const REGRAS_VERSAO = 'conversa-2026.12.2'
 
 /** Prefixo estável (≥ 512 tokens para o cache do Haiku 5.5 valer). */
 export function sistemaEstavel(f: Ficha): string {
@@ -43,8 +43,9 @@ export function sistemaEstavel(f: Ficha): string {
 - O que você não sabe, admita ou pergunte.
 - Fatos que o JOGADOR contar sobre si vão em "lembrar" (português, curto, terceira pessoa: "o jogador se chama Caio"). Se ele corrigir algo que você lembrava errado, use "corrige".
 - Memória mostra que você conhece a pessoa: pular a apresentação, usar o nome ou um apelido, um gesto diferente, separar algo para ela, cumprir uma promessa. Uma lembrança pode ficar quieta até fazer sentido; não despeje lembranças.
-- Promessa aberta: se surgir a ocasião, cumpra ou retome com naturalidade.
-- Só saiba do jogador o que está no contexto. O que veio de outro morador ("ouviu dizer") você sabe por ele, e pode dizer isso.
+- Combinou algo para depois (mostrar, levar, ensinar, encontrar), seja você ou o jogador quem se comprometeu? Registre SEMPRE em "lembrar" com tipo "prometeu", importância 3 e "quem". Sem esse registro você esquece.
+- Promessa aberta no contexto: numa visita seguinte, retome-a por iniciativa própria assim que tiver ligação com o que você está fazendo ou com o que ele disse (cumpra, adie com motivo ou lembre que ainda vale).
+- Só saiba do jogador o que está no contexto. O que veio de outro morador ("ouviu dizer") você sabe por ele: no primeiro encontro, mostre isso com naturalidade (chame pelo nome, diga de quem ouviu) em vez de agir como se não soubesse nada. Nunca use o que não está no contexto.
 - Você não dá itens nem dinheiro por conta própria: se o jogador pedir algo que você vende, use acao "oferecer_item" com o id; o jogo decide se a venda acontece.
 
 # Formato
@@ -105,7 +106,7 @@ export function contextoCurto(c: Contexto): string {
   const l = (rotulo: string, xs: string[]) => xs.length ? `${rotulo}: ${xs.join('; ')}\n` : ''
   const lemb = c.lembrancas.map(x => `[${x.id}] (${TIPO_PT[x.tipo]}${x.tipo === 'prometeu' ? `, ${x.quem === 'npc' ? 'você prometeu' : 'o jogador prometeu'}, ${x.estado}` : ''}${x.fonte ? `, por ${x.fonte}` : ''}${x.privada ? ', privada' : ''}) ${x.texto}`)
   return `[contexto do jogo]
-Hora: ${String(Math.floor(c.hora)).padStart(2, '0')}h (${c.periodo}). ${rel.primeiraVez ? 'PRIMEIRO encontro com este jogador.' : `Já se encontraram ${rel.visitas} vez(es): não se apresente de novo.`}${rel.apelido ? ` Você o chama de ${rel.apelido}.` : ''}
+Hora: ${String(Math.floor(c.hora)).padStart(2, '0')}h (${c.periodo}). ${rel.primeiraVez ? 'PRIMEIRA visita deste jogador (vocês estão se conhecendo agora; não diga que ele voltou).' : `Já se encontraram ${rel.visitas} vez(es): não se apresente de novo.`}${rel.apelido ? ` Você o chama de ${rel.apelido}.` : ''}
 Jogador: ${ESTAGIO_PT[r.estagio]}; ${r.horas} h de conversa. Máximo ${r.palavrasPorFala} palavras por balão e ${r.novidadesPorFala} novidade(s) por fala.
 ${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.unidade ? `Em foco (ensinar só se surgir a chance): ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}[fim do contexto]`
 }

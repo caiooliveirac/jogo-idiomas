@@ -40,11 +40,23 @@ const latim = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
  *  pede ≥ 3 caracteres (から, です ficam de fora); palavra de uma letra (木) só casa na escrita nativa.
  *  Romanização casa por palavra inteira (sem isso, "o que é" vira う+え e acha 上). Escrita (kanji) só na nativa. */
 function formasDe(lang: string, it: ItemCurriculo): { nativas: string[][]; rom: string[][] } {
-  const min = it.tipo === 'gram' ? 3 : 2
-  const ok = (ps: string[]) => ps.length > 0 && ps.reduce((n, p) => n + p.length, 0) >= min
-  const nativas = (it.formas ?? []).map(f => partes(lang, f)).filter(ok)
-  const rom = it.tipo === 'esc' ? [] : (it.romanizacao ?? []).map(f => f.split(/[〜~…]+/).map(latim).filter(Boolean)).filter(ok)
+  // Gramática e pedaço de forma com 〜 ("〜から") pedem ≥ 3 caracteres: から, の, です soltos casariam com tudo.
+  const min = (f: string) => it.tipo === 'gram' || /[〜~…]/.test(f) ? 3 : 2
+  const nativas = (it.formas ?? []).map(f => ({ f, ps: partes(lang, f) })).filter(({ f, ps }) => ps.length > 0 && ps.join('').length >= min(f)).map(x => x.ps)
+  // Romanização: em latim a régua é maior (kara, kore e made passam de 3 letras).
+  const rom = it.tipo === 'esc' ? [] : (it.romanizacao ?? []).map(f => ({ f, ps: f.split(/[〜~…]+/).map(latim).filter(Boolean) }))
+    .filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= min(f) + 2).map(x => x.ps)
   return { nativas, rom }
+}
+
+/** Escrita (kana, kanji) só conta quando o jogador usou a própria escrita, não romaji convertido. */
+const usouEscritaNativa = (texto: string) => /[^\u0000-\u024f\s\p{P}\p{S}\d]/u.test(texto)
+
+/** "なんですか" não é んです: forma que começa em ん precisa de outra coisa antes de な. */
+const contemParte = (t: string, p: string) => {
+  if (!p.startsWith('ん')) return t.includes(p)
+  for (let i = t.indexOf(p); i >= 0; i = t.indexOf(p, i + 1)) if (i === 0 || t[i - 1] !== 'な') return true
+  return false
 }
 
 /** Ids dos itens que ocorrem no texto. */
@@ -54,12 +66,14 @@ export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto:
   const lat = ` ${latim(texto)} `
   const latJunto = lat.replace(/ /g, '')
   const casaLatim = (p: string) => lat.includes(` ${p} `) || (p.replace(/ /g, '').length >= 6 && latJunto.includes(p.replace(/ /g, '')))
+  const nativo = usouEscritaNativa(texto)
   const achados: string[] = []
   for (const it of itens) {
     if (it.obsoleto || !(it.formas?.length || it.romanizacao?.length)) continue
+    if (it.tipo === 'esc' && !nativo) continue
     const { nativas, rom } = formasDe(lang, it)
     const curta = it.tipo === 'lex' && it.formas?.length === 1 && it.formas[0].length === 1 && texto.includes(it.formas[0])
-    const casou = curta || nativas.some(ps => ps.every(p => t.includes(p))) || rom.some(ps => ps.every(casaLatim))
+    const casou = curta || nativas.some(ps => ps.every(p => contemParte(t, p))) || rom.some(ps => ps.every(casaLatim))
     if (casou) achados.push(it.id)
   }
   return achados
