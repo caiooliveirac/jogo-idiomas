@@ -25,7 +25,7 @@ function dialogo(n: Level): Dialog {
           de: 'Guten Tag!',
           pt: 'Bom dia! (em alemão)',
           ok: false,
-          reply: [{ who: 'xiaoyun', de: r(por('不是！中文说：早上好！', '那是德国话！这里用中文说：早上好，或者你好！', '哈哈，那是德国话吧！在西安见面，早上我们说早上好或者你好。')), pt: pt('Bú shì! Zhōngwén shuō: zǎoshang hǎo!', 'Não! Em chinês se diz: bom dia!') }],
+          reply: [{ who: 'xiaoyun', de: r(por('那是德语！中文说：早上好！', '那是德语！这里用中文说：早上好，或者你好！', '哈哈，那是德语吧！在西安见面，早上我们说早上好或者你好。')), pt: pt('Nà shì Déyǔ! Zhōngwén shuō: zǎoshang hǎo!', 'Isso é alemão! Em chinês se diz: bom dia!') }],
         },
         {
           de: '早上好！我是巴西人。',
@@ -40,7 +40,7 @@ function dialogo(n: Level): Dialog {
           pt: pt('Nǐ hǎo! Nǐ jiào Xiǎoyún ma?', 'Olá! Você se chama Xiǎo Yún?'),
           ok: true,
           info: true,
-          reply: [{ who: 'xiaoyun', de: r(por('对，我叫小云！', '对，我叫小云，老马是我的家里人。', '对，我叫小云，老马是我爷爷，他的面馆就在前面。')), pt: pt('Duì, wǒ jiào Xiǎoyún!', 'Sim, eu me chamo Xiǎo Yún!') }],
+          reply: [{ who: 'xiaoyun', de: r(por('对，我叫小云！', '对，我叫小云，老马是我爷爷。', '对，我叫小云，老马是我爷爷，他的面馆就在前面。')), pt: pt('Duì, wǒ jiào Xiǎoyún!', 'Sim, eu me chamo Xiǎo Yún!') }],
         },
       ],
     },
@@ -51,9 +51,16 @@ function dialogo(n: Level): Dialog {
       ],
       choices: [
         {
+          de: '不客气，小云！',
+          pt: pt('Bú kèqi, Xiǎoyún!', 'De nada, Xiǎo Yún!'),
+          ok: false,
+          reply: [{ who: 'xiaoyun', de: r(por('哈哈，“不客气”是我说的！你说：谢谢！', '哈哈，“不客气”是我说的话！我请你吃面，你说：谢谢！', '哈哈，说反了！别人帮你的时候说“谢谢”，“不客气”是回答“谢谢”的话。')), pt: pt('Hāha, "bú kèqi" shì wǒ shuō de! Nǐ shuō: xièxie!', 'Haha, "de nada" quem diz sou eu! Você diz: obrigado(a)!') }],
+        },
+        {
           de: '对不起，请慢慢说。',
           pt: pt('Duìbuqǐ, qǐng mànmàn shuō.', 'Desculpe, por favor fale devagar.'),
-          ok: false,
+          ok: true,
+          info: true,
           reply: [{ who: 'xiaoyun', de: r(por('没关系！慢慢说：老马做面！', '没关系！我慢慢说：前面老马做面和肉夹馍。', '没关系，慢慢来！我说的是前面老马那里有好吃的面和肉夹馍。')), pt: pt('Méi guānxi! Mànmàn shuō: Lǎo Mǎ zuò miàn!', 'Tudo bem! Falo devagar: o Lǎo Mǎ faz macarrão!') }],
         },
         {
@@ -72,20 +79,20 @@ function dialogo(n: Level): Dialog {
       curriculo: ['zh.pron.pinyin', 'zh.pron.quatro-tons', 'zh.can.cumprimentar'],
       lines: [
         { who: 'chen', de: r(por('早上好！看拼音：妈、麻、马、骂！', '早上好！我在鼓楼前教拼音：妈、麻、马、骂，四个声调。', '早上好！欢迎来鼓楼！中文的拼音有四个声调：妈、麻、马、骂，声音不同，意思就不同。')), pt: pt('Zǎoshang hǎo! Kàn pīnyīn: mā, má, mǎ, mà!', 'Bom dia! Veja o pinyin: mā (mãe), má (cânhamo), mǎ (cavalo), mà (bronca)!') },
-        { who: 'chen', de: r(por('哪一个是“马”？', '老马的“马”是第一还是第三声调？', '来听一次：老马的“马”和“妈”很像，哪一个是第三声调？')), pt: pt('Nǎ yí gè shì "mǎ"?', 'Qual deles é "mǎ" (3º tom, cavalo)?') },
+        { who: 'chen', de: r(por('“马”是第几声？', '老马的“马”是第一声还是第三声？', '老马的“马”和“妈”听起来很像。“马”是第几声？')), pt: pt('"Mǎ" shì dì jǐ shēng?', '"Mǎ" (cavalo) é qual tom?') },
       ],
       choices: [
         {
-          de: '是“妈”！',
-          pt: pt('Shì "mā"!', 'É "mā" (1º tom, mãe)!'),
+          de: '第一声！',
+          pt: pt('Dì yī shēng!', 'Primeiro tom!'),
           ok: false,
-          reply: [{ who: 'chen', de: r(por('不是“妈”！是第三声调“马”！', '不是“妈”！“妈”是第一声调，“马”才是第三声调。', '哈哈，不对！“妈”是第一声调，高高的；老马的“马”才是第三声调！')), pt: pt('Bú shì "mā"! Shì dì-sān shēngdiào "mǎ"!', 'Não é "mā"! É o 3º tom, "mǎ"!') }],
+          reply: [{ who: 'chen', de: r(por('不对！“妈”是第一声。“马”是第三声！', '不对！“妈”是第一声，高高的；“马”是第三声。', '哈哈，不对！“妈”是第一声，又高又平；老马的“马”才是第三声！')), pt: pt('Bú duì! "Mā" shì dì yī shēng. "Mǎ" shì dì sān shēng!', 'Não! "Mā" é o 1º tom. "Mǎ" é o 3º tom!') }],
         },
         {
-          de: '是第三声调“马”！',
-          pt: pt('Shì dì-sān shēngdiào "mǎ"!', 'É o 3º tom, "mǎ"!'),
+          de: '第三声！',
+          pt: pt('Dì sān shēng!', 'Terceiro tom!'),
           ok: true,
-          producoes: ['马！', '是马！', '第三声马。'],
+          producoes: ['是第三声。', '马是第三声！', '“马”是第三声。'],
           set: ['chen:tons'],
           next: 'chen_tons',
         },
@@ -102,22 +109,30 @@ function dialogo(n: Level): Dialog {
       curriculo: ['zh.pron.mudanca-de-tom', 'zh.can.agradecer-e-desculpar'],
       lines: [
         { who: 'chen', de: r(por('对！听声调：你好、不是、一个。', '对了！注意声调会变：“你好”、“不是”、“一个”。', '对了！还有一个秘密：“不”、“一”和两个第三声在一起时声调会变，比如“你好”、“不是”、“一个”。')), pt: pt('Duì! Tīng shēngdiào: ní hǎo, bú shì, yí gè.', 'Certo! Ouça a mudança de tom: ní hǎo, bú shì, yí gè.') },
+        { who: 'chen', de: r(por('“你好”的“你”是第几声？', '“你好”里的“你”，现在是第几声？', '我问你：“你”本来是第三声，在“好”前面变成第几声？')), pt: pt('"Ní hǎo" de "ní" shì dì jǐ shēng?', 'Em "ní hǎo", o "ní" está em qual tom?') },
       ],
       choices: [
         {
-          de: '对不起，我忘记了。',
-          pt: pt('Duìbuqǐ, wǒ wàngjì le.', 'Desculpe, esqueci.'),
+          de: '第三声！',
+          pt: pt('Dì sān shēng!', 'Terceiro tom!'),
           ok: false,
-          reply: [{ who: 'chen', de: r(por('没关系！慢慢说：你好、不是、一个！', '没关系！我们一起慢慢说一次：你好、不是、一个！', '没关系，听多了就自然知道区别了：你好、不是、一个！')), pt: pt('Méi guānxi! Mànmàn shuō: ní hǎo, bú shì, yí gè!', 'Tudo bem! Fale devagar: ní hǎo, bú shì, yí gè!') }],
+          reply: [{ who: 'chen', de: r(por('不对！“你”是第二声：你好！', '不对！两个第三声在一起，第一个变成第二声：你好！', '不对！“你”本来是第三声，可是两个第三声在一起，第一个要变成第二声：你好！')), pt: pt('Bú duì! "Nǐ" shì dì èr shēng: ní hǎo!', 'Não! O "nǐ" vira 2º tom: ní hǎo!') }],
         },
         {
-          de: '谢谢陈老师！你好！',
-          pt: pt('Xièxie Chén lǎoshī! Ní hǎo!', 'Obrigado(a), professor Chén! Olá!'),
+          de: '对不起，请再说一次。',
+          pt: pt('Duìbuqǐ, qǐng zài shuō yí cì.', 'Desculpe, pode repetir?'),
           ok: true,
-          producoes: ['你好！不是，一个！', '谢谢老师！', '谢谢陈老师！'],
+          info: true,
+          reply: [{ who: 'chen', de: r(por('没关系！慢慢说：你好、不是、一个！', '没关系！我们一起慢慢说一次：你好、不是、一个！', '没关系，听多了就自然知道区别了：你好、不是、一个！')), pt: pt('Méi guānxi! Mànmàn shuō: ní hǎo, bú shì, yí gè!', 'Tudo bem! Devagar: ní hǎo, bú shì, yí gè!') }],
+        },
+        {
+          de: '第二声！',
+          pt: pt('Dì èr shēng!', 'Segundo tom!'),
+          ok: true,
+          producoes: ['是第二声。', '变成第二声。', '“你”是第二声。'],
           set: ['chen:feito'],
           reward: { xp: 10, friend: 'Chén Lǎoshī', stat: { escuta: 1 } },
-          reply: [{ who: 'chen', de: r(por('不客气！去吃一个肉夹馍吧！', '不客气！前面就是老马那里，去吃一个肉夹馍吧！', '不客气！学得真快，前面就是老马的面馆，去来一个肉夹馍吧！')), pt: pt('Bú kèqi! Qù chī yí gè ròujiāmó ba!', 'De nada! Vá comer um ròujiāmó!') }],
+          reply: [{ who: 'chen', de: r(por('对！去吃一个肉夹馍吧！', '对了！前面就是老马那里，去吃一个肉夹馍吧！', '完全正确！学得真快，前面就是老马的面馆，去吃一个肉夹馍吧！')), pt: pt('Duì! Qù chī yí gè ròujiāmó ba!', 'Isso! Agora vá comer um ròujiāmó!') }],
           effect: 'fechar',
         },
       ],
@@ -139,7 +154,7 @@ function dialogo(n: Level): Dialog {
           de: '来一个肉夹馍！',
           pt: pt('Lái yí gè ròujiāmó!', 'Me vê um ròujiāmó!'),
           ok: true,
-          producoes: ['我要一个肉夹馍！', '我要面。', '来一个凉皮！', '我要一个肉夹馍。'],
+          producoes: ['我要一个肉夹馍！', '一个肉夹馍，谢谢！', '老板，来一个肉夹馍。'],
           set: ['laoma:pediu'],
           next: 'laoma_pago',
         },
@@ -175,14 +190,14 @@ function dialogo(n: Level): Dialog {
           pt: pt('Bú yào làzi kěyǐ ma?', 'Pode ser sem pimenta?'),
           ok: true,
           info: true,
-          reply: [{ who: 'laoma', de: r(por('没关系！不要辣子也好吃！', '没关系！不放辣子，肉夹馍也很好吃！', '没关系，很多朋友不要辣子，不放辣子也一样好吃！')), pt: pt('Méi guānxi! Bú yào làzi yě hǎochī!', 'Tudo bem! Sem pimenta também é delicioso!') }],
+          reply: [{ who: 'laoma', de: r(por('可以！不要辣子也好吃！', '可以！不放辣子，肉夹馍也很好吃！', '当然可以，很多朋友不要辣子，不放辣子也一样好吃！')), pt: pt('Kěyǐ! Bú yào làzi yě hǎochī!', 'Pode! Sem pimenta também é delicioso!') }],
         },
       ],
     },
   }
 }
 
-const bark = { wie_bitte: { who: 'laoma' as const, de: '对不起，请慢慢再说一次。', pt: 'Desculpe, por favor diga de novo devagar.' } }
+const bark = { wie_bitte: { who: 'laoma' as const, de: '对不起，请再慢慢说一次。', pt: 'Desculpe, por favor diga de novo, devagar.' } }
 
 export const xian: CityContent = {
   id: 'xian',
@@ -227,6 +242,9 @@ export const xian: CityContent = {
     { de: '支付宝', pt: 'Alipay (Zhīfùbǎo)', re: '支付宝' },
     { de: '好吃', pt: 'gostoso, delicioso (hǎochī)', re: '好吃' },
     { de: '慢慢', pt: 'devagar (mànmàn)', re: '慢慢' },
+    { de: '第三声', pt: '3º tom (dì sān shēng); 第一声, 第二声: 1º, 2º tom; 第几声: qual tom?', re: '第[一二三四几]声' },
+    { de: '德语', pt: 'alemão, a língua (Déyǔ)', re: '德语' },
+    { de: '爷爷', pt: 'avô, por parte de pai (yéye)', re: '爷爷' },
     ...LICOES_XIAN.flatMap(l => l.lexicon ?? []),
   ],
   helpers: { repeat: '请再说一次。', slow: '请慢慢说。', bye: '再见！', byePt: 'Tchau!' },

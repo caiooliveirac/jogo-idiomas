@@ -788,8 +788,11 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
 const answerKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
 const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
+// Partículas por idioma: hanzi como 了/的 também aparecem em japonês e não podem sumir da resposta de lá.
+const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
+const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
 const toks = (t: string, lang?: string) => semEspaco(t)
-  ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !/^[はをがにでのもねよかへとさん的了吗呢吧啊呀哦]$/.test(w)) // partículas = STOP de japonês e mandarim
+  ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
   : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
 export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
