@@ -15,9 +15,9 @@ function cenas(n: Level): Dialog {
     curriculo: ['zh.can.cumprimentar', 'zh.can.apresentar-se', 'zh.gram.jiao-nome', 'zh.gram.shi', 'zh.gram.ma-pergunta'],
     lines: [
       diz('xiaoyun', {
-        A1: ['你好！欢迎来西安！', '«Nǐ hǎo! Huānyíng lái Xī\'ān!» Olá! Bem-vindo(a) a Xi\'an!'],
-        A2: ['你好！欢迎来西安，这里是北院门。', 'Olá! Bem-vindo(a) a Xi\'an, aqui é a Beiyuanmen.'],
-        B1: ['你好！欢迎来西安！这里是北院门，前面就是鼓楼。', 'Olá! Bem-vindo(a) a Xi\'an! Aqui é a Beiyuanmen; lá na frente fica a Torre do Tambor.'],
+        A1: ['早上好！欢迎来西安！', '«Zǎoshang hǎo! Huānyíng lái Xī\'ān!» Bom dia! Bem-vindo(a) a Xi\'an!'],
+        A2: ['早上好！欢迎来西安，这里是北院门。', 'Bom dia! Bem-vindo(a) a Xi\'an, aqui é a Beiyuanmen.'],
+        B1: ['早上好！欢迎来西安！这里是北院门，前面就是鼓楼。', 'Bom dia! Bem-vindo(a) a Xi\'an! Aqui é a Beiyuanmen; lá na frente fica a Torre do Tambor.'],
       }),
       diz('xiaoyun', {
         A1: ['我叫小云。你叫什么名字？', '«Wǒ jiào Xiǎo Yún. Nǐ jiào shénme míngzi?» Eu me chamo Xiǎo Yún. Como você se chama?'],

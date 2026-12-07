@@ -27,7 +27,7 @@ export const paomoLaomaInterior: InteriorDef = {
   },
   exit: { at: { x: 0, z: -3.2 }, facing: 'north', radius: 1.35, spawnAt: { x: 0, z: -1.9 }, spawnHeading: 0, label: 'Sair para a Beiyuanmen' },
   fixtures: [
-    { id: 'paomo-balcao', label: 'Balcão do Lǎo Mǎ', kind: 'balcao', x: 1.4, z: 1.6, w: 3.0, d: 0.7, bottom: 0, top: escala.mobiliario.balcao, solid: true, color: '#4a2a1e', stock: 'nenhum' },
+    { id: 'paomo-balcao', label: 'Balcão do Lǎo Mǎ', kind: 'balcao', x: 1.95, z: 1.6, w: 3.1, d: 0.7, bottom: 0, top: escala.mobiliario.balcao, solid: true, color: '#4a2a1e', stock: 'nenhum' },
     {
       id: 'paomo-caldeirao', label: 'Caldeirão de caldo de carneiro', kind: 'forno', x: -1.6, z: 2.75, w: 1.1, d: 1.0, bottom: 0, top: 1.05, solid: true,
       color: '#3a3a3a', stock: 'nenhum', interactAt: { x: -1.6, z: 1.55 }, interactRadius: 1.4,
@@ -73,11 +73,11 @@ export const paomoLaomaInterior: InteriorDef = {
         },
       },
     },
-    { id: 'paomo-banco', label: 'Banco comprido', kind: 'decor', x: -1.8, z: -1.55, w: 1.6, d: 0.35, bottom: 0, top: 0.46, solid: true, color: '#4a2a1e' },
+    { id: 'paomo-banco', label: 'Banco comprido', kind: 'decor', x: -1.8, z: -1.275, w: 1.6, d: 0.35, bottom: 0, top: 0.46, solid: true, color: '#4a2a1e' },
   ],
   npcs: [
     {
-      id: 'laoma', who: 'laoma', name: 'Lǎo Mǎ (老马)', at: { x: 1.4, z: 2.6 }, facing: Math.PI, color: '#5c3c2d', apron: '#e6dcc8', modelo: 'fig_trabalhador',
+      id: 'laoma', who: 'laoma', name: 'Lǎo Mǎ (老马)', at: { x: 1.95, z: 2.6 }, facing: Math.PI, color: '#5c3c2d', apron: '#e6dcc8', modelo: 'fig_trabalhador',
       interactRadius: 2.6,
       interaction: {
         kind: 'dialog', node: 'laoma_paomo', speakerId: 'laoma', actionLabel: 'Falar com o Lǎo Mǎ', doneFlag: 'laoma:paomo',

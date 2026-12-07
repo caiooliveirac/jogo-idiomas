@@ -12,7 +12,7 @@ function cenas(n: Level): Dialog {
   const por = <T,>(a1: T, a2: T, b1: T): T => (n === 'A1' ? a1 : n === 'A2' ? a2 : b1)
 
   const laoma_paomo: DialogNode = {
-    curriculo: ['zh.can.cumprimentar', 'zh.can.pedir-comida', 'zh.gram.yao-querer', 'zh.can.comer-comida-de-xian', 'zh.gram.you-ter'],
+    curriculo: ['zh.can.pedir-comida', 'zh.gram.yao-querer', 'zh.can.comer-comida-de-xian', 'zh.gram.you-ter'],
     lines: [
       diz('laoma', {
         A1: ['你好！吃羊肉泡馍吗？', '«Nǐ hǎo! Chī yángròu pàomó ma?» Olá! Vai um paomo de carneiro?'],

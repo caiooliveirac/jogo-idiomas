@@ -20,7 +20,9 @@ export const multidaoXian: ConteudoMultidao = {
     { id: 'mesquita', at: { x: -16.5, z: -7.5 }, serve: { passante: ['olhar'] } },
     // diante da Torre do Tambor
     { id: 'gulou-oeste', at: { x: -2.5, z: -21 }, serve: { passante: ['olhar', 'telefone'], brincando: ['chutar', 'brincar'] } },
-    { id: 'gulou-leste', at: { x: 2.5, z: -21.5 }, serve: { passante: ['olhar'] } },
+    { id: 'gulou-leste', at: { x: 2.5, z: -21.5 }, serve: { passante: ['olhar'], pombos: ['pegar', 'olhar'] } },
+    // banco do sul da rua: o velho que dá migalha aos pardais enquanto espera
+    { id: 'banco-sul', at: { x: -2.6, z: 24 }, serve: { pombos: ['pegar'], passante: ['olhar'] } },
   ],
   voltaCiclistas: [],
   //          0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
