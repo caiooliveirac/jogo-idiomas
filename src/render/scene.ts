@@ -31,7 +31,7 @@ import { arcoCairo, casaCairo, mesquita } from './egito.ts'
 import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
-import { ajustarMateriais, ator, casaNaVaga, marco, objeto, usarPreparoGpu, type Ator } from './modelo.ts'
+import { ajustarMateriais, ator, casaNaVaga, marco, objeto, usarPreparoGpu, usarRecorte, type Ator } from './modelo.ts'
 import { ehCelular, filaGpu } from './gpu.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
@@ -590,7 +590,8 @@ export function createView(
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
   // celular: cada modelo sobe para a GPU e compila o shader num quadro só dele, antes de entrar (gpu.ts)
-  if (ehCelular()) usarPreparoGpu(filaGpu(renderer, rig.camera, scene, ajustarMateriais))
+  // e o que está fora da tela não é desenhado (modelo.ts, usarRecorte)
+  if (ehCelular()) { usarPreparoGpu(filaGpu(renderer, rig.camera, scene, ajustarMateriais)); usarRecorte(true) }
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
   const horizonte = montarHorizonte(map, streetRoot, city.id === 'freiburg')
   amb.aoMudarLuz(l => horizonte.aplicar(l.corNevoa, l.noite))
