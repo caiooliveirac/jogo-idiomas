@@ -13,5 +13,9 @@ export interface LicaoKyoto {
   lexicon?: { de: string; pt: string; re: string }[]
 }
 
+import { licao17 } from './licao-17.ts'
+import { licao18 } from './licao-18.ts'
 export const LICOES_KYOTO: LicaoKyoto[] = [
+  licao17,
+  licao18,
 ]
