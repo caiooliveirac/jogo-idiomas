@@ -3,8 +3,8 @@
 // « pharmacie de garde » fica aberta à noite (fato real e verificável da farmácia francesa). O herói chega com dor de
 // cabeça; o erro plausível é o decalque do português « dor na MINHA cabeça » → « j’ai mal à MA tête », que a Odile
 // reformula na hora com a forma certa « j’ai mal à LA tête ». Ela trata o herói por "vous" (farmacêutica e freguês).
-// Consequências: ela lembra que o Henri, o bouquiniste, passou na farmácia (`pista:henri`) e que o Étienne, o estudante,
-// falou do herói (`etienne:rencontre`, ciclo entre os 3 novos). Grava `odile:conseil`, que a Colette lembra.
+// Consequências: ela lembra que o Henri, o bouquiniste, recebeu do herói a carta do Joris (`pista:henri`) e que o
+// Étienne, o estudante, contou de onde o herói vem (`etienne:rencontre`, ciclo entre os 3 novos). Grava `odile:conseil`, que a Colette lembra.
 // Só dados (T-06). Régua: reusa "bienvenue", "merci", "s’il vous plaît", "le bouquiniste"; palavras novas: "le
 // médicament" e "la pharmacie" (lexicon, ≥ 3 aparições por nível). Norte: itens reais de mission/260:fr.ts (fr-2026.12.1),
 // pouco cobertos em Strasbourg (saude, orientacao-medica).
@@ -25,42 +25,42 @@ function cenas(n: Level): Dialog {
       diz({
         A1: ['Bonjour et bienvenue à la pharmacie !', 'Bom dia e bem-vindo à farmácia!'],
         A2: ['Bonjour et bienvenue à la pharmacie ! Je suis Odile.', 'Bom dia e bem-vindo à farmácia! Eu sou a Odile.'],
-        B1: ['Bonjour et bienvenue ! Je suis Odile, je travaille à la pharmacie depuis dix ans.', 'Bom dia e bem-vindo! Eu sou a Odile, trabalho na farmácia há dez anos.'],
+        B1: ['Bonjour et bienvenue ! Je suis Odile, je travaille à la pharmacie depuis vingt ans.', 'Bom dia e bem-vindo! Eu sou a Odile, trabalho na farmácia há vinte anos.'],
       }),
-      // consequência: o Henri (bouquiniste) passou na farmácia com dor de cabeça (pista:henri)
+      // consequência: o herói entregou ao Henri (bouquiniste) a carta do Joris (`pista:henri`); o Henri comenta na farmácia
       diz({
-        A1: ['Henri, le bouquiniste, est venu à la pharmacie.', 'O Henri, o livreiro, veio à farmácia.'],
-        A2: ['Henri, le bouquiniste, est venu à la pharmacie hier.', 'O Henri, o livreiro, veio à farmácia ontem.'],
-        B1: ['Henri, le bouquiniste, est venu à la pharmacie hier : il avait mal à la tête.', 'O Henri, o livreiro, veio à farmácia ontem: estava com dor de cabeça.'],
+        A1: ['Henri, le bouquiniste, est très content de sa lettre.', 'O Henri, o livreiro, está muito contente com a carta dele.'],
+        A2: ['Henri, le bouquiniste, est passé hier : il est content de sa lettre.', 'O Henri, o livreiro, passou aqui ontem: está contente com a carta dele.'],
+        B1: ['Henri, le bouquiniste, est passé hier pour ses médicaments : il m’a parlé de la lettre que vous lui avez apportée.', 'O Henri, o livreiro, passou aqui ontem pelos remédios dele: me falou da carta que você trouxe para ele.'],
       }, 'pista:henri'),
-      // orientação médica (forma literal « prenez ce médicament » nos 3 níveis)
+      // consequência (ciclo): o Étienne contou à Odile de onde o herói vem (o que o herói disse a ele em etienne_quai)
       diz({
-        A1: ['Prenez ce médicament. Ce médicament est pour la tête.', 'Tome este medicamento. Este medicamento é para a cabeça.'],
-        A2: ['Prenez ce médicament matin et soir. Ce médicament est pour la tête.', 'Tome este medicamento de manhã e à noite. Este medicamento é para a cabeça.'],
-        B1: ['Prenez ce médicament matin et soir, avec de l’eau. Ce médicament est pour la tête.', 'Tome este medicamento de manhã e à noite, com água. Este medicamento é para a cabeça.'],
-      }),
-      // fato real: a pharmacie de garde (farmácia de plantão) aberta à noite
+        A1: ['Étienne, l’étudiant, dit : vous venez de Fribourg !', 'O Étienne, o estudante, diz: você vem de Friburgo!'],
+        A2: ['Étienne, l’étudiant du quai, m’a parlé de vous : vous venez de Fribourg ?', 'O Étienne, o estudante do cais, me falou de você: você vem de Friburgo?'],
+        B1: ['Étienne, l’étudiant du quai, m’a parlé de vous : vous êtes venu de Fribourg en train, c’est ça ?', 'O Étienne, o estudante do cais, me falou de você: você veio de Friburgo de trem, é isso?'],
+      }, 'etienne:rencontre'),
+      // fato real: a pharmacie de garde (farmácia de plantão) aberta à noite, em rodízio entre as farmácias
       diz({
         A1: ['La nuit, la pharmacie de garde est ouverte.', 'À noite, a farmácia de plantão fica aberta.'],
         A2: ['La nuit, il y a une pharmacie de garde ouverte.', 'À noite, há uma farmácia de plantão aberta.'],
-        B1: ['La nuit, une pharmacie de garde reste ouverte : c’est le service pour toute la ville.', 'À noite, uma farmácia de plantão fica aberta: é o serviço para toda a cidade.'],
+        B1: ['La nuit, une pharmacie de garde reste ouverte : les pharmacies du quartier le font à tour de rôle.', 'À noite, uma farmácia de plantão fica aberta: as farmácias do bairro se revezam.'],
       }),
+      // primeiro pergunta o sintoma, depois orienta (« prenez ce médicament » nos 3 níveis): a resposta do herói fecha os dois
       diz({
         A1: ['Vous avez mal à la tête ?', 'Você está com dor de cabeça?'],
         A2: ['Vous avez mal à la tête ? Vous êtes malade ?', 'Está com dor de cabeça? Está doente?'],
         B1: ['Vous avez mal à la tête depuis ce matin ? Vous êtes malade ?', 'Está com dor de cabeça desde esta manhã? Está doente?'],
       }),
-      // consequência (ciclo): o Étienne, o estudante, falou do herói para a Odile
       diz({
-        A1: ['Étienne, l’étudiant, m’a parlé de vous.', 'O Étienne, o estudante, me falou de você.'],
-        A2: ['Étienne, l’étudiant, m’a parlé de vous : il va bien ?', 'O Étienne, o estudante, me falou de você: ele está bem?'],
-        B1: ['Étienne, l’étudiant du quai, m’a parlé de vous : il vous trouve très gentil, c’est un bon jeune.', 'O Étienne, o estudante do cais, me falou de você: ele acha você muito gentil, é um bom rapaz.'],
-      }, 'etienne:rencontre'),
+        A1: ['Si oui, prenez ce médicament pour la tête.', 'Se sim, tome este medicamento para a cabeça.'],
+        A2: ['Si oui, prenez ce médicament matin et soir : il est pour la tête.', 'Se sim, tome este medicamento de manhã e à noite: é para a cabeça.'],
+        B1: ['Si oui, prenez ce médicament matin et soir, avec de l’eau : ce médicament est pour la tête.', 'Se sim, tome este medicamento de manhã e à noite, com água: este medicamento é para a cabeça.'],
+      }),
     ],
     choices: [
       { // errada plausível: decalque do português « dor na minha cabeça »; ela reformula com a forma certa
-        de: por('J’ai mal à ma tête.', 'J’ai mal à ma tête, je suis malade.', 'J’ai mal à ma tête depuis ce matin : je suis malade.'),
-        pt: por('Estou com dor na minha cabeça.', 'Estou com dor na minha cabeça, estou doente.', 'Estou com dor na minha cabeça desde esta manhã: estou doente.'), ok: false,
+        de: por('Aïe ! J’ai mal à ma tête. Le médicament, merci.', 'Aïe ! J’ai mal à ma tête. Je prends le médicament.', 'Aïe ! J’ai mal à ma tête depuis ce matin. Je prends le médicament.'),
+        pt: por('Ai! Estou com dor na minha cabeça. O medicamento, obrigado.', 'Ai! Estou com dor na minha cabeça. Tomo o medicamento.', 'Ai! Estou com dor na minha cabeça desde esta manhã. Tomo o medicamento.'), ok: false,
         reply: [diz({
           A1: ['On dit : « J’ai mal à la tête. »', 'Diz-se: « J’ai mal à la tête. » (estou com dor de cabeça)'],
           A2: ['En français, on dit : « J’ai mal à la tête. »', 'Em francês se diz: « J’ai mal à la tête. » (estou com dor de cabeça)'],
@@ -71,19 +71,19 @@ function cenas(n: Level): Dialog {
         de: por('C’est quoi, la croix verte ?', 'Qu’est-ce que la croix verte ?', 'Pourquoi la pharmacie a-t-elle une croix verte ?'),
         pt: por('O que é a cruz verde?', 'O que é a cruz verde?', 'Por que a farmácia tem uma cruz verde?'), ok: true, info: true,
         reply: [diz({
-          A1: ['La pharmacie a une croix verte.', 'A farmácia tem uma cruz verde.'],
-          A2: ['C’est le signe de la pharmacie : une croix verte.', 'É o sinal da farmácia: uma cruz verde.'],
-          B1: ['La croix verte est le signe des pharmacies en France ; la nuit, il y a une pharmacie de garde.', 'A cruz verde é o sinal das farmácias na França; à noite, há uma farmácia de plantão.'],
+          A1: ['C’est le signe des pharmacies en France.', 'É o sinal das farmácias na França.'],
+          A2: ['C’est le signe des pharmacies : on la voit de loin, la nuit aussi.', 'É o sinal das farmácias: dá para vê-la de longe, de noite também.'],
+          B1: ['C’est le signe des pharmacies en France : on voit la croix verte de loin, du bout de la rue.', 'É o sinal das farmácias na França: dá para ver a cruz verde de longe, do fim da rua.'],
         })],
       },
       { // certa: diz o sintoma com a forma certa e aceita o conselho; ela entrega o medicamento e grava a flag
-        de: por('J’ai mal à la tête. Je prends le médicament, merci.', 'J’ai mal à la tête. Je prends le médicament et je reste au lit.', 'J’ai mal à la tête depuis ce matin. Je prends le médicament et je reste au lit, merci.'),
-        pt: por('Estou com dor de cabeça. Tomo o medicamento, obrigado.', 'Estou com dor de cabeça. Tomo o medicamento e fico na cama.', 'Estou com dor de cabeça desde esta manhã. Tomo o medicamento e fico na cama, obrigado.'),
+        de: por('J’ai mal à la tête. Le médicament, merci.', 'J’ai mal à la tête. Je prends le médicament.', 'J’ai mal à la tête depuis ce matin. Je prends le médicament.'),
+        pt: por('Estou com dor de cabeça. O medicamento, obrigado.', 'Estou com dor de cabeça. Tomo o medicamento.', 'Estou com dor de cabeça desde esta manhã. Tomo o medicamento.'),
         ok: true,
         producoes: por(
-          ['J’ai mal à la tête.', 'Je prends le médicament.', 'Merci, je reste au lit.', 'Le médicament, s’il vous plaît.'],
-          ['J’ai mal à la tête.', 'Je prends le médicament, merci.', 'Je reste au lit aujourd’hui.', 'Le médicament et de l’eau, s’il vous plaît.'],
-          ['J’ai mal à la tête.', 'Je prends le médicament et je reste au lit.', 'Merci, je vais rester au lit.', 'Le médicament, s’il vous plaît.'],
+          ['J’ai mal à la tête.', 'Oui, j’ai mal à la tête.', 'Le médicament, s’il vous plaît.', 'Je prends le médicament.'],
+          ['J’ai mal à la tête, je prends le médicament.', 'Oui, j’ai mal à la tête.', 'Je prends le médicament, merci.', 'Je suis malade : j’ai mal à la tête.'],
+          ['J’ai mal à la tête depuis ce matin.', 'Oui, je suis malade : j’ai mal à la tête.', 'Je prends le médicament matin et soir.', 'Je prends ce médicament avec de l’eau, merci.'],
         ),
         set: ['odile:conseil'], effect: 'fechar',
         reward: { xp: 10, friend: 'Odile', stat: { cultura: 1 } }, rewardOnce: 'odile:conseil:xp',

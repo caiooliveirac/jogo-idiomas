@@ -1,6 +1,6 @@
 // Morador de bairro "Étienne, estudante" (issue #505), na descida leste do Quai de l’Ill (x 27,5, z 18), à beira do rio.
 // Étienne é estudante em Strasbourg e veio de Colmar, na Alsácia; a universidade de Strasbourg existe desde 1538 (fato
-// real e verificável, uma das mais antigas da França). O herói responde de onde vem; o erro plausível é a preposição
+// real: o gymnase de Jean Sturm, de 1538, virou academia e depois universidade; hoje é uma das maiores da França). O herói responde de onde vem; o erro plausível é a preposição
 // « je viens À Fribourg » (decalque de « venho A Friburgo »), que o Étienne reformula com « je viens DE Fribourg ».
 // Ele trata o herói por "tu" (estudante, jovem, informal). Consequências: à beira do rio ouve o acordeão alegre do
 // Théo (`theo:bis-tocou-alegre`) e lembra que o herói comprou maçãs da Colette (`colette:pommes`, ciclo entre os 3
@@ -51,8 +51,8 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       { // errada plausível: preposição « à » em vez de « de » para a origem; ele reformula com « je viens de »
-        de: por('Je viens à Fribourg.', 'Je viens à Fribourg, c’est près.', 'Je viens à Fribourg, c’est ma ville.'),
-        pt: por('Eu venho a Friburgo.', 'Eu venho a Friburgo, é perto.', 'Eu venho a Friburgo, é minha cidade.'), ok: false,
+        de: por('Je viens à Fribourg. Salut, Étienne !', 'Je viens à Fribourg, en train. Et toi, tu étudies quoi ?', 'Je viens à Fribourg, en train. Et ta sœur, elle étudie ?'),
+        pt: por('Eu venho a Friburgo. Oi, Étienne!', 'Eu venho a Friburgo, de trem. E você, estuda o quê?', 'Eu venho a Friburgo, de trem. E sua irmã, ela estuda?'), ok: false,
         reply: [diz({
           A1: ['On dit : « je viens de Fribourg ». De, pas à !', 'Diz-se: « je viens de Fribourg ». De, não à!'],
           A2: ['On dit « je viens de Fribourg » : de, pas à ! C’est près, Fribourg.', 'Diz-se « je viens de Fribourg »: de, não à! É perto, Friburgo.'],
@@ -60,29 +60,29 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: a universidade de Strasbourg desde 1538; pergunta diferente nos 3 níveis
-        de: por('C’est quoi, l’université ?', 'Qu’est-ce que l’université de Strasbourg ?', 'Pourquoi l’université de Strasbourg est-elle si vieille ?'),
-        pt: por('O que é a universidade?', 'O que é a universidade de Strasbourg?', 'Por que a universidade de Strasbourg é tão antiga?'), ok: true, info: true,
+        de: por('Et l’université, elle est vieille ?', 'Elle date de quand, l’université de Strasbourg ?', 'Depuis quand l’université de Strasbourg existe-t-elle ?'),
+        pt: por('E a universidade, é antiga?', 'De quando é a universidade de Strasbourg?', 'Desde quando existe a universidade de Strasbourg?'), ok: true, info: true,
         reply: [diz({
-          A1: ['L’université de Strasbourg est très vieille : 1538 !', 'A universidade de Strasbourg é muito antiga: 1538!'],
-          A2: ['L’université de Strasbourg existe depuis 1538 : beaucoup d’étudiants, comme moi.', 'A universidade de Strasbourg existe desde 1538: muitos estudantes, como eu.'],
-          B1: ['Elle existe depuis 1538 : c’est l’une des plus vieilles universités de France, et je suis étudiant ici.', 'Existe desde 1538: é uma das mais antigas universidades da França, e eu sou estudante aqui.'],
+          A1: ['Oui ! Son histoire commence en 1538.', 'Sim! A história dela começa em 1538.'],
+          A2: ['Son histoire commence en 1538. Maintenant, il y a beaucoup d’étudiants, comme moi !', 'A história dela começa em 1538. Agora há muitos estudantes, como eu!'],
+          B1: ['Son histoire commence en 1538, avec une école qui devient université plus tard ; maintenant, c’est l’une des plus grandes de France.', 'A história dela começa em 1538, com uma escola que vira universidade mais tarde; agora é uma das maiores da França.'],
         })],
       },
       { // certa: responde de onde vem com a preposição certa; ele se despede e grava a flag
-        de: por('Je viens de Fribourg. Salut, Étienne !', 'Je viens de Fribourg, en train. Et toi, tu viens de Colmar ?', 'Je viens de Fribourg, en train ; ma sœur habite ici aussi, comme toi.'),
-        pt: por('Eu venho de Friburgo. Oi, Étienne!', 'Eu venho de Friburgo, de trem. E você, vem de Colmar?', 'Eu venho de Friburgo, de trem; minha irmã mora aqui também, como você.'),
+        de: por('Je viens de Fribourg. Salut, Étienne !', 'Je viens de Fribourg, en train. Et toi, tu étudies quoi ?', 'Je viens de Fribourg, en train. Et ta sœur, elle étudie ?'),
+        pt: por('Eu venho de Friburgo. Oi, Étienne!', 'Eu venho de Friburgo, de trem. E você, estuda o quê?', 'Eu venho de Friburgo, de trem. E sua irmã, ela estuda?'),
         ok: true,
         producoes: por(
           ['Je viens de Fribourg.', 'Salut, Étienne !', 'Je viens de Fribourg, salut !', 'Moi, je viens de Fribourg.'],
           ['Je viens de Fribourg, en train.', 'Je viens de Fribourg, et toi ?', 'Moi, je viens de Fribourg.', 'Je viens de Fribourg, salut Étienne !'],
-          ['Je viens de Fribourg, en train.', 'Ma sœur habite ici aussi.', 'Je viens de Fribourg ; ma sœur est ici.', 'Moi, je viens de Fribourg, comme toi.'],
+          ['Je suis venu de Fribourg en train.', 'Je viens de Fribourg ; et ta sœur ?', 'Moi, je viens de Fribourg, pas de Colmar.', 'Je viens de Fribourg, et ta famille ?'],
         ),
         set: ['etienne:rencontre'], effect: 'fechar',
         reward: { xp: 10, friend: 'Étienne', stat: { cultura: 1 } }, rewardOnce: 'etienne:rencontre:xp',
         reply: [diz({
           A1: ['Super ! Moi, je viens de Colmar. À bientôt !', 'Legal! Eu venho de Colmar. Até logo!'],
-          A2: ['Super ! Moi, je viens de Colmar. On se voit près du quai, à bientôt !', 'Legal! Eu venho de Colmar. A gente se vê perto do cais, até logo!'],
-          B1: ['Super ! Moi, je viens de Colmar, et ma sœur habite ici : on se voit près du quai, à bientôt !', 'Legal! Eu venho de Colmar, e minha irmã mora aqui: a gente se vê perto do cais, até logo!'],
+          A2: ['Super ! Moi, j’étudie l’histoire. On se voit près du quai, à bientôt !', 'Legal! Eu estudo história. A gente se vê perto do cais, até logo!'],
+          B1: ['Super ! Ma sœur, elle, travaille : elle est infirmière ici. Viens nous voir près du quai, à bientôt !', 'Legal! Minha irmã trabalha: é enfermeira aqui. Venha nos ver perto do cais, até logo!'],
         })],
       },
     ],

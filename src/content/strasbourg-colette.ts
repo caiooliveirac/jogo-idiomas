@@ -25,7 +25,7 @@ function cenas(n: Level): Dialog {
       diz({
         A1: ['Bonjour et bienvenue ! Des pommes ?', 'Bom dia e bem-vindo! Maçãs?'],
         A2: ['Bonjour et bienvenue ! Des pommes d’Alsace ?', 'Bom dia e bem-vindo! Maçãs da Alsácia?'],
-        B1: ['Bonjour et bienvenue ! Je vends des pommes et des fruits d’Alsace, sur le marché.', 'Bom dia e bem-vindo! Vendo maçãs e frutas da Alsácia, no mercado.'],
+        B1: ['Bonjour et bienvenue ! Je vends des pommes et d’autres fruits d’Alsace, ici, près de la cathédrale.', 'Bom dia e bem-vindo! Vendo maçãs e outras frutas da Alsácia, aqui, perto da catedral.'],
       }),
       // consequência: junto à catedral ela comenta a placa do relógio astronômico (horloge:placa)
       diz({
@@ -45,20 +45,20 @@ function cenas(n: Level): Dialog {
         B1: ['Un kilo de pommes pour la semaine, ou juste une pomme ?', 'Um quilo de maçãs para a semana, ou só uma maçã?'],
       }),
       diz({
-        A1: ['Les pommes sont d’Alsace. Une pomme ?', 'As maçãs são da Alsácia. Uma maçã?'],
-        A2: ['Les pommes sont d’Alsace : vous voulez une pomme ou deux ?', 'As maçãs são da Alsácia: quer uma maçã ou duas?'],
-        B1: ['Les pommes viennent d’Alsace : une pomme à manger, ou plusieurs pour la semaine ?', 'As maçãs vêm da Alsácia: uma maçã para comer, ou várias para a semana?'],
+        A1: ['Les pommes sont d’Alsace. Très bonnes !', 'As maçãs são da Alsácia. Muito boas!'],
+        A2: ['Les pommes sont d’Alsace : elles sont très bonnes cette semaine.', 'As maçãs são da Alsácia: estão muito boas esta semana.'],
+        B1: ['Les pommes viennent des villages d’Alsace : en automne, elles sont parfaites.', 'As maçãs vêm dos vilarejos da Alsácia: no outono, estão perfeitas.'],
       }),
       diz({
-        A1: ['Vous voulez une pomme ?', 'Você quer uma maçã?'],
-        A2: ['Vous voulez une pomme ou un verre d’eau ?', 'Quer uma maçã ou um copo de água?'],
-        B1: ['Vous voulez une pomme, un café ou un verre d’eau ?', 'Quer uma maçã, um café ou um copo de água?'],
+        A1: ['Vous voulez manger une pomme ici ?', 'Quer comer uma maçã aqui?'],
+        A2: ['Vous voulez manger une pomme ici avant ? C’est gratuit.', 'Quer comer uma maçã aqui antes? É de graça.'],
+        B1: ['Vous voulez manger une pomme ici avant de choisir ? C’est offert, bien sûr.', 'Quer comer uma maçã aqui antes de escolher? É cortesia, claro.'],
       }),
     ],
     choices: [
       { // errada plausível: partitivo « des pommes » depois de quantidade; ela reformula com « de pommes »
-        de: por('Je voudrais un kilo des pommes.', 'Je voudrais un kilo des pommes, s’il vous plaît.', 'Je voudrais un kilo des pommes pour la semaine, s’il vous plaît.'),
-        pt: por('Eu queria um quilo das maçãs.', 'Eu queria um quilo das maçãs, por favor.', 'Eu queria um quilo das maçãs para a semana, por favor.'), ok: false,
+        de: por('Euh… un kilo des pommes, s’il vous plaît.', 'Euh… un kilo des pommes et une pomme pour la route.', 'Euh… je voudrais un kilo des pommes pour la semaine.'),
+        pt: por('Hã… um quilo das maçãs, por favor.', 'Hã… um quilo das maçãs e uma maçã para o caminho.', 'Hã… eu queria um quilo das maçãs para a semana.'), ok: false,
         reply: [diz({
           A1: ['On dit : « un kilo de pommes ». De, pas des !', 'Diz-se: « un kilo de pommes ». De, não des!'],
           A2: ['On dit « un kilo de pommes » : de, pas des ! Alors, un kilo ?', 'Diz-se « un kilo de pommes »: de, não des! Então, um quilo?'],
@@ -75,20 +75,20 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: pede o quilo de maçãs com o partitivo certo; ela embala e grava a flag
-        de: por('Un kilo de pommes, s’il vous plaît.', 'Un kilo de pommes et un verre d’eau, s’il vous plaît.', 'Je voudrais un kilo de pommes pour la semaine et un café, s’il vous plaît.'),
-        pt: por('Um quilo de maçãs, por favor.', 'Um quilo de maçãs e um copo de água, por favor.', 'Eu queria um quilo de maçãs para a semana e um café, por favor.'),
+        de: por('Un kilo de pommes, s’il vous plaît.', 'Un kilo de pommes et une pomme pour la route.', 'Je voudrais un kilo de pommes pour la semaine.'),
+        pt: por('Um quilo de maçãs, por favor.', 'Um quilo de maçãs e uma maçã para o caminho.', 'Eu queria um quilo de maçãs para a semana.'),
         ok: true,
         producoes: por(
-          ['Un kilo de pommes, s’il vous plaît.', 'Une pomme, s’il vous plaît.', 'Je voudrais un kilo de pommes.', 'Des pommes, merci.'],
-          ['Un kilo de pommes et un verre d’eau.', 'Je voudrais une pomme, s’il vous plaît.', 'Un kilo de pommes, merci.', 'Une pomme et un café.'],
-          ['Je voudrais un kilo de pommes pour la semaine.', 'Un kilo de pommes et un café, s’il vous plaît.', 'Une pomme, s’il vous plaît.', 'Un verre d’eau, merci.'],
+          ['Un kilo de pommes, s’il vous plaît.', 'Un kilo, s’il vous plaît.', 'Je voudrais un kilo de pommes.', 'Un kilo de pommes, merci.'],
+          ['Un kilo de pommes et une pomme pour la route.', 'Je voudrais un kilo de pommes, s’il vous plaît.', 'Un kilo de pommes d’Alsace, merci.', 'Une pomme pour la route, s’il vous plaît.'],
+          ['Je voudrais un kilo de pommes pour la semaine.', 'Un kilo de pommes pour la semaine, s’il vous plaît.', 'Un kilo de pommes et une pomme pour la route.', 'Un kilo de pommes d’Alsace pour la semaine, merci.'],
         ),
         set: ['colette:pommes'], effect: 'fechar',
         reward: { xp: 10, friend: 'Colette', stat: { cultura: 1 } }, rewardOnce: 'colette:pommes:xp',
         reply: [diz({
-          A1: ['Voilà un kilo de pommes. Merci !', 'Aqui está um quilo de maçãs. Obrigado!'],
-          A2: ['Voilà un kilo de pommes et une pomme. Merci beaucoup !', 'Aqui está um quilo de maçãs e uma maçã. Muito obrigado!'],
-          B1: ['Voilà un kilo de pommes pour la semaine. Merci beaucoup et bonne journée !', 'Aqui está um quilo de maçãs para a semana. Muito obrigado e bom dia!'],
+          A1: ['Voilà un kilo de pommes. Merci !', 'Aqui está um quilo de maçãs. Obrigada!'],
+          A2: ['Voilà un kilo de pommes, et une pomme pour la route. Merci beaucoup !', 'Aqui está um quilo de maçãs, e uma maçã para o caminho. Muito obrigada!'],
+          B1: ['Voilà un kilo de pommes pour la semaine. Merci beaucoup et bonne journée !', 'Aqui está um quilo de maçãs para a semana. Muito obrigada e bom dia!'],
         })],
       },
     ],

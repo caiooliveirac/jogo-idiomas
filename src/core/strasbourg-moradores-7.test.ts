@@ -16,7 +16,7 @@ import { ETIENNE } from '../content/strasbourg-etienne.ts'
 import CAMILLE from '../content/descobertas/camille-orientacao-gare.json'
 import WEBER from '../content/encomendas/weber-alsacia.json'
 import { fragmentosDoItem, textoComparavel, trechosDaCidade, type ItemCurriculo } from './curriculo.ts'
-import { capituloAtual, hint, newGame, objectivePos, sayFree, step, visibleChoices, type Game } from './game.ts'
+import { capituloAtual, hint, newGame, objectivePos, sayFree, step, visibleChoices, walkTo, type Game } from './game.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
 import { medir } from './metas.ts'
 import { carimbos, chamados, marcasDoMapa } from './painel.ts'
@@ -336,6 +336,157 @@ describe('Strasbourg: de 4 para 7 moradores com corpo do elenco (#505)', () => {
       const g0 = jogo(n)
       abrir(g0, m.at)
       expect(g0.state.shown.map(l => l.de).join(' '), `${n} ${id} sem ${flag}`).not.toContain(trecho)
+    }
+  })
+})
+
+// Revisão adversarial #516 (t2 da #502): cada achado da revisão vira uma trava aqui.
+describe('Revisão #516: regressões dos 3 moradores novos de Strasbourg', () => {
+  const certa = (no: string, n: Level) => strasbourg.dialog[n][no].choices.find(c => c.ok && !c.info)!
+  const errada = (no: string, n: Level) => strasbourg.dialog[n][no].choices[0]
+  const falar = (m: (typeof NOVOS)[number], n: Level, texto: string) => {
+    const g = jogo(n)
+    abrir(g, m.at)
+    expect(g.state.node).toBe(m.node)
+    return { g, c: sayFree(g, texto) }
+  }
+
+  // Achado 1 (sayFree): « J’ai mal à la tête », « Je voudrais un kilo de pommes » e « Je viens de Fribourg » digitados
+  // fora das `producoes` caíam na escolha ERRADA (o matchChoice descarta « à », tem « mal » como stopword e desempata
+  // para o índice 0). Agora a errada é o par mínimo da certa (+ interjeição na Odile/Colette).
+  const CERTAS: Record<string, string[]> = {
+    odile: ['J’ai mal à la tête', 'j ai mal a la tete', 'Oui, j’ai mal à la tête', 'Oui, je suis malade, j’ai mal à la tête', 'J’ai mal à la tête, merci', 'Oui, je prends le médicament, merci beaucoup'],
+    colette: ['Un kilo de pommes', 'un kilo de pommes s il vous plait', 'Je voudrais un kilo de pommes, merci', 'Je prends un kilo de pommes', 'Un kilo de pommes, s’il vous plaît, merci'],
+    etienne: ['Je viens de Fribourg', 'je viens de fribourg', 'Salut, je viens de Fribourg', 'Je viens de Fribourg, et toi ?', 'Je viens d’Allemagne, de Fribourg'],
+  }
+  const ERRADAS: Record<string, string[]> = {
+    odile: ['J’ai mal à ma tête', 'Aïe, j’ai mal à ma tête, merci'],
+    colette: ['Un kilo des pommes', 'Je voudrais un kilo des pommes', 'Je voudrais un kilo des pommes, s’il vous plaît'],
+    etienne: ['Je viens à Fribourg', 'Je viens à Fribourg, salut'],
+  }
+
+  it.each(NOVOS.map(m => [m.id, m] as const))('%s: variantes naturais certas nunca caem na errada (e as do A1 concluem)', (_id, m) => {
+    for (const n of LEVELS) for (const t of CERTAS[m.id]) {
+      const { g, c } = falar(m, n, t)
+      if (c) {
+        expect(c.ok, `${n} "${t}" caiu em "${c.de}"`).toBe(true)
+        if (!c.info) expect(g.state.flags).toContain(m.done)
+      } else expect(n, `${n} "${t}" não reconhecida`).not.toBe('A1')
+    }
+  })
+
+  it.each(NOVOS.map(m => [m.id, m] as const))('%s: digitar o erro plausível cai em ok:false, sem flag e sem fechar', (_id, m) => {
+    for (const n of LEVELS) for (const t of ERRADAS[m.id]) {
+      const { g, c } = falar(m, n, t)
+      expect(c?.ok ?? false, `${n} "${t}" foi aceito como certo`).toBe(false)
+      expect(g.state.flags).not.toContain(m.done)
+      expect(g.state.phase, `${n} "${t}"`).toBe('dialogo')
+    }
+  })
+
+  it('a errada é o par mínimo da certa (mesmo resto da frase; só troca la/ma, de/des, de/à)', () => {
+    const tira = (t: string) => t.replace(/^(Aïe ! |Euh… )/, '')
+    for (const n of LEVELS) {
+      expect(tira(errada('odile_pharmacie', n).de).replace('à ma tête', 'à la tête')).toBe(certa('odile_pharmacie', n).de)
+      expect(tira(errada('colette_marche', n).de).replace(/^je/, 'Je').replace(/^un/, 'Un').replace('kilo des', 'kilo de')).toBe(certa('colette_marche', n).de)
+      expect(errada('etienne_quai', n).de.replace('viens à', 'viens de')).toBe(certa('etienne_quai', n).de)
+    }
+  })
+
+  // Achado 2 (ordem/pedagogia): a Odile receitava « Prenez ce médicament » ANTES de perguntar o sintoma, e o eco do
+  // Étienne vinha depois da pergunta (com a flag, a cena terminava num eco em vez da pergunta respondida pela escolha).
+  it('cada cena termina sem linha condicional; Odile pergunta o sintoma e só então orienta « prenez ce médicament »', () => {
+    for (const n of LEVELS) {
+      for (const m of NOVOS) {
+        const ls = strasbourg.dialog[n][m.node].lines
+        const ultimaCond = ls.map(l => !!l.if).lastIndexOf(true)
+        expect(ls.slice(ultimaCond + 1).length, `${n} ${m.id}`).toBeGreaterThanOrEqual(2)
+      }
+      const ls = strasbourg.dialog[n].odile_pharmacie.lines
+      expect(ls.at(-2)!.de).toMatch(/Vous avez mal à la tête/)
+      expect(ls.at(-1)!.de).toMatch(/prenez ce médicament/)
+      expect(ls.slice(0, -1).some(l => /prenez ce médicament/i.test(l.de))).toBe(false)
+    }
+  })
+
+  // Achado 3 (cânone): `pista:henri` = o herói entregou ao Henri a carta do Joris; o eco da Odile inventava uma ida do
+  // Henri à farmácia sem a carta. E o eco de `etienne:rencontre` perguntava ao herói se o Étienne « va bien ».
+  it('ecos da Odile dizem o que a flag significa: a carta (pista:henri) e Fribourg (etienne:rencontre)', () => {
+    for (const n of LEVELS) {
+      const ls = strasbourg.dialog[n].odile_pharmacie.lines
+      expect(ls.find(l => l.if === 'pista:henri')!.de, n).toMatch(/lettre/)
+      const eco = ls.find(l => l.if === 'etienne:rencontre')!.de
+      expect(eco, n).toMatch(/Fribourg/)
+      expect(eco, n).not.toMatch(/va bien|gentil/)
+    }
+  })
+
+  // Achado 4 (info repetida): no B1 a curiosidade da cruz verde repetia a « pharmacie de garde » já dita no nó.
+  it('a curiosidade da cruz verde traz informação nova (não repete a pharmacie de garde) e A1 não é tautologia', () => {
+    for (const n of LEVELS) {
+      const info = strasbourg.dialog[n].odile_pharmacie.choices.find(c => c.info)!.reply!.map(l => l.de).join(' ')
+      expect(info, n).not.toMatch(/de garde/)
+      expect(info, n).toMatch(/signe des pharmacies/)
+    }
+  })
+
+  // Achado 5 (verossimilhança): a feirante de frutas oferecia café e copo d’água, e « Un verre d’eau, merci » era uma
+  // produção que gravava `colette:pommes`; a resposta do A2 entregava « une pomme » que ninguém pediu.
+  it('Colette vende frutas: nada de café/água na banca; toda produção pede maçã; a resposta entrega o que foi pedido', () => {
+    for (const n of LEVELS) {
+      const no = strasbourg.dialog[n].colette_marche
+      const tudo = [...no.lines, ...no.choices.flatMap(c => [c, ...(c.reply ?? [])])].map(l => l.de).join(' ')
+      expect(tudo, n).not.toMatch(/café|verre d’eau/)
+      const c = certa('colette_marche', n)
+      for (const p of c.producoes!) expect(p, n).toMatch(/kilo|pomme/)
+      const resp = c.reply!.map(l => l.de).join(' ')
+      if (/pour la route/.test(c.de)) expect(resp, n).toMatch(/pour la route/)
+      if (/pour la semaine/.test(c.de)) expect(resp, n).toMatch(/pour la semaine/)
+    }
+  })
+
+  // Achado 6 (cânone do herói): a certa do B1 dava ao herói uma irmã morando em Strasbourg (« ma sœur habite ici aussi,
+  // comme toi ») e uma produção dizia « je viens de Fribourg, comme toi » (o Étienne vem de Colmar).
+  it('Étienne não inventa família nem origem para o herói', () => {
+    for (const n of LEVELS) {
+      const c = certa('etienne_quai', n)
+      for (const t of [c.de, ...c.producoes!]) {
+        expect(t, n).not.toMatch(/\bma sœur\b|\bmon frère\b|\bmes parents\b/i)
+        expect(t, n).not.toMatch(/Fribourg[^.]*comme toi/)
+      }
+    }
+  })
+
+  // Achado 7 (fato): a universidade nasce do gymnase de 1538 (vira universidade em 1621): « existe depuis 1538 » era
+  // impreciso; e « Pourquoi l’université est-elle si vieille ? » era pergunta sem sentido.
+  it('Étienne: 1538 é o começo da história da universidade, não « existe depuis 1538 »', () => {
+    for (const n of LEVELS) {
+      const info = strasbourg.dialog[n].etienne_quai.choices.find(c => c.info)!
+      const r = info.reply!.map(l => l.de).join(' ')
+      expect(r, n).toMatch(/histoire commence en 1538/)
+      expect(r, n).not.toMatch(/existe depuis 1538/)
+      expect(info.de, n).not.toMatch(/si vieille/)
+    }
+  })
+
+  // Pedido da revisão: caminhar de verdade (walkTo + step) desde anchors.start até abrir cada cena, sem teleporte.
+  it.each(NOVOS.map(m => [m.id, m] as const))('%s: a pé desde anchors.start (walkTo + step) abre a cena, nos 3 níveis', (_id, m) => {
+    for (const n of LEVELS) {
+      const g = jogo(n, ['roux', 'theo:bis-concluido'])
+      g.state.player = { ...strasbourgMapa.anchors.start }
+      const outros: string[] = []
+      let salto = 0
+      for (let i = 0; i < 6000 && g.state.node !== m.node; i++) {
+        if (g.state.phase === 'dialogo') { outros.push(g.state.node ?? '?'); g.state.phase = 'explorar'; g.state.node = null; g.state.target = null }
+        if (!g.state.target) walkTo(g, m.at)
+        const antes = { ...g.state.player }
+        step(g, 0.05)
+        salto = Math.max(salto, dist(antes, g.state.player))
+      }
+      expect(salto, `${n} ${m.id}: teleporte`).toBeLessThan(0.5)
+      expect(outros, `${n} ${m.id}: cenas no caminho`).toEqual([])
+      expect(g.state.node, `${n} ${m.id} (atravessou: ${outros.join(', ')})`).toBe(m.node)
+      expect(dist(g.state.player, m.at)).toBeLessThan(4)
     }
   })
 })
