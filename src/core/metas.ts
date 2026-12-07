@@ -16,7 +16,7 @@ export const EIXOS: Record<Eixo, { nome: string; executor: Executor; lote: numbe
   ruas: { nome: 'ruas nomeadas', executor: 'mission', lote: 1, grupo: 'mapa', como: '`MapData.ruas` (nome real, trecho de/até, largura) e o calçamento delas no render; rua nova abre caminho até um marco ou loja que já existe. Nome real da cidade (vault `arte/cidades/<cidade>/rua.json`).' },
   area: { nome: 'área caminhável (m²)', executor: 'mission', lote: 4000, grupo: 'mapa', como: 'Crescer `bounds` com quarteirões novos (casario do kit da cidade), em escala real contra o herói de 1,74 m.' },
   fachadas: { nome: 'fachadas figurantes (casario com o kit da cidade)', executor: 'mission', lote: 8, grupo: 'mapa', como: 'Caixas `kind: \'casa\'` sem `name` nem `modelo`, com `frente` para a rua, preenchidas pelo `kitCasas` da própria cidade (nunca o de outra). Conta cada vaga de `casario()` (core/casario.ts), a mesma que o render enche.' },
-  npcs: { nome: 'moradores com corpo do elenco', executor: 'mission', lote: 3, grupo: 'gente', como: 'Morador novo da cidade com `modelo` do elenco (`src/content/elenco.ts`), ficha no vault e falas pela régua (skills `jogo-morador`, `jogo-aprender`, `jogo-curso`). Nunca boneco simples.' },
+  npcs: { nome: 'moradores com corpo do elenco', executor: 'mission', lote: 3, grupo: 'gente', como: 'Morador novo da cidade com `modelo` do elenco (`src/content/<cidade>-elenco.ts`; o `elenco.ts` antigo está congelado), ficha no vault e falas pela régua (skills `jogo-morador`, `jogo-aprender`, `jogo-curso`). Nunca boneco simples.' },
   conversa: { nome: 'moradores na conversa livre', executor: 'mission', lote: 3, grupo: 'gente', como: 'Ficha em `src/content/conversa/<cidade>.ts` para moradores que já existem (skill `jogo-motor-npc`).' },
   missoes: { nome: 'missões (fios do caderno)', executor: 'mission', lote: 2, grupo: 'gente', como: '`npm run novo -- <slug> --npc <id> --cidade <cidade>` e um fio em `CityContent.fios`; norte do currículo nas cenas. Ganchos com vários moradores, sem história linear.' },
   marcos: { nome: 'prédios realistas (modelo próprio)', executor: 'motor', lote: 2, grupo: 'motor', como: 'Motor visual (skill `jogo-cidade-visual`): peça `marco`/`loja` no `rua.json`, ≥12 referências, conceito, Tripo multivista, `integrar.mjs`, `modelo` na caixa.' },
@@ -52,7 +52,8 @@ export function medir(map: MapData, content: CityContent, fichasConversa = 0): M
   }
 }
 
-export interface ItemFila { id: string; titulo: string; corpo: string; grupo: string; executor: Executor; cidade: string; eixo: Eixo; alvo: number }
+/** `zona`: zona do repositório (zonas.json) em que a missão trabalha; o Mission Control roda uma missão por zona de cidade. */
+export interface ItemFila { id: string; titulo: string; corpo: string; grupo: string; zona: string; executor: Executor; cidade: string; eixo: Eixo; alvo: number }
 
 /** Próximo lote de cada eixo que falta, em ordem de prioridade (o que está mais perto de fechar primeiro). */
 export function faltas(cidade: string, nomeCidade: string, m: ReturnType<typeof medir>, alvo: Medida = META_PADRAO): ItemFila[] {
@@ -64,10 +65,12 @@ export function faltas(cidade: string, nomeCidade: string, m: ReturnType<typeof 
     const grupo = def.grupo === 'ambiente' ? 'ambiente' : `${cidade}:${def.grupo}`
     const ja = m.nomes[eixo]?.length ? `\n\nJá existe (NÃO refazer, NÃO substituir): ${m.nomes[eixo]!.join(', ')}.` : ''
     out.push({
-      id: `${cidade}-${eixo}-${proximo}`, cidade, eixo, alvo: proximo, grupo, executor: def.executor,
+      id: `${cidade}-${eixo}-${proximo}`, cidade, eixo, alvo: proximo, grupo, zona: `cidade:${cidade}`, executor: def.executor,
       titulo: `${nomeCidade}: ${def.nome} de ${tem} para ${proximo} (meta ${meta})`,
       corpo: `Meta tangível de ${nomeCidade}, eixo **${def.nome}**: hoje ${tem}, este lote leva a **${proximo}** (meta final ${meta}).${ja}\n\n` +
         `Como: ${def.como}\n\n` +
+        `Zona: **cidade:${cidade}** (zonas.json). Arquivo novo desta cidade leva o nome dela (\`src/content/${cidade}-*.ts\`, teste em \`src/**/${cidade}-*.test.ts\`, elenco em \`src/content/${cidade}-elenco.ts\`); não acrescente bloco desta cidade em arquivo compartilhado. ` +
+        `Mudar motor (src/core, render, ui, server) ou arquivo comum só se for indispensável, com a menor mudança possível e o motivo no PR (outras cidades rodam em paralelo). Conferir: \`npm run zonas -- --base origin/main --zona cidade:${cidade}\`.\n\n` +
         `Passos: 1) \`npm run metas -- ${cidade}\` para ver o estado; 2) confira \`gh pr list\` e não duplique PR aberto da mesma cidade; ` +
         `3) produza SÓ o que falta para chegar a ${proximo}, sem mexer no que já existe; 4) \`npm run metas -- ${cidade}\` deve mostrar ${eixo} ≥ ${proximo}; 5) \`npm run check\`.\n\n` +
         `Aceite: \`npm run metas -- ${cidade} --eixo ${eixo} --minimo ${proximo}\` sai 0, e \`npm run check\` verde. Bateu o número: pare (o próximo lote é outra missão, aberta sozinha). ` +

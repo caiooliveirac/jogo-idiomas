@@ -9,6 +9,11 @@ Vale para qualquer agente, de qualquer projeto ou thread, que mexa neste reposit
 - Regras de produto: [`docs/constituicao.md`](docs/constituicao.md) e só o contrato pertinente. Arte e movimento: [`docs/oficina-visual.md`](docs/oficina-visual.md) e `specs/identidade-visual.md` no vault.
 
 ## 2. Trabalhar sem atropelar os outros
+- **Zonas (07/12/2026, [`zonas.json`](zonas.json)).** O repositório é dividido em zonas: uma por cidade (`cidade:freiburg`, `cidade:kyoto`…), `motor` (src/core, render, ui, server), `comum` (o resto) e `livre` (arquivo novo de nome único: mp3, evidência). Missões de cidades diferentes rodam em paralelo; `motor` e `comum` são uma missão por vez. Missão de cidade:
+  - cria arquivo com o nome da cidade: conteúdo `src/content/<cidade>-*.ts`, teste `src/**/<cidade>-*.test.ts`, elenco `src/content/<cidade>-elenco.ts`, vozes `public/voz/manifest/<cidade>.json`, régua `scripts/dados/regua/<idioma>.json`, matriz e notas `docs/curriculo/{matriz,leitura}-<idioma>.md`;
+  - **não acrescenta bloco da cidade em arquivo compartilhado** (teste geral, lista de todos os moradores, catálogo global). Precisa de teste? Arquivo com o nome da cidade. Precisa de número? Derive do conteúdo, não escreva a soma à mão;
+  - só mexe em motor ou comum se for indispensável, com a menor mudança e o motivo no PR. Conferir antes do PR: `npm run zonas -- --base origin/main --zona cidade:<id>` (sai 1 e diz o que ficou fora).
+  - `public/voz/manifest.json` é gerado (fora do git): `npm run check`, `build`, `dev` e `test` juntam as partes por cidade.
 - Uma tarefa por branch: `<agente>/<tema>` (ex.: `codex/lena-meshy`, `claude/padaria`, `gemini/kornhaus`, `grok/...`). Missões do Mission usam `mission/<n>` e `agente/<n>-...`.
 - Não faça push em branch nem PR de outro agente. Precisa mudar algo de lá? Abra outro PR por cima da `main`.
 - Antes de começar, confira PRs abertos (`gh pr list`) e o último handoff para não refazer o que outro agente já fez.

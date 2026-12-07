@@ -42,40 +42,13 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    expect(res.totals.cities).toBe(5) // Freiburg, Strasbourg, Kyoto, Xi'an e Cairo
+    expect(res.totals.cities).toBe(Object.keys(world.cities).length)
+    expect(res.totals.cities).toBeGreaterThanOrEqual(5) // Freiburg, Strasbourg, Kyoto, Xi'an e Cairo
     expect(res.totals.quests).toBe(QUESTS.length)
-    expect(res.cities.map(c => c.cityId)).toContain('cairo')
-
-    const fr = res.cities.find(c => c.cityId === 'freiburg')
-    const st = res.cities.find(c => c.cityId === 'strasbourg')
-    expect(fr).toBeDefined()
-    expect(st).toBeDefined()
-    expect(fr!.npcsUteis).toBe(22) // 17 da main (Frau Hug, Lena, 12 moradores, Jonas, o turista e Haruto) + Hanna, Opa, Klara, Lukas e Weber (#21)
-    expect(fr!.figurantes).toBe(1) // Flanierer (#21); a multidão (multidao-freiburg.ts) faz o resto do papel de figurante
-    expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
-    expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(12) // 10 com corpo (Madame Roux, Henri, Joris, Mathis, Lucie, Bastien, Odile, Colette, Étienne e #540 Marguerite) + (#21) Camille e Théo
-    expect(st!.clipesTotais).toBeGreaterThan(0)
-    expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
-
-    // Cairo (#309): Ḥasan e ʿAmm Sayyid; (#483) + Salma, Nadia e Karim; (#544) + Dr. Tarek; (#561) + Zeinab e Hoda = 8 moradores, sem figurante parado e ainda sem voz gravada
-    const ca = res.cities.find(c => c.cityId === 'cairo')
-    expect(ca).toBeDefined()
-    expect(ca!.npcsUteis).toBe(8)
-    expect(ca!.figurantes).toBe(0)
-    expect(ca!.clipesTotais).toBeGreaterThan(0)
-    expect(ca!.clipesComMp3).toBe(0)
-    // Xi'an (mandarim): Xiǎo Yún, Lǎo Mǎ e (#349) Lǎo Bái, Yáng Āyí, Lǎo Zhōu; Torre do Tambor, Mesquita e loja de paomo nomeadas, estação 西安站
-    const xa = res.cities.find(c => c.cityId === 'xian')
-    expect(xa).toBeDefined()
-    expect(xa!.lang).toBe('zh')
-    expect(xa!.npcsUteis).toBe(10) // (#384) + Hé Jiě, Liú Shīfu, Ā Qiáng; (#437) + Fāng Lì, Sū Jìng
-    expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
-    expect(xa!.clipesTotais).toBeGreaterThan(0)
-    const nomes = world.cities.xian!.map.boxes.flatMap(b => b.name ? [b.name] : [])
-    for (const n of ['鼓楼', '省心楼', '泡馍']) expect(nomes.some(x => x.includes(n)), n).toBe(true)
-    expect(world.cities.xian!.map.stations).toEqual([expect.objectContaining({ id: 'xian', label: '西安站' })])
+    // Zonas (07/12/2026): a telemetria de cada cidade (moradores úteis, figurantes, clipes) mora no teste da
+    // própria cidade, `src/core/<cidade>-conteudo.test.ts`. Aqui ficam só os totais do mundo, que nenhuma
+    // missão de cidade precisa editar.
   })
 
   it('bloqueia quest com bloqueio por nível CEFR', () => {
