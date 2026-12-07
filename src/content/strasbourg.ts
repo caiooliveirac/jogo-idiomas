@@ -775,7 +775,7 @@ export const strasbourg: CityContent = {
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
-  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true }, 
+  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true },
     // strasbourg-gravure.ts: com a baguete da Roux, a gravura passa na frente do recado e do ofício (fio paralelo)
     { node: 'henri_gravure', if: 'gravure:baguette', done: 'gravure:henri' },
     { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
