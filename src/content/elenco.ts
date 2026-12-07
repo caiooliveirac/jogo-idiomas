@@ -732,6 +732,67 @@ export const elenco = {
       intervaloCumprimento: 25,
     },
   },
+  fumiko: {
+    // Fumiko, vizinha de Kyoto (calçada oeste): cozinha na porta de casa, serve chá, mexe nas coisas, conversa animada
+    modelo: 'player_f',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_6'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      beber: ['Stand_and_Drink'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 4 },
+        { gesto: 'beber', dur: [3, 4], peso: 1 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
+  kazuo: {
+    // Kazuo-san, senhorio das machiya antigas (largo sul): idoso, mão na cintura, olha as casas, fala devagar
+    modelo: 'base_old',
+    jeito: 'idoso',
+    altura: 1.7,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
+    gestos: {
+      ocioso: ['Idle_9', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      cocar: ['Confused_Scratch'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+      negar: ['Finger_Wag_No'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cintura', dur: [4, 7], peso: 3 },
+        { gesto: 'olhar', dur: [4, 6], peso: 3 },
+        { gesto: 'ocioso', dur: [6, 10], peso: 2 },
+        { gesto: 'cocar', dur: [2, 3], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar', 'negar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 60,
+    },
+  },
   ana: {
     // Ana, recém-chegada: devagar, celular na mão, olha os marcos, um pouco perdida
     modelo: 'base_young',

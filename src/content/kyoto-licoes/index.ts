@@ -2,7 +2,10 @@
 // mexer no mesmo arquivo. Cada uma exporta `LicaoKyoto`: cenas por nível (com `curriculo: [ids]`) e moradores novos.
 // Registrar aqui com UMA linha (import + entrada na lista). Regras: skill `jogo-curso`, `conferirNorte` no check.
 import type { Dialog, Level, NpcDef } from '../../core/types.ts'
+import { licao02 } from './licao-02.ts'
 import { licao04 } from './licao-04.ts'
+import { licao05 } from './licao-05.ts'
+import { licao07 } from './licao-07.ts'
 import { licao15 } from './licao-15.ts'
 import { licao16 } from './licao-16.ts'
 
@@ -17,7 +20,10 @@ export interface LicaoKyoto {
 }
 
 export const LICOES_KYOTO: LicaoKyoto[] = [
+  licao02,
   licao04,
+  licao05,
+  licao07,
   licao15,
   licao16,
 ]
