@@ -89,3 +89,22 @@ describe('caderno pela API', () => {
     expect(r.corpo.conversas.length).toBe(1)
   })
 })
+
+describe('Freiburg (alemão) pela API', () => {
+  const fr = (id: string, entrada: string, npc = 'hug') => ({ turno: id, cidade: 'freiburg', npc, entrada, nivel: 'A1', hora: 9, tJogo: 1, dinheiro: 500 })
+  it('turno com a Frau Hug responde em alemão e o caderno de alemão mostra a evidência', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const a = await ap('POST', '/conversa/turno', fr('t-fr000001', ''))
+    expect(a.status).toBe(200)
+    expect(a.corpo.resultado.resposta.fala[0].orig).toMatch(/Guten Tag|Hallo/)
+    const b = await ap('POST', '/conversa/turno', fr('t-fr000002', 'Eine Brezel, bitte!'))
+    expect(b.status).toBe(200)
+    expect(b.corpo.resultado.venda).toMatchObject({ item: 'brezel', preco: 110 })
+    expect(b.corpo.resultado.evidencias.map((e: { item: string }) => e.item)).toContain('de.can.fazer-compras-de-alimentos')
+    const c = await ap('GET', '/conta/caderno?lang=de')
+    expect(c.status).toBe(200)
+    expect(c.corpo.caderno.itens.map((i: { id: string }) => i.id)).toContain('de.can.fazer-compras-de-alimentos')
+    expect((await ap('POST', '/conversa/turno', fr('t-fr000003', 'Einen Kaffee, bitte', 'nico'))).corpo.resultado.venda?.item).toBe('kaffee')
+  })
+})

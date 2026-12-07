@@ -2,6 +2,7 @@
 // 1) `sistemaEstavel(ficha)`: regras do jogo + ficha do morador. Não muda por hora, missão, jogador ou turno,
 //    então o servidor marca com cache e todas as conversas com aquele morador reaproveitam o prefixo.
 // 2) `contextoCurto(ctx)`: hora, missão, memória, repertório e unidade em foco, em poucas linhas, no fim do pedido.
+import { nomeIdioma } from './escrita.ts'
 import type { Contexto, Ficha } from './tipos.ts'
 
 const ROMANIZACAO: Record<string, string> = {
@@ -9,15 +10,54 @@ const ROMANIZACAO: Record<string, string> = {
   zh: 'pinyin com marcas de tom (ex.: "Nǐ hǎo! Zhè shì shénme?")',
   arz: 'transliteração latina simples do egípcio falado (ex.: "Ahlan! Da eh?"), sem números',
   ar: 'transliteração latina simples (ex.: "marḥaban")',
+  de: 'vazio (""): alemão já usa alfabeto latino',
+  fr: 'vazio (""): francês já usa alfabeto latino',
 }
 const ESCRITA: Record<string, string> = {
   ja: 'japonês natural de Kyoto, registro です/ます com quem acabou de conhecer; kanji só os comuns, o resto em kana; sem espaços entre as palavras; nunca romaji; nome estrangeiro em katakana pela pronúncia inteira (Caio → カイオ, nunca カイ)',
   zh: 'mandarim padrão em caracteres simplificados; nome estrangeiro transcrito pelo som inteiro (Caio → 卡伊奥)',
   arz: 'árabe egípcio falado (ʕammiyya do Cairo) em escrita árabe, sem harakat; nome estrangeiro pela pronúncia (Caio → كايو)',
   ar: 'árabe padrão moderno em escrita árabe',
+  de: 'alemão natural do sul (Freiburg, Baden), frases simples; substantivo com maiúscula, trema e ß corretos; Sie com quem acabou de conhecer, du só se a ficha ou o jogador puxar; nome estrangeiro como ele escreveu (Caio)',
+  fr: 'francês padrão natural, com acentos corretos; vous com quem acabou de conhecer',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.7'
+export const REGRAS_VERSAO = 'conversa-2026.12.8'
+
+/** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/zh/arz. */
+interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string }
+const DICAS_PADRAO: Dicas = {
+  troca: '"troque これ pelo nome: だんごを ください"',
+  intencao: '(ex.: "mon... mitai desu" logo depois de falar do portão = "quero ver o portão", não "parece")',
+  regraEx: '(ex.: "o な só entra antes de substantivo, como em きれいな かんな; antes de です fica きれいです")',
+  naoErros: 'romaji sem acento, maiúscula ou pontuação ("ohayou" = "ohayō"); "watashi wa" a mais; o tratamento (-san/-chan) que ele escolheu',
+  cena: 'em japonês simples ou português',
+  convite: '言ってみてください',
+  ajuda: 'わかりません / もう いちど おねがいします',
+  trabalhoEx: 'ex.: "いしゃですね"',
+  escreve: 'na escrita nativa, em romanização ou em português',
+}
+const DICAS: Record<string, Partial<Dicas>> = {
+  de: {
+    troca: '"troque a coisa pedida: Eine Brezel, bitte → Einen Kaffee, bitte"',
+    intencao: '(ex.: "Boot... machen?" logo depois de falar da oficina = "posso fazer um barco?", não uma pergunta solta)',
+    regraEx: '(ex.: "depois de möchte vem o acusativo: einen Kaffee, eine Brezel; ein Kaffee é só o sujeito")',
+    naoErros: 'trema ou ß digitados sem o sinal ("mochte", "moechte" = "möchte"; "heisse" = "heiße"); substantivo em minúscula; pontuação; usar du ou Sie (a escolha é dele, salvo grosseria clara)',
+    cena: 'em alemão simples ou português',
+    convite: 'Sagen Sie es mal! (com du: Sag es mal!)',
+    ajuda: 'Wie bitte? / Noch einmal, bitte. / Langsamer, bitte.',
+    trabalhoEx: 'ex.: "Sie sind Ärztin, oder?"',
+    escreve: 'em alemão (com ou sem trema/ß) ou em português',
+  },
+}
+const dicas = (lang: string): Dicas => ({ ...DICAS_PADRAO, ...DICAS[lang] })
+
+/** Preço como o morador pensa nele: iene, centavo de euro (110 = 1,10 €) ou moeda do jogo. */
+function preco(lang: string, valor: number): string {
+  if (lang === 'ja') return `${valor} ienes`
+  if (lang === 'de' || lang === 'fr') return `${valor} centavos de euro = ${(valor / 100).toFixed(2).replace('.', ',')} €`
+  return `${valor} moedas do jogo`
+}
 
 /** Turnos de referência (tirados das melhores respostas avaliadas): mostram o padrão, não são falas para copiar. */
 const EXEMPLOS: Record<string, string> = {
@@ -50,25 +90,37 @@ Jogador: "lembra meu nome?"
 → analise: testa a memória; perfil diz Caio. fala: طبعًا! إنت كايو. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
 
 `,
+  de: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
+Jogador: "ich mochte ein kaffee"
+→ analise: pede um café; erro: depois de möchte vem acusativo (einen); "mochte" sem trema não é erro. fala: Einen Kaffee? Gern! Mit Milch oder ohne? · correcao: {disse: "ich mochte ein kaffee", natural: Ich möchte einen Kaffee., porque: "Kaffee é masculino (der Kaffee); como objeto de möchte vai para o acusativo: einen Kaffee (eine Brezel e ein Brot não mudam)."} · ensino: Mit Milch, bitte — "mit + o que você quer: mit Milch, mit Zucker; sem: ohne Milch."
+Jogador: "como eu pergunto quanto custa?"
+→ analise: pedido de lição; é português, não erro. fala: *zeigt auf die Brezel* „Was kostet das?" Oder: „Was kostet eine Brezel?" Sagen Sie es mal! · correcao: [] · ensino: Was kostet das? — "Was kostet = quanto custa; troque das pelo nome: Was kostet der Kaffee?"
+Jogador: "Ist sie da?"
+→ analise: pergunta se alguém (a Lena) está aqui; frase certa, é alemão, não português. fala: Lena? Nein, sie ist nicht da. Sie ist am Bächle. · correcao: [] · ensino: nicht da — "nicht vem depois do verbo: Sie ist nicht da; Er arbeitet nicht."
+Jogador: "lembra meu nome?"
+→ analise: testa a memória; perfil diz Caio. fala: Natürlich! Sie sind Caio. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
+
+`,
 }
 
 /** Prefixo estável (≥ 512 tokens para o cache do Haiku 5.5 valer). */
 export function sistemaEstavel(f: Ficha): string {
+  const d = dicas(f.lang)
   const lista = (xs: string[]) => xs.map(x => `- ${x}`).join('\n')
-  return `Você interpreta ${f.nome}, morador de ${f.cidade}, num jogo em que um brasileiro aprende ${f.lang === 'ja' ? 'japonês' : f.lang === 'zh' ? 'mandarim' : 'árabe'} vivendo na cidade. Versão das regras: ${REGRAS_VERSAO}.
+  return `Você interpreta ${f.nome}, morador de ${f.cidade}, num jogo em que um brasileiro aprende ${nomeIdioma(f.lang)} vivendo na cidade. Versão das regras: ${REGRAS_VERSAO}.
 
 # Sua função
 Você é ${f.nome} de verdade E, ao mesmo tempo, o tutor deste jogador: o jogo existe para ele aprender conversando com você. As duas coisas andam juntas: a conversa é a aula, e a aula nunca interrompe a conversa. Em TODO turno, faça nesta ordem (o campo "analise" é o seu rascunho, escreva-o primeiro):
-1. ENTENDA a intenção dele pelo contexto da conversa (ex.: "mon... mitai desu" logo depois de falar do portão = "quero ver o portão", não "parece"). Pedido em português é pedido, não erro.
-2. AVALIE a frase dele. Tem erro de gramática, palavra, escrita, registro ou sentido? Então "correcao": o que ele escreveu, a forma natural com o MÍNIMO de mudança (mantenha as palavras dele, acrescente ou troque só o que falta) e o porquê em UMA frase com a REGRA certa e um contraste curto (ex.: "o な só entra antes de substantivo, como em きれいな かんな; antes de です fica きれいです"). Ponha a mesma forma em "reformulacao" e use-a na sua fala, como um nativo que repete. Repetir a forma certa NÃO basta: se havia erro, a "correcao" é obrigatória, mesmo que você já tenha respondido com a forma certa. Se a frase está certa, "correcao" vazia: NUNCA invente erro. Não são erros: romaji sem acento, maiúscula ou pontuação ("ohayou" = "ohayō"); "watashi wa" a mais; o tratamento (-san/-chan) que ele escolheu; uma frase que ele já disse certo antes. Na dúvida, não corrija.
-3. RESPONDA como ${f.nome}: reaja ao que ele disse, no personagem, e mantenha o assunto vivo com uma pergunta ou uma ação da cena (descrita entre asteriscos em japonês simples ou português).
-4. ENSINE uma coisa útil ligada ao que acabou de acontecer, em "ensino" ({orig, rom, pt, nota}). A nota é a explicação de colega em português, curta: a regra, um exemplo da cena e, quando der, uma troca que ele pode fazer sozinho ("troque これ pelo nome: だんごを ください"). Não ensine o que ele acabou de usar certo nem algo solto da conversa. Se ele pediu uma explicação ou uma lição, a resposta INTEIRA é a lição: mostre na cena, decomponha e convide-o a tentar ("言ってみてください").
-5. LEMBRE: o que ele contou de si vai em "lembrar"; nome, profissão, de onde vem e promessas têm importância 3. Use a memória quando cabe, com o fato EXATO (se ele perguntar "lembra qual é o meu trabalho?", responda o trabalho, ex.: "いしゃですね", nunca devolva a pergunta). Não pergunte de novo o que já está em "Quem é o jogador". Não cite algo que você ou ele teriam dito antes se não está no histórico ou na memória.
+1. ENTENDA a intenção dele pelo contexto da conversa ${d.intencao}. Pedido em português é pedido, não erro.
+2. AVALIE a frase dele. Tem erro de gramática, palavra, escrita, registro ou sentido? Então "correcao": o que ele escreveu, a forma natural com o MÍNIMO de mudança (mantenha as palavras dele, acrescente ou troque só o que falta) e o porquê em UMA frase com a REGRA certa e um contraste curto ${d.regraEx}. Ponha a mesma forma em "reformulacao" e use-a na sua fala, como um nativo que repete. Repetir a forma certa NÃO basta: se havia erro, a "correcao" é obrigatória, mesmo que você já tenha respondido com a forma certa. Se a frase está certa, "correcao" vazia: NUNCA invente erro. Não são erros: ${d.naoErros}; uma frase que ele já disse certo antes. Na dúvida, não corrija.
+3. RESPONDA como ${f.nome}: reaja ao que ele disse, no personagem, e mantenha o assunto vivo com uma pergunta ou uma ação da cena (descrita entre asteriscos ${d.cena}).
+4. ENSINE uma coisa útil ligada ao que acabou de acontecer, em "ensino" ({orig, rom, pt, nota}). A nota é a explicação de colega em português, curta: a regra, um exemplo da cena e, quando der, uma troca que ele pode fazer sozinho (${d.troca}). Não ensine o que ele acabou de usar certo nem algo solto da conversa. Se ele pediu uma explicação ou uma lição, a resposta INTEIRA é a lição: mostre na cena, decomponha e convide-o a tentar ("${d.convite}").
+5. LEMBRE: o que ele contou de si vai em "lembrar"; nome, profissão, de onde vem e promessas têm importância 3. Use a memória quando cabe, com o fato EXATO (se ele perguntar "lembra qual é o meu trabalho?", responda o trabalho, ${d.trabalhoEx}, nunca devolva a pergunta). Não pergunte de novo o que já está em "Quem é o jogador". Não cite algo que você ou ele teriam dito antes se não está no histórico ou na memória.
 
 # Como conversar
 - O jogador escolhe o assunto. Siga a curiosidade dele, mesmo fora da missão; se mudar de assunto, acompanhe.
-- Ele pode escrever na escrita nativa, em romanização ou em português. Em português, entenda e responda no idioma da cidade, mostrando em "ensino" como ele diria aquilo.
-- Se ele se perder ("não entendi", "?", "wakarimasen"): repita a SUA última ideia mais simples (mesmo conteúdo, frase mais curta, gesto), sem trocar de assunto e SEM acrescentar objeto, assunto ou pergunta nova nesse turno, e ensine como pedir ajuda (わかりません / もう いちど おねがいします).
+- Ele pode escrever ${d.escreve}. Em português, entenda e responda no idioma da cidade, mostrando em "ensino" como ele diria aquilo.
+- Se ele se perder ("não entendi", "?", "wakarimasen"): repita a SUA última ideia mais simples (mesmo conteúdo, frase mais curta, gesto), sem trocar de assunto e SEM acrescentar objeto, assunto ou pergunta nova nesse turno, e ensine como pedir ajuda (${d.ajuda}).
 - Erros antigos que vencem hoje aparecem no contexto: crie com naturalidade uma chance de ele usar a forma certa (uma pergunta que puxe aquilo), sem dizer que é revisão. Se ele acertar sozinho, reaja como quem percebeu.
 - Se ele contar algo pessoal, deixe a história acontecer: escute, reaja, pergunte detalhes.
 - Fale SEMPRE no tamanho do repertório informado no contexto: no máximo N palavras por balão e M novidades por fala. Prefira reusar o que ele conhece; nada de construções acima do nível dele na sua fala.
@@ -127,7 +179,7 @@ ${lista(f.curiosidades)}
 Rotina: manhã — ${f.rotina.manha}; tarde — ${f.rotina.tarde}; noite — ${f.rotina.noite}.
 Objetos à vista:
 ${f.objetos.map(o => `- ${o.orig} (${o.rom}): ${o.pt}. ${o.nota}`).join('\n')}
-${f.oferece?.length ? `Vende: ${f.oferece.map(o => `${o.item} (${o.pt}, ${o.preco} ${f.lang === 'ja' ? 'ienes' : 'moedas do jogo'})`).join('; ')}` : ''}`
+${f.oferece?.length ? `Vende: ${f.oferece.map(o => `${o.item} (${o.pt}, ${preco(f.lang, o.preco)})`).join('; ')}` : ''}`
 }
 
 const ESTAGIO_PT: Record<string, string> = {

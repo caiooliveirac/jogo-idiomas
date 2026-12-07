@@ -4,7 +4,7 @@
 import type { ItemCurriculo } from '../curriculo.ts'
 import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
 import { normalizar } from './escrita.ts'
-import { fracaoNativa, parecePortuguesBr } from './escrita.ts'
+import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
 import { respostaLocal, sugestoesDosItens } from './local.ts'
 import {
   acharItens, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
@@ -127,7 +127,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? 'こんにちは' : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens }),
+    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
 
@@ -135,7 +135,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
   if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
 
-  const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada)
+  const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const evidencias = observarTurno(p.registro, {
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
     entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
@@ -169,7 +169,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
   conv.revisar = conv.revisar.filter(id => !conv!.progresso.includes(id))
 
-  aplicarMemoria(m, r, { t: deps.agora, tJogo: ped.tJogo, confirmados: venda ? [`o jogador comprou ${venda.pt} e pediu em japonês`] : [] })
+  aplicarMemoria(m, r, { t: deps.agora, tJogo: ped.tJogo, confirmados: venda ? [`o jogador comprou ${venda.pt} e pediu em ${nomeIdioma(f.lang)}`] : [] })
   if (!abrir) m.recentes.push({ quem: 'jogador', texto: entrada })
   m.recentes.push({ quem: 'npc', texto: r.fala.map(x => x.orig).join(' ') })
   m.recentes.splice(0, Math.max(0, m.recentes.length - 12))
