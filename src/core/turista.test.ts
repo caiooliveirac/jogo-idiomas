@@ -33,7 +33,8 @@ describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    expect(resultados).toHaveLength(66) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + Haruto (Kyoto) + 3 moradores de Kyoto × 3 níveis
+    const kyotoLicoesNpcs = world.cities.kyoto!.content.npcs.filter(n => n.node && !['haruto', 'tanaka', 'mei'].includes(n.id)).length
+    expect(resultados).toHaveLength(66 + kyotoLicoesNpcs * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + Haruto (Kyoto) + 3 moradores base de Kyoto + lições de Kyoto × 3 níveis
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
