@@ -11,6 +11,7 @@ import { alternarBicicleta } from '../core/acao.ts'
 import { cityOrderProps } from '../core/encomendas.ts'
 import { newGame } from '../core/game.ts'
 import { enterInterior, exitInterior } from '../core/interiores.ts'
+import { isBlocked } from '../core/map.ts'
 import { createView } from './scene.ts'
 import type { Ator } from './modelo.ts'
 
@@ -228,6 +229,11 @@ it("createView monta Xi'an sem nada europeu e só monta o interior paomo-laoma a
   const g = newGame(xian, xianMapa, 'A1', { now: 1000 })
   const view = createView(canvas, xianMapa, xian)
   view.draw(g, 1 / 30)
+  // herói nasce no sul da rua virado para o norte (−z), rumo à Torre do Tambor; a estação 西安站 é caminhável
+  const f = view.frente()
+  expect(f.x).toBeCloseTo(0)
+  expect(f.z).toBeCloseTo(-1)
+  expect(isBlocked(xianMapa, xianMapa.stations![0].at)).toBe(false)
   const scene = loads.scene!
   const street = scene.getObjectByName('street-root')!
   const nomes = new Set<string>()
