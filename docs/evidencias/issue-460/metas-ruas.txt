@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs kyoto --eixo ruas --minimo 3
+
+Kyoto · rua do templo · ruas nomeadas: 3 / 3 ✓ bateu, pare aqui

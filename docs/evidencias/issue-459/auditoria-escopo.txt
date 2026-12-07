@@ -1,0 +1,45 @@
+Auditoria de escopo e invariantes — revisão #459 (t2 da #449), por inspeção de código + CLI + testes (sem navegador).
+
+Diff auditado: t1 = 6652df9 (PR #458), isolado como `git diff 6652df9^..6652df9`.
+(obs.: origin/main avançou com #452/#455/#451 de outras missões; o diff contra origin/main mistura
+esses commits, por isso a auditoria de escopo usa o commit de t1 isolado.)
+
+ESCOPO (confirmado):
+- joris intacto: teste `npc('joris')` compara igualdade profunda com a definição anterior (sem modelo novo,
+  sem mudança de at/node/done/if/capitulos). ✓
+- roux e henri só ganharam `modelo` (+ linhas de eco anexadas no FIM por wrapper `comMathis`, sem editar
+  falas antigas, at, done, if, work, capitulos). Diff de strasbourg.ts confirma. ✓
+- strasbourg-mapa.ts, strasbourg.fios, src/content/conversa/ e outras cidades (kyoto/xian/freiburg):
+  FORA do diff de t1. ✓ (grep no name-only não casa .glb/conversa/mapa/outra cidade)
+- nenhum .glb novo; nenhuma API paga em src/ (strasbourg-winstub.ts é só dados). ✓
+- medir(strasbourgMapa, strasbourg).npcs === 4; zero boneco simples (todos com modelo). ✓
+- src/core/game.ts: nenhum `if` por nome/id de personagem; só a propriedade genérica `!n.opcional`
+  em objectivePos (1198) e hint (1227). objetivo() usa fios, não npcs. Únicos seletores de objetivo. ✓
+
+FRANCÊS / PEDAGOGIA:
+- Ortografia, acentuação, apóstrofo tipográfico (’), concordância, registro vous (Mathis) / tu (Henri) /
+  vous (Roux) conferidos linha a linha. ✓
+- Progressão A1→A2→B1 real (sem cópia literal) — corrigido o info choice que era idêntico A1/A2. ✓
+- reply não contradiz producoes (certa serve tarte flambée; errada reformula « J’ai faim »). ✓
+- sayFree empírico nos 3 níveis: cada producao casa com a escolha certa; ≥1 variante por nível rende
+  producaoPropria; nenhuma evidência falsa de escuta. Coberto por teste (15 testes). ✓
+- Régua por palavra inteira contra origin/mission/260:src/content/curriculo/fr.ts: os 3 ids
+  (fr.can.escolher-prato, fr.can.pedir-comida, fr.can.tempo) existem e as formas literais batem. ✓
+- npm run lexico: 0 achados, sem excecoes/sementesAceitas novas. ✓
+- npm run consequencias: mathis:winstub reagido por roux_oi + henri_c2 + henri_metier nos 3 níveis;
+  nenhuma flag nova órfã. ✓
+
+ELENCO / POSTURA / GEOMETRIA (sem navegador):
+- 4 .glb distintos em Strasbourg (fig_senhora, base_old, joris, fig_trabalhador); roux SEM frau_hug
+  (frau_hug é do hug de Freiburg). ✓
+- passo da roux cobre rotina.velocidade 1,0 m/s sem patinar, só eixo x, sentido=deslocamento, chão livre. ✓
+- comportamento.test.ts e elenco.test.ts passam sem exceção nova. ✓
+- Mathis (26,8): chão livre com folga 0,8 m, walkingRoute desde anchors.start, >4 m de >20 pontos ocupados
+  (NPCs, spots, portais, árvores/props, labels, estações, weber-alsacia, camille-orientacao-gare). ✓
+- sem interferência em runBot (world.test) nem nas caminhadas de theo-bis/fenetres/horloge/fios-novos. ✓
+- opcional: aparece em carimbos/chamados/marcasDoMapa (painel.ts), conversa na 1ª visita sem flags,
+  nunca toma objectivePos/hint da trilha Roux→Estojo→Gare. ✓ (teste de regressão do painel adicionado)
+
+GATES: metas --minimo 4 exit 0 (4/4) · lexico exit 0 · consequencias exit 0 ·
+check exit 0 (115 arquivos, 1467 testes) · build exit 0.
+Regressões nomeadas: 10 arquivos, 262 testes, exit 0.

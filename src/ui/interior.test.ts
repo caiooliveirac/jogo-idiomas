@@ -887,6 +887,34 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
   })
 })
 
+describe('cartão de inspeção: direção do texto-alvo (árabe RTL × alemão LTR)', () => {
+  const cartaz = { title: 'Lousa da ahwa', textDe: 'شاي بِالنَّعناع، قهوة تركي', textPt: 'Chá com hortelã, café turco', notePt: 'Preços a giz.' }
+
+  it('árabe: só o texto-alvo ganha dir="rtl"; a glosa em português fica LTR', () => {
+    for (const lang of ['arz', 'ar']) {
+      const aberto = renderInteriorInspectHtml({ inspect: cartaz, lang, gloss: 'sempre', lexicon: [] })
+      expect(aberto).toContain(`<p class="de" lang="${lang}" dir="rtl">شاي بِالنَّعناع، قهوة تركي</p>`)
+      expect(aberto).toContain('<p class="interior-pt">Chá com hortelã, café turco</p>')
+      expect(aberto.match(/dir="rtl"/g)).toHaveLength(1)
+      const fechado = renderInteriorInspectHtml({ inspect: cartaz, lang, gloss: 'ajuda', lexicon: [] })
+      expect(fechado).toContain(`aria-label="Ver tradução do texto em ${lang === 'arz' ? 'árabe egípcio' : 'árabe'}"`)
+      expect(fechado).toContain('<p class="interior-pt" hidden>')
+      expect(fechado).not.toContain('alemão')
+    }
+  })
+
+  it('Freiburg e Strasbourg continuam LTR, com o rótulo do idioma certo', () => {
+    const forno = (findInterior(freiburgMapa, 'padaria-hug')!.fixtures.find(f => f.id === 'forno-padaria')!.interaction as Extract<InteriorInteraction, { kind: 'inspect' }>).payload
+    const de = renderInteriorInspectHtml({ inspect: forno, lang: 'de', gloss: 'ajuda', lexicon: freiburg.lexicon })
+    expect(de).not.toContain('dir="rtl"')
+    expect(de).toContain('<p class="de" lang="de">')
+    expect(de).toContain('aria-label="Ver tradução do texto em alemão"')
+    const fr = renderInteriorInspectHtml({ inspect: cartaz, lang: 'fr', gloss: 'toque', lexicon: [] })
+    expect(fr).not.toContain('dir="rtl"')
+    expect(fr).toContain('aria-label="Ver tradução do texto em francês"')
+  })
+})
+
 // Missão #200: Wanderbuch, mural e as placas/lousas/cardápios dos interiores repetem palavras-alvo da cidade.
 describe('interiores repetem palavras-alvo de Freiburg (missão #200)', () => {
   const alvo = new Set(freiburg.lexicon.map(w => w.de))

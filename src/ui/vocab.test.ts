@@ -255,3 +255,13 @@ describe('palpite antes da tradução (P-41) e cor do artigo (P-43)', () => {
     expect(renderVocabPanel({ ...base, translationRevealed: true })).toContain('<span class="art art-die">die</span> Tüte')
   })
 })
+
+it('vocabulário árabe: somente termo e contexto têm RTL', () => {
+  const html = renderVocabPanel({ term: 'أهلا', pt: 'Olá', context: 'أهلا بيك', contextPt: 'Bem-vindo',
+    lang: 'arz', gloss: 'sempre', translationRevealed: true, hasAudio: false, saved: false,
+    duplicateNotice: false, assistedLookups: 0, retrievals: 0 })
+  expect(html).toContain('class="vocab-termo" lang="arz" dir="rtl">أهلا')
+  expect(html).toContain('class="vocab-contexto" lang="arz" dir="rtl">أهلا بيك')
+  expect(html).toContain('<p class="vocab-pt">Olá</p>')
+  expect(html).toContain('<p class="vocab-contexto-pt">Bem-vindo</p>')
+})

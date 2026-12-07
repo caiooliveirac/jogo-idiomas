@@ -133,6 +133,8 @@ export interface NpcDef {
   bicicleta?: boolean
   /** Itens do currículo que este morador tem motivo para puxar na conversa livre (gostos, ofício, lugar). */
   curriculo?: string[]
+  /** Morador de bairro: conversa quando o jogador chega perto, mas não vira objetivo (seta/dica) da cidade. */
+  opcional?: boolean
 }
 
 export interface LevelTuning {

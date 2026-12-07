@@ -2,6 +2,7 @@
 // (original, romanização, português) que o jogador oculta à vontade; sugestões só sob "me ajuda a responder".
 // O aparelho só manda o turno; quem responde e guarda a memória é o servidor (conta). Sem rede, o modo local
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
+import { rtlAttr } from './direcao-texto.ts'
 import type { Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { normalizarPartida, partidaVazia, processarTurno, type Partida } from '../core/conversa/turno.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
@@ -40,7 +41,7 @@ export interface DepsConversaLivre {
 const novoTurno = () => `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
 export function renderFala(f: Fala, c: Camadas, lang: string): string {
-  return `<span class="cl-orig" lang="${esc(lang)}"${c.orig ? '' : ' hidden'}>${esc(f.orig)}</span>`
+  return `<span class="cl-orig" lang="${esc(lang)}"${rtlAttr(lang)}${c.orig ? '' : ' hidden'}>${esc(f.orig)}</span>`
     + (f.rom ? `<span class="cl-rom"${c.rom ? '' : ' hidden'}>${esc(f.rom)}</span>` : '')
     + `<span class="cl-pt"${c.pt ? '' : ' hidden'}>${esc(f.pt)}</span>`
 }
@@ -124,7 +125,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
-      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(ficha.lang)}" lang="${esc(ficha.lang)}">
+      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(ficha.lang)}" lang="${esc(ficha.lang)}"${rtlAttr(ficha.lang)}>
         <button type="submit" aria-label="enviar">➤</button></form>
       <p class="cl-status" role="status"></p>`
     document.body.append(el)

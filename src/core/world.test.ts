@@ -54,6 +54,29 @@ describe('mundo e trem', () => {
     expect(s.hero.level).toBe(2)
   })
 
+  it('Freiburg ↔ Cairo: trem nos dois sentidos, bilhete pago e volta garantida (returnIfBroke)', () => {
+    expect(destinations(world, 'freiburg').map(d => d.to)).toContain('cairo')
+    expect(destinations(world, 'cairo').map(d => d.to)).toContain('freiburg')
+    const h = newHero()
+    const ida = travel(h, world, 'cairo')
+    expect(ida.ok).toBe(true)
+    expect(h.city).toBe('cairo')
+    const pago = 3000 - h.money
+    expect(pago).toBeGreaterThan(0)
+    expect(travel(h, world, 'freiburg').ok).toBe(true)
+    expect(h.city).toBe('freiburg')
+    expect(world.rails.find(r => r.b === 'cairo')?.returnIfBroke).toBe(true)
+  })
+
+  for (const level of LEVELS) it(`${level}: Cairo (árabe egípcio) roda na mesma engine com o mesmo herói`, () => {
+    const hero = newHero('cairo'); hero.level = 2
+    const { content, map } = world.cities.cairo
+    const s = runBot(newGame(content, map, level, { hero }, rpg), step)
+    expect(s.phase).toBe('fim')
+    expect(s.hero.items.shai).toBe(1)
+    expect(s.hero.level).toBe(2)
+  })
+
   it("Freiburg tem trem para Xi'an e vice-versa; a viagem leva o herói à estação 西安站", () => {
     expect(destinations(world, 'freiburg').map(d => d.to)).toContain('xian')
     expect(destinations(world, 'xian').map(d => d.to)).toContain('freiburg')
@@ -92,8 +115,8 @@ describe('Strasbourg: pacote JSON multi-NPC (regra 9)', () => {
     expect(raw.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'camille', 'theo'])
 
     expect(content.lang).toBe('fr')
-    expect(content.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'camille', 'theo'])
-    expect(Object.keys(content.speakers).sort()).toEqual(['camille', 'henri', 'joris', 'plaque', 'roux', 'theo']) // plaque: placas dos fios da main
+    expect(content.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'mathis', 'camille', 'theo'])
+    expect(Object.keys(content.speakers).sort()).toEqual(['camille', 'henri', 'joris', 'mathis', 'plaque', 'roux', 'theo']) // plaque: placas dos fios da main
 
     // Posições caminháveis e fora de colisão
     for (const npc of content.npcs) {
@@ -258,7 +281,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
   it('travelMotives destaca pista:strasbourg-livro quando ativa (via flags ou diário) e mantém viagem livre sem pista', () => {
     // Sem pista: convite livre, nunca bloqueado por CEFR
     const livre = travelMotives(world, 'freiburg', [])
-    expect(livre.map(m => m.to)).toEqual(['strasbourg', 'kyoto', 'xian']) // trilhos da main: Strasbourg, Kyoto e Xi'an
+    expect(livre.map(m => m.to)).toEqual(['strasbourg', 'kyoto', 'cairo', 'xian']) // trilhos da main: Strasbourg, Kyoto, Cairo e Xi'an
     expect(livre.every(m => !m.temPista && !m.bloqueadaPorNivel)).toBe(true)
     expect(livre[0]).toMatchObject({
       to: 'strasbourg',
@@ -298,7 +321,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
   it('cityDensityMetrics reporta métricas reais e consistentes comparadas à regra 9', () => {
     const metrics = cityDensityMetrics(world)
-    expect(Object.keys(metrics).sort()).toEqual(['freiburg', 'kyoto', 'strasbourg', 'xian'])
+    expect(Object.keys(metrics).sort()).toEqual(['cairo', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
 
     const fb = metrics.freiburg
     expect(fb.idioma).toBe('de')
@@ -314,12 +337,12 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
     const sx = metrics.strasbourg
     expect(sx.idioma).toBe('fr')
-    expect(sx.npcsUteis).toBe(5)
+    expect(sx.npcsUteis).toBe(6) // + Mathis (main, #453)
     expect(sx.figurantes).toBe(0)
     expect(sx.locaisNomeados).toBe(8) // main: Rue Mercière e ruas nomeadas
     expect(sx.desafios).toBe(5)
-    expect(sx.opcoesSimultaneas).toBe(4)
-    expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 5, min: 12, max: 16, status: 'abaixo', faltamParaMinimo: 7 })
+    expect(sx.opcoesSimultaneas).toBe(5)
+    expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 6, min: 12, max: 16, status: 'abaixo', faltamParaMinimo: 6 })
     expect(sx.referenciaRegra9.figurantes).toMatchObject({ atual: 0, min: 2, max: 3, status: 'abaixo', faltamParaMinimo: 2 })
     expect(sx.referenciaRegra9.locaisNomeados).toMatchObject({ atual: 8, min: 6, max: 8, status: 'na-faixa', faltamParaMinimo: 0 })
   })

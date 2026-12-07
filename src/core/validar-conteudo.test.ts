@@ -42,8 +42,9 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    expect(res.totals.cities).toBe(4) // Freiburg, Strasbourg, Kyoto e Xi'an
+    expect(res.totals.cities).toBe(5) // Freiburg, Strasbourg, Kyoto, Xi'an e Cairo
     expect(res.totals.quests).toBe(QUESTS.length)
+    expect(res.cities.map(c => c.cityId)).toContain('cairo')
 
     const fr = res.cities.find(c => c.cityId === 'freiburg')
     const st = res.cities.find(c => c.cityId === 'strasbourg')
@@ -53,11 +54,18 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(fr!.figurantes).toBe(1) // Flanierer (#21); a multidão (multidao-freiburg.ts) faz o resto do papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(5) // Roux, Henri, Joris, Camille e Théo
+    expect(st!.npcsUteis).toBe(6) // Madame Roux + Henri e Joris (capítulo 5 do enredo) + (#453) Mathis, garçom da winstub + (#21) Camille e Théo
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
 
+    // Cairo (#309): 2 moradores iniciais (Ḥasan e ʿAmm Sayyid), sem figurante parado e ainda sem voz gravada
+    const ca = res.cities.find(c => c.cityId === 'cairo')
+    expect(ca).toBeDefined()
+    expect(ca!.npcsUteis).toBe(2)
+    expect(ca!.figurantes).toBe(0)
+    expect(ca!.clipesTotais).toBeGreaterThan(0)
+    expect(ca!.clipesComMp3).toBe(0)
     // Xi'an (mandarim): Xiǎo Yún, Lǎo Mǎ e (#349) Lǎo Bái, Yáng Āyí, Lǎo Zhōu; Torre do Tambor, Mesquita e loja de paomo nomeadas, estação 西安站
     const xa = res.cities.find(c => c.cityId === 'xian')
     expect(xa).toBeDefined()
@@ -199,6 +207,36 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(res.ok).toBe(false)
     expect(res.errors.some(e => e.code === 'anchor-blocked')).toBe(true)
     expect(res.errors.some(e => e.code === 'npc-inside-box')).toBe(true)
+  })
+
+  it('Cairo: bloqueia NPC dentro do Complexo de Qalawun, âncora na ahwa e interior da ahwa com portal/retorno/nó inválidos', () => {
+    const w = cloneWorld()
+    const cairo = w.cities.cairo!
+    cairo.content.npcs.find(n => n.id === 'hasan')!.at = { x: -14, z: -20 } // centro do Complexo de Qalawun
+    cairo.map.anchors.start = { x: -8.5, z: 4 } // miolo da ahwa
+    const ahwa = cairo.map.interiors!.find(i => i.id === 'ahwa-sayyid')!
+    ahwa.portal.returnAt = { x: -10, z: 4 } // dentro da caixa da ahwa
+    ahwa.npcs[0].interaction = { kind: 'dialog', node: 'sayyid_nao_existe', speakerId: 'sayyid' }
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    const doCairo = res.errors.filter(e => e.scope.startsWith('cidade:cairo') || e.scope.includes('cairo'))
+    expect(doCairo.some(e => e.code === 'npc-inside-box')).toBe(true)
+    expect(doCairo.some(e => e.code === 'anchor-blocked')).toBe(true)
+    expect(doCairo.some(e => e.code === 'return-blocked')).toBe(true)
+    expect(doCairo.some(e => e.code === 'dialog-node-missing')).toBe(true)
+    // nenhuma outra cidade é contaminada pelo erro do Cairo
+    expect(res.errors.filter(e => !e.scope.includes('cairo'))).toEqual([])
+  })
+
+  it('Cairo: bloqueia NPC apontando para nó inexistente e flag órfã nas falas árabes', () => {
+    const w = cloneWorld()
+    const cairo = w.cities.cairo!.content
+    cairo.npcs.find(n => n.id === 'sayyid')!.node = 'sayyid_sumiu'
+    cairo.dialog.A2.sayyid_ahwa.lines[0].if = 'nunca:produzida'
+    const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
+    expect(res.ok).toBe(false)
+    expect(res.errors.some(e => e.code === 'npc-node-missing' && e.scope.includes('cairo'))).toBe(true)
+    expect(res.errors.some(e => e.code === 'orphan-flag' && e.scope.includes('cairo'))).toBe(true)
   })
 
   it('bloqueia desafio que exige produção sem producoes nos nós referenciados', () => {

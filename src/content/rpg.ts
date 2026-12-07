@@ -53,6 +53,7 @@ export const rpg: RpgCatalog = {
       utility: 'Pão clássico da Boulangerie Roux em Strasbourg.',
       routes: ['Pedido em francês na Boulangerie Roux'],
     },
+    { id: 'shai', name: 'شاي', pt: 'chá da ahwa do ʿAmm Sayyid', kind: 'comida' },
     { id: 'dango', name: 'だんご', pt: 'dango (bolinho de arroz no palito)', kind: 'comida' },
     { id: 'paomo', name: '羊肉泡馍', pt: 'paomo de carneiro (pão partido no caldo, de Xi’an)', kind: 'comida' },
     {

@@ -188,12 +188,13 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () 
     expect(g.state.activeNpcFocus).toBe('weber')
   })
 
-  it('Strasbourg mostra 4 opções simultâneas com progresso por NPC e botões Ir até <NPC>', () => {
+  it('Strasbourg mostra 5 opções simultâneas (+ Mathis da main, #453) com progresso por NPC e botões Ir até <NPC>', () => {
     const g = newGame(strasbourg, strasbourgMapa, 'A1', { freeExplore: true }, rpg)
     const html = renderCityBoardHtml({ game: g, filterMode: 'todos' })
     const optionMatches = html.match(/class="quadro-opcao /g) ?? []
-    expect(optionMatches).toHaveLength(4)
-    expect(html).toContain('4 opções abertas agora')
+    expect(optionMatches).toHaveLength(5)
+    expect(html).toContain('5 opções abertas agora')
+    expect(html).toContain('Ir até Mathis')
     expect(html).toContain('Ir até Madame Roux')
     expect(html).toContain('Ir até Henri')
     expect(html).toContain('Ir até Camille')
