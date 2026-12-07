@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs kyoto --eixo conversa --minimo 6
+
+Kyoto · rua do templo · moradores na conversa livre: 6 / 6 ✓ bateu, pare aqui
+exit=0
