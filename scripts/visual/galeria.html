@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria das cidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caderno de ateliê de cenógrafo, calmo e concreto
+   IDEA: prancheta de produção de diorama, uma tira por peça, da foto ao jogo
+   PICTURE: as próprias imagens, grandes, em sequência horizontal por etapa
+   COLOUR and TYPE: papel #efe9e1, tinta #2b2420, terracota #b8432f; Fraunces + Work Sans
+   LAYOUT: abas por cidade no topo, peça = faixa com título, traços, tira rolável, fontes */
+:root{color-scheme:light dark;--bg:light-dark(#efe9e1,#1c1916);--card:light-dark(#fbf8f3,#26221e);--ink:light-dark(#2b2420,#efe7dc);--mut:light-dark(#6b5d52,#b3a698);--ac:light-dark(#b8432f,#e07a5f);--ln:light-dark(#d9cfc3,#3a332d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px}
+h1{font:600 clamp(30px,5vw,46px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 max(5vw,16px) 12px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--ln)}
+nav a{padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid var(--ln);font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ac);border-color:var(--ac);color:#fff}
+main{padding:18px max(5vw,16px) 60px;max-width:1400px}
+.rua{font:600 26px/1.1 Fraunces,Georgia,serif;margin:8px 0 4px}.porque{color:var(--mut);max-width:80ch;margin:0 0 24px}
+.peca{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px;margin-bottom:22px}
+.peca h3{margin:0;font:600 22px/1.15 Fraunces,Georgia,serif}.tipo{color:var(--ac);font-weight:600;font-size:14px}
+ol{margin:8px 0 12px;padding-inline-start:20px;color:var(--mut);font-size:15px}
+.tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+figure{margin:0;flex:0 0 min(560px,86%);scroll-snap-align:start}
+figure img{width:100%;height:auto;max-height:440px;object-fit:contain;background:light-dark(#e6ddd1,#14110f);border-radius:10px;display:block;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}figcaption b{color:var(--ink)}
+.fontes{font-size:13px;color:var(--mut);margin-top:10px}.fontes a{color:var(--mut)}
+.vazio{color:var(--mut);padding:30px 0}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog img{max-width:96vw;max-height:92vh;border-radius:8px}dialog::backdrop{background:#000c}
+</style></head><body>
+<header><h1>Galeria das cidades</h1><p class="sub">Da foto real ao jogo, peça por peça. Atualiza a cada etapa do motor de produção visual.</p></header>
+<nav id="abas"></nav><main id="m"><p class="vazio">Carregando…</p></main>
+<dialog id="zoom"><img alt=""></dialog>
+<script>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+let D=[]
+const m=document.getElementById('m'),abas=document.getElementById('abas'),zoom=document.getElementById('zoom')
+function mostra(){
+  const id=location.hash.slice(1)||(D[0]&&D[0].cidade); const c=D.find(x=>x.cidade===id)||D[0]
+  abas.innerHTML=D.map(x=>`<a href="#${esc(x.cidade)}" ${x===c?'aria-current="page"':''}>${esc(x.cidade[0].toUpperCase()+x.cidade.slice(1))}</a>`).join('')
+  if(!c){m.innerHTML='<p class="vazio">Nada ainda.</p>';return}
+  m.innerHTML=`<p class="rua">${esc(c.rua)}</p><p class="porque">${esc(c.pais)} · ${esc(c.porque)}</p>`+(c.itens.length?c.itens.map(i=>`
+   <section class="peca"><span class="tipo">${esc(i.tipo)}</span><h3>${esc(i.nome)}</h3>
+   ${i.tracos.length?`<ol>${i.tracos.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+   <div class="tira">${i.fotos.map(f=>`<figure><img loading="lazy" src="${esc(f.src)}" alt="${esc(f.etapa)}"><figcaption><b>${esc(f.etapa)}</b> · ${esc(f.legenda)}</figcaption></figure>`).join('')}</div>
+   ${i.fontes.length?`<div class="fontes">Fontes: ${i.fontes.map(f=>`<a href="${esc(f.pagina)}">${esc(f.arquivo.replace('File:',''))}</a> (${esc(f.autor||'autor não informado')}, ${esc(f.licenca)})`).join(' · ')}</div>`:''}
+   </section>`).join(''):'<p class="vazio">Pesquisa em andamento.</p>')
+}
+m.addEventListener('click',e=>{if(e.target.tagName==='IMG'){zoom.querySelector('img').src=e.target.src;zoom.showModal()}})
+zoom.addEventListener('click',()=>zoom.close())
+addEventListener('hashchange',mostra)
+fetch('galeria.json').then(r=>r.json()).then(j=>{D=j;mostra()}).catch(()=>{m.innerHTML='<p class="vazio">Não consegui ler a galeria.</p>'})
+}</script></body></html>
