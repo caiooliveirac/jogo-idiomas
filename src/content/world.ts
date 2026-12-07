@@ -6,16 +6,21 @@ import { strasbourg } from './strasbourg.ts'
 import { strasbourgMapa } from './strasbourg-mapa.ts'
 import { kyoto } from './kyoto.ts'
 import { kyotoMapa } from './kyoto-mapa.ts'
+import { xian } from './xian.ts'
+import { xianMapa } from './xian-mapa.ts'
 
 export const world: WorldDef = {
   cities: {
     freiburg: { content: freiburg, map: freiburgMapa, country: 'Alemanha' },
     strasbourg: { content: strasbourg, map: strasbourgMapa, country: 'França' },
     kyoto: { content: kyoto, map: kyotoMapa, country: 'Japão' },
+    xian: { content: xian, map: xianMapa, country: 'China' },
   },
   rails: [
     { a: 'freiburg', b: 'strasbourg', minutes: 80, price: 1990, returnIfBroke: true },
     // Kyoto (07/12, teste do pipeline): ligação direta de jogo; tempo e preço são proposta (P-45).
     { a: 'freiburg', b: 'kyoto', minutes: 840, price: 1990, returnIfBroke: true },
+    // Xi'an (07/12, mandarim): ligação direta de jogo; tempo e preço são proposta (P-45).
+    { a: 'freiburg', b: 'xian', minutes: 780, price: 1990, returnIfBroke: true },
   ],
 }

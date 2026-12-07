@@ -109,6 +109,25 @@ export function resumo(c: CityContent, nivel: Level, freq: Freq, nomes: string[]
 const nomesDe = (c: CityContent, nomes: string[]) =>
   new Set([...nomes, c.name, ...Object.values(c.speakers).filter((s): s is string => !!s)].flatMap(t => palavras(t, c.lang)))
 
+/**
+ * Mandarim: `Intl.Segmenter('zh')` junta palavras-função e pares muito comuns (`我在`, `都可以`, `太好了`)
+ * onde a lista de frequência (UD Chinese-GSD) separa os termos. Só aceita quando cada pedaço está no núcleo (≤ 800).
+ */
+function compostoComumZh(p: string, freq: Freq, limite: number): boolean {
+  if (!/^\p{Script=Han}{2,4}$/u.test(p)) return false
+  const teto = Math.min(limite, 800)
+  const ok = (s: string) => { const r = postoDe(freq, s); return r !== undefined && r <= teto }
+  const cs = [...p]
+  for (let i = 1; i < cs.length; i++) {
+    const a = cs.slice(0, i).join(''), b = cs.slice(i).join('')
+    if (ok(a) && ok(b)) return true
+    for (let j = i + 1; j < cs.length; j++) {
+      if (ok(a) && ok(cs.slice(i, j).join('')) && ok(cs.slice(j).join(''))) return true
+    }
+  }
+  return false
+}
+
 /** Conta palavras comuns e devolve as raras (fora da faixa do nível, do `lexicon` e dos nomes próprios). */
 function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], proprio: Set<string>, lang?: string) {
   let resto = texto, glosadas = 0
@@ -119,7 +138,9 @@ function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], propr
     const posto = postoDe(freq, p)
     // Japonês: o Intl.Segmenter corta flexões (ありま|せん, してい|ます) onde a lista de frequência não corta;
     // pedaço só de hiragana com até 3 letras é gramática, não palavra nova.
-    if (proprio.has(p) || p.length < 2 || (posto !== undefined && posto <= TETO[nivel].posto) || /^\p{Script=Hiragana}{1,3}$/u.test(p)) comuns++
+    if (proprio.has(p) || p.length < 2 || (posto !== undefined && posto <= TETO[nivel].posto)
+      || /^\p{Script=Hiragana}{1,3}$/u.test(p)
+      || (lang === 'zh' && posto === undefined && compostoComumZh(p, freq, TETO[nivel].posto))) comuns++
     else raras.push(p)
   }
   return { comuns, raras }

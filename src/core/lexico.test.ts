@@ -48,6 +48,20 @@ describe('régua de autoria', () => {
   it('separa palavras com elisão e hífen', () => {
     expect(palavras('L’eau, dis-moi !')).toEqual(['l', 'eau', 'dis-moi'])
   })
+  it('mandarim: compostos de núcleo (我在, 都可以) passam e palavras raras sem glosa (牌坊, 肉夹馍) reprovam', () => {
+    const fZh: Freq = new Map([['我', 4], ['在', 3], ['都', 20], ['可以', 36], ['好', 54], ['牌', 3319], ['肉', 1934]])
+    const cZh: CityContent = {
+      ...cidade({
+        ok: { lines: [{ who: 'ana', de: '我在，都可以。', pt: '' }], choices: [{ de: '好！', pt: '', ok: true, producoes: ['都可以'] }] },
+        raro: { lines: [{ who: 'ana', de: '牌坊和肉夹馍。', pt: '' }], choices: [{ de: '好！', pt: '', ok: true, producoes: ['好'] }] },
+      }),
+      lang: 'zh',
+      lexicon: [{ de: '好', pt: 'bom', re: '好' }],
+    }
+    const ach = regua([cZh], { zh: fZh }, vazio)
+    expect(ach.filter(a => a.no === 'ok' && a.regra === 'rara-sem-glosa')).toEqual([])
+    expect(ach.some(a => a.no === 'raro' && a.regra === 'rara-sem-glosa' && a.detalhe.includes('牌坊'))).toBe(true)
+  })
   it('conteúdo real: todo nó novo de toda cidade respeita a régua', () => {
     const ler = (f: string) => readFileSync(new URL(`../../scripts/dados/${f}`, import.meta.url), 'utf8')
     const base = JSON.parse(ler('regua-base.json')) as Base
