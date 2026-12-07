@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { applyReward, gainJobXp, gainXp, jobLevel, newHero, normalizeHero, setJob, xpToNext } from './rpg.ts'
+import {
+  addItem, applyReward, gainJobXp, gainXp, getItemProvenance, jobLevel,
+  newHero, normalizeHero, recordItemProvenance, setJob, xpToNext,
+} from './rpg.ts'
 import { rpg } from '../content/rpg.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
@@ -39,6 +42,58 @@ describe('herói', () => {
     expect(h.level).toBe(3)
     expect(h.stats.escuta).toBe(0)
     expect(h.job).toBe('viajante')
+    expect(h.itemProvenance).toBeUndefined()
+    expect(getItemProvenance(h, 'carta-weber')).toEqual([])
+  })
+
+  it('inventário autobiográfico registra e preserva procedência (city, npc, story, note) com retrocompatibilidade', () => {
+    const h = newHero('freiburg')
+    applyReward(h, {
+      item: 'carta-weber',
+      provenance: {
+        city: 'freiburg',
+        npc: 'weber',
+        story: 'Encomenda da crônica rara da Alsácia na Buchhandlung Weber',
+        note: 'Abre diálogo direto com Henri em Strasbourg.',
+      },
+    }, rpg)
+
+    expect(h.items['carta-weber']).toBe(1)
+    expect(getItemProvenance(h, 'carta-weber')).toEqual([
+      {
+        city: 'freiburg',
+        npc: 'weber',
+        story: 'Encomenda da crônica rara da Alsácia na Buchhandlung Weber',
+        note: 'Abre diálogo direto com Henri em Strasbourg.',
+      },
+    ])
+
+    // Deduplicação de entrada idêntica e preservação em `normalizeHero` (round-trip de save)
+    recordItemProvenance(h, 'carta-weber', {
+      city: 'freiburg',
+      npc: 'weber',
+      story: 'Encomenda da crônica rara da Alsácia na Buchhandlung Weber',
+      note: 'Abre diálogo direto com Henri em Strasbourg.',
+    })
+    addItem(h, 'vela-madeira', 1, {
+      city: 'freiburg',
+      npc: 'opa',
+      story: 'Oficina do Opa Schreiner atrás do Münster',
+    })
+
+    const roundTrip = normalizeHero(JSON.parse(JSON.stringify(h)))
+    expect(getItemProvenance(roundTrip, 'carta-weber')).toHaveLength(1)
+    expect(getItemProvenance(roundTrip, 'vela-madeira')).toEqual([
+      { city: 'freiburg', npc: 'opa', story: 'Oficina do Opa Schreiner atrás do Münster' },
+    ])
+
+    // Catálogo de itens de Freiburg possui utilidade real e rotas alternativas sem grind
+    for (const id of ['carta-weber', 'mel-floresta', 'vela-madeira', 'livro-alsacia', 'mapa-praca']) {
+      const def = rpg.items.find(i => i.id === id)
+      expect(def, id).toBeDefined()
+      expect(def!.utility && def!.utility.length > 10, `${id}.utility`).toBe(true)
+      expect(def!.routes && def!.routes.length >= 2, `${id}.routes`).toBe(true)
+    }
   })
 })
 

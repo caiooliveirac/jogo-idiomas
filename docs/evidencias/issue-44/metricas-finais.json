@@ -1,0 +1,173 @@
+{
+  "cidades": {
+    "freiburg": {
+      "cityId": "freiburg",
+      "cityName": "Freiburg · Münsterplatz",
+      "country": "Alemanha",
+      "idioma": "de",
+      "npcsUteis": 9,
+      "figurantes": 1,
+      "locaisNomeados": 12,
+      "desafios": 9,
+      "opcoesSimultaneas": 8,
+      "referenciaRegra9": {
+        "npcsUteis": {
+          "atual": 9,
+          "min": 12,
+          "max": 16,
+          "status": "abaixo",
+          "faltamParaMinimo": 3
+        },
+        "figurantes": {
+          "atual": 1,
+          "min": 2,
+          "max": 3,
+          "status": "abaixo",
+          "faltamParaMinimo": 1
+        },
+        "locaisNomeados": {
+          "atual": 12,
+          "min": 6,
+          "max": 8,
+          "status": "acima",
+          "faltamParaMinimo": 0
+        }
+      },
+      "npcsTotal": 10,
+      "conhecimento": 14,
+      "perfisConhecimento": 9,
+      "storylets": 15,
+      "nosPorNivel": {
+        "A1": 27,
+        "A2": 27,
+        "B1": 27
+      },
+      "opcoesIniciaisPorNivel": {
+        "A1": 8,
+        "A2": 8,
+        "B1": 8
+      },
+      "quests": 8,
+      "clipes": 347
+    },
+    "strasbourg": {
+      "cityId": "strasbourg",
+      "cityName": "Strasbourg · Place de la Cathédrale",
+      "country": "França",
+      "idioma": "fr",
+      "npcsUteis": 4,
+      "figurantes": 0,
+      "locaisNomeados": 6,
+      "desafios": 4,
+      "opcoesSimultaneas": 4,
+      "referenciaRegra9": {
+        "npcsUteis": {
+          "atual": 4,
+          "min": 12,
+          "max": 16,
+          "status": "abaixo",
+          "faltamParaMinimo": 8
+        },
+        "figurantes": {
+          "atual": 0,
+          "min": 2,
+          "max": 3,
+          "status": "abaixo",
+          "faltamParaMinimo": 2
+        },
+        "locaisNomeados": {
+          "atual": 6,
+          "min": 6,
+          "max": 8,
+          "status": "na-faixa",
+          "faltamParaMinimo": 0
+        }
+      },
+      "npcsTotal": 4,
+      "conhecimento": 8,
+      "perfisConhecimento": 4,
+      "storylets": 8,
+      "nosPorNivel": {
+        "A1": 12,
+        "A2": 12,
+        "B1": 12
+      },
+      "opcoesIniciaisPorNivel": {
+        "A1": 4,
+        "A2": 4,
+        "B1": 4
+      },
+      "quests": 4,
+      "clipes": 110
+    }
+  },
+  "total": {
+    "cidades": 2,
+    "quests": 12,
+    "desafios": 13,
+    "intencoes": 22,
+    "perfis": 13,
+    "acoesProfissao": 7,
+    "itensRpg": 18,
+    "arquivosJson": 4,
+    "paresOrdenadosFreiburg": 168,
+    "comparacoesGuiaNpc": 948,
+    "tests": 200,
+    "testFiles": 18
+  },
+  "validacao": {
+    "errosConteudo": 0,
+    "arquivosSrc": 57,
+    "referenciasPagas": 0,
+    "fronteiraCore": 0,
+    "fronteiraContent": 0
+  },
+  "audio": {
+    "planejados": 457,
+    "reais": 1,
+    "novosMp3": 0,
+    "charsPendentes": 26940,
+    "mp3OriginalPreservado": true
+  },
+  "pesoBytes": {
+    "CLAUDE.md": 734,
+    "docs/direcao.md": 3171,
+    "docs/pedagogia.md": 4086,
+    "docs/vault-patch.md": 3877,
+    ".claude/skills/jogo-cena/SKILL.md": 2422,
+    ".claude/skills/jogo-publicar/SKILL.md": 778,
+    ".claude/skills/jogo-sessao/SKILL.md": 2051,
+    ".claude/skills/jogo-verificar/SKILL.md": 1176,
+    ".claude/skills/jogo-vozes/SKILL.md": 1105
+  },
+  "build": {
+    "index-hsPqWxAe.js": {
+      "bytes": 412115,
+      "gzipBytes": 122623
+    },
+    "three-CwlQvP5e.js": {
+      "bytes": 569604,
+      "gzipBytes": 141978
+    }
+  },
+  "fps": {
+    "medido": false,
+    "ambiente": "sem GPU; WebGL por software; navegador não executado"
+  },
+  "github": {
+    "ghDisponivel": false,
+    "acessoAutorizado": false,
+    "issuesConsultadas": "dossiê fornecido; sem consulta remota"
+  },
+  "compatibilidade14": {
+    "referencia": "df6ab59",
+    "testesCombinados": 220,
+    "arquivosTesteCombinados": 20,
+    "validador": "PASS",
+    "linksConstituicaoVerificados": 41,
+    "linksQuebrados": 0,
+    "errosFlagsValidadorAnterior": 75,
+    "patchAplicavel": true,
+    "importsPurosRejeitadosAnterior": 8
+  }
+}

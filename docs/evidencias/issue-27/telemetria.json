@@ -1,0 +1,127 @@
+{
+  "densidade": {
+    "freiburg": {
+      "cityId": "freiburg",
+      "cityName": "Freiburg · Münsterplatz",
+      "country": "Alemanha",
+      "idioma": "de",
+      "npcsUteis": 2,
+      "figurantes": 2,
+      "locaisNomeados": 8,
+      "desafios": 3,
+      "opcoesSimultaneas": 2,
+      "referenciaRegra9": {
+        "npcsUteis": {
+          "atual": 2,
+          "min": 12,
+          "max": 16,
+          "status": "abaixo",
+          "faltamParaMinimo": 10
+        },
+        "figurantes": {
+          "atual": 2,
+          "min": 2,
+          "max": 3,
+          "status": "na-faixa",
+          "faltamParaMinimo": 0
+        },
+        "locaisNomeados": {
+          "atual": 8,
+          "min": 6,
+          "max": 8,
+          "status": "na-faixa",
+          "faltamParaMinimo": 0
+        }
+      }
+    },
+    "strasbourg": {
+      "cityId": "strasbourg",
+      "cityName": "Strasbourg · Place de la Cathédrale",
+      "country": "França",
+      "idioma": "fr",
+      "npcsUteis": 4,
+      "figurantes": 0,
+      "locaisNomeados": 6,
+      "desafios": 4,
+      "opcoesSimultaneas": 4,
+      "referenciaRegra9": {
+        "npcsUteis": {
+          "atual": 4,
+          "min": 12,
+          "max": 16,
+          "status": "abaixo",
+          "faltamParaMinimo": 8
+        },
+        "figurantes": {
+          "atual": 0,
+          "min": 2,
+          "max": 3,
+          "status": "abaixo",
+          "faltamParaMinimo": 2
+        },
+        "locaisNomeados": {
+          "atual": 6,
+          "min": 6,
+          "max": 8,
+          "status": "na-faixa",
+          "faltamParaMinimo": 0
+        }
+      }
+    }
+  },
+  "motivosComPista": [
+    {
+      "to": "strasbourg",
+      "cityName": "Strasbourg · Place de la Cathédrale",
+      "country": "França",
+      "lang": "fr",
+      "minutes": 80,
+      "price": 1990,
+      "temPista": true,
+      "pistasAtivas": [
+        "pista:strasbourg-livro"
+      ],
+      "titulo": "Pista do Herr Weber",
+      "motivo": "Pista do Herr Weber: livro raro com Henri na Maison Kammerzell",
+      "destinoLocal": "Bouquiniste Henri · Maison Kammerzell",
+      "bloqueadaPorNivel": false,
+      "avisoNivel": "Viagem livre em qualquer nível (A1, A2 ou B1)."
+    }
+  ],
+  "motivosSemPista": [
+    {
+      "to": "strasbourg",
+      "cityName": "Strasbourg · Place de la Cathédrale",
+      "country": "França",
+      "lang": "fr",
+      "minutes": 80,
+      "price": 1990,
+      "temPista": false,
+      "pistasAtivas": [],
+      "titulo": "Exploração livre",
+      "motivo": "Explore Strasbourg livremente: pratique francês com Madame Roux, Henri, Camille e Théo.",
+      "destinoLocal": "Bouquiniste Henri · Maison Kammerzell",
+      "bloqueadaPorNivel": false,
+      "avisoNivel": "Viagem livre em qualquer nível (A1, A2 ou B1)."
+    }
+  ],
+  "retornoComRecado": [
+    {
+      "to": "freiburg",
+      "cityName": "Freiburg · Münsterplatz",
+      "country": "Alemanha",
+      "lang": "de",
+      "minutes": 80,
+      "price": 1990,
+      "temPista": true,
+      "pistasAtivas": [
+        "pista:freiburg-recado-henri"
+      ],
+      "titulo": "Recado de Strasbourg",
+      "motivo": "Leve o recado de Henri e as novidades da Alsácia de volta para a Münsterplatz em Freiburg",
+      "destinoLocal": "Münsterplatz · Freiburg",
+      "bloqueadaPorNivel": false,
+      "avisoNivel": "Viagem livre em qualquer nível (A1, A2 ou B1)."
+    }
+  ]
+}

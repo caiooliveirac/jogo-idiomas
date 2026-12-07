@@ -1,0 +1,23 @@
+
+> lexico
+> node scripts/lexico.mjs
+
+sem lista de frequência para "arz" (cairo): O legado idiomas não tem pacote arz; wordfreq ar representa árabe padrão, não o egípcio falado.
+freiburg A1: 102 cenas, 877 falas, 5.7 palavras/fala, 99.3% na faixa do nível · palavras-alvo em uso: 102, em um lugar só 1, nunca ditas pelo jogador 5
+freiburg A2: 102 cenas, 879 falas, 8.6 palavras/fala, 99% na faixa do nível · palavras-alvo em uso: 107, em um lugar só 1, nunca ditas pelo jogador 1
+freiburg B1: 102 cenas, 881 falas, 11.2 palavras/fala, 98.9% na faixa do nível · palavras-alvo em uso: 106, em um lugar só 0, nunca ditas pelo jogador 3
+strasbourg A1: 86 cenas, 688 falas, 7.1 palavras/fala, 99.5% na faixa do nível · palavras-alvo em uso: 76, em um lugar só 3, nunca ditas pelo jogador 2
+strasbourg A2: 86 cenas, 687 falas, 11 palavras/fala, 99.3% na faixa do nível · palavras-alvo em uso: 75, em um lugar só 1, nunca ditas pelo jogador 1
+strasbourg B1: 86 cenas, 687 falas, 16.2 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 76, em um lugar só 3, nunca ditas pelo jogador 1
+kyoto A1: 67 cenas, 424 falas, 5.9 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 29, em um lugar só 9, nunca ditas pelo jogador 6
+kyoto A2: 67 cenas, 427 falas, 8.3 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 30, em um lugar só 9, nunca ditas pelo jogador 7
+kyoto B1: 67 cenas, 428 falas, 10.8 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 30, em um lugar só 8, nunca ditas pelo jogador 7
+cairo A1: 11 cenas, 49 falas, 5.3 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 19, em um lugar só 3, nunca ditas pelo jogador 4
+cairo A2: 11 cenas, 49 falas, 7 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 19, em um lugar só 3, nunca ditas pelo jogador 4
+cairo B1: 11 cenas, 49 falas, 9 palavras/fala, sem lista de frequência (cobertura não medida) · palavras-alvo em uso: 19, em um lugar só 3, nunca ditas pelo jogador 4
+xian A1: 19 cenas, 145 falas, 6 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+xian A2: 19 cenas, 145 falas, 9.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+xian B1: 19 cenas, 145 falas, 13.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
