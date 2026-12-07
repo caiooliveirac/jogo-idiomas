@@ -63,6 +63,9 @@ import {
   priorities, questEvidence, resetCityVisit, suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
+import { createPratica, renderResumoListaHtml } from './ui/pratica.ts'
+import { filaPratica, progressoLista, registrarPratica, type ListaAlvo } from './core/lista-alvo.ts'
+import { carregarLista, temLista } from './ui/lista-alvo-carregar.ts'
 import { renderCityBoardHtml, renderEvidenceCard, renderForecastCard, type CityBoardFilterMode } from './ui/missao.ts'
 import { createGuideController, type GuideTab } from './ui/guia.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
@@ -694,7 +697,37 @@ const novaConversa = (id: string) => {
 let conversa = conversaDe(cityId)
 ;(window as unknown as { conversaLivre?: typeof conversa }).conversaLivre = conversa
 const keys = new Set<string>()
+// Lista-alvo do nível (core/lista-alvo.ts): carregada sob demanda na 1ª vez que o caderno abre.
+const listas: Record<string, ListaAlvo | null | 'carregando'> = {}
+function listaDe(lang: string): ListaAlvo | null {
+  if (!temLista(lang)) return null
+  const l = listas[lang]
+  if (l === undefined) { listas[lang] = 'carregando'; void carregarLista(lang).then(x => { listas[lang] = x; painel.redesenhar() }) }
+  return l && l !== 'carregando' ? l : null
+}
+const praticaEl = document.querySelector('#pratica-painel') as HTMLElement
+const praticas: Record<string, ReturnType<typeof createPratica>> = {}
+let pratica: ReturnType<typeof createPratica> | null = null
+function abrirPratica(g: Game) {
+  const lista = listaDe(g.city.lang)
+  if (!lista) return
+  // viagem em página (#595): um controlador por idioma, reutilizando o container sem acumular listeners
+  pratica?.fechar()
+  pratica = praticas[g.city.lang] ??= createPratica(lista, {
+    container: praticaEl,
+    fila: () => (ref.current ? filaPratica(lista, ref.current.state.vocab, Date.now()) : []),
+    progresso: () => progressoLista(lista, ref.current?.state.vocab ?? { v: 1, entries: {} }),
+    registrar: (item, ok) => {
+      const jogo = ref.current
+      if (!jogo) return
+      registrarPratica(jogo.state.vocab, lista, item.palavra, item.tipo, ok, Date.now())
+      saveState(jogo)
+    },
+  })
+  pratica.abrir()
+}
 const outroAberto = () => vocabCtrl.isOpen()
+  || Boolean(pratica?.aberta())
   || Boolean(conversa?.aberta())
   || orderCtrl.isOpen()
   || discoveryCtrl.isOpen()
@@ -756,6 +789,7 @@ function startNewVisit(level: Level) {
   }
   choiceReasons.clear()
   vocabCtrl.close()
+  pratica?.fechar()
   orderCtrl.close()
   discoveryCtrl.close()
   interiorCtrl.close()
@@ -856,6 +890,7 @@ type CenaCidade = CenaMontada & { view: View }
 function fecharTudo() {
   stopAudio()
   vocabCtrl.close()
+  pratica?.fechar()
   orderCtrl.close()
   discoveryCtrl.close()
   interiorCtrl.close()
@@ -976,6 +1011,8 @@ const painel = createPainel({
     const reg = conversa?.partida().registro
     return renderTrilhaHtml(curriculoDe(g.city.lang), reg ? niveisPorItem(reg, g.city.lang) : {}, g.city)
   },
+  listaAlvo: g => { const l = listaDe(g.city.lang); return l ? renderResumoListaHtml(l, progressoLista(l, g.state.vocab)) : '' },
+  praticar: g => abrirPratica(g),
 })
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
@@ -987,6 +1024,7 @@ addEventListener('keydown', e => {
     if (!havia && ref.current && ref.current.state.phase === 'explorar') painel.abrirMenu()
     stopAudio()
     vocabCtrl.close()
+    pratica?.fechar()
     orderCtrl.close()
     discoveryCtrl.close()
     interiorCtrl.close()

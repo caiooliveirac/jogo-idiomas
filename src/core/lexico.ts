@@ -20,6 +20,18 @@ export interface Base {
   excecoes: Excecao[]
   /** Idiomas sem lista confiável: apenas a regra de raridade fica suspensa. */
   semFrequencia?: Record<string, string>
+  /**
+   * Núcleo do idioma que conta como comum mesmo fora da faixa da lista (formas já normalizadas).
+   * Árabe egípcio (07/12/2026): a lista livre é de dialetos misturados e puxa para o Golfo
+   * (`إزيك` fica no posto 21407); as formas que o currículo do Cairo ensina entram aqui.
+   */
+  nucleo?: Record<string, string[]>
+  /**
+   * Idioma cuja lista só informa (mapa, cobertura, raras no relatório): a regra `rara-sem-glosa` não bloqueia.
+   * Árabe egípcio (07/12/2026): a lista de dialetos misturados ainda dá falso alarme em palavra comum do Cairo
+   * (كويس, تمام); liga quando o relatório mostrar que o alarme é justo.
+   */
+  raridadeInformativa?: Record<string, string>
   /** Palavras-alvo que já existiam em 06/12/2026: a regra da estreia só vale para as que vierem depois. */
   palavrasAntigas?: Record<string, string[]>
   /** Palavra nova que pode aparecer menos de 3 vezes, com motivo (ex.: nome de doce que só a placa mostra). */
@@ -44,8 +56,46 @@ export const PORQUE: Record<Regra, string> = {
 export const palavras = (texto: string, lang?: string): string[] =>
   semEspaco(texto) ? segmentar(texto, lang) : (texto.normalize('NFC').match(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu) ?? []).map(p => p.toLocaleLowerCase())
 
-/** Posto do lema de uma forma; a lista de frequência grafa ß como ss. */
-export const postoDe = (freq: Freq, forma: string): number | undefined => freq.get(forma) ?? freq.get(forma.replace(/ß/g, 'ss'))
+const ARABE = /\p{Script=Arabic}/u
+
+/** Árabe como a lista CAMeL grafa: sem tashkil nem tatwīl; أ إ آ ٱ → ا, ى → ي, ة → ه. */
+export const normalizaArabe = (s: string): string =>
+  s.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640]/gu, '').replace(/[أإآٱ]/gu, 'ا').replace(/ى/gu, 'ي').replace(/ة/gu, 'ه')
+
+/** Forma como a lista do idioma a guarda (hoje só o árabe muda). */
+export const formaDaLista = (forma: string): string => ARABE.test(forma) ? normalizaArabe(forma) : forma
+
+// Árabe falado: a lista conta FORMAS, e cada palavra se espalha em muitas (و + ب + ال + palavra + ك + ش).
+// Para chegar perto do posto da palavra, a busca tira clíticos comuns e fica com o menor posto encontrado.
+const PRE1 = ['', 'و', 'ف'], PRE2 = ['', 'ب', 'ل', 'ك', 'ح', 'ه', 'بي', 'هي', 'حي'], PRE3 = ['', 'ال', 'ل']
+const SUF = ['', 'ش', 'ها', 'هم', 'كم', 'نا', 'ني', 'ك', 'ه', 'ي', 'لي', 'له', 'لك', 'هاش', 'هوش', 'كش']
+
+/** Formas candidatas de uma palavra árabe sem clíticos (a própria forma primeiro); todas com 2+ letras. */
+export function candidatosArabe(forma: string): string[] {
+  const n = normalizaArabe(forma), out = new Set([n])
+  for (const a of PRE1) for (const b of PRE2) for (const c of PRE3) {
+    const pre = a + b + c
+    if (!n.startsWith(pre)) continue
+    for (const s of SUF) {
+      if (!n.endsWith(s) || n.length - pre.length - s.length < 2) continue
+      out.add(n.slice(pre.length, n.length - s.length))
+    }
+  }
+  return [...out]
+}
+
+/** Posto do lema de uma forma; a lista de frequência grafa ß como ss; o árabe é normalizado como a lista CAMeL. */
+export const postoDe = (freq: Freq, forma: string): number | undefined => {
+  if (!ARABE.test(forma)) return freq.get(forma) ?? freq.get(forma.replace(/ß/g, 'ss'))
+  let melhor: number | undefined
+  for (const c of candidatosArabe(forma)) { const r = freq.get(c); if (r !== undefined && (melhor === undefined || r < melhor)) melhor = r }
+  return melhor
+}
+
+/** Núcleo de um idioma a partir das formas do currículo: palavras de 2+ letras, já na grafia da lista. */
+export function nucleoDeFormas(formas: string[], lang: string): string[] {
+  return [...new Set(formas.flatMap(f => palavras(f, lang)).filter(p => p.length >= 2).map(formaDaLista))].sort()
+}
 
 export function lerFreq(txt: string): Freq {
   const f: Freq = new Map()
@@ -87,12 +137,12 @@ export interface Resumo {
 }
 
 /** Retrato da cidade num nível: cobertura por frequência e reencontro de cada palavra-alvo. */
-export function resumo(c: CityContent, nivel: Level, freq: Freq, nomes: string[] = []): Resumo {
-  const cs = cenas(c, nivel), alvos = alvoRe(c), proprio = nomesDe(c, nomes)
+export function resumo(c: CityContent, nivel: Level, freq: Freq, nomes: string[] = [], nucleo: string[] = []): Resumo {
+  const cs = cenas(c, nivel), alvos = alvoRe(c), proprio = nomesDe(c, nomes), comum = new Set(nucleo)
   let total = 0, dentro = 0, falas = 0
   for (const cena of cs) for (const l of cena.falas) {
     falas++
-    const { comuns, raras } = separar(l.de, nivel, freq, alvos.map(a => a.re), proprio, c.lang)
+    const { comuns, raras } = separar(l.de, nivel, freq, alvos.map(a => a.re), proprio, c.lang, comum)
     total += comuns + raras.length; dentro += comuns
   }
   return {
@@ -132,7 +182,8 @@ function compostoComumZh(p: string, freq: Freq, limite: number): boolean {
 }
 
 /** Conta palavras comuns e devolve as raras (fora da faixa do nível, do `lexicon` e dos nomes próprios). */
-function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], proprio: Set<string>, lang?: string) {
+function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], proprio: Set<string>, lang?: string,
+  nucleo: Set<string> = new Set()) {
   let resto = texto, glosadas = 0
   for (const re of alvos) { re.lastIndex = 0; resto = resto.replace(re, () => { glosadas++; return ' ' }) }
   const raras: string[] = []
@@ -141,7 +192,7 @@ function separar(texto: string, nivel: Level, freq: Freq, alvos: RegExp[], propr
     const posto = postoDe(freq, p)
     // Japonês: o Intl.Segmenter corta flexões (ありま|せん, してい|ます) onde a lista de frequência não corta;
     // pedaço só de hiragana com até 3 letras é gramática, não palavra nova.
-    if (proprio.has(p) || p.length < 2 || (posto !== undefined && posto <= TETO[nivel].posto)
+    if (proprio.has(p) || p.length < 2 || (posto !== undefined && posto <= TETO[nivel].posto) || nucleo.has(formaDaLista(p))
       || /^\p{Script=Hiragana}{1,3}$/u.test(p)
       || (lang === 'zh' && compostoComumZh(p, freq, TETO[nivel].posto))) comuns++
     else raras.push(p)
@@ -159,6 +210,8 @@ export function regua(cidades: CityContent[], freqs: Partial<Record<string, Freq
     const freq = freqs[c.lang]
     if (!freq && !temExcecaoFrequencia(base, c.lang)) throw new Error(`Sem frequência nem exceção documentada para ${c.lang}`)
     const antigos = new Set(base.antigos[c.id] ?? []), alvos = alvoRe(c), proprio = nomesDe(c, base.nomes[c.lang] ?? [])
+    const nucleo = new Set(base.nucleo?.[c.lang] ?? [])
+    const informativa = (base.raridadeInformativa?.[c.lang]?.trim().length ?? 0) > 10
     for (const nivel of LEVELS) {
       const cs = cenas(c, nivel), extra = avisos(c, nivel)
       const usa = (cena: Cena, re: RegExp) => cena.falas.some(l => tem(re, l.de)) || cena.ditas.some(d => tem(re, d))
@@ -172,7 +225,7 @@ export function regua(cidades: CityContent[], freqs: Partial<Record<string, Freq
         for (const l of cena.falas) {
           const n = palavras(l.de, c.lang).length
           if (n > TETO[nivel].palavrasPorFala) add('fala-longa', `${n} palavras (teto ${TETO[nivel].palavrasPorFala}): "${l.de}"`)
-          if (freq) for (const r of separar(l.de, nivel, freq, alvos.map(a => a.re), proprio, c.lang).raras) raras.add(r)
+          if (freq && !informativa) for (const r of separar(l.de, nivel, freq, alvos.map(a => a.re), proprio, c.lang, nucleo).raras) raras.add(r)
         }
         if (raras.size) add('rara-sem-glosa', [...raras].join(', '))
         const daqui = alvos.filter(a => usa(cena, a.re))

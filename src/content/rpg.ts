@@ -1,23 +1,15 @@
 // Catálogo RPG global (vale em todas as cidades). Proposta pendente do Caio: P-20 a P-24.
-import type { RpgCatalog } from '../core/rpg.ts'
+import type { ItemDef, RpgCatalog } from '../core/rpg.ts'
+import { itensCairo } from './cairo-itens.ts'
+import { itensFreiburg } from './freiburg-itens.ts'
+import { itensKyoto } from './kyoto-itens.ts'
+import { itensStrasbourg } from './strasbourg-itens.ts'
+import { itensXian } from './xian-itens.ts'
 
-export const rpg: RpgCatalog = {
-  jobs: [
-    { id: 'viajante', name: 'Reisende', pt: 'Viajante', resumo: 'Orienta o mapa e fabrica vela reserva na oficina do Opa ou Honigbrot (pão com mel).' },
-    { id: 'gastronomo', name: 'Gastronom', pt: 'Gastrônomo', resumo: 'Investiga ingredientes locais e fabrica vela reserva artesanal ou Honigbrot (pão com mel).' },
-    { id: 'mercador', name: 'Händler', pt: 'Mercador', resumo: 'Avalia o preço justo do mel no Kornhaus e negocia descontos reais persistentes na feira.' },
-    { id: 'investigador', name: 'Ermittler', pt: 'Investigador', resumo: 'Cruza versões de Lena/Jonas e pistas do Herr Weber para verificar segredos no Diário.' },
-  ],
-  skills: [
-    { id: 'orientacao', job: 'viajante', level: 2, name: 'Orientierung', pt: 'Orientação (moradores no minimapa)' },
-    { id: 'ingredientes', job: 'gastronomo', level: 1, name: 'Zutaten', pt: 'Perguntar ingredientes' },
-    { id: 'receita', job: 'gastronomo', level: 2, name: 'Rezept', pt: 'Entender uma receita' },
-    { id: 'pechinchar', job: 'mercador', level: 1, name: 'Feilschen', pt: 'Pechinchar' },
-    { id: 'avaliar', job: 'mercador', level: 2, name: 'Schätzen', pt: 'Avaliar o preço justo' },
-    { id: 'versoes', job: 'investigador', level: 1, name: 'Nachfragen', pt: 'Perguntar a versão de cada um' },
-    { id: 'contradicao', job: 'investigador', level: 2, name: 'Widerspruch', pt: 'Perceber contradição' },
-  ],
-  items: [
+// Itens ANTIGOS, congelados em 07/12/2026 (zonas). Item novo NÃO entra aqui: vai em
+// `src/content/<cidade>-itens.ts`, que só a missão daquela cidade edita. Antes toda missão de cidade
+// acrescentava o seu item no fim desta lista e as cidades colidiam na mesma linha. A ordem fica: base, depois cidades.
+export const ITENS_BASE: readonly ItemDef[] = Object.freeze([
     {
       id: 'brezel', name: 'Brezel', pt: 'pretzel', kind: 'comida',
       utility: 'Lanche tradicional de Freiburg; pode ser combinado com mel da Floresta Negra na receita de pão temperado.',
@@ -184,7 +176,26 @@ export const rpg: RpgCatalog = {
       routes: ['Leitura da placa histórica com Klara no Historisches Kaufhaus', 'Orientação cultural na Münsterplatz'],
     },
     { id: 'roteiro-camille', name: 'Plan de Camille', pt: 'roteiro anotado de Strasbourg da Camille', kind: 'ferramenta' },
+])
+
+
+export const rpg: RpgCatalog = {
+  jobs: [
+    { id: 'viajante', name: 'Reisende', pt: 'Viajante', resumo: 'Orienta o mapa e fabrica vela reserva na oficina do Opa ou Honigbrot (pão com mel).' },
+    { id: 'gastronomo', name: 'Gastronom', pt: 'Gastrônomo', resumo: 'Investiga ingredientes locais e fabrica vela reserva artesanal ou Honigbrot (pão com mel).' },
+    { id: 'mercador', name: 'Händler', pt: 'Mercador', resumo: 'Avalia o preço justo do mel no Kornhaus e negocia descontos reais persistentes na feira.' },
+    { id: 'investigador', name: 'Ermittler', pt: 'Investigador', resumo: 'Cruza versões de Lena/Jonas e pistas do Herr Weber para verificar segredos no Diário.' },
   ],
+  skills: [
+    { id: 'orientacao', job: 'viajante', level: 2, name: 'Orientierung', pt: 'Orientação (moradores no minimapa)' },
+    { id: 'ingredientes', job: 'gastronomo', level: 1, name: 'Zutaten', pt: 'Perguntar ingredientes' },
+    { id: 'receita', job: 'gastronomo', level: 2, name: 'Rezept', pt: 'Entender uma receita' },
+    { id: 'pechinchar', job: 'mercador', level: 1, name: 'Feilschen', pt: 'Pechinchar' },
+    { id: 'avaliar', job: 'mercador', level: 2, name: 'Schätzen', pt: 'Avaliar o preço justo' },
+    { id: 'versoes', job: 'investigador', level: 1, name: 'Nachfragen', pt: 'Perguntar a versão de cada um' },
+    { id: 'contradicao', job: 'investigador', level: 2, name: 'Widerspruch', pt: 'Perceber contradição' },
+  ],
+  items: [...ITENS_BASE, ...itensFreiburg, ...itensStrasbourg, ...itensKyoto, ...itensXian, ...itensCairo],
   // Medalhas de surpresa (vault specs/elos-e-conquistas.md): nunca anunciadas antes; a condição é o que o herói fez.
   medalhas: [
     { id: 'barco-salvo', nome: 'Das gerettete Boot', pt: 'o barquinho salvo do Bächle', quando: 'devolvido' },

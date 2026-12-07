@@ -35,14 +35,14 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     expect(m.bounds).toEqual({ minX: -24, maxX: 72, minZ: -60, maxZ: 32 })
     // base atual da main: céu, luz e chão próprios do Cairo (#493, ambiente = 3); este lote não toca ambiente
     expect(md.ambiente).toBe(3)
-    expect(md.ruas).toBe(0)
+    expect(md.ruas).toBeGreaterThanOrEqual(1) // #575: شارع المعز · Shari' al-Muizz (lotes seguintes sobem mais)
     expect(md.fachadas).toBe(0) // sem kitCasas ainda: o greybox continua desenhado
     expect(md.kit).toBe(0)
     expect(md.marcos).toBe(0)
     expect(md.enfeites).toBe(0)
     expect(md.interiores).toBe(1)
-    // base atual da main: 6 moradores com corpo e 6 fichas de conversa (#532, #558); este lote não toca gente
-    expect(md.npcs).toBe(6)
+    // 8 moradores com corpo (#559, #561, #572: Zeinab e Hoda somam aos 6 anteriores); a conversa livre segue em 6 (sem ficha nova)
+    expect(md.npcs).toBe(8)
     expect(md.conversa).toBe(6)
     expect(md.missoes).toBe(0)
     expect(m.estilo).toBe('egito')
