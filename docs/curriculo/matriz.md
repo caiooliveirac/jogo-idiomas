@@ -9,7 +9,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `irodori-a1` | 178 | 82 | 30 | 40 | 26 |
+| `irodori-a1` | 178 | 83 | 29 | 40 | 26 |
 | `irodori-a2-1` | 148 | 13 | 22 | 74 | 39 |
 | `jlpt-n5` | 2 | 0 | 0 | 0 | 2 |
 | `jlpt-2026-2` | 2 | 0 | 0 | 0 | 2 |
@@ -129,10 +129,10 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.ler-botoes-de-aparelhos` Ler botões de aparelhos (controle do ar-condicionado, máquina de lavar) | A1 | irodori-a1 · Lesson 7 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
 | `ja.gram.koko-wa` ここは [lugar] です: apresentar um cômodo ou lugar | A1 | irodori-a1 · Lesson 7 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya | ouve e diz |
 | `ja.gram.ni-ga-arimasu` [lugar] に N があります: existência de coisas | A1 | irodori-a1 · Lesson 7 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_gostos, kyoto/fumiko_nomimono, kyoto/kazuo_heya | kyoto/kazuo_heya | ouve e diz |
-| `ja.gram.arimasen` （N は）ありません / ないです: não ter | A1 | irodori-a1 · Lesson 7 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_nomimono, kyoto/haruto_oficina, kyoto/kazuo_heya +2 | kyoto/haruto_oficina, kyoto/kazuo_heya | só ouve |
+| `ja.gram.arimasen` （N は）ありません / ないです: não ter | A1 | irodori-a1 · Lesson 7 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_nomimono, kyoto/haruto_oficina, kyoto/kazuo_heya +2 | kyoto/haruto_oficina, kyoto/kazuo_heya | ouve e diz |
 | `ja.gram.adjetivos-na-i` Adjetivos ナ e イ com です | A1 | irodori-a1 · Lesson 7 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_sumai | kyoto/kazuo_casa, kyoto/kazuo_sumai | ouve e diz |
 | `ja.gram.adjetivos-negativo` ナA じゃないです / イA くないです: negação do adjetivo | A1 | irodori-a1 · Lesson 7 · gramática 5 | JLPT N5 言語知識（文法）・読解* | kyoto/kazuo_casa, kyoto/kazuo_sumai | kyoto/kazuo_casa, kyoto/kazuo_sumai | ouve e diz |
-| `ja.esc.kanji-a1-l07` Kanji: casa, novo, amplo, velho | A1 | irodori-a1 · Lesson 7 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kazuo_casa, kyoto/kazuo_heya, kyoto/kazuo_sumai +1 | kyoto/kazuo_casa, kyoto/kazuo_sumai | ouve e diz |
+| `ja.esc.kanji-a1-l07` Kanji: casa, novo, amplo, velho | A1 | irodori-a1 · Lesson 7 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/fumiko_gostos, kyoto/kazuo_casa, kyoto/kazuo_heya +2 | kyoto/kazuo_casa, kyoto/kazuo_sumai | ouve e diz |
 | `ja.can.entender-salas-do-trabalho` Entender explicação de que sala é qual ao conhecer um local | A1 | irodori-a1 · Lesson 8 · Can-do 1 | JLPT N5 聴解* | — | — | sem forma |
 | `ja.can.perguntar-onde-alguem-esta` Perguntar e dizer onde alguém está | A1 | irodori-a1 · Lesson 8 · Can-do 2 | JLPT N5 聴解* | kyoto/mei_oi | kyoto/mei_oi | ouve e diz |
 | `ja.can.perguntar-onde-objeto-esta` Perguntar e dizer onde um objeto está | A1 | irodori-a1 · Lesson 8 · Can-do 3 | JLPT N5 聴解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +2 | kyoto/haruto_oficina | só ouve |
@@ -328,7 +328,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.comentar-comida-depois-de-provar` Comentar a comida depois de provar | A2 | irodori-a2-1 · Lesson 12 · Can-do 40 | — | — | — | falta |
 | `ja.can.perguntar-sabor-e-ingredientes` Perguntar e responder sobre sabor e ingredientes | A2 | irodori-a2-1 · Lesson 12 · Can-do 41 | — | — | — | sem forma |
 | `ja.can.ler-modo-de-preparo` Entender instruções de preparo de comida instantânea | A2 | irodori-a2-1 · Lesson 12 · Can-do 42 | — | — | — | sem forma |
-| `ja.gram.sou-aparencia` ナA / イA そうです: parece | A2 | irodori-a2-1 · Lesson 12 · gramática 1 | — | kyoto/fumiko_asagohan, kyoto/kazuo_sumai, kyoto/yuki_post | — | só ouve |
+| `ja.gram.sou-aparencia` ナA / イA そうです: parece | A2 | irodori-a2-1 · Lesson 12 · gramática 1 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/kazuo_sumai +1 | — | só ouve |
 | `ja.gram.te-miru` V-てみます: experimentar | A2 | irodori-a2-1 · Lesson 12 · gramática 2 | — | — | — | falta |
 | `ja.gram.transitivo-intransitivo` Verbos intransitivos e transitivos (開く / 開ける) | A2 | irodori-a2-1 · Lesson 12 · gramática 3 | — | — | — | sem forma |
 | `ja.esc.kanji-a2-l12` Kanji: ovo, comida, água quente, preparo, sabor, doce, apimentado | A2 | irodori-a2-1 · Lesson 12 · escrita | — | — | — | falta |
@@ -338,7 +338,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.entender-instrucoes-de-tarefa` Entender instruções de uma tarefa | A2 | irodori-a2-1 · Lesson 13 · Can-do 46 | — | — | — | sem forma |
 | `ja.can.ler-email-de-aviso` Ler e-mail simples de aviso no trabalho | A2 | irodori-a2-1 · Lesson 13 · Can-do 47 | — | — | — | sem forma |
 | `ja.gram.n-desu-ga` 〜んですが…: introduzir um problema ou pedido | A2 | irodori-a2-1 · Lesson 13 · gramática 1 | — | kyoto/sato_loja | — | ouve e diz |
-| `ja.gram.sou-previsao` V-そうです: parece que vai | A2 | irodori-a2-1 · Lesson 13 · gramática 2 | — | kyoto/fumiko_asagohan, kyoto/kazuo_sumai, kyoto/yuki_post | — | só ouve |
+| `ja.gram.sou-previsao` V-そうです: parece que vai | A2 | irodori-a2-1 · Lesson 13 · gramática 2 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/kazuo_sumai +1 | — | só ouve |
 | `ja.gram.to-condicional` V-ると、〜: sempre que, quando | A2 | irodori-a2-1 · Lesson 13 · gramática 3 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +20 ≈ | — | ouve e diz |
 | `ja.esc.kanji-a2-l13` Kanji do escritório: número, eletricidade, som, mesa, mexer, usar, terminar | A2 | irodori-a2-1 · Lesson 13 · escrita | — | — | — | falta |
 | `ja.can.avisar-atraso-ou-falta` Telefonar avisando atraso ou falta | A2 | irodori-a2-1 · Lesson 14 · Can-do 48 | — | — | — | sem forma |
@@ -381,7 +381,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.agradecer-por-tudo` Agradecer a alguém por tudo e comentar o presente | A2 | irodori-a2-1 · Lesson 18 · Can-do 67 | — | — | — | falta |
 | `ja.can.ler-post-de-aniversario` Ler post de aniversário de um amigo | A2 | irodori-a2-1 · Lesson 18 · Can-do 68 | — | — | — | sem forma |
 | `ja.can.escrever-cartao` Escrever cartão de parabéns ou despedida | A2 | irodori-a2-1 · Lesson 18 · Can-do 69 | — | — | — | sem forma |
-| `ja.gram.sou-desu-ouvi-dizer` Forma simples + そうです: ouvi dizer que | A2 | irodori-a2-1 · Lesson 18 · gramática 1 | — | kyoto/fumiko_asagohan, kyoto/kazuo_sumai, kyoto/yuki_post | — | só ouve |
+| `ja.gram.sou-desu-ouvi-dizer` Forma simples + そうです: ouvi dizer que | A2 | irodori-a2-1 · Lesson 18 · gramática 1 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/kazuo_sumai +1 | — | só ouve |
 | `ja.gram.ageru` [pessoa] に [coisa] をあげます: dar | A2 | irodori-a2-1 · Lesson 18 · gramática 2 | — | — | — | falta |
 | `ja.gram.to-itte-imashita` Forma simples + と言っていました: disse que | A2 | irodori-a2-1 · Lesson 18 · gramática 3 | — | — | — | falta |
 | `ja.gram.to-omoimasu` Forma simples + と思います: acho que | A2 | irodori-a2-1 · Lesson 18 · gramática 4 | — | kyoto/yuki_foto | — | só ouve |

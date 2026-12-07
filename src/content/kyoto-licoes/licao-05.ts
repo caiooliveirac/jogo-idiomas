@@ -41,6 +41,16 @@ function dialogo(n: Level): Dialog {
         },
         {
           who: 'fumiko',
+          if: 'kazuo:l07',
+          de: r(por(
+            'かずおさんの家、見ましたね！',
+            'かずおさんの家を見ましたね。わたしの家もそうです。',
+            'かずおさんの古い家を見たんですね。わたしもかずおさんの家を借りているんですよ。',
+          )),
+          pt: pt('Kazuo-san no ie, mimashita ne!', 'Você viu a casa do Kazuo-san! (Eu também moro numa casa dele.)'),
+        },
+        {
+          who: 'fumiko',
           de: r(por(
             '魚と肉、何が好きですか？',
             '今日は魚と肉があります。何が好きですか？',
