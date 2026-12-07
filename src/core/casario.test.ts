@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { casario, casasComuns, frenteDa } from './casario.ts'
+import type { MapData } from './map.ts'
 
 const mapa = { ...freiburgMapa, kitCasas: ['a', 'b', 'c', 'd', 'e', 'f'] }
 
@@ -24,6 +25,32 @@ describe('casario', () => {
   })
   it('sem kit, nada muda', () => {
     expect(casario(freiburgMapa).length).toBe(freiburgMapa.kitCasas?.length ? casario(freiburgMapa).length : 0)
+  })
+})
+
+describe('casario de rua chinesa (loja-xian)', () => {
+  // rua leste-oeste: casas-loja dos dois lados, uma com nome (loja de verdade) e uma parte de marco
+  const rua: MapData = { ...freiburgMapa, estilo: 'china', escala: 1, kitCasas: undefined, boxes: [
+    { x: 0, z: -9, w: 22, d: 6, h: 7, color: '#7d807d', kind: 'loja-xian' },
+    { x: 0, z: 9, w: 16.2, d: 6, h: 7, color: '#7d807d', kind: 'loja-xian' },
+    { x: 20, z: 9, w: 8, d: 6, h: 7, color: '#7d807d', kind: 'loja-xian', name: 'Paomo', entry: 'north' },
+    { x: -30, z: 0, w: 14, d: 14, h: 9, color: '#7d807d', kind: 'torre-tambor', name: 'Gulou' },
+  ] }
+
+  it('sem kit chinês ainda, nenhuma vaga (o greybox continua desenhado)', () => {
+    expect(casasComuns(rua)).toHaveLength(2)
+    expect(casario(rua)).toEqual([])
+  })
+  it('com o kit futuro, casas-loja comuns viram fileira de frente para a rua; loja nomeada e marco ficam fora', () => {
+    const vagas = casario({ ...rua, kitCasas: ['xian-a', 'xian-b', 'xian-c'] })
+    const norte = vagas.filter(v => v.box.z < 0), sul = vagas.filter(v => v.box.z > 0)
+    expect(norte.length).toBeGreaterThan(1)
+    expect(sul.length).toBeGreaterThan(1)
+    expect(norte.every(v => v.frente === '+z')).toBe(true)
+    expect(sul.every(v => v.frente === '-z')).toBe(true)
+    expect(vagas.some(v => v.box.name)).toBe(false)
+    expect(norte.reduce((s, v) => s + v.largura, 0)).toBeCloseTo(22, 6)
+    expect(vagas.every(v => v.modelo.startsWith('xian-'))).toBe(true)
   })
 })
 

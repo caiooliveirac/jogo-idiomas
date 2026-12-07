@@ -42,7 +42,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    expect(res.totals.cities).toBe(3)
+    expect(res.totals.cities).toBe(4) // Freiburg, Strasbourg, Kyoto e Xi'an
     expect(res.totals.quests).toBe(QUESTS.length)
 
     const fr = res.cities.find(c => c.cityId === 'freiburg')
@@ -57,6 +57,17 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
+
+    // Xi'an (mandarim): Xiǎo Yún e Lǎo Mǎ, Torre do Tambor, Mesquita e loja de paomo nomeadas, estação 西安站
+    const xa = res.cities.find(c => c.cityId === 'xian')
+    expect(xa).toBeDefined()
+    expect(xa!.lang).toBe('zh')
+    expect(xa!.npcsUteis).toBe(2)
+    expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
+    expect(xa!.clipesTotais).toBeGreaterThan(0)
+    const nomes = world.cities.xian!.map.boxes.flatMap(b => b.name ? [b.name] : [])
+    for (const n of ['鼓楼', '省心楼', '泡馍']) expect(nomes.some(x => x.includes(n)), n).toBe(true)
+    expect(world.cities.xian!.map.stations).toEqual([expect.objectContaining({ id: 'xian', label: '西安站' })])
   })
 
   it('bloqueia quest com bloqueio por nível CEFR', () => {

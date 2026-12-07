@@ -21,6 +21,8 @@ export interface DepsApp {
   /** Teto de turnos por conta por minuto. */
   turnosPorMinuto?: number
   cookieSeguro?: boolean
+  /** Só em serviço de teste/comparação: aceita o cabeçalho x-agora (ms) como relógio do turno. */
+  relogioTeste?: boolean
 }
 
 const COOKIE = 'jogo_sessao'
@@ -140,7 +142,8 @@ export function criarApp(d: DepsApp) {
         const fichas = d.mundo.fichas[ped.cidade]
         if (!fichas?.[ped.npc]) return json(res, 404, { erro: 'morador sem conversa livre' })
         const lang = fichas[ped.npc].lang
-        const agora = d.agora()
+        const xa = Number(req.headers['x-agora'])
+        const agora = d.relogioTeste && Number.isFinite(xa) && xa > 0 ? xa : d.agora()
         const janela = (ritmo.get(sessao.conta) ?? []).filter(t => agora - t < 60_000)
         if (janela.length >= limite) return json(res, 429, { erro: 'devagar' })
         ritmo.set(sessao.conta, [...janela, agora])
