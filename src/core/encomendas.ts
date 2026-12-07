@@ -491,7 +491,7 @@ export function validateOrderDef(
     for (const [lang, words] of Object.entries(order.lexicon)) {
       for (const w of words) {
         req(Boolean(w.de?.trim() && w.pt?.trim() && w.re?.trim()), `lexicon.${lang} tem entrada incompleta`)
-        try { new RegExp(w.re, 'i') } catch { errors.push(`lexicon.${lang} regex inválida: ${w.re}`) }
+        try { new RegExp(w.re, 'iu') } catch { errors.push(`lexicon.${lang} regex inválida: ${w.re}`) }
       }
     }
   }

@@ -6,7 +6,7 @@ import type { EvidenciaNivel, ItemCurriculo } from '../curriculo.ts'
 import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
-import { ehLatino, grafiaAr, normalizar, normalizarLatino, variantesLatinas } from './escrita.ts'
+import { ehLatino, grafiaAr, normalizar, normalizarLatino, pinyinCompativel, temTomPinyin, variantesLatinas } from './escrita.ts'
 import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
 export interface RegistroAprendizado {
@@ -96,13 +96,18 @@ export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto:
   const latJunto = lat.replace(/ /g, '')
   const casaLatim = (p: string) => lat.includes(` ${p} `) || (p.replace(/ /g, '').length >= 6 && latJunto.includes(p.replace(/ /g, '')))
   const nativo = usouEscritaNativa(texto)
+  const tons = lang === 'zh' && temTomPinyin(texto)
   const achados: string[] = []
   for (const it of itens) {
     if (it.obsoleto || !(it.formas?.length || it.romanizacao?.length)) continue
     if (it.tipo === 'esc' && !nativo) continue
     const { nativas, rom } = formasDe(lang, it)
-    const curta = it.tipo === 'lex' && it.formas?.length === 1 && it.formas[0].length === 1 && texto.includes(it.formas[0])
-    const casou = curta || nativas.some(ps => ps.every(p => contemParte(t, p))) || rom.some(ps => ps.every(casaLatim))
+    // Palavra de um caractere (木, 魚) casa no texto cru. #492: vale também quando o item tem outras formas
+    // (さかな/魚, つくえ/机) — antes só o item de forma única casava, e o kanji da fala da Fumiko (魚) não gerava evidência.
+    const curta = it.tipo === 'lex' && (it.formas ?? []).some(f => [...f].length === 1 && texto.includes(f))
+    // #524: pinyin com tom que contradiz o item é outra palavra (dǎ gǔ 打鼓 ≠ dàgǔ 大鼓; yào diǎn 要点 ≠ yàodiàn 药店).
+    const casaRom = () => rom.some(ps => ps.every(casaLatim)) && (!tons || (it.romanizacao ?? []).some(r => pinyinCompativel(texto, r)))
+    const casou = curta || nativas.some(ps => ps.every(p => contemParte(t, p))) || casaRom()
     if (casou) achados.push(it.id)
   }
   return achados

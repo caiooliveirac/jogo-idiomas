@@ -1,0 +1,37 @@
+# Resolução do merge com main (69c40907) — missão #474
+
+HEAD de entrada: 3aac9702993019306882dceb04c080a532ecb012
+Base (main):     69c409078f70dfc86b04fa56f171443676b82aa5
+Merge commit:    ef20add8
+Ancestralidade:  git merge-base --is-ancestor 69c40907 HEAD → exit 0
+
+## Conflitos resolvidos preservando as duas intenções (6 arquivos)
+1. src/content/curriculo/ja.ts
+   - Mantidos os 11 itens ja.lex.* da conversa livre (#476/#492, ordens 26–36, com formas/romanizações extras) + os 10 itens ja.lex.* das lições 13 e 14 de Kyoto da main (#295, ordens 131–134 e 141–146).
+   - Versão elevada de ja-2026.12.3 (já publicada na main pela #295) para ja-2026.12.4 (total: 365 itens, 46 ja.lex.*, 34 em jogo-kyoto).
+2. src/core/conversa/local.ts
+   - Linha de cumprimentos unificada: preservados '您好', '早上好' e pinyin('nihao', 'ninhao', 'zaoshanghao') de Xi'an (#461 na main) + OI_PT.test(crua) por palavra inteira (#492 na missão #474).
+3. src/core/curriculo.test.ts
+   - Mantidos os testes de Kyoto (#476/#492) e os testes de Xi'an (#461 na main).
+   - Removido import duplicado de acharItens (já importado na seção de francês da main).
+   - Atualizadas as asserções de Kyoto para o estado pós-merge: versão ja-2026.12.4, 46 itens ja.lex.* (25 originais + 10 L13/14 + 11 novos) e preservação de ja.lex.ATM.
+4. server/app.test.ts
+   - Mantidos ambos os blocos describe: Kyoto (#476/#492) e Xi'an (#461 na main), com fechamento próprio.
+5. docs/curriculo/README.md
+   - Tabela com ja-2026.12.4 (Kyoto), zh-2026.12.3 (Xi'an) e fr-2026.12.1 (Strasbourg).
+   - Regra de versão atualizada para ja-2026.12.4 e resumo de Kyoto atualizado para 34 itens ja.lex.* em jogo-kyoto (13 anteriores + 10 das lições 13/14 + 11 das 3 fichas novas).
+6. docs/curriculo/matriz.md
+   - Regenerada por `npm run curriculo` (não resolvida manualmente); `node scripts/curriculo.mjs --checar` sai 0 ("matriz do currículo em dia").
+
+## Escopo preservado contra main (69c40907)
+git diff 69c40907..ef20add8 --stat -- src/ server/ docs/curriculo/:
+ docs/curriculo/README.md        |   6 +-
+ docs/curriculo/matriz.md        |  17 +-
+ server/app.test.ts              |  51 +++++
+ src/content/conversa/kyoto.ts   | 191 ++++++++++++++++-
+ src/content/curriculo/ja.ts     |  22 +-
+ src/core/conversa/kyoto.test.ts | 450 ++++++++++++++++++++++++++++++++++++++++
+ src/core/conversa/local.ts      |  35 +++-
+ src/core/conversa/motor.ts      |   4 +-
+ src/core/curriculo.test.ts      |  60 ++++++
+ 9 files changed, 821 insertions(+), 15 deletions(-)

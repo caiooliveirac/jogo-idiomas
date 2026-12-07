@@ -1,0 +1,81 @@
+excecoes = [] sementesAceitas = [] duplicadas = [] revSemPalavra = []
+
+A1 oficial: 527 234/300 sem producoes: 502 231/300 somente falas (incl. replies/barks): 469 225/300
+le pain | 24 falas | 3 escolhas | rev: 3 | pedida: true
+le matin | 7 falas | 1 escolhas | rev: 2 | pedida: true
+l’heure | 10 falas | 9 escolhas | rev: 1 | pedida: true
+le prix | 6 falas | 4 escolhas | rev: 1 | pedida: true
+le temps | 4 falas | 1 escolhas | rev: 2 | pedida: true
+le soleil | 3 falas | 1 escolhas | rev: 1 | pedida: true
+la pluie | 3 falas | 1 escolhas | rev: 1 | pedida: true
+le pont | 13 falas | 2 escolhas | rev: 2 | pedida: true
+la page | 5 falas | 0 escolhas | rev: 1 | pedida: true
+le cadeau | 8 falas | 0 escolhas | rev: 1 | pedida: true
+l’imprimerie | 3 falas | 0 escolhas | rev: 1 | pedida: true
+le client | 10 falas | 0 escolhas | rev: 1 | pedida: true
+le bois | 7 falas | 1 escolhas | rev: 1 | pedida: true
+l’outil | 4 falas | 0 escolhas | rev: 1 | pedida: true
+l’équipe | 3 falas | 3 escolhas | rev: 1 | pedida: true
+la route | 5 falas | 1 escolhas | rev: 1 | pedida: true
+la tarte flambée | 12 falas | 3 escolhas | rev: 2 | pedida: true
+le jus de pomme | 3 falas | 2 escolhas | rev: 2 | pedida: true
+le dîner | 5 falas | 1 escolhas | rev: 2 | pedida: true
+l’horloge | 8 falas | 1 escolhas | rev: 3 | pedida: true
+l’apôtre | 5 falas | 2 escolhas | rev: 2 | pedida: true
+le tram | 6 falas | 1 escolhas | rev: 3 | pedida: true
+le four | 8 falas | 3 escolhas | rev: 1 | pedida: true
+
+A2 oficial: 623 237/300 sem producoes: 603 236/300 somente falas (incl. replies/barks): 569 232/300
+le pain | 28 falas | 5 escolhas | rev: 3 | pedida: true
+le matin | 13 falas | 2 escolhas | rev: 2 | pedida: true
+l’heure | 22 falas | 10 escolhas | rev: 1 | pedida: true
+le prix | 7 falas | 2 escolhas | rev: 1 | pedida: true
+le temps | 5 falas | 2 escolhas | rev: 2 | pedida: true
+le soleil | 4 falas | 2 escolhas | rev: 1 | pedida: true
+la pluie | 3 falas | 1 escolhas | rev: 1 | pedida: true
+le pont | 14 falas | 2 escolhas | rev: 2 | pedida: true
+la page | 6 falas | 0 escolhas | rev: 1 | pedida: true
+le cadeau | 7 falas | 0 escolhas | rev: 1 | pedida: true
+l’imprimerie | 3 falas | 0 escolhas | rev: 1 | pedida: true
+le client | 13 falas | 1 escolhas | rev: 1 | pedida: true
+le bois | 8 falas | 1 escolhas | rev: 1 | pedida: true
+l’outil | 4 falas | 0 escolhas | rev: 1 | pedida: true
+l’équipe | 5 falas | 3 escolhas | rev: 1 | pedida: true
+la route | 7 falas | 1 escolhas | rev: 1 | pedida: true
+la tarte flambée | 14 falas | 3 escolhas | rev: 2 | pedida: true
+le jus de pomme | 4 falas | 2 escolhas | rev: 2 | pedida: true
+le dîner | 8 falas | 1 escolhas | rev: 2 | pedida: true
+l’horloge | 11 falas | 2 escolhas | rev: 3 | pedida: true
+l’apôtre | 5 falas | 2 escolhas | rev: 2 | pedida: true
+le tram | 7 falas | 2 escolhas | rev: 3 | pedida: true
+le four | 7 falas | 3 escolhas | rev: 1 | pedida: true
+
+B1 oficial: 821 252/300 sem producoes: 797 252/300 somente falas (incl. replies/barks): 743 248/300
+le pain | 32 falas | 4 escolhas | rev: 3 | pedida: true
+le matin | 19 falas | 4 escolhas | rev: 2 | pedida: true
+l’heure | 28 falas | 9 escolhas | rev: 1 | pedida: true
+le prix | 7 falas | 2 escolhas | rev: 1 | pedida: true
+le temps | 9 falas | 3 escolhas | rev: 2 | pedida: true
+le soleil | 7 falas | 1 escolhas | rev: 1 | pedida: true
+la pluie | 4 falas | 1 escolhas | rev: 1 | pedida: true
+le pont | 18 falas | 3 escolhas | rev: 2 | pedida: true
+la page | 8 falas | 0 escolhas | rev: 1 | pedida: true
+le cadeau | 8 falas | 1 escolhas | rev: 1 | pedida: true
+l’imprimerie | 4 falas | 0 escolhas | rev: 1 | pedida: true
+le client | 16 falas | 1 escolhas | rev: 1 | pedida: true
+le bois | 11 falas | 2 escolhas | rev: 1 | pedida: true
+l’outil | 4 falas | 0 escolhas | rev: 1 | pedida: true
+l’équipe | 8 falas | 2 escolhas | rev: 1 | pedida: true
+la route | 12 falas | 3 escolhas | rev: 1 | pedida: true
+la tarte flambée | 15 falas | 3 escolhas | rev: 2 | pedida: true
+le jus de pomme | 4 falas | 2 escolhas | rev: 2 | pedida: true
+le dîner | 10 falas | 2 escolhas | rev: 2 | pedida: true
+l’horloge | 15 falas | 2 escolhas | rev: 3 | pedida: true
+l’apôtre | 6 falas | 3 escolhas | rev: 2 | pedida: true
+le tram | 8 falas | 1 escolhas | rev: 3 | pedida: true
+le four | 18 falas | 6 escolhas | rev: 1 | pedida: true
+
+Geometria:
+lucie { x: 18, z: 10.5 } bloqueado: false distância à linha do Ill: 10.50 rota: [ { x: 18, z: 10.5 } ]
+bastien { x: -4, z: 1.5 } bloqueado: false distância à linha do Ill: 19.50 rota: [ { x: -20, z: 4 }, { x: -4, z: 1.5 } ]
+horloge-plaque { x: 5, z: -0.8 } bloqueado: false distância à linha do Ill: 21.80 rota: [ { x: -20, z: 4 }, { x: 5, z: -0.8 } ]

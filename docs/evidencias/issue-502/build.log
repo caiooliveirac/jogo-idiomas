@@ -1,0 +1,40 @@
+
+> build
+> vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 227 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           35.91 kB │ gzip:   8.14 kB
+dist/assets/main-Cui7siv_.css             18.79 kB │ gzip:   5.09 kB
+dist/assets/calibracao-ui-Bd8ZtOTb.js      2.54 kB │ gzip:   1.44 kB
+dist/assets/index-C_WQu78S.js              2.77 kB │ gzip:   1.34 kB
+dist/assets/main-DJRZu3fA.js           1,342.30 kB │ gzip: 387.77 kB
+dist/assets/input-lEHPIlu9.js          1,682.62 kB │ gzip: 526.32 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+[39m
+[32m✓ built in 762ms[39m
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.1 [32mbuilding ssr environment for production...[36m[39m
+transforming...
+✓ 371 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:   0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
+dist-server/conversa.mjs             1,559.36 kB │ gzip: 341.49 kB
+
+[32m✓ built in 174ms[39m

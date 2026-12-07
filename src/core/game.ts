@@ -269,7 +269,7 @@ const clock = (s: State) => s.clockBase + Math.round(s.t * 1000)
 const mundo = (s: State) => agoraJogo(s)
 
 const wordRxCache = new Map<string, RegExp>()
-const wordRe = (w: Word) => { let r = wordRxCache.get(w.re); if (!r) { r = new RegExp(w.re, 'i'); wordRxCache.set(w.re, r) } return r }
+const wordRe = (w: Word) => { let r = wordRxCache.get(w.re); if (!r) { r = new RegExp(w.re, 'iu'); wordRxCache.set(w.re, r) } return r }
 
 function addAssist(list: Assist[], a: Assist) {
   if (!list.includes(a)) list.push(a)
@@ -539,8 +539,10 @@ function closeDialog(g: Game, near: string) {
  */
 function conversar(g: Game, node: string, quem: string, flags: string[] = []): boolean {
   const s = g.state
-  const indo = Boolean(s.target) && dist(s.target!, npcPos(g, quem)) < TALK_RADIUS
-  if (s.target && !indo) return false // passando a caminho de outro lugar: não para ninguém
+  // Numa caminhada guiada, vale o destino final (não o waypoint da vez): passar perto de alguém no meio da rota não abre conversa.
+  const destino = s.route.at(-1) ?? s.target
+  const indo = Boolean(destino) && dist(destino!, npcPos(g, quem)) < TALK_RADIUS
+  if (destino && !indo) return false // passando a caminho de outro lugar: não para ninguém
   if (!s.modoConvite || indo) {
     for (const f of flags) flag(s, f)
     openNode(g, node, [], quem)
@@ -639,11 +641,19 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     detalhe: ownWords ? `Resposta: "${ownWords}"` : `Escolheu "${choice.de}"`,
   }
 
+  // Captura o capítulo antes de set/reward: a nova flag pode tornar o seguinte elegível.
+  const morador = g.city.npcs.find(n => n.id === s.talking)
+  // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
+  const npc = !s.interior || (morador && morador.node !== nodeId && mesmoCapitulo(g, capituloAtual(s, morador)?.node, nodeId)) ? morador : undefined
+  // A compra clássica da padaria tem seu próprio fechamento de missão (abaixo).
+  const cap = npc && choice.effect && choice.effect !== 'padaria' ? capituloAtual(s, npc) : null
   const rewardOnly = currentNode(g)?.rewardOnly === true
   const alreadyRewarded = Boolean(choice.rewardOnce && s.flags.includes(choice.rewardOnce))
   noteSaid(s.lex, g.city.lexicon, ownWords ?? choice.de, s.t)
   if (!rewardOnly && !alreadyRewarded) stat(g, 'fala', ownWords ? 3 : 1)
-  for (const f of choice.set ?? []) flag(s, f)
+  for (const f of choice.set ?? []) {
+    if (!choice.setIfDemonstrated?.includes(f) || scoreEvidence(ev).demonstrado > 0) flag(s, f)
+  }
   const eloMeta: RecordEvidenceMeta = {
     alvo: `${g.city.id}:${nodeId ?? '?'}`,
     cena: nodeId ?? '?',
@@ -659,7 +669,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     show(g, [...(choice.reply ?? [])])
     return
   }
-  if (choice.cost) award(g, { money: -choice.cost })
+  if (choice.cost && !alreadyRewarded) award(g, { money: -choice.cost })
   // Entrega de um item do herói (presente lembrado): sai do inventário.
   if (choice.entrega && (s.hero.items[choice.entrega] ?? 0) > 0) {
     s.hero.items[choice.entrega] -= 1
@@ -730,10 +740,6 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     case 'fim': s.phase = 'fim'; break
     case 'fechar': break
   }
-  const morador = g.city.npcs.find(n => n.id === near)
-  // No interior, só o capítulo aberto por ele mesmo conta (o 1º capítulo segue com o doneFlag do interior).
-  const npc = !s.interior || (morador && morador.node !== nodeId && mesmoCapitulo(g, capituloAtual(s, morador)?.node, nodeId)) ? morador : undefined
-  const cap = npc && choice.effect ? capituloAtual(s, npc) : null
   if (cap?.done) flag(s, cap.done)
   if (cap && npc?.capitulos?.length) marcarVisto(s, npc.id)
   const inpc = activeInterior(g)?.npcs.find(n => n.id === near)
@@ -1214,7 +1220,7 @@ export function objectivePos(g: Game): Vec | null {
   }
   if (!g.city.lostItem) {
     return g.city.npcs.find(n => !n.opcional && capituloAtual(s, n))?.at
-      ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
+      ?? g.city.spots?.find(sp => !sp.opcional && !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
   }
@@ -1244,7 +1250,7 @@ export function hint(g: Game): string {
     if (s.phase === 'fim') return 'Fim por hoje'
     const pendingNpc = g.city.npcs.some(n => !n.opcional && capituloAtual(s, n))
     if (pendingNpc) return objetivo(g) ?? g.city.intro
-    const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
+    const pendingSpot = g.city.spots?.find(sp => !sp.opcional && !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`
     if (g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
     return g.city.intro

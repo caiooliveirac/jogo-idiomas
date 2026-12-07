@@ -162,7 +162,58 @@ describe('Freiburg (alemão) pela API', () => {
   })
 })
 
-describe("Xi'an (mandarim) pela API (#461)", () => {
+describe('Kyoto (japonês) pela API — #476: Fumiko, Kazuo-san e Kōsei', () => {
+  it('os 3 novos respondem em japonês no modo local, sem erro 500 e sem venda', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const npc of ['fumiko', 'kazuo', 'kosei']) {
+      const a = await ap('POST', '/conversa/turno', turno(`t-476-${npc}-1`, '', npc))
+      expect(a.status, npc).toBe(200)
+      expect(a.corpo.resultado.metricas.origem, npc).toBe('local')
+      expect(a.corpo.resultado.resposta.fala[0].orig, npc).toBeTruthy()
+      expect(a.corpo.resultado.venda, npc).toBeNull()
+    }
+    // pedir o dango (único item comprável de Kyoto) não vende com os novos: não têm oferece
+    const b = await ap('POST', '/conversa/turno', turno('t-476-fum02', 'だんごをください', 'fumiko'))
+    expect(b.status).toBe(200)
+    expect(b.corpo.resultado.venda).toBeNull()
+  })
+  it('o objeto citado gera evidência ja.lex.* e o caderno de japonês registra; nenhum vende', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const f = await ap('POST', '/conversa/turno', turno('t-476-fum03', 'さかなが好きです', 'fumiko'))
+    expect(f.status).toBe(200)
+    expect(f.corpo.resultado.venda).toBeNull()
+    expect(f.corpo.resultado.evidencias.map((e: { item: string }) => e.item)).toEqual(expect.arrayContaining(['ja.lex.さかな', 'ja.gram.ga-suki']))
+    const z = await ap('POST', '/conversa/turno', turno('t-476-kaz01', 'トイレはありますか', 'kazuo'))
+    expect(z.status).toBe(200)
+    expect(z.corpo.resultado.venda).toBeNull()
+    expect(z.corpo.resultado.evidencias.map((e: { item: string }) => e.item)).toContain('ja.lex.トイレ')
+    const k = await ap('POST', '/conversa/turno', turno('t-476-kos01', 'そうじをしませんか', 'kosei'))
+    expect(k.status).toBe(200)
+    expect(k.corpo.resultado.venda).toBeNull()
+    expect(k.corpo.resultado.evidencias.map((e: { item: string }) => e.item)).toContain('ja.lex.そうじ')
+    const c = await ap('GET', '/conta/caderno?lang=ja')
+    expect(c.status).toBe(200)
+    const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
+    expect(ids).toEqual(expect.arrayContaining(['ja.lex.さかな', 'ja.lex.トイレ', 'ja.lex.そうじ']))
+  })
+  it('#492: a grafia em kanji das lições (魚, 机, 朝ごはん) gera evidência pela API e entra no caderno', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const [id, npc, txt, item] of [['f', 'fumiko', '魚が好きです', 'ja.lex.さかな'], ['z', 'kazuo', '机はありますか', 'ja.lex.つくえ'], ['k', 'kosei', '7時から朝ごはんですね', 'ja.lex.朝ご飯']]) {
+      const r = await ap('POST', '/conversa/turno', turno(`t-492-api-${id}`, txt, npc))
+      expect(r.status, npc).toBe(200)
+      expect(r.corpo.resultado.venda, npc).toBeNull()
+      expect(r.corpo.resultado.evidencias.map((e: { item: string }) => e.item), npc).toContain(item)
+    }
+    const c = await ap('GET', '/conta/caderno?lang=ja')
+    expect(c.status).toBe(200)
+    expect(c.corpo.caderno.itens.map((i: { id: string }) => i.id)).toEqual(expect.arrayContaining(['ja.lex.さかな', 'ja.lex.つくえ', 'ja.lex.朝ご飯']))
+  })
+})
+
+describe("Xi'an (mandarim) pela API (#461, #519)", () => {
   const xa = (id: string, entrada: string, npc = 'xiaoyun') => ({ turno: id, cidade: 'xian', npc, entrada, nivel: 'A1', hora: 9, tJogo: 1, dinheiro: 500 })
   it('abertura e turno local com os 3 novos moradores, em mandarim, sem erro 500', async () => {
     const ap = (await subir())()
@@ -213,6 +264,50 @@ describe("Xi'an (mandarim) pela API (#461)", () => {
     const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
     expect(ids.every((id: string) => id.startsWith('zh.'))).toBe(true)
     expect(ids).toEqual(expect.arrayContaining(['zh.lex.肉夹馍', 'zh.can.perguntar-preco', 'zh.lex.鼓楼']))
+  })
+  it('#519: abertura e agradecimento com Lǎo Zhōu e Hé Jiě, em mandarim, sem erro 500', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const esperado: Record<string, RegExp> = { laozhou: /你好|今天很冷/, hejie: /你好|药店/ }
+    for (const [npc, re] of Object.entries(esperado)) {
+      const a = await ap('POST', '/conversa/turno', xa(`t-519-${npc}-0`, '', npc))
+      expect(a.status, npc).toBe(200)
+      expect(a.corpo.resultado.metricas.origem).toBe('local')
+      expect(a.corpo.resultado.resposta.fala[0].orig, npc).toMatch(re)
+      const b = await ap('POST', '/conversa/turno', xa(`t-519-${npc}-1`, 'xiexie', npc))
+      expect(b.status, npc).toBe(200)
+      expect(b.corpo.resultado.resposta.sentido, npc).toBe('agradeceu')
+    }
+  })
+  it('#519: objeto perguntado é ensinado (hanzi e pinyin) e os 2 novos não vendem', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const a = await ap('POST', '/conversa/turno', xa('t-519-obj-1', '大鼓是什么？', 'laozhou'))
+    expect(a.status).toBe(200)
+    expect(a.corpo.resultado.resposta.fala[0].orig).toBe('这是大鼓。')
+    expect(a.corpo.resultado.venda).toBeNull()
+    const b = await ap('POST', '/conversa/turno', xa('t-519-obj-2', 'tiwenji shi shenme?', 'hejie'))
+    expect(b.corpo.resultado.resposta.fala[0].orig).toBe('这是体温计。')
+    expect(b.corpo.resultado.venda).toBeNull()
+    const c = await ap('POST', '/conversa/turno', xa('t-519-obj-3', 're cha shi shenme?', 'laozhou'))
+    expect(c.corpo.resultado.resposta.fala[0].orig).toBe('这是热茶。')
+    expect(c.corpo.resultado.venda).toBeNull()
+    for (const npc of ['laozhou', 'hejie']) {
+      const d = await ap('POST', '/conversa/turno', xa(`t-519-nv-${npc}`, '我要这个', npc))
+      expect(d.status, npc).toBe(200)
+      expect(d.corpo.resultado.venda, npc).toBeNull()
+    }
+  })
+  it('#519: GET /conta/caderno?lang=zh registra a evidência do Lǎo Zhōu e da Hé Jiě', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    await ap('POST', '/conversa/turno', xa('t-519-cad-1', '大鼓是什么？', 'laozhou'))
+    await ap('POST', '/conversa/turno', xa('t-519-cad-2', 'tiwenji shi shenme?', 'hejie'))
+    const c = await ap('GET', '/conta/caderno?lang=zh')
+    expect(c.status).toBe(200)
+    const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
+    expect(ids.every((id: string) => id.startsWith('zh.'))).toBe(true)
+    expect(ids).toEqual(expect.arrayContaining(['zh.lex.大鼓', 'zh.lex.体温计']))
   })
 })
 

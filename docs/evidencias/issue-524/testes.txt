@@ -1,0 +1,3 @@
+$ npx vitest run src/core/conversa server src/core/curriculo.test.ts src/core/meitian.test.ts src/core/jiaren.test.ts src/core/xian-fios-revisao.test.ts
+ Test Files  11 passed (11)
+      Tests  333 passed (333)

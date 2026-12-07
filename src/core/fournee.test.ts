@@ -67,8 +67,8 @@ describe('missão fournee (esqueleto do gerador)', () => {
       }
     }
   })
-  it('o morador abre o nó (Mathis, sem NPC novo)', () => {
-    expect(strasbourg.npcs.map(n => n.id)).toEqual(['roux', 'henri', 'joris', 'mathis'])
+  it('o morador abre o nó (Mathis, preservando os moradores da praça)', () => {
+    expect(strasbourg.npcs.map(n => n.id).slice(0, 6)).toEqual(['roux', 'henri', 'joris', 'mathis', 'lucie', 'bastien'])
     expect([MATHIS.node, ...(MATHIS.capitulos ?? []).map(c => c.node)]).toContain('mathis_fournee')
     expect([ROUX.node, ...(ROUX.capitulos ?? []).map(c => c.node)]).toContain('roux_fournee')
   })
@@ -326,11 +326,12 @@ describe('fio fournee: mapa, caderno e meta', () => {
     const g3 = jogo('A1', [...FORNO, 'fournee:partage'])
     expect(fio(g3)?.fechado).toBe(true)
   })
-  it('meta 8/8: exatamente 8 fios, os 7 antigos intactos, nenhum NPC novo, mapa intacto', () => {
-    expect(strasbourg.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['dedicace', 'metier', 'lettre', 'ponts', 'gravure', 'fenetres', 'horloge']))
-    expect(strasbourg.fios!.length).toBe(8)
-    expect(medir(strasbourgMapa, strasbourg).missoes).toBe(8)
-    expect(strasbourg.npcs.length).toBe(4)
+  it('meta 8/8 + 5 fios da missão #202: 13 fios no caderno, os 8 da main intactos e ≥ 6 moradores', () => {
+    expect(strasbourg.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['dedicace', 'metier', 'lettre', 'ponts', 'gravure', 'fenetres', 'horloge', 'fournee', 'dimanche-place', 'metier-henri', 'route-joris', 'table-lucie', 'guide-bastien']))
+    expect(strasbourg.fios!.length).toBe(13)
+    expect(medir(strasbourgMapa, strasbourg).missoes).toBe(13)
+    // #505: ≥ 6 moradores (os 6 anteriores intactos; o lote de 3 novos tem teste próprio).
+    expect(strasbourg.npcs.length).toBeGreaterThanOrEqual(6)
     expect(strasbourg.memoria).toContain('fournee:')
     expect(rpg.items.find(i => i.id === 'tarte-fournee')?.kind).toBe('comida')
   })

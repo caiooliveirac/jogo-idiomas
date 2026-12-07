@@ -129,11 +129,20 @@ const lexXian: [string, string[], string, number, string][] = [
   ['牛皮', ['niúpí', 'niú pí'], 'couro de boi', 10, 'conversa livre · loja de 皮影 da Yáng Āyí'],
   ['刻刀', ['kèdāo', 'kè dāo'], 'faca de entalhe', 11, 'conversa livre · loja de 皮影 da Yáng Āyí'],
   ['清真寺', ['qīngzhēnsì', 'qīng zhēn sì'], 'mesquita', 12, 'conversa livre · loja de 皮影 da Yáng Āyí'],
+  // #519: objetos à vista do Lǎo Zhōu (praça da Torre do Tambor) e da Hé Jiě (farmácia no 大皮院).
+  ['大鼓', ['dàgǔ', 'dà gǔ'], 'tambor grande', 13, 'conversa livre · praça da Torre do Tambor com o Lǎo Zhōu'],
+  ['热茶', ['rèchá', 'rè chá'], 'chá quente', 14, 'conversa livre · praça da Torre do Tambor com o Lǎo Zhōu'],
+  ['围巾', ['wéijīn', 'wéi jīn'], 'cachecol', 15, 'conversa livre · praça da Torre do Tambor com o Lǎo Zhōu'],
+  ['钟楼', ['zhōnglóu', 'zhōng lóu'], 'Torre do Sino', 16, 'conversa livre · praça da Torre do Tambor com o Lǎo Zhōu'],
+  ['药店', ['yàodiàn', 'yào diàn'], 'farmácia', 17, 'conversa livre · farmácia da Hé Jiě no 大皮院'],
+  ['热水', ['rèshuǐ', 'rè shuǐ'], 'água quente', 18, 'conversa livre · farmácia da Hé Jiě no 大皮院'],
+  ['感冒药', ['gǎnmàoyào', 'gǎn mào yào'], 'remédio para resfriado', 19, 'conversa livre · farmácia da Hé Jiě no 大皮院'],
+  ['体温计', ['tǐwēnjì', 'tǐ wēn jì'], 'termômetro', 20, 'conversa livre · farmácia da Hé Jiě no 大皮院'],
 ]
 
 export const curriculoZh: CurriculoIdioma = {
   lang: 'zh',
-  versao: 'zh-2026.12.3',
+  versao: 'zh-2026.12.4',
   cidade: 'xian',
   fontes: [
     { id: 'gf0025-2021', obra: '国际中文教育中文水平等级标准 (Chinese Proficiency Grading Standards for International Chinese Language Education)', edicao: 'GF0025-2021, em vigor desde 01/07/2021', editora: '教育部 / 国家语言文字工作委员会', ano: 2021, url: 'https://www.bjnews.com.cn/detail/161717372515395.html', papel: 'programa oficial: 三等九级; nível 1 = 269 sílabas, 300 hanzi, 500 palavras, 48 pontos de gramática, 100 hanzi de escrita à mão' },

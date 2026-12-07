@@ -1,7 +1,7 @@
 // Conversa local: quando a API não responde (sem rede, teto de gasto, erro), o morador continua conversando
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
-import { contemPalavras, ehLatino, grafiaAr, normalizar, normalizarLatino, parecePortuguesBr } from './escrita.ts'
+import { contemPalavras, ehLatino, grafiaAr, normalizar, normalizarLatino, parecePortuguesBr, pinyinCompativel } from './escrita.ts'
 import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
@@ -79,7 +79,16 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
   // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
   // nominativo com artigo ("die Brezel"): casar o orig inteiro deixava a pergunta sem objeto e o sorteio respondia outro.
-  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? citaObjetoLatino(t, o, lang, e.itens) : arz ? citaObjetoAr(o) : t.includes(normalizar(lang, o.orig))) || casaLexArz(o) || (o.rom && t.includes(normalizar(lang, o.rom))))
+  // #524: nome composto em português citado inteiro vence a palavra solta. "a torre do tambor" diante do Lǎo Zhōu
+  // ensinava 大鼓 (pelo "tambor") ou 钟楼 (pela "torre"); é o 鼓楼. Sem objeto com esse nome, vale o item lex do
+  // currículo com o nome composto inteiro (escrita não latina; o alemão cita o substantivo, não o português).
+  const objInteiro = f.objetos.find(o => compostoCitado(crua, o.pt))
+  const lexInteiro = objInteiro || latino ? undefined : e.itens.find(i => i.id.startsWith(`${lang}.lex.`) && !i.obsoleto && i.formas?.length && i.pt && compostoCitado(crua, i.pt))
+  const objLex = lexInteiro && { orig: lexInteiro.formas![0], rom: lexInteiro.romanizacao?.[0] ?? '', pt: lexInteiro.pt!, nota: lexInteiro.titulo }
+  const obj = objInteiro ?? objLex ?? f.objetos.find(o => citaEmPortugues(crua, o.pt)
+    || (latino ? citaObjetoLatino(t, o, lang, e.itens) : arz ? citaObjetoAr(o) : citaObjetoNativo(t, e.entrada, o, lang, e.itens))
+    || casaLexArz(o)
+    || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
@@ -116,7 +125,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
-  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || tem(crua, 'oi', 'olá', 'ola', 'bom dia')
+  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || OI_PT.test(crua)
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }
@@ -136,16 +145,52 @@ const NAO_NOME_DE = new Set(('Lehrer Lehrerin Bäcker Bäckerin Schreiner Zimmer
   + 'Brasilianer Brasilianerin Deutsche Deutscher Japaner Japanerin Franzose Französin Engländer Engländerin Amerikaner Amerikanerin Ausländer Ausländerin '
   + 'Müde Krank Hungrig Durstig Froh Traurig Böse Nett Neu Hier Da Zurück Fertig Bereit Spät Früh Allein Verheiratet Ledig Arbeitslos Beschäftigt').split(' ').map(w => normalizarLatino(w).trim()))
 
+/** "oi", "olá", "bom dia" em português, como palavra inteira. #492: por substring, romaji com "oi" virava cumprimento
+ *  ("oishii desu" para a Tanaka, "toire wa doko desu ka" para o Kazuo-san, "omoshiroi", "koi"). */
+const OI_PT = /(?:^|[^\p{L}])(?:oi+|olá|ola|bom dia)(?![\p{L}])/u
+
+/** Objeto citado em escrita não latina (ja, zh, ar): o `orig` OU qualquer forma do item `<lang>.lex.<orig>`, e (ja) o
+ *  romaji sem mácron como palavra inteira. #492: "魚はなんですか" (a Fumiko escreve 魚), "掃除", "机", "町家", "ご飯" e
+ *  "朝ごはん" (grafia do Kōsei) não achavam o objeto, e o sorteio ensinava outro; "soji" (sōji sem mácron) idem.
+ *  Forma de um caractere (魚, 机) compara com o texto cru; as demais, normalizadas. */
+function citaObjetoNativo(t: string, cru: string, o: Ficha['objetos'][number], lang: string, itens: readonly ItemCurriculo[]): boolean {
+  const lex = itens.find(i => i.id === `${lang}.lex.${o.orig}`)
+  const formas = [o.orig, ...(lex?.formas ?? [])]
+  if (formas.some(x => [...x].length === 1 ? cru.includes(x) : Boolean(normalizar(lang, x)) && t.includes(normalizar(lang, x)))) return true
+  if (lang !== 'ja') return false
+  const lat = ` ${latimJa(cru)} `
+  return [o.rom, ...(lex?.romanizacao ?? [])].some(r => r && latimJa(r) && lat.includes(` ${latimJa(r)} `))
+}
+/** Romaji comparável por palavra, sem mácron ("sōji" = "soji"). */
+const latimJa = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim()
+
+/** Núcleo que, sozinho, nomeia outra coisa: "café" é a bebida, "café da manhã" é a refeição. #492: "tem café?" fazia a
+ *  Fumiko (que não tem café, lição 5) ensinar 朝ご飯. Com esse núcleo, o nome composto só casa inteiro. */
+const NUCLEO_AMBIGUO = new Set(['café'])
+const semAcento = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+
 // Artigos e quantidades ("duas maçãs da feira" → maçã): não são a palavra que nomeia o objeto.
 const ARTIGOS_PT = new Set(['o', 'a', 'os', 'as', 'um', 'uma', 'dois', 'duas'])
 /** O jogador citou o objeto em português? Primeira palavra de conteúdo do nome ("o pretzel" → pretzel), palavra inteira.
  *  Plural vira o radical ("maçãs" → "maçã"), para "quero uma maçã" e "quero duas maçãs" casarem o mesmo item. */
 function citaEmPortugues(crua: string, pt: string): boolean {
-  const palavra = pt.toLowerCase().split(/[ ,(]/).find(w => w && !ARTIGOS_PT.has(w))
+  const palavras = pt.toLowerCase().split(/[ ,(]/).filter(Boolean)
+  const k = palavras.findIndex(w => !ARTIGOS_PT.has(w))
+  const palavra = palavras[k]
+  if (palavra && NUCLEO_AMBIGUO.has(palavra) && /^d[aeo]s?$/.test(palavras[k + 1] ?? '') && palavras[k + 2]) {
+    return semAcento(crua).includes(semAcento(palavras.slice(k, k + 3).join(' ')))
+  }
   const chave = palavra && palavra.length > 4 && palavra.endsWith('s') ? palavra.slice(0, -1) : palavra
   if (!chave) return false
   const i = crua.indexOf(chave)
   return i >= 0 && !/\p{L}/u.test(crua[i - 1] ?? '') && (chave.length >= 4 || !/\p{L}/u.test(crua[i + chave.length] ?? ''))
+}
+
+/** O nome composto em português ("Torre do Tambor", "água quente") aparece inteiro, como palavras inteiras, sem acento? */
+function compostoCitado(crua: string, pt: string): boolean {
+  const n = semAcento(pt.toLowerCase()).replace(/\s*\(.*\)\s*/g, ' ').trim()
+  if (!/^[a-z]+(?: [a-z]+)+$/.test(n)) return false
+  return new RegExp(`(?:^|[^a-z])${n}(?![a-z])`).test(semAcento(crua))
 }
 
 /** Pedido em alfabeto latino ("Eine Brezel, bitte", "Ich möchte einen Kaffee", "um café, por favor"): qual item ele citou. */
