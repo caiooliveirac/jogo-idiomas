@@ -1,0 +1,835 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/descobertas.test.ts (15 tests) 91ms
+ ✓ src/ui/descobertas.test.ts (13 tests) 100ms
+stdout | src/render/interior.test.ts > integração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena > circuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg
+circuito real padaria-hug 1280×720: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.3159505991358173,"maxCamTurn":0.12165848623672362,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real padaria-hug 390×844: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.35667530904988975,"maxCamTurn":0.1204356961555365,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real antiquario-weber 1280×720: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.2777978549292055,"maxCamTurn":0.12001156973739587,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+circuito real antiquario-weber 390×844: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.31821878824404576,"maxCamTurn":0.12002092180979675,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+
+ ✓ src/render/interior.test.ts (17 tests) 279ms
+stdout | src/ui/interior.test.ts > simulação de desempenho: 300 ticks nos dois interiores sem vazamento de estado > executa 300 ticks de navegação, colisão, entrada, inspeção e saída abaixo do orçamento
+núcleo 300 ticks: 6.905 ms (sem WebGL)
+
+ ✓ src/ui/interior.test.ts (17 tests) 90ms
+ ✓ src/core/theo-bis.test.ts (30 tests) 286ms
+ ✓ src/core/interiores.test.ts (18 tests) 534ms
+   ✓ auditoria #133: transições e navegação reais (6)
+     ✓ caminha da âncora inicial aos dois portais na praça ×1,5 e entra pelo ponto real 368ms
+ ✓ src/ui/descobertas-revisao.test.ts (32 tests) 1731ms
+   ✓ QA real: klara-mapa-kaufhaus (de) (15)
+     ✓ 3 variantes caminham e recuperam, rótulos/minimapa/estação refletem estado; replay e reload não pagam de novo 829ms
+ ✓ src/core/pedagogia.test.ts (31 tests) 450ms
+ ✓ scripts/inventario-legado.test.ts (10 tests) 1290ms
+   ✓ regressões da auditoria independente (6)
+     ✓ clone de repo local (file://) limpa TMPDIR em sucesso, divergência, falha de clone e erro após clone 673ms
+ ✓ src/core/descobertas-casos.test.ts (11 tests) 7096ms
+   ✓ auditoria anti-clique-cego e integração CLI nos casos reais (3)
+     ✓ CLI scripts/turista.mjs inclui as descobertas no modo padrão sem alterar o modo --dados 6702ms
+ ✓ src/core/encomendas.test.ts (13 tests) 39ms
+ ✓ src/ui/theo-bis-ui.test.ts (22 tests) 198ms
+ ✓ src/core/turista.test.ts (19 tests) 6957ms
+   ✓ cenários curados (segue-pista) e isolamento de gabarito (2)
+     ✓ resolve Lena e Frau Hug sem gabarito, com evidência demonstrada onde aplicável e persistência real 4232ms
+   ✓ pureza e formato do relatório (3)
+     ✓ CLI scripts/turista.mjs executa com --json (exit 0) e retorna exit 1 em regressão 971ms
+   ✓ revisão adversarial #57 (7)
+     ✓ a direção B1 da Lena precisa existir no texto efetivamente lido 1684ms
+ ✓ src/core/encomendas-hug.test.ts (11 tests) 121ms
+ ✓ src/core/moradores.test.ts (27 tests) 114ms
+ ✓ src/audio-motivos.test.ts (14 tests) 35ms
+ ✓ src/ui/encomendas-revisao.test.ts (25 tests) 391ms
+   ✓ revisão adversarial: weber-alsacia (12)
+     ✓ percorre as duas variantes pela praça, callbacks, trem e save; fixa posições e recompensa única 311ms
+ ✓ src/ui/hud.test.ts (15 tests) 236ms
+ ✓ src/core/validar-conteudo.test.ts (20 tests) 609ms
+ ✓ src/core/strasbourg-revisao.test.ts (30 tests) 387ms
+ ✓ src/core/strasbourg-roux-theo.test.ts (17 tests) 121ms
+ ✓ src/core/strasbourg-praca.test.ts (30 tests) 156ms
+ ✓ src/core/vocab.test.ts (15 tests) 32ms
+ ✓ src/ui/memoria.test.ts (20 tests) 590ms
+ ✓ src/core/sem-glosa.test.ts (37 tests) 354ms
+ ✓ src/core/strasbourg-henri-joris.test.ts (18 tests) 132ms
+ ✓ src/ui/vocab.test.ts (13 tests) 44ms
+ ✓ src/ui/encomendas.test.ts (6 tests) 31ms
+ ✓ src/render/scene-interiores.test.ts (2 tests) 453ms
+ ✓ src/core/game.test.ts (27 tests) 630ms
+ ✓ src/render/elenco.test.ts (22 tests) 29886ms
+   ✓ elenco: escala, passo e gestos (22)
+     ✓ andar padrão do herói rebola menos que o antigo (Quick_Walk): bacia e giro de tronco menores 828ms
+     ✓ multidão: todo corpo tem os clipes citados, fica em pé no parado e anda sem patinar a 0,9–1,5 m/s 4147ms
+     ✓ todo clipe citado no elenco existe no modelo ou nos pacotes dele 5618ms
+     ✓ todo jeito de ficar parado em rodízio é em pé: topo da cabeça a até 4,5% da altura (nada de agachar ou abrir as pernas) 1214ms
+     ✓ altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles 463ms
+     ✓ heroi: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 2400ms
+     ✓ hug: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 651ms
+     ✓ lena: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1130ms
+     ✓ mia: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1098ms
+     ✓ hoffmann: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1121ms
+     ✓ yilmaz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 665ms
+     ✓ meier: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1252ms
+     ✓ joris: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1303ms
+     ✓ sommer: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 693ms
+     ✓ lenz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1190ms
+     ✓ seidel: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 913ms
+     ✓ vogt: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1112ms
+     ✓ nico: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1696ms
+     ✓ selin: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 1570ms
+     ✓ ana: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original 779ms
+ ✓ src/core/dedicatoria-roux.test.ts (18 tests) 93ms
+ ✓ src/ui/acoes-heroi.test.ts (2 tests) 15ms
+ ✓ src/ui/painel-ui.test.ts (12 tests) 51ms
+ ✓ src/ui/encomendas-hug.test.ts (4 tests) 29ms
+ ✓ src/core/lexico.test.ts (13 tests) 363ms
+   ✓ régua de autoria (7)
+     ✓ conteúdo real: todo nó novo de toda cidade respeita a régua 347ms
+ ✓ src/ui/missao.test.ts (9 tests) 40ms
+ ✓ src/core/elos.test.ts (7 tests) 36ms
+ ✓ src/core/mosaik.test.ts (16 tests) 118ms
+ ✓ src/core/krokodil.test.ts (10 tests) 92ms
+ ✓ src/core/multidao.test.ts (9 tests) 2148ms
+   ✓ multidão da cidade (6)
+     ✓ quem não tem rota livre fica em casa, mas a rua não esvazia: ≥ 80% do previsto sai 612ms
+     ✓ a mesma hora dá as mesmas pessoas; a hora seguinte troca o elenco 342ms
+     ✓ variedade: na feira há passantes, clientes, crianças brincando e ciclistas, de corpos diferentes 471ms
+     ✓ todos andam só por chão livre e param em lugares livres, cada um num ponto próprio 552ms
+stdout | src/core/descobertas-convivencia.test.ts > convivência de descobertas após merge > klara-mapa-kaufhaus: ciclo integral e percursos físicos
+klara-mapa-kaufhaus { x: -30, z: 19.2 } joris periodo 105.77676509655343 amostras 2117 distancia 10.63202708800161
+klara-mapa-kaufhaus { x: -30, z: 19.2 } nico periodo 131.13111381819868 amostras 2624 distancia 10.941503252420414
+klara-mapa-kaufhaus { x: -30, z: 19.2 } ana periodo 85.45476308566303 amostras 1711 distancia 11.455154965974101
+klara-mapa-kaufhaus { x: 27, z: 3.5 } joris periodo 105.77676509655343 amostras 2117 distancia 6.264982043070834
+klara-mapa-kaufhaus { x: 27, z: 3.5 } nico periodo 131.13111381819868 amostras 2624 distancia 5.000004058761899
+klara-mapa-kaufhaus { x: 27, z: 3.5 } ana periodo 85.45476308566303 amostras 1711 distancia 23.53720459187964
+klara-mapa-kaufhaus { x: -12, z: -35.25 } joris periodo 105.77676509655343 amostras 2117 distancia 44.64944454299272
+klara-mapa-kaufhaus { x: -12, z: -35.25 } nico periodo 131.13111381819868 amostras 2624 distancia 33.750011066393135
+klara-mapa-kaufhaus { x: -12, z: -35.25 } ana periodo 85.45476308566303 amostras 1711 distancia 40.05699065082148
+klara-mapa-kaufhaus { x: -17.25, z: 37.5 } joris periodo 105.77676509655343 amostras 2117 distancia 27.591864377948742
+klara-mapa-kaufhaus { x: -17.25, z: 37.5 } nico periodo 131.13111381819868 amostras 2624 distancia 21.2246977548841
+klara-mapa-kaufhaus { x: -17.25, z: 37.5 } ana periodo 85.45476308566303 amostras 1711 distancia 23.565069488545966
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 226 minimas {
+  hug: 23.57647573967506,
+  jonas: 57.28056074069172,
+  passant: 6.762538946074876,
+  mia: 70.66652629668229,
+  hoffmann: 73.15272468244159,
+  yilmaz: 50.89127639333016,
+  meier: 39.638347982704246,
+  joris: 7.3078873287883495,
+  sommer: 83.51905608917416,
+  lenz: 29.93862740055818,
+  seidel: 20.862808760130303,
+  nico: 42.492914723458185,
+  selin: 50.22699539978959,
+  ana: 12.171290861499292,
+  haruto: 64.11077454096626,
+  vogt: 17.713510147112036,
+  'joris-ciclo': 7.3078873287883495,
+  'ana-ciclo': 9.980170642959463,
+  'joris-vivo': 7.308267809688808,
+  'nico-vivo': 26.503505485883046,
+  'ana-vivo': 13.60226088793475
+}
+klara-mapa-kaufhaus rota { x: 27, z: 3.5 } passos 1003 minimas {
+  hug: 21.065452815927394,
+  jonas: 10.533584292521867,
+  passant: 10.469312740716092,
+  mia: 17.82909043825646,
+  hoffmann: 18.917540107531508,
+  yilmaz: 4.49819223500942,
+  meier: 4.495234440995201,
+  joris: 3.012381743962349,
+  sommer: 24.939377082553754,
+  lenz: 19.891887543825277,
+  seidel: 20.910978459147387,
+  nico: 12.996475328835945,
+  selin: 31.208774789946556,
+  ana: 11.032596302174925,
+  haruto: 7.2385819711503085,
+  vogt: 17.76004955996692,
+  'joris-ciclo': 3.012381743962349,
+  'ana-ciclo': 3.687863057258171,
+  'joris-vivo': 7.04366309543767,
+  'nico-vivo': 3.9967996097963883,
+  'ana-vivo': 6.890280011341109
+}
+klara-mapa-kaufhaus rota { x: -12, z: -35.25 } passos 333 minimas {
+  hug: 38.34782741361912,
+  jonas: 10.663016783503048,
+  passant: 52.55949010407159,
+  mia: 17.2539201396888,
+  hoffmann: 17.50833932893502,
+  yilmaz: 8.553674928823048,
+  meier: 20.407521384214192,
+  joris: 42.15447781671599,
+  sommer: 14.804514860442078,
+  lenz: 13.601470508735444,
+  seidel: 51.15240485055114,
+  nico: 17.989158511079815,
+  selin: 3.4007858004049147,
+  ana: 44.52260625644424,
+  haruto: 6.736992852892423,
+  vogt: 51.43158869900048,
+  'joris-ciclo': 6.490812226194212,
+  'ana-ciclo': 23.742293258919435,
+  'joris-vivo': 7.2874695083897105,
+  'nico-vivo': 4.0194009463680915,
+  'ana-vivo': 37.036482984122685
+}
+klara-mapa-kaufhaus rota { x: -17.25, z: 37.5 } passos 410 minimas {
+  hug: 13.409325113517086,
+  jonas: 47.67598976424087,
+  passant: 5.188939168599721,
+  mia: 60.89219982887792,
+  hoffmann: 63.4452519894121,
+  yilmaz: 42.47281483490352,
+  meier: 32.00765533431026,
+  joris: 6.393052734805601,
+  sommer: 62.7381218501071,
+  lenz: 5.283539457642655,
+  seidel: 4.693396525525874,
+  nico: 33.24154027718932,
+  selin: 10.935993056976152,
+  ana: 7.057580597483382,
+  haruto: 54.94770240874499,
+  vogt: 3.500357124637428,
+  'joris-ciclo': 6.393052734805601,
+  'nico-ciclo': 2.964873286201849,
+  'ana-ciclo': 7.057580597483382,
+  'joris-vivo': 13.491820471911147,
+  'nico-vivo': 9.645790767032222,
+  'ana-vivo': 7.733048835872886
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 117 minimas {
+  hug: 15.360754182845492,
+  jonas: 49.36598018878994,
+  passant: 11.947384651043926,
+  mia: 61.928866324487636,
+  hoffmann: 64.65668406938214,
+  yilmaz: 43.55157861662423,
+  meier: 32.706115636070265,
+  joris: 10.44789182790417,
+  sommer: 76.56631112963454,
+  lenz: 39.10496183033376,
+  seidel: 4.104620962738102,
+  nico: 34.713109915419565,
+  selin: 54.78138369920934,
+  ana: 6.708203932499369,
+  haruto: 56.402570863392384,
+  vogt: 3.0425967865560524,
+  'joris-ciclo': 10.44789182790417,
+  'nico-ciclo': 8.731158432312025,
+  'ana-ciclo': 6.708203932499369,
+  'joris-vivo': 10.45808199921192,
+  'nico-vivo': 17.85476488081669,
+  'ana-vivo': 16.1245154965971
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 226 minimas {
+  hug: 23.57647573967506,
+  jonas: 57.28056074069172,
+  passant: 6.762538946074876,
+  mia: 70.66652629668229,
+  hoffmann: 73.15272468244159,
+  yilmaz: 50.89127639333016,
+  meier: 39.638347982704246,
+  joris: 7.3078873287883495,
+  sommer: 83.51905608917416,
+  lenz: 29.93862740055818,
+  seidel: 20.862808760130303,
+  nico: 42.492914723458185,
+  selin: 50.22699539978959,
+  ana: 12.171290861499292,
+  haruto: 64.11077454096626,
+  vogt: 17.713510147112036,
+  'joris-ciclo': 7.3078873287883495,
+  'ana-ciclo': 9.980170642959463,
+  'joris-vivo': 7.308267809688808,
+  'nico-vivo': 26.503505485883046,
+  'ana-vivo': 13.60226088793475
+}
+klara-mapa-kaufhaus rota { x: -12, z: -35.25 } passos 941 minimas {
+  hug: 23.638233664415445,
+  jonas: 57.33395544537262,
+  passant: 2.604499097703696,
+  mia: 70.72148215733735,
+  hoffmann: 72.92859714400605,
+  yilmaz: 47.74701831397799,
+  meier: 38.409247520109936,
+  joris: 9.868606982321172,
+  sommer: 62.67964523823741,
+  lenz: 3.5361569894202027,
+  seidel: 20.935104649392855,
+  nico: 42.54354902337578,
+  selin: 10.882419720451203,
+  ana: 12.205231738996085,
+  haruto: 61.255944137450534,
+  vogt: 17.785936352419643,
+  'joris-ciclo': 9.868606982321172,
+  'nico-ciclo': 2.958826025048339,
+  'ana-ciclo': 11.428328256261143,
+  'joris-vivo': 12.303750484519927,
+  'nico-vivo': 31.168780510755315,
+  'ana-vivo': 17.132585896644965
+}
+klara-mapa-kaufhaus rota { x: 27, z: 3.5 } passos 1046 minimas {
+  hug: 38.1758229494043,
+  jonas: 10.619126131921574,
+  passant: 56.41725184646906,
+  mia: 17.875552913367756,
+  hoffmann: 18.953429808879395,
+  yilmaz: 8.377036456842218,
+  meier: 20.232919699485382,
+  joris: 46.66009099003643,
+  sommer: 14.839352586527015,
+  lenz: 17.634460547008256,
+  seidel: 50.98729343297104,
+  nico: 17.82094130365968,
+  selin: 3.4421962314151346,
+  ana: 47.211702084262996,
+  haruto: 7.276253018349715,
+  vogt: 51.26271786907722,
+  'joris-ciclo': 6.370734061190089,
+  'ana-ciclo': 23.564696926936932,
+  'joris-vivo': 44.42505179407048,
+  'nico-vivo': 32.67872750010224,
+  'ana-vivo': 34.97584092541575
+}
+klara-mapa-kaufhaus rota { x: -17.25, z: 37.5 } passos 442 minimas {
+  hug: 3.5008034792030234,
+  jonas: 3.977319073709596,
+  passant: 20.988091861815356,
+  mia: 3.5005962015704384,
+  hoffmann: 5.9013481508017485,
+  yilmaz: 8.59259492784669,
+  meier: 13.500092592275061,
+  joris: 11.40175425099138,
+  sommer: 21.024851242339587,
+  lenz: 37.00013513488835,
+  seidel: 4.657727606058103,
+  nico: 5.000562468362935,
+  selin: 45.15046260372585,
+  ana: 4.00124980474851,
+  haruto: 3.107770577950571,
+  vogt: 3.501428280002322,
+  'joris-ciclo': 6.447181809353266,
+  'ana-ciclo': 4.00124980474851,
+  'joris-vivo': 8.472639552818322,
+  'nico-vivo': 5.206368360405957,
+  'ana-vivo': 9.50013157803617
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 117 minimas {
+  hug: 15.357078731343757,
+  jonas: 49.37453423202094,
+  passant: 11.947384651043926,
+  mia: 61.91140990234131,
+  hoffmann: 64.6399811034039,
+  yilmaz: 43.5781429236017,
+  meier: 32.741780640986484,
+  joris: 10.466571838515309,
+  sommer: 76.59923341941357,
+  lenz: 39.17090224005374,
+  seidel: 4.088279828796901,
+  nico: 34.72783746163328,
+  selin: 54.85244133723026,
+  ana: 6.7764756997812645,
+  haruto: 56.41880063293945,
+  vogt: 3.0315255108126773,
+  'joris-ciclo': 10.466571838515309,
+  'nico-ciclo': 8.796128891457135,
+  'ana-ciclo': 6.7764756997812645,
+  'joris-vivo': 24.30232894124222,
+  'nico-vivo': 16.00956228647394,
+  'ana-vivo': 24.133559273943035
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 226 minimas {
+  hug: 23.57647573967506,
+  jonas: 57.28056074069172,
+  passant: 6.762538946074876,
+  mia: 70.66652629668229,
+  hoffmann: 73.15272468244159,
+  yilmaz: 50.89127639333016,
+  meier: 39.638347982704246,
+  joris: 7.3078873287883495,
+  sommer: 83.51905608917416,
+  lenz: 29.93862740055818,
+  seidel: 20.862808760130303,
+  nico: 42.492914723458185,
+  selin: 50.22699539978959,
+  ana: 12.171290861499292,
+  haruto: 64.11077454096626,
+  vogt: 17.713510147112036,
+  'joris-ciclo': 7.3078873287883495,
+  'ana-ciclo': 9.980170642959463,
+  'joris-vivo': 7.308267809688808,
+  'nico-vivo': 26.503505485883046,
+  'ana-vivo': 13.60226088793475
+}
+klara-mapa-kaufhaus rota { x: -17.25, z: 37.5 } passos 377 minimas {
+  hug: 13.477181079219418,
+  jonas: 47.59621594663781,
+  passant: 11.919704557899333,
+  mia: 60.866071751956206,
+  hoffmann: 63.40082200244595,
+  yilmaz: 42.13911405905276,
+  meier: 31.53297854877754,
+  joris: 10.487158695499302,
+  sommer: 75.29381275359705,
+  lenz: 39.486932395489504,
+  seidel: 4.663795860858918,
+  nico: 33.059660059753064,
+  selin: 55.039309299177724,
+  ana: 7.063826260661725,
+  haruto: 54.766975590384384,
+  vogt: 3.516894210159227,
+  'joris-ciclo': 10.487158695499302,
+  'nico-ciclo': 8.577544706871503,
+  'ana-ciclo': 7.063826260661725,
+  'joris-vivo': 12.275114547558841,
+  'nico-vivo': 22.42626587304163,
+  'ana-vivo': 15.055668281515969
+}
+klara-mapa-kaufhaus rota { x: 27, z: 3.5 } passos 1309 minimas {
+  hug: 15.360205537596087,
+  jonas: 10.60853184657589,
+  passant: 10.864602679903937,
+  mia: 17.895808146297956,
+  hoffmann: 18.97787742230421,
+  yilmaz: 4.49828516354112,
+  meier: 4.495451511709312,
+  joris: 2.941442232375711,
+  sommer: 24.9351690872652,
+  lenz: 19.889060126107168,
+  seidel: 4.101269952885366,
+  nico: 12.996601181749242,
+  selin: 31.208181095905676,
+  ana: 6.27720691611436,
+  haruto: 7.299985689177521,
+  vogt: 3.040864666788112,
+  'joris-ciclo': 2.941442232375711,
+  'ana-ciclo': 3.6889174905551116,
+  'joris-vivo': 11.05710768319732,
+  'nico-vivo': 2.009628015628419,
+  'ana-vivo': 6.144515560909604
+}
+klara-mapa-kaufhaus rota { x: -12, z: -35.25 } passos 327 minimas {
+  hug: 38.332705048639546,
+  jonas: 10.801730054373207,
+  passant: 52.55949010407159,
+  mia: 17.935876519438093,
+  hoffmann: 18.98683007812295,
+  yilmaz: 8.482094660003266,
+  meier: 20.323371988741204,
+  joris: 42.15447781671599,
+  sommer: 14.821708022267114,
+  lenz: 13.601470508735444,
+  seidel: 51.15817826509576,
+  nico: 17.986782466519088,
+  selin: 3.4007858004049147,
+  ana: 44.52260625644424,
+  haruto: 7.316349407378489,
+  vogt: 51.4269262002155,
+  'joris-ciclo': 6.5691035329759915,
+  'ana-ciclo': 23.682654383047637,
+  'joris-vivo': 42.15447781671599,
+  'nico-vivo': 43.266615305567875,
+  'ana-vivo': 39.61918818011244
+}
+klara-mapa-kaufhaus rota { x: -30, z: 19.2 } passos 298 minimas {
+  hug: 23.52830110597319,
+  jonas: 57.24524767410029,
+  passant: 5.009065262420579,
+  mia: 70.62890631358901,
+  hoffmann: 73.11631881334011,
+  yilmaz: 49.191959882921886,
+  meier: 39.53602878049071,
+  joris: 7.7636365247630605,
+  sommer: 62.7381218501071,
+  lenz: 5.283539457642655,
+  seidel: 20.78662577595788,
+  nico: 42.461581696207034,
+  selin: 10.935993056976152,
+  ana: 12.0653906310568,
+  haruto: 61.992165242050284,
+  vogt: 17.638052298001888,
+  'joris-ciclo': 7.7636365247630605,
+  'nico-ciclo': 2.964873286201849,
+  'ana-ciclo': 9.899254688869974,
+  'joris-vivo': 23.962779524834257,
+  'nico-vivo': 12.10691997215928,
+  'ana-vivo': 35.51152906859421
+}
+
+stdout | src/core/descobertas-convivencia.test.ts > convivência de descobertas após merge > camille-orientacao-gare: ciclo integral e percursos físicos
+camille-orientacao-gare rota { x: -21, z: 4 } passos 67 minimas {
+  roux: 27.63549359519385,
+  henri: 7.700032873306441,
+  joris: 31.142660551886063,
+  lucie: 39.60375368888662,
+  bastien: 9.567042711831082
+}
+camille-orientacao-gare rota { x: 0, z: 1.5 } passos 291 minimas {
+  roux: 10.15449977499673,
+  henri: 7.832577122398845,
+  joris: 11.093801863587139,
+  lucie: 20.2491837928635,
+  bastien: 4.080474023585597
+}
+camille-orientacao-gare rota { x: -12, z: 7.5 } passos 182 minimas {
+  roux: 10.167940143214402,
+  henri: 6.4820751257835925,
+  joris: 11.139953695108774,
+  lucie: 20.292785789710752,
+  bastien: 8.038920262113265
+}
+camille-orientacao-gare rota { x: 5, z: 20 } passos 325 minimas {
+  roux: 10.456689031731495,
+  henri: 6.484710906268212,
+  joris: 14.899403054244196,
+  lucie: 16.183315887850952,
+  bastien: 8.592133071562692
+}
+camille-orientacao-gare rota { x: -21, z: 4 } passos 494 minimas {
+  roux: 10.458529882102894,
+  henri: 3.235808779399601,
+  joris: 14.918613557827303,
+  lucie: 16.23831990391224,
+  bastien: 7.83642399672375
+}
+camille-orientacao-gare rota { x: -21, z: 4 } passos 67 minimas {
+  roux: 27.63549359519385,
+  henri: 7.700032873306441,
+  joris: 31.142660551886063,
+  lucie: 39.60375368888662,
+  bastien: 9.567042711831082
+}
+camille-orientacao-gare rota { x: -12, z: 7.5 } passos 132 minimas {
+  roux: 18.24442581568081,
+  henri: 5.494326216487851,
+  joris: 22.1658862942958,
+  lucie: 30.27144803836334,
+  bastien: 7.615639718958806
+}
+camille-orientacao-gare rota { x: 0, z: 1.5 } passos 185 minimas {
+  roux: 10.096763692400422,
+  henri: 6.409897432091931,
+  joris: 11.023509122403961,
+  lucie: 20.179294259040088,
+  bastien: 7.97803367185728
+}
+camille-orientacao-gare rota { x: 5, z: 20 } passos 366 minimas {
+  roux: 7.6510468054704095,
+  henri: 14.423763244978748,
+  joris: 10.797201048417278,
+  lucie: 16.179365358550033,
+  bastien: 13.163960918487424
+}
+camille-orientacao-gare rota { x: -21, z: 4 } passos 494 minimas {
+  roux: 10.457923787363,
+  henri: 3.2357578687189696,
+  joris: 14.91687780311508,
+  lucie: 16.23436314995363,
+  bastien: 7.836467527429143
+}
+camille-orientacao-gare rota { x: -21, z: 4 } passos 67 minimas {
+  roux: 27.63549359519385,
+  henri: 7.700032873306441,
+  joris: 31.142660551886063,
+  lucie: 39.60375368888662,
+  bastien: 9.567042711831082
+}
+camille-orientacao-gare rota { x: 5, z: 20 } passos 481 minimas {
+  roux: 9.717482602227438,
+  henri: 4.8275742384655755,
+  joris: 14.846970926666552,
+  lucie: 16.181331061945468,
+  bastien: 8.155443336028835
+}
+camille-orientacao-gare rota { x: 0, z: 1.5 } passos 366 minimas {
+  roux: 7.978296106844897,
+  henri: 14.014553983239805,
+  joris: 10.847330643986483,
+  lucie: 16.2400879173222,
+  bastien: 13.189641024128122
+}
+camille-orientacao-gare rota { x: -12, z: 7.5 } passos 182 minimas {
+  roux: 10.009574225991209,
+  henri: 6.527848854564821,
+  joris: 10.99335192926855,
+  lucie: 20.143407158432602,
+  bastien: 8.07219108795347
+}
+camille-orientacao-gare rota { x: -21, z: 4 } passos 133 minimas {
+  roux: 18.08524755086612,
+  henri: 5.602182892523261,
+  joris: 21.99891053836595,
+  lucie: 30.111279994585615,
+  bastien: 7.504885852604993
+}
+
+ ✓ src/core/descobertas-convivencia.test.ts (2 tests) 5707ms
+   ✓ convivência de descobertas após merge (2)
+     ✓ klara-mapa-kaufhaus: ciclo integral e percursos físicos 5552ms
+ ✓ src/core/henri-aprendiz.test.ts (15 tests) 74ms
+ ✓ src/core/painel.test.ts (9 tests) 18ms
+ ✓ src/core/validar-entrega.test.ts (1 test) 4051ms
+   ✓ CLI aceita repo válido e rejeita mutações reais com status não zero 4050ms
+stderr | src/render/bicicleta.test.ts > bicicleta: pose de quem pedala > heroi: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando
+modelo baker_basket TypeError: Failed to parse URL from /modelos/baker_basket.glb
+    at new Request (node:internal/deps/undici/undici:12199:19)
+    at FileLoader.load (file:///work/repo/node_modules/three/build/three.core.js:45612:15)
+    ... 6 lines matching cause stack trace ...
+    at /work/repo/src/render/bicicleta.ts:136:49 {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:907:25)
+      at new Request (node:internal/deps/undici/undici:12197:25)
+      at FileLoader.load (file:///work/repo/node_modules/three/build/three.core.js:45612:15)
+      at GLTFLoader.load (file:///work/repo/node_modules/three/examples/jsm/loaders/GLTFLoader.js:329:10)
+      at file:///work/repo/node_modules/three/build/three.core.js:45332:10
+      at new Promise (<anonymous>)
+      at GLTFLoader.loadAsync (file:///work/repo/node_modules/three/build/three.core.js:45330:10)
+      at carregar (/work/repo/src/render/modelo.ts:17:46)
+      at Module.objeto (/work/repo/src/render/modelo.ts:36:19)
+      at /work/repo/src/render/bicicleta.ts:136:49 {
+    code: 'ERR_INVALID_URL',
+    input: '/modelos/baker_basket.glb'
+  }
+}
+
+ ✓ src/render/bicicleta.test.ts (4 tests) 3047ms
+   ✓ bicicleta: pose de quem pedala (3)
+     ✓ heroi: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando 900ms
+     ✓ joris: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando 761ms
+     ✓ lena: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando 528ms
+   ✓ sentado no banco (mesmo IK) (1)
+     ✓ herói: quadril no assento, pés no chão à frente e joelho dobrado 856ms
+ ✓ src/ui/ficha.test.ts (5 tests) 30ms
+ ✓ src/render/vivacidade.test.ts (5 tests) 2134ms
+   ✓ vivacidade: olhar, respiração e postura sobre o clipe (5)
+     ✓ heroi: a cabeça vira para o alvo (erro ≤ 12° dentro dos limites), trava atrás das costas e os pés não mexem 833ms
+     ✓ meier: a cabeça vira para o alvo (erro ≤ 12° dentro dos limites), trava atrás das costas e os pés não mexem 612ms
+ ✓ src/core/comportamento.test.ts (6 tests) 38ms
+ ✓ src/core/nivelamento.test.ts (5 tests) 33ms
+ ✓ src/core/pedal.test.ts (6 tests) 39ms
+ ✓ src/core/casario.test.ts (5 tests) 21ms
+ ✓ src/core/rpg.test.ts (6 tests) 91ms
+ ✓ src/core/conversa.test.ts (7 tests) 27ms
+ ✓ src/render/horizonte.test.ts (5 tests) 58ms
+ ✓ src/ui/enredo-memoria.test.ts (2 tests) 30ms
+ ✓ src/core/trabalho.test.ts (5 tests) 308ms
+ ✓ src/render/proporcao.test.ts (3 tests) 118ms
+ ✓ src/core/consequencias.test.ts (5 tests) 38ms
+ ✓ src/core/acao.test.ts (5 tests) 7ms
+ ✓ src/core/rev.test.ts (4 tests) 33ms
+ ✓ src/core/tempo.test.ts (5 tests) 18ms
+ ✓ src/core/world.test.ts (7 tests) 53ms
+ ✓ src/core/ao-passar.test.ts (3 tests) 26ms
+ ✓ src/render/casario.test.ts (3 tests) 81ms
+ ✓ src/render/scene.test.ts (1 test) 11ms
+ ✓ src/render/marcos.test.ts (3 tests) 7ms
+ ✓ src/core/ronda.test.ts (3 tests) 30ms
+ ✓ src/render/postura.test.ts (2 tests) 480ms
+ ✓ src/core/assentos.test.ts (2 tests) 8ms
+ ✓ src/core/luz.test.ts (4 tests) 50ms
+ ✓ src/ui/caderno.test.ts (1 test) 9ms
+
+ Test Files  72 passed (72)
+      Tests  836 passed (836)
+   Start at  22:22:09
+   Duration  95.21s (tests 85%, import 13%, transform 2%)
+
+    Isolate  72 workers spawned · ~118ms startup each (spawn + environment, per file)
+             at least ~8.36s faster with isolate: false — reuses workers across files instead of one per file
+
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4546 B / 4608 B
+OK  docs/vault-patch.md: 4050 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2457 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2301 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2095 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2516 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 187 B / 2048 B
+OK  patch/01-pendentes.md: 1127 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 285 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 216 B / 1024 B
+OK  patch/handoffs/2026-12-06-codex-revisao-descobertas.md: 432 B / 1024 B
+peso fixo por sessão: 6419 B ≈ 1834 tokens (sem contrato sob demanda)
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 6024 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4546 B / 4608 B
+OK  docs/vault-patch.md: 4050 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2455 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2494 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2457 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2301 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2095 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2516 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 388 B / 2662 B
+OK  patch/inicio.md: 187 B / 2048 B
+OK  patch/01-pendentes.md: 1127 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 285 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 216 B / 1024 B
+OK  patch/handoffs/2026-12-06-codex-revisao-descobertas.md: 432 B / 1024 B
+peso fixo por sessão: 6419 B ≈ 1834 tokens (sem contrato sob demanda)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 2 · Quests: 1 · Desafios: 5
+  [PASS] freiburg (de) — densidade: 17 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 10 locais nomeados / 10 placas (meta 6–8) · áudio: 1/1360 MP3 (0.1%), 59095 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 5 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 4 locais nomeados / 4 placas (meta 6–8) · áudio: 0/1379 MP3 (0%), 84013 chars pendentes
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/1365 marcados com bytes · total mundo: 1/2739 MP3, 143108 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (187 arquivos)
+Constituição: 47 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+Oclusão geométrica testa três pontos do corpo contra volumes sólidos a 30 Hz. A copa é aproximada por um volume.
+Tamanho e espaço livre são projeções de câmera. Contraste, beleza, compreensão e FPS em aparelho físico exigem avaliação visual.
+OK    janelaAlturaM (vidro da fachada) 1.4200 [1.05, 1.65]
+OK    peitorilM (base do vidro) 0.8600 [0.75, 1.05]
+OK    calcadaM (malha da calçada) 1.6500 [1.2, 2.5]
+OK    andarM (térreo até primeiro pavimento) 3.4000 [2.8, 3.6]
+OK    andarM (primeiro até segundo pavimento) 3.0500 [2.8, 3.6]
+OK    macanetaM (centro da maçaneta) 1.0300 [0.85, 1.15]
+OK    bancoM (superfície do assento) 0.4600 [0.4, 0.52]
+OK    balcaoM (superfície do balcão) 0.9500 [0.85, 1.1]
+OK    ruaM (seção transversal da rua) 6.0000 [4, 9]
+OK    portaAlturaM (verga) 2.1200 [2, 2.3]
+OK    portaLarguraM (batentes) 1.0400 [0.9, 1.2]
+OK    corredorLivreM (centro caminhável no vão) 0.3200 [0.2, 0.6]
+OK    obstaculoBloqueia (avanço contra obstáculo) 1.0000 [1, 1]
+OK    batentesBloqueiam (dois lados do vão) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · undefined) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Weinstube am Bächle) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Stadtarchiv) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Uhrmacherwerkstatt Sommer) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    alturaM (ator em repouso) 1.7400 [1.69, 1.8]
+OK    larguraM (ator em repouso) 0.5752 [0.4, 0.66]
+OK    atorCabeNoVao (corpo e arquitetura) 1.0000 [1, 1]
+OK    velocidadeMps (teclado, reta de 10 m) 1.4500 [1.4, 1.5]
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+
+> build
+> vite build && node scripts/escala.mjs --json > dist/escala.json
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 140 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           35.09 kB │ gzip:   7.95 kB
+dist/assets/main-Ds2nGnk1.css             14.76 kB │ gzip:   4.08 kB
+dist/assets/calibracao-ui-CZZV38iI.js      2.54 kB │ gzip:   1.44 kB
+dist/assets/index-sbhL_O3v.js              2.77 kB │ gzip:   1.34 kB
+dist/assets/main-Bjo1kPp-.js             586.75 kB │ gzip: 160.01 kB
+dist/assets/input-DpnFHj6m.js          1,518.18 kB │ gzip: 487.45 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+
+✓ built in 875ms
