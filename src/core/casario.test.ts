@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { isBlocked, walkingRoute } from './map.ts'
 import { casario, casasComuns, frenteDa } from './casario.ts'
 import type { MapData } from './map.ts'
 
@@ -88,7 +90,6 @@ describe('largura das ruas (medida com gente de 1,65–1,74 m)', () => {
 })
 
 describe('Freiburg cresce para leste (Konviktstraße, Oberlinden, Salzstraße; área ≥ 15000 m²)', async () => {
-  const { walkingRoute, isBlocked } = await import('./map.ts')
   const { medir } = await import('./metas.ts')
   const { world } = await import('../content/world.ts')
   const { multidaoFreiburg } = await import('../content/multidao-freiburg.ts')
@@ -147,6 +148,51 @@ describe('Freiburg cresce para leste (Konviktstraße, Oberlinden, Salzstraße; �
         : { x: b.x - b.w / 2 + t * b.w, z: b.z + s * (b.d / 2 + 2) }
       const livres = [0.1, 0.3, 0.5, 0.7, 0.9].filter(t => !isBlocked(freiburgMapa, fora(t)))
       expect(livres.length, `${b.x},${b.z} ${f}`).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('casario de Strasbourg', () => {
+  const m = strasbourgMapa
+  const comuns = casasComuns(m)
+  it('tem 24 vagas, só com o kit próprio e sem vizinhos iguais', () => {
+    const vagas = casario(m)
+    expect(vagas.length).toBeGreaterThanOrEqual(24)
+    expect(vagas.length).toBe(24)
+    for (const v of vagas) expect(v.modelo).toMatch(/^strasbourg-casa\d$/)
+    for (const b of comuns) {
+      const minhas = vagas.filter(v => v.box === b)
+      for (let i = 1; i < minhas.length; i++) expect(minhas[i].modelo).not.toBe(minhas[i - 1].modelo)
+    }
+  })
+  it('caixas não se sobrepõem e as comuns ficam dentro dos bounds', () => {
+    const bx = m.boxes
+    for (let i = 0; i < bx.length; i++) for (let j = i + 1; j < bx.length; j++) {
+      const a = bx[i], b = bx[j]
+      const sobrepoe = Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.z - b.z) < (a.d + b.d) / 2
+      expect(sobrepoe, `${i} x ${j}`).toBe(false)
+    }
+    for (const b of comuns) {
+      expect(b.x - b.w / 2).toBeGreaterThanOrEqual(m.bounds.minX)
+      expect(b.x + b.w / 2).toBeLessThanOrEqual(m.bounds.maxX)
+      expect(b.z - b.d / 2).toBeGreaterThanOrEqual(m.bounds.minZ)
+      expect(b.z + b.d / 2).toBeLessThanOrEqual(m.bounds.maxZ)
+    }
+  })
+  it('toda casa comum tem frente explícita para chão caminhável', () => {
+    for (const b of comuns) {
+      expect(b.frente).toBeDefined()
+      const f = b.frente!
+      const p = f === '+x' ? { x: b.x + b.w / 2 + 2, z: b.z } : f === '-x' ? { x: b.x - b.w / 2 - 2, z: b.z }
+        : f === '+z' ? { x: b.x, z: b.z + b.d / 2 + 2 } : { x: b.x, z: b.z - b.d / 2 - 2 }
+      expect(isBlocked(m, p), `${b.x},${b.z}`).toBe(false)
+    }
+  })
+  it('do início chega aos pontos-chave da praça e aos flancos novos', () => {
+    const alvos = [{ x: 0, z: -26 }, { x: 10, z: -21 }, { x: 4, z: 12.3 }, { x: -16, z: -41 }, { x: 16, z: -41 }]
+    for (const a of alvos) {
+      const r = walkingRoute(m, m.anchors.start, a)
+      expect(r.length, JSON.stringify(a)).toBeGreaterThan(0)
     }
   })
 })
