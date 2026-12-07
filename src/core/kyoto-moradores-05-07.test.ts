@@ -253,3 +253,96 @@ describe('Kyoto · Fumiko e Kazuo-san: norte e cobertura do currículo', () => {
     expect(l07).toContain('Kazuo-san (かずお)')
   })
 })
+
+// Regressões da revisão adversarial (#362). Cada teste cobre um defeito real encontrado e corrigido.
+describe('Kyoto · Fumiko e Kazuo-san: regressões da revisão (#362)', () => {
+  /** Caminha até o nó `ate` respondendo as falas certas anteriores. */
+  function chegar(id: 'fumiko' | 'kazuo', ate: number, lv: Level) {
+    const g = newGame(kyoto, kyotoMapa, lv, { hero: newHero('kyoto') }, rpg)
+    irAte(g, id)
+    for (let i = 0; i < ate; i++) sayFree(g, FALAS[id][i])
+    return g
+  }
+
+  // Defeito 1: o reply empurrava peixe mesmo quando o jogador dizia gostar de carne ou dango.
+  it('a resposta de fumiko_gostos não empurra peixe para quem disse carne ou dango', () => {
+    for (const lv of LEVELS) for (const fala of ['肉が好きです', 'にくが好きです。', 'だんごが好きです！']) {
+      const g = chegar('fumiko', 0, lv)
+      const r = sayFree(g, fala)
+      expect(r?.ok, `${lv} ${fala}`).toBe(true)
+      expect(r!.reply![0].de, `${lv} ${fala}: ${r!.reply![0].de}`).not.toContain('魚')
+    }
+  })
+
+  // Defeito 2: o reply A2/B1 servia chá mesmo quando o jogador pedia água.
+  it('a resposta de fumiko_nomimono não empurra chá para quem pediu água', () => {
+    for (const lv of LEVELS) for (const fala of ['水を飲みます。', 'みずをのみます。', '水、おねがいします。']) {
+      const g = chegar('fumiko', 1, lv)
+      const r = sayFree(g, fala)
+      expect(r?.ok, `${lv} ${fala}`).toBe(true)
+      expect(r!.reply![0].de, `${lv} ${fala}: ${r!.reply![0].de}`).not.toContain('おちゃ')
+    }
+  })
+
+  // Defeito 3: variantes hiragana naturais falhavam ou caíam na escolha errada/info,
+  // porque matchChoice compara só com choice.de; o match exato em producoes resolve.
+  it('sayFree reconhece variantes hiragana naturais da lição 5 e avança o nó certo', () => {
+    const casos: [number, string, string | null][] = [
+      [1, 'おちゃをのみます', 'fumiko_asagohan'],
+      [1, 'みずをのみます。', 'fumiko_asagohan'],
+      [1, 'みず、おねがいします。', 'fumiko_asagohan'],
+      [2, 'パンをたべます', null],
+      [2, 'ごはんをたべます。', null],
+      [2, 'いつもさかなをたべます', null],
+      [2, 'よくパンをたべます。', null],
+      [2, 'あさごはんはあまりたべません。', null],
+      [2, 'あまりたべません', null],
+    ]
+    for (const lv of LEVELS) for (const [node, fala, prox] of casos) {
+      const g = chegar('fumiko', node, lv)
+      const r = sayFree(g, fala)
+      expect(r?.ok, `${lv} ${fala}`).toBe(true)
+      expect(g.state.node, `${lv} ${fala}`).toBe(prox)
+    }
+  })
+
+  it('sayFree reconhece variantes hiragana naturais da lição 7 e avança o nó certo', () => {
+    const casos: [number, string, string | null][] = [
+      [0, 'ふるいですね', 'kazuo_heya'],
+      [0, 'ひろいですね！', 'kazuo_heya'],
+      [0, 'ふるくて、きれいです', 'kazuo_heya'],
+      [0, 'あたらしくないです', 'kazuo_heya'],
+      [0, 'きれいないえですね', 'kazuo_heya'],
+      [1, 'へやにつくえはありますか。', 'kazuo_sumai'],
+      [1, 'といれはありますか', 'kazuo_sumai'],
+      [2, 'ひろいです。', null],
+      [2, 'あたらしいアパートです', null],
+      [2, 'ふるいいえです。ひろくないです', null],
+    ]
+    for (const lv of LEVELS) for (const [node, fala, prox] of casos) {
+      const g = chegar('kazuo', node, lv)
+      const r = sayFree(g, fala)
+      expect(r?.ok, `${lv} ${fala}`).toBe(true)
+      expect(g.state.node, `${lv} ${fala}`).toBe(prox)
+    }
+  })
+
+  // Auditoria de lugar: os 2 novos não podem colidir com os moradores das branches pendentes
+  // (lições 2 e 9–14), que ainda não entraram na main. Coordenadas conferidas nas branches:
+  // sakura (agente/252, licao-02), kosei/ren (mission/254, L9/L10), aoi/sora (mission/255, L11/L12),
+  // sota/naoko (mission/256, L13/L14).
+  it('ficam longe das coordenadas dos moradores pendentes (branches de lições 2 e 9–14)', () => {
+    const pendentes: Record<string, { x: number; z: number }> = {
+      sakura: { x: -10, z: -2 },
+      kosei: { x: -7, z: -2.5 },
+      ren: { x: 20, z: 4 },
+      aoi: { x: -6.5, z: -5.5 },
+      sora: { x: 11.5, z: -4.5 },
+      sota: { x: -21, z: -3.5 },
+      naoko: { x: 18, z: -4 },
+    }
+    for (const id of NOVOS) for (const [nome, at] of Object.entries(pendentes)) {
+      expect(dist(npc(id).at, at), `${id} × ${nome} (${at.x}, ${at.z})`).toBeGreaterThan(4)
+    }
+  })
+})
