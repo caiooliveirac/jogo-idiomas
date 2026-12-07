@@ -54,7 +54,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(fr!.figurantes).toBe(0) // Jonas e o passante ganharam fala na missão do crocodilo; a multidão (multidao-freiburg.ts) faz o papel de figurante
     expect(fr!.clipesTotais).toBeGreaterThanOrEqual(100)
     expect(fr!.clipesComMp3).toBe(1) // hug-zjgggl.mp3
-    expect(st!.npcsUteis).toBe(9) // Madame Roux + Henri e Joris (capítulo 5 do enredo) + (#453) Mathis + Lucie e Bastien (missão #202) + (#505) Odile, Colette e Étienne
+    expect(st!.npcsUteis).toBe(10) // Madame Roux + Henri e Joris (capítulo 5 do enredo) + (#453) Mathis + Lucie e Bastien (missão #202) + (#505) Odile, Colette e Étienne + (#540) Marguerite
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)

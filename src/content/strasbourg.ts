@@ -21,6 +21,7 @@ import { ECOS_FOURNEE, FIO_FOURNEE, FOURNEE, VOLTAM_FOURNEE } from './strasbourg
 import { CURRICULO_ODILE, ODILE } from './strasbourg-odile.ts'
 import { CURRICULO_COLETTE, COLETTE } from './strasbourg-colette.ts'
 import { CURRICULO_ETIENNE, ETIENNE } from './strasbourg-etienne.ts'
+import { CURRICULO_MARGUERITE, ECOS_MARGUERITE, MARGUERITE } from './strasbourg-marguerite.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -836,6 +837,19 @@ const comFioFournee = (n: Level, d: Dialog): Dialog => ({
  */
 const comMoradores7 = (n: Level, d: Dialog): Dialog => ({ ...d, ...ODILE[n], ...COLETTE[n], ...ETIENNE[n] })
 
+/**
+ * O 10º morador com corpo do elenco (issue #540): Marguerite, projecionista aposentada na rua do chevet.
+ * `opcional`: conversa ao chegar perto, mas não rouba a seta nem a dica do enredo (Roux → Estojo → Gare).
+ * Só acrescenta o nó novo e o eco do Théo no FIM de `theo_pos_bis`; não edita nenhuma linha antiga (a última
+ * linha da Roux continua sendo o eco do Mathis, `mathis:winstub`). A Marguerite lembra o bis do Théo
+ * (`theo:bis-repetir`/`theo:bis-surpreender`) e o encontro com o Étienne (`etienne:rencontre`); o Théo lembra
+ * o gosto dela pelo cinema (`marguerite:cinema`). Nunca reage a `mathis:winstub`.
+ */
+const comMorador10 = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...MARGUERITE[n],
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...ECOS_MARGUERITE[n]] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -922,6 +936,10 @@ export const strasbourg: CityContent = {
   { id: 'odile', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
   { id: 'colette', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
   { id: 'etienne', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
+  // Moradora de bairro (#540): o 10º corpo do elenco (meta final 10), fig_turista (5 mulheres / 5 homens).
+  // `opcional`: conversa ao chegar perto, mas a seta e a dica do enredo seguem Roux → Estojo → Gare. Posição 9;
+  // os nove anteriores ficam intactos. Metade leste da rua do chevet, atrás da Cathédrale.
+  { id: 'marguerite', who: 'marguerite', at: { x: 26, z: -85 }, node: 'marguerite_chevet', done: 'marguerite:cinema', color: '#6b4a7a', modelo: 'fig_turista', opcional: true, curriculo: CURRICULO_MARGUERITE },
   ],
   spots: [
     {
@@ -962,8 +980,8 @@ export const strasbourg: CityContent = {
     SPOT_FENETRES,
     SPOT_HORLOGE,
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista', mathis: 'Mathis', odile: 'Odile', colette: 'Colette', etienne: 'Étienne' },
-  memoria: ['fournee:', 'horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'mathis:', 'odile:', 'colette:', 'etienne:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista', mathis: 'Mathis', odile: 'Odile', colette: 'Colette', etienne: 'Étienne', marguerite: 'Marguerite' },
+  memoria: ['fournee:', 'horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'mathis:', 'odile:', 'colette:', 'etienne:', 'marguerite:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -982,7 +1000,7 @@ export const strasbourg: CityContent = {
     FIO_HORLOGE,
     FIO_FOURNEE,
   ],
-  dialog: { A1: comOpcoesExtras(comMoradores7('A1', comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 }))))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMoradores7('A2', comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 }))))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMoradores7('B1', comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 }))))), 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comMorador10('A1', comMoradores7('A1', comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 })))))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMorador10('A2', comMoradores7('A2', comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 })))))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMorador10('B1', comMoradores7('B1', comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 })))))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
