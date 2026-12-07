@@ -1,0 +1,26 @@
+$ npm run check  → exit 0
+ Test Files  89 passed (89)
+      Tests  1043 passed (1043)
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+CHECK 0
+
+$ npm run build → exit 0
+
+✓ built in 190ms
+
+$ npm run lexico → exit 0
+kyoto A1: 30 cenas, 163 falas, 5.8 palavras/fala, 99.7% na faixa do nível · palavras-alvo em uso: 15, em um lugar só 2, nunca ditas pelo jogador 6
+kyoto A2: 30 cenas, 163 falas, 8.7 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 2, nunca ditas pelo jogador 7
+kyoto B1: 30 cenas, 163 falas, 11.7 palavras/fala, 99.8% na faixa do nível · palavras-alvo em uso: 16, em um lugar só 2, nunca ditas pelo jogador 7
+Nós novos: dentro da régua.
+
+$ npm run metas -- kyoto --eixo npcs --minimo 10 → exit 0
+Kyoto · rua do templo · moradores com corpo do elenco: 10 / 10 ✓ bateu, pare aqui
+
+$ npx vitest run src/render/elenco.test.ts -t daiki
+ ✓ daiki: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original
+$ npx vitest run src/render/elenco.test.ts → 33 passed (altura ±3%, cabeça ≥ 95,5% nos ociosos, clipes existem)
+
+$ npm run consequencias | grep daiki
+  daiki:l06  ← kyoto/daiki_sara  (ninguém reage ainda: gancho para o próximo lote)

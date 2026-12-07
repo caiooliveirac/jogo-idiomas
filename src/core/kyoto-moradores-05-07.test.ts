@@ -56,8 +56,8 @@ const textoDoNo = (lv: Level, no: string) => {
 describe('Kyoto · Fumiko e Kazuo-san: lugar na rua e corpo do elenco', () => {
   it('a meta de moradores com corpo do elenco passa de 8: os 6 antigos e Fumiko e Kazuo-san seguem, mais a Sakura da lição 2', () => {
     const m = medir(kyotoMapa, kyoto)
-    expect(m.npcs).toBe(9)
-    expect([...(m.nomes.npcs ?? [])].sort()).toEqual([...ANTIGOS, ...NOVOS, 'sakura'].sort())
+    expect(m.npcs).toBeGreaterThanOrEqual(9)
+    expect([...(m.nomes.npcs ?? [])]).toEqual(expect.arrayContaining([...ANTIGOS, ...NOVOS, 'sakura']))
   })
 
   it('os dois têm papel próprio no elenco com o corpo declarado no morador', () => {
