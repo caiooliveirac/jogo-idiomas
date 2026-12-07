@@ -1,4 +1,4 @@
-// Kyoto · Sannenzaka (#434) e Ninenzaka (#448) no render: calçamento + guias de montarRuas e o grupo sob streetRoot do
+// Kyoto · Sannenzaka (#434), Ninenzaka (#448) e Yasaka-dōri (#460) no render: calçamento + guias de montarRuas e o grupo sob streetRoot do
 // createView real (WebGL, ambiente e GLTF substituídos por dublês, como em scene-interiores.test.ts). Sem navegador.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
@@ -68,7 +68,7 @@ describe('Kyoto · montarRuas (Sannenzaka)', () => {
     const g = montarRuas(kyotoMapa, pai)!
     expect(g.name).toBe('ruas')
     expect(g.parent).toBe(pai)
-    expect(g.children.map(o => o.name)).toEqual(['rua:sannenzaka', 'rua:ninenzaka'])
+    expect(g.children.map(o => o.name)).toEqual(['rua:sannenzaka', 'rua:ninenzaka', 'rua:yasaka-dori'])
     expect(g.children[0].userData).toEqual({ nome: 'Sannenzaka', comprimento: 44, largura: 5 })
     const [faixa, ...sobra] = malhas(g.children[0], 'rua-calcamento')
     expect(sobra).toHaveLength(0)
@@ -107,8 +107,8 @@ describe('Kyoto · montarRuas (Sannenzaka)', () => {
   it('paleta japao (sem Canvas 2D): calçamento #8a8780 e guias #b3ada2', () => {
     const g = montarRuas(kyotoMapa, new THREE.Group())!
     const cor = (m: THREE.Mesh) => '#' + (m.material as THREE.MeshStandardMaterial).color.getHexString()
-    expect(malhas(g, 'rua-calcamento').map(cor)).toEqual(['#8a8780', '#8a8780'])
-    expect(malhas(g, 'rua-guia').map(cor)).toEqual(['#b3ada2', '#b3ada2', '#b3ada2', '#b3ada2'])
+    expect(malhas(g, 'rua-calcamento').map(cor)).toEqual(['#8a8780', '#8a8780', '#8a8780'])
+    expect(malhas(g, 'rua-guia').map(cor)).toEqual(['#b3ada2', '#b3ada2', '#b3ada2', '#b3ada2', '#b3ada2', '#b3ada2'])
   })
 })
 
@@ -117,7 +117,7 @@ const rua2 = kyotoMapa.ruas![1]
 describe('Kyoto · montarRuas (Ninenzaka, 2ª rua)', () => {
   it('rua:ninenzaka: a faixa ocupa exatamente cantosRua em y = RUA_Y', () => {
     const g = montarRuas(kyotoMapa, new THREE.Group())!
-    expect(malhas(g, 'rua-calcamento')).toHaveLength(2)
+    expect(malhas(g, 'rua-calcamento')).toHaveLength(3)
     const filho = g.children[1]
     expect(filho.name).toBe('rua:ninenzaka')
     expect(filho.userData).toEqual({ nome: 'Ninenzaka', comprimento: 27, largura: 5 })
@@ -132,9 +132,9 @@ describe('Kyoto · montarRuas (Ninenzaka, 2ª rua)', () => {
     for (const v of mundo) expect(v.y).toBeCloseTo(RUA_Y, 6)
   })
 
-  it('4 guias no total; as 2 da Ninenzaka ficam dentro dos 5 m de largura e dos 27 m de comprimento', () => {
+  it('6 guias no total; as 2 da Ninenzaka ficam dentro dos 5 m de largura e dos 27 m de comprimento', () => {
     const g = montarRuas(kyotoMapa, new THREE.Group())!
-    expect(malhas(g, 'rua-guia')).toHaveLength(4)
+    expect(malhas(g, 'rua-guia')).toHaveLength(6)
     const guias = malhas(g.children[1], 'rua-guia')
     expect(guias).toHaveLength(2)
     const geo = geometriaRua(rua2)
@@ -159,7 +159,52 @@ describe('Kyoto · montarRuas (Ninenzaka, 2ª rua)', () => {
   })
 })
 
-it('createView em Kyoto: as 2 ruas sob street-root; some ao entrar na casa de chá da Tanaka e volta ao sair', () => {
+const rua3 = kyotoMapa.ruas![2]
+
+describe('Kyoto · montarRuas (Yasaka-dōri, 3ª rua, #460)', () => {
+  it('rua:yasaka-dori: a faixa ocupa exatamente cantosRua em y = RUA_Y', () => {
+    const g = montarRuas(kyotoMapa, new THREE.Group())!
+    const filho = g.children[2]
+    expect(filho.name).toBe('rua:yasaka-dori')
+    expect(filho.userData).toEqual({ nome: 'Yasaka-dōri', comprimento: 55, largura: 4 })
+    const [faixa, ...sobra] = malhas(filho, 'rua-calcamento')
+    expect(sobra).toHaveLength(0)
+    expect(faixa.receiveShadow).toBe(true)
+    const mundo = vertices(faixa)
+    expect(mundo).toHaveLength(4)
+    const ordena = (vs: { x: number; z: number }[]) => vs.map(v => ({ x: +v.x.toFixed(6), z: +v.z.toFixed(6) })).sort((a, b) => a.x - b.x || a.z - b.z)
+    const cantos = ordena(cantosRua(rua3)), vs = ordena(mundo)
+    vs.forEach((v, i) => { expect(v.x).toBeCloseTo(cantos[i].x, 6); expect(v.z).toBeCloseTo(cantos[i].z, 6) })
+    for (const v of mundo) expect(v.y).toBeCloseTo(RUA_Y, 6)
+  })
+
+  it('6 guias no total; as 2 da Yasaka-dōri ficam dentro dos 4 m de largura e dos 55 m de comprimento', () => {
+    const g = montarRuas(kyotoMapa, new THREE.Group())!
+    expect(malhas(g, 'rua-guia')).toHaveLength(6)
+    const guias = malhas(g.children[2], 'rua-guia')
+    expect(guias).toHaveLength(2)
+    const geo = geometriaRua(rua3)
+    expect(geo.comprimento).toBe(55)
+    const lados = new Set<number>()
+    for (const guia of guias) {
+      expect(guia.receiveShadow).toBe(true)
+      for (const v of vertices(guia)) {
+        const dx = v.x - rua3.de.x, dz = v.z - rua3.de.z
+        const u = dx * geo.ux + dz * geo.uz, n = dx * geo.nx + dz * geo.nz
+        expect(Math.abs(n)).toBeLessThanOrEqual(rua3.largura / 2 + 1e-6)
+        expect(Math.abs(n)).toBeGreaterThanOrEqual(rua3.largura / 2 - GUIA.largura - 1e-6)
+        expect(u).toBeGreaterThanOrEqual(-1e-6)
+        expect(u).toBeLessThanOrEqual(geo.comprimento + 1e-6)
+        expect(v.y).toBeGreaterThanOrEqual(-1e-6)
+        expect(v.y).toBeLessThanOrEqual(GUIA.altura + 1e-6)
+        lados.add(Math.sign(n))
+      }
+    }
+    expect(lados).toEqual(new Set([-1, 1])) // uma guia de cada lado
+  })
+})
+
+it('createView em Kyoto: as 3 ruas sob street-root; some ao entrar na casa de chá da Tanaka e volta ao sair', () => {
   const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
   const ctx = new Proxy({}, { get: () => () => {} })
   vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
@@ -171,7 +216,7 @@ it('createView em Kyoto: as 2 ruas sob street-root; some ao entrar na casa de ch
   const street = scene.getObjectByName('street-root')!
   const ruas = scene.getObjectByName('ruas')!
   expect(ruas.parent).toBe(street)
-  expect(ruas.children.map(o => o.userData.nome)).toEqual(['Sannenzaka', 'Ninenzaka'])
+  expect(ruas.children.map(o => o.userData.nome)).toEqual(['Sannenzaka', 'Ninenzaka', 'Yasaka-dōri'])
   const visivel = () => { let v = true; for (let o: THREE.Object3D | null = ruas; o; o = o.parent) v &&= o.visible; return v }
   expect(visivel()).toBe(true)
   g.state.player = { ...chayaInterior.portal.at }
