@@ -7,7 +7,8 @@ import { join, dirname } from 'node:path'
 import { homedir } from 'node:os'
 const [vault, cidade, ...so] = process.argv.slice(2)
 const pedidos = JSON.parse(readFileSync(join(vault, 'arte/cidades', cidade, 'prompts/pedidos.json'), 'utf8'))
-const git = (...a) => execFileSync('git', ['-C', vault, ...a], { stdio: 'inherit' })
+// flock: conceitos.mjs e baixar-tripo.mjs rodam juntos no mesmo worktree; sem trava os pull/commit colidem
+const git = (...a) => execFileSync('flock', ['/tmp/jogo-vault-git.lock', 'git', '-C', vault, ...a], { stdio: 'inherit' })
 for (const p of pedidos) {
   if (so.length && !so.includes(p.peca)) continue
   const saida = join(vault, p.saida)

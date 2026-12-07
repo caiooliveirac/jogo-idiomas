@@ -42,7 +42,8 @@ writeFileSync(join(dir, `${peca}.json`), JSON.stringify({ peca, cidade, model_id
 arquivos.push(join(dir, `${peca}.json`))
 
 for (const f of arquivos) console.log(f, (statSync(f).size / 1048576).toFixed(1) + ' MB')
-const git = (...a) => execFileSync('git', ['-C', vault, ...a], { stdio: 'inherit' })
+// flock: conceitos.mjs e baixar-tripo.mjs rodam juntos no mesmo worktree; sem trava os pull/commit colidem
+const git = (...a) => execFileSync('flock', ['/tmp/jogo-vault-git.lock', 'git', '-C', vault, ...a], { stdio: 'inherit' })
 git('add', ...arquivos)
 git('commit', '-qm', `tripo ${cidade}/${peca} (${modelId})`)
 try { git('pull', '-q', '--rebase', '--autostash'); git('push', '-q') } catch (e) { console.error('push falhou', e.message) }
