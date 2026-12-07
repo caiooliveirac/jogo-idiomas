@@ -1,0 +1,26 @@
+Verificação pós-merge (mission/260 d6603e9 + main d9be0a0 -> merge d01a2b4) — 2026-12-07
+
+Conflito resolvido:
+- src/content/curriculo/index.ts: preservado `curriculoFr` em `CURRICULOS` e ambas as cidades em `NORTE_COBRADO = ['kyoto', 'xian', 'strasbourg']`.
+
+Auto-merges revisados (diff contra d9be0a0):
+- docs/curriculo/matriz.md: 0 linhas removidas da main; apenas a seção `fr` adicionada e validada por `npm run curriculo -- --checar`.
+- src/core/conversa/motor.ts: preservou `erros` / `segmentar` / `lembrancasPertinentes(..., lang)` da main junto com o casamento por palavra inteira (`ehFormaLatina` / `normalizarPalavras`) desta branch.
+- src/core/curriculo.test.ts: preservou o teste de norte de Xi'an da main junto com os blocos de francês e anti-falso-positivo desta branch.
+
+Comandos e resultados:
+- npx tsc -p .: exit 0
+- npx vitest run src/core/curriculo.test.ts src/ui/trilha.test.ts src/core/conversa: 4 files, 72 passed (0 failed)
+  - aceite: `curriculo.test.ts > currículo versionado > fr: ids, fontes e seções válidos` (pass)
+  - aceite: `curriculo.test.ts > norte: o conteúdo declara o currículo que segue > strasbourg: toda cena declara itens reais do currículo e usa as formas deles` (pass)
+  - regressão main: `curriculo.test.ts > norte: o conteúdo declara o currículo que segue > xian: toda cena declara itens reais do currículo e usa as formas deles` (pass)
+- npm run curriculo -- --checar: exit 0 (`matriz do currículo em dia`)
+- npm run curriculo -- fr --licoes: 62 itens (30 ouve e diz, 8 só ouve, 14 falta, 10 sem forma), 14 lições (13 medidas na Trilha), próxima `fr.licao.francais-pour-tous-01`
+- npm run check: exit 0
+  - tsc -p .: ok
+  - vitest run: 81 passed (81), 940 passed (940)
+  - scripts/peso.mjs: ok (7253 B ≈ 2072 tokens)
+  - scripts/curriculo.mjs --checar: ok (`matriz do currículo em dia`)
+  - scripts/validar-entrega.mjs: VALIDAÇÃO DE ENTREGA: PASS (4 cidades: freiburg, strasbourg, kyoto, xian)
+  - scripts/escala.mjs: ok
+- npm run build: exit 0 (vite build client + dist/escala.json + dist/metas.json + vite build server)
