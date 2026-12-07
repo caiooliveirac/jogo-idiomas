@@ -29,10 +29,13 @@ function instanciar(group: THREE.Group, partes: Parte[], nome: string) {
   return mesh
 }
 
-/** Referencial da fachada voltada para a rua: `x` corre ao longo da fachada, `fora` sai dela. */
+/** Referencial da fachada voltada para a rua: `x` corre ao longo da fachada, `fora` sai dela.
+ * A `frente` explícita da caixa manda (como ladoDaFrente em china.ts); sem ela, cai no streetSide. */
 function fachada(b: Box, partes: Parte[]) {
   const pose = new THREE.Object3D()
-  const lado = (4 + Math.round(sideAngle[streetSide(b)] / (Math.PI / 2))) % 4
+  const lado = b.frente
+    ? { '+z': 0, '+x': 1, '-z': 2, '-x': 3 }[b.frente]
+    : (4 + Math.round(sideAngle[streetSide(b)] / (Math.PI / 2))) % 4
   const angulo = lado * Math.PI / 2, nx = Math.sin(angulo), nz = Math.cos(angulo)
   const largura = lado % 2 ? b.d : b.w, fundo = lado % 2 ? b.w : b.d
   const peca = (x: number, y: number, fora: number, w: number, h: number, d: number, c: string) => {

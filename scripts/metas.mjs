@@ -4,6 +4,7 @@
 //      npm run metas -- <cidade> --eixo <e> --minimo <n>   sai 1 se o eixo ainda não chegou a n (aceite de missão)
 //      npm run metas -- --json                         fila completa em JSON (vai para dist/metas.json no build)
 // Cidade planejada que ainda não está em world.ts aparece como "aguardando abrir" e não gera itens.
+import { existsSync, readFileSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
 import { FICHAS } from '../src/content/conversa/index.ts'
 import { EIXOS, META_PADRAO, medir, faltas } from '../src/core/metas.ts'
@@ -21,15 +22,20 @@ for (const id of new Set([...Object.keys(PLANEJADAS), ...Object.keys(world.citie
   cidades[id] = { nome: c.content.name ?? PLANEJADAS[id] ?? id, aberta: true, medida: m, itens: faltas(id, c.content.name ?? id, m) }
 }
 
+// Fila pausada: com docs/fila-pausada.md presente, o JSON publicado sai sem itens e a fila contínua do
+// Mission Control não abre missão nova (as que já estão rodando terminam normalmente). Apagar o arquivo retoma.
+const PAUSA = new URL('../docs/fila-pausada.md', import.meta.url)
+const pausada = existsSync(PAUSA) ? (readFileSync(PAUSA, 'utf8').split('\n').find(l => l.trim() && !l.startsWith('#')) ?? 'pausada').trim() : null
+
 if (args.includes('--json')) {
-  const itens = Object.values(cidades).flatMap(c => c.itens ?? [])
+  const itens = pausada ? [] : Object.values(cidades).flatMap(c => c.itens ?? [])
   // intercala cidades: o 1º lote de cada cidade antes do 2º de qualquer uma
   const porCidade = Object.values(cidades).map(c => c.itens ?? [])
   const ordem = []
   for (let i = 0; ordem.length < itens.length; i++) for (const l of porCidade) if (l[i]) ordem.push(l[i])
   const resumo = Object.fromEntries(Object.entries(cidades).map(([id, c]) => [id, c.aberta
     ? { aberta: true, ...Object.fromEntries(Object.keys(EIXOS).map(e => [e, [c.medida[e], META_PADRAO[e]]])) } : { aberta: false }]))
-  console.log(JSON.stringify({ meta: META_PADRAO, cidades: resumo, itens: ordem }, null, 1))
+  console.log(JSON.stringify({ meta: META_PADRAO, cidades: resumo, ...(pausada ? { pausada } : {}), itens: ordem }, null, 1))
   process.exit(0)
 }
 

@@ -1,0 +1,5 @@
+npm run check exit=0
+npm run build exit=0
+npm run lexico exit=0
+npm run curriculo -- --checar exit=0 (matriz em dia)
+npm run metas -- kyoto --eixo missoes --minimo 2 exit=0 (2/2)
