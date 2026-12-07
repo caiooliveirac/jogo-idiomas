@@ -200,20 +200,23 @@ const STOPWORDS = new Set([
   'que', 'qual', 'quais', 'onde', 'como', 'quem', 'quando', 'quanto', 'quanta',
   'tem', 'fica', 'e', 'eh', 'sao', 'aqui', 'ali', 'la', 'me', 'meu', 'minha',
   'seu', 'sua', 'esse', 'essa', 'este', 'esta', 'isso', 'sobre', 'posso', 'quero',
-  'saber', 'dizer', 'falar', 'voce', 'vc',
+  'saber', 'dizer', 'falar', 'voce', 'vc', 'nao', 'sim', 'custa', 'custam', 'preco',
+  'precos', 'fazer', 'ver', 'abrir', 'usar',
   // DE
   'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer',
   'ist', 'sind', 'war', 'hat', 'haben', 'wo', 'wie', 'was', 'wer', 'wann', 'welche',
   'welcher', 'welches', 'in', 'im', 'am', 'an', 'auf', 'bei', 'zu', 'zum', 'zur',
   'von', 'vom', 'mit', 'und', 'oder', 'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr',
   'man', 'es', 'gibt', 'kann', 'hier', 'da', 'fuer', 'fur', 'uber', 'ueber', 'aus',
-  'nach', 'noch', 'mal', 'bitte', 'mir', 'dir', 'ihm', 'ihnen',
+  'nach', 'noch', 'mal', 'bitte', 'mir', 'dir', 'ihm', 'ihnen', 'viel', 'kostet',
+  'kosten', 'nicht', 'nein', 'ja', 'machen', 'preis', 'preise',
   // FR
   'le', 'la', 'les', 'l', 'un', 'une', 'des', 'du', 'de', 'd', 'au', 'aux', 'en',
   'dans', 'sur', 'sous', 'pour', 'par', 'avec', 'sans', 'et', 'ou', 'est', 'sont',
   'qui', 'que', 'quoi', 'quel', 'quelle', 'quels', 'quelles', 'comment', 'combien',
   'je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'ce', 'cet',
   'cette', 'ces', 'ici', 'y', 'a', 's', 'il', 'faut', 'savoir', 'trouver', 'dire',
+  'coute', 'coutent', 'pas', 'non', 'oui', 'faire', 'prix',
 ])
 
 const MIN_MATCH_SCORE = 42
@@ -925,10 +928,12 @@ export function askGuide(
   )
 
   if (isInterfaceIntent(intent)) {
+    // Ajuda de interface em português não deve herdar o idioma da cidade (evita dir="rtl" em texto PT no Cairo).
+    const replyLang = canonicalFact.target === canonicalFact.pt ? 'pt' : lang
     return {
       mode: 'guide',
       cityId,
-      lang,
+      lang: replyLang,
       level,
       query,
       matched: true,

@@ -273,7 +273,7 @@ describe('Morador: ofício, jeito, limites e fronteira "pergunte ao Guia"', () =
     })
     expect(html).toContain('<b>Ofício</b> trabalha em Café al-Fishawi')
     expect(html).toContain('<b>Jeito</b> calmo e brincalhão')
-    expect(html).toContain('<b>Sabe</b> lugar, preço')
+    expect(html).toContain('<b>Limites</b> lugar, preço')
     expect(html).toMatch(/<p class="npc-fala-alvo" lang="arz" dir="rtl">/)
     expect(html).toContain('class="npc-ask-mic alvo-toque"')
   })
@@ -399,5 +399,76 @@ describe('Conversa livre: 🎤 e consulta canônica', () => {
     const ans = answerGuideQuestion(CANONICAL_KNOWLEDGE, 'freiburg', 'Qual livro o Herr Weber procura em Strasbourg?', 'A2', [])
     expect(ans.matched).toBe(true)
     expect(ans.lang).toBe('de')
+  })
+})
+
+describe('Regressão da revisão #648: RTL no Cairo, erro de voz, fonte única de destaque e CSS', () => {
+  it('no Cairo, resposta de interface em PT nunca recebe dir="rtl", enquanto resposta árabe do mundo recebe dir="rtl"', () => {
+    const uiAns = answerGuideQuestion(CANONICAL_KNOWLEDGE, 'cairo', 'Como abro o mapa?', 'A1', [])
+    expect(uiAns.matched).toBe(true)
+    expect(uiAns.lang).toBe('pt')
+    const uiHtml = renderGuidePanelHtml({
+      cityId: 'cairo', cityName: 'Cairo', lang: 'arz', level: 'A1', tab: 'guia', suggestions: [], lastAnswer: uiAns, diary: emptyDiary(),
+    })
+    expect(uiHtml).toContain('<p class="guia-fala-alvo" lang="pt">')
+    expect(uiHtml).not.toMatch(/guia-fala-alvo"[^>]*dir="rtl"/)
+
+    const worldAns = answerGuideQuestion(CANONICAL_KNOWLEDGE, 'cairo', 'بكام الشاي', 'A1', [])
+    expect(worldAns.lang).toBe('arz')
+    const worldHtml = renderGuidePanelHtml({
+      cityId: 'cairo', cityName: 'Cairo', lang: 'arz', level: 'A1', tab: 'guia', suggestions: [], lastAnswer: worldAns, diary: emptyDiary(),
+    })
+    expect(worldHtml).toContain('<p class="guia-fala-alvo" lang="arz" dir="rtl">')
+  })
+
+  it('erro de voz seguido de onend não apaga a mensagem em .guia-voz-status e o Guia usa o FAQ canônico da base', () => {
+    const listeners: Record<string, (ev: Event) => void> = {}
+    const mic = { dataset: {}, classList: { toggle: vi.fn() }, setAttribute: vi.fn(), addEventListener: (_t: string, fn: (ev: Event) => void) => { listeners.mic = fn }, title: '' }
+    const status = { textContent: '' }
+    const container = {
+      hidden: true, innerHTML: '',
+      addEventListener: (t: string, fn: (ev: Event) => void) => { listeners[t] = fn },
+      querySelector: (sel: string) => (sel === '.guia-mic' ? mic : sel === '.guia-voz-status' ? status : null),
+    } as unknown as HTMLElement
+    const { fabrica, criados } = fakeRec()
+    const ctrl = createGuideController({
+      container, base: CANONICAL_KNOWLEDGE, getCityId: () => 'cairo', getLevel: () => 'A1', getFlags: () => [],
+      getDiary: () => emptyDiary(), onDiaryChange: () => {}, voiceFactory: fabrica,
+    })
+    ctrl.open('guia')
+    expect(container.innerHTML).toContain('Como abro o mapa e o minimapa?')
+    listeners.mic({ preventDefault() {} } as unknown as Event)
+    expect(status.textContent).toBe('🎤 Ouvindo…')
+    criados[0].onerror?.({ error: 'not-allowed' })
+    criados[0].onend?.()
+    expect(status.textContent).toMatch(/Microfone bloqueado/)
+  })
+
+  it('resolverPontoDestaque resolve praça da cidade (ex.: "rua do templo" em Kyoto) e prédio nomeado', () => {
+    expect(resolverPontoDestaque({ kind: 'mapa', place: 'rua do templo' }, {
+      cityId: 'kyoto', cityName: 'Kyoto · rua do templo', start: { x: -24, z: 2 }, npcs: [], labels: [],
+    })).toEqual({ x: -24, z: 2 })
+    expect(resolverPontoDestaque({ kind: 'mapa', place: 'Casa Branca' }, {
+      cityId: 'freiburg', npcs: [], labels: [], boxes: [{ name: 'Casa Branca', x: 11, z: -4 }],
+    })).toEqual({ x: 11, z: -4 })
+  })
+
+  it('integração estrutural: main.ts usa o núcleo (applyCoreGuideHighlight), minimapa não desenha destaque 2x, voz é parada e CSS protege .guia-mic', () => {
+    const main = readFileSync('src/main.ts', 'utf8')
+    expect(main).toContain('applyGuideHighlight as applyCoreGuideHighlight')
+    expect(main).toContain('applyCoreGuideHighlight(g, coreH')
+    expect(main).toContain('g?.state.guideHighlight?.at')
+
+    const mini = readFileSync('src/ui/minimapa.ts', 'utf8')
+    expect(mini).toContain("const ordem: Marca['tipo'][] = ['estacao', 'morador', 'novo', 'aberto', 'objetivo']")
+
+    const hudSrc = readFileSync('src/ui/hud.ts', 'utf8')
+    expect(hudSrc).toContain('stopNpcVoice()')
+    const clSrc = readFileSync('src/ui/conversa-livre.ts', 'utf8')
+    expect(clSrc).toContain('vozCidadeCtrl?.parar()')
+
+    const html = readFileSync('index.html', 'utf8')
+    expect(html).toContain('.guia-form .guia-mic')
+    expect(html).toContain('.guia-form .voz-idioma')
   })
 })

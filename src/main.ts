@@ -58,9 +58,9 @@ import {
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { renderCityBoardHtml, renderEvidenceCard, renderForecastCard, type CityBoardFilterMode } from './ui/missao.ts'
 import { createGuideController, fabBadgeText, npcLimitsOf, npcProfessionOf, type GuideTab } from './ui/guia.ts'
-import { destaqueExpirou, resolverPontoDestaque, rotuloDestaque, type GuideHighlight, type GuideHighlightOpts } from './ui/guia-destaque.ts'
-import { askNpcOutOfQuest } from './core/game.ts'
-import { suggestedQuestions as sugestoesDoMorador } from './core/conhecimento.ts'
+import { type GuideHighlight, type GuideHighlightOpts } from './ui/guia-destaque.ts'
+import { applyGuideHighlight as applyCoreGuideHighlight, askNpcOutOfQuest } from './core/game.ts'
+import { GUIDE_HIGHLIGHT_OBJECT_KINDS, suggestedQuestions as sugestoesDoMorador, type GuideHighlight as CoreGuideHighlight, type GuideHighlightObjectKind } from './core/conhecimento.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
@@ -300,46 +300,45 @@ const guideCtrl = createGuideController({
 })
 
 // ---------------------------------------------------------------------------------------------------------------
-// Destaques do Guia (#612): mapa (minimapa + mapa grande + anel 3D), missão, objeto e controle do HUD
+// Destaques do Guia (#612): fonte única em `g.state.guideHighlight` (minimapa + mapa grande + anel 3D + seta + dica)
 // ---------------------------------------------------------------------------------------------------------------
-const DESTAQUE_MS = 45_000
-let destaqueGuia: { at: { x: number; z: number }; rotulo?: string; ate: number } | null = null
-
-function pontoDoDestaque(g: Game, h: GuideHighlight) {
-  const vivos = view.moradores()
-  return resolverPontoDestaque(h, {
-    cityId: g.city.id,
-    npcs: g.city.npcs,
-    labels: g.map.labels,
-    stations: g.map.stations,
-    spots: g.city.spots,
-    onde: id => vivos.find(m => m.id === id)?.pos,
-  })
-}
-
-function marcarNoMundo(g: Game, h: GuideHighlight) {
-  const at = pontoDoDestaque(g, h)
-  destaqueGuia = at ? { at, rotulo: rotuloDestaque(h), ate: Date.now() + DESTAQUE_MS } : null
-  view.destaqueGuia = destaqueGuia?.at ?? null
-  return at
-}
-
-/** Pulsa um controle do HUD; se ele não está à vista (dentro do caderno, por exemplo), abre o painel indicado. */
-function pulsarControle(h: GuideHighlight) {
-  const el = h.selector ? document.querySelector<HTMLElement>(h.selector) : null
-  const visivel = !!el && !el.hidden && el.getClientRects().length > 0 && !el.closest('[hidden]')
-  const dentroDoGuia = !!el && !!el.closest('#guia')
-  if (!dentroDoGuia) guideCtrl.close()
-  if (!visivel) {
-    if (h.panel === 'mapa') painel.abrirMapa()
-    else if (h.panel === 'atalhos') painel.abrirAtalhos()
-    else if (h.panel === 'missoes') showForecast()
-    else if (h.panel === 'diario') guideCtrl.open('diario')
-    else if (h.panel === 'menu' || h.panel === 'caderno') painel.abrirMenu()
-    else if (h.panel === 'guia') guideCtrl.open()
+function toCoreHighlight(h: GuideHighlight): CoreGuideHighlight | null {
+  const label = h.label ?? h.place ?? h.challengeId ?? h.objectId ?? 'Destaque'
+  if (h.kind === 'mapa') return { kind: 'mapa', label, ...(h.place ? { place: h.place } : {}), ...(h.npcId ? { npcId: h.npcId } : {}), ...(h.city ? { city: h.city } : {}) }
+  if (h.kind === 'quest') return { kind: 'quest', label, ...(h.challengeId ? { challengeId: h.challengeId } : {}), ...(h.npcId ? { npcId: h.npcId } : {}) }
+  if (h.kind === 'objeto') {
+    const objectKind = GUIDE_HIGHLIGHT_OBJECT_KINDS.includes(h.objectKind as GuideHighlightObjectKind)
+      ? (h.objectKind as GuideHighlightObjectKind)
+      : undefined
+    if (!objectKind || !h.objectId) return null
+    return { kind: 'objeto', label, objectKind, objectId: h.objectId, ...(h.place ? { place: h.place } : {}) }
   }
-  // depois de abrir o painel, o controle pode ter aparecido
-  const alvo = h.selector ? document.querySelector<HTMLElement>(h.selector) : null
+  return h.selector ? { kind: 'ui', label, selector: h.selector, ...(h.panel ? { panel: h.panel } : {}) } : null
+}
+
+/** Pulsa um controle do HUD; se ele não está à vista (ou pede aba do Guia/Diário), abre o painel indicado. */
+function pulsarControle(h: GuideHighlight) {
+  let selector = h.selector
+  if (h.panel === 'diario') {
+    guideCtrl.open('diario')
+    selector = '[data-guia-tab="diario"]'
+  } else if (h.panel === 'guia') {
+    guideCtrl.open('guia')
+    selector = '.guia-mic'
+  } else {
+    const el = selector ? document.querySelector<HTMLElement>(selector) : null
+    const visivel = !!el && !el.hidden && el.getClientRects().length > 0 && !el.closest('[hidden]')
+    const dentroDoGuia = !!el && !!el.closest('#guia')
+    if (!dentroDoGuia) guideCtrl.close()
+    if (!visivel) {
+      if (h.panel === 'mapa') painel.abrirMapa()
+      else if (h.panel === 'atalhos') painel.abrirAtalhos()
+      else if (h.panel === 'missoes') showForecast()
+      else if (h.panel === 'menu' || h.panel === 'caderno') painel.abrirMenu()
+    }
+  }
+  const alvo = (selector ? document.querySelector<HTMLElement>(selector) : null)
+    ?? (h.selector ? document.querySelector<HTMLElement>(h.selector) : null)
   if (!alvo || alvo.getClientRects().length === 0) return
   alvo.classList.remove('guia-destaque-ui')
   void alvo.offsetWidth
@@ -350,7 +349,12 @@ function pulsarControle(h: GuideHighlight) {
 
 function applyGuideHighlight(h: GuideHighlight, o: GuideHighlightOpts = {}) {
   const g = ref.current
-  if (h.kind === 'ui') { pulsarControle(h); return }
+  const coreH = toCoreHighlight(h)
+  if (h.kind === 'ui') {
+    if (g && coreH) applyCoreGuideHighlight(g, coreH)
+    pulsarControle(h)
+    return
+  }
   if (!g) return
   guideCtrl.close()
   if (conversa?.aberta()) document.querySelector<HTMLButtonElement>('#conversaLivre .cl-fechar')?.click()
@@ -358,20 +362,20 @@ function applyGuideHighlight(h: GuideHighlight, o: GuideHighlightOpts = {}) {
     interiorCtrl.close()
     if (exitInterior(g)) saveState(g)
   }
+  const st = coreH ? applyCoreGuideHighlight(g, coreH, { walk: Boolean(o.andar), orders: ORDERS, discoveries: DISCOVERIES }) : null
+  view.destaqueGuia = st?.at ?? null
   if (h.kind === 'quest') {
-    marcarNoMundo(g, h)
     if (h.challengeId) showForecast(h.challengeId)
     else showCityBoard()
     return
   }
-  const at = marcarNoMundo(g, h)
-  if (!at) {
-    // sem ponto no mapa: ao menos leva até a referência
+  if (!st?.at) {
+    // sem ponto resolvido pelo destaque: ao menos leva até a referência
     navigateToReference(g, { npcId: h.npcId, place: h.place, city: h.city })
     return
   }
   if (h.kind === 'mapa' && o.abrirMapa) painel.abrirMapa()
-  if (h.kind === 'objeto' && o.andar) routeToStreetPoint(g, at)
+  if (h.kind === 'objeto' && o.andar) routeToStreetPoint(g, st.at)
 }
 
 /** Badge do botão flutuante: pistas e encaminhamentos pendentes no Diário da cidade. */
@@ -685,7 +689,7 @@ const extraMapa = (g: Game | null = ref.current) => {
     bicicleta: view.acaoHeroi.estado.estacionada?.pos ?? null,
     onde: (id: string) => vivos.find(m => m.id === id)?.pos,
     pontosDescoberta: currentDiscoveryPoints,
-    destaque: destaqueGuia ? { at: destaqueGuia.at, rotulo: destaqueGuia.rotulo } : null,
+    destaque: g?.state.guideHighlight?.at ? { at: g.state.guideHighlight.at, rotulo: g.state.guideHighlight.label } : null,
     destinosDescoberta: g
       ? DISCOVERIES.flatMap(d => {
           const dest = activeDiscoveryDestination(d, g.state.discoveries[d.id])
@@ -1056,7 +1060,7 @@ function frame(now: number) {
     stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen() || Boolean(g.state.interior), DISCOVERIES)
     const nEv = g.state.events.length
     toasts(g)
-    if (destaqueGuia && destaqueExpirou(destaqueGuia, Date.now(), g.state.player)) { destaqueGuia = null; view.destaqueGuia = null }
+    view.destaqueGuia = g.state.guideHighlight?.at ?? null
     if (window.__fb.frames % 30 === 0) atualizarBadgeGuia()
     if (window.__fb.frames % 3 === 0) minimap(g)
     painel.update(g, window.__fb.frames)

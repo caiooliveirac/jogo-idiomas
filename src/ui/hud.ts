@@ -39,7 +39,7 @@ import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
 import { npcLimitsOf, npcProfessionOf, renderNpcAskHtml } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
-import { fabricaDoNavegador, ligarVozEm, type IdiomaVoz } from './voz-entrada.ts'
+import { fabricaDoNavegador, ligarVozEm, type EntradaVoz, type IdiomaVoz } from './voz-entrada.ts'
 import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento } from '../core/nivelamento.ts'
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
@@ -511,10 +511,17 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   let initializedChallenges = false
   let unsubMotif: (() => void) | null = null
   let unsubMute: (() => void) | null = null
+  let vozNpcCtrl: EntradaVoz | null = null
   const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
 
+  function stopNpcVoice() {
+    vozNpcCtrl?.parar()
+    vozNpcCtrl = null
+  }
+
   function cleanupMotifUi() {
+    stopNpcVoice()
     unsubMotif?.()
     unsubMotif = null
     unsubMute?.()
@@ -706,17 +713,19 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     })
     // Fronteira mundo × interface: o morador não sabe de botões; o Guia abre já com a pergunta
     box.querySelectorAll<HTMLButtonElement>('[data-npc-open-guide]').forEach(b => b.onclick = () => {
+      stopNpcVoice()
       stopAudio()
       ped?.onOpenGuide?.(b.dataset.npcOpenGuide ?? '')
     })
     box.querySelectorAll<HTMLButtonElement>('[data-npc-highlight]').forEach(b => b.onclick = () => {
+      stopNpcVoice()
       const hl = highlightOf(s.lastNpcAsk)
       if (hl) ped?.onHighlight?.(hl, { abrirMapa: hl.kind === 'mapa', andar: false })
     })
     // 🎤 no bloco do morador: idioma da cidade ou português, mesmo motor determinístico
     if (askForm && npcId) {
       const status = box.querySelector<HTMLElement>('.npc-ask-voz-status')
-      ligarVozEm(askForm, 'npc-ask', {
+      vozNpcCtrl = ligarVozEm(askForm, 'npc-ask', {
         fabrica: fabricaDoNavegador(),
         lang: () => g.city.lang,
         estado: vozNpc,
@@ -729,7 +738,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           ped?.onDiaryChanged?.()
           renderDialog(g)
         },
-        aoEstado: ouvindo => { if (status) status.textContent = ouvindo ? '🎤 Ouvindo…' : '' },
+        aoEstado: ouvindo => {
+          if (!status) return
+          if (ouvindo) status.textContent = '🎤 Ouvindo…'
+          else if (status.textContent === '🎤 Ouvindo…') status.textContent = ''
+        },
         aoErro: msg => { if (status) status.textContent = msg },
       })
     }
@@ -867,7 +880,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; renderDialog(g); if (!ped?.isBlocked()) speak(s.shown) }
         box.hidden = false
       } else {
-        if (lastShown !== null || unsubMotif || unsubMute) { stopAudio(); cleanupMotifUi() }
+        if (lastShown !== null || unsubMotif || unsubMute || vozNpcCtrl) { stopAudio(); cleanupMotifUi() }
         box.hidden = true
         lastShown = null
       }

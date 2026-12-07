@@ -3,6 +3,8 @@
 import type { Level } from '../core/types.ts'
 import {
   askGuide,
+  cityLangOf,
+  suggestedInterfaceQuestions as coreSuggestedInterfaceQuestions,
   suggestedQuestions,
   type GuideAnswer,
   type KnowledgeBase,
@@ -353,7 +355,7 @@ export function renderNpcAskHtml(view: NpcAskView): string {
   const perfil = [
     view.npcProfession ? `<span class="npc-perfil-item"><b>Ofício</b> ${esc(view.npcProfession)}</span>` : '',
     view.npcTone ? `<span class="npc-perfil-item"><b>Jeito</b> ${esc(view.npcTone)}</span>` : '',
-    view.npcLimits ? `<span class="npc-perfil-item npc-limites"><b>Sabe</b> ${esc(view.npcLimits)}</span>` : '',
+    view.npcLimits ? `<span class="npc-perfil-item npc-limites"><b>Limites</b> ${esc(view.npcLimits)}</span>` : '',
   ].join('')
 
   return `<section class="npc-ask" data-npc-ask="${esc(view.npcId)}" aria-label="${esc(`Perguntar fora de missão para ${view.npcName}`)}">
@@ -504,10 +506,11 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
     syncCityChange()
     const cityId = opts.getCityId()
     const cityMeta = opts.base.cities[cityId]
+    const coreUi = coreSuggestedInterfaceQuestions(opts.base, 6, opts.getFlags())
     const view: GuidePanelView = {
       cityId,
       cityName: cityMeta?.name ?? cityId,
-      lang: cityMeta?.lang ?? 'de',
+      lang: cityLangOf(opts.base, cityId),
       level: opts.getLevel(),
       tab,
       diaryScope,
@@ -515,7 +518,7 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
       suggestions: suggestedQuestions(opts.base, cityId, undefined, opts.getFlags(), 6),
       lastAnswer,
       diary: opts.getDiary(),
-      interfaceSuggestions: opts.interfaceSuggestions ? opts.interfaceSuggestions() : suggestedInterfaceQuestions(4),
+      interfaceSuggestions: opts.interfaceSuggestions ? opts.interfaceSuggestions() : (coreUi.length ? coreUi : suggestedInterfaceQuestions(4)),
       voz: { suportado: Boolean(voiceFactory), idioma: voiceState.idioma },
     }
     voice?.parar()
@@ -538,7 +541,11 @@ export function createGuideController(opts: GuideControllerOptions): GuideContro
         if (input) input.value = texto
         askGuideQuery(texto)
       },
-      aoEstado: ouvindo => { if (status) status.textContent = ouvindo ? '🎤 Ouvindo…' : '' },
+      aoEstado: ouvindo => {
+        if (!status) return
+        if (ouvindo) status.textContent = '🎤 Ouvindo…'
+        else if (status.textContent === '🎤 Ouvindo…') status.textContent = ''
+      },
       aoErro: msg => { if (status) status.textContent = msg },
     })
   }

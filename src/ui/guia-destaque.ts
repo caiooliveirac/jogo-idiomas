@@ -210,8 +210,11 @@ export const isInterfaceAnswer = (ans: unknown): boolean => {
 
 export interface MundoParaDestaque {
   cityId: string
+  cityName?: string
+  start?: Vec
   npcs: readonly { id: string; at: Vec }[]
   labels: readonly { text: string; at: Vec }[]
+  boxes?: readonly { name?: string; x: number; z: number }[]
   stations?: readonly { id?: string; label: string; at: Vec }[]
   spots?: readonly { id: string; at: Vec }[]
   /** posição viva do morador, se o render souber */
@@ -251,6 +254,9 @@ export function resolverPontoDestaque(h: GuideHighlight, m: MundoParaDestaque): 
           return normLugar(x.text).includes(p) || (cabeca.length >= 4 && p.includes(cabeca))
         })
       if (l) return l.at
+      const box = m.boxes?.find(b => b.name && normLugar(b.name) === p)
+      if (box) return { x: box.x, z: box.z }
+      if (m.cityName && m.start && m.cityName.split('·').some(part => normLugar(part) === p)) return m.start
     }
   }
   return null

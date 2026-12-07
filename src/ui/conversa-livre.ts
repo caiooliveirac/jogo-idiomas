@@ -13,7 +13,7 @@ import { esc } from './vocab.ts'
 import { caderno } from '../core/conversa/caderno.ts'
 import { ehLatino } from '../core/conversa/escrita.ts'
 import type { NpcAnswer, SuggestedQuestion } from '../core/conhecimento.ts'
-import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
+import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
 
@@ -66,7 +66,7 @@ export interface ConsultaCidade {
 export function renderClFormHtml(lang: string, voz: { suportado: boolean; idioma: IdiomaVoz } = { suportado: true, idioma: 'alvo' }): string {
   return `<form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
         ${renderVozHtml({ prefixo: 'cl', lang, idioma: voz.idioma, suportado: voz.suportado })}
-        <button type="submit" aria-label="enviar">➤</button></form>`
+        <button type="submit" class="alvo-toque" aria-label="enviar">➤</button></form>`
 }
 
 /** Bloco retrátil "💬 Perguntar sobre a cidade" (mesma UI do diálogo clássico). Função pura. */
@@ -259,11 +259,12 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     })
     // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
     const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
+    let vozCidadeCtrl: EntradaVoz | null = null
     const vozFala = ligarVozEm(formEl, 'cl', {
       fabrica: fabricaVoz,
       lang: () => ficha.lang,
       estado: vozEstado,
-      pararAudio: () => { d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+      pararAudio: () => { vozCidadeCtrl?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
       aoTexto: texto => { input.value = texto; formEl.requestSubmit() },
       aoEstado: ouvindo => { if (ouvindo) status.textContent = '🎤 ouvindo…'; else if (status.textContent === '🎤 ouvindo…') status.textContent = '' },
       aoErro: msg => { status.textContent = msg },
@@ -274,6 +275,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const cidadeEl = raiz.querySelector('.cl-cidade') as HTMLElement
     let ultimaResposta: NpcAnswer | null = null
     const desenharCidade = (aberto: boolean) => {
+      vozCidadeCtrl?.parar()
+      vozCidadeCtrl = null
       if (!consulta) return
       cidadeEl.innerHTML = renderPerguntarCidadeHtml({
         npcId: ficha.id, lang: ficha.lang, level: d.nivel(), ...consulta.perfil,
@@ -300,11 +303,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       })
       if (f) {
         const st2 = cidadeEl.querySelector<HTMLElement>('.npc-ask-voz-status')
-        ligarVozEm(f, 'npc-ask', {
+        vozCidadeCtrl = ligarVozEm(f, 'npc-ask', {
           fabrica: fabricaVoz, lang: () => ficha.lang, estado: vozCidade,
-          pararAudio: () => { d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+          pararAudio: () => { vozFala?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
           aoTexto: perguntar,
-          aoEstado: ouvindo => { if (st2) st2.textContent = ouvindo ? '🎤 Ouvindo…' : '' },
+          aoEstado: ouvindo => {
+            if (!st2) return
+            if (ouvindo) st2.textContent = '🎤 Ouvindo…'
+            else if (st2.textContent === '🎤 Ouvindo…') st2.textContent = ''
+          },
           aoErro: msg => { if (st2) st2.textContent = msg },
         })
       }
@@ -331,6 +338,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (!aberta) return
       aberta = false
       vozFala?.parar()
+      vozCidadeCtrl?.parar()
+      vozCidadeCtrl = null
       if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
       el?.remove(); el = null; d.aoFechar()
     }
