@@ -15,4 +15,4 @@ export function itemCurriculo(id: string) {
 }
 
 /** Cidades onde o check já cobra o norte (toda cena declara `curriculo`). Entra aqui quando a cidade inteira estiver marcada. */
-export const NORTE_COBRADO = ['kyoto', 'freiburg', 'xian']
+export const NORTE_COBRADO = ['kyoto', 'freiburg', 'xian', 'cairo']

@@ -5,6 +5,7 @@ import type { Dialog, Level, NpcDef } from '../../core/types.ts'
 import { licao02 } from './licao-02.ts'
 import { licao04 } from './licao-04.ts'
 import { licao05 } from './licao-05.ts'
+import { licao06 } from './licao-06.ts'
 import { licao07 } from './licao-07.ts'
 import { licao09 } from './licao-09.ts'
 import { licao10 } from './licao-10.ts'
@@ -29,6 +30,7 @@ export const LICOES_KYOTO: LicaoKyoto[] = [
   licao02,
   licao04,
   licao05,
+  licao06,
   licao07,
   licao09,
   licao10,

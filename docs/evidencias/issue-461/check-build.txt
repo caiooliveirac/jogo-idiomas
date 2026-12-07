@@ -1,0 +1,14 @@
+$ npm run check
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+ Test Files  119 passed (119)
+      Tests  1531 passed (1531)
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+matriz do currículo em dia
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+check exit=0
+
+$ npm run build
+
+[32m✓ built in 169ms[39m
+build exit=0

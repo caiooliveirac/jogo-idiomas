@@ -819,6 +819,62 @@ export const elenco = {
       intervaloCumprimento: 25,
     },
   },
+  // Cairo (07/12, missão #309): mesmos corpos do acervo e mesmos clipes já conferidos; sem modelo próprio até o Caio aprovar conceito.
+  sayyid: {
+    // ʿAmm Sayyid, dono da ahwa da Shari' al-Muizz: mãos na cintura, oferece chá, cobra devagar
+    modelo: 'fig_trabalhador',
+    jeito: 'ereto',
+    altura: 1.7,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cintura', dur: [3, 5], peso: 2 },
+        { gesto: 'ocioso', dur: [5, 8], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 40,
+    },
+  },
+  hasan: {
+    // Ḥasan, filho do Sayyid, ajuda na ahwa: jovem, curioso, olha quem chega
+    modelo: 'fig_estudante',
+    altura: 1.74,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'cintura', dur: [2, 4], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',
@@ -946,6 +1002,37 @@ export const elenco = {
       intervaloCumprimento: 60,
     },
   },
+  daiki: {
+    // Daiki, barraca de comida rápida no largo sul de Kyoto (lição 6): jovem, ligeiro, pega o prato, cobra, fala com as mãos.
+    // Corpo fig_estudante (figurante do Tripo já conferido em corposFigurantes.homem), inédito entre os moradores de Kyoto.
+    modelo: 'fig_estudante',
+    jeito: 'ereto',
+    altura: 1.72,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Short_Breathe_and_Look_Around'],
+      pegar: ['Collect_Object'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [2, 4], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 6], peso: 2 },
+        { gesto: 'olhar', dur: [3, 4], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
   ana: {
     // Ana, recém-chegada: devagar, celular na mão, olha os marcos, um pouco perdida
     modelo: 'base_young',
@@ -976,6 +1063,97 @@ export const elenco = {
       andar: ['andar', 'apressado'],
       raioNotar: 3.5,
       intervaloCumprimento: 30,
+    },
+  },
+  // Strasbourg (#453): Madame Roux e Henri ganham corpo do acervo já rigado e conferido (zero .glb novo), e o
+  // Mathis, garçom da winstub da Rue du Vieux-Marché-aux-Poissons, chega com o 4º corpo distinto da cidade.
+  roux: {
+    // Madame Roux, padeira da praça: arruma o balcão (pega pães), cobra, respira entre um freguês e outro
+    modelo: 'fig_senhora',
+    jeito: 'idoso',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      andar: ['Walking_Woman'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'pegar', dur: [3, 5], peso: 3 },
+        { gesto: 'cobrar', dur: [2, 3], peso: 2 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'cobrar'],
+      cumprimento: ['falar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 40,
+    },
+  },
+  henri: {
+    // Henri, bouquiniste perto da estação: devagar, olha a rua, coça a cabeça diante de um título, conversa com as mãos
+    modelo: 'base_old',
+    jeito: 'idoso',
+    altura: 1.72,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_9', 'Idle_15'],
+      olhar: ['Long_Breathe_and_Look_Around', 'Short_Breathe_and_Look_Around'],
+      cocar: ['Confused_Scratch'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'ocioso', dur: [5, 9], peso: 3 },
+        { gesto: 'olhar', dur: [4, 7], peso: 3 },
+        { gesto: 'cocar', dur: [2, 3], peso: 1 },
+        { gesto: 'cintura', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'concordar', 'falar'],
+      cumprimento: ['concordar'],
+      andar: ['andar'],
+      raioNotar: 3,
+      intervaloCumprimento: 50,
+    },
+  },
+  mathis: {
+    // Mathis, garçom da winstub: mãos na cintura olhando a rua, confere a lousa do prato do dia, acena para quem passa
+    modelo: 'fig_trabalhador',
+    jeito: 'normal',
+    altura: 1.76,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      andar: ['Casual_Walk'],
+      acenar: ['Big_Wave_Hello'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'cintura', dur: [3, 5], peso: 2 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 3 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 35,
     },
   },
 } satisfies Record<string, Papel>

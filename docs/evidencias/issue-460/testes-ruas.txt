@@ -1,0 +1,22 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/kyoto-mapa.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 823[2mms[22m[39m
+   [32m✓[39m Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) [2m(13)[22m
+     [33m[2m✓[22m[39m do ponto de partida se chega a pé aos moradores, às portas antigas e a cada rua nova[33m 451[2mms[22m[39m
+ [32m✓[39m src/core/ruas.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 507[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-ruas.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 259[2mms[22m[39m
+ [32m✓[39m src/render/kyoto-ruas.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m src/ui/kyoto-ruas-minimapa.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m81 passed[39m[22m[90m (81)[39m
+[2m   Start at [22m 07:46:30
+[2m   Duration [22m 3.32s[2m (tests 67%, import 23%, transform 9%, worker 1%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~128ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~514ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

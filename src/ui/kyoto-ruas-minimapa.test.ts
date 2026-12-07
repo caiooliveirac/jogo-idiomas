@@ -1,4 +1,4 @@
-// Kyoto · Sannenzaka (#434) e Ninenzaka (#448) no mapa: faixas desenhadas, cada nome uma única vez no mapa grande e legível em qualquer
+// Kyoto · Sannenzaka (#434), Ninenzaka (#448) e Yasaka-dōri (#460) no mapa: faixas desenhadas, cada nome uma única vez no mapa grande e legível em qualquer
 // giro, os 4 rótulos antigos de labels preservados; minimapa circular sem texto da rua. Canvas 2D de mentira.
 import { describe, expect, it } from 'vitest'
 import { kyoto } from '../content/kyoto.ts'
@@ -34,13 +34,13 @@ const ruas = kyotoMapa.ruas!
 const rua = ruas[0]
 const nomesRuas = ruas.map(r => r.nome)
 
-describe('Kyoto · Sannenzaka e Ninenzaka no mapa', () => {
+describe('Kyoto · Sannenzaka, Ninenzaka e Yasaka-dōri no mapa', () => {
   it('labels antigos intactos: 4 rótulos, nenhum com o nome da rua', () => {
     expect(kyotoMapa.labels.map(l => l.text)).toEqual(['お寺 · templo', 'はるとの こうぼう · oficina do Haruto', 'たなかの おちゃや · casa de chá', '京都駅 · estação'])
   })
 
-  it('mapa grande: as 2 faixas desenhadas e cada nome escrito exatamente 1 vez, legível em 16 giros', () => {
-    expect(nomesRuas).toEqual(['Sannenzaka', 'Ninenzaka'])
+  it('mapa grande: as 3 faixas desenhadas e cada nome escrito exatamente 1 vez, legível em 16 giros', () => {
+    expect(nomesRuas).toEqual(['Sannenzaka', 'Ninenzaka', 'Yasaka-dōri'])
     const g = newGame(kyoto, kyotoMapa, 'A1', { now: 1000 })
     for (let a = 0; a < Math.PI * 2 - 1e-9; a += Math.PI / 8) {
       const f = { x: Math.sin(a), z: -Math.cos(a) }
@@ -69,6 +69,18 @@ describe('Kyoto · Sannenzaka e Ninenzaka no mapa', () => {
     const t = transformacaoMini(f, g.state.player, 240)
     expect(c.caminhos.some(p => casa(p, cantosRua(rua).map(q => paraTela(t, q))))).toBe(true)
     expect(c.textos.map(x => x.texto)).not.toContain('Sannenzaka')
+  })
+
+  it('minimapa circular: com o jogador na Yasaka-dōri, a faixa dela é desenhada e nenhum nome de rua aparece', () => {
+    const g = newGame(kyoto, kyotoMapa, 'A1', { now: 1000 })
+    g.state.player = { x: -5, z: 34 }
+    const f = { x: 0, z: 1 }
+    const c = contexto()
+    const canvas = { width: 240, height: 240, addEventListener: () => {}, getContext: () => c.proxy } as unknown as HTMLCanvasElement
+    createMinimap(canvas, () => g, () => f)(g)
+    const t = transformacaoMini(f, g.state.player, 240)
+    expect(c.caminhos.some(p => casa(p, cantosRua(ruas[2]).map(q => paraTela(t, q))))).toBe(true)
+    for (const n of nomesRuas) expect(c.textos.map(x => x.texto)).not.toContain(n)
   })
 
   it('minimapa circular: com o jogador na Ninenzaka, a faixa dela é desenhada e nenhum nome de rua aparece', () => {

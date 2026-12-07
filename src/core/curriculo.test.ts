@@ -149,7 +149,7 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
   for (const { content } of Object.values(world.cities)) {
     const cur = curriculoDe(content.lang)
     if (!cur || !NORTE_COBRADO.includes(content.id)) continue
-    it(`${content.id}: toda cena declara itens reais do currículo e usa as formas deles`, () => expect(conferirNorte(content, cur)).toEqual([]))
+    it(`${content.id}: toda cena declara itens reais do currículo e usa as formas deles`, () => expect(conferirNorte(content, cur, Object.values(CURRICULOS).filter(c => c !== cur))).toEqual([]))
   }
   it('Kyoto: Tanaka serve o pedido de bebida e o Haruto puxa conversa sobre trabalho', () => {
     const s = servidoPor(world.cities.kyoto!.content)
@@ -185,6 +185,17 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
   })
 })
 
+it('Cairo aceita currículo complementar da mesma cidade e exige a forma escrita', () => {
+  const id = 'ar.esc.alif-baa-u02'
+  const city = { ...world.cities.kyoto!.content, id: 'cairo', lang: 'arz', npcs: [],
+    dialog: { A1: { placa: { curriculo: [id], lines: [{ who: 'placa', de: 'بَ، تِ؟', pt: 'letras' }], choices: [] } }, A2: {}, B1: {} } }
+  expect(conferirNorte(city, CURRICULOS.arz)).toHaveLength(1)
+  expect(conferirNorte(city, CURRICULOS.arz, [CURRICULOS.ar])).toEqual([])
+  expect(conferirNorte(city, CURRICULOS.arz, [{ ...CURRICULOS.ar, cidade: 'outra' }])).toHaveLength(1)
+  city.dialog.A1.placa.lines[0].de = 'خ'
+  expect(conferirNorte(city, CURRICULOS.arz, [CURRICULOS.ar])).toHaveLength(1)
+})
+
 import { FICHAS_FREIBURG, PERCURSO_DE } from '../content/conversa/freiburg.ts'
 describe('alemão na conversa livre de Freiburg (#364)', () => {
   it('versão de-2026.12.4, objetos das fichas viram itens lex com fonte jogo-freiburg e o norte de Freiburg segue cobrado', () => {
@@ -212,5 +223,44 @@ describe('alemão na conversa livre de Freiburg (#364)', () => {
     expect(itemCurriculo('de.lex.Apfel')?.formas).toEqual(['Apfel', 'Äpfel'])
     expect(itemCurriculo('de.lex.Buch')?.formas).toEqual(['Buch', 'Bücher'])
     expect(CURRICULOS.de.itens.filter(i => i.id.startsWith('de.lex.')).length).toBe(21)
+  })
+})
+
+import { FICHAS_XIAN, PERCURSO_ZH } from '../content/conversa/xian.ts'
+describe("mandarim na conversa livre de Xi'an (#461)", () => {
+  const NOVOS = ['xiaoyun', 'laobai', 'yangayi']
+  it('versão zh-2026.12.3; objetos das 3 fichas novas viram itens zh.lex (fonte jogo-xian, ordem 6001+, pinyin junto e separado)', () => {
+    expect(CURRICULOS.zh.versao).toBe('zh-2026.12.3')
+    expect(validarCurriculo(CURRICULOS.zh)).toEqual([])
+    const lex = CURRICULOS.zh.itens.filter(i => i.id.startsWith('zh.lex.'))
+    expect(lex.length).toBe(12)
+    for (const f of NOVOS.map(id => FICHAS_XIAN[id])) for (const o of f.objetos) {
+      const it = itemCurriculo(`zh.lex.${o.orig}`)
+      expect(it?.formas, `${f.id}: ${o.orig}`).toEqual([o.orig])
+      expect(it?.fontes[0].fonte).toBe('jogo-xian')
+      expect(it?.fontes[0].secao).not.toMatch(/\d/)
+      expect(it?.ordem).toBeGreaterThan(6000)
+      expect(it?.nivel).toBe('A1')
+      expect(it?.pt).toBeTruthy()
+      expect(it?.romanizacao?.[0]).toBe(o.rom)
+      // Pinyin curto (< 6 letras) vai também separado por sílaba: o motor só casa colado a partir de 6.
+      if (o.rom.normalize('NFD').replace(/[^a-z]/gi, '').length < 6) expect(it?.romanizacao?.some(r => r.includes(' ')), o.orig).toBe(true)
+    }
+  })
+  it('percurso zh só cita ids do currículo e fontes existentes; zh-a1-01 segue primeiro', () => {
+    const ids = new Set(CURRICULOS.zh.itens.map(i => i.id))
+    const citados = [...PERCURSO_ZH.unidades.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(FICHAS_XIAN).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
+    expect(citados.filter(id => !ids.has(id))).toEqual([])
+    const fontes = new Set(CURRICULOS.zh.fontes.map(x => x.id))
+    expect(PERCURSO_ZH.unidades.flatMap(u => u.fontes).filter(x => !fontes.has(x.fonte))).toEqual([])
+    expect(PERCURSO_ZH.unidades[0].id).toBe('zh-a1-01')
+    expect(PERCURSO_ZH.unidades.length).toBe(7)
+  })
+  it('todos os zh.lex e os itens jogo-xian caem numa lição só: zh.licao.jogo-xian-00', () => {
+    const ls = licoesDe(CURRICULOS.zh).filter(l => l.fonte === 'jogo-xian')
+    expect(ls.map(l => l.id)).toEqual(['zh.licao.jogo-xian-00'])
+    const l = ls[0]
+    for (const i of CURRICULOS.zh.itens.filter(x => x.id.startsWith('zh.lex.'))) expect(l.itens, i.id).toContain(i.id)
+    expect(l.itens).toEqual(expect.arrayContaining(['zh.can.comer-comida-de-xian', 'zh.can.pagar-com-celular']))
   })
 })

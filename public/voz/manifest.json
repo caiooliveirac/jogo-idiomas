@@ -5,6 +5,7 @@
     "de",
     "fr",
     "ja",
+    "arz",
     "zh"
   ],
   "model": "eleven_v4",
@@ -23591,6 +23592,16 @@
       "pt": "Um kougelhopf hoje de manhã? Ainda está quente!"
     },
     {
+      "id": "roux-6by27f",
+      "file": "roux-6by27f.mp3",
+      "voice": "roux",
+      "scene": "A1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Mathis dit : vous aimez la tarte flambée !",
+      "pt": "O Mathis diz: você gosta da tarte flambée!"
+    },
+    {
       "id": "roux-17ucocz",
       "file": "roux-17ucocz.mp3",
       "voice": "roux",
@@ -24529,6 +24540,16 @@
       "lang": "fr",
       "de": "Tu as vu les apôtres avec Théo ?",
       "pt": "Você viu os apóstolos com o Théo?"
+    },
+    {
+      "id": "henri-1slkwk9",
+      "file": "henri-1slkwk9.mp3",
+      "voice": "henri",
+      "scene": "A1 henri_metier",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu aimes la tarte flambée de Mathis ? Moi aussi !",
+      "pt": "Você gosta da tarte flambée do Mathis? Eu também!"
     },
     {
       "id": "henri-19elvpb",
@@ -25671,6 +25692,106 @@
       "pt": "Muito bem! A gravura é sua."
     },
     {
+      "id": "mathis-1bmf4j8",
+      "file": "mathis-1bmf4j8.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour et bienvenue ! Moi, c’est Mathis.",
+      "pt": "Bom dia e bem-vindo! Eu sou o Mathis."
+    },
+    {
+      "id": "mathis-o6jcha",
+      "file": "mathis-o6jcha.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Henri, le bouquiniste, parle de votre lettre !",
+      "pt": "O Henri, o bouquiniste, fala da sua carta!"
+    },
+    {
+      "id": "mathis-v736tw",
+      "file": "mathis-v736tw.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Joris va à Colmar. C’est très beau !",
+      "pt": "O Joris vai a Colmar. É muito bonito!"
+    },
+    {
+      "id": "mathis-1awvptw",
+      "file": "mathis-1awvptw.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "J’aime la valse calme de Théo !",
+      "pt": "Gosto da valsa calma do Théo!"
+    },
+    {
+      "id": "mathis-1gimr7a",
+      "file": "mathis-1gimr7a.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "J’aime la musique joyeuse de Théo !",
+      "pt": "Gosto da música alegre do Théo!"
+    },
+    {
+      "id": "mathis-127p1ex",
+      "file": "mathis-127p1ex.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Il fait beau. Plat du jour : la tarte flambée !",
+      "pt": "Está um dia bonito. Prato do dia: a tarte flambée!"
+    },
+    {
+      "id": "mathis-1k8w8q4",
+      "file": "mathis-1k8w8q4.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous avez faim ?",
+      "pt": "Você está com fome?"
+    },
+    {
+      "id": "mathis-1asumel",
+      "file": "mathis-1asumel.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "« Je suis faim » ? Non : « J’ai faim. »",
+      "pt": "« Je suis faim »? Não: « J’ai faim. » (tenho fome)"
+    },
+    {
+      "id": "mathis-qzbuqv",
+      "file": "mathis-qzbuqv.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La tarte flambée ? Un pain très fin, très chaud !",
+      "pt": "A tarte flambée? Um pão bem fino, bem quente!"
+    },
+    {
+      "id": "mathis-1w37akn",
+      "file": "mathis-1w37akn.mp3",
+      "voice": "mathis",
+      "scene": "A1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Très bien ! Une tarte flambée au soleil.",
+      "pt": "Muito bem! Uma tarte flambée ao sol."
+    },
+    {
       "id": "henri-g4jrru",
       "file": "henri-g4jrru.mp3",
       "voice": "henri",
@@ -26079,6 +26200,16 @@
       "lang": "fr",
       "de": "Théo a vu les apôtres sans attendre ! Il est arrivé à midi et demi, grâce à vous.",
       "pt": "O Théo viu os apóstolos sem esperar! Chegou ao meio-dia e meia, graças a você."
+    },
+    {
+      "id": "roux-ilxtk5",
+      "file": "roux-ilxtk5.mp3",
+      "voice": "roux",
+      "scene": "A2 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Mathis m’a dit : vous avez commandé sa tarte flambée. Et mon pain, alors ?",
+      "pt": "O Mathis me disse: você pediu a tarte flambée dele. E o meu pão, então?"
     },
     {
       "id": "roux-1jrn29x",
@@ -26919,6 +27050,16 @@
       "lang": "fr",
       "de": "Les apôtres avec Théo ? Moi, j’y vais chaque samedi, à midi et demi.",
       "pt": "Os apóstolos com o Théo? Eu vou todo sábado, ao meio-dia e meia."
+    },
+    {
+      "id": "henri-1npr5wz",
+      "file": "henri-1npr5wz.mp3",
+      "voice": "henri",
+      "scene": "A2 henri_metier",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Tu as mangé chez Mathis ? Moi, j’y mange chaque midi !",
+      "pt": "Você comeu no Mathis? Eu como lá todo meio-dia!"
     },
     {
       "id": "henri-o2qchr",
@@ -27991,6 +28132,106 @@
       "pt": "Bravo, você lê como um bouquiniste! Fique com a gravura: é muito bonita."
     },
     {
+      "id": "mathis-dzbpwo",
+      "file": "mathis-dzbpwo.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour et bienvenue ! Moi, c’est Mathis, je suis serveur ici.",
+      "pt": "Bom dia e bem-vindo! Eu sou o Mathis, sou garçom aqui."
+    },
+    {
+      "id": "mathis-pngnbh",
+      "file": "mathis-pngnbh.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Henri, le bouquiniste, mange ici à midi. Il parle de votre lettre !",
+      "pt": "O Henri, o bouquiniste, almoça aqui. Ele fala da sua carta!"
+    },
+    {
+      "id": "mathis-1kuej70",
+      "file": "mathis-1kuej70.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Joris dit qu’il va à Colmar. C’est très beau aussi !",
+      "pt": "O Joris diz que vai a Colmar. Também é muito bonito!"
+    },
+    {
+      "id": "mathis-qbdexc",
+      "file": "mathis-qbdexc.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "D’ici, j’entends l’accordéon de Théo : une valse calme, pour vous ?",
+      "pt": "Daqui ouço o acordeão do Théo: uma valsa calma, para você?"
+    },
+    {
+      "id": "mathis-c3jcwe",
+      "file": "mathis-c3jcwe.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "D’ici, j’entends l’accordéon de Théo : une musique joyeuse, pour vous ?",
+      "pt": "Daqui ouço o acordeão do Théo: uma música alegre, para você?"
+    },
+    {
+      "id": "mathis-owlha0",
+      "file": "mathis-owlha0.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Il fait beau, on mange dehors ! Le plat du jour, c’est la tarte flambée.",
+      "pt": "O tempo está bom, vamos comer lá fora! O prato do dia é a tarte flambée."
+    },
+    {
+      "id": "mathis-1wtb5in",
+      "file": "mathis-1wtb5in.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous avez faim ? Vous voulez une table ?",
+      "pt": "Está com fome? Quer uma mesa?"
+    },
+    {
+      "id": "mathis-9ot0yi",
+      "file": "mathis-9ot0yi.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "« Je suis faim » ? En français, on dit : « J’ai faim. » Alors ?",
+      "pt": "« Je suis faim »? Em francês se diz: « J’ai faim. » (tenho fome). E então?"
+    },
+    {
+      "id": "mathis-7wg6p7",
+      "file": "mathis-7wg6p7.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La tarte flambée, c’est un pain très fin et chaud, avec de la crème.",
+      "pt": "A tarte flambée é um pão bem fino e quente, com creme."
+    },
+    {
+      "id": "mathis-1xyk07l",
+      "file": "mathis-1xyk07l.mp3",
+      "voice": "mathis",
+      "scene": "A2 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Très bien ! Une tarte flambée au soleil, tout de suite !",
+      "pt": "Muito bem! Uma tarte flambée ao sol, já já!"
+    },
+    {
       "id": "henri-1s5vwdt",
       "file": "henri-1s5vwdt.mp3",
       "voice": "henri",
@@ -28339,6 +28580,16 @@
       "lang": "fr",
       "de": "Théo a vu les apôtres sans attendre ! Pour une fois, il est arrivé à midi et demi, et il a partagé mon kougelhopf.",
       "pt": "O Théo viu os apóstolos sem esperar! Pela primeira vez chegou ao meio-dia e meia, e dividiu o meu kougelhopf."
+    },
+    {
+      "id": "roux-13mff00",
+      "file": "roux-13mff00.mp3",
+      "voice": "roux",
+      "scene": "B1 roux_oi",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Mathis m’a raconté que vous avez commandé le plat du jour en très bon français. Mais le pain, c’est chez moi !",
+      "pt": "O Mathis me contou que você pediu o prato do dia num francês muito bom. Mas o pão é comigo!"
     },
     {
       "id": "roux-1tzlgqy",
@@ -29229,6 +29480,16 @@
       "lang": "fr",
       "de": "Théo m’a raconté les apôtres devant le Christ : tu l’as fait venir à midi et demi, bravo !",
       "pt": "O Théo me contou dos apóstolos diante do Cristo: você fez ele vir ao meio-dia e meia, bravo!"
+    },
+    {
+      "id": "henri-1a78f5o",
+      "file": "henri-1a78f5o.mp3",
+      "voice": "henri",
+      "scene": "B1 henri_metier",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Mathis m’a dit que tu as commandé sa tarte flambée. Il la fait au feu de bois, la meilleure de la ville.",
+      "pt": "O Mathis me disse que você pediu a tarte flambée dele. Ele faz no forno a lenha, a melhor da cidade."
     },
     {
       "id": "henri-1xdspz5",
@@ -30331,6 +30592,106 @@
       "pt": "Bravo, você lê uma gravura como um bouquiniste! Guarde a gravura no seu caderno: é muito bonita, e é verdadeira."
     },
     {
+      "id": "mathis-ltrv5n",
+      "file": "mathis-ltrv5n.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour et bienvenue ! Moi, c’est Mathis : je suis serveur dans ce petit restaurant depuis dix ans.",
+      "pt": "Bom dia e bem-vindo! Eu sou o Mathis: sou garçom neste restaurantezinho há dez anos."
+    },
+    {
+      "id": "mathis-11gosci",
+      "file": "mathis-11gosci.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Henri, le bouquiniste, mange ici chaque midi : il m’a parlé de la lettre de votre ami Joris.",
+      "pt": "O Henri, o bouquiniste, almoça aqui todo dia: ele me falou da carta do seu amigo Joris."
+    },
+    {
+      "id": "mathis-18i4lm8",
+      "file": "mathis-18i4lm8.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Joris m’a dit qu’il part ensuite pour Colmar : en train, c’est à trente minutes d’ici.",
+      "pt": "O Joris me disse que parte depois para Colmar: de trem, fica a trinta minutos daqui."
+    },
+    {
+      "id": "mathis-1ubakzg",
+      "file": "mathis-1ubakzg.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "D’ici, j’entends l’accordéon de Théo : il paraît que c’est vous qui avez demandé une valse calme.",
+      "pt": "Daqui ouço o acordeão do Théo: parece que foi você que pediu uma valsa calma."
+    },
+    {
+      "id": "mathis-115app6",
+      "file": "mathis-115app6.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "D’ici, j’entends l’accordéon de Théo : il paraît que c’est vous qui avez demandé une musique joyeuse.",
+      "pt": "Daqui ouço o acordeão do Théo: parece que foi você que pediu uma música alegre."
+    },
+    {
+      "id": "mathis-1damy53",
+      "file": "mathis-1damy53.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Il fait beau, alors je sors les tables. Sur mon tableau, le plat du jour : la tarte flambée.",
+      "pt": "O tempo está bom, então ponho as mesas para fora. Na minha lousa, o prato do dia: a tarte flambée."
+    },
+    {
+      "id": "mathis-16jr09q",
+      "file": "mathis-16jr09q.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Vous avez faim ? Je vous trouve une table au soleil ?",
+      "pt": "Está com fome? Arranjo uma mesa ao sol para você?"
+    },
+    {
+      "id": "mathis-12wxngr",
+      "file": "mathis-12wxngr.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ah, « je suis faim » ? Ici on « a » faim : on dit « J’ai faim. » Et ensuite, vous prenez quoi ?",
+      "pt": "Ah, « je suis faim »? Aqui a gente « tem » fome: diz-se « J’ai faim. » E depois, o que vai querer?"
+    },
+    {
+      "id": "mathis-13yr42a",
+      "file": "mathis-13yr42a.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "La tarte flambée, c’est une pâte très fine avec de la crème et des oignons, cuite au feu de bois.",
+      "pt": "A tarte flambée é uma massa bem fina com creme e cebola, assada no forno a lenha."
+    },
+    {
+      "id": "mathis-1bu2bum",
+      "file": "mathis-1bu2bum.mp3",
+      "voice": "mathis",
+      "scene": "B1 mathis_winstub",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Parfait, une tarte flambée au soleil ! Vous parlez déjà très bien français. Bon appétit !",
+      "pt": "Perfeito, uma tarte flambée ao sol! Você já fala francês muito bem. Bom apetite!"
+    },
+    {
       "id": "henri-ptb3fj",
       "file": "henri-ptb3fj.mp3",
       "voice": "henri",
@@ -31299,6 +31660,196 @@
       "lang": "ja",
       "de": "パンは、あまり食べません。",
       "pt": "«Pan wa, amari tabemasen.» Pão eu quase não como (prefiro arroz)."
+    },
+    {
+      "id": "daiki-4bbfti",
+      "file": "daiki-4bbfti.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！だいきです。",
+      "pt": "«Irasshaimase! Daiki desu.» Bem-vindo! Sou o Daiki, da barraca de comida."
+    },
+    {
+      "id": "daiki-1v06dqz",
+      "file": "daiki-1v06dqz.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ふみこさんの魚、食べましたね！",
+      "pt": "«Fumiko-san no sakana, tabemashita ne!» Você comeu o peixe da Fumiko-san! (O daqui também é bom.)"
+    },
+    {
+      "id": "daiki-34q0dy",
+      "file": "daiki-34q0dy.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、魚と肉とだんご。",
+      "pt": "«Kyō wa, sakana to niku to dango.» Hoje tem peixe, carne e dango (está no cardápio)."
+    },
+    {
+      "id": "daiki-1hvlm57",
+      "file": "daiki-1hvlm57.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何にしますか？",
+      "pt": "«Nani ni shimasu ka?» O que vai querer?"
+    },
+    {
+      "id": "daiki-1biq2w",
+      "file": "daiki-1biq2w.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、「魚にします」ですね！",
+      "pt": "«A, \"sakana ni shimasu\" desu ne!» Ah, \"sakana NI shimasu\" (escolho peixe): para escolher é \"ni\", não \"o\"."
+    },
+    {
+      "id": "daiki-1jjoo35",
+      "file": "daiki-1jjoo35.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "うどんはありません。すみません！",
+      "pt": "«Udon wa arimasen. Sumimasen!» Udon não tem, desculpe! (Peixe ou carne?)"
+    },
+    {
+      "id": "daiki-dv9e63",
+      "file": "daiki-dv9e63.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは肉が好きです！",
+      "pt": "«Watashi wa niku ga suki desu!» Eu gosto de carne! (Mas o peixe também é bom.)"
+    },
+    {
+      "id": "daiki-19482x2",
+      "file": "daiki-19482x2.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、わかりました！",
+      "pt": "«Hai, wakarimashita!» Certo, entendi! Boa escolha."
+    },
+    {
+      "id": "daiki-yih5k3",
+      "file": "daiki-yih5k3.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "店内で？持ち帰りで？",
+      "pt": "«Tennai de? Mochikaeri de?» Vai comer aqui ou é para levar?"
+    },
+    {
+      "id": "daiki-sj6e7e",
+      "file": "daiki-sj6e7e.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いくつですか？ひとつ？ふたつ？",
+      "pt": "«Ikutsu desu ka? Hitotsu? Futatsu?» Quantos? Um? Dois? (Três?)"
+    },
+    {
+      "id": "daiki-rnsz9b",
+      "file": "daiki-rnsz9b.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "けんじさんに、会いましたね！",
+      "pt": "«Kenji-san ni, aimashita ne!» Você foi à loja de conveniência do Kenji! (A comida daqui também é boa.)"
+    },
+    {
+      "id": "daiki-1vdbip6",
+      "file": "daiki-1vdbip6.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「ひとつ」ですね！店内で、ひとつ。",
+      "pt": "«\"Hitotsu\" desu ne! Tennai de, hitotsu.» Ao pedir, conta-se \"hitotsu, futatsu\": \"tennai de, hitotsu\"."
+    },
+    {
+      "id": "daiki-18lt7op",
+      "file": "daiki-18lt7op.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、あそこにあります。",
+      "pt": "«Hai, asoko ni arimasu.» Tem, sim, ali (cadeiras e mesa)."
+    },
+    {
+      "id": "daiki-156rczh",
+      "file": "daiki-156rczh.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、おまたせしました！",
+      "pt": "«Hai, omatase shimashita!» Aqui está, desculpe a demora!"
+    },
+    {
+      "id": "daiki-u07pkk",
+      "file": "daiki-u07pkk.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんも、ここが好きです。",
+      "pt": "«Haruto-san mo, koko ga suki desu.» O Haruto-san também gosta daqui (come aqui depois do trabalho)."
+    },
+    {
+      "id": "daiki-1n32sck",
+      "file": "daiki-1n32sck.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ほかに、何かいりますか？",
+      "pt": "«Hoka ni, nanika irimasu ka?» Precisa de mais alguma coisa? (Tem chá também.)"
+    },
+    {
+      "id": "daiki-1vm0k19",
+      "file": "daiki-1vm0k19.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「おさら、ください」ですね！",
+      "pt": "«\"Osara, kudasai\" desu ne!» Diga \"osara, kudasai\" ou \"osara o kudasai\" (sem \"ga\")."
+    },
+    {
+      "id": "daiki-uc62rr",
+      "file": "daiki-uc62rr.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、おちゃ、あります。",
+      "pt": "«Hai, ocha, arimasu.» Tem chá quente, sim."
+    },
+    {
+      "id": "daiki-v5dg1y",
+      "file": "daiki-v5dg1y.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、どうぞ！ありがとうございました！",
+      "pt": "«Hai, dōzo! Arigatō gozaimashita!» Aqui está! Muito obrigado, volte sempre!"
     },
     {
       "id": "kazuo-3w4hnl",
@@ -34501,6 +35052,206 @@
       "pt": "Pão eu quase não como (prefiro arroz)."
     },
     {
+      "id": "daiki-ath374",
+      "file": "daiki-ath374.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！ようこそ、だいきの店へ。",
+      "pt": "Bem-vindo! Sou o Daiki, da barraca de comida."
+    },
+    {
+      "id": "daiki-71ad6z",
+      "file": "daiki-71ad6z.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ふみこさんの家で、魚を食べましたね。",
+      "pt": "Você comeu o peixe da Fumiko-san! (O daqui também é bom.)"
+    },
+    {
+      "id": "daiki-1eyo0lq",
+      "file": "daiki-1eyo0lq.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、魚と肉と、だんごがあります。",
+      "pt": "Hoje tem peixe, carne e dango (está no cardápio)."
+    },
+    {
+      "id": "daiki-379o4b",
+      "file": "daiki-379o4b.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さあ、何にしますか？",
+      "pt": "O que vai querer?"
+    },
+    {
+      "id": "daiki-14kucv8",
+      "file": "daiki-14kucv8.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、「魚にします」ですね。「を」じゃなくて「に」です。",
+      "pt": "Ah, \"sakana NI shimasu\" (escolho peixe): para escolher é \"ni\", não \"o\"."
+    },
+    {
+      "id": "daiki-phj59b",
+      "file": "daiki-phj59b.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すみません、うどんはありません。魚か肉はどうですか？",
+      "pt": "Udon não tem, desculpe! (Peixe ou carne?)"
+    },
+    {
+      "id": "daiki-xz2lxl",
+      "file": "daiki-xz2lxl.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは肉が好きです。でも、魚もおいしいですよ。",
+      "pt": "Eu gosto de carne! (Mas o peixe também é bom.)"
+    },
+    {
+      "id": "daiki-jq6te9",
+      "file": "daiki-jq6te9.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、わかりました！いいですね。",
+      "pt": "Certo, entendi! Boa escolha."
+    },
+    {
+      "id": "daiki-jgrs69",
+      "file": "daiki-jgrs69.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "店内で食べますか？お持ち帰りですか？",
+      "pt": "Vai comer aqui ou é para levar?"
+    },
+    {
+      "id": "daiki-auwzxi",
+      "file": "daiki-auwzxi.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いくつにしますか？ひとつ、ふたつ、みっつ？",
+      "pt": "Quantos? Um? Dois? (Três?)"
+    },
+    {
+      "id": "daiki-wl5m9j",
+      "file": "daiki-wl5m9j.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "けんじさんの店にも行きましたね。",
+      "pt": "Você foi à loja de conveniência do Kenji! (A comida daqui também é boa.)"
+    },
+    {
+      "id": "daiki-2oy2xv",
+      "file": "daiki-2oy2xv.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、たべものは「ひとつ、ふたつ」です。「店内で、ひとつ」ですね。",
+      "pt": "Ao pedir, conta-se \"hitotsu, futatsu\": \"tennai de, hitotsu\"."
+    },
+    {
+      "id": "daiki-1mnbc1z",
+      "file": "daiki-1mnbc1z.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、いすはあそこにあります。",
+      "pt": "Tem, sim, ali (cadeiras e mesa)."
+    },
+    {
+      "id": "daiki-cwms40",
+      "file": "daiki-cwms40.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、わかりました。すぐ作ります！",
+      "pt": "Certo! Já vou preparar."
+    },
+    {
+      "id": "daiki-yyr2ky",
+      "file": "daiki-yyr2ky.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、おまたせしました。どうぞ！",
+      "pt": "Aqui está, desculpe a demora!"
+    },
+    {
+      "id": "daiki-1d4lxax",
+      "file": "daiki-1d4lxax.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんも、よくここで食べますよ。",
+      "pt": "O Haruto-san também gosta daqui (come aqui depois do trabalho)."
+    },
+    {
+      "id": "daiki-cwfgsj",
+      "file": "daiki-cwfgsj.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ほかに、何かいりますか？おちゃもありますよ。",
+      "pt": "Precisa de mais alguma coisa? (Tem chá também.)"
+    },
+    {
+      "id": "daiki-ddbr2c",
+      "file": "daiki-ddbr2c.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「おさら、ください」か「おさらをください」ですね。",
+      "pt": "Diga \"osara, kudasai\" ou \"osara o kudasai\" (sem \"ga\")."
+    },
+    {
+      "id": "daiki-1k72dxi",
+      "file": "daiki-1k72dxi.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、あついおちゃがありますよ。",
+      "pt": "Tem chá quente, sim."
+    },
+    {
+      "id": "daiki-ffrzdx",
+      "file": "daiki-ffrzdx.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、どうぞ。ありがとうございました！また来てね！",
+      "pt": "Aqui está! Muito obrigado, volte sempre!"
+    },
+    {
       "id": "kazuo-1wrmxco",
       "file": "kazuo-1wrmxco.mp3",
       "voice": "kazuo",
@@ -37311,6 +38062,206 @@
       "pt": "Pão eu quase não como (prefiro arroz)."
     },
     {
+      "id": "daiki-t7kfnr",
+      "file": "daiki-t7kfnr.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ、ようこそ！お寺に来た人の、ごはんの店です。",
+      "pt": "Bem-vindo! Sou o Daiki, da barraca de comida."
+    },
+    {
+      "id": "daiki-z80t76",
+      "file": "daiki-z80t76.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ふみこさんの家で魚を食べたんですね。うちの魚もおいしいですよ。",
+      "pt": "Você comeu o peixe da Fumiko-san! (O daqui também é bom.)"
+    },
+    {
+      "id": "daiki-1digrpc",
+      "file": "daiki-1digrpc.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あそこのメニューを見てください。今日は魚と肉、それからだんごがあります。",
+      "pt": "Hoje tem peixe, carne e dango (está no cardápio)."
+    },
+    {
+      "id": "daiki-1x9zuva",
+      "file": "daiki-1x9zuva.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さあ、どれにしますか？ゆっくり決めてください。",
+      "pt": "O que vai querer?"
+    },
+    {
+      "id": "daiki-1ycnkuj",
+      "file": "daiki-1ycnkuj.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、「魚にします」と言いたいんですね。えらぶときは「を」じゃなくて「に」ですよ。",
+      "pt": "Ah, \"sakana NI shimasu\" (escolho peixe): para escolher é \"ni\", não \"o\"."
+    },
+    {
+      "id": "daiki-n9nbns",
+      "file": "daiki-n9nbns.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すみません、うどんはないんです。魚か肉なら、すぐできますよ。",
+      "pt": "Udon não tem, desculpe! (Peixe ou carne?)"
+    },
+    {
+      "id": "daiki-28k2qm",
+      "file": "daiki-28k2qm.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは肉が好きですね。でも、ここの魚もとてもおいしいですよ。",
+      "pt": "Eu gosto de carne! (Mas o peixe também é bom.)"
+    },
+    {
+      "id": "daiki-1btl6gv",
+      "file": "daiki-1btl6gv.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_menu",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、かしこまりました。いいですね。",
+      "pt": "Certo, entendi! Boa escolha."
+    },
+    {
+      "id": "daiki-mvcj3h",
+      "file": "daiki-mvcj3h.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "店内で食べていきますか？それとも、持ち帰りにしますか？",
+      "pt": "Vai comer aqui ou é para levar?"
+    },
+    {
+      "id": "daiki-htb7db",
+      "file": "daiki-htb7db.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いくつ作りましょうか？ひとつでも、ふたつでも、みっつでもいいですよ。",
+      "pt": "Quantos? Um? Dois? (Três?)"
+    },
+    {
+      "id": "daiki-1arn6v5",
+      "file": "daiki-1arn6v5.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "けんじさんの店にも行ったんですね。でも、うちのごはんもおいしいですよ。",
+      "pt": "Você foi à loja de conveniência do Kenji! (A comida daqui também é boa.)"
+    },
+    {
+      "id": "daiki-5b8cto",
+      "file": "daiki-5b8cto.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、たのむときは「いち」じゃなくて「ひとつ、ふたつ」と言いますよ。「店内で、ひとつ」ですね。",
+      "pt": "Ao pedir, conta-se \"hitotsu, futatsu\": \"tennai de, hitotsu\"."
+    },
+    {
+      "id": "daiki-2kb33z",
+      "file": "daiki-2kb33z.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、あそこにいすとテーブルがありますよ。",
+      "pt": "Tem, sim, ali (cadeiras e mesa)."
+    },
+    {
+      "id": "daiki-13dshne",
+      "file": "daiki-13dshne.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_tennai",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、かしこまりました。すぐに作りますね。",
+      "pt": "Certo! Já vou preparar."
+    },
+    {
+      "id": "daiki-blzh0h",
+      "file": "daiki-blzh0h.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、おまたせしました。あついので、気をつけてくださいね。",
+      "pt": "Aqui está, desculpe a demora!"
+    },
+    {
+      "id": "daiki-1626g9i",
+      "file": "daiki-1626g9i.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんも、しごとのあとによくここで食べるんですよ。",
+      "pt": "O Haruto-san também gosta daqui (come aqui depois do trabalho)."
+    },
+    {
+      "id": "daiki-17fz00q",
+      "file": "daiki-17fz00q.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ほかに何かいりますか？おさらやおちゃも、言ってくださいね。",
+      "pt": "Precisa de mais alguma coisa? (Tem chá também.)"
+    },
+    {
+      "id": "daiki-cwjahh",
+      "file": "daiki-cwjahh.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「おさらをください」か、みじかく「おさら、ください」ですね。「が」は使いませんよ。",
+      "pt": "Diga \"osara, kudasai\" ou \"osara o kudasai\" (sem \"ga\")."
+    },
+    {
+      "id": "daiki-11c2auq",
+      "file": "daiki-11c2auq.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、たなかさんの店と同じ、あついおちゃがありますよ。",
+      "pt": "Tem chá quente, sim."
+    },
+    {
+      "id": "daiki-15f8j9r",
+      "file": "daiki-15f8j9r.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_sara",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、どうぞ。ありがとうございました。また来てくださいね。",
+      "pt": "Aqui está! Muito obrigado, volte sempre!"
+    },
+    {
       "id": "kazuo-10jkesu",
       "file": "kazuo-10jkesu.mp3",
       "voice": "kazuo",
@@ -39659,6 +40610,436 @@
       "lang": "ja",
       "de": "で、休みはどこへ？",
       "pt": "E na folga, aonde?"
+    },
+    {
+      "id": "sayyid-1eshmdr",
+      "file": "sayyid-1eshmdr.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! أهلا يا باشا!",
+      "pt": "«Issalāmu ʿalēku! Ahlan ya bāša!» A paz esteja com vocês! Olá, chefe!"
+    },
+    {
+      "id": "sayyid-165mpwj",
+      "file": "sayyid-165mpwj.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إزيك؟",
+      "pt": "«Izzayyak?» Tudo bem com você?"
+    },
+    {
+      "id": "sayyid-ii83a",
+      "file": "sayyid-ii83a.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور؟ لأ. السلام عليكم… وعليكم السلام!",
+      "pt": "«Ṣabāḥ in-nūr? Laʾ. Issalāmu ʿalēku… wiʿalēku-ssalām!» Não: “a paz sobre vocês” se responde com “e sobre vocês a paz”!"
+    },
+    {
+      "id": "sayyid-8ngt7z",
+      "file": "sayyid-8ngt7z.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاي ولا قهوة؟",
+      "pt": "«Šāy walla ʾahwa?» Chá ou café? (ق soa como uma paradinha: ʾahwa)"
+    },
+    {
+      "id": "sayyid-monvho",
+      "file": "sayyid-monvho.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قهوة؟ قول: قهوة، لو سمحت.",
+      "pt": "«ʾAhwa? ʾŪl: ʾahwa, law samaḥt.» Café? Diga: ʾahwa, por favor."
+    },
+    {
+      "id": "sayyid-nyxpmj",
+      "file": "sayyid-nyxpmj.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حسن قال: إنت برازيلي! جميل!",
+      "pt": "«Ḥasan ʾāl: inta barazīli! Gamīl!» O Ḥasan disse: você é brasileiro! Que legal!"
+    },
+    {
+      "id": "sayyid-tgcmqz",
+      "file": "sayyid-tgcmqz.mp3",
+      "voice": "sayyid",
+      "scene": "A1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي!",
+      "pt": "«Itfaḍḍal ya ḥabībi!» Aqui está, meu querido!"
+    },
+    {
+      "id": "hasan-199uddy",
+      "file": "hasan-199uddy.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! إزيك؟ أنا حسن. أنا مصري.",
+      "pt": "«Issalāmu ʿalēku! Izzayyak? Ana Ḥasan. Ana maṣri.» Olá! Tudo bem? Eu sou o Ḥasan. Sou egípcio."
+    },
+    {
+      "id": "hasan-174hkz",
+      "file": "hasan-174hkz.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت؟ إنت منين؟",
+      "pt": "«W inta? Inta minēn?» E você? De onde você é?"
+    },
+    {
+      "id": "hasan-bhzzx1",
+      "file": "hasan-bhzzx1.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مصري؟ لأ! إنت من البرازيل. قول: أنا برازيلي.",
+      "pt": "«Maṣri? Laʾ! Inta min il-barazīl. ʾŪl: ana barazīli.» Egípcio? Não! Você é do Brasil. Diga: sou brasileiro."
+    },
+    {
+      "id": "hasan-1rym0uk",
+      "file": "hasan-1rym0uk.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "البرازيل؟ جميل!",
+      "pt": "«Il-barazīl? Gamīl!» Do Brasil? Que legal! (ج soa g no Cairo)"
+    },
+    {
+      "id": "hasan-g15hlg",
+      "file": "hasan-g15hlg.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هو أبويا، عم سيد. هو في القهوة.",
+      "pt": "«Huwwa abūya, ʿAmm Sayyid. Huwwa fi-l-ʾahwa.» Ele é o meu pai, o ʿAmm Sayyid. Ele está na ahwa."
+    },
+    {
+      "id": "hasan-1u9em9q",
+      "file": "hasan-1u9em9q.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، هو مصري. وإنت برازيلي.",
+      "pt": "«Laʾ, huwwa maṣri. W inta barazīli.» Não, ele é egípcio. E você é brasileiro."
+    },
+    {
+      "id": "hasan-1f1oija",
+      "file": "hasan-1f1oija.mp3",
+      "voice": "hasan",
+      "scene": "A1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا بيك! يلا، شاي عند أبويا!",
+      "pt": "«Ahlan bīk! Yalla, šāy ʿand abūya!» Bem-vindo! Vamos, chá com o meu pai!"
+    },
+    {
+      "id": "sayyid-ajw9dt",
+      "file": "sayyid-ajw9dt.mp3",
+      "voice": "sayyid",
+      "scene": "A1 wie_bitte",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إيه؟ تاني، لو سمحت.",
+      "pt": "Hã? De novo, por favor."
+    },
+    {
+      "id": "sayyid-e2to0q",
+      "file": "sayyid-e2to0q.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! أهلا وسهلا يا باشا!",
+      "pt": "A paz esteja com vocês! Seja bem-vindo, chefe!"
+    },
+    {
+      "id": "sayyid-xg62j5",
+      "file": "sayyid-xg62j5.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إزيك؟ عامل إيه؟",
+      "pt": "Tudo bem? Como vai?"
+    },
+    {
+      "id": "sayyid-cfo0nz",
+      "file": "sayyid-cfo0nz.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور ده لـ صباح الخير. السلام عليكم… وعليكم السلام!",
+      "pt": "صباح النور responde a صباح الخير. “A paz sobre vocês” se responde com “e sobre vocês a paz”!"
+    },
+    {
+      "id": "sayyid-1whoqxg",
+      "file": "sayyid-1whoqxg.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تشرب شاي ولا قهوة؟",
+      "pt": "Você bebe chá ou café?"
+    },
+    {
+      "id": "sayyid-1d4hycv",
+      "file": "sayyid-1d4hycv.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، قهوة! قول: قهوة، لو سمحت.",
+      "pt": "Ah, café! Diga: café, por favor."
+    },
+    {
+      "id": "sayyid-1ya40ue",
+      "file": "sayyid-1ya40ue.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ابني حسن قال إنك برازيلي. جميل!",
+      "pt": "O meu filho Ḥasan disse que você é brasileiro. Que legal!"
+    },
+    {
+      "id": "sayyid-12zr1t8",
+      "file": "sayyid-12zr1t8.mp3",
+      "voice": "sayyid",
+      "scene": "A2 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! بالهنا.",
+      "pt": "Aqui está, meu querido! Bom proveito."
+    },
+    {
+      "id": "hasan-cfncao",
+      "file": "hasan-cfncao.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! إزيك؟ أنا حسن، أنا مصري من القاهرة.",
+      "pt": "Olá! Tudo bem? Eu sou o Ḥasan, sou egípcio, do Cairo."
+    },
+    {
+      "id": "hasan-ct3irz",
+      "file": "hasan-ct3irz.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت منين؟",
+      "pt": "E você, de onde é?"
+    },
+    {
+      "id": "hasan-17407dw",
+      "file": "hasan-17407dw.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مصري؟ لأ، أنا المصري! قول: أنا برازيلي.",
+      "pt": "Egípcio? Não, o egípcio sou eu! Diga: sou brasileiro."
+    },
+    {
+      "id": "hasan-5gpdwm",
+      "file": "hasan-5gpdwm.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "من البرازيل؟ جميل أوي!",
+      "pt": "Do Brasil? Que legal!"
+    },
+    {
+      "id": "hasan-18i9rqb",
+      "file": "hasan-18i9rqb.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هو أبويا، عم سيد، صاحب القهوة.",
+      "pt": "Ele é o meu pai, o ʿAmm Sayyid, o dono da ahwa."
+    },
+    {
+      "id": "hasan-1xfrw0",
+      "file": "hasan-1xfrw0.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ، هو مصري، وأمي مصرية. إنت اللي برازيلي!",
+      "pt": "Não, ele é egípcio, e a minha mãe é egípcia. Brasileiro é você!"
+    },
+    {
+      "id": "hasan-dqumzj",
+      "file": "hasan-dqumzj.mp3",
+      "voice": "hasan",
+      "scene": "A2 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا بيك في مصر! يلا، اشرب شاي عند أبويا.",
+      "pt": "Bem-vindo ao Egito! Vamos, tome um chá com o meu pai."
+    },
+    {
+      "id": "sayyid-90ub8s",
+      "file": "sayyid-90ub8s.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم يا باشا! أهلا وسهلا في القهوة!",
+      "pt": "A paz esteja com vocês, chefe! Seja bem-vindo à ahwa!"
+    },
+    {
+      "id": "sayyid-iz9gl2",
+      "file": "sayyid-iz9gl2.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إزيك يا باشا؟ عامل إيه النهارده؟",
+      "pt": "Tudo bem, chefe? Como vai hoje?"
+    },
+    {
+      "id": "sayyid-1u9y0rd",
+      "file": "sayyid-1u9y0rd.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور بنقولها لـ صباح الخير. هنا: السلام عليكم… وعليكم السلام!",
+      "pt": "صباح النور a gente diz para صباح الخير. Aqui: “a paz sobre vocês”… “e sobre vocês a paz”!"
+    },
+    {
+      "id": "sayyid-cz98tc",
+      "file": "sayyid-cz98tc.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تشرب إيه؟ شاي ولا قهوة؟ القهوة عندي حلوة.",
+      "pt": "O que você bebe? Chá ou café? O meu café é bom."
+    },
+    {
+      "id": "sayyid-1rqxdop",
+      "file": "sayyid-1rqxdop.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_talab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آه، عايز قهوة! هنا بنقول: قهوة، لو سمحت.",
+      "pt": "Ah, você quer café! Aqui a gente diz: café, por favor."
+    },
+    {
+      "id": "sayyid-dei7at",
+      "file": "sayyid-dei7at.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ابني حسن قالي إنك من البرازيل. جميل أوي!",
+      "pt": "O meu filho Ḥasan me contou que você é do Brasil. Que legal!"
+    },
+    {
+      "id": "sayyid-17iw3x2",
+      "file": "sayyid-17iw3x2.mp3",
+      "voice": "sayyid",
+      "scene": "B1 sayyid_ahwa_shai",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي، بالهنا والشفا.",
+      "pt": "Aqui está, meu querido. Bom proveito e saúde."
+    },
+    {
+      "id": "hasan-1izdrpj",
+      "file": "hasan-1izdrpj.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السلام عليكم! إزيك؟ أنا حسن، مصري، من هنا من القاهرة.",
+      "pt": "Olá! Tudo bem? Eu sou o Ḥasan, egípcio, daqui mesmo do Cairo."
+    },
+    {
+      "id": "hasan-rphiq2",
+      "file": "hasan-rphiq2.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت بقى، منين؟",
+      "pt": "E você, então, de onde é?"
+    },
+    {
+      "id": "hasan-p33xjj",
+      "file": "hasan-p33xjj.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مصري؟ ههه، المصري هو أنا. إنت تقول: أنا برازيلي.",
+      "pt": "Egípcio? Haha, o egípcio sou eu. Você diz: sou brasileiro."
+    },
+    {
+      "id": "hasan-ixcqox",
+      "file": "hasan-ixcqox.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "من البرازيل؟ جميل أوي، بلد الكورة!",
+      "pt": "Do Brasil? Que legal, o país do futebol!"
+    },
+    {
+      "id": "hasan-7ec9ix",
+      "file": "hasan-7ec9ix.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اللي هناك ده أبويا، عم سيد، صاحب القهوة من زمان.",
+      "pt": "Aquele ali é o meu pai, o ʿAmm Sayyid, dono da ahwa há muito tempo."
+    },
+    {
+      "id": "hasan-1gtcw2f",
+      "file": "hasan-1gtcw2f.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا عم، هو مصري وأمي مصرية. البرازيلي هنا إنت!",
+      "pt": "Não, cara, ele é egípcio e a minha mãe é egípcia. O brasileiro aqui é você!"
+    },
+    {
+      "id": "hasan-1q4svoh",
+      "file": "hasan-1q4svoh.mp3",
+      "voice": "hasan",
+      "scene": "B1 hasan_minen_abuya",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا بيك في مصر! يلا، أبويا عامل شاي حلو في القهوة.",
+      "pt": "Bem-vindo ao Egito! Vamos, meu pai faz um chá gostoso na ahwa."
     },
     {
       "id": "xiaoyun-1qkwjvh",
