@@ -207,5 +207,11 @@ export const xianMapa: MapData = {
   // ruas nomeadas (core/ruas.ts), lote 1 (#439): a 北院门 sai da entrada sul (junto ao 西安站), passa diante do
   // 老马泡馍馆 (porta na calçada leste, x 3,4) e da boca da 化觉巷 e para 2 m antes da face sul da 鼓楼 (z −23).
   // Faixa x ∈ [−2, 2]: fachadas em x = ±4,5 (calçadas de 2,5 m), banco (−3,6, 22) a 0,825 m, árvores a 1 m.
-  ruas: [{ nome: '北院门 · Beiyuanmen', de: { x: 0, z: 29 }, ate: { x: 0, z: -21 }, largura: 4 }],
+  // Lote 2 (#456): a viela 化觉巷 sai da calçada oeste da 北院门 (boca em z −8, entre as paredes z −10 e −6) e
+  // corre para oeste até 1 m antes do portal leste da Mesquita 省心楼 (x −18). Faixa x ∈ [−17, −3], z ∈ [−9,2; −6,8]:
+  // 0,8 m das paredes, 1 m da borda oeste da Beiyuanmen (x −2, sem sobreposição); a Yáng Āyí (−13, −7,4) fica na borda sul.
+  ruas: [
+    { nome: '北院门 · Beiyuanmen', de: { x: 0, z: 29 }, ate: { x: 0, z: -21 }, largura: 4 },
+    { nome: '化觉巷 · Huajuexiang', de: { x: -3, z: -8 }, ate: { x: -17, z: -8 }, largura: 2.4 },
+  ],
 }
