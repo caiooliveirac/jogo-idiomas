@@ -60,10 +60,18 @@ export function normalizarZh(texto: string): string {
   return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[1-5]/g, '').replace(sinais, '').replace(/ü|v/g, 'u')
 }
 
+/**
+ * Grafia árabe comparável, preservando os limites das palavras: sem harakat, alif sobrescrito e taṭwīl;
+ * alif com hamza/madda/waṣla = ا; ؤ = و; ئ e ى = ي; ة = ه (como se digita no Egito).
+ */
+export function grafiaAr(texto: string): string {
+  return texto.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/gu, '').replace(/[\u0622\u0623\u0625\u0671]/gu, '\u0627')
+    .replace(/\u0624/gu, '\u0648').replace(/[\u0626\u0649]/gu, '\u064A').replace(/\u0629/gu, '\u0647').toLowerCase()
+}
+
 /** Árabe sem harakat e tatweel; "franco" minúsculo sem espaços. */
 export function normalizarAr(texto: string): string {
-  return texto.normalize('NFC').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
-    .toLowerCase().replace(/[\s،؟.!?,'-]/g, '')
+  return grafiaAr(texto).replace(/[\s،؟.!?,'-]/g, '')
 }
 
 /** Idiomas escritos em alfabeto latino, com espaço entre as palavras: comparam por palavra inteira. */

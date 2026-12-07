@@ -16,6 +16,7 @@ import { ECOS_PONTS, ENTRADA_THEO_PONTS, FIO_PONTS, PONTS, SPOT_PONTS } from './
 import { ECOS_GRAVURE, FIO_GRAVURE, GRAVURE, SPOT_GRAVURE, VOLTAM_GRAVURE } from './strasbourg-gravure.ts'
 import { ECOS_FENETRES, ENTRADA_THEO_FENETRES, FENETRES, FIO_FENETRES, SPOT_FENETRES, VOLTAM_FENETRES } from './strasbourg-fenetres.ts'
 import { ECOS_HORLOGE, ENTRADA_THEO_HORLOGE, FIO_HORLOGE, HORLOGE, SPOT_HORLOGE, VOLTAM_HORLOGE } from './strasbourg-horloge.ts'
+import { CURRICULO_MATHIS, ECOS_MATHIS, WINSTUB } from './strasbourg-winstub.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -778,6 +779,17 @@ const comFiosCaderno = (n: Level, d: Dialog): Dialog => ({
   henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_FENETRES[n].henri, ECOS_HORLOGE[n].henri] },
 })
 
+/**
+ * Mathis, garçom da winstub (issue #453): a cena dele e quem lembra dele, no fim dos nós antigos (Madame Roux no
+ * balcão; Henri no recado e no ofício). Não edita nenhuma linha antiga.
+ */
+const comMathis = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...WINSTUB[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_MATHIS[n].roux] },
+  henri_c2: { ...d.henri_c2, lines: [...d.henri_c2.lines, ECOS_MATHIS[n].henri] },
+  henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_MATHIS[n].henri] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -787,7 +799,7 @@ export const strasbourg: CityContent = {
   challenges: [DESAFIO_ROUX, DESAFIO_THEO_BIS],
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
   npcs: [{
-    id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true,
+    id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
     // A dedicatória do bis do Théo (strasbourg-dedicace.ts) passa na frente do croissant: comprar encerra o dia
     // ("fim") e a visita nova só guarda as flags `theo:*` (resetCityVisit), por isso o fio usa `theo:roux:*`.
     capitulos: [
@@ -826,23 +838,26 @@ export const strasbourg: CityContent = {
     { node: 'henri_gutenberg', if: ['henri:caisse', '!periodo:noite'], done: 'henri:gutenberg', outroDia: true },
     { node: 'henri_cadeau', if: ['henri:gutenberg', '!periodo:noite'], done: 'henri:cadeau', outroDia: true },
     { node: 'henri_colis', if: ['henri:cadeau', '!periodo:noite'], done: 'henri:colis', outroDia: true },
-    { node: 'henri_dia', if: ['henri:apprenti', '!periodo:noite'], done: 'henri:dia', diario: true }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
+    { node: 'henri_dia', if: ['henri:apprenti', '!periodo:noite'], done: 'henri:dia', diario: true }], at: { x: -17, z: 11.5 }, color: '#5a4a6a', modelo: 'base_old' },
   // strasbourg-joris.ts: o telhado de perto no mesmo sábado, o aprendiz do Henri e a estrada para Colmar noutro sábado.
   { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], capitulos: [
     { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },
     { node: 'joris_apprenti', if: ['joris:bois', 'henri:apprenti'], done: 'joris:apprenti' },
     { node: 'joris_route', if: ['joris:bois', 'pista:colmar'], done: 'joris:depart', outroDia: true },
   ], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
+  // Morador de bairro (strasbourg-winstub.ts, #453): Mathis, garçom da winstub na Rue du Vieux-Marché-aux-Poissons.
+  // `opcional`: conversa quando o jogador chega perto, mas não rouba a seta nem a dica do enredo (Roux → Estojo → Gare).
+  { id: 'mathis', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS },
   // strasbourg-praca.ts: moradores sempre presentes (sem `pista:strassburg`), para quem entra direto em Strasbourg.
   // O 1º encontro abre a qualquer hora; capítulos e ritual só de dia, como Roux e Henri (a seta não fica presa neles à noite).
-  { id: 'lucie', who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', opcional: true, at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, capitulos: [
+  { id: 'lucie', who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', opcional: true, at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, modelo: 'player_f', capitulos: [
     { node: 'lucie_repas', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:repas', outroDia: true },
     { node: 'lucie_famille', if: ['lucie:repas', '!periodo:noite'], done: 'lucie:famille', outroDia: true },
     { node: 'lucie_roux', if: ['lucie:famille', '!periodo:noite'], done: 'lucie:roux', outroDia: true },
     { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie', '!periodo:noite'], done: 'lucie:merci' },
     { node: 'lucie_dia', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:dia', diario: true },
   ] },
-  { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', opcional: true, at: { x: -5, z: -18 }, color: '#4b5d3a', capitulos: [
+  { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', opcional: true, at: { x: -5, z: -18 }, color: '#4b5d3a', modelo: 'base_m', capitulos: [
     { node: 'bastien_quartiers', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:quartiers', outroDia: true },
     { node: 'bastien_ecole', if: ['bastien:quartiers', '!periodo:noite'], done: 'bastien:ecole', outroDia: true },
     { node: 'bastien_frontiere', if: ['bastien:ecole', '!periodo:noite'], done: 'bastien:frontiere', outroDia: true },
@@ -889,8 +904,8 @@ export const strasbourg: CityContent = {
     SPOT_FENETRES,
     SPOT_HORLOGE,
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista' },
-  memoria: ['horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista', mathis: 'Mathis' },
+  memoria: ['horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'mathis:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -908,7 +923,7 @@ export const strasbourg: CityContent = {
     FIO_FENETRES,
     FIO_HORLOGE,
   ],
-  dialog: { A1: comOpcoesExtras(comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, ...FENETRES.A1, ...HORLOGE.A1 })), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, ...FENETRES.A2, ...HORLOGE.A2 })), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, ...FENETRES.B1, ...HORLOGE.B1 })), 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comMathis('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, ...FENETRES.A1, ...HORLOGE.A1 }))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMathis('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, ...FENETRES.A2, ...HORLOGE.A2 }))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMathis('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, ...FENETRES.B1, ...HORLOGE.B1 }))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },

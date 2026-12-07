@@ -25,6 +25,7 @@ export const rpg: RpgCatalog = {
     { id: 'schiffle', name: 'Opas Schiffle', pt: 'o barquinho do avô da Lena', kind: 'lembranca' },
     { id: 'lenda-baechle', name: 'Die Bächle-Legende', pt: 'a lenda do Bächle', kind: 'lembranca' },
     { id: 'croissant', name: 'Croissant', pt: 'croissant', kind: 'comida' },
+    { id: 'shai', name: 'شاي', pt: 'chá da ahwa do ʿAmm Sayyid', kind: 'comida' },
     { id: 'pain', name: 'Pain de campagne', pt: 'pão rústico da Boulangerie Roux', kind: 'comida' },
     { id: 'cafe-fr', name: 'Café crème', pt: 'café com leite da Boulangerie Roux', kind: 'comida' },
     { id: 'tarte-flambee', name: 'Tarte flambée', pt: 'tarte flambée da winstub da Lucie', kind: 'comida' },
