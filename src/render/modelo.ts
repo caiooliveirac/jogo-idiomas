@@ -159,6 +159,35 @@ export function carregar(nome: string, opcoes?: OpcoesCarregar): Promise<GLTF | 
   })
 }
 
+/** Tira do cache os modelos listados em `nomes`, descartando GPU/CPU e clipes retargetados associados. */
+export function evictarModelos(nomes: Iterable<string>): number {
+  const remover = new Set<string>()
+  for (const nome of nomes) remover.add(normalizarNome(nome))
+  if (remover.size === 0) return 0
+  let n = 0
+  for (const chave of remover) {
+    const entrada = cache.get(chave)
+    if (!entrada) continue
+    entrada.evictado = true
+    cache.delete(chave)
+    if (entrada.gltf) {
+      descartarGltf(entrada.gltf)
+      entrada.gltf = null
+    }
+    n++
+  }
+  for (const chave of [...clipesProntos.keys()]) {
+    const partes = chave.split('|')
+    const nomeModelo = normalizarNome(partes[0] ?? '')
+    const fonteModelo = normalizarNome(partes[2] ?? '')
+    if (remover.has(nomeModelo) || remover.has(fonteModelo)) {
+      clipesProntos.delete(chave)
+    }
+  }
+  return n
+}
+
+
 /** Textura pintada: nada de metal; anisotropia para o tecido não borrar em ângulo. */
 export function ajustarMateriais(o: THREE.Object3D) {
   o.traverse(x => {

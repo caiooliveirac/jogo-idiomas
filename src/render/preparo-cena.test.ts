@@ -17,6 +17,7 @@ import {
   descartarModelosExceto,
   emCache,
   estatisticasCache,
+  evictarModelos,
   limparCacheModelos,
   usarPreparoGpu,
   usarRecorte,
@@ -25,10 +26,13 @@ import { limparCacheTexturas, montarAmbiente, texturaEmCache, urlChao } from './
 import { montarHorizonte } from './horizonte.ts'
 import { cenaMultidao } from './multidao.ts'
 import {
+  criarRenderer,
   createView,
+  MODELOS_COMPARTILHADOS,
   modelosCriticosDaCidade,
   type SceneLoadProgress,
 } from './scene.ts'
+import { novaAcao } from '../core/acao.ts'
 
 interface Deferred<T> {
   promise: Promise<T>
@@ -182,13 +186,14 @@ vi.mock('three/examples/jsm/postprocessing/UnrealBloomPass.js', () => ({
 vi.mock('n8ao', () => ({
   N8AOPass: class {
     configuration: Record<string, unknown> = {}
+    beautyRenderTarget = { dispose: vi.fn(), depthTexture: { dispose: vi.fn() } }
     writeTargetInternal = { dispose: vi.fn() }
     readTargetInternal = { dispose: vi.fn() }
     outputTargetInternal = { dispose: vi.fn() }
     accumulationRenderTarget = { dispose: vi.fn() }
     copyQuad = { dispose: vi.fn() }
     bluenoise = { dispose: vi.fn() }
-    constructor() { mocks.n8aos.push(this as unknown as Record<string, { dispose: ReturnType<typeof vi.fn> }>) }
+    constructor() { mocks.n8aos.push(this as unknown as Record<string, { dispose: ReturnType<typeof vi.fn>; depthTexture?: { dispose: ReturnType<typeof vi.fn> } }>) }
     setQualityMode() {}
   },
 }))
@@ -695,6 +700,8 @@ describe('descarte completo (CPU + GPU + cache), reuso de WebGLRenderer e evicç
 
     // Todos os passes, composer, PMREM, N8AO e ouvinte webglcontextlost foram liberados.
     expect(composer.dispose).toHaveBeenCalledTimes(1)
+    expect(ao.beautyRenderTarget.dispose).toHaveBeenCalledTimes(1)
+    expect((ao.beautyRenderTarget as unknown as { depthTexture: { dispose: ReturnType<typeof vi.fn> } }).depthTexture.dispose).toHaveBeenCalledTimes(1)
     expect(ao.writeTargetInternal.dispose).toHaveBeenCalledTimes(1)
     expect(ao.readTargetInternal.dispose).toHaveBeenCalledTimes(1)
     expect(ao.outputTargetInternal.dispose).toHaveBeenCalledTimes(1)
@@ -917,5 +924,63 @@ describe('descarte completo (CPU + GPU + cache), reuso de WebGLRenderer e evicç
     expect(estatisticasCache().total).toBe(1)
     limparCacheModelos()
     expect(estatisticasCache()).toMatchObject({ total: 0, prontos: 0, emVoo: 0, clipes: 0 })
+  })
+
+  it('integração com viagem em página: criarRenderer compartilhado, view.onProgress(), acaoHeroi compartilhada e evictarModelos(v.dispose())', async () => {
+    const recursos = new Map<string, { geo: THREE.BufferGeometry; mat: THREE.Material; tex: THREE.Texture }>()
+    mocks.gltfHandler = async url => {
+      const nome = nomeDoUrl(url)
+      const animado = !['muenster', 'casa1', 'bonde', 'fischbrunnen', 'hug_brezel', 'qalawun'].includes(nome)
+      const built = criarGltfSintetico(nome, { animado, clipe: 'Idle' })
+      vi.spyOn(built.geo, 'dispose')
+      vi.spyOn(built.mat, 'dispose')
+      vi.spyOn(built.tex, 'dispose')
+      recursos.set(nome, { geo: built.geo, mat: built.mat, tex: built.tex })
+      return built.gltf
+    }
+    mocks.texHandler = (_url, onLoad) => { const t = new THREE.Texture(); onLoad?.(t); return t }
+
+    const a = cidadeTesteA()
+    const b = cidadeTesteB()
+    const { canvas } = criarCanvasFake()
+    const rendererCompartilhado = criarRenderer(canvas)
+    const acaoCompartilhada = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
+
+    // 1ª cidade com renderer compartilhado e inscrição tardia em view.onProgress()
+    const viewA = createView(canvas, a.map, a.city, [], { renderer: rendererCompartilhado, acaoHeroi: acaoCompartilhada })
+    expect(viewA.acaoHeroi).toBe(acaoCompartilhada)
+    const vistos: SceneLoadProgress[] = []
+    const desligar = viewA.onProgress(p => vistos.push({ ...p }))
+    // Recebe imediatamente o último progresso já emitido (`mapa` concluído).
+    expect(vistos.length).toBeGreaterThanOrEqual(1)
+    await viewA.ready
+    expect(vistos.at(-1)).toMatchObject({ ratio: 1, stage: 'pronto' })
+    desligar()
+
+    // `prepararPrimeiroQuadro` devolve Promise<void> compatível com `viagem.ts` e renderiza imediatamente.
+    const gA = newGame(a.city, a.map, 'A1', { now: 1000 })
+    await expect(viewA.prepararPrimeiroQuadro(gA)).resolves.toBeUndefined()
+
+    // Fluxo real do `main.ts`: `evictarModelos(v.dispose())` é idempotente, preserva o renderer e mantém o herói quente.
+    const evictados = viewA.dispose()
+    expect(evictados).toEqual(expect.arrayContaining(['muenster', 'casa1', 'frau_hug']))
+    expect(evictarModelos(evictados)).toBe(0)
+    expect(rendererCompartilhado.dispose).not.toHaveBeenCalled()
+    expect(emCache('muenster')).toBe(false)
+    for (const m of MODELOS_COMPARTILHADOS) {
+      if (recursos.has(m)) expect(emCache(m), `${m} deve ficar quente`).toBe(true)
+    }
+
+    // 2ª cidade no mesmo renderer + evicção direta por `evictarModelos([nome])`.
+    const viewB = createView(canvas, b.map, b.city, [], { renderer: rendererCompartilhado, acaoHeroi: acaoCompartilhada })
+    await viewB.ready
+    expect(emCache('qalawun')).toBe(true)
+    expect(evictarModelos(['qalawun'])).toBe(1)
+    expect(emCache('qalawun')).toBe(false)
+    expect(recursos.get('qalawun')!.geo.dispose).toHaveBeenCalled()
+    expect(recursos.get('qalawun')!.tex.dispose).toHaveBeenCalled()
+    expect(viewB.dispose()).toEqual(expect.arrayContaining(['fig_trabalhador']))
+    expect(viewB.dispose()).toEqual([]) // segunda chamada é segura e devolve []
+    expect(rendererCompartilhado.dispose).not.toHaveBeenCalled()
   })
 })

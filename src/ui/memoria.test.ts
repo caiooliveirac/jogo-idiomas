@@ -118,10 +118,10 @@ describe('auditoria issue 31', () => {
     captureMemory(mem, g)
     const fr = structuredClone(mem.progresso.strasbourg)
     const profileFr = structuredClone(mem.profile.fr)
-    const balance = g.state.hero.money
-    expect(balance).toBeLessThan(1990)
+    // Viagem gratuita e instantânea (#597): nem exige saldo nem debita — volta com money = 0.
+    g.state.hero.money = 0
     expect(travel(g.state.hero, world, 'freiburg').ok).toBe(true)
-    expect(g.state.hero.money).toBe(balance)
+    expect(g.state.hero.money).toBe(0)
     captureMemory(mem, g)
     for (const level of ['A1', 'A2', 'B1'] as const) {
       mem = loadSavedMemory(serializeSavedMemory(mem))

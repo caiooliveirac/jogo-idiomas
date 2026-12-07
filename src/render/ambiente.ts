@@ -63,7 +63,7 @@ export function urlChao(chao?: string) {
 
 /** Campos internos descartáveis do N8AOPass (a biblioteca n8ao 2.x não expõe `.dispose()`). */
 const CAMPOS_N8AO = [
-  'writeTargetInternal', 'readTargetInternal', 'outputTargetInternal', 'accumulationRenderTarget',
+  'beautyRenderTarget', 'writeTargetInternal', 'readTargetInternal', 'outputTargetInternal', 'accumulationRenderTarget',
   'depthDownsampleTarget', 'transparencyRenderTargetDWFalse', 'transparencyRenderTargetDWTrue',
   'depthTexture', 'depthMipAtlas', 'copyQuad', 'accumulationQuad', 'depthDownsampleQuad',
   'depthCopyPass', 'effectShaderQuad', 'poissonBlurQuad', 'effectCompositerQuad', 'effectCompisterQuad',
@@ -76,7 +76,8 @@ function descartarPasse(passe: unknown): void {
   const obj = passe as Record<string, unknown>
   if (typeof obj.dispose === 'function') (obj.dispose as () => void)()
   for (const campo of CAMPOS_N8AO) {
-    const val = obj[campo] as { dispose?: () => void } | null | undefined
+    const val = obj[campo] as { dispose?: () => void; depthTexture?: { dispose?: () => void } | null } | null | undefined
+    if (val?.depthTexture && typeof val.depthTexture.dispose === 'function') val.depthTexture.dispose()
     if (val && typeof val.dispose === 'function') val.dispose()
   }
 }

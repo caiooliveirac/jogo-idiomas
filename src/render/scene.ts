@@ -107,6 +107,8 @@ export interface SceneMemoryMetrics {
 export interface CreateViewOptions {
   /** Reutiliza um WebGLRenderer único entre cidades (não descartado por `view.dispose()`). */
   renderer?: THREE.WebGLRenderer
+  /** Estado de ação do herói compartilhado entre cidades (ui/acoes-heroi.ts guarda a referência). */
+  acaoHeroi?: View['acaoHeroi']
   /** Emite progresso monotônico real (0..1) durante o pré-carregamento da cidade. */
   onProgress?: (p: SceneLoadProgress) => void
   /** Cancela o pré-carregamento em curso (rejeita `view.ready` com AbortError). */
@@ -115,6 +117,11 @@ export interface CreateViewOptions {
   aguardarCriticos?: boolean
   /** Modelos extras a manter no cache ao descartar esta cidade (ex.: assets já conhecidos do destino). */
   manterNoCacheAoDescartar?: Iterable<string>
+}
+
+/** Cria o WebGLRenderer compartilhado entre cidades (injetado em `createView(..., { renderer })`). */
+export function criarRenderer(canvas: HTMLCanvasElement): THREE.WebGLRenderer {
+  return new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
 }
 
 /** Modelos compartilhados entre todas as cidades (herói + pacotes de animação comuns). */
@@ -161,10 +168,12 @@ export interface View {
   carregamentosEstacoes?: Promise<boolean>[]
   /** Resolve somente após mapa caminhável, texturas, geometria, estações, personagens/animações e preparo GPU concluírem. */
   ready: Promise<SceneReadyInfo>
+  /** Inscreve um ouvinte de progresso real (recebe imediatamente o último estado). Devolve função para cancelar. */
+  onProgress(cb: (p: SceneLoadProgress) => void): () => void
   /** Sincroniza câmera, ambiente e poses iniciais e renderiza o 1º quadro jogável antes de revelar a cena. */
-  prepararPrimeiroQuadro(g: Game): void
+  prepararPrimeiroQuadro(g: Game): Promise<void>
   /** Descarta cena, ambiente, horizonte, multidão, interiores e modelos exclusivos da cidade (preserva renderer injetado). */
-  dispose(manterModelos?: ReadonlySet<string>, manterTexturas?: ReadonlySet<string>): void
+  dispose(manterModelos?: ReadonlySet<string>, manterTexturas?: ReadonlySet<string>): string[]
   /** Métricas instantâneas de GPU (`renderer.info.memory`) e cache de modelos GLB. */
   metricasMemoria(): SceneMemoryMetrics
   draw(g: Game, dt: number): void
@@ -639,10 +648,10 @@ export function createView(
   map: MapData,
   city: CityContent,
   orderProps: readonly OrderSceneProp[] = [],
-  opts?: CreateViewOptions,
+  opts: CreateViewOptions = {},
 ): View {
-  const rendererInjetado = Boolean(opts?.renderer)
-  const renderer = opts?.renderer ?? new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
+  const rendererInjetado = Boolean(opts.renderer)
+  const renderer = opts.renderer ?? criarRenderer(canvas)
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   const leve = perfilLeve()
   renderer.shadowMap.enabled = !leve // perfil leve (celular): sem mapa de sombra (gpu.ts)
@@ -1087,7 +1096,7 @@ export function createView(
   let animarHeroi: Animar | null = null
   let estiloAtual = -1
   const mente = comportamento('heroi', elenco.heroi.perfil)
-  const acaoHeroi: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
+  const acaoHeroi: View['acaoHeroi'] = opts.acaoHeroi ?? { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
   // Cidade que declara `map.multidao` usa a sua; senão o registro por cidade (Freiburg, Cairo)
@@ -1256,6 +1265,9 @@ export function createView(
   const warm = modelosQuentes && todasTexturasQuentes
   let loaded = 0
   let ultimoRatio = 0
+  const ouvintesProgresso = new Set<(p: SceneLoadProgress) => void>()
+  if (opts.onProgress) ouvintesProgresso.add(opts.onProgress)
+  let ultimoProgresso: SceneLoadProgress | null = null
   const estagioAtual = (): SceneLoadStage => {
     if (pendentes.mapa > 0) return 'mapa'
     if (pendentes.texturas > 0) return 'texturas'
@@ -1265,10 +1277,12 @@ export function createView(
     return 'pronto'
   }
   const emitirProgresso = () => {
-    if (falhou || disposed || !opts?.onProgress) return
+    if (falhou || disposed) return
     const ratio = total > 0 ? Math.min(1, Math.max(ultimoRatio, loaded / total)) : 1
     ultimoRatio = ratio
-    opts.onProgress({ loaded: Math.min(loaded, total), total, ratio, stage: estagioAtual(), warm })
+    const evento: SceneLoadProgress = { loaded: Math.min(loaded, total), total, ratio, stage: estagioAtual(), warm }
+    ultimoProgresso = evento
+    for (const cb of ouvintesProgresso) cb(evento)
   }
 
   // Etapa 'mapa': aquece walkBarriers / isBlocked antes de iniciar a espera dos assets.
@@ -1349,13 +1363,21 @@ export function createView(
     }
   })()
 
+  // Evita unhandledRejection quando a cena é descartada sem que o chamador aguarde `view.ready`.
+  ready.catch(() => {})
+
   const semMultidao = typeof location !== 'undefined' && new URLSearchParams(location.search).get('multidao') === '0'
   const view: View = {
     renderer,
     carregamentosEstacoes: estacoes.carregamentos,
     ready,
+    onProgress(cb) {
+      ouvintesProgresso.add(cb)
+      if (ultimoProgresso) cb(ultimoProgresso)
+      return () => { ouvintesProgresso.delete(cb) }
+    },
     prepararPrimeiroQuadro(g) {
-      if (disposed) return
+      if (disposed) return Promise.resolve()
       const s = g.state
       estadoAtual = s
       if (canvas.clientWidth > 0 && canvas.clientHeight > 0) view.resize()
@@ -1412,6 +1434,7 @@ export function createView(
       scene.updateMatrixWorld(true)
       if (entry) renderer.render(scene, entry.rig.camera)
       else amb.render()
+      return Promise.resolve()
     },
     metricasMemoria() {
       const mem = renderer.info?.memory
@@ -1424,8 +1447,9 @@ export function createView(
       }
     },
     dispose(manterModelos, manterTexturas) {
-      if (disposed) return
+      if (disposed) return []
       disposed = true
+      ouvintesProgresso.clear()
       if (signalExterno) signalExterno.removeEventListener('abort', aoAbortarExterno)
       if (!prontoResolvido && !internoCtrl.signal.aborted) {
         internoCtrl.abort(criarErroAborto(city.id, 'cena descartada'))
@@ -1489,11 +1513,12 @@ export function createView(
       estadoAtual = null
 
       // Evicta do cache global os modelos exclusivos da cidade anterior, mantendo apenas o conjunto compartilhado + destino.
+      let descartados: string[] = []
       if (typeof descartarModelosExcetoFn === 'function') {
         const manter = new Set<string>(MODELOS_COMPARTILHADOS)
-        if (opts?.manterNoCacheAoDescartar) for (const m of opts.manterNoCacheAoDescartar) manter.add(m)
+        if (opts.manterNoCacheAoDescartar) for (const m of opts.manterNoCacheAoDescartar) manter.add(m)
         if (manterModelos) for (const m of manterModelos) manter.add(m)
-        descartarModelosExcetoFn(manter)
+        descartados = descartarModelosExcetoFn(manter).descartados
       }
       if (typeof descartarTexturasExcetoFn === 'function') {
         const manterTex = new Set<string>(Array.isArray(texturasAguaConst) ? texturasAguaConst : [])
@@ -1503,6 +1528,7 @@ export function createView(
 
       ;(renderer as { renderLists?: { dispose?: () => void } }).renderLists?.dispose?.()
       if (!rendererInjetado) (renderer as { dispose?: () => void }).dispose?.()
+      return descartados
     },
     multidao: () => multidaoCidade?.animados ?? 0,
     moradores: () => npcs.map(n => ({ id: n.def.id, pos: { x: n.mesh.position.x, z: n.mesh.position.z } })),
