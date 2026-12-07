@@ -12,10 +12,10 @@ rendering chunks...
 computing gzip size...
 dist/index.html                           35.35 kB │ gzip:   7.99 kB
 dist/assets/main-CgNbdKc4.css             18.59 kB │ gzip:   5.03 kB
-dist/assets/calibracao-ui-q3XqAPYI.js      2.54 kB │ gzip:   1.44 kB
-dist/assets/index-BFAc_OPR.js              2.77 kB │ gzip:   1.35 kB
-dist/assets/main-BkJPtM4k.js           1,062.57 kB │ gzip: 315.86 kB
-dist/assets/input-CK826qzM.js          1,388.99 kB │ gzip: 453.00 kB
+dist/assets/calibracao-ui-C8MUWw_0.js      2.54 kB │ gzip:   1.44 kB
+dist/assets/index-B4mUf_nk.js              2.77 kB │ gzip:   1.34 kB
+dist/assets/main-Difr0joJ.js           1,063.31 kB │ gzip: 316.22 kB
+dist/assets/input-CFTke6cw.js          1,388.99 kB │ gzip: 453.00 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 900 kB after minification. Consider:
@@ -24,7 +24,7 @@ dist/assets/input-CK826qzM.js          1,388.99 kB │ gzip: 453.00 kB
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
 [39m
-[32m✓ built in 1.72s[39m
+[32m✓ built in 1.31s[39m
 [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
   - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
@@ -37,5 +37,5 @@ dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:   0.39 kB
 dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
 dist-server/conversa.mjs             1,468.50 kB │ gzip: 315.53 kB
 
-[32m✓ built in 351ms[39m
-build exit=0
+[32m✓ built in 271ms[39m
+BUILD=0

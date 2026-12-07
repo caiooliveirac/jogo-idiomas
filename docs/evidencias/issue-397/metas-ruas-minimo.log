@@ -3,4 +3,4 @@
 > node scripts/metas.mjs strasbourg --eixo ruas --minimo 1
 
 Strasbourg · Place de la Cathédrale · ruas nomeadas: 1 / 1 ✓ bateu, pare aqui
-exit=0
+EXIT=0
