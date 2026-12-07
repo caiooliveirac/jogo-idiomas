@@ -51,13 +51,15 @@ function cenas(n: Level): Dialog {
       }, 'zhonglou:aqiang'),
     ],
     choices: [
-      { // errada: falta o 了 (何姐怎么); ela reformula com a forma certa
-        de: por('何姐怎么？', '何姐怎么？手机坏了？', '我想说：何姐怎么？'),
-        pt: por('«Hé Jiě zěnme?» Hé Jiě como?', 'Hé Jiě como? O celular quebrou?', 'Quero dizer: Hé Jiě como?'), ok: false,
+      { // errada: o sujeito trocado (你怎么了 para a Fāng Lì, que está bem); ela reformula com a forma certa.
+        // (#543) A errada antiga (何姐怎么？) só diferia da certa pelo 了, partícula que o casamento aproximado
+        // descarta: "何姐怎么了？手机坏了吗？", digitado certo no A2, caía na errada.
+        de: por('你怎么了？', '方丽，你怎么了？', '方丽，你怎么了？你不舒服吗？'),
+        pt: por('«Nǐ zěnme le?» O que houve com você?', 'Fāng Lì, o que houve com você?', 'Fāng Lì, o que houve com você? Não está se sentindo bem?'), ok: false,
         reply: [diz('fangli', {
-          A1: ['怎么？我们说：怎么了。', '«Zěnme? Wǒmen shuō: zěnme le.» "Como"? A gente diz: o que houve.'],
-          A2: ['怎么？少了一个了。你说：何姐怎么了？', '"Como"? Falta o 了. Diga: o que houve com a Hé Jiě?'],
-          B1: ['怎么？少了了。我们说：怎么了。你说：何姐怎么了？', '"Como"? Falta o 了. A gente diz: o que houve. Diga: o que houve com a Hé Jiě?'],
+          A1: ['我？我很好！是何姐。', '«Wǒ? Wǒ hěn hǎo! Shì Hé Jiě.» Eu? Eu estou bem! É a Hé Jiě.'],
+          A2: ['我？我很好。是何姐的手机坏了。', 'Eu? Eu estou bem. O celular da Hé Jiě é que quebrou.'],
+          B1: ['我没事！不是我，是何姐。她的手机坏了。', 'Eu estou bem! Não sou eu, é a Hé Jiě. O celular dela quebrou.'],
         }),
         diz('fangli', {
           A1: ['你说：何姐怎么了？', '«Nǐ shuō: Hé Jiě zěnme le?» Diga: o que houve com a Hé Jiě?'],
@@ -80,7 +82,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('fangli', {
           A1: ['对！手机坏了。', '«Duì! Shǒujī huài le.» Isso! O celular quebrou.'],
           A2: ['对！手机坏了，不能扫码。', 'Isso! O celular quebrou; não dá para escanear o QR.'],
-          B1: ['对！手机坏了，不能扫码。何姐喜欢钱，可是现在大家都扫码。', 'Isso! O celular quebrou; não dá para escanear o QR. A Hé Jiě prefere dinheiro, mas hoje todo mundo paga por QR.'],
+          B1: ['对！手机坏了，不能扫码。何姐不喜欢扫码，可是现在大家都扫码。', 'Isso! O celular quebrou; não dá para escanear o QR. A Hé Jiě não gosta de pagar por QR, mas hoje todo mundo paga assim.'],
         })],
       },
       { // certa: o que houve na boca do herói (怎么了); grava a flag que abre o fio
@@ -116,9 +118,9 @@ function cenas(n: Level): Dialog {
         B1: ['我的手机坏了，不能扫码。方丽能修，可是她在北广济街。', 'Meu celular quebrou; não dá para escanear o QR. A Fāng Lì conserta, mas ela fica na 北广济街.'],
       }),
       diz('hejie', {
-        A1: ['我喜欢钱。', '«Wǒ xǐhuan qián.» Eu prefiro dinheiro.'],
-        A2: ['我喜欢钱，可是大家都扫码。', 'Eu prefiro dinheiro, mas todo mundo paga por QR.'],
-        B1: ['我喜欢钱，可是现在大家都扫码。我也要扫码。', 'Eu prefiro dinheiro, mas hoje todo mundo paga por QR. Eu também quero pagar por QR.'],
+        A1: ['我不喜欢扫码。', '«Wǒ bù xǐhuan sǎo mǎ.» Eu não gosto de pagar por QR.'],
+        A2: ['我不喜欢扫码，可是大家都扫码。', 'Eu não gosto de pagar por QR, mas todo mundo paga assim.'],
+        B1: ['以前大家给钱，现在大家都扫码。我也要扫码。', 'Antes todo mundo pagava em dinheiro; hoje todo mundo paga por QR. Eu também preciso aceitar QR.'],
       }),
       diz('hejie', {
         A1: ['清真寺在旁边。', '«Qīngzhēnsì zài pángbiān.» A mesquita fica ao lado.'],
@@ -178,7 +180,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('hejie', {
           A1: ['现在不能。手机坏了。', '«Xiànzài bù néng. Shǒujī huài le.» Agora não dá. O celular quebrou.'],
           A2: ['现在不能，手机坏了。给钱吧。', 'Agora não dá; o celular quebrou. Dê dinheiro.'],
-          B1: ['现在不能，手机坏了。给钱吧，我喜欢钱。', 'Agora não dá; o celular quebrou. Dê dinheiro: eu prefiro dinheiro.'],
+          B1: ['现在不能，手机坏了。给钱吧，我还是喜欢给钱的客人。', 'Agora não dá; o celular quebrou. Pague em dinheiro: continuo gostando de cliente que paga em dinheiro.'],
         })],
       },
       { // certa: o ofício da Hé Jiě na boca do herói; grava a flag e manda à Sū Jìng
@@ -224,7 +226,7 @@ function cenas(n: Level): Dialog {
         B1: ['何姐的药店在大皮院，清真寺在旁边。我每天都去那儿。', 'A farmácia da Hé Jiě fica no Dapiyuan, ao lado da mesquita. Vou lá todo dia.'],
       }),
       diz('sujing', {
-        A1: ['我送快递去。', '«Wǒ sòng kuàidì qù.» Eu levo a encomenda.'],
+        A1: ['我去送快递。', '«Wǒ qù sòng kuàidì.» Vou entregar a encomenda.'],
         A2: ['麻烦你等一下，我现在送去大皮院。', 'Só um instante, por favor; agora eu levo ao Dapiyuan.'],
         B1: ['麻烦你等一下，我现在就把快递送去大皮院。', 'Só um instante, por favor; agora mesmo eu levo a encomenda ao Dapiyuan.'],
       }),
@@ -304,7 +306,7 @@ export const FIO_BANGMANG: Fio = {
   id: 'bangmang', titulo: 'O QR da farmácia', abre: 'fangli:shouji',
   etapas: [
     { feito: 'bangmang:fangli', objetivo: 'Pergunte à Fāng Lì o que houve com o celular da Hé Jiě', onde: 'banca de conserto da Fāng Lì, na 北广济街' },
-    { feito: 'bangmang:hejie', objetivo: 'Pergunte à Hé Jiě qual é o trabalho dela e ajude com o QR da farmácia', onde: 'farmácia (药店) da Hé Jiě, no 大皮院, calçada oeste' },
+    { feito: 'bangmang:hejie', objetivo: 'Pergunte à Hé Jiě qual é o trabalho dela e descubra quem traz o celular novo', onde: 'farmácia (药店) da Hé Jiě, no 大皮院, calçada oeste' },
     { feito: 'bangmang:sujing', objetivo: 'Peça à Sū Jìng que entregue a encomenda com o celular novo da Hé Jiě', onde: 'Sū Jìng, na 莲湖路, atrás do largo norte da Torre do Tambor' },
   ],
 }
