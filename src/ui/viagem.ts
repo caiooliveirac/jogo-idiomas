@@ -1,7 +1,9 @@
 // Troca de cidade em página (#595): uma cena viva por vez, revelação só depois de pronta + 1º quadro,
 // falha recuperável (tentar de novo / voltar). Sem DOM e sem three: main.ts liga a View e a tela.
 
-export interface ProgressoCena { carregados: number; total: number; fracao: number; etapa: 'modelos' | 'primeiro-quadro' | 'pronto' }
+export type EtapaProgressoCena = 'mapa' | 'texturas' | 'geometria' | 'personagens' | 'gpu' | 'modelos' | 'primeiro-quadro' | 'pronto'
+
+export interface ProgressoCena { carregados: number; total: number; fracao: number; etapa: EtapaProgressoCena }
 
 /** O que main.ts monta para uma cidade (View + jogo). */
 export interface CenaMontada {

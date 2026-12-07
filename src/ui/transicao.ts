@@ -30,6 +30,11 @@ export interface EstadoTransicao {
 }
 
 const ETAPAS: Record<ProgressoCena['etapa'], string> = {
+  mapa: 'Preparando o mapa',
+  texturas: 'Carregando texturas',
+  geometria: 'Carregando a cidade',
+  personagens: 'Chamando os moradores',
+  gpu: 'Arrumando a cena',
   modelos: 'Carregando a cidade',
   'primeiro-quadro': 'Arrumando a cena',
   pronto: 'Chegando',

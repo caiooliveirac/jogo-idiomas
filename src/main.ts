@@ -28,7 +28,7 @@ import {
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
-import { createView, type View } from './render/scene.ts'
+import { criarRenderer, createView, type View } from './render/scene.ts'
 import { evictarModelos } from './render/modelo.ts'
 import { novaAcao } from './core/acao.ts'
 import { createViagem, type CenaMontada } from './ui/viagem.ts'
@@ -869,8 +869,8 @@ function fecharTudo() {
 function montarCidade(id: string): CenaCidade {
   const { content, map } = world.cities[id]
   const props = cityOrderProps(ORDERS, content, map)
-  const v = createView(canvas, map, content, props, { renderer: rendererUnico ?? undefined, acaoHeroi: acaoHeroiCompartilhada })
-  rendererUnico = v.renderer
+  rendererUnico ??= criarRenderer(canvas)
+  const v = createView(canvas, map, content, props, { renderer: rendererUnico, acaoHeroi: acaoHeroiCompartilhada })
   activeView = v
   cityId = id
   city = content
@@ -878,8 +878,15 @@ function montarCidade(id: string): CenaCidade {
   currentOrderProps = props
   return {
     view: v,
-    pronta: v.ready,
-    onProgress: cb => { v.onProgress(cb) },
+    pronta: v.ready.then(() => undefined),
+    onProgress: cb => {
+      v.onProgress(p => cb({
+        carregados: p.loaded,
+        total: p.total,
+        fracao: p.ratio,
+        etapa: p.stage,
+      }))
+    },
     prepararPrimeiroQuadro: () => v.prepararPrimeiroQuadro(ref.current ?? idle),
     descartar: () => {
       cenaViva = false
