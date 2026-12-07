@@ -46,11 +46,12 @@ const abrirMathis = (g: Game) => {
 }
 
 describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
-  it('metas: exatamente 4 (roux, henri, joris, mathis), sem boneco simples na cidade', () => {
+  it('metas: os 4 primeiros (roux, henri, joris, mathis) intactos, sem boneco simples na cidade', () => {
     const r = medir(strasbourgMapa, strasbourg)
-    expect(r.npcs).toBe(4)
-    expect(r.nomes.npcs).toEqual(IDS)
-    expect(strasbourg.npcs.map(n => n.id)).toEqual(IDS)
+    // #505: a cidade passa a 7 moradores; aqui só os 4 primeiros são cobrados (o lote novo tem teste próprio).
+    expect(r.npcs).toBeGreaterThanOrEqual(4)
+    expect((r.nomes.npcs ?? []).slice(0, 4)).toEqual(IDS)
+    expect(strasbourg.npcs.map(n => n.id).slice(0, 4)).toEqual(IDS)
     expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
   })
 
@@ -68,9 +69,10 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(strasbourg.memoria).toContain('mathis:')
   })
 
-  it('4 corpos distintos, cada um no elenco sob a mesma chave, adulto e com .glb no acervo; ocioso sem lugar e ≥ 3 gestos', () => {
+  it('corpos distintos, cada um no elenco sob a mesma chave, adulto e com .glb no acervo; ocioso sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
-    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBe(4)
+    // #505: ≥ 4 corpos distintos (os 4 primeiros + os 3 novos, todos distintos entre si).
+    expect(new Set(strasbourg.npcs.map(n => n.modelo)).size).toBeGreaterThanOrEqual(4)
     for (const n of strasbourg.npcs) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
