@@ -19,5 +19,5 @@ for (const p of pedidos) {
   try { execFileSync(join(homedir(), 'bin/conceito.sh'), [saida, join(vault, p.prompt), ...refs], { stdio: 'inherit', timeout: 15 * 60e3 }) }
   catch (e) { console.error('falhou', p.saida, e.message); continue }
   git('add', dirname(p.saida)); git('commit', '-qm', `conceito ${cidade}/${p.peca}/${p.tipo}`)
-  try { git('pull', '-q', '--rebase'); git('push', '-q') } catch (e) { console.error('push falhou', e.message) }
+  try { git('pull', '-q', '--rebase', '--autostash'); git('push', '-q') } catch (e) { console.error('push falhou', e.message) }
 }
