@@ -772,9 +772,9 @@ describe("Xi'an: loja de paomo do Lǎo Mǎ (paomo-laoma)", () => {
     expect(def.portal.returnAt.x).toBeLessThan(loja.x - loja.w / 2)
     expect(isBlocked(xianCity.map, def.portal.returnAt)).toBe(false)
 
-    // tema próprio, sem GLB nem mosaico de Freiburg
+    // tema próprio, só peças pintadas próprias (paomo_*), sem GLB nem mosaico de Freiburg
     expect(def.portal.mosaic).toBeUndefined()
-    for (const f of def.fixtures) { expect(f.modelo, f.id).toBeUndefined(); expect(f.stock ?? 'nenhum', f.id).toBe('nenhum') }
+    for (const f of def.fixtures) { expect(f.modelo === undefined || f.modelo.startsWith('interior/paomo_'), f.id).toBe(true); expect(f.stock ?? 'nenhum', f.id).toBe('nenhum') }
     const kinds = new Set(def.fixtures.map(f => f.kind))
     for (const k of ['balcao', 'forno', 'quadro', 'mesa'] as const) expect(kinds).toContain(k)
     expect(def.fixtures.find(f => f.kind === 'quadro')!.solid).toBe(false)

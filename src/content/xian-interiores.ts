@@ -1,5 +1,5 @@
-// Interior da loja de paomo do Lǎo Mǎ (老马泡馍馆), na Beiyuanmen. Greybox de Xi'an: sem modelos GLB, sem
-// textura e sem nada de Freiburg. Tema: tijolo cinza, madeira escura laqueada, lanternas vermelhas, piso de pedra.
+// Interior da loja de paomo do Lǎo Mǎ (老马泡馍馆), na Beiyuanmen. Peças pintadas do motor visual (mesa, banco, caldeirão);
+// nada de Freiburg. Tema: tijolo cinza, madeira escura laqueada, lanternas vermelhas, piso de pedra.
 // O NPC interno usa o mesmo id do morador da rua (`laoma`): o motor abre o capítulo ativo aqui dentro.
 import type { InteriorDef } from '../core/interiores.ts'
 import { escala } from './escala.ts'
@@ -30,7 +30,7 @@ export const paomoLaomaInterior: InteriorDef = {
     { id: 'paomo-balcao', label: 'Balcão do Lǎo Mǎ', kind: 'balcao', x: 1.95, z: 1.6, w: 3.1, d: 0.7, bottom: 0, top: escala.mobiliario.balcao, solid: true, color: '#4a2a1e', stock: 'nenhum' },
     {
       id: 'paomo-caldeirao', label: 'Caldeirão de caldo de carneiro', kind: 'forno', x: -1.6, z: 2.75, w: 1.1, d: 1.0, bottom: 0, top: 1.05, solid: true,
-      color: '#3a3a3a', stock: 'nenhum', interactAt: { x: -1.6, z: 1.55 }, interactRadius: 1.4,
+      color: '#3a3a3a', stock: 'nenhum', modelo: 'interior/paomo_caldeirao', interactAt: { x: -1.6, z: 1.55 }, interactRadius: 1.4,
       interaction: {
         kind: 'inspect', id: 'paomo-caldeirao', actionLabel: 'Olhar o caldeirão',
         payload: {
@@ -60,7 +60,7 @@ export const paomoLaomaInterior: InteriorDef = {
     },
     {
       id: 'paomo-mesa', label: 'Mesa de partir o pão (掰馍)', kind: 'mesa', x: -1.8, z: -0.6, w: 1.6, d: 1.0, bottom: 0, top: 0.76, solid: true,
-      color: '#5b3a22', stock: 'nenhum', interactAt: { x: -0.4, z: -0.6 }, interactRadius: 1.4,
+      color: '#5b3a22', stock: 'nenhum', modelo: 'interior/paomo_mesa', interactAt: { x: -0.4, z: -0.6 }, interactRadius: 1.4,
       interaction: {
         kind: 'inspect', id: 'paomo-mesa', actionLabel: 'Olhar a mesa',
         payload: {
@@ -73,7 +73,7 @@ export const paomoLaomaInterior: InteriorDef = {
         },
       },
     },
-    { id: 'paomo-banco', label: 'Banco comprido', kind: 'decor', x: -1.8, z: -1.275, w: 1.6, d: 0.35, bottom: 0, top: 0.46, solid: true, color: '#4a2a1e' },
+    { id: 'paomo-banco', label: 'Banco comprido', kind: 'decor', x: -1.8, z: -1.275, w: 1.6, d: 0.35, bottom: 0, top: 0.46, solid: true, color: '#4a2a1e', modelo: 'interior/paomo_banco' },
   ],
   npcs: [
     {
