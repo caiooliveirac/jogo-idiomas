@@ -1,5 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
+import { segmentar, semEspaco } from './segmentar.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
@@ -17,7 +18,7 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
+  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, scoreEvidence, RACE_DONE_FLAGS,
   type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
@@ -293,10 +294,64 @@ function recordAssist(g: Game, assist: Assist, challengeId = activeChallenge(g)?
   if (challengeId) addAssist(g.state.challengeAssists[challengeId] ??= [], assist)
 }
 
-function recordEvidence(g: Game, ev: Evidence) {
-  g.state.evidence.push(ev)
-  g.state.profile = applyEvidenceByLang(g.state.profile, ev)
-  g.state.memoryRevision++
+export interface RecordEvidenceMeta {
+  /** Palavra-alvo (`vocab:de:tüte`), nó (`freiburg:hug_dia`) ou desafio (`ev.challengeId`). */
+  alvo?: string
+  /** Cena/nó associado para o controle de intervalo por cena (`historico`); omitido em vocabulário e desafios fora de diálogo. */
+  cena?: string
+  /** Frase produzida pelo jogador (`fala`/`escrita`); omitida para vocabulário ou desafios sem frase. */
+  frase?: string
+  /** Palavras-alvo do léxico presentes na produção (`vocabKey`), para a exceção de novidade de cena. */
+  palavras?: readonly string[]
+}
+
+function nomeIdioma(lang: string): string {
+  const l = lang.trim().toLowerCase()
+  return l === 'fr' ? 'francês' : l === 'de' ? 'alemão' : l === 'ja' ? 'japonês' : l === 'zh' ? 'mandarim' : l
+}
+
+/**
+ * Registra evidência pedagógica e atualiza perfil + elo com regra anti-repetição:
+ * - Se `scoreEvidence(ev).demonstrado > 0`, tenta somar ao elo (`somarAoElo`).
+ * - Se aceita: soma ao elo, aplica demonstração + exposição no `profile` e avisa quando cruza um marco de elo.
+ * - Se bloqueada (teto diário por par ou intervalo crescente): não soma ao elo e registra apenas exposição no `profile`.
+ */
+export function recordEvidence(g: Game, ev: Evidence, meta?: RecordEvidenceMeta): boolean {
+  const s = g.state
+  s.evidence.push(ev)
+  const sc = scoreEvidence(ev)
+  const lang = ev.lang.trim().toLowerCase()
+  let contouElo = false
+  if (sc.demonstrado > 0) {
+    const eloAntes = eloDe(pontosDoElo(s, lang))
+    const base = pontosDemonstrados(s.profile, lang)
+    const alvo = meta?.alvo ?? ev.challengeId
+    contouElo = somarAoElo(s.hero, {
+      lang,
+      alvo,
+      skill: ev.skill,
+      cena: meta?.cena,
+      frase: meta?.frase,
+      palavras: meta?.palavras,
+      delta: sc.demonstrado,
+      diaReal: diaDe(clock(s)),
+      base,
+    })
+    if (contouElo) {
+      s.profile = applyEvidenceByLang(s.profile, ev)
+      const eloAgora = eloDe(pontosDoElo(s, lang))
+      if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
+        const quem = lang === g.city.lang.trim().toLowerCase() ? g.city.provaElo : undefined
+        push(g, [{ kind: 'level', text: `Seu ${nomeIdioma(lang)} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])
+      }
+    } else {
+      s.profile = applyExposureByLang(s.profile, ev)
+    }
+  } else {
+    s.profile = applyEvidenceByLang(s.profile, ev)
+  }
+  s.memoryRevision++
+  return contouElo
 }
 
 function recordWordsFromLines(g: Game, lines: Line[], fonte: VocabSource, scene: string) {
@@ -330,7 +385,7 @@ function recordWordsFromText(g: Game, text: string, autonomous: boolean, ok: boo
         challengeId: ch?.id ?? `vocab:${e.key}`, lang: g.city.lang, skill: 'vocabulario',
         ok: true, firstTry: true, assists: ['nenhuma'], t: now, producaoPropria: true,
         detalhe: `Recuperou ${w.de} sem a palavra na fala ou nas opções.`,
-      })
+      }, { alvo: `vocab:${e.key}` })
     } else {
       e.said++
       if (ok) review(s.vocab, e.key, 'reconheceu-assistido', { now })
@@ -528,20 +583,23 @@ export function encerrarConversa(g: Game): boolean {
 export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
-  const eloAntes = eloDe(pontosDoElo(s, g.city.lang))
-  const perfilAntes = pontosDemonstrados(s.profile, g.city.lang)
-  const cena = s.node ?? '?'
   try { escolher(g, choice, ownWords, input) } finally {
-    somarAoElo(s.hero, g.city.lang, cena, pontosDemonstrados(s.profile, g.city.lang) - perfilAntes, diaDe(clock(s)), perfilAntes)
-    conferirElosEMedalhas(g, eloAntes)
+    conferirElosEMedalhas(g)
   }
 }
 
-/** Depois de cada escolha: elo que subiu (só por evidência) e medalhas que passaram a valer, de surpresa. */
-function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
+/** Palavras do léxico da cidade presentes no texto demonstrado (chaves `vocabKey`), para o elo saber se há novidade. */
+function palavrasAlvo(g: Game, texto: string): string[] {
+  const vistas = new Set<string>()
+  for (const w of g.city.lexicon) if (wordRe(w).test(texto)) vistas.add(vocabKey(g.city.lang, w.de))
+  return [...vistas]
+}
+
+/** Depois de cada escolha: confirma prova de elo concluída e medalhas que passaram a valer, de surpresa. */
+function conferirElosEMedalhas(g: Game) {
   const s = g.state
   const lang = g.city.lang
-  const idioma = lang === 'fr' ? 'francês' : lang === 'de' ? 'alemão' : lang
+  const idioma = nomeIdioma(lang)
   // Prova passou: confirma um tier por vez (troféu na coleção do herói).
   if (s.flags.includes('elo:prova-ok')) {
     s.flags = s.flags.filter(f => f !== 'elo:prova-ok')
@@ -550,12 +608,6 @@ function conferirElosEMedalhas(g: Game, eloAntes: ReturnType<typeof eloDe>) {
       s.hero.collection.push(trofeu(lang, prox))
       push(g, [{ kind: 'level', text: `Elo de ${idioma}: ${ELO_NOME[prox]}!` }])
     }
-  }
-  // A evidência passou do confirmado: avisa onde está a prova (uma vez por tier alcançado).
-  const eloAgora = eloDe(pontosDoElo(s, lang))
-  if (eloAgora !== eloAntes && ELOS.indexOf(eloAgora) > ELOS.indexOf(eloConfirmado(s.hero.collection, lang))) {
-    const quem = g.city.provaElo
-    push(g, [{ kind: 'level', text: `Seu ${idioma} chegou a ${ELO_NOME[eloAgora]}${quem ? `: prova com ${quem.npc}, ${quem.onde}` : ''}.` }])
   }
   for (const m of g.rpg.medalhas ?? []) {
     const item = `medalha-${m.id}`
@@ -601,11 +653,17 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   for (const f of choice.set ?? []) {
     if (!choice.setIfDemonstrated?.includes(f) || scoreEvidence(ev).demonstrado > 0) flag(s, f)
   }
+  const eloMeta: RecordEvidenceMeta = {
+    alvo: `${g.city.id}:${nodeId ?? '?'}`,
+    cena: nodeId ?? '?',
+    frase: ownWords,
+    palavras: ownWords ? palavrasAlvo(g, ownWords) : undefined,
+  }
   if (!choice.ok) {
     s.stats.mistakes++
     s.nodeMistakes++
     recordWordsFromText(g, ownWords ?? choice.de, false, false, ch)
-    recordEvidence(g, ev)
+    recordEvidence(g, ev, eloMeta)
     if (ch?.contexto.evento === 'barco_pego') recordAssist(g, 'escolha-guiada', ch.id)
     show(g, [...(choice.reply ?? [])])
     return
@@ -625,7 +683,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     s.stats.info++
     s.usedInfo.push(choice.de)
     recordWordsFromText(g, ownWords ?? choice.de, false, true, ch)
-    recordEvidence(g, ev)
+    recordEvidence(g, ev, eloMeta)
     // A resposta do NPC esclarece o turno; não reclassificar a próxima tentativa como autônoma.
     recordAssist(g, 'escolha-guiada', ch?.id)
     show(g, [...(choice.reply ?? [])])
@@ -637,7 +695,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   const nonEvidenceExit = choice.effect === 'ignorar' || (choice.effect === 'fechar' && !meaningfulClose) || Boolean(choice.set?.includes('rennen:nein'))
   if (!nonEvidenceExit) {
     recordWordsFromText(g, ownWords ?? choice.de, scoreEvidence(ev).demonstrado > 0, true, ch)
-    recordEvidence(g, ev)
+    recordEvidence(g, ev, eloMeta)
   }
   // Contadores históricos de atividade continuam separados de demonstrações.
   if (firstTry) for (const w of g.city.lexicon) {
@@ -711,7 +769,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? matchChoice(text, cs)
+  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text))) ?? matchChoice(text, cs, g.city.lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -736,14 +794,19 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
 const answerKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
 const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
 const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
-const toks = (t: string) => fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+// Partículas por idioma: hanzi como 了/的 também aparecem em japonês e não podem sumir da resposta de lá.
+const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
+const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
+const toks = (t: string, lang?: string) => semEspaco(t)
+  ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
+  : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
 
-export function matchChoice(text: string, choices: Choice[]): Choice | null {
-  const said = new Set(toks(text))
+export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
+  const said = new Set(toks(text, lang))
   if (!said.size) return null
   let best: Choice | null = null, score = 0
   for (const c of choices) {
-    const ct = toks(c.de)
+    const ct = toks(c.de, lang)
     if (!ct.length) continue
     const hit = ct.filter(w => said.has(w) || [...said].some(x => x.length > 3 && (x.startsWith(w.slice(0, 4)) || w.startsWith(x.slice(0, 4))))).length
     const sc = hit / Math.max(ct.length, Math.min(said.size, 4))
@@ -846,7 +909,7 @@ export function grab(g: Game) {
         assists: finalBoatAssists,
         t: clock(s),
         modalidade: ch.modalidade,
-      })
+      }, { alvo: ch.id })
     }
     logOnce(s, 'Pegou o barco errado; a reação da Lena ajudou a entender qual era.')
     return false
@@ -868,7 +931,7 @@ export function grab(g: Game) {
       detalhe: hasCue
         ? 'Identificou o barco após a pista escrita (não mede escuta).'
         : 'Resgatou o barco sem pista linguística de identificação confirmada.',
-    })
+    }, { alvo: ch.id })
     delete s.challengeAssists[ch.id]
   }
   s.stats.raceTime = s.t
@@ -1066,7 +1129,7 @@ function lostItemStep(g: Game, dt: number): boolean {
           assists: assists.length ? assists : ['nenhuma'],
           t: clock(s),
           modalidade: ch.modalidade,
-        })
+        }, { alvo: ch.id })
       }
     }
     const talkable = !s.flags.includes('ajudando') || s.flags.includes('ignorou')
@@ -1138,8 +1201,8 @@ export function objectivePos(g: Game): Vec | null {
     return { ...interior.exit.at }
   }
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => capituloAtual(s, n))?.at
-      ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
+    return g.city.npcs.find(n => !n.opcional && capituloAtual(s, n))?.at
+      ?? g.city.spots?.find(sp => !sp.opcional && !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
   }
@@ -1167,9 +1230,9 @@ export function hint(g: Game): string {
   if (s.atStation) return 'Estação de trem: escolha o destino'
   if (!g.city.lostItem) {
     if (s.phase === 'fim') return 'Fim por hoje'
-    const pendingNpc = g.city.npcs.some(n => capituloAtual(s, n))
+    const pendingNpc = g.city.npcs.some(n => !n.opcional && capituloAtual(s, n))
     if (pendingNpc) return objetivo(g) ?? g.city.intro
-    const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
+    const pendingSpot = g.city.spots?.find(sp => !sp.opcional && !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`
     if (g.map.stations?.length) return 'Missões desta cidade concluídas! Passeie ou vá à estação de trem.'
     return g.city.intro

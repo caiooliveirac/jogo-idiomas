@@ -27,3 +27,27 @@ describe('enfeites e casas com kit próprio', () => {
     for (const n of nomes) { expect(existsSync(`public/modelos/${n}.glb`), n).toBe(true); expect(creditos, n).toContain(`${n}.glb`) }
   })
 })
+
+// Cidades do motor visual (skill jogo-cidade-visual): todo modelo tem arquivo e crédito; marco domina a rua.
+describe('marcos de Strasbourg (motor visual)', async () => {
+  const { strasbourgMapa } = await import('../content/strasbourg-mapa.ts')
+  // @ts-expect-error script .mjs sem tipos
+  const { frente } = await import('../../scripts/frente.mjs')
+  const altura = async (b: (typeof strasbourgMapa.boxes)[number]) => {
+    const s: number[] = (await frente(`public/modelos/${b.modelo!.nome}.glb`)).tamanho
+    const a = b.modelo!.area ?? b, deitado = Math.abs(Math.sin(b.modelo!.giro ?? 0)) > 0.5
+    return s[1] * Math.min(a.w / (deitado ? s[2] : s[0]), a.d / (deitado ? s[0] : s[2]))
+  }
+  it('Cathédrale e Kammerzell têm modelo, arquivo e crédito', () => {
+    const creditos = readFileSync('public/modelos/CREDITOS.md', 'utf8')
+    const nomes = strasbourgMapa.boxes.flatMap(b => b.modelo ? [b.modelo.nome] : [])
+    expect(nomes).toEqual(expect.arrayContaining(['strasbourg-cathedrale', 'strasbourg-kammerzell', 'strasbourg-ponts-couverts']))
+    for (const n of nomes) { expect(existsSync(`public/modelos/${n}.glb`), n).toBe(true); expect(creditos, n).toContain(`${n}.glb`) }
+  })
+  it('a Cathédrale passa de 40 m e a Kammerzell fica entre 14 e 24 m', async () => {
+    const por = (n: string) => strasbourgMapa.boxes.find(b => b.name === n)!
+    expect(await altura(por('Cathédrale'))).toBeGreaterThan(40)
+    const k = await altura(por('Maison Kammerzell'))
+    expect(k).toBeGreaterThan(14); expect(k).toBeLessThan(24)
+  }, 60_000)
+})

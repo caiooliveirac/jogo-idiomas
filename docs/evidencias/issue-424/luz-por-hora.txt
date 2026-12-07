@@ -1,0 +1,12 @@
+  10h padrao sol #ffe2bd 2.100 elev 15.0 az 150.0 hemi #bfd8e8/#8a6a50 0.550 névoa #e4dccd 0.00500 (40 m: 3.9%) exp 0.880
+  10h kyoto  sol #ffe8c8 2.184 elev 23.0 az 158.0 hemi #c1d8e5/#85715e 0.594 névoa #dfded2 0.00560 (40 m: 4.9%) exp 0.889
+  10h xian   sol #ffdfb4 2.352 elev 25.0 az 162.0 hemi #cad6d9/#96795a 0.528 névoa #e4d9c2 0.00600 (40 m: 5.6%) exp 0.924
+12.5h padrao sol #fff1db 2.200 elev 21.0 az 180.0 hemi #c6dcec/#8a6a50 0.500 névoa #e6e0d4 0.00450 (40 m: 3.2%) exp 0.860
+12.5h kyoto  sol #fff1da 2.288 elev 29.0 az 188.0 hemi #c5dae8/#85715e 0.540 névoa #e1e0d7 0.00504 (40 m: 4.0%) exp 0.869
+12.5h xian   sol #ffe7c3 2.464 elev 31.0 az 192.0 hemi #ced8db/#96795a 0.480 névoa #e5dbc6 0.00540 (40 m: 4.6%) exp 0.903
+  15h padrao sol #ffd9a0 2.300 elev 14.0 az 215.0 hemi #bfd8e8/#8a6a50 0.550 névoa #e6d6bd 0.00500 (40 m: 3.9%) exp 0.880
+  15h kyoto  sol #ffe3b8 2.392 elev 22.0 az 223.0 hemi #c1d8e5/#85715e 0.594 névoa #e1dac9 0.00560 (40 m: 4.9%) exp 0.889
+  15h xian   sol #ffdaa5 2.576 elev 24.0 az 227.0 hemi #cad6d9/#96795a 0.528 névoa #e5d6ba 0.00600 (40 m: 5.6%) exp 0.924
+  23h padrao sol #a9bcff 2.000 elev -24.0 az 27.0 hemi #6a84c0/#3a3446 4.000 névoa #26304a 0.01000 (40 m: 14.8%) exp 1.250
+  23h kyoto  sol #a9bcff 2.000 elev -24.0 az 27.0 hemi #6a84c0/#3a3446 4.000 névoa #26304a 0.01000 (40 m: 14.8%) exp 1.250
+  23h xian   sol #a9bcff 2.000 elev -24.0 az 27.0 hemi #6a84c0/#3a3446 4.000 névoa #26304a 0.01000 (40 m: 14.8%) exp 1.250

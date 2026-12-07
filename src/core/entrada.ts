@@ -10,6 +10,11 @@ export function streetSide(b: Box): Side {
 }
 export function buildingSolids(b: Box): Solid[] {
   const height = wallHeight(b)
+  if (b.kind === 'torii' || b.kind === 'paifang') {
+    // só os dois pilares bloqueiam; passa-se por baixo
+    const ao = b.w >= b.d, vao = ao ? b.w : b.d
+    return [-1, 1].map(s => ({ x: b.x + (ao ? s * (vao / 2 - 0.4) : 0), z: b.z + (ao ? 0 : s * (vao / 2 - 0.4)), w: 0.6, d: 0.6, bottom: 0, top: height }))
+  }
   if (!b.entry) return [{ x: b.x, z: b.z, w: b.w, d: b.d, bottom: 0, top: height }]
   const alongX = b.entry === 'north' || b.entry === 'south'
   const width = alongX ? b.w : b.d, depth = alongX ? b.d : b.w

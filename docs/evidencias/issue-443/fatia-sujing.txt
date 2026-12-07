@@ -1,0 +1,19 @@
+
+> fatia
+> node scripts/fatia.mjs sujing
+
+# sujing · xian · A1 · nome: Sū Jìng
+npc sujing em (-20, -52) abre sujing_kuaidi · encerra com sujing:kuaidi · modelo base_young
+
+## sujing_kuaidi
+  sujing: 喂？老白在吗？
+  sujing: 不在？好，请他给我打电话。
+  sujing: 你好！我是苏静，我送快递。
+  sujing: 小云说，你是巴西人！ [se xiaoyun:oi]
+  sujing: 方丽说，你的手机好了！ [se fangli:shouji]
+  sujing: 这是巴西人的快递。你住在哪儿？
+  > 我是鼓楼附近。  (erro)
+  > 我住在鼓楼附近。  (ok · efeito fechar · grava sujing:kuaidi)
+  > 这里为什么叫北院门？  (ok · info)
+
+flags: fangli:shouji (grava 1, lembra 1) · sujing:kuaidi (grava 1, lembra 1) · xiaoyun:oi (grava 1, lembra 1)

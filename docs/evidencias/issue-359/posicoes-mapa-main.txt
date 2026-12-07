@@ -1,0 +1,9 @@
+=== Prova pós-merge: posições dos 3 NPCs contra o mapa de origin/main (#351, área 7496) ===
+Swap temporário de src/content/xian-mapa.ts pela versão de origin/main + o teste de mapa dela.
+
+ Test Files  3 passed (3)
+      Tests  30 passed (30)
+   Start at  03:56:35
+   Duration  982ms (tests 49%, import 29%, transform 19%, worker 3%)
+
+Restaurado em seguida (git status limpo).

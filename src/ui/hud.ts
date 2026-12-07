@@ -24,7 +24,7 @@ import { pathLength } from '../core/map.ts'
 import { hasAudio, muted as audioMuted, onAudioMute, speak, stop as stopAudio } from '../audio.ts'
 import { currentMotifState, getMotif, onMotifChange, playMotif, stopMotif, type MotifId, type MotifPlaybackState } from '../audio-motivos.ts'
 import type { View } from '../render/scene.ts'
-import { cityChallenges, isChallengeDone, langDisplayName, questEvidence, savedWords, type ChallengeDef, type ChoiceReason } from './pedagogia-bridge.ts'
+import { cityChallenges, isChallengeDone, langDisplayName, speechLang, questEvidence, savedWords, type ChallengeDef, type ChoiceReason } from './pedagogia-bridge.ts'
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
@@ -86,6 +86,10 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     ? `Visita nº ${opts.visits + 1}.${opts.friend && opts.lang === 'de' ? ' A Lena lembra de você.' : ''}`
     : opts.lang === 'fr'
       ? 'Uma manhã na praça da catedral em francês.'
+      : opts.lang === 'ja'
+      ? 'Uma manhã na rua do templo, em japonês.'
+      : opts.lang === 'zh'
+      ? 'Uma manhã perto da Torre do Tambor, em mandarim.'
       : 'Uma manhã na praça da catedral.'
 
   const continueLabel = opts.hasProgress
@@ -519,7 +523,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     else mic.onclick = () => {
       if (!currentTurn()) return
       stopAudio()
-      const r = new Rec(); r.lang = g.city.lang === 'fr' ? 'fr-FR' : 'de-DE'; r.interimResults = false
+      const r = new Rec(); r.lang = speechLang(g.city.lang); r.interimResults = false
       mic.classList.add('on')
       r.onresult = e => {
         if (!currentTurn()) return
@@ -570,7 +574,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         <li>Respostas que não faziam sentido: <b>${s.stats.mistakes}</b> · perguntas por curiosidade: <b>${s.stats.info}</b> · frases livres: <b>${s.stats.freeText}</b></li>
       </ul>
       ${sessionEvHtml}
-      <h3>O que o seu ${g.city.lang === 'fr' ? 'francês' : 'alemão'} mudou</h3><ul>${changed}</ul>
+      <h3>O que o seu ${langDisplayName(g.city.lang)} mudou</h3><ul>${changed}</ul>
       <h3>Palavras (total · <i>+hoje</i>)</h3>
       <table class="lex"><tr><th></th><th>falas exibidas</th><th>reconhecimento</th><th>respostas usadas</th></tr>${rows}</table>
       ${review.length ? `<p class="hint">Na próxima cena você vai precisar <b>dizer</b>: ${review.map(esc).join(', ')}.</p>` : ''}

@@ -1,0 +1,14 @@
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > elo por pontos de evidência, do Ferro ao Desafiante, com o próximo marco 3ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > flags virtuais: elo acumulado por idioma e medalha na coleção 1ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > medalha chega de surpresa quando o feito acontece, e o caderno mostra elo e medalhas 13ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > o elo sobe só com evidência própria e avisa quando muda 7ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > elogio dos moradores acompanha o elo: a Hug fala de acordo com o elo atual 1ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > prova de elo no balcão: errar dá pista e não rebaixa; acertar confirma um tier com troféu 5ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > repetir o ritual no mesmo dia real não infla o elo; outro dia, a mesma cena volta a contar 1ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > intervalo crescente: o ritual em 5 dias seguidos soma no máximo 3 vezes; em 8 dias não chega a Prata 1ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > sequência completa: 1, 3, 7 e 14 dias; antes do prazo não conta, no prazo conta 1ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > cena diferente no mesmo dia soma; palavra-alvo nova soma uma vez e repeti-la no dia seguinte não conta 1ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > percurso real: hug_dia em 5 dias seguidos soma no máximo 3 no elo; o perfil continua registrando 24ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > percurso real: hug_ohne não repete no mesmo dia e, entre dias, só volta a contar no intervalo 8ms
+ ✓ src/core/elos.test.ts > elos e medalhas (specs/elos-e-conquistas.md) > saves antigos, do PR #197 e novos carregam sem perder pontos nem rebaixar ninguém 4ms
+      Tests  13 passed (13)

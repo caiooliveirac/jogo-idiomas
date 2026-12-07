@@ -1,0 +1,11 @@
+# strasbourg A1 · 42 palavras-alvo em uso
+Palavras diferentes nas falas: 314 (ordem de grandeza do nível: ~1160 das 5000 mais comuns (X-Lex)) · dos 300 lemas mais comuns do idioma aparecem 139
+Dose de encontros escritos: semente (1–2) 9 · broto (3–7) 17 · firme (8+) 16
+Reusar na próxima cena (1 encontro só): s’il vous plaît, bienvenue, est-ce que, le charpentier
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): le bouquiniste
+Uma voz só (2+ encontros): apprendre
+Voltam sozinhas na boca de um morador (fala com rev:): la lettre, le bouquiniste, l’horloge, la baguette, le kougelhopf, le métier, le cahier, la fenêtre, la flèche, le mot, le tampon
+Parecidas com o português (mais leves): apprendre, la baguette, le musicien, le kougelhopf, l’accordéon, la surprise, la flèche, la gravure, calme, danser, le croissant, le livre, la cathédrale, la musique … (+2)
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): le charpentier, la boulangerie, le bouquiniste, la baguette, le kougelhopf, l’accordéon, l’apôtre, le tampon, la dédicace, la valse
+Núcleo de frequência que ainda não aparece: même, devoir, grand, falloir, monde, mettre, trouver, donner, personne, année, vie, homme, donc, jamais, moins, dernier, État, rester, femme, gens, vraiment, ainsi, pays, croire, partie, point, droit, fin, mourir, moment … (+108)
+

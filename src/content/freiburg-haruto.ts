@@ -11,6 +11,7 @@ const cartao = { city: 'freiburg', npc: 'Haruto', story: 'Cartão de visita do H
 
 const capitulo = (n: Level): Dialog => ({
   haruto_oi: {
+    curriculo: ['de.can.apresentar-se', 'de.can.falar-de-paises-e-linguas', 'de.can.falar-de-trabalho-e-profissao', 'de.can.telefonar-e-confirmar-detalhes'],
     lines: [
       { who: 'haruto', de: p(n, 'Konnichiwa! Also: guten Tag!', 'Konnichiwa! Also: guten Tag!', 'Konnichiwa! Entschuldigung: guten Tag!'), pt: 'Konnichiwa! Ou melhor: bom dia!' },
       { who: 'haruto', de: p(n, 'Ich bin Haruto. Aus Kyoto, Japan.', 'Ich bin Haruto, aus Kyoto in Japan.', 'Ich heiße Haruto und komme aus Kyoto, in Japan.'), pt: 'Sou o Haruto, de Kyoto, no Japão.' },
@@ -30,6 +31,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   haruto_c2: {
+    curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.gram.artigo-indefinido-e-negacao', 'de.gram.verbos-modais-basicos', 'de.gram.pronome-man'],
     lines: [
       { who: 'haruto', de: p(n, 'Herr Vogt hat mir das Schiffle gezeigt!', 'Herr Vogt hat mir sein Schiffle gezeigt!', 'Herr Vogt hat mir gestern sein altes Schiffle gezeigt!'), pt: 'O Herr Vogt me mostrou o Schiffle dele!' },
       { who: 'haruto', de: p(n, 'Kein Nagel! Wie mein Tempel in Kyoto!', 'Kein einziger Nagel, wie bei meinem Tempel in Kyoto!', 'Kein einziger Nagel, genau wie bei meinem Tempel in Kyoto!'), pt: 'Nenhum prego, igual ao meu templo em Kyoto!' },
@@ -46,6 +48,7 @@ const capitulo = (n: Level): Dialog => ({
     ],
   },
   haruto_c3: {
+    curriculo: ['de.can.contar-o-que-fez-no-passado', 'de.gram.perfekt-regulares-e-ieren', 'de.can.falar-de-viagem-e-destinos', 'de.can.despedir-se'],
     lines: [
       { who: 'haruto', de: p(n, 'Frau Sommer und ich: zusammen gearbeitet!', 'Frau Sommer und ich haben zusammen gearbeitet!', 'Frau Sommer und ich haben zwei Tage zusammen gearbeitet!'), pt: 'A Frau Sommer e eu trabalhamos juntos!' },
       { who: 'haruto', de: p(n, 'Eine Kiste ohne Nagel!', 'Wir haben eine Kiste ohne Nagel gebaut.', 'Wir haben eine kleine Kiste gebaut, ganz ohne Nagel.'), pt: 'Fizemos uma caixinha sem prego.' },

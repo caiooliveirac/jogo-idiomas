@@ -1,0 +1,19 @@
+Flags da issue na lista 'ninguém lembra' (vazio = ok):
+mei:oi
+  grava: kyoto/A1/mei_oi (mei), kyoto/A2/mei_oi (mei), kyoto/B1/mei_oi (mei)
+  reage: kyoto/A1/fumiko_gostos (fumiko), kyoto/A2/fumiko_gostos (fumiko), kyoto/B1/fumiko_gostos (fumiko)
+yuki:l04
+  grava: kyoto/A1/yuki_post (yuki), kyoto/A2/yuki_post (yuki), kyoto/B1/yuki_post (yuki)
+  reage: kyoto/A1/fumiko_asagohan (fumiko), kyoto/A2/fumiko_asagohan (fumiko), kyoto/B1/fumiko_asagohan (fumiko)
+haruto:oi
+  grava: kyoto/A1/haruto_oi (haruto), kyoto/A2/haruto_oi (haruto), kyoto/B1/haruto_oi (haruto)
+  reage: kyoto/A1/kazuo_casa (kazuo), kyoto/A2/kazuo_casa (kazuo), kyoto/B1/kazuo_casa (kazuo)
+haruto:meishi
+  grava: kyoto/A1/haruto_oi (haruto), kyoto/A2/haruto_oi (haruto), kyoto/B1/haruto_oi (haruto)
+  reage: kyoto/A1/kazuo_casa (kazuo), kyoto/A2/kazuo_casa (kazuo), kyoto/B1/kazuo_casa (kazuo)
+fumiko:l05
+  grava: kyoto/A1/fumiko_asagohan (fumiko), kyoto/A2/fumiko_asagohan (fumiko), kyoto/B1/fumiko_asagohan (fumiko)
+  reage: kyoto/A1/kazuo_sumai (kazuo), kyoto/A2/kazuo_sumai (kazuo), kyoto/B1/kazuo_sumai (kazuo)
+kazuo:l07
+  grava: kyoto/A1/kazuo_sumai (kazuo), kyoto/A2/kazuo_sumai (kazuo), kyoto/B1/kazuo_sumai (kazuo)
+  reage: kyoto/A1/fumiko_gostos (fumiko), kyoto/A2/fumiko_gostos (fumiko), kyoto/B1/fumiko_gostos (fumiko)

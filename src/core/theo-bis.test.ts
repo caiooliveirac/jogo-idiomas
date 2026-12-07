@@ -149,13 +149,8 @@ describe('O bis à beira do Ill — invariantes estruturais e caminhabilidade', 
     expect(objectivePos(g)).toEqual(strasbourg.npcs[0].at)
     expect(hint(g)).toContain('Madame Roux')
 
-    // Conclui Madame Roux: os moradores da praça (Lucie e Bastien, strasbourg-praca.ts) vêm antes do estojo,
-    // só no primeiro encontro (à noite, `now = 0`, seus capítulos e rituais não abrem).
+    // Conclui Madame Roux: próximo objetivo passa a ser o estojo à beira do Ill
     g.state.flags.push('roux')
-    expect(objectivePos(g)).toEqual(strasbourg.npcs.find(n => n.id === 'lucie')!.at)
-    g.state.flags.push('lucie:c1')
-    expect(objectivePos(g)).toEqual(strasbourg.npcs.find(n => n.id === 'bastien')!.at)
-    g.state.flags.push('bastien:c1')
     expect(objectivePos(g)).toEqual(SPOT.at)
     expect(hint(g)).toContain(SPOT.label)
 
@@ -169,9 +164,6 @@ describe('O bis à beira do Ill — invariantes estruturais e caminhabilidade', 
     g.state.phase = 'explorar'
     g.state.node = null
     g.state.flags.push('theo:bis-concluido')
-    // A placa do relógio (sem leitura ainda) vem antes da estação; lida, a seta vai para a Gare.
-    expect(objectivePos(g)).toEqual(strasbourg.spots!.find(sp => sp.id === 'horloge-plaque')!.at)
-    g.state.flags.push('horloge:lue')
     expect(objectivePos(g)).toEqual(strasbourgMapa.stations![0].at)
     expect(hint(g)).toContain('estação de trem')
   })

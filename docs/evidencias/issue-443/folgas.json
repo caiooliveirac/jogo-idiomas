@@ -1,0 +1,80 @@
+{
+  "fangli": {
+    "at": {
+      "x": -45.5,
+      "z": 4
+    },
+    "bloqueado": false,
+    "bloqueadoOffsets08": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "rotaAPe": {
+      "pontos": 2,
+      "metros": 26,
+      "fimDistDoNpc": 0
+    },
+    "distRetaStartXiaoyun": 46.52,
+    "distRetaXiaoyunLaoma": 46.48,
+    "minProp": {
+      "dist": 31.71,
+      "kind": "banco",
+      "limite": 1.5
+    },
+    "minQuiosque": {
+      "dist": 39.8,
+      "limite": 1.5
+    },
+    "minMultidao": {
+      "dist": 31.2,
+      "id": "mesquita",
+      "limite": 3
+    },
+    "minOutroNpc": {
+      "dist": 34.44,
+      "id": "yangayi",
+      "limite": 3
+    }
+  },
+  "sujing": {
+    "at": {
+      "x": -20,
+      "z": -52
+    },
+    "bloqueado": false,
+    "bloqueadoOffsets08": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "rotaAPe": {
+      "pontos": 8,
+      "metros": 89.1,
+      "fimDistDoNpc": 0
+    },
+    "distRetaStartXiaoyun": 75.14,
+    "distRetaXiaoyunLaoma": 62.54,
+    "minProp": {
+      "dist": 8.94,
+      "kind": "arvore",
+      "limite": 1.5
+    },
+    "minQuiosque": {
+      "dist": 14.14,
+      "limite": 1.5
+    },
+    "minMultidao": {
+      "dist": 35.6,
+      "id": "gulou-oeste",
+      "limite": 3
+    },
+    "minOutroNpc": {
+      "dist": 39.47,
+      "id": "laozhou",
+      "limite": 3
+    }
+  }
+}

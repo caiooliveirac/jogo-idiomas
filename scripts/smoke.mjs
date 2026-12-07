@@ -40,7 +40,9 @@ const runs = video
      { name: 'desktop-A2', level: 'A2', checkVocab: true, ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'desktop-B1', level: 'B1', checkVocab: true, ctx: { viewport: { width: 1280, height: 720 } } },
      { name: 'celular-B1', level: 'B1', mobile: true, checkVocab: true, ctx: { ...devices['iPhone 13'] } },
-     { name: 'strasbourg-A2', level: 'A2', city: 'strasbourg', ctx: { viewport: { width: 1280, height: 720 } } }]
+     { name: 'strasbourg-A2', level: 'A2', city: 'strasbourg', ctx: { viewport: { width: 1280, height: 720 } } },
+     { name: 'kyoto-A1', level: 'A1', city: 'kyoto', ctx: { viewport: { width: 1280, height: 720 } } },
+     { name: 'xian-A1', level: 'A1', city: 'xian', ctx: { viewport: { width: 1280, height: 720 } } }]
 
 function resolveExecutable() {
   try {

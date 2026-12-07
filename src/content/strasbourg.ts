@@ -12,6 +12,10 @@ import { ECOS_ROUX_THEO, ESCOLHAS_THEO_POS_BIS, THEO_CAPS } from './strasbourg-t
 import { FIOS_HENRI, HENRI_CAPS, ecosHenri } from './strasbourg-henri-caps.ts'
 import { FIOS_JORIS, JORIS_CAPS } from './strasbourg-joris.ts'
 import { FIOS_PRACA, PRACA, ecosPraca } from './strasbourg-praca.ts'
+import { ECOS_PONTS, ENTRADA_THEO_PONTS, FIO_PONTS, PONTS, SPOT_PONTS } from './strasbourg-ponts.ts'
+import { ECOS_GRAVURE, FIO_GRAVURE, GRAVURE, SPOT_GRAVURE, VOLTAM_GRAVURE } from './strasbourg-gravure.ts'
+import { ECOS_FENETRES, ENTRADA_THEO_FENETRES, FENETRES, FIO_FENETRES, SPOT_FENETRES, VOLTAM_FENETRES } from './strasbourg-fenetres.ts'
+import { ECOS_HORLOGE, ENTRADA_THEO_HORLOGE, FIO_HORLOGE, HORLOGE, SPOT_HORLOGE, VOLTAM_HORLOGE } from './strasbourg-horloge.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -751,6 +755,29 @@ const comDedicatoria = (n: Level, d: Dialog): Dialog => ({
   },
 })
 
+/**
+ * Fios novos de Estrasburgo (issue #377): as missões `ponts` e `gravure` e quem passa a lembrar delas.
+ * Recebe o diálogo já montado (com o Henri) e só acrescenta linhas no fim dos nós antigos.
+ */
+const comFiosNovos = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...PONTS[n], ...GRAVURE[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_PONTS[n].roux, ECOS_GRAVURE[n].roux, ...VOLTAM_GRAVURE.roux] },
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ECOS_PONTS[n].theo, ECOS_GRAVURE[n].theo, ...VOLTAM_GRAVURE.theo] },
+  henri_c2: { ...d.henri_c2, lines: [...d.henri_c2.lines, ECOS_PONTS[n].henri] },
+})
+
+/**
+ * Fios `fenetres` e `horloge` (issue #427): nós já somados pelo `npm run novo`; aqui só os ecos e as palavras que
+ * voltam, no fim dos nós antigos (Madame Roux, Théo depois do bis, Henri no recado e no ofício).
+ */
+const comFiosCaderno = (n: Level, d: Dialog): Dialog => ({
+  ...d,
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_FENETRES[n].roux, ECOS_HORLOGE[n].roux, ...VOLTAM_HORLOGE.roux] },
+  theo_pos_bis: { ...d.theo_pos_bis, lines: [...d.theo_pos_bis.lines, ...VOLTAM_FENETRES.theo] },
+  henri_c2: { ...d.henri_c2, lines: [...d.henri_c2.lines, ECOS_FENETRES[n].henri, ECOS_HORLOGE[n].henri] },
+  henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_FENETRES[n].henri, ECOS_HORLOGE[n].henri] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -768,6 +795,11 @@ export const strasbourg: CityContent = {
       { node: 'roux_apres', if: ['theo:roux:recu', 'theo:roux:conte'], done: 'theo:roux:apres', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:lena', done: 'theo:roux:curieuse', antes: true },
       { node: 'roux_bis_autre', if: 'theo:dedicatoria:viajantes', done: 'theo:roux:curieuse', antes: true },
+      // Fios `ponts` e `gravure` (strasbourg-ponts.ts, strasbourg-gravure.ts): só abrem com a placa lida.
+      { node: 'roux_ponts', if: 'ponts:placa', done: 'ponts:roux', antes: true },
+      { node: 'roux_baguette', if: 'gravure:placa', done: 'gravure:baguette', antes: true },
+      // Fio `horloge` (strasbourg-horloge.ts): só abre com a placa do relógio lida.
+      { node: 'roux_horloge', if: 'horloge:placa', done: 'horloge:roux', antes: true },
       // Encomenda do Henri (strasbourg-henri-caps.ts): o livro de pão da mãe passa na frente do croissant.
       { node: 'roux_colis_henri', if: 'henri:colis-roux', done: 'roux:colis-henri', antes: true },
       // Pedido da Lucie (strasbourg-praca.ts): o forno de domingo para as tartes flambées passa na frente do croissant.
@@ -781,15 +813,20 @@ export const strasbourg: CityContent = {
     ],
   },
   // Capítulo 5 do enredo (strasbourg-henri.ts): o bouquiniste Henri recebe a carta do Joris.
-  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true }, { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
+  { id: 'henri', who: 'henri', node: 'henri_oi', done: 'henri:c1', if: 'pista:strassburg', capitulos: [{ node: 'henri_prova', if: ['elo:fr:pronto', '!periodo:noite'], done: 'henri:prova', diario: true },
+    // strasbourg-gravure.ts: com a baguete da Roux, a gravura passa na frente do recado e do ofício (fio paralelo)
+    { node: 'henri_gravure', if: 'gravure:baguette', done: 'gravure:henri' },
+    // strasbourg-fenetres.ts: com a placa da Maison Kammerzell lida, o cartão-postal (fio paralelo, não bloqueia o recado)
+    { node: 'henri_fenetres', if: 'fenetres:placa', done: 'fenetres:henri' },
+    { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
     // strasbourg-aprendiz.ts: depois do recado, o Henri propõe o ofício ("agora não" deixa a proposta de pé)
     { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' },
     // strasbourg-henri-caps.ts: um passo do ofício por dia (nunca no dia da dedicatória) e depois o ritual do aprendiz
-    { node: 'henri_caisse', if: 'henri:apprenti', done: 'henri:caisse', outroDia: true },
-    { node: 'henri_gutenberg', if: 'henri:caisse', done: 'henri:gutenberg', outroDia: true },
-    { node: 'henri_cadeau', if: 'henri:gutenberg', done: 'henri:cadeau', outroDia: true },
-    { node: 'henri_colis', if: 'henri:cadeau', done: 'henri:colis', outroDia: true },
-    { node: 'henri_dia', if: 'henri:apprenti', done: 'henri:dia', diario: true }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
+    { node: 'henri_caisse', if: ['henri:apprenti', '!periodo:noite'], done: 'henri:caisse', outroDia: true },
+    { node: 'henri_gutenberg', if: ['henri:caisse', '!periodo:noite'], done: 'henri:gutenberg', outroDia: true },
+    { node: 'henri_cadeau', if: ['henri:gutenberg', '!periodo:noite'], done: 'henri:cadeau', outroDia: true },
+    { node: 'henri_colis', if: ['henri:cadeau', '!periodo:noite'], done: 'henri:colis', outroDia: true },
+    { node: 'henri_dia', if: ['henri:apprenti', '!periodo:noite'], done: 'henri:dia', diario: true }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
   // strasbourg-joris.ts: o telhado de perto no mesmo sábado, o aprendiz do Henri e a estrada para Colmar noutro sábado.
   { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], capitulos: [
     { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },
@@ -798,14 +835,14 @@ export const strasbourg: CityContent = {
   ], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
   // strasbourg-praca.ts: moradores sempre presentes (sem `pista:strassburg`), para quem entra direto em Strasbourg.
   // O 1º encontro abre a qualquer hora; capítulos e ritual só de dia, como Roux e Henri (a seta não fica presa neles à noite).
-  { id: 'lucie', who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, capitulos: [
+  { id: 'lucie', who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', opcional: true, at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, capitulos: [
     { node: 'lucie_repas', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:repas', outroDia: true },
     { node: 'lucie_famille', if: ['lucie:repas', '!periodo:noite'], done: 'lucie:famille', outroDia: true },
     { node: 'lucie_roux', if: ['lucie:famille', '!periodo:noite'], done: 'lucie:roux', outroDia: true },
     { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie', '!periodo:noite'], done: 'lucie:merci' },
     { node: 'lucie_dia', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:dia', diario: true },
   ] },
-  { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', at: { x: -13, z: -1 }, color: '#4b5d3a', capitulos: [
+  { id: 'bastien', who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', opcional: true, at: { x: -5, z: -18 }, color: '#4b5d3a', capitulos: [
     { node: 'bastien_quartiers', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:quartiers', outroDia: true },
     { node: 'bastien_ecole', if: ['bastien:quartiers', '!periodo:noite'], done: 'bastien:ecole', outroDia: true },
     { node: 'bastien_frontiere', if: ['bastien:ecole', '!periodo:noite'], done: 'bastien:frontiere', outroDia: true },
@@ -824,6 +861,9 @@ export const strasbourg: CityContent = {
       entries: [
         { node: 'theo_mot', if: ['theo:roux:mot', '!theo:roux:mot-lu'] },
         { node: 'theo_surprise', if: ['theo:roux:surprise', '!theo:roux:surprise-vue'] },
+        ENTRADA_THEO_PONTS,
+        ENTRADA_THEO_FENETRES,
+        ENTRADA_THEO_HORLOGE,
         { node: 'theo_recado_roux', if: ['roux:recado-theo', '!theo:recado-ok'] },
         { node: 'theo_pos_bis', if: 'theo:bis-concluido' },
         { node: 'theo_bis_retorno', if: ['theo:estilo-valsa', 'theo:ouviu'] },
@@ -833,19 +873,24 @@ export const strasbourg: CityContent = {
         { node: 'theo_estreia' },
       ],
     },
-    // strasbourg-praca.ts: placa do Relógio Astronômico, no canto sudeste da fachada sul da catedral (onde fica o relógio real) (fato real: apóstolos às 12h30).
+    // strasbourg-praca.ts: placa do Relógio Astronômico (fato real: apóstolos às 12h30), na calçada da Rua do Cais; complementa a plaque-horloge da main (#427) com o mecanismo de 1842.
     {
       id: 'horloge-plaque',
-      at: { x: 11.5, z: -0.5 },
-      label: 'Placa · Horloge astronomique',
+      at: { x: 14, z: 4 },
+      label: 'Plaque · Horloge de 1842',
       kind: 'placa',
       speaker: 'plaque',
       doneFlag: 'horloge:lue',
+      opcional: true,
       entries: [{ node: 'horloge_plaque' }],
     },
+    SPOT_PONTS,
+    SPOT_GRAVURE,
+    SPOT_FENETRES,
+    SPOT_HORLOGE,
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Placa do relógio', touriste: 'Turista' },
-  memoria: ['henri:', 'joris:', 'roux:', 'lucie:', 'bastien:', 'horloge:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', lucie: 'Lucie', bastien: 'Bastien', plaque: 'Plaque', touriste: 'Turista' },
+  memoria: ['horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'roux:', 'lucie:', 'bastien:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -858,8 +903,12 @@ export const strasbourg: CityContent = {
       { feito: 'henri:rdv', objetivo: 'Volte ao Henri: o Joris deixou um recado', onde: 'banca do Henri' },
       { feito: 'joris:strasbourg', objetivo: 'Encontre o Joris diante da catedral', onde: 'praça da catedral', quando: 'dia:sab' },
     ] },
+    FIO_PONTS,
+    FIO_GRAVURE,
+    FIO_FENETRES,
+    FIO_HORLOGE,
   ],
-  dialog: { A1: comOpcoesExtras({ ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1 }, 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras({ ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2 }, 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras({ ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1 }, 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, ...FENETRES.A1, ...HORLOGE.A1 })), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, ...FENETRES.A2, ...HORLOGE.A2 })), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, ...FENETRES.B1, ...HORLOGE.B1 })), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -923,6 +972,13 @@ export const strasbourg: CityContent = {
     { de: 'l’apôtre', pt: 'o apóstolo', re: '\\bapôtres?\\b' },
     { de: 'le tram', pt: 'o bonde', re: '\\btrams?\\b' },
     { de: 'le four', pt: 'o forno', re: '\\bfours?\\b' },
+    { de: 'la flèche', pt: 'a flecha (torre pontuda)', re: '\\bflèches?(?![a-zà-ÿ])' },
+    { de: 'la baguette', pt: 'a baguete', re: '\\bbaguettes?\\b' },
+    { de: 'bien cuit', pt: 'bem assado', re: '\\bbien cuite?s?\\b' },
+    { de: 'la fenêtre', pt: 'a janela', re: '\\bfenêtres?(?![a-zà-ÿ])' },
+    { de: 'le musicien', pt: 'o músico', re: '\\bmusiciens?\\b' },
+    { de: 'midi et demi', pt: 'meio-dia e meia', re: '\\bmidi et demi\\b' },
+    { de: 'le kougelhopf', pt: 'o kougelhopf (bolo da Alsácia)', re: '\\b[Kk]ougelhopfs?\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
 }

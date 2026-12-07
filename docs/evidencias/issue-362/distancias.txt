@@ -1,0 +1,12 @@
+start=(-24,2) portal-chaya=(14,9.6) TALK_RADIUS=2.6
+fumiko at=(-21,-10.5) modelo=player_f blocked=false
+  antigos: haruto=15.30 tanaka=38.69 mei=26.40 yuki=43.92 sato=40.12 kenji=39.51 | min=15.30
+  start=12.85 portal=40.36
+  pendentes: sakura=13.90 kosei=16.12 ren=43.49 aoi=15.34 sora=33.05 sota=7.00 naoko=39.54 | min=7.00
+  elenco: altura=1.62 modelo=player_f jeito=-
+kazuo at=(-6,8.5) modelo=base_old blocked=false
+  antigos: haruto=12.65 tanaka=20.16 mei=12.04 yuki=25.58 sato=27.28 kenji=30.40 | min=12.04
+  start=19.14 portal=20.03
+  pendentes: sakura=11.24 kosei=11.05 ren=26.39 aoi=14.01 sora=21.80 sota=19.21 naoko=27.06 | min=11.05
+  elenco: altura=1.7 modelo=base_old jeito=idoso
+fumiko×kazuo=24.21
