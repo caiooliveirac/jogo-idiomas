@@ -1,0 +1,30 @@
+
+> metas
+> node scripts/metas.mjs xian
+
+
+Xi'an · Beiyuanmen (xian): 0/11 metas batidas
+  · céu, luz e chão próprios                              0 / 3
+  · ruas nomeadas                                         0 / 3
+  · área caminhável (m²)                              11868 / 15000
+  · fachadas figurantes (casario com o kit da cidade)      0 / 24
+  · moradores com corpo do elenco                         2 / 10
+      já existe: xiaoyun, laoma
+  · moradores na conversa livre                           1 / 6
+  · missões (fios do caderno)                             0 / 8
+  · prédios realistas (modelo próprio)                    0 / 8  (motor visual)
+  · variações do kit de casario                           0 / 12  (motor visual)
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: paomo-laoma
+  → próximo: xian-area-15000 [mission, grupo xian:mapa]
+  → próximo: xian-interiores-2 [motor, grupo xian:motor]
+  → próximo: xian-npcs-5 [mission, grupo xian:gente]
+  → próximo: xian-conversa-4 [mission, grupo xian:gente]
+  → próximo: xian-ambiente-3 [mission, grupo ambiente]
+  → próximo: xian-ruas-1 [mission, grupo xian:mapa]
+  → próximo: xian-fachadas-8 [mission, grupo xian:mapa]
+  → próximo: xian-missoes-2 [mission, grupo xian:gente]
+  → próximo: xian-marcos-2 [motor, grupo xian:motor]
+  → próximo: xian-kit-6 [motor, grupo xian:motor]
+  → próximo: xian-enfeites-3 [motor, grupo xian:motor]
