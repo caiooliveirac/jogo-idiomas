@@ -1406,6 +1406,36 @@ export const elenco = {
       intervaloCumprimento: 30,
     },
   },
+  // Strasbourg (#540): o 10º morador com corpo do acervo (meta final 10). fig_turista (mulher, ~1,62 m) equilibra
+  // a cidade em 5 mulheres e 5 homens; corpo já rigado e conferido (mei/xiaoyun), zero .glb novo. Marguerite,
+  // projecionista aposentada atrás da catedral: olha quem passa, segura a bolsa, fala com as mãos, acena.
+  marguerite: {
+    modelo: 'fig_turista',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      andar: ['Walking_Woman', 'Quick_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      acenar: ['Wave_One_Hand'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 6], peso: 3 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'pegar', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['ouvir', 'falar', 'ouvir', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
 } satisfies Record<string, Papel>
 
 /**
