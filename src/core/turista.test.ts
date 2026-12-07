@@ -44,11 +44,11 @@ describe('turista do primeiro botão — varredura da main', () => {
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
     const npcsLicoesKyoto = LICOES_KYOTO.flatMap(l => l.npcs ?? []).filter(n => n.node).length
-    expect(resultados).toHaveLength(96 + npcsLicoesKyoto * LEVELS.length + (STORYLETS_21.length + ERRO_PRIMEIRO_21.length) * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui a Sakura, lição 2) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#21) 7 moradores de storylets e o passante × 3 níveis
+    expect(resultados).toHaveLength(96 + npcsLicoesKyoto * LEVELS.length + (STORYLETS_21.length + ERRO_PRIMEIRO_21.length) * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto (inclui Sakura, Yūki, Fumiko, Kazuo, Kōsei, Ren, Aoi, Sora, Sato, Kenji, Yamada, Mika) + 5 de Xi'an (Xiǎo Yún, Lǎo Mǎ e, #349, Lǎo Bái, Yáng Āyí, Lǎo Zhōu) × 3 níveis + (#384) Hé Jiě, Liú Shīfu e Ā Qiáng × 3 níveis + (#437) Fāng Lì e Sū Jìng × 3 níveis + (#21) 7 moradores de storylets e o passante × 3 níveis
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing', ...ERRO_PRIMEIRO_21].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'kosei', 'ren', 'xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie', 'liushifu', 'aqiang', 'fangli', 'sujing', ...ERRO_PRIMEIRO_21].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }
