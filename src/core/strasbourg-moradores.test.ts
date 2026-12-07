@@ -50,7 +50,7 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     const r = medir(strasbourgMapa, strasbourg)
     // #505: a cidade passa a 7 moradores; aqui só os 4 primeiros são cobrados (o lote novo tem teste próprio).
     expect(r.npcs).toBeGreaterThanOrEqual(4)
-    expect(r.nomes.npcs.slice(0, 4)).toEqual(IDS)
+    expect((r.nomes.npcs ?? []).slice(0, 4)).toEqual(IDS)
     expect(strasbourg.npcs.map(n => n.id).slice(0, 4)).toEqual(IDS)
     expect(strasbourg.npcs.every(n => n.modelo)).toBe(true)
   })
