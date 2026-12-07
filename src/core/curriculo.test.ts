@@ -204,6 +204,129 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
   })
 })
 
+import { contemFragmento, fragmentosDoItem, ID_CURRICULO } from './curriculo.ts'
+import { acharItens } from './conversa/motor.ts'
+import { LEVELS } from './types.ts'
+
+describe('francês: cobertura e norte por nível', () => {
+  const fr = CURRICULOS.fr
+  const city = world.cities.strasbourg!.content
+  it('normaliza caixa, NFC e pontuação francesa, sem tirar acentos', () => {
+    expect(normalizar('« BONJOUR ! — S’il vous plaît : merci ; »')).toBe(normalizar("bonjour s'il vous plaît merci"))
+    expect(normalizar('Cafe\u0301')).toBe('café')
+    expect(normalizar('où')).not.toBe(normalizar('ou'))
+    expect(normalizar('はるとさんは、どこですか？')).toBe('はるとさんはどこですか')
+    expect(normalizar('你好，老师！')).toBe('你好老师')
+    expect(normalizar('السلام عليكم')).toBe('السلامعليكم')
+    expect(normalizar('أنا من البرازيل')).toBe('أنامنالبرازيل')
+    expect(ID_CURRICULO.test('fr.lex.croissant')).toBe(true)
+    expect(ID_CURRICULO.test('fr.lex.au revoir')).toBe(false)
+  })
+  it('fr: cobertura de cumprimentos e pedidos em Strasbourg', () => {
+    const cob = cobertura(fr, trechosDaCidade(city))
+    for (const id of ['fr.can.cumprimentar', 'fr.can.pedir-comida']) {
+      expect(cob.find(c => c.item === id)?.onde).toContain('strasbourg/roux_oi')
+      expect(cob.find(c => c.item === id)?.jogadorDiz).toBe(true)
+    }
+    const pedido = cobertura(fr, [{ texto: 'Oui, S’IL VOUS PLAÎT !', onde: 'teste', quem: 'jogador' }])
+    expect(pedido.find(c => c.item === 'fr.can.pedir-comida')?.jogadorDiz).toBe(true)
+  })
+  it('fr: dez unidades editoriais com ids estáveis e próxima lição', () => {
+    const ls = licoesDe(fr)
+    const fonte = ls.filter(l => l.fonte === 'francais-pour-tous')
+    expect(fonte.map(l => l.id)).toEqual(Array.from({ length: 10 }, (_, i) => `fr.licao.francais-pour-tous-${String(i + 1).padStart(2, '0')}`))
+    expect(fonte.map(l => l.nivel)).toEqual(['A1', 'A1', 'A1', 'A1', 'A1', 'A2', 'A2', 'A2', 'A2', 'A2'])
+    expect(progressoLicoes(fr, {}).proxima).toBe(fonte[0].id)
+    expect(ls.flatMap(l => l.itens).sort()).toEqual(fr.itens.map(i => i.id).sort())
+  })
+  it('fr: correspondências diretas do DELF são apenas as quatro provas fora do chat', () => {
+    const diretas = fr.itens.flatMap(i => (i.exames ?? []).filter(e => !e.interpretacao).map(e => ({ i, e })))
+    expect(diretas).toHaveLength(4)
+    expect(diretas.map(({ e }) => e.secao)).toEqual(['Compréhension de l’oral', 'Compréhension des écrits', 'Production écrite', 'Production orale'])
+    for (const { i, e } of diretas) {
+      expect(i.tipo).toBe('hab')
+      expect(i.foraDoChat).toBe(true)
+      expect(e.exame).toBe('DELF')
+      expect(e.nivel).toBe('A1')
+    }
+  })
+  it('strasbourg: cenas marcadas em cada nível (21 da missão + módulos da main), com formas presentes e moradores', () => {
+    // Os 21 nós originais da missão seguem presentes; a main acrescentou ponts/gravure/fenetres/horloge/winstub/fournee (37 por nível).
+    const ORIGINAIS = ['roux_oi', 'roux_pago', 'theo_estreia', 'theo_estreia_som', 'theo_bis_retorno', 'theo_bis_tocar', 'theo_pos_bis',
+      'roux_dedicace', 'roux_dedicace_air', 'roux_dedicace_mot', 'theo_mot', 'theo_mot_lu', 'theo_surprise', 'roux_apres', 'roux_bis_autre',
+      'henri_metier', 'henri_essai', 'joris_str', 'henri_oi', 'henri_c2', 'henri_prova']
+    for (const nivel of LEVELS) {
+      const nos = Object.keys(city.dialog[nivel])
+      expect(nos.length, nivel).toBeGreaterThanOrEqual(34)
+      expect(nos, nivel).toEqual(expect.arrayContaining(ORIGINAIS))
+      for (const [no, node] of Object.entries(city.dialog[nivel])) {
+        expect(node.curriculo?.length, nivel + '/' + no).toBeGreaterThan(0)
+        // A régua por nível (forma presente na própria cena daquele nível) vale para os 21 nós originais da missão.
+        // Os módulos novos da main declaram itens cuja forma pode estar noutro nível do mesmo nó: esses são cobertos
+        // integralmente pelo conferirNorte(city, fr) abaixo, que agrega os níveis por nó (sem afrouxar a verificação).
+        if (!ORIGINAIS.includes(no)) continue
+        const texto = trechosDaCidade({ ...city, lexicon: [], helpers: { repeat: '', slow: '' }, dialog: { A1: {}, A2: {}, B1: {}, [nivel]: { [no]: node } } })
+        for (const id of node.curriculo ?? []) {
+          const item = itemCurriculo(id)!
+          expect(item, id).toBeTruthy()
+          expect(fragmentosDoItem(item).some(f => texto.some(t => contemFragmento(t.texto, f))), nivel + '/' + no + ': ' + id).toBe(true)
+        }
+      }
+    }
+    expect(city.npcs.map(n => n.id)).toEqual(expect.arrayContaining(['roux', 'henri', 'joris', 'mathis']))
+    for (const npc of city.npcs) expect(npc.curriculo?.length, npc.id).toBeGreaterThan(0)
+    // todos os nós de Strasbourg (inclusive os módulos novos da main) passam integralmente no norte
+    expect(conferirNorte(city, fr)).toEqual([])
+    const s = servidoPor(city)
+    expect(s.get('fr.can.pedir-comida')).toContain('strasbourg/morador:roux')
+    expect(s.get('fr.can.classificar-livro')).toContain('strasbourg/morador:henri')
+    expect(s.get('fr.can.falar-do-trabalho')).toContain('strasbourg/morador:joris')
+    expect(s.get('fr.gram.venir-de')).toContain('strasbourg/henri_prova')
+    expect(s.get('fr.can.perguntar')).toContain('strasbourg/henri_prova')
+    expect(s.get('fr.can.apresentar-se')).toContain('strasbourg/theo_estreia')
+  })
+})
+
+// Revisão #279: primeiro idioma latino. Sem espaço entre palavras, forma curta casava dentro de outra palavra.
+describe('francês: casamento por palavra inteira (anti-falso-positivo)', () => {
+  const fr = CURRICULOS.fr
+  const ondeEsta = (id: string, texto: string) => cobertura(fr, [{ texto, onde: 'teste', quem: 'npc' }]).find(c => c.item === id)!.onde.length > 0
+  it('forma latina vira palavras: apóstrofo, hífen, « », caixa e NFC', () => {
+    expect(normalizarPalavras('« S’IL VOUS PLAÎT ! »')).toBe(normalizarPalavras("s'il vous plaît"))
+    expect(normalizarPalavras('Est-ce que vous…')).toBe(normalizarPalavras('est ce que vous'))
+    expect(normalizarPalavras('Cafe\u0301')).toBe(' café ')
+    expect(normalizarPalavras('où')).not.toBe(normalizarPalavras('ou'))
+  })
+  it('"en train" não casa com "entrain"; "mon ami" não casa com "mon amie"; "salut" não casa com "salutation"', () => {
+    expect(ondeEsta('fr.can.transporte', 'Une musique pleine d’entrain !')).toBe(false)
+    expect(ondeEsta('fr.can.transporte', 'J’arrive de Fribourg en train.')).toBe(true)
+    expect(fragmentosDoItem(itemCurriculo('fr.can.relacoes')!).some(f => contemFragmento('Pour mon amie.', f) && f === ' mon ami ')).toBe(false)
+    expect(ondeEsta('fr.can.cumprimentar', 'Une salutation polie.')).toBe(false)
+    expect(ondeEsta('fr.can.cumprimentar', 'Salut, Théo !')).toBe(true)
+    expect(ondeEsta('fr.gram.etre', 'Jesuis')).toBe(false)
+  })
+  it('nenhuma forma francesa casa com ela mesma colada (sem espaço) nem com sufixo grudado', () => {
+    for (const it of fr.itens) for (const f of fragmentosDoItem(it)) {
+      const palavras = f.trim().split(' ')
+      if (palavras.length > 1) expect(contemFragmento(palavras.join(''), f), it.id + ': ' + f).toBe(false)
+      expect(contemFragmento(f.trim() + 'x', f), it.id + ': ' + f).toBe(false)
+      expect(contemFragmento('« ' + f.trim().toUpperCase() + ' ! »', f), it.id + ': ' + f).toBe(true)
+    }
+  })
+  it('norte não emenda o fim de uma fala com o começo da seguinte', () => {
+    const city = world.cities.strasbourg!.content
+    const no = { lines: [{ who: 'theo', de: 'Merci.', pt: 'Obrigado.' }, { who: 'theo', de: 'Beaucoup de monde ici.', pt: 'Muita gente aqui.' }], choices: [], curriculo: ['fr.can.agradecer'] }
+    const falsa = { ...city, npcs: [], dialog: { A1: { teste: no }, A2: {}, B1: {} } } as unknown as typeof city
+    expect(conferirNorte(falsa, fr)).toEqual(['strasbourg/teste: declara fr.can.agradecer mas nenhuma forma dele aparece na cena'])
+  })
+  it('conversa livre (acharItens) usa a mesma régua para fr: apóstrofo tipográfico, caixa, NFD e palavra inteira', () => {
+    expect(acharItens('fr', fr.itens, 'OUI, S’IL VOUS PLAÎT !')).toContain('fr.can.pedir-comida')
+    expect(acharItens('fr', fr.itens, 'oui, s\'il vous plai\u0302t')).toContain('fr.can.pedir-comida')
+    expect(acharItens('fr', fr.itens, 'Allons-y, pleine d’entrain !')).not.toContain('fr.can.transporte')
+    expect(acharItens('fr', fr.itens, 'Je viens en train.')).toContain('fr.can.transporte')
+    expect(acharItens('fr', fr.itens, '« Bonjour ! »')).toContain('fr.can.cumprimentar')
+  })
+})
 it('Cairo aceita currículo complementar da mesma cidade e exige a forma escrita', () => {
   const id = 'ar.esc.alif-baa-u02'
   const city = { ...world.cities.kyoto!.content, id: 'cairo', lang: 'arz', npcs: [],

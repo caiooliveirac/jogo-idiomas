@@ -59,7 +59,7 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(ROUX.capitulos).toHaveLength(8)
     expect(npc('henri')).toMatchObject({ at: { x: -17, z: 11.5 }, if: 'pista:strassburg', node: 'henri_oi', done: 'henri:c1', modelo: 'base_old' })
     expect(npc('henri').capitulos).toHaveLength(5)
-    expect(npc('joris')).toEqual({ id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' })
+    expect(npc('joris')).toEqual({ id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' })
     expect(strasbourg.npcs[3]).toBe(MATHIS)
     expect(MATHIS).toMatchObject({ node: 'mathis_winstub', done: 'mathis:winstub', modelo: 'fig_trabalhador', opcional: true })
     expect(MATHIS.if).toBeUndefined()

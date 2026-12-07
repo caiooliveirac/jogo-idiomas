@@ -21,6 +21,7 @@ function cenas(n: Level): Dialog {
   const por = <T,>(a1: T, a2: T, b1: T): T => (n === 'A1' ? a1 : n === 'A2' ? a2 : b1)
 
   const roux_dedicace: DialogNode = {
+    curriculo: ['fr.can.dedicar'],
     lines: [fala('roux', {
       A1: ['Bonjour ! Vous aimez mes croissants ?', 'Bom dia! Gosta dos meus croissants?'],
       A2: ['Bonjour ! Vous revenez pour mes croissants, non ?', 'Bom dia! Voltou pelos meus croissants, não é?'],
@@ -67,6 +68,7 @@ function cenas(n: Level): Dialog {
   const joyeuse: Txt = { A1: ['Une musique joyeuse.', 'Uma música alegre.'], A2: ['C’était une musique joyeuse.', 'Era uma música alegre.'], B1: ['Il a joué une musique joyeuse, au bord de l’Ill.', 'Ele tocou uma música alegre, à beira do Ill.'] }
 
   const roux_dedicace_air: DialogNode = {
+    curriculo: ['fr.can.musica'],
     motifs: [{ id: 'valsa', label: '« Valse du Quai de l’Ill »', if: VALSA }, { id: 'alegre', label: '« Danse des Ponts Couverts »', if: ALEGRE }],
     lines: [
       fala('roux', {
@@ -97,6 +99,7 @@ function cenas(n: Level): Dialog {
   }
 
   const roux_dedicace_mot: DialogNode = {
+    curriculo: ['fr.can.levar-mensagem', 'fr.can.surpresa'],
     lines: [
       fala('roux', {
         A1: ['J’adore cette valse !', 'Adoro essa valsa!'],
@@ -149,6 +152,7 @@ function cenas(n: Level): Dialog {
   }
 
   const theo_mot: DialogNode = {
+    curriculo: ['fr.can.levar-mensagem'],
     lines: [fala('theo', {
       A1: ['Salut ! Tu as un mot pour moi ?', 'Oi! Você tem um bilhete para mim?'],
       A2: ['Salut ! C’est quoi, ce papier ? Un mot pour moi ?', 'Oi! O que é esse papel? Um bilhete para mim?'],
@@ -173,6 +177,7 @@ function cenas(n: Level): Dialog {
   }
 
   const theo_mot_lu: DialogNode = {
+    curriculo: ['fr.can.agradecer', 'fr.can.anunciar-bis'],
     lines: [
       fala('theo', {
         A1: ['« Merci pour la valse, Théo ! »', '« Obrigada pela valsa, Théo! »'],
@@ -209,6 +214,7 @@ function cenas(n: Level): Dialog {
   }
 
   const theo_surprise: DialogNode = {
+    curriculo: ['fr.can.surpresa', 'fr.can.contar-passado'],
     lines: [
       fala('theo', {
         A1: ['Madame Roux est venue au quai !', 'A Madame Roux veio ao cais!'],
@@ -245,6 +251,7 @@ function cenas(n: Level): Dialog {
   }
 
   const roux_apres: DialogNode = {
+    curriculo: ['fr.can.anunciar-bis', 'fr.can.contar-passado'],
     lines: [
       fala('roux', {
         A1: ['Alors ? Théo a lu mon mot ?', 'E aí? O Théo leu meu bilhete?'],
@@ -284,6 +291,7 @@ function cenas(n: Level): Dialog {
   const viajantes: Txt = { A1: ['Pour les voyageurs de l’Ill.', 'Para os viajantes do Ill.'], A2: ['C’est pour les voyageurs de l’Ill.', 'É para os viajantes do Ill.'], B1: ['La dédicace est pour tous les voyageurs qui passent par l’Ill.', 'A dedicatória é para todos os viajantes que passam pelo Ill.'] }
 
   const roux_bis_autre: DialogNode = {
+    curriculo: ['fr.can.dedicar'],
     lines: [
       fala('roux', {
         A1: ['Bonjour ! J’ai entendu le bis de Théo.', 'Bom dia! Ouvi o bis do Théo.'],

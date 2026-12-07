@@ -1,0 +1,44 @@
+
+> curriculo
+> node scripts/curriculo.mjs
+
+
+de de-2026.12.4: 157 itens
+  netzwerk-neu-a1        77 itens · ouve e diz 68 · só ouve 4 · falta 0 · sem forma 5
+  netzwerk-neu-a2        49 itens · ouve e diz 36 · só ouve 8 · falta 5 · sem forma 0
+  goethe-a1-wl            1 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 1
+  goethe-a1-db            4 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 4
+  goethe-a2-wl            1 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 1
+  goethe-a2-db            1 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 1
+  jogo-freiburg          25 itens · ouve e diz 25 · só ouve 0 · falta 0 · sem forma 0
+
+ja ja-2026.12.3: 354 itens
+  irodori-a1            181 itens · ouve e diz 148 · só ouve 4 · falta 3 · sem forma 26
+  irodori-a2-1          148 itens · ouve e diz 28 · só ouve 21 · falta 60 · sem forma 39
+  jlpt-n5                 2 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 2
+  jlpt-2026-2             2 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 2
+  jogo-kyoto             23 itens · ouve e diz 16 · só ouve 6 · falta 1 · sem forma 0
+
+zh zh-2026.12.3: 76 itens
+  gf0025-2021             8 itens · ouve e diz 2 · só ouve 0 · falta 1 · sem forma 5
+  hsk30-2025              3 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 3
+  tiyan-shenghuo         53 itens · ouve e diz 41 · só ouve 8 · falta 1 · sem forma 3
+  jogo-xian              14 itens · ouve e diz 8 · só ouve 0 · falta 6 · sem forma 0
+
+arz arz-2026.12.1: 39 itens
+  kallimni-bishweesh     35 itens · ouve e diz 8 · só ouve 6 · falta 20 · sem forma 1
+  actfl-2024              3 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 3
+  jogo-cairo              1 itens · ouve e diz 0 · só ouve 0 · falta 1 · sem forma 0
+
+ar ar-2026.12.1: 30 itens
+  alif-baa-3             11 itens · ouve e diz 8 · só ouve 1 · falta 0 · sem forma 2
+  al-kitaab-1-3          19 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 19
+
+fr fr-2026.12.1: 62 itens
+  francais-pour-tous     48 itens · ouve e diz 28 · só ouve 6 · falta 11 · sem forma 3
+  referentiel-a1         26 itens · ouve e diz 19 · só ouve 3 · falta 4 · sem forma 0
+  inventaire-cecr        26 itens · ouve e diz 19 · só ouve 3 · falta 4 · sem forma 0
+  delf-a1                 7 itens · ouve e diz 0 · só ouve 0 · falta 0 · sem forma 7
+  jogo-strasbourg         7 itens · ouve e diz 7 · só ouve 0 · falta 0 · sem forma 0
+
+matriz: docs/curriculo/matriz.md
