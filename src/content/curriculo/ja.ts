@@ -409,8 +409,9 @@ const elementar1: Licao[] = [
   ], esc: { slug: 'kanji-a2-l18', titulo: 'Kanji de celebração: parabéns, aniversário, casamento, relógio, feliz, nascer, pensar', formas: ['お祝い', '誕生日', '結婚', '時計', '幸せ', '生まれる', '思う', '選ぶ'] } },
 ]
 
-/** Palavras do jogo em Kyoto (lexicon) amarradas ao currículo; as sem lição de fonte ficam com `jogo-kyoto`. */
-const lexKyoto: [string, string, string, number, { fonte: string; secao: string }][] = [
+/** Palavras do jogo em Kyoto (lexicon) amarradas ao currículo; as sem lição de fonte ficam com `jogo-kyoto`.
+ *  O 6º campo (opcional) acrescenta formas e romanizações extras: kanji + hiragana do mesmo objeto da conversa livre. */
+const lexKyoto: [string, string, string, number, { fonte: string; secao: string }, { formas?: string[]; romanizacao?: string[] }?][] = [
   ['こんにちは', 'konnichiwa', 'olá', 1, { fonte: 'irodori-a1', secao: 'Lesson 1 · Can-do 1' }],
   ['ありがとう', 'arigatō', 'obrigado', 2, { fonte: 'irodori-a1', secao: 'Lesson 1 · Can-do 3' }],
   ['おねがいします', 'onegai shimasu', 'por favor', 3, { fonte: 'irodori-a1', secao: 'Lesson 6 · gramática 1' }],
@@ -438,11 +439,23 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['曜日', 'yōbi', 'dia da semana', 23, { fonte: 'irodori-a1', secao: 'Lesson 9 · escrita' }],
   ['時', 'ji', 'hora, horas', 24, { fonte: 'irodori-a1', secao: 'Lesson 10 · escrita' }],
   ['枚', 'mai', 'contador de coisas finas (folhas)', 25, { fonte: 'irodori-a1', secao: 'Lesson 10 · escrita' }],
+  // #476: objetos das 3 fichas novas da conversa livre (Fumiko, Kazuo-san, Kōsei). Kanji comum ganha a forma kana.
+  ['さかな', 'sakana', 'peixe', 26, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }],
+  ['ごはん', 'gohan', 'arroz', 27, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }],
+  ['わさび', 'wasabi', 'wasabi', 28, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko' }],
+  ['朝ご飯', 'asagohan', 'café da manhã', 29, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos da Fumiko e do Kōsei' }, { formas: ['あさごはん'] }],
+  ['まちや', 'machiya', 'casa antiga de madeira', 30, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }],
+  ['部屋', 'heya', 'quarto', 31, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }, { formas: ['へや'] }],
+  ['つくえ', 'tsukue', 'escrivaninha', 32, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }],
+  ['トイレ', 'toire', 'banheiro', 33, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kazuo-san' }],
+  ['掲示板', 'keijiban', 'quadro de avisos', 34, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kōsei' }, { formas: ['けいじばん'] }],
+  ['そうじ', 'sōji', 'limpeza', 35, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kōsei' }, { formas: ['掃除'], romanizacao: ['souji'] }],
+  ['予定', 'yotei', 'escala da limpeza', 36, { fonte: 'jogo-kyoto', secao: 'conversa livre · objetos do Kōsei' }, { formas: ['よてい'] }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {
   lang: 'ja',
-  versao: 'ja-2026.12.2',
+  versao: 'ja-2026.12.3',
   cidade: 'kyoto',
   fontes: [
     { id: 'irodori-a1', obra: 'いろどり 生活の日本語 入門（A1） · Irodori: Japanese for Life in Japan, Starter (A1)', edicao: '第1版, 30/11/2020', editora: 'The Japan Foundation (Japanese-Language Institute, Urawa)', ano: 2020, url: 'https://www.irodori.jpf.go.jp/en/starter/pdf.html', papel: 'sequência principal A1: can-dos, gramática e kanji por lição (18 lições)' },
@@ -458,6 +471,6 @@ export const curriculoJa: CurriculoIdioma = {
     item('ja', 'hab', 'ler-placas-reais', { titulo: 'Ler placas, cardápios e avisos reais em kana e kanji básico', nivel: 'A1', ordem: 5001, habilidades: ['leitura'], fontes: [{ fonte: 'jlpt-n5', secao: '認定の目安 · 読む' }, { fonte: 'irodori-a1', secao: 'Lesson 13 · Can-do 5' }], exames: [N5(LER)], viagem: true, foraDoChat: true }),
     item('ja', 'hab', 'digitar-em-kana', { titulo: 'Digitar japonês no celular (teclado kana ou romaji → kanji)', nivel: 'A1', ordem: 5002, habilidades: ['escrita'], fontes: [{ fonte: 'irodori-a1', secao: 'Lesson 5 · Can-do 5' }], viagem: true, foraDoChat: true }),
     item('ja', 'hab', 'prova-cronometrada', { titulo: 'Fazer as três seções do N5 no tempo da prova (20 + 40 + 30 min)', nivel: 'A1', ordem: 5003, habilidades: ['leitura', 'escuta', 'vocabulario', 'gramatica'], fontes: [{ fonte: 'jlpt-2026-2', secao: 'N5 試験科目と時間' }], exames: [{ exame: 'JLPT', nivel: 'N5', secao: 'prova inteira', interpretacao: false }], foraDoChat: true }),
-    ...lexKyoto.map(([forma, rom, pt, n, ref]) => item('ja', 'lex', forma, { titulo: pt, nivel: 'A1', ordem: 6000 + n, habilidades: ['vocabulario'], fontes: [ref], formas: [forma], romanizacao: [rom], pt })),
+    ...lexKyoto.map(([forma, rom, pt, n, ref, extra]) => item('ja', 'lex', forma, { titulo: pt, nivel: 'A1', ordem: 6000 + n, habilidades: ['vocabulario'], fontes: [ref], formas: [forma, ...(extra?.formas ?? [])], romanizacao: [rom, ...(extra?.romanizacao ?? [])], pt })),
   ],
 }

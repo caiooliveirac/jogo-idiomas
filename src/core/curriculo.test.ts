@@ -214,3 +214,44 @@ describe('alemão na conversa livre de Freiburg (#364)', () => {
     expect(CURRICULOS.de.itens.filter(i => i.id.startsWith('de.lex.')).length).toBe(21)
   })
 })
+
+import { FICHAS_KYOTO, PERCURSO_JA } from '../content/conversa/kyoto.ts'
+import { acharItens } from './conversa/motor.ts'
+describe('japonês na conversa livre de Kyoto (#476)', () => {
+  it('versão ja-2026.12.3; os 11 objetos das 3 fichas novas viram itens lex com fonte jogo-kyoto', () => {
+    expect(CURRICULOS.ja.versao).toBe('ja-2026.12.3')
+    for (const lema of ['さかな', 'ごはん', 'わさび', '朝ご飯', 'まちや', '部屋', 'つくえ', 'トイレ', '掲示板', 'そうじ', '予定']) {
+      const it = itemCurriculo(`ja.lex.${lema}`)
+      expect(it?.fontes[0].fonte, lema).toBe('jogo-kyoto')
+      expect(it?.formas, lema).toContain(lema)
+    }
+    expect(validarCurriculo(CURRICULOS.ja)).toEqual([])
+    // os 25 itens lex anteriores e as 36 lições do Irodori seguem intactos
+    expect(CURRICULOS.ja.itens.filter(i => i.id.startsWith('ja.lex.')).length).toBe(36)
+    expect(licoesDe(CURRICULOS.ja).filter(l => l.fonte.startsWith('irodori')).length).toBe(36)
+    expect(itemCurriculo('ja.lex.こんにちは')?.fontes[0].fonte).toBe('irodori-a1')
+    expect(itemCurriculo('ja.lex.かんな')?.fontes[0].fonte).toBe('jogo-kyoto')
+  })
+  it('kanji comum de 2+ caracteres tem forma kana e romanização que casam kanji, hiragana e romaji', () => {
+    expect(itemCurriculo('ja.lex.朝ご飯')?.formas).toEqual(['朝ご飯', 'あさごはん'])
+    expect(itemCurriculo('ja.lex.部屋')?.formas).toEqual(['部屋', 'へや'])
+    expect(itemCurriculo('ja.lex.掲示板')?.formas).toEqual(['掲示板', 'けいじばん'])
+    expect(itemCurriculo('ja.lex.そうじ')?.formas).toEqual(['そうじ', '掃除'])
+    expect(itemCurriculo('ja.lex.そうじ')?.romanizacao).toEqual(['sōji', 'souji'])
+    expect(itemCurriculo('ja.lex.予定')?.formas).toEqual(['予定', 'よてい'])
+    for (const [t, id] of [['朝ご飯', 'ja.lex.朝ご飯'], ['あさごはん', 'ja.lex.朝ご飯'], ['asagohan', 'ja.lex.朝ご飯'],
+      ['掃除', 'ja.lex.そうじ'], ['そうじ', 'ja.lex.そうじ'], ['souji', 'ja.lex.そうじ'], ['へや', 'ja.lex.部屋'], ['heya', 'ja.lex.部屋']] as [string, string][]) {
+      expect(acharItens('ja', CURRICULOS.ja.itens, t), t).toContain(id)
+    }
+  })
+  it('percurso e fichas de Kyoto só citam ids do currículo de japonês', () => {
+    const ids = new Set(CURRICULOS.ja.itens.map(i => i.id))
+    const citados = [...PERCURSO_JA.unidades.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(FICHAS_KYOTO).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
+    expect(citados.filter(id => !ids.has(id))).toEqual([])
+  })
+  it('todo objeto à vista de Fumiko, Kazuo-san e Kōsei tem item ja.lex.* com a forma do objeto', () => {
+    for (const f of ['fumiko', 'kazuo', 'kosei'].map(id => FICHAS_KYOTO[id])) for (const o of f.objetos) {
+      expect(itemCurriculo(`ja.lex.${o.orig}`)?.formas, `${f.id}: ${o.orig}`).toContain(o.orig)
+    }
+  })
+})
