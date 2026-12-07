@@ -42,7 +42,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
-    expect(res.totals.cities).toBe(3)
+    expect(res.totals.cities).toBe(4) // Freiburg, Strasbourg, Kyoto e Xi'an
     expect(res.totals.quests).toBe(QUESTS.length)
 
     const fr = res.cities.find(c => c.cityId === 'freiburg')
@@ -57,6 +57,17 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(st!.clipesTotais).toBeGreaterThan(0)
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
+
+    // Xi'an (mandarim): Xiǎo Yún, Lǎo Mǎ e (#349) Lǎo Bái, Yáng Āyí, Lǎo Zhōu; Torre do Tambor, Mesquita e loja de paomo nomeadas, estação 西安站
+    const xa = res.cities.find(c => c.cityId === 'xian')
+    expect(xa).toBeDefined()
+    expect(xa!.lang).toBe('zh')
+    expect(xa!.npcsUteis).toBe(8) // (#384) + Hé Jiě, Liú Shīfu, Ā Qiáng
+    expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
+    expect(xa!.clipesTotais).toBeGreaterThan(0)
+    const nomes = world.cities.xian!.map.boxes.flatMap(b => b.name ? [b.name] : [])
+    for (const n of ['鼓楼', '省心楼', '泡馍']) expect(nomes.some(x => x.includes(n)), n).toBe(true)
+    expect(world.cities.xian!.map.stations).toEqual([expect.objectContaining({ id: 'xian', label: '西安站' })])
   })
 
   it('bloqueia quest com bloqueio por nível CEFR', () => {
@@ -181,7 +192,7 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     const w = cloneWorld()
     // Centro do Münster em Freiburg: { x: 2, z: -8, w: 26, d: 11 }
     w.cities.freiburg.map.anchors.start = { x: 2, z: -8 }
-    w.cities.strasbourg.content.npcs[0].at = { x: 0, z: -8 } // Centro da Cathédrale
+    w.cities.strasbourg.content.npcs[0].at = { x: 0, z: -44 } // Centro da Cathédrale
     const res = validateWorldContent(w, QUESTS, rpg, { availableAudioFiles: realMp3Files() })
     expect(res.ok).toBe(false)
     expect(res.errors.some(e => e.code === 'anchor-blocked')).toBe(true)

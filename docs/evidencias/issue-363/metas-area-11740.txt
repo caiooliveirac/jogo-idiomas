@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs xian --eixo area --minimo 11740
+
+Xi'an · Beiyuanmen · área caminhável (m²): 11868 / 11740 ✓ bateu, pare aqui

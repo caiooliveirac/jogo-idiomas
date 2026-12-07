@@ -1,0 +1,5 @@
+
+> curriculo
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia

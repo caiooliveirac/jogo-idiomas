@@ -42,6 +42,7 @@ function cenas(n: Level): Dialog {
   const por = <T,>(a1: T, a2: T, b1: T): T => (n === 'A1' ? a1 : n === 'A2' ? a2 : b1)
 
   const jonas_mosaik: DialogNode = {
+    curriculo: ['de.can.falar-de-arte-e-imagens', 'de.can.dar-e-entender-instrucoes', 'de.gram.imperativo-du-ihr-sie', 'de.can.propor-atividades-e-reagir'],
     lines: [
       diz('kind', {
         A1: ['Spielen wir? „Ich sehe was, was du nicht siehst“!', 'Vamos brincar? "Eu vejo uma coisa que você não vê"!'],
@@ -87,6 +88,7 @@ function cenas(n: Level): Dialog {
   }
 
   const noChao = (f: (typeof FIGURAS)[number]): DialogNode => ({
+    curriculo: ['de.can.falar-de-arte-e-imagens', 'de.can.perguntar-sobre-coisas', 'de.gram.artigo-indefinido-e-negacao', 'de.gram.pronome-man'],
     lines: [
       diz('mosaik', f.chao),
       diz('kind', { A1: ['Und? Was siehst du?', 'E aí? O que você vê?'], A2: ['Und? Was ist das?', 'E aí? O que é isso?'], B1: ['Und? Was hast du gefunden?', 'E aí? O que você achou?'] }),
@@ -124,6 +126,7 @@ function cenas(n: Level): Dialog {
   })
 
   const jonas_mosaik2: DialogNode = {
+    curriculo: ['de.can.falar-de-arte-e-imagens', 'de.can.deduzir-sentido-e-explicar', 'de.can.falar-de-tempo-e-planos', 'de.gram.dativo-com-mit-e-lugar'],
     lines: [
       diz('kind', {
         A1: ['Drei Bilder! Du hast gewonnen!', 'Três figuras! Você ganhou!'],

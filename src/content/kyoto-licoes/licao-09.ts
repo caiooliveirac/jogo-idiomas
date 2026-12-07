@@ -105,7 +105,7 @@ export const licao09: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-09',
   dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
   npcs: [{
-    id: 'kosei', who: 'kosei', at: { x: -7, z: -2.5 }, node: 'kosei_oi', done: 'kosei:oi', color: '#4a3f36', apron: '#2f2a26', modelo: 'fig_trabalhador',
+    id: 'kosei', who: 'kosei', at: { x: -11.5, z: -12 }, node: 'kosei_oi', done: 'kosei:oi', color: '#4a3f36', apron: '#2f2a26', modelo: 'fig_trabalhador',
     curriculo: ['ja.can.falar-horario-de-dormir-e-acordar', 'ja.can.entender-agenda-do-dia', 'ja.can.ler-quadro-de-agenda', 'ja.can.combinar-dia'],
   }],
   speakers: { kosei: 'Kōsei (お坊さん)', keiji: '掲示板 · quadro' },

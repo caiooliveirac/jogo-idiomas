@@ -116,6 +116,14 @@ describe('renderização pura do painel de inspeção (A1/A2/B1, XSS e variantes
       lexicon: freiburg.lexicon,
       translationRevealed: true,
     })
+
+    expect(htmlB1Hidden).toContain('aria-label="Ver tradução do texto em alemão"')
+    const htmlZh = renderInteriorInspectHtml({
+      inspect: gravurasPayload, flags: [], interiorName: weberInterior.name, lang: 'zh',
+      gloss: freiburg.tuning.B1.gloss, lexicon: freiburg.lexicon, translationRevealed: false,
+    })
+    expect(htmlZh).toContain('aria-label="Ver tradução do texto em mandarim"')
+    expect(htmlZh).not.toContain('texto em alemão')
     expect(htmlB1Revealed).not.toContain('data-interior-action="reveal-gloss"')
     expect(htmlB1Revealed).toContain('<p class="interior-pt">')
   })
@@ -876,5 +884,46 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
       expect(visible().some(t => dentro.includes(t))).toBe(false)
       expect(get('#interior-banner').hidden).toBe(true)
     } finally { vi.unstubAllGlobals() }
+  })
+})
+
+// Missão #200: Wanderbuch, mural e as placas/lousas/cardápios dos interiores repetem palavras-alvo da cidade.
+describe('interiores repetem palavras-alvo de Freiburg (missão #200)', () => {
+  const alvo = new Set(freiburg.lexicon.map(w => w.de))
+  const tocaveis = (html: string) => [...html.matchAll(/class="vocab-alvo alvo-toque"[^>]*data-vocab="([^"]+)"/g)].map(m => m[1]).filter(w => alvo.has(w))
+  type Insp = Parameters<typeof renderInteriorInspectHtml>[0]['inspect']
+  const leituras = (insp: Insp): { flags: string[]; textDe?: string }[] =>
+    [{ flags: [], textDe: insp.textDe }, ...('variants' in insp ? insp.variants ?? [] : []).map(v => ({ flags: typeof v.if === 'string' ? [v.if] : [...v.if], textDe: v.textDe ?? insp.textDe }))]
+  const render = (insp: Insp, flags: string[], nivel: 'A1' | 'A2' | 'B1') => renderInteriorInspectHtml({
+    inspect: insp, flags, lang: freiburg.lang, gloss: freiburg.tuning[nivel].gloss, lexicon: freiburg.lexicon,
+  })
+
+  it('quarto-wanderbuch e quarto-mural: texto-base e toda variante viram botões .vocab-alvo em A1/A2/B1', () => {
+    const quarto = findInterior(freiburgMapa, 'quarto-heroi')!
+    for (const id of ['quarto-wanderbuch', 'quarto-mural']) {
+      const f = quarto.fixtures.find(x => x.interaction?.kind === 'inspect' && x.interaction.id === id)!
+      expect(f, id).toBeDefined()
+      const insp = (f.interaction as { payload: Insp }).payload
+      expect(insp.textDe, id).toBeTruthy()
+      const vs = leituras(insp)
+      expect(vs.length, id).toBeGreaterThanOrEqual(9)
+      for (const v of vs) for (const nivel of ['A1', 'A2', 'B1'] as const) {
+        expect(tocaveis(render(insp, v.flags, nivel)).length, `${id} [${v.flags}] ${nivel}`).toBeGreaterThanOrEqual(2)
+      }
+    }
+  })
+
+  it('cada um dos 6 interiores funcionais lê palavras-alvo em placas, lousas e cardápios', () => {
+    for (const id of ['padaria-hug', 'antiquario-weber', 'weinstube-seidel', 'werkstatt-sommer', 'stadtarchiv', 'quarto-heroi']) {
+      const int = findInterior(freiburgMapa, id)
+      expect(int, id).toBeTruthy()
+      const vistas = new Set<string>()
+      for (const f of int!.fixtures) {
+        if (f.interaction?.kind !== 'inspect') continue
+        const insp = (f.interaction as { payload: Insp }).payload
+        for (const v of leituras(insp)) if (v.textDe) tocaveis(render(insp, v.flags, 'A1')).forEach(w => vistas.add(w))
+      }
+      expect(vistas.size, id).toBeGreaterThanOrEqual(10)
+    }
   })
 })

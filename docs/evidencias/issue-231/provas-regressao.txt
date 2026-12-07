@@ -1,0 +1,12 @@
+ ✓ src/core/rev.test.ts > palavras que voltam em Freiburg (missão #200) > quase todo o lexicon tem fala de volta escrita, e toda rev: aponta para palavra do lexicon 2ms
+ ✓ src/core/rev.test.ts > palavras que voltam em Freiburg (missão #200) > o sorteio traz de volta palavras de moradores diferentes no mesmo dia 5ms
+ ✓ src/core/rev.test.ts > palavras que voltam em Freiburg (missão #200) > em todo dia da semana e período, com 2 rev: ativas, os rituais diários não viram paredão de texto 592ms
+ ✓ src/core/rev.test.ts > palavras que voltam em Freiburg (missão #200) > nenhuma fala nova de volta/eco (4+ palavras) está colada em outro nó de Freiburg 12ms
+ ✓ src/core/lexico.test.ts > dose de encontros de Freiburg (missão #200) > A1: semente <= 12, firme >= 25, nada preso numa voz só e tudo volta com rev: 24ms
+ ✓ src/core/lexico.test.ts > dose de encontros de Freiburg (missão #200) > A2: semente <= 12, firme >= 28, nada preso numa voz só e tudo volta com rev: 26ms
+ ✓ src/core/lexico.test.ts > dose de encontros de Freiburg (missão #200) > B1: semente <= 12, firme >= 30, nada preso numa voz só e tudo volta com rev: 29ms
+ ✓ src/core/lexico.test.ts > Wanderbuch e mural do quarto (missão #200) > textDe base e de toda variante casam com 2+ palavras-alvo de freiburg.lexicon 6ms
+ ✓ src/ui/interior.test.ts > interiores repetem palavras-alvo de Freiburg (missão #200) > quarto-wanderbuch e quarto-mural: texto-base e toda variante viram botões .vocab-alvo em A1/A2/B1 9ms
+ ✓ src/ui/interior.test.ts > interiores repetem palavras-alvo de Freiburg (missão #200) > cada um dos 6 interiores funcionais lê palavras-alvo em placas, lousas e cardápios 11ms
+ Test Files  3 passed (3)
+      Tests  44 passed (44)

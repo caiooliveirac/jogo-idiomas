@@ -1,0 +1,22 @@
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: norte e cobertura > conferirNorte devolve vazio (toda cena declara itens reais e usa as formas) 4ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: norte e cobertura > todos os itens das lições 15 e 16 são servidos por cenas ou moradores de Kyoto 4ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: norte e cobertura > todo item com forma escrita das lições 15 e 16 aparece no texto do jogo (cobertura) 140ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: norte e cobertura > o jogador diz as formas das lições 15 e 16 (producoes/choices), não só ouve 107ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A1: Sato-san — erro recuperável, produção própria e saída em explorar (sem fim) 11ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A1: Kenji — erro recuperável, produção própria, caixa e saída em explorar (sem fim) 5ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A1: Kenji só fala do formão se o jogador comprou; se só passou na loja, lembra da loja 2ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A1: recusar no caixa com 大丈夫 também encerra em explorar 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A2: Sato-san — erro recuperável, produção própria e saída em explorar (sem fim) 2ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A2: Kenji — erro recuperável, produção própria, caixa e saída em explorar (sem fim) 5ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A2: Kenji só fala do formão se o jogador comprou; se só passou na loja, lembra da loja 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > A2: recusar no caixa com 大丈夫 também encerra em explorar 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > B1: Sato-san — erro recuperável, produção própria e saída em explorar (sem fim) 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > B1: Kenji — erro recuperável, produção própria, caixa e saída em explorar (sem fim) 2ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > B1: Kenji só fala do formão se o jogador comprou; se só passou na loja, lembra da loja 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: percurso nos três níveis > B1: recusar no caixa com 大丈夫 também encerra em explorar 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: produção própria sem depender de pontuação > sato · sato_loja: 「のみがほしいんですが」 sem pontuação avança 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: produção própria sem depender de pontuação > sato · sato_loja: 「どこで買えますか」 sem pontuação avança 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: produção própria sem depender de pontuação > kenji · kenji_konbini: 「これはいくらですか」 sem pontuação avança 1ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: produção própria sem depender de pontuação > kenji · kenji_konbini: 「このおべんとうはいくらですか」 sem pontuação avança 15ms
+ ✓ src/core/kyoto-licoes-15-16.test.ts > Kyoto · lições 15 e 16: trilha mostra onde praticar > renderTrilhaHtml nomeia Sato-san e Kenji nas lições 15 e 16 3ms
+      Tests  21 passed (21)
