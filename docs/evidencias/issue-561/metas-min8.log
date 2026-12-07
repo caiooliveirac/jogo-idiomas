@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs cairo --eixo npcs --minimo 8
+
+Cairo · Shari' al-Muizz · moradores com corpo do elenco: 8 / 8 ✓ bateu, pare aqui
+METAS_MIN8_EXIT=0

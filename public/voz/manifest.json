@@ -54862,6 +54862,306 @@
       "pt": "«Da dawa lil-bard. Xudu maʿa mayya.» Este é um remédio para o resfriado. Tome com água."
     },
     {
+      "id": "zeinab-9ezfu",
+      "file": "zeinab-9ezfu.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا زينب.",
+      "pt": "«Ahlan ya ḥabībi! Ana Zēnab.» Olá, meu querido! Eu sou a Zeinab."
+    },
+    {
+      "id": "zeinab-to7yl3",
+      "file": "zeinab-to7yl3.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بعرف الشارع كله. عايز تعرف فين حاجة؟",
+      "pt": "«Baʿraf iš-šāriʿ kullu. ʿĀyiz tiʿraf fēn ḥāga?» Conheço a rua toda. Quer saber onde fica algo?"
+    },
+    {
+      "id": "zeinab-1b279f0",
+      "file": "zeinab-1b279f0.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إنك زرت الدكتور طارق. عنده دوا للبرد.",
+      "pt": "«Simiʿt innak zurt id-doktōr Ṭāriʾ. ʿAndu dawa lil-bard.» Ouvi que você visitou o Dr. Tarek. Ele tem remédio para o resfriado."
+    },
+    {
+      "id": "zeinab-1k4jj5g",
+      "file": "zeinab-1k4jj5g.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلت كشري عند هدى؟ الكشري بتاعها جميل!",
+      "pt": "«Kalt kušari ʿand Hoda? Il-kušari bitāʿha gamīl!» Você comeu kushari na Hoda? O kushari dela é ótimo!"
+    },
+    {
+      "id": "zeinab-io91bx",
+      "file": "zeinab-io91bx.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السبيل ببلاش يا حبيبي! مش فلوس.",
+      "pt": "«Is-sabīl bablāš ya ḥabībi! Miš fulūs.» O sabil é de graça, meu querido! Não é dinheiro."
+    },
+    {
+      "id": "zeinab-189zpvj",
+      "file": "zeinab-189zpvj.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل: السبيل فين؟",
+      "pt": "«Isʾal: is-sabīl fēn?» Pergunte: onde fica o sabil?"
+    },
+    {
+      "id": "zeinab-1d737hm",
+      "file": "zeinab-1d737hm.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السبيل قدامك على يمينك، جنب القوس.",
+      "pt": "«Is-sabīl ʾuddāmak ʿala yimīnak, gamb il-ʾōs.» O sabil está à sua frente, à sua direita, perto do arco."
+    },
+    {
+      "id": "zeinab-14nh75e",
+      "file": "zeinab-14nh75e.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية ورا السبيل، بتاعة الدكتور طارق.",
+      "pt": "«Iṣ-ṣaydaliyya wara is-sabīl, bitāʿit id-doktōr Ṭāriʾ.» A farmácia fica atrás do sabil, é do Dr. Tarek."
+    },
+    {
+      "id": "zeinab-j4ladw",
+      "file": "zeinab-j4ladw.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تروح فين؟ اسألني على الطريق.",
+      "pt": "«ʿĀyiz tirūḥ fēn? Isʾalni ʿala ṭ-ṭarīʾ.» Quer ir aonde? Pergunte-me sobre o caminho."
+    },
+    {
+      "id": "zeinab-1x9yy39",
+      "file": "zeinab-1x9yy39.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "المحطة بعيدة شوية. بس سهلة.",
+      "pt": "«Il-maḥaṭṭa baʿīda šuwayya. Bass sahla.» A estação é um pouco longe. Mas é fácil."
+    },
+    {
+      "id": "zeinab-10xxddj",
+      "file": "zeinab-10xxddj.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إنت عايز الطريق، مش المكان يا حبيبي.",
+      "pt": "«Inta ʿāyiz iṭ-ṭarīʾ, miš il-makān ya ḥabībi.» Você quer o caminho, não o lugar, meu querido."
+    },
+    {
+      "id": "zeinab-tkh3gm",
+      "file": "zeinab-tkh3gm.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل: أروح المحطة إزاي؟",
+      "pt": "«Isʾal: arūḥ il-maḥaṭṭa izzāy?» Pergunte: como vou à estação?"
+    },
+    {
+      "id": "zeinab-mvijwc",
+      "file": "zeinab-mvijwc.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "امشي على طول، وماتلفش يمين ولا شمال.",
+      "pt": "«Imši ʿala ṭūl, w-mā-tliff-š yimīn wala šimāl.» Ande reto, e não vire à direita nem à esquerda."
+    },
+    {
+      "id": "zeinab-11ipe67",
+      "file": "zeinab-11ipe67.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "المحطة قدامك، في آخر الشارع.",
+      "pt": "«Il-maḥaṭṭa ʾuddāmak, fi āxir iš-šāriʿ.» A estação está à sua frente, no fim da rua."
+    },
+    {
+      "id": "zeinab-clji4e",
+      "file": "zeinab-clji4e.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مع السلامة يا حبيبي!",
+      "pt": "«Maʿa s-salāma ya ḥabībi!» Vá em paz, meu querido!"
+    },
+    {
+      "id": "zeinab-8mrnpg",
+      "file": "zeinab-8mrnpg.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شوية بعيدة، بس على طول. سهلة!",
+      "pt": "«Šuwayya baʿīda, bass ʿala ṭūl. Sahla!» Um pouco longe, mas reto. Fácil!"
+    },
+    {
+      "id": "hoda-ka6eac",
+      "file": "hoda-ka6eac.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا هدى.",
+      "pt": "«Ahlan ya ḥabībi! Ana Hoda.» Olá, meu querido! Eu sou a Hoda."
+    },
+    {
+      "id": "hoda-9o5o8x",
+      "file": "hoda-9o5o8x.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الكشري بتاعي جاهز. عايز إيه؟",
+      "pt": "«Il-kušari bitāʿi gāhiz. ʿĀyiz ʾē?» O meu kushari está pronto. O que você quer?"
+    },
+    {
+      "id": "hoda-v4bebh",
+      "file": "hoda-v4bebh.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زينب قالت لك على الطريق؟ هي عارفة كل حاجة.",
+      "pt": "«Zēnab ʾālit lak ʿala ṭ-ṭarīʾ? Hiyya ʿārfa kull ḥāga.» A Zeinab te mostrou o caminho? Ela sabe tudo."
+    },
+    {
+      "id": "hoda-znld71",
+      "file": "hoda-znld71.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الشاي عند عم سيد قدام. أنا عندي كشري!",
+      "pt": "«Iš-šāy ʿand ʿAmm Sayyid ʾuddām. Ana ʿandi kušari!» O chá é com o ʿAmm Sayyid, em frente. Eu tenho kushari!"
+    },
+    {
+      "id": "hoda-2h9z1z",
+      "file": "hoda-2h9z1z.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: عايز طبق كشري، لو سمحت.",
+      "pt": "«ʾŪl: ʿāyiz ṭabaʾ kušari, law samaḥt.» Diga: quero um prato de kushari, por favor."
+    },
+    {
+      "id": "hoda-1petyr8",
+      "file": "hoda-1petyr8.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل! طبق كشري سخن. بالعافية!",
+      "pt": "«Itfaḍḍal! Ṭabaʾ kušari suxun. Bil-ʿāfya!» Aqui está! Um prato de kushari quente. Bom apetite!"
+    },
+    {
+      "id": "hoda-1idb41",
+      "file": "hoda-1idb41.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "رز وعدس ومكرونة وبصل. طبق مصري!",
+      "pt": "«Ruzz w-ʿadas w-makrūna w-baṣal. Ṭabaʾ maṣri!» Arroz, lentilha, macarrão e cebola. Um prato egípcio!"
+    },
+    {
+      "id": "hoda-a0qppk",
+      "file": "hoda-a0qppk.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا بحب الكشري. مابحبش الشاي.",
+      "pt": "«Ana baḥibb il-kušari. Mabaḥibbiš iš-šāy.» Eu gosto de kushari. Não gosto de chá."
+    },
+    {
+      "id": "hoda-148p13m",
+      "file": "hoda-148p13m.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت؟ بتحب الكشري؟",
+      "pt": "«W-inta? Bitḥibb il-kušari?» E você? Gosta de kushari?"
+    },
+    {
+      "id": "hoda-1y32sak",
+      "file": "hoda-1y32sak.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الشاي عند عم سيد! هنا كشري يا حبيبي.",
+      "pt": "«Iš-šāy ʿand ʿAmm Sayyid! Hina kušari ya ḥabībi.» O chá é com o ʿAmm Sayyid! Aqui é kushari, meu querido."
+    },
+    {
+      "id": "hoda-15uiy8s",
+      "file": "hoda-15uiy8s.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: بحب الكشري. الحساب لو سمحت.",
+      "pt": "«ʾŪl: baḥibb il-kušari. Il-ḥisāb law samaḥt.» Diga: gosto de kushari. A conta, por favor."
+    },
+    {
+      "id": "hoda-1zzsa6",
+      "file": "hoda-1zzsa6.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الحساب عشرين جنيه. شكرا يا حبيبي!",
+      "pt": "«Il-ḥisāb ʿišrīn ginēh. Šukran ya ḥabībi!» A conta são vinte libras. Obrigado, meu querido!"
+    },
+    {
+      "id": "hoda-1unz5r0",
+      "file": "hoda-1unz5r0.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني! الكشري مستنيك.",
+      "pt": "«Taʿāla tāni! Il-kušari mistannīk.» Venha de novo! O kushari te espera."
+    },
+    {
+      "id": "hoda-n1xzcv",
+      "file": "hoda-n1xzcv.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شوية حار، بس جميل! مش حار أوي.",
+      "pt": "«Šuwayya ḥārr, bass gamīl! Miš ḥārr ʾawi.» Um pouco picante, mas gostoso! Não é muito picante."
+    },
+    {
       "id": "sayyid-ajw9dt",
       "file": "sayyid-ajw9dt.mp3",
       "voice": "sayyid",
@@ -55452,6 +55752,266 @@
       "pt": "Este é um remédio para o resfriado. Tome com água depois da comida."
     },
     {
+      "id": "zeinab-jupb9v",
+      "file": "zeinab-jupb9v.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا زينب، ست الشارع.",
+      "pt": "Olá, meu querido! Eu sou a Zeinab, a senhora da rua."
+    },
+    {
+      "id": "zeinab-h2q3os",
+      "file": "zeinab-h2q3os.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بعرف الشارع كله، كل حتة فيه. عايز تعرف فين حاجة؟",
+      "pt": "Conheço a rua toda, cada canto dela. Quer saber onde fica algo?"
+    },
+    {
+      "id": "zeinab-aekva9",
+      "file": "zeinab-aekva9.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إنك زرت الدكتور طارق في الصيدلية. عنده دوا للبرد.",
+      "pt": "Ouvi que você visitou o Dr. Tarek na farmácia. Ele tem remédio para o resfriado."
+    },
+    {
+      "id": "zeinab-e4abex",
+      "file": "zeinab-e4abex.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلت كشري عند هدى؟ الكشري بتاعها جميل أوي!",
+      "pt": "Você comeu kushari na Hoda? O kushari dela é muito bom!"
+    },
+    {
+      "id": "zeinab-5mehxj",
+      "file": "zeinab-5mehxj.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السبيل ببلاش يا حبيبي! مش عايز فلوس.",
+      "pt": "O sabil é de graça, meu querido! Não quer dinheiro."
+    },
+    {
+      "id": "zeinab-912ni9",
+      "file": "zeinab-912ni9.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السبيل قدامك على يمينك، جنب القوس الكبير.",
+      "pt": "O sabil está à sua frente, à sua direita, perto do arco grande."
+    },
+    {
+      "id": "zeinab-z02eba",
+      "file": "zeinab-z02eba.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية ورا السبيل، بتاعة الدكتور طارق. مش بعيدة.",
+      "pt": "A farmácia fica atrás do sabil, é do Dr. Tarek. Não é longe."
+    },
+    {
+      "id": "zeinab-ya35gp",
+      "file": "zeinab-ya35gp.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تروح فين؟ اسألني على الطريق، أنا عارفة.",
+      "pt": "Quer ir aonde? Pergunte-me sobre o caminho, eu sei."
+    },
+    {
+      "id": "zeinab-g5qjz3",
+      "file": "zeinab-g5qjz3.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "المحطة بعيدة شوية، بس الطريق سهل.",
+      "pt": "A estação é um pouco longe, mas o caminho é fácil."
+    },
+    {
+      "id": "zeinab-16w6q92",
+      "file": "zeinab-16w6q92.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إنت عايز تعرف الطريق، مش المكان يا حبيبي.",
+      "pt": "Você quer saber o caminho, não o lugar, meu querido."
+    },
+    {
+      "id": "zeinab-dqg8s9",
+      "file": "zeinab-dqg8s9.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "امشي على طول في الشارع، وماتلفش يمين ولا شمال.",
+      "pt": "Ande reto na rua, e não vire à direita nem à esquerda."
+    },
+    {
+      "id": "zeinab-1a7sgcc",
+      "file": "zeinab-1a7sgcc.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "المحطة قدامك، في آخر الشارع على طول.",
+      "pt": "A estação está à sua frente, no fim da rua, reto."
+    },
+    {
+      "id": "zeinab-91vi1m",
+      "file": "zeinab-91vi1m.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مع السلامة يا حبيبي، تعالى تاني!",
+      "pt": "Vá em paz, meu querido, venha de novo!"
+    },
+    {
+      "id": "zeinab-qjp0wc",
+      "file": "zeinab-qjp0wc.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شوية بعيدة، بس على طول. الطريق سهل!",
+      "pt": "Um pouco longe, mas reto. O caminho é fácil!"
+    },
+    {
+      "id": "hoda-1cq7t9x",
+      "file": "hoda-1cq7t9x.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا هدى، صاحبة الكشري.",
+      "pt": "Olá, meu querido! Eu sou a Hoda, a dona do kushari."
+    },
+    {
+      "id": "hoda-bsj4q6",
+      "file": "hoda-bsj4q6.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الكشري بتاعي جاهز وسخن. عايز إيه؟",
+      "pt": "O meu kushari está pronto e quente. O que você quer?"
+    },
+    {
+      "id": "hoda-ibdvkc",
+      "file": "hoda-ibdvkc.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زينب قالت لك على الطريق؟ هي عارفة كل حتة هنا.",
+      "pt": "A Zeinab te mostrou o caminho? Ela sabe cada canto aqui."
+    },
+    {
+      "id": "hoda-g2b9xj",
+      "file": "hoda-g2b9xj.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الشاي عند عم سيد قدام، في القهوة. أنا عندي كشري!",
+      "pt": "O chá é com o ʿAmm Sayyid, em frente, na ahwa. Eu tenho kushari!"
+    },
+    {
+      "id": "hoda-sqwrva",
+      "file": "hoda-sqwrva.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! طبق كشري سخن. بالعافية!",
+      "pt": "Aqui está, meu querido! Um prato de kushari quente. Bom apetite!"
+    },
+    {
+      "id": "hoda-1g46jhi",
+      "file": "hoda-1g46jhi.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "رز وعدس ومكرونة وبصل. طبق مصري مشهور!",
+      "pt": "Arroz, lentilha, macarrão e cebola. Um prato egípcio famoso!"
+    },
+    {
+      "id": "hoda-1t2vof9",
+      "file": "hoda-1t2vof9.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا بحب الكشري أوي. مابحبش الشاي.",
+      "pt": "Eu gosto muito de kushari. Não gosto de chá."
+    },
+    {
+      "id": "hoda-gqo2xe",
+      "file": "hoda-gqo2xe.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت يا حبيبي؟ بتحب الكشري؟",
+      "pt": "E você, meu querido? Gosta de kushari?"
+    },
+    {
+      "id": "hoda-1iaizyp",
+      "file": "hoda-1iaizyp.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الشاي عند عم سيد قدام! هنا كشري يا حبيبي.",
+      "pt": "O chá é com o ʿAmm Sayyid, em frente! Aqui é kushari, meu querido."
+    },
+    {
+      "id": "hoda-udo3vz",
+      "file": "hoda-udo3vz.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الحساب عشرين جنيه بس. شكرا يا حبيبي!",
+      "pt": "A conta são só vinte libras. Obrigado, meu querido!"
+    },
+    {
+      "id": "hoda-1ygy4uq",
+      "file": "hoda-1ygy4uq.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! الكشري مستنيك.",
+      "pt": "Venha de novo, meu querido! O kushari te espera."
+    },
+    {
+      "id": "hoda-6us6lp",
+      "file": "hoda-6us6lp.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شوية حار، بس جميل! مش حار أوي يا حبيبي.",
+      "pt": "Um pouco picante, mas gostoso! Não é muito picante, meu querido."
+    },
+    {
       "id": "sayyid-90ub8s",
       "file": "sayyid-90ub8s.mp3",
       "voice": "sayyid",
@@ -56030,6 +56590,266 @@
       "lang": "arz",
       "de": "ده دوا للبرد. خده مع مية بعد الأكل، ولو تعبان تعالى بكرة.",
       "pt": "Este é um remédio para o resfriado. Tome com água depois da comida, e se estiver mal venha amanhã."
+    },
+    {
+      "id": "zeinab-fuqvst",
+      "file": "zeinab-fuqvst.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا زينب، ساكنة هنا من زمان.",
+      "pt": "Olá, meu querido! Eu sou a Zeinab, moro aqui há muito tempo."
+    },
+    {
+      "id": "zeinab-tnhcot",
+      "file": "zeinab-tnhcot.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا ساكنة هنا من زمان وبعرف كل حتة في الشارع. عايز تعرف فين أي حاجة؟",
+      "pt": "Moro aqui há muito tempo e conheço cada canto da rua. Quer saber onde fica qualquer coisa?"
+    },
+    {
+      "id": "zeinab-ghp05p",
+      "file": "zeinab-ghp05p.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إنك زرت الدكتور طارق في الصيدلية اللي هناك. عنده دوا للبرد ومية.",
+      "pt": "Ouvi que você visitou o Dr. Tarek na farmácia ali. Ele tem remédio para o resfriado e água."
+    },
+    {
+      "id": "zeinab-ovym67",
+      "file": "zeinab-ovym67.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلت كشري عند هدى؟ الكشري بتاعها جميل أوي، أحسن كشري في الشارع!",
+      "pt": "Você comeu kushari na Hoda? O kushari dela é muito bom, o melhor kushari da rua!"
+    },
+    {
+      "id": "zeinab-5wkqzk",
+      "file": "zeinab-5wkqzk.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السبيل ببلاش يا حبيبي! المية فيه مش بفلوس.",
+      "pt": "O sabil é de graça, meu querido! A água dele não é por dinheiro."
+    },
+    {
+      "id": "zeinab-4forjp",
+      "file": "zeinab-4forjp.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "السبيل قدامك على يمينك، جنب القوس الكبير في آخر الشارع.",
+      "pt": "O sabil está à sua frente, à sua direita, perto do arco grande no fim da rua."
+    },
+    {
+      "id": "zeinab-9ww0n",
+      "file": "zeinab-9ww0n.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصيدلية ورا السبيل، بتاعة الدكتور طارق. مش بعيدة، على يمينك كمان.",
+      "pt": "A farmácia fica atrás do sabil, é do Dr. Tarek. Não é longe, à sua direita também."
+    },
+    {
+      "id": "zeinab-11id1it",
+      "file": "zeinab-11id1it.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تروح فين؟ اسألني على الطريق وأنا أقولك تمشي إزاي.",
+      "pt": "Quer ir aonde? Pergunte-me sobre o caminho e eu te digo como andar."
+    },
+    {
+      "id": "zeinab-yj7kel",
+      "file": "zeinab-yj7kel.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "المحطة بعيدة شوية، بس الطريق سهل وما فيهش لفات.",
+      "pt": "A estação é um pouco longe, mas o caminho é fácil e não tem voltas."
+    },
+    {
+      "id": "zeinab-17gi8rn",
+      "file": "zeinab-17gi8rn.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إنت عايز تعرف الطريق تمشي إزاي، مش المكان يا حبيبي.",
+      "pt": "Você quer saber o caminho, como andar, não o lugar, meu querido."
+    },
+    {
+      "id": "zeinab-xh9wt5",
+      "file": "zeinab-xh9wt5.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "امشي على طول في شارع المعز، وماتلفش يمين ولا شمال خالص.",
+      "pt": "Ande reto na rua al-Muizz, e não vire à direita nem à esquerda de jeito nenhum."
+    },
+    {
+      "id": "zeinab-1gkyze0",
+      "file": "zeinab-1gkyze0.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "المحطة قدامك، في آخر الشارع. هتلاقيها قدامك على طول.",
+      "pt": "A estação está à sua frente, no fim da rua. Você vai encontrá-la bem à sua frente."
+    },
+    {
+      "id": "zeinab-14yfm2f",
+      "file": "zeinab-14yfm2f.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مع السلامة يا حبيبي، تعالى تاني أي وقت!",
+      "pt": "Vá em paz, meu querido, venha de novo qualquer hora!"
+    },
+    {
+      "id": "zeinab-15244j5",
+      "file": "zeinab-15244j5.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_sabil_tariq",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شوية بعيدة، بس على طول. الطريق سهل وما فيهش مشكلة!",
+      "pt": "Um pouco longe, mas reto. O caminho é fácil e não tem problema!"
+    },
+    {
+      "id": "hoda-12s59pf",
+      "file": "hoda-12s59pf.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا هدى، بعمل كشري هنا من زمان.",
+      "pt": "Olá, meu querido! Eu sou a Hoda, faço kushari aqui há muito tempo."
+    },
+    {
+      "id": "hoda-yoa2lq",
+      "file": "hoda-yoa2lq.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الكشري بتاعي جاهز وسخن، معمول على الأصول. عايز إيه؟",
+      "pt": "O meu kushari está pronto e quente, feito como manda a tradição. O que você quer?"
+    },
+    {
+      "id": "hoda-izsp28",
+      "file": "hoda-izsp28.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زينب قالت لك على الطريق؟ هي عارفة كل حتة في الشارع، من زمان.",
+      "pt": "A Zeinab te mostrou o caminho? Ela sabe cada canto da rua, há muito tempo."
+    },
+    {
+      "id": "hoda-19bddgr",
+      "file": "hoda-19bddgr.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الشاي عند عم سيد قدام، في القهوة بتاعته. أنا عندي كشري بس!",
+      "pt": "O chá é com o ʿAmm Sayyid, em frente, na ahwa dele. Eu só tenho kushari!"
+    },
+    {
+      "id": "hoda-19xfxqe",
+      "file": "hoda-19xfxqe.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! طبق كشري سخن، معمول على الأصول. بالعافية!",
+      "pt": "Aqui está, meu querido! Um prato de kushari quente, feito como manda a tradição. Bom apetite!"
+    },
+    {
+      "id": "hoda-1wisyv1",
+      "file": "hoda-1wisyv1.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "رز وعدس ومكرونة وبصل، وعليه صلصة. طبق مصري مشهور!",
+      "pt": "Arroz, lentilha, macarrão e cebola, com molho por cima. Um prato egípcio famoso!"
+    },
+    {
+      "id": "hoda-tstgyk",
+      "file": "hoda-tstgyk.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا بحب الكشري أوي، باكله كل يوم. مابحبش الشاي.",
+      "pt": "Eu gosto muito de kushari, como todo dia. Não gosto de chá."
+    },
+    {
+      "id": "hoda-25y6za",
+      "file": "hoda-25y6za.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت يا حبيبي؟ بتحب الكشري ولا لأ؟",
+      "pt": "E você, meu querido? Gosta de kushari ou não?"
+    },
+    {
+      "id": "hoda-21bdf7",
+      "file": "hoda-21bdf7.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الشاي عند عم سيد قدام في القهوة! هنا كشري يا حبيبي.",
+      "pt": "O chá é com o ʿAmm Sayyid, em frente na ahwa! Aqui é kushari, meu querido."
+    },
+    {
+      "id": "hoda-1h8slny",
+      "file": "hoda-1h8slny.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الحساب عشرين جنيه بس، رخيص! شكرا يا حبيبي!",
+      "pt": "A conta são só vinte libras, barato! Obrigado, meu querido!"
+    },
+    {
+      "id": "hoda-uxxn48",
+      "file": "hoda-uxxn48.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تعالى تاني يا حبيبي! الكشري مستنيك كل يوم.",
+      "pt": "Venha de novo, meu querido! O kushari te espera todo dia."
+    },
+    {
+      "id": "hoda-aklwa0",
+      "file": "hoda-aklwa0.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شوية حار، بس جميل! مش حار أوي، تقدر تاكله.",
+      "pt": "Um pouco picante, mas gostoso! Não é muito picante, você consegue comer."
     },
     {
       "id": "xiaoyun-1qkwjvh",
