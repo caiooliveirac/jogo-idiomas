@@ -57,13 +57,15 @@ function cenas(n: Level): Dialog {
       }, 'bangmang:hejie'),
     ],
     choices: [
-      { // errada: ordem das palavras trocada (鼓楼，去师傅); ele reformula com a forma certa
-        de: por('鼓楼，去师傅。', '鼓楼，去师傅，谢谢。', '我想说：鼓楼，去师傅。'),
-        pt: por('«Gǔlóu, qù shīfu.» Torre do Tambor, vai motorista.', 'Torre do Tambor, vai motorista, obrigado.', 'Quero dizer: Torre do Tambor, vai motorista.'), ok: false,
+      { // errada: 在 no lugar de 去 (o herói diz onde está, não para onde vai); ele reformula com a forma certa.
+        // (#543) A errada antiga só trocava a ordem (鼓楼，去师傅): mesmas palavras da certa, e o casamento
+        // aproximado de sayFree mandava a certa digitada ("师傅去鼓楼") para a errada.
+        de: por('师傅，在鼓楼。', '师傅，在鼓楼，谢谢。', '师傅，我在鼓楼，谢谢。'),
+        pt: por('«Shīfu, zài Gǔlóu.» Motorista, (estou) na Torre do Tambor.', 'Motorista, (estou) na Torre do Tambor, obrigado.', 'Motorista, eu estou na Torre do Tambor, obrigado.'), ok: false,
         reply: [diz('liushifu', {
-          A1: ['不对。你说：师傅，去鼓楼。', '«Bú duì. Nǐ shuō: shīfu, qù Gǔlóu.» Não. Diga: motorista, à Torre do Tambor.'],
-          A2: ['不对，不对。你说：师傅，去鼓楼。', 'Não, não. Diga: motorista, à Torre do Tambor.'],
-          B1: ['还不对！我们说：师傅，去鼓楼。', 'Ainda não! A gente diz: motorista, à Torre do Tambor.'],
+          A1: ['在？不对！你说：师傅，去鼓楼。', '«Zài? Bú duì! Nǐ shuō: shīfu, qù Gǔlóu.» “Zài” (estar em)? Não! Diga: motorista, à Torre do Tambor.'],
+          A2: ['在鼓楼？你在这里！你说：师傅，去鼓楼。', 'Na Torre do Tambor? Você está aqui! Diga: motorista, à Torre do Tambor.'],
+          B1: ['你在鼓楼？不，你在我的车旁边！我们说：师傅，去鼓楼。', 'Você está na Torre do Tambor? Não, você está do lado do meu carro! A gente diz: motorista, à Torre do Tambor.'],
         })],
       },
       { // curiosidade: o tempo na boca do herói (今天很冷, Lição 11); ele confirma e aconselha 热茶
@@ -228,13 +230,15 @@ function cenas(n: Level): Dialog {
       }, 'jiaren:liushifu'),
     ],
     choices: [
-      { // errada: pergunta em vez de afirmação (我喜欢周末打鼓吗); ele reformula com a forma certa
-        de: por('我喜欢周末打鼓吗？', '我喜欢周末打鼓吗？不对？', '我想说：我喜欢周末打鼓吗？'),
-        pt: por('«Wǒ xǐhuan zhōumò dǎ gǔ ma?» Eu gosto de tocar tambor no fim de semana?', 'Eu gosto de tocar tambor no fim de semana? Não?', 'Quero dizer: eu gosto de tocar tambor no fim de semana?'), ok: false,
+      { // errada: 会 no lugar de 喜欢 (o herói diz que sabe tocar, e ainda não sabe: 我不会打鼓 na cena dele).
+        // (#543) A errada antiga (我喜欢周末打鼓吗) só diferia da certa pela partícula 吗, que o casamento
+        // aproximado descarta: "我喜欢周末打鼓", digitado certo, caía na errada.
+        de: por('我周末会打鼓。', '我周末会打鼓，你呢？', '你问我？我周末会打鼓！'),
+        pt: por('«Wǒ zhōumò huì dǎ gǔ.» No fim de semana eu sei tocar tambor.', 'No fim de semana eu sei tocar tambor; e você?', 'Você me pergunta? No fim de semana eu sei tocar tambor!'), ok: false,
         reply: [diz('aqiang', {
-          A1: ['问我？不！你说：我周末喜欢打鼓。', '«Wèn wǒ? Bù! Nǐ shuō: wǒ zhōumò xǐhuan dǎ gǔ.» Pergunta pra mim? Não! Diga: eu gosto de tocar tambor no fim de semana.'],
-          A2: ['问我？不对。你说：我周末喜欢打鼓。', 'Pergunta pra mim? Não. Diga: eu gosto de tocar tambor no fim de semana.'],
-          B1: ['你想说你喜欢什么吧？我们说：我周末喜欢打鼓。', 'Você quer dizer do que gosta, né? A gente diz: eu gosto de tocar tambor no fim de semana.'],
+          A1: ['会？你不会！你说：我周末喜欢打鼓。', '«Huì? Nǐ bú huì! Nǐ shuō: wǒ zhōumò xǐhuan dǎ gǔ.» Sabe? Você não sabe! Diga: eu gosto de tocar tambor no fim de semana.'],
+          A2: ['会？你还不会打鼓！你说：我周末喜欢打鼓。', 'Sabe? Você ainda não sabe tocar tambor! Diga: eu gosto de tocar tambor no fim de semana.'],
+          B1: ['你会打鼓？你还不会呢！我问你喜欢什么。我们说：我周末喜欢打鼓。', 'Você sabe tocar tambor? Ainda não sabe! Perguntei do que você gosta. A gente diz: eu gosto de tocar tambor no fim de semana.'],
         })],
       },
       { // curiosidade: as horas (现在几点 — reencontro com o fio meitian, noutra boca)
@@ -256,12 +260,12 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: o hobby do herói (周末); grava a flag final do fio
-        de: por('我周末喜欢打鼓。', '我周末喜欢打鼓，每天早上也打鼓。', '我周末喜欢打鼓。我七点起床，坐地铁来打鼓！'),
-        pt: por('«Wǒ zhōumò xǐhuan dǎ gǔ.» Eu gosto de tocar tambor no fim de semana.', 'Eu gosto de tocar tambor no fim de semana e toda manhã também.', 'Eu gosto de tocar tambor no fim de semana. Levanto às sete e venho de metrô tocar tambor!'), ok: true,
+        de: por('我周末喜欢打鼓。', '我周末喜欢打鼓，你教我！', '我周末喜欢打鼓。我七点起床，坐地铁来打鼓！'),
+        pt: por('«Wǒ zhōumò xǐhuan dǎ gǔ.» Eu gosto de tocar tambor no fim de semana.', 'Eu gosto de tocar tambor no fim de semana; me ensina!', 'Eu gosto de tocar tambor no fim de semana. Levanto às sete e venho de metrô tocar tambor!'), ok: true,
         producoes: por(
           ['我周末喜欢打鼓。', '我喜欢打鼓，周末也打鼓。', '我周末打鼓，每天七点起床。'],
-          ['我周末喜欢打鼓。', '我喜欢打鼓，周末也打鼓，每天也打鼓。', '我周末喜欢打鼓，每天早上也打鼓。'],
-          ['我周末喜欢打鼓。', '我周末喜欢打鼓，每天早上七点也打鼓。', '我喜欢打鼓。我七点起床，坐地铁来打鼓！'],
+          ['我周末喜欢打鼓。', '我喜欢打鼓，周末你教我。', '我周末喜欢打鼓，也喜欢听鼓。'],
+          ['我周末喜欢打鼓。', '我周末喜欢打鼓，你每天早上教我！', '我喜欢打鼓。我七点起床，坐地铁来打鼓！'],
         ),
         set: ['zhonglou:aqiang'], reward: { xp: 20, friend: 'Ā Qiáng', stat: { cultura: 1 } }, rewardOnce: 'zhonglou:aqiang:xp', effect: 'fechar',
         reply: [diz('aqiang', {

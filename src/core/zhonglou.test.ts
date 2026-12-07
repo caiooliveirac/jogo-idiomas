@@ -61,7 +61,7 @@ function fazer(g: Game, npc: string, node: string) {
 function percurso(g: Game) {
   chegar(g, NPC('liushifu').at)
   expect(g.state.node).toBe('liushifu_zhonglou')
-  dizer(g, '鼓楼，去师傅')
+  dizer(g, '在鼓楼') // (#543) errada nova: 在 no lugar de 去
   expect(g.state.node).toBe('liushifu_zhonglou')
   expect(falas(g)).toMatch(/师傅，去鼓楼/)
   info(g)
@@ -84,7 +84,7 @@ function percurso(g: Game) {
 
   chegar(g, NPC('aqiang').at)
   expect(g.state.node).toBe('aqiang_zhonglou')
-  dizer(g, '我喜欢周末打鼓吗')
+  dizer(g, '我周末会打鼓') // (#543) errada nova: 会 no lugar de 喜欢
   expect(g.state.node).toBe('aqiang_zhonglou')
   expect(falas(g)).toMatch(/我周末喜欢打鼓/)
   info(g)

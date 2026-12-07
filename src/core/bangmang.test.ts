@@ -61,7 +61,7 @@ function fazer(g: Game, npc: string, node: string) {
 function percurso(g: Game) {
   chegar(g, NPC('fangli').at)
   expect(g.state.node).toBe('fangli_bangmang')
-  dizer(g, '何姐怎么？')
+  dizer(g, '你怎么了？') // (#543) errada nova: sujeito trocado
   expect(g.state.node).toBe('fangli_bangmang')
   expect(falas(g)).toMatch(/何姐怎么了/)
   info(g)
