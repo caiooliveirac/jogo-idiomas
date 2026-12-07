@@ -1,0 +1,29 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/render/ambiente.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 922[2mms[22m[39m
+   [32m✓[39m ambiente por cidade (MapData.ambiente) [2m(29)[22m
+     [33m[2m✓[22m[39m contrato do ambiente para toda cidade do mundo: cores hex, números finitos, peso 0–1 e chão CC0 com sha256[33m 666[2mms[22m[39m
+ [32m✓[39m src/render/scene-interiores.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2997[2mms[22m[39m
+   [33m[2m✓[22m[39m createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; só monta interiores ao entrar[33m 615[2mms[22m[39m
+   [33m[2m✓[22m[39m createView não instancia bicicleta dentro de interior e só a cria sob streetRoot ao voltar para a praça[33m 411[2mms[22m[39m
+   [33m[2m✓[22m[39m createView monta Xi'an sem nada europeu e só monta o interior paomo-laoma ao entrar[33m 474[2mms[22m[39m
+   [33m[2m✓[22m[39m createView em cidade sem MapData.ruas não cria o grupo de ruas[33m 371[2mms[22m[39m
+   [33m[2m✓[22m[39m createView repassa céu, luz e chão próprios de Strasbourg (fundo do dia distinto de Freiburg e do padrão)[33m 497[2mms[22m[39m
+ [32m✓[39m src/render/horizonte.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1498[2mms[22m[39m
+   [32m✓[39m horizonte fora da Europa [2m(5)[22m
+     [33m[2m✓[22m[39m estilo egito (Cairo) não recebe o casario europeu de fundo; Freiburg, Strasbourg (sem estilo) continuam recebendo[33m 652[2mms[22m[39m
+     [33m[2m✓[22m[39m Cairo: campo e morros em areia/ocre; Freiburg, Strasbourg e Kyoto mantêm o verde de sempre[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m estilo 'europa' explícito continua com o casario[33m 413[2mms[22m[39m
+ [32m✓[39m src/core/luz.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 1024[2mms[22m[39m
+ [32m✓[39m src/core/cairo.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 500[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m102 passed[39m[22m[90m (102)[39m
+[2m   Start at [22m 14:44:07
+[2m   Duration [22m 10.48s[2m (tests 78%, import 17%, transform 5%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~287ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.15s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+vitest exit:0

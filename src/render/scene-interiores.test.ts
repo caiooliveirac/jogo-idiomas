@@ -375,6 +375,43 @@ it('createView repassa céu, luz e chão próprios do Cairo e o plano liso da ru
   expect(cairoMapa.street).toBeTruthy() // o street continua declarado (minimapa e calibração de escala)
 })
 
+it('createView: entrar e sair da ahwa do ʿAmm Sayyid restaura céu, luz e chão próprios do Cairo', async () => {
+  const { cairo } = await import('../content/cairo.ts')
+  const { cairoMapa } = await import('../content/cairo-mapa.ts')
+  const { ahwaSayyidInterior } = await import('../content/cairo-interiores.ts')
+  const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+  const ctx = new Proxy({}, { get: () => () => {} })
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+  vi.stubGlobal('window', { devicePixelRatio: 1 })
+
+  const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 })
+  const view = createView(canvas, cairoMapa, cairo)
+  view.draw(g, 1 / 30)
+  const scene = loads.scene!
+  const street = scene.getObjectByName('street-root')!
+  // rua: céu do Cairo (fundoDia) com névoa exponencial
+  const fundoRua = cairoMapa.ambiente!.ceu!.fundoDia!.slice(1)
+  expect((scene.background as THREE.Color).getHexString()).toBe(fundoRua)
+  expect(scene.fog).toBeInstanceOf(THREE.FogExp2)
+  const nevoaRua = scene.fog
+
+  g.state.player = { ...ahwaSayyidInterior.portal.at }
+  enterInterior(g, ahwaSayyidInterior.id)
+  view.draw(g, 1 / 30)
+  expect(street.visible).toBe(false)
+  expect((scene.background as THREE.Color).getHexString()).toBe(ahwaSayyidInterior.theme.backdropHex.slice(1))
+  expect(scene.fog).toBeInstanceOf(THREE.Fog)
+  expect(scene.fog).not.toBeInstanceOf(THREE.FogExp2)
+  expect((scene.fog as THREE.Fog).color.getHexString()).toBe(ahwaSayyidInterior.theme.backdropHex.slice(1))
+
+  exitInterior(g)
+  view.draw(g, 1 / 30)
+  expect(street.visible).toBe(true)
+  expect((scene.background as THREE.Color).getHexString()).toBe(fundoRua)
+  expect(scene.fog).toBe(nevoaRua)
+  expect(scene.fog).toBeInstanceOf(THREE.FogExp2)
+})
+
 it('createView com street e sem ambiente.chao continua montando o plano liso da rua em y = 0,002', async () => {
   const { cairo } = await import('../content/cairo.ts')
   const { cairoMapa } = await import('../content/cairo-mapa.ts')

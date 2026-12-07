@@ -1,8 +1,10 @@
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
+import { cairoMapa } from '../content/cairo-mapa.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { luzDaHora } from '../core/luz.ts'
 import { montarHorizonte, ocupado, PALETA_HORIZONTE, perfilCrista } from './horizonte.ts'
 
 describe('horizonte de Freiburg', () => {
@@ -109,5 +111,30 @@ describe('horizonte fora da Europa', () => {
     const rua = new THREE.Group()
     expect(montarHorizonte({ ...freiburgMapa, estilo: 'europa' }, rua, false).casas).toBeGreaterThan(200)
     expect(rua.getObjectByName('casario-de-fundo')).toBeDefined()
+  })
+
+  it('Cairo real: horizonte ocre do Muqattam com a névoa do perfil (dia em areia, noite em silhueta com estrelas)', () => {
+    const rua = new THREE.Group()
+    const h = montarHorizonte(cairoMapa, rua, false)
+    expect(rua.getObjectByName('casario-de-fundo')).toBeUndefined()
+    expect(rua.getObjectByName('telhados-ao-longe')).toBeUndefined()
+    expect(rua.getObjectByName('schlossbergturm')).toBeUndefined()
+    expect(rua.getObjectByName('campo')).toBeTruthy()
+
+    const dia = luzDaHora(15, cairoMapa.ambiente!.luz)
+    h.aplicar(dia.corNevoa, dia.noite)
+    expect(corCampo(rua)).toBe(new THREE.Color(PALETA_HORIZONTE.egito.campo).getHexString())
+    const areia = new THREE.Color('#' + corCrista(rua))
+    expect(areia.r).toBeGreaterThan(areia.g)
+    expect(areia.g).toBeGreaterThan(areia.b)
+    const lDia = areia.getHSL({ h: 0, s: 0, l: 0 }).l
+    const estrelas = rua.getObjectByName('estrelas') as THREE.Points
+    expect((estrelas.material as THREE.PointsMaterial).opacity).toBe(0)
+
+    const noite = luzDaHora(23, cairoMapa.ambiente!.luz)
+    h.aplicar(noite.corNevoa, noite.noite)
+    const lNoite = new THREE.Color('#' + corCrista(rua)).getHSL({ h: 0, s: 0, l: 0 }).l
+    expect(lNoite).toBeLessThan(lDia * 0.6)
+    expect((estrelas.material as THREE.PointsMaterial).opacity).toBeGreaterThan(0.8)
   })
 })
